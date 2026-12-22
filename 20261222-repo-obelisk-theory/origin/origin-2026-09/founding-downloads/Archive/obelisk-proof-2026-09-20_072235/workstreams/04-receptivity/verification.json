@@ -1,0 +1,176 @@
+{
+  "status": "pass",
+  "exact_checks": 31,
+  "agent_order": [
+    "E",
+    "D",
+    "B",
+    "A",
+    "C"
+  ],
+  "agent_costs": {
+    "A": "2",
+    "B": "1",
+    "C": "3",
+    "D": "1/2",
+    "E": "0"
+  },
+  "checks": [
+    {
+      "name": "bayesian-threshold-costs",
+      "status": "pass",
+      "detail": "exact log-odds threshold costs are E=0,D=1/2,B=1,A=2,C=3"
+    },
+    {
+      "name": "posterior-odds-at-threshold",
+      "status": "pass",
+      "detail": "b_i + r_i c_i reaches t_i exactly, or b_i already exceeds t_i"
+    },
+    {
+      "name": "finite-subset-optimum-m=0",
+      "status": "pass",
+      "detail": "minimum=0, checked 1 subsets"
+    },
+    {
+      "name": "finite-subset-optimum-m=1",
+      "status": "pass",
+      "detail": "minimum=0, checked 5 subsets"
+    },
+    {
+      "name": "finite-subset-optimum-m=2",
+      "status": "pass",
+      "detail": "minimum=1/2, checked 10 subsets"
+    },
+    {
+      "name": "finite-subset-optimum-m=3",
+      "status": "pass",
+      "detail": "minimum=3/2, checked 10 subsets"
+    },
+    {
+      "name": "finite-subset-optimum-m=4",
+      "status": "pass",
+      "detail": "minimum=7/2, checked 5 subsets"
+    },
+    {
+      "name": "finite-subset-optimum-m=5",
+      "status": "pass",
+      "detail": "minimum=13/2, checked 1 subsets"
+    },
+    {
+      "name": "all-permutation-prefix-dominance",
+      "status": "pass",
+      "detail": "checked all 120 schedules and every nonempty prefix"
+    },
+    {
+      "name": "monotone-finite-marginals",
+      "status": "pass",
+      "detail": "ordered marginal costs=['0', '1/2', '1', '2', '3']"
+    },
+    {
+      "name": "population-inverse-q=1/10",
+      "status": "pass",
+      "detail": "C(q)=1/9, inverse C/(1+C)=1/10"
+    },
+    {
+      "name": "population-inverse-q=1/2",
+      "status": "pass",
+      "detail": "C(q)=1, inverse C/(1+C)=1/2"
+    },
+    {
+      "name": "population-inverse-q=9/10",
+      "status": "pass",
+      "detail": "C(q)=9, inverse C/(1+C)=9/10"
+    },
+    {
+      "name": "population-inverse-q=99/100",
+      "status": "pass",
+      "detail": "C(q)=99, inverse C/(1+C)=99/100"
+    },
+    {
+      "name": "population-rising-secant-cost",
+      "status": "pass",
+      "detail": "exact secant slopes=['2', '20', '1000', '100000']"
+    },
+    {
+      "name": "population-finite-budget-nonattainment",
+      "status": "pass",
+      "detail": "for alpha=2, q(B)=B/(1+B)<1 at every tested finite integer B"
+    },
+    {
+      "name": "countable-prefix-m=1",
+      "status": "pass",
+      "detail": "mass=1/2, residual=1/2, energy=1, next_cost=2"
+    },
+    {
+      "name": "countable-prefix-m=2",
+      "status": "pass",
+      "detail": "mass=3/4, residual=1/4, energy=3, next_cost=3"
+    },
+    {
+      "name": "countable-prefix-m=3",
+      "status": "pass",
+      "detail": "mass=7/8, residual=1/8, energy=6, next_cost=4"
+    },
+    {
+      "name": "countable-prefix-m=4",
+      "status": "pass",
+      "detail": "mass=15/16, residual=1/16, energy=10, next_cost=5"
+    },
+    {
+      "name": "countable-prefix-m=5",
+      "status": "pass",
+      "detail": "mass=31/32, residual=1/32, energy=15, next_cost=6"
+    },
+    {
+      "name": "countable-prefix-m=6",
+      "status": "pass",
+      "detail": "mass=63/64, residual=1/64, energy=21, next_cost=7"
+    },
+    {
+      "name": "countable-prefix-m=7",
+      "status": "pass",
+      "detail": "mass=127/128, residual=1/128, energy=28, next_cost=8"
+    },
+    {
+      "name": "countable-prefix-m=8",
+      "status": "pass",
+      "detail": "mass=255/256, residual=1/256, energy=36, next_cost=9"
+    },
+    {
+      "name": "countable-prefix-m=9",
+      "status": "pass",
+      "detail": "mass=511/512, residual=1/512, energy=45, next_cost=10"
+    },
+    {
+      "name": "countable-prefix-m=10",
+      "status": "pass",
+      "detail": "mass=1023/1024, residual=1/1024, energy=55, next_cost=11"
+    },
+    {
+      "name": "countable-prefix-m=11",
+      "status": "pass",
+      "detail": "mass=2047/2048, residual=1/2048, energy=66, next_cost=12"
+    },
+    {
+      "name": "countable-prefix-m=12",
+      "status": "pass",
+      "detail": "mass=4095/4096, residual=1/4096, energy=78, next_cost=13"
+    },
+    {
+      "name": "reinforcement-counterexample",
+      "status": "pass",
+      "detail": "social evidence changes second cost from baseline 100 to 1/10: marginals 1,1/10 fall"
+    },
+    {
+      "name": "changing-channel-counterexample",
+      "status": "pass",
+      "detail": "raising second channel yield from 1 to 10 changes its cost from 3 to 3/10"
+    },
+    {
+      "name": "varying-gap-weight-counterexample",
+      "status": "pass",
+      "detail": "costs (1,2), gap weights (1/100,1) give per-gap costs (100,2)"
+    }
+  ],
+  "scope": "Exact arithmetic checks of finite witnesses and rational population/countable identities; not empirical validation or a proof-assistant certificate."
+}

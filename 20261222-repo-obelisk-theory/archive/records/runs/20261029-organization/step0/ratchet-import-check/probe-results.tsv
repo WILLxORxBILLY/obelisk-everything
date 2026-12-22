@@ -1,0 +1,293 @@
+# tracker #104 step 0 (ratchet): which obelisk each script in records/runs/2026102[4-9]-* loads when run with ~/.venvs/obelisk/bin/python and NO PYTHONPATH (probe.py, 2026-10-29, scratch copy at 1d2af3d)
+script	probe result	class	resolved / note
+records/runs/20261024-flow-protocol/geo.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/blissful-wing-0015ba/package/src/obelisk/flow.py
+records/runs/20261024-flow-protocol/geo2.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/blissful-wing-0015ba/package/src/obelisk/regions.py
+records/runs/20261024-flow-protocol/smoke.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/blissful-wing-0015ba/package/src/obelisk/flow.py
+records/runs/20261024-flow-test/diag/c12_cost.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/flow.py
+records/runs/20261024-flow-test/fix/scripts/bench.py	other	safe: explicit path (absolute worktree path or argument-built stub)	records/runs/20261024-flow-test/fix/scripts/obelisk
+records/runs/20261024-flow-test/fix/scripts/compare.py	error-before-obelisk	safe: takes SRC argument and registers it as a stub	
+records/runs/20261024-flow-test/fix/scripts/count.py	other	safe: explicit path (absolute worktree path or argument-built stub)	records/runs/20261024-flow-test/fix/scripts/obelisk
+records/runs/20261024-flow-test/fix/scripts/diag3.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/flow-test-run-f86d00/package/src/obelisk/flow.py
+records/runs/20261024-flow-test/fix/scripts/hover.py	other	safe: explicit path (absolute worktree path or argument-built stub)	records/runs/20261024-flow-test/fix/scripts/obelisk
+records/runs/20261024-flow-test/fix/scripts/repro.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/flow-test-run-f86d00/package/src/obelisk/flow.py
+records/runs/20261024-flow-test/fix2/c12_1_tent.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/flow.py
+records/runs/20261024-flow-test/fix2/c12pieces.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/flow-test-run-f86d00/package/src/obelisk/flow.py
+records/runs/20261024-flow-test/fix2/devchecks.py	other	safe: explicit path (absolute worktree path or argument-built stub)	records/runs/20261024-flow-test/fix2/obelisk
+records/runs/20261024-flow-test/fix2/lone_compare.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/flow.py
+records/runs/20261024-flow-test/fix2/other_compare.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/flow.py
+records/runs/20261024-flow-test/run_protocol.py	exit-before-obelisk	safe: load_package() registers obelisk from this checkout's package/src (stub) before importing; logs resolution	
+records/runs/20261024-ident-protocol/build_cache.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261024-ident-protocol/lik.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261024-ident-protocol/memo_check.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261024-ident-protocol/pilot.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261024-ident-protocol/predict.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261024-ident-protocol/route_check.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261024-ident-protocol/timing.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261024-identifiability-scope/check.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/flow.py
+records/runs/20261024-sources-flows/check.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261025-flow-test-rerun/run_protocol.py	exit-before-obelisk	safe: load_package() registers obelisk from this checkout's package/src (stub) before importing; logs resolution	
+records/runs/20261025-ident-test-v4/ident_report.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261025-ident-test-v4/run_ident.py	exit-before-obelisk	safe: imports _load/lik (stub from this checkout) and checks obelisk.flow resolves under PKG	
+records/runs/20261025-ident-test/diag_f1.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261025-ident-test/ident_report.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261025-ident-test/run_ident.py	exit-before-obelisk	safe: imports _load/lik (stub from this checkout) and checks obelisk.flow resolves under PKG	
+records/runs/20261026-activation-speed/check.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/geometry.py
+records/runs/20261026-attraction-map/check_unimodal.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/geometry.py
+records/runs/20261026-attraction-map/s4.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/flow.py
+records/runs/20261026-attraction-map/s5.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/geometry.py
+records/runs/20261026-attraction-map/s6.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/flow.py
+records/runs/20261026-attraction-map/scan.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/geometry.py
+records/runs/20261026-carrier-integration/simbuild.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261026-lean-proofs/check.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/geometry.py
+records/runs/20261026-lean-proofs/check2.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/flow.py
+records/runs/20261026-nlab-references/check_quotes.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261026-nlab-references/simulate_bibliography_check.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261026-research-contract/display_flags.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261026-research-contract/dump_math_tokens.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261026-research-contract/make_adversarial_contracts.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261026-research-contract/selftest_render_math.py	exit-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261026-research-contract/simulate_research_check.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261026-software-housekeeping/bench.py	exit-before-obelisk	safe: takes ROOT argument and registers ROOT/package/src as a stub	
+records/runs/20261026-software-housekeeping/review-scripts/mutants.py	other	safe: explicit path (absolute worktree path or argument-built stub)	records/runs/20261026-software-housekeeping/review-scripts/package/src/obelisk
+records/runs/20261026-software-housekeeping/review-scripts/tdec.py	error-before-obelisk	safe: via bench.load(ROOT) (stub)	
+records/runs/20261026-software-housekeeping/review-scripts/tlite.py	error-before-obelisk	safe: via bench.load(ROOT) (stub)	
+records/runs/20261026-software-housekeeping/review-scripts/trunc.py	other	safe: explicit path (absolute worktree path or argument-built stub)	records/runs/20261026-software-housekeeping/review-scripts/package/src/obelisk
+records/runs/20261027-anchors/anchors77.py	exit-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-anchors/check77.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-anchors/review-probe-adv.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-anchors/review-probe-formula.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-anchors/review-probe-repro.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-anchors/tables77.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-assumption-audit/probe_blur.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261027-assumption-audit/probe_klook.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261027-assumption-audit/probe_neighbour.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/flow.py
+records/runs/20261027-assumption-audit/wedge_table.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-blur-bias/blurbias.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261027-checker-scope/make_adversarial_contracts_rebase.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-checker-scope/make_adversarial_contracts_v41.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-checker-scope/make_docs_delink.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-contract-refresh-2/compute_pin.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-contract-refresh-2/diff_snapshot.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-contract-refresh-tc025/apply_tc025_refresh.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-contract-refresh-tc025/review-probe-probe_adversarial.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-contract-refresh-tc025/review-probe-probe_blocks.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-contract-refresh-tc025/review-probe-probe_pin.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-corpus-count/count81.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-corpus-count/review-probe-adv/count81.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-corpus-count/review-probe-cmpconn.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-corpus-count/review-probe-cmpdocs.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-corpus-count/review-probe-disjoint_exact.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-corpus-count/review-probe-disjoint_exact_w2.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-corpus-count/review-probe-extract.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-corpus-count/review-probe-ff_pamphlet.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-drawings-in-play/review-probe-check_kept.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-drawings-in-play/review-probe-diff_claims.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-drawings-in-play/review-probe-probe_package_reach_in_sweep.py	STALE	AT RISK (loads loving-vaughan-7a9d78)	<worktrees>/loving-vaughan-7a9d78/package/src/obelisk/__init__.py
+records/runs/20261027-drawings-in-play/review-probe-research_pins.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-flow-test-v5/compare_v4.py	no-report	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-flow-test-v5/run_protocol.py	exit-before-obelisk	safe: load_package() registers obelisk from this checkout's package/src (stub) before importing; logs resolution	
+records/runs/20261027-ident-test-v5/compare_v4.py	no-report	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-ident-test-v5/ident_report.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-ident-test-v5/run_ident.py	exit-before-obelisk	safe: imports _load/lik (stub from this checkout) and checks obelisk.flow resolves under PKG	
+records/runs/20261027-mixed-populations/mixed74.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261027-mixed-populations/review-probe-analyse74.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-handover-a8d468/package/src/obelisk/regions.py
+records/runs/20261027-mixed-populations/review-probe-replay74.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-handover-a8d468/package/src/obelisk/regions.py
+records/runs/20261027-neighbour-map/analyse.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-neighbour-map/dev/dev_quadrature.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-handover-a8d468/package/src/obelisk/flow.py
+records/runs/20261027-neighbour-map/dev/timing.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-handover-a8d468/package/src/obelisk/flow.py
+records/runs/20261027-neighbour-map/diag_c2.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/flow.py
+records/runs/20261027-neighbour-map/nbmap.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/flow.py
+records/runs/20261027-neighbour-map/stage2.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/flow.py
+records/runs/20261027-own-target-pilot/own_target_pilot.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261027-own-target-pilot/planning_noise_free.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261027-own-target-pilot/planning_targets.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261027-own-target-pilot/review-probe-offroute.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-handover-a8d468/package/src/obelisk/regions.py
+records/runs/20261027-pairwise-reader/check_predictions.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-pairwise-reader/check_predictions_v2.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-pairwise-reader/diag_span.py	no-report	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-pairwise-reader/fisher_plan.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-pairwise-reader/pairwise_sim.py	no-report	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-pairwise-reader/pairwise_sim_v2.py	no-report	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-protocol-repin/verify_repin.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-real-motion-scope-v2/dev/timing.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-handover-a8d468/package/src/obelisk/regions.py
+records/runs/20261027-real-motion-scope-v2/falsepass64.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-real-motion-scope-v2/pilot64.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261027-real-motion-scope-v2/posthoc64.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-real-motion-scope-v2/review-probe-mixed64.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-handover-a8d468/package/src/obelisk/regions.py
+records/runs/20261027-real-motion-scope-v2/review-probe-repro64.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-handover-a8d468/package/src/obelisk/regions.py
+records/runs/20261027-real-motion-scope/review-probe-adversary.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-handover-a8d468/package/src/obelisk/regions.py
+records/runs/20261027-real-motion-scope/review-probe-drift-v3.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-handover-a8d468/package/src/obelisk/regions.py
+records/runs/20261027-real-motion-scope/review-probe-drift.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-handover-a8d468/package/src/obelisk/regions.py
+records/runs/20261027-real-motion-scope/review-probe-rategrid.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-handover-a8d468/package/src/obelisk/regions.py
+records/runs/20261027-real-motion-scope/timescale_check.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261027-real-motion-scope/timescale_check_v2.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261027-real-motion-scope/timescale_check_v3.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261027-real-motion-scope/timescale_check_v4.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261027-register-reconciliation/add_notes.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-register-reconciliation/errata_notes.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-rule-floor/dev/dev_timing.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-handover-a8d468/package/src/obelisk/regions.py
+records/runs/20261027-rule-floor/dev/timing_rf.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-handover-a8d468/package/src/obelisk/regions.py
+records/runs/20261027-rule-floor/posthoc.py	finished-no-obelisk	safe: imports rule_floor (stub via lik)	
+records/runs/20261027-rule-floor/review-probe-adv_B.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-handover-a8d468/package/src/obelisk/regions.py
+records/runs/20261027-rule-floor/review-probe-cluster.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-rule-floor/review-probe-repro_A.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-handover-a8d468/package/src/obelisk/regions.py
+records/runs/20261027-rule-floor/review-probe-repro_B.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-handover-a8d468/package/src/obelisk/regions.py
+records/runs/20261027-rule-floor/rule_floor.py	error-before-obelisk	safe: imports lik (stub) and logs 'obelisk.flow resolves to'; refuses to run otherwise	
+records/runs/20261027-settler-test/design_probe76.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261027-settler-test/review-probe-cal76chk.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-handover-a8d468/package/src/obelisk/regions.py
+records/runs/20261027-settler-test/review-probe-rep76.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-handover-a8d468/package/src/obelisk/regions.py
+records/runs/20261027-settler-test/review-probe-six76.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-handover-a8d468/package/src/obelisk/regions.py
+records/runs/20261027-settler-test/review-probe-tau76.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-handover-a8d468/package/src/obelisk/regions.py
+records/runs/20261027-settler-test/settler76.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261027-settler-test/tables76.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-shared-bias/check73.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-shared-bias/posthoc73.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-shared-bias/review-probe-rev73.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-handover-a8d468/package/src/obelisk/regions.py
+records/runs/20261027-shared-bias/shared73.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261027-six-looks/design-idchk78.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-2-a53011/package/src/obelisk/regions.py
+records/runs/20261027-six-looks/design-riskchk78.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-2-a53011/package/src/obelisk/regions.py
+records/runs/20261027-six-looks/review-probe-calchk78.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-2-a53011/package/src/obelisk/regions.py
+records/runs/20261027-six-looks/review-probe-calrep78.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-2-a53011/package/src/obelisk/regions.py
+records/runs/20261027-six-looks/review-probe-cmp78.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-six-looks/review-probe-ident78.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-2-a53011/package/src/obelisk/regions.py
+records/runs/20261027-six-looks/review-probe-rerun_full78.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-2-a53011/package/src/obelisk/regions.py
+records/runs/20261027-six-looks/review-probe-unflag78.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-six-looks/six78.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261027-six-looks/tables78.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-sources-scout/make_sources.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-sources-scout/review-probe-headings.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-sources-scout/review-probe-urlcheck.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-squeeze-tolerance/check75.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261027-squeeze-tolerance/review-probe-joint.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-handover-a8d468/package/src/obelisk/regions.py
+records/runs/20261027-squeeze-tolerance/review-probe-rev75.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-handover-a8d468/package/src/obelisk/regions.py
+records/runs/20261027-squeeze-tolerance/squeeze75.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261027-uneven-spacing/predtables82.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-uneven-spacing/review-probe-adv82.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-2-a53011/package/src/obelisk/regions.py
+records/runs/20261027-uneven-spacing/review-probe-c1alt82.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-2-a53011/package/src/obelisk/regions.py
+records/runs/20261027-uneven-spacing/review-probe-calchk82.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-2-a53011/package/src/obelisk/regions.py
+records/runs/20261027-uneven-spacing/review-probe-cmp82.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-uneven-spacing/review-probe-mlook82.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-2-a53011/package/src/obelisk/regions.py
+records/runs/20261027-uneven-spacing/review-probe-mlook_an82.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-2-a53011/package/src/obelisk/regions.py
+records/runs/20261027-uneven-spacing/review-probe-rerun_full82.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-2-a53011/package/src/obelisk/regions.py
+records/runs/20261027-uneven-spacing/review-probe-supply82.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-uneven-spacing/review-probe-thr82.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-2-a53011/package/src/obelisk/regions.py
+records/runs/20261027-uneven-spacing/score82.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-uneven-spacing/tables82.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261027-uneven-spacing/uneven82.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261028-counted-calendars/counted87.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261028-counted-calendars/design-profile87.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-2-a53011/package/src/obelisk/regions.py
+records/runs/20261028-counted-calendars/predtables87.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-counted-calendars/probe87-t66.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261028-counted-calendars/review-probe-p1_numbers.py	error-before-obelisk	safe: imports counted87 from a given root (counted87 registers a stub)	
+records/runs/20261028-counted-calendars/review-probe-p2_t66_dist.py	finished-no-obelisk	safe: imports counted87 from a given root (counted87 registers a stub)	
+records/runs/20261028-counted-calendars/review-probe-p3_calib_repro.py	error-before-obelisk	safe: imports counted87 from a given root (counted87 registers a stub)	
+records/runs/20261028-counted-calendars/review-probe-p4_t66_fresh.py	error-before-obelisk	safe: imports counted87 from a given root (counted87 registers a stub)	
+records/runs/20261028-counted-calendars/review-probe-p5_four_window_ident.py	error-before-obelisk	safe: imports counted87 from a given root (counted87 registers a stub)	
+records/runs/20261028-counted-calendars/review-probe-p6_count_vs_span.py	error-before-obelisk	safe: imports counted87 from a given root (counted87 registers a stub)	
+records/runs/20261028-counted-calendars/review-probe-p7_burst_arith.py	finished-no-obelisk	safe: imports counted87 from a given root (counted87 registers a stub)	
+records/runs/20261028-counted-calendars/review-probe-p8_c1_power.py	error-before-obelisk	safe: imports counted87 from a given root (counted87 registers a stub)	
+records/runs/20261028-counted-calendars/score87.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-direction-check-run/blind.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-direction-check-run/blinding_check.py	exit-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-direction-check-run/blinding_variants.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-direction-check-run/capture_context.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-direction-check-run/capture_sonnet_template.py	exit-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-direction-check-run/explore.py	exit-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-direction-check-run/explore2.py	exit-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-direction-check-run/explore3.py	exit-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-direction-check-run/format_gate.py	exit-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-direction-check-run/fr_extract.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-direction-check-run/gate.py	exit-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-direction-check-run/mock_reader.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-direction-check-run/reader_call.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-direction-check-run/reads.py	exit-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-direction-check-run/request_check.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-direction-check-run/review-probe-p1_provenance.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-direction-check-run/review-probe-p2_recount.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-direction-check-run/review-probe-p3_sensitivity.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-direction-check-run/review-probe-p4_style_overlap.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-direction-check-run/review-probe-p5_draws.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-direction-check-run/review-probe-p6_wobble_binom.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-direction-check-run/runloop.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-direction-check-run/step0.py	exit-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-direction-check-run/step0c.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-direction-check-run/test_format_gate.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-direction-check-run/test_runner.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-direction-check-run/verdict.py	exit-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-direction-check-run/verify.py	exit-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-first-real-check/errata85.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-first-real-check/review-probe-indep_runs.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-first-real-check/review-probe-probe_badreader.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-first-real-check/review-probe-probe_ownse.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-first-real-check/review-probe-recheck_counts.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-first-real-check/review91-probe-map_survivors.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-first-real-check/review91-probe-steps91.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-first-real-check/review93-probe-probe_dilution.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-first-real-check/review93-probe-probe_dilution_b.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-first-real-check/review93-probe-probe_dilution_diag.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-first-real-check/review93-probe-sim93c.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-first-real-check/review93-probe-thresholds.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-first-real-check/review94-probe-agree_sim.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-first-real-check/review94-probe-guard_sat.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-first-real-check/review94-probe-r1meta.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-first-real-check/review94-probe-toy_verdict.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-first-real-check/review96-probe-pins.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-first-real-check/runs85.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-first-real-check/signtest85.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-first-real-check/signtest85b.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-look-counting-rule/review-probe-probe86_adv.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-look-counting-rule/review-probe-probe86_facts.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-look-counting-rule/review-probe-probe86_indep.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-look-counting-rule/review-probe-probe86_recheck.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-look-counting-rule/review-probe-probe86_runs.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-look-counting-rule/review-probe-probe86_supply.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-look-counting-rule/rule86.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-rate-measurability/predtables89.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261028-rate-measurability/rate89.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/regions.py
+records/runs/20261028-rate-measurability/review-probe-compare.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-rate-measurability/review-probe-form_probe.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-2-a53011/package/src/obelisk/regions.py
+records/runs/20261028-rate-measurability/review-probe-full_rerun.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-2-a53011/package/src/obelisk/regions.py
+records/runs/20261028-rate-measurability/review-probe-geom_probe.py	other	safe: explicit path (absolute worktree path or argument-built stub)	<worktrees>/obelisk-head-2-a53011/package/src/obelisk/regions.py
+records/runs/20261028-rate-measurability/score89.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-second-reader-run/capture_sonnet_template.py	exit-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-second-reader-run/compare.py	exit-before-obelisk	safe: takes SRC argument and registers it as a stub	
+records/runs/20261028-second-reader-run/dry_checks.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-second-reader-run/gate.py	exit-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-second-reader-run/inforce.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-second-reader-run/inputs.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-second-reader-run/make_diff.py	exit-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-second-reader-run/mock_reader.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-second-reader-run/pin_inputs.py	exit-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-second-reader-run/reader_call.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-second-reader-run/reads.py	exit-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-second-reader-run/request_check.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-second-reader-run/review-probe-gate.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-second-reader-run/review-probe-maskdiff.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-second-reader-run/review-probe-recheck.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-second-reader-run/review-probe-results8.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-second-reader-run/runloop.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-second-reader-run/test_r2.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-second-reader-run/test_runner.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-second-reader-run/verdict.py	exit-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-step-classing/dryrun88.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-step-classing/repro88.py	no-report	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-step-classing/review-probe-adv88.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-step-classing/review-probe-adv88b.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-step-classing/review-probe-adv88c.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-step-classing/review-probe-adv88r.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-step-classing/stepclass88.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261028-step-classing/test_stepclass88.py	finished-no-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261029-apply-tc026-027/apply_carriers.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261029-apply-tc026-027/apply_contract_refresh.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261029-apply-tc026-027/apply_ontology.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261029-apply-tc026-027/apply_register_notes.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261029-predictions/check_candidates.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/geometry.py
+records/runs/20261029-real-text-close/pictures/draw_q0.py	STALE	AT RISK (loads loving-vaughan-7a9d78)	<worktrees>/loving-vaughan-7a9d78/package/src/obelisk/__init__.py
+records/runs/20261029-real-text-close/pictures/draw_q1.py	STALE	AT RISK (loads loving-vaughan-7a9d78)	<worktrees>/loving-vaughan-7a9d78/package/src/obelisk/__init__.py
+records/runs/20261029-real-text-close/pictures/raster_q0.py	STALE	AT RISK (loads loving-vaughan-7a9d78)	<worktrees>/loving-vaughan-7a9d78/package/src/obelisk/__init__.py
+records/runs/20261029-real-text-close/pictures/raster_q1.py	STALE	AT RISK (loads loving-vaughan-7a9d78)	<worktrees>/loving-vaughan-7a9d78/package/src/obelisk/__init__.py
+records/runs/20261029-real-text-close/pictures/raster_q2.py	STALE	AT RISK (loads loving-vaughan-7a9d78)	<worktrees>/loving-vaughan-7a9d78/package/src/obelisk/__init__.py
+records/runs/20261029-real-text-close/pictures/raster_q3.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261029-real-text-close/pictures/raster_q4.py	error-before-obelisk	not a package run (no obelisk import reached; none in the file or its local imports)	
+records/runs/20261029-rival-dynamics/rivals_report.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/normalize.py
+records/runs/20261029-rival-dynamics/run_rivals.py	own-src	safe: own checkout (stub or sys.path insert)	<scratch copy>/package/src/obelisk/cells.py

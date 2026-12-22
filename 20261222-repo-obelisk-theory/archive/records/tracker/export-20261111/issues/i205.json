@@ -1,0 +1,29 @@
+{
+  "author": "claude",
+  "body": "Will opened the Claude Code session b7231f99 on 2026-11-13 03:54Z with a message whose first line he wrote himself, \"OBELISK HEAD - theory advancement\", in place of the placeholder line of a prompt the session e13cf057 had rendered for him (ledger row 325); the rest of the message is that rendered prompt, agent-written, word for word, carried by him by hand. Its instructions are read as his direction; its wording is not attributed to him.\n\nTwo open rechecks. (1) C-077, a share that hears the arrival (Obelisk/ArrivalShare.lean, tracker #202): its review's findings 230 to 239 in records/runs/20261111-formal-edition/review.md were applied by the owner and have not been rechecked. (2) The margin record (Obelisk/MarginFacts.lean, tracker #196; records/runs/20261112-margin-bridge/review.md): the last recheck on file, of 18534fae, left five items open (N3, N4 partly; A1 to A3 new); commit 59257abe says it closes them; no reviewer recheck of 59257abe is on file.\n\nFirst deliverable: a short readiness report to Will (what each recheck covers, its inputs at exact commits, who rechecks). The recheck itself runs only after that report: starscream, who did not write either fix, rechecks against the current tip and appends a RECHECK section to each review.md; anything still open goes back to its owner (alpha-trion for the Lean) and is rechecked again.\n\nDone when: both rechecks are on file with verdicts, any remaining items fixed and confirmed closed, results reported to Will, and the records landed on main on his word.",
+  "branch": "claude/head-b7231f99-20261113 (working copy .claude/worktrees/head-b7231f99, cut from main at d6b238ae)",
+  "comments": 0,
+  "createdAt": 1794542349300,
+  "labels": [
+    "review",
+    "lean"
+  ],
+  "note_closed": "2026-11-13: CLOSED with the merge (7c7d7fef on main, pushed): C-077's findings 230 to 239 and the margin record's five items closed on recheck, the three new notes (240, 241, B1) applied and closed.",
+  "note_committed": "COMMITTED 2026-11-13: 769b09a6 on claude/head-b7231f99-20261113 (the recheck sections, the three applied notes and the status lines). Not on main.",
+  "note_finished": "READINESS FINISHED 2026-11-13 UTC (head session b7231f99), records/runs/20261113-head-readiness/READINESS.md section (a), not committed. Ready. C-077: findings 230 to 239 applied in 04cf1716 (the same commit that filed the review), 7 non-review files; none changed on main since; the recheck is git diff 8f9b9596 04cf1716 on those files. Margin record: N3 (two parts), N4 (three parts), A1, A2, A3; 59257abe changes exactly RESULTS.md, RESULTS-2.md and SOURCES.md; the recheck is git diff 18534fae 59257abe on those three. Both prose only, no Lean change; one read-only starscream pass. Not started: waits on Will.",
+  "note_recheck_started": "RECHECKS STARTED 2026-11-13 04:25Z on Will's \"Yes, both\" (ledger dec-20261113-start-rechecks-and-n2-proof; equal to the reply button's label, typed or clicked not shown): starscream, read-only except appending a RECHECK section to each review.md, in the working copy .claude/worktrees/head-b7231f99.",
+  "note_rechecked": "RECHECKED 2026-11-13 by starscream: the head's application of 240, 241 (C-077) and B1 (margin SOURCES.md) closed, RECHECK: 0 open in both review.md files; the four status lines then changed by the head from 'not yet rechecked' to 'found closed on recheck', confirmed by the reviewer as saying no more than the rechecks found. Out of scope, not counted: margin RESULTS.md line 85 still says the Mori reference is 'Abstract of the second read'. All of #205's rechecks are closed; NOT COMMITTED; the issue closes with the merge to main on Will's word.",
+  "note_reviewed": "REVIEWED 2026-11-13 by starscream (rechecks appended to records/runs/20261111-formal-edition/review.md, section 'Recheck of 04cf1716', and records/runs/20261112-margin-bridge/review.md, section 'Recheck of 59257abe'). C-077: all ten (230 to 239) closed; two new notes, 240 (item 4: only item 6 has two mixes at one total rate) and 241 ('above the level it keeps at rest' misreads as the store's level; what is proved is above C = lambda*s_c/k) - RECHECK: 2 open. Margin record: all five (N3, N4, A1 to A3) closed, the N5 cosmetic note addressed; one new note B1 (SOURCES.md header says Mori et al. read in full; SOURCES-2.md row 3 says only through its mathematical basis) - RECHECK: 1 open. The head checked 240 and 241 against C-077 item 5 and capacity_rest/capacity_flat, then applied all three in the reviewer's wording and updated the four stale 'not rechecked' lines (C-077 header, STATUS, panel brief, margin RESULTS-2.md). Not committed. The three applied notes wait on a recheck.",
+  "note_started": "STARTED 2026-11-13 UTC by the head session b7231f99, on the opening message described in the body.",
+  "num": 205,
+  "owner": "head session b7231f99 (integrates; Lean fixes by alpha-trion)",
+  "priority": "p1",
+  "refs": [
+    196,
+    202
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Readiness and rechecks: C-077's wording corrections (formal-edition review findings 230 to 239) and the margin record's five items that 59257abe says it closes",
+  "updatedAt": 1794555300000
+}

@@ -1,0 +1,123 @@
+{
+  "task": "Kernel-certify corrected gross-work accounting theorem",
+  "budget": {
+    "type": "instruction-level wall-clock and soft token target",
+    "wall_clock_minutes": 90,
+    "soft_token_target": 65000,
+    "diagnostic_cutoff_minutes": 70,
+    "observable_token_cutoff_fraction": 0.8,
+    "enforced_by_runtime": false
+  },
+  "observed_times": {
+    "artifact_directory_created_local": "2026-09-20T08:13:24-05:00",
+    "artifact_directory_created_basis": "filesystem birth timestamp; exact subagent start was not exposed",
+    "finished_local": "2026-09-20T08:20:21-05:00",
+    "finished_utc": "2026-09-20T13:20:21Z"
+  },
+  "token_counts": {
+    "reasoning": null,
+    "output": null,
+    "total": null,
+    "status": "unavailable: provider exposed no task-local token counters"
+  },
+  "toolchain": {
+    "lean_version": "4.34.0",
+    "lean_commit": "293d5d0c0c3f3dded4688b3ccd6a33939ac5102b",
+    "lean_platform": "arm64-apple-darwin24.6.0",
+    "mathlib_commit": "5ed2965256430c3649e86755f9576b54eca72435",
+    "mathlib_project": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/mathlib4",
+    "shared_project_writes": false
+  },
+  "commands_and_tests": [
+    {
+      "command": "lean --version",
+      "exit": 0,
+      "purpose": "verify pinned Lean executable"
+    },
+    {
+      "command": "lake env lean /absolute/path/Certificate.lean (initial draft)",
+      "exit": 1,
+      "purpose": "compile",
+      "result": "identified theorem-name, parser, and zero-integrability issues; no result claimed"
+    },
+    {
+      "command": "lake env lean Query.lean",
+      "exit": 1,
+      "purpose": "diagnose unavailable cached integral API names",
+      "result": "confirmed need to prove inverse integral directly from FTC"
+    },
+    {
+      "command": "lake env lean /absolute/path/Certificate.lean (intermediate corrected build)",
+      "exit": 0,
+      "purpose": "kernel compile"
+    },
+    {
+      "command": "./verifier > output 2>&1 (warning-cleanup attempt)",
+      "exit": 1,
+      "purpose": "regression compile",
+      "result": "caught an overaggressive simplification in the witness derivative; repaired before final"
+    },
+    {
+      "command": "./verifier > output 2>&1; cp output VERIFIER_OUTPUT.txt",
+      "exit": 0,
+      "purpose": "final kernel compile, exact statement print, and axiom print",
+      "result": "all nine declarations compiled; output contains no warnings or errors"
+    },
+    {
+      "command": "search Certificate.lean for sorry|admit|native_decide|axiom",
+      "exit": 0,
+      "purpose": "forbidden construct scan",
+      "result": "zero matches"
+    }
+  ],
+  "proof_obligations": {
+    "proved": [
+      "pointwise logarithmic derivative",
+      "finite-interval gross-work identity under explicit integrability",
+      "finite-interval gross-work identity under explicit continuity",
+      "separate no-reopening reduction",
+      "density times gross removal equals productive power",
+      "outward motion with positive productive work witness",
+      "explicit witness cumulative accounting on [0,1]",
+      "inverse-gap one-pass work formula",
+      "inverse-gap last-mile divergence"
+    ],
+    "refuted_or_guarded": [
+      "net displacement alone does not equal gross work when reopening is nonzero",
+      "integrating density over time is not asserted to be total work"
+    ],
+    "open": [],
+    "empirical_claims_certified": false
+  },
+  "axiom_dependencies": {
+    "all_declarations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorryAx": false,
+    "custom_target_axioms": false
+  },
+  "artifacts": [
+    "Certificate.lean",
+    "verifier",
+    "output",
+    "VERIFIER_OUTPUT.txt",
+    "REPORT.md",
+    "TELEMETRY.json"
+  ],
+  "hashes_sha256": {
+    "Certificate.lean": "de60539d7cdbb1655130a105cd6c892fbfb494124c567cd8a65c74646c056625",
+    "verifier": "d1342056ca271c15ff63296c4d67d3f9699f36a2a31e6a6280e4c79596c3af64",
+    "output": "62e1e5871f1df42daa292a4a742fdabe2e46e3ac7f368895ddbfb06352add963"
+  },
+  "blockers": [],
+  "issues_encountered": [
+    "The cached pinned Mathlib API did not expose source-tree helper names integral_inv_of_pos, so the inverse-gap integral was proved directly using the fundamental theorem of calculus.",
+    "A temporary witness simplification failed; the final proof uses an explicit ring normalization and was rerun successfully."
+  ],
+  "diagnostic_mode": {
+    "entered": false,
+    "reason": null
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "author": "claude",
+  "body": "Agent-written (session e13cf057, 2026-11-12), under Will's typed direction to keep advancing the theory substantively. The whole-system record (C-052) proves the resting states are ordered between a least and a greatest and says nothing about runs in time. This piece supplies the time side in discrete steps, in the style of the fixed-places record: for a small enough step the step map of the joined system (places relaxing toward their answer, stores following their law) preserves order; a run that starts below another stays below it; a run from silence rises to the least resting state and a run from the top falls to the greatest; every run is held between those two; and, for the one-patch, one-place memory family, which starts go to the silent state and which to the lit one beyond the single worked example. Candidate encoding; adopts nothing; no law chosen.\n\nDone when: the module builds with no gaps and only the three standard axioms, the results are in a conjecture record with their limits (C-052's limit on runs corrected to match), and all of it is independently reviewed.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794462105000,
+  "labels": [
+    "theory",
+    "lean",
+    "for-will"
+  ],
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-12 (session e13cf057; alpha-trion for the Lean). Obelisk/WholeSystemRuns.lean outside the core build, 188 declarations, no gaps, three standard axioms, rebuilt by the session; check_proofs.py passes on a clean archive of 7e0f00b8. Record theory/conjectures/C-056; C-052's limit on runs, the panel brief's question 8 and the dependency-order page updated. Commits fb233de6 (brief), 3e69132f, 7e0f00b8 on claude/session-e13cf057-20261111. All eight statements of the brief proved: a small enough step keeps order (with examples of failure above the bound); the run from the bottom rises to the least resting state and the run from the top falls to the greatest; every run stays between; the memory family beyond the worked example (two quarters decided, two undecided); directions run separately. Not done: continuous time (the comparison theorem was not attempted).",
+  "note_reviewed": "REVIEWED 2026-11-12 by starscream at 3e69132f (module rebuilt and axiom report rerun; nothing vacuous): pass with changes, findings 101 to 106, none blocking. Corrected in 0d8fac0c; recheck requested, not yet returned. records/runs/20261111-formal-edition/review.md.",
+  "note_reviewed_2": "RECHECK 2026-11-12 by starscream of 0d8fac0c: pass, findings 101 to 106 closed; two small notes (112, 113) applied in 1ba909dc. Written, reviewed and rechecked; still open because nothing is on main.",
+  "note_started": "STARTED 2026-11-12 by session e13cf057 (alpha-trion as subagent).",
+  "num": 170,
+  "owner": "alpha-trion (for session e13cf057)",
+  "priority": "p1",
+  "refs": [
+    "#166",
+    "#165",
+    "theory/conjectures/C-052",
+    "theory/conjectures/C-049",
+    "theory/conjectures/C-051",
+    "records/runs/20261112-whole-system-runs/"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Runs of the whole system: order kept in time, and where runs go (Lean)",
+  "updatedAt": 1794514876369
+}

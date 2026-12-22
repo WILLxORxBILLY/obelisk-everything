@@ -1,0 +1,31 @@
+settler76 (tracker #76) mode calib; HEAD 33c82f90a5483fafd4b69c7cddf36902f723211b; predictions.md sha256 MISSING; predictions last committed: NOT COMMITTED; cwd /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/calib76-empty
+interpreter /Library/Developer/CommandLineTools/usr/bin/python3 3.9.6; this file blob 15d0e07d23eb20c6eb9d393e15221b6faf68d300; TAU_B None TAU_C None
+  input records/runs/20261027-mixed-populations/mixed74.py blob b297c4d9e4af06fa4ba872f4caddce60eb0f0f02
+  input records/runs/20261027-mixed-populations/results74.json blob c491db55cde4429a904af93e189746a8b0645f79
+  input records/runs/20261027-real-motion-scope-v2/pilot64.py blob e63ac53fca35d00d8c75af62c1854eb3eb9af78c
+  input records/runs/20261027-own-target-pilot/own_target_pilot.py blob ba380d1b36597c4e6c73a0b846aa758fb7513206
+  input records/runs/20261027-real-motion-scope-v2/results.json blob 2f6b2f629a0a0d5babb4ee0900243fdc6183c8a7
+  input records/runs/20261027-real-motion-scope/timescale_check.py blob c41f3545b27d62b52f97290bc51b33a611c6f227
+  input records/runs/20261027-real-motion-scope/timescale_check_v2.py blob 28691f0bb1d4f8a00da7df15c26862e8ad62b0e3
+  input records/runs/20261027-real-motion-scope/timescale_check_v4.py blob fd4496149fce70a0eb6b466e3c87baa76384e7bc
+  input records/runs/20261024-ident-protocol/lik.py blob c94086e7cf8a2196a26cf44cfcc3c88862ce0fd0
+  package/src/obelisk/flow.py blob e95d53385ea6eb571e0125c9be2942e166bf2432
+  package/src/obelisk/regions.py blob 6fff659ebe704bba39d8c3894413a87f3fdc4867
+  package/src/obelisk/polar.py blob d218bc27c52077b4583e5d2f60982eb0e2dce29e
+  package/src/obelisk/cells.py blob d38ca69ad3b97061ff13a48ad431b359b4fdc794
+  package/src/obelisk/geometry.py blob bfa15e79a74705b54721d3e7c8393cfcbe3d05da
+  package/src/obelisk/worlds/flow_world.py blob f2e499c779e52bb0fc5468ef9b4da5a608c118cf
+  obelisk.flow resolves to /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/package/src/obelisk/flow.py
+  sector cache /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/records/runs/20261027-ident-test-v5/work/sector_cache.json git hash-object 5ec09901ab5199ccddd8946c2c515a40c839dfb9
+  uncommitted in the inputs and the run folder: ?? records/runs/20261027-settler-test/
+calibration stands 2000 (keys cal76, (200000, 202000)), wall 187 s
+  db tent: passing 615; 2.5% threshold 11.5078; quantiles 10/50/90/97.5/99% -1.723 1.452 6.403 11.167 13.617
+  db sector: passing 800; 2.5% threshold 16.7693; quantiles 10/50/90/97.5/99% -0.278 2.795 9.548 16.769 23.351
+  db sweep: passing 1935; 2.5% threshold 15.1881; quantiles 10/50/90/97.5/99% -3.593 1.465 8.904 15.148 18.714
+  dc tent: passing 615; 2.5% threshold 2.3905; quantiles 10/50/90/97.5/99% 0.000 0.000 0.862 2.336 3.206
+  dc sector: passing 800; 2.5% threshold 3.8206; quantiles 10/50/90/97.5/99% 0.000 0.004 2.036 3.821 5.096
+  dc sweep: passing 1935; 2.5% threshold 2.1286; quantiles 10/50/90/97.5/99% 0.000 0.000 0.814 2.116 3.636
+FROZEN CANDIDATES: TAU_B = 16.769278727174427  TAU_C = 3.820551696331936
+  tent: passing 615 (three kept windows 468); above TAU_B 4, above TAU_C 4, either 8 (1.3%)
+  sector: passing 800 (three kept windows 797); above TAU_B 20, above TAU_C 20, either 40 (5.0%)
+  sweep: passing 1935 (three kept windows 1379); above TAU_B 35, above TAU_C 18, either 51 (2.6%)

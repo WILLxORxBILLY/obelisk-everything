@@ -1,0 +1,5 @@
+cwd: /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011
+command: ["/Library/Developer/CommandLineTools/usr/bin/python3", "-I", "-B", "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/.github/scripts/claims_register.py", "check"]
+theory/CLAIMS.jsonl is stale: run python3 .github/scripts/claims_register.py build
+
+status: known; exit_code: 1; reason: KNOWN STATE, not a pass of plain check: register stale, accepted because the register file is byte-identical to the pinned sha256 586b3f8ac46101f10e2b5d34fa0d57d8f3fc6027550e792c27b8194b5b7bbb6d, the statement snapshot matches and every citation resolves; at that pin the staleness is hand notes (tc_applied, tc_note) the builder never writes and carrier lines with dated notes, which the builder refuses (tracker #68); build forbidden until tracker #48

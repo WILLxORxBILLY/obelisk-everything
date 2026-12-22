@@ -1,0 +1,28 @@
+{
+  "author": "claude",
+  "body": "Agent-written (Claude Code session e13cf057, 2026-11-11). From AGENDA.md item 5.\n\nQuestion: with a field that falls off with separation from what sits inside, how much of the inside can places outside learn from their readings? Cheapest test first (synthetic numbers only, exact arithmetic): the rank of the matrix of readings at m outside places against k inside points. Then a Lean statement of what the readings determine, each field form labelled with its hypothesis and test (Will's inclusion bar). No field built from lines through A (W-091). The field is not activation (W-055).\n\nDone when: the test result is recorded; the Lean statement builds with no sorry and a clean axiom report, or is recorded as open with the reason; starscream review on file; results in records/runs/20261111-lattice-and-law/.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794419663000,
+  "labels": [
+    "theory",
+    "lean",
+    "dynamics"
+  ],
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-11 (session e13cf057), partly. Not committed. Obelisk/FieldReadings.lean: an inside with no negative weights is never invisible; with signed weights any m places have a blind spot (counting); places all in one upright plane through the axis cannot tell an inside from its mirror image. Test tests/t3_field.py (exact): weights recovered when places >= inside points and positions known; positions too, locally, with several directions. NOT proved in Lean: that readings determine the weights in general (open). Axiom report clean (17 declarations).",
+  "note_reviewed": "REVIEWED 2026-11-11 by starscream: pass with changes (review.md). Fixes applied: the mirror result restated as necessary only (not all in one upright plane), mirror_ne stated as label by label.",
+  "note_started": "STARTED 2026-11-11 by session e13cf057 on branch claude/session-e13cf057-20261111.",
+  "note_status": "2026-11-11: reviewed (pass with changes), fixes applied; the general recovery statement is still open; not committed.",
+  "num": 145,
+  "owner": "session e13cf057 (alpha-trion role)",
+  "priority": "p2",
+  "refs": [
+    "records/runs/20261111-seal/AGENDA.md",
+    "records/runs/20261111-lattice-and-law/"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "The field from what sits inside the cone: how much the outside can recover (AGENDA 5)",
+  "updatedAt": 1794514876369
+}

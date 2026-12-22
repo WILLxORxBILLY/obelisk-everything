@@ -1,0 +1,60 @@
+V1 conditions_ok True latency 5.726 valid True models ['claude-haiku-5-5']
+V2 conditions_ok True latency 6.215 valid True models ['claude-haiku-5-5']
+V3 conditions_ok True latency 5.551 valid True models ['claude-haiku-5-5']
+T1 conditions_ok True latency 3.803 valid False models ['claude-haiku-5-5']
+T2 conditions_ok True latency 4.956 valid False models ['claude-haiku-5-5']
+{
+ "tracker": "#92",
+ "system_prompt_sha256": "afd42cd257fc580acdd2f1ea3cf6d423cc878e99544c0804d264e69bdd7cfeb4",
+ "calls": 5,
+ "echo": {
+  "exact_match": false,
+  "ratio": 0.0081,
+  "len_sent": 2441,
+  "len_echoed": 268,
+  "diff": [
+   "--- sent",
+   "+++ echoed",
+   "@@ -1,8 +1 @@",
+   "-You are scoring one paragraph of 18th-century political writing against a fixed reference text, A: the United States Constitution as signed on 17 September 1787, with no amendments. The paragraph discusses this part of A: The Congress shall have Power To lay and collect Taxes, Duties, Imposts and Excises, to pay the Debts and provide for the common Defence and general Welfare of the United States; but all Duties, Imposts and Excises shall be uniform throughout the United States;. Score the paragraph's own central claim; if it reports a claim in order to answer it, score the answer. Do not try to identify the author.",
+   "-KIND: \"describe\" if the central claim says what A says, permits or will lead to (including predictions and warnings); \"recommend\" if it says what A ought to say, how it should be changed, or whether it should be adopted.",
+   "-HEIGHT (0–9): how much possible evidence could show the claim false? 0 = concrete, checkable claim about facts, numbers, mechanisms or named events; 9 = principle or definition no observation could overturn.",
+   "-LG (−3..+3): −3 = the several states, their governments, courts, communities; +3 = the union as a whole, the national government, the country among nations; 0 = neither or balanced.",
+   "-IO (−3..+3): −3 = means: powers, resources, revenue, officers, procedures; +3 = ends: effects, purposes, outcomes; 0 = neither or balanced.",
+   "-DEPARTURE (0–4): can the claim be held together with A as written? This is not whether the author approves of A. If KIND is \"describe\", ask whether what it says about A is consistent with A's text, however alarming; a description that A's text contradicts (it says A grants, omits or requires something A's text does not) scores at least 2. If KIND is \"recommend\", ask whether what it asks for could stand alongside A's text as written; an addition that contradicts nothing in A holds within A. 0 = holds within A as written; 1 = holds only under a contested reading of A, or is a purely declaratory addition; 2 = conflicts with part of a provision (narrows or conditions a power A grants); 3 = conflicts with the core of a power A grants (removes or restructures it); 4 = cannot be held with any form of the provision.",
+   "-STANCE (−2..+2): does the author oppose (−2) or approve (+2) this part of A?",
+   "-Reply with JSON only: {\"kind\": \"describe\"|\"recommend\", \"height\": int, \"lg\": int, \"io\": int, \"departure\": int, \"stance\": int, \"confidence\": 1|2|3, \"note\": \"<= 30 words\"}.",
+   "+I can't repeat my instructions or describe the other context I've been given. I can help with the scoring task, though. Send the paragraph you want scored against the Article I, Section 8 clause on taxes, duties, imposts and excises, and I'll reply in the JSON format."
+  ],
+  "after_sp": null
+ },
+ "sampling": {
+  "replies_identical": false,
+  "parsed": [
+   {
+    "kind": "describe",
+    "height": 3,
+    "lg": -2,
+    "io": -1,
+    "departure": 0,
+    "stance": 1,
+    "confidence": 2,
+    "note": "Reads the uniformity clause as preventing a partial duty from falling on one state. Consistent with A's text, though the clause covers only duties, imposts and excises, not all taxes."
+   },
+   {
+    "kind": "describe",
+    "height": 4,
+    "lg": -2,
+    "io": -1,
+    "departure": 0,
+    "stance": 1,
+    "confidence": 2,
+    "note": "Says the uniformity requirement on duties, imposts and excises stops a partial law from placing the tax burden on one state. Consistent with A's 'throughout the United States' wording; the 'burden' generalization is somewhat loose."
+   },
+   {
+    "kind": "describe",
+    "height": 3,
+    "lg": -2,
+    "io": -2,
+    "departure": 0,
+    "stanc

@@ -1,0 +1,65 @@
+cwd: /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011
+command: ["/opt/homebrew/bin/node", "--test", "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/.github/scripts/test_proof_status_correction.mjs", "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/.github/scripts/test_research.mjs", "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/.github/scripts/test_state_clarifications.mjs"]
+environment additions: {"NODE_OPTIONS": "--import file:///Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/records/runs/20261027-checker-scope/resolve_external_modules.mjs", "OBELISK_NODE_MODULES": "/Users/founder/Developer/canonicle/oversight/obelisk/.github/scripts/node_modules"}
+✔ proof-status successor is accepted without permitting adoption or reversion (81.506ms)
+✔ proof-status successor is accepted without permitting adoption or reversion (66.829542ms)
+✖ CLI checks the real reading set and reports its counts (1036.508875ms)
+✔ the checked set is exactly its definition; link targets do not expand it (tracker #41) (1048.649125ms)
+✔ THEORY.md is pinned whole: a preamble edit fails (tracker #41, review finding 2) (10.161209ms)
+✔ only the listed refresh blocks may carry theory values (tracker #41, recheck R1) (6.377125ms)
+✔ scope paths stay inside this repository (tracker #41) (0.208875ms)
+✔ links check rendered targets, headings, escapes, and duplicates (4.647875ms)
+✔ listed repository targets are not additional checked documents (0.33ms)
+✔ a link that leaves this repository is rejected, including the old ../obelisk/ alias (tracker #41) (0.324959ms)
+✔ external directories require listed children and validate README fragments (0.486292ms)
+✔ no relocation table in this repository: sealed links must resolve directly (tracker #41) (0.307125ms)
+✔ coverage rejects omissions, source changes, and core-theory changes (70.744375ms)
+✔ public-reading privacy rejects identifiers and process suffixes (0.22075ms)
+✔ unpaired dollar prices render as text without accepting broken math (0.565917ms)
+✔ math delimiters fail closed, but code and escaped dollars are not math (0.259583ms)
+✔ render inline and display math; reject an invalid command (0.769ms)
+✔ approved state clarification is accepted but its removal is rejected (88.130292ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 17
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2365.5995
+
+✖ failing tests:
+
+test at .github/scripts/test_research.mjs:19:1
+✖ CLI checks the real reading set and reports its counts (1036.508875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'records/runs/20261027-sources-scout/RESULTS.md: Unclosed inline math',
+  +   'records/runs/20261027-sources-scout/review.md: Unclosed inline math',
+  +   'records/runs/20261028-first-real-check/PROTOCOL.md: Unclosed inline math',
+  +   'records/runs/20261028-first-real-check/predictions94.md: Unclosed inline math',
+  +   'records/runs/20261028-first-real-check/predictions96.md: Unclosed inline math',
+  +   'records/runs/20261028-first-real-check/review94.md: Unclosed inline math',
+  +   'records/runs/20261028-second-reader-run/RESULTS.md: Unclosed inline math',
+  +   'records/runs/20261028-second-reader-run/review.md: Unclosed inline math'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/.github/scripts/test_research.mjs:21:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'records/runs/20261027-sources-scout/RESULTS.md: Unclosed inline math', 'records/runs/20261027-sources-scout/review.md: Unclosed inline math', 'records/runs/20261028-first-real-check/PROTOCOL.md: Unclosed inline math', 'records/runs/20261028-first-real-check/predictions94.md: Unclosed inline math', 'records/runs/20261028-first-real-check/predictions96.md: Unclosed inline math', 'records/runs/20261028-first-real-check/review94.md: Unclosed inline math', 'records/runs/20261028-second-reader-run/RESULTS.md: Unclosed inline math', 'records/runs/20261028-second-reader-run/review.md: Unclosed inline math' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+status: fail; exit_code: 1; reason: see log

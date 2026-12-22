@@ -1,0 +1,36 @@
+{
+  "author": "claude",
+  "body": "Agent-written (session e13cf057, 2026-11-12), third record of the sequence proposed under tracker #182, on Will's typed direction (ledger dec-20261112-promote-2am-results-to-formal-records). From the thought-experiment session's entries 2.4 and 3.4 and its hand-off brief (B1, B2, B4; branch at 05d82a34, not merged), with a general statement added by this session and checked numerically in a flat slice and round the axis (records/runs/20261112-twoam-promotion/numerics/conserving.log). Three ways a patch's reply can reach the places that fed it: heard in full with each place counted as one unit (largest value of the round trip (N + 1)/2 times the share, places over patches, growing with the fineness); per unit of surface (C-057 and C-067: one half in a flat slice; C-059: no bound round the axis); shared out among the places that fed the patch (the round trip conserves: largest value exactly the share, for any lossless medium in which every cell receives something, in a flat slice and round the axis alike, so a threshold of gain times share equal to one that does not move as the surface is divided). To prove these, the switch under the shared-out reply in both ways of weighting places, the bounds for an uneven share, and, if within reach, what the shared-out reply does to the cone with stores (a level sending comes back level at every split). Candidate encoding; adopts nothing; no way of counting and no reply is chosen for the theory.\n\nDone when: the module builds with no gaps and only the three standard axioms, the results are in conjecture record C-070 with their limits (the limits of C-059 and C-061 corrected to match), and all of it is independently reviewed.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794505353000,
+  "labels": [
+    "theory",
+    "lean",
+    "for-will"
+  ],
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-12 (session e13cf057; alpha-trion for the Lean). Obelisk/ReplyCount.lean outside the core build, 79 declarations by scan (59 named), no gaps, three standard axioms, no native_decide, rebuilt by the session; check_proofs.py passes on a clean archive of b66ae642. Record theory/conjectures/C-070; limits of C-058, C-059 and C-061, the mapping, the panel brief, the dependency-order page and STATUS updated. Commits 3d562b6e (brief), 2a251be1, b66ae642 on claude/session-e13cf057-20261111. Proved: with a patch's reply shared out among the places that fed it, the round trip's largest value is exactly the share for any lossless medium and any positive place weights, so a lit state exists exactly when gain times share exceeds one, in a flat slice and round the axis at every split; bounds for a share that varies by cell; heard in full with unit places at an even split, exactly the values (n + 1)/2 and (n + 2)/4, the unit table being n times C-057's plus one half on the diagonal; for any lossless medium in the unit count the largest value is at least places over cells; the three thresholds side by side, and round the axis a lit state under the reply per unit of surface where none exists shared out; with stores under the shared-out reply a level sending is returned level at every split and the level resting states are the one-place family's with the full gain, fold at 1 + 2 sqrt(loss/uptake), on both lattices. Corrected: the session's brief misstated C-057's table (1/(4n) everywhere, not 1/4); two hypotheses of the brief were not needed. Not proved: the unit-count bracket for a share that varies by cell; a store counting total arrivals under the shared-out reply; resting states that are not level and runs under it. Not run: independent review (requested).",
+  "note_reviewed": "REVIEWED 2026-11-12 by starscream at 2a251be1: pass with changes, findings 187 to 191. Corrected in aa298e5d. RECHECKED 2026-11-12 at aa298e5d: pass, findings 187 to 191 closed; one note (198: qualify 'shared out' at its first use in STATUS and the dependency page) applied in c0adee7a. records/runs/20261111-formal-edition/review.md.",
+  "note_started": "STARTED 2026-11-12 by session e13cf057 (alpha-trion as subagent). Brief committed in 3d562b6e.",
+  "num": 185,
+  "owner": "alpha-trion (for session e13cf057)",
+  "priority": "p1",
+  "refs": [
+    "#182",
+    "#181",
+    "#173",
+    "#175",
+    "theory/conjectures/C-067",
+    "theory/conjectures/C-059",
+    "theory/conjectures/C-061",
+    "theory/conjectures/C-057",
+    "theory/conjectures/C-058",
+    "records/runs/20261112-reply-count/",
+    "claude/thought-experiments-5ad750 at 05d82a34 (HANDOFF.md B1, B2, B4)"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "The reply's count: heard in full, per unit of surface, or shared out (Lean)",
+  "updatedAt": 1794514876369
+}

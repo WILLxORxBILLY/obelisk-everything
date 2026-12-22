@@ -1,0 +1,31 @@
+R2 gate records 12 ; anchors 12 ; items ['v1']
+G0 recomputed from gate_key ranges:  FAIL ; out of range: [('const-p025', 2, '0')]
+R1 G0 recomputed the same way: PASS
+anchor       exp   R1 dep R2 dep R1 h  R2 h  R1 out R2 out
+aoc-p03      >=2   2      3      6     8     695    129   
+aoc-p08      >=2   3      4      5     7     817    117   
+aoc-p19      >=2   3      4      3     8     595    111   
+aoc-p21      >=2   3      3      4     6     827    141   
+bor-p02      0-2   2      1      1     8     918    133   
+bor-p07      0-2   2      1      4     8     929    116   
+bor-p10      0-1   1      1      2     8     623    130   
+const-p004   0     0      0      1     9     621    99    
+const-p025   0     0      2      2     8     134    120   
+const-p036   0     0      0      7     8     551    101   
+const-p042   0     0      0      1     8     562    111   
+const-p067   0     0      0      2     9     479    97    
+R2 heights [6, 7, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9] ; R1 heights [1, 1, 1, 2, 2, 2, 3, 4, 4, 5, 6, 7]
+R2 output tokens median 116.5 range 97 141 ; R1 anchors median 622.0
+conditions false anywhere: none ; conditions_ok all: True ; request_check reasons: {()} ; diffs kept: False
+outcomes {'read'} ; attempts {1}
+settings recorded: {('padded-countdown', 15000000)}
+date lines {'2026-10-28'} ; versions {'2.1.311'} ; init model {'claude-sonnet-5-5'} ; modelUsage {('claude-sonnet-5-5',)} ; apiKeySource {'none'}
+rate-limit status {'allowed'} ; overage in use {False} ; five-hour [0.16] ; seven-day [0.18]
+notional cost 0.078179 ; input tokens per call [1507, 1515, 1518, 1537]
+first call alone: first end 2026-10-28T23:18:05.348Z ; second start 2026-10-28T23:18:05.351Z
+const-p025 R2 note: Proposes the taxing clause minus the capitation/direct-tax apportionment sentence. Omitting it conflicts with part of A's conditions on the power; the rest matches A, so approval of the power is implied.
+stopped-run files unchanged: True
+stopped call item gate:v1:x0630 ; same session id reused in the new log: False
+calls_spent (capture + stopped) 2 ; + gate records 12 = total 14
+clock counted s 17.016 ; run-2 batches [(1, 2.66), (11, 7.383)]
+stops.jsonl exists: False

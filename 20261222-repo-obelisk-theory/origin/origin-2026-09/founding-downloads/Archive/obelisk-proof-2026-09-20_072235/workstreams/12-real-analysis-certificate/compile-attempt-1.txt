@@ -1,0 +1,90 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Certificate.lean:23:49: error: unsolved goals
+case e'_8
+q0 k t : ℝ
+⊢ (fun t => q0 * Real.exp (-(k * t))) = fun y => q0 * Real.exp (-(k * id y))
+
+case e'_9
+q0 k t : ℝ
+⊢ -(k * q0 * Real.exp (-(k * t))) = -(k * q0 * Real.exp (-(k * id t)))
+Certificate.lean:29:38: error: unsolved goals
+case e'_5
+q0 k : ℝ
+hk : 0 < k
+⊢ 𝓝 0 = 𝓝 (q0 * 0)
+Certificate.lean:39:50: warning: Variable name `hq0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hq0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Certificate.lean:41:41: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [requiredCost, gap, Real.exp_neg, div_eq_mul_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Certificate.lean:47:45: error: unsolved goals
+case e'_8
+c q0 k t : ℝ
+hq0 : q0 ≠ 0
+⊢ (fun s => c * q0⁻¹ * Real.exp (k * s)) = fun y => c * q0⁻¹ * Real.exp (k * id y)
+
+case e'_9
+c q0 k t : ℝ
+hq0 : q0 ≠ 0
+⊢ k * c * q0⁻¹ * Real.exp (k * t) = k * c * q0⁻¹ * Real.exp (k * id t)
+Certificate.lean:71:38: warning: Variable name `hp0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Certificate.lean:85:51: warning: `Filter.EventuallyLE.inter` has been deprecated: Use `Filter.EventuallySubset.inter` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.inter` to `EventuallySubset.inter x`).
+Certificate.lean:85:27: error: Invalid field notation: Function `EventuallyLE.inter` does not have a usable parameter of type `EventuallyLE ...` for which to substitute `EventuallyLE.rfl`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+Certificate.lean:89:11: warning: `Set.diff_eq` has been deprecated: Use `Set.sdiff_eq` instead
+Certificate.lean:89:4: error: Type mismatch: After simplification, term
+  h'
+ has type
+  μ (s ∩ tᶜ ∩ s) ≤ μ (s ∩ tᶜ ∩ t)
+but is expected to have type
+  μ (s ∩ tᶜ) = 0
+'ObeliskContinuous.gap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.gap_hasDerivAt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ObeliskContinuous.gap_tendsto_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ObeliskContinuous.requiredCost_gap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.requiredCost_gap_hasDerivAt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ObeliskContinuous.bayes_odds_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.odds_threshold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.ae_subset_iff_all_inter_measure_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

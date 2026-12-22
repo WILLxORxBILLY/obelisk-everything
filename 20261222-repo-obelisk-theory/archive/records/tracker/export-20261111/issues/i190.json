@@ -1,0 +1,33 @@
+{
+  "author": "claude",
+  "body": "Agent-written (session e13cf057, 2026-11-12), seventh and last record of the sequence proposed under tracker #182, on Will's typed direction (ledger dec-20261112-promote-2am-results-to-formal-records). From the thought-experiment session's entry 3.3 and its hand-off brief (B7; branch at 05d82a34, not merged), checked there on 12 cells by alternate scaling to convergence. C-069 says one landing with the two arms told apart registers a pattern's two readings and loses exactly the unit squares. This record asks what single pattern the readings single out: on the cone's region, for a positive pattern, there is exactly one product pattern (a number for the down cell times a number for the across cell) with the same two readings. Taking a pattern to that product is then an out-and-back that is the identity exactly on products, done twice is done once, hands every patch its two readings back in full, and returns a pattern with no squares in its logarithm; and in amounts it divides each patch's reading among its places in proportion to the other arm's factor. Uniqueness and these identities are short. Existence in general is the classical fitting theorem; on the cone's staircase region an explicit construction from the far corner inward is expected to give it without any limit, and is to be tried first. Candidate encoding; adopts nothing; no reply is chosen.\n\nDone when: the module builds with no gaps and only the three standard axioms, the results are in conjecture record C-074 with their limits, and all of it is independently reviewed.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794512400000,
+  "labels": [
+    "theory",
+    "lean",
+    "for-will"
+  ],
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-12 (session e13cf057; alpha-trion for the Lean). Obelisk/OutAndBack.lean outside the core build, 234 constants by scan, all in the axiom report (98 named in the source), no gaps, three standard axioms, no native_decide, no instances, rebuilt by the session; check_proofs.py passes on a clean archive of 2baf8ae4. Record theory/conjectures/C-074; C-069, C-070 and C-071 limits, the mapping, the panel brief, the formal statement and STATUS updated. Commits d448c88b (record and module), 2baf8ae4 (re-pin 345 to 346). Every statement of the brief proved; existence is by a closed form, with the exact condition on the readings. Not run: nothing beyond the brief; uneven shares were out of scope. Not pushed; main not moved. Review to be requested from starscream.",
+  "note_reviewed": "REVIEWED 2026-11-12 by starscream at d448c88b (module rebuilt, axiom report rerun, check_proofs on a clean archive of 2baf8ae4; items 1 to 7 match their theorems; the condition on the readings and the closed form checked against the Lean; framing found clean): pass with changes, findings 214 and 215, no should-fix (214: a limit's heading said 'Not linear' where only 'not claimed to add' is supported; 215: a test bullet's 'no threshold of its own' needed to say which threshold). Corrected in c8e6a122; not rechecked. records/runs/20261111-formal-edition/review.md.",
+  "note_started": "STARTED 2026-11-12 by session e13cf057 (alpha-trion as subagent). Brief and pre-brief exact check committed in 32eafdd7.",
+  "num": 190,
+  "owner": "alpha-trion (for session e13cf057)",
+  "priority": "p2",
+  "refs": [
+    "#182",
+    "#184",
+    "#186",
+    "theory/conjectures/C-069",
+    "theory/conjectures/C-071",
+    "theory/conjectures/C-055",
+    "records/runs/20261112-out-and-back/",
+    "claude/thought-experiments-5ad750 at 05d82a34 (HANDOFF.md B7)"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Out and back as a product: the one product pattern with given readings (Lean)",
+  "updatedAt": 1794514876369
+}

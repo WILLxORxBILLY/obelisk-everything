@@ -1,0 +1,98 @@
+{
+  "worker": "05-allocation",
+  "task": "conditional resource-allocation-to-geometric-gap transition",
+  "observed_start_utc": "2026-09-20T12:27:55Z",
+  "observed_end_utc": "2026-09-20T12:35:42Z",
+  "observed_start_local": "2026-09-20T07:27:55-0500",
+  "observed_end_local": "2026-09-20T07:35:42-0500",
+  "budget": {
+    "wall_clock_instruction_minutes": 70,
+    "soft_token_target": 40000,
+    "provider_hard_cap_claimed": false,
+    "token_count": null,
+    "token_count_status": "unavailable: no public token counter was exposed to this worker",
+    "diagnostic_mode_entered": false,
+    "diagnostic_trigger_reason": null
+  },
+  "sources_read": [
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/SOURCE_CONTRACT.md",
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/INTEGRATION_CANDIDATE.md",
+    "/Users/founder/exports/obelisk-proof-followup-2026-09-19/proof.md (targeted search results)",
+    "/Users/founder/exports/obelisk-proof-followup-2026-09-19/audit.md",
+    "/Users/founder/exports/obelisk-proof-followup-2026-09-19/check_proof.py",
+    "/Users/founder/.hermes/skills/research/source-faithful-editing/references/proof-closure-and-lossy-abstraction.md",
+    "/Users/founder/.hermes/skills/research/source-faithful-editing/references/semantic-geometry-and-limits.md"
+  ],
+  "commands_and_tests": [
+    {
+      "command": "date -u +%Y-%m-%dT%H:%M:%SZ && date +%Y-%m-%dT%H:%M:%S%z",
+      "exit_code": 0,
+      "result": "captured observed start timestamps"
+    },
+    {
+      "command": "python3 check_model.py",
+      "exit_code": 1,
+      "result": "initial version blocked because system Python lacked sympy; no verification artifact claimed from this run"
+    },
+    {
+      "command": "command -v python; command -v python3; conditional Hermes-venv probe",
+      "exit_code": 0,
+      "result": "system python3 found; no usable task-local sympy interpreter found"
+    },
+    {
+      "command": "python3 check_model.py",
+      "exit_code": 0,
+      "result": "117 checks passed; wrote verification.json"
+    },
+    {
+      "command": "python3 -c <artifact consistency assertions>",
+      "exit_code": 0,
+      "result": "verification status passed, check_count 117, report size 32239 bytes, all 10 required theorem/distinction terms present"
+    },
+    {
+      "command": "date -u +%Y-%m-%dT%H:%M:%SZ && date +%Y-%m-%dT%H:%M:%S%z",
+      "exit_code": 0,
+      "result": "captured observed end timestamps"
+    }
+  ],
+  "artifacts_written": [
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/05-allocation/REPORT.md",
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/05-allocation/check_model.py",
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/05-allocation/verification.json",
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/05-allocation/TELEMETRY.json"
+  ],
+  "proof_obligations": {
+    "proved": [
+      "strictly concave heterogeneous quadratic choice yields exact monotone own/group return allocation comparative statics",
+      "full effort distributions are monotone under the type-preserving coupling; no representative-agent assumption is required",
+      "binary entropy-regularized individual/locale choice yields heterogeneous logistic focal shares and a zero-sensitivity floor",
+      "with explicitly increasing external alternatives and separately specified gap opening, the positive gap has exactly one shrink-to-expand reversal and converges to explicit q_star when stated conditions hold",
+      "a <= k*S_inf is the sharp contrast for loss of a positive asymptotic gap in the entropy model",
+      "fixed-alternative autonomous scalar locally Lipschitz dynamics cannot reverse direction across an equilibrium",
+      "the independent lagged two-state system reverses iff B>0 for the specified inherited-allocation initial state, with a sharp strict-positivity bound",
+      "instantaneous expansion requires outward drift to exceed gross inward output; the matched-state threshold is necessary and sufficient",
+      "same-ideal relocation, other-ideal relocation, endorsement, focal effort, gross output, retention, and geometric gap are mathematically distinct"
+    ],
+    "refuted_or_shown_not_to_follow": [
+      "lower perceived return alone entails geometric decay",
+      "support loss alone entails geometric gap expansion",
+      "falling current output erases achieved progress without an outward/destructive mechanism",
+      "focal effort loss identifies abandonment of the ideal or the destination of resources",
+      "fixed alternatives plus instantaneous scalar allocation can produce a shrink-then-expand reversal"
+    ],
+    "open": [
+      "empirical validity and calibration of the choice objectives, perceived returns, work density, opening process, adjustment lag, and gap measurements",
+      "universal application beyond the explicitly declared admissible models",
+      "author ratification of any proposed constitutive equation"
+    ]
+  },
+  "issues": [
+    {
+      "issue": "sympy was unavailable under /usr/bin/python3",
+      "resolution": "rewrote the checker to use only the Python standard library and reran successfully",
+      "blocking": false
+    }
+  ],
+  "external_writes_outside_assigned_directory": false,
+  "verification_scope": "Formula, finite, and numerical trajectory checks only; not a proof-assistant certificate and not empirical validation."
+}

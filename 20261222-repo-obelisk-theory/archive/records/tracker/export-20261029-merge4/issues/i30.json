@@ -1,0 +1,30 @@
+{
+  "author": "claude",
+  "body": "Will (2026-10-26): find work autonomously. Closes #20 review F6 ('clusters untested beyond one start') and extends protocol C11 (72 starts, no push-apart) beyond the protocol's starts. Under W-030 (declared synthetic law, test worlds only), tent/sector/sweep: (1) union gap vs separation angle for same-height same-distance pairs over a grid of (r, h); (2) asymmetric pairs (different heights and distances); (3) azimuthal gradient sign at 60 deg as the second method; (4) 3-4 cell runs to landing: does any pair meet (separation below a threshold) before landing? Deliverable records/runs/20261026-attraction-map/ (PACKET.md, scan.py, outputs). Nothing adopted.\n\nDone when: committed on claude/research-packet-905ad9, starscream has reviewed, lead merges on Will's word.",
+  "branch": "claude/research-packet-905ad9",
+  "comments": 0,
+  "createdAt": 1793030000000,
+  "labels": [
+    "research",
+    "dynamics"
+  ],
+  "note": "2026-10-26: draft committed f239300. T1 PROVED for any two cells under tent, sector and sweep: the union volume is non-decreasing in their angular separation on [0, 180 deg] (every slice is star-shaped about the axis with a radial function symmetric about the cell's azimuth and non-increasing away from it; superlevel sets are centred arcs; the overlap of two centred arcs is non-increasing in the angle between their centres; layer-cake). Explains protocol C11 72/0. Scans: 0 push-apart steps in 1,275 (symmetric) + 2,040 (asymmetric); flow.velocity sideways component toward the neighbour in all 24 cases at 60 deg; unimodality check 5,400/0. S4 (four-cell runs to landing) still running; packet to be completed with it.",
+  "note2": "2026-10-26: final at 7d160bc. S4 three-cell runs: the close pair (12.5 or 1.2 deg apart) merges onto one point and descends together; S5: the closing happens before any coverage, with or without a third cell; S6: at height 0.6 distance 2.0 pairs starting up to 30 deg apart end coincident under sector, tent and sweep, 40 deg ends at 20-26 deg. Clusters do form under the law for close starts; #20's 'cells land first' withdrawn as general. Set review with #31, #32.",
+  "note_merge": "2026-10-26: merged to main by the head on Will's word (\"Yes, merge the three research packets (#30, #31, #32) with the later-results notes to main and close their tracker issues.\"). main = 71633ed (branch claude/research-packet-905ad9 at 880a587 rebased onto 6da74b2, plus the head's commit appending #31 section 3's notes to packets #16, #17, #20). Starscream set review pass with changes, all required errata applied. Nothing adopted.",
+  "num": 30,
+  "owner": "researcher",
+  "priority": "p2",
+  "refs": [
+    "#20",
+    "#24 C11 C12",
+    "#28",
+    "W-030",
+    "7d160bc",
+    "records/runs/20261026-attraction-map/PACKET.md"
+  ],
+  "review": "starscream 2026-10-26 (set review with #31, #32): pass with changes, F1-F7 required, F8-F10 advisory. Applied by the owner at 880a587 (records/runs/20261026-research-packet-review/errata-applied.md): overlap formula capped; expected result stated first; 'clusters form' reworded to 'close pairs meet before landing' with the post-contact motion attributed to the package convention; thresholds 30-40 deg (sector), 25-40 deg (tent, sweep); #20's picture sentence, not W3, is what changes. Awaiting Will's word to merge.",
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Attraction map: do two cells ever push apart? Many starts, asymmetric pairs, small multi-cell runs",
+  "updatedAt": 1793060000000
+}

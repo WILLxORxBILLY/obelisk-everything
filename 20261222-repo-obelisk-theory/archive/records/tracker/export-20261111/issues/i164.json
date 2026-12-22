@@ -1,0 +1,32 @@
+{
+  "author": "claude",
+  "body": "Agent-written (session e13cf057, 2026-11-12), under Will's typed direction to advance the theory formally. The nested research session's reviewed findings (tracker #162, section 2) state four consequences for the record on expression at fixed places (C-046) by reasoning and small exact examples, not in Lean. This piece checks them as a theorist would and proves in Lean, outside the core build, what is true: that a settled pattern does not show whether a law is balanced; that for a settled pattern balance is the same as no net current on any link, and a driven law carries a lasting net current round some loop; that a field which only eases passage leaves the settled pattern even while changing how a disturbance fades; and the step-size limits on convergence, with the examples. False statements are corrected and said so. Candidate encoding; adopts nothing.\n\nDone when: the module builds with no gaps and only the three standard axioms, a record in theory/conjectures/ states the results with their limits, C-046's test sentence and the panel brief's answer on what would count against the theory are corrected to match, and all of it is independently reviewed.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794448771000,
+  "labels": [
+    "theory",
+    "lean",
+    "for-will"
+  ],
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-12 (session e13cf057; alpha-trion for the Lean). Obelisk/BalancedOrDriven.lean outside the core build, no gaps, three standard axioms, rebuilt by the session. Record theory/conjectures/C-050; C-046's test sentence and wave line corrected; panel brief Q1 and the dependency-order page updated. Commits 246098ec (brief and pinned inputs), 739f6355, 1036feea on claude/session-e13cf057-20261111. Proved beyond the brief: laws that are not balanced also converge under the strict step condition on a connected set; a balanced law's periodic run has period dividing two. Not proved: the general converse of the loop-product criterion; anything in continuous time; convergence without connectivity. Statement check now 74 differences (the known limit, tracker #48).",
+  "note_reviewed": "REVIEWED 2026-11-12 by starscream at 739f6355 (module rebuilt, axiom report and exact-arithmetic scripts rerun by the reviewer): pass with changes, findings 47 to 55, none blocking; nothing vacuous; the two C-046 corrections accurate. Corrected in db43bb2c; those corrections are not rechecked. records/runs/20261111-formal-edition/review.md. Still open because nothing is on main.",
+  "note_reviewed_2": "RECHECK 2026-11-12 by starscream of db43bb2c: pass, findings 47 to 55 closed, no new error; two small notes (56, 57) applied in 41de7929. Written, reviewed and rechecked; still open only because nothing is on main.",
+  "note_started": "STARTED 2026-11-12 by session e13cf057 (alpha-trion as subagent).",
+  "num": 164,
+  "owner": "alpha-trion (for session e13cf057)",
+  "priority": "p1",
+  "refs": [
+    "#162",
+    "#160",
+    "#159",
+    "theory/conjectures/C-046",
+    "theory/proofs/lean/Obelisk/DriftDiffusion.lean",
+    "records/runs/20261112-balanced-or-driven/"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "What tells a balanced law from a driven one at fixed places: the settled pattern cannot, a lasting current round a loop can (Lean)",
+  "updatedAt": 1794514876369
+}

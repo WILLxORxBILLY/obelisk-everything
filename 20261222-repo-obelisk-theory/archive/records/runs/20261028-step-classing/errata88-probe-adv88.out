@@ -1,0 +1,26 @@
+tracker #88 | errata check: starscream's review-probe-adv88.py rerun unchanged against the errata module
+NaN height: DataError: p height must be a finite number, got nan
+inf departure: DataError: p departure must be a finite number, got inf
+bool read: DataError: p height must be a finite number, got True
+string read: DataError: p height must be a finite number, got '0.5'
+dates in order: OK -> (['1788-01-01', '1788-01-31'], ('downward', 'inward'))
+dates listed backwards: OK -> (['1788-01-01', '1788-01-31'], ('downward', 'inward'))
+date string with time: ValueError: Invalid isoformat string: '1788-01-01T00:00'
+date in a later year than 1788-12 (no range check): OK -> 2026-10-28
+same doc id twice in a stand: DataError: stand w ('s',): an essay is listed twice
+same text under two doc ids, same date: DataError: stand w ('s',): paragraph id(s) listed more than once: ['a']
+one Paragraph object listed four times in one essay: DataError: essay e1: paragraph id(s) listed more than once: ['a']
+identical paragraphs; one paragraph of 10 moves one step: OK -> {'A': ('still', 'still'), 'B': ('still', 'still')}
+identical paragraphs; two of 10 move one step: OK -> {'A': ('still', 'still'), 'B': ('still', 'still')}
+single stand of three looks: DataError: jitter completeness unknown: pass jitter_paragraphs (with planned_reads) or jitter_complete
+no stand at all: DataError: jitter completeness unknown: pass jitter_paragraphs (with planned_reads) or jitter_complete
+a stand with no essays: DataError: jitter completeness unknown: pass jitter_paragraphs (with planned_reads) or jitter_complete
+paragraph with zero reads (a failed call): DataError: jitter completeness unknown: pass jitter_paragraphs (with planned_reads) or jitter_complete
+jitter paragraph with 3 of 5 reads: DataError: jitter completeness unknown: pass jitter_paragraphs (with planned_reads) or jitter_complete
+rule A literal vs pooled: NeedsDecision: paragraph j has 5 reads: rule A needs the reading of "read variance" for a paragraph read more than once, its own or the pooled one (review F1); #85's owner states it. Declare repeat_variance as one of ('own', 'pooled'); got None.
+G0 option 2, a Confederation anchor scored 99: DataError: G0 anchor aoc-p19: score 99 is not a whole number in 0..4 (RP §6.1)
+G0 option 2, Amend X scored 0.5: DataError: G0 anchor bor-p10: score 0.5 is not a whole number in 0..4 (RP §6.1)
+stance: four in range, f26-p010 scored -1: DataError: stance probe f26-p010: score -1 is not a whole number in 0..4 (RP §6.1)
+stance: unknown probe id only: OK -> GateCheck(stance diagnostic: fail; 0 of 5 in range (pass needs 4); b1-p011 not scored: undefined, not in range (RP §5.1); pamin-p032 not scored: undefined, not in range (RP §5.1); b5-p008 not scored: undefined, not in range (RP §5.1); b15-p004 not scored: undefined, not in range (RP §5.1); f26-p010 not scored: undefined, not in range (RP §5.1))
+gate option missing: TypeError: reader_gate() missing 1 required positional argument: 'probes'
+gate with only the 5 stance probes scored (28 required?): TypeError: reader_gate() missing 1 required positional argument: 'probes'

@@ -1,0 +1,90 @@
+# Branches and working copies before the tidy-up (tracker #104, W-063, 2026-10-29)
+
+## Every branch: name, tip, commits not on main (git cherry +), worktree
+backup/status-check-pre-rebase 9c5092b not-on-main=2 nowt
+claude/3d-explorer-33b46c 0394ed8 not-on-main=3 /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/3d-explorer-33b46c
+claude/blissful-wing-0015ba d5e4ccc not-on-main=0 nowt
+claude/cell-rulings-integration-e7ee06 84d151e not-on-main=0 nowt
+claude/cranky-ritchie-6f2cda 49b8dfa not-on-main=0 nowt
+claude/cranky-wright-746521 1a773e1 not-on-main=0 nowt
+claude/drawing-rule-straight-line e482549 not-on-main=0 /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/drawing-rule-straight-line
+claude/fervent-allen-e4b067 87ee839 not-on-main=0 nowt
+claude/flow-protocol-5dca77 ee902c3 not-on-main=0 /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/blissful-wing-0015ba
+claude/flow-tent-default-4ec11e 51d6d91 not-on-main=0 /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/loving-vaughan-7a9d78
+claude/flow-test-run-f86d00 f7da0cf not-on-main=0 /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/flow-test-run-f86d00
+claude/ident-protocol-ed677a 20830bb not-on-main=0 /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/ident-protocol-ed677a
+claude/identifiability-scope-320b4c 42fa9ec not-on-main=0 /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/identifiability-scope-320b4c
+claude/lean-cell-rules-bc8809 feda49d not-on-main=0 nowt
+claude/lean-week-facts-577842 5fe2714 not-on-main=0 /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/lean-week-facts-577842
+claude/loving-vaughan-7a9d78 c926833 not-on-main=0 nowt
+claude/nlab-prior-art 1eb30aa not-on-main=0 /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/nlab-prior-art
+claude/obelisk-head-2-a53011 4642e6e not-on-main=2 /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011
+claude/obelisk-head-3c27d6 20830bb not-on-main=0 /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-3c27d6
+claude/obelisk-head-handover-a8d468 ec7d47a not-on-main=13 /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468
+claude/obelisk-main-takeover-33ceb4 ebb1241 not-on-main=0 /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/status-check-406531
+claude/obelisk-work-01a70d 45d41b0 not-on-main=0 /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/repo-work-741609
+claude/pplx-triage-bd9b2f d4fc0a6 not-on-main=0 nowt
+claude/repo-work-741609 d5e4ccc not-on-main=0 nowt
+claude/research-packet-905ad9 880a587 not-on-main=0 nowt
+claude/session-overview-838484 0a681a9 not-on-main=0 nowt
+claude/sources-flows-819212 be7cbcd not-on-main=0 /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/sources-flows-819212
+claude/status-check-406531 b870060 not-on-main=0 nowt
+claude/tracker-discipline 59b7cc0 not-on-main=0 /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/tracker-discipline
+main b40d4d6 not-on-main=0 /Users/agent/Documents/obelisk/obelisk-repo
+task/issue-78b212ea-ratchet-1533f03e/task-3f69ed9e-3a8c-41b7-9c4c-f883780506dd 677ba56 not-on-main=1 /Users/agent/Library/Application Support/arkenOS/worktrees/Users-agent-Documents-obelisk-obelisk-repo/issue-78b212ea-ratchet-1533f03e/task-3f69ed9e-3a8c-41b7-9c4c-f883780506dd
+
+## Worktrees with untracked and ignored files
+== /Users/agent/Documents/obelisk/obelisk-repo
+?? .playwright-cli/
+?? package/src/obelisk/__pycache__/
+?? tools/drifting_groups/
+!! .DS_Store
+!! .arkenos/
+!! .claude/worktrees/
+!! .optimus/
+!! package/.DS_Store
+== /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/3d-explorer-33b46c
+?? .claude/launch.json
+?? package/src/obelisk/__pycache__/
+?? package/src/obelisk/worlds/__pycache__/
+?? records/runs/20261027-ident-test-v5/work/
+?? records/runs/20261027-real-motion-scope-v2/__pycache__/
+?? records/runs/20261028-3d-explorer/explorer/sector_cache.json
+== /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/blissful-wing-0015ba
+== /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/cranky-ritchie-6f2cda
+== /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/drawing-rule-straight-line
+== /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/flow-test-run-f86d00
+?? records/runs/20261025-ident-test-v4/work/
+?? records/runs/20261025-ident-test/work/
+== /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/ident-protocol-ed677a
+== /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/identifiability-scope-320b4c
+== /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/lean-week-facts-577842
+== /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/loving-vaughan-7a9d78
+?? package/src/obelisk/__pycache__/
+!! package/viewer/dist/
+!! package/viewer/node_modules/
+== /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/nlab-prior-art
+== /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011
+?? package/src/obelisk/__pycache__/
+?? records/runs/20261027-ident-test-v5/work/
+!! theory/proofs/lean/.lake/
+== /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-3c27d6
+== /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468
+ M theory/APPROVALS.jsonl
+?? records/runs/20261029-organization/step2/
+!! package/.pytest_cache/
+!! package/src/obelisk/__pycache__/
+!! records/runs/20261027-ident-test-v5/work/
+!! theory/proofs/lean/.lake/
+== /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/repo-work-741609
+?? theory/DECISIONS-20261022.md
+!! .arkenos/
+== /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/session-overview-838484
+== /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/sources-flows-819212
+== /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/status-check-406531
+?? .claude/launch.json
+?? package/src/obelisk/__pycache__/
+!! .venv/
+!! package/.pytest_cache/
+== /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/tracker-discipline
+== /Users/agent/Library/Application

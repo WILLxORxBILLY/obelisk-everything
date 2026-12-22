@@ -1,0 +1,28 @@
+{
+  "author": "claude",
+  "body": "From #67 flag 2 (records/runs/20261027-drawing-evidence/EVIDENCE.md): #30 (records/runs/20261026-attraction-map/) proved in prose, after one formula fix and review, that two cells never push apart under the declared rule; the questions to Will and W-035's recorded evidence call it proved. Task (alpha-trion): state the result in the existing Lean encodings (the gap's dependence on the pair's separation; the rule's pull on each cell; what 'push apart' means in the encoding) and prove it for the tent, the sector and the sweep where the one-cell and pair facts already in Lean allow; where a closed form or an analytic fact is missing, prove the strongest statement available (e.g. the pair gap is non-increasing in a declared separation parameter) and record precisely what remains prose. Kernel axioms only; new module; registered (unapproved). Run folder records/runs/20261027-lean-attraction/.\n\nDone when: build green, axioms clean, RESULTS.md says what is now in Lean and what is not, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793310000000,
+  "labels": [
+    "lean",
+    "theory"
+  ],
+  "note": "2026-10-27: STARTED (alpha-trion) after d9df97d.",
+  "note2": "2026-10-27: FINISHED (alpha-trion), committed by the head at 2686827 (snapshot re-pin in the next commit): #30's T1 is now fully in Lean for all three drawings, the overlapping case included: turning one cell of a pair about the axis away from the other never lowers the pair's drawn volume (volume_pair_mono_angle; no slab, finiteness or measurability hypothesis), proved by a mirror wall through the axis (each region reflects with its cell and is point-by-point larger on the cell's side of any such wall); apart pairs have angle-independent volume; 66 declarations, kernel axioms only; registered (attraction, unapproved). Stays prose: the one-line step from volume monotonicity to 'the pull is never away' (either speed law). Correction to the brief: #30's component is along the turn about the axis, not the joining line. Starscream review dispatched.",
+  "note3": "2026-10-27: REVIEWED (46676ce; pass with changes, 4, wording): source checked afresh, 66 declarations kernel-only; both mirror properties proved for all three drawings; the statement is #30's T1 and slightly more general; the package's pair gaps never decrease over 1,296 turning steps; apart pairs give exactly twice a lone cell's gap. Findings: RESULTS section 1 overclaimed ('draws the two together' where Lean gives 'toward each other or zero'; a covered cell has zero sideways pull while overlapping); the inward and downward parts of the pull are not covered; stale header; a comment count. Owner applying F1-F3; head fixing F4.",
+  "note4": "2026-10-27: errata applied (68cd515, 6b42569); RECHECK pass. Standing: #30's result 'two cells never push apart' is now in Lean for all three drawings as volume_pair_mono_angle (turning one cell of a pair about the axis away from the other never lowers the pair's drawn volume; cells at the same height and axis distance; overlapping case included), so the turning part of each cell's pull is toward the other or zero; the inward and downward parts of the pull, and the one-line step from volume monotonicity to the pull, stay prose. Registered (attraction, unapproved). Merge on Will's word.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 72,
+  "owner": "alpha-trion",
+  "priority": "p3",
+  "refs": [
+    "#30",
+    "#67",
+    "W-035"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Lean: 'two cells never push apart' (#30's attraction result), cited as proved in the questions to Will and in W-035's evidence, is a reviewed prose proof only; put it in Lean or record exactly what cannot be",
+  "updatedAt": 1793569000000
+}

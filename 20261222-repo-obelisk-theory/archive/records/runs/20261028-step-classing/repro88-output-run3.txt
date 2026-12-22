@@ -1,0 +1,58 @@
+start 2026-10-28T07:18:33Z
+tracker #88 | repro88.py | made-up tables of #85 through stepclass88; no reader, no real score
+python 3.9.6
+signtest85 fixed tables (imported unchanged; rebuilt as paragraphs; rules A and B):
+  T1 all still: recorded NO COUNT [n=M NO COUNT] -> rule A ok, rule B ok
+  T1b seven perfect windows, rest still: recorded NO COUNT [n=M NO COUNT] -> rule A ok, rule B ok
+  T2 rule holds, mostly still, 4 spurious rises / 4 spurious falls: recorded UNDECIDED [n=M AGAINST] -> rule A ok, rule B ok
+  T3 random signs, all moved on both coordinates (16 of each sign pair, approx.): recorded AGAINST [n=M AGAINST] -> rule A ok, rule B ok
+  T4 every window falls on height, departure never moves (bidirectional adversary): recorded WITH [n=M WITH] -> rule A ok, rule B ok
+  T5 departure falls every time, height rises every time: recorded AGAINST [n=M AGAINST] -> rule A ok, rule B ok
+  T6 eight moved, six with: C/M = 0.75 but p = 0.145: recorded UNDECIDED [n=M UNDECIDED] -> rule A ok, rule B ok
+  T7 eight moved, seven with: recorded WITH [n=M WITH] -> rule A ok, rule B ok
+  T8 defenders (43) all with, opponents (18) all against: pooled: recorded UNDECIDED [n=M UNDECIDED] -> rule A ok, rule B ok
+  T8 stratum defender: recorded WITH [n=M WITH] -> rule A ok, rule B ok
+  T8 stratum opponent: recorded AGAINST [n=M AGAINST] -> rule A ok, rule B ok
+  T8 per side via direction_check, rule A: UNDECIDED; defender WITH; opponent AGAINST: ok
+  T8 per side via direction_check, rule B: UNDECIDED; defender WITH; opponent AGAINST: ok
+signtest85 Monte Carlo (generators imported unchanged; verdicts on signs, then 100 tables each as paragraphs under both rules):
+  B1 (seed 85085, 20000 tables): n=W NO COUNT 76.1%, UNDECIDED 23.3%, WITH 0.6% [ok]; n=M [ok]; both-rules subsample ok
+  B2 (seed 85085, 20000 tables): n=W AGAINST 0.6%, NO COUNT 8.7%, UNDECIDED 88.9%, WITH 1.8% [ok]; n=M [ok]; both-rules subsample ok
+  B3 (seed 85085, 20000 tables): n=W AGAINST 34.3%, UNDECIDED 65.2%, WITH 0.6% [ok]; n=M [ok]; both-rules subsample ok
+  B4 (seed 85085, 20000 tables): n=W UNDECIDED 1.8%, WITH 98.2% [ok]; n=M [ok]; both-rules subsample ok
+  B5 (seed 85085, 20000 tables): n=W AGAINST 0.2%, NO COUNT 0.3%, UNDECIDED 71.6%, WITH 27.9% [ok]; n=M [ok]; both-rules subsample ok
+  B6 (seed 85085, 20000 tables): n=W AGAINST 94.7%, UNDECIDED 5.3% [ok]; n=M [ok]; both-rules subsample ok
+  B7 (seed 85085, 20000 tables): n=W AGAINST 35.0%, UNDECIDED 64.3%, WITH 0.7% [ok]; n=M [ok]; both-rules subsample ok
+  B8 (seed 85085, 20000 tables): n=W AGAINST 0.1%, UNDECIDED 86.8%, WITH 13.1% [ok]; n=M [ok]; both-rules subsample ok
+  B9 (seed 85085, 20000 tables): n=W UNDECIDED 0.0%, WITH 100.0% [ok]; n=M [ok]; both-rules subsample ok
+signtest85b (regenerated, seed 85086, 2000 tables per mix; rule A = its (i), rule B = its (ii)):
+  mix 0.0 rule A: NO COUNT 74.9%, UNDECIDED 24.6%, WITH 0.5%  [ok]; step-by-step vs its cls() on 50 tables ok
+  mix 0.0 rule B: NO COUNT 48.7%, UNDECIDED 50.0%, WITH 1.2%  [ok]; step-by-step vs its cls() on 50 tables ok
+  mix 0.05 rule A: AGAINST 0.1%, NO COUNT 26.7%, UNDECIDED 71.7%, WITH 1.5%  [ok]; step-by-step vs its cls() on 50 tables ok
+  mix 0.05 rule B: NO COUNT 51.2%, UNDECIDED 47.6%, WITH 1.2%  [ok]; step-by-step vs its cls() on 50 tables ok
+  mix 0.15 rule A: AGAINST 68.4%, UNDECIDED 31.5%, WITH 0.1%  [ok]; step-by-step vs its cls() on 50 tables ok
+  mix 0.15 rule B: NO COUNT 52.0%, UNDECIDED 47.0%, WITH 1.1%  [ok]; step-by-step vs its cls() on 50 tables ok
+probe_ownse stands (its own code): 'stands 33 looks 97 min q 3 q<=6: [3, 4, 5, 5, 6, 6, 6, 6]' [ok]
+probe_ownse (regenerated, seed 1): exact vs its sim() in-process at 40 tables; vs the recorded .out within Monte Carlo error at 400:
+  mix 0.0 p=0.0 step=0.0 rule A (se=jit): NO COUNT 75.8%, UNDECIDED 23.8%, WITH 0.5%  recorded NO COUNT 73.0%, UNDECIDED 25.8%, WITH 1.2%  [exact ok; MC ok]
+  mix 0.0 p=0.0 step=0.0 rule B (se=own): NO COUNT 45.2%, UNDECIDED 54.2%, WITH 0.5%  recorded NO COUNT 45.0%, UNDECIDED 54.2%, WITH 0.8%  [exact ok; MC ok]
+  mix 0.15 p=0.0 step=0.0 rule A (se=jit): AGAINST 74.8%, UNDECIDED 25.2%  recorded AGAINST 74.0%, UNDECIDED 26.0%  [exact ok; MC ok]
+  mix 0.15 p=0.0 step=0.0 rule B (se=own): NO COUNT 50.5%, UNDECIDED 48.8%, WITH 0.8%  recorded NO COUNT 51.2%, UNDECIDED 48.2%, WITH 0.5%  [exact ok; MC ok]
+  mix 0.15 p=0.6 step=0.1 rule A (se=jit): AGAINST 90.2%, UNDECIDED 9.8%  recorded AGAINST 88.2%, UNDECIDED 11.8%  [exact ok; MC ok]
+  mix 0.15 p=0.6 step=0.1 rule B (se=own): AGAINST 39.0%, UNDECIDED 61.0%  recorded AGAINST 31.8%, UNDECIDED 68.0%, WITH 0.2%  [exact ok; MC ok]
+  mix 0.15 p=0.6 step=0.2 rule A (se=jit): AGAINST 97.8%, UNDECIDED 2.2%  recorded AGAINST 98.0%, UNDECIDED 2.0%  [exact ok; MC ok]
+  mix 0.15 p=0.6 step=0.2 rule B (se=own): AGAINST 88.8%, UNDECIDED 11.2%  recorded AGAINST 85.8%, UNDECIDED 14.2%  [exact ok; MC ok]
+  mix 0.15 p=0.6 step=0.3 rule A (se=jit): AGAINST 98.0%, UNDECIDED 2.0%  recorded AGAINST 98.5%, UNDECIDED 1.5%  [exact ok; MC ok]
+  mix 0.15 p=0.6 step=0.3 rule B (se=own): AGAINST 94.0%, UNDECIDED 6.0%  recorded AGAINST 95.0%, UNDECIDED 5.0%  [exact ok; MC ok]
+  mix 0.15 p=1.0 step=0.3 rule A (se=jit): AGAINST 100.0%  recorded AGAINST 100.0%  [exact ok; MC ok]
+  mix 0.15 p=1.0 step=0.3 rule B (se=own): AGAINST 100.0%  recorded AGAINST 100.0%  [exact ok; MC ok]
+probe_badreader (regenerated, seed 7; rule B recorded; rule A new):
+  offset 0.0 rule B: NO COUNT 46.2%, UNDECIDED 53.8%  recorded NO COUNT 47.2%, UNDECIDED 52.8%  [exact ok; MC ok]   rule A (new, not recorded): AGAINST 67.5%, UNDECIDED 32.2%, WITH 0.2%
+  offset 0.05 rule B: AGAINST 17.5%, UNDECIDED 82.5%  recorded AGAINST 18.5%, UNDECIDED 81.2%, WITH 0.2%  [exact ok; MC ok]   rule A (new, not recorded): AGAINST 87.8%, UNDECIDED 12.2%
+  offset 0.1 rule B: AGAINST 82.2%, UNDECIDED 17.8%  recorded AGAINST 80.0%, UNDECIDED 20.0%  [exact ok; MC ok]   rule A (new, not recorded): AGAINST 97.8%, UNDECIDED 2.2%
+  offset 0.2 rule B: AGAINST 96.8%, UNDECIDED 3.2%  recorded AGAINST 96.8%, UNDECIDED 3.2%  [exact ok; MC ok]   rule A (new, not recorded): AGAINST 99.8%, UNDECIDED 0.2%
+reproduced 45 of 45
+real 114.51
+user 114.33
+sys 0.07
+end 2026-10-28T07:20:28Z

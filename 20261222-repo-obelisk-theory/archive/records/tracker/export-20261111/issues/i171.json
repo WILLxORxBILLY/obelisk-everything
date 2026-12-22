@@ -1,0 +1,38 @@
+{
+  "author": "claude",
+  "body": "Agent-written (session e13cf057, 2026-11-12), under Will's typed direction to keep advancing the theory substantively. The nested research session finished a theorist's check of its own candidate results (tracker #163): 47 statements, 27 true as stated, 18 true after correction, 2 resting on published theorems; five Lean files compiled by that session against the built library, outside the theory tree and uncommitted in its working copy; two independent reviews applied. Its results page hands them to the lead. This piece takes them in: pinned copies of the results, reports and reviews; the five Lean files copied into theory/proofs/lean/Obelisk/ as modules outside the core build, built here with lake, with axiom reports in the repository's form; one record in theory/conjectures/ stating what is newly proved, by the record it sharpens; and the eight points that page raises about records C-043 to C-052 applied where they are right. Nothing is merged from that session's branch; the files are copied with their provenance stated. Candidate encodings; adopt nothing; no law chosen.\n\nDone when: all five modules build under lake with no gaps and only the three standard axioms, check_proofs.py passes on a clean copy of the commit, the record and the corrected records are independently reviewed.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794462456000,
+  "labels": [
+    "theory",
+    "lean",
+    "records",
+    "for-will"
+  ],
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-12 by session e13cf057. Five modules outside the core build (CheckLoopSwitch, CheckRoundTrip, CheckStoreMemoryMedium, CheckBalancedLoops, CheckWavesInsideCone), copied from the research session's files with only a provenance note added and their axiom printouts moved to check/; all five built here with lake; 470 declarations in the axiom reports, no gaps, three standard axioms; check_proofs.py passes on a clean archive of c87edd6d. Record theory/conjectures/C-055 (27 items); the hand-over's points applied to C-043, C-044, C-046, C-049, C-050, C-051, C-052. Commits bd037ca3, c87edd6d on claude/session-e13cf057-20261111. Not done: the hand-over's exact-arithmetic scripts were not re-run here.",
+  "note_reviewed": "REVIEWED 2026-11-12 by starscream at bd037ca3: pass with changes, findings 92 to 100, none blocking. The reviewer diffed each module against its pinned source (only the provenance note and the removed axiom printouts differ), rebuilt all five, and confirmed the axiom reports. Corrected in a3b04de8 (wording in C-055; a leftover contradiction in C-050; the checksum list now covers all 19 pinned files); recheck not yet requested. records/runs/20261111-formal-edition/review.md.",
+  "note_reviewed_2": "RECHECK 2026-11-12 by starscream of a3b04de8: pass, findings 92 to 100 closed, no new error. Written, reviewed and rechecked; still open because nothing is on main.",
+  "note_started": "STARTED 2026-11-12 by session e13cf057.",
+  "num": 171,
+  "owner": "session e13cf057",
+  "priority": "p1",
+  "refs": [
+    "#163",
+    "#165",
+    "#164",
+    "records/runs/20261112-theorist-check-intake/",
+    "theory/conjectures/C-043",
+    "theory/conjectures/C-044",
+    "theory/conjectures/C-046",
+    "theory/conjectures/C-049",
+    "theory/conjectures/C-050",
+    "theory/conjectures/C-051",
+    "theory/conjectures/C-052"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Take in the research session's theorist check: its five proof files built inside the proof tree, its verdicts in a record, its corrections applied to the records",
+  "updatedAt": 1794514876369
+}

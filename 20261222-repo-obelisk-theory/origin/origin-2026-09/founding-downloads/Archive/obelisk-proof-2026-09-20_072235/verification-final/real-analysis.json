@@ -1,0 +1,63 @@
+{
+  "id": "real-analysis",
+  "kind": "kernel-compilation-mathlib",
+  "source": "workstreams/12-real-analysis-certificate/Certificate.lean",
+  "source_sha256": "af265a2d9760d80c4228a8c4e1346ef234e129aaf890769fe3cc488027e7a9ba",
+  "exit_code": 0,
+  "wall_seconds": 3.681306334096007,
+  "printed_axioms": {
+    "ObeliskContinuous.gap_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskContinuous.gap_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskContinuous.gap_tendsto_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskContinuous.requiredCost_gap_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskContinuous.requiredCost_gap_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskContinuous.gap_integrableOn_Ioi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskContinuous.exp_growth_not_integrableOn_Ioi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskContinuous.bayes_odds_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskContinuous.odds_threshold_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskContinuous.ae_subset_iff_all_inter_measure_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected_axioms": [],
+  "warning_count": 8,
+  "stdout": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/Certificate.lean:26:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/Certificate.lean:39:50: warning: Variable name `hq0` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hq0\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/Certificate.lean:41:41: warning: This simp argument is unused:\n  hq0\n\nHint: Omit it from the simp argument list.\n  [apply] simp [requiredCost, gap, Real.exp_neg, div_eq_mul_inv]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/Certificate.lean:54:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/Certificate.lean:76:2: warning: Try `simp at hone` instead of `simpa using hone`\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\n/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/Certificate.lean:94:38: warning: Variable name `hp0` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hp0\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n@gap_pos : \u2200 {q0 k : \u211d}, 0 < q0 \u2192 \u2200 (t : \u211d), 0 < gap q0 k t\ngap_hasDerivAt : \u2200 (q0 k t : \u211d), HasDerivAt (gap q0 k) (-k * gap q0 k t) t\n@gap_tendsto_zero : \u2200 {q0 k : \u211d}, 0 < k \u2192 Tendsto (gap q0 k) atTop (\ud835\udcdd 0)\nrequiredCost_gap_identity : \u2200 (c q0 k t : \u211d), q0 \u2260 0 \u2192 requiredCost c (gap q0 k t) = c / q0 * Real.exp (k * t)\nrequiredCost_gap_hasDerivAt : \u2200 (c q0 k t : \u211d),\n  q0 \u2260 0 \u2192 HasDerivAt (fun s => requiredCost c (gap q0 k s)) (k * requiredCost c (gap q0 k t)) t\ngap_integrableOn_Ioi : \u2200 (q0 a : \u211d) {k : \u211d}, 0 < k \u2192 IntegrableOn (gap q0 k) (Ioi a) volume\n@exp_growth_not_integrableOn_Ioi : \u2200 {k : \u211d}, 0 < k \u2192 \u00acIntegrableOn (fun t => Real.exp (k * t)) (Ioi 0) volume\n@bayes_odds_identity : \u2200 {p sensitivity falsePositive : \u211d},\n  0 < p \u2192\n    p < 1 \u2192\n      0 < sensitivity \u2192\n        0 < falsePositive \u2192\n          have posterior := p * sensitivity / (p * sensitivity + (1 - p) * falsePositive);\n          posterior / (1 - posterior) = p / (1 - p) * (sensitivity / falsePositive)\n@odds_threshold_iff : \u2200 {p \u03c4 : \u211d}, 0 \u2264 p \u2192 p < 1 \u2192 0 \u2264 \u03c4 \u2192 (\u03c4 \u2264 p / (1 - p) \u2194 \u03c4 / (1 + \u03c4) \u2264 p)\n@ae_subset_iff_all_inter_measure_le : \u2200 {\u03b1 : Type u_1} [inst : MeasurableSpace \u03b1] (\u03bc : Measure \u03b1) (s t : Set \u03b1),\n  s \u2264\u1d50[\u03bc] t \u2194 \u2200 (u : Set \u03b1), \u03bc (u \u2229 s) \u2264 \u03bc (u \u2229 t)\n'ObeliskContinuous.gap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskContinuous.gap_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskContinuous.gap_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskContinuous.requiredCost_gap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskContinuous.requiredCost_gap_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskContinuous.gap_integrableOn_Ioi' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskContinuous.exp_growth_not_integrableOn_Ioi' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskContinuous.bayes_odds_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskContinuous.odds_threshold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskContinuous.ae_subset_iff_all_inter_measure_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

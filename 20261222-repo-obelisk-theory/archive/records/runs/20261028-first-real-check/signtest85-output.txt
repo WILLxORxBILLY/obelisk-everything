@@ -1,0 +1,45 @@
+tracker #85 | signtest85.py | declared score tables; no reader, no text
+A. Fixed adversarial tables (61 windows unless stated)
+T1 all still: W=61 M=0 C=0 V=0 -> NO COUNT (n=W)  [NO COUNT if n=M]  inward bit fail (0/0)  downward bit fail (0/0)  expected NO COUNT: ok
+T1b seven perfect windows, rest still: W=61 M=7 C=7 V=0 -> NO COUNT (n=W)  [NO COUNT if n=M]  inward bit pass (7/0)  downward bit pass (7/0)  expected NO COUNT: ok
+T2 rule holds, mostly still, 4 spurious rises / 4 spurious falls: W=61 M=8 C=4 V=4 -> UNDECIDED (n=W)  [AGAINST if n=M]  inward bit fail (0/0)  downward bit fail (4/4)  expected UNDECIDED: ok
+T3 random signs, all moved on both coordinates (16 of each sign pair, approx.): W=61 M=61 C=15 V=46 -> AGAINST (n=W)  [AGAINST if n=M]  inward bit fail (30/31)  downward bit fail (30/31)  expected AGAINST: ok
+T4 every window falls on height, departure never moves (bidirectional adversary): W=61 M=61 C=61 V=0 -> WITH (n=W)  [WITH if n=M]  inward bit fail (0/0)  downward bit pass (61/0)  expected WITH: ok
+T5 departure falls every time, height rises every time: W=61 M=61 C=0 V=61 -> AGAINST (n=W)  [AGAINST if n=M]  inward bit pass (61/0)  downward bit fail (0/61)  expected AGAINST: ok
+T6 eight moved, six with: C/M = 0.75 but p = 0.145: W=61 M=8 C=6 V=2 -> UNDECIDED (n=W)  [UNDECIDED if n=M]  inward bit pass (6/0)  downward bit fail (6/2)  expected UNDECIDED: ok
+T7 eight moved, seven with: W=61 M=8 C=7 V=1 -> WITH (n=W)  [WITH if n=M]  inward bit pass (7/0)  downward bit pass (7/1)  expected WITH: ok
+T8 defenders (43) all with, opponents (18) all against: pooled: W=61 M=61 C=43 V=18 -> UNDECIDED (n=W)  [UNDECIDED if n=M]  inward bit pass (43/18)  downward bit pass (43/18)  expected WITH: UNEXPECTED
+   T8 stratum defender: W=43 M=43 C=43 V=0 -> WITH (n=W)  [WITH if n=M]  inward bit pass (43/0)  downward bit pass (43/0)  expected WITH: ok
+   T8 stratum opponent: W=18 M=18 C=0 V=18 -> AGAINST (n=W)  [AGAINST if n=M]  inward bit fail (0/18)  downward bit fail (0/18)  expected AGAINST: ok
+   -> T4: the frozen verdict says WITH although nothing moved inward; the inward bit fails, so the
+      report must say "with our rule on height only". T8: a pooled WITH can hide an AGAINST stratum;
+      per-side verdicts are printed beside it and a stratum AGAINST is reported as such.
+B. Monte Carlo over declared generators (20,000 tables each, seed 85085, 61 windows)
+B1 rule holds, all landed, exact se (crossing 2.5% each way per coordinate)
+   n=W (frozen): NO COUNT 76.1%, UNDECIDED 23.3%, WITH 0.6%
+   n=M:          AGAINST 14.6%, NO COUNT 76.1%, UNDECIDED 8.8%, WITH 0.6%
+B2 rule holds, all landed, se underestimated (crossing 5% each way)
+   n=W (frozen): AGAINST 0.6%, NO COUNT 8.7%, UNDECIDED 88.9%, WITH 1.8%
+   n=M:          AGAINST 54.4%, NO COUNT 8.7%, UNDECIDED 35.1%, WITH 1.8%
+B3 rule holds, all landed, se badly underestimated (crossing 10% each way)
+   n=W (frozen): AGAINST 34.3%, UNDECIDED 65.2%, WITH 0.6%
+   n=M:          AGAINST 64.2%, UNDECIDED 35.2%, WITH 0.6%
+B4 rule holds, 30% of windows truly moving, exact se
+   n=W (frozen): UNDECIDED 1.8%, WITH 98.2%
+   n=M:          UNDECIDED 1.8%, WITH 98.2%
+B5 rule holds, 10% truly moving, se underestimated
+   n=W (frozen): AGAINST 0.2%, NO COUNT 0.3%, UNDECIDED 71.6%, WITH 27.9%
+   n=M:          AGAINST 8.9%, NO COUNT 0.3%, UNDECIDED 62.9%, WITH 27.9%
+B6 rule false, random signs, each coordinate moves 60%
+   n=W (frozen): AGAINST 94.7%, UNDECIDED 5.3%
+   n=M:          AGAINST 94.7%, UNDECIDED 5.3%
+B7 rule false, random signs, each coordinate moves 20%
+   n=W (frozen): AGAINST 35.0%, UNDECIDED 64.3%, WITH 0.7%
+   n=M:          AGAINST 64.5%, UNDECIDED 34.9%, WITH 0.7%
+B8 rhetorical arc: height falls 80% (rises otherwise), departure moves 30% at random
+   n=W (frozen): AGAINST 0.1%, UNDECIDED 86.8%, WITH 13.1%
+   n=M:          AGAINST 0.1%, UNDECIDED 86.8%, WITH 13.1%
+B9 rhetorical arc: height falls 95%, departure moves 10% at random
+   n=W (frozen): UNDECIDED 0.0%, WITH 100.0%
+   n=M:          UNDECIDED 0.0%, WITH 100.0%
+SOME FIXED TABLE UNEXPECTED

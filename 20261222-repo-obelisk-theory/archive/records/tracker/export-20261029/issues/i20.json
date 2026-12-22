@@ -1,0 +1,33 @@
+{
+  "author": "claude",
+  "body": "Will (2026-10-23): \"Find out where the cells go. Remember that there are exams [axes] and coordinate in addition to the dynamics and drawing.\"\n\nLaw under test (proposal, not adopted): each cell moves to shrink the drawn region fastest. W1 a lone cell goes to the surface under tent, sector and sweep, never toward the apex, starting near the surface's perpendicular with a downward component (proved for the tent from the closed form); near-apex cells land just below their height, cells more than about one unit out slide to the floor's rim (landing map on a 5x6 grid of starts). W2 the pull near the surface is proportional to sqrt(departure) (tent asymptote (2/3)sqrt(d/t); ratios 3.16 per tenfold), so with gradient speed the surface is reached in finite time and H1 fails for this law as written. W3 two overlapping neighbours attract around the axis, weakly (union volume rises with angle to ~150 deg; sideways pull a quarter of the inward pull); from 60 deg apart they close to 53-55 deg and land on the rim before meeting: no clusters from this motion alone. W4 a tucked cell has exactly zero gradient: frozen. W5 in Will's axes: approaching the reference costs height; direction around the axis drifts only through neighbours.\n\nDeliverable: records/runs/20261023-where-cells-go/PACKET.md, flow.py, flow2.py, outputs on branch claude/research-packet-905ad9.\n\nDone when: committed, starscream has reviewed, the lead has merged on Will's word.",
+  "branch": "claude/research-packet-905ad9",
+  "closed": "Merged to main 2026-10-23 at d4fc0a6 on Will's word (see #15).",
+  "comments": 0,
+  "createdAt": 1792753200000,
+  "labels": [
+    "theory",
+    "research",
+    "dynamics",
+    "decision-support"
+  ],
+  "note": "2026-10-23: carry-forward plan drafted at Will's request (aa71d0f) and sent to the lead for scoping: starscream set review, Will's pictures in leverage order, Lean statements, package flow module and worlds, frozen protocol, ML identifiability of the drawing from motion, sources.",
+  "num": 20,
+  "owner": "researcher",
+  "priority": "p1",
+  "refs": [
+    "#8",
+    "#17",
+    "#18",
+    "#19",
+    "CURRENT-POSITION H1",
+    "S54",
+    "a8f6341",
+    "aa71d0f records/runs/20261023-carry-forward-plan/PLAN.md"
+  ],
+  "review": "starscream 2026-10-23: pass with changes (F1-F8: velocity always leans below the normal for every R>1; rim landing via the floor clamp; not 'the one parameter-free law'; H1 unchanged, incompatibility is the candidate's; activation-motion link unspecified; clusters untested beyond one start; W4 follows from the law; flow2 output regenerated). Signs survive 240-gon/400 slices and MC. Applied 5b13c4e; PLAN.md sections 2, 4, 6 reworded.",
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Where the cells go: steepest shrinking of the drawn region, one and two cells, three drawings",
+  "updatedAt": 1792806000000
+}

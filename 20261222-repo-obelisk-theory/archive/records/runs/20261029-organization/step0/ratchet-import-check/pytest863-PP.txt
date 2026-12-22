@@ -1,0 +1,32 @@
+# tracker #104 step 0 (ratchet): package/tests at 863d9cd (the #96 commit) from a git-archive copy, Python 3.14.8, -p no:cacheprovider --continue-on-collection-errors, last 30 lines kept
+# 863d9cd, PYTHONPATH=package/src
+
+self = <test_installed.InstalledWindowTests testMethod=test_console_example_writes_a_synthetic_reading>
+
+    def test_console_example_writes_a_synthetic_reading(self):
+        executable = Path(sys.executable).parent / ("obelisk.exe" if os.name == "nt" else "obelisk")
+        with tempfile.TemporaryDirectory() as directory:
+            destination = Path(directory) / "result.json"
+            result = subprocess.run(
+                [str(executable), "window", "--example", "--output", str(destination)],
+                cwd=directory, capture_output=True, text=True, check=False,
+            )
+>           self.assertEqual(result.returncode, 0, result.stderr)
+E           AssertionError: 1 != 0 : {
+E             "status": "invalid",
+E             "errors": [
+E               "Cannot read or write the window file: No such file or directory"
+E             ]
+E           }
+
+package/tests/test_installed.py:112: AssertionError
+=========================== short test summary info ============================
+FAILED package/tests/repository/test_obelisk_coordinate_reader_harness.py::test_frozen_package_identity_and_candidate_blinding
+FAILED package/tests/repository/test_obelisk_coordinate_reader_harness.py::test_exact_bytes_spans_and_object_referential_integrity
+FAILED package/tests/repository/test_obelisk_coordinate_reader_harness.py::test_actual_adapter_and_scorer_path_catches_defects
+FAILED package/tests/repository/test_obelisk_coordinate_reader_harness.py::test_independent_oracles_and_minimum_family_coverage
+FAILED package/tests/repository/test_obelisk_coordinate_reader_harness.py::test_named_abstention_states_and_unknown_geometry_remain_non_numeric
+FAILED package/tests/repository/test_obelisk_coordinate_reader_harness.py::test_recorded_evaluation_is_exactly_reproducible
+FAILED package/tests/test_installed.py::InstalledWindowTests::test_console_example_writes_a_synthetic_reading
+ERROR package/tests/repository/test_retained_obelisk_integrity.py
+7 failed, 180 passed, 3 skipped, 1 error, 38 subtests passed in 39.99s

@@ -1,0 +1,27 @@
+{
+  "author": "claude",
+  "body": "Will's decision. After TC-020 the drawing rule is still unselected (D6). The fan/conic rule is excluded because its gap is constant along rays from A (R6, W-021); the convex hull is dropped as an L3 candidate because it counts the bridge between two cells (D16, W-028). Remaining field: shadow (union of per-cell hulls; the viewer's current rule; recommended by the independent Letta envelope report), sector (direction from A plus distance from A cubed; FINDINGS §11; the only candidate with a two-routes law under free azimuth and a replacement for T28), Minkowski sweep, fin family. S54 forbids promoting the shadow rule on a candidate's merits.\n\nEvidence: records/runs/20261022-what-occupies/FINDINGS.md §10–§11; evidence/envelope-rules-characterization.md; RECORD-PROPOSAL.md §N, §O.\n\nDone when: Will selects a rule, or rules that none is selected and says what each application must declare instead. Lean then gets the selected rule's two-routes law (sector_domResp / ADom if sector).",
+  "branch": "",
+  "comments": 0,
+  "createdAt": 1792696000000,
+  "labels": [
+    "theory",
+    "decision"
+  ],
+  "note_head_20261029": "2026-10-29 (W-049, tracker #97 QUEUE-CUT.md): this is core question Q1 for Will, with the fin items (queue 13, 22, 30) folded in. Picture: records/runs/20261029-real-text-close/pictures/q1-three-drawings.png (the same two cells drawn three ways). The synthetic loop (#98/#99) asks whether the drawings differ observably before Will is asked to choose; the fin is out of the loop's first run by head's judgement, listed but unbuilt.",
+  "note_w051": "2026-10-29 Will: 'Favored only' (W-051, a3dd8c4): a test that favours a drawing records it as favoured on that evidence, never chosen; the choice stays his; tent default (W-031) stands. Parts 1 (what the drawing is for) and 2 (the blade: build, leave, drop) of Q1 still open, put to Will.",
+  "note_w052": "2026-10-29 Will: 'Leave it, and I do not know yet' (W-052): the blade stays listed but unbuilt; what the drawing is for is not yet known; the synthetic loop decides what is observable, reported as favoured only. Q1 closed as put; the drawing itself stays unselected (this issue stays open, owner will).",
+  "num": 8,
+  "owner": "will",
+  "priority": "p1",
+  "refs": [
+    "TC-020 D6, D16",
+    "FINDINGS.md §11",
+    "evidence/envelope-rules-characterization.md",
+    "S54"
+  ],
+  "reviewer": "alpha-trion",
+  "status": "open",
+  "title": "Decision: the drawing rule for L3 (shadow vs sector vs Minkowski vs fin)",
+  "updatedAt": 1793254080000
+}

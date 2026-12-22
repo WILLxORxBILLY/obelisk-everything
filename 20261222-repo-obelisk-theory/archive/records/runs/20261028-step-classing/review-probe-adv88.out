@@ -1,0 +1,25 @@
+NaN height: DataError: p height must be a finite number, got nan
+inf departure: DataError: p departure must be a finite number, got inf
+bool read: DataError: p height must be a finite number, got True
+string read: DataError: p height must be a finite number, got '0.5'
+dates in order: OK -> (['1788-01-01', '1788-01-31'], ('downward', 'inward'))
+dates listed backwards: OK -> (['1788-01-01', '1788-01-31'], ('downward', 'inward'))
+date string with time: ValueError: Invalid isoformat string: '1788-01-01T00:00'
+date in a later year than 1788-12 (no range check): OK -> 2026-10-28
+same doc id twice in a stand: DataError: stand w ('s',): an essay is listed twice
+same text under two doc ids, same date: OK -> q of first look = 2 (one paragraph id counted twice: ['a', 'a'])
+one Paragraph object listed four times in one essay: OK -> (4, ('still', 'outward'))
+identical paragraphs; one paragraph of 10 moves one step: OK -> {'A': ('still', 'still'), 'B': ('still', 'still')}
+identical paragraphs; two of 10 move one step: OK -> {'A': ('still', 'still'), 'B': ('still', 'still')}
+single stand of three looks: OK -> Reader: R1 synthetic. NO COUNT: fewer than 8 steps moved; this collection, read this way, as this reader placed them, cannot show whether stands move by our rule.
+no stand at all: OK -> NO COUNT
+a stand with no essays: OK -> NO COUNT
+paragraph with zero reads (a failed call): DataError: paragraph a2 has no reads
+jitter paragraph with 3 of 5 reads: OK -> ('INCOMPLETE', 0, 1)
+rule A literal vs pooled: OK -> chi2_0.05(200)=168.279; q=11, one jitter paragraph: literal se_d=0.1567 pooled=0.1583; q=3 all jitter, identical reads: literal se_d=0.0000 (pooled would be 0.1407); floor t=1/3
+G0 option 2, a Confederation anchor scored 99: OK -> GateCheck(G0: pass; every anchor in range)
+G0 option 2, Amend X scored 0.5: OK -> GateCheck(G0: pass; every anchor in range)
+stance: four in range, f26-p010 scored -1: OK -> GateCheck(stance diagnostic: pass; 4 of 5 in range (pass needs 4); f26-p010 scored -1, expected 0)
+stance: unknown probe id only: OK -> GateCheck(stance diagnostic: fail; 0 of 5 in range (pass needs 4); b1-p011 not scored: undefined, not in range (RP §5.1); pamin-p032 not scored: undefined, not in range (RP §5.1); b5-p008 not scored: undefined, not in range (RP §5.1); b15-p004 not scored: undefined, not in range (RP §5.1); f26-p010 not scored: undefined, not in range (RP §5.1))
+gate option missing: NeedsDecision: the D7 option in force (1 or 2) must be fixed before any read (DRAFT lines 20-21); got None
+gate with only the 5 stance probes scored (28 required?): OK -> GateCheck(reader gate: pass; G0 and the stance diagnostic pass)

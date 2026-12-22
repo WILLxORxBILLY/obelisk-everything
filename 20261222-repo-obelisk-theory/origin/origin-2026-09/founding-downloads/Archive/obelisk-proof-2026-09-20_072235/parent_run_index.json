@@ -1,0 +1,59 @@
+{
+  "runs": [
+    {
+      "job": "kernel",
+      "script": "workstreams/01-kernel/check_kernel.py",
+      "exit_code": 0,
+      "log": "verification-runs/kernel.json"
+    },
+    {
+      "job": "geometry",
+      "script": "workstreams/02-geometry/check_geometry.py",
+      "exit_code": 0,
+      "log": "verification-runs/geometry.json"
+    },
+    {
+      "job": "density",
+      "script": "workstreams/03-density/check_density.py",
+      "exit_code": 0,
+      "log": "verification-runs/density.json"
+    },
+    {
+      "job": "receptivity",
+      "script": "workstreams/04-receptivity/check_receptivity.py",
+      "exit_code": 0,
+      "log": "verification-runs/receptivity.json"
+    },
+    {
+      "job": "allocation",
+      "script": "workstreams/05-allocation/check_model.py",
+      "exit_code": 0,
+      "log": "verification-runs/allocation.json"
+    },
+    {
+      "job": "adversary",
+      "script": "workstreams/06-adversary/check_countermodels.py",
+      "exit_code": 0,
+      "log": "verification-runs/adversary.json"
+    },
+    {
+      "job": "composition",
+      "script": "workstreams/08-composition/witness.py",
+      "exit_code": 0,
+      "log": "verification-runs/composition.json"
+    },
+    {
+      "job": "parent-review",
+      "script": "workstreams/09-parent-review/independent_checks.py",
+      "exit_code": 0,
+      "log": "verification-runs/parent-review.json"
+    },
+    {
+      "job": "formal-repair",
+      "script": "workstreams/10-formal-repair/verify.py",
+      "exit_code": 0,
+      "log": "verification-runs/formal-repair.json"
+    }
+  ],
+  "all_passed": true
+}

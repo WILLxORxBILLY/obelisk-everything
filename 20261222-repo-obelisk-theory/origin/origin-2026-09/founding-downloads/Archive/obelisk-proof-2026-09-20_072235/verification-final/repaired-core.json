@@ -1,0 +1,94 @@
+{
+  "id": "repaired-core",
+  "kind": "kernel-compilation-core",
+  "source": "workstreams/10-formal-repair/ObeliskRepair.lean",
+  "source_sha256": "e0670d826d77fbe21623e946f8ff3c2bd582ee08f5f632d47d7d0d6761a42649",
+  "exit_code": 0,
+  "wall_seconds": 0.3403157909633592,
+  "printed_axioms": {
+    "ObeliskRepair.rationalSignedMechanism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "_private.workstreams.\u00ab10-formal-repair\u00bb.ObeliskRepair.0.ObeliskRepair.half_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "_private.workstreams.\u00ab10-formal-repair\u00bb.ObeliskRepair.0.ObeliskRepair.half_lt_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "_private.workstreams.\u00ab10-formal-repair\u00bb.ObeliskRepair.0.ObeliskRepair.add_one_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskRepair.rational_inward_gap_decreases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskRepair.rational_outward_gap_increases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskRepair.rational_pause_gap_fixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskRepair.rational_run_gap_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskRepair.computed_three_effect_trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskRepair.witness_effects_all_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskRepair.rational_gap_contraction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskRepair.rational_gap_trajectory_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskRepair.rational_gap_trajectory_strictly_decreases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskRepair.thresholdSelect_spec": [
+      "propext"
+    ],
+    "ObeliskRepair.original_active_impossible": [],
+    "ObeliskRepair.FailedOriginal.active_strictly_decreases_measured_gap": [],
+    "ObeliskRepair.original_update_is_always_fixed": [],
+    "ObeliskRepair.original_dichotomy_collapses": [],
+    "ObeliskRepair.original_active_result_is_vacuous": [],
+    "ObeliskRepair.update_excludes_ideal": [],
+    "ObeliskRepair.update_positive": [],
+    "ObeliskRepair.inward_strictly_decreases_measure": [],
+    "ObeliskRepair.outward_strictly_increases_measure": [],
+    "ObeliskRepair.inactive_preserves_measure": [],
+    "ObeliskRepair.run_positive": [],
+    "ObeliskRepair.run_excludes_ideal": [],
+    "ObeliskRepair.threshold_witness": []
+  },
+  "unexpected_axioms": [],
+  "warning_count": 0,
+  "stdout": "[4, 2, 3, 3]\n'ObeliskRepair.original_active_impossible' does not depend on any axioms\n'ObeliskRepair.FailedOriginal.active_strictly_decreases_measured_gap' does not depend on any axioms\n'ObeliskRepair.original_update_is_always_fixed' does not depend on any axioms\n'ObeliskRepair.original_dichotomy_collapses' does not depend on any axioms\n'ObeliskRepair.original_active_result_is_vacuous' does not depend on any axioms\n'ObeliskRepair.update_excludes_ideal' does not depend on any axioms\n'ObeliskRepair.update_positive' does not depend on any axioms\n'ObeliskRepair.inward_strictly_decreases_measure' does not depend on any axioms\n'ObeliskRepair.outward_strictly_increases_measure' does not depend on any axioms\n'ObeliskRepair.inactive_preserves_measure' does not depend on any axioms\n'ObeliskRepair.run_positive' does not depend on any axioms\n'ObeliskRepair.run_excludes_ideal' does not depend on any axioms\n'ObeliskRepair.rationalSignedMechanism' depends on axioms: [propext, Classical.choice, Quot.sound]\n'_private.workstreams.\u00ab10-formal-repair\u00bb.ObeliskRepair.0.ObeliskRepair.half_positive' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.workstreams.\u00ab10-formal-repair\u00bb.ObeliskRepair.0.ObeliskRepair.half_lt_self' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.workstreams.\u00ab10-formal-repair\u00bb.ObeliskRepair.0.ObeliskRepair.add_one_positive' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ObeliskRepair.rational_inward_gap_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskRepair.rational_outward_gap_increases' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskRepair.rational_pause_gap_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskRepair.rational_run_gap_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskRepair.computed_three_effect_trace' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskRepair.witness_effects_all_three' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskRepair.rational_gap_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskRepair.rational_gap_trajectory_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskRepair.rational_gap_trajectory_strictly_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskRepair.thresholdSelect_spec' depends on axioms: [propext]\n'ObeliskRepair.threshold_witness' does not depend on any axioms\n"
+}

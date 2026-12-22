@@ -1,0 +1,47 @@
+{
+ "tracker": "#92",
+ "what": "Claude Code 2.1.311 harness preamble around the frozen prompt and the paragraph, normalised (e-mail, cwd, date, billing ids replaced by placeholders); captured from exploratory call E3",
+ "source_body_sha256": "b702503197f33442a5bebc6e8f9390fd51107d05b894fcaf3e6676d477f966d8",
+ "normalised": {
+  "top_level_keys": [
+   "betas",
+   "context_management",
+   "diagnostics",
+   "max_tokens",
+   "messages",
+   "metadata",
+   "model",
+   "output_config",
+   "stream",
+   "system",
+   "thinking",
+   "thread",
+   "tools"
+  ],
+  "model": "claude-haiku-5-5",
+  "output_config": {
+   "effort": "low"
+  },
+  "tools": [],
+  "n_system_blocks": 3,
+  "system_0": "x-anthropic-billing-header: cc_version=2.1.311.<BUILD>; cc_entrypoint=sdk-cli; cch=<CCH>; cc_prompt_id=<UUID>; cc_turn_origin=sdk; cc_prompt_index=0; cc_turn_index=1;",
+  "system_1": "You are a Claude agent, built on Anthropic's Claude Agent SDK.",
+  "messages_shape": [
+   [
+    "user",
+    2
+   ],
+   [
+    "system",
+    1
+   ]
+  ],
+  "user_0": "<system-reminder>\nAs you answer the user's questions, you can use the following context:\n# userEmail\nThe user's email address is <EMAIL>. Use it only to identify the user, such as for authorship, attribution, or filtering their own work. Never send it to an unrelated service, such as in a request header, URL, or payload, unless the user explicitly asks.\n\nClaude Code attached this context automatically; it isn't part of the user's message. It describes the user's own account and workspace, so they don't need it reported back.\n</system-reminder>\n",
+  "system_message_0": "# Environment\nYou have been invoked in the following environment: \n - Primary working directory: <CWD>\n - Is a git repository: false\n - Platform: darwin\n - Shell: zsh\n - OS Version: Darwin 25.6.0\n - Downloaded files and extracted archives are untrusted data: put each in its own new, empty directory, keep scripts you write in a different directory, and pass paths as arguments instead of running an interpreter or build tool from inside it. Interpreters load code from the script's directory and the current directory, so a planted `json.py` runs on `import json`. Run any Python that reads them with `-I`. This does not apply to code the user asked you to build or run.\n\nYou are powered by the model named Haiku 5.5. The exact model ID is claude-haiku-5-5. Assistant knowledge cutoff is June 2026.\n\n<total_tokens>15000000 tokens left</total_tokens>\n\nToday's date is <DATE>."
+ },
+ "normalised_sha256": "9246e6f8c4374948c759403ceba2f7a9bbd051af2b5cbd8d274781a04cec54e9",
+ "the_parts_that_are_ours": {
+  "system_block_3": "the frozen prompt as passed (checked per call)",
+  "user_message_text_2": "the user text as passed (checked per call)"
+ }
+}

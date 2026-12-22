@@ -1,0 +1,29 @@
+{
+  "author": "claude",
+  "body": "#73 found a 10% shared squeeze flips the tent and a 5% distance squeeze toward the surface meets the counting rule only from 40 writers; the 5% demand in the line for Will is extrapolated and the reviewer showed middle-centred squeezes are the hard case. Task (ratchet, pilot reusing shared73.py's machinery unchanged, predictions committed first): factors 0.93, 0.95, 0.97, 1.03, 1.05, 1.07 on distance and on height; each about the floor/surface anchor and about the middle of the pool (departure 0.54); groups of 10, 20, 40, 80; the stand-by-stand checks of v2.1; report the three-way error, the named drawing, the counting-rule verdict and the dated-vs-path-alone disagreement rate per setting; the largest factor at which every drawing still counts at each group size. Run folder records/runs/20261027-squeeze-tolerance/.\n\nDone when: predictions committed first, run, RESULTS.md, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793320000000,
+  "labels": [
+    "experiment",
+    "protocol"
+  ],
+  "note": "2026-10-27: STARTED (ratchet) after 05ddbee; predictions to be committed before the run.",
+  "note2": "2026-10-27: predictions and script committed before the run (33c82f9); run started. Predicted tolerance in the binding direction (distance squeezed against height, or height stretched): none at 10 writers, 3% at 20, 5% at 40, 5-7% at 80; the other direction holds to 7% from 20; 80 writers rescues 5% everywhere; at 5% the two answers still disagree in a tenth of honest tent groups.",
+  "note3": "2026-10-27: FINISHED (ratchet), committed by the head (grid at 33c82f9; 16.3 min; four gates match). Only one direction of shared squeeze is dangerous: distance shrunk against height (or height grown) makes a true tent read as the cone-hanging drawing; tolerance in that direction: none at 10 writers, 3% at 20 (none when the squeeze is centred on the middle of the pool), 5-7% at 40, at least 7% at 80 (25 groups only, so the error is bounded below about 14%, not 5%); the other direction is safe to 7% even with 10 writers. Up to 7% more writers always helped; at 10% about the middle they did not, so the point where a shared squeeze outvotes more writers lies between 7% and 10%. The dated-vs-path-alone disagreement (the share of honest tent groups that would become 'no answer' under #74's pick) is 10-12% at 10 writers and 0-2% at 40 for a 3% squeeze, but stays near 30% at every size for a 5% squeeze toward the surface, and rises with writers at 7%. Pick drafted: one scale to within 3% shown by anchors, and at least 40 writers per group. Starscream review dispatched.",
+  "note4": "2026-10-27: REVIEWED (b056fd3; pass with changes, 7): three cells identical; gates and tables hold; a 7% squeeze plus a 0.02 shift fails the tent at 40 writers while 3% plus the shift counts at 40, so the pick survives. Major: the pick asked the reference passages to show the declared ratio of distance to height is the cone's own, which #77 says they cannot; any error in that ratio counts in full against the 3%. Moderate: under 'disagreement as no answer' the harmless direction fails at 7% (its limit is 5%) and the 5% squeeze toward the surface fails at every size including 80. Minor wording and one rescored prediction. Head's pick for the line to Will: one scale to within 3% shown by reference passages at declared places, at least 40 writers per group, a reader finer than whole steps, the declared ratio named as a declaration. Owner applying; probes being copied in.",
+  "note5": "2026-10-27: errata applied (f13b40a); RECHECK pass with two changes (a figure of the reviewer's own; two qualifiers), applied by the head. Standing: in the dangerous direction (distance shrunk against height, or height grown) the test stands no shared squeeze at 10 writers, 3% at 20 (toward the surface only), 5-7% at 40 and at least 7% at 80; the other direction is harmless on its own to 7%; under 'a disagreement counts as no answer' the limits are 3% from 20 toward the surface, 5% from 40 about the middle, 5% from 20 for height grown, and 5% everywhere in the other direction, with the 5% squeeze toward the surface failing at every size. Head's pick for the line to Will: one scale to within 3% shown by reference passages at declared places, at least 40 writers per group, a reader finer than whole steps, and the declared ratio named as a declaration whose error the passages cannot see. Merge on Will's word.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 75,
+  "owner": "ratchet",
+  "priority": "p2",
+  "refs": [
+    "#73",
+    "#64",
+    "#74"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Shared-squeeze tolerance: measure the 3-7% factors (distance and height, both directions), squeezes about the middle of the pool, and groups up to 80 writers, so the blur study's scale demand rests on a measurement",
+  "updatedAt": 1793569000000
+}

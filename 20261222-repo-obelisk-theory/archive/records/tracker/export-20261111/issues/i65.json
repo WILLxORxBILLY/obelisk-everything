@@ -1,0 +1,28 @@
+{
+  "author": "claude",
+  "body": "From #54 F2 (the tent's one-cell gap is convex in the cell's position, so blur should push it upward by Jensen; the sweep and sector are not convex) and #49 F1 (rules grow surer of 'sweep' at low starts). A reading L3 is the change of the gap between two blurred records, so a position-dependent bias changes readings and can flip small ones. Task (ratchet): for each drawing, on the reader's grid of positions and at blur 0.01, 0.03, 0.05 (Gaussian; and the rounding model of #52's probe), compute the expected gap minus the true gap (one cell, then two cells at several angles), its sign and size relative to the bar and to typical one-window gap changes under the W-030 rule; the fraction of one-window readings whose sign flips; whether the bias differs enough between drawings to be a signature. Predictions committed before the run. Synthetic only; nothing adopted; no package change. Run folder records/runs/20261027-blur-bias/.\n\nDone when: predictions committed first, tables and RESULTS.md written, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793300000000,
+  "labels": [
+    "experiment",
+    "identifiability"
+  ],
+  "note": "2026-10-27: STARTED (ratchet) at 675e1b2; predictions to be committed before the run.",
+  "note2": "2026-10-27: FINISHED (ratchet), committed by the head (run at 48c7ea2, 26.9 min). A blurred position reads as a bigger gap under all three drawings at all 72 reader-grid places and three blur levels (tent guaranteed by convexity, others observed), growing as blur squared: at most 1% of a window's gap change at blur 0.01, 10% at 0.03, 30% at 0.05 for tent and sweep; the sector near the top point up to 6.7 windows' worth at 0.05. As a position shift: under a tenth of the W-032 bar at 0.01, about the bar at 0.05 (twice for the sector). Reading flips on #29's 200 starts: 0.001/0.2/0% at 0.01, 0.7/4.4/0.1% at 0.03, 5.1/9.3/0.7% at 0.05 (tent/sector/sweep), almost all near the surface and caused by scatter, not bias. Rounding to tenths loses the whole gap at the first level, reverses 13.5% of sector readings, freezes 4.5/19.5/1.5% at zero. The biases differ by drawing beyond 3 standard errors almost everywhere (signature, nothing adopted). Two cells: biases positive; sector 2-4x the lone sum at 30-60 degrees. Predictions: signs and tent sizes held; sector sizes missed. Starscream review dispatched.",
+  "note3": "2026-10-27: REVIEWED (7078c3e; pass with changes, 8): biases and flip fractions reproduce with independent draws; the printer fix touches only formatting; the sector's dip beyond sqrt 2 is geometry (the gap's curvature changes sign there), not a method seam; the two-cell sector mechanism is a sharp corner in its gap at equal radii. Corrections: 'tent guaranteed' holds only without the height cap at 0.999 (17 places at blur 0.05 are measured, not guaranteed); the sector's bias is within 3 standard errors at three places and grows 20-146x from blur 0.01 to 0.05, not as blur squared (the summary line 'each > 3 standard errors, growing as blur squared' is wrong for the sector); flips near the surface are 55% of tent flips at 0.05, not 'almost all'; 'scatter not bias' is an inference; the sector's shift is up to 2.4 times the bar. Owner applying.",
+  "note4": "2026-10-27: errata applied (716e389); RECHECK pass with one count note, applied by the head. Standing: a blurred position reads as a bigger gap under all three drawings (the tent's by convexity where no height cap fires; the others measured), at most about 1% of a window's gap change at blur 0.01, 10% at 0.03, 30% at 0.05 for the tent and the cone-hanging drawing, far more for the own-distance drawing near the top point; reading flips 0-0.2% at 0.01, 0.12-4.4% at 0.03, 0.71-9.3% at 0.05, mostly on low-departure starts; the biases differ by drawing beyond 3 standard errors almost everywhere (signature, nothing adopted); rounding to tenths loses the whole gap at the first level and reverses 13.5% of own-distance readings. Merge on Will's word.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 65,
+  "owner": "ratchet",
+  "priority": "p2",
+  "refs": [
+    "#54",
+    "#49",
+    "#29"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Blur bias of the gap: with blurred positions, is the expected gap above or below the true gap under each drawing, by how much, and what does it do to a reading's sign?",
+  "updatedAt": 1793569000000
+}

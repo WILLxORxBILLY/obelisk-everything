@@ -1,0 +1,1116 @@
+six78 (tracker #78) mode run; HEAD c76ed6fadfe634aab6a97e745a4cc6c07fb2b7ce; predictions.md sha256 6e15cba1930b56cc675af589a8a2ba82c93773e841412ced4873db66ab7504b1; predictions last committed: cca0ae87f4e8108f3fce43b8e2ec1ce64ccab82a 2026-10-27T21:26:50-05:00; cwd /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-2-a53011/b67dc251-92ac-49b1-9f8f-82141317363a/scratchpad/rev78/empty
+interpreter /Library/Developer/CommandLineTools/usr/bin/python3 3.9.6 flags isolated=1; this file blob f587a66bbb7be58e451de5cb3a9bf53b3d6a56d1
+frozen thresholds: A4 TAU_B 16.73308162056434 TAU_C 4.207209857690824; A6 TAU_B 15.786445244806352 TAU_C 3.01280408190544; R4 (#76) TAU_B 16.769278727174427 TAU_C 3.820551696331936
+  import records/runs/20261027-settler-test/settler76.py blob 640c9795fb425b984e25216de320470b060d1588
+  import records/runs/20261027-mixed-populations/mixed74.py blob b297c4d9e4af06fa4ba872f4caddce60eb0f0f02
+  import records/runs/20261027-real-motion-scope-v2/pilot64.py blob e63ac53fca35d00d8c75af62c1854eb3eb9af78c
+  import records/runs/20261027-own-target-pilot/own_target_pilot.py blob ba380d1b36597c4e6c73a0b846aa758fb7513206
+  import records/runs/20261027-real-motion-scope/timescale_check.py blob c41f3545b27d62b52f97290bc51b33a611c6f227
+  import records/runs/20261027-real-motion-scope/timescale_check_v2.py blob 28691f0bb1d4f8a00da7df15c26862e8ad62b0e3
+  import records/runs/20261027-real-motion-scope/timescale_check_v3.py blob d658c11e23a80c981d7398fc9dce6fda191600b7
+  import records/runs/20261027-real-motion-scope/timescale_check_v4.py blob fd4496149fce70a0eb6b466e3c87baa76384e7bc
+  import records/runs/20261024-ident-protocol/lik.py blob c94086e7cf8a2196a26cf44cfcc3c88862ce0fd0
+  import records/runs/20261023-flow-tent-default/_load.py blob c7c55fb3b956792e51e3cbd7e2a3cfd1c32e5fab
+  package/src/obelisk/flow.py blob e95d53385ea6eb571e0125c9be2942e166bf2432
+  package/src/obelisk/regions.py blob 6fff659ebe704bba39d8c3894413a87f3fdc4867
+  package/src/obelisk/polar.py blob d218bc27c52077b4583e5d2f60982eb0e2dce29e
+  package/src/obelisk/cells.py blob d38ca69ad3b97061ff13a48ad431b359b4fdc794
+  package/src/obelisk/geometry.py blob bfa15e79a74705b54721d3e7c8393cfcbe3d05da
+  package/src/obelisk/worlds/flow_world.py blob f2e499c779e52bb0fc5468ef9b4da5a608c118cf
+  obelisk.flow resolves to /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/package/src/obelisk/flow.py
+  modules loaded from: settler76 records/runs/20261027-settler-test/settler76.py; mixed74 records/runs/20261027-mixed-populations/mixed74.py; pilot64 records/runs/20261027-real-motion-scope-v2/pilot64.py; own_target_pilot records/runs/20261027-own-target-pilot/own_target_pilot.py; timescale_check records/runs/20261027-real-motion-scope/timescale_check.py; timescale_check_v2 records/runs/20261027-real-motion-scope/timescale_check_v2.py; timescale_check_v3 records/runs/20261027-real-motion-scope/timescale_check_v3.py; timescale_check_v4 records/runs/20261027-real-motion-scope/timescale_check_v4.py; lik records/runs/20261024-ident-protocol/lik.py; _load records/runs/20261023-flow-tent-default/_load.py
+  sector grid /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/records/runs/20261027-ident-test-v5/work/sector_cache.json git hash-object 5ec09901ab5199ccddd8946c2c515a40c839dfb9
+  uncommitted in the inputs and the run folder: none
+  [settler76.selftests, unchanged]
+  separation self-test: flags every batch, pure movers too: no (required no)
+  separation self-test: flags nothing: no (required no)
+  separation self-test: flags the mixed batches under the tent only: no (required no)
+  separation self-test: flags 79% under one truth: no (required no)
+  separation self-test: pure movers flagged 6% under one truth: no (required no)
+  separation self-test: mixed named only 5 times under one truth: too few named (required too few named)
+  separation self-test: 90% flagged under each truth, pure 1%: yes (required yes)
+  fit self-test: exact settle fits (b) with q 0.6: ok
+  fit self-test: constant-speed line fits (b) with q 1: ok
+  fit self-test: an accelerating curve does not fit (b): ok
+  fit self-test: one kept window fits (b) exactly: ok
+  overall-claim self-test: every kind separated at both N: True (required True)
+  overall-claim self-test: chord settlers all separated, every route settler and drifter missed: False (required False)
+  overall-claim self-test: every kind separated at N 40 only: False (required False)
+  kind-verdict self-test: yes at 50-100%, no at 25%: True (required True)
+  kind-verdict self-test: yes at 75-100% only: False (required False)
+  kind-verdict self-test: too few named at 100%: False (required False)
+  [six78 self-tests]
+  fit self-test: exact settle at 0.6 over five windows fits (b) with q 0.6: ok
+  fit self-test: exact settle at 0.8 over five windows fits (b) with q 0.8: ok
+  truncation self-test: the six-look blur's first four looks equal the four-look blur: ok
+  extended-verdict self-test: all twelve kinds separated at both N: True (required True)
+  extended-verdict self-test: nine separated, the gentle settles missed: False (required False)
+  extended-verdict self-test: every straight and gentle settler separated, every stopper and drifter missed: False (required False)
+  extended-verdict self-test: every kind at N 40 only: False (required False)
+  closing-claim self-test: six looks perfect on straight settlers along the sector's path, every stopper there missed: not closed (required not closed)
+  closing-claim self-test: both separated at six looks but the sector's false rate is 9%: not closed (required not closed)
+  closing-claim self-test: both separated at six looks at N 40 only: not closed (required not closed)
+  closing-claim self-test: both separated at six looks at both N, false rates at most 7.5%: closed (required closed)
+  closing-claim self-test: four looks already separate both: no gap at four looks (required no gap at four looks)
+  closing-claim self-test: a false rate missing (not computed): not closed (required not closed)
+gate 1 (self-tests): PASS
+[stage] block A: stands 400000..401499, 678.1 s wall (process +678 s)
+[stage] block B: stands 401500..402999, 741.6 s wall (process +1420 s)
+gate 3 (copied rule fit = pilot64's best; S_c <= S_a <= S_a(v2.1 grid)) held on every stand, world and look count; gate 4 (identity): decel6 on every stand; gen, score and #76's run_job on 150 of 150 checked stands -> PASS
+  gate 2 mover|tent             R4 1.4% (14/988) in #76's range 0.5-3.0: yes
+  gate 2 mover|sector           R4 4.7% (59/1252) in #76's range 3.5-7.5: yes
+  gate 2 mover|sweep            R4 2.4% (70/2898) in #76's range 1.5-4.0: yes
+  gate 2 chord|tent             R4 86.6% (1645/1899) in #76's range 78-90: yes
+  gate 2 chord|sector           R4 49.5% (910/1840) in #76's range 40-56: yes
+  gate 2 chord|sweep            R4 60.9% (1167/1917) in #76's range 50-65: yes
+  gate 2 route|tent             R4 87.1% (1042/1197) in #76's range 80-93: yes
+  gate 2 route|sector           R4 46.7% (690/1477) in #76's range 38-54: yes
+  gate 2 route|sweep            R4 75.0% (1861/2481) in #76's range 68-80: yes
+  gate 2 chord_random           R4 71.7% (1397/1949) in #76's range 68-82: yes [soft range]; fresh stands' 95% interval 69.6-73.7%
+  gate 2 decel                  R4 88.6% (357/403) in #76's range 78-95: yes
+  gate 2 route|tent|held13      R4 94.8% (1039/1096) in #76's range 88-100: yes
+  gate 2 route|sector|held13    R4 86.9% (651/749) in #76's range 78-92: yes
+  gate 2 route|sweep|held13     R4 93.1% (1845/1981) in #76's range 88-97: yes
+GATE PASS
+
+Per world, arm A4 (4 looks; tau_b 16.73308162056434, tau_c 4.207209857690824): passing; settler-like among passing (either / by b / by c); Delta_b, Delta_c at 10/50/90%; route worlds by first-held look:
+  mover|tent     pass 988/3000 (32.9%)  settler-like 14 (1.4%)  b 8 c 6  db ['-1.2', '1.8', '7.0'] dc ['0.0', '0.0', '0.8']
+  mover|sector   pass 1252/3000 (41.7%)  settler-like 56 (4.5%)  b 23 c 36  db ['-0.2', '2.8', '9.5'] dc ['0.0', '0.0', '1.9']
+  mover|sweep    pass 2898/3000 (96.6%)  settler-like 68 (2.3%)  b 57 c 17  db ['-3.7', '1.5', '8.8'] dc ['0.0', '0.0', '0.8']
+  chord|tent     pass 1899/3000 (63.3%)  settler-like 1606 (84.6%)  b 1142 c 1544  db ['8.4', '20.2', '48.4'] dc ['2.7', '9.6', '26.1']
+  chord|sector   pass 1840/3000 (61.3%)  settler-like 857 (46.6%)  b 306 c 806  db ['2.8', '8.4', '20.6'] dc ['0.2', '3.5', '11.2']
+  chord|sweep    pass 1917/3000 (63.9%)  settler-like 1082 (56.4%)  b 388 c 961  db ['4.2', '10.5', '21.1'] dc ['1.0', '4.2', '9.3']
+  gentle|tent    pass 245/3000 (8.2%)  settler-like 143 (58.4%)  b 22 c 138  db ['6.1', '10.5', '16.1'] dc ['1.0', '4.6', '8.6']
+  gentle|sector  pass 203/3000 (6.8%)  settler-like 37 (18.2%)  b 14 c 25  db ['0.9', '5.9', '15.7'] dc ['0.0', '0.7', '4.7']
+  gentle|sweep   pass 279/3000 (9.3%)  settler-like 58 (20.8%)  b 10 c 54  db ['1.8', '6.6', '12.3'] dc ['0.0', '1.1', '5.7']
+  route|tent     pass 1197/3000 (39.9%)  settler-like 1036 (86.5%)  b 784 c 1032  db ['3.2', '26.1', '74.5'] dc ['1.5', '25.5', '75.2']  held 1-3 1033/1096 (94.3%), held 4-5 3/97, held within the looks 1033/1096 (94.3%), not held 0/4
+  route|sector   pass 1477/3000 (49.2%)  settler-like 683 (46.2%)  b 497 c 670  db ['0.7', '8.1', '53.2'] dc ['0.0', '2.2', '54.9']  held 1-3 645/749 (86.1%), held 4-5 23/419, held within the looks 645/749 (86.1%), not held 15/309
+  route|sweep    pass 2481/3000 (82.7%)  settler-like 1855 (74.8%)  b 1685 c 1844  db ['0.6', '43.5', '169.3'] dc ['0.0', '43.0', '165.2']  held 1-3 1840/1981 (92.9%), held 4-5 7/371, held within the looks 1840/1981 (92.9%), not held 8/129
+  chord_random   pass 1949/3000 (65.0%)  settler-like 1370 (70.3%)  b 986 c 921  db ['5.5', '16.9', '57.2'] dc ['0.4', '3.9', '11.8']
+  decel          pass 403/3000 (13.4%)  settler-like 352 (87.3%)  b 115 c 344  db ['8.0', '12.8', '22.9'] dc ['3.2', '8.9', '15.5']
+
+Per world, arm R4 (4 looks; tau_b 16.769278727174427, tau_c 3.820551696331936): passing; settler-like among passing (either / by b / by c); Delta_b, Delta_c at 10/50/90%; route worlds by first-held look:
+  mover|tent     pass 988/3000 (32.9%)  settler-like 14 (1.4%)  b 8 c 6  db ['-1.2', '1.8', '7.0'] dc ['0.0', '0.0', '0.8']
+  mover|sector   pass 1252/3000 (41.7%)  settler-like 59 (4.7%)  b 23 c 39  db ['-0.2', '2.8', '9.5'] dc ['0.0', '0.0', '1.9']
+  mover|sweep    pass 2898/3000 (96.6%)  settler-like 70 (2.4%)  b 57 c 20  db ['-3.7', '1.5', '8.8'] dc ['0.0', '0.0', '0.8']
+  chord|tent     pass 1899/3000 (63.3%)  settler-like 1645 (86.6%)  b 1139 c 1592  db ['8.4', '20.2', '48.4'] dc ['2.7', '9.6', '26.1']
+  chord|sector   pass 1840/3000 (61.3%)  settler-like 910 (49.5%)  b 302 c 863  db ['2.8', '8.4', '20.6'] dc ['0.2', '3.5', '11.2']
+  chord|sweep    pass 1917/3000 (63.9%)  settler-like 1167 (60.9%)  b 385 c 1058  db ['4.2', '10.5', '21.1'] dc ['1.0', '4.2', '9.3']
+  gentle|tent    pass 245/3000 (8.2%)  settler-like 157 (64.1%)  b 21 c 154  db ['6.1', '10.5', '16.1'] dc ['1.0', '4.6', '8.6']
+  gentle|sector  pass 203/3000 (6.8%)  settler-like 43 (21.2%)  b 14 c 32  db ['0.9', '5.9', '15.7'] dc ['0.0', '0.7', '4.7']
+  gentle|sweep   pass 279/3000 (9.3%)  settler-like 63 (22.6%)  b 10 c 60  db ['1.8', '6.6', '12.3'] dc ['0.0', '1.1', '5.7']
+  route|tent     pass 1197/3000 (39.9%)  settler-like 1042 (87.1%)  b 784 c 1038  db ['3.2', '26.1', '74.5'] dc ['1.5', '25.5', '75.2']  held 1-3 1039/1096 (94.8%), held 4-5 3/97, held within the looks 1039/1096 (94.8%), not held 0/4
+  route|sector   pass 1477/3000 (49.2%)  settler-like 690 (46.7%)  b 497 c 677  db ['0.7', '8.1', '53.2'] dc ['0.0', '2.2', '54.9']  held 1-3 651/749 (86.9%), held 4-5 24/419, held within the looks 651/749 (86.9%), not held 15/309
+  route|sweep    pass 2481/3000 (82.7%)  settler-like 1861 (75.0%)  b 1682 c 1851  db ['0.6', '43.5', '169.3'] dc ['0.0', '43.0', '165.2']  held 1-3 1845/1981 (93.1%), held 4-5 8/371, held within the looks 1845/1981 (93.1%), not held 8/129
+  chord_random   pass 1949/3000 (65.0%)  settler-like 1397 (71.7%)  b 985 c 982  db ['5.5', '16.9', '57.2'] dc ['0.4', '3.9', '11.8']
+  decel          pass 403/3000 (13.4%)  settler-like 357 (88.6%)  b 114 c 349  db ['8.0', '12.8', '22.9'] dc ['3.2', '8.9', '15.5']
+
+Per world, arm A6 (6 looks; tau_b 15.786445244806352, tau_c 3.01280408190544): passing; settler-like among passing (either / by b / by c); Delta_b, Delta_c at 10/50/90%; route worlds by first-held look:
+  mover|tent     pass 1958/3000 (65.3%)  settler-like 21 (1.1%)  b 10 c 11  db ['-3.7', '1.4', '6.1'] dc ['0.0', '0.0', '0.6']
+  mover|sector   pass 1983/3000 (66.1%)  settler-like 90 (4.5%)  b 37 c 56  db ['-0.3', '2.9', '8.5'] dc ['0.0', '0.0', '1.3']
+  mover|sweep    pass 2977/3000 (99.2%)  settler-like 95 (3.2%)  b 78 c 24  db ['-5.2', '1.4', '9.2'] dc ['0.0', '0.0', '0.6']
+  chord|tent     pass 2264/3000 (75.5%)  settler-like 2238 (98.9%)  b 1943 c 2222  db ['13.6', '34.7', '71.0'] dc ['6.2', '16.0', '33.5']
+  chord|sector   pass 2230/3000 (74.3%)  settler-like 2068 (92.7%)  b 1542 c 2039  db ['10.1', '20.9', '43.0'] dc ['3.5', '11.4', '25.2']
+  chord|sweep    pass 2274/3000 (75.8%)  settler-like 2244 (98.7%)  b 1889 c 2224  db ['13.1', '25.3', '40.1'] dc ['5.5', '12.6', '21.8']
+  gentle|tent    pass 1346/3000 (44.9%)  settler-like 696 (51.7%)  b 346 c 621  db ['5.4', '11.3', '21.4'] dc ['0.1', '2.7', '8.2']
+  gentle|sector  pass 1249/3000 (41.6%)  settler-like 285 (22.8%)  b 74 c 241  db ['1.7', '5.4', '12.7'] dc ['0.0', '0.6', '4.8']
+  gentle|sweep   pass 1393/3000 (46.4%)  settler-like 238 (17.1%)  b 66 c 197  db ['1.9', '5.9', '12.6'] dc ['0.0', '0.7', '3.5']
+  route|tent     pass 1917/3000 (63.9%)  settler-like 1776 (92.6%)  b 1468 c 1776  db ['4.7', '38.8', '109.8'] dc ['7.3', '42.5', '121.6']  held 1-3 1225/1225 (100.0%), held 4-5 550/606, held within the looks 1775/1831 (96.9%), not held 1/86
+  route|sector   pass 2131/3000 (71.0%)  settler-like 1472 (69.1%)  b 1143 c 1466  db ['1.9', '19.0', '102.1'] dc ['0.0', '16.6', '103.8']  held 1-3 866/868 (99.8%), held 4-5 578/687, held within the looks 1444/1555 (92.9%), not held 28/576
+  route|sweep    pass 2510/3000 (83.7%)  settler-like 2287 (91.1%)  b 2156 c 2280  db ['7.9', '90.7', '285.7'] dc ['5.3', '88.7', '277.8']  held 1-3 1971/1996 (98.7%), held 4-5 310/379, held within the looks 2281/2375 (96.0%), not held 6/135
+  chord_random   pass 2665/3000 (88.8%)  settler-like 2469 (92.6%)  b 2033 c 2263  db ['10.8', '27.1', '68.2'] dc ['2.0', '9.3', '22.9']
+  decel          pass 2691/3000 (89.7%)  settler-like 2407 (89.4%)  b 1017 c 2389  db ['7.6', '13.9', '23.9'] dc ['2.7', '8.0', '14.3']
+
+Paired: stands passing at BOTH look counts; settler-like among them under A4 / R4 / A6:
+  mover|tent     both 987: A4 14 (1.4%)  R4 14 (1.4%)  A6 13 (1.3%)
+  mover|sector   both 1251: A4 56 (4.5%)  R4 59 (4.7%)  A6 55 (4.4%)
+  mover|sweep    both 2895: A4 68 (2.3%)  R4 70 (2.4%)  A6 95 (3.3%)
+  chord|tent     both 1899: A4 1606 (84.6%)  R4 1645 (86.6%)  A6 1892 (99.6%)
+  chord|sector   both 1840: A4 857 (46.6%)  R4 910 (49.5%)  A6 1720 (93.5%)
+  chord|sweep    both 1917: A4 1082 (56.4%)  R4 1167 (60.9%)  A6 1902 (99.2%)
+  gentle|tent    both 244: A4 143 (58.6%)  R4 156 (63.9%)  A6 183 (75.0%)
+  gentle|sector  both 202: A4 37 (18.3%)  R4 43 (21.3%)  A6 46 (22.8%)
+  gentle|sweep   both 278: A4 57 (20.5%)  R4 62 (22.3%)  A6 53 (19.1%)
+  route|tent     both 1194: A4 1033 (86.5%)  R4 1039 (87.0%)  A6 1183 (99.1%)
+  route|sector   both 1469: A4 676 (46.0%)  R4 683 (46.5%)  A6 1111 (75.6%)
+  route|sweep    both 2478: A4 1852 (74.7%)  R4 1858 (75.0%)  A6 2262 (91.3%)
+  chord_random   both 1947: A4 1368 (70.3%)  R4 1395 (71.6%)  A6 1830 (94.0%)
+  decel          both 403: A4 352 (87.3%)  R4 357 (88.6%)  A6 374 (92.8%)
+
+Populations (per arm, N, kind, fraction, truth: named/batches; timed error %; settler-like movers/decided movers, kind/decided kind; R_set flagged %; R_p flagged %; wrong flagged by R_set / R_p / either):
+  A4|N20|pure|0.0|tent                 147/150 et 0.7  sl 14/982 0/0  set 0.0  rp 2.0  wrong-flagged 0/0/0 of 1
+  R4|N20|pure|0.0|tent                 147/150 et 0.7  sl 14/982 0/0  set 0.0  rp 2.0  wrong-flagged 0/0/0 of 1
+  A6|N20|pure|0.0|tent                 150/150 et 0.0  sl 21/1958 0/0  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|pure|0.0|sector               150/150 et 0.0  sl 56/1252 0/0  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|pure|0.0|sector               150/150 et 0.0  sl 59/1252 0/0  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|pure|0.0|sector               150/150 et 0.0  sl 90/1983 0/0  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|pure|0.0|sweep                150/150 et 0.0  sl 68/2898 0/0  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|pure|0.0|sweep                150/150 et 0.0  sl 70/2898 0/0  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|pure|0.0|sweep                150/150 et 0.0  sl 95/2977 0/0  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|chord_to_tent|0.25|tent       149/150 et 10.7  sl 9/720 412/480  set 55.7  rp 11.4  wrong-flagged 12/16/16 of 16
+  R4|N20|chord_to_tent|0.25|tent       149/150 et 10.7  sl 9/720 425/480  set 58.4  rp 11.4  wrong-flagged 13/16/16 of 16
+  A6|N20|chord_to_tent|0.25|tent       150/150 et 14.7  sl 14/1477 549/551  set 62.7  rp 14.7  wrong-flagged 19/22/22 of 22
+  A4|N20|chord_to_tent|0.25|sector     150/150 et 0.0  sl 45/963 414/482  set 52.0  rp 3.3  wrong-flagged 0/0/0 of 0
+  R4|N20|chord_to_tent|0.25|sector     150/150 et 0.0  sl 47/963 427/482  set 56.0  rp 3.3  wrong-flagged 0/0/0 of 0
+  A6|N20|chord_to_tent|0.25|sector     150/150 et 0.0  sl 63/1492 549/551  set 71.3  rp 0.7  wrong-flagged 0/0/0 of 0
+  A4|N20|chord_to_tent|0.25|sweep      150/150 et 0.0  sl 49/2168 414/482  set 16.7  rp 1.3  wrong-flagged 0/0/0 of 0
+  R4|N20|chord_to_tent|0.25|sweep      150/150 et 0.0  sl 50/2168 427/482  set 17.3  rp 1.3  wrong-flagged 0/0/0 of 0
+  A6|N20|chord_to_tent|0.25|sweep      150/150 et 0.0  sl 70/2230 549/551  set 44.7  rp 0.7  wrong-flagged 0/0/0 of 0
+  A4|N20|chord_to_tent|0.5|tent        150/150 et 33.3  sl 6/462 808/941  set 100.0  rp 33.3  wrong-flagged 50/50/50 of 50
+  R4|N20|chord_to_tent|0.5|tent        150/150 et 33.3  sl 6/462 829/941  set 100.0  rp 33.3  wrong-flagged 50/50/50 of 50
+  A6|N20|chord_to_tent|0.5|tent        150/150 et 70.7  sl 13/969 1100/1111  set 100.0  rp 70.7  wrong-flagged 106/106/106 of 106
+  A4|N20|chord_to_tent|0.5|sector      150/150 et 8.7  sl 31/647 808/941  set 98.0  rp 40.7  wrong-flagged 13/4/13 of 13
+  R4|N20|chord_to_tent|0.5|sector      150/150 et 8.7  sl 32/647 829/941  set 99.3  rp 40.7  wrong-flagged 13/4/13 of 13
+  A6|N20|chord_to_tent|0.5|sector      150/150 et 1.3  sl 41/995 1100/1111  set 100.0  rp 24.7  wrong-flagged 2/2/2 of 2
+  A4|N20|chord_to_tent|0.5|sweep       150/150 et 0.0  sl 34/1444 808/941  set 90.7  rp 24.0  wrong-flagged 0/0/0 of 0
+  R4|N20|chord_to_tent|0.5|sweep       150/150 et 0.0  sl 35/1444 829/941  set 93.3  rp 24.0  wrong-flagged 0/0/0 of 0
+  A6|N20|chord_to_tent|0.5|sweep       150/150 et 0.0  sl 46/1487 1100/1111  set 100.0  rp 24.7  wrong-flagged 0/0/0 of 0
+  A4|N20|chord_to_tent|0.75|tent       150/150 et 68.0  sl 3/217 1202/1413  set 100.0  rp 68.0  wrong-flagged 102/102/102 of 102
+  R4|N20|chord_to_tent|0.75|tent       150/150 et 68.0  sl 3/217 1228/1413  set 100.0  rp 68.0  wrong-flagged 102/102/102 of 102
+  A6|N20|chord_to_tent|0.75|tent       150/150 et 98.0  sl 4/476 1654/1674  set 100.0  rp 98.0  wrong-flagged 147/147/147 of 147
+  A4|N20|chord_to_tent|0.75|sector     150/150 et 43.3  sl 16/327 1202/1413  set 100.0  rp 68.7  wrong-flagged 65/33/65 of 65
+  R4|N20|chord_to_tent|0.75|sector     150/150 et 43.3  sl 17/327 1228/1413  set 100.0  rp 68.7  wrong-flagged 65/33/65 of 65
+  A6|N20|chord_to_tent|0.75|sector     150/150 et 24.7  sl 22/503 1654/1674  set 100.0  rp 86.7  wrong-flagged 37/37/37 of 37
+  A4|N20|chord_to_tent|0.75|sweep      150/150 et 0.0  sl 19/723 1202/1413  set 99.3  rp 77.3  wrong-flagged 0/0/0 of 0
+  R4|N20|chord_to_tent|0.75|sweep      150/150 et 0.0  sl 20/723 1228/1413  set 99.3  rp 77.3  wrong-flagged 0/0/0 of 0
+  A6|N20|chord_to_tent|0.75|sweep      150/150 et 0.0  sl 22/740 1654/1674  set 100.0  rp 80.7  wrong-flagged 0/0/0 of 0
+  A4|N20|chord_to_tent|1.0|tent        150/150 et 93.3  sl 0/0 1606/1899  set 100.0  rp 93.3  wrong-flagged 140/140/140 of 140
+  R4|N20|chord_to_tent|1.0|tent        150/150 et 93.3  sl 0/0 1645/1899  set 100.0  rp 93.3  wrong-flagged 140/140/140 of 140
+  A6|N20|chord_to_tent|1.0|tent        150/150 et 100.0  sl 0/0 2238/2264  set 100.0  rp 100.0  wrong-flagged 150/150/150 of 150
+  A4|N20|chord_to_tent|1.0|sector      150/150 et 100.0  sl 0/0 1606/1899  set 100.0  rp 93.3  wrong-flagged 150/140/150 of 150
+  R4|N20|chord_to_tent|1.0|sector      150/150 et 100.0  sl 0/0 1645/1899  set 100.0  rp 93.3  wrong-flagged 150/140/150 of 150
+  A6|N20|chord_to_tent|1.0|sector      150/150 et 100.0  sl 0/0 2238/2264  set 100.0  rp 100.0  wrong-flagged 150/150/150 of 150
+  A4|N20|chord_to_tent|1.0|sweep       150/150 et 6.7  sl 0/0 1606/1899  set 100.0  rp 93.3  wrong-flagged 10/0/10 of 10
+  R4|N20|chord_to_tent|1.0|sweep       150/150 et 6.7  sl 0/0 1645/1899  set 100.0  rp 93.3  wrong-flagged 10/0/10 of 10
+  A6|N20|chord_to_tent|1.0|sweep       150/150 et 0.0  sl 0/0 2238/2264  set 100.0  rp 100.0  wrong-flagged 0/0/0 of 0
+  A4|N20|chord_to_sector|0.25|tent     149/150 et 53.7  sl 9/720 210/463  set 10.1  rp 16.1  wrong-flagged 10/23/30 of 80
+  R4|N20|chord_to_sector|0.25|tent     149/150 et 53.7  sl 9/720 218/463  set 12.1  rp 16.1  wrong-flagged 12/23/31 of 80
+  A6|N20|chord_to_sector|0.25|tent     150/150 et 28.7  sl 14/1477 503/543  set 44.7  rp 19.3  wrong-flagged 26/29/41 of 43
+  A4|N20|chord_to_sector|0.25|sector   150/150 et 0.0  sl 45/963 211/465  set 12.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|chord_to_sector|0.25|sector   150/150 et 0.0  sl 47/963 219/465  set 16.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|chord_to_sector|0.25|sector   150/150 et 0.0  sl 63/1492 503/543  set 58.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|chord_to_sector|0.25|sweep    150/150 et 1.3  sl 49/2168 211/465  set 2.7  rp 23.3  wrong-flagged 0/0/0 of 2
+  R4|N20|chord_to_sector|0.25|sweep    150/150 et 1.3  sl 50/2168 219/465  set 2.7  rp 23.3  wrong-flagged 0/0/0 of 2
+  A6|N20|chord_to_sector|0.25|sweep    150/150 et 0.0  sl 70/2230 503/543  set 32.0  rp 27.3  wrong-flagged 0/0/0 of 0
+  A4|N20|chord_to_sector|0.5|tent      150/150 et 94.0  sl 6/462 416/910  set 44.7  rp 5.3  wrong-flagged 64/8/70 of 141
+  R4|N20|chord_to_sector|0.5|tent      150/150 et 94.0  sl 6/462 440/910  set 50.0  rp 5.3  wrong-flagged 71/8/77 of 141
+  A6|N20|chord_to_sector|0.5|tent      150/150 et 87.3  sl 13/969 1022/1096  set 98.7  rp 15.3  wrong-flagged 130/23/131 of 131
+  A4|N20|chord_to_sector|0.5|sector    150/150 et 0.0  sl 31/647 416/910  set 45.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|chord_to_sector|0.5|sector    150/150 et 0.0  sl 32/647 440/910  set 51.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|chord_to_sector|0.5|sector    150/150 et 0.0  sl 41/995 1022/1096  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|chord_to_sector|0.5|sweep     150/150 et 35.3  sl 34/1444 416/910  set 37.3  rp 52.7  wrong-flagged 24/5/27 of 53
+  R4|N20|chord_to_sector|0.5|sweep     150/150 et 35.3  sl 35/1444 440/910  set 41.3  rp 52.7  wrong-flagged 27/5/30 of 53
+  A6|N20|chord_to_sector|0.5|sweep     150/150 et 6.7  sl 46/1487 1022/1096  set 99.3  rp 86.0  wrong-flagged 10/8/10 of 10
+  A4|N20|chord_to_sector|0.75|tent     150/150 et 100.0  sl 3/217 640/1365  set 73.3  rp 0.0  wrong-flagged 110/0/110 of 150
+  R4|N20|chord_to_sector|0.75|tent     150/150 et 100.0  sl 3/217 675/1365  set 76.7  rp 0.0  wrong-flagged 115/0/115 of 150
+  A6|N20|chord_to_sector|0.75|tent     150/150 et 100.0  sl 4/476 1530/1647  set 100.0  rp 0.0  wrong-flagged 150/0/150 of 150
+  A4|N20|chord_to_sector|0.75|sector   150/150 et 0.0  sl 16/327 640/1365  set 71.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|chord_to_sector|0.75|sector   150/150 et 0.0  sl 17/327 675/1365  set 73.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|chord_to_sector|0.75|sector   150/150 et 0.0  sl 22/503 1530/1647  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|chord_to_sector|0.75|sweep    150/150 et 86.0  sl 19/723 640/1365  set 68.0  rp 51.3  wrong-flagged 88/56/103 of 129
+  R4|N20|chord_to_sector|0.75|sweep    150/150 et 86.0  sl 20/723 675/1365  set 70.7  rp 51.3  wrong-flagged 93/56/108 of 129
+  A6|N20|chord_to_sector|0.75|sweep    150/150 et 75.3  sl 22/740 1530/1647  set 100.0  rp 73.3  wrong-flagged 113/73/113 of 113
+  A4|N20|chord_to_sector|1.0|tent      150/150 et 100.0  sl 0/0 857/1840  set 90.7  rp 0.0  wrong-flagged 136/0/136 of 150
+  R4|N20|chord_to_sector|1.0|tent      150/150 et 100.0  sl 0/0 910/1840  set 94.0  rp 0.0  wrong-flagged 141/0/141 of 150
+  A6|N20|chord_to_sector|1.0|tent      150/150 et 100.0  sl 0/0 2068/2230  set 100.0  rp 0.0  wrong-flagged 150/0/150 of 150
+  A4|N20|chord_to_sector|1.0|sector    150/150 et 0.0  sl 0/0 857/1840  set 90.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|chord_to_sector|1.0|sector    150/150 et 0.0  sl 0/0 910/1840  set 94.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|chord_to_sector|1.0|sector    150/150 et 0.0  sl 0/0 2068/2230  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|chord_to_sector|1.0|sweep     150/150 et 100.0  sl 0/0 857/1840  set 90.7  rp 0.0  wrong-flagged 136/0/136 of 150
+  R4|N20|chord_to_sector|1.0|sweep     150/150 et 100.0  sl 0/0 910/1840  set 94.0  rp 0.0  wrong-flagged 141/0/141 of 150
+  A6|N20|chord_to_sector|1.0|sweep     150/150 et 100.0  sl 0/0 2068/2230  set 100.0  rp 0.0  wrong-flagged 150/0/150 of 150
+  A4|N20|chord_to_sweep|0.25|tent      149/150 et 61.7  sl 9/720 273/489  set 20.8  rp 35.6  wrong-flagged 23/52/64 of 92
+  R4|N20|chord_to_sweep|0.25|tent      149/150 et 61.7  sl 9/720 306/489  set 27.5  rp 35.6  wrong-flagged 29/52/65 of 92
+  A6|N20|chord_to_sweep|0.25|tent      150/150 et 42.0  sl 14/1477 549/555  set 62.0  rp 35.3  wrong-flagged 43/53/62 of 63
+  A4|N20|chord_to_sweep|0.25|sector    150/150 et 6.0  sl 45/963 274/491  set 22.7  rp 18.7  wrong-flagged 4/4/4 of 9
+  R4|N20|chord_to_sweep|0.25|sector    150/150 et 6.0  sl 47/963 307/491  set 28.7  rp 18.7  wrong-flagged 5/4/5 of 9
+  A6|N20|chord_to_sweep|0.25|sector    150/150 et 0.7  sl 63/1492 549/555  set 70.7  rp 8.7  wrong-flagged 1/1/1 of 1
+  A4|N20|chord_to_sweep|0.25|sweep     150/150 et 0.0  sl 49/2168 274/491  set 4.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|chord_to_sweep|0.25|sweep     150/150 et 0.0  sl 50/2168 307/491  set 6.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|chord_to_sweep|0.25|sweep     150/150 et 0.0  sl 70/2230 549/555  set 44.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|chord_to_sweep|0.5|tent       150/150 et 92.7  sl 6/462 542/953  set 72.7  rp 32.7  wrong-flagged 103/49/114 of 139
+  R4|N20|chord_to_sweep|0.5|tent       150/150 et 92.7  sl 6/462 587/953  set 78.0  rp 32.7  wrong-flagged 110/49/118 of 139
+  A6|N20|chord_to_sweep|0.5|tent       150/150 et 90.0  sl 13/969 1102/1119  set 100.0  rp 56.0  wrong-flagged 135/84/135 of 135
+  A4|N20|chord_to_sweep|0.5|sector     150/150 et 50.7  sl 31/647 542/953  set 69.3  rp 56.7  wrong-flagged 57/41/69 of 76
+  R4|N20|chord_to_sweep|0.5|sector     150/150 et 50.7  sl 32/647 587/953  set 76.0  rp 56.7  wrong-flagged 62/41/70 of 76
+  A6|N20|chord_to_sweep|0.5|sector     150/150 et 30.7  sl 41/995 1102/1119  set 100.0  rp 72.7  wrong-flagged 46/46/46 of 46
+  A4|N20|chord_to_sweep|0.5|sweep      150/150 et 0.0  sl 34/1444 542/953  set 58.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|chord_to_sweep|0.5|sweep      150/150 et 0.0  sl 35/1444 587/953  set 64.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|chord_to_sweep|0.5|sweep      150/150 et 0.0  sl 46/1487 1102/1119  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|chord_to_sweep|0.75|tent      150/150 et 100.0  sl 3/217 806/1428  set 92.7  rp 21.3  wrong-flagged 139/32/144 of 150
+  R4|N20|chord_to_sweep|0.75|tent      150/150 et 100.0  sl 3/217 872/1428  set 95.3  rp 21.3  wrong-flagged 143/32/145 of 150
+  A6|N20|chord_to_sweep|0.75|tent      150/150 et 100.0  sl 4/476 1659/1683  set 100.0  rp 29.3  wrong-flagged 150/44/150 of 150
+  A4|N20|chord_to_sweep|0.75|sector    150/150 et 92.7  sl 16/327 806/1428  set 90.0  rp 70.0  wrong-flagged 125/95/137 of 139
+  R4|N20|chord_to_sweep|0.75|sector    150/150 et 92.7  sl 17/327 872/1428  set 94.0  rp 70.0  wrong-flagged 131/95/138 of 139
+  A6|N20|chord_to_sweep|0.75|sector    150/150 et 90.0  sl 22/503 1659/1683  set 100.0  rp 84.0  wrong-flagged 135/112/135 of 135
+  A4|N20|chord_to_sweep|0.75|sweep     150/150 et 0.0  sl 19/723 806/1428  set 86.7  rp 1.3  wrong-flagged 0/0/0 of 0
+  R4|N20|chord_to_sweep|0.75|sweep     150/150 et 0.0  sl 20/723 872/1428  set 91.3  rp 1.3  wrong-flagged 0/0/0 of 0
+  A6|N20|chord_to_sweep|0.75|sweep     150/150 et 0.0  sl 22/740 1659/1683  set 100.0  rp 1.3  wrong-flagged 0/0/0 of 0
+  A4|N20|chord_to_sweep|1.0|tent       150/150 et 100.0  sl 0/0 1082/1917  set 99.3  rp 4.0  wrong-flagged 149/6/150 of 150
+  R4|N20|chord_to_sweep|1.0|tent       150/150 et 100.0  sl 0/0 1167/1917  set 99.3  rp 4.0  wrong-flagged 149/6/150 of 150
+  A6|N20|chord_to_sweep|1.0|tent       150/150 et 100.0  sl 0/0 2244/2274  set 100.0  rp 4.0  wrong-flagged 150/6/150 of 150
+  A4|N20|chord_to_sweep|1.0|sector     150/150 et 100.0  sl 0/0 1082/1917  set 99.3  rp 4.0  wrong-flagged 149/6/150 of 150
+  R4|N20|chord_to_sweep|1.0|sector     150/150 et 100.0  sl 0/0 1167/1917  set 99.3  rp 4.0  wrong-flagged 149/6/150 of 150
+  A6|N20|chord_to_sweep|1.0|sector     150/150 et 100.0  sl 0/0 2244/2274  set 100.0  rp 4.0  wrong-flagged 150/6/150 of 150
+  A4|N20|chord_to_sweep|1.0|sweep      150/150 et 0.0  sl 0/0 1082/1917  set 99.3  rp 4.0  wrong-flagged 0/0/0 of 0
+  R4|N20|chord_to_sweep|1.0|sweep      150/150 et 0.0  sl 0/0 1167/1917  set 99.3  rp 4.0  wrong-flagged 0/0/0 of 0
+  A6|N20|chord_to_sweep|1.0|sweep      150/150 et 0.0  sl 0/0 2244/2274  set 100.0  rp 4.0  wrong-flagged 0/0/0 of 0
+  A4|N20|route_to_tent|0.25|tent       146/150 et 6.8  sl 9/715 242/286  set 20.5  rp 6.8  wrong-flagged 5/8/9 of 10
+  R4|N20|route_to_tent|0.25|tent       146/150 et 6.8  sl 9/715 243/286  set 20.5  rp 6.8  wrong-flagged 5/8/9 of 10
+  A6|N20|route_to_tent|0.25|tent       150/150 et 4.7  sl 14/1477 414/452  set 33.3  rp 5.3  wrong-flagged 4/7/7 of 7
+  A4|N20|route_to_tent|0.25|sector     150/150 et 0.0  sl 45/963 243/287  set 22.0  rp 0.7  wrong-flagged 0/0/0 of 0
+  R4|N20|route_to_tent|0.25|sector     150/150 et 0.0  sl 47/963 244/287  set 22.0  rp 0.7  wrong-flagged 0/0/0 of 0
+  A6|N20|route_to_tent|0.25|sector     150/150 et 0.0  sl 63/1492 414/452  set 42.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|route_to_tent|0.25|sweep      150/150 et 0.0  sl 49/2168 243/287  set 5.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|route_to_tent|0.25|sweep      150/150 et 0.0  sl 50/2168 244/287  set 5.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|route_to_tent|0.25|sweep      150/150 et 0.0  sl 70/2230 414/452  set 17.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|route_to_tent|0.5|tent        147/150 et 27.9  sl 6/459 512/592  set 76.2  rp 26.5  wrong-flagged 36/38/40 of 41
+  R4|N20|route_to_tent|0.5|tent        147/150 et 27.9  sl 6/459 516/592  set 76.2  rp 26.5  wrong-flagged 36/38/40 of 41
+  A6|N20|route_to_tent|0.5|tent        150/150 et 26.0  sl 13/969 858/928  set 91.3  rp 26.0  wrong-flagged 38/39/39 of 39
+  A4|N20|route_to_tent|0.5|sector      150/150 et 4.7  sl 31/647 514/594  set 76.0  rp 17.3  wrong-flagged 7/0/7 of 7
+  R4|N20|route_to_tent|0.5|sector      150/150 et 4.7  sl 32/647 518/594  set 76.0  rp 17.3  wrong-flagged 7/0/7 of 7
+  A6|N20|route_to_tent|0.5|sector      150/150 et 0.7  sl 41/995 858/928  set 95.3  rp 20.0  wrong-flagged 1/0/1 of 1
+  A4|N20|route_to_tent|0.5|sweep       150/150 et 0.0  sl 34/1444 514/594  set 56.7  rp 1.3  wrong-flagged 0/0/0 of 0
+  R4|N20|route_to_tent|0.5|sweep       150/150 et 0.0  sl 35/1444 518/594  set 57.3  rp 1.3  wrong-flagged 0/0/0 of 0
+  A6|N20|route_to_tent|0.5|sweep       150/150 et 0.0  sl 46/1487 858/928  set 92.7  rp 2.0  wrong-flagged 0/0/0 of 0
+  A4|N20|route_to_tent|0.75|tent       148/150 et 46.6  sl 3/216 777/900  set 96.6  rp 43.2  wrong-flagged 68/64/69 of 69
+  R4|N20|route_to_tent|0.75|tent       148/150 et 46.6  sl 3/216 782/900  set 97.3  rp 43.2  wrong-flagged 68/64/69 of 69
+  A6|N20|route_to_tent|0.75|tent       150/150 et 70.0  sl 4/476 1326/1422  set 100.0  rp 70.0  wrong-flagged 105/105/105 of 105
+  A4|N20|route_to_tent|0.75|sector     150/150 et 34.0  sl 16/327 779/902  set 95.3  rp 40.7  wrong-flagged 51/14/51 of 51
+  R4|N20|route_to_tent|0.75|sector     150/150 et 34.0  sl 17/327 784/902  set 96.0  rp 40.7  wrong-flagged 51/14/51 of 51
+  A6|N20|route_to_tent|0.75|sector     150/150 et 22.7  sl 22/503 1326/1422  set 100.0  rp 75.3  wrong-flagged 34/22/34 of 34
+  A4|N20|route_to_tent|0.75|sweep      150/150 et 1.3  sl 19/723 779/902  set 94.0  rp 23.3  wrong-flagged 2/0/2 of 2
+  R4|N20|route_to_tent|0.75|sweep      150/150 et 1.3  sl 20/723 784/902  set 94.7  rp 23.3  wrong-flagged 2/0/2 of 2
+  A6|N20|route_to_tent|0.75|sweep      150/150 et 0.0  sl 22/740 1326/1422  set 100.0  rp 47.3  wrong-flagged 0/0/0 of 0
+  A4|N20|route_to_tent|1.0|tent        149/150 et 69.8  sl 0/0 1034/1195  set 99.3  rp 67.8  wrong-flagged 104/101/104 of 104
+  R4|N20|route_to_tent|1.0|tent        149/150 et 69.8  sl 0/0 1040/1195  set 99.3  rp 67.8  wrong-flagged 104/101/104 of 104
+  A6|N20|route_to_tent|1.0|tent        150/150 et 96.0  sl 0/0 1776/1917  set 100.0  rp 96.0  wrong-flagged 144/144/144 of 144
+  A4|N20|route_to_tent|1.0|sector      149/150 et 98.7  sl 0/0 1034/1195  set 99.3  rp 67.8  wrong-flagged 146/99/146 of 147
+  R4|N20|route_to_tent|1.0|sector      149/150 et 98.7  sl 0/0 1040/1195  set 99.3  rp 67.8  wrong-flagged 146/99/146 of 147
+  A6|N20|route_to_tent|1.0|sector      150/150 et 99.3  sl 0/0 1776/1917  set 100.0  rp 96.0  wrong-flagged 149/143/149 of 149
+  A4|N20|route_to_tent|1.0|sweep       149/150 et 31.5  sl 0/0 1034/1195  set 99.3  rp 67.8  wrong-flagged 46/2/46 of 47
+  R4|N20|route_to_tent|1.0|sweep       149/150 et 31.5  sl 0/0 1040/1195  set 99.3  rp 67.8  wrong-flagged 46/2/46 of 47
+  A6|N20|route_to_tent|1.0|sweep       150/150 et 4.7  sl 0/0 1776/1917  set 100.0  rp 96.0  wrong-flagged 7/1/7 of 7
+  A4|N20|route_to_sector|0.25|tent     149/150 et 39.6  sl 9/720 153/341  set 10.7  rp 10.1  wrong-flagged 11/12/18 of 59
+  R4|N20|route_to_sector|0.25|tent     149/150 et 39.6  sl 9/720 155/341  set 10.7  rp 10.1  wrong-flagged 11/12/18 of 59
+  A6|N20|route_to_sector|0.25|tent     150/150 et 23.3  sl 14/1477 345/528  set 20.0  rp 13.3  wrong-flagged 12/20/25 of 35
+  A4|N20|route_to_sector|0.25|sector   150/150 et 0.0  sl 45/963 153/342  set 11.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|route_to_sector|0.25|sector   150/150 et 0.0  sl 47/963 155/342  set 12.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|route_to_sector|0.25|sector   150/150 et 0.0  sl 63/1492 345/528  set 28.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|route_to_sector|0.25|sweep    150/150 et 0.7  sl 49/2168 153/342  set 2.7  rp 20.7  wrong-flagged 0/0/0 of 1
+  R4|N20|route_to_sector|0.25|sweep    150/150 et 0.7  sl 50/2168 155/342  set 3.3  rp 20.7  wrong-flagged 0/0/0 of 1
+  A6|N20|route_to_sector|0.25|sweep    150/150 et 0.0  sl 70/2230 345/528  set 7.3  rp 28.0  wrong-flagged 0/0/0 of 0
+  A4|N20|route_to_sector|0.5|tent      149/150 et 85.9  sl 6/462 330/713  set 34.2  rp 6.7  wrong-flagged 49/10/55 of 128
+  R4|N20|route_to_sector|0.5|tent      149/150 et 85.9  sl 6/462 334/713  set 36.2  rp 6.7  wrong-flagged 52/10/57 of 128
+  A6|N20|route_to_sector|0.5|tent      150/150 et 80.0  sl 13/969 703/1056  set 77.3  rp 7.3  wrong-flagged 98/11/99 of 120
+  A4|N20|route_to_sector|0.5|sector    150/150 et 0.0  sl 31/647 330/715  set 32.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|route_to_sector|0.5|sector    150/150 et 0.0  sl 32/647 334/715  set 34.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|route_to_sector|0.5|sector    150/150 et 0.0  sl 41/995 703/1056  set 78.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|route_to_sector|0.5|sweep     150/150 et 25.3  sl 34/1444 330/715  set 24.0  rp 51.3  wrong-flagged 5/2/6 of 38
+  R4|N20|route_to_sector|0.5|sweep     150/150 et 25.3  sl 35/1444 334/715  set 26.0  rp 51.3  wrong-flagged 5/2/6 of 38
+  A6|N20|route_to_sector|0.5|sweep     150/150 et 7.3  sl 46/1487 703/1056  set 76.7  rp 82.7  wrong-flagged 6/8/9 of 11
+  A4|N20|route_to_sector|0.75|tent     150/150 et 99.3  sl 3/217 513/1099  set 64.0  rp 0.7  wrong-flagged 96/1/97 of 149
+  R4|N20|route_to_sector|0.75|tent     150/150 et 99.3  sl 3/217 518/1099  set 65.3  rp 0.7  wrong-flagged 98/1/99 of 149
+  A6|N20|route_to_sector|0.75|tent     150/150 et 100.0  sl 4/476 1096/1594  set 98.7  rp 0.7  wrong-flagged 148/1/148 of 150
+  A4|N20|route_to_sector|0.75|sector   150/150 et 0.0  sl 16/327 513/1099  set 62.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|route_to_sector|0.75|sector   150/150 et 0.0  sl 17/327 518/1099  set 62.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|route_to_sector|0.75|sector   150/150 et 0.0  sl 22/503 1096/1594  set 99.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|route_to_sector|0.75|sweep    150/150 et 78.7  sl 19/723 513/1099  set 47.3  rp 49.3  wrong-flagged 57/43/78 of 118
+  R4|N20|route_to_sector|0.75|sweep    150/150 et 78.7  sl 20/723 518/1099  set 49.3  rp 49.3  wrong-flagged 60/43/81 of 118
+  A6|N20|route_to_sector|0.75|sweep    150/150 et 76.0  sl 22/740 1096/1594  set 98.0  rp 68.7  wrong-flagged 112/67/114 of 114
+  A4|N20|route_to_sector|1.0|tent      150/150 et 100.0  sl 0/0 683/1477  set 84.0  rp 0.0  wrong-flagged 126/0/126 of 150
+  R4|N20|route_to_sector|1.0|tent      150/150 et 100.0  sl 0/0 690/1477  set 84.0  rp 0.0  wrong-flagged 126/0/126 of 150
+  A6|N20|route_to_sector|1.0|tent      150/150 et 100.0  sl 0/0 1472/2131  set 100.0  rp 0.0  wrong-flagged 150/0/150 of 150
+  A4|N20|route_to_sector|1.0|sector    150/150 et 0.0  sl 0/0 683/1477  set 84.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|route_to_sector|1.0|sector    150/150 et 0.0  sl 0/0 690/1477  set 84.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|route_to_sector|1.0|sector    150/150 et 0.0  sl 0/0 1472/2131  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|route_to_sector|1.0|sweep     150/150 et 100.0  sl 0/0 683/1477  set 84.0  rp 0.0  wrong-flagged 126/0/126 of 150
+  R4|N20|route_to_sector|1.0|sweep     150/150 et 100.0  sl 0/0 690/1477  set 84.0  rp 0.0  wrong-flagged 126/0/126 of 150
+  A6|N20|route_to_sector|1.0|sweep     150/150 et 100.0  sl 0/0 1472/2131  set 100.0  rp 0.0  wrong-flagged 150/0/150 of 150
+  A4|N20|route_to_sweep|0.25|tent      149/150 et 93.3  sl 9/720 447/617  set 55.7  rp 18.8  wrong-flagged 81/28/90 of 139
+  R4|N20|route_to_sweep|0.25|tent      149/150 et 93.3  sl 9/720 447/617  set 55.7  rp 18.8  wrong-flagged 81/28/90 of 139
+  A6|N20|route_to_sweep|0.25|tent      150/150 et 79.3  sl 14/1477 570/626  set 68.7  rp 39.3  wrong-flagged 85/59/99 of 119
+  A4|N20|route_to_sweep|0.25|sector    150/150 et 29.3  sl 45/963 448/619  set 60.0  rp 54.7  wrong-flagged 29/34/39 of 44
+  R4|N20|route_to_sweep|0.25|sector    150/150 et 29.3  sl 47/963 448/619  set 60.0  rp 54.7  wrong-flagged 29/34/39 of 44
+  A6|N20|route_to_sweep|0.25|sector    150/150 et 11.3  sl 63/1492 570/626  set 76.7  rp 50.7  wrong-flagged 14/17/17 of 17
+  A4|N20|route_to_sweep|0.25|sweep     150/150 et 0.0  sl 49/2168 448/619  set 18.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|route_to_sweep|0.25|sweep     150/150 et 0.0  sl 50/2168 448/619  set 19.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|route_to_sweep|0.25|sweep     150/150 et 0.0  sl 70/2230 570/626  set 48.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|route_to_sweep|0.5|tent       150/150 et 100.0  sl 6/462 908/1233  set 96.7  rp 4.0  wrong-flagged 145/6/145 of 150
+  R4|N20|route_to_sweep|0.5|tent       150/150 et 100.0  sl 6/462 909/1233  set 96.7  rp 4.0  wrong-flagged 145/6/145 of 150
+  A6|N20|route_to_sweep|0.5|tent       150/150 et 100.0  sl 13/969 1133/1246  set 100.0  rp 9.3  wrong-flagged 150/14/150 of 150
+  A4|N20|route_to_sweep|0.5|sector     150/150 et 85.3  sl 31/647 908/1233  set 96.0  rp 78.7  wrong-flagged 122/97/127 of 128
+  R4|N20|route_to_sweep|0.5|sector     150/150 et 85.3  sl 32/647 909/1233  set 96.7  rp 78.7  wrong-flagged 123/97/127 of 128
+  A6|N20|route_to_sweep|0.5|sector     150/150 et 76.7  sl 41/995 1133/1246  set 100.0  rp 88.7  wrong-flagged 115/99/115 of 115
+  A4|N20|route_to_sweep|0.5|sweep      150/150 et 0.0  sl 34/1444 908/1233  set 92.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|route_to_sweep|0.5|sweep      150/150 et 0.0  sl 35/1444 909/1233  set 93.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|route_to_sweep|0.5|sweep      150/150 et 0.0  sl 46/1487 1133/1246  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|route_to_sweep|0.75|tent      150/150 et 100.0  sl 3/217 1379/1852  set 100.0  rp 0.0  wrong-flagged 150/0/150 of 150
+  R4|N20|route_to_sweep|0.75|tent      150/150 et 100.0  sl 3/217 1383/1852  set 100.0  rp 0.0  wrong-flagged 150/0/150 of 150
+  A6|N20|route_to_sweep|0.75|tent      150/150 et 100.0  sl 4/476 1707/1875  set 100.0  rp 0.0  wrong-flagged 150/0/150 of 150
+  A4|N20|route_to_sweep|0.75|sector    150/150 et 100.0  sl 16/327 1379/1852  set 100.0  rp 32.7  wrong-flagged 150/49/150 of 150
+  R4|N20|route_to_sweep|0.75|sector    150/150 et 100.0  sl 17/327 1383/1852  set 100.0  rp 32.7  wrong-flagged 150/49/150 of 150
+  A6|N20|route_to_sweep|0.75|sector    150/150 et 100.0  sl 22/503 1707/1875  set 100.0  rp 36.7  wrong-flagged 150/55/150 of 150
+  A4|N20|route_to_sweep|0.75|sweep     150/150 et 0.0  sl 19/723 1379/1852  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|route_to_sweep|0.75|sweep     150/150 et 0.0  sl 20/723 1383/1852  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|route_to_sweep|0.75|sweep     150/150 et 0.0  sl 22/740 1707/1875  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|route_to_sweep|1.0|tent       150/150 et 100.0  sl 0/0 1855/2481  set 100.0  rp 0.0  wrong-flagged 150/0/150 of 150
+  R4|N20|route_to_sweep|1.0|tent       150/150 et 100.0  sl 0/0 1861/2481  set 100.0  rp 0.0  wrong-flagged 150/0/150 of 150
+  A6|N20|route_to_sweep|1.0|tent       150/150 et 100.0  sl 0/0 2287/2510  set 100.0  rp 0.0  wrong-flagged 150/0/150 of 150
+  A4|N20|route_to_sweep|1.0|sector     150/150 et 100.0  sl 0/0 1855/2481  set 100.0  rp 0.0  wrong-flagged 150/0/150 of 150
+  R4|N20|route_to_sweep|1.0|sector     150/150 et 100.0  sl 0/0 1861/2481  set 100.0  rp 0.0  wrong-flagged 150/0/150 of 150
+  A6|N20|route_to_sweep|1.0|sector     150/150 et 100.0  sl 0/0 2287/2510  set 100.0  rp 0.0  wrong-flagged 150/0/150 of 150
+  A4|N20|route_to_sweep|1.0|sweep      150/150 et 0.0  sl 0/0 1855/2481  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|route_to_sweep|1.0|sweep      150/150 et 0.0  sl 0/0 1861/2481  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|route_to_sweep|1.0|sweep      150/150 et 0.0  sl 0/0 2287/2510  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|chord_random|0.25|tent        150/150 et 27.3  sl 9/720 345/483  set 38.7  rp 11.3  wrong-flagged 23/14/32 of 41
+  R4|N20|chord_random|0.25|tent        150/150 et 27.3  sl 9/720 354/483  set 40.0  rp 11.3  wrong-flagged 24/14/33 of 41
+  A6|N20|chord_random|0.25|tent        150/150 et 9.3  sl 14/1477 613/671  set 78.0  rp 6.7  wrong-flagged 11/9/13 of 14
+  A4|N20|chord_random|0.25|sector      150/150 et 0.0  sl 45/963 345/483  set 36.7  rp 3.3  wrong-flagged 0/0/0 of 0
+  R4|N20|chord_random|0.25|sector      150/150 et 0.0  sl 47/963 354/483  set 39.3  rp 3.3  wrong-flagged 0/0/0 of 0
+  A6|N20|chord_random|0.25|sector      150/150 et 0.0  sl 63/1492 613/671  set 84.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|chord_random|0.25|sweep       150/150 et 0.0  sl 49/2168 345/483  set 10.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|chord_random|0.25|sweep       150/150 et 0.0  sl 50/2168 354/483  set 11.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|chord_random|0.25|sweep       150/150 et 0.0  sl 70/2230 613/671  set 54.7  rp 0.7  wrong-flagged 0/0/0 of 0
+  A4|N20|chord_random|0.5|tent         150/150 et 56.0  sl 6/462 671/952  set 83.3  rp 25.3  wrong-flagged 70/38/76 of 84
+  R4|N20|chord_random|0.5|tent         150/150 et 56.0  sl 6/462 683/952  set 84.7  rp 25.3  wrong-flagged 71/38/76 of 84
+  A6|N20|chord_random|0.5|tent         150/150 et 50.7  sl 13/969 1239/1346  set 100.0  rp 32.7  wrong-flagged 76/47/76 of 76
+  A4|N20|chord_random|0.5|sector       150/150 et 8.0  sl 31/647 671/952  set 80.0  rp 10.7  wrong-flagged 10/7/11 of 12
+  R4|N20|chord_random|0.5|sector       150/150 et 8.0  sl 32/647 683/952  set 82.0  rp 10.7  wrong-flagged 10/7/11 of 12
+  A6|N20|chord_random|0.5|sector       150/150 et 2.0  sl 41/995 1239/1346  set 100.0  rp 7.3  wrong-flagged 3/3/3 of 3
+  A4|N20|chord_random|0.5|sweep        150/150 et 1.3  sl 34/1444 671/952  set 76.7  rp 15.3  wrong-flagged 2/0/2 of 2
+  R4|N20|chord_random|0.5|sweep        150/150 et 1.3  sl 35/1444 683/952  set 78.0  rp 15.3  wrong-flagged 2/0/2 of 2
+  A6|N20|chord_random|0.5|sweep        150/150 et 0.7  sl 46/1487 1239/1346  set 100.0  rp 20.0  wrong-flagged 1/1/1 of 1
+  A4|N20|chord_random|0.75|tent        150/150 et 78.0  sl 3/217 1007/1444  set 97.3  rp 36.7  wrong-flagged 115/55/117 of 117
+  R4|N20|chord_random|0.75|tent        150/150 et 78.0  sl 3/217 1030/1444  set 98.0  rp 36.7  wrong-flagged 115/55/117 of 117
+  A6|N20|chord_random|0.75|tent        150/150 et 87.3  sl 4/476 1842/2000  set 100.0  rp 52.0  wrong-flagged 131/78/131 of 131
+  A4|N20|chord_random|0.75|sector      150/150 et 18.0  sl 16/327 1007/1444  set 97.3  rp 24.7  wrong-flagged 25/15/27 of 27
+  R4|N20|chord_random|0.75|sector      150/150 et 18.0  sl 17/327 1030/1444  set 98.0  rp 24.7  wrong-flagged 25/15/27 of 27
+  A6|N20|chord_random|0.75|sector      150/150 et 13.3  sl 22/503 1842/2000  set 100.0  rp 22.0  wrong-flagged 20/17/20 of 20
+  A4|N20|chord_random|0.75|sweep       150/150 et 10.0  sl 19/723 1007/1444  set 95.3  rp 42.7  wrong-flagged 14/1/14 of 15
+  R4|N20|chord_random|0.75|sweep       150/150 et 10.0  sl 20/723 1030/1444  set 96.7  rp 42.7  wrong-flagged 14/1/14 of 15
+  A6|N20|chord_random|0.75|sweep       150/150 et 5.3  sl 22/740 1842/2000  set 100.0  rp 58.0  wrong-flagged 8/5/8 of 8
+  A4|N20|chord_random|1.0|tent         150/150 et 98.7  sl 0/0 1370/1949  set 99.3  rp 43.3  wrong-flagged 147/65/148 of 148
+  R4|N20|chord_random|1.0|tent         150/150 et 98.7  sl 0/0 1397/1949  set 100.0  rp 43.3  wrong-flagged 148/65/148 of 148
+  A6|N20|chord_random|1.0|tent         150/150 et 100.0  sl 0/0 2469/2665  set 100.0  rp 42.7  wrong-flagged 150/64/150 of 150
+  A4|N20|chord_random|1.0|sector       150/150 et 41.3  sl 0/0 1370/1949  set 99.3  rp 43.3  wrong-flagged 61/41/62 of 62
+  R4|N20|chord_random|1.0|sector       150/150 et 41.3  sl 0/0 1397/1949  set 100.0  rp 43.3  wrong-flagged 62/41/62 of 62
+  A6|N20|chord_random|1.0|sector       150/150 et 32.7  sl 0/0 2469/2665  set 100.0  rp 42.7  wrong-flagged 49/39/49 of 49
+  A4|N20|chord_random|1.0|sweep        150/150 et 60.0  sl 0/0 1370/1949  set 99.3  rp 43.3  wrong-flagged 90/24/90 of 90
+  R4|N20|chord_random|1.0|sweep        150/150 et 60.0  sl 0/0 1397/1949  set 100.0  rp 43.3  wrong-flagged 90/24/90 of 90
+  A6|N20|chord_random|1.0|sweep        150/150 et 67.3  sl 0/0 2469/2665  set 100.0  rp 42.7  wrong-flagged 101/25/101 of 101
+  A4|N20|route_random|0.25|tent        148/150 et 50.7  sl 9/718 276/418  set 22.3  rp 34.5  wrong-flagged 26/49/57 of 75
+  R4|N20|route_random|0.25|tent        148/150 et 50.7  sl 9/718 276/418  set 22.3  rp 34.5  wrong-flagged 26/49/57 of 75
+  A6|N20|route_random|0.25|tent        150/150 et 39.3  sl 14/1477 451/536  set 40.0  rp 34.7  wrong-flagged 36/52/52 of 59
+  A4|N20|route_random|0.25|sector      150/150 et 4.0  sl 45/963 276/420  set 26.0  rp 14.7  wrong-flagged 2/4/4 of 6
+  R4|N20|route_random|0.25|sector      150/150 et 4.0  sl 47/963 276/420  set 26.0  rp 14.7  wrong-flagged 2/4/4 of 6
+  A6|N20|route_random|0.25|sector      150/150 et 1.3  sl 63/1492 451/536  set 50.0  rp 10.0  wrong-flagged 0/2/2 of 2
+  A4|N20|route_random|0.25|sweep       150/150 et 0.0  sl 49/2168 276/420  set 6.7  rp 6.0  wrong-flagged 0/0/0 of 0
+  R4|N20|route_random|0.25|sweep       150/150 et 0.0  sl 50/2168 276/420  set 6.7  rp 6.0  wrong-flagged 0/0/0 of 0
+  A6|N20|route_random|0.25|sweep       150/150 et 0.0  sl 70/2230 451/536  set 21.3  rp 7.3  wrong-flagged 0/0/0 of 0
+  A4|N20|route_random|0.5|tent         150/150 et 79.3  sl 6/462 581/855  set 72.7  rp 54.7  wrong-flagged 96/82/109 of 119
+  R4|N20|route_random|0.5|tent         150/150 et 79.3  sl 6/462 582/855  set 73.3  rp 54.7  wrong-flagged 97/82/109 of 119
+  A6|N20|route_random|0.5|tent         150/150 et 75.3  sl 13/969 907/1080  set 95.3  rp 68.0  wrong-flagged 109/102/112 of 113
+  A4|N20|route_random|0.5|sector       150/150 et 20.7  sl 31/647 581/855  set 74.7  rp 35.3  wrong-flagged 24/18/27 of 31
+  R4|N20|route_random|0.5|sector       150/150 et 20.7  sl 32/647 582/855  set 76.0  rp 35.3  wrong-flagged 25/18/28 of 31
+  A6|N20|route_random|0.5|sector       150/150 et 11.3  sl 41/995 907/1080  set 96.0  rp 37.3  wrong-flagged 17/16/17 of 17
+  A4|N20|route_random|0.5|sweep        150/150 et 2.0  sl 34/1444 581/855  set 64.7  rp 20.0  wrong-flagged 1/0/1 of 3
+  R4|N20|route_random|0.5|sweep        150/150 et 2.0  sl 35/1444 582/855  set 65.3  rp 20.0  wrong-flagged 1/0/1 of 3
+  A6|N20|route_random|0.5|sweep        150/150 et 0.7  sl 46/1487 907/1080  set 94.7  rp 26.7  wrong-flagged 1/1/1 of 1
+  A4|N20|route_random|0.75|tent        150/150 et 89.3  sl 3/217 883/1279  set 96.7  rp 62.7  wrong-flagged 131/94/133 of 134
+  R4|N20|route_random|0.75|tent        150/150 et 89.3  sl 3/217 886/1279  set 96.7  rp 62.7  wrong-flagged 131/94/133 of 134
+  A6|N20|route_random|0.75|tent        150/150 et 96.7  sl 4/476 1399/1635  set 100.0  rp 82.7  wrong-flagged 145/124/145 of 145
+  A4|N20|route_random|0.75|sector      150/150 et 50.7  sl 16/327 883/1279  set 96.7  rp 70.7  wrong-flagged 75/59/76 of 76
+  R4|N20|route_random|0.75|sector      150/150 et 50.7  sl 17/327 886/1279  set 96.7  rp 70.7  wrong-flagged 75/59/76 of 76
+  A6|N20|route_random|0.75|sector      150/150 et 36.7  sl 22/503 1399/1635  set 100.0  rp 76.0  wrong-flagged 55/52/55 of 55
+  A4|N20|route_random|0.75|sweep       150/150 et 5.3  sl 19/723 883/1279  set 90.7  rp 47.3  wrong-flagged 6/3/6 of 8
+  R4|N20|route_random|0.75|sweep       150/150 et 5.3  sl 20/723 886/1279  set 90.7  rp 47.3  wrong-flagged 6/3/6 of 8
+  A6|N20|route_random|0.75|sweep       150/150 et 3.3  sl 22/740 1399/1635  set 100.0  rp 60.0  wrong-flagged 5/5/5 of 5
+  A4|N20|route_random|1.0|tent         150/150 et 98.0  sl 0/0 1186/1719  set 99.3  rp 67.3  wrong-flagged 146/101/146 of 147
+  R4|N20|route_random|1.0|tent         150/150 et 98.0  sl 0/0 1190/1719  set 99.3  rp 67.3  wrong-flagged 146/101/146 of 147
+  A6|N20|route_random|1.0|tent         150/150 et 100.0  sl 0/0 1873/2191  set 100.0  rp 80.0  wrong-flagged 150/120/150 of 150
+  A4|N20|route_random|1.0|sector       150/150 et 79.3  sl 0/0 1186/1719  set 99.3  rp 67.3  wrong-flagged 119/77/119 of 119
+  R4|N20|route_random|1.0|sector       150/150 et 79.3  sl 0/0 1190/1719  set 99.3  rp 67.3  wrong-flagged 119/77/119 of 119
+  A6|N20|route_random|1.0|sector       150/150 et 75.3  sl 0/0 1873/2191  set 100.0  rp 80.0  wrong-flagged 113/89/113 of 113
+  A4|N20|route_random|1.0|sweep        150/150 et 22.7  sl 0/0 1186/1719  set 99.3  rp 67.3  wrong-flagged 33/24/33 of 34
+  R4|N20|route_random|1.0|sweep        150/150 et 22.7  sl 0/0 1190/1719  set 99.3  rp 67.3  wrong-flagged 33/24/33 of 34
+  A6|N20|route_random|1.0|sweep        150/150 et 24.7  sl 0/0 1873/2191  set 100.0  rp 80.0  wrong-flagged 37/31/37 of 37
+  A4|N20|decel|0.25|tent               142/150 et 1.4  sl 9/708 87/99  set 1.4  rp 2.8  wrong-flagged 0/0/0 of 2
+  R4|N20|decel|0.25|tent               142/150 et 1.4  sl 9/708 90/99  set 1.4  rp 2.8  wrong-flagged 0/0/0 of 2
+  A6|N20|decel|0.25|tent               150/150 et 0.0  sl 14/1477 602/671  set 72.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|decel|0.25|sector             150/150 et 0.0  sl 45/963 90/102  set 2.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|decel|0.25|sector             150/150 et 0.0  sl 47/963 93/102  set 2.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|decel|0.25|sector             150/150 et 0.0  sl 63/1492 602/671  set 80.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|decel|0.25|sweep              150/150 et 0.0  sl 49/2168 90/102  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|decel|0.25|sweep              150/150 et 0.0  sl 50/2168 93/102  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|decel|0.25|sweep              150/150 et 0.0  sl 70/2230 602/671  set 54.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|decel|0.5|tent                126/150 et 4.8  sl 6/425 174/201  set 18.3  rp 1.6  wrong-flagged 3/1/4 of 6
+  R4|N20|decel|0.5|tent                126/150 et 4.8  sl 6/425 177/201  set 18.3  rp 1.6  wrong-flagged 3/1/4 of 6
+  A6|N20|decel|0.5|tent                150/150 et 0.7  sl 13/969 1206/1346  set 100.0  rp 0.0  wrong-flagged 1/0/1 of 1
+  A4|N20|decel|0.5|sector              147/150 et 0.0  sl 31/641 179/207  set 17.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|decel|0.5|sector              147/150 et 0.0  sl 32/641 182/207  set 17.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|decel|0.5|sector              150/150 et 0.0  sl 41/995 1206/1346  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|decel|0.5|sweep               150/150 et 0.0  sl 34/1444 179/207  set 4.0  rp 0.7  wrong-flagged 0/0/0 of 0
+  R4|N20|decel|0.5|sweep               150/150 et 0.0  sl 35/1444 182/207  set 4.0  rp 0.7  wrong-flagged 0/0/0 of 0
+  A6|N20|decel|0.5|sweep               150/150 et 0.0  sl 46/1487 1206/1346  set 100.0  rp 1.3  wrong-flagged 0/0/0 of 0
+  A4|N20|decel|0.75|tent               109/150 et 20.2  sl 3/188 240/278  set 52.3  rp 11.0  wrong-flagged 14/9/18 of 22
+  R4|N20|decel|0.75|tent               109/150 et 20.2  sl 3/188 244/278  set 53.2  rp 11.0  wrong-flagged 14/9/18 of 22
+  A6|N20|decel|0.75|tent               150/150 et 13.3  sl 4/476 1814/2030  set 100.0  rp 8.0  wrong-flagged 20/9/20 of 20
+  A4|N20|decel|0.75|sector             126/150 et 0.0  sl 15/301 255/295  set 43.7  rp 1.6  wrong-flagged 0/0/0 of 0
+  R4|N20|decel|0.75|sector             126/150 et 0.0  sl 15/301 259/295  set 46.0  rp 1.6  wrong-flagged 0/0/0 of 0
+  A6|N20|decel|0.75|sector             150/150 et 0.0  sl 22/503 1814/2030  set 100.0  rp 0.7  wrong-flagged 0/0/0 of 0
+  A4|N20|decel|0.75|sweep              150/150 et 0.0  sl 19/723 262/303  set 29.3  rp 5.3  wrong-flagged 0/0/0 of 0
+  R4|N20|decel|0.75|sweep              150/150 et 0.0  sl 20/723 266/303  set 31.3  rp 5.3  wrong-flagged 0/0/0 of 0
+  A6|N20|decel|0.75|sweep              150/150 et 0.0  sl 22/740 1814/2030  set 100.0  rp 15.3  wrong-flagged 0/0/0 of 0
+  A4|N20|decel|1.0|tent                81/150 et 95.1  sl 0/0 273/316  set 93.8  rp 40.7  wrong-flagged 73/33/77 of 77
+  R4|N20|decel|1.0|tent                81/150 et 95.1  sl 0/0 278/316  set 95.1  rp 40.7  wrong-flagged 74/33/77 of 77
+  A6|N20|decel|1.0|tent                150/150 et 100.0  sl 0/0 2407/2691  set 100.0  rp 26.7  wrong-flagged 150/40/150 of 150
+  A4|N20|decel|1.0|sector              81/150 et 29.6  sl 0/0 273/316  set 93.8  rp 40.7  wrong-flagged 20/18/23 of 24
+  R4|N20|decel|1.0|sector              81/150 et 29.6  sl 0/0 278/316  set 95.1  rp 40.7  wrong-flagged 20/18/23 of 24
+  A6|N20|decel|1.0|sector              150/150 et 7.3  sl 0/0 2407/2691  set 100.0  rp 26.7  wrong-flagged 11/11/11 of 11
+  A4|N20|decel|1.0|sweep               81/150 et 75.3  sl 0/0 273/316  set 93.8  rp 40.7  wrong-flagged 59/15/60 of 61
+  R4|N20|decel|1.0|sweep               81/150 et 75.3  sl 0/0 278/316  set 95.1  rp 40.7  wrong-flagged 60/15/60 of 61
+  A6|N20|decel|1.0|sweep               150/150 et 92.7  sl 0/0 2407/2691  set 100.0  rp 26.7  wrong-flagged 139/29/139 of 139
+  A4|N20|gentle_to_tent|0.25|tent      143/150 et 2.1  sl 9/710 29/57  set 0.0  rp 2.8  wrong-flagged 0/1/1 of 3
+  R4|N20|gentle_to_tent|0.25|tent      143/150 et 2.1  sl 9/710 31/57  set 0.0  rp 2.8  wrong-flagged 0/1/1 of 3
+  A6|N20|gentle_to_tent|0.25|tent      150/150 et 0.0  sl 14/1477 179/345  set 2.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|gentle_to_tent|0.25|sector    150/150 et 0.0  sl 45/963 29/57  set 0.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|gentle_to_tent|0.25|sector    150/150 et 0.0  sl 47/963 31/57  set 0.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|gentle_to_tent|0.25|sector    150/150 et 0.0  sl 63/1492 179/345  set 5.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|gentle_to_tent|0.25|sweep     150/150 et 0.0  sl 49/2168 29/57  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|gentle_to_tent|0.25|sweep     150/150 et 0.0  sl 50/2168 31/57  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|gentle_to_tent|0.25|sweep     150/150 et 0.0  sl 70/2230 179/345  set 0.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|gentle_to_tent|0.5|tent       118/150 et 1.7  sl 6/415 59/109  set 0.8  rp 0.8  wrong-flagged 0/0/0 of 2
+  R4|N20|gentle_to_tent|0.5|tent       118/150 et 1.7  sl 6/415 65/109  set 0.8  rp 0.8  wrong-flagged 0/0/0 of 2
+  A6|N20|gentle_to_tent|0.5|tent       150/150 et 1.3  sl 13/969 345/665  set 28.7  rp 1.3  wrong-flagged 1/2/2 of 2
+  A4|N20|gentle_to_tent|0.5|sector     146/150 et 0.7  sl 30/639 64/116  set 2.7  rp 0.7  wrong-flagged 0/0/0 of 1
+  R4|N20|gentle_to_tent|0.5|sector     146/150 et 0.7  sl 31/639 71/116  set 2.7  rp 0.7  wrong-flagged 0/0/0 of 1
+  A6|N20|gentle_to_tent|0.5|sector     150/150 et 0.7  sl 41/995 345/665  set 28.7  rp 2.0  wrong-flagged 0/0/0 of 1
+  A4|N20|gentle_to_tent|0.5|sweep      150/150 et 0.0  sl 34/1444 64/116  set 0.0  rp 1.3  wrong-flagged 0/0/0 of 0
+  R4|N20|gentle_to_tent|0.5|sweep      150/150 et 0.0  sl 35/1444 71/116  set 0.0  rp 1.3  wrong-flagged 0/0/0 of 0
+  A6|N20|gentle_to_tent|0.5|sweep      150/150 et 0.0  sl 46/1487 345/665  set 27.3  rp 4.0  wrong-flagged 0/0/0 of 0
+  A4|N20|gentle_to_tent|0.75|tent      70/150 et 2.9  sl 2/143 73/133  set 11.4  rp 0.0  wrong-flagged 0/0/0 of 2
+  R4|N20|gentle_to_tent|0.75|tent      70/150 et 2.9  sl 2/143 81/133  set 12.9  rp 0.0  wrong-flagged 0/0/0 of 2
+  A6|N20|gentle_to_tent|0.75|tent      150/150 et 4.0  sl 4/476 523/1008  set 58.7  rp 4.0  wrong-flagged 3/6/6 of 6
+  A4|N20|gentle_to_tent|0.75|sector    102/150 et 3.9  sl 11/267 89/160  set 9.8  rp 2.9  wrong-flagged 1/0/1 of 4
+  R4|N20|gentle_to_tent|0.75|sector    102/150 et 3.9  sl 11/267 99/160  set 10.8  rp 2.9  wrong-flagged 1/0/1 of 4
+  A6|N20|gentle_to_tent|0.75|sector    150/150 et 11.3  sl 22/503 523/1008  set 58.0  rp 18.0  wrong-flagged 9/0/9 of 17
+  A4|N20|gentle_to_tent|0.75|sweep     150/150 et 1.3  sl 19/723 99/177  set 4.0  rp 10.0  wrong-flagged 0/0/0 of 2
+  R4|N20|gentle_to_tent|0.75|sweep     150/150 et 1.3  sl 20/723 111/177  set 5.3  rp 10.0  wrong-flagged 0/0/0 of 2
+  A6|N20|gentle_to_tent|0.75|sweep     150/150 et 0.0  sl 22/740 523/1008  set 54.0  rp 32.7  wrong-flagged 0/0/0 of 0
+  A4|N20|gentle_to_tent|1.0|tent       38/150 et 5.3  sl 0/0 77/130  set 63.2  rp 2.6  wrong-flagged 1/1/2 of 2
+  R4|N20|gentle_to_tent|1.0|tent       38/150 et 5.3  sl 0/0 84/130  set 73.7  rp 2.6  wrong-flagged 1/1/2 of 2
+  A6|N20|gentle_to_tent|1.0|tent       150/150 et 24.7  sl 0/0 696/1346  set 81.3  rp 24.7  wrong-flagged 22/37/37 of 37
+  A4|N20|gentle_to_tent|1.0|sector     38/150 et 97.4  sl 0/0 77/130  set 63.2  rp 2.6  wrong-flagged 23/1/24 of 37
+  R4|N20|gentle_to_tent|1.0|sector     38/150 et 97.4  sl 0/0 84/130  set 73.7  rp 2.6  wrong-flagged 27/1/28 of 37
+  A6|N20|gentle_to_tent|1.0|sector     150/150 et 100.0  sl 0/0 696/1346  set 81.3  rp 24.7  wrong-flagged 122/37/137 of 150
+  A4|N20|gentle_to_tent|1.0|sweep      38/150 et 97.4  sl 0/0 77/130  set 63.2  rp 2.6  wrong-flagged 24/0/24 of 37
+  R4|N20|gentle_to_tent|1.0|sweep      38/150 et 97.4  sl 0/0 84/130  set 73.7  rp 2.6  wrong-flagged 28/0/28 of 37
+  A6|N20|gentle_to_tent|1.0|sweep      150/150 et 75.3  sl 0/0 696/1346  set 81.3  rp 24.7  wrong-flagged 100/0/100 of 113
+  A4|N20|gentle_to_sector|0.25|tent    141/150 et 2.1  sl 9/706 6/48  set 0.0  rp 1.4  wrong-flagged 0/0/0 of 3
+  R4|N20|gentle_to_sector|0.25|tent    141/150 et 2.1  sl 9/706 6/48  set 0.0  rp 1.4  wrong-flagged 0/0/0 of 3
+  A6|N20|gentle_to_sector|0.25|tent    150/150 et 0.7  sl 14/1477 71/322  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 1
+  A4|N20|gentle_to_sector|0.25|sector  150/150 et 0.0  sl 45/963 6/48  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|gentle_to_sector|0.25|sector  150/150 et 0.0  sl 47/963 6/48  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|gentle_to_sector|0.25|sector  150/150 et 0.0  sl 63/1492 71/322  set 2.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|gentle_to_sector|0.25|sweep   150/150 et 0.0  sl 49/2168 6/48  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|gentle_to_sector|0.25|sweep   150/150 et 0.0  sl 50/2168 6/48  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|gentle_to_sector|0.25|sweep   150/150 et 0.0  sl 70/2230 71/322  set 0.0  rp 2.7  wrong-flagged 0/0/0 of 0
+  A4|N20|gentle_to_sector|0.5|tent     113/150 et 15.0  sl 6/407 14/89  set 0.0  rp 0.9  wrong-flagged 0/0/0 of 17
+  R4|N20|gentle_to_sector|0.5|tent     113/150 et 15.0  sl 6/407 17/89  set 0.0  rp 0.9  wrong-flagged 0/0/0 of 17
+  A6|N20|gentle_to_sector|0.5|tent     150/150 et 14.7  sl 13/969 140/615  set 2.7  rp 1.3  wrong-flagged 0/1/1 of 22
+  A4|N20|gentle_to_sector|0.5|sector   144/150 et 0.0  sl 30/635 16/95  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|gentle_to_sector|0.5|sector   144/150 et 0.0  sl 31/635 19/95  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|gentle_to_sector|0.5|sector   150/150 et 0.0  sl 41/995 140/615  set 6.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|gentle_to_sector|0.5|sweep    150/150 et 0.0  sl 34/1444 16/95  set 0.0  rp 4.7  wrong-flagged 0/0/0 of 0
+  R4|N20|gentle_to_sector|0.5|sweep    150/150 et 0.0  sl 35/1444 19/95  set 0.0  rp 4.7  wrong-flagged 0/0/0 of 0
+  A6|N20|gentle_to_sector|0.5|sweep    150/150 et 2.7  sl 46/1487 140/615  set 3.3  rp 32.0  wrong-flagged 0/0/0 of 4
+  A4|N20|gentle_to_sector|0.75|tent    63/150 et 46.0  sl 2/135 18/109  set 1.6  rp 3.2  wrong-flagged 1/2/2 of 29
+  R4|N20|gentle_to_sector|0.75|tent    63/150 et 46.0  sl 2/135 22/109  set 1.6  rp 3.2  wrong-flagged 1/2/2 of 29
+  A6|N20|gentle_to_sector|0.75|tent    150/150 et 67.3  sl 4/476 210/931  set 11.3  rp 4.7  wrong-flagged 11/0/11 of 101
+  A4|N20|gentle_to_sector|0.75|sector  97/150 et 0.0  sl 11/262 25/133  set 2.1  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|gentle_to_sector|0.75|sector  97/150 et 0.0  sl 11/262 29/133  set 3.1  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|gentle_to_sector|0.75|sector  150/150 et 0.0  sl 22/503 210/931  set 12.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|gentle_to_sector|0.75|sweep   150/150 et 12.0  sl 19/723 27/148  set 1.3  rp 12.0  wrong-flagged 2/0/2 of 18
+  R4|N20|gentle_to_sector|0.75|sweep   150/150 et 12.0  sl 20/723 31/148  set 2.0  rp 12.0  wrong-flagged 3/0/3 of 18
+  A6|N20|gentle_to_sector|0.75|sweep   150/150 et 42.7  sl 22/740 210/931  set 8.7  rp 46.0  wrong-flagged 8/8/14 of 64
+  A4|N20|gentle_to_sector|1.0|tent     25/150 et 100.0  sl 0/0 13/85  set 4.0  rp 0.0  wrong-flagged 1/0/1 of 25
+  R4|N20|gentle_to_sector|1.0|tent     25/150 et 100.0  sl 0/0 17/85  set 8.0  rp 0.0  wrong-flagged 2/0/2 of 25
+  A6|N20|gentle_to_sector|1.0|tent     150/150 et 100.0  sl 0/0 285/1249  set 22.0  rp 0.0  wrong-flagged 33/0/33 of 150
+  A4|N20|gentle_to_sector|1.0|sector   25/150 et 0.0  sl 0/0 13/85  set 4.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|gentle_to_sector|1.0|sector   25/150 et 0.0  sl 0/0 17/85  set 8.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|gentle_to_sector|1.0|sector   150/150 et 0.0  sl 0/0 285/1249  set 22.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|gentle_to_sector|1.0|sweep    25/150 et 100.0  sl 0/0 13/85  set 4.0  rp 0.0  wrong-flagged 1/0/1 of 25
+  R4|N20|gentle_to_sector|1.0|sweep    25/150 et 100.0  sl 0/0 17/85  set 8.0  rp 0.0  wrong-flagged 2/0/2 of 25
+  A6|N20|gentle_to_sector|1.0|sweep    150/150 et 100.0  sl 0/0 285/1249  set 22.0  rp 0.0  wrong-flagged 33/0/33 of 150
+  A4|N20|gentle_to_sweep|0.25|tent     143/150 et 4.2  sl 9/710 14/63  set 0.0  rp 4.2  wrong-flagged 0/1/1 of 6
+  R4|N20|gentle_to_sweep|0.25|tent     143/150 et 4.2  sl 9/710 14/63  set 0.0  rp 4.2  wrong-flagged 0/1/1 of 6
+  A6|N20|gentle_to_sweep|0.25|tent     150/150 et 2.0  sl 14/1477 59/354  set 0.0  rp 2.7  wrong-flagged 0/2/2 of 3
+  A4|N20|gentle_to_sweep|0.25|sector   150/150 et 0.0  sl 45/963 14/63  set 0.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|gentle_to_sweep|0.25|sector   150/150 et 0.0  sl 47/963 14/63  set 0.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|gentle_to_sweep|0.25|sector   150/150 et 0.0  sl 63/1492 59/354  set 0.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|gentle_to_sweep|0.25|sweep    150/150 et 0.0  sl 49/2168 14/63  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|gentle_to_sweep|0.25|sweep    150/150 et 0.0  sl 50/2168 14/63  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|gentle_to_sweep|0.25|sweep    150/150 et 0.0  sl 70/2230 59/354  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|gentle_to_sweep|0.5|tent      119/150 et 14.3  sl 6/417 25/121  set 0.0  rp 5.9  wrong-flagged 0/6/6 of 17
+  R4|N20|gentle_to_sweep|0.5|tent      119/150 et 14.3  sl 6/417 27/121  set 0.0  rp 5.9  wrong-flagged 0/6/6 of 17
+  A6|N20|gentle_to_sweep|0.5|tent      150/150 et 12.7  sl 13/969 116/689  set 1.3  rp 9.3  wrong-flagged 1/12/12 of 19
+  A4|N20|gentle_to_sweep|0.5|sector    147/150 et 4.1  sl 30/641 26/128  set 0.7  rp 1.4  wrong-flagged 0/1/1 of 6
+  R4|N20|gentle_to_sweep|0.5|sector    147/150 et 4.1  sl 31/641 29/128  set 0.7  rp 1.4  wrong-flagged 0/1/1 of 6
+  A6|N20|gentle_to_sweep|0.5|sector    150/150 et 5.3  sl 41/995 116/689  set 2.7  rp 5.3  wrong-flagged 1/2/3 of 8
+  A4|N20|gentle_to_sweep|0.5|sweep     150/150 et 0.0  sl 34/1444 26/128  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N20|gentle_to_sweep|0.5|sweep     150/150 et 0.0  sl 35/1444 29/128  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N20|gentle_to_sweep|0.5|sweep     150/150 et 0.0  sl 46/1487 116/689  set 2.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N20|gentle_to_sweep|0.75|tent     76/150 et 34.2  sl 3/150 35/154  set 1.3  rp 17.1  wrong-flagged 1/10/11 of 26
+  R4|N20|gentle_to_sweep|0.75|tent     76/150 et 34.2  sl 3/150 40/154  set 1.3  rp 17.1  wrong-flagged 1/10/11 of 26
+  A6|N20|gentle_to_sweep|0.75|tent     150/150 et 61.3  sl 4/476 179/1044  set 3.3  rp 25.3  wrong-flagged 4/37/39 of 92
+  A4|N20|gentle_to_sweep|0.75|sector   107/150 et 13.1  sl 12/274 39/183  set 1.9  rp 9.3  wrong-flagged 1/2/3 of 14
+  R4|N20|gentle_to_sweep|0.75|sector   107/150 et 13.1  sl 12/274 44/183  set 1.9  rp 9.3  wrong-flagged 1/2/3 of 14
+  A6|N20|gentle_to_sweep|0.75|sector   150/150 et 40.7  sl 22/503 179/1044  set 5.3  rp 54.7  wrong-flagged 4/38/40 of 61
+  A4|N20|gentle_to_sweep|0.75|sweep    150/150 et 0.0  sl 19/723 42/199  set 0.0  rp 2.7  wrong-flagged 0/0/0 of 0
+  R4|N20|gentle_to_sweep|0.75|sweep    150/150 et 0.0  sl 20/723 47/199  set 0.0  rp 2.7  wrong-flagged 0/0/0 of 0
+  A6|N20|gentle_to_sweep|0.75|sweep    150/150 et 0.0  sl 22/740 179/1044  set 2.0  rp 1.3  wrong-flagged 0/0/0 of 0
+  A4|N20|gentle_to_sweep|1.0|tent      47/150 et 89.4  sl 0/0 37/165  set 12.8  rp 31.9  wrong-flagged 4/15/17 of 42
+  R4|N20|gentle_to_sweep|1.0|tent      47/150 et 89.4  sl 0/0 40/165  set 14.9  rp 31.9  wrong-flagged 5/15/17 of 42
+  A6|N20|gentle_to_sweep|1.0|tent      150/150 et 100.0  sl 0/0 238/1393  set 12.0  rp 11.3  wrong-flagged 18/17/33 of 150
+  A4|N20|gentle_to_sweep|1.0|sector    47/150 et 100.0  sl 0/0 37/165  set 12.8  rp 31.9  wrong-flagged 6/15/19 of 47
+  R4|N20|gentle_to_sweep|1.0|sector    47/150 et 100.0  sl 0/0 40/165  set 14.9  rp 31.9  wrong-flagged 7/15/19 of 47
+  A6|N20|gentle_to_sweep|1.0|sector    150/150 et 100.0  sl 0/0 238/1393  set 12.0  rp 11.3  wrong-flagged 18/17/33 of 150
+  A4|N20|gentle_to_sweep|1.0|sweep     47/150 et 10.6  sl 0/0 37/165  set 12.8  rp 31.9  wrong-flagged 2/0/2 of 5
+  R4|N20|gentle_to_sweep|1.0|sweep     47/150 et 10.6  sl 0/0 40/165  set 14.9  rp 31.9  wrong-flagged 2/0/2 of 5
+  A6|N20|gentle_to_sweep|1.0|sweep     150/150 et 0.0  sl 0/0 238/1393  set 12.0  rp 11.3  wrong-flagged 0/0/0 of 0
+  A4|N40|pure|0.0|tent                 75/75 et 0.0  sl 14/988 0/0  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|pure|0.0|tent                 75/75 et 0.0  sl 14/988 0/0  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|pure|0.0|tent                 75/75 et 0.0  sl 21/1958 0/0  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|pure|0.0|sector               75/75 et 0.0  sl 56/1252 0/0  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|pure|0.0|sector               75/75 et 0.0  sl 59/1252 0/0  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|pure|0.0|sector               75/75 et 0.0  sl 90/1983 0/0  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|pure|0.0|sweep                75/75 et 0.0  sl 68/2898 0/0  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|pure|0.0|sweep                75/75 et 0.0  sl 70/2898 0/0  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|pure|0.0|sweep                75/75 et 0.0  sl 95/2977 0/0  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|chord_to_tent|0.25|tent       75/75 et 5.3  sl 13/729 415/482  set 90.7  rp 5.3  wrong-flagged 4/4/4 of 4
+  R4|N40|chord_to_tent|0.25|tent       75/75 et 5.3  sl 13/729 425/482  set 92.0  rp 5.3  wrong-flagged 4/4/4 of 4
+  A6|N40|chord_to_tent|0.25|tent       75/75 et 6.7  sl 18/1450 565/570  set 97.3  rp 6.7  wrong-flagged 5/5/5 of 5
+  A4|N40|chord_to_tent|0.25|sector     75/75 et 0.0  sl 43/941 415/482  set 88.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|chord_to_tent|0.25|sector     75/75 et 0.0  sl 45/941 425/482  set 88.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|chord_to_tent|0.25|sector     75/75 et 0.0  sl 66/1471 565/570  set 98.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|chord_to_tent|0.25|sweep      75/75 et 0.0  sl 57/2165 415/482  set 68.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|chord_to_tent|0.25|sweep      75/75 et 0.0  sl 59/2165 425/482  set 72.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|chord_to_tent|0.25|sweep      75/75 et 0.0  sl 79/2227 565/570  set 94.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|chord_to_tent|0.5|tent        75/75 et 30.7  sl 10/497 814/972  set 100.0  rp 30.7  wrong-flagged 23/23/23 of 23
+  R4|N40|chord_to_tent|0.5|tent        75/75 et 30.7  sl 10/497 837/972  set 100.0  rp 30.7  wrong-flagged 23/23/23 of 23
+  A6|N40|chord_to_tent|0.5|tent        75/75 et 76.0  sl 9/966 1128/1143  set 100.0  rp 76.0  wrong-flagged 57/57/57 of 57
+  A4|N40|chord_to_tent|0.5|sector      75/75 et 1.3  sl 34/629 814/972  set 100.0  rp 49.3  wrong-flagged 1/0/1 of 1
+  R4|N40|chord_to_tent|0.5|sector      75/75 et 1.3  sl 36/629 837/972  set 100.0  rp 49.3  wrong-flagged 1/0/1 of 1
+  A6|N40|chord_to_tent|0.5|sector      75/75 et 0.0  sl 47/984 1128/1143  set 100.0  rp 22.7  wrong-flagged 0/0/0 of 0
+  A4|N40|chord_to_tent|0.5|sweep       75/75 et 0.0  sl 44/1448 814/972  set 100.0  rp 12.0  wrong-flagged 0/0/0 of 0
+  R4|N40|chord_to_tent|0.5|sweep       75/75 et 0.0  sl 45/1448 837/972  set 100.0  rp 12.0  wrong-flagged 0/0/0 of 0
+  A6|N40|chord_to_tent|0.5|sweep       75/75 et 0.0  sl 54/1484 1128/1143  set 100.0  rp 12.0  wrong-flagged 0/0/0 of 0
+  A4|N40|chord_to_tent|0.75|tent       75/75 et 73.3  sl 7/242 1228/1452  set 100.0  rp 73.3  wrong-flagged 55/55/55 of 55
+  R4|N40|chord_to_tent|0.75|tent       75/75 et 73.3  sl 7/242 1260/1452  set 100.0  rp 73.3  wrong-flagged 55/55/55 of 55
+  A6|N40|chord_to_tent|0.75|tent       75/75 et 100.0  sl 6/484 1691/1709  set 100.0  rp 100.0  wrong-flagged 75/75/75 of 75
+  A4|N40|chord_to_tent|0.75|sector     75/75 et 40.0  sl 17/295 1228/1452  set 100.0  rp 72.0  wrong-flagged 30/12/30 of 30
+  R4|N40|chord_to_tent|0.75|sector     75/75 et 40.0  sl 17/295 1260/1452  set 100.0  rp 72.0  wrong-flagged 30/12/30 of 30
+  A6|N40|chord_to_tent|0.75|sector     75/75 et 18.7  sl 21/481 1691/1709  set 100.0  rp 96.0  wrong-flagged 14/14/14 of 14
+  A4|N40|chord_to_tent|0.75|sweep      75/75 et 0.0  sl 25/722 1228/1452  set 100.0  rp 93.3  wrong-flagged 0/0/0 of 0
+  R4|N40|chord_to_tent|0.75|sweep      75/75 et 0.0  sl 26/722 1260/1452  set 100.0  rp 93.3  wrong-flagged 0/0/0 of 0
+  A6|N40|chord_to_tent|0.75|sweep      75/75 et 0.0  sl 30/742 1691/1709  set 100.0  rp 93.3  wrong-flagged 0/0/0 of 0
+  A4|N40|chord_to_tent|1.0|tent        75/75 et 100.0  sl 0/0 1606/1899  set 100.0  rp 100.0  wrong-flagged 75/75/75 of 75
+  R4|N40|chord_to_tent|1.0|tent        75/75 et 100.0  sl 0/0 1645/1899  set 100.0  rp 100.0  wrong-flagged 75/75/75 of 75
+  A6|N40|chord_to_tent|1.0|tent        75/75 et 100.0  sl 0/0 2238/2264  set 100.0  rp 100.0  wrong-flagged 75/75/75 of 75
+  A4|N40|chord_to_tent|1.0|sector      75/75 et 100.0  sl 0/0 1606/1899  set 100.0  rp 100.0  wrong-flagged 75/75/75 of 75
+  R4|N40|chord_to_tent|1.0|sector      75/75 et 100.0  sl 0/0 1645/1899  set 100.0  rp 100.0  wrong-flagged 75/75/75 of 75
+  A6|N40|chord_to_tent|1.0|sector      75/75 et 100.0  sl 0/0 2238/2264  set 100.0  rp 100.0  wrong-flagged 75/75/75 of 75
+  A4|N40|chord_to_tent|1.0|sweep       75/75 et 0.0  sl 0/0 1606/1899  set 100.0  rp 100.0  wrong-flagged 0/0/0 of 0
+  R4|N40|chord_to_tent|1.0|sweep       75/75 et 0.0  sl 0/0 1645/1899  set 100.0  rp 100.0  wrong-flagged 0/0/0 of 0
+  A6|N40|chord_to_tent|1.0|sweep       75/75 et 0.0  sl 0/0 2238/2264  set 100.0  rp 100.0  wrong-flagged 0/0/0 of 0
+  A4|N40|chord_to_sector|0.25|tent     75/75 et 56.0  sl 13/729 205/461  set 28.0  rp 13.3  wrong-flagged 13/10/19 of 42
+  R4|N40|chord_to_sector|0.25|tent     75/75 et 56.0  sl 13/729 220/461  set 33.3  rp 13.3  wrong-flagged 14/10/20 of 42
+  A6|N40|chord_to_sector|0.25|tent     75/75 et 22.7  sl 18/1450 520/559  set 94.7  rp 16.0  wrong-flagged 17/12/17 of 17
+  A4|N40|chord_to_sector|0.25|sector   75/75 et 0.0  sl 43/941 205/461  set 24.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|chord_to_sector|0.25|sector   75/75 et 0.0  sl 45/941 220/461  set 32.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|chord_to_sector|0.25|sector   75/75 et 0.0  sl 66/1471 520/559  set 97.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|chord_to_sector|0.25|sweep    75/75 et 0.0  sl 57/2165 205/461  set 6.7  rp 21.3  wrong-flagged 0/0/0 of 0
+  R4|N40|chord_to_sector|0.25|sweep    75/75 et 0.0  sl 59/2165 220/461  set 13.3  rp 21.3  wrong-flagged 0/0/0 of 0
+  A6|N40|chord_to_sector|0.25|sweep    75/75 et 0.0  sl 79/2227 520/559  set 92.0  rp 22.7  wrong-flagged 0/0/0 of 0
+  A4|N40|chord_to_sector|0.5|tent      75/75 et 100.0  sl 10/497 430/936  set 80.0  rp 5.3  wrong-flagged 60/4/60 of 75
+  R4|N40|chord_to_sector|0.5|tent      75/75 et 100.0  sl 10/497 459/936  set 81.3  rp 5.3  wrong-flagged 61/4/61 of 75
+  A6|N40|chord_to_sector|0.5|tent      75/75 et 96.0  sl 9/966 1034/1122  set 100.0  rp 14.7  wrong-flagged 72/11/72 of 72
+  A4|N40|chord_to_sector|0.5|sector    75/75 et 0.0  sl 34/629 430/936  set 81.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|chord_to_sector|0.5|sector    75/75 et 0.0  sl 36/629 459/936  set 82.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|chord_to_sector|0.5|sector    75/75 et 0.0  sl 47/984 1034/1122  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|chord_to_sector|0.5|sweep     75/75 et 17.3  sl 44/1448 430/936  set 66.7  rp 76.0  wrong-flagged 12/0/12 of 13
+  R4|N40|chord_to_sector|0.5|sweep     75/75 et 17.3  sl 45/1448 459/936  set 72.0  rp 76.0  wrong-flagged 13/0/13 of 13
+  A6|N40|chord_to_sector|0.5|sweep     75/75 et 2.7  sl 54/1484 1034/1122  set 100.0  rp 94.7  wrong-flagged 2/2/2 of 2
+  A4|N40|chord_to_sector|0.75|tent     75/75 et 100.0  sl 7/242 662/1403  set 94.7  rp 0.0  wrong-flagged 71/0/71 of 75
+  R4|N40|chord_to_sector|0.75|tent     75/75 et 100.0  sl 7/242 705/1403  set 98.7  rp 0.0  wrong-flagged 74/0/74 of 75
+  A6|N40|chord_to_sector|0.75|tent     75/75 et 100.0  sl 6/484 1556/1680  set 100.0  rp 0.0  wrong-flagged 75/0/75 of 75
+  A4|N40|chord_to_sector|0.75|sector   75/75 et 0.0  sl 17/295 662/1403  set 97.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|chord_to_sector|0.75|sector   75/75 et 0.0  sl 17/295 705/1403  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|chord_to_sector|0.75|sector   75/75 et 0.0  sl 21/481 1556/1680  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|chord_to_sector|0.75|sweep    75/75 et 97.3  sl 25/722 662/1403  set 92.0  rp 48.0  wrong-flagged 67/34/72 of 73
+  R4|N40|chord_to_sector|0.75|sweep    75/75 et 97.3  sl 26/722 705/1403  set 97.3  rp 48.0  wrong-flagged 71/34/73 of 73
+  A6|N40|chord_to_sector|0.75|sweep    75/75 et 88.0  sl 30/742 1556/1680  set 100.0  rp 68.0  wrong-flagged 66/42/66 of 66
+  A4|N40|chord_to_sector|1.0|tent      75/75 et 100.0  sl 0/0 857/1840  set 97.3  rp 0.0  wrong-flagged 73/0/73 of 75
+  R4|N40|chord_to_sector|1.0|tent      75/75 et 100.0  sl 0/0 910/1840  set 100.0  rp 0.0  wrong-flagged 75/0/75 of 75
+  A6|N40|chord_to_sector|1.0|tent      75/75 et 100.0  sl 0/0 2068/2230  set 100.0  rp 0.0  wrong-flagged 75/0/75 of 75
+  A4|N40|chord_to_sector|1.0|sector    75/75 et 0.0  sl 0/0 857/1840  set 97.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|chord_to_sector|1.0|sector    75/75 et 0.0  sl 0/0 910/1840  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|chord_to_sector|1.0|sector    75/75 et 0.0  sl 0/0 2068/2230  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|chord_to_sector|1.0|sweep     75/75 et 100.0  sl 0/0 857/1840  set 97.3  rp 0.0  wrong-flagged 73/0/73 of 75
+  R4|N40|chord_to_sector|1.0|sweep     75/75 et 100.0  sl 0/0 910/1840  set 100.0  rp 0.0  wrong-flagged 75/0/75 of 75
+  A6|N40|chord_to_sector|1.0|sweep     75/75 et 100.0  sl 0/0 2068/2230  set 100.0  rp 0.0  wrong-flagged 75/0/75 of 75
+  A4|N40|chord_to_sweep|0.25|tent      75/75 et 65.3  sl 13/729 262/486  set 49.3  rp 42.7  wrong-flagged 26/32/40 of 49
+  R4|N40|chord_to_sweep|0.25|tent      75/75 et 65.3  sl 13/729 291/486  set 54.7  rp 42.7  wrong-flagged 29/32/41 of 49
+  A6|N40|chord_to_sweep|0.25|tent      75/75 et 52.0  sl 18/1450 565/570  set 97.3  rp 50.7  wrong-flagged 38/38/39 of 39
+  A4|N40|chord_to_sweep|0.25|sector    75/75 et 1.3  sl 43/941 262/486  set 48.0  rp 18.7  wrong-flagged 1/0/1 of 1
+  R4|N40|chord_to_sweep|0.25|sector    75/75 et 1.3  sl 45/941 291/486  set 58.7  rp 18.7  wrong-flagged 1/0/1 of 1
+  A6|N40|chord_to_sweep|0.25|sector    75/75 et 0.0  sl 66/1471 565/570  set 98.7  rp 6.7  wrong-flagged 0/0/0 of 0
+  A4|N40|chord_to_sweep|0.25|sweep     75/75 et 0.0  sl 57/2165 262/486  set 18.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|chord_to_sweep|0.25|sweep     75/75 et 0.0  sl 59/2165 291/486  set 26.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|chord_to_sweep|0.25|sweep     75/75 et 0.0  sl 79/2227 565/570  set 94.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|chord_to_sweep|0.5|tent       75/75 et 98.7  sl 10/497 538/979  set 93.3  rp 33.3  wrong-flagged 69/25/71 of 74
+  R4|N40|chord_to_sweep|0.5|tent       75/75 et 98.7  sl 10/497 587/979  set 97.3  rp 33.3  wrong-flagged 72/25/73 of 74
+  A6|N40|chord_to_sweep|0.5|tent       75/75 et 96.0  sl 9/966 1131/1146  set 100.0  rp 64.0  wrong-flagged 72/48/72 of 72
+  A4|N40|chord_to_sweep|0.5|sector     75/75 et 56.0  sl 34/629 538/979  set 94.7  rp 61.3  wrong-flagged 41/26/42 of 42
+  R4|N40|chord_to_sweep|0.5|sector     75/75 et 56.0  sl 36/629 587/979  set 98.7  rp 61.3  wrong-flagged 42/26/42 of 42
+  A6|N40|chord_to_sweep|0.5|sector     75/75 et 26.7  sl 47/984 1131/1146  set 100.0  rp 74.7  wrong-flagged 20/20/20 of 20
+  A4|N40|chord_to_sweep|0.5|sweep      75/75 et 0.0  sl 44/1448 538/979  set 90.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|chord_to_sweep|0.5|sweep      75/75 et 0.0  sl 45/1448 587/979  set 92.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|chord_to_sweep|0.5|sweep      75/75 et 0.0  sl 54/1484 1131/1146  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|chord_to_sweep|0.75|tent      75/75 et 100.0  sl 7/242 826/1465  set 100.0  rp 9.3  wrong-flagged 75/7/75 of 75
+  R4|N40|chord_to_sweep|0.75|tent      75/75 et 100.0  sl 7/242 897/1465  set 100.0  rp 9.3  wrong-flagged 75/7/75 of 75
+  A6|N40|chord_to_sweep|0.75|tent      75/75 et 100.0  sl 6/484 1693/1716  set 100.0  rp 16.0  wrong-flagged 75/12/75 of 75
+  A4|N40|chord_to_sweep|0.75|sector    75/75 et 98.7  sl 17/295 826/1465  set 100.0  rp 78.7  wrong-flagged 74/58/74 of 74
+  R4|N40|chord_to_sweep|0.75|sector    75/75 et 98.7  sl 17/295 897/1465  set 100.0  rp 78.7  wrong-flagged 74/58/74 of 74
+  A6|N40|chord_to_sweep|0.75|sector    75/75 et 94.7  sl 21/481 1693/1716  set 100.0  rp 93.3  wrong-flagged 71/66/71 of 71
+  A4|N40|chord_to_sweep|0.75|sweep     75/75 et 0.0  sl 25/722 826/1465  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|chord_to_sweep|0.75|sweep     75/75 et 0.0  sl 26/722 897/1465  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|chord_to_sweep|0.75|sweep     75/75 et 0.0  sl 30/742 1693/1716  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|chord_to_sweep|1.0|tent       75/75 et 100.0  sl 0/0 1082/1917  set 100.0  rp 0.0  wrong-flagged 75/0/75 of 75
+  R4|N40|chord_to_sweep|1.0|tent       75/75 et 100.0  sl 0/0 1167/1917  set 100.0  rp 0.0  wrong-flagged 75/0/75 of 75
+  A6|N40|chord_to_sweep|1.0|tent       75/75 et 100.0  sl 0/0 2244/2274  set 100.0  rp 0.0  wrong-flagged 75/0/75 of 75
+  A4|N40|chord_to_sweep|1.0|sector     75/75 et 100.0  sl 0/0 1082/1917  set 100.0  rp 0.0  wrong-flagged 75/0/75 of 75
+  R4|N40|chord_to_sweep|1.0|sector     75/75 et 100.0  sl 0/0 1167/1917  set 100.0  rp 0.0  wrong-flagged 75/0/75 of 75
+  A6|N40|chord_to_sweep|1.0|sector     75/75 et 100.0  sl 0/0 2244/2274  set 100.0  rp 0.0  wrong-flagged 75/0/75 of 75
+  A4|N40|chord_to_sweep|1.0|sweep      75/75 et 0.0  sl 0/0 1082/1917  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|chord_to_sweep|1.0|sweep      75/75 et 0.0  sl 0/0 1167/1917  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|chord_to_sweep|1.0|sweep      75/75 et 0.0  sl 0/0 2244/2274  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|route_to_tent|0.25|tent       75/75 et 1.3  sl 13/729 257/301  set 52.0  rp 1.3  wrong-flagged 1/1/1 of 1
+  R4|N40|route_to_tent|0.25|tent       75/75 et 1.3  sl 13/729 258/301  set 52.0  rp 1.3  wrong-flagged 1/1/1 of 1
+  A6|N40|route_to_tent|0.25|tent       75/75 et 0.0  sl 18/1450 437/474  set 80.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|route_to_tent|0.25|sector     75/75 et 0.0  sl 43/941 257/301  set 49.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|route_to_tent|0.25|sector     75/75 et 0.0  sl 45/941 258/301  set 50.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|route_to_tent|0.25|sector     75/75 et 0.0  sl 66/1471 437/474  set 88.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|route_to_tent|0.25|sweep      75/75 et 0.0  sl 57/2165 257/301  set 17.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|route_to_tent|0.25|sweep      75/75 et 0.0  sl 59/2165 258/301  set 18.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|route_to_tent|0.25|sweep      75/75 et 0.0  sl 79/2227 437/474  set 77.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|route_to_tent|0.5|tent        75/75 et 18.7  sl 10/497 521/599  set 96.0  rp 18.7  wrong-flagged 14/14/14 of 14
+  R4|N40|route_to_tent|0.5|tent        75/75 et 18.7  sl 10/497 523/599  set 96.0  rp 18.7  wrong-flagged 14/14/14 of 14
+  A6|N40|route_to_tent|0.5|tent        75/75 et 28.0  sl 9/966 886/961  set 100.0  rp 28.0  wrong-flagged 21/21/21 of 21
+  A4|N40|route_to_tent|0.5|sector      75/75 et 4.0  sl 34/629 521/599  set 96.0  rp 9.3  wrong-flagged 3/0/3 of 3
+  R4|N40|route_to_tent|0.5|sector      75/75 et 4.0  sl 36/629 523/599  set 96.0  rp 9.3  wrong-flagged 3/0/3 of 3
+  A6|N40|route_to_tent|0.5|sector      75/75 et 0.0  sl 47/984 886/961  set 100.0  rp 17.3  wrong-flagged 0/0/0 of 0
+  A4|N40|route_to_tent|0.5|sweep       75/75 et 0.0  sl 44/1448 521/599  set 88.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|route_to_tent|0.5|sweep       75/75 et 0.0  sl 45/1448 523/599  set 88.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|route_to_tent|0.5|sweep       75/75 et 0.0  sl 54/1484 886/961  set 100.0  rp 2.7  wrong-flagged 0/0/0 of 0
+  A4|N40|route_to_tent|0.75|tent       75/75 et 46.7  sl 7/242 788/906  set 100.0  rp 46.7  wrong-flagged 35/35/35 of 35
+  R4|N40|route_to_tent|0.75|tent       75/75 et 46.7  sl 7/242 790/906  set 100.0  rp 46.7  wrong-flagged 35/35/35 of 35
+  A6|N40|route_to_tent|0.75|tent       75/75 et 73.3  sl 6/484 1323/1427  set 100.0  rp 73.3  wrong-flagged 55/55/55 of 55
+  A4|N40|route_to_tent|0.75|sector     75/75 et 34.7  sl 17/295 788/906  set 100.0  rp 42.7  wrong-flagged 26/3/26 of 26
+  R4|N40|route_to_tent|0.75|sector     75/75 et 34.7  sl 17/295 790/906  set 100.0  rp 42.7  wrong-flagged 26/3/26 of 26
+  A6|N40|route_to_tent|0.75|sector     75/75 et 16.0  sl 21/481 1323/1427  set 100.0  rp 89.3  wrong-flagged 12/10/12 of 12
+  A4|N40|route_to_tent|0.75|sweep      75/75 et 2.7  sl 25/722 788/906  set 100.0  rp 16.0  wrong-flagged 2/0/2 of 2
+  R4|N40|route_to_tent|0.75|sweep      75/75 et 2.7  sl 26/722 790/906  set 100.0  rp 16.0  wrong-flagged 2/0/2 of 2
+  A6|N40|route_to_tent|0.75|sweep      75/75 et 1.3  sl 30/742 1323/1427  set 100.0  rp 56.0  wrong-flagged 1/0/1 of 1
+  A4|N40|route_to_tent|1.0|tent        75/75 et 68.0  sl 0/0 1036/1197  set 100.0  rp 68.0  wrong-flagged 51/51/51 of 51
+  R4|N40|route_to_tent|1.0|tent        75/75 et 68.0  sl 0/0 1042/1197  set 100.0  rp 68.0  wrong-flagged 51/51/51 of 51
+  A6|N40|route_to_tent|1.0|tent        75/75 et 97.3  sl 0/0 1776/1917  set 100.0  rp 97.3  wrong-flagged 73/73/73 of 73
+  A4|N40|route_to_tent|1.0|sector      75/75 et 100.0  sl 0/0 1036/1197  set 100.0  rp 68.0  wrong-flagged 75/51/75 of 75
+  R4|N40|route_to_tent|1.0|sector      75/75 et 100.0  sl 0/0 1042/1197  set 100.0  rp 68.0  wrong-flagged 75/51/75 of 75
+  A6|N40|route_to_tent|1.0|sector      75/75 et 100.0  sl 0/0 1776/1917  set 100.0  rp 97.3  wrong-flagged 75/73/75 of 75
+  A4|N40|route_to_tent|1.0|sweep       75/75 et 32.0  sl 0/0 1036/1197  set 100.0  rp 68.0  wrong-flagged 24/0/24 of 24
+  R4|N40|route_to_tent|1.0|sweep       75/75 et 32.0  sl 0/0 1042/1197  set 100.0  rp 68.0  wrong-flagged 24/0/24 of 24
+  A6|N40|route_to_tent|1.0|sweep       75/75 et 2.7  sl 0/0 1776/1917  set 100.0  rp 97.3  wrong-flagged 2/0/2 of 2
+  A4|N40|route_to_sector|0.25|tent     75/75 et 49.3  sl 13/729 163/367  set 16.0  rp 17.3  wrong-flagged 8/13/20 of 37
+  R4|N40|route_to_sector|0.25|tent     75/75 et 49.3  sl 13/729 164/367  set 16.0  rp 17.3  wrong-flagged 8/13/20 of 37
+  A6|N40|route_to_sector|0.25|tent     75/75 et 20.0  sl 18/1450 360/543  set 50.7  rp 10.7  wrong-flagged 9/8/13 of 15
+  A4|N40|route_to_sector|0.25|sector   75/75 et 0.0  sl 43/941 163/367  set 17.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|route_to_sector|0.25|sector   75/75 et 0.0  sl 45/941 164/367  set 20.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|route_to_sector|0.25|sector   75/75 et 0.0  sl 66/1471 360/543  set 64.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|route_to_sector|0.25|sweep    75/75 et 0.0  sl 57/2165 163/367  set 5.3  rp 14.7  wrong-flagged 0/0/0 of 0
+  R4|N40|route_to_sector|0.25|sweep    75/75 et 0.0  sl 59/2165 164/367  set 6.7  rp 14.7  wrong-flagged 0/0/0 of 0
+  A6|N40|route_to_sector|0.25|sweep    75/75 et 0.0  sl 79/2227 360/543  set 49.3  rp 21.3  wrong-flagged 0/0/0 of 0
+  A4|N40|route_to_sector|0.5|tent      75/75 et 93.3  sl 10/497 338/730  set 69.3  rp 0.0  wrong-flagged 51/0/51 of 70
+  R4|N40|route_to_sector|0.5|tent      75/75 et 93.3  sl 10/497 341/730  set 70.7  rp 0.0  wrong-flagged 52/0/52 of 70
+  A6|N40|route_to_sector|0.5|tent      75/75 et 94.7  sl 9/966 729/1064  set 98.7  rp 10.7  wrong-flagged 70/8/70 of 71
+  A4|N40|route_to_sector|0.5|sector    75/75 et 0.0  sl 34/629 338/730  set 72.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|route_to_sector|0.5|sector    75/75 et 0.0  sl 36/629 341/730  set 72.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|route_to_sector|0.5|sector    75/75 et 0.0  sl 47/984 729/1064  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|route_to_sector|0.5|sweep     75/75 et 12.0  sl 44/1448 338/730  set 37.3  rp 76.0  wrong-flagged 4/0/4 of 9
+  R4|N40|route_to_sector|0.5|sweep     75/75 et 12.0  sl 45/1448 341/730  set 38.7  rp 76.0  wrong-flagged 4/0/4 of 9
+  A6|N40|route_to_sector|0.5|sweep     75/75 et 1.3  sl 54/1484 729/1064  set 98.7  rp 94.7  wrong-flagged 1/1/1 of 1
+  A4|N40|route_to_sector|0.75|tent     75/75 et 100.0  sl 7/242 524/1128  set 93.3  rp 0.0  wrong-flagged 70/0/70 of 75
+  R4|N40|route_to_sector|0.75|tent     75/75 et 100.0  sl 7/242 530/1128  set 93.3  rp 0.0  wrong-flagged 70/0/70 of 75
+  A6|N40|route_to_sector|0.75|tent     75/75 et 100.0  sl 6/484 1104/1604  set 100.0  rp 0.0  wrong-flagged 75/0/75 of 75
+  A4|N40|route_to_sector|0.75|sector   75/75 et 0.0  sl 17/295 524/1128  set 93.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|route_to_sector|0.75|sector   75/75 et 0.0  sl 17/295 530/1128  set 93.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|route_to_sector|0.75|sector   75/75 et 0.0  sl 21/481 1104/1604  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|route_to_sector|0.75|sweep    75/75 et 90.7  sl 25/722 524/1128  set 92.0  rp 61.3  wrong-flagged 62/39/62 of 68
+  R4|N40|route_to_sector|0.75|sweep    75/75 et 90.7  sl 26/722 530/1128  set 92.0  rp 61.3  wrong-flagged 62/39/62 of 68
+  A6|N40|route_to_sector|0.75|sweep    75/75 et 86.7  sl 30/742 1104/1604  set 100.0  rp 69.3  wrong-flagged 65/42/65 of 65
+  A4|N40|route_to_sector|1.0|tent      75/75 et 100.0  sl 0/0 683/1477  set 100.0  rp 0.0  wrong-flagged 75/0/75 of 75
+  R4|N40|route_to_sector|1.0|tent      75/75 et 100.0  sl 0/0 690/1477  set 100.0  rp 0.0  wrong-flagged 75/0/75 of 75
+  A6|N40|route_to_sector|1.0|tent      75/75 et 100.0  sl 0/0 1472/2131  set 100.0  rp 0.0  wrong-flagged 75/0/75 of 75
+  A4|N40|route_to_sector|1.0|sector    75/75 et 0.0  sl 0/0 683/1477  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|route_to_sector|1.0|sector    75/75 et 0.0  sl 0/0 690/1477  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|route_to_sector|1.0|sector    75/75 et 0.0  sl 0/0 1472/2131  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|route_to_sector|1.0|sweep     75/75 et 100.0  sl 0/0 683/1477  set 100.0  rp 0.0  wrong-flagged 75/0/75 of 75
+  R4|N40|route_to_sector|1.0|sweep     75/75 et 100.0  sl 0/0 690/1477  set 100.0  rp 0.0  wrong-flagged 75/0/75 of 75
+  A6|N40|route_to_sector|1.0|sweep     75/75 et 100.0  sl 0/0 1472/2131  set 100.0  rp 0.0  wrong-flagged 75/0/75 of 75
+  A4|N40|route_to_sweep|0.25|tent      75/75 et 96.0  sl 13/729 456/620  set 92.0  rp 18.7  wrong-flagged 67/14/68 of 72
+  R4|N40|route_to_sweep|0.25|tent      75/75 et 96.0  sl 13/729 458/620  set 92.0  rp 18.7  wrong-flagged 67/14/68 of 72
+  A6|N40|route_to_sweep|0.25|tent      75/75 et 90.7  sl 18/1450 571/627  set 97.3  rp 41.3  wrong-flagged 66/31/66 of 68
+  A4|N40|route_to_sweep|0.25|sector    75/75 et 28.0  sl 43/941 456/620  set 88.0  rp 72.0  wrong-flagged 20/18/21 of 21
+  R4|N40|route_to_sweep|0.25|sector    75/75 et 28.0  sl 45/941 458/620  set 88.0  rp 72.0  wrong-flagged 20/18/21 of 21
+  A6|N40|route_to_sweep|0.25|sector    75/75 et 8.0  sl 66/1471 571/627  set 98.7  rp 60.0  wrong-flagged 6/6/6 of 6
+  A4|N40|route_to_sweep|0.25|sweep     75/75 et 0.0  sl 57/2165 456/620  set 70.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|route_to_sweep|0.25|sweep     75/75 et 0.0  sl 59/2165 458/620  set 70.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|route_to_sweep|0.25|sweep     75/75 et 0.0  sl 79/2227 571/627  set 93.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|route_to_sweep|0.5|tent       75/75 et 100.0  sl 10/497 928/1247  set 100.0  rp 1.3  wrong-flagged 75/1/75 of 75
+  R4|N40|route_to_sweep|0.5|tent       75/75 et 100.0  sl 10/497 931/1247  set 100.0  rp 1.3  wrong-flagged 75/1/75 of 75
+  A6|N40|route_to_sweep|0.5|tent       75/75 et 100.0  sl 9/966 1160/1262  set 100.0  rp 5.3  wrong-flagged 75/4/75 of 75
+  A4|N40|route_to_sweep|0.5|sector     75/75 et 90.7  sl 34/629 928/1247  set 100.0  rp 88.0  wrong-flagged 68/59/68 of 68
+  R4|N40|route_to_sweep|0.5|sector     75/75 et 90.7  sl 36/629 931/1247  set 100.0  rp 88.0  wrong-flagged 68/59/68 of 68
+  A6|N40|route_to_sweep|0.5|sector     75/75 et 81.3  sl 47/984 1160/1262  set 100.0  rp 96.0  wrong-flagged 61/59/61 of 61
+  A4|N40|route_to_sweep|0.5|sweep      75/75 et 0.0  sl 44/1448 928/1247  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|route_to_sweep|0.5|sweep      75/75 et 0.0  sl 45/1448 931/1247  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|route_to_sweep|0.5|sweep      75/75 et 0.0  sl 54/1484 1160/1262  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|route_to_sweep|0.75|tent      75/75 et 100.0  sl 7/242 1388/1870  set 100.0  rp 0.0  wrong-flagged 75/0/75 of 75
+  R4|N40|route_to_sweep|0.75|tent      75/75 et 100.0  sl 7/242 1394/1870  set 100.0  rp 0.0  wrong-flagged 75/0/75 of 75
+  A6|N40|route_to_sweep|0.75|tent      75/75 et 100.0  sl 6/484 1724/1887  set 100.0  rp 0.0  wrong-flagged 75/0/75 of 75
+  A4|N40|route_to_sweep|0.75|sector    75/75 et 100.0  sl 17/295 1388/1870  set 100.0  rp 16.0  wrong-flagged 75/12/75 of 75
+  R4|N40|route_to_sweep|0.75|sector    75/75 et 100.0  sl 17/295 1394/1870  set 100.0  rp 16.0  wrong-flagged 75/12/75 of 75
+  A6|N40|route_to_sweep|0.75|sector    75/75 et 100.0  sl 21/481 1724/1887  set 100.0  rp 26.7  wrong-flagged 75/20/75 of 75
+  A4|N40|route_to_sweep|0.75|sweep     75/75 et 0.0  sl 25/722 1388/1870  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|route_to_sweep|0.75|sweep     75/75 et 0.0  sl 26/722 1394/1870  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|route_to_sweep|0.75|sweep     75/75 et 0.0  sl 30/742 1724/1887  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|route_to_sweep|1.0|tent       75/75 et 100.0  sl 0/0 1855/2481  set 100.0  rp 0.0  wrong-flagged 75/0/75 of 75
+  R4|N40|route_to_sweep|1.0|tent       75/75 et 100.0  sl 0/0 1861/2481  set 100.0  rp 0.0  wrong-flagged 75/0/75 of 75
+  A6|N40|route_to_sweep|1.0|tent       75/75 et 100.0  sl 0/0 2287/2510  set 100.0  rp 0.0  wrong-flagged 75/0/75 of 75
+  A4|N40|route_to_sweep|1.0|sector     75/75 et 100.0  sl 0/0 1855/2481  set 100.0  rp 0.0  wrong-flagged 75/0/75 of 75
+  R4|N40|route_to_sweep|1.0|sector     75/75 et 100.0  sl 0/0 1861/2481  set 100.0  rp 0.0  wrong-flagged 75/0/75 of 75
+  A6|N40|route_to_sweep|1.0|sector     75/75 et 100.0  sl 0/0 2287/2510  set 100.0  rp 0.0  wrong-flagged 75/0/75 of 75
+  A4|N40|route_to_sweep|1.0|sweep      75/75 et 0.0  sl 0/0 1855/2481  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|route_to_sweep|1.0|sweep      75/75 et 0.0  sl 0/0 1861/2481  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|route_to_sweep|1.0|sweep      75/75 et 0.0  sl 0/0 2287/2510  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|chord_random|0.25|tent        75/75 et 13.3  sl 13/729 353/498  set 72.0  rp 6.7  wrong-flagged 9/4/10 of 10
+  R4|N40|chord_random|0.25|tent        75/75 et 13.3  sl 13/729 360/498  set 73.3  rp 6.7  wrong-flagged 9/4/10 of 10
+  A6|N40|chord_random|0.25|tent        75/75 et 2.7  sl 18/1450 626/673  set 100.0  rp 2.7  wrong-flagged 2/2/2 of 2
+  A4|N40|chord_random|0.25|sector      75/75 et 0.0  sl 43/941 353/498  set 76.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|chord_random|0.25|sector      75/75 et 0.0  sl 45/941 360/498  set 77.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|chord_random|0.25|sector      75/75 et 0.0  sl 66/1471 626/673  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|chord_random|0.25|sweep       75/75 et 0.0  sl 57/2165 353/498  set 48.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|chord_random|0.25|sweep       75/75 et 0.0  sl 59/2165 360/498  set 50.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|chord_random|0.25|sweep       75/75 et 0.0  sl 79/2227 626/673  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|chord_random|0.5|tent         75/75 et 44.0  sl 10/497 682/976  set 100.0  rp 21.3  wrong-flagged 33/16/33 of 33
+  R4|N40|chord_random|0.5|tent         75/75 et 44.0  sl 10/497 698/976  set 100.0  rp 21.3  wrong-flagged 33/16/33 of 33
+  A6|N40|chord_random|0.5|tent         75/75 et 33.3  sl 9/966 1236/1329  set 100.0  rp 24.0  wrong-flagged 25/18/25 of 25
+  A4|N40|chord_random|0.5|sector       75/75 et 1.3  sl 34/629 682/976  set 100.0  rp 5.3  wrong-flagged 1/1/1 of 1
+  R4|N40|chord_random|0.5|sector       75/75 et 1.3  sl 36/629 698/976  set 100.0  rp 5.3  wrong-flagged 1/1/1 of 1
+  A6|N40|chord_random|0.5|sector       75/75 et 0.0  sl 47/984 1236/1329  set 100.0  rp 1.3  wrong-flagged 0/0/0 of 0
+  A4|N40|chord_random|0.5|sweep        75/75 et 0.0  sl 44/1448 682/976  set 97.3  rp 12.0  wrong-flagged 0/0/0 of 0
+  R4|N40|chord_random|0.5|sweep        75/75 et 0.0  sl 45/1448 698/976  set 98.7  rp 12.0  wrong-flagged 0/0/0 of 0
+  A6|N40|chord_random|0.5|sweep        75/75 et 0.0  sl 54/1484 1236/1329  set 100.0  rp 16.0  wrong-flagged 0/0/0 of 0
+  A4|N40|chord_random|0.75|tent        75/75 et 81.3  sl 7/242 1038/1478  set 100.0  rp 44.0  wrong-flagged 61/33/61 of 61
+  R4|N40|chord_random|0.75|tent        75/75 et 81.3  sl 7/242 1061/1478  set 100.0  rp 44.0  wrong-flagged 61/33/61 of 61
+  A6|N40|chord_random|0.75|tent        75/75 et 100.0  sl 6/484 1865/2003  set 100.0  rp 76.0  wrong-flagged 75/57/75 of 75
+  A4|N40|chord_random|0.75|sector      75/75 et 10.7  sl 17/295 1038/1478  set 100.0  rp 25.3  wrong-flagged 8/6/8 of 8
+  R4|N40|chord_random|0.75|sector      75/75 et 10.7  sl 17/295 1061/1478  set 100.0  rp 25.3  wrong-flagged 8/6/8 of 8
+  A6|N40|chord_random|0.75|sector      75/75 et 4.0  sl 21/481 1865/2003  set 100.0  rp 22.7  wrong-flagged 3/3/3 of 3
+  A4|N40|chord_random|0.75|sweep       75/75 et 6.7  sl 25/722 1038/1478  set 100.0  rp 60.0  wrong-flagged 5/1/5 of 5
+  R4|N40|chord_random|0.75|sweep       75/75 et 6.7  sl 26/722 1061/1478  set 100.0  rp 60.0  wrong-flagged 5/1/5 of 5
+  A6|N40|chord_random|0.75|sweep       75/75 et 4.0  sl 30/742 1865/2003  set 100.0  rp 70.7  wrong-flagged 3/3/3 of 3
+  A4|N40|chord_random|1.0|tent         75/75 et 100.0  sl 0/0 1370/1949  set 100.0  rp 60.0  wrong-flagged 75/45/75 of 75
+  R4|N40|chord_random|1.0|tent         75/75 et 100.0  sl 0/0 1397/1949  set 100.0  rp 60.0  wrong-flagged 75/45/75 of 75
+  A6|N40|chord_random|1.0|tent         75/75 et 100.0  sl 0/0 2469/2665  set 100.0  rp 50.7  wrong-flagged 75/38/75 of 75
+  A4|N40|chord_random|1.0|sector       75/75 et 36.0  sl 0/0 1370/1949  set 100.0  rp 60.0  wrong-flagged 27/25/27 of 27
+  R4|N40|chord_random|1.0|sector       75/75 et 36.0  sl 0/0 1397/1949  set 100.0  rp 60.0  wrong-flagged 27/25/27 of 27
+  A6|N40|chord_random|1.0|sector       75/75 et 28.0  sl 0/0 2469/2665  set 100.0  rp 50.7  wrong-flagged 21/21/21 of 21
+  A4|N40|chord_random|1.0|sweep        75/75 et 64.0  sl 0/0 1370/1949  set 100.0  rp 60.0  wrong-flagged 48/20/48 of 48
+  R4|N40|chord_random|1.0|sweep        75/75 et 64.0  sl 0/0 1397/1949  set 100.0  rp 60.0  wrong-flagged 48/20/48 of 48
+  A6|N40|chord_random|1.0|sweep        75/75 et 72.0  sl 0/0 2469/2665  set 100.0  rp 50.7  wrong-flagged 54/17/54 of 54
+  A4|N40|route_random|0.25|tent        75/75 et 46.7  sl 13/729 308/433  set 68.0  rp 34.7  wrong-flagged 27/26/31 of 35
+  R4|N40|route_random|0.25|tent        75/75 et 46.7  sl 13/729 309/433  set 68.0  rp 34.7  wrong-flagged 27/26/31 of 35
+  A6|N40|route_random|0.25|tent        75/75 et 34.7  sl 18/1450 462/551  set 78.7  rp 33.3  wrong-flagged 23/25/26 of 26
+  A4|N40|route_random|0.25|sector      75/75 et 0.0  sl 43/941 308/433  set 66.7  rp 13.3  wrong-flagged 0/0/0 of 0
+  R4|N40|route_random|0.25|sector      75/75 et 0.0  sl 45/941 309/433  set 68.0  rp 13.3  wrong-flagged 0/0/0 of 0
+  A6|N40|route_random|0.25|sector      75/75 et 0.0  sl 66/1471 462/551  set 88.0  rp 8.0  wrong-flagged 0/0/0 of 0
+  A4|N40|route_random|0.25|sweep       75/75 et 0.0  sl 57/2165 308/433  set 36.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|route_random|0.25|sweep       75/75 et 0.0  sl 59/2165 309/433  set 36.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|route_random|0.25|sweep       75/75 et 0.0  sl 79/2227 462/551  set 78.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|route_random|0.5|tent         75/75 et 84.0  sl 10/497 614/867  set 96.0  rp 73.3  wrong-flagged 61/55/63 of 63
+  R4|N40|route_random|0.5|tent         75/75 et 84.0  sl 10/497 616/867  set 96.0  rp 73.3  wrong-flagged 61/55/63 of 63
+  A6|N40|route_random|0.5|tent         75/75 et 85.3  sl 9/966 948/1104  set 100.0  rp 84.0  wrong-flagged 64/63/64 of 64
+  A4|N40|route_random|0.5|sector       75/75 et 13.3  sl 34/629 614/867  set 96.0  rp 65.3  wrong-flagged 9/7/10 of 10
+  R4|N40|route_random|0.5|sector       75/75 et 13.3  sl 36/629 616/867  set 96.0  rp 65.3  wrong-flagged 9/7/10 of 10
+  A6|N40|route_random|0.5|sector       75/75 et 5.3  sl 47/984 948/1104  set 100.0  rp 53.3  wrong-flagged 4/4/4 of 4
+  A4|N40|route_random|0.5|sweep        75/75 et 0.0  sl 44/1448 614/867  set 90.7  rp 10.7  wrong-flagged 0/0/0 of 0
+  R4|N40|route_random|0.5|sweep        75/75 et 0.0  sl 45/1448 616/867  set 90.7  rp 10.7  wrong-flagged 0/0/0 of 0
+  A6|N40|route_random|0.5|sweep        75/75 et 0.0  sl 54/1484 948/1104  set 100.0  rp 14.7  wrong-flagged 0/0/0 of 0
+  A4|N40|route_random|0.75|tent        75/75 et 90.7  sl 7/242 901/1294  set 100.0  rp 76.0  wrong-flagged 68/57/68 of 68
+  R4|N40|route_random|0.75|tent        75/75 et 90.7  sl 7/242 904/1294  set 100.0  rp 76.0  wrong-flagged 68/57/68 of 68
+  A6|N40|route_random|0.75|tent        75/75 et 100.0  sl 6/484 1406/1649  set 100.0  rp 92.0  wrong-flagged 75/69/75 of 75
+  A4|N40|route_random|0.75|sector      75/75 et 54.7  sl 17/295 901/1294  set 100.0  rp 94.7  wrong-flagged 41/38/41 of 41
+  R4|N40|route_random|0.75|sector      75/75 et 54.7  sl 17/295 904/1294  set 100.0  rp 94.7  wrong-flagged 41/38/41 of 41
+  A6|N40|route_random|0.75|sector      75/75 et 46.7  sl 21/481 1406/1649  set 100.0  rp 93.3  wrong-flagged 35/35/35 of 35
+  A4|N40|route_random|0.75|sweep       75/75 et 1.3  sl 25/722 901/1294  set 100.0  rp 49.3  wrong-flagged 1/1/1 of 1
+  R4|N40|route_random|0.75|sweep       75/75 et 1.3  sl 26/722 904/1294  set 100.0  rp 49.3  wrong-flagged 1/1/1 of 1
+  A6|N40|route_random|0.75|sweep       75/75 et 1.3  sl 30/742 1406/1649  set 100.0  rp 68.0  wrong-flagged 1/1/1 of 1
+  A4|N40|route_random|1.0|tent         75/75 et 98.7  sl 0/0 1186/1719  set 100.0  rp 88.0  wrong-flagged 74/66/74 of 74
+  R4|N40|route_random|1.0|tent         75/75 et 98.7  sl 0/0 1190/1719  set 100.0  rp 88.0  wrong-flagged 74/66/74 of 74
+  A6|N40|route_random|1.0|tent         75/75 et 100.0  sl 0/0 1873/2191  set 100.0  rp 94.7  wrong-flagged 75/71/75 of 75
+  A4|N40|route_random|1.0|sector       75/75 et 92.0  sl 0/0 1186/1719  set 100.0  rp 88.0  wrong-flagged 69/60/69 of 69
+  R4|N40|route_random|1.0|sector       75/75 et 92.0  sl 0/0 1190/1719  set 100.0  rp 88.0  wrong-flagged 69/60/69 of 69
+  A6|N40|route_random|1.0|sector       75/75 et 86.7  sl 0/0 1873/2191  set 100.0  rp 94.7  wrong-flagged 65/61/65 of 65
+  A4|N40|route_random|1.0|sweep        75/75 et 9.3  sl 0/0 1186/1719  set 100.0  rp 88.0  wrong-flagged 7/6/7 of 7
+  R4|N40|route_random|1.0|sweep        75/75 et 9.3  sl 0/0 1190/1719  set 100.0  rp 88.0  wrong-flagged 7/6/7 of 7
+  A6|N40|route_random|1.0|sweep        75/75 et 13.3  sl 0/0 1873/2191  set 100.0  rp 94.7  wrong-flagged 10/10/10 of 10
+  A4|N40|decel|0.25|tent               75/75 et 0.0  sl 13/729 77/87  set 4.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|decel|0.25|tent               75/75 et 0.0  sl 13/729 77/87  set 4.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|decel|0.25|tent               75/75 et 0.0  sl 18/1450 606/678  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|decel|0.25|sector             75/75 et 0.0  sl 43/941 77/87  set 5.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|decel|0.25|sector             75/75 et 0.0  sl 45/941 77/87  set 5.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|decel|0.25|sector             75/75 et 0.0  sl 66/1471 606/678  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|decel|0.25|sweep              75/75 et 0.0  sl 57/2165 77/87  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|decel|0.25|sweep              75/75 et 0.0  sl 59/2165 77/87  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|decel|0.25|sweep              75/75 et 0.0  sl 79/2227 606/678  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|decel|0.5|tent                75/75 et 0.0  sl 10/497 169/191  set 32.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|decel|0.5|tent                75/75 et 0.0  sl 10/497 171/191  set 32.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|decel|0.5|tent                75/75 et 0.0  sl 9/966 1216/1351  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|decel|0.5|sector              75/75 et 0.0  sl 34/629 169/191  set 34.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|decel|0.5|sector              75/75 et 0.0  sl 36/629 171/191  set 34.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|decel|0.5|sector              75/75 et 0.0  sl 47/984 1216/1351  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|decel|0.5|sweep               75/75 et 0.0  sl 44/1448 169/191  set 14.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|decel|0.5|sweep               75/75 et 0.0  sl 45/1448 171/191  set 16.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|decel|0.5|sweep               75/75 et 0.0  sl 54/1484 1216/1351  set 100.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|decel|0.75|tent               75/75 et 4.0  sl 7/242 268/305  set 69.3  rp 5.3  wrong-flagged 2/2/3 of 3
+  R4|N40|decel|0.75|tent               75/75 et 4.0  sl 7/242 270/305  set 69.3  rp 5.3  wrong-flagged 2/2/3 of 3
+  A6|N40|decel|0.75|tent               75/75 et 1.3  sl 6/484 1820/2022  set 100.0  rp 1.3  wrong-flagged 1/1/1 of 1
+  A4|N40|decel|0.75|sector             74/75 et 0.0  sl 17/294 268/305  set 73.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|decel|0.75|sector             74/75 et 0.0  sl 17/294 270/305  set 73.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|decel|0.75|sector             75/75 et 0.0  sl 21/481 1820/2022  set 100.0  rp 1.3  wrong-flagged 0/0/0 of 0
+  A4|N40|decel|0.75|sweep              75/75 et 0.0  sl 25/722 268/305  set 56.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|decel|0.75|sweep              75/75 et 0.0  sl 26/722 270/305  set 56.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|decel|0.75|sweep              75/75 et 0.0  sl 30/742 1820/2022  set 100.0  rp 5.3  wrong-flagged 0/0/0 of 0
+  A4|N40|decel|1.0|tent                68/75 et 92.6  sl 0/0 342/392  set 98.5  rp 36.8  wrong-flagged 62/24/63 of 63
+  R4|N40|decel|1.0|tent                68/75 et 92.6  sl 0/0 347/392  set 98.5  rp 36.8  wrong-flagged 62/24/63 of 63
+  A6|N40|decel|1.0|tent                75/75 et 100.0  sl 0/0 2407/2691  set 100.0  rp 17.3  wrong-flagged 75/13/75 of 75
+  A4|N40|decel|1.0|sector              68/75 et 30.9  sl 0/0 342/392  set 98.5  rp 36.8  wrong-flagged 20/16/21 of 21
+  R4|N40|decel|1.0|sector              68/75 et 30.9  sl 0/0 347/392  set 98.5  rp 36.8  wrong-flagged 20/16/21 of 21
+  A6|N40|decel|1.0|sector              75/75 et 0.0  sl 0/0 2407/2691  set 100.0  rp 17.3  wrong-flagged 0/0/0 of 0
+  A4|N40|decel|1.0|sweep               68/75 et 76.5  sl 0/0 342/392  set 98.5  rp 36.8  wrong-flagged 52/10/52 of 52
+  R4|N40|decel|1.0|sweep               68/75 et 76.5  sl 0/0 347/392  set 98.5  rp 36.8  wrong-flagged 52/10/52 of 52
+  A6|N40|decel|1.0|sweep               75/75 et 100.0  sl 0/0 2407/2691  set 100.0  rp 17.3  wrong-flagged 75/13/75 of 75
+  A4|N40|gentle_to_tent|0.25|tent      75/75 et 1.3  sl 13/729 32/50  set 1.3  rp 0.0  wrong-flagged 0/0/0 of 1
+  R4|N40|gentle_to_tent|0.25|tent      75/75 et 1.3  sl 13/729 34/50  set 1.3  rp 0.0  wrong-flagged 0/0/0 of 1
+  A6|N40|gentle_to_tent|0.25|tent      75/75 et 0.0  sl 18/1450 183/365  set 9.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|gentle_to_tent|0.25|sector    75/75 et 0.0  sl 43/941 32/50  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|gentle_to_tent|0.25|sector    75/75 et 0.0  sl 45/941 34/50  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|gentle_to_tent|0.25|sector    75/75 et 0.0  sl 66/1471 183/365  set 24.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|gentle_to_tent|0.25|sweep     75/75 et 0.0  sl 57/2165 32/50  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|gentle_to_tent|0.25|sweep     75/75 et 0.0  sl 59/2165 34/50  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|gentle_to_tent|0.25|sweep     75/75 et 0.0  sl 79/2227 183/365  set 9.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|gentle_to_tent|0.5|tent       75/75 et 0.0  sl 10/497 66/107  set 5.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|gentle_to_tent|0.5|tent       75/75 et 0.0  sl 10/497 72/107  set 5.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|gentle_to_tent|0.5|tent       75/75 et 0.0  sl 9/966 347/695  set 49.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|gentle_to_tent|0.5|sector     75/75 et 0.0  sl 34/629 66/107  set 5.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|gentle_to_tent|0.5|sector     75/75 et 0.0  sl 36/629 72/107  set 5.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|gentle_to_tent|0.5|sector     75/75 et 0.0  sl 47/984 347/695  set 66.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|gentle_to_tent|0.5|sweep      75/75 et 0.0  sl 44/1448 66/107  set 1.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|gentle_to_tent|0.5|sweep      75/75 et 0.0  sl 45/1448 72/107  set 2.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|gentle_to_tent|0.5|sweep      75/75 et 0.0  sl 54/1484 347/695  set 49.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|gentle_to_tent|0.75|tent      71/75 et 0.0  sl 7/235 108/182  set 16.9  rp 2.8  wrong-flagged 0/0/0 of 0
+  R4|N40|gentle_to_tent|0.75|tent      71/75 et 0.0  sl 7/235 118/182  set 21.1  rp 2.8  wrong-flagged 0/0/0 of 0
+  A6|N40|gentle_to_tent|0.75|tent      75/75 et 0.0  sl 6/484 527/1032  set 90.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|gentle_to_tent|0.75|sector    71/75 et 2.8  sl 17/290 108/181  set 19.7  rp 2.8  wrong-flagged 2/0/2 of 2
+  R4|N40|gentle_to_tent|0.75|sector    71/75 et 2.8  sl 17/290 118/181  set 25.4  rp 2.8  wrong-flagged 2/0/2 of 2
+  A6|N40|gentle_to_tent|0.75|sector    75/75 et 8.0  sl 21/481 527/1032  set 90.7  rp 20.0  wrong-flagged 6/0/6 of 6
+  A4|N40|gentle_to_tent|0.75|sweep     75/75 et 0.0  sl 25/722 109/183  set 8.0  rp 4.0  wrong-flagged 0/0/0 of 0
+  R4|N40|gentle_to_tent|0.75|sweep     75/75 et 0.0  sl 26/722 119/183  set 9.3  rp 4.0  wrong-flagged 0/0/0 of 0
+  A6|N40|gentle_to_tent|0.75|sweep     75/75 et 0.0  sl 30/742 527/1032  set 90.7  rp 33.3  wrong-flagged 0/0/0 of 0
+  A4|N40|gentle_to_tent|1.0|tent       47/75 et 2.1  sl 0/0 116/202  set 55.3  rp 2.1  wrong-flagged 0/1/1 of 1
+  R4|N40|gentle_to_tent|1.0|tent       47/75 et 2.1  sl 0/0 126/202  set 68.1  rp 2.1  wrong-flagged 0/1/1 of 1
+  A6|N40|gentle_to_tent|1.0|tent       75/75 et 17.3  sl 0/0 696/1346  set 100.0  rp 17.3  wrong-flagged 13/13/13 of 13
+  A4|N40|gentle_to_tent|1.0|sector     47/75 et 100.0  sl 0/0 116/202  set 55.3  rp 2.1  wrong-flagged 26/1/27 of 47
+  R4|N40|gentle_to_tent|1.0|sector     47/75 et 100.0  sl 0/0 126/202  set 68.1  rp 2.1  wrong-flagged 32/1/33 of 47
+  A6|N40|gentle_to_tent|1.0|sector     75/75 et 100.0  sl 0/0 696/1346  set 100.0  rp 17.3  wrong-flagged 75/13/75 of 75
+  A4|N40|gentle_to_tent|1.0|sweep      47/75 et 97.9  sl 0/0 116/202  set 55.3  rp 2.1  wrong-flagged 26/0/26 of 46
+  R4|N40|gentle_to_tent|1.0|sweep      47/75 et 97.9  sl 0/0 126/202  set 68.1  rp 2.1  wrong-flagged 32/0/32 of 46
+  A6|N40|gentle_to_tent|1.0|sweep      75/75 et 82.7  sl 0/0 696/1346  set 100.0  rp 17.3  wrong-flagged 62/0/62 of 62
+  A4|N40|gentle_to_sector|0.25|tent    75/75 et 1.3  sl 13/729 9/43  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 1
+  R4|N40|gentle_to_sector|0.25|tent    75/75 et 1.3  sl 13/729 10/43  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 1
+  A6|N40|gentle_to_sector|0.25|tent    75/75 et 0.0  sl 18/1450 88/337  set 4.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|gentle_to_sector|0.25|sector  75/75 et 0.0  sl 43/941 9/43  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|gentle_to_sector|0.25|sector  75/75 et 0.0  sl 45/941 10/43  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|gentle_to_sector|0.25|sector  75/75 et 0.0  sl 66/1471 88/337  set 5.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|gentle_to_sector|0.25|sweep   75/75 et 0.0  sl 57/2165 9/43  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|gentle_to_sector|0.25|sweep   75/75 et 0.0  sl 59/2165 10/43  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|gentle_to_sector|0.25|sweep   75/75 et 0.0  sl 79/2227 88/337  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|gentle_to_sector|0.5|tent     75/75 et 2.7  sl 10/497 16/93  set 0.0  rp 1.3  wrong-flagged 0/0/0 of 2
+  R4|N40|gentle_to_sector|0.5|tent     75/75 et 2.7  sl 10/497 19/93  set 0.0  rp 1.3  wrong-flagged 0/0/0 of 2
+  A6|N40|gentle_to_sector|0.5|tent     75/75 et 5.3  sl 9/966 152/640  set 8.0  rp 4.0  wrong-flagged 0/0/0 of 4
+  A4|N40|gentle_to_sector|0.5|sector   75/75 et 0.0  sl 34/629 16/93  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|gentle_to_sector|0.5|sector   75/75 et 0.0  sl 36/629 19/93  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|gentle_to_sector|0.5|sector   75/75 et 0.0  sl 47/984 152/640  set 18.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|gentle_to_sector|0.5|sweep    75/75 et 0.0  sl 44/1448 16/93  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|gentle_to_sector|0.5|sweep    75/75 et 0.0  sl 45/1448 19/93  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|gentle_to_sector|0.5|sweep    75/75 et 2.7  sl 54/1484 152/640  set 8.0  rp 24.0  wrong-flagged 1/0/1 of 2
+  A4|N40|gentle_to_sector|0.75|tent    69/75 et 40.6  sl 7/233 27/154  set 0.0  rp 8.7  wrong-flagged 0/2/2 of 28
+  R4|N40|gentle_to_sector|0.75|tent    69/75 et 40.6  sl 7/233 33/154  set 1.4  rp 8.7  wrong-flagged 1/2/3 of 28
+  A6|N40|gentle_to_sector|0.75|tent    75/75 et 82.7  sl 6/484 216/953  set 20.0  rp 8.0  wrong-flagged 13/1/14 of 62
+  A4|N40|gentle_to_sector|0.75|sector  70/75 et 0.0  sl 17/290 27/152  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|gentle_to_sector|0.75|sector  70/75 et 0.0  sl 17/290 33/152  set 1.4  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|gentle_to_sector|0.75|sector  75/75 et 0.0  sl 21/481 216/953  set 26.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|gentle_to_sector|0.75|sweep   75/75 et 6.7  sl 25/722 27/156  set 0.0  rp 12.0  wrong-flagged 0/0/0 of 5
+  R4|N40|gentle_to_sector|0.75|sweep   75/75 et 6.7  sl 26/722 33/156  set 1.3  rp 12.0  wrong-flagged 0/0/0 of 5
+  A6|N40|gentle_to_sector|0.75|sweep   75/75 et 40.0  sl 30/742 216/953  set 21.3  rp 60.0  wrong-flagged 9/2/11 of 30
+  A4|N40|gentle_to_sector|1.0|tent     37/75 et 100.0  sl 0/0 27/149  set 8.1  rp 0.0  wrong-flagged 3/0/3 of 37
+  R4|N40|gentle_to_sector|1.0|tent     37/75 et 100.0  sl 0/0 32/149  set 10.8  rp 0.0  wrong-flagged 4/0/4 of 37
+  A6|N40|gentle_to_sector|1.0|tent     75/75 et 100.0  sl 0/0 285/1249  set 44.0  rp 0.0  wrong-flagged 33/0/33 of 75
+  A4|N40|gentle_to_sector|1.0|sector   37/75 et 0.0  sl 0/0 27/149  set 8.1  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|gentle_to_sector|1.0|sector   37/75 et 0.0  sl 0/0 32/149  set 10.8  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|gentle_to_sector|1.0|sector   75/75 et 0.0  sl 0/0 285/1249  set 44.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|gentle_to_sector|1.0|sweep    37/75 et 100.0  sl 0/0 27/149  set 8.1  rp 0.0  wrong-flagged 3/0/3 of 37
+  R4|N40|gentle_to_sector|1.0|sweep    37/75 et 100.0  sl 0/0 32/149  set 10.8  rp 0.0  wrong-flagged 4/0/4 of 37
+  A6|N40|gentle_to_sector|1.0|sweep    75/75 et 100.0  sl 0/0 285/1249  set 44.0  rp 0.0  wrong-flagged 33/0/33 of 75
+  A4|N40|gentle_to_sweep|0.25|tent     75/75 et 2.7  sl 13/729 10/61  set 0.0  rp 1.3  wrong-flagged 0/1/1 of 2
+  R4|N40|gentle_to_sweep|0.25|tent     75/75 et 2.7  sl 13/729 10/61  set 0.0  rp 1.3  wrong-flagged 0/1/1 of 2
+  A6|N40|gentle_to_sweep|0.25|tent     75/75 et 0.0  sl 18/1450 68/375  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|gentle_to_sweep|0.25|sector   75/75 et 0.0  sl 43/941 10/61  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|gentle_to_sweep|0.25|sector   75/75 et 0.0  sl 45/941 10/61  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|gentle_to_sweep|0.25|sector   75/75 et 0.0  sl 66/1471 68/375  set 1.3  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|gentle_to_sweep|0.25|sweep    75/75 et 0.0  sl 57/2165 10/61  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|gentle_to_sweep|0.25|sweep    75/75 et 0.0  sl 59/2165 10/61  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|gentle_to_sweep|0.25|sweep    75/75 et 0.0  sl 79/2227 68/375  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|gentle_to_sweep|0.5|tent      75/75 et 5.3  sl 10/497 23/125  set 0.0  rp 2.7  wrong-flagged 0/1/1 of 4
+  R4|N40|gentle_to_sweep|0.5|tent      75/75 et 5.3  sl 10/497 24/125  set 0.0  rp 2.7  wrong-flagged 0/1/1 of 4
+  A6|N40|gentle_to_sweep|0.5|tent      75/75 et 9.3  sl 9/966 122/718  set 0.0  rp 8.0  wrong-flagged 0/6/6 of 7
+  A4|N40|gentle_to_sweep|0.5|sector    75/75 et 0.0  sl 34/629 23/125  set 0.0  rp 1.3  wrong-flagged 0/0/0 of 0
+  R4|N40|gentle_to_sweep|0.5|sector    75/75 et 0.0  sl 36/629 24/125  set 0.0  rp 1.3  wrong-flagged 0/0/0 of 0
+  A6|N40|gentle_to_sweep|0.5|sector    75/75 et 0.0  sl 47/984 122/718  set 8.0  rp 6.7  wrong-flagged 0/0/0 of 0
+  A4|N40|gentle_to_sweep|0.5|sweep     75/75 et 0.0  sl 44/1448 23/125  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|gentle_to_sweep|0.5|sweep     75/75 et 0.0  sl 45/1448 24/125  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|gentle_to_sweep|0.5|sweep     75/75 et 0.0  sl 54/1484 122/718  set 2.7  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|gentle_to_sweep|0.75|tent     73/75 et 43.8  sl 7/239 45/211  set 0.0  rp 20.5  wrong-flagged 0/12/12 of 32
+  R4|N40|gentle_to_sweep|0.75|tent     73/75 et 43.8  sl 7/239 49/211  set 0.0  rp 20.5  wrong-flagged 0/12/12 of 32
+  A6|N40|gentle_to_sweep|0.75|tent     75/75 et 69.3  sl 6/484 183/1068  set 14.7  rp 38.7  wrong-flagged 9/29/32 of 52
+  A4|N40|gentle_to_sweep|0.75|sector   72/75 et 9.7  sl 17/292 45/209  set 0.0  rp 8.3  wrong-flagged 0/0/0 of 7
+  R4|N40|gentle_to_sweep|0.75|sector   72/75 et 9.7  sl 17/292 49/209  set 0.0  rp 8.3  wrong-flagged 0/0/0 of 7
+  A6|N40|gentle_to_sweep|0.75|sector   75/75 et 45.3  sl 21/481 183/1068  set 17.3  rp 61.3  wrong-flagged 7/17/19 of 34
+  A4|N40|gentle_to_sweep|0.75|sweep    75/75 et 0.0  sl 25/722 45/212  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  R4|N40|gentle_to_sweep|0.75|sweep    75/75 et 0.0  sl 26/722 49/212  set 0.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A6|N40|gentle_to_sweep|0.75|sweep    75/75 et 0.0  sl 30/742 183/1068  set 16.0  rp 0.0  wrong-flagged 0/0/0 of 0
+  A4|N40|gentle_to_sweep|1.0|tent      56/75 et 94.6  sl 0/0 49/249  set 5.4  rp 25.0  wrong-flagged 3/14/15 of 53
+  R4|N40|gentle_to_sweep|1.0|tent      56/75 et 94.6  sl 0/0 53/249  set 5.4  rp 25.0  wrong-flagged 3/14/15 of 53
+  A6|N40|gentle_to_sweep|1.0|tent      75/75 et 100.0  sl 0/0 238/1393  set 25.3  rp 5.3  wrong-flagged 19/4/22 of 75
+  A4|N40|gentle_to_sweep|1.0|sector    56/75 et 100.0  sl 0/0 49/249  set 5.4  rp 25.0  wrong-flagged 3/14/15 of 56
+  R4|N40|gentle_to_sweep|1.0|sector    56/75 et 100.0  sl 0/0 53/249  set 5.4  rp 25.0  wrong-flagged 3/14/15 of 56
+  A6|N40|gentle_to_sweep|1.0|sector    75/75 et 100.0  sl 0/0 238/1393  set 25.3  rp 5.3  wrong-flagged 19/4/22 of 75
+  A4|N40|gentle_to_sweep|1.0|sweep     56/75 et 5.4  sl 0/0 49/249  set 5.4  rp 25.0  wrong-flagged 0/0/0 of 3
+  R4|N40|gentle_to_sweep|1.0|sweep     56/75 et 5.4  sl 0/0 53/249  set 5.4  rp 25.0  wrong-flagged 0/0/0 of 3
+  A6|N40|gentle_to_sweep|1.0|sweep     75/75 et 0.0  sl 0/0 238/1393  set 25.3  rp 5.3  wrong-flagged 0/0/0 of 0
+
+Arm A4: kind separated at N (50, 75 and 100% all 'yes'); per fraction 25/50/75/100:
+  chord_to_tent      N20: no / yes / yes / yes  -> True
+  chord_to_tent      N40: no / yes / yes / yes  -> True
+  chord_to_sector    N20: no / no / no / yes  -> False
+  chord_to_sector    N40: no / no / yes / yes  -> False
+  chord_to_sweep     N20: no / no / yes / yes  -> False
+  chord_to_sweep     N40: no / yes / yes / yes  -> True
+  route_to_tent      N20: no / no / yes / yes  -> False
+  route_to_tent      N40: no / yes / yes / yes  -> True
+  route_to_sector    N20: no / no / no / yes  -> False
+  route_to_sector    N40: no / no / yes / yes  -> False
+  route_to_sweep     N20: no / yes / yes / yes  -> True
+  route_to_sweep     N40: no / yes / yes / yes  -> True
+  chord_random       N20: no / no / yes / yes  -> False
+  chord_random       N40: no / yes / yes / yes  -> True
+  route_random       N20: no / no / yes / yes  -> False
+  route_random       N40: no / yes / yes / yes  -> True
+  decel              N20: no / no / no / yes  -> False
+  decel              N40: no / no / no / yes  -> False
+  gentle_to_tent     N20: no / no / no / no  -> False
+  gentle_to_tent     N40: no / no / no / no  -> False
+  gentle_to_sector   N20: no / no / no / no  -> False
+  gentle_to_sector   N40: no / no / no / no  -> False
+  gentle_to_sweep    N20: no / no / no / no  -> False
+  gentle_to_sweep    N40: no / no / no / no  -> False
+  OVERALL, #76's nine kinds: False; extended (twelve): False
+
+Arm R4: kind separated at N (50, 75 and 100% all 'yes'); per fraction 25/50/75/100:
+  chord_to_tent      N20: no / yes / yes / yes  -> True
+  chord_to_tent      N40: no / yes / yes / yes  -> True
+  chord_to_sector    N20: no / no / no / yes  -> False
+  chord_to_sector    N40: no / no / yes / yes  -> False
+  chord_to_sweep     N20: no / no / yes / yes  -> False
+  chord_to_sweep     N40: no / yes / yes / yes  -> True
+  route_to_tent      N20: no / no / yes / yes  -> False
+  route_to_tent      N40: no / yes / yes / yes  -> True
+  route_to_sector    N20: no / no / no / yes  -> False
+  route_to_sector    N40: no / no / yes / yes  -> False
+  route_to_sweep     N20: no / yes / yes / yes  -> True
+  route_to_sweep     N40: no / yes / yes / yes  -> True
+  chord_random       N20: no / no / yes / yes  -> False
+  chord_random       N40: no / yes / yes / yes  -> True
+  route_random       N20: no / no / yes / yes  -> False
+  route_random       N40: no / yes / yes / yes  -> True
+  decel              N20: no / no / no / yes  -> False
+  decel              N40: no / no / no / yes  -> False
+  gentle_to_tent     N20: no / no / no / no  -> False
+  gentle_to_tent     N40: no / no / no / no  -> False
+  gentle_to_sector   N20: no / no / no / no  -> False
+  gentle_to_sector   N40: no / no / no / no  -> False
+  gentle_to_sweep    N20: no / no / no / no  -> False
+  gentle_to_sweep    N40: no / no / no / no  -> False
+  OVERALL, #76's nine kinds: False; extended (twelve): False
+
+Arm A6: kind separated at N (50, 75 and 100% all 'yes'); per fraction 25/50/75/100:
+  chord_to_tent      N20: no / yes / yes / yes  -> True
+  chord_to_tent      N40: yes / yes / yes / yes  -> True
+  chord_to_sector    N20: no / yes / yes / yes  -> True
+  chord_to_sector    N40: yes / yes / yes / yes  -> True
+  chord_to_sweep     N20: no / yes / yes / yes  -> True
+  chord_to_sweep     N40: yes / yes / yes / yes  -> True
+  route_to_tent      N20: no / yes / yes / yes  -> True
+  route_to_tent      N40: no / yes / yes / yes  -> True
+  route_to_sector    N20: no / no / yes / yes  -> False
+  route_to_sector    N40: no / yes / yes / yes  -> True
+  route_to_sweep     N20: no / yes / yes / yes  -> True
+  route_to_sweep     N40: yes / yes / yes / yes  -> True
+  chord_random       N20: no / yes / yes / yes  -> True
+  chord_random       N40: yes / yes / yes / yes  -> True
+  route_random       N20: no / yes / yes / yes  -> True
+  route_random       N40: no / yes / yes / yes  -> True
+  decel              N20: no / yes / yes / yes  -> True
+  decel              N40: yes / yes / yes / yes  -> True
+  gentle_to_tent     N20: no / no / no / yes  -> False
+  gentle_to_tent     N40: no / no / yes / yes  -> False
+  gentle_to_sector   N20: no / no / no / no  -> False
+  gentle_to_sector   N40: no / no / no / no  -> False
+  gentle_to_sweep    N20: no / no / no / no  -> False
+  gentle_to_sweep    N40: no / no / no / no  -> False
+  OVERALL, #76's nine kinds: False; extended (twelve): False
+
+CLOSING CLAIM (six looks close the four-look blind spot along the sector's path): not closed
+
+Counting rule on pure movers (pilot64.counts), per arm and N; per truth named/batches, wrong timed, decided per named group, R_p:
+  A4|N20   counts=True  tent: 147/150 wrong 1 dec/named 6.7 rp 3 | sector: 150/150 wrong 0 dec/named 8.3 rp 0 | sweep: 150/150 wrong 0 dec/named 19.3 rp 0
+  A4|N40   counts=True  tent: 75/75 wrong 0 dec/named 13.2 rp 0 | sector: 75/75 wrong 0 dec/named 16.7 rp 0 | sweep: 75/75 wrong 0 dec/named 38.6 rp 0
+  R4|N20   counts=True  tent: 147/150 wrong 1 dec/named 6.7 rp 3 | sector: 150/150 wrong 0 dec/named 8.3 rp 0 | sweep: 150/150 wrong 0 dec/named 19.3 rp 0
+  R4|N40   counts=True  tent: 75/75 wrong 0 dec/named 13.2 rp 0 | sector: 75/75 wrong 0 dec/named 16.7 rp 0 | sweep: 75/75 wrong 0 dec/named 38.6 rp 0
+  A6|N20   counts=True  tent: 150/150 wrong 0 dec/named 13.1 rp 0 | sector: 150/150 wrong 0 dec/named 13.2 rp 0 | sweep: 150/150 wrong 0 dec/named 19.8 rp 0
+  A6|N40   counts=True  tent: 75/75 wrong 0 dec/named 26.1 rp 0 | sector: 75/75 wrong 0 dec/named 26.4 rp 0 | sweep: 75/75 wrong 0 dec/named 39.7 rp 0
+
+route settlers first held at look k (None: not within six looks): {"sector": {"0": 123, "1": 441, "2": 364, "3": 470, "4": 424, "5": 335, "None": 843}, "sweep": {"0": 123, "1": 1156, "2": 750, "3": 457, "4": 246, "5": 133, "None": 135}, "tent": {"0": 123, "1": 637, "2": 475, "3": 486, "4": 386, "5": 272, "None": 621}}
+wall 1436.5 s (process)

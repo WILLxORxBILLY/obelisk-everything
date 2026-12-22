@@ -1,0 +1,100 @@
+{
+  "workstream": "04-receptivity",
+  "task": "Conditional Bayesian selection theorem for increasing last-mile belief-conversion cost",
+  "observed_start_utc": "2026-09-20T12:27:22Z",
+  "observed_end_utc": "2026-09-20T12:31:25Z",
+  "observed_elapsed_seconds": 243,
+  "budget": {
+    "wall_clock_instruction_minutes": 70,
+    "soft_token_target": 40000,
+    "enforcement": "instruction-level target, not a runtime-enforced limit",
+    "diagnostic_triggered": false,
+    "diagnostic_trigger_reason": null
+  },
+  "tokens": {
+    "input": null,
+    "output": null,
+    "total": null,
+    "availability": "Provider token counters were not exposed to this worker; values are unknown and not estimated."
+  },
+  "sources_read": [
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/SOURCE_CONTRACT.md",
+    "/Users/founder/.hermes/skills/research/source-faithful-editing/SKILL.md",
+    "/Users/founder/.hermes/skills/research/source-faithful-editing/references/semantic-geometry-and-limits.md",
+    "/Users/founder/exports/obelisk-proof-followup-2026-09-19/proof.md (relevant adoption/decay section)"
+  ],
+  "commands_and_tests": [
+    {
+      "command": "python3 check_receptivity.py",
+      "exit_code": 1,
+      "result": "Failed on a checker typo in the varying-gap-weight assertion: numerator was entered as 1/100 instead of 1. The theorem/report claim was unchanged."
+    },
+    {
+      "command": "python3 check_receptivity.py",
+      "exit_code": 0,
+      "result": "31 exact checks passed; verification.json written."
+    },
+    {
+      "command": "python3 -m py_compile check_receptivity.py && python3 -m json.tool verification.json >/dev/null",
+      "exit_code": 0,
+      "result": "Python syntax and verification JSON validated."
+    }
+  ],
+  "artifacts_written": [
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/04-receptivity/REPORT.md",
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/04-receptivity/check_receptivity.py",
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/04-receptivity/verification.json",
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/04-receptivity/TELEMETRY.json"
+  ],
+  "proof_obligations": [
+    {
+      "id": "R0",
+      "status": "proved",
+      "claim": "Bayesian posterior-odds threshold yields c_i=[log theta_i-log o_i]_+/r_i under an explicit linear log-likelihood-ratio effort channel."
+    },
+    {
+      "id": "R1",
+      "status": "proved",
+      "claim": "Finite easier-first sorting minimizes every cardinality prefix and gives nondecreasing marginal conversion costs."
+    },
+    {
+      "id": "R2",
+      "status": "proved",
+      "claim": "A fixed finite population with finite individual costs has bounded marginal and total cost; an infinite holdout cost is a discrete obstruction, not asymptotic divergence."
+    },
+    {
+      "id": "R3",
+      "status": "proved",
+      "claim": "Power-tail population cost quantile gives diverging marginal cost; total cost is infinite exactly for alpha>=1."
+    },
+    {
+      "id": "R4",
+      "status": "proved",
+      "claim": "Countable weighted construction has residual 2^-m, next cost m+1, infinite full-adoption cost, and unique finite-cost prefix minimizers at designated targets."
+    },
+    {
+      "id": "R5",
+      "status": "proved conditionally",
+      "claim": "Under an explicit equal fixed belief-to-gap contribution and fixed other components, increasing conversion cost transfers to one belief-dependent gap-reduction component."
+    },
+    {
+      "id": "empirical_applicability",
+      "status": "open/outside scope",
+      "claim": "No empirical population, receptivity origin, power-tail exponent, stable channel, or universal belief-to-surface coupling was established."
+    }
+  ],
+  "counterexamples_supplied": [
+    "Social reinforcement can reduce the next Bayesian conversion burden.",
+    "Changing evidence technology can reorder cases.",
+    "Varying gap/ideal weights can reverse cost per unit gap reduction.",
+    "Different decision thresholds separate willingness from posterior updating.",
+    "Diverging marginal density with alpha<1 has finite total cost.",
+    "Surface progress and adoption can vary independently when no coupling is assumed."
+  ],
+  "blockers": [],
+  "scope_integrity": {
+    "genetics_investigated": false,
+    "writes_outside_assigned_directory": false,
+    "adoption_identified_with_all_surface_progress": false
+  }
+}

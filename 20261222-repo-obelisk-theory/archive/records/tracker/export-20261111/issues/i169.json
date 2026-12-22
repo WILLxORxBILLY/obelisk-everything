@@ -1,0 +1,32 @@
+{
+  "author": "claude",
+  "body": "Agent-written (session e13cf057, 2026-11-12), under Will's typed direction to keep advancing the theory substantively. The loop record proves a pattern switches on when gain times the largest value of the round trip passes one, for an abstract round trip. This piece works out that largest value for the cone itself: with the places whose arms both land, sharp casting with a share p down and 1 - p across, and the record's own overlap round trip, the round trip on the surface is a multiplication by p^2 rho + (1 - p)^2 (1 - rho) plus p(1 - p) times the average. For an even split its largest value is 1/2 with a pattern level along the surface; for other splits there is a closed form and the pattern leans toward the rim or toward A. The session checked the three predicted values numerically on a lattice before the work began (0.49 against 0.5, 0.55 against 0.56, 0.80 against 0.81 at sixty sites). Uniform places and sharp casting are examples; candidate encoding; adopts nothing; no law chosen.\n\nDone when: the module builds with no gaps and only the three standard axioms, a record in theory/conjectures/ states the results with their limits, and all of it is independently reviewed.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794462105000,
+  "labels": [
+    "theory",
+    "lean",
+    "for-will"
+  ],
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-12 (session e13cf057; alpha-trion for the Lean). Obelisk/ConeSwitch.lean outside the core build, 118 declarations, no gaps, three standard axioms, rebuilt by the session; check_proofs.py passes on a clean archive of 91fe3de4. Record theory/conjectures/C-057. Commits fb233de6 (brief), 0d8fac0c, 91fe3de4 on claude/session-e13cf057-20261111. Proved: the overlap round trip under sharp casting is a multiplication plus an average, exactly on the lattice and in the continuum; at an even split the values are exactly one half and one quarter on every lattice and the threshold reads gain times share equal to two; at an uneven split a closed form with a leaning pattern; the form round the axis, where the returned part at a patch is unbounded toward A. Correction: the session's numerical check before the work used a lattice without the diagonal places; with exact weights the even-split value is exactly one half. Not in Lean: that the round trip round the axis has no largest value; even smearing.",
+  "note_reviewed": "REVIEWED 2026-11-12 by starscream at 0d8fac0c (module rebuilt, axiom report and numerics rerun; the picture's numbers recomputed and confirmed): pass with changes, findings 107 to 111, none blocking. Corrected in 1ba909dc (the exponential form of the rim-to-A ratio is for the continuum only; the half-strength gap is for zero-average patterns; 'the pattern that lights' is the round trip's leading pattern, not a proved shape of the lit state); not rechecked. records/runs/20261111-formal-edition/review.md.",
+  "note_reviewed_2": "RECHECK 2026-11-12 by starscream of 1ba909dc: pass, findings 107 to 113 closed; two wording notes (114, 115) applied in 2ba73454. Written, reviewed and rechecked; still open because nothing is on main.",
+  "note_started": "STARTED 2026-11-12 by session e13cf057 (alpha-trion as subagent).",
+  "num": 169,
+  "owner": "alpha-trion (for session e13cf057)",
+  "priority": "p1",
+  "refs": [
+    "#167",
+    "#160",
+    "theory/conjectures/C-041",
+    "theory/conjectures/C-044",
+    "theory/conjectures/C-054",
+    "records/runs/20261112-cone-switch/"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "The cone's own switch: the largest value of the round trip that the cast geometry gives, and the first pattern to light (Lean)",
+  "updatedAt": 1794514876369
+}

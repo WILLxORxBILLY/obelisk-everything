@@ -1,0 +1,29 @@
+DIRECT LEAN VERIFICATION (actual captured output)
+command=/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/07-formal/toolchain/lean-4.34.0-darwin_aarch64/bin/lake env lean /Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/15-geometry-certificate/Certificate.lean
+cwd=/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/mathlib4
+exit=0
+
+/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/15-geometry-certificate/Certificate.lean:53:2: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/15-geometry-certificate/Certificate.lean:176:70: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'ObeliskGeometry.strict_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskGeometry.ideal_disjoint_outerBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskGeometry.scaffold_volume_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskGeometry.residual_volume_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskGeometry.residual_volume_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskGeometry.scaffold_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskGeometry.residual_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskGeometry.residual_volume_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskGeometry.residual_volume_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskGeometry.unitBall3_volume_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskGeometry.unitBall3_scale_two_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskGeometry.unitBall3_scale_two_volume_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PACKAGED VERIFIER SCRIPT ATTEMPT
+command=chmod +x verify.sh && ./verify.sh
+exit=-1
+status=BLOCKED by execution policy at chmod; not retried, per tool instruction.
+impact=The direct Lean compilation above is the actual kernel verification. The script is present but its packaged invocation was not executed. The only source edit after the successful direct compilation was addition of #check commands for theorem-signature display; no theorem body changed.

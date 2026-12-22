@@ -1,0 +1,417 @@
+{
+ "tracker": "tracker #99",
+ "cpu_s": {
+  "ours:tent": [
+   0.141111
+  ],
+  "ours:sector": [
+   0.12222999999999999
+  ],
+  "ours:sweep": [
+   0.145862
+  ],
+  "reversed:tent": [
+   70.149827
+  ],
+  "reversed:sector": [
+   4.280197
+  ],
+  "reversed:sweep": [
+   241.064161
+  ],
+  "R:hk0.3:2": [
+   2.52564
+  ],
+  "R:hk0.3:3": [
+   6.456057
+  ],
+  "R:hk0.3:5": [
+   12.326435
+  ],
+  "R:hk0.3:6": [
+   10.435854
+  ],
+  "R:hk0.7:2": [
+   1.827132
+  ],
+  "R:hk0.7:3": [
+   6.2681569999999995
+  ],
+  "R:hk0.7:5": [
+   11.269959
+  ],
+  "R:hk0.7:6": [
+   13.271563
+  ],
+  "R:null:2": [
+   0.807229
+  ],
+  "R:null:3": [
+   10.681992
+  ],
+  "R:null:5": [
+   20.328743
+  ],
+  "R:null:6": [
+   23.149532999999998
+  ]
+ },
+ "mean_cpu_s": {
+  "ours:tent": 0.141111,
+  "ours:sector": 0.12222999999999999,
+  "ours:sweep": 0.145862,
+  "reversed:tent": 70.149827,
+  "reversed:sector": 4.280197,
+  "reversed:sweep": 241.064161,
+  "R:hk0.3:2": 2.52564,
+  "R:hk0.3:3": 6.456057,
+  "R:hk0.3:5": 12.326435,
+  "R:hk0.3:6": 10.435854,
+  "R:hk0.7:2": 1.827132,
+  "R:hk0.7:3": 6.2681569999999995,
+  "R:hk0.7:5": 11.269959,
+  "R:hk0.7:6": 13.271563,
+  "R:null:2": 0.807229,
+  "R:null:3": 10.681992,
+  "R:null:5": 20.328743,
+  "R:null:6": 23.149532999999998
+ },
+ "jobs": {
+  "P-ours-k0-tent": {
+   "kind": "m",
+   "payload": {
+    "dynamic": "ours",
+    "k": 0,
+    "drawing": "tent",
+    "prefix": "dry98-pilot"
+   },
+   "block": "P",
+   "status": "DONE",
+   "error": null,
+   "fails": [],
+   "cpu": 0.141111,
+   "wall": 0.14198517799377441,
+   "cpu_limit": 1200,
+   "end": 0.1984238624572754,
+   "not_started": false
+  },
+  "P-ours-k0-sector": {
+   "kind": "m",
+   "payload": {
+    "dynamic": "ours",
+    "k": 0,
+    "drawing": "sector",
+    "prefix": "dry98-pilot"
+   },
+   "block": "P",
+   "status": "DONE",
+   "error": null,
+   "fails": [],
+   "cpu": 0.12222999999999999,
+   "wall": 0.12256813049316406,
+   "cpu_limit": 1200,
+   "end": 0.19924497604370117,
+   "not_started": false
+  },
+  "P-ours-k0-sweep": {
+   "kind": "m",
+   "payload": {
+    "dynamic": "ours",
+    "k": 0,
+    "drawing": "sweep",
+    "prefix": "dry98-pilot"
+   },
+   "block": "P",
+   "status": "DONE",
+   "error": null,
+   "fails": [],
+   "cpu": 0.145862,
+   "wall": 0.1463327407836914,
+   "cpu_limit": 1200,
+   "end": 0.19956183433532715,
+   "not_started": false
+  },
+  "P-reversed-k0-tent": {
+   "kind": "m",
+   "payload": {
+    "dynamic": "reversed",
+    "k": 0,
+    "drawing": "tent",
+    "prefix": "dry98-pilot"
+   },
+   "block": "P",
+   "status": "DONE",
+   "error": null,
+   "fails": [],
+   "cpu": 70.149827,
+   "wall": 70.33426284790039,
+   "cpu_limit": 1200,
+   "end": 70.39805889129639,
+   "not_started": false
+  },
+  "P-reversed-k0-sector": {
+   "kind": "m",
+   "payload": {
+    "dynamic": "reversed",
+    "k": 0,
+    "drawing": "sector",
+    "prefix": "dry98-pilot"
+   },
+   "block": "P",
+   "status": "DONE",
+   "error": null,
+   "fails": [],
+   "cpu": 4.280197,
+   "wall": 4.286398887634277,
+   "cpu_limit": 1200,
+   "end": 4.359004735946655,
+   "not_started": false
+  },
+  "P-reversed-k0-sweep": {
+   "kind": "m",
+   "payload": {
+    "dynamic": "reversed",
+    "k": 0,
+    "drawing": "sweep",
+    "prefix": "dry98-pilot"
+   },
+   "block": "P",
+   "status": "DONE",
+   "error": null,
+   "fails": [],
+   "cpu": 241.064161,
+   "wall": 241.29504895210266,
+   "cpu_limit": 1200,
+   "end": 241.35483479499817,
+   "not_started": false
+  },
+  "P-hk0.3-n2": {
+   "kind": "r",
+   "payload": {
+    "dynamic": "hk0.3",
+    "family": "F1",
+    "n": 2,
+    "k": 2,
+    "prefix": "dry98-pilot"
+   },
+   "block": "P",
+   "status": "DONE",
+   "error": null,
+   "fails": [],
+   "cpu": 2.52564,
+   "wall": 2.5288240909576416,
+   "cpu_limit": 300,
+   "end": 2.8064770698547363,
+   "not_started": false
+  },
+  "P-hk0.3-n3": {
+   "kind": "r",
+   "payload": {
+    "dynamic": "hk0.3",
+    "family": "F1",
+    "n": 3,
+    "k": 0,
+    "prefix": "dry98-pilot"
+   },
+   "block": "P",
+   "status": "DONE",
+   "error": null,
+   "fails": [],
+   "cpu": 6.456057,
+   "wall": 6.472596883773804,
+   "cpu_limit": 300,
+   "end": 6.747955799102783,
+   "not_started": false
+  },
+  "P-hk0.3-n5": {
+   "kind": "r",
+   "payload": {
+    "dynamic": "hk0.3",
+    "family": "F1",
+    "n": 5,
+    "k": 0,
+    "prefix": "dry98-pilot"
+   },
+   "block": "P",
+   "status": "DONE",
+   "error": null,
+   "fails": [],
+   "cpu": 12.326435,
+   "wall": 12.365089178085327,
+   "cpu_limit": 600,
+   "end": 12.643664121627808,
+   "not_started": false
+  },
+  "P-hk0.3-n6": {
+   "kind": "r",
+   "payload": {
+    "dynamic": "hk0.3",
+    "family": "F1",
+    "n": 6,
+    "k": 0,
+    "prefix": "dry98-pilot"
+   },
+   "block": "P",
+   "status": "DONE",
+   "error": null,
+   "fails": [],
+   "cpu": 10.435854,
+   "wall": 10.505761861801147,
+   "cpu_limit": 900,
+   "end": 13.387907028198242,
+   "not_started": false
+  },
+  "P-hk0.7-n2": {
+   "kind": "r",
+   "payload": {
+    "dynamic": "hk0.7",
+    "family": "F1",
+    "n": 2,
+    "k": 0,
+    "prefix": "dry98-pilot"
+   },
+   "block": "P",
+   "status": "DONE",
+   "error": null,
+   "fails": [],
+   "cpu": 1.827132,
+   "wall": 1.834317922592163,
+   "cpu_limit": 300,
+   "end": 6.286920785903931,
+   "not_started": false
+  },
+  "P-hk0.7-n3": {
+   "kind": "r",
+   "payload": {
+    "dynamic": "hk0.7",
+    "family": "F1",
+    "n": 3,
+    "k": 0,
+    "prefix": "dry98-pilot"
+   },
+   "block": "P",
+   "status": "DONE",
+   "error": null,
+   "fails": [],
+   "cpu": 6.2681569999999995,
+   "wall": 6.3129448890686035,
+   "cpu_limit": 300,
+   "end": 12.701716899871826,
+   "not_started": false
+  },
+  "P-hk0.7-n5": {
+   "kind": "r",
+   "payload": {
+    "dynamic": "hk0.7",
+    "family": "F1",
+    "n": 5,
+    "k": 0,
+    "prefix": "dry98-pilot"
+   },
+   "block": "P",
+   "status": "DONE",
+   "error": null,
+   "fails": [],
+   "cpu": 11.269959,
+   "wall": 11.334034204483032,
+   "cpu_limit": 600,
+   "end": 18.174028873443604,
+   "not_started": false
+  },
+  "P-hk0.7-n6": {
+   "kind": "r",
+   "payload": {
+    "dynamic": "hk0.7",
+    "family": "F1",
+    "n": 6,
+    "k": 0,
+    "prefix": "dry98-pilot"
+   },
+   "block": "P",
+   "status": "DONE",
+   "error": null,
+   "fails": [],
+   "cpu": 13.271563,
+   "wall": 13.334495306015015,
+   "cpu_limit": 900,
+   "end": 26.07891869544983,
+   "not_started": false
+  },
+  "P-null-n2": {
+   "kind": "r",
+   "payload": {
+    "dynamic": "null",
+    "family": "F1",
+    "n": 2,
+    "k": 0,
+    "prefix": "dry98-pilot"
+   },
+   "block": "P",
+   "status": "DONE",
+   "error": null,
+   "fails": [],
+   "cpu": 0.807229,
+   "wall": 0.8136887550354004,
+   "cpu_limit": 300,
+   "end": 13.618886709213257,
+   "not_started": false
+  },
+  "P-null-n3": {
+   "kind": "r",
+   "payload": {
+    "dynamic": "null",
+    "family": "F1",
+    "n": 3,
+    "k": 0,
+    "prefix": "dry98-pilot"
+   },
+   "block": "P",
+   "status": "DONE",
+   "error": null,
+   "fails": [],
+   "cpu": 10.681992,
+   "wall": 10.724581241607666,
+   "cpu_limit": 300,
+   "end": 24.234658002853394,
+   "not_started": false
+  },
+  "P-null-n5": {
+   "kind": "r",
+   "payload": {
+    "dynamic": "null",
+    "family": "F1",
+    "n": 5,
+    "k": 0,
+    "prefix": "dry98-pilot"
+   },
+   "block": "P",
+   "status": "DONE",
+   "error": null,
+   "fails": [],
+   "cpu": 20.328743,
+   "wall": 20.393758058547974,
+   "cpu_limit": 600,
+   "end": 34.07762408256531,
+   "not_started": false
+  },
+  "P-null-n6": {
+   "kind": "r",
+   "payload": {
+    "dynamic": "null",
+    "family": "F1",
+    "n": 6,
+    "k": 0,
+    "prefix": "dry98-pilot"
+   },
+   "block": "P",
+   "status": "DONE",
+   "error": null,
+   "fails": [],
+   "cpu": 23.149532999999998,
+   "wall": 23.205764770507812,
+   "cpu_limit": 900,
+   "end": 41.47892189025879,
+   "not_started": false
+  }
+ }
+}

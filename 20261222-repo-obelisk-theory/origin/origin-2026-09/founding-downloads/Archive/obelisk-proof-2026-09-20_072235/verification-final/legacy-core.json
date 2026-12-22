@@ -1,0 +1,58 @@
+{
+  "id": "legacy-core",
+  "kind": "kernel-compilation-legacy",
+  "source": "workstreams/07-formal/src/ObeliskCore.lean",
+  "source_sha256": "3502bb1da66712cd92bcf53aa87a4e29245504da6771b313ca4251239e5841fb",
+  "exit_code": 0,
+  "wall_seconds": 0.2994390419917181,
+  "printed_axioms": {
+    "Obelisk.monotonicity_alone_does_not_force_strict_drop": [
+      "propext"
+    ],
+    "Obelisk.thresholdSelect_spec": [
+      "propext"
+    ],
+    "Obelisk.thresholdSelect_antitone": [
+      "propext"
+    ],
+    "Obelisk.below_threshold_gets_zero": [
+      "propext"
+    ],
+    "Obelisk.rational_gap_contraction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Obelisk.unit_rate_reaches_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Obelisk.zero_rate_is_inactive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Obelisk.rational_gap_trajectory_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Obelisk.rational_gap_trajectory_strictly_decreases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Obelisk.residual_antitone": [],
+    "Obelisk.inclusion_implies_nondecreasing_work_gap_nonincrease": [],
+    "Obelisk.proper_residual_reduction_strictly_decreases_gap": [],
+    "Obelisk.inactive_preserves_residual": [],
+    "Obelisk.inactive_preserves_measured_gap": [],
+    "Obelisk.active_strictly_decreases_measured_gap": [],
+    "Obelisk.update_effect_dichotomy": [],
+    "Obelisk.threshold_witness": []
+  },
+  "unexpected_axioms": [],
+  "warning_count": 0,
+  "stdout": "1\n[3, 5]\n'Obelisk.residual_antitone' does not depend on any axioms\n'Obelisk.inclusion_implies_nondecreasing_work_gap_nonincrease' does not depend on any axioms\n'Obelisk.proper_residual_reduction_strictly_decreases_gap' does not depend on any axioms\n'Obelisk.monotonicity_alone_does_not_force_strict_drop' depends on axioms: [propext]\n'Obelisk.inactive_preserves_residual' does not depend on any axioms\n'Obelisk.inactive_preserves_measured_gap' does not depend on any axioms\n'Obelisk.active_strictly_decreases_measured_gap' does not depend on any axioms\n'Obelisk.update_effect_dichotomy' does not depend on any axioms\n'Obelisk.thresholdSelect_spec' depends on axioms: [propext]\n'Obelisk.thresholdSelect_antitone' depends on axioms: [propext]\n'Obelisk.below_threshold_gets_zero' depends on axioms: [propext]\n'Obelisk.threshold_witness' does not depend on any axioms\n'Obelisk.rational_gap_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Obelisk.unit_rate_reaches_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Obelisk.zero_rate_is_inactive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Obelisk.rational_gap_trajectory_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Obelisk.rational_gap_trajectory_strictly_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

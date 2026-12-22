@@ -1,0 +1,28 @@
+{
+  "author": "claude",
+  "body": "Will ran a bounded question through an outside research agent (Perplexity, 2026-10-22): find the simplest plain-language property one of shadow/sector satisfies and the other violates, with a two-point example. Answer: 'moving a cell straight toward a point of the cone cannot increase the gap.' Shadow satisfies it (per-cell hulls nest); sector violates it, because distance from A enters as a cube. Example p=(1/4,0,7/8) -> q=(5/8,0,7/16)=(p+B)/2: shadow gap 0.02854 -> 0.00624 (shrinks), sector gap 0.001185 -> 0.002220 (grows).\n\nLead verification: all four volumes reproduced by polar.py closed forms, sector_rule quadrature and monte_carlo_gap. Note q has half p's departure (0.125 -> 0.0625) and a tenth of its interior share, but is 3x farther from A. Minkowski also satisfies the property (per-cell sweeps nest), so it separates sector from the convex-type rules rather than singling out shadow.\n\nDeliverable: records/runs/20261022-drawing-rule-straight-line/ (external report, verification script and output, RESULTS.md, review.md). Feeds decision #8 with one yes/no question for Will. No theory file or Lean change.\n\nDone when: starscream has reviewed and the run folder is merged to main.",
+  "branch": "claude/drawing-rule-straight-line",
+  "closed": "Merged to main 2026-10-24 at e482549 (rebased onto 51d6d91, fast-forward) together with the CLAUDE.md plain-words rule (05df69a, rebased 2908a14) and the lead-paragraph update, on Will's word: \"Yes, put the plain-words rule on main as written.\"",
+  "comments": 1,
+  "createdAt": 1792720800000,
+  "labels": [
+    "theory",
+    "research",
+    "decision-support"
+  ],
+  "num": 10,
+  "owner": "lead",
+  "priority": "p1",
+  "refs": [
+    "#8",
+    "TC-020 D6",
+    "FINDINGS.md §11",
+    "evidence/envelope-rules-characterization.md §4",
+    "package/src/obelisk/polar.py"
+  ],
+  "review": "starscream 2026-10-22: pass with changes; owner applied them. (1) The straight-pull property is a corollary of shadow heredity and, for union rules, equivalent to 'each cell's region contains its straight tent to the cone' (the shadow construction as a lower bound); sector satisfies it for cells >= sqrt 2 from A. (2) Mirror A-frame property (no closer to A, old direction in new fan => excess cannot shrink) is Lean-proved for sector and fails for shadow with two far cells; owner confirmed the two-cell example (verify_two_cell.py). (3) Fin family fails the straight-pull property on the same example. RESULTS now puts two balanced yes/no questions to Will. Awaiting Will's word to merge.",
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Straight-line test separating shadow from sector (external result, verified)",
+  "updatedAt": 1792852000000
+}

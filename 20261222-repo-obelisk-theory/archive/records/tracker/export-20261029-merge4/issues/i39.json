@@ -1,0 +1,33 @@
+{
+  "author": "claude",
+  "body": "#34 (c0f5c20, reviewed pass) moved flow.py to e95d53385ea6, polar.py to d218bc27c520 and worlds/flow_world.py to f2e499c779e5 with every returned value bit-identical (2,633,302 compared; records/runs/20261026-software-housekeeping/RESULTS.md). polar.py was already off the v4 pin since 851ee06 (docstring only). The identifiability gate (ident PROTOCOL §10) requires the flow test's recorded blobs to equal its own §2.5 pins, so both protocols must move together. Task: v5 amendment sections in both PROTOCOL.md files naming the new blobs and citing the bit-identity record; state that no outcome on any frozen start or grid changes; state how the gate reads the existing v4 rerun evidence (criteria.json carries the old law_status string 24 times; its numbers stand); leave every criterion, start, grid and stop rule untouched. The last re-pin (v3) was on Will's word ('Yes, put the fix and the identifiability protocol on main, re-pin the protocol, and start the motion test', 2026-10-24); this one is prepared on the branch and put to Will before it is used. Run folder: the two protocol folders (append-only) plus records/runs/20261027-protocol-repin/RESULTS.md.\n\nDone when: both amendments written, starscream review passed, Will's word obtained; head merges.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793222000000,
+  "labels": [
+    "protocol",
+    "housekeeping"
+  ],
+  "note": "2026-10-27: FINISHED (quintus-prime), committed: flow protocol §13 and ident protocol §17 v5 amendments, not in force (v4 governs until Will's word; neither without the other); gate rule G5 accepts the recorded v4 ids for the three moved files on the cited bit-identity record, lapsing on any bit difference. Verified pins with git hash-object; main's polar.py 2cfb7bebe382 matches neither v4 nor v5, so no run passes the pin check on main until #34 merges. Drivers (run_protocol.py, run_ident.py check_gate) need ratchet after review. Starscream review dispatched (G5 especially).",
+  "note2": "2026-10-27: REVIEWED (7b25243) pass with changes, 6: re-pin correct (all twelve pins verified; identical by construction confirmed from raw diffs; sector cache rebuilt on v5 files hashes equal to both v4 runs' logged hash). Required: G5 stated as a positive standard, bound to v5, not chaining; cache-hash check replaces the V1(a) backstop; the last re-pin authority was Will's 2026-10-25 words (head's brief error); the question for Will split into two decisions (move the plans; count earlier results or rerun ~37 min / 3 core-h). Owner applying.",
+  "note3": "2026-10-27: errata F1-F6 applied by the owner at 6c4b9b9 (G5 positive standard bound to v5; cache-hash check after the grid build; both re-pin authorities quoted: flow v3 on Will 2026-10-24, flow v4 on Will 2026-10-25 'Yes: fix the three numerics defects, re-date the protocol, and rerun only the affected jobs.'; two plain-words questions for Will). Recheck dispatched.",
+  "note4": "2026-10-27: RECHECK pass. Two questions for Will in RESULTS.md: (1) move both test plans onto the tidied files (no number changes); (2) count the earlier results as still holding on the bit-for-bit record, or rerun the motion test first (~37 min, ~3 core-h). If he picks rerun, ident §17.3's gate rule must be amended before v5 is used, and the question does not yet say whether the identifiability results still count under that option (reviewer's note; the head will say it when asking). Drivers (ratchet) after his word.",
+  "note_head_20261027": "[head's judgement, 2026-10-27 night] Queue item 7 (move the test plans onto the tidied files and count the earlier results): the head does NOT put the v5 amendments in force tonight. Putting a frozen protocol amendment in force is the same kind of act as a merge (the last re-pin was on Will's word), so it stays 'awaiting Will'; the amendments themselves (reviewed, not in force) join the merge list so the text is on main when he answers.",
+  "note_merge": "2026-10-28: DONE as text: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). The merge does not put the v5 amendments in force; v4 governs until Will answers item 7.",
+  "note_status_20261029": "2026-10-29 (head, tracker #104 step 0): status reworded only. Text landed on main at ca300ff (W-041). The v5 amendments are NOT IN FORCE; v4 governs. Queue item 7 (whether the earlier results count under v5) was decided by the head on 2026-10-29 (QUEUE-CUT.md item 7, head's judgement), listed on STATUS.md under 'decided for you, say undo'.",
+  "num": 39,
+  "owner": "quintus-prime",
+  "priority": "p2",
+  "refs": [
+    "#34",
+    "#24",
+    "#27",
+    "#28",
+    "records/runs/20261024-flow-protocol/PROTOCOL.md",
+    "records/runs/20261024-ident-protocol/PROTOCOL.md"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Re-pin the flow protocol (#24) and identifiability protocol (#27) to the #34 package blobs (v5 amendments, both together)",
+  "updatedAt": 1793569000000
+}

@@ -1,0 +1,346 @@
+tracker #85 | runs85.py | source_version founding-source-1.4a74854da765
+pins ok: count81.py 822161b18614, corpus-metadata.json 0f6d08b556f1
+rules: B set aside first look iff looks>=3, gap1 > 14 d and gap1 >= 3 x max(later gaps); C silence = gap > 14 days, count = longest burst; five-in-a-row shown as (i)/(ii) = (>=6 looks)/(>=5 looks)
+====================================================================================================
+CLAUSE GRAIN (governing) - every stand with >= 2 looks: 40
+| writer | clause | section | looks: essays and date | gaps (days) | A | B | C | 5-row A | 5-row B | 5-row C | paragraphs (all) | flags |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Hamilton | const-p025 (taxing power) | Article I, Section 8 | F12 1787-11-27; F21 1787-12-12; F30 1787-12-28; F31 1788-01-01; F32 1788-01-02; F34+F35 1788-01-05; F36 1788-01-08 | 15, 16, 4, 1, 3, 3 | 7 | 7 | 5 | yes/yes | yes/yes | no/yes | 91 | - |
+| Madison | const-p004 (apportionment, size of House) | Article I, Section 2 | F10 1787-11-22; F54 1788-02-12; F55 1788-02-13; F56 1788-02-16; F57 1788-02-19; F58 1788-02-20 | 82, 1, 3, 3, 1 | 6 | 5* | 5 | yes/yes | no/yes | no/yes | 89 | disputed |
+| Hamilton | const-p036 (armies) | Article I, Section 8 | F8 1787-11-20; F23 1787-12-18; F24 1787-12-19; F25 1787-12-21; F26 1787-12-22 | 28, 1, 2, 1 | 5 | 4* | 4 | no/yes | no/no | no/no | 63 | - |
+| Hamilton | const-p063 (treaties and appointments) | Article II, Section 2 | F67 1788-03-11; F69 1788-03-14; F75 1788-03-26; F76 1788-04-01; F77 1788-04-02 | 3, 12, 6, 1 | 5 | 5 | 5 | no/yes | no/yes | no/yes | 50 | - |
+| Hamilton | const-p042 (necessary and proper) | Article I, Section 8 | F15 1787-12-01; F16 1787-12-04; F21 1787-12-12; F33 1788-01-02 | 3, 8, 21 | 4 | 4 | 3 | no/no | no/no | no/no | 45 | - |
+| Hamilton | const-p054 (executive vesting and term) | Article II, Section 1 | F69 1788-03-14; F70 1788-03-15; F71 1788-03-18; F72 1788-03-19 | 1, 3, 1 | 4 | 4 | 4 | no/no | no/no | no/no | 57 | - |
+| Hamilton | const-p082 (supremacy) | Article VI | F15 1787-12-01; F16 1787-12-04; F21 1787-12-12; F33 1788-01-02 | 3, 8, 21 | 4 | 4 | 3 | no/no | no/no | no/no | 45 | - |
+| Madison | const-p002 (House elections) | Article I, Section 2 | F10 1787-11-22; F52 1788-02-08; F53 1788-02-09; F57 1788-02-19 | 78, 1, 10 | 4 | 3* | 3 | no/no | no/no | no/no | 64 | disputed |
+| Brutus | const-p025 (taxing power) | Article I, Section 8 | B5 1787-12-13; B6 1787-12-27; B7 1788-01-03 | 14, 7 | 3 | 3 | 3 | no/no | no/no | no/no | 46 | pen-name |
+| Brutus | const-p036 (armies) | Article I, Section 8 | B8 1788-01-10; B9 1788-01-17; B10 1788-01-24 | 7, 7 | 3 | 3 | 3 | no/no | no/no | no/no | 58 | pen-name |
+| Brutus | const-p068 | Article III, Section 2 | B11 1788-01-31; B12 1788-02-07; B13 1788-02-21 | 7, 14 | 3 | 3 | 3 | no/no | no/no | no/no | 70 | pen-name,two-installments-one-date |
+| Cato | const-p063 (treaties and appointments) | Article II, Section 2 | C4 1787-11-08; C6 1787-12-13; C7 1788-01-03 | 35, 21 | 3 | 3 | 1 | no/no | no/no | no/no | 20 | pen-name |
+| Fed. Farmer | const-p002 (House elections) | Article I, Section 2 | FF7 1787-12-31; FF9 1788-01-04; FF10 1788-01-07 | 4, 3 | 3 | 3 | 3 | no/no | no/no | no/no | 55 | letter-date,pen-name |
+| Fed. Farmer | const-p003 | Article I, Section 2 | FF7 1787-12-31; FF9 1788-01-04; FF12 1788-01-12 | 4, 8 | 3 | 3 | 3 | no/no | no/no | no/no | 59 | letter-date,pen-name |
+| Fed. Farmer | const-p004 (apportionment, size of House) | Article I, Section 2 | FF7 1787-12-31; FF9 1788-01-04; FF10 1788-01-07 | 4, 3 | 3 | 3 | 3 | no/no | no/no | no/no | 55 | letter-date,pen-name |
+| Hamilton | const-p013 | Article I, Section 3 | F65 1788-03-07; F66 1788-03-08; F84 1788-05-28 | 1, 81 | 3 | 3 | 2 | no/no | no/no | no/no | 48 | - |
+| Hamilton | const-p014 | Article I, Section 4 | F59 1788-02-22; F60 1788-02-23; F61 1788-02-26 | 1, 3 | 3 | 3 | 3 | no/no | no/no | no/no | 28 | - |
+| Hamilton | const-p027 | Article I, Section 8 | F7 1787-11-15; F11 1787-11-24; F12 1787-11-27 | 9, 3 | 3 | 3 | 3 | no/no | no/no | no/no | 36 | - |
+| Hamilton | const-p065 | Article II, Section 3 | F16 1787-12-04; F21 1787-12-12; F69 1788-03-14 | 8, 93 | 3 | 3 | 2 | no/no | no/no | no/no | 33 | - |
+| Brutus | const-p042 (necessary and proper) | Article I, Section 8 | B1 1787-10-18; B5 1787-12-13 | 56 | 2 | 2 | 1 | no/no | no/no | no/no | 42 | pen-name |
+| Brutus | const-p082 (supremacy) | Article VI | B1 1787-10-18; B2 1787-11-01 | 14 | 2 | 2 | 2 | no/no | no/no | no/no | 46 | pen-name |
+| Cato | const-p004 (apportionment, size of House) | Article I, Section 2 | C5 1787-11-22; C6 1787-12-13 | 21 | 2 | 2 | 1 | no/no | no/no | no/no | 12 | pen-name |
+| Fed. Farmer | const-p014 | Article I, Section 4 | FF3 1787-10-10; FF12 1788-01-12 | 94 | 2 | 2 | 1 | no/no | no/no | no/no | 42 | letter-date,pen-name |
+| Fed. Farmer | const-p025 (taxing power) | Article I, Section 8 | FF3 1787-10-10; FF17 1788-01-23 | 105 | 2 | 2 | 1 | no/no | no/no | no/no | 32 | letter-date,pen-name |
+| Fed. Farmer | const-p036 (armies) | Article I, Section 8 | FF3 1787-10-10; FF18 1788-01-25 | 107 | 2 | 2 | 1 | no/no | no/no | no/no | 39 | letter-date,pen-name |
+| Fed. Farmer | const-p039 | Article I, Section 8 | FF3 1787-10-10; FF18 1788-01-25 | 107 | 2 | 2 | 1 | no/no | no/no | no/no | 39 | letter-date,pen-name |
+| Fed. Farmer | const-p040 | Article I, Section 8 | FF3 1787-10-10; FF18 1788-01-25 | 107 | 2 | 2 | 1 | no/no | no/no | no/no | 39 | letter-date,pen-name |
+| Fed. Farmer | const-p068 | Article III, Section 2 | FF3 1787-10-10; FF15 1788-01-18 | 100 | 2 | 2 | 1 | no/no | no/no | no/no | 35 | letter-date,pen-name |
+| Fed. Farmer | const-p069 | Article III, Section 2 | FF3 1787-10-10; FF15 1788-01-18 | 100 | 2 | 2 | 1 | no/no | no/no | no/no | 35 | letter-date,pen-name |
+| Fed. Farmer | const-p070 | Article III, Section 2 | FF3 1787-10-10; FF15 1788-01-18 | 100 | 2 | 2 | 1 | no/no | no/no | no/no | 35 | letter-date,pen-name |
+| Hamilton | const-p012 | Article I, Section 3 | F65 1788-03-07; F66 1788-03-08 | 1 | 2 | 2 | 2 | no/no | no/no | no/no | 24 | - |
+| Hamilton | const-p023 | Article I, Section 7 | F69 1788-03-14; F73 1788-03-21 | 7 | 2 | 2 | 2 | no/no | no/no | no/no | 26 | - |
+| Hamilton | const-p037 | Article I, Section 8 | F11 1787-11-24; F23 1787-12-18 | 24 | 2 | 2 | 1 | no/no | no/no | no/no | 26 | - |
+| Hamilton | const-p052 | Article I, Section 10 | F7 1787-11-15; F32 1788-01-02 | 48 | 2 | 2 | 1 | no/no | no/no | no/no | 15 | - |
+| Hamilton | const-p062 | Article II, Section 2 | F69 1788-03-14; F74 1788-03-25 | 11 | 2 | 2 | 2 | no/no | no/no | no/no | 15 | - |
+| Hamilton | const-p066 | Article II, Section 4 | F65 1788-03-07; F69 1788-03-14 | 7 | 2 | 2 | 2 | no/no | no/no | no/no | 22 | - |
+| Hamilton | const-p068 | Article III, Section 2 | F7 1787-11-15; F80 1788-05-28 | 195 | 2 | 2 | 1 | no/no | no/no | no/no | 32 | - |
+| Jay | const-p063 (treaties and appointments) | Article II, Section 2 | F3 1787-11-03; F64 1788-03-05 | 123 | 2 | 2 | 1 | no/no | no/no | no/no | 33 | - |
+| Madison | const-p007 | Article I, Section 3 | F62 1788-02-27; F63 1788-03-01 | 3 | 2 | 2 | 2 | no/no | no/no | no/no | 39 | disputed |
+| Madison | const-p008 | Article I, Section 3 | F62 1788-02-27; F63 1788-03-01 | 3 | 2 | 2 | 2 | no/no | no/no | no/no | 39 | disputed |
+sensitivity of B to K (2,3,4,5), to the floor (0,7,14,21,30) and of C to D (7,14,21,30); stands with A>=3:
+   Hamilton const-p025: B_K {2: 7, 3: 7, 4: 7, 5: 7}  B_floor {0: 7, 7: 7, 14: 7, 21: 7, 30: 7}  C {7: 5, 14: 5, 21: 7, 30: 7}
+   Madison const-p004: B_K {2: 5, 3: 5, 4: 5, 5: 5}  B_floor {0: 5, 7: 5, 14: 5, 21: 5, 30: 5}  C {7: 5, 14: 5, 21: 5, 30: 5}
+   Hamilton const-p036: B_K {2: 4, 3: 4, 4: 4, 5: 4}  B_floor {0: 4, 7: 4, 14: 4, 21: 4, 30: 5}  C {7: 4, 14: 4, 21: 4, 30: 5}
+   Hamilton const-p063: B_K {2: 5, 3: 5, 4: 5, 5: 5}  B_floor {0: 5, 7: 5, 14: 5, 21: 5, 30: 5}  C {7: 3, 14: 5, 21: 5, 30: 5}
+   Hamilton const-p042: B_K {2: 4, 3: 4, 4: 4, 5: 4}  B_floor {0: 4, 7: 4, 14: 4, 21: 4, 30: 4}  C {7: 2, 14: 3, 21: 4, 30: 4}
+   Hamilton const-p054: B_K {2: 4, 3: 4, 4: 4, 5: 4}  B_floor {0: 4, 7: 4, 14: 4, 21: 4, 30: 4}  C {7: 4, 14: 4, 21: 4, 30: 4}
+   Hamilton const-p082: B_K {2: 4, 3: 4, 4: 4, 5: 4}  B_floor {0: 4, 7: 4, 14: 4, 21: 4, 30: 4}  C {7: 2, 14: 3, 21: 4, 30: 4}
+   Madison const-p002: B_K {2: 3, 3: 3, 4: 3, 5: 3}  B_floor {0: 3, 7: 3, 14: 3, 21: 3, 30: 3}  C {7: 2, 14: 3, 21: 3, 30: 3}
+   Brutus const-p025: B_K {2: 3, 3: 3, 4: 3, 5: 3}  B_floor {0: 3, 7: 3, 14: 3, 21: 3, 30: 3}  C {7: 2, 14: 3, 21: 3, 30: 3}
+   Brutus const-p036: B_K {2: 3, 3: 3, 4: 3, 5: 3}  B_floor {0: 3, 7: 3, 14: 3, 21: 3, 30: 3}  C {7: 3, 14: 3, 21: 3, 30: 3}
+   Brutus const-p068: B_K {2: 3, 3: 3, 4: 3, 5: 3}  B_floor {0: 3, 7: 3, 14: 3, 21: 3, 30: 3}  C {7: 2, 14: 3, 21: 3, 30: 3}
+   Cato const-p063: B_K {2: 3, 3: 3, 4: 3, 5: 3}  B_floor {0: 3, 7: 3, 14: 3, 21: 3, 30: 3}  C {7: 1, 14: 1, 21: 2, 30: 2}
+   Fed. Farmer const-p002: B_K {2: 3, 3: 3, 4: 3, 5: 3}  B_floor {0: 3, 7: 3, 14: 3, 21: 3, 30: 3}  C {7: 3, 14: 3, 21: 3, 30: 3}
+   Fed. Farmer const-p003: B_K {2: 3, 3: 3, 4: 3, 5: 3}  B_floor {0: 3, 7: 3, 14: 3, 21: 3, 30: 3}  C {7: 2, 14: 3, 21: 3, 30: 3}
+   Fed. Farmer const-p004: B_K {2: 3, 3: 3, 4: 3, 5: 3}  B_floor {0: 3, 7: 3, 14: 3, 21: 3, 30: 3}  C {7: 3, 14: 3, 21: 3, 30: 3}
+   Hamilton const-p013: B_K {2: 3, 3: 3, 4: 3, 5: 3}  B_floor {0: 3, 7: 3, 14: 3, 21: 3, 30: 3}  C {7: 2, 14: 2, 21: 2, 30: 2}
+   Hamilton const-p014: B_K {2: 3, 3: 3, 4: 3, 5: 3}  B_floor {0: 3, 7: 3, 14: 3, 21: 3, 30: 3}  C {7: 3, 14: 3, 21: 3, 30: 3}
+   Hamilton const-p027: B_K {2: 3, 3: 3, 4: 3, 5: 3}  B_floor {0: 2, 7: 2, 14: 3, 21: 3, 30: 3}  C {7: 2, 14: 3, 21: 3, 30: 3}
+   Hamilton const-p065: B_K {2: 3, 3: 3, 4: 3, 5: 3}  B_floor {0: 3, 7: 3, 14: 3, 21: 3, 30: 3}  C {7: 1, 14: 2, 21: 2, 30: 2}
+  >= 4 looks under A: 8  ['Hamilton:const-p025', 'Madison:const-p004', 'Hamilton:const-p036', 'Hamilton:const-p063', 'Hamilton:const-p042', 'Hamilton:const-p054', 'Hamilton:const-p082', 'Madison:const-p002']
+  >= 4 looks under B: 7  ['Hamilton:const-p025', 'Madison:const-p004', 'Hamilton:const-p036', 'Hamilton:const-p063', 'Hamilton:const-p042', 'Hamilton:const-p054', 'Hamilton:const-p082']
+  >= 4 looks under C: 5  ['Hamilton:const-p025', 'Madison:const-p004', 'Hamilton:const-p036', 'Hamilton:const-p063', 'Hamilton:const-p054']
+  >= 6 looks under A: 2  ['Hamilton:const-p025', 'Madison:const-p004']
+  >= 6 looks under B: 1  ['Hamilton:const-p025']
+  >= 6 looks under C: 0  []
+====================================================================================================
+SECTION GRAIN (alternative) - every stand with >= 2 looks: 27
+| writer | clause | section | looks: essays and date | gaps (days) | A | B | C | 5-row A | 5-row B | 5-row C | paragraphs (all) | flags |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Hamilton | Article I, Section 8 | Article I, Section 8 | F7 1787-11-15; F8 1787-11-20; F11 1787-11-24; F12 1787-11-27; F15 1787-12-01; F16 1787-12-04; F21 1787-12-12; F23 1787-12-18; F24 1787-12-19; F25 1787-12-21; F26 1787-12-22; F30 1787-12-28; F31 1788-01-01; F32+F33 1788-01-02; F34+F35 1788-01-05; F36 1788-01-08; F29 1788-01-09 | 5, 4, 3, 4, 3, 8, 6, 1, 2, 1, 6, 4, 1, 3, 3, 1 | 17 | 17 | 17 | yes/yes | yes/yes | yes/yes | 227 | - |
+| Madison | Article I, Section 2 | Article I, Section 2 | F10 1787-11-22; F52 1788-02-08; F53 1788-02-09; F54 1788-02-12; F55 1788-02-13; F56 1788-02-16; F57 1788-02-19; F58 1788-02-20 | 78, 1, 3, 1, 3, 3, 1 | 8 | 7* | 7 | yes/yes | yes/yes | yes/yes | 109 | disputed |
+| Brutus | Article I, Section 8 | Article I, Section 8 | B1 1787-10-18; B5 1787-12-13; B6 1787-12-27; B7 1788-01-03; B8 1788-01-10; B9 1788-01-17; B10 1788-01-24 | 56, 14, 7, 7, 7, 7 | 7 | 6* | 6 | yes/yes | yes/yes | yes/yes | 132 | pen-name |
+| Hamilton | Article II, Section 1 | Article II, Section 1 | F68 1788-03-12; F69 1788-03-14; F70 1788-03-15; F71 1788-03-18; F72 1788-03-19; F73 1788-03-21 | 2, 1, 3, 1, 2 | 6 | 6 | 6 | yes/yes | yes/yes | yes/yes | 83 | - |
+| Hamilton | Article II, Section 2 | Article II, Section 2 | F67 1788-03-11; F69 1788-03-14; F74 1788-03-25; F75 1788-03-26; F76 1788-04-01; F77 1788-04-02 | 3, 11, 1, 6, 1 | 6 | 6 | 6 | yes/yes | yes/yes | yes/yes | 54 | - |
+| Brutus | Article III, Section 2 | Article III, Section 2 | B11 1788-01-31; B12 1788-02-07; B13 1788-02-21; B14 1788-02-28 | 7, 14, 7 | 4 | 4 | 4 | no/no | no/no | no/no | 100 | pen-name,two-installments-one-date |
+| Fed. Farmer | Article I, Section 2 | Article I, Section 2 | FF7 1787-12-31; FF9 1788-01-04; FF10 1788-01-07; FF12 1788-01-12 | 4, 3, 5 | 4 | 4 | 4 | no/no | no/no | no/no | 76 | letter-date,pen-name |
+| Hamilton | Article I, Section 3 | Article I, Section 3 | F9 1787-11-21; F65 1788-03-07; F66 1788-03-08; F84 1788-05-28 | 107, 1, 81 | 4 | 4 | 2 | no/no | no/no | no/no | 65 | - |
+| Hamilton | Article VI | Article VI | F15 1787-12-01; F16 1787-12-04; F21 1787-12-12; F33 1788-01-02 | 3, 8, 21 | 4 | 4 | 3 | no/no | no/no | no/no | 45 | - |
+| Madison | Article I, Section 8 | Article I, Section 8 | F41 1788-01-19; F42 1788-01-22; F43 1788-01-23; F44 1788-01-25 | 3, 1, 2 | 4 | 4 | 4 | no/no | no/no | no/no | 105 | - |
+| Cato | Article I, Section 3 | Article I, Section 3 | C4 1787-11-08; C5 1787-11-22; C7 1788-01-03 | 14, 42 | 3 | 3 | 2 | no/no | no/no | no/no | 20 | pen-name |
+| Cato | Article II, Section 2 | Article II, Section 2 | C4 1787-11-08; C6 1787-12-13; C7 1788-01-03 | 35, 21 | 3 | 3 | 1 | no/no | no/no | no/no | 20 | pen-name |
+| Fed. Farmer | Article I, Section 8 | Article I, Section 8 | FF3 1787-10-10; FF17 1788-01-23; FF18 1788-01-25 | 105, 2 | 3 | 2* | 2 | no/no | no/no | no/no | 50 | letter-date,pen-name |
+| Hamilton | Article I, Section 4 | Article I, Section 4 | F59 1788-02-22; F60 1788-02-23; F61 1788-02-26 | 1, 3 | 3 | 3 | 3 | no/no | no/no | no/no | 28 | - |
+| Hamilton | Article I, Section 9 | Article I, Section 9 | F8 1787-11-20; F21 1787-12-12; F84 1788-05-28 | 22, 168 | 3 | 3 | 1 | no/no | no/no | no/no | 49 | - |
+| Hamilton | Article II, Section 3 | Article II, Section 3 | F16 1787-12-04; F21 1787-12-12; F69 1788-03-14 | 8, 93 | 3 | 3 | 2 | no/no | no/no | no/no | 33 | - |
+| Jay | Article II, Section 2 | Article II, Section 2 | F3 1787-11-03; F4 1787-11-07; F64 1788-03-05 | 4, 119 | 3 | 3 | 2 | no/no | no/no | no/no | 50 | - |
+| Brutus | Article VI | Article VI | B1 1787-10-18; B2 1787-11-01 | 14 | 2 | 2 | 2 | no/no | no/no | no/no | 46 | pen-name |
+| Cato | Article I, Section 2 | Article I, Section 2 | C5 1787-11-22; C6 1787-12-13 | 21 | 2 | 2 | 1 | no/no | no/no | no/no | 12 | pen-name |
+| Fed. Farmer | Article I, Section 4 | Article I, Section 4 | FF3 1787-10-10; FF12 1788-01-12 | 94 | 2 | 2 | 1 | no/no | no/no | no/no | 42 | letter-date,pen-name |
+| Fed. Farmer | Article III, Section 2 | Article III, Section 2 | FF3 1787-10-10; FF15 1788-01-18 | 100 | 2 | 2 | 1 | no/no | no/no | no/no | 35 | letter-date,pen-name |
+| Hamilton | Article I, Section 10 | Article I, Section 10 | F7 1787-11-15; F32 1788-01-02 | 48 | 2 | 2 | 1 | no/no | no/no | no/no | 15 | - |
+| Hamilton | Article I, Section 7 | Article I, Section 7 | F69 1788-03-14; F73 1788-03-21 | 7 | 2 | 2 | 2 | no/no | no/no | no/no | 26 | - |
+| Hamilton | Article II, Section 4 | Article II, Section 4 | F65 1788-03-07; F69 1788-03-14 | 7 | 2 | 2 | 2 | no/no | no/no | no/no | 22 | - |
+| Hamilton | Article III, Section 2 | Article III, Section 2 | F7 1787-11-15; F80+F81+F82+F83+F84 1788-05-28 | 195 | 2 | 2 | 1 | no/no | no/no | no/no | 124 | - |
+| Madison | Article I, Section 3 | Article I, Section 3 | F62 1788-02-27; F63 1788-03-01 | 3 | 2 | 2 | 2 | no/no | no/no | no/no | 39 | disputed |
+| Madison | Article VI | Article VI | F43 1788-01-23; F44 1788-01-25 | 2 | 2 | 2 | 2 | no/no | no/no | no/no | 59 | - |
+sensitivity of B to K (2,3,4,5), to the floor (0,7,14,21,30) and of C to D (7,14,21,30); stands with A>=3:
+   Hamilton Article I, Section 8: B_K {2: 17, 3: 17, 4: 17, 5: 17}  B_floor {0: 17, 7: 17, 14: 17, 21: 17, 30: 17}  C {7: 11, 14: 17, 21: 17, 30: 17}
+   Madison Article I, Section 2: B_K {2: 7, 3: 7, 4: 7, 5: 7}  B_floor {0: 7, 7: 7, 14: 7, 21: 7, 30: 7}  C {7: 7, 14: 7, 21: 7, 30: 7}
+   Brutus Article I, Section 8: B_K {2: 6, 3: 6, 4: 6, 5: 7}  B_floor {0: 6, 7: 6, 14: 6, 21: 6, 30: 6}  C {7: 5, 14: 6, 21: 6, 30: 6}
+   Hamilton Article II, Section 1: B_K {2: 6, 3: 6, 4: 6, 5: 6}  B_floor {0: 6, 7: 6, 14: 6, 21: 6, 30: 6}  C {7: 6, 14: 6, 21: 6, 30: 6}
+   Hamilton Article II, Section 2: B_K {2: 6, 3: 6, 4: 6, 5: 6}  B_floor {0: 6, 7: 6, 14: 6, 21: 6, 30: 6}  C {7: 4, 14: 6, 21: 6, 30: 6}
+   Brutus Article III, Section 2: B_K {2: 4, 3: 4, 4: 4, 5: 4}  B_floor {0: 4, 7: 4, 14: 4, 21: 4, 30: 4}  C {7: 2, 14: 4, 21: 4, 30: 4}
+   Fed. Farmer Article I, Section 2: B_K {2: 4, 3: 4, 4: 4, 5: 4}  B_floor {0: 4, 7: 4, 14: 4, 21: 4, 30: 4}  C {7: 4, 14: 4, 21: 4, 30: 4}
+   Hamilton Article I, Section 3: B_K {2: 4, 3: 4, 4: 4, 5: 4}  B_floor {0: 4, 7: 4, 14: 4, 21: 4, 30: 4}  C {7: 2, 14: 2, 21: 2, 30: 2}
+   Hamilton Article VI: B_K {2: 4, 3: 4, 4: 4, 5: 4}  B_floor {0: 4, 7: 4, 14: 4, 21: 4, 30: 4}  C {7: 2, 14: 3, 21: 4, 30: 4}
+   Madison Article I, Section 8: B_K {2: 4, 3: 4, 4: 4, 5: 4}  B_floor {0: 4, 7: 4, 14: 4, 21: 4, 30: 4}  C {7: 4, 14: 4, 21: 4, 30: 4}
+   Cato Article I, Section 3: B_K {2: 3, 3: 3, 4: 3, 5: 3}  B_floor {0: 3, 7: 3, 14: 3, 21: 3, 30: 3}  C {7: 1, 14: 2, 21: 2, 30: 2}
+   Cato Article II, Section 2: B_K {2: 3, 3: 3, 4: 3, 5: 3}  B_floor {0: 3, 7: 3, 14: 3, 21: 3, 30: 3}  C {7: 1, 14: 1, 21: 2, 30: 2}
+   Fed. Farmer Article I, Section 8: B_K {2: 2, 3: 2, 4: 2, 5: 2}  B_floor {0: 2, 7: 2, 14: 2, 21: 2, 30: 2}  C {7: 2, 14: 2, 21: 2, 30: 2}
+   Hamilton Article I, Section 4: B_K {2: 3, 3: 3, 4: 3, 5: 3}  B_floor {0: 3, 7: 3, 14: 3, 21: 3, 30: 3}  C {7: 3, 14: 3, 21: 3, 30: 3}
+   Hamilton Article I, Section 9: B_K {2: 3, 3: 3, 4: 3, 5: 3}  B_floor {0: 3, 7: 3, 14: 3, 21: 3, 30: 3}  C {7: 1, 14: 1, 21: 1, 30: 2}
+   Hamilton Article II, Section 3: B_K {2: 3, 3: 3, 4: 3, 5: 3}  B_floor {0: 3, 7: 3, 14: 3, 21: 3, 30: 3}  C {7: 1, 14: 2, 21: 2, 30: 2}
+   Jay Article II, Section 2: B_K {2: 3, 3: 3, 4: 3, 5: 3}  B_floor {0: 3, 7: 3, 14: 3, 21: 3, 30: 3}  C {7: 2, 14: 2, 21: 2, 30: 2}
+  >= 4 looks under A: 10  ['Hamilton:Article I, Section 8', 'Madison:Article I, Section 2', 'Brutus:Article I, Section 8', 'Hamilton:Article II, Section 1', 'Hamilton:Article II, Section 2', 'Brutus:Article III, Section 2', 'Fed. Farmer:Article I, Section 2', 'Hamilton:Article I, Section 3', 'Hamilton:Article VI', 'Madison:Article I, Section 8']
+  >= 4 looks under B: 10  ['Hamilton:Article I, Section 8', 'Madison:Article I, Section 2', 'Brutus:Article I, Section 8', 'Hamilton:Article II, Section 1', 'Hamilton:Article II, Section 2', 'Brutus:Article III, Section 2', 'Fed. Farmer:Article I, Section 2', 'Hamilton:Article I, Section 3', 'Hamilton:Article VI', 'Madison:Article I, Section 8']
+  >= 4 looks under C: 8  ['Hamilton:Article I, Section 8', 'Madison:Article I, Section 2', 'Brutus:Article I, Section 8', 'Hamilton:Article II, Section 1', 'Hamilton:Article II, Section 2', 'Brutus:Article III, Section 2', 'Fed. Farmer:Article I, Section 2', 'Madison:Article I, Section 8']
+  >= 6 looks under A: 5  ['Hamilton:Article I, Section 8', 'Madison:Article I, Section 2', 'Brutus:Article I, Section 8', 'Hamilton:Article II, Section 1', 'Hamilton:Article II, Section 2']
+  >= 6 looks under B: 5  ['Hamilton:Article I, Section 8', 'Madison:Article I, Section 2', 'Brutus:Article I, Section 8', 'Hamilton:Article II, Section 1', 'Hamilton:Article II, Section 2']
+  >= 6 looks under C: 5  ['Hamilton:Article I, Section 8', 'Madison:Article I, Section 2', 'Brutus:Article I, Section 8', 'Hamilton:Article II, Section 1', 'Hamilton:Article II, Section 2']
+====================================================================================================
+DIRECTION CHECK SET (clause grain, every stand with >= 2 looks under A; identical essay lists merged)
+stands after merging identical essay lists: 33 (from 40 )
+  merged: Hamilton ['const-p042', 'const-p082']
+  merged: Fed. Farmer ['const-p002', 'const-p004']
+  merged: Fed. Farmer ['const-p036', 'const-p039', 'const-p040']
+  merged: Fed. Farmer ['const-p068', 'const-p069', 'const-p070']
+  merged: Madison ['const-p007', 'const-p008']
+windows under A: 64 summed over stands; 61 distinct (a window in two stands counted once)
+   defender: 43 distinct windows, writers ['Hamilton', 'Jay', 'Madison']
+   opponent: 18 distinct windows, writers ['Brutus', 'Cato', 'Fed. Farmer']
+   per writer: {'Brutus': 8, 'Cato': 3, 'Fed. Farmer': 7, 'Hamilton': 33, 'Jay': 1, 'Madison': 9}
+windows under B: 58 distinct; under C: 41 distinct
+core essays (stands with >= 4 looks under A): 32
+section-grain alternative adds 12 essays: ['F4', 'F9', 'F29', 'F41', 'F42', 'F43', 'F44', 'B14', 'F68', 'F81', 'F82', 'F83']; paragraphs all 263, cap15 168
+single-writer set, >= 4 looks under A: 7 stands ['const-p025:Hamilton', 'const-p004:Madison', 'const-p036:Hamilton', 'const-p063:Hamilton', 'const-p042+const-p082:Hamilton', 'const-p054:Hamilton', 'const-p002:Madison']; 32 essays as looks; paragraphs cap15 366, all 393; looks 35
+single-writer set, >= 4 looks under B: 6 stands ['const-p025:Hamilton', 'const-p004:Madison', 'const-p036:Hamilton', 'const-p063:Hamilton', 'const-p042+const-p082:Hamilton', 'const-p054:Hamilton']; 28 essays as looks; paragraphs cap15 317, all 336; looks 29
+single-writer set, >= 4 looks under C: 5 stands ['const-p025:Hamilton', 'const-p004:Madison', 'const-p036:Hamilton', 'const-p063:Hamilton', 'const-p054:Hamilton']; 23 essays as looks; paragraphs cap15 260, all 279; looks 23
+single-writer set, >= 6 looks under A: 2 stands ['const-p025:Hamilton', 'const-p004:Madison']; 14 essays as looks; paragraphs cap15 163, all 180; looks 13
+single-writer set, >= 6 looks under B: 1 stands ['const-p025:Hamilton']; 8 essays as looks; paragraphs cap15 88, all 91; looks 7
+single-writer set, >= 6 looks under C: 0 stands []; 0 essays as looks; paragraphs cap15 0, all 0; looks 0
+widening essays (other stands, read once): 38
+essay by essay (id, date, writer, paragraphs; stands it belongs to):
+   CORE F8     1787-11-20 Hamilton     paras  14 cap15 14  stands ['const-p036']
+   CORE F10    1787-11-22 Madison      paras  23 cap15 15  stands ['const-p004', 'const-p002']
+   CORE F12    1787-11-27 Hamilton     paras  12 cap15 12  stands ['const-p025', 'const-p027']
+   CORE F15    1787-12-01 Hamilton     paras  15 cap15 15  stands ['const-p042+const-p082']
+   CORE F16    1787-12-04 Hamilton     paras  11 cap15 11  stands ['const-p042+const-p082', 'const-p065']
+   CORE F21    1787-12-12 Hamilton     paras  11 cap15 11  stands ['const-p025', 'const-p042+const-p082', 'const-p065']
+   CORE F23    1787-12-18 Hamilton     paras  12 cap15 12  stands ['const-p036', 'const-p037']
+   CORE F24    1787-12-19 Hamilton     paras  13 cap15 13  stands ['const-p036']
+   CORE F25    1787-12-21 Hamilton     paras  10 cap15 10  stands ['const-p036']
+   CORE F26    1787-12-22 Hamilton     paras  14 cap15 14  stands ['const-p036']
+   CORE F30    1787-12-28 Hamilton     paras  11 cap15 11  stands ['const-p025']
+   CORE F31    1788-01-01 Hamilton     paras  12 cap15 12  stands ['const-p025']
+   CORE F32    1788-01-02 Hamilton     paras   5 cap15  5  stands ['const-p025', 'const-p052']
+   CORE F33    1788-01-02 Hamilton     paras   8 cap15  8  stands ['const-p042+const-p082']
+   CORE F34    1788-01-05 Hamilton     paras  11 cap15 11  stands ['const-p025']
+   CORE F35    1788-01-05 Hamilton     paras  11 cap15 11  stands ['const-p025']
+   CORE F36    1788-01-08 Hamilton     paras  18 cap15 15  stands ['const-p025']
+   CORE F52    1788-02-08 Madison      paras   9 cap15  9  stands ['const-p002']
+   CORE F53    1788-02-09 Madison      paras  11 cap15 11  stands ['const-p002']
+   CORE F54    1788-02-12 Madison      paras  11 cap15 11  stands ['const-p004']
+   CORE F55    1788-02-13 Madison      paras   9 cap15  9  stands ['const-p004']
+   CORE F56    1788-02-16 Madison      paras  10 cap15 10  stands ['const-p004']
+   CORE F57    1788-02-19 Madison      paras  21 cap15 15  stands ['const-p004', 'const-p002']
+   CORE F58    1788-02-20 Madison      paras  15 cap15 15  stands ['const-p004']
+   CORE F67    1788-03-11 Hamilton     paras  11 cap15 11  stands ['const-p063']
+   CORE F69    1788-03-14 Hamilton     paras  11 cap15 11  stands ['const-p063', 'const-p054', 'const-p065', 'const-p023', 'const-p062', 'const-p066']
+   CORE F70    1788-03-15 Hamilton     paras  25 cap15 15  stands ['const-p054']
+   CORE F71    1788-03-18 Hamilton     paras   7 cap15  7  stands ['const-p054']
+   CORE F72    1788-03-19 Hamilton     paras  14 cap15 14  stands ['const-p054']
+   CORE F75    1788-03-26 Hamilton     paras   7 cap15  7  stands ['const-p063']
+   CORE F76    1788-04-01 Hamilton     paras  10 cap15 10  stands ['const-p063']
+   CORE F77    1788-04-02 Hamilton     paras  11 cap15 11  stands ['const-p063']
+   WIDE FF3    1787-10-10 Fed. Farmer  paras  21 cap15 15  stands ['const-p014', 'const-p025', 'const-p036+const-p039+const-p040', 'const-p068+const-p069+const-p070']
+   WIDE B1     1787-10-18 Brutus       paras  28 cap15 15  stands ['const-p042', 'const-p082']
+   WIDE B2     1787-11-01 Brutus       paras  18 cap15 15  stands ['const-p082']
+   WIDE F3     1787-11-03 Jay          paras  18 cap15 15  stands ['const-p063']
+   WIDE C4     1787-11-08 Cato         paras  11 cap15 11  stands ['const-p063']
+   WIDE F7     1787-11-15 Hamilton     paras  10 cap15 10  stands ['const-p027', 'const-p052', 'const-p068']
+   WIDE C5     1787-11-22 Cato         paras   6 cap15  6  stands ['const-p004']
+   WIDE F11    1787-11-24 Hamilton     paras  14 cap15 14  stands ['const-p027', 'const-p037']
+   WIDE B5     1787-12-13 Brutus       paras  14 cap15 14  stands ['const-p025', 'const-p042']
+   WIDE C6     1787-12-13 Cato         paras   6 cap15  6  stands ['const-p063', 'const-p004']
+   WIDE B6     1787-12-27 Brutus       paras  22 cap15 15  stands ['const-p025']
+   WIDE FF7    1787-12-31 Fed. Farmer  paras  19 cap15 15  stands ['const-p002+const-p004', 'const-p003']
+   WIDE B7     1788-01-03 Brutus       paras  10 cap15 10  stands ['const-p025']
+   WIDE C7     1788-01-03 Cato         paras   3 cap15  3  stands ['const-p063']
+   WIDE FF9    1788-01-04 Fed. Farmer  paras  19 cap15 15  stands ['const-p002+const-p004', 'const-p003']
+   WIDE FF10   1788-01-07 Fed. Farmer  paras  17 cap15 15  stands ['const-p002+const-p004']
+   WIDE B8     1788-01-10 Brutus       paras  12 cap15 12  stands ['const-p036']
+   WIDE FF12   1788-01-12 Fed. Farmer  paras  21 cap15 15  stands ['const-p003', 'const-p014']
+   WIDE B9     1788-01-17 Brutus       paras  23 cap15 15  stands ['const-p036']
+   WIDE FF15   1788-01-18 Fed. Farmer  paras  14 cap15 14  stands ['const-p068+const-p069+const-p070']
+   WIDE FF17   1788-01-23 Fed. Farmer  paras  11 cap15 11  stands ['const-p025']
+   WIDE B10    1788-01-24 Brutus       paras  23 cap15 15  stands ['const-p036']
+   WIDE FF18   1788-01-25 Fed. Farmer  paras  18 cap15 15  stands ['const-p036+const-p039+const-p040']
+   WIDE B11    1788-01-31 Brutus       paras  32 cap15 15  stands ['const-p068']
+   WIDE B12    1788-02-07 Brutus       paras  26 cap15 15  stands ['const-p068']
+   WIDE B13    1788-02-21 Brutus       paras  12 cap15 12  stands ['const-p068']
+   WIDE F59    1788-02-22 Hamilton     paras  10 cap15 10  stands ['const-p014']
+   WIDE F60    1788-02-23 Hamilton     paras  12 cap15 12  stands ['const-p014']
+   WIDE F61    1788-02-26 Hamilton     paras   6 cap15  6  stands ['const-p014']
+   WIDE F62    1788-02-27 Madison      paras  18 cap15 15  stands ['const-p007+const-p008']
+   WIDE F63    1788-03-01 Madison      paras  21 cap15 15  stands ['const-p007+const-p008']
+   WIDE F64    1788-03-05 Jay          paras  15 cap15 15  stands ['const-p063']
+   WIDE F65    1788-03-07 Hamilton     paras  11 cap15 11  stands ['const-p013', 'const-p012', 'const-p066']
+   WIDE F66    1788-03-08 Hamilton     paras  13 cap15 13  stands ['const-p013', 'const-p012']
+   WIDE F73    1788-03-21 Hamilton     paras  15 cap15 15  stands ['const-p023']
+   WIDE F74    1788-03-25 Hamilton     paras   4 cap15  4  stands ['const-p062']
+   WIDE F80    1788-05-28 Hamilton     paras  22 cap15 15  stands ['const-p068']
+   WIDE F84    1788-05-28 Hamilton     paras  24 cap15 15  stands ['const-p013']
+====================================================================================================
+READER CALLS (Claude reader R1 unless marked; second reader R2)
+--- paragraphs: cap15  C_core=366  C_wide=479  all direction paragraphs=845
+   DIRECTION cheapest (R1): every paragraph once + J re-read 4 more: 1045
+   DIRECTION #58 as written (R1): core x5 + widening x1: 2309
+   date probe A.3 (R1), every direction paragraph once: 845
+   DIRECTION replicate by the second reader (R2), cheapest form: 1045
+   --- single-writer stands >= 4 looks under B: stands: 6
+   SW4 paragraphs C_g: 317
+   SW4 N_g = C_g + anchors: 325
+   SW4 step 1 after direction (R1): 4 more reads of C_g + 5 reads of anchors: 1308
+   SW4 steps 2-3 at m=8 (R1): 2 x 8.8 N_g: 5720
+   SW4 steps 2-3 at m=16 (R1): 2 x 17.6 N_g: 11440
+   SW4 R1 increment after direction, m=8: 7028
+   SW4 R1 increment after direction, m=16: 12748
+   SW4 Route 1 standalone as #50 counts it (22.6 N_g + C_g): 7662
+   SW4 steps 4-5 (R2): C_g + 8(N_g + C_g) + 8 N_g + C_g: 8370
+   SW4 projection: fine reading at m=32, both axes, per reader (35.2 N_g): 11440
+   --- single-writer stands >= 6 looks under B: stands: 1
+   SW6 paragraphs C_g: 88
+   SW6 N_g = C_g + anchors: 96
+   SW6 step 1 after direction (R1): 4 more reads of C_g + 5 reads of anchors: 392
+   SW6 steps 2-3 at m=8 (R1): 2 x 8.8 N_g: 1690
+   SW6 steps 2-3 at m=16 (R1): 2 x 17.6 N_g: 3379
+   SW6 R1 increment after direction, m=8: 2082
+   SW6 R1 increment after direction, m=16: 3771
+   SW6 Route 1 standalone as #50 counts it (22.6 N_g + C_g): 2258
+   SW6 steps 4-5 (R2): C_g + 8(N_g + C_g) + 8 N_g + C_g: 2416
+   SW6 projection: fine reading at m=32, both axes, per reader (35.2 N_g): 3379
+   BOTH (R1): direction cheapest + date probe + SW4 increment m=8: 8918
+--- paragraphs: all  C_core=393  C_wide=599  all direction paragraphs=992
+   DIRECTION cheapest (R1): every paragraph once + J re-read 4 more: 1192
+   DIRECTION #58 as written (R1): core x5 + widening x1: 2564
+   date probe A.3 (R1), every direction paragraph once: 992
+   DIRECTION replicate by the second reader (R2), cheapest form: 1192
+   --- single-writer stands >= 4 looks under B: stands: 6
+   SW4 paragraphs C_g: 336
+   SW4 N_g = C_g + anchors: 344
+   SW4 step 1 after direction (R1): 4 more reads of C_g + 5 reads of anchors: 1384
+   SW4 steps 2-3 at m=8 (R1): 2 x 8.8 N_g: 6054
+   SW4 steps 2-3 at m=16 (R1): 2 x 17.6 N_g: 12109
+   SW4 R1 increment after direction, m=8: 7438
+   SW4 R1 increment after direction, m=16: 13493
+   SW4 Route 1 standalone as #50 counts it (22.6 N_g + C_g): 8110
+   SW4 steps 4-5 (R2): C_g + 8(N_g + C_g) + 8 N_g + C_g: 8864
+   SW4 projection: fine reading at m=32, both axes, per reader (35.2 N_g): 12109
+   --- single-writer stands >= 6 looks under B: stands: 1
+   SW6 paragraphs C_g: 91
+   SW6 N_g = C_g + anchors: 99
+   SW6 step 1 after direction (R1): 4 more reads of C_g + 5 reads of anchors: 404
+   SW6 steps 2-3 at m=8 (R1): 2 x 8.8 N_g: 1742
+   SW6 steps 2-3 at m=16 (R1): 2 x 17.6 N_g: 3485
+   SW6 R1 increment after direction, m=8: 2146
+   SW6 R1 increment after direction, m=16: 3889
+   SW6 Route 1 standalone as #50 counts it (22.6 N_g + C_g): 2328
+   SW6 steps 4-5 (R2): C_g + 8(N_g + C_g) + 8 N_g + C_g: 2494
+   SW6 projection: fine reading at m=32, both axes, per reader (35.2 N_g): 3485
+   BOTH (R1): direction cheapest + date probe + SW4 increment m=8: 9622
+--- paragraphs: m6  C_core=191  C_wide=223  all direction paragraphs=414
+   DIRECTION cheapest (R1): every paragraph once + J re-read 4 more: 614
+   DIRECTION #58 as written (R1): core x5 + widening x1: 1178
+   date probe A.3 (R1), every direction paragraph once: 414
+   DIRECTION replicate by the second reader (R2), cheapest form: 614
+   --- single-writer stands >= 4 looks under B: stands: 6
+   SW4 paragraphs C_g: 167
+   SW4 N_g = C_g + anchors: 175
+   SW4 step 1 after direction (R1): 4 more reads of C_g + 5 reads of anchors: 708
+   SW4 steps 2-3 at m=8 (R1): 2 x 8.8 N_g: 3080
+   SW4 steps 2-3 at m=16 (R1): 2 x 17.6 N_g: 6160
+   SW4 R1 increment after direction, m=8: 3788
+   SW4 R1 increment after direction, m=16: 6868
+   SW4 Route 1 standalone as #50 counts it (22.6 N_g + C_g): 4122
+   SW4 steps 4-5 (R2): C_g + 8(N_g + C_g) + 8 N_g + C_g: 4470
+   SW4 projection: fine reading at m=32, both axes, per reader (35.2 N_g): 6160
+   --- single-writer stands >= 6 looks under B: stands: 1
+   SW6 paragraphs C_g: 47
+   SW6 N_g = C_g + anchors: 55
+   SW6 step 1 after direction (R1): 4 more reads of C_g + 5 reads of anchors: 228
+   SW6 steps 2-3 at m=8 (R1): 2 x 8.8 N_g: 968
+   SW6 steps 2-3 at m=16 (R1): 2 x 17.6 N_g: 1936
+   SW6 R1 increment after direction, m=8: 1196
+   SW6 R1 increment after direction, m=16: 2164
+   SW6 Route 1 standalone as #50 counts it (22.6 N_g + C_g): 1290
+   SW6 steps 4-5 (R2): C_g + 8(N_g + C_g) + 8 N_g + C_g: 1350
+   SW6 projection: fine reading at m=32, both axes, per reader (35.2 N_g): 1936
+   BOTH (R1): direction cheapest + date probe + SW4 increment m=8: 4816
+looks in core stands (A): 35; looks in stands with >=4 under B: 29; >=6 under B: 7
+   averaging lower bound: per-read jitter 0.05, bar 0.01: >= 25 reads per look (-> >= 725 calls on the >=4-look stands under B)
+   averaging lower bound: per-read jitter 0.05, bar 0.03: >= 3 reads per look (-> >= 87 calls on the >=4-look stands under B)
+   averaging lower bound: per-read jitter 0.1, bar 0.01: >= 100 reads per look (-> >= 2900 calls on the >=4-look stands under B)
+   averaging lower bound: per-read jitter 0.1, bar 0.03: >= 12 reads per look (-> >= 348 calls on the >=4-look stands under B)
+====================================================================================================
+stand-alone works (series None, dated):
+   boston-black-petition-1788 A great number of Blacks, freemen of the paras 1 date 1788-02-27
+   george-mason-objections George Mason paras 16 date 1787-11-22
+   luther-martin-genuine-information Luther Martin paras 145 date 1787-12-28
+   pas-memorial-1790 The Pennsylvania Society for Promoting t paras 4 date 1790-02-03
+   pennsylvania-minority The Minority of the Pennsylvania Ratifyi paras 79 date 1787-12-18
+====================================================================================================
+BUDGET UNITS (reader protocol v3.7 §10-§11: calls per reader against caps R1 1,400 / R2 1,750; tokens at the protocol's per-call ratio; dollars at its reported, unverified prices)
+--- cap15
+   direction alone, cheapest order (R1): 1045 calls = 0.75 x the cap (1400); ~1.61M in / 0.59M out tokens at the single-passage ratio; Haiku 5.5 (reported, unverified): $0.46; Sonnet 5.5 (reported, unverified): $9.14
+   direction alone, #58 as written (R1): 2309 calls = 1.65 x the cap (1400); ~3.55M in / 1.31M out tokens at the single-passage ratio; Haiku 5.5 (reported, unverified): $1.01; Sonnet 5.5 (reported, unverified): $20.19
+   date probe (R1): 845 calls = 0.60 x the cap (1400); ~1.30M in / 0.48M out tokens at the single-passage ratio; Haiku 5.5 (reported, unverified): $0.37; Sonnet 5.5 (reported, unverified): $7.39
+   single-writer checks at four looks, increment m=8 (R1): 7028 calls = 5.02 x the cap (1400); ~10.81M in / 3.98M out tokens at the single-passage ratio (mostly pairwise calls: input nearer x2); Haiku 5.5 (reported, unverified): $3.07; Sonnet 5.5 (reported, unverified): $61.46
+   single-writer checks at six looks, increment m=8 (R1): 2082 calls = 1.49 x the cap (1400); ~3.20M in / 1.18M out tokens at the single-passage ratio (mostly pairwise calls: input nearer x2); Haiku 5.5 (reported, unverified): $0.91; Sonnet 5.5 (reported, unverified): $18.21
+   both, R1: 8918 calls = 6.37 x the cap (1400); ~13.72M in / 5.05M out tokens at the single-passage ratio (mostly pairwise calls: input nearer x2); Haiku 5.5 (reported, unverified): $3.90; Sonnet 5.5 (reported, unverified): $77.99
+   single-writer checks at four looks, steps 4-5 (R2): 8370 calls = 4.78 x the cap (1750); ~12.88M in / 4.74M out tokens at the single-passage ratio (mostly pairwise calls: input nearer x2); Haiku 5.5 (reported, unverified): $3.66; Sonnet 5.5 (reported, unverified): $73.20
+--- all
+   direction alone, cheapest order (R1): 1192 calls = 0.85 x the cap (1400); ~1.83M in / 0.68M out tokens at the single-passage ratio; Haiku 5.5 (reported, unverified): $0.52; Sonnet 5.5 (reported, unverified): $10.42
+   direction alone, #58 as written (R1): 2564 calls = 1.83 x the cap (1400); ~3.94M in / 1.45M out tokens at the single-passage ratio; Haiku 5.5 (reported, unverified): $1.12; Sonnet 5.5 (reported, unverified): $22.42
+   date probe (R1): 992 calls = 0.71 x the cap (1400); ~1.53M in / 0.56M out tokens at the single-passage ratio; Haiku 5.5 (reported, unverified): $0.43; Sonnet 5.5 (reported, unverified): $8.67
+   single-writer checks at four looks, increment m=8 (R1): 7438 calls = 5.31 x the cap (1400); ~11.44M in / 4.22M out tokens at the single-passage ratio (mostly pairwise calls: input nearer x2); Haiku 5.5 (reported, unverified): $3.25; Sonnet 5.5 (reported, unverified): $65.04
+   single-writer checks at six looks, increment m=8 (R1): 2146 calls = 1.53 x the cap (1400); ~3.30M in / 1.22M out tokens at the single-passage ratio (mostly pairwise calls: input nearer x2); Haiku 5.5 (reported, unverified): $0.94; Sonnet 5.5 (reported, unverified): $18.77
+   both, R1: 9622 calls = 6.87 x the cap (1400); ~14.80M in / 5.45M out tokens at the single-passage ratio (mostly pairwise calls: input nearer x2); Haiku 5.5 (reported, unverified): $4.21; Sonnet 5.5 (reported, unverified): $84.14
+   single-writer checks at four looks, steps 4-5 (R2): 8864 calls = 5.07 x the cap (1750); ~13.64M in / 5.02M out tokens at the single-passage ratio (mostly pairwise calls: input nearer x2); Haiku 5.5 (reported, unverified): $3.88; Sonnet 5.5 (reported, unverified): $77.52
+--- m6
+   direction alone, cheapest order (R1): 614 calls = 0.44 x the cap (1400); ~0.94M in / 0.35M out tokens at the single-passage ratio; Haiku 5.5 (reported, unverified): $0.27; Sonnet 5.5 (reported, unverified): $5.37
+   direction alone, #58 as written (R1): 1178 calls = 0.84 x the cap (1400); ~1.81M in / 0.67M out tokens at the single-passage ratio; Haiku 5.5 (reported, unverified): $0.52; Sonnet 5.5 (reported, unverified): $10.30
+   date probe (R1): 414 calls = 0.30 x the cap (1400); ~0.64M in / 0.23M out tokens at the single-passage ratio; Haiku 5.5 (reported, unverified): $0.18; Sonnet 5.5 (reported, unverified): $3.62
+   single-writer checks at four looks, increment m=8 (R1): 3788 calls = 2.71 x the cap (1400); ~5.83M in / 2.15M out tokens at the single-passage ratio (mostly pairwise calls: input nearer x2); Haiku 5.5 (reported, unverified): $1.66; Sonnet 5.5 (reported, unverified): $33.13
+   single-writer checks at six looks, increment m=8 (R1): 1196 calls = 0.85 x the cap (1400); ~1.84M in / 0.68M out tokens at the single-passage ratio (mostly pairwise calls: input nearer x2); Haiku 5.5 (reported, unverified): $0.52; Sonnet 5.5 (reported, unverified): $10.46
+   both, R1: 4816 calls = 3.44 x the cap (1400); ~7.41M in / 2.73M out tokens at the single-passage ratio (mostly pairwise calls: input nearer x2); Haiku 5.5 (reported, unverified): $2.11; Sonnet 5.5 (reported, unverified): $42.12
+   single-writer checks at four looks, steps 4-5 (R2): 4470 calls = 2.55 x the cap (1750); ~6.88M in / 2.53M out tokens at the single-passage ratio (mostly pairwise calls: input nearer x2); Haiku 5.5 (reported, unverified): $1.95; Sonnet 5.5 (reported, unverified): $39.09
+wrote runs85.json

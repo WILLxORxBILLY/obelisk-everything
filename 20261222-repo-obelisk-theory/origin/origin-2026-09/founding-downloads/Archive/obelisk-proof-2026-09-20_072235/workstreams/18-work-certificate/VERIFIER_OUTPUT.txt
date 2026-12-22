@@ -1,0 +1,28 @@
+GrossWork.local_log_derivative {q D P : ℝ → ℝ} {t : ℝ} (hq : 0 < q t) (hdyn : HasDerivAt q (D t - P t * q t) t) :
+  HasDerivAt (fun s => Real.log (q s)) (D t / q t - P t) t
+GrossWork.gross_work_accounting {q D P : ℝ → ℝ} {a b : ℝ} (hq : ∀ t ∈ [[a, b]], 0 < q t)
+  (hdyn : ∀ t ∈ [[a, b]], HasDerivAt q (D t - P t * q t) t) (hD : IntervalIntegrable (fun t => D t / q t) volume a b)
+  (hP : IntervalIntegrable P volume a b) : ∫ (t : ℝ) in a..b, P t = Real.log (q a / q b) + ∫ (t : ℝ) in a..b, D t / q t
+GrossWork.gross_work_accounting_of_continuous {q D P : ℝ → ℝ} {a b : ℝ} (hq : ∀ t ∈ [[a, b]], 0 < q t)
+  (hdyn : ∀ t ∈ [[a, b]], HasDerivAt q (D t - P t * q t) t) (hD : ContinuousOn D [[a, b]])
+  (hP : ContinuousOn P [[a, b]]) : ∫ (t : ℝ) in a..b, P t = Real.log (q a / q b) + ∫ (t : ℝ) in a..b, D t / q t
+GrossWork.no_reopening_reduction {q P : ℝ → ℝ} {a b : ℝ} (hq : ∀ t ∈ [[a, b]], 0 < q t)
+  (hdyn : ∀ t ∈ [[a, b]], HasDerivAt q (-P t * q t) t) (hP : IntervalIntegrable P volume a b) :
+  ∫ (t : ℝ) in a..b, P t = Real.log (q a / q b)
+GrossWork.density_mul_gross_removal {q P : ℝ} (hq : q ≠ 0) : 1 / q * (P * q) = P
+GrossWork.outward_motion_positive_work_witness (t : ℝ) :
+  0 < Real.exp t ∧
+    HasDerivAt (fun s => Real.exp s) (2 * Real.exp t - 1 * Real.exp t) t ∧ 0 < 1 ∧ 0 < 2 * Real.exp t - 1 * Real.exp t
+GrossWork.outward_witness_accounting :
+  ∫ (_t : ℝ) in 0..1, 1 = Real.log (Real.exp 0 / Real.exp 1) + ∫ (t : ℝ) in 0..1, 2 * Real.exp t / Real.exp t
+GrossWork.inverse_gap_one_pass_work {ε : ℝ} (hε : 0 < ε) : ∫ (x : ℝ) in ε..1, x⁻¹ = Real.log (1 / ε)
+GrossWork.inverse_gap_last_mile_diverges : Tendsto (fun ε => ∫ (x : ℝ) in ε..1, x⁻¹) (nhdsWithin 0 (Ioi 0)) atTop
+'GrossWork.local_log_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrossWork.gross_work_accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrossWork.gross_work_accounting_of_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrossWork.no_reopening_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrossWork.density_mul_gross_removal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrossWork.outward_motion_positive_work_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrossWork.outward_witness_accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrossWork.inverse_gap_one_pass_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrossWork.inverse_gap_last_mile_diverges' depends on axioms: [propext, Classical.choice, Quot.sound]

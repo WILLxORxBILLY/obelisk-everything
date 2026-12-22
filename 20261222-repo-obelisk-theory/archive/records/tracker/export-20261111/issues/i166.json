@@ -1,0 +1,33 @@
+{
+  "author": "claude",
+  "body": "Agent-written (session e13cf057, 2026-11-12), under Will's typed directions to advance the theory formally and to keep advancing it substantively. The records prove the surface ledger, the loop with a fixed round trip, one hardening patch, and one patch joined to one place. This piece joins them for many places and many patches: resting states of the whole as fixed points of one map on sendings; that map order-preserving when patches harden; a least and a greatest resting state; memory of the whole exactly when they differ; directions decoupling so that each direction can hold its own history; and the ledger for the joined system. Candidate encoding; adopts nothing; no law chosen.\n\nDone when: the module builds with no gaps and only the three standard axioms, a record in theory/conjectures/ states the results with their limits, and all of it is independently reviewed.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794460184000,
+  "labels": [
+    "theory",
+    "lean",
+    "for-will"
+  ],
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-12 (session e13cf057; alpha-trion for the Lean). Obelisk/WholeSystem.lean outside the core build, 183 declarations, no gaps, three standard axioms, rebuilt by the session. Record theory/conjectures/C-052. Commits 2d3f3db1 (brief), 09fb770a, 5b543b94 on claude/session-e13cf057-20261111. Proved: rests of the whole as fixed points of one map; order-preserving under hardening; a least and a greatest resting state; more than one resting state exactly when they differ; directions combining freely (the brief's count of two to the power m was corrected to n to the power m); the ledger for the joined system; C-049 as the one-place, one-patch case. Not proved: that runs keep order or converge (only the cooperative condition is proved); which resting states last; softening patches; a law for what a place holds.",
+  "note_reviewed": "REVIEWED 2026-11-12 by starscream at 09fb770a (module rebuilt, axiom report and small cases rerun by the reviewer; nothing vacuous): pass with changes, findings 69 to 75. Finding 69 was a defect: a comment line in WholeSystem.lean beginning with the word import made check_proofs.py fail on the committed tree at 09fb770a and 5b543b94. Fixed in 75b520d8 (comment re-wrapped, module rebuilt; check_proofs.py passes on a clean archive of f0717439). Other findings corrected in the same commit; recheck requested, not yet returned. records/runs/20261111-formal-edition/review.md.",
+  "note_reviewed_2": "RECHECK 2026-11-12 by starscream of 75b520d8: pass, findings 69 to 75 closed; check_proofs.py passes on a clean archive. Written, reviewed and rechecked; still open because nothing is on main.",
+  "note_started": "STARTED 2026-11-12 by session e13cf057 (alpha-trion as subagent). Brief committed in 2d3f3db1, a few minutes before this issue was filed.",
+  "num": 166,
+  "owner": "alpha-trion (for session e13cf057)",
+  "priority": "p1",
+  "refs": [
+    "#160",
+    "#165",
+    "theory/conjectures/C-040",
+    "theory/conjectures/C-044",
+    "theory/conjectures/C-045",
+    "theory/conjectures/C-049",
+    "records/runs/20261112-whole-system/"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "The whole system at rest: many places and many patches whose shares depend on their stores (Lean)",
+  "updatedAt": 1794514876369
+}

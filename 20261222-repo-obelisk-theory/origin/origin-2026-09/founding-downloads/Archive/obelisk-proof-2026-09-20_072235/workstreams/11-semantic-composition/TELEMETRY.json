@@ -1,0 +1,101 @@
+{
+  "workstream": "11-semantic-composition",
+  "observed_start_utc": "2026-09-20T12:40:56Z",
+  "observed_end_utc": "2026-09-20T12:46:23Z",
+  "budget": {
+    "wall_minutes_target": 45,
+    "soft_token_target": 30000,
+    "enforcement": "instruction-level target; no hard runtime enforcement was exposed",
+    "diagnostic_trigger": null,
+    "diagnostic_mode_entered": false
+  },
+  "tokens": {
+    "input": null,
+    "output": null,
+    "total": null,
+    "availability": "provider token counters were not exposed to this worker"
+  },
+  "commands": [
+    {
+      "command": "python3 check_semantic_composition.py",
+      "exit_code": 0,
+      "result": "25/25 checks passed"
+    },
+    {
+      "command": "python3 -m py_compile check_semantic_composition.py && python3 check_semantic_composition.py",
+      "exit_code": 0,
+      "result": "syntax compilation passed; 25/25 checks passed"
+    },
+    {
+      "command": "initial required-section literal check",
+      "exit_code": 1,
+      "result": "artificial phrase check missed wording because Markdown emphasis/article interrupted the literal; report wording/check predicate corrected; no theorem failure"
+    },
+    {
+      "command": "final required-section content check",
+      "exit_code": 0,
+      "result": "9/9 required topics present"
+    },
+    {
+      "command": "shasum -a 256 REPORT.md check_semantic_composition.py checks.json",
+      "exit_code": 0,
+      "result": "artifact hashes recorded"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "REPORT.md",
+      "sha256": "b8d076444d332ab70af80de27f7499fab91255b4697f08482a353ddb48e68c22"
+    },
+    {
+      "path": "check_semantic_composition.py",
+      "sha256": "a89b0213d5485a615aade99de3f26e37c8deb8cbc271bed2371c8a7233386c4d"
+    },
+    {
+      "path": "checks.json",
+      "sha256": "df5e1b67cb4cba9b2937096711f874d1e875cb4e9919da9f7d8a3ed1a3b33095"
+    },
+    {
+      "path": "TELEMETRY.json",
+      "sha256": null,
+      "note": "self-hash intentionally omitted"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "checks_total": 25,
+    "checks_passed": 25,
+    "checks_failed": 0,
+    "scope": "finite witnesses and exact/numerical identities; not a proof-assistant certificate or empirical validation"
+  },
+  "proof_obligations": {
+    "proved": [
+      "SC1: exact finite joint nonrejection iff nonempty intersection for X=C",
+      "SC2: nonempty world-sector disk and nonapical cone realization",
+      "SC3: exact preservation/loss laws for declared quotient abstractions",
+      "SC4: coherent simultaneous semantic-region and outer-marker product realization",
+      "RW1: sufficient conditions for finite positive continuous vanishing oriented required-work score",
+      "RW2: static additive conditions for a path-independent remaining-cost potential"
+    ],
+    "refuted_overclaims": [
+      "coarse overlap always certifies joint nonrejection",
+      "height alone guarantees eventual semantic separation",
+      "geometry or contact determines truth",
+      "per-configuration integrability alone guarantees a vanishing ideal score",
+      "a changing required-work integral is automatically a geometry-only gap",
+      "a fixed-density state integral represents path-dependent work"
+    ],
+    "open_or_empirical": [
+      "author ratification of the editor-added two-map interpretation",
+      "choice and calibration of actual resolution quotients and heights",
+      "canonical semantic metric or orientation (none claimed)",
+      "empirical density, interaction, contact, and dynamics",
+      "path-dependent or capability-dependent work model when staticity fails"
+    ]
+  },
+  "blockers": [],
+  "scope_compliance": {
+    "exclusive_output_directory": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/11-semantic-composition/",
+    "edits_outside_output_directory": false
+  }
+}

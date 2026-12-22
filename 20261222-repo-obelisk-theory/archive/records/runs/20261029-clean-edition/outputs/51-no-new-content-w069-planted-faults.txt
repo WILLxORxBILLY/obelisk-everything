@@ -1,0 +1,10 @@
+PLANT: s/only each content's outermost expression affects/every expression affects/
+FAIL: 2 problem(s)
+  new line 96: sentence is not in the old file and not in the manifest: 'Fixed-ray encoding, inapplicable to cells (TC-020, W-017, W-025): For a finite state with fixed content rays, every expr'
+  manifest entry for new line 96 matched no sentence: 'Fixed-ray encoding, inapplicable to cells (TC-020, W-017, W-025): For a finite s'
+PLANT: s/Fixed-ray encoding, inapplicable to cells (TC-020): Strict/For cells too (TC-020): Strict/
+FAIL: 2 problem(s)
+  new line 100: sentence is not in the old file and not in the manifest: 'For cells too (TC-020): Strict opposite changes of the two residuals require a mixed window.'
+  manifest entry for new line 100 matched no sentence: 'Fixed-ray encoding, inapplicable to cells (TC-020): Strict opposite changes of t'
+PLANT: s/ Nothing here says how cells move (W-050) or whether agents persist across moments.//
+(no FAIL: the third plant PASSES. Dropping a current sentence whose old line is in the history file is invisible to this check; it proves where words come from, not that no claim was dropped. That is why every rewrite was also read and classified by hand: MATH-CHANGES-HELD.md. tracker #106)

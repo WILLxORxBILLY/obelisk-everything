@@ -1,0 +1,105 @@
+{
+  "generated_at": "2026-09-20T14:03:21.319171+00:00",
+  "script": "check_countermodels.py",
+  "python": "3.13.1",
+  "status": "pass",
+  "passed": 18,
+  "failed": 0,
+  "checks": [
+    {
+      "id": "U1-discrete-universality",
+      "status": "pass",
+      "detail": "[3.0, 0.25, 4.5, 1.125, 8.0]"
+    },
+    {
+      "id": "S2-localized-weight-separation",
+      "status": "pass",
+      "detail": "deltas=1.0,-1.0"
+    },
+    {
+      "id": "C1-opposite-directions",
+      "status": "pass",
+      "detail": "growth=[1.0, 0.6065306597126334, 0.36787944117144233, 0.1353352832366127]; decay=[1.0, 1.5, 2.0, 3.0]"
+    },
+    {
+      "id": "C3-metric-validity",
+      "status": "pass",
+      "detail": "both side triples are (1,2,2)"
+    },
+    {
+      "id": "C3-classification-reversal",
+      "status": "pass",
+      "detail": "x->y is decay under d1 and growth under d2"
+    },
+    {
+      "id": "C2-observational-equivalence",
+      "status": "pass",
+      "detail": "both observed q1=1"
+    },
+    {
+      "id": "C2-interventional-separation",
+      "status": "pass",
+      "detail": "do(B1=0) separates models"
+    },
+    {
+      "id": "C6-bounded-rising-density",
+      "status": "pass",
+      "detail": "[1.0, 1.25, 1.5, 1.75, 1.999999]"
+    },
+    {
+      "id": "C6-finite-total-work",
+      "status": "pass",
+      "detail": "C(1)=1.5"
+    },
+    {
+      "id": "C7-holdout-monotonicity",
+      "status": "pass",
+      "detail": "easiest-first costs nondecreasing"
+    },
+    {
+      "id": "C7-no-divergence",
+      "status": "pass",
+      "detail": "100th cost=1.99"
+    },
+    {
+      "id": "C8-pointwise-divergence",
+      "status": "pass",
+      "detail": "[10.0, 100.0, 10000.0]"
+    },
+    {
+      "id": "C8-integrable-divergence",
+      "status": "pass",
+      "detail": "[0.2, 0.02, 0.0002]"
+    },
+    {
+      "id": "C9-finite-arrival",
+      "status": "pass",
+      "detail": "arrival=6.0"
+    },
+    {
+      "id": "C9-unit-power",
+      "status": "pass",
+      "detail": "[1.0, 1.0, 1.0, 1.0]"
+    },
+    {
+      "id": "U5-bayesian-universality",
+      "status": "pass",
+      "detail": "target=[0.2, 0.8, 0.35, 0.9, 0.1]; reconstructed=[0.2, 0.8, 0.35000000000000003, 0.9, 0.09999999999999999]"
+    },
+    {
+      "id": "F1-scalar-autonomy-falsifier",
+      "status": "pass",
+      "detail": "q=1.25; derivatives=-1.0,1.0"
+    },
+    {
+      "id": "R4-sign-threshold",
+      "status": "pass",
+      "detail": "inward=1.5"
+    }
+  ],
+  "limitations": [
+    "Finite and numerical checks support but do not replace the written quantified proofs.",
+    "This is not a proof-assistant certificate.",
+    "This is not empirical validation of a social law."
+  ]
+}

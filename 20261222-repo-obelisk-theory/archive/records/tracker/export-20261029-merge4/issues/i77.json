@@ -1,0 +1,30 @@
+{
+  "author": "claude",
+  "body": "#73's review: a shared squeeze is caught by a second reader only when anchored at the floor or surface; otherwise the scale must be fixed by anchors at known places or calibration (#69: King et al. anchoring vignettes; JCGM calibration). The reader protocol (#5 v3.7) already has anchor units (G0 anchors per topic; the 1787 text itself at departure 0) and #50's pinning uses two fixed passages. Task (quintus-prime, second instance; design note plus a simulation, predictions committed first): which anchors exist with known positions (departure 0 for the text itself; what else can be fixed by design rather than by a reader), how a per-reader linear calibration (shift and scale on each axis) would be estimated from them, how many anchor reads it takes to bring a 10% shared squeeze under 3% (simulate with #50's comparator noise and #73's squeeze), what it costs in calls, and what no anchor can fix (a squeeze that differs by position; a reader whose errors are not linear). Run folder records/runs/20261027-anchors/.\n\nDone when: DESIGN.md, predictions, simulation and RESULTS.md committed, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793320000000,
+  "labels": [
+    "protocol",
+    "reader"
+  ],
+  "note": "2026-10-27: STARTED (quintus-prime, second instance) after 05ddbee; predictions to be committed before the simulation.",
+  "note2": "2026-10-27: DESIGN.md, predictions and script committed before the run (1364f44); run started. Design finding: only the 1787 provision text has a place known without a reader (departure 0 by definition); it fixes the zero of departure, not the scale, and nothing about height; every other anchor is a declared number that puts all readers on one shared scale but cannot show the declared ratio of the departure scale to the height scale is the cone's own; #50's reader-mean target for the Confederation anchor imports that reader's noise and squeeze. From the equations: the leftover squeeze after calibration depends on reader noise, reads per anchor and anchor span, not on the squeeze's size or centre; a middle anchor adds calls without precision.",
+  "note3": "2026-10-27: FINISHED (quintus-prime), committed by the head (run at 1364f44; 174 s; gates pass). Anchors at correctly known places remove an even shared squeeze completely whatever its size or centre; the leftover depends only on reader noise, reads per anchor and anchor span (formula within 10%): two end anchors read three times suffice for a reader as sharp as #73's blur (6 calls per reader, session and topic); about 19 reads each at noise 0.03, 52 at 0.05, 207 at 0.10; anchors bunched in the middle need about six times more. The 1787 text fixes only the zero of departure; every other anchor is a declared number that puts readers on one scale but cannot show the declared ratio of the departure scale to the height scale is the cone's own. Not fixed by any anchor: a squeeze strongest at the surface (0.87 left near it), whole-step scoring (7-8% at best), the floor at zero (0.6-4.5%), and a mistake the anchors share. Pick drafted: declare the Confederation anchors and two height anchors, spread them, read three times per session, check the zero against the restatements, report the correction's own uncertainty inside the bar. Starscream review dispatched.",
+  "note4": "2026-10-27: REVIEWED (c3cc16b; pass with changes, 8): six cells bit-identical; the formula derived independently (the squeeze's centre drops out exactly). Medium: the '6 calls' cost assumes a two-passage layout at heights 0.1 and 0.9, while the pick proposes four passages over the writers' span (about 20 calls); the reverse adversarial case (a reader squeezes the anchors but not the passages) adds an 11% error and looks the same from the anchor reads, and under the protocol's rubrics it is the normal condition; the present-reader figures come from the formula, ignore the floor bias and assume a departure step of a tenth. Low: wording; the 1787 zero is known given the protocol's reading of departure; the Confederation value depends on D7. Owner applying; probes being copied in.",
+  "note5": "2026-10-27: errata applied (b52e754); RECHECK pass with two text changes (the reviewer's own 'nine times' figure holds for the distance term only, two to four times in total; the 0-4 ceiling caveat), applied by the head. Standing: anchors at correctly known places remove an even shared squeeze; the leftover depends on reader noise, reads per anchor and anchor span; the cost for the four-passage layout the pick proposes is about 12-32 calls per reader, session and topic by the formula; a reader that squeezes the anchors but not the writers' passages has its error made worse by the correction and cannot be told apart from the anchor reads, and under the protocol's rubrics that is the normal condition, with no argued passage of a place known by design to test it; the present whole-step reader cannot reach 3%. Pick drafted for the head: declare the Confederation anchors (one value per D7 option) and two height anchors, read three times per session, report the correction's own uncertainty inside the bar, and note the scale ratio is a declaration. Merge on Will's word.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 77,
+  "owner": "quintus-prime",
+  "priority": "p2",
+  "refs": [
+    "#73",
+    "#69",
+    "#50",
+    "#5"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Anchors for the scale: can the reader protocol's anchor passages (the 1787 text, the Confederation anchor, the provision units) fix the two directions' common scale well enough to remove a shared squeeze, and what does that cost?",
+  "updatedAt": 1793569000000
+}

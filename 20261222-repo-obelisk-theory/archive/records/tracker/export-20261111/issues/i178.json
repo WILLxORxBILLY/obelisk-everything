@@ -1,0 +1,29 @@
+{
+  "author": "claude",
+  "body": "Agent-written (session e13cf057, 2026-11-12), under Will's typed direction to keep advancing the theory substantively. C-060 proves the movement results in continuous time for solutions that are given; its first limit is that existence of solutions is not proved, and its memory-family results (and the join with C-049's runs) carry an explicit assumption that a solution exists from every start in the box. This piece removes the assumption: under C-060's slope bounds on answers and shares, from every start in the box there is a solution for all later time, it stays in the box, and it is the only one; then C-060 items 5 to 8 restated without the existence assumption, including C-049's own runs. Candidate encoding; adopts nothing; no law is chosen.\n\nDone when: the module builds with no gaps and only the three standard axioms, the results are in a conjecture record with their limits (C-060's limit corrected to match), and all of it is independently reviewed.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794477639000,
+  "labels": [
+    "theory",
+    "lean",
+    "for-will"
+  ],
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-12 (session e13cf057; alpha-trion for the Lean). Obelisk/WholeSystemExistence.lean outside the core build, 51 declarations by scan, no gaps, three standard axioms, rebuilt by the session; check_proofs.py passes on a clean archive of ae1d6945. Record theory/conjectures/C-063; limits of C-060 and C-049, the panel brief, the dependency-order page and STATUS updated. Commits 10539fa4 (brief), 93c8cb58, ae1d6945 on claude/session-e13cf057-20261111. Proved, under C-052's standing assumptions and C-060's slope bounds: the law is Lipschitz on the box with an explicit constant; from every start in the box a solution exists for all later time and is the only one; C-060's results on the solutions from silence and from the top, on every solution lying between them, on the memory family's two quarters and on C-049's runs, with no existence assumption; C-049 runs exist and are unique from every start with share in [0, 1] and sending in [0, 3]; solutions from nearby starts separate at most exponentially; the semigroup property. Not proved: starts outside the box; existence without the slope bounds. Not run: independent review (requested).",
+  "note_reviewed": "REVIEWED 2026-11-12 by starscream at 93c8cb58 (module rebuilt, axiom report rerun; nothing vacuous: the existence proof is real, and fam_hex and c049_hex discharge exactly C-060's assumption): pass with changes, findings 147 to 151, none blocking. Corrected in 5c1fc6ce. RECHECKED 2026-11-12 at 5c1fc6ce: pass, findings 147 to 151 closed, nothing unproved introduced; one wording note (157) applied in 7d62e095. records/runs/20261111-formal-edition/review.md.",
+  "note_started": "STARTED 2026-11-12 by session e13cf057 (alpha-trion as subagent). Brief committed in 10539fa4.",
+  "num": 178,
+  "owner": "alpha-trion (for session e13cf057)",
+  "priority": "p1",
+  "refs": [
+    "#176",
+    "theory/conjectures/C-060",
+    "theory/conjectures/C-049",
+    "records/runs/20261112-flow-existence/"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Solutions of the whole system in continuous time exist and are determined by their starts (Lean)",
+  "updatedAt": 1794514876369
+}

@@ -1,0 +1,34 @@
+squeeze75 (tracker #75) mode precheck; HEAD 90b49ed0bde748feded1df811b1ec5a5c48b64f1; predictions.md sha256 MISSING; predictions last committed: NOT COMMITTED; cwd /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/pre75-empty
+interpreter /Library/Developer/CommandLineTools/usr/bin/python3 3.9.6; this file blob e57529a03079af3f5aaaca09809893b1f4f992d7 sha256 8eb1b48beb2cc56dddd8f58287c97cf1c09ebea19774691ad043d1243150aa28; last committed: NOT COMMITTED
+  import records/runs/20261027-shared-bias/shared73.py blob 7856356a7b8cef132394fd3eb536ecdd60d8565a; shared73.PREFIX rm64; shared73.S 2000
+  gate reference records/runs/20261027-shared-bias/review-probe-rev73.json blob 0ce880a9e2aa562bcc89371e1ee04ddb41a084c0; records/runs/20261027-real-motion-scope-v2/results.json blob 2f6b2f629a0a0d5babb4ee0900243fdc6183c8a7
+  records/runs/20261027-real-motion-scope-v2/pilot64.py blob e63ac53fca35d00d8c75af62c1854eb3eb9af78c
+  records/runs/20261027-real-motion-scope/timescale_check.py blob c41f3545b27d62b52f97290bc51b33a611c6f227
+  records/runs/20261027-real-motion-scope/timescale_check_v2.py blob 28691f0bb1d4f8a00da7df15c26862e8ad62b0e3
+  records/runs/20261024-ident-protocol/lik.py blob c94086e7cf8a2196a26cf44cfcc3c88862ce0fd0
+  package/src/obelisk/flow.py blob e95d53385ea6eb571e0125c9be2942e166bf2432
+  package/src/obelisk/regions.py blob 6fff659ebe704bba39d8c3894413a87f3fdc4867
+  package/src/obelisk/polar.py blob d218bc27c52077b4583e5d2f60982eb0e2dce29e
+  package/src/obelisk/cells.py blob d38ca69ad3b97061ff13a48ad431b359b4fdc794
+  package/src/obelisk/geometry.py blob bfa15e79a74705b54721d3e7c8393cfcbe3d05da
+  package/src/obelisk/worlds/flow_world.py blob f2e499c779e52bb0fc5468ef9b4da5a608c118cf
+  obelisk.flow resolves to /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/package/src/obelisk/flow.py
+  sector cache /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/records/runs/20261027-ident-test-v5/work/sector_cache.json git hash-object 5ec09901ab5199ccddd8946c2c515a40c839dfb9
+  uncommitted in the run folder: ?? records/runs/20261027-squeeze-tolerance/
+  centres: departure 0.54, height 0.511; groups N (10, 20, 40, 80); dispatch cap 37 min
+  rule self-test: perfect, every truth named: counts=True (required True)
+  rule self-test: always names the sweep: counts=False (required False)
+  rule self-test: tent-sweep perfect, tent-sector at chance: counts=False (required False)
+  rule self-test: tent rarely named, never wrong when named: counts=False (required False)
+  rule self-test: 3 of 50 wrong under one truth (6%): counts=False (required False)
+  rule self-test: 2 of 40 named wrong (5%, upper 16.9%): counts=False (required False)
+  rule self-test: 1 of 50 wrong under each truth: counts=True (required True)
+conditions, in run order: base, d_dx0.95, d_dx1.05, dc_dx0.9
+[stage] generate D: 2000 jobs, 91.5 s wall (process +92 s)
+[stage] score base (base, ring 0): 2000 jobs, 31.8 s wall (process +124 s)
+[stage] score d_dx0.95 (gate, ring 2): 2000 jobs, 28.1 s wall (process +152 s)
+[stage] score d_dx1.05 (gate, ring 2): 2000 jobs, 28.2 s wall (process +180 s)
+[stage] score dc_dx0.9 (gate, ring None): 2000 jobs, 26.8 s wall (process +207 s)
+scoring finished at +206.7 s; cut: none
+GATES {"G-a base": true, "G-r d_dx0.95": true, "G-r d_dx1.05": true, "G-r dc_dx0.9": true}  interpretable: True
+precheck wall 207.3 s (no tally printed)

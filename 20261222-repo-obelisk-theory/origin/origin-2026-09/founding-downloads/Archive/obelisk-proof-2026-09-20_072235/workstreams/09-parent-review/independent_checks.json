@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "started_epoch": 1789913001.359434,
+  "finished_epoch": 1789913001.4041228,
+  "checks": [
+    {
+      "name": "homothetic volume witness",
+      "passed": true,
+      "details": {
+        "q": 7,
+        "lambda": 2,
+        "outer_volume": 8,
+        "residual_volume": 7
+      }
+    },
+    {
+      "name": "zero-sensitivity limit witness",
+      "passed": true,
+      "details": {
+        "S_inf": 0.05,
+        "r": 0.4,
+        "q_star": 0.8
+      }
+    },
+    {
+      "name": "initial inward direction",
+      "passed": true,
+      "details": {
+        "S_0": 0.6799864053287688,
+        "qdot_0": -0.5549864053287688
+      }
+    },
+    {
+      "name": "actual cumulative work identity with reopening",
+      "passed": true,
+      "details": {
+        "interval": [
+          0,
+          1
+        ],
+        "q0": 0.5,
+        "q1": 0.2147580465054659,
+        "max_qdot_sampled": -0.13706895613683073,
+        "cumulative_productive_work": 1.1827224134652683,
+        "log_net_removal_line_integral": 0.845096069084152,
+        "reopening_over_q_integral": 0.3376263443811123,
+        "identity_error": 3.9968028886505635e-15
+      }
+    },
+    {
+      "name": "literal log-work equality fails for executed inward dynamics",
+      "passed": true,
+      "details": {
+        "W_minus_log": 0.3376263443811163,
+        "reason": "positive reopening term"
+      }
+    }
+  ]
+}

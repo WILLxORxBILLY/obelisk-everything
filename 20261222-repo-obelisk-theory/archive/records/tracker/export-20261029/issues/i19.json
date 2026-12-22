@@ -1,0 +1,32 @@
+{
+  "author": "claude",
+  "body": "Will supplied the Hermes sitting report (2026-10-22) and said \"Consider all of this also\". His words there: \"The category theory stuff is exactly what we need to be able to measure things potentially\"; (2026-10-01) \"without the axiom to orient, then there is no basis for quantifying the coordinates\"; \"this stokes theorem wow this is very close in some ways to what we're trying to do\".\n\nT1 (proved): under tent, sweep and sector the drawn region is star-shaped about A, so it is one reach function over directions from A and gap = integral of (reach^3 - cone reach^3)/3; a window's raw change is the direction-wise sum of the change of reach^3 (the moving-boundary form). R1 recovers closed forms to grid resolution; R2 splits the #10 move: tent gains nowhere, sector gains 0.0023 and loses 0.0011 for a net +0.0013. T2 (identification): the cone's 2x2 symmetric-matrix form (CONNECTED-RESEARCH section 8) is the 3d Minkowski spacetime that is the first stage of the superpoint tower; the cone is its future light cone. T3 (proved): the Lorentzian pairing equals the adopted pairing with one argument reflected through the axis, so the carved region is the exact mirror image: same share for every configuration, opposite side (far side adopted, near side Lorentzian). R4 confirms by MC and section integral.\n\nDeliverable: records/runs/20261023-measurement-from-a/PACKET.md, check.py, check-output.txt on branch claude/research-packet-905ad9. Nothing adopted.\n\nDone when: committed, starscream has reviewed, the lead has merged on Will's word.",
+  "branch": "claude/research-packet-905ad9",
+  "closed": "Merged to main 2026-10-23 at d4fc0a6 on Will's word (see #15).",
+  "comments": 0,
+  "createdAt": 1792749600000,
+  "labels": [
+    "theory",
+    "research",
+    "decision-support",
+    "sources"
+  ],
+  "num": 19,
+  "owner": "researcher",
+  "priority": "p1",
+  "refs": [
+    "#8",
+    "#10",
+    "#15",
+    "#17",
+    "#18",
+    "TC-020 R7",
+    "theory/CONNECTED-RESEARCH.md §8",
+    "arXiv:1702.01774"
+  ],
+  "review": "starscream 2026-10-23: pass with changes (F1-F4: fin not covered; the adopted interior result is the far-side ruling; Will's remarks as the researcher's reading; closed-form split +0.0021/-0.0011/net +0.0010). T1, T3 confirmed. Applied 5b13c4e.",
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Measurement from A: reach function, direction-wise window split, cone = superpoint's first spacetime, two pairings one share",
+  "updatedAt": 1792806000000
+}

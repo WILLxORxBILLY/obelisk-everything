@@ -1,0 +1,30 @@
+{
+  "author": "claude",
+  "body": "From #57: the committed register and the carriers have diverged in 53 places beyond the hand-added notes. Task (alpha-trion, under the change protocol, no statement changed without a TC record and no approval touched): a reconciliation table, one row per difference, saying which side is current (register or carrier), why (cite the TC or ruling), and the disposition: add a hand note (tc_applied) to the register row; correct the carrier text; or put to Will in plain words where an approved statement is involved (for example whether RULES.md line 139 should still name the hull as a candidate after W-028: 'no i don't believe so'). Apply only the hand notes and the carrier wording fixes that follow from recorded rulings; list the rest for Will with the head's pick. Never run build. Run folder records/runs/20261027-register-reconciliation/.\n\nDone when: table written, the follow-from-rulings items applied with a TC record, check --statements output recorded before and after, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793286000000,
+  "labels": [
+    "theory",
+    "carriers"
+  ],
+  "note": "2026-10-27: STARTED (alpha-trion, second instance) at 3213efc.",
+  "note2": "2026-10-27: FINISHED (alpha-trion), committed by the head at ebfede1. All 54 differences (53 + #59's cell-admissibility) explained: 42 from carrier lines that carry dated TC-020 notes while register rows keep Will's approved words (the rebuild compares whole lines); exterior-links deliberately ahead of RULES.md under TC-021; four hand-retired lines a rebuild would mint as approved; TC-020's locus note; six claim-map ids with no row. TC-024: six hand notes added (the four rows without one plus CL-044/CL-045); no statement, status, approval or carrier wording changed; RULES.md line 139 accurate read with its note. Count stays 54 by design (notes ignored). For Will: which drawings stay in play (register list vs carriers' list; head's pick: tent, sector, slid cone in play; blade listed unbuilt; straight-down cone out). For the head: six claim-map ids need unapproved rows; the builder would mint approved rows from superseded lines (ratchet fix before any build); research contract pin 110 -> 111. Starscream review dispatched.",
+  "note3": "2026-10-27: REVIEWED (5e7e39f; pass with changes, 8): six-row register diff and the 54-way classification reproduce on clean exports; every quoted carrier passage and Will quote verbatim; no note sits on a non-cell amendment. Required before merge: research contract pin 110 -> 111 (-> #61). Wording: RULES line 139 accurate about the hull only (its approved words still name the reach); CL-203 note must say the register's own list disagrees; CL-044's authority; the question for Will (blade depth limit; 'took out' is our reading; CL-035's third wording); builder harm understated (all 20 paired rows would be minted as approved with recorder text). Tooling: a forged note citing W-099 / TC-099 passes every check. Owner applying 2-6, 8.",
+  "note4": "2026-10-27: errata 2-6 and 8 applied (52ee3be: two hand notes reworded, CL-044 and CL-203; the question for Will restored in his words; builder harm for the whole class; CL-206 as row 55). RECHECK pass: only the two notes changed, statements/statuses/approvals identical; committed checker gives 55 before and after. Open with it: #61 (contract pin 110 -> 111, and #57's snapshot re-pin to the final register). Merge on Will's word together with #61.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 60,
+  "owner": "alpha-trion",
+  "priority": "p2",
+  "refs": [
+    "#57",
+    "#40",
+    "#47",
+    "#48",
+    "W-028"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Register-carrier reconciliation: the 53 statement differences check --statements reports (exterior-links vs RULES.md line 139 'hull'; 20 amended approved rows, four without hand notes; 32 rows a rebuild would add, four at hand-retired lines; five claim-map ids without rows), with what each needs: a hand note, a carrier fix, or Will",
+  "updatedAt": 1793569000000
+}

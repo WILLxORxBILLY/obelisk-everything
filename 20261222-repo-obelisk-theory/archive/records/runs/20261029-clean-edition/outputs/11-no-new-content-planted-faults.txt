@@ -1,0 +1,17 @@
+tracker #106: three planted faults on scratch copies; each must FAIL
+== plant: a sentence added at line 55 ('The apex moves with the cells.')
+FAIL: 2 problem(s)
+  new line 55: sentence is not in the old file and not in the manifest: 'The apex moves with the cells.'
+  old line 55 changed but has no history entry
+exit 1
+== drop: 'Moments are not a fourth axis.' deleted from line 33
+FAIL: 3 problem(s)
+  old line 33 changed but has no history entry
+  old line 33: sentence in neither the new file nor that line's history entry: 'Moments are not a fourth axis.'
+  duplicate 140: its kept copy at line 33 differs
+exit 1
+== alter: the history copy of old line 61 shortened
+FAIL: 2 problem(s)
+  history entry for line 61: code block is not the old line byte for byte
+  old line 61: sentence in neither the new file nor that line's history entry: 'Content fixes the ray (height and direction) at every moment; its expressions differ only in departu'
+exit 1

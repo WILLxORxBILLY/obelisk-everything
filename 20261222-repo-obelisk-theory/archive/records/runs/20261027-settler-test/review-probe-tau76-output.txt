@@ -1,0 +1,103 @@
+
+== committed: TAU_B 16.769 TAU_C 3.821 p0 0.05
+  mover|tent           passing  1267 settler-like    17 (1.3%)
+  mover|sector         passing  1661 settler-like    90 (5.4%)
+  mover|sweep          passing  3869 settler-like   101 (2.6%)
+  chord_truth|tent     passing  2584 settler-like  2222 (86.0%)
+  chord_truth|sector   passing  2507 settler-like  1265 (50.5%)
+  chord_truth|sweep    passing  2612 settler-like  1567 (60.0%)
+  route_truth|tent     passing  1581 settler-like  1380 (87.3%)
+  route_truth|sector   passing  1988 settler-like   936 (47.1%)
+  route_truth|sweep    passing  3305 settler-like  2527 (76.5%)
+  chord_random         passing  2518 settler-like  1836 (72.9%)
+  decel                passing   534 settler-like   483 (90.4%)
+  committed re-tally vs results76.json main: 270 same, 0 different
+  N20 pure flagged: {'tent': 0, 'sector': 0, 'sweep': 0} of {'tent': 198, 'sector': 200, 'sweep': 200}
+  N20 chord_to_tent    lowest flagged % 25/50/75/100: 19.5 / 96.5 / 100.0 / 100.0  -> yes;  tent 25%: wrong 30 R_set 24 either 30
+  N20 chord_to_sector  lowest flagged % 25/50/75/100: 3.5 / 38.0 / 83.5 / 94.0  -> no;  tent 25%: wrong 117 R_set 15 either 33
+  N20 chord_to_sweep   lowest flagged % 25/50/75/100: 3.5 / 61.0 / 94.5 / 99.0  -> no;  tent 25%: wrong 135 R_set 41 either 90
+  N20 route_to_tent    lowest flagged % 25/50/75/100: 8.0 / 52.5 / 92.0 / 100.0  -> no;  tent 25%: wrong 34 R_set 15 either 32
+  N20 route_to_sector  lowest flagged % 25/50/75/100: 1.0 / 21.5 / 48.0 / 84.5  -> no;  tent 25%: wrong 98 R_set 15 either 26
+  N20 route_to_sweep   lowest flagged % 25/50/75/100: 20.5 / 92.0 / 100.0 / 100.0  -> yes;  tent 25%: wrong 192 R_set 122 either 137
+  N20 chord_random     lowest flagged % 25/50/75/100: 10.0 / 84.0 / 99.5 / 100.0  -> yes;  tent 25%: wrong 54 R_set 29 either 35
+  N20 route_random     lowest flagged % 25/50/75/100: 7.5 / 67.0 / 95.0 / 99.5  -> no;  tent 25%: wrong 113 R_set 48 either 80
+  N20 decel            lowest flagged % 25/50/75/100: 0.5 / 3.0 / 31.0 / 98.9  -> no;  tent 25%: wrong 7 R_set 2 either 3
+  N40 pure flagged: {'tent': 0, 'sector': 1, 'sweep': 0} of {'tent': 100, 'sector': 100, 'sweep': 100}
+  N40 chord_to_tent    lowest flagged % 25/50/75/100: 66.0 / 100.0 / 100.0 / 100.0  -> yes;  tent 25%: wrong 7 R_set 7 either 7
+  N40 chord_to_sector  lowest flagged % 25/50/75/100: 18.0 / 69.0 / 98.0 / 100.0  -> no;  tent 25%: wrong 46 R_set 22 either 24
+  N40 chord_to_sweep   lowest flagged % 25/50/75/100: 34.0 / 93.0 / 100.0 / 100.0  -> yes;  tent 25%: wrong 68 R_set 43 either 58
+  N40 route_to_tent    lowest flagged % 25/50/75/100: 25.0 / 88.0 / 100.0 / 100.0  -> yes;  tent 25%: wrong 5 R_set 3 either 5
+  N40 route_to_sector  lowest flagged % 25/50/75/100: 11.0 / 49.0 / 90.0 / 99.0  -> no;  tent 25%: wrong 37 R_set 9 either 13
+  N40 route_to_sweep   lowest flagged % 25/50/75/100: 77.0 / 100.0 / 100.0 / 100.0  -> yes;  tent 25%: wrong 100 R_set 97 either 97
+  N40 chord_random     lowest flagged % 25/50/75/100: 44.0 / 95.0 / 100.0 / 100.0  -> yes;  tent 25%: wrong 19 R_set 16 either 17
+  N40 route_random     lowest flagged % 25/50/75/100: 34.0 / 94.0 / 100.0 / 100.0  -> yes;  tent 25%: wrong 54 R_set 39 either 51
+  N40 decel            lowest flagged % 25/50/75/100: 0.0 / 11.0 / 50.0 / 100.0  -> no;  tent 25%: wrong 0 R_set 0 either 0
+  kinds separated: N20 3 N40 6
+
+== b_only_1: TAU_B 23.351 TAU_C 3.821 p0 0.05
+  mover|tent           passing  1267 settler-like     9 (0.7%)
+  mover|sector         passing  1661 settler-like    77 (4.6%)
+  mover|sweep          passing  3869 settler-like    46 (1.2%)
+  chord_truth|tent     passing  2584 settler-like  2176 (84.2%)
+  chord_truth|sector   passing  2507 settler-like  1221 (48.7%)
+  chord_truth|sweep    passing  2612 settler-like  1484 (56.8%)
+  route_truth|tent     passing  1581 settler-like  1377 (87.1%)
+  route_truth|sector   passing  1988 settler-like   924 (46.5%)
+  route_truth|sweep    passing  3305 settler-like  2520 (76.2%)
+  chord_random         passing  2518 settler-like  1707 (67.8%)
+  decel                passing   534 settler-like   478 (89.5%)
+  N20 pure flagged: {'tent': 0, 'sector': 0, 'sweep': 0} of {'tent': 198, 'sector': 200, 'sweep': 200}
+  N20 chord_to_tent    lowest flagged % 25/50/75/100: 13.5 / 93.0 / 100.0 / 100.0  -> yes;  tent 25%: wrong 30 R_set 24 either 30
+  N20 chord_to_sector  lowest flagged % 25/50/75/100: 2.0 / 33.5 / 82.0 / 92.5  -> no;  tent 25%: wrong 117 R_set 14 either 33
+  N20 chord_to_sweep   lowest flagged % 25/50/75/100: 2.0 / 48.5 / 91.0 / 98.5  -> no;  tent 25%: wrong 135 R_set 35 either 86
+  N20 route_to_tent    lowest flagged % 25/50/75/100: 4.0 / 49.5 / 91.0 / 100.0  -> no;  tent 25%: wrong 34 R_set 15 either 32
+  N20 route_to_sector  lowest flagged % 25/50/75/100: 0.0 / 17.5 / 44.0 / 84.0  -> no;  tent 25%: wrong 98 R_set 15 either 26
+  N20 route_to_sweep   lowest flagged % 25/50/75/100: 15.0 / 91.5 / 100.0 / 100.0  -> yes;  tent 25%: wrong 192 R_set 122 either 137
+  N20 chord_random     lowest flagged % 25/50/75/100: 5.0 / 72.5 / 97.5 / 99.5  -> no;  tent 25%: wrong 54 R_set 25 either 32
+  N20 route_random     lowest flagged % 25/50/75/100: 3.5 / 63.5 / 94.5 / 99.5  -> no;  tent 25%: wrong 113 R_set 48 either 80
+  N20 decel            lowest flagged % 25/50/75/100: 0.5 / 3.0 / 27.0 / 98.9  -> no;  tent 25%: wrong 7 R_set 2 either 3
+  N40 pure flagged: {'tent': 0, 'sector': 1, 'sweep': 0} of {'tent': 100, 'sector': 100, 'sweep': 100}
+  N40 chord_to_tent    lowest flagged % 25/50/75/100: 53.0 / 100.0 / 100.0 / 100.0  -> yes;  tent 25%: wrong 7 R_set 7 either 7
+  N40 chord_to_sector  lowest flagged % 25/50/75/100: 9.0 / 58.0 / 97.0 / 100.0  -> no;  tent 25%: wrong 46 R_set 21 either 24
+  N40 chord_to_sweep   lowest flagged % 25/50/75/100: 18.0 / 87.0 / 99.0 / 100.0  -> yes;  tent 25%: wrong 68 R_set 40 either 57
+  N40 route_to_tent    lowest flagged % 25/50/75/100: 16.0 / 87.0 / 100.0 / 100.0  -> yes;  tent 25%: wrong 5 R_set 3 either 5
+  N40 route_to_sector  lowest flagged % 25/50/75/100: 5.0 / 40.0 / 87.0 / 99.0  -> no;  tent 25%: wrong 37 R_set 8 either 12
+  N40 route_to_sweep   lowest flagged % 25/50/75/100: 65.0 / 100.0 / 100.0 / 100.0  -> yes;  tent 25%: wrong 100 R_set 96 either 97
+  N40 chord_random     lowest flagged % 25/50/75/100: 28.0 / 93.0 / 100.0 / 100.0  -> yes;  tent 25%: wrong 19 R_set 15 either 17
+  N40 route_random     lowest flagged % 25/50/75/100: 23.0 / 93.0 / 100.0 / 100.0  -> yes;  tent 25%: wrong 54 R_set 39 either 51
+  N40 decel            lowest flagged % 25/50/75/100: 0.0 / 10.0 / 46.0 / 100.0  -> no;  tent 25%: wrong 0 R_set 0 either 0
+  kinds separated: N20 2 N40 6
+
+== both_0.5: TAU_B 26.269 TAU_C 5.778 p0 0.01
+  mover|tent           passing  1267 settler-like     2 (0.2%)
+  mover|sector         passing  1661 settler-like    24 (1.4%)
+  mover|sweep          passing  3869 settler-like    17 (0.4%)
+  chord_truth|tent     passing  2584 settler-like  1842 (71.3%)
+  chord_truth|sector   passing  2507 settler-like   850 (33.9%)
+  chord_truth|sweep    passing  2612 settler-like   930 (35.6%)
+  route_truth|tent     passing  1581 settler-like  1335 (84.4%)
+  route_truth|sector   passing  1988 settler-like   848 (42.7%)
+  route_truth|sweep    passing  3305 settler-like  2474 (74.9%)
+  chord_random         passing  2518 settler-like  1381 (54.8%)
+  decel                passing   534 settler-like   410 (76.8%)
+  N20 pure flagged: {'tent': 0, 'sector': 1, 'sweep': 0} of {'tent': 198, 'sector': 200, 'sweep': 200}
+  N20 chord_to_tent    lowest flagged % 25/50/75/100: 47.5 / 95.5 / 100.0 / 100.0  -> yes;  tent 25%: wrong 30 R_set 28 either 30
+  N20 chord_to_sector  lowest flagged % 25/50/75/100: 6.5 / 45.0 / 85.5 / 94.0  -> no;  tent 25%: wrong 117 R_set 41 either 56
+  N20 chord_to_sweep   lowest flagged % 25/50/75/100: 7.5 / 51.5 / 86.5 / 96.5  -> no;  tent 25%: wrong 135 R_set 47 either 96
+  N20 route_to_tent    lowest flagged % 25/50/75/100: 28.5 / 90.5 / 99.0 / 100.0  -> yes;  tent 25%: wrong 34 R_set 29 either 32
+  N20 route_to_sector  lowest flagged % 25/50/75/100: 8.5 / 59.0 / 89.5 / 96.0  -> no;  tent 25%: wrong 98 R_set 36 either 43
+  N20 route_to_sweep   lowest flagged % 25/50/75/100: 74.5 / 100.0 / 100.0 / 100.0  -> yes;  tent 25%: wrong 192 R_set 177 either 180
+  N20 chord_random     lowest flagged % 25/50/75/100: 28.5 / 90.0 / 99.0 / 100.0  -> yes;  tent 25%: wrong 54 R_set 36 either 41
+  N20 route_random     lowest flagged % 25/50/75/100: 34.0 / 96.0 / 100.0 / 100.0  -> yes;  tent 25%: wrong 113 R_set 94 either 102
+  N20 decel            lowest flagged % 25/50/75/100: 3.0 / 29.5 / 46.5 / 95.8  -> no;  tent 25%: wrong 7 R_set 3 either 3
+  N40 pure flagged: {'tent': 0, 'sector': 2, 'sweep': 0} of {'tent': 100, 'sector': 100, 'sweep': 100}
+  N40 chord_to_tent    lowest flagged % 25/50/75/100: 89.0 / 100.0 / 100.0 / 100.0  -> yes;  tent 25%: wrong 7 R_set 7 either 7
+  N40 chord_to_sector  lowest flagged % 25/50/75/100: 40.0 / 83.0 / 97.0 / 99.0  -> yes;  tent 25%: wrong 46 R_set 30 either 33
+  N40 chord_to_sweep   lowest flagged % 25/50/75/100: 45.0 / 87.0 / 98.0 / 99.0  -> yes;  tent 25%: wrong 68 R_set 41 either 57
+  N40 route_to_tent    lowest flagged % 25/50/75/100: 77.0 / 99.0 / 100.0 / 100.0  -> yes;  tent 25%: wrong 5 R_set 5 either 5
+  N40 route_to_sector  lowest flagged % 25/50/75/100: 42.0 / 82.0 / 97.0 / 100.0  -> yes;  tent 25%: wrong 37 R_set 25 either 27
+  N40 route_to_sweep   lowest flagged % 25/50/75/100: 100.0 / 100.0 / 100.0 / 100.0  -> yes;  tent 25%: wrong 100 R_set 100 either 100
+  N40 chord_random     lowest flagged % 25/50/75/100: 80.0 / 97.0 / 100.0 / 100.0  -> yes;  tent 25%: wrong 19 R_set 17 either 19
+  N40 route_random     lowest flagged % 25/50/75/100: 86.0 / 100.0 / 100.0 / 100.0  -> yes;  tent 25%: wrong 54 R_set 52 either 54
+  N40 decel            lowest flagged % 25/50/75/100: 11.0 / 36.0 / 88.0 / 97.8  -> no;  tent 25%: wrong 0 R_set 0 either 0
+  kinds separated: N20 5 N40 8

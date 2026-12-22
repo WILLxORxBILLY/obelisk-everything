@@ -1,0 +1,1524 @@
+{
+  "theorem": "PROOF.md Theorem 10",
+  "interpretation": "synthetic conditional realization, not observations",
+  "allocation_sensitivities": [
+    "1",
+    "4"
+  ],
+  "likelihood_gains": [
+    "2",
+    "1",
+    "0.5",
+    "0.25"
+  ],
+  "threshold_indices": [
+    "1",
+    "2",
+    "4",
+    "8"
+  ],
+  "belief_tokens": [
+    "p",
+    "n",
+    "r"
+  ],
+  "compatibility_queries_passed": 8,
+  "compatibility_queries": [
+    {
+      "package": [],
+      "nonrejected": true,
+      "world_count": 6
+    },
+    {
+      "package": [
+        "p"
+      ],
+      "nonrejected": true,
+      "world_count": 2
+    },
+    {
+      "package": [
+        "n"
+      ],
+      "nonrejected": true,
+      "world_count": 2
+    },
+    {
+      "package": [
+        "r"
+      ],
+      "nonrejected": true,
+      "world_count": 3
+    },
+    {
+      "package": [
+        "p",
+        "n"
+      ],
+      "nonrejected": false,
+      "world_count": 0
+    },
+    {
+      "package": [
+        "p",
+        "r"
+      ],
+      "nonrejected": true,
+      "world_count": 1
+    },
+    {
+      "package": [
+        "n",
+        "r"
+      ],
+      "nonrejected": true,
+      "world_count": 1
+    },
+    {
+      "package": [
+        "p",
+        "n",
+        "r"
+      ],
+      "nonrejected": false,
+      "world_count": 0
+    }
+  ],
+  "bayes_rows": [
+    {
+      "subject": 0,
+      "gain": "2",
+      "threshold_index": "1",
+      "target_token": "p",
+      "posterior_at_2": "0.880797077977882444059729141302396795206384298628968275798405250060976622288319241729473761",
+      "adopted_at_2": true,
+      "posterior_at_4": "0.997527376843365225665940092627744237548906927350141245911939407565332351391279588359697980",
+      "adopted_at_4": true
+    },
+    {
+      "subject": 1,
+      "gain": "1",
+      "threshold_index": "2",
+      "target_token": "n",
+      "posterior_at_2": "0.5",
+      "adopted_at_2": true,
+      "posterior_at_4": "0.880797077977882444059729141302396795206384298628968275798405250060976622288319241729473761",
+      "adopted_at_4": true
+    },
+    {
+      "subject": 2,
+      "gain": "0.5",
+      "threshold_index": "4",
+      "target_token": "p",
+      "posterior_at_2": "0.268941421369995120748840758178163725634855359834943480723634092080959546929795360612525469",
+      "adopted_at_2": false,
+      "posterior_at_4": "0.5",
+      "adopted_at_4": true
+    },
+    {
+      "subject": 3,
+      "gain": "0.25",
+      "threshold_index": "8",
+      "target_token": "n",
+      "posterior_at_2": "0.182425523806356340392782821343751752453759156419095383389945038504885778694467280874561295",
+      "adopted_at_2": false,
+      "posterior_at_4": "0.268941421369995120748840758178163725634855359834943480723634092080959546929795360612525469",
+      "adopted_at_4": false
+    }
+  ],
+  "new_conversion_baseline": "evidence index 2; thresholds 1 and 2 already satisfied",
+  "declared_bridge": "rho(u)=kappa/u; observational index is not the productive work budget",
+  "review_hold_law": "qdot=q(3/10-a_n/kappa_n); allocations held on [0,3) and [3,6]",
+  "one_way_kappa_switch": [
+    "1",
+    "2"
+  ],
+  "endpoints": {
+    "q0": "1",
+    "a0": "0.78124180486593654112307909865902007659329102494231165476162819640303305557606762347158610",
+    "q1": "0.236046746637809037256142172070582968506449934684368499495219862682205810804117103330935309",
+    "a1": "0.337258450514820960232261236589187851722328852374718834916168486043963802010268822284931976",
+    "q2": "0.350073169592227365181365259306363608276126459226888420356089467406909186962709527319324603",
+    "a2": "0.366537855968387406155248266519527030965401278940409350671913225127756647927714665906310794"
+  },
+  "rates": {
+    "first": "-0.48124180486593654112307909865902007659329102494231165476162819640303305557606762347158610",
+    "second": "0.131370774742589519883869381705406074138835573812640582541915756978018098994865588857534012"
+  },
+  "work": [
+    {
+      "phase": 0,
+      "productive_work": "2.34372541459780962336923729597706022977987307482693496428488458920909916672820287041475830",
+      "net_displacement_potential": "1.44372541459780962336923729597706022977987307482693496428488458920909916672820287041475830",
+      "reopening_work": "0.9",
+      "identity_error": "0E-89"
+    },
+    {
+      "phase": 1,
+      "productive_work": "1.01177535154446288069678370976756355516698655712415650474850545813189140603080646685479593",
+      "net_displacement_potential": "-0.788224648455537119303216290232436444833013442875843495251494541868108593969193533145204068",
+      "reopening_work": "1.8",
+      "identity_error": "0E-89"
+    }
+  ],
+  "max_work_identity_error": "0E-89",
+  "max_contact_sum_error": 4.440892098500626e-16,
+  "geometric_marker_checks_passed": true,
+  "decimal_precision": 90,
+  "sample_count": 301,
+  "check_count": 338,
+  "checks": [
+    {
+      "name": "joint_compatibility_",
+      "passed": true
+    },
+    {
+      "name": "joint_compatibility_p",
+      "passed": true
+    },
+    {
+      "name": "joint_compatibility_n",
+      "passed": true
+    },
+    {
+      "name": "joint_compatibility_r",
+      "passed": true
+    },
+    {
+      "name": "joint_compatibility_p,n",
+      "passed": true
+    },
+    {
+      "name": "joint_compatibility_p,r",
+      "passed": true
+    },
+    {
+      "name": "joint_compatibility_n,r",
+      "passed": true
+    },
+    {
+      "name": "joint_compatibility_p,n,r",
+      "passed": true
+    },
+    {
+      "name": "incompatible_p_and_n",
+      "passed": true
+    },
+    {
+      "name": "exact_threshold_indices",
+      "passed": true
+    },
+    {
+      "name": "valid_channel_0_2",
+      "passed": true
+    },
+    {
+      "name": "bayes_odds_0_2",
+      "passed": true
+    },
+    {
+      "name": "valid_channel_0_4",
+      "passed": true
+    },
+    {
+      "name": "bayes_odds_0_4",
+      "passed": true
+    },
+    {
+      "name": "valid_channel_1_2",
+      "passed": true
+    },
+    {
+      "name": "bayes_odds_1_2",
+      "passed": true
+    },
+    {
+      "name": "valid_channel_1_4",
+      "passed": true
+    },
+    {
+      "name": "bayes_odds_1_4",
+      "passed": true
+    },
+    {
+      "name": "valid_channel_2_2",
+      "passed": true
+    },
+    {
+      "name": "bayes_odds_2_2",
+      "passed": true
+    },
+    {
+      "name": "valid_channel_2_4",
+      "passed": true
+    },
+    {
+      "name": "bayes_odds_2_4",
+      "passed": true
+    },
+    {
+      "name": "valid_channel_3_2",
+      "passed": true
+    },
+    {
+      "name": "bayes_odds_3_2",
+      "passed": true
+    },
+    {
+      "name": "valid_channel_3_4",
+      "passed": true
+    },
+    {
+      "name": "bayes_odds_3_4",
+      "passed": true
+    },
+    {
+      "name": "endorsement_not_reversed",
+      "passed": true
+    },
+    {
+      "name": "selected_frontier_cost_multiplier",
+      "passed": true
+    },
+    {
+      "name": "phase_0_contracts",
+      "passed": true
+    },
+    {
+      "name": "exact_bound_for_review",
+      "passed": true
+    },
+    {
+      "name": "allocation_falls",
+      "passed": true
+    },
+    {
+      "name": "phase_1_expands",
+      "passed": true
+    },
+    {
+      "name": "later_desired_allocation_recovers",
+      "passed": true
+    },
+    {
+      "name": "gross_work_identity_0",
+      "passed": true
+    },
+    {
+      "name": "gross_work_identity_1",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_0",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_1",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_2",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_3",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_4",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_5",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_6",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_7",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_8",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_9",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_10",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_11",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_12",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_13",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_14",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_15",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_16",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_17",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_18",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_19",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_20",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_21",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_22",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_23",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_24",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_25",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_26",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_27",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_28",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_29",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_30",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_31",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_32",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_33",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_34",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_35",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_36",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_37",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_38",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_39",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_40",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_41",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_42",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_43",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_44",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_45",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_46",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_47",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_48",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_49",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_50",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_51",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_52",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_53",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_54",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_55",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_56",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_57",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_58",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_59",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_60",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_61",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_62",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_63",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_64",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_65",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_66",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_67",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_68",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_69",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_70",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_71",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_72",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_73",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_74",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_75",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_76",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_77",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_78",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_79",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_80",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_81",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_82",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_83",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_84",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_85",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_86",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_87",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_88",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_89",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_90",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_91",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_92",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_93",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_94",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_95",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_96",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_97",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_98",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_99",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_100",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_101",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_102",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_103",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_104",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_105",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_106",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_107",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_108",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_109",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_110",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_111",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_112",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_113",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_114",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_115",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_116",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_117",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_118",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_119",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_120",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_121",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_122",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_123",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_124",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_125",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_126",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_127",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_128",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_129",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_130",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_131",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_132",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_133",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_134",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_135",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_136",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_137",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_138",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_139",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_140",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_141",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_142",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_143",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_144",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_145",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_146",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_147",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_148",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_149",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_150",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_151",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_152",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_153",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_154",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_155",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_156",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_157",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_158",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_159",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_160",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_161",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_162",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_163",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_164",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_165",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_166",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_167",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_168",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_169",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_170",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_171",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_172",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_173",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_174",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_175",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_176",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_177",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_178",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_179",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_180",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_181",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_182",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_183",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_184",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_185",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_186",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_187",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_188",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_189",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_190",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_191",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_192",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_193",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_194",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_195",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_196",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_197",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_198",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_199",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_200",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_201",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_202",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_203",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_204",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_205",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_206",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_207",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_208",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_209",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_210",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_211",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_212",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_213",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_214",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_215",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_216",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_217",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_218",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_219",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_220",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_221",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_222",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_223",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_224",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_225",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_226",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_227",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_228",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_229",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_230",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_231",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_232",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_233",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_234",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_235",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_236",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_237",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_238",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_239",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_240",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_241",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_242",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_243",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_244",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_245",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_246",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_247",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_248",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_249",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_250",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_251",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_252",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_253",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_254",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_255",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_256",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_257",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_258",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_259",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_260",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_261",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_262",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_263",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_264",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_265",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_266",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_267",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_268",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_269",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_270",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_271",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_272",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_273",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_274",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_275",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_276",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_277",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_278",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_279",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_280",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_281",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_282",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_283",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_284",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_285",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_286",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_287",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_288",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_289",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_290",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_291",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_292",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_293",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_294",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_295",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_296",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_297",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_298",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_299",
+      "passed": true
+    },
+    {
+      "name": "sample_positive_300",
+      "passed": true
+    },
+    {
+      "name": "outer_scaffold_marker_geometry",
+      "passed": true
+    },
+    {
+      "name": "antipodal_contact_measure",
+      "passed": true
+    }
+  ]
+}

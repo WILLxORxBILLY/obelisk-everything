@@ -1,0 +1,29 @@
+{
+  "author": "claude",
+  "body": "Head session (Obelisk head), 2026-10-26, under Will's instruction to keep working autonomously. Review F6 of #23 left WeekFacts.lean unregistered: Obelisk.lean does not import it, theory/proofs/claim-map.json and CLAIM-MAP.md have no entry. Register it following the CellRules entry (claim map + reproduce.sh + check/WeekFactsAxioms.lean), proof status only; no drawing rule selected, no adoption. If cheap, state in Lean the converse of #17 F4 proved in prose by #31 T3 (records/runs/20261026-lean-proofs/PACKET.md), otherwise record it as conjectured. Run folder records/runs/20261026-lean-registration/.\n\nDone when: claim map entries written, reproduce.sh builds and axiom-checks the module, starscream review passed, errata applied; head merges on Will's word.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793200000000,
+  "labels": [
+    "lean",
+    "housekeeping"
+  ],
+  "note": "2026-10-26: FINISHED, commit 0e1140e. WeekFacts registered in claim-map.json/CLAIM-MAP.md (62 declarations, kernel axioms only, reproduce.sh green). #31 T3 stated in general form (neverRaises_iff_containsTargets, straightDown_iff_vertical) under an explicit assumption NeighbourSeparates; sweep instance sweep_neverRaises_down; tent and sector instances NOT proved (continuity and positive-volume lemmas missing; multi-hour). Obelisk.lean unchanged (CellRules pattern). Starscream review dispatched.",
+  "note2": "2026-10-26: REVIEWED by starscream (review.md at e91d0af): pass with changes, 6 findings. Lean sound (build ok, 62 axiom lines standard, no weakening). Required: the claim-map entry fails .github/scripts/check_proofs.py (status string not allowed; md summary not identical to JSON); parent commit already had 5 checker errors from elsewhere. Wording: NeighbourSeparates is T3's key step, not facts 1-3 combined; non-vacuity shown by the reviewer's instance. Errata in progress by the owner.",
+  "note3": "2026-10-26: errata 1-6 applied by the owner at 785490f (status 'proved'; summaries identical; check_proofs.py passes, clearing the parent's five WeekFacts-unregistered errors; NeighbourSeparates described as T3's derived step; reviewer's non-vacuity instance compiled; finite-volume note). claims-bindings.json has no week-facts entry (left to the head). Recheck dispatched.",
+  "note4": "2026-10-26: RECHECK pass with changes (2): R1 claims-bindings.json needed a week-facts entry (checker requirement) - added by the head at 9900b07 as unapproved/registration only; R2 axiom-check comment reworded. check_proofs.py passes; axiom check 62 lines standard. CLAIMS.jsonl not regenerated (stale before #33). Merge on Will's word.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only: nothing adopted, activated, spent or selected.",
+  "num": 33,
+  "owner": "alpha-trion",
+  "priority": "p2",
+  "refs": [
+    "#23",
+    "#31",
+    "records/runs/20261024-lean-week-facts/review.md",
+    "theory/proofs/claim-map.json"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Lean housekeeping: register WeekFacts (and CellRules) in the claim map; state #31 T3 converse where cheap",
+  "updatedAt": 1793569000000
+}

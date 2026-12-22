@@ -1,0 +1,87 @@
+{
+  "task": "Geometric/measurement core of fixed-ideal scaffolding",
+  "worker": "02-geometry",
+  "observed_start": "2026-09-20T07:25:44-05:00",
+  "observed_end": "2026-09-20T07:30:57-05:00",
+  "observed_wall_seconds": 313,
+  "budget": {
+    "type": "instruction-level wall-clock and soft token target",
+    "wall_minutes": 70,
+    "soft_token_target": 40000,
+    "diagnostic_threshold_minutes": 55,
+    "diagnostic_triggered": false,
+    "diagnostic_trigger_reason": null,
+    "enforcement_claimed": false
+  },
+  "token_usage": {
+    "input": null,
+    "output": null,
+    "total": null,
+    "availability": "Provider/runtime token counters were not exposed to this worker."
+  },
+  "commands_and_tests": [
+    {
+      "command": "date -Iseconds",
+      "exit_code": 0,
+      "purpose": "Record observed start timestamp."
+    },
+    {
+      "command": "python3 -c \"import sympy; print(sympy.__version__)\"",
+      "exit_code": 1,
+      "purpose": "Check optional symbolic dependency.",
+      "result": "SymPy absent; no installation was needed because checks were implemented with the Python standard library."
+    },
+    {
+      "command": "python3 check_geometry.py",
+      "exit_code": 0,
+      "purpose": "Run seven finite exact/numerical checks and write verification.json.",
+      "result": "7/7 passed."
+    },
+    {
+      "command": "python3 check_geometry.py plus REPORT.md structural sanity assertions",
+      "exit_code": 0,
+      "purpose": "Re-run checks after edits; reject carriage-return corruption, malformed target text, or unbalanced display-math delimiters.",
+      "result": "7/7 checks passed; 42 display-math delimiter pairs; no carriage-return control characters."
+    },
+    {
+      "command": "date/datetime timestamp and elapsed-time calculation",
+      "exit_code": 0,
+      "purpose": "Record observed end and wall time."
+    }
+  ],
+  "artifacts_written": [
+    "REPORT.md",
+    "check_geometry.py",
+    "verification.json",
+    "TELEMETRY.json"
+  ],
+  "proof_obligations": {
+    "proved": [
+      "Universal localized nonnegative-weight decrease iff residual-set inclusion modulo null sets.",
+      "Complete positive-weight sign classification for one-sided versus mixed residual changes.",
+      "Opposing-sign positive measurements for mixed set changes.",
+      "Fixed-inner-boundary Reynolds transport formula.",
+      "Universal instantaneous surface-weight sign iff normal velocity is one-signed almost everywhere.",
+      "Exact smooth 3D mixed-motion sphere witness with opposing signs.",
+      "Exact finite right-circular-cone parallel-body volume formula and nonattaining growth/decay trajectories.",
+      "Integrability distinction for divergent last-mile density."
+    ],
+    "refuted": [
+      "One scalar decrease implies residual-set inclusion.",
+      "Mixed inward/outward movement has a measurement-independent aggregate sign.",
+      "Zero aggregate rate implies no local movement.",
+      "Divergent marginal density alone implies infinite total work or arrival time."
+    ],
+    "open": [
+      "Author-ratified semantic metric, base measure, and admissible measurement family.",
+      "Application-specific belief-to-surface dynamics and empirical calibration.",
+      "Operational measurement of semantic resolution without conflating it with correctness or confidence."
+    ]
+  },
+  "blockers": [],
+  "scope_limits": [
+    "Runnable checks are not a proof-assistant certificate.",
+    "No empirical validation is claimed.",
+    "No metric or causal law is selected on the author's behalf."
+  ]
+}

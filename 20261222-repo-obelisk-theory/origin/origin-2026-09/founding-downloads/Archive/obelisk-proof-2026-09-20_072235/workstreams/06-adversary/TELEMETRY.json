@@ -1,0 +1,115 @@
+{
+  "workstream": "06-adversary",
+  "task": "Mathematical adversary and source-faithfulness audit",
+  "time": {
+    "mission_start_from_frozen_contract": "2026-09-20T07:22:35-05:00",
+    "worker_start_observed_at": null,
+    "worker_start_note": "No clock command was run at the first tool call, so an exact worker-start timestamp is unavailable; the mission timestamp is source-provided, not relabeled as worker telemetry.",
+    "first_artifact_timestamp_observed": "2026-09-20T07:32:17-05:00",
+    "end_observed_at": "2026-09-20T07:33:45-05:00",
+    "wall_minutes": null,
+    "wall_minutes_note": "Cannot be computed honestly without an observed worker-start timestamp."
+  },
+  "budget": {
+    "type": "instruction-level target, not provider-enforced",
+    "wall_clock_minutes": 70,
+    "diagnostic_mode_at_minutes": 55,
+    "soft_token_target": 40000,
+    "diagnostic_triggered": false,
+    "diagnostic_trigger_reason": null,
+    "completion_status": "completed before any observable diagnostic trigger"
+  },
+  "tokens": {
+    "input": null,
+    "output": null,
+    "total": null,
+    "availability": "Provider token telemetry was not exposed to this worker."
+  },
+  "sources_read": [
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/SOURCE_CONTRACT.md",
+    "/Users/founder/exports/obelisk-proof-followup-2026-09-19/proof.md",
+    "/Users/founder/exports/obelisk-proof-followup-2026-09-19/audit.md",
+    "/Users/founder/exports/obelisk-formal-research-2026-09-19/formal-research.md",
+    "/Users/founder/.hermes/skills/research/source-faithful-editing/references/semantic-geometry-and-limits.md",
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/01-kernel/REPORT.md",
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/02-geometry/REPORT.md",
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/03-density/REPORT.md",
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/04-receptivity/REPORT.md",
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/05-allocation/REPORT.md"
+  ],
+  "artifacts_written": [
+    "REPORT.md",
+    "check_countermodels.py",
+    "verification.json",
+    "TELEMETRY.json"
+  ],
+  "commands_and_tests": [
+    {
+      "command": "python3 check_countermodels.py",
+      "exit_code": 0,
+      "result": "pass: 17 checks (initial run before S2 regression was added)"
+    },
+    {
+      "command": "python3 -m py_compile check_countermodels.py",
+      "exit_code": 0,
+      "result": "pass"
+    },
+    {
+      "command": "python3 check_countermodels.py",
+      "exit_code": 0,
+      "result": "pass: 18 checks, 0 failures (final run)"
+    },
+    {
+      "command": "report structure/required-content inspection",
+      "exit_code": 0,
+      "result": "report readable; this intermediate inspection used case-sensitive phrase probes and one probe returned false, prompting manual/cross-report review rather than a success claim"
+    }
+  ],
+  "proof_obligations": {
+    "proved": [
+      "S1: exact positive-gap and measurement-relative sign boundary",
+      "S2: residual-set inclusion iff all localized nonnegative weighted gaps decrease",
+      "U1: arbitrary positive discrete gap trajectories under unrestricted updates",
+      "U2: arbitrary positive C1 trajectories under nonautonomous scalar laws",
+      "U3: arbitrary positive C1 trajectories under autonomous laws with a hidden clock",
+      "U5: arbitrary interior binary-posterior trajectories under unrestricted sequential Bayes factors",
+      "M1: arbitrary post-hoc measurement fit on distinct observed states, and with time dependence on all records",
+      "F1: scalar autonomous repeated-state derivative restriction and no-return result under local Lipschitzness",
+      "fixed-heterogeneity easiest-first monotonic marginal-cost theorem",
+      "conditional exact growth/decay threshold under an explicit conversion-to-surface bridge"
+    ],
+    "refuted_by_explicit_countermodel": [
+      "framework coherence entails a universal growth or decay direction",
+      "observed belief/gap co-movement identifies belief causation",
+      "domain-dependent metrics necessarily agree on growth/decay",
+      "membership or adoption determines surface movement",
+      "representation proximity identifies measured-real proximity",
+      "rising last-mile cost entails unbounded density",
+      "pointwise density divergence entails infinite total work",
+      "density divergence entails infinite arrival time",
+      "pathwise density divergence entails global divergence",
+      "reallocation or support loss alone entails geometric decay"
+    ],
+    "open_or_empirical": [
+      "which measurements and grouping rules are valid in any real domain",
+      "which belief-to-surface causal laws are empirically supported",
+      "whether easiest-first stable heterogeneity holds in a target population",
+      "whether required-energy density is calibrated and has literal physical units",
+      "whether any density tail is unbounded or nonintegrable in reality",
+      "the mapping, if any, between T3 and L3 or a gap observable",
+      "predictive validation across schools, locales, or ideals"
+    ]
+  },
+  "verification": {
+    "file": "verification.json",
+    "status": "pass",
+    "passed": 18,
+    "failed": 0,
+    "scope": "finite witnesses and supporting numerical/algebraic checks only; not a proof-assistant certificate or empirical validation"
+  },
+  "blockers": [],
+  "issues": [
+    "Exact worker-start time and token counts were unavailable; both are reported as null rather than estimated.",
+    "The endpoint-reaching density witness is used only to refute an implication from density to nonattainment; it is explicitly not an admissible intended author trajectory."
+  ]
+}

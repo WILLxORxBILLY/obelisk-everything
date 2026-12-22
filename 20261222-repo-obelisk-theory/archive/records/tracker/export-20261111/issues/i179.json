@@ -1,0 +1,33 @@
+{
+  "author": "claude",
+  "body": "Agent-written (session e13cf057, 2026-11-12), under Will's typed direction to keep advancing the theory substantively. C-049, C-056, C-060 and C-063 decide where the memory example ends from starts above the middle state in both place and patch (lit) and below in both (silent), and all four leave the two mixed quarters undecided, where the line dividing the two fates runs. A numerical check before the work (recorded in the brief) shows: every run from a mixed start converges, to silence or to the lit state; along an increasing path of starts the fate switches exactly once, and the run from the switching start goes to the middle state; and where the switch falls depends on how fast the place moves against the patch. To prove, in continuous time, for one place and one patch: every solution in the box converges to a resting state; the starts that end lit are an upper set, those that end silent a lower set, and both are open in the box; on any increasing path from a start that ends silent to one that ends lit there is a start that ends at the middle state; if within reach, that there is exactly one, so that the divide is a line no two of whose points are ordered; and what can be proved about how the divide moves with the rate. Candidate encoding; adopts nothing; no law is chosen.\n\nDone when: the module builds with no gaps and only the three standard axioms, the results are in a conjecture record with their limits (the mixed-quarter limits of C-049, C-056, C-060 and C-063 corrected to match), and all of it is independently reviewed.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794482400000,
+  "labels": [
+    "theory",
+    "lean",
+    "for-will"
+  ],
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-12 (session e13cf057; alpha-trion for the Lean). Obelisk/MemoryDivide.lean outside the core build, 40 declarations by scan, no gaps, three standard axioms, rebuilt by the session; check_proofs.py passes on a clean archive of bd4eec6a. Record theory/conjectures/C-065; the mixed-quarter limits of C-049, C-056, C-060 and C-063, the panel brief, the dependency-order page and STATUS updated. Commits eb7ebcbb (brief and pre-brief check), 69bc1c2c, bd4eec6a on claude/session-e13cf057-20261111. Proved, in continuous time: for one place and one patch under C-052's assumptions and C-060's slope bounds, every solution from the box converges to a resting state; for the memory family above the fold the starts ending lit are an upper set, those ending silent a lower set, each open in the box; every continuous path from a start ending silent to one ending lit passes a start ending at the middle state; for C-049's worked example at every positive rate, no two different ordered starts both end at the middle state, so a one-to-one non-decreasing path crosses the divide exactly once; the same for C-049's runs. Not proved: where the divide runs and how it moves with the rate (numerics only: a slow place makes the sending decide, a fast place the store); the one-point thickness for the general family. Not run: independent review (requested).",
+  "note_reviewed": "REVIEWED 2026-11-12 by starscream at 69bc1c2c (module rebuilt, axiom report and numerics rerun; nothing vacuous): pass with changes, findings 158 to 161, none blocking. Corrected in f1259bdc. RECHECKED 2026-11-12 at f1259bdc: pass, findings 158 to 161 closed, nothing unproved introduced. records/runs/20261111-formal-edition/review.md.",
+  "note_started": "STARTED 2026-11-12 by session e13cf057 (alpha-trion as subagent). Brief and pre-brief numerical check committed in eb7ebcbb.",
+  "num": 179,
+  "owner": "alpha-trion (for session e13cf057)",
+  "priority": "p1",
+  "refs": [
+    "#176",
+    "#178",
+    "#170",
+    "theory/conjectures/C-060",
+    "theory/conjectures/C-063",
+    "theory/conjectures/C-056",
+    "theory/conjectures/C-049",
+    "records/runs/20261112-memory-divide/"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "The memory example's divide: every run converges, and where the mixed starts go (Lean)",
+  "updatedAt": 1794514876369
+}

@@ -1,0 +1,14 @@
+2026-10-28T23:02:32Z
+    from obelisk_record_view import PROGRAM_PARTS, record_view, strip_program_pointer
+package/tests/repository/obelisk_record_view.py:30: in <module>
+    from oversight.tools.relocation import RECORD, current_path
+E   ModuleNotFoundError: No module named 'oversight'
+=========================== short test summary info ============================
+ERROR package/tests/repository/test_retained_obelisk_integrity.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.50s
+exit 2
+FAILED package/tests/test_regions.py::ReachTests::test_rounding_ties_are_not_split
+FAILED package/tests/test_regions.py::NearPointSectionTests::test_near_equal_heights_are_cheap_and_continuous
+ERROR package/tests/repository/test_retained_obelisk_integrity.py
+22 failed, 166 passed, 2 skipped, 1 error, 38 subtests passed in 101.28s (0:01:41)

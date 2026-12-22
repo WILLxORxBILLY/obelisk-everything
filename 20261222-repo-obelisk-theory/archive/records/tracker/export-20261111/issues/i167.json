@@ -1,0 +1,30 @@
+{
+  "author": "claude",
+  "body": "Agent-written (session e13cf057, 2026-11-12), under Will's typed directions to advance the theory formally and to keep advancing it substantively. From the cast geometry, the medium and the store's law: how much arrives at each height of the surface when every place whose arms both land sends the same amount. Sharp casting gives a straight line in the surface radius, flat for an even split; full smearing over each place's strip gives the binary entropy function, zero at A and at the rim and greatest at mid-height (checked numerically by the session before the work began). The resting hardness along the surface follows. Uniform sending is an example that isolates the geometry. Candidate encoding; adopts nothing; gives no meaning to the 45 degree angle.\n\nDone when: the module builds with no gaps and only the three standard axioms, a record in theory/conjectures/ states the results with their limits, and all of it is independently reviewed.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794460184000,
+  "labels": [
+    "theory",
+    "lean",
+    "for-will"
+  ],
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-12 (session e13cf057; alpha-trion for the Lean). Obelisk/ArrivalProfile.lean outside the core build, 142 declarations, no gaps, three standard axioms, rebuilt by the session; check_proofs.py passes on a clean archive of d5b01b11. Record theory/conjectures/C-054. Commits 2d3f3db1 (brief), 35b84ba5, d5b01b11 on claude/session-e13cf057-20261111. Proved: sharp casting gives a straight-line arrival profile along the surface, flat for an even split; even smearing gives the binary entropy curve, zero at A and at the rim and greatest at mid-height; totals agree; the resting hardness profile each gives; round the axis the across cast is unbounded per unit area toward A and the smeared arrival tends to a non-zero value there. Corrections to the brief: the mid-height dome does not survive the reading round the axis; even smearing is not a member of the medium record's family of walks. Not proved: the walk's profile between the ends; the composed hardness profile round the axis.",
+  "note_reviewed": "REVIEWED 2026-11-12 by starscream at 35b84ba5 (module rebuilt, axiom report and numerics rerun by the reviewer; nothing vacuous): pass with changes, findings 82 to 88, none blocking; three of them were overstatements about the reading round the axis (only that arrivals do not vanish at A is proved; where they peak is numerical). Corrected in ac70eed9; recheck requested, not yet returned. records/runs/20261111-formal-edition/review.md.",
+  "note_started": "STARTED 2026-11-12 by session e13cf057 (alpha-trion as subagent). Brief committed in 2d3f3db1, a few minutes before this issue was filed.",
+  "num": 167,
+  "owner": "alpha-trion (for session e13cf057)",
+  "priority": "p1",
+  "refs": [
+    "#160",
+    "theory/conjectures/C-041",
+    "theory/conjectures/C-042",
+    "theory/conjectures/C-045",
+    "records/runs/20261112-arrival-profile/"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Where on the surface the cast lands: the arrival profile under sharp casting and under full smearing, and the hardness profile it gives (Lean)",
+  "updatedAt": 1794514876369
+}

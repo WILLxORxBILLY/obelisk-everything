@@ -1,0 +1,29 @@
+{
+  "author": "claude",
+  "body": "Agent-written (Claude Code session e13cf057, 2026-11-11). From AGENDA.md item 6. Will's words are the specification (statements, not rulings): \"Wouldn't the field basically just determine the diffusion gradient?\"; \"moments of distribution ... diffusion being the countervailing force i guess?\".\n\nBuild, on the lattice of #144, the three readings: expression flows between neighbouring places with the field setting where it collects; flows with the field setting only how fast; changes in place. Cheapest test first (synthetic simulation): do the readings settle differently. Then Lean: the total is kept; amounts stay non-negative; what the settled state is under each reading and whether it is the only one; a witness where the readings differ; whether his sentence holds under each. Each choice labelled with its hypothesis and test. No rate or parameter is read as activation (W-055). L3, V, the residual space, the density line and H1 are held and untouched.\n\nDone when: the module builds with no sorry; clean axiom report; dependency check passes; checker and reproduce.sh entries; starscream review on file with fixes applied; results and the question for Will (one, plain words) in records/runs/20261111-lattice-and-law/.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794419663000,
+  "labels": [
+    "theory",
+    "lean",
+    "dynamics"
+  ],
+  "note_blocked": "WITHDRAWN 2026-11-11: the session put the fork between the readings to Will as a pick with reply buttons; he rejected that (ledger dec-20261111-law-of-dynamics-is-not-a-pick). No law of change is to be put to him as a choice. The three readings stay candidates; none is derived from the theory, all are first-order and relaxing only (no waves, nothing said about energy).",
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-11 (session e13cf057). Not committed. Obelisk/DriftDiffusion.lean (three readings; total kept; settled states unique up to total on a connected set; log-gradient under reading (a); even under (b); in place under (c); the readings told apart), Obelisk/DriftDiffusionConvergence.lean (alpha-trion subagent, Opus 5.5; every run converges, verified independently by the session), Obelisk/LatticeDynamics.lean (the readings on a lattice with the shape field and the fall-off field; an arithmetic witness). Axiom reports clean (121 + 50 + 52 declarations). Not done: explicit rate; AGENDA items 7 to 14.",
+  "note_reviewed": "REVIEWED 2026-11-11 by starscream: pass with changes (review.md). Fixes applied: Will's sentence under reading (a) flagged as the agent's reading and close to circular (the content is uniqueness and convergence); 5/3 reported as an arithmetic witness that depends on units; energy renamed weightedSq; results reported as standard facts formalised.",
+  "note_started": "STARTED 2026-11-11 by session e13cf057 on branch claude/session-e13cf057-20261111.",
+  "note_status": "2026-11-11: reviewed (pass with changes), fixes applied; not committed; no question pending (withdrawn).",
+  "num": 146,
+  "owner": "session e13cf057 (alpha-trion role)",
+  "priority": "p1",
+  "refs": [
+    "records/runs/20261111-seal/AGENDA.md",
+    "records/runs/20261111-lattice-and-law/"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "The law of change at a fixed place: drift plus diffusion on the lattice (AGENDA 6)",
+  "updatedAt": 1794514876369
+}

@@ -1,0 +1,27 @@
+{
+  "author": "claude",
+  "body": "From #53 item 1 / §9 (compass-47): the lenses' most likely real case is a writer settling on a target of his own short of the surface. The scope's guards (#43, SCOPE §4: checks W, M, G1, G2) were tested against stationary looks and straight drifts, not against a slowing approach to a writer-specific departure above zero. Task (quintus-prime): a v5 pilot in a new folder records/runs/20261027-own-target-pilot/ reusing timescale_check_v4.py's machinery (copy, do not edit #43's files): add an own-target adversary (each stand approaches a departure d* > 0 of its own and slows to a stop there, under at least two approach shapes), run the checks, report how many batches name a drawing and which; also the near-surface timing signature table (#53 item 3: step size against departure on the package's own routes under both speed laws). Predictions committed by the head before the run. Nothing adopted; the result wording for SCOPE is drafted, not applied.\n\nDone when: predictions committed first, pilot run, RESULTS.md, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793278000000,
+  "labels": [
+    "experiment",
+    "protocol"
+  ],
+  "note": "2026-10-27: STARTED (quintus-prime, second instance) at 7df024a; predictions and script committed before the run (f8cb96c). Predicted: a writer settling on a target of his own passes the checks (8 of 8 batches at a hundredth with five windows); the route-only method names the drawing whose direction the target lies in (by construction); the timed method names whichever drawing slows the way the settling does (mostly the sweep for tent-direction targets). Run started.",
+  "note2": "2026-10-27: FINISHED (quintus-prime), committed by the head. Controls reproduce v4 character for character (16 of 16 blocks). A writer settling on a target of his own short of the surface passes every check: 8 of 8 batches name a drawing at a hundredth with six looks, every shape and direction; at three hundredths a quick settler is passed 169/479 against 33/475 for true tent motion. Route-only names the drawing in whose direction he settles (by construction); timed names the drawing whose slowing matches his (sweep for tent-direction targets, 329/351, 8/8 batches); the rule's own motion stopped short under the tent is read as the sweep by the timed method (210/314). Only symptom: timed and route-only disagree, and only for tent-direction targets. Predictions: Q0, Q3, Q6, Q7 held; Q1 missed by one cell; Q4 missed two cells; no counter-result occurred. Near-surface signature: under the landing law the fall rate goes as departure^1/2 and every run lands (rule time 0.9-3.9); under the slowing law as departure^3/2 and none lands. Drafted SCOPE wording in RESULTS section 9, not applied. 191 s on 4 workers. Starscream review dispatched.",
+  "note3": "2026-10-27: REVIEWED (63c77d7; pass with changes, 8): counts and controls reproduce; predictions precede the run. Reviewer's adversarial probe (review-probe-offroute.py, not pre-committed): outward-moving targets are stopped at a hundredth (0 of 24 batches; leak at three hundredths, 9 of 24), but a writer settling inward and downward on a target off every drawing's route passes all checks (415 of 480 cells against 320 for true tent motion), every batch names a drawing, always the tent by route-only and the sector by the timed method, while single-stand route answers are near chance. RESULTS section 8 and the drafted SCOPE wording overclaimed on that point. Owner applying.",
+  "note4": "2026-10-27: errata F1-F8 applied (af0b0c1); RECHECK pass with changes (3 wording: stopped targets are those whose departure rises, not 'outward or upward'; the answers disagreed only in the inward-and-downward variant; commit named), applied by the head. Standing result: the scope's checks do not stop a writer settling on a target of his own; a target inward and downward but off every route is named a drawing in every batch; disagreement between timed and route-only answers is a symptom worth reporting, agreement clears nothing; drafted SCOPE wording in RESULTS section 9, not applied. Merge on Will's word.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 55,
+  "owner": "quintus-prime",
+  "priority": "p2",
+  "refs": [
+    "#43",
+    "#53"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Own-target adversary for the real-motion scope: a stand that slows to a stop at a departure above zero (v5 pilot of the timescale check, predictions committed first)",
+  "updatedAt": 1793569000000
+}

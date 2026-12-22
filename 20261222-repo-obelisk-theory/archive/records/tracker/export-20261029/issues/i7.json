@@ -1,0 +1,26 @@
+{
+  "author": "claude",
+  "body": "TC-020 (Will, 2026-10-22) makes the cell the unit, with height and azimuth free between moments. The synthetic worlds (package/src/obelisk/worlds/planted.py, sorting.py) build fixed rays per content and move only departure, and the viewer (package/viewer/src/app.js) fixes height and direction per expression and gates presence on activation > 0.04. All are marked as superseded viewer/world choices in the docstrings; none can represent height change, azimuth change or A-ray motion.\n\nDone when: the planted world and the viewer accept a per-record (height, direction, departure) per cell, the viewer check of FINDINGS §8 (path (a) down an A-ray: interior share flat, gap moving; path (b) at fixed distance from A: share rising) runs, and the sorting world's 'cell' vocabulary is disambiguated from the theory's. Not a theory change; D13 (activation-0 presence) stays open and the 0.04 gate stays a viewer choice.",
+  "branch": "claude/worlds-viewer-cells-bfbf0b",
+  "comments": 6,
+  "createdAt": 1792696000000,
+  "labels": [
+    "software",
+    "viewer",
+    "worlds"
+  ],
+  "num": 7,
+  "owner": "ratchet",
+  "priority": "p2",
+  "refs": [
+    "TC-020",
+    "package/src/obelisk/worlds/planted.py",
+    "package/src/obelisk/worlds/sorting.py",
+    "package/viewer/src/app.js",
+    "records/runs/20261022-what-occupies/FINDINGS.md §8"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Worlds and viewer: support free height and azimuth per cell (post-TC-020)",
+  "updatedAt": 1792724400000
+}

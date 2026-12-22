@@ -1,0 +1,56 @@
+ObeliskRepair.lean:184:2: error: Tactic `decide` failed for proposition
+  0 < 1 / 2
+because its `Decidable` instance
+  Rat.instDecidableLt 0 (1 / 2)
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `decEq`, `instDecidableEqBool`, `instDecidableEqNat`, `Bool.decEq`, `Int.decEq`, `Int.decLt`, `Int.decNonneg`, `Int.instDecidableEq`, `Nat.decEq`, and `Rat.instDecidableLt`, reduction got stuck at the `Decidable` instance
+  match Rat.blt 0 (1 / 2), true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+ObeliskRepair.lean:281:2: error: Tactic `decide` failed for proposition
+  traceValues rationalSignedMechanism [RatAction.inward, RatAction.outward, RatAction.pause] initialGap = [4, 2, 3, 3]
+because its `Decidable` instance
+  instDecidableEqList
+    (traceValues rationalSignedMechanism [RatAction.inward, RatAction.outward, RatAction.pause] initialGap) [4, 2, 3, 3]
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `decEq`, `instDecidableEqList`, `instDecidableEqNat`, `instDecidableEqRat`, `Int.decEq`, `Int.instDecidableEq`, `List.hasDecEq`, `Nat.decEq`, and `instDecidableEqRat.decEq`, reduction got stuck at the `Decidable` instance
+  match (initialGap.gap.mul (1 / 2)).num, ↑2 with
+  | Int.ofNat a, Int.ofNat b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯
+  | Int.ofNat a, Int.negSucc a_1 => isFalse ⋯
+  | Int.negSucc a, Int.ofNat a_1 => isFalse ⋯
+  | Int.negSucc a, Int.negSucc b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯
+ObeliskRepair.lean:339:0: error: Aborting evaluation since the expression depends on the 'sorry' axiom, which can lead to runtime instability and crashes.
+
+To attempt to evaluate anyway despite the risks, use the '#eval!' command.
+'ObeliskRepair.original_active_impossible' does not depend on any axioms
+'ObeliskRepair.original_update_is_always_fixed' does not depend on any axioms
+'ObeliskRepair.original_dichotomy_collapses' does not depend on any axioms
+'ObeliskRepair.original_active_result_is_vacuous' does not depend on any axioms
+'ObeliskRepair.update_excludes_ideal' does not depend on any axioms
+'ObeliskRepair.update_positive' does not depend on any axioms
+'ObeliskRepair.inward_strictly_decreases_measure' does not depend on any axioms
+'ObeliskRepair.outward_strictly_increases_measure' does not depend on any axioms
+'ObeliskRepair.inactive_preserves_measure' does not depend on any axioms
+'ObeliskRepair.run_positive' does not depend on any axioms
+'ObeliskRepair.run_excludes_ideal' does not depend on any axioms
+'ObeliskRepair.rationalSignedMechanism' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ObeliskRepair.rational_inward_gap_decreases' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ObeliskRepair.rational_outward_gap_increases' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ObeliskRepair.rational_pause_gap_fixed' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ObeliskRepair.computed_three_effect_trace' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ObeliskRepair.witness_effects_all_three' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ObeliskRepair.rational_gap_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskRepair.rational_gap_trajectory_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskRepair.rational_gap_trajectory_strictly_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskRepair.thresholdSelect_spec' depends on axioms: [propext]
+'ObeliskRepair.threshold_witness' does not depend on any axioms

@@ -1,0 +1,100 @@
+{
+  "parameters": {
+    "delta": "0.3",
+    "tau": "3",
+    "return_B": "0.4",
+    "lambdas": [
+      "8",
+      "2"
+    ],
+    "kappa_epochs": [
+      "1",
+      "2"
+    ]
+  },
+  "bayes": {
+    "prior_log_odds": "-2",
+    "tempered_log_likelihood_gain_per_evidence_unit": [
+      "2",
+      "1",
+      "1",
+      "0.5",
+      "0.25"
+    ],
+    "adoption_thresholds": [
+      "1",
+      "2",
+      "2",
+      "4",
+      "8"
+    ],
+    "adopted_at_evidence_2": [
+      true,
+      true,
+      true,
+      false,
+      false
+    ],
+    "remaining_incremental_threshold_costs": [
+      "2",
+      "4"
+    ],
+    "normalized_kappa_sequence": [
+      "1",
+      "2"
+    ]
+  },
+  "epochs": [
+    {
+      "n": 0,
+      "q_start": "1",
+      "kappa": "1",
+      "allocation_A": "0.880181106172928873875388613715192922028058822674019331634355",
+      "allocation_B": "0.119818893827071126124611386284807077971941177325980668365645",
+      "net_log_rate": "-0.580181106172928873875388613715192922028058822674019331634355",
+      "q_end": "0.175425063034599101951430802078640797574895765032721014692660"
+    },
+    {
+      "n": 1,
+      "q_start": "0.175425063034599101951430802078640797574895765032721014692660",
+      "kappa": "2",
+      "allocation_A": "0.212359564918654276896221067224191407109283121833573551048814",
+      "allocation_B": "0.787640435081345723103778932775808592890716878166426448951186",
+      "net_log_rate": "0.193820217540672861551889466387904296445358439083213224475593",
+      "q_end": "0.313773884387163785210594213709294836413983348689542340791388"
+    },
+    {
+      "n": 2,
+      "q_start": "0.313773884387163785210594213709294836413983348689542340791388",
+      "kappa": "2",
+      "desired_allocation_A": "0.252946519467152573648416849742863727057644743555135835200414",
+      "desired_allocation_B": "0.747053480532847426351583150257136272942355256444864164799586"
+    }
+  ],
+  "structure": {
+    "beliefs_individually_nonrejected": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "b1_and_b2_jointly_satisfiable": false,
+    "partial_school_labels": [
+      "A",
+      "A",
+      "B",
+      null,
+      "B"
+    ],
+    "max_homothetic_gap_volume_abs_error": 4.440892098500626e-16
+  },
+  "claims_checked": {
+    "initial_progress_q1_lt_q0": true,
+    "reallocation_away_a1_lt_a0": true,
+    "later_gap_expansion_q2_gt_q1": true,
+    "allocation_response_after_expansion_a2_gt_a1": true,
+    "all_endpoint_gaps_positive": true,
+    "antipodal_contact_max_abs_error": 4.440892098500626e-16
+  }
+}

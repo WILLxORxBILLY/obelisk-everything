@@ -1,0 +1,127 @@
+settler76 (tracker #76) mode plan; HEAD 33c82f90a5483fafd4b69c7cddf36902f723211b; predictions.md sha256 MISSING; predictions last committed: NOT COMMITTED; cwd /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/plan76-empty
+interpreter /Library/Developer/CommandLineTools/usr/bin/python3 3.9.6; this file blob 640c9795fb425b984e25216de320470b060d1588; TAU_B 16.769278727174427 TAU_C 3.820551696331936
+  input records/runs/20261027-mixed-populations/mixed74.py blob b297c4d9e4af06fa4ba872f4caddce60eb0f0f02
+  input records/runs/20261027-mixed-populations/results74.json blob c491db55cde4429a904af93e189746a8b0645f79
+  input records/runs/20261027-real-motion-scope-v2/pilot64.py blob e63ac53fca35d00d8c75af62c1854eb3eb9af78c
+  input records/runs/20261027-own-target-pilot/own_target_pilot.py blob ba380d1b36597c4e6c73a0b846aa758fb7513206
+  input records/runs/20261027-real-motion-scope-v2/results.json blob 2f6b2f629a0a0d5babb4ee0900243fdc6183c8a7
+  input records/runs/20261027-real-motion-scope/timescale_check.py blob c41f3545b27d62b52f97290bc51b33a611c6f227
+  input records/runs/20261027-real-motion-scope/timescale_check_v2.py blob 28691f0bb1d4f8a00da7df15c26862e8ad62b0e3
+  input records/runs/20261027-real-motion-scope/timescale_check_v4.py blob fd4496149fce70a0eb6b466e3c87baa76384e7bc
+  input records/runs/20261024-ident-protocol/lik.py blob c94086e7cf8a2196a26cf44cfcc3c88862ce0fd0
+  package/src/obelisk/flow.py blob e95d53385ea6eb571e0125c9be2942e166bf2432
+  package/src/obelisk/regions.py blob 6fff659ebe704bba39d8c3894413a87f3fdc4867
+  package/src/obelisk/polar.py blob d218bc27c52077b4583e5d2f60982eb0e2dce29e
+  package/src/obelisk/cells.py blob d38ca69ad3b97061ff13a48ad431b359b4fdc794
+  package/src/obelisk/geometry.py blob bfa15e79a74705b54721d3e7c8393cfcbe3d05da
+  package/src/obelisk/worlds/flow_world.py blob f2e499c779e52bb0fc5468ef9b4da5a608c118cf
+  obelisk.flow resolves to /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/package/src/obelisk/flow.py
+  sector cache /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/records/runs/20261027-ident-test-v5/work/sector_cache.json git hash-object 5ec09901ab5199ccddd8946c2c515a40c839dfb9
+  uncommitted in the inputs and the run folder: ?? records/runs/20261027-settler-test/
+planning stands 600 (keys plan76), wall 160 s (1.07 s per stand per worker)
+
+Per world, on its own: passing PS; among passing: three kept windows; settler-like (either / by b / by c); Delta_b and Delta_c at 10/50/90%; route worlds by first-held look (passing, settler-like):
+  mover|tent           pass 184/600 (30.7%)  nw3 142  settler-like 2 (1.1%) b 1 c 1  nw3-only 1/142 (0.7%)  db ['-1.4', '2.1', '6.5'] dc ['0.0', '0.0', '1.1']
+  mover|sector         pass 248/600 (41.3%)  nw3 246  settler-like 15 (6.0%) b 7 c 10  nw3-only 15/246 (6.1%)  db ['-0.0', '2.9', '9.0'] dc ['0.0', '0.0', '2.1']
+  mover|sweep          pass 586/600 (97.7%)  nw3 428  settler-like 15 (2.6%) b 14 c 1  nw3-only 12/428 (2.8%)  db ['-4.4', '1.5', '9.0'] dc ['0.0', '0.0', '0.8']
+  chord_truth|tent     pass 399/600 (66.5%)  nw3 399  settler-like 337 (84.5%) b 234 c 323  nw3-only 337/399 (84.5%)  db ['8.3', '18.9', '46.9'] dc ['2.4', '9.1', '25.6']
+  chord_truth|sector   pass 382/600 (63.7%)  nw3 382  settler-like 184 (48.2%) b 66 c 175  nw3-only 184/382 (48.2%)  db ['2.9', '8.8', '20.6'] dc ['0.1', '3.4', '11.6']
+  chord_truth|sweep    pass 405/600 (67.5%)  nw3 405  settler-like 232 (57.3%) b 77 c 217  nw3-only 232/405 (57.3%)  db ['4.2', '10.1', '19.7'] dc ['1.0', '4.1', '9.9']
+  route_truth|tent     pass 233/600 (38.8%)  nw3 233  settler-like 203 (87.1%) b 140 c 203  nw3-only 203/233 (87.1%)  db ['4.7', '22.6', '73.1'] dc ['2.0', '21.8', '73.1']  held {"1": [41, 41], "2": [96, 96], "3": [77, 66], "none": [19, 0]}
+  route_truth|sector   pass 285/600 (47.5%)  nw3 285  settler-like 130 (45.6%) b 96 c 126  nw3-only 130/285 (45.6%)  db ['0.5', '7.6', '62.6'] dc ['0.0', '1.8', '63.4']  held {"1": [12, 12], "2": [52, 51], "3": [78, 59], "none": [143, 8]}
+  route_truth|sweep    pass 507/600 (84.5%)  nw3 500  settler-like 376 (74.2%) b 340 c 374  nw3-only 374/500 (74.8%)  db ['0.6', '44.1', '177.5'] dc ['0.0', '40.5', '175.0']  held {"1": [145, 145], "2": [169, 165], "3": [89, 65], "none": [104, 1]}
+  chord_random         pass 385/600 (64.2%)  nw3 385  settler-like 289 (75.1%) b 199 c 212  nw3-only 289/385 (75.1%)  db ['6.1', '17.3', '60.9'] dc ['0.3', '4.1', '12.0']
+  decel                pass 77/600 (12.8%)  nw3 76  settler-like 68 (88.3%) b 21 c 67  nw3-only 68/76 (89.5%)  db ['8.1', '13.5', '19.5'] dc ['3.2', '9.5', '13.5']
+
+Planning populations (stands resampled with replacement from the planning stands; per truth: named, timed error %, R_set flagged %, error after drop %, no answer after drop %):
+  N20 chord_to_tent   0.00  tent: 193 et 0.0 set 0.0 drop-et 0.0 none 0.5 | sector: 197 et 0.0 set 0.5 drop-et 0.0 none 0.0 | sweep: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0
+  N20 chord_to_tent   0.25  tent: 199 et 13.1 set 59.3 drop-et 2.7 none 7.5 | sector: 199 et 2.0 set 57.8 drop-et 0.0 none 2.0 | sweep: 200 et 0.0 set 16.5 drop-et 0.0 none 0.0
+  N20 chord_to_tent   0.50  tent: 200 et 43.0 set 96.5 drop-et 11.4 none 16.5 | sector: 200 et 11.0 set 96.5 drop-et 0.5 none 7.0 | sweep: 200 et 0.0 set 91.5 drop-et 0.0 none 0.0
+  N20 chord_to_tent   0.75  tent: 200 et 71.0 set 99.5 drop-et 34.6 none 35.0 | sector: 200 et 54.0 set 99.5 drop-et 11.9 none 28.5 | sweep: 200 et 0.0 set 99.5 drop-et 0.5 none 0.0
+  N20 chord_to_tent   1.00  tent: 200 et 96.5 set 100.0 drop-et 93.5 none 69.0 | sector: 200 et 99.5 set 100.0 drop-et 93.5 none 69.0 | sweep: 200 et 4.0 set 100.0 drop-et 12.9 none 69.0
+  N20 chord_to_sector 0.00  tent: 193 et 0.0 set 0.0 drop-et 0.0 none 0.5 | sector: 197 et 0.0 set 0.5 drop-et 0.0 none 0.0 | sweep: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0
+  N20 chord_to_sector 0.25  tent: 199 et 53.3 set 13.6 drop-et 34.4 none 3.5 | sector: 199 et 0.0 set 17.6 drop-et 0.0 none 0.5 | sweep: 200 et 1.0 set 2.0 drop-et 1.0 none 0.0
+  N20 chord_to_sector 0.50  tent: 200 et 93.0 set 54.5 drop-et 75.6 none 1.5 | sector: 200 et 0.0 set 54.5 drop-et 0.0 none 0.0 | sweep: 200 et 29.0 set 38.5 drop-et 11.5 none 0.0
+  N20 chord_to_sector 0.75  tent: 200 et 100.0 set 79.5 drop-et 95.9 none 3.0 | sector: 200 et 0.0 set 80.0 drop-et 0.0 none 2.5 | sweep: 200 et 90.0 set 73.0 drop-et 69.5 none 0.0
+  N20 chord_to_sector 1.00  tent: 200 et 100.0 set 91.0 drop-et 100.0 none 2.0 | sector: 200 et 0.0 set 91.0 drop-et 0.0 none 2.0 | sweep: 200 et 100.0 set 91.0 drop-et 100.0 none 2.0
+  N20 chord_to_sweep  0.00  tent: 193 et 0.0 set 0.0 drop-et 0.0 none 0.5 | sector: 197 et 0.0 set 0.5 drop-et 0.0 none 0.0 | sweep: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0
+  N20 chord_to_sweep  0.25  tent: 199 et 65.8 set 28.1 drop-et 35.6 none 4.0 | sector: 199 et 8.5 set 24.6 drop-et 2.5 none 1.0 | sweep: 200 et 0.0 set 4.5 drop-et 0.0 none 0.0
+  N20 chord_to_sweep  0.50  tent: 200 et 96.0 set 72.0 drop-et 73.5 none 2.0 | sector: 200 et 54.5 set 71.5 drop-et 26.1 none 0.5 | sweep: 200 et 0.0 set 57.5 drop-et 0.0 none 0.0
+  N20 chord_to_sweep  0.75  tent: 200 et 100.0 set 92.0 drop-et 93.3 none 2.5 | sector: 200 et 94.5 set 91.5 drop-et 76.8 none 3.0 | sweep: 200 et 0.0 set 89.5 drop-et 0.0 none 0.0
+  N20 chord_to_sweep  1.00  tent: 200 et 100.0 set 98.0 drop-et 100.0 none 4.0 | sector: 200 et 100.0 set 98.0 drop-et 100.0 none 4.0 | sweep: 200 et 0.0 set 98.0 drop-et 0.0 none 4.0
+  N20 route_to_tent   0.00  tent: 193 et 0.0 set 0.0 drop-et 0.0 none 0.5 | sector: 197 et 0.0 set 0.5 drop-et 0.0 none 0.0 | sweep: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0
+  N20 route_to_tent   0.25  tent: 195 et 11.3 set 21.5 drop-et 0.0 none 10.8 | sector: 198 et 0.5 set 23.7 drop-et 0.5 none 1.5 | sweep: 200 et 0.0 set 3.5 drop-et 0.0 none 0.0
+  N20 route_to_tent   0.50  tent: 199 et 29.1 set 72.4 drop-et 0.0 none 25.6 | sector: 199 et 7.5 set 72.9 drop-et 1.7 none 13.1 | sweep: 200 et 0.0 set 47.0 drop-et 0.0 none 0.0
+  N20 route_to_tent   0.75  tent: 199 et 57.8 set 92.5 drop-et 0.0 none 63.3 | sector: 198 et 39.9 set 94.4 drop-et 19.8 none 54.0 | sweep: 200 et 1.5 set 89.0 drop-et 3.0 none 0.0
+  N20 route_to_tent   1.00  tent: 199 et 77.4 set 99.5 drop-et 0.0 none 95.5 | sector: 199 et 98.5 set 99.5 drop-et 100.0 none 95.5 | sweep: 199 et 24.1 set 99.5 drop-et 100.0 none 95.5
+  N20 route_to_sector 0.00  tent: 193 et 0.0 set 0.0 drop-et 0.0 none 0.5 | sector: 197 et 0.0 set 0.5 drop-et 0.0 none 0.0 | sweep: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0
+  N20 route_to_sector 0.25  tent: 197 et 47.7 set 5.6 drop-et 28.2 none 4.6 | sector: 198 et 0.0 set 7.6 drop-et 0.0 none 0.5 | sweep: 200 et 0.0 set 0.5 drop-et 0.0 none 0.0
+  N20 route_to_sector 0.50  tent: 200 et 84.5 set 29.5 drop-et 65.6 none 4.0 | sector: 198 et 0.0 set 32.8 drop-et 0.0 none 1.0 | sweep: 200 et 22.0 set 16.0 drop-et 17.0 none 0.0
+  N20 route_to_sector 0.75  tent: 199 et 99.0 set 58.8 drop-et 91.1 none 4.0 | sector: 199 et 0.0 set 58.8 drop-et 0.0 none 3.5 | sweep: 200 et 82.0 set 43.5 drop-et 71.5 none 0.0
+  N20 route_to_sector 1.00  tent: 200 et 100.0 set 75.5 drop-et 100.0 none 9.0 | sector: 200 et 0.0 set 75.5 drop-et 0.0 none 9.0 | sweep: 200 et 100.0 set 75.5 drop-et 100.0 none 9.0
+  N20 route_to_sweep  0.00  tent: 193 et 0.0 set 0.0 drop-et 0.0 none 0.5 | sector: 197 et 0.0 set 0.5 drop-et 0.0 none 0.0 | sweep: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0
+  N20 route_to_sweep  0.25  tent: 200 et 95.0 set 61.5 drop-et 39.5 none 5.0 | sector: 200 et 31.0 set 59.5 drop-et 6.2 none 2.5 | sweep: 200 et 0.0 set 18.5 drop-et 0.0 none 0.0
+  N20 route_to_sweep  0.50  tent: 200 et 100.0 set 96.5 drop-et 77.1 none 6.0 | sector: 200 et 88.0 set 96.5 drop-et 33.7 none 5.0 | sweep: 200 et 0.0 set 93.0 drop-et 0.0 none 0.0
+  N20 route_to_sweep  0.75  tent: 200 et 100.0 set 100.0 drop-et 96.0 none 11.5 | sector: 200 et 100.0 set 100.0 drop-et 83.2 none 8.0 | sweep: 200 et 0.0 set 100.0 drop-et 0.0 none 0.0
+  N20 route_to_sweep  1.00  tent: 200 et 100.0 set 100.0 drop-et 100.0 none 14.5 | sector: 200 et 100.0 set 100.0 drop-et 100.0 none 14.5 | sweep: 200 et 0.0 set 100.0 drop-et 0.0 none 14.5
+  N20 chord_random    0.00  tent: 193 et 0.0 set 0.0 drop-et 0.0 none 0.5 | sector: 197 et 0.0 set 0.5 drop-et 0.0 none 0.0 | sweep: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0
+  N20 chord_random    0.25  tent: 198 et 30.3 set 42.4 drop-et 8.0 none 5.1 | sector: 200 et 1.5 set 43.5 drop-et 0.0 none 1.5 | sweep: 200 et 0.0 set 10.5 drop-et 0.0 none 0.0
+  N20 chord_random    0.50  tent: 200 et 56.5 set 89.0 drop-et 25.1 none 10.5 | sector: 200 et 6.0 set 88.0 drop-et 1.0 none 4.0 | sweep: 200 et 1.5 set 80.5 drop-et 0.0 none 0.0
+  N20 chord_random    0.75  tent: 200 et 79.0 set 98.0 drop-et 53.3 none 17.5 | sector: 200 et 19.5 set 97.0 drop-et 7.2 none 17.0 | sweep: 200 et 15.5 set 96.5 drop-et 3.0 none 0.0
+  N20 chord_random    1.00  tent: 200 et 99.0 set 100.0 drop-et 98.3 none 39.5 | sector: 200 et 38.0 set 100.0 drop-et 38.0 none 39.5 | sweep: 200 et 63.0 set 100.0 drop-et 63.6 none 39.5
+  N20 route_random    0.00  tent: 193 et 0.0 set 0.0 drop-et 0.0 none 0.5 | sector: 197 et 0.0 set 0.5 drop-et 0.0 none 0.0 | sweep: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0
+  N20 route_random    0.25  tent: 200 et 43.5 set 23.0 drop-et 18.0 none 5.5 | sector: 200 et 4.5 set 23.5 drop-et 1.0 none 2.0 | sweep: 200 et 0.0 set 4.0 drop-et 0.0 none 0.0
+  N20 route_random    0.50  tent: 200 et 73.5 set 74.5 drop-et 39.7 none 8.0 | sector: 200 et 18.5 set 71.5 drop-et 7.8 none 4.0 | sweep: 200 et 1.0 set 55.0 drop-et 1.0 none 0.0
+  N20 route_random    0.75  tent: 200 et 89.0 set 93.0 drop-et 59.0 none 11.0 | sector: 200 et 45.5 set 93.0 drop-et 26.4 none 13.0 | sweep: 200 et 10.0 set 89.0 drop-et 17.0 none 0.0
+  N20 route_random    1.00  tent: 200 et 98.0 set 98.0 drop-et 77.2 none 21.0 | sector: 200 et 72.5 set 98.0 drop-et 60.1 none 21.0 | sweep: 200 et 29.5 set 98.0 drop-et 62.7 none 21.0
+  N20 decel           0.00  tent: 193 et 0.0 set 0.0 drop-et 0.0 none 0.5 | sector: 197 et 0.0 set 0.5 drop-et 0.0 none 0.0 | sweep: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0
+  N20 decel           0.25  tent: 189 et 1.1 set 2.1 drop-et 0.6 none 8.5 | sector: 195 et 0.0 set 5.1 drop-et 0.0 none 0.5 | sweep: 200 et 0.0 set 1.0 drop-et 0.0 none 0.0
+  N20 decel           0.50  tent: 171 et 2.3 set 12.9 drop-et 0.0 none 21.1 | sector: 191 et 0.5 set 14.7 drop-et 0.0 none 13.6 | sweep: 200 et 0.0 set 3.0 drop-et 0.0 none 0.0
+  N20 decel           0.75  tent: 135 et 16.3 set 42.2 drop-et 2.3 none 68.1 | sector: 157 et 1.3 set 44.6 drop-et 0.0 none 54.8 | sweep: 200 et 0.0 set 25.5 drop-et 0.0 none 0.0
+  N20 decel           1.00  tent: 82 et 97.6 set 95.1 drop-et - none 100.0 | sector: 82 et 20.7 set 95.1 drop-et - none 100.0 | sweep: 82 et 81.7 set 95.1 drop-et - none 100.0
+  N40 chord_to_tent   0.00  tent: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0 | sector: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0 | sweep: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0
+  N40 chord_to_tent   0.25  tent: 200 et 2.5 set 91.0 drop-et 0.0 none 0.0 | sector: 200 et 0.0 set 91.0 drop-et 0.0 none 0.0 | sweep: 200 et 0.0 set 70.5 drop-et 0.0 none 0.0
+  N40 chord_to_tent   0.50  tent: 200 et 38.0 set 100.0 drop-et 5.0 none 0.0 | sector: 200 et 2.5 set 100.0 drop-et 0.0 none 0.0 | sweep: 200 et 0.0 set 100.0 drop-et 0.0 none 0.0
+  N40 chord_to_tent   0.75  tent: 200 et 82.0 set 100.0 drop-et 29.8 none 4.5 | sector: 200 et 53.0 set 100.0 drop-et 4.1 none 2.0 | sweep: 200 et 0.0 set 100.0 drop-et 0.0 none 0.0
+  N40 chord_to_tent   1.00  tent: 200 et 100.0 set 100.0 drop-et 92.5 none 20.5 | sector: 200 et 100.0 set 100.0 drop-et 97.5 none 20.5 | sweep: 200 et 0.0 set 100.0 drop-et 10.1 none 20.5
+  N40 chord_to_sector 0.00  tent: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0 | sector: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0 | sweep: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0
+  N40 chord_to_sector 0.25  tent: 200 et 51.5 set 33.5 drop-et 28.0 none 0.0 | sector: 200 et 0.0 set 37.0 drop-et 0.0 none 0.0 | sweep: 200 et 0.0 set 9.0 drop-et 0.0 none 0.0
+  N40 chord_to_sector 0.50  tent: 200 et 97.5 set 79.5 drop-et 81.0 none 0.0 | sector: 200 et 0.0 set 81.0 drop-et 0.0 none 0.0 | sweep: 200 et 21.0 set 71.0 drop-et 6.5 none 0.0
+  N40 chord_to_sector 0.75  tent: 200 et 100.0 set 96.0 drop-et 99.5 none 0.0 | sector: 200 et 0.0 set 96.5 drop-et 0.0 none 0.0 | sweep: 200 et 95.0 set 94.5 drop-et 66.5 none 0.0
+  N40 chord_to_sector 1.00  tent: 200 et 100.0 set 100.0 drop-et 100.0 none 0.0 | sector: 200 et 0.0 set 100.0 drop-et 0.0 none 0.0 | sweep: 200 et 100.0 set 100.0 drop-et 100.0 none 0.0
+  N40 chord_to_sweep  0.00  tent: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0 | sector: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0 | sweep: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0
+  N40 chord_to_sweep  0.25  tent: 200 et 65.5 set 52.0 drop-et 26.5 none 0.0 | sector: 200 et 2.5 set 56.0 drop-et 1.0 none 0.0 | sweep: 200 et 0.0 set 23.5 drop-et 0.0 none 0.0
+  N40 chord_to_sweep  0.50  tent: 200 et 99.0 set 94.0 drop-et 75.5 none 0.0 | sector: 200 et 52.0 set 94.5 drop-et 20.0 none 0.0 | sweep: 200 et 0.0 set 89.5 drop-et 0.0 none 0.0
+  N40 chord_to_sweep  0.75  tent: 200 et 100.0 set 99.5 drop-et 96.5 none 0.0 | sector: 200 et 99.0 set 99.5 drop-et 81.5 none 0.0 | sweep: 200 et 0.0 set 99.0 drop-et 0.0 none 0.0
+  N40 chord_to_sweep  1.00  tent: 200 et 100.0 set 100.0 drop-et 100.0 none 0.0 | sector: 200 et 100.0 set 100.0 drop-et 100.0 none 0.0 | sweep: 200 et 0.0 set 100.0 drop-et 0.0 none 0.0
+  N40 route_to_tent   0.00  tent: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0 | sector: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0 | sweep: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0
+  N40 route_to_tent   0.25  tent: 200 et 4.5 set 53.0 drop-et 0.0 none 0.5 | sector: 200 et 0.0 set 60.5 drop-et 0.0 none 0.0 | sweep: 200 et 0.0 set 24.0 drop-et 0.0 none 0.0
+  N40 route_to_tent   0.50  tent: 200 et 26.0 set 97.0 drop-et 0.5 none 3.0 | sector: 200 et 1.5 set 96.0 drop-et 0.0 none 0.5 | sweep: 200 et 0.0 set 88.0 drop-et 0.0 none 0.0
+  N40 route_to_tent   0.75  tent: 200 et 55.0 set 100.0 drop-et 0.6 none 16.0 | sector: 200 et 29.0 set 100.0 drop-et 10.1 none 10.5 | sweep: 200 et 0.0 set 100.0 drop-et 0.5 none 0.0
+  N40 route_to_tent   1.00  tent: 200 et 78.0 set 100.0 drop-et 0.0 none 70.5 | sector: 200 et 100.0 set 100.0 drop-et 100.0 none 70.5 | sweep: 200 et 22.0 set 100.0 drop-et 100.0 none 70.5
+  N40 route_to_sector 0.00  tent: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0 | sector: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0 | sweep: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0
+  N40 route_to_sector 0.25  tent: 200 et 40.5 set 19.0 drop-et 20.0 none 0.0 | sector: 200 et 0.0 set 25.0 drop-et 0.0 none 0.0 | sweep: 200 et 0.0 set 7.0 drop-et 0.0 none 0.0
+  N40 route_to_sector 0.50  tent: 200 et 93.5 set 67.5 drop-et 72.0 none 0.0 | sector: 200 et 0.0 set 67.5 drop-et 0.0 none 0.0 | sweep: 200 et 17.5 set 43.5 drop-et 12.0 none 0.0
+  N40 route_to_sector 0.75  tent: 200 et 100.0 set 91.5 drop-et 98.5 none 0.0 | sector: 200 et 0.0 set 90.5 drop-et 0.0 none 0.0 | sweep: 200 et 82.5 set 85.0 drop-et 72.5 none 0.0
+  N40 route_to_sector 1.00  tent: 200 et 100.0 set 96.5 drop-et 100.0 none 0.0 | sector: 200 et 0.0 set 96.5 drop-et 0.0 none 0.0 | sweep: 200 et 100.0 set 96.5 drop-et 100.0 none 0.0
+  N40 route_to_sweep  0.00  tent: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0 | sector: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0 | sweep: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0
+  N40 route_to_sweep  0.25  tent: 200 et 99.5 set 92.5 drop-et 38.2 none 0.5 | sector: 200 et 21.5 set 92.5 drop-et 3.0 none 0.0 | sweep: 200 et 0.0 set 67.0 drop-et 0.0 none 0.0
+  N40 route_to_sweep  0.50  tent: 200 et 100.0 set 100.0 drop-et 85.4 none 0.5 | sector: 200 et 93.5 set 100.0 drop-et 29.5 none 0.0 | sweep: 200 et 0.0 set 100.0 drop-et 0.0 none 0.0
+  N40 route_to_sweep  0.75  tent: 200 et 100.0 set 100.0 drop-et 99.5 none 0.0 | sector: 200 et 100.0 set 100.0 drop-et 87.4 none 1.0 | sweep: 200 et 0.0 set 100.0 drop-et 0.0 none 0.0
+  N40 route_to_sweep  1.00  tent: 200 et 100.0 set 100.0 drop-et 100.0 none 0.5 | sector: 200 et 100.0 set 100.0 drop-et 100.0 none 0.5 | sweep: 200 et 0.0 set 100.0 drop-et 0.0 none 0.5
+  N40 chord_random    0.00  tent: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0 | sector: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0 | sweep: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0
+  N40 chord_random    0.25  tent: 200 et 15.0 set 76.0 drop-et 0.5 none 0.0 | sector: 200 et 0.0 set 75.5 drop-et 0.0 none 0.0 | sweep: 200 et 0.0 set 42.5 drop-et 0.0 none 0.0
+  N40 chord_random    0.50  tent: 200 et 51.0 set 99.5 drop-et 8.5 none 0.0 | sector: 200 et 0.5 set 99.5 drop-et 0.0 none 0.0 | sweep: 200 et 0.0 set 98.5 drop-et 0.0 none 0.0
+  N40 chord_random    0.75  tent: 200 et 81.5 set 100.0 drop-et 42.6 none 2.5 | sector: 200 et 9.5 set 100.0 drop-et 2.5 none 0.5 | sweep: 200 et 6.0 set 100.0 drop-et 0.0 none 0.0
+  N40 chord_random    1.00  tent: 200 et 98.5 set 100.0 drop-et 96.9 none 2.0 | sector: 200 et 33.5 set 100.0 drop-et 34.2 none 2.0 | sweep: 200 et 68.0 set 100.0 drop-et 68.9 none 2.0
+  N40 route_random    0.00  tent: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0 | sector: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0 | sweep: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0
+  N40 route_random    0.25  tent: 200 et 38.5 set 53.5 drop-et 5.5 none 0.0 | sector: 200 et 1.0 set 60.0 drop-et 0.0 none 0.0 | sweep: 200 et 0.0 set 28.0 drop-et 0.0 none 0.0
+  N40 route_random    0.50  tent: 200 et 73.0 set 97.5 drop-et 24.1 none 0.5 | sector: 200 et 14.0 set 98.0 drop-et 3.0 none 0.0 | sweep: 200 et 0.0 set 87.5 drop-et 0.5 none 0.0
+  N40 route_random    0.75  tent: 200 et 93.0 set 100.0 drop-et 46.5 none 1.0 | sector: 200 et 41.5 set 100.0 drop-et 19.6 none 0.5 | sweep: 200 et 3.5 set 100.0 drop-et 11.5 none 0.0
+  N40 route_random    1.00  tent: 200 et 98.0 set 100.0 drop-et 74.7 none 3.0 | sector: 200 et 75.5 set 100.0 drop-et 55.7 none 3.0 | sweep: 200 et 26.5 set 100.0 drop-et 69.6 none 3.0
+  N40 decel           0.00  tent: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0 | sector: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0 | sweep: 200 et 0.0 set 0.0 drop-et 0.0 none 0.0
+  N40 decel           0.25  tent: 200 et 0.5 set 4.0 drop-et 0.5 none 0.5 | sector: 200 et 0.0 set 12.0 drop-et 0.0 none 0.0 | sweep: 200 et 0.0 set 2.0 drop-et 0.0 none 0.0
+  N40 decel           0.50  tent: 199 et 1.0 set 37.7 drop-et 1.0 none 2.0 | sector: 200 et 0.0 set 39.5 drop-et 0.0 none 0.5 | sweep: 200 et 0.0 set 18.0 drop-et 0.0 none 0.0
+  N40 decel           0.75  tent: 195 et 8.7 set 72.8 drop-et 3.3 none 38.5 | sector: 198 et 0.0 set 71.2 drop-et 0.0 none 16.7 | sweep: 200 et 0.0 set 52.5 drop-et 0.0 none 0.0
+  N40 decel           1.00  tent: 183 et 93.4 set 97.8 drop-et 100.0 none 99.5 | sector: 183 et 18.0 set 97.8 drop-et 0.0 none 99.5 | sweep: 183 et 88.5 set 97.8 drop-et 100.0 none 99.5
+plan wall 171.0 s

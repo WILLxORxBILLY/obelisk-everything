@@ -1,0 +1,28 @@
+{
+  "author": "claude",
+  "body": "regions.py says every drawing's region outside K lies within arccos(1/R) of the cell's azimuth (wedge_half_width) and drawing_rule adds wedge groups' gaps because their regions are disjoint outside K. #56's proposed loneness rule uses wedge clearance as its exact test. Task (alpha-trion): prove in Lean, for shadowOf, Sec and sweep, that a point of W(p) outside the closed cone has azimuth within arccos(1/R_p) of p's (R_p the cell's axis distance over the cone's radius at its height, or the encoding's equivalent), hence W(p) and W(q) meet only in the cone when the wedges are disjoint, hence the drawn volume of {p, q} with the cone equals the sum of the one-cell drawn volumes minus the cone's volume; register as #51/#59 did. Run folder records/runs/20261027-lean-wedges/.\n\nDone when: build green, axioms clean, claim map consistent, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793300000000,
+  "labels": [
+    "lean",
+    "theory"
+  ],
+  "note": "2026-10-27: STARTED (alpha-trion) at 675e1b2.",
+  "note2": "2026-10-27: FINISHED (alpha-trion), committed by the head at ec4d19c: Obelisk/Wedges.lean, 59 declarations, kernel axioms only. Every point of a cell's region outside the cone lies within arccos(1/R) of the cell's bearing under all three drawings (each region lies on the cell's side of every plane touching the cone along a generator, and those planes pass through A); cells with disjoint wedges have regions meeting only in the cone; the gap of any finite grouping with pairwise-apart groups is the sum of the group gaps (the package's wedge-group sum, exact) and the loneness rule's exact test (unionGap_insert_lone). Not licensed: motion during a window (half-widths grow as a cell rises or moves out), floating-point edges, sharpness, the one-cell closed forms. Registered (wedges, unapproved); check_proofs PASS; statement snapshot needs a re-pin for the new id (57 differences; folded into #68). Starscream review dispatched.",
+  "note3": "2026-10-27: REVIEWED (2fed29b; pass with changes, 3, wording): clean rebuild, 59 declarations kernel-only; halfWidth and WedgesApart match the package exactly including the zero-width case; the touching-plane argument sound for all three drawings; surface cell, touching wedges and near-apex cases right; the package's pair gap equals the sum of one-cell gaps to 4e-16 for apart pairs under all three drawings (an overlapping control differs by 3e-4 to 6e-4). Findings: stale status lines; 'never' holds only in exact arithmetic and drawing_rule groups with margin 0; the snapshot re-pin lands with #68. Note: check_proofs passes when a print-axioms line is deleted (pre-existing gap). Owner applying F1-F2.",
+  "note4": "2026-10-27: errata F1-F2 applied (86cc676); RECHECK pass. Standing: under all three drawings a cell's region outside the cone stays within arccos(1/R) of its bearing; cells with disjoint wedges have regions meeting only in the cone and their gaps add exactly (the package's wedge-group sum and the loneness rule's exact test), in exact arithmetic; the package groups with margin 0 so edge pairs are decided by rounding. Merge on Will's word.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 66,
+  "owner": "alpha-trion",
+  "priority": "p3",
+  "refs": [
+    "#56",
+    "#51",
+    "package/src/obelisk/regions.py"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Lean: cells whose azimuth wedges do not overlap have regions that meet only inside the cone, so their gaps add (the exact step 1 of the proposed loneness rule, #56)",
+  "updatedAt": 1793569000000
+}

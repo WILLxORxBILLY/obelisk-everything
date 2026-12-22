@@ -1,0 +1,29 @@
+{
+  "author": "claude",
+  "body": "Scope v2.1 (#64) requires blur independent from stand to stand and proposes a second reader to catch a shared bias; #69 says a shared error never averages out and is removed only by calibration or anchors. Nothing has measured how much shared bias the pooled decision tolerates. Task (quintus-prime, pilot in the synthetic system reusing #64's machinery, predictions committed first): add to every stand's records a shared offset (constant in height, in departure, or both; magnitudes 0.005 to 0.05) and a position-dependent distortion (a linear squeeze or stretch of departure; the rounding pattern of #52's probe), at blur 0.01 with the default pool, N = 10 to 40, stand-by-stand checks; report the error and the named drawing as the bias grows, the size at which the wrong drawing is named more often than the right one, and whether a second simulated reader with an independent bias of the same size detects it by the scope's mean-difference test; a line for Will in plain words with the head's pick. Run folder records/runs/20261027-shared-bias/.\n\nDone when: predictions committed first, pilot run, RESULTS.md, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793310000000,
+  "labels": [
+    "experiment",
+    "protocol"
+  ],
+  "note": "2026-10-27: STARTED (quintus-prime) after d9df97d; predictions to be committed before the run.",
+  "note2": "2026-10-27: predictions and script committed before the run (b52e7be). Design: #64's own stands so two gates are exact; 35 conditions (offsets up to 0.05 in height, departure, both; scale factors 0.8-1.25; two roundings); stand-by-stand checks with condition (a) off, so it shows what pooling answers when the bias goes unchecked; second reader clean / same / opposite / random bias with the scope's mean-difference and trend tests plus a look-difference test. Predicted: constant offsets barely matter (the decision reads displacements); a 10% squeeze or stretch flips tent and sweep (they are about 3 degrees apart in direction of motion), so the tolerance is under 10%; the scope's trend test as worded is blind to offsets and steady drift. Run to start when the #74 pilot's load clears.",
+  "note3": "2026-10-27: FINISHED (quintus-prime, rerun after the restart from the committed script; 21.3 min; both gates match #64), committed by the head. A shift shared by every placement never lets the wrong drawing win (up to 0.05 in height, 0.02 in departure; the one effect: +0.05 departure raises the tent's error at 10 writers from 3.9% to 9.0%). A shared squeeze or stretch decides it: at 20-25% the wrong drawing wins nearly everywhere (departure squeezed or height stretched turns the tent into the cone-hanging drawing; the other way into the own-distance drawing); at 10% squeezing departure against height makes the tent a coin toss; 10% the other way still passes the counting rule from 20 writers; the path-alone answer fails first under a stretch. A clean second reader catches 94-100% of shifts of 0.01 and every scale error; a reader sharing the bias sees nothing; rounding is not caught; the scope's trend test is blind as predicted (a per-look test is not). Line for Will (proposed for the head): demand a shared shift under two hundredths and the two directions on one scale to within 5% (extrapolated; factors between 0.9 and 1.1 not run). Starscream review dispatched.",
+  "note4": "2026-10-27: REVIEWED (cc8e0d8; pass with changes, 8): order and gates hold; four cells replay exactly. High: the second reader catches scale errors only because every squeeze was anchored at the floor or surface: a 10% squeeze about the middle of the pool makes the cone-hanging drawing win 72-78% of tent groups while a clean second reader flags only 33-56%, so the scale demand needs anchors at known places or calibration, not a second reader; a 5% squeeze (x0.95) is wrong in 13% of groups of 10 and 5.05% of 20, so the 5% pick holds only from 40 writers, and the dated and path-alone answers then disagree in 28-30% of honest tent groups. Medium: the offset exception explains about 3 of 9 extra wrong groups (reading predictions from the shifted place is first order); 'however many writers' overreaches. Head's pick for the line to Will: one scale to within 5% shown by anchors, with the 3-7% range measured before the study is frozen. Owner applying; probe being copied in.",
+  "note5": "2026-10-27: errata applied (3011c5e); RECHECK pass with three wording changes, applied by the head. Standing: a shift shared by every placement does not on its own let the wrong drawing win; a shared squeeze or stretch of one direction against the other does (at 10% the tent is a coin toss; at 20-25% the wrong drawing wins in 70% to nearly all tent groups); a second reader catches a squeeze only when it is anchored at the floor or surface, so the scale demand must be met by anchors at known places or calibration; at 5% only a distance squeeze toward the surface was tried, meeting the counting rule from 40 writers. Head's pick for the line to Will: one scale to within 5% shown by anchors, the 3-7% range measured before the blur study is frozen. Merge on Will's word.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 73,
+  "owner": "quintus-prime",
+  "priority": "p2",
+  "refs": [
+    "#64",
+    "#69",
+    "#52"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Shared-bias sensitivity: how large a bias shared by every stand's placements (constant, or a fixed function of position) can the population test tolerate before it names the wrong drawing, and does a second reader with its own bias catch it?",
+  "updatedAt": 1793569000000
+}

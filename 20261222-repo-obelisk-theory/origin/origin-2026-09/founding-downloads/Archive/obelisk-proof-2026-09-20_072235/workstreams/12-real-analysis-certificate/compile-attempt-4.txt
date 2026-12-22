@@ -1,0 +1,56 @@
+Certificate.lean:26:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Certificate.lean:39:50: warning: Variable name `hq0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hq0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Certificate.lean:41:41: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [requiredCost, gap, Real.exp_neg, div_eq_mul_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Certificate.lean:54:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Certificate.lean:59:2: error: Type mismatch: After simplification, term
+  Integrable.const_mul (exp_neg_integrableOn_Ioi a hk) q0
+ has type
+  Integrable (fun x => q0 * Real.exp (-(k * x))) (volume.restrict (Ioi a))
+but is expected to have type
+  IntegrableOn (gap q0 k) (Ioi a) volume
+Certificate.lean:66:4: error: Tactic `apply` failed: could not unify the conclusion of `IntegrableOn.mono hexp`
+  IntegrableOn (fun t => Real.exp (k * t)) ?m.45 ?m.47
+with the goal
+  IntegrableOn (fun x => 1) (Ioi 0) volume
+
+Note: The full type of `IntegrableOn.mono hexp` is
+  ?m.45 ⊆ Ioi 0 → ?m.47 ≤ volume → IntegrableOn (fun t => Real.exp (k * t)) ?m.45 ?m.47
+
+k : ℝ
+hk : 0 < k
+hexp : IntegrableOn (fun t => Real.exp (k * t)) (Ioi 0) volume
+⊢ IntegrableOn (fun x => 1) (Ioi 0) volume
+Certificate.lean:72:2: warning: Try `simp at hone` instead of `simpa using hone`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Certificate.lean:90:38: warning: Variable name `hp0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'ObeliskContinuous.gap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.gap_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.gap_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.requiredCost_gap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.requiredCost_gap_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.gap_integrableOn_Ioi' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ObeliskContinuous.exp_growth_not_integrableOn_Ioi' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ObeliskContinuous.bayes_odds_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.odds_threshold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.ae_subset_iff_all_inter_measure_le' depends on axioms: [propext, Classical.choice, Quot.sound]

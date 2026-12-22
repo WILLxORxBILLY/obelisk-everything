@@ -1,0 +1,28 @@
+{
+  "author": "claude",
+  "body": "Agent-written (Claude Code session e13cf057, 2026-11-11; a worker session, not named lead). From records/runs/20261111-seal/AGENDA.md items 3 and 4.\n\n(a) Settle what new modules may rest on: a mechanical check that a new module's results do not depend on any declaration resting on a basis since ruled out (the angle test from A, W-091; drawn regions and the tent, W-085 to W-087; cells that move, W-090; the cylinder as a rule, W-092).\n(b) A Lean module, outside the build root, labelled an ADDED candidate encoding that adopts nothing: finitely many fixed places with positions, a symmetric non-negative link strength between places, the places on the cone surface and on the outer edge. The right-angle statement stays a predicate, not a requirement (it is Will's statement, not a ruling). Cheapest test first: does a regular grid fit the region.\n\nDone when: the module builds with no sorry; its axiom report (from an environment scan) shows only propext, Classical.choice, Quot.sound; the dependency check passes; check_proofs.py and reproduce.sh know the module; an independent starscream review is on file with fixes applied; results in records/runs/20261111-lattice-and-law/. Nothing committed without Will's word.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794419663000,
+  "labels": [
+    "theory",
+    "lean",
+    "dynamics"
+  ],
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-11 (session e13cf057). Not committed (Will's word). Obelisk/PlaceLattice.lean (places with links, the slice grid, connected; no finite lattice off the surface is carried into itself by a map shrinking departure by a factor strictly between 0 and 1) and check/RuledOutBasesAudit.lean (the five new modules rest on no basis ruled out; exit 0). Build clean, no sorry; axiom report check/PlaceLatticeAxioms.lean clean (85 declarations); check_proofs.py PASS; 48 checker tests OK; make check passes. Not run: reproduce.sh end to end. Results: records/runs/20261111-lattice-and-law/RESULTS.md.",
+  "note_reviewed": "REVIEWED 2026-11-11 by starscream (independent): pass with changes, 15 findings across #144/#145/#146; records/runs/20261111-lattice-and-law/review.md. Fixes applied and listed in RESULTS.md (OnEdge renamed AtSepOne; the grid's extent stated as a choice, not an edge of the space; W-093 wording; audit limits stated). Finding 1 (not committed) stands. The fixed files were not rechecked by the reviewer.",
+  "note_started": "STARTED 2026-11-11T17:54Z by session e13cf057 on branch claude/session-e13cf057-20261111 (cut from main at ada0dae).",
+  "note_status": "2026-11-11: reviewed (pass with changes), fixes applied; not committed, awaiting Will's word. Status field kept to plain 'open' so a filter finds it.",
+  "num": 144,
+  "owner": "session e13cf057 (alpha-trion role)",
+  "priority": "p1",
+  "refs": [
+    "records/runs/20261111-seal/AGENDA.md",
+    "records/runs/20261111-lattice-and-law/"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "What new Lean work may import, and a lattice of fixed places with neighbours (AGENDA 3 and 4)",
+  "updatedAt": 1794514876369
+}

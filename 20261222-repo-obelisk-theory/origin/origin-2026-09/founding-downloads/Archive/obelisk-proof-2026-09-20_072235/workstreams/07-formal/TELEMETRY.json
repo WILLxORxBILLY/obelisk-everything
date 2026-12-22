@@ -1,0 +1,153 @@
+{
+  "task": "Lean 4 certificate for residual sets, monotone measures, update activity, finite threshold allocation, and rational gap dynamics",
+  "observed_start_utc": "2026-09-20T12:25:31Z",
+  "observed_end_utc": "2026-09-20T12:34:53Z",
+  "elapsed_seconds_observed": 562,
+  "workspace": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/07-formal",
+  "budget": {
+    "type": "instruction-level wall-clock and soft token target, not an enforced provider limit",
+    "wall_clock_minutes": 100,
+    "soft_token_target": 60000,
+    "token_count": null,
+    "token_count_status": "unavailable: no token telemetry was exposed",
+    "diagnostic_mode_entered": false,
+    "diagnostic_trigger_reason": null
+  },
+  "host_observed": {
+    "os": "Darwin 25.6.0 arm64",
+    "initial_lean_on_path": false,
+    "initial_lake_on_path": false,
+    "initial_elan_on_path": false,
+    "uv_path": "/opt/homebrew/bin/uv",
+    "python_version": "3.9.6"
+  },
+  "proof_tool": {
+    "name": "Lean",
+    "version_output": "Lean (version 4.34.0, arm64-apple-darwin24.6.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+    "lake_version_output": "Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)",
+    "source_release_url": "https://github.com/leanprover/lean4/releases/tag/v4.34.0",
+    "archive": "sources/lean-4.34.0-darwin_aarch64.zip",
+    "archive_sha256_observed": "b19b8afd6327112d45305fb71a420e60ddf0ef7d7049108b03e1451df4eda88e",
+    "installation_scope": "task-local only",
+    "dependencies": ["Lean bundled Std"],
+    "mathlib_used": false
+  },
+  "commands_and_tests": [
+    {
+      "name": "environment preflight",
+      "command": "date -u; uname -a; command -v lean/lake/elan/uv; python3 --version",
+      "exit": 0,
+      "result": "No lean/lake/elan on PATH; uv and Python available"
+    },
+    {
+      "name": "official release discovery",
+      "command": "curl -fsSL https://api.github.com/repos/leanprover/lean4/releases/latest",
+      "exit": 0,
+      "result": "v4.34.0 and darwin_aarch64 asset URL obtained"
+    },
+    {
+      "name": "task-local Lean download and install",
+      "command": "curl -fL official release ZIP; shasum -a 256; ditto -x -k; lean --version; lake --version",
+      "exit": 0,
+      "result": "Lean 4.34.0 installed under toolchain/"
+    },
+    {
+      "name": "API exploration",
+      "command": "lean src/Explore.lean",
+      "exit": 1,
+      "result": "Initial unavailable module/name probes identified; exploratory file is not part of certificate"
+    },
+    {
+      "name": "early certificate compile attempts",
+      "command": "lean src/ObeliskCore.lean",
+      "exit": 1,
+      "result": "Three development failures were preserved in compile-attempt logs and repaired: non-reducible decide witness, grind witness proof, and doc-comment placement; one later boundary-lemma attempt exposed sorryAx and was repaired before final verification"
+    },
+    {
+      "name": "final one-command verification",
+      "command": "./verify.sh",
+      "exit": 0,
+      "result": "Source gap scan passed; evaluator witnesses printed 1 and [3, 5]; 17 named theorem axiom reports printed; VERIFY_EXIT=0"
+    },
+    {
+      "name": "citation ledger verification",
+      "command": "sources.py --ledger sources/citation-ledger.json verify REPORT.md --strict",
+      "exit": 0,
+      "result": "citations OK"
+    }
+  ],
+  "proof_obligations": {
+    "proved": 17,
+    "proved_identifiers": [
+      "residual_antitone",
+      "inclusion_implies_nondecreasing_work_gap_nonincrease",
+      "proper_residual_reduction_strictly_decreases_gap",
+      "monotonicity_alone_does_not_force_strict_drop",
+      "inactive_preserves_residual",
+      "inactive_preserves_measured_gap",
+      "active_strictly_decreases_measured_gap",
+      "update_effect_dichotomy",
+      "thresholdSelect_spec",
+      "thresholdSelect_antitone",
+      "below_threshold_gets_zero",
+      "threshold_witness",
+      "rational_gap_contraction",
+      "unit_rate_reaches_zero",
+      "zero_rate_is_inactive",
+      "rational_gap_trajectory_positive",
+      "rational_gap_trajectory_strictly_decreases"
+    ],
+    "formal_failure_examples": [
+      "monotonicity_alone_does_not_force_strict_drop",
+      "unit_rate_reaches_zero",
+      "zero_rate_is_inactive"
+    ],
+    "refuted_target_claims": [],
+    "open": [
+      "empirical adequacy and parameter calibration",
+      "concrete school boundaries and residual measure",
+      "derivation of an active update law from belief adoption",
+      "Bayesian receptivity model",
+      "optimal allocation or resource-redirection theorem",
+      "limit convergence, continuous time, and energy-density claims"
+    ]
+  },
+  "axiom_audit": {
+    "custom_axiom_declarations": [],
+    "sorryAx_in_final_named_theorems": false,
+    "Lean_trustCompiler_in_final_named_theorems": false,
+    "standard_axioms_observed": ["propext", "Classical.choice", "Quot.sound"],
+    "no_axiom_theorems": 8,
+    "propext_only_theorems": 4,
+    "propext_choice_quot_theorems": 5
+  },
+  "artifacts_written": [
+    "src/ObeliskCore.lean",
+    "verify.sh",
+    "REPORT.md",
+    "TELEMETRY.json",
+    "logs/verify-final.txt",
+    "logs/compile-attempt-1.txt",
+    "logs/compile-attempt-2.txt",
+    "logs/compile-success.txt",
+    "logs/compile-final.txt",
+    "sources/lean4-latest-release.json",
+    "sources/citation-ledger.json",
+    "sources/report-sources.md",
+    "sources/lean-4.34.0-darwin_aarch64.zip",
+    "toolchain/lean-4.34.0-darwin_aarch64/",
+    "src/Explore.lean"
+  ],
+  "artifact_hashes_sha256": {
+    "src/ObeliskCore.lean": "3502bb1da66712cd92bcf53aa87a4e29245504da6771b313ca4251239e5841fb",
+    "verify.sh": "7274d1b796303128a6851f9324cbef82c61924f32f59c9b0dfb6b0db797fe655",
+    "REPORT.md": "334648422e26916954dc1a15c1d405162167655bd2bfa0ceb5e1ff7b53347e5b",
+    "logs/verify-final.txt": "c8378b3dbb678fd130d987fa615dfd3a3084d99ca411d67d52939f7526e4aefd"
+  },
+  "blockers": [],
+  "issues_encountered": [
+    "The official Lean archive was large (759 MiB download) but installed successfully.",
+    "Initial Rat API and concrete witness proof attempts failed; they were isolated to development logs and replaced by accepted proofs/evaluator witnesses.",
+    "An intermediate incomplete boundary proof caused sorryAx to appear; final verification has no sorryAx."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "author": "claude",
+  "body": "#64 SCOPE-V2 names the next count S0: whether 10 to 40 stands with four looks each exist. #43 §1.2 gave three worked examples. #78's pick for Will: 'first count how many writers have four, five, and six or more dated essays on one subject, before reading any of them'. Task (quintus-prime, second instance; reader protocol §3 NOT run; no language-model reading; no spending): from The Founding Reader's document metadata (authors, series, published dates, provisions/topics as the tool lists them), count per writer and per subject the dated essays, their date gaps, and how many writers reach 2, 3, 4, 5, 6+ dated essays on one subject; state topic membership as the tool's editorial metadata, not the reader's rule; predictions committed first (expected counts per #43 §1.2); RESULTS.md with the supply table, the spacing patterns (for #82), and a line for Will. Run folder records/runs/20261027-corpus-count/.\n\nDone when: predictions committed first, count run from the tool with its source version recorded, RESULTS.md, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-2-a53011",
+  "comments": 0,
+  "createdAt": 1793510000000,
+  "id": "i81",
+  "labels": [
+    "experiment",
+    "corpus"
+  ],
+  "note": "2026-10-27 night: opened by the head (Will asleep; head's judgement: the designated next count, no spending, nothing adopted). STARTED.",
+  "note2": "2026-10-27 night: predictions.md committed BEFORE any source call at 4cb016f (sha256 b10fe6bb…): writer = the tool's author per document (Publius split; disputed numbers flagged and dropped in a second count); look = one distinct publication date; subject (a) curated debates, (b) Constitution paragraph links; 'enough' = 10 disjoint stands at four looks, 20 at six. Predicted: debates give about 1 four-look stand, none at six; paragraph links about 9 at four (4-18) and about 3 at six (1-8); Federalist 78-85 share one date; gaps uneven, median about 3 days. COUNT STARTED.",
+  "note3": "2026-10-27 night: FINISHED (quintus-prime), committed by the head. 136 documents, 188 of 400 calls, no passage read. Curated debates: 0 stands with 4+ looks (predicted 1, range 0-3). Clause links: 8 stands at 4+ (predicted 9), 7 usable together (all Publius: Hamilton 6, Madison 2), 2 at six (Hamilton on taxing, 7 looks; Madison on apportionment, 6, disputed numbers). Section grain: 10 at four (exactly the floor), 4 at six. No opponent reaches four on one clause (Brutus three). Federalist 78-85 one book date. No run evenly spaced; median gap 3 days; lead gaps to 82 days. All counts in range; several named cases missed. Drafted pick: neither four nor six; the population test cannot be scheduled on this corpus; question for Will: larger collection, coarser subject, or single-writer checks only. REVIEW dispatched to starscream.",
+  "note4": "2026-10-27 night: REVIEWED (starscream) PASS WITH CHANGES, 7 findings (3 medium: the 'usable together' trimming was a post-fetch decision, literal counts 4 at clause grain and 8 at section grain; the no-opponent claim is a property of the tool's sparse clause links; the Will line did not say why ten at section grain is not enough); errata applied at 49a56fc; RECHECK CLOSED. Standing result: by the collection's curated debates no writer has four dated essays in one debate; by its clause links 4 usable stands at four looks (7 if long runs are shortened), 2 at six, all Publius; at section grain 8 (10), 4 at six. The population test as designed (10 disjoint stands at four looks; 20 at six) cannot be scheduled on this corpus. Head's pick: neither four nor six; question for Will: a larger collection (outside sources; ask first), a coarser subject, or single-writer checks only. Awaiting Will's word to merge.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only; item 31 stays Will's.",
+  "num": 81,
+  "owner": "quintus-prime",
+  "priority": "p1",
+  "refs": [
+    "#64",
+    "#43",
+    "#78",
+    "#44"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Corpus count S0: how many writers have four, five, six or more dated essays on one subject in the ratification corpus (metadata-level, topic membership approximate), so the population test's supply is measured rather than guessed",
+  "updatedAt": 1793569000000
+}

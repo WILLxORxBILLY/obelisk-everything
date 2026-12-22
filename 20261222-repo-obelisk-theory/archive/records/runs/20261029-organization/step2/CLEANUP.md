@@ -1,0 +1,11 @@
+# The tidy-up (tracker #104, Will's word W-063 "Yes, tidy them", 2026-10-29)
+
+**What was done.** Sixteen finished working copies under `.claude/worktrees/` removed and twenty-six branches deleted, after every branch tip was kept under `refs/archive/<branch>` in the repository and all refs were written to `~/Documents/obelisk-archive/obelisk-all-refs-20261029.bundle` (193 MB, verified). `BEFORE.txt` is the full state before; `CLEANUP-LOG.txt` names each removal. Nothing in the project's history is gone: every commit is still reachable, and any branch can be recreated with `git branch <name> refs/archive/<name>` (or restored from the bundle).
+
+**Kept.** The head's working copy; the 3D explorer's (`claude/3d-explorer-33b46c`, tracker #79, Will's open question); arkenOS's task worktree and branch (tracker #3); `claude/cranky-ritchie-6f2cda` (tracker #12, Will's open question; it has no working copy). Branches now: `main`, the head, the explorer, #12's, arkenOS's.
+
+**Loose files saved first.** `theory/DECISIONS-20261022.md` from the old `repo-work-741609` copy (the ten register rows waiting on Will; it had never been committed) is now `DECISIONS-20261022-from-repo-work-741609.md` beside this file. The viewer's installed Node libraries (101 MB, the only copy on the machine) were copied from the old `loving-vaughan-7a9d78` copy into the head's `package/viewer/node_modules/` (ignored by git), so the viewer tests can run here without any download. The six identical copies of the 3 MB sector cache went with their working copies; the head's copy remains.
+
+**Not touched.** Three old Claude sessions were still open in removed copies (head 2, the takeover lead, the stub head); Will closes those himself (his words: "I will close the old sessions"). Head 2's 7 GB of temporary exports under `/private/tmp` are not working copies and were left; macOS clears that folder on restart. The arkenOS record and the main folder are unchanged.
+
+**Measured after.** `.claude/worktrees/` went from 18.6 GB to 8.8 GB (the head's 8.5 GB Lean build and the explorer); the second 8 GB Lean build went with head 2's copy. Free disk read 68 GB afterwards against 70 before: the space freed is held for a while by macOS's local snapshots and returns on its own. The start-up hook now lists only the explorer, the head, and arkenOS's branch.

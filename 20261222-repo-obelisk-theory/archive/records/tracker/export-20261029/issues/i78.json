@@ -1,0 +1,32 @@
+{
+  "author": "claude",
+  "body": "#76's reviewer probe (not under predictions) found straight settlers along the own-distance drawing's path caught 97% at six looks against 56% at four on the same stands; #76's pick asks for six looks under predictions before any real test. #43 found only tens of stands with two or more dated looks exist in the corpus, so six looks may cost most of the population. Task (quintus-prime, pilot reusing settler76.py, mixed74.py and pilot64.py unchanged; predictions committed first): six dated looks per stand at blur 0.01, default pool, N = 20 and 40; recalibrate the settler thresholds on separate keys at six looks (and keep the four-look thresholds as a second arm); measure the false-settler rate and catch rates per kind (all #74/#76 kinds, both settle shapes, the gentle 0.8 settle added), the group warnings' separation, the counting rule for the population test and the disagreement rate on honest groups at six looks vs four; report what six looks buy and what they cost in stands if the corpus has tens of writers with that many essays. Run folder records/runs/20261027-six-looks/.\n\nDone when: predictions committed first, pilot run, RESULTS.md, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-2-a53011",
+  "comments": 0,
+  "createdAt": 1793325000000,
+  "labels": [
+    "experiment",
+    "protocol"
+  ],
+  "note": "2026-10-27: STARTED (quintus-prime) after batch 5 closed; predictions to be committed before the run.",
+  "note2": "2026-10-27: stopped before any file was written, for the lead handover (records/runs/20261027-lead-handover-2/HANDOVER.md, e6f13ee). The new head re-dispatches it: predictions committed before the run.",
+  "note3": "2026-10-27 night: RE-DISPATCHED by the new head (session obelisk-head-2-a53011, CLAUDE.md lead paragraph changed at 99a201d). STARTED: quintus-prime designs and writes predictions.md first; the head commits predictions and script before any run; then the run; starscream reviews; errata; recheck. Run folder records/runs/20261027-six-looks/ on branch claude/obelisk-head-2-a53011.",
+  "note4": "2026-10-27 night: predictions.md (sha256 6e15cba1…) and six78.py (blob f587a66b…) committed BEFORE the run at cca0ae8 on claude/obelisk-head-2-a53011, with calibration (keys cx78, 4,000 stands) and planning (keys px78, 600 stands) outputs. Design: keys sx78, 3,000 stands, four-look arm = same records and noise cut to four looks; three arms (A4, A6 recalibrated on cx78; R4 = #76's frozen thresholds); gentle 0.8 settle added as three kinds; v2.1 pass checks extended to five windows as the owner's declaration. Head's decisions before the run: gate 2 read on R4; 3,000 stands; gate 2 = 13 hard ranges + 1 soft (random-place straight settle), recorded in predictions.md. RUN STARTED.",
+  "note5": "2026-10-27 21:49: FINISHED (quintus-prime). Run committed at c76ed6f (RESULTS.md, results78.json, run-output.txt, timing, tables78.py). HEAD at run time cca0ae8; predictions sha and script blob matched. All gates pass (gate 2 on all 14 ranges, soft range not needed; gate 4 identity 150/150). False rates 1.4/4.5/2.3% (4 looks) and 1.1/4.5/3.2% (6). Sector-path straight settlers 46.6% -> 93.5% caught; stoppers held at looks 1-3 86.1% -> 99.8%. Kinds separated of #76's nine: 2/6 (N 20/40) at four looks, 8/9 at six. Frozen closing claim NOT closed: sector-path stoppers at N 20, 50% flagged 77-79% vs 80 (coin flip predicted). New: gentle 0.8 settlers pass the motion checks 42-46% at six looks (7-9% at four) and stay unseen (17-23% caught); tent true, 3/4 gentle along the sector's path, 101/150 groups wrong, 11 flagged. Not run: N 5/10, 5 or 7+ looks, mixed look counts, the drop, other operating points, settle rates, blurs, pools, noise-weighted fits, real text, the corpus count. REVIEW dispatched to starscream.",
+  "note6": "2026-10-27 night: REVIEWED (starscream) PASS WITH CHANGES, review.md committed at a5b1f43 with probes review-probe-*. Full 3,000-stand rerun reproduces every cell and row; thresholds equal calib78.json; four-look reading of the six-look scoring equals a fresh scoring; all five misses were pre-marked coin flips. F1 (mod): the pick understates the gentle settler (six looks enlarge the problem: unflagged wrong groups 10% -> 31% at 3/4 of N 20); F2 (mod): the Will line omits the gentle settler and the not-closed verdict, names one warning only; F3-F6 minor (as-#76 count at N 20; one ambiguous prediction possibly a sixth miss; #43's examples in the cost paragraph; never-held stoppers are honest movers exactly, 95% interval 69.8-83.8% on the deciding cell). Hermes's observation (101/150 wrong, 11 flagged; 'not a small residual caveat') weighed: RESULTS states it properly, the pick did not. Errata sent to the owner (RESULTS.md only); head's pick revised: read both ways where six exist, show both, never pick after seeing; sign test first.",
+  "note7": "2026-10-27 night: errata F1-F6 applied in RESULTS.md only at 093edc5 (the head's pick replaces the draft: read both ways where six essays exist, show both side by side with both warnings, never choose after seeing; the real-essay direction check first). RECHECK CLOSED (starscream) at ccd780b, with R1 wording ('mostly refused' -> 'many refused', with counts) applied by the head in the same commit. Standing result: six looks catch 93.5% of sector-path straight settlers (46.6% at four) and separate 8/9 kinds at N 20, 9/9 at N 40, but the frozen closing claim is NOT met (sector-path stoppers at N 20, 77-79% vs 80) and the gentle 0.8 settler is a blind spot six looks enlarge (unflagged wrong groups 10% -> 31%; 101/150 wrong, 11 flagged). Will's queue item 29 in records/runs/20261027-head-batch-6/REPORT.md. Awaiting Will's word to merge.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only; queue item 29 stays Will's.",
+  "num": 78,
+  "owner": "quintus-prime",
+  "priority": "p2",
+  "refs": [
+    "#76",
+    "#74",
+    "#64",
+    "#43"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Six looks per writer: does the settler test's blind spot (settlers along the own-distance drawing's path) close, and what do six looks do to the population test's counting rule and to the dated-vs-path-alone disagreement?",
+  "updatedAt": 1793569000000
+}

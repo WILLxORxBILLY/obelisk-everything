@@ -1,0 +1,115 @@
+{
+  "workstream": "13-final-math-review",
+  "observed_start_utc": "2026-09-20T13:06:23Z",
+  "observed_end_utc": "2026-09-20T13:11:32Z",
+  "budget": {
+    "wall_minutes_target": 50,
+    "soft_token_target": 40000,
+    "enforcement": "instruction-level target; no hard runtime or provider token enforcement was exposed",
+    "diagnostic_cutoff_minutes": 40,
+    "diagnostic_mode_entered": false,
+    "diagnostic_trigger": null
+  },
+  "tokens": {
+    "input": null,
+    "output": null,
+    "total": null,
+    "availability": "provider token counters were unavailable; no estimates manufactured"
+  },
+  "source_snapshot_sha256": {
+    "PROOF.md": "a0880b4e5f4ee5f000af20fa422b46d40a89fe2a3b3207d87212fe5338328db6",
+    "PARENT_ALLOCATION_THEOREM.md": "228c7de9eb01b0ce65fbecd27a73cb0203de44c0ef91604354fc907a06ddf522",
+    "CORRECTED_LAG_THEOREM.md": "4b04645ef5e9743a7b05c4f83beb94e0630eb2af9ebbe3110b587b7180a16bfd",
+    "PARENT_AUDIT_FINDINGS.md": "8732b6ef51eff6c86cf9a6cc3be8afa276d925f332cda6e2b200c474da4ad055"
+  },
+  "commands": [
+    {
+      "command": "date -u +%Y-%m-%dT%H:%M:%SZ && date +%Y-%m-%dT%H:%M:%S%z",
+      "exit_code": 0,
+      "result": "observed start timestamp recorded"
+    },
+    {
+      "command": "python3 independent_exact_checks.py",
+      "exit_code": 1,
+      "result": "initial attempt blocked by unavailable sympy dependency; script was rewritten to use stdlib exact rationals/high precision"
+    },
+    {
+      "command": "python3 independent_exact_checks.py",
+      "exit_code": 1,
+      "result": "independent check exposed accidental float coercion in the audit script; repaired by making every test parameter Fraction"
+    },
+    {
+      "command": "python3 independent_exact_checks.py",
+      "exit_code": 0,
+      "result": "39/39 independent checks passed"
+    },
+    {
+      "command": "copy upstream semantic/witness scripts into exclusive directory; python3 upstream_semantic_check.py; python3 upstream_witness.py",
+      "exit_code": 0,
+      "result": "semantic checks 25/25; upstream 2,8-sensitivity witness assertions passed; matplotlib absent so its SVG fallback was used"
+    },
+    {
+      "command": "python3 -m py_compile independent_exact_checks.py && python3 independent_exact_checks.py && shasum -a 256 artifacts",
+      "exit_code": 0,
+      "result": "syntax compilation passed, 39/39 checks reran, hashes recorded"
+    },
+    {
+      "command": "shasum -a 256 PROOF.md PARENT_ALLOCATION_THEOREM.md CORRECTED_LAG_THEOREM.md PARENT_AUDIT_FINDINGS.md",
+      "exit_code": 0,
+      "result": "final audited source snapshot hashes recorded"
+    }
+  ],
+  "verification": {
+    "status": "completed_with_findings",
+    "independent_checks_total": 39,
+    "independent_checks_passed": 39,
+    "upstream_semantic_checks_total": 25,
+    "upstream_semantic_checks_passed": 25,
+    "upstream_witness_assertions": "all passed for its own 2,8 parameterization",
+    "scope": "written-proof audit plus finite/exact-rational/high-precision implementation checks; not a new proof-assistant certificate and not empirical validation"
+  },
+  "proof_obligations": {
+    "passed": [
+      "Theorems 1-3 and 5-6 under stated/intended domains",
+      "Theorem 8 positive invariance, asymptotic alternatives, and unique turn",
+      "Theorems 9 and 11",
+      "Theorem 10 as a written existence theorem",
+      "PARENT_ALLOCATION_THEOREM P0-P6 after its cumulative-work repair",
+      "corrected equilibrium-anchored lag iff, positivity bounds, and unanchored counterexample",
+      "compatibility-to-cone two-map composition and written joint witness"
+    ],
+    "failed_as_written_or_as_claimed": [
+      "Theorem 4 literal quantifier omits measurability of weights",
+      "Theorem 7 literal statement omits the range of m and the endpoint restriction for c_(m+1)",
+      "Theorem 10 linked executable uses sensitivities 2,8 while integrated theorem uses 1,4",
+      "solid K is intermittently called the unoccupied ideal rather than an enclosed reference/semantic carrier"
+    ],
+    "open_or_empirical": [
+      "author ratification of the editor-added two-map semantics",
+      "empirical calibration of compatibility, likelihood, receptivity, density, allocation, reopening, and interaction laws",
+      "the separately developing real-analysis certificate, which was neither awaited nor assumed"
+    ]
+  },
+  "artifacts": [
+    {"path": "REPORT.md", "sha256": "134759c875d7d319375d3e76215afacb47ea4e69837f85680967788d3f9323d1"},
+    {"path": "independent_exact_checks.py", "sha256": "f36c2d55f5abac5b456dc166a44b3cdfc67668c8cc97691ac10fe165672598a4"},
+    {"path": "exact-checks.json", "sha256": "4ae057e64af462dffe20c7cad43009e5a6cbfcb9a5cecd1eb369f2b7f3fade63"},
+    {"path": "upstream_semantic_check.py", "sha256": "a89b0213d5485a615aade99de3f26e37c8deb8cbc271bed2371c8a7233386c4d"},
+    {"path": "upstream_witness.py", "sha256": "d1ec8d8b3cf494706bead4952eca4a3ed951d306fdc6ccc2b868c4be668d62ee"},
+    {"path": "checks.json", "sha256": "3d5fbeccdef1627951e47d92382fc8833497d451014081a6d85d6268dd4ccbbd"},
+    {"path": "witness-output.json", "sha256": "5312b673bea192e31d6582a041ef944f08f412056a216ff04ec021cc51471b43"},
+    {"path": "trajectory.csv", "sha256": "0fa4ff3fbbae1ceac87352c6b20418f61f2119cf8e1861ad5b6a6e58d27332c8"},
+    {"path": "trajectory.svg", "sha256": "a3198e5d37c3e472c8aab71a546abf0111b042787620d301c3f5d875a72a6bdd"},
+    {"path": "TELEMETRY.json", "sha256": null, "note": "self-hash intentionally omitted"}
+  ],
+  "blockers": [],
+  "issues_encountered": [
+    "sympy was unavailable in the active interpreter; no dependency was installed because stdlib exact checks sufficed",
+    "matplotlib was unavailable for the copied upstream witness; its built-in SVG fallback completed successfully"
+  ],
+  "scope_compliance": {
+    "exclusive_output_directory": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/13-final-math-review/",
+    "edits_outside_output_directory": false,
+    "parent_or_other_worker_files_modified": false
+  }
+}

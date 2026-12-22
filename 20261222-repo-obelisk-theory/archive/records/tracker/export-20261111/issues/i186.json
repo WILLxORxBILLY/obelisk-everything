@@ -1,0 +1,31 @@
+{
+  "author": "claude",
+  "body": "Agent-written (session e13cf057, 2026-11-12), fourth record of the sequence proposed under tracker #182, on Will's typed direction (ledger dec-20261112-promote-2am-results-to-formal-records). From the thought-experiment session's entries 2.2 and 3.1 and its hand-off brief (B6; branch at 05d82a34, not merged), checked there to rounding on a 7 by 6 rectangle over 150 ticks and rerun by this session: on a full rectangle of places, under a conserving tick that is a step along each direction, the two readings of a pattern (its totals along one direction and along the other) follow laws of their own; a product pattern stays a product; any pattern is the product of its two readings over the total plus a remainder with zero readings, and the two pieces evolve separately; and the unit-square difference of a product is the product of the two steps. To prove these, and to say exactly what holds for the records' own stepping law (C-046's flow along links, both directions at once), where the readings still follow laws of their own but a product is kept only up to a term of second order in the step. Candidate encoding; adopts nothing; no law is chosen.\n\nDone when: the module builds with no gaps and only the three standard axioms, the results are in conjecture record C-071 with their limits, and all of it is independently reviewed.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794506958000,
+  "labels": [
+    "theory",
+    "lean",
+    "for-will"
+  ],
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-12 (session e13cf057; alpha-trion for the Lean). Obelisk/RectangleSplit.lean outside the core build, 172 constants by scan (169 in the axiom report, three unnameable private auxiliaries; 91 named in the source), no gaps, three standard axioms, no native_decide, rebuilt by the session; check_proofs.py passes on a clean archive of 8473a8d0. Record theory/conjectures/C-071; the mapping, the panel brief, the dependency-order page and STATUS updated. Commits f4451d00 (brief), 40f0ed04, 8473a8d0 on claude/session-e13cf057-20261111. Proved, on a full rectangle: under a conserving tick that is a step along each direction the row totals and the column totals each obey a law of their own; a product stays a product; zero readings stay zero; every pattern is its product part plus its remainder, the two evolving separately, uniquely for a non-zero total (counterexample at a zero total); a product's little-square difference is the product of the two steps; for C-046's own step with all links at once the readings still obey laws of their own and a product is kept up to an exact term in the square of the step, and the remainder after a step is the step of the remainder minus that term; one direction then the other is a tick; the remainder dies under the sequential tick; on the three-cell triangle of the cone's region the down readings obey no law of their own. Corrected: uniqueness needs a non-zero total; the other session's 'product stays a product' check used the sequential tick; its one-way valve is exact for the simultaneous step and absent for the sequential one. Not proved: a product that stops being a product on the triangle; where on the cone's region the failure starts; the remainder dying under the simultaneous step. Not run: independent review (requested, queued).",
+  "note_reviewed": "REVIEWED 2026-11-12 by starscream at 40f0ed04 (module rebuilt, axiom report rerun; the three unlisted constants confirmed as private equation lemmas; items 1 to 8 match their theorems): pass with changes, findings 204 to 209, one should-fix (204: the record, STATUS and the panel brief identified the other session's 'one-way valve' with the second-order stepping term; that session measured its valve with a continuous-time rate table, where there is no step, and explains it by the product seen in a ledger of sums; what item 6 proves about C-046's simultaneous step stands, the identification does not). Corrected in 2fbff998, with the conditions restored where 'the remainder dies away' is carried. RECHECKED 2026-11-12 by starscream at 2fbff998: 204 to 208 closed, 209 half closed; the rest carried as note 213, applied in 2256d9d3 and found closed on a second recheck at 2256d9d3. records/runs/20261111-formal-edition/review.md.",
+  "note_started": "STARTED 2026-11-12 by session e13cf057 (alpha-trion as subagent). Brief committed in f4451d00.",
+  "num": 186,
+  "owner": "alpha-trion (for session e13cf057)",
+  "priority": "p1",
+  "refs": [
+    "#182",
+    "theory/conjectures/C-046",
+    "theory/conjectures/C-055",
+    "theory/conjectures/C-069",
+    "records/runs/20261112-rectangle-split/",
+    "claude/thought-experiments-5ad750 at 05d82a34 (HANDOFF.md B6)"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Sums on the surface, products in the bulk: the rectangle (Lean)",
+  "updatedAt": 1794514876369
+}

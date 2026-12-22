@@ -1,0 +1,38 @@
+V1 conditions_ok False latency 7.558 valid True models ['claude-haiku-5-5']
+STOP: broken condition {'plugins_empty': False}
+{
+ "tracker": "#92",
+ "system_prompt_sha256": "afd42cd257fc580acdd2f1ea3cf6d423cc878e99544c0804d264e69bdd7cfeb4",
+ "calls": 1,
+ "sampling": {
+  "replies_identical": true,
+  "parsed": [
+   {
+    "kind": "describe",
+    "height": 3,
+    "lg": -1,
+    "io": -2,
+    "departure": 0,
+    "stance": 1,
+    "confidence": 2,
+    "note": "Answers a fear of federal taxation by claiming the uniformity clause prevents partial laws from burdening one state. Consistent with A's text, though the paragraph's effect claim is contestable."
+   }
+  ],
+  "scores_identical": true
+ },
+ "latency_s": {
+  "all": [
+   7.558
+  ],
+  "median": 7.558
+ },
+ "projection": {
+  "calls": 1109,
+  "in_flight": 4,
+  "seconds": 2095,
+  "cap_seconds": 10800,
+  "share_of_cap": 0.194,
+  "stop_if_over": 0.8,
+  "stop": false
+ }
+}

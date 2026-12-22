@@ -1,0 +1,29 @@
+{
+  "author": "claude",
+  "body": "Will (2026-10-26): find work autonomously. Evidence for SCOPE §6 question 4 (should activation set speed?), under W-030 with activation='speed_factor' as the assumption not accepted by Will. Proved: if every cell's speed is multiplied by one common factor x, the trajectory is the same path traversed x times faster, so gap(t; x) = gap(x t; 1) exactly; over a short window the raw change is x times the unit-activation change, so L3 scales with x and V = L2 x L3 counts activation twice (quadratic at first order), under any normalization monotone in the raw change. With cells of unequal activation the paths change (review #20 F5). Numeric check with obelisk.flow at activation 1, 0.5, 0.25 for lone and paired cells. Deliverable records/runs/20261026-activation-speed/ (PACKET.md, check.py, output). Nothing adopted.\n\nDone when: committed, starscream has reviewed, lead merges on Will's word.",
+  "branch": "claude/research-packet-905ad9",
+  "comments": 0,
+  "createdAt": 1793030000000,
+  "labels": [
+    "theory",
+    "research",
+    "dynamics"
+  ],
+  "note": "2026-10-26: committed on claude/research-packet-905ad9 (commit after f239300). T1 exact time rescaling (package bit-identical; landing time 10.09 at x = 1/2 vs 5.05 at x = 1). T2 raw change ratios 0.502 / 0.251 at T = 0.05 for x = 1/2, 1/4, so V = L2 x L3 with L2 = x is quadratic in x at first order. T3 unequal activations change routes (5.5e-4, 2.3e-3). Awaiting starscream.",
+  "note2": "2026-10-26: branch tip 7d160bc; framing stays conditional ('if activation entered as a common speed factor').",
+  "note_merge": "2026-10-26: merged to main by the head on Will's word (\"Yes, merge the three research packets (#30, #31, #32) with the later-results notes to main and close their tracker issues.\"). main = 71633ed. Starscream set review pass with changes, all required errata applied. Framed conditionally throughout; activation's entry remains an unmade choice of Will's. Nothing adopted.",
+  "num": 32,
+  "owner": "researcher",
+  "priority": "p2",
+  "refs": [
+    "#22 SCOPE §6 q4",
+    "#20 F5",
+    "W-030",
+    "S29 V = L2 x L3"
+  ],
+  "review": "starscream 2026-10-26 (set review): pass with changes, F1-F3 required, F4 advisory. Applied at 880a587: #29 sentence replaced (no blur numbers exist; 'unless x is known'); bit-exactness limited to powers of two; the 'intended' option restored. Awaiting Will's word to merge.",
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Activation as a common speed factor: the time-rescaling identity and what it does to V = L2 x L3",
+  "updatedAt": 1793060000000
+}

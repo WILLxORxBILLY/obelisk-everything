@@ -1,0 +1,120 @@
+{
+  "workstream": "12-real-analysis-certificate",
+  "observed_start_utc": "2026-09-20T12:43:47Z",
+  "observed_end_utc": "2026-09-20T12:54:00Z",
+  "budget": {
+    "type": "instruction-level wall-clock and soft-token target; not provider-enforced",
+    "wall_minutes": 120,
+    "soft_tokens": 90000,
+    "actual_token_count": null,
+    "token_count_status": "unavailable",
+    "diagnostic_triggered": false,
+    "diagnostic_trigger_reason": null
+  },
+  "environment": {
+    "os_arch_observed": "macOS arm64",
+    "lean_version": "4.34.0",
+    "lean_commit": "293d5d0c0c3f3dded4688b3ccd6a33939ac5102b",
+    "lean_binary_sha256": "1b370cfcbf44e80d1b004ab1b1ab9a4c73951f9f7c242140bcff9bc577576554",
+    "mathlib_tag": "v4.34.0",
+    "mathlib_commit": "5ed2965256430c3649e86755f9576b54eca72435",
+    "mathlib_tree": "346a3a2f70557751b9ce76515b7cfdb7440163a3",
+    "certificate_sha256": "fe76aa9376eb7c536d85ead61541c80e6ef71fdf3fbbcc280b1aa1a5759120f8"
+  },
+  "commands": [
+    {
+      "command": "lean Smoke.lean",
+      "exit": 1,
+      "purpose": "TDD red check: confirmed Mathlib was initially absent",
+      "result": "unknown module prefix Mathlib"
+    },
+    {
+      "command": "git clone --depth 1 --branch v4.34.0 https://github.com/leanprover-community/mathlib4.git mathlib4",
+      "exit": 0,
+      "result": "checked out 5ed2965256430c3649e86755f9576b54eca72435"
+    },
+    {
+      "command": "lake update; lake exe cache get",
+      "exit": 0,
+      "result": "package heads advanced; first cache lookup decompressed 0 and was rejected as an invalid pin state"
+    },
+    {
+      "command": "git checkout -- lake-manifest.json; checkout every manifest package revision; lake exe cache get",
+      "exit": 0,
+      "result": "8,906 cache files decompressed; all dependency revisions restored"
+    },
+    {
+      "command": "lake build Mathlib",
+      "exit": 0,
+      "result": "build completed successfully, 8,923 jobs"
+    },
+    {
+      "command": "lake env lean Certificate.lean (attempt 1)",
+      "exit": 1,
+      "result": "expected development failures in derivative normalization and measure proof"
+    },
+    {
+      "command": "lake env lean Certificate.lean (attempt 2)",
+      "exit": 1,
+      "result": "measure set-identity subgoal remained"
+    },
+    {
+      "command": "lake env lean Certificate.lean (attempt 3)",
+      "exit": 0,
+      "result": "initial 8-theorem certificate checked without sorryAx"
+    },
+    {
+      "command": "lake env lean Certificate.lean (attempts 4-6)",
+      "exit": 1,
+      "result": "TDD iterations while adding integrable/nonintegrable last-mile theorems"
+    },
+    {
+      "command": "./verify.sh 2>&1 | tee VERIFIER_OUTPUT.txt",
+      "exit": 0,
+      "result": "final 10-theorem certificate checked; exact statements and axiom dependencies printed"
+    }
+  ],
+  "proof_obligations": {
+    "proved": [
+      "gap_pos",
+      "gap_hasDerivAt",
+      "gap_tendsto_zero",
+      "requiredCost_gap_identity",
+      "requiredCost_gap_hasDerivAt",
+      "gap_integrableOn_Ioi",
+      "exp_growth_not_integrableOn_Ioi",
+      "bayes_odds_identity",
+      "odds_threshold_iff",
+      "ae_subset_iff_all_inter_measure_le"
+    ],
+    "refuted": [],
+    "open": [],
+    "explicit_instances_checked": 4,
+    "custom_axioms": 0,
+    "sorry_or_admit": 0,
+    "native_decide_shortcuts": 0
+  },
+  "artifacts_written": [
+    "Certificate.lean",
+    "REPORT.md",
+    "TELEMETRY.json",
+    "VERIFIER_OUTPUT.txt",
+    "HASHES_AND_VERSIONS.txt",
+    "verify.sh",
+    "bootstrap.sh",
+    "pin_dependencies.py",
+    "red-output.txt",
+    "compile-attempt-1.txt",
+    "compile-attempt-2.txt",
+    "compile-attempt-3.txt",
+    "compile-attempt-4.txt",
+    "compile-attempt-5.txt",
+    "compile-attempt-6.txt",
+    "mathlib4/"
+  ],
+  "blockers": [],
+  "issues": [
+    "Initial lake update moved package checkouts beyond the release manifest; corrected by restoring and enforcing exact manifest revisions.",
+    "Task-local Mathlib source plus binary cache occupies approximately 7.1 GiB."
+  ]
+}

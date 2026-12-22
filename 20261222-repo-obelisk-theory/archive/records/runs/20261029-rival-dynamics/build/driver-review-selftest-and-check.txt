@@ -1,0 +1,33 @@
+# tracker #99 driver-review fixes
+[2026-10-29 04:11:33 +     0.0s] START burn (cpu limit 1 s)
+[2026-10-29 04:11:33 +     0.0s] START ok (cpu limit 5 s)
+[2026-10-29 04:11:33 +     0.1s] END ok DONE cpu=0.0 fails=[] 
+[2026-10-29 04:11:34 +     1.0s] END burn INCOMPLETE cpu=- fails=[] error: CPU limit
+[2026-10-29 04:11:34 +     0.0s] START long (cpu limit 60 s)
+[2026-10-29 04:11:37 +     3.0s] CAP kill at 0.1 min: killing 1 running jobs, 1 not started
+[2026-10-29 04:11:37 +     3.0s] END long INCOMPLETE cpu=- fails=[] error: killed at the wall kill cap (0.1 min)
+[2026-10-29 04:11:37 +     3.0s] END late INCOMPLETE cpu=0.0 fails=[] error: not started (wall kill cap, 0.1 min)
+[2026-10-29 04:11:37 +     0.0s] START bad (cpu limit 60 s)
+[2026-10-29 04:11:37 +     0.1s] END bad DONE cpu=0.0 fails=['F4'] 
+[2026-10-29 04:11:37 +     0.1s] STOP check FAIL ['F4'] in bad
+[2026-10-29 04:11:37 +     0.1s] END next INCOMPLETE cpu=0.0 fails=[] error: not started: run stopped (check FAIL ['F4'] in bad)
+selftest: PASS
+package pins (§3.5) and loader: pass
+interpreter: pass
+NEW files: ['worlds/rivals.py: not pinned (blob 75492ae640a5)', 'worlds/rival_scoring.py: not pinned (blob 12164f9b8888)', 'run_rivals.py: not pinned (blob 846731a018b8)', 'rivals_report.py: not pinned (blob 0078946c22f5)']
+pins.txt REVIEWED: absent | IN-FORCE: absent
+module scope (loaded so far):
+   ['obelisk', '(loader package, no file)', '-', True]
+   ['obelisk.cells', 'package/src/obelisk/cells.py', 'd38ca69ad3b9', True]
+   ['obelisk.flow', 'package/src/obelisk/flow.py', 'e95d53385ea6', True]
+   ['obelisk.geometry', 'package/src/obelisk/geometry.py', 'bfa15e79a747', True]
+   ['obelisk.normalize', 'package/src/obelisk/normalize.py', 'df955819509d', True]
+   ['obelisk.polar', 'package/src/obelisk/polar.py', 'd218bc27c520', True]
+   ['obelisk.regions', 'package/src/obelisk/regions.py', '6fff659ebe70', True]
+   ['obelisk.window', 'package/src/obelisk/window.py', '7b034de22895', True]
+   ['obelisk.worlds', 'package/src/obelisk/worlds/__init__.py', 'e25dd52f7940', True]
+   ['obelisk.worlds.flow_world', 'package/src/obelisk/worlds/flow_world.py', 'f2e499c779e5', True]
+   ['obelisk.worlds.reading', 'package/src/obelisk/worlds/reading.py', '47b0e0d817c6', True]
+   ['obelisk.worlds.rival_scoring', 'package/src/obelisk/worlds/rival_scoring.py', '12164f9b8888', True]
+   ['obelisk.worlds.rivals', 'package/src/obelisk/worlds/rivals.py', '75492ae640a5', True]
+check: PASS

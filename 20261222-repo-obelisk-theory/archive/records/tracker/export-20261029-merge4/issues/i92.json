@@ -1,0 +1,33 @@
+{
+  "author": "claude",
+  "body": "On W-043. Task (ratchet; builds against #85's draft now and runs only once #91's PROTOCOL.md is committed IN FORCE): (1) the runner: a script that makes one reader call per paragraph through the Claude Code CLI in print mode from an empty directory outside any repository, with the system prompt replaced by the frozen scoring prompt (reader protocol §6.1, D7 option 2 text), no tools, no project/user/local instruction files, memory, hooks, plugins or connectors, the model pinned to claude-haiku-5-5, JSON output parsed, the model id and any version returned logged per call, up to 4 in flight, every call logged with its hash; (2) the three verification calls (reader protocol §6.2) recorded in verify_calls.jsonl with the captured effective system prompt, the environment, the tool list (must be empty) and the sampling behaviour; if any condition cannot be shown, STOP and report; (3) the paragraph fetch of the 70 documents via the Founding Reader tool (free; cap 2,000; hashes; stop on source-version change), condition 3 and the 15-per-essay cap, blinding and the blinding check; (4) the reader gate (G0 anchors, up to 3 prompt versions under the reader protocol's rules; the 28 departure probes; the stance diagnostic) with its stop; (5) the jitter sample (250 calls) then single reads in the frozen order; (6) the verdict by stepclass88.py (records/runs/20261028-step-classing/, unchanged by import; repeat_variance='pooled'), both readings printed, the per-measure flags and qualifications; (7) RESULTS.md with the verdict in plain words for Will, the call counts, what stopped if anything, what was not run. Starscream reviews. Run folder records/runs/20261028-direction-check-run/.\n\nDone when: the verification calls pass (or the stop is recorded), the check runs to a verdict or an honest INCOMPLETE under the caps, RESULTS.md, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-2-a53011",
+  "comments": 0,
+  "createdAt": 1793571000000,
+  "id": "i92",
+  "labels": [
+    "experiment",
+    "real-text",
+    "spending"
+  ],
+  "note": "2026-10-28 08h: opened by the head on W-043. STARTED (ratchet builds the runner and verification now; the reads wait for #91 IN FORCE).",
+  "note2": "2026-10-28 09h: phase 1 (ratchet) stopped at verification: all D1 conditions met (empty directory outside any repository; no tools, MCP servers, skills, hooks, CLAUDE.md or memory; model claude-haiku-5-5 logged per call; no money, overage disabled; sampling not fixed; median latency 5.55 s, 1,109 calls about 26 min) EXCEPT that Claude Code 2.1.311 always adds a generic harness preamble (an SDK identity sentence, the account-email note, an environment/date block) before the frozen prompt, removable only in a pay-per-use mode not authorised. HEAD'S DECISION [head's judgement; Will may reverse]: proceed under a recorded deviation, the preamble captured and checked for equality on every call, session persistence off, the saved session file holding the email deleted after hashing. 8 calls spent (6 verification, 2 exploration), 1,292 remain. Phase 1 continues: fetch, blinding, gate/reads/verdict scripts, mock tests; no gate or essay call until the head's word after #91 is in force.",
+  "note3": "2026-10-28 10h: W-044 clears the route (the preamble recorded per call) and the model (Haiku first; Sonnet if Haiku fails the gate). Phase 2 (gate, then reads) may begin once phase 1 is reported done with the per-call request check, the INCOMPLETE test and gate_items.jsonl committed.",
+  "note4": "2026-10-28 15h: format gate PASS (aa73c72); step 0 frozen (ed149b8); reader gate PASS on Haiku, 40 calls (9be2c3e); reads 872 calls, every one valid and byte-identical to the template, no stop, 21 min, no money; VERDICT AGAINST at the bar (60 steps; 19 moved, 6 our way, 13 the other way, ceiling 13); 17 of 19 moved steps Hamilton's, without him NO COUNT; opponents' 17 steps NO COUNT; neither measure falls alone; set-aside AGAINST, bursts-only UNDECIDED, rule-A AGAINST (42 moved, 21 against). Committed at 6dd16d6. REVIEW dispatched to starscream with an independent recount required. Calls 921 of 1,300.",
+  "note5": "2026-10-28 16h: REVIEWED (starscream) PASS WITH CHANGES, 9 findings, the verdict reproduced exactly by independent code; errata applied (the plain words carry the frozen rule's meaning, the limits and the knife-edge facts: Federalist 69 starts 4 of 13 wrong-way steps and dropping it gives UNDECIDED; 11 essays or 15 paragraphs each decisive alone; 13 of 19 vs a coin toss p 0.084; verdict.py now stops on reads outside the plan); RECHECK PASS. Standing result: the direction check on real dated essays, by the frozen rule, is AGAINST (60 steps, 19 moved, 6 our way, 13 the other way, the ceiling 13), which closes the real-motion route for clause-link subjects as this reader placed them and stops the single-writer checks; the margin is the thinnest possible; movement both ways rather than a steady drift; mostly Hamilton; one cheap reader, no second. 921 calls, no money. Queue item 42 for Will: accept, or test the knife edge once with a second reader, or narrow the subjects by hand.",
+  "note6": "2026-10-28: CLOSED with merge 2: main fast-forwarded ca300ff -> 13afad7 on W-048. Standing result on main: AGAINST at the bar (60 steps, 19 moved, 6 our way, 13 the other way, ceiling 13), one reader; the second reader (#95) failed its gate and Will accepted that (W-047), so this verdict stands alone. What follows waits on Will.",
+  "num": 92,
+  "owner": "ratchet",
+  "priority": "p0",
+  "refs": [
+    "#91",
+    "#85",
+    "#88",
+    "#5",
+    "#81"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "The direction check, run: the runner for the Claude Code reader route (three verification calls recorded; frozen prompt; model pinned; no tools, no project files), the paragraph fetch and blinding, the reader gate, the jitter sample and single reads, the verdict by #88's code; then RESULTS.md",
+  "updatedAt": 1793596000000
+}

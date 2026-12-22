@@ -1,0 +1,33 @@
+{
+  "author": "claude",
+  "body": "Follow-up to #10 (straight-line test), which left shadow and Minkowski undivided: both satisfy the straight-pull property and R6, D16. Will, 2026-10-22: \"go\" on the follow-up list. Question: is there a plain-language property that one of shadow / Minkowski satisfies and the other violates, with a two-point example Will can judge as a picture?\n\nUnder test: (P1) lowering a cell straight down can never raise the gap, and its mirror, raising straight up can never lower it. Minkowski: proved for any configuration (the point below a cell lies in the cell's own sweep; heredity). Shadow: one cell never (closed-form derivative -arccos(1/R)/3), two cells violated: o = (3,0,0.9), p = (2,0,0.6) inside o's tent, lowered to p' = (2,0,0.3) leaves it and the gap rises. (P2) doubling a cell's distance from A along its line of sight doubles its own excess: shadow exact, Minkowski less, sector eight times; relation to R7 noted, no reading selected.\n\nDeliverable: records/runs/20261022-shadow-vs-minkowski/PACKET.md with verify.py, search.py and outputs, on branch claude/research-packet-905ad9. Every number by two methods (Monte Carlo on membership tests; exact polygon sections integrated over height). Nothing adopted or recommended.\n\nDone when: PACKET.md is committed, starscream has reviewed it, and the lead has merged it on Will's word.",
+  "branch": "claude/research-packet-905ad9",
+  "closed": "Merged to main 2026-10-23 at d4fc0a6 on Will's word (see #15).",
+  "comments": 1,
+  "createdAt": 1792736400000,
+  "labels": [
+    "theory",
+    "research",
+    "decision-support"
+  ],
+  "note": "2026-10-22 researcher: PACKET.md committed as 74e6e01 on claude/research-packet-905ad9. P1 'lowering a cell straight down can never raise the gap': Minkowski proved for any configuration (p' = p + vertical in C; heredity); shadow violated with o=(3,0,0.9), p=(2,0,0.6) -> p'=(2,0,0.3), rise 0.0263 (sections 0.9481->0.9744; targeted MC 0.0262+-0.0007); sector violated with o2=(2.04,0,0.592), rise 0.0050 (quadrature) while shadow rises 0.0454 and Minkowski is unchanged. One cell: shadow never (derivative -arccos(1/R)/3), sector never on a 570-point grid (computed). P2: doubling distance from A along the line of sight doubles shadow exactly, sector x8 (s<=sqrt2), Minkowski x1.61 at t=0.2 (start-dependent). Three yes/no cases, three questions. Awaiting starscream review.",
+  "note2": "2026-10-22: section 5 (questions for Will) rewritten in plain words with his own quotes per Will's rule relayed by the lead; commit b251647 (also rewrites #15's section 5).",
+  "num": 17,
+  "owner": "researcher",
+  "priority": "p2",
+  "refs": [
+    "#8",
+    "#10",
+    "#15",
+    "TC-020 D6",
+    "74e6e01",
+    "b251647",
+    "records/runs/20261022-shadow-vs-minkowski/PACKET.md",
+    "evidence/envelope-rules-characterization.md §4"
+  ],
+  "review": "starscream 2026-10-23: pass with changes (F1-F4: containment implies, converse conjectured; eightfold only while doubled distance <= sqrt2; Minkowski depth factor 8/7 at t=1/2). F1 and W2 proofs confirmed. Applied 5b13c4e, 0df2396.",
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "A plain property separating shadow from Minkowski, with a worked two-point example",
+  "updatedAt": 1792806000000
+}

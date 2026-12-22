@@ -1,0 +1,1 @@
+tracker #104. Read-only export of the tracker's `issues` collection, taken 2026-10-29 during step 0 of the organization exercise, BEFORE the five status rewordings of that afternoon (#5 to "waiting on Will"; #39, #84, #85, #86 to "done" with a dated note each). The live tracker is the source; this is the copy that lives with the code. A fresh export is written at every merge.

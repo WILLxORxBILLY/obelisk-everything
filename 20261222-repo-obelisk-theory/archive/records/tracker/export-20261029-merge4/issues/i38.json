@@ -1,0 +1,33 @@
+{
+  "author": "claude",
+  "body": "Found by #36 (records/runs/20261026-pictures-for-will/EVIDENCE.md flags X3, X5, D1, G3; review.md finding 12). Integrate only rulings already on record, under the change protocol in theory/changes/ (a TC record per change naming the ruling); no new claim, no ruling inferred. Items: (1) CL-012 still says the theory names no smallest unit, against TC-020 (cells, Will 2026-10-22); (2) CL-166 and the claim-map row exterior-links still name the hull and the reach as candidates, against W-028 ('no i don't believe so', the hull's bridge is not gap) and the 2026-10-22 field (tent, sector, sweep, fin); (3) the carriers list four candidate drawings while all work since 2026-10-23 uses three: no ruling drops the fin, so the carriers stay at four and the research records get a note, not the carriers; (4) #20's sentence that H1 'is incompatible with this candidate law under gradient speed' against W-030's scope (the law says nothing about H1) and the research-packet review's D1: add a later-result note to #20, do not edit the carrier. Do not touch theory/proofs/claim-map.json until #33's review closes (one writer). Run folder records/runs/20261026-carrier-integration/.\n\nDone when: TC record(s) written, carrier lines changed only where a ruling warrants, starscream review passed, errata applied; head merges on Will's word; the research contract refresh (#37) follows.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793208000000,
+  "labels": [
+    "theory",
+    "carriers",
+    "integration"
+  ],
+  "note": "2026-10-26: FINISHED (owner alpha-trion) and committed by the head: TC-021 (CL-012 drops 'the theory names no smallest unit' per W-018; CL-166 and exterior-links drop the hull as candidate per W-028; reach KEPT, no ruling covers it; fin KEPT, no ruling drops it); LEAN.md line to match; #20 later-result note on H1 against W-030's scope; TC-021 index row added by the head. Register check: four pre-existing errors ('CLAIMS.jsonl is stale' etc.) remain; do not run the register build (would drop hand-added note fields). Claim-map exterior-links wording change queued until #33 closes. Question for Will recorded: are the reach, the cylinder, the bell and 'penrosing it' still candidate drawings? Starscream review dispatched.",
+  "note2": "2026-10-26: REVIEWED by starscream (71cd35d): pass with changes, 5. Register edits and the #20 note hold; keeping the reach is right; nothing adopted (S54). Required: the head's LEAN.md edit broke the record convention and is not in TC-021; the question for Will misdescribes the cylinder (a cutoff, not a drawing), lacks sources for the bell and 'penrosing it', and uses labels; build warning understated; W2 qualifier dropped. Advisory: CL-035 still names the hull; register and CURRENT-POSITION name different candidate sets (needs Will). Errata in progress by the owner.",
+  "note3": "2026-10-26/27: errata 1-5 applied by the owner at 82eb724 (LEAN.md restored with dated note; CL-035 too; plain-words question for Will on which drawings stay in play; cylinder/bell/'penrosing it' dropped, no primary source). Recheck dispatched. Still queued: claim-map exterior-links wording (claim-map.json + CLAIM-MAP.md identical, checker), rows CL-168, CL-170-172 unannotated, register vs CURRENT-POSITION candidate sets differ (needs Will).",
+  "note4": "2026-10-27: RECHECK (dcc2ac1) pass with changes, 2: the fin was described backwards in the question for Will (required); 'not joined to it' wrong for the straight-down cone; context bullets carry labels. Owner fixing, plus the queued claim-map exterior-links wording (claim-map.json/CLAIM-MAP.md identical; check_proofs.py).",
+  "note5": "2026-10-27: recheck fixes and the claim-map exterior-links wording committed (check_proofs.py passes; register check unchanged, three pre-existing errors). Merge on Will's word. Question for Will (which drawings stay in play) ready in RESULTS.md.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 38,
+  "owner": "alpha-trion",
+  "priority": "p2",
+  "refs": [
+    "#36",
+    "TC-020",
+    "W-028",
+    "W-030",
+    "theory/CLAIMS.jsonl",
+    "theory/changes/"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Carrier integration: claims and position lines stale against rulings already on record (CL-012 vs TC-020; CL-166/exterior-links vs W-028; #20 H1 sentence vs W-030 scope)",
+  "updatedAt": 1793569000000
+}

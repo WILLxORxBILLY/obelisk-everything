@@ -1,0 +1,2522 @@
+{
+  "mission_start": "2026-09-20T07:22:35-05:00",
+  "packaged_at": "2026-09-20T09:21:21.578886-05:00",
+  "overall_deadline": "2026-09-20T12:22:35-05:00",
+  "elapsed_wall_seconds_at_packaging": 7126.578886,
+  "worker_count": 23,
+  "workers": {
+    "01-kernel": {
+      "workstream": "01-kernel",
+      "task": "Minimal parametric specification and existence/coherence proof for the current Obelisk framework",
+      "observed_start_utc": "2026-09-20T12:25:30Z",
+      "observed_start_local": "2026-09-20T07:25:30-05:00",
+      "observed_end_utc": "2026-09-20T12:31:50Z",
+      "elapsed_seconds_to_substantive_completion": 380,
+      "budget": {
+        "wall_clock_minutes": 70,
+        "soft_token_target": 40000,
+        "enforcement": "instruction-level target, not a runtime hard limit",
+        "diagnostic_threshold_minutes": 55,
+        "diagnostic_mode_entered": false,
+        "diagnostic_trigger_reason": null
+      },
+      "token_counts": {
+        "input": null,
+        "output": null,
+        "total": null,
+        "availability": "No provider token counter was exposed to this workstream."
+      },
+      "sources_read": [
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/SOURCE_CONTRACT.md",
+        "/Users/founder/exports/obelisk-proof-followup-2026-09-19/proof.md",
+        "/Users/founder/exports/obelisk-proof-followup-2026-09-19/audit.md",
+        "/Users/founder/exports/obelisk-proof-followup-2026-09-19/verification.json",
+        "/Users/founder/exports/obelisk-formal-research-2026-09-19/formal-research.md",
+        "/Users/founder/.hermes/skills/research/source-faithful-editing/references/semantic-geometry-and-limits.md",
+        "/Users/founder/.hermes/skills/research/source-faithful-editing/references/proof-closure-and-lossy-abstraction.md"
+      ],
+      "artifacts_written": [
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/01-kernel/REPORT.md",
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/01-kernel/check_kernel.py",
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/01-kernel/verification.json",
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/01-kernel/TELEMETRY.json"
+      ],
+      "commands_and_tests": [
+        {
+          "command": "date -u ... && date ...",
+          "exit_code": 0,
+          "result": "Recorded UTC and local start timestamps."
+        },
+        {
+          "command": "python3 check_kernel.py",
+          "exit_code": 0,
+          "result": "51 checks passed; verification.json written."
+        },
+        {
+          "command": "initial inline acceptance scan; py_compile; check_kernel.py",
+          "exit_code": 0,
+          "result": "The first inline scan raised an assertion because its literal phrase detector expected 'schools overlap'; the report used 'They overlap at'. Later chained commands still ran and the shell's final exit was 0. This was a checker-string issue, not a report defect."
+        },
+        {
+          "command": "corrected acceptance scan && python3 -m py_compile check_kernel.py && python3 check_kernel.py",
+          "exit_code": 0,
+          "result": "All 20 requested-content predicates passed, Python compilation passed, and all 51 witness/counterexample checks passed."
+        },
+        {
+          "command": "Python UTC elapsed-time calculation",
+          "exit_code": 0,
+          "result": "Observed substantive completion at 2026-09-20T12:31:50Z; elapsed 380 seconds."
+        },
+        {
+          "command": "artifact listing plus Python JSON/artifact validation",
+          "exit_code": 0,
+          "result": "Confirmed the four authorized artifacts exist, both JSON files parse, verification reports 51 passing checks, unavailable token count remains null, and REPORT.md is nontrivial in size."
+        }
+      ],
+      "proof_obligations": {
+        "proved": [
+          "Downward-closed compatibility makes joint compatibility imply singleton nonrejection, while the converse fails.",
+          "A locally integrable multiplicative barrier yields finite-time nonattainment.",
+          "Strictly oriented radial measurements transfer the sign of the net interaction.",
+          "Contact and causal activity are independent interface fields.",
+          "An explicit 3D conical realization simultaneously has finite-time nonattainment, an inactive contacting belief, active inward and outward interactions, overlapping schools, and individually nonrejected but jointly incompatible beliefs.",
+          "The explicit witness approaches the ideal with finite total required work and infinite arrival time."
+        ],
+        "refuted_as_uniform_overclaims": [
+          "Singleton permission implies joint permission.",
+          "Pairwise compatibility implies total finite compatibility.",
+          "Contact or adoption forces motion.",
+          "Geometry plus measurement selects a causal sign.",
+          "Opposing active interactions determine their net sign.",
+          "Divergent marginal density implies infinite total work.",
+          "Positive work density implies nonattainment.",
+          "Finite total work implies finite-time arrival.",
+          "Coordinates determine truth or compatibility.",
+          "Overlapping schools may be treated as a partition without an aggregation rule.",
+          "A mean identifies an adoption distribution.",
+          "Full geometric collapse can retain rejection information without a separate channel."
+        ],
+        "open_or_application_dependent": [
+          "Empirical calibration of beliefs, schools, measurements, receptivity, adoption, effort, and interaction laws.",
+          "Selection of a domain-specific constitutive law from the admitted family.",
+          "Canonical or unique semantic geometry.",
+          "Any universal social, thermodynamic, or logical-to-geometric causal law."
+        ]
+      },
+      "verification_scope": "Finite and numerical checks support the written proof. They are not a proof-assistant certificate, a proof of the formal consistency of all mathematics, or empirical validation.",
+      "blockers": [],
+      "issues": [
+        "The first acceptance scan used an overly literal overlap phrase and emitted an assertion; the corrected scan passed without changing the report."
+      ]
+    },
+    "02-geometry": {
+      "task": "Geometric/measurement core of fixed-ideal scaffolding",
+      "worker": "02-geometry",
+      "observed_start": "2026-09-20T07:25:44-05:00",
+      "observed_end": "2026-09-20T07:30:57-05:00",
+      "observed_wall_seconds": 313,
+      "budget": {
+        "type": "instruction-level wall-clock and soft token target",
+        "wall_minutes": 70,
+        "soft_token_target": 40000,
+        "diagnostic_threshold_minutes": 55,
+        "diagnostic_triggered": false,
+        "diagnostic_trigger_reason": null,
+        "enforcement_claimed": false
+      },
+      "token_usage": {
+        "input": null,
+        "output": null,
+        "total": null,
+        "availability": "Provider/runtime token counters were not exposed to this worker."
+      },
+      "commands_and_tests": [
+        {
+          "command": "date -Iseconds",
+          "exit_code": 0,
+          "purpose": "Record observed start timestamp."
+        },
+        {
+          "command": "python3 -c \"import sympy; print(sympy.__version__)\"",
+          "exit_code": 1,
+          "purpose": "Check optional symbolic dependency.",
+          "result": "SymPy absent; no installation was needed because checks were implemented with the Python standard library."
+        },
+        {
+          "command": "python3 check_geometry.py",
+          "exit_code": 0,
+          "purpose": "Run seven finite exact/numerical checks and write verification.json.",
+          "result": "7/7 passed."
+        },
+        {
+          "command": "python3 check_geometry.py plus REPORT.md structural sanity assertions",
+          "exit_code": 0,
+          "purpose": "Re-run checks after edits; reject carriage-return corruption, malformed target text, or unbalanced display-math delimiters.",
+          "result": "7/7 checks passed; 42 display-math delimiter pairs; no carriage-return control characters."
+        },
+        {
+          "command": "date/datetime timestamp and elapsed-time calculation",
+          "exit_code": 0,
+          "purpose": "Record observed end and wall time."
+        }
+      ],
+      "artifacts_written": [
+        "REPORT.md",
+        "check_geometry.py",
+        "verification.json",
+        "TELEMETRY.json"
+      ],
+      "proof_obligations": {
+        "proved": [
+          "Universal localized nonnegative-weight decrease iff residual-set inclusion modulo null sets.",
+          "Complete positive-weight sign classification for one-sided versus mixed residual changes.",
+          "Opposing-sign positive measurements for mixed set changes.",
+          "Fixed-inner-boundary Reynolds transport formula.",
+          "Universal instantaneous surface-weight sign iff normal velocity is one-signed almost everywhere.",
+          "Exact smooth 3D mixed-motion sphere witness with opposing signs.",
+          "Exact finite right-circular-cone parallel-body volume formula and nonattaining growth/decay trajectories.",
+          "Integrability distinction for divergent last-mile density."
+        ],
+        "refuted": [
+          "One scalar decrease implies residual-set inclusion.",
+          "Mixed inward/outward movement has a measurement-independent aggregate sign.",
+          "Zero aggregate rate implies no local movement.",
+          "Divergent marginal density alone implies infinite total work or arrival time."
+        ],
+        "open": [
+          "Author-ratified semantic metric, base measure, and admissible measurement family.",
+          "Application-specific belief-to-surface dynamics and empirical calibration.",
+          "Operational measurement of semantic resolution without conflating it with correctness or confidence."
+        ]
+      },
+      "blockers": [],
+      "scope_limits": [
+        "Runnable checks are not a proof-assistant certificate.",
+        "No empirical validation is claimed.",
+        "No metric or causal law is selected on the author's behalf."
+      ]
+    },
+    "03-density": {
+      "task": "Close the energy-density/asymptotic-last-mile mathematics with full assumptions",
+      "workstream": "03-density",
+      "observed_start": "2026-09-20T07:25:36-05:00",
+      "observed_end": "2026-09-20T07:33:15-05:00",
+      "elapsed_wall_minutes_approx": 7.65,
+      "budget": {
+        "type": "instruction-level wall-clock and soft token target; not runtime-enforced",
+        "wall_minutes": 70,
+        "diagnostic_trigger_minutes": 55,
+        "soft_token_target": 40000,
+        "diagnostic_mode_entered": false,
+        "diagnostic_trigger_reason": null
+      },
+      "token_counts": {
+        "input": null,
+        "output": null,
+        "total": null,
+        "availability": "unavailable; no public token counter was exposed"
+      },
+      "commands_and_tests": [
+        {
+          "command": "date -Iseconds",
+          "purpose": "record observed start",
+          "exit": 0
+        },
+        {
+          "command": "python3 check_density.py",
+          "purpose": "initial verification attempt",
+          "exit": 1,
+          "result": "system Python lacked sympy"
+        },
+        {
+          "command": "python3 -m venv .venv && .venv/bin/python -m pip install sympy",
+          "purpose": "install task-local proof dependency",
+          "exit": 0,
+          "result": "installed sympy 1.14.0 and mpmath 1.3.0 inside the exclusive workstream"
+        },
+        {
+          "command": ".venv/bin/python check_density.py",
+          "purpose": "verification attempt after dependency install",
+          "exit": 1,
+          "result": "CAS could not infer strict positivity of the ellipsoid expression; check was replaced by an equivalent cube-monotonicity identity"
+        },
+        {
+          "command": ".venv/bin/python check_density.py",
+          "purpose": "verification attempt after positivity repair",
+          "exit": 1,
+          "result": "unconstrained symbolic logarithm branch prevented direct definite-integral equality; replaced by derivative plus initial-value verification on the declared real domain"
+        },
+        {
+          "command": ".venv/bin/python check_density.py",
+          "purpose": "verification attempt after logarithm repair",
+          "exit": 1,
+          "result": "uniform Simpson quadrature was inaccurate near an integrable endpoint singularity; changed variables q=u^2"
+        },
+        {
+          "command": ".venv/bin/python check_density.py",
+          "purpose": "full symbolic/numerical verification",
+          "exit": 0,
+          "result": "43/43 checks passed; verification.json written"
+        },
+        {
+          "command": ".venv/bin/python -m py_compile check_density.py && .venv/bin/python check_density.py >/dev/null",
+          "purpose": "final syntax and regression audit",
+          "exit": 0
+        },
+        {
+          "command": "programmatic REPORT.md coverage audit",
+          "purpose": "verify theorem, counterexample, 3D-example, assumptions, units, and supplementary-check coverage",
+          "exit": 0,
+          "result": "6 theorems, 10 counterexamples, 4 exact 3D examples; all required coverage flags true"
+        },
+        {
+          "command": "date -Iseconds",
+          "purpose": "record observed end",
+          "exit": 0
+        }
+      ],
+      "artifacts_written": [
+        "REPORT.md",
+        "check_density.py",
+        "verification.json",
+        "requirements.txt",
+        "TELEMETRY.json",
+        ".venv/ (task-local Python environment)"
+      ],
+      "proof_obligations": {
+        "proved": [
+          "Jacobian accounting, marginal cost, total work, and coordinate invariance",
+          "raw-volume, gap-depth, and weighted-volume progress-per-energy identities with units",
+          "exact cumulative-energy work clock and arrival criterion",
+          "sharp state-dependent-power arrival integral criterion",
+          "power-law classification of divergent density, integrable work, and finite/infinite limiting time",
+          "sharp diminishing-return criteria relative to each selected progress measure",
+          "rate consequences under an upper power bound",
+          "positive finite-time separation in exact spherical and ellipsoidal 3D scaffolds without a completed or exhausted phase"
+        ],
+        "refuted_unconditionally": [
+          "divergent density implies infinite total work",
+          "divergent density implies infinite arrival time",
+          "finite total work implies finite arrival time",
+          "diminishing progress per energy implies slowing progress per time",
+          "remaining-cost decrease alone proves geometric progress",
+          "endpoint scalar volume determines work without path assumptions",
+          "coordinate marginal divergence is volume-density divergence"
+        ],
+        "open": [
+          "application-specific calibration of density, Jacobian, progress weights, paths, and power",
+          "empirical derivation of a last-mile exponent from receptivity or adoption",
+          "whether energy is literal joules in any application",
+          "a universal belief-to-scaffold causal law"
+        ]
+      },
+      "verification": {
+        "status": "passed",
+        "check_count": 43,
+        "scope": "supplementary symbolic/numerical checks, not substitutes for proofs, not a proof-assistant certificate, and not empirical validation"
+      },
+      "blockers": [],
+      "issues_resolved": [
+        "system Python lacked sympy; used an isolated task-local virtual environment",
+        "symbolic positivity and logarithm branch checks were reformulated without weakening the claimed identities",
+        "singular numerical quadrature was stabilized by an exact endpoint-resolving substitution"
+      ],
+      "write_boundary": {
+        "authorized_directory": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/03-density/",
+        "repository_or_original_edits": false,
+        "config_or_profile_edits": false
+      }
+    },
+    "04-receptivity": {
+      "workstream": "04-receptivity",
+      "task": "Conditional Bayesian selection theorem for increasing last-mile belief-conversion cost",
+      "observed_start_utc": "2026-09-20T12:27:22Z",
+      "observed_end_utc": "2026-09-20T12:31:25Z",
+      "observed_elapsed_seconds": 243,
+      "budget": {
+        "wall_clock_instruction_minutes": 70,
+        "soft_token_target": 40000,
+        "enforcement": "instruction-level target, not a runtime-enforced limit",
+        "diagnostic_triggered": false,
+        "diagnostic_trigger_reason": null
+      },
+      "tokens": {
+        "input": null,
+        "output": null,
+        "total": null,
+        "availability": "Provider token counters were not exposed to this worker; values are unknown and not estimated."
+      },
+      "sources_read": [
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/SOURCE_CONTRACT.md",
+        "/Users/founder/.hermes/skills/research/source-faithful-editing/SKILL.md",
+        "/Users/founder/.hermes/skills/research/source-faithful-editing/references/semantic-geometry-and-limits.md",
+        "/Users/founder/exports/obelisk-proof-followup-2026-09-19/proof.md (relevant adoption/decay section)"
+      ],
+      "commands_and_tests": [
+        {
+          "command": "python3 check_receptivity.py",
+          "exit_code": 1,
+          "result": "Failed on a checker typo in the varying-gap-weight assertion: numerator was entered as 1/100 instead of 1. The theorem/report claim was unchanged."
+        },
+        {
+          "command": "python3 check_receptivity.py",
+          "exit_code": 0,
+          "result": "31 exact checks passed; verification.json written."
+        },
+        {
+          "command": "python3 -m py_compile check_receptivity.py && python3 -m json.tool verification.json >/dev/null",
+          "exit_code": 0,
+          "result": "Python syntax and verification JSON validated."
+        }
+      ],
+      "artifacts_written": [
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/04-receptivity/REPORT.md",
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/04-receptivity/check_receptivity.py",
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/04-receptivity/verification.json",
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/04-receptivity/TELEMETRY.json"
+      ],
+      "proof_obligations": [
+        {
+          "id": "R0",
+          "status": "proved",
+          "claim": "Bayesian posterior-odds threshold yields c_i=[log theta_i-log o_i]_+/r_i under an explicit linear log-likelihood-ratio effort channel."
+        },
+        {
+          "id": "R1",
+          "status": "proved",
+          "claim": "Finite easier-first sorting minimizes every cardinality prefix and gives nondecreasing marginal conversion costs."
+        },
+        {
+          "id": "R2",
+          "status": "proved",
+          "claim": "A fixed finite population with finite individual costs has bounded marginal and total cost; an infinite holdout cost is a discrete obstruction, not asymptotic divergence."
+        },
+        {
+          "id": "R3",
+          "status": "proved",
+          "claim": "Power-tail population cost quantile gives diverging marginal cost; total cost is infinite exactly for alpha>=1."
+        },
+        {
+          "id": "R4",
+          "status": "proved",
+          "claim": "Countable weighted construction has residual 2^-m, next cost m+1, infinite full-adoption cost, and unique finite-cost prefix minimizers at designated targets."
+        },
+        {
+          "id": "R5",
+          "status": "proved conditionally",
+          "claim": "Under an explicit equal fixed belief-to-gap contribution and fixed other components, increasing conversion cost transfers to one belief-dependent gap-reduction component."
+        },
+        {
+          "id": "empirical_applicability",
+          "status": "open/outside scope",
+          "claim": "No empirical population, receptivity origin, power-tail exponent, stable channel, or universal belief-to-surface coupling was established."
+        }
+      ],
+      "counterexamples_supplied": [
+        "Social reinforcement can reduce the next Bayesian conversion burden.",
+        "Changing evidence technology can reorder cases.",
+        "Varying gap/ideal weights can reverse cost per unit gap reduction.",
+        "Different decision thresholds separate willingness from posterior updating.",
+        "Diverging marginal density with alpha<1 has finite total cost.",
+        "Surface progress and adoption can vary independently when no coupling is assumed."
+      ],
+      "blockers": [],
+      "scope_integrity": {
+        "genetics_investigated": false,
+        "writes_outside_assigned_directory": false,
+        "adoption_identified_with_all_surface_progress": false
+      }
+    },
+    "05-allocation": {
+      "worker": "05-allocation",
+      "task": "conditional resource-allocation-to-geometric-gap transition",
+      "observed_start_utc": "2026-09-20T12:27:55Z",
+      "observed_end_utc": "2026-09-20T12:35:42Z",
+      "observed_start_local": "2026-09-20T07:27:55-0500",
+      "observed_end_local": "2026-09-20T07:35:42-0500",
+      "budget": {
+        "wall_clock_instruction_minutes": 70,
+        "soft_token_target": 40000,
+        "provider_hard_cap_claimed": false,
+        "token_count": null,
+        "token_count_status": "unavailable: no public token counter was exposed to this worker",
+        "diagnostic_mode_entered": false,
+        "diagnostic_trigger_reason": null
+      },
+      "sources_read": [
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/SOURCE_CONTRACT.md",
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/INTEGRATION_CANDIDATE.md",
+        "/Users/founder/exports/obelisk-proof-followup-2026-09-19/proof.md (targeted search results)",
+        "/Users/founder/exports/obelisk-proof-followup-2026-09-19/audit.md",
+        "/Users/founder/exports/obelisk-proof-followup-2026-09-19/check_proof.py",
+        "/Users/founder/.hermes/skills/research/source-faithful-editing/references/proof-closure-and-lossy-abstraction.md",
+        "/Users/founder/.hermes/skills/research/source-faithful-editing/references/semantic-geometry-and-limits.md"
+      ],
+      "commands_and_tests": [
+        {
+          "command": "date -u +%Y-%m-%dT%H:%M:%SZ && date +%Y-%m-%dT%H:%M:%S%z",
+          "exit_code": 0,
+          "result": "captured observed start timestamps"
+        },
+        {
+          "command": "python3 check_model.py",
+          "exit_code": 1,
+          "result": "initial version blocked because system Python lacked sympy; no verification artifact claimed from this run"
+        },
+        {
+          "command": "command -v python; command -v python3; conditional Hermes-venv probe",
+          "exit_code": 0,
+          "result": "system python3 found; no usable task-local sympy interpreter found"
+        },
+        {
+          "command": "python3 check_model.py",
+          "exit_code": 0,
+          "result": "117 checks passed; wrote verification.json"
+        },
+        {
+          "command": "python3 -c <artifact consistency assertions>",
+          "exit_code": 0,
+          "result": "verification status passed, check_count 117, report size 32239 bytes, all 10 required theorem/distinction terms present"
+        },
+        {
+          "command": "date -u +%Y-%m-%dT%H:%M:%SZ && date +%Y-%m-%dT%H:%M:%S%z",
+          "exit_code": 0,
+          "result": "captured observed end timestamps"
+        }
+      ],
+      "artifacts_written": [
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/05-allocation/REPORT.md",
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/05-allocation/check_model.py",
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/05-allocation/verification.json",
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/05-allocation/TELEMETRY.json"
+      ],
+      "proof_obligations": {
+        "proved": [
+          "strictly concave heterogeneous quadratic choice yields exact monotone own/group return allocation comparative statics",
+          "full effort distributions are monotone under the type-preserving coupling; no representative-agent assumption is required",
+          "binary entropy-regularized individual/locale choice yields heterogeneous logistic focal shares and a zero-sensitivity floor",
+          "with explicitly increasing external alternatives and separately specified gap opening, the positive gap has exactly one shrink-to-expand reversal and converges to explicit q_star when stated conditions hold",
+          "a <= k*S_inf is the sharp contrast for loss of a positive asymptotic gap in the entropy model",
+          "fixed-alternative autonomous scalar locally Lipschitz dynamics cannot reverse direction across an equilibrium",
+          "the independent lagged two-state system reverses iff B>0 for the specified inherited-allocation initial state, with a sharp strict-positivity bound",
+          "instantaneous expansion requires outward drift to exceed gross inward output; the matched-state threshold is necessary and sufficient",
+          "same-ideal relocation, other-ideal relocation, endorsement, focal effort, gross output, retention, and geometric gap are mathematically distinct"
+        ],
+        "refuted_or_shown_not_to_follow": [
+          "lower perceived return alone entails geometric decay",
+          "support loss alone entails geometric gap expansion",
+          "falling current output erases achieved progress without an outward/destructive mechanism",
+          "focal effort loss identifies abandonment of the ideal or the destination of resources",
+          "fixed alternatives plus instantaneous scalar allocation can produce a shrink-then-expand reversal"
+        ],
+        "open": [
+          "empirical validity and calibration of the choice objectives, perceived returns, work density, opening process, adjustment lag, and gap measurements",
+          "universal application beyond the explicitly declared admissible models",
+          "author ratification of any proposed constitutive equation"
+        ]
+      },
+      "issues": [
+        {
+          "issue": "sympy was unavailable under /usr/bin/python3",
+          "resolution": "rewrote the checker to use only the Python standard library and reran successfully",
+          "blocking": false
+        }
+      ],
+      "external_writes_outside_assigned_directory": false,
+      "verification_scope": "Formula, finite, and numerical trajectory checks only; not a proof-assistant certificate and not empirical validation."
+    },
+    "06-adversary": {
+      "workstream": "06-adversary",
+      "task": "Mathematical adversary and source-faithfulness audit",
+      "time": {
+        "mission_start_from_frozen_contract": "2026-09-20T07:22:35-05:00",
+        "worker_start_observed_at": null,
+        "worker_start_note": "No clock command was run at the first tool call, so an exact worker-start timestamp is unavailable; the mission timestamp is source-provided, not relabeled as worker telemetry.",
+        "first_artifact_timestamp_observed": "2026-09-20T07:32:17-05:00",
+        "end_observed_at": "2026-09-20T07:33:45-05:00",
+        "wall_minutes": null,
+        "wall_minutes_note": "Cannot be computed honestly without an observed worker-start timestamp."
+      },
+      "budget": {
+        "type": "instruction-level target, not provider-enforced",
+        "wall_clock_minutes": 70,
+        "diagnostic_mode_at_minutes": 55,
+        "soft_token_target": 40000,
+        "diagnostic_triggered": false,
+        "diagnostic_trigger_reason": null,
+        "completion_status": "completed before any observable diagnostic trigger"
+      },
+      "tokens": {
+        "input": null,
+        "output": null,
+        "total": null,
+        "availability": "Provider token telemetry was not exposed to this worker."
+      },
+      "sources_read": [
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/SOURCE_CONTRACT.md",
+        "/Users/founder/exports/obelisk-proof-followup-2026-09-19/proof.md",
+        "/Users/founder/exports/obelisk-proof-followup-2026-09-19/audit.md",
+        "/Users/founder/exports/obelisk-formal-research-2026-09-19/formal-research.md",
+        "/Users/founder/.hermes/skills/research/source-faithful-editing/references/semantic-geometry-and-limits.md",
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/01-kernel/REPORT.md",
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/02-geometry/REPORT.md",
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/03-density/REPORT.md",
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/04-receptivity/REPORT.md",
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/05-allocation/REPORT.md"
+      ],
+      "artifacts_written": [
+        "REPORT.md",
+        "check_countermodels.py",
+        "verification.json",
+        "TELEMETRY.json"
+      ],
+      "commands_and_tests": [
+        {
+          "command": "python3 check_countermodels.py",
+          "exit_code": 0,
+          "result": "pass: 17 checks (initial run before S2 regression was added)"
+        },
+        {
+          "command": "python3 -m py_compile check_countermodels.py",
+          "exit_code": 0,
+          "result": "pass"
+        },
+        {
+          "command": "python3 check_countermodels.py",
+          "exit_code": 0,
+          "result": "pass: 18 checks, 0 failures (final run)"
+        },
+        {
+          "command": "report structure/required-content inspection",
+          "exit_code": 0,
+          "result": "report readable; this intermediate inspection used case-sensitive phrase probes and one probe returned false, prompting manual/cross-report review rather than a success claim"
+        }
+      ],
+      "proof_obligations": {
+        "proved": [
+          "S1: exact positive-gap and measurement-relative sign boundary",
+          "S2: residual-set inclusion iff all localized nonnegative weighted gaps decrease",
+          "U1: arbitrary positive discrete gap trajectories under unrestricted updates",
+          "U2: arbitrary positive C1 trajectories under nonautonomous scalar laws",
+          "U3: arbitrary positive C1 trajectories under autonomous laws with a hidden clock",
+          "U5: arbitrary interior binary-posterior trajectories under unrestricted sequential Bayes factors",
+          "M1: arbitrary post-hoc measurement fit on distinct observed states, and with time dependence on all records",
+          "F1: scalar autonomous repeated-state derivative restriction and no-return result under local Lipschitzness",
+          "fixed-heterogeneity easiest-first monotonic marginal-cost theorem",
+          "conditional exact growth/decay threshold under an explicit conversion-to-surface bridge"
+        ],
+        "refuted_by_explicit_countermodel": [
+          "framework coherence entails a universal growth or decay direction",
+          "observed belief/gap co-movement identifies belief causation",
+          "domain-dependent metrics necessarily agree on growth/decay",
+          "membership or adoption determines surface movement",
+          "representation proximity identifies measured-real proximity",
+          "rising last-mile cost entails unbounded density",
+          "pointwise density divergence entails infinite total work",
+          "density divergence entails infinite arrival time",
+          "pathwise density divergence entails global divergence",
+          "reallocation or support loss alone entails geometric decay"
+        ],
+        "open_or_empirical": [
+          "which measurements and grouping rules are valid in any real domain",
+          "which belief-to-surface causal laws are empirically supported",
+          "whether easiest-first stable heterogeneity holds in a target population",
+          "whether required-energy density is calibrated and has literal physical units",
+          "whether any density tail is unbounded or nonintegrable in reality",
+          "the mapping, if any, between T3 and L3 or a gap observable",
+          "predictive validation across schools, locales, or ideals"
+        ]
+      },
+      "verification": {
+        "file": "verification.json",
+        "status": "pass",
+        "passed": 18,
+        "failed": 0,
+        "scope": "finite witnesses and supporting numerical/algebraic checks only; not a proof-assistant certificate or empirical validation"
+      },
+      "blockers": [],
+      "issues": [
+        "Exact worker-start time and token counts were unavailable; both are reported as null rather than estimated.",
+        "The endpoint-reaching density witness is used only to refute an implication from density to nonattainment; it is explicitly not an admissible intended author trajectory."
+      ]
+    },
+    "07-formal": {
+      "task": "Lean 4 certificate for residual sets, monotone measures, update activity, finite threshold allocation, and rational gap dynamics",
+      "observed_start_utc": "2026-09-20T12:25:31Z",
+      "observed_end_utc": "2026-09-20T12:34:53Z",
+      "elapsed_seconds_observed": 562,
+      "workspace": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/07-formal",
+      "budget": {
+        "type": "instruction-level wall-clock and soft token target, not an enforced provider limit",
+        "wall_clock_minutes": 100,
+        "soft_token_target": 60000,
+        "token_count": null,
+        "token_count_status": "unavailable: no token telemetry was exposed",
+        "diagnostic_mode_entered": false,
+        "diagnostic_trigger_reason": null
+      },
+      "host_observed": {
+        "os": "Darwin 25.6.0 arm64",
+        "initial_lean_on_path": false,
+        "initial_lake_on_path": false,
+        "initial_elan_on_path": false,
+        "uv_path": "/opt/homebrew/bin/uv",
+        "python_version": "3.9.6"
+      },
+      "proof_tool": {
+        "name": "Lean",
+        "version_output": "Lean (version 4.34.0, arm64-apple-darwin24.6.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+        "lake_version_output": "Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)",
+        "source_release_url": "https://github.com/leanprover/lean4/releases/tag/v4.34.0",
+        "archive": "sources/lean-4.34.0-darwin_aarch64.zip",
+        "archive_sha256_observed": "b19b8afd6327112d45305fb71a420e60ddf0ef7d7049108b03e1451df4eda88e",
+        "installation_scope": "task-local only",
+        "dependencies": [
+          "Lean bundled Std"
+        ],
+        "mathlib_used": false
+      },
+      "commands_and_tests": [
+        {
+          "name": "environment preflight",
+          "command": "date -u; uname -a; command -v lean/lake/elan/uv; python3 --version",
+          "exit": 0,
+          "result": "No lean/lake/elan on PATH; uv and Python available"
+        },
+        {
+          "name": "official release discovery",
+          "command": "curl -fsSL https://api.github.com/repos/leanprover/lean4/releases/latest",
+          "exit": 0,
+          "result": "v4.34.0 and darwin_aarch64 asset URL obtained"
+        },
+        {
+          "name": "task-local Lean download and install",
+          "command": "curl -fL official release ZIP; shasum -a 256; ditto -x -k; lean --version; lake --version",
+          "exit": 0,
+          "result": "Lean 4.34.0 installed under toolchain/"
+        },
+        {
+          "name": "API exploration",
+          "command": "lean src/Explore.lean",
+          "exit": 1,
+          "result": "Initial unavailable module/name probes identified; exploratory file is not part of certificate"
+        },
+        {
+          "name": "early certificate compile attempts",
+          "command": "lean src/ObeliskCore.lean",
+          "exit": 1,
+          "result": "Three development failures were preserved in compile-attempt logs and repaired: non-reducible decide witness, grind witness proof, and doc-comment placement; one later boundary-lemma attempt exposed sorryAx and was repaired before final verification"
+        },
+        {
+          "name": "final one-command verification",
+          "command": "./verify.sh",
+          "exit": 0,
+          "result": "Source gap scan passed; evaluator witnesses printed 1 and [3, 5]; 17 named theorem axiom reports printed; VERIFY_EXIT=0"
+        },
+        {
+          "name": "citation ledger verification",
+          "command": "sources.py --ledger sources/citation-ledger.json verify REPORT.md --strict",
+          "exit": 0,
+          "result": "citations OK"
+        }
+      ],
+      "proof_obligations": {
+        "proved": 17,
+        "proved_identifiers": [
+          "residual_antitone",
+          "inclusion_implies_nondecreasing_work_gap_nonincrease",
+          "proper_residual_reduction_strictly_decreases_gap",
+          "monotonicity_alone_does_not_force_strict_drop",
+          "inactive_preserves_residual",
+          "inactive_preserves_measured_gap",
+          "active_strictly_decreases_measured_gap",
+          "update_effect_dichotomy",
+          "thresholdSelect_spec",
+          "thresholdSelect_antitone",
+          "below_threshold_gets_zero",
+          "threshold_witness",
+          "rational_gap_contraction",
+          "unit_rate_reaches_zero",
+          "zero_rate_is_inactive",
+          "rational_gap_trajectory_positive",
+          "rational_gap_trajectory_strictly_decreases"
+        ],
+        "formal_failure_examples": [
+          "monotonicity_alone_does_not_force_strict_drop",
+          "unit_rate_reaches_zero",
+          "zero_rate_is_inactive"
+        ],
+        "refuted_target_claims": [],
+        "open": [
+          "empirical adequacy and parameter calibration",
+          "concrete school boundaries and residual measure",
+          "derivation of an active update law from belief adoption",
+          "Bayesian receptivity model",
+          "optimal allocation or resource-redirection theorem",
+          "limit convergence, continuous time, and energy-density claims"
+        ]
+      },
+      "axiom_audit": {
+        "custom_axiom_declarations": [],
+        "sorryAx_in_final_named_theorems": false,
+        "Lean_trustCompiler_in_final_named_theorems": false,
+        "standard_axioms_observed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "no_axiom_theorems": 8,
+        "propext_only_theorems": 4,
+        "propext_choice_quot_theorems": 5
+      },
+      "artifacts_written": [
+        "src/ObeliskCore.lean",
+        "verify.sh",
+        "REPORT.md",
+        "TELEMETRY.json",
+        "logs/verify-final.txt",
+        "logs/compile-attempt-1.txt",
+        "logs/compile-attempt-2.txt",
+        "logs/compile-success.txt",
+        "logs/compile-final.txt",
+        "sources/lean4-latest-release.json",
+        "sources/citation-ledger.json",
+        "sources/report-sources.md",
+        "sources/lean-4.34.0-darwin_aarch64.zip",
+        "toolchain/lean-4.34.0-darwin_aarch64/",
+        "src/Explore.lean"
+      ],
+      "artifact_hashes_sha256": {
+        "src/ObeliskCore.lean": "3502bb1da66712cd92bcf53aa87a4e29245504da6771b313ca4251239e5841fb",
+        "verify.sh": "7274d1b796303128a6851f9324cbef82c61924f32f59c9b0dfb6b0db797fe655",
+        "REPORT.md": "334648422e26916954dc1a15c1d405162167655bd2bfa0ceb5e1ff7b53347e5b",
+        "logs/verify-final.txt": "c8378b3dbb678fd130d987fa615dfd3a3084d99ca411d67d52939f7526e4aefd"
+      },
+      "blockers": [],
+      "issues_encountered": [
+        "The official Lean archive was large (759 MiB download) but installed successfully.",
+        "Initial Rat API and concrete witness proof attempts failed; they were isolated to development logs and replaced by accepted proofs/evaluator witnesses.",
+        "An intermediate incomplete boundary proof caused sorryAx to appear; final verification has no sorryAx."
+      ]
+    },
+    "08-composition": {
+      "worker": "08-composition",
+      "task": "Independent end-to-end composition of all current structural primitives",
+      "observed_start": {
+        "utc": "2026-09-20T12:28:32Z",
+        "local": "2026-09-20T07:28:32-05:00",
+        "note": "First explicitly observed timestamp; work began shortly before this timestamp while reading the frozen contract."
+      },
+      "observed_end": {
+        "utc": "2026-09-20T12:34:02Z",
+        "local": "2026-09-20T07:34:02-05:00"
+      },
+      "budget": {
+        "wall_clock_instruction_minutes": 70,
+        "soft_token_target": 40000,
+        "enforcement": "instruction-level target, not a provider hard cap",
+        "diagnostic_triggered": false,
+        "diagnostic_trigger_reason": null
+      },
+      "token_counts": {
+        "input": null,
+        "output": null,
+        "total": null,
+        "availability": "unavailable: no token counter was exposed to this worker"
+      },
+      "commands_and_tests": [
+        {
+          "command": "python3 witness.py | tee run-output.txt",
+          "exit": 0,
+          "result": "Initial numeric assertions passed; matplotlib unavailable."
+        },
+        {
+          "command": "python3 witness.py | tee run-output.txt && python3 -m py_compile witness.py && test artifacts",
+          "exit": 1,
+          "result": "Found fallback plotting bug: qs was initialized only inside failed matplotlib import path."
+        },
+        {
+          "command": "python3 witness.py | tee run-output.txt && python3 -m py_compile witness.py && test artifacts",
+          "exit": 0,
+          "result": "All assertions and artifact checks passed; dependency-free SVG fallback written."
+        },
+        {
+          "command": "python3 witness.py | tee run-output.txt && python3 -m py_compile witness.py && python3 -m json.tool witness-output.json >/dev/null && test -s REPORT.md && test -s witness-output.json && test -s trajectory.csv && test -s trajectory.svg",
+          "exit": 0,
+          "result": "Final run passed after adding finite nonrejection and homothetic volume checks; JSON valid and every required artifact nonempty."
+        }
+      ],
+      "artifacts_written": [
+        "REPORT.md",
+        "TELEMETRY.json",
+        "witness.py",
+        "witness-output.json",
+        "trajectory.csv",
+        "trajectory.svg",
+        "run-output.txt"
+      ],
+      "proof_obligations": {
+        "proved": [
+          "Explicit finite individually nonrejected belief family, including an inconsistent pair",
+          "Optional school labeling, rotating/contact beliefs, and an adopted inactive belief coexist",
+          "3D conical homothetic scaffold has exact positive residual volume q",
+          "Chosen density integrates to kappa log(q_a/q_b) and yields diminishing marginal return q/kappa",
+          "Tempered Bayesian update has thresholds 1,2,2,4,8 and one-way selection",
+          "Entropy-regularized heterogeneous relative-return choice yields the stated logit shares",
+          "One exact scenario has progress, diminishing returns, reallocation, later gap expansion, increased desired allocation after regression, and finite-time nonattainment",
+          "A fixed-composition instantaneous scalar increasing-allocation model cannot reverse from progress to expansion"
+        ],
+        "refuted_or_blocked": [
+          "Progress-to-expansion reversal from a one-dimensional autonomous instantaneous increasing allocation response alone",
+          "Any inference that Bayesian sorting by itself supplies the geometric 1/q density",
+          "Any inference that reopening the gap reverses adoption or Bayesian evidence"
+        ],
+        "open": [
+          "Empirical calibration and validation of receptivity, density, allocation, opening rate, and timing",
+          "Universality across measurements or schools",
+          "Author ratification of witness-only functional forms"
+        ]
+      },
+      "blockers": [
+        {
+          "issue": "matplotlib not installed",
+          "resolution": "Generated trajectory.svg with a dependency-free SVG fallback; numerical verification was unaffected."
+        }
+      ]
+    },
+    "09-parent-review": {
+      "worker": "09-parent-review",
+      "task": "Adversarial review of PARENT_ALLOCATION_THEOREM.md and executed parent checks",
+      "observed_start_local": "2026-09-20T07:33:35-05:00",
+      "observed_start_utc": "2026-09-20T12:33:35Z",
+      "observed_end_local": "2026-09-20T07:37:45-05:00",
+      "observed_end_utc": "2026-09-20T12:37:45Z",
+      "observed_wall_seconds": 250,
+      "budget": {
+        "type": "instruction-level wall-clock and soft token target; not provider-enforced",
+        "wall_minutes": 35,
+        "soft_token_target": 25000,
+        "diagnostic_cutoff_minutes": 28,
+        "diagnostic_cutoff_observable_fraction": 0.8,
+        "diagnostic_triggered": false,
+        "diagnostic_trigger_reason": null
+      },
+      "token_counts": {
+        "input": null,
+        "output": null,
+        "total": null,
+        "availability": "Provider token counters were not exposed to this worker."
+      },
+      "commands": [
+        {
+          "command": "date -u ... && date ...",
+          "workdir": "/Users/founder",
+          "exit_code": 0,
+          "purpose": "Record observed start timestamps"
+        },
+        {
+          "command": "python3 -m py_compile parent_dynamics_checks.py && python3 -c/read-json equivalent",
+          "workdir": "/Users/founder/exports/obelisk-proof-2026-09-20_072235",
+          "exit_code": 0,
+          "purpose": "Syntax-check parent checker and verify JSON status/count consistency without rerunning the state-writing checker"
+        },
+        {
+          "command": "python3 independent_checks.py",
+          "workdir": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/09-parent-review",
+          "exit_code": 0,
+          "purpose": "Run independent cone, limit, initial-flow, and cumulative-work checks"
+        },
+        {
+          "command": "date -u ... && date ...",
+          "workdir": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/09-parent-review",
+          "exit_code": 0,
+          "purpose": "Record provisional end timestamps"
+        },
+        {
+          "command": "python3 verification snippet",
+          "workdir": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/09-parent-review",
+          "exit_code": 0,
+          "purpose": "Parse telemetry/check JSON and verify REPORT contains every P0-P6 verdict and required sections"
+        },
+        {
+          "command": "date -u ... && date ...",
+          "workdir": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/09-parent-review",
+          "exit_code": 0,
+          "purpose": "Record final observed end timestamps"
+        }
+      ],
+      "artifacts_written": [
+        "workstreams/09-parent-review/REPORT.md",
+        "workstreams/09-parent-review/TELEMETRY.json",
+        "workstreams/09-parent-review/independent_checks.py",
+        "workstreams/09-parent-review/independent_checks.json"
+      ],
+      "proof_obligations": {
+        "proved_or_certified": [
+          "P0 homothetic residual-volume identity and strict nesting for a compact convex solid cone",
+          "P1 unique logistic optimizer and comparative statics",
+          "P2 positive invariance, finite-time nonattainment, and global continuation",
+          "P3 asymptotic limit for r>0 and r<=0, including beta=0 allocation floor",
+          "P4 existence, strictness, and uniqueness of the growth-to-decay turn",
+          "P5 no sign reversal for nonstationary locally-Lipschitz autonomous scalar ODE solutions",
+          "P6 instantaneous productive power identity"
+        ],
+        "refuted_or_repaired": [
+          "Literal identification of log(q0/q1) with cumulative productive work along the executed inward dynamics; exact correction adds the positive reopening integral",
+          "Description of beta=0 types as non-maximizing; they exactly optimize but are zero-sensitivity types"
+        ],
+        "open": [
+          "Empirical validity and calibration",
+          "General belief-to-surface dynamics outside the chosen conditional model",
+          "School-boundary identification",
+          "Proof-assistant certification"
+        ]
+      },
+      "verification": {
+        "parent_json_declared_check_groups": 17,
+        "parent_json_actual_checks": 17,
+        "parent_json_all_passed": true,
+        "independent_checks": 5,
+        "independent_checks_all_passed": true,
+        "independent_work_identity_residual": 3.9968028886505635e-15,
+        "independent_counterexample_work_gap": 0.3376263443811163
+      },
+      "blockers": [],
+      "scope_compliance": "Only files under the assigned workstreams/09-parent-review directory were deliberately created or modified; parent proof/check artifacts were read but not rewritten or re-executed."
+    },
+    "10-formal-repair": {
+      "task": "Repair vacuous Lean belief-surface mechanism",
+      "budget": {
+        "type": "instruction-level wall-clock and soft token target",
+        "wall_minutes": 70,
+        "diagnostic_at_minutes": 55,
+        "soft_tokens": 45000,
+        "enforced_by_runtime": false,
+        "diagnostic_triggered": false,
+        "diagnostic_trigger_reason": null
+      },
+      "observed": {
+        "start_utc": "2026-09-20T12:37:10Z",
+        "end_utc": "2026-09-20T12:43:24Z",
+        "wall_seconds_approx": 374,
+        "input_tokens": null,
+        "output_tokens": null,
+        "token_counts_status": "unavailable from exposed tooling"
+      },
+      "toolchain": {
+        "path": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/07-formal/toolchain/lean-4.34.0-darwin_aarch64/bin/lean",
+        "version": "Lean 4.34.0 arm64-apple-darwin24.6.0 commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b Release"
+      },
+      "commands": [
+        {
+          "command": "lean --version",
+          "exit": 0
+        },
+        {
+          "command": "lean RepairSmoke.lean (RED, before implementation)",
+          "exit": 1,
+          "expected": true
+        },
+        {
+          "command": "lean ObeliskRepair.lean (attempt 1)",
+          "exit": 1
+        },
+        {
+          "command": "lean ObeliskRepair.lean (attempt 2)",
+          "exit": 1
+        },
+        {
+          "command": "lean ObeliskRepair.lean (attempt 3)",
+          "exit": 0
+        },
+        {
+          "command": "lean ObeliskRepair.lean (attempt 4, removal of native_decide)",
+          "exit": 1
+        },
+        {
+          "command": "lean ObeliskRepair.lean (attempt 5)",
+          "exit": 1
+        },
+        {
+          "command": "lean ObeliskRepair.lean (attempt 6)",
+          "exit": 0
+        },
+        {
+          "command": "lean RepairSmoke.lean without LEAN_PATH",
+          "exit": 1
+        },
+        {
+          "command": "python3 verify.py",
+          "exit": 0
+        }
+      ],
+      "final_verification": {
+        "source_scan": "26 theorem declarations; every theorem has #print axioms; no sorry, admit, or custom axiom declaration",
+        "certificate_compile_exit": 0,
+        "smoke_compile_exit": 0,
+        "executable_trace": [
+          4,
+          2,
+          3,
+          3
+        ],
+        "output_file": "verification-output.txt"
+      },
+      "proof_obligations": {
+        "proved": [
+          "original active predicate is impossible",
+          "all original updates are fixed",
+          "original active theorem is vacuous and dichotomy collapses",
+          "corrected signed interface preserves ideal exclusion and residual positivity",
+          "conditional inward/outward/inactive measurement signs",
+          "finite-run positivity and ideal exclusion",
+          "explicit rational mechanism satisfies inward, outward, and inactive proper-effect laws",
+          "explicit scalar sign theorems without an assumed StrictMeasure",
+          "computed three-action trace",
+          "positive and strictly decreasing finite rational contraction trajectory",
+          "threshold specification and witness"
+        ],
+        "refuted": [
+          "existence of any active belief under the original universally quantified interface"
+        ],
+        "open": [
+          "full arbitrarily-small eventual-gap theorem"
+        ]
+      },
+      "artifacts_written": [
+        "ObeliskRepair.lean",
+        "ObeliskRepair.olean",
+        "RepairSmoke.lean",
+        "verify.py",
+        "verification-output.txt",
+        "REPORT.md",
+        "TELEMETRY.json",
+        "red-output.txt",
+        "compile-attempt-1.txt",
+        "compile-attempt-2.txt",
+        "compile-attempt-3.txt",
+        "compile-attempt-4.txt",
+        "compile-attempt-5.txt",
+        "compile-attempt-6.txt",
+        "smoke-output.txt"
+      ],
+      "blockers": []
+    },
+    "11-semantic-composition": {
+      "workstream": "11-semantic-composition",
+      "observed_start_utc": "2026-09-20T12:40:56Z",
+      "observed_end_utc": "2026-09-20T12:46:23Z",
+      "budget": {
+        "wall_minutes_target": 45,
+        "soft_token_target": 30000,
+        "enforcement": "instruction-level target; no hard runtime enforcement was exposed",
+        "diagnostic_trigger": null,
+        "diagnostic_mode_entered": false
+      },
+      "tokens": {
+        "input": null,
+        "output": null,
+        "total": null,
+        "availability": "provider token counters were not exposed to this worker"
+      },
+      "commands": [
+        {
+          "command": "python3 check_semantic_composition.py",
+          "exit_code": 0,
+          "result": "25/25 checks passed"
+        },
+        {
+          "command": "python3 -m py_compile check_semantic_composition.py && python3 check_semantic_composition.py",
+          "exit_code": 0,
+          "result": "syntax compilation passed; 25/25 checks passed"
+        },
+        {
+          "command": "initial required-section literal check",
+          "exit_code": 1,
+          "result": "artificial phrase check missed wording because Markdown emphasis/article interrupted the literal; report wording/check predicate corrected; no theorem failure"
+        },
+        {
+          "command": "final required-section content check",
+          "exit_code": 0,
+          "result": "9/9 required topics present"
+        },
+        {
+          "command": "shasum -a 256 REPORT.md check_semantic_composition.py checks.json",
+          "exit_code": 0,
+          "result": "artifact hashes recorded"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "REPORT.md",
+          "sha256": "b8d076444d332ab70af80de27f7499fab91255b4697f08482a353ddb48e68c22"
+        },
+        {
+          "path": "check_semantic_composition.py",
+          "sha256": "a89b0213d5485a615aade99de3f26e37c8deb8cbc271bed2371c8a7233386c4d"
+        },
+        {
+          "path": "checks.json",
+          "sha256": "df5e1b67cb4cba9b2937096711f874d1e875cb4e9919da9f7d8a3ed1a3b33095"
+        },
+        {
+          "path": "TELEMETRY.json",
+          "sha256": null,
+          "note": "self-hash intentionally omitted"
+        }
+      ],
+      "verification": {
+        "status": "passed",
+        "checks_total": 25,
+        "checks_passed": 25,
+        "checks_failed": 0,
+        "scope": "finite witnesses and exact/numerical identities; not a proof-assistant certificate or empirical validation"
+      },
+      "proof_obligations": {
+        "proved": [
+          "SC1: exact finite joint nonrejection iff nonempty intersection for X=C",
+          "SC2: nonempty world-sector disk and nonapical cone realization",
+          "SC3: exact preservation/loss laws for declared quotient abstractions",
+          "SC4: coherent simultaneous semantic-region and outer-marker product realization",
+          "RW1: sufficient conditions for finite positive continuous vanishing oriented required-work score",
+          "RW2: static additive conditions for a path-independent remaining-cost potential"
+        ],
+        "refuted_overclaims": [
+          "coarse overlap always certifies joint nonrejection",
+          "height alone guarantees eventual semantic separation",
+          "geometry or contact determines truth",
+          "per-configuration integrability alone guarantees a vanishing ideal score",
+          "a changing required-work integral is automatically a geometry-only gap",
+          "a fixed-density state integral represents path-dependent work"
+        ],
+        "open_or_empirical": [
+          "author ratification of the editor-added two-map interpretation",
+          "choice and calibration of actual resolution quotients and heights",
+          "canonical semantic metric or orientation (none claimed)",
+          "empirical density, interaction, contact, and dynamics",
+          "path-dependent or capability-dependent work model when staticity fails"
+        ]
+      },
+      "blockers": [],
+      "scope_compliance": {
+        "exclusive_output_directory": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/11-semantic-composition/",
+        "edits_outside_output_directory": false
+      }
+    },
+    "12-real-analysis-certificate": {
+      "workstream": "12-real-analysis-certificate",
+      "observed_start_utc": "2026-09-20T12:43:47Z",
+      "observed_end_utc": "2026-09-20T12:54:00Z",
+      "budget": {
+        "type": "instruction-level wall-clock and soft-token target; not provider-enforced",
+        "wall_minutes": 120,
+        "soft_tokens": 90000,
+        "actual_token_count": null,
+        "token_count_status": "unavailable",
+        "diagnostic_triggered": false,
+        "diagnostic_trigger_reason": null
+      },
+      "environment": {
+        "os_arch_observed": "macOS arm64",
+        "lean_version": "4.34.0",
+        "lean_commit": "293d5d0c0c3f3dded4688b3ccd6a33939ac5102b",
+        "lean_binary_sha256": "1b370cfcbf44e80d1b004ab1b1ab9a4c73951f9f7c242140bcff9bc577576554",
+        "mathlib_tag": "v4.34.0",
+        "mathlib_commit": "5ed2965256430c3649e86755f9576b54eca72435",
+        "mathlib_tree": "346a3a2f70557751b9ce76515b7cfdb7440163a3",
+        "certificate_sha256": "fe76aa9376eb7c536d85ead61541c80e6ef71fdf3fbbcc280b1aa1a5759120f8"
+      },
+      "commands": [
+        {
+          "command": "lean Smoke.lean",
+          "exit": 1,
+          "purpose": "TDD red check: confirmed Mathlib was initially absent",
+          "result": "unknown module prefix Mathlib"
+        },
+        {
+          "command": "git clone --depth 1 --branch v4.34.0 https://github.com/leanprover-community/mathlib4.git mathlib4",
+          "exit": 0,
+          "result": "checked out 5ed2965256430c3649e86755f9576b54eca72435"
+        },
+        {
+          "command": "lake update; lake exe cache get",
+          "exit": 0,
+          "result": "package heads advanced; first cache lookup decompressed 0 and was rejected as an invalid pin state"
+        },
+        {
+          "command": "git checkout -- lake-manifest.json; checkout every manifest package revision; lake exe cache get",
+          "exit": 0,
+          "result": "8,906 cache files decompressed; all dependency revisions restored"
+        },
+        {
+          "command": "lake build Mathlib",
+          "exit": 0,
+          "result": "build completed successfully, 8,923 jobs"
+        },
+        {
+          "command": "lake env lean Certificate.lean (attempt 1)",
+          "exit": 1,
+          "result": "expected development failures in derivative normalization and measure proof"
+        },
+        {
+          "command": "lake env lean Certificate.lean (attempt 2)",
+          "exit": 1,
+          "result": "measure set-identity subgoal remained"
+        },
+        {
+          "command": "lake env lean Certificate.lean (attempt 3)",
+          "exit": 0,
+          "result": "initial 8-theorem certificate checked without sorryAx"
+        },
+        {
+          "command": "lake env lean Certificate.lean (attempts 4-6)",
+          "exit": 1,
+          "result": "TDD iterations while adding integrable/nonintegrable last-mile theorems"
+        },
+        {
+          "command": "./verify.sh 2>&1 | tee VERIFIER_OUTPUT.txt",
+          "exit": 0,
+          "result": "final 10-theorem certificate checked; exact statements and axiom dependencies printed"
+        }
+      ],
+      "proof_obligations": {
+        "proved": [
+          "gap_pos",
+          "gap_hasDerivAt",
+          "gap_tendsto_zero",
+          "requiredCost_gap_identity",
+          "requiredCost_gap_hasDerivAt",
+          "gap_integrableOn_Ioi",
+          "exp_growth_not_integrableOn_Ioi",
+          "bayes_odds_identity",
+          "odds_threshold_iff",
+          "ae_subset_iff_all_inter_measure_le"
+        ],
+        "refuted": [],
+        "open": [],
+        "explicit_instances_checked": 4,
+        "custom_axioms": 0,
+        "sorry_or_admit": 0,
+        "native_decide_shortcuts": 0
+      },
+      "artifacts_written": [
+        "Certificate.lean",
+        "REPORT.md",
+        "TELEMETRY.json",
+        "VERIFIER_OUTPUT.txt",
+        "HASHES_AND_VERSIONS.txt",
+        "verify.sh",
+        "bootstrap.sh",
+        "pin_dependencies.py",
+        "red-output.txt",
+        "compile-attempt-1.txt",
+        "compile-attempt-2.txt",
+        "compile-attempt-3.txt",
+        "compile-attempt-4.txt",
+        "compile-attempt-5.txt",
+        "compile-attempt-6.txt",
+        "mathlib4/"
+      ],
+      "blockers": [],
+      "issues": [
+        "Initial lake update moved package checkouts beyond the release manifest; corrected by restoring and enforcing exact manifest revisions.",
+        "Task-local Mathlib source plus binary cache occupies approximately 7.1 GiB."
+      ]
+    },
+    "13-final-math-review": {
+      "workstream": "13-final-math-review",
+      "observed_start_utc": "2026-09-20T13:06:23Z",
+      "observed_end_utc": "2026-09-20T13:11:32Z",
+      "budget": {
+        "wall_minutes_target": 50,
+        "soft_token_target": 40000,
+        "enforcement": "instruction-level target; no hard runtime or provider token enforcement was exposed",
+        "diagnostic_cutoff_minutes": 40,
+        "diagnostic_mode_entered": false,
+        "diagnostic_trigger": null
+      },
+      "tokens": {
+        "input": null,
+        "output": null,
+        "total": null,
+        "availability": "provider token counters were unavailable; no estimates manufactured"
+      },
+      "source_snapshot_sha256": {
+        "PROOF.md": "a0880b4e5f4ee5f000af20fa422b46d40a89fe2a3b3207d87212fe5338328db6",
+        "PARENT_ALLOCATION_THEOREM.md": "228c7de9eb01b0ce65fbecd27a73cb0203de44c0ef91604354fc907a06ddf522",
+        "CORRECTED_LAG_THEOREM.md": "4b04645ef5e9743a7b05c4f83beb94e0630eb2af9ebbe3110b587b7180a16bfd",
+        "PARENT_AUDIT_FINDINGS.md": "8732b6ef51eff6c86cf9a6cc3be8afa276d925f332cda6e2b200c474da4ad055"
+      },
+      "commands": [
+        {
+          "command": "date -u +%Y-%m-%dT%H:%M:%SZ && date +%Y-%m-%dT%H:%M:%S%z",
+          "exit_code": 0,
+          "result": "observed start timestamp recorded"
+        },
+        {
+          "command": "python3 independent_exact_checks.py",
+          "exit_code": 1,
+          "result": "initial attempt blocked by unavailable sympy dependency; script was rewritten to use stdlib exact rationals/high precision"
+        },
+        {
+          "command": "python3 independent_exact_checks.py",
+          "exit_code": 1,
+          "result": "independent check exposed accidental float coercion in the audit script; repaired by making every test parameter Fraction"
+        },
+        {
+          "command": "python3 independent_exact_checks.py",
+          "exit_code": 0,
+          "result": "39/39 independent checks passed"
+        },
+        {
+          "command": "copy upstream semantic/witness scripts into exclusive directory; python3 upstream_semantic_check.py; python3 upstream_witness.py",
+          "exit_code": 0,
+          "result": "semantic checks 25/25; upstream 2,8-sensitivity witness assertions passed; matplotlib absent so its SVG fallback was used"
+        },
+        {
+          "command": "python3 -m py_compile independent_exact_checks.py && python3 independent_exact_checks.py && shasum -a 256 artifacts",
+          "exit_code": 0,
+          "result": "syntax compilation passed, 39/39 checks reran, hashes recorded"
+        },
+        {
+          "command": "shasum -a 256 PROOF.md PARENT_ALLOCATION_THEOREM.md CORRECTED_LAG_THEOREM.md PARENT_AUDIT_FINDINGS.md",
+          "exit_code": 0,
+          "result": "final audited source snapshot hashes recorded"
+        }
+      ],
+      "verification": {
+        "status": "completed_with_findings",
+        "independent_checks_total": 39,
+        "independent_checks_passed": 39,
+        "upstream_semantic_checks_total": 25,
+        "upstream_semantic_checks_passed": 25,
+        "upstream_witness_assertions": "all passed for its own 2,8 parameterization",
+        "scope": "written-proof audit plus finite/exact-rational/high-precision implementation checks; not a new proof-assistant certificate and not empirical validation"
+      },
+      "proof_obligations": {
+        "passed": [
+          "Theorems 1-3 and 5-6 under stated/intended domains",
+          "Theorem 8 positive invariance, asymptotic alternatives, and unique turn",
+          "Theorems 9 and 11",
+          "Theorem 10 as a written existence theorem",
+          "PARENT_ALLOCATION_THEOREM P0-P6 after its cumulative-work repair",
+          "corrected equilibrium-anchored lag iff, positivity bounds, and unanchored counterexample",
+          "compatibility-to-cone two-map composition and written joint witness"
+        ],
+        "failed_as_written_or_as_claimed": [
+          "Theorem 4 literal quantifier omits measurability of weights",
+          "Theorem 7 literal statement omits the range of m and the endpoint restriction for c_(m+1)",
+          "Theorem 10 linked executable uses sensitivities 2,8 while integrated theorem uses 1,4",
+          "solid K is intermittently called the unoccupied ideal rather than an enclosed reference/semantic carrier"
+        ],
+        "open_or_empirical": [
+          "author ratification of the editor-added two-map semantics",
+          "empirical calibration of compatibility, likelihood, receptivity, density, allocation, reopening, and interaction laws",
+          "the separately developing real-analysis certificate, which was neither awaited nor assumed"
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "REPORT.md",
+          "sha256": "134759c875d7d319375d3e76215afacb47ea4e69837f85680967788d3f9323d1"
+        },
+        {
+          "path": "independent_exact_checks.py",
+          "sha256": "f36c2d55f5abac5b456dc166a44b3cdfc67668c8cc97691ac10fe165672598a4"
+        },
+        {
+          "path": "exact-checks.json",
+          "sha256": "4ae057e64af462dffe20c7cad43009e5a6cbfcb9a5cecd1eb369f2b7f3fade63"
+        },
+        {
+          "path": "upstream_semantic_check.py",
+          "sha256": "a89b0213d5485a615aade99de3f26e37c8deb8cbc271bed2371c8a7233386c4d"
+        },
+        {
+          "path": "upstream_witness.py",
+          "sha256": "d1ec8d8b3cf494706bead4952eca4a3ed951d306fdc6ccc2b868c4be668d62ee"
+        },
+        {
+          "path": "checks.json",
+          "sha256": "3d5fbeccdef1627951e47d92382fc8833497d451014081a6d85d6268dd4ccbbd"
+        },
+        {
+          "path": "witness-output.json",
+          "sha256": "5312b673bea192e31d6582a041ef944f08f412056a216ff04ec021cc51471b43"
+        },
+        {
+          "path": "trajectory.csv",
+          "sha256": "0fa4ff3fbbae1ceac87352c6b20418f61f2119cf8e1861ad5b6a6e58d27332c8"
+        },
+        {
+          "path": "trajectory.svg",
+          "sha256": "a3198e5d37c3e472c8aab71a546abf0111b042787620d301c3f5d875a72a6bdd"
+        },
+        {
+          "path": "TELEMETRY.json",
+          "sha256": null,
+          "note": "self-hash intentionally omitted"
+        }
+      ],
+      "blockers": [],
+      "issues_encountered": [
+        "sympy was unavailable in the active interpreter; no dependency was installed because stdlib exact checks sufficed",
+        "matplotlib was unavailable for the copied upstream witness; its built-in SVG fallback completed successfully"
+      ],
+      "scope_compliance": {
+        "exclusive_output_directory": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/13-final-math-review/",
+        "edits_outside_output_directory": false,
+        "parent_or_other_worker_files_modified": false
+      }
+    },
+    "14-fidelity-review": {
+      "workstream": "14-fidelity-review",
+      "task": "Audit integrated PROOF.md for source fidelity, authorship, scope, and proof-claim accuracy",
+      "budget": {
+        "type": "instruction-level wall-clock and soft token target",
+        "wall_clock_minutes_max": 45,
+        "soft_token_target": 32000,
+        "diagnostic_cutoff_minutes": 36,
+        "diagnostic_cutoff_observable_token_fraction": 0.8,
+        "provider_enforced": false
+      },
+      "telemetry": {
+        "started_at": null,
+        "started_at_note": "The clock was not sampled before source inspection began; an actual start timestamp is unavailable and was not inferred.",
+        "first_clock_sample_utc": "2026-09-20T13:05:29Z",
+        "first_clock_sample_local": "2026-09-20T08:05:29-0500",
+        "ended_at_utc": "2026-09-20T13:08:53Z",
+        "ended_at_local": "2026-09-20T08:08:53-0500",
+        "provider_input_tokens": null,
+        "provider_output_tokens": null,
+        "provider_total_tokens": null,
+        "token_note": "Provider token telemetry was unavailable.",
+        "diagnostic_mode_entered": false,
+        "diagnostic_trigger_reason": null
+      },
+      "sources_inspected": [
+        "SOURCE_CONTRACT.md",
+        "PROOF.md",
+        "PARENT_AUDIT_FINDINGS.md",
+        "PARENT_ALLOCATION_THEOREM.md",
+        "workstreams/08-composition/REPORT.md",
+        "workstreams/08-composition/witness-output.json",
+        "workstreams/11-semantic-composition/REPORT.md",
+        "/Users/founder/exports/session-20260919_053954_a5a79f-preserved/CONTINUITY.md",
+        "/Users/founder/exports/session-20260919_053954_a5a79f-preserved/reading/part-05.txt",
+        "/Users/founder/exports/session-20260919_053954_a5a79f-preserved/reading/part-06.txt",
+        "/Users/founder/exports/obelisk-proof-followup-2026-09-19/proof.md",
+        "/Users/founder/.hermes/skills/research/source-faithful-editing/references/proof-closure-and-lossy-abstraction.md",
+        "/Users/founder/.hermes/skills/research/source-faithful-editing/references/semantic-geometry-and-limits.md"
+      ],
+      "commands_and_tests": [
+        {
+          "operation": "date -u and local date clock sample",
+          "exit_code": 0,
+          "result": "Clock sampled successfully twice for telemetry; no pre-review clock sample existed."
+        },
+        {
+          "operation": "Source reads and targeted content searches via Hermes read_file/search_files tools",
+          "exit_code": null,
+          "result": "Completed; exact source locations used in REPORT.md."
+        },
+        {
+          "operation": "Executable proof/test rerun",
+          "exit_code": null,
+          "result": "Not run: this workstream was a read-only source/claim audit. Existing executable outputs were inspected only to test whether PROOF.md cited matching parameters."
+        },
+        {
+          "operation": "Parse TELEMETRY.json with Python and enumerate exclusive output directory",
+          "exit_code": 0,
+          "result": "JSON parsed; artifact count was 2, external/source modification count was 0, and the output directory contained only REPORT.md and TELEMETRY.json."
+        }
+      ],
+      "proof_obligations": {
+        "proved_or_faithfully_scoped": [
+          "Geometric growth/decay remains gap shrinkage/expansion rather than institutional capacity.",
+          "Nonrejection, joint compatibility, semantic resolution, and rotating contact markers are kept type-distinct in the selected realization.",
+          "School boundaries and receptivity origins remain bracketed.",
+          "Density/work/arrival distinctions are stated conditionally.",
+          "Maintenance loss, optimizer, likelihood channels, and density bridges are identified as added assumptions.",
+          "The main growth-to-decay mechanism is a conditional analytic theorem, not a simulation result."
+        ],
+        "requiring_repair": [
+          "Theorem 8 needs its finite-type hypothesis or a replacement uniform-convergence argument.",
+          "Theorem 10's displayed parameters must be aligned with the executable witness or separately executed.",
+          "Theorem 10 must state review, surface-law, and composition-switch assumptions locally.",
+          "Closing scope must list omitted/open author primitives and narrow the claimed closure."
+        ],
+        "open_by_design": [
+          "Empirical applicability to real schools and populations.",
+          "L2 adoption distribution and dispersion/clustering.",
+          "T3 meaning and its unconfirmed relation to L3.",
+          "Metrics for descriptive/normative axes, poles, shortest paths, and semantic potency.",
+          "Canonical school boundaries or a universal belief-to-surface law.",
+          "Genetic/environmental origins of receptivity."
+        ]
+      },
+      "verdict": "REVISE BEFORE FINAL ACCEPTANCE: valid conditional components and a coherent selected realization, not a complete proof of all current author primitives or the empirical theory.",
+      "artifacts_written": [
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/14-fidelity-review/REPORT.md",
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/14-fidelity-review/TELEMETRY.json"
+      ],
+      "external_or_source_files_modified": [],
+      "blockers": [],
+      "issues_encountered": [
+        "The output directory did not exist initially; it was created by the authorized report write.",
+        "No provider token counters were exposed.",
+        "No clock sample was taken before source inspection, so actual start time is reported as unavailable rather than fabricated."
+      ]
+    },
+    "15-geometry-certificate": {
+      "workstream": "15-geometry-certificate",
+      "task": "Kernel-certify genuinely three-dimensional homothetic scaffold geometry",
+      "observed_start_timestamp": null,
+      "observed_end_timestamp": null,
+      "timestamp_note": "No task-local wall-clock timestamp was captured before execution; timestamps are left null rather than reconstructed or invented.",
+      "budget": {
+        "type": "instruction-level wall-clock and soft token budget",
+        "wall_clock_minutes": 90,
+        "soft_reasoning_output_tokens": 65000,
+        "token_counts": null,
+        "token_count_note": "Provider token counters were unavailable.",
+        "diagnostic_trigger": "The packaged verifier invocation was blocked by execution policy at chmod after direct Lean compilation had already succeeded. The blocked command was not retried."
+      },
+      "toolchain": {
+        "lake": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/07-formal/toolchain/lean-4.34.0-darwin_aarch64/bin/lake",
+        "mathlib_project": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/mathlib4",
+        "source": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/15-geometry-certificate/Certificate.lean"
+      },
+      "commands": [
+        {
+          "kind": "Mathlib API probe",
+          "target": "Probe.lean",
+          "actual_exit": 1,
+          "result": "Located namespace/API mismatches and missing frontier helper names."
+        },
+        {
+          "kind": "Initial certificate compile",
+          "target": "Certificate.lean",
+          "actual_exit": 1,
+          "result": "Lean reserves the lambda glyph as syntax; identifiers were renamed."
+        },
+        {
+          "kind": "Certificate repair compile",
+          "target": "Certificate.lean",
+          "actual_exit": 1,
+          "result": "Exposed nonnegativity coercion, interior-ball rewrite, and numeral normalization obligations."
+        },
+        {
+          "kind": "Certificate compile after core repairs",
+          "target": "Certificate.lean",
+          "actual_exit": 0,
+          "result": "Core enclosure, disjointness, cubic residual identity, positivity, and ball witness checked."
+        },
+        {
+          "kind": "Nesting API probe",
+          "target": "Probe.lean",
+          "actual_exit": 1,
+          "result": "Found Convex.lineMap_mem and AffineMap.homothety_mul_apply; two guessed names were absent."
+        },
+        {
+          "kind": "Certificate compile with nesting/strict monotonicity",
+          "target": "Certificate.lean",
+          "actual_exit": 0,
+          "result": "Set nesting and strictly positive residual-volume difference checked."
+        },
+        {
+          "kind": "Exact ball-volume probe",
+          "target": "Probe.lean",
+          "actual_exit": 1,
+          "result": "Left explicit nonnegativity obligation for ENNReal.toReal_ofReal."
+        },
+        {
+          "kind": "Exact ball-volume probe repaired",
+          "target": "Probe.lean",
+          "actual_exit": 0,
+          "result": "Exact real volume 4*pi/3 checked."
+        },
+        {
+          "kind": "Final direct kernel compile",
+          "command": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/07-formal/toolchain/lean-4.34.0-darwin_aarch64/bin/lake env lean /Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/15-geometry-certificate/Certificate.lean",
+          "cwd": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/mathlib4",
+          "actual_exit": 0,
+          "result": "All theorem bodies checked; every printed dependency list was [propext, Classical.choice, Quot.sound]."
+        },
+        {
+          "kind": "Packaged verifier invocation",
+          "command": "chmod +x verify.sh && ./verify.sh",
+          "cwd": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/15-geometry-certificate",
+          "actual_exit": -1,
+          "result": "Blocked by execution policy at chmod; not retried per tool instruction. Direct kernel compile remains the executed verifier."
+        }
+      ],
+      "artifacts_written": [
+        "Certificate.lean",
+        "verify.sh",
+        "verifier.log",
+        "REPORT.md",
+        "TELEMETRY.json",
+        "Probe.lean"
+      ],
+      "proof_obligations": {
+        "proved": [
+          "Strict enclosure K subset interior(scaffold) for a convex K, interior center, and scale > 1",
+          "Disjointness of K and the outer frontier",
+          "Lebesgue volume scales by scale^3 in EuclideanSpace R (Fin 3)",
+          "Residual volume equals (scale^3 - 1) times body volume",
+          "Positive residual volume for positive body volume and scale > 1",
+          "Scaffold and residual set nesting under increasing positive scales",
+          "Cubic residual-volume difference and strict increase",
+          "Compactness, convexity, interior center, positive volume, and exact 4*pi/3 volume of the unit 3-ball witness",
+          "Scale-two witness enclosure, frontier disjointness, positive residual, and exact residual volume 28*pi/3"
+        ],
+        "refuted": [],
+        "open": [
+          "Compactness of solidCone3 R H under R > 0 and H > 0",
+          "Convexity of solidCone3 R H under R > 0 and H > 0",
+          "An explicit interior center for solidCone3 R H",
+          "Positive and exact Lebesgue volume of solidCone3 R H",
+          "Execution of verify.sh as a packaged script after execution policy blocked chmod"
+        ]
+      },
+      "axiom_dependencies": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "prohibited_constructs": {
+        "sorryAx_in_successful_axiom_reports": false,
+        "custom_target_axioms": false,
+        "sorry": false,
+        "admit": false,
+        "native_decide": false,
+        "automated_scan_executed": false,
+        "note": "The packaged scan was not executed because its command was blocked. Successful Lean axiom reports and source inspection are recorded; no contrary claim is made."
+      },
+      "blockers": [
+        "Packaged verifier execution was blocked by execution policy at chmod.",
+        "Cone-specific analytic geometry obligations were delimited rather than falsely claimed."
+      ]
+    },
+    "16-semantics-certificate": {
+      "workstream": "16-semantics-certificate",
+      "observed_start": "2026-09-20T08:13:04-05:00",
+      "observed_end": null,
+      "end_reason": "final verifier execution blocked by environment consent gate; no end timestamp command was run afterward",
+      "budget": {
+        "wall_clock_minutes": 75,
+        "soft_token_target": 50000,
+        "diagnostic_cutoff_minutes": 60,
+        "observable_token_cutoff_fraction": 0.8,
+        "token_counters_exposed": false,
+        "observed_tokens": null,
+        "diagnostic_trigger": "environment blocked the final chmod/run/capture command; not time or token exhaustion"
+      },
+      "commands": [
+        {
+          "command": "initial lake env lean invocation with incorrect relative lake path",
+          "exit_code": 127,
+          "result": "toolchain path corrected"
+        },
+        {
+          "command": "lake env lean Certificate.lean (first proof draft)",
+          "exit_code": 1,
+          "result": "three proof elaboration failures found; axiom output exposed sorryAx only through failed declarations"
+        },
+        {
+          "command": "lake env lean Certificate.lean (repaired theorem proofs)",
+          "exit_code": 0,
+          "result": "kernel compilation passed; printed axiom reports had no sorryAx"
+        },
+        {
+          "command": "lake env lean --run Certificate.lean before root-main repair",
+          "exit_code": 1,
+          "result": "all theorem checks and axiom reports completed; executable lookup failed because main was namespaced"
+        },
+        {
+          "command": "chmod +x verify.sh && ./verify.sh > VERIFIER_OUTPUT.txt 2>&1",
+          "exit_code": null,
+          "result": "blocked before execution by environment consent gate; not retried"
+        }
+      ],
+      "artifacts_written": [
+        "Certificate.lean",
+        "verify.sh",
+        "REPORT.md",
+        "TELEMETRY.json"
+      ],
+      "artifacts_not_completed": [
+        "VERIFIER_OUTPUT.txt"
+      ],
+      "proof_obligations": {
+        "proved": [
+          "compatibility worlds from a downward-closed finite-package family",
+          "package region equals finite indexed intersection of unary regions",
+          "finite joint nonrejection iff package region is nonempty",
+          "finite joint nonrejection iff unary-region intersection is nonempty",
+          "direct image preserves and reflects nonemptiness and emptiness",
+          "direct image preserves arbitrary and binary unions exactly",
+          "direct image of arbitrary and binary intersections is included in the intersection of images",
+          "direct images compose along resolution/refinement maps",
+          "explicit nonvacuous p/n/r compatibility instance",
+          "incompatible p/n exact regions are disjoint",
+          "separate coarse unary images overlap while the exact joint image is empty",
+          "typed content/contact product construction"
+        ],
+        "refuted": [
+          "separately coarsened unary overlap determines fine conjunction"
+        ],
+        "open": [
+          "post-root-main-edit compiler/executable rerun and capture of VERIFIER_OUTPUT.txt"
+        ]
+      },
+      "soundness": {
+        "sorry": false,
+        "admit": false,
+        "native_decide": false,
+        "custom_target_axioms": false,
+        "last_successful_axiom_report": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "sorryAx_in_last_successful_report": false
+      },
+      "blockers": [
+        "The environment denied the final command that would execute verify.sh and capture its output, and instructed that it not be retried or bypassed."
+      ]
+    },
+    "17-dynamics-certificate": {
+      "workstream": "17-dynamics-certificate",
+      "observed_start": "2026-09-20T08:12:49-05:00",
+      "observed_end": null,
+      "observed_end_note": "Unavailable: no end-time command was run after execution policy blocked the convenience-wrapper invocation.",
+      "budget": {
+        "type": "instruction-level wall-clock and soft token target",
+        "wall_clock_minutes": 110,
+        "diagnostic_cutoff_minutes": 85,
+        "soft_token_target": 80000,
+        "provider_enforced": false,
+        "diagnostic_trigger": "Execution policy blocked chmod-plus-wrapper invocation after the direct kernel compile had already succeeded; speculative unique-turn work was stopped and exact open obligations were recorded."
+      },
+      "token_counts": {
+        "input": null,
+        "output": null,
+        "reason": "Token counters were not exposed."
+      },
+      "toolchain": {
+        "lean": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/07-formal/toolchain/lean-4.34.0-darwin_aarch64/bin",
+        "mathlib_project": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/mathlib4"
+      },
+      "commands": [
+        {
+          "purpose": "initial certificate compile",
+          "command": "lake env lean /absolute/path/DynamicsCertificate.lean",
+          "exit": 1,
+          "result": "API/elaboration errors diagnosed"
+        },
+        {
+          "purpose": "second certificate compile",
+          "command": "lake env lean /absolute/path/DynamicsCertificate.lean",
+          "exit": 1,
+          "result": "single integrating-factor cancellation proof remained"
+        },
+        {
+          "purpose": "API query compile (initial exploratory version)",
+          "command": "lake env lean /absolute/path/APIQueries.lean",
+          "exit": 1,
+          "result": "identified current multiplication-order API signatures; exploratory unknown names removed from source"
+        },
+        {
+          "purpose": "third certificate compile",
+          "command": "lake env lean /absolute/path/DynamicsCertificate.lean",
+          "exit": 1,
+          "result": "single product reassociation rewrite remained"
+        },
+        {
+          "purpose": "final direct kernel verification",
+          "command": "PATH=<pinned Lean bin>:$PATH lake env lean /Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/17-dynamics-certificate/DynamicsCertificate.lean",
+          "exit": 0,
+          "result": "all four general theorems and both witnesses compiled; axiom reports contain only propext, Classical.choice, Quot.sound"
+        },
+        {
+          "purpose": "convenience-wrapper verification",
+          "command": "chmod +x verify.py && ./verify.py > VERIFIER_OUTPUT.txt",
+          "exit": null,
+          "result": "blocked by execution policy before execution; not retried"
+        }
+      ],
+      "artifacts_written": [
+        "workstreams/17-dynamics-certificate/DynamicsCertificate.lean",
+        "workstreams/17-dynamics-certificate/APIQueries.lean",
+        "workstreams/17-dynamics-certificate/verify.py",
+        "workstreams/17-dynamics-certificate/VERIFIER_OUTPUT.txt",
+        "workstreams/17-dynamics-certificate/API_QUERY_OUTPUT.txt",
+        "workstreams/17-dynamics-certificate/REPORT.md",
+        "workstreams/17-dynamics-certificate/TELEMETRY.json"
+      ],
+      "proof_obligations": {
+        "proved": [
+          "Global-Lipschitz autonomous equilibrium rigidity via Mathlib ODE uniqueness",
+          "No finite critical point for a nonstationary globally-Lipschitz autonomous scalar solution",
+          "No ordered negative-to-positive autonomous velocity reversal",
+          "Differentiable integrating-factor lower bound and strict positive-gap barrier",
+          "Nonstationary exponential autonomous witness",
+          "Sharp exponential-decay barrier witness"
+        ],
+        "refuted": [],
+        "open": [
+          "Upgrade global Lipschitz to the prose theorem's local Lipschitz scope",
+          "Upgrade pointwise differentiability/explicit antiderivative to absolutely continuous q, a.e. inequality, locally integrable k",
+          "General unique-turn criterion from all critical points strict minima plus larger future limit",
+          "Full Theorem 8 global existence, asymptotics, and allocation-model unique turn",
+          "Separately packaged symmetric velocity-sign constancy theorem"
+        ]
+      },
+      "blockers": [
+        "Convenience wrapper was not executed because its chmod-plus-run command was denied by execution policy.",
+        "No exposed token telemetry.",
+        "Unique-turn theorem was left open rather than replaced by a target-like sign-crossing assumption or preselected trajectory."
+      ],
+      "verification": {
+        "direct_kernel_compile_exit": 0,
+        "source_axiom_dependencies": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "custom_axioms": false,
+        "wrapper_executed": false
+      }
+    },
+    "18-work-certificate": {
+      "task": "Kernel-certify corrected gross-work accounting theorem",
+      "budget": {
+        "type": "instruction-level wall-clock and soft token target",
+        "wall_clock_minutes": 90,
+        "soft_token_target": 65000,
+        "diagnostic_cutoff_minutes": 70,
+        "observable_token_cutoff_fraction": 0.8,
+        "enforced_by_runtime": false
+      },
+      "observed_times": {
+        "artifact_directory_created_local": "2026-09-20T08:13:24-05:00",
+        "artifact_directory_created_basis": "filesystem birth timestamp; exact subagent start was not exposed",
+        "finished_local": "2026-09-20T08:20:21-05:00",
+        "finished_utc": "2026-09-20T13:20:21Z"
+      },
+      "token_counts": {
+        "reasoning": null,
+        "output": null,
+        "total": null,
+        "status": "unavailable: provider exposed no task-local token counters"
+      },
+      "toolchain": {
+        "lean_version": "4.34.0",
+        "lean_commit": "293d5d0c0c3f3dded4688b3ccd6a33939ac5102b",
+        "lean_platform": "arm64-apple-darwin24.6.0",
+        "mathlib_commit": "5ed2965256430c3649e86755f9576b54eca72435",
+        "mathlib_project": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/mathlib4",
+        "shared_project_writes": false
+      },
+      "commands_and_tests": [
+        {
+          "command": "lean --version",
+          "exit": 0,
+          "purpose": "verify pinned Lean executable"
+        },
+        {
+          "command": "lake env lean /absolute/path/Certificate.lean (initial draft)",
+          "exit": 1,
+          "purpose": "compile",
+          "result": "identified theorem-name, parser, and zero-integrability issues; no result claimed"
+        },
+        {
+          "command": "lake env lean Query.lean",
+          "exit": 1,
+          "purpose": "diagnose unavailable cached integral API names",
+          "result": "confirmed need to prove inverse integral directly from FTC"
+        },
+        {
+          "command": "lake env lean /absolute/path/Certificate.lean (intermediate corrected build)",
+          "exit": 0,
+          "purpose": "kernel compile"
+        },
+        {
+          "command": "./verifier > output 2>&1 (warning-cleanup attempt)",
+          "exit": 1,
+          "purpose": "regression compile",
+          "result": "caught an overaggressive simplification in the witness derivative; repaired before final"
+        },
+        {
+          "command": "./verifier > output 2>&1; cp output VERIFIER_OUTPUT.txt",
+          "exit": 0,
+          "purpose": "final kernel compile, exact statement print, and axiom print",
+          "result": "all nine declarations compiled; output contains no warnings or errors"
+        },
+        {
+          "command": "search Certificate.lean for sorry|admit|native_decide|axiom",
+          "exit": 0,
+          "purpose": "forbidden construct scan",
+          "result": "zero matches"
+        }
+      ],
+      "proof_obligations": {
+        "proved": [
+          "pointwise logarithmic derivative",
+          "finite-interval gross-work identity under explicit integrability",
+          "finite-interval gross-work identity under explicit continuity",
+          "separate no-reopening reduction",
+          "density times gross removal equals productive power",
+          "outward motion with positive productive work witness",
+          "explicit witness cumulative accounting on [0,1]",
+          "inverse-gap one-pass work formula",
+          "inverse-gap last-mile divergence"
+        ],
+        "refuted_or_guarded": [
+          "net displacement alone does not equal gross work when reopening is nonzero",
+          "integrating density over time is not asserted to be total work"
+        ],
+        "open": [],
+        "empirical_claims_certified": false
+      },
+      "axiom_dependencies": {
+        "all_declarations": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "sorryAx": false,
+        "custom_target_axioms": false
+      },
+      "artifacts": [
+        "Certificate.lean",
+        "verifier",
+        "output",
+        "VERIFIER_OUTPUT.txt",
+        "REPORT.md",
+        "TELEMETRY.json"
+      ],
+      "hashes_sha256": {
+        "Certificate.lean": "de60539d7cdbb1655130a105cd6c892fbfb494124c567cd8a65c74646c056625",
+        "verifier": "d1342056ca271c15ff63296c4d67d3f9699f36a2a31e6a6280e4c79596c3af64",
+        "output": "62e1e5871f1df42daa292a4a742fdabe2e46e3ac7f368895ddbfb06352add963"
+      },
+      "blockers": [],
+      "issues_encountered": [
+        "The cached pinned Mathlib API did not expose source-tree helper names integral_inv_of_pos, so the inverse-gap integral was proved directly using the fundamental theorem of calculus.",
+        "A temporary witness simplification failed; the final proof uses an explicit ring normalization and was rerun successfully."
+      ],
+      "diagnostic_mode": {
+        "entered": false,
+        "reason": null
+      }
+    },
+    "19-adoption-distribution": {
+      "workstream": "19-adoption-distribution",
+      "task": "Close the omitted L2 distributional layer with typed adoption laws, exact sufficiency results, counterexamples, and a non-entailment/conditional dynamics interface",
+      "budget": {
+        "type": "instruction-level wall-clock maximum and soft token target",
+        "wall_clock_minutes_max": 70,
+        "soft_token_target": 50000,
+        "diagnostic_cutoff_minutes": 55,
+        "diagnostic_cutoff_observable_token_fraction": 0.8,
+        "provider_enforced": false,
+        "overall_deadline_local": "2026-09-20T12:22:35-05:00"
+      },
+      "telemetry": {
+        "started_at": null,
+        "started_at_note": "No clock sample was taken before source inspection began; the actual start timestamp is unavailable and was not inferred.",
+        "first_clock_sample_utc": "2026-09-20T13:20:37Z",
+        "first_clock_sample_local": "2026-09-20T08:20:37-0500",
+        "ended_at_utc": "2026-09-20T13:25:07Z",
+        "ended_at_local": "2026-09-20T08:25:07-0500",
+        "provider_input_tokens": null,
+        "provider_output_tokens": null,
+        "provider_total_tokens": null,
+        "token_note": "Provider token telemetry was unavailable.",
+        "diagnostic_mode_entered": false,
+        "diagnostic_trigger_reason": null
+      },
+      "sources_inspected": [
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/SOURCE_CONTRACT.md",
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/PROOF.md",
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/14-fidelity-review/REPORT.md",
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/11-semantic-composition/REPORT.md",
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/02-geometry/REPORT.md",
+        "/Users/founder/exports/session-20260919_053954_a5a79f-preserved/reading/part-05.txt lines 234-264",
+        "/Users/founder/.hermes/skills/research/source-faithful-editing/SKILL.md",
+        "/Users/founder/.hermes/skills/research/source-faithful-editing/references/proof-closure-and-lossy-abstraction.md"
+      ],
+      "authorship_separation": {
+        "author_commitments": [
+          "L2 is associated with adoption distribution and should preserve dispersion and clustering rather than silently selecting a mean.",
+          "Adoption remains separate from morale, effort, and material/geometric progress.",
+          "Discrete beliefs and nonrejection/joint-compatibility distinctions remain in force.",
+          "Growth and decay retain the geometric gap direction, and application measurements/dynamics remain parameterized.",
+          "No mandatory exhaustion phase or zero-gap arrival is reinstated."
+        ],
+        "added_representations": [
+          "Population probability space, finite observed belief panel, per-belief measurable adoption spaces, and activity maps.",
+          "Joint pattern pushforward law, one-belief marginals, and network-weighted edge law.",
+          "Optional score, variance, kernel, homophily, and scalar-summary maps.",
+          "Functional fiber criterion and affine mean-sufficiency theorem.",
+          "All finite numerical counterexamples and the multiplicative positive-gap interface.",
+          "Every signed or monotone coupling between adoption and gap velocity."
+        ],
+        "empirical_open_inputs": [
+          "Population, time window, evidence, missingness, weighting, adoption scale, and school grouping.",
+          "Network/subgroup relation and operational clustering statistic.",
+          "Interaction kernel, gap coupling, parameter calibration, and empirical validation."
+        ]
+      },
+      "commands_and_tests": [
+        {
+          "operation": "python3 exact_checks.py",
+          "exit_code": 0,
+          "result": "Seven exact-rational check groups passed and CHECK_RESULTS.json was written."
+        },
+        {
+          "operation": "python3 -m py_compile exact_checks.py; rerun exact_checks.py; parse CHECK_RESULTS.json; assert 11 required report sections; enumerate output artifacts",
+          "exit_code": 0,
+          "result": "Python syntax passed, all seven checks passed again, all required sections were present, and REPORT.md, exact_checks.py, and CHECK_RESULTS.json were present before telemetry creation."
+        },
+        {
+          "operation": "date -u and local date clock samples",
+          "exit_code": 0,
+          "result": "Clock samples succeeded for available telemetry."
+        },
+        {
+          "operation": "Parse final TELEMETRY.json and CHECK_RESULTS.json; verify exact four-file artifact set; verify separate authorship ledgers; remove generated Python cache",
+          "exit_code": 0,
+          "result": "Final verification passed: four declared files only, seven exact checks passed, valid telemetry JSON, separate author/addition ledgers, and no declared source modifications."
+        }
+      ],
+      "proof_obligations": {
+        "proved": [
+          "DEX: any probability law on admissible finite-panel patterns has a canonical population realization; finite rational laws have finite equally weighted realizations; product composition with existing scaffold states is nonvacuous.",
+          "DS1: a scalar is sufficient for a selected law exactly when the law is constant on scalar fibers.",
+          "DS2: over a finite pattern space, a selected score mean is sufficient for every-distribution linear response exactly when the individual response is affine in the score.",
+          "A binary single-belief one-point law is determined by its mean.",
+          "DN1: identical adoption/network/effort/sentiment states admit opposite positive-gap directions under opposite constitutive signs, proving non-entailment.",
+          "DN2: a matched-state adoption-to-gap comparative direction follows under an explicit monotone coupling and reverses or disappears when that assumption changes."
+        ],
+        "exact_counterexamples": [
+          "Same mean 1/2 but graded laws delta_(1/2) and half-delta_0 plus half-delta_1, with variances 0 and 1/4 and equality-kernel responses 1 and 1/2.",
+          "Same Bernoulli(1/2) marginals for two beliefs but joint covariances 1/4 and -1/4.",
+          "Same four-cycle, same Bernoulli(1/2) one-point law, but edge homophily 1/2 versus 0.",
+          "Same positive rational gap and adoption functional with exact velocities +1 and -1 under paired constitutive laws."
+        ],
+        "refuted": [
+          "A selected mean is universally sufficient for graded adoption distributions.",
+          "One-belief marginals generally determine the joint belief-pattern law.",
+          "An adoption histogram generally determines social-network clustering.",
+          "Adoption distribution alone entails a universal decay or growth direction."
+        ],
+        "open_by_design": [
+          "Empirical adoption measurement and calibration.",
+          "A canonical adoption numerical scale or scalar readout.",
+          "A canonical dispersion, multimodality, or clustering statistic.",
+          "A universal belief/adoption-to-scaffold transition law.",
+          "Whole-trajectory comparisons without application-specific evolution and regularity assumptions."
+        ]
+      },
+      "artifacts_written": [
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/19-adoption-distribution/REPORT.md",
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/19-adoption-distribution/exact_checks.py",
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/19-adoption-distribution/CHECK_RESULTS.json",
+        "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/19-adoption-distribution/TELEMETRY.json"
+      ],
+      "external_or_source_files_modified": [],
+      "blockers": [],
+      "issues_encountered": [
+        "The exclusive output directory did not exist initially and was created by the authorized artifact writes.",
+        "Provider token counters were not exposed.",
+        "No pre-inspection clock sample existed, so the actual start time is reported as unavailable rather than fabricated.",
+        "No Lean extension was added because the finite exact checks and complete written proofs closed the assigned obligations economically."
+      ],
+      "verdict": "The L2 distributional representation is closed as a typed parametric layer with sharp sufficiency limits, exact counterexamples, nonvacuous composition, and a precise conditional dynamics interface; empirical measurement and causal calibration remain open."
+    },
+    "20-axes-poles-limits": {
+      "workstream": "20-axes-poles-limits",
+      "task": "Investigate omitted axes, poles, center/perimeter, and T3 ideal-limit claims",
+      "observed_start_utc": "2026-09-20T13:22:12Z",
+      "observed_end_utc": "2026-09-20T13:27:02Z",
+      "observed_start_local": "2026-09-20T08:22:12-0500",
+      "observed_end_local": "2026-09-20T08:27:02-0500",
+      "budget": {
+        "type": "instruction-level wall-clock and soft token target",
+        "wall_clock_minutes": 75,
+        "soft_token_target": 55000,
+        "hard_provider_cap_claimed": false,
+        "overall_deadline_local": "2026-09-20T12:22:35-05:00",
+        "diagnostic_triggered": false,
+        "diagnostic_trigger_reason": null
+      },
+      "token_telemetry": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "reason": "Provider token counters were unavailable to this worker."
+      },
+      "sources_read": [
+        "SOURCE_CONTRACT.md",
+        "PROOF.md",
+        "workstreams/14-fidelity-review/REPORT.md",
+        "/Users/founder/exports/session-20260919_053954_a5a79f-preserved/reading/part-06.txt lines 78-178",
+        "PARENT_AUDIT_FINDINGS.md",
+        "source-faithful-editing/SKILL.md",
+        "source-faithful-editing/references/semantic-geometry-and-limits.md"
+      ],
+      "commands_and_tests": [
+        {
+          "command": "python3 check_realizations.py (initial sympy version)",
+          "exit_code": 1,
+          "result": "Blocked by ModuleNotFoundError: sympy; no result counted."
+        },
+        {
+          "command": "python3 check_realizations.py (first dependency-free version)",
+          "exit_code": 1,
+          "result": "Caught an incorrect expected rational coefficient for integral g^2; corrected from exact Fraction output."
+        },
+        {
+          "command": "python3 check_realizations.py (corrected dependency-free version)",
+          "exit_code": 0,
+          "result": "14 exact checks passed."
+        },
+        {
+          "command": "combined inline verification command",
+          "exit_code": 1,
+          "result": "Shell quoting around the token isn't caused a SyntaxError; replaced with a standalone verifier."
+        },
+        {
+          "command": "python3 -m py_compile check_realizations.py verify_artifacts.py && python3 check_realizations.py && python3 verify_artifacts.py",
+          "exit_code": 0,
+          "result": "Both scripts compiled; 14 checks passed; REPORT.md had all 10 required distinction markers, 373 lines, and 27733 bytes."
+        }
+      ],
+      "artifacts_written": [
+        "workstreams/20-axes-poles-limits/REPORT.md",
+        "workstreams/20-axes-poles-limits/TELEMETRY.json",
+        "workstreams/20-axes-poles-limits/check_realizations.py",
+        "workstreams/20-axes-poles-limits/exact-checks.json",
+        "workstreams/20-axes-poles-limits/verify_artifacts.py"
+      ],
+      "proof_obligations": {
+        "proved": [
+          "AP1: positive residual area and volume for the explicit anisotropic 3D scaffold",
+          "AP2: exact pole-minimal horizontal Euclidean approach under the declared cross-sectional realization",
+          "AP3: qualitative axes and pole labels do not entail shortest directions",
+          "Full SO(2) symmetry plus rotationally invariant isotropic gap cannot uniquely select four poles",
+          "Semantic potency/truth is independent of metric distance absent an explicit bridge",
+          "Strict positive gap is compatible with asymptotic zero but incompatible with an attained zero gap",
+          "A positive asymptotic gap can have isolated zeroes of its signed rate",
+          "A zero window-average rate does not imply stasis or zero gap",
+          "No-zero-interval, measure-zero zero set, isolated zero, sign crossing, and zero average are distinct properties"
+        ],
+        "refuted_by_countermodel": [
+          "Pole labels alone force the poles to be uniquely shortest",
+          "Any positive-gap circular scaffold makes poles shortest",
+          "Semantic potency or truth is numerically defined by geometric proximity",
+          "A zero window average proves a persistent zero state",
+          "No zero plateau implies all zeroes are isolated"
+        ],
+        "open_or_uninterpretable": [
+          "The metric, path endpoints, and admissible path class intended by shortest path",
+          "The operational radial rule for center/perimeter placement",
+          "A source-defined potency scale or truth valuation",
+          "The mathematical type of T3",
+          "Any mapping from T3 to L3, q, q-prime, duration, or window average",
+          "The technical meaning of not measurable by time"
+        ]
+      },
+      "blockers": [],
+      "issues_encountered": [
+        "Sympy was unavailable; exact checks were rewritten using Python's standard-library Fraction and elementary identities.",
+        "One expected rational integral coefficient was initially mistyped; the failed assertion exposed it and the corrected exact value 3923/4900 was rerun successfully.",
+        "One inline verification command had shell quoting failure; a standalone verifier replaced it and passed."
+      ],
+      "scope_integrity": {
+        "files_modified_outside_assigned_directory": false,
+        "author_source_modified": false,
+        "metric_claimed_as_author_ratified": false,
+        "T3_silently_identified": false
+      }
+    },
+    "21-cone-certificate": {
+      "task": "actual unit right-circular cone certificate",
+      "budget": {
+        "type": "instruction-level wall/token target",
+        "wall_minutes": 100,
+        "soft_new_token_target": 70000,
+        "diagnostic_cutoff_minutes": 80,
+        "token_counter_available": false,
+        "observed_token_count": null,
+        "diagnostic_triggered": false,
+        "diagnostic_reason": null
+      },
+      "timestamps": {
+        "first_persisted_diagnostic_artifact_local": "2026-09-20T08:35:13-05:00",
+        "final_compiler_run_local": "2026-09-20T08:40:24-05:00",
+        "reporting_observed_local": "2026-09-20T08:40:58-05:00",
+        "reporting_observed_utc": "2026-09-20T13:40:58Z",
+        "note": "The first persisted artifact timestamp is the earliest independently queried filesystem timestamp; no provider start-time telemetry was exposed."
+      },
+      "environment": {
+        "lean": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/07-formal/toolchain/lean-4.34.0-darwin_aarch64/bin/lake",
+        "mathlib_project": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/mathlib4",
+        "accepted_source": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/21-cone-certificate/ConeCertificate.lean"
+      },
+      "commands": [
+        {
+          "kind": "API probe compile",
+          "target": "Probe.lean",
+          "exit": 1,
+          "result": "Diagnostic unknown-identifier output used to select PiLp/EuclideanSpace APIs; not an accepted proof source."
+        },
+        {
+          "kind": "development compile 1",
+          "target": "ConeCertificate.lean",
+          "exit": 1,
+          "result": "Reported invalid Fin projection syntax, Euclidean vector construction, continuity, and downstream proof goals."
+        },
+        {
+          "kind": "development compile 2",
+          "target": "ConeCertificate.lean",
+          "exit": 1,
+          "result": "Reported noncomputable center and definitional simplification issues."
+        },
+        {
+          "kind": "development compile 3",
+          "target": "ConeCertificate.lean",
+          "exit": 1,
+          "result": "Reduced residual errors to closed-set conjunction normalization and horizontal linearity."
+        },
+        {
+          "kind": "development compile 4",
+          "target": "ConeCertificate.lean",
+          "exit": 0,
+          "result": "First complete kernel-accepted cone certificate; no sorryAx in printed dependencies."
+        },
+        {
+          "kind": "final captured compile",
+          "command": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/07-formal/toolchain/lean-4.34.0-darwin_aarch64/bin/lake env lean /Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/21-cone-certificate/ConeCertificate.lean",
+          "cwd": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/mathlib4",
+          "exit": 0,
+          "output": "verifier.log"
+        },
+        {
+          "kind": "forbidden escape scan",
+          "pattern": "\\bsorry\\b|\\badmit\\b|sorryAx|axiom |native_decide",
+          "target": "ConeCertificate.lean",
+          "matches": 0
+        }
+      ],
+      "obligations": {
+        "actual_right_circular_cone_defined": "proved/definition",
+        "unit_cone_compact": "proved",
+        "unit_cone_convex": "proved",
+        "explicit_axial_interior_point": "proved with contained radius-1/8 ball",
+        "positive_three_dimensional_lebesgue_volume": "proved",
+        "strict_enclosure_instantiated": "proved",
+        "outer_boundary_disjointness_instantiated": "proved",
+        "residual_nesting_instantiated": "proved",
+        "cubic_residual_volume_instantiated": "proved",
+        "positive_residual_volume_instantiated": "proved",
+        "strict_residual_volume_growth_instantiated": "proved",
+        "joined_nonvacuous_cone_certificate": "proved",
+        "exact_pi_R_squared_H_over_3": "not attempted; optional",
+        "general_positive_R_H_machine_specialization": "open; written proof only and clearly delimited"
+      },
+      "axiom_dependencies": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "forbidden_dependencies_present": false,
+      "blockers": [],
+      "artifacts": [
+        "ConeCertificate.lean",
+        "REPORT.md",
+        "TELEMETRY.json",
+        "VERIFICATION.md",
+        "verifier.log",
+        "Probe.lean"
+      ]
+    },
+    "22-unified-realization": {
+      "workstream": "22-unified-realization",
+      "observed_start_utc": "2026-09-20T13:40:51Z",
+      "observed_end_utc": "2026-09-20T13:44:32Z",
+      "budget": {
+        "wall_clock_instruction_minutes": 55,
+        "soft_new_token_target": 40000,
+        "diagnostic_trigger_minutes": 44,
+        "diagnostic_trigger_fraction": 0.8,
+        "enforcement": "instruction-level target; no hard provider timer or token cap observed",
+        "diagnostic_mode_entered": false,
+        "diagnostic_trigger_reason": null
+      },
+      "token_telemetry": {
+        "new_tokens": null,
+        "reason": "provider token counter unavailable to this worker"
+      },
+      "commands": [
+        {
+          "command": "python3 check_unified.py > check_stdout.txt",
+          "exit": 1,
+          "result": "initial independent z quadrature crossed piecewise corners; failed cubic-volume tolerance"
+        },
+        {
+          "command": "python3 check_unified.py > check_stdout.txt",
+          "exit": 0,
+          "result": "425 checks passed after splitting integration at z=0,H"
+        },
+        {
+          "command": "python3 -m py_compile check_unified.py",
+          "exit": 0
+        },
+        {
+          "command": "python3 check_unified.py > /tmp/workstream22-rerun.txt",
+          "exit": 0
+        },
+        {
+          "command": "cmp -s /tmp/workstream22-rerun.txt check_stdout.txt",
+          "exit": 0,
+          "result": "deterministic concise output reproduced"
+        }
+      ],
+      "artifacts_written": [
+        "REPORT.md",
+        "check_unified.py",
+        "CHECK_OUTPUT.json",
+        "check_stdout.txt",
+        "TELEMETRY.json"
+      ],
+      "proof_obligations": {
+        "proved": [
+          "candidate cubic residual-volume formula and angular moments",
+          "strict enclosure and strict nesting",
+          "positive derivative and bijection G:(0,infinity)->(0,infinity)",
+          "Hausdorff and volume approach as d tends to zero",
+          "exact order/sign-preserving lift of every positive scalar trajectory",
+          "four pole minimizers for declared horizontal Euclidean distance",
+          "explicit non-point-mass joint adoption laws with co-adoption retained",
+          "declared L2 frontier-to-kappa coupling into Theorem 10 review/hold law",
+          "moving typed markers with two active channels and inactive r",
+          "distinction between angular marker motion and rigid SO(2) surface orbit",
+          "Theorem 10 contraction/expansion, exact lifted volume, and positive-work identities"
+        ],
+        "refuted_or_restricted": [
+          "non-point-mass adoption does not follow for every compatibility complex; singleton pattern spaces are counterexamples",
+          "pole-minimal horizontal paths do not establish unrestricted three-dimensional shortest paths",
+          "a combined realization does not itself establish a causal law; the frontier-to-kappa bridge is explicit added structure"
+        ],
+        "open": [
+          "meaning and mapping of T3",
+          "author-ratified arbitrary semantic placement, metric, potency, and truth maps",
+          "empirical calibration of adoption, evidence, frontier, density, contact, opening, and allocation choices"
+        ]
+      },
+      "blockers": [],
+      "notes": "The failed first run is retained as telemetry and was not counted as evidence. No shared-state files were modified."
+    },
+    "23-final-integration-audit": {
+      "worker": "23-final-integration-audit",
+      "observed_start": "2026-09-20T08:52:38-05:00",
+      "observed_end": "2026-09-20T08:55:27-05:00",
+      "budget": {
+        "wall_target_minutes": 30,
+        "soft_new_token_target": 25000,
+        "diagnostic_trigger_minutes": 24,
+        "diagnostic_trigger_token_fraction": 0.8,
+        "enforcement": "instruction-level target, not a provider hard cap",
+        "diagnostic_mode_entered": false,
+        "diagnostic_trigger_reason": null
+      },
+      "token_counts": {
+        "new_tokens": null,
+        "reason": "provider token telemetry unavailable"
+      },
+      "commands": [
+        {
+          "description": "first attempt to create directory and run copied checks",
+          "exit": 126,
+          "result": "workdir was resolved before directory creation; no check ran"
+        },
+        {
+          "description": "create owned directory, copy and run unified and integrated Python checks, py_compile",
+          "exit": 0,
+          "result": "unified 425 checks passed; integrated Theorem 10 338 checks passed; copies compiled"
+        },
+        {
+          "description": "first audit/Lean invocation",
+          "exit": 2,
+          "result": "audit script was addressed relative to Mathlib cwd; stopped before Lean compile"
+        },
+        {
+          "description": "remove accidental temporary shared copy, run exact audit, compile owned cone certificate copy",
+          "exit": 0,
+          "result": "audit passed; Lean 4.34.0/Mathlib compile passed; temporary shared copy removed"
+        },
+        {
+          "description": "scan owned Lean source for proof escapes and compiler log for errors",
+          "exit": 0,
+          "result": "zero proof-escape matches; zero compiler error matches"
+        }
+      ],
+      "proof_obligations": {
+        "proved_or_accepted": [
+          "U1 exact cubic residual-volume formula",
+          "U1 strict enclosure and strict nested-body inclusion",
+          "U1 Hausdorff and volume approach as d tends to zero",
+          "U2 inverse regularity, exact lift, absolute-continuity chain rule and sign transfer",
+          "Theorem 10 exact three-token/four-gain/sensitivity-1-and-4 execution",
+          "positive productive-work identities for both held epochs",
+          "unit right-circular cone machine certificate and its specialized homothety consequences",
+          "D1-D4 distributional existence/sufficiency/non-entailment claims within stated hypotheses",
+          "conditional horizontal pole-minimum theorem and T3 distinction statements"
+        ],
+        "refuted_or_blocked": [
+          "Displayed package marginal P_e plus an unpaired cost multiset as a sufficient adoption-reviewed controller state"
+        ],
+        "open_author_meanings": [
+          "T3 and phrase not measurable by time",
+          "relation, if any, of T3 to L3, q, q-prime, apex or averaging",
+          "arbitrary semantic placement and numerical axis scale",
+          "author-ratified metric/path class",
+          "semantic truth valuation or potency order",
+          "empirical calibration of adoption, exposure, density, allocation and opening inputs"
+        ]
+      },
+      "blocking_finding_count": 1,
+      "blocking_fix": "Expose typed review law nu_e with type/cost/adoption association and exposure e, or weaken the arrow to (e,{c_j})->threshold frontier and state P_e is not a controller input.",
+      "artifacts_written": [
+        "REPORT.md",
+        "TELEMETRY.json",
+        "audit_check.py",
+        "AUDIT_CHECK_OUTPUT.json",
+        "audit_stdout.txt",
+        "check_unified_copy.py",
+        "CHECK_OUTPUT.json",
+        "unified_stdout.txt",
+        "integrated_witness_copy.py",
+        "integrated_witness.json",
+        "integrated_stdout.txt",
+        "integrated_trajectory.csv",
+        "integrated_trajectory.svg",
+        "ConeCertificate.copy.lean",
+        "cone_verifier.log"
+      ],
+      "shared_source_files_modified": false,
+      "issues": [
+        "Two path/cwd invocation errors were corrected and are not counted as verification.",
+        "A temporary ConeCertificate.copy.lean was accidentally copied into the shared Mathlib cwd during the failed invocation; it was removed before successful verification, and a search confirmed it no longer exists there."
+      ]
+    }
+  },
+  "token_usage_total": null,
+  "budget_enforcement": "Instruction-level individual time/token targets and diagnostic cutoffs, not claimed hard runtime quotas.",
+  "token_counter_note": "No common provider token-usage meter was exposed. Worker estimates, unavailable counters, and measured command timings remain distinct.",
+  "source_note": "Worker telemetry is self-reported operational evidence. Parent verification.json separately records direct recompilation/checks. No hidden reasoning transcripts are included."
+}

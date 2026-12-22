@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+ROOT=/Users/founder/exports/obelisk-proof-2026-09-20_072235
+LEAN_BIN="$ROOT/workstreams/07-formal/toolchain/lean-4.34.0-darwin_aarch64/bin"
+MATHLIB="$ROOT/workstreams/12-real-analysis-certificate/mathlib4"
+SOURCE="$ROOT/workstreams/18-work-certificate/Certificate.lean"
+export PATH="$LEAN_BIN:$PATH"
+cd "$MATHLIB"
+lake env lean "$SOURCE"

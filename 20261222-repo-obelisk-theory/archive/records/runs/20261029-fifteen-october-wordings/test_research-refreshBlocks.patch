@@ -1,0 +1,15 @@
+diff --git a/.github/scripts/test_research.mjs b/.github/scripts/test_research.mjs
+index 976d6c0..a51252b 100644
+--- a/.github/scripts/test_research.mjs
++++ b/.github/scripts/test_research.mjs
+@@ -76,8 +76,9 @@ test('only the listed refresh blocks may carry theory values (tracker #41, reche
+   // A new refresh block is added to this list on purpose, together with its "bindsTheoryText": true marker.
+   // tc025Refresh: tracker #83, for TC-025 / #80.
+   // tc026tc027Refresh: tracker #103, for TC-026 / #101 and TC-027 / #102, applied together.
++  // tc028Refresh: tracker #105, for TC-028 (Will's four 15 October wordings, applied under W-067).
+   const refreshBlocks = ['theoryClarification', 'proofStatusCorrection', 'tc020CarrierRefresh', 'tc022CarrierRefresh',
+-    'tc023Refresh', 'tc025Refresh', 'tc026tc027Refresh'];
++    'tc023Refresh', 'tc025Refresh', 'tc026tc027Refresh', 'tc028Refresh'];
+   const marked = Object.entries(contract).filter(([, block]) => block?.bindsTheoryText === true).map(([name]) => name);
+   const carrying = Object.entries(contract).filter(([, block]) => block && typeof block === 'object'
+     && ['sections', 'theoryMath', 'theorySha256'].some((key) => Object.hasOwn(block, key))).map(([name]) => name);

@@ -1,0 +1,23 @@
+cal db: look-number passing / 2.5% point per drawing {'tent': (3980, 23.105225670368196), 'sector': (3969, 30.767112361501685), 'sweep': (3980, 19.739228833445075)}; threshold 30.7671
+cal dc: look-number passing / 2.5% point per drawing {'tent': (3980, 1.9980099044466137), 'sector': (3969, 3.50015475612152), 'sweep': (3980, 1.1947577169583332)}; threshold 3.5002
+cal stands 4000; dated pass mismatches vs calib82.json: 0
+  cal honest tent: pass dated 21.3%  look-number 99.5%
+  cal honest sector: pass dated 11.9%  look-number 99.2%
+  cal honest sweep: pass dated 55.0%  look-number 99.5%
+
+run stands 1200 (su82). Per world: pass dated (=M6) / look-number; catch among passing: M6 dated | look-number with M6 thresholds | look-number recalibrated (30.77/3.50) | E6 on the writers passing look-number M and E
+  mover|tent     pass  22.0 /  99.2   catch   0.8 |   0.9 |   1.3 | E6   1.4
+  mover|sector   pass  12.6 /  99.0   catch   7.3 |   3.5 |   4.1 | E6   4.5
+  mover|sweep    pass  55.9 /  99.2   catch   0.3 |   0.6 |   0.8 | E6   2.4
+  chord|tent     pass  23.1 /  83.6   catch  26.0 |   9.3 |  11.4 | E6  99.0
+  gentle|tent    pass   0.4 /  81.5   catch  20.0 |   3.5 |   4.4 | E6  56.5
+  route|tent     pass  19.4 /  84.1   catch  33.9 |   9.6 |  11.1 | E6  90.1
+  chord|sector   pass  20.6 /  83.3   catch  15.4 |   6.7 |   7.8 | E6  93.4
+  gentle|sector  pass   0.3 /  80.8   catch  25.0 |   4.9 |   6.0 | E6  24.2
+  route|sector   pass  18.2 /  83.9   catch  17.8 |   7.1 |   8.5 | E6  67.1
+  chord|sweep    pass  25.0 /  83.8   catch   7.0 |   3.5 |   4.5 | E6  98.7
+  gentle|sweep   pass   0.5 /  81.7   catch  33.3 |   3.4 |   3.7 | E6  16.5
+  route|sweep    pass  39.8 /  84.2   catch   5.7 |   4.3 |   5.5 | E6  88.6
+  chord_random   pass   4.6 /  98.8   catch  25.5 |  39.0 |  40.6 | E6  93.2
+  decel          pass   0.1 / 100.0   catch   0.0 |   3.7 |   4.1 | E6  89.1
+dated pass mismatches vs stands82.json M6: 0

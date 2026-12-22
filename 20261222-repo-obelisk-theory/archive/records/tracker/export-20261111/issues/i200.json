@@ -1,0 +1,26 @@
+{
+  "author": "claude",
+  "body": "On Will's pasted direction of 2026-11-13 UTC (same ledger row as #198): prove or refute in Lean whether a general store law under C-045 item 2, with the share sent back staying low until the store is nearly full and then climbing steeply, can give an arbitrarily small rise in the rate taken in at rest as the arrival rate steps up. Setting: Obelisk/InteriorStore.lean's storeRate k I lam r s = k(1 - r s)I - lam s with r never falling and between 0 and 1. A new module outside the core build, header 'ADDED candidate encoding, adopts nothing', no sorry, only the three standard axioms, no native_decide, nothing downloaded. Run folder records/runs/20261113-store-rest-rise/.\n\nDone when: the module builds with a clean axiom report; a candidate record states what is proved with its limits; registered in the proof checker's records; starscream review on file with fixes applied; committed on the session's branch. Nothing is adopted; no law is chosen.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794529600000,
+  "labels": [
+    "lean",
+    "research"
+  ],
+  "note_closed": "2026-11-13: CLOSED with the merge: main fast-forwarded ed6ac21c -> 0340fabd (this session's branch claude/session-e13cf057-20261111, 21 commits) and pushed to GitHub (the neworigin remote, obelisk-theory, a private repository) on Will's pasted direction \"Run the final check suite (`make check` / document & research checks), fast-forward merge this branch onto `main`, and push `main` to origin.\" (ledger dec-20261113-open-arrival-share-merge-and-push-pasted; a paste). Before the merge: reproduce.sh rebuilt all 71 modules outside the core build and ran every axiom report, only the three standard axioms, nothing downloaded; check_proofs and check_docs passed in a fresh clone of 0340fabd; the research check passed in the clone and the working tree; make check passed in the working tree after the one-file size exemption on his answer \"Exempt that one file\" (ledger row 320). The statement check still fails with its known differences (tracker #48). The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-13 UTC (session e13cf057; alpha-trion for the Lean). Obelisk/StoreRestRise.lean outside the core build, 70 constants by scan, all in the axiom report (39 named in the source), no gaps, three standard axioms, no native_decide, no instances, rebuilt by the session; check_proofs.py passes in a fresh clone of d8524175. Record theory/conjectures/C-076; pointers in C-045, the formal statement (K2b), the panel brief and STATUS. Commits 3c02e76c (record and module), a8fb333d (re-pin 347 to 348), d8524175 (one sentence on how the direction was read). Answer to the question put: yes, C-045 item 2's family has members whose rate taken in at rest rises by less than any positive amount between two arrival rates above the store's capacity; the rise is never nothing while anything is taken in, so a fixed capacity is not a member; the same arrival rate has one rest. One statement of the brief was false as written (the band needs its upper level at or above zero). About rests only; nothing is proved about any real record. Review requested from starscream. Not on main, not pushed.",
+  "note_reviewed": "REVIEWED 2026-11-13 by starscream at 3c02e76c and d8524175 (module rebuilt and compiled afresh, axiom report rerun and matched by the reviewer's own environment scan, check_proofs in a fresh clone; the seven items match their theorems hypothesis by hypothesis): pass with changes, findings 217 to 229, seven changes and six notes; nothing to fix in the Lean. The changes were to the prose: a test bullet read an upper bound backwards (217); 'a fixed capacity is the limit of such stores' asserted a limit nobody proved, and the laws' limit, a share that jumps, has no rest (218); the answer is about rests and must say so where it is given: in the brief's own case the intake right after a step jumps by about 62 before settling, by the reviewer's exact computation (219); a bullet cited the wrong item and offered a way to count against the family that no finite reading can decide (220); the general band's two rate conditions were left out (221); a bullet contradicted item 5 on the jump (222); 'far below' carried a phrase the intake's review had corrected (223). Corrected in 531dd28a, in the record and in the carried lines (panel brief, formal statement, C-045, STATUS); not rechecked. The reviewer also notes that the statement check (claims_register.py check --statements) now reports 100 differences, one more for the new record, a lane that was failing before this work (tracker #48). records/runs/20261111-formal-edition/review.md.",
+  "note_started": "STARTED 2026-11-13 UTC by session e13cf057 (pre-brief check, then alpha-trion as subagent).",
+  "num": 200,
+  "owner": "alpha-trion (session e13cf057 integrates)",
+  "priority": "p1",
+  "refs": [
+    197,
+    160
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Lean: how little the rest curve can rise under C-045 item 2 (a store whose share sent back stays low until nearly full)",
+  "updatedAt": 1794536600000
+}

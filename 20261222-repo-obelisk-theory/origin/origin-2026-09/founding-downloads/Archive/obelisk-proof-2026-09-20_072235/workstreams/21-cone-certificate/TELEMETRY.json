@@ -1,0 +1,101 @@
+{
+  "task": "actual unit right-circular cone certificate",
+  "budget": {
+    "type": "instruction-level wall/token target",
+    "wall_minutes": 100,
+    "soft_new_token_target": 70000,
+    "diagnostic_cutoff_minutes": 80,
+    "token_counter_available": false,
+    "observed_token_count": null,
+    "diagnostic_triggered": false,
+    "diagnostic_reason": null
+  },
+  "timestamps": {
+    "first_persisted_diagnostic_artifact_local": "2026-09-20T08:35:13-05:00",
+    "final_compiler_run_local": "2026-09-20T08:40:24-05:00",
+    "reporting_observed_local": "2026-09-20T08:40:58-05:00",
+    "reporting_observed_utc": "2026-09-20T13:40:58Z",
+    "note": "The first persisted artifact timestamp is the earliest independently queried filesystem timestamp; no provider start-time telemetry was exposed."
+  },
+  "environment": {
+    "lean": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/07-formal/toolchain/lean-4.34.0-darwin_aarch64/bin/lake",
+    "mathlib_project": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/mathlib4",
+    "accepted_source": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/21-cone-certificate/ConeCertificate.lean"
+  },
+  "commands": [
+    {
+      "kind": "API probe compile",
+      "target": "Probe.lean",
+      "exit": 1,
+      "result": "Diagnostic unknown-identifier output used to select PiLp/EuclideanSpace APIs; not an accepted proof source."
+    },
+    {
+      "kind": "development compile 1",
+      "target": "ConeCertificate.lean",
+      "exit": 1,
+      "result": "Reported invalid Fin projection syntax, Euclidean vector construction, continuity, and downstream proof goals."
+    },
+    {
+      "kind": "development compile 2",
+      "target": "ConeCertificate.lean",
+      "exit": 1,
+      "result": "Reported noncomputable center and definitional simplification issues."
+    },
+    {
+      "kind": "development compile 3",
+      "target": "ConeCertificate.lean",
+      "exit": 1,
+      "result": "Reduced residual errors to closed-set conjunction normalization and horizontal linearity."
+    },
+    {
+      "kind": "development compile 4",
+      "target": "ConeCertificate.lean",
+      "exit": 0,
+      "result": "First complete kernel-accepted cone certificate; no sorryAx in printed dependencies."
+    },
+    {
+      "kind": "final captured compile",
+      "command": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/07-formal/toolchain/lean-4.34.0-darwin_aarch64/bin/lake env lean /Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/21-cone-certificate/ConeCertificate.lean",
+      "cwd": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/mathlib4",
+      "exit": 0,
+      "output": "verifier.log"
+    },
+    {
+      "kind": "forbidden escape scan",
+      "pattern": "\\bsorry\\b|\\badmit\\b|sorryAx|axiom |native_decide",
+      "target": "ConeCertificate.lean",
+      "matches": 0
+    }
+  ],
+  "obligations": {
+    "actual_right_circular_cone_defined": "proved/definition",
+    "unit_cone_compact": "proved",
+    "unit_cone_convex": "proved",
+    "explicit_axial_interior_point": "proved with contained radius-1/8 ball",
+    "positive_three_dimensional_lebesgue_volume": "proved",
+    "strict_enclosure_instantiated": "proved",
+    "outer_boundary_disjointness_instantiated": "proved",
+    "residual_nesting_instantiated": "proved",
+    "cubic_residual_volume_instantiated": "proved",
+    "positive_residual_volume_instantiated": "proved",
+    "strict_residual_volume_growth_instantiated": "proved",
+    "joined_nonvacuous_cone_certificate": "proved",
+    "exact_pi_R_squared_H_over_3": "not attempted; optional",
+    "general_positive_R_H_machine_specialization": "open; written proof only and clearly delimited"
+  },
+  "axiom_dependencies": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "forbidden_dependencies_present": false,
+  "blockers": [],
+  "artifacts": [
+    "ConeCertificate.lean",
+    "REPORT.md",
+    "TELEMETRY.json",
+    "VERIFICATION.md",
+    "verifier.log",
+    "Probe.lean"
+  ]
+}

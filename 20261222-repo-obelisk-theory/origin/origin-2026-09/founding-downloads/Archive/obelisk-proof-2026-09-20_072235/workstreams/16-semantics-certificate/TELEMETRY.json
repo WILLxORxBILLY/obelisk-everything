@@ -1,0 +1,88 @@
+{
+  "workstream": "16-semantics-certificate",
+  "observed_start": "2026-09-20T08:13:04-05:00",
+  "observed_end": null,
+  "end_reason": "final verifier execution blocked by environment consent gate; no end timestamp command was run afterward",
+  "budget": {
+    "wall_clock_minutes": 75,
+    "soft_token_target": 50000,
+    "diagnostic_cutoff_minutes": 60,
+    "observable_token_cutoff_fraction": 0.8,
+    "token_counters_exposed": false,
+    "observed_tokens": null,
+    "diagnostic_trigger": "environment blocked the final chmod/run/capture command; not time or token exhaustion"
+  },
+  "commands": [
+    {
+      "command": "initial lake env lean invocation with incorrect relative lake path",
+      "exit_code": 127,
+      "result": "toolchain path corrected"
+    },
+    {
+      "command": "lake env lean Certificate.lean (first proof draft)",
+      "exit_code": 1,
+      "result": "three proof elaboration failures found; axiom output exposed sorryAx only through failed declarations"
+    },
+    {
+      "command": "lake env lean Certificate.lean (repaired theorem proofs)",
+      "exit_code": 0,
+      "result": "kernel compilation passed; printed axiom reports had no sorryAx"
+    },
+    {
+      "command": "lake env lean --run Certificate.lean before root-main repair",
+      "exit_code": 1,
+      "result": "all theorem checks and axiom reports completed; executable lookup failed because main was namespaced"
+    },
+    {
+      "command": "chmod +x verify.sh && ./verify.sh > VERIFIER_OUTPUT.txt 2>&1",
+      "exit_code": null,
+      "result": "blocked before execution by environment consent gate; not retried"
+    }
+  ],
+  "artifacts_written": [
+    "Certificate.lean",
+    "verify.sh",
+    "REPORT.md",
+    "TELEMETRY.json"
+  ],
+  "artifacts_not_completed": [
+    "VERIFIER_OUTPUT.txt"
+  ],
+  "proof_obligations": {
+    "proved": [
+      "compatibility worlds from a downward-closed finite-package family",
+      "package region equals finite indexed intersection of unary regions",
+      "finite joint nonrejection iff package region is nonempty",
+      "finite joint nonrejection iff unary-region intersection is nonempty",
+      "direct image preserves and reflects nonemptiness and emptiness",
+      "direct image preserves arbitrary and binary unions exactly",
+      "direct image of arbitrary and binary intersections is included in the intersection of images",
+      "direct images compose along resolution/refinement maps",
+      "explicit nonvacuous p/n/r compatibility instance",
+      "incompatible p/n exact regions are disjoint",
+      "separate coarse unary images overlap while the exact joint image is empty",
+      "typed content/contact product construction"
+    ],
+    "refuted": [
+      "separately coarsened unary overlap determines fine conjunction"
+    ],
+    "open": [
+      "post-root-main-edit compiler/executable rerun and capture of VERIFIER_OUTPUT.txt"
+    ]
+  },
+  "soundness": {
+    "sorry": false,
+    "admit": false,
+    "native_decide": false,
+    "custom_target_axioms": false,
+    "last_successful_axiom_report": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorryAx_in_last_successful_report": false
+  },
+  "blockers": [
+    "The environment denied the final command that would execute verify.sh and capture its output, and instructed that it not be retried or bypassed."
+  ]
+}

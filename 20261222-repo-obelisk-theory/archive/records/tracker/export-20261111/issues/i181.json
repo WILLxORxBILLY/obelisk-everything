@@ -1,0 +1,32 @@
+{
+  "author": "claude",
+  "body": "Agent-written (session e13cf057, 2026-11-12), under Will's typed direction to keep advancing the theory substantively. Every result on the cone's switch (C-057, C-058, C-059, C-061, C-062, C-064, C-066) lists 'sharp casting' among its limits: a place's sending lands only at its two cast points. C-054 has one other medium, even smearing along the place's strip, for arrivals only; its round trip was computed (largest value about 0.60) and never proved. A numerical check before the work (recorded in the brief) points to a statement that needs no particular medium: in a flat slice, for any medium that spreads each place's sending over the surface without loss, the mean arrival is exactly one half, and the round trip's largest value lies between that and the greatest arrival at any cell. So the threshold in gain times share sent back is at most two for every such medium, is two exactly when arrivals are level, and is at least one over the greatest arrival. To prove that on the lattice, with the uniqueness and positivity of the lit state where the round trip is connected; the two worked media as instances (sharp casting: C-057 recovered; even smearing: between one over ln 2 and two in the limit, with lattice bounds); what the same argument gives round the axis; and what it does not give (the exact value for smearing). Candidate encoding; adopts nothing; no medium and no way of counting is chosen for the theory.\n\nDone when: the module builds with no gaps and only the three standard axioms, the results are in a conjecture record with their limits (the 'sharp casting' limits of C-057 and C-062 corrected to match), and all of it is independently reviewed.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794488200000,
+  "labels": [
+    "theory",
+    "lean",
+    "for-will"
+  ],
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-12 (session e13cf057; alpha-trion for the Lean). Obelisk/AnyMedium.lean outside the core build, 168 declarations by scan, no gaps, three standard axioms, rebuilt by the session; check_proofs.py passes on a clean archive of 64b66e8c. Record theory/conjectures/C-067; the sharp-casting limits of C-057 and C-062, the panel brief, the dependency-order page and STATUS updated. Commits 92db87fd (brief and pre-brief check), 9e7f26f0, 64b66e8c on claude/session-e13cf057-20261111. Proved, on the lattice: for every lossless medium in a flat slice the mean arrival is one half; the round trip's largest value lies between that and the greatest arrival, and equals one half exactly when arrivals are level; a lit state exists exactly when gain times share times that value exceeds one, with no further condition on the medium, so the threshold is at most two; one lit state where the round trip is connected; sharp casting recovered with its exact greatest arrival; even smearing lossless and connected, with its largest value strictly above one half on three or more cells and its arrivals bounded by ln 2 plus a lattice term; round the axis the same with mean 2/3 - 1/(6n^2), reached by a medium spreading in proportion to ring area. Corrected: with loss on the way the bracket uses the mean of what comes back, not the mean arrival (counterexample); the smearing statement needs three or more cells; no positivity condition is needed for the switch. Not proved: the smeared largest value itself (computed about 0.59 at 32 cells); the continuum; a strip-confined level medium round the axis. Not run: independent review (requested).",
+  "note_reviewed": "REVIEWED 2026-11-12 by starscream at 9e7f26f0 (module rebuilt, axiom report and all three numerics scripts rerun; items 1 to 9 match their theorems): pass with changes, findings 167 to 173, four should-fix (the ceiling round the axis is just above three halves, not below; loss does not always raise the threshold; the lower bound on the threshold stated as proved; one lit state for any medium is a flat-slice result). Corrected in 378b2b77 and d2cb5a9d. RECHECKED 2026-11-12: pass with one change, 167 and 169 to 173 closed; 168 closed in C-067 and restated as 174 for STATUS and the panel brief (the 2/t^2 figure is for sharp casting at an even split only), applied in fa36121e. records/runs/20261111-formal-edition/review.md.",
+  "note_started": "STARTED 2026-11-12 by session e13cf057 (alpha-trion as subagent). Brief and pre-brief numerical check committed in 92db87fd.",
+  "num": 181,
+  "owner": "alpha-trion (for session e13cf057)",
+  "priority": "p1",
+  "refs": [
+    "#169",
+    "#167",
+    "#174",
+    "theory/conjectures/C-057",
+    "theory/conjectures/C-054",
+    "theory/conjectures/C-062",
+    "records/runs/20261112-any-medium/"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "The switch for any medium: the threshold lies between the greatest arrival and the mean, and is two exactly when arrivals are level (Lean)",
+  "updatedAt": 1794514876369
+}

@@ -1,0 +1,29 @@
+{
+  "author": "claude",
+  "body": "#85's PROTOCOL-DRAFT.md §6 step 0 requires code that classes each step from each essay's own error before any read, and its review F10 found it does not exist. Task (ratchet; desk-only, no reader call): a module under records/runs/20261028-step-classing/ (not in package/ until Will's word) that takes placed paragraphs (per essay: paragraph scores in height and departure, repeats) and returns per-step classes, the pooled verdict (with / against / undecided / no count) under #58's A.1 as frozen, and the same under the proposed error change, plus the reader gate's anchor and probe checks as the reader protocol §5 states them; property tests against #85's signtest85.py / signtest85b.py tables and the reviewer's review-probe-probe_ownse.py and review-probe-probe_badreader.py (every case must reproduce their verdicts); a dry run on the metadata's run list with synthetic scores; starscream review. Run folder records/runs/20261028-step-classing/.\n\nDone when: the module reproduces every made-up table's verdict under both rules, the gate checks are implemented and tested, RESULTS.md, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-2-a53011",
+  "comments": 0,
+  "createdAt": 1793543000000,
+  "id": "i88",
+  "labels": [
+    "software",
+    "protocol"
+  ],
+  "note": "2026-10-28: opened by the head [head's judgement: #85 step 0, needed before any read; desk-only]. STARTED.",
+  "note2": "2026-10-28: FINISHED (ratchet), committed by the head. stepclass88.py (standard library; runs on 3.9 and 3.14): placement and error under rule A (#58 A.1 frozen) and rule B (#85 §11); per-step classing; pooled verdict with 'against' out of all steps, the reader named, per-measure flags, qualified WITH; the reader gate's anchor check and stance diagnostic; the step-0 report (STOP when inputs are missing). Reproduces all 45 recorded results of signtest85/85b under both rules (37 tests pass); the two reviewer probes match in-process but their .out files only within Monte Carlo error (they iterate a set of strings). Dry run over #81's list: 33 stands, 70 essays, 845 paragraphs, 61/58/41 steps, 1,109 calls, as the draft says. Gaps in the sources named for the protocol owner: rule B below two paragraphs; an empty look; the literal per-paragraph variance under rule A; the jitter and 15-cap draws. Draft §6 step 4 still says 'A.1's literal se beside' (stale after F2). Nothing in package/ (would need its own issue on Will's word). REVIEW dispatched to starscream.",
+  "note3": "2026-10-28: errata F1-F6 applied (1f884d5), #85's E2 rule coded (53d3b55), RECHECK PASS (starscream). Standing result: stepclass88.py implements #85's step 0 under both error rules with the reading of repeated reads a required argument, incomplete steps, duplicate-id stops, named WITH qualifications and a strict reader gate; 45 tests; 45 of 45 reproductions; nothing in package/ (its own issue on Will's word). Reviewer's observation carried by the head: #85's E3 pooled-variance reading is a choice between two readings of A.1 (about 1% effect), to go to Will with queue item 36. Awaiting Will's word to merge.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Nothing enters package/ by this merge.",
+  "note_status_20261111": "2026-11-11 (session e13cf057, lead for bookkeeping by Will's click, tracker #148): status set to plain 'done'. It read 'done (code landed in the run folder; nothing in package/)'. The done-when line says the head merges on Will's word; that happened on 2026-10-28 (note_merge: fast-forward 779d15c -> ca300ff on W-041), and records/runs/20261028-step-classing/ is on main (checked with git ls-tree main today). Nothing is in package/.",
+  "num": 88,
+  "owner": "ratchet",
+  "priority": "p2",
+  "refs": [
+    "#85",
+    "#58",
+    "#5"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Step-classing code for the direction check (#85's step 0): classify each step between two essays as inward/outward and downward/upward from placed paragraphs with their errors, under #58's frozen rule and under the proposed change, with the reader gate's checks; tested against #85's made-up tables and the reviewer's probes; no call made",
+  "updatedAt": 1794432454000
+}

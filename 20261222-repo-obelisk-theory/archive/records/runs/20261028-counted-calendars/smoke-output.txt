@@ -1,0 +1,115 @@
+counted87 (tracker #87) mode smoke; HEAD 20ce46497d7ff8f3dd27d778eecc58a966b380ca; predictions.md sha256 MISSING; predictions last committed: NOT COMMITTED; cwd /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-2-a53011/b67dc251-92ac-49b1-9f8f-82141317363a/scratchpad/q87/smoke
+interpreter /Library/Developer/CommandLineTools/usr/bin/python3 3.9.6 flags isolated=1; this file blob d8019f47d8a3bad48b92a2153538989afb361d08
+frozen thresholds: E4 (3 windows) TAU_B None TAU_C None; T50 (3 windows) TAU_B None TAU_C None; T57 (3 windows) TAU_B None TAU_C None; T66 (3 windows) TAU_B None TAU_C None; E5 (4 windows) TAU_B None TAU_C None; B5 (4 windows) TAU_B None TAU_C None; E6 (5 windows) TAU_B None TAU_C None; S50 (5 windows) TAU_B None TAU_C None; A4 (3 windows) TAU_B 16.73308162056434 TAU_C 4.207209857690824; A6 (5 windows) TAU_B 15.786445244806352 TAU_C 3.01280408190544
+calendars (r_w; span; longest-window share): E4 (1.0, 1.0, 1.0) 3.0000 0.333; T50 (0.75, 1.5, 0.75) 3.0000 0.500; T57 (1.698413, 0.015873, 1.285714) 3.0000 0.566; T66 (0.28125, 0.75, 1.96875) 3.0000 0.656; E5 (1.0, 1.0, 1.0, 1.0) 4.0000 0.250; B5 (0.5, 1.5, 1.5, 0.5) 4.0000 0.375; E6 (1.0, 1.0, 1.0, 1.0, 1.0) 5.0000 0.200; S50 (0.681818, 2.5, 0.227273, 1.363636, 0.227273) 5.0000 0.500
+  import records/runs/20261027-uneven-spacing/uneven82.py blob 4be775f519206ec9bc95eebf6ac84569d593453b
+  import records/runs/20261027-six-looks/six78.py blob f587a66bbb7be58e451de5cb3a9bf53b3d6a56d1
+  import records/runs/20261027-settler-test/settler76.py blob 640c9795fb425b984e25216de320470b060d1588
+  import records/runs/20261027-mixed-populations/mixed74.py blob b297c4d9e4af06fa4ba872f4caddce60eb0f0f02
+  import records/runs/20261027-real-motion-scope-v2/pilot64.py blob e63ac53fca35d00d8c75af62c1854eb3eb9af78c
+  import records/runs/20261027-own-target-pilot/own_target_pilot.py blob ba380d1b36597c4e6c73a0b846aa758fb7513206
+  import records/runs/20261027-real-motion-scope/timescale_check.py blob c41f3545b27d62b52f97290bc51b33a611c6f227
+  import records/runs/20261027-real-motion-scope/timescale_check_v2.py blob 28691f0bb1d4f8a00da7df15c26862e8ad62b0e3
+  import records/runs/20261027-real-motion-scope/timescale_check_v3.py blob d658c11e23a80c981d7398fc9dce6fda191600b7
+  import records/runs/20261027-real-motion-scope/timescale_check_v4.py blob fd4496149fce70a0eb6b466e3c87baa76384e7bc
+  import records/runs/20261024-ident-protocol/lik.py blob c94086e7cf8a2196a26cf44cfcc3c88862ce0fd0
+  import records/runs/20261023-flow-tent-default/_load.py blob c7c55fb3b956792e51e3cbd7e2a3cfd1c32e5fab
+  package/src/obelisk/flow.py blob e95d53385ea6eb571e0125c9be2942e166bf2432
+  package/src/obelisk/regions.py blob 6fff659ebe704bba39d8c3894413a87f3fdc4867
+  package/src/obelisk/polar.py blob d218bc27c52077b4583e5d2f60982eb0e2dce29e
+  package/src/obelisk/cells.py blob d38ca69ad3b97061ff13a48ad431b359b4fdc794
+  package/src/obelisk/geometry.py blob bfa15e79a74705b54721d3e7c8393cfcbe3d05da
+  package/src/obelisk/worlds/flow_world.py blob f2e499c779e52bb0fc5468ef9b4da5a608c118cf
+  obelisk.flow resolves to /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/package/src/obelisk/flow.py
+  modules loaded from: uneven82 records/runs/20261027-uneven-spacing/uneven82.py; six78 records/runs/20261027-six-looks/six78.py; settler76 records/runs/20261027-settler-test/settler76.py; mixed74 records/runs/20261027-mixed-populations/mixed74.py; pilot64 records/runs/20261027-real-motion-scope-v2/pilot64.py; own_target_pilot records/runs/20261027-own-target-pilot/own_target_pilot.py; timescale_check records/runs/20261027-real-motion-scope/timescale_check.py; timescale_check_v2 records/runs/20261027-real-motion-scope/timescale_check_v2.py; timescale_check_v3 records/runs/20261027-real-motion-scope/timescale_check_v3.py; timescale_check_v4 records/runs/20261027-real-motion-scope/timescale_check_v4.py; lik records/runs/20261024-ident-protocol/lik.py; _load records/runs/20261023-flow-tent-default/_load.py
+  sector grid /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/records/runs/20261027-ident-test-v5/work/sector_cache.json git hash-object 5ec09901ab5199ccddd8946c2c515a40c839dfb9
+  C1 reference records/runs/20261027-uneven-spacing/stands82.json git hash-object b48c5388c3f73326399f969d5c875f9d32f7c00e
+  uncommitted in the inputs and the run folder: ?? records/runs/20261028-counted-calendars/
+  [uneven82.selftests, unchanged: six78's, settler76's and uneven82's own]
+  [six78.selftests, unchanged]
+  [settler76.selftests, unchanged]
+  separation self-test: flags every batch, pure movers too: no (required no)
+  separation self-test: flags nothing: no (required no)
+  separation self-test: flags the mixed batches under the tent only: no (required no)
+  separation self-test: flags 79% under one truth: no (required no)
+  separation self-test: pure movers flagged 6% under one truth: no (required no)
+  separation self-test: mixed named only 5 times under one truth: too few named (required too few named)
+  separation self-test: 90% flagged under each truth, pure 1%: yes (required yes)
+  fit self-test: exact settle fits (b) with q 0.6: ok
+  fit self-test: constant-speed line fits (b) with q 1: ok
+  fit self-test: an accelerating curve does not fit (b): ok
+  fit self-test: one kept window fits (b) exactly: ok
+  overall-claim self-test: every kind separated at both N: True (required True)
+  overall-claim self-test: chord settlers all separated, every route settler and drifter missed: False (required False)
+  overall-claim self-test: every kind separated at N 40 only: False (required False)
+  kind-verdict self-test: yes at 50-100%, no at 25%: True (required True)
+  kind-verdict self-test: yes at 75-100% only: False (required False)
+  kind-verdict self-test: too few named at 100%: False (required False)
+  [six78 self-tests]
+  fit self-test: exact settle at 0.6 over five windows fits (b) with q 0.6: ok
+  fit self-test: exact settle at 0.8 over five windows fits (b) with q 0.8: ok
+  truncation self-test: the six-look blur's first four looks equal the four-look blur: ok
+  extended-verdict self-test: all twelve kinds separated at both N: True (required True)
+  extended-verdict self-test: nine separated, the gentle settles missed: False (required False)
+  extended-verdict self-test: every straight and gentle settler separated, every stopper and drifter missed: False (required False)
+  extended-verdict self-test: every kind at N 40 only: False (required False)
+  closing-claim self-test: six looks perfect on straight settlers along the sector's path, every stopper there missed: not closed (required not closed)
+  closing-claim self-test: both separated at six looks but the sector's false rate is 9%: not closed (required not closed)
+  closing-claim self-test: both separated at six looks at N 40 only: not closed (required not closed)
+  closing-claim self-test: both separated at six looks at both N, false rates at most 7.5%: closed (required closed)
+  closing-claim self-test: four looks already separate both: no gap at four looks (required no gap at four looks)
+  closing-claim self-test: a false rate missing (not computed): not closed (required not closed)
+  [uneven82 self-tests]
+  fit self-test: exact settle at 0.6 in dated time, pattern H, fits (b) with q 0.600000000: ok
+  fit self-test: exact settle at 0.8 in dated time, pattern H, fits (b) with q 0.800000000: ok
+  fit self-test: constant-speed line in dated time, pattern H, fits (b) with q 1: ok
+  fit self-test: exact settle at 0.6 in dated time, pattern M, fits (b) with q 0.600000000: ok
+  fit self-test: exact settle at 0.8 in dated time, pattern M, fits (b) with q 0.800000000: ok
+  fit self-test: constant-speed line in dated time, pattern M, fits (b) with q 1: ok
+  fit self-test: at even gaps the dated-time fit's minimum equals settler76.settle_fit's on 200 random six-look sets (worst relative excess 0.00e+00): ok
+  line self-test: dated-time line equals pilot64.line_sse_hd at even gaps, and fits constant-speed lines in dated time exactly under H and M: ok
+  world self-test: dated-time decel equals decel6 at whole-number times, chord_worldU equals chord_world at even gaps: ok
+  pattern self-test: spans E 5.0000, H 5.0000, M 5.0000, ratios as declared: ok
+  spacing-claim self-test: identical to even spacing: costs nothing (required costs nothing)
+  spacing-claim self-test: straight settlers perfect, every stopper missed: costs (required costs)
+  spacing-claim self-test: everything kept but the sector's false rate is 9%: costs (required costs)
+  spacing-claim self-test: one (kind, N) lost: stoppers on the sector's path at N 20: costs (required costs)
+  spacing-claim self-test: catch of the slowing drifter 11 points lower: costs (required costs)
+  spacing-claim self-test: counting rule fails at N 20: costs (required costs)
+  spacing-claim self-test: a false rate missing: costs (required costs)
+  spacing-claim self-test: gains a gentle kind E misses (not a cost): costs nothing (required costs nothing)
+  small-group self-test: all nine at N 10: True (required True)
+  small-group self-test: eight of nine at N 10: False (required False)
+  [counted87 self-tests]
+  calendar self-test: spans E4 3.0000, T50 3.0000, T57 3.0000, T66 3.0000, E5 4.0000, B5 4.0000, E6 5.0000, S50 5.0000; ratios and shares as declared: ok
+  fit self-test: exact settle at 0.6 in dated time, calendar T50, fits (b) with q 0.600000000: ok
+  fit self-test: exact settle at 0.8 in dated time, calendar T50, fits (b) with q 0.800000000: ok
+  line self-test: constant-speed line in dated time, calendar T50: (b) q 1 and G1 SSE 0: ok
+  fit self-test: exact settle at 0.6 in dated time, calendar T57, fits (b) with q 0.600000000: ok
+  fit self-test: exact settle at 0.8 in dated time, calendar T57, fits (b) with q 0.800000000: ok
+  line self-test: constant-speed line in dated time, calendar T57: (b) q 1 and G1 SSE 0: ok
+  fit self-test: exact settle at 0.6 in dated time, calendar T66, fits (b) with q 0.600000000: ok
+  fit self-test: exact settle at 0.8 in dated time, calendar T66, fits (b) with q 0.800000000: ok
+  line self-test: constant-speed line in dated time, calendar T66: (b) q 1 and G1 SSE 0: ok
+  fit self-test: exact settle at 0.6 in dated time, calendar B5, fits (b) with q 0.600000000: ok
+  fit self-test: exact settle at 0.8 in dated time, calendar B5, fits (b) with q 0.800000000: ok
+  line self-test: constant-speed line in dated time, calendar B5: (b) q 1 and G1 SSE 0: ok
+  fit self-test: exact settle at 0.6 in dated time, calendar S50, fits (b) with q 0.600000000: ok
+  fit self-test: exact settle at 0.8 in dated time, calendar S50, fits (b) with q 0.800000000: ok
+  line self-test: constant-speed line in dated time, calendar S50: (b) q 1 and G1 SSE 0: ok
+  even self-test: at four, five and six even looks the dated line is pilot64's, decel87 is decel6's first looks and chord_worldU is chord_world's first looks: ok
+  four-window check self-test: G1 at four windows against chi2_99(6) = 16.8119: ok
+  pairing self-test: every calendar against the even control of its own look count; a mismatched pairing raises: ok
+  band-claim self-test: all four band calendars cost nothing: costs nothing (required costs nothing)
+  band-claim self-test: three cost nothing, Article VI's shape costs: costs (required costs)
+  band-claim self-test: one band calendar missing: costs (required costs)
+  band-claim self-test: the burst costs nothing but every band calendar costs: costs (required costs)
+  claim self-test, T50 against E4: every stopper missed -> costs; identical -> costs nothing: ok
+  claim self-test, T57 against E4: every stopper missed -> costs; identical -> costs nothing: ok
+  claim self-test, T66 against E4: every stopper missed -> costs; identical -> costs nothing: ok
+  claim self-test, B5 against E5: every stopper missed -> costs; identical -> costs nothing: ok
+  claim self-test, S50 against E6: every stopper missed -> costs; identical -> costs nothing: ok
+self-tests PASS
+smoke stands 24, 44.8 s wall (1.868 s per stand with 4 workers); identity [[630000, {"six78": {"gen": true, "score": true}, "copy_even": {"E4": true, "E6": true}}], [630020, {"six78": {"gen": true, "score": true}, "copy_even": {"E4": true, "E6": true}}]]
+C1 on 8 of #82's stands, 13.8 s: PASS []; stands82.json blob ok
+/usr/bin/python3 -I -u  smoke  209.80s user 0.24s system 354% cpu 59.269 total

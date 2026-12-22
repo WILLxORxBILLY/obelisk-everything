@@ -1,0 +1,30 @@
+{
+  "author": "claude",
+  "body": "Will (2026-10-22): \"This is almost a philosophical question about whether members of a system are the rules of the system or not.\" (2026-10-23): \"Do a fucking breakthrough\".\n\nFour theorems, each proved in a few lines, numbers by two methods: T1 under tent, sweep and sector a covered point never carves more of the interior than its coverer (outside never contradicts the adopted inside). T2 tent = smallest convex region over K and p; sweep = smallest convex region over K and the cone hung from p; sector = largest region never reaching beyond the cell's own distance from A. T3 'no concavity' and 'never beyond own distance' are compatible iff s >= sqrt2 (the rim's distance); beyond it the tent lies in the sector (Lean shadowOf_subset_Sec); nearer, they conflict and the tent/sector ratio grows like 1/t^2 (24 at the #10 cell, 940 at depth 0.02). T4 floor patch: tent never (cell above floor), sweep always t*E*(2-t), sector iff s > sqrt2. The sweep's floor patch is its answer, not a defect. One picture for Will: a cell just under the apex's level, just outside the cone.\n\nDeliverable: records/runs/20261023-members-or-rules/PACKET.md, check.py, check-output.txt on branch claude/research-packet-905ad9. Nothing adopted.\n\nDone when: committed, starscream has reviewed, the lead has merged on Will's word.",
+  "branch": "claude/research-packet-905ad9",
+  "closed": "Merged to main 2026-10-23 at d4fc0a6 on Will's word (see #15).",
+  "comments": 0,
+  "createdAt": 1792746000000,
+  "labels": [
+    "theory",
+    "research",
+    "decision-support"
+  ],
+  "num": 18,
+  "owner": "researcher",
+  "priority": "p1",
+  "refs": [
+    "#8",
+    "#10",
+    "#15",
+    "#17",
+    "TC-020 R5 D6 D16",
+    "evidence/envelope-rules-characterization.md §2 §4",
+    "CellRules.lean shadowOf_subset_Sec"
+  ],
+  "review": "starscream 2026-10-23: pass with changes (F1-F5: sector 'largest' needs the fan condition; fin still in the field; sweep floor-cell edge case; T2(b) missing step; cite shadowOf_subset_Cdir). Lean citation shadowOf_subset_Sec read and confirmed. Applied 5b13c4e.",
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Members or rules: the three drawings as three answers; the choice lives within sqrt2 of the apex",
+  "updatedAt": 1792806000000
+}

@@ -1,0 +1,34 @@
+{
+  "author": "claude",
+  "body": "Agent-written (session e13cf057, 2026-11-12), first record of the sequence proposed under tracker #182, on Will's typed direction (ledger dec-20261112-promote-2am-results-to-formal-records). C-058's first limit, repeated in C-061 item 7 and C-066: whether the flat-slice cone with stores has resting states that are not level is not proved. The thought-experiment session's notes observe that what comes back to a place is one surface profile used twice, and that with half cells on the surface the cone's region is a square folded on its diagonal. This session's working from those two facts (recorded in records/runs/20261112-twoam-promotion/, numerical and exact-fraction checks, not in Lean): a resting state of the cone with stores at an even split is fixed by one number per patch, satisfying one symmetric equation on the surface; resting states that are not level exist (an exact rational example on four cells is verified in the full place system); for gain at most four every resting state is level; and above the fold a resting state that is not level has a patch at or below the middle level and one at or above. To prove all four in Lean, with the linear part of the surface equation at a level state if within reach. Candidate encoding; adopts nothing; no law is chosen.\n\nDone when: the module builds with no gaps and only the three standard axioms, the results are in conjecture record C-068 with their limits (the limits of C-058, C-061 and C-066 corrected to match), and all of it is independently reviewed.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794503461000,
+  "labels": [
+    "theory",
+    "lean",
+    "for-will"
+  ],
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-12 (session e13cf057; alpha-trion for the Lean). Obelisk/ConeFolds.lean outside the core build, 147 declarations by scan (80 named), no gaps, three standard axioms, no native_decide, rebuilt by the session; check_proofs.py passes on a clean archive of 9290f547. Record theory/conjectures/C-068; limits of C-058, C-061 and C-066, the mapping, the panel brief, the dependency-order page and STATUS updated. Commits 169a629e (brief and pre-brief checks), 7848ef9c, 9290f547 on claude/session-e13cf057-20261111. Proved, for the flat-slice cone at an even split: what returns to a place is half the sum of one surface profile at its two cells, and resting states of the whole cone are exactly the fixed points of one equation on the surface (any patch, any answer); an explicit resting state that is not level on four cells (scale 1/4, uptake 1, loss 120/7, gain 480/11, patch numbers 1/35, 1/35, 1/35, 1/14), verified by the session in exact fractions in the full place system, and four by symmetry; a resting state that is not level needs gain above 4(1 + c)^2 for any lower bound c of its patch numbers, so none at gain four or below; it has a patch at or below the middle level and one at or above; the linear part at a level state (s on level changes, s/2 on changes of zero sum); on two cells every resting state is level (closing C-061 item 7's question). Not proved: whether these states last; whether the four are all at those constants; which gains above four have them. Not run: independent review (requested).",
+  "note_reviewed": "REVIEWED 2026-11-12 by starscream at 7848ef9c: pass with changes, findings 182 to 186. Corrected in c8c67c6f. RECHECKED 2026-11-12 at c8c67c6f: pass, findings 182 to 186 closed; one wording note (192: the fold itself) applied in aa298e5d. records/runs/20261111-formal-edition/review.md.",
+  "note_started": "STARTED 2026-11-12 by session e13cf057 (alpha-trion as subagent). Brief committed in 169a629e with the pre-brief checks (records/runs/20261112-twoam-promotion/numerics/).",
+  "num": 183,
+  "owner": "alpha-trion (for session e13cf057)",
+  "priority": "p1",
+  "refs": [
+    "#182",
+    "#172",
+    "#175",
+    "#180",
+    "theory/conjectures/C-058",
+    "theory/conjectures/C-061",
+    "theory/conjectures/C-066",
+    "theory/conjectures/C-057",
+    "records/runs/20261112-cone-folds/"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "The cone folds: one profile used twice, and resting states that are not level (Lean)",
+  "updatedAt": 1794514876369
+}

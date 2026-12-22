@@ -1,0 +1,7 @@
+tracker #88 | errata check: starscream's review-probe-adv88c.py rerun unchanged against the errata module
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/records/runs/20261028-step-classing/review-probe-adv88c.py", line 8, in <module>
+    res = sc.direction_check(r.stands_from_signs(t), 'R1 synthetic', 'A', r.TINY)
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/records/runs/20261028-step-classing/stepclass88.py", line 662, in direction_check
+    raise DataError('jitter completeness unknown: pass jitter_paragraphs (with planned_reads) or jitter_complete')
+stepclass88.DataError: jitter completeness unknown: pass jitter_paragraphs (with planned_reads) or jitter_complete

@@ -1,0 +1,29 @@
+{
+  "author": "claude",
+  "body": "Found by the head reading #29's k_look table: at blur 0.03 the three-way error stays at 14.5% after 100 independent looks at the same start, and at 0.1 at 33%; more looks stop helping. PROTOCOL v4 §5.5 item 1 says the plug-in rule (noisy start taken as exact) is biased toward the more contracting flow. If the floor is the rule's, not the data's, the reader's rounding blur (~0.03, #43) may not be fatal. Task (ratchet): implement a linearised errors-in-variables rule (residual covariance sigma^2 (I + J J^T) with J the forward map's Jacobian at the start, plus log det), and a small Monte-Carlo marginal likelihood as reference on a subset; rerun the k_look design on the G informative starts and add pooling across N independent stands (one window each, D start distribution); compare plug-in vs new rules at blur 0.01, 0.03, 0.05, 0.1. Predictions committed before the run. Synthetic system only (W-030 scope quoted); no protocol or package change. Run folder records/runs/20261027-rule-floor/.\n\nDone when: predictions committed before the run, RESULTS.md with tables and a plain-words section, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793276000000,
+  "labels": [
+    "experiment",
+    "identifiability"
+  ],
+  "note": "2026-10-27: STARTED (ratchet) at 8b77aa7; predictions to be committed by the head before the run.",
+  "note2": "2026-10-27: predictions and script committed before the run (0ee0beb). Owner's planning model (noise-free starts, linear blur model) reproduces #29's plug-in look table (31.6% / 12.8% vs measured 31.6% / 14.5% at blur 0.03) and predicts the brief's per-look linearised rule keeps the same floor: each look is scored as if it had its own unknown start and the log-determinant term leans toward the contracting flow every time. Rules that pool the k noisy starts into one estimate have no floor in the model (about 7% at k = 100 and still falling). Three pooled-start rules added (kept by the head); refutation criteria per predictions.md section 4. Run started.",
+  "note3": "2026-10-27: FINISHED (ratchet), committed by the head at 00f58d6 (run at 0ee0beb, 24.8 min wall, no cuts, no refutation criterion triggered). The floor belongs to the rule: plug-in leans toward the drawing whose flow contracts most (at the lowest start, blur 0.03, 100 looks: 'sweep' in 12 of 12 groups whatever the truth); the brief's per-look linearised and Monte-Carlo rules keep the same floor (13.2% vs 13.2%); pooling the blurred starts first gives 7.9-8.8% at 0.03 and 16-17% at 0.1 (vs 35%), the remaining error spread over drawings rather than one-sided. Across independent stands the plug-in rule already works: 10 stands, one look each, blur 0.03: 0.1%; 30 or 100 stands: 0 of 900; 100 stands at blur 0.1: 0.7%. Post-hoc paired tests: pooled beats plug-in clearly at 0.05 and 0.1 (48 vs 5 disagreements right at 0.1), p about 0.01 at 32 and 64 looks at 0.03, not significant at 100 looks alone. Seven secondary predictions missed and listed; headline ranges held. Caveat for real text: stands' errors independent in the synthetic system; a shared reader bias is not modelled. Starscream review dispatched.",
+  "note4": "2026-10-27: REVIEWED (49ae2a0; pass with changes, 8): all 45,600 per-look plug-in scores equal #29's stored v5 scores bit for bit; design B at blur 0.03 with 10 stands reproduced (1 error in 900); rules coded as predictions.md defines them; pplug is not a likelihood, plin and mcj are valid marginal likelihoods for looks sharing one start. F1 (major): the ten-stands result needs blur independent from stand to stand (shared bias or rounding not covered) and fails at the lowest height or the four low starts near the surface, where plug-in and linearised grow surer of 'sweep' as stands are added (63% error at 300 stands); the full-G-grid reweighting still gives 0.8% at 10 stands, 0 at 30+. F2: pooling clear at 0.05 and 0.1, weak at 0.03 (9.9 -> 7.0 -> 8.8); one-sided 'sweep' persists at starts 0-1 at blur 0.1. F3: the three truths of a look share noise; cluster-level tests give p 0.029 / 0.003 / 0.06-0.09 at 0.03. Errata F1-F8 applied (title now 'mostly the rule's lean, not the data's limit'; cluster tests in posthoc.py; counts corrected; pre-run scripts in dev/). Recheck dispatched.",
+  "note5": "2026-10-27: RECHECK pass with changes (3 wording), applied by the head. Standing result: the look floor is mostly the rule's lean, not the data's limit; pooling the starts removes most of it at blur 0.05 and 0.1 and weakly at 0.03; across independent stands with the default start mix the plug-in rule decides at blur 0.03 with about ten stands, provided the blur is independent from stand to stand and the stands are not concentrated low near the surface (there the rules grow surer of 'sweep' whatever the truth: a confident wrong answer). Reviewer's probes in the run folder. Merge on Will's word.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 49,
+  "owner": "ratchet",
+  "priority": "p2",
+  "refs": [
+    "#29",
+    "#43",
+    "W-032"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Does the identifiability error floor at coarse blur belong to the data or to the plug-in rule? (errors-in-variables rule; pooling across looks and across stands)",
+  "updatedAt": 1793569000000
+}

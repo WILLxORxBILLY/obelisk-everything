@@ -1,0 +1,13 @@
+tracker #78 design check: design-riskchk78.py, run from an empty scratch directory with /usr/bin/python3 -I (planning keys px78, stands 420600-421399, settler76.run_job with #76's thresholds); full output:
+stands 800 wall 147
+  mover|tent           pass 274 settler-like 3 (1.1%)
+  mover|sector         pass 314 settler-like 13 (4.1%)
+  mover|sweep          pass 779 settler-like 20 (2.6%)
+  chord_truth|tent     pass 482 settler-like 413 (85.7%)
+  chord_truth|sector   pass 460 settler-like 221 (48.0%)
+  chord_truth|sweep    pass 490 settler-like 290 (59.2%)
+  route_truth|tent     pass 341 settler-like 309 (90.6%); held 1-3: 307/315 (97.5%)
+  route_truth|sector   pass 386 settler-like 198 (51.3%); held 1-3: 191/218 (87.6%)
+  route_truth|sweep    pass 659 settler-like 511 (77.5%); held 1-3: 509/538 (94.6%)
+  chord_random         pass 521 settler-like 358 (68.7%)
+  decel                pass 105 settler-like 88 (83.8%)

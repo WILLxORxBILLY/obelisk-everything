@@ -1,0 +1,73 @@
+{
+  "id": "geometry-certificate",
+  "kind": "kernel-compilation-mathlib",
+  "source": "workstreams/15-geometry-certificate/Certificate.lean",
+  "source_sha256": "9dbcf8fd84375f912833ccfad0b1ca4cde1c8c5ff1a3f74c713d8f8b395516d7",
+  "exit_code": 0,
+  "wall_seconds": 3.7068084169877693,
+  "printed_axioms": {
+    "ObeliskGeometry.strict_enclosure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskGeometry.ideal_disjoint_outerBoundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskGeometry.scaffold_volume_cubic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskGeometry.residual_volume_cubic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskGeometry.residual_volume_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskGeometry.scaffold_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskGeometry.residual_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskGeometry.residual_volume_difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskGeometry.residual_volume_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskGeometry.unitBall3_volume_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskGeometry.unitBall3_scale_two_certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskGeometry.unitBall3_scale_two_volume_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected_axioms": [],
+  "warning_count": 2,
+  "stdout": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/15-geometry-certificate/Certificate.lean:53:2: warning: try 'simp' instead of 'simpa'\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\n/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/15-geometry-certificate/Certificate.lean:176:70: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nObeliskGeometry.strict_enclosure {K : Set Point3} {o : Point3} (hconv : Convex \u211d K) (ho : o \u2208 interior K) {scale : \u211d}\n  (hscale : 1 < scale) : K \u2286 interior (scaffold o scale K)\nObeliskGeometry.ideal_disjoint_outerBoundary {K : Set Point3} {o : Point3} (hconv : Convex \u211d K) (ho : o \u2208 interior K)\n  {scale : \u211d} (hscale : 1 < scale) : Disjoint K (outerBoundary o scale K)\nObeliskGeometry.scaffold_volume_cubic (K : Set Point3) (o : Point3) {scale : \u211d} (hscale : 0 \u2264 scale) :\n  volume (scaffold o scale K) = ENNReal.ofReal (scale ^ 3) * volume K\nObeliskGeometry.residual_volume_cubic {K : Set Point3} {o : Point3} (hcompact : IsCompact K) (hconv : Convex \u211d K)\n  (ho : o \u2208 interior K) {scale : \u211d} (hscale : 1 < scale) :\n  volume.real (residual o scale K) = (scale ^ 3 - 1) * volume.real K\nObeliskGeometry.residual_volume_pos {K : Set Point3} {o : Point3} (hcompact : IsCompact K) (hconv : Convex \u211d K)\n  (ho : o \u2208 interior K) (hvol : 0 < volume.real K) {scale : \u211d} (hscale : 1 < scale) :\n  0 < volume.real (residual o scale K)\nObeliskGeometry.scaffold_mono {K : Set Point3} {o : Point3} (hconv : Convex \u211d K) (ho : o \u2208 K) {scale\u2081 scale\u2082 : \u211d}\n  (hscale\u2081 : 0 \u2264 scale\u2081) (hscale\u2082 : 0 < scale\u2082) (h12 : scale\u2081 \u2264 scale\u2082) : scaffold o scale\u2081 K \u2286 scaffold o scale\u2082 K\nObeliskGeometry.residual_mono {K : Set Point3} {o : Point3} (hconv : Convex \u211d K) (ho : o \u2208 K) {scale\u2081 scale\u2082 : \u211d}\n  (hscale\u2081 : 0 \u2264 scale\u2081) (hscale\u2082 : 0 < scale\u2082) (h12 : scale\u2081 \u2264 scale\u2082) : residual o scale\u2081 K \u2286 residual o scale\u2082 K\nObeliskGeometry.residual_volume_difference {K : Set Point3} {o : Point3} (hcompact : IsCompact K) (hconv : Convex \u211d K)\n  (ho : o \u2208 interior K) {scale\u2081 scale\u2082 : \u211d} (hscale\u2081 : 1 < scale\u2081) (hscale\u2082 : 1 < scale\u2082) :\n  volume.real (residual o scale\u2082 K) - volume.real (residual o scale\u2081 K) = (scale\u2082 ^ 3 - scale\u2081 ^ 3) * volume.real K\nObeliskGeometry.residual_volume_strictMono {K : Set Point3} {o : Point3} (hcompact : IsCompact K) (hconv : Convex \u211d K)\n  (ho : o \u2208 interior K) (hvol : 0 < volume.real K) {scale\u2081 scale\u2082 : \u211d} (hscale\u2081 : 1 < scale\u2081) (h12 : scale\u2081 < scale\u2082) :\n  volume.real (residual o scale\u2081 K) < volume.real (residual o scale\u2082 K)\nObeliskGeometry.unitBall3_volume_exact : volume.real unitBall3 = Real.pi * 4 / 3\nObeliskGeometry.unitBall3_scale_two_certificate :\n  unitBall3 \u2286 interior (scaffold 0 2 unitBall3) \u2227\n    Disjoint unitBall3 (outerBoundary 0 2 unitBall3) \u2227\n      volume.real (residual 0 2 unitBall3) = 7 * volume.real unitBall3 \u2227 0 < volume.real (residual 0 2 unitBall3)\nObeliskGeometry.unitBall3_scale_two_volume_exact : volume.real (residual 0 2 unitBall3) = 28 * Real.pi / 3\n'ObeliskGeometry.strict_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskGeometry.ideal_disjoint_outerBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskGeometry.scaffold_volume_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskGeometry.residual_volume_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskGeometry.residual_volume_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskGeometry.scaffold_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskGeometry.residual_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskGeometry.residual_volume_difference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskGeometry.residual_volume_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskGeometry.unitBall3_volume_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskGeometry.unitBall3_scale_two_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskGeometry.unitBall3_scale_two_volume_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

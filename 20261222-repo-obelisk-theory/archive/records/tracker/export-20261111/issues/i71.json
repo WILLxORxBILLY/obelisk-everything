@@ -1,0 +1,25 @@
+{
+  "author": "claude",
+  "body": "From #70: check_proofs now requires a print-axioms line for every claim-listed declaration, with 21 pre-existing gaps pinned: 12 in the hash-locked Interior report (cannot be closed in place), 8 in added reports (Aperture apertureA; CircleSegment segA, baseCap, volume_baseCap; Lipschitz relDepPlace, F, L; RelDeparture segA_eq_aOf), and one cross-module line (volume_room printed in ConsequencesAxioms, belongs to Geometry). Task (alpha-trion): add the eight print-axioms lines to their modules' check files, move or drop the cross-module line as the rules require, run `lake env lean` on each changed check file and record the axiom output (kernel axioms only), remove the nine entries from check_proofs.py's exception list and from the test's pinned list (13 remain), run check_proofs and its tests; no Lean statement changes. Run folder records/runs/20261027-axiom-report-gaps/.\n\nDone when: axiom reports complete for the eight, check_proofs PASS with 13 exceptions, tests OK, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793306000000,
+  "labels": [
+    "lean",
+    "checks"
+  ],
+  "note": "2026-10-27: STARTED (alpha-trion) at fca92de.",
+  "note2": "2026-10-27: FINISHED (alpha-trion), committed by the head at f5fab6b: eight print-axioms lines added (all kernel axioms only, Lean rerun on each report); volume_room dropped from the Consequences report (still printed by the preserved, hash-pinned check/Axioms.lean, which reproduce.sh runs; Geometry has no report of its own); exception list down to the 12 locked Interior gaps (not 13: 21 - 9); two tests re-based on the real tree with the old exception patched in; check_proofs PASS, 31 tests OK. Starscream review dispatched.",
+  "note3": "2026-10-27: REVIEWED (pass with changes, 3, record only): Lean rebuilt and the five reports rerun, every line kernel-only, names exactly as the claim map writes them; volume_room still printed by the hash-pinned check/Axioms.lean that reproduce.sh runs; the two re-based tests test the checker, not the mock; deleting a new line fails naming it; the claim-map edit (3f3f6d8, not f5fab6b as that message said) is in a non-summary sentence, identical in both files. Record fixes applied by the head. Pre-existing note: claims e7a and e7d point at the Consequences report for declarations from other modules, covered only through the theorems that use them. Merge on Will's word.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 71,
+  "owner": "alpha-trion",
+  "priority": "p3",
+  "refs": [
+    "#70"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Close the eight closable axiom-report gaps and the one cross-module line that #70 pinned as exceptions; shrink the exception list to the twelve in the locked Interior report",
+  "updatedAt": 1793569000000
+}

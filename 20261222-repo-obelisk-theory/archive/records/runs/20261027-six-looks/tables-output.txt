@@ -1,0 +1,265 @@
+STATUS complete blocks [[400000, 401500], [401500, 403000]] cut None wall 1314
+GATE {"g1": true, "g2_hard": true, "g2_soft_miss": [], "g4": true, "identity_checked": 150, "pass": true}
+  gate 2 mover|tent             R4 1.4% (14/988) in #76's range 0.5-3.0: yes
+  gate 2 mover|sector           R4 4.7% (59/1252) in #76's range 3.5-7.5: yes
+  gate 2 mover|sweep            R4 2.4% (70/2898) in #76's range 1.5-4.0: yes
+  gate 2 chord|tent             R4 86.6% (1645/1899) in #76's range 78-90: yes
+  gate 2 chord|sector           R4 49.5% (910/1840) in #76's range 40-56: yes
+  gate 2 chord|sweep            R4 60.9% (1167/1917) in #76's range 50-65: yes
+  gate 2 route|tent             R4 87.1% (1042/1197) in #76's range 80-93: yes
+  gate 2 route|sector           R4 46.7% (690/1477) in #76's range 38-54: yes
+  gate 2 route|sweep            R4 75.0% (1861/2481) in #76's range 68-80: yes
+  gate 2 chord_random           R4 71.7% (1397/1949) in #76's range 68-82: yes [soft range]; fresh stands' 95% interval 69.6-73.7%
+  gate 2 decel                  R4 88.6% (357/403) in #76's range 78-95: yes
+  gate 2 route|tent|held13      R4 94.8% (1039/1096) in #76's range 88-100: yes
+  gate 2 route|sector|held13    R4 86.9% (651/749) in #76's range 78-92: yes
+  gate 2 route|sweep|held13     R4 93.1% (1845/1981) in #76's range 88-97: yes
+
+A4 against #76's ranges (reported, not gating):
+  mover|tent     1.4% (14/988) range 0.5-3.0: in
+  mover|sector   4.5% (56/1252) range 3.5-7.5: in
+  mover|sweep    2.3% (68/2898) range 1.5-4.0: in
+  chord|tent     84.6% (1606/1899) range 78-90: in
+  chord|sector   46.6% (857/1840) range 40-56: in
+  chord|sweep    56.4% (1082/1917) range 50-65: in
+  route|tent     86.5% (1036/1197) range 80-93: in
+  route|sector   46.2% (683/1477) range 38-54: in
+  route|sweep    74.8% (1855/2481) range 68-80: in
+  chord_random   70.3% (1370/1949) range 68-82: in
+  decel          87.3% (352/403) range 78-95: in
+  route|tent held13 94.3% (1033/1096)
+  route|sector held13 86.1% (645/749)
+  route|sweep held13 92.9% (1840/1981)
+
+Per world: pass / stands; settler-like among passing, by b, by c (A4 | R4 | A6)
+  chord_random   A4 pass 1949 (65.0%) sl 1370 (70.3%) b 986 (51) c 921 (47) | R4 pass 1949 (65.0%) sl 1397 (71.7%) b 985 (51) c 982 (50) | A6 pass 2665 (88.8%) sl 2469 (92.6%) b 2033 (76) c 2263 (85)
+  chord|sector   A4 pass 1840 (61.3%) sl 857 (46.6%) b 306 (17) c 806 (44) | R4 pass 1840 (61.3%) sl 910 (49.5%) b 302 (16) c 863 (47) | A6 pass 2230 (74.3%) sl 2068 (92.7%) b 1542 (69) c 2039 (91)
+  chord|sweep    A4 pass 1917 (63.9%) sl 1082 (56.4%) b 388 (20) c 961 (50) | R4 pass 1917 (63.9%) sl 1167 (60.9%) b 385 (20) c 1058 (55) | A6 pass 2274 (75.8%) sl 2244 (98.7%) b 1889 (83) c 2224 (98)
+  chord|tent     A4 pass 1899 (63.3%) sl 1606 (84.6%) b 1142 (60) c 1544 (81) | R4 pass 1899 (63.3%) sl 1645 (86.6%) b 1139 (60) c 1592 (84) | A6 pass 2264 (75.5%) sl 2238 (98.9%) b 1943 (86) c 2222 (98)
+  decel          A4 pass 403 (13.4%) sl 352 (87.3%) b 115 (29) c 344 (85) | R4 pass 403 (13.4%) sl 357 (88.6%) b 114 (28) c 349 (87) | A6 pass 2691 (89.7%) sl 2407 (89.4%) b 1017 (38) c 2389 (89)
+  gentle|sector  A4 pass 203 (6.8%) sl 37 (18.2%) b 14 (7) c 25 (12) | R4 pass 203 (6.8%) sl 43 (21.2%) b 14 (7) c 32 (16) | A6 pass 1249 (41.6%) sl 285 (22.8%) b 74 (6) c 241 (19)
+  gentle|sweep   A4 pass 279 (9.3%) sl 58 (20.8%) b 10 (4) c 54 (19) | R4 pass 279 (9.3%) sl 63 (22.6%) b 10 (4) c 60 (22) | A6 pass 1393 (46.4%) sl 238 (17.1%) b 66 (5) c 197 (14)
+  gentle|tent    A4 pass 245 (8.2%) sl 143 (58.4%) b 22 (9) c 138 (56) | R4 pass 245 (8.2%) sl 157 (64.1%) b 21 (9) c 154 (63) | A6 pass 1346 (44.9%) sl 696 (51.7%) b 346 (26) c 621 (46)
+  mover|sector   A4 pass 1252 (41.7%) sl 56 (4.5%) b 23 (2) c 36 (3) | R4 pass 1252 (41.7%) sl 59 (4.7%) b 23 (2) c 39 (3) | A6 pass 1983 (66.1%) sl 90 (4.5%) b 37 (2) c 56 (3)
+  mover|sweep    A4 pass 2898 (96.6%) sl 68 (2.3%) b 57 (2) c 17 (1) | R4 pass 2898 (96.6%) sl 70 (2.4%) b 57 (2) c 20 (1) | A6 pass 2977 (99.2%) sl 95 (3.2%) b 78 (3) c 24 (1)
+  mover|tent     A4 pass 988 (32.9%) sl 14 (1.4%) b 8 (1) c 6 (1) | R4 pass 988 (32.9%) sl 14 (1.4%) b 8 (1) c 6 (1) | A6 pass 1958 (65.3%) sl 21 (1.1%) b 10 (1) c 11 (1)
+  route|sector   A4 pass 1477 (49.2%) sl 683 (46.2%) b 497 (34) c 670 (45) | R4 pass 1477 (49.2%) sl 690 (46.7%) b 497 (34) c 677 (46) | A6 pass 2131 (71.0%) sl 1472 (69.1%) b 1143 (54) c 1466 (69)
+      A4 held13 645/749 (86.1) held45 23/419 (5.5) held_in 645/749 (86.1) none 15/309
+      R4 held13 651/749 (86.9) held45 24/419 (5.7) held_in 651/749 (86.9) none 15/309
+      A6 held13 866/868 (99.8) held45 578/687 (84.1) held_in 1444/1555 (92.9) none 28/576
+  route|sweep    A4 pass 2481 (82.7%) sl 1855 (74.8%) b 1685 (68) c 1844 (74) | R4 pass 2481 (82.7%) sl 1861 (75.0%) b 1682 (68) c 1851 (75) | A6 pass 2510 (83.7%) sl 2287 (91.1%) b 2156 (86) c 2280 (91)
+      A4 held13 1840/1981 (92.9) held45 7/371 (1.9) held_in 1840/1981 (92.9) none 8/129
+      R4 held13 1845/1981 (93.1) held45 8/371 (2.2) held_in 1845/1981 (93.1) none 8/129
+      A6 held13 1971/1996 (98.7) held45 310/379 (81.8) held_in 2281/2375 (96.0) none 6/135
+  route|tent     A4 pass 1197 (39.9%) sl 1036 (86.5%) b 784 (65) c 1032 (86) | R4 pass 1197 (39.9%) sl 1042 (87.1%) b 784 (65) c 1038 (87) | A6 pass 1917 (63.9%) sl 1776 (92.6%) b 1468 (77) c 1776 (93)
+      A4 held13 1033/1096 (94.3) held45 3/97 (3.1) held_in 1033/1096 (94.3) none 0/4
+      R4 held13 1039/1096 (94.8) held45 3/97 (3.1) held_in 1039/1096 (94.8) none 0/4
+      A6 held13 1225/1225 (100.0) held45 550/606 (90.8) held_in 1775/1831 (96.9) none 1/86
+
+Delta quantiles 10/50/90 (A4 | A6)
+  chord_random   db [5.5, 16.9, 57.2] dc [0.4, 3.9, 11.8] | db [10.8, 27.1, 68.2] dc [2.0, 9.3, 22.9]
+  chord|sector   db [2.8, 8.4, 20.6] dc [0.2, 3.5, 11.2] | db [10.1, 20.9, 43.0] dc [3.5, 11.4, 25.2]
+  chord|sweep    db [4.2, 10.5, 21.1] dc [1.0, 4.2, 9.3] | db [13.1, 25.3, 40.1] dc [5.5, 12.6, 21.8]
+  chord|tent     db [8.4, 20.2, 48.4] dc [2.7, 9.6, 26.1] | db [13.6, 34.7, 71.0] dc [6.2, 16.0, 33.5]
+  decel          db [8.0, 12.8, 22.9] dc [3.2, 8.9, 15.5] | db [7.6, 13.9, 23.9] dc [2.7, 8.0, 14.3]
+  gentle|sector  db [0.9, 5.9, 15.7] dc [0.0, 0.7, 4.7] | db [1.7, 5.4, 12.7] dc [0.0, 0.6, 4.8]
+  gentle|sweep   db [1.8, 6.6, 12.3] dc [0.0, 1.1, 5.7] | db [1.9, 5.9, 12.6] dc [0.0, 0.7, 3.5]
+  gentle|tent    db [6.1, 10.5, 16.1] dc [1.0, 4.6, 8.6] | db [5.4, 11.3, 21.4] dc [0.1, 2.7, 8.2]
+  mover|sector   db [-0.2, 2.8, 9.5] dc [0.0, 0.0, 1.9] | db [-0.3, 2.9, 8.5] dc [0.0, 0.0, 1.3]
+  mover|sweep    db [-3.7, 1.5, 8.8] dc [0.0, 0.0, 0.8] | db [-5.2, 1.4, 9.2] dc [0.0, 0.0, 0.6]
+  mover|tent     db [-1.2, 1.8, 7.0] dc [0.0, 0.0, 0.8] | db [-3.7, 1.4, 6.1] dc [0.0, 0.0, 0.6]
+  route|sector   db [0.7, 8.1, 53.2] dc [0.0, 2.2, 54.9] | db [1.9, 19.0, 102.1] dc [0.0, 16.6, 103.8]
+  route|sweep    db [0.6, 43.5, 169.3] dc [0.0, 43.0, 165.2] | db [7.9, 90.7, 285.7] dc [5.3, 88.7, 277.8]
+  route|tent     db [3.2, 26.1, 74.5] dc [1.5, 25.5, 75.2] | db [4.7, 38.8, 109.8] dc [7.3, 42.5, 121.6]
+
+Paired (passing at both): A4 / R4 / A6 and gain A6-A4
+  chord_random   both 1947: 70.3 / 71.6 / 94.0  gain +23.7
+  chord|sector   both 1840: 46.6 / 49.5 / 93.5  gain +46.9
+  chord|sweep    both 1917: 56.4 / 60.9 / 99.2  gain +42.8
+  chord|tent     both 1899: 84.6 / 86.6 / 99.6  gain +15.1
+  decel          both 403: 87.3 / 88.6 / 92.8  gain +5.5
+  gentle|sector  both 202: 18.3 / 21.3 / 22.8  gain +4.5
+  gentle|sweep   both 278: 20.5 / 22.3 / 19.1  gain -1.4
+  gentle|tent    both 244: 58.6 / 63.9 / 75.0  gain +16.4
+  mover|sector   both 1251: 4.5 / 4.7 / 4.4  gain -0.1
+  mover|sweep    both 2895: 2.3 / 2.4 / 3.3  gain +0.9
+  mover|tent     both 987: 1.4 / 1.4 / 1.3  gain -0.1
+  route|sector   both 1469: 46.0 / 46.5 / 75.6  gain +29.6
+  route|sweep    both 2478: 74.7 / 75.0 / 91.3  gain +16.5
+  route|tent     both 1194: 86.5 / 87.0 / 99.1  gain +12.6
+
+R_set flagged % of named, lowest truth (which), 25/50/75/100; kind verdict
+ arm A4: overall9 False overall12 False
+  N20 pure flagged tent 0/147 sector 0/150 sweep 0/150
+   chord_to_tent     16.7 (sw) no / 90.7 (sw) yes / 99.3 (sw) yes / 100.0 (se) yes  -> True
+   chord_to_sector   2.7 (sw) no / 37.3 (sw) no / 68.0 (sw) no / 90.7 (se) yes  -> False
+   chord_to_sweep    4.0 (sw) no / 58.0 (sw) no / 86.7 (sw) yes / 99.3 (se) yes  -> False
+   route_to_tent     5.3 (sw) no / 56.7 (sw) no / 94.0 (sw) yes / 99.3 (se) yes  -> False
+   route_to_sector   2.7 (sw) no / 24.0 (sw) no / 47.3 (sw) no / 84.0 (se) yes  -> False
+   route_to_sweep    18.7 (sw) no / 92.7 (sw) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   chord_random      10.0 (sw) no / 76.7 (sw) no / 95.3 (sw) yes / 99.3 (se) yes  -> False
+   route_random      6.7 (sw) no / 64.7 (sw) no / 90.7 (sw) yes / 99.3 (se) yes  -> False
+   decel             0.0 (sw) no / 4.0 (sw) no / 29.3 (sw) no / 93.8 (se) yes  -> False
+   gentle_to_tent    0.0 (sw) no / 0.0 (sw) no / 4.0 (sw) no / 63.2 (se) no  -> False
+   gentle_to_sector  0.0 (se) no / 0.0 (se) no / 1.3 (sw) no / 4.0 (se) no  -> False
+   gentle_to_sweep   0.0 (sw) no / 0.0 (sw) no / 0.0 (sw) no / 12.8 (se) no  -> False
+  N40 pure flagged tent 0/75 sector 0/75 sweep 0/75
+   chord_to_tent     68.0 (sw) no / 100.0 (se) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   chord_to_sector   6.7 (sw) no / 66.7 (sw) no / 92.0 (sw) yes / 97.3 (se) yes  -> False
+   chord_to_sweep    18.7 (sw) no / 90.7 (sw) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   route_to_tent     17.3 (sw) no / 88.0 (sw) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   route_to_sector   5.3 (sw) no / 37.3 (sw) no / 92.0 (sw) yes / 100.0 (se) yes  -> False
+   route_to_sweep    70.7 (sw) no / 100.0 (se) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   chord_random      48.0 (sw) no / 97.3 (sw) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   route_random      36.0 (sw) no / 90.7 (sw) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   decel             0.0 (sw) no / 14.7 (sw) no / 56.0 (sw) no / 98.5 (se) yes  -> False
+   gentle_to_tent    0.0 (se) no / 1.3 (sw) no / 8.0 (sw) no / 55.3 (se) no  -> False
+   gentle_to_sector  0.0 (se) no / 0.0 (se) no / 0.0 (se) no / 8.1 (se) no  -> False
+   gentle_to_sweep   0.0 (se) no / 0.0 (se) no / 0.0 (se) no / 5.4 (se) no  -> False
+ arm R4: overall9 False overall12 False
+  N20 pure flagged tent 0/147 sector 0/150 sweep 0/150
+   chord_to_tent     17.3 (sw) no / 93.3 (sw) yes / 99.3 (sw) yes / 100.0 (se) yes  -> True
+   chord_to_sector   2.7 (sw) no / 41.3 (sw) no / 70.7 (sw) no / 94.0 (se) yes  -> False
+   chord_to_sweep    6.0 (sw) no / 64.0 (sw) no / 91.3 (sw) yes / 99.3 (se) yes  -> False
+   route_to_tent     5.3 (sw) no / 57.3 (sw) no / 94.7 (sw) yes / 99.3 (se) yes  -> False
+   route_to_sector   3.3 (sw) no / 26.0 (sw) no / 49.3 (sw) no / 84.0 (se) yes  -> False
+   route_to_sweep    19.3 (sw) no / 93.3 (sw) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   chord_random      11.3 (sw) no / 78.0 (sw) no / 96.7 (sw) yes / 100.0 (se) yes  -> False
+   route_random      6.7 (sw) no / 65.3 (sw) no / 90.7 (sw) yes / 99.3 (se) yes  -> False
+   decel             0.0 (sw) no / 4.0 (sw) no / 31.3 (sw) no / 95.1 (se) yes  -> False
+   gentle_to_tent    0.0 (sw) no / 0.0 (sw) no / 5.3 (sw) no / 73.7 (se) no  -> False
+   gentle_to_sector  0.0 (se) no / 0.0 (se) no / 1.6 (te) no / 8.0 (se) no  -> False
+   gentle_to_sweep   0.0 (sw) no / 0.0 (sw) no / 0.0 (sw) no / 14.9 (se) no  -> False
+  N40 pure flagged tent 0/75 sector 0/75 sweep 0/75
+   chord_to_tent     72.0 (sw) no / 100.0 (se) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   chord_to_sector   13.3 (sw) no / 72.0 (sw) no / 97.3 (sw) yes / 100.0 (se) yes  -> False
+   chord_to_sweep    26.7 (sw) no / 92.0 (sw) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   route_to_tent     18.7 (sw) no / 88.0 (sw) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   route_to_sector   6.7 (sw) no / 38.7 (sw) no / 92.0 (sw) yes / 100.0 (se) yes  -> False
+   route_to_sweep    70.7 (sw) no / 100.0 (se) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   chord_random      50.7 (sw) no / 98.7 (sw) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   route_random      36.0 (sw) no / 90.7 (sw) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   decel             0.0 (sw) no / 16.0 (sw) no / 56.0 (sw) no / 98.5 (se) yes  -> False
+   gentle_to_tent    0.0 (se) no / 2.7 (sw) no / 9.3 (sw) no / 68.1 (se) no  -> False
+   gentle_to_sector  0.0 (se) no / 0.0 (se) no / 1.3 (sw) no / 10.8 (se) no  -> False
+   gentle_to_sweep   0.0 (se) no / 0.0 (se) no / 0.0 (se) no / 5.4 (se) no  -> False
+ arm A6: overall9 False overall12 False
+  N20 pure flagged tent 0/150 sector 0/150 sweep 0/150
+   chord_to_tent     44.7 (sw) no / 100.0 (se) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   chord_to_sector   32.0 (sw) no / 98.7 (te) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   chord_to_sweep    44.7 (sw) no / 100.0 (se) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   route_to_tent     17.3 (sw) no / 91.3 (te) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   route_to_sector   7.3 (sw) no / 76.7 (sw) no / 98.0 (sw) yes / 100.0 (se) yes  -> False
+   route_to_sweep    48.0 (sw) no / 100.0 (se) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   chord_random      54.7 (sw) no / 100.0 (se) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   route_random      21.3 (sw) no / 94.7 (sw) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   decel             54.7 (sw) no / 100.0 (se) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   gentle_to_tent    0.7 (sw) no / 27.3 (sw) no / 54.0 (sw) no / 81.3 (se) yes  -> False
+   gentle_to_sector  0.0 (sw) no / 2.7 (te) no / 8.7 (sw) no / 22.0 (se) no  -> False
+   gentle_to_sweep   0.0 (sw) no / 1.3 (te) no / 2.0 (sw) no / 12.0 (se) no  -> False
+  N40 pure flagged tent 0/75 sector 0/75 sweep 0/75
+   chord_to_tent     94.7 (sw) yes / 100.0 (se) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   chord_to_sector   92.0 (sw) yes / 100.0 (se) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   chord_to_sweep    94.7 (sw) yes / 100.0 (se) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   route_to_tent     77.3 (sw) no / 100.0 (se) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   route_to_sector   49.3 (sw) no / 98.7 (sw) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   route_to_sweep    93.3 (sw) yes / 100.0 (se) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   chord_random      100.0 (se) yes / 100.0 (se) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   route_random      78.7 (sw) no / 100.0 (se) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   decel             100.0 (se) yes / 100.0 (se) yes / 100.0 (se) yes / 100.0 (se) yes  -> True
+   gentle_to_tent    9.3 (sw) no / 49.3 (sw) no / 90.7 (se) yes / 100.0 (se) yes  -> False
+   gentle_to_sector  0.0 (sw) no / 8.0 (sw) no / 20.0 (te) no / 44.0 (se) no  -> False
+   gentle_to_sweep   0.0 (sw) no / 0.0 (te) no / 14.7 (te) no / 25.3 (se) no  -> False
+CLOSING not closed
+
+Coverage, tent true, N20, 25%: named, wrong, flagged by R_set / R_p / either
+  chord_to_tent     A4 149 wrong 16: 12/16/16 (100%) | A6 150 wrong 22: 19/22/22 (100%)
+  chord_to_sector   A4 149 wrong 80: 10/23/30 (38%) | A6 150 wrong 43: 26/29/41 (95%)
+  chord_to_sweep    A4 149 wrong 92: 23/52/64 (70%) | A6 150 wrong 63: 43/53/62 (98%)
+  route_to_tent     A4 146 wrong 10: 5/8/9 (90%) | A6 150 wrong 7: 4/7/7 (100%)
+  route_to_sector   A4 149 wrong 59: 11/12/18 (31%) | A6 150 wrong 35: 12/20/25 (71%)
+  route_to_sweep    A4 149 wrong 139: 81/28/90 (65%) | A6 150 wrong 119: 85/59/99 (83%)
+  chord_random      A4 150 wrong 41: 23/14/32 (78%) | A6 150 wrong 14: 11/9/13 (93%)
+  route_random      A4 148 wrong 75: 26/49/57 (76%) | A6 150 wrong 59: 36/52/52 (88%)
+  decel             A4 142 wrong 2: 0/0/0 (0%) | A6 150 wrong 0: 0/0/0 (nan%)
+  gentle_to_tent    A4 143 wrong 3: 0/1/1 (33%) | A6 150 wrong 0: 0/0/0 (nan%)
+  gentle_to_sector  A4 141 wrong 3: 0/0/0 (0%) | A6 150 wrong 1: 0/0/0 (0%)
+  gentle_to_sweep   A4 143 wrong 6: 0/1/1 (17%) | A6 150 wrong 3: 0/2/2 (67%)
+
+Timed error %, tent true, N20, at 25/50/75/100 (A4 | A6)
+  chord_to_tent     10.7 33.3 68.0 93.3 | 14.7 70.7 98.0 100.0
+  chord_to_sector   53.7 94.0 100.0 100.0 | 28.7 87.3 100.0 100.0
+  chord_to_sweep    61.7 92.7 100.0 100.0 | 42.0 90.0 100.0 100.0
+  route_to_tent     6.8 27.9 46.6 69.8 | 4.7 26.0 70.0 96.0
+  route_to_sector   39.6 85.9 99.3 100.0 | 23.3 80.0 100.0 100.0
+  route_to_sweep    93.3 100.0 100.0 100.0 | 79.3 100.0 100.0 100.0
+  chord_random      27.3 56.0 78.0 98.7 | 9.3 50.7 87.3 100.0
+  route_random      50.7 79.3 89.3 98.0 | 39.3 75.3 96.7 100.0
+  decel             1.4 4.8 20.2 95.1 | 0.0 0.7 13.3 100.0
+  gentle_to_tent    2.1 1.7 2.9 5.3 | 0.0 1.3 4.0 24.7
+  gentle_to_sector  2.1 15.0 46.0 100.0 | 0.7 14.7 67.3 100.0
+  gentle_to_sweep   4.2 14.3 34.2 89.4 | 2.0 12.7 61.3 100.0
+
+Counting rule on pure movers; per truth named/batches, wrong timed, wrong route, decided per named, R_p
+  A4|N20  counts=True sector 150/150 wt 0 wr 0 dec 8.35 rp 0 | sweep 150/150 wt 0 wr 0 dec 19.32 rp 0 | tent 147/150 wt 1 wr 4 dec 6.68 rp 3
+  A4|N40  counts=True sector 75/75 wt 0 wr 0 dec 16.69 rp 0 | sweep 75/75 wt 0 wr 0 dec 38.64 rp 0 | tent 75/75 wt 0 wr 0 dec 13.17 rp 0
+  A6|N20  counts=True sector 150/150 wt 0 wr 0 dec 13.22 rp 0 | sweep 150/150 wt 0 wr 0 dec 19.85 rp 0 | tent 150/150 wt 0 wr 0 dec 13.05 rp 0
+  A6|N40  counts=True sector 75/75 wt 0 wr 0 dec 26.44 rp 0 | sweep 75/75 wt 0 wr 0 dec 39.69 rp 0 | tent 75/75 wt 0 wr 0 dec 26.11 rp 0
+  R4|N20  counts=True sector 150/150 wt 0 wr 0 dec 8.35 rp 0 | sweep 150/150 wt 0 wr 0 dec 19.32 rp 0 | tent 147/150 wt 1 wr 4 dec 6.68 rp 3
+  R4|N40  counts=True sector 75/75 wt 0 wr 0 dec 16.69 rp 0 | sweep 75/75 wt 0 wr 0 dec 38.64 rp 0 | tent 75/75 wt 0 wr 0 dec 13.17 rp 0
+
+In groups: settler-like share of decided movers at fraction 0 (per truth), and of each kind pooled 25-100
+  A4 N20 movers tent 1.43 sector 4.47 sweep 2.35
+     chord_to_tent     tent 85.1 sector 85.1 sweep 85.1
+     chord_to_sector   tent 46.4 sector 46.4 sweep 46.4
+     chord_to_sweep    tent 56.5 sector 56.5 sweep 56.5
+     route_to_tent     tent 86.3 sector 86.3 sweep 86.3
+     route_to_sector   tent 46.3 sector 46.2 sweep 46.2
+     route_to_sweep    tent 74.2 sector 74.2 sweep 74.2
+     chord_random      tent 70.3 sector 70.3 sweep 70.3
+     route_random      tent 68.5 sector 68.5 sweep 68.5
+     decel             tent 86.6 sector 86.6 sweep 86.6
+     gentle_to_tent    tent 55.5 sector 55.9 sweep 56.0
+     gentle_to_sector  tent 15.4 sector 16.6 sweep 16.5
+     gentle_to_sweep   tent 22.1 sector 21.5 sweep 21.4
+  A4 N40 movers tent 1.42 sector 4.47 sweep 2.35
+     chord_to_tent     tent 84.6 sector 84.6 sweep 84.6
+     chord_to_sector   tent 46.4 sector 46.4 sweep 46.4
+     chord_to_sweep    tent 55.9 sector 55.9 sweep 55.9
+     route_to_tent     tent 86.6 sector 86.6 sweep 86.6
+     route_to_sector   tent 46.1 sector 46.1 sweep 46.1
+     route_to_sweep    tent 74.4 sector 74.4 sweep 74.4
+     chord_random      tent 70.3 sector 70.3 sweep 70.3
+     route_random      tent 69.8 sector 69.8 sweep 69.8
+     decel             tent 87.8 sector 87.8 sweep 87.8
+     gentle_to_tent    tent 59.5 sector 59.6 sweep 59.6
+     gentle_to_sector  tent 18.0 sector 18.1 sweep 17.9
+     gentle_to_sweep   tent 19.7 sector 19.7 sweep 19.6
+  A6 N20 movers tent 1.07 sector 4.54 sweep 3.19
+     chord_to_tent     tent 98.9 sector 98.9 sweep 98.9
+     chord_to_sector   tent 92.9 sector 92.9 sweep 92.9
+     chord_to_sweep    tent 98.6 sector 98.6 sweep 98.6
+     route_to_tent     tent 92.7 sector 92.7 sweep 92.7
+     route_to_sector   tent 68.1 sector 68.1 sweep 68.1
+     route_to_sweep    tent 91.1 sector 91.1 sweep 91.1
+     chord_random      tent 92.2 sector 92.2 sweep 92.2
+     route_random      tent 85.1 sector 85.1 sweep 85.1
+     decel             tent 89.5 sector 89.5 sweep 89.5
+     gentle_to_tent    tent 51.8 sector 51.8 sweep 51.8
+     gentle_to_sector  tent 22.6 sector 22.6 sweep 22.6
+     gentle_to_sweep   tent 17.0 sector 17.0 sweep 17.0
+  A6 N40 movers tent 1.07 sector 4.54 sweep 3.19
+     chord_to_tent     tent 98.9 sector 98.9 sweep 98.9
+     chord_to_sector   tent 92.6 sector 92.6 sweep 92.6
+     chord_to_sweep    tent 98.7 sector 98.7 sweep 98.7
+     route_to_tent     tent 92.5 sector 92.5 sweep 92.5
+     route_to_sector   tent 68.6 sector 68.6 sweep 68.6
+     route_to_sweep    tent 91.3 sector 91.3 sweep 91.3
+     chord_random      tent 92.9 sector 92.9 sweep 92.9
+     route_random      tent 85.3 sector 85.3 sweep 85.3
+     decel             tent 89.7 sector 89.7 sweep 89.7
+     gentle_to_tent    tent 51.0 sector 51.0 sweep 51.0
+     gentle_to_sector  tent 23.3 sector 23.3 sweep 23.3
+     gentle_to_sweep   tent 17.2 sector 17.2 sweep 17.2
+
+held {"sector": {"0": 123, "1": 441, "2": 364, "3": 470, "4": 424, "5": 335, "None": 843}, "sweep": {"0": 123, "1": 1156, "2": 750, "3": 457, "4": 246, "5": 133, "None": 135}, "tent": {"0": 123, "1": 637, "2": 475, "3": 486, "4": 386, "5": 272, "None": 621}}

@@ -1,0 +1,38 @@
+{
+  "author": "claude",
+  "body": "Will 2026-10-24, to the identifiability scope's question 1 (\"Do you want that measured, at most two hours of computer time, or is the arithmetic enough for now?\"): \"yes i want that measured\". Execute records/runs/20261024-ident-protocol/PROTOCOL.md (v2) in records/runs/20261025-ident-test/: brief.md (Will's words, gate evidence from records/runs/20261025-flow-test-rerun/RESULTS.md), driver to the protocol (worlds, noise, decision rules, arms, predictions, frozen stop rule, caps 2 h wall / 2 core-h CPU), smoke checks, starscream driver check before running, run, RESULTS.md (confusion matrices per blur, stratum and pair; windows for 5% error; stop-rule outcome; budget vs caps), starscream results review, errata.\n\nDone when: committed, reviewed, errata applied; lead merges on Will's word.",
+  "branch": "claude/flow-test-run-f86d00",
+  "comments": 0,
+  "createdAt": 1793070000000,
+  "labels": [
+    "run",
+    "identifiability",
+    "dynamics"
+  ],
+  "note": "2026-10-25: opened; NOT started. PROTOCOL v2 §2.5 pins the pre-#28 package (regions f065417530e8, flow 37252adce6fa, polar d7cc584590d5); main now has regions 6fff659ebe70, flow 694ee7f4f492, polar 18dc8c661cb8. §10's gate also requires the flow test's pinned blobs to equal §2.5, which the v4 rerun's do not. Re-pin is the protocol owner's (quintus-prime, #27). Also tied to the old blobs: lik.py copies flow.py's lone-cell integrator from 37252adce6fa (no per-step move bound; it never binds for lone cells in v3's 11,889 lone moves), and the measured agreement figures and grid timings of §5.2/§12 were on the old regions/polar (near-surface series now differ below R = 1.1).",
+  "note2": "2026-10-25: unblocked by protocol v3 (main 3a53aa4, re-pinned to the #28 package; lik.py 28d99db2b2fc). Driver run_ident.py + ident_report.py + brief.md committed c987c5e; check and gate OK; selftest PASS (S1 counts 26 / <=152 / >=819 reproduced); MINI wiring run (dev seeds 7000-7002, mini27 keys) COMPLETE. Starscream driver check next; not run.",
+  "note3": "2026-10-25: run DONE as STOPPED at F1 (branch claude/flow-test-run-f86d00, tip 3d18de4; driver 6319950, outputs 95791cc, RESULTS f87fab8, review+errata 3d18de4) in records/runs/20261025-ident-test/. Started 14:23:58, 157 s wall, 0.16 core-h. V1(a)-(d) PASS (sector 1.8e-5 vs 1e-4); F1(ii) PASS (0 errors in 8,088 separated checks); F1(i) FAIL: 34 route/route_dep bounds on G starts 4, 9, 19 (departure 2.0): the route arm's frozen arc-length target (chord + 3 sigma + 0.01) is too short where the path turns sharply near the floor (arc - chord 0.016-0.024), so the true route stops 4.6e-3 to 1.4e-2 short (bound 2e-3); confirmed by lengthening only the target (starscream). Not the driver, grid or package. No blurred trial scored; nothing measured of what Will asked. Fix is the protocol owner's (new version): lengthen the target (trade-off stated) or exempt windows (would not cover start 19). Starscream: driver check pass with changes + re-check; results review pass with changes, errata applied. Not merged.",
+  "note4": "2026-10-26: merged to main by the head on Will's word (\"Yes, merge the identifiability measurement (#29) to main and close its tracker issue.\"). main = 6da74b2 (the v4 run rebased onto 56402b1; records/runs/20261025-ident-test-v4/, 5 commits, content identical to claude/flow-test-run-f86d00 at f7da0cf). COMPLETE under protocol v4: D clock one-window error 0.000% at blur 0.001, 0.04% at 0.003, 1.9% at 0.01, 19.8% at 0.03, 48.0% at 0.1 (chance 66.7%); starscream pass with changes, R1-R4 applied. Not evidence about real systems or which drawing is right; nothing adopted.",
+  "num": 29,
+  "owner": "ratchet",
+  "priority": "p1",
+  "refs": [
+    "#27",
+    "#22",
+    "#28",
+    "records/runs/20261024-ident-protocol/PROTOCOL.md",
+    "records/runs/20261025-ident-test/",
+    "records/runs/20261025-ident-test-v4/",
+    "3d18de4",
+    "edb3f71",
+    "1573b53",
+    "d2c7c41",
+    "8afb1d9",
+    "f7da0cf"
+  ],
+  "review": "starscream 2026-10-25: v3 attempt driver check + re-check, results review (applied); v4: changed-lines check pass, results review pass with changes (review.md), errata R1-R4 + advisories applied.",
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Run: identifiability measurement (design A, frozen protocol #27 v3, then v4)",
+  "updatedAt": 1793100000000
+}

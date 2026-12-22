@@ -1,0 +1,104 @@
+{
+  "workstream": "01-kernel",
+  "task": "Minimal parametric specification and existence/coherence proof for the current Obelisk framework",
+  "observed_start_utc": "2026-09-20T12:25:30Z",
+  "observed_start_local": "2026-09-20T07:25:30-05:00",
+  "observed_end_utc": "2026-09-20T12:31:50Z",
+  "elapsed_seconds_to_substantive_completion": 380,
+  "budget": {
+    "wall_clock_minutes": 70,
+    "soft_token_target": 40000,
+    "enforcement": "instruction-level target, not a runtime hard limit",
+    "diagnostic_threshold_minutes": 55,
+    "diagnostic_mode_entered": false,
+    "diagnostic_trigger_reason": null
+  },
+  "token_counts": {
+    "input": null,
+    "output": null,
+    "total": null,
+    "availability": "No provider token counter was exposed to this workstream."
+  },
+  "sources_read": [
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/SOURCE_CONTRACT.md",
+    "/Users/founder/exports/obelisk-proof-followup-2026-09-19/proof.md",
+    "/Users/founder/exports/obelisk-proof-followup-2026-09-19/audit.md",
+    "/Users/founder/exports/obelisk-proof-followup-2026-09-19/verification.json",
+    "/Users/founder/exports/obelisk-formal-research-2026-09-19/formal-research.md",
+    "/Users/founder/.hermes/skills/research/source-faithful-editing/references/semantic-geometry-and-limits.md",
+    "/Users/founder/.hermes/skills/research/source-faithful-editing/references/proof-closure-and-lossy-abstraction.md"
+  ],
+  "artifacts_written": [
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/01-kernel/REPORT.md",
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/01-kernel/check_kernel.py",
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/01-kernel/verification.json",
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/01-kernel/TELEMETRY.json"
+  ],
+  "commands_and_tests": [
+    {
+      "command": "date -u ... && date ...",
+      "exit_code": 0,
+      "result": "Recorded UTC and local start timestamps."
+    },
+    {
+      "command": "python3 check_kernel.py",
+      "exit_code": 0,
+      "result": "51 checks passed; verification.json written."
+    },
+    {
+      "command": "initial inline acceptance scan; py_compile; check_kernel.py",
+      "exit_code": 0,
+      "result": "The first inline scan raised an assertion because its literal phrase detector expected 'schools overlap'; the report used 'They overlap at'. Later chained commands still ran and the shell's final exit was 0. This was a checker-string issue, not a report defect."
+    },
+    {
+      "command": "corrected acceptance scan && python3 -m py_compile check_kernel.py && python3 check_kernel.py",
+      "exit_code": 0,
+      "result": "All 20 requested-content predicates passed, Python compilation passed, and all 51 witness/counterexample checks passed."
+    },
+    {
+      "command": "Python UTC elapsed-time calculation",
+      "exit_code": 0,
+      "result": "Observed substantive completion at 2026-09-20T12:31:50Z; elapsed 380 seconds."
+    },
+    {
+      "command": "artifact listing plus Python JSON/artifact validation",
+      "exit_code": 0,
+      "result": "Confirmed the four authorized artifacts exist, both JSON files parse, verification reports 51 passing checks, unavailable token count remains null, and REPORT.md is nontrivial in size."
+    }
+  ],
+  "proof_obligations": {
+    "proved": [
+      "Downward-closed compatibility makes joint compatibility imply singleton nonrejection, while the converse fails.",
+      "A locally integrable multiplicative barrier yields finite-time nonattainment.",
+      "Strictly oriented radial measurements transfer the sign of the net interaction.",
+      "Contact and causal activity are independent interface fields.",
+      "An explicit 3D conical realization simultaneously has finite-time nonattainment, an inactive contacting belief, active inward and outward interactions, overlapping schools, and individually nonrejected but jointly incompatible beliefs.",
+      "The explicit witness approaches the ideal with finite total required work and infinite arrival time."
+    ],
+    "refuted_as_uniform_overclaims": [
+      "Singleton permission implies joint permission.",
+      "Pairwise compatibility implies total finite compatibility.",
+      "Contact or adoption forces motion.",
+      "Geometry plus measurement selects a causal sign.",
+      "Opposing active interactions determine their net sign.",
+      "Divergent marginal density implies infinite total work.",
+      "Positive work density implies nonattainment.",
+      "Finite total work implies finite-time arrival.",
+      "Coordinates determine truth or compatibility.",
+      "Overlapping schools may be treated as a partition without an aggregation rule.",
+      "A mean identifies an adoption distribution.",
+      "Full geometric collapse can retain rejection information without a separate channel."
+    ],
+    "open_or_application_dependent": [
+      "Empirical calibration of beliefs, schools, measurements, receptivity, adoption, effort, and interaction laws.",
+      "Selection of a domain-specific constitutive law from the admitted family.",
+      "Canonical or unique semantic geometry.",
+      "Any universal social, thermodynamic, or logical-to-geometric causal law."
+    ]
+  },
+  "verification_scope": "Finite and numerical checks support the written proof. They are not a proof-assistant certificate, a proof of the formal consistency of all mathematics, or empirical validation.",
+  "blockers": [],
+  "issues": [
+    "The first acceptance scan used an overly literal overlap phrase and emitted an assertion; the corrected scan passed without changing the report."
+  ]
+}

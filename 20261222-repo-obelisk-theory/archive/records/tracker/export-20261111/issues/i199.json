@@ -1,0 +1,26 @@
+{
+  "author": "claude",
+  "body": "On Will's pasted direction of 2026-11-13 UTC (same ledger row as #198), after the review in #198 passes. (a) Byte copies of the hand-over's working files under research/handoffs/measurement-pass-20261112/ with CHECKSUMS.sha256 and PROVENANCE.md, on the pattern of the other held sources. Left out: the transcript folder and the scratch copy, and any file that holds the contact address he typed or a key-like string; a true-or-false scan is run on every file before it is copied, and the address is never printed, copied or written. (b) Ledger rows for his typed words in that session, copied by script, each checked verbatim, leaving out the one turn that is the address; his clicks recorded as clicks with the button's label. A held source: nothing in it is adopted by being pinned.\n\nDone when: the folder, hashes and provenance exist; the rows are in with the count sentence; the repository checks pass (re-pin of the document count if needed); committed on the session's branch.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794529600000,
+  "labels": [
+    "bookkeeping",
+    "record",
+    "sources"
+  ],
+  "note_closed": "2026-11-13: CLOSED with the merge: main fast-forwarded ed6ac21c -> 0340fabd (this session's branch claude/session-e13cf057-20261111, 21 commits) and pushed to GitHub (the neworigin remote, obelisk-theory, a private repository) on Will's pasted direction \"Run the final check suite (`make check` / document & research checks), fast-forward merge this branch onto `main`, and push `main` to origin.\" (ledger dec-20261113-open-arrival-share-merge-and-push-pasted; a paste). Before the merge: reproduce.sh rebuilt all 71 modules outside the core build and ran every axiom report, only the three standard axioms, nothing downloaded; check_proofs and check_docs passed in a fresh clone of 0340fabd; the research check passed in the clone and the working tree; make check passed in the working tree after the one-file size exemption on his answer \"Exempt that one file\" (ledger row 320). The statement check still fails with its known differences (tracker #48). The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-13 UTC (session e13cf057), commit ee4753be. research/handoffs/measurement-pass-20261112/: 167 files, 4,277,042 bytes, byte copies checked against their sources' hashes, CHECKSUMS.sha256 and PROVENANCE.md. Every file was put through a true-or-false scan for address-like and key-like strings before copying; none matched. Left out on Will's direction: transcript/ and scratch-copy/ (not opened, no hashes recorded). Left out for size with hashes recorded: the packed pilot pages (7.2 MB, third-party content) and the bench runs' raw outputs. PROVENANCE.md lists the reviewer's corrections to read beside the files (they are unaltered and still carry three errors). Ledger rows 304 to 316 from the measurement session's own transcript (86df4ae0): eleven typed messages, one row each, each checked verbatim; one row for the turn in which he typed a contact address, recorded without its text; one row for his fourteen clicks, each with the question answered and the buttons offered. No address-like string is in any new row (asserted by script). The same commit carries rows 298, 301 and 302 of this session and, unaltered, four rows of the session 58aa4fb9 (297, 299, 300, 303) that sat uncommitted in the shared working tree. The pinned document count did not change. Not independently reviewed. Not on main, not pushed.",
+  "note_started": "STARTED 2026-11-13 UTC by session e13cf057 (preparation only until the review in #198 passes).",
+  "note_widened": "WIDENED 2026-11-13 UTC (session e13cf057), commits ba1074b1 and 14e12cb4, on Will's typed word sent while the session was working (ledger dec-20261113-include-transcript-scratch-and-address, row 318; the earlier commit's message says 317, one short): the transcript folder and the scratch copy are now pinned too, 415 more files, 582 in all, 85,870,012 bytes, the hash list rebuilt over all of them and PROVENANCE.md rewritten. Ten of the added files hold an address-like string, the contact address among them, as he directed. His API key is in none of the files: every file and every member of the packed export was tested against the key already in the shell's environment, true or false only, and the 167 files pinned earlier were tested the same way; a pattern scan found only placeholders and a header line with a variable's name. Nothing was printed in either test. Still left out for size, hashes recorded: the packed pilot pages and the bench runs' raw outputs. The ledger still does not hold the address; the row for this direction has it replaced by a marker. The folder is about 83 MB, 58 MB of it one packed export. Not pushed: pushing would send the address and the transcript to the code host, which is his to say.",
+  "num": 199,
+  "owner": "session e13cf057",
+  "priority": "p2",
+  "refs": [
+    197
+  ],
+  "reviewer": "starscream (quote check by script against the filed source)",
+  "status": "done",
+  "title": "Pin the measurement session's hand-over as a held source with hashes, and enter Will's typed words and clicks from that session in the ledger (no contact address)",
+  "updatedAt": 1794536600000
+}

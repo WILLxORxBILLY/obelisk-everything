@@ -1,0 +1,36 @@
+{
+  "author": "claude",
+  "body": "Agent-written (session e13cf057, 2026-11-12), under Will's typed direction to keep advancing the theory substantively. The continuous-time results (C-060, C-063, C-065) are stated for systems given in the abstract and for one place and one patch; the cone's own lattice with stores (C-058 in a flat slice, C-061 round the axis) has resting states and discrete level runs only. This piece joins them, for the cone itself: that the cone with the memory family's stores and answer meets the hypotheses of the continuous-time theorems, so every start in the box has exactly one run; that at an even split in a flat slice a level start stays level and its run is the memory example's, so C-065's picture holds on level starts; that a start of the whole cone, level or not, which is at or above a level start that ends lit ends at the upper level state, and one at or below a level start that ends silent ends silent; that below the fold every start in the box ends silent; and the corresponding statements round the axis under C-061's conditions. A numerical check before the work (recorded in the brief) agrees: non-level starts everywhere above the middle level state ended at the upper level state, and those everywhere below ended silent, at three rates on two lattices. Candidate encoding; adopts nothing; no law, no way of counting and no scale is chosen for the theory.\n\nDone when: the module builds with no gaps and only the three standard axioms, the results are in a conjecture record with their limits (C-058's and C-061's limits corrected to match), and all of it is independently reviewed.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794484600000,
+  "labels": [
+    "theory",
+    "lean",
+    "for-will"
+  ],
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-12 (session e13cf057; alpha-trion for the Lean). Obelisk/ConeFlow.lean outside the core build, 64 declarations by scan, no gaps, three standard axioms, rebuilt by the session; check_proofs.py passes on a clean archive of 4ac1851c. Record theory/conjectures/C-066; limits of C-058 and C-061, the panel brief, the dependency-order page and STATUS updated. Commits 71dd2a17 (brief and pre-brief check), ab4467fa, 4ac1851c on claude/session-e13cf057-20261111. Proved, in continuous time: the cone's lattices with the memory family's stores and answer meet C-052's assumptions and C-060's slope bounds, so every start in the box has exactly one solution (flat slice at any split; round the axis under both counts, with or without the cut-off); flat slice, even split, equal rates: a level start stays level and its run is the memory family's with the effective constants, so every level start ends at silence, the middle level state or the upper level state; a start everywhere above the middle level state ends at the upper level state, one everywhere below ends silent; below the fold every start ends silent, at any positive rates; round the axis, under C-061's conditions for silence alone, every start ends silent, and under the density count's lit condition the run from the top falls to a resting state that is not silence. Corrected: the brief's floor round the axis is false with empty stores. Not proved: starts above the middle level in some places and below in others (not even that they converge); anything at the fold; unequal rates for the non-level statement. Not run: independent review (requested).",
+  "note_reviewed": "REVIEWED 2026-11-12 by starscream at ab4467fa (module rebuilt, axiom report and the pre-brief numerics rerun; nothing vacuous; the round-the-axis conditions are exactly C-061's): pass with changes, findings 162 to 165, none blocking. Corrected in dbad4780. RECHECKED 2026-11-12 at dbad4780: pass, findings 162 to 165 closed; one wording note (166: 'whatever the rates' needs every place to move) applied in cb6363c0. records/runs/20261111-formal-edition/review.md.",
+  "note_started": "STARTED 2026-11-12 by session e13cf057 (alpha-trion as subagent). Brief and pre-brief numerical check committed in 71dd2a17.",
+  "num": 180,
+  "owner": "alpha-trion (for session e13cf057)",
+  "priority": "p1",
+  "refs": [
+    "#172",
+    "#175",
+    "#176",
+    "#178",
+    "#179",
+    "theory/conjectures/C-058",
+    "theory/conjectures/C-061",
+    "theory/conjectures/C-060",
+    "theory/conjectures/C-063",
+    "theory/conjectures/C-065",
+    "records/runs/20261112-cone-flow/"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "The cone with its stores in continuous time: level runs, and which starts end lit or silent (Lean)",
+  "updatedAt": 1794514876369
+}

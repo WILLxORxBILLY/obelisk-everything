@@ -1,0 +1,26 @@
+{
+  "author": "claude",
+  "body": "From #52 item 12: .github/scripts/claims_register.py check prints 'theory/CLAIMS.jsonl is stale' on every input (reproduced), so it cannot catch an edited claim statement; every carrier change since TC-020 relied on manual comparison. A rebuild is forbidden (it would drop 18+ hand-added notes and retire rows, #48). Task (ratchet): add a mode (e.g. `check --statements`) that rebuilds into a temporary file and compares statement text and row identity against the committed register, ignoring the hand-added fields and the retired/pointer rows listed in #48, printing a diff of statements only; the committed file is never written; tests that a planted statement edit is caught and that the current register passes except for the known staleness. Run folder records/runs/20261027-register-check/. No change to any claim.\n\nDone when: mode added, tests pass, planted edit caught, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793282000000,
+  "labels": [
+    "checks",
+    "carriers"
+  ],
+  "note": "2026-10-27: STARTED and FINISHED (ratchet), committed by the head at 3213efc. check --statements rebuilds into a scratch copy, diffs statements by claim id, ignores tc_applied (34 rows) and tc_note (19), lists H-001..H-017 as pointer rows, prints the register's hash before and after (unchanged a43a353b); exit 0/1/2/3. Finding: 53 differences today, so the register and the carriers have diverged beyond the hand notes: exterior-links hand-edited under TC-021 to delete 'hull,' while RULES.md line 139 still says 'The hull, shadow and reach rules are candidates'; 20 approved rows whose carrier lines were amended (mostly appended TC-020 cell notes), four with no hand note (CL-029, CL-104, CL-179, CL-203); 32 rows a rebuild would add, four of them (CL-210, CL-227, CL-229, CL-230) at lines retired by hand under TC-020, which a rebuild would mint as approved; five claim-map ids with no register row. 11 tests pass (snapshot test of the 53 is the alarm). Package tests with the project venv: 181 passed, 1 known failure. Not wired into check_all.py. Starscream review dispatched; reconciliation filed as #60.",
+  "note2": "2026-10-27: REVIEWED (8b854d3; pass with changes, 6: snapshot pinned ids and lines not text; status/approval not compared; exemption by id pattern; exit codes; wording; line moves and --rebuild-out). Errata applied (4815cbb): text hashes on both sides plus whole-register hashes; status, approval key and quote compared; duplicate ids; the explicit H-001..H-017 list; exit codes 0-5; --rebuild-out refuses repo paths; moved lines stay loud. 55 differences at HEAD: CL-206's approval would move from INTERIOR to W-026 on a rebuild (CURRENT-POSITION line 102 ends '[W-020; W-026]' and the row has no explicit binding; CL-207 keeps W-015). RECHECK pass with changes (2 wording), applied by the head. Residual: hand notes and approval date/source/basis unguarded; the snapshot test is not wired into check_all.py. Merge on Will's word.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 57,
+  "owner": "ratchet",
+  "priority": "p3",
+  "refs": [
+    "#52",
+    "#48",
+    "#41"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Register check that sees statement edits: compare against a rebuild in a temporary copy, never touching theory/CLAIMS.jsonl, preserving hand-added notes",
+  "updatedAt": 1793569000000
+}

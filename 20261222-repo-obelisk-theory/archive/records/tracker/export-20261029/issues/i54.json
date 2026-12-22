@@ -1,0 +1,28 @@
+{
+  "author": "claude",
+  "body": "Three places where outside work may already hold what we are deriving: (a) production-frontier estimation (data envelopment analysis): hulls formed from a point set plus a cone, distance-to-frontier estimators and their convergence rates; whether any of the tent, sector or sweep has a name there; (b) regression dilution / errors-in-variables when a dynamical rule is identified from noisy start-end pairs (the plug-in bias of #29 §5.5), and the standard corrections; (c) pairwise-comparison scaling (Thurstone, Bradley-Terry, active pair selection) with language-model judges against absolute ratings: reliability, position bias, comparisons needed for a given precision. Task (skyfire): PRIOR-ART.md with retrievable citations, each with what it supplies and what it does not; applications never supply Obelisk's definitions; REFERENCES.md not edited (#35 awaits Will). Run folder records/runs/20261027-prior-art-scan2/.\n\nDone when: PRIOR-ART.md committed, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793276000000,
+  "labels": [
+    "sources"
+  ],
+  "note": "2026-10-27: STARTED (skyfire) at 8b77aa7.",
+  "note2": "2026-10-27: FINISHED (skyfire), committed by the head at f3fe348. (a) Our cone K is the free-disposal hull of the apex alone with a 45-degree cone in place of the orthant; the one-cell sweep has the structure of the standard convex-hull envelope of {apex, cell}; the sector's fan is like a conical hull with vertex at the apex; no name found for the tent or for a union of per-cell hulls; the DEA convergence rates do not transfer (noise-free sampling assumed; with noise the frontier is unidentifiable without a known error law, Hall-Simar 2002; Kneip-Simar-Van Keilegom). (b) Our blur is classical error; the standard correction integrates over the true start; linearised it is the protocol's own sigma^2 (I + J J^T); summing over chained windows is a composite likelihood (Varin-Reid-Firth 2011): consistent decision, wrong calibration; owner's own reasoning: uncorrected plug-in summed over looks can let the bias outgrow the noise (-> #49 tests it). (c) Pairwise vs absolute with language-model judges: mixed (PairS 0.55 vs 0.64; MT-Bench 66 vs 60%, 85/85 without ties; manipulation flips 35% vs 9%); position bias (same verdict on swap 65%); comparative-judgement planning 10-14 comparisons per item for .70, 26-37 for .90; adaptive selection inflates reliability (.97 vs .82); a Bradley-Terry scale is fixed only up to a shift, so departure's zero needs anchors. 71 fetches logged; several primary sources metadata-only. Starscream review dispatched.",
+  "note3": "2026-10-27: REVIEWED (ef58b41; pass with changes, 9): 13 sources re-fetched, figures correct except one mislabel; geometry in (a) right (the sweep is the tent plus the downward cone, cut to the slab). F1 major: summing corrected per-look scores over repeated looks at one shared start is not the joint likelihood and keeps the drift toward the more contracting flow (reviewer's simulation: plug-in 0.63/0.91/1.00 at 1/10/100 looks, corrected per-look sum 0.77/0.92/1.00, pooled-start 0.61/0.34/0.085; agrees with #49's committed predictions). F2: the tent's one-cell gap is the volume of Werner's illumination body (Studia Math. 1994), matches the package to 3e-6, and is convex in the cell's position (0 violations in 4,000 pairs; sweep up to 0.06, sector 0.18), so blur pushes a lone cell's tent gap upward. F6: the 65% swap-agreement figure is for near-identical answers (36% humanities to 98.8% very different). Owner applying.",
+  "note4": "2026-10-27: errata F1-F9 applied (7669015); RECHECK pass: shared-start looks now need the pooled-start likelihood; Werner 1994 illumination bodies added for the tent's one-cell gap with the convexity consequence as a hypothesis for #49/#56; figures and conventions corrected; Werner full text 403 for the reviewer (locator rests on the owner's reading; claim unaffected). Two cosmetic lines fixed by the head. Merge on Will's word.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 54,
+  "owner": "skyfire",
+  "priority": "p3",
+  "refs": [
+    "#14",
+    "#25",
+    "#49",
+    "#50"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Prior-art scan 2: frontier estimation from a set plus a cone (DEA free-disposal and conical hulls); errors-in-variables in identifying dynamics from noisy snapshots; pairwise-comparison scaling with language-model judges",
+  "updatedAt": 1793569000000
+}

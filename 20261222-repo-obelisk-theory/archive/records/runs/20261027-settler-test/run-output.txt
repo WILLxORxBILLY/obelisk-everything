@@ -1,0 +1,431 @@
+settler76 (tracker #76) mode run; HEAD be17e63be708ca6ea913b9bf7c1e90a0dc8c597f; predictions.md sha256 2d6af171a4d1622f5b951aa7d2df72b3d7d8128a66a3a832e48e9bc259f8bc85; predictions last committed: be17e63be708ca6ea913b9bf7c1e90a0dc8c597f 2026-10-27T19:50:13-05:00; cwd /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/run76-empty
+interpreter /Library/Developer/CommandLineTools/usr/bin/python3 3.9.6; this file blob 640c9795fb425b984e25216de320470b060d1588; TAU_B 16.769278727174427 TAU_C 3.820551696331936
+  input records/runs/20261027-mixed-populations/mixed74.py blob b297c4d9e4af06fa4ba872f4caddce60eb0f0f02
+  input records/runs/20261027-mixed-populations/results74.json blob c491db55cde4429a904af93e189746a8b0645f79
+  input records/runs/20261027-real-motion-scope-v2/pilot64.py blob e63ac53fca35d00d8c75af62c1854eb3eb9af78c
+  input records/runs/20261027-own-target-pilot/own_target_pilot.py blob ba380d1b36597c4e6c73a0b846aa758fb7513206
+  input records/runs/20261027-real-motion-scope-v2/results.json blob 2f6b2f629a0a0d5babb4ee0900243fdc6183c8a7
+  input records/runs/20261027-real-motion-scope/timescale_check.py blob c41f3545b27d62b52f97290bc51b33a611c6f227
+  input records/runs/20261027-real-motion-scope/timescale_check_v2.py blob 28691f0bb1d4f8a00da7df15c26862e8ad62b0e3
+  input records/runs/20261027-real-motion-scope/timescale_check_v4.py blob fd4496149fce70a0eb6b466e3c87baa76384e7bc
+  input records/runs/20261024-ident-protocol/lik.py blob c94086e7cf8a2196a26cf44cfcc3c88862ce0fd0
+  package/src/obelisk/flow.py blob e95d53385ea6eb571e0125c9be2942e166bf2432
+  package/src/obelisk/regions.py blob 6fff659ebe704bba39d8c3894413a87f3fdc4867
+  package/src/obelisk/polar.py blob d218bc27c52077b4583e5d2f60982eb0e2dce29e
+  package/src/obelisk/cells.py blob d38ca69ad3b97061ff13a48ad431b359b4fdc794
+  package/src/obelisk/geometry.py blob bfa15e79a74705b54721d3e7c8393cfcbe3d05da
+  package/src/obelisk/worlds/flow_world.py blob f2e499c779e52bb0fc5468ef9b4da5a608c118cf
+  obelisk.flow resolves to /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/package/src/obelisk/flow.py
+  sector cache /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/records/runs/20261027-ident-test-v5/work/sector_cache.json git hash-object 5ec09901ab5199ccddd8946c2c515a40c839dfb9
+  uncommitted in the inputs and the run folder: ?? records/runs/20261027-settler-test/run-output.txt; ?? records/runs/20261027-settler-test/start-time.txt; ?? records/runs/20261027-settler-test/time-head.tmp; ?? records/runs/20261027-settler-test/time-stderr.tmp
+  separation self-test: flags every batch, pure movers too: no (required no)
+  separation self-test: flags nothing: no (required no)
+  separation self-test: flags the mixed batches under the tent only: no (required no)
+  separation self-test: flags 79% under one truth: no (required no)
+  separation self-test: pure movers flagged 6% under one truth: no (required no)
+  separation self-test: mixed named only 5 times under one truth: too few named (required too few named)
+  separation self-test: 90% flagged under each truth, pure 1%: yes (required yes)
+  fit self-test: exact settle fits (b) with q 0.6: ok
+  fit self-test: constant-speed line fits (b) with q 1: ok
+  fit self-test: an accelerating curve does not fit (b): ok
+  fit self-test: one kept window fits (b) exactly: ok
+  overall-claim self-test: every kind separated at both N: True (required True)
+  overall-claim self-test: chord settlers all separated, every route settler and drifter missed: False (required False)
+  overall-claim self-test: every kind separated at N 40 only: False (required False)
+  kind-verdict self-test: yes at 50-100%, no at 25%: True (required True)
+  kind-verdict self-test: yes at 75-100% only: False (required False)
+  kind-verdict self-test: too few named at 100%: False (required False)
+[stage] block A: stands 0..1999, 418.1 s wall (process +418 s)
+[stage] block B: stands 2000..3999, 464.1 s wall (process +882 s)
+stats done (+883 s); stands 4000; gate 3 (copied rule fit = pilot64's best; S_c <= S_a) held on every stand and world
+  gate 1 N20 tent: mine (99, [98, 0, 1], [97, 0, 2], 663, 50, 1) #64 (99, [98, 0, 1], [97, 0, 2], 663, 50, 1) same
+  gate 1 N20 sector: mine (100, [0, 100, 0], [0, 100, 0], 836, 13, 0) #64 (100, [0, 100, 0], [0, 100, 0], 836, 13, 0) same
+  gate 1 N20 sweep: mine (100, [0, 0, 100], [0, 0, 100], 1935, 106, 0) #64 (100, [0, 0, 100], [0, 0, 100], 1935, 106, 0) same
+  gate 1 N40 tent: mine (50, [50, 0, 0], [50, 0, 0], 665, 50, 0) #64 (50, [50, 0, 0], [50, 0, 0], 665, 50, 0) same
+  gate 1 N40 sector: mine (50, [0, 50, 0], [0, 50, 0], 836, 13, 0) #64 (50, [0, 50, 0], [0, 50, 0], 836, 13, 0) same
+  gate 1 N40 sweep: mine (50, [0, 0, 50], [0, 0, 50], 1935, 106, 0) #64 (50, [0, 0, 50], [0, 0, 50], 1935, 106, 0) same
+  gate 2: #74's 150 population cells reproduced through mixed74.tally: 150 same, 0 different
+  gate 2b: this file's tally agrees with mixed74.tally on 150 of 150 cells
+GATE PASS
+
+Per world, on its own: passing PS; among passing: three kept windows; settler-like (either / by b / by c); Delta_b and Delta_c at 10/50/90%; route worlds by first-held look (passing, settler-like):
+  mover|tent           pass 1267/4000 (31.7%)  nw3 980  settler-like 17 (1.3%) b 9 c 8  nw3-only 16/980 (1.6%)  db ['-1.2', '1.7', '6.9'] dc ['0.0', '0.0', '0.8']
+  mover|sector         pass 1661/4000 (41.5%)  nw3 1660  settler-like 90 (5.4%) b 36 c 64  nw3-only 90/1660 (5.4%)  db ['0.1', '3.1', '9.1'] dc ['0.0', '0.0', '1.9']
+  mover|sweep          pass 3869/4000 (96.7%)  nw3 2724  settler-like 101 (2.6%) b 84 c 22  nw3-only 83/2724 (3.0%)  db ['-3.5', '1.6', '9.0'] dc ['0.0', '0.0', '0.8']
+  chord_truth|tent     pass 2584/4000 (64.6%)  nw3 2584  settler-like 2222 (86.0%) b 1543 c 2150  nw3-only 2222/2584 (86.0%)  db ['8.4', '20.1', '47.0'] dc ['2.6', '9.2', '25.1']
+  chord_truth|sector   pass 2507/4000 (62.7%)  nw3 2507  settler-like 1265 (50.5%) b 442 c 1211  nw3-only 1265/2507 (50.5%)  db ['2.7', '8.4', '21.2'] dc ['0.1', '3.6', '12.0']
+  chord_truth|sweep    pass 2612/4000 (65.3%)  nw3 2612  settler-like 1567 (60.0%) b 506 c 1431  nw3-only 1567/2612 (60.0%)  db ['4.4', '10.5', '20.6'] dc ['1.1', '4.2', '9.6']
+  route_truth|tent     pass 1581/4000 (39.5%)  nw3 1581  settler-like 1380 (87.3%) b 1057 c 1377  nw3-only 1380/1581 (87.3%)  db ['3.7', '27.3', '74.7'] dc ['2.0', '27.5', '75.9']  held {"1": [330, 330], "2": [644, 644], "3": [494, 403], "none": [113, 3]}
+  route_truth|sector   pass 1988/4000 (49.7%)  nw3 1988  settler-like 936 (47.1%) b 674 c 917  nw3-only 936/1988 (47.1%)  db ['0.9', '7.5', '54.8'] dc ['0.0', '2.2', '55.6']  held {"1": [94, 94], "2": [411, 411], "3": [508, 374], "none": [975, 57]}
+  route_truth|sweep    pass 3305/4000 (82.6%)  nw3 3273  settler-like 2527 (76.5%) b 2332 c 2513  nw3-only 2525/3273 (77.1%)  db ['0.9', '46.6', '169.0'] dc ['0.0', '45.9', '164.2']  held {"1": [1021, 1021], "2": [1069, 1064], "3": [569, 427], "none": [646, 15]}
+  chord_random         pass 2518/4000 (63.0%)  nw3 2518  settler-like 1836 (72.9%) b 1275 c 1306  nw3-only 1836/2518 (72.9%)  db ['5.9', '17.0', '56.6'] dc ['0.5', '4.1', '12.1']
+  decel                pass 534/4000 (13.3%)  nw3 514  settler-like 483 (90.4%) b 162 c 477  nw3-only 483/514 (94.0%)  db ['7.8', '13.5', '22.7'] dc ['3.6', '8.9', '15.1']
+
+Populations (per truth: named/batches; timed error %; settler-like movers/decided movers, kind/decided kind; R_set flagged %; wrong flagged by R_set, R_p, either; after the drop: error % among answered, no answer %, fixed, broke):
+  N20|chord_to_tent|0.0|tent       198/200 et 1.0  sl 17/1263 0/0  set 0.0  wrong-flagged 0/1/1 of 2  drop: et 1.0 none 0.0 fixed 0 broke 0
+  N20|chord_to_tent|0.0|sector     200/200 et 0.0  sl 90/1661 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|chord_to_tent|0.0|sweep      200/200 et 0.0  sl 101/3869 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|chord_to_tent|0.25|tent      200/200 et 15.0  sl 13/945 573/670  set 56.5  wrong-flagged 24/30/30 of 30  drop: et 4.4 none 9.0 fixed 16 broke 1
+  N20|chord_to_tent|0.25|sector    200/200 et 0.5  sl 71/1199 573/670  set 57.0  wrong-flagged 1/0/1 of 1  drop: et 0.0 none 3.0 fixed 0 broke 0
+  N20|chord_to_tent|0.25|sweep     200/200 et 0.0  sl 73/2891 573/670  set 19.5  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|chord_to_tent|0.5|tent       200/200 et 41.0  sl 12/636 1117/1302  set 99.5  wrong-flagged 82/82/82 of 82  drop: et 10.2 none 21.5 fixed 41 broke 1
+  N20|chord_to_tent|0.5|sector     200/200 et 8.5  sl 49/803 1117/1302  set 99.5  wrong-flagged 17/2/17 of 17  drop: et 1.1 none 12.0 fixed 11 broke 0
+  N20|chord_to_tent|0.5|sweep      200/200 et 0.0  sl 49/1930 1117/1302  set 96.5  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|chord_to_tent|0.75|tent      200/200 et 72.0  sl 4/316 1696/1971  set 100.0  wrong-flagged 144/144/144 of 144  drop: et 32.2 none 41.0 fixed 40 broke 1
+  N20|chord_to_tent|0.75|sector    200/200 et 50.0  sl 21/382 1696/1971  set 100.0  wrong-flagged 100/48/100 of 100  drop: et 13.1 none 35.0 fixed 42 broke 1
+  N20|chord_to_tent|0.75|sweep     200/200 et 0.5  sl 24/967 1696/1971  set 100.0  wrong-flagged 1/0/1 of 1  drop: et 0.0 none 0.5 fixed 1 broke 0
+  N20|chord_to_tent|1.0|tent       200/200 et 96.5  sl 0/0 2222/2584  set 100.0  wrong-flagged 193/193/193 of 193  drop: et 98.1 none 73.0 fixed 1 broke 1
+  N20|chord_to_tent|1.0|sector     200/200 et 100.0  sl 0/0 2222/2584  set 100.0  wrong-flagged 200/193/200 of 200  drop: et 98.1 none 73.0 fixed 1 broke 0
+  N20|chord_to_tent|1.0|sweep      200/200 et 3.5  sl 0/0 2222/2584  set 100.0  wrong-flagged 7/0/7 of 7  drop: et 3.7 none 73.0 fixed 1 broke 2
+  N20|chord_to_sector|0.0|tent     198/200 et 1.0  sl 17/1263 0/0  set 0.0  wrong-flagged 0/1/1 of 2  drop: et 1.0 none 0.0 fixed 0 broke 0
+  N20|chord_to_sector|0.0|sector   200/200 et 0.0  sl 90/1661 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|chord_to_sector|0.0|sweep    200/200 et 0.0  sl 101/3869 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|chord_to_sector|0.25|tent    200/200 et 58.5  sl 13/945 302/645  set 12.0  wrong-flagged 15/19/33 of 117  drop: et 33.3 none 2.5 fixed 47 broke 0
+  N20|chord_to_sector|0.25|sector  200/200 et 0.0  sl 71/1199 302/645  set 16.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.5 fixed 0 broke 0
+  N20|chord_to_sector|0.25|sweep   200/200 et 3.0  sl 73/2891 302/645  set 3.5  wrong-flagged 0/0/0 of 6  drop: et 1.5 none 0.0 fixed 3 broke 0
+  N20|chord_to_sector|0.5|tent     200/200 et 94.0  sl 12/636 611/1260  set 55.0  wrong-flagged 105/6/107 of 188  drop: et 74.5 none 2.0 fixed 38 broke 0
+  N20|chord_to_sector|0.5|sector   200/200 et 0.0  sl 49/803 611/1260  set 55.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|chord_to_sector|0.5|sweep    200/200 et 35.0  sl 49/1930 611/1260  set 38.0  wrong-flagged 27/10/34 of 70  drop: et 18.0 none 0.0 fixed 35 broke 1
+  N20|chord_to_sector|0.75|tent    200/200 et 100.0  sl 4/316 963/1915  set 87.0  wrong-flagged 174/2/174 of 200  drop: et 96.4 none 2.0 fixed 7 broke 0
+  N20|chord_to_sector|0.75|sector  200/200 et 0.0  sl 21/382 963/1915  set 86.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.5 fixed 0 broke 0
+  N20|chord_to_sector|0.75|sweep   200/200 et 93.5  sl 24/967 963/1915  set 83.5  wrong-flagged 157/70/168 of 187  drop: et 68.5 none 0.0 fixed 51 broke 1
+  N20|chord_to_sector|1.0|tent     200/200 et 100.0  sl 0/0 1265/2507  set 94.0  wrong-flagged 188/0/188 of 200  drop: et 100.0 none 2.5 fixed 0 broke 0
+  N20|chord_to_sector|1.0|sector   200/200 et 0.0  sl 0/0 1265/2507  set 94.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 2.5 fixed 0 broke 0
+  N20|chord_to_sector|1.0|sweep    200/200 et 100.0  sl 0/0 1265/2507  set 94.0  wrong-flagged 188/0/188 of 200  drop: et 100.0 none 2.5 fixed 0 broke 0
+  N20|chord_to_sweep|0.0|tent      198/200 et 1.0  sl 17/1263 0/0  set 0.0  wrong-flagged 0/1/1 of 2  drop: et 1.0 none 0.0 fixed 0 broke 0
+  N20|chord_to_sweep|0.0|sector    200/200 et 0.0  sl 90/1661 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|chord_to_sweep|0.0|sweep     200/200 et 0.0  sl 101/3869 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|chord_to_sweep|0.25|tent     200/200 et 67.5  sl 13/945 388/676  set 24.5  wrong-flagged 41/72/90 of 135  drop: et 36.3 none 3.5 fixed 58 broke 0
+  N20|chord_to_sweep|0.25|sector   200/200 et 12.0  sl 71/1199 388/676  set 28.5  wrong-flagged 9/11/17 of 24  drop: et 5.6 none 1.0 fixed 13 broke 1
+  N20|chord_to_sweep|0.25|sweep    200/200 et 0.0  sl 73/2891 388/676  set 3.5  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|chord_to_sweep|0.5|tent      200/200 et 95.5  sl 12/636 767/1317  set 72.0  wrong-flagged 138/63/157 of 191  drop: et 70.5 none 5.0 fixed 47 broke 0
+  N20|chord_to_sweep|0.5|sector    200/200 et 54.0  sl 49/803 767/1317  set 72.0  wrong-flagged 83/71/96 of 108  drop: et 25.0 none 2.0 fixed 56 broke 0
+  N20|chord_to_sweep|0.5|sweep     200/200 et 0.0  sl 49/1930 767/1317  set 61.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|chord_to_sweep|0.75|tent     200/200 et 99.5  sl 4/316 1191/1989  set 95.5  wrong-flagged 190/29/190 of 199  drop: et 92.5 none 6.5 fixed 13 broke 0
+  N20|chord_to_sweep|0.75|sector   200/200 et 95.0  sl 21/382 1191/1989  set 95.0  wrong-flagged 180/143/188 of 190  drop: et 70.7 none 6.0 fixed 46 broke 0
+  N20|chord_to_sweep|0.75|sweep    200/200 et 0.0  sl 24/967 1191/1989  set 94.5  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|chord_to_sweep|1.0|tent      200/200 et 100.0  sl 0/0 1567/2612  set 99.0  wrong-flagged 198/6/198 of 200  drop: et 100.0 none 8.5 fixed 0 broke 0
+  N20|chord_to_sweep|1.0|sector    200/200 et 100.0  sl 0/0 1567/2612  set 99.0  wrong-flagged 198/6/198 of 200  drop: et 100.0 none 8.5 fixed 0 broke 0
+  N20|chord_to_sweep|1.0|sweep     200/200 et 0.0  sl 0/0 1567/2612  set 99.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 8.5 fixed 0 broke 0
+  N20|route_to_tent|0.0|tent       198/200 et 1.0  sl 17/1263 0/0  set 0.0  wrong-flagged 0/1/1 of 2  drop: et 1.0 none 0.0 fixed 0 broke 0
+  N20|route_to_tent|0.0|sector     200/200 et 0.0  sl 90/1661 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|route_to_tent|0.0|sweep      200/200 et 0.0  sl 101/3869 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|route_to_tent|0.25|tent      199/200 et 17.1  sl 13/944 364/417  set 24.6  wrong-flagged 15/32/32 of 34  drop: et 2.2 none 8.0 fixed 24 broke 0
+  N20|route_to_tent|0.25|sector    200/200 et 0.0  sl 71/1199 365/418  set 31.0  wrong-flagged 0/0/0 of 0  drop: et 0.5 none 3.0 fixed 0 broke 1
+  N20|route_to_tent|0.25|sweep     200/200 et 0.0  sl 73/2891 365/418  set 8.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|route_to_tent|0.5|tent       199/200 et 31.2  sl 12/636 671/778  set 74.4  wrong-flagged 56/61/62 of 62  drop: et 1.3 none 22.6 fixed 34 broke 0
+  N20|route_to_tent|0.5|sector     200/200 et 5.0  sl 49/803 672/780  set 73.0  wrong-flagged 8/2/8 of 10  drop: et 3.4 none 11.5 fixed 3 broke 3
+  N20|route_to_tent|0.5|sweep      200/200 et 0.5  sl 49/1930 672/780  set 52.5  wrong-flagged 1/0/1 of 1  drop: et 0.5 none 0.0 fixed 0 broke 0
+  N20|route_to_tent|0.75|tent      200/200 et 56.5  sl 4/316 1033/1193  set 94.5  wrong-flagged 112/112/113 of 113  drop: et 1.3 none 62.5 fixed 27 broke 0
+  N20|route_to_tent|0.75|sector    200/200 et 38.0  sl 21/382 1033/1193  set 95.5  wrong-flagged 74/25/74 of 76  drop: et 23.5 none 49.0 fixed 8 broke 0
+  N20|route_to_tent|0.75|sweep     200/200 et 1.5  sl 24/967 1033/1193  set 92.0  wrong-flagged 2/1/3 of 3  drop: et 4.0 none 0.5 fixed 0 broke 5
+  N20|route_to_tent|1.0|tent       200/200 et 76.0  sl 0/0 1380/1581  set 100.0  wrong-flagged 152/151/152 of 152  drop: et 6.7 none 92.5 fixed 3 broke 1
+  N20|route_to_tent|1.0|sector     200/200 et 98.5  sl 0/0 1380/1581  set 100.0  wrong-flagged 197/148/197 of 197  drop: et 93.3 none 92.5 fixed 1 broke 0
+  N20|route_to_tent|1.0|sweep      200/200 et 25.5  sl 0/0 1380/1581  set 100.0  wrong-flagged 51/3/51 of 51  drop: et 100.0 none 92.5 fixed 0 broke 3
+  N20|route_to_sector|0.0|tent     198/200 et 1.0  sl 17/1263 0/0  set 0.0  wrong-flagged 0/1/1 of 2  drop: et 1.0 none 0.0 fixed 0 broke 0
+  N20|route_to_sector|0.0|sector   200/200 et 0.0  sl 90/1661 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|route_to_sector|0.0|sweep    200/200 et 0.0  sl 101/3869 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|route_to_sector|0.25|tent    200/200 et 49.0  sl 13/945 247/543  set 9.5  wrong-flagged 15/13/26 of 98  drop: et 29.9 none 3.0 fixed 36 broke 1
+  N20|route_to_sector|0.25|sector  200/200 et 0.0  sl 71/1199 247/543  set 13.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 1.5 fixed 0 broke 0
+  N20|route_to_sector|0.25|sweep   200/200 et 3.0  sl 73/2891 247/543  set 1.0  wrong-flagged 0/0/0 of 6  drop: et 2.0 none 0.0 fixed 2 broke 0
+  N20|route_to_sector|0.5|tent     200/200 et 89.5  sl 12/636 463/1016  set 38.0  wrong-flagged 73/11/76 of 179  drop: et 72.1 none 5.0 fixed 32 broke 0
+  N20|route_to_sector|0.5|sector   200/200 et 0.0  sl 49/803 463/1016  set 37.5  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 2.0 fixed 0 broke 0
+  N20|route_to_sector|0.5|sweep    200/200 et 29.0  sl 49/1930 463/1016  set 21.5  wrong-flagged 8/8/14 of 58  drop: et 23.5 none 0.0 fixed 12 broke 1
+  N20|route_to_sector|0.75|tent    200/200 et 98.0  sl 4/316 704/1518  set 65.5  wrong-flagged 131/2/131 of 196  drop: et 94.7 none 5.5 fixed 7 broke 0
+  N20|route_to_sector|0.75|sector  200/200 et 0.0  sl 21/382 704/1518  set 66.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 3.5 fixed 0 broke 0
+  N20|route_to_sector|0.75|sweep   200/200 et 87.0  sl 24/967 704/1518  set 48.0  wrong-flagged 87/58/115 of 174  drop: et 74.5 none 0.0 fixed 28 broke 3
+  N20|route_to_sector|1.0|tent     200/200 et 100.0  sl 0/0 936/1988  set 84.5  wrong-flagged 169/0/169 of 200  drop: et 100.0 none 7.0 fixed 0 broke 0
+  N20|route_to_sector|1.0|sector   200/200 et 0.0  sl 0/0 936/1988  set 84.5  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 7.0 fixed 0 broke 0
+  N20|route_to_sector|1.0|sweep    200/200 et 100.0  sl 0/0 936/1988  set 84.5  wrong-flagged 169/0/169 of 200  drop: et 100.0 none 7.0 fixed 0 broke 0
+  N20|route_to_sweep|0.0|tent      198/200 et 1.0  sl 17/1263 0/0  set 0.0  wrong-flagged 0/1/1 of 2  drop: et 1.0 none 0.0 fixed 0 broke 0
+  N20|route_to_sweep|0.0|sector    200/200 et 0.0  sl 90/1661 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|route_to_sweep|0.0|sweep     200/200 et 0.0  sl 101/3869 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|route_to_sweep|0.25|tent     200/200 et 96.0  sl 13/945 634/847  set 63.0  wrong-flagged 122/40/137 of 192  drop: et 41.6 none 5.0 fixed 103 broke 0
+  N20|route_to_sweep|0.25|sector   200/200 et 35.0  sl 71/1199 634/847  set 64.5  wrong-flagged 50/57/67 of 70  drop: et 6.2 none 3.0 fixed 53 broke 0
+  N20|route_to_sweep|0.25|sweep    200/200 et 0.0  sl 73/2891 634/847  set 20.5  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|route_to_sweep|0.5|tent      200/200 et 99.5  sl 12/636 1236/1666  set 96.5  wrong-flagged 192/6/192 of 199  drop: et 75.0 none 6.0 fixed 46 broke 0
+  N20|route_to_sweep|0.5|sector    200/200 et 91.0  sl 49/803 1236/1666  set 95.0  wrong-flagged 172/137/178 of 182  drop: et 38.3 none 2.0 fixed 104 broke 0
+  N20|route_to_sweep|0.5|sweep     200/200 et 0.0  sl 49/1930 1236/1666  set 92.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|route_to_sweep|0.75|tent     200/200 et 100.0  sl 4/316 1895/2504  set 100.0  wrong-flagged 200/0/200 of 200  drop: et 94.4 none 11.5 fixed 10 broke 0
+  N20|route_to_sweep|0.75|sector   200/200 et 100.0  sl 21/382 1895/2504  set 100.0  wrong-flagged 200/42/200 of 200  drop: et 83.7 none 11.0 fixed 29 broke 0
+  N20|route_to_sweep|0.75|sweep    200/200 et 0.0  sl 24/967 1895/2504  set 100.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|route_to_sweep|1.0|tent      200/200 et 100.0  sl 0/0 2527/3305  set 100.0  wrong-flagged 200/0/200 of 200  drop: et 100.0 none 21.5 fixed 0 broke 0
+  N20|route_to_sweep|1.0|sector    200/200 et 100.0  sl 0/0 2527/3305  set 100.0  wrong-flagged 200/0/200 of 200  drop: et 100.0 none 21.5 fixed 0 broke 0
+  N20|route_to_sweep|1.0|sweep     200/200 et 0.0  sl 0/0 2527/3305  set 100.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 21.5 fixed 0 broke 0
+  N20|chord_random|0.0|tent        198/200 et 1.0  sl 17/1263 0/0  set 0.0  wrong-flagged 0/1/1 of 2  drop: et 1.0 none 0.0 fixed 0 broke 0
+  N20|chord_random|0.0|sector      200/200 et 0.0  sl 90/1661 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|chord_random|0.0|sweep       200/200 et 0.0  sl 101/3869 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|chord_random|0.25|tent       200/200 et 27.0  sl 13/945 488/650  set 40.5  wrong-flagged 29/14/35 of 54  drop: et 8.9 none 4.5 fixed 36 broke 4
+  N20|chord_random|0.25|sector     199/200 et 0.5  sl 71/1197 488/650  set 42.7  wrong-flagged 1/1/1 of 1  drop: et 0.5 none 0.5 fixed 1 broke 1
+  N20|chord_random|0.25|sweep      200/200 et 0.0  sl 73/2891 488/650  set 10.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|chord_random|0.5|tent        200/200 et 57.5  sl 12/636 944/1277  set 91.0  wrong-flagged 108/51/112 of 115  drop: et 24.3 none 11.5 fixed 59 broke 4
+  N20|chord_random|0.5|sector      200/200 et 4.0  sl 49/803 944/1277  set 92.5  wrong-flagged 8/4/8 of 8  drop: et 1.1 none 5.0 fixed 6 broke 1
+  N20|chord_random|0.5|sweep       200/200 et 3.0  sl 49/1930 944/1277  set 84.0  wrong-flagged 5/0/5 of 6  drop: et 0.0 none 0.0 fixed 6 broke 0
+  N20|chord_random|0.75|tent       200/200 et 84.5  sl 4/316 1411/1901  set 100.0  wrong-flagged 169/85/169 of 169  drop: et 50.9 none 17.5 fixed 58 broke 5
+  N20|chord_random|0.75|sector     200/200 et 17.0  sl 21/382 1411/1901  set 100.0  wrong-flagged 34/25/34 of 34  drop: et 9.5 none 16.0 fixed 17 broke 6
+  N20|chord_random|0.75|sweep      200/200 et 15.0  sl 24/967 1411/1901  set 99.5  wrong-flagged 30/10/30 of 30  drop: et 4.0 none 0.0 fixed 27 broke 5
+  N20|chord_random|1.0|tent        200/200 et 99.0  sl 0/0 1836/2518  set 100.0  wrong-flagged 198/86/198 of 198  drop: et 95.7 none 31.0 fixed 6 broke 1
+  N20|chord_random|1.0|sector      200/200 et 37.0  sl 0/0 1836/2518  set 100.0  wrong-flagged 74/53/74 of 74  drop: et 44.2 none 31.0 fixed 24 broke 29
+  N20|chord_random|1.0|sweep       200/200 et 64.0  sl 0/0 1836/2518  set 100.0  wrong-flagged 128/33/128 of 128  drop: et 60.1 none 31.0 fixed 25 broke 25
+  N20|route_random|0.0|tent        198/200 et 1.0  sl 17/1263 0/0  set 0.0  wrong-flagged 0/1/1 of 2  drop: et 1.0 none 0.0 fixed 0 broke 0
+  N20|route_random|0.0|sector      200/200 et 0.0  sl 90/1661 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|route_random|0.0|sweep       200/200 et 0.0  sl 101/3869 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|route_random|0.25|tent       200/200 et 56.5  sl 13/945 414/593  set 30.5  wrong-flagged 48/65/80 of 113  drop: et 14.9 none 3.0 fixed 78 broke 0
+  N20|route_random|0.25|sector     200/200 et 7.0  sl 71/1199 414/593  set 33.5  wrong-flagged 5/7/10 of 14  drop: et 0.0 none 3.0 fixed 11 broke 0
+  N20|route_random|0.25|sweep      200/200 et 0.0  sl 73/2891 414/593  set 7.5  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|route_random|0.5|tent        200/200 et 82.0  sl 12/636 802/1161  set 80.0  wrong-flagged 138/100/150 of 164  drop: et 41.8 none 8.0 fixed 75 broke 4
+  N20|route_random|0.5|sector      200/200 et 28.0  sl 49/803 802/1161  set 80.5  wrong-flagged 50/43/55 of 56  drop: et 9.4 none 4.5 fixed 36 broke 3
+  N20|route_random|0.5|sweep       200/200 et 2.5  sl 49/1930 802/1161  set 67.0  wrong-flagged 1/1/2 of 5  drop: et 4.0 none 0.0 fixed 0 broke 3
+  N20|route_random|0.75|tent       200/200 et 93.0  sl 4/316 1214/1738  set 97.0  wrong-flagged 183/126/186 of 186  drop: et 59.6 none 19.5 fixed 55 broke 3
+  N20|route_random|0.75|sector     200/200 et 57.0  sl 21/382 1214/1738  set 97.5  wrong-flagged 113/93/114 of 114  drop: et 24.9 none 15.5 fixed 48 broke 2
+  N20|route_random|0.75|sweep      200/200 et 5.5  sl 24/967 1214/1738  set 95.0  wrong-flagged 10/4/10 of 11  drop: et 27.0 none 0.0 fixed 0 broke 43
+  N20|route_random|1.0|tent        200/200 et 96.5  sl 0/0 1624/2297  set 99.5  wrong-flagged 193/139/193 of 193  drop: et 72.7 none 34.0 fixed 31 broke 2
+  N20|route_random|1.0|sector      200/200 et 82.5  sl 0/0 1624/2297  set 99.5  wrong-flagged 164/113/164 of 165  drop: et 55.3 none 34.0 fixed 36 broke 3
+  N20|route_random|1.0|sweep       200/200 et 21.0  sl 0/0 1624/2297  set 99.5  wrong-flagged 41/26/41 of 42  drop: et 72.0 none 34.0 fixed 2 broke 64
+  N20|decel|0.0|tent               198/200 et 1.0  sl 17/1263 0/0  set 0.0  wrong-flagged 0/1/1 of 2  drop: et 1.0 none 0.0 fixed 0 broke 0
+  N20|decel|0.0|sector             200/200 et 0.0  sl 90/1661 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|decel|0.0|sweep              200/200 et 0.0  sl 101/3869 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|decel|0.25|tent              189/200 et 3.7  sl 13/927 116/131  set 2.1  wrong-flagged 2/3/3 of 7  drop: et 2.2 none 4.8 fixed 0 broke 0
+  N20|decel|0.25|sector            196/200 et 0.0  sl 71/1192 120/135  set 6.1  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 2.6 fixed 0 broke 0
+  N20|decel|0.25|sweep             200/200 et 0.0  sl 73/2891 120/135  set 0.5  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|decel|0.5|tent               169/200 et 4.7  sl 11/592 217/240  set 17.2  wrong-flagged 4/2/4 of 8  drop: et 2.2 none 18.9 fixed 1 broke 0
+  N20|decel|0.5|sector             187/200 et 0.0  sl 47/781 227/252  set 15.5  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 10.2 fixed 0 broke 0
+  N20|decel|0.5|sweep              200/200 et 0.0  sl 49/1930 230/255  set 3.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N20|decel|0.75|tent              146/200 et 22.6  sl 3/272 317/353  set 51.4  wrong-flagged 27/15/28 of 33  drop: et 3.9 none 65.1 fixed 0 broke 0
+  N20|decel|0.75|sector            156/200 et 1.9  sl 21/337 335/370  set 48.7  wrong-flagged 3/2/3 of 3  drop: et 0.0 none 62.2 fixed 0 broke 0
+  N20|decel|0.75|sweep             200/200 et 0.0  sl 24/967 360/396  set 31.0  wrong-flagged 0/0/0 of 0  drop: et 0.5 none 0.5 fixed 0 broke 1
+  N20|decel|1.0|tent               95/200 et 87.4  sl 0/0 339/378  set 98.9  wrong-flagged 82/32/82 of 83  drop: et - none 100.0 fixed 0 broke 0
+  N20|decel|1.0|sector             95/200 et 41.1  sl 0/0 339/378  set 98.9  wrong-flagged 39/25/39 of 39  drop: et - none 100.0 fixed 0 broke 0
+  N20|decel|1.0|sweep              95/200 et 71.6  sl 0/0 339/378  set 98.9  wrong-flagged 67/11/67 of 68  drop: et - none 100.0 fixed 0 broke 0
+  N40|chord_to_tent|0.0|tent       100/100 et 0.0  sl 17/1267 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|chord_to_tent|0.0|sector     100/100 et 0.0  sl 90/1661 0/0  set 1.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|chord_to_tent|0.0|sweep      100/100 et 0.0  sl 101/3869 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|chord_to_tent|0.25|tent      100/100 et 7.0  sl 13/959 546/641  set 86.0  wrong-flagged 7/7/7 of 7  drop: et 1.0 none 0.0 fixed 6 broke 0
+  N40|chord_to_tent|0.25|sector    100/100 et 0.0  sl 69/1246 546/641  set 89.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|chord_to_tent|0.25|sweep     100/100 et 0.0  sl 82/2903 546/641  set 66.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|chord_to_tent|0.5|tent       100/100 et 41.0  sl 9/630 1112/1297  set 100.0  wrong-flagged 41/41/41 of 41  drop: et 7.0 none 0.0 fixed 34 broke 0
+  N40|chord_to_tent|0.5|sector     100/100 et 3.0  sl 48/813 1112/1297  set 100.0  wrong-flagged 3/0/3 of 3  drop: et 0.0 none 0.0 fixed 3 broke 0
+  N40|chord_to_tent|0.5|sweep      100/100 et 0.0  sl 51/1918 1112/1297  set 100.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|chord_to_tent|0.75|tent      100/100 et 76.0  sl 5/318 1699/1959  set 100.0  wrong-flagged 76/76/76 of 76  drop: et 26.6 none 6.0 fixed 46 broke 1
+  N40|chord_to_tent|0.75|sector    100/100 et 47.0  sl 19/398 1699/1959  set 100.0  wrong-flagged 47/16/47 of 47  drop: et 4.2 none 4.0 fixed 40 broke 0
+  N40|chord_to_tent|0.75|sweep     100/100 et 0.0  sl 22/963 1699/1959  set 100.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|chord_to_tent|1.0|tent       100/100 et 99.0  sl 0/0 2222/2584  set 100.0  wrong-flagged 99/99/99 of 99  drop: et 97.3 none 27.0 fixed 2 broke 1
+  N40|chord_to_tent|1.0|sector     100/100 et 100.0  sl 0/0 2222/2584  set 100.0  wrong-flagged 100/99/100 of 100  drop: et 100.0 none 27.0 fixed 0 broke 0
+  N40|chord_to_tent|1.0|sweep      100/100 et 1.0  sl 0/0 2222/2584  set 100.0  wrong-flagged 1/0/1 of 1  drop: et 2.7 none 27.0 fixed 1 broke 2
+  N40|chord_to_sector|0.0|tent     100/100 et 0.0  sl 17/1267 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|chord_to_sector|0.0|sector   100/100 et 0.0  sl 90/1661 0/0  set 1.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|chord_to_sector|0.0|sweep    100/100 et 0.0  sl 101/3869 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|chord_to_sector|0.25|tent    100/100 et 46.0  sl 13/959 318/627  set 38.0  wrong-flagged 22/6/24 of 46  drop: et 20.0 none 0.0 fixed 26 broke 0
+  N40|chord_to_sector|0.25|sector  100/100 et 0.0  sl 69/1246 318/627  set 48.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|chord_to_sector|0.25|sweep   100/100 et 0.0  sl 82/2903 318/627  set 18.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|chord_to_sector|0.5|tent     100/100 et 98.0  sl 9/630 612/1261  set 89.0  wrong-flagged 87/0/87 of 98  drop: et 80.0 none 0.0 fixed 18 broke 0
+  N40|chord_to_sector|0.5|sector   100/100 et 0.0  sl 48/813 612/1261  set 87.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|chord_to_sector|0.5|sweep    100/100 et 21.0  sl 51/1918 612/1261  set 69.0  wrong-flagged 17/0/17 of 21  drop: et 4.0 none 0.0 fixed 17 broke 0
+  N40|chord_to_sector|0.75|tent    100/100 et 100.0  sl 5/318 968/1903  set 99.0  wrong-flagged 99/0/99 of 100  drop: et 100.0 none 0.0 fixed 0 broke 0
+  N40|chord_to_sector|0.75|sector  100/100 et 0.0  sl 19/398 968/1903  set 99.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|chord_to_sector|0.75|sweep   100/100 et 97.0  sl 22/963 968/1903  set 98.0  wrong-flagged 95/36/95 of 97  drop: et 69.0 none 0.0 fixed 28 broke 0
+  N40|chord_to_sector|1.0|tent     100/100 et 100.0  sl 0/0 1265/2507  set 100.0  wrong-flagged 100/0/100 of 100  drop: et 100.0 none 0.0 fixed 0 broke 0
+  N40|chord_to_sector|1.0|sector   100/100 et 0.0  sl 0/0 1265/2507  set 100.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|chord_to_sector|1.0|sweep    100/100 et 100.0  sl 0/0 1265/2507  set 100.0  wrong-flagged 100/0/100 of 100  drop: et 100.0 none 0.0 fixed 0 broke 0
+  N40|chord_to_sweep|0.0|tent      100/100 et 0.0  sl 17/1267 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|chord_to_sweep|0.0|sector    100/100 et 0.0  sl 90/1661 0/0  set 1.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|chord_to_sweep|0.0|sweep     100/100 et 0.0  sl 101/3869 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|chord_to_sweep|0.25|tent     100/100 et 68.0  sl 13/959 395/645  set 58.0  wrong-flagged 43/38/58 of 68  drop: et 25.0 none 0.0 fixed 43 broke 0
+  N40|chord_to_sweep|0.25|sector   100/100 et 3.0  sl 69/1246 395/645  set 58.0  wrong-flagged 2/0/2 of 3  drop: et 1.0 none 0.0 fixed 2 broke 0
+  N40|chord_to_sweep|0.25|sweep    100/100 et 0.0  sl 82/2903 395/645  set 34.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|chord_to_sweep|0.5|tent      100/100 et 99.0  sl 9/630 785/1310  set 97.0  wrong-flagged 96/26/97 of 99  drop: et 73.0 none 0.0 fixed 26 broke 0
+  N40|chord_to_sweep|0.5|sector    100/100 et 53.0  sl 48/813 785/1310  set 95.0  wrong-flagged 52/31/53 of 53  drop: et 12.0 none 0.0 fixed 41 broke 0
+  N40|chord_to_sweep|0.5|sweep     100/100 et 0.0  sl 51/1918 785/1310  set 93.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|chord_to_sweep|0.75|tent     100/100 et 100.0  sl 5/318 1204/1980  set 100.0  wrong-flagged 100/6/100 of 100  drop: et 95.0 none 0.0 fixed 5 broke 0
+  N40|chord_to_sweep|0.75|sector   100/100 et 100.0  sl 19/398 1204/1980  set 100.0  wrong-flagged 100/83/100 of 100  drop: et 67.0 none 0.0 fixed 33 broke 0
+  N40|chord_to_sweep|0.75|sweep    100/100 et 0.0  sl 22/963 1204/1980  set 100.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|chord_to_sweep|1.0|tent      100/100 et 100.0  sl 0/0 1567/2612  set 100.0  wrong-flagged 100/0/100 of 100  drop: et 100.0 none 0.0 fixed 0 broke 0
+  N40|chord_to_sweep|1.0|sector    100/100 et 100.0  sl 0/0 1567/2612  set 100.0  wrong-flagged 100/0/100 of 100  drop: et 100.0 none 0.0 fixed 0 broke 0
+  N40|chord_to_sweep|1.0|sweep     100/100 et 0.0  sl 0/0 1567/2612  set 100.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|route_to_tent|0.0|tent       100/100 et 0.0  sl 17/1267 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|route_to_tent|0.0|sector     100/100 et 0.0  sl 90/1661 0/0  set 1.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|route_to_tent|0.0|sweep      100/100 et 0.0  sl 101/3869 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|route_to_tent|0.25|tent      100/100 et 5.0  sl 13/959 352/410  set 51.0  wrong-flagged 3/5/5 of 5  drop: et 0.0 none 0.0 fixed 5 broke 0
+  N40|route_to_tent|0.25|sector    100/100 et 0.0  sl 69/1246 352/410  set 56.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|route_to_tent|0.25|sweep     100/100 et 0.0  sl 82/2903 352/410  set 25.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|route_to_tent|0.5|tent       100/100 et 23.0  sl 9/630 704/816  set 98.0  wrong-flagged 23/23/23 of 23  drop: et 0.0 none 1.0 fixed 23 broke 0
+  N40|route_to_tent|0.5|sector     100/100 et 2.0  sl 48/813 704/816  set 98.0  wrong-flagged 2/1/2 of 2  drop: et 0.0 none 0.0 fixed 2 broke 0
+  N40|route_to_tent|0.5|sweep      100/100 et 0.0  sl 51/1918 704/816  set 88.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|route_to_tent|0.75|tent      100/100 et 60.0  sl 5/318 1037/1200  set 100.0  wrong-flagged 60/60/60 of 60  drop: et 0.0 none 16.0 fixed 46 broke 0
+  N40|route_to_tent|0.75|sector    100/100 et 27.0  sl 19/398 1037/1200  set 100.0  wrong-flagged 27/6/27 of 27  drop: et 15.2 none 8.0 fixed 11 broke 1
+  N40|route_to_tent|0.75|sweep     100/100 et 0.0  sl 22/963 1037/1200  set 100.0  wrong-flagged 0/0/0 of 0  drop: et 3.0 none 0.0 fixed 0 broke 3
+  N40|route_to_tent|1.0|tent       100/100 et 80.0  sl 0/0 1380/1581  set 100.0  wrong-flagged 80/80/80 of 80  drop: et 3.0 none 67.0 fixed 20 broke 0
+  N40|route_to_tent|1.0|sector     100/100 et 100.0  sl 0/0 1380/1581  set 100.0  wrong-flagged 100/80/100 of 100  drop: et 97.0 none 67.0 fixed 1 broke 0
+  N40|route_to_tent|1.0|sweep      100/100 et 20.0  sl 0/0 1380/1581  set 100.0  wrong-flagged 20/0/20 of 20  drop: et 100.0 none 67.0 fixed 0 broke 21
+  N40|route_to_sector|0.0|tent     100/100 et 0.0  sl 17/1267 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|route_to_sector|0.0|sector   100/100 et 0.0  sl 90/1661 0/0  set 1.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|route_to_sector|0.0|sweep    100/100 et 0.0  sl 101/3869 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|route_to_sector|0.25|tent    100/100 et 37.0  sl 13/959 233/496  set 19.0  wrong-flagged 9/7/13 of 37  drop: et 18.0 none 0.0 fixed 19 broke 0
+  N40|route_to_sector|0.25|sector  100/100 et 0.0  sl 69/1246 233/496  set 27.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|route_to_sector|0.25|sweep   100/100 et 0.0  sl 82/2903 233/496  set 11.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|route_to_sector|0.5|tent     100/100 et 95.0  sl 9/630 469/1008  set 66.0  wrong-flagged 62/1/62 of 95  drop: et 78.0 none 0.0 fixed 17 broke 0
+  N40|route_to_sector|0.5|sector   100/100 et 0.0  sl 48/813 469/1008  set 67.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|route_to_sector|0.5|sweep    100/100 et 15.0  sl 51/1918 469/1008  set 49.0  wrong-flagged 8/0/8 of 15  drop: et 11.0 none 0.0 fixed 5 broke 1
+  N40|route_to_sector|0.75|tent    100/100 et 100.0  sl 5/318 712/1495  set 93.0  wrong-flagged 93/0/93 of 100  drop: et 96.0 none 0.0 fixed 4 broke 0
+  N40|route_to_sector|0.75|sector  100/100 et 0.0  sl 19/398 712/1495  set 93.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|route_to_sector|0.75|sweep   100/100 et 92.0  sl 22/963 712/1495  set 90.0  wrong-flagged 83/35/86 of 92  drop: et 76.0 none 0.0 fixed 16 broke 0
+  N40|route_to_sector|1.0|tent     100/100 et 100.0  sl 0/0 936/1988  set 99.0  wrong-flagged 99/0/99 of 100  drop: et 100.0 none 0.0 fixed 0 broke 0
+  N40|route_to_sector|1.0|sector   100/100 et 0.0  sl 0/0 936/1988  set 99.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|route_to_sector|1.0|sweep    100/100 et 100.0  sl 0/0 936/1988  set 99.0  wrong-flagged 99/0/99 of 100  drop: et 100.0 none 0.0 fixed 0 broke 0
+  N40|route_to_sweep|0.0|tent      100/100 et 0.0  sl 17/1267 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|route_to_sweep|0.0|sector    100/100 et 0.0  sl 90/1661 0/0  set 1.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|route_to_sweep|0.0|sweep     100/100 et 0.0  sl 101/3869 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|route_to_sweep|0.25|tent     100/100 et 100.0  sl 13/959 627/824  set 97.0  wrong-flagged 97/19/97 of 100  drop: et 36.0 none 0.0 fixed 64 broke 0
+  N40|route_to_sweep|0.25|sector   100/100 et 18.0  sl 69/1246 627/824  set 94.0  wrong-flagged 15/16/17 of 18  drop: et 1.0 none 0.0 fixed 17 broke 0
+  N40|route_to_sweep|0.25|sweep    100/100 et 0.0  sl 82/2903 627/824  set 77.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|route_to_sweep|0.5|tent      100/100 et 100.0  sl 9/630 1271/1658  set 100.0  wrong-flagged 100/0/100 of 100  drop: et 82.0 none 0.0 fixed 18 broke 0
+  N40|route_to_sweep|0.5|sector    100/100 et 95.0  sl 48/813 1271/1658  set 100.0  wrong-flagged 95/85/95 of 95  drop: et 27.0 none 0.0 fixed 68 broke 0
+  N40|route_to_sweep|0.5|sweep     100/100 et 0.0  sl 51/1918 1271/1658  set 100.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|route_to_sweep|0.75|tent     100/100 et 100.0  sl 5/318 1902/2481  set 100.0  wrong-flagged 100/0/100 of 100  drop: et 97.0 none 0.0 fixed 3 broke 0
+  N40|route_to_sweep|0.75|sector   100/100 et 100.0  sl 19/398 1902/2481  set 100.0  wrong-flagged 100/18/100 of 100  drop: et 86.0 none 0.0 fixed 14 broke 0
+  N40|route_to_sweep|0.75|sweep    100/100 et 0.0  sl 22/963 1902/2481  set 100.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|route_to_sweep|1.0|tent      100/100 et 100.0  sl 0/0 2527/3305  set 100.0  wrong-flagged 100/0/100 of 100  drop: et 100.0 none 0.0 fixed 0 broke 0
+  N40|route_to_sweep|1.0|sector    100/100 et 100.0  sl 0/0 2527/3305  set 100.0  wrong-flagged 100/0/100 of 100  drop: et 100.0 none 0.0 fixed 0 broke 0
+  N40|route_to_sweep|1.0|sweep     100/100 et 0.0  sl 0/0 2527/3305  set 100.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|chord_random|0.0|tent        100/100 et 0.0  sl 17/1267 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|chord_random|0.0|sector      100/100 et 0.0  sl 90/1661 0/0  set 1.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|chord_random|0.0|sweep       100/100 et 0.0  sl 101/3869 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|chord_random|0.25|tent       100/100 et 19.0  sl 13/959 462/642  set 73.0  wrong-flagged 16/10/17 of 19  drop: et 2.0 none 0.0 fixed 17 broke 0
+  N40|chord_random|0.25|sector     100/100 et 0.0  sl 69/1246 462/642  set 77.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|chord_random|0.25|sweep      100/100 et 0.0  sl 82/2903 462/642  set 44.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|chord_random|0.5|tent        100/100 et 44.0  sl 9/630 926/1269  set 99.0  wrong-flagged 44/27/44 of 44  drop: et 12.0 none 0.0 fixed 34 broke 2
+  N40|chord_random|0.5|sector      100/100 et 0.0  sl 48/813 926/1269  set 100.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|chord_random|0.5|sweep       100/100 et 0.0  sl 51/1918 926/1269  set 95.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|chord_random|0.75|tent       100/100 et 82.0  sl 5/318 1404/1913  set 100.0  wrong-flagged 82/58/82 of 82  drop: et 41.0 none 0.0 fixed 44 broke 3
+  N40|chord_random|0.75|sector     100/100 et 8.0  sl 19/398 1404/1913  set 100.0  wrong-flagged 8/6/8 of 8  drop: et 5.1 none 1.0 fixed 6 broke 4
+  N40|chord_random|0.75|sweep      100/100 et 7.0  sl 22/963 1404/1913  set 100.0  wrong-flagged 7/2/7 of 7  drop: et 0.0 none 0.0 fixed 7 broke 0
+  N40|chord_random|1.0|tent        100/100 et 99.0  sl 0/0 1836/2518  set 100.0  wrong-flagged 99/60/99 of 99  drop: et 92.9 none 2.0 fixed 7 broke 1
+  N40|chord_random|1.0|sector      100/100 et 34.0  sl 0/0 1836/2518  set 100.0  wrong-flagged 34/29/34 of 34  drop: et 40.8 none 2.0 fixed 14 broke 21
+  N40|chord_random|1.0|sweep       100/100 et 67.0  sl 0/0 1836/2518  set 100.0  wrong-flagged 67/31/67 of 67  drop: et 66.3 none 2.0 fixed 16 broke 15
+  N40|route_random|0.0|tent        100/100 et 0.0  sl 17/1267 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|route_random|0.0|sector      100/100 et 0.0  sl 90/1661 0/0  set 1.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|route_random|0.0|sweep       100/100 et 0.0  sl 101/3869 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|route_random|0.25|tent       100/100 et 54.0  sl 13/959 405/578  set 61.0  wrong-flagged 39/40/51 of 54  drop: et 9.0 none 0.0 fixed 45 broke 0
+  N40|route_random|0.25|sector     100/100 et 1.0  sl 69/1246 405/578  set 68.0  wrong-flagged 1/1/1 of 1  drop: et 0.0 none 0.0 fixed 1 broke 0
+  N40|route_random|0.25|sweep      100/100 et 0.0  sl 82/2903 405/578  set 34.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|route_random|0.5|tent        100/100 et 84.0  sl 9/630 820/1166  set 100.0  wrong-flagged 84/70/84 of 84  drop: et 31.0 none 0.0 fixed 58 broke 5
+  N40|route_random|0.5|sector      100/100 et 18.0  sl 48/813 820/1166  set 100.0  wrong-flagged 18/15/18 of 18  drop: et 1.0 none 0.0 fixed 17 broke 0
+  N40|route_random|0.5|sweep       100/100 et 0.0  sl 51/1918 820/1166  set 94.0  wrong-flagged 0/0/0 of 0  drop: et 1.0 none 0.0 fixed 0 broke 1
+  N40|route_random|0.75|tent       100/100 et 95.0  sl 5/318 1222/1740  set 100.0  wrong-flagged 95/83/95 of 95  drop: et 48.0 none 0.0 fixed 48 broke 1
+  N40|route_random|0.75|sector     100/100 et 56.0  sl 19/398 1222/1740  set 100.0  wrong-flagged 56/53/56 of 56  drop: et 14.0 none 0.0 fixed 42 broke 0
+  N40|route_random|0.75|sweep      100/100 et 1.0  sl 22/963 1222/1740  set 100.0  wrong-flagged 1/1/1 of 1  drop: et 8.0 none 0.0 fixed 0 broke 7
+  N40|route_random|1.0|tent        100/100 et 100.0  sl 0/0 1624/2297  set 100.0  wrong-flagged 100/88/100 of 100  drop: et 66.3 none 2.0 fixed 33 broke 0
+  N40|route_random|1.0|sector      100/100 et 89.0  sl 0/0 1624/2297  set 100.0  wrong-flagged 89/77/89 of 89  drop: et 52.0 none 2.0 fixed 36 broke 0
+  N40|route_random|1.0|sweep       100/100 et 11.0  sl 0/0 1624/2297  set 100.0  wrong-flagged 11/11/11 of 11  drop: et 81.6 none 2.0 fixed 0 broke 69
+  N40|decel|0.0|tent               100/100 et 0.0  sl 17/1267 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|decel|0.0|sector             100/100 et 0.0  sl 90/1661 0/0  set 1.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|decel|0.0|sweep              100/100 et 0.0  sl 101/3869 0/0  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|decel|0.25|tent              100/100 et 0.0  sl 13/959 124/134  set 3.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|decel|0.25|sector            100/100 et 0.0  sl 69/1246 124/134  set 8.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|decel|0.25|sweep             100/100 et 0.0  sl 82/2903 124/134  set 0.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|decel|0.5|tent               98/100 et 2.0  sl 9/626 241/266  set 37.8  wrong-flagged 0/1/1 of 2  drop: et 2.0 none 0.0 fixed 1 broke 1
+  N40|decel|0.5|sector             100/100 et 0.0  sl 48/813 241/266  set 39.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|decel|0.5|sweep              100/100 et 0.0  sl 51/1918 241/266  set 11.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|decel|0.75|tent              98/100 et 8.2  sl 5/315 365/399  set 82.7  wrong-flagged 8/4/8 of 8  drop: et 2.8 none 26.5 fixed 0 broke 0
+  N40|decel|0.75|sector            100/100 et 0.0  sl 19/398 365/399  set 79.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 16.0 fixed 0 broke 0
+  N40|decel|0.75|sweep             100/100 et 0.0  sl 22/963 365/399  set 50.0  wrong-flagged 0/0/0 of 0  drop: et 0.0 none 0.0 fixed 0 broke 0
+  N40|decel|1.0|tent               92/100 et 91.3  sl 0/0 473/522  set 100.0  wrong-flagged 84/32/84 of 84  drop: et - none 100.0 fixed 0 broke 0
+  N40|decel|1.0|sector             92/100 et 32.6  sl 0/0 473/522  set 100.0  wrong-flagged 30/20/30 of 30  drop: et - none 100.0 fixed 0 broke 0
+  N40|decel|1.0|sweep              92/100 et 76.1  sl 0/0 473/522  set 100.0  wrong-flagged 70/12/70 of 70  drop: et - none 100.0 fixed 0 broke 0
+
+Separation by R_set (N, kind, fraction):
+  N20|chord_to_tent|0.25         no
+  N20|chord_to_tent|0.5          yes
+  N20|chord_to_tent|0.75         yes
+  N20|chord_to_tent|1.0          yes
+  N20|chord_to_sector|0.25       no
+  N20|chord_to_sector|0.5        no
+  N20|chord_to_sector|0.75       yes
+  N20|chord_to_sector|1.0        yes
+  N20|chord_to_sweep|0.25        no
+  N20|chord_to_sweep|0.5         no
+  N20|chord_to_sweep|0.75        yes
+  N20|chord_to_sweep|1.0         yes
+  N20|route_to_tent|0.25         no
+  N20|route_to_tent|0.5          no
+  N20|route_to_tent|0.75         yes
+  N20|route_to_tent|1.0          yes
+  N20|route_to_sector|0.25       no
+  N20|route_to_sector|0.5        no
+  N20|route_to_sector|0.75       no
+  N20|route_to_sector|1.0        yes
+  N20|route_to_sweep|0.25        no
+  N20|route_to_sweep|0.5         yes
+  N20|route_to_sweep|0.75        yes
+  N20|route_to_sweep|1.0         yes
+  N20|chord_random|0.25          no
+  N20|chord_random|0.5           yes
+  N20|chord_random|0.75          yes
+  N20|chord_random|1.0           yes
+  N20|route_random|0.25          no
+  N20|route_random|0.5           no
+  N20|route_random|0.75          yes
+  N20|route_random|1.0           yes
+  N20|decel|0.25                 no
+  N20|decel|0.5                  no
+  N20|decel|0.75                 no
+  N20|decel|1.0                  yes
+  N40|chord_to_tent|0.25         no
+  N40|chord_to_tent|0.5          yes
+  N40|chord_to_tent|0.75         yes
+  N40|chord_to_tent|1.0          yes
+  N40|chord_to_sector|0.25       no
+  N40|chord_to_sector|0.5        no
+  N40|chord_to_sector|0.75       yes
+  N40|chord_to_sector|1.0        yes
+  N40|chord_to_sweep|0.25        no
+  N40|chord_to_sweep|0.5         yes
+  N40|chord_to_sweep|0.75        yes
+  N40|chord_to_sweep|1.0         yes
+  N40|route_to_tent|0.25         no
+  N40|route_to_tent|0.5          yes
+  N40|route_to_tent|0.75         yes
+  N40|route_to_tent|1.0          yes
+  N40|route_to_sector|0.25       no
+  N40|route_to_sector|0.5        no
+  N40|route_to_sector|0.75       yes
+  N40|route_to_sector|1.0        yes
+  N40|route_to_sweep|0.25        no
+  N40|route_to_sweep|0.5         yes
+  N40|route_to_sweep|0.75        yes
+  N40|route_to_sweep|1.0         yes
+  N40|chord_random|0.25          no
+  N40|chord_random|0.5           yes
+  N40|chord_random|0.75          yes
+  N40|chord_random|1.0           yes
+  N40|route_random|0.25          no
+  N40|route_random|0.5           yes
+  N40|route_random|0.75          yes
+  N40|route_random|1.0           yes
+  N40|decel|0.25                 no
+  N40|decel|0.5                  no
+  N40|decel|0.75                 no
+  N40|decel|1.0                  yes
+
+Kind separated at N (50, 75 and 100% all 'yes'):
+  chord_to_tent|N20        True
+  chord_to_sector|N20      False
+  chord_to_sweep|N20       False
+  route_to_tent|N20        False
+  route_to_sector|N20      False
+  route_to_sweep|N20       True
+  chord_random|N20         True
+  route_random|N20         False
+  decel|N20                False
+  chord_to_tent|N40        True
+  chord_to_sector|N40      False
+  chord_to_sweep|N40       True
+  route_to_tent|N40        True
+  route_to_sector|N40      False
+  route_to_sweep|N40       True
+  chord_random|N40         True
+  route_random|N40         True
+  decel|N40                False
+
+OVERALL (every kind separated at both N): False
+wall 901.2 s (process)

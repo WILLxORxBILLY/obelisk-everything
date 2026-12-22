@@ -1,0 +1,60 @@
+/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/../07-formal/toolchain/lean-4.34.0-darwin_aarch64/bin/lean: OK
+Lean (version 4.34.0, arm64-apple-darwin24.6.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/Certificate.lean:26:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/Certificate.lean:39:50: warning: Variable name `hq0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hq0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/Certificate.lean:41:41: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [requiredCost, gap, Real.exp_neg, div_eq_mul_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/Certificate.lean:54:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/Certificate.lean:76:2: warning: Try `simp at hone` instead of `simpa using hone`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/Certificate.lean:94:38: warning: Variable name `hp0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+@gap_pos : ∀ {q0 k : ℝ}, 0 < q0 → ∀ (t : ℝ), 0 < gap q0 k t
+gap_hasDerivAt : ∀ (q0 k t : ℝ), HasDerivAt (gap q0 k) (-k * gap q0 k t) t
+@gap_tendsto_zero : ∀ {q0 k : ℝ}, 0 < k → Tendsto (gap q0 k) atTop (𝓝 0)
+requiredCost_gap_identity : ∀ (c q0 k t : ℝ), q0 ≠ 0 → requiredCost c (gap q0 k t) = c / q0 * Real.exp (k * t)
+requiredCost_gap_hasDerivAt : ∀ (c q0 k t : ℝ),
+  q0 ≠ 0 → HasDerivAt (fun s => requiredCost c (gap q0 k s)) (k * requiredCost c (gap q0 k t)) t
+gap_integrableOn_Ioi : ∀ (q0 a : ℝ) {k : ℝ}, 0 < k → IntegrableOn (gap q0 k) (Ioi a) volume
+@exp_growth_not_integrableOn_Ioi : ∀ {k : ℝ}, 0 < k → ¬IntegrableOn (fun t => Real.exp (k * t)) (Ioi 0) volume
+@bayes_odds_identity : ∀ {p sensitivity falsePositive : ℝ},
+  0 < p →
+    p < 1 →
+      0 < sensitivity →
+        0 < falsePositive →
+          have posterior := p * sensitivity / (p * sensitivity + (1 - p) * falsePositive);
+          posterior / (1 - posterior) = p / (1 - p) * (sensitivity / falsePositive)
+@odds_threshold_iff : ∀ {p τ : ℝ}, 0 ≤ p → p < 1 → 0 ≤ τ → (τ ≤ p / (1 - p) ↔ τ / (1 + τ) ≤ p)
+@ae_subset_iff_all_inter_measure_le : ∀ {α : Type u_1} [inst : MeasurableSpace α] (μ : Measure α) (s t : Set α),
+  s ≤ᵐ[μ] t ↔ ∀ (u : Set α), μ (u ∩ s) ≤ μ (u ∩ t)
+'ObeliskContinuous.gap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.gap_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.gap_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.requiredCost_gap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.requiredCost_gap_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.gap_integrableOn_Ioi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.exp_growth_not_integrableOn_Ioi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.bayes_odds_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.odds_threshold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.ae_subset_iff_all_inter_measure_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+VERIFIER_EXIT=0

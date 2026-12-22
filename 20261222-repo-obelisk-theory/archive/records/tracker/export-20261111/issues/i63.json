@@ -1,0 +1,30 @@
+{
+  "author": "claude",
+  "body": "From #62's review (F2) and #57/#60: claims_register.py check compares the committed register byte for byte with a rebuild and so prints 'stale' on every input while the register carries hand notes and the carriers carry dated notes; check_all's register/check lane therefore fails on every run and the new lanes' catches show only per lane. A rebuild is forbidden (#48, #60: the builder would mint approved rows with recorder text Will never approved). Task (ratchet, after the builder question is settled or as a lane change): make the lane use check --statements (text-pinned snapshot, #57) as its pass criterion, or report 'stale' as a known state distinct from FAIL, with the builder's minting behaviour listed as the reason a rebuild stays forbidden; starscream review. Not started.\n\nDone when: check_all exits 0 at HEAD with the variable set, fails on a planted statement edit, review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793298000000,
+  "labels": [
+    "checks",
+    "carriers"
+  ],
+  "note": "2026-10-27: STARTED (ratchet, with #68) at 675e1b2.",
+  "note2": "2026-10-27: FINISHED (ratchet, with #68), committed by the head: the register lane now runs check --statements against the pinned snapshot plus check --citations, and labels plain check's 'stale' as a known state with its reason (hand notes, carrier notes, build forbidden until #48); snapshot re-pinned at ec4d19c (57 entries, wedges), pinned in two places with a consistency test. Planted statement edit and forged citation fail the lane; overall check_all exit is 2 only because lanes needing runtimes absent on this machine report unavailable. Starscream review dispatched (with #68).",
+  "note3": "2026-10-27: REVIEWED with #68 (pass with changes, 7): the lane passes on statements + citations at HEAD and fails on a planted statement edit or forged citation; 'unavailable' for the core-python, worlds, viewer and context lanes is honest (runtimes absent). M1 applies here: the known 'stale' state must depend on a pinned register hash. Owner applying.",
+  "note4": "2026-10-27: M1 applied (77c3751): the 'stale' known state is accepted only while the register's sha256 equals the pinned value (two places, consistency test), so any register edit fails the lane until re-pinned with a reason; forgeries in supersedes / successor_approval and a hand edit citing nothing now fail. check_all: register PASS, register/check KNOWN, exit 2 only from absent runtimes. Recheck dispatched.",
+  "note5": "2026-10-27: RECHECK pass. Standing: the register lane passes on the statement snapshot plus citations, and accepts plain check's 'stale' only while the register's sha256 equals the pinned value; any register edit, forged citation or planted statement fails the lane; overall check_all exit is 2 here only because the core-python, worlds, viewer and context runtimes are absent. Merge on Will's word with #68.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 63,
+  "owner": "ratchet",
+  "priority": "p3",
+  "refs": [
+    "#62",
+    "#57",
+    "#60",
+    "#48"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "check_all's register/check lane fails on every run because the committed register is 'stale' by design (hand notes, amended carrier lines, pointer rows); decide how that lane should treat a merely stale register so the overall exit can be green without a rebuild",
+  "updatedAt": 1793569000000
+}

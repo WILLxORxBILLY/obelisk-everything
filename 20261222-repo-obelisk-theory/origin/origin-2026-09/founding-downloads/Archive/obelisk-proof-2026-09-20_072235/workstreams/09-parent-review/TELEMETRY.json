@@ -1,0 +1,100 @@
+{
+  "worker": "09-parent-review",
+  "task": "Adversarial review of PARENT_ALLOCATION_THEOREM.md and executed parent checks",
+  "observed_start_local": "2026-09-20T07:33:35-05:00",
+  "observed_start_utc": "2026-09-20T12:33:35Z",
+  "observed_end_local": "2026-09-20T07:37:45-05:00",
+  "observed_end_utc": "2026-09-20T12:37:45Z",
+  "observed_wall_seconds": 250,
+  "budget": {
+    "type": "instruction-level wall-clock and soft token target; not provider-enforced",
+    "wall_minutes": 35,
+    "soft_token_target": 25000,
+    "diagnostic_cutoff_minutes": 28,
+    "diagnostic_cutoff_observable_fraction": 0.8,
+    "diagnostic_triggered": false,
+    "diagnostic_trigger_reason": null
+  },
+  "token_counts": {
+    "input": null,
+    "output": null,
+    "total": null,
+    "availability": "Provider token counters were not exposed to this worker."
+  },
+  "commands": [
+    {
+      "command": "date -u ... && date ...",
+      "workdir": "/Users/founder",
+      "exit_code": 0,
+      "purpose": "Record observed start timestamps"
+    },
+    {
+      "command": "python3 -m py_compile parent_dynamics_checks.py && python3 -c/read-json equivalent",
+      "workdir": "/Users/founder/exports/obelisk-proof-2026-09-20_072235",
+      "exit_code": 0,
+      "purpose": "Syntax-check parent checker and verify JSON status/count consistency without rerunning the state-writing checker"
+    },
+    {
+      "command": "python3 independent_checks.py",
+      "workdir": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/09-parent-review",
+      "exit_code": 0,
+      "purpose": "Run independent cone, limit, initial-flow, and cumulative-work checks"
+    },
+    {
+      "command": "date -u ... && date ...",
+      "workdir": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/09-parent-review",
+      "exit_code": 0,
+      "purpose": "Record provisional end timestamps"
+    },
+    {
+      "command": "python3 verification snippet",
+      "workdir": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/09-parent-review",
+      "exit_code": 0,
+      "purpose": "Parse telemetry/check JSON and verify REPORT contains every P0-P6 verdict and required sections"
+    },
+    {
+      "command": "date -u ... && date ...",
+      "workdir": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/09-parent-review",
+      "exit_code": 0,
+      "purpose": "Record final observed end timestamps"
+    }
+  ],
+  "artifacts_written": [
+    "workstreams/09-parent-review/REPORT.md",
+    "workstreams/09-parent-review/TELEMETRY.json",
+    "workstreams/09-parent-review/independent_checks.py",
+    "workstreams/09-parent-review/independent_checks.json"
+  ],
+  "proof_obligations": {
+    "proved_or_certified": [
+      "P0 homothetic residual-volume identity and strict nesting for a compact convex solid cone",
+      "P1 unique logistic optimizer and comparative statics",
+      "P2 positive invariance, finite-time nonattainment, and global continuation",
+      "P3 asymptotic limit for r>0 and r<=0, including beta=0 allocation floor",
+      "P4 existence, strictness, and uniqueness of the growth-to-decay turn",
+      "P5 no sign reversal for nonstationary locally-Lipschitz autonomous scalar ODE solutions",
+      "P6 instantaneous productive power identity"
+    ],
+    "refuted_or_repaired": [
+      "Literal identification of log(q0/q1) with cumulative productive work along the executed inward dynamics; exact correction adds the positive reopening integral",
+      "Description of beta=0 types as non-maximizing; they exactly optimize but are zero-sensitivity types"
+    ],
+    "open": [
+      "Empirical validity and calibration",
+      "General belief-to-surface dynamics outside the chosen conditional model",
+      "School-boundary identification",
+      "Proof-assistant certification"
+    ]
+  },
+  "verification": {
+    "parent_json_declared_check_groups": 17,
+    "parent_json_actual_checks": 17,
+    "parent_json_all_passed": true,
+    "independent_checks": 5,
+    "independent_checks_all_passed": true,
+    "independent_work_identity_residual": 3.9968028886505635e-15,
+    "independent_counterexample_work_gap": 0.3376263443811163
+  },
+  "blockers": [],
+  "scope_compliance": "Only files under the assigned workstreams/09-parent-review directory were deliberately created or modified; parent proof/check artifacts were read but not rewritten or re-executed."
+}

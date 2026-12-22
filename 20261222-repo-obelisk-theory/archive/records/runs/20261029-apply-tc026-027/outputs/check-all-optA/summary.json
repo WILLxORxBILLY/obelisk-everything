@@ -1,0 +1,349 @@
+{
+  "exit_code": 1,
+  "lanes": {
+    "core-python": {
+      "status": "unavailable",
+      "exit_code": 2
+    },
+    "worlds": {
+      "status": "unavailable",
+      "exit_code": 2
+    },
+    "viewer": {
+      "status": "unavailable",
+      "exit_code": 2
+    },
+    "proofs-structure": {
+      "status": "pass",
+      "exit_code": 0
+    },
+    "register": {
+      "status": "pass",
+      "exit_code": 0
+    },
+    "register-tests": {
+      "status": "pass",
+      "exit_code": 0
+    },
+    "docs": {
+      "status": "fail",
+      "exit_code": 1
+    },
+    "context-offline": {
+      "status": "unavailable",
+      "exit_code": 2
+    }
+  },
+  "checks": [
+    {
+      "lane": "core-python",
+      "check": "runtime",
+      "status": "unavailable",
+      "exit_code": 2,
+      "reason": "see log",
+      "command": [
+        "/Users/agent/.venvs/obelisk/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "\nimport hashlib, importlib.metadata as m, importlib.util, pathlib, sys\nprint(sys.version)\nmissing = []\nif sys.version_info < (3, 12): missing.append('Python >=3.12 required')\ntry: print('obelisk', m.version('obelisk'))\nexcept m.PackageNotFoundError: missing.append('Obelisk is not installed in this interpreter')\nif missing:\n    print('; '.join(missing)); sys.exit(2)\nspec = importlib.util.find_spec('obelisk')\nif spec is None: print('Obelisk module unavailable'); sys.exit(2)\ninstalled = pathlib.Path(spec.origin).parent\nsource = pathlib.Path(sys.argv[1])\nfor p in source.rglob('*.py'):\n    target = installed / p.relative_to(source)\n    if not target.is_file() or hashlib.sha256(p.read_bytes()).digest() != hashlib.sha256(target.read_bytes()).digest():\n        print('Installed source differs from checkout:', p.relative_to(source)); sys.exit(2)\nimport obelisk\nprint('Installed Python source matches checkout:', installed)\n",
+        "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/package/src/obelisk"
+      ],
+      "log": "core-python-runtime.log"
+    },
+    {
+      "lane": "core-python",
+      "check": "tests",
+      "status": "unavailable",
+      "exit_code": null,
+      "reason": "prerequisite not ready (see probe logs) (not executed)",
+      "command": null,
+      "log": null
+    },
+    {
+      "lane": "worlds",
+      "check": "dependencies",
+      "status": "pass",
+      "exit_code": 0,
+      "reason": "completed",
+      "command": [
+        "/Users/agent/.venvs/obelisk/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "\nimport importlib.metadata as m, importlib.util, re, sys\nfor name, low, high in [('numpy', (2, 0), (3, 0)), ('scipy', (1, 14), (2, 0))]:\n    if importlib.util.find_spec(name) is None:\n        print('Missing [worlds] dependency:', name); sys.exit(2)\n    version = m.version(name)\n    parts = tuple(int(x) for x in re.match(r'^(\\d+)\\.(\\d+)', version).groups())\n    if not low <= parts < high:\n        print('Unsupported [worlds] dependency:', name, version); sys.exit(2)\n    print(name, version)\nimport numpy, scipy\n"
+      ],
+      "log": "worlds-dependencies.log"
+    },
+    {
+      "lane": "worlds",
+      "check": "tests",
+      "status": "unavailable",
+      "exit_code": null,
+      "reason": "prerequisite not ready (see probe logs) (not executed)",
+      "command": null,
+      "log": null
+    },
+    {
+      "lane": "viewer",
+      "check": "node",
+      "status": "pass",
+      "exit_code": 0,
+      "reason": "completed",
+      "command": [
+        "/opt/homebrew/bin/node",
+        "-e",
+        "console.log(process.version); process.exit(Number(process.versions.node.split('.')[0]) >= 22 ? 0 : 2)"
+      ],
+      "log": "viewer-node.log"
+    },
+    {
+      "lane": "viewer",
+      "check": "auditor",
+      "status": "pass",
+      "exit_code": 0,
+      "reason": "completed",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-I",
+        "-B",
+        "-c",
+        "\nimport pathlib, sys, unittest\nfolder, *patterns = sys.argv[1:]\nsuite = unittest.TestSuite()\nfor pattern in patterns:\n    selected = unittest.defaultTestLoader.discover(folder, pattern=pattern)\n    if not selected.countTestCases():\n        raise RuntimeError('No tests matched: ' + pattern)\n    suite.addTests(selected)\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nsys.exit(0 if result.wasSuccessful() and result.testsRun and not result.skipped else 1)\n",
+        "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/package/viewer/tests",
+        "test_*.py"
+      ],
+      "log": "viewer-auditor.log"
+    },
+    {
+      "lane": "viewer",
+      "check": "entry",
+      "status": "pass",
+      "exit_code": 0,
+      "reason": "completed",
+      "command": [
+        "/opt/homebrew/bin/node",
+        "--test",
+        "tests/entry.test.mjs"
+      ],
+      "log": "viewer-entry.log"
+    },
+    {
+      "lane": "viewer",
+      "check": "reading",
+      "status": "unavailable",
+      "exit_code": null,
+      "reason": "prerequisite not ready (see probe logs) (not executed)",
+      "command": null,
+      "log": null
+    },
+    {
+      "lane": "viewer",
+      "check": "build",
+      "status": "unavailable",
+      "exit_code": null,
+      "reason": "missing local Node dependencies; no install attempted (not executed)",
+      "command": null,
+      "log": null
+    },
+    {
+      "lane": "proofs-structure",
+      "check": "check",
+      "status": "pass",
+      "exit_code": 0,
+      "reason": "completed",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-I",
+        "-B",
+        "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/.github/scripts/check_proofs.py"
+      ],
+      "log": "proofs-structure-check.log"
+    },
+    {
+      "lane": "proofs-structure",
+      "check": "guards",
+      "status": "pass",
+      "exit_code": 0,
+      "reason": "completed",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-I",
+        "-B",
+        "-c",
+        "\nimport pathlib, sys, unittest\nfolder, *patterns = sys.argv[1:]\nsuite = unittest.TestSuite()\nfor pattern in patterns:\n    selected = unittest.defaultTestLoader.discover(folder, pattern=pattern)\n    if not selected.countTestCases():\n        raise RuntimeError('No tests matched: ' + pattern)\n    suite.addTests(selected)\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nsys.exit(0 if result.wasSuccessful() and result.testsRun and not result.skipped else 1)\n",
+        "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/.github/scripts",
+        "test_check_proofs.py",
+        "test_package_workflow.py",
+        "test_check_all.py"
+      ],
+      "log": "proofs-structure-guards.log"
+    },
+    {
+      "lane": "register",
+      "check": "statements",
+      "status": "pass",
+      "exit_code": 1,
+      "reason": "known differences: 59, matching the pinned snapshot (differences sha256 bd8e4ff038c4...)",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-I",
+        "-B",
+        "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/.github/scripts/claims_register.py",
+        "check",
+        "--statements"
+      ],
+      "log": "register-statements.log"
+    },
+    {
+      "lane": "register",
+      "check": "citations",
+      "status": "pass",
+      "exit_code": 0,
+      "reason": "completed",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-I",
+        "-B",
+        "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/.github/scripts/claims_register.py",
+        "check",
+        "--citations"
+      ],
+      "log": "register-citations.log"
+    },
+    {
+      "lane": "register",
+      "check": "check",
+      "status": "known",
+      "exit_code": 1,
+      "reason": "KNOWN STATE, not a pass of plain check: register stale, accepted because the register file is byte-identical to the pinned sha256 586b3f8ac46101f10e2b5d34fa0d57d8f3fc6027550e792c27b8194b5b7bbb6d, the statement snapshot matches and every citation resolves; at that pin the staleness is hand notes (tc_applied, tc_note) the builder never writes and carrier lines with dated notes, which the builder refuses (tracker #68); build forbidden until tracker #48",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-I",
+        "-B",
+        "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/.github/scripts/claims_register.py",
+        "check"
+      ],
+      "log": "register-check.log"
+    },
+    {
+      "lane": "register-tests",
+      "check": "unittest",
+      "status": "pass",
+      "exit_code": 0,
+      "reason": "completed",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-I",
+        "-B",
+        "-c",
+        "\nimport json, pathlib, sys, unittest\nfolder, pattern, config = sys.argv[1], sys.argv[2], json.loads(sys.argv[3])\nsuite = unittest.defaultTestLoader.discover(folder, pattern=pattern)\noutcomes = {}\nclass Result(unittest.TextTestResult):\n    def addSuccess(self, test):\n        super().addSuccess(test); outcomes[test.id()] = ('pass', None)\n    def addFailure(self, test, err):\n        super().addFailure(test, err); outcomes[test.id()] = ('failure', f'{err[0].__name__}: {err[1]}')\n    def addError(self, test, err):\n        super().addError(test, err); outcomes[test.id()] = ('error', f'{err[0].__name__}: {err[1]}')\n    def addSkip(self, test, reason):\n        super().addSkip(test, reason); outcomes[test.id()] = ('skip', reason)\n    def addExpectedFailure(self, test, err):\n        super().addExpectedFailure(test, err); outcomes[test.id()] = ('expected-failure', None)\n    def addUnexpectedSuccess(self, test):\n        super().addUnexpectedSuccess(test); outcomes[test.id()] = ('unexpected-success', None)\n    def addSubTest(self, test, subtest, err):\n        # A failing subtest suppresses its parent's addSuccess; record it under its own id (never a known name).\n        super().addSubTest(test, subtest, err)\n        if err is not None:\n            kind = 'failure' if issubclass(err[0], test.failureException) else 'error'\n            outcomes[subtest.id()] = (kind, f'{err[0].__name__}: {err[1]}')\nresult = unittest.TextTestRunner(verbosity=2, resultclass=Result).run(suite)\ncounted = sum(1 for kind, _ in outcomes.values() if kind in ('failure', 'error'))\nif counted != len(result.failures) + len(result.errors):\n    print('UNEXPECTED: failures and errors not all attributed:', counted, len(result.failures), len(result.errors))\n    sys.exit(1)\ntree = (pathlib.Path(folder).resolve().parents[1] / config['external_tree'])\ntree_absent = not tree.exists()\nexternal_text = 'FileNotFoundError: ' + str(FileNotFoundError(2, 'No such file or directory', str(tree)))\nknown, external, unexpected, recovered = [], [], [], []\nfor name, (kind, text) in sorted(outcomes.items()):\n    if kind == 'pass':\n        if name in config['known_failures'] or name in config['known_external_errors']:\n            recovered.append(name)\n    elif kind == 'failure' and config['known_failures'].get(name) == text:\n        known.append(name)\n    elif kind == 'error' and tree_absent and name in config['known_external_errors'] and text == external_text:\n        external.append(name)\n    else:\n        unexpected.append((name, kind, text))\nfor cls in config['required_classes']:\n    ran = [n for n in outcomes if n.rsplit('.', 1)[0] == cls]\n    if not ran:\n        unexpected.append((cls, 'missing', 'required class ran no tests'))\nfor name in config.get('required_tests', []):  # a non-pass outcome is already unexpected above\n    if name not in outcomes:\n        unexpected.append((name, 'missing', 'required pin test did not run'))\nmissing = sorted(set(config['known_failures']) - set(outcomes)) + sorted(set(config['known_external_errors']) - set(outcomes))\npassed = sum(1 for kind, _ in outcomes.values() if kind == 'pass')\nprint(f'register tests: {len(outcomes)} run, {passed} passed, {len(known)} known failures, '\n      f'{len(external)} known external errors ({config[\"external_tree\"]} absent: {tree_absent}), '\n      f'{len(unexpected)} unexpected')\nfor name in recovered: print('NOTE: known failure now passes:', name)\nfor name in missing: print('NOTE: known failure no longer exists:', name)\nfor name, kind, text in unexpected: print('UNEXPECTED:', kind, name, '--', repr(text))\nsys.exit(0 if passed and not unexpected else 1)\n",
+        "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/.github/scripts",
+        "test_claims_register.py",
+        "{\"known_failures\": {\"test_claims_register.RepositoryRegisterTests.test_committed_register_is_current\": \"AssertionError: 1 != 0 : theory/CLAIMS.jsonl is stale: run python3 .github/scripts/claims_register.py build\\n\", \"test_claims_register.RepositoryRegisterTests.test_every_claim_map_id_has_a_row_or_a_reason\": \"AssertionError: False is not true : cells\"}, \"external_tree\": \"../experiments/register\", \"known_external_errors\": [\"test_claims_register.FixtureTests.test_build_is_deterministic\", \"test_claims_register.FixtureTests.test_changed_carrier_makes_register_stale\", \"test_claims_register.FixtureTests.test_changed_claim_gets_new_id_and_old_id_retires\", \"test_claims_register.FixtureTests.test_claim_map_id_without_binding_fails\", \"test_claims_register.FixtureTests.test_cp_proof_status_span_uses_w015_only_for_both_sentences\", \"test_claims_register.FixtureTests.test_cp_span_carrier_drift_and_duplicate_match_fail_closed\", \"test_claims_register.FixtureTests.test_fixture_copy_passes\", \"test_claims_register.FixtureTests.test_invalid_cp_span_bindings_fail_closed\", \"test_claims_register.FixtureTests.test_line_only_ref_to_split_cp_block_is_rejected\", \"test_claims_register.FixtureTests.test_missing_header_field_fails\", \"test_claims_register.FixtureTests.test_quote_must_be_verbatim\", \"test_claims_register.FixtureTests.test_record_header_index_links_and_reuse\", \"test_claims_register.FixtureTests.test_section_without_approval_binding_fails\", \"test_claims_register.FixtureTests.test_session_ruling_on_unknown_id_fails\", \"test_claims_register.FixtureTests.test_session_rulings_approve_reject_revise\", \"test_claims_register.FixtureTests.test_unknown_explicit_rules_approval_is_rejected\", \"test_claims_register.FixtureTests.test_unmatched_cp_span_fails_without_rewriting_register\"], \"required_classes\": [\"test_claims_register.StatementCheckRepositoryTests\", \"test_claims_register.StatementCheckFixtureTests\"], \"required_tests\": [\"test_claims_register.StatementCheckRepositoryTests.test_current_repository_matches_the_pinned_snapshot\", \"test_claims_register.StatementCheckRepositoryTests.test_statement_check_never_changes_the_committed_register\", \"test_claims_register.StatementCheckFixtureTests.test_fixture_copy_matches_the_snapshot\", \"test_claims_register.StatementCheckRepositoryTests.test_scratch_rebuild_refuses_the_noted_lines\", \"test_claims_register.StatementCheckRepositoryTests.test_build_refuses_and_writes_nothing\", \"test_claims_register.StatementCheckRepositoryTests.test_repository_citations_resolve\", \"test_claims_register.StatementCheckFixtureTests.test_forged_citations_fail\", \"test_claims_register.StatementCheckRepositoryTests.test_committed_register_matches_the_pinned_hash\", \"test_claims_register.StatementCheckFixtureTests.test_reviewers_forged_builder_field_keys_fail\", \"test_claims_register.StatementCheckFixtureTests.test_reviewers_planted_notes_are_refused\"]}"
+      ],
+      "log": "register-tests-unittest.log"
+    },
+    {
+      "lane": "docs",
+      "check": "guards",
+      "status": "pass",
+      "exit_code": 0,
+      "reason": "completed",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-I",
+        "-B",
+        "-c",
+        "\nimport pathlib, sys, unittest\nfolder, *patterns = sys.argv[1:]\nsuite = unittest.TestSuite()\nfor pattern in patterns:\n    selected = unittest.defaultTestLoader.discover(folder, pattern=pattern)\n    if not selected.countTestCases():\n        raise RuntimeError('No tests matched: ' + pattern)\n    suite.addTests(selected)\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nsys.exit(0 if result.wasSuccessful() and result.testsRun and not result.skipped else 1)\n",
+        "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/.github/scripts",
+        "test_check_docs.py"
+      ],
+      "log": "docs-guards.log"
+    },
+    {
+      "lane": "docs",
+      "check": "scope",
+      "status": "pass",
+      "exit_code": 0,
+      "reason": "completed",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-I",
+        "-B",
+        "-c",
+        "\nimport json, pathlib, shutil, subprocess, sys\nif shutil.which('git') is None:\n    print('Git is required for document enumeration'); sys.exit(2)\nroot = pathlib.Path(sys.argv[1]).resolve()\ngit_root = pathlib.Path(subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], cwd=root, text=True).strip()).resolve()\nscope = json.loads((root / '.github/scripts/program_scope.json').read_text())\nmissing = []\nfor prefix in scope['external']:\n    path = (root / prefix).resolve()\n    if not path.is_relative_to(git_root):\n        missing.append(prefix + ': external document scope outside this Git worktree')\n    elif not path.exists():\n        missing.append(prefix + ': missing external document input')\nprint('\\n'.join(missing) if missing else 'Full document scope is available')\nsys.exit(2 if missing else 0)\n",
+        "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011"
+      ],
+      "log": "docs-scope.log"
+    },
+    {
+      "lane": "docs",
+      "check": "links",
+      "status": "pass",
+      "exit_code": 0,
+      "reason": "completed",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-I",
+        "-B",
+        "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/.github/scripts/check_docs.py"
+      ],
+      "log": "docs-links.log"
+    },
+    {
+      "lane": "docs",
+      "check": "render-guards",
+      "status": "fail",
+      "exit_code": 1,
+      "reason": "see log",
+      "command": [
+        "/opt/homebrew/bin/node",
+        "--test",
+        "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/.github/scripts/test_proof_status_correction.mjs",
+        "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/.github/scripts/test_research.mjs",
+        "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/.github/scripts/test_state_clarifications.mjs"
+      ],
+      "log": "docs-render-guards.log"
+    },
+    {
+      "lane": "docs",
+      "check": "render",
+      "status": "fail",
+      "exit_code": 1,
+      "reason": "see log",
+      "command": [
+        "/opt/homebrew/bin/node",
+        "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/.github/scripts/check_research.mjs"
+      ],
+      "log": "docs-render.log"
+    },
+    {
+      "lane": "context-offline",
+      "check": "sdk",
+      "status": "unavailable",
+      "exit_code": null,
+      "reason": "[Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/tools/context/.venv/bin/python'",
+      "command": [
+        "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/tools/context/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "\nimport importlib.util, sys\nmissing = []\nfor name in ('context.dev', 'httpx'):\n    try: found = importlib.util.find_spec(name)\n    except ModuleNotFoundError: found = None\n    if found is None: missing.append(name)\nprint('Missing SDK dependencies:', missing)\nsys.exit(2 if missing else 0)\n"
+      ],
+      "log": "context-offline-sdk.log"
+    },
+    {
+      "lane": "context-offline",
+      "check": "tests",
+      "status": "unavailable",
+      "exit_code": null,
+      "reason": "prerequisite not ready (see probe logs) (not executed)",
+      "command": null,
+      "log": null
+    }
+  ],
+  "skipped": [],
+  "known": [
+    "register/check: KNOWN STATE, not a pass of plain check: register stale, accepted because the register file is byte-identical to the pinned sha256 586b3f8ac46101f10e2b5d34fa0d57d8f3fc6027550e792c27b8194b5b7bbb6d, the statement snapshot matches and every citation resolves; at that pin the staleness is hand notes (tc_applied, tc_note) the builder never writes and carrier lines with dated notes, which the builder refuses (tracker #68); build forbidden until tracker #48"
+  ]
+}

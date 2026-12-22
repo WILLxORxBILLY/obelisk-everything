@@ -1,0 +1,30 @@
+{
+  "author": "claude",
+  "body": "From #52 item 2: the real-motion scope's 'not lone' rule (about 30 degrees, SCOPE section 4) was taken from #30's meeting threshold, not from an interaction bound; the audit's probe found a neighbour at 45 degrees shifts a cell's one-window end by up to 0.038 (3.8 times the W-032 bar; up to 0.70 of the smallest separation between drawings' predictions), 0.013 at 75 degrees, with the package's interaction angle 49-170 degrees on the reader's grid. On real text every writer on one subject is a cell in the same space, so 'lone cells only' (W-035) needs a rule. Task (ratchet): with the package's multi-cell gradient, map the displacement of a cell's one-window end (interval 0.25, W-030 rule, speed law gradient) caused by one neighbour, over angle (15-180 degrees), the neighbour's height and departure, and the cell's own, under tent, sector, sweep; find the angle beyond which the displacement is below 0.01 and below 0.003 for every (height, departure) on the reader's grid; report where the effect differs between drawings. Then a one-page proposed loneness rule (displacement bound, not a fixed angle) for quintus-prime to take into the next scope revision. Run folder records/runs/20261027-neighbour-map/. Synthetic only; W-030 scope quoted; nothing adopted; no package change.\n\nDone when: map and rule written, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793282000000,
+  "labels": [
+    "experiment",
+    "software"
+  ],
+  "note": "2026-10-27: STARTED (ratchet, second instance) at 9b75045; predictions and script committed before the run (92e818c). Design accepted: a cheap screen of every grid point (first-step pull change times the window) plus targeted full runs (a full map would be about 100 CPU-hours); two named departure conversions (0.10 and 0.25 cone units per level), neither selected; landed-neighbour control floor about 1e-4. Run started (25-min cap, 3 workers).",
+  "note3": "2026-10-27: FINISHED stage 1 (ratchet), committed by the head at 07f5bb7 (26 min, cap hit on the last stage). A second stand at 45 degrees shifts a lone stand's predicted place by up to 0.05 (departure step 0.10) or 0.10 (step 0.25); at 90 degrees 0.015/0.022; at 120 degrees 0.003/0.0075; zero only beyond the wedges (52-170 degrees). The scope's 30-degree rule misses shifts of 0.015-0.07 under the tent between 30 and 90 degrees. Thresholds settled for tent and sector (below 0.01 beyond 120 degrees; below 0.003 only at 180); sweep not settled (the screen overestimates it 2-50x; 214 points unrun). The drawings differ: shifts rank tent > sweep > sector at most points, differ by up to 0.021 at 90 degrees, and grow with height under tent/sweep but peak at equal heights under the sector. Proposed loneness rule: wedge-clearance test (exact) else predicted shift under every drawing/conversion below 0.3 of the bar. N6 miss corrected (first-step Euler rule, not a 'tiny step'). Stage 2 (settle the sweep, finish the quadrature check) running.",
+  "note4": "2026-10-27: stage 2 (not pre-declared; completes the unrun points) committed at aa3ee52: the sweep's thresholds settled (below 0.01 from 90 degrees at conversion 0.10 and 120 at 0.25; below 0.003 from 120 under both), quadrature check holds at all four points, 604 full runs with the screen never underestimating (observed, not proven; it overestimates the sweep up to 70x). Starscream review dispatched (both stages).",
+  "note5": "2026-10-27: REVIEWED (6472d69; pass with changes, 6): 15 full runs and the wedge arithmetic (51.7-169.6 degrees) reproduce; thresholds survive 107 extra runs; the N6 correction right. Major: 'the screen never underestimated' held only for runs chosen by large screen value; a neighbour inside the cell's region (screen 0, never run) moves the cell up to 0.057 once uncovered during the window; the screen undershoots at 15-30 degrees (up to 6.3x sweep); the rule's cheap form would pass such cases. Errata applied (685e956): the predicted shift is always a full run with all present cells, a covered neighbour counts as present, the screen only orders runs; thresholds unaffected (every threshold angle is 60 degrees or more, where no cell is covered); largest shifts are lower bounds. Recheck dispatched.",
+  "note6": "2026-10-27: RECHECK pass with changes (1: the reviewer's own count, 20 of 28 covered-neighbour runs moved and 8 gave zero), applied by the head. Standing result: a second stand at 45 degrees shifts a lone stand's predicted place by at least 0.05-0.10 (by conversion), about 0.02 at 90 degrees, under 0.01 at 120; thresholds for all three drawings settled at 60 degrees and above; the cheap screen is not an upper bound at 15-30 degrees or for covered neighbours (which move the cell up to 0.057 once uncovered during the window); the proposed loneness rule uses a full run with every present cell, a covered neighbour counting as present. Merge on Will's word.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 56,
+  "owner": "ratchet",
+  "priority": "p2",
+  "refs": [
+    "#52",
+    "#43",
+    "#30",
+    "W-035"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Neighbour effect on a 'lone' cell: map the one-window displacement against angle, height and departure under each drawing, and propose a loneness rule as a displacement bound below the bar",
+  "updatedAt": 1793569000000
+}

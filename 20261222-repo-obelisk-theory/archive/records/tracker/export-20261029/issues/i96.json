@@ -1,0 +1,34 @@
+{
+  "author": "claude",
+  "body": "Will (W-046): 'Restore the missing line so the second reader sees exactly the boilerplate the first reader saw, re-review the changed plan, then start the gate again from scratch.' Cause (DIAGNOSIS.md, #95): the first Sonnet session's settings fetch saved a per-model value that drops the environment block's token-budget line in Claude Code 2.1.311; the Sonnet template (captured before the fetch) has the line; every later Sonnet call lacked it. Two deliverables, one issue: (a) quintus-prime: Amendment v4.0 appended to records/runs/20261028-first-real-check/PROTOCOL.md, superseding v3.0 for the replicate: everything of v3.0 as reviewed (v3.2) carried over by reference, plus the settings value on the command (totalTokensReminder padded-countdown, which the code takes ahead of the server's setting) and what it restores; the existing Sonnet template kept (it holds the line) and the gate's first call checked against it; a masked diff of any mismatching key kept in the call record (e-mail, cwd, home masked and asserted absent); the capture script logging usage; the stopped first gate run kept as gate_log-run1-stopped.jsonl and its call counted with the capture call (CALLS_SPENT 2 of 1,078); its own exact in-force line and guard conditions; predictions94.md unchanged with a note on what the stop changes; A4.W for Will. (b) ratchet: the script changes (reader_call.command settings; request_check masked diff; capture usage; inforce copy for v4.0; runloop counting the stopped run; moving the stopped outputs aside; tests), re-pinned. Starscream reviews both; errata; recheck; the head commits in force; then the gate under #95.\n\nDone when: Amendment v4.0 and the scripts are reviewed and committed in force; the gate restarts under #95; head merges on Will's word.",
+  "branch": "claude/obelisk-head-2-a53011",
+  "comments": 0,
+  "createdAt": 1793620000000,
+  "id": "i96",
+  "labels": [
+    "protocol",
+    "in-force",
+    "real-text",
+    "software"
+  ],
+  "note": "2026-10-28 23h: opened by the head on W-046. STARTED (quintus-prime and ratchet in parallel; separate files).",
+  "note2": "2026-10-29 00h: Amendment v4.0 written (quintus-prime) and committed NOT IN FORCE at 608a049; REVIEWED (starscream, review96.md at 118900b) PASS WITH CHANGES, 4 minor + 6 notes (the old-guard claim wrong; drop the key-move exception; two files missing from the closed list; A4.W states the inferred cause as fact; pin the budget figure). Head accepted all, including the budget pin [head's judgement]; errata v4.1 in progress; ratchet's script changes in progress (the six stopped-run files move in the script commit).",
+  "note3": "2026-10-29 01h: errata v4.1 (393d98f); RECHECK (starscream) PASS WITH CHANGES: R1 the head's commits 118900b and 393d98f had carried ratchet's staged moves of the six stopped-run files before the script commit, against v4.1's order (recorded in A4.4 as v4.2, nothing reverted, no call made); N1 hash typo; N2 pin_inputs.py listed. v4.2 at 4e963eb is the reviewed text. Next: ratchet writes the pins into inforce.py, the script commit, its review, the in-force commit, the gate.",
+  "note4": "2026-10-29 02h: scripts committed at 863d9cd (ratchet; 106 tests; settings string with both keys; masked diff; v4.0 guard); REVIEWED (starscream) PASS WITH CHANGES, 2 minor + 1 note (a v4.3 paragraph for three items beyond the text; the masked diff could keep an e-mail's local part written apart; a stale docstring); v4.3 text applied by the head at c16dc53 (the reviewed text). Ratchet's final pass: pins reset to c16dc53, the local-part withhold, the docstring; then the reviewer's diff confirmation, the in-force commit, the gate.",
+  "note5": "2026-10-29 03h: scripts' final pass at 92e418d; diff confirmation GO (starscream); IN FORCE at a8577b5 (the v4.0 block's first line only; reviewed state c16dc53; A4.W given to Will verbatim beforehand). The restored template matched on every gate call: the setting works.",
+  "note6": "2026-10-28: the gate under v4.0 ran to its G0 outcome (FAIL, one anchor; every call matched the restored template, so the setting did its job); Will accepted the failure (W-047, 91cc9fd); predictions96.md row a (the restored line matches) YES. Nothing further runs under this amendment.",
+  "note7": "2026-10-28: CLOSED with merge 2: main ca300ff -> 13afad7 on W-048.",
+  "num": 96,
+  "owner": "quintus-prime (amendment) / ratchet (scripts)",
+  "priority": "p0",
+  "refs": [
+    "#95",
+    "#94",
+    "W-046",
+    "W-045"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Reissue of the second-reader amendment (Amendment v4.0) on W-046: the token-budget line restored by a settings value on the run command so R2's harness boilerplate equals R1's; a masked diff kept on any request mismatch; the guard re-pointed; the stopped first gate run kept and counted; then the gate from scratch",
+  "updatedAt": 1793620000000
+}

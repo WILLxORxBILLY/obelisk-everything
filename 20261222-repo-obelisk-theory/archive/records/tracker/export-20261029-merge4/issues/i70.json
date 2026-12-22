@@ -1,0 +1,27 @@
+{
+  "author": "claude",
+  "body": "Found by the #66 review (records/runs/20261027-lean-wedges/review.md): check_proofs.py still passes if a #print axioms line is deleted from a check/*Axioms.lean report, so a declaration could silently drop out of the axiom check. Task (ratchet): make check_proofs require, for every declaration the claim map lists for a module, a matching #print axioms line in that module's check file (and no extra), with a test that deleting one line fails. Not started.\n\nDone when: check_proofs fails on a deleted line and passes at HEAD, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793304000000,
+  "labels": [
+    "checks",
+    "lean"
+  ],
+  "note": "2026-10-27: STARTED (ratchet, third instance) at 1904238.",
+  "note2": "2026-10-27: FINISHED (ratchet), committed by the head: check_proofs now requires a print-axioms line for every claim-listed declaration of a module with a check file, and every line to name a declaration of that module (names resolved with namespaces from the Lean source; 738 of 739 lines resolve); 21 pre-existing gaps pinned as a shrink-only exception list (12 in the locked Interior report; 8 closable in added reports: Aperture apertureA; CircleSegment segA, baseCap, volume_baseCap; Lipschitz relDepPlace, F, L; RelDeparture segA_eq_aOf; one cross-module line, volume_room in ConsequencesAxioms); deleted or stray lines fail; 27 tests OK; PASS at HEAD. Closing the 8 gaps is a follow-up for alpha-trion. Starscream review dispatched.",
+  "note3": "2026-10-27: REVIEWED (3aecd5e; pass with changes, 3 low); errata applied (874ab12: the 18 covered modules are a fixed list that can only grow, a lost or unlisted report fails; the 21 exceptions pinned by identity in a test; wording); RECHECK pass with one stale line, fixed by the head. Follow-up for alpha-trion: close the 8 closable gaps in the added reports (Aperture apertureA; CircleSegment segA, baseCap, volume_baseCap; Lipschitz relDepPlace, F, L; RelDeparture segA_eq_aOf) and the cross-module volume_room line. Merge on Will's word.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 70,
+  "owner": "ratchet",
+  "priority": "p3",
+  "refs": [
+    "#66",
+    "#51",
+    "#59"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "check_proofs.py passes when a '#print axioms' line is deleted from an axiom report; require every declaration in the claim map's list to have its axiom line",
+  "updatedAt": 1793569000000
+}

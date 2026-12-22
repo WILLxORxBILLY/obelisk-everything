@@ -1,0 +1,118 @@
+tracker #73 check73: predictions.md criteria applied to results73.json
+gates {'base': True, 'e1': True} interpretable True cut None
+
+P1-P3. Offsets: timed error and no-answer change against base, per (truth, N); wrong-wins; leans
+  a+0.005  size 0.005 max |timed err change| +0.0 pts; max |no-answer change| +0.0 pts; wrong wins never; wrong named {'tent->sweep': 8}
+  a-0.005  size 0.005 max |timed err change| +0.6 pts; max |no-answer change| +0.0 pts; wrong wins never; wrong named {'tent->sweep': 9}
+  a+0.01   size 0.01  max |timed err change| -0.6 pts; max |no-answer change| +0.0 pts; wrong wins never; wrong named {'tent->sweep': 7}
+  a-0.01   size 0.01  max |timed err change| +0.6 pts; max |no-answer change| +0.0 pts; wrong wins never; wrong named {'tent->sweep': 9}
+  a+0.02   size 0.02  max |timed err change| -0.6 pts; max |no-answer change| +0.0 pts; wrong wins never; wrong named {'tent->sweep': 7}
+  a-0.02   size 0.02  max |timed err change| +0.0 pts; max |no-answer change| +0.0 pts; wrong wins never; wrong named {'tent->sweep': 8}
+  a+0.05   size 0.05  max |timed err change| -1.7 pts; max |no-answer change| +0.0 pts; wrong wins never; wrong named {'tent->sweep': 5}
+  a-0.05   size 0.05  max |timed err change| +0.0 pts; max |no-answer change| +1.0 pts; wrong wins never; wrong named {'tent->sweep': 8}
+  b+0.005  size 0.005 max |timed err change| -0.6 pts; max |no-answer change| +0.0 pts; wrong wins never; wrong named {'tent->sweep': 7}
+  b-0.005  size 0.005 max |timed err change| +0.6 pts; max |no-answer change| +0.0 pts; wrong wins never; wrong named {'tent->sweep': 9}
+  b+0.01   size 0.01  max |timed err change| +0.0 pts; max |no-answer change| +0.0 pts; wrong wins never; wrong named {'tent->sweep': 8}
+  b-0.01   size 0.01  max |timed err change| -1.1 pts; max |no-answer change| +0.0 pts; wrong wins never; wrong named {'tent->sweep': 6}
+  b+0.02   size 0.02  max |timed err change| +0.6 pts; max |no-answer change| +0.0 pts; wrong wins never; wrong named {'tent->sweep': 9}
+  b-0.02   size 0.02  max |timed err change| -1.1 pts; max |no-answer change| +0.0 pts; wrong wins never; wrong named {'tent->sweep': 6}
+  b+0.05   size 0.05  max |timed err change| +5.1 pts; max |no-answer change| +0.0 pts; wrong wins never; wrong named {'tent->sweep': 18}
+  b-0.05   size 0.05  max |timed err change| -1.1 pts; max |no-answer change| +0.5 pts; wrong wins never; wrong named {'tent->sweep': 6}
+  c+0.005  size 0.005 max |timed err change| -0.6 pts; max |no-answer change| +0.0 pts; wrong wins never; wrong named {'tent->sweep': 7}
+  c-0.005  size 0.005 max |timed err change| +0.0 pts; max |no-answer change| +0.0 pts; wrong wins never; wrong named {'tent->sweep': 8}
+  c+0.01   size 0.01  max |timed err change| +0.0 pts; max |no-answer change| +0.0 pts; wrong wins never; wrong named {'tent->sweep': 8}
+  c-0.01   size 0.01  max |timed err change| -1.1 pts; max |no-answer change| +0.0 pts; wrong wins never; wrong named {'tent->sweep': 6}
+  c+0.02   size 0.02  max |timed err change| +1.1 pts; max |no-answer change| +0.0 pts; wrong wins never; wrong named {'tent->sweep': 10}
+  c-0.02   size 0.02  max |timed err change| -2.2 pts; max |no-answer change| +0.0 pts; wrong wins never; wrong named {'tent->sweep': 4}
+  c+0.05   size 0.05  max |timed err change| +3.9 pts; max |no-answer change| +0.0 pts; wrong wins never; wrong named {'tent->sweep': 16}
+  c-0.05   size 0.05  max |timed err change| -1.7 pts; max |no-answer change| +1.0 pts; wrong wins never; wrong named {'tent->sector': 1, 'tent->sweep': 4}
+
+P4. Extra wrong batches over base in offset rows, by (truth -> named)
+  {'tent->sweep': 24, 'tent->sector': 1}; inside the tent-sweep pair 24/25 = 96% (held if >= 80%)
+
+P5. Factors: per truth, wrong/right per N and the drawing wrong answers lean to
+  d_dx0.8   tent: 161/0W 98/0W 50/0W lean sweep | sector: 71/118 32/68 16/34 lean tent | sweep: 0/200 0/100 0/50 lean - | no-answer change (N10 t/se/sw, N20, N40) +8.5 +2.5 +0.0 +1.0 +0.0 +0.0 +0.0 +0.0 +0.0
+  d_dx0.9   tent: 97/76W 48/51 22/28 lean sweep | sector: 3/190 1/99 0/50 lean tent | sweep: 0/200 0/100 0/50 lean - | no-answer change (N10 t/se/sw, N20, N40) +2.5 +0.5 +0.0 +0.0 +0.0 +0.0 +0.0 +0.0 +0.0
+  d_dx1.1   tent: 7/177 0/100 0/50 lean sector | sector: 0/195 0/100 0/50 lean - | sweep: 39/161 5/95 2/48 lean tent | no-answer change (N10 t/se/sw, N20, N40) -3.0 -0.5 +0.0 -1.0 +0.0 +0.0 +0.0 +0.0 +0.0
+  d_dx1.25  tent: 128/56W 74/26W 41/9W lean sector | sector: 1/195 0/100 0/50 lean tent | sweep: 200/0W 100/0W 50/0W lean tent | no-answer change (N10 t/se/sw, N20, N40) -3.0 -1.0 +0.0 -1.0 +0.0 +0.0 +0.0 +0.0 +0.0
+  d_hx0.8   tent: 122/41W 75/22W 41/9W lean sector | sector: 0/193 0/100 0/50 lean - | sweep: 200/0W 100/0W 50/0W lean tent | no-answer change (N10 t/se/sw, N20, N40) +7.5 +0.5 +0.0 +2.0 +0.0 +0.0 +0.0 +0.0 +0.0
+  d_hx0.9   tent: 14/162 5/94 0/50 lean sector | sector: 0/193 0/100 0/50 lean - | sweep: 32/168 4/96 1/49 lean tent | no-answer change (N10 t/se/sw, N20, N40) +1.0 +0.5 +0.0 +0.0 +0.0 +0.0 +0.0 +0.0 +0.0
+  d_hx1.1   tent: 47/134 18/82 5/45 lean sweep | sector: 2/192 0/100 0/50 lean tent | sweep: 0/200 0/100 0/50 lean - | no-answer change (N10 t/se/sw, N20, N40) -1.5 +0.0 +0.0 -1.0 +0.0 +0.0 +0.0 +0.0 +0.0
+  d_hx1.25  tent: 168/13W 99/1W 50/0W lean sweep | sector: 43/151 18/82 3/47 lean tent | sweep: 0/200 0/100 0/50 lean - | no-answer change (N10 t/se/sw, N20, N40) -1.5 +0.0 +0.0 -1.0 +0.0 +0.0 +0.0 +0.0 +0.0
+
+P7. Reader B = same: maximum 'any' rate over every distortion and N (held if <= 6%)
+  3.3% at e1 N40
+
+P8. Offsets: 'any' rate per option (clean / mirror / indep, and the mean of same and mirror)
+  a+0.005  N10 35.2/96.0/55.0 (avg 49.2); N20 79.0/100.0/52.0 (avg 51.0); N40 98.0/100.0/44.0 (avg 50.0)
+  a-0.005  N10 32.8/96.0/50.5 (avg 49.2); N20 69.3/100.0/54.0 (avg 51.0); N40 97.3/100.0/42.0 (avg 50.0)
+  a+0.01   N10 96.0/100.0/51.0 (avg 51.2); N20 100.0/100.0/60.0 (avg 51.0); N40 100.0/100.0/48.0 (avg 50.0)
+  a-0.01   N10 95.5/100.0/50.5 (avg 51.2); N20 100.0/100.0/53.0 (avg 51.0); N40 100.0/100.0/58.0 (avg 50.0)
+  a+0.02   N10 100.0/100.0/52.0 (avg 51.2); N20 100.0/100.0/48.0 (avg 51.0); N40 100.0/100.0/44.0 (avg 50.0)
+  a-0.02   N10 100.0/100.0/51.0 (avg 51.2); N20 100.0/100.0/44.0 (avg 51.0); N40 100.0/100.0/48.0 (avg 50.0)
+  a+0.05   N10 100.0/100.0/51.0 (avg 51.2); N20 100.0/100.0/50.0 (avg 51.0); N40 100.0/100.0/46.0 (avg 50.0)
+  a-0.05   N10 100.0/100.0/54.0 (avg 51.2); N20 100.0/100.0/51.0 (avg 51.0); N40 100.0/100.0/46.0 (avg 50.0)
+  b+0.005  N10 32.5/94.5/45.5 (avg 48.5); N20 69.0/100.0/43.0 (avg 51.0); N40 100.0/100.0/46.0 (avg 50.0)
+  b-0.005  N10 33.5/96.5/47.5 (avg 49.5); N20 69.0/100.0/43.0 (avg 51.0); N40 96.0/100.0/54.0 (avg 50.0)
+  b+0.01   N10 94.5/100.0/52.0 (avg 51.2); N20 100.0/100.0/53.0 (avg 51.0); N40 100.0/100.0/44.0 (avg 50.0)
+  b-0.01   N10 96.5/100.0/47.5 (avg 51.2); N20 100.0/100.0/49.0 (avg 51.0); N40 100.0/100.0/50.0 (avg 50.0)
+  b+0.02   N10 100.0/100.0/54.0 (avg 51.2); N20 100.0/100.0/55.0 (avg 51.0); N40 100.0/100.0/48.0 (avg 50.0)
+  b-0.02   N10 100.0/100.0/49.0 (avg 51.2); N20 100.0/100.0/48.0 (avg 51.0); N40 100.0/100.0/48.0 (avg 50.0)
+  b+0.05   N10 100.0/100.0/48.0 (avg 51.2); N20 100.0/100.0/55.0 (avg 51.0); N40 100.0/100.0/46.0 (avg 50.0)
+  b-0.05   N10 100.0/100.0/46.0 (avg 51.2); N20 100.0/100.0/61.0 (avg 51.0); N40 100.0/100.0/44.0 (avg 50.0)
+  c+0.005  N10 56.5/100.0/51.5 (avg 51.2); N20 97.0/100.0/50.0 (avg 51.0); N40 100.0/100.0/56.0 (avg 50.0)
+  c-0.005  N10 55.0/100.0/43.0 (avg 51.2); N20 92.0/100.0/55.0 (avg 51.0); N40 100.0/100.0/64.0 (avg 50.0)
+  c+0.01   N10 100.0/100.0/54.5 (avg 51.2); N20 100.0/100.0/58.0 (avg 51.0); N40 100.0/100.0/54.0 (avg 50.0)
+  c-0.01   N10 100.0/100.0/44.0 (avg 51.2); N20 100.0/100.0/44.0 (avg 51.0); N40 100.0/100.0/56.0 (avg 50.0)
+  c+0.02   N10 100.0/100.0/48.0 (avg 51.2); N20 100.0/100.0/45.0 (avg 51.0); N40 100.0/100.0/42.0 (avg 50.0)
+  c-0.02   N10 100.0/100.0/53.5 (avg 51.2); N20 100.0/100.0/55.0 (avg 51.0); N40 100.0/100.0/56.0 (avg 50.0)
+  c+0.05   N10 100.0/100.0/50.0 (avg 51.2); N20 100.0/100.0/48.0 (avg 51.0); N40 100.0/100.0/56.0 (avg 50.0)
+  c-0.05   N10 100.0/100.0/50.5 (avg 51.2); N20 100.0/100.0/54.0 (avg 51.0); N40 100.0/100.0/48.0 (avg 50.0)
+  misses: c+0.005 N10 clean 56.5% outside 15-50; c+0.005 N20 clean 97.0% outside 50-85; c-0.005 N10 clean 55.0% outside 15-50; c-0.005 N20 clean 92.0% outside 50-85; c-0.005 N40 indep 64.0% vs mean(same, mirror) 50.0%
+
+P9. Factors: 'any' rate clean / mirror (held if >= 99%) and indep (held if 35-65%)
+  d_dx0.8   N10 100/100/49.0; N20 100/100/49.0; N40 100/100/60.0
+  d_dx0.9   N10 100/100/48.5; N20 100/100/58.0; N40 100/100/48.0
+  d_dx1.1   N10 100/100/54.5; N20 100/100/48.0; N40 100/100/60.0
+  d_dx1.25  N10 100/100/51.5; N20 100/100/53.0; N40 100/100/48.0
+  d_hx0.8   N10 100/100/53.0; N20 100/100/51.0; N40 100/100/64.0
+  d_hx0.9   N10 100/100/51.0; N20 100/100/47.0; N40 100/100/44.0
+  d_hx1.1   N10 100/100/47.0; N20 100/100/46.0; N40 100/100/44.0
+  d_hx1.25  N10 100/100/48.0; N20 100/100/51.0; N40 100/100/52.0
+  misses: none
+
+P10. Rounding: 'any' rate per option (held if <= 8%), and per truth for the largest
+  e1 N10: clean 2.3% (per truth [5, 3, 6]; T1h,T1d [6, 8]); same 0.3% (per truth [0, 2, 0]; T1h,T1d [0, 1]); mirror 4.7% (per truth [12, 4, 12]; T1h,T1d [9, 19]); indep 4.7% (per truth [4, 9, 15]; T1h,T1d [14, 12])
+  e1 N20: clean 1.3% (per truth [0, 2, 2]; T1h,T1d [1, 3]); same 1.3% (per truth [1, 1, 2]; T1h,T1d [1, 2]); mirror 3.3% (per truth [3, 1, 6]; T1h,T1d [1, 9]); indep 4.3% (per truth [0, 5, 8]; T1h,T1d [4, 9])
+  e1 N40: clean 1.3% (per truth [0, 1, 1]; T1h,T1d [1, 1]); same 3.3% (per truth [1, 1, 3]; T1h,T1d [2, 3]); mirror 6.0% (per truth [2, 0, 7]; T1h,T1d [0, 9]); indep 2.7% (per truth [0, 1, 3]; T1h,T1d [0, 4])
+  e2 N10: clean 1.2% (per truth [2, 1, 4]; T1h,T1d [6, 1]); same 0.2% (per truth [0, 1, 0]; T1h,T1d [0, 0]); mirror 4.2% (per truth [7, 3, 15]; T1h,T1d [9, 16]); indep 5.5% (per truth [10, 5, 18]; T1h,T1d [6, 27])
+  e2 N20: clean 0.7% (per truth [0, 0, 2]; T1h,T1d [1, 1]); same 0.7% (per truth [1, 0, 1]; T1h,T1d [1, 1]); mirror 5.3% (per truth [2, 0, 14]; T1h,T1d [1, 15]); indep 5.0% (per truth [3, 2, 10]; T1h,T1d [2, 13])
+  e2 N40: clean 0.7% (per truth [0, 0, 1]; T1h,T1d [1, 0]); same 2.7% (per truth [2, 0, 2]; T1h,T1d [2, 2]); mirror 19.3% (per truth [7, 1, 21]; T1h,T1d [0, 29]); indep 8.7% (per truth [4, 1, 8]; T1h,T1d [1, 12])
+
+P11. The scope's trend tests T2h, T2d: maximum single-test rate per family (offsets held if <= 6%; factors and rounding held if <= 15%)
+  family a: max 0.0% at None; over the line: none
+  family b: max 0.0% at None; over the line: none
+  family c: max 0.0% at None; over the line: none
+  family d: max 24.0% at ('d_dx1.25', 40, 'mirror', 'T2d'); over the line: ['d_dx0.8 N40 mirror T2d 21.3%', 'd_dx1.25 N40 clean T2d 16.0%', 'd_dx1.25 N40 mirror T2d 24.0%', 'd_hx1.25 N40 mirror T2h 15.3%']
+  family e: max 0.3% at ('e1', 10, 'indep', 'T2d'); over the line: none
+
+P12. Control (pooled over truths; the three truths are identical because the noise keys are truth-free)
+  N10 B clean      T1h 14.5% T1d 2.0% T2h 0.0% T2d 0.0% any 16.0% T3h 59.5% T3d 1.0%
+  N10 B same_drift T1h 0.5% T1d 2.0% T2h 0.0% T2d 0.0% any 2.5% T3h 1.0% T3d 1.0%
+  N20 B clean      T1h 31.0% T1d 1.0% T2h 0.0% T2d 0.0% any 31.0% T3h 96.0% T3d 1.0%
+  N20 B same_drift T1h 1.0% T1d 1.0% T2h 0.0% T2d 0.0% any 2.0% T3h 1.0% T3d 1.0%
+  N40 B clean      T1h 62.0% T1d 0.0% T2h 0.0% T2d 0.0% any 62.0% T3h 100.0% T3d 0.0%
+  N40 B same_drift T1h 0.0% T1d 0.0% T2h 0.0% T2d 0.0% any 0.0% T3h 4.0% T3d 0.0%
+
+P13. Factors: wrong-and-undetected / wrong, per option
+  d_dx0.8   N10 wrong 232: clean 0 mirror 0 same 228 indep 116 (50%); N20 wrong 130: clean 0 mirror 0 same 128 indep 66 (51%); N40 wrong 66: clean 0 mirror 0 same 66 indep 26 (39%)
+  d_dx0.9   N10 wrong 100: clean 0 mirror 0 same 96 indep 52 (52%); N20 wrong 49: clean 0 mirror 0 same 48 indep 16 (33%); N40 wrong 22: clean 0 mirror 0 same 22 indep 14 (64%)
+  d_dx1.1   N10 wrong 46: clean 0 mirror 0 same 45 indep 20 (43%); N20 wrong 5: clean 0 mirror 0 same 5 indep 1 (20%); N40 wrong 2: clean 0 mirror 0 same 2 indep 0 (0%)
+  d_dx1.25  N10 wrong 329: clean 0 mirror 0 same 320 indep 160 (49%); N20 wrong 174: clean 0 mirror 0 same 170 indep 80 (46%); N40 wrong 91: clean 0 mirror 0 same 91 indep 47 (52%)
+  d_hx0.8   N10 wrong 322: clean 0 mirror 0 same 315 indep 156 (48%); N20 wrong 175: clean 0 mirror 0 same 172 indep 83 (47%); N40 wrong 91: clean 0 mirror 0 same 91 indep 32 (35%)
+  d_hx0.9   N10 wrong 46: clean 0 mirror 0 same 46 indep 21 (46%); N20 wrong 9: clean 0 mirror 0 same 9 indep 6 (67%); N40 wrong 1: clean 0 mirror 0 same 1 indep 1 (100%)
+  d_hx1.1   N10 wrong 49: clean 0 mirror 0 same 46 indep 23 (47%); N20 wrong 18: clean 0 mirror 0 same 18 indep 11 (61%); N40 wrong 5: clean 0 mirror 0 same 5 indep 3 (60%)
+  d_hx1.25  N10 wrong 211: clean 0 mirror 0 same 205 indep 117 (55%); N20 wrong 117: clean 0 mirror 0 same 115 indep 57 (49%); N40 wrong 53: clean 0 mirror 0 same 53 indep 26 (49%)
+
+Noise sharing across truths (design fact): offset rows whose per-truth detection counts are equal
+  282/288 (reader A's and B's blur keys do not depend on the truth, so A - B is the same under each truth except where a clip differs)

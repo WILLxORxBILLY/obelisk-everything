@@ -1,0 +1,30 @@
+{
+  "author": "claude",
+  "body": "WeekFacts.lean §7 states NeverRaises/ContainsTargets in general form and proves the equivalence and the sweep's straight-down instance only. Task (alpha-trion): prove, for the tent and the sector, the straight-down instance (NeverRaises X (· ∈ slab) downTargets) or its containment form, or record exactly where each fails with a counterexample; instantiate #31 T3 (never-raises-the-gap equivalent to containment) for the three drawings where WeekFacts already has the drawings; no sorry, no new axiom, kernel axioms only. New module or append to WeekFacts.lean (one writer); check/ axioms file updated. Run folder records/runs/20261027-lean-drawings/ (RESULTS.md, logs). Claim-map registration by the head afterwards (#33 convention).\n\nDone when: lake build green, axioms file names only propext/Classical.choice/Quot.sound, RESULTS.md states each fact proved or refuted with the Lean name, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793245000000,
+  "labels": [
+    "lean",
+    "theory"
+  ],
+  "note": "2026-10-27: STARTED (alpha-trion) at 0ddb202.",
+  "note2": "2026-10-27: FINISHED (alpha-trion), committed by the head at 7708f8a: Obelisk/NeverRaisesInstances.lean builds, 114-declaration axiom report clean, no sorry. Proved: NeighbourSeparates for tent, sector, sweep (so §7's equivalence applies to all three: never-raises iff contains-targets, #31 T3); straight-down iff vertical instances; pull never-raises for tent and sweep; tent and sweep depth-derivative formulas (formulas only). Refuted with explicit witnesses: straight-down never-raises for the tent and the sector (cell (2,0,1/2), neighbour (2.1,0,1/2), lowered to the floor); pull never-raises for the sector. Not attempted: sector Omega', rest of #31 T1, T4. Registration (claim map, bindings, reproduce.sh, WeekFacts docstrings) in progress by the owner; starscream review dispatched.",
+  "note3": "2026-10-27: registration committed by the head at e78b461 (claim map entry never-raises-instances, status proved, 45 declarations; bindings unapproved; reproduce.sh step; week-facts entries and WeekFacts comments updated, statements unchanged; check_proofs PASS). Review of the module (7708f8a) still running; the registration gets a recheck after it.",
+  "note4": "2026-10-27: REVIEWED (a52ddd9; pass with changes, 6): build from a clean export of 7708f8a succeeds, 114 declarations on kernel axioms only, no sorry, WeekFacts diff empty; refutation witnesses checked by hand; NeighbourSeparates covers every move with slab targets; pullTargets is #10's move; equivalences match #31 T3 with three encoding differences noted (volumes not gaps; any finite slab arrangement; slab cells rather than outside-the-cone cells, confirmed harmless for straight-down and pull). Findings, all RESULTS.md wording: 'the surviving shape is what decides it' overclaims; admissibility wider than the rulings; W-031 not quoted verbatim; §1 not in plain words; header stale; two cosmetic. Owner applying.",
+  "note5": "2026-10-27: errata 1-6 applied and committed (280ae5b); claim-map wording kept identical in JSON and md; check_proofs PASS. Recheck of errata and registration dispatched.",
+  "note6": "2026-10-27: RECHECK pass: all six findings closed; registration correct (45 declarations exist with stated kinds; inventory matches; JSON and md identical; WeekFacts code identical with comments stripped; compiles; axiom reports 114/114 and 62/62 kernel-only; bindings unapproved; reproduce.sh step correct; check_proofs rejects three bad inputs). Head changed 'review pending' to the review pass identically in both claim-map files; check_proofs PASS. Deferred: sweepForm_deriv docstring 'above the floor' (comment-only Lean edit, later). Merge on Will's word.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 42,
+  "owner": "alpha-trion",
+  "priority": "p2",
+  "refs": [
+    "#31",
+    "#33",
+    "theory/proofs/lean/Obelisk/WeekFacts.lean"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Lean: per-drawing straight-down and containment facts (tent, sector, sweep) in the §7 general form; #31 T3 equivalences instantiated",
+  "updatedAt": 1793569000000
+}

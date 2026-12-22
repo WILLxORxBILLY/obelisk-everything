@@ -1,0 +1,27 @@
+{
+  "author": "claude",
+  "body": "Will carried a hand-over from the measurement session (a worker session started 2026-11-11 on how to test the theory and what to measure) to the session e13cf057, as pasted text that the worker session had drafted for him to carry (no typed words of his own beside it). The note is outside the repository: ~/Library/Application Support/Claude/side-session-notes/local_69566bbe-4ce4-4275-a62b-bc41d3e9d094/measurement-pass-20261111/HANDOVER.md. Everything in it is a worker session's findings; nothing in it is adopted.\n\nAsked, in order: (1) read the note and four named files; (2) check the headline result the cheapest way (two commands) and say whether the verdict reproduces and what it is worth; (3) say where the repository is out of step with what that session found, and which of its five observations Will should look at; (4) change nothing in the theory text, the panel brief, the rules or main without his word; bring proposals and put questions one at a time; (5) present nothing from the note's unsettled list as settled.\n\nDone when: the checks are run and reported; the out-of-step places are listed with what would be proposed for each; Will has the findings; and each proposal he says yes to is either done under its own issue or struck. Nothing here changes a record, the panel brief or the theory text.",
+  "branch": "claude/session-e13cf057-20261111 (run folder records/runs/20261112-measurement-handover-intake/)",
+  "comments": 0,
+  "createdAt": 1794529100000,
+  "labels": [
+    "research",
+    "record",
+    "for-will"
+  ],
+  "note_closed": "2026-11-13: CLOSED with the merge: main fast-forwarded ed6ac21c -> 0340fabd (this session's branch claude/session-e13cf057-20261111, 21 commits) and pushed to GitHub (the neworigin remote, obelisk-theory, a private repository) on Will's pasted direction \"Run the final check suite (`make check` / document & research checks), fast-forward merge this branch onto `main`, and push `main` to origin.\" (ledger dec-20261113-open-arrival-share-merge-and-push-pasted; a paste). Before the merge: reproduce.sh rebuilt all 71 modules outside the core build and ran every axiom report, only the three standard axioms, nothing downloaded; check_proofs and check_docs passed in a fresh clone of 0340fabd; the research check passed in the clone and the working tree; make check passed in the working tree after the one-file size exemption on his answer \"Exempt that one file\" (ledger row 320). The statement check still fails with its known differences (tracker #48). The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-13 UTC for steps 1 to 3 (session e13cf057): commit 203ce248 on claude/session-e13cf057-20261111, run folder records/runs/20261112-measurement-handover-intake/ (brief, RESULTS, the reruns' output, a crude reader of the session's own). The rain-plot verdict reproduces: the hand-over's two commands pass and print the saved result line for line; an independent crude reader gives index -0.10 from the dry run's plateau and +0.18 from the wet run's own first step. Read as: solid as a demonstration that such a test can be run and can fail; real but narrow as evidence against the plain rest curve of C-045 item 1; little weight on the theory, whose records name no such application. Out of step: the broad lines 'Nothing has been tested on real records' (panel brief line 114, formal statement line 195, the STATUS summary), not the sentence the hand-over named; C-040's design note (an instance was piloted and closed, the design was not); C-045's known-law note and tests bullet. Seven proposals listed in RESULTS section 5; none acted on. No record, panel brief or theory text changed. Not independently reviewed. Not on main, not pushed. Ledger row 301 (the pasted prompt, recorded as a paste) is uncommitted in the shared working tree beside another session's uncommitted rows.",
+  "note_reviewed": "REVIEWED 2026-11-13 by starscream at a541c995 plus the then-untracked draft notes (records/runs/20261112-measurement-handover-intake/review.md): pass with changes, 13 findings. It reran the hand-over's two commands and the session's crude reader with identical output. Material: the intake carried 'rules fixed first' flatly (four rules were fitted to the table's layout afterwards, in an order that rests on the worker session's word); the hand-over's 'about 32 predicted, about 1 observed' belongs to 80 experiments, not the 55 behind the index (on the 55: about 41 and about -5); 'the fast-settling plots' is wrong for this test, and 41 of the 55 fail the plan's guard against a first run still creeping upward. The session's own reading was corrected on five points (dated note under RESULTS section 2, commit d8524175). Its reading of which panel-brief line is out of step, and 'an instance closed, not the design' for C-040, were confirmed.",
+  "note_started": "STARTED 2026-11-12 by session e13cf057 on Will's pasted hand-over prompt.",
+  "num": 197,
+  "owner": "session e13cf057",
+  "priority": "p1",
+  "refs": [
+    160,
+    159
+  ],
+  "reviewer": "starscream (not yet run); every change to the panel brief, the records or the theory text is Will's to say",
+  "status": "done",
+  "title": "Take in the measurement session's hand-over: check its rain-plot result, and list where the repository is out of step with it",
+  "updatedAt": 1794536600000
+}

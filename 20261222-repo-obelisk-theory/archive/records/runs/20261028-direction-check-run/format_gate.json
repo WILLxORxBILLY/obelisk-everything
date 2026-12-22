@@ -1,0 +1,382 @@
+{
+ "tracker": "#92 (computing #93)",
+ "pass": true,
+ "hashes": {
+  "format_gate.py sha256": "465b90f39fede9d23d30c597737374c4edc7ea451118871879d320309353597e",
+  "stepclass88.py sha256": "96b93c650566d1f519449ca7928a498c7d8eb994d9d40740229ee82ddfcbb9d6",
+  "blinding_check.py sha256": "4edce43ef43c23b74687ffa5eadee4dac58c8b5ad6f4367c857563d733dd8a9d",
+  "blind.py sha256": "c9d685bb730723445eb9b49952cf16161179f616f7ec19b05d281231541ff4b2",
+  "word": "549f3ea",
+  "HEAD": "98ac14029a7eb658afb99367a961bd2db8ff6575",
+  "records/runs/20261028-direction-check-run/paragraphs.jsonl sha256": "7cf93ddff0240acd97bb58aa5577b9668aed2618a96b9bf3505b9f19d92961b9",
+  "records/runs/20261028-direction-check-run/blind.py sha256": "c9d685bb730723445eb9b49952cf16161179f616f7ec19b05d281231541ff4b2",
+  "records/runs/20261028-direction-check-run/spelling_map.json sha256": "180e5b3866ca952658e1eef290ee1277e5e327b7f6443187d0297f119cd9e782",
+  "records/runs/20261028-direction-check-run/blinding_check.py sha256": "4edce43ef43c23b74687ffa5eadee4dac58c8b5ad6f4367c857563d733dd8a9d",
+  "records/runs/20261028-first-real-check/runs85.json sha256": "c3f0612eb8041369b6064b501eaa4533f495417d73bab74b0ad7e85a7677863e",
+  "records/runs/20261027-corpus-count/corpus-metadata.json sha256": "0f6d08b556f1554b7c78758d6b7d5e72f071201a2eb14c4f2495214ca91fc760"
+ },
+ "side_auc": 0.6491645954156311,
+ "axes": {
+  "D1": {
+   "+": {
+    "pooled": "NO COUNT",
+    "counts": "W=60 M=3 C=1 V=2",
+    "W_all": 61,
+    "W_unavailable": 1,
+    "per_side": {
+     "defender": [
+      "NO COUNT",
+      "W=43 M=2 C=0 V=2"
+     ],
+     "opponent": [
+      "NO COUNT",
+      "W=17 M=1 C=1 V=0"
+     ]
+    },
+    "without": [
+     "publius (alexander hamilton)",
+     "NO COUNT",
+     "W=27 M=2 C=1 V=1"
+    ]
+   },
+   "-": {
+    "pooled": "NO COUNT",
+    "counts": "W=60 M=3 C=2 V=1",
+    "W_all": 61,
+    "W_unavailable": 1,
+    "per_side": {
+     "defender": [
+      "NO COUNT",
+      "W=43 M=2 C=2 V=0"
+     ],
+     "opponent": [
+      "NO COUNT",
+      "W=17 M=1 C=0 V=1"
+     ]
+    },
+    "without": [
+     "publius (alexander hamilton)",
+     "NO COUNT",
+     "W=27 M=2 C=1 V=1"
+    ]
+   },
+   "M": 3,
+   "falls": 1,
+   "rises": 2,
+   "W": 60,
+   "not_available": 1,
+   "passes": true,
+   "branch": [],
+   "sign": {
+    "pooled": {
+     "n_plus": 29,
+     "n_minus": 31,
+     "zero_dropped": 0,
+     "n": 60,
+     "p": 0.8974218269914305,
+     "warning": false
+    },
+    "defender": {
+     "n_plus": 24,
+     "n_minus": 19,
+     "zero_dropped": 0,
+     "n": 43,
+     "p": 0.542384011856484,
+     "warning": false
+    },
+    "opponent": {
+     "n_plus": 5,
+     "n_minus": 12,
+     "zero_dropped": 0,
+     "n": 17,
+     "p": 0.143463134765625,
+     "warning": false
+    }
+   }
+  },
+  "D2": {
+   "+": {
+    "pooled": "UNDECIDED",
+    "counts": "W=60 M=15 C=7 V=8",
+    "W_all": 61,
+    "W_unavailable": 1,
+    "per_side": {
+     "defender": [
+      "UNDECIDED",
+      "W=43 M=11 C=6 V=5"
+     ],
+     "opponent": [
+      "NO COUNT",
+      "W=17 M=4 C=1 V=3"
+     ]
+    },
+    "without": [
+     "publius (alexander hamilton)",
+     "NO COUNT",
+     "W=27 M=7 C=2 V=5"
+    ]
+   },
+   "-": {
+    "pooled": "UNDECIDED",
+    "counts": "W=60 M=15 C=8 V=7",
+    "W_all": 61,
+    "W_unavailable": 1,
+    "per_side": {
+     "defender": [
+      "UNDECIDED",
+      "W=43 M=11 C=5 V=6"
+     ],
+     "opponent": [
+      "NO COUNT",
+      "W=17 M=4 C=3 V=1"
+     ]
+    },
+    "without": [
+     "publius (alexander hamilton)",
+     "NO COUNT",
+     "W=27 M=7 C=5 V=2"
+    ]
+   },
+   "M": 15,
+   "falls": 7,
+   "rises": 8,
+   "W": 60,
+   "not_available": 1,
+   "passes": true,
+   "branch": [],
+   "sign": {
+    "pooled": {
+     "n_plus": 26,
+     "n_minus": 34,
+     "zero_dropped": 0,
+     "n": 60,
+     "p": 0.36629400670329104,
+     "warning": false
+    },
+    "defender": {
+     "n_plus": 17,
+     "n_minus": 26,
+     "zero_dropped": 0,
+     "n": 43,
+     "p": 0.2220528201560228,
+     "warning": false
+    },
+    "opponent": {
+     "n_plus": 9,
+     "n_minus": 8,
+     "zero_dropped": 0,
+     "n": 17,
+     "p": 1.0,
+     "warning": false
+    }
+   }
+  },
+  "D3": {
+   "+": {
+    "pooled": "UNDECIDED",
+    "counts": "W=60 M=8 C=4 V=4",
+    "W_all": 61,
+    "W_unavailable": 1,
+    "per_side": {
+     "defender": [
+      "NO COUNT",
+      "W=43 M=5 C=4 V=1"
+     ],
+     "opponent": [
+      "NO COUNT",
+      "W=17 M=3 C=0 V=3"
+     ]
+    },
+    "without": [
+     "publius (alexander hamilton)",
+     "NO COUNT",
+     "W=27 M=6 C=2 V=4"
+    ]
+   },
+   "-": {
+    "pooled": "UNDECIDED",
+    "counts": "W=60 M=8 C=4 V=4",
+    "W_all": 61,
+    "W_unavailable": 1,
+    "per_side": {
+     "defender": [
+      "NO COUNT",
+      "W=43 M=5 C=1 V=4"
+     ],
+     "opponent": [
+      "NO COUNT",
+      "W=17 M=3 C=3 V=0"
+     ]
+    },
+    "without": [
+     "publius (alexander hamilton)",
+     "NO COUNT",
+     "W=27 M=6 C=4 V=2"
+    ]
+   },
+   "M": 8,
+   "falls": 4,
+   "rises": 4,
+   "W": 60,
+   "not_available": 1,
+   "passes": true,
+   "branch": [],
+   "sign": {
+    "pooled": {
+     "n_plus": 33,
+     "n_minus": 27,
+     "zero_dropped": 0,
+     "n": 60,
+     "p": 0.5189580031896518,
+     "warning": false
+    },
+    "defender": {
+     "n_plus": 22,
+     "n_minus": 21,
+     "zero_dropped": 0,
+     "n": 43,
+     "p": 1.0,
+     "warning": false
+    },
+    "opponent": {
+     "n_plus": 11,
+     "n_minus": 6,
+     "zero_dropped": 0,
+     "n": 17,
+     "p": 0.332305908203125,
+     "warning": false
+    }
+   }
+  }
+ },
+ "qualifiers": [],
+ "warnings": [],
+ "side_qualified": false,
+ "without_hamilton_qualified": false,
+ "with_would_be_qualified": false,
+ "churn_branch_only": false,
+ "estimator": {
+  "D1": {
+   "s_w": 12.19701689630973,
+   "s_b": 5.14862618185699,
+   "tau_over_s_w": 0.24015595608459975,
+   "units": 66,
+   "units_in_s_b": 66
+  },
+  "D2": {
+   "s_w": 23.460742526364573,
+   "s_b": 9.19178911804808,
+   "tau_over_s_w": 0.1816342794089745,
+   "units": 66,
+   "units_in_s_b": 66
+  },
+  "D3": {
+   "s_w": 9.752129848473793,
+   "s_b": 3.7058793398026975,
+   "tau_over_s_w": 0.15457542495560314,
+   "units": 66,
+   "units_in_s_b": 66
+  }
+ },
+ "d1_moved_windows_feature_split": [
+  {
+   "window": [
+    "brutus",
+    [
+     "brutus-12"
+    ],
+    [
+     "brutus-13"
+    ]
+   ],
+   "delta": -7.017076608279497,
+   "class": -1,
+   "split": {
+    "capitalised": -0.969778599113071,
+    "char:!": 0.0,
+    "char:\"": -0.7717638178509978,
+    "char:'": -2.695642467779436,
+    "char:(": 0.1895537744921839,
+    "char:)": 0.19323073694716725,
+    "char:,": -0.8987948351269242,
+    "char:-": -0.0061868097856395965,
+    "char:.": -0.19473407914118862,
+    "char:;": -0.056947468761263775,
+    "char:?": -0.7473349105179805,
+    "char:[": -0.5293390658211743,
+    "char:]": -0.5293390658211743
+   }
+  },
+  {
+   "window": [
+    "publius (alexander hamilton)",
+    [
+     "federalist-65"
+    ],
+    [
+     "federalist-66"
+    ]
+   ],
+   "delta": 4.087578105386233,
+   "class": 1,
+   "split": {
+    "capitalised": 0.359179763622078,
+    "char:!": 0.0,
+    "char:\"": 0.0,
+    "char:'": 0.0,
+    "char:(": -5.551115123125783e-17,
+    "char:)": -5.551115123125783e-17,
+    "char:,": 1.2272441971965882,
+    "char:-": -0.12821945354325046,
+    "char:.": 0.015569327732519872,
+    "char:;": -0.01975994556196392,
+    "char:?": 1.3361827773715886,
+    "char:[": 0.648690719284337,
+    "char:]": 0.648690719284337
+   }
+  },
+  {
+   "window": [
+    "publius (james madison)",
+    [
+     "federalist-62"
+    ],
+    [
+     "federalist-63"
+    ]
+   ],
+   "delta": 2.38899255863904,
+   "class": 1,
+   "split": {
+    "capitalised": 0.91049752998645,
+    "char:!": 0.0,
+    "char:\"": -0.04187540323450506,
+    "char:'": 0.0,
+    "char:(": 0.0,
+    "char:)": 0.0,
+    "char:,": 0.9726627420416427,
+    "char:-": -0.050581916662321945,
+    "char:.": 0.4113738954733414,
+    "char:;": -0.4541686642019015,
+    "char:?": 0.1693515226547623,
+    "char:[": 0.23586642629078655,
+    "char:]": 0.23586642629078655
+   }
+  }
+ ],
+ "feature_keys": [
+  "capitalised",
+  "char:!",
+  "char:\"",
+  "char:'",
+  "char:(",
+  "char:)",
+  "char:,",
+  "char:-",
+  "char:.",
+  "char:;",
+  "char:?",
+  "char:[",
+  "char:]"
+ ]
+}

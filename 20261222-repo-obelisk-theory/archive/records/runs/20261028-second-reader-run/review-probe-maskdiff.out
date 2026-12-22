@@ -1,0 +1,8 @@
+plain e-mail in env: ok=False; reasons=['system_message_0: differs from preamble.']; kept={'system_message_0': "--- template\n+++ request\n@@ -14 +14,2 @@\n Today's date is <date>.\n+The..."}; LEAK=none
+url-encoded @: ok=False; reasons=['system_message_0: differs from preamble.']; kept={'system_message_0': '<withheld: the diff of system_message_0 still held an e-mail address a...'}; LEAK=none
+fullwidth @: ok=False; reasons=['system_message_0: differs from preamble.']; kept={'system_message_0': '<withheld: the diff of system_message_0 still held an e-mail address a...'}; LEAK=none
+spaced (at): ok=False; reasons=['system_message_0: differs from preamble.']; kept={'system_message_0': "--- template\n+++ request\n@@ -14 +14,2 @@\n Today's date is <date>.\n+acc..."}; LEAK=['mock.reader']
+local part only: ok=False; reasons=['system_message_0: differs from preamble.']; kept={'system_message_0': "--- template\n+++ request\n@@ -14 +14,2 @@\n Today's date is <date>.\n+use..."}; LEAK=['mock.reader']
+e-mail in thinking value: ok=False; reasons=['params: differs from preamble.json']; kept={'params': '--- template\n+++ request\n@@ -32,3 +32,3 @@\n  "thinking": {\n-  "display...'}; LEAK=none
+e-mail in the cwd itself: ok=False; reasons=['system_message_0: differs from preamble.']; kept={'system_message_0': "--- template\n+++ request\n@@ -14 +14,2 @@\n Today's date is <date>.\n+ext..."}; LEAK=none
+token line removed (the S0 case): ok=False; reasons=['system_message_0: differs from preamble.']; kept={'system_message_0': '--- template\n+++ request\n@@ -11,4 +11,2 @@\n \n-<total_tokens>15000000 t...'}; LEAK=none

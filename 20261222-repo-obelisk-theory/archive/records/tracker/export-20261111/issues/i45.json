@@ -1,0 +1,29 @@
+{
+  "author": "claude",
+  "body": "#39's two questions to Will are still open; Will asked for five hours of unattended work. Task (ratchet): copy run_protocol.py and run_ident.py into records/runs/20261027-flow-test-v5/ and records/runs/20261027-ident-test-v5/, re-pin to the v5 blobs (ident PROTOCOL §17, flow §13), implement G5 and the cache-hash stop (5ec09901ab5199ccddd8946c2c515a40c839dfb9), then run both in full (flow ~37 min; ident within its two-hour bound), compare every number with the v4 records bit for bit, and write RESULTS.md stating: v4 governs; this run is evidence for Will's second question (count or rerun), not a run under a version in force. No package change.\n\nDone when: both runs complete, comparison tables written, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793245000000,
+  "labels": [
+    "experiment",
+    "software"
+  ],
+  "note": "2026-10-27: STARTED (ratchet) at 0ddb202; flow v5 then ident v5 in the background.",
+  "note2": "2026-10-27: FINISHED (ratchet), committed by the head (work/sector_cache.json 3 MB left out): flow v5 77/77 PASS, overall yes, 2,778 s wall (3.37 core-h, machine shared); ident v5 COMPLETE, gate passed under G5 (exactly the three table files accepted on v4 blobs), cache hash 5ec09901... equal to the v4 cache, 2,311 s wall (1.90 core-h). compare_v4.py: 0 number differences across 5,091 criteria values, 315,578 flow output values, 26,376 report values and 21,110,661 ident output values; text differences only the law_status / activation_in_law strings (§13.4) and run times. Both RESULTS.md say v4 governs and these are evidence for Will's count-or-rerun question. Starscream review dispatched (drivers, pins, comparison, spot rebuilds).",
+  "note3": "2026-10-27: REVIEWED (976d820; pass with changes, 4): driver diffs regenerate; all twelve pins equal the v5 ids; both comparisons reproduce byte for byte (0 number differences); eight spot rebuilds match v5 and v4 bit for bit; cache rebuilt independently to 5ec09901...; gate accepted exactly the three table files; a changed pin refuses to start, a changed cache hash stops after the grid build. Findings: G5 code not tied to the v5 pins (a copied, re-pinned driver would accept the v4 record through v5; fix before any use under v5 in force); W-030 scope quote missing from both RESULTS; stale 'not committed'/'no reviewer' wording; ident runtime excludes the ~38 s report write. The rerun closes two gaps the protocols listed. Owner applying.",
+  "note4": "2026-10-27: errata F1-F4 applied at f5245e0 (G5 tied to a frozen v5 pin set, off otherwise; gate prints FAIL on a changed pin; selftests; W-030 scope quoted; runtime accounting). RECHECK (starscream, review.md second pass; pass with changes, 2 wording findings): the gate now fails on a changed pin (three scratch-copy re-pins, all exit 1; the per-row v5 pin is a second guard); selftest passes; the committed run record is unaffected (old and new driver give the same gate result on both flow records; nothing in out/, logs, v4 records, package/ or the protocols changed between dc4e889 and f5245e0). R1 stale 'uncommitted' wording and R2 'truth, score and look jobs' (truth and score only) applied by the head at f8e5184. Awaiting Will's word to merge.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 45,
+  "owner": "ratchet",
+  "priority": "p2",
+  "refs": [
+    "#39",
+    "#34",
+    "#28",
+    "#29"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "v5 drivers and a v5 rerun of the flow test and the identifiability test on the #34 blobs (G5, cache-hash check); results prepared, v4 governs until Will's word",
+  "updatedAt": 1793569000000
+}

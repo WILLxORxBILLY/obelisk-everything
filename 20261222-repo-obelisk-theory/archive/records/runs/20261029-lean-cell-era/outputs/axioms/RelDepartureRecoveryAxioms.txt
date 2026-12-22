@@ -1,0 +1,17 @@
+Obelisk.Interior.strictMonoOn_F : StrictMonoOn Obelisk.Interior.F (Set.Ici 0)
+Obelisk.Interior.injOn_F : Set.InjOn Obelisk.Interior.F (Set.Ici 0)
+Obelisk.Interior.relDeparture_eq_of_interior_share_eq (p q : Obelisk.Place) (hp : p.Outside) (hq : q.Outside)
+  (hph : p.height < 1) (hqh : q.height < 1) (hpd : 0 ≤ p.departure) (hqd : 0 ≤ q.departure)
+  (hshare : Obelisk.Interior.iotaE {Obelisk.Interior.toPoint p} = Obelisk.Interior.iotaE {Obelisk.Interior.toPoint q}) :
+  p.departure / (1 - p.height) = q.departure / (1 - q.height)
+Obelisk.Interior.departure_eq_of_height_eq_of_interior_share_eq (p q : Obelisk.Place) (hp : p.Outside) (hq : q.Outside)
+  (hph : p.height < 1) (hqh : q.height < 1) (hpd : 0 ≤ p.departure) (hqd : 0 ≤ q.departure)
+  (hheight : p.height = q.height)
+  (hshare : Obelisk.Interior.iotaE {Obelisk.Interior.toPoint p} = Obelisk.Interior.iotaE {Obelisk.Interior.toPoint q}) :
+  p.departure = q.departure
+'Obelisk.Interior.strictMonoOn_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.injOn_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.relDeparture_eq_of_interior_share_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.departure_eq_of_height_eq_of_interior_share_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

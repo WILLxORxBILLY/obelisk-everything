@@ -1,0 +1,53 @@
+SOURCE SCAN OK: 26 theorem declarations; all have #print axioms
+SOURCE SCAN OK: no sorry, admit, or custom axiom declaration
+COMMAND: /Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/07-formal/toolchain/lean-4.34.0-darwin_aarch64/bin/lean -o ObeliskRepair.olean ObeliskRepair.lean
+[4, 2, 3, 3]
+'ObeliskRepair.original_active_impossible' does not depend on any axioms
+'ObeliskRepair.FailedOriginal.active_strictly_decreases_measured_gap' does not depend on any axioms
+'ObeliskRepair.original_update_is_always_fixed' does not depend on any axioms
+'ObeliskRepair.original_dichotomy_collapses' does not depend on any axioms
+'ObeliskRepair.original_active_result_is_vacuous' does not depend on any axioms
+'ObeliskRepair.update_excludes_ideal' does not depend on any axioms
+'ObeliskRepair.update_positive' does not depend on any axioms
+'ObeliskRepair.inward_strictly_decreases_measure' does not depend on any axioms
+'ObeliskRepair.outward_strictly_increases_measure' does not depend on any axioms
+'ObeliskRepair.inactive_preserves_measure' does not depend on any axioms
+'ObeliskRepair.run_positive' does not depend on any axioms
+'ObeliskRepair.run_excludes_ideal' does not depend on any axioms
+'ObeliskRepair.rationalSignedMechanism' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.ObeliskRepair.0.ObeliskRepair.half_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.ObeliskRepair.0.ObeliskRepair.half_lt_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.ObeliskRepair.0.ObeliskRepair.add_one_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskRepair.rational_inward_gap_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskRepair.rational_outward_gap_increases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskRepair.rational_pause_gap_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskRepair.rational_run_gap_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskRepair.computed_three_effect_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskRepair.witness_effects_all_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskRepair.rational_gap_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskRepair.rational_gap_trajectory_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskRepair.rational_gap_trajectory_strictly_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskRepair.thresholdSelect_spec' depends on axioms: [propext]
+'ObeliskRepair.threshold_witness' does not depend on any axioms
+EXIT: 0
+COMMAND: /Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/07-formal/toolchain/lean-4.34.0-darwin_aarch64/bin/lean RepairSmoke.lean
+ObeliskRepair.original_active_impossible.{u_1, u_2} {Belief : Type u_1} {Point : Type u_2}
+  (M : ObeliskRepair.FailedOriginal.BeliefSurfaceMechanism Belief Point) (b : Belief) : ¬M.active b
+ObeliskRepair.original_dichotomy_collapses.{u_1, u_2} {Belief : Type u_1} {Point : Type u_2}
+  (M : ObeliskRepair.FailedOriginal.BeliefSurfaceMechanism Belief Point) (μ : ObeliskRepair.Region Point → Nat)
+  (b : Belief) (W : ObeliskRepair.Region Point) :
+  μ (ObeliskRepair.residual (M.update b W)) = μ (ObeliskRepair.residual W)
+ObeliskRepair.rationalSignedMechanism :
+  ObeliskRepair.SignedResidualMechanism ObeliskRepair.RatAction ObeliskRepair.PositiveRatGap Rat ObeliskRepair.idealZero
+    ObeliskRepair.rationalResidual
+ObeliskRepair.computed_three_effect_trace :
+  ObeliskRepair.traceValues ObeliskRepair.rationalSignedMechanism
+      [ObeliskRepair.RatAction.inward, ObeliskRepair.RatAction.outward, ObeliskRepair.RatAction.pause]
+      ObeliskRepair.initialGap =
+    [4, 2, 3, 3]
+ObeliskRepair.run_positive.{u_1, u_2, u_3} {Belief : Type u_1} {State : Type u_2} {Point : Type u_3}
+  {ideal : ObeliskRepair.Region Point} {residualOf : State → ObeliskRepair.Region Point}
+  (M : ObeliskRepair.SignedResidualMechanism Belief State Point ideal residualOf) (actions : List Belief) (s : State) :
+  ∃ x, residualOf (ObeliskRepair.run M actions s) x
+EXIT: 0
+VERIFICATION OK

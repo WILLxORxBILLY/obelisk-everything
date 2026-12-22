@@ -1,0 +1,13785 @@
+{
+ "NS": [
+  10,
+  20,
+  40,
+  80
+ ],
+ "S": 2000,
+ "clips": {
+  "base": [
+   0,
+   0
+  ],
+  "d_dx0.93": [
+   69,
+   0
+  ],
+  "d_dx0.95": [
+   69,
+   0
+  ],
+  "d_dx0.97": [
+   69,
+   0
+  ],
+  "d_dx1.03": [
+   69,
+   0
+  ],
+  "d_dx1.05": [
+   69,
+   0
+  ],
+  "d_dx1.07": [
+   69,
+   0
+  ],
+  "d_hx0.93": [
+   70,
+   0
+  ],
+  "d_hx0.95": [
+   70,
+   0
+  ],
+  "d_hx0.97": [
+   70,
+   0
+  ],
+  "d_hx1.03": [
+   69,
+   0
+  ],
+  "d_hx1.05": [
+   69,
+   0
+  ],
+  "d_hx1.07": [
+   69,
+   0
+  ],
+  "dc_dx0.9": [
+   69,
+   0
+  ],
+  "dc_dx0.93": [
+   69,
+   0
+  ],
+  "dc_dx0.95": [
+   69,
+   0
+  ],
+  "dc_dx0.97": [
+   69,
+   0
+  ],
+  "dc_dx1.03": [
+   69,
+   0
+  ],
+  "dc_dx1.05": [
+   69,
+   0
+  ],
+  "dc_dx1.07": [
+   69,
+   0
+  ],
+  "dc_hx0.93": [
+   0,
+   0
+  ],
+  "dc_hx0.95": [
+   0,
+   0
+  ],
+  "dc_hx0.97": [
+   6,
+   0
+  ],
+  "dc_hx1.03": [
+   153,
+   0
+  ],
+  "dc_hx1.05": [
+   182,
+   0
+  ],
+  "dc_hx1.07": [
+   210,
+   0
+  ]
+ },
+ "complete": {
+  "base": true,
+  "d_dx0.93": true,
+  "d_dx0.95": true,
+  "d_dx0.97": true,
+  "d_dx1.03": true,
+  "d_dx1.05": true,
+  "d_dx1.07": true,
+  "d_hx0.93": true,
+  "d_hx0.95": true,
+  "d_hx0.97": true,
+  "d_hx1.03": true,
+  "d_hx1.05": true,
+  "d_hx1.07": true,
+  "dc_dx0.9": true,
+  "dc_dx0.93": true,
+  "dc_dx0.95": true,
+  "dc_dx0.97": true,
+  "dc_dx1.03": true,
+  "dc_dx1.05": true,
+  "dc_dx1.07": true,
+  "dc_hx0.93": true,
+  "dc_hx0.95": true,
+  "dc_hx0.97": true,
+  "dc_hx1.03": true,
+  "dc_hx1.05": true,
+  "dc_hx1.07": true,
+  "gen": true
+ },
+ "conds": [
+  {
+   "fam": "base",
+   "name": "base",
+   "ring": 0,
+   "role": "base"
+  },
+  {
+   "coord": "d",
+   "f": 0.95,
+   "fam": "d",
+   "name": "d_dx0.95",
+   "ring": 2,
+   "role": "gate"
+  },
+  {
+   "coord": "d",
+   "f": 1.05,
+   "fam": "d",
+   "name": "d_dx1.05",
+   "ring": 2,
+   "role": "gate"
+  },
+  {
+   "c0": 0.54,
+   "coord": "d",
+   "f": 0.9,
+   "fam": "d",
+   "name": "dc_dx0.9",
+   "ring": null,
+   "role": "gate"
+  },
+  {
+   "coord": "d",
+   "f": 0.97,
+   "fam": "d",
+   "name": "d_dx0.97",
+   "ring": 1,
+   "role": "factor"
+  },
+  {
+   "coord": "d",
+   "f": 1.03,
+   "fam": "d",
+   "name": "d_dx1.03",
+   "ring": 1,
+   "role": "factor"
+  },
+  {
+   "c0": 0.54,
+   "coord": "d",
+   "f": 0.97,
+   "fam": "d",
+   "name": "dc_dx0.97",
+   "ring": 1,
+   "role": "factor"
+  },
+  {
+   "c0": 0.54,
+   "coord": "d",
+   "f": 1.03,
+   "fam": "d",
+   "name": "dc_dx1.03",
+   "ring": 1,
+   "role": "factor"
+  },
+  {
+   "coord": "h",
+   "f": 0.97,
+   "fam": "d",
+   "name": "d_hx0.97",
+   "ring": 1,
+   "role": "factor"
+  },
+  {
+   "coord": "h",
+   "f": 1.03,
+   "fam": "d",
+   "name": "d_hx1.03",
+   "ring": 1,
+   "role": "factor"
+  },
+  {
+   "c0": 0.511,
+   "coord": "h",
+   "f": 0.97,
+   "fam": "d",
+   "name": "dc_hx0.97",
+   "ring": 1,
+   "role": "factor"
+  },
+  {
+   "c0": 0.511,
+   "coord": "h",
+   "f": 1.03,
+   "fam": "d",
+   "name": "dc_hx1.03",
+   "ring": 1,
+   "role": "factor"
+  },
+  {
+   "c0": 0.54,
+   "coord": "d",
+   "f": 0.95,
+   "fam": "d",
+   "name": "dc_dx0.95",
+   "ring": 2,
+   "role": "factor"
+  },
+  {
+   "c0": 0.54,
+   "coord": "d",
+   "f": 1.05,
+   "fam": "d",
+   "name": "dc_dx1.05",
+   "ring": 2,
+   "role": "factor"
+  },
+  {
+   "coord": "h",
+   "f": 0.95,
+   "fam": "d",
+   "name": "d_hx0.95",
+   "ring": 2,
+   "role": "factor"
+  },
+  {
+   "coord": "h",
+   "f": 1.05,
+   "fam": "d",
+   "name": "d_hx1.05",
+   "ring": 2,
+   "role": "factor"
+  },
+  {
+   "c0": 0.511,
+   "coord": "h",
+   "f": 0.95,
+   "fam": "d",
+   "name": "dc_hx0.95",
+   "ring": 2,
+   "role": "factor"
+  },
+  {
+   "c0": 0.511,
+   "coord": "h",
+   "f": 1.05,
+   "fam": "d",
+   "name": "dc_hx1.05",
+   "ring": 2,
+   "role": "factor"
+  },
+  {
+   "coord": "d",
+   "f": 0.93,
+   "fam": "d",
+   "name": "d_dx0.93",
+   "ring": 3,
+   "role": "factor"
+  },
+  {
+   "coord": "d",
+   "f": 1.07,
+   "fam": "d",
+   "name": "d_dx1.07",
+   "ring": 3,
+   "role": "factor"
+  },
+  {
+   "c0": 0.54,
+   "coord": "d",
+   "f": 0.93,
+   "fam": "d",
+   "name": "dc_dx0.93",
+   "ring": 3,
+   "role": "factor"
+  },
+  {
+   "c0": 0.54,
+   "coord": "d",
+   "f": 1.07,
+   "fam": "d",
+   "name": "dc_dx1.07",
+   "ring": 3,
+   "role": "factor"
+  },
+  {
+   "coord": "h",
+   "f": 0.93,
+   "fam": "d",
+   "name": "d_hx0.93",
+   "ring": 3,
+   "role": "factor"
+  },
+  {
+   "coord": "h",
+   "f": 1.07,
+   "fam": "d",
+   "name": "d_hx1.07",
+   "ring": 3,
+   "role": "factor"
+  },
+  {
+   "c0": 0.511,
+   "coord": "h",
+   "f": 0.93,
+   "fam": "d",
+   "name": "dc_hx0.93",
+   "ring": 3,
+   "role": "factor"
+  },
+  {
+   "c0": 0.511,
+   "coord": "h",
+   "f": 1.07,
+   "fam": "d",
+   "name": "dc_hx1.07",
+   "ring": 3,
+   "role": "factor"
+  }
+ ],
+ "cut": null,
+ "gates": {
+  "G-a base": true,
+  "G-r d_dx0.95": true,
+  "G-r d_dx1.05": true,
+  "G-r dc_dx0.9": true
+ },
+ "interpretable": true,
+ "preamble": [
+  "squeeze75 (tracker #75) mode run; HEAD 33c82f90a5483fafd4b69c7cddf36902f723211b; predictions.md sha256 f380babfd6f69165f141e850138a922a0ab842236d1ea27f5c0fb4508d41248c; predictions last committed: 33c82f90a5483fafd4b69c7cddf36902f723211b 2026-10-27T19:35:45-05:00; cwd /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/run75-empty",
+  "interpreter /Library/Developer/CommandLineTools/usr/bin/python3 3.9.6; this file blob e57529a03079af3f5aaaca09809893b1f4f992d7 sha256 8eb1b48beb2cc56dddd8f58287c97cf1c09ebea19774691ad043d1243150aa28; last committed: 33c82f90a5483fafd4b69c7cddf36902f723211b 2026-10-27T19:35:45-05:00",
+  "  import records/runs/20261027-shared-bias/shared73.py blob 7856356a7b8cef132394fd3eb536ecdd60d8565a; shared73.PREFIX rm64; shared73.S 2000",
+  "  gate reference records/runs/20261027-shared-bias/review-probe-rev73.json blob 0ce880a9e2aa562bcc89371e1ee04ddb41a084c0; records/runs/20261027-real-motion-scope-v2/results.json blob 2f6b2f629a0a0d5babb4ee0900243fdc6183c8a7",
+  "  records/runs/20261027-real-motion-scope-v2/pilot64.py blob e63ac53fca35d00d8c75af62c1854eb3eb9af78c",
+  "  records/runs/20261027-real-motion-scope/timescale_check.py blob c41f3545b27d62b52f97290bc51b33a611c6f227",
+  "  records/runs/20261027-real-motion-scope/timescale_check_v2.py blob 28691f0bb1d4f8a00da7df15c26862e8ad62b0e3",
+  "  records/runs/20261024-ident-protocol/lik.py blob c94086e7cf8a2196a26cf44cfcc3c88862ce0fd0",
+  "  package/src/obelisk/flow.py blob e95d53385ea6eb571e0125c9be2942e166bf2432",
+  "  package/src/obelisk/regions.py blob 6fff659ebe704bba39d8c3894413a87f3fdc4867",
+  "  package/src/obelisk/polar.py blob d218bc27c52077b4583e5d2f60982eb0e2dce29e",
+  "  package/src/obelisk/cells.py blob d38ca69ad3b97061ff13a48ad431b359b4fdc794",
+  "  package/src/obelisk/geometry.py blob bfa15e79a74705b54721d3e7c8393cfcbe3d05da",
+  "  package/src/obelisk/worlds/flow_world.py blob f2e499c779e52bb0fc5468ef9b4da5a608c118cf",
+  "  obelisk.flow resolves to /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/package/src/obelisk/flow.py",
+  "  sector cache /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/records/runs/20261027-ident-test-v5/work/sector_cache.json git hash-object 5ec09901ab5199ccddd8946c2c515a40c839dfb9",
+  "  uncommitted in the run folder: ?? records/runs/20261027-squeeze-tolerance/run-output.txt; ?? records/runs/20261027-squeeze-tolerance/start-time.txt; ?? records/runs/20261027-squeeze-tolerance/time-output.txt",
+  "  centres: departure 0.54, height 0.511; groups N (10, 20, 40, 80); dispatch cap 37 min"
+ ],
+ "tally": {
+  "base": {
+   "N10|sector": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     194,
+     0
+    ],
+    "conf_t": [
+     0,
+     194,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 13,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      194,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 194,
+    "reasons": {
+     "named": 194,
+     "ps_few": 6
+    },
+    "used": 830,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|sweep": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     0,
+     200
+    ],
+    "conf_t": [
+     0,
+     0,
+     200
+    ],
+    "dis_groups": 0,
+    "disagree": 106,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      200
+     ]
+    ],
+    "named": 200,
+    "reasons": {
+     "named": 200
+    },
+    "used": 1935,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|tent": {
+    "batches": 200,
+    "conf_r": [
+     164,
+     0,
+     14
+    ],
+    "conf_t": [
+     171,
+     0,
+     7
+    ],
+    "dis_groups": 13,
+    "disagree": 50,
+    "joint": [
+     [
+      161,
+      0,
+      10
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      3,
+      0,
+      4
+     ]
+    ],
+    "named": 178,
+    "reasons": {
+     "named": 178,
+     "ps_few": 22
+    },
+    "used": 647,
+    "wrong_r": 14,
+    "wrong_t": 7,
+    "wrong_t_groups": [
+     40,
+     49,
+     53,
+     69,
+     74,
+     153,
+     171
+    ]
+   },
+   "N20|sector": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     100,
+     0
+    ],
+    "conf_t": [
+     0,
+     100,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 13,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      100,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 836,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|sweep": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     0,
+     100
+    ],
+    "conf_t": [
+     0,
+     0,
+     100
+    ],
+    "dis_groups": 0,
+    "disagree": 106,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      100
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 1935,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|tent": {
+    "batches": 100,
+    "conf_r": [
+     97,
+     0,
+     2
+    ],
+    "conf_t": [
+     98,
+     0,
+     1
+    ],
+    "dis_groups": 1,
+    "disagree": 50,
+    "joint": [
+     [
+      97,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "named": 99,
+    "reasons": {
+     "named": 99,
+     "ps_few": 1
+    },
+    "used": 663,
+    "wrong_r": 2,
+    "wrong_t": 1,
+    "wrong_t_groups": [
+     76
+    ]
+   },
+   "N40|sector": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     50,
+     0
+    ],
+    "conf_t": [
+     0,
+     50,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 13,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      50,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 836,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|sweep": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     0,
+     50
+    ],
+    "conf_t": [
+     0,
+     0,
+     50
+    ],
+    "dis_groups": 0,
+    "disagree": 106,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      50
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 1935,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|tent": {
+    "batches": 50,
+    "conf_r": [
+     50,
+     0,
+     0
+    ],
+    "conf_t": [
+     50,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 50,
+    "joint": [
+     [
+      50,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 665,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sector": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     25,
+     0
+    ],
+    "conf_t": [
+     0,
+     25,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 13,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      25,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 836,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sweep": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     0,
+     25
+    ],
+    "conf_t": [
+     0,
+     0,
+     25
+    ],
+    "dis_groups": 0,
+    "disagree": 106,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      25
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 1935,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|tent": {
+    "batches": 25,
+    "conf_r": [
+     25,
+     0,
+     0
+    ],
+    "conf_t": [
+     25,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 50,
+    "joint": [
+     [
+      25,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 665,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   }
+  },
+  "d_dx0.93": {
+   "N10|sector": {
+    "batches": 200,
+    "conf_r": [
+     2,
+     192,
+     0
+    ],
+    "conf_t": [
+     2,
+     192,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 23,
+    "joint": [
+     [
+      2,
+      0,
+      0
+     ],
+     [
+      0,
+      192,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 194,
+    "reasons": {
+     "named": 194,
+     "ps_few": 6
+    },
+    "used": 788,
+    "wrong_r": 2,
+    "wrong_t": 2,
+    "wrong_t_groups": [
+     70,
+     154
+    ]
+   },
+   "N10|sweep": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     0,
+     200
+    ],
+    "conf_t": [
+     0,
+     0,
+     200
+    ],
+    "dis_groups": 0,
+    "disagree": 36,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      200
+     ]
+    ],
+    "named": 200,
+    "reasons": {
+     "named": 200
+    },
+    "used": 1921,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|tent": {
+    "batches": 200,
+    "conf_r": [
+     74,
+     0,
+     100
+    ],
+    "conf_t": [
+     132,
+     0,
+     42
+    ],
+    "dis_groups": 64,
+    "disagree": 124,
+    "joint": [
+     [
+      71,
+      0,
+      61
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      3,
+      0,
+      39
+     ]
+    ],
+    "named": 174,
+    "reasons": {
+     "named": 174,
+     "ps_few": 26
+    },
+    "used": 609,
+    "wrong_r": 100,
+    "wrong_t": 42,
+    "wrong_t_groups": [
+     0,
+     8,
+     9,
+     13,
+     15,
+     17,
+     19,
+     23,
+     25,
+     40,
+     49,
+     53,
+     61,
+     63,
+     69,
+     71,
+     74,
+     76,
+     86,
+     89,
+     90,
+     93,
+     103,
+     109,
+     110,
+     116,
+     117,
+     129,
+     133,
+     134,
+     144,
+     153,
+     156,
+     167,
+     171,
+     176,
+     179,
+     181,
+     188,
+     196,
+     197,
+     199
+    ]
+   },
+   "N20|sector": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     100,
+     0
+    ],
+    "conf_t": [
+     0,
+     100,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 23,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      100,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 794,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|sweep": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     0,
+     100
+    ],
+    "conf_t": [
+     0,
+     0,
+     100
+    ],
+    "dis_groups": 0,
+    "disagree": 36,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      100
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 1921,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|tent": {
+    "batches": 100,
+    "conf_r": [
+     35,
+     0,
+     64
+    ],
+    "conf_t": [
+     87,
+     0,
+     12
+    ],
+    "dis_groups": 52,
+    "disagree": 125,
+    "joint": [
+     [
+      35,
+      0,
+      52
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      12
+     ]
+    ],
+    "named": 99,
+    "reasons": {
+     "named": 99,
+     "ps_few": 1
+    },
+    "used": 629,
+    "wrong_r": 64,
+    "wrong_t": 12,
+    "wrong_t_groups": [
+     4,
+     8,
+     31,
+     34,
+     46,
+     58,
+     64,
+     66,
+     76,
+     89,
+     90,
+     98
+    ]
+   },
+   "N40|sector": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     50,
+     0
+    ],
+    "conf_t": [
+     0,
+     50,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 23,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      50,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 794,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|sweep": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     0,
+     50
+    ],
+    "conf_t": [
+     0,
+     0,
+     50
+    ],
+    "dis_groups": 0,
+    "disagree": 36,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      50
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 1921,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|tent": {
+    "batches": 50,
+    "conf_r": [
+     18,
+     0,
+     32
+    ],
+    "conf_t": [
+     49,
+     0,
+     1
+    ],
+    "dis_groups": 31,
+    "disagree": 125,
+    "joint": [
+     [
+      18,
+      0,
+      31
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 631,
+    "wrong_r": 32,
+    "wrong_t": 1,
+    "wrong_t_groups": [
+     17
+    ]
+   },
+   "N80|sector": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     25,
+     0
+    ],
+    "conf_t": [
+     0,
+     25,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 23,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      25,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 794,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sweep": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     0,
+     25
+    ],
+    "conf_t": [
+     0,
+     0,
+     25
+    ],
+    "dis_groups": 0,
+    "disagree": 36,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      25
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 1921,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|tent": {
+    "batches": 25,
+    "conf_r": [
+     6,
+     0,
+     19
+    ],
+    "conf_t": [
+     25,
+     0,
+     0
+    ],
+    "dis_groups": 19,
+    "disagree": 125,
+    "joint": [
+     [
+      6,
+      0,
+      19
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 631,
+    "wrong_r": 19,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   }
+  },
+  "d_dx0.95": {
+   "N10|sector": {
+    "batches": 200,
+    "conf_r": [
+     2,
+     192,
+     0
+    ],
+    "conf_t": [
+     1,
+     193,
+     0
+    ],
+    "dis_groups": 1,
+    "disagree": 23,
+    "joint": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      1,
+      192,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 194,
+    "reasons": {
+     "named": 194,
+     "ps_few": 6
+    },
+    "used": 803,
+    "wrong_r": 2,
+    "wrong_t": 1,
+    "wrong_t_groups": [
+     70
+    ]
+   },
+   "N10|sweep": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     0,
+     200
+    ],
+    "conf_t": [
+     0,
+     0,
+     200
+    ],
+    "dis_groups": 0,
+    "disagree": 42,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      200
+     ]
+    ],
+    "named": 200,
+    "reasons": {
+     "named": 200
+    },
+    "used": 1927,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|tent": {
+    "batches": 200,
+    "conf_r": [
+     101,
+     0,
+     74
+    ],
+    "conf_t": [
+     152,
+     0,
+     23
+    ],
+    "dis_groups": 51,
+    "disagree": 113,
+    "joint": [
+     [
+      101,
+      0,
+      51
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      23
+     ]
+    ],
+    "named": 175,
+    "reasons": {
+     "named": 175,
+     "ps_few": 25
+    },
+    "used": 616,
+    "wrong_r": 74,
+    "wrong_t": 23,
+    "wrong_t_groups": [
+     0,
+     17,
+     19,
+     25,
+     40,
+     49,
+     53,
+     63,
+     69,
+     74,
+     76,
+     86,
+     89,
+     109,
+     129,
+     133,
+     153,
+     167,
+     171,
+     179,
+     188,
+     196,
+     199
+    ]
+   },
+   "N20|sector": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     100,
+     0
+    ],
+    "conf_t": [
+     0,
+     100,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 24,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      100,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 809,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|sweep": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     0,
+     100
+    ],
+    "conf_t": [
+     0,
+     0,
+     100
+    ],
+    "dis_groups": 0,
+    "disagree": 42,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      100
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 1927,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|tent": {
+    "batches": 100,
+    "conf_r": [
+     66,
+     0,
+     33
+    ],
+    "conf_t": [
+     94,
+     0,
+     5
+    ],
+    "dis_groups": 28,
+    "disagree": 115,
+    "joint": [
+     [
+      66,
+      0,
+      28
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      5
+     ]
+    ],
+    "named": 99,
+    "reasons": {
+     "named": 99,
+     "ps_few": 1
+    },
+    "used": 635,
+    "wrong_r": 33,
+    "wrong_t": 5,
+    "wrong_t_groups": [
+     8,
+     34,
+     66,
+     76,
+     90
+    ]
+   },
+   "N40|sector": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     50,
+     0
+    ],
+    "conf_t": [
+     0,
+     50,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 24,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      50,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 809,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|sweep": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     0,
+     50
+    ],
+    "conf_t": [
+     0,
+     0,
+     50
+    ],
+    "dis_groups": 0,
+    "disagree": 42,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      50
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 1927,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|tent": {
+    "batches": 50,
+    "conf_r": [
+     35,
+     0,
+     15
+    ],
+    "conf_t": [
+     50,
+     0,
+     0
+    ],
+    "dis_groups": 15,
+    "disagree": 115,
+    "joint": [
+     [
+      35,
+      0,
+      15
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 637,
+    "wrong_r": 15,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sector": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     25,
+     0
+    ],
+    "conf_t": [
+     0,
+     25,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 24,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      25,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 809,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sweep": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     0,
+     25
+    ],
+    "conf_t": [
+     0,
+     0,
+     25
+    ],
+    "dis_groups": 0,
+    "disagree": 42,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      25
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 1927,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|tent": {
+    "batches": 25,
+    "conf_r": [
+     20,
+     0,
+     5
+    ],
+    "conf_t": [
+     25,
+     0,
+     0
+    ],
+    "dis_groups": 5,
+    "disagree": 115,
+    "joint": [
+     [
+      20,
+      0,
+      5
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 637,
+    "wrong_r": 5,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   }
+  },
+  "d_dx0.97": {
+   "N10|sector": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     194,
+     0
+    ],
+    "conf_t": [
+     0,
+     194,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 18,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      194,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 194,
+    "reasons": {
+     "named": 194,
+     "ps_few": 6
+    },
+    "used": 811,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|sweep": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     0,
+     200
+    ],
+    "conf_t": [
+     0,
+     0,
+     200
+    ],
+    "dis_groups": 0,
+    "disagree": 60,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      200
+     ]
+    ],
+    "named": 200,
+    "reasons": {
+     "named": 200
+    },
+    "used": 1930,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|tent": {
+    "batches": 200,
+    "conf_r": [
+     140,
+     0,
+     37
+    ],
+    "conf_t": [
+     162,
+     0,
+     15
+    ],
+    "dis_groups": 22,
+    "disagree": 92,
+    "joint": [
+     [
+      140,
+      0,
+      22
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      15
+     ]
+    ],
+    "named": 177,
+    "reasons": {
+     "named": 177,
+     "ps_few": 23
+    },
+    "used": 631,
+    "wrong_r": 37,
+    "wrong_t": 15,
+    "wrong_t_groups": [
+     0,
+     17,
+     40,
+     49,
+     53,
+     69,
+     74,
+     86,
+     89,
+     129,
+     133,
+     153,
+     171,
+     179,
+     199
+    ]
+   },
+   "N20|sector": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     100,
+     0
+    ],
+    "conf_t": [
+     0,
+     100,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 18,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      100,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 817,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|sweep": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     0,
+     100
+    ],
+    "conf_t": [
+     0,
+     0,
+     100
+    ],
+    "dis_groups": 0,
+    "disagree": 60,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      100
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 1930,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|tent": {
+    "batches": 100,
+    "conf_r": [
+     91,
+     0,
+     8
+    ],
+    "conf_t": [
+     96,
+     0,
+     3
+    ],
+    "dis_groups": 5,
+    "disagree": 93,
+    "joint": [
+     [
+      91,
+      0,
+      5
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      3
+     ]
+    ],
+    "named": 99,
+    "reasons": {
+     "named": 99,
+     "ps_few": 1
+    },
+    "used": 648,
+    "wrong_r": 8,
+    "wrong_t": 3,
+    "wrong_t_groups": [
+     8,
+     66,
+     76
+    ]
+   },
+   "N40|sector": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     50,
+     0
+    ],
+    "conf_t": [
+     0,
+     50,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 18,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      50,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 817,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|sweep": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     0,
+     50
+    ],
+    "conf_t": [
+     0,
+     0,
+     50
+    ],
+    "dis_groups": 0,
+    "disagree": 60,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      50
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 1930,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|tent": {
+    "batches": 50,
+    "conf_r": [
+     49,
+     0,
+     1
+    ],
+    "conf_t": [
+     50,
+     0,
+     0
+    ],
+    "dis_groups": 1,
+    "disagree": 93,
+    "joint": [
+     [
+      49,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 650,
+    "wrong_r": 1,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sector": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     25,
+     0
+    ],
+    "conf_t": [
+     0,
+     25,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 18,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      25,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 817,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sweep": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     0,
+     25
+    ],
+    "conf_t": [
+     0,
+     0,
+     25
+    ],
+    "dis_groups": 0,
+    "disagree": 60,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      25
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 1930,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|tent": {
+    "batches": 25,
+    "conf_r": [
+     25,
+     0,
+     0
+    ],
+    "conf_t": [
+     25,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 93,
+    "joint": [
+     [
+      25,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 650,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   }
+  },
+  "d_dx1.03": {
+   "N10|sector": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     194,
+     0
+    ],
+    "conf_t": [
+     0,
+     194,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 7,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      194,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 194,
+    "reasons": {
+     "named": 194,
+     "ps_few": 6
+    },
+    "used": 851,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|sweep": {
+    "batches": 200,
+    "conf_r": [
+     2,
+     0,
+     198
+    ],
+    "conf_t": [
+     0,
+     0,
+     200
+    ],
+    "dis_groups": 2,
+    "disagree": 211,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      198
+     ]
+    ],
+    "named": 200,
+    "reasons": {
+     "named": 200
+    },
+    "used": 1942,
+    "wrong_r": 2,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|tent": {
+    "batches": 200,
+    "conf_r": [
+     178,
+     0,
+     1
+    ],
+    "conf_t": [
+     177,
+     0,
+     2
+    ],
+    "dis_groups": 1,
+    "disagree": 48,
+    "joint": [
+     [
+      177,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "named": 179,
+    "reasons": {
+     "named": 179,
+     "ps_few": 21
+    },
+    "used": 661,
+    "wrong_r": 1,
+    "wrong_t": 2,
+    "wrong_t_groups": [
+     69,
+     153
+    ]
+   },
+   "N20|sector": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     100,
+     0
+    ],
+    "conf_t": [
+     0,
+     100,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 7,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      100,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 857,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|sweep": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     0,
+     100
+    ],
+    "conf_t": [
+     0,
+     0,
+     100
+    ],
+    "dis_groups": 0,
+    "disagree": 211,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      100
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 1942,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|tent": {
+    "batches": 100,
+    "conf_r": [
+     99,
+     0,
+     1
+    ],
+    "conf_t": [
+     99,
+     0,
+     1
+    ],
+    "dis_groups": 0,
+    "disagree": 49,
+    "joint": [
+     [
+      99,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 678,
+    "wrong_r": 1,
+    "wrong_t": 1,
+    "wrong_t_groups": [
+     76
+    ]
+   },
+   "N40|sector": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     50,
+     0
+    ],
+    "conf_t": [
+     0,
+     50,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 7,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      50,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 857,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|sweep": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     0,
+     50
+    ],
+    "conf_t": [
+     0,
+     0,
+     50
+    ],
+    "dis_groups": 0,
+    "disagree": 211,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      50
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 1942,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|tent": {
+    "batches": 50,
+    "conf_r": [
+     50,
+     0,
+     0
+    ],
+    "conf_t": [
+     50,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 49,
+    "joint": [
+     [
+      50,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 678,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sector": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     25,
+     0
+    ],
+    "conf_t": [
+     0,
+     25,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 7,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      25,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 857,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sweep": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     0,
+     25
+    ],
+    "conf_t": [
+     0,
+     0,
+     25
+    ],
+    "dis_groups": 0,
+    "disagree": 211,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      25
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 1942,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|tent": {
+    "batches": 25,
+    "conf_r": [
+     25,
+     0,
+     0
+    ],
+    "conf_t": [
+     25,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 49,
+    "joint": [
+     [
+      25,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 678,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   }
+  },
+  "d_dx1.05": {
+   "N10|sector": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     194,
+     0
+    ],
+    "conf_t": [
+     0,
+     194,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 7,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      194,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 194,
+    "reasons": {
+     "named": 194,
+     "ps_few": 6
+    },
+    "used": 861,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|sweep": {
+    "batches": 200,
+    "conf_r": [
+     31,
+     0,
+     169
+    ],
+    "conf_t": [
+     0,
+     0,
+     200
+    ],
+    "dis_groups": 31,
+    "disagree": 324,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      31,
+      0,
+      169
+     ]
+    ],
+    "named": 200,
+    "reasons": {
+     "named": 200
+    },
+    "used": 1945,
+    "wrong_r": 31,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|tent": {
+    "batches": 200,
+    "conf_r": [
+     178,
+     2,
+     1
+    ],
+    "conf_t": [
+     180,
+     0,
+     1
+    ],
+    "dis_groups": 2,
+    "disagree": 56,
+    "joint": [
+     [
+      178,
+      2,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "named": 181,
+    "reasons": {
+     "named": 181,
+     "ps_few": 19
+    },
+    "used": 678,
+    "wrong_r": 3,
+    "wrong_t": 1,
+    "wrong_t_groups": [
+     153
+    ]
+   },
+   "N20|sector": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     100,
+     0
+    ],
+    "conf_t": [
+     0,
+     100,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 7,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      100,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 867,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|sweep": {
+    "batches": 100,
+    "conf_r": [
+     5,
+     0,
+     95
+    ],
+    "conf_t": [
+     0,
+     0,
+     100
+    ],
+    "dis_groups": 5,
+    "disagree": 324,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      5,
+      0,
+      95
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 1945,
+    "wrong_r": 5,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|tent": {
+    "batches": 100,
+    "conf_r": [
+     99,
+     0,
+     1
+    ],
+    "conf_t": [
+     99,
+     0,
+     1
+    ],
+    "dis_groups": 0,
+    "disagree": 56,
+    "joint": [
+     [
+      99,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 693,
+    "wrong_r": 1,
+    "wrong_t": 1,
+    "wrong_t_groups": [
+     76
+    ]
+   },
+   "N40|sector": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     50,
+     0
+    ],
+    "conf_t": [
+     0,
+     50,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 7,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      50,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 867,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|sweep": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     0,
+     50
+    ],
+    "conf_t": [
+     0,
+     0,
+     50
+    ],
+    "dis_groups": 0,
+    "disagree": 324,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      50
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 1945,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|tent": {
+    "batches": 50,
+    "conf_r": [
+     50,
+     0,
+     0
+    ],
+    "conf_t": [
+     50,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 56,
+    "joint": [
+     [
+      50,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 693,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sector": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     25,
+     0
+    ],
+    "conf_t": [
+     0,
+     25,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 7,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      25,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 867,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sweep": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     0,
+     25
+    ],
+    "conf_t": [
+     0,
+     0,
+     25
+    ],
+    "dis_groups": 0,
+    "disagree": 324,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      25
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 1945,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|tent": {
+    "batches": 25,
+    "conf_r": [
+     25,
+     0,
+     0
+    ],
+    "conf_t": [
+     25,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 56,
+    "joint": [
+     [
+      25,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 693,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   }
+  },
+  "d_dx1.07": {
+   "N10|sector": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     194,
+     0
+    ],
+    "conf_t": [
+     0,
+     194,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 8,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      194,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 194,
+    "reasons": {
+     "named": 194,
+     "ps_few": 6
+    },
+    "used": 869,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|sweep": {
+    "batches": 200,
+    "conf_r": [
+     106,
+     0,
+     94
+    ],
+    "conf_t": [
+     1,
+     0,
+     199
+    ],
+    "dis_groups": 105,
+    "disagree": 459,
+    "joint": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      105,
+      0,
+      94
+     ]
+    ],
+    "named": 200,
+    "reasons": {
+     "named": 200
+    },
+    "used": 1948,
+    "wrong_r": 106,
+    "wrong_t": 1,
+    "wrong_t_groups": [
+     87
+    ]
+   },
+   "N10|tent": {
+    "batches": 200,
+    "conf_r": [
+     176,
+     5,
+     0
+    ],
+    "conf_t": [
+     176,
+     4,
+     1
+    ],
+    "dis_groups": 2,
+    "disagree": 49,
+    "joint": [
+     [
+      175,
+      1,
+      0
+     ],
+     [
+      0,
+      4,
+      0
+     ],
+     [
+      1,
+      0,
+      0
+     ]
+    ],
+    "named": 181,
+    "reasons": {
+     "named": 181,
+     "ps_few": 19
+    },
+    "used": 684,
+    "wrong_r": 5,
+    "wrong_t": 5,
+    "wrong_t_groups": [
+     48,
+     62,
+     135,
+     153,
+     194
+    ]
+   },
+   "N20|sector": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     100,
+     0
+    ],
+    "conf_t": [
+     0,
+     100,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 8,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      100,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 875,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|sweep": {
+    "batches": 100,
+    "conf_r": [
+     52,
+     0,
+     48
+    ],
+    "conf_t": [
+     0,
+     0,
+     100
+    ],
+    "dis_groups": 52,
+    "disagree": 459,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      52,
+      0,
+      48
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 1948,
+    "wrong_r": 52,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|tent": {
+    "batches": 100,
+    "conf_r": [
+     100,
+     0,
+     0
+    ],
+    "conf_t": [
+     99,
+     0,
+     1
+    ],
+    "dis_groups": 1,
+    "disagree": 50,
+    "joint": [
+     [
+      99,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 700,
+    "wrong_r": 0,
+    "wrong_t": 1,
+    "wrong_t_groups": [
+     76
+    ]
+   },
+   "N40|sector": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     50,
+     0
+    ],
+    "conf_t": [
+     0,
+     50,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 8,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      50,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 875,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|sweep": {
+    "batches": 50,
+    "conf_r": [
+     26,
+     0,
+     24
+    ],
+    "conf_t": [
+     0,
+     0,
+     50
+    ],
+    "dis_groups": 26,
+    "disagree": 459,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      26,
+      0,
+      24
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 1948,
+    "wrong_r": 26,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|tent": {
+    "batches": 50,
+    "conf_r": [
+     50,
+     0,
+     0
+    ],
+    "conf_t": [
+     50,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 50,
+    "joint": [
+     [
+      50,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 700,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sector": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     25,
+     0
+    ],
+    "conf_t": [
+     0,
+     25,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 8,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      25,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 875,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sweep": {
+    "batches": 25,
+    "conf_r": [
+     13,
+     0,
+     12
+    ],
+    "conf_t": [
+     0,
+     0,
+     25
+    ],
+    "dis_groups": 13,
+    "disagree": 459,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      13,
+      0,
+      12
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 1948,
+    "wrong_r": 13,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|tent": {
+    "batches": 25,
+    "conf_r": [
+     25,
+     0,
+     0
+    ],
+    "conf_t": [
+     25,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 50,
+    "joint": [
+     [
+      25,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 700,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   }
+  },
+  "d_hx0.93": {
+   "N10|sector": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     194,
+     0
+    ],
+    "conf_t": [
+     0,
+     194,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 8,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      194,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 194,
+    "reasons": {
+     "named": 194,
+     "ps_few": 6
+    },
+    "used": 823,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|sweep": {
+    "batches": 200,
+    "conf_r": [
+     82,
+     0,
+     118
+    ],
+    "conf_t": [
+     1,
+     0,
+     199
+    ],
+    "dis_groups": 81,
+    "disagree": 424,
+    "joint": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      81,
+      0,
+      118
+     ]
+    ],
+    "named": 200,
+    "reasons": {
+     "named": 200
+    },
+    "used": 1932,
+    "wrong_r": 82,
+    "wrong_t": 1,
+    "wrong_t_groups": [
+     182
+    ]
+   },
+   "N10|tent": {
+    "batches": 200,
+    "conf_r": [
+     167,
+     8,
+     1
+    ],
+    "conf_t": [
+     171,
+     4,
+     1
+    ],
+    "dis_groups": 4,
+    "disagree": 42,
+    "joint": [
+     [
+      167,
+      4,
+      0
+     ],
+     [
+      0,
+      4,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "named": 176,
+    "reasons": {
+     "named": 176,
+     "ps_few": 24
+    },
+    "used": 630,
+    "wrong_r": 9,
+    "wrong_t": 5,
+    "wrong_t_groups": [
+     48,
+     62,
+     135,
+     153,
+     194
+    ]
+   },
+   "N20|sector": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     100,
+     0
+    ],
+    "conf_t": [
+     0,
+     100,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 8,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      100,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 829,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|sweep": {
+    "batches": 100,
+    "conf_r": [
+     43,
+     0,
+     57
+    ],
+    "conf_t": [
+     0,
+     0,
+     100
+    ],
+    "dis_groups": 43,
+    "disagree": 424,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      43,
+      0,
+      57
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 1932,
+    "wrong_r": 43,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|tent": {
+    "batches": 100,
+    "conf_r": [
+     96,
+     2,
+     1
+    ],
+    "conf_t": [
+     97,
+     1,
+     1
+    ],
+    "dis_groups": 1,
+    "disagree": 45,
+    "joint": [
+     [
+      96,
+      1,
+      0
+     ],
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "named": 99,
+    "reasons": {
+     "named": 99,
+     "ps_few": 1
+    },
+    "used": 648,
+    "wrong_r": 3,
+    "wrong_t": 2,
+    "wrong_t_groups": [
+     24,
+     76
+    ]
+   },
+   "N40|sector": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     50,
+     0
+    ],
+    "conf_t": [
+     0,
+     50,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 8,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      50,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 829,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|sweep": {
+    "batches": 50,
+    "conf_r": [
+     16,
+     0,
+     34
+    ],
+    "conf_t": [
+     0,
+     0,
+     50
+    ],
+    "dis_groups": 16,
+    "disagree": 424,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      16,
+      0,
+      34
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 1932,
+    "wrong_r": 16,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|tent": {
+    "batches": 50,
+    "conf_r": [
+     50,
+     0,
+     0
+    ],
+    "conf_t": [
+     50,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 45,
+    "joint": [
+     [
+      50,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 650,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sector": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     25,
+     0
+    ],
+    "conf_t": [
+     0,
+     25,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 8,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      25,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 829,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sweep": {
+    "batches": 25,
+    "conf_r": [
+     8,
+     0,
+     17
+    ],
+    "conf_t": [
+     0,
+     0,
+     25
+    ],
+    "dis_groups": 8,
+    "disagree": 424,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      8,
+      0,
+      17
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 1932,
+    "wrong_r": 8,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|tent": {
+    "batches": 25,
+    "conf_r": [
+     25,
+     0,
+     0
+    ],
+    "conf_t": [
+     25,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 45,
+    "joint": [
+     [
+      25,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 650,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   }
+  },
+  "d_hx0.95": {
+   "N10|sector": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     194,
+     0
+    ],
+    "conf_t": [
+     0,
+     194,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 6,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      194,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 194,
+    "reasons": {
+     "named": 194,
+     "ps_few": 6
+    },
+    "used": 826,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|sweep": {
+    "batches": 200,
+    "conf_r": [
+     24,
+     0,
+     176
+    ],
+    "conf_t": [
+     0,
+     0,
+     200
+    ],
+    "dis_groups": 24,
+    "disagree": 309,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      24,
+      0,
+      176
+     ]
+    ],
+    "named": 200,
+    "reasons": {
+     "named": 200
+    },
+    "used": 1932,
+    "wrong_r": 24,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|tent": {
+    "batches": 200,
+    "conf_r": [
+     172,
+     4,
+     1
+    ],
+    "conf_t": [
+     173,
+     2,
+     2
+    ],
+    "dis_groups": 3,
+    "disagree": 50,
+    "joint": [
+     [
+      171,
+      2,
+      0
+     ],
+     [
+      0,
+      2,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "named": 177,
+    "reasons": {
+     "named": 177,
+     "ps_few": 23
+    },
+    "used": 638,
+    "wrong_r": 5,
+    "wrong_t": 4,
+    "wrong_t_groups": [
+     62,
+     69,
+     135,
+     153
+    ]
+   },
+   "N20|sector": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     100,
+     0
+    ],
+    "conf_t": [
+     0,
+     100,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 6,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      100,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 832,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|sweep": {
+    "batches": 100,
+    "conf_r": [
+     2,
+     0,
+     98
+    ],
+    "conf_t": [
+     0,
+     0,
+     100
+    ],
+    "dis_groups": 2,
+    "disagree": 309,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      98
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 1932,
+    "wrong_r": 2,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|tent": {
+    "batches": 100,
+    "conf_r": [
+     98,
+     0,
+     1
+    ],
+    "conf_t": [
+     98,
+     0,
+     1
+    ],
+    "dis_groups": 0,
+    "disagree": 51,
+    "joint": [
+     [
+      98,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "named": 99,
+    "reasons": {
+     "named": 99,
+     "ps_few": 1
+    },
+    "used": 655,
+    "wrong_r": 1,
+    "wrong_t": 1,
+    "wrong_t_groups": [
+     76
+    ]
+   },
+   "N40|sector": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     50,
+     0
+    ],
+    "conf_t": [
+     0,
+     50,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 6,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      50,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 832,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|sweep": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     0,
+     50
+    ],
+    "conf_t": [
+     0,
+     0,
+     50
+    ],
+    "dis_groups": 0,
+    "disagree": 309,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      50
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 1932,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|tent": {
+    "batches": 50,
+    "conf_r": [
+     50,
+     0,
+     0
+    ],
+    "conf_t": [
+     50,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 51,
+    "joint": [
+     [
+      50,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 657,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sector": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     25,
+     0
+    ],
+    "conf_t": [
+     0,
+     25,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 6,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      25,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 832,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sweep": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     0,
+     25
+    ],
+    "conf_t": [
+     0,
+     0,
+     25
+    ],
+    "dis_groups": 0,
+    "disagree": 309,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      25
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 1932,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|tent": {
+    "batches": 25,
+    "conf_r": [
+     25,
+     0,
+     0
+    ],
+    "conf_t": [
+     25,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 51,
+    "joint": [
+     [
+      25,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 657,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   }
+  },
+  "d_hx0.97": {
+   "N10|sector": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     194,
+     0
+    ],
+    "conf_t": [
+     0,
+     194,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 7,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      194,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 194,
+    "reasons": {
+     "named": 194,
+     "ps_few": 6
+    },
+    "used": 827,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|sweep": {
+    "batches": 200,
+    "conf_r": [
+     2,
+     0,
+     198
+    ],
+    "conf_t": [
+     0,
+     0,
+     200
+    ],
+    "dis_groups": 2,
+    "disagree": 206,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      198
+     ]
+    ],
+    "named": 200,
+    "reasons": {
+     "named": 200
+    },
+    "used": 1932,
+    "wrong_r": 2,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|tent": {
+    "batches": 200,
+    "conf_r": [
+     176,
+     1,
+     1
+    ],
+    "conf_t": [
+     175,
+     1,
+     2
+    ],
+    "dis_groups": 1,
+    "disagree": 46,
+    "joint": [
+     [
+      175,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "named": 178,
+    "reasons": {
+     "named": 178,
+     "ps_few": 22
+    },
+    "used": 646,
+    "wrong_r": 2,
+    "wrong_t": 3,
+    "wrong_t_groups": [
+     62,
+     69,
+     153
+    ]
+   },
+   "N20|sector": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     100,
+     0
+    ],
+    "conf_t": [
+     0,
+     100,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 7,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      100,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 833,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|sweep": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     0,
+     100
+    ],
+    "conf_t": [
+     0,
+     0,
+     100
+    ],
+    "dis_groups": 0,
+    "disagree": 206,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      100
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 1932,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|tent": {
+    "batches": 100,
+    "conf_r": [
+     98,
+     0,
+     1
+    ],
+    "conf_t": [
+     98,
+     0,
+     1
+    ],
+    "dis_groups": 0,
+    "disagree": 47,
+    "joint": [
+     [
+      98,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "named": 99,
+    "reasons": {
+     "named": 99,
+     "ps_few": 1
+    },
+    "used": 662,
+    "wrong_r": 1,
+    "wrong_t": 1,
+    "wrong_t_groups": [
+     76
+    ]
+   },
+   "N40|sector": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     50,
+     0
+    ],
+    "conf_t": [
+     0,
+     50,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 7,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      50,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 833,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|sweep": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     0,
+     50
+    ],
+    "conf_t": [
+     0,
+     0,
+     50
+    ],
+    "dis_groups": 0,
+    "disagree": 206,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      50
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 1932,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|tent": {
+    "batches": 50,
+    "conf_r": [
+     50,
+     0,
+     0
+    ],
+    "conf_t": [
+     50,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 47,
+    "joint": [
+     [
+      50,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 664,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sector": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     25,
+     0
+    ],
+    "conf_t": [
+     0,
+     25,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 7,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      25,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 833,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sweep": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     0,
+     25
+    ],
+    "conf_t": [
+     0,
+     0,
+     25
+    ],
+    "dis_groups": 0,
+    "disagree": 206,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      25
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 1932,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|tent": {
+    "batches": 25,
+    "conf_r": [
+     25,
+     0,
+     0
+    ],
+    "conf_t": [
+     25,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 47,
+    "joint": [
+     [
+      25,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 664,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   }
+  },
+  "d_hx1.03": {
+   "N10|sector": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     194,
+     0
+    ],
+    "conf_t": [
+     0,
+     194,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 16,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      194,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 194,
+    "reasons": {
+     "named": 194,
+     "ps_few": 6
+    },
+    "used": 831,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|sweep": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     0,
+     200
+    ],
+    "conf_t": [
+     0,
+     0,
+     200
+    ],
+    "dis_groups": 0,
+    "disagree": 60,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      200
+     ]
+    ],
+    "named": 200,
+    "reasons": {
+     "named": 200
+    },
+    "used": 1939,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|tent": {
+    "batches": 200,
+    "conf_r": [
+     146,
+     0,
+     33
+    ],
+    "conf_t": [
+     165,
+     0,
+     14
+    ],
+    "dis_groups": 19,
+    "disagree": 91,
+    "joint": [
+     [
+      146,
+      0,
+      19
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      14
+     ]
+    ],
+    "named": 179,
+    "reasons": {
+     "named": 179,
+     "ps_few": 21
+    },
+    "used": 652,
+    "wrong_r": 33,
+    "wrong_t": 14,
+    "wrong_t_groups": [
+     0,
+     17,
+     40,
+     49,
+     53,
+     69,
+     74,
+     86,
+     89,
+     129,
+     133,
+     153,
+     171,
+     199
+    ]
+   },
+   "N20|sector": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     100,
+     0
+    ],
+    "conf_t": [
+     0,
+     100,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 16,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      100,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 837,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|sweep": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     0,
+     100
+    ],
+    "conf_t": [
+     0,
+     0,
+     100
+    ],
+    "dis_groups": 0,
+    "disagree": 60,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      100
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 1939,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|tent": {
+    "batches": 100,
+    "conf_r": [
+     93,
+     0,
+     7
+    ],
+    "conf_t": [
+     98,
+     0,
+     2
+    ],
+    "dis_groups": 5,
+    "disagree": 92,
+    "joint": [
+     [
+      93,
+      0,
+      5
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      2
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 669,
+    "wrong_r": 7,
+    "wrong_t": 2,
+    "wrong_t_groups": [
+     66,
+     76
+    ]
+   },
+   "N40|sector": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     50,
+     0
+    ],
+    "conf_t": [
+     0,
+     50,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 16,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      50,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 837,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|sweep": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     0,
+     50
+    ],
+    "conf_t": [
+     0,
+     0,
+     50
+    ],
+    "dis_groups": 0,
+    "disagree": 60,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      50
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 1939,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|tent": {
+    "batches": 50,
+    "conf_r": [
+     50,
+     0,
+     0
+    ],
+    "conf_t": [
+     50,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 92,
+    "joint": [
+     [
+      50,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 669,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sector": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     25,
+     0
+    ],
+    "conf_t": [
+     0,
+     25,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 16,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      25,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 837,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sweep": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     0,
+     25
+    ],
+    "conf_t": [
+     0,
+     0,
+     25
+    ],
+    "dis_groups": 0,
+    "disagree": 60,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      25
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 1939,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|tent": {
+    "batches": 25,
+    "conf_r": [
+     25,
+     0,
+     0
+    ],
+    "conf_t": [
+     25,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 92,
+    "joint": [
+     [
+      25,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 669,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   }
+  },
+  "d_hx1.05": {
+   "N10|sector": {
+    "batches": 200,
+    "conf_r": [
+     1,
+     193,
+     0
+    ],
+    "conf_t": [
+     0,
+     194,
+     0
+    ],
+    "dis_groups": 1,
+    "disagree": 26,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      193,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 194,
+    "reasons": {
+     "named": 194,
+     "ps_few": 6
+    },
+    "used": 834,
+    "wrong_r": 1,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|sweep": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     0,
+     200
+    ],
+    "conf_t": [
+     0,
+     0,
+     200
+    ],
+    "dis_groups": 0,
+    "disagree": 46,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      200
+     ]
+    ],
+    "named": 200,
+    "reasons": {
+     "named": 200
+    },
+    "used": 1940,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|tent": {
+    "batches": 200,
+    "conf_r": [
+     125,
+     0,
+     54
+    ],
+    "conf_t": [
+     162,
+     0,
+     17
+    ],
+    "dis_groups": 39,
+    "disagree": 108,
+    "joint": [
+     [
+      124,
+      0,
+      38
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      16
+     ]
+    ],
+    "named": 179,
+    "reasons": {
+     "named": 179,
+     "ps_few": 21
+    },
+    "used": 657,
+    "wrong_r": 54,
+    "wrong_t": 17,
+    "wrong_t_groups": [
+     17,
+     19,
+     25,
+     53,
+     69,
+     74,
+     76,
+     86,
+     89,
+     109,
+     129,
+     133,
+     153,
+     171,
+     179,
+     188,
+     199
+    ]
+   },
+   "N20|sector": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     100,
+     0
+    ],
+    "conf_t": [
+     0,
+     100,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 27,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      100,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 840,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|sweep": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     0,
+     100
+    ],
+    "conf_t": [
+     0,
+     0,
+     100
+    ],
+    "dis_groups": 0,
+    "disagree": 46,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      100
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 1940,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|tent": {
+    "batches": 100,
+    "conf_r": [
+     85,
+     0,
+     15
+    ],
+    "conf_t": [
+     97,
+     0,
+     3
+    ],
+    "dis_groups": 14,
+    "disagree": 110,
+    "joint": [
+     [
+      84,
+      0,
+      13
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      2
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 674,
+    "wrong_r": 15,
+    "wrong_t": 3,
+    "wrong_t_groups": [
+     34,
+     66,
+     76
+    ]
+   },
+   "N40|sector": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     50,
+     0
+    ],
+    "conf_t": [
+     0,
+     50,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 27,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      50,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 840,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|sweep": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     0,
+     50
+    ],
+    "conf_t": [
+     0,
+     0,
+     50
+    ],
+    "dis_groups": 0,
+    "disagree": 46,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      50
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 1940,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|tent": {
+    "batches": 50,
+    "conf_r": [
+     45,
+     0,
+     5
+    ],
+    "conf_t": [
+     50,
+     0,
+     0
+    ],
+    "dis_groups": 5,
+    "disagree": 110,
+    "joint": [
+     [
+      45,
+      0,
+      5
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 674,
+    "wrong_r": 5,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sector": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     25,
+     0
+    ],
+    "conf_t": [
+     0,
+     25,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 27,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      25,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 840,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sweep": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     0,
+     25
+    ],
+    "conf_t": [
+     0,
+     0,
+     25
+    ],
+    "dis_groups": 0,
+    "disagree": 46,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      25
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 1940,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|tent": {
+    "batches": 25,
+    "conf_r": [
+     25,
+     0,
+     0
+    ],
+    "conf_t": [
+     25,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 110,
+    "joint": [
+     [
+      25,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 674,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   }
+  },
+  "d_hx1.07": {
+   "N10|sector": {
+    "batches": 200,
+    "conf_r": [
+     2,
+     192,
+     0
+    ],
+    "conf_t": [
+     2,
+     192,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 25,
+    "joint": [
+     [
+      2,
+      0,
+      0
+     ],
+     [
+      0,
+      192,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 194,
+    "reasons": {
+     "named": 194,
+     "ps_few": 6
+    },
+    "used": 837,
+    "wrong_r": 2,
+    "wrong_t": 2,
+    "wrong_t_groups": [
+     70,
+     154
+    ]
+   },
+   "N10|sweep": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     0,
+     200
+    ],
+    "conf_t": [
+     0,
+     0,
+     200
+    ],
+    "dis_groups": 0,
+    "disagree": 44,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      200
+     ]
+    ],
+    "named": 200,
+    "reasons": {
+     "named": 200
+    },
+    "used": 1943,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|tent": {
+    "batches": 200,
+    "conf_r": [
+     97,
+     0,
+     84
+    ],
+    "conf_t": [
+     163,
+     0,
+     18
+    ],
+    "dis_groups": 66,
+    "disagree": 135,
+    "joint": [
+     [
+      97,
+      0,
+      66
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      18
+     ]
+    ],
+    "named": 181,
+    "reasons": {
+     "named": 181,
+     "ps_few": 19
+    },
+    "used": 666,
+    "wrong_r": 84,
+    "wrong_t": 18,
+    "wrong_t_groups": [
+     17,
+     19,
+     25,
+     53,
+     63,
+     69,
+     74,
+     76,
+     86,
+     89,
+     109,
+     129,
+     133,
+     153,
+     167,
+     171,
+     179,
+     188
+    ]
+   },
+   "N20|sector": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     100,
+     0
+    ],
+    "conf_t": [
+     0,
+     100,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 25,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      100,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 843,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|sweep": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     0,
+     100
+    ],
+    "conf_t": [
+     0,
+     0,
+     100
+    ],
+    "dis_groups": 0,
+    "disagree": 44,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      100
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 1943,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|tent": {
+    "batches": 100,
+    "conf_r": [
+     58,
+     0,
+     42
+    ],
+    "conf_t": [
+     94,
+     0,
+     6
+    ],
+    "dis_groups": 36,
+    "disagree": 137,
+    "joint": [
+     [
+      58,
+      0,
+      36
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      6
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 681,
+    "wrong_r": 42,
+    "wrong_t": 6,
+    "wrong_t_groups": [
+     8,
+     34,
+     46,
+     66,
+     76,
+     90
+    ]
+   },
+   "N40|sector": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     50,
+     0
+    ],
+    "conf_t": [
+     0,
+     50,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 25,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      50,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 843,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|sweep": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     0,
+     50
+    ],
+    "conf_t": [
+     0,
+     0,
+     50
+    ],
+    "dis_groups": 0,
+    "disagree": 44,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      50
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 1943,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|tent": {
+    "batches": 50,
+    "conf_r": [
+     31,
+     0,
+     19
+    ],
+    "conf_t": [
+     49,
+     0,
+     1
+    ],
+    "dis_groups": 18,
+    "disagree": 137,
+    "joint": [
+     [
+      31,
+      0,
+      18
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 681,
+    "wrong_r": 19,
+    "wrong_t": 1,
+    "wrong_t_groups": [
+     17
+    ]
+   },
+   "N80|sector": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     25,
+     0
+    ],
+    "conf_t": [
+     0,
+     25,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 25,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      25,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 843,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sweep": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     0,
+     25
+    ],
+    "conf_t": [
+     0,
+     0,
+     25
+    ],
+    "dis_groups": 0,
+    "disagree": 44,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      25
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 1943,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|tent": {
+    "batches": 25,
+    "conf_r": [
+     17,
+     0,
+     8
+    ],
+    "conf_t": [
+     25,
+     0,
+     0
+    ],
+    "dis_groups": 8,
+    "disagree": 137,
+    "joint": [
+     [
+      17,
+      0,
+      8
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 681,
+    "wrong_r": 8,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   }
+  },
+  "dc_dx0.9": {
+   "N10|sector": {
+    "batches": 200,
+    "conf_r": [
+     6,
+     187,
+     0
+    ],
+    "conf_t": [
+     2,
+     191,
+     0
+    ],
+    "dis_groups": 4,
+    "disagree": 54,
+    "joint": [
+     [
+      2,
+      0,
+      0
+     ],
+     [
+      4,
+      187,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 193,
+    "reasons": {
+     "named": 193,
+     "ps_few": 7
+    },
+    "used": 768,
+    "wrong_r": 6,
+    "wrong_t": 2,
+    "wrong_t_groups": [
+     70,
+     154
+    ]
+   },
+   "N10|sweep": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     0,
+     200
+    ],
+    "conf_t": [
+     0,
+     0,
+     200
+    ],
+    "dis_groups": 0,
+    "disagree": 45,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      200
+     ]
+    ],
+    "named": 200,
+    "reasons": {
+     "named": 200
+    },
+    "used": 1912,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|tent": {
+    "batches": 200,
+    "conf_r": [
+     28,
+     0,
+     145
+    ],
+    "conf_t": [
+     48,
+     0,
+     125
+    ],
+    "dis_groups": 30,
+    "disagree": 114,
+    "joint": [
+     [
+      23,
+      0,
+      25
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      5,
+      0,
+      120
+     ]
+    ],
+    "named": 173,
+    "reasons": {
+     "named": 173,
+     "ps_few": 27
+    },
+    "used": 594,
+    "wrong_r": 145,
+    "wrong_t": 125,
+    "wrong_t_groups": [
+     0,
+     2,
+     5,
+     8,
+     9,
+     13,
+     15,
+     17,
+     19,
+     20,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     30,
+     32,
+     33,
+     34,
+     38,
+     39,
+     40,
+     41,
+     42,
+     44,
+     46,
+     47,
+     48,
+     49,
+     50,
+     53,
+     54,
+     57,
+     58,
+     60,
+     61,
+     63,
+     64,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     81,
+     82,
+     86,
+     87,
+     88,
+     89,
+     90,
+     91,
+     93,
+     95,
+     99,
+     100,
+     101,
+     103,
+     104,
+     106,
+     107,
+     109,
+     110,
+     113,
+     114,
+     116,
+     117,
+     118,
+     120,
+     124,
+     126,
+     128,
+     129,
+     131,
+     133,
+     134,
+     139,
+     140,
+     142,
+     144,
+     146,
+     147,
+     150,
+     151,
+     153,
+     154,
+     156,
+     157,
+     158,
+     159,
+     164,
+     165,
+     166,
+     167,
+     168,
+     169,
+     170,
+     171,
+     173,
+     174,
+     175,
+     176,
+     177,
+     178,
+     179,
+     181,
+     183,
+     184,
+     185,
+     186,
+     188,
+     192,
+     193,
+     194,
+     195,
+     196,
+     197,
+     199
+    ]
+   },
+   "N20|sector": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     100,
+     0
+    ],
+    "conf_t": [
+     0,
+     100,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 55,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      100,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 775,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|sweep": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     0,
+     100
+    ],
+    "conf_t": [
+     0,
+     0,
+     100
+    ],
+    "dis_groups": 0,
+    "disagree": 45,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      100
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 1912,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|tent": {
+    "batches": 100,
+    "conf_r": [
+     11,
+     0,
+     88
+    ],
+    "conf_t": [
+     26,
+     0,
+     73
+    ],
+    "dis_groups": 19,
+    "disagree": 119,
+    "joint": [
+     [
+      9,
+      0,
+      17
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      71
+     ]
+    ],
+    "named": 99,
+    "reasons": {
+     "named": 99,
+     "ps_few": 1
+    },
+    "used": 614,
+    "wrong_r": 88,
+    "wrong_t": 73,
+    "wrong_t_groups": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     7,
+     8,
+     10,
+     12,
+     13,
+     15,
+     16,
+     17,
+     19,
+     20,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     41,
+     43,
+     44,
+     45,
+     46,
+     47,
+     50,
+     52,
+     53,
+     54,
+     57,
+     58,
+     59,
+     60,
+     62,
+     63,
+     64,
+     66,
+     69,
+     70,
+     72,
+     73,
+     75,
+     76,
+     77,
+     78,
+     79,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90,
+     92,
+     93,
+     96,
+     97,
+     98
+    ]
+   },
+   "N40|sector": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     50,
+     0
+    ],
+    "conf_t": [
+     0,
+     50,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 55,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      50,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 775,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|sweep": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     0,
+     50
+    ],
+    "conf_t": [
+     0,
+     0,
+     50
+    ],
+    "dis_groups": 0,
+    "disagree": 45,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      50
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 1912,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|tent": {
+    "batches": 50,
+    "conf_r": [
+     2,
+     0,
+     48
+    ],
+    "conf_t": [
+     11,
+     0,
+     39
+    ],
+    "dis_groups": 9,
+    "disagree": 121,
+    "joint": [
+     [
+      2,
+      0,
+      9
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      39
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 616,
+    "wrong_r": 48,
+    "wrong_t": 39,
+    "wrong_t_groups": [
+     0,
+     1,
+     4,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     21,
+     22,
+     23,
+     25,
+     26,
+     27,
+     29,
+     31,
+     32,
+     33,
+     35,
+     36,
+     38,
+     39,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     48,
+     49
+    ]
+   },
+   "N80|sector": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     25,
+     0
+    ],
+    "conf_t": [
+     0,
+     25,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 55,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      25,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 775,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sweep": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     0,
+     25
+    ],
+    "conf_t": [
+     0,
+     0,
+     25
+    ],
+    "dis_groups": 0,
+    "disagree": 45,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      25
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 1912,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|tent": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     0,
+     25
+    ],
+    "conf_t": [
+     6,
+     0,
+     19
+    ],
+    "dis_groups": 6,
+    "disagree": 121,
+    "joint": [
+     [
+      0,
+      0,
+      6
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      19
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 616,
+    "wrong_r": 25,
+    "wrong_t": 19,
+    "wrong_t_groups": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     13,
+     14,
+     16,
+     18,
+     19,
+     21,
+     22,
+     24
+    ]
+   }
+  },
+  "dc_dx0.93": {
+   "N10|sector": {
+    "batches": 200,
+    "conf_r": [
+     2,
+     192,
+     0
+    ],
+    "conf_t": [
+     1,
+     193,
+     0
+    ],
+    "dis_groups": 1,
+    "disagree": 36,
+    "joint": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      1,
+      192,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 194,
+    "reasons": {
+     "named": 194,
+     "ps_few": 6
+    },
+    "used": 788,
+    "wrong_r": 2,
+    "wrong_t": 1,
+    "wrong_t_groups": [
+     70
+    ]
+   },
+   "N10|sweep": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     0,
+     200
+    ],
+    "conf_t": [
+     0,
+     0,
+     200
+    ],
+    "dis_groups": 0,
+    "disagree": 67,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      200
+     ]
+    ],
+    "named": 200,
+    "reasons": {
+     "named": 200
+    },
+    "used": 1921,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|tent": {
+    "batches": 200,
+    "conf_r": [
+     84,
+     0,
+     90
+    ],
+    "conf_t": [
+     110,
+     0,
+     64
+    ],
+    "dis_groups": 52,
+    "disagree": 120,
+    "joint": [
+     [
+      71,
+      0,
+      39
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      13,
+      0,
+      51
+     ]
+    ],
+    "named": 174,
+    "reasons": {
+     "named": 174,
+     "ps_few": 26
+    },
+    "used": 609,
+    "wrong_r": 90,
+    "wrong_t": 64,
+    "wrong_t_groups": [
+     0,
+     2,
+     8,
+     9,
+     13,
+     15,
+     17,
+     19,
+     23,
+     25,
+     30,
+     40,
+     48,
+     49,
+     53,
+     60,
+     61,
+     63,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     74,
+     76,
+     82,
+     86,
+     89,
+     90,
+     91,
+     93,
+     99,
+     100,
+     103,
+     106,
+     109,
+     110,
+     116,
+     117,
+     124,
+     129,
+     133,
+     134,
+     144,
+     146,
+     147,
+     153,
+     156,
+     157,
+     164,
+     167,
+     168,
+     171,
+     176,
+     178,
+     179,
+     181,
+     184,
+     185,
+     188,
+     196,
+     197,
+     199
+    ]
+   },
+   "N20|sector": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     100,
+     0
+    ],
+    "conf_t": [
+     0,
+     100,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 37,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      100,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 794,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|sweep": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     0,
+     100
+    ],
+    "conf_t": [
+     0,
+     0,
+     100
+    ],
+    "dis_groups": 0,
+    "disagree": 67,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      100
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 1921,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|tent": {
+    "batches": 100,
+    "conf_r": [
+     42,
+     0,
+     57
+    ],
+    "conf_t": [
+     71,
+     0,
+     28
+    ],
+    "dis_groups": 35,
+    "disagree": 122,
+    "joint": [
+     [
+      39,
+      0,
+      32
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      3,
+      0,
+      25
+     ]
+    ],
+    "named": 99,
+    "reasons": {
+     "named": 99,
+     "ps_few": 1
+    },
+    "used": 629,
+    "wrong_r": 57,
+    "wrong_t": 28,
+    "wrong_t_groups": [
+     0,
+     2,
+     4,
+     8,
+     20,
+     24,
+     30,
+     31,
+     34,
+     35,
+     36,
+     38,
+     43,
+     44,
+     45,
+     46,
+     58,
+     64,
+     66,
+     70,
+     73,
+     76,
+     78,
+     85,
+     89,
+     90,
+     92,
+     98
+    ]
+   },
+   "N40|sector": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     50,
+     0
+    ],
+    "conf_t": [
+     0,
+     50,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 37,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      50,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 794,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|sweep": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     0,
+     50
+    ],
+    "conf_t": [
+     0,
+     0,
+     50
+    ],
+    "dis_groups": 0,
+    "disagree": 67,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      50
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 1921,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|tent": {
+    "batches": 50,
+    "conf_r": [
+     23,
+     0,
+     27
+    ],
+    "conf_t": [
+     43,
+     0,
+     7
+    ],
+    "dis_groups": 20,
+    "disagree": 122,
+    "joint": [
+     [
+      23,
+      0,
+      20
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      7
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 631,
+    "wrong_r": 27,
+    "wrong_t": 7,
+    "wrong_t_groups": [
+     4,
+     15,
+     17,
+     22,
+     29,
+     42,
+     44
+    ]
+   },
+   "N80|sector": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     25,
+     0
+    ],
+    "conf_t": [
+     0,
+     25,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 37,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      25,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 794,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sweep": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     0,
+     25
+    ],
+    "conf_t": [
+     0,
+     0,
+     25
+    ],
+    "dis_groups": 0,
+    "disagree": 67,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      25
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 1921,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|tent": {
+    "batches": 25,
+    "conf_r": [
+     8,
+     0,
+     17
+    ],
+    "conf_t": [
+     25,
+     0,
+     0
+    ],
+    "dis_groups": 17,
+    "disagree": 122,
+    "joint": [
+     [
+      8,
+      0,
+      17
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 631,
+    "wrong_r": 17,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   }
+  },
+  "dc_dx0.95": {
+   "N10|sector": {
+    "batches": 200,
+    "conf_r": [
+     2,
+     192,
+     0
+    ],
+    "conf_t": [
+     1,
+     193,
+     0
+    ],
+    "dis_groups": 1,
+    "disagree": 25,
+    "joint": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      1,
+      192,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 194,
+    "reasons": {
+     "named": 194,
+     "ps_few": 6
+    },
+    "used": 803,
+    "wrong_r": 2,
+    "wrong_t": 1,
+    "wrong_t_groups": [
+     70
+    ]
+   },
+   "N10|sweep": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     0,
+     200
+    ],
+    "conf_t": [
+     0,
+     0,
+     200
+    ],
+    "dis_groups": 0,
+    "disagree": 75,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      200
+     ]
+    ],
+    "named": 200,
+    "reasons": {
+     "named": 200
+    },
+    "used": 1927,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|tent": {
+    "batches": 200,
+    "conf_r": [
+     110,
+     0,
+     65
+    ],
+    "conf_t": [
+     146,
+     0,
+     29
+    ],
+    "dis_groups": 40,
+    "disagree": 98,
+    "joint": [
+     [
+      108,
+      0,
+      38
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      27
+     ]
+    ],
+    "named": 175,
+    "reasons": {
+     "named": 175,
+     "ps_few": 25
+    },
+    "used": 616,
+    "wrong_r": 65,
+    "wrong_t": 29,
+    "wrong_t_groups": [
+     0,
+     13,
+     15,
+     17,
+     19,
+     25,
+     40,
+     49,
+     53,
+     63,
+     69,
+     72,
+     74,
+     76,
+     86,
+     89,
+     109,
+     117,
+     129,
+     133,
+     153,
+     167,
+     171,
+     179,
+     181,
+     188,
+     196,
+     197,
+     199
+    ]
+   },
+   "N20|sector": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     100,
+     0
+    ],
+    "conf_t": [
+     0,
+     100,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 25,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      100,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 809,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|sweep": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     0,
+     100
+    ],
+    "conf_t": [
+     0,
+     0,
+     100
+    ],
+    "dis_groups": 0,
+    "disagree": 75,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      100
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 1927,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|tent": {
+    "batches": 100,
+    "conf_r": [
+     72,
+     0,
+     27
+    ],
+    "conf_t": [
+     90,
+     0,
+     9
+    ],
+    "dis_groups": 22,
+    "disagree": 100,
+    "joint": [
+     [
+      70,
+      0,
+      20
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      7
+     ]
+    ],
+    "named": 99,
+    "reasons": {
+     "named": 99,
+     "ps_few": 1
+    },
+    "used": 635,
+    "wrong_r": 27,
+    "wrong_t": 9,
+    "wrong_t_groups": [
+     8,
+     34,
+     46,
+     64,
+     66,
+     76,
+     89,
+     90,
+     98
+    ]
+   },
+   "N40|sector": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     50,
+     0
+    ],
+    "conf_t": [
+     0,
+     50,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 25,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      50,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 809,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|sweep": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     0,
+     50
+    ],
+    "conf_t": [
+     0,
+     0,
+     50
+    ],
+    "dis_groups": 0,
+    "disagree": 75,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      50
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 1927,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|tent": {
+    "batches": 50,
+    "conf_r": [
+     43,
+     0,
+     7
+    ],
+    "conf_t": [
+     49,
+     0,
+     1
+    ],
+    "dis_groups": 8,
+    "disagree": 100,
+    "joint": [
+     [
+      42,
+      0,
+      7
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 637,
+    "wrong_r": 7,
+    "wrong_t": 1,
+    "wrong_t_groups": [
+     17
+    ]
+   },
+   "N80|sector": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     25,
+     0
+    ],
+    "conf_t": [
+     0,
+     25,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 25,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      25,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 809,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sweep": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     0,
+     25
+    ],
+    "conf_t": [
+     0,
+     0,
+     25
+    ],
+    "dis_groups": 0,
+    "disagree": 75,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      25
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 1927,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|tent": {
+    "batches": 25,
+    "conf_r": [
+     24,
+     0,
+     1
+    ],
+    "conf_t": [
+     25,
+     0,
+     0
+    ],
+    "dis_groups": 1,
+    "disagree": 100,
+    "joint": [
+     [
+      24,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 637,
+    "wrong_r": 1,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   }
+  },
+  "dc_dx0.97": {
+   "N10|sector": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     194,
+     0
+    ],
+    "conf_t": [
+     0,
+     194,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 17,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      194,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 194,
+    "reasons": {
+     "named": 194,
+     "ps_few": 6
+    },
+    "used": 811,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|sweep": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     0,
+     200
+    ],
+    "conf_t": [
+     0,
+     0,
+     200
+    ],
+    "dis_groups": 0,
+    "disagree": 78,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      200
+     ]
+    ],
+    "named": 200,
+    "reasons": {
+     "named": 200
+    },
+    "used": 1930,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|tent": {
+    "batches": 200,
+    "conf_r": [
+     142,
+     0,
+     35
+    ],
+    "conf_t": [
+     158,
+     0,
+     19
+    ],
+    "dis_groups": 18,
+    "disagree": 96,
+    "joint": [
+     [
+      141,
+      0,
+      17
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      18
+     ]
+    ],
+    "named": 177,
+    "reasons": {
+     "named": 177,
+     "ps_few": 23
+    },
+    "used": 631,
+    "wrong_r": 35,
+    "wrong_t": 19,
+    "wrong_t_groups": [
+     0,
+     17,
+     19,
+     25,
+     40,
+     49,
+     53,
+     69,
+     74,
+     76,
+     86,
+     89,
+     109,
+     129,
+     133,
+     153,
+     171,
+     179,
+     199
+    ]
+   },
+   "N20|sector": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     100,
+     0
+    ],
+    "conf_t": [
+     0,
+     100,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 17,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      100,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 817,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|sweep": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     0,
+     100
+    ],
+    "conf_t": [
+     0,
+     0,
+     100
+    ],
+    "dis_groups": 0,
+    "disagree": 78,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      100
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 1930,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|tent": {
+    "batches": 100,
+    "conf_r": [
+     92,
+     0,
+     7
+    ],
+    "conf_t": [
+     94,
+     0,
+     5
+    ],
+    "dis_groups": 4,
+    "disagree": 97,
+    "joint": [
+     [
+      91,
+      0,
+      3
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      4
+     ]
+    ],
+    "named": 99,
+    "reasons": {
+     "named": 99,
+     "ps_few": 1
+    },
+    "used": 648,
+    "wrong_r": 7,
+    "wrong_t": 5,
+    "wrong_t_groups": [
+     8,
+     34,
+     66,
+     76,
+     90
+    ]
+   },
+   "N40|sector": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     50,
+     0
+    ],
+    "conf_t": [
+     0,
+     50,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 17,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      50,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 817,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|sweep": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     0,
+     50
+    ],
+    "conf_t": [
+     0,
+     0,
+     50
+    ],
+    "dis_groups": 0,
+    "disagree": 78,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      50
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 1930,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|tent": {
+    "batches": 50,
+    "conf_r": [
+     50,
+     0,
+     0
+    ],
+    "conf_t": [
+     50,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 97,
+    "joint": [
+     [
+      50,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 650,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sector": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     25,
+     0
+    ],
+    "conf_t": [
+     0,
+     25,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 17,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      25,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 817,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sweep": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     0,
+     25
+    ],
+    "conf_t": [
+     0,
+     0,
+     25
+    ],
+    "dis_groups": 0,
+    "disagree": 78,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      25
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 1930,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|tent": {
+    "batches": 25,
+    "conf_r": [
+     25,
+     0,
+     0
+    ],
+    "conf_t": [
+     25,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 97,
+    "joint": [
+     [
+      25,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 650,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   }
+  },
+  "dc_dx1.03": {
+   "N10|sector": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     194,
+     0
+    ],
+    "conf_t": [
+     0,
+     194,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 6,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      194,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 194,
+    "reasons": {
+     "named": 194,
+     "ps_few": 6
+    },
+    "used": 851,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|sweep": {
+    "batches": 200,
+    "conf_r": [
+     2,
+     0,
+     198
+    ],
+    "conf_t": [
+     0,
+     0,
+     200
+    ],
+    "dis_groups": 2,
+    "disagree": 181,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      198
+     ]
+    ],
+    "named": 200,
+    "reasons": {
+     "named": 200
+    },
+    "used": 1942,
+    "wrong_r": 2,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|tent": {
+    "batches": 200,
+    "conf_r": [
+     178,
+     0,
+     1
+    ],
+    "conf_t": [
+     177,
+     0,
+     2
+    ],
+    "dis_groups": 1,
+    "disagree": 63,
+    "joint": [
+     [
+      177,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "named": 179,
+    "reasons": {
+     "named": 179,
+     "ps_few": 21
+    },
+    "used": 661,
+    "wrong_r": 1,
+    "wrong_t": 2,
+    "wrong_t_groups": [
+     69,
+     153
+    ]
+   },
+   "N20|sector": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     100,
+     0
+    ],
+    "conf_t": [
+     0,
+     100,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 6,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      100,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 857,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|sweep": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     0,
+     100
+    ],
+    "conf_t": [
+     0,
+     0,
+     100
+    ],
+    "dis_groups": 0,
+    "disagree": 181,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      100
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 1942,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|tent": {
+    "batches": 100,
+    "conf_r": [
+     99,
+     0,
+     1
+    ],
+    "conf_t": [
+     99,
+     0,
+     1
+    ],
+    "dis_groups": 0,
+    "disagree": 64,
+    "joint": [
+     [
+      99,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 678,
+    "wrong_r": 1,
+    "wrong_t": 1,
+    "wrong_t_groups": [
+     76
+    ]
+   },
+   "N40|sector": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     50,
+     0
+    ],
+    "conf_t": [
+     0,
+     50,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 6,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      50,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 857,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|sweep": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     0,
+     50
+    ],
+    "conf_t": [
+     0,
+     0,
+     50
+    ],
+    "dis_groups": 0,
+    "disagree": 181,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      50
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 1942,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|tent": {
+    "batches": 50,
+    "conf_r": [
+     50,
+     0,
+     0
+    ],
+    "conf_t": [
+     50,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 64,
+    "joint": [
+     [
+      50,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 678,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sector": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     25,
+     0
+    ],
+    "conf_t": [
+     0,
+     25,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 6,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      25,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 857,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sweep": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     0,
+     25
+    ],
+    "conf_t": [
+     0,
+     0,
+     25
+    ],
+    "dis_groups": 0,
+    "disagree": 181,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      25
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 1942,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|tent": {
+    "batches": 25,
+    "conf_r": [
+     25,
+     0,
+     0
+    ],
+    "conf_t": [
+     25,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 64,
+    "joint": [
+     [
+      25,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 678,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   }
+  },
+  "dc_dx1.05": {
+   "N10|sector": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     194,
+     0
+    ],
+    "conf_t": [
+     0,
+     194,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 6,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      194,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 194,
+    "reasons": {
+     "named": 194,
+     "ps_few": 6
+    },
+    "used": 861,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|sweep": {
+    "batches": 200,
+    "conf_r": [
+     16,
+     0,
+     184
+    ],
+    "conf_t": [
+     0,
+     0,
+     200
+    ],
+    "dis_groups": 16,
+    "disagree": 266,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      16,
+      0,
+      184
+     ]
+    ],
+    "named": 200,
+    "reasons": {
+     "named": 200
+    },
+    "used": 1944,
+    "wrong_r": 16,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|tent": {
+    "batches": 200,
+    "conf_r": [
+     178,
+     2,
+     1
+    ],
+    "conf_t": [
+     180,
+     0,
+     1
+    ],
+    "dis_groups": 2,
+    "disagree": 55,
+    "joint": [
+     [
+      178,
+      2,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "named": 181,
+    "reasons": {
+     "named": 181,
+     "ps_few": 19
+    },
+    "used": 677,
+    "wrong_r": 3,
+    "wrong_t": 1,
+    "wrong_t_groups": [
+     153
+    ]
+   },
+   "N20|sector": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     100,
+     0
+    ],
+    "conf_t": [
+     0,
+     100,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 6,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      100,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 867,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|sweep": {
+    "batches": 100,
+    "conf_r": [
+     1,
+     0,
+     99
+    ],
+    "conf_t": [
+     0,
+     0,
+     100
+    ],
+    "dis_groups": 1,
+    "disagree": 266,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      99
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 1944,
+    "wrong_r": 1,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|tent": {
+    "batches": 100,
+    "conf_r": [
+     99,
+     0,
+     1
+    ],
+    "conf_t": [
+     99,
+     0,
+     1
+    ],
+    "dis_groups": 0,
+    "disagree": 56,
+    "joint": [
+     [
+      99,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 692,
+    "wrong_r": 1,
+    "wrong_t": 1,
+    "wrong_t_groups": [
+     76
+    ]
+   },
+   "N40|sector": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     50,
+     0
+    ],
+    "conf_t": [
+     0,
+     50,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 6,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      50,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 867,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|sweep": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     0,
+     50
+    ],
+    "conf_t": [
+     0,
+     0,
+     50
+    ],
+    "dis_groups": 0,
+    "disagree": 266,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      50
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 1944,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|tent": {
+    "batches": 50,
+    "conf_r": [
+     50,
+     0,
+     0
+    ],
+    "conf_t": [
+     50,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 56,
+    "joint": [
+     [
+      50,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 692,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sector": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     25,
+     0
+    ],
+    "conf_t": [
+     0,
+     25,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 6,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      25,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 867,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sweep": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     0,
+     25
+    ],
+    "conf_t": [
+     0,
+     0,
+     25
+    ],
+    "dis_groups": 0,
+    "disagree": 266,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      25
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 1944,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|tent": {
+    "batches": 25,
+    "conf_r": [
+     25,
+     0,
+     0
+    ],
+    "conf_t": [
+     25,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 56,
+    "joint": [
+     [
+      25,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 692,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   }
+  },
+  "dc_dx1.07": {
+   "N10|sector": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     194,
+     0
+    ],
+    "conf_t": [
+     0,
+     194,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 5,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      194,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 194,
+    "reasons": {
+     "named": 194,
+     "ps_few": 6
+    },
+    "used": 869,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|sweep": {
+    "batches": 200,
+    "conf_r": [
+     69,
+     0,
+     131
+    ],
+    "conf_t": [
+     4,
+     0,
+     196
+    ],
+    "dis_groups": 65,
+    "disagree": 336,
+    "joint": [
+     [
+      4,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      65,
+      0,
+      131
+     ]
+    ],
+    "named": 200,
+    "reasons": {
+     "named": 200
+    },
+    "used": 1946,
+    "wrong_r": 69,
+    "wrong_t": 4,
+    "wrong_t_groups": [
+     66,
+     87,
+     176,
+     182
+    ]
+   },
+   "N10|tent": {
+    "batches": 200,
+    "conf_r": [
+     175,
+     5,
+     1
+    ],
+    "conf_t": [
+     177,
+     3,
+     1
+    ],
+    "dis_groups": 2,
+    "disagree": 63,
+    "joint": [
+     [
+      175,
+      2,
+      0
+     ],
+     [
+      0,
+      3,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "named": 181,
+    "reasons": {
+     "named": 181,
+     "ps_few": 19
+    },
+    "used": 682,
+    "wrong_r": 6,
+    "wrong_t": 4,
+    "wrong_t_groups": [
+     62,
+     135,
+     153,
+     194
+    ]
+   },
+   "N20|sector": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     100,
+     0
+    ],
+    "conf_t": [
+     0,
+     100,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 5,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      100,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 875,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|sweep": {
+    "batches": 100,
+    "conf_r": [
+     33,
+     0,
+     67
+    ],
+    "conf_t": [
+     0,
+     0,
+     100
+    ],
+    "dis_groups": 33,
+    "disagree": 336,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      33,
+      0,
+      67
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 1946,
+    "wrong_r": 33,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|tent": {
+    "batches": 100,
+    "conf_r": [
+     99,
+     0,
+     1
+    ],
+    "conf_t": [
+     99,
+     0,
+     1
+    ],
+    "dis_groups": 0,
+    "disagree": 66,
+    "joint": [
+     [
+      99,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 698,
+    "wrong_r": 1,
+    "wrong_t": 1,
+    "wrong_t_groups": [
+     76
+    ]
+   },
+   "N40|sector": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     50,
+     0
+    ],
+    "conf_t": [
+     0,
+     50,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 5,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      50,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 875,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|sweep": {
+    "batches": 50,
+    "conf_r": [
+     16,
+     0,
+     34
+    ],
+    "conf_t": [
+     0,
+     0,
+     50
+    ],
+    "dis_groups": 16,
+    "disagree": 336,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      16,
+      0,
+      34
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 1946,
+    "wrong_r": 16,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|tent": {
+    "batches": 50,
+    "conf_r": [
+     50,
+     0,
+     0
+    ],
+    "conf_t": [
+     50,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 66,
+    "joint": [
+     [
+      50,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 698,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sector": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     25,
+     0
+    ],
+    "conf_t": [
+     0,
+     25,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 5,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      25,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 875,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sweep": {
+    "batches": 25,
+    "conf_r": [
+     5,
+     0,
+     20
+    ],
+    "conf_t": [
+     0,
+     0,
+     25
+    ],
+    "dis_groups": 5,
+    "disagree": 336,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      5,
+      0,
+      20
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 1946,
+    "wrong_r": 5,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|tent": {
+    "batches": 25,
+    "conf_r": [
+     25,
+     0,
+     0
+    ],
+    "conf_t": [
+     25,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 66,
+    "joint": [
+     [
+      25,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 698,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   }
+  },
+  "dc_hx0.93": {
+   "N10|sector": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     194,
+     0
+    ],
+    "conf_t": [
+     0,
+     194,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 5,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      194,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 194,
+    "reasons": {
+     "named": 194,
+     "ps_few": 6
+    },
+    "used": 823,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|sweep": {
+    "batches": 200,
+    "conf_r": [
+     102,
+     0,
+     98
+    ],
+    "conf_t": [
+     1,
+     0,
+     199
+    ],
+    "dis_groups": 101,
+    "disagree": 446,
+    "joint": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      101,
+      0,
+      98
+     ]
+    ],
+    "named": 200,
+    "reasons": {
+     "named": 200
+    },
+    "used": 1932,
+    "wrong_r": 102,
+    "wrong_t": 1,
+    "wrong_t_groups": [
+     182
+    ]
+   },
+   "N10|tent": {
+    "batches": 200,
+    "conf_r": [
+     169,
+     6,
+     1
+    ],
+    "conf_t": [
+     171,
+     4,
+     1
+    ],
+    "dis_groups": 2,
+    "disagree": 44,
+    "joint": [
+     [
+      169,
+      2,
+      0
+     ],
+     [
+      0,
+      4,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "named": 176,
+    "reasons": {
+     "named": 176,
+     "ps_few": 24
+    },
+    "used": 630,
+    "wrong_r": 7,
+    "wrong_t": 5,
+    "wrong_t_groups": [
+     48,
+     62,
+     135,
+     153,
+     194
+    ]
+   },
+   "N20|sector": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     100,
+     0
+    ],
+    "conf_t": [
+     0,
+     100,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 5,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      100,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 829,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|sweep": {
+    "batches": 100,
+    "conf_r": [
+     50,
+     0,
+     50
+    ],
+    "conf_t": [
+     0,
+     0,
+     100
+    ],
+    "dis_groups": 50,
+    "disagree": 446,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      50,
+      0,
+      50
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 1932,
+    "wrong_r": 50,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|tent": {
+    "batches": 100,
+    "conf_r": [
+     98,
+     1,
+     0
+    ],
+    "conf_t": [
+     97,
+     1,
+     1
+    ],
+    "dis_groups": 1,
+    "disagree": 46,
+    "joint": [
+     [
+      97,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      1,
+      0,
+      0
+     ]
+    ],
+    "named": 99,
+    "reasons": {
+     "named": 99,
+     "ps_few": 1
+    },
+    "used": 648,
+    "wrong_r": 1,
+    "wrong_t": 2,
+    "wrong_t_groups": [
+     24,
+     76
+    ]
+   },
+   "N40|sector": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     50,
+     0
+    ],
+    "conf_t": [
+     0,
+     50,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 5,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      50,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 829,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|sweep": {
+    "batches": 50,
+    "conf_r": [
+     27,
+     0,
+     23
+    ],
+    "conf_t": [
+     0,
+     0,
+     50
+    ],
+    "dis_groups": 27,
+    "disagree": 446,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      27,
+      0,
+      23
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 1932,
+    "wrong_r": 27,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|tent": {
+    "batches": 50,
+    "conf_r": [
+     50,
+     0,
+     0
+    ],
+    "conf_t": [
+     50,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 46,
+    "joint": [
+     [
+      50,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 650,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sector": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     25,
+     0
+    ],
+    "conf_t": [
+     0,
+     25,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 5,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      25,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 829,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sweep": {
+    "batches": 25,
+    "conf_r": [
+     12,
+     0,
+     13
+    ],
+    "conf_t": [
+     0,
+     0,
+     25
+    ],
+    "dis_groups": 12,
+    "disagree": 446,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      12,
+      0,
+      13
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 1932,
+    "wrong_r": 12,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|tent": {
+    "batches": 25,
+    "conf_r": [
+     25,
+     0,
+     0
+    ],
+    "conf_t": [
+     25,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 46,
+    "joint": [
+     [
+      25,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 650,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   }
+  },
+  "dc_hx0.95": {
+   "N10|sector": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     194,
+     0
+    ],
+    "conf_t": [
+     0,
+     194,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 6,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      194,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 194,
+    "reasons": {
+     "named": 194,
+     "ps_few": 6
+    },
+    "used": 826,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|sweep": {
+    "batches": 200,
+    "conf_r": [
+     29,
+     0,
+     171
+    ],
+    "conf_t": [
+     0,
+     0,
+     200
+    ],
+    "dis_groups": 29,
+    "disagree": 320,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      29,
+      0,
+      171
+     ]
+    ],
+    "named": 200,
+    "reasons": {
+     "named": 200
+    },
+    "used": 1932,
+    "wrong_r": 29,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|tent": {
+    "batches": 200,
+    "conf_r": [
+     173,
+     3,
+     1
+    ],
+    "conf_t": [
+     174,
+     1,
+     2
+    ],
+    "dis_groups": 3,
+    "disagree": 49,
+    "joint": [
+     [
+      172,
+      2,
+      0
+     ],
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "named": 177,
+    "reasons": {
+     "named": 177,
+     "ps_few": 23
+    },
+    "used": 638,
+    "wrong_r": 4,
+    "wrong_t": 3,
+    "wrong_t_groups": [
+     62,
+     69,
+     153
+    ]
+   },
+   "N20|sector": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     100,
+     0
+    ],
+    "conf_t": [
+     0,
+     100,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 6,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      100,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 832,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|sweep": {
+    "batches": 100,
+    "conf_r": [
+     4,
+     0,
+     96
+    ],
+    "conf_t": [
+     0,
+     0,
+     100
+    ],
+    "dis_groups": 4,
+    "disagree": 320,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      4,
+      0,
+      96
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 1932,
+    "wrong_r": 4,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|tent": {
+    "batches": 100,
+    "conf_r": [
+     98,
+     0,
+     1
+    ],
+    "conf_t": [
+     98,
+     0,
+     1
+    ],
+    "dis_groups": 0,
+    "disagree": 50,
+    "joint": [
+     [
+      98,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "named": 99,
+    "reasons": {
+     "named": 99,
+     "ps_few": 1
+    },
+    "used": 655,
+    "wrong_r": 1,
+    "wrong_t": 1,
+    "wrong_t_groups": [
+     76
+    ]
+   },
+   "N40|sector": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     50,
+     0
+    ],
+    "conf_t": [
+     0,
+     50,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 6,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      50,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 832,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|sweep": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     0,
+     50
+    ],
+    "conf_t": [
+     0,
+     0,
+     50
+    ],
+    "dis_groups": 0,
+    "disagree": 320,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      50
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 1932,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|tent": {
+    "batches": 50,
+    "conf_r": [
+     50,
+     0,
+     0
+    ],
+    "conf_t": [
+     50,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 50,
+    "joint": [
+     [
+      50,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 657,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sector": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     25,
+     0
+    ],
+    "conf_t": [
+     0,
+     25,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 6,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      25,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 832,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sweep": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     0,
+     25
+    ],
+    "conf_t": [
+     0,
+     0,
+     25
+    ],
+    "dis_groups": 0,
+    "disagree": 320,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      25
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 1932,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|tent": {
+    "batches": 25,
+    "conf_r": [
+     25,
+     0,
+     0
+    ],
+    "conf_t": [
+     25,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 50,
+    "joint": [
+     [
+      25,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 657,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   }
+  },
+  "dc_hx0.97": {
+   "N10|sector": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     194,
+     0
+    ],
+    "conf_t": [
+     0,
+     194,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 6,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      194,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 194,
+    "reasons": {
+     "named": 194,
+     "ps_few": 6
+    },
+    "used": 827,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|sweep": {
+    "batches": 200,
+    "conf_r": [
+     2,
+     0,
+     198
+    ],
+    "conf_t": [
+     0,
+     0,
+     200
+    ],
+    "dis_groups": 2,
+    "disagree": 202,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      198
+     ]
+    ],
+    "named": 200,
+    "reasons": {
+     "named": 200
+    },
+    "used": 1932,
+    "wrong_r": 2,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|tent": {
+    "batches": 200,
+    "conf_r": [
+     176,
+     1,
+     1
+    ],
+    "conf_t": [
+     175,
+     1,
+     2
+    ],
+    "dis_groups": 1,
+    "disagree": 43,
+    "joint": [
+     [
+      175,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "named": 178,
+    "reasons": {
+     "named": 178,
+     "ps_few": 22
+    },
+    "used": 646,
+    "wrong_r": 2,
+    "wrong_t": 3,
+    "wrong_t_groups": [
+     62,
+     69,
+     153
+    ]
+   },
+   "N20|sector": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     100,
+     0
+    ],
+    "conf_t": [
+     0,
+     100,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 6,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      100,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 833,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|sweep": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     0,
+     100
+    ],
+    "conf_t": [
+     0,
+     0,
+     100
+    ],
+    "dis_groups": 0,
+    "disagree": 202,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      100
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 1932,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|tent": {
+    "batches": 100,
+    "conf_r": [
+     98,
+     0,
+     1
+    ],
+    "conf_t": [
+     98,
+     0,
+     1
+    ],
+    "dis_groups": 0,
+    "disagree": 44,
+    "joint": [
+     [
+      98,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "named": 99,
+    "reasons": {
+     "named": 99,
+     "ps_few": 1
+    },
+    "used": 662,
+    "wrong_r": 1,
+    "wrong_t": 1,
+    "wrong_t_groups": [
+     76
+    ]
+   },
+   "N40|sector": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     50,
+     0
+    ],
+    "conf_t": [
+     0,
+     50,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 6,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      50,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 833,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|sweep": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     0,
+     50
+    ],
+    "conf_t": [
+     0,
+     0,
+     50
+    ],
+    "dis_groups": 0,
+    "disagree": 202,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      50
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 1932,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|tent": {
+    "batches": 50,
+    "conf_r": [
+     50,
+     0,
+     0
+    ],
+    "conf_t": [
+     50,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 44,
+    "joint": [
+     [
+      50,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 664,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sector": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     25,
+     0
+    ],
+    "conf_t": [
+     0,
+     25,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 6,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      25,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 833,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sweep": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     0,
+     25
+    ],
+    "conf_t": [
+     0,
+     0,
+     25
+    ],
+    "dis_groups": 0,
+    "disagree": 202,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      25
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 1932,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|tent": {
+    "batches": 25,
+    "conf_r": [
+     25,
+     0,
+     0
+    ],
+    "conf_t": [
+     25,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 44,
+    "joint": [
+     [
+      25,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 664,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   }
+  },
+  "dc_hx1.03": {
+   "N10|sector": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     194,
+     0
+    ],
+    "conf_t": [
+     0,
+     194,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 16,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      194,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 194,
+    "reasons": {
+     "named": 194,
+     "ps_few": 6
+    },
+    "used": 831,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|sweep": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     0,
+     200
+    ],
+    "conf_t": [
+     0,
+     0,
+     200
+    ],
+    "dis_groups": 0,
+    "disagree": 64,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      200
+     ]
+    ],
+    "named": 200,
+    "reasons": {
+     "named": 200
+    },
+    "used": 1939,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|tent": {
+    "batches": 200,
+    "conf_r": [
+     146,
+     0,
+     33
+    ],
+    "conf_t": [
+     164,
+     0,
+     15
+    ],
+    "dis_groups": 18,
+    "disagree": 95,
+    "joint": [
+     [
+      146,
+      0,
+      18
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      15
+     ]
+    ],
+    "named": 179,
+    "reasons": {
+     "named": 179,
+     "ps_few": 21
+    },
+    "used": 651,
+    "wrong_r": 33,
+    "wrong_t": 15,
+    "wrong_t_groups": [
+     0,
+     17,
+     40,
+     49,
+     53,
+     69,
+     74,
+     86,
+     89,
+     129,
+     133,
+     153,
+     171,
+     179,
+     199
+    ]
+   },
+   "N20|sector": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     100,
+     0
+    ],
+    "conf_t": [
+     0,
+     100,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 16,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      100,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 837,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|sweep": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     0,
+     100
+    ],
+    "conf_t": [
+     0,
+     0,
+     100
+    ],
+    "dis_groups": 0,
+    "disagree": 64,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      100
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 1939,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|tent": {
+    "batches": 100,
+    "conf_r": [
+     93,
+     0,
+     7
+    ],
+    "conf_t": [
+     98,
+     0,
+     2
+    ],
+    "dis_groups": 5,
+    "disagree": 96,
+    "joint": [
+     [
+      93,
+      0,
+      5
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      2
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 668,
+    "wrong_r": 7,
+    "wrong_t": 2,
+    "wrong_t_groups": [
+     66,
+     76
+    ]
+   },
+   "N40|sector": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     50,
+     0
+    ],
+    "conf_t": [
+     0,
+     50,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 16,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      50,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 837,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|sweep": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     0,
+     50
+    ],
+    "conf_t": [
+     0,
+     0,
+     50
+    ],
+    "dis_groups": 0,
+    "disagree": 64,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      50
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 1939,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|tent": {
+    "batches": 50,
+    "conf_r": [
+     50,
+     0,
+     0
+    ],
+    "conf_t": [
+     50,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 96,
+    "joint": [
+     [
+      50,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 668,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sector": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     25,
+     0
+    ],
+    "conf_t": [
+     0,
+     25,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 16,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      25,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 837,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sweep": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     0,
+     25
+    ],
+    "conf_t": [
+     0,
+     0,
+     25
+    ],
+    "dis_groups": 0,
+    "disagree": 64,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      25
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 1939,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|tent": {
+    "batches": 25,
+    "conf_r": [
+     25,
+     0,
+     0
+    ],
+    "conf_t": [
+     25,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 96,
+    "joint": [
+     [
+      25,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 668,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   }
+  },
+  "dc_hx1.05": {
+   "N10|sector": {
+    "batches": 200,
+    "conf_r": [
+     1,
+     193,
+     0
+    ],
+    "conf_t": [
+     0,
+     194,
+     0
+    ],
+    "dis_groups": 1,
+    "disagree": 23,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      193,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 194,
+    "reasons": {
+     "named": 194,
+     "ps_few": 6
+    },
+    "used": 834,
+    "wrong_r": 1,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|sweep": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     0,
+     200
+    ],
+    "conf_t": [
+     0,
+     0,
+     200
+    ],
+    "dis_groups": 0,
+    "disagree": 44,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      200
+     ]
+    ],
+    "named": 200,
+    "reasons": {
+     "named": 200
+    },
+    "used": 1940,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|tent": {
+    "batches": 200,
+    "conf_r": [
+     119,
+     0,
+     60
+    ],
+    "conf_t": [
+     162,
+     0,
+     17
+    ],
+    "dis_groups": 45,
+    "disagree": 115,
+    "joint": [
+     [
+      118,
+      0,
+      44
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      16
+     ]
+    ],
+    "named": 179,
+    "reasons": {
+     "named": 179,
+     "ps_few": 21
+    },
+    "used": 657,
+    "wrong_r": 60,
+    "wrong_t": 17,
+    "wrong_t_groups": [
+     17,
+     19,
+     25,
+     53,
+     69,
+     74,
+     76,
+     86,
+     89,
+     129,
+     133,
+     153,
+     167,
+     171,
+     179,
+     188,
+     199
+    ]
+   },
+   "N20|sector": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     100,
+     0
+    ],
+    "conf_t": [
+     0,
+     100,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 23,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      100,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 840,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|sweep": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     0,
+     100
+    ],
+    "conf_t": [
+     0,
+     0,
+     100
+    ],
+    "dis_groups": 0,
+    "disagree": 44,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      100
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 1940,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|tent": {
+    "batches": 100,
+    "conf_r": [
+     81,
+     0,
+     19
+    ],
+    "conf_t": [
+     97,
+     0,
+     3
+    ],
+    "dis_groups": 18,
+    "disagree": 117,
+    "joint": [
+     [
+      80,
+      0,
+      17
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      2
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 674,
+    "wrong_r": 19,
+    "wrong_t": 3,
+    "wrong_t_groups": [
+     34,
+     66,
+     76
+    ]
+   },
+   "N40|sector": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     50,
+     0
+    ],
+    "conf_t": [
+     0,
+     50,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 23,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      50,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 840,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|sweep": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     0,
+     50
+    ],
+    "conf_t": [
+     0,
+     0,
+     50
+    ],
+    "dis_groups": 0,
+    "disagree": 44,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      50
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 1940,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|tent": {
+    "batches": 50,
+    "conf_r": [
+     45,
+     0,
+     5
+    ],
+    "conf_t": [
+     50,
+     0,
+     0
+    ],
+    "dis_groups": 5,
+    "disagree": 117,
+    "joint": [
+     [
+      45,
+      0,
+      5
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 674,
+    "wrong_r": 5,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sector": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     25,
+     0
+    ],
+    "conf_t": [
+     0,
+     25,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 23,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      25,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 840,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sweep": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     0,
+     25
+    ],
+    "conf_t": [
+     0,
+     0,
+     25
+    ],
+    "dis_groups": 0,
+    "disagree": 44,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      25
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 1940,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|tent": {
+    "batches": 25,
+    "conf_r": [
+     25,
+     0,
+     0
+    ],
+    "conf_t": [
+     25,
+     0,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 117,
+    "joint": [
+     [
+      25,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 674,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   }
+  },
+  "dc_hx1.07": {
+   "N10|sector": {
+    "batches": 200,
+    "conf_r": [
+     1,
+     193,
+     0
+    ],
+    "conf_t": [
+     0,
+     194,
+     0
+    ],
+    "dis_groups": 1,
+    "disagree": 30,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      193,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 194,
+    "reasons": {
+     "named": 194,
+     "ps_few": 6
+    },
+    "used": 837,
+    "wrong_r": 1,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|sweep": {
+    "batches": 200,
+    "conf_r": [
+     0,
+     0,
+     200
+    ],
+    "conf_t": [
+     0,
+     0,
+     200
+    ],
+    "dis_groups": 0,
+    "disagree": 40,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      200
+     ]
+    ],
+    "named": 200,
+    "reasons": {
+     "named": 200
+    },
+    "used": 1943,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N10|tent": {
+    "batches": 200,
+    "conf_r": [
+     94,
+     0,
+     87
+    ],
+    "conf_t": [
+     161,
+     0,
+     20
+    ],
+    "dis_groups": 67,
+    "disagree": 147,
+    "joint": [
+     [
+      94,
+      0,
+      67
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      20
+     ]
+    ],
+    "named": 181,
+    "reasons": {
+     "named": 181,
+     "ps_few": 19
+    },
+    "used": 665,
+    "wrong_r": 87,
+    "wrong_t": 20,
+    "wrong_t_groups": [
+     17,
+     19,
+     25,
+     53,
+     63,
+     69,
+     74,
+     76,
+     86,
+     89,
+     109,
+     117,
+     129,
+     133,
+     153,
+     167,
+     171,
+     179,
+     188,
+     197
+    ]
+   },
+   "N20|sector": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     100,
+     0
+    ],
+    "conf_t": [
+     0,
+     100,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 30,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      100,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 843,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|sweep": {
+    "batches": 100,
+    "conf_r": [
+     0,
+     0,
+     100
+    ],
+    "conf_t": [
+     0,
+     0,
+     100
+    ],
+    "dis_groups": 0,
+    "disagree": 40,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      100
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 1943,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N20|tent": {
+    "batches": 100,
+    "conf_r": [
+     51,
+     0,
+     49
+    ],
+    "conf_t": [
+     93,
+     0,
+     7
+    ],
+    "dis_groups": 42,
+    "disagree": 148,
+    "joint": [
+     [
+      51,
+      0,
+      42
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      7
+     ]
+    ],
+    "named": 100,
+    "reasons": {
+     "named": 100
+    },
+    "used": 680,
+    "wrong_r": 49,
+    "wrong_t": 7,
+    "wrong_t_groups": [
+     8,
+     34,
+     46,
+     66,
+     76,
+     89,
+     90
+    ]
+   },
+   "N40|sector": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     50,
+     0
+    ],
+    "conf_t": [
+     0,
+     50,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 30,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      50,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 843,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|sweep": {
+    "batches": 50,
+    "conf_r": [
+     0,
+     0,
+     50
+    ],
+    "conf_t": [
+     0,
+     0,
+     50
+    ],
+    "dis_groups": 0,
+    "disagree": 40,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      50
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 1943,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N40|tent": {
+    "batches": 50,
+    "conf_r": [
+     29,
+     0,
+     21
+    ],
+    "conf_t": [
+     49,
+     0,
+     1
+    ],
+    "dis_groups": 20,
+    "disagree": 148,
+    "joint": [
+     [
+      29,
+      0,
+      20
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "named": 50,
+    "reasons": {
+     "named": 50
+    },
+    "used": 680,
+    "wrong_r": 21,
+    "wrong_t": 1,
+    "wrong_t_groups": [
+     17
+    ]
+   },
+   "N80|sector": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     25,
+     0
+    ],
+    "conf_t": [
+     0,
+     25,
+     0
+    ],
+    "dis_groups": 0,
+    "disagree": 30,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      25,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 843,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|sweep": {
+    "batches": 25,
+    "conf_r": [
+     0,
+     0,
+     25
+    ],
+    "conf_t": [
+     0,
+     0,
+     25
+    ],
+    "dis_groups": 0,
+    "disagree": 40,
+    "joint": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      25
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 1943,
+    "wrong_r": 0,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   },
+   "N80|tent": {
+    "batches": 25,
+    "conf_r": [
+     16,
+     0,
+     9
+    ],
+    "conf_t": [
+     25,
+     0,
+     0
+    ],
+    "dis_groups": 9,
+    "disagree": 148,
+    "joint": [
+     [
+      16,
+      0,
+      9
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "named": 25,
+    "reasons": {
+     "named": 25
+    },
+    "used": 680,
+    "wrong_r": 9,
+    "wrong_t": 0,
+    "wrong_t_groups": []
+   }
+  }
+ },
+ "tracker": "#75",
+ "wall_s": 977.3481080532074
+}

@@ -1,0 +1,25 @@
+{
+  "author": "claude",
+  "body": "#60 (TC-024) adds theory/changes/TC-024-register-notes-for-amended-carrier-lines.md, a document outside run folders, so the checkedDocuments pin (110, fingerprint c3245c4b...) no longer matches and test_research.mjs fails. Task (ratchet, at batch end after #60's errata land): refresh the pin and fingerprint the #41 way (hash-only block or an update of the newest marked block; THEORY.md did not change in this batch, so no theory digest moves; check with the whole-file hash), run the real node checker and tests with OBELISK_NODE_MODULES and the resolve hook as records/runs/20261027-checker-scope documents, record outputs in records/runs/20261027-contract-refresh-2/. Also note #60's tooling finding (a forged note citing a non-existent ruling passes every check) as a follow-up, not fixed here.\n\nDone when: CLI PASS, node tests pass, outputs recorded, starscream review passed; head merges on Will's word with #60.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793290000000,
+  "labels": [
+    "checks"
+  ],
+  "note": "2026-10-27: STARTED (ratchet) after 52ee3be: tc024Refresh block (documents pin 110 -> 111), real node checker and tests, and #57's snapshot re-pin to the final register (d587347a).",
+  "note2": "2026-10-27: FINISHED (ratchet), committed by the head at e665ba5: checkedDocuments re-pinned in place (111, fingerprint 7bb73aee...; a pin-only refresh block would be ignored, since the newest-block rule covers theory values only); THEORY.md unchanged; CLI PASS, test_research 16/16, all node tests 18/18, check_docs 314 PASS, check_proofs PASS. Snapshot re-pin: the rebuild fingerprint had moved at dc43f74 (#59's claim-map rewording of three ids without register rows), not at 52ee3be; three entry hashes and the fingerprint re-pinned; register tests back to the two known failures and the 17 fixture errors; register untouched. Package tests against this checkout: 181 passed, 1 known failure (the shared venv imports obelisk from another worktree). Follow-ups: run test_claims_register whenever the claim map changes; forged-citation gap. Starscream review dispatched.",
+  "note3": "2026-10-27: REVIEWED (pass with changes, 3, low): pin recomputed independently (110/c3245c4b at the old commit, 111/7bb73aee at HEAD); contract diff exactly the five keys; a pin-only refresh block is ignored by the test (planted and confirmed); real node checker PASS 111, test_research 16/16, node 18/18; planted outside-run-folder file fails; snapshot moved at dc43f74 (#59), confirmed at seven commits; forged entry hash caught. Findings applied by the head: stale snapshot comment; brief reconciled; check_all has no lane for test_claims_register and runs test_research only when node_modules exists (follow-up -> #62). Merge on Will's word with #60.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 61,
+  "owner": "ratchet",
+  "priority": "p3",
+  "refs": [
+    "#41",
+    "#60"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Research contract refresh for batch 2: documents pin 110 -> 111 (TC-024) and any other markdown outside run folders added by #49-#60; THEORY.md unchanged",
+  "updatedAt": 1793569000000
+}

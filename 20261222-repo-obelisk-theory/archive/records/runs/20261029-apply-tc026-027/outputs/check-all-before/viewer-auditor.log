@@ -1,0 +1,10 @@
+cwd: /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011
+command: ["/Library/Developer/CommandLineTools/usr/bin/python3", "-I", "-B", "-c", "\nimport pathlib, sys, unittest\nfolder, *patterns = sys.argv[1:]\nsuite = unittest.TestSuite()\nfor pattern in patterns:\n    selected = unittest.defaultTestLoader.discover(folder, pattern=pattern)\n    if not selected.countTestCases():\n        raise RuntimeError('No tests matched: ' + pattern)\n    suite.addTests(selected)\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nsys.exit(0 if result.wasSuccessful() and result.testsRun and not result.skipped else 1)\n", "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/package/viewer/tests", "test_*.py"]
+test_only_declared_empty_configuration_is_exempt (test_export_disposition.DispositionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+status: pass; exit_code: 0; reason: completed

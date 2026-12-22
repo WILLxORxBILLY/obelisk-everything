@@ -1,0 +1,31 @@
+# tracker #99: package tests after the dry-run fixes, 2026-10-29 03:40:04, worktree /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011, HEAD 74dc8d6 plus the uncommitted build
+# PYTHONPATH=$PWD/package/src ~/.venvs/obelisk/bin/python -m pytest package/tests -q -p no:cacheprovider --ignore=package/tests/repository
+...........................................................s. [ 25%]
+.....s................F........................................ [ 52%]
+........................................................................ [ 82%]
+..........................................             [100%]
+=================================== FAILURES ===================================
+_____ InstalledWindowTests.test_console_example_writes_a_synthetic_reading _____
+
+self = <test_installed.InstalledWindowTests testMethod=test_console_example_writes_a_synthetic_reading>
+
+    def test_console_example_writes_a_synthetic_reading(self):
+        executable = Path(sys.executable).parent / ("obelisk.exe" if os.name == "nt" else "obelisk")
+        with tempfile.TemporaryDirectory() as directory:
+            destination = Path(directory) / "result.json"
+            result = subprocess.run(
+                [str(executable), "window", "--example", "--output", str(destination)],
+                cwd=directory, capture_output=True, text=True, check=False,
+            )
+>           self.assertEqual(result.returncode, 0, result.stderr)
+E           AssertionError: 1 != 0 : {
+E             "status": "invalid",
+E             "errors": [
+E               "Cannot read or write the window file: No such file or directory"
+E             ]
+E           }
+
+package/tests/test_installed.py:112: AssertionError
+=========================== short test summary info ============================
+FAILED package/tests/test_installed.py::InstalledWindowTests::test_console_example_writes_a_synthetic_reading
+1 failed, 235 passed, 2 skipped, 38 subtests passed in 39.02s

@@ -1,0 +1,32 @@
+{
+  "author": "claude",
+  "body": "PLAN.md §3 (records/runs/20261023-carry-forward-plan/). Short Lean statements beside CellRules.lean, sorry-free, for facts proved in prose in #17 F1/F2, #18 T2(c)/T3, #19 T1/T3, wording as corrected by records/runs/20261023-research-packet-review/review.md. Each marked a candidate-rule fact; none adopted; the drawing rule stays unselected (tent is a testing default only). #20 dynamics NOT formalized (W-030 is a declared synthetic law only).\n\nDeliverable: theory/proofs/lean/Obelisk/WeekFacts.lean + check/WeekFactsAxioms.lean + reproduce.sh step; run record records/runs/20261024-lean-week-facts/ (build log, axiom report, proved vs stated-only); starscream review.md with errata applied.\n\nDone when: committed on the branch, starscream has reviewed, errata applied, lead merges on Will's word.",
+  "branch": "claude/lean-week-facts-577842",
+  "closed": "Merged to main 2026-10-24 at 5fe2714 (rebased, fast-forward) on Will's word (see #22). Left for the lead: registering WeekFacts in Obelisk.lean / the claim map (review F6).",
+  "comments": 0,
+  "createdAt": 1792920000000,
+  "labels": [
+    "theory",
+    "lean"
+  ],
+  "note": "2026-10-24: built on claude/lean-week-facts-577842, tip 6324775 (aea14e6 Lean module, 5bd1952 record, f8b4ef8 Lean errata, 6324775 record+review). Items 1-5 proved, sorry-free (#19 T1 star-shaped for tent/sector/sweep and unions, drawn shadowCl/sectorCl; #17 F1 + F4 ⇐ only; #18 T2c with both conditions; #18 T3 near half: tent ⊄ sector, iff with existing far half, cone ∪ Sec not convex for p ∉ cone; #19 T3 reflection identity, mirrored carved region, IRV and ι equal). Item 6 (#17 F2) comment only: elevated one-cell closed form not in Lean. Reach volume formula and F4 converse not stated. lake build Obelisk.WeekFacts OK (8936 jobs); 53 declarations, axioms only propext/Classical.choice/Quot.sound. Mathlib cache: 0 bytes downloaded (already in ~/.cache/mathlib), 89 s. Not merged; registration in Obelisk.lean/claim map left to the lead.",
+  "num": 23,
+  "owner": "alpha-trion",
+  "priority": "p2",
+  "refs": [
+    "PLAN.md §3",
+    "#17",
+    "#18",
+    "#19",
+    "records/runs/20261024-lean-week-facts/",
+    "aea14e6",
+    "5bd1952",
+    "f8b4ef8",
+    "6324775"
+  ],
+  "review": "starscream 2026-10-24: pass with changes (1 required, 6 advisory); rebuilt and reran axioms itself. F1-F5, F7 applied in f8b4ef8/6324775 and rebuilt; F6 (registration at merge) for the lead. Errata not rechecked by the reviewer.",
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Lean: this week's candidate-rule facts (star-shaped about A, sweep straight-down heredity, sector maximality, near-apex non-convexity, pairing reflection)",
+  "updatedAt": 1792945000000
+}

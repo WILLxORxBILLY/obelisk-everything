@@ -1,0 +1,27 @@
+{
+  "author": "claude",
+  "body": "Will, 2026-10-22: the tracker must be top of mind for every agent and used properly. Audit found: none of the six agent definitions in .claude/agents/ mention the tracker; no hook surfaces it at session or subagent start; #7 was closed while its review fixes (01db1c6, 62443ca, 6972755) were unmerged; the L2 recovery scope on claude/cranky-ritchie-6f2cda (49b8dfa) had no issue.\n\nDeliverable (branch claude/tracker-discipline, worktree .claude/worktrees/tracker-discipline): CLAUDE.md 'Tracker protocol' section (open before, cite everywhere, close only with the merge, reconcile at session start); a Tracker block in all six agent files; .claude/settings.json with SessionStart + SubagentStart hooks running .claude/hooks/tracker-reminder.sh, which injects the tracker URL, the rules and the list of branches ahead of main into context; tracker reconciled (#7 reopened, #12 filed, #10 noted).\n\nDone when: Will reviews the wording and the branch is merged to main.",
+  "branch": "claude/tracker-discipline",
+  "comments": 3,
+  "createdAt": 1792722600000,
+  "labels": [
+    "housekeeping",
+    "process"
+  ],
+  "note_merge": "2026-10-26: merged to main by the head on Will's word (Will: \"Do it\", after the head suggested merging; Will is the reviewer). main = f6dba4e (claude/tracker-discipline 59b7cc0 rebased onto 71633ed, content unchanged). Hook smoke-tested from the main checkout. Caveat noted to Will: written before the single-head arrangement; 'the lead' now means the head.",
+  "num": 11,
+  "owner": "lead",
+  "priority": "p1",
+  "refs": [
+    "CLAUDE.md",
+    ".claude/agents/",
+    ".claude/hooks/tracker-reminder.sh",
+    ".claude/settings.json",
+    "#7",
+    "#12"
+  ],
+  "reviewer": "will",
+  "status": "done",
+  "title": "Make the tracker binding for every session and agent (CLAUDE.md, agent files, hooks)",
+  "updatedAt": 1792728600000
+}

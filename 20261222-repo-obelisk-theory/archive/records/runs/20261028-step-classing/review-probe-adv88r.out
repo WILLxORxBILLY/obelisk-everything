@@ -1,0 +1,32 @@
+F1 three identical five-read paragraphs, repeat_variance=None: NeedsDecision: paragraph j0 has 5 reads: rule A needs the reading of "read variance" for a paragraph read more than once, its own or the pooled one (review F1); #85's owner states it. Declare repeat_variance as one of ('own', 'pooled'); got None.
+F1 three identical five-read paragraphs, repeat_variance='own': OK -> 0.0
+F1 three identical five-read paragraphs, repeat_variance='pooled': OK -> 0.1407
+F1 three identical five-read paragraphs, repeat_variance='Pooled': NeedsDecision: paragraph j0 has 5 reads: rule A needs the reading of "read variance" for a paragraph read more than once, its own or the pooled one (review F1); #85's owner states it. Declare repeat_variance as one of ('own', 'pooled'); got 'Pooled'.
+F2 zero-read paragraph, jitter_complete=True: OK -> ('INCOMPLETE', 0, 1, 'taken from the caller, not computed')
+F2 zero-read paragraph, planned None: OK -> INCOMPLETE
+F2 jitter sample complete (computed): OK -> ('WITH', True, 'computed from the jitter sample')
+F2 jitter sample 4 of 5 reads (computed) but caller says True: OK -> ('INCOMPLETE', False, 'computed from the jitter sample')
+F2 jitter sample without planned_reads, no flag: DataError: jitter completeness unknown: pass jitter_paragraphs (with planned_reads) or jitter_complete
+F3 one Paragraph listed four times: DataError: essay e1: paragraph id(s) listed more than once: ['a']
+F3 same pid in two essays, same date: DataError: stand w ('s',): paragraph id(s) listed more than once: ['a']
+F3 same pid in two essays, different dates: DataError: stand w ('s',): paragraph id(s) listed more than once: ['a']
+F3 (not refused?) same pid in two stands of different writers: OK -> accepted
+F5 both bits fail: WITH {'inward': False, 'downward': False}
+   Reader: R1 synthetic. WITH: the essays, as this reader placed them, moved our way (signs only); neither measure shown to fall on its own: neither departure nor height, taken alone, fell in clearly more steps than it rose.
+F5 qualified (UNDECIDED without Hamilton): WITH ['without publius (alexander hamilton) the verdict is UNDECIDED, not WITH']
+F5 qualified (side AGAINST): WITH ["the opponents' own steps, counted alone, went the other way (their verdict is AGAINST)", 'without publius (alexander hamilton) the verdict is AGAINST, not WITH']
+   ["  qualified WITH (reported only; the head does not propose the single-writer route on it): the opponents' own steps, counted alone, went the other way (their verdict is AGAINST); without publius (alexander hamilton) the verdict is AGAINST, not WITH"]
+F6 G0 aoc-p19=99: DataError: G0 anchor aoc-p19: score 99 is not a whole number in 0..4 (RP §6.1)
+F6 G0 aoc-p19=0.5: DataError: G0 anchor aoc-p19: score 0.5 is not a whole number in 0..4 (RP §6.1)
+F6 G0 aoc-p19=4: OK -> True
+F6 G0 aoc-p19=5: DataError: G0 anchor aoc-p19: score 5 is not a whole number in 0..4 (RP §6.1)
+F6 G0 aoc-p19=True: DataError: G0 anchor aoc-p19: score True is not a whole number in 0..4 (RP §6.1)
+F6 G0 aoc-p19=3.0: DataError: G0 anchor aoc-p19: score 3.0 is not a whole number in 0..4 (RP §6.1)
+F6 gate, only 5 stance probes: OK -> ["23 of the 28 departure probes not scored: ['b14-p001', 'f81-p018', 'pamin-p057', 'lm-p120', 'f81-p020', 'f33-p001', 'f44-p018', 'b6-p004', 'f33-p002', 'ff15-p005', 'f81-p015', 'ff4-p006', 'f44-p019', 'f81-p021', 'ff2-p003', 'f44-p014', 'b5-p004', 'f36-p009', 'f24-p004', 'ff14-p003', 'b3-p009', 'pamin-p034', 'ff18-p005']; the gate needs all of them"]
+F6 gate, all 28: OK -> (True, 40)
+F6 gate, 27 + one unknown id: DataError: scores for ids that are not departure probes: ['zz']
+F6 gate, option missing: NeedsDecision: the D7 option in force (1 or 2) must be fixed before any read (DRAFT lines 20-21); got None
+F6 gate, three versions + 28 = 64 calls: OK -> 64
+E2 three of ten steps with a one-paragraph look, rule A: OK -> ('WITH', 'W=10 M=10 C=10 V=0', 'unavailable', 0, 'W_complete', 10, 10)
+E2 same, rule B: OK -> ('NO COUNT', 'W=7 M=7 C=7 V=0', 'unavailable', 3, 'W_complete', 10, 10)
+E2 + one incomplete step, rule B (9 of 10 complete incl. 3 not available): OK -> ('NO COUNT', 'W=6 M=6 C=6 V=0', 3, 9, 10)

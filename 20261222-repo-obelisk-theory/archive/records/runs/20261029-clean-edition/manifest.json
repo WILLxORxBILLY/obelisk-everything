@@ -1,0 +1,652 @@
+{
+ "tracker": "tracker #106",
+ "description": "Every sentence of the clean edition of theory/CURRENT-POSITION.md that is not word for word a sentence of the old text (commit 1b25041). 'from' names the old sentence(s) it is made from, by old line number and opening words; 'rulings' names the ruling that supersedes or supplies the change. kind: 'rewritten' (an old sentence with a superseded clause or a dated note's framing removed, or a dated note's sentence made to stand alone, in words the old line, the cited rulings or their change records already use); 'new' (one of the three statements of rulings in no carrier, W-038, W-050, W-052, in the words of the ruling's binding); 'link' (a broken link replaced by the file's name and '(file not in this repository)', as the brief asks). 'marked' (W-069: a result proved for the fixed-ray encoding, restored word for word after the lead-in 'marker', whose words must occur in the old lines 'marker_from'). check_no_new_content.py reads this file and checks each entry.",
+ "entries": [
+  {
+   "line": 5,
+   "kind": "rewritten",
+   "rulings": [
+    "W-067"
+   ],
+   "from": [
+    [
+     5,
+     "Will's cell rulings of 2026-10-22"
+    ]
+   ],
+   "new": "Will's cell rulings of 2026-10-22 ([TC-020](changes/TC-020-cells-are-the-fundamental-units.md); W-016 to W-029) and his later rulings are applied in the text; every superseded sentence is moved to [theory/history/CURRENT-POSITION-superseded.md](history/CURRENT-POSITION-superseded.md) with its date and the ruling that replaced it ([TC-029](changes/TC-029-clean-edition.md); W-067), and nothing TC-020 lists as open is decided here.",
+   "why": "the old sentence described the dated-note layout this edition replaces; the new words are W-067's binding ('every superseded sentence is moved to theory/history/ with its date and the ruling that replaced it')"
+  },
+  {
+   "line": 5,
+   "kind": "link",
+   "rulings": [],
+   "from": [
+    [
+     5,
+     "The [companion]"
+    ]
+   ],
+   "new": "The companion APPLICATIONS-AND-SOURCE-HISTORY.md (file not in this repository) separates applications and history.",
+   "why": "the link target APPLICATIONS-AND-SOURCE-HISTORY.md does not exist in this repository (PRESERVATION.json lists it under current-source/s53/, where it is also missing)"
+  },
+  {
+   "line": 7,
+   "kind": "link",
+   "rulings": [],
+   "from": [
+    [
+     7,
+     "The [closeout register]"
+    ]
+   ],
+   "new": "The closeout register, ideate-closeout-669/OBLIGATIONS.md (file not in this repository), tracks unfinished",
+   "why": "the link target ../ideate-closeout-669/OBLIGATIONS.md is outside this repository and does not exist here"
+  },
+  {
+   "line": 25,
+   "kind": "rewritten",
+   "rulings": [
+    "W-018"
+   ],
+   "from": [
+    [
+     25,
+     "**Superseded 2026-10-22 (TC-020, W-018):**"
+    ]
+   ],
+   "new": "A cell is both what persists and what is placed; it is located at a point outside the cone with coordinates on the three axes, one point per moment at which it is present.",
+   "why": "the dated note's framing removed; its sentence stands alone"
+  },
+  {
+   "line": 27,
+   "kind": "rewritten",
+   "rulings": [
+    "W-018",
+    "W-020"
+   ],
+   "from": [
+    [
+     27,
+     "expressions may sit exactly on the surface"
+    ]
+   ],
+   "new": "cells may sit exactly on the surface, except at the apex, which is A itself and reserved for A.",
+   "why": "'expressions' superseded by W-018; the line's own note says 'for cells the same holds'"
+  },
+  {
+   "line": 27,
+   "kind": "rewritten",
+   "rulings": [
+    "W-020"
+   ],
+   "from": [
+    [
+     27,
+     "for cells the same holds, and in addition"
+    ]
+   ],
+   "new": "A cell is never level with A: an off-axis point at height 1 is not an occupant of A's space (Will, 2026-10-22: \"In theory, sliding straight out would constitute another A altogether\", clarified \"Wait I thought you meant level with A\").",
+   "why": "the note's framing 'for cells the same holds, and in addition' removed (the preceding sentence now says it for cells)"
+  },
+  {
+   "line": 31,
+   "kind": "rewritten",
+   "rulings": [
+    "W-018"
+   ],
+   "from": [
+    [
+     31,
+     "Configuration (the cells present"
+    ]
+   ],
+   "new": "Configuration (the cells present at the moment, each at its position) and trace (what earlier moments leave behind) are named, readable parts, not an exhaustive definition; the remainder is marked unknown.",
+   "why": "the dated aside '; \"expressions\" before TC-020' removed"
+  },
+  {
+   "line": 35,
+   "kind": "rewritten",
+   "rulings": [
+    "W-054"
+   ],
+   "from": [
+    [
+     35,
+     "**Answered 2026-10-29 (TC-026, W-054):**"
+    ]
+   ],
+   "new": "an agent is whatever moves cells toward a target pattern and back to it when disturbed, and is not itself a cell.",
+   "why": "the reading Will chose ('3'), quoted in TC-026's note, stands as the definition; the old first sentence (works on content ... expressed) lost its referent (W-018) and moves to history"
+  },
+  {
+   "line": 35,
+   "kind": "rewritten",
+   "rulings": [
+    "W-054"
+   ],
+   "from": [
+    [
+     35,
+     "Its reference configuration is an attractor"
+    ],
+    [
+     35,
+     "The definition above keeps its form"
+    ]
+   ],
+   "new": "Its reference configuration is an attractor: the target pattern toward which the cells it moves tend and return when disturbed.",
+   "why": "'its expression pattern tends and returns' replaced by the note's 'the cells it moves tend and return' (the definition keeps its form with cells in place of content and expression)"
+  },
+  {
+   "line": 35,
+   "kind": "rewritten",
+   "rulings": [
+    "W-054"
+   ],
+   "from": [
+    [
+     35,
+     "The definition above keeps its form"
+    ]
+   ],
+   "new": "An agent is not one cell and not a cluster of cells.",
+   "why": "a clause of TC-026's note made to stand alone"
+  },
+  {
+   "line": 35,
+   "kind": "rewritten",
+   "rulings": [
+    "W-054"
+   ],
+   "from": [
+    [
+     35,
+     "**Answered 2026-10-29 (TC-026, W-054):**"
+    ]
+   ],
+   "new": "Will answered \"3\" on 2026-10-29, choosing this reading (W-054).",
+   "why": "the note's framing removed; what it records (Will's answer and its date) kept in one sentence"
+  },
+  {
+   "line": 35,
+   "kind": "rewritten",
+   "rulings": [
+    "W-054"
+   ],
+   "from": [
+    [
+     35,
+     "The reading put to Will does not mention"
+    ],
+    [
+     35,
+     "an agent is what works on content"
+    ]
+   ],
+   "new": "The reading put to Will does not mention the clause \"to some varying degree, that content is expressed\" of the earlier definition; whether it has a cell counterpart is not yet said.",
+   "why": "'of the earlier definition' added because that definition now stands in the history file, not beside this sentence"
+  },
+  {
+   "line": 37,
+   "kind": "rewritten",
+   "rulings": [
+    "W-054"
+   ],
+   "from": [
+    [
+     37,
+     "Since an agent is not a set of cells"
+    ]
+   ],
+   "new": "Since an agent is not a set of cells (W-054), one agent containing another cannot be read as one set of cells inside another; what it does mean is not yet said.",
+   "why": "the note's ruling key kept inline, since its framing '**TC-026 (2026-10-29, W-054):**' moves to history"
+  },
+  {
+   "line": 49,
+   "kind": "rewritten",
+   "rulings": [
+    "W-018",
+    "W-024"
+   ],
+   "from": [
+    [
+     49,
+     "Distance beyond the cone's surface"
+    ]
+   ],
+   "new": "Distance beyond the cone's surface is the cell's departure.",
+   "why": "'the expression's departure' superseded by W-018; the line's note says 'For cells (TC-020) the same two readings hold'"
+  },
+  {
+   "line": 49,
+   "kind": "rewritten",
+   "rulings": [
+    "W-024"
+   ],
+   "from": [
+    [
+     49,
+     "For cells (TC-020) the same two readings hold"
+    ]
+   ],
+   "new": "A cell's direction may change between moments (\"Can change\", W-024).",
+   "why": "the note's framing removed (the preceding sentence now gives the reading for cells)"
+  },
+  {
+   "line": 61,
+   "kind": "rewritten",
+   "rulings": [
+    "W-017",
+    "W-018"
+   ],
+   "from": [
+    [
+     61,
+     "Content is compatible with A"
+    ],
+    [
+     59,
+     "The second and third sentences stand for cells"
+    ]
+   ],
+   "new": "A cell is compatible with A when it can be placed in A's space at all.",
+   "why": "S51's third sentence for cells, in the words of the line-59 note ('a cell is compatible with A when it can be placed in A's space at all')"
+  },
+  {
+   "line": 69,
+   "kind": "rewritten",
+   "rulings": [
+    "W-029"
+   ],
+   "from": [
+    [
+     69,
+     "**Containment of every cell reopened"
+    ],
+    [
+     69,
+     "Asked \"must the envelope"
+    ],
+    [
+     69,
+     "His three earlier approvals"
+    ]
+   ],
+   "new": "Containment of every cell is not settled: asked \"must the envelope contain every cell?\", Will: \"Idk yet\".",
+   "why": "the dated framing replaced by the note's own words 'the condition is not settled'"
+  },
+  {
+   "line": 69,
+   "kind": "rewritten",
+   "rulings": [
+    "W-029"
+   ],
+   "from": [
+    [
+     69,
+     "His three earlier approvals"
+    ]
+   ],
+   "new": "His three earlier approvals of the condition (Q14, REVIEW item 4, W-010) stand as history, and Lean's `StateSpace` never encoded it.",
+   "why": "'; the condition is not settled while this stands' moved into the preceding sentence"
+  },
+  {
+   "line": 77,
+   "kind": "rewritten",
+   "rulings": [
+    "W-018"
+   ],
+   "from": [
+    [
+     77,
+     "Since 2026-10-22 (TC-020) the occupant is the cell"
+    ]
+   ],
+   "new": "The occupant is the cell (TC-020); \"expression\" below is the adoption's own wording and reads \"cell\" except where a bullet is marked inapplicable to cells.",
+   "why": "the date framing removed; 'except where a bullet is marked inapplicable to cells' kept, because the bullets so marked (lines 96 and 97) stand in the text (W-069)"
+  },
+  {
+   "line": 95,
+   "kind": "rewritten",
+   "rulings": [
+    "W-017",
+    "W-025"
+   ],
+   "from": [
+    [
+     95,
+     "*For cells (TC-020):*"
+    ]
+   ],
+   "new": "For cells (TC-020) the ordering that holds is tilt dominance, at the same azimuth a larger tilt from A opposes everything a smaller tilt opposes (`exprInterior_tiltDom`, Obelisk/Cells.lean); same-height, further-out is its special case.",
+   "why": "italic note framing removed"
+  },
+  {
+   "line": 96,
+   "kind": "marked",
+   "rulings": [
+    "W-069"
+   ],
+   "from": [
+    [
+     96,
+     "For a finite state with fixed content rays"
+    ]
+   ],
+   "marker_from": [
+    96,
+    97
+   ],
+   "marker": "Fixed-ray encoding, inapplicable to cells (TC-020, W-017, W-025):",
+   "new": "Fixed-ray encoding, inapplicable to cells (TC-020, W-017, W-025): For a finite state with fixed content rays, only each content's outermost expression affects the interior.",
+   "why": "W-069: a result of the 12 October adoption proved for the fixed-ray encoding stands again, word for word, after a lead-in made of the old lines' own words ('Inapplicable to cells (TC-020, W-017, W-025)', 'the fixed-ray encoding')"
+  },
+  {
+   "line": 97,
+   "kind": "marked",
+   "rulings": [
+    "W-069"
+   ],
+   "from": [
+    [
+     97,
+     "A rise in interior residual requires"
+    ]
+   ],
+   "marker_from": [
+    97
+   ],
+   "marker": "Fixed-ray encoding, inapplicable to cells (TC-020, W-017, W-024, W-025):",
+   "new": "Fixed-ray encoding, inapplicable to cells (TC-020, W-017, W-024, W-025): A rise in interior residual requires some content to appear or move out.",
+   "why": "W-069: as line 96; the bullet's other two sentences stand unchanged after it"
+  },
+  {
+   "line": 97,
+   "kind": "rewritten",
+   "rulings": [
+    "W-017",
+    "W-024",
+    "W-025"
+   ],
+   "from": [
+    [
+     97,
+     "*Inapplicable to cells (TC-020, W-017, W-024, W-025):*"
+    ]
+   ],
+   "new": "For cells (TC-020, W-017, W-024, W-025), with height and azimuth free, this is not a complete route list: a single cell moving inward can raise the interior residual, and a turn raises it with no appearance, cessation or tilt change (witnesses in Obelisk/Cells.lean).",
+   "why": "the italic note framing replaced by 'For cells (...)', since the lead-in now stands before the results; the note's words otherwise unchanged, still pointing back at the result it qualifies (W-069)"
+  },
+  {
+   "line": 98,
+   "kind": "rewritten",
+   "rulings": [
+    "W-017",
+    "W-024",
+    "W-025"
+   ],
+   "from": [
+    [
+     98,
+     "*For cells this is the ordering that survives.*"
+    ]
+   ],
+   "new": "For cells this is the ordering that survives.",
+   "why": "italic note framing removed"
+  },
+  {
+   "line": 100,
+   "kind": "marked",
+   "rulings": [
+    "W-069"
+   ],
+   "from": [
+    [
+     100,
+     "With the same dominance-respecting drawing rule"
+    ]
+   ],
+   "marker_from": [
+    97,
+    100
+   ],
+   "marker": "Fixed-ray encoding; for cells the necessary-event and mixed-window sentences fail as claims under the hull and shadow rules (TC-020):",
+   "new": "Fixed-ray encoding; for cells the necessary-event and mixed-window sentences fail as claims under the hull and shadow rules (TC-020): With the same dominance-respecting drawing rule at both records, the outside gap has the corresponding necessary event conditions.",
+   "why": "W-069: an outside-link result of the 12 October adoption that fails as a claim for cells (TC-020) stands again, word for word, after the same lead-in Marker narrowed by the head after review-w069 finding 2 to the old line 100's own scope (words from old line 100)."
+  },
+  {
+   "line": 100,
+   "kind": "marked",
+   "rulings": [
+    "W-069"
+   ],
+   "from": [
+    [
+     100,
+     "Strict opposite changes of the two residuals"
+    ]
+   ],
+   "marker_from": [
+    97,
+    100
+   ],
+   "marker": "Fixed-ray encoding; for cells the necessary-event and mixed-window sentences fail as claims under the hull and shadow rules (TC-020):",
+   "new": "Fixed-ray encoding; for cells the necessary-event and mixed-window sentences fail as claims under the hull and shadow rules (TC-020): Strict opposite changes of the two residuals require a mixed window.",
+   "why": "W-069: as the previous entry Marker narrowed by the head after review-w069 finding 2 to the old line 100's own scope (words from old line 100)."
+  },
+  {
+   "line": 100,
+   "kind": "rewritten",
+   "rulings": [
+    "W-017",
+    "W-024",
+    "W-025"
+   ],
+   "from": [
+    [
+     100,
+     "**For cells, 2026-10-22 (TC-020):**"
+    ]
+   ],
+   "new": "For cells (TC-020), the necessary-event and mixed-window sentences fail as claims under the hull and shadow rules: one cell moving from (3,0,0) to (0.05,0,0.99) raises the interior share while the hull gap falls, with no appearance or cessation (Obelisk/Cells.lean).",
+   "why": "the date framing removed; the sentence still points back at the two outside-link results, which stand in the text marked (W-069)"
+  },
+  {
+   "line": 100,
+   "kind": "rewritten",
+   "rulings": [
+    "W-040"
+   ],
+   "from": [
+    [
+     100,
+     "The shadow rule remains a candidate; the field is recorded"
+    ]
+   ],
+   "new": "The shadow rule remains a candidate; no rule is selected.",
+   "why": "'the field is recorded in TC-020 and' superseded by W-040 ('The four', 2026-10-27; the four drawings at line 277)"
+  },
+  {
+   "line": 102,
+   "kind": "rewritten",
+   "rulings": [
+    "W-018",
+    "W-026"
+   ],
+   "from": [
+    [
+     102,
+     "Each application declares content identity"
+    ]
+   ],
+   "new": "Each application declares cell identity across records; at the level of the theory identity is by label (\"same cell\", W-026).",
+   "why": "'content identity' reads 'cell identity' (W-018, W-026; register CL-208's note); the parenthesis folded into the sentence"
+  },
+  {
+   "line": 140,
+   "kind": "new",
+   "rulings": [
+    "W-038"
+   ],
+   "from": [],
+   "new": "A reading belongs to its stretch and is never added to another; there is no additivity requirement on readings (Will: \"No\").",
+   "why": "W-038's binding: 'a reading belongs to its stretch and is never added to another; no additivity requirement on readings', word for word apart from 'there is' and Will's word"
+  },
+  {
+   "line": 273,
+   "kind": "rewritten",
+   "rulings": [
+    "W-054",
+    "W-055"
+   ],
+   "from": [
+    [
+     271,
+     "They leave open, in Will's words"
+    ]
+   ],
+   "new": "They leave open, in Will's words, containment of every cell (\"Idk yet\"), two cells at one point (\"unclear\"), coverage beside L2 (\"i'm not sure on 2\"), and the presence of an activation-0 cell and cell size (\"i don't know these things.\").",
+   "why": "the items answered on 2026-10-29 (what an agent is, whether L2 may be computed from cells, agent form) removed"
+  },
+  {
+   "line": 273,
+   "kind": "rewritten",
+   "rulings": [
+    "W-054",
+    "W-055"
+   ],
+   "from": [
+    [
+     271,
+     "**TC-026 (2026-10-29, W-054):**"
+    ],
+    [
+     271,
+     "**TC-027 (2026-10-29, W-055):**"
+    ]
+   ],
+   "new": "Of the items they left open, what an agent is and agent form are answered (Will, \"3\", W-054), and whether L2 may be computed from cells is answered (Will, \"Keep it given from outside\", W-055).",
+   "why": "the two dated notes made one sentence that stands alone"
+  },
+  {
+   "line": 275,
+   "kind": "new",
+   "rulings": [
+    "W-050"
+   ],
+   "from": [],
+   "new": "The theory itself does not say how cells move.",
+   "why": "W-050's binding, first sentence, word for word"
+  },
+  {
+   "line": 275,
+   "kind": "new",
+   "rulings": [
+    "W-050"
+   ],
+   "from": [],
+   "new": "That cells move down the slope of the extra room around the cone is a hypothesis under test, not a claim of the theory (Will: \"The second\").",
+   "why": "W-050's binding: 'The statement that cells move down the slope of the extra room around the cone ... is a declared hypothesis under test ..., not a claim of the theory'"
+  },
+  {
+   "line": 277,
+   "kind": "rewritten",
+   "rulings": [
+    "W-040"
+   ],
+   "from": [
+    [
+     271,
+     "The drawing rule stays unselected"
+    ]
+   ],
+   "new": "The drawing rule stays unselected: the fan or conic rule is excluded because its gap is constant along rays from A (\"Well yes L3 will have measurably changed but that's the point\", W-021), and the convex hull is dropped as an L3 candidate (W-028).",
+   "why": "', and shadow, sector, Minkowski and fin remain; the sector rule is a third candidate beside shadow, not a selection' superseded by W-040 ('The four'): the next sentences give the four"
+  },
+  {
+   "line": 277,
+   "kind": "rewritten",
+   "rulings": [
+    "W-040"
+   ],
+   "from": [
+    [
+     271,
+     "**TC-025 (2026-10-27, W-040):**"
+    ]
+   ],
+   "new": "Will, to which drawings stay in play: \"The four\" (W-040).",
+   "why": "the note's framing removed, its ruling key kept inline"
+  },
+  {
+   "line": 277,
+   "kind": "rewritten",
+   "rulings": [
+    "W-051"
+   ],
+   "from": [
+    [
+     271,
+     "Nothing is chosen among the four"
+    ]
+   ],
+   "new": "Nothing is chosen among the four; the tent stays the working default (W-031).",
+   "why": "'and a test on real motion is to decide' superseded by W-051 ('Favored only', 2026-10-29: no test, synthetic or on real motion, selects the drawing; W-031 stands: the tent is the working default); the clause is in the history entry for old line 271 (review finding 1)"
+  },
+  {
+   "line": 277,
+   "kind": "rewritten",
+   "rulings": [
+    "W-051"
+   ],
+   "from": [
+    [
+     271,
+     "The package draws three of the four"
+    ]
+   ],
+   "new": "The package draws three of the four (tent, sector, sweep); the fin is not built.",
+   "why": "', so a test built on the package now could choose only among three' superseded by W-051 ('Favored only': no test selects the drawing); the clause is in the history entry for old line 271 (review finding 1)"
+  },
+  {
+   "line": 279,
+   "kind": "new",
+   "rulings": [
+    "W-052"
+   ],
+   "from": [],
+   "new": "The thin standing drawing (the fin) stays among the drawings in play as listed but unbuilt; no shape is picked for it and no build is scheduled.",
+   "why": "W-052's binding, part (1): 'The thin standing drawing (the fin or blade of TC-025 and THEORY.md) stays among the drawings in play ... as listed but unbuilt; ... no shape is picked for it and no build is scheduled'"
+  },
+  {
+   "line": 279,
+   "kind": "new",
+   "rulings": [
+    "W-052"
+   ],
+   "from": [],
+   "new": "Will does not yet say what should be true of the extra room around a point that would make one drawing right and the others wrong; no purpose for the drawing is adopted (Will: \"Leave it, and I do not know yet\").",
+   "why": "W-052's binding, part (2), word for word up to Will's words"
+  },
+  {
+   "line": 283,
+   "kind": "rewritten",
+   "rulings": [
+    "W-029"
+   ],
+   "from": [
+    [
+     275,
+     "(Containment of every cell is reopened"
+    ],
+    [
+     69,
+     "His three earlier approvals"
+    ]
+   ],
+   "new": "Containment of every cell is not settled (W-029).",
+   "why": "the parenthesis made a sentence, in the line-69 note's words 'not settled'"
+  }
+ ]
+}

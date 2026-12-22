@@ -1,0 +1,1329 @@
+{
+ "note": "Agent-written draft, 2026-11-10, head session 346801cb. NOT part of theory/proofs/claim-map.json. Rows prepared in that file's format for two modules whose results are stated on Obelisk's own objects, in case Will orders them recorded as proved, not adopted (W-073). LevelMotionFacts, CandidateLawFacts and ConeDynamics are about a candidate law and are not drafted here.",
+ "claims": [
+  {
+   "id": "wedge-lorentz",
+   "status": "proved",
+   "summary": "DRAFT, not in the claim map. For points at or below A's height and on or outside the cone's surface (A excluded), the relation between two cells' wedges is fixed by the Lorentz form L(p,q) = <v_p,v_q> − D_p·D_q against the product of the separations σ = √(ρ² − D²): WedgesApart holds exactly when L ≤ −σ_pσ_q; the pair is nested exactly when L ≥ σ_pσ_q; crossing is the strict middle. For two cells strictly outside the cone the three cases are exhaustive and exclusive and are exactly: wedges disjoint, one wedge inside the other, wedges meeting with neither inside the other. A surface cell has an empty wedge and never crosses. σ² = d(d + 2D) and tan(halfWidth/2) = d/σ on points and places. Conditional on reading the 45° cone as a light cone (not adopted): if q is in the library's Reach of p then the pair is nested and their directions are less than a quarter turn apart, and points in opposite directions are never so related. The apart statement is false above A's height (counterexample in the module). All new definitions are ADDED encodings; halfWidth and WedgesApart remain application-verification encodings. Nothing is adopted.",
+   "declarations": [
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "depthA",
+     "kind": "def"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "lform",
+     "kind": "def"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "sep",
+     "kind": "def"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "nform",
+     "kind": "def"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "OutBelow",
+     "kind": "def"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "lform_eq_neg_lpair",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "lform_comm",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "OutBelow.rad_pos",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "sep_sq_of_le",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "OutBelow.sep_sq",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "OutBelow.sep_pos",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "OutBelow.halfWidth_eq",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "OutBelow.ratio_mem",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "OutBelow.halfWidth_mem",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "OutBelow.rad_mul_cos",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "OutBelow.rad_mul_sin",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "inner_eq_cos",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "angle_mem",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "lform_add_sep",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "lform_sub_sep",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "nform_eq",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "cos_le_cos_iff",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "wedgesApart_iff_lform",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "wedgesApart_iff_nform",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "wedgesApart_iff_fails_above_A",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "Apart",
+     "kind": "def"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "Crossing",
+     "kind": "def"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "Nested",
+     "kind": "def"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "trichotomy",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "apart_iff_angle",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "abs_sub_halfWidth_lt",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "nested_iff_angle",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "crossing_iff_angle",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "wedge_subset_of_nested",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "sep_sq_eq_departure",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "tan_half_halfWidth",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "place_sep_sq",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "place_tan_half",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "Precedes",
+     "kind": "def"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "precedes_two_lform",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "theoremC_b",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "precedes_nested",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "precedes_angle_lt_pi_div_two",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "precedes_not_opposite",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "OnOut",
+     "kind": "def"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "OutBelow.onOut",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "onOut_toPoint",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "outBelow_toPoint_iff",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "surface_facts",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "OnOut.sep_eq_zero_iff",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "OnOut.halfWidth_mem",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "OnOut.rad_mul_cos",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "OnOut.rad_mul_sin",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "lform_add_sep'",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "lform_sub_sep'",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "wedgesApart_iff_lform'",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "nested_iff_angle'",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "crossing_iff_angle'",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "trichotomy'",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "sep_nonneg",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "surface_left",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "surface_right",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "exists_unit_rot",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "exists_dir",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "mem_wedge_unit",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "OutBelow.wedge_nonempty",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "wedge_subset_iff",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "wedge_inter_nonempty_iff",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "apart_iff_disjoint",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "nested_iff_subset",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "crossing_iff_sets",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/WedgeLorentz.lean",
+     "name": "precedes_iff_reach",
+     "kind": "theorem"
+    }
+   ]
+  },
+  {
+   "id": "move-kinds",
+   "status": "proved",
+   "summary": "DRAFT, not in the claim map. Five one-parameter moves of a single cell on Place (slide in at fixed height and direction; toward A along the ray from A; straight down; turn round the axis; rise at fixed departure), with, for each: the exact condition for the moved place to remain a cell; the change in departure, distance from A, tilt, half-width and singleton interior share; and the change in drawn volume under the tent, the sector and the sweep, for the cell alone and with other cells held fixed. For a cell, tilt, half-width and interior share are strictly increasing functions of relative departure d/(1−h). Sliding in and moving toward A never raise the drawn volume under any of the three drawings and strictly lower it for a lone cell. Straight down can raise it under the tent and the sector and never under the sweep. A turn leaves a lone cell's drawn volume unchanged. Rising can raise it. Four entries are not settled (straight down and rise, lone cell, tent and sector). No motion and no drawing is selected; nothing is adopted; H1 is not asserted.",
+   "declarations": [
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "IsCell",
+     "kind": "def"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "relDep",
+     "kind": "def"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "axisDist_split",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "IsCell.dep_nonneg",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "IsCell.depth_pos",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "IsCell.axisDist_pos",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "IsCell.relDep_nonneg",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "IsCell.depth_le_axisDist",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "toPoint_fst",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "toPoint_snd",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "norm_toPoint_fst",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "IsCell.not_mem_cone_iff",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "tanTilt_eq",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "share_eq",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "halfWidth_eq",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "distA_toPoint",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "share_lt_of_relDep_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "share_eq_of_relDep_eq",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "halfWidth_lt_of_relDep_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "halfWidth_eq_of_relDep_eq",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "tanTilt_lt_of_relDep_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "tanTilt_eq_of_relDep_eq",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "surfPt",
+     "kind": "def"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "surfPt_mem_cone",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "dsq_toPoint",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "Sec_cone_near",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "surfPt_mem_Sec",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "cover_of_mem",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "lone_volume_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "isClosed_cone_union_shadowOf",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "isClosed_cone_union_Sec",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "isClosed_cone_union_sweep",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "shadowOf_lone_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "Sec_lone_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "sweep_lone_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "unionGap_lt_of_volume_lt",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "unionGap_le_of_subset",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "shadowOf_single_ne_top",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "Sec_single_ne_top",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "sweep_single_ne_top",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "not_mem_of_tanTilt_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "depFun",
+     "kind": "def"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "depFun_toPoint",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "depFun_cone",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "convex_depFun_le",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "shadowOf_depFun_le",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "sweep_depFun_le",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "not_mem_shadowOf_of_dep_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "not_mem_sweep_of_dep_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "not_mem_Sec_of_distA_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "tanHalf_tilt",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "isClosed_tanHalf",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "tiltNb",
+     "kind": "def"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "canRaise_of_tilt_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "shadowOf_canRaise_of_tilt_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "Sec_canRaise_of_tilt_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "sweep_canRaise_of_tilt_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlide",
+     "kind": "def"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlide_height",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlide_direction",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlide_departure",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlide_isCell",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlide_relDep",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlideIter",
+     "kind": "def"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlideIter_height",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlideIter_direction",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlideIter_departure",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlideIter_isCell",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlideIter_departure_pos",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "share_le_of_relDep_le",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "halfWidth_le_of_relDep_le",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "tanTilt_le_of_relDep_le",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlide_departure_le",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlide_departure_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlide_relDep_le",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlide_relDep_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlide_tanTilt_le",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlide_tanTilt_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlide_distA_le",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlide_distA_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlide_halfWidth_le",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlide_halfWidth_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlide_share_le",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlide_share_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "toPoint_mvSlide",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlide_mem_of_convex",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlide_mem_pullTargets",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlide_mem_shadowOf",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlide_mem_Sec",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlide_mem_sweep",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlide_shadowOf_neverRaises",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlide_Sec_neverRaises",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlide_sweep_neverRaises",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlide_shadowOf_lone_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlide_Sec_lone_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlide_sweep_lone_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvSlide_lone_gaps_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvToward",
+     "kind": "def"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvToward_direction",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "toPoint_mvToward",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvToward_departure",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvToward_isCell_iff",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvToward_relDep",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvToward_departure_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvToward_tanTilt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvToward_halfWidth",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvToward_distA",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "distA_toPoint_pos",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvToward_distA_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvToward_share",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvToward_mem_shadowOf",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvToward_mem_Sec",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvToward_mem_sweep",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvToward_shadowOf_neverRaises",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvToward_Sec_neverRaises",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvToward_sweep_neverRaises",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvToward_shadowOf_lone_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvToward_Sec_lone_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvToward_sweep_lone_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvToward_lone_gaps_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvToward_sector_gap_cube",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvToward_hull_gap_bracket",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvDown",
+     "kind": "def"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "toPoint_mvDown",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvDown_departure",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvDown_isCell_iff",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvDown_isCell_iff'",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvDown_departure_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvDown_tanTilt_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvDown_relDep_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvDown_halfWidth_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvDown_share_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvDown_distA_gt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvDown_mem_sweep",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvDown_sweep_neverRaises",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvDown_sweep_lone_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "downPl",
+     "kind": "def"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "downNbPl",
+     "kind": "def"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "downPl_isCell",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "downNbPl_isCell",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "downPl'",
+     "kind": "def"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "downPl'_isCell",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "toPoint_downPl",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "toPoint_downPl'",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "toPoint_downNbPl",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvDown_shadowOf_canRaise",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvDown_Sec_canRaise",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvTurn",
+     "kind": "def"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvTurn_isCell_iff",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvTurn_departure",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvTurn_relDep",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvTurn_tanTilt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "norm_toPoint_mvTurn",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvTurn_distA",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvTurn_halfWidth",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvTurn_share",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvTurn_lone_eq",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvTurn_toward_neverRaises",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "dirVec_add_pi",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "toPoint_mvTurn_pi_fst",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "halfWidth_le_pi_div_two",
+     "kind": "lemma"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "wedgesApart_mvTurn_pi",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvTurn_half_raises",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvTurn_shadowOf_canRaise",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvTurn_Sec_canRaise",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvTurn_sweep_canRaise",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "angle_mvTurn_pi",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "wedgesApart_mvTurn_pi'",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvTurn_away_raises",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "slideHalf",
+     "kind": "def"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "slideHalf_isCell",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "slideHalf_departure_pos",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "slideHalf_ne",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvTurn_shadowOf_canRaise_distinct",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvTurn_Sec_canRaise_distinct",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvTurn_sweep_canRaise_distinct",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvRise",
+     "kind": "def"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvRise_departure",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvRise_isCell_iff",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvRise_relDep_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvRise_tanTilt_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvRise_halfWidth_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvRise_share_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvRise_distA_lt",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvRise_not_mem",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvRise_shadowOf_canRaise",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvRise_Sec_canRaise",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvRise_sweep_canRaise",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mem_sweep_mvRise",
+     "kind": "theorem"
+    },
+    {
+     "file": "Obelisk/MoveKinds.lean",
+     "name": "mvRise_sweep_lone_gt",
+     "kind": "theorem"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,171 @@
+Claims register statement check (tracker #57). The register is not written.
+register theory/CLAIMS.jsonl: 285 rows, sha256 1a0eda347efeca6ae34ee2a8aa3f488b753925ca20d8fb27ea91b82595919b30
+rebuild /var/folders/n_/jyffj61n7nnfv6zzx3rd8b8w0000gq/T/claims-register-rebuild-y4m_moh1/CLAIMS.rebuild.jsonl: 295 rows, sha256 aee2afcd4f670ac3f383685d0c3378f582b7a655b07bd72038f3dcd074ab40c2 (scratch; removed after the check)
+
+Compared per row: statement, status, approval key, approval quote. Not compared: every other field.
+  hand-added field 'tc_applied' (the builder never emits it): 49 rows
+  hand-added field 'tc_note' (the builder never emits it): 19 rows
+  for information, rows whose other fields differ, by field: approval 8, bound_rows 1, carriers 10, claim_map 3, comparison_rows 3, locations 5, plain 8, revised_from 7, source_keys 5, supersedes 10
+Pointer rows, not compared (17 of the 17 listed): H-001, H-002, H-003, H-004, H-005, H-006, H-007, H-008, H-009, H-010, H-011, H-012, H-013, H-014, H-015, H-016, H-017
+  (H-001 to H-017: records outside this repository; a rebuild would retire them; tracker #48)
+
+Statement differs, same id (0):
+Status differs, same id (0):
+Approval key or quote differs, same id (1):
+  CL-206: register INTERIOR 'this was a valid pass and it belongs in the theory formally'; rebuild W-026 'same cell'
+In the register, no longer in the carriers or records; a rebuild would retire it (18):
+  CL-007 (approved; hand note: tc_applied): expressions may sit exactly on the surface, except at the apex, which is A itself and reserved for A.
+  CL-012 (approved; hand note: tc_applied, tc_note): Agents may contain smaller agents.
+  CL-016 (approved; hand note: tc_applied): direction around the axis gives the local/global and input/output mix. Distance beyond the cone's surface is the expression's departure.
+  CL-029 (approved; hand note: tc_applied): This section incorporates the interior result adopted in the Claude research session on October 12. The adoption covers the core and the conditional outside ...
+  CL-034 (approved; hand note: tc_applied, tc_note): The adopted core includes these results under their formal conditions: - The interior residual is zero exactly when every expression has zero departure. - On...
+  CL-035 (approved; hand note: tc_applied, tc_note): The outside links retain their conditions. With the same dominance-respecting drawing rule at both records, the outside gap has the corresponding necessary e...
+  CL-104 (approved; hand note: tc_applied): `place e` is on or beyond the reference surface and is not the apex (by type)
+  CL-166 (approved; hand note: tc_applied): **Condition for every row:** the drawing rule is dominance-respecting, e.g. the hull or shadow rule, and the same rule is used at both records. The shadow, s...
+  CL-168 (approved; hand note: tc_applied): The gap's two routes: gap falls ⇒ ceased or moved in; gap rises ⇒ appeared or moved out. Hull and shadow qualify; reach does not.
+  CL-169 (approved; hand note: tc_applied): The two residuals move strictly opposite only in mixed windows
+  CL-178 (approved; hand note: tc_note): **Content identity across records** is each application's declaration.
+  CL-179 (approved; hand note: tc_applied): **Unchanged:** A5; the State Law; L1, L2, L3, V; T9; A13 (the apex is reserved for A); S41 (A is only the origin of the pairing; nothing computes A).
+  CL-193 (approved; hand note: tc_applied): A state at a moment is what the next moment depends on: given the state, the earlier history adds nothing. This requires predictive sufficiency, not a minima...
+    theory/CURRENT-POSITION.md:31 now gives CL-210: ... sufficiency, not a minimal causal-state representation. Configuration (the [-expressions-] {+cells+} present at the moment, each at its position) ...
+  CL-194 (approved; hand note: tc_applied, tc_note): an agent is what works on content such that, to some varying degree, that content is expressed. Its reference configuration is an attractor: the target patte...
+  CL-195 (approved; hand note: tc_applied): the residual space is the state space minus the cone. The residual volume is volume(state space) − volume(cone). This geometric state space is the enclosing ...
+  CL-198 (approved; hand note: tc_applied): The geometric state space surrounds the cone and the configuration's expressions, stays between base and apex levels, and has finite volume. Its drawing rule...
+  CL-208 (approved; hand note: tc_note): The meaning of the 45° angles remains open. Each application declares content identity across records. The outer state space still contains the cone. A remai...
+  exterior-links (approved; hand note: tc_applied): **Condition for every row:** the drawing rule is dominance-respecting, e.g. the hull or shadow rule, and the same rule is used at both records. The shadow, s...
+Retired in the register, present again in the carriers (0):
+In the rebuild, not in the register (10):
+  CL-210 (carrier, approved under S54) at theory/CURRENT-POSITION.md:31; the register holds CL-009 (retired), CL-190 (retired), CL-193 (approved) there: A state at a moment is what the next moment depends on: given the state, the earlier history adds nothing. This requires predictive sufficiency, not a minima...
+  attraction (claim-map, unapproved) at theory/proofs/claim-map.json: Two cells never push apart (research packet #30, T1), for the three candidate drawings, the tent (shadowOf), the sector (Sec) and the Minkowski sweep (sweep)...
+  cell-admissibility (claim-map, unapproved) at theory/proofs/claim-map.json: The never-raises results of never-raises-instances restated over cells, for the three candidate drawings, the tent (shadowOf), the sector (Sec) and the Minko...
+  cell-rules (claim-map, unapproved) at theory/proofs/claim-map.json: Drawing rules for cells with free azimuth. A union rule cone ∪ ⋃ p ∈ X, W p is a closure operator exactly when W is cone-hereditary (unionRule_isClosure_iff)...
+  cells (claim-map, unapproved) at theory/proofs/claim-map.json: Tilt dominance replaces ray dominance for cells (TiltDom p q := ∃ c > 0, q.1 = c • p.1 ∧ 1 - q.2 ≤ c (1 - p.2); exprInterior_tiltDom, exprInterior_tiltDomina...
+  heredity (claim-map, unapproved) at theory/proofs/claim-map.json: Covered cells add nothing, for the three candidate drawings, the tent (shadowOf), the sector (Sec) and the Minkowski sweep (sweep); none is selected and noth...
+  never-raises-instances (claim-map, unapproved) at theory/proofs/claim-map.json: Instances of week-facts §7 (#31 T3) for the three candidate drawings, the tent (shadowOf), the sector (Sec) and the Minkowski sweep (sweep); none is selected...
+  reach-in-sweep (claim-map, unapproved) at theory/proofs/claim-map.json: The straight-down cone lies inside the slid cone. W-040 (Will, 2026-10-27, "The four") keeps four drawings in play, the tent (shadowOf), the sector (Sec), th...
+  wedges (claim-map, unapproved) at theory/proofs/claim-map.json: Where a cell's drawn region can reach outside the cone, for the three candidate drawings, the tent (shadowOf), the sector (Sec) and the Minkowski sweep (swee...
+  week-facts (claim-map, unapproved) at theory/proofs/claim-map.json: Candidate-rule facts about three candidate drawings, the tent (shadowOf), the sector (Sec) and the Minkowski sweep (sweep); none is selected and nothing is a...
+Duplicate ids in the register (0): none
+Refused (tracker #68): 26 carrier lines and 1 claim-map rows; no row is minted for them:
+  theory/CURRENT-POSITION.md:25 (carrier, would be approved under W-018): W- tag: W-016, W-018
+    text: A cell is both what persists and what is placed; it is located at a point outside the cone with coordinates on the three axes, one point per moment at which ...
+  theory/CURRENT-POSITION.md:27 (carrier, would be approved under W-020): W- tag: W-020
+    text: cells may sit exactly on the surface, except at the apex, which is A itself and reserved for A. [S49] A cell is never level with A: an off-axis point at heig...
+  theory/CURRENT-POSITION.md:35 (carrier, would be approved under S54): W- tag: W-054, W-050
+    succession not applied (target line refused): CL-011, CL-184
+    rulings not re-applied (their row's successor line is refused): W-007 on CL-184, W-008 on CL-011
+    text: an agent is whatever moves cells toward a target pattern and back to it when disturbed, and is not itself a cell. Its reference configuration is an attractor...
+  theory/CURRENT-POSITION.md:37 (carrier, would be approved under S48): W- tag: W-054
+    text: Agents may contain smaller agents. [S48] Since an agent is not a set of cells (W-054), one agent containing another cannot be read as one set of cells inside...
+  theory/CURRENT-POSITION.md:49 (carrier, would be approved under W-024): W- tag: W-024
+    text: direction around the axis gives the local/global and input/output mix. Distance beyond the cone's surface is the cell's departure. [S49] A cell's direction m...
+  theory/CURRENT-POSITION.md:69 (carrier, would be approved under W-029): W- tag: W-010, W-029
+    text: the residual space is the state space minus the cone. The residual volume is volume(state space) − volume(cone). This geometric state space is the enclosing ...
+  theory/CURRENT-POSITION.md:77 (carrier, would be approved under INTERIOR): change-record reference: TC-020
+    text: This section incorporates the interior result adopted in the Claude research session on October 12. The adoption covers the core and the conditional outside ...
+  theory/CURRENT-POSITION.md:91 (carrier, would be approved under INTERIOR): change-record reference: TC-020; W- tag: W-017, W-025, W-024
+    text: The adopted core includes these results under their formal conditions: - The interior residual is zero exactly when every expression has zero departure. - On...
+  theory/CURRENT-POSITION.md:100 (carrier, would be approved under W-028): change-record reference: TC-020; W- tag: W-028
+    text: The outside links retain their conditions. Fixed-ray encoding; for cells the necessary-event and mixed-window sentences fail as claims under the hull and sha...
+  theory/CURRENT-POSITION.md:102 (carrier, would be approved under W-026): W- tag: W-026, W-020
+    text: The meaning of the 45° angles remains open. Each application declares cell identity across records; at the level of the theory identity is by label ("same ce...
+  theory/CURRENT-POSITION.md:140 (carrier, would be approved under W-038): W- tag: W-038
+    text: A reading belongs to its stretch and is never added to another; there is no additivity requirement on readings (Will: "No").
+  theory/CURRENT-POSITION.md:273 (carrier, would be approved under W-029): dated-note word: withdrawal; change-record reference: TC-020; W- tag: W-054, W-055, W-016, W-029
+    text: The cell rulings of 2026-10-22 ([TC-020](changes/TC-020-cells-are-the-fundamental-units.md)) settle the unit (the cell), the withdrawal of height and azimuth...
+  theory/CURRENT-POSITION.md:275 (carrier, would be approved under W-050): W- tag: W-050
+    text: The theory itself does not say how cells move. That cells move down the slope of the extra room around the cone is a hypothesis under test, not a claim of th...
+  theory/CURRENT-POSITION.md:277 (carrier, would be approved under W-040): W- tag: W-021, W-028, W-040, W-031
+    text: The drawing rule stays unselected: the fan or conic rule is excluded because its gap is constant along rays from A ("Well yes L3 will have measurably changed...
+  theory/CURRENT-POSITION.md:279 (carrier, would be approved under W-052): W- tag: W-052
+    text: The thin standing drawing (the fin) stays among the drawings in play as listed but unbuilt; no shape is picked for it and no build is scheduled. Will does no...
+  theory/CURRENT-POSITION.md:283 (carrier, would be approved under S54): W- tag: W-029
+    text: The geometric state space surrounds the cone and the configuration's expressions, stays between base and apex levels, and has finite volume. Its drawing rule...
+  theory/formalization/RULES.md:26 (carrier, would be approved under S52): dated-note word: WITHDRAWN, Formerly; change-record reference: TC-020; W- tag: W-017, W-025, W-024; contains the statement of CL-101, which the register retired by hand
+    text: **WITHDRAWN 2026-10-22 (TC-020, W-017, W-025, W-024).** Formerly `expresses e = c → height (place e) = (ray c).1 ∧ direction (place e) = (ray c).2`
+  theory/formalization/RULES.md:29 (carrier, would be approved under S52): change-record reference: TC-020; W- tag: W-016, W-020
+    claim-map rows emitted without this binding: reference-geometry
+    text: `place e` is on or beyond the reference surface and is not the apex (by type); **for cells (TC-020, W-016, W-020): and `height (place e) < 1`**, i.e. tilt fr...
+  theory/formalization/RULES.md:51 (carrier, would be approved under S52): change-record reference: TC-020; W- tag: W-018, W-019; contains the statement of CL-119, which the register retired by hand
+    text: `HasState c s := ∃ e ∈ config (stateAt S s), expresses e = c` **(no referent after TC-020, W-018, W-019: content and expression are not units; kept as the en...
+  theory/formalization/RULES.md:52 (carrier, would be approved under S52): change-record reference: TC-020; W- tag: W-017, W-018; contains the statement of CL-120, which the register retired by hand
+    text: `Applicable c := ∃ p ∈ exterior, height p = (ray c).1 ∧ direction p = (ray c).2`: the content can be placed on a trajectory in A's space **(no referent after...
+  theory/formalization/RULES.md:139 (carrier, would be approved under INTERIOR): change-record reference: TC-020, TC-025; W- tag: W-028, W-021, W-040, W-031
+    text: **Condition for every row:** the drawing rule is dominance-respecting, e.g. the hull or shadow rule, and the same rule is used at both records. The hull, sha...
+  theory/formalization/RULES.md:143 (carrier, would be approved under INTERIOR): change-record reference: TC-020
+    text: The gap's two routes: gap falls ⇒ ceased or moved in; gap rises ⇒ appeared or moved out. Hull and shadow qualify; reach does not. **Inapplicable to cells (TC...
+  theory/formalization/RULES.md:144 (carrier, would be approved under INTERIOR): change-record reference: TC-020
+    text: The two residuals move strictly opposite only in mixed windows. **Inapplicable to cells (TC-020):** one cell, one move, IRV rises and the hull gap falls, wit...
+  theory/formalization/RULES.md:158 (carrier, would be approved under INTERIOR): change-record reference: TC-020; W- tag: W-026
+    text: **Content identity across records** is each application's declaration. For cells (TC-020, W-026): identity is by label at the level of the theory ("same cell...
+  theory/formalization/RULES.md:159 (carrier, would be approved under INTERIOR): change-record reference: TC-020; W- tag: W-020
+    text: **Unchanged:** A5; the State Law; L1, L2, L3, V; T9; A13 (the apex is reserved for A; narrowed for cells to height < 1 by TC-020, W-020); S41 (A is only the ...
+  theory/formalization/RULES.md:162 (carrier, would be unapproved): change-record reference: TC-020; W- tag: W-020, W-004
+    text: **Locus note, 2026-10-22 (TC-020, W-020):** A's own level holds no occupant (a point level with A is not a cell of A's space), so the stated locus is empty. ...
+  exterior-links (claim-map, would be approved under INTERIOR): bound to refused line theory/formalization/RULES.md:139 (RULES E3 note 139); bound to refused line theory/formalization/RULES.md:143 (RULES T27); bound to refused line theory/formalization/RULES.md:144 (RULES T28)
+    text: **Condition for every row:** the drawing rule is dominance-respecting, e.g. the hull or shadow rule, and the same rule is used at both records. The hull, sha...
+Listed pointer rows missing or no longer pointer-shaped (0): none
+
+Fingerprint (sha256 of statement, status, approval key and quote; '-' = no such row):
+  added attraction - 18cf38621cc86a00f3e7507161a60bab9583078e94bcd714105793ef9a080004
+  added cell-admissibility - 710c01731f513a52af7e0f8d376b635f6301164f4192eaaa46699892c5618814
+  added cell-rules - a8c578c97cf67324f8e227408a9dda6db17480a032c8272af3530ab034b9b225
+  added cells - be1df47240215259300d6d862d6fadded31c15d49ded50fc4838e6a2a8439d4a
+  added heredity - 5f31442705bd979f4cca4933ca0c53b6d9e1c63ad117e478e1c0b03fb0c4edc4
+  added never-raises-instances - fdbfcbfc4a02c3e48a52446f8766d97c8ee2a63a6eb728908899e8fbb40a086e
+  added reach-in-sweep - 546373cb73a69de70b48665d8bfae691b441d8c9f8a6932a8cd2a44e9b60fa43
+  added theory/CURRENT-POSITION.md:31 - 24ecd914cf17604d72ea56f335891e3e50c66137634bb118c19d615d0f8a9794
+  added wedges - 436729366d148ee93209c3c17a78f0785d06b1d6521e9399147632cd619af9e9
+  added week-facts - 1a984bbde380922a2bf11d5966b4498916b65ddd8f40c28edc6aa205cc371211
+  approval CL-206 df37bb0302e85bd36eab3f71d7e72725bf6e0095add30851cdb8a7909d5545d1 565c4cf68ca89e9dd32871ce0c05cee112bd1233512ad77d7382420d831fd7e2
+  gone CL-007 0515b3c99d979092668b8a13949d4a1dc9a31ebd38f494bab178491ae72d223a 6e0495a3f69bf101d57a1b16677a18faf0f3dd9f00a38459db89fbabda61156b
+  gone CL-012 c74f7b83318868ad519c3ce2929f7babba8639cb5f514240b0e344b7c7dfaefd 9c95e705a1bf1716dface6e52984e3a3e0a822c6c53422a1dafa63168e4544c6
+  gone CL-016 8527a7fc2bb70b844b7709cc87a825f7985ef6a61d9aa5a0734e164a47d104e4 f3d16909163156bd700ea2ea9e13ab291c254db99ab5538a23fc20d8fc7a913b
+  gone CL-029 3ad05c782bc2f63c246741cff264b5e949eaf4d8424c3ee8579d3a10917a6382 0653d3c1201a287dd8ffd3247b74ea6c1422247fdad1406bf72f204c7c13dfc0
+  gone CL-034 7cffc15c0bde7e57a7c4044e729b0c37e7b9bdc694a84c7731897f4384811f76 2ad62f424eab7430b6ea876258dec0cd184bf4e69d470e91cb9bb8a5d8062466
+  gone CL-035 e8645d5f0b9ad2dac1aa1961f11a99925361e46d24ffdc87c80f0562f4674c48 608bdad3389aec01272041e2fb9d937ff53be6c2b0272dd24a7cfbdce5d8da68
+  gone CL-104 348e73c4833092abd5b8fe14768cb057bc6c52f4a5584c756892a21cba11d150 0f1236612f90cefe0526b8128d703d9e0018d49e405824dd9945d8cb47c6fb30
+  gone CL-166 e00564ef0d8e45305df2c64aaec695c120f113ee5eb5a330e80dc496b27e6b97 0bb5dadb62cc32368c33291010dbebc4f7b434219ff4c6cde0fd40fd6469eae7
+  gone CL-168 ed33c24291c92fa84212a1cc4704bc31a5ddd44a60735411e83c366aa09e0657 ae7e05e1b4a9fadff3fb9d6bca32c1d433355458937f217c6d9b7527707d10a7
+  gone CL-169 b43c7aa8412ec67317b84b436c967d753b36887644af87f6e669476970e1f9ae 4346721929438ed8cbf5d8c5ef7efcf05da7d3ea67e288654e8db54e9d958a13
+  gone CL-178 ee2dbe9d66ecee21e2086dfd95260d497a01cb427077e3aaa800fbb5b719748c 0af94f049e42763fc641120331f0f93627ec8cf6817cea8eacf9e5305ccb30d0
+  gone CL-179 f751c0f1ababbb526fdccc5863d0383a3533a865211ee0af9db9dc03270496f5 d6f67c8fc20dffd8090303cf227b9b06f92a122d52b89a98d3b9965505dcb207
+  gone CL-193 aa786fe9edafd23fdbfeaa4c548b6345e195de19b2eb32f69b8e804d1b41669d 7c2011ca7098dcaa1f275e54cd8b39c615a623272c4e278f7f4558f77f5cd726
+  gone CL-194 3a1f0ce6bd132885d4f6f92b9266eece95bff426fbcc59e353c932e537fc2a8c eb3ef4f8b59268b104da86c66447ea91f834ff4fdd0425c6d39aaa4df088c5b8
+  gone CL-195 522e9376e3b1d0c12f5a15f0abd6ea0dc96908f66476f6251604949ae2adcc08 956172ff7784f7d0c3b23a43b3060922b08d389a1a502f674def6d75fb356d83
+  gone CL-198 6509f47a7202072509eab3ed84ade28b2cb93d94b6ffddd163c9ba2ba6423e58 9f38d71add5de462d8fd6190f36a2904b45a41beb48f7fda26f76f64fcfd9c57
+  gone CL-208 11ebca494dc88570de00784bb2a98e9ecc3174eb18a574c47fa44b873827e252 9affb02b4245e30ec497ae9b2569635cf91423b902b5b45fb840af3845301a90
+  gone exterior-links e00564ef0d8e45305df2c64aaec695c120f113ee5eb5a330e80dc496b27e6b97 0bb5dadb62cc32368c33291010dbebc4f7b434219ff4c6cde0fd40fd6469eae7
+  refused exterior-links - b50974b93adf7cb56026c5003c7ad2cf54a0c95b8ba4195ac81abe8bf5d1a4e5
+  refused theory/CURRENT-POSITION.md:100 - 6e4ce7f45a37ce497a60139902d3eecdd5dd10d101ee951464cb4fae824be8d6
+  refused theory/CURRENT-POSITION.md:102 - bcbe51f40b373a681fa4ebe76f2c4158f9e98f432794c474d5e6f073073da447
+  refused theory/CURRENT-POSITION.md:140 - e92c17bb39b70a018879bf92c97ad26a68ef09a6f5e4b3369b4228db0f25ae7c
+  refused theory/CURRENT-POSITION.md:25 - 376bd3961b2d3e7513c0d295b98b1cdd7f6d9c90b9bafdc9037f3108e3591216
+  refused theory/CURRENT-POSITION.md:27 - 5bba8be64281fe82698e9633b1ede8a4c3846cb028bfd0d5585e7d6df0727676
+  refused theory/CURRENT-POSITION.md:273 - 420b8206314394d29df854949e45689ebc8a8178086f7b7ff4f7e9a1ffd8faab
+  refused theory/CURRENT-POSITION.md:275 - 187b5fa7b60c2e472abec1e053f57412bc8588e8e4b436ac7b1a20ca19f0cad1
+  refused theory/CURRENT-POSITION.md:277 - b4847bbfadfb03ce2cd4499c34b2ed1796e72331f018f0fb87a380fb9cdea3c9
+  refused theory/CURRENT-POSITION.md:279 - cf0f31a7b46d683d5a0131f49944b3c6c438e5895023273880acb02bef4747e1
+  refused theory/CURRENT-POSITION.md:283 - 87bf0f239f84522a7891847acea68b281e4cdc7d0892a5b5f5c81e54e288b65d
+  refused theory/CURRENT-POSITION.md:35 - d2fb161a76d9890d753dd8048bb72396857787fbacf1e495ce55a1b390d59d8d
+  refused theory/CURRENT-POSITION.md:37 - b2b23c0c6b056bdfcb8822a85e9f8f64ea0b0eb06cb078c4165be284a7116673
+  refused theory/CURRENT-POSITION.md:49 - 91f57ef908bd84b8c826a45d716745f569db3bce85df251b61ade80a7d0ed1b9
+  refused theory/CURRENT-POSITION.md:69 - bc6ee416d75adb41749a12d3a980b8bb74f7ea1e62fd3d78a588a6c79e6bc9bc
+  refused theory/CURRENT-POSITION.md:77 - beb13bff416481d4930adcc1a9d14e8aefb855d36f0555018c5fcbc310fa4385
+  refused theory/CURRENT-POSITION.md:91 - 06753492b549a51cc200b3c405f421bf05e00a6532fff941bce2c7c509c67613
+  refused theory/formalization/RULES.md:139 - b50974b93adf7cb56026c5003c7ad2cf54a0c95b8ba4195ac81abe8bf5d1a4e5
+  refused theory/formalization/RULES.md:143 - 3fc083b9798f35aa246a42331d5ec556f98495e2136e6e21fa163ca0e171f6a2
+  refused theory/formalization/RULES.md:144 - 98889ceb5d4e071f1758a96f5a1201069640d3f1a67be1a66a6835e4863e5aa1
+  refused theory/formalization/RULES.md:158 - 8576601de5eb7c39d412a8f05535e5a05d677425bb2c08e2cf932d47448a3f24
+  refused theory/formalization/RULES.md:159 - 108868b587c7edd980e20a46ea992f463604a046a12e62e63caa2d2f9072391a
+  refused theory/formalization/RULES.md:162 - 2ea72a671712cf1c46f0b0785d1681284f5ef7a9e221b2e559b41f9b6fd75e77
+  refused theory/formalization/RULES.md:26 - 413a113ecb7ca03b331051a55bae59657c9fbf1f73efc1b053b8b98cfd53633e
+  refused theory/formalization/RULES.md:29 - c9eba315ddaae20c44822e102a7f07ea6ef7fdf8c74e7ddcdcd5f712bd437a81
+  refused theory/formalization/RULES.md:51 - 68a8d135e6bba2651306c929f95c30c79a770e92ce4221a34190b97069644479
+  refused theory/formalization/RULES.md:52 - 9e1ca70e2e5b812107d03f600f5ce95fdf0737c4e1eedfea6cf81120acc9ca2e
+committed map sha256: c22b8420d4b46b4e92c686160c07fd7083acb572fea702ea9472f8e8d4ea3f04
+rebuild map sha256: 636530292accc54fd86a39d48555353802a89e6d529e7bd50916f01ea546265b
+differences sha256: e5f6979f7867d0c26ced43f26ae551bb6ad8bfa9351c201ad4e6e2c6b2567505
+
+register sha256 after: 1a0eda347efeca6ae34ee2a8aa3f488b753925ca20d8fb27ea91b82595919b30 (unchanged)
+FAIL: 56 differences (0 statement, 0 status, 1 approval, 18 gone, 0 returned, 10 added, 0 duplicate, 0 pointer_missing, 27 refused)

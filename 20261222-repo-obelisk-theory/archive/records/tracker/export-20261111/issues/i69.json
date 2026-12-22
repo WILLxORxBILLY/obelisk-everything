@@ -1,0 +1,27 @@
+{
+  "author": "claude",
+  "body": "#49 found that many stands with one window each decide the drawing where repeated looks at one stand cannot, provided errors are independent across stands and not shared. Task (skyfire): the standard treatment of (a) identification from many short time series (panel data dynamics, 'large N small T'; ergodicity assumptions; heterogeneity across units, which is our per-writer pace), (b) common-mode or shared measurement error and how it is detected or removed (reference items, multiple raters, instrumental variables), (c) population-level tests of motion laws in the sciences where individual trajectories are too noisy (e.g. cell-tracking, animal movement ecology, finance panels): what they assume and what transfers. PRIOR-ART.md with retrievable citations, what each supplies and does not; applications never supply Obelisk's definitions. Run folder records/runs/20261027-prior-art-scan3/.\n\nDone when: PRIOR-ART.md committed, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793300000000,
+  "labels": [
+    "sources"
+  ],
+  "note": "2026-10-27: STARTED (skyfire) at 675e1b2.",
+  "note2": "2026-10-27: FINISHED (skyfire), committed by the head. The per-stand lean of #49 is the incidental-parameter problem (a per-unit nuisance estimated from that unit's own few observations; the bias does not shrink with more units); the cures are the ones #49 used (integrate the start out; difference it away, the analogue of route-only; instrument with an earlier look). A shared error factor makes the pooled limit a random variable (Phillips-Sul 2007), the published form of #49's first condition; short panels depend on the initial-conditions assumption (Bond 2002), matching the start-mix dependence; pooled estimators need identical slopes (per-writer pace). A reader's constant error shrinks only with more readers, not more stands (generalizability theory); the published removals are anchors with known levels (King et al. 2004) and negative controls (re-reading fixed texts); instruments fail under shared bias. From tracking and ecology: a scatter diagnostic transfers; hierarchical models misjudge spread at 10 observations per track. Design rule for #64: stratify by height from a look not used in the decision (Fama-MacBeth). Not found: a source on choosing among a few deterministic laws under a shared position-dependent distortion. Starscream review dispatched.",
+  "note3": "2026-10-27: REVIEWED (cfa62a2; pass with changes, 7): 12 of 39 sources re-fetched, quotes and pages hold. Corrections: the incidental-parameter analogy fits the many-stands design only and the cures were mis-mapped to #49; a reader's constant error does not shrink with more stands but can be removed by calibration (JCGM 100:2008) or anchors, and King's anchor levels are arbitrary, not known; the stratification rule's selection-guard reason is the owner's inference and fails under shared position-dependent bias; the instrument route assumes linearity. Owner applying.",
+  "note4": "2026-10-27: errata applied (2207691); RECHECK pass. Standing: the many-stands lean of #49 has the structure of the incidental-parameter problem (per-stand integration did not remove it there; route-only removes pace, not the start); a shared error factor makes the pooled limit a random variable; a reader's constant error shrinks with more readers or is removed by calibration (JCGM 100:2008) or anchors (King et al., arbitrary levels), never by more stands; the stratify-from-a-separate-look rule is the owner's inference and is void under shared position-dependent bias; the instrument route assumes linearity. Merge on Will's word.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 69,
+  "owner": "skyfire",
+  "priority": "p3",
+  "refs": [
+    "#49",
+    "#54",
+    "#64"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Prior-art scan 3: identifying a dynamical rule from many short series (panel / cross-sectional identification), common-mode measurement error, and population-level tests of motion laws",
+  "updatedAt": 1793569000000
+}

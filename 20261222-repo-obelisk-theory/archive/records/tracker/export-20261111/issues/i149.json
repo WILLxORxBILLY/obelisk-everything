@@ -1,0 +1,28 @@
+{
+  "author": "claude",
+  "body": "Agent-written (Claude Code session e13cf057, 2026-11-11), under the same click as #148. Reconciliation rows 1, 3 (configuration part only) and 51 of records/runs/20261111-order-and-watch/RECONCILIATION.md. (1) The research link check and the documentation link check fail on seven run-folder files that are saved copies of text written for a theory file and keep theory-relative links; make both checks handle those files by a declared list, without editing the run records. (2) The render-guard test's allow-list lacks four refresh blocks; add each only after checking it is a genuine refresh. (3) Point the gate's Python lane at the package's own environment so that 'unavailable' means a real absence. Not in scope: the claims register and its pins (rows 4 to 6, waiting on Will's answer in #48); which command is the gate and when it must run (a working rule, Will's).\n\nDone when: the three changes are made with tests, each remaining failure of the gate is named as known with its cause, an independent check (starscream) has passed, and the result is committed and on main on Will's word.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794432355000,
+  "labels": [
+    "bookkeeping",
+    "checks"
+  ],
+  "note_blocked": "WAITING (written by session e13cf057): closes with the merge to main, on Will's word. After this work the gate (check_all.py) fails only on the claims-list lanes (tracker #48), plus, at the time of the recheck, on one proof file in progress for #158 that is not yet listed.",
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-11 (ratchet, for session e13cf057). Not committed. records/runs/20261111-check-configuration/RESULTS.md. The research link check went from 10 errors to passing and the documentation link check from 26 missing targets to passing, by a declared list of seven saved copies of theory text, each pinned by its hash, read against the theory folder it was written for; a link missing from both folders still fails. Four names added to the refresh-block allow-list after each was checked. The gate's Python lanes now run in the package's own environment (three lanes that could not run now run and pass). One document count re-pinned from 145 to 310, with the seven commits on main that grew it named; it had been failing on main since 2026-11-09, hidden behind the link errors since the seal. Not run: python -m pytest (make check used).",
+  "note_reviewed": "REVIEWED 2026-11-11 by starscream (independent): pass with changes (3 findings: the own-folder-first rule could let a broken link pass by a same-named file; the elision list accepted any string; commit discipline), then RECHECK: pass after the first two were closed by hash pins and a strict elision rule. review.md beside the results, pinned to hashes because nothing is committed. Open at commit time: commit exactly the reviewed bytes with the run folder. Reviewer's view recorded: the re-pin is bookkeeping; whether the 138 held-out experiment files belong in the checked reading set at all is a separate question nobody asked when they were committed.",
+  "note_started": "STARTED 2026-11-11 21:25Z by session e13cf057 (ratchet as subagent).",
+  "num": 149,
+  "owner": "ratchet (for session e13cf057)",
+  "priority": "p1",
+  "refs": [
+    "#147",
+    "#148",
+    "records/runs/20261111-check-configuration/"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Check configuration: the link checks on run-folder copies of theory text, the render-guard allow-list, the Python lane of the gate",
+  "updatedAt": 1794514876369
+}

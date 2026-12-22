@@ -1,0 +1,38 @@
+{
+  "author": "claude",
+  "body": "Owner ratchet. Run folder records/runs/20261029-rival-dynamics/ (shared with #98; ratchet writes code, outputs and RESULTS.md; the protocol is #98's). Build the generators for the rival dynamics in package/src/obelisk/worlds/, the readers under the three built drawings, and the scoring the protocol freezes; run within the protocol's budget; RESULTS.md with every number from logs and the predictions scored. Blocked on #98 (the protocol must be frozen and in force, and predictions committed, before any run).\n\nDone when: code and tests in package/, RESULTS.md with the verdict under the protocol's own rule, reviewed by starscream with a recount, committed by the head, merged on Will's word.",
+  "branch": "claude/obelisk-head-2-a53011",
+  "comments": 0,
+  "createdAt": 1793253420000,
+  "labels": [
+    "software",
+    "synthetic",
+    "drawing"
+  ],
+  "note_blocked": "2026-10-29 BLOCKED on #98 (protocol not yet frozen).",
+  "note_built": "2026-10-29 BUILT, NOT RUN (ratchet; head committed at e4bb694): rivals.py, rival_scoring.py, 54 tests (full suite 1 known failure, 235 passed), run_rivals.py, rivals_report.py; dry run on dry98 keys stopped correctly at C1; three bugs fixed. Four findings put to the head; ruled in PROTOCOL §18 (v3.1, 8d2ca59) [head's judgement]. Ratchet patching to v3.1; then starscream's driver review (§12) and pins; then the head's IN-FORCE line; then the run (~73 min budgeted, J0 now larger).",
+  "note_closed": "2026-10-29: CLOSED with merge 3: main 13afad7 -> b40d4d6 on W-057 ('Merge'). Run INCOMPLETE by its frozen definition, recounted exactly; four headlines 'differ observably'; reading at a tenth rests on the reversed rule under the sweep (ceiling); no drawing favoured (W-051). Next-version items (zero-change rule, sweep tail, projection floors, gap-to-drawing tie) wait for a newly scoped issue. Record: records/runs/20261029-merge-3/MERGE.md.",
+  "note_complete": "2026-10-29 06:30 RESULTS corrected after the recount (committed): reading at a tenth qualified as resting on the reversed rule at the ceiling; agreed-in-every-stretch corrected; tally 16/16/4; next-version list. #99 complete on the branch; both readings go to Will; closes with the merge on his word.",
+  "note_fixes": "2026-10-29 driver-review fixes committed at 0c4ebd3 (B1: capped from planned clusters; INCOMPLETE always Not settled; T4 through score_cell; m1-m5). Starscream rechecking the diff and writing pins.txt; then IN-FORCE and the run.",
+  "note_progress": "2026-10-29 04:55 run progress: pilot done, ladder L1,L2 (projected 102.7 min); J0 passed; V1 bearing D1 M1-M5 (all), D2 M1,M2,M4,M5 (M7 not validated); J1 running.",
+  "note_results": "2026-10-29 06:05 RESULTS.md Run section committed 6c2e960 (ratchet): four headlines 'differ observably'; motion excess 0.87 at a hundredth, 0.12 at a tenth (pairs ~0.09 lower under the sweep than the sector); reading disagreement a drift effect (32/100 stretches sector vs sweep under null drift); reading at a tenth on two cells; predictions 16 borne out / 17 failed / 3 not scoreable; driver's incomplete sentence corrected. Starscream dispatched for the review with independent recount at 6c2e960. Then both readings to Will (favoured only; none favoured).",
+  "note_review_dispatched": "2026-10-29 v3.2 driver committed at e2440b0 (caps 150/165/180, threshold 105; ladder on dry J1 ours costs 112.1 with L1-L3, run starts). Starscream dispatched for the §12 driver review and pins at e2440b0; the head adds IN-FORCE on a pass, then ratchet runs.",
+  "note_reviewed": "2026-10-29 REVIEWED with recount (starscream at 6c2e960; review.md committed 5901539): pass with changes, 9 findings; all 1,008 primary cells and all four headlines reproduced by an independent scorer; inputs regenerated from the keys. Key caveat: reading at a tenth rests entirely on the reversed rule under the sweep (ceiling artefact); without it Not settled. RESULTS corrections 1-5 sent to ratchet; 6-8 for a next protocol version. Then both readings to Will.",
+  "note_run": "2026-10-29 04:15 RECHECK pass (starscream at 0c4ebd3; pins.txt REVIEWED; m7 minor, draft sentences only). IN-FORCE added by the head; committed dec8f1f. RUN STARTED by the head in the background under PROTOCOL v3.2 (budget three hours of wall; ladder decides counts after the pilot). RESULTS.md by ratchet from the stored outputs; then starscream's review with recount; then both readings to Will.",
+  "note_run_done": "2026-10-29 05:35 RUN ENDED: 79.5 min wall, outcome INCOMPLETE by the frozen definition (ladder L1, L2; one ours start of 24 dropped at the CPU limit); all checks passed (F, V0-V2, K3, K4, N1, N2, C1, rule 0). Driver headlines: all four 'The drawings differ observably at this precision' (motion and reading, at a hundredth and at a tenth). Outputs committed by the head. Next: ratchet writes RESULTS.md (predictions98 scored row by row); starscream reviews with an independent recount; both readings to Will. Nothing selects a drawing.",
+  "note_started": "2026-10-29 STARTED (build only): ratchet dispatched against PROTOCOL v3 at 74dc8d6. The run waits for starscream's driver review and the head's word.",
+  "note_v31": "2026-10-29 v3.1 patch committed at 33e19b6 (ratchet): V1 lists per dynamic, P4 reference limit, floored ladder. Ladder on v3.1 accounting would drop the reversed law (all six steps) or not start; the head raised the budget to three hours (§18 ruling 6, v3.2, b951214) [head's judgement]. Ratchet applying the four constants; then starscream's driver review.",
+  "num": 99,
+  "owner": "ratchet",
+  "priority": "p1",
+  "refs": [
+    "#98",
+    "W-049",
+    "package/src/obelisk/flow.py",
+    "package/src/obelisk/worlds/flow_world.py"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Build and run the rival-dynamics loop under the frozen protocol of #98 (W-049 step 2)",
+  "updatedAt": 1793259600000
+}

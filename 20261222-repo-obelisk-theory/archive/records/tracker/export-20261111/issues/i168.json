@@ -1,0 +1,33 @@
+{
+  "author": "claude",
+  "body": "Agent-written (session e13cf057, 2026-11-12), under Will's typed directions to advance the theory formally and to keep advancing it substantively. Two records answer his question whether the field just determines the diffusion gradient with different laws (C-046 first-order flows, C-048 a two-heading walk whose turning a field biases), and the dependency-order page lists their join as open. This piece proves how they are related: where which way an amount leaves does not depend on which way it came, the walk's totals obey a first-order law exactly (checked numerically by the session before the work began); that law is of C-046's kind at its boundary step, balanced, with the settled pattern C-048 gives; what a field does at that point; and what holds away from it. Candidate encoding; adopts nothing; no law chosen.\n\nDone when: the module builds with no gaps and only the three standard axioms, a record in theory/conjectures/ states the results with their limits, row H7 of the dependency-order page is updated, and all of it is independently reviewed.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794460184000,
+  "labels": [
+    "theory",
+    "lean",
+    "for-will"
+  ],
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-12 (session e13cf057; alpha-trion for the Lean). Obelisk/WaveToFlow.lean outside the core build, 152 declarations, no gaps, three standard axioms, rebuilt by the session. Record theory/conjectures/C-053. Commits 2d3f3db1 (brief), 75b520d8, f0717439 on claude/session-e13cf057-20261111. Proved: where which way an amount leaves does not depend on which way it came, the walk's totals obey a first-order law exactly, and on two or more places conversely; that law is C-046's step of size one, balanced, with the wave's settled pattern; with a field it is balanced against the field's own pattern exactly where the field is straight; a lazy version converges; a walk with uniform memory is a per-step mixture of the two. Two statements of the brief were false and are corrected (the converse on one place; alternation needs the ends to keep nothing). Not proved: convergence of the no-memory walk without laziness; any continuum limit.",
+  "note_reviewed": "REVIEWED 2026-11-12 by starscream at 75b520d8 (module rebuilt and axiom report rerun by the reviewer; nothing vacuous): pass with changes, findings 76 to 81, none blocking. Corrected in 35b84ba5; recheck requested, not yet returned. records/runs/20261111-formal-edition/review.md.",
+  "note_reviewed_2": "RECHECK 2026-11-12 by starscream of 35b84ba5: pass, findings 76 to 81 closed, no new error. Written, reviewed and rechecked; still open because nothing is on main.",
+  "note_started": "STARTED 2026-11-12 by session e13cf057 (alpha-trion as subagent). Brief committed in 2d3f3db1, a few minutes before this issue was filed.",
+  "num": 168,
+  "owner": "alpha-trion (for session e13cf057)",
+  "priority": "p1",
+  "refs": [
+    "#160",
+    "#164",
+    "theory/conjectures/C-043",
+    "theory/conjectures/C-046",
+    "theory/conjectures/C-048",
+    "theory/conjectures/C-050",
+    "records/runs/20261112-wave-to-flow/"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Joining the wave that carries a field to the first-order law at fixed places (Lean)",
+  "updatedAt": 1794514876369
+}

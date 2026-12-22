@@ -1,0 +1,334 @@
+shared73 (tracker #73) mode run SMOKE; HEAD ef5a00f6444a4fc04fa6c71fc8aa899f35a4d0f3; predictions.md sha256 2bafdfa7f30ab5cb3a476c34a860af97f47302c47b121a14c581a5b8163a0524; predictions last committed: NOT COMMITTED; cwd /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/smoke73-empty
+interpreter /Library/Developer/CommandLineTools/usr/bin/python3 3.9.6; this file blob 304e18d6fdf0c3b7c260f232cf547d0f373bd2ed
+  copied-from records/runs/20261027-real-motion-scope-v2/pilot64.py blob e63ac53fca35d00d8c75af62c1854eb3eb9af78c
+  import records/runs/20261027-real-motion-scope/timescale_check.py blob c41f3545b27d62b52f97290bc51b33a611c6f227
+  import records/runs/20261027-real-motion-scope/timescale_check_v2.py blob 28691f0bb1d4f8a00da7df15c26862e8ad62b0e3
+  import records/runs/20261024-ident-protocol/lik.py blob c94086e7cf8a2196a26cf44cfcc3c88862ce0fd0
+  package/src/obelisk/flow.py blob e95d53385ea6eb571e0125c9be2942e166bf2432
+  package/src/obelisk/regions.py blob 6fff659ebe704bba39d8c3894413a87f3fdc4867
+  package/src/obelisk/polar.py blob d218bc27c52077b4583e5d2f60982eb0e2dce29e
+  package/src/obelisk/cells.py blob d38ca69ad3b97061ff13a48ad431b359b4fdc794
+  package/src/obelisk/geometry.py blob bfa15e79a74705b54721d3e7c8393cfcbe3d05da
+  package/src/obelisk/worlds/flow_world.py blob f2e499c779e52bb0fc5468ef9b4da5a608c118cf
+  obelisk.flow resolves to /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/package/src/obelisk/flow.py
+  sector cache /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/records/runs/20261027-ident-test-v5/work/sector_cache.json git hash-object 5ec09901ab5199ccddd8946c2c515a40c839dfb9
+  uncommitted in the run folder: ?? records/runs/20261027-shared-bias/
+  rule self-test: perfect, every truth named: counts=True (required True)
+  rule self-test: always names the sweep: counts=False (required False)
+  rule self-test: tent-sweep perfect, tent-sector at chance: counts=False (required False)
+  rule self-test: tent rarely named, never wrong when named: counts=False (required False)
+  rule self-test: 3 of 50 wrong under one truth (6%): counts=False (required False)
+  rule self-test: 2 of 40 named wrong (5%, upper 16.9%): counts=False (required False)
+  rule self-test: 1 of 50 wrong under each truth: counts=True (required True)
+conditions, in run order: base, e1, d_dx0.8, d_dx0.9, d_dx1.1, d_dx1.25, d_hx0.8, d_hx0.9, d_hx1.1, d_hx1.25, a+0.005, a-0.005, a+0.01, a-0.01, a+0.02, a-0.02, a+0.05, a-0.05, b+0.005, b-0.005, b+0.01, b-0.01, b+0.02, b-0.02, b+0.05, b-0.05, c+0.005, c-0.005, c+0.01, c-0.01, c+0.02, c-0.02, c+0.05, c-0.05, e2
+[stage] 1 generate D: 80 jobs, 3.9 s wall (process +4 s)
+[stage] score base: 80 jobs, 1.7 s wall (process +6 s)
+[stage] score e1: 80 jobs, 1.8 s wall (process +8 s)
+[stage] score d_dx0.8: 80 jobs, 1.6 s wall (process +9 s)
+[stage] score d_dx0.9: 80 jobs, 1.8 s wall (process +11 s)
+[stage] score d_dx1.1: 80 jobs, 1.8 s wall (process +13 s)
+[stage] score d_dx1.25: 80 jobs, 2.1 s wall (process +15 s)
+[stage] score d_hx0.8: 80 jobs, 1.9 s wall (process +17 s)
+[stage] score d_hx0.9: 80 jobs, 1.8 s wall (process +19 s)
+[stage] score d_hx1.1: 80 jobs, 1.7 s wall (process +20 s)
+[stage] score d_hx1.25: 80 jobs, 1.7 s wall (process +22 s)
+[stage] score a+0.005: 80 jobs, 1.8 s wall (process +24 s)
+[stage] score a-0.005: 80 jobs, 2.1 s wall (process +26 s)
+[stage] score a+0.01: 80 jobs, 1.7 s wall (process +28 s)
+[stage] score a-0.01: 80 jobs, 1.8 s wall (process +29 s)
+[stage] score a+0.02: 80 jobs, 2.0 s wall (process +31 s)
+[stage] score a-0.02: 80 jobs, 2.0 s wall (process +33 s)
+[stage] score a+0.05: 80 jobs, 2.0 s wall (process +35 s)
+[stage] score a-0.05: 80 jobs, 2.6 s wall (process +38 s)
+[stage] score b+0.005: 80 jobs, 1.9 s wall (process +40 s)
+[stage] score b-0.005: 80 jobs, 1.9 s wall (process +42 s)
+[stage] score b+0.01: 80 jobs, 1.8 s wall (process +44 s)
+[stage] score b-0.01: 80 jobs, 1.8 s wall (process +45 s)
+[stage] score b+0.02: 80 jobs, 1.8 s wall (process +47 s)
+[stage] score b-0.02: 80 jobs, 1.8 s wall (process +49 s)
+[stage] score b+0.05: 80 jobs, 2.1 s wall (process +51 s)
+[stage] score b-0.05: 80 jobs, 1.9 s wall (process +53 s)
+[stage] score c+0.005: 80 jobs, 1.8 s wall (process +55 s)
+[stage] score c-0.005: 80 jobs, 1.7 s wall (process +57 s)
+[stage] score c+0.01: 80 jobs, 1.7 s wall (process +58 s)
+[stage] score c-0.01: 80 jobs, 1.8 s wall (process +60 s)
+[stage] score c+0.02: 80 jobs, 1.8 s wall (process +62 s)
+[stage] score c-0.02: 80 jobs, 1.7 s wall (process +63 s)
+[stage] score c+0.05: 80 jobs, 1.8 s wall (process +65 s)
+[stage] score c-0.05: 80 jobs, 1.8 s wall (process +67 s)
+[stage] score e2: 80 jobs, 1.8 s wall (process +69 s)
+scoring finished at +68.8 s; cut: none
+[tally] base (+69 s)
+[tally] e1 (+69 s)
+[tally] d_dx0.8 (+69 s)
+[tally] d_dx0.9 (+69 s)
+[tally] d_dx1.1 (+69 s)
+[tally] d_dx1.25 (+69 s)
+[tally] d_hx0.8 (+69 s)
+[tally] d_hx0.9 (+69 s)
+[tally] d_hx1.1 (+69 s)
+[tally] d_hx1.25 (+69 s)
+[tally] a+0.005 (+69 s)
+[tally] a-0.005 (+69 s)
+[tally] a+0.01 (+69 s)
+[tally] a-0.01 (+70 s)
+[tally] a+0.02 (+70 s)
+[tally] a-0.02 (+70 s)
+[tally] a+0.05 (+70 s)
+[tally] a-0.05 (+70 s)
+[tally] b+0.005 (+70 s)
+[tally] b-0.005 (+70 s)
+[tally] b+0.01 (+70 s)
+[tally] b-0.01 (+70 s)
+[tally] b+0.02 (+70 s)
+[tally] b-0.02 (+70 s)
+[tally] b+0.05 (+70 s)
+[tally] b-0.05 (+70 s)
+[tally] c+0.005 (+70 s)
+[tally] c-0.005 (+70 s)
+[tally] c+0.01 (+70 s)
+[tally] c-0.01 (+70 s)
+[tally] c+0.02 (+70 s)
+[tally] c-0.02 (+70 s)
+[tally] c+0.05 (+70 s)
+[tally] c-0.05 (+71 s)
+[tally] e2 (+71 s)
+
+GATES {}  interpretable: False
+clips (height clipped, axis distance clipped) per condition: {"d_hx1.25": [13, 0], "a-0.005": [2, 0], "a-0.01": [2, 0], "a-0.02": [2, 0], "a-0.05": [5, 0], "c-0.005": [2, 0], "c-0.01": [2, 0], "c-0.02": [2, 0], "c-0.05": [5, 0]}
+
+Decision arm, PS, x1.25, condition (a) off. Per truth tent | sector | sweep: named/batches, conf_t (named tent/sector/sweep), timed err % among named, route err %, reasons.
+base         N10         8/8 [7/1/0] t12.5 r12.5  | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [0/0/8] t0.0 r0.0 
+base         N20         4/4 [4/0/0] t0.0 r0.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [0/0/4] t0.0 r0.0 
+base         N40         2/2 [2/0/0] t0.0 r0.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [0/0/2] t0.0 r0.0 
+e1           N10         0/8 [0/0/0] t- r- d_no_count:1,ps_few:7 | 2/8 [0/2/0] t0.0 r0.0 d_no_count:2,ps_few:4 | 8/8 [0/0/8] t0.0 r0.0 
+e1           N20         0/4 [0/0/0] t- r- ps_few:4 | 0/4 [0/0/0] t- r- ps_few:4 | 4/4 [0/0/4] t0.0 r0.0 
+e1           N40         0/2 [0/0/0] t- r- ps_few:2 | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [0/0/2] t0.0 r0.0 
+d_dx0.8      N10         7/8 [0/0/7] t100.0 r100.0 ps_few:1 | 7/8 [2/4/1] t42.9 r85.7 ps_few:1 | 8/8 [0/0/8] t0.0 r0.0 
+d_dx0.8      N20         4/4 [0/0/4] t100.0 r100.0  | 4/4 [1/2/1] t50.0 r75.0  | 4/4 [0/0/4] t0.0 r0.0 
+d_dx0.8      N40         2/2 [0/0/2] t100.0 r100.0  | 2/2 [1/1/0] t50.0 r100.0  | 2/2 [0/0/2] t0.0 r0.0 
+d_dx0.9      N10         7/8 [3/0/4] t57.1 r85.7 ps_few:1 | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [0/0/8] t0.0 r0.0 
+d_dx0.9      N20         4/4 [2/0/2] t50.0 r100.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [0/0/4] t0.0 r0.0 
+d_dx0.9      N40         2/2 [1/0/1] t50.0 r100.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [0/0/2] t0.0 r0.0 
+d_dx1.1      N10         8/8 [7/1/0] t12.5 r12.5  | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [2/0/6] t25.0 r100.0 
+d_dx1.1      N20         4/4 [4/0/0] t0.0 r0.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [0/0/4] t0.0 r100.0 
+d_dx1.1      N40         2/2 [2/0/0] t0.0 r0.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [0/0/2] t0.0 r100.0 
+d_dx1.25     N10         8/8 [2/6/0] t75.0 r100.0  | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [7/1/0] t100.0 r100.0 
+d_dx1.25     N20         4/4 [0/4/0] t100.0 r100.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [4/0/0] t100.0 r100.0 
+d_dx1.25     N40         2/2 [0/2/0] t100.0 r100.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [2/0/0] t100.0 r100.0 
+d_hx0.8      N10         6/8 [2/4/0] t66.7 r100.0 ps_few:2 | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [7/1/0] t100.0 r100.0 
+d_hx0.8      N20         4/4 [0/4/0] t100.0 r100.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [4/0/0] t100.0 r100.0 
+d_hx0.8      N40         2/2 [0/2/0] t100.0 r100.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [2/0/0] t100.0 r100.0 
+d_hx0.9      N10         8/8 [7/1/0] t12.5 r12.5  | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [1/0/7] t12.5 r100.0 
+d_hx0.9      N20         4/4 [4/0/0] t0.0 r0.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [0/0/4] t0.0 r100.0 
+d_hx0.9      N40         2/2 [2/0/0] t0.0 r0.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [0/0/2] t0.0 r100.0 
+d_hx1.1      N10         8/8 [7/0/1] t12.5 r75.0  | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [0/0/8] t0.0 r0.0 
+d_hx1.1      N20         4/4 [3/0/1] t25.0 r75.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [0/0/4] t0.0 r0.0 
+d_hx1.1      N40         2/2 [2/0/0] t0.0 r100.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [0/0/2] t0.0 r0.0 
+d_hx1.25     N10         8/8 [0/0/8] t100.0 r87.5  | 8/8 [3/5/0] t37.5 r50.0  | 8/8 [0/0/8] t0.0 r0.0 
+d_hx1.25     N20         4/4 [0/0/4] t100.0 r100.0  | 4/4 [2/2/0] t50.0 r75.0  | 4/4 [0/0/4] t0.0 r0.0 
+d_hx1.25     N40         2/2 [0/0/2] t100.0 r100.0  | 2/2 [0/2/0] t0.0 r100.0  | 2/2 [0/0/2] t0.0 r0.0 
+a+0.005      N10         8/8 [7/1/0] t12.5 r12.5  | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [0/0/8] t0.0 r0.0 
+a+0.005      N20         4/4 [4/0/0] t0.0 r0.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [0/0/4] t0.0 r0.0 
+a+0.005      N40         2/2 [2/0/0] t0.0 r0.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [0/0/2] t0.0 r0.0 
+a-0.005      N10         8/8 [7/1/0] t12.5 r12.5  | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [0/0/8] t0.0 r0.0 
+a-0.005      N20         4/4 [4/0/0] t0.0 r0.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [0/0/4] t0.0 r0.0 
+a-0.005      N40         2/2 [2/0/0] t0.0 r0.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [0/0/2] t0.0 r0.0 
+a+0.01       N10         8/8 [7/1/0] t12.5 r12.5  | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [0/0/8] t0.0 r0.0 
+a+0.01       N20         4/4 [4/0/0] t0.0 r0.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [0/0/4] t0.0 r0.0 
+a+0.01       N40         2/2 [2/0/0] t0.0 r0.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [0/0/2] t0.0 r0.0 
+a-0.01       N10         8/8 [7/1/0] t12.5 r12.5  | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [0/0/8] t0.0 r0.0 
+a-0.01       N20         4/4 [4/0/0] t0.0 r0.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [0/0/4] t0.0 r0.0 
+a-0.01       N40         2/2 [2/0/0] t0.0 r0.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [0/0/2] t0.0 r0.0 
+a+0.02       N10         8/8 [7/1/0] t12.5 r12.5  | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [0/0/8] t0.0 r0.0 
+a+0.02       N20         4/4 [4/0/0] t0.0 r0.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [0/0/4] t0.0 r0.0 
+a+0.02       N40         2/2 [2/0/0] t0.0 r0.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [0/0/2] t0.0 r0.0 
+a-0.02       N10         8/8 [7/1/0] t12.5 r12.5  | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [0/0/8] t0.0 r0.0 
+a-0.02       N20         4/4 [4/0/0] t0.0 r0.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [0/0/4] t0.0 r0.0 
+a-0.02       N40         2/2 [2/0/0] t0.0 r0.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [0/0/2] t0.0 r0.0 
+a+0.05       N10         8/8 [7/1/0] t12.5 r12.5  | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [0/0/8] t0.0 r0.0 
+a+0.05       N20         4/4 [4/0/0] t0.0 r0.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [0/0/4] t0.0 r0.0 
+a+0.05       N40         2/2 [2/0/0] t0.0 r0.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [0/0/2] t0.0 r0.0 
+a-0.05       N10         8/8 [7/1/0] t12.5 r12.5  | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [0/0/8] t0.0 r0.0 
+a-0.05       N20         4/4 [4/0/0] t0.0 r0.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [0/0/4] t0.0 r0.0 
+a-0.05       N40         2/2 [2/0/0] t0.0 r0.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [0/0/2] t0.0 r0.0 
+b+0.005      N10         8/8 [7/1/0] t12.5 r12.5  | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [0/0/8] t0.0 r0.0 
+b+0.005      N20         4/4 [4/0/0] t0.0 r0.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [0/0/4] t0.0 r0.0 
+b+0.005      N40         2/2 [2/0/0] t0.0 r0.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [0/0/2] t0.0 r0.0 
+b-0.005      N10         8/8 [7/1/0] t12.5 r12.5  | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [0/0/8] t0.0 r0.0 
+b-0.005      N20         4/4 [4/0/0] t0.0 r0.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [0/0/4] t0.0 r0.0 
+b-0.005      N40         2/2 [2/0/0] t0.0 r0.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [0/0/2] t0.0 r0.0 
+b+0.01       N10         8/8 [7/1/0] t12.5 r12.5  | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [0/0/8] t0.0 r0.0 
+b+0.01       N20         4/4 [4/0/0] t0.0 r0.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [0/0/4] t0.0 r0.0 
+b+0.01       N40         2/2 [2/0/0] t0.0 r0.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [0/0/2] t0.0 r0.0 
+b-0.01       N10         8/8 [7/1/0] t12.5 r12.5  | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [0/0/8] t0.0 r0.0 
+b-0.01       N20         4/4 [4/0/0] t0.0 r0.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [0/0/4] t0.0 r0.0 
+b-0.01       N40         2/2 [2/0/0] t0.0 r0.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [0/0/2] t0.0 r0.0 
+b+0.02       N10         8/8 [7/1/0] t12.5 r12.5  | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [0/0/8] t0.0 r0.0 
+b+0.02       N20         4/4 [4/0/0] t0.0 r0.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [0/0/4] t0.0 r0.0 
+b+0.02       N40         2/2 [2/0/0] t0.0 r0.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [0/0/2] t0.0 r0.0 
+b-0.02       N10         8/8 [7/1/0] t12.5 r12.5  | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [0/0/8] t0.0 r0.0 
+b-0.02       N20         4/4 [4/0/0] t0.0 r0.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [0/0/4] t0.0 r0.0 
+b-0.02       N40         2/2 [2/0/0] t0.0 r0.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [0/0/2] t0.0 r0.0 
+b+0.05       N10         8/8 [7/1/0] t12.5 r12.5  | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [0/0/8] t0.0 r0.0 
+b+0.05       N20         4/4 [4/0/0] t0.0 r0.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [0/0/4] t0.0 r0.0 
+b+0.05       N40         2/2 [2/0/0] t0.0 r0.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [0/0/2] t0.0 r0.0 
+b-0.05       N10         8/8 [7/1/0] t12.5 r12.5  | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [0/0/8] t0.0 r0.0 
+b-0.05       N20         4/4 [4/0/0] t0.0 r0.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [0/0/4] t0.0 r0.0 
+b-0.05       N40         2/2 [2/0/0] t0.0 r0.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [0/0/2] t0.0 r0.0 
+c+0.005      N10         8/8 [7/1/0] t12.5 r12.5  | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [0/0/8] t0.0 r0.0 
+c+0.005      N20         4/4 [4/0/0] t0.0 r0.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [0/0/4] t0.0 r0.0 
+c+0.005      N40         2/2 [2/0/0] t0.0 r0.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [0/0/2] t0.0 r0.0 
+c-0.005      N10         8/8 [7/1/0] t12.5 r12.5  | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [0/0/8] t0.0 r0.0 
+c-0.005      N20         4/4 [4/0/0] t0.0 r0.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [0/0/4] t0.0 r0.0 
+c-0.005      N40         2/2 [2/0/0] t0.0 r0.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [0/0/2] t0.0 r0.0 
+c+0.01       N10         8/8 [7/1/0] t12.5 r12.5  | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [0/0/8] t0.0 r0.0 
+c+0.01       N20         4/4 [4/0/0] t0.0 r0.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [0/0/4] t0.0 r0.0 
+c+0.01       N40         2/2 [2/0/0] t0.0 r0.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [0/0/2] t0.0 r0.0 
+c-0.01       N10         8/8 [7/1/0] t12.5 r12.5  | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [0/0/8] t0.0 r0.0 
+c-0.01       N20         4/4 [4/0/0] t0.0 r0.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [0/0/4] t0.0 r0.0 
+c-0.01       N40         2/2 [2/0/0] t0.0 r0.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [0/0/2] t0.0 r0.0 
+c+0.02       N10         8/8 [7/1/0] t12.5 r12.5  | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [0/0/8] t0.0 r0.0 
+c+0.02       N20         4/4 [4/0/0] t0.0 r0.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [0/0/4] t0.0 r0.0 
+c+0.02       N40         2/2 [2/0/0] t0.0 r0.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [0/0/2] t0.0 r0.0 
+c-0.02       N10         8/8 [7/1/0] t12.5 r12.5  | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [0/0/8] t0.0 r0.0 
+c-0.02       N20         4/4 [4/0/0] t0.0 r0.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [0/0/4] t0.0 r0.0 
+c-0.02       N40         2/2 [2/0/0] t0.0 r0.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [0/0/2] t0.0 r0.0 
+c+0.05       N10         8/8 [7/1/0] t12.5 r12.5  | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [0/0/8] t0.0 r0.0 
+c+0.05       N20         4/4 [4/0/0] t0.0 r0.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [0/0/4] t0.0 r0.0 
+c+0.05       N40         2/2 [2/0/0] t0.0 r0.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [0/0/2] t0.0 r0.0 
+c-0.05       N10         8/8 [7/1/0] t12.5 r12.5  | 8/8 [0/8/0] t0.0 r0.0  | 8/8 [0/0/8] t0.0 r0.0 
+c-0.05       N20         4/4 [4/0/0] t0.0 r0.0  | 4/4 [0/4/0] t0.0 r0.0  | 4/4 [0/0/4] t0.0 r0.0 
+c-0.05       N40         2/2 [2/0/0] t0.0 r0.0  | 2/2 [0/2/0] t0.0 r0.0  | 2/2 [0/0/2] t0.0 r0.0 
+e2           N10         0/8 [0/0/0] t- r- d_no_count:8 | 0/8 [0/0/0] t- r- d_no_count:8 | 5/8 [2/0/3] t40.0 r40.0 d_no_count:3
+e2           N20         0/4 [0/0/0] t- r- d_no_count:3,ps_few:1 | 0/4 [0/0/0] t- r- d_no_count:4 | 4/4 [0/0/4] t0.0 r0.0 
+e2           N40         0/2 [0/0/0] t- r- d_no_count:1,ps_few:1 | 0/2 [0/0/0] t- r- d_no_count:2 | 2/2 [0/0/2] t0.0 r0.0 
+
+Detection arm (batches flagged / batches; T1h T1d T2h T2d any [T3h T3d, not the scope's]; wrong-and-undetected), per reader-B option, pooled over the three truths:
+base         N10  clean: 0 0 0 0 any 0/24 [0 0] wu 1 ; same: 0 0 0 0 any 0/24 [0 0] wu 1
+base         N20  clean: 0 0 0 0 any 0/12 [0 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 0
+base         N40  clean: 0 0 0 0 any 0/6 [0 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 0
+e1           N10  clean: 0 0 0 0 any 0/24 [0 0] wu 0 ; same: 0 0 0 0 any 0/24 [0 0] wu 0 ; mirror: 0 1 0 0 any 1/24 [0 0] wu 0 ; indep: 0 1 0 0 any 1/24 [0 0] wu 0
+e1           N20  clean: 0 1 0 0 any 1/12 [0 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 0 ; mirror: 0 2 0 0 any 2/12 [0 0] wu 0 ; indep: 0 0 0 0 any 0/12 [0 0] wu 0
+e1           N40  clean: 0 0 0 0 any 0/6 [0 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 0 ; mirror: 0 1 0 0 any 1/6 [0 0] wu 0 ; indep: 0 0 0 0 any 0/6 [0 0] wu 0
+d_dx0.8      N10  clean: 0 24 0 0 any 24/24 [0 7] wu 0 ; same: 0 0 0 0 any 0/24 [0 0] wu 10 ; mirror: 0 24 0 5 any 24/24 [0 7] wu 0 ; indep: 0 12 0 2 any 12/24 [0 4] wu 5
+d_dx0.8      N20  clean: 0 12 0 2 any 12/12 [0 5] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 6 ; mirror: 0 12 0 4 any 12/12 [0 6] wu 0 ; indep: 0 9 0 4 any 9/12 [0 6] wu 1
+d_dx0.8      N40  clean: 0 6 0 0 any 6/6 [0 4] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 3 ; mirror: 0 6 0 0 any 6/6 [0 4] wu 0 ; indep: 0 6 0 0 any 6/6 [0 4] wu 0
+d_dx0.9      N10  clean: 0 24 0 0 any 24/24 [0 6] wu 0 ; same: 0 0 0 0 any 0/24 [0 0] wu 4 ; mirror: 0 24 0 0 any 24/24 [0 7] wu 0 ; indep: 0 15 0 0 any 15/24 [0 3] wu 1
+d_dx0.9      N20  clean: 0 12 0 0 any 12/12 [0 3] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 2 ; mirror: 0 12 0 2 any 12/12 [0 5] wu 0 ; indep: 0 9 0 2 any 9/12 [0 2] wu 1
+d_dx0.9      N40  clean: 0 6 0 0 any 6/6 [0 3] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 1 ; mirror: 0 6 0 0 any 6/6 [0 4] wu 0 ; indep: 0 3 0 0 any 3/6 [0 1] wu 1
+d_dx1.1      N10  clean: 0 24 0 0 any 24/24 [0 10] wu 0 ; same: 0 0 0 0 any 0/24 [0 0] wu 3 ; mirror: 0 24 0 2 any 24/24 [0 12] wu 0 ; indep: 0 15 0 1 any 15/24 [0 9] wu 2
+d_dx1.1      N20  clean: 0 12 0 1 any 12/12 [0 6] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 0 ; mirror: 0 12 0 3 any 12/12 [0 6] wu 0 ; indep: 0 9 0 3 any 9/12 [0 6] wu 0
+d_dx1.1      N40  clean: 0 6 0 1 any 6/6 [0 4] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 0 ; mirror: 0 6 0 2 any 6/6 [0 4] wu 0 ; indep: 0 6 0 2 any 6/6 [0 4] wu 0
+d_dx1.25     N10  clean: 0 24 0 3 any 24/24 [0 11] wu 0 ; same: 0 0 0 0 any 0/24 [0 0] wu 14 ; mirror: 0 24 0 5 any 24/24 [0 10] wu 0 ; indep: 0 15 0 2 any 15/24 [0 7] wu 6
+d_dx1.25     N20  clean: 0 12 0 4 any 12/12 [0 6] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 8 ; mirror: 0 12 0 5 any 12/12 [0 6] wu 0 ; indep: 0 6 0 2 any 6/12 [0 3] wu 4
+d_dx1.25     N40  clean: 0 6 0 2 any 6/6 [0 4] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 4 ; mirror: 0 6 0 3 any 6/6 [0 4] wu 0 ; indep: 0 6 0 3 any 6/6 [0 4] wu 0
+d_hx0.8      N10  clean: 24 0 0 0 any 24/24 [6 0] wu 0 ; same: 0 0 0 0 any 0/24 [0 0] wu 12 ; mirror: 24 0 0 0 any 24/24 [5 0] wu 0 ; indep: 12 0 0 0 any 12/24 [5 0] wu 6
+d_hx0.8      N20  clean: 12 0 0 0 any 12/12 [7 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 8 ; mirror: 12 0 1 0 any 12/12 [7 0] wu 0 ; indep: 3 0 0 0 any 3/12 [0 0] wu 6
+d_hx0.8      N40  clean: 6 0 0 0 any 6/6 [3 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 4 ; mirror: 6 0 0 0 any 6/6 [3 0] wu 0 ; indep: 0 0 0 0 any 0/6 [0 0] wu 4
+d_hx0.9      N10  clean: 24 0 0 0 any 24/24 [6 0] wu 0 ; same: 0 0 0 0 any 0/24 [0 0] wu 2 ; mirror: 24 0 0 0 any 24/24 [6 0] wu 0 ; indep: 12 0 0 0 any 12/24 [3 0] wu 1
+d_hx0.9      N20  clean: 12 0 0 0 any 12/12 [7 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 0 ; mirror: 12 0 0 0 any 12/12 [7 0] wu 0 ; indep: 3 0 0 0 any 3/12 [3 0] wu 0
+d_hx0.9      N40  clean: 6 0 0 0 any 6/6 [3 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 0 ; mirror: 6 0 0 0 any 6/6 [3 0] wu 0 ; indep: 3 0 0 0 any 3/6 [0 0] wu 0
+d_hx1.1      N10  clean: 24 0 0 0 any 24/24 [0 0] wu 0 ; same: 0 0 0 0 any 0/24 [0 0] wu 1 ; mirror: 24 0 0 0 any 24/24 [2 0] wu 0 ; indep: 15 0 0 0 any 15/24 [2 0] wu 0
+d_hx1.1      N20  clean: 12 0 0 0 any 12/12 [1 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 1 ; mirror: 12 0 2 0 any 12/12 [2 0] wu 0 ; indep: 3 0 1 0 any 3/12 [1 0] wu 0
+d_hx1.1      N40  clean: 6 0 0 0 any 6/6 [3 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 0 ; mirror: 6 0 1 0 any 6/6 [3 0] wu 0 ; indep: 3 0 0 0 any 3/6 [1 0] wu 0
+d_hx1.25     N10  clean: 24 0 0 0 any 24/24 [4 0] wu 0 ; same: 0 0 0 0 any 0/24 [0 0] wu 11 ; mirror: 24 0 2 0 any 24/24 [5 0] wu 0 ; indep: 21 0 2 0 any 21/24 [5 0] wu 1
+d_hx1.25     N20  clean: 12 0 2 0 any 12/12 [2 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 6 ; mirror: 12 0 3 0 any 12/12 [6 0] wu 0 ; indep: 3 0 1 0 any 3/12 [3 0] wu 4
+d_hx1.25     N40  clean: 6 0 1 0 any 6/6 [4 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 2 ; mirror: 6 0 1 0 any 6/6 [5 0] wu 0 ; indep: 3 0 0 0 any 3/6 [3 0] wu 1
+a+0.005      N10  clean: 18 0 0 0 any 18/24 [0 0] wu 0 ; same: 0 0 0 0 any 0/24 [0 0] wu 1 ; mirror: 24 0 0 0 any 24/24 [0 0] wu 0 ; indep: 9 0 0 0 any 9/24 [0 0] wu 1
+a+0.005      N20  clean: 12 0 0 0 any 12/12 [0 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 0 ; mirror: 12 0 0 0 any 12/12 [0 0] wu 0 ; indep: 3 0 0 0 any 3/12 [0 0] wu 0
+a+0.005      N40  clean: 6 0 0 0 any 6/6 [0 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 0 ; mirror: 6 0 0 0 any 6/6 [0 0] wu 0 ; indep: 6 0 0 0 any 6/6 [0 0] wu 0
+a-0.005      N10  clean: 3 0 0 0 any 3/24 [0 0] wu 1 ; same: 0 0 0 0 any 0/24 [0 0] wu 1 ; mirror: 24 0 0 0 any 24/24 [0 0] wu 0 ; indep: 12 0 0 0 any 12/24 [0 0] wu 1
+a-0.005      N20  clean: 3 0 0 0 any 3/12 [0 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 0 ; mirror: 12 0 0 0 any 12/12 [0 0] wu 0 ; indep: 6 0 0 0 any 6/12 [0 0] wu 0
+a-0.005      N40  clean: 6 0 0 0 any 6/6 [0 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 0 ; mirror: 6 0 0 0 any 6/6 [0 0] wu 0 ; indep: 6 0 0 0 any 6/6 [0 0] wu 0
+a+0.01       N10  clean: 24 0 0 0 any 24/24 [0 0] wu 0 ; same: 0 0 0 0 any 0/24 [0 0] wu 1 ; mirror: 24 0 0 0 any 24/24 [0 0] wu 0 ; indep: 15 0 0 0 any 15/24 [0 0] wu 0
+a+0.01       N20  clean: 12 0 0 0 any 12/12 [0 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 0 ; mirror: 12 0 0 0 any 12/12 [0 0] wu 0 ; indep: 9 0 0 0 any 9/12 [0 0] wu 0
+a+0.01       N40  clean: 6 0 0 0 any 6/6 [0 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 0 ; mirror: 6 0 0 0 any 6/6 [0 0] wu 0 ; indep: 3 0 0 0 any 3/6 [0 0] wu 0
+a-0.01       N10  clean: 24 0 0 0 any 24/24 [0 0] wu 0 ; same: 0 0 0 0 any 0/24 [0 0] wu 1 ; mirror: 24 0 0 0 any 24/24 [0 0] wu 0 ; indep: 9 0 0 0 any 9/24 [0 0] wu 1
+a-0.01       N20  clean: 12 0 0 0 any 12/12 [0 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 0 ; mirror: 12 0 0 0 any 12/12 [0 0] wu 0 ; indep: 6 0 0 0 any 6/12 [0 0] wu 0
+a-0.01       N40  clean: 6 0 0 0 any 6/6 [0 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 0 ; mirror: 6 0 0 0 any 6/6 [0 0] wu 0 ; indep: 3 0 0 0 any 3/6 [0 0] wu 0
+a+0.02       N10  clean: 24 0 0 0 any 24/24 [0 0] wu 0 ; same: 0 0 0 0 any 0/24 [0 0] wu 1 ; mirror: 24 0 0 0 any 24/24 [0 0] wu 0 ; indep: 9 0 0 0 any 9/24 [0 0] wu 0
+a+0.02       N20  clean: 12 0 0 0 any 12/12 [0 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 0 ; mirror: 12 0 0 0 any 12/12 [0 0] wu 0 ; indep: 9 0 0 0 any 9/12 [0 0] wu 0
+a+0.02       N40  clean: 6 0 0 0 any 6/6 [0 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 0 ; mirror: 6 0 0 0 any 6/6 [0 0] wu 0 ; indep: 0 0 0 0 any 0/6 [0 0] wu 0
+a-0.02       N10  clean: 24 0 0 0 any 24/24 [0 0] wu 0 ; same: 0 0 0 0 any 0/24 [0 0] wu 1 ; mirror: 24 0 0 0 any 24/24 [0 0] wu 0 ; indep: 12 0 0 0 any 12/24 [0 0] wu 1
+a-0.02       N20  clean: 12 0 0 0 any 12/12 [0 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 0 ; mirror: 12 0 0 0 any 12/12 [0 0] wu 0 ; indep: 6 0 0 0 any 6/12 [0 0] wu 0
+a-0.02       N40  clean: 6 0 0 0 any 6/6 [0 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 0 ; mirror: 6 0 0 0 any 6/6 [0 0] wu 0 ; indep: 3 0 0 0 any 3/6 [0 0] wu 0
+a+0.05       N10  clean: 24 0 0 0 any 24/24 [0 0] wu 0 ; same: 0 0 0 0 any 0/24 [0 0] wu 1 ; mirror: 24 0 0 0 any 24/24 [0 0] wu 0 ; indep: 15 0 0 0 any 15/24 [0 0] wu 0
+a+0.05       N20  clean: 12 0 0 0 any 12/12 [0 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 0 ; mirror: 12 0 0 0 any 12/12 [0 0] wu 0 ; indep: 6 0 0 0 any 6/12 [0 0] wu 0
+a+0.05       N40  clean: 6 0 0 0 any 6/6 [0 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 0 ; mirror: 6 0 0 0 any 6/6 [0 0] wu 0 ; indep: 0 0 0 0 any 0/6 [0 0] wu 0
+a-0.05       N10  clean: 24 0 0 0 any 24/24 [1 0] wu 0 ; same: 0 0 0 0 any 0/24 [0 0] wu 1 ; mirror: 24 0 0 0 any 24/24 [1 0] wu 0 ; indep: 9 0 0 0 any 9/24 [0 0] wu 1
+a-0.05       N20  clean: 12 0 0 0 any 12/12 [0 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 0 ; mirror: 12 0 0 0 any 12/12 [0 0] wu 0 ; indep: 6 0 0 0 any 6/12 [0 0] wu 0
+a-0.05       N40  clean: 6 0 0 0 any 6/6 [0 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 0 ; mirror: 6 0 0 0 any 6/6 [0 0] wu 0 ; indep: 6 0 0 0 any 6/6 [0 0] wu 0
+b+0.005      N10  clean: 0 12 0 0 any 12/24 [0 0] wu 0 ; same: 0 0 0 0 any 0/24 [0 0] wu 1 ; mirror: 0 24 0 0 any 24/24 [0 0] wu 0 ; indep: 0 12 0 0 any 12/24 [0 0] wu 0
+b+0.005      N20  clean: 0 9 0 0 any 9/12 [0 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 0 ; mirror: 0 12 0 0 any 12/12 [0 0] wu 0 ; indep: 0 3 0 0 any 3/12 [0 0] wu 0
+b+0.005      N40  clean: 0 6 0 0 any 6/6 [0 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 0 ; mirror: 0 6 0 0 any 6/6 [0 0] wu 0 ; indep: 0 0 0 0 any 0/6 [0 0] wu 0
+b-0.005      N10  clean: 0 6 0 0 any 6/24 [0 0] wu 1 ; same: 0 0 0 0 any 0/24 [0 0] wu 1 ; mirror: 0 21 0 0 any 21/24 [0 0] wu 1 ; indep: 0 6 0 0 any 6/24 [0 0] wu 1
+b-0.005      N20  clean: 0 9 0 0 any 9/12 [0 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 0 ; mirror: 0 12 0 0 any 12/12 [0 0] wu 0 ; indep: 0 3 0 0 any 3/12 [0 0] wu 0
+b-0.005      N40  clean: 0 6 0 0 any 6/6 [0 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 0 ; mirror: 0 6 0 0 any 6/6 [0 0] wu 0 ; indep: 0 0 0 0 any 0/6 [0 0] wu 0
+b+0.01       N10  clean: 0 24 0 0 any 24/24 [0 0] wu 0 ; same: 0 0 0 0 any 0/24 [0 0] wu 1 ; mirror: 0 24 0 0 any 24/24 [0 0] wu 0 ; indep: 0 12 0 0 any 12/24 [0 0] wu 0
+b+0.01       N20  clean: 0 12 0 0 any 12/12 [0 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 0 ; mirror: 0 12 0 0 any 12/12 [0 0] wu 0 ; indep: 0 3 0 0 any 3/12 [0 0] wu 0
+b+0.01       N40  clean: 0 6 0 0 any 6/6 [0 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 0 ; mirror: 0 6 0 0 any 6/6 [0 0] wu 0 ; indep: 0 3 0 0 any 3/6 [0 0] wu 0
+b-0.01       N10  clean: 0 21 0 0 any 21/24 [0 0] wu 1 ; same: 0 0 0 0 any 0/24 [0 0] wu 1 ; mirror: 0 24 0 0 any 24/24 [0 0] wu 0 ; indep: 0 15 0 0 any 15/24 [0 0] wu 1
+b-0.01       N20  clean: 0 12 0 0 any 12/12 [0 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 0 ; mirror: 0 12 0 0 any 12/12 [0 0] wu 0 ; indep: 0 0 0 0 any 0/12 [0 0] wu 0
+b-0.01       N40  clean: 0 6 0 0 any 6/6 [0 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 0 ; mirror: 0 6 0 0 any 6/6 [0 0] wu 0 ; indep: 0 0 0 0 any 0/6 [0 0] wu 0
+b+0.02       N10  clean: 0 24 0 0 any 24/24 [0 0] wu 0 ; same: 0 0 0 0 any 0/24 [0 0] wu 1 ; mirror: 0 24 0 0 any 24/24 [0 0] wu 0 ; indep: 0 15 0 0 any 15/24 [0 0] wu 1
+b+0.02       N20  clean: 0 12 0 0 any 12/12 [0 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 0 ; mirror: 0 12 0 0 any 12/12 [0 0] wu 0 ; indep: 0 0 0 0 any 0/12 [0 0] wu 0
+b+0.02       N40  clean: 0 6 0 0 any 6/6 [0 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 0 ; mirror: 0 6 0 0 any 6/6 [0 0] wu 0 ; indep: 0 0 0 0 any 0/6 [0 0] wu 0
+b-0.02       N10  clean: 0 24 0 0 any 24/24 [0 0] wu 0 ; same: 0 0 0 0 any 0/24 [0 0] wu 1 ; mirror: 0 24 0 0 any 24/24 [0 0] wu 0 ; indep: 0 15 0 0 any 15/24 [0 0] wu 1
+b-0.02       N20  clean: 0 12 0 0 any 12/12 [0 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 0 ; mirror: 0 12 0 0 any 12/12 [0 0] wu 0 ; indep: 0 6 0 0 any 6/12 [0 0] wu 0
+b-0.02       N40  clean: 0 6 0 0 any 6/6 [0 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 0 ; mirror: 0 6 0 0 any 6/6 [0 0] wu 0 ; indep: 0 3 0 0 any 3/6 [0 0] wu 0
+b+0.05       N10  clean: 0 24 0 0 any 24/24 [0 0] wu 0 ; same: 0 0 0 0 any 0/24 [0 0] wu 1 ; mirror: 0 24 0 0 any 24/24 [0 0] wu 0 ; indep: 0 12 0 0 any 12/24 [0 0] wu 0
+b+0.05       N20  clean: 0 12 0 0 any 12/12 [0 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 0 ; mirror: 0 12 0 0 any 12/12 [0 0] wu 0 ; indep: 0 0 0 0 any 0/12 [0 0] wu 0
+b+0.05       N40  clean: 0 6 0 0 any 6/6 [0 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 0 ; mirror: 0 6 0 0 any 6/6 [0 0] wu 0 ; indep: 0 3 0 0 any 3/6 [0 0] wu 0
+b-0.05       N10  clean: 0 24 0 0 any 24/24 [0 0] wu 0 ; same: 0 0 0 0 any 0/24 [0 0] wu 1 ; mirror: 0 24 0 0 any 24/24 [0 0] wu 0 ; indep: 0 6 0 0 any 6/24 [0 0] wu 1
+b-0.05       N20  clean: 0 12 0 0 any 12/12 [0 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 0 ; mirror: 0 12 0 0 any 12/12 [0 0] wu 0 ; indep: 0 6 0 0 any 6/12 [0 0] wu 0
+b-0.05       N40  clean: 0 6 0 0 any 6/6 [0 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 0 ; mirror: 0 6 0 0 any 6/6 [0 0] wu 0 ; indep: 0 0 0 0 any 0/6 [0 0] wu 0
+c+0.005      N10  clean: 18 12 0 0 any 18/24 [0 0] wu 0 ; same: 0 0 0 0 any 0/24 [0 0] wu 1 ; mirror: 24 24 0 0 any 24/24 [0 0] wu 0 ; indep: 6 6 0 0 any 6/24 [0 0] wu 1
+c+0.005      N20  clean: 12 9 0 0 any 12/12 [0 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 0 ; mirror: 12 12 0 0 any 12/12 [0 0] wu 0 ; indep: 6 6 0 0 any 6/12 [0 0] wu 0
+c+0.005      N40  clean: 6 6 0 0 any 6/6 [0 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 0 ; mirror: 6 6 0 0 any 6/6 [0 0] wu 0 ; indep: 6 6 0 0 any 6/6 [0 0] wu 0
+c-0.005      N10  clean: 3 6 0 0 any 9/24 [0 0] wu 1 ; same: 0 0 0 0 any 0/24 [0 0] wu 1 ; mirror: 24 21 0 0 any 24/24 [0 0] wu 0 ; indep: 6 6 0 0 any 6/24 [0 0] wu 1
+c-0.005      N20  clean: 3 9 0 0 any 9/12 [0 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 0 ; mirror: 12 12 0 0 any 12/12 [0 0] wu 0 ; indep: 9 9 0 0 any 9/12 [0 0] wu 0
+c-0.005      N40  clean: 6 6 0 0 any 6/6 [0 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 0 ; mirror: 6 6 0 0 any 6/6 [0 0] wu 0 ; indep: 0 0 0 0 any 0/6 [0 0] wu 0
+c+0.01       N10  clean: 24 24 0 0 any 24/24 [0 0] wu 0 ; same: 0 0 0 0 any 0/24 [0 0] wu 1 ; mirror: 24 24 0 0 any 24/24 [0 0] wu 0 ; indep: 6 6 0 0 any 6/24 [0 0] wu 0
+c+0.01       N20  clean: 12 12 0 0 any 12/12 [0 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 0 ; mirror: 12 12 0 0 any 12/12 [0 0] wu 0 ; indep: 9 9 0 0 any 9/12 [0 0] wu 0
+c+0.01       N40  clean: 6 6 0 0 any 6/6 [0 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 0 ; mirror: 6 6 0 0 any 6/6 [0 0] wu 0 ; indep: 6 6 0 0 any 6/6 [0 0] wu 0
+c-0.01       N10  clean: 24 21 0 0 any 24/24 [0 0] wu 0 ; same: 0 0 0 0 any 0/24 [0 0] wu 1 ; mirror: 24 24 0 0 any 24/24 [0 0] wu 0 ; indep: 9 9 0 0 any 9/24 [0 0] wu 0
+c-0.01       N20  clean: 12 12 0 0 any 12/12 [0 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 0 ; mirror: 12 12 0 0 any 12/12 [0 0] wu 0 ; indep: 3 3 0 0 any 3/12 [0 0] wu 0
+c-0.01       N40  clean: 6 6 0 0 any 6/6 [0 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 0 ; mirror: 6 6 0 0 any 6/6 [0 0] wu 0 ; indep: 3 3 0 0 any 3/6 [0 0] wu 0
+c+0.02       N10  clean: 24 24 0 0 any 24/24 [0 0] wu 0 ; same: 0 0 0 0 any 0/24 [0 0] wu 1 ; mirror: 24 24 0 0 any 24/24 [0 0] wu 0 ; indep: 6 6 0 0 any 6/24 [0 0] wu 0
+c+0.02       N20  clean: 12 12 0 0 any 12/12 [0 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 0 ; mirror: 12 12 0 0 any 12/12 [0 0] wu 0 ; indep: 3 3 0 0 any 3/12 [0 0] wu 0
+c+0.02       N40  clean: 6 6 0 0 any 6/6 [0 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 0 ; mirror: 6 6 0 0 any 6/6 [0 0] wu 0 ; indep: 3 3 0 0 any 3/6 [0 0] wu 0
+c-0.02       N10  clean: 24 24 0 0 any 24/24 [0 0] wu 0 ; same: 0 0 0 0 any 0/24 [0 0] wu 1 ; mirror: 24 24 0 0 any 24/24 [0 0] wu 0 ; indep: 15 15 0 0 any 15/24 [0 0] wu 1
+c-0.02       N20  clean: 12 12 0 0 any 12/12 [0 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 0 ; mirror: 12 12 0 0 any 12/12 [0 0] wu 0 ; indep: 3 3 0 0 any 3/12 [0 0] wu 0
+c-0.02       N40  clean: 6 6 0 0 any 6/6 [0 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 0 ; mirror: 6 6 0 0 any 6/6 [0 0] wu 0 ; indep: 3 3 0 0 any 3/6 [0 0] wu 0
+c+0.05       N10  clean: 24 24 0 0 any 24/24 [0 0] wu 0 ; same: 0 0 0 0 any 0/24 [0 0] wu 1 ; mirror: 24 24 0 0 any 24/24 [0 0] wu 0 ; indep: 6 6 0 0 any 6/24 [0 0] wu 1
+c+0.05       N20  clean: 12 12 0 0 any 12/12 [0 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 0 ; mirror: 12 12 0 0 any 12/12 [0 0] wu 0 ; indep: 0 0 0 0 any 0/12 [0 0] wu 0
+c+0.05       N40  clean: 6 6 0 0 any 6/6 [0 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 0 ; mirror: 6 6 0 0 any 6/6 [0 0] wu 0 ; indep: 3 3 0 0 any 3/6 [0 0] wu 0
+c-0.05       N10  clean: 24 24 0 0 any 24/24 [1 0] wu 0 ; same: 0 0 0 0 any 0/24 [0 0] wu 1 ; mirror: 24 24 0 0 any 24/24 [1 0] wu 0 ; indep: 12 12 0 0 any 12/24 [1 0] wu 1
+c-0.05       N20  clean: 12 12 0 0 any 12/12 [0 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 0 ; mirror: 12 12 0 0 any 12/12 [0 0] wu 0 ; indep: 3 3 0 0 any 3/12 [0 0] wu 0
+c-0.05       N40  clean: 6 6 0 0 any 6/6 [0 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 0 ; mirror: 6 6 0 0 any 6/6 [0 0] wu 0 ; indep: 0 0 0 0 any 0/6 [0 0] wu 0
+e2           N10  clean: 0 0 0 0 any 0/24 [0 0] wu 2 ; same: 0 0 0 0 any 0/24 [0 0] wu 2 ; mirror: 0 1 0 0 any 1/24 [0 0] wu 2 ; indep: 1 3 0 0 any 4/24 [0 0] wu 1
+e2           N20  clean: 0 0 0 0 any 0/12 [0 0] wu 0 ; same: 0 0 0 0 any 0/12 [0 0] wu 0 ; mirror: 0 2 0 0 any 2/12 [0 0] wu 0 ; indep: 0 2 0 0 any 2/12 [0 0] wu 0
+e2           N40  clean: 0 0 0 0 any 0/6 [0 0] wu 0 ; same: 0 0 0 0 any 0/6 [0 0] wu 0 ; mirror: 0 1 0 0 any 1/6 [0 0] wu 0 ; indep: 0 0 0 0 any 0/6 [0 0] wu 0
+
+Control (detection only; date-linked height drift 0.002 per date unit in reader A):
+  N10|tent|B clean             T1h 0 T1d 0 T2h 0 T2d 0 any 0 T3h 5 T3d 0 / 8
+  N10|tent|B same_drift        T1h 0 T1d 0 T2h 0 T2d 0 any 0 T3h 0 T3d 0 / 8
+  N10|sector|B clean           T1h 0 T1d 0 T2h 0 T2d 0 any 0 T3h 5 T3d 0 / 8
+  N10|sector|B same_drift      T1h 0 T1d 0 T2h 0 T2d 0 any 0 T3h 0 T3d 0 / 8
+  N10|sweep|B clean            T1h 0 T1d 0 T2h 0 T2d 0 any 0 T3h 5 T3d 0 / 8
+  N10|sweep|B same_drift       T1h 0 T1d 0 T2h 0 T2d 0 any 0 T3h 0 T3d 0 / 8
+  N20|tent|B clean             T1h 2 T1d 0 T2h 0 T2d 0 any 2 T3h 4 T3d 0 / 4
+  N20|tent|B same_drift        T1h 0 T1d 0 T2h 0 T2d 0 any 0 T3h 0 T3d 0 / 4
+  N20|sector|B clean           T1h 2 T1d 0 T2h 0 T2d 0 any 2 T3h 4 T3d 0 / 4
+  N20|sector|B same_drift      T1h 0 T1d 0 T2h 0 T2d 0 any 0 T3h 0 T3d 0 / 4
+  N20|sweep|B clean            T1h 2 T1d 0 T2h 0 T2d 0 any 2 T3h 4 T3d 0 / 4
+  N20|sweep|B same_drift       T1h 0 T1d 0 T2h 0 T2d 0 any 0 T3h 0 T3d 0 / 4
+  N40|tent|B clean             T1h 2 T1d 0 T2h 0 T2d 0 any 2 T3h 2 T3d 0 / 2
+  N40|tent|B same_drift        T1h 0 T1d 0 T2h 0 T2d 0 any 0 T3h 0 T3d 0 / 2
+  N40|sector|B clean           T1h 2 T1d 0 T2h 0 T2d 0 any 2 T3h 2 T3d 0 / 2
+  N40|sector|B same_drift      T1h 0 T1d 0 T2h 0 T2d 0 any 0 T3h 0 T3d 0 / 2
+  N40|sweep|B clean            T1h 2 T1d 0 T2h 0 T2d 0 any 2 T3h 2 T3d 0 / 2
+  N40|sweep|B same_drift       T1h 0 T1d 0 T2h 0 T2d 0 any 0 T3h 0 T3d 0 / 2
+
+wall 70.8 s (process)

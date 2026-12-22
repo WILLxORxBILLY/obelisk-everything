@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisk Unit Model</title>
+<style>
+  :root {
+    --bg: #0e1116; --panel: rgba(22,26,33,0.92); --ink: #e6e9ee; --muted: #9aa3ae;
+    --line: #2c333d; --accent: #f0b45a; --ok: #6fcf8f; --bad: #ff6b6b;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+    font: 13px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
+  #gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  .panel { position: fixed; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  #controls { top: 12px; left: 12px; width: 310px; max-height: calc(100% - 24px); overflow: auto; }
+  #controls h1 { font-size: 14px; margin: 0 0 2px; }
+  #controls .sub { color: var(--muted); font-size: 11px; margin-bottom: 8px; }
+  .tabs { display: flex; gap: 4px; margin: 6px 0 10px; }
+  .tabs button { flex: 1; background: #1b2028; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 5px 0; cursor: pointer; font: inherit; }
+  .tabs button.on { background: var(--accent); color: #111; border-color: var(--accent); font-weight: 600; }
+  .row { margin: 7px 0; }
+  .row label { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
+  .row label b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  select { width: 100%; background: #1b2028; color: var(--ink); border: 1px solid var(--line); border-radius: 5px; padding: 3px; font: inherit; }
+  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; font-size: 12px; }
+  .checks label { display: flex; gap: 5px; align-items: center; color: var(--ink); }
+  .sect { border-top: 1px solid var(--line); margin-top: 9px; padding-top: 7px; }
+  .sect h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 4px; }
+  #legend, #legendIn { height: 10px; border-radius: 3px; margin-top: 4px; }
+  .legendlab { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; }
+  #info { font: 11px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre; color: var(--ink); }
+  #verify { right: 12px; bottom: 12px; width: 540px; max-height: 52%; overflow: auto;
+    font: 10.5px/1.42 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre; }
+  .tog { float: right; background: #1b2028; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; font: 11px ui-sans-serif, system-ui; cursor: pointer; padding: 2px 8px; }
+  #verify .ok { color: var(--ok); } #verify .bad { color: var(--bad); } #verify .h { color: var(--accent); }
+  #meridian { right: 12px; top: 12px; padding: 8px; display: none; }
+  #meridian canvas { display: block; }
+  #meridian .cap { color: var(--muted); font-size: 11px; margin-top: 4px; max-width: 360px; }
+  .lab { position: fixed; pointer-events: none; color: var(--ink); font-size: 12px; text-shadow: 0 0 3px #000, 0 0 6px #000; transform: translate(-50%, -50%); white-space: nowrap; }
+  .lab.dim { color: var(--muted); font-size: 11px; }
+  #note { position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); color: var(--muted); font-size: 11px; pointer-events: none; }
+  #err { position: fixed; top: 40%; left: 50%; transform: translate(-50%,-50%); color: var(--bad); display: none; }
+  @media (max-width: 760px) {
+    #controls { width: calc(100% - 32px); left: 16px; top: 16px; max-height: 45%; }
+    #verify { width: calc(100% - 32px); right: 16px; bottom: 16px; max-height: 40%; }
+    #controls[style*="auto"], #verify[style*="auto"] { width: auto; }
+    #meridian { right: 16px; top: auto; bottom: 34%; }
+  }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="labels"></div>
+
+<div id="controls" class="panel">
+  <button id="ctoggle" class="tog">hide controls</button>
+  <h1>Obelisk unit: reference geometry</h1>
+  <div class="sub">Cone C, conical surface Γ, cell domain. Not spacetime, not a light cone.</div>
+  <div class="tabs">
+    <button data-view="unit" class="on">Unit</button>
+    <button data-view="fold">Fold</button>
+    <button data-view="meridian">Meridian</button>
+  </div>
+
+  <div class="row"><label>Agents N <b id="vN">2000</b></label><input id="N" type="range" min="100" max="5000" step="100" value="2000"></div>
+  <div class="row"><label>λ (departure weight) <b id="vL">0</b></label><input id="L" type="range" min="0" max="10" step="0.5" value="0"></div>
+  <div class="row"><label>Fill rule</label>
+    <select id="rule"><option value="box">Box rule (g⁵ = g + 1, α = g⁻¹…g⁻⁴)</option><option value="golden">Golden-angle rule (λ = 0 only)</option><option value="fold">Fold-coordinate rule (exact e^(−λd), any λ)</option></select></div>
+  <div class="row"><label>Show</label>
+    <select id="show"><option value="density">Density field</option><option value="points">Agents (points)</option><option value="both">Density + agents</option></select></div>
+  <div class="row" id="srcRow"><label>Density from</label>
+    <select id="src"><option value="exact">Exact: ∝ e^(−λd) on the cell domain</option><option value="agents">Estimated from the agents</option></select></div>
+  <div class="row" id="opRow"><label>Density opacity <b id="vO">1.0</b></label><input id="O" type="range" min="0.2" max="4" step="0.1" value="1"></div>
+
+  <div id="foldCtl" style="display:none">
+    <div class="row"><label>Fold morph <b id="vM">0.00</b></label><input id="M" type="range" min="0" max="1" step="0.01" value="0"></div>
+    <div class="checks"><label><input type="checkbox" id="twin"> second unit tip to tip at A (whole ball)</label></div>
+  </div>
+  <div id="merCtl" style="display:none">
+    <div class="row"><label>Meridian angle θ₀ <b id="vT">0°</b></label><input id="T" type="range" min="0" max="359" step="1" value="0"></div>
+    <div class="row"><label>Angle window ± <b id="vW">6°</b></label><input id="W" type="range" min="1" max="30" step="1" value="6"></div>
+    <div class="row"><label>Slice coordinates</label>
+      <select id="lay"><option value="ba">Pairing (b, a): persistence layout</option><option value="apex">Apex (ψ, s): angle and distance from A</option><option value="fold">Fold (c, R): cos tilt and radius</option></select></div>
+  </div>
+
+  <div class="sect"><h2>Layers</h2>
+    <div class="checks">
+      <label><input type="checkbox" data-layer="cone" checked> cone C / Γ</label>
+      <label><input type="checkbox" data-layer="env" checked> envelope r = 1</label>
+      <label><input type="checkbox" data-layer="agents" checked> agents (cells)</label>
+      <label><input type="checkbox" data-layer="partners"> swap partners</label>
+      <label><input type="checkbox" data-layer="sel" checked> selection</label>
+      <label><input type="checkbox" data-layer="ball" checked> half ball (fold)</label>
+      <label><input type="checkbox" data-layer="labels" checked> labels</label>
+    </div>
+  </div>
+  <div class="sect"><h2 id="legendTitle">Colour: departure d = r + h − 1</h2>
+    <div id="legend"></div><div class="legendlab"><span id="lg0">0 (on Γ)</span><span>0.5</span><span>1</span></div>
+    <div id="densNote" class="sub" style="margin:4px 0 0"></div>
+    <h2 style="margin-top:8px">Swap partners Φ(P) in C: depth 1 − r − h</h2>
+    <div id="legendIn" class="legend"></div><div class="legendlab"><span>0 (on Γ)</span><span>0.5</span><span>1</span></div>
+  </div>
+  <div class="sect"><h2>Selected agent (click one)</h2><div id="info">none</div></div>
+</div>
+
+<div id="meridian" class="panel">
+  <canvas id="mer" width="360" height="360"></canvas>
+  <div class="cap" id="merCap"></div>
+</div>
+
+<div id="verify" class="panel"><button id="vtoggle" class="tog">hide checks</button><div id="vbody">computing…</div></div>
+<div id="note">Drag to orbit · scroll to zoom · click an agent</div>
+<div id="err"></div>
+
+<!-- ===================== core math (no DOM; also run by the Node check) ===================== -->
+<script id="core">
+(function (root) {
+  'use strict';
+  const TAU = 2 * Math.PI;
+  const frac = (x) => x - Math.floor(x);
+  // Real root > 1 of x^p = x + 1 (Newton).
+  function plasticRoot(p) {
+    let x = 1.5;
+    for (let i = 0; i < 200; i++) { const f = Math.pow(x, p) - x - 1, df = p * Math.pow(x, p - 1) - 1; x -= f / df; }
+    return x;
+  }
+  const G5 = plasticRoot(5), G4 = plasticRoot(4), PHI = (1 + Math.sqrt(5)) / 2;
+  const ALPHA = [1 / G5, 1 / G5 ** 2, 1 / G5 ** 3, 1 / G5 ** 4];
+
+  // One agent (a cell) and everything derived from it.
+  function makeAgent(r, theta, h, k) {
+    const D = 1 - h, d = r + h - 1;
+    const rho = Math.sqrt(Math.max(0, r * r - D * D));
+    return {
+      k, r, theta, h, D, d,
+      a: h, b: 1 - r,                     // boundary-height pairing
+      rho, zf: D,                         // fold: z = D, rho = sqrt(r^2 - D^2)
+      pr: 1 - h, ph: 1 - r,               // swap partner Phi(P) = (1-h, theta, 1-r), inside C
+      w: (1 - h) / r,                     // partner weight v/u = J_3D
+      s: Math.hypot(r, D),                // apex coords: distance from A
+      psi: Math.atan2(r, D),              //   and angle from the downward axis (Γ is psi = 45°)
+      R: r, c: D / r                      // fold coords: R = r, c = cos(tilt) = D / r; d = R(1 − c)
+    };
+  }
+
+  // Box rule. Candidate k: (x,y,z,w) = frac(0.5 + k*alpha).
+  function boxAgents(N, lambda) {
+    const out = [];
+    for (let k = 0; out.length < N && k < 5e6; k++) {
+      const x = frac(0.5 + k * ALPHA[0]), y = frac(0.5 + k * ALPHA[1]);
+      const z = frac(0.5 + k * ALPHA[2]), w = frac(0.5 + k * ALPHA[3]);
+      const X = 2 * x - 1, Y = 2 * y - 1, h = z, r = Math.hypot(X, Y);
+      if (!(h < 1 && r >= 1 - h && r <= 1)) continue;
+      const d = r + h - 1;
+      if (!(w < Math.exp(-lambda * d))) continue;
+      let th = Math.atan2(Y, X); if (th < 0) th += TAU;
+      out.push(makeAgent(r, th, h, k));
+    }
+    return out;
+  }
+
+  // Golden-angle rule (lambda = 0 only).
+  function goldenAgents(N) {
+    const out = [];
+    for (let k = 0; k < N; k++) {
+      const x = frac(0.5 + k / G4), y = frac(0.5 + k / PHI), z = frac(0.5 + k / G4 ** 3);
+      const r = Math.cbrt(x), th = TAU * y, D = r * (1 - z), h = 1 - D;
+      out.push(makeAgent(r, th, h, k));
+    }
+    return out;
+  }
+
+  // Fold-coordinate rule: in (R, c, θ) the cell domain is [0,1] × [0,1] × circle with volume
+  // R² dR dc dθ, and d = R(1 − c). The target e^(−λd) is sampled exactly, with no rejection:
+  //   R by inverting its marginal  f(R) ∝ R² ∫₀¹ e^(−λR(1−c)) dc = R (1 − e^(−λR)) / λ   (R² at λ = 0),
+  //   u = 1 − c given R by inverting  ∝ e^(−λR u) on [0, 1].
+  // The low-discrepancy inputs are the golden-angle rule's, so at λ = 0 the two rules coincide.
+  function foldMarginalInverse(lambda) {
+    if (lambda < 1e-9) return Math.cbrt;
+    const n = 4096, F = new Float64Array(n + 1), f = (R) => R * (-Math.expm1(-lambda * R)) / lambda;
+    for (let i = 1; i <= n; i++) { const a = (i - 1) / n, b = i / n; F[i] = F[i - 1] + (f(a) + 4 * f((a + b) / 2) + f(b)) / (6 * n); }
+    for (let i = 1; i <= n; i++) F[i] /= F[n];
+    return (x) => {
+      let lo = 0, hi = n; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (F[m] < x) lo = m; else hi = m; }
+      const t = (x - F[lo]) / Math.max(F[hi] - F[lo], 1e-300); return (lo + t) / n;
+    };
+  }
+  function foldAgents(N, lambda) {
+    const inv = foldMarginalInverse(lambda), out = [];
+    for (let k = 0; k < N; k++) {
+      const x = frac(0.5 + k / G4), y = frac(0.5 + k / PHI), z = frac(0.5 + k / G4 ** 3);
+      const R = inv(x), q = lambda * R;
+      const u = q < 1e-9 ? z : -Math.log1p(z * Math.expm1(-q)) / q;   // 1 − c
+      const D = R * (1 - u), h = 1 - D;
+      out.push(makeAgent(R, TAU * y, h, k));
+    }
+    return out;
+  }
+
+  function agents(rule, N, lambda) {
+    return rule === 'golden' ? goldenAgents(N) : rule === 'fold' ? foldAgents(N, lambda) : boxAgents(N, lambda);
+  }
+
+  // ---- apex coordinates (s, ψ): s = distance from A, ψ = angle from the downward centreline.
+  // A point (r, h) has r = s sin ψ, D = s cos ψ. Cone C: ψ ≤ 45° and s cos ψ ≤ 1 (base plane).
+  // Cell domain: 45° ≤ ψ < 90° and s sin ψ ≤ 1 (the r = 1 envelope). Volume s² sin ψ ds dψ dθ.
+  function apexCheck(A) {
+    let bad = 0, maxGamma = 0;
+    for (const p of A) if (!(p.psi >= Math.PI / 4 - 1e-15 && p.psi < Math.PI / 2 && p.s * Math.sin(p.psi) <= 1 + 1e-15)) bad++;
+    for (let i = 0; i < 1000; i++) { const h = i / 1000, D = 1 - h; maxGamma = Math.max(maxGamma, Math.abs(Math.atan2(D, D) - Math.PI / 4)); }
+    // volumes by 2D midpoint quadrature in (ψ, t) with s = t · s_max(ψ)
+    const n = 600; let vCone = 0, vCells = 0;
+    for (let i = 0; i < n; i++) {
+      const psiC = (i + 0.5) / n * Math.PI / 4, smC = 1 / Math.cos(psiC);
+      const psiE = Math.PI / 4 + (i + 0.5) / n * Math.PI / 4, smE = 1 / Math.sin(psiE);
+      for (let j = 0; j < n; j++) {
+        const t = (j + 0.5) / n;
+        vCone += (t * smC) ** 2 * Math.sin(psiC) * smC;
+        vCells += (t * smE) ** 2 * Math.sin(psiE) * smE;
+      }
+    }
+    const dA = (Math.PI / 4) / n / n * TAU;
+    return { n: A.length, bad, maxGamma, vCone: vCone * dA, vCells: vCells * dA };
+  }
+
+  // ---- fold coordinates (R, c): d = R(1 − c); mean d by 2D quadrature in (R, c).
+  function foldCoordCheck(A) {
+    let maxD = 0, badC = 0;
+    for (const p of A) { maxD = Math.max(maxD, Math.abs(p.R * (1 - p.c) - p.d)); if (!(p.c >= 0 && p.c <= 1 + 1e-15)) badC++; }
+    return { n: A.length, maxD, badC };
+  }
+  function foldMeanD(lambda) {
+    const n = 800; let num = 0, den = 0, vol = 0;
+    for (let i = 0; i < n; i++) { const R = (i + 0.5) / n;
+      for (let j = 0; j < n; j++) { const c = (j + 0.5) / n, d = R * (1 - c), w = R * R * Math.exp(-lambda * d);
+        num += d * w; den += w; vol += R * R; } }
+    return { mean: num / den, vol: vol * TAU / (n * n) };
+  }
+
+  // Cartesian (three.js: y up). x = r cos th, z = r sin th, y = h.
+  const cart = (r, th, h) => [r * Math.cos(th), h, r * Math.sin(th)];
+  const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+
+  function checkCells(A) {
+    let notCell = 0, maxArmDiff = 0, maxArmVsD = 0;
+    for (const p of A) {
+      if (!(p.h >= 0 && p.h < 1 && p.r >= 1 - p.h - 1e-15 && p.r <= 1)) notCell++;
+      const P = cart(p.r, p.theta, p.h), Pr = cart(1 - p.h, p.theta, p.h), Pv = cart(p.r, p.theta, 1 - p.r);
+      const ar = dist(P, Pr), av = dist(P, Pv);
+      maxArmDiff = Math.max(maxArmDiff, Math.abs(ar - av));
+      maxArmVsD = Math.max(maxArmVsD, Math.abs(ar - p.d), Math.abs(av - p.d));
+    }
+    return { n: A.length, notCell, maxArmDiff, maxArmVsD };
+  }
+
+  const meanD = (A) => A.reduce((s, p) => s + p.d, 0) / A.length;
+
+  // Exact E[d] under density ∝ exp(-lambda d) on the cell domain.
+  // Volume with departure d per unit d is 2π·(1 − d²)/2, d ∈ [0, 1].
+  function exactMeanD(lambda) {
+    const n = 4000; let num = 0, den = 0;
+    for (let i = 0; i <= n; i++) {
+      const d = i / n, wS = (i === 0 || i === n) ? 1 : (i % 2 ? 4 : 2);
+      const f = (1 - d * d) * Math.exp(-lambda * d);
+      num += wS * d * f; den += wS * f;
+    }
+    return num / den;
+  }
+
+  // Volume ratio: box candidates in the envelope (r <= 1, 0 <= h < 1), outside vs inside C.
+  function volumeRatio(K) {
+    let out = 0, ins = 0, seen = 0;
+    for (let k = 0; seen < K; k++) {
+      const X = 2 * frac(0.5 + k * ALPHA[0]) - 1, Y = 2 * frac(0.5 + k * ALPHA[1]) - 1, h = frac(0.5 + k * ALPHA[2]);
+      const r = Math.hypot(X, Y);
+      if (r > 1 || h >= 1) continue;
+      seen++;
+      if (r >= 1 - h) out++; else ins++;
+    }
+    return { K, out, ins, ratio: out / ins };
+  }
+
+  // Fold uniformity: folded distance from the ball centre is r; uniform in the half ball
+  // means P(R <= s) = s^3 and slice mass ∝ π(1 − z²).
+  function foldUniformity(A, bins) {
+    bins = bins || 10;
+    const n = A.length, shell = new Array(bins).fill(0), slice = new Array(bins).fill(0);
+    let cosSum = 0, maxRadiusErr = 0;
+    for (const p of A) {
+      const R = Math.hypot(p.rho, p.zf);                 // distance from the ball centre
+      maxRadiusErr = Math.max(maxRadiusErr, Math.abs(R - p.r));
+      shell[Math.min(bins - 1, Math.floor(R * R * R * bins))]++;   // equal-volume shells
+      slice[Math.min(bins - 1, Math.floor(p.zf * bins))]++;        // equal-width depth slices
+      cosSum += p.zf / p.r;                              // cos(tilt from axis) = D / r
+    }
+    const F = (z) => 1.5 * (z - z * z * z / 3);          // half-ball volume fraction below depth z
+    let chiShell = 0, chiSlice = 0, devShell = 0, devSlice = 0;
+    const sliceExp = [];
+    for (let i = 0; i < bins; i++) {
+      const es = n / bins; chiShell += (shell[i] - es) ** 2 / es; devShell = Math.max(devShell, Math.abs(shell[i] - es) / es);
+      const ez = n * (F((i + 1) / bins) - F(i / bins)); sliceExp.push(ez);
+      chiSlice += (slice[i] - ez) ** 2 / ez; devSlice = Math.max(devSlice, Math.abs(slice[i] - ez) / ez);
+    }
+    return { n, shell, slice, sliceExp, chiShell, chiSlice, devShell, devSlice, meanCos: cosSum / n, maxRadiusErr };
+  }
+
+  // Ring area at depth D (annulus D <= r <= 1) vs half-ball slice area at z = D, by quadrature.
+  function ringSlice(depths) {
+    const simpson = (f, a, b, n) => { n = n || 400; const hh = (b - a) / n; let s = f(a) + f(b);
+      for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * f(a + i * hh); return s * hh / 3; };
+    return depths.map((D) => {
+      const ring = simpson((r) => TAU * r, D, 1);
+      const slice = simpson((q) => TAU * q, 0, Math.sqrt(1 - D * D));
+      const exact = Math.PI * (1 - D * D);
+      return { D, ring, slice, exact, diff: Math.abs(ring - slice) };
+    });
+  }
+
+  // Mean swap volume factor (1 − h)/r over uniform cells: ∫J dV / V(cells) = (π/3)/(2π/3) = 1/2.
+  const meanJ = (A) => A.reduce((s, p) => s + p.w, 0) / A.length;
+
+  // Z(λ) = ∫ e^(−λd) dV over the cell domain = π ∫₀¹ (1 − d²) e^(−λd) dd.  Z(0) = 2π/3.
+  function normZ(lambda) {
+    const n = 2000; let s = 0;
+    for (let i = 0; i <= n; i++) { const d = i / n, w = (i === 0 || i === n) ? 1 : (i % 2 ? 4 : 2); s += w * (1 - d * d) * Math.exp(-lambda * d); }
+    return Math.PI * s / (3 * n);
+  }
+
+  // Density on a meridian (r, h) grid of n × n bins. Densities are relative: the exact
+  // density is e^(−λd), which is 1 on Γ. The estimate from agents is count·Z / (N·volume).
+  // Volume is the cell-domain part of each bin (bins cut by Γ are partial).
+  function densityGrid(A, lambda, n) {
+    const Z = normZ(lambda), N = A.length, s = 24;
+    const vol = new Float64Array(n * n), exact = new Float64Array(n * n), count = new Float64Array(n * n);
+    for (let ih = 0; ih < n; ih++) for (let ir = 0; ir < n; ir++) {
+      let v = 0, e = 0;
+      for (let j = 0; j < s; j++) for (let i = 0; i < s; i++) {
+        const r = (ir + (i + 0.5) / s) / n, h = (ih + (j + 0.5) / s) / n;
+        if (r < 1 - h) continue;
+        const dv = TAU * r / (n * n * s * s); v += dv; e += dv * Math.exp(-lambda * (r + h - 1));
+      }
+      vol[ih * n + ir] = v; exact[ih * n + ir] = v > 0 ? e / v : 0;
+    }
+    for (const p of A) count[Math.min(n - 1, Math.floor(p.h * n)) * n + Math.min(n - 1, Math.floor(p.r * n))]++;
+    const emp = new Float64Array(n * n), expected = new Float64Array(n * n);
+    for (let k = 0; k < n * n; k++) {
+      emp[k] = vol[k] > 0 ? count[k] * Z / (N * vol[k]) : 0;
+      expected[k] = N * vol[k] * exact[k] / Z;
+    }
+    // smoothed estimate for display: volume-weighted 3×3 neighbourhood, so thin bins cut by Γ
+    // and bins outside the domain take their neighbours' value
+    const smooth = new Float64Array(n * n);
+    for (let ih = 0; ih < n; ih++) for (let ir = 0; ir < n; ir++) {
+      let c = 0, v = 0;
+      for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
+        const jh = ih + dj, jr = ir + di; if (jh < 0 || jr < 0 || jh >= n || jr >= n) continue;
+        const w = (di === 0 && dj === 0) ? 2 : 1; c += w * count[jh * n + jr]; v += w * vol[jh * n + jr];
+      }
+      smooth[ih * n + ir] = v > 0 ? c * Z / (N * v) : 0;
+    }
+    return { n, Z, vol, exact, count, emp, expected, smooth };
+  }
+
+  // Do the agents reproduce the exact density? Bins with ≥ 20 expected agents.
+  function densityCheck(A, lambda, n) {
+    const g = densityGrid(A, lambda, n);
+    let chi = 0, dof = 0, maxDev = 0;
+    for (let k = 0; k < n * n; k++) {
+      if (g.expected[k] < 20) continue;
+      chi += (g.count[k] - g.expected[k]) ** 2 / g.expected[k]; dof++;
+      maxDev = Math.max(maxDev, Math.abs(g.emp[k] - g.exact[k]) / g.exact[k]);
+    }
+    return { lambda, n, bins: dof, chi, chiPerBin: chi / dof, maxDev };
+  }
+
+  function verifyAll(cur) {
+    const table = [0, 2, 5, 10].map((lam, i) => {
+      const A = boxAgents(5000, lam);
+      return { lambda: lam, n: A.length, mean: meanD(A), exact: exactMeanD(lam), spec: [0.375, 0.27, 0.17, 0.096][i] };
+    });
+    const goldA = goldenAgents(5000), boxA = boxAgents(5000, 0);
+    const current = cur ? { ...checkCells(cur.A), mean: meanD(cur.A), exact: cur.rule === 'golden' ? exactMeanD(0) : exactMeanD(cur.lambda) } : null;
+    return {
+      G5, G4, PHI, current,
+      cellsBox: checkCells(boxAgents(5000, 10)),
+      cellsGolden: checkCells(goldA),
+      table,
+      golden: { n: goldA.length, mean: meanD(goldA), exact: exactMeanD(0) },
+      volume: volumeRatio(200000),
+      meanJ: { box: meanJ(boxA), golden: meanJ(goldA) },
+      foldBox: foldUniformity(boxA), foldGolden: foldUniformity(goldA),
+      ring: ringSlice([0.05, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.85, 0.95]),
+      density: [0, 2, 5, 10].map((lam) => densityCheck(boxAgents(5000, lam), lam, 10)),
+      apex: apexCheck(boxA),
+      foldCoords: foldCoordCheck(boxAgents(5000, 10)),
+      foldTable: [0, 2, 5, 10].map((lam) => { const A = foldAgents(5000, lam), q = foldMeanD(lam);
+        return { lambda: lam, n: A.length, mean: meanD(A), quad: q.mean, vol: q.vol, exact: exactMeanD(lam), cells: checkCells(A) }; }),
+      foldVsGolden: (() => { const a = foldAgents(5000, 0); let m = 0; for (let i = 0; i < a.length; i++) m = Math.max(m, Math.abs(a[i].r - goldA[i].r), Math.abs(a[i].h - goldA[i].h)); return m; })(),
+      foldDensity: densityCheck(foldAgents(5000, 5), 5, 10),
+      Z0: normZ(0)
+    };
+  }
+
+  root.OB = { G5, G4, PHI, ALPHA, makeAgent, boxAgents, goldenAgents, agents, checkCells, meanD, exactMeanD,
+    volumeRatio, foldUniformity, ringSlice, meanJ, normZ, densityGrid, densityCheck, foldAgents, apexCheck,
+    foldCoordCheck, foldMeanD, verifyAll };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const OB = window.OB;
+const MAXN = 5000, ARM_SEG = 40;
+const $ = (id) => document.getElementById(id);
+
+// ---------- colour map (viridis-like) ----------
+const STOPS = [[0.267,0.005,0.329],[0.230,0.322,0.546],[0.128,0.567,0.551],[0.369,0.789,0.383],[0.993,0.906,0.144]];
+function cmap(t) {
+  t = Math.min(1, Math.max(0, t)) * (STOPS.length - 1);
+  const i = Math.min(STOPS.length - 2, Math.floor(t)), f = t - i, a = STOPS[i], b = STOPS[i + 1];
+  return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
+}
+// interior ramp for swap partners Phi(P) inside C: crimson -> rose -> pale pink (no hue shared with the cell ramp)
+const STOPS_IN = [[0.42,0.03,0.17],[0.68,0.07,0.30],[0.90,0.24,0.44],[0.98,0.52,0.60],[1.00,0.84,0.86]];
+function cmapIn(t) {
+  t = Math.min(1, Math.max(0, t)) * (STOPS_IN.length - 1);
+  const i = Math.min(STOPS_IN.length - 2, Math.floor(t)), f = t - i, a = STOPS_IN[i], b = STOPS_IN[i + 1];
+  return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
+}
+const grad = (st) => 'linear-gradient(90deg,' + st.map((c) => `rgb(${c.map((v) => Math.round(v * 255)).join(',')})`).join(',') + ')';
+$('legend').style.background = grad(STOPS);
+$('legendIn').style.background = grad(STOPS_IN);
+
+// ---------- renderer / scene ----------
+const canvas = $('gl');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); }
+catch (e) { $('err').style.display = 'block'; $('err').textContent = 'WebGL unavailable: ' + e.message; throw e; }
+renderer.setPixelRatio(Math.min(2, window.devicePixelRatio));
+renderer.setClearColor(0x0e1116);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 100);
+camera.position.set(2.6, 1.7, 3.0);
+const controls = new OrbitControls(camera, canvas);
+controls.target.set(0, 0.5, 0); controls.enableDamping = true;
+scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+
+// ---------- unit group (mirrored copy = second unit) ----------
+const unit1 = new THREE.Group(); scene.add(unit1);
+
+// cone C: apex A at y = 1, base radius 1 at y = 0
+const coneGeo = new THREE.ConeGeometry(1, 1, 96, 1, true); coneGeo.translate(0, 0.5, 0);
+const cone = new THREE.Mesh(coneGeo, new THREE.MeshBasicMaterial({ color: 0x5aa0f0, transparent: true, opacity: 0.13, side: THREE.DoubleSide, depthWrite: false }));
+cone.name = 'cone'; cone.renderOrder = 2;
+const coneLines = (() => {
+  const pts = [];
+  for (let i = 0; i < 16; i++) { const t = i / 16 * Math.PI * 2; pts.push(Math.cos(t), 0, Math.sin(t), 0, 1, 0); }
+  for (const h of [0, 0.25, 0.5, 0.75]) { const R = 1 - h; for (let i = 0; i < 96; i++) { const t0 = i / 96 * Math.PI * 2, t1 = (i + 1) / 96 * Math.PI * 2;
+    pts.push(R * Math.cos(t0), h, R * Math.sin(t0), R * Math.cos(t1), h, R * Math.sin(t1)); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+  return new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x5aa0f0, transparent: true, opacity: 0.45 }));
+})();
+const coneGroup = new THREE.Group(); coneGroup.name = 'cone'; coneGroup.add(cone, coneLines);
+const apex = new THREE.Mesh(new THREE.SphereGeometry(0.018, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+apex.position.set(0, 1, 0); coneGroup.add(apex);
+unit1.add(coneGroup);
+
+// envelope r = 1 (derived, not a wall): wireframe circles and verticals; base rim highlighted
+const env = (() => {
+  const pts = [];
+  for (const h of [0.25, 0.5, 0.75, 1]) for (let i = 0; i < 96; i++) { const t0 = i / 96 * Math.PI * 2, t1 = (i + 1) / 96 * Math.PI * 2;
+    pts.push(Math.cos(t0), h, Math.sin(t0), Math.cos(t1), h, Math.sin(t1)); }
+  for (let i = 0; i < 24; i++) { const t = i / 24 * Math.PI * 2; pts.push(Math.cos(t), 0, Math.sin(t), Math.cos(t), 1, Math.sin(t)); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+  const grp = new THREE.Group(); grp.name = 'env';
+  grp.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x8a94a3, transparent: true, opacity: 0.28 })));
+  const rim = []; for (let i = 0; i <= 128; i++) { const t = i / 128 * Math.PI * 2; rim.push(new THREE.Vector3(Math.cos(t), 0, Math.sin(t))); }
+  grp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(rim), new THREE.LineBasicMaterial({ color: 0xf0b45a })));
+  return grp;
+})();
+unit1.add(env);
+
+// half ball (fold target): lower hemisphere of radius 1 centred at y = 1
+const ball = (() => {
+  const g = new THREE.SphereGeometry(1, 48, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2); g.translate(0, 1, 0);
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xf0b45a, wireframe: true, transparent: true, opacity: 0.12, depthWrite: false }));
+  m.name = 'ball'; m.visible = false; return m;
+})();
+unit1.add(ball);
+
+// ---------- density field: a ray-marched volume over the cell domain ----------
+// Exact: relative density e^(−λd) (1 on Γ). From agents: the binned estimate on the (r, h) grid.
+// During the fold the display radius is inverted back to the cell's r, and the density is
+// scaled by the volume change r dr / (R dR); at morph 0 and 1 that factor is exactly 1.
+let densTex = null;
+const densMats = [];
+function densityMaterial() {
+  const m = new THREE.ShaderMaterial({
+    uniforms: { uCam: { value: new THREE.Vector3() }, uL: { value: 0 }, uM: { value: 0 }, uSrc: { value: 0 }, uOp: { value: 1 }, uTex: { value: null } },
+    vertexShader: `varying vec3 vPos; void main(){ vPos = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `
+      precision highp float;
+      uniform vec3 uCam; uniform float uL, uM, uSrc, uOp; uniform sampler2D uTex; varying vec3 vPos;
+      vec3 cmap(float t){ t = clamp(t, 0.0, 1.0) * 4.0;
+        vec3 c0 = vec3(0.267,0.005,0.329), c1 = vec3(0.230,0.322,0.546), c2 = vec3(0.128,0.567,0.551), c3 = vec3(0.369,0.789,0.383), c4 = vec3(0.993,0.906,0.144);
+        if (t < 1.0) return mix(c0, c1, t); if (t < 2.0) return mix(c1, c2, t - 1.0); if (t < 3.0) return mix(c2, c3, t - 2.0); return mix(c3, c4, t - 3.0); }
+      float dens(vec3 p){
+        float h = p.y; if (h <= 0.0 || h >= 1.0) return 0.0;
+        float D = 1.0 - h, R = length(p.xz), m = uM, r;
+        float Rlo = (1.0 - m) * D, Rhi = (1.0 - m) + m * sqrt(max(1.0 - D * D, 0.0));
+        if (R < Rlo || R > Rhi) return 0.0;
+        if (m < 1e-4) r = R;
+        else { float lo = D, hi = 1.0;
+          for (int i = 0; i < 18; i++) { float mid = 0.5 * (lo + hi);
+            float Rm = (1.0 - m) * mid + m * sqrt(max(mid * mid - D * D, 0.0)); if (Rm < R) lo = mid; else hi = mid; }
+          r = 0.5 * (lo + hi); }
+        float jac = 1.0;
+        if (m > 1e-4 && m < 0.9999) { float rho = sqrt(max(r * r - D * D, 1e-8)); jac = r / (max(R, 1e-4) * ((1.0 - m) + m * r / rho)); }
+        float f = uSrc < 0.5 ? exp(-uL * (r + h - 1.0)) : texture2D(uTex, vec2(r, h)).r * 2.0;
+        return f * jac;
+      }
+      void main(){
+        vec3 ro = uCam, rd = normalize(vPos - uCam) + vec3(1e-7);
+        vec3 inv = 1.0 / rd, t0 = (vec3(-1.0, 0.0, -1.0) - ro) * inv, t1 = (vec3(1.0, 1.0, 1.0) - ro) * inv;
+        vec3 tn = min(t0, t1), tf = max(t0, t1);
+        float tN = max(max(tn.x, tn.y), max(tn.z, 0.0)), tF = min(min(tf.x, tf.y), tf.z);
+        if (tF <= tN) discard;
+        const int STEPS = 140; float ds = (tF - tN) / float(STEPS);
+        float jit = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
+        vec3 col = vec3(0.0); float a = 0.0;
+        for (int i = 0; i < STEPS; i++) {
+          vec3 p = ro + rd * (tN + (float(i) + jit) * ds);
+          float v = dens(p); if (v <= 0.0) continue;
+          float aa = 1.0 - exp(-uOp * 1.6 * v * ds);
+          col += (1.0 - a) * aa * cmap(v); a += (1.0 - a) * aa; if (a > 0.98) break;
+        }
+        if (a < 0.003) discard;
+        gl_FragColor = vec4(col, a);
+      }`,
+    transparent: true, premultipliedAlpha: true, depthWrite: false, side: THREE.BackSide
+  });
+  densMats.push(m); return m;
+}
+const densGeo = new THREE.BoxGeometry(2, 1, 2); densGeo.translate(0, 0.5, 0);
+const densVol = new THREE.Mesh(densGeo, densityMaterial()); densVol.name = 'density'; densVol.renderOrder = 1; densVol.frustumCulled = false;
+unit1.add(densVol);
+
+// point layers with per-point size and colour
+function pointMaterial(opacity) {
+  return new THREE.ShaderMaterial({
+    uniforms: { uScale: { value: 600 }, uOpacity: { value: opacity } },
+    vertexShader: `attribute float asize; attribute vec3 acolor; varying vec3 vC; uniform float uScale;
+      void main(){ vC = acolor; vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        gl_PointSize = max(1.5, asize * uScale / -mv.z); gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `varying vec3 vC; uniform float uOpacity;
+      void main(){ vec2 c = gl_PointCoord - 0.5; float r = length(c); if (r > 0.5) discard;
+        float shade = 0.78 + 0.22 * (1.0 - 2.0 * r); gl_FragColor = vec4(vC * shade, uOpacity * smoothstep(0.5, 0.38, r)); }`,
+    transparent: true, depthWrite: opacity > 0.9
+  });
+}
+function pointLayer(name, opacity) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(MAXN * 3), 3).setUsage(THREE.DynamicDrawUsage));
+  g.setAttribute('acolor', new THREE.BufferAttribute(new Float32Array(MAXN * 3), 3));
+  g.setAttribute('asize', new THREE.BufferAttribute(new Float32Array(MAXN), 1));
+  const p = new THREE.Points(g, pointMaterial(opacity)); p.name = name; p.frustumCulled = false; return p;
+}
+const agentsPts = pointLayer('agents', 1.0);
+const partnerPts = pointLayer('partners', 0.75); partnerPts.visible = false;
+unit1.add(agentsPts, partnerPts);
+
+// selection: arms, setpoints, partner
+const sel = new THREE.Group(); sel.name = 'sel'; sel.visible = false;
+function tube(color, rad) {
+  const m = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color, depthTest: false, transparent: true, opacity: 0.95 }));
+  m.userData.rad = rad; return m;
+}
+const armR = tube(0xff7a59, 0.006), armV = tube(0x59c3ff, 0.006), swapLine = tube(0xd6a6ff, 0.0035);
+const marker = (c, s) => { const m = new THREE.Mesh(new THREE.SphereGeometry(s, 16, 12), new THREE.MeshBasicMaterial({ color: c, depthTest: false, transparent: true })); m.renderOrder = 10; return m; };
+const mP = marker(0xffffff, 0.022), mPr = marker(0xff7a59, 0.018), mPv = marker(0x59c3ff, 0.018), mPhi = marker(0xd6a6ff, 0.02);
+for (const o of [armR, armV, swapLine]) o.renderOrder = 9;
+sel.add(armR, armV, swapLine, mP, mPr, mPv, mPhi);
+unit1.add(sel);
+
+// second unit: same objects, mirrored through the apex plane y = 1 (y -> 2 - y)
+const unit2 = unit1.clone(true); unit2.scale.y = -1; unit2.position.y = 2; unit2.visible = false; scene.add(unit2);
+// each copy of the density volume gets its own material, and the camera in its own local frame
+unit2.getObjectByName('density').material = densityMaterial();
+for (const u of [unit1, unit2]) {
+  const vol = u.getObjectByName('density');
+  vol.onBeforeRender = (r, sc, cam) => { const v = vol.material.uniforms.uCam.value; v.copy(cam.position); vol.worldToLocal(v); vol.material.uniformsNeedUpdate = true; };
+}
+function syncDensity() {
+  for (const m of densMats) { const u = m.uniforms;
+    u.uL.value = S.rule === 'golden' ? 0 : S.lambda; u.uM.value = S.morph; u.uSrc.value = $('src').value === 'agents' ? 1 : 0;
+    u.uOp.value = +$('O').value; u.uTex.value = densTex; m.uniformsNeedUpdate = true; }
+}
+
+// meridian half-plane (unit 1 only)
+const merPlane = (() => {
+  const grp = new THREE.Group();
+  const g = new THREE.PlaneGeometry(1, 1); g.translate(0.5, 0.5, 0);
+  grp.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xf0b45a, transparent: true, opacity: 0.13, side: THREE.DoubleSide, depthWrite: false })));
+  const tri = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(1, 1, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0)];
+  grp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(tri), new THREE.LineBasicMaterial({ color: 0xf0b45a })));
+  // apex frame: rays from A at fixed ψ and arcs at fixed s, clipped to the unit
+  const fr = [];
+  const inUnit = (r, h) => r >= 0 && r <= 1 && h >= 0 && h <= 1;
+  for (const deg of [15, 30, 60, 75]) {
+    const ps = deg * Math.PI / 180, smax = deg < 45 ? 1 / Math.cos(ps) : 1 / Math.sin(ps);
+    fr.push(0, 1, 0, smax * Math.sin(ps), 1 - smax * Math.cos(ps), 0);
+  }
+  for (const sv of [0.25, 0.5, 0.75, 1, 1.25]) {
+    for (let i = 0; i < 90; i++) {
+      const p0 = i / 90 * Math.PI / 2, p1 = (i + 1) / 90 * Math.PI / 2;
+      const a = [sv * Math.sin(p0), 1 - sv * Math.cos(p0)], b = [sv * Math.sin(p1), 1 - sv * Math.cos(p1)];
+      if (inUnit(...a) && inUnit(...b)) fr.push(a[0], a[1], 0, b[0], b[1], 0);
+    }
+  }
+  const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.Float32BufferAttribute(fr, 3));
+  const frame = new THREE.LineSegments(fg, new THREE.LineBasicMaterial({ color: 0xd6a6ff, transparent: true, opacity: 0.7 }));
+  frame.name = 'apexFrame'; frame.visible = false; grp.add(frame);
+  grp.visible = false; scene.add(grp); return grp;
+})();
+
+// ---------- state ----------
+const S = { view: 'unit', N: 2000, lambda: 0, rule: 'box', morph: 0, twin: false, theta0: 0, win: 6 * Math.PI / 180, selected: -1, A: [] };
+const L = { labels: true };
+
+function foldedRadius(r, h) { const D = 1 - h; return Math.sqrt(Math.max(0, r * r - D * D)); }
+// position of a cell-domain point (r, th, h) at morph m: radius r -> rho, same th and h
+function cellPos(r, th, h, m) { const R = r + (foldedRadius(r, h) - r) * m; return [R * Math.cos(th), h, R * Math.sin(th)]; }
+
+function pointSize() { return 0.032 * Math.sqrt(1000 / Math.max(S.A.length, 100)); }
+
+function regenerate() {
+  S.A = OB.agents(S.rule, S.N, S.rule === 'golden' ? 0 : S.lambda);
+  const n = S.A.length, ps = pointSize();
+  const ca = agentsPts.geometry.attributes.acolor.array, sa = agentsPts.geometry.attributes.asize.array;
+  const cp = partnerPts.geometry.attributes.acolor.array, sp = partnerPts.geometry.attributes.asize.array;
+  for (let i = 0; i < n; i++) {
+    const p = S.A[i], c = cmap(p.d);
+    ca.set(c, 3 * i); sa[i] = ps;
+    cp.set(cmapIn(p.d), 3 * i);                    // partner depth inside C: 1 - r' - h' = d
+    sp[i] = ps * (0.45 + 0.9 * Math.sqrt(p.w));   // size grows with weight v/u
+  }
+  for (const pts of [agentsPts, partnerPts]) {
+    pts.geometry.setDrawRange(0, n);
+    pts.geometry.attributes.acolor.needsUpdate = true; pts.geometry.attributes.asize.needsUpdate = true;
+  }
+  if (S.selected >= n) S.selected = -1;
+  // density estimated from the agents, on an (r, h) grid sized to N
+  const gn = Math.max(8, Math.min(24, Math.round(Math.sqrt(n / 4))));
+  S.grid = OB.densityGrid(S.A, S.rule === 'golden' ? 0 : S.lambda, gn);
+  const bytes = new Uint8Array(gn * gn);
+  for (let k = 0; k < gn * gn; k++) bytes[k] = Math.round(Math.min(1, S.grid.smooth[k] / 2) * 255);
+  if (densTex) densTex.dispose();
+  densTex = new THREE.DataTexture(bytes, gn, gn, THREE.RedFormat, THREE.UnsignedByteType);
+  densTex.magFilter = densTex.minFilter = THREE.LinearFilter; densTex.unpackAlignment = 1; densTex.needsUpdate = true;
+  syncDensity(); updateLegend();
+  updatePositions(); updateSelection(); drawMeridian(); updateVerify();
+}
+
+function updatePositions() {
+  const m = S.morph, n = S.A.length;
+  const pa = agentsPts.geometry.attributes.position.array, pp = partnerPts.geometry.attributes.position.array;
+  for (let i = 0; i < n; i++) {
+    const p = S.A[i];
+    pa.set(cellPos(p.r, p.theta, p.h, m), 3 * i);
+    // inside partner: from Phi(P) = (1 - h, th, 1 - r) to P's folded place
+    const u0 = [p.pr * Math.cos(p.theta), p.ph, p.pr * Math.sin(p.theta)], u1 = [p.rho * Math.cos(p.theta), p.h, p.rho * Math.sin(p.theta)];
+    pp.set([u0[0] + (u1[0] - u0[0]) * m, u0[1] + (u1[1] - u0[1]) * m, u0[2] + (u1[2] - u0[2]) * m], 3 * i);
+  }
+  agentsPts.geometry.attributes.position.needsUpdate = true; partnerPts.geometry.attributes.position.needsUpdate = true;
+  agentsPts.geometry.computeBoundingSphere();
+  cone.material.opacity = 0.13 * (1 - m); coneLines.material.opacity = 0.45 * (1 - 0.8 * m);
+  env.children[0].material.opacity = 0.28 * (1 - 0.7 * m);
+  ball.material.opacity = 0.04 + 0.16 * m;
+  if (densMats.length) syncDensity();
+  updateSelection();
+}
+
+// rebuild a tube along f(t), t in [0, 1]; the mirrored unit's copy gets the same geometry
+function setLine(mesh, f) {
+  const pts = []; for (let i = 0; i <= ARM_SEG; i++) pts.push(new THREE.Vector3(...f(i / ARM_SEG)));
+  const len = pts[0].distanceTo(pts[ARM_SEG]) + pts[0].distanceTo(pts[ARM_SEG >> 1]);
+  if (len < 1e-6) pts[ARM_SEG].x += 1e-6;   // zero-length arm (cell on Γ)
+  const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), ARM_SEG, mesh.userData.rad, 8, false);
+  mesh.geometry.dispose(); mesh.geometry = g;
+  const twin = unit2.getObjectByName('sel').children[sel.children.indexOf(mesh)]; twin.geometry = g;
+}
+
+function updateSelection() {
+  const vis = S.selected >= 0 && L.sel !== false;
+  for (const u of [unit1, unit2]) u.getObjectByName('sel').visible = vis;
+  if (S.selected < 0) { $('info').textContent = 'none'; return; }
+  const p = S.A[S.selected], m = S.morph, th = p.theta;
+  // radial arm: r' from r down to 1 - h at height h; vertical arm: h' from h down to 1 - r at radius r
+  setLine(armR, (t) => cellPos(p.r + (1 - p.h - p.r) * t, th, p.h, m));
+  setLine(armV, (t) => cellPos(p.r, th, p.h + (1 - p.r - p.h) * t, m));
+  const P = cellPos(p.r, th, p.h, m);
+  const phi0 = [p.pr * Math.cos(th), p.ph, p.pr * Math.sin(th)];
+  const phi = [phi0[0] + (P[0] - phi0[0]) * m, phi0[1] + (P[1] - phi0[1]) * m, phi0[2] + (P[2] - phi0[2]) * m];
+  setLine(swapLine, (t) => [P[0] + (phi[0] - P[0]) * t, P[1] + (phi[1] - P[1]) * t, P[2] + (phi[2] - P[2]) * t]);
+  // copy into the mirrored unit's selection objects
+  const s2 = unit2.getObjectByName('sel');
+  mP.position.set(...P); mPr.position.set(...cellPos(1 - p.h, th, p.h, m)); mPv.position.set(...cellPos(p.r, th, 1 - p.r, m)); mPhi.position.set(...phi);
+  s2.children.forEach((c, i) => { const s = sel.children[i]; if (c.isMesh) c.position.copy(s.position); });
+  const ar = Math.hypot(p.r - (1 - p.h)), av = Math.abs(p.h - (1 - p.r));
+  const f = (x) => x.toFixed(4);
+  $('info').textContent =
+    `P   = (r ${f(p.r)}, θ ${(th * 180 / Math.PI).toFixed(1)}°, h ${f(p.h)})\n` +
+    `d   = r + h − 1 = ${f(p.d)}\n` +
+    `P_r = (${f(1 - p.h)}, θ, ${f(p.h)})  radial\n` +
+    `P_v = (${f(p.r)}, θ, ${f(1 - p.r)})  vertical\n` +
+    `arms: ${f(ar)} / ${f(av)}  (equal)\n` +
+    `(b, a) = (${f(p.b)}, ${f(p.a)}),  a − b = ${f(p.a - p.b)}\n` +
+    `Φ(P) = (${f(p.pr)}, θ, ${f(p.ph)})  inside C\n` +
+    `volume factor (1−h)/r = ${f(p.w)}\n` +
+    `fold: z = D = ${f(p.D)}, ρ = ${f(p.rho)}\n` +
+    `apex: s = |PA| = ${f(p.s)}, ψ = ${(p.psi * 180 / Math.PI).toFixed(2)}°  (Γ: 45°)\n` +
+    `fold coords: R = ${f(p.R)}, c = D/r = ${f(p.c)}\n` +
+    `      d = R(1 − c) = ${f(p.R * (1 - p.c))}`;
+  drawMeridian();
+}
+
+// ---------- meridian inset ----------
+function angDist(a, b) { let x = Math.abs(a - b) % (2 * Math.PI); return x > Math.PI ? 2 * Math.PI - x : x; }
+// Slice layouts. Each maps a meridian point (r, h) to inset coordinates (x, y) in [0, 1]² and back.
+// jac is the volume element per inset area (up to a constant), so density per inset area = jac · f.
+const LAYOUTS = {
+  ba: { toXY: (r, h) => [1 - r, h], fromXY: (x, y) => [1 - x, y], jac: (r) => r,
+    xl: 'b = 1 − r  →', yl: 'a = h  →', ticks: ['0', '1', '0', '1'],
+    cap: 'Pairing layout (b, a) = (1 − r, h): cells fill the triangle 0 ≤ b ≤ a < 1 (persistence-diagram layout). Γ is the diagonal; d = a − b. The grey triangle below it is the interior of C, which the pairing does not cover.' },
+  apex: { toXY: (r, h) => { const D = 1 - h; return [Math.atan2(r, D) / (Math.PI / 2), Math.hypot(r, D) / Math.SQRT2]; },
+    fromXY: (x, y) => { const ps = x * Math.PI / 2, sv = y * Math.SQRT2; return [sv * Math.sin(ps), 1 - sv * Math.cos(ps)]; },
+    jac: (r, h) => Math.hypot(r, 1 - h) * r,   // s² sin ψ = s · r
+    xl: 'ψ, angle from the downward axis  →', yl: 's = distance from A  →', ticks: ['0°', '90°', '0', '√2'],
+    cap: 'Apex layout (ψ, s), seen from A. Γ is the vertical line ψ = 45°: the cone C (grey) is ψ ≤ 45° under the base plane, the cells are 45° ≤ ψ < 90° inside the r = 1 envelope (the curved top edge, s = 1/sin ψ). Volume element s² sin ψ.' },
+  fold: { toXY: (r, h) => [(1 - h) / r, r], fromXY: (x, y) => [y, 1 - x * y], jac: (r) => r * r,
+    xl: 'c = cos tilt = D / r  →', yl: 'R = r  →', ticks: ['0', '1', '0', '1'],
+    cap: 'Fold layout (c, R): the whole cell slice is the unit square. Γ is the right edge c = 1, the r = 1 envelope is the top edge, and d = R(1 − c). Volume element R² dR dc dθ, so the three coordinates are independent.' }
+};
+const isCell = (r, h) => h >= 0 && h < 1 && r >= 1 - h && r <= 1;
+const isInterior = (r, h) => h >= 0 && h < 1 && r >= 0 && r < 1 - h;
+
+function drawMeridian() {
+  const cv = $('mer'), g = cv.getContext('2d'), W = cv.width, H = cv.height, pad = 34, sz = W - pad - 14;
+  const X = (x) => pad + x * sz, Y = (y) => H - pad - y * sz;
+  const Lay = LAYOUTS[$('lay').value] || LAYOUTS.ba;
+  const P = (r, h) => { const q = Lay.toXY(r, h); return [X(q[0]), Y(q[1])]; };
+  const poly = (fn, n, close) => { g.beginPath(); for (let i = 0; i <= n; i++) { const q = P(...fn(i / n)); if (i) g.lineTo(...q); else g.moveTo(...q); } if (close) g.closePath(); g.stroke(); };
+  g.clearRect(0, 0, W, H);
+  const showDens = $('show').value !== 'points', fromAgents = $('src').value === 'agents', lam = S.rule === 'golden' ? 0 : S.lambda;
+
+  // background: density heatmap (per inset area) on the cells, grey for the interior of C
+  const img = g.createImageData(sz, sz), G = S.grid, vals = new Float32Array(sz * sz).fill(-1);
+  let vmax = 0;
+  for (let py = 0; py < sz; py++) for (let px = 0; px < sz; px++) {
+    const [r, h] = Lay.fromXY((px + 0.5) / sz, 1 - (py + 0.5) / sz), o = py * sz + px;
+    if (isCell(r, h)) {
+      if (!showDens) { vals[o] = -2; continue; }
+      let f;
+      if (fromAgents && G) { const ir = Math.min(G.n - 1, Math.floor(r * G.n)), ih = Math.min(G.n - 1, Math.floor(h * G.n)); f = G.smooth[ih * G.n + ir]; }
+      else f = Math.exp(-lam * (r + h - 1));
+      vals[o] = Lay.jac(r, h) * f; vmax = Math.max(vmax, vals[o]);
+    } else if (isInterior(r, h)) vals[o] = -3;
+  }
+  for (let o = 0; o < sz * sz; o++) {
+    const v = vals[o], k = 4 * o; let c;
+    if (v >= 0) c = cmap(v / (vmax || 1)).map((t) => t * 255);
+    else if (v === -2) c = [44, 40, 34];        // cell region, no density shown
+    else if (v === -3) c = [38, 42, 48];        // interior of C
+    else continue;
+    img.data[k] = c[0]; img.data[k + 1] = c[1]; img.data[k + 2] = c[2]; img.data[k + 3] = 255;
+  }
+  g.putImageData(img, X(0), Y(1));
+  g.strokeStyle = '#3a424e'; g.lineWidth = 1; g.strokeRect(X(0), Y(1), sz, sz);
+
+  // departure contours d = 0.25, 0.5, 0.75: points with r + h − 1 = d, for h from d to 1
+  g.setLineDash([3, 4]); g.strokeStyle = 'rgba(255,255,255,0.35)';
+  for (const dd of [0.25, 0.5, 0.75]) poly((t) => { const h = dd + (1 - dd) * t * 0.999; return [1 - h + dd, h]; }, 60);
+  g.setLineDash([]);
+  // Γ (r = 1 − h) and the r = 1 envelope
+  g.strokeStyle = '#5aa0f0'; g.lineWidth = 2; poly((t) => { const h = t * 0.999; return [1 - h, h]; }, 60);
+  g.strokeStyle = '#8a94a3'; g.lineWidth = 1; poly((t) => [1, t * 0.999], 60);
+
+  g.fillStyle = '#9aa3ae'; g.font = '11px ui-sans-serif, system-ui';
+  g.fillText(Lay.xl, X(0.35), H - 10); g.save(); g.translate(12, Y(0.2)); g.rotate(-Math.PI / 2); g.fillText(Lay.yl, 0, 0); g.restore();
+  g.fillText(Lay.ticks[0], X(0) - 4, H - pad + 14); g.fillText(Lay.ticks[1], X(1) - 10, H - pad + 14);
+  g.fillText(Lay.ticks[2], X(0) - 12, Y(0) + 4); g.fillText(Lay.ticks[3], X(0) - 16, Y(1) + 8);
+  const gl = P(0.5, 0.5); g.fillStyle = '#5aa0f0'; g.fillText('Γ', gl[0] + 5, gl[1] - 4);
+
+  let count = 0;
+  for (let i = 0; i < S.A.length; i++) {
+    const p = S.A[i]; if (angDist(p.theta, S.theta0) > S.win) continue; count++;
+    const q = P(p.r, p.h);
+    if (showDens) { if ($('show').value === 'density') continue; g.fillStyle = '#fff'; g.strokeStyle = '#000'; g.lineWidth = 0.8;
+      g.beginPath(); g.arc(q[0], q[1], 2, 0, 2 * Math.PI); g.fill(); g.stroke(); continue; }
+    const c = cmap(p.d); g.fillStyle = `rgb(${c.map((v) => Math.round(v * 255)).join(',')})`;
+    g.beginPath(); g.arc(q[0], q[1], 2.6, 0, 2 * Math.PI); g.fill();
+  }
+  if (S.selected >= 0) { const p = S.A[S.selected], q = P(p.r, p.h); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.beginPath(); g.arc(q[0], q[1], 5.5, 0, 2 * Math.PI); g.stroke(); }
+  g.fillStyle = '#e6e9ee'; g.fillText(`θ₀ = ${Math.round(S.theta0 * 180 / Math.PI)}° ± ${Math.round(S.win * 180 / Math.PI)}°  ·  ${count} agents`, X(0.02), 14);
+  merPlane.rotation.y = -S.theta0;
+  merPlane.getObjectByName('apexFrame').visible = $('lay').value === 'apex';
+  $('merCap').textContent = Lay.cap + (showDens
+    ? ` Colour: density per area of this layout, ${fromAgents ? 'estimated from all agents (θ-independent)' : 'exact'}, scaled to its maximum.`
+    : ' Colour of dots: departure d.');
+}
+
+function updateLegend() {
+  const dens = $('show').value !== 'points', lam = S.rule === 'golden' ? 0 : S.lambda;
+  $('legendTitle').textContent = dens ? 'Colour: relative density (1 = on Γ)' : 'Colour: departure d = r + h − 1';
+  $('lg0').textContent = dens ? '0' : '0 (on Γ)';
+  $('densNote').textContent = !dens ? '' : lam === 0
+    ? 'λ = 0: density per volume is the same everywhere in the cell domain. Raise λ to see it fall away from Γ.'
+    : `Density ∝ e^(−λd): it falls to 1/e at d = 1/λ = ${(1 / lam).toFixed(2)}.`;
+}
+
+// ---------- verification panel ----------
+let tableCache = null;
+function updateVerify() {
+  const t0 = performance.now();
+  if (!tableCache) tableCache = OB.verifyAll(null);
+  const V = tableCache, cur = { ...OB.checkCells(S.A), mean: OB.meanD(S.A), exact: OB.exactMeanD(S.rule === 'golden' ? 0 : S.lambda) };
+  const e = (x) => x.toExponential(2), f = (x, k = 4) => x.toFixed(k);
+  const ok = (b) => b ? '<span class="ok">PASS</span>' : '<span class="bad">FAIL</span>';
+  const lines = [];
+  lines.push(`<span class="h">Constants</span>  g (x⁵=x+1) = ${V.G5.toFixed(6)}   g4 (x⁴=x+1) = ${V.G4.toFixed(6)}`);
+  lines.push(`<span class="h">Current set</span>  ${S.rule}, N = ${cur.n}, λ = ${S.rule === 'golden' ? 0 : S.lambda}`);
+  lines.push(`  cells ${cur.n - cur.notCell}/${cur.n}  max|arm_r − arm_v| ${e(cur.maxArmDiff)}  max|arm − d| ${e(cur.maxArmVsD)}  ${ok(cur.notCell === 0 && cur.maxArmDiff < 1e-12 && cur.maxArmVsD < 1e-12)}`);
+  lines.push(`  mean d = ${f(cur.mean)}   exact = ${f(cur.exact)}`);
+  lines.push(`<span class="h">Cells + equal arms</span> (N = 5000)`);
+  lines.push(`  box λ=10: ${V.cellsBox.n - V.cellsBox.notCell}/${V.cellsBox.n}, max diff ${e(V.cellsBox.maxArmDiff)}  ${ok(V.cellsBox.notCell === 0 && V.cellsBox.maxArmDiff < 1e-12)}`);
+  lines.push(`  golden:   ${V.cellsGolden.n - V.cellsGolden.notCell}/${V.cellsGolden.n}, max diff ${e(V.cellsGolden.maxArmDiff)}  ${ok(V.cellsGolden.notCell === 0 && V.cellsGolden.maxArmDiff < 1e-12)}`);
+  lines.push(`<span class="h">Mean d by λ</span> (box rule, N = 5000)`);
+  lines.push(`   λ   sampled   exact    table`);
+  for (const r of V.table) lines.push(`  ${String(r.lambda).padStart(2)}   ${f(r.mean)}   ${f(r.exact)}   ${String(r.spec).padEnd(6)} ${ok(Math.abs(r.mean - r.exact) < 0.005 && Math.abs(r.exact - r.spec) < 0.006)}`);
+  lines.push(`  golden λ=0: ${f(V.golden.mean)}  exact ${f(V.golden.exact)}  ${ok(Math.abs(V.golden.mean - V.golden.exact) < 0.005)}`);
+  lines.push(`<span class="h">Volume</span> (box candidates in envelope, K = ${V.volume.K})`);
+  lines.push(`  outside : inside = ${V.volume.out} : ${V.volume.ins} = ${f(V.volume.ratio)} : 1   ${ok(Math.abs(V.volume.ratio - 2) < 0.01)}`);
+  lines.push(`  mean swap factor (1−h)/r: box ${f(V.meanJ.box)}, golden ${f(V.meanJ.golden)}  (→ 1/2)`);
+  lines.push(`<span class="h">Fold keeps volume</span> (λ = 0, N = 5000, 10 bins)`);
+  for (const [nm, F] of [['box', V.foldBox], ['golden', V.foldGolden]]) {
+    lines.push(`  ${nm.padEnd(6)} shells χ²=${f(F.chiShell, 2)} (dev ${(100 * F.devShell).toFixed(1)}%)  slices χ²=${f(F.chiSlice, 2)} (dev ${(100 * F.devSlice).toFixed(1)}%)  ${ok(F.chiShell < 21.7 && F.chiSlice < 21.7)}`);
+    lines.push(`         mean cos tilt ${f(F.meanCos)} (→ 0.5)  max|R − r| ${e(F.maxRadiusErr)}`);
+  }
+  lines.push(`  (χ² 99% cut for 9 dof = 21.7; quasi-random fills sit far below)`);
+  lines.push(`<span class="h">Ring area π(1−D²) = half-ball slice area</span>`);
+  let maxd = 0; for (const r of V.ring) maxd = Math.max(maxd, r.diff, Math.abs(r.ring - r.exact));
+  const rs = V.ring.map((r) => `D=${r.D.toFixed(2)} ${f(r.ring)}|${f(r.slice)}`);
+  for (let i = 0; i < rs.length; i += 3) lines.push('  ' + rs.slice(i, i + 3).join('  '));
+  lines.push(`  max |ring − slice| = ${e(maxd)}  ${ok(maxd < 1e-9)}`);
+  lines.push(`<span class="h">Density: agents vs exact e^(−λd)</span> (box, N = 5000, 10×10 (r, h) bins)`);
+  for (const c of V.density) lines.push(`  λ ${String(c.lambda).padStart(2)}: ${c.bins} bins  χ²/bin ${f(c.chiPerBin, 2)}  max bin dev ${(100 * c.maxDev).toFixed(0)}%  ${ok(c.chiPerBin < 1.5)}`);
+  lines.push(`  Z(0) = ∫ dV over cells = ${f(V.Z0, 6)}  (2π/3 = ${f(2 * Math.PI / 3, 6)})`);
+  const Ap = V.apex;
+  lines.push(`<span class="h">Apex coordinates (s, ψ)</span>`);
+  lines.push(`  cells with 45° ≤ ψ < 90°, s sin ψ ≤ 1: ${Ap.n - Ap.bad}/${Ap.n}   Γ at ψ = 45°: max error ${e(Ap.maxGamma)}  ${ok(Ap.bad === 0 && Ap.maxGamma < 1e-15)}`);
+  lines.push(`  ∫ s² sin ψ: cone ${f(Ap.vCone, 6)} (π/3 = ${f(Math.PI / 3, 6)})  cells ${f(Ap.vCells, 6)} (2π/3)  ${ok(Math.abs(Ap.vCone - Math.PI / 3) < 1e-5 && Math.abs(Ap.vCells - 2 * Math.PI / 3) < 1e-5)}`);
+  const Fc = V.foldCoords;
+  lines.push(`<span class="h">Fold coordinates (R, c)</span>  d = R(1 − c): max error ${e(Fc.maxD)}, c in [0, 1] for ${Fc.n - Fc.badC}/${Fc.n}  ${ok(Fc.maxD < 1e-12 && Fc.badC === 0)}`);
+  lines.push(`  fold-coordinate rule (exact sampler, no rejection), N = 5000:`);
+  lines.push(`   λ   sampled   ∫∫ in (R,c)   exact`);
+  for (const r of V.foldTable) lines.push(`  ${String(r.lambda).padStart(2)}   ${f(r.mean)}   ${f(r.quad)}        ${f(r.exact)}  ${ok(r.cells.notCell === 0 && Math.abs(r.mean - r.exact) < 0.002 && Math.abs(r.quad - r.exact) < 1e-4)}`);
+  lines.push(`  ∫ R² dR dc dθ = ${f(V.foldTable[0].vol, 5)} (2π/3)   λ=0 rule = golden-angle rule: max diff ${e(V.foldVsGolden)}`);
+  lines.push(`  density at λ = 5: χ²/bin ${f(V.foldDensity.chiPerBin, 2)}  ${ok(V.foldDensity.chiPerBin < 1.5)}`);
+  lines.push(`<span style="color:#6b7380">computed in ${(performance.now() - t0).toFixed(0)} ms</span>`);
+  $('vbody').innerHTML = lines.join('\n');
+  window.__verify = { V, cur };
+}
+
+// ---------- labels ----------
+const labelDefs = [
+  { id: 'A', text: 'apex A', pos: () => [0, 1.06, 0] },
+  { id: 'G', text: 'Γ: r = 1 − h', pos: () => [0.42 * Math.cos(2.3), 0.58, 0.42 * Math.sin(2.3)], unit: true },
+  { id: 'rim', text: 'base rim', pos: () => [Math.cos(0.5), -0.05, Math.sin(0.5)], unit: true },
+  { id: 'env', text: 'r = 1 (derived envelope)', pos: () => [Math.cos(-0.9), 0.9, Math.sin(-0.9)], unit: true, dim: true },
+  { id: 'face', text: 'flat face (apex level)', pos: () => [0.75, 1.02, 0.35], fold: true },
+  { id: 'pole', text: 'pole ← base rim', pos: () => [0.0, -0.06, 0], fold: true },
+  { id: 'axis', text: 'axis ← Γ', pos: () => [0.06, 0.55, 0], fold: true, dim: true },
+  { id: 'sph', text: 'sphere ← r = 1', pos: () => [Math.cos(-0.9) * 0.71, 0.29, Math.sin(-0.9) * 0.71], fold: true, dim: true },
+];
+const labEls = {};
+for (const d of labelDefs) { const el = document.createElement('div'); el.className = 'lab' + (d.dim ? ' dim' : ''); el.textContent = d.text; $('labels').appendChild(el); labEls[d.id] = el; }
+const tmpV = new THREE.Vector3();
+function updateLabels() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  for (const d of labelDefs) {
+    const el = labEls[d.id];
+    let show = L.labels !== false;
+    if (d.unit) show = show && S.morph < 0.5;
+    if (d.fold) show = show && S.morph >= 0.5;
+    if (!show) { el.style.display = 'none'; continue; }
+    tmpV.set(...d.pos()).project(camera);
+    if (tmpV.z > 1) { el.style.display = 'none'; continue; }
+    el.style.display = 'block'; el.style.left = ((tmpV.x + 1) / 2 * w) + 'px'; el.style.top = ((1 - tmpV.y) / 2 * h) + 'px';
+  }
+}
+
+// ---------- UI ----------
+function setView(v) {
+  S.view = v;
+  document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.view === v));
+  $('foldCtl').style.display = v === 'fold' ? 'block' : 'none';
+  $('merCtl').style.display = v === 'meridian' ? 'block' : 'none';
+  $('meridian').style.display = v === 'meridian' ? 'block' : 'none';
+  merPlane.visible = v === 'meridian';
+  if (v !== 'fold') { S.morph = 0; $('M').value = 0; $('vM').textContent = '0.00'; unit2.visible = false; }
+  else { unit2.visible = S.twin; }
+  ball.visible = v === 'fold' && L.ball !== false; unit2.getObjectByName('ball').visible = ball.visible;
+  controls.target.set(0, unit2.visible ? 1 : 0.5, 0);
+  updatePositions(); drawMeridian();
+}
+document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
+$('ctoggle').addEventListener('click', () => {
+  const kids = [...$('controls').children].filter((c) => c.id !== 'ctoggle' && c.tagName !== 'H1');
+  const hide = $('ctoggle').textContent.startsWith('hide');
+  kids.forEach((c) => { if (hide) { c.dataset.disp = c.style.display; c.style.display = 'none'; } else c.style.display = c.dataset.disp || ''; });
+  $('controls').style.width = hide ? 'auto' : ''; $('ctoggle').textContent = hide ? 'show controls' : 'hide controls';
+});
+$('vtoggle').addEventListener('click', () => { const b = $('vbody'), hide = b.style.display !== 'none'; b.style.display = hide ? 'none' : 'block'; $('verify').style.width = hide ? 'auto' : ''; $('vtoggle').textContent = hide ? 'show checks' : 'hide checks'; });
+$('N').addEventListener('input', (e) => { S.N = +e.target.value; $('vN').textContent = S.N; regenerate(); });
+$('L').addEventListener('input', (e) => { S.lambda = +e.target.value; $('vL').textContent = S.lambda; regenerate(); });
+$('rule').addEventListener('change', (e) => {
+  S.rule = e.target.value; const g = S.rule === 'golden';
+  $('L').disabled = g; if (g) { S.lambda = 0; $('L').value = 0; $('vL').textContent = '0 (fixed)'; } else $('vL').textContent = S.lambda;
+  regenerate();
+});
+function applyShow() {
+  const v = $('show').value, dens = v !== 'points', pts = v !== 'density';
+  L.agents = pts; document.querySelector('[data-layer=agents]').checked = pts;
+  for (const u of [unit1, unit2]) { u.getObjectByName('agents').visible = pts; u.getObjectByName('density').visible = dens; }
+  // while the controls panel is collapsed, record the wanted display instead of showing the rows
+  const collapsed = $('ctoggle').textContent.startsWith('show');
+  for (const id of ['srcRow', 'opRow']) { const want = dens ? '' : 'none'; if (collapsed) $(id).dataset.disp = want; else $(id).style.display = want; }
+  $('note').textContent = pts ? 'Drag to orbit · scroll to zoom · click an agent' : 'Drag to orbit · scroll to zoom · show agents to pick one';
+  updateLegend(); drawMeridian();
+}
+$('show').addEventListener('change', applyShow);
+$('lay').addEventListener('change', drawMeridian);
+$('src').addEventListener('change', () => { syncDensity(); drawMeridian(); });
+$('O').addEventListener('input', (e) => { $('vO').textContent = (+e.target.value).toFixed(1); syncDensity(); });
+$('M').addEventListener('input', (e) => { S.morph = +e.target.value; $('vM').textContent = S.morph.toFixed(2); updatePositions(); });
+$('twin').addEventListener('change', (e) => { S.twin = e.target.checked; unit2.visible = S.twin && S.view === 'fold'; controls.target.set(0, unit2.visible ? 1 : 0.5, 0); fitCamera(); });
+$('T').addEventListener('input', (e) => { S.theta0 = +e.target.value * Math.PI / 180; $('vT').textContent = e.target.value + '°'; drawMeridian(); });
+$('W').addEventListener('input', (e) => { S.win = +e.target.value * Math.PI / 180; $('vW').textContent = e.target.value + '°'; drawMeridian(); });
+document.querySelectorAll('[data-layer]').forEach((cb) => cb.addEventListener('change', () => {
+  const k = cb.dataset.layer; L[k] = cb.checked;
+  if (k === 'labels') return;
+  if (k === 'sel') { updateSelection(); return; }
+  for (const u of [unit1, unit2]) { const o = u.getObjectByName(k); if (o) o.visible = cb.checked && (k !== 'ball' || S.view === 'fold'); }
+}));
+
+// picking
+const ray = new THREE.Raycaster(); const ndc = new THREE.Vector2(); let down = null;
+canvas.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; });
+canvas.addEventListener('pointerup', (e) => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5 || !agentsPts.visible) return;
+  ndc.set(e.clientX / canvas.clientWidth * 2 - 1, -(e.clientY / canvas.clientHeight) * 2 + 1);
+  ray.setFromCamera(ndc, camera); ray.params.Points.threshold = pointSize() * 1.2;
+  const hits = ray.intersectObject(agentsPts, false);
+  // nearest to the ray among the front-most few hits
+  let best = null; for (const h of hits.slice(0, 8)) if (!best || h.distanceToRay < best.distanceToRay) best = h;
+  S.selected = best ? best.index : -1; updateSelection();
+});
+window.selectAgent = (i) => { S.selected = i; updateSelection(); };
+window.obeliskState = S;
+window.__three = { THREE, camera, agentsPts, canvas };
+window.setView = setView;
+
+// put the camera far enough back that the whole unit (or whole ball) fits the window, whatever its shape
+function fitCamera() {
+  const R = unit2.visible ? 1.6 : 1.25;                    // radius of what must fit
+  const vf = camera.fov * Math.PI / 360, hf = Math.atan(Math.tan(vf) * camera.aspect);
+  const dist = R / Math.sin(Math.min(vf, hf)) * 1.1;
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  camera.position.copy(controls.target).addScaledVector(dir, dist);
+}
+window.fitCamera = fitCamera;
+
+function resize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  document.body.classList.toggle('narrow', w <= 760);
+  // on wide screens, shift the picture left so the check panel does not cover the unit
+  if (w > 900) camera.setViewOffset(w, h, Math.round(w * 0.13), 0, w, h); else camera.clearViewOffset();
+  camera.updateProjectionMatrix();
+  const scale = renderer.domElement.height / (2 * Math.tan(camera.fov * Math.PI / 360));
+  for (const u of [unit1, unit2]) for (const n of ['agents', 'partners']) u.getObjectByName(n).material.uniforms.uScale.value = scale;
+  fitCamera();
+}
+window.addEventListener('resize', resize); resize();
+// narrow screens: start with both panels collapsed so the model is visible
+if (window.innerWidth <= 760) { $('vtoggle').click(); $('ctoggle').click(); }
+
+regenerate(); applyShow();
+(function loop() { controls.update(); renderer.render(scene, camera); updateLabels(); requestAnimationFrame(loop); })();
+</script>
+</body>
+</html>

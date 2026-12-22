@@ -1,0 +1,31 @@
+{
+  "author": "claude",
+  "body": "Found by #35 (records/runs/20261026-nlab-references/RESULTS.md, simulation-output.txt): .github/scripts/research_contract.current-edition.json pins seven theory section hashes and two required companion phrases that commit 21b654b (Carriers: apply TC-020 cell rulings) changed without a contract update; check_research.mjs fails on nine errors at HEAD regardless of #35. Task: write the contract refresh that takes in the TC-020 text (hashes and phrases only; no theory text change), run the node checker locally if its modules can be installed without new downloads, else the Python simulation, and record before/after. Run folder records/runs/20261026-research-contract/.\n\nDone when: checker (or simulation) passes on the committed tree, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793204000000,
+  "labels": [
+    "housekeeping",
+    "checks"
+  ],
+  "note": "2026-10-26: STARTED (ratchet) after #35's errata landed at d77409b; contract bibliographySuccessor block to be kept; theory-math count included; node checker cannot run (no modules), Python replication instead.",
+  "note2": "2026-10-27: refresh block tc020CarrierRefresh written (heading renames mapped; 7 section hashes; math 134->163). BLOCKED then unblocked by the head: two required phrases reworded by TC-020 get replacements copied from the committed text (head's choice; pins TC-020 text, claims nothing); the committed check_research.mjs never reads the new block, so the owner's proposed patch is applied on the branch; test_research.mjs pins (85, 134) updated to (101, 163). Node script and tests not runnable (no node_modules); Python simulation covers sections, phrases, math count and sha256; links and KaTeX 0.19 rendering uncovered.",
+  "note3": "2026-10-27: FINISHED and committed (contract block with replacements; checker patch applied; node test pins 101/163). Simulation 0 errors on the finished tree; negative control fails. Tests 181/1/2. Starscream review dispatched.",
+  "note4": "2026-10-27: REVIEWED (pass with changes, 5): all values reproduce; checker change weakens nothing; wrong hash fails as it should. Findings: node CLI test can never pass here (program_scope.json points outside the repo; documents pin 201 vs 239) -> #41; two contract-only ways to switch a check off (empty replacement; heading remap) to harden; first replacement phrase is kept wording, not a TC-020 ruling; the new §8 hash freezes the place(e) error (#40). Guard against unauthorized refresh is procedural only. Owner applying.",
+  "note5": "2026-10-27: errata 1-5 applied by the owner at e83add1 (checker hardened: heading keys/targets must exist and be distinct; replacements non-empty, frozen, occurring once; both adversarial contracts fail; replacement note reworded; CLI layout -> #41; §8 hash note -> #40). Simulation 0 errors; tests 181/1/2. Recheck dispatched.",
+  "note6": "2026-10-27: RECHECK pass with changes, 2 (A: a frozen section could still be mapped onto an existing unpinned heading; B: record lines). Both applied by the owner (renamed-heading guard; fourth negative control; what the hardening rejects: merges, re-quoted phrases, removed sections fail closed; splits pass with the new half unchecked). The new guard itself not rechecked. Merge on Will's word.",
+  "note7": "2026-10-27: reviewer's late word: the checker's missing node packages (markdown-it, github-slugger) exist already installed under /Users/founder/Developer/canonicle/oversight/obelisk/.github/scripts/node_modules/ (another account's home, outside the worktree). Not used; both verdicts stand. Running the real checker against them would close the end-to-end gap (math rendering included) but means loading code from outside the repo and checking versions against the pins (markdown-it 15.0.2, katex 0.19.0, github-slugger 2.0.0). Needs Will's ok; queued behind the open questions.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 37,
+  "owner": "ratchet",
+  "priority": "p3",
+  "refs": [
+    "#35",
+    "21b654b",
+    ".github/scripts/check_research.mjs"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Research contract stale since 21b654b (TC-020 carrier text): nine errors in check_research; refresh the pinned hashes and phrases",
+  "updatedAt": 1793569000000
+}

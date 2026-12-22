@@ -1,0 +1,29 @@
+{
+  "author": "claude",
+  "body": "#74 showed the self-contradiction count separates no mixed group from an honest one, and #55 that settlers pass every guard. The head's pick to Will needs a settler count that was never designed. Task (quintus-prime, design and pilot, predictions committed first): per stand, compare the misfit of the best rule-driven path (under each drawing, per-writer pace) with the misfit of the best settle (a straight approach slowing by a fitted factor to a fitted target; and the rule's path stopped at a fitted departure), declared in advance with its degrees of freedom; a stand is 'settler-like' when the settle beats the rule by a declared margin; measure on #74's populations (pure movers; each settler kind; drifters) the false-settler rate on honest movers and the catch rate per kind at blur 0.01, N = 20 and 40; report whether carrying the settler-like count beside the pooled answer separates mixed groups from honest ones. Run folder records/runs/20261027-settler-test/.\n\nDone when: predictions committed first, pilot run, RESULTS.md, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793320000000,
+  "labels": [
+    "experiment",
+    "protocol"
+  ],
+  "note": "2026-10-27: STARTED (quintus-prime) after 05ddbee; predictions to be committed before the run.",
+  "note2": "2026-10-27: design, predictions, calibration and script committed before the run (be17e63); run started. Design: per stand, the rule (refined pace grid), a straight settle (target and slowing factor, least squares) and the rule stopped at a fitted departure; a stand is settler-like when a settle beats the rule by a margin calibrated to 2.5% false settlers on honest movers (separate keys; the own-distance drawing the worst); a group is flagged when its settler-like count is improbable at a 5% rate; separation judged per truth as #74 did. Predicted: honest paths at four looks sit close to a straight settle, so only settles the rule cannot imitate are caught (84% for straight settlers on the tent's path, about half for those aimed at the own-distance drawing's path, 86-95% for stoppers once held); the overall separation claim predicted to fail; dropping settler-like stands removes most error from tent-path and random settlers but not from settlers aimed along the other drawings' paths.",
+  "note3": "2026-10-27: FINISHED (quintus-prime), committed by the head (run at be17e63; 15 min; every gate passed). A per-stand fit test (the rule vs a straight settle vs the rule stopped) calls honest movers settlers 1.3 / 5.4 / 2.6% (tent / own-distance / cone-hanging) and catches, among writers passing the motion checks, stoppers 87-95% once the stop shows within the looks, straight settlers on the tent's path 86%, random-place settlers 73%, slowing drifters 90%, but settlers along the cone-hanging drawing's path only 60% and along the own-distance drawing's path 51%, because an honest four-look path is nearly a straight slowing line. As a group warning the count separates mixed groups from honest ones for three kinds at 20 writers and six at 40, never the own-distance-path kinds or the drifters; with a quarter of the group aimed along that path the two warnings together flag 28% of wrong groups. Dropping settler-like writers helps where the test sees well and can turn right answers wrong. All 18 kind verdicts predicted held. Pick drafted: carry both warnings, never drop writers on their strength, state the blind spot, measure whether more looks close it. Starscream review dispatched.",
+  "note4": "2026-10-27: REVIEWED (0e2755f; pass with changes, 5): the full run and the calibration reproduce exactly. Major: the blind spot is partly the frozen thresholds, not only the four looks (a stricter post-hoc variant at a 1% chance rate separates 5 and 8 kinds instead of 3 and 6, including the own-distance-path kinds at 40 writers); the line for Will's 'warns reliably from half the group' is false for those kinds (38% / 69% at 20 / 40 writers for straight settlers along that path; 3% / 11% for drifters). Moderate: a six-look probe suggests the per-writer blind spot largely closes (97% caught vs 56%), with caveats. Head's pick: carry both warnings, never remove writers on their strength, state that the blind spot depends on the thresholds, run six looks under predictions before any real test. Owner applying; probes being copied in.",
+  "note5": "2026-10-27: errata applied (cd48d38); RECHECK pass with four text changes (one the reviewer's own), applied by the head. Standing: a per-writer fit test with a false rate fixed in advance (1.3 / 5.4 / 2.6% on fresh writers) catches most settlers of most kinds but, at the frozen thresholds and four looks, only half of those settling along the own-distance drawing's path; the blind spot's size depends on the thresholds (a stricter post-hoc variant separates more kinds) and a six-look probe suggests it largely closes; as a group warning it separates some mixtures and not others, and dropping suspected settlers can turn right answers wrong. Head's pick: carry both warnings beside every answer, never remove writers on their strength, state the blind spot, run six looks under predictions before any real test. Merge on Will's word.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 76,
+  "owner": "quintus-prime",
+  "priority": "p2",
+  "refs": [
+    "#74",
+    "#55",
+    "#64"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "A per-stand settler test: does a writer's sequence of looks fit a settle on a target of his own better than our rule, and can that count be carried beside a favoured drawing?",
+  "updatedAt": 1793569000000
+}

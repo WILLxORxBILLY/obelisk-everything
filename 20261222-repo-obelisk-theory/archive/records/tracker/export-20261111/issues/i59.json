@@ -1,0 +1,27 @@
+{
+  "author": "claude",
+  "body": "From #52 item 13: NeverRaisesInstances.lean quantifies over admissible cells in the slab, which includes cone points and off-axis points at height 1, neither a cell (W-016, W-020); the claim-map summary says 'in any configuration'. Task (alpha-trion): either prove the cell-domain versions (admissible = outside the cone and height < 1) from the existing proofs, in a new module or as additions that change no existing statement, with axioms check; or show the slab form implies the cell form by a short lemma; and fix the claim-map wording to 'any finite configuration of slab points' or the cell form, identically in both files. Run folder records/runs/20261027-lean-admissibility/.\n\nDone when: build green, axioms clean, claim map consistent (check_proofs PASS), starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793282000000,
+  "labels": [
+    "lean",
+    "theory"
+  ],
+  "note": "2026-10-27: STARTED and FINISHED (alpha-trion), committed by the head at f42b7f8: Obelisk/CellAdmissibility.lean, 70 declarations, kernel axioms only. The never-raises equivalences and the six refutations now hold over cells: two domains stated (strictly outside the cone; on-or-outside the surface and below A, the one Will approved, TC-020 R1), every Cells point in the second; the separation step re-proved with a pushed-outward neighbour that is itself a cell; targets of straight-down and pull moves are cells; every verdict unchanged (straight down: tent and sector fail, sweep holds; pull: tent and sweep hold, sector fails). Registered (cell-admissibility, unapproved); never-raises-instances summary reworded identically in both files (not '(and so of cells)': the equivalence itself does not restrict); week-facts summary 'in any configuration' left for errata. check_proofs PASS. Starscream review dispatched.",
+  "note2": "2026-10-27: REVIEWED (860a645; pass with changes, 4, wording): clean rebuild, 70 declarations kernel-only; dropping '(and so of cells)' correct; both domains right; the outward push assumes no outer wall (noted, not a finding). Errata applied at dc43f74 (approved domain worded 'on or outside the lateral surface, below height 1'; week-facts summary 'any finite configuration of admissible places'; slab target for general moves stated; commits named). RECHECK pass. Merge on Will's word.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 59,
+  "owner": "alpha-trion",
+  "priority": "p3",
+  "refs": [
+    "#52",
+    "#42",
+    "W-016",
+    "W-020"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Lean: restate the never-raises results with admissibility 'outside the cone and below height 1' (the cell domain), or record why the slab form suffices",
+  "updatedAt": 1793569000000
+}

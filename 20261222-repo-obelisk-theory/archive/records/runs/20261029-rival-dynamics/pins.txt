@@ -1,0 +1,38 @@
+# tracker #99: CANDIDATE pins for PROTOCOL v3.2 §3.5/§12, written by run_rivals.py pins.
+# Not in force: starscream's driver review copies or corrects this into pins.txt and adds a
+# REVIEWED line; the head adds IN-FORCE. The driver appends LADDER (after P) and V1-BEARING (after J0).
+# PACKAGE regions.py 6fff659ebe70 (checked by the driver from §3.5)
+# PACKAGE flow.py e95d53385ea6 (checked by the driver from §3.5)
+# PACKAGE polar.py d218bc27c520 (checked by the driver from §3.5)
+# PACKAGE window.py 7b034de22895 (checked by the driver from §3.5)
+# PACKAGE normalize.py df955819509d (checked by the driver from §3.5)
+# PACKAGE cells.py d38ca69ad3b9 (checked by the driver from §3.5)
+# PACKAGE geometry.py bfa15e79a747 (checked by the driver from §3.5)
+# PACKAGE drawing.py f1c4797cd6df (checked by the driver from §3.5)
+# PACKAGE worlds/flow_world.py f2e499c779e5 (checked by the driver from §3.5)
+# PACKAGE worlds/reading.py 47b0e0d817c6 (checked by the driver from §3.5)
+# PACKAGE worlds/__init__.py e25dd52f7940 (checked by the driver from §3.5)
+# LOADER _load.py c7c55fb3b956
+NEW worlds/rivals.py 75492ae640a5  # sha256 fd37c98579fb729ae90b7dd85f2398a320a6e39e3c8b86ab730f1263d5415060
+NEW worlds/rival_scoring.py 12164f9b8888  # sha256 8d5d2735452726351a514fe54768f77cc21f266a6ed053ccfe8bcd30c3b05b83
+NEW run_rivals.py 846731a018b8  # sha256 0f6c083f5629728c6e4f42300e6c185c698832b8e7c16d021b9ca65acdc7e4c7
+NEW rivals_report.py 0078946c22f5  # sha256 627b972a5dd04929c4a16076ac9a4d32d54bd03e21f2a9f731b3456df5ddd844
+INTERACTING hk0.3 F1 2 60 238 3,11,12,13,15,16,17,21,24,33,43,51,52,58,68,70,75,82,86,88,91,93,97,99,104,105,106,107,108,109,117,130,144,149,157,160,161,174,178,182,193,198,202,204,210,226,231,243,245,246,259,269,270,271,273,279,289,290,293,297
+INTERACTING hk0.3 F1 3 30 41 6,7,9,11,12,15,17,21,23,24,26,34,36,37,38,40,42,43,44,45,46,50,51,53,55,59,62,68,69,70
+INTERACTING hk0.3 F2 3 30 70 0,4,8,18,20,22,24,26,27,33,39,43,44,48,52,54,60,62,63,64,68,69,71,78,81,83,85,87,95,99
+INTERACTING hk0.3 F1 5 12 4 0,2,3,4,6,8,10,11,12,13,14,15
+INTERACTING hk0.3 F2 5 12 5 0,1,2,3,4,5,7,11,12,13,15,16
+INTERACTING hk0.3 F1 6 5 2 2,3,4,5,6
+INTERACTING hk0.3 F2 6 5 0 0,1,2,3,4
+INTERACTING hk0.7 F1 2 60 5 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,41,42,43,45,46,47,48,49,51,52,53,54,55,56,57,58,59,60,62,63,64
+INTERACTING hk0.7 F1 3 30 0 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29
+INTERACTING hk0.7 F2 3 30 1 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,24,25,26,27,28,29,30
+INTERACTING hk0.7 F1 5 12 0 0,1,2,3,4,5,6,7,8,9,10,11
+INTERACTING hk0.7 F2 5 12 0 0,1,2,3,4,5,6,7,8,9,10,11
+INTERACTING hk0.7 F1 6 5 0 0,1,2,3,4
+INTERACTING hk0.7 F2 6 5 0 0,1,2,3,4
+REVIEWED starscream 2026-10-29 tracker #99: driver and modules at 0c4ebd3 checked against PROTOCOL v3.2 (§12 driver review at e2440b0, B1 and m1-m5 fixes rechecked); NEW blobs and all 14 interacting lists reproduced independently; no IN-FORCE (the head's).
+IN-FORCE head 2026-10-29 tracker #99: the run is in force under PROTOCOL v3.2 at commit 0c4ebd3 (pins.txt as REVIEWED by starscream); started by the head in the background [head's judgement: the head starts the command so the long run is not tied to an agent turn; ratchet writes RESULTS from the stored outputs].
+LADDER L1,L2 projected 102.7 min  # appended by run_rivals.py after P, 2026-10-29 04:21:28
+V1-BEARING D1 M1,M2,M3,M4,M5 NOT-VALIDATED -  # appended by run_rivals.py at J0 end, 2026-10-29 04:48:28
+V1-BEARING D2 M1,M2,M4,M5 NOT-VALIDATED M7  # appended by run_rivals.py at J0 end, 2026-10-29 04:48:28

@@ -1,0 +1,39 @@
+Certificate.lean:26:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Certificate.lean:39:50: warning: Variable name `hq0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hq0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Certificate.lean:41:41: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [requiredCost, gap, Real.exp_neg, div_eq_mul_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Certificate.lean:54:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Certificate.lean:62:2: error: No goals to be solved
+Certificate.lean:79:2: warning: Try `simp at hone` instead of `simpa using hone`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Certificate.lean:97:38: warning: Variable name `hp0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'ObeliskContinuous.gap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.gap_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.gap_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.requiredCost_gap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.requiredCost_gap_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.gap_integrableOn_Ioi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.exp_growth_not_integrableOn_Ioi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.bayes_odds_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.odds_threshold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.ae_subset_iff_all_inter_measure_le' depends on axioms: [propext, Classical.choice, Quot.sound]

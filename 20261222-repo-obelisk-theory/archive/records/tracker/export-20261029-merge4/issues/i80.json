@@ -1,0 +1,33 @@
+{
+  "author": "claude",
+  "body": "W-040 (theory/APPROVALS.jsonl, 2026-10-27): Will answered 'The four' to which drawings stay in play. The list of claims (CLAIMS.jsonl CL-166 and the exterior-links row) names the tent and the straight-down cone ('reach'); the theory text names four (THEORY §8 line 316; CURRENT-POSITION line 271; RULES E3 line 139; SIGNATURE Σ-F34). Sources table: records/runs/20261027-theory-place-fix/RESULTS.md Item 3. Task (alpha-trion): write theory/changes/TC-025 in TC-024's form (Will's words verbatim; before/after picture in plain words; what each carrier line gets as a dated note; the old wording kept); apply dated notes to the four carrier lines; revise CL-166 and the exterior-links row by hand with the old wording kept (NEVER run claims_register.py build); note that the package implements three of the four (no fin), so the real-motion test currently chooses among three, and leave the fin's building as a question for Will; if it fits the budget, a small Lean lemma that the reach drawing of any finite cell set is contained in the sweep drawing (the derivation is in the sources table), registered as proof status only; run test_claims_register.py and check_proofs as the records say. Run folder records/runs/20261027-drawings-in-play/.\n\nDone when: TC-025 applied on the branch with carriers and register in line with W-040, starscream review passed, errata applied; head merges on Will's word.",
+  "branch": "claude/obelisk-head-2-a53011",
+  "comments": 0,
+  "createdAt": 1793510000000,
+  "id": "i80",
+  "labels": [
+    "theory",
+    "carriers",
+    "register",
+    "lean"
+  ],
+  "note": "2026-10-27 night: opened by the head after W-040; STARTED (alpha-trion).",
+  "note2": "2026-10-27 night: FINISHED (alpha-trion), committed by the head. TC-025 applied: dated notes on five carrier lines; CL-166 and exterior-links revised by hand (old wording kept), CL-035/CL-203 addenda; Lean module ReachInSweep (reach drawing inside the sweep drawing for any set of places; 8 theorems; propext/choice/Quot.sound only), registered as proof status only; check_proofs PASS; claims_register check 'stale' only, citations PASS, statements 59 differences (one new: reach-in-sweep). Register snapshot re-pinned by the head in test_claims_register.py and check_all.py (the agent's patch left check_all's count and map hashes stale; the head completed them); test suites back to the known baseline (19 register, 1 check-all). [head's judgement] the agent added one AXIOM_REPORT_MODULES entry and one claims-bindings entry beyond its file list, both needed for the checks; accepted. Not run: full reproduce.sh; check_research.mjs (fails to load here); research contract refresh (THEORY/CURRENT-POSITION changed) is ratchet's follow-up. Question for Will: build the blade so the test chooses among all four? REVIEW dispatched to starscream.",
+  "note3": "2026-10-27 night: REVIEWED (starscream) PASS WITH CHANGES, review.md committed; Lean rebuilt and probed (slab condition needed; strictness at an interior point; package sweep agrees on 20,000 random pairs); register pins and checks reproduced. M1: ONTOLOGY.json:514 and two claim-map lines still name old lists; M2: 'the real-motion test as built' names a test that does not exist (CURRENT-POSITION 271); L1: the blade pick ignores the two blades on record and the blur-bar remeasurement; L2: RESULTS stale against the commit; L3: research contract refresh (-> #83, ratchet). Errata M1, M2, L1, L2 sent to the owner; the head's pick revised: leave the blade listed but unbuilt until a test is in sight.",
+  "note4": "2026-10-27 night: errata M1, M2, L1, L2 applied at fe6492f (ONTOLOGY.json status_note; claim-map notes; 'as built' reworded; the head's pick: leave the blade listed but unbuilt until a test is in sight, question to Will three-way: pick a blade shape now / leave listed but unbuilt / drop it); the head applied the second re-pin for the one refused-line hash that M2 moved [head's judgement: re-pin rather than revert the reviewer's wording]. RECHECK dispatched.",
+  "note5": "2026-10-27 night: RECHECK CLOSED (starscream) at fe6492f; R1-R3 wording applied by the head in the recheck commit. Standing result: W-040 applied to the carriers and the register under TC-025; Lean ReachInSweep proved and registered as proof status; the blade is listed but unbuilt (head's pick: leave it so until a test is in sight; Will's three-way question in RESULTS § line for Will). Awaiting #83 (contract refresh) and Will's word to merge.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). The merge does not select a drawing; the blade question (item 30) stays Will's.",
+  "num": 80,
+  "owner": "alpha-trion",
+  "priority": "p1",
+  "refs": [
+    "#60",
+    "#38",
+    "#40",
+    "#42"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "TC-025: bring the list of claims and the theory text into line with Will's W-040 ('The four': the tent, the own-distance drawing, the slid cone, the blade stay in play; the straight-down cone a proof witness only); Lean check that the straight-down cone lies inside the slid cone",
+  "updatedAt": 1793569000000
+}

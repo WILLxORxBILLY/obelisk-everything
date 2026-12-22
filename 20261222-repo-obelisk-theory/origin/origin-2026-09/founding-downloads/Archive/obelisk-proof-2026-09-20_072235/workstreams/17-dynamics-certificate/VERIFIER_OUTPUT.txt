@@ -1,0 +1,48 @@
+FINAL KERNEL RUN (actual tool result)
+
+Command:
+PATH=/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/07-formal/toolchain/lean-4.34.0-darwin_aarch64/bin:$PATH lake env lean /Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/17-dynamics-certificate/DynamicsCertificate.lean
+
+Working directory:
+/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/mathlib4
+
+Exit code: 0
+
+Elaborated result types printed by Lean:
+
+@autonomous_equilibrium_rigidity : ∀ {K : NNReal} {f q : ℝ → ℝ},
+  LipschitzWith K f → (∀ (t : ℝ), HasDerivAt q (f (q t)) t) →
+  ∀ {t₀ : ℝ}, f (q t₀) = 0 → ∀ (t : ℝ), q t = q t₀
+
+@autonomous_no_critical_point : ∀ {K : NNReal} {f q : ℝ → ℝ},
+  LipschitzWith K f → (∀ (t : ℝ), HasDerivAt q (f (q t)) t) →
+  (∃ u v, q u ≠ q v) → ∀ (t : ℝ), f (q t) ≠ 0
+
+@autonomous_no_reversal : ∀ {K : NNReal} {f q : ℝ → ℝ},
+  LipschitzWith K f →
+  (∀ (t : ℝ), HasDerivAt q (f (q t)) t) →
+  (∃ u v, q u ≠ q v) →
+  ¬ ∃ a b, a ≤ b ∧ f (q a) < 0 ∧ 0 < f (q b)
+
+@positive_gap_barrier : ∀ {q dq k Kfun : ℝ → ℝ} {a t : ℝ},
+  a ≤ t →
+  (∀ x ∈ Icc a t, HasDerivAt q (dq x) x) →
+  (∀ x ∈ Icc a t, HasDerivAt Kfun (k x) x) →
+  (∀ x ∈ Icc a t, -k x * q x ≤ dq x) →
+  0 < q a → q a * Real.exp (Kfun a - Kfun t) ≤ q t ∧ 0 < q t
+
+Axiom reports printed by Lean:
+'ObeliskDynamics.autonomous_equilibrium_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskDynamics.autonomous_no_critical_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskDynamics.autonomous_no_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskDynamics.positive_gap_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+The run also successfully printed source API signatures for:
+- ODE_solution_unique_of_mem_Icc_right
+- ODE_solution_unique_of_mem_Icc_left
+- intermediate_value_Icc
+- monotoneOn_of_deriv_nonneg
+
+Diagnostics: warnings only (style linters); no elaboration errors.
+
+A later attempt to execute the convenience wrapper `verify.py` was blocked by the execution policy at the `chmod +x verify.py && ./verify.py` command. It was not retried. This does not alter the successful direct kernel run above; the wrapper itself remains unexecuted.

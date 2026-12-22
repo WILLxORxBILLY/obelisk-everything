@@ -1,0 +1,131 @@
+{
+  "task": "Close the energy-density/asymptotic-last-mile mathematics with full assumptions",
+  "workstream": "03-density",
+  "observed_start": "2026-09-20T07:25:36-05:00",
+  "observed_end": "2026-09-20T07:33:15-05:00",
+  "elapsed_wall_minutes_approx": 7.65,
+  "budget": {
+    "type": "instruction-level wall-clock and soft token target; not runtime-enforced",
+    "wall_minutes": 70,
+    "diagnostic_trigger_minutes": 55,
+    "soft_token_target": 40000,
+    "diagnostic_mode_entered": false,
+    "diagnostic_trigger_reason": null
+  },
+  "token_counts": {
+    "input": null,
+    "output": null,
+    "total": null,
+    "availability": "unavailable; no public token counter was exposed"
+  },
+  "commands_and_tests": [
+    {
+      "command": "date -Iseconds",
+      "purpose": "record observed start",
+      "exit": 0
+    },
+    {
+      "command": "python3 check_density.py",
+      "purpose": "initial verification attempt",
+      "exit": 1,
+      "result": "system Python lacked sympy"
+    },
+    {
+      "command": "python3 -m venv .venv && .venv/bin/python -m pip install sympy",
+      "purpose": "install task-local proof dependency",
+      "exit": 0,
+      "result": "installed sympy 1.14.0 and mpmath 1.3.0 inside the exclusive workstream"
+    },
+    {
+      "command": ".venv/bin/python check_density.py",
+      "purpose": "verification attempt after dependency install",
+      "exit": 1,
+      "result": "CAS could not infer strict positivity of the ellipsoid expression; check was replaced by an equivalent cube-monotonicity identity"
+    },
+    {
+      "command": ".venv/bin/python check_density.py",
+      "purpose": "verification attempt after positivity repair",
+      "exit": 1,
+      "result": "unconstrained symbolic logarithm branch prevented direct definite-integral equality; replaced by derivative plus initial-value verification on the declared real domain"
+    },
+    {
+      "command": ".venv/bin/python check_density.py",
+      "purpose": "verification attempt after logarithm repair",
+      "exit": 1,
+      "result": "uniform Simpson quadrature was inaccurate near an integrable endpoint singularity; changed variables q=u^2"
+    },
+    {
+      "command": ".venv/bin/python check_density.py",
+      "purpose": "full symbolic/numerical verification",
+      "exit": 0,
+      "result": "43/43 checks passed; verification.json written"
+    },
+    {
+      "command": ".venv/bin/python -m py_compile check_density.py && .venv/bin/python check_density.py >/dev/null",
+      "purpose": "final syntax and regression audit",
+      "exit": 0
+    },
+    {
+      "command": "programmatic REPORT.md coverage audit",
+      "purpose": "verify theorem, counterexample, 3D-example, assumptions, units, and supplementary-check coverage",
+      "exit": 0,
+      "result": "6 theorems, 10 counterexamples, 4 exact 3D examples; all required coverage flags true"
+    },
+    {
+      "command": "date -Iseconds",
+      "purpose": "record observed end",
+      "exit": 0
+    }
+  ],
+  "artifacts_written": [
+    "REPORT.md",
+    "check_density.py",
+    "verification.json",
+    "requirements.txt",
+    "TELEMETRY.json",
+    ".venv/ (task-local Python environment)"
+  ],
+  "proof_obligations": {
+    "proved": [
+      "Jacobian accounting, marginal cost, total work, and coordinate invariance",
+      "raw-volume, gap-depth, and weighted-volume progress-per-energy identities with units",
+      "exact cumulative-energy work clock and arrival criterion",
+      "sharp state-dependent-power arrival integral criterion",
+      "power-law classification of divergent density, integrable work, and finite/infinite limiting time",
+      "sharp diminishing-return criteria relative to each selected progress measure",
+      "rate consequences under an upper power bound",
+      "positive finite-time separation in exact spherical and ellipsoidal 3D scaffolds without a completed or exhausted phase"
+    ],
+    "refuted_unconditionally": [
+      "divergent density implies infinite total work",
+      "divergent density implies infinite arrival time",
+      "finite total work implies finite arrival time",
+      "diminishing progress per energy implies slowing progress per time",
+      "remaining-cost decrease alone proves geometric progress",
+      "endpoint scalar volume determines work without path assumptions",
+      "coordinate marginal divergence is volume-density divergence"
+    ],
+    "open": [
+      "application-specific calibration of density, Jacobian, progress weights, paths, and power",
+      "empirical derivation of a last-mile exponent from receptivity or adoption",
+      "whether energy is literal joules in any application",
+      "a universal belief-to-scaffold causal law"
+    ]
+  },
+  "verification": {
+    "status": "passed",
+    "check_count": 43,
+    "scope": "supplementary symbolic/numerical checks, not substitutes for proofs, not a proof-assistant certificate, and not empirical validation"
+  },
+  "blockers": [],
+  "issues_resolved": [
+    "system Python lacked sympy; used an isolated task-local virtual environment",
+    "symbolic positivity and logarithm branch checks were reformulated without weakening the claimed identities",
+    "singular numerical quadrature was stabilized by an exact endpoint-resolving substitution"
+  ],
+  "write_boundary": {
+    "authorized_directory": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/03-density/",
+    "repository_or_original_edits": false,
+    "config_or_profile_edits": false
+  }
+}

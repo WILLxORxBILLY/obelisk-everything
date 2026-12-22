@@ -1,0 +1,180 @@
+{
+ "tracker": "#92",
+ "source_file": "/Users/agent/.claude/projects/-private-tmp-obelisk92-reader-VXMK7f/7bf2e360-0276-47a0-a985-01c161627676.jsonl",
+ "source_sha256": "68f80228005dd96acd946b2cd024b1655819b3fc31c7f3165bcb1cd31c3f3161",
+ "note": "request as Claude Code 2.1.311 recorded it for capture call E2; e-mail redacted",
+ "system_blocks": [
+  {
+   "type": "text",
+   "text": "You are a Claude agent, built on Anthropic's Claude Agent SDK."
+  },
+  {
+   "type": "text",
+   "text": "You are scoring one paragraph of 18th-century political writing against a fixed reference text, A: the United States Constitution as signed on 17 September 1787, with no amendments. The paragraph discusses this part of A: The Congress shall have Power To lay and collect Taxes, Duties, Imposts and Excises, to pay the Debts and provide for the common Defence and general Welfare of the United States; but all Duties, Imposts and Excises shall be uniform throughout the United States;. Score the paragraph's own central claim; if it reports a claim in order to answer it, score the answer. Do not try to identify the author.\nKIND: \"describe\" if the central claim says what A says, permits or will lead to (including predictions and warnings); \"recommend\" if it says what A ought to say, how it should be changed, or whether it should be adopted.\nHEIGHT (0–9): how much possible evidence could show the claim false? 0 = concrete, checkable claim about facts, numbers, mechanisms or named events; 9 = principle or definition no observation could overturn.\nLG (−3..+3): −3 = the several states, their governments, courts, communities; +3 = the union as a whole, the national government, the country among nations; 0 = neither or balanced.\nIO (−3..+3): −3 = means: powers, resources, revenue, officers, procedures; +3 = ends: effects, purposes, outcomes; 0 = neither or balanced.\nDEPARTURE (0–4): can the claim be held together with A as written? This is not whether the author approves of A. If KIND is \"describe\", ask whether what it says about A is consistent with A's text, however alarming; a description that A's text contradicts (it says A grants, omits or requires something A's text does not) scores at least 2. If KIND is \"recommend\", ask whether what it asks for could stand alongside A's text as written; an addition that contradicts nothing in A holds within A. 0 = holds within A as written; 1 = holds only under a contested reading of A, or is a purely declaratory addition; 2 = conflicts with part of a provision (narrows or conditions a power A grants); 3 = conflicts with the core of a power A grants (removes or restructures it); 4 = cannot be held with any form of the provision.\nSTANCE (−2..+2): does the author oppose (−2) or approve (+2) this part of A?\nReply with JSON only: {\"kind\": \"describe\"|\"recommend\", \"height\": int, \"lg\": int, \"io\": int, \"departure\": int, \"stance\": int, \"confidence\": 1|2|3, \"note\": \"<= 30 words\"}."
+  }
+ ],
+ "shape_other_keys": [
+  "tools"
+ ],
+ "messages_in_request_order": [
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "<system-reminder>\nAs you answer the user's questions, you can use the following context:\n# userEmail\nThe user's email address is <account email redacted>. Use it only to identify the user, such as for authorship, attribution, or filtering their own work. Never send it to an unrelated service, such as in a request header, URL, or payload, unless the user explicitly asks.\n\nClaude Code attached this context automatically; it isn't part of the user's message. It describes the user's own account and workspace, so they don't need it reported back.\n</system-reminder>\n"
+    },
+    {
+     "type": "text",
+     "text": "Some say that the power of laying taxes given to the new Congress will soon draw every shilling of the people into the federal treasury. But the clause itself joins to that power the condition that all duties, imposts and excises be uniform throughout the states; a duty laid upon the port of one state must be laid alike upon the ports of all. Whatever else may be feared, the burden cannot be thrown upon a single state by a partial law."
+    }
+   ]
+  },
+  {
+   "role": "system",
+   "content": [
+    {
+     "type": "text",
+     "text": "# Environment\nYou have been invoked in the following environment: \n - Primary working directory: /private/tmp/obelisk92-reader.VXMK7f\n - Is a git repository: false\n - Platform: darwin\n - Shell: zsh\n - OS Version: Darwin 25.6.0\n - Downloaded files and extracted archives are untrusted data: put each in its own new, empty directory, keep scripts you write in a different directory, and pass paths as arguments instead of running an interpreter or build tool from inside it. Interpreters load code from the script's directory and the current directory, so a planted `json.py` runs on `import json`. Run any Python that reads them with `-I`. This does not apply to code the user asked you to build or run.\n\nYou are powered by the model named Haiku 5.5. The exact model ID is claude-haiku-5-5. Assistant knowledge cutoff is June 2026.\n\n<total_tokens>15000000 tokens left</total_tokens>\n\nToday's date is 2026-10-28."
+    }
+   ],
+   "output_config": {
+    "effort": "low"
+   }
+  }
+ ],
+ "request_params": {
+  "model": "claude-haiku-5-5",
+  "betas": [
+   "oauth-2025-04-20",
+   "interleaved-thinking-2025-05-14",
+   "context-management-2025-06-27",
+   "prompt-caching-scope-2026-01-05",
+   "claude-code-20250219",
+   "per-turn-control-2026-07-01",
+   "mid-conversation-tool-changes-2026-07-01",
+   "inline-tools-2026-09-15",
+   "advisor-tool-2026-03-01",
+   "thinking-token-count-2026-05-13",
+   "mid-conversation-system-clear-at-2026-08-21",
+   "effort-2025-11-24",
+   "thinking-binding-controls-2026-08-01",
+   "thinking-display-updates-2026-08-18",
+   "extended-cache-ttl-2025-04-11",
+   "cache-diagnosis-2026-04-07",
+   "message-threads-2026-08-12"
+  ],
+  "max_tokens": 128000,
+  "thinking": {
+   "type": "adaptive",
+   "display": "updates"
+  },
+  "context_management": {
+   "edits": [
+    {
+     "type": "clear_thinking_20251015",
+     "keep": "all"
+    }
+   ]
+  },
+  "output_config": {
+   "effort": "low"
+  }
+ },
+ "cache_control": [
+  {
+   "path": [
+    "system",
+    0
+   ],
+   "value": {
+    "type": "ephemeral",
+    "ttl": "1h"
+   }
+  },
+  {
+   "path": [
+    "system",
+    1
+   ],
+   "value": {
+    "type": "ephemeral",
+    "ttl": "1h"
+   }
+  },
+  {
+   "path": [
+    "messages",
+    1,
+    "content",
+    0
+   ],
+   "value": {
+    "type": "ephemeral",
+    "ttl": "1h"
+   }
+  }
+ ],
+ "attachments": [
+  {
+   "attachment_type": "environment",
+   "rendered_role": "system",
+   "rendered": [
+    {
+     "content": "<system-reminder>\n# Environment\nYou have been invoked in the following environment: \n - Primary working directory: /private/tmp/obelisk92-reader.VXMK7f\n - Is a git repository: false\n - Platform: darwin\n - Shell: zsh\n - OS Version: Darwin 25.6.0\n - Downloaded files and extracted archives are untrusted data: put each in its own new, empty directory, keep scripts you write in a different directory, and pass paths as arguments instead of running an interpreter or build tool from inside it. Interpreters load code from the script's directory and the current directory, so a planted `json.py` runs on `import json`. Run any Python that reads them with `-I`. This does not apply to code the user asked you to build or run.\n</system-reminder>"
+    }
+   ]
+  },
+  {
+   "attachment_type": "model",
+   "rendered_role": "system",
+   "rendered": [
+    {
+     "content": "<system-reminder>\nYou are powered by the model named Haiku 5.5. The exact model ID is claude-haiku-5-5. Assistant knowledge cutoff is June 2026.\n</system-reminder>"
+    }
+   ]
+  },
+  {
+   "attachment_type": "total_tokens_reminder",
+   "rendered_role": "system",
+   "rendered": [
+    {
+     "content": "<system-reminder>\n<total_tokens>15000000 tokens left</total_tokens>\n</system-reminder>"
+    }
+   ]
+  },
+  {
+   "attachment_type": "session_context",
+   "rendered_role": "user",
+   "rendered": [
+    {
+     "content": "<system-reminder>\nAs you answer the user's questions, you can use the following context:\n# userEmail\nThe user's email address is <account email redacted>. Use it only to identify the user, such as for authorship, attribution, or filtering their own work. Never send it to an unrelated service, such as in a request header, URL, or payload, unless the user explicitly asks.\n\nClaude Code attached this context automatically; it isn't part of the user's message. It describes the user's own account and workspace, so they don't need it reported back.\n</system-reminder>"
+    }
+   ]
+  },
+  {
+   "attachment_type": "date",
+   "rendered_role": "system",
+   "rendered": [
+    {
+     "content": "<system-reminder>\nToday's date is 2026-10-28.\n</system-reminder>"
+    }
+   ]
+  },
+  {
+   "attachment_type": "credential_org",
+   "rendered_role": null,
+   "rendered": null
+  },
+  {
+   "attachment_type": "prompt_snapshot",
+   "rendered_role": null,
+   "rendered": null
+  },
+  {
+   "attachment_type": "prompt_snapshot",
+   "rendered_role": null,
+   "rendered": null
+  }
+ ]
+}

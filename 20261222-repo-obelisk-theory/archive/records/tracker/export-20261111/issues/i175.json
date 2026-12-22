@@ -1,0 +1,32 @@
+{
+  "author": "claude",
+  "body": "Agent-written (session e13cf057, 2026-11-12), under Will's typed direction to keep advancing the theory substantively. C-059 proves that, counted round the axis with every patch sending back the same share, the cone has no threshold as the surface is divided. C-058 puts hardening stores beneath the surface in a flat slice and finds a threshold (the fold) fixed by the geometry and the stores. Both records say nothing is proved for stores round the axis. This piece asks whether stores bring a threshold back round the axis. A numerical check before the work (recorded in the brief) says they do not: with arrivals counted per unit of surface, the least gain at which a lit resting state exists falls in proportion to one over the number of bands, and just above it the lit places are those that cast across to the band nearest A. To prove on the lattice: silence is always a resting state; for any positive gain, a lit resting state exists once the bands are fine enough, with an explicit bound; what leaving out a neighbourhood of A does; and, if within reach, whether the cone with stores in a flat slice at an even split has resting states that are not level (the two-cell case exactly). Candidate encoding; adopts nothing; no way of counting and no scale of arrivals is chosen for the theory.\n\nDone when: the module builds with no gaps and only the three standard axioms, the results are in a conjecture record with their limits (C-058's and C-059's limits corrected to match), and all of it is independently reviewed.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794475449000,
+  "labels": [
+    "theory",
+    "lean",
+    "for-will"
+  ],
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-12 (session e13cf057; alpha-trion for the Lean). Obelisk/StoresRoundTheAxis.lean outside the core build, 158 declarations by scan, no gaps, three standard axioms, rebuilt by the session; check_proofs.py passes on a clean archive of 942a2885. Record theory/conjectures/C-061; limits of C-059 and C-058, the panel brief, the dependency-order page and STATUS updated. Commits ed22ed68 (brief and pre-brief check), 83583e16, 942a2885 on claude/session-e13cf057-20261111. Proved: silence is a resting state for every patch at every gain; with a store counting arrivals per unit of surface, a lit resting state exists at every gain once the bands are fine enough, and on each lattice the least such gain lies between two bounds of order one over the number of bands; with a store counting the total arriving, or with a neighbourhood of A left out, silence is the only resting state below a gain that does not depend on the number of bands; for the two-cell flat slice, a resting state equal at the corner places is level and one that is not level is strictly ordered. Corrected: the session's pre-brief reading 'stores do not bring a threshold back' holds for the density count only. Not proved: the exact threshold under either count; that the lit state is small away from the column at A; whether non-level resting states exist in the flat slice. Not run: independent review (requested).",
+  "note_reviewed": "REVIEWED 2026-11-12 by starscream at 83583e16 (module rebuilt, axiom report and numerics rerun; nothing vacuous; the two proved bounds consistent on every lattice): pass with changes, findings 135 to 139, none blocking. Corrected in bb897aef. RECHECKED 2026-11-12 at bb897aef: pass, findings 135 to 139 closed, nothing unproved introduced. records/runs/20261111-formal-edition/review.md.",
+  "note_started": "STARTED 2026-11-12 by session e13cf057 (alpha-trion as subagent). Brief and pre-brief numerical check committed in ed22ed68.",
+  "num": 175,
+  "owner": "alpha-trion (for session e13cf057)",
+  "priority": "p1",
+  "refs": [
+    "#172",
+    "#173",
+    "#166",
+    "theory/conjectures/C-058",
+    "theory/conjectures/C-059",
+    "theory/conjectures/C-052",
+    "records/runs/20261112-stores-round-the-axis/"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Stores round the axis: silence stays a resting state but the fold falls as the surface is divided (Lean)",
+  "updatedAt": 1794514876369
+}

@@ -1,0 +1,32 @@
+# tracker #104 step 0 (ratchet): verification output for SETUP.md, 2026-10-29
+2026-10-29T19:51:48Z
+...........................................................s. [ 25%]
+.....s................F........................................ [ 51%]
+........................................................................ [ 81%]
+.............................................          [100%]
+=================================== FAILURES ===================================
+_____ InstalledWindowTests.test_console_example_writes_a_synthetic_reading _____
+
+self = <test_installed.InstalledWindowTests testMethod=test_console_example_writes_a_synthetic_reading>
+
+    def test_console_example_writes_a_synthetic_reading(self):
+        executable = Path(sys.executable).parent / ("obelisk.exe" if os.name == "nt" else "obelisk")
+        with tempfile.TemporaryDirectory() as directory:
+            destination = Path(directory) / "result.json"
+            result = subprocess.run(
+                [str(executable), "window", "--example", "--output", str(destination)],
+                cwd=directory, capture_output=True, text=True, check=False,
+            )
+>           self.assertEqual(result.returncode, 0, result.stderr)
+E           AssertionError: 1 != 0 : {
+E             "status": "invalid",
+E             "errors": [
+E               "Cannot read or write the window file: No such file or directory"
+E             ]
+E           }
+
+package/tests/test_installed.py:112: AssertionError
+=========================== short test summary info ============================
+FAILED package/tests/test_installed.py::InstalledWindowTests::test_console_example_writes_a_synthetic_reading
+1 failed, 238 passed, 2 skipped, 38 subtests passed in 42.49s
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=package/src ~/.venvs/obelisk/bin/python   40.71s user 1.42s system 98% cpu 42.686 total

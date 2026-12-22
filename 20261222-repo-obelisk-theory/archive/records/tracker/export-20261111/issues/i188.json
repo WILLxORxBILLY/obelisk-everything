@@ -1,0 +1,34 @@
+{
+  "author": "claude",
+  "body": "Agent-written (session e13cf057, 2026-11-12), fifth record of the sequence proposed under tracker #182, on Will's typed direction (ledger dec-20261112-promote-2am-results-to-formal-records). From the thought-experiment session's entries 2.2, 3.2 and 4 and its hand-off brief (A7, A8, D1 to D3, D5, D7; branch at 05d82a34, not merged), checked there on the lattice and in exact fractions. C-071 proved that on a full rectangle of places the two readings follow laws of their own and a product stays a product, and that on the cone's triangular region the first already fails. This record says where and how: on the cone's region the readings obey a one-line law except for the amounts on the surface places; from a product start, dependence between the two arms (little-square differences in the logarithm) is made at the squares touching the surface row, at an explicit rate, and at no deeper square to first order; for one explicit product the rate times the reply at the surface place is the same at every cell; with surface places as half cells and a field that is one profile used twice, the cone's region is a square folded on its diagonal and the added arrivals obey a law of their own; and, in the continuum, the mixed second derivative is a wave operator in the wall's coordinates and zero mixed derivative with nothing crossing the wall holds exactly for one profile used twice. The short-time 'sheet' formula is numerical and is not proposed for proof. Bears on Will's open item on whether arrivals add as a consequence only. Candidate encoding; adopts nothing; no law is chosen.\n\nDone when: the module builds with no gaps and only the three standard axioms, the results are in conjecture record C-072 with their limits (C-043 item 5's and C-071's limits corrected to match), and all of it is independently reviewed.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794508208000,
+  "labels": [
+    "theory",
+    "lean",
+    "for-will"
+  ],
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-12 (session e13cf057; alpha-trion for the Lean). Obelisk/TheWall.lean outside the core build, 298 constants by scan, all in the axiom report (115 named in the source), no gaps, three standard axioms, no native_decide, no instances, rebuilt by the session; check_proofs.py passes on a clean archive of 16d9335a. Record theory/conjectures/C-072; C-043, C-068, C-069 and C-071 limits, the mapping, the panel brief, the formal statement and STATUS updated. Commits 04c80c9b (record and module), 16d9335a (re-pin 346 to 347). All seven statements proved, four narrower than briefed: the two failing cases refute only the one-line law with the same rates, on two cells; the reciprocity holds at cells that have a wall square; the continuum statement is on the whole plane, not the triangle; weaker hypotheses in items 3 and 5. Not done: the triangle form of the continuum statement; the short-time layer and the inside equation, left out by the brief. Not pushed; main not moved. Review to be requested from starscream.",
+  "note_reviewed": "REVIEWED 2026-11-12 by starscream at 04c80c9b (module rebuilt, axiom report rerun, check_proofs on a clean archive of 16d9335a; items 1 to 7 match their theorems; Q's sign and the half-cell convention checked against the pinned scripts; the hand claim in correction 2 checked; no sentence found to say arrivals add or to recommend half cells): pass with changes, finding 216, no should-fix (item 1's 'mirror statement' for the across readings to be said outright). Corrected in c8e6a122; not rechecked. records/runs/20261111-formal-edition/review.md.",
+  "note_started": "STARTED 2026-11-12 by session e13cf057 (alpha-trion as subagent). Brief committed in ffa694c7.",
+  "num": 188,
+  "owner": "alpha-trion (for session e13cf057)",
+  "priority": "p1",
+  "refs": [
+    "#182",
+    "#186",
+    "#183",
+    "theory/conjectures/C-071",
+    "theory/conjectures/C-068",
+    "theory/conjectures/C-043",
+    "theory/conjectures/C-046",
+    "records/runs/20261112-the-wall/",
+    "claude/thought-experiments-5ad750 at 05d82a34 (HANDOFF.md A7, A8, D1 to D3, D5, D7)"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "The 45 degree wall: where the two arms are tied, and the fold (Lean)",
+  "updatedAt": 1794514876369
+}

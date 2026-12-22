@@ -1,0 +1,32 @@
+{
+  "author": "claude",
+  "body": "Agent-written (session e13cf057, 2026-11-11), on Will's typed direction to advance the theory formally from the research on geometry, dynamics, fields and energy. Two parts. (1) Lean: the results of the physics session's exact core that are stated as proved there only by scratch proof are proved in Lean, in modules outside the core build, each a candidate that adopts nothing; false statements corrected and said so. (2) One formal statement of the theory in dependency order, each item marked as his ruling, approved text, his statement, proved in Lean, derived but not in Lean, hypothesis with its test, or open.\n\nDone when: the Lean modules build with no gaps and only the three standard axioms, the formal statement is written and independently reviewed, and both have been given to Will.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794440258000,
+  "labels": [
+    "theory",
+    "lean",
+    "for-will"
+  ],
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FIRST PART FINISHED 2026-11-11 (session e13cf057; alpha-trion for the Lean). Five Lean modules outside the core build (CastGeometry, MediumWalk, SurfaceLoop, InteriorStore, WaveOnLattice), no gaps, only the three standard axioms; eight conjecture records theory/conjectures/C-040 to C-047. Several scratch statements from the physics session were false as written and are corrected in the proving. Commits 597c773d, 49b1d6c8, fffaf67c, 55dda469, 212e7b66, 55398b41, 11f84a63 on claude/session-e13cf057-20261111. Not pushed; main not moved. The claims statement check shows 71 differences (register not rebuilt).",
+  "note_finished_2": "SECOND PART FINISHED 2026-11-12 (session e13cf057; alpha-trion for the Lean). Two more modules outside the core build, no gaps, three standard axioms, built locally: FieldWave (147 declarations) and CoupledMemory (112). Records theory/conjectures/C-048 and C-049; C-045 item 3 updated. Commits 648293b2, 55092362, 13bbce4b, 8ee78de7, d1307b69 on claude/session-e13cf057-20261111. Not run: no rebuild of the claims register (statement check now 73 differences, the known limit, tracker #48). Not proved: that runs exist or converge in general; full basins in C-049.",
+  "note_finished_3": "FORMAL STATEMENT WRITTEN 2026-11-12: records/runs/20261111-formal-edition/FORMAL-STATEMENT.md (commits 72c5209d, a598562a). Both parts of this issue are now written and reviewed. Still open because nothing is on main and the last corrections are not rechecked.",
+  "note_reviewed": "REVIEWED 2026-11-11 by starscream at 49b1d6c8: pass with changes, 18 findings, none in the Lean (all five modules rebuilt by the reviewer). Recheck at fffaf67c: pass with changes, one new finding, fixed in 55dda469. Three later limit lines (212e7b66, 55398b41, 11f84a63), raised by the nested research session, are not reviewed. records/runs/20261111-formal-edition/review.md.",
+  "note_reviewed_2": "REVIEWED 2026-11-12 by starscream. At 55092362: findings 20 to 29, corrected in 13bbce4b; recheck of 13bbce4b: pass, 20 to 28 closed, nothing new introduced. At 8ee78de7 (C-049, CoupledMemory rebuilt by the reviewer): pass with changes, findings 30 to 38, two required (an unproved sentence on slow forcing; 'memory needs hardening' limited to patches that do not soften), corrected in bf5a0593. At 72c5209d (FORMAL-STATEMENT.md, the theory in dependency order): pass with changes, findings 39 to 46, every quotation verbatim, no standing overstated; corrected in a598562a. The corrections in bf5a0593 and a598562a are not rechecked. records/runs/20261111-formal-edition/review.md.",
+  "note_reviewed_3": "RECHECK 2026-11-12 by starscream of bf5a0593 and a598562a: pass, findings 30 to 46 all closed, no new error introduced.",
+  "note_started": "STARTED 2026-11-11 by session e13cf057.",
+  "note_started_2": "STARTED 2026-11-11, second part: a two-heading walk whose turning a field can bias (FieldWave), the memory example of a hardening patch with an answering place (CoupledMemory), both in Lean; then their records and a panel brief.",
+  "num": 160,
+  "owner": "alpha-trion (for session e13cf057)",
+  "priority": "p1",
+  "refs": [
+    "records/runs/20261111-formal-edition/",
+    "records/runs/20261111-surface-rule-change/input/handover/swarm/assemble/THEORY-CANDIDATE.md"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Formal edition of 2026-11-11: geometry, medium, surface, loop and interior proved in Lean and written as one formal statement",
+  "updatedAt": 1794514876369
+}

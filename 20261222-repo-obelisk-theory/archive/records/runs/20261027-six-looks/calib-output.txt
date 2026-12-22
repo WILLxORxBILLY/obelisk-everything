@@ -1,0 +1,53 @@
+six78 (tracker #78) mode calib; HEAD 9855d0436bb697a25560aedbf29f9e2f1a2ef480; predictions.md sha256 MISSING; predictions last committed: NOT COMMITTED; cwd /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-2-a53011/b67dc251-92ac-49b1-9f8f-82141317363a/scratchpad/six78/calib
+interpreter /Library/Developer/CommandLineTools/usr/bin/python3 3.9.6 flags isolated=1; this file blob b86be7e3a3ab6ce5c3326803366c1862bc59142b
+frozen thresholds: A4 TAU_B None TAU_C None; A6 TAU_B None TAU_C None; R4 (#76) TAU_B 16.769278727174427 TAU_C 3.820551696331936
+  import records/runs/20261027-settler-test/settler76.py blob 640c9795fb425b984e25216de320470b060d1588
+  import records/runs/20261027-mixed-populations/mixed74.py blob b297c4d9e4af06fa4ba872f4caddce60eb0f0f02
+  import records/runs/20261027-real-motion-scope-v2/pilot64.py blob e63ac53fca35d00d8c75af62c1854eb3eb9af78c
+  import records/runs/20261027-own-target-pilot/own_target_pilot.py blob ba380d1b36597c4e6c73a0b846aa758fb7513206
+  import records/runs/20261027-real-motion-scope/timescale_check.py blob c41f3545b27d62b52f97290bc51b33a611c6f227
+  import records/runs/20261027-real-motion-scope/timescale_check_v2.py blob 28691f0bb1d4f8a00da7df15c26862e8ad62b0e3
+  import records/runs/20261027-real-motion-scope/timescale_check_v4.py blob fd4496149fce70a0eb6b466e3c87baa76384e7bc
+  import records/runs/20261024-ident-protocol/lik.py blob c94086e7cf8a2196a26cf44cfcc3c88862ce0fd0
+  import records/runs/20261023-flow-tent-default/_load.py blob c7c55fb3b956792e51e3cbd7e2a3cfd1c32e5fab
+  package/src/obelisk/flow.py blob e95d53385ea6eb571e0125c9be2942e166bf2432
+  package/src/obelisk/regions.py blob 6fff659ebe704bba39d8c3894413a87f3fdc4867
+  package/src/obelisk/polar.py blob d218bc27c52077b4583e5d2f60982eb0e2dce29e
+  package/src/obelisk/cells.py blob d38ca69ad3b97061ff13a48ad431b359b4fdc794
+  package/src/obelisk/geometry.py blob bfa15e79a74705b54721d3e7c8393cfcbe3d05da
+  package/src/obelisk/worlds/flow_world.py blob f2e499c779e52bb0fc5468ef9b4da5a608c118cf
+  obelisk.flow resolves to /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/package/src/obelisk/flow.py
+  modules loaded from: settler76 records/runs/20261027-settler-test/settler76.py; mixed74 records/runs/20261027-mixed-populations/mixed74.py; pilot64 records/runs/20261027-real-motion-scope-v2/pilot64.py; own_target_pilot records/runs/20261027-own-target-pilot/own_target_pilot.py; timescale_check records/runs/20261027-real-motion-scope/timescale_check.py; timescale_check_v2 records/runs/20261027-real-motion-scope/timescale_check_v2.py; lik records/runs/20261024-ident-protocol/lik.py
+  sector grid /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/records/runs/20261027-ident-test-v5/work/sector_cache.json git hash-object 5ec09901ab5199ccddd8946c2c515a40c839dfb9
+  uncommitted in the inputs and the run folder: ?? records/runs/20261027-six-looks/six78.py
+calibration stands 4000 (keys cx78, (410000, 414000)), wall 444 s; gen6 first four records equal pilot64.gen_job's on 200 of 200 checked stands
+
+4 looks (3 windows):
+  db tent: passing 1253; 2.5% threshold 11.8843; quantiles 10/50/90/97.5/99% -1.386 1.728 6.981 11.849 15.159
+  db sector: passing 1635; 2.5% threshold 16.7331; quantiles 10/50/90/97.5/99% -0.118 3.003 9.843 16.431 20.202
+  db sweep: passing 3869; 2.5% threshold 15.6635; quantiles 10/50/90/97.5/99% -3.653 1.560 9.224 15.658 20.285
+  dc tent: passing 1253; 2.5% threshold 2.0945; quantiles 10/50/90/97.5/99% 0.000 0.000 0.894 2.082 3.138
+  dc sector: passing 1635; 2.5% threshold 4.2072; quantiles 10/50/90/97.5/99% 0.000 0.038 1.845 4.138 6.208
+  dc sweep: passing 3869; 2.5% threshold 1.9843; quantiles 10/50/90/97.5/99% 0.000 0.000 0.785 1.975 3.171
+  FROZEN CANDIDATES (4 looks): TAU_B = 16.73308162056434  TAU_C = 4.207209857690824
+  [recalibrated] tent: passing 1253 (all windows kept 962); above TAU_B 7, above TAU_C 6, either 11 (0.9%)
+  [recalibrated] sector: passing 1635 (all windows kept 1632); above TAU_B 40, above TAU_C 40, either 76 (4.6%)
+  [recalibrated] sweep: passing 3869 (all windows kept 2754); above TAU_B 74, above TAU_C 26, either 92 (2.4%)
+  [#76's frozen] tent: passing 1253 (all windows kept 962); above TAU_B 7, above TAU_C 7, either 12 (1.0%)
+  [#76's frozen] sector: passing 1635 (all windows kept 1632); above TAU_B 40, above TAU_C 53, either 89 (5.4%)
+  [#76's frozen] sweep: passing 3869 (all windows kept 2754); above TAU_B 74, above TAU_C 30, either 94 (2.4%)
+
+6 looks (5 windows):
+  db tent: passing 2661; 2.5% threshold 10.3925; quantiles 10/50/90/97.5/99% -3.172 1.427 6.116 10.361 13.335
+  db sector: passing 2636; 2.5% threshold 14.9975; quantiles 10/50/90/97.5/99% -0.623 3.025 8.863 14.952 18.830
+  db sweep: passing 3984; 2.5% threshold 15.7864; quantiles 10/50/90/97.5/99% -5.111 1.446 9.281 15.760 20.854
+  dc tent: passing 2661; 2.5% threshold 1.5464; quantiles 10/50/90/97.5/99% 0.000 0.000 0.638 1.536 2.317
+  dc sector: passing 2636; 2.5% threshold 3.0128; quantiles 10/50/90/97.5/99% 0.000 0.000 1.192 2.929 4.599
+  dc sweep: passing 3984; 2.5% threshold 1.7220; quantiles 10/50/90/97.5/99% 0.000 0.000 0.619 1.718 2.854
+  FROZEN CANDIDATES (6 looks): TAU_B = 15.786445244806352  TAU_C = 3.01280408190544
+  [recalibrated] tent: passing 2661 (all windows kept 1304); above TAU_B 10, above TAU_C 16, either 25 (0.9%)
+  [recalibrated] sector: passing 2636 (all windows kept 2446); above TAU_B 50, above TAU_C 65, either 110 (4.2%)
+  [recalibrated] sweep: passing 3984 (all windows kept 1180); above TAU_B 99, above TAU_C 35, either 125 (3.1%)
+
+passing at both look counts {'tent': 1251, 'sector': 1634, 'sweep': 3867}; at four only {'tent': 2, 'sector': 1, 'sweep': 2}; at six only {'tent': 1410, 'sector': 1002, 'sweep': 117}
+calib wall 444.2 s

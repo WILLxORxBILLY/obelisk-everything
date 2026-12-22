@@ -1,0 +1,28 @@
+{
+  "author": "claude",
+  "body": "On Will's pasted direction of 2026-11-13 UTC (same ledger row as #198), after #198 to #200 land. Draft, as proposals only: (a) a candidate record in which an arrival that is sent back still leaves a fraction of its energy, or wear, in the store, so that the surface statement in energy (W-095) and tests that count arrivals can be set side by side; (b) a candidate record in which the share sent back depends jointly on the store and on the arrival's rate or kind. Each is an encoding stated for what it would predict and how it could be told from the existing store laws; neither is a law put forward for choice, and neither gives a meaning to anything Will is holding. Proposals are documents; no Lean and no record is written under this issue.\n\nDone when: both drafts are in a run folder with, for each, the picture, the exact statements that would be proved, the test that would tell it apart, and what in C-040 to C-075 it touches; reviewed; shown to Will. Opening either as a record is a separate issue on his word.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794529600000,
+  "labels": [
+    "research",
+    "for-will"
+  ],
+  "note_closed": "2026-11-13: CLOSED with the merge: main fast-forwarded ed6ac21c -> 0340fabd (this session's branch claude/session-e13cf057-20261111, 21 commits) and pushed to GitHub (the neworigin remote, obelisk-theory, a private repository) on Will's pasted direction \"Run the final check suite (`make check` / document & research checks), fast-forward merge this branch onto `main`, and push `main` to origin.\" (ledger dec-20261113-open-arrival-share-merge-and-push-pasted; a paste). Before the merge: reproduce.sh rebuilt all 71 modules outside the core build and ran every axiom report, only the three standard axioms, nothing downloaded; check_proofs and check_docs passed in a fresh clone of 0340fabd; the research check passed in the clone and the working tree; make check passed in the working tree after the one-file size exemption on his answer \"Exempt that one file\" (ledger row 320). The statement check still fails with its known differences (tracker #48). The merge adopts nothing.",
+  "note_filed": "Filed 2026-11-13 UTC by session e13cf057; not started until #198 to #200 land.",
+  "note_finished": "FINISHED 2026-11-13 UTC (session e13cf057): records/runs/20261113-surface-store-hooks/PROPOSALS.md with brief.md and worked examples in exact fractions (numerics/hooks_check.py, .log). Proposal A: a sent-back arrival leaves a fraction beta of what it carried in the store; it is C-045 item 2 with every share multiplied by 1 - beta; arrivals kept at rest are then not monotone in the arrival rate and end at nothing, which no store law on file allows; beta can be estimated only from a history test with a known starting store. Proposal B: a share that depends on the arrival rate (a fixed capacity becomes a member; the share can jump when the rate steps) or on the arrival's kind (the pooled share depends on the mix; pooled counts can read hardening as softening; memory can depend on what arrives). Proposals only: no record opened, no Lean, nothing adopted; neither is a law put forward for choice; whether the ledger is read in energy, in arrivals or in both is left as Will's. Commits 00bbca02 (first draft), 529d214f (revised after review). Shown to Will in the session's report. Not on main, not pushed.",
+  "note_reviewed": "REVIEWED 2026-11-13 by starscream at 00bbca02 (records/runs/20261113-surface-store-hooks/review.md; the worked examples rerun byte-identical, every quoted number checked by hand, four probes of its own): both pass with changes, findings P1 to P18. Three statements of proposal A were false as worded: 'rises and then falls' (a share with a flat middle stretch gives two falls), 'a fixed capacity is not a limit of this family' (between rates close enough the rise can still be made as small as one likes), and 'every statement of C-076 holds' (only its universal statements carry over). Three sentences leaned on one answer to Will's question about energy or arrivals, and one bullet paired the proposal with the rain test's result; all removed or reworded. For B: the step test is valid only for one patch under one kind of arrival and within what a reading interval can resolve; 'rests alone cannot' holds only at finite precision; two observations were carried past their read depth. Corrected in 529d214f in the reviewer's accepted wording; not rechecked.",
+  "note_started": "STARTED 2026-11-13 UTC by session e13cf057, after #198 to #200 landed.",
+  "num": 201,
+  "owner": "session e13cf057",
+  "priority": "p2",
+  "refs": [
+    197,
+    198,
+    200
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Draft two candidate record proposals from the measurement hand-over: a sent-back arrival that still leaves something in the store; a share sent back that depends on the arrival as well as the store",
+  "updatedAt": 1794536600000
+}

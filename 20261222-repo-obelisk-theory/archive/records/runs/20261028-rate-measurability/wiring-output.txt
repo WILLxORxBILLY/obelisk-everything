@@ -1,0 +1,379 @@
+rate89 (tracker #89) mode run (WIRING TEST, keys sw89); HEAD 33efc1eea1d90aad7f078374b59c702bec5fe9a3; predictions.md sha256 MISSING; predictions last committed: NOT COMMITTED; cwd /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-2-a53011/b67dc251-92ac-49b1-9f8f-82141317363a/scratchpad/q89/wiring3
+interpreter /Library/Developer/CommandLineTools/usr/bin/python3 3.9.6 flags isolated=1; this file blob 9e0d78e3f07c18e3e8c90c265254864b6f1c276d
+  arm E4L   E4   framing look   r_w (1.0, 1.0, 1.0) span 3.0000 intervals; days (7, 7, 7); assumed intervals per week at pace 1 1.0000 (stand-in, reporting only)
+  arm E4W   E4   framing writer r_w (1.666667, 1.666667, 1.666667) span 5.0000 intervals; days (7, 7, 7); assumed intervals per week at pace 1 1.6667 (stand-in, reporting only)
+  arm E5L   E5   framing look   r_w (1.0, 1.0, 1.0, 1.0) span 4.0000 intervals; days (7, 7, 7, 7); assumed intervals per week at pace 1 1.0000 (stand-in, reporting only)
+  arm E5W   E5   framing writer r_w (1.25, 1.25, 1.25, 1.25) span 5.0000 intervals; days (7, 7, 7, 7); assumed intervals per week at pace 1 1.2500 (stand-in, reporting only)
+  arm E6    E6   framing both   r_w (1.0, 1.0, 1.0, 1.0, 1.0) span 5.0000 intervals; days (7, 7, 7, 7, 7); assumed intervals per week at pace 1 1.0000 (stand-in, reporting only)
+  arm H6    H6   framing both   r_w (1.923077, 2.051282, 0.512821, 0.128205, 0.384615) span 5.0000 intervals; days (15, 16, 4, 1, 3); assumed intervals per week at pace 1 0.8974 (stand-in, reporting only)
+  arm B5L   B5   framing look   r_w (0.5, 1.5, 1.5, 0.5) span 4.0000 intervals; days (1, 3, 3, 1); assumed intervals per week at pace 1 3.5000 (stand-in, reporting only)
+  arm B5W   B5   framing writer r_w (0.055556, 0.166667, 0.166667, 0.055556) span 0.4444 intervals; days (1, 3, 3, 1); assumed intervals per week at pace 1 0.3889 (stand-in, reporting only)
+  arm T50L  T50  framing look   r_w (0.75, 1.5, 0.75) span 3.0000 intervals; days (1, 2, 1); assumed intervals per week at pace 1 5.2500 (stand-in, reporting only)
+  arm T50W  T50  framing writer r_w (1.25, 2.5, 1.25) span 5.0000 intervals; days (7, 14, 7); assumed intervals per week at pace 1 1.2500 (stand-in, reporting only)
+  arm T50H  T50  framing writer r_w (0.15625, 0.3125, 0.15625) span 0.6250 intervals; days (1, 2, 1); assumed intervals per week at pace 1 1.0938 (stand-in, reporting only)
+  arm T57L  T57  framing look   r_w (1.698413, 0.015873, 1.285714) span 3.0000 intervals; days (107, 1, 81); assumed intervals per week at pace 1 0.1111 (stand-in, reporting only)
+  arm T57W  T57  framing writer r_w (2.830688, 0.026455, 2.142857) span 5.0000 intervals; days (107, 1, 81); assumed intervals per week at pace 1 0.1852 (stand-in, reporting only)
+  import records/runs/20261028-counted-calendars/counted87.py blob 328af7141a6cb40c16ff90256d9e49f8c5f8e9fa
+  import records/runs/20261027-uneven-spacing/uneven82.py blob 4be775f519206ec9bc95eebf6ac84569d593453b
+  import records/runs/20261027-six-looks/six78.py blob f587a66bbb7be58e451de5cb3a9bf53b3d6a56d1
+  import records/runs/20261027-settler-test/settler76.py blob 640c9795fb425b984e25216de320470b060d1588
+  import records/runs/20261027-mixed-populations/mixed74.py blob b297c4d9e4af06fa4ba872f4caddce60eb0f0f02
+  import records/runs/20261027-real-motion-scope-v2/pilot64.py blob e63ac53fca35d00d8c75af62c1854eb3eb9af78c
+  import records/runs/20261027-own-target-pilot/own_target_pilot.py blob ba380d1b36597c4e6c73a0b846aa758fb7513206
+  import records/runs/20261027-real-motion-scope/timescale_check.py blob c41f3545b27d62b52f97290bc51b33a611c6f227
+  import records/runs/20261027-real-motion-scope/timescale_check_v2.py blob 28691f0bb1d4f8a00da7df15c26862e8ad62b0e3
+  import records/runs/20261027-real-motion-scope/timescale_check_v3.py blob d658c11e23a80c981d7398fc9dce6fda191600b7
+  import records/runs/20261027-real-motion-scope/timescale_check_v4.py blob fd4496149fce70a0eb6b466e3c87baa76384e7bc
+  import records/runs/20261024-ident-protocol/lik.py blob c94086e7cf8a2196a26cf44cfcc3c88862ce0fd0
+  import records/runs/20261023-flow-tent-default/_load.py blob c7c55fb3b956792e51e3cbd7e2a3cfd1c32e5fab
+  package/src/obelisk/flow.py blob e95d53385ea6eb571e0125c9be2942e166bf2432
+  package/src/obelisk/regions.py blob 6fff659ebe704bba39d8c3894413a87f3fdc4867
+  package/src/obelisk/polar.py blob d218bc27c52077b4583e5d2f60982eb0e2dce29e
+  package/src/obelisk/cells.py blob d38ca69ad3b97061ff13a48ad431b359b4fdc794
+  package/src/obelisk/geometry.py blob bfa15e79a74705b54721d3e7c8393cfcbe3d05da
+  package/src/obelisk/worlds/flow_world.py blob f2e499c779e52bb0fc5468ef9b4da5a608c118cf
+  obelisk.flow resolves to /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/package/src/obelisk/flow.py
+  modules loaded from: counted87 records/runs/20261028-counted-calendars/counted87.py; uneven82 records/runs/20261027-uneven-spacing/uneven82.py; six78 records/runs/20261027-six-looks/six78.py; settler76 records/runs/20261027-settler-test/settler76.py; mixed74 records/runs/20261027-mixed-populations/mixed74.py; pilot64 records/runs/20261027-real-motion-scope-v2/pilot64.py; own_target_pilot records/runs/20261027-own-target-pilot/own_target_pilot.py; timescale_check records/runs/20261027-real-motion-scope/timescale_check.py; timescale_check_v2 records/runs/20261027-real-motion-scope/timescale_check_v2.py; timescale_check_v3 records/runs/20261027-real-motion-scope/timescale_check_v3.py; timescale_check_v4 records/runs/20261027-real-motion-scope/timescale_check_v4.py; lik records/runs/20261024-ident-protocol/lik.py; _load records/runs/20261023-flow-tent-default/_load.py
+  sector grid /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/records/runs/20261027-ident-test-v5/work/sector_cache.json git hash-object 5ec09901ab5199ccddd8946c2c515a40c839dfb9
+  gate C references: stands87.json blob 6cd562c366e5ec26726a4b08c4e30b389bce5ec4; stands82.json blob b48c5388c3f73326399f969d5c875f9d32f7c00e
+  uncommitted in the inputs and the run folder: ?? records/runs/20261028-rate-measurability/
+  self-test: V1 perfect under the tent and the sweep, half under the sector: NOT PINNED (required NOT PINNED)
+  self-test: V1 perfect under every drawing: PINNED (required PINNED)
+  self-test: V1 one drawing with 49 passing stands: UNDECIDABLE (required UNDECIDABLE)
+  self-test: V1 within 25% but not 10%: NOT PINNED (required NOT PINNED)
+  self-test: V2 every pair equal: drawing-free (required drawing-free)
+  self-test: V2 one pair off by a factor 1.65: drawing-dependent (required drawing-dependent)
+  self-test: V2 one pair at 15%: partly (required partly)
+  self-test: V3 one truth 10 points worse: costs (required costs)
+  self-test: V3 every truth within 5 points: costs nothing (required costs nothing)
+  self-test: V3 nine named under one truth: UNDECIDABLE (required UNDECIDABLE)
+  self-test: V4 two truths pinned, one at 80%: NOT PINNED (required NOT PINNED)
+  self-test: V4 14 groups under one truth: UNDECIDABLE (required UNDECIDABLE)
+  self-test: V4 15 groups under every truth, all within: PINNED (required PINNED)
+  self-test: item 39: every real calendar measurable: SUPPORTED (required SUPPORTED)
+  self-test: item 39: pinned only under one framing of the burst: MP pooled only (assumes a shared pace) (required MP pooled only (assumes a shared pace))
+  self-test: item 39: pooled only, and drawing-dependent: MPd pooled only (assumes a shared pace) and per drawing only (required MPd pooled only (assumes a shared pace) and per drawing only)
+  self-test: item 39: pinned everywhere but drawing-dependent everywhere: NOT SUPPORTED (Md) (required NOT SUPPORTED (Md))
+  self-test: item 39: perfect under the sweep only (V1 fails per truth): NOT SUPPORTED (not) (required NOT SUPPORTED (not))
+  rule self-test: perfect, every truth named: counts=True (required True)
+  rule self-test: always names the sweep: counts=False (required False)
+  rule self-test: tent-sweep perfect, tent-sector at chance: counts=False (required False)
+  rule self-test: tent rarely named, never wrong when named: counts=False (required False)
+  rule self-test: 3 of 50 wrong under one truth (6%): counts=False (required False)
+  rule self-test: 2 of 40 named wrong (5%, upper 16.9%): counts=False (required False)
+  rule self-test: 1 of 50 wrong under each truth: counts=True (required True)
+  self-test: only ratios matter: the KF table at 2 r_w is the table at r_w shifted 32 points (max diff <= 1e-12): True (required True)
+    (max difference 0)
+  self-test: KS is the subset of KF at every 8th point; KP every 2nd: (0, 352, 0.015625, 32.0) (required (0, 352, 0.015625, 32.0))
+gate 1 (self-tests): PASS
+gate C (12 of 12 stands, 9.5 s): #87's E4, E5, E6, B5, T50, T57; #82's E6, H6; #78's E4, E6 (six78.cal_job live), honest movers, bit for bit: PASS
+[stage] block A: stands 1400000..1400039, 76.1 s wall (process +86 s)
+[stage] block B: stands 1400040..1400079, 85.8 s wall (process +172 s)
+gate 3 held on every stand; gate 4 (scoreU and mergedU identities) on 4 stands (468 cells): PASS
+stands 80; tallies 0.5 s; status complete
+
+(1) RECOVERED PACE, right drawing, refined grid KF, passing stands (spread population): n / median ln(k/pace) [10th, 90th] / % within 10% / % within 25% / % on a plateau; KS within 25% and KF within 25% over every kept stand beside
+  blur 0.01
+    E4L   V1 10% UNDECIDABLE 25% UNDECIDABLE (named drawing: 25% UNDECIDABLE) | tent: 32 -0.00 [-0.03, +0.03] 94/100 pl 0 (KS 100; kept 100) | sector: 39 -0.01 [-0.05, +0.04] 100/100 pl 0 (KS 100; kept 100) | sweep: 80 -0.00 [-0.04, +0.03] 95/99 pl 0 (KS 99; kept 99)
+    E4W   V1 10% PINNED      25% PINNED      (named drawing: 25% NOT PINNED ) | tent: 58 -0.00 [-0.04, +0.03] 93/98 pl 0 (KS 98; kept 99) | sector: 60 -0.01 [-0.04, +0.05] 98/100 pl 0 (KS 100; kept 100) | sweep: 80 -0.01 [-0.05, +0.03] 90/95 pl 5 (KS 94; kept 95)
+    E5L   V1 10% UNDECIDABLE 25% UNDECIDABLE (named drawing: 25% UNDECIDABLE) | tent: 45 -0.00 [-0.03, +0.03] 93/100 pl 0 (KS 100; kept 100) | sector: 47 -0.01 [-0.04, +0.04] 100/100 pl 0 (KS 100; kept 100) | sweep: 80 -0.00 [-0.04, +0.03] 95/99 pl 0 (KS 99; kept 99)
+    E5W   V1 10% PINNED      25% PINNED      (named drawing: 25% NOT PINNED ) | tent: 55 +0.00 [-0.04, +0.03] 95/100 pl 0 (KS 100; kept 100) | sector: 56 -0.00 [-0.04, +0.06] 100/100 pl 0 (KS 100; kept 100) | sweep: 80 -0.00 [-0.04, +0.03] 94/99 pl 0 (KS 98; kept 99)
+    E6    V1 10% PINNED      25% PINNED      (named drawing: 25% NOT PINNED ) | tent: 55 -0.00 [-0.02, +0.03] 95/100 pl 0 (KS 100; kept 100) | sector: 56 -0.00 [-0.04, +0.05] 100/100 pl 0 (KS 100; kept 100) | sweep: 80 -0.00 [-0.04, +0.03] 95/99 pl 0 (KS 99; kept 99)
+    H6    V1 10% NOT PINNED  25% PINNED      (named drawing: 25% NOT PINNED ) | tent: 52 -0.00 [-0.03, +0.03] 94/100 pl 0 (KS 98; kept 99) | sector: 55 -0.00 [-0.04, +0.05] 98/100 pl 0 (KS 100; kept 100) | sweep: 80 -0.01 [-0.08, +0.03] 89/94 pl 6 (KS 94; kept 94)
+    B5L   V1 10% UNDECIDABLE 25% UNDECIDABLE (named drawing: 25% UNDECIDABLE) | tent: 39 +0.00 [-0.05, +0.05] 92/100 pl 0 (KS 100; kept 100) | sector: 44 -0.01 [-0.05, +0.03] 98/100 pl 0 (KS 100; kept 100) | sweep: 80 -0.00 [-0.06, +0.04] 91/99 pl 0 (KS 99; kept 99)
+    B5W   V1 10% UNDECIDABLE 25% UNDECIDABLE (named drawing: 25% UNDECIDABLE) | tent: none | sector: none | sweep: none
+    T50L  V1 10% UNDECIDABLE 25% UNDECIDABLE (named drawing: 25% UNDECIDABLE) | tent: 27 +0.00 [-0.03, +0.06] 89/100 pl 0 (KS 100; kept 100) | sector: 37 -0.01 [-0.04, +0.03] 100/100 pl 0 (KS 100; kept 100) | sweep: 78 -0.00 [-0.05, +0.03] 95/99 pl 0 (KS 99; kept 99)
+    T50W  V1 10% PINNED      25% PINNED      (named drawing: 25% NOT PINNED ) | tent: 55 +0.00 [-0.04, +0.03] 93/98 pl 0 (KS 98; kept 99) | sector: 58 -0.00 [-0.04, +0.05] 98/100 pl 0 (KS 100; kept 100) | sweep: 80 -0.00 [-0.04, +0.03] 92/99 pl 0 (KS 98; kept 99)
+    T50H  V1 10% UNDECIDABLE 25% UNDECIDABLE (named drawing: 25% UNDECIDABLE) | tent: none | sector: none | sweep: 4 +0.02 [+0.00, +0.05] 100/100 pl 0 (KS 100; kept 100)
+    T57L  V1 10% UNDECIDABLE 25% UNDECIDABLE (named drawing: 25% UNDECIDABLE) | tent: 34 -0.00 [-0.07, +0.04] 91/100 pl 0 (KS 100; kept 99) | sector: 39 -0.01 [-0.06, +0.06] 95/100 pl 0 (KS 100; kept 98) | sweep: 80 -0.01 [-0.05, +0.04] 91/95 pl 6 (KS 94; kept 95)
+    T57W  V1 10% NOT PINNED  25% NOT PINNED  (named drawing: 25% NOT PINNED ) | tent: 60 -0.01 [-0.04, +0.04] 90/93 pl 2 (KS 93; kept 95) | sector: 62 +0.00 [-0.05, +0.07] 95/100 pl 0 (KS 100; kept 99) | sweep: 80 -0.02 [-0.47, +0.04] 75/84 pl 14 (KS 86; kept 84)
+  blur 0.03
+    E4L   V1 10% UNDECIDABLE 25% UNDECIDABLE (named drawing: 25% UNDECIDABLE) | tent: 3 +0.03 [+0.02, +0.10] 67/100 pl 0 (KS 100; kept 92) | sector: 6 +0.08 [-0.03, +0.25] 50/67 pl 0 (KS 83; kept 79) | sweep: 49 -0.01 [-0.12, +0.10] 65/98 pl 0 (KS 96; kept 95)
+    E4W   V1 10% UNDECIDABLE 25% UNDECIDABLE (named drawing: 25% UNDECIDABLE) | tent: 30 +0.02 [-0.11, +0.10] 77/97 pl 0 (KS 93; kept 95) | sector: 26 +0.01 [-0.11, +0.12] 73/96 pl 0 (KS 92; kept 88) | sweep: 73 -0.01 [-0.15, +0.13] 60/92 pl 7 (KS 93; kept 90)
+    E5L   V1 10% UNDECIDABLE 25% UNDECIDABLE (named drawing: 25% UNDECIDABLE) | tent: 13 +0.04 [-0.04, +0.10] 77/100 pl 0 (KS 100; kept 94) | sector: 13 +0.05 [-0.02, +0.18] 77/100 pl 0 (KS 100; kept 88) | sweep: 61 -0.01 [-0.15, +0.10] 62/97 pl 0 (KS 95; kept 95)
+    E5W   V1 10% UNDECIDABLE 25% UNDECIDABLE (named drawing: 25% UNDECIDABLE) | tent: 30 +0.00 [-0.11, +0.07] 80/97 pl 0 (KS 97; kept 94) | sector: 24 +0.03 [-0.05, +0.15] 71/100 pl 0 (KS 100; kept 88) | sweep: 72 -0.00 [-0.15, +0.11] 60/96 pl 0 (KS 94; kept 92)
+    E6    V1 10% UNDECIDABLE 25% UNDECIDABLE (named drawing: 25% UNDECIDABLE) | tent: 26 +0.02 [-0.09, +0.10] 77/96 pl 0 (KS 92; kept 96) | sector: 21 +0.03 [-0.03, +0.12] 76/100 pl 0 (KS 100; kept 90) | sweep: 73 -0.01 [-0.15, +0.09] 67/97 pl 0 (KS 95; kept 95)
+    H6    V1 10% UNDECIDABLE 25% UNDECIDABLE (named drawing: 25% UNDECIDABLE) | tent: 23 +0.02 [-0.09, +0.08] 83/100 pl 0 (KS 100; kept 94) | sector: 18 +0.02 [-0.03, +0.12] 78/94 pl 0 (KS 94; kept 89) | sweep: 64 +0.01 [-0.19, +0.15] 56/89 pl 8 (KS 86; kept 88)
+    B5L   V1 10% UNDECIDABLE 25% UNDECIDABLE (named drawing: 25% UNDECIDABLE) | tent: 10 +0.04 [-0.02, +0.16] 60/100 pl 0 (KS 90; kept 99) | sector: 9 +0.06 [-0.00, +0.14] 78/100 pl 0 (KS 100; kept 86) | sweep: 55 -0.02 [-0.14, +0.10] 71/95 pl 0 (KS 91; kept 91)
+    B5W   V1 10% UNDECIDABLE 25% UNDECIDABLE (named drawing: 25% UNDECIDABLE) | tent: none | sector: none | sweep: none
+    T50L  V1 10% UNDECIDABLE 25% UNDECIDABLE (named drawing: 25% UNDECIDABLE) | tent: 1 +0.09 [+0.09, +0.09] 100/100 pl 0 (KS 100; kept 94) | sector: 4 +0.09 [-0.03, +0.20] 50/100 pl 0 (KS 100; kept 85) | sweep: 44 -0.01 [-0.14, +0.11] 70/100 pl 0 (KS 98; kept 91)
+    T50W  V1 10% UNDECIDABLE 25% UNDECIDABLE (named drawing: 25% UNDECIDABLE) | tent: 24 +0.02 [-0.11, +0.11] 62/96 pl 0 (KS 96; kept 91) | sector: 20 +0.02 [-0.05, +0.16] 75/100 pl 0 (KS 100; kept 90) | sweep: 65 +0.01 [-0.16, +0.14] 57/94 pl 0 (KS 92; kept 91)
+    T50H  V1 10% UNDECIDABLE 25% UNDECIDABLE (named drawing: 25% UNDECIDABLE) | tent: none | sector: none | sweep: none
+    T57L  V1 10% UNDECIDABLE 25% UNDECIDABLE (named drawing: 25% UNDECIDABLE) | tent: 5 +0.01 [-0.13, +0.04] 80/100 pl 0 (KS 100; kept 80) | sector: 6 +0.13 [-0.04, +0.30] 33/67 pl 0 (KS 83; kept 64) | sweep: 50 +0.02 [-0.20, +0.15] 58/88 pl 10 (KS 88; kept 90)
+    T57W  V1 10% UNDECIDABLE 25% UNDECIDABLE (named drawing: 25% UNDECIDABLE) | tent: 32 +0.01 [-0.18, +0.12] 62/94 pl 6 (KS 91; kept 92) | sector: 25 +0.01 [-0.16, +0.15] 64/84 pl 0 (KS 84; kept 75) | sweep: 70 -0.02 [-0.50, +0.14] 41/71 pl 23 (KS 69; kept 70)
+
+(2) PACE UNDER A WRONG DRAWING against the right one (KF, passing, spread): median ln(k_Y/k_X), median |.|, % beyond 25%; then the pace under the drawing each stand's own fit names: median ln(k/pace), % within 25%
+  blur 0.01
+    E4L   V2 UNDECIDABLE       | ten>sec +0.30 0.32 69; ten>swe -0.75 0.75 100; sec>ten -0.11 0.24 54; sec>swe -1.06 1.06 100; swe>ten +0.73 0.73 100; swe>sec +0.81 0.81 88 || named: -0.00 84; -0.01 97; -0.00 96
+    E4W   V2 drawing-dependent | ten>sec +0.24 0.37 64; ten>swe -0.76 0.76 100; sec>ten -0.23 0.29 60; sec>swe -1.10 1.10 98; swe>ten +0.65 0.65 100; swe>sec +0.87 0.87 82 || named: -0.00 86; -0.00 98; -0.00 90
+    E5L   V2 UNDECIDABLE       | ten>sec +0.19 0.32 64; ten>swe -0.74 0.74 100; sec>ten -0.17 0.24 53; sec>swe -1.08 1.08 100; swe>ten +0.69 0.69 100; swe>sec +0.81 0.81 86 || named: -0.01 82; -0.01 98; -0.00 96
+    E5W   V2 drawing-dependent | ten>sec +0.17 0.32 64; ten>swe -0.76 0.76 100; sec>ten -0.22 0.28 57; sec>swe -1.12 1.12 100; swe>ten +0.69 0.69 100; swe>sec +0.83 0.83 85 || named: -0.00 85; -0.00 98; +0.00 95
+    E6    V2 drawing-dependent | ten>sec +0.15 0.32 64; ten>swe -0.76 0.76 100; sec>ten -0.21 0.28 59; sec>swe -1.09 1.09 100; swe>ten +0.69 0.69 100; swe>sec +0.80 0.80 84 || named: -0.00 85; +0.00 96; -0.00 96
+    H6    V2 drawing-dependent | ten>sec +0.23 0.35 63; ten>swe -0.71 0.71 100; sec>ten -0.15 0.26 58; sec>swe -1.10 1.10 96; swe>ten +0.63 0.63 100; swe>sec +0.89 0.89 82 || named: -0.01 85; -0.00 95; -0.01 86
+    B5L   V2 UNDECIDABLE       | ten>sec +0.32 0.35 69; ten>swe -0.69 0.69 100; sec>ten -0.22 0.24 59; sec>swe -1.09 1.09 100; swe>ten +0.69 0.69 100; swe>sec +0.81 0.81 85 || named: +0.00 85; -0.01 100; +0.00 92
+    B5W   V2 UNDECIDABLE       | ten>sec - - -; ten>swe - - -; sec>ten - - -; sec>swe - - -; swe>ten - - -; swe>sec - - - || named: - -; - -; - -
+    T50L  V2 UNDECIDABLE       | ten>sec +0.37 0.37 67; ten>swe -0.76 0.76 100; sec>ten -0.13 0.24 57; sec>swe -1.08 1.08 100; swe>ten +0.74 0.74 100; swe>sec +0.80 0.80 86 || named: -0.01 74; -0.01 100; +0.00 95
+    T50W  V2 drawing-dependent | ten>sec +0.24 0.35 62; ten>swe -0.74 0.74 100; sec>ten -0.26 0.30 64; sec>swe -1.10 1.10 98; swe>ten +0.67 0.67 100; swe>sec +0.84 0.84 85 || named: -0.00 85; -0.00 98; -0.00 94
+    T50H  V2 UNDECIDABLE       | ten>sec - - -; ten>swe - - -; sec>ten - - -; sec>swe - - -; swe>ten +0.93 0.93 100; swe>sec +1.03 1.03 100 || named: - -; - -; +0.02 100
+    T57L  V2 UNDECIDABLE       | ten>sec +0.40 0.40 71; ten>swe -0.71 0.71 100; sec>ten -0.09 0.24 56; sec>swe -1.08 1.08 100; swe>ten +0.66 0.66 100; swe>sec +0.87 0.87 84 || named: -0.02 74; -0.01 97; -0.01 85
+    T57W  V2 drawing-dependent | ten>sec +0.38 0.44 68; ten>swe -0.67 0.67 100; sec>ten -0.21 0.28 60; sec>swe -1.08 1.08 100; swe>ten +0.56 0.56 99; swe>sec +0.99 0.99 85 || named: -0.01 75; +0.00 94; -0.02 78
+  blur 0.03
+    E4L   V2 UNDECIDABLE       | ten>sec +0.71 0.71 100; ten>swe -0.82 0.82 100; sec>ten -0.11 0.24 67; sec>swe -1.07 1.07 100; swe>ten +0.71 0.71 100; swe>sec +0.71 0.71 88 || named: +0.59 33; +0.08 67; +0.02 73
+    E4W   V2 UNDECIDABLE       | ten>sec +0.19 0.27 53; ten>swe -0.74 0.74 100; sec>ten -0.11 0.23 50; sec>swe -0.94 0.94 96; swe>ten +0.67 0.67 99; swe>sec +0.82 0.82 84 || named: -0.03 53; +0.01 92; +0.02 71
+    E5L   V2 UNDECIDABLE       | ten>sec +0.30 0.30 77; ten>swe -0.74 0.74 100; sec>ten +0.00 0.19 31; sec>swe -0.80 0.80 100; swe>ten +0.71 0.71 100; swe>sec +0.82 0.82 87 || named: -0.00 54; +0.05 100; +0.01 70
+    E5W   V2 UNDECIDABLE       | ten>sec +0.15 0.26 53; ten>swe -0.70 0.70 100; sec>ten -0.09 0.19 42; sec>swe -0.87 0.87 100; swe>ten +0.69 0.69 100; swe>sec +0.81 0.81 89 || named: -0.02 60; +0.03 100; +0.01 75
+    E6    V2 UNDECIDABLE       | ten>sec +0.23 0.30 58; ten>swe -0.75 0.75 100; sec>ten -0.09 0.19 43; sec>swe -0.87 0.87 100; swe>ten +0.71 0.71 100; swe>sec +0.80 0.80 86 || named: +0.00 65; +0.03 95; +0.01 70
+    H6    V2 UNDECIDABLE       | ten>sec +0.19 0.22 48; ten>swe -0.69 0.69 100; sec>ten +0.08 0.24 56; sec>swe -0.78 0.82 94; swe>ten +0.63 0.63 98; swe>sec +0.84 0.84 81 || named: -0.10 43; +0.02 94; +0.03 72
+    B5L   V2 UNDECIDABLE       | ten>sec +0.45 0.45 80; ten>swe -0.71 0.71 100; sec>ten -0.04 0.17 22; sec>swe -0.71 0.71 100; swe>ten +0.71 0.71 100; swe>sec +0.76 0.76 87 || named: +0.01 50; +0.06 100; +0.01 67
+    B5W   V2 UNDECIDABLE       | ten>sec - - -; ten>swe - - -; sec>ten - - -; sec>swe - - -; swe>ten - - -; swe>sec - - - || named: - -; - -; - -
+    T50L  V2 UNDECIDABLE       | ten>sec +0.50 0.50 100; ten>swe -0.50 0.50 100; sec>ten -0.03 0.13 25; sec>swe -0.78 0.78 100; swe>ten +0.74 0.74 100; swe>sec +0.76 0.76 91 || named: +0.59 0; +0.09 100; +0.04 73
+    T50W  V2 UNDECIDABLE       | ten>sec +0.17 0.21 46; ten>swe -0.78 0.78 100; sec>ten -0.11 0.25 50; sec>swe -0.84 0.84 95; swe>ten +0.69 0.69 100; swe>sec +0.84 0.84 86 || named: -0.04 50; +0.02 95; +0.02 72
+    T50H  V2 UNDECIDABLE       | ten>sec - - -; ten>swe - - -; sec>ten - - -; sec>swe - - -; swe>ten - - -; swe>sec - - - || named: - -; - -; - -
+    T57L  V2 UNDECIDABLE       | ten>sec +0.80 0.80 100; ten>swe -0.74 0.74 100; sec>ten -0.08 0.21 50; sec>swe -1.07 1.07 100; swe>ten +0.63 0.63 98; swe>sec +0.80 0.80 82 || named: -0.76 0; +0.13 67; +0.03 68
+    T57W  V2 UNDECIDABLE       | ten>sec +0.30 0.35 62; ten>swe -0.63 0.63 100; sec>ten -0.09 0.22 48; sec>swe -0.80 0.91 96; swe>ten +0.56 0.56 91; swe>sec +0.93 0.93 80 || named: -0.04 47; +0.01 76; +0.03 59
+
+(3) THE DATED ANSWER: wrong % among named under tent / sector / sweep (named counts), spread population; estimators KS (v2.1), KF (refined), KN (true pace), RT (route only), PL (one pace per group)
+  blur 0.01
+    E4L   N  1 named 32/39/80       KS 16/3/4 | KF 16/3/4 | KN 0/0/1 | RT 28/5/11 || V3 KS:costs KF:costs
+    E4L   N 10 named 8/8/8          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 12/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    E4L   N 20 named 4/4/4          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    E4L   N 40 named 2/2/2          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    E4W   N  1 named 58/60/80       KS 16/2/6 | KF 14/2/6 | KN 2/0/1 | RT 28/3/10 || V3 KS:costs KF:costs
+    E4W   N 10 named 8/8/8          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    E4W   N 20 named 4/4/4          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    E4W   N 40 named 2/2/2          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    E5L   N  1 named 45/47/80       KS 18/2/4 | KF 18/2/4 | KN 0/0/1 | RT 31/2/11 || V3 KS:costs KF:costs
+    E5L   N 10 named 8/8/8          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    E5L   N 20 named 4/4/4          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    E5L   N 40 named 2/2/2          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    E5W   N  1 named 55/56/80       KS 15/2/5 | KF 15/2/5 | KN 0/0/1 | RT 25/2/10 || V3 KS:costs KF:costs
+    E5W   N 10 named 8/8/8          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    E5W   N 20 named 4/4/4          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    E5W   N 40 named 2/2/2          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    E6    N  1 named 55/56/80       KS 15/4/4 | KF 15/4/4 | KN 0/0/1 | RT 25/4/11 || V3 KS:costs KF:costs
+    E6    N 10 named 8/8/8          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    E6    N 20 named 4/4/4          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    E6    N 40 named 2/2/2          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    H6    N  1 named 52/55/80       KS 17/4/8 | KF 15/5/9 | KN 6/0/1 | RT 27/4/10 || V3 KS:costs KF:costs
+    H6    N 10 named 8/8/8          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    H6    N 20 named 4/4/4          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    H6    N 40 named 2/2/2          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    B5L   N  1 named 39/44/80       KS 18/0/8 | KF 15/0/8 | KN 0/0/1 | RT 31/0/11 || V3 KS:costs KF:costs
+    B5L   N 10 named 8/8/8          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    B5L   N 20 named 4/4/4          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    B5L   N 40 named 2/2/2          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    B5W   N  1 named 0/0/0          KS -/-/- | KF -/-/- | KN -/-/- | RT -/-/- || V3 KS:UNDECIDA KF:UNDECIDA
+    B5W   N 10 named 0/0/0          KS -/-/- | KF -/-/- | KN -/-/- | RT -/-/- | PL -/-/- || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    B5W   N 20 named 0/0/0          KS -/-/- | KF -/-/- | KN -/-/- | RT -/-/- | PL -/-/- || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    B5W   N 40 named 0/0/0          KS -/-/- | KF -/-/- | KN -/-/- | RT -/-/- | PL -/-/- || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    T50L  N  1 named 27/37/78       KS 26/0/5 | KF 26/0/5 | KN 0/0/1 | RT 26/3/12 || V3 KS:costs KF:costs
+    T50L  N 10 named 8/7/8          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    T50L  N 20 named 4/4/4          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    T50L  N 40 named 2/2/2          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    T50W  N  1 named 55/58/80       KS 15/2/6 | KF 15/2/6 | KN 0/0/1 | RT 29/2/9 || V3 KS:costs KF:costs
+    T50W  N 10 named 8/8/8          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    T50W  N 20 named 4/4/4          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    T50W  N 40 named 2/2/2          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    T50H  N  1 named 0/0/4          KS -/-/0 | KF -/-/0 | KN -/-/0 | RT -/-/25 || V3 KS:UNDECIDA KF:UNDECIDA
+    T50H  N 10 named 0/0/1          KS -/-/0 | KF -/-/0 | KN -/-/0 | RT -/-/0 | PL -/-/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    T50H  N 20 named 0/0/0          KS -/-/- | KF -/-/- | KN -/-/- | RT -/-/- | PL -/-/- || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    T50H  N 40 named 0/0/1          KS -/-/0 | KF -/-/0 | KN -/-/0 | RT -/-/0 | PL -/-/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    T57L  N  1 named 34/39/80       KS 24/3/10 | KF 26/3/11 | KN 3/0/1 | RT 29/5/14 || V3 KS:costs KF:costs
+    T57L  N 10 named 8/8/8          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 12/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    T57L  N 20 named 4/4/4          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    T57L  N 40 named 2/2/2          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    T57W  N  1 named 60/62/80       KS 23/6/10 | KF 23/6/10 | KN 8/2/2 | RT 28/6/11 || V3 KS:costs KF:costs
+    T57W  N 10 named 8/8/8          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    T57W  N 20 named 4/4/4          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    T57W  N 40 named 2/2/2          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+  blur 0.03
+    E4L   N  1 named 3/6/49         KS 67/0/27 | KF 67/0/24 | KN 0/0/4 | RT 67/0/31 || V3 KS:UNDECIDA KF:UNDECIDA
+    E4L   N 10 named 0/1/8          KS -/0/12 | KF -/0/12 | KN -/0/0 | RT -/0/25 | PL -/0/12 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    E4L   N 20 named 0/1/4          KS -/0/0 | KF -/0/0 | KN -/0/0 | RT -/0/0 | PL -/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    E4L   N 40 named 0/1/2          KS -/0/0 | KF -/0/0 | KN -/0/0 | RT -/0/0 | PL -/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    E4W   N  1 named 30/26/73       KS 57/4/21 | KF 57/4/23 | KN 13/4/7 | RT 70/8/30 || V3 KS:costs KF:costs
+    E4W   N 10 named 8/8/8          KS 12/0/25 | KF 12/0/25 | KN 0/0/0 | RT 25/0/25 | PL 12/0/12 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    E4W   N 20 named 4/4/4          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    E4W   N 40 named 2/2/2          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    E5L   N  1 named 13/13/61       KS 54/0/26 | KF 54/0/26 | KN 8/0/5 | RT 69/0/31 || V3 KS:costs KF:costs
+    E5L   N 10 named 5/4/8          KS 20/0/12 | KF 20/0/12 | KN 0/0/0 | RT 60/0/25 | PL 40/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    E5L   N 20 named 3/3/4          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    E5L   N 40 named 2/2/2          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    E5W   N  1 named 30/24/72       KS 47/0/22 | KF 47/0/22 | KN 13/0/4 | RT 70/4/31 || V3 KS:costs KF:costs
+    E5W   N 10 named 8/8/8          KS 12/0/12 | KF 12/0/12 | KN 0/0/0 | RT 25/0/25 | PL 12/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    E5W   N 20 named 4/4/4          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    E5W   N 40 named 2/2/2          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    E6    N  1 named 26/21/73       KS 42/5/29 | KF 42/5/27 | KN 12/0/4 | RT 69/14/30 || V3 KS:costs KF:costs
+    E6    N 10 named 7/8/8          KS 14/0/12 | KF 14/0/12 | KN 0/0/0 | RT 14/0/25 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    E6    N 20 named 4/4/4          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    E6    N 40 named 2/2/2          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    H6    N  1 named 23/18/64       KS 65/0/23 | KF 65/0/23 | KN 13/0/6 | RT 65/6/27 || V3 KS:costs KF:costs
+    H6    N 10 named 8/7/8          KS 25/0/25 | KF 25/0/25 | KN 0/0/0 | RT 38/0/25 | PL 25/0/12 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    H6    N 20 named 4/4/4          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    H6    N 40 named 2/2/2          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    B5L   N  1 named 10/9/55        KS 70/0/27 | KF 60/0/27 | KN 20/0/2 | RT 80/0/35 || V3 KS:UNDECIDA KF:UNDECIDA
+    B5L   N 10 named 3/2/8          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 33/0/25 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    B5L   N 20 named 2/2/4          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 50/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    B5L   N 40 named 2/2/2          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 50/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    B5W   N  1 named 0/0/0          KS -/-/- | KF -/-/- | KN -/-/- | RT -/-/- || V3 KS:UNDECIDA KF:UNDECIDA
+    B5W   N 10 named 0/0/0          KS -/-/- | KF -/-/- | KN -/-/- | RT -/-/- | PL -/-/- || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    B5W   N 20 named 0/0/0          KS -/-/- | KF -/-/- | KN -/-/- | RT -/-/- | PL -/-/- || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    B5W   N 40 named 0/0/0          KS -/-/- | KF -/-/- | KN -/-/- | RT -/-/- | PL -/-/- || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    T50L  N  1 named 1/4/44         KS 100/0/27 | KF 100/0/27 | KN 0/0/2 | RT 100/0/32 || V3 KS:UNDECIDA KF:UNDECIDA
+    T50L  N 10 named 0/1/8          KS -/0/12 | KF -/0/12 | KN -/0/0 | RT -/0/25 | PL -/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    T50L  N 20 named 0/0/4          KS -/-/0 | KF -/-/0 | KN -/-/0 | RT -/-/25 | PL -/-/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    T50L  N 40 named 0/1/2          KS -/0/0 | KF -/0/0 | KN -/0/0 | RT -/0/0 | PL -/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    T50W  N  1 named 24/20/65       KS 62/5/25 | KF 62/5/25 | KN 12/0/5 | RT 71/5/29 || V3 KS:costs KF:costs
+    T50W  N 10 named 8/7/8          KS 38/0/12 | KF 38/0/25 | KN 0/0/0 | RT 50/0/25 | PL 25/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    T50W  N 20 named 4/4/4          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/25 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    T50W  N 40 named 2/2/2          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    T50H  N  1 named 0/0/0          KS -/-/- | KF -/-/- | KN -/-/- | RT -/-/- || V3 KS:UNDECIDA KF:UNDECIDA
+    T50H  N 10 named 0/0/0          KS -/-/- | KF -/-/- | KN -/-/- | RT -/-/- | PL -/-/- || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    T50H  N 20 named 0/0/0          KS -/-/- | KF -/-/- | KN -/-/- | RT -/-/- | PL -/-/- || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    T50H  N 40 named 0/0/0          KS -/-/- | KF -/-/- | KN -/-/- | RT -/-/- | PL -/-/- || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    T57L  N  1 named 5/6/50         KS 100/0/24 | KF 100/0/26 | KN 0/0/8 | RT 100/0/28 || V3 KS:UNDECIDA KF:UNDECIDA
+    T57L  N 10 named 1/1/8          KS 100/0/25 | KF 100/0/25 | KN 0/0/0 | RT 100/0/25 | PL 100/0/25 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    T57L  N 20 named 1/1/4          KS 100/0/0 | KF 100/0/0 | KN 0/0/0 | RT 100/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    T57L  N 40 named 1/1/2          KS 100/0/0 | KF 100/0/0 | KN 0/0/0 | RT 100/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    T57W  N  1 named 32/25/70       KS 66/12/27 | KF 62/12/27 | KN 44/4/9 | RT 59/12/29 || V3 KS:costs KF:costs
+    T57W  N 10 named 8/8/8          KS 25/0/25 | KF 25/0/25 | KN 0/0/0 | RT 25/0/25 | PL 25/0/25 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    T57W  N 20 named 4/4/4          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+    T57W  N 40 named 2/2/2          KS 0/0/0 | KF 0/0/0 | KN 0/0/0 | RT 0/0/0 | PL 0/0/0 || V3 KS:UNDECIDA KF:UNDECIDA PL:UNDECIDA
+
+(4) POOLED PACE (one pace per group, KP grid), right drawing: groups / median ln(k_pool/target) / % within 10% / % within 25% / plateau %; wrong drawings' median |ln(k_Y/k_X)|; spread: each writer's % within 25% of the pooled pace
+  spread, blur 0.01
+    E4L   N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 7 +0.01 100/100 pl 0 wr 0.13,0.82 wri 90 | sec 7 -0.07 71/100 pl 0 wr 0.09,0.95 wri 68 | swe 8 -0.02 88/100 pl 0 wr 0.69,0.56 wri 35
+    E4L   N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 4 -0.00 100/100 pl 0 wr 0.06,0.78 wri 81 | sec 4 -0.06 100/100 pl 0 wr 0.06,0.97 wri 64 | swe 4 -0.02 100/100 pl 0 wr 0.71,0.52 wri 26
+    E4L   N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 +0.02 100/100 pl 0 wr 0.06,0.80 wri 81 | sec 2 -0.06 100/100 pl 0 wr 0.06,1.00 wri 51 | swe 2 -0.02 100/100 pl 0 wr 0.71,0.52 wri 29
+    E4W   N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 8 -0.01 100/100 pl 0 wr 0.11,0.78 wri 59 | sec 8 -0.07 62/100 pl 0 wr 0.11,1.02 wri 45 | swe 8 +0.00 62/100 pl 0 wr 0.65,0.50 wri 39
+    E4W   N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 4 +0.00 100/100 pl 0 wr 0.04,0.76 wri 60 | sec 4 -0.07 75/100 pl 0 wr 0.15,1.06 wri 45 | swe 4 -0.04 100/100 pl 0 wr 0.65,0.52 wri 25
+    E4W   N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 +0.01 100/100 pl 0 wr 0.00,0.78 wri 55 | sec 2 -0.09 100/100 pl 0 wr 0.11,1.02 wri 38 | swe 2 -0.05 100/100 pl 0 wr 0.67,0.52 wri 28
+    E5L   N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 8 +0.01 88/100 pl 0 wr 0.09,0.80 wri 78 | sec 8 -0.09 75/100 pl 0 wr 0.09,0.97 wri 53 | swe 8 -0.02 75/100 pl 0 wr 0.69,0.56 wri 36
+    E5L   N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 4 +0.02 100/100 pl 0 wr 0.11,0.78 wri 76 | sec 4 -0.05 75/100 pl 0 wr 0.13,1.02 wri 55 | swe 4 -0.02 100/100 pl 0 wr 0.67,0.52 wri 26
+    E5L   N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 +0.02 100/100 pl 0 wr 0.06,0.78 wri 71 | sec 2 -0.08 50/100 pl 0 wr 0.15,1.00 wri 43 | swe 2 -0.05 100/100 pl 0 wr 0.71,0.52 wri 28
+    E5W   N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 8 -0.01 100/100 pl 0 wr 0.13,0.78 wri 62 | sec 8 -0.08 50/100 pl 0 wr 0.11,1.04 wri 46 | swe 8 -0.02 75/100 pl 0 wr 0.69,0.54 wri 36
+    E5W   N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 4 +0.00 100/100 pl 0 wr 0.04,0.78 wri 65 | sec 4 -0.07 75/100 pl 0 wr 0.13,1.04 wri 46 | swe 4 -0.04 100/100 pl 0 wr 0.67,0.50 wri 25
+    E5W   N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 +0.01 100/100 pl 0 wr 0.06,0.82 wri 64 | sec 2 -0.08 100/100 pl 0 wr 0.11,1.04 wri 46 | swe 2 -0.05 100/100 pl 0 wr 0.69,0.50 wri 28
+    E6    N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 8 +0.00 100/100 pl 0 wr 0.13,0.82 wri 65 | sec 8 -0.08 50/100 pl 0 wr 0.09,1.04 wri 46 | swe 8 -0.02 75/100 pl 0 wr 0.69,0.54 wri 36
+    E6    N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 4 +0.01 100/100 pl 0 wr 0.06,0.82 wri 65 | sec 4 -0.09 50/100 pl 0 wr 0.06,1.02 wri 41 | swe 4 -0.04 75/100 pl 0 wr 0.69,0.50 wri 26
+    E6    N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 -0.00 100/100 pl 0 wr 0.06,0.82 wri 62 | sec 2 -0.10 50/100 pl 0 wr 0.09,1.02 wri 38 | swe 2 -0.05 100/100 pl 0 wr 0.69,0.50 wri 28
+    H6    N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 8 +0.00 88/100 pl 0 wr 0.13,0.74 wri 71 | sec 8 -0.08 50/100 pl 0 wr 0.09,1.00 wri 49 | swe 8 +0.00 50/100 pl 0 wr 0.65,0.54 wri 38
+    H6    N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 4 +0.01 100/100 pl 0 wr 0.09,0.71 wri 73 | sec 4 -0.09 50/100 pl 0 wr 0.06,0.97 wri 47 | swe 4 -0.04 100/100 pl 0 wr 0.65,0.54 wri 25
+    H6    N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 +0.02 100/100 pl 0 wr 0.04,0.76 wri 67 | sec 2 -0.07 100/100 pl 0 wr 0.09,1.00 wri 44 | swe 2 -0.05 100/100 pl 0 wr 0.67,0.56 wri 28
+    B5L   N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 8 +0.00 75/100 pl 0 wr 0.13,0.78 wri 79 | sec 8 -0.10 50/100 pl 0 wr 0.15,0.97 wri 59 | swe 8 -0.04 75/100 pl 0 wr 0.63,0.54 wri 38
+    B5L   N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 4 +0.04 100/100 pl 0 wr 0.09,0.76 wri 77 | sec 4 -0.08 50/100 pl 0 wr 0.11,1.00 wri 64 | swe 4 -0.05 75/100 pl 0 wr 0.63,0.52 wri 26
+    B5L   N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 +0.03 100/100 pl 0 wr 0.06,0.74 wri 77 | sec 2 -0.08 50/100 pl 0 wr 0.11,1.00 wri 48 | swe 2 -0.05 100/100 pl 0 wr 0.63,0.50 wri 28
+    B5W   N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 0 - -/- pl - wr -,- wri - | sec 0 - -/- pl - wr -,- wri - | swe 0 - -/- pl - wr -,- wri -
+    B5W   N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 0 - -/- pl - wr -,- wri - | sec 0 - -/- pl - wr -,- wri - | swe 0 - -/- pl - wr -,- wri -
+    B5W   N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 0 - -/- pl - wr -,- wri - | sec 0 - -/- pl - wr -,- wri - | swe 0 - -/- pl - wr -,- wri -
+    T50L  N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 5 +0.05 80/100 pl 0 wr 0.13,0.82 wri 86 | sec 7 -0.08 71/100 pl 0 wr 0.09,0.95 wri 67 | swe 8 -0.03 88/100 pl 0 wr 0.69,0.54 wri 40
+    T50L  N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 4 +0.01 75/100 pl 0 wr 0.22,0.78 wri 89 | sec 4 -0.07 75/100 pl 0 wr 0.09,0.97 wri 62 | swe 4 -0.02 100/100 pl 0 wr 0.67,0.52 wri 28
+    T50L  N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 +0.01 100/100 pl 0 wr 0.26,0.76 wri 81 | sec 2 -0.07 100/100 pl 0 wr 0.09,0.97 wri 49 | swe 2 -0.04 100/100 pl 0 wr 0.69,0.54 wri 29
+    T50W  N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 8 -0.01 88/100 pl 0 wr 0.13,0.76 wri 62 | sec 8 -0.07 62/100 pl 0 wr 0.15,1.00 wri 45 | swe 8 -0.01 62/100 pl 0 wr 0.69,0.54 wri 41
+    T50W  N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 4 +0.02 100/100 pl 0 wr 0.06,0.76 wri 65 | sec 4 -0.07 100/100 pl 0 wr 0.19,1.06 wri 43 | swe 4 -0.04 100/100 pl 0 wr 0.69,0.48 wri 25
+    T50W  N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 -0.00 100/100 pl 0 wr 0.04,0.76 wri 62 | sec 2 -0.09 100/100 pl 0 wr 0.15,1.02 wri 36 | swe 2 -0.05 100/100 pl 0 wr 0.74,0.52 wri 28
+    T50H  N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 0 - -/- pl - wr -,- wri - | sec 0 - -/- pl - wr -,- wri - | swe 0 - -/- pl - wr -,- wri -
+    T50H  N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 0 - -/- pl - wr -,- wri - | sec 0 - -/- pl - wr -,- wri - | swe 0 - -/- pl - wr -,- wri -
+    T50H  N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 0 - -/- pl - wr -,- wri - | sec 0 - -/- pl - wr -,- wri - | swe 1 -0.02 100/100 pl 0 wr 0.95,0.95 wri 100
+    T57L  N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 7 +0.02 86/100 pl 0 wr 0.13,0.78 wri 88 | sec 7 -0.07 86/100 pl 0 wr 0.09,0.95 wri 68 | swe 8 +0.00 62/100 pl 0 wr 0.67,0.54 wri 34
+    T57L  N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 4 +0.02 75/100 pl 0 wr 0.15,0.76 wri 79 | sec 4 -0.06 100/100 pl 0 wr 0.11,0.93 wri 64 | swe 4 -0.00 100/100 pl 0 wr 0.67,0.54 wri 29
+    T57L  N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 +0.04 100/100 pl 0 wr 0.13,0.76 wri 79 | sec 2 -0.06 100/100 pl 0 wr 0.09,0.95 wri 51 | swe 2 -0.02 100/100 pl 0 wr 0.69,0.56 wri 29
+    T57W  N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 8 +0.04 75/100 pl 0 wr 0.11,0.69 wri 58 | sec 8 -0.07 75/100 pl 0 wr 0.11,0.95 wri 42 | swe 8 -0.01 50/100 pl 0 wr 0.58,0.65 wri 40
+    T57W  N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 4 +0.02 75/100 pl 0 wr 0.09,0.69 wri 53 | sec 4 -0.07 50/100 pl 0 wr 0.11,0.95 wri 39 | swe 4 -0.06 50/100 pl 0 wr 0.56,0.58 wri 26
+    T57W  N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 +0.05 100/100 pl 0 wr 0.09,0.71 wri 57 | sec 2 -0.07 100/100 pl 0 wr 0.09,0.95 wri 31 | swe 2 -0.07 100/100 pl 0 wr 0.56,0.58 wri 25
+  spread, blur 0.03
+    E4L   N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 0 - -/- pl - wr -,- wri - | sec 1 +0.18 0/100 pl 0 wr 0.22,1.30 wri 67 | swe 8 -0.02 100/100 pl 0 wr 0.69,0.52 wri 67
+    E4L   N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 0 - -/- pl - wr -,- wri - | sec 1 +0.18 0/100 pl 0 wr 0.22,1.30 wri 67 | swe 4 -0.03 100/100 pl 0 wr 0.71,0.52 wri 69
+    E4L   N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 0 - -/- pl - wr -,- wri - | sec 1 +0.10 0/100 pl 0 wr 0.13,1.17 wri 75 | swe 2 -0.02 100/100 pl 0 wr 0.71,0.52 wri 63
+    E4W   N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 7 -0.03 86/100 pl 0 wr 0.26,0.74 wri 79 | sec 7 +0.02 100/100 pl 0 wr 0.13,1.04 wri 88 | swe 8 -0.04 62/88 pl 0 wr 0.71,0.56 wri 34
+    E4W   N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 4 -0.00 100/100 pl 0 wr 0.13,0.78 wri 77 | sec 4 -0.02 100/100 pl 0 wr 0.06,0.95 wri 77 | swe 4 -0.06 100/100 pl 0 wr 0.69,0.54 wri 30
+    E4W   N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 +0.02 100/100 pl 0 wr 0.06,0.78 wri 83 | sec 2 -0.02 100/100 pl 0 wr 0.09,0.97 wri 65 | swe 2 -0.05 100/100 pl 0 wr 0.69,0.54 wri 29
+    E5L   N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 1 +0.04 100/100 pl 0 wr 0.13,0.78 wri 100 | sec 1 +0.04 100/100 pl 0 wr 0.22,0.48 wri 100 | swe 8 -0.05 100/100 pl 0 wr 0.74,0.54 wri 51
+    E5L   N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 3 +0.01 100/100 pl 0 wr 0.09,0.78 wri 100 | sec 3 +0.05 67/100 pl 0 wr 0.04,1.04 wri 82 | swe 4 -0.02 100/100 pl 0 wr 0.74,0.58 wri 52
+    E5L   N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 +0.03 100/100 pl 0 wr 0.22,0.76 wri 100 | sec 2 +0.04 100/100 pl 0 wr 0.04,0.97 wri 62 | swe 2 -0.03 100/100 pl 0 wr 0.71,0.54 wri 49
+    E5W   N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 6 -0.01 100/100 pl 0 wr 0.15,0.78 wri 85 | sec 5 +0.02 100/100 pl 0 wr 0.22,1.04 wri 89 | swe 8 -0.04 75/100 pl 0 wr 0.71,0.54 wri 39
+    E5W   N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 4 +0.02 100/100 pl 0 wr 0.06,0.80 wri 87 | sec 4 +0.02 100/100 pl 0 wr 0.11,1.04 wri 75 | swe 4 -0.02 75/100 pl 0 wr 0.69,0.56 wri 36
+    E5W   N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 -0.00 100/100 pl 0 wr 0.04,0.76 wri 90 | sec 2 -0.00 100/100 pl 0 wr 0.09,1.00 wri 71 | swe 2 -0.02 100/100 pl 0 wr 0.69,0.54 wri 38
+    E6    N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 6 +0.02 100/100 pl 0 wr 0.13,0.84 wri 87 | sec 4 +0.04 100/100 pl 0 wr 0.17,1.02 wri 92 | swe 8 -0.05 75/100 pl 0 wr 0.71,0.58 wri 34
+    E6    N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 4 +0.02 100/100 pl 0 wr 0.06,0.82 wri 85 | sec 4 -0.01 100/100 pl 0 wr 0.06,1.00 wri 81 | swe 4 -0.06 75/100 pl 0 wr 0.71,0.52 wri 26
+    E6    N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 +0.03 100/100 pl 0 wr 0.04,0.82 wri 92 | sec 2 +0.01 100/100 pl 0 wr 0.06,1.00 wri 62 | swe 2 -0.05 100/100 pl 0 wr 0.69,0.50 wri 30
+    H6    N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 4 -0.01 100/100 pl 0 wr 0.19,0.69 wri 73 | sec 2 +0.03 100/100 pl 0 wr 0.13,0.69 wri 86 | swe 8 +0.02 75/88 pl 0 wr 0.63,0.52 wri 50
+    H6    N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 4 +0.05 100/100 pl 0 wr 0.11,0.74 wri 83 | sec 4 +0.00 100/100 pl 0 wr 0.06,0.89 wri 72 | swe 4 +0.02 75/100 pl 0 wr 0.65,0.52 wri 42
+    H6    N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 +0.03 100/100 pl 0 wr 0.11,0.74 wri 91 | sec 2 -0.00 100/100 pl 0 wr 0.04,0.89 wri 61 | swe 2 +0.03 100/100 pl 0 wr 0.63,0.50 wri 45
+    B5L   N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 1 +0.04 100/100 pl 0 wr 0.26,0.74 wri 100 | sec 0 - -/- pl - wr -,- wri - | swe 8 -0.01 100/100 pl 0 wr 0.65,0.54 wri 60
+    B5L   N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 +0.07 100/100 pl 0 wr 0.39,0.69 wri 86 | sec 2 +0.04 100/100 pl 0 wr 0.04,0.93 wri 67 | swe 4 -0.03 100/100 pl 0 wr 0.63,0.54 wri 56
+    B5L   N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 +0.07 100/100 pl 0 wr 0.37,0.74 wri 90 | sec 2 +0.03 100/100 pl 0 wr 0.04,0.89 wri 67 | swe 2 -0.03 100/100 pl 0 wr 0.65,0.54 wri 55
+    B5W   N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 0 - -/- pl - wr -,- wri - | sec 0 - -/- pl - wr -,- wri - | swe 0 - -/- pl - wr -,- wri -
+    B5W   N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 0 - -/- pl - wr -,- wri - | sec 0 - -/- pl - wr -,- wri - | swe 0 - -/- pl - wr -,- wri -
+    B5W   N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 0 - -/- pl - wr -,- wri - | sec 0 - -/- pl - wr -,- wri - | swe 0 - -/- pl - wr -,- wri -
+    T50L  N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 0 - -/- pl - wr -,- wri - | sec 0 - -/- pl - wr -,- wri - | swe 8 -0.04 88/100 pl 0 wr 0.71,0.50 wri 75
+    T50L  N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 0 - -/- pl - wr -,- wri - | sec 0 - -/- pl - wr -,- wri - | swe 4 -0.05 75/100 pl 0 wr 0.71,0.54 wri 75
+    T50L  N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 0 - -/- pl - wr -,- wri - | sec 1 +0.15 0/100 pl 0 wr 0.17,1.13 wri 67 | swe 2 -0.01 100/100 pl 0 wr 0.71,0.54 wri 68
+    T50W  N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 4 +0.05 75/100 pl 0 wr 0.17,0.78 wri 75 | sec 3 +0.02 100/100 pl 0 wr 0.13,0.87 wri 82 | swe 8 -0.01 75/100 pl 0 wr 0.71,0.52 wri 48
+    T50W  N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 4 +0.03 100/100 pl 0 wr 0.13,0.78 wri 79 | sec 4 -0.01 100/100 pl 0 wr 0.09,0.95 wri 70 | swe 4 -0.02 100/100 pl 0 wr 0.74,0.54 wri 46
+    T50W  N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 +0.02 100/100 pl 0 wr 0.17,0.78 wri 79 | sec 2 -0.01 100/100 pl 0 wr 0.09,0.93 wri 55 | swe 2 -0.02 100/100 pl 0 wr 0.74,0.52 wri 38
+    T50H  N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 0 - -/- pl - wr -,- wri - | sec 0 - -/- pl - wr -,- wri - | swe 0 - -/- pl - wr -,- wri -
+    T50H  N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 0 - -/- pl - wr -,- wri - | sec 0 - -/- pl - wr -,- wri - | swe 0 - -/- pl - wr -,- wri -
+    T50H  N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 0 - -/- pl - wr -,- wri - | sec 0 - -/- pl - wr -,- wri - | swe 0 - -/- pl - wr -,- wri -
+    T57L  N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 0 - -/- pl - wr -,- wri - | sec 1 +0.22 0/0 pl 0 wr 0.17,1.21 wri 67 | swe 8 -0.01 88/100 pl 0 wr 0.65,0.54 wri 64
+    T57L  N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 1 -0.04 100/100 pl 0 wr 0.52,0.52 wri 67 | sec 1 +0.22 0/0 pl 0 wr 0.17,1.21 wri 67 | swe 4 -0.01 100/100 pl 0 wr 0.63,0.50 wri 60
+    T57L  N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 1 -0.04 100/100 pl 0 wr 0.52,0.52 wri 67 | sec 1 +0.19 0/100 pl 0 wr 0.13,1.13 wri 75 | swe 2 -0.03 100/100 pl 0 wr 0.65,0.56 wri 58
+    T57W  N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 7 +0.01 71/100 pl 0 wr 0.26,0.65 wri 77 | sec 5 -0.03 80/100 pl 0 wr 0.04,0.87 wri 89 | swe 8 -0.03 50/88 pl 0 wr 0.56,0.54 wri 31
+    T57W  N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 4 +0.03 75/100 pl 0 wr 0.22,0.65 wri 81 | sec 4 -0.04 75/100 pl 0 wr 0.04,0.82 wri 72 | swe 4 -0.06 25/75 pl 0 wr 0.58,0.56 wri 31
+    T57W  N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 +0.03 100/100 pl 0 wr 0.15,0.65 wri 84 | sec 2 -0.06 100/100 pl 0 wr 0.04,0.84 wri 64 | swe 2 -0.03 100/100 pl 0 wr 0.56,0.61 wri 34
+  common, blur 0.01
+    E4L   N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 4 +0.01 100/100 pl 0 wr 0.13,0.82 | sec 7 +0.01 100/100 pl 0 wr 0.09,1.04 | swe 8 +0.01 100/100 pl 0 wr 0.69,0.54
+    E4L   N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 +0.01 100/100 pl 0 wr 0.06,0.84 | sec 4 +0.01 100/100 pl 0 wr 0.09,1.00 | swe 4 +0.01 100/100 pl 0 wr 0.69,0.52
+    E4L   N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 1 +0.01 100/100 pl 0 wr 0.09,0.87 | sec 2 +0.01 100/100 pl 0 wr 0.09,1.00 | swe 2 +0.01 100/100 pl 0 wr 0.69,0.52
+    E4W   N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 8 +0.01 100/100 pl 0 wr 0.13,0.78 | sec 8 +0.01 100/100 pl 0 wr 0.19,1.08 | swe 8 +0.01 100/100 pl 0 wr 0.65,0.54
+    E4W   N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 4 +0.01 100/100 pl 0 wr 0.11,0.82 | sec 4 +0.01 100/100 pl 0 wr 0.17,1.06 | swe 4 +0.01 100/100 pl 0 wr 0.65,0.56
+    E4W   N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 +0.01 100/100 pl 0 wr 0.11,0.80 | sec 2 +0.01 100/100 pl 0 wr 0.17,1.08 | swe 2 +0.01 100/100 pl 0 wr 0.65,0.54
+    E5L   N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 6 +0.01 100/100 pl 0 wr 0.19,0.84 | sec 8 +0.01 100/100 pl 0 wr 0.13,1.08 | swe 8 +0.01 100/100 pl 0 wr 0.69,0.52
+    E5L   N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 4 +0.01 100/100 pl 0 wr 0.37,0.84 | sec 4 +0.01 100/100 pl 0 wr 0.11,1.10 | swe 4 +0.01 100/100 pl 0 wr 0.69,0.52
+    E5L   N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 +0.01 100/100 pl 0 wr 0.41,0.82 | sec 2 +0.01 100/100 pl 0 wr 0.11,1.08 | swe 2 +0.01 100/100 pl 0 wr 0.69,0.52
+    E5W   N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 8 +0.01 100/100 pl 0 wr 0.19,0.82 | sec 8 +0.01 100/100 pl 0 wr 0.17,1.08 | swe 8 +0.01 100/100 pl 0 wr 0.69,0.52
+    E5W   N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 4 +0.01 100/100 pl 0 wr 0.15,0.82 | sec 4 +0.01 100/100 pl 0 wr 0.15,1.08 | swe 4 +0.01 100/100 pl 0 wr 0.69,0.52
+    E5W   N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 +0.01 100/100 pl 0 wr 0.19,0.82 | sec 2 +0.01 100/100 pl 0 wr 0.15,1.06 | swe 2 +0.01 100/100 pl 0 wr 0.69,0.52
+    E6    N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 8 +0.01 100/100 pl 0 wr 0.19,0.82 | sec 8 +0.01 100/100 pl 0 wr 0.19,1.13 | swe 8 +0.01 100/100 pl 0 wr 0.69,0.52
+    E6    N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 4 +0.01 100/100 pl 0 wr 0.17,0.82 | sec 4 +0.01 100/100 pl 0 wr 0.17,1.08 | swe 4 +0.01 100/100 pl 0 wr 0.67,0.52
+    E6    N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 +0.01 100/100 pl 0 wr 0.19,0.82 | sec 2 +0.01 100/100 pl 0 wr 0.17,1.10 | swe 2 +0.01 100/100 pl 0 wr 0.69,0.50
+    H6    N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 8 +0.01 100/100 pl 0 wr 0.22,0.78 | sec 8 +0.01 100/100 pl 0 wr 0.17,1.06 | swe 8 +0.01 100/100 pl 0 wr 0.63,0.56
+    H6    N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 4 +0.01 100/100 pl 0 wr 0.24,0.78 | sec 4 +0.01 100/100 pl 0 wr 0.11,1.02 | swe 4 +0.01 100/100 pl 0 wr 0.63,0.56
+    H6    N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 +0.01 100/100 pl 0 wr 0.26,0.80 | sec 2 +0.01 100/100 pl 0 wr 0.11,1.02 | swe 2 +0.01 100/100 pl 0 wr 0.63,0.54
+    B5L   N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 5 +0.01 100/100 pl 0 wr 0.09,0.82 | sec 8 +0.01 100/100 pl 0 wr 0.17,1.06 | swe 8 +0.00 100/100 pl 0 wr 0.65,0.52
+    B5L   N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 4 +0.01 100/100 pl 0 wr 0.45,0.80 | sec 4 +0.01 100/100 pl 0 wr 0.13,1.08 | swe 4 +0.01 100/100 pl 0 wr 0.61,0.52
+    B5L   N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 +0.01 100/100 pl 0 wr 0.50,0.82 | sec 2 +0.01 100/100 pl 0 wr 0.13,1.06 | swe 2 +0.01 100/100 pl 0 wr 0.61,0.52
+    B5W   N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 0 - -/- pl - wr -,- | sec 0 - -/- pl - wr -,- | swe 0 - -/- pl - wr -,-
+    B5W   N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 0 - -/- pl - wr -,- | sec 0 - -/- pl - wr -,- | swe 0 - -/- pl - wr -,-
+    B5W   N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 0 - -/- pl - wr -,- | sec 0 - -/- pl - wr -,- | swe 0 - -/- pl - wr -,-
+    T50L  N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 4 +0.01 100/100 pl 0 wr 0.54,0.84 | sec 6 +0.01 100/100 pl 0 wr 0.11,0.95 | swe 8 +0.01 100/100 pl 0 wr 0.69,0.54
+    T50L  N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 +0.01 100/100 pl 0 wr 0.26,0.82 | sec 4 +0.01 100/100 pl 0 wr 0.11,0.97 | swe 4 +0.01 100/100 pl 0 wr 0.69,0.52
+    T50L  N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 1 +0.01 100/100 pl 0 wr 0.22,0.82 | sec 2 +0.01 100/100 pl 0 wr 0.11,0.97 | swe 2 +0.01 100/100 pl 0 wr 0.69,0.52
+    T50W  N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 8 +0.01 100/100 pl 0 wr 0.13,0.78 | sec 8 +0.01 100/100 pl 0 wr 0.24,1.10 | swe 8 +0.01 100/100 pl 0 wr 0.69,0.54
+    T50W  N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 4 +0.01 100/100 pl 0 wr 0.09,0.78 | sec 4 +0.01 100/100 pl 0 wr 0.19,1.04 | swe 4 +0.01 100/100 pl 0 wr 0.69,0.52
+    T50W  N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 +0.01 100/100 pl 0 wr 0.15,0.80 | sec 2 +0.01 100/100 pl 0 wr 0.19,1.06 | swe 2 +0.01 100/100 pl 0 wr 0.69,0.52
+    T50H  N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 0 - -/- pl - wr -,- | sec 0 - -/- pl - wr -,- | swe 0 - -/- pl - wr -,-
+    T50H  N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 0 - -/- pl - wr -,- | sec 0 - -/- pl - wr -,- | swe 0 - -/- pl - wr -,-
+    T50H  N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 0 - -/- pl - wr -,- | sec 0 - -/- pl - wr -,- | swe 1 +0.01 100/100 pl 0 wr 1.00,0.56
+    T57L  N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 4 +0.01 100/100 pl 0 wr 0.15,0.82 | sec 8 +0.01 100/100 pl 0 wr 0.11,0.95 | swe 8 +0.01 100/100 pl 0 wr 0.67,0.58
+    T57L  N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 +0.01 100/100 pl 0 wr 0.09,0.82 | sec 4 +0.01 100/100 pl 0 wr 0.11,0.95 | swe 4 +0.01 100/100 pl 0 wr 0.67,0.56
+    T57L  N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 1 +0.01 100/100 pl 0 wr 0.09,0.82 | sec 2 +0.01 100/100 pl 0 wr 0.09,0.95 | swe 2 +0.01 100/100 pl 0 wr 0.65,0.56
+    T57W  N 10 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 8 +0.01 100/100 pl 0 wr 0.11,0.74 | sec 8 +0.01 100/100 pl 0 wr 0.15,1.08 | swe 8 +0.00 100/100 pl 0 wr 0.56,0.63
+    T57W  N 20 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 4 +0.01 100/100 pl 0 wr 0.09,0.71 | sec 4 +0.01 100/100 pl 0 wr 0.13,1.02 | swe 4 +0.01 100/100 pl 0 wr 0.56,0.84
+    T57W  N 40 V4 10% UNDECIDABLE 25% UNDECIDABLE | ten 2 +0.01 100/100 pl 0 wr 0.09,0.74 | sec 2 +0.01 100/100 pl 0 wr 0.13,1.02 | swe 2 +0.01 100/100 pl 0 wr 0.54,1.10
+
+(5) STAND COUNTS: the first N in (1, 10, 20, 40) at which the mapping is pinned; else the extrapolated passing stands K* (worst truth) from N 40
+  spread, blur 0.01: E4L 10% K* 8, 25% K* 2; E4W 10% N 1, 25% N 1; E5L 10% K* 1906, 25% K* 20; E5W 10% N 1, 25% N 1; E6 10% N 1, 25% N 1; H6 10% K* 51, 25% N 1; B5L 10% K* 1403, 25% K* 10; B5W 10% -, 25% -; T50L 10% K* 113, 25% K* 11; T50W 10% N 1, 25% N 1; T50H 10% -, 25% -; T57L 10% K* 3, 25% K* <= 1; T57W 10% K* 64, 25% K* 5
+  spread, blur 0.03: E4L 10% -, 25% -; E4W 10% K* 6, 25% K* <= 1; E5L 10% K* 8, 25% K* <= 1; E5W 10% K* 67, 25% K* 10; E6 10% K* 32, 25% K* 2; H6 10% K* 49, 25% K* 6; B5L 10% K* 12, 25% K* <= 1; B5W 10% -, 25% -; T50L 10% -, 25% -; T50W 10% K* 58, 25% K* 9; T50H 10% -, 25% -; T57L 10% not by pooling: the bias alone exceeds the tolerance, 25% K* <= 1; T57W 10% K* 43, 25% K* 5
+  common, blur 0.01: E4L 10% K* <= 1, 25% K* <= 1; E4W 10% K* <= 1, 25% N 1; E5L 10% K* <= 1, 25% K* <= 1; E5W 10% N 1, 25% N 1; E6 10% N 1, 25% N 1; H6 10% K* <= 1, 25% N 1; B5L 10% K* <= 1, 25% K* <= 1; B5W 10% -, 25% -; T50L 10% K* <= 1, 25% K* <= 1; T50W 10% N 1, 25% N 1; T50H 10% -, 25% -; T57L 10% K* <= 1, 25% K* <= 1; T57W 10% K* <= 1, 25% K* <= 1
+
+ITEM 39 (blur 0.01; V1 at 25% and V2 per arm, V4 common at 25%):
+  E4   not measurable   (arms E4L, E4W: V1 UNDECIDABLE, PINNED; V2 UNDECIDABLE, drawing-dependent)
+  E5   not measurable   (arms E5L, E5W: V1 UNDECIDABLE, PINNED; V2 UNDECIDABLE, drawing-dependent)
+  E6   Md measurable per drawing only   (arms E6: V1 PINNED; V2 drawing-dependent)
+  H6   Md measurable per drawing only   (arms H6: V1 PINNED; V2 drawing-dependent)
+  B5   not measurable   (arms B5L, B5W: V1 UNDECIDABLE, UNDECIDABLE; V2 UNDECIDABLE, UNDECIDABLE)
+  T50  not measurable   (arms T50L, T50W, T50H: V1 UNDECIDABLE, PINNED, UNDECIDABLE; V2 UNDECIDABLE, drawing-dependent, UNDECIDABLE)
+  T57  not measurable   (arms T57L, T57W: V1 UNDECIDABLE, NOT PINNED; V2 UNDECIDABLE, drawing-dependent)
+  overall on the four real calendars: NOT SUPPORTED (Md, not)
+wall 172.1 s (process)

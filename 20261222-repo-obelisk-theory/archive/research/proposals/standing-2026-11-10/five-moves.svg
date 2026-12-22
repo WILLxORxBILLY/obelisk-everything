@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" font-family="Helvetica, Arial, sans-serif" font-size="12">
+  <title>Five elementary moves of one cell, and the 2026-11-09 level motion, in a vertical slice through the cone's axis</title>
+  <desc>Agent-drawn 2026-11-10 from coordinates computed for a cell at height 0.4 and departure 0.5. Horizontal: distance from the axis. Vertical: height, 0 at the base, 1 at A.</desc>
+  <rect width="640" height="430" fill="#ffffff"/>
+  <!-- cone half-section: axis, surface, floor -->
+  <polygon points="60,60 320,340 60,340" fill="#e9e6df" stroke="none"/>
+  <line x1="60" y1="60" x2="320" y2="340" stroke="#444" stroke-width="2"/>
+  <line x1="60" y1="340" x2="600" y2="340" stroke="#444" stroke-width="2"/>
+  <line x1="60" y1="40" x2="60" y2="340" stroke="#999" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="60" y1="60" x2="600" y2="60" stroke="#bbb" stroke-width="1" stroke-dasharray="2 5"/>
+  <text x="66" y="52" fill="#222" font-weight="bold">A (height 1)</text>
+  <text x="110" y="300" fill="#555">the cone</text>
+  <text x="470" y="356" fill="#555">base (height 0)</text>
+  <text x="470" y="56" fill="#888">level with A</text>
+  <!-- departure of the start cell -->
+  <line x1="216" y1="228" x2="346" y2="228" stroke="#888" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="252" y="243" fill="#666">departure 0.5</text>
+  <!-- start cell -->
+  <circle cx="346" cy="228" r="6" fill="#111"/>
+  <text x="356" y="222" fill="#111" font-weight="bold">the cell</text>
+  <!-- M1 slide in -->
+  <line x1="340" y1="228" x2="289" y2="228" stroke="#1a7f37" stroke-width="2.5"/>
+  <polygon points="281,228 291,223 291,233" fill="#1a7f37"/>
+  <text x="262" y="214" fill="#1a7f37">1 slide in</text>
+  <!-- M2 toward A -->
+  <line x1="341" y1="225" x2="239" y2="165" stroke="#0b61a4" stroke-width="2.5"/>
+  <polygon points="231.6,160.8 243,162 238,171" fill="#0b61a4"/>
+  <text x="150" y="150" fill="#0b61a4">2 toward A</text>
+  <!-- M3 straight down -->
+  <line x1="346" y1="234" x2="346" y2="304" stroke="#b35900" stroke-width="2.5"/>
+  <polygon points="346,312 341,302 351,302" fill="#b35900"/>
+  <text x="298" y="290" fill="#b35900">3 down</text>
+  <!-- M5 rise at fixed departure -->
+  <line x1="342" y1="224" x2="274" y2="150" stroke="#8250df" stroke-width="2.5"/>
+  <polygon points="268,144 279,148 272,155" fill="#8250df"/>
+  <text x="276" y="136" fill="#8250df">5 rise</text>
+  <!-- M4 turn: out of the page -->
+  <path d="M 356 236 A 16 9 0 1 1 372 228" fill="none" stroke="#555" stroke-width="2"/>
+  <polygon points="372,228 366,236 377,236" fill="#555"/>
+  <text x="380" y="246" fill="#555">4 turn (round the axis,</text>
+  <text x="380" y="260" fill="#555">out of this slice)</text>
+  <!-- 2026-11-09 level motion -->
+  <line x1="351" y1="232" x2="383" y2="296" stroke="#cf222e" stroke-width="2.5"/>
+  <polygon points="388.25,301.5 378,297 387,291" fill="#cf222e"/>
+  <line x1="388.25" y1="301.5" x2="418" y2="346" stroke="#cf222e" stroke-width="2" stroke-dasharray="5 4"/>
+  <circle cx="421.1" cy="350.9" r="4" fill="none" stroke="#cf222e" stroke-width="2"/>
+  <text x="400" y="290" fill="#cf222e">the 11-09 level motion</text>
+  <text x="430" y="376" fill="#cf222e">below the base: no longer a place</text>
+  <!-- legend -->
+  <text x="60" y="400" fill="#333">Start: height 0.4, distance from axis 1.1, departure 0.5. Arrowheads show where each move puts the cell.</text>
+  <text x="60" y="416" fill="#333">Level motion: departure 0.5 to 0.4 lands at height 0.14; to 0.35 lands at height −0.04.</text>
+</svg>

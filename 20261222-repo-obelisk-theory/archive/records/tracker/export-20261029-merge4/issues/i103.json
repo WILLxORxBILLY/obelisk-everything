@@ -1,0 +1,32 @@
+{
+  "author": "claude",
+  "body": "Owner alpha-trion, reviewer starscream. Run folder records/runs/20261029-apply-tc026-027/ (brief.md). [head's judgement] Both records reviewed and rechecked pass (#101 at 9a223c2, #102 at b6e4d10); they add dated notes and addenda only. Apply exactly the proposed texts, TC-026 first on shared lines; re-pin refused lines, register pin, THEORY §1 §3 §5 digests + whole file, research-checker document pin 114; CLAIMS addenda in note fields only, builder not run; records marked applied; RESULTS.md with every pin before/after and checks. Will's questions in the records stay open.\n\nDone when: applied, checks green except named baseline failures, reviewed by starscream, committed by the head; merged on Will's word.",
+  "branch": "claude/obelisk-head-2-a53011",
+  "comments": 0,
+  "createdAt": 1793268000000,
+  "labels": [
+    "theory",
+    "change-record"
+  ],
+  "note_blocked_resolved": "2026-10-29 05:30 alpha-trion applied both records and every re-pin; stopped on one choice: a trailing [W-054] tag on CURRENT-POSITION line 35 breaks the register's succession at that line in two behaviour tests. Head: option A [head's judgement], drop the tag (the note already names W-054), re-pin the two hashes. All other checks unchanged from baseline (register stale known; research checker's 8 pre-existing math errors; package 238 passed / 1 known failure). Finishing; then commit and starscream review.",
+  "note_closed": "2026-10-29: CLOSED with merge 3: main 13afad7 -> b40d4d6 on W-057 ('Merge'). Finding 5 (citation check's tc rule misses addenda) and the stale 'D5 open' / cluster-sense 'agent' strings in package and viewer wait for a later ratchet issue. Record: records/runs/20261029-merge-3/MERGE.md.",
+  "note_finished": "2026-10-29 FINISHED (alpha-trion): both records applied with every re-pin, option A taken; checks at baseline. STATUS: done, not run after option A: research checker, node tests, check_proofs.py, pytest (inputs untouched). Committed by the head; starscream review dispatched.",
+  "note_fixes": "2026-10-29 06:00 findings 1-4 applied and committed c85af56 (tags on CP 37, 120 dropped [head's judgement]; pins 27baaee2, 54d6d5af, 619261b7; records corrected; recipe reproduces byte for byte; checks at baseline). Starscream recheck dispatched. Finding 5 for ratchet later.",
+  "note_rechecked": "2026-10-29 06:15 RECHECK pass (starscream at c85af56). Application complete; W-054 and W-055 in the carriers; finding 5 (citation check's tc rule misses addenda) to a later ratchet issue. Closes with the merge to main on Will's word.",
+  "note_review_dispatched": "2026-10-29 05:35 application committed 9785475; W-054/W-055 tc correction rows appended; starscream review of the application dispatched at 9785475.",
+  "note_reviewed": "2026-10-29 REVIEWED (starscream at 9785475; review.md committed ee683a8): pass with changes, 5 findings, none blocking; all notes exact, every pin reproduced, option A confirmed. Head: drop the tags on CP 37 and 120 too [head's judgement] (finding 1); 2-4 text fixes; 5 (citation check's tc rule misses addenda) to ratchet later. Alpha-trion applying; then a short recheck.",
+  "note_started": "2026-10-29 05:22 STARTED: brief committed; alpha-trion dispatched by the head.",
+  "num": 103,
+  "owner": "alpha-trion",
+  "priority": "p1",
+  "refs": [
+    "#101",
+    "#102",
+    "W-054",
+    "W-055"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Apply TC-026 (agent) and TC-027 (L2 supplied) to the carriers in one step, with re-pins",
+  "updatedAt": 1793268000000
+}

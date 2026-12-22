@@ -1,0 +1,67 @@
+cwd /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/rev73/empty shared73 blob 7856356a7b8cef132394fd3eb536ecdd60d8565a
+gen 77
+scored base 104
+scored b+0.05 133
+scored d_dx0.9 158
+scored d_dx1.1 187
+scored d_dx0.95 213
+scored d_dx1.05 241
+scored dc_dx0.9 267
+REPRO base identical to results73.json: True
+G-a True []
+base      N10  COUNTS | tent 178/200 conf[171, 0, 7] wt7 wr14 {'named': 178, 'ps_few': 22} | sector 194/200 conf[0, 194, 0] wt0 wr0 {'named': 194, 'ps_few': 6} | sweep 200/200 conf[0, 0, 200] wt0 wr0 {'named': 200}
+           detect any/600: {'clean': 15, 'same': 15}  tests T1h T1d T2h T2d T3h T3d: {'clean': [3, 12, 0, 0, 6, 6], 'same': [3, 12, 0, 0, 6, 6]}
+base      N20  COUNTS | tent 99/100 conf[98, 0, 1] wt1 wr2 {'named': 99, 'ps_few': 1} | sector 100/100 conf[0, 100, 0] wt0 wr0 {'named': 100} | sweep 100/100 conf[0, 0, 100] wt0 wr0 {'named': 100}
+           detect any/300: {'clean': 6, 'same': 6}  tests T1h T1d T2h T2d T3h T3d: {'clean': [3, 3, 0, 0, 3, 3], 'same': [3, 3, 0, 0, 3, 3]}
+base      N40  COUNTS | tent 50/50 conf[50, 0, 0] wt0 wr0 {'named': 50} | sector 50/50 conf[0, 50, 0] wt0 wr0 {'named': 50} | sweep 50/50 conf[0, 0, 50] wt0 wr0 {'named': 50}
+           detect any/150: {'clean': 0, 'same': 0}  tests T1h T1d T2h T2d T3h T3d: {'clean': [0, 0, 0, 0, 6, 0], 'same': [0, 0, 0, 0, 6, 0]}
+REPRO b+0.05 identical to results73.json: True
+b+0.05    N10  no | tent 178/200 conf[162, 0, 16] wt16 wr6 {'named': 178, 'ps_few': 22} | sector 194/200 conf[0, 194, 0] wt0 wr1 {'named': 194, 'ps_few': 6} | sweep 200/200 conf[0, 0, 200] wt0 wr0 {'named': 200}
+           detect any/600: {'clean': 600, 'same': 15, 'mirror': 600, 'indep': 288}  tests T1h T1d T2h T2d T3h T3d: {'clean': [3, 600, 0, 0, 6, 6], 'same': [3, 12, 0, 0, 6, 6], 'mirror': [3, 600, 0, 0, 6, 6], 'indep': [3, 288, 0, 0, 6, 6]}
+b+0.05    N20  COUNTS | tent 99/100 conf[97, 0, 2] wt2 wr2 {'named': 99, 'ps_few': 1} | sector 100/100 conf[0, 100, 0] wt0 wr0 {'named': 100} | sweep 100/100 conf[0, 0, 100] wt0 wr0 {'named': 100}
+           detect any/300: {'clean': 300, 'same': 6, 'mirror': 300, 'indep': 165}  tests T1h T1d T2h T2d T3h T3d: {'clean': [3, 300, 0, 0, 3, 3], 'same': [3, 3, 0, 0, 3, 3], 'mirror': [3, 300, 0, 0, 3, 3], 'indep': [3, 165, 0, 0, 3, 3]}
+b+0.05    N40  COUNTS | tent 50/50 conf[50, 0, 0] wt0 wr0 {'named': 50} | sector 50/50 conf[0, 50, 0] wt0 wr0 {'named': 50} | sweep 50/50 conf[0, 0, 50] wt0 wr0 {'named': 50}
+           detect any/150: {'clean': 150, 'same': 0, 'mirror': 150, 'indep': 69}  tests T1h T1d T2h T2d T3h T3d: {'clean': [0, 150, 0, 0, 6, 0], 'same': [0, 0, 0, 0, 6, 0], 'mirror': [0, 150, 0, 0, 6, 0], 'indep': [0, 69, 0, 0, 6, 0]}
+REPRO d_dx0.9 identical to results73.json: True
+d_dx0.9   N10  no | tent 173/200 conf[76, 0, 97] wt97 wr155 {'named': 173, 'ps_few': 27} | sector 193/200 conf[3, 190, 0] wt3 wr12 {'named': 193, 'ps_few': 7} | sweep 200/200 conf[0, 0, 200] wt0 wr0 {'named': 200}
+           detect any/600: {'clean': 600, 'same': 15, 'mirror': 600, 'indep': 291}  tests T1h T1d T2h T2d T3h T3d: {'clean': [3, 600, 0, 1, 6, 165], 'same': [3, 12, 0, 0, 6, 6], 'mirror': [3, 600, 0, 13, 6, 193], 'indep': [3, 291, 0, 6, 6, 99]}
+d_dx0.9   N20  no | tent 99/100 conf[51, 0, 48] wt48 wr92 {'named': 99, 'ps_few': 1} | sector 100/100 conf[1, 99, 0] wt1 wr2 {'named': 100} | sweep 100/100 conf[0, 0, 100] wt0 wr0 {'named': 100}
+           detect any/300: {'clean': 300, 'same': 6, 'mirror': 300, 'indep': 174}  tests T1h T1d T2h T2d T3h T3d: {'clean': [3, 300, 0, 2, 3, 129], 'same': [3, 3, 0, 0, 3, 3], 'mirror': [3, 300, 0, 13, 3, 140], 'indep': [3, 171, 0, 7, 3, 71]}
+d_dx0.9   N40  no | tent 50/50 conf[28, 0, 22] wt22 wr49 {'named': 50} | sector 50/50 conf[0, 50, 0] wt0 wr0 {'named': 50} | sweep 50/50 conf[0, 0, 50] wt0 wr0 {'named': 50}
+           detect any/150: {'clean': 150, 'same': 0, 'mirror': 150, 'indep': 72}  tests T1h T1d T2h T2d T3h T3d: {'clean': [0, 150, 0, 2, 6, 100], 'same': [0, 0, 0, 0, 6, 0], 'mirror': [0, 150, 0, 19, 6, 108], 'indep': [0, 72, 0, 8, 6, 60]}
+REPRO d_dx1.1 identical to results73.json: True
+d_dx1.1   N10  no | tent 184/200 conf[177, 7, 0] wt7 wr12 {'named': 184, 'ps_few': 16} | sector 195/200 conf[0, 195, 0] wt0 wr1 {'named': 195, 'ps_few': 5} | sweep 200/200 conf[39, 0, 161] wt39 wr194 {'named': 200}
+           detect any/600: {'clean': 600, 'same': 15, 'mirror': 600, 'indep': 327}  tests T1h T1d T2h T2d T3h T3d: {'clean': [3, 600, 0, 1, 6, 172], 'same': [3, 12, 0, 0, 6, 6], 'mirror': [3, 600, 0, 11, 6, 194], 'indep': [3, 324, 0, 3, 6, 109]}
+d_dx1.1   N20  COUNTS | tent 100/100 conf[100, 0, 0] wt0 wr1 {'named': 100} | sector 100/100 conf[0, 100, 0] wt0 wr0 {'named': 100} | sweep 100/100 conf[5, 0, 95] wt5 wr100 {'named': 100}
+           detect any/300: {'clean': 300, 'same': 6, 'mirror': 300, 'indep': 144}  tests T1h T1d T2h T2d T3h T3d: {'clean': [3, 300, 0, 1, 3, 117], 'same': [3, 3, 0, 0, 3, 3], 'mirror': [3, 300, 0, 13, 3, 129], 'indep': [3, 144, 0, 4, 3, 52]}
+d_dx1.1   N40  COUNTS | tent 50/50 conf[50, 0, 0] wt0 wr0 {'named': 50} | sector 50/50 conf[0, 50, 0] wt0 wr0 {'named': 50} | sweep 50/50 conf[2, 0, 48] wt2 wr50 {'named': 50}
+           detect any/150: {'clean': 150, 'same': 0, 'mirror': 150, 'indep': 90}  tests T1h T1d T2h T2d T3h T3d: {'clean': [0, 150, 0, 4, 6, 92], 'same': [0, 0, 0, 0, 6, 0], 'mirror': [0, 150, 0, 20, 6, 104], 'indep': [0, 90, 0, 11, 6, 60]}
+d_dx0.95  N10  no | tent 175/200 conf[152, 0, 23] wt23 wr74 {'named': 175, 'ps_few': 25} | sector 194/200 conf[1, 193, 0] wt1 wr2 {'named': 194, 'ps_few': 6} | sweep 200/200 conf[0, 0, 200] wt0 wr0 {'named': 200}
+           detect any/600: {'clean': 598, 'same': 15, 'mirror': 600, 'indep': 270}  tests T1h T1d T2h T2d T3h T3d: {'clean': [3, 598, 0, 0, 6, 105], 'same': [3, 12, 0, 0, 6, 6], 'mirror': [3, 600, 0, 1, 6, 165], 'indep': [3, 267, 0, 1, 6, 76]}
+d_dx0.95  N20  no | tent 99/100 conf[94, 0, 5] wt5 wr33 {'named': 99, 'ps_few': 1} | sector 100/100 conf[0, 100, 0] wt0 wr0 {'named': 100} | sweep 100/100 conf[0, 0, 100] wt0 wr0 {'named': 100}
+           detect any/300: {'clean': 300, 'same': 6, 'mirror': 300, 'indep': 150}  tests T1h T1d T2h T2d T3h T3d: {'clean': [3, 300, 0, 0, 3, 84], 'same': [3, 3, 0, 0, 3, 3], 'mirror': [3, 300, 0, 2, 3, 129], 'indep': [3, 147, 0, 1, 3, 66]}
+d_dx0.95  N40  COUNTS | tent 50/50 conf[50, 0, 0] wt0 wr15 {'named': 50} | sector 50/50 conf[0, 50, 0] wt0 wr0 {'named': 50} | sweep 50/50 conf[0, 0, 50] wt0 wr0 {'named': 50}
+           detect any/150: {'clean': 150, 'same': 0, 'mirror': 150, 'indep': 75}  tests T1h T1d T2h T2d T3h T3d: {'clean': [0, 150, 0, 0, 6, 81], 'same': [0, 0, 0, 0, 6, 0], 'mirror': [0, 150, 0, 2, 6, 100], 'indep': [0, 75, 0, 1, 6, 52]}
+d_dx1.05  N10  COUNTS | tent 181/200 conf[180, 0, 1] wt1 wr3 {'named': 181, 'ps_few': 19} | sector 194/200 conf[0, 194, 0] wt0 wr0 {'named': 194, 'ps_few': 6} | sweep 200/200 conf[0, 0, 200] wt0 wr31 {'named': 200}
+           detect any/600: {'clean': 599, 'same': 15, 'mirror': 600, 'indep': 294}  tests T1h T1d T2h T2d T3h T3d: {'clean': [3, 599, 0, 0, 6, 101], 'same': [3, 12, 0, 0, 6, 6], 'mirror': [3, 600, 0, 1, 6, 172], 'indep': [3, 294, 0, 0, 6, 88]}
+d_dx1.05  N20  COUNTS | tent 100/100 conf[99, 0, 1] wt1 wr1 {'named': 100} | sector 100/100 conf[0, 100, 0] wt0 wr0 {'named': 100} | sweep 100/100 conf[0, 0, 100] wt0 wr5 {'named': 100}
+           detect any/300: {'clean': 300, 'same': 6, 'mirror': 300, 'indep': 144}  tests T1h T1d T2h T2d T3h T3d: {'clean': [3, 300, 0, 0, 3, 78], 'same': [3, 3, 0, 0, 3, 3], 'mirror': [3, 300, 0, 1, 3, 117], 'indep': [3, 141, 0, 0, 3, 62]}
+d_dx1.05  N40  COUNTS | tent 50/50 conf[50, 0, 0] wt0 wr0 {'named': 50} | sector 50/50 conf[0, 50, 0] wt0 wr0 {'named': 50} | sweep 50/50 conf[0, 0, 50] wt0 wr0 {'named': 50}
+           detect any/150: {'clean': 150, 'same': 0, 'mirror': 150, 'indep': 57}  tests T1h T1d T2h T2d T3h T3d: {'clean': [0, 150, 0, 0, 6, 68], 'same': [0, 0, 0, 0, 6, 0], 'mirror': [0, 150, 0, 4, 6, 92], 'indep': [0, 57, 0, 2, 6, 37]}
+dc_dx0.9  N10  no | tent 173/200 conf[48, 0, 125] wt125 wr145 {'named': 173, 'ps_few': 27} | sector 193/200 conf[2, 191, 0] wt2 wr6 {'named': 193, 'ps_few': 7} | sweep 200/200 conf[0, 0, 200] wt0 wr0 {'named': 200}
+           detect any/600: {'clean': 197, 'same': 15, 'mirror': 228, 'indep': 112}  tests T1h T1d T2h T2d T3h T3d: {'clean': [3, 195, 0, 1, 6, 165], 'same': [3, 12, 0, 0, 6, 6], 'mirror': [3, 222, 0, 13, 6, 193], 'indep': [3, 109, 0, 1, 6, 93]}
+dc_dx0.9  N20  no | tent 99/100 conf[26, 0, 73] wt73 wr88 {'named': 99, 'ps_few': 1} | sector 100/100 conf[0, 100, 0] wt0 wr0 {'named': 100} | sweep 100/100 conf[0, 0, 100] wt0 wr0 {'named': 100}
+           detect any/300: {'clean': 140, 'same': 6, 'mirror': 157, 'indep': 89}  tests T1h T1d T2h T2d T3h T3d: {'clean': [3, 138, 0, 2, 3, 129], 'same': [3, 3, 0, 0, 3, 3], 'mirror': [3, 152, 0, 13, 3, 140], 'indep': [3, 87, 0, 4, 3, 76]}
+dc_dx0.9  N40  no | tent 50/50 conf[11, 0, 39] wt39 wr48 {'named': 50} | sector 50/50 conf[0, 50, 0] wt0 wr0 {'named': 50} | sweep 50/50 conf[0, 0, 50] wt0 wr0 {'named': 50}
+           detect any/150: {'clean': 84, 'same': 0, 'mirror': 86, 'indep': 49}  tests T1h T1d T2h T2d T3h T3d: {'clean': [0, 84, 0, 2, 6, 100], 'same': [0, 0, 0, 0, 6, 0], 'mirror': [0, 84, 0, 19, 6, 108], 'indep': [0, 47, 0, 10, 6, 62]}
+E1probe N10 tent: b+0.05 as run wrong 16/178; b+0.05 with base's W windows wrong 13/178
+E1probe N10 sector: b+0.05 as run wrong 0/194; b+0.05 with base's W windows wrong 0/194
+E1probe N10 sweep: b+0.05 as run wrong 0/200; b+0.05 with base's W windows wrong 0/200
+E1probe N20 tent: b+0.05 as run wrong 2/99; b+0.05 with base's W windows wrong 2/99
+E1probe N20 sector: b+0.05 as run wrong 0/100; b+0.05 with base's W windows wrong 0/100
+E1probe N20 sweep: b+0.05 as run wrong 0/100; b+0.05 with base's W windows wrong 0/100
+E1probe N40 tent: b+0.05 as run wrong 0/50; b+0.05 with base's W windows wrong 0/50
+E1probe N40 sector: b+0.05 as run wrong 0/50; b+0.05 with base's W windows wrong 0/50
+E1probe N40 sweep: b+0.05 as run wrong 0/50; b+0.05 with base's W windows wrong 0/50
+wall 274
+/usr/bin/python3 -u ../code/rev73.py  1065.13s user 1.53s system 388% cpu 4:34.69 total

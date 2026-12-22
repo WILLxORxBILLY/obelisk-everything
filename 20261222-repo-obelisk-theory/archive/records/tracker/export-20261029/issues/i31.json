@@ -1,0 +1,29 @@
+{
+  "author": "claude",
+  "body": "Will (2026-10-26): find work autonomously. (a) Sector one-cell: exact Omega'(R) = (sqrt2/(R sqrt(R^2-1)))(1 - sqrt2/sqrt(1+R^2)); the downward lean at fixed r for s <= sqrt2 reduces to R(1+R^2)Omega'/Omega > 3 (starscream #17 F6: minimum 9.13 near R = 2.2); end asymptotics proved, interior by a certified grid. (b) Sweep one-cell lean: d/dt[tE(R)(3-3t+t^2)] at fixed r = -arccos(1/R)(3-3t+t^2) - tE(R)(3-2t) < 0 (starscream #20 F9), written out. (c) #17 F4 converse: for tent, sector and sweep, if the vertical segment below p is not inside W(p) then some neighbour o on p's A-ray beyond p covers p but not p', and lowering p raises the gap; so 'never raises, for every configuration' forces the vertical hang. Deliverable records/runs/20261026-lean-proofs/ (PACKET.md with proofs, check.py). Candidate Lean statements listed for alpha-trion, not written.\n\nDone when: committed, starscream has reviewed, lead merges on Will's word.",
+  "branch": "claude/research-packet-905ad9",
+  "comments": 0,
+  "createdAt": 1793030000000,
+  "labels": [
+    "theory",
+    "research"
+  ],
+  "note": "2026-10-26: committed 8600e49. T1 sector lean for s <= sqrt2 proved (exact Omega', F increasing, analytic ends eps < 0.272 and R >= 3, bracket certificate on [1.128, 3] with smallest margin 0.34). T2 sweep lean proved from the closed form. T3 for tent, sector and sweep the volume form of a 'never raises' property is equivalent to its set form (neighbour just beyond the cell on its line of sight): the converses of #17 F4 and #10 are proved; #16's minimality is also in the volume form for these drawings. Candidate Lean statements listed. Awaiting starscream.",
+  "note2": "2026-10-26: T4 added (slowing speed law: departure ~ 1/t^2, constant 18 on the floor for tent and sweep; worded as what each unmade speed choice would do, H1 unchanged); exact 'later results' notes for #16, #17, #20 in section 3 for the lead to lift. Tip 0bdcde0 for this folder; branch tip 7d160bc.",
+  "note_merge": "2026-10-26: merged to main by the head on Will's word (\"Yes, merge the three research packets (#30, #31, #32) with the later-results notes to main and close their tracker issues.\"). main = 71633ed; the section 3 'later result' notes were appended verbatim to records/runs/20261022-pplx-triage/PACKET.md, 20261022-shadow-vs-minkowski/PACKET.md and 20261023-where-cells-go/PACKET.md in commit 71633ed. Starscream set review pass with changes, all required errata applied. Nothing adopted.",
+  "num": 31,
+  "owner": "researcher",
+  "priority": "p2",
+  "refs": [
+    "#17 F4 F6",
+    "#20 F9",
+    "#23",
+    "8600e49",
+    "records/runs/20261026-lean-proofs/PACKET.md"
+  ],
+  "review": "starscream 2026-10-26 (set review): pass with changes, F1-F6 required, F7-F8 advisory. Applied at 880a587: bracket from 1.12; ratio sentence corrected (F/Omega >= 9.13 near R = 2.2); floor cells covered in T3; #16 and #20 notes corrected; T4 worded as what each unmade speed choice does, H1 unchanged. Awaiting Will's word to merge.",
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Proofs closing computed gaps: sector and sweep downward lean; the straight-down converse (#17 F4) for the three drawings",
+  "updatedAt": 1793060000000
+}

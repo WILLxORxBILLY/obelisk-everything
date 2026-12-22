@@ -1,0 +1,85 @@
+{
+  "worker": "08-composition",
+  "task": "Independent end-to-end composition of all current structural primitives",
+  "observed_start": {
+    "utc": "2026-09-20T12:28:32Z",
+    "local": "2026-09-20T07:28:32-05:00",
+    "note": "First explicitly observed timestamp; work began shortly before this timestamp while reading the frozen contract."
+  },
+  "observed_end": {
+    "utc": "2026-09-20T12:34:02Z",
+    "local": "2026-09-20T07:34:02-05:00"
+  },
+  "budget": {
+    "wall_clock_instruction_minutes": 70,
+    "soft_token_target": 40000,
+    "enforcement": "instruction-level target, not a provider hard cap",
+    "diagnostic_triggered": false,
+    "diagnostic_trigger_reason": null
+  },
+  "token_counts": {
+    "input": null,
+    "output": null,
+    "total": null,
+    "availability": "unavailable: no token counter was exposed to this worker"
+  },
+  "commands_and_tests": [
+    {
+      "command": "python3 witness.py | tee run-output.txt",
+      "exit": 0,
+      "result": "Initial numeric assertions passed; matplotlib unavailable."
+    },
+    {
+      "command": "python3 witness.py | tee run-output.txt && python3 -m py_compile witness.py && test artifacts",
+      "exit": 1,
+      "result": "Found fallback plotting bug: qs was initialized only inside failed matplotlib import path."
+    },
+    {
+      "command": "python3 witness.py | tee run-output.txt && python3 -m py_compile witness.py && test artifacts",
+      "exit": 0,
+      "result": "All assertions and artifact checks passed; dependency-free SVG fallback written."
+    },
+    {
+      "command": "python3 witness.py | tee run-output.txt && python3 -m py_compile witness.py && python3 -m json.tool witness-output.json >/dev/null && test -s REPORT.md && test -s witness-output.json && test -s trajectory.csv && test -s trajectory.svg",
+      "exit": 0,
+      "result": "Final run passed after adding finite nonrejection and homothetic volume checks; JSON valid and every required artifact nonempty."
+    }
+  ],
+  "artifacts_written": [
+    "REPORT.md",
+    "TELEMETRY.json",
+    "witness.py",
+    "witness-output.json",
+    "trajectory.csv",
+    "trajectory.svg",
+    "run-output.txt"
+  ],
+  "proof_obligations": {
+    "proved": [
+      "Explicit finite individually nonrejected belief family, including an inconsistent pair",
+      "Optional school labeling, rotating/contact beliefs, and an adopted inactive belief coexist",
+      "3D conical homothetic scaffold has exact positive residual volume q",
+      "Chosen density integrates to kappa log(q_a/q_b) and yields diminishing marginal return q/kappa",
+      "Tempered Bayesian update has thresholds 1,2,2,4,8 and one-way selection",
+      "Entropy-regularized heterogeneous relative-return choice yields the stated logit shares",
+      "One exact scenario has progress, diminishing returns, reallocation, later gap expansion, increased desired allocation after regression, and finite-time nonattainment",
+      "A fixed-composition instantaneous scalar increasing-allocation model cannot reverse from progress to expansion"
+    ],
+    "refuted_or_blocked": [
+      "Progress-to-expansion reversal from a one-dimensional autonomous instantaneous increasing allocation response alone",
+      "Any inference that Bayesian sorting by itself supplies the geometric 1/q density",
+      "Any inference that reopening the gap reverses adoption or Bayesian evidence"
+    ],
+    "open": [
+      "Empirical calibration and validation of receptivity, density, allocation, opening rate, and timing",
+      "Universality across measurements or schools",
+      "Author ratification of witness-only functional forms"
+    ]
+  },
+  "blockers": [
+    {
+      "issue": "matplotlib not installed",
+      "resolution": "Generated trajectory.svg with a dependency-free SVG fallback; numerical verification was unaffected."
+    }
+  ]
+}

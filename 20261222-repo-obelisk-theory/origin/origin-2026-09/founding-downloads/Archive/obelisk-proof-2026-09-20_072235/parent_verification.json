@@ -1,0 +1,168 @@
+{
+  "status": "passed",
+  "kind": "synthetic numeric and finite exact checks; not a universal proof",
+  "check_groups": 17,
+  "checks": [
+    {
+      "name": "finite residual inclusion iff every indicator-weight gap is nonincreasing",
+      "passed": true,
+      "detail": {
+        "ordered_pairs": 256
+      }
+    },
+    {
+      "name": "mixed movement admits opposing strictly-positive-weight signs",
+      "passed": true,
+      "detail": {
+        "weight_1_change": -2,
+        "weight_2_change": 2
+      }
+    },
+    {
+      "name": "Bayes odds identity for differing nondegenerate priors",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "equal-unit least-cost-first exchange witness",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "raw conversion cost does not order cost per weighted progress",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "allocation weights normalized",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "positive predicted late-gap equilibrium above initial gap",
+      "passed": true,
+      "detail": {
+        "zero_sensitivity_floor": 0.05,
+        "q_star": 0.8
+      }
+    },
+    {
+      "name": "initial productive inward phase",
+      "passed": true,
+      "detail": {
+        "initial_q_dot": -0.5549864053287688
+      }
+    },
+    {
+      "name": "positive bounded finite-time gap, moving alternatives",
+      "passed": true,
+      "detail": {
+        "min_gap": 0.06684771988334495,
+        "max_gap": 0.7999907091447662
+      }
+    },
+    {
+      "name": "one observed inward-to-outward transition, no reverse",
+      "passed": true,
+      "detail": {
+        "transition_brackets": [
+          [
+            6.87,
+            6.875
+          ]
+        ]
+      }
+    },
+    {
+      "name": "step-halving numerical convergence",
+      "passed": true,
+      "detail": {
+        "max_gap_discrepancy": 2.118677455698048e-11
+      }
+    },
+    {
+      "name": "late-time gap matches analytic limit",
+      "passed": true,
+      "detail": {
+        "q_at_end": 0.7999907091447662,
+        "q_star": 0.8
+      }
+    },
+    {
+      "name": "positive work density and correct inward work identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "scaffolding remains outside unit-volume ideal",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "net flow decomposes into reopening minus productive removal",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "endorsement may be fixed independently of effort shares",
+      "passed": true,
+      "detail": {
+        "endorsement": 1,
+        "effort_share_initial": 0.6799864053287688,
+        "effort_share_final": 0.05000203237450343
+      }
+    },
+    {
+      "name": "fixed alternatives show no observed sign reversal",
+      "passed": true,
+      "detail": {
+        "final_gap": 1.6698276494087658e-53,
+        "final_q_dot": -8.349138247043829e-54
+      }
+    }
+  ],
+  "started_epoch": 1789913001.465334,
+  "finished_epoch": 1789913001.9963388,
+  "parameters": {
+    "a": 0.5,
+    "k": 2.0,
+    "Q": 1.0,
+    "types": [
+      {
+        "weight": 0.1,
+        "beta": 0.0,
+        "value": 1.0,
+        "alternative_slope": 0.1,
+        "bias": 0.0
+      },
+      {
+        "weight": 0.25,
+        "beta": 0.5,
+        "value": 0.7,
+        "alternative_slope": 0.1,
+        "bias": 0.0
+      },
+      {
+        "weight": 0.25,
+        "beta": 1.0,
+        "value": 1.4,
+        "alternative_slope": 0.15,
+        "bias": 0.0
+      },
+      {
+        "weight": 0.4,
+        "beta": 3.0,
+        "value": 1.0,
+        "alternative_slope": 0.2,
+        "bias": 0.0
+      }
+    ]
+  },
+  "turning_bracket": [
+    [
+      6.87,
+      6.875
+    ]
+  ],
+  "q_star": 0.8
+}

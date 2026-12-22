@@ -1,0 +1,125 @@
+{
+  "workstream": "19-adoption-distribution",
+  "task": "Close the omitted L2 distributional layer with typed adoption laws, exact sufficiency results, counterexamples, and a non-entailment/conditional dynamics interface",
+  "budget": {
+    "type": "instruction-level wall-clock maximum and soft token target",
+    "wall_clock_minutes_max": 70,
+    "soft_token_target": 50000,
+    "diagnostic_cutoff_minutes": 55,
+    "diagnostic_cutoff_observable_token_fraction": 0.8,
+    "provider_enforced": false,
+    "overall_deadline_local": "2026-09-20T12:22:35-05:00"
+  },
+  "telemetry": {
+    "started_at": null,
+    "started_at_note": "No clock sample was taken before source inspection began; the actual start timestamp is unavailable and was not inferred.",
+    "first_clock_sample_utc": "2026-09-20T13:20:37Z",
+    "first_clock_sample_local": "2026-09-20T08:20:37-0500",
+    "ended_at_utc": "2026-09-20T13:25:07Z",
+    "ended_at_local": "2026-09-20T08:25:07-0500",
+    "provider_input_tokens": null,
+    "provider_output_tokens": null,
+    "provider_total_tokens": null,
+    "token_note": "Provider token telemetry was unavailable.",
+    "diagnostic_mode_entered": false,
+    "diagnostic_trigger_reason": null
+  },
+  "sources_inspected": [
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/SOURCE_CONTRACT.md",
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/PROOF.md",
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/14-fidelity-review/REPORT.md",
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/11-semantic-composition/REPORT.md",
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/02-geometry/REPORT.md",
+    "/Users/founder/exports/session-20260919_053954_a5a79f-preserved/reading/part-05.txt lines 234-264",
+    "/Users/founder/.hermes/skills/research/source-faithful-editing/SKILL.md",
+    "/Users/founder/.hermes/skills/research/source-faithful-editing/references/proof-closure-and-lossy-abstraction.md"
+  ],
+  "authorship_separation": {
+    "author_commitments": [
+      "L2 is associated with adoption distribution and should preserve dispersion and clustering rather than silently selecting a mean.",
+      "Adoption remains separate from morale, effort, and material/geometric progress.",
+      "Discrete beliefs and nonrejection/joint-compatibility distinctions remain in force.",
+      "Growth and decay retain the geometric gap direction, and application measurements/dynamics remain parameterized.",
+      "No mandatory exhaustion phase or zero-gap arrival is reinstated."
+    ],
+    "added_representations": [
+      "Population probability space, finite observed belief panel, per-belief measurable adoption spaces, and activity maps.",
+      "Joint pattern pushforward law, one-belief marginals, and network-weighted edge law.",
+      "Optional score, variance, kernel, homophily, and scalar-summary maps.",
+      "Functional fiber criterion and affine mean-sufficiency theorem.",
+      "All finite numerical counterexamples and the multiplicative positive-gap interface.",
+      "Every signed or monotone coupling between adoption and gap velocity."
+    ],
+    "empirical_open_inputs": [
+      "Population, time window, evidence, missingness, weighting, adoption scale, and school grouping.",
+      "Network/subgroup relation and operational clustering statistic.",
+      "Interaction kernel, gap coupling, parameter calibration, and empirical validation."
+    ]
+  },
+  "commands_and_tests": [
+    {
+      "operation": "python3 exact_checks.py",
+      "exit_code": 0,
+      "result": "Seven exact-rational check groups passed and CHECK_RESULTS.json was written."
+    },
+    {
+      "operation": "python3 -m py_compile exact_checks.py; rerun exact_checks.py; parse CHECK_RESULTS.json; assert 11 required report sections; enumerate output artifacts",
+      "exit_code": 0,
+      "result": "Python syntax passed, all seven checks passed again, all required sections were present, and REPORT.md, exact_checks.py, and CHECK_RESULTS.json were present before telemetry creation."
+    },
+    {
+      "operation": "date -u and local date clock samples",
+      "exit_code": 0,
+      "result": "Clock samples succeeded for available telemetry."
+    },
+    {
+      "operation": "Parse final TELEMETRY.json and CHECK_RESULTS.json; verify exact four-file artifact set; verify separate authorship ledgers; remove generated Python cache",
+      "exit_code": 0,
+      "result": "Final verification passed: four declared files only, seven exact checks passed, valid telemetry JSON, separate author/addition ledgers, and no declared source modifications."
+    }
+  ],
+  "proof_obligations": {
+    "proved": [
+      "DEX: any probability law on admissible finite-panel patterns has a canonical population realization; finite rational laws have finite equally weighted realizations; product composition with existing scaffold states is nonvacuous.",
+      "DS1: a scalar is sufficient for a selected law exactly when the law is constant on scalar fibers.",
+      "DS2: over a finite pattern space, a selected score mean is sufficient for every-distribution linear response exactly when the individual response is affine in the score.",
+      "A binary single-belief one-point law is determined by its mean.",
+      "DN1: identical adoption/network/effort/sentiment states admit opposite positive-gap directions under opposite constitutive signs, proving non-entailment.",
+      "DN2: a matched-state adoption-to-gap comparative direction follows under an explicit monotone coupling and reverses or disappears when that assumption changes."
+    ],
+    "exact_counterexamples": [
+      "Same mean 1/2 but graded laws delta_(1/2) and half-delta_0 plus half-delta_1, with variances 0 and 1/4 and equality-kernel responses 1 and 1/2.",
+      "Same Bernoulli(1/2) marginals for two beliefs but joint covariances 1/4 and -1/4.",
+      "Same four-cycle, same Bernoulli(1/2) one-point law, but edge homophily 1/2 versus 0.",
+      "Same positive rational gap and adoption functional with exact velocities +1 and -1 under paired constitutive laws."
+    ],
+    "refuted": [
+      "A selected mean is universally sufficient for graded adoption distributions.",
+      "One-belief marginals generally determine the joint belief-pattern law.",
+      "An adoption histogram generally determines social-network clustering.",
+      "Adoption distribution alone entails a universal decay or growth direction."
+    ],
+    "open_by_design": [
+      "Empirical adoption measurement and calibration.",
+      "A canonical adoption numerical scale or scalar readout.",
+      "A canonical dispersion, multimodality, or clustering statistic.",
+      "A universal belief/adoption-to-scaffold transition law.",
+      "Whole-trajectory comparisons without application-specific evolution and regularity assumptions."
+    ]
+  },
+  "artifacts_written": [
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/19-adoption-distribution/REPORT.md",
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/19-adoption-distribution/exact_checks.py",
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/19-adoption-distribution/CHECK_RESULTS.json",
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/19-adoption-distribution/TELEMETRY.json"
+  ],
+  "external_or_source_files_modified": [],
+  "blockers": [],
+  "issues_encountered": [
+    "The exclusive output directory did not exist initially and was created by the authorized artifact writes.",
+    "Provider token counters were not exposed.",
+    "No pre-inspection clock sample existed, so the actual start time is reported as unavailable rather than fabricated.",
+    "No Lean extension was added because the finite exact checks and complete written proofs closed the assigned obligations economically."
+  ],
+  "verdict": "The L2 distributional representation is closed as a typed parametric layer with sharp sufficiency limits, exact counterexamples, nonvacuous composition, and a precise conditional dynamics interface; empirical measurement and causal calibration remain open."
+}

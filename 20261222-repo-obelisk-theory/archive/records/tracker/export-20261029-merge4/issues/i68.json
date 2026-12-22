@@ -1,0 +1,30 @@
+{
+  "author": "claude",
+  "body": "From #60 (a rebuild would mint all 20 paired rows, CL-223/224, the four hand-retired lines and CL-236 as approved rows with recorder text Will never approved; finding 7: a note citing W-099 / TC-099 passes every check). Task (ratchet): (a) in claims_register.py's builder, refuse (with a listed reason) to emit an approved row from any carrier line that carries a dated note marking it superseded, reopened or withdrawn, or from a line whose register row was retired by hand; tested only on scratch copies, never run against the repository (build stays forbidden until Will's #48 decision); (b) a `check --citations` mode: every tc_applied / tc_note cites TC records that exist in theory/changes/ and W- ids that exist in theory/APPROVALS.jsonl; wired into check_all's register-tests lane or its own lane. Run folder records/runs/20261027-register-guard/.\n\nDone when: tests pass, a planted forged citation is caught, a scratch rebuild lists the refused lines instead of minting them, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793300000000,
+  "labels": [
+    "checks",
+    "carriers"
+  ],
+  "note": "2026-10-27: STARTED (ratchet, with #63) at 675e1b2.",
+  "note2": "2026-10-27: FINISHED (ratchet), committed by the head. Builder guard: refuses to mint a row from any carrier line carrying a dated note, a W- tag or a TC reference, or whose register row was retired by hand; a scratch rebuild at ec4d19c refuses exactly the 20 paired lines + CL-223/224 + the four hand-retired lines + CL-236 + exterior-links, mints no CL id above CL-209, prints BUILD STOPPED, exits 1 and writes nothing (the brief's marker words alone would have missed five lines marked only by a TC-020 reference). check --citations: 157 TC and 115 W citations resolve; planted W-099/TC-099 fails in every field form. Open: a future line approved under a new W- ruling would also be refused; CL-206's key; what happens to the paired rows once build is allowed. Starscream review dispatched (with #63).",
+  "note3": "2026-10-27: REVIEWED (e35a8e8; pass with changes, 7): the guard refuses exactly the 27 lines plus exterior-links and nothing else (without it the rebuild mints CL-210..CL-236 at those lines); TC references catch five lines and W tags two that marker words miss; citations and pins reproduce. M1: the lane's 'stale' known state is accepted without pinning the register, and supersedes / successor_approval fields are not citation-checked (a planted W-099 there passes). L1-L5: marker exactness, two-digit ids, line-number keying, silent skips, a planted case that plants nothing. L6 (design, accepted by the head): stopping the build on any refusal is right while #48 is open; no single settled line can be released without edits. Owner applying.",
+  "note4": "2026-10-27: errata M1, L1-L5 applied, L6 recorded (77c3751): citations checked in every field; marker stems; three-digit ids; retired rule by words; skipped rulings printed; 62 register tests with the 19 known non-passes. Recheck dispatched.",
+  "note5": "2026-10-27: RECHECK pass. Standing: the builder refuses to mint a row from any carrier line carrying a dated note, a W- or TC- marker or a supersession stem (including 'revis'), or whose register row was retired by hand (matched by the row's words), and stops without writing while any line is refused; no single settled line can be released without editing code or carriers while #48 is open (accepted by the head); check --citations reads every field and requires canonical three-digit ids, existence only. Merge on Will's word with #63.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 68,
+  "owner": "ratchet",
+  "priority": "p3",
+  "refs": [
+    "#60",
+    "#57",
+    "#48",
+    "#63"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Register builder guard and citation check: the builder must never mint a row from a carrier line marked superseded or withdrawn, and every hand note must cite a change record and ruling that exist",
+  "updatedAt": 1793569000000
+}

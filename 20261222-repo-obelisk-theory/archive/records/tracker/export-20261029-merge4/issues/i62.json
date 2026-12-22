@@ -1,0 +1,27 @@
+{
+  "author": "claude",
+  "body": "From #61's review (F1): both pins are enforced only when someone runs the tests by hand; check_all.py runs test_research.mjs only when .github/scripts/node_modules exists (it does not here) and has no lane for test_claims_register.py; the research CLI passes with a stale pin. Task (ratchet): add the two lanes (the node lane honouring OBELISK_NODE_MODULES and the resolve hook from records/runs/20261027-checker-scope; skipped with a visible SKIP line when neither is available), keep the forged-citation gap (#60 finding 7) as a listed limit, record a run in records/runs/20261027-check-all-lanes/. Not started.\n\nDone when: check_all fails on a planted stale pin and on a planted claim-map rewording, passes at HEAD, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793294000000,
+  "labels": [
+    "checks"
+  ],
+  "note": "2026-10-27: STARTED (ratchet) at 55b12ea.",
+  "note2": "2026-10-27: FINISHED (ratchet), committed by the head at 526efd4: register-tests lane (49 tests; known failures accepted only with exact text; a subtest-masking bug in the first draft found and fixed with a regression test); node tests run under OBELISK_NODE_MODULES with the resolve hook, else SKIP line and a skipped-not-pass summary. Planted cases: stale pin -> node lane FAIL; a rewording in both claim-map files -> only the new lane fails (nothing caught it before). Overall check_all exit stays 1 from the pre-existing register/check lane (fails at baseline too; build ruled out). Limits: forged citations; the cells id masks later missing ids; LOCAL_CHECKS.md stale. Starscream review dispatched.",
+  "note3": "2026-10-27: REVIEWED (cbe5136; pass with changes, 3, low): lanes and planted cases reproduce; the subtest-masking bug confirmed on a rebuilt old runner; findings: the snapshot-class guard only checks each class ran (require the pin tests by name); the overall exit is always 1 from the pre-existing register/check lane (how it should treat a merely stale register is its own item, -> #63); LOCAL_CHECKS.md stale (owner updating). Owner applying F1 and F3.",
+  "note4": "2026-10-27: errata F1, F3 applied (9de8353: three pin tests required by name with a unit test and a planted rename; LOCAL_CHECKS.md updated); F2 filed as #63. RECHECK pass: each renamed pin test fails the lane; docs/links passes on 321 documents; clean run register-tests PASS, node 18/18; overall exit still 1 from register/check (#63). Merge on Will's word.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 62,
+  "owner": "ratchet",
+  "priority": "p3",
+  "refs": [
+    "#61",
+    "#57",
+    "#41"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "check_all.py lanes for the two pins: run test_claims_register.py always, and test_research.mjs with OBELISK_NODE_MODULES when set, so a stale documents pin or statement snapshot fails a routine check",
+  "updatedAt": 1793569000000
+}

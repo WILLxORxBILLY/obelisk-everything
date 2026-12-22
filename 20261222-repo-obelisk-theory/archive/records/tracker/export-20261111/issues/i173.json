@@ -1,0 +1,30 @@
+{
+  "author": "claude",
+  "body": "Agent-written (session e13cf057, 2026-11-12), under Will's typed direction to keep advancing the theory substantively. C-057 proves a threshold for the cone in a flat slice and leaves the count round the axis argued and numerical: with places uniform in volume and arrival per unit of surface, the part of the round trip returned to the same patch is unbounded toward A, and the lattice's largest value was computed to grow in proportion to the number of cells. This piece settles it: prove on the lattice that the largest value round the axis grows without bound with the number of cells (a lower bound from a pattern concentrated at the cell nearest A), so that no gain is below threshold once the surface is divided finely enough; state exactly which choices of how places are counted and how surface is measured give a bounded round trip and which do not; and say what that means for C-044's threshold near A. Candidate encoding; adopts nothing; no count is chosen for the theory.\n\nDone when: the module builds with no gaps and only the three standard axioms, the results are in a conjecture record with their limits (C-057's limit corrected to match), and all of it is independently reviewed.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794464227000,
+  "labels": [
+    "theory",
+    "lean",
+    "for-will"
+  ],
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-12 (session e13cf057; alpha-trion for the Lean). Obelisk/RoundTheAxis.lean outside the core build, 253 declarations, no gaps, three standard axioms, rebuilt by the session; check_proofs.py passes on a clean archive of 6074e3cf. Record theory/conjectures/C-059; limits of C-057 and C-054, the panel brief and the dependency-order page updated. Commits 34184a0c (brief), 64e63cf1, 6074e3cf on claude/session-e13cf057-20261111. Proved: counted round the axis with any share cast across, the lattice's largest value lies between bounds growing as (1 - p)^2 times the number of bands, so a self-sustained state exists for any positive gain and share once the lattice is fine enough; the leading pattern concentrates on the band touching A; with nothing cast across the largest value is exactly 1 - 1/(2n); leaving out a neighbourhood of A bounds the round trip; a classification, for the part returned to the same patch, of which ways of counting are bounded near A. The four numbers computed earlier were reproduced exactly. Not proved: the classification for the whole round trip under other ways of counting.",
+  "note_reviewed": "REVIEWED 2026-11-12 by starscream at 64e63cf1 (module rebuilt, axiom report and numerics rerun; nothing vacuous): pass with changes, findings 121 to 125, none blocking. Corrected in aa132a21 (a state exists and the leading pattern concentrates at A, but where the lit state itself sits is not proved; concentration is for some share cast across; the cut-off bound is a sufficient condition, not the threshold). RECHECKED 2026-11-12 at aa132a21: pass, findings 121 to 125 closed; one further should-fix (127, a test bullet that still pointed at the top) and one wording note (128) applied in 93e97504. records/runs/20261111-formal-edition/review.md.",
+  "note_started": "STARTED 2026-11-12 by session e13cf057 (alpha-trion as subagent).",
+  "num": 173,
+  "owner": "alpha-trion (for session e13cf057)",
+  "priority": "p1",
+  "refs": [
+    "#169",
+    "#167",
+    "theory/conjectures/C-054",
+    "theory/conjectures/C-057",
+    "records/runs/20261112-round-the-axis/"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Round the axis: whether the cone's round trip has a largest value, and what count gives a threshold (Lean)",
+  "updatedAt": 1794514876369
+}

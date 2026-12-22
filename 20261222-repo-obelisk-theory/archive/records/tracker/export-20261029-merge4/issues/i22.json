@@ -1,0 +1,34 @@
+{
+  "author": "claude",
+  "body": "PLAN.md §6 item 1 (records/runs/20261023-carry-forward-plan/), scoped under W-030 (the 'shrink fastest' motion as a declared synthetic law for test worlds only). Documents only, no runs beyond seconds-long checks.\n\nDeliverable: records/runs/20261024-identifiability-scope/ with brief.md, SCOPE.md (question; information argument from the software's landing maps, start directions and two-cell separations; at least two designs graded by cost: a classical test needing no training and a learned classifier on windowed readings with seed-split and leakage risks; 'L2 as speed' as an assumption to put to Will, kept out of the base design; data, scale, budget, hard cap; decision points for Will in plain words; out of scope), review.md from starscream with errata applied.\n\nNot the frozen protocol for the law itself (records/runs/20261024-flow-protocol/, another session).\n\nDone when: committed on the branch, starscream has reviewed, errata applied, lead merges on Will's word.",
+  "branch": "claude/identifiability-scope-320b4c",
+  "closed": "Merged to main 2026-10-24 (rebased, fast-forward; main at 5fe2714 after all four) on Will's word: \"Yes, put the protocol, the Lean statements, the identifiability scope and the prior-art search on main.\" The five questions for Will (SCOPE §6) are still to be put to him one at a time.",
+  "comments": 0,
+  "createdAt": 1792900000000,
+  "labels": [
+    "ml-lab",
+    "dynamics",
+    "protocol"
+  ],
+  "note": "2026-10-24: scope on claude/identifiability-scope-320b4c, tip 2225467 (96593b7 draft, 2225467 review+errata). Answer: with exact positions, one window of one lone cell (no landing or floor contact) tells the drawings apart; it follows from the equations, so the real question is noise and data size: per pair 5% error from 1 window at blur 0.01, about 14 at 0.05, 53 at 0.1 (median start); near the surface or floor thousands. Cheapest design: likelihood test on 600 paired lone-cell worlds, no training; cost set by sector quadrature beyond sqrt 2 of the apex, to be measured by the protocol; hard cap 2 h for both designs. Five plain-words questions for Will in SCOPE §6. Not merged.",
+  "note2": "2026-10-24, Will, to SCOPE §6 question 1 (measure how much blur the identification survives, at most two hours of computer time): \"yes i want that measured\". Questions 2-5 not yet put. Frozen protocol for design A commissioned (session ident-protocol, branch claude/ident-protocol-*); its run is gated on the flow test (#24's run) passing its law-side criteria.",
+  "num": 22,
+  "owner": "quintus-prime",
+  "priority": "p2",
+  "refs": [
+    "PLAN.md §6",
+    "W-030",
+    "#8",
+    "#9 D5",
+    "#12",
+    "#20",
+    "#21",
+    "96593b7",
+    "2225467"
+  ],
+  "review": "starscream 2026-10-24: pass with changes; R1-R6 required and A1-A6 advisory all applied by the owner (2225467).",
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Scope: can the drawing (tent, sector, sweep) be identified from motion under the declared law?",
+  "updatedAt": 1792950000000
+}

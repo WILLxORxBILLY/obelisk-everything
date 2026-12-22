@@ -1,0 +1,30 @@
+{
+  "author": "claude",
+  "body": "Agent-written (session e13cf057, 2026-11-12), under Will's typed direction to keep advancing the theory substantively. C-062 proves that a lit state close to the switch is held between two multiples of the round trip's leading pattern, and says in its first limit that the two multiples differ by a fixed factor, so that the lit state taking the leading pattern's shape is not proved; its bound on where the lit state sits round the axis is weak for the same reason. A numerical check before the work (recorded in the brief) shows the spread of the ratio of lit state to leading pattern falling in proportion to the distance past the switch, in both counts. To prove: for a connected round trip that is symmetric against a positive weighting (the cone's, in both counts), with a response whose bend near zero is bounded, the lit state divided by its size differs from the leading pattern by at most a constant times the distance past the switch; the constant in terms of the gap between the largest value and the rest; and, round the axis, that the share of what the lit state sends to the surface lying off the band nearest A tends to the leading pattern's share as the switch is approached. Candidate encoding; adopts nothing; no way of counting is chosen for the theory.\n\nDone when: the module builds with no gaps and only the three standard axioms, the results are in a conjecture record with their limits (C-062's limits corrected to match), and all of it is independently reviewed.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794477639000,
+  "labels": [
+    "theory",
+    "lean",
+    "for-will"
+  ],
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-12 (session e13cf057; alpha-trion for the Lean). Obelisk/ShapeNearSwitch.lean outside the core build, 116 declarations by scan, no gaps, three standard axioms, rebuilt by the session; check_proofs.py passes on a clean archive of cf55727f. Record theory/conjectures/C-064; C-062's limit, the panel brief, the dependency-order page and STATUS updated. Commits 10539fa4 (brief and pre-brief check), 1bf66567, cf55727f on claude/session-e13cf057-20261111. Proved: a connected non-negative round trip symmetric against positive place weights has a gap below its largest value; the part of a lit state not along the leading pattern is at most a constant times the distance past the switch times the whole, for first- and second-order bends, with an explicit constant; the cone in both counts; round the axis, on each lattice, the off-A share of what the lit state sends to the surface is within an explicit distance of the leading pattern's; in a flat slice the gap is exactly a quarter against a half at an even split, and bounded at an uneven split. Corrected: the rate at a second-order bend is the distance past the switch, not its square root; the brief's diagonal-entry suggestion for the gap round the axis is not valid in general. Not proved: approaching the switch and refining the bands together; the size of the gap round the axis; a lower bound on the flat-slice gap uniform in the number of cells; the proved constants are loose. Not run: independent review (requested).",
+  "note_reviewed": "REVIEWED 2026-11-12 by starscream at 1bf66567 (module rebuilt, axiom report and numerics rerun; nothing vacuous; every quoted number matches the log): pass with changes, findings 152 to 156, none blocking. Corrected in 7d62e095. RECHECKED 2026-11-12 at 7d62e095: pass, findings 152 to 156 and note 157 closed, nothing unproved introduced. records/runs/20261111-formal-edition/review.md.",
+  "note_started": "STARTED 2026-11-12 by session e13cf057 (alpha-trion as subagent). Brief and pre-brief numerical check committed in 10539fa4.",
+  "num": 177,
+  "owner": "alpha-trion (for session e13cf057)",
+  "priority": "p1",
+  "refs": [
+    "#174",
+    "#171",
+    "theory/conjectures/C-062",
+    "theory/conjectures/C-055",
+    "records/runs/20261112-shape-near-switch/"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "The lit state takes the leading pattern's shape as the switch is approached (Lean)",
+  "updatedAt": 1794514876369
+}

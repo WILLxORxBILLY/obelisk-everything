@@ -1,0 +1,40 @@
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'check-attr', 'whitespace', '--', 'oversight/experiments/exploratory/agentic-os/sources/meridian-von-personal-note-20261019/transcription.txt', 'oversight/experiments/exploratory/agentic-os/README.md']' returned non-zero exit status 128.
+
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py:578: CalledProcessError
+=========================== short test summary info ============================
+FAILED .github/scripts/test_check_all.py::LocalCheckTests::test_register_suite_accepts_only_pinned_outcomes
+FAILED .github/scripts/test_claims_register.py::RepositoryRegisterTests::test_committed_register_is_current
+FAILED .github/scripts/test_claims_register.py::RepositoryRegisterTests::test_every_claim_map_id_has_a_row_or_a_reason
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_build_is_deterministic
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_changed_carrier_makes_register_stale
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_changed_claim_gets_new_id_and_old_id_retires
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_claim_map_id_without_binding_fails
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_cp_proof_status_span_uses_w015_only_for_both_sentences
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_cp_span_carrier_drift_and_duplicate_match_fail_closed
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_fixture_copy_passes
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_invalid_cp_span_bindings_fail_closed
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_line_only_ref_to_split_cp_block_is_rejected
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_missing_header_field_fails
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_quote_must_be_verbatim
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_record_header_index_links_and_reuse
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_section_without_approval_binding_fails
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_session_ruling_on_unknown_id_fails
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_session_rulings_approve_reject_revise
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_unknown_explicit_rules_approval_is_rejected
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_unmatched_cp_span_fails_without_rewriting_register
+FAILED .github/scripts/test_preserved_source_whitespace.py::PreservedSourceWhitespaceTests::test_only_the_verbatim_transcription_is_exempt
+21 failed, 117 passed, 76 subtests passed in 37.01s

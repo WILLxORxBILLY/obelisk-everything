@@ -1,0 +1,29 @@
+{
+  "author": "claude",
+  "body": "Found by #37 (records/runs/20261026-research-contract/RESULTS.md): commit 21b654b (TC-020 carrier text) changed the §8 equation's quantifier to cells but left the expression placement symbol. Integration item under the change protocol (a TC record citing TC-020); no new claim. Also carry: register rows CL-168, CL-170-CL-172 unannotated after TC-021 (#38); the register (shadow and reach) and CURRENT-POSITION line 271 / RULES E3 (shadow, sector, Minkowski, fin) name different candidate sets, which needs Will's answer to the drawings question in records/runs/20261026-carrier-integration/RESULTS.md before any carrier moves.\n\nDone when: TC record written, equation fixed, rows annotated, starscream review passed; head merges on Will's word. Not started.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793224000000,
+  "labels": [
+    "theory",
+    "carriers"
+  ],
+  "note": "2026-10-27: STARTED (alpha-trion) at 0ddb202; run folder records/runs/20261027-theory-place-fix/. The candidate-set difference (register vs CURRENT-POSITION) is documented, not resolved (Will's).",
+  "note2": "2026-10-27: FINISHED (alpha-trion), committed by the head at 35e9bce: THEORY.md line 273 place(e)->place(c) only (sha256 8450c6ba...); line 284 kept verbatim (it is CL-186, Will-approved W-002) with a tc_applied note instead; tc_applied notes on CL-168..CL-172 (CL-169 added on the head's go-ahead) and CL-186; TC-022 + index row; RESULTS.md sets out the two candidate-drawing lists (register: tent, straight-down cone; theory text: tent, own-distance, slid cone, blade) with sources, neither changed (Will's). Register check with the committed checker: same three pre-existing errors. Research contract must be refreshed for the THEORY.md hash (ratchet, after #41). Starscream review dispatched.",
+  "note3": "2026-10-27: REVIEWED (pass with changes, 10): diff exactly as claimed, quotations verbatim, Lean witnesses exist and build, line 284 rightly kept, containment fact true; findings: Will's cylinder, bell and 'penrosing it' missing from the account for him (F1); origin of the register list told with too much certainty (F2); 24 other approved rows still say 'expression' with no rule for why CL-186 was annotated and they were not (F3); line 28 reason wrong (F4); six small (F5-F10). Owner applying; F3 resolved by stating the rule and listing the 24 rows, no further annotation this pass.",
+  "note4": "2026-10-27: errata F1-F10 committed (8bae623); RECHECK pass with changes (3: unsourced items presented as Will's words; 'same authority' wrong for four rows where 'expression' is not the cell sense; commit not named); all three applied and committed. Carrier change: THEORY.md one character (line 273); CLAIMS.jsonl six rows annotated only. Follow-ups filed in RESULTS.md: THEORY line 49's claim about 'expression' is false at lines 28 and 284 (needs its own item); 24 rows listed for a separate annotation pass, four of them needing a per-row reading. Contract refreshed under #41 (ae05186). Merge on Will's word.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 40,
+  "owner": "alpha-trion",
+  "priority": "p3",
+  "refs": [
+    "#37",
+    "#38",
+    "21b654b",
+    "theory/THEORY.md"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "THEORY.md §8 equation after TC-020 reads 'for every cell c' but still uses place(e)",
+  "updatedAt": 1793569000000
+}

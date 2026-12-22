@@ -1,0 +1,339 @@
+{
+  "status": "passed",
+  "started_at": "2026-09-20T09:03:20.493828-05:00",
+  "jobs": [
+    {
+      "id": "kernel",
+      "kind": "supplementary-executed-check",
+      "source": "workstreams/01-kernel/check_kernel.py",
+      "source_sha256": "128b5b5ebbc9d4cc62e2390328725770558a062128712f2eb68271a6709af58a",
+      "exit_code": 0,
+      "wall_seconds": 0.017625291016884148,
+      "log": "verification-final/kernel.json"
+    },
+    {
+      "id": "geometry",
+      "kind": "supplementary-executed-check",
+      "source": "workstreams/02-geometry/check_geometry.py",
+      "source_sha256": "601700ce3983f35ee43fa39840879bf020c0a8eb695797b8c27d4bef33d432d1",
+      "exit_code": 0,
+      "wall_seconds": 0.0375861250795424,
+      "log": "verification-final/geometry.json"
+    },
+    {
+      "id": "density",
+      "kind": "supplementary-executed-check",
+      "source": "workstreams/03-density/check_density.py",
+      "source_sha256": "edf94b47c2b32148864a6ea5154e88b1207e9acca3ee53cf3a4f093566f6a28a",
+      "exit_code": 0,
+      "wall_seconds": 0.27783454209566116,
+      "log": "verification-final/density.json"
+    },
+    {
+      "id": "receptivity",
+      "kind": "supplementary-executed-check",
+      "source": "workstreams/04-receptivity/check_receptivity.py",
+      "source_sha256": "3a2e7daf030ee0e7ed5a386ab3dd5fdd9f3c22c98884f4fea9644e9d2a0efbef",
+      "exit_code": 0,
+      "wall_seconds": 0.01967604097444564,
+      "log": "verification-final/receptivity.json"
+    },
+    {
+      "id": "allocation",
+      "kind": "supplementary-executed-check",
+      "source": "workstreams/05-allocation/check_model.py",
+      "source_sha256": "3f72177e3f25f07775e7e1b8aeafd1ca7e4a17bad35e758d8b6aad0dca31df6d",
+      "exit_code": 0,
+      "wall_seconds": 0.32874058396555483,
+      "log": "verification-final/allocation.json"
+    },
+    {
+      "id": "adversary",
+      "kind": "supplementary-executed-check",
+      "source": "workstreams/06-adversary/check_countermodels.py",
+      "source_sha256": "2fec1e951290a57917f03564a8f38cd24ac0660f17273c99248f77d855938525",
+      "exit_code": 0,
+      "wall_seconds": 0.019940334022976458,
+      "log": "verification-final/adversary.json"
+    },
+    {
+      "id": "composition",
+      "kind": "supplementary-executed-check",
+      "source": "workstreams/08-composition/witness.py",
+      "source_sha256": "d1ec8d8b3cf494706bead4952eca4a3ed951d306fdc6ccc2b868c4be668d62ee",
+      "exit_code": 0,
+      "wall_seconds": 0.021286541945300996,
+      "log": "verification-final/composition.json"
+    },
+    {
+      "id": "parent-review",
+      "kind": "supplementary-executed-check",
+      "source": "workstreams/09-parent-review/independent_checks.py",
+      "source_sha256": "592510d127b2eebc0d50f2feb93ca728c3b94b05e194baad9a94c9dea7335fa8",
+      "exit_code": 0,
+      "wall_seconds": 0.06277741596568376,
+      "log": "verification-final/parent-review.json"
+    },
+    {
+      "id": "semantic-composition",
+      "kind": "supplementary-executed-check",
+      "source": "workstreams/11-semantic-composition/check_semantic_composition.py",
+      "source_sha256": "a89b0213d5485a615aade99de3f26e37c8deb8cbc271bed2371c8a7233386c4d",
+      "exit_code": 0,
+      "wall_seconds": 0.038574625039473176,
+      "log": "verification-final/semantic-composition.json"
+    },
+    {
+      "id": "parent-dynamics",
+      "kind": "supplementary-executed-check",
+      "source": "parent_dynamics_checks.py",
+      "source_sha256": "93a80fff5497c81e209557dab58b61688ada018dec623f45b5dfaa78d387f931",
+      "exit_code": 0,
+      "wall_seconds": 0.5629206669982523,
+      "log": "verification-final/parent-dynamics.json"
+    },
+    {
+      "id": "parent-symbolic",
+      "kind": "supplementary-executed-check",
+      "source": "parent_symbolic_checks.py",
+      "source_sha256": "30d1e2867b6a272c1ea75a8358c86b15e082978450b63df6de9205fa1050f8b6",
+      "exit_code": 0,
+      "wall_seconds": 0.19795699999667704,
+      "log": "verification-final/parent-symbolic.json"
+    },
+    {
+      "id": "audit-regressions",
+      "kind": "supplementary-executed-check",
+      "source": "audit_regression_checks.py",
+      "source_sha256": "4722a8453e183082e8b65e8ac8211faf9ee95241cff343e58786c1d26a5e5041",
+      "exit_code": 0,
+      "wall_seconds": 0.18518270796630532,
+      "log": "verification-final/audit-regressions.json"
+    },
+    {
+      "id": "matching-witness",
+      "kind": "supplementary-executed-check",
+      "source": "integrated_witness.py",
+      "source_sha256": "ea89af8ef8b7a84773e66f3c159c1c6f04a3c3266b532575557aa289836a11e8",
+      "exit_code": 0,
+      "wall_seconds": 0.029688750044442713,
+      "log": "verification-final/matching-witness.json"
+    },
+    {
+      "id": "matching-witness-test",
+      "kind": "supplementary-executed-check",
+      "source": "test_integrated_witness.py",
+      "source_sha256": "aa1026fbe030348414f0a193de18c5b2c3046dcab7b0b506c2a714eebc7e24b4",
+      "exit_code": 0,
+      "wall_seconds": 0.017649249988608062,
+      "log": "verification-final/matching-witness-test.json"
+    },
+    {
+      "id": "adoption-distribution",
+      "kind": "supplementary-executed-check",
+      "source": "workstreams/19-adoption-distribution/exact_checks.py",
+      "source_sha256": "0ef11a7bd5c7b642fd62980350412a56b32b88dfae7de5cb13a2d2e348c10f37",
+      "exit_code": 0,
+      "wall_seconds": 0.01890645793173462,
+      "log": "verification-final/adoption-distribution.json"
+    },
+    {
+      "id": "axes-limits",
+      "kind": "supplementary-executed-check",
+      "source": "workstreams/20-axes-poles-limits/check_realizations.py",
+      "source_sha256": "0b142b90d013fea550b190227e62784f2b11736b841e151c9b03ecb40cae5bda",
+      "exit_code": 0,
+      "wall_seconds": 0.01685208303388208,
+      "log": "verification-final/axes-limits.json"
+    },
+    {
+      "id": "unified-realization",
+      "kind": "supplementary-executed-check",
+      "source": "workstreams/22-unified-realization/check_unified.py",
+      "source_sha256": "206d592bc78e3c0c8f51508ed98f5130728d0e0b2dc656b2fcd1bdede2104090",
+      "exit_code": 0,
+      "wall_seconds": 0.08324158296454698,
+      "log": "verification-final/unified-realization.json"
+    },
+    {
+      "id": "typed-frontier-test",
+      "kind": "supplementary-executed-check",
+      "source": "test_typed_frontier.py",
+      "source_sha256": "8b886936fe4d433da832fdc9eb2ddd305c30873b6d1ccf0f4d2cc295d6f80804",
+      "exit_code": 0,
+      "wall_seconds": 0.10375441703945398,
+      "log": "verification-final/typed-frontier-test.json"
+    },
+    {
+      "id": "legacy-core",
+      "kind": "kernel-compilation-legacy",
+      "source": "workstreams/07-formal/src/ObeliskCore.lean",
+      "source_sha256": "3502bb1da66712cd92bcf53aa87a4e29245504da6771b313ca4251239e5841fb",
+      "exit_code": 0,
+      "wall_seconds": 0.2994390419917181,
+      "unexpected_axioms": [],
+      "warning_count": 0,
+      "log": "verification-final/legacy-core.json",
+      "printed_axiom_report_count": 17
+    },
+    {
+      "id": "vacuity-diagnosis",
+      "kind": "kernel-compilation-diagnostic",
+      "source": "diagnostics/VacuityDiagnosis.lean",
+      "source_sha256": "2c95a81f711086a52a11dc51938eb836bfc54d9242550280d100eb37cdfc2851",
+      "exit_code": 0,
+      "wall_seconds": 0.21926458401139826,
+      "unexpected_axioms": [],
+      "warning_count": 0,
+      "log": "verification-final/vacuity-diagnosis.json",
+      "printed_axiom_report_count": 1
+    },
+    {
+      "id": "repaired-core",
+      "kind": "kernel-compilation-core",
+      "source": "workstreams/10-formal-repair/ObeliskRepair.lean",
+      "source_sha256": "e0670d826d77fbe21623e946f8ff3c2bd582ee08f5f632d47d7d0d6761a42649",
+      "exit_code": 0,
+      "wall_seconds": 0.3403157909633592,
+      "unexpected_axioms": [],
+      "warning_count": 0,
+      "log": "verification-final/repaired-core.json",
+      "printed_axiom_report_count": 27
+    },
+    {
+      "id": "real-analysis",
+      "kind": "kernel-compilation-mathlib",
+      "source": "workstreams/12-real-analysis-certificate/Certificate.lean",
+      "source_sha256": "af265a2d9760d80c4228a8c4e1346ef234e129aaf890769fe3cc488027e7a9ba",
+      "exit_code": 0,
+      "wall_seconds": 3.681306334096007,
+      "unexpected_axioms": [],
+      "warning_count": 8,
+      "log": "verification-final/real-analysis.json",
+      "printed_axiom_report_count": 10
+    },
+    {
+      "id": "geometry-certificate",
+      "kind": "kernel-compilation-mathlib",
+      "source": "workstreams/15-geometry-certificate/Certificate.lean",
+      "source_sha256": "9dbcf8fd84375f912833ccfad0b1ca4cde1c8c5ff1a3f74c713d8f8b395516d7",
+      "exit_code": 0,
+      "wall_seconds": 3.7068084169877693,
+      "unexpected_axioms": [],
+      "warning_count": 2,
+      "log": "verification-final/geometry-certificate.json",
+      "printed_axiom_report_count": 12
+    },
+    {
+      "id": "semantics-certificate",
+      "kind": "kernel-compilation-mathlib",
+      "source": "workstreams/16-semantics-certificate/Certificate.lean",
+      "source_sha256": "b4bacf57ee48c7a901fa4ec2119a23468e4c7997f0b67890afb66d55ab43e897",
+      "exit_code": 0,
+      "wall_seconds": 1.2601640410721302,
+      "unexpected_axioms": [],
+      "warning_count": 0,
+      "log": "verification-final/semantics-certificate.json",
+      "printed_axiom_report_count": 12
+    },
+    {
+      "id": "dynamics-certificate",
+      "kind": "kernel-compilation-mathlib",
+      "source": "workstreams/17-dynamics-certificate/DynamicsCertificate.lean",
+      "source_sha256": "fa947b6a5d59e07aae700ba312daf486909d8b262b54b2308e8cc046ba28534f",
+      "exit_code": 0,
+      "wall_seconds": 3.5955418329685926,
+      "unexpected_axioms": [],
+      "warning_count": 8,
+      "log": "verification-final/dynamics-certificate.json",
+      "printed_axiom_report_count": 4
+    },
+    {
+      "id": "work-certificate",
+      "kind": "kernel-compilation-mathlib",
+      "source": "workstreams/18-work-certificate/Certificate.lean",
+      "source_sha256": "de60539d7cdbb1655130a105cd6c892fbfb494124c567cd8a65c74646c056625",
+      "exit_code": 0,
+      "wall_seconds": 3.567412249976769,
+      "unexpected_axioms": [],
+      "warning_count": 0,
+      "log": "verification-final/work-certificate.json",
+      "printed_axiom_report_count": 9
+    },
+    {
+      "id": "cone-certificate",
+      "kind": "kernel-compilation-mathlib",
+      "source": "workstreams/21-cone-certificate/ConeCertificate.lean",
+      "source_sha256": "e3b569c2b4d8f78a4fcfd2e07f4820aeb145aba4c798e42cad61c9d68e5a18c4",
+      "exit_code": 0,
+      "wall_seconds": 4.111523250001483,
+      "unexpected_axioms": [],
+      "warning_count": 12,
+      "log": "verification-final/cone-certificate.json",
+      "printed_axiom_report_count": 17
+    }
+  ],
+  "scope": "Kernel compilation is distinct from symbolic checks and sampled witnesses; legacy-core is retained only to diagnose its vacuous activity interface.",
+  "pins": {
+    "status": "passed",
+    "mathlib_commit": "5ed2965256430c3649e86755f9576b54eca72435",
+    "manifest_sha256": "8f67b2cf24143ac091cdb425e886c2164b2fc2d6fbccd6db9454b697f9541a67",
+    "lean_version": "Lean (version 4.34.0, arm64-apple-darwin24.6.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+    "lean_binary_sha256": "1b370cfcbf44e80d1b004ab1b1ab9a4c73951f9f7c242140bcff9bc577576554",
+    "dependencies": [
+      {
+        "name": "plausible",
+        "expected": "118aa17ee84656b8bd727fef7c458ee8c833385c",
+        "observed": "118aa17ee84656b8bd727fef7c458ee8c833385c",
+        "matches": true
+      },
+      {
+        "name": "LeanSearchClient",
+        "expected": "ddf04cf3949fa556442341e87d47f9f6e6074707",
+        "observed": "ddf04cf3949fa556442341e87d47f9f6e6074707",
+        "matches": true
+      },
+      {
+        "name": "importGraph",
+        "expected": "e928b72544873815af278d38681b31c0293588e3",
+        "observed": "e928b72544873815af278d38681b31c0293588e3",
+        "matches": true
+      },
+      {
+        "name": "proofwidgets",
+        "expected": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5",
+        "observed": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5",
+        "matches": true
+      },
+      {
+        "name": "aesop",
+        "expected": "355695d523e41d0554926416cba2a2b3544fbbc9",
+        "observed": "355695d523e41d0554926416cba2a2b3544fbbc9",
+        "matches": true
+      },
+      {
+        "name": "Qq",
+        "expected": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259",
+        "observed": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259",
+        "matches": true
+      },
+      {
+        "name": "batteries",
+        "expected": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2",
+        "observed": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2",
+        "matches": true
+      },
+      {
+        "name": "Cli",
+        "expected": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204",
+        "observed": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204",
+        "matches": true
+      }
+    ]
+  },
+  "python": "3.13.1 (main, Jan 14 2025, 23:31:50) [Clang 19.1.6 ]",
+  "sympy": "1.14.0",
+  "job_count": 27,
+  "finished_at": "2026-09-20T09:03:43.462455-05:00",
+  "wall_seconds": 22.968688249588013
+}

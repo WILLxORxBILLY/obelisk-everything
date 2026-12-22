@@ -1,0 +1,25 @@
+{
+  "author": "claude",
+  "body": "On Will's pasted direction of 2026-11-13 UTC (ledger dec-20261113-measurement-proposals-go-ahead-pasted; a paste, recorded as a paste), following tracker #197. (a) Independent review first, of the rain result's wording and of the session's own reading of it (records/runs/20261112-measurement-handover-intake/RESULTS.md section 2) and of the exact sentences to be added. (b) Once it passes: a dated sentence in the three 'nothing has been tested on real records' places (panel brief, formal statement, STATUS summary); a dated note in C-040 that its design was piloted once and where it failed. (c) Now, by his direction: a dated note in C-045 on the same rate answered differently after a pause; it goes to the reviewer with the rest. (d) The note on Langmuir's law being one of three behaviours in its home setting is HELD unless a source is read beyond its abstract; a source check is run under this issue. Dated notes only: no statement of any record is changed, no theory text, nothing on main.\n\nDone when: the review is on file and passed; the notes are in, each marked agent-written with its date; the Langmuir note is either supported by a source read in full and added, or recorded as held; committed on the session's branch. Main is Will's to say.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794529600000,
+  "labels": [
+    "record",
+    "for-will"
+  ],
+  "note_closed": "2026-11-13: CLOSED with the merge: main fast-forwarded ed6ac21c -> 0340fabd (this session's branch claude/session-e13cf057-20261111, 21 commits) and pushed to GitHub (the neworigin remote, obelisk-theory, a private repository) on Will's pasted direction \"Run the final check suite (`make check` / document & research checks), fast-forward merge this branch onto `main`, and push `main` to origin.\" (ledger dec-20261113-open-arrival-share-merge-and-push-pasted; a paste). Before the merge: reproduce.sh rebuilt all 71 modules outside the core build and ran every axiom report, only the three standard axioms, nothing downloaded; check_proofs and check_docs passed in a fresh clone of 0340fabd; the research check passed in the clone and the working tree; make check passed in the working tree after the one-file size exemption on his answer \"Exempt that one file\" (ledger row 320). The statement check still fails with its known differences (tracker #48). The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-13 UTC (session e13cf057). Review on file and passed with changes (see #197). Notes in, each agent-written and dated, in the reviewer's accepted wording, checked character for character where it gave whole text: the panel brief section 7 and the formal statement ('Nothing has been tested on real records' now carries the rain test with its corrected figures and both readings, and the pilot); C-040 (piloted once, cannot be decided there as written, the design not closed); the STATUS summary and a notice at the top. C-045's same-rate note went in before the review on Will's direction (a541c995) and was corrected on two phrases after it. Commits: ee4753be (held source, ledger rows, review, revised draft), d8524175 (the notes). The Langmuir note is HELD: the source check (LANGMUIR-SOURCE-CHECK.md in the intake folder) found all three behaviours documented but read the measurements as abstracts only, and found no source read in full saying the plain law is the exception. One lapse recorded: the fetch tool saved one paper's file to the session's tool-results folder outside the repository; not deleted (deleting is Will's to say). Checks at d8524175: check_proofs and check_docs pass in a fresh clone; the research check passes. Not on main, not pushed.",
+  "note_reviewed": "REVIEWED 2026-11-13 by starscream (review.md in the intake folder): N1 pass with required changes, N2 and N4 pass with changes, N3(a) pass, N5 pass with minor changes; accepted wording given, applied verbatim, so by the reviewer's own terms a diff check suffices. N3(b), the STATUS notice, was written after the review and has not been read by the reviewer.",
+  "note_started": "STARTED 2026-11-13 UTC by session e13cf057.",
+  "num": 198,
+  "owner": "session e13cf057",
+  "priority": "p1",
+  "refs": [
+    197
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Dated notes from the measurement hand-over: the three 'nothing has been tested' lines, C-040's pilot note, C-045's same-rate gap note; after independent review",
+  "updatedAt": 1794536600000
+}

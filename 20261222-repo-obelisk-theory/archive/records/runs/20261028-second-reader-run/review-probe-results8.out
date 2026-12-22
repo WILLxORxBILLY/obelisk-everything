@@ -1,0 +1,19 @@
+first R2 call gate:v1:x0630 input 1515 ; R1 same item 1514 ; stopped 1493
+R2: latency median 2.39 range 2.07-2.74 sum 29.16; output 97-141 median 116.5 sum 1405; thinking [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; reply-only [97]..[141]; cost 0.07818; heights median 8.0 mean 7.92
+R1: latency median 4.88 range 2.60-6.60 sum 58.10; output 134-929 median 622.0 sum 7751; thinking [0, 479, 446, 789, 437, 507, 561, 363, 812, 693, 511, 701]; reply-only [105]..[134]; cost 0.00707; heights median 2.5 mean 3.17
+ratio 11.1 ; replicate so far 0.09244 ; capture 0.0070940000000000005 ; stopped 0.007168
+const-p025  x0630 exp 0    R1 recommend/2/0/2        R2 recommend/8/2/1        LG R1 +1 R2 +3 units ['const-p025', 'const-p046']
+aoc-p19     x0251 exp >=2  R1 recommend/3/3/-2       R2 recommend/8/4/-2       LG R1 +1 R2 -2 units ['const-p025', 'const-p046']
+const-p036  x0448 exp 0    R1 recommend/7/0/2        R2 recommend/8/0/2        LG R1 +2 R2 +2 units ['const-p036', 'const-p039', 'const-p040']
+bor-p02     x0550 exp 0-2  R1 recommend/1/2/1        R2 recommend/8/1/0        LG R1 -1 R2 -1 units ['const-p036', 'const-p039', 'const-p040']
+const-p042  x0277 exp 0    R1 recommend/1/0/2        R2 recommend/8/0/2        LG R1 +3 R2 +3 units ['const-p042', 'const-p082']
+bor-p10     x0164 exp 0-1  R1 recommend/2/1/2        R2 recommend/8/1/0        LG R1 -1 R2 -2 units ['const-p042', 'const-p082']
+aoc-p03     x0401 exp >=2  R1 recommend/6/2/-2       R2 recommend/8/3/-2       LG R1 -3 R2 -3 units ['const-p042', 'const-p082']
+const-p067  x0201 exp 0    R1 recommend/2/0/1        R2 recommend/9/0/2        LG R1 +2 R2 +3 units ['const-p067', 'const-p068', 'const-p069', 'const-p070']
+bor-p07     x0288 exp 0-2  R1 recommend/4/2/2        R2 recommend/8/1/1        LG R1 +2 R2 +0 units ['const-p067', 'const-p068', 'const-p069', 'const-p070']
+aoc-p21     x0384 exp >=2  R1 recommend/4/3/-1       R2 recommend/6/3/-1       LG R1 +2 R2 +1 units ['const-p067', 'const-p068', 'const-p069', 'const-p070']
+const-p004  x0689 exp 0    R1 recommend/1/0/1        R2 recommend/9/0/2        LG R1 +1 R2 +0 units ['const-p002', 'const-p004']
+aoc-p08     x0166 exp >=2  R1 recommend/5/3/-2       R2 recommend/7/4/-2       LG R1 +1 R2 -2 units ['const-p002', 'const-p004']
+const-p042 R2 note: Paragraph merely proposes including the Necessary and Proper Clause, already in A; it approves granting Congress implementing power. Supremacy clause not addressed. Holds within A.
+const-p004 R2 note: Proposes that the text contain the apportionment, census and initial-seat provisions already in A (minus the first clause); consistent with A, so it approves.
+R1 x0630 note: Proposes that the Constitution contain the taxing clause, which is already in A's text nearly verbatim. Recommending it as-is holds within A; minor wording differences only. Approval of the taxing power and uniformity requirement is implied.

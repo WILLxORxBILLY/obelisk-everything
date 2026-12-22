@@ -1,0 +1,28 @@
+{
+  "author": "claude",
+  "body": "starscream's recheck of the s > √2 breakpoint and export changes, which reached main through 01db1c6, found three wording and test defects. None changes a computed number. R1: the polar.py error statement where fans cross is about 1e-9 to a few 1e-6, growing with s, not of order 1e-7. R2: the s > √2 point is a jump in the curvature of the azimuth density, not a kink. R3: one case in test_sector_beyond_sqrt2_converges had h = 0 and did not test the fix; it is now Place(3.0, 0.0, 0.3), and all three cases fail on the old polar.py.\n\nBranch claude/status-check-406531, on top of main 0a681a9: 2555434 (fixes, logs, RESULTS section) and eaa5d3b (the REVIEW.md recheck section). The duplicate port 3285e8a was dropped. Route gating in reading.py is not touched; D13 is open (#9).\n\nDone when: starscream has reviewed 0a681a9..eaa5d3b and Will says to merge it to main.",
+  "branch": "claude/status-check-406531",
+  "comments": 1,
+  "createdAt": 1792725000000,
+  "labels": [
+    "software",
+    "worlds",
+    "review"
+  ],
+  "note_merge": "2026-10-26: merged to main by the head on Will's word (\"Merge the polar wording fixes (#13) to main.\"). main = c296387 (claude/status-check-406531 b870060 rebased onto f6dba4e, content unchanged). Package tests on the rebased tree: 176 passed, 1 pre-existing editable-install failure, as on main. The viewer change is a comment only.",
+  "num": 13,
+  "owner": "lead",
+  "priority": "p3",
+  "refs": [
+    "#7",
+    "2555434",
+    "eaa5d3b",
+    "package/src/obelisk/polar.py",
+    "package/tests/test_polar.py",
+    "records/runs/20261022-worlds-viewer-cells/REVIEW.md"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Polar recheck fixes R1–R3 and recheck record (follow-up to #7)",
+  "updatedAt": 1792727000000
+}

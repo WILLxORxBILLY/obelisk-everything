@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "G1 exhaustive finite universal-weight equivalence",
+      "passed": true,
+      "detail": {
+        "points": 4,
+        "set_pairs": 256,
+        "weights_per_pair": 16
+      }
+    },
+    {
+      "name": "G2 exact opposing positive measurements",
+      "passed": true,
+      "detail": {
+        "added_measure": "3",
+        "removed_measure": "5",
+        "epsilon": "1/10",
+        "decay_reading": "5/2",
+        "growth_reading": "-47/10"
+      }
+    },
+    {
+      "name": "smooth mixed-motion sphere has opposite signs",
+      "passed": true,
+      "detail": {
+        "positive_integral": "(392/15)*pi",
+        "negative_integral": "(-392/15)*pi",
+        "unweighted_integral": "0"
+      }
+    },
+    {
+      "name": "cone mean-curvature coefficient from support integral",
+      "passed": true,
+      "detail": {
+        "numerical_integral": 22.988911681155383,
+        "closed_form": 22.98891168105216,
+        "absolute_error": 1.0322409593754855e-10
+      }
+    },
+    {
+      "name": "cone parallel-body gap has growth/decay signs",
+      "passed": true,
+      "detail": {
+        "dG_dr": 94.55819229481976,
+        "exponential_shrink_rate": -30.25862153434233,
+        "exponential_expand_rate": 30.25862153434233
+      }
+    },
+    {
+      "name": "fixed-inner smooth-ball transport identity",
+      "passed": true,
+      "detail": {
+        "both_sides": "(-14)*pi"
+      }
+    },
+    {
+      "name": "singular-density integrability distinction",
+      "passed": true,
+      "detail": {
+        "p=0.5_shell_cost_at_r=1e-8": 0.0002,
+        "p=1_truncated_cost_cutoff_1e-4": 8.294049640102028,
+        "p=1_truncated_cost_cutoff_1e-8": 17.50439001207821
+      }
+    }
+  ],
+  "scope": "Finite exact and numerical identity/witness checks; not a proof-assistant certificate or empirical validation."
+}

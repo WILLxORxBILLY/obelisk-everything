@@ -1,0 +1,16 @@
+tracker #92 | step 0 (#91 PROTOCOL.md v1.6 §4.1, §6 step 0) | no reader call
+stepclass88.py sha256 96b93c650566d1f519449ca7928a498c7d8eb994d9d40740229ee82ddfcbb9d6
+Founding Reader tool calls: 252 (cap 2,000); source version founding-source-1.4a74854da765 on every call
+documents 70; units fetched 992; condition 3 passes 689; chosen (cap 15, rng 1787) 672
+essays with no chosen paragraph (removed from their stands): none
+essays with one chosen paragraph: ['cato-7']
+looks with q < 2 (rule B not available on their steps): [('cato', 'const-p063')]
+distinct steps: reading A 61 {'defender': 43, 'opponent': 18}; reading B (Option E, k = 3, by trimming) 57 {'defender': 39, 'opponent': 18}; reading C 41 {'defender': 31, 'opponent': 10}
+stop rule: reading A must keep at least 55: OK
+jitter sample: 50 paragraphs (25 defender, 25 opponent; shortfall moved 0)
+overlap set (departure probes among the chosen paragraphs; gate and main run read separately): 7 ['b1-p011', 'b5-p008', 'b6-p004', 'f24-p004', 'f26-p010', 'f33-p002', 'f36-p009']
+probe text hashes vs the probe records: 28 match, 0 differ, 0 without a record
+mapped forms left after blinding: none
+cross-references replaced (narrow reading B4); literal-reading-only occurrences not replaced: 215
+provision units shown: 46; gate items: 40 (12 anchors + 28 probes)
+projected Claude calls steps 1b-3: gate <= 64 + paragraphs 672 + 4 x 50 = 936

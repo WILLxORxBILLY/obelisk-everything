@@ -1,0 +1,23 @@
+import Std
+import Std.Tactic
+
+#check Rat
+#check Rat.normalize
+#check Rat.div_def
+#check Rat.mul_pos
+#check Rat.mul_lt_mul_of_pos_left
+#check Rat.mul_lt_mul_of_pos_right
+#check Rat.sub_pos
+#check Rat.sub_lt_self
+#check Rat.zero_lt_one
+#check Rat.ofInt
+#check Rat.num
+#check Rat.den
+#check Rat.den_nz
+#check Rat.normalize
+#check Rat.divInt
+#check Rat.add_lt_add_left
+#check lt_of_lt_of_le
+#check Set
+#check Finset
+#check List.argmax

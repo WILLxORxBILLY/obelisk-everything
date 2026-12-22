@@ -1,0 +1,32 @@
+{
+  "author": "claude",
+  "body": "Agent-written (session e13cf057, 2026-11-12), eighth record of the sequence proposed under tracker #182, on Will's typed direction (ledger dec-20261112-promote-2am-results-to-formal-records). From the thought-experiment session's entry 2.1 and its hand-off brief (A5, A6; branch at 05d82a34, not merged), checked there in exact fractions at ten settings. C-069 says one landing, summed, registers at most 2n - 1 things of a pattern over the places, or n if arrivals add. Under C-042's walk everything from a place arrives after exactly as many steps as its departure and lands within its strip. So if a surface recorded what arrives at each patch at each step, the places of each departure would be read separately, each through one fixed spread slid along the surface; and such a reading loses nothing, at every switching chance and split, because sliding a fixed spread is multiplication by a polynomial that is not zero. To prove that, with the statement that summed over time the same arrivals register n things; and, for sharp casting at an even split, that a unit-square pattern turning by an angle each step is received with size exactly twice the sine of half the angle. Whether a patch keeps time in any sense the theory has not said; this states what it would buy. Candidate encoding; adopts nothing.\n\nDone when: the module builds with no gaps and only the three standard axioms, the results are in conjecture record C-075 with their limits, and all of it is independently reviewed.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794508208000,
+  "labels": [
+    "theory",
+    "lean",
+    "for-will"
+  ],
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-12 (session e13cf057; alpha-trion for the Lean). Obelisk/KeepsTime.lean outside the core build, 164 constants by scan (161 in the axiom report, three unnameable private auxiliaries; 61 named in the source), no gaps, three standard axioms, no native_decide, rebuilt by the session; check_proofs.py passes on a clean archive of 08d8cd34. Record theory/conjectures/C-075; C-069's limit, the mapping, the panel brief, the dependency-order page and STATUS updated. Commits ffa694c7 (brief), 586a9dc5, 08d8cd34 on claude/session-e13cf057-20261111. Proved: sliding a profile along a line is one-to-one exactly when the profile is not zero; under C-042's walk the landing of a place of departure d is one profile within its stretch, of total pD + pX, not zero when that sum is not zero; arrivals by cell and step determine every place at every real switching chance when pD + pX is not zero (and not when it is zero); summed over steps the arrivals are one landing registering n things; for sharp casting at an even split a unit-square pattern turning by an angle per step of departure is registered with length 2|sin(angle/2)| away from the surface and sqrt(6)|sin(angle/2)| at it. Corrected: the absolute value in the turning-square formula; conditions widened. Convention flagged: a surface place, which the walk does not cover, is taken to land whole on its own cell at step 0. Not done: the result is not derived from C-055 item 25. Not run: independent review (requested).",
+  "note_reviewed": "REVIEWED 2026-11-12 by starscream at 586a9dc5 (module rebuilt, axiom report rerun; items 1 to 5 match their theorems): pass with changes, findings 210 to 212 (210: item 2's ends carry (1 - switching chance) to the power of the departure less one, not 'the number of steps'; 211: the surface-place convention carries both halves of item 3; 212: the turning result was carried in the plain words, STATUS and the panel brief more broadly than it is proved, which is a unit-square pattern under sharp casting at an even split). Corrected in 2256d9d3. RECHECKED 2026-11-12 by starscream at 2256d9d3: 210 to 212 closed. records/runs/20261111-formal-edition/review.md.",
+  "note_started": "STARTED 2026-11-12 by session e13cf057 (alpha-trion as subagent). Brief committed in ffa694c7.",
+  "num": 189,
+  "owner": "alpha-trion (for session e13cf057)",
+  "priority": "p2",
+  "refs": [
+    "#182",
+    "#184",
+    "theory/conjectures/C-042",
+    "theory/conjectures/C-055",
+    "theory/conjectures/C-069",
+    "records/runs/20261112-keeps-time/",
+    "claude/thought-experiments-5ad750 at 05d82a34 (HANDOFF.md A5, A6)"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "A surface that keeps time: arrival times recover every place (Lean)",
+  "updatedAt": 1794514876369
+}

@@ -1,0 +1,33 @@
+{
+  "id": "dynamics-certificate",
+  "kind": "kernel-compilation-mathlib",
+  "source": "workstreams/17-dynamics-certificate/DynamicsCertificate.lean",
+  "source_sha256": "fa947b6a5d59e07aae700ba312daf486909d8b262b54b2308e8cc046ba28534f",
+  "exit_code": 0,
+  "wall_seconds": 3.5955418329685926,
+  "printed_axioms": {
+    "ObeliskDynamics.autonomous_equilibrium_rigidity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskDynamics.autonomous_no_critical_point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskDynamics.autonomous_no_reversal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ObeliskDynamics.positive_gap_barrier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected_axioms": [],
+  "warning_count": 8,
+  "stdout": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/17-dynamics-certificate/DynamicsCertificate.lean:97:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/17-dynamics-certificate/DynamicsCertificate.lean:131:23: warning: try 'simp' instead of 'simpa'\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\n/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/17-dynamics-certificate/DynamicsCertificate.lean:136:6: warning: try 'simp' instead of 'simpa'\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\n/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/17-dynamics-certificate/DynamicsCertificate.lean:131:64: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/17-dynamics-certificate/DynamicsCertificate.lean:136:47: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/17-dynamics-certificate/DynamicsCertificate.lean:131:64: warning: Unused tactic linter: `norm_num` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/17-dynamics-certificate/DynamicsCertificate.lean:136:47: warning: Unused tactic linter: `norm_num` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/17-dynamics-certificate/DynamicsCertificate.lean:149:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n@ODE_solution_unique_of_mem_Icc_right : \u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E]\n  {v : \u211d \u2192 E \u2192 E} {s : \u211d \u2192 Set E} {K : NNReal} {f g : \u211d \u2192 E} {a b : \u211d},\n  (\u2200 t \u2208 Ico a b, LipschitzOnWith K (v t) (s t)) \u2192\n    ContinuousOn f (Icc a b) \u2192\n      (\u2200 t \u2208 Ico a b, HasDerivWithinAt f (v t (f t)) (Ici t) t) \u2192\n        (\u2200 t \u2208 Ico a b, f t \u2208 s t) \u2192\n          ContinuousOn g (Icc a b) \u2192\n            (\u2200 t \u2208 Ico a b, HasDerivWithinAt g (v t (g t)) (Ici t) t) \u2192\n              (\u2200 t \u2208 Ico a b, g t \u2208 s t) \u2192 f a = g a \u2192 EqOn f g (Icc a b)\n@ODE_solution_unique_of_mem_Icc_left : \u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E]\n  {v : \u211d \u2192 E \u2192 E} {s : \u211d \u2192 Set E} {K : NNReal} {f g : \u211d \u2192 E} {a b : \u211d},\n  (\u2200 t \u2208 Ioc a b, LipschitzOnWith K (v t) (s t)) \u2192\n    ContinuousOn f (Icc a b) \u2192\n      (\u2200 t \u2208 Ioc a b, HasDerivWithinAt f (v t (f t)) (Iic t) t) \u2192\n        (\u2200 t \u2208 Ioc a b, f t \u2208 s t) \u2192\n          ContinuousOn g (Icc a b) \u2192\n            (\u2200 t \u2208 Ioc a b, HasDerivWithinAt g (v t (g t)) (Iic t) t) \u2192\n              (\u2200 t \u2208 Ioc a b, g t \u2208 s t) \u2192 f b = g b \u2192 EqOn f g (Icc a b)\n@intermediate_value_Icc : \u2200 {\u03b1 : Type u_1} [inst : TopologicalSpace \u03b1] [inst_1 : ConditionallyCompleteLinearOrder \u03b1]\n  [OrderTopology \u03b1] [DenselyOrdered \u03b1] {\u03b4 : Type u_2} [inst_4 : LinearOrder \u03b4] [inst_5 : TopologicalSpace \u03b4]\n  [OrderClosedTopology \u03b4] {a b : \u03b1}, a \u2264 b \u2192 \u2200 {f : \u03b1 \u2192 \u03b4}, ContinuousOn f (Icc a b) \u2192 Icc (f a) (f b) \u2286 f '' Icc a b\n@monotoneOn_of_deriv_nonneg : \u2200 {D : Set \u211d},\n  Convex \u211d D \u2192\n    \u2200 {f : \u211d \u2192 \u211d},\n      ContinuousOn f D \u2192 DifferentiableOn \u211d f (interior D) \u2192 (\u2200 x \u2208 interior D, 0 \u2264 deriv f x) \u2192 MonotoneOn f D\n@autonomous_equilibrium_rigidity : \u2200 {K : NNReal} {f q : \u211d \u2192 \u211d},\n  LipschitzWith K f \u2192 (\u2200 (t : \u211d), HasDerivAt q (f (q t)) t) \u2192 \u2200 {t\u2080 : \u211d}, f (q t\u2080) = 0 \u2192 \u2200 (t : \u211d), q t = q t\u2080\n@autonomous_no_critical_point : \u2200 {K : NNReal} {f q : \u211d \u2192 \u211d},\n  LipschitzWith K f \u2192 (\u2200 (t : \u211d), HasDerivAt q (f (q t)) t) \u2192 (\u2203 u v, q u \u2260 q v) \u2192 \u2200 (t : \u211d), f (q t) \u2260 0\n@autonomous_no_reversal : \u2200 {K : NNReal} {f q : \u211d \u2192 \u211d},\n  LipschitzWith K f \u2192\n    (\u2200 (t : \u211d), HasDerivAt q (f (q t)) t) \u2192 (\u2203 u v, q u \u2260 q v) \u2192 \u00ac\u2203 a b, a \u2264 b \u2227 f (q a) < 0 \u2227 0 < f (q b)\n@positive_gap_barrier : \u2200 {q dq k Kfun : \u211d \u2192 \u211d} {a t : \u211d},\n  a \u2264 t \u2192\n    (\u2200 x \u2208 Icc a t, HasDerivAt q (dq x) x) \u2192\n      (\u2200 x \u2208 Icc a t, HasDerivAt Kfun (k x) x) \u2192\n        (\u2200 x \u2208 Icc a t, -k x * q x \u2264 dq x) \u2192 0 < q a \u2192 q a * Real.exp (Kfun a - Kfun t) \u2264 q t \u2227 0 < q t\n'ObeliskDynamics.autonomous_equilibrium_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskDynamics.autonomous_no_critical_point' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskDynamics.autonomous_no_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskDynamics.positive_gap_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

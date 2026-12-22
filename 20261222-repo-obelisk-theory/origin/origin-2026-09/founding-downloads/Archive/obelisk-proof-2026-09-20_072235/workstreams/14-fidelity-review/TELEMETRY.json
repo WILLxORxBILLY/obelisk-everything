@@ -1,0 +1,99 @@
+{
+  "workstream": "14-fidelity-review",
+  "task": "Audit integrated PROOF.md for source fidelity, authorship, scope, and proof-claim accuracy",
+  "budget": {
+    "type": "instruction-level wall-clock and soft token target",
+    "wall_clock_minutes_max": 45,
+    "soft_token_target": 32000,
+    "diagnostic_cutoff_minutes": 36,
+    "diagnostic_cutoff_observable_token_fraction": 0.8,
+    "provider_enforced": false
+  },
+  "telemetry": {
+    "started_at": null,
+    "started_at_note": "The clock was not sampled before source inspection began; an actual start timestamp is unavailable and was not inferred.",
+    "first_clock_sample_utc": "2026-09-20T13:05:29Z",
+    "first_clock_sample_local": "2026-09-20T08:05:29-0500",
+    "ended_at_utc": "2026-09-20T13:08:53Z",
+    "ended_at_local": "2026-09-20T08:08:53-0500",
+    "provider_input_tokens": null,
+    "provider_output_tokens": null,
+    "provider_total_tokens": null,
+    "token_note": "Provider token telemetry was unavailable.",
+    "diagnostic_mode_entered": false,
+    "diagnostic_trigger_reason": null
+  },
+  "sources_inspected": [
+    "SOURCE_CONTRACT.md",
+    "PROOF.md",
+    "PARENT_AUDIT_FINDINGS.md",
+    "PARENT_ALLOCATION_THEOREM.md",
+    "workstreams/08-composition/REPORT.md",
+    "workstreams/08-composition/witness-output.json",
+    "workstreams/11-semantic-composition/REPORT.md",
+    "/Users/founder/exports/session-20260919_053954_a5a79f-preserved/CONTINUITY.md",
+    "/Users/founder/exports/session-20260919_053954_a5a79f-preserved/reading/part-05.txt",
+    "/Users/founder/exports/session-20260919_053954_a5a79f-preserved/reading/part-06.txt",
+    "/Users/founder/exports/obelisk-proof-followup-2026-09-19/proof.md",
+    "/Users/founder/.hermes/skills/research/source-faithful-editing/references/proof-closure-and-lossy-abstraction.md",
+    "/Users/founder/.hermes/skills/research/source-faithful-editing/references/semantic-geometry-and-limits.md"
+  ],
+  "commands_and_tests": [
+    {
+      "operation": "date -u and local date clock sample",
+      "exit_code": 0,
+      "result": "Clock sampled successfully twice for telemetry; no pre-review clock sample existed."
+    },
+    {
+      "operation": "Source reads and targeted content searches via Hermes read_file/search_files tools",
+      "exit_code": null,
+      "result": "Completed; exact source locations used in REPORT.md."
+    },
+    {
+      "operation": "Executable proof/test rerun",
+      "exit_code": null,
+      "result": "Not run: this workstream was a read-only source/claim audit. Existing executable outputs were inspected only to test whether PROOF.md cited matching parameters."
+    },
+    {
+      "operation": "Parse TELEMETRY.json with Python and enumerate exclusive output directory",
+      "exit_code": 0,
+      "result": "JSON parsed; artifact count was 2, external/source modification count was 0, and the output directory contained only REPORT.md and TELEMETRY.json."
+    }
+  ],
+  "proof_obligations": {
+    "proved_or_faithfully_scoped": [
+      "Geometric growth/decay remains gap shrinkage/expansion rather than institutional capacity.",
+      "Nonrejection, joint compatibility, semantic resolution, and rotating contact markers are kept type-distinct in the selected realization.",
+      "School boundaries and receptivity origins remain bracketed.",
+      "Density/work/arrival distinctions are stated conditionally.",
+      "Maintenance loss, optimizer, likelihood channels, and density bridges are identified as added assumptions.",
+      "The main growth-to-decay mechanism is a conditional analytic theorem, not a simulation result."
+    ],
+    "requiring_repair": [
+      "Theorem 8 needs its finite-type hypothesis or a replacement uniform-convergence argument.",
+      "Theorem 10's displayed parameters must be aligned with the executable witness or separately executed.",
+      "Theorem 10 must state review, surface-law, and composition-switch assumptions locally.",
+      "Closing scope must list omitted/open author primitives and narrow the claimed closure."
+    ],
+    "open_by_design": [
+      "Empirical applicability to real schools and populations.",
+      "L2 adoption distribution and dispersion/clustering.",
+      "T3 meaning and its unconfirmed relation to L3.",
+      "Metrics for descriptive/normative axes, poles, shortest paths, and semantic potency.",
+      "Canonical school boundaries or a universal belief-to-surface law.",
+      "Genetic/environmental origins of receptivity."
+    ]
+  },
+  "verdict": "REVISE BEFORE FINAL ACCEPTANCE: valid conditional components and a coherent selected realization, not a complete proof of all current author primitives or the empirical theory.",
+  "artifacts_written": [
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/14-fidelity-review/REPORT.md",
+    "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/14-fidelity-review/TELEMETRY.json"
+  ],
+  "external_or_source_files_modified": [],
+  "blockers": [],
+  "issues_encountered": [
+    "The output directory did not exist initially; it was created by the authorized report write.",
+    "No provider token counters were exposed.",
+    "No clock sample was taken before source inspection, so actual start time is reported as unavailable rather than fabricated."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "author": "claude",
+  "body": "Agent-written (session e13cf057, 2026-11-12), under Will's typed direction to keep advancing the theory substantively. C-057 and C-059 compute the cone's round trip and its leading pattern (the pattern returned most strongly) and both say that the shape of the lit state itself is not proved. This piece settles what can be settled about the lit state, on the lattice, with every patch sending back the same share: that the cone's round trip is connected, so that above the switch there is exactly one lit state and it is lit at every place; that at an even split in a flat slice the lit state is exactly level at every gain above the switch; that with an uneven split, and round the axis, a lit state close to the switch is held between two multiples of the leading pattern (C-055 item 1 applied to the cone), so that round the axis and close to the switch what the lit state sends to the surface sits on the band nearest A; and what fails far above the switch. A numerical check before the work (recorded in the brief) agrees with all of these. Candidate encoding; adopts nothing; no way of counting is chosen for the theory.\n\nDone when: the module builds with no gaps and only the three standard axioms, the results are in a conjecture record with their limits (C-057's and C-059's limits corrected to match), and all of it is independently reviewed.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794475449000,
+  "labels": [
+    "theory",
+    "lean",
+    "for-will"
+  ],
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-12 (session e13cf057; alpha-trion for the Lean). Obelisk/ConeLitState.lean outside the core build, 168 declarations by scan, no gaps, three standard axioms, rebuilt by the session; check_proofs.py passes on a clean archive of e13f0aef. Record theory/conjectures/C-062; C-057 and C-059 updated to point to it; the panel brief, the dependency-order page and STATUS updated. Commits ed22ed68 (brief and pre-brief check), 1084c0e3, e13f0aef on claude/session-e13cf057-20261111. Proved, with a uniform positive share and a split strictly between none and all: the cone's round trip is connected in both counts; above the switch exactly one lit state, positive at every place, with an exact switch round the axis; flat slice, even split: the lit state is level at every gain; uneven split: what it sends to the surface rises strictly toward the rim (more cast down) or toward A (more cast across) at every gain; near the switch the lit state is held between two multiples of the leading pattern (C-055 item 1 for the cone); round the axis a bound on the share off the band nearest A near the switch, and for a response scaled up every place near its ceiling and the state spread. Not proved: that the lit state takes the leading pattern's shape as the switch is approached; a sharp bound near A. Not run: independent review (requested).",
+  "note_reviewed": "REVIEWED 2026-11-12 by starscream at 1084c0e3 (module rebuilt, axiom report and numerics rerun; nothing vacuous): pass with changes, findings 140 to 144, one must-fix (140: the record and the panel brief said there is 'no memory in the loop alone'; wrong by C-052's definition, since above the switch silence and the lit state are two resting states; what is proved is that there is never more than one lit state). Corrected in 5d2b6c52. RECHECKED 2026-11-12 at 5d2b6c52: pass, findings 140 to 144 closed; one further should-fix (145) and one wording note (146) applied in 9a6cfedf and confirmed closed in the review of 93c8cb58. records/runs/20261111-formal-edition/review.md.",
+  "note_started": "STARTED 2026-11-12 by session e13cf057 (alpha-trion as subagent). Brief and pre-brief numerical check committed in ed22ed68.",
+  "num": 174,
+  "owner": "alpha-trion (for session e13cf057)",
+  "priority": "p1",
+  "refs": [
+    "#169",
+    "#173",
+    "#171",
+    "theory/conjectures/C-057",
+    "theory/conjectures/C-059",
+    "theory/conjectures/C-055",
+    "records/runs/20261112-cone-lit-state/"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "The cone's lit state: unique, level at an even split, and where it sits near the switch (Lean)",
+  "updatedAt": 1794514876369
+}

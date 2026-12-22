@@ -1,0 +1,64 @@
+{
+  "id": "semantics-certificate",
+  "kind": "kernel-compilation-mathlib",
+  "source": "workstreams/16-semantics-certificate/Certificate.lean",
+  "source_sha256": "b4bacf57ee48c7a901fa4ec2119a23468e4c7997f0b67890afb66d55ab43e897",
+  "exit_code": 0,
+  "wall_seconds": 1.2601640410721302,
+  "printed_axioms": {
+    "SemanticsCertificate.CompatComplex.packageRegion_eq_iInter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SemanticsCertificate.CompatComplex.mem_family_iff_packageRegion_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SemanticsCertificate.CompatComplex.mem_family_iff_iInter_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SemanticsCertificate.directImage_eq_empty_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SemanticsCertificate.directImage_iUnion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SemanticsCertificate.directImage_iInter_subset": [
+      "propext"
+    ],
+    "SemanticsCertificate.directImage_comp": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SemanticsCertificate.incompatible_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SemanticsCertificate.incompatible_regions_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SemanticsCertificate.coarse_unary_overlap_but_joint_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SemanticsCertificate.witness_exact_finite_joint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SemanticsCertificate.directImage_nonempty_iff": []
+  },
+  "unexpected_axioms": [],
+  "warning_count": 0,
+  "stdout": "'SemanticsCertificate.CompatComplex.packageRegion_eq_iInter' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SemanticsCertificate.CompatComplex.mem_family_iff_packageRegion_nonempty' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SemanticsCertificate.CompatComplex.mem_family_iff_iInter_nonempty' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SemanticsCertificate.directImage_nonempty_iff' does not depend on any axioms\n'SemanticsCertificate.directImage_eq_empty_iff' depends on axioms: [propext, Quot.sound]\n'SemanticsCertificate.directImage_iUnion' depends on axioms: [propext, Quot.sound]\n'SemanticsCertificate.directImage_iInter_subset' depends on axioms: [propext]\n'SemanticsCertificate.directImage_comp' depends on axioms: [propext, Quot.sound]\n'SemanticsCertificate.incompatible_pair' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SemanticsCertificate.incompatible_regions_empty' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SemanticsCertificate.coarse_unary_overlap_but_joint_empty' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SemanticsCertificate.witness_exact_finite_joint' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

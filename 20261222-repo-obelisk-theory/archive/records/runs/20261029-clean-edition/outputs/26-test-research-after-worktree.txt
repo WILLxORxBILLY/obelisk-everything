@@ -1,0 +1,59 @@
+✔ proof-status successor is accepted without permitting adoption or reversion (33.308875ms)
+✖ CLI checks the real reading set and reports its counts (802.614959ms)
+✔ the checked set is exactly its definition; link targets do not expand it (tracker #41) (804.576208ms)
+✔ THEORY.md is pinned whole: a preamble edit fails (tracker #41, review finding 2) (6.448958ms)
+✔ only the listed refresh blocks may carry theory values (tracker #41, recheck R1) (6.406416ms)
+✔ scope paths stay inside this repository (tracker #41) (0.205625ms)
+✔ links check rendered targets, headings, escapes, and duplicates (2.151125ms)
+✔ listed repository targets are not additional checked documents (0.319459ms)
+✔ a link that leaves this repository is rejected, including the old ../obelisk/ alias (tracker #41) (0.268792ms)
+✔ external directories require listed children and validate README fragments (0.327458ms)
+✔ no relocation table in this repository: sealed links must resolve directly (tracker #41) (0.266292ms)
+✔ coverage rejects omissions, source changes, and core-theory changes (46.125083ms)
+✔ public-reading privacy rejects identifiers and process suffixes (0.203041ms)
+✔ unpaired dollar prices render as text without accepting broken math (0.455542ms)
+✔ math delimiters fail closed, but code and escaped dollars are not math (0.204667ms)
+✔ render inline and display math; reject an invalid command (0.255667ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 15
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1782.782
+
+✖ failing tests:
+
+test at test_research.mjs:19:1
+✖ CLI checks the real reading set and reports its counts (802.614959ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'records/runs/20261027-sources-scout/RESULTS.md: Unclosed inline math',
+  +   'records/runs/20261027-sources-scout/review.md: Unclosed inline math',
+  +   'records/runs/20261028-first-real-check/PROTOCOL.md: Unclosed inline math',
+  +   'records/runs/20261028-first-real-check/predictions94.md: Unclosed inline math',
+  +   'records/runs/20261028-first-real-check/predictions96.md: Unclosed inline math',
+  +   'records/runs/20261028-first-real-check/review94.md: Unclosed inline math',
+  +   'records/runs/20261028-second-reader-run/RESULTS.md: Unclosed inline math',
+  +   'records/runs/20261028-second-reader-run/review.md: Unclosed inline math',
+  +   'records/runs/20261029-organization/step2/DECISIONS-20261022-from-repo-work-741609.md: missing or outside target APPROVALS.jsonl'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_research.mjs:21:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'records/runs/20261027-sources-scout/RESULTS.md: Unclosed inline math', 'records/runs/20261027-sources-scout/review.md: Unclosed inline math', 'records/runs/20261028-first-real-check/PROTOCOL.md: Unclosed inline math', 'records/runs/20261028-first-real-check/predictions94.md: Unclosed inline math', 'records/runs/20261028-first-real-check/predictions96.md: Unclosed inline math', 'records/runs/20261028-first-real-check/review94.md: Unclosed inline math', 'records/runs/20261028-second-reader-run/RESULTS.md: Unclosed inline math', 'records/runs/20261028-second-reader-run/review.md: Unclosed inline math', 'records/runs/20261029-organization/step2/DECISIONS-20261022-from-repo-work-741609.md: missing or outside target APPROVALS.jsonl' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

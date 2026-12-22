@@ -1,0 +1,291 @@
+{
+ "tracker": "#95",
+ "what": "the frozen inputs of the second-reader replicate (W-045), by sha256 and git blob id; inputs.verify() checks every entry before any R2 call and before verdict.py and compare.py read anything",
+ "pinned_at_commit": "c16dc536dac584b2a8ee0c6fd2ff0f20a7e06ee5",
+ "files": {
+  "records/runs/20261028-direction-check-run/blinded.jsonl": {
+   "sha256": "6f674a1093217391c83bec2a688c195c8d544d55898661964af38aa72ccffcdd",
+   "git_blob": "720f6a7f05066ddf93e31accea46715c871a360f",
+   "bytes": 832935,
+   "what": "the blinded texts by opaque id (gate and reads)"
+  },
+  "records/runs/20261028-direction-check-run/gate_items.jsonl": {
+   "sha256": "eeb42a2c38a9849c8789582fb6ab25c303ca65da66d97f410e63fd5d11f9216c",
+   "git_blob": "4925cc77782af0462b78b49580c598fae5e37148",
+   "bytes": 60298,
+   "what": "the frozen gate texts (gate)"
+  },
+  "records/runs/20261028-direction-check-run/gate_key.jsonl": {
+   "sha256": "4f3297772b0633010f8fff4ddd764ce76ce4de61179a6f63364b5ba5a1cce1e1",
+   "git_blob": "27c1c7566d5a82bf51afe09b225b2c62a7d0c216",
+   "bytes": 10238,
+   "what": "the gate's key: opaque id -> unit and role (gate)"
+  },
+  "records/runs/20261028-direction-check-run/plan_gate.json": {
+   "sha256": "3c66f5800dc6b93949364b5d9d3b7f9d942022445235b0dc68fb733f2c842f38",
+   "git_blob": "3cd1ecdd00696fba35877a53e01f45cc0537073c",
+   "bytes": 727,
+   "what": "the gate order: 12 anchors, 28 probes (gate)"
+  },
+  "records/runs/20261028-direction-check-run/plan_reads.json": {
+   "sha256": "a6966d1903de4a15def1fd3a00c98eeb88de5ff6dfb773d0fe2a5f033240d25b",
+   "git_blob": "8c9eec49e03bfa86b92b3fb6a0ceaaad96ca8017",
+   "bytes": 8863,
+   "what": "the read order: jitter rounds, then the singles (reads, verdict, compare)"
+  },
+  "records/runs/20261028-direction-check-run/projection.json": {
+   "sha256": "e3b7055985028cfa6859fb32f567f4c7b84f8cabaab60568aaeada8d99c2a22a",
+   "git_blob": "422a70808bd8ab1c1992566ceb47bbf8a2bc312c",
+   "bytes": 261,
+   "what": "projected calls, for the steps-1b-3 cap (gate, reads)"
+  },
+  "records/runs/20261028-direction-check-run/provisions.jsonl": {
+   "sha256": "da484a6b843bde486351c4ee7ac45097633b782f17ef807e4399881aa8b7ff78",
+   "git_blob": "ca8434291a7c23938f2fa29a861ea4f07017605f",
+   "bytes": 19996,
+   "what": "the provision texts for the prompt slot (gate, reads, capture)"
+  },
+  "records/runs/20261028-direction-check-run/paragraphs.jsonl": {
+   "sha256": "7cf93ddff0240acd97bb58aa5577b9668aed2618a96b9bf3505b9f19d92961b9",
+   "git_blob": "3fd96bb785697bf1790435e1c10f3575b9a430f5",
+   "bytes": 2339075,
+   "what": "the raw paragraph texts for the keyword subset (verdict, compare)"
+  },
+  "records/runs/20261028-direction-check-run/stands.json": {
+   "sha256": "c7f53a285df9856115d80015fac4e94f3fbf1abbd17f5784777e0857ee359ee8",
+   "git_blob": "904de5f11e040ae64355184cdb134447ba3d0c6e",
+   "bytes": 125026,
+   "what": "the key: essays -> paragraphs -> opaque ids (verdict, compare only)",
+   "key": true
+  },
+  "records/runs/20261028-direction-check-run/key.jsonl": {
+   "sha256": "4c9a143f903401c0793ab90104b13b0ec54c114732dcf486e9860b8ed1e299f6",
+   "git_blob": "67728964cd0854db3a91a18591f0155326646a1e",
+   "bytes": 179669,
+   "what": "the essays' key (read by no R2 script; pinned so the key is whole, Amendment v3.0 A3.2 (a))",
+   "key": true
+  },
+  "records/runs/20261028-direction-check-run/draws.jsonl": {
+   "sha256": "d59c6bf383b4223573037fe91f089c5a0390770fe47e1d72624145266f2d3dd0",
+   "git_blob": "56fa68e71322efd28731bc91149f334ec1b06214",
+   "bytes": 56883,
+   "what": "the draws (read by no R2 script; pinned so the draws are whole, A3.2 (a))"
+  },
+  "records/runs/20261028-direction-check-run/verify.py": {
+   "sha256": "49062aef4db9ea2c6cac32c53cf03efa1a23df9feafd92bb4df7bad4dfd29a4b",
+   "git_blob": "ab128aef99be53d772df6f0f7b29591f85426cdd",
+   "bytes": 6569,
+   "what": "the source of the capture's synthetic paragraph (read as text by test_r2.py only)"
+  },
+  "records/runs/20261028-direction-check-run/gate_log.jsonl": {
+   "sha256": "d6c8b98d63ce8284ee839935e43c062c45ff0a4d8dde4a66690ec2032be2d4c9",
+   "git_blob": "0b5081784a5c8d84fd4d8e0d7e9dd4499c9ba95a",
+   "bytes": 195668,
+   "what": "R1's gate calls (read by no R2 script; pinned, A3.2 (a))"
+  },
+  "records/runs/20261028-direction-check-run/verdict_report.txt": {
+   "sha256": "c28af94b0b27b2614978858f12870b842167b454a3ad21b98e09c0b36402ba22",
+   "git_blob": "e79eb259cf76e1c0b63a607f7fb317cc08c0ab2f",
+   "bytes": 26533,
+   "what": "R1's committed verdict report (copied into compare_report.txt; the identity check)"
+  },
+  "records/runs/20261028-direction-check-run/verify_calls.jsonl": {
+   "sha256": "3d80d5101eb3b89ffe9c2c2fc6700b08890023257910accef7c090ee57b268fa",
+   "git_blob": "5327022e94e2891d9eff9064a20d47bef6be45f6",
+   "bytes": 38519,
+   "what": "R1's verification calls V1-V3: the capture's cost ratio (A3.1 (d))"
+  },
+  "records/runs/20261028-first-real-check/predictions94.md": {
+   "sha256": "85373e26f1b728c15d38cd2d08d3a1bfe8fb011fff027990570eb3464fd2d147",
+   "git_blob": "3ff7f4afdae09f150aa8e26ecae94c6a7cc60125",
+   "bytes": 16634,
+   "what": "the predictions of Amendment v3.0 (the guard checks it at the word commit too, A3.9 (a) 3)"
+  },
+  "records/runs/20261028-direction-check-run/step0_report.txt": {
+   "sha256": "e34495a52487571ef83e22369b798dfea22df67e7078dece49ca8eefe7362ba3",
+   "git_blob": "cf04f33a2173186fa985762b04ed672f9913aa41",
+   "bytes": 5957,
+   "what": "step 0's report; its last line must be the pass line (guard)"
+  },
+  "records/runs/20261028-direction-check-run/format_gate.json": {
+   "sha256": "20934a9009949e3589f463dbfee36010d579529470148212526343efd88274a9",
+   "git_blob": "59f4b9c1c6290ab57a673ca598c93b173b3ff67a",
+   "bytes": 8135,
+   "what": "Amendment v2.0's format gate, the sentences beside the verdict (verdict, compare)"
+  },
+  "records/runs/20261028-direction-check-run/preamble.json": {
+   "sha256": "c860ae96df9df6dbb520318e6eb8bb5936207156efebacd6e562c72768b793e8",
+   "git_blob": "393064faff94f9be84b3ba8cd3003341c0490d65",
+   "bytes": 3621,
+   "what": "the Haiku template: the capture's diff print; never matched by an R2 call"
+  },
+  "records/runs/20261028-direction-check-run/reads_log.jsonl": {
+   "sha256": "b293ce86366824bbb12f106bcc16426519ff979a6d97486c68dedd1777b940b1",
+   "git_blob": "2f3983709c1ef6465a9afb1cd1f952b57b854f92",
+   "bytes": 4253327,
+   "what": "R1's reads, the first reader's side of the comparison (compare)"
+  },
+  "records/runs/20261028-direction-check-run/gate_result.json": {
+   "sha256": "c9e52c3a830cf95f046402ec8fe22e536c6d87066ff8522179b3e1289679d6e3",
+   "git_blob": "2dc7e6ac7528998974cf74ff7b300ffd0b0cdb18",
+   "bytes": 806,
+   "what": "R1's gate result, printed beside R1's verdict line (compare)"
+  },
+  "records/runs/20261028-direction-check-run/blind.py": {
+   "sha256": "c9d685bb730723445eb9b49952cf16161179f616f7ec19b05d281231541ff4b2",
+   "git_blob": "16af28fc83ab43b05946f007ef8e24de4c6a3a80",
+   "bytes": 10148,
+   "what": "the tokeniser of verdict.py's keyword rule, imported by path (verdict, compare)"
+  },
+  "records/runs/20261022-ratification-reader/PROTOCOL.md": {
+   "sha256": "d5fcfad3b08df7d5d023c40395f8878a29e9918b10921b273fa2a5f89283e563",
+   "git_blob": "344bf84b2a2cb95c8365bbeb7919060c4e276ddf",
+   "bytes": 131420,
+   "what": "the reader protocol: the frozen §6.1 prompt (reader_call also pins its sha256)"
+  },
+  "records/runs/20261022-ratification-reader/probes.jsonl": {
+   "sha256": "2a9beee9ee9f5f65669e2891950a5a0b141ac4810ba53e21411f01ed91845e13",
+   "git_blob": "7fdf2933ea65cd92cba51d74c372fb02091f0bd5",
+   "bytes": 47373,
+   "what": "the reader gate's probe table (gate)"
+  },
+  "records/runs/20261028-step-classing/stepclass88.py": {
+   "sha256": "96b93c650566d1f519449ca7928a498c7d8eb994d9d40740229ee82ddfcbb9d6",
+   "git_blob": "0149f8604b8a6ce460309ac2ae1eeb395fbae9d2",
+   "bytes": 51825,
+   "what": "the classing and verdict module (gate, verdict, compare; also pinned by sha256 in gate.py and verdict.py)"
+  },
+  "records/runs/20261028-first-real-check/predictions96.md": {
+   "sha256": "5b21e60064795addd9696c8fe9b9f958d57671b22cf60cd650f140cea4f3a08b",
+   "git_blob": "3ab0f0bffc1020f1f8e304e4907c9a44b9918b89",
+   "bytes": 5360,
+   "what": "the predictions of Amendment v4.0 (A4.9; the guard checks it at the word commit too, A4.5 item 5)"
+  },
+  "records/runs/20261028-second-reader-run/capture_sonnet_calls.jsonl": {
+   "sha256": "ccc27fa53263517d9a3b7ec45ecd3cbade130370065da79bc6fe52e92d7958cc",
+   "git_blob": "6bb6f3a3f255a16bed9dd02343e9c1f1120eb9ff",
+   "bytes": 1874,
+   "what": "the capture call, counted in CALLS_SPENT (A4.4)"
+  },
+  "records/runs/20261028-second-reader-run/gate_log-run1-stopped.jsonl": {
+   "sha256": "3201f1c56e16a0cb121c247852849350c56c908f00647724df18c0fd971f2ded",
+   "git_blob": "de383d2921dbea44299cf2d6c30d9defc518d38c",
+   "bytes": 4937,
+   "what": "the stopped first run's gate call, counted in CALLS_SPENT, never scored (A4.4)"
+  },
+  "records/runs/20261028-second-reader-run/stops-run1-stopped.jsonl": {
+   "sha256": "6594194bac7e1c7d053ea912c479deff41a25a3ad0f9aeadb6763998019212ee",
+   "git_blob": "8eb5958816701cdc3d23551544fd89efb5619b63",
+   "bytes": 154,
+   "what": "the stopped first run's stop record, never read by a step (A4.4)"
+  },
+  "records/runs/20261028-direction-check-run/reader_call.py": {
+   "sha256": "5d024108ebd81ba08644f9dde1ea2a68d0c5215f1cdad82f145b1ce4767fc126",
+   "git_blob": "6d75816ccfbc5e09bf760132f449d83b1c8ad28d",
+   "bytes": 20239,
+   "what": "#92's reader_call.py, the base of the R2 copy's diff (DIFF.md)"
+  },
+  "records/runs/20261028-direction-check-run/request_check.py": {
+   "sha256": "bbd5afbc7b2ff0fefed37699acf277b1886666a3651000bf6eac65cd4019e54d",
+   "git_blob": "6e78919d728f5007554b3526d6d95d93138c475d",
+   "bytes": 9260,
+   "what": "#92's request_check.py, the base of the R2 copy's diff (DIFF.md)"
+  },
+  "records/runs/20261028-direction-check-run/runloop.py": {
+   "sha256": "3a8c3d22a545b2f605667ed45d527baaa6cc12da8517cd467828d7ba336a0d71",
+   "git_blob": "976968a185cfcc053446bf5cdbfdae3feff5e266",
+   "bytes": 8110,
+   "what": "#92's runloop.py, the base of the R2 copy's diff (DIFF.md)"
+  },
+  "records/runs/20261028-direction-check-run/gate.py": {
+   "sha256": "7b2655ee165150b105b31f09657611f82359a6fd18c28c53ea1def07e8a864f2",
+   "git_blob": "11dc025832dd5932e606488b23f316ba81222eec",
+   "bytes": 10839,
+   "what": "#92's gate.py, the base of the R2 copy's diff (DIFF.md)"
+  },
+  "records/runs/20261028-direction-check-run/reads.py": {
+   "sha256": "688ec24900d94af20122d7831d0bae02abafcef60957e1a60a9d81ad9e4f6114",
+   "git_blob": "016727726fe170dea71952be72492d3600fbd723",
+   "bytes": 4440,
+   "what": "#92's reads.py, the base of the R2 copy's diff (DIFF.md)"
+  },
+  "records/runs/20261028-direction-check-run/verdict.py": {
+   "sha256": "7749490ebb9296747ea5a744a2a91737c294d556a0f353549f7abc9849c3b5b5",
+   "git_blob": "2e871a1a962bdceb49a6485c7e8a5f3b5d7c0480",
+   "bytes": 23715,
+   "what": "#92's verdict.py, the base of the R2 copy's diff (DIFF.md)"
+  },
+  "records/runs/20261028-direction-check-run/capture_sonnet_template.py": {
+   "sha256": "aa2bd73ab54cb4df7774b23a37b3f5a4e51350e3cdc7e5a3746a6d3c7d867e8a",
+   "git_blob": "15ea3dcda581263bfbeb1e0bf430ca730fe85e88",
+   "bytes": 6204,
+   "what": "#92's capture_sonnet_template.py, the base of the R2 copy's diff (DIFF.md)"
+  },
+  "records/runs/20261028-direction-check-run/mock_reader.py": {
+   "sha256": "e311a3a1a32bca0046b7f206fd122ba92a687b2cdc61edcb36535372fa07de9d",
+   "git_blob": "ff0ed9169cef039811cf7a2feaf40aabbdd9044d",
+   "bytes": 4819,
+   "what": "#92's mock_reader.py, the base of the R2 copy's diff (DIFF.md)"
+  },
+  "records/runs/20261028-direction-check-run/test_runner.py": {
+   "sha256": "d456b8efaa7601229ae84529b94ad2ef5e69c973dd49fb87bf26e33bf3be54e5",
+   "git_blob": "f8f2b49400dba3270ee46d9b298fd7accf6c7839",
+   "bytes": 24604,
+   "what": "#92's test_runner.py, the base of the R2 copy's diff (DIFF.md)"
+  }
+ },
+ "absent": [
+  "records/runs/20261028-direction-check-run/stops.jsonl",
+  "records/runs/20261028-direction-check-run/outage.json"
+ ],
+ "r2_scripts": {
+  "records/runs/20261028-second-reader-run/capture_sonnet_template.py": {
+   "sha256": "6db230843ed50cacbf53c5420bd266b95d7edb379eb922e28fca408f092feedc"
+  },
+  "records/runs/20261028-second-reader-run/compare.py": {
+   "sha256": "9fc7ba280f01b4a19b78ae235a8016fd29170b4d78304fa1a7e132526429ea19"
+  },
+  "records/runs/20261028-second-reader-run/dry_checks.py": {
+   "sha256": "43c57034dc56308bd5aea1885b25c8b3414b8973d107746e3061522b815ab034"
+  },
+  "records/runs/20261028-second-reader-run/gate.py": {
+   "sha256": "00445da700d91b7c92c777b97cfd564008e7c4c1409fb8a56c02eab206482d77"
+  },
+  "records/runs/20261028-second-reader-run/inforce.py": {
+   "sha256": "b5ba4bfd94fc507a0451d5bb7e36803ac9495a6cee4c3c1d6e50855cb6ec8eac"
+  },
+  "records/runs/20261028-second-reader-run/inputs.py": {
+   "sha256": "aaf62b9e1655b3f936a67fc002a03bc89198030cbe0f52046dd0940a49e56602"
+  },
+  "records/runs/20261028-second-reader-run/make_diff.py": {
+   "sha256": "bf088038ee49de012be8dba0fc5acf91cc532de8acc6d25888273881293bbca9"
+  },
+  "records/runs/20261028-second-reader-run/mock_reader.py": {
+   "sha256": "0158ae5fb727b8d98cbe1fd8a00fa9f4689377863d9992349822069881c24b31"
+  },
+  "records/runs/20261028-second-reader-run/pin_inputs.py": {
+   "sha256": "3271d0b9c825f70001c6fe7fb825e2f03af81a90fe1feeab19dde13387f2997d"
+  },
+  "records/runs/20261028-second-reader-run/reader_call.py": {
+   "sha256": "bff2286b4703c98f4113d6196b01e4c521131b1c7694cc2656a396a94b43de28"
+  },
+  "records/runs/20261028-second-reader-run/reads.py": {
+   "sha256": "81442741c506efc830497240dbcf736f1f7515921bd191f56088f30c1f5610ad"
+  },
+  "records/runs/20261028-second-reader-run/request_check.py": {
+   "sha256": "9dbca9c935a3ce3641720dcc4e461b9587f72a5c9a58d0339ed36a2ae5350f63"
+  },
+  "records/runs/20261028-second-reader-run/runloop.py": {
+   "sha256": "4d09566ee5ca93c09c6908147dea30bfb57b3012225f2b62d79a0f13b4936a50"
+  },
+  "records/runs/20261028-second-reader-run/test_r2.py": {
+   "sha256": "5c9eb71b7583a049bc9d52fb55eb289cb443c936651a4627a88424ca2f93c1cc"
+  },
+  "records/runs/20261028-second-reader-run/test_runner.py": {
+   "sha256": "ec827f787ad1b69a97a0d006f8bf40a2063cad7a4f6267499d07ad8feb4f8eca"
+  },
+  "records/runs/20261028-second-reader-run/verdict.py": {
+   "sha256": "1ac5646fdbe6080d4c620acb1b3d896a654d8354767331aab2115b062d92b807"
+  }
+ }
+}

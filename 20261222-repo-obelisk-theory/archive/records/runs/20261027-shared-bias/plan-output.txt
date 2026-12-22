@@ -1,0 +1,36 @@
+shared73 (tracker #73) mode plan; HEAD 3272cca3eab4dc20252ddc640be18b470cb5ac4b; predictions.md sha256 MISSING; predictions last committed: NOT COMMITTED; cwd /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/plan73-empty
+interpreter /Library/Developer/CommandLineTools/usr/bin/python3 3.9.6; this file blob 50ca52a88aa38e320fd4cf299957cd3e62f134a6
+  copied-from records/runs/20261027-real-motion-scope-v2/pilot64.py blob e63ac53fca35d00d8c75af62c1854eb3eb9af78c
+  import records/runs/20261027-real-motion-scope/timescale_check.py blob c41f3545b27d62b52f97290bc51b33a611c6f227
+  import records/runs/20261027-real-motion-scope/timescale_check_v2.py blob 28691f0bb1d4f8a00da7df15c26862e8ad62b0e3
+  import records/runs/20261024-ident-protocol/lik.py blob c94086e7cf8a2196a26cf44cfcc3c88862ce0fd0
+  package/src/obelisk/flow.py blob e95d53385ea6eb571e0125c9be2942e166bf2432
+  package/src/obelisk/regions.py blob 6fff659ebe704bba39d8c3894413a87f3fdc4867
+  package/src/obelisk/polar.py blob d218bc27c52077b4583e5d2f60982eb0e2dce29e
+  package/src/obelisk/cells.py blob d38ca69ad3b97061ff13a48ad431b359b4fdc794
+  package/src/obelisk/geometry.py blob bfa15e79a74705b54721d3e7c8393cfcbe3d05da
+  package/src/obelisk/worlds/flow_world.py blob f2e499c779e52bb0fc5468ef9b4da5a608c118cf
+  obelisk.flow resolves to /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/package/src/obelisk/flow.py
+  sector cache /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/records/runs/20261027-ident-test-v5/work/sector_cache.json git hash-object 5ec09901ab5199ccddd8946c2c515a40c839dfb9
+  uncommitted in the run folder: ?? records/runs/20261027-shared-bias/
+noise-free undistorted planning: 300 D stands (keys plan73), wall 20.1 s
+truth tent   window 0: dh q10/50/90 -0.1561/-0.0931/-0.0521; dd -0.2782/-0.1659/-0.0946; angle inward-from-down deg 59.8425/60.8116/62.0844; start h 0.4460/0.6205/0.7935; start d 0.3096/0.7435/1.1852
+truth tent   window 1: dh q10/50/90 -0.1320/-0.0771/-0.0453; dd -0.2388/-0.1415/-0.0868; angle inward-from-down deg 60.3446/61.4957/62.7032; start h 0.3631/0.5266/0.6906; start d 0.1760/0.5606/0.9916
+truth tent   window 2: dh q10/50/90 -0.1039/-0.0605/-0.0243; dd -0.1950/-0.1115/-0.0480; angle inward-from-down deg 60.7060/62.0299/63.1874; start h 0.2817/0.4470/0.6072; start d 0.0544/0.4175/0.8472
+  truth tent   vs sector: per-window best-rate end separation q10/50/90 0.0057/0.0288/0.0609; predicted angle minus true angle deg q10/50/90 1.6590/7.2572/9.7809
+  truth tent   vs sweep : per-window best-rate end separation q10/50/90 0.0028/0.0156/0.0321; predicted angle minus true angle deg q10/50/90 -5.0168/-3.1304/-0.6814
+truth sector window 0: dh q10/50/90 -0.1374/-0.0596/-0.0211; dd -0.3577/-0.1629/-0.0553; angle inward-from-down deg 66.2036/69.7145/70.2993; start h 0.4460/0.6205/0.7935; start d 0.3096/0.7435/1.1852
+truth sector window 1: dh q10/50/90 -0.0852/-0.0452/-0.0187; dd -0.2235/-0.1199/-0.0491; angle inward-from-down deg 66.6373/69.6287/70.3028; start h 0.3832/0.5551/0.7309; start d 0.2455/0.5641/0.8878
+truth sector window 2: dh q10/50/90 -0.0628/-0.0369/-0.0167; dd -0.1571/-0.0951/-0.0410; angle inward-from-down deg 65.7818/68.7815/70.2789; start h 0.3223/0.5076/0.6846; start d 0.1895/0.4196/0.7056
+  truth sector vs tent  : per-window best-rate end separation q10/50/90 0.0076/0.0267/0.0666; predicted angle minus true angle deg q10/50/90 -9.8595/-8.1703/-3.6240
+  truth sector vs sweep : per-window best-rate end separation q10/50/90 0.0105/0.0382/0.0990; predicted angle minus true angle deg q10/50/90 -14.2412/-11.3034/-6.0155
+truth sweep  window 0: dh q10/50/90 -0.3707/-0.2111/-0.1076; dd -0.5706/-0.3407/-0.1838; angle inward-from-down deg 55.3677/57.6186/60.7687; start h 0.4460/0.6205/0.7935; start d 0.3096/0.7435/1.1852
+truth sweep  window 1: dh q10/50/90 -0.1657/-0.1060/-0.0324; dd -0.2692/-0.1797/-0.0635; angle inward-from-down deg 57.3406/60.0070/62.9243; start h 0.2572/0.4037/0.5385; start d 0.0649/0.3949/0.7473
+truth sweep  window 2: dh q10/50/90 -0.0991/-0.0573/0.0000; dd -0.1642/-0.1083/0.0000; angle inward-from-down deg -180.0000/61.3231/63.3690; start h 0.1264/0.3052/0.4519; start d 0.0000/0.2005/0.5079
+  truth sweep  vs tent  : per-window best-rate end separation q10/50/90 0.0002/0.0143/0.0586; predicted angle minus true angle deg q10/50/90 0.1360/2.1919/4.4713
+  truth sweep  vs sector: per-window best-rate end separation q10/50/90 0.0006/0.0375/0.1547; predicted angle minus true angle deg q10/50/90 0.3827/6.8261/13.1517
+window starts, all truths: mean h 0.511, mean d 0.540
+  tent: share of window starts with departure < 0.0875 (W drops them under a -0.05 departure offset, noise aside): 0.062; < 0.0375: 0.030
+  sector: share of window starts with departure < 0.0875 (W drops them under a -0.05 departure offset, noise aside): 0.019; < 0.0375: 0.006
+  sweep: share of window starts with departure < 0.0875 (W drops them under a -0.05 departure offset, noise aside): 0.164; < 0.0375: 0.106
+plan wall 20.1 s

@@ -1,0 +1,33 @@
+{
+  "author": "claude",
+  "body": "Found by #37's review: .github/scripts/check_research.mjs's CLI lists ../experiments/... paths from program_scope.json with git ls-files, which exit 128 outside this repository, so the node CLI test prints FAIL whatever the pins; the documents pin 201 is the old canonicle layout's count (96 at import, 239 now, growing with run folders). Also the register check's two 'missing index' errors under ../experiments/register. Decide with Will whether the research and register checks should scope to this repository (and what the documents pin should mean), then fix program_scope.json and the pins. Not started.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793231000000,
+  "labels": [
+    "checks",
+    "housekeeping"
+  ],
+  "note": "2026-10-27: STARTED (ratchet) at 0ddb202; run folder records/runs/20261027-checker-scope/. Also: run the real node checker against the already-installed packages found at /Users/founder/Developer/canonicle/oversight/obelisk/.github/scripts/node_modules (versions match the pins: markdown-it 15.0.2, katex 0.19.0, github-slugger 2.0.0), read-only via NODE_PATH, nothing installed.",
+  "note2": "2026-10-27: Part A done and committed (9f7f9b8): the real node checker ran read-only against the canonicle folder's packages (lockfiles byte-identical to ours; versions match the pins); NODE_PATH useless for ES modules, a resolve hook maps the three names; results match the #37 Python simulation token for token (134 -> 163 math spans), KaTeX renders every formula, the four adversarial contracts fail with the simulation's exact errors. Part B: program_scope.json scoped to this repository; canonicle link shortcut and outside relocation lookup removed; documents pin redefined as a fingerprinted list of every Markdown file outside run folders (checkedDocuments, 108 at 0ddb202); register check reads only theory/conjectures and theory/changes (two missing-index errors gone; 'stale' remains). Open: 13 links to outside paths in four files (de-link patch prepared), the TC-022 contract refresh (#40 changed THEORY.md §8), re-pin to HEAD. Follow-up dispatched to the owner.",
+  "note3": "2026-10-27: FINISHED (ratchet), committed by the head at ae05186: the 13 outside links are plain text naming the canonicle path (theory/RECONCILIATION line 112 keeps every word); tc022CarrierRefresh block (THEORY.md 8450c6ba..., §8 digest 84e693fa..., math 163, math hash f07584ca...) and the checker reads it ahead of the TC-020 block; documents pin 109 with fingerprint de148824... (TC-022's change record counts; run-folder files are checked, not counted). In the worktree with the real packages: CLI PASS (257 checked), node tests 16/16, register check 1 pre-existing error, check_docs.py PASS, all adversarial contracts fail, wrong values fail. Starscream review dispatched.",
+  "note4": "2026-10-27: REVIEWED (86d092e; pass with changes, 5): everything claimed reproduces in a clean clone; findings: 17 hypothesis rows H-001..H-017 point at canonicle's experiments folders and a rebuild would retire them (-> #48, Will's decision; never rebuild); the top of THEORY.md is not checked by any check (whole-file sha256 recorded but never read); the run-folder exclusion pattern is untied from its definition; Python checker-test account stale; wording nits. Owner applying 2-5; 1 recorded.",
+  "note5": "2026-10-27: findings 2-5 applied and committed (4da24fb): THEORY.md whole-file hash checked against the newest refresh block (the reviewer's preamble edit now fails, kept as a negative control); run-folder exclusion tied to its definition in test_research.mjs (widened pattern fails); node tests 17/17; register check 1 pre-existing error; adversarial set fails. Finding 1 recorded (17 hypothesis rows) -> #48. Recheck dispatched.",
+  "note6": "2026-10-27: RECHECK pass (4da24fb, clean clone): preamble edit fails; widened pattern fails the test; node 17/17; register check 1 error; adversarial set fails; H-row facts match canonicle's records. Note for later: the new whole-file test names the TC-022 block directly, so the next contract refresh must update that test (fails safe). Merge on Will's word.",
+  "note7": "2026-10-27: TC-023 refresh committed: tc023Refresh block (whole file 9f8f964f..., §3 889b82ec..., math 164 / 4476eb85...); the checker now takes each section, math and whole-file value from the newest block that carries one (headings and phrases still from the TC-020 block), so later hash-only refreshes need no code change; pin 110 (TC-023's change record counts), fingerprint c3245c4b...; CLI PASS (269 checked), node 17/17, register 1 error, check_docs PASS, adversarial set fails. Recheck dispatched.",
+  "note8": "2026-10-27: TC-023 refresh RECHECK pass with changes (1, low): the newest-block rule read theory values from any block, so a digest planted in the documents-pin block silenced a section error. Applied (a2024ef): bindsTheoryText marker on the five refresh blocks; checker reads theory values only from marked blocks and errors on an unmarked carrier; node test lists the five and runs the planted case; node 18/18, CLI PASS. Final recheck dispatched.",
+  "note9": "2026-10-27: final RECHECK pass (a2024ef): planted digest fails at the section check; marked-pin variant fails the list test; node 18/18; CLI PASS (110 pinned, 164 formulas); adversarial set fails. Four review rounds in all. Merge on Will's word (carries the TC-022 and TC-023 refreshes, so #40 and #47 land with it).",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 41,
+  "owner": "ratchet",
+  "priority": "p3",
+  "refs": [
+    "#37",
+    ".github/scripts/check_research.mjs",
+    ".github/scripts/program_scope.json"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Research checker CLI scope points outside this repository (program_scope.json ../experiments; documents pin 201)",
+  "updatedAt": 1793569000000
+}

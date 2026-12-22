@@ -1,0 +1,79 @@
+{
+  "status": "passed",
+  "verification_kind": "exact symbolic counterexamples/identities, not a full proof-assistant certificate",
+  "sympy_version": "1.14.0",
+  "check_count": 13,
+  "checks": [
+    {
+      "name": "B0 allocation equation",
+      "passed": true,
+      "evidence": "1/2 + 7*exp(-t)/10"
+    },
+    {
+      "name": "B0 actual gap equation",
+      "passed": true,
+      "evidence": "1/2 - 7*exp(-t)/10"
+    },
+    {
+      "name": "B0 initial excess effort",
+      "passed": true,
+      "evidence": "6/5"
+    },
+    {
+      "name": "B0 initially inward",
+      "passed": true,
+      "evidence": "-1/5"
+    },
+    {
+      "name": "B0 eventually outward",
+      "passed": true,
+      "evidence": "1/2"
+    },
+    {
+      "name": "B0 positive finite turning time",
+      "passed": true,
+      "evidence": "log(7/5)"
+    },
+    {
+      "name": "B0 derivative zero at turn",
+      "passed": true,
+      "evidence": "log(7/5)"
+    },
+    {
+      "name": "B0 positive gap at minimum",
+      "passed": true,
+      "evidence": "log(sqrt(35)/5) + 3/10"
+    },
+    {
+      "name": "anchored B0 no reversal",
+      "passed": true,
+      "evidence": "-exp(-t)/5"
+    },
+    {
+      "name": "subjective channel Bayes factor",
+      "passed": true,
+      "evidence": "exp(r*z)"
+    },
+    {
+      "name": "gross work identity",
+      "passed": true,
+      "evidence": "P = -qdot/q + a(1-q/Q)"
+    },
+    {
+      "name": "cost per transformed score differs",
+      "passed": true,
+      "evidence": "rho_V=1/sqrt(x), dE/dsqrt(x)=2"
+    },
+    {
+      "name": "unrestricted positive trajectory realization",
+      "passed": true,
+      "evidence": "g0*(sin(u) + 2)/2"
+    }
+  ],
+  "B0_counterexample": {
+    "turn_exact": "log(7/5)",
+    "turn_numeric": "0.3364722366212129305045934",
+    "minimum_gap_exact": "log(sqrt(35)/5) + 3/10",
+    "minimum_gap_numeric": "0.4682361183106064652522967"
+  }
+}

@@ -1,0 +1,740 @@
+diff --git a/.github/scripts/research_contract.current-edition.json b/.github/scripts/research_contract.current-edition.json
+index 69d58ab..851e1da 100644
+--- a/.github/scripts/research_contract.current-edition.json
++++ b/.github/scripts/research_contract.current-edition.json
+@@ -129,11 +129,11 @@
+     "record": "records/runs/20261027-checker-scope/RESULTS.md",
+     "definition": "The pinned document set is every Markdown file the research checker renders and link-checks, except Markdown inside a run folder. Checked: each path that 'git ls-files' lists at the checked commit, plus the four readingFiles of research_contract.json, that ends in .md and does not start with a program_scope.json 'excluded' prefix (an 'included' prefix re-admits it). Not pinned: a checked path that matches runRecordPattern, i.e. a file inside a records/runs/<folder>/ run folder; records/runs/README.md itself is pinned. Run-folder Markdown is still rendered and link-checked, but it is not counted, because a run folder is added with every deliverable. count is the number of pinned paths; sha256 is the sha256 of the pinned paths sorted in JavaScript's default string order, each followed by one newline. check_research.mjs reports both as pinnedDocuments; test_research.mjs compares them with the values here. Adding, removing or renaming a program document outside the run folders changes them and needs a re-pin here.",
+     "runRecordPattern": "^records/runs/[^/]+/",
+-    "atCommit": "e6e65f3d1abda3d5fb21e003e27e420e9328f32c",
+-    "count": 119,
+-    "sha256": "b76c1301d1a6a669229a718e0e9dc534af4e2410a60e7e4bdf484bbace446052",
++    "atCommit": "1b2504149110723d1c25275c20bf64f3aeb21770",
++    "count": 121,
++    "sha256": "21239f43ca452ced566d5f250f8f5afa3ff77f782dee8e2c33a9d811ab395f49",
+     "byTopFolder": {
+-      "theory": 92,
++      "theory": 94,
+       ".claude": 6,
+       "design": 5,
+       "package": 4,
+@@ -146,7 +146,7 @@
+       "STATUS.md": 1,
+       "SETUP.md": 1
+     },
+-    "note": "At atCommit the checker also renders and link-checks 390 run-folder Markdown files (504 checked in all); those are reported as runRecordDocuments and documents and are not pinned. Pin history (tracker #41): 108 at 0ddb202 (sha256 6ab9dbc7457d518974b9ed2da40db6456891c01822953b52d4ab01c5eeefe341); 109 at 9f7f9b8 (de14882477f7329f38bd2e69813e8fc75bf218bce6b4f237a89f33ce534877d1), adding theory/changes/TC-022-theory-place-symbol-and-register-notes.md (35e9bce); 110 at 9dc19f7 (c3245c4bc153abdef182164bcf75ece48a22464596ab994d1f3d22c1433694ce), adding theory/changes/TC-023-expression-outside-quotation-and-register-notes.md (298ef8a); 111 at e6eae46 (tracker #61, for TC-024 / #60), adding theory/changes/TC-024-register-notes-for-amended-carrier-lines.md (ebfede1); THEORY.md unchanged, so no theory block; 112 at 0a7d9fe (tracker #83, for TC-025 / #80), adding theory/changes/TC-025-the-four-drawings-stay-in-play.md (7bd9dfc); THEORY.md changed there too, so the theory values are in tc025Refresh; 114 at 15cfd07 (tracker #103, for TC-026 / #101 and TC-027 / #102, applied together), adding theory/changes/TC-026-an-agent-moves-cells-toward-a-target.md (710f0c0) and theory/changes/TC-027-l2-stays-given-from-outside.md (0d322ec); THEORY.md changed with their application, so the theory values are in tc026tc027Refresh. Each added path is a change record outside the run folders, so it counts.; 118 at the step-0 commit of tracker #104 (measured on the staged set at 1d2af3d, sha256 78caa74bfdf2c8ff4e9c4c222c4af920f5936f2f4cb4161b20f16175c303aa06), adding STATUS.md, SETUP.md, records/runs/INDEX.md and records/tracker/export-20261029/README.md (program documents of the organization exercise; no theory text).; 119 for tracker #105 (TC-028), measured on e6e65f3 plus the one added path theory/changes/TC-028-fifteen-october-wordings.md, i.e. the set the head's commit carrying this block contains (sha256 b76c1301d1a6a669229a718e0e9dc534af4e2410a60e7e4bdf484bbace446052); THEORY.md changed with TC-028, so the theory values are in tc028Refresh."
++    "note": "At atCommit the checker also renders and link-checks 390 run-folder Markdown files (504 checked in all); those are reported as runRecordDocuments and documents and are not pinned. Pin history (tracker #41): 108 at 0ddb202 (sha256 6ab9dbc7457d518974b9ed2da40db6456891c01822953b52d4ab01c5eeefe341); 109 at 9f7f9b8 (de14882477f7329f38bd2e69813e8fc75bf218bce6b4f237a89f33ce534877d1), adding theory/changes/TC-022-theory-place-symbol-and-register-notes.md (35e9bce); 110 at 9dc19f7 (c3245c4bc153abdef182164bcf75ece48a22464596ab994d1f3d22c1433694ce), adding theory/changes/TC-023-expression-outside-quotation-and-register-notes.md (298ef8a); 111 at e6eae46 (tracker #61, for TC-024 / #60), adding theory/changes/TC-024-register-notes-for-amended-carrier-lines.md (ebfede1); THEORY.md unchanged, so no theory block; 112 at 0a7d9fe (tracker #83, for TC-025 / #80), adding theory/changes/TC-025-the-four-drawings-stay-in-play.md (7bd9dfc); THEORY.md changed there too, so the theory values are in tc025Refresh; 114 at 15cfd07 (tracker #103, for TC-026 / #101 and TC-027 / #102, applied together), adding theory/changes/TC-026-an-agent-moves-cells-toward-a-target.md (710f0c0) and theory/changes/TC-027-l2-stays-given-from-outside.md (0d322ec); THEORY.md changed with their application, so the theory values are in tc026tc027Refresh. Each added path is a change record outside the run folders, so it counts.; 118 at the step-0 commit of tracker #104 (measured on the staged set at 1d2af3d, sha256 78caa74bfdf2c8ff4e9c4c222c4af920f5936f2f4cb4161b20f16175c303aa06), adding STATUS.md, SETUP.md, records/runs/INDEX.md and records/tracker/export-20261029/README.md (program documents of the organization exercise; no theory text).; 119 for tracker #105 (TC-028), measured on e6e65f3 plus the one added path theory/changes/TC-028-fifteen-october-wordings.md, i.e. the set the head's commit carrying this block contains (sha256 b76c1301d1a6a669229a718e0e9dc534af4e2410a60e7e4bdf484bbace446052); THEORY.md changed with TC-028, so the theory values are in tc028Refresh. 121 for tracker #106 (TC-029, the clean edition of CURRENT-POSITION.md), measured on 1b25041 plus the two added paths theory/changes/TC-029-clean-edition.md and theory/history/CURRENT-POSITION-superseded.md, i.e. the set the head's commit carrying this re-pin contains (sha256 21239f43ca452ced566d5f250f8f5afa3ff77f782dee8e2c33a9d811ab395f49); THEORY.md is unchanged and CURRENT-POSITION.md is excluded from the checker, so no theory block is added."
+   },
+   "tc022CarrierRefresh": {
+     "bindsTheoryText": true,
+diff --git a/theory/CURRENT-POSITION.md b/theory/CURRENT-POSITION.md
+index 9d5e690..4c481ae 100644
+--- a/theory/CURRENT-POSITION.md
++++ b/theory/CURRENT-POSITION.md
+@@ -2,9 +2,9 @@
+ 
+ **Approved sections and adopted interior result. Not ratified as a whole.**
+ 
+-This edition incorporates the S53 prose, the later interior adoption, and the bounded state/reference/observation clarification in [TC-017](changes/TC-017-state-reference-observation-clarification.md). Will's cell rulings of 2026-10-22 ([TC-020](changes/TC-020-cells-are-the-fundamental-units.md); W-016 to W-029) are applied as dated notes beside the sentences they supersede or reopen; the superseded sentences stay in place as history, and nothing TC-020 lists as open is decided here. The original [S53 prose](current-source/s53/CURRENT-POSITION.md) is unchanged. [SOURCE-MAP.json](current-source/SOURCE-MAP.json) binds the claims and rulings to their source records. The [companion](APPLICATIONS-AND-SOURCE-HISTORY.md) separates applications and history. [Formalization status](formalization/STATUS.md) limits the proof claims.
++This edition incorporates the S53 prose, the later interior adoption, and the bounded state/reference/observation clarification in [TC-017](changes/TC-017-state-reference-observation-clarification.md). Will's cell rulings of 2026-10-22 ([TC-020](changes/TC-020-cells-are-the-fundamental-units.md); W-016 to W-029) and his later rulings are applied in the text; every superseded sentence is moved to [theory/history/CURRENT-POSITION-superseded.md](history/CURRENT-POSITION-superseded.md) with its date and the ruling that replaced it ([TC-029](changes/TC-029-clean-edition.md); W-067), and nothing TC-020 lists as open is decided here. The original [S53 prose](current-source/s53/CURRENT-POSITION.md) is unchanged. [SOURCE-MAP.json](current-source/SOURCE-MAP.json) binds the claims and rulings to their source records. The companion APPLICATIONS-AND-SOURCE-HISTORY.md (file not in this repository) separates applications and history. [Formalization status](formalization/STATUS.md) limits the proof claims.
+ 
+-The [closeout register](../ideate-closeout-669/OBLIGATIONS.md) tracks unfinished
++The closeout register, ideate-closeout-669/OBLIGATIONS.md (file not in this repository), tracks unfinished
+ application and research outcomes, source gaps and their release conditions.
+ Its item dispositions do not change this theory's meanings.
+ 
+@@ -20,21 +20,21 @@ L1 concerns whether that axiom is operative with respect to the mapped space. If
+ 
+ ## 2. What the formal representation contains
+ 
+-Expression is the fundamental unit in the geometric space being filled outside the theoretical cone. The term is deliberately broader than verbal expression. Expression is preferred to content because it suggests a state rather than a unit of matter (S14). [C03]
++Will: "expression shouldn't be considered a unit we'll just ditch expression altogether. content goes too. it's "cells" and those are the fundamental units." The cell is the one unit; expression and content are no longer units. [W-018]
+ 
+-Content occupies the space through its expressions. An expression is how content manifests relative to A at a moment, located at a point outside the cone, with coordinates on the three axes. [S47] **Superseded 2026-10-22 (TC-020, W-018):** a cell is both what persists and what is placed; it is located at a point outside the cone with coordinates on the three axes, one point per moment at which it is present. "no, nothing can be placed inside the cone." (W-016): the interior is an accounted region (§2a), not a place cells are. [W-016; W-018] **The preceding paragraph is superseded 2026-10-22 (TC-020, W-018).** Will: "expression shouldn't be considered a unit we'll just ditch expression altogether. content goes too. it's "cells" and those are the fundamental units." The cell is the one unit; expression and content are no longer units. [W-018]
++A cell is both what persists and what is placed; it is located at a point outside the cone with coordinates on the three axes, one point per moment at which it is present. "no, nothing can be placed inside the cone." (W-016): the interior is an accounted region (§2a), not a place cells are. [W-016; W-018]
+ 
+-- expressions may sit exactly on the surface, except at the apex, which is A itself and reserved for A. [S49] for cells the same holds, and in addition a cell is never level with A: an off-axis point at height 1 is not an occupant of A's space (Will, 2026-10-22: "In theory, sliding straight out would constitute another A altogether", clarified "Wait I thought you meant level with A"). The cell domain is height < 1. This is an exclusion from the occupant domain, not a relation from an occupant to an Axiom. [W-020]
++- cells may sit exactly on the surface, except at the apex, which is A itself and reserved for A. [S49] A cell is never level with A: an off-axis point at height 1 is not an occupant of A's space (Will, 2026-10-22: "In theory, sliding straight out would constitute another A altogether", clarified "Wait I thought you meant level with A"). The cell domain is height < 1. This is an exclusion from the occupant domain, not a relation from an occupant to an Axiom. [W-020]
+ 
+ An instance is a point-in-time observation of state. Observation and estimation are distinct from the state observed: configuration, trace or a target may be directly observed, indirectly estimated or incompletely known under an application's declared evidence and measurement rules. An inferred quantity is not thereby unmeasurable, and a forecast is not an observed endpoint. [S25–S26; S54]
+ 
+-A state at a moment is what the next moment depends on: given the state, the earlier history adds nothing. This requires predictive sufficiency, not a minimal causal-state representation. Configuration (the cells present at the moment, each at its position; "expressions" before TC-020) and trace (what earlier moments leave behind) are named, readable parts, not an exhaustive definition; the remainder is marked unknown. A target or response variable affecting subsequent behavior belongs in the specified state or an explicitly conditioned application input; being outside a chosen trace component does not put it outside the full state. These roles need not be independent or disjoint. Agents, L1 and L2 are not part of a configuration. Whether agents persist across moments is empirical. [S47; S54]
++A state at a moment is what the next moment depends on: given the state, the earlier history adds nothing. This requires predictive sufficiency, not a minimal causal-state representation. Configuration (the cells present at the moment, each at its position) and trace (what earlier moments leave behind) are named, readable parts, not an exhaustive definition; the remainder is marked unknown. A target or response variable affecting subsequent behavior belongs in the specified state or an explicitly conditioned application input; being outside a chosen trace component does not put it outside the full state. These roles need not be independent or disjoint. Agents, L1 and L2 are not part of a configuration. Whether agents persist across moments is empirical. [S47; S54]
+ 
+ The general theory uses moments in order and nothing more; each application chooses continuous or step-by-step. Moments are not a fourth axis. [S46]
+ 
+-- an agent is what works on content such that, to some varying degree, that content is expressed. Its reference configuration is an attractor: the target pattern toward which its expression pattern tends and returns when disturbed. The reference configuration is distinct from the present configuration and from A. History-dependent response does not itself establish target change. If an application gives a target its own dynamics, those dynamics and their evidence must be explicit in its state model; no universal target-adaptation law is selected, and the fixed-target case remains. [S48; S54] **Referent note 2026-10-22 (TC-020):** the definition above is Will's (W-008) and stays as his words, but content and expression are no longer units (W-018), so it has no referent until Will decides what an agent is now. Asked "agent = cluster of cells, or retired?", Will: "Unsure" (D4). Not revised, not retired. **Answered 2026-10-29 (TC-026, W-054):** asked what an agent is now that cells are the units, Will answered "3", choosing the reading put to him as: an agent "is whatever moves cells toward a target pattern and back to it when disturbed, and is not itself a cell". The definition above keeps its form with cells in place of content and expression as the things worked on: an agent is not one cell and not a cluster of cells, and its reference configuration is the target pattern toward which the cells it moves tend and return when disturbed, distinct from the present configuration and from A. The reading put to Will does not mention the clause "to some varying degree, that content is expressed"; whether it has a cell counterpart is not yet said. Nothing here says how cells move (W-050) or whether agents persist across moments.
++- an agent is whatever moves cells toward a target pattern and back to it when disturbed, and is not itself a cell. Its reference configuration is an attractor: the target pattern toward which the cells it moves tend and return when disturbed. The reference configuration is distinct from the present configuration and from A. An agent is not one cell and not a cluster of cells. History-dependent response does not itself establish target change. If an application gives a target its own dynamics, those dynamics and their evidence must be explicit in its state model; no universal target-adaptation law is selected, and the fixed-target case remains. [S48; S54] Will answered "3" on 2026-10-29, choosing this reading (W-054). The reading put to Will does not mention the clause "to some varying degree, that content is expressed" of the earlier definition; whether it has a cell counterpart is not yet said. Nothing here says how cells move (W-050) or whether agents persist across moments.
+ 
+-Agents may contain smaller agents. The theory names no smallest unit of content. [S48] **Second sentence reversed 2026-10-22 (TC-020, W-018):** cells are the fundamental units. The first sentence is pending D4. [W-018] **TC-026 (2026-10-29, W-054):** D4 is answered ("3": an agent is whatever moves cells toward a target pattern and back to it when disturbed, and is not itself a cell). The first sentence stands as S48's words. Since an agent is not a set of cells, one agent containing another cannot be read as one set of cells inside another; what it does mean is not yet said.
++Agents may contain smaller agents. [S48] Since an agent is not a set of cells (W-054), one agent containing another cannot be read as one set of cells inside another; what it does mean is not yet said.
+ 
+ The formal mapping concerns coordinates across three axes:
+ 
+@@ -46,7 +46,7 @@ The input pole does not necessarily lean toward constitutive. [S40]
+ 
+ These are the primitive pairs. Other descriptions remain in their histories with their original status. They are not automatically exact synonyms or additional axes. [C04]
+ 
+-- direction around the axis gives the local/global and input/output mix. Distance beyond the cone's surface is the expression's departure. [S49] For cells (TC-020) the same two readings hold, and a cell's direction may change between moments ("Can change", W-024). [W-024]
++- direction around the axis gives the local/global and input/output mix. Distance beyond the cone's surface is the cell's departure. [S49] A cell's direction may change between moments ("Can change", W-024). [W-024]
+ 
+ - direction and departure are true scales too. The poles sit a quarter-turn apart: global 0°, output 90°, local 180°, input 270°. This is a placement, not a claim of independence. [S49]
+ 
+@@ -56,9 +56,9 @@ The apex is A. [M31, primitive reading of 2026-10-01; S39]
+ 
+ Height runs from material at the base toward constitutive at the apex. A is the constitutive end. [S40]
+ 
+-- height is a true scale from 0 (material end) to 1 (A); equal steps are equal amounts. Where expressions land on it is the application's mapping. [S49] **The first sentence of the ray paragraph below is superseded 2026-10-22 (TC-020, W-017, W-025, W-024).** Will: "we're ditching the fixity of the height when measuring the departure ray.", read with his answer "Different heights at different moments" and, for azimuth, "Can change". A cell's height and direction may both differ between moments. Departure is still measured from the surface at the cell's current height (d = r − (1 − h)); the measuring frame is A ("We can still measure distance from the surface even if that isn't the reference point", W-023; "We can use distance from A as the way to measure and then triangulate our way to "3", W-022, message cut off). The second and third sentences stand for cells: compatibility is full at zero departure and falls strictly with departure; a cell is compatible with A when it can be placed in A's space at all. Whether departure should be read along the ray from A through the cell (reading (c)) is not ruled. [W-017; W-022; W-023; W-024; W-025]
++- height is a true scale from 0 (material end) to 1 (A); equal steps are equal amounts. Where expressions land on it is the application's mapping. [S49]
+ 
+-Content fixes the ray (height and direction) at every moment; its expressions differ only in departure along it. Departure measures compatibility: zero departure is full, and greater departure is lower. Content is compatible with A when it can be placed in A's space at all. [S51]
++Will: "we're ditching the fixity of the height when measuring the departure ray.", read with his answer "Different heights at different moments" and, for azimuth, "Can change". A cell's height and direction may both differ between moments. Departure is still measured from the surface at the cell's current height (d = r − (1 − h)); the measuring frame is A ("We can still measure distance from the surface even if that isn't the reference point", W-023; "We can use distance from A as the way to measure and then triangulate our way to "3", W-022, message cut off). Departure measures compatibility: zero departure is full, and greater departure is lower. A cell is compatible with A when it can be placed in A's space at all. Whether departure should be read along the ray from A through the cell (reading (c)) is not ruled. [S51; W-017; W-022; W-023; W-024; W-025]
+ 
+ The formal model and its applications must remain distinguishable. An application may translate the primitive language into its domain's vocabulary. Such translations do not narrow the general model. “Which phenomena?” is the empirical question. It is not answered merely by choosing a helpful domain vocabulary. [C03, C17]
+ 
+@@ -66,7 +66,7 @@ The cone and its interior are theoretical reference geometry. The observed aggre
+ 
+ - the cone has unit height, base radius 1 and 45° sides, the same for every A. [S49]
+ 
+-- the residual space is the state space minus the cone. The residual volume is volume(state space) − volume(cone). This geometric state space is the enclosing region determined from the configuration, not the carrier of all predictive states or the set of dynamically reachable configurations. It surrounds the cone and the configuration's expressions, stays between base and apex levels, and has finite volume. Trace may affect endpoint configurations and thus L3 indirectly; at fixed endpoint configurations it does not directly alter this geometry or reading. Its drawing rule stays open (§12). [S50; S54] **Containment of every cell reopened 2026-10-22 (TC-020, W-029).** Asked "must the envelope contain every cell?", Will: "Idk yet". His three earlier approvals of the condition (Q14, REVIEW item 4, W-010) stand as history; the condition is not settled while this stands, and Lean's `StateSpace` never encoded it. [W-029]
++- the residual space is the state space minus the cone. The residual volume is volume(state space) − volume(cone). This geometric state space is the enclosing region determined from the configuration, not the carrier of all predictive states or the set of dynamically reachable configurations. It surrounds the cone and the configuration's expressions, stays between base and apex levels, and has finite volume. Trace may affect endpoint configurations and thus L3 indirectly; at fixed endpoint configurations it does not directly alter this geometry or reading. Its drawing rule stays open (§12). [S50; S54] Containment of every cell is not settled: asked "must the envelope contain every cell?", Will: "Idk yet". His three earlier approvals of the condition (Q14, REVIEW item 4, W-010) stand as history, and Lean's `StateSpace` never encoded it. [W-029]
+ 
+ The early account treats the reference surface as theoretical and approachable, rather than a completion that must actually occur. The record does not establish that every trajectory approaches it. Nor does it equate a lack of feasible improvement with reaching the reference surface. Historical geometric constructions retain their own premises and limits. [C05, C13]
+ 
+@@ -74,7 +74,7 @@ The early account treats the reference surface as theoretical and approachable,
+ 
+ ## 2a. The interior accounted from expressions
+ 
+-This section incorporates the interior result adopted in the Claude research session on October 12. The adoption covers the core and the conditional outside links. It does not select a drawing rule. Since 2026-10-22 (TC-020) the occupant is the cell; "expression" below is the adoption's own wording and reads "cell" except where a bullet is marked inapplicable to cells. The source binding is in [SOURCE-MAP.json](current-source/SOURCE-MAP.json). The unchanged formal statements are in [RULES.md, section E](formalization/RULES.md#e-the-interior-accounted-from-outside-g32-g33-ruled-not-ratified).
++This section incorporates the interior result adopted in the Claude research session on October 12. The adoption covers the core and the conditional outside links. It does not select a drawing rule. The occupant is the cell (TC-020); "expression" below is the adoption's own wording and reads "cell" except where a bullet is marked inapplicable to cells. The source binding is in [SOURCE-MAP.json](current-source/SOURCE-MAP.json). The unchanged formal statements are in [RULES.md, section E](formalization/RULES.md#e-the-interior-accounted-from-outside-g32-g33-ruled-not-ratified).
+ 
+ Measure height and horizontal distance in one unit. For a place p = (x_p, h_p), its coordinates measured from A are (x_p, 1 − h_p). The pairing is:
+ 
+@@ -92,22 +92,22 @@ The adopted core includes these results under their formal conditions:
+ 
+ - The interior residual is zero exactly when every expression has zero departure.
+ - One expression carves at most half the cone.
+-- Greater departure on the same ray opposes at least every place opposed at the smaller departure. *For cells (TC-020):* the ordering that holds is tilt dominance, at the same azimuth a larger tilt from A opposes everything a smaller tilt opposes (`exprInterior_tiltDom`, Obelisk/Cells.lean); same-height, further-out is its special case.
+-- For a finite state with fixed content rays, only each content's outermost expression affects the interior. *Inapplicable to cells (TC-020, W-017, W-025):* a cell has one position per moment.
+-- A rise in interior residual requires some content to appear or move out. A fall requires some content to cease or move in. These are necessary conditions, not sufficient conditions for a strict change. *Inapplicable to cells (TC-020, W-017, W-024, W-025):* with height and azimuth free this is not a complete route list; a single cell moving inward can raise the interior residual, and a turn raises it with no appearance, cessation or tilt change (witnesses in Obelisk/Cells.lean). The Lean theorems stand for the fixed-ray encoding.
+-- The direction-closure certificate orders interior residual without selecting an outside drawing rule. *For cells this is the ordering that survives.*
++- Greater departure on the same ray opposes at least every place opposed at the smaller departure. For cells (TC-020) the ordering that holds is tilt dominance, at the same azimuth a larger tilt from A opposes everything a smaller tilt opposes (`exprInterior_tiltDom`, Obelisk/Cells.lean); same-height, further-out is its special case.
++- Fixed-ray encoding, inapplicable to cells (TC-020, W-017, W-025): For a finite state with fixed content rays, only each content's outermost expression affects the interior.
++- Fixed-ray encoding, inapplicable to cells (TC-020, W-017, W-024, W-025): A rise in interior residual requires some content to appear or move out. A fall requires some content to cease or move in. These are necessary conditions, not sufficient conditions for a strict change. For cells (TC-020, W-017, W-024, W-025), with height and azimuth free, this is not a complete route list: a single cell moving inward can raise the interior residual, and a turn raises it with no appearance, cessation or tilt change (witnesses in Obelisk/Cells.lean). The Lean theorems stand for the fixed-ray encoding.
++- The direction-closure certificate orders interior residual without selecting an outside drawing rule. For cells this is the ordering that survives.
+ 
+-The outside links retain their conditions. With the same dominance-respecting drawing rule at both records, the outside gap has the corresponding necessary event conditions. Strict opposite changes of the two residuals require a mixed window. Under the hull or shadow rule, the zero sets agree. The formal never-zero encoding of H1 then has an equivalent interior form. These statements retain their finiteness, measurability and volume conditions. They do not prove the approach part of the asymptotic hypothesis. The hull and shadow rules remain candidates. **For cells, 2026-10-22 (TC-020):** the necessary-event and mixed-window sentences fail as claims under the hull and shadow rules: one cell moving from (3,0,0) to (0.05,0,0.99) raises the interior share while the hull gap falls, with no appearance or cessation (Obelisk/Cells.lean). The zero-set agreement and the H1 equivalence stand as positional facts. The hull is no longer a candidate for the rule L3 is built on (Will: "no i don't believe so" to counting the space bridged between two cells as gap, W-028); it stays as mathematics and as the witness for the zero-set results. The shadow rule remains a candidate; the field is recorded in TC-020 and no rule is selected. [W-028]
++The outside links retain their conditions. Fixed-ray encoding, inapplicable to cells (TC-020): With the same dominance-respecting drawing rule at both records, the outside gap has the corresponding necessary event conditions. Fixed-ray encoding, inapplicable to cells (TC-020): Strict opposite changes of the two residuals require a mixed window. Under the hull or shadow rule, the zero sets agree. The formal never-zero encoding of H1 then has an equivalent interior form. These statements retain their finiteness, measurability and volume conditions. They do not prove the approach part of the asymptotic hypothesis. For cells (TC-020), the necessary-event and mixed-window sentences fail as claims under the hull and shadow rules: one cell moving from (3,0,0) to (0.05,0,0.99) raises the interior share while the hull gap falls, with no appearance or cessation (Obelisk/Cells.lean). The zero-set agreement and the H1 equivalence stand as positional facts. The hull is no longer a candidate for the rule L3 is built on (Will: "no i don't believe so" to counting the space bridged between two cells as gap, W-028); it stays as mathematics and as the witness for the zero-set results. The shadow rule remains a candidate; no rule is selected. [W-028]
+ 
+-The interior share is never a reading. It does not enter L3, V or the State Law. It is not called compatibility. The circle-segment formula is proved for one expression at height below 1 with positive departure, and its sharp Lipschitz bound in relative departure ρ ≥ 0 is proved. Adoption into the general theory remains separate and unruled. The meaning of the 45° angles remains open. Each application declares content identity across records (for cells: the application declares how it identifies the same cell across records; at the level of the theory identity is by label, "same cell", W-026). The outer state space still contains the cone. A remains the apex and is not computed from the expressions. The circle-segment formula's domain, height below 1, is the whole cell domain (W-020). [W-020; W-026]
++The interior share is never a reading. It does not enter L3, V or the State Law. It is not called compatibility. The circle-segment formula is proved for one expression at height below 1 with positive departure, and its sharp Lipschitz bound in relative departure ρ ≥ 0 is proved. Adoption into the general theory remains separate and unruled. The meaning of the 45° angles remains open. Each application declares cell identity across records; at the level of the theory identity is by label ("same cell", W-026). The outer state space still contains the cone. A remains the apex and is not computed from the expressions. The circle-segment formula's domain, height below 1, is the whole cell domain (W-020). [W-020; W-026]
+ 
+ The earlier no-interior wording and the competing independent-interior proposal remain history. The adopted result supersedes them at this scope. Resource and reality interpretations retain their source status; this section selects no application interpretation.
+ 
+ ## 3. Activation is not result
+ 
+-**L2 represents the expression of the state of the content filling the space. The content, if not expressed, is stateless.** [S24]
++Will: "activation is what L2 is measuring." and "L2 is a degree": a system of identical cells at activation x has L2 = x whatever their number. Whether a cell with activation 0 is present in the configuration is open (D13). [W-019; W-027]
+ 
+-The earlier approved explanation is: “L2 is how strongly the system takes A as its reference.” Activation is L2's magnitude. High activation can occur without work output and with negative L3. The earlier state language and the later expression/state clarification remain linked source history, not competing definitions introduced by this draft. This last relation is editorial interpretation; it is not a claimed mathematical equivalence. [C07; S34; the L2 source check identified in `current-source/SOURCE-MAP.json`] **The bold S24 sentence above is superseded 2026-10-22 (TC-020, W-019, W-027).** Will: "activation is what L2 is measuring." and "L2 is a degree": a system of identical cells at activation x has L2 = x whatever their number. The S24 gloss rested on content and expression as units and is withdrawn as a gloss; S28 item 3's measurement clause stands. Whether a cell with activation 0 is present in the configuration is open (D13). [W-019; W-027]
++The earlier approved explanation is: “L2 is how strongly the system takes A as its reference.” Activation is L2's magnitude. High activation can occur without work output and with negative L3. The earlier state language and the later expression/state clarification remain linked source history, not competing definitions introduced by this draft. This last relation is editorial interpretation; it is not a claimed mathematical equivalence. [C07; S34; the L2 source check identified in `current-source/SOURCE-MAP.json`]
+ 
+ L2 therefore does not mean correctness or achieved progress. A system can be highly activated with positive, zero, or negative L3. Evidence of activation remains an empirical matter, declared by each application. [C07, C12; S34]
+ 
+@@ -117,9 +117,9 @@ The definition names no measured population (S28 item 3). Each application decla
+ 
+ - known L2 lies in [0, 1]; while A is operative, 0 < L2 ≤ 1. [S44]
+ 
+-- the theory receives L2 as one value per window, or missing, and never computes it. [S44] Whether L2 may instead be computed from cells by a declared aggregation was put to Will on 2026-10-22: "Unsure" (D5). Until ruled, this line stands; the aggregation characterization filed as evidence in TC-020 applies only if it is ever reversed. **Answered 2026-10-29 (TC-027, W-055):** asked whether L2 is given from outside, computed from the cells, or still unsure, Will answered "Keep it given from outside". This line stands as ruled: the theory receives L2 as one value per window, or missing, and never computes it, from cells, agents or anything else. An application may measure activation, or break it down, as it declares; the theory's L2 is the value it supplies. The aggregation characterization filed in TC-020 stays evidence only and does not apply.
++- the theory receives L2 as one value per window, or missing, and never computes it. [S44]
+ 
+-Agents are where an application may break L2 down and measure it; L2 is never computed from agents in the theory. [S48] (The agent's referent is open after TC-020, D4.) (Answered 2026-10-29, TC-026, W-054: an agent is whatever moves cells toward a target pattern and back to it when disturbed. L2 is still never computed from agents in the theory.)
++Agents are where an application may break L2 down and measure it; L2 is never computed from agents in the theory. [S48]
+ 
+ ## 4. Signed change and the product
+ 
+@@ -137,21 +137,21 @@ The product is:
+ 
+ The State Law governs whether a reading is defined. A reading represents state over a window. A single record is an instance, also called a snapshot. It is not a reading.
+ 
+-The general theory uses moments in order and nothing more; each application chooses continuous or step-by-step. Moments are not a fourth axis. [S46]
++A reading belongs to its stretch and is never added to another; there is no additivity requirement on readings (Will: "No"). [W-038]
+ 
+ - a known positive L2 means the window's A is operative. With S28: wherever L2 is known, L1 = 1 exactly when L2 > 0.
+ 
+ - an incompatible pairing (L1 = 1 with known L2 = 0, or L1 = 0 with known L2 > 0) is contradictory data. It gets no verdict and is flagged; this is checked first.
+ 
+-- known L2 lies in [0, 1]; while A is operative, 0 < L2 ≤ 1.
++
+ 
+ - W = (t′, t] as written. The conditions hold after t′ up to and including t, and the record at t′ supplies only the starting gap.
+ 
+-- an invocation is one use of the model on one A's space over a stretch of moments. It names that A, or none (Absent).
++
+ 
+ - L3 is read from what the two records show; record accuracy is each application's measurement matter.
+ 
+-- the theory receives L2 as one value per window, or missing, and never computes it.
++
+ 
+ - L3 is read from the record at the start and the record at the end of the window only.
+ 
+@@ -242,9 +242,9 @@ Observation, interpretation, coordinate assignment, temporal readings, predictio
+ 
+ Each application declares how its quantities are measured. Useful partial evidence must remain distinguishable from a complete mapping or validation. Measurement, normalization, calibration, and proof questions remain open where the record leaves them open. None is selected merely to complete this account.
+ 
+-L3 is read from what the two records show; record accuracy is each application's measurement matter. [S44]
+ 
+-Agents are where an application may break L2 down and measure it; L2 is never computed from agents in the theory. [S48]
++
++
+ 
+ [S35]
+ 
+@@ -268,11 +268,19 @@ The record retains the earlier conscious-receptor and Tenet condition. Whether t
+ 
+ Open work includes empirical mappings, measurement and calibration, reconstruction of the aggregate expression, governing dynamics and work/energy laws, and the correspondence between particular mathematical constructions and the general model. No particular trace mechanism, target-update law, prototype coefficients, shadow drawing rule or normalization formula is selected by the state/reference clarification; trace-sensitive geometry is not adopted. These open choices do not reopen the settled meanings of L2, L3, state, instance, or reading. [S54]
+ 
+-The power of the trace is settled at one scope: it enters the governing transition law, and nothing else. At fixed endpoints the measurement is a function of configuration, and no trace-sensitive drawing rule is adopted; which drawing rule is used stays open, the current viewer using the hard-max shadow. Equal endpoint configurations therefore give equal L3 when a common measurement functional and a common normalization are used. L3 is one component: a full reading also carries the supplied L2, and a verdict also carries the State Law's conditions on A, L1 and the presence of evidence. The trace enters none of these. It can lead two systems to different endpoints, and through those endpoints to different readings over a window; it does not change a reading computed from a fixed pair of endpoints when the measurement functional, the normalization, the supplied L2 and the State Law's conditions on A, L1 and evidence are all held fixed. What a trace carries is not thereby identified: whether an unexplained change is attributable to it, and whether every difference in it changes the next configuration, remain application questions under declared evidence. The mechanism itself, what it carries, and any target-update law remain open. ([TC-018](changes/TC-018-trace-enters-transition-law-only.md)) [W-014] The cell rulings of 2026-10-22 ([TC-020](changes/TC-020-cells-are-the-fundamental-units.md)) settle the unit (the cell), the withdrawal of height and azimuth fixity, the occupant domain (height below 1), the measuring frame (A, with surface distance derived), L2 as activation and as a degree, and cell identity by label. They leave open, in Will's words, containment of every cell ("Idk yet"), what an agent is ("Unsure"), whether L2 may be computed from cells ("Unsure"), two cells at one point ("unclear"), coverage beside L2 ("i'm not sure on 2"), and the presence of an activation-0 cell, cell size and agent form ("i don't know these things."). The drawing rule stays unselected: the fan or conic rule is excluded because its gap is constant along rays from A ("Well yes L3 will have measurably changed but that's the point", W-021), the convex hull is dropped as an L3 candidate (W-028), and shadow, sector, Minkowski and fin remain; the sector rule is a third candidate beside shadow, not a selection. [W-016–W-029] **TC-025 (2026-10-27, W-040):** Will, to which drawings stay in play: "The four". The candidates are shadow, sector, Minkowski and fin; the reach (a straight-down 45° cone below each place), which the register had listed beside the shadow, is not a candidate and stays as a witness inside the proofs (its drawing lies inside the Minkowski drawing for places in the slab, Lean `drawn_reach_subset_sweep`). Nothing is chosen among the four; the tent stays the working default and a test on real motion is to decide (W-031). The package draws three of the four (tent, sector, sweep); the fin is not built, so a test built on the package now could choose only among three. **TC-026 (2026-10-29, W-054):** of the items listed above as left open, what an agent is and agent form are answered: Will, "3" (an agent is whatever moves cells toward a target pattern and back to it when disturbed, and is not itself a cell). This note concerns those two items only. **TC-027 (2026-10-29, W-055):** of the items listed above as left open, whether L2 may be computed from cells is answered: Will, "Keep it given from outside" (L2 stays supplied). This note concerns that item only.
++The power of the trace is settled at one scope: it enters the governing transition law, and nothing else. At fixed endpoints the measurement is a function of configuration, and no trace-sensitive drawing rule is adopted; which drawing rule is used stays open, the current viewer using the hard-max shadow. Equal endpoint configurations therefore give equal L3 when a common measurement functional and a common normalization are used. L3 is one component: a full reading also carries the supplied L2, and a verdict also carries the State Law's conditions on A, L1 and the presence of evidence. The trace enters none of these. It can lead two systems to different endpoints, and through those endpoints to different readings over a window; it does not change a reading computed from a fixed pair of endpoints when the measurement functional, the normalization, the supplied L2 and the State Law's conditions on A, L1 and evidence are all held fixed. What a trace carries is not thereby identified: whether an unexplained change is attributable to it, and whether every difference in it changes the next configuration, remain application questions under declared evidence. The mechanism itself, what it carries, and any target-update law remain open. ([TC-018](changes/TC-018-trace-enters-transition-law-only.md)) [W-014]
++
++The cell rulings of 2026-10-22 ([TC-020](changes/TC-020-cells-are-the-fundamental-units.md)) settle the unit (the cell), the withdrawal of height and azimuth fixity, the occupant domain (height below 1), the measuring frame (A, with surface distance derived), L2 as activation and as a degree, and cell identity by label. They leave open, in Will's words, containment of every cell ("Idk yet"), two cells at one point ("unclear"), coverage beside L2 ("i'm not sure on 2"), and the presence of an activation-0 cell and cell size ("i don't know these things."). Of the items they left open, what an agent is and agent form are answered (Will, "3", W-054), and whether L2 may be computed from cells is answered (Will, "Keep it given from outside", W-055). An application may measure activation, or break it down, as it declares; the theory's L2 is the value it supplies. The aggregation characterization filed in TC-020 stays evidence only and does not apply. [W-016–W-029]
++
++The theory itself does not say how cells move. That cells move down the slope of the extra room around the cone is a hypothesis under test, not a claim of the theory (Will: "The second"). [W-050]
++
++The drawing rule stays unselected: the fan or conic rule is excluded because its gap is constant along rays from A ("Well yes L3 will have measurably changed but that's the point", W-021), and the convex hull is dropped as an L3 candidate (W-028). Will, to which drawings stay in play: "The four" (W-040). The candidates are shadow, sector, Minkowski and fin; the reach (a straight-down 45° cone below each place), which the register had listed beside the shadow, is not a candidate and stays as a witness inside the proofs (its drawing lies inside the Minkowski drawing for places in the slab, Lean `drawn_reach_subset_sweep`). Nothing is chosen among the four; the tent stays the working default (W-031). The package draws three of the four (tent, sector, sweep); the fin is not built. [W-021; W-028; W-031; W-040]
++
++The thin standing drawing (the fin) stays among the drawings in play as listed but unbuilt; no shape is picked for it and no build is scheduled. Will does not yet say what should be true of the extra room around a point that would make one drawing right and the others wrong; no purpose for the drawing is adopted (Will: "Leave it, and I do not know yet"). [W-052]
+ 
+ No formula is selected. [S45]
+ 
+-The geometric state space surrounds the cone and the configuration's expressions, stays between base and apex levels, and has finite volume. Its drawing rule stays open (§12); configuration-dependence is retained. [S50; S54] (Containment of every cell is reopened, W-029.)
++The geometric state space surrounds the cone and the configuration's expressions, stays between base and apex levels, and has finite volume. Its drawing rule stays open (§12); configuration-dependence is retained. [S50; S54] Containment of every cell is not settled (W-029).
+ 
+ The separation of geometry and L2/L3 into reading sections does not assert independent mechanisms. Their connecting source passages remain part of the account. The shared opening establishes the operative axiom, local space, and L1. This is reading organization, not an additional primitive structure.
+ 
+diff --git a/theory/changes/TC-029-clean-edition.md b/theory/changes/TC-029-clean-edition.md
+new file mode 100644
+index 0000000..e9454d5
+--- /dev/null
++++ b/theory/changes/TC-029-clean-edition.md
+@@ -0,0 +1,134 @@
++# TC-029 The clean edition of the approved text: current sentences stand alone, superseded ones move to a dated history
++
++```text
++id: TC-029
++status: applied
++from: [TC-020, TC-025, TC-026, TC-027, TC-028]
++touches: [CURRENT-POSITION.md lines 5 7 23 25 27 31 35 37 49 59 61 69 77 95-98 100 102 108 110 120 122 140 146 150 154 245 247 271 275 (old numbering; old 271 becomes 271-279, old 272-285 become 280-293), history/CURRENT-POSITION-superseded.md (new)]
++level: core
++ruling: W-067 (Will, 2026-10-29, head session obelisk-head-handover-a8d468, button "Yes, both") authorises the clean edition; the three added statements are W-038 "No" (2026-10-27), W-050 "The second" and W-052 "Leave it, and I do not know yet" (2026-10-29); two clauses at line 277 move to history under W-051 "Favored only" (2026-10-29)
++```
++
++tracker #106. Owner alpha-trion. Reviewer starscream. Run folder `records/runs/20261029-clean-edition/`: `brief.md` is the head's brief; `RESULTS.md` has the counts, checks, register and pins; `WILL-TABLE.md` is the before/after table for Will; `review.md` is starscream's review (pass with fixes, eight findings), whose fixes are applied here (see "Review fixes" below). **Applied 2026-10-29** in the head session's worktree; not committed by the owner, and it reaches `main` only on Will's word.
++
++## Context
++
++On 2026-10-29 Will clicked "Yes, both" (W-067). The message behind the button, drafted by the head, read: "Yes to both: first apply my four 15 October wordings that never reached the text, then clean up the approved text so every current sentence stands alone, old sentences moved to a dated history. Show me every changed sentence before and after." TC-028 was the first half; Will confirmed it ("ok yes confirm", W-068). This record is the second half.
++
++Since 2026-10-22 each later ruling sat in `theory/CURRENT-POSITION.md` as a dated note beside the old sentence it superseded, and the old sentence stayed in place as history. Inventory A of the organization exercise (`records/runs/20261029-organization/inventory/A-theory-carriers.md` §3 P1) gave the examples:
++- line 61, "Content fixes the ray (height and direction) at every moment", had no marker of its own; its withdrawal was in a note on line 59;
++- line 271 was one paragraph of about 1,000 words holding the trace ruling, TC-020's summary and the TC-025, TC-026 and TC-027 notes;
++- four sentences appeared twice, in §2 or §3 and again in §4.
++
++### The picture, before and after
++
++**No shape changes.** The edition moves words; it does not move a cell, the cone, the drawn region, the gap, a reading or a proved statement.
++
++Take the one sentence that speaks most directly about a picture: where a cell may be, and how far out it is.
++- Draw the cone, A at its top point, and one cell outside it at height 0.3, a distance 0.9 from the axis. The surface at that height is 0.7 from the axis, so the cell is 0.2 beyond it.
++- Next moment, draw the same cell at height 0.5, 0.6 from the axis, turned a quarter-turn. The surface there is 0.5 from the axis, so it is 0.1 beyond it.
++- **Before**, line 61 said content "fixes the ray (height and direction) at every moment", so the second drawing was not allowed. A note two lines up said that sentence was withdrawn on 2026-10-22 and that height and direction may change.
++- **After**, line 61 says only what holds: Will's words ("we're ditching the fixity of the height when measuring the departure ray."), a cell's height and direction may both differ between moments, and departure is measured from the surface at the cell's current height. The old sentence is in the history file with its date and Will's words.
++
++Both drawings were allowed since 2026-10-22, and both are allowed now. Only where the reader finds that out has changed.
++
++## Routing evidence
++
++Verified on the worktree at `1b25041` before any edit:
++- `theory/CURRENT-POSITION.md`: 285 lines, sha256 `27eb5bfe…`. All 31 lines this record changes were read in full. Their pre-note text was read at the TC-020 commit `21b654b` and checked against the notes.
++- Every ruling the notes cite was read in `theory/APPROVALS.jsonl`: W-014, W-016 to W-029, W-031, W-038, W-040, W-050 to W-056 and W-067. Their verbatim words are quoted in the history file from that file.
++- The register rows bound to these lines were read in `theory/CLAIMS.jsonl`, with their `tc_applied` and `tc_note` fields. TC-023's register notes give the cell readings ("'expressions' reads 'cells'") that this edition writes into the text where the line's own note already said so.
++- The two broken links: `APPLICATIONS-AND-SOURCE-HISTORY.md` is listed in `theory/current-source/PRESERVATION.json` under `current-source/s53/`, but it is in no folder of this repository. `../ideate-closeout-669/OBLIGATIONS.md` is outside this repository and absent. Both are now named and marked "(file not in this repository)".
++
++## The edition
++
++The full before and after of every changed sentence is in `records/runs/20261029-clean-edition/WILL-TABLE.md`. The old lines are in `theory/history/CURRENT-POSITION-superseded.md`, one entry per line, byte for byte. The rules applied:
++
++1. **A dated note's current sentences stand alone.** The note's framing ("**Superseded 2026-10-22 (TC-020, W-018):**", "*For cells (TC-020):*", "**Answered 2026-10-29 (TC-026, W-054):**") moves to history. The sentences that say what holds now stay, with their ruling keys inline or in the paragraph's trailing tag. The sentences that only say what changed when also move to history ("Not revised, not retired.", "This note concerns those two items only.").
++2. **A superseded sentence moves to history whole.** Examples: S47's two sentences on line 25; S24's bold gloss on line 108; the first sentence of line 61; "The theory names no smallest unit of content." on line 37; the two §2a bullets marked inapplicable to cells (old lines 96 and 97); the necessary-event and mixed-window sentences of line 100; "The hull and shadow rules remain candidates."; at line 277, "and a test on real motion is to decide" and ", so a test built on the package now could choose only among three" (W-051, "Favored only": no test selects the drawing, the choice stays Will's). A note sentence that only points at a moved result moves with it, so that the line it was on stands alone: at line 98, "this is not a complete route list" and "The Lean theorems stand for the fixed-ray encoding."; at line 100, "the necessary-event and mixed-window sentences fail as claims under the hull and shadow rules".
++3. **The unit word changes only where the line's own note gave the cell version.** Line 27 ("for cells the same holds"), line 49 ("For cells (TC-020) the same two readings hold"), line 61 ("a cell is compatible with A when ...") and line 102 ("for cells: the application declares how it identifies the same cell") now say "cell". Lines whose note gave no cell version, or that had no note, keep "expression" as approved (59, 65, 69, 83 and §2a, 231, 239, 269, 283). §2a keeps its reading sentence, without its date: "expression" there is the adoption's own wording and reads "cell". See "What this record does not decide".
++4. **A line whose note was only an aside returns to the words it had before the note.** Lines 59, 110, 120 and 122 are again exactly as Will approved them. Each note is in history. The line-120 note was not wholly an aside: its last two sentences are W-055's binding ("An application may measure activation, or break it down, as it declares; the theory's L2 is the value it supplies. The aggregation characterization filed in TC-020 stays evidence only and does not apply."). They stand, word for word, at line 273, after the sentence that records W-055. They are not put back on line 120 because that line is bound by its exact words to the register row CL-044 (S44): adding sentences there would change the row's key, so a rebuild would retire CL-044 and either refuse the line or mint W-055's words under S44's approval.
++5. **Exact duplicates.** The first copy is kept. The second becomes an empty line, so that no line before 271 moves. The four pairs inventory A named are 19/150, 33/140, 118/146 and 120/154. Two more pairs are the same words apart from a list marker and a trailing tag: 152/245 ("L3 is read from what the two records show; ...") and 122/247 ("Agents are where an application may break L2 down ..."). The register already binds each pair to one row, so the rows are unaffected.
++6. **Line numbers.** Lines 1 to 270 keep their numbers. Removed text leaves an empty line, and the certificate bullet moves from 98 to 96 so that §2a's list stays one block. This keeps valid every reference to these line numbers: the register's two claim successions to line 35, the claim-map binding "CP L73", the comparison table and the change records. Old line 271 becomes five paragraphs (271, 273, 275, 277, 279), so old lines 272 to 285 move down by eight. The comparison table's rows D12 and J12 to J14 already cited those lines two off.
++
++## The three added statements
++
++Each states, in the words of its binding in `theory/APPROVALS.jsonl`, a ruling of Will's that was in no carrier (inventory A §3 P2):
++- **Line 140 (W-038, "No", 2026-10-27):** "A reading belongs to its stretch and is never added to another; there is no additivity requirement on readings (Will: "No"). [W-038]". The binding says "a reading belongs to its stretch and is never added to another; no additivity requirement on readings"; the sentence adds only "there is" and Will's word.
++- **Line 275 (W-050, "The second", 2026-10-29):** "The theory itself does not say how cells move. That cells move down the slope of the extra room around the cone is a hypothesis under test, not a claim of the theory (Will: "The second"). [W-050]". This is the binding's first sentence word for word, then its second sentence shortened. TC-026's note on line 35 already pointed here ("Nothing here says how cells move (W-050)").
++- **Line 279 (W-052, "Leave it, and I do not know yet", 2026-10-29):** "The thin standing drawing (the fin) stays among the drawings in play as listed but unbuilt; no shape is picked for it and no build is scheduled. Will does not yet say what should be true of the extra room around a point that would make one drawing right and the others wrong; no purpose for the drawing is adopted (Will: "Leave it, and I do not know yet"). [W-052]".
++
++W-051 ("Favored only") is about how results are reported, and per the brief no statement of it is added. It does supersede two clauses of TC-025's note that the first draft of this edition kept at line 277 ("and a test on real motion is to decide", ", so a test built on the package now could choose only among three"); they are moved to the history entry for old line 271 (review finding 1). Removing them adds no word of W-051's. Line 277 now says: "Nothing is chosen among the four; the tent stays the working default (W-031). The package draws three of the four (tent, sector, sweep); the fin is not built."
++
++## New prediction
++
++None. No cell, region, gap, reading or proved statement changes.
++
++## Options
++
++None was put. Will authorised the edition (W-067) and ruled the three added statements earlier (W-038, W-050, W-052). This record carries them out; it proposes nothing.
++
++## Recommendation
++
++Not applicable (see Options).
++
++## Will's ruling (verbatim)
++
++- W-067 (2026-10-29): "Yes, both". This was a button click; its message, drafted by the head, is quoted under Context.
++- W-038 (2026-10-27): "No".
++- W-050 (2026-10-29): "The second".
++- W-052 (2026-10-29): "Leave it, and I do not know yet".
++- The rulings whose notes this edition turns into standing sentences are quoted, with their dates, in `theory/history/CURRENT-POSITION-superseded.md`. They are W-016 to W-020, W-022 to W-029, W-040, W-051, W-054 and W-055.
++
++## Consequences
++
++- **Carrier.** `theory/CURRENT-POSITION.md` goes from 285 to 293 lines. Of the old lines, 31 change or are removed and the rest are byte-identical at their place. No sentence is new except the three added statements and the two link sentences.
++- **History.** `theory/history/CURRENT-POSITION-superseded.md` (new) holds the 31 old lines byte for byte. Each entry gives the line number, the date, the ruling (key and Will's words), what moved and where the current content stands.
++- **No new content.** `records/runs/20261029-clean-edition/check_no_new_content.py` passes (`outputs/10-no-new-content.txt`). It fails on each of three planted faults (`outputs/11`).
++- **Register.** No row of `theory/CLAIMS.jsonl` is edited. Rebuilding from the clean carrier gives the same statement, status and approval for every row that the current snapshot already matches. Three rows lose their binding: CL-005, CL-022 and CL-038, whose keys hash the superseded sentences on lines 23, 61 and 108. So `check --statements` reports INCOMPLETE: W-017, W-018 and W-019 "rule on unknown or retired id". Without the index row it also reports "TC-029 missing from index". A candidate, `register_fix_candidate.py`, re-keys the three rows to the hash of their line's current text. It was tested on a scratch copy; the owner did not apply it, and the head applied it with the index row and `pins_candidate.py` as bookkeeping under W-066 (RESULTS.md, "Applied by the head"). With it, the check returns 57 differences instead of 59 (0 statement, 0 status, 1 approval as before; 18 gone instead of 21; 10 added instead of 9; 28 refused as before). No row's statement, status or approval changes. Details and the pins the candidate would need: `RESULTS.md`, "Register".
++- **Research contract.** `CURRENT-POSITION.md` is excluded from the research checker (`program_scope.json`), so only the pinned document set changes: 119 → 121, adding the history file and this record. THEORY.md is untouched, so no theory block is added.
++- **Line pointers that moved (not edited here).** Lines 1 to 270 keep their numbers; old lines 272 to 285 moved down by eight. Fields that still name the old numbers now point at other text:
++  - in `theory/CLAIMS.jsonl`, the carrier-line fields (`carriers`, `approval.carrier`) of CL-087 (273, now 281), CL-089 (277, now 285), CL-090 (279, now 287), CL-091 (281, now 289) and CL-198 (275, now 283), and of the retired CL-088 (273). The statement check does not compare these fields; its information line counts them;
++  - in `design/THEORY-TEXT-COMPARISON.md`, D12 (L273; the sentence is now at 283), J12 (L275, now 285), J13 (L277, now 287) and J14 (L279, now 289). These rows were already two lines off before this edition.
++  - Dated records and change records that cite old lines 271 to 285 keep their old numbers as history; the trace paragraph is still at line 271.
++  Re-pointing them is for tracker #48 or a bookkeeping pass.
++- **The rebuild-side row at line 31.** With the clean edition a rebuild mints a row at line 31, CL-210, "approved under S54", because the line lost only its dated aside. Its text is CL-193's S54 sentence with "cells" for "expressions", the reading TC-023 recorded on CL-193. CL-210 is CL-193's successor, a statement that differs, not a new approval of S54: Will approved the cell reading only through TC-023. Nothing is adopted while `claims_register.py build` is never run; if tracker #48 rebuilds, CL-210 is to be treated as CL-193's successor (review finding 6).
++
++## What this record does not decide
++
++- **The remaining "expression" words in undated sentences** (lines 59, 65, 69, 83, §2a, 231, 239, 269 and 283). TC-023 recorded their cell readings only in the register; none of these lines carried a note giving the cell version. Writing those readings into the text is a further edition, not this one. Two of the lines also have constraints. In §2a, the W-015 proof-status sentence ("The circle-segment formula is proved for one expression ...") is bound to the register by its exact words (`claims-bindings.json` `cp_span_approvals`). And the §2a heading names "expressions" while the register's section approvals key on that heading.
++- **Results proved for the older picture, in which a cell's height was fixed.** The two §2a bullets of old lines 96 and 97 ("only each content's outermost expression affects the interior"; "A rise in interior residual requires some content to appear or move out ...") and the two outside-link sentences of old line 100 (the necessary-event conditions and the mixed window) belong to the 12 October interior adoption. They fail for cells, and TC-020 marked them so; they are still proved for the older picture (the fixed-ray encoding in Lean). This edition keeps them out of the current text and in the history file. Whether they come back, marked as results for the older picture, is Will's choice; WILL-TABLE.md puts it to him (review finding 3).
++- **Asked again and still open.** W-036 ("Leave it"), W-037 ("leave it"), W-039 ("No new word (yet)"), W-053 ("Still don't know") and W-056 ("I'm still unsure on this") are not added. Inventory A §4 R2 suggested a line each; the brief did not ask for them.
++- **THEORY.md, RULES.md and the Lean** are not touched. No sentence of the clean edition needed a sentence that only THEORY.md has.
++
++## Tests run
++
++Counts and outputs are in `records/runs/20261029-clean-edition/RESULTS.md`, "Checks".
++
++## Questions for Will
++
++One, put in WILL-TABLE.md: keep the results proved for the older picture out of the current text, or bring them back marked as results for that picture. It does not block this record. One point is for the head to put to Will or not: whether to carry the register's cell readings of the undated sentences into the text. Both are listed above.
++
++## Review fixes (2026-10-29)
++
++starscream's review (`records/runs/20261029-clean-edition/review.md`, pass with fixes) found eight points; all are applied, nothing new is said and no question of meaning is decided:
++1. Line 277: the two clauses W-051 superseded moved to history (see "The three added statements").
++2. The W-038 sentence at line 140 is described everywhere as it stands, the binding's words with "there is" and Will's word; the gloss the head removed before commit is no longer described as present.
++3. Lines 98 and 100 stand alone; the results for the older picture stay in history and are put to Will (see "What this record does not decide").
++4. The run folder's copy of the old carrier is `outputs/old-CURRENT-POSITION-1b25041.txt`, so the research checker no longer reads it as a document.
++5. Moved line pointers listed under Consequences.
++6. CL-210 named as CL-193's successor under Consequences.
++7. W-055's two binding sentences restored, at line 273 (rule 4 above says why not at line 120).
++8. WILL-TABLE.md's wording corrected.
++The checks after the fixes are in `RESULTS.md`, "Review fixes".
++
++## Will's word W-069 (2026-10-29)
++
++tracker #106. Will, typed: "i approve the organizational cleanup separately from any changed mathematical claims." (W-069, `theory/APPROVALS.jsonl`). The organization of this record is approved; no change to which mathematical claims the text makes is approved by it. The edition was therefore made purely organizational (alpha-trion, at the head's brief):
++
++**The picture.** Take the older picture, in which each content had one fixed line out from the top point and its appearances only slid along that line. There, only the outermost appearance on each line shapes the part of the cone the configuration carves out, and that part can grow only if something appears or moves outward. Now take a cell, which may change height and direction: one cell moving inward can make the carved part grow. Before W-069 the current text kept only the second statement and sent the first to history. Now both stand, the first word for word and opened with "Fixed-ray encoding, inapplicable to cells", the second after it as before. No shape, reading or proved statement changes; the text again states every result it stated before this record.
++
++1. **Results for the fixed-ray encoding restored, marked.** Old line 96's result, old line 97's three sentences and line 100's two outside-link sentences (the necessary event conditions and the mixed window) stand in the current text word for word, each after the lead-in "Fixed-ray encoding, inapplicable to cells (…):" made of the old lines' own words. The §2a list is back in its old layout (lines 96, 97, 98; the certificate bullet returns to line 98), so rule 6's "the certificate bullet moves from 98 to 96" no longer holds. Line 97 keeps its cell sentence and points back at the results ("this is not a complete route list"), followed by "The Lean theorems stand for the fixed-ray encoding."; line 100 keeps "For cells (TC-020), the necessary-event and mixed-window sentences fail as claims under the hull and shadow rules: …". Line 77 keeps "except where a bullet is marked inapplicable to cells". Where rule 2 and "What this record does not decide" above say these results leave the current text, read: they stand in it, marked; the question in "Questions for Will" is answered by W-069.
++2. **Every rewrite classified.** Each of the 30 rewritten sentences, and each of the 74 old sentences the edition had moved only to history, was read and classified as wording only or as a change in which mathematical claim the text makes. One was the second kind: line 35's "Nothing here says how cells move (W-050) or whether agents persist across moments." was dropped, which stops the text limiting the agent definition's reach (nothing else says the definition is silent on whether agents persist; line 31, which the history entry had cited, does not mention agents). It is back at the end of line 35, word for word, and put to Will as its own question in `records/runs/20261029-clean-edition/MATH-CHANGES-HELD.md`, with the borderline changes found to be wording only.
++3. **Records.** `apply_clean_edition.py` (still run on `git archive 1b25041`) writes the carrier and the history file; the history entries for old lines 35, 77, 96, 97, 98 and 100 now say what stands and cite W-069. `manifest.json` has a new kind, "marked" (four entries), which `check_no_new_content.py` checks: the old sentence word for word after a lead-in whose words occur in the named old lines.
++4. **Register.** No row is edited and no statement, status or approval changes. Lines 35, 77, 91 and 100 were already refused and stay refused with new text; line 98 rejoins line 91's block, as before this record. `check --statements`: 56 differences (0 statement, 0 status, 1 approval, 18 gone, 10 added, 27 refused). The snapshot re-pin is a candidate, `pins_candidate_w069.py`; checks in `RESULTS.md`, "Will's word W-069".
+diff --git a/theory/history/CURRENT-POSITION-superseded.md b/theory/history/CURRENT-POSITION-superseded.md
+new file mode 100644
+index 0000000..3d3314a
+--- /dev/null
++++ b/theory/history/CURRENT-POSITION-superseded.md
+@@ -0,0 +1,379 @@
++# CURRENT-POSITION.md: superseded sentences and dated notes
++
++tracker #106. Change record [TC-029](../changes/TC-029-clean-edition.md). Authority: W-067, Will's "Yes, both" of 2026-10-29, a button whose message, drafted by the head, read in part: "clean up the approved text so every current sentence stands alone, old sentences moved to a dated history."
++
++This file keeps, word for word, every line of `theory/CURRENT-POSITION.md` that the clean edition changed or removed, as the line stood at commit `1b25041` (sha256 `27eb5bfe3e2312f5…`). Each entry gives the line's original number, the date, the ruling that superseded it (key and Will's verbatim words, as `theory/APPROVALS.jsonl` records them), what moved, and where the current content now stands. The text of each line is in a code block so that it is kept byte for byte and its old links are not read as links. Nothing in this file is current theory. The line numbers under "Now" are those of the clean edition: lines 1 to 270 kept their numbers; the old line 271 became lines 271 to 279, so old lines 272 to 285 are now lines 280 to 293.
++
++Lines not listed here are unchanged in the clean edition.
++
++## Line 5 (§opening)
++
++- **Date:** 2026-10-29.
++- **Ruling:** W-067 (Will: "Yes, both").
++- **What moved:** The sentence saying the rulings are applied as dated notes beside the old sentences no longer describes the text: this edition moves superseded sentences and dated notes here instead (W-067). The link to the companion APPLICATIONS-AND-SOURCE-HISTORY.md pointed at a file not in this repository; it is now named, not linked.
++- **Now:** line 5.
++- **The line as it stood:**
++
++```text
++This edition incorporates the S53 prose, the later interior adoption, and the bounded state/reference/observation clarification in [TC-017](changes/TC-017-state-reference-observation-clarification.md). Will's cell rulings of 2026-10-22 ([TC-020](changes/TC-020-cells-are-the-fundamental-units.md); W-016 to W-029) are applied as dated notes beside the sentences they supersede or reopen; the superseded sentences stay in place as history, and nothing TC-020 lists as open is decided here. The original [S53 prose](current-source/s53/CURRENT-POSITION.md) is unchanged. [SOURCE-MAP.json](current-source/SOURCE-MAP.json) binds the claims and rulings to their source records. The [companion](APPLICATIONS-AND-SOURCE-HISTORY.md) separates applications and history. [Formalization status](formalization/STATUS.md) limits the proof claims.
++```
++
++## Line 7 (§opening)
++
++- **Date:** 2026-10-29.
++- **Ruling:** W-067 (Will: "Yes, both").
++- **What moved:** The link to the closeout register pointed at ../ideate-closeout-669/OBLIGATIONS.md, a file not in this repository; it is now named, not linked. Lines 8 and 9 are unchanged.
++- **Now:** line 7.
++- **The line as it stood:**
++
++```text
++The [closeout register](../ideate-closeout-669/OBLIGATIONS.md) tracks unfinished
++```
++
++## Line 23 (§2)
++
++- **Date:** 2026-10-22.
++- **Ruling:** W-018 (Will: "expression shouldn't be considered a unit we'll just ditch expression altogether. content goes too. it's "cells" and those are the fundamental units.").
++- **What moved:** Expression is no longer the unit: the cell is. This paragraph was superseded on 2026-10-22; the line-25 note "The preceding paragraph is superseded" referred to it (the register row CL-005 carries W-018's words as its statement, revised from this text).
++- **Now:** line 23 (Will's words and the sentence "The cell is the one unit; expression and content are no longer units.").
++- **The line as it stood:**
++
++```text
++Expression is the fundamental unit in the geometric space being filled outside the theoretical cone. The term is deliberately broader than verbal expression. Expression is preferred to content because it suggests a state rather than a unit of matter (S14). [C03]
++```
++
++## Line 25 (§2)
++
++- **Date:** 2026-10-22.
++- **Ruling:** W-016 (Will: "no, nothing can be placed inside the cone."); W-018 (Will: "expression shouldn't be considered a unit we'll just ditch expression altogether. content goes too. it's "cells" and those are the fundamental units.").
++- **What moved:** S47's two sentences (content occupies the space through its expressions; an expression is how content manifests) were superseded on 2026-10-22. The two dated notes of TC-020 on this line are moved here; their current sentences stand at lines 23 and 25.
++- **Now:** lines 23 and 25.
++- **The line as it stood:**
++
++```text
++Content occupies the space through its expressions. An expression is how content manifests relative to A at a moment, located at a point outside the cone, with coordinates on the three axes. [S47] **Superseded 2026-10-22 (TC-020, W-018):** a cell is both what persists and what is placed; it is located at a point outside the cone with coordinates on the three axes, one point per moment at which it is present. "no, nothing can be placed inside the cone." (W-016): the interior is an accounted region (§2a), not a place cells are. [W-016; W-018] **The preceding paragraph is superseded 2026-10-22 (TC-020, W-018).** Will: "expression shouldn't be considered a unit we'll just ditch expression altogether. content goes too. it's "cells" and those are the fundamental units." The cell is the one unit; expression and content are no longer units. [W-018]
++```
++
++## Line 27 (§2)
++
++- **Date:** 2026-10-22.
++- **Ruling:** W-018 (Will: "expression shouldn't be considered a unit we'll just ditch expression altogether. content goes too. it's "cells" and those are the fundamental units."); W-020 (Will: "In theory, sliding straight out would constitute another A altogether").
++- **What moved:** "expressions may sit exactly on the surface" now reads "cells may sit exactly on the surface" (the TC-020 note "for cells the same holds"); the note's words on the occupant domain stand at line 27 without the framing "for cells the same holds, and in addition".
++- **Now:** line 27.
++- **The line as it stood:**
++
++```text
++- expressions may sit exactly on the surface, except at the apex, which is A itself and reserved for A. [S49] for cells the same holds, and in addition a cell is never level with A: an off-axis point at height 1 is not an occupant of A's space (Will, 2026-10-22: "In theory, sliding straight out would constitute another A altogether", clarified "Wait I thought you meant level with A"). The cell domain is height < 1. This is an exclusion from the occupant domain, not a relation from an occupant to an Axiom. [W-020]
++```
++
++## Line 31 (§2)
++
++- **Date:** 2026-10-22.
++- **Ruling:** W-018 (Will: "expression shouldn't be considered a unit we'll just ditch expression altogether. content goes too. it's "cells" and those are the fundamental units.").
++- **What moved:** The dated aside '; "expressions" before TC-020' is moved here; the sentence otherwise stands unchanged.
++- **Now:** line 31.
++- **The line as it stood:**
++
++```text
++A state at a moment is what the next moment depends on: given the state, the earlier history adds nothing. This requires predictive sufficiency, not a minimal causal-state representation. Configuration (the cells present at the moment, each at its position; "expressions" before TC-020) and trace (what earlier moments leave behind) are named, readable parts, not an exhaustive definition; the remainder is marked unknown. A target or response variable affecting subsequent behavior belongs in the specified state or an explicitly conditioned application input; being outside a chosen trace component does not put it outside the full state. These roles need not be independent or disjoint. Agents, L1 and L2 are not part of a configuration. Whether agents persist across moments is empirical. [S47; S54]
++```
++
++## Line 35 (§2)
++
++- **Date:** 2026-10-22 and 2026-10-29.
++- **Ruling:** W-018 (Will: "expression shouldn't be considered a unit we'll just ditch expression altogether. content goes too. it's "cells" and those are the fundamental units."); W-054 (Will: "3"); W-069 (Will: "i approve the organizational cleanup separately from any changed mathematical claims.").
++- **What moved:** The definition "an agent is what works on content such that, to some varying degree, that content is expressed" and "its expression pattern" lost their referent on 2026-10-22 (W-018: content and expression are no longer units; the TC-020 referent note, Will "Unsure" on D4). On 2026-10-29 Will chose the reading that an agent is whatever moves cells toward a target pattern and back to it when disturbed, and is not itself a cell (W-054, TC-026). The definition now stands in that form, with cells in place of content and expression as the things worked on; the sentences TC-026's note added are at lines 35 and 37. The note's last sentence, "Nothing here says how cells move (W-050) or whether agents persist across moments.", stands word for word at the end of line 35: it limits what the definition says, so under W-069 it stays (it had been dropped in the first edition; see records/runs/20261029-clean-edition/MATH-CHANGES-HELD.md).
++- **Now:** lines 35, 37, 275.
++- **The line as it stood:**
++
++```text
++- an agent is what works on content such that, to some varying degree, that content is expressed. Its reference configuration is an attractor: the target pattern toward which its expression pattern tends and returns when disturbed. The reference configuration is distinct from the present configuration and from A. History-dependent response does not itself establish target change. If an application gives a target its own dynamics, those dynamics and their evidence must be explicit in its state model; no universal target-adaptation law is selected, and the fixed-target case remains. [S48; S54] **Referent note 2026-10-22 (TC-020):** the definition above is Will's (W-008) and stays as his words, but content and expression are no longer units (W-018), so it has no referent until Will decides what an agent is now. Asked "agent = cluster of cells, or retired?", Will: "Unsure" (D4). Not revised, not retired. **Answered 2026-10-29 (TC-026, W-054):** asked what an agent is now that cells are the units, Will answered "3", choosing the reading put to him as: an agent "is whatever moves cells toward a target pattern and back to it when disturbed, and is not itself a cell". The definition above keeps its form with cells in place of content and expression as the things worked on: an agent is not one cell and not a cluster of cells, and its reference configuration is the target pattern toward which the cells it moves tend and return when disturbed, distinct from the present configuration and from A. The reading put to Will does not mention the clause "to some varying degree, that content is expressed"; whether it has a cell counterpart is not yet said. Nothing here says how cells move (W-050) or whether agents persist across moments.
++```
++
++## Line 37 (§2)
++
++- **Date:** 2026-10-22 and 2026-10-29.
++- **Ruling:** W-018 (Will: "expression shouldn't be considered a unit we'll just ditch expression altogether. content goes too. it's "cells" and those are the fundamental units."); W-054 (Will: "3").
++- **What moved:** The second sentence, "The theory names no smallest unit of content.", was reversed on 2026-10-22 (W-018: cells are the fundamental units, line 23). The TC-020 note (first sentence pending D4) was answered on 2026-10-29 (W-054); TC-026's note is moved here and its last sentence stands at line 37.
++- **Now:** lines 23 and 37.
++- **The line as it stood:**
++
++```text
++Agents may contain smaller agents. The theory names no smallest unit of content. [S48] **Second sentence reversed 2026-10-22 (TC-020, W-018):** cells are the fundamental units. The first sentence is pending D4. [W-018] **TC-026 (2026-10-29, W-054):** D4 is answered ("3": an agent is whatever moves cells toward a target pattern and back to it when disturbed, and is not itself a cell). The first sentence stands as S48's words. Since an agent is not a set of cells, one agent containing another cannot be read as one set of cells inside another; what it does mean is not yet said.
++```
++
++## Line 49 (§2)
++
++- **Date:** 2026-10-22.
++- **Ruling:** W-018 (Will: "expression shouldn't be considered a unit we'll just ditch expression altogether. content goes too. it's "cells" and those are the fundamental units."); W-024 (Will: "Can change").
++- **What moved:** "the expression's departure" now reads "the cell's departure" (the TC-020 note "For cells (TC-020) the same two readings hold"); the note's sentence on direction stands at line 49.
++- **Now:** line 49.
++- **The line as it stood:**
++
++```text
++- direction around the axis gives the local/global and input/output mix. Distance beyond the cone's surface is the expression's departure. [S49] For cells (TC-020) the same two readings hold, and a cell's direction may change between moments ("Can change", W-024). [W-024]
++```
++
++## Line 59 (§2)
++
++- **Date:** 2026-10-22.
++- **Ruling:** W-017 (Will: "we're ditching the fixity of the height when measuring the departure ray."); W-024 (Will: "Can change"); W-025 (Will: "Different heights at different moments").
++- **What moved:** The TC-020 note on this line concerned the ray paragraph below it (line 61), not this bullet. It is moved here; its current sentences stand at line 61. The bullet itself is unchanged, as it was before the note.
++- **Now:** line 61.
++- **The line as it stood:**
++
++```text
++- height is a true scale from 0 (material end) to 1 (A); equal steps are equal amounts. Where expressions land on it is the application's mapping. [S49] **The first sentence of the ray paragraph below is superseded 2026-10-22 (TC-020, W-017, W-025, W-024).** Will: "we're ditching the fixity of the height when measuring the departure ray.", read with his answer "Different heights at different moments" and, for azimuth, "Can change". A cell's height and direction may both differ between moments. Departure is still measured from the surface at the cell's current height (d = r − (1 − h)); the measuring frame is A ("We can still measure distance from the surface even if that isn't the reference point", W-023; "We can use distance from A as the way to measure and then triangulate our way to "3", W-022, message cut off). The second and third sentences stand for cells: compatibility is full at zero departure and falls strictly with departure; a cell is compatible with A when it can be placed in A's space at all. Whether departure should be read along the ray from A through the cell (reading (c)) is not ruled. [W-017; W-022; W-023; W-024; W-025]
++```
++
++## Line 61 (§2)
++
++- **Date:** 2026-10-22.
++- **Ruling:** W-017 (Will: "we're ditching the fixity of the height when measuring the departure ray."); W-024 (Will: "Can change"); W-025 (Will: "Different heights at different moments").
++- **What moved:** "Content fixes the ray (height and direction) at every moment; its expressions differ only in departure along it." was superseded on 2026-10-22 (fixity of height and azimuth withdrawn). "Content is compatible with A when it can be placed in A's space at all." now reads for cells (the line-59 note: "a cell is compatible with A when it can be placed in A's space at all"). The second sentence stands unchanged at line 61.
++- **Now:** line 61.
++- **The line as it stood:**
++
++```text
++Content fixes the ray (height and direction) at every moment; its expressions differ only in departure along it. Departure measures compatibility: zero departure is full, and greater departure is lower. Content is compatible with A when it can be placed in A's space at all. [S51]
++```
++
++## Line 69 (§2)
++
++- **Date:** 2026-10-22.
++- **Ruling:** W-029 (Will: "Idk yet").
++- **What moved:** The dated framing "**Containment of every cell reopened 2026-10-22 (TC-020, W-029).**" and "the condition is not settled while this stands" are moved here; the note's content stands at line 69.
++- **Now:** line 69.
++- **The line as it stood:**
++
++```text
++- the residual space is the state space minus the cone. The residual volume is volume(state space) − volume(cone). This geometric state space is the enclosing region determined from the configuration, not the carrier of all predictive states or the set of dynamically reachable configurations. It surrounds the cone and the configuration's expressions, stays between base and apex levels, and has finite volume. Trace may affect endpoint configurations and thus L3 indirectly; at fixed endpoint configurations it does not directly alter this geometry or reading. Its drawing rule stays open (§12). [S50; S54] **Containment of every cell reopened 2026-10-22 (TC-020, W-029).** Asked "must the envelope contain every cell?", Will: "Idk yet". His three earlier approvals of the condition (Q14, REVIEW item 4, W-010) stand as history; the condition is not settled while this stands, and Lean's `StateSpace` never encoded it. [W-029]
++```
++
++## Line 77 (§2a)
++
++- **Date:** 2026-10-22.
++- **Ruling:** W-018 (Will: "expression shouldn't be considered a unit we'll just ditch expression altogether. content goes too. it's "cells" and those are the fundamental units."); W-069 (Will: "i approve the organizational cleanup separately from any changed mathematical claims.").
++- **What moved:** "Since 2026-10-22" is moved here. The clause "except where a bullet is marked inapplicable to cells" stays: the results of old lines 96 and 97 stand in the text, marked inapplicable to cells (W-069).
++- **Now:** line 77.
++- **The line as it stood:**
++
++```text
++This section incorporates the interior result adopted in the Claude research session on October 12. The adoption covers the core and the conditional outside links. It does not select a drawing rule. Since 2026-10-22 (TC-020) the occupant is the cell; "expression" below is the adoption's own wording and reads "cell" except where a bullet is marked inapplicable to cells. The source binding is in [SOURCE-MAP.json](current-source/SOURCE-MAP.json). The unchanged formal statements are in [RULES.md, section E](formalization/RULES.md#e-the-interior-accounted-from-outside-g32-g33-ruled-not-ratified).
++```
++
++## Line 95 (§2a)
++
++- **Date:** 2026-10-22.
++- **Ruling:** W-017 (Will: "we're ditching the fixity of the height when measuring the departure ray."); W-024 (Will: "Can change"); W-025 (Will: "Different heights at different moments").
++- **What moved:** The note's italic framing "*For cells (TC-020):*" is moved here; the note's sentence stands at line 95.
++- **Now:** line 95.
++- **The line as it stood:**
++
++```text
++- Greater departure on the same ray opposes at least every place opposed at the smaller departure. *For cells (TC-020):* the ordering that holds is tilt dominance, at the same azimuth a larger tilt from A opposes everything a smaller tilt opposes (`exprInterior_tiltDom`, Obelisk/Cells.lean); same-height, further-out is its special case.
++```
++
++## Line 96 (§2a)
++
++- **Date:** 2026-10-22.
++- **Ruling:** W-017 (Will: "we're ditching the fixity of the height when measuring the departure ray."); W-025 (Will: "Different heights at different moments"); W-069 (Will: "i approve the organizational cleanup separately from any changed mathematical claims.").
++- **What moved:** The italic note "*Inapplicable to cells (TC-020, W-017, W-025):* a cell has one position per moment." is moved here. The result, from the 12 October interior adoption, stands at line 96 word for word after the lead-in "Fixed-ray encoding, inapplicable to cells (TC-020, W-017, W-025):": it is proved for the fixed-ray encoding and does not hold for cells, since a cell has one point per moment (line 25). Under W-069 it is not removed from the current text.
++- **Now:** line 96.
++- **The line as it stood:**
++
++```text
++- For a finite state with fixed content rays, only each content's outermost expression affects the interior. *Inapplicable to cells (TC-020, W-017, W-025):* a cell has one position per moment.
++```
++
++## Line 97 (§2a)
++
++- **Date:** 2026-10-22.
++- **Ruling:** W-017 (Will: "we're ditching the fixity of the height when measuring the departure ray."); W-024 (Will: "Can change"); W-025 (Will: "Different heights at different moments"); W-069 (Will: "i approve the organizational cleanup separately from any changed mathematical claims.").
++- **What moved:** The italic note framing "*Inapplicable to cells (TC-020, W-017, W-024, W-025):*" is moved here. The three result sentences, from the 12 October interior adoption, stand at line 97 word for word after the lead-in "Fixed-ray encoding, inapplicable to cells (TC-020, W-017, W-024, W-025):". The note's sentences follow them as "For cells (TC-020, W-017, W-024, W-025), with height and azimuth free, this is not a complete route list: ..." and "The Lean theorems stand for the fixed-ray encoding." Under W-069 none of this is removed from the current text.
++- **Now:** line 97.
++- **The line as it stood:**
++
++```text
++- A rise in interior residual requires some content to appear or move out. A fall requires some content to cease or move in. These are necessary conditions, not sufficient conditions for a strict change. *Inapplicable to cells (TC-020, W-017, W-024, W-025):* with height and azimuth free this is not a complete route list; a single cell moving inward can raise the interior residual, and a turn raises it with no appearance, cessation or tilt change (witnesses in Obelisk/Cells.lean). The Lean theorems stand for the fixed-ray encoding.
++```
++
++## Line 98 (§2a)
++
++- **Date:** 2026-10-22.
++- **Ruling:** W-017 (Will: "we're ditching the fixity of the height when measuring the departure ray."); W-024 (Will: "Can change"); W-025 (Will: "Different heights at different moments").
++- **What moved:** The italic framing of "*For cells this is the ordering that survives.*" is moved here; the sentence stands at line 98 in plain type.
++- **Now:** line 98.
++- **The line as it stood:**
++
++```text
++- The direction-closure certificate orders interior residual without selecting an outside drawing rule. *For cells this is the ordering that survives.*
++```
++
++## Line 100 (§2a)
++
++- **Date:** 2026-10-22 and 2026-10-27.
++- **Ruling:** W-017 (Will: "we're ditching the fixity of the height when measuring the departure ray."); W-024 (Will: "Can change"); W-025 (Will: "Different heights at different moments"); W-028 (Will: "no i don't believe so"); W-040 (Will: "The four"); W-069 (Will: "i approve the organizational cleanup separately from any changed mathematical claims.").
++- **What moved:** "With the same dominance-respecting drawing rule at both records, the outside gap has the corresponding necessary event conditions." and "Strict opposite changes of the two residuals require a mixed window." fail as claims for cells (TC-020) and are proved for the fixed-ray encoding; under W-069 each stands at line 100 word for word after the lead-in "Fixed-ray encoding, inapplicable to cells (TC-020):". The note's date framing "**For cells, 2026-10-22 (TC-020):**" is moved here; its sentence stands as "For cells (TC-020), the necessary-event and mixed-window sentences fail as claims under the hull and shadow rules: one cell moving ...". "The hull and shadow rules remain candidates." was superseded on 2026-10-22 (W-028: the hull is dropped). "the field is recorded in TC-020 and" was superseded on 2026-10-27 by W-040 (the four drawings, line 277). The note's other sentences stand at line 100.
++- **Now:** lines 100 and 277.
++- **The line as it stood:**
++
++```text
++The outside links retain their conditions. With the same dominance-respecting drawing rule at both records, the outside gap has the corresponding necessary event conditions. Strict opposite changes of the two residuals require a mixed window. Under the hull or shadow rule, the zero sets agree. The formal never-zero encoding of H1 then has an equivalent interior form. These statements retain their finiteness, measurability and volume conditions. They do not prove the approach part of the asymptotic hypothesis. The hull and shadow rules remain candidates. **For cells, 2026-10-22 (TC-020):** the necessary-event and mixed-window sentences fail as claims under the hull and shadow rules: one cell moving from (3,0,0) to (0.05,0,0.99) raises the interior share while the hull gap falls, with no appearance or cessation (Obelisk/Cells.lean). The zero-set agreement and the H1 equivalence stand as positional facts. The hull is no longer a candidate for the rule L3 is built on (Will: "no i don't believe so" to counting the space bridged between two cells as gap, W-028); it stays as mathematics and as the witness for the zero-set results. The shadow rule remains a candidate; the field is recorded in TC-020 and no rule is selected. [W-028]
++```
++
++## Line 102 (§2a)
++
++- **Date:** 2026-10-22.
++- **Ruling:** W-018 (Will: "expression shouldn't be considered a unit we'll just ditch expression altogether. content goes too. it's "cells" and those are the fundamental units."); W-026 (Will: "same cell").
++- **What moved:** "Each application declares content identity across records (for cells: ...)" now reads "cell identity" (the TC-020 aside); the aside's words stand at line 102.
++- **Now:** line 102.
++- **The line as it stood:**
++
++```text
++The interior share is never a reading. It does not enter L3, V or the State Law. It is not called compatibility. The circle-segment formula is proved for one expression at height below 1 with positive departure, and its sharp Lipschitz bound in relative departure ρ ≥ 0 is proved. Adoption into the general theory remains separate and unruled. The meaning of the 45° angles remains open. Each application declares content identity across records (for cells: the application declares how it identifies the same cell across records; at the level of the theory identity is by label, "same cell", W-026). The outer state space still contains the cone. A remains the apex and is not computed from the expressions. The circle-segment formula's domain, height below 1, is the whole cell domain (W-020). [W-020; W-026]
++```
++
++## Line 108 (§3)
++
++- **Date:** 2026-10-22.
++- **Ruling:** W-019 (Will: "activation is what L2 is measuring."); W-027 (Will: "L2 is a degree").
++- **What moved:** S24's bold gloss was superseded on 2026-10-22: it rested on content and expression as units and is withdrawn as a gloss (the line-110 note). Will's words now stand at line 108 (the register row CL-038 carries W-019's words as its statement, revised from this text).
++- **Now:** line 108.
++- **The line as it stood:**
++
++```text
++**L2 represents the expression of the state of the content filling the space. The content, if not expressed, is stateless.** [S24]
++```
++
++## Line 110 (§3)
++
++- **Date:** 2026-10-22.
++- **Ruling:** W-019 (Will: "activation is what L2 is measuring."); W-027 (Will: "L2 is a degree").
++- **What moved:** The TC-020 note on this line is moved here; its current sentences stand at line 108. The paragraph itself is unchanged, as it was before the note.
++- **Now:** lines 108 and 110.
++- **The line as it stood:**
++
++```text
++The earlier approved explanation is: “L2 is how strongly the system takes A as its reference.” Activation is L2's magnitude. High activation can occur without work output and with negative L3. The earlier state language and the later expression/state clarification remain linked source history, not competing definitions introduced by this draft. This last relation is editorial interpretation; it is not a claimed mathematical equivalence. [C07; S34; the L2 source check identified in `current-source/SOURCE-MAP.json`] **The bold S24 sentence above is superseded 2026-10-22 (TC-020, W-019, W-027).** Will: "activation is what L2 is measuring." and "L2 is a degree": a system of identical cells at activation x has L2 = x whatever their number. The S24 gloss rested on content and expression as units and is withdrawn as a gloss; S28 item 3's measurement clause stands. Whether a cell with activation 0 is present in the configuration is open (D13). [W-019; W-027]
++```
++
++## Line 120 (§3)
++
++- **Date:** 2026-10-22 and 2026-10-29.
++- **Ruling:** W-055 (Will: "Keep it given from outside").
++- **What moved:** The TC-020 note (D5, Will "Unsure") was answered on 2026-10-29 (W-055); both notes are moved here. The bullet stands unchanged, as Will ruled. The answered note's last two sentences, W-055's own binding ("An application may measure activation, or break it down, as it declares; the theory's L2 is the value it supplies. The aggregation characterization filed in TC-020 stays evidence only and does not apply."), are current and stand at line 273, after the sentence that records W-055.
++- **Now:** lines 120 and 273.
++- **The line as it stood:**
++
++```text
++- the theory receives L2 as one value per window, or missing, and never computes it. [S44] Whether L2 may instead be computed from cells by a declared aggregation was put to Will on 2026-10-22: "Unsure" (D5). Until ruled, this line stands; the aggregation characterization filed as evidence in TC-020 applies only if it is ever reversed. **Answered 2026-10-29 (TC-027, W-055):** asked whether L2 is given from outside, computed from the cells, or still unsure, Will answered "Keep it given from outside". This line stands as ruled: the theory receives L2 as one value per window, or missing, and never computes it, from cells, agents or anything else. An application may measure activation, or break it down, as it declares; the theory's L2 is the value it supplies. The aggregation characterization filed in TC-020 stays evidence only and does not apply.
++```
++
++## Line 122 (§3)
++
++- **Date:** 2026-10-22 and 2026-10-29.
++- **Ruling:** W-054 (Will: "3").
++- **What moved:** The TC-020 aside (the agent's referent open, D4) was answered on 2026-10-29 (W-054); both asides are moved here. The sentence stands unchanged.
++- **Now:** line 122.
++- **The line as it stood:**
++
++```text
++Agents are where an application may break L2 down and measure it; L2 is never computed from agents in the theory. [S48] (The agent's referent is open after TC-020, D4.) (Answered 2026-10-29, TC-026, W-054: an agent is whatever moves cells toward a target pattern and back to it when disturbed. L2 is still never computed from agents in the theory.)
++```
++
++## Line 140 (§4)
++
++- **Date:** 2026-10-29.
++- **Ruling:** W-067 (Will: "Yes, both").
++- **What moved:** Exact duplicate of line 33 (kept there). The freed line now holds the statement of Will's ruling W-038.
++- **Now:** line 33.
++- **The line as it stood:**
++
++```text
++The general theory uses moments in order and nothing more; each application chooses continuous or step-by-step. Moments are not a fourth axis. [S46]
++```
++
++## Line 146 (§4)
++
++- **Date:** 2026-10-29.
++- **Ruling:** W-067 (Will: "Yes, both").
++- **What moved:** Exact duplicate of line 118 (kept there).
++- **Now:** line 118.
++- **The line as it stood:**
++
++```text
++- known L2 lies in [0, 1]; while A is operative, 0 < L2 ≤ 1.
++```
++
++## Line 150 (§4)
++
++- **Date:** 2026-10-29.
++- **Ruling:** W-067 (Will: "Yes, both").
++- **What moved:** Exact duplicate of line 19 (kept there).
++- **Now:** line 19.
++- **The line as it stood:**
++
++```text
++- an invocation is one use of the model on one A's space over a stretch of moments. It names that A, or none (Absent).
++```
++
++## Line 154 (§4)
++
++- **Date:** 2026-10-29.
++- **Ruling:** W-067 (Will: "Yes, both").
++- **What moved:** Exact duplicate of line 120 (kept there).
++- **Now:** line 120.
++- **The line as it stood:**
++
++```text
++- the theory receives L2 as one value per window, or missing, and never computes it.
++```
++
++## Line 245 (§8)
++
++- **Date:** 2026-10-29.
++- **Ruling:** W-067 (Will: "Yes, both").
++- **What moved:** Exact duplicate of line 152 (kept there).
++- **Now:** line 152.
++- **The line as it stood:**
++
++```text
++L3 is read from what the two records show; record accuracy is each application's measurement matter. [S44]
++```
++
++## Line 247 (§8)
++
++- **Date:** 2026-10-29.
++- **Ruling:** W-067 (Will: "Yes, both").
++- **What moved:** Exact duplicate of line 122 (kept there).
++- **Now:** line 122.
++- **The line as it stood:**
++
++```text
++Agents are where an application may break L2 down and measure it; L2 is never computed from agents in the theory. [S48]
++```
++
++## Line 271 (§12)
++
++- **Date:** 2026-10-22, 2026-10-27 and 2026-10-29.
++- **Ruling:** W-040 (Will: "The four"); W-051 (Will: "Favored only"); W-054 (Will: "3"); W-055 (Will: "Keep it given from outside").
++- **What moved:** One paragraph split into four (lines 271, 273, 277, 279 with Will's W-050 ruling at line 275). The trace paragraph stands unchanged at line 271. In TC-020's summary, "what an agent is ("Unsure")", "whether L2 may be computed from cells ("Unsure")" and "agent form" were answered on 2026-10-29 (W-054, W-055); "and shadow, sector, Minkowski and fin remain; the sector rule is a third candidate beside shadow, not a selection" was superseded on 2026-10-27 by W-040 ("The four"). In the TC-025 note, "and a test on real motion is to decide" and ", so a test built on the package now could choose only among three" were superseded on 2026-10-29 by W-051 ("Favored only": no test, synthetic or on real motion, selects the drawing; a result that favours one is recorded as favoured on that evidence, and the choice remains Will's; the tent stays the working default). The TC-025, TC-026 and TC-027 notes are moved here; their current sentences stand at lines 273 and 277.
++- **Now:** lines 271, 273, 277.
++- **The line as it stood:**
++
++```text
++The power of the trace is settled at one scope: it enters the governing transition law, and nothing else. At fixed endpoints the measurement is a function of configuration, and no trace-sensitive drawing rule is adopted; which drawing rule is used stays open, the current viewer using the hard-max shadow. Equal endpoint configurations therefore give equal L3 when a common measurement functional and a common normalization are used. L3 is one component: a full reading also carries the supplied L2, and a verdict also carries the State Law's conditions on A, L1 and the presence of evidence. The trace enters none of these. It can lead two systems to different endpoints, and through those endpoints to different readings over a window; it does not change a reading computed from a fixed pair of endpoints when the measurement functional, the normalization, the supplied L2 and the State Law's conditions on A, L1 and evidence are all held fixed. What a trace carries is not thereby identified: whether an unexplained change is attributable to it, and whether every difference in it changes the next configuration, remain application questions under declared evidence. The mechanism itself, what it carries, and any target-update law remain open. ([TC-018](changes/TC-018-trace-enters-transition-law-only.md)) [W-014] The cell rulings of 2026-10-22 ([TC-020](changes/TC-020-cells-are-the-fundamental-units.md)) settle the unit (the cell), the withdrawal of height and azimuth fixity, the occupant domain (height below 1), the measuring frame (A, with surface distance derived), L2 as activation and as a degree, and cell identity by label. They leave open, in Will's words, containment of every cell ("Idk yet"), what an agent is ("Unsure"), whether L2 may be computed from cells ("Unsure"), two cells at one point ("unclear"), coverage beside L2 ("i'm not sure on 2"), and the presence of an activation-0 cell, cell size and agent form ("i don't know these things."). The drawing rule stays unselected: the fan or conic rule is excluded because its gap is constant along rays from A ("Well yes L3 will have measurably changed but that's the point", W-021), the convex hull is dropped as an L3 candidate (W-028), and shadow, sector, Minkowski and fin remain; the sector rule is a third candidate beside shadow, not a selection. [W-016–W-029] **TC-025 (2026-10-27, W-040):** Will, to which drawings stay in play: "The four". The candidates are shadow, sector, Minkowski and fin; the reach (a straight-down 45° cone below each place), which the register had listed beside the shadow, is not a candidate and stays as a witness inside the proofs (its drawing lies inside the Minkowski drawing for places in the slab, Lean `drawn_reach_subset_sweep`). Nothing is chosen among the four; the tent stays the working default and a test on real motion is to decide (W-031). The package draws three of the four (tent, sector, sweep); the fin is not built, so a test built on the package now could choose only among three. **TC-026 (2026-10-29, W-054):** of the items listed above as left open, what an agent is and agent form are answered: Will, "3" (an agent is whatever moves cells toward a target pattern and back to it when disturbed, and is not itself a cell). This note concerns those two items only. **TC-027 (2026-10-29, W-055):** of the items listed above as left open, whether L2 may be computed from cells is answered: Will, "Keep it given from outside" (L2 stays supplied). This note concerns that item only.
++```
++
++## Line 275 (§12)
++
++- **Date:** 2026-10-22.
++- **Ruling:** W-029 (Will: "Idk yet").
++- **What moved:** The parenthesis "(Containment of every cell is reopened, W-029.)" is moved here; it now reads "Containment of every cell is not settled (W-029)."
++- **Now:** line 283.
++- **The line as it stood:**
++
++```text
++The geometric state space surrounds the cone and the configuration's expressions, stays between base and apex levels, and has finite volume. Its drawing rule stays open (§12); configuration-dependence is retained. [S50; S54] (Containment of every cell is reopened, W-029.)
++```

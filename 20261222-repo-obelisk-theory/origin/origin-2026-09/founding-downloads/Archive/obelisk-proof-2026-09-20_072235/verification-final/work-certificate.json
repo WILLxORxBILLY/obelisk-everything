@@ -1,0 +1,58 @@
+{
+  "id": "work-certificate",
+  "kind": "kernel-compilation-mathlib",
+  "source": "workstreams/18-work-certificate/Certificate.lean",
+  "source_sha256": "de60539d7cdbb1655130a105cd6c892fbfb494124c567cd8a65c74646c056625",
+  "exit_code": 0,
+  "wall_seconds": 3.567412249976769,
+  "printed_axioms": {
+    "GrossWork.local_log_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GrossWork.gross_work_accounting": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GrossWork.gross_work_accounting_of_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GrossWork.no_reopening_reduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GrossWork.density_mul_gross_removal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GrossWork.outward_motion_positive_work_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GrossWork.outward_witness_accounting": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GrossWork.inverse_gap_one_pass_work": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GrossWork.inverse_gap_last_mile_diverges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected_axioms": [],
+  "warning_count": 0,
+  "stdout": "GrossWork.local_log_derivative {q D P : \u211d \u2192 \u211d} {t : \u211d} (hq : 0 < q t) (hdyn : HasDerivAt q (D t - P t * q t) t) :\n  HasDerivAt (fun s => Real.log (q s)) (D t / q t - P t) t\nGrossWork.gross_work_accounting {q D P : \u211d \u2192 \u211d} {a b : \u211d} (hq : \u2200 t \u2208 [[a, b]], 0 < q t)\n  (hdyn : \u2200 t \u2208 [[a, b]], HasDerivAt q (D t - P t * q t) t) (hD : IntervalIntegrable (fun t => D t / q t) volume a b)\n  (hP : IntervalIntegrable P volume a b) : \u222b (t : \u211d) in a..b, P t = Real.log (q a / q b) + \u222b (t : \u211d) in a..b, D t / q t\nGrossWork.gross_work_accounting_of_continuous {q D P : \u211d \u2192 \u211d} {a b : \u211d} (hq : \u2200 t \u2208 [[a, b]], 0 < q t)\n  (hdyn : \u2200 t \u2208 [[a, b]], HasDerivAt q (D t - P t * q t) t) (hD : ContinuousOn D [[a, b]])\n  (hP : ContinuousOn P [[a, b]]) : \u222b (t : \u211d) in a..b, P t = Real.log (q a / q b) + \u222b (t : \u211d) in a..b, D t / q t\nGrossWork.no_reopening_reduction {q P : \u211d \u2192 \u211d} {a b : \u211d} (hq : \u2200 t \u2208 [[a, b]], 0 < q t)\n  (hdyn : \u2200 t \u2208 [[a, b]], HasDerivAt q (-P t * q t) t) (hP : IntervalIntegrable P volume a b) :\n  \u222b (t : \u211d) in a..b, P t = Real.log (q a / q b)\nGrossWork.density_mul_gross_removal {q P : \u211d} (hq : q \u2260 0) : 1 / q * (P * q) = P\nGrossWork.outward_motion_positive_work_witness (t : \u211d) :\n  0 < Real.exp t \u2227\n    HasDerivAt (fun s => Real.exp s) (2 * Real.exp t - 1 * Real.exp t) t \u2227 0 < 1 \u2227 0 < 2 * Real.exp t - 1 * Real.exp t\nGrossWork.outward_witness_accounting :\n  \u222b (_t : \u211d) in 0..1, 1 = Real.log (Real.exp 0 / Real.exp 1) + \u222b (t : \u211d) in 0..1, 2 * Real.exp t / Real.exp t\nGrossWork.inverse_gap_one_pass_work {\u03b5 : \u211d} (h\u03b5 : 0 < \u03b5) : \u222b (x : \u211d) in \u03b5..1, x\u207b\u00b9 = Real.log (1 / \u03b5)\nGrossWork.inverse_gap_last_mile_diverges : Tendsto (fun \u03b5 => \u222b (x : \u211d) in \u03b5..1, x\u207b\u00b9) (nhdsWithin 0 (Ioi 0)) atTop\n'GrossWork.local_log_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GrossWork.gross_work_accounting' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GrossWork.gross_work_accounting_of_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GrossWork.no_reopening_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GrossWork.density_mul_gross_removal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GrossWork.outward_motion_positive_work_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GrossWork.outward_witness_accounting' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GrossWork.inverse_gap_one_pass_work' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GrossWork.inverse_gap_last_mile_diverges' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

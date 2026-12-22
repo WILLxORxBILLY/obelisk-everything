@@ -1,0 +1,86 @@
+F.F.F.F..E.E..F..
+======================================================================
+ERROR: test_missing_header_field_fails (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/head2/.github/scripts/test_claims_register.py", line 332, in test_missing_header_field_fails
+    (folder / "H-902-bad.md").write_text(HYPOTHESIS.replace("H-900", "H-902").replace("rivals: []\n", ""), encoding="utf-8")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1275, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors) as f:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/n_/jyffj61n7nnfv6zzx3rd8b8w0000gq/T/tmpx6iqa0ne/oversight/obelisk/../experiments/register/hypotheses/H-902-bad.md'
+
+======================================================================
+ERROR: test_record_header_index_links_and_reuse (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/head2/.github/scripts/test_claims_register.py", line 278, in test_record_header_index_links_and_reuse
+    (folder / "H-900-test.md").write_text(HYPOTHESIS, encoding="utf-8")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1275, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors) as f:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/n_/jyffj61n7nnfv6zzx3rd8b8w0000gq/T/tmpqcaa80lm/oversight/obelisk/../experiments/register/hypotheses/H-900-test.md'
+
+======================================================================
+FAIL: test_build_is_deterministic (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/head2/.github/scripts/test_claims_register.py", line 139, in test_build_is_deterministic
+    self.assertEqual(run(self.root, "build")[0], 0)
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_changed_claim_gets_new_id_and_old_id_retires (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/head2/.github/scripts/test_claims_register.py", line 124, in test_changed_claim_gets_new_id_and_old_id_retires
+    self.assertEqual(code, 0, err)
+AssertionError: 1 != 0 : BUILD STOPPED: 27 refused entries (above); theory/CLAIMS.jsonl not written
+
+
+======================================================================
+FAIL: test_cp_proof_status_span_uses_w015_only_for_both_sentences (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/head2/.github/scripts/test_claims_register.py", line 158, in test_cp_proof_status_span_uses_w015_only_for_both_sentences
+    self.assertEqual([(r['statement'], r['approval']['key']) for r in actual], expected)
+AssertionError: Lists differ: [('Th[109 chars].', 'W-026'), ('The circle-segment formula is [207 chars]15')] != [('Th[109 chars].', 'INTERIOR'), ('The circle-segment formula [438 chars]OR')]
+
+First differing element 0:
+('The[60 chars]or the State Law. It is not called compatibility.', 'W-026')
+('The[60 chars]or the State Law. It is not called compatibility.', 'INTERIOR')
+
+Second list contains 1 additional elements.
+First extra element 2:
+('The meaning of the 45° angles remains open. Each application declares content identity across records. The outer state space still contains the cone. A remains the apex and is not computed from the expressions.', 'INTERIOR')
+
+Diff is 724 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_fixture_copy_passes (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/head2/.github/scripts/test_claims_register.py", line 112, in test_fixture_copy_passes
+    self.assertEqual(code, 0, err)
+AssertionError: 1 != 0 : theory/CLAIMS.jsonl is stale: run python3 .github/scripts/claims_register.py build
+
+
+======================================================================
+FAIL: test_session_rulings_approve_reject_revise (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/head2/.github/scripts/test_claims_register.py", line 309, in test_session_rulings_approve_reject_revise
+    self.assertEqual(code, 0, err)
+AssertionError: 1 != 0 : BUILD STOPPED: 27 refused entries (above); theory/CLAIMS.jsonl not written
+
+
+----------------------------------------------------------------------
+Ran 17 tests in 3.185s
+
+FAILED (failures=5, errors=2)

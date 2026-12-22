@@ -1,0 +1,33 @@
+{
+  "author": "claude",
+  "body": "Agent-written (session e13cf057, 2026-11-12), second record of the sequence proposed under tracker #182, on Will's typed direction (ledger dec-20261112-promote-2am-results-to-formal-records). From the thought-experiment session's entry 1 and its hand-off brief (A1 to A4; branch at 05d82a34, not merged), checked there in exact fractions at N = 6, 10, 14 and rerun by this session: on the cone's lattice of places, a surface that tells down-arrivals from across-arrivals receives the two readings of a pattern; the patterns it cannot see are exactly the span of the unit-square patterns (+, -, +, - round a little square), which are independent, (N - 1)(N - 2)/2 of them, so it sees 2N - 1 things; if arrivals simply add it sees N things at every split, and so does even smearing; the links of the lattice have as many independent loops as there are unit squares; a circulation round one unit square leaves the level pattern settled and acts on that square's own pattern as minus twice its rate. C-055 item 23 already proves that the unit-square rule on this grid holds exactly for the two-profile fields; the kernel and its dimension are new. These are consequences of each case of an open item of Will's (whether arrivals add, J6); no case is chosen. Candidate encoding; adopts nothing.\n\nDone when: the module builds with no gaps and only the three standard axioms, the results are in conjecture record C-069 with their limits, and all of it is independently reviewed.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794505353000,
+  "labels": [
+    "theory",
+    "lean",
+    "for-will"
+  ],
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-12 (session e13cf057; alpha-trion for the Lean). Obelisk/LandingKernel.lean outside the core build, 234 declarations by scan (87 named), no gaps, three standard axioms, no native_decide, rebuilt by the session. Record theory/conjectures/C-069; C-055's limit, the J6 row and a new J6a row, the mapping, the panel brief and STATUS updated. Commits 3d562b6e (brief), 2b5b00ed, dc623ba6, f91c8dd5 on claude/session-e13cf057-20261111. check_proofs.py FAILED on a clean archive of 2b5b00ed and dc623ba6 (two decidability instances listed in the axiom report had no name in the source); fixed in f91c8dd5 by naming them, module rebuilt, axiom report output unchanged, and the check passes on a clean archive of f91c8dd5. Proved: both readings of every unit-square pattern are zero; the unit-square patterns are independent, (n - 1)(n - 2)/2 of them; the patterns with both readings zero are exactly their span, so the two readings register 2n - 1 things, the only relation being equal totals; the weightings that vanish on every unseen pattern are exactly a down profile plus an across profile (through C-055 item 23); if arrivals add, at any split and with either weighting, n things; even smearing, n things; n(n - 1) links and links + 1 = places + unit squares; a circulation round one unit square leaves a level pattern unchanged and multiplies the square's pattern by -2c. Not proved: that the square circulations span the conserving link flows; the half-weighted version of the readings. Whether arrivals add is Will's open item: both cases stated, neither chosen. Not run: independent review (requested).",
+  "note_reviewed": "REVIEWED 2026-11-12 by starscream at 2b5b00ed and f91c8dd5: pass with changes, findings 193 to 197. Corrected in c0adee7a. RECHECKED 2026-11-12 at c0adee7a: pass, findings 193 to 197 and note 198 closed, nothing unproved introduced. records/runs/20261111-formal-edition/review.md.",
+  "note_started": "STARTED 2026-11-12 by session e13cf057 (alpha-trion as subagent). Brief committed in 3d562b6e.",
+  "num": 184,
+  "owner": "alpha-trion (for session e13cf057)",
+  "priority": "p1",
+  "refs": [
+    "#182",
+    "#171",
+    "theory/conjectures/C-055",
+    "theory/conjectures/C-043",
+    "theory/conjectures/C-057",
+    "theory/conjectures/C-050",
+    "records/runs/20261112-landing-kernel/",
+    "claude/thought-experiments-5ad750 at 05d82a34 (HANDOFF.md A1 to A4)"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "What the landing keeps and what it destroys: the kernel is the span of the unit squares (Lean)",
+  "updatedAt": 1794514876369
+}

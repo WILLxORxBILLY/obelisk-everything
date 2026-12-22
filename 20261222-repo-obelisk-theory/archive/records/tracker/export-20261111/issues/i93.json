@@ -1,0 +1,28 @@
+{
+  "author": "claude",
+  "body": "#92 step 0 stopped at the blinding check per PROTOCOL.md v1.9 §4.1 (no draw made). The side-AUC gate was inherited from the reader protocol, whose question compared sides; the direction check compares a writer's own essays in date order, so a constant per-writer style offset cancels in every step, while a style signal that drifts with date within a run could fake motion. Task (quintus-prime; desk-only, no reader call): write amendment v2.0 to PROTOCOL.md §4.1: keep the frozen blinding plus F1; report the side AUC as a disclosed leftover (not a gate for this check) with the reason; define the gate this check needs: for each writer's run, the format-only classifier's score per essay (the same features the check used, computed on the blinded text) and its step-by-step signs along the run; the pooled test that the format score's steps are not directional (declare the statistic and threshold, e.g. the same sign test and ceiling the direction check itself uses, so a format drift strong enough to produce a verdict would fail it); and a per-run report; all defined and committed BEFORE ratchet computes it; what each outcome means (pass: draws proceed; fail: stop, report to Will). Also state the alternative routes considered and why not taken (heavier normalisation alters the text the reader scores; accepting the side signal unmeasured). Starscream reviews the amendment before it is computed. Run folder records/runs/20261028-first-real-check/ (AMENDMENT-v2.0 section in PROTOCOL.md; predictions93.md).\n\nDone when: the amendment is reviewed and committed, #92 computes the frozen check and the outcome is recorded; head merges on Will's word.",
+  "branch": "claude/obelisk-head-2-a53011",
+  "comments": 0,
+  "createdAt": 1793580000000,
+  "id": "i93",
+  "labels": [
+    "protocol",
+    "in-force"
+  ],
+  "note": "2026-10-28 11h: opened by the head [head's judgement: the stop stands; the gate is re-derived for this check's threat model rather than waived]. STARTED (quintus-prime).",
+  "note2": "2026-10-28 13h: Amendment v2.0 written (quintus-prime), reviewed (starscream, PASS WITH CHANGES, 7 findings; the three-test gate on the combined score, comma rate and sentence-start rate; the churn branch kept as able to fake an AGAINST not a WITH), errata v2.1 applied, RECHECK pass with two text fixes, applied by the head; committed IN FORCE with the exact in-force line and the guard's test spelled out. Will was given the plain-words paragraph's substance and told he may reverse. Predictions: pass 40-75% (coin flip); the comma rate decides. Next: #92 computes the gate once under --word <the in-force commit>; pass -> draws, reader gate, reads; fail -> stop and report to Will.",
+  "note3": "2026-10-28 14h: the format gate ran once (after an identity stop on a typo'd pin, corrected at 549f3ea, and one crash with no score, fixed and tested): PASS. D1 NO COUNT both ways; D2 UNDECIDED both ways (its larger count 8 against a fail at 13 or 12); D3 UNDECIDED both ways; no qualifier, no warning; predictions scored (R2's variation ratio just below its range). Committed at aa73c72. The draws and the reader gate proceed under #92.",
+  "note4": "2026-10-28: CLOSED with merge 2: main ca300ff -> 13afad7 on W-048.",
+  "num": 93,
+  "owner": "quintus-prime",
+  "priority": "p0",
+  "refs": [
+    "#92",
+    "#91",
+    "#5"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Blinding for the direction check: the reader protocol's side-AUC gate failed twice on the fetched paragraphs (0.73, 0.65; pass 0.60; the residual is comma rate and sentence length); a protocol amendment defining the check this test actually needs (date-correlated style drift within a writer's run) with its threshold frozen before it is computed, reviewed, then computed by #92; stop if it fails",
+  "updatedAt": 1793588000000
+}

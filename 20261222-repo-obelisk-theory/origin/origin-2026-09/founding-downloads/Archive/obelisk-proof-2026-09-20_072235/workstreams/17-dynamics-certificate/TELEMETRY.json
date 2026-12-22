@@ -1,0 +1,103 @@
+{
+  "workstream": "17-dynamics-certificate",
+  "observed_start": "2026-09-20T08:12:49-05:00",
+  "observed_end": null,
+  "observed_end_note": "Unavailable: no end-time command was run after execution policy blocked the convenience-wrapper invocation.",
+  "budget": {
+    "type": "instruction-level wall-clock and soft token target",
+    "wall_clock_minutes": 110,
+    "diagnostic_cutoff_minutes": 85,
+    "soft_token_target": 80000,
+    "provider_enforced": false,
+    "diagnostic_trigger": "Execution policy blocked chmod-plus-wrapper invocation after the direct kernel compile had already succeeded; speculative unique-turn work was stopped and exact open obligations were recorded."
+  },
+  "token_counts": {
+    "input": null,
+    "output": null,
+    "reason": "Token counters were not exposed."
+  },
+  "toolchain": {
+    "lean": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/07-formal/toolchain/lean-4.34.0-darwin_aarch64/bin",
+    "mathlib_project": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/mathlib4"
+  },
+  "commands": [
+    {
+      "purpose": "initial certificate compile",
+      "command": "lake env lean /absolute/path/DynamicsCertificate.lean",
+      "exit": 1,
+      "result": "API/elaboration errors diagnosed"
+    },
+    {
+      "purpose": "second certificate compile",
+      "command": "lake env lean /absolute/path/DynamicsCertificate.lean",
+      "exit": 1,
+      "result": "single integrating-factor cancellation proof remained"
+    },
+    {
+      "purpose": "API query compile (initial exploratory version)",
+      "command": "lake env lean /absolute/path/APIQueries.lean",
+      "exit": 1,
+      "result": "identified current multiplication-order API signatures; exploratory unknown names removed from source"
+    },
+    {
+      "purpose": "third certificate compile",
+      "command": "lake env lean /absolute/path/DynamicsCertificate.lean",
+      "exit": 1,
+      "result": "single product reassociation rewrite remained"
+    },
+    {
+      "purpose": "final direct kernel verification",
+      "command": "PATH=<pinned Lean bin>:$PATH lake env lean /Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/17-dynamics-certificate/DynamicsCertificate.lean",
+      "exit": 0,
+      "result": "all four general theorems and both witnesses compiled; axiom reports contain only propext, Classical.choice, Quot.sound"
+    },
+    {
+      "purpose": "convenience-wrapper verification",
+      "command": "chmod +x verify.py && ./verify.py > VERIFIER_OUTPUT.txt",
+      "exit": null,
+      "result": "blocked by execution policy before execution; not retried"
+    }
+  ],
+  "artifacts_written": [
+    "workstreams/17-dynamics-certificate/DynamicsCertificate.lean",
+    "workstreams/17-dynamics-certificate/APIQueries.lean",
+    "workstreams/17-dynamics-certificate/verify.py",
+    "workstreams/17-dynamics-certificate/VERIFIER_OUTPUT.txt",
+    "workstreams/17-dynamics-certificate/API_QUERY_OUTPUT.txt",
+    "workstreams/17-dynamics-certificate/REPORT.md",
+    "workstreams/17-dynamics-certificate/TELEMETRY.json"
+  ],
+  "proof_obligations": {
+    "proved": [
+      "Global-Lipschitz autonomous equilibrium rigidity via Mathlib ODE uniqueness",
+      "No finite critical point for a nonstationary globally-Lipschitz autonomous scalar solution",
+      "No ordered negative-to-positive autonomous velocity reversal",
+      "Differentiable integrating-factor lower bound and strict positive-gap barrier",
+      "Nonstationary exponential autonomous witness",
+      "Sharp exponential-decay barrier witness"
+    ],
+    "refuted": [],
+    "open": [
+      "Upgrade global Lipschitz to the prose theorem's local Lipschitz scope",
+      "Upgrade pointwise differentiability/explicit antiderivative to absolutely continuous q, a.e. inequality, locally integrable k",
+      "General unique-turn criterion from all critical points strict minima plus larger future limit",
+      "Full Theorem 8 global existence, asymptotics, and allocation-model unique turn",
+      "Separately packaged symmetric velocity-sign constancy theorem"
+    ]
+  },
+  "blockers": [
+    "Convenience wrapper was not executed because its chmod-plus-run command was denied by execution policy.",
+    "No exposed token telemetry.",
+    "Unique-turn theorem was left open rather than replaced by a target-like sign-crossing assumption or preselected trajectory."
+  ],
+  "verification": {
+    "direct_kernel_compile_exit": 0,
+    "source_axiom_dependencies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "custom_axioms": false,
+    "wrapper_executed": false
+  }
+}

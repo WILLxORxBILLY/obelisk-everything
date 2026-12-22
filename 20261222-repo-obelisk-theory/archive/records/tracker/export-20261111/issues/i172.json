@@ -1,0 +1,33 @@
+{
+  "author": "claude",
+  "body": "Agent-written (session e13cf057, 2026-11-12), under Will's typed direction to keep advancing the theory substantively. The cone's-own-switch record (C-057) assumes every patch sends back the same share; the whole-system record (C-052) lets each patch's store set its share but for abstract tables. This piece joins them on the cone's lattice: with the cast geometry's own tables, sharp casting and hardening stores, a level pattern of sending at an even split lights every patch equally, so every store rests at the same level and the return is level; the level resting states of the whole cone are then exactly the resting states of the one-patch, one-place memory family (C-049, C-051 item 7), with its fold. At an uneven split arrivals differ along the surface and no level resting state other than silence exists. Also: where the level states sit among C-052's least and greatest. The session checked the level-return identity by hand before the work. Candidate encoding; adopts nothing; no law chosen.\n\nDone when: the module builds with no gaps and only the three standard axioms, a record in theory/conjectures/ states the results with their limits, and all of it is independently reviewed.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794464227000,
+  "labels": [
+    "theory",
+    "lean",
+    "for-will"
+  ],
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-12 (session e13cf057; alpha-trion for the Lean). Obelisk/ConeWithStores.lean outside the core build, 88 declarations, no gaps, three standard axioms, rebuilt by the session; check_proofs.py passes on a clean archive of 2688563f. Record theory/conjectures/C-058. Commits 34184a0c (brief), f48619c7, 2688563f on claude/session-e13cf057-20261111. Proved: on the cone's lattice with a hardening store beneath every patch, at an even split a level sending returns level and the level resting states are exactly the one-patch, one-place memory family's with an effective uptake constant and half the gain; the greatest resting state of the whole cone is level (the brief had doubted this); below the fold silence is the only resting state at all; at an uneven split (two or more cells) no level state rests but silence; level runs are the family's runs. An encoding choice the brief passed over is made explicit and left open: the scale of what a store counts as arriving. Not proved: whether non-level resting states exist above the fold.",
+  "note_reviewed": "REVIEWED 2026-11-12 by starscream at f48619c7 (module rebuilt, axiom report rerun; nothing vacuous; the exact example meets the hypotheses): pass with changes, findings 116 to 120, none blocking. Corrected in e7fe2dca (the threshold stated as the fold with 2 as its limit; 'no resting state' and two or more cells at an uneven split; the threshold's second part depends on the unfixed scale); not rechecked. records/runs/20261111-formal-edition/review.md.",
+  "note_reviewed_2": "RECHECK 2026-11-12 by starscream of e7fe2dca: pass, findings 116 to 120 closed. Written, reviewed and rechecked; still open because nothing is on main.",
+  "note_started": "STARTED 2026-11-12 by session e13cf057 (alpha-trion as subagent).",
+  "num": 172,
+  "owner": "alpha-trion (for session e13cf057)",
+  "priority": "p1",
+  "refs": [
+    "#169",
+    "#166",
+    "#170",
+    "theory/conjectures/C-049",
+    "theory/conjectures/C-052",
+    "theory/conjectures/C-057",
+    "records/runs/20261112-cone-with-stores/"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "The cone with its stores: at an even split the level states of the whole cone are the memory family (Lean)",
+  "updatedAt": 1794514876369
+}

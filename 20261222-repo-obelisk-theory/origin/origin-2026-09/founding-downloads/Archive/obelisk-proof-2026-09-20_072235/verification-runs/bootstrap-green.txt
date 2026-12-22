@@ -1,0 +1,127 @@
+/Users/founder/exports/obelisk-proof-2026-09-20_072235-reproduction/workstreams/12-real-analysis-certificate/toolchain/lean-4.34.0-darwin_aarch64/bin/lean: OK
+HEAD is now at 5ed2965256 chore: bump toolchain to v4.34.0 (#43798)
+info: leanprover-community/plausible: checking out revision 'e50948299c4dc4a4c21b1c34b6a6a4fddc19f912'
+info: leanprover-community/LeanSearchClient: checking out revision '95e037bfdc31d3916ac615446847fb01960e2719'
+info: leanprover-community/importGraph: checking out revision 'f8e94c24111148c9ad1b866212a6e1a0fabb5e76'
+info: leanprover-community/proofwidgets: checking out revision '4c70ac059693669e5756e32a7a94b57ee1e99dc5'
+info: leanprover-community/aesop: checking out revision '75d936c7af167cc93fac0d31237682fc2204591d'
+info: leanprover-community/Qq: checking out revision '786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334'
+info: leanprover-community/batteries: checking out revision 'ed9b316aabe389fec1ef43c3326ab48c7e59be42'
+warning: toolchain not updated; multiple toolchain candidates:
+  leanprover/lean4:v4.34.0
+    from mathlib (fixed toolchain)
+  leanprover/lean4:v4.35.0-rc2
+    from plausible
+  leanprover/lean4:v4.35.0-rc2
+    from LeanSearchClient
+  leanprover/lean4:v4.35.0-rc2
+    from importGraph
+  leanprover/lean4:v4.35.0-rc2
+    from proofwidgets
+  leanprover/lean4:v4.35.0-rc2
+    from aesop
+  leanprover/lean4:v4.35.0-rc2
+    from Qq
+  leanprover/lean4:v4.35.0-rc2
+    from batteries
+info: Cli: checking out revision '2842b9871b04862f944c032e34052cb9448ccb71'
+info: mathlib: running post-update hooks
+Previous HEAD position was e509482 chore: bump toolchain to v4.35.0-rc2 (#102)
+HEAD is now at 118aa17 chore: bump toolchain to v4.34.0 (#100)
+pinned plausible 118aa17ee84656b8bd727fef7c458ee8c833385c
+Previous HEAD position was 95e037b chore: bump toolchain to v4.35.0-rc2 (#41)
+HEAD is now at ddf04cf chore: bump toolchain to v4.34.0 (#39)
+pinned LeanSearchClient ddf04cf3949fa556442341e87d47f9f6e6074707
+Previous HEAD position was f8e94c2 doc: adjust wording (#154)
+HEAD is now at e928b72 chore: bump toolchain to v4.34.0 (#151)
+pinned importGraph e928b72544873815af278d38681b31c0293588e3
+Previous HEAD position was 4c70ac0 chore: bump toolchain to v4.35.0-rc2 (#196)
+HEAD is now at 106ff4f chore: bump toolchain to v4.34.0 (#194)
+pinned proofwidgets 106ff4fafc74ef4ac99d81dbf3ab399118f497a5
+Previous HEAD position was 75d936c chore: bump toolchain to v4.35.0-rc2 (#348)
+HEAD is now at 355695d chore: bump toolchain to v4.34.0 (#345)
+pinned aesop 355695d523e41d0554926416cba2a2b3544fbbc9
+Previous HEAD position was 786b7ac chore: bump toolchain to v4.35.0-rc2 (#162)
+HEAD is now at 6a489d9 chore: bump toolchain to v4.34.0 (#160)
+pinned Qq 6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259
+Previous HEAD position was ed9b316a chore: bump toolchain to v4.35.0-rc2 (#1969)
+HEAD is now at f2effa3d chore: bump toolchain to v4.34.0 (#1964)
+pinned batteries f2effa3d803fda822b1f97b806c47cf2adfbcbc2
+Previous HEAD position was 2842b98 chore: bump toolchain to v4.35.0-rc2 (#99)
+HEAD is now at e92c9f1 chore: bump toolchain to v4.34.0 (#97)
+pinned Cli e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 2 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+Downloaded: 0 file(s) [attempted 1/2 = 50%, 0 KB/s], Decompressed: 0[KDownloaded: 0 file(s) [attempted 2/2 = 100%, 0 KB/s], Decompressed: 0[K
+Attempting to download 2 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4
+Downloaded: 0 file(s) [attempted 1/2 = 50%, 1 KB/s], Decompressed: 0[KDownloaded: 0 file(s) [attempted 2/2 = 100%, 1 KB/s], Decompressed: 0[K
+Warning: some files were not found in the cache.
+This usually means that your local checkout of mathlib4 has diverged from upstream.
+
+  * If you push your commits to a PR to the mathlib4 repository
+    (use a draft PR if it is not ready for review),
+    then CI will build the oleans and they will be available later.
+  * If you have already opened a PR, this may mean
+    the CI build has failed part-way through building.
+Decompressed 0 file(s)
+Already decompressed 8906 file(s)
+Build completed successfully (8923 jobs).
+/Users/founder/exports/obelisk-proof-2026-09-20_072235-reproduction/workstreams/12-real-analysis-certificate/toolchain/lean-4.34.0-darwin_aarch64/bin/lean: OK
+Lean (version 4.34.0, arm64-apple-darwin24.6.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+/Users/founder/exports/obelisk-proof-2026-09-20_072235-reproduction/workstreams/12-real-analysis-certificate/Certificate.lean:26:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/founder/exports/obelisk-proof-2026-09-20_072235-reproduction/workstreams/12-real-analysis-certificate/Certificate.lean:39:50: warning: Variable name `hq0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hq0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/founder/exports/obelisk-proof-2026-09-20_072235-reproduction/workstreams/12-real-analysis-certificate/Certificate.lean:41:41: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [requiredCost, gap, Real.exp_neg, div_eq_mul_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/founder/exports/obelisk-proof-2026-09-20_072235-reproduction/workstreams/12-real-analysis-certificate/Certificate.lean:54:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/founder/exports/obelisk-proof-2026-09-20_072235-reproduction/workstreams/12-real-analysis-certificate/Certificate.lean:76:2: warning: Try `simp at hone` instead of `simpa using hone`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/founder/exports/obelisk-proof-2026-09-20_072235-reproduction/workstreams/12-real-analysis-certificate/Certificate.lean:94:38: warning: Variable name `hp0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+@gap_pos : ∀ {q0 k : ℝ}, 0 < q0 → ∀ (t : ℝ), 0 < gap q0 k t
+gap_hasDerivAt : ∀ (q0 k t : ℝ), HasDerivAt (gap q0 k) (-k * gap q0 k t) t
+@gap_tendsto_zero : ∀ {q0 k : ℝ}, 0 < k → Tendsto (gap q0 k) atTop (𝓝 0)
+requiredCost_gap_identity : ∀ (c q0 k t : ℝ), q0 ≠ 0 → requiredCost c (gap q0 k t) = c / q0 * Real.exp (k * t)
+requiredCost_gap_hasDerivAt : ∀ (c q0 k t : ℝ),
+  q0 ≠ 0 → HasDerivAt (fun s => requiredCost c (gap q0 k s)) (k * requiredCost c (gap q0 k t)) t
+gap_integrableOn_Ioi : ∀ (q0 a : ℝ) {k : ℝ}, 0 < k → IntegrableOn (gap q0 k) (Ioi a) volume
+@exp_growth_not_integrableOn_Ioi : ∀ {k : ℝ}, 0 < k → ¬IntegrableOn (fun t => Real.exp (k * t)) (Ioi 0) volume
+@bayes_odds_identity : ∀ {p sensitivity falsePositive : ℝ},
+  0 < p →
+    p < 1 →
+      0 < sensitivity →
+        0 < falsePositive →
+          have posterior := p * sensitivity / (p * sensitivity + (1 - p) * falsePositive);
+          posterior / (1 - posterior) = p / (1 - p) * (sensitivity / falsePositive)
+@odds_threshold_iff : ∀ {p τ : ℝ}, 0 ≤ p → p < 1 → 0 ≤ τ → (τ ≤ p / (1 - p) ↔ τ / (1 + τ) ≤ p)
+@ae_subset_iff_all_inter_measure_le : ∀ {α : Type u_1} [inst : MeasurableSpace α] (μ : Measure α) (s t : Set α),
+  s ≤ᵐ[μ] t ↔ ∀ (u : Set α), μ (u ∩ s) ≤ μ (u ∩ t)
+'ObeliskContinuous.gap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.gap_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.gap_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.requiredCost_gap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.requiredCost_gap_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.gap_integrableOn_Ioi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.exp_growth_not_integrableOn_Ioi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.bayes_odds_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.odds_threshold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskContinuous.ae_subset_iff_all_inter_measure_le' depends on axioms: [propext, Classical.choice, Quot.sound]

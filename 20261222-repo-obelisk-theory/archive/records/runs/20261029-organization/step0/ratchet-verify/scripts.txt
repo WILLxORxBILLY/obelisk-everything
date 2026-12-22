@@ -1,0 +1,1303 @@
+# tracker #104 step 0 (ratchet): verification output for SETUP.md, 2026-10-29
+2026-10-29T19:52:34Z
+............F..............................................F.F. [ 46%]
+FFFFFFFFFFFFFFFFF..............................................F........      [100%]
+=================================== FAILURES ===================================
+_______ LocalCheckTests.test_register_suite_accepts_only_pinned_outcomes _______
+
+self = <test_check_all.LocalCheckTests testMethod=test_register_suite_accepts_only_pinned_outcomes>
+
+    def test_register_suite_accepts_only_pinned_outcomes(self):
+        folder, tree = self.write_register_fixture()
+        status, log = self.run_register("reg-pinned", folder)
+        self.assertEqual(status, "pass", log)
+        self.assertIn("3 run, 1 passed, 1 known failures, 1 known external errors", log)
+        self.write_register_fixture(known="reworded")
+        self.assertEqual(self.run_register("reg-message-changed", folder)[0], "fail")
+        self.write_register_fixture(snap="fail")
+        self.assertEqual(self.run_register("reg-new-failure", folder)[0], "fail")
+        self.write_register_fixture(snap="subtest")
+        status, log = self.run_register("reg-subtest", folder)
+        self.assertEqual(status, "fail", log)
+        self.assertIn("UNEXPECTED: failure test_fixreg.Snap.test_snap (case=1)", log)
+        # #62 review F1: a pin test renamed away (its class still runs another test) fails the lane.
+        self.write_register_fixture(renamed=True)
+        status, log = self.run_register("reg-pin-renamed", folder)
+        self.assertEqual(status, "fail", log)
+        self.assertIn("UNEXPECTED: missing test_fixreg.Snap.test_snap -- 'required pin test did not run'", log)
+        # The class still ran a test, so the class-level guard alone would have let this pass.
+        self.assertNotIn("UNEXPECTED: missing test_fixreg.Snap --", log)
+>       self.assertIn("test_other (test_fixreg.Snap) ... ok", log)
+E       AssertionError: 'test_other (test_fixreg.Snap) ... ok' not found in 'cwd: /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468\ncommand: ["/Users/agent/.venvs/obelisk/bin/python", "-I", "-B", "-c", "\\nimport json, pathlib, sys, unittest\\nfolder, pattern, config = sys.argv[1], sys.argv[2], json.loads(sys.argv[3])\\nsuite = unittest.defaultTestLoader.discover(folder, pattern=pattern)\\noutcomes = {}\\nclass Result(unittest.TextTestResult):\\n    def addSuccess(self, test):\\n        super().addSuccess(test); outcomes[test.id()] = (\'pass\', None)\\n    def addFailure(self, test, err):\\n        super().addFailure(test, err); outcomes[test.id()] = (\'failure\', f\'{err[0].__name__}: {err[1]}\')\\n    def addError(self, test, err):\\n        super().addError(test, err); outcomes[test.id()] = (\'error\', f\'{err[0].__name__}: {err[1]}\')\\n    def addSkip(self, test, reason):\\n        super().addSkip(test, reason); outcomes[test.id()] = (\'skip\', reason)\\n    def addExpectedFailure(self, test, err):\\n        super().addExpectedFailure(test, err); outcomes[test.id()] = (\'expected-failure\', None)\\n    def addUnexpectedSuccess(self, test):\\n        super().addUnexpectedSuccess(test); outcomes[test.id()] = (\'unexpected-success\', None)\\n    def addSubTest(self, test, subtest, err):\\n        # A failing subtest suppresses its parent\'s addSuccess; record it under its own id (never a known name).\\n        super().addSubTest(test, subtest, err)\\n        if err is not None:\\n            kind = \'failure\' if issubclass(err[0], test.failureException) else \'error\'\\n            outcomes[subtest.id()] = (kind, f\'{err[0].__name__}: {err[1]}\')\\nresult = unittest.TextTestRunner(verbosity=2, resultclass=Result).run(suite)\\ncounted = sum(1 for kind, _ in outcomes.values() if kind in (\'failure\', \'error\'))\\nif counted != len(result.failures) + len(result.errors):\\n    print(\'UNEXPECTED: failures and errors not all attributed:\', counted, len(result.failures), len(result.errors))\\n    sys.exit(1)\\ntree = (pathlib.Path(folder).resolve().parents[1] / config[\'external_tree\'])\\ntree_absent = not tree.exists()\\nexternal_text = \'FileNotFoundError: \' + str(FileNotFoundError(2, \'No such file or directory\', str(tree)))\\nknown, external, unexpected, recovered = [], [], [], []\\nfor name, (kind, text) in sorted(outcomes.items()):\\n    if kind == \'pass\':\\n        if name in config[\'known_failures\'] or name in config[\'known_external_errors\']:\\n            recovered.append(name)\\n    elif kind == \'failure\' and config[\'known_failures\'].get(name) == text:\\n        known.append(name)\\n    elif kind == \'error\' and tree_absent and name in config[\'known_external_errors\'] and text == external_text:\\n        external.append(name)\\n    else:\\n        unexpected.append((name, kind, text))\\nfor cls in config[\'required_classes\']:\\n    ran = [n for n in outcomes if n.rsplit(\'.\', 1)[0] == cls]\\n    if not ran:\\n        unexpected.append((cls, \'missing\', \'required class ran no tests\'))\\nfor name in config.get(\'required_tests\', []):  # a non-pass outcome is already unexpected above\\n    if name not in outcomes:\\n        unexpected.append((name, \'missing\', \'required pin test did not run\'))\\nmissing = sorted(set(config[\'known_failures\']) - set(outcomes)) + sorted(set(config[\'known_external_errors\']) - set(outcomes))\\npassed = sum(1 for kind, _ in outcomes.values() if kind == \'pass\')\\nprint(f\'register tests: {len(outcomes)} run, {passed} passed, {len(known)} known failures, \'\\n      f\'{len(external)} known external errors ({config[\\"external_tree\\"]} absent: {tree_absent}), \'\\n      f\'{len(unexpected)} unexpected\')\\nfor name in recovered: print(\'NOTE: known failure now passes:\', name)\\nfor name in missing: print(\'NOTE: known failure no longer exists:\', name)\\nfor name, kind, text in unexpected: print(\'UNEXPECTED:\', kind, name, \'--\', repr(text))\\nsys.exit(0 if passed and not unexpected else 1)\\n", "/private/var/folders/n_/jyffj61n7nnfv6zzx3rd8b8w0000gq/T/tmpmt02om5u/repo/.github/scripts", "test_fixreg.py", "{\\"known_failures\\": {\\"test_fixreg.Repo.test_known\\": \\"AssertionError: False is not true : known\\"}, \\"external_tree\\": \\"../absent-tree\\", \\"known_external_errors\\": [\\"test_fixreg.Ext.test_ext\\"], \\"required_classes\\": [\\"test_fixreg.Snap\\"], \\"required_tests\\": [\\"test_fixreg.Snap.test_snap\\"]}"]\ntest_ext (test_fixreg.Ext.test_ext) ... ERROR\ntest_known (test_fixreg.Repo.test_known) ... FAIL\ntest_other (test_fixreg.Snap.test_other) ... ok\n\n======================================================================\nERROR: test_ext (test_fixreg.Ext.test_ext)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File "/private/var/folders/n_/jyffj61n7nnfv6zzx3rd8b8w0000gq/T/tmpmt02om5u/repo/.github/scripts/test_fixreg.py", line 5, in setUp\n    def setUp(self): raise FileNotFoundError(2, \'No such file or directory\', \'/private/var/folders/n_/jyffj61n7nnfv6zzx3rd8b8w0000gq/T/tmpmt02om5u/repo/../absent-tree\')\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: \'/private/var/folders/n_/jyffj61n7nnfv6zzx3rd8b8w0000gq/T/tmpmt02om5u/repo/../absent-tree\'\n\n======================================================================\nFAIL: test_known (test_fixreg.Repo.test_known)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File "/private/var/folders/n_/jyffj61n7nnfv6zzx3rd8b8w0000gq/T/tmpmt02om5u/repo/.github/scripts/test_fixreg.py", line 3, in test_known\n    def test_known(self): self.assertTrue(False, \'known\')\n                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\nAssertionError: False is not true : known\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nFAILED (failures=1, errors=1)\nregister tests: 3 run, 1 passed, 1 known failures, 1 known external errors (../absent-tree absent: True), 1 unexpected\nUNEXPECTED: missing test_fixreg.Snap.test_snap -- \'required pin test did not run\'\n\nstatus: fail; exit_code: 1; reason: see log\n'
+
+.github/scripts/test_check_all.py:188: AssertionError
+__________ RepositoryRegisterTests.test_committed_register_is_current __________
+
+self = <test_claims_register.RepositoryRegisterTests testMethod=test_committed_register_is_current>
+
+    def test_committed_register_is_current(self):
+        code, out, err = run(cr.OBELISK, "check")
+>       self.assertEqual(code, 0, err)
+E       AssertionError: 1 != 0 : theory/CLAIMS.jsonl is stale: run python3 .github/scripts/claims_register.py build
+
+.github/scripts/test_claims_register.py:62: AssertionError
+____ RepositoryRegisterTests.test_every_claim_map_id_has_a_row_or_a_reason _____
+
+self = <test_claims_register.RepositoryRegisterTests testMethod=test_every_claim_map_id_has_a_row_or_a_reason>
+
+    def test_every_claim_map_id_has_a_row_or_a_reason(self):
+        claim_map = json.loads(cr.read(cr.CLAIM_MAP_PATH))
+        bindings = json.loads(cr.read(cr.BINDINGS_PATH))
+        ids = {row["id"] for row in cr.load_register(cr.OBELISK)}
+        for claim in claim_map["claims"]:
+>           self.assertTrue(claim["id"] in ids or "reason" in bindings["claim_map"][claim["id"]], claim["id"])
+E           AssertionError: False is not true : cells
+
+.github/scripts/test_claims_register.py:82: AssertionError
+___________________ FixtureTests.test_build_is_deterministic ___________________
+
+self = <test_claims_register.FixtureTests testMethod=test_build_is_deterministic>
+
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        # Same depth as oversight/obelisk, so ../canonicle stays inside the fixture.
+        self.root = Path(self.directory.name) / "oversight" / "obelisk"
+        for rel in INPUTS:
+            target = self.root / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(cr.OBELISK / rel, target)
+        for rel in RECORD_TREES:
+>           shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+
+.github/scripts/test_claims_register.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register')
+dst = PosixPath('/var/folders/n_/jyffj61n7nnfv6zzx3rd8b8w0000gq/T/tmpwb85x3qa/oversight/obelisk/../experiments/register')
+symlinks = False, ignore = None, copy_function = <function copy2 at 0x10a3581a0>
+ignore_dangling_symlinks = False, dirs_exist_ok = True
+
+    def copytree(src, dst, symlinks=False, ignore=None, copy_function=copy2,
+                 ignore_dangling_symlinks=False, dirs_exist_ok=False):
+        """Recursively copy a directory tree and return the destination directory.
+    
+        If exception(s) occur, an Error is raised with a list of reasons.
+    
+        If the optional symlinks flag is true, symbolic links in the
+        source tree result in symbolic links in the destination tree; if
+        it is false, the contents of the files pointed to by symbolic
+        links are copied. If the file pointed to by the symlink doesn't
+        exist, an exception will be added in the list of errors raised in
+        an Error exception at the end of the copy process.
+    
+        You can set the optional ignore_dangling_symlinks flag to true if you
+        want to silence this exception. Notice that this has no effect on
+        platforms that don't support os.symlink.
+    
+        The optional ignore argument is a callable. If given, it
+        is called with the `src` parameter, which is the directory
+        being visited by copytree(), and `names` which is the list of
+        `src` contents, as returned by os.listdir():
+    
+            callable(src, names) -> ignored_names
+    
+        Since copytree() is called recursively, the callable will be
+        called once for each directory that is copied. It returns a
+        list of names relative to the `src` directory that should
+        not be copied.
+    
+        The optional copy_function argument is a callable that will be used
+        to copy each file. It will be called with the source path and the
+        destination path as arguments. By default, copy2() is used, but any
+        function that supports the same signature (like copy()) can be used.
+    
+        If dirs_exist_ok is false (the default) and `dst` already exists, a
+        `FileExistsError` is raised. If `dirs_exist_ok` is true, the copying
+        operation will continue if it encounters existing directories, and files
+        within the `dst` tree will be overwritten by corresponding files from the
+        `src` tree.
+        """
+        sys.audit("shutil.copytree", src, dst)
+>       with os.scandir(src) as itr:
+             ^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/shutil.py:652: FileNotFoundError
+____________ FixtureTests.test_changed_carrier_makes_register_stale ____________
+
+self = <test_claims_register.FixtureTests testMethod=test_changed_carrier_makes_register_stale>
+
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        # Same depth as oversight/obelisk, so ../canonicle stays inside the fixture.
+        self.root = Path(self.directory.name) / "oversight" / "obelisk"
+        for rel in INPUTS:
+            target = self.root / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(cr.OBELISK / rel, target)
+        for rel in RECORD_TREES:
+>           shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+
+.github/scripts/test_claims_register.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register')
+dst = PosixPath('/var/folders/n_/jyffj61n7nnfv6zzx3rd8b8w0000gq/T/tmp1glfa1bt/oversight/obelisk/../experiments/register')
+symlinks = False, ignore = None, copy_function = <function copy2 at 0x10a3581a0>
+ignore_dangling_symlinks = False, dirs_exist_ok = True
+
+    def copytree(src, dst, symlinks=False, ignore=None, copy_function=copy2,
+                 ignore_dangling_symlinks=False, dirs_exist_ok=False):
+        """Recursively copy a directory tree and return the destination directory.
+    
+        If exception(s) occur, an Error is raised with a list of reasons.
+    
+        If the optional symlinks flag is true, symbolic links in the
+        source tree result in symbolic links in the destination tree; if
+        it is false, the contents of the files pointed to by symbolic
+        links are copied. If the file pointed to by the symlink doesn't
+        exist, an exception will be added in the list of errors raised in
+        an Error exception at the end of the copy process.
+    
+        You can set the optional ignore_dangling_symlinks flag to true if you
+        want to silence this exception. Notice that this has no effect on
+        platforms that don't support os.symlink.
+    
+        The optional ignore argument is a callable. If given, it
+        is called with the `src` parameter, which is the directory
+        being visited by copytree(), and `names` which is the list of
+        `src` contents, as returned by os.listdir():
+    
+            callable(src, names) -> ignored_names
+    
+        Since copytree() is called recursively, the callable will be
+        called once for each directory that is copied. It returns a
+        list of names relative to the `src` directory that should
+        not be copied.
+    
+        The optional copy_function argument is a callable that will be used
+        to copy each file. It will be called with the source path and the
+        destination path as arguments. By default, copy2() is used, but any
+        function that supports the same signature (like copy()) can be used.
+    
+        If dirs_exist_ok is false (the default) and `dst` already exists, a
+        `FileExistsError` is raised. If `dirs_exist_ok` is true, the copying
+        operation will continue if it encounters existing directories, and files
+        within the `dst` tree will be overwritten by corresponding files from the
+        `src` tree.
+        """
+        sys.audit("shutil.copytree", src, dst)
+>       with os.scandir(src) as itr:
+             ^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/shutil.py:652: FileNotFoundError
+________ FixtureTests.test_changed_claim_gets_new_id_and_old_id_retires ________
+
+self = <test_claims_register.FixtureTests testMethod=test_changed_claim_gets_new_id_and_old_id_retires>
+
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        # Same depth as oversight/obelisk, so ../canonicle stays inside the fixture.
+        self.root = Path(self.directory.name) / "oversight" / "obelisk"
+        for rel in INPUTS:
+            target = self.root / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(cr.OBELISK / rel, target)
+        for rel in RECORD_TREES:
+>           shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+
+.github/scripts/test_claims_register.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register')
+dst = PosixPath('/var/folders/n_/jyffj61n7nnfv6zzx3rd8b8w0000gq/T/tmpdi8lew15/oversight/obelisk/../experiments/register')
+symlinks = False, ignore = None, copy_function = <function copy2 at 0x10a3581a0>
+ignore_dangling_symlinks = False, dirs_exist_ok = True
+
+    def copytree(src, dst, symlinks=False, ignore=None, copy_function=copy2,
+                 ignore_dangling_symlinks=False, dirs_exist_ok=False):
+        """Recursively copy a directory tree and return the destination directory.
+    
+        If exception(s) occur, an Error is raised with a list of reasons.
+    
+        If the optional symlinks flag is true, symbolic links in the
+        source tree result in symbolic links in the destination tree; if
+        it is false, the contents of the files pointed to by symbolic
+        links are copied. If the file pointed to by the symlink doesn't
+        exist, an exception will be added in the list of errors raised in
+        an Error exception at the end of the copy process.
+    
+        You can set the optional ignore_dangling_symlinks flag to true if you
+        want to silence this exception. Notice that this has no effect on
+        platforms that don't support os.symlink.
+    
+        The optional ignore argument is a callable. If given, it
+        is called with the `src` parameter, which is the directory
+        being visited by copytree(), and `names` which is the list of
+        `src` contents, as returned by os.listdir():
+    
+            callable(src, names) -> ignored_names
+    
+        Since copytree() is called recursively, the callable will be
+        called once for each directory that is copied. It returns a
+        list of names relative to the `src` directory that should
+        not be copied.
+    
+        The optional copy_function argument is a callable that will be used
+        to copy each file. It will be called with the source path and the
+        destination path as arguments. By default, copy2() is used, but any
+        function that supports the same signature (like copy()) can be used.
+    
+        If dirs_exist_ok is false (the default) and `dst` already exists, a
+        `FileExistsError` is raised. If `dirs_exist_ok` is true, the copying
+        operation will continue if it encounters existing directories, and files
+        within the `dst` tree will be overwritten by corresponding files from the
+        `src` tree.
+        """
+        sys.audit("shutil.copytree", src, dst)
+>       with os.scandir(src) as itr:
+             ^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/shutil.py:652: FileNotFoundError
+_____________ FixtureTests.test_claim_map_id_without_binding_fails _____________
+
+self = <test_claims_register.FixtureTests testMethod=test_claim_map_id_without_binding_fails>
+
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        # Same depth as oversight/obelisk, so ../canonicle stays inside the fixture.
+        self.root = Path(self.directory.name) / "oversight" / "obelisk"
+        for rel in INPUTS:
+            target = self.root / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(cr.OBELISK / rel, target)
+        for rel in RECORD_TREES:
+>           shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+
+.github/scripts/test_claims_register.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register')
+dst = PosixPath('/var/folders/n_/jyffj61n7nnfv6zzx3rd8b8w0000gq/T/tmpuhf_7mev/oversight/obelisk/../experiments/register')
+symlinks = False, ignore = None, copy_function = <function copy2 at 0x10a3581a0>
+ignore_dangling_symlinks = False, dirs_exist_ok = True
+
+    def copytree(src, dst, symlinks=False, ignore=None, copy_function=copy2,
+                 ignore_dangling_symlinks=False, dirs_exist_ok=False):
+        """Recursively copy a directory tree and return the destination directory.
+    
+        If exception(s) occur, an Error is raised with a list of reasons.
+    
+        If the optional symlinks flag is true, symbolic links in the
+        source tree result in symbolic links in the destination tree; if
+        it is false, the contents of the files pointed to by symbolic
+        links are copied. If the file pointed to by the symlink doesn't
+        exist, an exception will be added in the list of errors raised in
+        an Error exception at the end of the copy process.
+    
+        You can set the optional ignore_dangling_symlinks flag to true if you
+        want to silence this exception. Notice that this has no effect on
+        platforms that don't support os.symlink.
+    
+        The optional ignore argument is a callable. If given, it
+        is called with the `src` parameter, which is the directory
+        being visited by copytree(), and `names` which is the list of
+        `src` contents, as returned by os.listdir():
+    
+            callable(src, names) -> ignored_names
+    
+        Since copytree() is called recursively, the callable will be
+        called once for each directory that is copied. It returns a
+        list of names relative to the `src` directory that should
+        not be copied.
+    
+        The optional copy_function argument is a callable that will be used
+        to copy each file. It will be called with the source path and the
+        destination path as arguments. By default, copy2() is used, but any
+        function that supports the same signature (like copy()) can be used.
+    
+        If dirs_exist_ok is false (the default) and `dst` already exists, a
+        `FileExistsError` is raised. If `dirs_exist_ok` is true, the copying
+        operation will continue if it encounters existing directories, and files
+        within the `dst` tree will be overwritten by corresponding files from the
+        `src` tree.
+        """
+        sys.audit("shutil.copytree", src, dst)
+>       with os.scandir(src) as itr:
+             ^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/shutil.py:652: FileNotFoundError
+___ FixtureTests.test_cp_proof_status_span_uses_w015_only_for_both_sentences ___
+
+self = <test_claims_register.FixtureTests testMethod=test_cp_proof_status_span_uses_w015_only_for_both_sentences>
+
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        # Same depth as oversight/obelisk, so ../canonicle stays inside the fixture.
+        self.root = Path(self.directory.name) / "oversight" / "obelisk"
+        for rel in INPUTS:
+            target = self.root / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(cr.OBELISK / rel, target)
+        for rel in RECORD_TREES:
+>           shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+
+.github/scripts/test_claims_register.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register')
+dst = PosixPath('/var/folders/n_/jyffj61n7nnfv6zzx3rd8b8w0000gq/T/tmp3wn6otdk/oversight/obelisk/../experiments/register')
+symlinks = False, ignore = None, copy_function = <function copy2 at 0x10a3581a0>
+ignore_dangling_symlinks = False, dirs_exist_ok = True
+
+    def copytree(src, dst, symlinks=False, ignore=None, copy_function=copy2,
+                 ignore_dangling_symlinks=False, dirs_exist_ok=False):
+        """Recursively copy a directory tree and return the destination directory.
+    
+        If exception(s) occur, an Error is raised with a list of reasons.
+    
+        If the optional symlinks flag is true, symbolic links in the
+        source tree result in symbolic links in the destination tree; if
+        it is false, the contents of the files pointed to by symbolic
+        links are copied. If the file pointed to by the symlink doesn't
+        exist, an exception will be added in the list of errors raised in
+        an Error exception at the end of the copy process.
+    
+        You can set the optional ignore_dangling_symlinks flag to true if you
+        want to silence this exception. Notice that this has no effect on
+        platforms that don't support os.symlink.
+    
+        The optional ignore argument is a callable. If given, it
+        is called with the `src` parameter, which is the directory
+        being visited by copytree(), and `names` which is the list of
+        `src` contents, as returned by os.listdir():
+    
+            callable(src, names) -> ignored_names
+    
+        Since copytree() is called recursively, the callable will be
+        called once for each directory that is copied. It returns a
+        list of names relative to the `src` directory that should
+        not be copied.
+    
+        The optional copy_function argument is a callable that will be used
+        to copy each file. It will be called with the source path and the
+        destination path as arguments. By default, copy2() is used, but any
+        function that supports the same signature (like copy()) can be used.
+    
+        If dirs_exist_ok is false (the default) and `dst` already exists, a
+        `FileExistsError` is raised. If `dirs_exist_ok` is true, the copying
+        operation will continue if it encounters existing directories, and files
+        within the `dst` tree will be overwritten by corresponding files from the
+        `src` tree.
+        """
+        sys.audit("shutil.copytree", src, dst)
+>       with os.scandir(src) as itr:
+             ^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/shutil.py:652: FileNotFoundError
+___ FixtureTests.test_cp_span_carrier_drift_and_duplicate_match_fail_closed ____
+
+self = <test_claims_register.FixtureTests testMethod=test_cp_span_carrier_drift_and_duplicate_match_fail_closed>
+
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        # Same depth as oversight/obelisk, so ../canonicle stays inside the fixture.
+        self.root = Path(self.directory.name) / "oversight" / "obelisk"
+        for rel in INPUTS:
+            target = self.root / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(cr.OBELISK / rel, target)
+        for rel in RECORD_TREES:
+>           shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+
+.github/scripts/test_claims_register.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register')
+dst = PosixPath('/var/folders/n_/jyffj61n7nnfv6zzx3rd8b8w0000gq/T/tmpfptvfvql/oversight/obelisk/../experiments/register')
+symlinks = False, ignore = None, copy_function = <function copy2 at 0x10a3581a0>
+ignore_dangling_symlinks = False, dirs_exist_ok = True
+
+    def copytree(src, dst, symlinks=False, ignore=None, copy_function=copy2,
+                 ignore_dangling_symlinks=False, dirs_exist_ok=False):
+        """Recursively copy a directory tree and return the destination directory.
+    
+        If exception(s) occur, an Error is raised with a list of reasons.
+    
+        If the optional symlinks flag is true, symbolic links in the
+        source tree result in symbolic links in the destination tree; if
+        it is false, the contents of the files pointed to by symbolic
+        links are copied. If the file pointed to by the symlink doesn't
+        exist, an exception will be added in the list of errors raised in
+        an Error exception at the end of the copy process.
+    
+        You can set the optional ignore_dangling_symlinks flag to true if you
+        want to silence this exception. Notice that this has no effect on
+        platforms that don't support os.symlink.
+    
+        The optional ignore argument is a callable. If given, it
+        is called with the `src` parameter, which is the directory
+        being visited by copytree(), and `names` which is the list of
+        `src` contents, as returned by os.listdir():
+    
+            callable(src, names) -> ignored_names
+    
+        Since copytree() is called recursively, the callable will be
+        called once for each directory that is copied. It returns a
+        list of names relative to the `src` directory that should
+        not be copied.
+    
+        The optional copy_function argument is a callable that will be used
+        to copy each file. It will be called with the source path and the
+        destination path as arguments. By default, copy2() is used, but any
+        function that supports the same signature (like copy()) can be used.
+    
+        If dirs_exist_ok is false (the default) and `dst` already exists, a
+        `FileExistsError` is raised. If `dirs_exist_ok` is true, the copying
+        operation will continue if it encounters existing directories, and files
+        within the `dst` tree will be overwritten by corresponding files from the
+        `src` tree.
+        """
+        sys.audit("shutil.copytree", src, dst)
+>       with os.scandir(src) as itr:
+             ^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/shutil.py:652: FileNotFoundError
+____________________ FixtureTests.test_fixture_copy_passes _____________________
+
+self = <test_claims_register.FixtureTests testMethod=test_fixture_copy_passes>
+
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        # Same depth as oversight/obelisk, so ../canonicle stays inside the fixture.
+        self.root = Path(self.directory.name) / "oversight" / "obelisk"
+        for rel in INPUTS:
+            target = self.root / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(cr.OBELISK / rel, target)
+        for rel in RECORD_TREES:
+>           shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+
+.github/scripts/test_claims_register.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register')
+dst = PosixPath('/var/folders/n_/jyffj61n7nnfv6zzx3rd8b8w0000gq/T/tmp17ghr4w1/oversight/obelisk/../experiments/register')
+symlinks = False, ignore = None, copy_function = <function copy2 at 0x10a3581a0>
+ignore_dangling_symlinks = False, dirs_exist_ok = True
+
+    def copytree(src, dst, symlinks=False, ignore=None, copy_function=copy2,
+                 ignore_dangling_symlinks=False, dirs_exist_ok=False):
+        """Recursively copy a directory tree and return the destination directory.
+    
+        If exception(s) occur, an Error is raised with a list of reasons.
+    
+        If the optional symlinks flag is true, symbolic links in the
+        source tree result in symbolic links in the destination tree; if
+        it is false, the contents of the files pointed to by symbolic
+        links are copied. If the file pointed to by the symlink doesn't
+        exist, an exception will be added in the list of errors raised in
+        an Error exception at the end of the copy process.
+    
+        You can set the optional ignore_dangling_symlinks flag to true if you
+        want to silence this exception. Notice that this has no effect on
+        platforms that don't support os.symlink.
+    
+        The optional ignore argument is a callable. If given, it
+        is called with the `src` parameter, which is the directory
+        being visited by copytree(), and `names` which is the list of
+        `src` contents, as returned by os.listdir():
+    
+            callable(src, names) -> ignored_names
+    
+        Since copytree() is called recursively, the callable will be
+        called once for each directory that is copied. It returns a
+        list of names relative to the `src` directory that should
+        not be copied.
+    
+        The optional copy_function argument is a callable that will be used
+        to copy each file. It will be called with the source path and the
+        destination path as arguments. By default, copy2() is used, but any
+        function that supports the same signature (like copy()) can be used.
+    
+        If dirs_exist_ok is false (the default) and `dst` already exists, a
+        `FileExistsError` is raised. If `dirs_exist_ok` is true, the copying
+        operation will continue if it encounters existing directories, and files
+        within the `dst` tree will be overwritten by corresponding files from the
+        `src` tree.
+        """
+        sys.audit("shutil.copytree", src, dst)
+>       with os.scandir(src) as itr:
+             ^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/shutil.py:652: FileNotFoundError
+____________ FixtureTests.test_invalid_cp_span_bindings_fail_closed ____________
+
+self = <test_claims_register.FixtureTests testMethod=test_invalid_cp_span_bindings_fail_closed>
+
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        # Same depth as oversight/obelisk, so ../canonicle stays inside the fixture.
+        self.root = Path(self.directory.name) / "oversight" / "obelisk"
+        for rel in INPUTS:
+            target = self.root / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(cr.OBELISK / rel, target)
+        for rel in RECORD_TREES:
+>           shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+
+.github/scripts/test_claims_register.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register')
+dst = PosixPath('/var/folders/n_/jyffj61n7nnfv6zzx3rd8b8w0000gq/T/tmpwn9ir6wa/oversight/obelisk/../experiments/register')
+symlinks = False, ignore = None, copy_function = <function copy2 at 0x10a3581a0>
+ignore_dangling_symlinks = False, dirs_exist_ok = True
+
+    def copytree(src, dst, symlinks=False, ignore=None, copy_function=copy2,
+                 ignore_dangling_symlinks=False, dirs_exist_ok=False):
+        """Recursively copy a directory tree and return the destination directory.
+    
+        If exception(s) occur, an Error is raised with a list of reasons.
+    
+        If the optional symlinks flag is true, symbolic links in the
+        source tree result in symbolic links in the destination tree; if
+        it is false, the contents of the files pointed to by symbolic
+        links are copied. If the file pointed to by the symlink doesn't
+        exist, an exception will be added in the list of errors raised in
+        an Error exception at the end of the copy process.
+    
+        You can set the optional ignore_dangling_symlinks flag to true if you
+        want to silence this exception. Notice that this has no effect on
+        platforms that don't support os.symlink.
+    
+        The optional ignore argument is a callable. If given, it
+        is called with the `src` parameter, which is the directory
+        being visited by copytree(), and `names` which is the list of
+        `src` contents, as returned by os.listdir():
+    
+            callable(src, names) -> ignored_names
+    
+        Since copytree() is called recursively, the callable will be
+        called once for each directory that is copied. It returns a
+        list of names relative to the `src` directory that should
+        not be copied.
+    
+        The optional copy_function argument is a callable that will be used
+        to copy each file. It will be called with the source path and the
+        destination path as arguments. By default, copy2() is used, but any
+        function that supports the same signature (like copy()) can be used.
+    
+        If dirs_exist_ok is false (the default) and `dst` already exists, a
+        `FileExistsError` is raised. If `dirs_exist_ok` is true, the copying
+        operation will continue if it encounters existing directories, and files
+        within the `dst` tree will be overwritten by corresponding files from the
+        `src` tree.
+        """
+        sys.audit("shutil.copytree", src, dst)
+>       with os.scandir(src) as itr:
+             ^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/shutil.py:652: FileNotFoundError
+________ FixtureTests.test_line_only_ref_to_split_cp_block_is_rejected _________
+
+self = <test_claims_register.FixtureTests testMethod=test_line_only_ref_to_split_cp_block_is_rejected>
+
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        # Same depth as oversight/obelisk, so ../canonicle stays inside the fixture.
+        self.root = Path(self.directory.name) / "oversight" / "obelisk"
+        for rel in INPUTS:
+            target = self.root / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(cr.OBELISK / rel, target)
+        for rel in RECORD_TREES:
+>           shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+
+.github/scripts/test_claims_register.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register')
+dst = PosixPath('/var/folders/n_/jyffj61n7nnfv6zzx3rd8b8w0000gq/T/tmpb85j2aox/oversight/obelisk/../experiments/register')
+symlinks = False, ignore = None, copy_function = <function copy2 at 0x10a3581a0>
+ignore_dangling_symlinks = False, dirs_exist_ok = True
+
+    def copytree(src, dst, symlinks=False, ignore=None, copy_function=copy2,
+                 ignore_dangling_symlinks=False, dirs_exist_ok=False):
+        """Recursively copy a directory tree and return the destination directory.
+    
+        If exception(s) occur, an Error is raised with a list of reasons.
+    
+        If the optional symlinks flag is true, symbolic links in the
+        source tree result in symbolic links in the destination tree; if
+        it is false, the contents of the files pointed to by symbolic
+        links are copied. If the file pointed to by the symlink doesn't
+        exist, an exception will be added in the list of errors raised in
+        an Error exception at the end of the copy process.
+    
+        You can set the optional ignore_dangling_symlinks flag to true if you
+        want to silence this exception. Notice that this has no effect on
+        platforms that don't support os.symlink.
+    
+        The optional ignore argument is a callable. If given, it
+        is called with the `src` parameter, which is the directory
+        being visited by copytree(), and `names` which is the list of
+        `src` contents, as returned by os.listdir():
+    
+            callable(src, names) -> ignored_names
+    
+        Since copytree() is called recursively, the callable will be
+        called once for each directory that is copied. It returns a
+        list of names relative to the `src` directory that should
+        not be copied.
+    
+        The optional copy_function argument is a callable that will be used
+        to copy each file. It will be called with the source path and the
+        destination path as arguments. By default, copy2() is used, but any
+        function that supports the same signature (like copy()) can be used.
+    
+        If dirs_exist_ok is false (the default) and `dst` already exists, a
+        `FileExistsError` is raised. If `dirs_exist_ok` is true, the copying
+        operation will continue if it encounters existing directories, and files
+        within the `dst` tree will be overwritten by corresponding files from the
+        `src` tree.
+        """
+        sys.audit("shutil.copytree", src, dst)
+>       with os.scandir(src) as itr:
+             ^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/shutil.py:652: FileNotFoundError
+_________________ FixtureTests.test_missing_header_field_fails _________________
+
+self = <test_claims_register.FixtureTests testMethod=test_missing_header_field_fails>
+
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        # Same depth as oversight/obelisk, so ../canonicle stays inside the fixture.
+        self.root = Path(self.directory.name) / "oversight" / "obelisk"
+        for rel in INPUTS:
+            target = self.root / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(cr.OBELISK / rel, target)
+        for rel in RECORD_TREES:
+>           shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+
+.github/scripts/test_claims_register.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register')
+dst = PosixPath('/var/folders/n_/jyffj61n7nnfv6zzx3rd8b8w0000gq/T/tmpzih5z5ua/oversight/obelisk/../experiments/register')
+symlinks = False, ignore = None, copy_function = <function copy2 at 0x10a3581a0>
+ignore_dangling_symlinks = False, dirs_exist_ok = True
+
+    def copytree(src, dst, symlinks=False, ignore=None, copy_function=copy2,
+                 ignore_dangling_symlinks=False, dirs_exist_ok=False):
+        """Recursively copy a directory tree and return the destination directory.
+    
+        If exception(s) occur, an Error is raised with a list of reasons.
+    
+        If the optional symlinks flag is true, symbolic links in the
+        source tree result in symbolic links in the destination tree; if
+        it is false, the contents of the files pointed to by symbolic
+        links are copied. If the file pointed to by the symlink doesn't
+        exist, an exception will be added in the list of errors raised in
+        an Error exception at the end of the copy process.
+    
+        You can set the optional ignore_dangling_symlinks flag to true if you
+        want to silence this exception. Notice that this has no effect on
+        platforms that don't support os.symlink.
+    
+        The optional ignore argument is a callable. If given, it
+        is called with the `src` parameter, which is the directory
+        being visited by copytree(), and `names` which is the list of
+        `src` contents, as returned by os.listdir():
+    
+            callable(src, names) -> ignored_names
+    
+        Since copytree() is called recursively, the callable will be
+        called once for each directory that is copied. It returns a
+        list of names relative to the `src` directory that should
+        not be copied.
+    
+        The optional copy_function argument is a callable that will be used
+        to copy each file. It will be called with the source path and the
+        destination path as arguments. By default, copy2() is used, but any
+        function that supports the same signature (like copy()) can be used.
+    
+        If dirs_exist_ok is false (the default) and `dst` already exists, a
+        `FileExistsError` is raised. If `dirs_exist_ok` is true, the copying
+        operation will continue if it encounters existing directories, and files
+        within the `dst` tree will be overwritten by corresponding files from the
+        `src` tree.
+        """
+        sys.audit("shutil.copytree", src, dst)
+>       with os.scandir(src) as itr:
+             ^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/shutil.py:652: FileNotFoundError
+___________________ FixtureTests.test_quote_must_be_verbatim ___________________
+
+self = <test_claims_register.FixtureTests testMethod=test_quote_must_be_verbatim>
+
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        # Same depth as oversight/obelisk, so ../canonicle stays inside the fixture.
+        self.root = Path(self.directory.name) / "oversight" / "obelisk"
+        for rel in INPUTS:
+            target = self.root / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(cr.OBELISK / rel, target)
+        for rel in RECORD_TREES:
+>           shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+
+.github/scripts/test_claims_register.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register')
+dst = PosixPath('/var/folders/n_/jyffj61n7nnfv6zzx3rd8b8w0000gq/T/tmpy8yz6c5n/oversight/obelisk/../experiments/register')
+symlinks = False, ignore = None, copy_function = <function copy2 at 0x10a3581a0>
+ignore_dangling_symlinks = False, dirs_exist_ok = True
+
+    def copytree(src, dst, symlinks=False, ignore=None, copy_function=copy2,
+                 ignore_dangling_symlinks=False, dirs_exist_ok=False):
+        """Recursively copy a directory tree and return the destination directory.
+    
+        If exception(s) occur, an Error is raised with a list of reasons.
+    
+        If the optional symlinks flag is true, symbolic links in the
+        source tree result in symbolic links in the destination tree; if
+        it is false, the contents of the files pointed to by symbolic
+        links are copied. If the file pointed to by the symlink doesn't
+        exist, an exception will be added in the list of errors raised in
+        an Error exception at the end of the copy process.
+    
+        You can set the optional ignore_dangling_symlinks flag to true if you
+        want to silence this exception. Notice that this has no effect on
+        platforms that don't support os.symlink.
+    
+        The optional ignore argument is a callable. If given, it
+        is called with the `src` parameter, which is the directory
+        being visited by copytree(), and `names` which is the list of
+        `src` contents, as returned by os.listdir():
+    
+            callable(src, names) -> ignored_names
+    
+        Since copytree() is called recursively, the callable will be
+        called once for each directory that is copied. It returns a
+        list of names relative to the `src` directory that should
+        not be copied.
+    
+        The optional copy_function argument is a callable that will be used
+        to copy each file. It will be called with the source path and the
+        destination path as arguments. By default, copy2() is used, but any
+        function that supports the same signature (like copy()) can be used.
+    
+        If dirs_exist_ok is false (the default) and `dst` already exists, a
+        `FileExistsError` is raised. If `dirs_exist_ok` is true, the copying
+        operation will continue if it encounters existing directories, and files
+        within the `dst` tree will be overwritten by corresponding files from the
+        `src` tree.
+        """
+        sys.audit("shutil.copytree", src, dst)
+>       with os.scandir(src) as itr:
+             ^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/shutil.py:652: FileNotFoundError
+____________ FixtureTests.test_record_header_index_links_and_reuse _____________
+
+self = <test_claims_register.FixtureTests testMethod=test_record_header_index_links_and_reuse>
+
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        # Same depth as oversight/obelisk, so ../canonicle stays inside the fixture.
+        self.root = Path(self.directory.name) / "oversight" / "obelisk"
+        for rel in INPUTS:
+            target = self.root / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(cr.OBELISK / rel, target)
+        for rel in RECORD_TREES:
+>           shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+
+.github/scripts/test_claims_register.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register')
+dst = PosixPath('/var/folders/n_/jyffj61n7nnfv6zzx3rd8b8w0000gq/T/tmp4g_ieokg/oversight/obelisk/../experiments/register')
+symlinks = False, ignore = None, copy_function = <function copy2 at 0x10a3581a0>
+ignore_dangling_symlinks = False, dirs_exist_ok = True
+
+    def copytree(src, dst, symlinks=False, ignore=None, copy_function=copy2,
+                 ignore_dangling_symlinks=False, dirs_exist_ok=False):
+        """Recursively copy a directory tree and return the destination directory.
+    
+        If exception(s) occur, an Error is raised with a list of reasons.
+    
+        If the optional symlinks flag is true, symbolic links in the
+        source tree result in symbolic links in the destination tree; if
+        it is false, the contents of the files pointed to by symbolic
+        links are copied. If the file pointed to by the symlink doesn't
+        exist, an exception will be added in the list of errors raised in
+        an Error exception at the end of the copy process.
+    
+        You can set the optional ignore_dangling_symlinks flag to true if you
+        want to silence this exception. Notice that this has no effect on
+        platforms that don't support os.symlink.
+    
+        The optional ignore argument is a callable. If given, it
+        is called with the `src` parameter, which is the directory
+        being visited by copytree(), and `names` which is the list of
+        `src` contents, as returned by os.listdir():
+    
+            callable(src, names) -> ignored_names
+    
+        Since copytree() is called recursively, the callable will be
+        called once for each directory that is copied. It returns a
+        list of names relative to the `src` directory that should
+        not be copied.
+    
+        The optional copy_function argument is a callable that will be used
+        to copy each file. It will be called with the source path and the
+        destination path as arguments. By default, copy2() is used, but any
+        function that supports the same signature (like copy()) can be used.
+    
+        If dirs_exist_ok is false (the default) and `dst` already exists, a
+        `FileExistsError` is raised. If `dirs_exist_ok` is true, the copying
+        operation will continue if it encounters existing directories, and files
+        within the `dst` tree will be overwritten by corresponding files from the
+        `src` tree.
+        """
+        sys.audit("shutil.copytree", src, dst)
+>       with os.scandir(src) as itr:
+             ^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/shutil.py:652: FileNotFoundError
+___________ FixtureTests.test_section_without_approval_binding_fails ___________
+
+self = <test_claims_register.FixtureTests testMethod=test_section_without_approval_binding_fails>
+
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        # Same depth as oversight/obelisk, so ../canonicle stays inside the fixture.
+        self.root = Path(self.directory.name) / "oversight" / "obelisk"
+        for rel in INPUTS:
+            target = self.root / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(cr.OBELISK / rel, target)
+        for rel in RECORD_TREES:
+>           shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+
+.github/scripts/test_claims_register.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register')
+dst = PosixPath('/var/folders/n_/jyffj61n7nnfv6zzx3rd8b8w0000gq/T/tmpjn3n7bee/oversight/obelisk/../experiments/register')
+symlinks = False, ignore = None, copy_function = <function copy2 at 0x10a3581a0>
+ignore_dangling_symlinks = False, dirs_exist_ok = True
+
+    def copytree(src, dst, symlinks=False, ignore=None, copy_function=copy2,
+                 ignore_dangling_symlinks=False, dirs_exist_ok=False):
+        """Recursively copy a directory tree and return the destination directory.
+    
+        If exception(s) occur, an Error is raised with a list of reasons.
+    
+        If the optional symlinks flag is true, symbolic links in the
+        source tree result in symbolic links in the destination tree; if
+        it is false, the contents of the files pointed to by symbolic
+        links are copied. If the file pointed to by the symlink doesn't
+        exist, an exception will be added in the list of errors raised in
+        an Error exception at the end of the copy process.
+    
+        You can set the optional ignore_dangling_symlinks flag to true if you
+        want to silence this exception. Notice that this has no effect on
+        platforms that don't support os.symlink.
+    
+        The optional ignore argument is a callable. If given, it
+        is called with the `src` parameter, which is the directory
+        being visited by copytree(), and `names` which is the list of
+        `src` contents, as returned by os.listdir():
+    
+            callable(src, names) -> ignored_names
+    
+        Since copytree() is called recursively, the callable will be
+        called once for each directory that is copied. It returns a
+        list of names relative to the `src` directory that should
+        not be copied.
+    
+        The optional copy_function argument is a callable that will be used
+        to copy each file. It will be called with the source path and the
+        destination path as arguments. By default, copy2() is used, but any
+        function that supports the same signature (like copy()) can be used.
+    
+        If dirs_exist_ok is false (the default) and `dst` already exists, a
+        `FileExistsError` is raised. If `dirs_exist_ok` is true, the copying
+        operation will continue if it encounters existing directories, and files
+        within the `dst` tree will be overwritten by corresponding files from the
+        `src` tree.
+        """
+        sys.audit("shutil.copytree", src, dst)
+>       with os.scandir(src) as itr:
+             ^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/shutil.py:652: FileNotFoundError
+_____________ FixtureTests.test_session_ruling_on_unknown_id_fails _____________
+
+self = <test_claims_register.FixtureTests testMethod=test_session_ruling_on_unknown_id_fails>
+
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        # Same depth as oversight/obelisk, so ../canonicle stays inside the fixture.
+        self.root = Path(self.directory.name) / "oversight" / "obelisk"
+        for rel in INPUTS:
+            target = self.root / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(cr.OBELISK / rel, target)
+        for rel in RECORD_TREES:
+>           shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+
+.github/scripts/test_claims_register.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register')
+dst = PosixPath('/var/folders/n_/jyffj61n7nnfv6zzx3rd8b8w0000gq/T/tmpmfmt3jhj/oversight/obelisk/../experiments/register')
+symlinks = False, ignore = None, copy_function = <function copy2 at 0x10a3581a0>
+ignore_dangling_symlinks = False, dirs_exist_ok = True
+
+    def copytree(src, dst, symlinks=False, ignore=None, copy_function=copy2,
+                 ignore_dangling_symlinks=False, dirs_exist_ok=False):
+        """Recursively copy a directory tree and return the destination directory.
+    
+        If exception(s) occur, an Error is raised with a list of reasons.
+    
+        If the optional symlinks flag is true, symbolic links in the
+        source tree result in symbolic links in the destination tree; if
+        it is false, the contents of the files pointed to by symbolic
+        links are copied. If the file pointed to by the symlink doesn't
+        exist, an exception will be added in the list of errors raised in
+        an Error exception at the end of the copy process.
+    
+        You can set the optional ignore_dangling_symlinks flag to true if you
+        want to silence this exception. Notice that this has no effect on
+        platforms that don't support os.symlink.
+    
+        The optional ignore argument is a callable. If given, it
+        is called with the `src` parameter, which is the directory
+        being visited by copytree(), and `names` which is the list of
+        `src` contents, as returned by os.listdir():
+    
+            callable(src, names) -> ignored_names
+    
+        Since copytree() is called recursively, the callable will be
+        called once for each directory that is copied. It returns a
+        list of names relative to the `src` directory that should
+        not be copied.
+    
+        The optional copy_function argument is a callable that will be used
+        to copy each file. It will be called with the source path and the
+        destination path as arguments. By default, copy2() is used, but any
+        function that supports the same signature (like copy()) can be used.
+    
+        If dirs_exist_ok is false (the default) and `dst` already exists, a
+        `FileExistsError` is raised. If `dirs_exist_ok` is true, the copying
+        operation will continue if it encounters existing directories, and files
+        within the `dst` tree will be overwritten by corresponding files from the
+        `src` tree.
+        """
+        sys.audit("shutil.copytree", src, dst)
+>       with os.scandir(src) as itr:
+             ^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/shutil.py:652: FileNotFoundError
+___________ FixtureTests.test_session_rulings_approve_reject_revise ____________
+
+self = <test_claims_register.FixtureTests testMethod=test_session_rulings_approve_reject_revise>
+
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        # Same depth as oversight/obelisk, so ../canonicle stays inside the fixture.
+        self.root = Path(self.directory.name) / "oversight" / "obelisk"
+        for rel in INPUTS:
+            target = self.root / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(cr.OBELISK / rel, target)
+        for rel in RECORD_TREES:
+>           shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+
+.github/scripts/test_claims_register.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register')
+dst = PosixPath('/var/folders/n_/jyffj61n7nnfv6zzx3rd8b8w0000gq/T/tmppsga7v06/oversight/obelisk/../experiments/register')
+symlinks = False, ignore = None, copy_function = <function copy2 at 0x10a3581a0>
+ignore_dangling_symlinks = False, dirs_exist_ok = True
+
+    def copytree(src, dst, symlinks=False, ignore=None, copy_function=copy2,
+                 ignore_dangling_symlinks=False, dirs_exist_ok=False):
+        """Recursively copy a directory tree and return the destination directory.
+    
+        If exception(s) occur, an Error is raised with a list of reasons.
+    
+        If the optional symlinks flag is true, symbolic links in the
+        source tree result in symbolic links in the destination tree; if
+        it is false, the contents of the files pointed to by symbolic
+        links are copied. If the file pointed to by the symlink doesn't
+        exist, an exception will be added in the list of errors raised in
+        an Error exception at the end of the copy process.
+    
+        You can set the optional ignore_dangling_symlinks flag to true if you
+        want to silence this exception. Notice that this has no effect on
+        platforms that don't support os.symlink.
+    
+        The optional ignore argument is a callable. If given, it
+        is called with the `src` parameter, which is the directory
+        being visited by copytree(), and `names` which is the list of
+        `src` contents, as returned by os.listdir():
+    
+            callable(src, names) -> ignored_names
+    
+        Since copytree() is called recursively, the callable will be
+        called once for each directory that is copied. It returns a
+        list of names relative to the `src` directory that should
+        not be copied.
+    
+        The optional copy_function argument is a callable that will be used
+        to copy each file. It will be called with the source path and the
+        destination path as arguments. By default, copy2() is used, but any
+        function that supports the same signature (like copy()) can be used.
+    
+        If dirs_exist_ok is false (the default) and `dst` already exists, a
+        `FileExistsError` is raised. If `dirs_exist_ok` is true, the copying
+        operation will continue if it encounters existing directories, and files
+        within the `dst` tree will be overwritten by corresponding files from the
+        `src` tree.
+        """
+        sys.audit("shutil.copytree", src, dst)
+>       with os.scandir(src) as itr:
+             ^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/shutil.py:652: FileNotFoundError
+________ FixtureTests.test_unknown_explicit_rules_approval_is_rejected _________
+
+self = <test_claims_register.FixtureTests testMethod=test_unknown_explicit_rules_approval_is_rejected>
+
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        # Same depth as oversight/obelisk, so ../canonicle stays inside the fixture.
+        self.root = Path(self.directory.name) / "oversight" / "obelisk"
+        for rel in INPUTS:
+            target = self.root / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(cr.OBELISK / rel, target)
+        for rel in RECORD_TREES:
+>           shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+
+.github/scripts/test_claims_register.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register')
+dst = PosixPath('/var/folders/n_/jyffj61n7nnfv6zzx3rd8b8w0000gq/T/tmp90oeesbg/oversight/obelisk/../experiments/register')
+symlinks = False, ignore = None, copy_function = <function copy2 at 0x10a3581a0>
+ignore_dangling_symlinks = False, dirs_exist_ok = True
+
+    def copytree(src, dst, symlinks=False, ignore=None, copy_function=copy2,
+                 ignore_dangling_symlinks=False, dirs_exist_ok=False):
+        """Recursively copy a directory tree and return the destination directory.
+    
+        If exception(s) occur, an Error is raised with a list of reasons.
+    
+        If the optional symlinks flag is true, symbolic links in the
+        source tree result in symbolic links in the destination tree; if
+        it is false, the contents of the files pointed to by symbolic
+        links are copied. If the file pointed to by the symlink doesn't
+        exist, an exception will be added in the list of errors raised in
+        an Error exception at the end of the copy process.
+    
+        You can set the optional ignore_dangling_symlinks flag to true if you
+        want to silence this exception. Notice that this has no effect on
+        platforms that don't support os.symlink.
+    
+        The optional ignore argument is a callable. If given, it
+        is called with the `src` parameter, which is the directory
+        being visited by copytree(), and `names` which is the list of
+        `src` contents, as returned by os.listdir():
+    
+            callable(src, names) -> ignored_names
+    
+        Since copytree() is called recursively, the callable will be
+        called once for each directory that is copied. It returns a
+        list of names relative to the `src` directory that should
+        not be copied.
+    
+        The optional copy_function argument is a callable that will be used
+        to copy each file. It will be called with the source path and the
+        destination path as arguments. By default, copy2() is used, but any
+        function that supports the same signature (like copy()) can be used.
+    
+        If dirs_exist_ok is false (the default) and `dst` already exists, a
+        `FileExistsError` is raised. If `dirs_exist_ok` is true, the copying
+        operation will continue if it encounters existing directories, and files
+        within the `dst` tree will be overwritten by corresponding files from the
+        `src` tree.
+        """
+        sys.audit("shutil.copytree", src, dst)
+>       with os.scandir(src) as itr:
+             ^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/shutil.py:652: FileNotFoundError
+_____ FixtureTests.test_unmatched_cp_span_fails_without_rewriting_register _____
+
+self = <test_claims_register.FixtureTests testMethod=test_unmatched_cp_span_fails_without_rewriting_register>
+
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        # Same depth as oversight/obelisk, so ../canonicle stays inside the fixture.
+        self.root = Path(self.directory.name) / "oversight" / "obelisk"
+        for rel in INPUTS:
+            target = self.root / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(cr.OBELISK / rel, target)
+        for rel in RECORD_TREES:
+>           shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+
+.github/scripts/test_claims_register.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register')
+dst = PosixPath('/var/folders/n_/jyffj61n7nnfv6zzx3rd8b8w0000gq/T/tmpkr1a4i_7/oversight/obelisk/../experiments/register')
+symlinks = False, ignore = None, copy_function = <function copy2 at 0x10a3581a0>
+ignore_dangling_symlinks = False, dirs_exist_ok = True
+
+    def copytree(src, dst, symlinks=False, ignore=None, copy_function=copy2,
+                 ignore_dangling_symlinks=False, dirs_exist_ok=False):
+        """Recursively copy a directory tree and return the destination directory.
+    
+        If exception(s) occur, an Error is raised with a list of reasons.
+    
+        If the optional symlinks flag is true, symbolic links in the
+        source tree result in symbolic links in the destination tree; if
+        it is false, the contents of the files pointed to by symbolic
+        links are copied. If the file pointed to by the symlink doesn't
+        exist, an exception will be added in the list of errors raised in
+        an Error exception at the end of the copy process.
+    
+        You can set the optional ignore_dangling_symlinks flag to true if you
+        want to silence this exception. Notice that this has no effect on
+        platforms that don't support os.symlink.
+    
+        The optional ignore argument is a callable. If given, it
+        is called with the `src` parameter, which is the directory
+        being visited by copytree(), and `names` which is the list of
+        `src` contents, as returned by os.listdir():
+    
+            callable(src, names) -> ignored_names
+    
+        Since copytree() is called recursively, the callable will be
+        called once for each directory that is copied. It returns a
+        list of names relative to the `src` directory that should
+        not be copied.
+    
+        The optional copy_function argument is a callable that will be used
+        to copy each file. It will be called with the source path and the
+        destination path as arguments. By default, copy2() is used, but any
+        function that supports the same signature (like copy()) can be used.
+    
+        If dirs_exist_ok is false (the default) and `dst` already exists, a
+        `FileExistsError` is raised. If `dirs_exist_ok` is true, the copying
+        operation will continue if it encounters existing directories, and files
+        within the `dst` tree will be overwritten by corresponding files from the
+        `src` tree.
+        """
+        sys.audit("shutil.copytree", src, dst)
+>       with os.scandir(src) as itr:
+             ^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/shutil.py:652: FileNotFoundError
+_ PreservedSourceWhitespaceTests.test_only_the_verbatim_transcription_is_exempt _
+
+self = <test_preserved_source_whitespace.PreservedSourceWhitespaceTests testMethod=test_only_the_verbatim_transcription_is_exempt>
+
+    def test_only_the_verbatim_transcription_is_exempt(self):
+        ordinary = "oversight/experiments/exploratory/agentic-os/README.md"
+        result = subprocess.run(
+            ["git", "check-attr", "whitespace", "--", SOURCE, ordinary],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+>       self.assertEqual(
+            result.stdout.splitlines(),
+            [f"{SOURCE}: whitespace: unset", f"{ordinary}: whitespace: unspecified"],
+        )
+E       AssertionError: Lists differ: ['ove[115 chars]: unspecified', 'oversight/experiments/explora[47 chars]ied'] != ['ove[115 chars]: unset', 'oversight/experiments/exploratory/a[41 chars]ied']
+E       
+E       First differing element 0:
+E       'over[65 chars]sonal-note-20261019/transcription.txt: whitespace: unspecified'
+E       'over[65 chars]sonal-note-20261019/transcription.txt: whitespace: unset'
+E       
+E         ['oversight/experiments/exploratory/agentic-os/sources/meridian-von-personal-note-20261019/transcription.txt: '
+E       -  'whitespace: unspecified',
+E       ?                  - ^^^^^^
+E       
+E       +  'whitespace: unset',
+E       ?                   ^
+E       
+E          'oversight/experiments/exploratory/agentic-os/README.md: whitespace: '
+E          'unspecified']
+
+.github/scripts/test_preserved_source_whitespace.py:21: AssertionError
+=========================== short test summary info ============================
+FAILED .github/scripts/test_check_all.py::LocalCheckTests::test_register_suite_accepts_only_pinned_outcomes
+FAILED .github/scripts/test_claims_register.py::RepositoryRegisterTests::test_committed_register_is_current
+FAILED .github/scripts/test_claims_register.py::RepositoryRegisterTests::test_every_claim_map_id_has_a_row_or_a_reason
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_build_is_deterministic
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_changed_carrier_makes_register_stale
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_changed_claim_gets_new_id_and_old_id_retires
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_claim_map_id_without_binding_fails
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_cp_proof_status_span_uses_w015_only_for_both_sentences
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_cp_span_carrier_drift_and_duplicate_match_fail_closed
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_fixture_copy_passes
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_invalid_cp_span_bindings_fail_closed
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_line_only_ref_to_split_cp_block_is_rejected
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_missing_header_field_fails
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_quote_must_be_verbatim
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_record_header_index_links_and_reuse
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_section_without_approval_binding_fails
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_session_ruling_on_unknown_id_fails
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_session_rulings_approve_reject_revise
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_unknown_explicit_rules_approval_is_rejected
+FAILED .github/scripts/test_claims_register.py::FixtureTests::test_unmatched_cp_span_fails_without_rewriting_register
+FAILED .github/scripts/test_preserved_source_whitespace.py::PreservedSourceWhitespaceTests::test_only_the_verbatim_transcription_is_exempt
+21 failed, 114 passed, 76 subtests passed in 10.06s

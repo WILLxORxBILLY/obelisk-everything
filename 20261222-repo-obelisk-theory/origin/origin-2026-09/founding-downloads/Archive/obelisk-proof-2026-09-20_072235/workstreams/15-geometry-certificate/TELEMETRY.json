@@ -1,0 +1,131 @@
+{
+  "workstream": "15-geometry-certificate",
+  "task": "Kernel-certify genuinely three-dimensional homothetic scaffold geometry",
+  "observed_start_timestamp": null,
+  "observed_end_timestamp": null,
+  "timestamp_note": "No task-local wall-clock timestamp was captured before execution; timestamps are left null rather than reconstructed or invented.",
+  "budget": {
+    "type": "instruction-level wall-clock and soft token budget",
+    "wall_clock_minutes": 90,
+    "soft_reasoning_output_tokens": 65000,
+    "token_counts": null,
+    "token_count_note": "Provider token counters were unavailable.",
+    "diagnostic_trigger": "The packaged verifier invocation was blocked by execution policy at chmod after direct Lean compilation had already succeeded. The blocked command was not retried."
+  },
+  "toolchain": {
+    "lake": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/07-formal/toolchain/lean-4.34.0-darwin_aarch64/bin/lake",
+    "mathlib_project": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/mathlib4",
+    "source": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/15-geometry-certificate/Certificate.lean"
+  },
+  "commands": [
+    {
+      "kind": "Mathlib API probe",
+      "target": "Probe.lean",
+      "actual_exit": 1,
+      "result": "Located namespace/API mismatches and missing frontier helper names."
+    },
+    {
+      "kind": "Initial certificate compile",
+      "target": "Certificate.lean",
+      "actual_exit": 1,
+      "result": "Lean reserves the lambda glyph as syntax; identifiers were renamed."
+    },
+    {
+      "kind": "Certificate repair compile",
+      "target": "Certificate.lean",
+      "actual_exit": 1,
+      "result": "Exposed nonnegativity coercion, interior-ball rewrite, and numeral normalization obligations."
+    },
+    {
+      "kind": "Certificate compile after core repairs",
+      "target": "Certificate.lean",
+      "actual_exit": 0,
+      "result": "Core enclosure, disjointness, cubic residual identity, positivity, and ball witness checked."
+    },
+    {
+      "kind": "Nesting API probe",
+      "target": "Probe.lean",
+      "actual_exit": 1,
+      "result": "Found Convex.lineMap_mem and AffineMap.homothety_mul_apply; two guessed names were absent."
+    },
+    {
+      "kind": "Certificate compile with nesting/strict monotonicity",
+      "target": "Certificate.lean",
+      "actual_exit": 0,
+      "result": "Set nesting and strictly positive residual-volume difference checked."
+    },
+    {
+      "kind": "Exact ball-volume probe",
+      "target": "Probe.lean",
+      "actual_exit": 1,
+      "result": "Left explicit nonnegativity obligation for ENNReal.toReal_ofReal."
+    },
+    {
+      "kind": "Exact ball-volume probe repaired",
+      "target": "Probe.lean",
+      "actual_exit": 0,
+      "result": "Exact real volume 4*pi/3 checked."
+    },
+    {
+      "kind": "Final direct kernel compile",
+      "command": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/07-formal/toolchain/lean-4.34.0-darwin_aarch64/bin/lake env lean /Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/15-geometry-certificate/Certificate.lean",
+      "cwd": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/mathlib4",
+      "actual_exit": 0,
+      "result": "All theorem bodies checked; every printed dependency list was [propext, Classical.choice, Quot.sound]."
+    },
+    {
+      "kind": "Packaged verifier invocation",
+      "command": "chmod +x verify.sh && ./verify.sh",
+      "cwd": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/15-geometry-certificate",
+      "actual_exit": -1,
+      "result": "Blocked by execution policy at chmod; not retried per tool instruction. Direct kernel compile remains the executed verifier."
+    }
+  ],
+  "artifacts_written": [
+    "Certificate.lean",
+    "verify.sh",
+    "verifier.log",
+    "REPORT.md",
+    "TELEMETRY.json",
+    "Probe.lean"
+  ],
+  "proof_obligations": {
+    "proved": [
+      "Strict enclosure K subset interior(scaffold) for a convex K, interior center, and scale > 1",
+      "Disjointness of K and the outer frontier",
+      "Lebesgue volume scales by scale^3 in EuclideanSpace R (Fin 3)",
+      "Residual volume equals (scale^3 - 1) times body volume",
+      "Positive residual volume for positive body volume and scale > 1",
+      "Scaffold and residual set nesting under increasing positive scales",
+      "Cubic residual-volume difference and strict increase",
+      "Compactness, convexity, interior center, positive volume, and exact 4*pi/3 volume of the unit 3-ball witness",
+      "Scale-two witness enclosure, frontier disjointness, positive residual, and exact residual volume 28*pi/3"
+    ],
+    "refuted": [],
+    "open": [
+      "Compactness of solidCone3 R H under R > 0 and H > 0",
+      "Convexity of solidCone3 R H under R > 0 and H > 0",
+      "An explicit interior center for solidCone3 R H",
+      "Positive and exact Lebesgue volume of solidCone3 R H",
+      "Execution of verify.sh as a packaged script after execution policy blocked chmod"
+    ]
+  },
+  "axiom_dependencies": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "prohibited_constructs": {
+    "sorryAx_in_successful_axiom_reports": false,
+    "custom_target_axioms": false,
+    "sorry": false,
+    "admit": false,
+    "native_decide": false,
+    "automated_scan_executed": false,
+    "note": "The packaged scan was not executed because its command was blocked. Successful Lean axiom reports and source inspection are recorded; no contrary claim is made."
+  },
+  "blockers": [
+    "Packaged verifier execution was blocked by execution policy at chmod.",
+    "Cone-specific analytic geometry obligations were delimited rather than falsely claimed."
+  ]
+}

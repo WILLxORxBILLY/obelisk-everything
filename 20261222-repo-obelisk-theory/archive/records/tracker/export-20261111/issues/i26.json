@@ -1,0 +1,38 @@
+{
+  "author": "claude",
+  "body": "Execute records/runs/20261024-flow-protocol/PROTOCOL.md (v2, frozen, main 5fe2714) exactly as written, in records/runs/20261024-flow-test/. Will 2026-10-24: \"Yes, run the protocol's test as described: about 2.5 to 4 hours on this machine, hard stop at 8 hours.\" Budget per protocol §7: expected 9-17 core-hours, 5 workers, hard cap 20 core-hours CPU / 8 h wall, per-job timeouts, enforced by the driver.\n\n1. brief.md. 2. run_protocol.py driver: pinned blob ids + /usr/bin/python3 checked, refuses on mismatch; every job, three drawings; caps and timeouts enforced; one JSON per job + log; FAIL on raise, INCOMPLETE on timeout/cap; criteria PASS/FAIL/INCOMPLETE per drawing and stratum, thresholds unchanged. 3. starscream driver review (driver-review.md) before running. 4. Run. 5. RESULTS.md. 6. starscream results review (review.md) with errata.\n\nNo package change. Nothing adopted: simulation success and reading fidelity on a declared synthetic system only.\n\nDone when: committed on the branch, starscream has reviewed driver and results, errata applied, lead merges on Will's word.",
+  "branch": "claude/flow-test-run-f86d00",
+  "closed": "Run done 2026-10-24 22:46 to 2026-10-25 00:46 (wall 7191 s, CPU 4.79 core-h, no cap hit; 151 jobs). Overall answer by PROTOCOL v3 §5.6: NO. Law-side: all PASS under all three drawings except C10 (tent, sweep: tucked cell moves 1-2 steps early; central difference straddles the coverage edge; _step_size does not bound a frozen cell's midpoint-driven move) and C1/C12 tent INCOMPLETE (pair start 1 timed out: tent theta splitter blows up on congruent equal-height sections). Reading-side: R5 FAIL in sector entries where a landed cell sits at departure ~1e-16 (sector one-cell closed form ~-2e-9, drawn_gap unclamped vs reading clamped to 0). All package numerics, not the law; 0 gap rises in 720 windows. Starscream results review pass with changes, F1-F6 applied. Record merged to main 2026-10-25 at 21d28b5 on Will's word: \"Yes, put the run's record on main as it stands.\" #27's run stays gated (C1 lone-only tent INCOMPLETE). Proposed next, Will's decision pending: bounded package fix for the three defects, protocol v4 re-pin, rerun of the affected jobs only.",
+  "comments": 0,
+  "createdAt": 1792951000000,
+  "labels": [
+    "run",
+    "dynamics",
+    "software"
+  ],
+  "note": "2026-10-24: frozen v2 run HELD by the lead (not run; no frozen start computed). Branch claude/flow-test-run-f86d00, tip 792a720. Package fix b2f35c2 + errata b52f886 (regions.py only; blob f065417530e8 -> 479199403dd2; all other pinned blobs unchanged): (1) tent quadrature recursed on rounding-level branch ties when a cell hovers just above the floor (40-146 s per volume -> <1 ms drawing_rule / 0.07 s all-cells sections; value bit-identical); (2) drawing_rule integrated all cells at once while flow.drawn_gap adds wedge groups (tent 5.7e-9, sweep up to 7.8e-8 apart) -> one decomposition, agreement to rounding. flow.drawn_gap and gradients bit-identical on all compared cases. Tests: default 45 OK; OBELISK_LONG 45 OK (3187 s); uninstalled all = same 6F/13E as #21; pytest 170 passed, 1 pre-existing editable-install failure; #21 report numbers identical. Starscream fix review: pass with changes (M1 ranges, L1-L3), applied. Consequence for v3: epsilon's formula unchanged but its per-window inputs (drawing_rule brackets) change by up to ~1e-6. Driver: review HOLD -> F4-F8 + C10 empty-rows fixed (2f053f0, 4fc813c), re-review pass; pins still v2. Next: lead/Will decide merge; quintus-prime issues v3 re-pin with dated reason; driver pins updated and changed lines re-checked; then the run.",
+  "note2": "2026-10-24: package fix merged to main at 792a720 (fast-forward of claude/flow-test-run-f86d00) on Will's word (see #27). Protocol v3 re-pin requested from quintus-prime (#24 owner); the frozen run starts from v3 once merged. Issue stays open until the run is done and merged.",
+  "note3": "2026-10-25: frozen v3 run DONE on branch claude/flow-test-run-f86d00, tip 21d28b5 (driver re-pin 0e0df54, outputs e6fcb98, RESULTS 5bb347f, review + errata 21d28b5). Started 2026-10-24T22:46:02-0500, 2.00 h wall, 4.79 core-h CPU (budget: expected 9-17, cap 20 / 8 h; no cap hit); 149/151 jobs DONE, 2 INCOMPLETE (C12-1-tent timeout at 1.5 h; its step check by dependency); none raised. Overall answer by PROTOCOL §5.6: NO. FAIL: R5 sector-driven (4) and sweep-driven (24): flow.drawn_gap's sector one-cell closed form gives ~-2e-9 (unclamped) for a landed cell at R=1+4e-16 vs reading's clamped 0 (reading-side; no C1/R1 double failure). C10 tent and sweep: tucked cell moves 1-2 steps before uncovering (fd stencil straddles coverage edge at midpoints; plus frozen-cell step not bounded by max_step) -> numerics, and a protocol question. INCOMPLETE: C12 tent and C1 tent (one pair run timed out: tent volume cost grows to 55 s for two equal-height cells descending, theta splitter ~5e5 pieces). All other 68 strata PASS; driving gap never rose in 720 windows. Starscream results review: pass with changes (reran 4 jobs bit for bit, recomputed criteria), errata F1-F6 applied. Not merged.",
+  "num": 26,
+  "owner": "ratchet",
+  "priority": "p1",
+  "refs": [
+    "#24",
+    "#21",
+    "W-030",
+    "records/runs/20261024-flow-protocol/PROTOCOL.md",
+    "records/runs/20261024-flow-test/",
+    "351ef50",
+    "b2f35c2",
+    "792a720",
+    "0e0df54",
+    "e6fcb98",
+    "5bb347f",
+    "21d28b5"
+  ],
+  "review": "starscream: driver review HOLD then re-review pass; fix review pass with changes (applied); results review 2026-10-25 pass with changes (review.md), errata F1-F6 applied.",
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Run: first synthetic test of the declared 'shrink fastest' law (frozen protocol #24, v3)",
+  "updatedAt": 1793000000000
+}

@@ -1,0 +1,111 @@
+/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/23-final-integration-audit/ConeCertificate.copy.lean:53:2: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/23-final-integration-audit/ConeCertificate.copy.lean:173:14: warning: `Set.setOf_and` has been deprecated: Use `Set.ofPred_and` instead
+/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/23-final-integration-audit/ConeCertificate.copy.lean:213:15: warning: This simp argument is unused:
+  PiLp.add_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [PiLp.smul_apply, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/23-final-integration-audit/ConeCertificate.copy.lean:213:31: warning: This simp argument is unused:
+  PiLp.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [PiLp.add_apply, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/23-final-integration-audit/ConeCertificate.copy.lean:213:48: warning: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [PiLp.add_apply, PiLp.smul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/23-final-integration-audit/ConeCertificate.copy.lean:216:15: warning: This simp argument is unused:
+  PiLp.add_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [PiLp.smul_apply, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/23-final-integration-audit/ConeCertificate.copy.lean:216:31: warning: This simp argument is unused:
+  PiLp.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [PiLp.add_apply, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/23-final-integration-audit/ConeCertificate.copy.lean:216:48: warning: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [PiLp.add_apply, PiLp.smul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/23-final-integration-audit/ConeCertificate.copy.lean:229:15: warning: This simp argument is unused:
+  PiLp.add_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [PiLp.smul_apply, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/23-final-integration-audit/ConeCertificate.copy.lean:229:31: warning: This simp argument is unused:
+  PiLp.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [PiLp.add_apply, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/23-final-integration-audit/ConeCertificate.copy.lean:229:48: warning: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [PiLp.add_apply, PiLp.smul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/23-final-integration-audit/ConeCertificate.copy.lean:334:80: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ObeliskGeometry.solidCone3 (R H : ℝ) : Set Point3
+ObeliskGeometry.unitCone3_compact : IsCompact unitCone3
+ObeliskGeometry.unitCone3_convex : Convex ℝ unitCone3
+ObeliskGeometry.unitConeCenter_mem_interior : unitConeCenter ∈ interior unitCone3
+ObeliskGeometry.unitCone3_volume_pos : 0 < volume.real unitCone3
+ObeliskGeometry.unitCone3_strict_enclosure {scale : ℝ} (hscale : 1 < scale) :
+  unitCone3 ⊆ interior (scaffold unitConeCenter scale unitCone3)
+ObeliskGeometry.unitCone3_disjoint_outerBoundary {scale : ℝ} (hscale : 1 < scale) :
+  Disjoint unitCone3 (outerBoundary unitConeCenter scale unitCone3)
+ObeliskGeometry.unitCone3_residual_volume_cubic {scale : ℝ} (hscale : 1 < scale) :
+  volume.real (residual unitConeCenter scale unitCone3) = (scale ^ 3 - 1) * volume.real unitCone3
+ObeliskGeometry.unitCone3_residual_volume_pos {scale : ℝ} (hscale : 1 < scale) :
+  0 < volume.real (residual unitConeCenter scale unitCone3)
+ObeliskGeometry.unitCone3_residual_mono {scale₁ scale₂ : ℝ} (hscale₁ : 0 ≤ scale₁) (hscale₂ : 0 < scale₂)
+  (h12 : scale₁ ≤ scale₂) : residual unitConeCenter scale₁ unitCone3 ⊆ residual unitConeCenter scale₂ unitCone3
+ObeliskGeometry.unitCone3_residual_volume_strictMono {scale₁ scale₂ : ℝ} (hscale₁ : 1 < scale₁)
+  (h12 : scale₁ < scale₂) :
+  volume.real (residual unitConeCenter scale₁ unitCone3) < volume.real (residual unitConeCenter scale₂ unitCone3)
+ObeliskGeometry.unitCone3_scale_two_certificate :
+  unitCone3 ⊆ interior (scaffold unitConeCenter 2 unitCone3) ∧
+    Disjoint unitCone3 (outerBoundary unitConeCenter 2 unitCone3) ∧
+      residual unitConeCenter 1 unitCone3 ⊆ residual unitConeCenter 2 unitCone3 ∧
+        volume.real (residual unitConeCenter 2 unitCone3) = 7 * volume.real unitCone3 ∧
+          0 < volume.real unitCone3 ∧ 0 < volume.real (residual unitConeCenter 2 unitCone3)
+'ObeliskGeometry.unitCone3_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskGeometry.unitCone3_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskGeometry.unitConeCenter_mem_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskGeometry.unitCone3_volume_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskGeometry.unitCone3_strict_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskGeometry.unitCone3_disjoint_outerBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskGeometry.unitCone3_residual_volume_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskGeometry.unitCone3_residual_volume_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskGeometry.unitCone3_residual_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskGeometry.unitCone3_residual_volume_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskGeometry.unitCone3_scale_two_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskGeometry.strict_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskGeometry.ideal_disjoint_outerBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskGeometry.residual_volume_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskGeometry.residual_volume_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskGeometry.residual_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskGeometry.residual_volume_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]

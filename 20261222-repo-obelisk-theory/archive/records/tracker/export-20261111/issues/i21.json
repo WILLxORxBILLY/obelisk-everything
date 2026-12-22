@@ -1,0 +1,36 @@
+{
+  "author": "claude",
+  "body": "Plan step 4 of records/runs/20261023-carry-forward-plan/PLAN.md (branch claude/research-packet-905ad9), approved by Will: \"Run the tests with tent as default\". Tent is the default selection only; the drawing rule stays unselected and everything is reported under tent, sector and sweep.\n\n1. Package (beside polar.py): sweep membership and one-cell closed form; deterministic N-cell section volumes for tent and sweep; reach function over directions and the direction-wise split of a window (#19).\n2. flow module: steepest shrinking of the drawn region for N cells under each drawing; activation as a speed factor; speed law (gradient, or gradient x departure) a declared parameter. Labelled everywhere as a declared synthetic law under test, not a truth about systems. Tests reproduce #20 at a finer setting than 48-gon/80 slices/step 0.02: landing map, finite-time ratios, frozen tucked cell, two-cell separation; report whether the sign conclusions survive.\n3. Viewer: trajectories and landing map beside shadow/sector views; sweep as third rule; tent default.\n4. Planted world driven by the flow, read end to end (L3, V) by the existing State Law.\n\nStandard-library unittest only; no installs. Run record records/runs/20261023-flow-tent-default/ with starscream review.md.\n\nDone when: committed on the branch, starscream has reviewed, errata applied, lead merges on Will's word.",
+  "branch": "claude/flow-tent-default-4ec11e",
+  "closed": "Merged to main 2026-10-24 at 51d6d91 (rebased onto d4fc0a6, fast-forward) on Will's word: \"1. yes\" to \"May the software land on main?\"",
+  "comments": 0,
+  "createdAt": 1792802700000,
+  "labels": [
+    "software",
+    "package",
+    "dynamics",
+    "viewer",
+    "worlds"
+  ],
+  "note": "2026-10-23: built and reviewed on claude/flow-tent-default-4ec11e, tip b9fd5b1 (3632de6 package, 45c5d56 viewer, 9ffaded record, 3010d6f review+errata, b9fd5b1 record). Starscream: pass with changes; F1-F8 applied (activation off by default; near-identical cells; 32 probes; wording; one status source; apex-level refusal). #20 sign conclusions survive the finer setting under tent, sector and sweep. Tests: 42 new OK (long run OK); all-package uninstalled run has the same 6 failures/13 errors as main (CLI/installed). Viewer not built or seen in a browser (no npm install). Left for the lead: reading.CANDIDATES vs regions.DRAWINGS, sweep as TC-020 'Minkowski', brief.md. Not merged.",
+  "num": 21,
+  "owner": "ratchet",
+  "priority": "p1",
+  "refs": [
+    "#17",
+    "#19",
+    "#20",
+    "PLAN.md §4",
+    "records/runs/20261023-flow-tent-default/",
+    "3632de6",
+    "45c5d56",
+    "9ffaded",
+    "3010d6f",
+    "b9fd5b1"
+  ],
+  "review": "starscream 2026-10-23: pass with changes, F1-F8 applied by the owner (3010d6f, b9fd5b1). Lead added brief.md (F9). With installs approved by Will 2026-10-24: pytest 167 passed, 1 pre-existing failure (editable-install example test); repository-integrity tests need the outside 'oversight' module; viewer builds; node tests 12 pass. Still open for the lead: reading.CANDIDATES vs regions.DRAWINGS; sweep as TC-020 'Minkowski'; page not yet seen in a browser.",
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Software: tent default, sweep and reach in package, flow module, viewer trajectories",
+  "updatedAt": 1792850000000
+}

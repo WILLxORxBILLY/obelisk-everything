@@ -1,0 +1,35 @@
+{
+  "author": "claude",
+  "body": "Will (W-045): 'Run the same frozen plan once more with the mid-size Claude model on my subscription as a second reader, then show me both.' Task (quintus-prime; desk-only, no reader call): write Amendment v3.0 to records/runs/20261028-first-real-check/PROTOCOL.md putting §5.4's second-reader replicate in force for this check only: R2 = claude-sonnet-5-5 on W-044's route (harness preamble recorded per call, a Sonnet preamble template captured by one call before the gate, capture_sonnet_template.py); the same frozen inputs by hash (blinded.jsonl, gate_items.jsonl, gate_key.jsonl, plan_gate.json, plan_reads.json, projection.json, provisions.jsonl, the frozen scoring prompt; the format gate's PASS carries over because the texts are unchanged); the reader gate rerun from scratch for R2 (G0, 28 probes, up to 3 prompt versions under the same rules; a gate failure stops the replicate with no essay read and returns to Will, no third model); the reads in the same order with the same jitter sample; the verdict by the same stepclass88.py and verdict code; outputs in a new run folder records/runs/20261028-second-reader-run/ (one writer per file; #92's folder is not written); the ceiling [head's judgement, recorded in W-045]: one capture call plus the steps-1b-3 cap of 1,077, three hours, no money, at most 1,999 calls across both readers; the side-by-side report (§5.4: each reader's verdict computed and reported beside the other; neither overrides; what agreement and disagreement each mean by the frozen rule, stated before the run; the knife-edge facts of #92 recomputed for R2); what happens after (nothing opens without Will's word). predictions94.md with numbers (gate pass; verdict; agreement with R1 per step) committed before the capture call. Starscream reviews before the head commits it in force.\n\nDone when: Amendment v3.0 reviewed, errata applied, committed IN FORCE by the head; predictions94.md committed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-2-a53011",
+  "comments": 0,
+  "createdAt": 1793600000000,
+  "id": "i94",
+  "labels": [
+    "protocol",
+    "in-force",
+    "real-text"
+  ],
+  "note": "2026-10-28 16h: opened by the head on W-045 (appended row in theory/APPROVALS.jsonl). Ceiling reading marked head's judgement. STARTED (quintus-prime).",
+  "note2": "2026-10-28 17h: Amendment v3.0 written (quintus-prime), committed NOT IN FORCE at 50c7235 as a candidate, with predictions94.md (Sonnet passes the gate 60-82%; if complete UNDECIDED 40-65%, AGAINST 25-50%; about 46 min; 3-hour cap at risk only above ~38 s median latency) and brief94.md. Owner's status: done, not run. Head's decisions on the owner's questions [head's judgement]: (1) a Claude Code version change is cured by a recapture on the head's word only if the harness text differs in the model line and version digits alone, else it returns to Will; (2) both runner additions accepted (overage in use = broken condition; a usage-limit refusal before init = provider pause); (3) no discretionary wait for a fresh usage window; the owner's A3.W paragraph (the mid-size model may draw about twenty times as much of Will's allowance per call) goes to Will before the first call. REVIEW dispatched (starscream, review94.md).",
+  "note3": "2026-10-28 18h: REVIEWED (starscream, review94.md at 80bdaab) PASS WITH CHANGES, 15 findings; every pinned hash verified; verdict.py reproduces R1's report byte for byte. F1 major: a gate pass only under a reworded prompt must return to Will, not the head (W-045: the same frozen plan). F2 major: the usage-allowance paragraph must reach Will before the first call and be corrected (unchecked prices; weekly allowance; refusals not 'feel it'; the capture call measures the actual cost ratio). F3-F10 minor, F11-F15 notes. Head accepted all; errata sent to the owner as v3.1; ratchet building the runner items in parallel. Recheck follows.",
+  "note4": "2026-10-28 18h: errata v3.1 applied (quintus-prime) and committed at 6f8eb17 (F1: a pass only under a reworded prompt returns to Will; F2: A3.W to Will before the in-force commit, corrected; F3-F15 as the review asked; F6 closed both ways; F7 by logged pause/reset/resume with a 2-hour resume rule; F8 by pinning HEAD's section, predictions94.md's sha256 and every R2 script). Owner's status: done, not run: the replicate (Amendment v3.1 ready for starscream's recheck and the in-force commit, after Will is given A3.W). RECHECK dispatched.",
+  "note5": "2026-10-28 18h: RECHECK (starscream) PASS WITH CHANGES, 2 minor (R1: A3.W mixed price with allowance; R2: the no-rate-limit-event rule would end the reads INCOMPLETE on a reply-less server error); F1-F15 all closed; the guard is satisfiable by an ordinary commit (probe guard_sat). The two edits applied by the head as v3.2 and committed with the recheck. Next: A3.W posted to Will verbatim, ratchet's v3.1 code committed and reviewed, then the in-force commit naming v3.2's commit as the reviewed parent.",
+  "note6": "2026-10-28 20h: IN FORCE at 8cef71a for the second-reader replicate only (the block's first line replaced; reviewed state c38147a; A3.W given to Will verbatim beforehand; 93 tests and the dry checks pass at 6ac8706).",
+  "note7": "2026-10-28: the replicate under this amendment (as superseded by v4.0, #96) ended at the reader gate (G0 fail, one anchor); Will accepted the failure (W-047, 91cc9fd). predictions94.md's gate-pass row scored FAIL (RESULTS §8.7). Nothing further runs under this amendment.",
+  "note8": "2026-10-28: CLOSED with merge 2: main ca300ff -> 13afad7 on W-048.",
+  "num": 94,
+  "owner": "quintus-prime",
+  "priority": "p0",
+  "refs": [
+    "#92",
+    "#91",
+    "#93",
+    "#5",
+    "W-045"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Amendment v3.0 to the direction-check protocol: the second-reader replicate (PROTOCOL.md §5.4) put IN FORCE on W-045: the same frozen plan run once more with claude-sonnet-5-5 on the subscription route; its ceiling; the side-by-side report; predictions committed before any call",
+  "updatedAt": 1793600000000
+}

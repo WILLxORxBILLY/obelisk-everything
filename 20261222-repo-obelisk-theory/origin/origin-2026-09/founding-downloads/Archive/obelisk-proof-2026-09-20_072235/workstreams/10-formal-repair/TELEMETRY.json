@@ -1,0 +1,82 @@
+{
+  "task": "Repair vacuous Lean belief-surface mechanism",
+  "budget": {
+    "type": "instruction-level wall-clock and soft token target",
+    "wall_minutes": 70,
+    "diagnostic_at_minutes": 55,
+    "soft_tokens": 45000,
+    "enforced_by_runtime": false,
+    "diagnostic_triggered": false,
+    "diagnostic_trigger_reason": null
+  },
+  "observed": {
+    "start_utc": "2026-09-20T12:37:10Z",
+    "end_utc": "2026-09-20T12:43:24Z",
+    "wall_seconds_approx": 374,
+    "input_tokens": null,
+    "output_tokens": null,
+    "token_counts_status": "unavailable from exposed tooling"
+  },
+  "toolchain": {
+    "path": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/07-formal/toolchain/lean-4.34.0-darwin_aarch64/bin/lean",
+    "version": "Lean 4.34.0 arm64-apple-darwin24.6.0 commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b Release"
+  },
+  "commands": [
+    {"command": "lean --version", "exit": 0},
+    {"command": "lean RepairSmoke.lean (RED, before implementation)", "exit": 1, "expected": true},
+    {"command": "lean ObeliskRepair.lean (attempt 1)", "exit": 1},
+    {"command": "lean ObeliskRepair.lean (attempt 2)", "exit": 1},
+    {"command": "lean ObeliskRepair.lean (attempt 3)", "exit": 0},
+    {"command": "lean ObeliskRepair.lean (attempt 4, removal of native_decide)", "exit": 1},
+    {"command": "lean ObeliskRepair.lean (attempt 5)", "exit": 1},
+    {"command": "lean ObeliskRepair.lean (attempt 6)", "exit": 0},
+    {"command": "lean RepairSmoke.lean without LEAN_PATH", "exit": 1},
+    {"command": "python3 verify.py", "exit": 0}
+  ],
+  "final_verification": {
+    "source_scan": "26 theorem declarations; every theorem has #print axioms; no sorry, admit, or custom axiom declaration",
+    "certificate_compile_exit": 0,
+    "smoke_compile_exit": 0,
+    "executable_trace": [4, 2, 3, 3],
+    "output_file": "verification-output.txt"
+  },
+  "proof_obligations": {
+    "proved": [
+      "original active predicate is impossible",
+      "all original updates are fixed",
+      "original active theorem is vacuous and dichotomy collapses",
+      "corrected signed interface preserves ideal exclusion and residual positivity",
+      "conditional inward/outward/inactive measurement signs",
+      "finite-run positivity and ideal exclusion",
+      "explicit rational mechanism satisfies inward, outward, and inactive proper-effect laws",
+      "explicit scalar sign theorems without an assumed StrictMeasure",
+      "computed three-action trace",
+      "positive and strictly decreasing finite rational contraction trajectory",
+      "threshold specification and witness"
+    ],
+    "refuted": [
+      "existence of any active belief under the original universally quantified interface"
+    ],
+    "open": [
+      "full arbitrarily-small eventual-gap theorem"
+    ]
+  },
+  "artifacts_written": [
+    "ObeliskRepair.lean",
+    "ObeliskRepair.olean",
+    "RepairSmoke.lean",
+    "verify.py",
+    "verification-output.txt",
+    "REPORT.md",
+    "TELEMETRY.json",
+    "red-output.txt",
+    "compile-attempt-1.txt",
+    "compile-attempt-2.txt",
+    "compile-attempt-3.txt",
+    "compile-attempt-4.txt",
+    "compile-attempt-5.txt",
+    "compile-attempt-6.txt",
+    "smoke-output.txt"
+  ],
+  "blockers": []
+}

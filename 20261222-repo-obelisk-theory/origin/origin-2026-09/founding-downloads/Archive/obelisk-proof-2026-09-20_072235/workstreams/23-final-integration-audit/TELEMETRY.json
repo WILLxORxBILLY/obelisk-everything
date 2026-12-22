@@ -1,0 +1,93 @@
+{
+  "worker": "23-final-integration-audit",
+  "observed_start": "2026-09-20T08:52:38-05:00",
+  "observed_end": "2026-09-20T08:55:27-05:00",
+  "budget": {
+    "wall_target_minutes": 30,
+    "soft_new_token_target": 25000,
+    "diagnostic_trigger_minutes": 24,
+    "diagnostic_trigger_token_fraction": 0.8,
+    "enforcement": "instruction-level target, not a provider hard cap",
+    "diagnostic_mode_entered": false,
+    "diagnostic_trigger_reason": null
+  },
+  "token_counts": {
+    "new_tokens": null,
+    "reason": "provider token telemetry unavailable"
+  },
+  "commands": [
+    {
+      "description": "first attempt to create directory and run copied checks",
+      "exit": 126,
+      "result": "workdir was resolved before directory creation; no check ran"
+    },
+    {
+      "description": "create owned directory, copy and run unified and integrated Python checks, py_compile",
+      "exit": 0,
+      "result": "unified 425 checks passed; integrated Theorem 10 338 checks passed; copies compiled"
+    },
+    {
+      "description": "first audit/Lean invocation",
+      "exit": 2,
+      "result": "audit script was addressed relative to Mathlib cwd; stopped before Lean compile"
+    },
+    {
+      "description": "remove accidental temporary shared copy, run exact audit, compile owned cone certificate copy",
+      "exit": 0,
+      "result": "audit passed; Lean 4.34.0/Mathlib compile passed; temporary shared copy removed"
+    },
+    {
+      "description": "scan owned Lean source for proof escapes and compiler log for errors",
+      "exit": 0,
+      "result": "zero proof-escape matches; zero compiler error matches"
+    }
+  ],
+  "proof_obligations": {
+    "proved_or_accepted": [
+      "U1 exact cubic residual-volume formula",
+      "U1 strict enclosure and strict nested-body inclusion",
+      "U1 Hausdorff and volume approach as d tends to zero",
+      "U2 inverse regularity, exact lift, absolute-continuity chain rule and sign transfer",
+      "Theorem 10 exact three-token/four-gain/sensitivity-1-and-4 execution",
+      "positive productive-work identities for both held epochs",
+      "unit right-circular cone machine certificate and its specialized homothety consequences",
+      "D1-D4 distributional existence/sufficiency/non-entailment claims within stated hypotheses",
+      "conditional horizontal pole-minimum theorem and T3 distinction statements"
+    ],
+    "refuted_or_blocked": [
+      "Displayed package marginal P_e plus an unpaired cost multiset as a sufficient adoption-reviewed controller state"
+    ],
+    "open_author_meanings": [
+      "T3 and phrase not measurable by time",
+      "relation, if any, of T3 to L3, q, q-prime, apex or averaging",
+      "arbitrary semantic placement and numerical axis scale",
+      "author-ratified metric/path class",
+      "semantic truth valuation or potency order",
+      "empirical calibration of adoption, exposure, density, allocation and opening inputs"
+    ]
+  },
+  "blocking_finding_count": 1,
+  "blocking_fix": "Expose typed review law nu_e with type/cost/adoption association and exposure e, or weaken the arrow to (e,{c_j})->threshold frontier and state P_e is not a controller input.",
+  "artifacts_written": [
+    "REPORT.md",
+    "TELEMETRY.json",
+    "audit_check.py",
+    "AUDIT_CHECK_OUTPUT.json",
+    "audit_stdout.txt",
+    "check_unified_copy.py",
+    "CHECK_OUTPUT.json",
+    "unified_stdout.txt",
+    "integrated_witness_copy.py",
+    "integrated_witness.json",
+    "integrated_stdout.txt",
+    "integrated_trajectory.csv",
+    "integrated_trajectory.svg",
+    "ConeCertificate.copy.lean",
+    "cone_verifier.log"
+  ],
+  "shared_source_files_modified": false,
+  "issues": [
+    "Two path/cwd invocation errors were corrected and are not counted as verification.",
+    "A temporary ConeCertificate.copy.lean was accidentally copied into the shared Mathlib cwd during the failed invocation; it was removed before successful verification, and a search confirmed it no longer exists there."
+  ]
+}

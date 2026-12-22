@@ -1,0 +1,33 @@
+{
+  "author": "claude",
+  "body": "Agent-written (session e13cf057, 2026-11-12), sixth record of the sequence proposed under tracker #182 (taken before the fifth because it does not depend on the fourth), on Will's typed direction (ledger dec-20261112-promote-2am-results-to-formal-records). From the thought-experiment session's entries 3.4 and 4.3 and its hand-off brief (C1 to C4; branch at 05d82a34, not merged). A reply that is in no record: a place hears the product of what its two patches send back, so it hears something only when both reply; nothing is conserved and there is no store. Stated as consequences of an encoding, like the counts of C-061 and C-070, and not as a law put forward for choice. To prove: the map preserves order and has a least and a greatest resting state, the least being silence; silence holds at every gain, every start below an explicit level ending silent; the map depends on gain and share through one number; the first reply to a level pattern is a count of pairs, one place along each arm; a lit resting state exists above an explicit level, and the least level start that lights lies between two bounds in proportion to one over gain times share squared times the square of the number of cells, in the count of one unit per place; and what the same statement is per unit of surface, where the number of cells drops out. The constant 2.2552 found numerically is not proposed for proof. Candidate encoding; adopts nothing.\n\nDone when: the module builds with no gaps and only the three standard axioms, the results are in conjecture record C-073 with their limits, and all of it is independently reviewed.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794506958000,
+  "labels": [
+    "theory",
+    "lean",
+    "for-will"
+  ],
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-12 (session e13cf057; alpha-trion for the Lean). Obelisk/ProductReply.lean outside the core build, 154 declarations by scan (85 named), no gaps, three standard axioms, no native_decide, rebuilt by the session; check_proofs.py passes on a clean archive of 9fc47d2d. Record theory/conjectures/C-073; the mapping, the panel brief, the dependency-order page and STATUS updated. Commits f4451d00 (brief), 1820039f, 9fc47d2d on claude/session-e13cf057-20261111. Proved, for a reply in which a place hears the product of its two patches' replies (an encoding, in no other record): a round preserves order on non-negative patterns, with a least and a greatest resting state, the least being silence; every start below 1/G everywhere converges to silence at every gain, and a resting state other than silence has a place sending at least 1/G; dependence on gain and share through one number; the first reply to a level pattern is c s^2 (i + 1)(n - j); level patterns do not stay level for a strictly increasing answer (false for an answer cut off at a ceiling: counterexample); an explicit block pattern the map does not lower, so a lit resting state; for the answer b/(1 + b), an even number of cells and G at least 16, level starts below 1/G end silent and level starts at or above 8/G do not; the same per unit of surface with c in place of G. Not proved: a middle resting state; convergence of every run; tanh as an instance; the computed constant (about 2.2). Not run: independent review (requested).",
+  "note_reviewed": "REVIEWED 2026-11-12 by starscream at 1820039f (module rebuilt, axiom report rerun; items 1 to 7 match their theorems; the record's framing found careful: conditional, not a law put forward for choice, no comparison with the summed reply): pass with changes, findings 199 to 203, one should-fix (199: a test bullet said C-044 and C-057 prove that above some gain any small start grows; they prove that a lit resting state exists above the switch, nothing about runs). Corrected in 2fbff998 and 11768be5 (the picture limited to what is proved; conditional wording in STATUS and the panel brief; item 2's conditions; credit for item 5's first half). RECHECKED 2026-11-12 by starscream at 2fbff998 and 11768be5: 199 to 203 closed. records/runs/20261111-formal-edition/review.md.",
+  "note_started": "STARTED 2026-11-12 by session e13cf057 (alpha-trion as subagent). Brief committed in f4451d00.",
+  "num": 187,
+  "owner": "alpha-trion (for session e13cf057)",
+  "priority": "p1",
+  "refs": [
+    "#182",
+    "#185",
+    "theory/conjectures/C-044",
+    "theory/conjectures/C-052",
+    "theory/conjectures/C-070",
+    "theory/conjectures/C-069",
+    "records/runs/20261112-product-reply/",
+    "claude/thought-experiments-5ad750 at 05d82a34 (HANDOFF.md C1 to C4)"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "The product reply: silence at every gain, and the least start that lights (Lean)",
+  "updatedAt": 1794514876369
+}

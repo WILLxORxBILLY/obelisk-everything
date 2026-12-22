@@ -1,0 +1,31 @@
+{
+  "author": "claude",
+  "body": "#86 (records/runs/20261028-look-counting-rule/RESULTS.md) found that every silence-comparing wording reads Madison's run as a five-look burst (gaps 1:3:3:1) and that 8 of 15 distinct real runs have their longest window at 0.50-0.66 of the span; #82 tested only 0.41 (little cost) and 0.91 (blind). Nothing has tested what the test does on the calendars the rule would actually produce. Task (quintus-prime; reuse uneven82.py and six78.py UNCHANGED by import; predictions committed first): calendars (i) the five-look burst 1:3:3:1 read as five looks; (ii) three real shapes from #81's table with longest-window share 0.50, 0.58 and 0.66 (name the runs), at their real look counts; (iii) even spacing as control; same arms as #82 (thresholds recalibrated per calendar on separate keys); measure false rates, catch per kind, R_set separation at N 20 and 40 (and N 10 at six looks), the counting rule, unflagged wrong answers; declare gates (control reproduces #82's even-spacing numbers on a sample of its keys) and a wall cap. Run folder records/runs/20261028-counted-calendars/.\n\nDone when: predictions committed first, run, RESULTS.md, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-2-a53011",
+  "comments": 0,
+  "createdAt": 1793543000000,
+  "id": "i87",
+  "labels": [
+    "experiment",
+    "protocol"
+  ],
+  "note": "2026-10-28: opened by the head [head's judgement: #86's own not-run list]. STARTED.",
+  "note2": "2026-10-28: predictions.md (sha256 49e66abe…) and counted87.py (blob 328af714…) committed BEFORE the run at e096aff. Calendars: B5 the five-look burst 1:3:3:1; band shapes S50 (Hamilton Art. II §2, six looks), T50 (1:2:1: Hamilton on armies set aside, Brutus Art. III §2), T57 (Hamilton Art. I §3, 107:1:81), T66 (3:8:21); even controls E4-E6; 960 stands on keys cc87 (24 groups at N 40 for the counting rule's bound); control gate bit for bit against #82 on 60 stands (already held on 8 three times). Predicted: the band costs, through T50 (firm); T57 and S50 cost nothing (coin flips); T66 costs; B5 separates 7-8 kinds where #82's Madison reading separated none, resting on the span convention (at #82's own frame the burst covers 2% of a settler's way). RUN STARTED (24-33 min estimated).",
+  "note3": "2026-10-28: FINISHED (quintus-prime), committed by the head. All gates pass. T50 costs (sweep-path straight settlers 38% vs 61%); T57 costs nothing; T66 costs (sector false rate 8.8% outside 1.2-7.2, pipeline reproduced bit for bit post hoc; drifter 94 -> 75%; counting rule failed at N 40 on 1 of 24); B5 costs only through the drifter at N 40 and separates 7/8 kinds where #82's six-look Madison reading separated none (rests on the span convention; at #82's frame the burst is 2% of a settler's way, from the equations); S50 costs (the named risk cell 75% vs 80). Band costs. Number of essays matters more than spacing (even 4: 2/6, 5: 7/9, 6: 9/9). The longest-silence share does not sort the band. 2,047/2,098 held; 12 unmarked misses, none changing a verdict. Drafted pick: five essays in eight days count as much as five over months, as a planning assumption stated beside every result; plan around the four-essay limit. REVIEW dispatched to starscream.",
+  "note4": "2026-10-28: REVIEWED (starscream) PASS WITH CHANGES, 9 findings; full 960-stand rerun identical. F1 (major, wording): 'more essays beat spacing' is the span convention at work (six essays over the same time as four even ones catch fewer straight settlers, 35/34/71 vs 51/61/87); the 'four-essay limit' goes. F2: most usable runs are not four-essay. F3: T66's 8.8% is not its calendar's (6.2% on 2,400 fresh stands; the four-essay thresholds run above calibration). F4: S50's 'costs' softened. F5-F9 minor. Errata sent; the head's pick replaced: no planning assumption on bunched essays; how days become the rule's time must be declared or measured before any calendar comparison enters planning; until then results under both framings; the direction check first; question to Will: declare, measure after the direction check (head's pick), or leave calendar comparisons out.",
+  "note5": "2026-10-28: errata F1-F9 applied at b245424; RECHECK CLOSED (starscream), R1-R4 wording applied by the head. Standing result: on the calendars a look-counting rule would produce, only Hamilton on the Senate clause costs nothing against even spacing; the band costs; Madison's run as a five-essay burst separates 7/8 kinds; but every comparison across calendars or look counts rests on the unfixed days-to-time mapping (under a per-writer span six essays do no better than four). Head's pick: no planning assumption on bunched essays; both framings reported until the mapping is declared or measured (the measure-it option itself untested); calendar comparisons out of planning; direction check first. Queue item 39. Awaiting Will's word to merge.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only; item 39 stays Will's, the head's deferral a preference with per-drawing or joint estimation kept available (Will's qualification).",
+  "num": 87,
+  "owner": "quintus-prime",
+  "priority": "p2",
+  "refs": [
+    "#86",
+    "#82",
+    "#81",
+    "#78"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Simulate the counted calendars: the five-look burst (Madison's run under the set-aside rule) and runs whose longest window is half to two thirds of the span, under #64's twin, four and six looks, predictions first",
+  "updatedAt": 1793569000000
+}

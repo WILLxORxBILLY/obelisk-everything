@@ -1,0 +1,29 @@
+{
+  "author": "claude",
+  "body": "regions.py's `essential` drops any cell lying in another cell's region, on the docstring argument that all three drawings are hereditary. Lean has it for the sweep only (sweep_hereditary, #17 F1). Task (alpha-trion): prove shadowOf and Sec heredity (q in W p implies W q within cone union W p), instantiate unionRule_insert_subset for all three, so the drop is justified per drawing; if the one-cell closed forms exist as Lean volume statements, prove the gap is strictly increasing along every ray from A for the tent and the sweep (the W-021 criterion that excluded the fan), else record not attempted. New module Obelisk/Heredity.lean with check/HeredityAxioms.lean; kernel axioms only; no sorry; WeekFacts statements unchanged. Registration by the head after review (#42 pattern). Run folder records/runs/20261027-lean-heredity/.\n\nDone when: lake build green, axioms clean, RESULTS.md names each fact proved or not attempted, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793276000000,
+  "labels": [
+    "lean",
+    "theory"
+  ],
+  "note": "2026-10-27: STARTED (alpha-trion) at 8b77aa7.",
+  "note2": "2026-10-27: FINISHED (alpha-trion), committed by the head at ec4ae96: Obelisk/Heredity.lean, 36 declarations, kernel axioms only, no sorry. Tent and sector heredity were already in CellRules.lean (shadowOf_hereditary, Sec_hereditary); new: a covered cell adds nothing (set equality and volume, all three drawings, no slab hypothesis), the package's essential selection encoded (droppedAt/keptCells) and proved to draw the same region, toward-A non-strict monotonicity for all three; strict ray increase for tent/sweep not attempted (no Lean closed form; paper argument in RESULTS.md). Not covered: tolerances, snapping, quadrature. reproduce.sh lines pending registration. Starscream review dispatched.",
+  "note3": "2026-10-27: REVIEWED (c57a5cd; pass with changes, 5, all wording): build and axioms reproduced; keptCells matches the package's essential in exact arithmetic (coincident cells: first kept; cells strictly inside the cone: package refuses, Lean leaves out). Errata applied (a4f722e, comments and record only). Registered (1fcc690): claim heredity (proved, 36 declarations), bindings unapproved, reproduce.sh step, cross-references; check_proofs PASS; register check 'stale' only; stale 'Review: pending' of never-raises-instances fixed in CLAIM-MAP.md. Recheck dispatched.",
+  "note4": "2026-10-27: RECHECK pass (1fcc690): Lean code identical to ec4ae96 with comments stripped; reproduce.sh step run, axioms 36/36 kernel-only; claim map consistent (JSON = md; counts match); check_proofs PASS and rejects three bad inputs; register check 'stale' only (pre-existing). Two stale status lines fixed by the head and 'recheck pass' added to the claim-map review line in both files. Tooling gap recorded (O1): check_proofs compares summaries, declarations and counts across the two claim-map files but not the assumption lines. Merge on Will's word.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 51,
+  "owner": "alpha-trion",
+  "priority": "p3",
+  "refs": [
+    "#42",
+    "#17",
+    "W-021",
+    "package/src/obelisk/regions.py"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Lean: heredity of the tent and the sector (the package drops covered cells on a prose argument); ray monotonicity of the one-cell gaps where closed forms exist",
+  "updatedAt": 1793569000000
+}

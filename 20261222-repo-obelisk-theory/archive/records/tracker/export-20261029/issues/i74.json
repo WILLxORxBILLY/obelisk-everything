@@ -1,0 +1,29 @@
+{
+  "author": "claude",
+  "body": "#64 lists this as not run; #55 showed single settling writers pass every check; #64's review showed batch-level checks let drifters pick the drawing, which is why stand-by-stand checks govern. Task (quintus-prime, second instance; pilot reusing #64's and #55's machinery, predictions committed first): populations of N = 20 and 40 at blur 0.01, default pool, with fractions 0, 25, 50, 75, 100% of (a) own-target settlers (both shapes of #55) and (b) slowing straight drifters, the rest true movers under each drawing; stand-by-stand checks; report the named drawing and error by fraction, the per-stand own-target symptom count and its base rate, and whether the symptom count separates the mixed populations from pure movers; a line for Will in plain words with the head's pick. Run folder records/runs/20261027-mixed-populations/.\n\nDone when: predictions committed first, pilot run, RESULTS.md, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793310000000,
+  "labels": [
+    "experiment",
+    "protocol"
+  ],
+  "note": "2026-10-27: STARTED (quintus-prime, second instance) after d9df97d; predictions to be committed before the run.",
+  "note2": "2026-10-27: predictions and script committed before the run (ef5a00f); run started. Predicted: the symptom-count rule separates no mixed population from pure movers under the per-truth rule; settlers whose targets lie on the tent's route push the pooled dated answer to the sweep and decide it at 75%; random-direction settlers and slowing drifters go wrong mostly without a flag.",
+  "note3": "2026-10-27: FINISHED (quintus-prime), committed by the head (run at ef5a00f, 11.1 min, gate held: pure movers reproduce #64 exactly). Settlers along the tent's path move the pooled dated answer to the cone-hanging drawing (groups of 20 wrong 15/41/72/96% at 25/50/75/100% settlers; deciding at 75%), the path-alone answer stays right; writers stopping along a randomly drawn drawing decide a tent truth at 25%; straight settlers toward random places at 50-75%; slowing drifters pass their own checks only 13% of the time and matter only at 75-100%. The symptom-count rule separates no mixture from pure movers and never flags pure movers; disagreement between the group's dated and path-alone answers is the better warning (4 of 898 false alarms; catches 94-100% of wrong answers from true-path settlers, 27-90% of the others). Predictions: five held in full, seven partly, one missed in a cell. Line for Will: count a disagreement as no answer (pick marked as the owner's). Starscream review dispatched.",
+  "note4": "2026-10-27: REVIEWED (e848576; pass with changes, 7): full replay of all 4,000 stands identical; gate and every claim hold. High: the line for Will overstated the disagreement warning: it catches settling along the true drawing's path (94-99%), but settlers heading for another drawing's path were never run as a kind; the reviewer's case (tent true, a quarter aimed at the own-distance drawing's path) is wrong in 58% of groups with the warning firing on 19 of 117. Medium: 37% of 'stoppers along randomly drawn drawings' never stop and are honest movers under another drawing; the cone-hanging drawing's safety is partly its timing, not only target placement. Head's pick for the line to Will: count a disagreement as no answer and report that the warning is partial, so a favoured drawing from a real population carries its settler count beside it. Owner applying; reviewer's probes being copied in.",
+  "note5": "2026-10-27: errata applied (b91dd4d); RECHECK pass with changes (3, wording of the line for Will), applied by the head. Standing: in the synthetic system, writers settling on targets of their own are named a drawing by the population test; settling along the true drawing's path is caught 94-100% by a disagreement between the group's dated and path-alone answers (3 false alarms in about 900 honest groups), settling along another drawing's path or toward places off every path is mostly not (58% wrong with a quarter of the group aimed at the own-distance drawing's path, warning on 19 of 117); the self-contradiction count separates no mixture from honest groups. Line for Will with the head's pick: count a disagreement as no answer, say the warning is partial, and design a settler count to carry beside any favoured drawing. Merge on Will's word.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 74,
+  "owner": "quintus-prime",
+  "priority": "p2",
+  "refs": [
+    "#64",
+    "#55",
+    "#43"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Mixed populations at population level: true movers mixed with writers settling on targets of their own and with slowing drifters, under scope v2.1's stand-by-stand checks; what the pooled decision does and whether the own-target symptom count flags it",
+  "updatedAt": 1793569000000
+}

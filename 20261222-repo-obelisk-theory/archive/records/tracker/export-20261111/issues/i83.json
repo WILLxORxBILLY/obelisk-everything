@@ -1,0 +1,29 @@
+{
+  "author": "claude",
+  "body": "#80's review L3: TC-025 appended a dated note to THEORY.md:316 (and CURRENT-POSITION.md:271, which the research contract does not cover). The research contract (research_contract.current-edition.json) pins THEORY.md's section 8 digest and whole-file hash; check_research.mjs must pass again. Task (ratchet): add the TC-025 block as #61 did for TC-024 (records/runs/20261027-register-reconciliation/ and #61's run folder show the form), with the digests computed from the committed file; confirm the math pin by rendering; run check_research.mjs and test_research.mjs with `export OBELISK_NODE_MODULES=/Users/founder/Developer/canonicle/oversight/obelisk/.github/scripts/node_modules` and the resolve hook records/runs/20261027-checker-scope/resolve_external_modules.mjs (read-only use of modules found on this machine, as #41 established); run check_all.py and report its lanes. Run folder records/runs/20261027-contract-refresh-tc025/.\n\nDone when: the contract passes its checker on the committed THEORY.md, RESULTS.md written, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-2-a53011",
+  "comments": 0,
+  "createdAt": 1793517000000,
+  "id": "i83",
+  "labels": [
+    "software",
+    "checks"
+  ],
+  "note": "2026-10-27 night: opened by the head from #80's review finding L3. STARTED (ratchet).",
+  "note2": "2026-10-27 night: FINISHED (ratchet), committed by the head. Values agree with #80's reviewer (section 8 digest 74509552..., whole-file 4ae95d90...; math pin unchanged). New block tc025Refresh; documents pin 111 -> 112 re-pinned in checkedDocuments (the form requires it). [head's judgement] the one edit outside the contract file (test_research.mjs block list) accepted, as that file's comment asks. Checker 0 errors; node tests 18/18; check_all no failing lane (four lanes unavailable here as before); package tests 181 passed, 1 known failure; six negative controls fail as they should. REVIEW dispatched to starscream.",
+  "note3": "2026-10-27 night: REVIEWED (starscream) PASS WITH CHANGES, 2 wording findings (M1 the git-status remark unsupported by the record; L1 CURRENT-POSITION 271 guarded by the register snapshot though outside the contract), applied by the head; every pinned value recomputed independently and matching; 11 adversarial cases fail as they should. RECHECK dispatched. Note for #41's owner (reviewer's I3, predates #83): the checker silently ignores a section digest filed under a heading the contract lacks.",
+  "note4": "2026-10-27 night: RECHECK CLOSED (starscream). Lands with #80. Awaiting Will's word to merge.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 83,
+  "owner": "ratchet",
+  "priority": "p1",
+  "refs": [
+    "#80",
+    "#61",
+    "#41"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Research contract refresh for TC-025 (#80): THEORY.md changed at line 316; new contract block with the section 8 digest and whole-file hash; math pin confirmed by rendering; checker run with the external node modules",
+  "updatedAt": 1793569000000
+}

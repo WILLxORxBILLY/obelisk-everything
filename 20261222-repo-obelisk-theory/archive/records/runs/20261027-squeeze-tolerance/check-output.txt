@@ -1,0 +1,265 @@
+tracker #75 check75; run cut: None; gates {'G-a base': True, 'G-r d_dx0.95': True, 'G-r d_dx1.05': True, 'G-r dc_dx0.9': True}; interpretable True; wall 977 s
+
+== Table A: per setting, dated error % (tent / sector / sweep), path-alone error %, two answers differ % (of named), counts; N = 10 / 20 / 40 / 80
+  base       N10  Y | tent 178/200 [171/0/7] t3.9 r7.9 x7.3 | sector 194/200 [0/194/0] t0.0 r0.0 x0.0 | sweep 200/200 [0/0/200] t0.0 r0.0 x0.0
+  base       N20  Y | tent 99/100 [98/0/1] t1.0 r2.0 x1.0 | sector 100/100 [0/100/0] t0.0 r0.0 x0.0 | sweep 100/100 [0/0/100] t0.0 r0.0 x0.0
+  base       N40  Y | tent 50/50 [50/0/0] t0.0 r0.0 x0.0 | sector 50/50 [0/50/0] t0.0 r0.0 x0.0 | sweep 50/50 [0/0/50] t0.0 r0.0 x0.0
+  base       N80  Y | tent 25/25 [25/0/0] t0.0 r0.0 x0.0 | sector 25/25 [0/25/0] t0.0 r0.0 x0.0 | sweep 25/25 [0/0/25] t0.0 r0.0 x0.0
+  d_dx0.97   N10  n | tent 177/200 [162/0/15] t8.5 r20.9 x12.4 | sector 194/200 [0/194/0] t0.0 r0.0 x0.0 | sweep 200/200 [0/0/200] t0.0 r0.0 x0.0
+  d_dx0.97   N20  Y | tent 99/100 [96/0/3] t3.0 r8.1 x5.1 | sector 100/100 [0/100/0] t0.0 r0.0 x0.0 | sweep 100/100 [0/0/100] t0.0 r0.0 x0.0
+  d_dx0.97   N40  Y | tent 50/50 [50/0/0] t0.0 r2.0 x2.0 | sector 50/50 [0/50/0] t0.0 r0.0 x0.0 | sweep 50/50 [0/0/50] t0.0 r0.0 x0.0
+  d_dx0.97   N80  Y | tent 25/25 [25/0/0] t0.0 r0.0 x0.0 | sector 25/25 [0/25/0] t0.0 r0.0 x0.0 | sweep 25/25 [0/0/25] t0.0 r0.0 x0.0
+  d_dx0.95   N10  n | tent 175/200 [152/0/23] t13.1 r42.3 x29.1 | sector 194/200 [1/193/0] t0.5 r1.0 x0.5 | sweep 200/200 [0/0/200] t0.0 r0.0 x0.0
+  d_dx0.95   N20  n | tent 99/100 [94/0/5] t5.1 r33.3 x28.3 | sector 100/100 [0/100/0] t0.0 r0.0 x0.0 | sweep 100/100 [0/0/100] t0.0 r0.0 x0.0
+  d_dx0.95   N40  Y | tent 50/50 [50/0/0] t0.0 r30.0 x30.0 | sector 50/50 [0/50/0] t0.0 r0.0 x0.0 | sweep 50/50 [0/0/50] t0.0 r0.0 x0.0
+  d_dx0.95   N80  Y | tent 25/25 [25/0/0] t0.0 r20.0 x20.0 | sector 25/25 [0/25/0] t0.0 r0.0 x0.0 | sweep 25/25 [0/0/25] t0.0 r0.0 x0.0
+  d_dx0.93   N10  n | tent 174/200 [132/0/42] t24.1 r57.5 x36.8 | sector 194/200 [2/192/0] t1.0 r1.0 x0.0 | sweep 200/200 [0/0/200] t0.0 r0.0 x0.0
+  d_dx0.93   N20  n | tent 99/100 [87/0/12] t12.1 r64.6 x52.5 | sector 100/100 [0/100/0] t0.0 r0.0 x0.0 | sweep 100/100 [0/0/100] t0.0 r0.0 x0.0
+  d_dx0.93   N40  Y | tent 50/50 [49/0/1] t2.0 r64.0 x62.0 | sector 50/50 [0/50/0] t0.0 r0.0 x0.0 | sweep 50/50 [0/0/50] t0.0 r0.0 x0.0
+  d_dx0.93   N80  Y | tent 25/25 [25/0/0] t0.0 r76.0 x76.0 | sector 25/25 [0/25/0] t0.0 r0.0 x0.0 | sweep 25/25 [0/0/25] t0.0 r0.0 x0.0
+  dc_dx0.97  N10  n | tent 177/200 [158/0/19] t10.7 r19.8 x10.2 | sector 194/200 [0/194/0] t0.0 r0.0 x0.0 | sweep 200/200 [0/0/200] t0.0 r0.0 x0.0
+  dc_dx0.97  N20  n | tent 99/100 [94/0/5] t5.1 r7.1 x4.0 | sector 100/100 [0/100/0] t0.0 r0.0 x0.0 | sweep 100/100 [0/0/100] t0.0 r0.0 x0.0
+  dc_dx0.97  N40  Y | tent 50/50 [50/0/0] t0.0 r0.0 x0.0 | sector 50/50 [0/50/0] t0.0 r0.0 x0.0 | sweep 50/50 [0/0/50] t0.0 r0.0 x0.0
+  dc_dx0.97  N80  Y | tent 25/25 [25/0/0] t0.0 r0.0 x0.0 | sector 25/25 [0/25/0] t0.0 r0.0 x0.0 | sweep 25/25 [0/0/25] t0.0 r0.0 x0.0
+  dc_dx0.95  N10  n | tent 175/200 [146/0/29] t16.6 r37.1 x22.9 | sector 194/200 [1/193/0] t0.5 r1.0 x0.5 | sweep 200/200 [0/0/200] t0.0 r0.0 x0.0
+  dc_dx0.95  N20  n | tent 99/100 [90/0/9] t9.1 r27.3 x22.2 | sector 100/100 [0/100/0] t0.0 r0.0 x0.0 | sweep 100/100 [0/0/100] t0.0 r0.0 x0.0
+  dc_dx0.95  N40  Y | tent 50/50 [49/0/1] t2.0 r14.0 x16.0 | sector 50/50 [0/50/0] t0.0 r0.0 x0.0 | sweep 50/50 [0/0/50] t0.0 r0.0 x0.0
+  dc_dx0.95  N80  Y | tent 25/25 [25/0/0] t0.0 r4.0 x4.0 | sector 25/25 [0/25/0] t0.0 r0.0 x0.0 | sweep 25/25 [0/0/25] t0.0 r0.0 x0.0
+  dc_dx0.93  N10  n | tent 174/200 [110/0/64] t36.8 r51.7 x29.9 | sector 194/200 [1/193/0] t0.5 r1.0 x0.5 | sweep 200/200 [0/0/200] t0.0 r0.0 x0.0
+  dc_dx0.93  N20  n | tent 99/100 [71/0/28] t28.3 r57.6 x35.4 | sector 100/100 [0/100/0] t0.0 r0.0 x0.0 | sweep 100/100 [0/0/100] t0.0 r0.0 x0.0
+  dc_dx0.93  N40  n | tent 50/50 [43/0/7] t14.0 r54.0 x40.0 | sector 50/50 [0/50/0] t0.0 r0.0 x0.0 | sweep 50/50 [0/0/50] t0.0 r0.0 x0.0
+  dc_dx0.93  N80  Y | tent 25/25 [25/0/0] t0.0 r68.0 x68.0 | sector 25/25 [0/25/0] t0.0 r0.0 x0.0 | sweep 25/25 [0/0/25] t0.0 r0.0 x0.0
+  d_dx1.03   N10  Y | tent 179/200 [177/0/2] t1.1 r0.6 x0.6 | sector 194/200 [0/194/0] t0.0 r0.0 x0.0 | sweep 200/200 [0/0/200] t0.0 r1.0 x1.0
+  d_dx1.03   N20  Y | tent 100/100 [99/0/1] t1.0 r1.0 x0.0 | sector 100/100 [0/100/0] t0.0 r0.0 x0.0 | sweep 100/100 [0/0/100] t0.0 r0.0 x0.0
+  d_dx1.03   N40  Y | tent 50/50 [50/0/0] t0.0 r0.0 x0.0 | sector 50/50 [0/50/0] t0.0 r0.0 x0.0 | sweep 50/50 [0/0/50] t0.0 r0.0 x0.0
+  d_dx1.03   N80  Y | tent 25/25 [25/0/0] t0.0 r0.0 x0.0 | sector 25/25 [0/25/0] t0.0 r0.0 x0.0 | sweep 25/25 [0/0/25] t0.0 r0.0 x0.0
+  d_dx1.05   N10  Y | tent 181/200 [180/0/1] t0.6 r1.7 x1.1 | sector 194/200 [0/194/0] t0.0 r0.0 x0.0 | sweep 200/200 [0/0/200] t0.0 r15.5 x15.5
+  d_dx1.05   N20  Y | tent 100/100 [99/0/1] t1.0 r1.0 x0.0 | sector 100/100 [0/100/0] t0.0 r0.0 x0.0 | sweep 100/100 [0/0/100] t0.0 r5.0 x5.0
+  d_dx1.05   N40  Y | tent 50/50 [50/0/0] t0.0 r0.0 x0.0 | sector 50/50 [0/50/0] t0.0 r0.0 x0.0 | sweep 50/50 [0/0/50] t0.0 r0.0 x0.0
+  d_dx1.05   N80  Y | tent 25/25 [25/0/0] t0.0 r0.0 x0.0 | sector 25/25 [0/25/0] t0.0 r0.0 x0.0 | sweep 25/25 [0/0/25] t0.0 r0.0 x0.0
+  d_dx1.07   N10  Y | tent 181/200 [176/4/1] t2.8 r2.8 x1.1 | sector 194/200 [0/194/0] t0.0 r0.0 x0.0 | sweep 200/200 [1/0/199] t0.5 r53.0 x52.5
+  d_dx1.07   N20  Y | tent 100/100 [99/0/1] t1.0 r0.0 x1.0 | sector 100/100 [0/100/0] t0.0 r0.0 x0.0 | sweep 100/100 [0/0/100] t0.0 r52.0 x52.0
+  d_dx1.07   N40  Y | tent 50/50 [50/0/0] t0.0 r0.0 x0.0 | sector 50/50 [0/50/0] t0.0 r0.0 x0.0 | sweep 50/50 [0/0/50] t0.0 r52.0 x52.0
+  d_dx1.07   N80  Y | tent 25/25 [25/0/0] t0.0 r0.0 x0.0 | sector 25/25 [0/25/0] t0.0 r0.0 x0.0 | sweep 25/25 [0/0/25] t0.0 r52.0 x52.0
+  dc_dx1.03  N10  Y | tent 179/200 [177/0/2] t1.1 r0.6 x0.6 | sector 194/200 [0/194/0] t0.0 r0.0 x0.0 | sweep 200/200 [0/0/200] t0.0 r1.0 x1.0
+  dc_dx1.03  N20  Y | tent 100/100 [99/0/1] t1.0 r1.0 x0.0 | sector 100/100 [0/100/0] t0.0 r0.0 x0.0 | sweep 100/100 [0/0/100] t0.0 r0.0 x0.0
+  dc_dx1.03  N40  Y | tent 50/50 [50/0/0] t0.0 r0.0 x0.0 | sector 50/50 [0/50/0] t0.0 r0.0 x0.0 | sweep 50/50 [0/0/50] t0.0 r0.0 x0.0
+  dc_dx1.03  N80  Y | tent 25/25 [25/0/0] t0.0 r0.0 x0.0 | sector 25/25 [0/25/0] t0.0 r0.0 x0.0 | sweep 25/25 [0/0/25] t0.0 r0.0 x0.0
+  dc_dx1.05  N10  Y | tent 181/200 [180/0/1] t0.6 r1.7 x1.1 | sector 194/200 [0/194/0] t0.0 r0.0 x0.0 | sweep 200/200 [0/0/200] t0.0 r8.0 x8.0
+  dc_dx1.05  N20  Y | tent 100/100 [99/0/1] t1.0 r1.0 x0.0 | sector 100/100 [0/100/0] t0.0 r0.0 x0.0 | sweep 100/100 [0/0/100] t0.0 r1.0 x1.0
+  dc_dx1.05  N40  Y | tent 50/50 [50/0/0] t0.0 r0.0 x0.0 | sector 50/50 [0/50/0] t0.0 r0.0 x0.0 | sweep 50/50 [0/0/50] t0.0 r0.0 x0.0
+  dc_dx1.05  N80  Y | tent 25/25 [25/0/0] t0.0 r0.0 x0.0 | sector 25/25 [0/25/0] t0.0 r0.0 x0.0 | sweep 25/25 [0/0/25] t0.0 r0.0 x0.0
+  dc_dx1.07  N10  Y | tent 181/200 [177/3/1] t2.2 r3.3 x1.1 | sector 194/200 [0/194/0] t0.0 r0.0 x0.0 | sweep 200/200 [4/0/196] t2.0 r34.5 x32.5
+  dc_dx1.07  N20  Y | tent 100/100 [99/0/1] t1.0 r1.0 x0.0 | sector 100/100 [0/100/0] t0.0 r0.0 x0.0 | sweep 100/100 [0/0/100] t0.0 r33.0 x33.0
+  dc_dx1.07  N40  Y | tent 50/50 [50/0/0] t0.0 r0.0 x0.0 | sector 50/50 [0/50/0] t0.0 r0.0 x0.0 | sweep 50/50 [0/0/50] t0.0 r32.0 x32.0
+  dc_dx1.07  N80  Y | tent 25/25 [25/0/0] t0.0 r0.0 x0.0 | sector 25/25 [0/25/0] t0.0 r0.0 x0.0 | sweep 25/25 [0/0/25] t0.0 r20.0 x20.0
+  d_hx1.03   N10  n | tent 179/200 [165/0/14] t7.8 r18.4 x10.6 | sector 194/200 [0/194/0] t0.0 r0.0 x0.0 | sweep 200/200 [0/0/200] t0.0 r0.0 x0.0
+  d_hx1.03   N20  Y | tent 100/100 [98/0/2] t2.0 r7.0 x5.0 | sector 100/100 [0/100/0] t0.0 r0.0 x0.0 | sweep 100/100 [0/0/100] t0.0 r0.0 x0.0
+  d_hx1.03   N40  Y | tent 50/50 [50/0/0] t0.0 r0.0 x0.0 | sector 50/50 [0/50/0] t0.0 r0.0 x0.0 | sweep 50/50 [0/0/50] t0.0 r0.0 x0.0
+  d_hx1.03   N80  Y | tent 25/25 [25/0/0] t0.0 r0.0 x0.0 | sector 25/25 [0/25/0] t0.0 r0.0 x0.0 | sweep 25/25 [0/0/25] t0.0 r0.0 x0.0
+  d_hx1.05   N10  n | tent 179/200 [162/0/17] t9.5 r30.2 x21.8 | sector 194/200 [0/194/0] t0.0 r0.5 x0.5 | sweep 200/200 [0/0/200] t0.0 r0.0 x0.0
+  d_hx1.05   N20  Y | tent 100/100 [97/0/3] t3.0 r15.0 x14.0 | sector 100/100 [0/100/0] t0.0 r0.0 x0.0 | sweep 100/100 [0/0/100] t0.0 r0.0 x0.0
+  d_hx1.05   N40  Y | tent 50/50 [50/0/0] t0.0 r10.0 x10.0 | sector 50/50 [0/50/0] t0.0 r0.0 x0.0 | sweep 50/50 [0/0/50] t0.0 r0.0 x0.0
+  d_hx1.05   N80  Y | tent 25/25 [25/0/0] t0.0 r0.0 x0.0 | sector 25/25 [0/25/0] t0.0 r0.0 x0.0 | sweep 25/25 [0/0/25] t0.0 r0.0 x0.0
+  d_hx1.07   N10  n | tent 181/200 [163/0/18] t9.9 r46.4 x36.5 | sector 194/200 [2/192/0] t1.0 r1.0 x0.0 | sweep 200/200 [0/0/200] t0.0 r0.0 x0.0
+  d_hx1.07   N20  n | tent 100/100 [94/0/6] t6.0 r42.0 x36.0 | sector 100/100 [0/100/0] t0.0 r0.0 x0.0 | sweep 100/100 [0/0/100] t0.0 r0.0 x0.0
+  d_hx1.07   N40  Y | tent 50/50 [49/0/1] t2.0 r38.0 x36.0 | sector 50/50 [0/50/0] t0.0 r0.0 x0.0 | sweep 50/50 [0/0/50] t0.0 r0.0 x0.0
+  d_hx1.07   N80  Y | tent 25/25 [25/0/0] t0.0 r32.0 x32.0 | sector 25/25 [0/25/0] t0.0 r0.0 x0.0 | sweep 25/25 [0/0/25] t0.0 r0.0 x0.0
+  dc_hx1.03  N10  n | tent 179/200 [164/0/15] t8.4 r18.4 x10.1 | sector 194/200 [0/194/0] t0.0 r0.0 x0.0 | sweep 200/200 [0/0/200] t0.0 r0.0 x0.0
+  dc_hx1.03  N20  Y | tent 100/100 [98/0/2] t2.0 r7.0 x5.0 | sector 100/100 [0/100/0] t0.0 r0.0 x0.0 | sweep 100/100 [0/0/100] t0.0 r0.0 x0.0
+  dc_hx1.03  N40  Y | tent 50/50 [50/0/0] t0.0 r0.0 x0.0 | sector 50/50 [0/50/0] t0.0 r0.0 x0.0 | sweep 50/50 [0/0/50] t0.0 r0.0 x0.0
+  dc_hx1.03  N80  Y | tent 25/25 [25/0/0] t0.0 r0.0 x0.0 | sector 25/25 [0/25/0] t0.0 r0.0 x0.0 | sweep 25/25 [0/0/25] t0.0 r0.0 x0.0
+  dc_hx1.05  N10  n | tent 179/200 [162/0/17] t9.5 r33.5 x25.1 | sector 194/200 [0/194/0] t0.0 r0.5 x0.5 | sweep 200/200 [0/0/200] t0.0 r0.0 x0.0
+  dc_hx1.05  N20  Y | tent 100/100 [97/0/3] t3.0 r19.0 x18.0 | sector 100/100 [0/100/0] t0.0 r0.0 x0.0 | sweep 100/100 [0/0/100] t0.0 r0.0 x0.0
+  dc_hx1.05  N40  Y | tent 50/50 [50/0/0] t0.0 r10.0 x10.0 | sector 50/50 [0/50/0] t0.0 r0.0 x0.0 | sweep 50/50 [0/0/50] t0.0 r0.0 x0.0
+  dc_hx1.05  N80  Y | tent 25/25 [25/0/0] t0.0 r0.0 x0.0 | sector 25/25 [0/25/0] t0.0 r0.0 x0.0 | sweep 25/25 [0/0/25] t0.0 r0.0 x0.0
+  dc_hx1.07  N10  n | tent 181/200 [161/0/20] t11.0 r48.1 x37.0 | sector 194/200 [0/194/0] t0.0 r0.5 x0.5 | sweep 200/200 [0/0/200] t0.0 r0.0 x0.0
+  dc_hx1.07  N20  n | tent 100/100 [93/0/7] t7.0 r49.0 x42.0 | sector 100/100 [0/100/0] t0.0 r0.0 x0.0 | sweep 100/100 [0/0/100] t0.0 r0.0 x0.0
+  dc_hx1.07  N40  Y | tent 50/50 [49/0/1] t2.0 r42.0 x40.0 | sector 50/50 [0/50/0] t0.0 r0.0 x0.0 | sweep 50/50 [0/0/50] t0.0 r0.0 x0.0
+  dc_hx1.07  N80  Y | tent 25/25 [25/0/0] t0.0 r36.0 x36.0 | sector 25/25 [0/25/0] t0.0 r0.0 x0.0 | sweep 25/25 [0/0/25] t0.0 r0.0 x0.0
+  d_hx0.97   N10  Y | tent 178/200 [175/1/2] t1.7 r1.1 x0.6 | sector 194/200 [0/194/0] t0.0 r0.0 x0.0 | sweep 200/200 [0/0/200] t0.0 r1.0 x1.0
+  d_hx0.97   N20  Y | tent 99/100 [98/0/1] t1.0 r1.0 x0.0 | sector 100/100 [0/100/0] t0.0 r0.0 x0.0 | sweep 100/100 [0/0/100] t0.0 r0.0 x0.0
+  d_hx0.97   N40  Y | tent 50/50 [50/0/0] t0.0 r0.0 x0.0 | sector 50/50 [0/50/0] t0.0 r0.0 x0.0 | sweep 50/50 [0/0/50] t0.0 r0.0 x0.0
+  d_hx0.97   N80  Y | tent 25/25 [25/0/0] t0.0 r0.0 x0.0 | sector 25/25 [0/25/0] t0.0 r0.0 x0.0 | sweep 25/25 [0/0/25] t0.0 r0.0 x0.0
+  d_hx0.95   N10  Y | tent 177/200 [173/2/2] t2.3 r2.8 x1.7 | sector 194/200 [0/194/0] t0.0 r0.0 x0.0 | sweep 200/200 [0/0/200] t0.0 r12.0 x12.0
+  d_hx0.95   N20  Y | tent 99/100 [98/0/1] t1.0 r1.0 x0.0 | sector 100/100 [0/100/0] t0.0 r0.0 x0.0 | sweep 100/100 [0/0/100] t0.0 r2.0 x2.0
+  d_hx0.95   N40  Y | tent 50/50 [50/0/0] t0.0 r0.0 x0.0 | sector 50/50 [0/50/0] t0.0 r0.0 x0.0 | sweep 50/50 [0/0/50] t0.0 r0.0 x0.0
+  d_hx0.95   N80  Y | tent 25/25 [25/0/0] t0.0 r0.0 x0.0 | sector 25/25 [0/25/0] t0.0 r0.0 x0.0 | sweep 25/25 [0/0/25] t0.0 r0.0 x0.0
+  d_hx0.93   N10  Y | tent 176/200 [171/4/1] t2.8 r5.1 x2.3 | sector 194/200 [0/194/0] t0.0 r0.0 x0.0 | sweep 200/200 [1/0/199] t0.5 r41.0 x40.5
+  d_hx0.93   N20  Y | tent 99/100 [97/1/1] t2.0 r3.0 x1.0 | sector 100/100 [0/100/0] t0.0 r0.0 x0.0 | sweep 100/100 [0/0/100] t0.0 r43.0 x43.0
+  d_hx0.93   N40  Y | tent 50/50 [50/0/0] t0.0 r0.0 x0.0 | sector 50/50 [0/50/0] t0.0 r0.0 x0.0 | sweep 50/50 [0/0/50] t0.0 r32.0 x32.0
+  d_hx0.93   N80  Y | tent 25/25 [25/0/0] t0.0 r0.0 x0.0 | sector 25/25 [0/25/0] t0.0 r0.0 x0.0 | sweep 25/25 [0/0/25] t0.0 r32.0 x32.0
+  dc_hx0.97  N10  Y | tent 178/200 [175/1/2] t1.7 r1.1 x0.6 | sector 194/200 [0/194/0] t0.0 r0.0 x0.0 | sweep 200/200 [0/0/200] t0.0 r1.0 x1.0
+  dc_hx0.97  N20  Y | tent 99/100 [98/0/1] t1.0 r1.0 x0.0 | sector 100/100 [0/100/0] t0.0 r0.0 x0.0 | sweep 100/100 [0/0/100] t0.0 r0.0 x0.0
+  dc_hx0.97  N40  Y | tent 50/50 [50/0/0] t0.0 r0.0 x0.0 | sector 50/50 [0/50/0] t0.0 r0.0 x0.0 | sweep 50/50 [0/0/50] t0.0 r0.0 x0.0
+  dc_hx0.97  N80  Y | tent 25/25 [25/0/0] t0.0 r0.0 x0.0 | sector 25/25 [0/25/0] t0.0 r0.0 x0.0 | sweep 25/25 [0/0/25] t0.0 r0.0 x0.0
+  dc_hx0.95  N10  Y | tent 177/200 [174/1/2] t1.7 r2.3 x1.7 | sector 194/200 [0/194/0] t0.0 r0.0 x0.0 | sweep 200/200 [0/0/200] t0.0 r14.5 x14.5
+  dc_hx0.95  N20  Y | tent 99/100 [98/0/1] t1.0 r1.0 x0.0 | sector 100/100 [0/100/0] t0.0 r0.0 x0.0 | sweep 100/100 [0/0/100] t0.0 r4.0 x4.0
+  dc_hx0.95  N40  Y | tent 50/50 [50/0/0] t0.0 r0.0 x0.0 | sector 50/50 [0/50/0] t0.0 r0.0 x0.0 | sweep 50/50 [0/0/50] t0.0 r0.0 x0.0
+  dc_hx0.95  N80  Y | tent 25/25 [25/0/0] t0.0 r0.0 x0.0 | sector 25/25 [0/25/0] t0.0 r0.0 x0.0 | sweep 25/25 [0/0/25] t0.0 r0.0 x0.0
+  dc_hx0.93  N10  Y | tent 176/200 [171/4/1] t2.8 r4.0 x1.1 | sector 194/200 [0/194/0] t0.0 r0.0 x0.0 | sweep 200/200 [1/0/199] t0.5 r51.0 x50.5
+  dc_hx0.93  N20  Y | tent 99/100 [97/1/1] t2.0 r1.0 x1.0 | sector 100/100 [0/100/0] t0.0 r0.0 x0.0 | sweep 100/100 [0/0/100] t0.0 r50.0 x50.0
+  dc_hx0.93  N40  Y | tent 50/50 [50/0/0] t0.0 r0.0 x0.0 | sector 50/50 [0/50/0] t0.0 r0.0 x0.0 | sweep 50/50 [0/0/50] t0.0 r54.0 x54.0
+  dc_hx0.93  N80  Y | tent 25/25 [25/0/0] t0.0 r0.0 x0.0 | sector 25/25 [0/25/0] t0.0 r0.0 x0.0 | sweep 25/25 [0/0/25] t0.0 r48.0 x48.0
+  dc_dx0.9   N10  n | tent 173/200 [48/0/125] t72.3 r83.8 x17.3 | sector 193/200 [2/191/0] t1.0 r3.1 x2.1 | sweep 200/200 [0/0/200] t0.0 r0.0 x0.0
+  dc_dx0.9   N20  n | tent 99/100 [26/0/73] t73.7 r88.9 x19.2 | sector 100/100 [0/100/0] t0.0 r0.0 x0.0 | sweep 100/100 [0/0/100] t0.0 r0.0 x0.0
+  dc_dx0.9   N40  n | tent 50/50 [11/0/39] t78.0 r96.0 x18.0 | sector 50/50 [0/50/0] t0.0 r0.0 x0.0 | sweep 50/50 [0/0/50] t0.0 r0.0 x0.0
+  dc_dx0.9   N80  n | tent 25/25 [6/0/19] t76.0 r100.0 x24.0 | sector 25/25 [0/25/0] t0.0 r0.0 x0.0 | sweep 25/25 [0/0/25] t0.0 r0.0 x0.0
+
+== Table B: tolerance (all truths), measured vs predicted
+  departure, anchored, squeeze   N10 none (pred none: held); N20 3% (pred 3%: held); N40 >= 7% (pred 5%: MISSED); N80 >= 7% (pred 7%, lean: MISSED)
+  departure, centred, squeeze    N10 none (pred none: held); N20 none (pred 3%: MISSED); N40 5% (pred 5%, lean: held); N80 >= 7% (pred 5%: MISSED)
+  departure, anchored, stretch   N10 >= 7% (pred >= 7%, lean: held); N20 >= 7% (pred >= 7%: held); N40 >= 7% (pred >= 7%: held); N80 >= 7% (pred >= 7%: held)
+  departure, centred, stretch    N10 >= 7% (pred >= 7%, lean: held); N20 >= 7% (pred >= 7%: held); N40 >= 7% (pred >= 7%: held); N80 >= 7% (pred >= 7%: held)
+  height, anchored, stretch      N10 none (pred none, lean: held); N20 5% (pred 5%, lean: held); N40 >= 7% (pred >= 7%: held); N80 >= 7% (pred >= 7%: held)
+  height, centred, stretch       N10 none (pred none, lean: held); N20 5% (pred 5%, lean: held); N40 >= 7% (pred >= 7%: held); N80 >= 7% (pred >= 7%: held)
+  height, anchored, squeeze      N10 >= 7% (pred 3%, lean: MISSED); N20 >= 7% (pred >= 7%: held); N40 >= 7% (pred >= 7%: held); N80 >= 7% (pred >= 7%: held)
+  height, centred, squeeze       N10 >= 7% (pred 3%, lean: MISSED); N20 >= 7% (pred >= 7%: held); N40 >= 7% (pred >= 7%: held); N80 >= 7% (pred >= 7%: held)
+  P2: held 26, missed 6 of 32; among lean cells held 7, missed 3
+
+== Table C: smallest factor at which the tent's own part fails, measured vs predicted
+  departure, anchored, squeeze   N10 3% (pred 3%: held); N20 5% (pred 5%: held); N40 not within 7% (pred 7%: MISSED); N80 not within 7% (pred not within 7%, lean: held)
+  departure, centred, squeeze    N10 3% (pred 3%: held); N20 3% (pred 5%: MISSED); N40 7% (pred 7%, lean: held); N80 not within 7% (pred 7%, lean: MISSED)
+  departure, anchored, stretch   N10 not within 7% (pred not within 7%: held); N20 not within 7% (pred not within 7%: held); N40 not within 7% (pred not within 7%: held); N80 not within 7% (pred not within 7%: held)
+  departure, centred, stretch    N10 not within 7% (pred not within 7%: held); N20 not within 7% (pred not within 7%: held); N40 not within 7% (pred not within 7%: held); N80 not within 7% (pred not within 7%: held)
+  height, anchored, stretch      N10 3% (pred 3%, lean: held); N20 7% (pred 7%, lean: held); N40 not within 7% (pred not within 7%: held); N80 not within 7% (pred not within 7%: held)
+  height, centred, stretch       N10 3% (pred 3%, lean: held); N20 7% (pred 7%, lean: held); N40 not within 7% (pred not within 7%: held); N80 not within 7% (pred not within 7%: held)
+  height, anchored, squeeze      N10 not within 7% (pred 5%, lean: MISSED); N20 not within 7% (pred not within 7%: held); N40 not within 7% (pred not within 7%: held); N80 not within 7% (pred not within 7%: held)
+  height, centred, squeeze       N10 not within 7% (pred 5%, lean: MISSED); N20 not within 7% (pred not within 7%: held); N40 not within 7% (pred not within 7%: held); N80 not within 7% (pred not within 7%: held)
+  P1: held 27, missed 5 of 32; among lean cells held 6, missed 3
+
+== P3: does 80 rescue 5%? (every truth counts at N80 in the eight 5% cells)
+  {"d_dx0.95": true, "d_dx1.05": true, "dc_dx0.95": true, "dc_dx1.05": true, "d_hx0.95": true, "d_hx1.05": true, "dc_hx0.95": true, "dc_hx1.05": true}  -> held
+
+== P4 / P5 / P6 / P7: point predictions
+  d_dx0.97   tent   N10  dated 8.5 vs 7 held; path-alone 20.9 vs 25 held; wrong to sweep 100% held; differ 12.4 vs 12.4 held; joint(dated rows, path cols) [[140, 0, 22], [0, 0, 0], [0, 0, 15]]
+  d_dx0.97   tent   N20  dated 3.0 vs 2 held; path-alone 8.1 vs 17 held; differ 5.1 vs 5.1 held; joint(dated rows, path cols) [[91, 0, 5], [0, 0, 0], [0, 0, 3]]
+  d_dx0.97   tent   N40  dated 0.0 vs 0 held; path-alone 2.0 vs 9 held; differ 2.0 vs 2.0 held; joint(dated rows, path cols) [[49, 0, 1], [0, 0, 0], [0, 0, 0]]
+  d_dx0.97   tent   N80  dated 0.0 vs 0 held; path-alone 0.0 vs 3 held; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[25, 0, 0], [0, 0, 0], [0, 0, 0]]
+  d_dx0.95   tent   N10  dated 13.1 (known/not scored); path-alone 42.3; wrong to sweep 100% held; differ 29.1 vs 29.1 held; joint(dated rows, path cols) [[101, 0, 51], [0, 0, 0], [0, 0, 23]]
+  d_dx0.95   tent   N20  dated 5.1 (known/not scored); path-alone 33.3; wrong to sweep 100% held; differ 28.3 vs 28.3 held; joint(dated rows, path cols) [[66, 0, 28], [0, 0, 0], [0, 0, 5]]
+  d_dx0.95   tent   N40  dated 0.0 (known/not scored); path-alone 30.0; differ 30.0 vs 30.0 held; joint(dated rows, path cols) [[35, 0, 15], [0, 0, 0], [0, 0, 0]]
+  d_dx0.95   tent   N80  dated 0.0 vs 0 held; path-alone 20.0 vs 24 held; differ 20.0 vs 20.0 held; joint(dated rows, path cols) [[20, 0, 5], [0, 0, 0], [0, 0, 0]]
+  d_dx0.93   tent   N10  dated 24.1 vs 24 held; path-alone 57.5 vs 64 held; wrong to sweep 100% held; differ 36.8 vs 33.3 held; joint(dated rows, path cols) [[71, 0, 61], [0, 0, 0], [3, 0, 39]]
+  d_dx0.93   tent   N20  dated 12.1 vs 15 held; path-alone 64.6 vs 69 held; wrong to sweep 100% held; differ 52.5 vs 52.5 held; joint(dated rows, path cols) [[35, 0, 52], [0, 0, 0], [0, 0, 12]]
+  d_dx0.93   tent   N40  dated 2.0 vs 8 MISSED; path-alone 64.0 vs 75 MISSED; differ 62.0 vs 62.0 held; joint(dated rows, path cols) [[18, 0, 31], [0, 0, 0], [0, 0, 1]]
+  d_dx0.93   tent   N80  dated 0.0 vs 2 held; path-alone 76.0 vs 84 held; differ 76.0 vs 76.0 held; joint(dated rows, path cols) [[6, 0, 19], [0, 0, 0], [0, 0, 0]]
+  dc_dx0.97  tent   N10  dated 10.7 vs 9 held; path-alone 19.8 vs 21 held; wrong to sweep 100% held; differ 10.2 vs 9.0 held; joint(dated rows, path cols) [[141, 0, 17], [0, 0, 0], [1, 0, 18]]
+  dc_dx0.97  tent   N20  dated 5.1 vs 3 held; path-alone 7.1 vs 12 held; wrong to sweep 100% held; differ 4.0 vs 2.0 held; joint(dated rows, path cols) [[91, 0, 3], [0, 0, 0], [1, 0, 4]]
+  dc_dx0.97  tent   N40  dated 0.0 vs 0 held; path-alone 0.0 vs 5 held; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[50, 0, 0], [0, 0, 0], [0, 0, 0]]
+  dc_dx0.97  tent   N80  dated 0.0 vs 0 held; path-alone 0.0 vs 1 held; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[25, 0, 0], [0, 0, 0], [0, 0, 0]]
+  dc_dx0.95  tent   N10  dated 16.6 vs 18 held; path-alone 37.1 vs 34 held; wrong to sweep 100% held; differ 22.9 vs 20.6 held; joint(dated rows, path cols) [[108, 0, 38], [0, 0, 0], [2, 0, 27]]
+  dc_dx0.95  tent   N20  dated 9.1 vs 10 held; path-alone 27.3 vs 27 held; wrong to sweep 100% held; differ 22.2 vs 18.2 held; joint(dated rows, path cols) [[70, 0, 20], [0, 0, 0], [2, 0, 7]]
+  dc_dx0.95  tent   N40  dated 2.0 vs 4 held; path-alone 14.0 vs 20 held; differ 16.0 vs 12.0 held; joint(dated rows, path cols) [[42, 0, 7], [0, 0, 0], [1, 0, 0]]
+  dc_dx0.95  tent   N80  dated 0.0 vs 0 held; path-alone 4.0 vs 11 held; differ 4.0 vs 4.0 held; joint(dated rows, path cols) [[24, 0, 1], [0, 0, 0], [0, 0, 0]]
+  dc_dx0.93  tent   N10  dated 36.8 vs 34 held; path-alone 51.7 vs 49 held; wrong to sweep 100% held; differ 29.9 vs 14.9 MISSED; joint(dated rows, path cols) [[71, 0, 39], [0, 0, 0], [13, 0, 51]]
+  dc_dx0.93  tent   N20  dated 28.3 vs 28 held; path-alone 57.6 vs 48 held; wrong to sweep 100% held; differ 35.4 vs 29.3 MISSED; joint(dated rows, path cols) [[39, 0, 32], [0, 0, 0], [3, 0, 25]]
+  dc_dx0.93  tent   N40  dated 14.0 vs 21 MISSED; path-alone 54.0 vs 47 held; wrong to sweep 100% held; differ 40.0 vs 40.0 held; joint(dated rows, path cols) [[23, 0, 20], [0, 0, 0], [0, 0, 7]]
+  dc_dx0.93  tent   N80  dated 0.0 vs 12 MISSED; path-alone 68.0 vs 46 MISSED; differ 68.0 vs 68.0 held; joint(dated rows, path cols) [[8, 0, 17], [0, 0, 0], [0, 0, 0]]
+  d_hx1.03   tent   N10  dated 7.8 vs 6 held; path-alone 18.4 vs 21 held; wrong to sweep 100% held; differ 10.6 vs 10.6 held; joint(dated rows, path cols) [[146, 0, 19], [0, 0, 0], [0, 0, 14]]
+  d_hx1.03   tent   N20  dated 2.0 vs 1 held; path-alone 7.0 vs 12 held; differ 5.0 vs 5.0 held; joint(dated rows, path cols) [[93, 0, 5], [0, 0, 0], [0, 0, 2]]
+  d_hx1.03   tent   N40  dated 0.0 vs 0 held; path-alone 0.0 vs 5 held; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[50, 0, 0], [0, 0, 0], [0, 0, 0]]
+  d_hx1.03   tent   N80  dated 0.0 vs 0 held; path-alone 0.0 vs 1 held; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[25, 0, 0], [0, 0, 0], [0, 0, 0]]
+  dc_hx1.03  tent   N10  dated 8.4 vs 6 held; path-alone 18.4 vs 21 held; wrong to sweep 100% held; differ 10.1 vs 10.1 held; joint(dated rows, path cols) [[146, 0, 18], [0, 0, 0], [0, 0, 15]]
+  dc_hx1.03  tent   N20  dated 2.0 vs 1 held; path-alone 7.0 vs 12 held; differ 5.0 vs 5.0 held; joint(dated rows, path cols) [[93, 0, 5], [0, 0, 0], [0, 0, 2]]
+  dc_hx1.03  tent   N40  dated 0.0 vs 0 held; path-alone 0.0 vs 5 held; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[50, 0, 0], [0, 0, 0], [0, 0, 0]]
+  dc_hx1.03  tent   N80  dated 0.0 vs 0 held; path-alone 0.0 vs 1 held; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[25, 0, 0], [0, 0, 0], [0, 0, 0]]
+  d_hx1.05   tent   N10  dated 9.5 vs 9 held; path-alone 30.2 vs 34 held; wrong to sweep 100% held; differ 21.8 vs 20.7 held; joint(dated rows, path cols) [[124, 0, 38], [0, 0, 0], [1, 0, 16]]
+  d_hx1.05   tent   N20  dated 3.0 vs 3 held; path-alone 15.0 vs 27 MISSED; differ 14.0 vs 12.0 held; joint(dated rows, path cols) [[84, 0, 13], [0, 0, 0], [1, 0, 2]]
+  d_hx1.05   tent   N40  dated 0.0 vs 0 held; path-alone 10.0 vs 20 held; differ 10.0 vs 10.0 held; joint(dated rows, path cols) [[45, 0, 5], [0, 0, 0], [0, 0, 0]]
+  d_hx1.05   tent   N80  dated 0.0 vs 0 held; path-alone 0.0 vs 11 held; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[25, 0, 0], [0, 0, 0], [0, 0, 0]]
+  dc_hx1.05  tent   N10  dated 9.5 vs 9 held; path-alone 33.5 vs 34 held; wrong to sweep 100% held; differ 25.1 vs 24.0 held; joint(dated rows, path cols) [[118, 0, 44], [0, 0, 0], [1, 0, 16]]
+  dc_hx1.05  tent   N20  dated 3.0 vs 3 held; path-alone 19.0 vs 27 held; differ 18.0 vs 16.0 held; joint(dated rows, path cols) [[80, 0, 17], [0, 0, 0], [1, 0, 2]]
+  dc_hx1.05  tent   N40  dated 0.0 vs 0 held; path-alone 10.0 vs 20 held; differ 10.0 vs 10.0 held; joint(dated rows, path cols) [[45, 0, 5], [0, 0, 0], [0, 0, 0]]
+  dc_hx1.05  tent   N80  dated 0.0 vs 0 held; path-alone 0.0 vs 11 held; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[25, 0, 0], [0, 0, 0], [0, 0, 0]]
+  d_hx1.07   tent   N10  dated 9.9 vs 14 held; path-alone 46.4 vs 49 held; wrong to sweep 100% held; differ 36.5 vs 36.5 held; joint(dated rows, path cols) [[97, 0, 66], [0, 0, 0], [0, 0, 18]]
+  d_hx1.07   tent   N20  dated 6.0 vs 6 held; path-alone 42.0 vs 48 held; wrong to sweep 100% held; differ 36.0 vs 36.0 held; joint(dated rows, path cols) [[58, 0, 36], [0, 0, 0], [0, 0, 6]]
+  d_hx1.07   tent   N40  dated 2.0 vs 2 held; path-alone 38.0 vs 47 held; differ 36.0 vs 36.0 held; joint(dated rows, path cols) [[31, 0, 18], [0, 0, 0], [0, 0, 1]]
+  d_hx1.07   tent   N80  dated 0.0 vs 0 held; path-alone 32.0 vs 46 held; differ 32.0 vs 32.0 held; joint(dated rows, path cols) [[17, 0, 8], [0, 0, 0], [0, 0, 0]]
+  dc_hx1.07  tent   N10  dated 11.0 vs 14 held; path-alone 48.1 vs 49 held; wrong to sweep 100% held; differ 37.0 vs 37.0 held; joint(dated rows, path cols) [[94, 0, 67], [0, 0, 0], [0, 0, 20]]
+  dc_hx1.07  tent   N20  dated 7.0 vs 6 held; path-alone 49.0 vs 48 held; wrong to sweep 100% held; differ 42.0 vs 42.0 held; joint(dated rows, path cols) [[51, 0, 42], [0, 0, 0], [0, 0, 7]]
+  dc_hx1.07  tent   N40  dated 2.0 vs 2 held; path-alone 42.0 vs 47 held; differ 40.0 vs 40.0 held; joint(dated rows, path cols) [[29, 0, 20], [0, 0, 0], [0, 0, 1]]
+  dc_hx1.07  tent   N80  dated 0.0 vs 0 held; path-alone 36.0 vs 46 held; differ 36.0 vs 36.0 held; joint(dated rows, path cols) [[16, 0, 9], [0, 0, 0], [0, 0, 0]]
+  d_dx1.03   sweep  N10  dated 0.0 vs 0 held; path-alone 1.0 vs 3 held; differ 1.0 vs 1.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [2, 0, 198]]
+  d_dx1.03   sweep  N20  dated 0.0 vs 0 held; path-alone 0.0 vs 0 held; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [0, 0, 100]]
+  d_dx1.03   sweep  N40  dated 0.0 vs 0 held; path-alone 0.0 vs 0 held; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [0, 0, 50]]
+  d_dx1.03   sweep  N80  dated 0.0 vs 0 held; path-alone 0.0 vs 0 held; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [0, 0, 25]]
+  dc_dx1.03  sweep  N10  dated 0.0 vs 0 held; path-alone 1.0 vs 3 held; differ 1.0 vs 1.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [2, 0, 198]]
+  dc_dx1.03  sweep  N20  dated 0.0 vs 0 held; path-alone 0.0 vs 0 held; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [0, 0, 100]]
+  dc_dx1.03  sweep  N40  dated 0.0 vs 0 held; path-alone 0.0 vs 0 held; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [0, 0, 50]]
+  dc_dx1.03  sweep  N80  dated 0.0 vs 0 held; path-alone 0.0 vs 0 held; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [0, 0, 25]]
+  dc_dx1.05  sweep  N10  dated 0.0 vs 0 held; path-alone 8.0 vs 31 MISSED; differ 8.0 vs 8.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [16, 0, 184]]
+  dc_dx1.05  sweep  N20  dated 0.0 vs 0 held; path-alone 1.0 vs 5 held; differ 1.0 vs 1.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [1, 0, 99]]
+  dc_dx1.05  sweep  N40  dated 0.0 vs 0 held; path-alone 0.0 vs 0 held; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [0, 0, 50]]
+  dc_dx1.05  sweep  N80  dated 0.0 vs 0 held; path-alone 0.0 vs 0 held; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [0, 0, 25]]
+  d_dx1.05   sweep  N10  dated 0.0 (known/not scored); path-alone 15.5; differ 15.5 vs 15.5 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [31, 0, 169]]
+  d_dx1.05   sweep  N20  dated 0.0 (known/not scored); path-alone 5.0; differ 5.0 vs 5.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [5, 0, 95]]
+  d_dx1.05   sweep  N40  dated 0.0 (known/not scored); path-alone 0.0; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [0, 0, 50]]
+  d_dx1.05   sweep  N80  dated 0.0 vs 0 held; path-alone 0.0 vs 0 held; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [0, 0, 25]]
+  d_dx1.07   sweep  N10  dated 0.5 vs 3 held; path-alone 53.0 vs 61 held; differ 52.5 vs 52.5 held; joint(dated rows, path cols) [[1, 0, 0], [0, 0, 0], [105, 0, 94]]
+  d_dx1.07   sweep  N20  dated 0.0 vs 0 held; path-alone 52.0 vs 66 MISSED; differ 52.0 vs 52.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [52, 0, 48]]
+  d_dx1.07   sweep  N40  dated 0.0 vs 0 held; path-alone 52.0 vs 71 MISSED; differ 52.0 vs 52.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [26, 0, 24]]
+  d_dx1.07   sweep  N80  dated 0.0 vs 0 held; path-alone 52.0 vs 79 MISSED; differ 52.0 vs 52.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [13, 0, 12]]
+  dc_dx1.07  sweep  N10  dated 2.0 vs 3 held; path-alone 34.5 vs 61 MISSED; differ 32.5 vs 32.5 held; joint(dated rows, path cols) [[4, 0, 0], [0, 0, 0], [65, 0, 131]]
+  dc_dx1.07  sweep  N20  dated 0.0 vs 0 held; path-alone 33.0 vs 66 MISSED; differ 33.0 vs 33.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [33, 0, 67]]
+  dc_dx1.07  sweep  N40  dated 0.0 vs 0 held; path-alone 32.0 vs 71 MISSED; differ 32.0 vs 32.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [16, 0, 34]]
+  dc_dx1.07  sweep  N80  dated 0.0 vs 0 held; path-alone 20.0 vs 79 MISSED; differ 20.0 vs 20.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [5, 0, 20]]
+  d_hx0.97   tent   N10  dated 1.7 vs 4 held; path-alone 1.1; joint(dated rows, path cols) [[175, 0, 0], [0, 1, 0], [1, 0, 1]]
+  d_hx0.97   tent   N20  dated 1.0 vs 1 held; path-alone 1.0; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[98, 0, 0], [0, 0, 0], [0, 0, 1]]
+  d_hx0.97   tent   N40  dated 0.0 vs 0 held; path-alone 0.0; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[50, 0, 0], [0, 0, 0], [0, 0, 0]]
+  d_hx0.97   tent   N80  dated 0.0 vs 0 held; path-alone 0.0; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[25, 0, 0], [0, 0, 0], [0, 0, 0]]
+  dc_hx0.97  tent   N10  dated 1.7 vs 4 held; path-alone 1.1; joint(dated rows, path cols) [[175, 0, 0], [0, 1, 0], [1, 0, 1]]
+  dc_hx0.97  tent   N20  dated 1.0 vs 1 held; path-alone 1.0; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[98, 0, 0], [0, 0, 0], [0, 0, 1]]
+  dc_hx0.97  tent   N40  dated 0.0 vs 0 held; path-alone 0.0; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[50, 0, 0], [0, 0, 0], [0, 0, 0]]
+  dc_hx0.97  tent   N80  dated 0.0 vs 0 held; path-alone 0.0; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[25, 0, 0], [0, 0, 0], [0, 0, 0]]
+  d_hx0.97   sweep  N10  dated 0.0 vs 0 held; path-alone 1.0 vs 3 held; differ 1.0 vs 1.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [2, 0, 198]]
+  d_hx0.97   sweep  N20  dated 0.0 vs 0 held; path-alone 0.0 vs 0 held; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [0, 0, 100]]
+  d_hx0.97   sweep  N40  dated 0.0 vs 0 held; path-alone 0.0 vs 0 held; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [0, 0, 50]]
+  d_hx0.97   sweep  N80  dated 0.0 vs 0 held; path-alone 0.0 vs 0 held; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [0, 0, 25]]
+  dc_hx0.97  sweep  N10  dated 0.0 vs 0 held; path-alone 1.0 vs 3 held; differ 1.0 vs 1.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [2, 0, 198]]
+  dc_hx0.97  sweep  N20  dated 0.0 vs 0 held; path-alone 0.0 vs 0 held; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [0, 0, 100]]
+  dc_hx0.97  sweep  N40  dated 0.0 vs 0 held; path-alone 0.0 vs 0 held; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [0, 0, 50]]
+  dc_hx0.97  sweep  N80  dated 0.0 vs 0 held; path-alone 0.0 vs 0 held; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [0, 0, 25]]
+  d_hx0.95   tent   N10  dated 2.3 vs 5 held; path-alone 2.8; differ 1.7 vs 0.6 held; joint(dated rows, path cols) [[171, 2, 0], [0, 2, 0], [1, 0, 1]]
+  d_hx0.95   tent   N20  dated 1.0 vs 2 held; path-alone 1.0; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[98, 0, 0], [0, 0, 0], [0, 0, 1]]
+  d_hx0.95   tent   N40  dated 0.0 vs 0 held; path-alone 0.0; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[50, 0, 0], [0, 0, 0], [0, 0, 0]]
+  d_hx0.95   tent   N80  dated 0.0 vs 0 held; path-alone 0.0; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[25, 0, 0], [0, 0, 0], [0, 0, 0]]
+  dc_hx0.95  tent   N10  dated 1.7 vs 5 held; path-alone 2.3; differ 1.7 vs 0.6 held; joint(dated rows, path cols) [[172, 2, 0], [0, 1, 0], [1, 0, 1]]
+  dc_hx0.95  tent   N20  dated 1.0 vs 2 held; path-alone 1.0; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[98, 0, 0], [0, 0, 0], [0, 0, 1]]
+  dc_hx0.95  tent   N40  dated 0.0 vs 0 held; path-alone 0.0; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[50, 0, 0], [0, 0, 0], [0, 0, 0]]
+  dc_hx0.95  tent   N80  dated 0.0 vs 0 held; path-alone 0.0; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[25, 0, 0], [0, 0, 0], [0, 0, 0]]
+  d_hx0.95   sweep  N10  dated 0.0 vs 1 held; path-alone 12.0 vs 30 MISSED; differ 12.0 vs 12.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [24, 0, 176]]
+  d_hx0.95   sweep  N20  dated 0.0 vs 0 held; path-alone 2.0 vs 5 held; differ 2.0 vs 2.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [2, 0, 98]]
+  d_hx0.95   sweep  N40  dated 0.0 vs 0 held; path-alone 0.0 vs 0 held; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [0, 0, 50]]
+  d_hx0.95   sweep  N80  dated 0.0 vs 0 held; path-alone 0.0 vs 0 held; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [0, 0, 25]]
+  dc_hx0.95  sweep  N10  dated 0.0 vs 1 held; path-alone 14.5 vs 30 MISSED; differ 14.5 vs 14.5 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [29, 0, 171]]
+  dc_hx0.95  sweep  N20  dated 0.0 vs 0 held; path-alone 4.0 vs 5 held; differ 4.0 vs 4.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [4, 0, 96]]
+  dc_hx0.95  sweep  N40  dated 0.0 vs 0 held; path-alone 0.0 vs 0 held; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [0, 0, 50]]
+  dc_hx0.95  sweep  N80  dated 0.0 vs 0 held; path-alone 0.0 vs 0 held; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [0, 0, 25]]
+  d_hx0.93   tent   N10  dated 2.8 vs 6 held; path-alone 5.1; wrong to sector 80% held; differ 2.3 vs 2.3 held; joint(dated rows, path cols) [[167, 4, 0], [0, 4, 0], [0, 0, 1]]
+  d_hx0.93   tent   N20  dated 2.0 vs 2 held; path-alone 3.0; differ 1.0 vs 1.0 held; joint(dated rows, path cols) [[96, 1, 0], [0, 1, 0], [0, 0, 1]]
+  d_hx0.93   tent   N40  dated 0.0 vs 0 held; path-alone 0.0; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[50, 0, 0], [0, 0, 0], [0, 0, 0]]
+  d_hx0.93   tent   N80  dated 0.0 vs 0 held; path-alone 0.0; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[25, 0, 0], [0, 0, 0], [0, 0, 0]]
+  dc_hx0.93  tent   N10  dated 2.8 vs 6 held; path-alone 4.0; wrong to sector 80% held; differ 1.1 vs 1.1 held; joint(dated rows, path cols) [[169, 2, 0], [0, 4, 0], [0, 0, 1]]
+  dc_hx0.93  tent   N20  dated 2.0 vs 2 held; path-alone 1.0; joint(dated rows, path cols) [[97, 0, 0], [0, 1, 0], [1, 0, 0]]
+  dc_hx0.93  tent   N40  dated 0.0 vs 0 held; path-alone 0.0; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[50, 0, 0], [0, 0, 0], [0, 0, 0]]
+  dc_hx0.93  tent   N80  dated 0.0 vs 0 held; path-alone 0.0; differ 0.0 vs 0.0 held; joint(dated rows, path cols) [[25, 0, 0], [0, 0, 0], [0, 0, 0]]
+  d_hx0.93   sweep  N10  dated 0.5 vs 3 held; path-alone 41.0 vs 60 MISSED; differ 40.5 vs 40.5 held; joint(dated rows, path cols) [[1, 0, 0], [0, 0, 0], [81, 0, 118]]
+  d_hx0.93   sweep  N20  dated 0.0 vs 0 held; path-alone 43.0 vs 65 MISSED; differ 43.0 vs 43.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [43, 0, 57]]
+  d_hx0.93   sweep  N40  dated 0.0 vs 0 held; path-alone 32.0 vs 70 MISSED; differ 32.0 vs 32.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [16, 0, 34]]
+  d_hx0.93   sweep  N80  dated 0.0 vs 0 held; path-alone 32.0 vs 80 MISSED; differ 32.0 vs 32.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [8, 0, 17]]
+  dc_hx0.93  sweep  N10  dated 0.5 vs 3 held; path-alone 51.0 vs 60 held; differ 50.5 vs 50.5 held; joint(dated rows, path cols) [[1, 0, 0], [0, 0, 0], [101, 0, 98]]
+  dc_hx0.93  sweep  N20  dated 0.0 vs 0 held; path-alone 50.0 vs 65 MISSED; differ 50.0 vs 50.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [50, 0, 50]]
+  dc_hx0.93  sweep  N40  dated 0.0 vs 0 held; path-alone 54.0 vs 70 MISSED; differ 54.0 vs 54.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [27, 0, 23]]
+  dc_hx0.93  sweep  N80  dated 0.0 vs 0 held; path-alone 48.0 vs 80 MISSED; differ 48.0 vs 48.0 held; joint(dated rows, path cols) [[0, 0, 0], [0, 0, 0], [12, 0, 13]]
+  P4 dated: held 111, missed 3; P5 path-alone: held 70, missed 20; P6 wrong-named-as: held 22, missed 0; sector wrong max 2 groups (held); P7 within-5: held 115, missed 2
+  P7 headline (5%, binding direction; tent's differ % at N10/20/40/80; pred >=20/20/20/10):
+    d_dx0.95   29.1 / 28.3 / 30.0 / 20.0  held
+    dc_dx0.95  22.9 / 22.2 / 16.0 / 4.0  MISSED
+    d_hx1.05   21.8 / 14.0 / 10.0 / 0.0  MISSED
+    dc_hx1.05  25.1 / 18.0 / 10.0 / 0.0  MISSED
+
+== P8: centred height within +-3 points of anchored height (dated error, every truth and N)
+  largest difference 1.1 points -> held
+
+== beside: dc_dx0.9 N80 tent dated 76.0% (pred 80-95)

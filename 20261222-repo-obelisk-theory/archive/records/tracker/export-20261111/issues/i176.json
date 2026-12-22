@@ -1,0 +1,31 @@
+{
+  "author": "claude",
+  "body": "Agent-written (session e13cf057, 2026-11-12), under Will's typed direction to keep advancing the theory substantively. C-056 proves, in discrete steps of a small enough size, that the joined system of places and hardening stores keeps order in time, that the run from silence rises to the quietest resting state and the run from the top falls to the loudest, and that every run is held between them. Its first limit is that the continuous-time statement was not attempted, so every result about movement depends on a step size, and C-049's continuous-time results near each resting state are not joined to it. This piece proves the continuous-time statements: for any two solutions of the relaxation law in the box, order at the start is order at every later time; a resting state is a floor and a ceiling; a solution from silence never decreases and one from the top never increases, and each converges to the quietest or loudest resting state; in the memory family, starts above the middle state in both go to the upper state and starts below in both go to silence. Stated for solutions assumed to exist, or with existence proved, whichever is within reach, with every regularity assumption on the answer and share laws stated. Candidate encoding; adopts nothing; no law is chosen.\n\nDone when: the module builds with no gaps and only the three standard axioms, the results are in a conjecture record with their limits (C-056's limit corrected to match), and all of it is independently reviewed.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794475449000,
+  "labels": [
+    "theory",
+    "lean",
+    "for-will"
+  ],
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-12 (session e13cf057; alpha-trion for the Lean). Obelisk/WholeSystemFlow.lean outside the core build, 127 declarations by scan (122 in the axiom report; five unnameable private auxiliaries), no gaps, three standard axioms, rebuilt by the session; check_proofs.py passes on a clean archive of 4cffeb04. Record theory/conjectures/C-060; C-056's limit, the panel brief, the dependency-order page and STATUS updated. Commits ed22ed68 (brief), 5753f986, 4cffeb04 on claude/session-e13cf057-20261111. Proved, for solutions of the relaxation law taken as given: the box is kept with no slope bound; order between two solutions is kept under a bound on how steeply answers and shares rise, and a Lean counterexample (square-root answer) shows it fails without the bound on answers; a resting state is a floor and a ceiling; the solution from silence rises to the quietest resting state and the one from the top falls to the loudest; every solution stays between; the memory family's two quarters, and the same for C-049's own runs at every rate. Not proved: existence of solutions (assumed where used); the mixed quarters; that neither time implies the other is argued only. Not run: independent review (requested).",
+  "note_reviewed": "REVIEWED 2026-11-12 by starscream at 5753f986 (module rebuilt, axiom report rerun; nothing vacuous; the 127/122 count confirmed): pass with changes, findings 129 to 134, none blocking. Corrected in bb897aef. RECHECKED 2026-11-12 at bb897aef: pass, findings 129 to 134 closed, nothing unproved introduced. records/runs/20261111-formal-edition/review.md.",
+  "note_started": "STARTED 2026-11-12 by session e13cf057 (alpha-trion as subagent). Brief committed in ed22ed68.",
+  "num": 176,
+  "owner": "alpha-trion (for session e13cf057)",
+  "priority": "p1",
+  "refs": [
+    "#170",
+    "#166",
+    "theory/conjectures/C-056",
+    "theory/conjectures/C-052",
+    "theory/conjectures/C-049",
+    "records/runs/20261112-continuous-time/"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Runs of the whole system in continuous time: order kept, and where runs go (Lean)",
+  "updatedAt": 1794514876369
+}

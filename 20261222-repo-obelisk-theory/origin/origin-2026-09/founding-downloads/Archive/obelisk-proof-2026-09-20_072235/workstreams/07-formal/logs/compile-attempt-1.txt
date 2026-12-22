@@ -1,0 +1,31 @@
+src/ObeliskCore.lean:156:60: error: Tactic `decide` failed for proposition
+  contractGap (1 / 3) (3 / 2) = 1
+because its `Decidable` instance
+  instDecidableEqRat (contractGap (1 / 3) (3 / 2)) 1
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqRat`, `Int.decEq`, `Int.instDecidableEq`, and `instDecidableEqRat.decEq`, reduction got stuck at the `Decidable` instance
+  match ((3 / 2).mul (1 - 1 / 3)).num, ↑1 with
+  | Int.ofNat a, Int.ofNat b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯
+  | Int.ofNat a, Int.negSucc a_1 => isFalse ⋯
+  | Int.negSucc a, Int.ofNat a_1 => isFalse ⋯
+  | Int.negSucc a, Int.negSucc b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯
+'Obelisk.residual_antitone' does not depend on any axioms
+'Obelisk.inclusion_implies_nondecreasing_work_gap_nonincrease' does not depend on any axioms
+'Obelisk.proper_residual_reduction_strictly_decreases_gap' does not depend on any axioms
+'Obelisk.inactive_preserves_residual' does not depend on any axioms
+'Obelisk.inactive_preserves_measured_gap' does not depend on any axioms
+'Obelisk.active_strictly_decreases_measured_gap' does not depend on any axioms
+'Obelisk.update_effect_dichotomy' does not depend on any axioms
+'Obelisk.thresholdSelect_spec' depends on axioms: [propext]
+'Obelisk.thresholdSelect_antitone' depends on axioms: [propext]
+'Obelisk.below_threshold_gets_zero' depends on axioms: [propext]
+'Obelisk.rational_gap_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.rational_gap_trajectory_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.rational_gap_trajectory_strictly_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]

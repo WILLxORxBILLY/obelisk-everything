@@ -1,0 +1,9 @@
+{
+  "id": "parent-review",
+  "kind": "supplementary-executed-check",
+  "source": "workstreams/09-parent-review/independent_checks.py",
+  "source_sha256": "592510d127b2eebc0d50f2feb93ca728c3b94b05e194baad9a94c9dea7335fa8",
+  "exit_code": 0,
+  "wall_seconds": 0.06277741596568376,
+  "stdout": "{\n  \"status\": \"passed\",\n  \"started_epoch\": 1789913001.359434,\n  \"finished_epoch\": 1789913001.4041228,\n  \"checks\": [\n    {\n      \"name\": \"homothetic volume witness\",\n      \"passed\": true,\n      \"details\": {\n        \"q\": 7,\n        \"lambda\": 2,\n        \"outer_volume\": 8,\n        \"residual_volume\": 7\n      }\n    },\n    {\n      \"name\": \"zero-sensitivity limit witness\",\n      \"passed\": true,\n      \"details\": {\n        \"S_inf\": 0.05,\n        \"r\": 0.4,\n        \"q_star\": 0.8\n      }\n    },\n    {\n      \"name\": \"initial inward direction\",\n      \"passed\": true,\n      \"details\": {\n        \"S_0\": 0.6799864053287688,\n        \"qdot_0\": -0.5549864053287688\n      }\n    },\n    {\n      \"name\": \"actual cumulative work identity with reopening\",\n      \"passed\": true,\n      \"details\": {\n        \"interval\": [\n          0,\n          1\n        ],\n        \"q0\": 0.5,\n        \"q1\": 0.2147580465054659,\n        \"max_qdot_sampled\": -0.13706895613683073,\n        \"cumulative_productive_work\": 1.1827224134652683,\n        \"log_net_removal_line_integral\": 0.845096069084152,\n        \"reopening_over_q_integral\": 0.3376263443811123,\n        \"identity_error\": 3.9968028886505635e-15\n      }\n    },\n    {\n      \"name\": \"literal log-work equality fails for executed inward dynamics\",\n      \"passed\": true,\n      \"details\": {\n        \"W_minus_log\": 0.3376263443811163,\n        \"reason\": \"positive reopening term\"\n      }\n    }\n  ]\n}\n"
+}

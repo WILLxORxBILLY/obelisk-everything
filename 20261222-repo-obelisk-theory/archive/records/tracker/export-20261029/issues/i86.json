@@ -1,0 +1,29 @@
+{
+  "author": "claude",
+  "body": "#82 found Madison-shaped calendars (one essay, a long silence, a burst) blind the six-look reading, and the head's pick is to count looks by their spread in time under a rule fixed before any essay is read, with a lone early essay set aside; the reviewer showed the counts depend on how 'long silence' is defined (compare with later gaps vs a fixed day threshold vs a fraction of the longest gap). Task (quintus-prime, second instance; desk-only): write the candidate wordings (at least the three the reviewer named) as a protocol amendment draft to the real-motion scope (#64 SCOPE-V2) and to #43's look definitions, state for each what it does to #81's supply by code (reuse the reviewer's review-probe-supply82.py in records/runs/20261027-uneven-spacing/ unchanged by import or copy with attribution) and to #82's two calendars, declare the one the head would pick with its reason, mark the whole thing NOT IN FORCE pending Will's answer to queue item 34, and give a line for Will in plain words with the choice put as pictures of calendars. Run folder records/runs/20261028-look-counting-rule/.\n\nDone when: the draft with the supply table per wording exists, starscream review passed, errata applied; head merges on Will's word; nothing in force.",
+  "branch": "claude/obelisk-head-2-a53011",
+  "comments": 0,
+  "createdAt": 1793535000000,
+  "id": "i86",
+  "labels": [
+    "protocol"
+  ],
+  "note": "2026-10-28: opened by the head [head's judgement: makes queue item 34 concrete; desk-only]. STARTED.",
+  "note2": "2026-10-28: FINISHED (quintus-prime), committed by the head. 24 wordings in nine families run by code over #81's metadata (reproduces #81's eight readings exactly). Every silence-comparing wording reads Madison as a five-look burst and Hamilton as six; the fraction rule reads Madison as two; burst rules collapse most runs; fixed day thresholds (28, 42) drop the first essay of a slower Hamilton. Supply (trimmed, 4/6 looks): every date 7/2 by clause, 10/4 by section; relative set-aside 6/1 and 10/4; fixed days 6/1 and 9/4. Owner's recommendation: (e) first gap vs the longest later gap, k=3, over the head's lean (a) median rule (which erodes Hamilton to five at k=3 and can recreate the shape under Publius-as-one); fallback (f). Fragilities: without hidden anchors the clause-level six-look supply is 0; 10 of 17 runs have their longest window at 0.50-0.66 of the span, a band #82 never tested; silences are on a subject, not pauses by the writer. REVIEW dispatched to starscream.",
+  "note3": "2026-10-28: REVIEWED (starscream) PASS WITH CHANGES, 6 findings; every count independently rebuilt and matching. F1 (major): option A's k=5 sits exactly on a tie with Hamilton's real taxing run (15 = 5x3); above k=5 A keeps Federalist 12, so two of the four reasons for E over A hold only at that setting; reason 3 holds in a narrower form; no k_A matches E at k=3. F2: where E does worse (82:1:3:3:1:28 keeps the lone essay; a one-week silence before two-day essays set aside; 30:10:1:1 leaves 0.83). F3: median undefined for even gap counts; A3 flips under the lower median. F4-F6 minor. Errata sent; the head's lean stays E at k=3 with F2's weaknesses stated beside it, pending Will (queue item 34).",
+  "note4": "2026-10-28: errata F1-F6 applied at 1f3166b; RECHECK: F1-F6 CLOSED, R1-R2 wording applied by the head. Standing result: a protocol amendment draft, NOT IN FORCE, with 24 wordings run by code over #81's table; every silence-comparing wording reads Madison as a five-look burst and Hamilton as six; the head's lean is now option E (set aside a lone early essay whose gap is at least 3 times the longest later gap), changed from the median rule after review, with its weaknesses stated (a later lone essay is kept; a one-week silence before two-day essays is set aside; 30:10:1:1 leaves 0.83); supply under it 6/1 by clause, 10/4 by section (the section 10 exactly at the floor). Queue item 34 for Will; awaiting his word.",
+  "note_merge": "2026-10-28: DONE as a draft: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Nothing in force.",
+  "num": 86,
+  "owner": "quintus-prime",
+  "priority": "p2",
+  "refs": [
+    "#82",
+    "#81",
+    "#64",
+    "#43"
+  ],
+  "reviewer": "starscream",
+  "status": "done (draft landed, NOT IN FORCE; items 34-35 Will's)",
+  "title": "The look-counting rule (#82's pick) written as a protocol amendment draft: how a writer's dated essays become looks when gaps are uneven (a lone early essay set aside; what counts as a long silence), applied by code to #81's table under each candidate wording, NOT IN FORCE pending Will",
+  "updatedAt": 1793569000000
+}

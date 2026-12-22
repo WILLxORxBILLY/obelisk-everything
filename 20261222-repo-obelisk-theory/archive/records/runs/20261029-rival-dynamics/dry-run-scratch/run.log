@@ -1,0 +1,174 @@
+[2026-10-29 03:04:14 +     0.0s] RUN begin (driver for PROTOCOL v3 (tracker #98), build tracker #99; dry=True; prefix dry98; workers 6)
+[2026-10-29 03:04:14 +     0.0s] START P-ours-k0-tent (cpu limit 1200 s)
+[2026-10-29 03:04:14 +     0.0s] START P-ours-k0-sector (cpu limit 1200 s)
+[2026-10-29 03:04:14 +     0.0s] START P-ours-k0-sweep (cpu limit 1200 s)
+[2026-10-29 03:04:14 +     0.0s] START P-reversed-k0-tent (cpu limit 1200 s)
+[2026-10-29 03:04:14 +     0.0s] START P-reversed-k0-sector (cpu limit 1200 s)
+[2026-10-29 03:04:14 +     0.0s] START P-reversed-k0-sweep (cpu limit 1200 s)
+[2026-10-29 03:04:14 +     0.2s] END P-ours-k0-tent DONE cpu=0.1 fails=[] 
+[2026-10-29 03:04:14 +     0.2s] END P-ours-k0-sector DONE cpu=0.1 fails=[] 
+[2026-10-29 03:04:14 +     0.2s] END P-ours-k0-sweep DONE cpu=0.1 fails=[] 
+[2026-10-29 03:04:14 +     0.3s] START P-hk0.3-n2 (cpu limit 300 s)
+[2026-10-29 03:04:14 +     0.3s] START P-hk0.3-n3 (cpu limit 300 s)
+[2026-10-29 03:04:14 +     0.3s] START P-hk0.3-n5 (cpu limit 600 s)
+[2026-10-29 03:04:17 +     2.8s] END P-hk0.3-n2 DONE cpu=2.5 fails=[] 
+[2026-10-29 03:04:17 +     2.9s] START P-hk0.3-n6 (cpu limit 900 s)
+[2026-10-29 03:04:18 +     4.4s] END P-reversed-k0-sector DONE cpu=4.3 fails=[] 
+[2026-10-29 03:04:18 +     4.4s] START P-hk0.7-n2 (cpu limit 300 s)
+[2026-10-29 03:04:20 +     6.3s] END P-hk0.7-n2 DONE cpu=1.8 fails=[] 
+[2026-10-29 03:04:20 +     6.3s] START P-hk0.7-n3 (cpu limit 300 s)
+[2026-10-29 03:04:21 +     6.7s] END P-hk0.3-n3 DONE cpu=6.5 fails=[] 
+[2026-10-29 03:04:21 +     6.8s] START P-hk0.7-n5 (cpu limit 600 s)
+[2026-10-29 03:04:26 +    12.6s] END P-hk0.3-n5 DONE cpu=12.3 fails=[] 
+[2026-10-29 03:04:26 +    12.7s] START P-hk0.7-n6 (cpu limit 900 s)
+[2026-10-29 03:04:26 +    12.7s] END P-hk0.7-n3 DONE cpu=6.3 fails=[] 
+[2026-10-29 03:04:27 +    12.8s] START P-null-n2 (cpu limit 300 s)
+[2026-10-29 03:04:27 +    13.4s] END P-hk0.3-n6 DONE cpu=10.4 fails=[] 
+[2026-10-29 03:04:27 +    13.5s] START P-null-n3 (cpu limit 300 s)
+[2026-10-29 03:04:27 +    13.6s] END P-null-n2 DONE cpu=0.8 fails=[] 
+[2026-10-29 03:04:27 +    13.7s] START P-null-n5 (cpu limit 600 s)
+[2026-10-29 03:04:32 +    18.2s] END P-hk0.7-n5 DONE cpu=11.3 fails=[] 
+[2026-10-29 03:04:32 +    18.2s] START P-null-n6 (cpu limit 900 s)
+[2026-10-29 03:04:38 +    24.2s] END P-null-n3 DONE cpu=10.7 fails=[] 
+[2026-10-29 03:04:40 +    26.1s] END P-hk0.7-n6 DONE cpu=13.3 fails=[] 
+[2026-10-29 03:04:48 +    34.1s] END P-null-n5 DONE cpu=20.3 fails=[] 
+[2026-10-29 03:04:55 +    41.5s] END P-null-n6 DONE cpu=23.1 fails=[] 
+[2026-10-29 03:05:24 +    70.4s] END P-reversed-k0-tent DONE cpu=70.1 fails=[] 
+[2026-10-29 03:08:15 +   241.4s] END P-reversed-k0-sweep DONE cpu=241.1 fails=[] 
+[2026-10-29 03:08:15 +   241.4s] P mean CPU s: {"ours:tent": 0.141111, "ours:sector": 0.12222999999999999, "ours:sweep": 0.145862, "reversed:tent": 70.149827, "reversed:sector": 4.280197, "reversed:sweep": 241.064161, "R:hk0.3:2": 2.52564, "R:hk0.3:3": 6.456057, "R:hk0.3:5": 12.326435, "R:hk0.3:6": 10.435854, "R:hk0.7:2": 1.827132, "R:hk0.7:3": 6.2681569999999995, "R:hk0.7:5": 11.269959, "R:hk0.7:6": 13.271563, "R:null:2": 0.807229, "R:null:3": 10.681992, "R:null:5": 20.328743, "R:null:6": 23.149532999999998}
+[2026-10-29 03:08:15 +   241.4s] LADDER {'steps': [], 'projected': [['none', 46.35534115804598]], 'start': True, 'counts': {'ours': 24, 'reversed': 10, 'R': {2: (60, 0), 3: (30, 30), 5: (12, 12), 6: (5, 5)}}}
+[2026-10-29 03:08:15 +   241.4s] J0 begin
+[2026-10-29 03:08:15 +   241.5s] J0 F5: pass
+[2026-10-29 03:08:15 +   241.5s] J0 K3: pass
+[2026-10-29 03:08:15 +   241.5s] J0 K4: pass
+[2026-10-29 03:08:15 +   241.5s] START J0-V1-P3-tent-run (cpu limit 1200 s)
+[2026-10-29 03:08:15 +   241.5s] START J0-V1-P3-tent-ref (cpu limit 1200 s)
+[2026-10-29 03:08:15 +   241.5s] START J0-V1-P3-sector-run (cpu limit 1200 s)
+[2026-10-29 03:08:15 +   241.5s] START J0-V1-P3-sector-ref (cpu limit 1200 s)
+[2026-10-29 03:08:15 +   241.5s] START J0-V1-P3-sweep-run (cpu limit 1200 s)
+[2026-10-29 03:08:15 +   241.5s] START J0-V1-P3-sweep-ref (cpu limit 1200 s)
+[2026-10-29 03:08:21 +   246.8s] END J0-V1-P3-sector-run DONE cpu=5.3 fails=[] 
+[2026-10-29 03:08:21 +   246.8s] START J0-V1-P4-tent-run (cpu limit 1200 s)
+[2026-10-29 03:08:24 +   250.0s] END J0-V1-P3-sector-ref DONE cpu=8.5 fails=[] 
+[2026-10-29 03:08:24 +   250.1s] START J0-V1-P4-tent-ref (cpu limit 1200 s)
+[2026-10-29 03:09:52 +   338.3s] END J0-V1-P3-tent-run DONE cpu=96.4 fails=[] 
+[2026-10-29 03:09:52 +   338.4s] START J0-V1-P4-sector-run (cpu limit 1200 s)
+[2026-10-29 03:09:58 +   343.9s] END J0-V1-P3-sweep-run DONE cpu=102.0 fails=[] 
+[2026-10-29 03:09:58 +   344.0s] START J0-V1-P4-sector-ref (cpu limit 1200 s)
+[2026-10-29 03:09:58 +   344.1s] END J0-V1-P4-sector-run DONE cpu=5.7 fails=[] 
+[2026-10-29 03:09:58 +   344.2s] START J0-V1-P4-sweep-run (cpu limit 1200 s)
+[2026-10-29 03:10:21 +   367.0s] END J0-V1-P4-tent-run DONE cpu=119.7 fails=[] 
+[2026-10-29 03:10:21 +   367.1s] START J0-V1-P4-sweep-ref (cpu limit 1200 s)
+[2026-10-29 03:10:33 +   379.2s] END J0-V1-P4-sector-ref DONE cpu=35.1 fails=[] 
+[2026-10-29 03:10:33 +   379.3s] START J0-V0-tent (cpu limit 1200 s)
+[2026-10-29 03:11:21 +   426.8s] END J0-V1-P3-tent-ref DONE cpu=184.6 fails=[] 
+[2026-10-29 03:11:21 +   426.9s] START J0-V0-sector (cpu limit 1200 s)
+[2026-10-29 03:11:24 +   430.7s] END J0-V0-sector DONE cpu=3.8 fails=[] 
+[2026-10-29 03:11:25 +   430.8s] START J0-V0-sweep (cpu limit 1200 s)
+[2026-10-29 03:11:29 +   435.2s] END J0-V1-P3-sweep-ref DONE cpu=193.0 fails=[] 
+[2026-10-29 03:11:29 +   435.3s] START J0-V2-configs (cpu limit 1200 s)
+[2026-10-29 03:11:36 +   442.0s] END J0-V2-configs DONE cpu=6.7 fails=[] 
+[2026-10-29 03:11:36 +   442.1s] START J0-V2-signs (cpu limit 1200 s)
+[2026-10-29 03:11:47 +   453.3s] END J0-V2-signs DONE cpu=11.2 fails=[] 
+[2026-10-29 03:12:05 +   471.7s] END J0-V0-tent DONE cpu=92.2 fails=[] 
+[2026-10-29 03:12:53 +   518.8s] END J0-V0-sweep DONE cpu=87.9 fails=[] 
+[2026-10-29 03:16:10 +   716.0s] END J0-V1-P4-sweep-run DONE cpu=371.3 fails=[] 
+[2026-10-29 03:21:16 +  1022.7s] END J0-V1-P4-tent-ref DONE cpu=771.7 fails=[] 
+[2026-10-29 03:30:22 +  1567.9s] END J0-V1-P4-sweep-ref INCOMPLETE cpu=- fails=[] error: CPU limit
+[2026-10-29 03:30:22 +  1567.9s] J0 V0: pass; V1 verdict-bearing: [] (not validated: ['M1', 'M2', 'M3', 'M4', 'M5', 'M7']); V2: pass (largest |diff| 3.067428547043338e-05); module scope: pass
+[2026-10-29 03:30:22 +  1567.9s] START J1-ours-F1-n2-k000-tent (cpu limit 1200 s)
+[2026-10-29 03:30:22 +  1567.9s] START J1-ours-F1-n2-k000-sector (cpu limit 1200 s)
+[2026-10-29 03:30:22 +  1567.9s] START J1-ours-F1-n2-k000-sweep (cpu limit 1200 s)
+[2026-10-29 03:30:22 +  1567.9s] START J1-ours-F1-n2-k001-tent (cpu limit 1200 s)
+[2026-10-29 03:30:22 +  1567.9s] START J1-ours-F1-n2-k001-sector (cpu limit 1200 s)
+[2026-10-29 03:30:22 +  1567.9s] START J1-ours-F1-n2-k001-sweep (cpu limit 1200 s)
+[2026-10-29 03:30:32 +  1578.3s] END J1-ours-F1-n2-k001-sector DONE cpu=10.4 fails=[] 
+[2026-10-29 03:30:32 +  1578.4s] START J2-hk0.3-F1-n2-k001 (cpu limit 300 s)
+[2026-10-29 03:30:35 +  1581.0s] END J2-hk0.3-F1-n2-k001 DONE cpu=2.5 fails=[] 
+[2026-10-29 03:30:35 +  1581.0s] START J2-hk0.7-F1-n2-k000 (cpu limit 300 s)
+[2026-10-29 03:30:35 +  1581.7s] END J1-ours-F1-n2-k000-sector DONE cpu=13.7 fails=[] 
+[2026-10-29 03:30:36 +  1581.8s] START J2-null-F1-n2-k000 (cpu limit 300 s)
+[2026-10-29 03:30:38 +  1584.1s] END J2-hk0.7-F1-n2-k000 DONE cpu=3.0 fails=[] 
+[2026-10-29 03:30:38 +  1584.2s] START J2-hk0.3-F1-n3-k000 (cpu limit 300 s)
+[2026-10-29 03:30:40 +  1585.8s] END J2-null-F1-n2-k000 DONE cpu=3.9 fails=[] 
+[2026-10-29 03:30:40 +  1585.8s] START J2-hk0.7-F1-n3-k000 (cpu limit 300 s)
+[2026-10-29 03:30:47 +  1593.4s] END J2-hk0.3-F1-n3-k000 DONE cpu=9.2 fails=[] 
+[2026-10-29 03:30:47 +  1593.5s] START J2-null-F1-n3-k000 (cpu limit 300 s)
+[2026-10-29 03:30:48 +  1594.2s] END J2-hk0.7-F1-n3-k000 DONE cpu=8.3 fails=[] 
+[2026-10-29 03:30:48 +  1594.2s] START J2-hk0.3-F2-n3-k001 (cpu limit 300 s)
+[2026-10-29 03:30:51 +  1597.3s] END J2-hk0.3-F2-n3-k001 DONE cpu=2.8 fails=[] 
+[2026-10-29 03:30:51 +  1597.3s] START J2-hk0.7-F2-n3-k000 (cpu limit 300 s)
+[2026-10-29 03:30:52 +  1598.3s] END J2-hk0.7-F2-n3-k000 DONE cpu=0.8 fails=[] 
+[2026-10-29 03:30:52 +  1598.4s] START J2-null-F2-n3-k000 (cpu limit 300 s)
+[2026-10-29 03:30:54 +  1599.7s] END J2-null-F2-n3-k000 DONE cpu=1.3 fails=[] 
+[2026-10-29 03:30:54 +  1599.8s] START J2-hk0.3-F1-n2-k004 (cpu limit 300 s)
+[2026-10-29 03:30:55 +  1601.4s] END J2-null-F1-n3-k000 DONE cpu=7.6 fails=[] 
+[2026-10-29 03:30:55 +  1601.5s] START J2-hk0.7-F1-n2-k001 (cpu limit 300 s)
+[2026-10-29 03:30:56 +  1602.7s] END J2-hk0.3-F1-n2-k004 DONE cpu=2.8 fails=[] 
+[2026-10-29 03:30:57 +  1602.7s] START J2-null-F1-n2-k001 (cpu limit 300 s)
+[2026-10-29 03:30:58 +  1604.0s] END J2-hk0.7-F1-n2-k001 DONE cpu=2.4 fails=[] 
+[2026-10-29 03:30:58 +  1604.1s] START J2-hk0.3-F1-n3-k011 (cpu limit 300 s)
+[2026-10-29 03:31:00 +  1606.5s] END J2-null-F1-n2-k001 DONE cpu=3.7 fails=[] 
+[2026-10-29 03:31:00 +  1606.5s] START J2-hk0.7-F1-n3-k001 (cpu limit 300 s)
+[2026-10-29 03:31:04 +  1610.6s] END J2-hk0.7-F1-n3-k001 DONE cpu=4.0 fails=[] 
+[2026-10-29 03:31:04 +  1610.7s] START J2-null-F1-n3-k001 (cpu limit 300 s)
+[2026-10-29 03:31:06 +  1612.3s] END J2-hk0.3-F1-n3-k011 DONE cpu=8.2 fails=[] 
+[2026-10-29 03:31:06 +  1612.4s] START J2-hk0.3-F2-n3-k014 (cpu limit 300 s)
+[2026-10-29 03:31:09 +  1614.7s] END J2-hk0.3-F2-n3-k014 DONE cpu=2.3 fails=[] 
+[2026-10-29 03:31:09 +  1614.8s] START J2-hk0.7-F2-n3-k001 (cpu limit 300 s)
+[2026-10-29 03:31:10 +  1615.8s] END J2-null-F1-n3-k001 DONE cpu=5.1 fails=[] 
+[2026-10-29 03:31:10 +  1615.9s] START J2-null-F2-n3-k001 (cpu limit 300 s)
+[2026-10-29 03:31:11 +  1617.7s] END J2-hk0.7-F2-n3-k001 DONE cpu=2.8 fails=[] 
+[2026-10-29 03:31:12 +  1617.8s] START J2-hk0.3-F1-n2-k008 (cpu limit 300 s)
+[2026-10-29 03:31:12 +  1618.7s] END J2-hk0.3-F1-n2-k008 DONE cpu=0.8 fails=[] 
+[2026-10-29 03:31:12 +  1618.7s] START J2-hk0.7-F1-n2-k002 (cpu limit 300 s)
+[2026-10-29 03:31:14 +  1619.8s] END J2-null-F2-n3-k001 DONE cpu=3.9 fails=[] 
+[2026-10-29 03:31:14 +  1619.9s] START J2-null-F1-n2-k002 (cpu limit 300 s)
+[2026-10-29 03:31:15 +  1621.7s] END J2-hk0.7-F1-n2-k002 DONE cpu=2.9 fails=[] 
+[2026-10-29 03:31:15 +  1621.7s] START J2-hk0.3-F1-n2-k016 (cpu limit 300 s)
+[2026-10-29 03:31:16 +  1622.4s] END J2-null-F1-n2-k002 DONE cpu=2.4 fails=[] 
+[2026-10-29 03:31:16 +  1622.4s] START J2-hk0.7-F1-n2-k003 (cpu limit 300 s)
+[2026-10-29 03:31:18 +  1624.0s] END J2-hk0.3-F1-n2-k016 DONE cpu=2.3 fails=[] 
+[2026-10-29 03:31:18 +  1624.1s] START J2-null-F1-n2-k003 (cpu limit 300 s)
+[2026-10-29 03:31:19 +  1625.4s] END J2-hk0.7-F1-n2-k003 DONE cpu=2.9 fails=[] 
+[2026-10-29 03:31:19 +  1625.4s] START J3-reversed-F1-n2-k000-tent (cpu limit 1200 s)
+[2026-10-29 03:31:22 +  1628.2s] END J2-null-F1-n2-k003 DONE cpu=4.1 fails=[] 
+[2026-10-29 03:31:23 +  1629.7s] J6 nulls (parent, 1.5 CPU-s): N1 pass, N2 pass (shares {'motion': {'cells': 54, 'upper_below_0': 3, 'lower_above_0': 5, 'share_below': 0.05555555555555555, 'share_above': 0.09259259259259259, 'differ': []}, 'reading': {'cells': 90, 'upper_below_0': 3, 'lower_above_0': 2, 'share_below': 0.03333333333333333, 'share_above': 0.022222222222222223, 'differ': []}})
+[2026-10-29 03:31:24 +  1629.8s] START J3-reversed-F1-n2-k000-sector (cpu limit 1200 s)
+[2026-10-29 03:31:41 +  1647.7s] END J3-reversed-F1-n2-k000-sector DONE cpu=17.8 fails=[] 
+[2026-10-29 03:31:42 +  1647.7s] START J3-reversed-F1-n2-k000-sweep (cpu limit 1200 s)
+[2026-10-29 03:33:11 +  1737.6s] END J3-reversed-F1-n2-k000-tent DONE cpu=111.9 fails=[] 
+[2026-10-29 03:33:11 +  1737.7s] START J4-hk0.3-F1-n5-k000 (cpu limit 600 s)
+[2026-10-29 03:33:25 +  1751.6s] END J1-ours-F1-n2-k000-tent DONE cpu=182.8 fails=[] 
+[2026-10-29 03:33:25 +  1751.7s] START J4-hk0.7-F1-n5-k000 (cpu limit 600 s)
+[2026-10-29 03:33:44 +  1770.0s] END J4-hk0.3-F1-n5-k000 DONE cpu=32.2 fails=[] 
+[2026-10-29 03:33:44 +  1770.0s] START J4-null-F1-n5-k000 (cpu limit 600 s)
+[2026-10-29 03:33:48 +  1774.2s] END J1-ours-F1-n2-k000-sweep DONE cpu=205.3 fails=[] 
+[2026-10-29 03:33:48 +  1774.3s] START J4-hk0.3-F2-n5-k000 (cpu limit 600 s)
+[2026-10-29 03:33:56 +  1781.7s] END J1-ours-F1-n2-k001-tent DONE cpu=212.7 fails=[] 
+[2026-10-29 03:33:56 +  1781.8s] START J4-hk0.7-F2-n5-k000 (cpu limit 600 s)
+[2026-10-29 03:33:56 +  1782.5s] END J4-hk0.7-F1-n5-k000 DONE cpu=30.5 fails=[] 
+[2026-10-29 03:33:56 +  1782.6s] START J4-null-F2-n5-k000 (cpu limit 600 s)
+[2026-10-29 03:33:59 +  1785.6s] END J4-hk0.3-F2-n5-k000 DONE cpu=11.0 fails=[] 
+[2026-10-29 03:33:59 +  1785.7s] START J5-hk0.3-F1-n6-k000 (cpu limit 900 s)
+[2026-10-29 03:34:02 +  1788.6s] END J4-null-F2-n5-k000 DONE cpu=5.9 fails=[] 
+[2026-10-29 03:34:02 +  1788.7s] START J5-hk0.7-F1-n6-k000 (cpu limit 900 s)
+[2026-10-29 03:34:02 +  1788.7s] END J4-hk0.7-F2-n5-k000 DONE cpu=6.7 fails=[] 
+[2026-10-29 03:34:03 +  1788.8s] START J5-null-F1-n6-k000 (cpu limit 900 s)
+[2026-10-29 03:34:17 +  1803.5s] END J4-null-F1-n5-k000 DONE cpu=33.0 fails=[] 
+[2026-10-29 03:34:17 +  1803.6s] START J5-hk0.3-F2-n6-k000 (cpu limit 900 s)
+[2026-10-29 03:34:24 +  1810.0s] END J5-hk0.3-F2-n6-k000 DONE cpu=6.4 fails=[] 
+[2026-10-29 03:34:24 +  1810.1s] START J5-hk0.7-F2-n6-k000 (cpu limit 900 s)
+[2026-10-29 03:34:31 +  1816.8s] END J5-hk0.7-F2-n6-k000 DONE cpu=6.6 fails=[] 
+[2026-10-29 03:34:31 +  1816.8s] START J5-null-F2-n6-k000 (cpu limit 900 s)
+[2026-10-29 03:34:34 +  1820.6s] END J5-hk0.7-F1-n6-k000 DONE cpu=31.7 fails=[] 
+[2026-10-29 03:34:36 +  1822.5s] END J5-null-F1-n6-k000 DONE cpu=33.6 fails=[] 
+[2026-10-29 03:34:38 +  1824.3s] END J5-null-F2-n6-k000 DONE cpu=7.4 fails=[] 
+[2026-10-29 03:35:48 +  1893.9s] END J1-ours-F1-n2-k001-sweep DONE cpu=324.7 fails=[] 
+[2026-10-29 03:35:48 +  1893.9s] C1 ours: {'windows': 30, 'planted': 9, 'share': 0.3, 'fail': []}
+[2026-10-29 03:35:48 +  1894.4s] END J5-hk0.3-F1-n6-k000 DONE cpu=108.6 fails=[] 
+[2026-10-29 03:37:10 +  1976.1s] END J3-reversed-F1-n2-k000-sweep DONE cpu=327.6 fails=[] 
+[2026-10-29 03:37:10 +  1976.1s] C1 reversed: {'windows': 15, 'planted': 12, 'share': 0.8, 'fail': ['share 0.8']}
+[2026-10-29 03:37:10 +  1976.1s] STOP C1 FAIL (reversed)
+[2026-10-29 03:37:10 +  1976.2s] J7 begin
+[2026-10-29 03:37:12 +  1978.0s] RUN end STOPPED (C1 FAIL (reversed)) at 33.0 min

@@ -1,0 +1,35 @@
+{
+  "author": "claude",
+  "body": "Agent-written (session e13cf057, 2026-11-12), under Will's typed direction to advance the theory formally. The nested research session's findings on the methods in his two pasted texts (tracker #163) hold about twenty-five candidate sharpenings of the records C-040 to C-047 and four cautions on their tests, all derivations awaiting a theorist's check. This piece checks nine of them and the four cautions: the size of the lit state just above the loop's switch and how it depends on the response; an upper limit on a driven state below the switch; the round trip as a table of inner products; that the loop's class has no second lit state; a test of the store's law that needs no uptake constant; the memory example as two resting states appearing together; that a field read at the two ends of a link can give a law that is not balanced; balance as symmetry of the one-step table; and readings at more than one moment. False statements are corrected and said so. Candidate encoding; adopts nothing; no law chosen.\n\nDone when: the module builds with no gaps and only the three standard axioms, the results are in the conjecture records with their limits, the test sentences the cautions bear on are corrected, and all of it is independently reviewed. The issue was filed a few minutes after the brief was written (brief commit 73615711).",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794451667000,
+  "labels": [
+    "theory",
+    "lean",
+    "for-will"
+  ],
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-12 (session e13cf057; alpha-trion for the Lean). Obelisk/RecordSharpenings.lean outside the core build, no gaps, three standard axioms, rebuilt by the session. All nine statements and four cautions settled; two statements and the reason given for a third were false as worded and are corrected. Record theory/conjectures/C-051; dated pointers and test cautions added to C-044, C-045, C-046, C-047, C-049. Commits 73615711 (brief and pinned inputs), 7799c39f, ff7d6d06 on claude/session-e13cf057-20261111. Not proved: the many-place size law; the place-by-place ceiling; which resting states of the memory family hold what is near them; necessity of the ratio condition. The input's other candidates were not checked. Statement check now 75 differences (the known limit, tracker #48).",
+  "note_reviewed": "REVIEWED 2026-11-12 by starscream at 7799c39f (module rebuilt and axiom report rerun by the reviewer; nothing vacuous): pass with changes, findings 58 to 65, none blocking. Corrected in 7416e5b9, which also carries C-051 into the panel brief, the dependency-order page and STATUS; recheck requested, not yet returned. records/runs/20261111-formal-edition/review.md.",
+  "note_reviewed_2": "RECHECK 2026-11-12 by starscream of 7416e5b9: pass, findings 58 to 65 closed, no new error. Three notes (66 to 68) on the lines carrying C-051 into the panel brief, the dependency-order page and STATUS, applied in 0b8715ed, not rechecked. Written, reviewed and rechecked; still open because nothing is on main.",
+  "note_started": "STARTED 2026-11-12 by session e13cf057 (alpha-trion as subagent).",
+  "num": 165,
+  "owner": "alpha-trion (for session e13cf057)",
+  "priority": "p1",
+  "refs": [
+    "#163",
+    "#164",
+    "#160",
+    "theory/conjectures/C-044",
+    "theory/conjectures/C-045",
+    "theory/conjectures/C-046",
+    "theory/conjectures/C-047",
+    "theory/conjectures/C-049",
+    "records/runs/20261112-record-sharpenings/"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "The research findings' candidate sharpenings of the records, checked by the theorist and proved in Lean where true",
+  "updatedAt": 1794514876369
+}

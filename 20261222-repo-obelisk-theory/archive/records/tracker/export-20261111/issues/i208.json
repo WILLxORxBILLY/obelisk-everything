@@ -1,0 +1,28 @@
+{
+  "author": "claude",
+  "body": "On Will's \"Yes, both\" (2026-11-13 04:22Z, ledger dec-20261113-start-rechecks-and-n2-proof; equal to the label of the reply button offered, typed or clicked not shown) to the head session's question whether to start the rechecks and the N2 proof side by side. Statement as assessed under tracker #206 (records/runs/20261113-head-readiness/READINESS.md section (b)): with kappa' = 1, lambda = 120/7, gamma = 480/11 and scale 1/n, for 1 <= m, 88m <= n and any set S of m cells, there is a resting state of the cone with its stores between the profiles 9 on S / 0 elsewhere and 93/10 on S / 1/100 elsewhere, and it is not level. Source: records/runs/20261112-noninvertible-explorations/HANDOFF.md at da7178eb on claude/thought-experiments-2-93752d (read with git show; the branch is not merged).\n\nScope: a new module theory/proofs/lean/Obelisk/LitPatchRests.lean outside the core build, header 'ADDED candidate encoding, adopts nothing', importing Obelisk.ConeFolds; its axiom report check/LitPatchRestsAxioms.lean; compiled standalone against the main checkout's existing build (lake env lean only; no lake build, nothing downloaded, no lake exe cache get); no sorry, only propext, Classical.choice and Quot.sound, no native_decide, every instance named. Run folder records/runs/20261113-lit-patch-rests/. The head registers it (check_proofs.py, claim-map.json, reproduce.sh, the dated count notes). No candidate record (promotion waits on Will's word); nothing read as activation; no meaning given to anything Will is holding.\n\nDone when: proved as stated or reported false or not reached with the reason; registered; independently reviewed (starscream) with fixes applied and rechecked; reported to Will; landed on main on his word (closes with that merge).",
+  "branch": "claude/head-b7231f99-20261113 (working copy .claude/worktrees/head-b7231f99)",
+  "comments": 0,
+  "createdAt": 1794543828813,
+  "labels": [
+    "lean",
+    "theory"
+  ],
+  "note_closed": "2026-11-13: CLOSED with the merge: LitPatchRests landed on main in 7c7d7fef, pushed to neworigin. lake build Obelisk.LitPatchRests and check/LitPatchRestsAxioms.lean ran in the full reproduce.sh at 2b8f299a: 30 declarations, only the standard axioms, lines matching axioms.log.",
+  "note_committed": "COMMITTED 2026-11-13: 769b09a6 on claude/head-b7231f99-20261113. Committed module sha256 6eefe26c... equals the version the head recompiled at 05:00Z. Still to run before a merge: lake build Obelisk.LitPatchRests, check/LitPatchRestsAxioms.lean as a file, reproduce.sh, and the merge-step recheck (R1 to R3; hashes against this commit, review finding 6). Not on main; not pushed.",
+  "note_finished": "FINISHED 2026-11-13 UTC (alpha-trion for the head session b7231f99), NOT COMMITTED. theory/proofs/lean/Obelisk/LitPatchRests.lean (321 lines; 1 def, 17 theorems; 30 declarations with auxiliaries), check/LitPatchRestsAxioms.lean, run folder records/runs/20261113-lit-patch-rests/. Main theorem lit_patch_rests: with loss 120/7, gain 480/11, scale 1/n, for 1 <= m, 88m <= n and S with |S| = m, the cone with its stores has a resting state between the sendings built from 9/0 and 93/10 / 1/100 on and off S, its patch numbers solve the surface equation between the corners, and it is not level; lit_patch_rests_of_kEff the same for any sc, kappa > 0 with kEff = 1. Hypotheses as assessed, none changed. Head's checks: compiled read-only against the main checkout's build with lake env lean, exit 0, no output; source scan clean (no sorry, admit, native_decide, axiom, instance); own axiom report on a scratch copy: 30 declarations, only propext, Classical.choice, Quot.sound. Registered by the head: check_proofs.py (two lists), claim-map.json (three entries), reproduce.sh (four lines; 96 axiom-report lines), thirty-first count notes in CLAIM-MAP.md and LEAN.md; check_proofs PASS and check_docs PASS in the working copy. Not run: lake build Obelisk.LitPatchRests (no olean; that and the full reproduce.sh wait until before a merge). Review by starscream started.",
+  "note_reviewed": "REVIEWED 2026-11-13 by starscream (records/runs/20261113-lit-patch-rests/review.md), on the uncommitted working copy, tied to sha256 hashes: pass with changes, 12 findings (5 wording changes, 7 notes); the Lean passes on every count checked short of lake build (compiles read-only, 30 declarations all in the check file, axioms only propext, Classical.choice, Quot.sound, fractions recomputed, registrations consistent with ArrivalShare's; adversarial: applies at n = 88, m = 1; m = 0 rejected; 1 in 88 tight for this box). Findings 1 to 5 and 8 to 12 applied by the head in the reviewer's wording. Recheck: 10 closed, 12 partly, three new items R1 (a sentence saying the same resting state as the hand-off's), R2 (build-record hash), R3 (commit pointer in the module header); all three applied by the head, module recompiled by the head at 05:00Z, exit 0, sha256 6eefe26c...; check_proofs and check_docs PASS. R1 to R3 not yet rechecked; to be folded into the merge-step recheck that findings 6 and 7 require (lake build Obelisk.LitPatchRests, the check file run as a file, reproduce.sh, hashes against the commit). NOT COMMITTED.",
+  "note_started": "STARTED 2026-11-13 04:25Z by the head session b7231f99 (alpha-trion as subagent).",
+  "num": 208,
+  "owner": "alpha-trion (head session b7231f99 integrates)",
+  "priority": "p1",
+  "refs": [
+    195,
+    206,
+    183
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Lean: N2 from the second exploration's hand-off, a lit patch rests (a resting state of the whole cone that is not level, on every lattice of 88 cells or more)",
+  "updatedAt": 1794555300000
+}

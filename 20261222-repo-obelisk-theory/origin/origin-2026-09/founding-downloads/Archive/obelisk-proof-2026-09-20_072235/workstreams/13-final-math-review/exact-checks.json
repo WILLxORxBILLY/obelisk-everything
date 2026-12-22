@@ -1,0 +1,203 @@
+{
+  "status": "passed",
+  "kind": "independent finite/exact-rational/high-precision checks; not proof-assistant or empirical certification",
+  "checks_total": 39,
+  "checks_passed": 39,
+  "checks": [
+    {
+      "name": "T1_exact_empty",
+      "passed": true,
+      "evidence": "(frozenset({frozenset({'p'}), frozenset({'p', 'r'}), frozenset({'r'}), frozenset({'n'}), frozenset(), frozenset({'n', 'r'})}), frozenset({frozenset(), frozenset({'p'}), frozenset({'r'}), frozenset({'n'}), frozenset({'p', 'r'}), frozenset({'n', 'r'})}))"
+    },
+    {
+      "name": "T1_exact_p",
+      "passed": true,
+      "evidence": "(frozenset({frozenset({'p', 'r'}), frozenset({'p'})}), frozenset({frozenset({'p', 'r'}), frozenset({'p'})}))"
+    },
+    {
+      "name": "T1_exact_n",
+      "passed": true,
+      "evidence": "(frozenset({frozenset({'n', 'r'}), frozenset({'n'})}), frozenset({frozenset({'n', 'r'}), frozenset({'n'})}))"
+    },
+    {
+      "name": "T1_exact_r",
+      "passed": true,
+      "evidence": "(frozenset({frozenset({'p', 'r'}), frozenset({'r'}), frozenset({'n', 'r'})}), frozenset({frozenset({'p', 'r'}), frozenset({'r'}), frozenset({'n', 'r'})}))"
+    },
+    {
+      "name": "T1_exact_np",
+      "passed": true,
+      "evidence": "(frozenset(), frozenset())"
+    },
+    {
+      "name": "T1_exact_pr",
+      "passed": true,
+      "evidence": "(frozenset({frozenset({'p', 'r'})}), frozenset({frozenset({'p', 'r'})}))"
+    },
+    {
+      "name": "T1_exact_nr",
+      "passed": true,
+      "evidence": "(frozenset({frozenset({'n', 'r'})}), frozenset({frozenset({'n', 'r'})}))"
+    },
+    {
+      "name": "T1_exact_npr",
+      "passed": true,
+      "evidence": "(frozenset(), frozenset())"
+    },
+    {
+      "name": "T2_finite_exhaustive_image_laws",
+      "passed": true,
+      "evidence": "729 maps; 64 subsets"
+    },
+    {
+      "name": "T2_strict_intersection_counterexample",
+      "passed": true,
+      "evidence": "p,n fine-disjoint but nonempty"
+    },
+    {
+      "name": "T3_volume_identity_3/2",
+      "passed": true,
+      "evidence": "(Fraction(3, 2), Fraction(7, 3))"
+    },
+    {
+      "name": "T3_volume_identity_2",
+      "passed": true,
+      "evidence": "(Fraction(2, 1), Fraction(1, 1))"
+    },
+    {
+      "name": "T3_volume_identity_11/10",
+      "passed": true,
+      "evidence": "(Fraction(11, 10), Fraction(5, 7))"
+    },
+    {
+      "name": "T4_localized_positive_weight_difference",
+      "passed": true,
+      "evidence": "(Fraction(2, 1), Fraction(3, 1), Fraction(1, 10))"
+    },
+    {
+      "name": "T4_localized_positive_weight_difference",
+      "passed": true,
+      "evidence": "(Fraction(5, 1), Fraction(1, 1), Fraction(1, 7))"
+    },
+    {
+      "name": "T5_exponential_witness",
+      "passed": true,
+      "evidence": "0.602388423824404"
+    },
+    {
+      "name": "T5_exponential_witness",
+      "passed": true,
+      "evidence": "0.03774672927789813"
+    },
+    {
+      "name": "T6_threshold_algebra",
+      "passed": true,
+      "evidence": "(Fraction(1, 2), 0)"
+    },
+    {
+      "name": "T6_threshold_algebra",
+      "passed": true,
+      "evidence": "(1, 0)"
+    },
+    {
+      "name": "T6_threshold_algebra",
+      "passed": true,
+      "evidence": "(3, Fraction(5, 2))"
+    },
+    {
+      "name": "T6_threshold_algebra",
+      "passed": true,
+      "evidence": "(-2, Fraction(-1, 2))"
+    },
+    {
+      "name": "T7_sort_m0",
+      "passed": true,
+      "evidence": "0"
+    },
+    {
+      "name": "T7_sort_m1",
+      "passed": true,
+      "evidence": "0"
+    },
+    {
+      "name": "T7_sort_m2",
+      "passed": true,
+      "evidence": "2"
+    },
+    {
+      "name": "T7_sort_m3",
+      "passed": true,
+      "evidence": "7"
+    },
+    {
+      "name": "T7_sort_m4",
+      "passed": true,
+      "evidence": "12"
+    },
+    {
+      "name": "T7_sort_m5",
+      "passed": true,
+      "evidence": "23"
+    },
+    {
+      "name": "T8_optimizer_derivative_numeric",
+      "passed": true,
+      "evidence": "(0.08629436111989053, 0.08629404718574207)"
+    },
+    {
+      "name": "T8_optimizer_derivative_numeric",
+      "passed": true,
+      "evidence": "(1.2527021396127966, 1.2527019022101626)"
+    },
+    {
+      "name": "P6_cumulative_work_integrand",
+      "passed": true,
+      "evidence": "(Fraction(1, 2), Fraction(3, 5), Fraction(2, 1), Fraction(3, 1), Fraction(1, 4))"
+    },
+    {
+      "name": "P6_cumulative_work_integrand",
+      "passed": true,
+      "evidence": "(Fraction(3, 1), Fraction(2, 1), Fraction(5, 1), Fraction(7, 3), Fraction(2, 5))"
+    },
+    {
+      "name": "T10_integrated_parameter_witness",
+      "passed": true,
+      "evidence": "{'a0': Decimal('0.781241804865936541123079098659020076593291024942311654761628196403033'), 'q1': Decimal('0.2360467466378090372561421720705829685064499346843684994952198626822059'), 'a1': Decimal('0.3372584505148209602322612365891878517223288523747188349161684860439638'), 'q2': Decimal('0.3500731695922273651813652593063636082761264592268884203560894674069094')}"
+    },
+    {
+      "name": "T10_reference_parameter_mismatch",
+      "passed": true,
+      "evidence": "{'written_a0': Decimal('0.781241804865936541123079098659020076593291024942311654761628196403033'), 'artifact_a0': Decimal('0.8801811061729288738753886137151929220280588226740193316343541078584065')}"
+    },
+    {
+      "name": "T11_multiplicative_realization",
+      "passed": true,
+      "evidence": "(0.2, 3.298003996192592)"
+    },
+    {
+      "name": "T11_multiplicative_realization",
+      "passed": true,
+      "evidence": "(2.4, 0.13377315902755757)"
+    },
+    {
+      "name": "LAG_reduced_equation_coefficients",
+      "passed": true,
+      "evidence": "(1, Fraction(2, 1), Fraction(30, 1))"
+    },
+    {
+      "name": "LAG_reduced_equation_coefficients",
+      "passed": true,
+      "evidence": "(1, 1, 0)"
+    },
+    {
+      "name": "LAG_unanchored_B0_counterexample",
+      "passed": true,
+      "evidence": "0.3364722366212129"
+    },
+    {
+      "name": "LAG_counterexample_positive_min",
+      "passed": true,
+      "evidence": "0.4682361183106064"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "workstream": "22-unified-realization",
+  "observed_start_utc": "2026-09-20T13:40:51Z",
+  "observed_end_utc": "2026-09-20T13:44:32Z",
+  "budget": {
+    "wall_clock_instruction_minutes": 55,
+    "soft_new_token_target": 40000,
+    "diagnostic_trigger_minutes": 44,
+    "diagnostic_trigger_fraction": 0.8,
+    "enforcement": "instruction-level target; no hard provider timer or token cap observed",
+    "diagnostic_mode_entered": false,
+    "diagnostic_trigger_reason": null
+  },
+  "token_telemetry": {
+    "new_tokens": null,
+    "reason": "provider token counter unavailable to this worker"
+  },
+  "commands": [
+    {
+      "command": "python3 check_unified.py > check_stdout.txt",
+      "exit": 1,
+      "result": "initial independent z quadrature crossed piecewise corners; failed cubic-volume tolerance"
+    },
+    {
+      "command": "python3 check_unified.py > check_stdout.txt",
+      "exit": 0,
+      "result": "425 checks passed after splitting integration at z=0,H"
+    },
+    {
+      "command": "python3 -m py_compile check_unified.py",
+      "exit": 0
+    },
+    {
+      "command": "python3 check_unified.py > /tmp/workstream22-rerun.txt",
+      "exit": 0
+    },
+    {
+      "command": "cmp -s /tmp/workstream22-rerun.txt check_stdout.txt",
+      "exit": 0,
+      "result": "deterministic concise output reproduced"
+    }
+  ],
+  "artifacts_written": [
+    "REPORT.md",
+    "check_unified.py",
+    "CHECK_OUTPUT.json",
+    "check_stdout.txt",
+    "TELEMETRY.json"
+  ],
+  "proof_obligations": {
+    "proved": [
+      "candidate cubic residual-volume formula and angular moments",
+      "strict enclosure and strict nesting",
+      "positive derivative and bijection G:(0,infinity)->(0,infinity)",
+      "Hausdorff and volume approach as d tends to zero",
+      "exact order/sign-preserving lift of every positive scalar trajectory",
+      "four pole minimizers for declared horizontal Euclidean distance",
+      "explicit non-point-mass joint adoption laws with co-adoption retained",
+      "declared L2 frontier-to-kappa coupling into Theorem 10 review/hold law",
+      "moving typed markers with two active channels and inactive r",
+      "distinction between angular marker motion and rigid SO(2) surface orbit",
+      "Theorem 10 contraction/expansion, exact lifted volume, and positive-work identities"
+    ],
+    "refuted_or_restricted": [
+      "non-point-mass adoption does not follow for every compatibility complex; singleton pattern spaces are counterexamples",
+      "pole-minimal horizontal paths do not establish unrestricted three-dimensional shortest paths",
+      "a combined realization does not itself establish a causal law; the frontier-to-kappa bridge is explicit added structure"
+    ],
+    "open": [
+      "meaning and mapping of T3",
+      "author-ratified arbitrary semantic placement, metric, potency, and truth maps",
+      "empirical calibration of adoption, evidence, frontier, density, contact, opening, and allocation choices"
+    ]
+  },
+  "blockers": [],
+  "notes": "The failed first run is retained as telemetry and was not counted as evidence. No shared-state files were modified."
+}

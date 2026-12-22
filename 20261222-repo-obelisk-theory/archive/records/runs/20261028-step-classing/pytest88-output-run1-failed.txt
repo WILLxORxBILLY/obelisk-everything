@@ -1,0 +1,47 @@
+tracker #88 | pytest log of test_stepclass88.py (this header line added after the run; the rest is the run's output)
+start 2026-10-28T06:59:45Z
+20ce464
+......................F..............                                    [100%]
+=================================== FAILURES ===================================
+____________________________ test_completeness_rule ____________________________
+
+    def test_completeness_rule():
+        def st(i, planned):
+            return stand([essay(f'a{i}', 0, [para(f'a{i}', (0.5, 1))]),
+                          essay(f'b{i}', 3, [para(f'b{i}', (0.5, 1), planned=planned)])], writer=f'w{i}')
+>       ok = [st(i, None) for i in range(9)] + [st(9, 5)]                            # 9 of 10 complete
+              ^^^^^^^^^^^
+
+records/runs/20261028-step-classing/test_stepclass88.py:254: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+records/runs/20261028-step-classing/test_stepclass88.py:252: in st
+    return stand([essay(f'a{i}', 0, [para(f'a{i}', (0.5, 1))]),
+records/runs/20261028-step-classing/test_stepclass88.py:38: in stand
+    return sc.Stand(writer, subj, essays)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <stepclass88.Stand object at 0x106b51840>, writer = 'w0'
+subjects = ('s',)
+essays = [<stepclass88.Essay object at 0x1064cdd50>, <stepclass88.Essay object at 0x105f30220>]
+
+    def __init__(self, writer, subjects, essays):
+        self.writer = str(writer)
+        self.subjects = tuple(subjects)
+        self.essays = tuple(essays)
+        ids = [e.doc_id for e in self.essays]
+        if len(set(ids)) != len(ids):
+            raise DataError(f'stand {writer} {subjects}: an essay is listed twice')
+        for e in self.essays:
+            if e.writer.lower() != self.writer.lower():
+>               raise DataError(f'stand {writer}: essay {e.doc_id} is by {e.writer}')
+E               stepclass88.DataError: stand w0: essay a0 is by w
+
+records/runs/20261028-step-classing/stepclass88.py:202: DataError
+=========================== short test summary info ============================
+FAILED records/runs/20261028-step-classing/test_stepclass88.py::test_completeness_rule
+1 failed, 36 passed in 58.38s
+real 58.63
+user 58.43
+sys 0.06
+end 2026-10-28T07:00:43Z

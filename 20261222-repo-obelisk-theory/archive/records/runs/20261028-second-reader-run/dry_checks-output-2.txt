@@ -1,0 +1,14 @@
+tracker #95 | dry checks, no reader call | 2026-10-28T21:51:09Z
+claude on PATH: /opt/homebrew/bin/claude; reader_call.CLAUDE = /opt/homebrew/bin/claude; child PATH = /opt/homebrew/bin:/usr/bin:/bin
+claude --version: '2.1.311 (Claude Code)' (exit 0); pin 2.1.311: SAME
+empty-folder helper: made /private/tmp/obelisk95-reader.VCuxdW, checked (empty, in no repository, not under the Obelisk tree): /private/tmp/obelisk95-reader.VCuxdW
+body-folder helper: root /private/tmp/obelisk95-bodies.6OaT5o, per-call folder call-fsf0ikdb; child env keys ['HOME', 'LOGNAME', 'OTEL_LOG_RAW_API_BODIES', 'PATH', 'SHELL', 'TMPDIR', 'USER']; CLAUDE*/ANTHROPIC* passed: none
+  both removed again: True
+R2 command line against #92's first logged read: 23 vs 23 arguments; differences (the system prompt aside): [('claude-haiku-5-5', 'claude-sonnet-5-5')]
+runloop: CEILING = 1078, CALLS_SPENT = records of capture_sonnet_calls.jsonl (now 0; 1 after the capture); steps-1b-3 cap = min(ceil(1.15 x 936), 1078 - 1) = 1077; at most 1078 calls; running-time cap 10800 s
+Haiku (R1): median gate latency 5.18 s over 40 calls; R1 counted 1250 s for 912 calls at 4 in flight (1.371 s a call)
+  Sonnet at 1.5x: (a) 235.75 latencies x 7.77 s = 1832 s (31 min); (b) 937 x 2.056 s = 1927 s (32 min); 18% of the 3-hour cap (the step-1 stop line is 80%)
+  Sonnet at 2.0x: (a) 235.75 latencies x 10.36 s = 2442 s (41 min); (b) 937 x 2.742 s = 2569 s (43 min); 24% of the 3-hour cap (the step-1 stop line is 80%)
+  not measured: Sonnet's own latency and its share of the subscription's rate limits (no call made)
+dry checks: PASS
+exit 0

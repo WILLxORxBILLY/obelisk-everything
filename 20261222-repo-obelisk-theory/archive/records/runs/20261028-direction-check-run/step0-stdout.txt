@@ -1,0 +1,62 @@
+tracker #92 | step 0 (#91 PROTOCOL.md v1.9, §4.1 and §6 step 0) | no reader call
+stepclass88.py sha256 96b93c650566d1f519449ca7928a498c7d8eb994d9d40740229ee82ddfcbb9d6
+Founding Reader tool calls: 252 (cap 2,000); source version founding-source-1.4a74854da765 on every call
+documents 70; units fetched 992; condition 3 passes 689 (blinding: frozen steps + fix F1; quote share on the tool text)
+blinding check 1 (frozen steps 2-5; 689 eligible): FAIL; classifier AUC 0.7325; table failures ['char:: (FAIL ratio)', 'char:— (FAIL ratio)'] (blinding_check-1-frozen-steps.md)
+blinding check 2 (fix F1; 689 eligible): FAIL; classifier AUC 0.6492; table failures none (blinding_check-2-fix-F1.md)
+mapped forms left after blinding: none
+cross-references replaced (narrow reading B4); literal-reading-only occurrences not replaced: 215
+gate items: 40 (12 anchors + 28 probes); reference hashes: 40 full match, 32 prefix match, 0 without any reference ([]), 0 differ
+provision units: 46
+eligible set change under the fix: +0 []; -0 []
+blinding: the side check failed twice and is disclosed, not a gate (Amendment v2.0 A2.1); the gate for this check is A2.3's format gate: PASS (format_gate.json, committed)
+chosen (cap 15, rng 1787): 672
+essays with no chosen paragraph (removed from their stands): none
+essays with one chosen paragraph: ['cato-7']
+looks with q < 2 (their steps not available under the governing error): [('cato', 'const-p063')]
+distinct steps: reading A 61 {'defender': 43, 'opponent': 18}; AVAILABLE under the governing error (both looks q >= 2) 60 {'defender': 43, 'opponent': 17}; reading B (Option E, k = 3, by trimming) 57 {'defender': 39, 'opponent': 18}; reading C 41 {'defender': 31, 'opponent': 10}
+stop rule (v1.7 §4.1): at least 55 available steps under reading A: OK (60)
+single-writer stands under Option E (for the record; §8 not in force): >= 4 looks 6 ['publius (alexander hamilton):const-p025 (7)', 'publius (james madison):const-p004 (5)', 'publius (alexander hamilton):const-p036 (4)', 'publius (alexander hamilton):const-p063 (5)', 'publius (alexander hamilton):const-p042+const-p082 (4)', 'publius (alexander hamilton):const-p054 (4)']; >= 6 looks 1 ['publius (alexander hamilton):const-p025 (7)']
+jitter sample: 50 paragraphs (25 defender, 25 opponent; shortfall moved 0)
+overlap set (departure probes among the chosen paragraphs; gate and main run read separately): 7 ['b1-p011', 'b5-p008', 'b6-p004', 'f24-p004', 'f26-p010', 'f33-p002', 'f36-p009']
+projected Claude calls steps 1b-3: gate <= 64 + paragraphs 672 + 4 x 50 = 936; calls spent before step 1b 9 (6 verification + 3 exploration, as v1.9 §2.5 (h) records); remaining 1291; cap for steps 1b-3 = min(ceil(1.15 x 936), 1291) = 1077
+
+stepclass88.step0_report (the module's own lines; its single-writer lists use its reading-B stand-in, the Option E lists are above):
+tracker #88 | step 0 report (PROTOCOL-DRAFT §6 step 0; no reader calls)
+  analysis code: stepclass88.py sha256 96b93c650566d1f519449ca7928a498c7d8eb994d9d40740229ee82ddfcbb9d6
+  verdict code named by the draft: signtest85.py sha256 6068e3f16b5dac93c9c2ebd5bd0c10ed9e89da0591c79ad538ad684646d28c52
+  [OK] protocol committed in force
+  [OK] predictions (§9) filled in and committed
+  [OK] decision of §2.4: a
+  [OK] rule A's reading for a paragraph read more than once (review F1; #85's owner states it): pooled
+  [OK] look-counting rule committed (queue item 34): #86's Option E at k = 3 (§2.5 (b))
+  [OK] reading of "five looks in a row" committed: "five essays" (§2.5 (c))
+  [OK] source version: founding-source-1.4a74854da765
+  [OK] Founding Reader fetch: 252 tool calls
+  [STOP] blinding check (reader protocol §7.3)
+  [OK] reproduction of signtest85, signtest85b and the review probes: 45 of 45 recorded results reproduced
+  essays 70, paragraphs 672 (after condition 3 and the 15-per-essay cap, as supplied)
+  look reading A: 61 distinct steps defender 43, opponent 18
+  look reading B: 58 distinct steps defender 40, opponent 18
+  look reading C: 41 distinct steps defender 31, opponent 10
+  single-writer stands with >= 4 looks under reading B (the stand-in rule): 6
+  single-writer stands with >= 6 looks under reading B (the stand-in rule): 1
+  projected R1 calls, steps 1b-3: gate <= 64 + paragraphs 672 + 4 x J=50 = 936
+  [OK] projected calls within the approved ceiling: cap for steps 1b-3 = min(ceil(1.15 x 936), 1291) = 1077
+STEP 0: STOP (1 item(s): blinding check (reader protocol §7.3))
+#88 tests rerun in this checkout (step0c/): pass
+protocol in force: v1.9 committed IN FORCE at 9e48f72 (W-043, W-044); predictions91.md committed (passed as True); route cleared by W-044 with the preamble checked per call
+
+Amendment v2.0 lines for the step-0 report (A2.4):
+side check (disclosed, not a gate): AUC 0.7325 on the frozen steps, 0.6492 with F1 (pass line 0.60, not passed)
+(d) D1 combined score: + NO COUNT (W=60 M=3 C=1 V=2), - NO COUNT (W=60 M=3 C=2 V=1); (e) M 3, falls 1, rises 2, tau/s_w 0.240; (f) n+ 29, n- 31, p 0.8974
+(d) D2 comma rate: + UNDECIDED (W=60 M=15 C=7 V=8), - UNDECIDED (W=60 M=15 C=8 V=7); (e) M 15, falls 7, rises 8, tau/s_w 0.182; (f) n+ 26, n- 34, p 0.3663
+(d) D3 sentence-start rate: + UNDECIDED (W=60 M=8 C=4 V=4), - UNDECIDED (W=60 M=8 C=4 V=4); (e) M 8, falls 4, rises 4, tau/s_w 0.155; (f) n+ 33, n- 27, p 0.5190
+qualifiers: none; warnings: none
+(h) the eligible-set result recomputed here equals format_gate.json: yes
+(h) chosen set, D1: + NO COUNT (W=60 M=3 C=1 V=2), - NO COUNT (W=60 M=3 C=2 V=1); (f) n+ 29, n- 31, p 0.8974
+(h) chosen set, D2: + UNDECIDED (W=60 M=14 C=6 V=8), - UNDECIDED (W=60 M=14 C=8 V=6); (f) n+ 26, n- 34, p 0.3663
+(h) chosen set, D3: + UNDECIDED (W=60 M=8 C=4 V=4), - UNDECIDED (W=60 M=8 C=4 V=4); (f) n+ 33, n- 27, p 0.5190
+(h) chosen set: the same pass on all three; qualifiers none; warnings none
+the module's [STOP] on its §7.3 item is superseded for this check by the format gate: PASS
+STEP 0 (this run): PASS

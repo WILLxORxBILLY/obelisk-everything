@@ -1,0 +1,27 @@
+{
+  "author": "claude",
+  "body": "probes.jsonl (27 entries, v3.4) is marked 'rechecked at freeze'. Task (head, with the Founding Reader source tool, read-only): for every probe and anchor, verify the quoted text against the source as the tool returns it (verify_founding_quote / get_founding_source), record verdict, source id, and any wording difference; fill nothing in probes.jsonl (the builder's step 0 does that at freeze). Record records/runs/20261022-ratification-reader/probe-verification.md.\n\nDone when: every entry has a verdict, mismatches listed for the protocol owner, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793245000000,
+  "labels": [
+    "protocol",
+    "sources"
+  ],
+  "note": "2026-10-27: STARTED and FINISHED (head) at e0fb12e: 27 of 27 probes and 18 shown provision/anchor units resolve at source_version founding-source-1.4a74854da765; first sentence, document and side match for every entry; notes' claims about quotations checked; texts saved with sha256 (indicative; builder's step-0 hash authoritative). No mismatch; probes.jsonl unchanged. Starscream review dispatched.",
+  "note2": "2026-10-27: commit rewritten as 2940f03 (same content; the first commit had swept in other agents' in-progress files by a careless add). Review re-pointed.",
+  "note3": "2026-10-27: REVIEWED (pass with changes, 6: Findings' word counts wrong; aoc-p08 anchor unchecked; sources file lacked metadata and reference texts; 'differs only in' details wrong for the quoting probes; D5 written as settled; a copying slip would pass every check -> builder must compare its live hash at step 0). All six applied by the head; aoc-p08 fetched; computed word-level diffs recorded; recheck dispatched.",
+  "note4": "2026-10-27: RECHECK pass (78b2bfa); one diff artefact (b14-p001 'missing full stop') corrected and committed with the review. Merge on Will's word.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 44,
+  "owner": "head",
+  "priority": "p3",
+  "refs": [
+    "#5",
+    "records/runs/20261022-ratification-reader/probes.jsonl"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Reader protocol probes (#5): every quoted passage verified against the founding source texts before freeze",
+  "updatedAt": 1793569000000
+}

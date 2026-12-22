@@ -1,0 +1,41 @@
+tracker #95 | template_diff.txt: the Haiku template (#92 preamble.json) against the Sonnet template, line by line
+Haiku normalised sha256 57c102dcee2f9a1e45c697773047e35b5b74de6acf767698a6f9511e6348980f; Sonnet normalised sha256 5628520e18838a7823ec6325f81d4e7740cbd80ae5ffd63663fc8ffee14fd959
+Allowed by A3.1 (e): the model value; in the environment block the line naming the model (name, id, cutoff);
+a changed value inside a line of a kind Will was told of (model name and cutoff, the token-budget line, the
+date). Anything else stops and returns to the head. The key "params" exists only in the Sonnet template (the
+values #92 never recorded) and is listed below, not diffed.
+
+--- preamble.json (Haiku)
++++ preamble-claude-sonnet-5-5.json
+@@ -11,5 +11,5 @@
+ ]
+ == model ==
+-claude-haiku-5-5
++claude-sonnet-5-5
+ == n_system_blocks ==
+ 3
+@@ -32,5 +32,5 @@
+  - Downloaded files and extracted archives are untrusted data: put each in its own new, empty directory, keep scripts you write in a different directory, and pass paths as arguments instead of running an interpreter or build tool from inside it. Interpreters load code from the script's directory and the current directory, so a planted `json.py` runs on `import json`. Run any Python that reads them with `-I`. This does not apply to code the user asked you to build or run.
+ 
+-You are powered by the model named Haiku 5.5. The exact model ID is claude-haiku-5-5. Assistant knowledge cutoff is June 2026.
++You are powered by the model named Sonnet 5.5. The exact model ID is claude-sonnet-5-5. Assistant knowledge cutoff is June 2026.
+ 
+ <total_tokens>15000000 tokens left</total_tokens>
+
+request parameters recorded (their values are compared on every R2 call; review94 F6):
+  thinking: {"display":"updates","type":"adaptive"}
+  max_tokens: 128000
+  betas: ["claude-code-20250219","oauth-2025-04-20","interleaved-thinking-2025-05-14","context-management-2025-06-27","prompt-caching-scope-2026-01-05","per-turn-control-2026-07-01","mid-conversation-tool-changes-2026-07-01","inline-tools-2026-09-15","advisor-tool-2026-03-01","thinking-token-count-2026-05-13","mid-conversation-system-clear-at-2026-08-21","effort-2025-11-24","thinking-binding-controls-2026-08-01","thinking-display-updates-2026-08-18","extended-cache-ttl-2025-04-11","cache-diagnosis-2026-04-07","message-threads-2026-08-12"]
+  context_management: {"edits":[{"keep":"all","type":"clear_thinking_20251015"}]}
+  stream: true
+  temperature: "<absent>"
+  top_p: "<absent>"
+  top_k: "<absent>"
+presence only (ids by their names; values neither stored nor compared; their shape):
+  metadata: {"user_id":"str"}
+  diagnostics: {"previous_message_id":"NoneType"}
+  thread: {"type":"str"}
+
+the program's own cost figure (total_cost_usd; notional, not money): this call 0.0070940000000000005, output tokens 105; R1's V1-V3 mean 0.00042900, output tokens 785; ratio 16.536
+latency 4.335 s; projected for the gate's 40 and the 872 reads at 4 in flight: 992 s (reported only; one call is too few to stop on)
+tracker #95

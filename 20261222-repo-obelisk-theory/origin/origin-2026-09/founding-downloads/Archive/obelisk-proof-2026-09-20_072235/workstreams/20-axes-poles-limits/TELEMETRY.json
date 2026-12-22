@@ -1,0 +1,105 @@
+{
+  "workstream": "20-axes-poles-limits",
+  "task": "Investigate omitted axes, poles, center/perimeter, and T3 ideal-limit claims",
+  "observed_start_utc": "2026-09-20T13:22:12Z",
+  "observed_end_utc": "2026-09-20T13:27:02Z",
+  "observed_start_local": "2026-09-20T08:22:12-0500",
+  "observed_end_local": "2026-09-20T08:27:02-0500",
+  "budget": {
+    "type": "instruction-level wall-clock and soft token target",
+    "wall_clock_minutes": 75,
+    "soft_token_target": 55000,
+    "hard_provider_cap_claimed": false,
+    "overall_deadline_local": "2026-09-20T12:22:35-05:00",
+    "diagnostic_triggered": false,
+    "diagnostic_trigger_reason": null
+  },
+  "token_telemetry": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "reason": "Provider token counters were unavailable to this worker."
+  },
+  "sources_read": [
+    "SOURCE_CONTRACT.md",
+    "PROOF.md",
+    "workstreams/14-fidelity-review/REPORT.md",
+    "/Users/founder/exports/session-20260919_053954_a5a79f-preserved/reading/part-06.txt lines 78-178",
+    "PARENT_AUDIT_FINDINGS.md",
+    "source-faithful-editing/SKILL.md",
+    "source-faithful-editing/references/semantic-geometry-and-limits.md"
+  ],
+  "commands_and_tests": [
+    {
+      "command": "python3 check_realizations.py (initial sympy version)",
+      "exit_code": 1,
+      "result": "Blocked by ModuleNotFoundError: sympy; no result counted."
+    },
+    {
+      "command": "python3 check_realizations.py (first dependency-free version)",
+      "exit_code": 1,
+      "result": "Caught an incorrect expected rational coefficient for integral g^2; corrected from exact Fraction output."
+    },
+    {
+      "command": "python3 check_realizations.py (corrected dependency-free version)",
+      "exit_code": 0,
+      "result": "14 exact checks passed."
+    },
+    {
+      "command": "combined inline verification command",
+      "exit_code": 1,
+      "result": "Shell quoting around the token isn't caused a SyntaxError; replaced with a standalone verifier."
+    },
+    {
+      "command": "python3 -m py_compile check_realizations.py verify_artifacts.py && python3 check_realizations.py && python3 verify_artifacts.py",
+      "exit_code": 0,
+      "result": "Both scripts compiled; 14 checks passed; REPORT.md had all 10 required distinction markers, 373 lines, and 27733 bytes."
+    }
+  ],
+  "artifacts_written": [
+    "workstreams/20-axes-poles-limits/REPORT.md",
+    "workstreams/20-axes-poles-limits/TELEMETRY.json",
+    "workstreams/20-axes-poles-limits/check_realizations.py",
+    "workstreams/20-axes-poles-limits/exact-checks.json",
+    "workstreams/20-axes-poles-limits/verify_artifacts.py"
+  ],
+  "proof_obligations": {
+    "proved": [
+      "AP1: positive residual area and volume for the explicit anisotropic 3D scaffold",
+      "AP2: exact pole-minimal horizontal Euclidean approach under the declared cross-sectional realization",
+      "AP3: qualitative axes and pole labels do not entail shortest directions",
+      "Full SO(2) symmetry plus rotationally invariant isotropic gap cannot uniquely select four poles",
+      "Semantic potency/truth is independent of metric distance absent an explicit bridge",
+      "Strict positive gap is compatible with asymptotic zero but incompatible with an attained zero gap",
+      "A positive asymptotic gap can have isolated zeroes of its signed rate",
+      "A zero window-average rate does not imply stasis or zero gap",
+      "No-zero-interval, measure-zero zero set, isolated zero, sign crossing, and zero average are distinct properties"
+    ],
+    "refuted_by_countermodel": [
+      "Pole labels alone force the poles to be uniquely shortest",
+      "Any positive-gap circular scaffold makes poles shortest",
+      "Semantic potency or truth is numerically defined by geometric proximity",
+      "A zero window average proves a persistent zero state",
+      "No zero plateau implies all zeroes are isolated"
+    ],
+    "open_or_uninterpretable": [
+      "The metric, path endpoints, and admissible path class intended by shortest path",
+      "The operational radial rule for center/perimeter placement",
+      "A source-defined potency scale or truth valuation",
+      "The mathematical type of T3",
+      "Any mapping from T3 to L3, q, q-prime, duration, or window average",
+      "The technical meaning of not measurable by time"
+    ]
+  },
+  "blockers": [],
+  "issues_encountered": [
+    "Sympy was unavailable; exact checks were rewritten using Python's standard-library Fraction and elementary identities.",
+    "One expected rational integral coefficient was initially mistyped; the failed assertion exposed it and the corrected exact value 3923/4900 was rerun successfully.",
+    "One inline verification command had shell quoting failure; a standalone verifier replaced it and passed."
+  ],
+  "scope_integrity": {
+    "files_modified_outside_assigned_directory": false,
+    "author_source_modified": false,
+    "metric_claimed_as_author_ratified": false,
+    "T3_silently_identified": false
+  }
+}

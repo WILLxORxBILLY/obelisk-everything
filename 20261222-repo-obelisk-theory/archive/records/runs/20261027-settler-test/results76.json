@@ -1,0 +1,10698 @@
+{
+ "blocks_done": [
+  [
+   0,
+   2000
+  ],
+  [
+   2000,
+   4000
+  ]
+ ],
+ "cut": null,
+ "gate": {
+  "g1": true,
+  "g2": true,
+  "g2b": true,
+  "lines": [
+   "  gate 1 N20 tent: mine (99, [98, 0, 1], [97, 0, 2], 663, 50, 1) #64 (99, [98, 0, 1], [97, 0, 2], 663, 50, 1) same",
+   "  gate 1 N20 sector: mine (100, [0, 100, 0], [0, 100, 0], 836, 13, 0) #64 (100, [0, 100, 0], [0, 100, 0], 836, 13, 0) same",
+   "  gate 1 N20 sweep: mine (100, [0, 0, 100], [0, 0, 100], 1935, 106, 0) #64 (100, [0, 0, 100], [0, 0, 100], 1935, 106, 0) same",
+   "  gate 1 N40 tent: mine (50, [50, 0, 0], [50, 0, 0], 665, 50, 0) #64 (50, [50, 0, 0], [50, 0, 0], 665, 50, 0) same",
+   "  gate 1 N40 sector: mine (50, [0, 50, 0], [0, 50, 0], 836, 13, 0) #64 (50, [0, 50, 0], [0, 50, 0], 836, 13, 0) same",
+   "  gate 1 N40 sweep: mine (50, [0, 0, 50], [0, 0, 50], 1935, 106, 0) #64 (50, [0, 0, 50], [0, 0, 50], 1935, 106, 0) same",
+   "  gate 2: #74's 150 population cells reproduced through mixed74.tally: 150 same, 0 different",
+   "  gate 2b: this file's tally agrees with mixed74.tally on 150 of 150 cells"
+  ],
+  "pass": true
+ },
+ "kind_separated": {
+  "chord_random|N20": true,
+  "chord_random|N40": true,
+  "chord_to_sector|N20": false,
+  "chord_to_sector|N40": false,
+  "chord_to_sweep|N20": false,
+  "chord_to_sweep|N40": true,
+  "chord_to_tent|N20": true,
+  "chord_to_tent|N40": true,
+  "decel|N20": false,
+  "decel|N40": false,
+  "route_random|N20": false,
+  "route_random|N40": true,
+  "route_to_sector|N20": false,
+  "route_to_sector|N40": false,
+  "route_to_sweep|N20": true,
+  "route_to_sweep|N40": true,
+  "route_to_tent|N20": false,
+  "route_to_tent|N40": true
+ },
+ "main": {
+  "N20|chord_random|0.0|sector": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    200,
+    0
+   ],
+   "conf_t": [
+    0,
+    200,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    200,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 90,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1661,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|chord_random|0.0|sweep": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    0,
+    200
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    200
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 101,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 3869,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|chord_random|0.0|tent": {
+   "batches": 200,
+   "conf_r": [
+    194,
+    0,
+    4
+   ],
+   "conf_t": [
+    196,
+    0,
+    2
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    196,
+    0,
+    2
+   ],
+   "drop_fixed": 0,
+   "drop_named": 198,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 2,
+   "flag_either_wrong": 1,
+   "flag_rp": 4,
+   "flag_rp_wrong": 1,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 198,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 17,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1263,
+   "wrong_r": 4,
+   "wrong_t": 2
+  },
+  "N20|chord_random|0.25|sector": {
+   "batches": 200,
+   "conf_r": [
+    5,
+    194,
+    0
+   ],
+   "conf_t": [
+    0,
+    198,
+    1
+   ],
+   "drop_broke": 1,
+   "drop_conf": [
+    1,
+    197,
+    0
+   ],
+   "drop_fixed": 1,
+   "drop_named": 198,
+   "drop_none": 1,
+   "drop_none_wrong": 0,
+   "drop_wrong": 1,
+   "flag_either_wrong": 1,
+   "flag_rp": 5,
+   "flag_rp_wrong": 1,
+   "flag_set": 85,
+   "flag_set_wrong": 1,
+   "named": 199,
+   "sl_kind": 488,
+   "sl_kind_nw3": 488,
+   "sl_mover": 71,
+   "used_kind": 650,
+   "used_kind_nw3": 650,
+   "used_mover": 1197,
+   "wrong_r": 5,
+   "wrong_t": 1
+  },
+  "N20|chord_random|0.25|sweep": {
+   "batches": 200,
+   "conf_r": [
+    8,
+    0,
+    192
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    200
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 8,
+   "flag_rp_wrong": 0,
+   "flag_set": 20,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 488,
+   "sl_kind_nw3": 488,
+   "sl_mover": 73,
+   "used_kind": 650,
+   "used_kind_nw3": 650,
+   "used_mover": 2891,
+   "wrong_r": 8,
+   "wrong_t": 0
+  },
+  "N20|chord_random|0.25|tent": {
+   "batches": 200,
+   "conf_r": [
+    155,
+    23,
+    22
+   ],
+   "conf_t": [
+    146,
+    26,
+    28
+   ],
+   "drop_broke": 4,
+   "drop_conf": [
+    174,
+    5,
+    12
+   ],
+   "drop_fixed": 36,
+   "drop_named": 191,
+   "drop_none": 9,
+   "drop_none_wrong": 5,
+   "drop_wrong": 17,
+   "flag_either_wrong": 35,
+   "flag_rp": 19,
+   "flag_rp_wrong": 14,
+   "flag_set": 81,
+   "flag_set_wrong": 29,
+   "named": 200,
+   "sl_kind": 488,
+   "sl_kind_nw3": 488,
+   "sl_mover": 13,
+   "used_kind": 650,
+   "used_kind_nw3": 650,
+   "used_mover": 945,
+   "wrong_r": 45,
+   "wrong_t": 54
+  },
+  "N20|chord_random|0.5|sector": {
+   "batches": 200,
+   "conf_r": [
+    25,
+    174,
+    1
+   ],
+   "conf_t": [
+    3,
+    192,
+    5
+   ],
+   "drop_broke": 1,
+   "drop_conf": [
+    1,
+    188,
+    1
+   ],
+   "drop_fixed": 6,
+   "drop_named": 190,
+   "drop_none": 10,
+   "drop_none_wrong": 1,
+   "drop_wrong": 2,
+   "flag_either_wrong": 8,
+   "flag_rp": 22,
+   "flag_rp_wrong": 4,
+   "flag_set": 185,
+   "flag_set_wrong": 8,
+   "named": 200,
+   "sl_kind": 944,
+   "sl_kind_nw3": 944,
+   "sl_mover": 49,
+   "used_kind": 1277,
+   "used_kind_nw3": 1277,
+   "used_mover": 803,
+   "wrong_r": 26,
+   "wrong_t": 8
+  },
+  "N20|chord_random|0.5|sweep": {
+   "batches": 200,
+   "conf_r": [
+    36,
+    0,
+    164
+   ],
+   "conf_t": [
+    6,
+    0,
+    194
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    200
+   ],
+   "drop_fixed": 6,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 5,
+   "flag_rp": 30,
+   "flag_rp_wrong": 0,
+   "flag_set": 168,
+   "flag_set_wrong": 5,
+   "named": 200,
+   "sl_kind": 944,
+   "sl_kind_nw3": 944,
+   "sl_mover": 49,
+   "used_kind": 1277,
+   "used_kind_nw3": 1277,
+   "used_mover": 1930,
+   "wrong_r": 36,
+   "wrong_t": 6
+  },
+  "N20|chord_random|0.5|tent": {
+   "batches": 200,
+   "conf_r": [
+    135,
+    46,
+    19
+   ],
+   "conf_t": [
+    85,
+    61,
+    54
+   ],
+   "drop_broke": 4,
+   "drop_conf": [
+    134,
+    22,
+    21
+   ],
+   "drop_fixed": 59,
+   "drop_named": 177,
+   "drop_none": 23,
+   "drop_none_wrong": 17,
+   "drop_wrong": 43,
+   "flag_either_wrong": 112,
+   "flag_rp": 52,
+   "flag_rp_wrong": 51,
+   "flag_set": 182,
+   "flag_set_wrong": 108,
+   "named": 200,
+   "sl_kind": 944,
+   "sl_kind_nw3": 944,
+   "sl_mover": 12,
+   "used_kind": 1277,
+   "used_kind_nw3": 1277,
+   "used_mover": 636,
+   "wrong_r": 65,
+   "wrong_t": 115
+  },
+  "N20|chord_random|0.75|sector": {
+   "batches": 200,
+   "conf_r": [
+    65,
+    134,
+    1
+   ],
+   "conf_t": [
+    8,
+    166,
+    26
+   ],
+   "drop_broke": 6,
+   "drop_conf": [
+    5,
+    152,
+    11
+   ],
+   "drop_fixed": 17,
+   "drop_named": 168,
+   "drop_none": 32,
+   "drop_none_wrong": 7,
+   "drop_wrong": 16,
+   "flag_either_wrong": 34,
+   "flag_rp": 57,
+   "flag_rp_wrong": 25,
+   "flag_set": 200,
+   "flag_set_wrong": 34,
+   "named": 200,
+   "sl_kind": 1411,
+   "sl_kind_nw3": 1411,
+   "sl_mover": 21,
+   "used_kind": 1901,
+   "used_kind_nw3": 1901,
+   "used_mover": 382,
+   "wrong_r": 66,
+   "wrong_t": 34
+  },
+  "N20|chord_random|0.75|sweep": {
+   "batches": 200,
+   "conf_r": [
+    123,
+    4,
+    73
+   ],
+   "conf_t": [
+    16,
+    14,
+    170
+   ],
+   "drop_broke": 5,
+   "drop_conf": [
+    5,
+    3,
+    192
+   ],
+   "drop_fixed": 27,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 8,
+   "flag_either_wrong": 30,
+   "flag_rp": 107,
+   "flag_rp_wrong": 10,
+   "flag_set": 199,
+   "flag_set_wrong": 30,
+   "named": 200,
+   "sl_kind": 1411,
+   "sl_kind_nw3": 1411,
+   "sl_mover": 24,
+   "used_kind": 1901,
+   "used_kind_nw3": 1901,
+   "used_mover": 967,
+   "wrong_r": 127,
+   "wrong_t": 30
+  },
+  "N20|chord_random|0.75|tent": {
+   "batches": 200,
+   "conf_r": [
+    116,
+    66,
+    18
+   ],
+   "conf_t": [
+    31,
+    104,
+    65
+   ],
+   "drop_broke": 5,
+   "drop_conf": [
+    81,
+    50,
+    34
+   ],
+   "drop_fixed": 58,
+   "drop_named": 165,
+   "drop_none": 35,
+   "drop_none_wrong": 32,
+   "drop_wrong": 84,
+   "flag_either_wrong": 169,
+   "flag_rp": 85,
+   "flag_rp_wrong": 85,
+   "flag_set": 200,
+   "flag_set_wrong": 169,
+   "named": 200,
+   "sl_kind": 1411,
+   "sl_kind_nw3": 1411,
+   "sl_mover": 4,
+   "used_kind": 1901,
+   "used_kind_nw3": 1901,
+   "used_mover": 316,
+   "wrong_r": 84,
+   "wrong_t": 169
+  },
+  "N20|chord_random|1.0|sector": {
+   "batches": 200,
+   "conf_r": [
+    88,
+    93,
+    19
+   ],
+   "conf_t": [
+    2,
+    126,
+    72
+   ],
+   "drop_broke": 29,
+   "drop_conf": [
+    6,
+    77,
+    55
+   ],
+   "drop_fixed": 24,
+   "drop_named": 138,
+   "drop_none": 62,
+   "drop_none_wrong": 18,
+   "drop_wrong": 61,
+   "flag_either_wrong": 74,
+   "flag_rp": 86,
+   "flag_rp_wrong": 53,
+   "flag_set": 200,
+   "flag_set_wrong": 74,
+   "named": 200,
+   "sl_kind": 1836,
+   "sl_kind_nw3": 1836,
+   "sl_mover": 0,
+   "used_kind": 2518,
+   "used_kind_nw3": 2518,
+   "used_mover": 0,
+   "wrong_r": 107,
+   "wrong_t": 74
+  },
+  "N20|chord_random|1.0|sweep": {
+   "batches": 200,
+   "conf_r": [
+    88,
+    93,
+    19
+   ],
+   "conf_t": [
+    2,
+    126,
+    72
+   ],
+   "drop_broke": 25,
+   "drop_conf": [
+    6,
+    77,
+    55
+   ],
+   "drop_fixed": 25,
+   "drop_named": 138,
+   "drop_none": 62,
+   "drop_none_wrong": 45,
+   "drop_wrong": 83,
+   "flag_either_wrong": 128,
+   "flag_rp": 86,
+   "flag_rp_wrong": 33,
+   "flag_set": 200,
+   "flag_set_wrong": 128,
+   "named": 200,
+   "sl_kind": 1836,
+   "sl_kind_nw3": 1836,
+   "sl_mover": 0,
+   "used_kind": 2518,
+   "used_kind_nw3": 2518,
+   "used_mover": 0,
+   "wrong_r": 181,
+   "wrong_t": 128
+  },
+  "N20|chord_random|1.0|tent": {
+   "batches": 200,
+   "conf_r": [
+    88,
+    93,
+    19
+   ],
+   "conf_t": [
+    2,
+    126,
+    72
+   ],
+   "drop_broke": 1,
+   "drop_conf": [
+    6,
+    77,
+    55
+   ],
+   "drop_fixed": 6,
+   "drop_named": 138,
+   "drop_none": 62,
+   "drop_none_wrong": 61,
+   "drop_wrong": 132,
+   "flag_either_wrong": 198,
+   "flag_rp": 86,
+   "flag_rp_wrong": 86,
+   "flag_set": 200,
+   "flag_set_wrong": 198,
+   "named": 200,
+   "sl_kind": 1836,
+   "sl_kind_nw3": 1836,
+   "sl_mover": 0,
+   "used_kind": 2518,
+   "used_kind_nw3": 2518,
+   "used_mover": 0,
+   "wrong_r": 112,
+   "wrong_t": 198
+  },
+  "N20|chord_to_sector|0.0|sector": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    200,
+    0
+   ],
+   "conf_t": [
+    0,
+    200,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    200,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 90,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1661,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|chord_to_sector|0.0|sweep": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    0,
+    200
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    200
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 101,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 3869,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|chord_to_sector|0.0|tent": {
+   "batches": 200,
+   "conf_r": [
+    194,
+    0,
+    4
+   ],
+   "conf_t": [
+    196,
+    0,
+    2
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    196,
+    0,
+    2
+   ],
+   "drop_fixed": 0,
+   "drop_named": 198,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 2,
+   "flag_either_wrong": 1,
+   "flag_rp": 4,
+   "flag_rp_wrong": 1,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 198,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 17,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1263,
+   "wrong_r": 4,
+   "wrong_t": 2
+  },
+  "N20|chord_to_sector|0.25|sector": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    200,
+    0
+   ],
+   "conf_t": [
+    0,
+    200,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    199,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 199,
+   "drop_none": 1,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 32,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 302,
+   "sl_kind_nw3": 302,
+   "sl_mover": 71,
+   "used_kind": 645,
+   "used_kind_nw3": 645,
+   "used_mover": 1199,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|chord_to_sector|0.25|sweep": {
+   "batches": 200,
+   "conf_r": [
+    74,
+    0,
+    126
+   ],
+   "conf_t": [
+    6,
+    0,
+    194
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    3,
+    0,
+    197
+   ],
+   "drop_fixed": 3,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 3,
+   "flag_either_wrong": 0,
+   "flag_rp": 68,
+   "flag_rp_wrong": 0,
+   "flag_set": 7,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 302,
+   "sl_kind_nw3": 302,
+   "sl_mover": 73,
+   "used_kind": 645,
+   "used_kind_nw3": 645,
+   "used_mover": 2891,
+   "wrong_r": 74,
+   "wrong_t": 6
+  },
+  "N20|chord_to_sector|0.25|tent": {
+   "batches": 200,
+   "conf_r": [
+    101,
+    99,
+    0
+   ],
+   "conf_t": [
+    83,
+    117,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    130,
+    64,
+    1
+   ],
+   "drop_fixed": 47,
+   "drop_named": 195,
+   "drop_none": 5,
+   "drop_none_wrong": 5,
+   "drop_wrong": 65,
+   "flag_either_wrong": 33,
+   "flag_rp": 20,
+   "flag_rp_wrong": 19,
+   "flag_set": 24,
+   "flag_set_wrong": 15,
+   "named": 200,
+   "sl_kind": 302,
+   "sl_kind_nw3": 302,
+   "sl_mover": 13,
+   "used_kind": 645,
+   "used_kind_nw3": 645,
+   "used_mover": 945,
+   "wrong_r": 99,
+   "wrong_t": 117
+  },
+  "N20|chord_to_sector|0.5|sector": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    200,
+    0
+   ],
+   "conf_t": [
+    0,
+    200,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    200,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 110,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 611,
+   "sl_kind_nw3": 611,
+   "sl_mover": 49,
+   "used_kind": 1260,
+   "used_kind_nw3": 1260,
+   "used_mover": 803,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|chord_to_sector|0.5|sweep": {
+   "batches": 200,
+   "conf_r": [
+    176,
+    0,
+    24
+   ],
+   "conf_t": [
+    60,
+    10,
+    130
+   ],
+   "drop_broke": 1,
+   "drop_conf": [
+    32,
+    4,
+    164
+   ],
+   "drop_fixed": 35,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 36,
+   "flag_either_wrong": 34,
+   "flag_rp": 116,
+   "flag_rp_wrong": 10,
+   "flag_set": 76,
+   "flag_set_wrong": 27,
+   "named": 200,
+   "sl_kind": 611,
+   "sl_kind_nw3": 611,
+   "sl_mover": 49,
+   "used_kind": 1260,
+   "used_kind_nw3": 1260,
+   "used_mover": 1930,
+   "wrong_r": 176,
+   "wrong_t": 70
+  },
+  "N20|chord_to_sector|0.5|tent": {
+   "batches": 200,
+   "conf_r": [
+    18,
+    182,
+    0
+   ],
+   "conf_t": [
+    12,
+    188,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    50,
+    146,
+    0
+   ],
+   "drop_fixed": 38,
+   "drop_named": 196,
+   "drop_none": 4,
+   "drop_none_wrong": 4,
+   "drop_wrong": 146,
+   "flag_either_wrong": 107,
+   "flag_rp": 6,
+   "flag_rp_wrong": 6,
+   "flag_set": 110,
+   "flag_set_wrong": 105,
+   "named": 200,
+   "sl_kind": 611,
+   "sl_kind_nw3": 611,
+   "sl_mover": 12,
+   "used_kind": 1260,
+   "used_kind_nw3": 1260,
+   "used_mover": 636,
+   "wrong_r": 182,
+   "wrong_t": 188
+  },
+  "N20|chord_to_sector|0.75|sector": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    200,
+    0
+   ],
+   "conf_t": [
+    0,
+    200,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    199,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 199,
+   "drop_none": 1,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 172,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 963,
+   "sl_kind_nw3": 963,
+   "sl_mover": 21,
+   "used_kind": 1915,
+   "used_kind_nw3": 1915,
+   "used_mover": 382,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|chord_to_sector|0.75|sweep": {
+   "batches": 200,
+   "conf_r": [
+    135,
+    65,
+    0
+   ],
+   "conf_t": [
+    52,
+    135,
+    13
+   ],
+   "drop_broke": 1,
+   "drop_conf": [
+    73,
+    64,
+    63
+   ],
+   "drop_fixed": 51,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 137,
+   "flag_either_wrong": 168,
+   "flag_rp": 83,
+   "flag_rp_wrong": 70,
+   "flag_set": 167,
+   "flag_set_wrong": 157,
+   "named": 200,
+   "sl_kind": 963,
+   "sl_kind_nw3": 963,
+   "sl_mover": 24,
+   "used_kind": 1915,
+   "used_kind_nw3": 1915,
+   "used_mover": 967,
+   "wrong_r": 200,
+   "wrong_t": 187
+  },
+  "N20|chord_to_sector|0.75|tent": {
+   "batches": 200,
+   "conf_r": [
+    2,
+    198,
+    0
+   ],
+   "conf_t": [
+    0,
+    200,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    7,
+    189,
+    0
+   ],
+   "drop_fixed": 7,
+   "drop_named": 196,
+   "drop_none": 4,
+   "drop_none_wrong": 4,
+   "drop_wrong": 189,
+   "flag_either_wrong": 174,
+   "flag_rp": 2,
+   "flag_rp_wrong": 2,
+   "flag_set": 174,
+   "flag_set_wrong": 174,
+   "named": 200,
+   "sl_kind": 963,
+   "sl_kind_nw3": 963,
+   "sl_mover": 4,
+   "used_kind": 1915,
+   "used_kind_nw3": 1915,
+   "used_mover": 316,
+   "wrong_r": 198,
+   "wrong_t": 200
+  },
+  "N20|chord_to_sector|1.0|sector": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    200,
+    0
+   ],
+   "conf_t": [
+    0,
+    200,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    195,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 195,
+   "drop_none": 5,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 188,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 1265,
+   "sl_kind_nw3": 1265,
+   "sl_mover": 0,
+   "used_kind": 2507,
+   "used_kind_nw3": 2507,
+   "used_mover": 0,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|chord_to_sector|1.0|sweep": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    200,
+    0
+   ],
+   "conf_t": [
+    0,
+    200,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    195,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 195,
+   "drop_none": 5,
+   "drop_none_wrong": 5,
+   "drop_wrong": 195,
+   "flag_either_wrong": 188,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 188,
+   "flag_set_wrong": 188,
+   "named": 200,
+   "sl_kind": 1265,
+   "sl_kind_nw3": 1265,
+   "sl_mover": 0,
+   "used_kind": 2507,
+   "used_kind_nw3": 2507,
+   "used_mover": 0,
+   "wrong_r": 200,
+   "wrong_t": 200
+  },
+  "N20|chord_to_sector|1.0|tent": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    200,
+    0
+   ],
+   "conf_t": [
+    0,
+    200,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    195,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 195,
+   "drop_none": 5,
+   "drop_none_wrong": 5,
+   "drop_wrong": 195,
+   "flag_either_wrong": 188,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 188,
+   "flag_set_wrong": 188,
+   "named": 200,
+   "sl_kind": 1265,
+   "sl_kind_nw3": 1265,
+   "sl_mover": 0,
+   "used_kind": 2507,
+   "used_kind_nw3": 2507,
+   "used_mover": 0,
+   "wrong_r": 200,
+   "wrong_t": 200
+  },
+  "N20|chord_to_sweep|0.0|sector": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    200,
+    0
+   ],
+   "conf_t": [
+    0,
+    200,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    200,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 90,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1661,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|chord_to_sweep|0.0|sweep": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    0,
+    200
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    200
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 101,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 3869,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|chord_to_sweep|0.0|tent": {
+   "batches": 200,
+   "conf_r": [
+    194,
+    0,
+    4
+   ],
+   "conf_t": [
+    196,
+    0,
+    2
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    196,
+    0,
+    2
+   ],
+   "drop_fixed": 0,
+   "drop_named": 198,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 2,
+   "flag_either_wrong": 1,
+   "flag_rp": 4,
+   "flag_rp_wrong": 1,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 198,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 17,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1263,
+   "wrong_r": 4,
+   "wrong_t": 2
+  },
+  "N20|chord_to_sweep|0.25|sector": {
+   "batches": 200,
+   "conf_r": [
+    53,
+    147,
+    0
+   ],
+   "conf_t": [
+    13,
+    176,
+    11
+   ],
+   "drop_broke": 1,
+   "drop_conf": [
+    6,
+    187,
+    5
+   ],
+   "drop_fixed": 13,
+   "drop_named": 198,
+   "drop_none": 2,
+   "drop_none_wrong": 1,
+   "drop_wrong": 11,
+   "flag_either_wrong": 17,
+   "flag_rp": 40,
+   "flag_rp_wrong": 11,
+   "flag_set": 57,
+   "flag_set_wrong": 9,
+   "named": 200,
+   "sl_kind": 388,
+   "sl_kind_nw3": 388,
+   "sl_mover": 71,
+   "used_kind": 676,
+   "used_kind_nw3": 676,
+   "used_mover": 1199,
+   "wrong_r": 53,
+   "wrong_t": 24
+  },
+  "N20|chord_to_sweep|0.25|sweep": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    0,
+    200
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    200
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 7,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 388,
+   "sl_kind_nw3": 388,
+   "sl_mover": 73,
+   "used_kind": 676,
+   "used_kind_nw3": 676,
+   "used_mover": 2891,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|chord_to_sweep|0.25|tent": {
+   "batches": 200,
+   "conf_r": [
+    136,
+    0,
+    64
+   ],
+   "conf_t": [
+    65,
+    0,
+    135
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    123,
+    0,
+    70
+   ],
+   "drop_fixed": 58,
+   "drop_named": 193,
+   "drop_none": 7,
+   "drop_none_wrong": 7,
+   "drop_wrong": 70,
+   "flag_either_wrong": 90,
+   "flag_rp": 73,
+   "flag_rp_wrong": 72,
+   "flag_set": 49,
+   "flag_set_wrong": 41,
+   "named": 200,
+   "sl_kind": 388,
+   "sl_kind_nw3": 388,
+   "sl_mover": 13,
+   "used_kind": 676,
+   "used_kind_nw3": 676,
+   "used_mover": 945,
+   "wrong_r": 64,
+   "wrong_t": 135
+  },
+  "N20|chord_to_sweep|0.5|sector": {
+   "batches": 200,
+   "conf_r": [
+    167,
+    29,
+    4
+   ],
+   "conf_t": [
+    33,
+    92,
+    75
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    20,
+    147,
+    29
+   ],
+   "drop_fixed": 56,
+   "drop_named": 196,
+   "drop_none": 4,
+   "drop_none_wrong": 3,
+   "drop_wrong": 49,
+   "flag_either_wrong": 96,
+   "flag_rp": 134,
+   "flag_rp_wrong": 71,
+   "flag_set": 144,
+   "flag_set_wrong": 83,
+   "named": 200,
+   "sl_kind": 767,
+   "sl_kind_nw3": 767,
+   "sl_mover": 49,
+   "used_kind": 1317,
+   "used_kind_nw3": 1317,
+   "used_mover": 803,
+   "wrong_r": 171,
+   "wrong_t": 108
+  },
+  "N20|chord_to_sweep|0.5|sweep": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    0,
+    200
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    200
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 122,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 767,
+   "sl_kind_nw3": 767,
+   "sl_mover": 49,
+   "used_kind": 1317,
+   "used_kind_nw3": 1317,
+   "used_mover": 1930,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|chord_to_sweep|0.5|tent": {
+   "batches": 200,
+   "conf_r": [
+    72,
+    0,
+    128
+   ],
+   "conf_t": [
+    9,
+    0,
+    191
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    56,
+    0,
+    134
+   ],
+   "drop_fixed": 47,
+   "drop_named": 190,
+   "drop_none": 10,
+   "drop_none_wrong": 10,
+   "drop_wrong": 134,
+   "flag_either_wrong": 157,
+   "flag_rp": 63,
+   "flag_rp_wrong": 63,
+   "flag_set": 144,
+   "flag_set_wrong": 138,
+   "named": 200,
+   "sl_kind": 767,
+   "sl_kind_nw3": 767,
+   "sl_mover": 12,
+   "used_kind": 1317,
+   "used_kind_nw3": 1317,
+   "used_mover": 636,
+   "wrong_r": 128,
+   "wrong_t": 191
+  },
+  "N20|chord_to_sweep|0.75|sector": {
+   "batches": 200,
+   "conf_r": [
+    154,
+    1,
+    45
+   ],
+   "conf_t": [
+    2,
+    10,
+    188
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    27,
+    55,
+    106
+   ],
+   "drop_fixed": 46,
+   "drop_named": 188,
+   "drop_none": 12,
+   "drop_none_wrong": 11,
+   "drop_wrong": 133,
+   "flag_either_wrong": 188,
+   "flag_rp": 152,
+   "flag_rp_wrong": 143,
+   "flag_set": 190,
+   "flag_set_wrong": 180,
+   "named": 200,
+   "sl_kind": 1191,
+   "sl_kind_nw3": 1191,
+   "sl_mover": 21,
+   "used_kind": 1989,
+   "used_kind_nw3": 1989,
+   "used_mover": 382,
+   "wrong_r": 199,
+   "wrong_t": 190
+  },
+  "N20|chord_to_sweep|0.75|sweep": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    0,
+    200
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    200
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 189,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 1191,
+   "sl_kind_nw3": 1191,
+   "sl_mover": 24,
+   "used_kind": 1989,
+   "used_kind_nw3": 1989,
+   "used_mover": 967,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|chord_to_sweep|0.75|tent": {
+   "batches": 200,
+   "conf_r": [
+    30,
+    0,
+    170
+   ],
+   "conf_t": [
+    1,
+    0,
+    199
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    14,
+    0,
+    173
+   ],
+   "drop_fixed": 13,
+   "drop_named": 187,
+   "drop_none": 13,
+   "drop_none_wrong": 13,
+   "drop_wrong": 173,
+   "flag_either_wrong": 190,
+   "flag_rp": 29,
+   "flag_rp_wrong": 29,
+   "flag_set": 191,
+   "flag_set_wrong": 190,
+   "named": 200,
+   "sl_kind": 1191,
+   "sl_kind_nw3": 1191,
+   "sl_mover": 4,
+   "used_kind": 1989,
+   "used_kind_nw3": 1989,
+   "used_mover": 316,
+   "wrong_r": 170,
+   "wrong_t": 199
+  },
+  "N20|chord_to_sweep|1.0|sector": {
+   "batches": 200,
+   "conf_r": [
+    6,
+    0,
+    194
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    183
+   ],
+   "drop_fixed": 0,
+   "drop_named": 183,
+   "drop_none": 17,
+   "drop_none_wrong": 17,
+   "drop_wrong": 183,
+   "flag_either_wrong": 198,
+   "flag_rp": 6,
+   "flag_rp_wrong": 6,
+   "flag_set": 198,
+   "flag_set_wrong": 198,
+   "named": 200,
+   "sl_kind": 1567,
+   "sl_kind_nw3": 1567,
+   "sl_mover": 0,
+   "used_kind": 2612,
+   "used_kind_nw3": 2612,
+   "used_mover": 0,
+   "wrong_r": 200,
+   "wrong_t": 200
+  },
+  "N20|chord_to_sweep|1.0|sweep": {
+   "batches": 200,
+   "conf_r": [
+    6,
+    0,
+    194
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    183
+   ],
+   "drop_fixed": 0,
+   "drop_named": 183,
+   "drop_none": 17,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 6,
+   "flag_rp_wrong": 0,
+   "flag_set": 198,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 1567,
+   "sl_kind_nw3": 1567,
+   "sl_mover": 0,
+   "used_kind": 2612,
+   "used_kind_nw3": 2612,
+   "used_mover": 0,
+   "wrong_r": 6,
+   "wrong_t": 0
+  },
+  "N20|chord_to_sweep|1.0|tent": {
+   "batches": 200,
+   "conf_r": [
+    6,
+    0,
+    194
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    183
+   ],
+   "drop_fixed": 0,
+   "drop_named": 183,
+   "drop_none": 17,
+   "drop_none_wrong": 17,
+   "drop_wrong": 183,
+   "flag_either_wrong": 198,
+   "flag_rp": 6,
+   "flag_rp_wrong": 6,
+   "flag_set": 198,
+   "flag_set_wrong": 198,
+   "named": 200,
+   "sl_kind": 1567,
+   "sl_kind_nw3": 1567,
+   "sl_mover": 0,
+   "used_kind": 2612,
+   "used_kind_nw3": 2612,
+   "used_mover": 0,
+   "wrong_r": 194,
+   "wrong_t": 200
+  },
+  "N20|chord_to_tent|0.0|sector": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    200,
+    0
+   ],
+   "conf_t": [
+    0,
+    200,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    200,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 90,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1661,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|chord_to_tent|0.0|sweep": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    0,
+    200
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    200
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 101,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 3869,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|chord_to_tent|0.0|tent": {
+   "batches": 200,
+   "conf_r": [
+    194,
+    0,
+    4
+   ],
+   "conf_t": [
+    196,
+    0,
+    2
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    196,
+    0,
+    2
+   ],
+   "drop_fixed": 0,
+   "drop_named": 198,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 2,
+   "flag_either_wrong": 1,
+   "flag_rp": 4,
+   "flag_rp_wrong": 1,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 198,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 17,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1263,
+   "wrong_r": 4,
+   "wrong_t": 2
+  },
+  "N20|chord_to_tent|0.25|sector": {
+   "batches": 200,
+   "conf_r": [
+    20,
+    180,
+    0
+   ],
+   "conf_t": [
+    1,
+    199,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    194,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 194,
+   "drop_none": 6,
+   "drop_none_wrong": 1,
+   "drop_wrong": 0,
+   "flag_either_wrong": 1,
+   "flag_rp": 19,
+   "flag_rp_wrong": 0,
+   "flag_set": 114,
+   "flag_set_wrong": 1,
+   "named": 200,
+   "sl_kind": 573,
+   "sl_kind_nw3": 573,
+   "sl_mover": 71,
+   "used_kind": 670,
+   "used_kind_nw3": 670,
+   "used_mover": 1199,
+   "wrong_r": 20,
+   "wrong_t": 1
+  },
+  "N20|chord_to_tent|0.25|sweep": {
+   "batches": 200,
+   "conf_r": [
+    3,
+    0,
+    197
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    200
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 3,
+   "flag_rp_wrong": 0,
+   "flag_set": 39,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 573,
+   "sl_kind_nw3": 573,
+   "sl_mover": 73,
+   "used_kind": 670,
+   "used_kind_nw3": 670,
+   "used_mover": 2891,
+   "wrong_r": 3,
+   "wrong_t": 0
+  },
+  "N20|chord_to_tent|0.25|tent": {
+   "batches": 200,
+   "conf_r": [
+    200,
+    0,
+    0
+   ],
+   "conf_t": [
+    170,
+    0,
+    30
+   ],
+   "drop_broke": 1,
+   "drop_conf": [
+    174,
+    0,
+    8
+   ],
+   "drop_fixed": 16,
+   "drop_named": 182,
+   "drop_none": 18,
+   "drop_none_wrong": 7,
+   "drop_wrong": 8,
+   "flag_either_wrong": 30,
+   "flag_rp": 30,
+   "flag_rp_wrong": 30,
+   "flag_set": 113,
+   "flag_set_wrong": 24,
+   "named": 200,
+   "sl_kind": 573,
+   "sl_kind_nw3": 573,
+   "sl_mover": 13,
+   "used_kind": 670,
+   "used_kind_nw3": 670,
+   "used_mover": 945,
+   "wrong_r": 0,
+   "wrong_t": 30
+  },
+  "N20|chord_to_tent|0.5|sector": {
+   "batches": 200,
+   "conf_r": [
+    101,
+    99,
+    0
+   ],
+   "conf_t": [
+    15,
+    183,
+    2
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    2,
+    174,
+    0
+   ],
+   "drop_fixed": 11,
+   "drop_named": 176,
+   "drop_none": 24,
+   "drop_none_wrong": 4,
+   "drop_wrong": 2,
+   "flag_either_wrong": 17,
+   "flag_rp": 86,
+   "flag_rp_wrong": 2,
+   "flag_set": 199,
+   "flag_set_wrong": 17,
+   "named": 200,
+   "sl_kind": 1117,
+   "sl_kind_nw3": 1117,
+   "sl_mover": 49,
+   "used_kind": 1302,
+   "used_kind_nw3": 1302,
+   "used_mover": 803,
+   "wrong_r": 101,
+   "wrong_t": 17
+  },
+  "N20|chord_to_tent|0.5|sweep": {
+   "batches": 200,
+   "conf_r": [
+    61,
+    0,
+    139
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    200
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 61,
+   "flag_rp_wrong": 0,
+   "flag_set": 193,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 1117,
+   "sl_kind_nw3": 1117,
+   "sl_mover": 49,
+   "used_kind": 1302,
+   "used_kind_nw3": 1302,
+   "used_mover": 1930,
+   "wrong_r": 61,
+   "wrong_t": 0
+  },
+  "N20|chord_to_tent|0.5|tent": {
+   "batches": 200,
+   "conf_r": [
+    200,
+    0,
+    0
+   ],
+   "conf_t": [
+    118,
+    0,
+    82
+   ],
+   "drop_broke": 1,
+   "drop_conf": [
+    141,
+    1,
+    15
+   ],
+   "drop_fixed": 41,
+   "drop_named": 157,
+   "drop_none": 43,
+   "drop_none_wrong": 26,
+   "drop_wrong": 16,
+   "flag_either_wrong": 82,
+   "flag_rp": 82,
+   "flag_rp_wrong": 82,
+   "flag_set": 199,
+   "flag_set_wrong": 82,
+   "named": 200,
+   "sl_kind": 1117,
+   "sl_kind_nw3": 1117,
+   "sl_mover": 12,
+   "used_kind": 1302,
+   "used_kind_nw3": 1302,
+   "used_mover": 636,
+   "wrong_r": 0,
+   "wrong_t": 82
+  },
+  "N20|chord_to_tent|0.75|sector": {
+   "batches": 200,
+   "conf_r": [
+    189,
+    11,
+    0
+   ],
+   "conf_t": [
+    52,
+    100,
+    48
+   ],
+   "drop_broke": 1,
+   "drop_conf": [
+    16,
+    113,
+    1
+   ],
+   "drop_fixed": 42,
+   "drop_named": 130,
+   "drop_none": 70,
+   "drop_none_wrong": 42,
+   "drop_wrong": 17,
+   "flag_either_wrong": 100,
+   "flag_rp": 137,
+   "flag_rp_wrong": 48,
+   "flag_set": 200,
+   "flag_set_wrong": 100,
+   "named": 200,
+   "sl_kind": 1696,
+   "sl_kind_nw3": 1696,
+   "sl_mover": 21,
+   "used_kind": 1971,
+   "used_kind_nw3": 1971,
+   "used_mover": 382,
+   "wrong_r": 189,
+   "wrong_t": 100
+  },
+  "N20|chord_to_tent|0.75|sweep": {
+   "batches": 200,
+   "conf_r": [
+    173,
+    0,
+    27
+   ],
+   "conf_t": [
+    1,
+    0,
+    199
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    199
+   ],
+   "drop_fixed": 1,
+   "drop_named": 199,
+   "drop_none": 1,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 1,
+   "flag_rp": 172,
+   "flag_rp_wrong": 0,
+   "flag_set": 200,
+   "flag_set_wrong": 1,
+   "named": 200,
+   "sl_kind": 1696,
+   "sl_kind_nw3": 1696,
+   "sl_mover": 24,
+   "used_kind": 1971,
+   "used_kind_nw3": 1971,
+   "used_mover": 967,
+   "wrong_r": 173,
+   "wrong_t": 1
+  },
+  "N20|chord_to_tent|0.75|tent": {
+   "batches": 200,
+   "conf_r": [
+    200,
+    0,
+    0
+   ],
+   "conf_t": [
+    56,
+    0,
+    144
+   ],
+   "drop_broke": 1,
+   "drop_conf": [
+    80,
+    1,
+    37
+   ],
+   "drop_fixed": 40,
+   "drop_named": 118,
+   "drop_none": 82,
+   "drop_none_wrong": 67,
+   "drop_wrong": 38,
+   "flag_either_wrong": 144,
+   "flag_rp": 144,
+   "flag_rp_wrong": 144,
+   "flag_set": 200,
+   "flag_set_wrong": 144,
+   "named": 200,
+   "sl_kind": 1696,
+   "sl_kind_nw3": 1696,
+   "sl_mover": 4,
+   "used_kind": 1971,
+   "used_kind_nw3": 1971,
+   "used_mover": 316,
+   "wrong_r": 0,
+   "wrong_t": 144
+  },
+  "N20|chord_to_tent|1.0|sector": {
+   "batches": 200,
+   "conf_r": [
+    200,
+    0,
+    0
+   ],
+   "conf_t": [
+    7,
+    0,
+    193
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    1,
+    1,
+    52
+   ],
+   "drop_fixed": 1,
+   "drop_named": 54,
+   "drop_none": 146,
+   "drop_none_wrong": 146,
+   "drop_wrong": 53,
+   "flag_either_wrong": 200,
+   "flag_rp": 193,
+   "flag_rp_wrong": 193,
+   "flag_set": 200,
+   "flag_set_wrong": 200,
+   "named": 200,
+   "sl_kind": 2222,
+   "sl_kind_nw3": 2222,
+   "sl_mover": 0,
+   "used_kind": 2584,
+   "used_kind_nw3": 2584,
+   "used_mover": 0,
+   "wrong_r": 200,
+   "wrong_t": 200
+  },
+  "N20|chord_to_tent|1.0|sweep": {
+   "batches": 200,
+   "conf_r": [
+    200,
+    0,
+    0
+   ],
+   "conf_t": [
+    7,
+    0,
+    193
+   ],
+   "drop_broke": 2,
+   "drop_conf": [
+    1,
+    1,
+    52
+   ],
+   "drop_fixed": 1,
+   "drop_named": 54,
+   "drop_none": 146,
+   "drop_none_wrong": 6,
+   "drop_wrong": 2,
+   "flag_either_wrong": 7,
+   "flag_rp": 193,
+   "flag_rp_wrong": 0,
+   "flag_set": 200,
+   "flag_set_wrong": 7,
+   "named": 200,
+   "sl_kind": 2222,
+   "sl_kind_nw3": 2222,
+   "sl_mover": 0,
+   "used_kind": 2584,
+   "used_kind_nw3": 2584,
+   "used_mover": 0,
+   "wrong_r": 200,
+   "wrong_t": 7
+  },
+  "N20|chord_to_tent|1.0|tent": {
+   "batches": 200,
+   "conf_r": [
+    200,
+    0,
+    0
+   ],
+   "conf_t": [
+    7,
+    0,
+    193
+   ],
+   "drop_broke": 1,
+   "drop_conf": [
+    1,
+    1,
+    52
+   ],
+   "drop_fixed": 1,
+   "drop_named": 54,
+   "drop_none": 146,
+   "drop_none_wrong": 140,
+   "drop_wrong": 53,
+   "flag_either_wrong": 193,
+   "flag_rp": 193,
+   "flag_rp_wrong": 193,
+   "flag_set": 200,
+   "flag_set_wrong": 193,
+   "named": 200,
+   "sl_kind": 2222,
+   "sl_kind_nw3": 2222,
+   "sl_mover": 0,
+   "used_kind": 2584,
+   "used_kind_nw3": 2584,
+   "used_mover": 0,
+   "wrong_r": 0,
+   "wrong_t": 193
+  },
+  "N20|decel|0.0|sector": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    200,
+    0
+   ],
+   "conf_t": [
+    0,
+    200,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    200,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 90,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1661,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|decel|0.0|sweep": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    0,
+    200
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    200
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 101,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 3869,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|decel|0.0|tent": {
+   "batches": 200,
+   "conf_r": [
+    194,
+    0,
+    4
+   ],
+   "conf_t": [
+    196,
+    0,
+    2
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    196,
+    0,
+    2
+   ],
+   "drop_fixed": 0,
+   "drop_named": 198,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 2,
+   "flag_either_wrong": 1,
+   "flag_rp": 4,
+   "flag_rp_wrong": 1,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 198,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 17,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1263,
+   "wrong_r": 4,
+   "wrong_t": 2
+  },
+  "N20|decel|0.25|sector": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    196,
+    0
+   ],
+   "conf_t": [
+    0,
+    196,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    191,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 191,
+   "drop_none": 5,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 12,
+   "flag_set_wrong": 0,
+   "named": 196,
+   "sl_kind": 120,
+   "sl_kind_nw3": 120,
+   "sl_mover": 71,
+   "used_kind": 135,
+   "used_kind_nw3": 132,
+   "used_mover": 1192,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|decel|0.25|sweep": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    0,
+    200
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    200
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 1,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 120,
+   "sl_kind_nw3": 120,
+   "sl_mover": 73,
+   "used_kind": 135,
+   "used_kind_nw3": 132,
+   "used_mover": 2891,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|decel|0.25|tent": {
+   "batches": 200,
+   "conf_r": [
+    183,
+    0,
+    6
+   ],
+   "conf_t": [
+    182,
+    0,
+    7
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    176,
+    0,
+    4
+   ],
+   "drop_fixed": 0,
+   "drop_named": 180,
+   "drop_none": 9,
+   "drop_none_wrong": 3,
+   "drop_wrong": 4,
+   "flag_either_wrong": 3,
+   "flag_rp": 5,
+   "flag_rp_wrong": 3,
+   "flag_set": 4,
+   "flag_set_wrong": 2,
+   "named": 189,
+   "sl_kind": 116,
+   "sl_kind_nw3": 116,
+   "sl_mover": 13,
+   "used_kind": 131,
+   "used_kind_nw3": 128,
+   "used_mover": 927,
+   "wrong_r": 6,
+   "wrong_t": 7
+  },
+  "N20|decel|0.5|sector": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    187,
+    0
+   ],
+   "conf_t": [
+    0,
+    187,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    168,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 168,
+   "drop_none": 19,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 29,
+   "flag_set_wrong": 0,
+   "named": 187,
+   "sl_kind": 227,
+   "sl_kind_nw3": 227,
+   "sl_mover": 47,
+   "used_kind": 252,
+   "used_kind_nw3": 244,
+   "used_mover": 781,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|decel|0.5|sweep": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    0,
+    200
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    200
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 6,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 230,
+   "sl_kind_nw3": 230,
+   "sl_mover": 49,
+   "used_kind": 255,
+   "used_kind_nw3": 247,
+   "used_mover": 1930,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|decel|0.5|tent": {
+   "batches": 200,
+   "conf_r": [
+    160,
+    2,
+    7
+   ],
+   "conf_t": [
+    161,
+    2,
+    6
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    134,
+    1,
+    2
+   ],
+   "drop_fixed": 1,
+   "drop_named": 137,
+   "drop_none": 32,
+   "drop_none_wrong": 4,
+   "drop_wrong": 3,
+   "flag_either_wrong": 4,
+   "flag_rp": 5,
+   "flag_rp_wrong": 2,
+   "flag_set": 29,
+   "flag_set_wrong": 4,
+   "named": 169,
+   "sl_kind": 217,
+   "sl_kind_nw3": 217,
+   "sl_mover": 11,
+   "used_kind": 240,
+   "used_kind_nw3": 232,
+   "used_mover": 592,
+   "wrong_r": 9,
+   "wrong_t": 8
+  },
+  "N20|decel|0.75|sector": {
+   "batches": 200,
+   "conf_r": [
+    3,
+    153,
+    0
+   ],
+   "conf_t": [
+    1,
+    153,
+    2
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    59,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 59,
+   "drop_none": 97,
+   "drop_none_wrong": 3,
+   "drop_wrong": 0,
+   "flag_either_wrong": 3,
+   "flag_rp": 3,
+   "flag_rp_wrong": 2,
+   "flag_set": 76,
+   "flag_set_wrong": 3,
+   "named": 156,
+   "sl_kind": 335,
+   "sl_kind_nw3": 335,
+   "sl_mover": 21,
+   "used_kind": 370,
+   "used_kind_nw3": 357,
+   "used_mover": 337,
+   "wrong_r": 3,
+   "wrong_t": 3
+  },
+  "N20|decel|0.75|sweep": {
+   "batches": 200,
+   "conf_r": [
+    6,
+    0,
+    194
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 1,
+   "drop_conf": [
+    1,
+    0,
+    198
+   ],
+   "drop_fixed": 0,
+   "drop_named": 199,
+   "drop_none": 1,
+   "drop_none_wrong": 0,
+   "drop_wrong": 1,
+   "flag_either_wrong": 0,
+   "flag_rp": 6,
+   "flag_rp_wrong": 0,
+   "flag_set": 62,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 360,
+   "sl_kind_nw3": 360,
+   "sl_mover": 24,
+   "used_kind": 396,
+   "used_kind_nw3": 383,
+   "used_mover": 967,
+   "wrong_r": 6,
+   "wrong_t": 0
+  },
+  "N20|decel|0.75|tent": {
+   "batches": 200,
+   "conf_r": [
+    121,
+    17,
+    8
+   ],
+   "conf_t": [
+    113,
+    15,
+    18
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    49,
+    0,
+    2
+   ],
+   "drop_fixed": 0,
+   "drop_named": 51,
+   "drop_none": 95,
+   "drop_none_wrong": 31,
+   "drop_wrong": 2,
+   "flag_either_wrong": 28,
+   "flag_rp": 20,
+   "flag_rp_wrong": 15,
+   "flag_set": 75,
+   "flag_set_wrong": 27,
+   "named": 146,
+   "sl_kind": 317,
+   "sl_kind_nw3": 317,
+   "sl_mover": 3,
+   "used_kind": 353,
+   "used_kind_nw3": 340,
+   "used_mover": 272,
+   "wrong_r": 25,
+   "wrong_t": 33
+  },
+  "N20|decel|1.0|sector": {
+   "batches": 200,
+   "conf_r": [
+    39,
+    52,
+    4
+   ],
+   "conf_t": [
+    12,
+    56,
+    27
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 0,
+   "drop_none": 95,
+   "drop_none_wrong": 39,
+   "drop_wrong": 0,
+   "flag_either_wrong": 39,
+   "flag_rp": 34,
+   "flag_rp_wrong": 25,
+   "flag_set": 94,
+   "flag_set_wrong": 39,
+   "named": 95,
+   "sl_kind": 339,
+   "sl_kind_nw3": 339,
+   "sl_mover": 0,
+   "used_kind": 378,
+   "used_kind_nw3": 363,
+   "used_mover": 0,
+   "wrong_r": 43,
+   "wrong_t": 39
+  },
+  "N20|decel|1.0|sweep": {
+   "batches": 200,
+   "conf_r": [
+    39,
+    52,
+    4
+   ],
+   "conf_t": [
+    12,
+    56,
+    27
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 0,
+   "drop_none": 95,
+   "drop_none_wrong": 68,
+   "drop_wrong": 0,
+   "flag_either_wrong": 67,
+   "flag_rp": 34,
+   "flag_rp_wrong": 11,
+   "flag_set": 94,
+   "flag_set_wrong": 67,
+   "named": 95,
+   "sl_kind": 339,
+   "sl_kind_nw3": 339,
+   "sl_mover": 0,
+   "used_kind": 378,
+   "used_kind_nw3": 363,
+   "used_mover": 0,
+   "wrong_r": 91,
+   "wrong_t": 68
+  },
+  "N20|decel|1.0|tent": {
+   "batches": 200,
+   "conf_r": [
+    39,
+    52,
+    4
+   ],
+   "conf_t": [
+    12,
+    56,
+    27
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 0,
+   "drop_none": 95,
+   "drop_none_wrong": 83,
+   "drop_wrong": 0,
+   "flag_either_wrong": 82,
+   "flag_rp": 34,
+   "flag_rp_wrong": 32,
+   "flag_set": 94,
+   "flag_set_wrong": 82,
+   "named": 95,
+   "sl_kind": 339,
+   "sl_kind_nw3": 339,
+   "sl_mover": 0,
+   "used_kind": 378,
+   "used_kind_nw3": 363,
+   "used_mover": 0,
+   "wrong_r": 56,
+   "wrong_t": 83
+  },
+  "N20|route_random|0.0|sector": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    200,
+    0
+   ],
+   "conf_t": [
+    0,
+    200,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    200,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 90,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1661,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|route_random|0.0|sweep": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    0,
+    200
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    200
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 101,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 3869,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|route_random|0.0|tent": {
+   "batches": 200,
+   "conf_r": [
+    194,
+    0,
+    4
+   ],
+   "conf_t": [
+    196,
+    0,
+    2
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    196,
+    0,
+    2
+   ],
+   "drop_fixed": 0,
+   "drop_named": 198,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 2,
+   "flag_either_wrong": 1,
+   "flag_rp": 4,
+   "flag_rp_wrong": 1,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 198,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 17,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1263,
+   "wrong_r": 4,
+   "wrong_t": 2
+  },
+  "N20|route_random|0.25|sector": {
+   "batches": 200,
+   "conf_r": [
+    42,
+    158,
+    0
+   ],
+   "conf_t": [
+    7,
+    186,
+    7
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    194,
+    0
+   ],
+   "drop_fixed": 11,
+   "drop_named": 194,
+   "drop_none": 6,
+   "drop_none_wrong": 3,
+   "drop_wrong": 0,
+   "flag_either_wrong": 10,
+   "flag_rp": 35,
+   "flag_rp_wrong": 7,
+   "flag_set": 67,
+   "flag_set_wrong": 5,
+   "named": 200,
+   "sl_kind": 414,
+   "sl_kind_nw3": 414,
+   "sl_mover": 71,
+   "used_kind": 593,
+   "used_kind_nw3": 589,
+   "used_mover": 1199,
+   "wrong_r": 42,
+   "wrong_t": 14
+  },
+  "N20|route_random|0.25|sweep": {
+   "batches": 200,
+   "conf_r": [
+    11,
+    0,
+    189
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    200
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 11,
+   "flag_rp_wrong": 0,
+   "flag_set": 15,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 414,
+   "sl_kind_nw3": 414,
+   "sl_mover": 73,
+   "used_kind": 593,
+   "used_kind_nw3": 589,
+   "used_mover": 2891,
+   "wrong_r": 11,
+   "wrong_t": 0
+  },
+  "N20|route_random|0.25|tent": {
+   "batches": 200,
+   "conf_r": [
+    150,
+    12,
+    38
+   ],
+   "conf_t": [
+    87,
+    23,
+    90
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    165,
+    14,
+    15
+   ],
+   "drop_fixed": 78,
+   "drop_named": 194,
+   "drop_none": 6,
+   "drop_none_wrong": 6,
+   "drop_wrong": 29,
+   "flag_either_wrong": 80,
+   "flag_rp": 67,
+   "flag_rp_wrong": 65,
+   "flag_set": 61,
+   "flag_set_wrong": 48,
+   "named": 200,
+   "sl_kind": 414,
+   "sl_kind_nw3": 414,
+   "sl_mover": 13,
+   "used_kind": 593,
+   "used_kind_nw3": 589,
+   "used_mover": 945,
+   "wrong_r": 50,
+   "wrong_t": 113
+  },
+  "N20|route_random|0.5|sector": {
+   "batches": 200,
+   "conf_r": [
+    110,
+    88,
+    2
+   ],
+   "conf_t": [
+    11,
+    144,
+    45
+   ],
+   "drop_broke": 3,
+   "drop_conf": [
+    14,
+    173,
+    4
+   ],
+   "drop_fixed": 36,
+   "drop_named": 191,
+   "drop_none": 9,
+   "drop_none_wrong": 5,
+   "drop_wrong": 18,
+   "flag_either_wrong": 55,
+   "flag_rp": 99,
+   "flag_rp_wrong": 43,
+   "flag_set": 161,
+   "flag_set_wrong": 50,
+   "named": 200,
+   "sl_kind": 802,
+   "sl_kind_nw3": 801,
+   "sl_mover": 49,
+   "used_kind": 1161,
+   "used_kind_nw3": 1155,
+   "used_mover": 803,
+   "wrong_r": 112,
+   "wrong_t": 56
+  },
+  "N20|route_random|0.5|sweep": {
+   "batches": 200,
+   "conf_r": [
+    39,
+    0,
+    161
+   ],
+   "conf_t": [
+    4,
+    1,
+    195
+   ],
+   "drop_broke": 3,
+   "drop_conf": [
+    8,
+    0,
+    192
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 8,
+   "flag_either_wrong": 2,
+   "flag_rp": 35,
+   "flag_rp_wrong": 1,
+   "flag_set": 134,
+   "flag_set_wrong": 1,
+   "named": 200,
+   "sl_kind": 802,
+   "sl_kind_nw3": 801,
+   "sl_mover": 49,
+   "used_kind": 1161,
+   "used_kind_nw3": 1155,
+   "used_mover": 1930,
+   "wrong_r": 39,
+   "wrong_t": 5
+  },
+  "N20|route_random|0.5|tent": {
+   "batches": 200,
+   "conf_r": [
+    136,
+    9,
+    55
+   ],
+   "conf_t": [
+    36,
+    30,
+    134
+   ],
+   "drop_broke": 4,
+   "drop_conf": [
+    107,
+    36,
+    41
+   ],
+   "drop_fixed": 75,
+   "drop_named": 184,
+   "drop_none": 16,
+   "drop_none_wrong": 16,
+   "drop_wrong": 77,
+   "flag_either_wrong": 150,
+   "flag_rp": 100,
+   "flag_rp_wrong": 100,
+   "flag_set": 160,
+   "flag_set_wrong": 138,
+   "named": 200,
+   "sl_kind": 802,
+   "sl_kind_nw3": 801,
+   "sl_mover": 12,
+   "used_kind": 1161,
+   "used_kind_nw3": 1155,
+   "used_mover": 636,
+   "wrong_r": 64,
+   "wrong_t": 164
+  },
+  "N20|route_random|0.75|sector": {
+   "batches": 200,
+   "conf_r": [
+    158,
+    30,
+    12
+   ],
+   "conf_t": [
+    9,
+    86,
+    105
+   ],
+   "drop_broke": 2,
+   "drop_conf": [
+    27,
+    127,
+    15
+   ],
+   "drop_fixed": 48,
+   "drop_named": 169,
+   "drop_none": 31,
+   "drop_none_wrong": 26,
+   "drop_wrong": 42,
+   "flag_either_wrong": 114,
+   "flag_rp": 149,
+   "flag_rp_wrong": 93,
+   "flag_set": 195,
+   "flag_set_wrong": 113,
+   "named": 200,
+   "sl_kind": 1214,
+   "sl_kind_nw3": 1213,
+   "sl_mover": 21,
+   "used_kind": 1738,
+   "used_kind_nw3": 1729,
+   "used_mover": 382,
+   "wrong_r": 170,
+   "wrong_t": 114
+  },
+  "N20|route_random|0.75|sweep": {
+   "batches": 200,
+   "conf_r": [
+    102,
+    2,
+    96
+   ],
+   "conf_t": [
+    5,
+    6,
+    189
+   ],
+   "drop_broke": 43,
+   "drop_conf": [
+    47,
+    7,
+    146
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 54,
+   "flag_either_wrong": 10,
+   "flag_rp": 97,
+   "flag_rp_wrong": 4,
+   "flag_set": 190,
+   "flag_set_wrong": 10,
+   "named": 200,
+   "sl_kind": 1214,
+   "sl_kind_nw3": 1213,
+   "sl_mover": 24,
+   "used_kind": 1738,
+   "used_kind_nw3": 1729,
+   "used_mover": 967,
+   "wrong_r": 104,
+   "wrong_t": 11
+  },
+  "N20|route_random|0.75|tent": {
+   "batches": 200,
+   "conf_r": [
+    140,
+    9,
+    51
+   ],
+   "conf_t": [
+    14,
+    37,
+    149
+   ],
+   "drop_broke": 3,
+   "drop_conf": [
+    65,
+    56,
+    40
+   ],
+   "drop_fixed": 55,
+   "drop_named": 161,
+   "drop_none": 39,
+   "drop_none_wrong": 38,
+   "drop_wrong": 96,
+   "flag_either_wrong": 186,
+   "flag_rp": 126,
+   "flag_rp_wrong": 126,
+   "flag_set": 194,
+   "flag_set_wrong": 183,
+   "named": 200,
+   "sl_kind": 1214,
+   "sl_kind_nw3": 1213,
+   "sl_mover": 4,
+   "used_kind": 1738,
+   "used_kind_nw3": 1729,
+   "used_mover": 316,
+   "wrong_r": 60,
+   "wrong_t": 186
+  },
+  "N20|route_random|1.0|sector": {
+   "batches": 200,
+   "conf_r": [
+    146,
+    9,
+    45
+   ],
+   "conf_t": [
+    7,
+    35,
+    158
+   ],
+   "drop_broke": 3,
+   "drop_conf": [
+    36,
+    59,
+    37
+   ],
+   "drop_fixed": 36,
+   "drop_named": 132,
+   "drop_none": 68,
+   "drop_none_wrong": 59,
+   "drop_wrong": 73,
+   "flag_either_wrong": 164,
+   "flag_rp": 139,
+   "flag_rp_wrong": 113,
+   "flag_set": 199,
+   "flag_set_wrong": 164,
+   "named": 200,
+   "sl_kind": 1624,
+   "sl_kind_nw3": 1623,
+   "sl_mover": 0,
+   "used_kind": 2297,
+   "used_kind_nw3": 2287,
+   "used_mover": 0,
+   "wrong_r": 191,
+   "wrong_t": 165
+  },
+  "N20|route_random|1.0|sweep": {
+   "batches": 200,
+   "conf_r": [
+    146,
+    9,
+    45
+   ],
+   "conf_t": [
+    7,
+    35,
+    158
+   ],
+   "drop_broke": 64,
+   "drop_conf": [
+    36,
+    59,
+    37
+   ],
+   "drop_fixed": 2,
+   "drop_named": 132,
+   "drop_none": 68,
+   "drop_none_wrong": 9,
+   "drop_wrong": 95,
+   "flag_either_wrong": 41,
+   "flag_rp": 139,
+   "flag_rp_wrong": 26,
+   "flag_set": 199,
+   "flag_set_wrong": 41,
+   "named": 200,
+   "sl_kind": 1624,
+   "sl_kind_nw3": 1623,
+   "sl_mover": 0,
+   "used_kind": 2297,
+   "used_kind_nw3": 2287,
+   "used_mover": 0,
+   "wrong_r": 155,
+   "wrong_t": 42
+  },
+  "N20|route_random|1.0|tent": {
+   "batches": 200,
+   "conf_r": [
+    146,
+    9,
+    45
+   ],
+   "conf_t": [
+    7,
+    35,
+    158
+   ],
+   "drop_broke": 2,
+   "drop_conf": [
+    36,
+    59,
+    37
+   ],
+   "drop_fixed": 31,
+   "drop_named": 132,
+   "drop_none": 68,
+   "drop_none_wrong": 68,
+   "drop_wrong": 96,
+   "flag_either_wrong": 193,
+   "flag_rp": 139,
+   "flag_rp_wrong": 139,
+   "flag_set": 199,
+   "flag_set_wrong": 193,
+   "named": 200,
+   "sl_kind": 1624,
+   "sl_kind_nw3": 1623,
+   "sl_mover": 0,
+   "used_kind": 2297,
+   "used_kind_nw3": 2287,
+   "used_mover": 0,
+   "wrong_r": 54,
+   "wrong_t": 193
+  },
+  "N20|route_to_sector|0.0|sector": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    200,
+    0
+   ],
+   "conf_t": [
+    0,
+    200,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    200,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 90,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1661,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|route_to_sector|0.0|sweep": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    0,
+    200
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    200
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 101,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 3869,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|route_to_sector|0.0|tent": {
+   "batches": 200,
+   "conf_r": [
+    194,
+    0,
+    4
+   ],
+   "conf_t": [
+    196,
+    0,
+    2
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    196,
+    0,
+    2
+   ],
+   "drop_fixed": 0,
+   "drop_named": 198,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 2,
+   "flag_either_wrong": 1,
+   "flag_rp": 4,
+   "flag_rp_wrong": 1,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 198,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 17,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1263,
+   "wrong_r": 4,
+   "wrong_t": 2
+  },
+  "N20|route_to_sector|0.25|sector": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    200,
+    0
+   ],
+   "conf_t": [
+    0,
+    200,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    197,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 197,
+   "drop_none": 3,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 26,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 247,
+   "sl_kind_nw3": 247,
+   "sl_mover": 71,
+   "used_kind": 543,
+   "used_kind_nw3": 543,
+   "used_mover": 1199,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|route_to_sector|0.25|sweep": {
+   "batches": 200,
+   "conf_r": [
+    58,
+    0,
+    142
+   ],
+   "conf_t": [
+    6,
+    0,
+    194
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    4,
+    0,
+    196
+   ],
+   "drop_fixed": 2,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 4,
+   "flag_either_wrong": 0,
+   "flag_rp": 52,
+   "flag_rp_wrong": 0,
+   "flag_set": 2,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 247,
+   "sl_kind_nw3": 247,
+   "sl_mover": 73,
+   "used_kind": 543,
+   "used_kind_nw3": 543,
+   "used_mover": 2891,
+   "wrong_r": 58,
+   "wrong_t": 6
+  },
+  "N20|route_to_sector|0.25|tent": {
+   "batches": 200,
+   "conf_r": [
+    114,
+    86,
+    0
+   ],
+   "conf_t": [
+    102,
+    98,
+    0
+   ],
+   "drop_broke": 1,
+   "drop_conf": [
+    136,
+    58,
+    0
+   ],
+   "drop_fixed": 36,
+   "drop_named": 194,
+   "drop_none": 6,
+   "drop_none_wrong": 5,
+   "drop_wrong": 58,
+   "flag_either_wrong": 26,
+   "flag_rp": 14,
+   "flag_rp_wrong": 13,
+   "flag_set": 19,
+   "flag_set_wrong": 15,
+   "named": 200,
+   "sl_kind": 247,
+   "sl_kind_nw3": 247,
+   "sl_mover": 13,
+   "used_kind": 543,
+   "used_kind_nw3": 543,
+   "used_mover": 945,
+   "wrong_r": 86,
+   "wrong_t": 98
+  },
+  "N20|route_to_sector|0.5|sector": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    200,
+    0
+   ],
+   "conf_t": [
+    0,
+    200,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    196,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 196,
+   "drop_none": 4,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 75,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 463,
+   "sl_kind_nw3": 463,
+   "sl_mover": 49,
+   "used_kind": 1016,
+   "used_kind_nw3": 1016,
+   "used_mover": 803,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|route_to_sector|0.5|sweep": {
+   "batches": 200,
+   "conf_r": [
+    164,
+    1,
+    35
+   ],
+   "conf_t": [
+    49,
+    9,
+    142
+   ],
+   "drop_broke": 1,
+   "drop_conf": [
+    44,
+    3,
+    153
+   ],
+   "drop_fixed": 12,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 47,
+   "flag_either_wrong": 14,
+   "flag_rp": 115,
+   "flag_rp_wrong": 8,
+   "flag_set": 43,
+   "flag_set_wrong": 8,
+   "named": 200,
+   "sl_kind": 463,
+   "sl_kind_nw3": 463,
+   "sl_mover": 49,
+   "used_kind": 1016,
+   "used_kind_nw3": 1016,
+   "used_mover": 1930,
+   "wrong_r": 165,
+   "wrong_t": 58
+  },
+  "N20|route_to_sector|0.5|tent": {
+   "batches": 200,
+   "conf_r": [
+    30,
+    170,
+    0
+   ],
+   "conf_t": [
+    21,
+    179,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    53,
+    137,
+    0
+   ],
+   "drop_fixed": 32,
+   "drop_named": 190,
+   "drop_none": 10,
+   "drop_none_wrong": 10,
+   "drop_wrong": 137,
+   "flag_either_wrong": 76,
+   "flag_rp": 13,
+   "flag_rp_wrong": 11,
+   "flag_set": 76,
+   "flag_set_wrong": 73,
+   "named": 200,
+   "sl_kind": 463,
+   "sl_kind_nw3": 463,
+   "sl_mover": 12,
+   "used_kind": 1016,
+   "used_kind_nw3": 1016,
+   "used_mover": 636,
+   "wrong_r": 170,
+   "wrong_t": 179
+  },
+  "N20|route_to_sector|0.75|sector": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    200,
+    0
+   ],
+   "conf_t": [
+    0,
+    200,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    193,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 193,
+   "drop_none": 7,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 132,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 704,
+   "sl_kind_nw3": 704,
+   "sl_mover": 21,
+   "used_kind": 1518,
+   "used_kind_nw3": 1518,
+   "used_mover": 382,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|route_to_sector|0.75|sweep": {
+   "batches": 200,
+   "conf_r": [
+    140,
+    58,
+    2
+   ],
+   "conf_t": [
+    58,
+    116,
+    26
+   ],
+   "drop_broke": 3,
+   "drop_conf": [
+    87,
+    62,
+    51
+   ],
+   "drop_fixed": 28,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 149,
+   "flag_either_wrong": 115,
+   "flag_rp": 82,
+   "flag_rp_wrong": 58,
+   "flag_set": 96,
+   "flag_set_wrong": 87,
+   "named": 200,
+   "sl_kind": 704,
+   "sl_kind_nw3": 704,
+   "sl_mover": 24,
+   "used_kind": 1518,
+   "used_kind_nw3": 1518,
+   "used_mover": 967,
+   "wrong_r": 198,
+   "wrong_t": 174
+  },
+  "N20|route_to_sector|0.75|tent": {
+   "batches": 200,
+   "conf_r": [
+    6,
+    194,
+    0
+   ],
+   "conf_t": [
+    4,
+    196,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    10,
+    179,
+    0
+   ],
+   "drop_fixed": 7,
+   "drop_named": 189,
+   "drop_none": 11,
+   "drop_none_wrong": 10,
+   "drop_wrong": 179,
+   "flag_either_wrong": 131,
+   "flag_rp": 2,
+   "flag_rp_wrong": 2,
+   "flag_set": 131,
+   "flag_set_wrong": 131,
+   "named": 200,
+   "sl_kind": 704,
+   "sl_kind_nw3": 704,
+   "sl_mover": 4,
+   "used_kind": 1518,
+   "used_kind_nw3": 1518,
+   "used_mover": 316,
+   "wrong_r": 194,
+   "wrong_t": 196
+  },
+  "N20|route_to_sector|1.0|sector": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    200,
+    0
+   ],
+   "conf_t": [
+    0,
+    200,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    186,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 186,
+   "drop_none": 14,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 169,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 936,
+   "sl_kind_nw3": 936,
+   "sl_mover": 0,
+   "used_kind": 1988,
+   "used_kind_nw3": 1988,
+   "used_mover": 0,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|route_to_sector|1.0|sweep": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    200,
+    0
+   ],
+   "conf_t": [
+    0,
+    200,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    186,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 186,
+   "drop_none": 14,
+   "drop_none_wrong": 14,
+   "drop_wrong": 186,
+   "flag_either_wrong": 169,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 169,
+   "flag_set_wrong": 169,
+   "named": 200,
+   "sl_kind": 936,
+   "sl_kind_nw3": 936,
+   "sl_mover": 0,
+   "used_kind": 1988,
+   "used_kind_nw3": 1988,
+   "used_mover": 0,
+   "wrong_r": 200,
+   "wrong_t": 200
+  },
+  "N20|route_to_sector|1.0|tent": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    200,
+    0
+   ],
+   "conf_t": [
+    0,
+    200,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    186,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 186,
+   "drop_none": 14,
+   "drop_none_wrong": 14,
+   "drop_wrong": 186,
+   "flag_either_wrong": 169,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 169,
+   "flag_set_wrong": 169,
+   "named": 200,
+   "sl_kind": 936,
+   "sl_kind_nw3": 936,
+   "sl_mover": 0,
+   "used_kind": 1988,
+   "used_kind_nw3": 1988,
+   "used_mover": 0,
+   "wrong_r": 200,
+   "wrong_t": 200
+  },
+  "N20|route_to_sweep|0.0|sector": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    200,
+    0
+   ],
+   "conf_t": [
+    0,
+    200,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    200,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 90,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1661,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|route_to_sweep|0.0|sweep": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    0,
+    200
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    200
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 101,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 3869,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|route_to_sweep|0.0|tent": {
+   "batches": 200,
+   "conf_r": [
+    194,
+    0,
+    4
+   ],
+   "conf_t": [
+    196,
+    0,
+    2
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    196,
+    0,
+    2
+   ],
+   "drop_fixed": 0,
+   "drop_named": 198,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 2,
+   "flag_either_wrong": 1,
+   "flag_rp": 4,
+   "flag_rp_wrong": 1,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 198,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 17,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1263,
+   "wrong_r": 4,
+   "wrong_t": 2
+  },
+  "N20|route_to_sweep|0.25|sector": {
+   "batches": 200,
+   "conf_r": [
+    141,
+    52,
+    7
+   ],
+   "conf_t": [
+    6,
+    130,
+    64
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    6,
+    182,
+    6
+   ],
+   "drop_fixed": 53,
+   "drop_named": 194,
+   "drop_none": 6,
+   "drop_none_wrong": 5,
+   "drop_wrong": 12,
+   "flag_either_wrong": 67,
+   "flag_rp": 135,
+   "flag_rp_wrong": 57,
+   "flag_set": 129,
+   "flag_set_wrong": 50,
+   "named": 200,
+   "sl_kind": 634,
+   "sl_kind_nw3": 634,
+   "sl_mover": 71,
+   "used_kind": 847,
+   "used_kind_nw3": 838,
+   "used_mover": 1199,
+   "wrong_r": 148,
+   "wrong_t": 70
+  },
+  "N20|route_to_sweep|0.25|sweep": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    0,
+    200
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    200
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 41,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 634,
+   "sl_kind_nw3": 634,
+   "sl_mover": 73,
+   "used_kind": 847,
+   "used_kind_nw3": 838,
+   "used_mover": 2891,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|route_to_sweep|0.25|tent": {
+   "batches": 200,
+   "conf_r": [
+    48,
+    0,
+    152
+   ],
+   "conf_t": [
+    8,
+    0,
+    192
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    111,
+    0,
+    79
+   ],
+   "drop_fixed": 103,
+   "drop_named": 190,
+   "drop_none": 10,
+   "drop_none_wrong": 10,
+   "drop_wrong": 79,
+   "flag_either_wrong": 137,
+   "flag_rp": 40,
+   "flag_rp_wrong": 40,
+   "flag_set": 126,
+   "flag_set_wrong": 122,
+   "named": 200,
+   "sl_kind": 634,
+   "sl_kind_nw3": 634,
+   "sl_mover": 13,
+   "used_kind": 847,
+   "used_kind_nw3": 838,
+   "used_mover": 945,
+   "wrong_r": 152,
+   "wrong_t": 192
+  },
+  "N20|route_to_sweep|0.5|sector": {
+   "batches": 200,
+   "conf_r": [
+    156,
+    3,
+    41
+   ],
+   "conf_t": [
+    4,
+    18,
+    178
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    27,
+    121,
+    48
+   ],
+   "drop_fixed": 104,
+   "drop_named": 196,
+   "drop_none": 4,
+   "drop_none_wrong": 3,
+   "drop_wrong": 75,
+   "flag_either_wrong": 178,
+   "flag_rp": 152,
+   "flag_rp_wrong": 137,
+   "flag_set": 190,
+   "flag_set_wrong": 172,
+   "named": 200,
+   "sl_kind": 1236,
+   "sl_kind_nw3": 1235,
+   "sl_mover": 49,
+   "used_kind": 1666,
+   "used_kind_nw3": 1645,
+   "used_mover": 803,
+   "wrong_r": 197,
+   "wrong_t": 182
+  },
+  "N20|route_to_sweep|0.5|sweep": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    0,
+    200
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    200
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 184,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 1236,
+   "sl_kind_nw3": 1235,
+   "sl_mover": 49,
+   "used_kind": 1666,
+   "used_kind_nw3": 1645,
+   "used_mover": 1930,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|route_to_sweep|0.5|tent": {
+   "batches": 200,
+   "conf_r": [
+    7,
+    0,
+    193
+   ],
+   "conf_t": [
+    1,
+    0,
+    199
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    47,
+    0,
+    141
+   ],
+   "drop_fixed": 46,
+   "drop_named": 188,
+   "drop_none": 12,
+   "drop_none_wrong": 12,
+   "drop_wrong": 141,
+   "flag_either_wrong": 192,
+   "flag_rp": 6,
+   "flag_rp_wrong": 6,
+   "flag_set": 193,
+   "flag_set_wrong": 192,
+   "named": 200,
+   "sl_kind": 1236,
+   "sl_kind_nw3": 1235,
+   "sl_mover": 12,
+   "used_kind": 1666,
+   "used_kind_nw3": 1645,
+   "used_mover": 636,
+   "wrong_r": 193,
+   "wrong_t": 199
+  },
+  "N20|route_to_sweep|0.75|sector": {
+   "batches": 200,
+   "conf_r": [
+    42,
+    0,
+    158
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    27,
+    29,
+    122
+   ],
+   "drop_fixed": 29,
+   "drop_named": 178,
+   "drop_none": 22,
+   "drop_none_wrong": 22,
+   "drop_wrong": 149,
+   "flag_either_wrong": 200,
+   "flag_rp": 42,
+   "flag_rp_wrong": 42,
+   "flag_set": 200,
+   "flag_set_wrong": 200,
+   "named": 200,
+   "sl_kind": 1895,
+   "sl_kind_nw3": 1894,
+   "sl_mover": 21,
+   "used_kind": 2504,
+   "used_kind_nw3": 2478,
+   "used_mover": 382,
+   "wrong_r": 200,
+   "wrong_t": 200
+  },
+  "N20|route_to_sweep|0.75|sweep": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    0,
+    200
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    200
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 200,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 1895,
+   "sl_kind_nw3": 1894,
+   "sl_mover": 24,
+   "used_kind": 2504,
+   "used_kind_nw3": 2478,
+   "used_mover": 967,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|route_to_sweep|0.75|tent": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    0,
+    200
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    10,
+    0,
+    167
+   ],
+   "drop_fixed": 10,
+   "drop_named": 177,
+   "drop_none": 23,
+   "drop_none_wrong": 23,
+   "drop_wrong": 167,
+   "flag_either_wrong": 200,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 200,
+   "flag_set_wrong": 200,
+   "named": 200,
+   "sl_kind": 1895,
+   "sl_kind_nw3": 1894,
+   "sl_mover": 4,
+   "used_kind": 2504,
+   "used_kind_nw3": 2478,
+   "used_mover": 316,
+   "wrong_r": 200,
+   "wrong_t": 200
+  },
+  "N20|route_to_sweep|1.0|sector": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    0,
+    200
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    157
+   ],
+   "drop_fixed": 0,
+   "drop_named": 157,
+   "drop_none": 43,
+   "drop_none_wrong": 43,
+   "drop_wrong": 157,
+   "flag_either_wrong": 200,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 200,
+   "flag_set_wrong": 200,
+   "named": 200,
+   "sl_kind": 2527,
+   "sl_kind_nw3": 2525,
+   "sl_mover": 0,
+   "used_kind": 3305,
+   "used_kind_nw3": 3273,
+   "used_mover": 0,
+   "wrong_r": 200,
+   "wrong_t": 200
+  },
+  "N20|route_to_sweep|1.0|sweep": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    0,
+    200
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    157
+   ],
+   "drop_fixed": 0,
+   "drop_named": 157,
+   "drop_none": 43,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 200,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 2527,
+   "sl_kind_nw3": 2525,
+   "sl_mover": 0,
+   "used_kind": 3305,
+   "used_kind_nw3": 3273,
+   "used_mover": 0,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|route_to_sweep|1.0|tent": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    0,
+    200
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    157
+   ],
+   "drop_fixed": 0,
+   "drop_named": 157,
+   "drop_none": 43,
+   "drop_none_wrong": 43,
+   "drop_wrong": 157,
+   "flag_either_wrong": 200,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 200,
+   "flag_set_wrong": 200,
+   "named": 200,
+   "sl_kind": 2527,
+   "sl_kind_nw3": 2525,
+   "sl_mover": 0,
+   "used_kind": 3305,
+   "used_kind_nw3": 3273,
+   "used_mover": 0,
+   "wrong_r": 200,
+   "wrong_t": 200
+  },
+  "N20|route_to_tent|0.0|sector": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    200,
+    0
+   ],
+   "conf_t": [
+    0,
+    200,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    200,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 90,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1661,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|route_to_tent|0.0|sweep": {
+   "batches": 200,
+   "conf_r": [
+    0,
+    0,
+    200
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    200
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 101,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 3869,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N20|route_to_tent|0.0|tent": {
+   "batches": 200,
+   "conf_r": [
+    194,
+    0,
+    4
+   ],
+   "conf_t": [
+    196,
+    0,
+    2
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    196,
+    0,
+    2
+   ],
+   "drop_fixed": 0,
+   "drop_named": 198,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 2,
+   "flag_either_wrong": 1,
+   "flag_rp": 4,
+   "flag_rp_wrong": 1,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 198,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 17,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1263,
+   "wrong_r": 4,
+   "wrong_t": 2
+  },
+  "N20|route_to_tent|0.25|sector": {
+   "batches": 200,
+   "conf_r": [
+    5,
+    195,
+    0
+   ],
+   "conf_t": [
+    0,
+    200,
+    0
+   ],
+   "drop_broke": 1,
+   "drop_conf": [
+    1,
+    193,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 194,
+   "drop_none": 6,
+   "drop_none_wrong": 0,
+   "drop_wrong": 1,
+   "flag_either_wrong": 0,
+   "flag_rp": 5,
+   "flag_rp_wrong": 0,
+   "flag_set": 62,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 365,
+   "sl_kind_nw3": 365,
+   "sl_mover": 71,
+   "used_kind": 418,
+   "used_kind_nw3": 418,
+   "used_mover": 1199,
+   "wrong_r": 5,
+   "wrong_t": 0
+  },
+  "N20|route_to_tent|0.25|sweep": {
+   "batches": 200,
+   "conf_r": [
+    1,
+    0,
+    199
+   ],
+   "conf_t": [
+    0,
+    0,
+    200
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    200
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 1,
+   "flag_rp_wrong": 0,
+   "flag_set": 16,
+   "flag_set_wrong": 0,
+   "named": 200,
+   "sl_kind": 365,
+   "sl_kind_nw3": 365,
+   "sl_mover": 73,
+   "used_kind": 418,
+   "used_kind_nw3": 418,
+   "used_mover": 2891,
+   "wrong_r": 1,
+   "wrong_t": 0
+  },
+  "N20|route_to_tent|0.25|tent": {
+   "batches": 200,
+   "conf_r": [
+    197,
+    0,
+    2
+   ],
+   "conf_t": [
+    165,
+    1,
+    33
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    179,
+    0,
+    4
+   ],
+   "drop_fixed": 24,
+   "drop_named": 183,
+   "drop_none": 16,
+   "drop_none_wrong": 6,
+   "drop_wrong": 4,
+   "flag_either_wrong": 32,
+   "flag_rp": 32,
+   "flag_rp_wrong": 32,
+   "flag_set": 49,
+   "flag_set_wrong": 15,
+   "named": 199,
+   "sl_kind": 364,
+   "sl_kind_nw3": 364,
+   "sl_mover": 13,
+   "used_kind": 417,
+   "used_kind_nw3": 417,
+   "used_mover": 944,
+   "wrong_r": 2,
+   "wrong_t": 34
+  },
+  "N20|route_to_tent|0.5|sector": {
+   "batches": 200,
+   "conf_r": [
+    40,
+    160,
+    0
+   ],
+   "conf_t": [
+    8,
+    190,
+    2
+   ],
+   "drop_broke": 3,
+   "drop_conf": [
+    6,
+    171,
+    0
+   ],
+   "drop_fixed": 3,
+   "drop_named": 177,
+   "drop_none": 23,
+   "drop_none_wrong": 4,
+   "drop_wrong": 6,
+   "flag_either_wrong": 8,
+   "flag_rp": 32,
+   "flag_rp_wrong": 2,
+   "flag_set": 146,
+   "flag_set_wrong": 8,
+   "named": 200,
+   "sl_kind": 672,
+   "sl_kind_nw3": 672,
+   "sl_mover": 49,
+   "used_kind": 780,
+   "used_kind_nw3": 780,
+   "used_mover": 803,
+   "wrong_r": 40,
+   "wrong_t": 10
+  },
+  "N20|route_to_tent|0.5|sweep": {
+   "batches": 200,
+   "conf_r": [
+    4,
+    0,
+    196
+   ],
+   "conf_t": [
+    1,
+    0,
+    199
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    1,
+    0,
+    199
+   ],
+   "drop_fixed": 0,
+   "drop_named": 200,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 1,
+   "flag_either_wrong": 1,
+   "flag_rp": 3,
+   "flag_rp_wrong": 0,
+   "flag_set": 105,
+   "flag_set_wrong": 1,
+   "named": 200,
+   "sl_kind": 672,
+   "sl_kind_nw3": 672,
+   "sl_mover": 49,
+   "used_kind": 780,
+   "used_kind_nw3": 780,
+   "used_mover": 1930,
+   "wrong_r": 4,
+   "wrong_t": 1
+  },
+  "N20|route_to_tent|0.5|tent": {
+   "batches": 200,
+   "conf_r": [
+    198,
+    0,
+    1
+   ],
+   "conf_t": [
+    137,
+    1,
+    61
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    152,
+    0,
+    2
+   ],
+   "drop_fixed": 34,
+   "drop_named": 154,
+   "drop_none": 45,
+   "drop_none_wrong": 26,
+   "drop_wrong": 2,
+   "flag_either_wrong": 62,
+   "flag_rp": 61,
+   "flag_rp_wrong": 61,
+   "flag_set": 148,
+   "flag_set_wrong": 56,
+   "named": 199,
+   "sl_kind": 671,
+   "sl_kind_nw3": 671,
+   "sl_mover": 12,
+   "used_kind": 778,
+   "used_kind_nw3": 778,
+   "used_mover": 636,
+   "wrong_r": 1,
+   "wrong_t": 62
+  },
+  "N20|route_to_tent|0.75|sector": {
+   "batches": 200,
+   "conf_r": [
+    143,
+    57,
+    0
+   ],
+   "conf_t": [
+    51,
+    124,
+    25
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    24,
+    78,
+    0
+   ],
+   "drop_fixed": 8,
+   "drop_named": 102,
+   "drop_none": 98,
+   "drop_none_wrong": 44,
+   "drop_wrong": 24,
+   "flag_either_wrong": 74,
+   "flag_rp": 92,
+   "flag_rp_wrong": 25,
+   "flag_set": 191,
+   "flag_set_wrong": 74,
+   "named": 200,
+   "sl_kind": 1033,
+   "sl_kind_nw3": 1033,
+   "sl_mover": 21,
+   "used_kind": 1193,
+   "used_kind_nw3": 1193,
+   "used_mover": 382,
+   "wrong_r": 143,
+   "wrong_t": 76
+  },
+  "N20|route_to_tent|0.75|sweep": {
+   "batches": 200,
+   "conf_r": [
+    52,
+    0,
+    148
+   ],
+   "conf_t": [
+    3,
+    0,
+    197
+   ],
+   "drop_broke": 5,
+   "drop_conf": [
+    8,
+    0,
+    191
+   ],
+   "drop_fixed": 0,
+   "drop_named": 199,
+   "drop_none": 1,
+   "drop_none_wrong": 0,
+   "drop_wrong": 8,
+   "flag_either_wrong": 3,
+   "flag_rp": 51,
+   "flag_rp_wrong": 1,
+   "flag_set": 184,
+   "flag_set_wrong": 2,
+   "named": 200,
+   "sl_kind": 1033,
+   "sl_kind_nw3": 1033,
+   "sl_mover": 24,
+   "used_kind": 1193,
+   "used_kind_nw3": 1193,
+   "used_mover": 967,
+   "wrong_r": 52,
+   "wrong_t": 3
+  },
+  "N20|route_to_tent|0.75|tent": {
+   "batches": 200,
+   "conf_r": [
+    199,
+    0,
+    1
+   ],
+   "conf_t": [
+    87,
+    2,
+    111
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    74,
+    0,
+    1
+   ],
+   "drop_fixed": 27,
+   "drop_named": 75,
+   "drop_none": 125,
+   "drop_none_wrong": 85,
+   "drop_wrong": 1,
+   "flag_either_wrong": 113,
+   "flag_rp": 112,
+   "flag_rp_wrong": 112,
+   "flag_set": 189,
+   "flag_set_wrong": 112,
+   "named": 200,
+   "sl_kind": 1033,
+   "sl_kind_nw3": 1033,
+   "sl_mover": 4,
+   "used_kind": 1193,
+   "used_kind_nw3": 1193,
+   "used_mover": 316,
+   "wrong_r": 1,
+   "wrong_t": 113
+  },
+  "N20|route_to_tent|1.0|sector": {
+   "batches": 200,
+   "conf_r": [
+    199,
+    0,
+    1
+   ],
+   "conf_t": [
+    48,
+    3,
+    149
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    14,
+    1,
+    0
+   ],
+   "drop_fixed": 1,
+   "drop_named": 15,
+   "drop_none": 185,
+   "drop_none_wrong": 182,
+   "drop_wrong": 14,
+   "flag_either_wrong": 197,
+   "flag_rp": 151,
+   "flag_rp_wrong": 148,
+   "flag_set": 200,
+   "flag_set_wrong": 197,
+   "named": 200,
+   "sl_kind": 1380,
+   "sl_kind_nw3": 1380,
+   "sl_mover": 0,
+   "used_kind": 1581,
+   "used_kind_nw3": 1581,
+   "used_mover": 0,
+   "wrong_r": 200,
+   "wrong_t": 197
+  },
+  "N20|route_to_tent|1.0|sweep": {
+   "batches": 200,
+   "conf_r": [
+    199,
+    0,
+    1
+   ],
+   "conf_t": [
+    48,
+    3,
+    149
+   ],
+   "drop_broke": 3,
+   "drop_conf": [
+    14,
+    1,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 15,
+   "drop_none": 185,
+   "drop_none_wrong": 39,
+   "drop_wrong": 15,
+   "flag_either_wrong": 51,
+   "flag_rp": 151,
+   "flag_rp_wrong": 3,
+   "flag_set": 200,
+   "flag_set_wrong": 51,
+   "named": 200,
+   "sl_kind": 1380,
+   "sl_kind_nw3": 1380,
+   "sl_mover": 0,
+   "used_kind": 1581,
+   "used_kind_nw3": 1581,
+   "used_mover": 0,
+   "wrong_r": 199,
+   "wrong_t": 51
+  },
+  "N20|route_to_tent|1.0|tent": {
+   "batches": 200,
+   "conf_r": [
+    199,
+    0,
+    1
+   ],
+   "conf_t": [
+    48,
+    3,
+    149
+   ],
+   "drop_broke": 1,
+   "drop_conf": [
+    14,
+    1,
+    0
+   ],
+   "drop_fixed": 3,
+   "drop_named": 15,
+   "drop_none": 185,
+   "drop_none_wrong": 149,
+   "drop_wrong": 1,
+   "flag_either_wrong": 152,
+   "flag_rp": 151,
+   "flag_rp_wrong": 151,
+   "flag_set": 200,
+   "flag_set_wrong": 152,
+   "named": 200,
+   "sl_kind": 1380,
+   "sl_kind_nw3": 1380,
+   "sl_mover": 0,
+   "used_kind": 1581,
+   "used_kind_nw3": 1581,
+   "used_mover": 0,
+   "wrong_r": 1,
+   "wrong_t": 152
+  },
+  "N40|chord_random|0.0|sector": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    100,
+    0
+   ],
+   "conf_t": [
+    0,
+    100,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 1,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 90,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1661,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|chord_random|0.0|sweep": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 101,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 3869,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|chord_random|0.0|tent": {
+   "batches": 100,
+   "conf_r": [
+    100,
+    0,
+    0
+   ],
+   "conf_t": [
+    100,
+    0,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    100,
+    0,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 17,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1267,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|chord_random|0.25|sector": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    100,
+    0
+   ],
+   "conf_t": [
+    0,
+    100,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 77,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 462,
+   "sl_kind_nw3": 462,
+   "sl_mover": 69,
+   "used_kind": 642,
+   "used_kind_nw3": 642,
+   "used_mover": 1246,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|chord_random|0.25|sweep": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 44,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 462,
+   "sl_kind_nw3": 462,
+   "sl_mover": 82,
+   "used_kind": 642,
+   "used_kind_nw3": 642,
+   "used_mover": 2903,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|chord_random|0.25|tent": {
+   "batches": 100,
+   "conf_r": [
+    90,
+    3,
+    7
+   ],
+   "conf_t": [
+    81,
+    4,
+    15
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    98,
+    1,
+    1
+   ],
+   "drop_fixed": 17,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 2,
+   "flag_either_wrong": 17,
+   "flag_rp": 11,
+   "flag_rp_wrong": 10,
+   "flag_set": 73,
+   "flag_set_wrong": 16,
+   "named": 100,
+   "sl_kind": 462,
+   "sl_kind_nw3": 462,
+   "sl_mover": 13,
+   "used_kind": 642,
+   "used_kind_nw3": 642,
+   "used_mover": 959,
+   "wrong_r": 10,
+   "wrong_t": 19
+  },
+  "N40|chord_random|0.5|sector": {
+   "batches": 100,
+   "conf_r": [
+    2,
+    98,
+    0
+   ],
+   "conf_t": [
+    0,
+    100,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 2,
+   "flag_rp_wrong": 0,
+   "flag_set": 100,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 926,
+   "sl_kind_nw3": 926,
+   "sl_mover": 48,
+   "used_kind": 1269,
+   "used_kind_nw3": 1269,
+   "used_mover": 813,
+   "wrong_r": 2,
+   "wrong_t": 0
+  },
+  "N40|chord_random|0.5|sweep": {
+   "batches": 100,
+   "conf_r": [
+    15,
+    0,
+    85
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 15,
+   "flag_rp_wrong": 0,
+   "flag_set": 95,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 926,
+   "sl_kind_nw3": 926,
+   "sl_mover": 51,
+   "used_kind": 1269,
+   "used_kind_nw3": 1269,
+   "used_mover": 1918,
+   "wrong_r": 15,
+   "wrong_t": 0
+  },
+  "N40|chord_random|0.5|tent": {
+   "batches": 100,
+   "conf_r": [
+    83,
+    12,
+    5
+   ],
+   "conf_t": [
+    56,
+    20,
+    24
+   ],
+   "drop_broke": 2,
+   "drop_conf": [
+    88,
+    6,
+    6
+   ],
+   "drop_fixed": 34,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 12,
+   "flag_either_wrong": 44,
+   "flag_rp": 27,
+   "flag_rp_wrong": 27,
+   "flag_set": 99,
+   "flag_set_wrong": 44,
+   "named": 100,
+   "sl_kind": 926,
+   "sl_kind_nw3": 926,
+   "sl_mover": 9,
+   "used_kind": 1269,
+   "used_kind_nw3": 1269,
+   "used_mover": 630,
+   "wrong_r": 17,
+   "wrong_t": 44
+  },
+  "N40|chord_random|0.75|sector": {
+   "batches": 100,
+   "conf_r": [
+    30,
+    70,
+    0
+   ],
+   "conf_t": [
+    2,
+    92,
+    6
+   ],
+   "drop_broke": 4,
+   "drop_conf": [
+    4,
+    94,
+    1
+   ],
+   "drop_fixed": 6,
+   "drop_named": 99,
+   "drop_none": 1,
+   "drop_none_wrong": 1,
+   "drop_wrong": 5,
+   "flag_either_wrong": 8,
+   "flag_rp": 28,
+   "flag_rp_wrong": 6,
+   "flag_set": 100,
+   "flag_set_wrong": 8,
+   "named": 100,
+   "sl_kind": 1404,
+   "sl_kind_nw3": 1404,
+   "sl_mover": 19,
+   "used_kind": 1913,
+   "used_kind_nw3": 1913,
+   "used_mover": 398,
+   "wrong_r": 30,
+   "wrong_t": 8
+  },
+  "N40|chord_random|0.75|sweep": {
+   "batches": 100,
+   "conf_r": [
+    58,
+    0,
+    42
+   ],
+   "conf_t": [
+    5,
+    2,
+    93
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 7,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 7,
+   "flag_rp": 53,
+   "flag_rp_wrong": 2,
+   "flag_set": 100,
+   "flag_set_wrong": 7,
+   "named": 100,
+   "sl_kind": 1404,
+   "sl_kind_nw3": 1404,
+   "sl_mover": 22,
+   "used_kind": 1913,
+   "used_kind_nw3": 1913,
+   "used_mover": 963,
+   "wrong_r": 58,
+   "wrong_t": 7
+  },
+  "N40|chord_random|0.75|tent": {
+   "batches": 100,
+   "conf_r": [
+    76,
+    23,
+    1
+   ],
+   "conf_t": [
+    18,
+    48,
+    34
+   ],
+   "drop_broke": 3,
+   "drop_conf": [
+    59,
+    24,
+    17
+   ],
+   "drop_fixed": 44,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 41,
+   "flag_either_wrong": 82,
+   "flag_rp": 58,
+   "flag_rp_wrong": 58,
+   "flag_set": 100,
+   "flag_set_wrong": 82,
+   "named": 100,
+   "sl_kind": 1404,
+   "sl_kind_nw3": 1404,
+   "sl_mover": 5,
+   "used_kind": 1913,
+   "used_kind_nw3": 1913,
+   "used_mover": 318,
+   "wrong_r": 24,
+   "wrong_t": 82
+  },
+  "N40|chord_random|1.0|sector": {
+   "batches": 100,
+   "conf_r": [
+    61,
+    35,
+    4
+   ],
+   "conf_t": [
+    1,
+    66,
+    33
+   ],
+   "drop_broke": 21,
+   "drop_conf": [
+    7,
+    58,
+    33
+   ],
+   "drop_fixed": 14,
+   "drop_named": 98,
+   "drop_none": 2,
+   "drop_none_wrong": 1,
+   "drop_wrong": 40,
+   "flag_either_wrong": 34,
+   "flag_rp": 60,
+   "flag_rp_wrong": 29,
+   "flag_set": 100,
+   "flag_set_wrong": 34,
+   "named": 100,
+   "sl_kind": 1836,
+   "sl_kind_nw3": 1836,
+   "sl_mover": 0,
+   "used_kind": 2518,
+   "used_kind_nw3": 2518,
+   "used_mover": 0,
+   "wrong_r": 65,
+   "wrong_t": 34
+  },
+  "N40|chord_random|1.0|sweep": {
+   "batches": 100,
+   "conf_r": [
+    61,
+    35,
+    4
+   ],
+   "conf_t": [
+    1,
+    66,
+    33
+   ],
+   "drop_broke": 15,
+   "drop_conf": [
+    7,
+    58,
+    33
+   ],
+   "drop_fixed": 16,
+   "drop_named": 98,
+   "drop_none": 2,
+   "drop_none_wrong": 1,
+   "drop_wrong": 65,
+   "flag_either_wrong": 67,
+   "flag_rp": 60,
+   "flag_rp_wrong": 31,
+   "flag_set": 100,
+   "flag_set_wrong": 67,
+   "named": 100,
+   "sl_kind": 1836,
+   "sl_kind_nw3": 1836,
+   "sl_mover": 0,
+   "used_kind": 2518,
+   "used_kind_nw3": 2518,
+   "used_mover": 0,
+   "wrong_r": 96,
+   "wrong_t": 67
+  },
+  "N40|chord_random|1.0|tent": {
+   "batches": 100,
+   "conf_r": [
+    61,
+    35,
+    4
+   ],
+   "conf_t": [
+    1,
+    66,
+    33
+   ],
+   "drop_broke": 1,
+   "drop_conf": [
+    7,
+    58,
+    33
+   ],
+   "drop_fixed": 7,
+   "drop_named": 98,
+   "drop_none": 2,
+   "drop_none_wrong": 2,
+   "drop_wrong": 91,
+   "flag_either_wrong": 99,
+   "flag_rp": 60,
+   "flag_rp_wrong": 60,
+   "flag_set": 100,
+   "flag_set_wrong": 99,
+   "named": 100,
+   "sl_kind": 1836,
+   "sl_kind_nw3": 1836,
+   "sl_mover": 0,
+   "used_kind": 2518,
+   "used_kind_nw3": 2518,
+   "used_mover": 0,
+   "wrong_r": 39,
+   "wrong_t": 99
+  },
+  "N40|chord_to_sector|0.0|sector": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    100,
+    0
+   ],
+   "conf_t": [
+    0,
+    100,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 1,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 90,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1661,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|chord_to_sector|0.0|sweep": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 101,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 3869,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|chord_to_sector|0.0|tent": {
+   "batches": 100,
+   "conf_r": [
+    100,
+    0,
+    0
+   ],
+   "conf_t": [
+    100,
+    0,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    100,
+    0,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 17,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1267,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|chord_to_sector|0.25|sector": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    100,
+    0
+   ],
+   "conf_t": [
+    0,
+    100,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 48,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 318,
+   "sl_kind_nw3": 318,
+   "sl_mover": 69,
+   "used_kind": 627,
+   "used_kind_nw3": 627,
+   "used_mover": 1246,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|chord_to_sector|0.25|sweep": {
+   "batches": 100,
+   "conf_r": [
+    14,
+    0,
+    86
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 14,
+   "flag_rp_wrong": 0,
+   "flag_set": 18,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 318,
+   "sl_kind_nw3": 318,
+   "sl_mover": 82,
+   "used_kind": 627,
+   "used_kind_nw3": 627,
+   "used_mover": 2903,
+   "wrong_r": 14,
+   "wrong_t": 0
+  },
+  "N40|chord_to_sector|0.25|tent": {
+   "batches": 100,
+   "conf_r": [
+    60,
+    40,
+    0
+   ],
+   "conf_t": [
+    54,
+    46,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    80,
+    20,
+    0
+   ],
+   "drop_fixed": 26,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 20,
+   "flag_either_wrong": 24,
+   "flag_rp": 6,
+   "flag_rp_wrong": 6,
+   "flag_set": 38,
+   "flag_set_wrong": 22,
+   "named": 100,
+   "sl_kind": 318,
+   "sl_kind_nw3": 318,
+   "sl_mover": 13,
+   "used_kind": 627,
+   "used_kind_nw3": 627,
+   "used_mover": 959,
+   "wrong_r": 40,
+   "wrong_t": 46
+  },
+  "N40|chord_to_sector|0.5|sector": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    100,
+    0
+   ],
+   "conf_t": [
+    0,
+    100,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 87,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 612,
+   "sl_kind_nw3": 612,
+   "sl_mover": 48,
+   "used_kind": 1261,
+   "used_kind_nw3": 1261,
+   "used_mover": 813,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|chord_to_sector|0.5|sweep": {
+   "batches": 100,
+   "conf_r": [
+    97,
+    0,
+    3
+   ],
+   "conf_t": [
+    21,
+    0,
+    79
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    4,
+    0,
+    96
+   ],
+   "drop_fixed": 17,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 4,
+   "flag_either_wrong": 17,
+   "flag_rp": 76,
+   "flag_rp_wrong": 0,
+   "flag_set": 69,
+   "flag_set_wrong": 17,
+   "named": 100,
+   "sl_kind": 612,
+   "sl_kind_nw3": 612,
+   "sl_mover": 51,
+   "used_kind": 1261,
+   "used_kind_nw3": 1261,
+   "used_mover": 1918,
+   "wrong_r": 97,
+   "wrong_t": 21
+  },
+  "N40|chord_to_sector|0.5|tent": {
+   "batches": 100,
+   "conf_r": [
+    2,
+    98,
+    0
+   ],
+   "conf_t": [
+    2,
+    98,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    20,
+    80,
+    0
+   ],
+   "drop_fixed": 18,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 80,
+   "flag_either_wrong": 87,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 89,
+   "flag_set_wrong": 87,
+   "named": 100,
+   "sl_kind": 612,
+   "sl_kind_nw3": 612,
+   "sl_mover": 9,
+   "used_kind": 1261,
+   "used_kind_nw3": 1261,
+   "used_mover": 630,
+   "wrong_r": 98,
+   "wrong_t": 98
+  },
+  "N40|chord_to_sector|0.75|sector": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    100,
+    0
+   ],
+   "conf_t": [
+    0,
+    100,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 99,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 968,
+   "sl_kind_nw3": 968,
+   "sl_mover": 19,
+   "used_kind": 1903,
+   "used_kind_nw3": 1903,
+   "used_mover": 398,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|chord_to_sector|0.75|sweep": {
+   "batches": 100,
+   "conf_r": [
+    74,
+    26,
+    0
+   ],
+   "conf_t": [
+    35,
+    62,
+    3
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    50,
+    19,
+    31
+   ],
+   "drop_fixed": 28,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 69,
+   "flag_either_wrong": 95,
+   "flag_rp": 39,
+   "flag_rp_wrong": 36,
+   "flag_set": 98,
+   "flag_set_wrong": 95,
+   "named": 100,
+   "sl_kind": 968,
+   "sl_kind_nw3": 968,
+   "sl_mover": 22,
+   "used_kind": 1903,
+   "used_kind_nw3": 1903,
+   "used_mover": 963,
+   "wrong_r": 100,
+   "wrong_t": 97
+  },
+  "N40|chord_to_sector|0.75|tent": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    100,
+    0
+   ],
+   "conf_t": [
+    0,
+    100,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 100,
+   "flag_either_wrong": 99,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 99,
+   "flag_set_wrong": 99,
+   "named": 100,
+   "sl_kind": 968,
+   "sl_kind_nw3": 968,
+   "sl_mover": 5,
+   "used_kind": 1903,
+   "used_kind_nw3": 1903,
+   "used_mover": 318,
+   "wrong_r": 100,
+   "wrong_t": 100
+  },
+  "N40|chord_to_sector|1.0|sector": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    100,
+    0
+   ],
+   "conf_t": [
+    0,
+    100,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 100,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 1265,
+   "sl_kind_nw3": 1265,
+   "sl_mover": 0,
+   "used_kind": 2507,
+   "used_kind_nw3": 2507,
+   "used_mover": 0,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|chord_to_sector|1.0|sweep": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    100,
+    0
+   ],
+   "conf_t": [
+    0,
+    100,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 100,
+   "flag_either_wrong": 100,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 100,
+   "flag_set_wrong": 100,
+   "named": 100,
+   "sl_kind": 1265,
+   "sl_kind_nw3": 1265,
+   "sl_mover": 0,
+   "used_kind": 2507,
+   "used_kind_nw3": 2507,
+   "used_mover": 0,
+   "wrong_r": 100,
+   "wrong_t": 100
+  },
+  "N40|chord_to_sector|1.0|tent": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    100,
+    0
+   ],
+   "conf_t": [
+    0,
+    100,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 100,
+   "flag_either_wrong": 100,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 100,
+   "flag_set_wrong": 100,
+   "named": 100,
+   "sl_kind": 1265,
+   "sl_kind_nw3": 1265,
+   "sl_mover": 0,
+   "used_kind": 2507,
+   "used_kind_nw3": 2507,
+   "used_mover": 0,
+   "wrong_r": 100,
+   "wrong_t": 100
+  },
+  "N40|chord_to_sweep|0.0|sector": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    100,
+    0
+   ],
+   "conf_t": [
+    0,
+    100,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 1,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 90,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1661,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|chord_to_sweep|0.0|sweep": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 101,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 3869,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|chord_to_sweep|0.0|tent": {
+   "batches": 100,
+   "conf_r": [
+    100,
+    0,
+    0
+   ],
+   "conf_t": [
+    100,
+    0,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    100,
+    0,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 17,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1267,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|chord_to_sweep|0.25|sector": {
+   "batches": 100,
+   "conf_r": [
+    12,
+    88,
+    0
+   ],
+   "conf_t": [
+    3,
+    97,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    1,
+    99,
+    0
+   ],
+   "drop_fixed": 2,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 1,
+   "flag_either_wrong": 2,
+   "flag_rp": 9,
+   "flag_rp_wrong": 0,
+   "flag_set": 58,
+   "flag_set_wrong": 2,
+   "named": 100,
+   "sl_kind": 395,
+   "sl_kind_nw3": 395,
+   "sl_mover": 69,
+   "used_kind": 645,
+   "used_kind_nw3": 645,
+   "used_mover": 1246,
+   "wrong_r": 12,
+   "wrong_t": 3
+  },
+  "N40|chord_to_sweep|0.25|sweep": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 34,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 395,
+   "sl_kind_nw3": 395,
+   "sl_mover": 82,
+   "used_kind": 645,
+   "used_kind_nw3": 645,
+   "used_mover": 2903,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|chord_to_sweep|0.25|tent": {
+   "batches": 100,
+   "conf_r": [
+    70,
+    0,
+    30
+   ],
+   "conf_t": [
+    32,
+    0,
+    68
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    75,
+    0,
+    25
+   ],
+   "drop_fixed": 43,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 25,
+   "flag_either_wrong": 58,
+   "flag_rp": 38,
+   "flag_rp_wrong": 38,
+   "flag_set": 58,
+   "flag_set_wrong": 43,
+   "named": 100,
+   "sl_kind": 395,
+   "sl_kind_nw3": 395,
+   "sl_mover": 13,
+   "used_kind": 645,
+   "used_kind_nw3": 645,
+   "used_mover": 959,
+   "wrong_r": 30,
+   "wrong_t": 68
+  },
+  "N40|chord_to_sweep|0.5|sector": {
+   "batches": 100,
+   "conf_r": [
+    91,
+    9,
+    0
+   ],
+   "conf_t": [
+    22,
+    47,
+    31
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    8,
+    88,
+    4
+   ],
+   "drop_fixed": 41,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 12,
+   "flag_either_wrong": 53,
+   "flag_rp": 69,
+   "flag_rp_wrong": 31,
+   "flag_set": 95,
+   "flag_set_wrong": 52,
+   "named": 100,
+   "sl_kind": 785,
+   "sl_kind_nw3": 785,
+   "sl_mover": 48,
+   "used_kind": 1310,
+   "used_kind_nw3": 1310,
+   "used_mover": 813,
+   "wrong_r": 91,
+   "wrong_t": 53
+  },
+  "N40|chord_to_sweep|0.5|sweep": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 93,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 785,
+   "sl_kind_nw3": 785,
+   "sl_mover": 51,
+   "used_kind": 1310,
+   "used_kind_nw3": 1310,
+   "used_mover": 1918,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|chord_to_sweep|0.5|tent": {
+   "batches": 100,
+   "conf_r": [
+    27,
+    0,
+    73
+   ],
+   "conf_t": [
+    1,
+    0,
+    99
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    27,
+    0,
+    73
+   ],
+   "drop_fixed": 26,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 73,
+   "flag_either_wrong": 97,
+   "flag_rp": 26,
+   "flag_rp_wrong": 26,
+   "flag_set": 97,
+   "flag_set_wrong": 96,
+   "named": 100,
+   "sl_kind": 785,
+   "sl_kind_nw3": 785,
+   "sl_mover": 9,
+   "used_kind": 1310,
+   "used_kind_nw3": 1310,
+   "used_mover": 630,
+   "wrong_r": 73,
+   "wrong_t": 99
+  },
+  "N40|chord_to_sweep|0.75|sector": {
+   "batches": 100,
+   "conf_r": [
+    87,
+    0,
+    13
+   ],
+   "conf_t": [
+    4,
+    0,
+    96
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    12,
+    33,
+    55
+   ],
+   "drop_fixed": 33,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 67,
+   "flag_either_wrong": 100,
+   "flag_rp": 83,
+   "flag_rp_wrong": 83,
+   "flag_set": 100,
+   "flag_set_wrong": 100,
+   "named": 100,
+   "sl_kind": 1204,
+   "sl_kind_nw3": 1204,
+   "sl_mover": 19,
+   "used_kind": 1980,
+   "used_kind_nw3": 1980,
+   "used_mover": 398,
+   "wrong_r": 100,
+   "wrong_t": 100
+  },
+  "N40|chord_to_sweep|0.75|sweep": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 100,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 1204,
+   "sl_kind_nw3": 1204,
+   "sl_mover": 22,
+   "used_kind": 1980,
+   "used_kind_nw3": 1980,
+   "used_mover": 963,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|chord_to_sweep|0.75|tent": {
+   "batches": 100,
+   "conf_r": [
+    6,
+    0,
+    94
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    5,
+    0,
+    95
+   ],
+   "drop_fixed": 5,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 95,
+   "flag_either_wrong": 100,
+   "flag_rp": 6,
+   "flag_rp_wrong": 6,
+   "flag_set": 100,
+   "flag_set_wrong": 100,
+   "named": 100,
+   "sl_kind": 1204,
+   "sl_kind_nw3": 1204,
+   "sl_mover": 5,
+   "used_kind": 1980,
+   "used_kind_nw3": 1980,
+   "used_mover": 318,
+   "wrong_r": 94,
+   "wrong_t": 100
+  },
+  "N40|chord_to_sweep|1.0|sector": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 100,
+   "flag_either_wrong": 100,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 100,
+   "flag_set_wrong": 100,
+   "named": 100,
+   "sl_kind": 1567,
+   "sl_kind_nw3": 1567,
+   "sl_mover": 0,
+   "used_kind": 2612,
+   "used_kind_nw3": 2612,
+   "used_mover": 0,
+   "wrong_r": 100,
+   "wrong_t": 100
+  },
+  "N40|chord_to_sweep|1.0|sweep": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 100,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 1567,
+   "sl_kind_nw3": 1567,
+   "sl_mover": 0,
+   "used_kind": 2612,
+   "used_kind_nw3": 2612,
+   "used_mover": 0,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|chord_to_sweep|1.0|tent": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 100,
+   "flag_either_wrong": 100,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 100,
+   "flag_set_wrong": 100,
+   "named": 100,
+   "sl_kind": 1567,
+   "sl_kind_nw3": 1567,
+   "sl_mover": 0,
+   "used_kind": 2612,
+   "used_kind_nw3": 2612,
+   "used_mover": 0,
+   "wrong_r": 100,
+   "wrong_t": 100
+  },
+  "N40|chord_to_tent|0.0|sector": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    100,
+    0
+   ],
+   "conf_t": [
+    0,
+    100,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 1,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 90,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1661,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|chord_to_tent|0.0|sweep": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 101,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 3869,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|chord_to_tent|0.0|tent": {
+   "batches": 100,
+   "conf_r": [
+    100,
+    0,
+    0
+   ],
+   "conf_t": [
+    100,
+    0,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    100,
+    0,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 17,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1267,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|chord_to_tent|0.25|sector": {
+   "batches": 100,
+   "conf_r": [
+    1,
+    99,
+    0
+   ],
+   "conf_t": [
+    0,
+    100,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 1,
+   "flag_rp_wrong": 0,
+   "flag_set": 89,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 546,
+   "sl_kind_nw3": 546,
+   "sl_mover": 69,
+   "used_kind": 641,
+   "used_kind_nw3": 641,
+   "used_mover": 1246,
+   "wrong_r": 1,
+   "wrong_t": 0
+  },
+  "N40|chord_to_tent|0.25|sweep": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 66,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 546,
+   "sl_kind_nw3": 546,
+   "sl_mover": 82,
+   "used_kind": 641,
+   "used_kind_nw3": 641,
+   "used_mover": 2903,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|chord_to_tent|0.25|tent": {
+   "batches": 100,
+   "conf_r": [
+    100,
+    0,
+    0
+   ],
+   "conf_t": [
+    93,
+    0,
+    7
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    99,
+    0,
+    1
+   ],
+   "drop_fixed": 6,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 1,
+   "flag_either_wrong": 7,
+   "flag_rp": 7,
+   "flag_rp_wrong": 7,
+   "flag_set": 86,
+   "flag_set_wrong": 7,
+   "named": 100,
+   "sl_kind": 546,
+   "sl_kind_nw3": 546,
+   "sl_mover": 13,
+   "used_kind": 641,
+   "used_kind_nw3": 641,
+   "used_mover": 959,
+   "wrong_r": 0,
+   "wrong_t": 7
+  },
+  "N40|chord_to_tent|0.5|sector": {
+   "batches": 100,
+   "conf_r": [
+    42,
+    58,
+    0
+   ],
+   "conf_t": [
+    3,
+    97,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 3,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 3,
+   "flag_rp": 39,
+   "flag_rp_wrong": 0,
+   "flag_set": 100,
+   "flag_set_wrong": 3,
+   "named": 100,
+   "sl_kind": 1112,
+   "sl_kind_nw3": 1112,
+   "sl_mover": 48,
+   "used_kind": 1297,
+   "used_kind_nw3": 1297,
+   "used_mover": 813,
+   "wrong_r": 42,
+   "wrong_t": 3
+  },
+  "N40|chord_to_tent|0.5|sweep": {
+   "batches": 100,
+   "conf_r": [
+    14,
+    0,
+    86
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 14,
+   "flag_rp_wrong": 0,
+   "flag_set": 100,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 1112,
+   "sl_kind_nw3": 1112,
+   "sl_mover": 51,
+   "used_kind": 1297,
+   "used_kind_nw3": 1297,
+   "used_mover": 1918,
+   "wrong_r": 14,
+   "wrong_t": 0
+  },
+  "N40|chord_to_tent|0.5|tent": {
+   "batches": 100,
+   "conf_r": [
+    100,
+    0,
+    0
+   ],
+   "conf_t": [
+    59,
+    0,
+    41
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    93,
+    0,
+    7
+   ],
+   "drop_fixed": 34,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 7,
+   "flag_either_wrong": 41,
+   "flag_rp": 41,
+   "flag_rp_wrong": 41,
+   "flag_set": 100,
+   "flag_set_wrong": 41,
+   "named": 100,
+   "sl_kind": 1112,
+   "sl_kind_nw3": 1112,
+   "sl_mover": 9,
+   "used_kind": 1297,
+   "used_kind_nw3": 1297,
+   "used_mover": 630,
+   "wrong_r": 0,
+   "wrong_t": 41
+  },
+  "N40|chord_to_tent|0.75|sector": {
+   "batches": 100,
+   "conf_r": [
+    99,
+    1,
+    0
+   ],
+   "conf_t": [
+    31,
+    53,
+    16
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    4,
+    92,
+    0
+   ],
+   "drop_fixed": 40,
+   "drop_named": 96,
+   "drop_none": 4,
+   "drop_none_wrong": 3,
+   "drop_wrong": 4,
+   "flag_either_wrong": 47,
+   "flag_rp": 68,
+   "flag_rp_wrong": 16,
+   "flag_set": 100,
+   "flag_set_wrong": 47,
+   "named": 100,
+   "sl_kind": 1699,
+   "sl_kind_nw3": 1699,
+   "sl_mover": 19,
+   "used_kind": 1959,
+   "used_kind_nw3": 1959,
+   "used_mover": 398,
+   "wrong_r": 99,
+   "wrong_t": 47
+  },
+  "N40|chord_to_tent|0.75|sweep": {
+   "batches": 100,
+   "conf_r": [
+    95,
+    0,
+    5
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 95,
+   "flag_rp_wrong": 0,
+   "flag_set": 100,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 1699,
+   "sl_kind_nw3": 1699,
+   "sl_mover": 22,
+   "used_kind": 1959,
+   "used_kind_nw3": 1959,
+   "used_mover": 963,
+   "wrong_r": 95,
+   "wrong_t": 0
+  },
+  "N40|chord_to_tent|0.75|tent": {
+   "batches": 100,
+   "conf_r": [
+    100,
+    0,
+    0
+   ],
+   "conf_t": [
+    24,
+    0,
+    76
+   ],
+   "drop_broke": 1,
+   "drop_conf": [
+    69,
+    1,
+    24
+   ],
+   "drop_fixed": 46,
+   "drop_named": 94,
+   "drop_none": 6,
+   "drop_none_wrong": 6,
+   "drop_wrong": 25,
+   "flag_either_wrong": 76,
+   "flag_rp": 76,
+   "flag_rp_wrong": 76,
+   "flag_set": 100,
+   "flag_set_wrong": 76,
+   "named": 100,
+   "sl_kind": 1699,
+   "sl_kind_nw3": 1699,
+   "sl_mover": 5,
+   "used_kind": 1959,
+   "used_kind_nw3": 1959,
+   "used_mover": 318,
+   "wrong_r": 0,
+   "wrong_t": 76
+  },
+  "N40|chord_to_tent|1.0|sector": {
+   "batches": 100,
+   "conf_r": [
+    100,
+    0,
+    0
+   ],
+   "conf_t": [
+    1,
+    0,
+    99
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    2,
+    0,
+    71
+   ],
+   "drop_fixed": 0,
+   "drop_named": 73,
+   "drop_none": 27,
+   "drop_none_wrong": 27,
+   "drop_wrong": 73,
+   "flag_either_wrong": 100,
+   "flag_rp": 99,
+   "flag_rp_wrong": 99,
+   "flag_set": 100,
+   "flag_set_wrong": 100,
+   "named": 100,
+   "sl_kind": 2222,
+   "sl_kind_nw3": 2222,
+   "sl_mover": 0,
+   "used_kind": 2584,
+   "used_kind_nw3": 2584,
+   "used_mover": 0,
+   "wrong_r": 100,
+   "wrong_t": 100
+  },
+  "N40|chord_to_tent|1.0|sweep": {
+   "batches": 100,
+   "conf_r": [
+    100,
+    0,
+    0
+   ],
+   "conf_t": [
+    1,
+    0,
+    99
+   ],
+   "drop_broke": 2,
+   "drop_conf": [
+    2,
+    0,
+    71
+   ],
+   "drop_fixed": 1,
+   "drop_named": 73,
+   "drop_none": 27,
+   "drop_none_wrong": 0,
+   "drop_wrong": 2,
+   "flag_either_wrong": 1,
+   "flag_rp": 99,
+   "flag_rp_wrong": 0,
+   "flag_set": 100,
+   "flag_set_wrong": 1,
+   "named": 100,
+   "sl_kind": 2222,
+   "sl_kind_nw3": 2222,
+   "sl_mover": 0,
+   "used_kind": 2584,
+   "used_kind_nw3": 2584,
+   "used_mover": 0,
+   "wrong_r": 100,
+   "wrong_t": 1
+  },
+  "N40|chord_to_tent|1.0|tent": {
+   "batches": 100,
+   "conf_r": [
+    100,
+    0,
+    0
+   ],
+   "conf_t": [
+    1,
+    0,
+    99
+   ],
+   "drop_broke": 1,
+   "drop_conf": [
+    2,
+    0,
+    71
+   ],
+   "drop_fixed": 2,
+   "drop_named": 73,
+   "drop_none": 27,
+   "drop_none_wrong": 27,
+   "drop_wrong": 71,
+   "flag_either_wrong": 99,
+   "flag_rp": 99,
+   "flag_rp_wrong": 99,
+   "flag_set": 100,
+   "flag_set_wrong": 99,
+   "named": 100,
+   "sl_kind": 2222,
+   "sl_kind_nw3": 2222,
+   "sl_mover": 0,
+   "used_kind": 2584,
+   "used_kind_nw3": 2584,
+   "used_mover": 0,
+   "wrong_r": 0,
+   "wrong_t": 99
+  },
+  "N40|decel|0.0|sector": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    100,
+    0
+   ],
+   "conf_t": [
+    0,
+    100,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 1,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 90,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1661,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|decel|0.0|sweep": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 101,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 3869,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|decel|0.0|tent": {
+   "batches": 100,
+   "conf_r": [
+    100,
+    0,
+    0
+   ],
+   "conf_t": [
+    100,
+    0,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    100,
+    0,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 17,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1267,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|decel|0.25|sector": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    100,
+    0
+   ],
+   "conf_t": [
+    0,
+    100,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 8,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 124,
+   "sl_kind_nw3": 124,
+   "sl_mover": 69,
+   "used_kind": 134,
+   "used_kind_nw3": 130,
+   "used_mover": 1246,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|decel|0.25|sweep": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 124,
+   "sl_kind_nw3": 124,
+   "sl_mover": 82,
+   "used_kind": 134,
+   "used_kind_nw3": 130,
+   "used_mover": 2903,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|decel|0.25|tent": {
+   "batches": 100,
+   "conf_r": [
+    99,
+    0,
+    1
+   ],
+   "conf_t": [
+    100,
+    0,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    100,
+    0,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 1,
+   "flag_rp_wrong": 0,
+   "flag_set": 3,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 124,
+   "sl_kind_nw3": 124,
+   "sl_mover": 13,
+   "used_kind": 134,
+   "used_kind_nw3": 130,
+   "used_mover": 959,
+   "wrong_r": 1,
+   "wrong_t": 0
+  },
+  "N40|decel|0.5|sector": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    100,
+    0
+   ],
+   "conf_t": [
+    0,
+    100,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 39,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 241,
+   "sl_kind_nw3": 241,
+   "sl_mover": 48,
+   "used_kind": 266,
+   "used_kind_nw3": 255,
+   "used_mover": 813,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|decel|0.5|sweep": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 11,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 241,
+   "sl_kind_nw3": 241,
+   "sl_mover": 51,
+   "used_kind": 266,
+   "used_kind_nw3": 255,
+   "used_mover": 1918,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|decel|0.5|tent": {
+   "batches": 100,
+   "conf_r": [
+    97,
+    0,
+    1
+   ],
+   "conf_t": [
+    96,
+    0,
+    2
+   ],
+   "drop_broke": 1,
+   "drop_conf": [
+    96,
+    0,
+    2
+   ],
+   "drop_fixed": 1,
+   "drop_named": 98,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 2,
+   "flag_either_wrong": 1,
+   "flag_rp": 1,
+   "flag_rp_wrong": 1,
+   "flag_set": 37,
+   "flag_set_wrong": 0,
+   "named": 98,
+   "sl_kind": 241,
+   "sl_kind_nw3": 241,
+   "sl_mover": 9,
+   "used_kind": 266,
+   "used_kind_nw3": 255,
+   "used_mover": 626,
+   "wrong_r": 1,
+   "wrong_t": 2
+  },
+  "N40|decel|0.75|sector": {
+   "batches": 100,
+   "conf_r": [
+    1,
+    99,
+    0
+   ],
+   "conf_t": [
+    0,
+    100,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    84,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 84,
+   "drop_none": 16,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 1,
+   "flag_rp_wrong": 0,
+   "flag_set": 79,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 365,
+   "sl_kind_nw3": 365,
+   "sl_mover": 19,
+   "used_kind": 399,
+   "used_kind_nw3": 385,
+   "used_mover": 398,
+   "wrong_r": 1,
+   "wrong_t": 0
+  },
+  "N40|decel|0.75|sweep": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 50,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 365,
+   "sl_kind_nw3": 365,
+   "sl_mover": 22,
+   "used_kind": 399,
+   "used_kind_nw3": 385,
+   "used_mover": 963,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|decel|0.75|tent": {
+   "batches": 100,
+   "conf_r": [
+    93,
+    3,
+    2
+   ],
+   "conf_t": [
+    90,
+    4,
+    4
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    70,
+    1,
+    1
+   ],
+   "drop_fixed": 0,
+   "drop_named": 72,
+   "drop_none": 26,
+   "drop_none_wrong": 6,
+   "drop_wrong": 2,
+   "flag_either_wrong": 8,
+   "flag_rp": 5,
+   "flag_rp_wrong": 4,
+   "flag_set": 81,
+   "flag_set_wrong": 8,
+   "named": 98,
+   "sl_kind": 365,
+   "sl_kind_nw3": 365,
+   "sl_mover": 5,
+   "used_kind": 399,
+   "used_kind_nw3": 385,
+   "used_mover": 315,
+   "wrong_r": 5,
+   "wrong_t": 8
+  },
+  "N40|decel|1.0|sector": {
+   "batches": 100,
+   "conf_r": [
+    38,
+    52,
+    2
+   ],
+   "conf_t": [
+    8,
+    62,
+    22
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 0,
+   "drop_none": 92,
+   "drop_none_wrong": 30,
+   "drop_wrong": 0,
+   "flag_either_wrong": 30,
+   "flag_rp": 32,
+   "flag_rp_wrong": 20,
+   "flag_set": 92,
+   "flag_set_wrong": 30,
+   "named": 92,
+   "sl_kind": 473,
+   "sl_kind_nw3": 473,
+   "sl_mover": 0,
+   "used_kind": 522,
+   "used_kind_nw3": 503,
+   "used_mover": 0,
+   "wrong_r": 40,
+   "wrong_t": 30
+  },
+  "N40|decel|1.0|sweep": {
+   "batches": 100,
+   "conf_r": [
+    38,
+    52,
+    2
+   ],
+   "conf_t": [
+    8,
+    62,
+    22
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 0,
+   "drop_none": 92,
+   "drop_none_wrong": 70,
+   "drop_wrong": 0,
+   "flag_either_wrong": 70,
+   "flag_rp": 32,
+   "flag_rp_wrong": 12,
+   "flag_set": 92,
+   "flag_set_wrong": 70,
+   "named": 92,
+   "sl_kind": 473,
+   "sl_kind_nw3": 473,
+   "sl_mover": 0,
+   "used_kind": 522,
+   "used_kind_nw3": 503,
+   "used_mover": 0,
+   "wrong_r": 90,
+   "wrong_t": 70
+  },
+  "N40|decel|1.0|tent": {
+   "batches": 100,
+   "conf_r": [
+    38,
+    52,
+    2
+   ],
+   "conf_t": [
+    8,
+    62,
+    22
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 0,
+   "drop_none": 92,
+   "drop_none_wrong": 84,
+   "drop_wrong": 0,
+   "flag_either_wrong": 84,
+   "flag_rp": 32,
+   "flag_rp_wrong": 32,
+   "flag_set": 92,
+   "flag_set_wrong": 84,
+   "named": 92,
+   "sl_kind": 473,
+   "sl_kind_nw3": 473,
+   "sl_mover": 0,
+   "used_kind": 522,
+   "used_kind_nw3": 503,
+   "used_mover": 0,
+   "wrong_r": 54,
+   "wrong_t": 84
+  },
+  "N40|route_random|0.0|sector": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    100,
+    0
+   ],
+   "conf_t": [
+    0,
+    100,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 1,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 90,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1661,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|route_random|0.0|sweep": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 101,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 3869,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|route_random|0.0|tent": {
+   "batches": 100,
+   "conf_r": [
+    100,
+    0,
+    0
+   ],
+   "conf_t": [
+    100,
+    0,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    100,
+    0,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 17,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1267,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|route_random|0.25|sector": {
+   "batches": 100,
+   "conf_r": [
+    9,
+    91,
+    0
+   ],
+   "conf_t": [
+    0,
+    99,
+    1
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 1,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 1,
+   "flag_rp": 9,
+   "flag_rp_wrong": 1,
+   "flag_set": 68,
+   "flag_set_wrong": 1,
+   "named": 100,
+   "sl_kind": 405,
+   "sl_kind_nw3": 404,
+   "sl_mover": 69,
+   "used_kind": 578,
+   "used_kind_nw3": 576,
+   "used_mover": 1246,
+   "wrong_r": 9,
+   "wrong_t": 1
+  },
+  "N40|route_random|0.25|sweep": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 34,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 405,
+   "sl_kind_nw3": 404,
+   "sl_mover": 82,
+   "used_kind": 578,
+   "used_kind_nw3": 576,
+   "used_mover": 2903,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|route_random|0.25|tent": {
+   "batches": 100,
+   "conf_r": [
+    86,
+    1,
+    13
+   ],
+   "conf_t": [
+    46,
+    5,
+    49
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    91,
+    2,
+    7
+   ],
+   "drop_fixed": 45,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 9,
+   "flag_either_wrong": 51,
+   "flag_rp": 40,
+   "flag_rp_wrong": 40,
+   "flag_set": 61,
+   "flag_set_wrong": 39,
+   "named": 100,
+   "sl_kind": 405,
+   "sl_kind_nw3": 404,
+   "sl_mover": 13,
+   "used_kind": 578,
+   "used_kind_nw3": 576,
+   "used_mover": 959,
+   "wrong_r": 14,
+   "wrong_t": 54
+  },
+  "N40|route_random|0.5|sector": {
+   "batches": 100,
+   "conf_r": [
+    56,
+    44,
+    0
+   ],
+   "conf_t": [
+    3,
+    82,
+    15
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    1,
+    99,
+    0
+   ],
+   "drop_fixed": 17,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 1,
+   "flag_either_wrong": 18,
+   "flag_rp": 53,
+   "flag_rp_wrong": 15,
+   "flag_set": 100,
+   "flag_set_wrong": 18,
+   "named": 100,
+   "sl_kind": 820,
+   "sl_kind_nw3": 819,
+   "sl_mover": 48,
+   "used_kind": 1166,
+   "used_kind_nw3": 1163,
+   "used_mover": 813,
+   "wrong_r": 56,
+   "wrong_t": 18
+  },
+  "N40|route_random|0.5|sweep": {
+   "batches": 100,
+   "conf_r": [
+    15,
+    0,
+    85
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 1,
+   "drop_conf": [
+    1,
+    0,
+    99
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 1,
+   "flag_either_wrong": 0,
+   "flag_rp": 15,
+   "flag_rp_wrong": 0,
+   "flag_set": 94,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 820,
+   "sl_kind_nw3": 819,
+   "sl_mover": 51,
+   "used_kind": 1166,
+   "used_kind_nw3": 1163,
+   "used_mover": 1918,
+   "wrong_r": 15,
+   "wrong_t": 0
+  },
+  "N40|route_random|0.5|tent": {
+   "batches": 100,
+   "conf_r": [
+    86,
+    1,
+    13
+   ],
+   "conf_t": [
+    16,
+    10,
+    74
+   ],
+   "drop_broke": 5,
+   "drop_conf": [
+    69,
+    16,
+    15
+   ],
+   "drop_fixed": 58,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 31,
+   "flag_either_wrong": 84,
+   "flag_rp": 70,
+   "flag_rp_wrong": 70,
+   "flag_set": 100,
+   "flag_set_wrong": 84,
+   "named": 100,
+   "sl_kind": 820,
+   "sl_kind_nw3": 819,
+   "sl_mover": 9,
+   "used_kind": 1166,
+   "used_kind_nw3": 1163,
+   "used_mover": 630,
+   "wrong_r": 14,
+   "wrong_t": 84
+  },
+  "N40|route_random|0.75|sector": {
+   "batches": 100,
+   "conf_r": [
+    93,
+    7,
+    0
+   ],
+   "conf_t": [
+    3,
+    44,
+    53
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    12,
+    86,
+    2
+   ],
+   "drop_fixed": 42,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 14,
+   "flag_either_wrong": 56,
+   "flag_rp": 90,
+   "flag_rp_wrong": 53,
+   "flag_set": 100,
+   "flag_set_wrong": 56,
+   "named": 100,
+   "sl_kind": 1222,
+   "sl_kind_nw3": 1221,
+   "sl_mover": 19,
+   "used_kind": 1740,
+   "used_kind_nw3": 1732,
+   "used_mover": 398,
+   "wrong_r": 93,
+   "wrong_t": 56
+  },
+  "N40|route_random|0.75|sweep": {
+   "batches": 100,
+   "conf_r": [
+    56,
+    0,
+    44
+   ],
+   "conf_t": [
+    0,
+    1,
+    99
+   ],
+   "drop_broke": 7,
+   "drop_conf": [
+    8,
+    0,
+    92
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 8,
+   "flag_either_wrong": 1,
+   "flag_rp": 56,
+   "flag_rp_wrong": 1,
+   "flag_set": 100,
+   "flag_set_wrong": 1,
+   "named": 100,
+   "sl_kind": 1222,
+   "sl_kind_nw3": 1221,
+   "sl_mover": 22,
+   "used_kind": 1740,
+   "used_kind_nw3": 1732,
+   "used_mover": 963,
+   "wrong_r": 56,
+   "wrong_t": 1
+  },
+  "N40|route_random|0.75|tent": {
+   "batches": 100,
+   "conf_r": [
+    88,
+    1,
+    11
+   ],
+   "conf_t": [
+    5,
+    10,
+    85
+   ],
+   "drop_broke": 1,
+   "drop_conf": [
+    52,
+    28,
+    20
+   ],
+   "drop_fixed": 48,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 48,
+   "flag_either_wrong": 95,
+   "flag_rp": 83,
+   "flag_rp_wrong": 83,
+   "flag_set": 100,
+   "flag_set_wrong": 95,
+   "named": 100,
+   "sl_kind": 1222,
+   "sl_kind_nw3": 1221,
+   "sl_mover": 5,
+   "used_kind": 1740,
+   "used_kind_nw3": 1732,
+   "used_mover": 318,
+   "wrong_r": 12,
+   "wrong_t": 95
+  },
+  "N40|route_random|1.0|sector": {
+   "batches": 100,
+   "conf_r": [
+    88,
+    0,
+    12
+   ],
+   "conf_t": [
+    0,
+    11,
+    89
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    33,
+    47,
+    18
+   ],
+   "drop_fixed": 36,
+   "drop_named": 98,
+   "drop_none": 2,
+   "drop_none_wrong": 2,
+   "drop_wrong": 51,
+   "flag_either_wrong": 89,
+   "flag_rp": 88,
+   "flag_rp_wrong": 77,
+   "flag_set": 100,
+   "flag_set_wrong": 89,
+   "named": 100,
+   "sl_kind": 1624,
+   "sl_kind_nw3": 1623,
+   "sl_mover": 0,
+   "used_kind": 2297,
+   "used_kind_nw3": 2287,
+   "used_mover": 0,
+   "wrong_r": 100,
+   "wrong_t": 89
+  },
+  "N40|route_random|1.0|sweep": {
+   "batches": 100,
+   "conf_r": [
+    88,
+    0,
+    12
+   ],
+   "conf_t": [
+    0,
+    11,
+    89
+   ],
+   "drop_broke": 69,
+   "drop_conf": [
+    33,
+    47,
+    18
+   ],
+   "drop_fixed": 0,
+   "drop_named": 98,
+   "drop_none": 2,
+   "drop_none_wrong": 0,
+   "drop_wrong": 80,
+   "flag_either_wrong": 11,
+   "flag_rp": 88,
+   "flag_rp_wrong": 11,
+   "flag_set": 100,
+   "flag_set_wrong": 11,
+   "named": 100,
+   "sl_kind": 1624,
+   "sl_kind_nw3": 1623,
+   "sl_mover": 0,
+   "used_kind": 2297,
+   "used_kind_nw3": 2287,
+   "used_mover": 0,
+   "wrong_r": 88,
+   "wrong_t": 11
+  },
+  "N40|route_random|1.0|tent": {
+   "batches": 100,
+   "conf_r": [
+    88,
+    0,
+    12
+   ],
+   "conf_t": [
+    0,
+    11,
+    89
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    33,
+    47,
+    18
+   ],
+   "drop_fixed": 33,
+   "drop_named": 98,
+   "drop_none": 2,
+   "drop_none_wrong": 2,
+   "drop_wrong": 65,
+   "flag_either_wrong": 100,
+   "flag_rp": 88,
+   "flag_rp_wrong": 88,
+   "flag_set": 100,
+   "flag_set_wrong": 100,
+   "named": 100,
+   "sl_kind": 1624,
+   "sl_kind_nw3": 1623,
+   "sl_mover": 0,
+   "used_kind": 2297,
+   "used_kind_nw3": 2287,
+   "used_mover": 0,
+   "wrong_r": 12,
+   "wrong_t": 100
+  },
+  "N40|route_to_sector|0.0|sector": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    100,
+    0
+   ],
+   "conf_t": [
+    0,
+    100,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 1,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 90,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1661,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|route_to_sector|0.0|sweep": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 101,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 3869,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|route_to_sector|0.0|tent": {
+   "batches": 100,
+   "conf_r": [
+    100,
+    0,
+    0
+   ],
+   "conf_t": [
+    100,
+    0,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    100,
+    0,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 17,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1267,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|route_to_sector|0.25|sector": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    100,
+    0
+   ],
+   "conf_t": [
+    0,
+    100,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 27,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 233,
+   "sl_kind_nw3": 233,
+   "sl_mover": 69,
+   "used_kind": 496,
+   "used_kind_nw3": 496,
+   "used_mover": 1246,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|route_to_sector|0.25|sweep": {
+   "batches": 100,
+   "conf_r": [
+    10,
+    0,
+    90
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 10,
+   "flag_rp_wrong": 0,
+   "flag_set": 11,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 233,
+   "sl_kind_nw3": 233,
+   "sl_mover": 82,
+   "used_kind": 496,
+   "used_kind_nw3": 496,
+   "used_mover": 2903,
+   "wrong_r": 10,
+   "wrong_t": 0
+  },
+  "N40|route_to_sector|0.25|tent": {
+   "batches": 100,
+   "conf_r": [
+    70,
+    30,
+    0
+   ],
+   "conf_t": [
+    63,
+    37,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    82,
+    18,
+    0
+   ],
+   "drop_fixed": 19,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 18,
+   "flag_either_wrong": 13,
+   "flag_rp": 7,
+   "flag_rp_wrong": 7,
+   "flag_set": 19,
+   "flag_set_wrong": 9,
+   "named": 100,
+   "sl_kind": 233,
+   "sl_kind_nw3": 233,
+   "sl_mover": 13,
+   "used_kind": 496,
+   "used_kind_nw3": 496,
+   "used_mover": 959,
+   "wrong_r": 30,
+   "wrong_t": 37
+  },
+  "N40|route_to_sector|0.5|sector": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    100,
+    0
+   ],
+   "conf_t": [
+    0,
+    100,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 67,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 469,
+   "sl_kind_nw3": 469,
+   "sl_mover": 48,
+   "used_kind": 1008,
+   "used_kind_nw3": 1008,
+   "used_mover": 813,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|route_to_sector|0.5|sweep": {
+   "batches": 100,
+   "conf_r": [
+    92,
+    0,
+    8
+   ],
+   "conf_t": [
+    15,
+    0,
+    85
+   ],
+   "drop_broke": 1,
+   "drop_conf": [
+    11,
+    0,
+    89
+   ],
+   "drop_fixed": 5,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 11,
+   "flag_either_wrong": 8,
+   "flag_rp": 77,
+   "flag_rp_wrong": 0,
+   "flag_set": 49,
+   "flag_set_wrong": 8,
+   "named": 100,
+   "sl_kind": 469,
+   "sl_kind_nw3": 469,
+   "sl_mover": 51,
+   "used_kind": 1008,
+   "used_kind_nw3": 1008,
+   "used_mover": 1918,
+   "wrong_r": 92,
+   "wrong_t": 15
+  },
+  "N40|route_to_sector|0.5|tent": {
+   "batches": 100,
+   "conf_r": [
+    6,
+    94,
+    0
+   ],
+   "conf_t": [
+    5,
+    95,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    22,
+    78,
+    0
+   ],
+   "drop_fixed": 17,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 78,
+   "flag_either_wrong": 62,
+   "flag_rp": 1,
+   "flag_rp_wrong": 1,
+   "flag_set": 66,
+   "flag_set_wrong": 62,
+   "named": 100,
+   "sl_kind": 469,
+   "sl_kind_nw3": 469,
+   "sl_mover": 9,
+   "used_kind": 1008,
+   "used_kind_nw3": 1008,
+   "used_mover": 630,
+   "wrong_r": 94,
+   "wrong_t": 95
+  },
+  "N40|route_to_sector|0.75|sector": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    100,
+    0
+   ],
+   "conf_t": [
+    0,
+    100,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 93,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 712,
+   "sl_kind_nw3": 712,
+   "sl_mover": 19,
+   "used_kind": 1495,
+   "used_kind_nw3": 1495,
+   "used_mover": 398,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|route_to_sector|0.75|sweep": {
+   "batches": 100,
+   "conf_r": [
+    83,
+    17,
+    0
+   ],
+   "conf_t": [
+    40,
+    52,
+    8
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    54,
+    22,
+    24
+   ],
+   "drop_fixed": 16,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 76,
+   "flag_either_wrong": 86,
+   "flag_rp": 43,
+   "flag_rp_wrong": 35,
+   "flag_set": 90,
+   "flag_set_wrong": 83,
+   "named": 100,
+   "sl_kind": 712,
+   "sl_kind_nw3": 712,
+   "sl_mover": 22,
+   "used_kind": 1495,
+   "used_kind_nw3": 1495,
+   "used_mover": 963,
+   "wrong_r": 100,
+   "wrong_t": 92
+  },
+  "N40|route_to_sector|0.75|tent": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    100,
+    0
+   ],
+   "conf_t": [
+    0,
+    100,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    4,
+    96,
+    0
+   ],
+   "drop_fixed": 4,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 96,
+   "flag_either_wrong": 93,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 93,
+   "flag_set_wrong": 93,
+   "named": 100,
+   "sl_kind": 712,
+   "sl_kind_nw3": 712,
+   "sl_mover": 5,
+   "used_kind": 1495,
+   "used_kind_nw3": 1495,
+   "used_mover": 318,
+   "wrong_r": 100,
+   "wrong_t": 100
+  },
+  "N40|route_to_sector|1.0|sector": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    100,
+    0
+   ],
+   "conf_t": [
+    0,
+    100,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 99,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 936,
+   "sl_kind_nw3": 936,
+   "sl_mover": 0,
+   "used_kind": 1988,
+   "used_kind_nw3": 1988,
+   "used_mover": 0,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|route_to_sector|1.0|sweep": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    100,
+    0
+   ],
+   "conf_t": [
+    0,
+    100,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 100,
+   "flag_either_wrong": 99,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 99,
+   "flag_set_wrong": 99,
+   "named": 100,
+   "sl_kind": 936,
+   "sl_kind_nw3": 936,
+   "sl_mover": 0,
+   "used_kind": 1988,
+   "used_kind_nw3": 1988,
+   "used_mover": 0,
+   "wrong_r": 100,
+   "wrong_t": 100
+  },
+  "N40|route_to_sector|1.0|tent": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    100,
+    0
+   ],
+   "conf_t": [
+    0,
+    100,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 100,
+   "flag_either_wrong": 99,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 99,
+   "flag_set_wrong": 99,
+   "named": 100,
+   "sl_kind": 936,
+   "sl_kind_nw3": 936,
+   "sl_mover": 0,
+   "used_kind": 1988,
+   "used_kind_nw3": 1988,
+   "used_mover": 0,
+   "wrong_r": 100,
+   "wrong_t": 100
+  },
+  "N40|route_to_sweep|0.0|sector": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    100,
+    0
+   ],
+   "conf_t": [
+    0,
+    100,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 1,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 90,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1661,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|route_to_sweep|0.0|sweep": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 101,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 3869,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|route_to_sweep|0.0|tent": {
+   "batches": 100,
+   "conf_r": [
+    100,
+    0,
+    0
+   ],
+   "conf_t": [
+    100,
+    0,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    100,
+    0,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 17,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1267,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|route_to_sweep|0.25|sector": {
+   "batches": 100,
+   "conf_r": [
+    71,
+    29,
+    0
+   ],
+   "conf_t": [
+    2,
+    82,
+    16
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    1,
+    99,
+    0
+   ],
+   "drop_fixed": 17,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 1,
+   "flag_either_wrong": 17,
+   "flag_rp": 69,
+   "flag_rp_wrong": 16,
+   "flag_set": 94,
+   "flag_set_wrong": 15,
+   "named": 100,
+   "sl_kind": 627,
+   "sl_kind_nw3": 626,
+   "sl_mover": 69,
+   "used_kind": 824,
+   "used_kind_nw3": 816,
+   "used_mover": 1246,
+   "wrong_r": 71,
+   "wrong_t": 18
+  },
+  "N40|route_to_sweep|0.25|sweep": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 77,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 627,
+   "sl_kind_nw3": 626,
+   "sl_mover": 82,
+   "used_kind": 824,
+   "used_kind_nw3": 816,
+   "used_mover": 2903,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|route_to_sweep|0.25|tent": {
+   "batches": 100,
+   "conf_r": [
+    19,
+    0,
+    81
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    64,
+    0,
+    36
+   ],
+   "drop_fixed": 64,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 36,
+   "flag_either_wrong": 97,
+   "flag_rp": 19,
+   "flag_rp_wrong": 19,
+   "flag_set": 97,
+   "flag_set_wrong": 97,
+   "named": 100,
+   "sl_kind": 627,
+   "sl_kind_nw3": 626,
+   "sl_mover": 13,
+   "used_kind": 824,
+   "used_kind_nw3": 816,
+   "used_mover": 959,
+   "wrong_r": 81,
+   "wrong_t": 100
+  },
+  "N40|route_to_sweep|0.5|sector": {
+   "batches": 100,
+   "conf_r": [
+    90,
+    0,
+    10
+   ],
+   "conf_t": [
+    0,
+    5,
+    95
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    13,
+    73,
+    14
+   ],
+   "drop_fixed": 68,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 27,
+   "flag_either_wrong": 95,
+   "flag_rp": 90,
+   "flag_rp_wrong": 85,
+   "flag_set": 100,
+   "flag_set_wrong": 95,
+   "named": 100,
+   "sl_kind": 1271,
+   "sl_kind_nw3": 1270,
+   "sl_mover": 48,
+   "used_kind": 1658,
+   "used_kind_nw3": 1646,
+   "used_mover": 813,
+   "wrong_r": 100,
+   "wrong_t": 95
+  },
+  "N40|route_to_sweep|0.5|sweep": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 100,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 1271,
+   "sl_kind_nw3": 1270,
+   "sl_mover": 51,
+   "used_kind": 1658,
+   "used_kind_nw3": 1646,
+   "used_mover": 1918,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|route_to_sweep|0.5|tent": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    18,
+    0,
+    82
+   ],
+   "drop_fixed": 18,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 82,
+   "flag_either_wrong": 100,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 100,
+   "flag_set_wrong": 100,
+   "named": 100,
+   "sl_kind": 1271,
+   "sl_kind_nw3": 1270,
+   "sl_mover": 9,
+   "used_kind": 1658,
+   "used_kind_nw3": 1646,
+   "used_mover": 630,
+   "wrong_r": 100,
+   "wrong_t": 100
+  },
+  "N40|route_to_sweep|0.75|sector": {
+   "batches": 100,
+   "conf_r": [
+    18,
+    0,
+    82
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    18,
+    14,
+    68
+   ],
+   "drop_fixed": 14,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 86,
+   "flag_either_wrong": 100,
+   "flag_rp": 18,
+   "flag_rp_wrong": 18,
+   "flag_set": 100,
+   "flag_set_wrong": 100,
+   "named": 100,
+   "sl_kind": 1902,
+   "sl_kind_nw3": 1900,
+   "sl_mover": 19,
+   "used_kind": 2481,
+   "used_kind_nw3": 2457,
+   "used_mover": 398,
+   "wrong_r": 100,
+   "wrong_t": 100
+  },
+  "N40|route_to_sweep|0.75|sweep": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 100,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 1902,
+   "sl_kind_nw3": 1900,
+   "sl_mover": 22,
+   "used_kind": 2481,
+   "used_kind_nw3": 2457,
+   "used_mover": 963,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|route_to_sweep|0.75|tent": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    3,
+    0,
+    97
+   ],
+   "drop_fixed": 3,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 97,
+   "flag_either_wrong": 100,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 100,
+   "flag_set_wrong": 100,
+   "named": 100,
+   "sl_kind": 1902,
+   "sl_kind_nw3": 1900,
+   "sl_mover": 5,
+   "used_kind": 2481,
+   "used_kind_nw3": 2457,
+   "used_mover": 318,
+   "wrong_r": 100,
+   "wrong_t": 100
+  },
+  "N40|route_to_sweep|1.0|sector": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 100,
+   "flag_either_wrong": 100,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 100,
+   "flag_set_wrong": 100,
+   "named": 100,
+   "sl_kind": 2527,
+   "sl_kind_nw3": 2525,
+   "sl_mover": 0,
+   "used_kind": 3305,
+   "used_kind_nw3": 3273,
+   "used_mover": 0,
+   "wrong_r": 100,
+   "wrong_t": 100
+  },
+  "N40|route_to_sweep|1.0|sweep": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 100,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 2527,
+   "sl_kind_nw3": 2525,
+   "sl_mover": 0,
+   "used_kind": 3305,
+   "used_kind_nw3": 3273,
+   "used_mover": 0,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|route_to_sweep|1.0|tent": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 100,
+   "flag_either_wrong": 100,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 100,
+   "flag_set_wrong": 100,
+   "named": 100,
+   "sl_kind": 2527,
+   "sl_kind_nw3": 2525,
+   "sl_mover": 0,
+   "used_kind": 3305,
+   "used_kind_nw3": 3273,
+   "used_mover": 0,
+   "wrong_r": 100,
+   "wrong_t": 100
+  },
+  "N40|route_to_tent|0.0|sector": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    100,
+    0
+   ],
+   "conf_t": [
+    0,
+    100,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 1,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 90,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1661,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|route_to_tent|0.0|sweep": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 101,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 3869,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|route_to_tent|0.0|tent": {
+   "batches": 100,
+   "conf_r": [
+    100,
+    0,
+    0
+   ],
+   "conf_t": [
+    100,
+    0,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    100,
+    0,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 0,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 0,
+   "sl_kind_nw3": 0,
+   "sl_mover": 17,
+   "used_kind": 0,
+   "used_kind_nw3": 0,
+   "used_mover": 1267,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|route_to_tent|0.25|sector": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    100,
+    0
+   ],
+   "conf_t": [
+    0,
+    100,
+    0
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 56,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 352,
+   "sl_kind_nw3": 352,
+   "sl_mover": 69,
+   "used_kind": 410,
+   "used_kind_nw3": 410,
+   "used_mover": 1246,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|route_to_tent|0.25|sweep": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 25,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 352,
+   "sl_kind_nw3": 352,
+   "sl_mover": 82,
+   "used_kind": 410,
+   "used_kind_nw3": 410,
+   "used_mover": 2903,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|route_to_tent|0.25|tent": {
+   "batches": 100,
+   "conf_r": [
+    100,
+    0,
+    0
+   ],
+   "conf_t": [
+    95,
+    0,
+    5
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    100,
+    0,
+    0
+   ],
+   "drop_fixed": 5,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 5,
+   "flag_rp": 5,
+   "flag_rp_wrong": 5,
+   "flag_set": 51,
+   "flag_set_wrong": 3,
+   "named": 100,
+   "sl_kind": 352,
+   "sl_kind_nw3": 352,
+   "sl_mover": 13,
+   "used_kind": 410,
+   "used_kind_nw3": 410,
+   "used_mover": 959,
+   "wrong_r": 0,
+   "wrong_t": 5
+  },
+  "N40|route_to_tent|0.5|sector": {
+   "batches": 100,
+   "conf_r": [
+    13,
+    87,
+    0
+   ],
+   "conf_t": [
+    1,
+    98,
+    1
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    100,
+    0
+   ],
+   "drop_fixed": 2,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 2,
+   "flag_rp": 12,
+   "flag_rp_wrong": 1,
+   "flag_set": 98,
+   "flag_set_wrong": 2,
+   "named": 100,
+   "sl_kind": 704,
+   "sl_kind_nw3": 704,
+   "sl_mover": 48,
+   "used_kind": 816,
+   "used_kind_nw3": 816,
+   "used_mover": 813,
+   "wrong_r": 13,
+   "wrong_t": 2
+  },
+  "N40|route_to_tent|0.5|sweep": {
+   "batches": 100,
+   "conf_r": [
+    0,
+    0,
+    100
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    0,
+    0,
+    100
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 0,
+   "flag_rp": 0,
+   "flag_rp_wrong": 0,
+   "flag_set": 88,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 704,
+   "sl_kind_nw3": 704,
+   "sl_mover": 51,
+   "used_kind": 816,
+   "used_kind_nw3": 816,
+   "used_mover": 1918,
+   "wrong_r": 0,
+   "wrong_t": 0
+  },
+  "N40|route_to_tent|0.5|tent": {
+   "batches": 100,
+   "conf_r": [
+    100,
+    0,
+    0
+   ],
+   "conf_t": [
+    77,
+    0,
+    23
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    99,
+    0,
+    0
+   ],
+   "drop_fixed": 23,
+   "drop_named": 99,
+   "drop_none": 1,
+   "drop_none_wrong": 0,
+   "drop_wrong": 0,
+   "flag_either_wrong": 23,
+   "flag_rp": 23,
+   "flag_rp_wrong": 23,
+   "flag_set": 98,
+   "flag_set_wrong": 23,
+   "named": 100,
+   "sl_kind": 704,
+   "sl_kind_nw3": 704,
+   "sl_mover": 9,
+   "used_kind": 816,
+   "used_kind_nw3": 816,
+   "used_mover": 630,
+   "wrong_r": 0,
+   "wrong_t": 23
+  },
+  "N40|route_to_tent|0.75|sector": {
+   "batches": 100,
+   "conf_r": [
+    73,
+    27,
+    0
+   ],
+   "conf_t": [
+    21,
+    73,
+    6
+   ],
+   "drop_broke": 1,
+   "drop_conf": [
+    14,
+    78,
+    0
+   ],
+   "drop_fixed": 11,
+   "drop_named": 92,
+   "drop_none": 8,
+   "drop_none_wrong": 3,
+   "drop_wrong": 14,
+   "flag_either_wrong": 27,
+   "flag_rp": 52,
+   "flag_rp_wrong": 6,
+   "flag_set": 100,
+   "flag_set_wrong": 27,
+   "named": 100,
+   "sl_kind": 1037,
+   "sl_kind_nw3": 1037,
+   "sl_mover": 19,
+   "used_kind": 1200,
+   "used_kind_nw3": 1200,
+   "used_mover": 398,
+   "wrong_r": 73,
+   "wrong_t": 27
+  },
+  "N40|route_to_tent|0.75|sweep": {
+   "batches": 100,
+   "conf_r": [
+    23,
+    0,
+    77
+   ],
+   "conf_t": [
+    0,
+    0,
+    100
+   ],
+   "drop_broke": 3,
+   "drop_conf": [
+    3,
+    0,
+    97
+   ],
+   "drop_fixed": 0,
+   "drop_named": 100,
+   "drop_none": 0,
+   "drop_none_wrong": 0,
+   "drop_wrong": 3,
+   "flag_either_wrong": 0,
+   "flag_rp": 23,
+   "flag_rp_wrong": 0,
+   "flag_set": 100,
+   "flag_set_wrong": 0,
+   "named": 100,
+   "sl_kind": 1037,
+   "sl_kind_nw3": 1037,
+   "sl_mover": 22,
+   "used_kind": 1200,
+   "used_kind_nw3": 1200,
+   "used_mover": 963,
+   "wrong_r": 23,
+   "wrong_t": 0
+  },
+  "N40|route_to_tent|0.75|tent": {
+   "batches": 100,
+   "conf_r": [
+    100,
+    0,
+    0
+   ],
+   "conf_t": [
+    40,
+    0,
+    60
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    84,
+    0,
+    0
+   ],
+   "drop_fixed": 46,
+   "drop_named": 84,
+   "drop_none": 16,
+   "drop_none_wrong": 14,
+   "drop_wrong": 0,
+   "flag_either_wrong": 60,
+   "flag_rp": 60,
+   "flag_rp_wrong": 60,
+   "flag_set": 100,
+   "flag_set_wrong": 60,
+   "named": 100,
+   "sl_kind": 1037,
+   "sl_kind_nw3": 1037,
+   "sl_mover": 5,
+   "used_kind": 1200,
+   "used_kind_nw3": 1200,
+   "used_mover": 318,
+   "wrong_r": 0,
+   "wrong_t": 60
+  },
+  "N40|route_to_tent|1.0|sector": {
+   "batches": 100,
+   "conf_r": [
+    100,
+    0,
+    0
+   ],
+   "conf_t": [
+    20,
+    0,
+    80
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    32,
+    1,
+    0
+   ],
+   "drop_fixed": 1,
+   "drop_named": 33,
+   "drop_none": 67,
+   "drop_none_wrong": 67,
+   "drop_wrong": 32,
+   "flag_either_wrong": 100,
+   "flag_rp": 80,
+   "flag_rp_wrong": 80,
+   "flag_set": 100,
+   "flag_set_wrong": 100,
+   "named": 100,
+   "sl_kind": 1380,
+   "sl_kind_nw3": 1380,
+   "sl_mover": 0,
+   "used_kind": 1581,
+   "used_kind_nw3": 1581,
+   "used_mover": 0,
+   "wrong_r": 100,
+   "wrong_t": 100
+  },
+  "N40|route_to_tent|1.0|sweep": {
+   "batches": 100,
+   "conf_r": [
+    100,
+    0,
+    0
+   ],
+   "conf_t": [
+    20,
+    0,
+    80
+   ],
+   "drop_broke": 21,
+   "drop_conf": [
+    32,
+    1,
+    0
+   ],
+   "drop_fixed": 0,
+   "drop_named": 33,
+   "drop_none": 67,
+   "drop_none_wrong": 8,
+   "drop_wrong": 33,
+   "flag_either_wrong": 20,
+   "flag_rp": 80,
+   "flag_rp_wrong": 0,
+   "flag_set": 100,
+   "flag_set_wrong": 20,
+   "named": 100,
+   "sl_kind": 1380,
+   "sl_kind_nw3": 1380,
+   "sl_mover": 0,
+   "used_kind": 1581,
+   "used_kind_nw3": 1581,
+   "used_mover": 0,
+   "wrong_r": 100,
+   "wrong_t": 20
+  },
+  "N40|route_to_tent|1.0|tent": {
+   "batches": 100,
+   "conf_r": [
+    100,
+    0,
+    0
+   ],
+   "conf_t": [
+    20,
+    0,
+    80
+   ],
+   "drop_broke": 0,
+   "drop_conf": [
+    32,
+    1,
+    0
+   ],
+   "drop_fixed": 20,
+   "drop_named": 33,
+   "drop_none": 67,
+   "drop_none_wrong": 59,
+   "drop_wrong": 1,
+   "flag_either_wrong": 80,
+   "flag_rp": 80,
+   "flag_rp_wrong": 80,
+   "flag_set": 100,
+   "flag_set_wrong": 80,
+   "named": 100,
+   "sl_kind": 1380,
+   "sl_kind_nw3": 1380,
+   "sl_mover": 0,
+   "used_kind": 1581,
+   "used_kind_nw3": 1581,
+   "used_mover": 0,
+   "wrong_r": 0,
+   "wrong_t": 80
+  }
+ },
+ "overall": false,
+ "preamble": [
+  "settler76 (tracker #76) mode run; HEAD be17e63be708ca6ea913b9bf7c1e90a0dc8c597f; predictions.md sha256 2d6af171a4d1622f5b951aa7d2df72b3d7d8128a66a3a832e48e9bc259f8bc85; predictions last committed: be17e63be708ca6ea913b9bf7c1e90a0dc8c597f 2026-10-27T19:50:13-05:00; cwd /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/run76-empty",
+  "interpreter /Library/Developer/CommandLineTools/usr/bin/python3 3.9.6; this file blob 640c9795fb425b984e25216de320470b060d1588; TAU_B 16.769278727174427 TAU_C 3.820551696331936",
+  "  input records/runs/20261027-mixed-populations/mixed74.py blob b297c4d9e4af06fa4ba872f4caddce60eb0f0f02",
+  "  input records/runs/20261027-mixed-populations/results74.json blob c491db55cde4429a904af93e189746a8b0645f79",
+  "  input records/runs/20261027-real-motion-scope-v2/pilot64.py blob e63ac53fca35d00d8c75af62c1854eb3eb9af78c",
+  "  input records/runs/20261027-own-target-pilot/own_target_pilot.py blob ba380d1b36597c4e6c73a0b846aa758fb7513206",
+  "  input records/runs/20261027-real-motion-scope-v2/results.json blob 2f6b2f629a0a0d5babb4ee0900243fdc6183c8a7",
+  "  input records/runs/20261027-real-motion-scope/timescale_check.py blob c41f3545b27d62b52f97290bc51b33a611c6f227",
+  "  input records/runs/20261027-real-motion-scope/timescale_check_v2.py blob 28691f0bb1d4f8a00da7df15c26862e8ad62b0e3",
+  "  input records/runs/20261027-real-motion-scope/timescale_check_v4.py blob fd4496149fce70a0eb6b466e3c87baa76384e7bc",
+  "  input records/runs/20261024-ident-protocol/lik.py blob c94086e7cf8a2196a26cf44cfcc3c88862ce0fd0",
+  "  package/src/obelisk/flow.py blob e95d53385ea6eb571e0125c9be2942e166bf2432",
+  "  package/src/obelisk/regions.py blob 6fff659ebe704bba39d8c3894413a87f3fdc4867",
+  "  package/src/obelisk/polar.py blob d218bc27c52077b4583e5d2f60982eb0e2dce29e",
+  "  package/src/obelisk/cells.py blob d38ca69ad3b97061ff13a48ad431b359b4fdc794",
+  "  package/src/obelisk/geometry.py blob bfa15e79a74705b54721d3e7c8393cfcbe3d05da",
+  "  package/src/obelisk/worlds/flow_world.py blob f2e499c779e52bb0fc5468ef9b4da5a608c118cf",
+  "  obelisk.flow resolves to /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/package/src/obelisk/flow.py",
+  "  sector cache /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/records/runs/20261027-ident-test-v5/work/sector_cache.json git hash-object 5ec09901ab5199ccddd8946c2c515a40c839dfb9",
+  "  uncommitted in the inputs and the run folder: ?? records/runs/20261027-settler-test/run-output.txt; ?? records/runs/20261027-settler-test/start-time.txt; ?? records/runs/20261027-settler-test/time-head.tmp; ?? records/runs/20261027-settler-test/time-stderr.tmp"
+ ],
+ "selftests": [
+  "  separation self-test: flags every batch, pure movers too: no (required no)",
+  "  separation self-test: flags nothing: no (required no)",
+  "  separation self-test: flags the mixed batches under the tent only: no (required no)",
+  "  separation self-test: flags 79% under one truth: no (required no)",
+  "  separation self-test: pure movers flagged 6% under one truth: no (required no)",
+  "  separation self-test: mixed named only 5 times under one truth: too few named (required too few named)",
+  "  separation self-test: 90% flagged under each truth, pure 1%: yes (required yes)",
+  "  fit self-test: exact settle fits (b) with q 0.6: ok",
+  "  fit self-test: constant-speed line fits (b) with q 1: ok",
+  "  fit self-test: an accelerating curve does not fit (b): ok",
+  "  fit self-test: one kept window fits (b) exactly: ok",
+  "  overall-claim self-test: every kind separated at both N: True (required True)",
+  "  overall-claim self-test: chord settlers all separated, every route settler and drifter missed: False (required False)",
+  "  overall-claim self-test: every kind separated at N 40 only: False (required False)",
+  "  kind-verdict self-test: yes at 50-100%, no at 25%: True (required True)",
+  "  kind-verdict self-test: yes at 75-100% only: False (required False)",
+  "  kind-verdict self-test: too few named at 100%: False (required False)"
+ ],
+ "separation": {
+  "N20|chord_random|0.25": "no",
+  "N20|chord_random|0.5": "yes",
+  "N20|chord_random|0.75": "yes",
+  "N20|chord_random|1.0": "yes",
+  "N20|chord_to_sector|0.25": "no",
+  "N20|chord_to_sector|0.5": "no",
+  "N20|chord_to_sector|0.75": "yes",
+  "N20|chord_to_sector|1.0": "yes",
+  "N20|chord_to_sweep|0.25": "no",
+  "N20|chord_to_sweep|0.5": "no",
+  "N20|chord_to_sweep|0.75": "yes",
+  "N20|chord_to_sweep|1.0": "yes",
+  "N20|chord_to_tent|0.25": "no",
+  "N20|chord_to_tent|0.5": "yes",
+  "N20|chord_to_tent|0.75": "yes",
+  "N20|chord_to_tent|1.0": "yes",
+  "N20|decel|0.25": "no",
+  "N20|decel|0.5": "no",
+  "N20|decel|0.75": "no",
+  "N20|decel|1.0": "yes",
+  "N20|route_random|0.25": "no",
+  "N20|route_random|0.5": "no",
+  "N20|route_random|0.75": "yes",
+  "N20|route_random|1.0": "yes",
+  "N20|route_to_sector|0.25": "no",
+  "N20|route_to_sector|0.5": "no",
+  "N20|route_to_sector|0.75": "no",
+  "N20|route_to_sector|1.0": "yes",
+  "N20|route_to_sweep|0.25": "no",
+  "N20|route_to_sweep|0.5": "yes",
+  "N20|route_to_sweep|0.75": "yes",
+  "N20|route_to_sweep|1.0": "yes",
+  "N20|route_to_tent|0.25": "no",
+  "N20|route_to_tent|0.5": "no",
+  "N20|route_to_tent|0.75": "yes",
+  "N20|route_to_tent|1.0": "yes",
+  "N40|chord_random|0.25": "no",
+  "N40|chord_random|0.5": "yes",
+  "N40|chord_random|0.75": "yes",
+  "N40|chord_random|1.0": "yes",
+  "N40|chord_to_sector|0.25": "no",
+  "N40|chord_to_sector|0.5": "no",
+  "N40|chord_to_sector|0.75": "yes",
+  "N40|chord_to_sector|1.0": "yes",
+  "N40|chord_to_sweep|0.25": "no",
+  "N40|chord_to_sweep|0.5": "yes",
+  "N40|chord_to_sweep|0.75": "yes",
+  "N40|chord_to_sweep|1.0": "yes",
+  "N40|chord_to_tent|0.25": "no",
+  "N40|chord_to_tent|0.5": "yes",
+  "N40|chord_to_tent|0.75": "yes",
+  "N40|chord_to_tent|1.0": "yes",
+  "N40|decel|0.25": "no",
+  "N40|decel|0.5": "no",
+  "N40|decel|0.75": "no",
+  "N40|decel|1.0": "yes",
+  "N40|route_random|0.25": "no",
+  "N40|route_random|0.5": "yes",
+  "N40|route_random|0.75": "yes",
+  "N40|route_random|1.0": "yes",
+  "N40|route_to_sector|0.25": "no",
+  "N40|route_to_sector|0.5": "no",
+  "N40|route_to_sector|0.75": "yes",
+  "N40|route_to_sector|1.0": "yes",
+  "N40|route_to_sweep|0.25": "no",
+  "N40|route_to_sweep|0.5": "yes",
+  "N40|route_to_sweep|0.75": "yes",
+  "N40|route_to_sweep|1.0": "yes",
+  "N40|route_to_tent|0.25": "no",
+  "N40|route_to_tent|0.5": "yes",
+  "N40|route_to_tent|0.75": "yes",
+  "N40|route_to_tent|1.0": "yes"
+ },
+ "stand": {
+  "chord_random": {
+   "db": [
+    5.945387751337835,
+    16.981395545393706,
+    56.56248856547851
+   ],
+   "dc": [
+    0.48753491172682784,
+    4.071103515681487,
+    12.090258022847765
+   ],
+   "pass": 2518,
+   "pass_nw3": 2518,
+   "sl": 1836,
+   "sl_nw3": 1836,
+   "slb": 1275,
+   "slc": 1306,
+   "stands": 4000
+  },
+  "chord_truth|sector": {
+   "db": [
+    2.729174378497055,
+    8.386210683194049,
+    21.159300091238112
+   ],
+   "dc": [
+    0.148279771145441,
+    3.5779332082958324,
+    12.025510337148221
+   ],
+   "pass": 2507,
+   "pass_nw3": 2507,
+   "sl": 1265,
+   "sl_nw3": 1265,
+   "slb": 442,
+   "slc": 1211,
+   "stands": 4000
+  },
+  "chord_truth|sweep": {
+   "db": [
+    4.418374369288378,
+    10.541219051692812,
+    20.59844436835095
+   ],
+   "dc": [
+    1.1030599195642252,
+    4.176132029398321,
+    9.553328458878406
+   ],
+   "pass": 2612,
+   "pass_nw3": 2612,
+   "sl": 1567,
+   "sl_nw3": 1567,
+   "slb": 506,
+   "slc": 1431,
+   "stands": 4000
+  },
+  "chord_truth|tent": {
+   "db": [
+    8.447618306140289,
+    20.07624858706396,
+    46.96780992123604
+   ],
+   "dc": [
+    2.5906842397067,
+    9.172166052125894,
+    25.067576129359292
+   ],
+   "pass": 2584,
+   "pass_nw3": 2584,
+   "sl": 2222,
+   "sl_nw3": 2222,
+   "slb": 1543,
+   "slc": 2150,
+   "stands": 4000
+  },
+  "decel": {
+   "db": [
+    7.838292563011033,
+    13.526324314224201,
+    22.742830696164138
+   ],
+   "dc": [
+    3.6149063448108913,
+    8.935956705266024,
+    15.14080147625144
+   ],
+   "pass": 534,
+   "pass_nw3": 514,
+   "sl": 483,
+   "sl_nw3": 483,
+   "slb": 162,
+   "slc": 477,
+   "stands": 4000
+  },
+  "mover|sector": {
+   "db": [
+    0.09870641805591987,
+    3.075650130808428,
+    9.113718221168064
+   ],
+   "dc": [
+    0.0,
+    0.01974250538422789,
+    1.9144824559462477
+   ],
+   "pass": 1661,
+   "pass_nw3": 1660,
+   "sl": 90,
+   "sl_nw3": 90,
+   "slb": 36,
+   "slc": 64,
+   "stands": 4000
+  },
+  "mover|sweep": {
+   "db": [
+    -3.5452580579132773,
+    1.5814641403215004,
+    8.980673731626164
+   ],
+   "dc": [
+    0.0,
+    0.0,
+    0.7748911860786771
+   ],
+   "pass": 3869,
+   "pass_nw3": 2724,
+   "sl": 101,
+   "sl_nw3": 83,
+   "slb": 84,
+   "slc": 22,
+   "stands": 4000
+  },
+  "mover|tent": {
+   "db": [
+    -1.2468646115914657,
+    1.7172135825348194,
+    6.864349133389454
+   ],
+   "dc": [
+    0.0,
+    0.0,
+    0.8326160140890742
+   ],
+   "pass": 1267,
+   "pass_nw3": 980,
+   "sl": 17,
+   "sl_nw3": 16,
+   "slb": 9,
+   "slc": 8,
+   "stands": 4000
+  },
+  "route_truth|sector": {
+   "db": [
+    0.9031032606376921,
+    7.546521627412959,
+    54.84660796144678
+   ],
+   "dc": [
+    0.0,
+    2.233353698389617,
+    55.59200592171049
+   ],
+   "held": {
+    "1": [
+     94,
+     94
+    ],
+    "2": [
+     411,
+     411
+    ],
+    "3": [
+     508,
+     374
+    ],
+    "none": [
+     975,
+     57
+    ]
+   },
+   "pass": 1988,
+   "pass_nw3": 1988,
+   "sl": 936,
+   "sl_nw3": 936,
+   "slb": 674,
+   "slc": 917,
+   "stands": 4000
+  },
+  "route_truth|sweep": {
+   "db": [
+    0.8593060007264076,
+    46.61817796358922,
+    169.00101447634455
+   ],
+   "dc": [
+    0.0,
+    45.904108952071375,
+    164.16045085005706
+   ],
+   "held": {
+    "1": [
+     1021,
+     1021
+    ],
+    "2": [
+     1069,
+     1064
+    ],
+    "3": [
+     569,
+     427
+    ],
+    "none": [
+     646,
+     15
+    ]
+   },
+   "pass": 3305,
+   "pass_nw3": 3273,
+   "sl": 2527,
+   "sl_nw3": 2525,
+   "slb": 2332,
+   "slc": 2513,
+   "stands": 4000
+  },
+  "route_truth|tent": {
+   "db": [
+    3.7185599692420115,
+    27.31018497981818,
+    74.70301610641287
+   ],
+   "dc": [
+    1.973202430859781,
+    27.50447253338975,
+    75.89588154823127
+   ],
+   "held": {
+    "1": [
+     330,
+     330
+    ],
+    "2": [
+     644,
+     644
+    ],
+    "3": [
+     494,
+     403
+    ],
+    "none": [
+     113,
+     3
+    ]
+   },
+   "pass": 1581,
+   "pass_nw3": 1581,
+   "sl": 1380,
+   "sl_nw3": 1380,
+   "slb": 1057,
+   "slc": 1377,
+   "stands": 4000
+  }
+ },
+ "taus": [
+  16.769278727174427,
+  3.820551696331936
+ ],
+ "tracker": "#76",
+ "wall_s": 901.2410650253296
+}

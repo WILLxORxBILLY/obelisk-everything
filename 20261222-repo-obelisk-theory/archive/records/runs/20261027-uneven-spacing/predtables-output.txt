@@ -1,0 +1,396 @@
+tracker #82: prediction ranges, mechanical (predtables82.py)
+
+[E6] per world: pass share range | settler-like among passing range (planning value, n)
+  chord_random   pass (86, 95) (90.3, 542/600)  catch (89, 97) (92.6)
+  chord|sector   pass (69, 80) (74.5, 447/600)  catch (91, 99) (95.1)
+  chord|sweep    pass (70, 82) (76.0, 456/600)  catch (95, 100.0) (98.5)
+  chord|tent     pass (70, 82) (75.8, 455/600)  catch (95, 100.0) (98.7)
+  decel          pass (84, 93) (88.5, 531/600)  catch (86, 95) (90.8)
+  gentle|sector  pass (35, 48) (41.8, 251/600)  catch (11, 27) (18.7)
+  gentle|sweep   pass (38, 52) (45.2, 271/600)  catch (9, 24) (16.2)
+  gentle|tent    pass (37, 50) (43.5, 261/600)  catch (41, 61) (51.3)
+  mover|sector   pass (61, 74) (67.5, 405/600)  catch None (3.5)
+  mover|sweep    pass (96, 100.0) (99.3, 596/600)  catch None (2.7)
+  mover|tent     pass (59, 72) (65.5, 393/600)  catch None (1.0)
+  route|sector   pass (67, 79) (73.3, 440/600)  catch (60, 75) (67.5)
+      held13: (97, 100.0) (100.0, 175/175)
+      held45: (74, 94) (84.2, 117/139)
+      held_none: (0.0, 10) (4.0, 5/126)
+  route|sweep    pass (79, 90) (84.5, 507/600)  catch (88, 96) (91.9)
+      held13: (96, 100.0) (99.5, 396/398)
+      held45: (77, 100.0) (88.6, 70/79)
+      held_none: (0.0, 3) (0.0, 0/30)
+  route|tent     pass (59, 71) (65.0, 390/600)  catch (89, 98) (93.3)
+      held13: (97, 100.0) (100.0, 241/241)
+      held45: (86, 100.0) (93.1, 122/131)
+      held_none: (0.0, 23) (5.6, 1/18)
+[H6] per world: pass share range | settler-like among passing range (planning value, n)
+  chord_random   pass (81, 91) (85.7, 514/600)  catch (91, 98) (94.6)
+  chord|sector   pass (66, 78) (72.0, 432/600)  catch (92, 99) (95.4)
+  chord|sweep    pass (67, 79) (73.0, 438/600)  catch (96, 100.0) (99.8)
+  chord|tent     pass (67, 79) (72.7, 436/600)  catch (97, 100.0) (100.0)
+  decel          pass (63, 76) (69.5, 417/600)  catch (90, 98) (94.2)
+  gentle|sector  pass (28, 41) (34.2, 205/600)  catch (15, 34) (24.4)
+  gentle|sweep   pass (32, 45) (38.8, 233/600)  catch (15, 34) (24.5)
+  gentle|tent    pass (31, 44) (37.5, 225/600)  catch (66, 85) (75.6)
+  mover|sector   pass (55, 68) (61.7, 370/600)  catch None (5.9)
+  mover|sweep    pass (96, 100.0) (99.3, 596/600)  catch None (3.7)
+  mover|tent     pass (52, 65) (58.8, 353/600)  catch None (1.1)
+  route|sector   pass (61, 74) (67.7, 406/600)  catch (61, 76) (68.5)
+      held13: (93, 100.0) (97.1, 264/272)
+      held45: (0.0, 44) (18.2, 4/22)
+      held_none: (0.0, 18) (8.9, 10/112)
+  route|sweep    pass (77, 88) (82.3, 494/600)  catch (86, 95) (90.5)
+      held13: (94, 100.0) (97.1, 441/454)
+      held45: (12, 100.0) (60.0, 6/10)
+      held_none: (0.0, 3) (0.0, 0/30)
+  route|tent     pass (55, 68) (61.8, 371/600)  catch (89, 98) (93.3)
+      held13: (95, 100.0) (98.8, 333/337)
+      held45: (36, 100.0) (70.6, 12/17)
+      held_none: (0.0, 24) (5.9, 1/17)
+[M6] per world: pass share range | settler-like among passing range (planning value, n)
+  chord_random   pass (3, 10) (6.5, 39/600)  catch (12, 60) (35.9)
+  chord|sector   pass (13, 24) (18.3, 110/600)  catch (2, 22) (11.8)
+  chord|sweep    pass (18, 30) (23.8, 143/600)  catch (0.0, 15) (7.7)
+  chord|tent     pass (16, 27) (21.8, 131/600)  catch (15, 40) (27.5)
+  decel          pass (0.0, 4) (0.2, 1/600)  catch (0.0, 16) (0.0)
+  gentle|sector  pass (0.0, 4) (0.2, 1/600)  catch (0.0, 16) (0.0)
+  gentle|sweep   pass (0.0, 4) (0.3, 2/600)  catch (0.0, 11) (0.0)
+  gentle|tent    pass (0.0, 4) (0.2, 1/600)  catch (84, 100.0) (100.0)
+  mover|sector   pass (6, 14) (10.0, 60/600)  catch None (0.0)
+  mover|sweep    pass (47, 61) (54.0, 324/600)  catch None (0.3)
+  mover|tent     pass (13, 24) (18.5, 111/600)  catch None (0.0)
+  route|sector   pass (12, 23) (17.7, 106/600)  catch (5, 27) (16.0)
+      held13: (5, 30) (17.3, 17/98)
+      held45: (0.0, 9) (0.0, 0/3)
+      held_none: (0.0, 7) (0.0, 0/5)
+  route|sweep    pass (32, 45) (38.7, 232/600)  catch (2, 13) (7.3)
+      held13: (2, 14) (7.8, 17/219)
+      held_none: (0.0, 5) (0.0, 0/13)
+  route|tent     pass (15, 26) (20.2, 121/600)  catch (26, 54) (39.7)
+      held13: (26, 54) (39.7, 48/121)
+
+[A6 / A4 / R4 on fresh keys] per world: settler-like among passing, range from #78's measured value
+  A6 chord_random   (89, 96) (92.6, 2469/2665); pass (85, 92) (88.8)
+  A6 chord|sector   (89, 96) (92.7, 2068/2230); pass (70, 79) (74.3)
+  A6 chord|sweep    (95, 100.0) (98.7, 2244/2274); pass (72, 80) (75.8)
+  A6 chord|tent     (95, 100.0) (98.9, 2238/2264); pass (71, 80) (75.5)
+  A6 decel          (86, 93) (89.4, 2407/2691); pass (86, 93) (89.7)
+  A6 gentle|sector  (17, 29) (22.8, 285/1249); pass (37, 46) (41.6)
+  A6 gentle|sweep   (12, 22) (17.1, 238/1393); pass (42, 51) (46.4)
+  A6 gentle|tent    (45, 59) (51.7, 696/1346); pass (40, 50) (44.9)
+  A6 mover|sector   (1, 8) (4.5, 90/1983); pass (62, 71) (66.1)
+  A6 mover|sweep    (0.0, 7) (3.2, 95/2977); pass (96, 100.0) (99.2)
+  A6 mover|tent     (0.0, 5) (1.1, 21/1958); pass (61, 70) (65.3)
+  A6 route|sector   (64, 74) (69.1, 1472/2131); pass (67, 75) (71.0)
+  A6 route|sweep    (88, 95) (91.1, 2287/2510); pass (80, 87) (83.7)
+  A6 route|tent     (89, 96) (92.6, 1776/1917); pass (59, 69) (63.9)
+  A4 chord_random   (65, 76) (70.3, 1370/1949); pass (60, 70) (65.0)
+  A4 chord|sector   (41, 53) (46.6, 857/1840); pass (57, 66) (61.3)
+  A4 chord|sweep    (51, 62) (56.4, 1082/1917); pass (59, 69) (63.9)
+  A4 chord|tent     (80, 89) (84.6, 1606/1899); pass (59, 68) (63.3)
+  A4 decel          (79, 96) (87.3, 352/403); pass (10, 17) (13.4)
+  A4 gentle|sector  (5, 31) (18.2, 37/203); pass (3, 10) (6.8)
+  A4 gentle|sweep   (9, 33) (20.8, 58/279); pass (6, 13) (9.3)
+  A4 gentle|tent    (43, 74) (58.4, 143/245); pass (5, 12) (8.2)
+  A4 mover|sector   (1, 8) (4.5, 56/1252); pass (37, 46) (41.7)
+  A4 mover|sweep    (0.0, 6) (2.3, 68/2898); pass (93, 100.0) (96.6)
+  A4 mover|tent     (0.0, 5) (1.4, 14/988); pass (28, 37) (32.9)
+  A4 route|sector   (40, 53) (46.2, 683/1477); pass (44, 54) (49.2)
+  A4 route|sweep    (70, 79) (74.8, 1855/2481); pass (79, 86) (82.7)
+  A4 route|tent     (81, 92) (86.5, 1036/1197); pass (35, 45) (39.9)
+  R4 chord_random   (66, 77) (71.7, 1397/1949); pass (60, 70) (65.0)
+  R4 chord|sector   (44, 55) (49.5, 910/1840); pass (57, 66) (61.3)
+  R4 chord|sweep    (55, 67) (60.9, 1167/1917); pass (59, 69) (63.9)
+  R4 chord|tent     (82, 91) (86.6, 1645/1899); pass (59, 68) (63.3)
+  R4 decel          (81, 96) (88.6, 357/403); pass (10, 17) (13.4)
+  R4 gentle|sector  (7, 35) (21.2, 43/203); pass (3, 10) (6.8)
+  R4 gentle|sweep   (10, 35) (22.6, 63/279); pass (6, 13) (9.3)
+  R4 gentle|tent    (49, 79) (64.1, 157/245); pass (5, 12) (8.2)
+  R4 mover|sector   (1, 8) (4.7, 59/1252); pass (37, 46) (41.7)
+  R4 mover|sweep    (0.0, 6) (2.4, 70/2898); pass (93, 100.0) (96.6)
+  R4 mover|tent     (0.0, 5) (1.4, 14/988); pass (28, 37) (32.9)
+  R4 route|sector   (40, 53) (46.7, 690/1477); pass (44, 54) (49.2)
+  R4 route|sweep    (70, 80) (75.0, 1861/2481); pass (79, 86) (82.7)
+  R4 route|tent     (82, 92) (87.1, 1042/1197); pass (35, 45) (39.9)
+
+[groups] entry = predicted separation at 25/50/75/100% -> kind verdict; (cf) = coin flip: planning's lowest flagged share within 10 points of 80, or the lowest named count under 15, or pure movers flagged above 3%
+  arm E6:
+    N20 chord_to_tent      no [42] / yes [99] / yes [100] / yes [100] -> True
+    N20 chord_to_sector    no [36] / yes [98] / yes [100] / yes [100] -> True
+    N20 chord_to_sweep     no [40] / yes [99] / yes [100] / yes [100] -> True
+    N20 route_to_tent      no [18] / yes [96] / yes [100] / yes [100] -> True
+    N20 route_to_sector    no [10] / no (cf) [76] / yes [98] / yes [100] -> False (cf)
+    N20 route_to_sweep     no [36] / yes [100] / yes [100] / yes [100] -> True
+    N20 chord_random       no [58] / yes [100] / yes [100] / yes [100] -> True
+    N20 route_random       no [18] / yes [96] / yes [100] / yes [100] -> True
+    N20 decel              no [54] / yes [100] / yes [100] / yes [100] -> True
+    N20 gentle_to_tent     no [2] / no [18] / no [48] / yes (cf) [83] -> False
+    N20 gentle_to_sector   no [0] / no [0] / no [6] / no [15] -> False
+    N20 gentle_to_sweep    no [0] / no [0] / no [3] / no [13] -> False
+    N40 chord_to_tent      yes [94] / yes [100] / yes [100] / yes [100] -> True
+    N40 chord_to_sector    yes [91] / yes [100] / yes [100] / yes [100] -> True
+    N40 chord_to_sweep     yes [94] / yes [100] / yes [100] / yes [100] -> True
+    N40 route_to_tent      no (cf) [76] / yes [100] / yes [100] / yes [100] -> True
+    N40 route_to_sector    no [46] / yes [96] / yes [100] / yes [100] -> True
+    N40 route_to_sweep     yes [96] / yes [100] / yes [100] / yes [100] -> True
+    N40 chord_random       yes [99] / yes [100] / yes [100] / yes [100] -> True
+    N40 route_random       no (cf) [77] / yes [100] / yes [100] / yes [100] -> True
+    N40 decel              yes [95] / yes [100] / yes [100] / yes [100] -> True
+    N40 gentle_to_tent     no [6] / no [44] / yes (cf) [88] / yes [98] -> False
+    N40 gentle_to_sector   no [0] / no [2] / no [9] / no [30] -> False
+    N40 gentle_to_sweep    no [0] / no [2] / no [8] / no [24] -> False
+  arm H6:
+    N20 chord_to_tent      no [44] / yes [98] / yes [100] / yes [100] -> True
+    N20 chord_to_sector    no [36] / yes [98] / yes [100] / yes [100] -> True
+    N20 chord_to_sweep     no [44] / yes [98] / yes [100] / yes [100] -> True
+    N20 route_to_tent      no [22] / yes [92] / yes [100] / yes [100] -> True
+    N20 route_to_sector    no [13] / no (cf) [74] / yes [97] / yes [99] -> False (cf)
+    N20 route_to_sweep     no [42] / yes [100] / yes [100] / yes [100] -> True
+    N20 chord_random       no [55] / yes [100] / yes [100] / yes [100] -> True
+    N20 route_random       no [21] / yes [96] / yes [100] / yes [100] -> True
+    N20 decel              no [31] / yes [98] / yes [100] / yes [100] -> True
+    N20 gentle_to_tent     no [5] / no [42] / no (cf) [78] / yes [95] -> False
+    N20 gentle_to_sector   no [0] / no [0] / no [8] / no [20] -> False
+    N20 gentle_to_sweep    no [0] / no [2] / no [8] / no [25] -> False
+    N40 chord_to_tent      yes [96] / yes [100] / yes [100] / yes [100] -> True
+    N40 chord_to_sector    yes (cf) [88] / yes [100] / yes [100] / yes [100] -> True
+    N40 chord_to_sweep     yes [96] / yes [100] / yes [100] / yes [100] -> True
+    N40 route_to_tent      no (cf) [76] / yes [100] / yes [100] / yes [100] -> True
+    N40 route_to_sector    no [44] / yes [96] / yes [100] / yes [100] -> True
+    N40 route_to_sweep     yes [96] / yes [100] / yes [100] / yes [100] -> True
+    N40 chord_random       yes [98] / yes [100] / yes [100] / yes [100] -> True
+    N40 route_random       no (cf) [80] / yes [100] / yes [100] / yes [100] -> True
+    N40 decel              yes (cf) [84] / yes [100] / yes [100] / yes [100] -> True
+    N40 gentle_to_tent     no [14] / no (cf) [71] / yes [100] / yes [100] -> False (cf)
+    N40 gentle_to_sector   no [0] / no [2] / no [19] / no [46] -> False
+    N40 gentle_to_sweep    no [0] / no [4] / no [25] / no [52] -> False
+  arm M6:
+    N20 chord_to_tent      no [0] / no [0] / no [3] / no [15] -> False
+    N20 chord_to_sector    no [0] / no [0] / no [2] / no [5] -> False
+    N20 chord_to_sweep     no [0] / no [0] / no [1] / no [2] -> False
+    N20 route_to_tent      no [0] / no [2] / no [11] / no [32] -> False
+    N20 route_to_sector    no [0] / no [0] / no [1] / no [9] -> False
+    N20 route_to_sweep     no [0] / no [0] / no [0] / no [2] -> False
+    N20 chord_random       no [0] / no (cf) [0] / no (cf) [1] / no (cf) [40] -> False (cf)
+    N20 route_random       no [0] / no [0] / no [3] / no [5] -> False
+    N20 decel              no (cf) [0] / no (cf) [0] / no (cf) [0] / too few named (cf) [0] -> False (cf)
+    N20 gentle_to_tent     no (cf) [0] / no (cf) [0] / no (cf) [0] / too few named (cf) [0] -> False (cf)
+    N20 gentle_to_sector   no (cf) [0] / no (cf) [0] / no (cf) [0] / too few named (cf) [0] -> False (cf)
+    N20 gentle_to_sweep    no (cf) [0] / no (cf) [0] / no (cf) [0] / too few named (cf) [0] -> False (cf)
+    N40 chord_to_tent      no [0] / no [2] / no [8] / no [36] -> False
+    N40 chord_to_sector    no [0] / no [0] / no [0] / no [7] -> False
+    N40 chord_to_sweep     no [0] / no [0] / no [1] / no [2] -> False
+    N40 route_to_tent      no [0] / no [4] / no [22] / no [56] -> False
+    N40 route_to_sector    no [0] / no [0] / no [2] / no [10] -> False
+    N40 route_to_sweep     no [0] / no [0] / no [0] / no [2] -> False
+    N40 chord_random       no [0] / no [0] / no [3] / no (cf) [25] -> False
+    N40 route_random       no [0] / no [0] / no [2] / no [14] -> False
+    N40 decel              no [0] / no (cf) [0] / no (cf) [0] / too few named (cf) [0] -> False (cf)
+    N40 gentle_to_tent     no [0] / no (cf) [0] / no (cf) [0] / too few named (cf) [0] -> False (cf)
+    N40 gentle_to_sector   no [0] / no (cf) [0] / no (cf) [0] / too few named (cf) [0] -> False (cf)
+    N40 gentle_to_sweep    no [0] / no (cf) [0] / no (cf) [0] / too few named (cf) [0] -> False (cf)
+  arm A6:
+    N20 chord_to_tent      no [41] / yes [99] / yes [100] / yes [100] -> True
+    N20 chord_to_sector    no [36] / yes [98] / yes [100] / yes [100] -> True
+    N20 chord_to_sweep     no [40] / yes [99] / yes [100] / yes [100] -> True
+    N20 route_to_tent      no [17] / yes [96] / yes [100] / yes [100] -> True
+    N20 route_to_sector    no [10] / no (cf) [76] / yes [98] / yes [100] -> False (cf)
+    N20 route_to_sweep     no [36] / yes [100] / yes [100] / yes [100] -> True
+    N20 chord_random       no [57] / yes [100] / yes [100] / yes [100] -> True
+    N20 route_random       no [17] / yes [96] / yes [100] / yes [100] -> True
+    N20 decel              no [52] / yes [100] / yes [100] / yes [100] -> True
+    N20 gentle_to_tent     no [3] / no [18] / no [50] / yes (cf) [85] -> False
+    N20 gentle_to_sector   no [0] / no [0] / no [6] / no [14] -> False
+    N20 gentle_to_sweep    no [0] / no [0] / no [3] / no [12] -> False
+    N40 chord_to_tent      yes [94] / yes [100] / yes [100] / yes [100] -> True
+    N40 chord_to_sector    yes (cf) [90] / yes [100] / yes [100] / yes [100] -> True
+    N40 chord_to_sweep     yes [94] / yes [100] / yes [100] / yes [100] -> True
+    N40 route_to_tent      no (cf) [76] / yes [100] / yes [100] / yes [100] -> True
+    N40 route_to_sector    no [46] / yes [96] / yes [100] / yes [100] -> True
+    N40 route_to_sweep     yes [96] / yes [100] / yes [100] / yes [100] -> True
+    N40 chord_random       yes [99] / yes [100] / yes [100] / yes [100] -> True
+    N40 route_random       no (cf) [79] / yes [100] / yes [100] / yes [100] -> True
+    N40 decel              yes [96] / yes [100] / yes [100] / yes [100] -> True
+    N40 gentle_to_tent     no [6] / no [44] / yes (cf) [88] / yes [98] -> False
+    N40 gentle_to_sector   no [0] / no [2] / no [8] / no [30] -> False
+    N40 gentle_to_sweep    no [0] / no [2] / no [6] / no [22] -> False
+  arm A4|small:
+    N5 chord_to_tent      no [0] / no [2] / no [64] / yes (cf) [86] -> False
+    N5 chord_to_sector    no [0] / no [0] / no [13] / no [30] -> False
+    N5 chord_to_sweep     no [0] / no [1] / no [26] / no [47] -> False
+    N5 route_to_tent      no [0] / no [2] / no [47] / yes (cf) [84] -> False
+    N5 route_to_sector    no [0] / no [2] / no [11] / no [28] -> False
+    N5 route_to_sweep     no [0] / no [3] / no [61] / no (cf) [78] -> False
+    N5 chord_random       no [0] / no [0] / no [41] / no [67] -> False
+    N5 route_random       no [0] / no [2] / no [36] / no [60] -> False
+    N5 decel              no [0] / no [0] / no [19] / no (cf) [79] -> False
+    N5 gentle_to_tent     no [0] / no [0] / no [8] / too few named (cf) [44] -> False
+    N5 gentle_to_sector   no [0] / no [0] / no (cf) [3] / too few named (cf) [25] -> False
+    N5 gentle_to_sweep    no [0] / no [0] / no [0] / no [7] -> False
+    N10 chord_to_tent      no [2] / no [63] / yes [90] / yes [96] -> False
+    N10 chord_to_sector    no [1] / no [16] / no [45] / no [61] -> False
+    N10 chord_to_sweep     no [1] / no [24] / no [64] / no (cf) [76] -> False
+    N10 route_to_tent      no [2] / no [30] / no [64] / yes [94] -> False
+    N10 route_to_sector    no [0] / no [10] / no [28] / no [43] -> False
+    N10 route_to_sweep     no [2] / no [62] / yes [97] / yes [100] -> False
+    N10 chord_random       no [2] / no [54] / yes (cf) [88] / yes [96] -> False
+    N10 route_random       no [2] / no [36] / no (cf) [72] / yes (cf) [87] -> False
+    N10 decel              no [0] / no [6] / no [15] / yes (cf) [82] -> False
+    N10 gentle_to_tent     no [0] / no [0] / no [2] / no [36] -> False
+    N10 gentle_to_sector   no [0] / no [0] / no [1] / no [7] -> False
+    N10 gentle_to_sweep    no [0] / no [0] / no [1] / no [12] -> False
+  arm R4|small:
+    N5 chord_to_tent      no [0] / no [2] / no (cf) [71] / yes (cf) [90] -> False
+    N5 chord_to_sector    no [0] / no [0] / no [16] / no [32] -> False
+    N5 chord_to_sweep     no [0] / no [1] / no [35] / no [55] -> False
+    N5 route_to_tent      no [0] / no [2] / no [47] / yes (cf) [84] -> False
+    N5 route_to_sector    no [0] / no [2] / no [12] / no [30] -> False
+    N5 route_to_sweep     no [0] / no [3] / no [62] / no (cf) [78] -> False
+    N5 chord_random       no [0] / no [0] / no [43] / no [68] -> False
+    N5 route_random       no [0] / no [2] / no [38] / no [62] -> False
+    N5 decel              no [0] / no [0] / no [19] / no (cf) [79] -> False
+    N5 gentle_to_tent     no [0] / no [0] / no [10] / too few named (cf) [44] -> False
+    N5 gentle_to_sector   no [0] / no [0] / no (cf) [3] / too few named (cf) [25] -> False
+    N5 gentle_to_sweep    no [0] / no [0] / no [0] / no [7] -> False
+    N10 chord_to_tent      no [2] / no [65] / yes [90] / yes [97] -> False
+    N10 chord_to_sector    no [1] / no [19] / no [48] / no [64] -> False
+    N10 chord_to_sweep     no [2] / no [30] / no (cf) [72] / yes (cf) [82] -> False
+    N10 route_to_tent      no [2] / no [30] / no [64] / yes [94] -> False
+    N10 route_to_sector    no [0] / no [11] / no [29] / no [47] -> False
+    N10 route_to_sweep     no [2] / no [62] / yes [97] / yes [100] -> False
+    N10 chord_random       no [2] / no [56] / yes (cf) [89] / yes [97] -> False
+    N10 route_random       no [2] / no [38] / no (cf) [73] / yes (cf) [87] -> False
+    N10 decel              no [0] / no [6] / no [16] / yes (cf) [85] -> False
+    N10 gentle_to_tent     no [0] / no [0] / no [4] / no [54] -> False
+    N10 gentle_to_sector   no [0] / no [0] / no [1] / no [10] -> False
+    N10 gentle_to_sweep    no [0] / no [0] / no [1] / no [15] -> False
+  arm A6|small:
+    N5 chord_to_tent      no [1] / no [6] / yes [95] / yes [100] -> False
+    N5 chord_to_sector    no [1] / no [6] / yes (cf) [89] / yes [97] -> False
+    N5 chord_to_sweep     no [1] / no [6] / yes [95] / yes [100] -> False
+    N5 route_to_tent      no [1] / no [4] / yes (cf) [81] / yes [96] -> False
+    N5 route_to_sector    no [1] / no [4] / no [44] / no [68] -> False
+    N5 route_to_sweep     no [1] / no [6] / yes [91] / yes [97] -> False
+    N5 chord_random       no [0] / no [5] / yes [92] / yes [100] -> False
+    N5 route_random       no [1] / no [3] / no [68] / yes (cf) [90] -> False
+    N5 decel              no [1] / no [6] / yes [90] / yes [98] -> False
+    N5 gentle_to_tent     no [0] / no [0] / no [17] / no [39] -> False
+    N5 gentle_to_sector   no [0] / no [0] / no [3] / no [7] -> False
+    N5 gentle_to_sweep    no [0] / no [0] / no [1] / no [3] -> False
+    N10 chord_to_tent      no [4] / yes [90] / yes [100] / yes [100] -> True
+    N10 chord_to_sector    no [4] / yes (cf) [86] / yes [99] / yes [100] -> True (cf)
+    N10 chord_to_sweep     no [4] / yes [90] / yes [100] / yes [100] -> True
+    N10 route_to_tent      no [3] / no [68] / yes [97] / yes [100] -> False
+    N10 route_to_sector    no [1] / no [52] / yes (cf) [84] / yes [94] -> False
+    N10 route_to_sweep     no [4] / yes [90] / yes [100] / yes [100] -> True
+    N10 chord_random       no [4] / yes [96] / yes [100] / yes [100] -> True
+    N10 route_random       no [2] / no (cf) [74] / yes [98] / yes [99] -> False (cf)
+    N10 decel              no [4] / yes [93] / yes [100] / yes [100] -> True
+    N10 gentle_to_tent     no [0] / no [8] / no [26] / no [52] -> False
+    N10 gentle_to_sector   no [0] / no [1] / no [2] / no [4] -> False
+    N10 gentle_to_sweep    no [0] / no [1] / no [4] / no [6] -> False
+
+[counting rule on pure movers] counts; per truth named share range (planning), wrong, decided per named
+  A4|N10     counts=False  tent: named (74, 96) (85.0) wrong 13/170 dec 3.49 | sector: named (92, 100.0) (97.0) wrong 0/194 dec 4.33 | sweep: named (97, 100.0) (100.0) wrong 0/200 dec 9.68
+  A4|N5      counts=False  tent: named (33, 57) (45.0) wrong 6/90 dec 2.40 | sector: named (57, 81) (69.0) wrong 0/138 dec 2.60 | sweep: named (97, 100.0) (100.0) wrong 1/200 dec 4.88
+  A6|N10     counts=True  tent: named (97, 100.0) (100.0) wrong 0/200 dec 6.56 | sector: named (97, 100.0) (100.0) wrong 0/200 dec 6.98 | sweep: named (97, 100.0) (100.0) wrong 0/200 dec 9.92
+  A6|N20     counts=True  tent: named (97, 100.0) (100.0) wrong 0/200 dec 13.45 | sector: named (97, 100.0) (100.0) wrong 0/200 dec 13.48 | sweep: named (97, 100.0) (100.0) wrong 0/200 dec 19.91
+  A6|N40     counts=True  tent: named (97, 100.0) (100.0) wrong 0/200 dec 26.09 | sector: named (97, 100.0) (100.0) wrong 0/200 dec 26.98 | sweep: named (97, 100.0) (100.0) wrong 0/200 dec 39.73
+  A6|N5      counts=True  tent: named (88, 100.0) (94.0) wrong 3/188 dec 3.44 | sector: named (94, 100.0) (98.0) wrong 0/196 dec 3.42 | sweep: named (97, 100.0) (100.0) wrong 0/200 dec 4.97
+  E6|N20     counts=True  tent: named (97, 100.0) (100.0) wrong 0/200 dec 13.45 | sector: named (97, 100.0) (100.0) wrong 0/200 dec 13.48 | sweep: named (97, 100.0) (100.0) wrong 0/200 dec 19.91
+  E6|N40     counts=True  tent: named (97, 100.0) (100.0) wrong 0/200 dec 26.09 | sector: named (97, 100.0) (100.0) wrong 0/200 dec 26.98 | sweep: named (97, 100.0) (100.0) wrong 0/200 dec 39.73
+  H6|N20     counts=True  tent: named (97, 100.0) (100.0) wrong 0/200 dec 12.19 | sector: named (97, 100.0) (100.0) wrong 0/200 dec 12.27 | sweep: named (97, 100.0) (100.0) wrong 0/200 dec 19.91
+  H6|N40     counts=True  tent: named (97, 100.0) (100.0) wrong 0/200 dec 23.50 | sector: named (97, 100.0) (100.0) wrong 0/200 dec 24.47 | sweep: named (97, 100.0) (100.0) wrong 0/200 dec 39.73
+  M6|N20     counts=False  tent: named (60, 93) (76.5) wrong 4/153 dec 4.36 | sector: named (14, 49) (31.5) wrong 0/63 dec 3.48 | sweep: named (97, 100.0) (100.0) wrong 0/200 dec 10.60
+  M6|N40     counts=False  tent: named (94, 100.0) (99.0) wrong 0/198 dec 7.75 | sector: named (59, 99) (79.0) wrong 0/158 dec 4.60 | sweep: named (97, 100.0) (100.0) wrong 0/200 dec 21.52
+  R4|N10     counts=False  tent: named (74, 96) (85.0) wrong 13/170 dec 3.49 | sector: named (92, 100.0) (97.0) wrong 0/194 dec 4.33 | sweep: named (97, 100.0) (100.0) wrong 0/200 dec 9.68
+  R4|N5      counts=False  tent: named (33, 57) (45.0) wrong 6/90 dec 2.40 | sector: named (57, 81) (69.0) wrong 0/138 dec 2.60 | sweep: named (97, 100.0) (100.0) wrong 1/200 dec 4.88
+
+[unflagged wrong groups, pooled over the truths] gentle kinds at 75 and 100%, settlers at 50%
+  E6|N20|gentle_to_sector|0.75: (26, 47) (36.3, 218/600)
+  E6|N20|gentle_to_sector|1.0: (46, 68) (56.7, 340/600)
+  E6|N20|gentle_to_sweep|0.75: (11, 29) (19.7, 118/600)
+  E6|N20|gentle_to_sweep|1.0: (42, 64) (52.7, 316/600)
+  E6|N20|chord_to_sector|0.5: (0.0, 5) (0.0, 0/600)
+  E6|N20|route_to_sector|0.5: (0.0, 11) (5.5, 33/600)
+  E6|N40|gentle_to_sector|0.75: (20, 48) (34.3, 206/600)
+  E6|N40|gentle_to_sector|1.0: (32, 61) (46.3, 278/600)
+  E6|N40|gentle_to_sweep|0.75: (6, 27) (16.5, 99/600)
+  E6|N40|gentle_to_sweep|1.0: (33, 63) (48.0, 288/600)
+  E6|N40|chord_to_sector|0.5: (0.0, 5) (0.0, 0/600)
+  E6|N40|route_to_sector|0.5: (0.0, 6) (0.7, 4/600)
+  H6|N20|gentle_to_sector|0.75: (32, 54) (43.3, 260/600)
+  H6|N20|gentle_to_sector|1.0: (42, 64) (53.3, 320/600)
+  H6|N20|gentle_to_sweep|0.75: (19, 40) (29.5, 177/600)
+  H6|N20|gentle_to_sweep|1.0: (35, 57) (46.0, 276/600)
+  H6|N20|chord_to_sector|0.5: (0.0, 6) (0.2, 1/600)
+  H6|N20|route_to_sector|0.5: (2, 15) (8.7, 52/600)
+  H6|N40|gentle_to_sector|0.75: (24, 52) (38.2, 229/600)
+  H6|N40|gentle_to_sector|1.0: (22, 50) (36.3, 218/600)
+  H6|N40|gentle_to_sweep|0.75: (12, 37) (24.2, 145/600)
+  H6|N40|gentle_to_sweep|1.0: (18, 45) (31.7, 190/600)
+  H6|N40|chord_to_sector|0.5: (0.0, 5) (0.0, 0/600)
+  H6|N40|route_to_sector|0.5: (0.0, 7) (1.5, 9/600)
+  M6|N20|gentle_to_sector|0.75: (0.0, 6) (0.3, 2/600)
+  M6|N20|gentle_to_sector|1.0: (0.0, 5) (0.0, 0/600)
+  M6|N20|gentle_to_sweep|0.75: (0.0, 6) (0.5, 3/600)
+  M6|N20|gentle_to_sweep|1.0: (0.0, 5) (0.0, 0/600)
+  M6|N20|chord_to_sector|0.5: (31, 53) (41.8, 251/600)
+  M6|N20|route_to_sector|0.5: (23, 44) (33.5, 201/600)
+  M6|N40|gentle_to_sector|0.75: (0.0, 6) (0.3, 2/600)
+  M6|N40|gentle_to_sector|1.0: (0.0, 5) (0.0, 0/600)
+  M6|N40|gentle_to_sweep|0.75: (0.0, 6) (0.3, 2/600)
+  M6|N40|gentle_to_sweep|1.0: (0.0, 5) (0.0, 0/600)
+  M6|N40|chord_to_sector|0.5: (31, 60) (45.3, 272/600)
+  M6|N40|route_to_sector|0.5: (24, 52) (38.2, 229/600)
+  A6|N5|gentle_to_sector|0.75: (29, 43) (36.2, 217/600)
+  A6|N5|gentle_to_sector|1.0: (36, 51) (43.7, 262/600)
+  A6|N5|gentle_to_sweep|0.75: (19, 32) (25.5, 153/600)
+  A6|N5|gentle_to_sweep|1.0: (31, 46) (38.3, 230/600)
+  A6|N5|chord_to_sector|0.5: (8, 18) (13.0, 78/600)
+  A6|N5|route_to_sector|0.5: (11, 23) (17.0, 102/600)
+  A6|N10|gentle_to_sector|0.75: (32, 49) (40.3, 242/600)
+  A6|N10|gentle_to_sector|1.0: (54, 71) (62.3, 374/600)
+  A6|N10|gentle_to_sweep|0.75: (18, 33) (25.7, 154/600)
+  A6|N10|gentle_to_sweep|1.0: (41, 58) (49.7, 298/600)
+  A6|N10|chord_to_sector|0.5: (0.0, 7) (2.0, 12/600)
+  A6|N10|route_to_sector|0.5: (6, 17) (11.5, 69/600)
+  A6|N20|gentle_to_sector|0.75: (25, 47) (36.2, 217/600)
+  A6|N20|gentle_to_sector|1.0: (46, 68) (57.3, 344/600)
+  A6|N20|gentle_to_sweep|0.75: (11, 29) (19.7, 118/600)
+  A6|N20|gentle_to_sweep|1.0: (42, 64) (53.0, 318/600)
+  A6|N20|chord_to_sector|0.5: (0.0, 5) (0.0, 0/600)
+  A6|N20|route_to_sector|0.5: (0.0, 11) (5.5, 33/600)
+  A6|N40|gentle_to_sector|0.75: (21, 49) (34.8, 209/600)
+  A6|N40|gentle_to_sector|1.0: (32, 62) (47.0, 282/600)
+  A6|N40|gentle_to_sweep|0.75: (6, 28) (16.7, 100/600)
+  A6|N40|gentle_to_sweep|1.0: (35, 64) (49.3, 296/600)
+  A6|N40|chord_to_sector|0.5: (0.0, 5) (0.0, 0/600)
+  A6|N40|route_to_sector|0.5: (0.0, 6) (0.7, 4/600)
+  A4|N5|gentle_to_sector|0.75: (0.0, 9) (3.7, 22/600)
+  A4|N5|gentle_to_sector|1.0: (0.0, 6) (1.0, 6/600)
+  A4|N5|gentle_to_sweep|0.75: (0.0, 9) (3.5, 21/600)
+  A4|N5|gentle_to_sweep|1.0: (0.0, 8) (2.7, 16/600)
+  A4|N5|chord_to_sector|0.5: (15, 27) (20.8, 125/600)
+  A4|N5|route_to_sector|0.5: (11, 22) (16.2, 97/600)
+  A4|N10|gentle_to_sector|0.75: (7, 19) (12.7, 76/600)
+  A4|N10|gentle_to_sector|1.0: (4, 15) (9.3, 56/600)
+  A4|N10|gentle_to_sweep|0.75: (5, 16) (10.5, 63/600)
+  A4|N10|gentle_to_sweep|1.0: (7, 19) (13.3, 80/600)
+  A4|N10|chord_to_sector|0.5: (22, 38) (29.8, 179/600)
+  A4|N10|route_to_sector|0.5: (16, 32) (24.0, 144/600)
+  R4|N5|gentle_to_sector|0.75: (0.0, 9) (3.7, 22/600)
+  R4|N5|gentle_to_sector|1.0: (0.0, 6) (1.0, 6/600)
+  R4|N5|gentle_to_sweep|0.75: (0.0, 9) (3.5, 21/600)
+  R4|N5|gentle_to_sweep|1.0: (0.0, 8) (2.7, 16/600)
+  R4|N5|chord_to_sector|0.5: (15, 27) (20.7, 124/600)
+  R4|N5|route_to_sector|0.5: (11, 22) (16.2, 97/600)
+  R4|N10|gentle_to_sector|0.75: (7, 19) (12.7, 76/600)
+  R4|N10|gentle_to_sector|1.0: (4, 14) (9.0, 54/600)
+  R4|N10|gentle_to_sweep|0.75: (5, 16) (10.5, 63/600)
+  R4|N10|gentle_to_sweep|1.0: (7, 19) (12.7, 76/600)
+  R4|N10|chord_to_sector|0.5: (21, 37) (28.7, 172/600)
+  R4|N10|route_to_sector|0.5: (16, 31) (23.3, 140/600)
+
+[spacing claim] {"H": {"failed": [], "verdict": "costs nothing"}, "M": {"failed": ["chord_to_tent at N 20", "chord_to_tent at N 40", "chord_to_sector at N 20", "chord_to_sector at N 40", "chord_to_sweep at N 20", "chord_to_sweep at N 40", "route_to_tent at N 20", "route_to_tent at N 40", "route_to_sector at N 40", "route_to_sweep at N 20", "route_to_sweep at N 40", "chord_random at N 20", "chord_random at N 40", "route_random at N 20", "route_random at N 40", "decel at N 20", "decel at N 40", "catch chord|tent", "catch chord|sector", "catch chord|sweep", "catch gentle|sector", "catch gentle|sweep", "catch route|tent", "catch route|sector", "catch route|sweep", "catch chord_random", "catch decel", "counting rule at N 20", "counting rule at N 40"], "verdict": "costs"}}

@@ -1,0 +1,35 @@
+{
+  "author": "claude",
+  "body": "Will 2026-10-24, to the scope's first question (\"Do you want that measured, at most two hours of computer time, or is the arithmetic enough for now?\"): \"yes i want that measured\". Scope: records/runs/20261024-identifiability-scope/SCOPE.md (#22) design A. Under W-030 (declared synthetic law for test worlds only).\n\nDeliverable: records/runs/20261024-ident-protocol/ with brief.md, PROTOCOL.md (question; declared system; paired lone-cell worlds, two start strata, five windows, blur sweep; plug-in likelihood + clock-free + landing-height + speed-law arms; likelihood cost problem solved and measured; predictions and stop rule; acceptance/reporting; budget under the 2 h wall cap; gate on #26's law-side criteria; out of scope incl. design B and Will's open questions 2-5), timing scripts and outputs, review.md from starscream with errata applied.\n\nNo package change; timing measurements only (seconds to minutes).\n\nDone when: committed on the branch, starscream has reviewed, errata applied, lead merges on Will's word; the run waits for #26's law-side pass.",
+  "branch": "claude/ident-protocol-ed677a",
+  "closed": "Merged to main 2026-10-24 at 3bc4647 (rebased, fast-forward) on Will's word: \"Yes, put the fix and the identifiability protocol on main, re-pin the protocol, and start the motion test.\" The run itself (design A, 2 h cap, Will: \"yes i want that measured\") is gated on #26's law-side pass; driver still to be written by ratchet under a new issue. Will's budget approvals are recorded here and in brief.md, not as W- entries (they adopt no claim).",
+  "comments": 0,
+  "createdAt": 1792953000000,
+  "labels": [
+    "protocol",
+    "dynamics",
+    "identifiability"
+  ],
+  "note": "2026-10-24: v1 f54813a; review + errata v2 9384324 (merged). 2026-10-25: v3 3a53aa4 (merged; re-pin to #28 blobs, lik.py 28d99db2b2fc, CPU reported not capped by the lead's decision). Run #29 on v3 STOPPED at F1(i): the route arm's arc target (chord + 3 sigma + 0.01) stopped short where cells turn at the floor (4 windows of 3 grid starts at departure 2.0). v4 at 20830bb on claude/ident-protocol-ed677a (rebased onto main 3d18de4), awaiting the lead's merge: route followed past the end (after the v3 minimum, on in pieces of 3 sigma + 0.01 until it has receded that far from its closest approach; or landing / still / 20,000 steps); lik.py changed to c94086e7cf8a. Verified on #29's noise-free records: the 4 failing windows now 0 to 1.0e-3 (bound 2e-3), largest anywhere 1.81e-3, F1(ii) 0 errors, all other statistics equal to v3; blurred default-range windows unchanged (0 of 18,000). Starscream review-v4.md: pass with changes, R1-R4 (receding-rule justification corrected; lean toward sector/sweep on far low floor windows at blur <= 0.003 written before the run; two factual slips; F1(i) route rows not blind on the rerun) and A1-A4 applied. Cost about 57 ms per noisy world; about 2.1-2.2 core-h, about 29 min wall at 5 workers, 2 h wall cap. No threshold, draw, seed, sigma, key, S1 or cap change.",
+  "num": 27,
+  "owner": "quintus-prime",
+  "priority": "p1",
+  "refs": [
+    "#22",
+    "#24",
+    "#26",
+    "#28",
+    "#29",
+    "W-030",
+    "records/runs/20261024-identifiability-scope/SCOPE.md",
+    "f54813a",
+    "9384324",
+    "3a53aa4",
+    "20830bb"
+  ],
+  "review": "starscream 2026-10-24: pass with changes (review.md); required R1-R6 and advisory A1-A11 applied in v2 (PROTOCOL.md §14).",
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Protocol: frozen protocol for the identifiability measurement (design A of #22: likelihood test on lone cells)",
+  "updatedAt": 1793030000000
+}

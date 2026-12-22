@@ -1,0 +1,6 @@
+parent first block line starts NOT IN FORCE: True
+in-force test on parent (exact first line): False | "IN FORCE" substring in parent line: True
+in-force test on edited: True
+lines differing parent -> edited: 2 (expect 2: one removed, one added)
+exact line on a line of its own elsewhere in the edited file: 0 (parent; expect 0)
+line after the replaced one reads: 'replaces this first line, and only this line, with the exact'

@@ -1,0 +1,28 @@
+{
+  "author": "claude",
+  "body": "Agent-written (session e13cf057, 2026-11-12), on Will's typed direction of that day to promote the thought-experiment session's results into formal records from C-068 onward with full Lean proofs, starting with a review, a mapping of its exact claims against C-041 to C-067 and the list of what is not proved, and a proposed sequence of records. This issue is the review, the mapping and the proposal: records/runs/20261112-twoam-promotion/MAPPING.md. The other session's branch has no commit of its own; its notes and four check scripts were read in its worktree without change, the scripts and outputs pinned by copy and hash, the notes by hash only, and all four scripts rerun (three reproduce their saved outputs byte for byte). Each record in the proposed sequence (C-068 to C-075) gets its own issue when it is started. Nothing is adopted; the notes are speculation by their own account.\n\nDone when: the mapping is committed and independently reviewed, and each proposed record is either opened under its own issue or struck from the sequence with a reason.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794503461000,
+  "labels": [
+    "theory",
+    "records",
+    "for-will"
+  ],
+  "note_closed": "2026-11-12: CLOSED with the merge: main fast-forwarded ada0daef -> f842a201 (this session's branch claude/session-e13cf057-20261111, 144 commits) and pushed to GitHub (the neworigin remote, obelisk-theory) on Will's typed word \"fast-forward/merge this session's branch (C-060 through C-075) into main and push main to origin\" (ledger dec-20261112-merge-session-branch-and-push-main). Before the merge: the last recheck passed; check_proofs and check_docs passed in a fresh clone of f842a201; the research check and make check passed in the working tree; reproduce.sh rebuilt every module and ran all 91 axiom reports with only the three standard axioms and no download. The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-12 (session e13cf057). Every record of the proposed sequence is opened and in Lean, none struck: C-068 (#183), C-069 (#184), C-070 (#185), C-071 (#186), C-072 (#188), C-073 (#187), C-074 (#190), C-075 (#189); MAPPING.md says so, with what turned out narrower or different than listed (C-074's existence needed no fitting theorem; C-072's continuum statement and its failing cases). The reviewer confirmed at 16d9335a that the done-when is met. Ledger rows 286 to 290 (f55fb166) record Will's five typed messages to the thought-experiment session. The issue stays open until its work is merged to main, which is Will's to say; nothing is pushed and that session's branch is not merged.",
+  "note_reviewed": "REVIEWED 2026-11-12 by starscream at 169a629e and d7e6de57: pass with changes, findings 175 to 181. Corrected in 5eb398c8 (5bcae99f carried only the review file after an edit script failed); ledger row 285's agent-written statement corrected in the same commit. RECHECKED 2026-11-12 at 5eb398c8: pass, findings 175 to 181 closed; ledger row 285's quoted text confirmed unchanged and its corrected timing accurate. records/runs/20261111-formal-edition/review.md. Of the proposed sequence: C-068 opened and finished under #183; C-069 under #184 and C-070 under #185 are running; C-071 to C-075 not yet opened.",
+  "note_started": "STARTED 2026-11-12 by session e13cf057 on Will's typed direction (ledger dec-20261112-promote-2am-results-to-formal-records). Mapping committed in 169a629e; corrected in d7e6de57 after the other session committed its work (05d82a34) with a hand-off brief naming overlaps with C-055 items 23 to 25 that the first version missed. Independent review requested.",
+  "num": 182,
+  "owner": "session e13cf057",
+  "priority": "p1",
+  "refs": [
+    "records/runs/20261112-twoam-promotion/",
+    "claude/thought-experiments-5ad750 at 05d82a34 (its notes, scripts, outputs and hand-off brief; not merged)",
+    "#183"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "The thought-experiment session's results: review, mapping against C-041 to C-067, and a proposed sequence of formal records",
+  "updatedAt": 1794514876369
+}

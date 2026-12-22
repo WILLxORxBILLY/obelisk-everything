@@ -1,0 +1,32 @@
+# tracker #104 step 0 (ratchet): package/tests at 863d9cd (the #96 commit) from a git-archive copy, Python 3.14.8, -p no:cacheprovider --continue-on-collection-errors, last 30 lines kept
+# 863d9cd, no PYTHONPATH
+            R._piece = piece
+>       self.assertLess(calls[0], 5000)
+E       AssertionError: 412806 not less than 5000
+
+package/tests/test_regions.py:279: AssertionError
+=========================== short test summary info ============================
+FAILED package/tests/repository/test_obelisk_coordinate_reader_harness.py::test_frozen_package_identity_and_candidate_blinding
+FAILED package/tests/repository/test_obelisk_coordinate_reader_harness.py::test_exact_bytes_spans_and_object_referential_integrity
+FAILED package/tests/repository/test_obelisk_coordinate_reader_harness.py::test_actual_adapter_and_scorer_path_catches_defects
+FAILED package/tests/repository/test_obelisk_coordinate_reader_harness.py::test_independent_oracles_and_minimum_family_coverage
+FAILED package/tests/repository/test_obelisk_coordinate_reader_harness.py::test_named_abstention_states_and_unknown_geometry_remain_non_numeric
+FAILED package/tests/repository/test_obelisk_coordinate_reader_harness.py::test_recorded_evaluation_is_exactly_reproducible
+FAILED package/tests/test_flow.py::LabelTests::test_status_strings_state_w030
+FAILED package/tests/test_flow.py::LabelTests::test_the_law_is_declared_not_claimed
+FAILED package/tests/test_flow.py::LabelTests::test_viewer_echoes_the_same_law_status
+FAILED package/tests/test_flow.py::FiniteTimeTests::test_activation_as_speed_factor_scales_time_only
+FAILED package/tests/test_flow.py::TwoCellTests::test_reported_gap_is_the_flows_gap
+FAILED package/tests/test_flow.py::TrackerTwentyEightTests::test_covered_cell_near_the_edge_has_zero_gradient
+FAILED package/tests/test_flow.py::TrackerTwentyEightTests::test_every_moving_cell_respects_the_step_reach
+FAILED package/tests/test_flow.py::TrackerTwentyEightTests::test_landed_sector_cell_reads_zero_in_both_paths
+FAILED package/tests/test_installed.py::InstalledWindowTests::test_console_example_writes_a_synthetic_reading
+FAILED package/tests/test_polar.py::NearSurfaceSolidAngleTests::test_omega_is_non_negative_and_follows_its_leading_term
+FAILED package/tests/test_polar.py::NearSurfaceSolidAngleTests::test_omega_is_unchanged_away_from_the_surface
+FAILED package/tests/test_polar.py::NearSurfaceSeriesSpeedupTests::test_coefficients_are_the_series
+FAILED package/tests/test_polar.py::NearSurfaceSeriesSpeedupTests::test_series_values_are_bit_identical
+FAILED package/tests/test_regions.py::ReachTests::test_cell_hovering_above_the_floor_is_cheap
+FAILED package/tests/test_regions.py::ReachTests::test_rounding_ties_are_not_split
+FAILED package/tests/test_regions.py::NearPointSectionTests::test_near_equal_heights_are_cheap_and_continuous
+ERROR package/tests/repository/test_retained_obelisk_integrity.py
+22 failed, 165 passed, 3 skipped, 1 error, 38 subtests passed in 107.34s (0:01:47)

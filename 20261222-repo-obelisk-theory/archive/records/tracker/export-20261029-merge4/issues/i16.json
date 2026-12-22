@@ -1,0 +1,30 @@
+{
+  "author": "claude",
+  "body": "Will runs an out-of-context Perplexity deep researcher himself and pastes its output into a triage session (started 2026-10-22 by the lead's dispatching session). The desk drafts one bounded plain-text question per round, bins every claim in the paste as (a) reproduces and new to the record, (b) reproduces but already proved or recorded (with file and section), (c) wrong or unsupported with the counter-computation, or (d) uncheckable here, recomputing every number with polar.py closed forms and monte_carlo_gap and checking framing against TC-020 and CellRules.lean. S54 flagged wherever a paste presents a rule as adopted.\n\nDeliverable: records/runs/20261022-pplx-triage/ (external/round-N.md verbatim pastes, check scripts and outputs, running PACKET.md with prompt sent, bins, verified numbers and open questions for Will per round). Feeds #8; follows #10's method. No theory, carrier or Lean change; nothing adopted.\n\nDone when: Will says the triage is done, PACKET.md is committed on the branch, starscream has reviewed it, and the lead has merged it on Will's word.",
+  "branch": "claude/pplx-triage-bd9b2f",
+  "closed": "Merged to main 2026-10-23 at d4fc0a6 on Will's word (see #15).",
+  "comments": 1,
+  "createdAt": 1792735200000,
+  "labels": [
+    "theory",
+    "research",
+    "decision-support"
+  ],
+  "num": 16,
+  "owner": "pplx-triage",
+  "priority": "p1",
+  "refs": [
+    "#8",
+    "#10",
+    "TC-020 D6, D16, R6, S54",
+    "records/runs/20261022-drawing-rule-straight-line/",
+    "package/src/obelisk/polar.py",
+    "theory/proofs/lean/Obelisk/CellRules.lean"
+  ],
+  "review": "Desk closed 2026-10-23 at Will's word (\"Done\"). Branch claude/pplx-triage-bd9b2f tip 75541a9; packet records/runs/20261022-pplx-triage/PACKET.md, ten rounds. Survived into bin (a): the floor property separating shadow from sweep (round 2); names for the constructions (rounds 3-4: sweep = C-upward closure of the segment, shadow = spiky body, hull = cap body); the support-function formula; and, rounds 5 and 9, the smallest hereditary union rule satisfying both the straight-pull and A-frame properties, V(p) = conv(K ∪ Sec(p)), with a prose proof of heredity (every step desk-checked, not Lean) and its shape (= shadow tent on most near cells, = sector beyond the rim; round 10). Awaiting starscream review; merge on Will's word via the lead.",
+  "review2": "starscream 2026-10-23: pass with changes, F1-F6 required (V minimal only in the set form; V differs from the tent wherever r^2+h^2>1, the round-10 sample missed thin pieces; not a record candidate; floor property for h>0; spiky body vs its hull; ball fin not separated). Applied bb088ff, bbb3423; review.md beside PACKET.md.",
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Perplexity triage desk: bounded prompts for the L3 drawing rule, pastes checked against the repo",
+  "updatedAt": 1792806000000
+}

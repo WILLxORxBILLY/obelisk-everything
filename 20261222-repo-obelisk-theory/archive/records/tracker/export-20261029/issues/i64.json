@@ -1,0 +1,34 @@
+{
+  "author": "claude",
+  "body": "Batch 2 changed what a real-motion test can be: one look each from about ten independent stands decides the drawing at three hundredths (#49), provided the blur is independent from stand to stand and the stands are not concentrated low near the surface; a writer settling on a target of his own passes every guard and gets a drawing named (#55); 'lone' needs a displacement rule (#56); the blur a reader produces is not isotropic Gaussian (#52). Task (quintus-prime): SCOPE-V2.md in a new folder (not editing #43's SCOPE.md): the population design, its conditions and how each is checked from the data (stand-independence of blur via the blur study's replicates; a shared-bias check; the low-start exclusion; the loneness rule from #56 as a full-run check; the own-target symptom reported, not filtered), the conclusion forms (favoured, never chosen), what 'no result' looks like, budget classes, and a pilot in the synthetic system (per-writer paces drawn between half and double, mixed start heights, surface- and floor-rich pools per #52 item 11, the rounding blur model of #52's probe beside Gaussian) with predictions committed before the run. Questions for Will in plain words with the head's picks. Run folder records/runs/20261027-real-motion-scope-v2/.\n\nDone when: SCOPE-V2.md and the pilot written and run, starscream review passed; head merges on Will's word.",
+  "branch": "claude/obelisk-head-handover-a8d468",
+  "comments": 0,
+  "createdAt": 1793300000000,
+  "labels": [
+    "protocol",
+    "experiment"
+  ],
+  "note": "2026-10-27: STARTED (quintus-prime) at 675e1b2; predictions to be committed before the pilot.",
+  "note2": "2026-10-27: SCOPE-V2.md, predictions and pilot script committed before the run (d55f6e8). Design: many lone stands scored on their own with their own fitted pace, scores summed; five conditions each with its check, cost and 'no result' form (rounding jitter; a second reader for shared bias; a lean-zone exclusion by the first placed look; #56's loneness rule; the sign test first; the own-target symptom counted, never used to filter); frozen order with stop rules; 11 no-result forms; adversary rows 14-21. Found while writing: #43's motion and drift checks assume equal independent noise in the three space coordinates, which a reader's height-and-departure blur breaks (stationary looks pass 4.1% and 4.7% against the intended 1%); restated in height and departure. Counting rule and check-family choice fixed before the run; predicted: nothing counts at three hundredths; the default pool counts from 10 stands at a hundredth, surface- and floor-rich pools from 20. Pilot started.",
+  "note3": "2026-10-27: FINISHED (quintus-prime), committed by the head (pilot at d55f6e8; 17.7 min; nothing cut; control gate held). In the synthetic system, adding up many stands with four dated looks each picks the right drawing at a hundredth: 8 of 24 eligible settings count under batch-level checks (default pool from 5 stands; surface- and floor-rich pools from 20), 5 under stand-by-stand; the pre-fixed rule picks batch-level. Nothing counts at three hundredths: a drawing is named in only 3-25 of 400 tent batches against 379 sweep, so 'no result' is far likelier under the tent. Stationary stands and constant-speed drifts never named (6,000 batches per family); the slowing drift still passes (343 of 350, mostly the sector). #43's motion and drift checks under the reader's blur pass pure noise 4.15% / 4.71% instead of 1%; restated in height and departure 1.01% / 0.97% (0.09 / 0.04 at the 1.25x check blur, part of why tent batches are rarely named). One-step designs lean against the tent at 0.03; rounding shows in the route-only answer. Five predictions missed in part. Four questions for Will with picks: count the writers first; do not count two-date writers; leave out very low stands; a second reader. Starscream review dispatched.",
+  "note4": "2026-10-27: REVIEWED (d10f7e1; pass with changes, 8): 56 tallies reproduce; gate and rule tests hold; the false-pass rates derived exactly. F1 (high): under batch-level checks one true mover lets a batch of straight drifters be named and the drifters pick the drawing (one cone-hanging mover plus 19 inward drifters: named 150 of 200, wrong 114); stand-by-stand checks never name a batch with two or fewer movers; the pre-fixed choice rule tested pure adversary batches only. Head's decision: the stand-by-stand family governs (every stand passes its own motion and drift checks before its score enters the pooled decision); scope becomes v2.1 with the mixed-batch adversary added; 5 settings count. F2: 'nothing counts at three hundredths' came from the 1.25x check blur (1.0x rows count at 20-40 stands; the multiplier costs 4(f^2-1) per stand and does not shrink with stands). F3: plain-words figures to Will corrected. Owner applying.",
+  "note5": "2026-10-27: errata applied (c386fd6; scope now v2.1): the stand-by-stand check family governs; the mixed-batch adversary added to the adversary table and the choice rule; 5 settings count, all at a hundredth (default pool at 10, 20, 40 writers' stands; near-surface and floor-rich pools at 40); at three hundredths nothing counts under stand-by-stand checks at either check blur (the tent is named but wrong about half the time); the 1.0x batch-level rows and the multiplier's cost reported; figures and the questions to Will reworded in plain words. Recheck dispatched.",
+  "note6": "2026-10-27: RECHECK pass with three wording changes (named vs right: at 10 writers' stands with the tent in force, 200 repeats gave 171 right, 7 wrong, 22 no answer; the curved-stands mechanism labelled an explanation; bookkeeping), applied by the head. Standing: SCOPE-V2.md v2.1, a population design in which every writer's stand must pass its own motion and drift checks before its evidence is added up; in the synthetic system this picks the right drawing at a hundredth from 10 stands (default mix) or 40 (near-surface or floor-rich), nothing at three hundredths; #43's checks restated in height and departure; the mixed-batch adversary and the slowing drift remain the named limits; four questions for Will in plain words with picks drafted for the head. Merge on Will's word.",
+  "note_merge": "2026-10-28: DONE: landed on main by the fast-forward 779d15c -> ca300ff on Will's word W-041 (records/runs/20261028-merge-1/MERGE.md). Consolidation only.",
+  "num": 64,
+  "owner": "quintus-prime",
+  "priority": "p2",
+  "refs": [
+    "#43",
+    "#49",
+    "#55",
+    "#56",
+    "#52",
+    "W-032",
+    "W-035"
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Real-motion scope, revision 2: a population design (many stands, one window each) built on #49, #55, #56 and #52, with a pilot under pre-registered predictions",
+  "updatedAt": 1793569000000
+}

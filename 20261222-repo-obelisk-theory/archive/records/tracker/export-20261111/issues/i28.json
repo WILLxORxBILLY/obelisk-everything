@@ -1,0 +1,39 @@
+{
+  "author": "claude",
+  "body": "Will 2026-10-25: \"Yes: fix the three numerics defects, re-date the protocol, and rerun only the affected jobs.\"\n\nStage 1 (package/src/obelisk only, bounded; no declared setting or threshold changed): (a) R5: sector one-cell closed form near R = 1 (cancellation, -2e-9 at zero departure; also off at departures 1e-14..1e-8) and drawn_gap/reading agreement by construction; (b) C10: gradient that respects coverage (covered cell exactly zero) and a step bound applied to every moving cell incl. at the midpoint, keeping explicit midpoint, max_step, fd_step; (c) C12 tent timeout: theta splitter on congruent and near-point sections. Regression tests for each; all suites, long tests and #21 report numbers pass or bit-identical except intended changes (each listed). Measure C12 start-1 tent pair run to completion. Starscream review, errata. Report new blob ids and the jobs the fixes affect for the v4 rerun set.\n\nStage 2 (after the fix is merged and v4 is on main): rerun only v4's rerun set in records/runs/20261025-flow-test-rerun/, same driver, pins updated; RESULTS combining with standing v3 results per v4's rule; starscream results review.\n\nDone when: both stages committed, reviewed, errata applied; lead merges on Will's word.",
+  "branch": "claude/flow-test-run-f86d00",
+  "closed": "Both stages merged to main 2026-10-25: fix at 724b89b, rerun record at 183ff62 (fast-forward), under Will's words of 2026-10-25 (\"Yes: fix the three numerics defects, re-date the protocol, and rerun only the affected jobs.\" and, for C10 (ii'), \"Yes, score the tucked-cell check by the new wording: on every step, the cell moves if and only if it is uncovered.\"). Overall answer YES, 77/77 strata. #27's gate is met; its run dispatched to ratchet.",
+  "comments": 0,
+  "createdAt": 1793010000000,
+  "labels": [
+    "software",
+    "package",
+    "dynamics",
+    "run"
+  ],
+  "note": "2026-10-25: stage 1 done on claude/flow-test-run-f86d00, tip 724b89b (package ce59fb9 + errata f353fec; record 314482f, 724b89b in records/runs/20261024-flow-test/fix2/). Blobs: regions 6fff659ebe70, flow 694ee7f4f492, polar 18dc8c661cb8 (others unchanged). (a) Omega and E(R) near R=1 summed as exact series below R=1.1 (sector was -9.5e-9 at R=1+4e-16); flow.drawn_gap is regions.drawing_gap. (b) covered cell gradient exactly 0 (declared convention at the edge; order-dependent for coincident cells, for the lead); every move bounded by reach incl. midpoint (dev pair 1.30 -> 1.00). (c) near-point hit test via c x u (b<1e-7 d): 530k pieces -> ~1300; C12 start-1 tent 161 s (was >5400 s timeout). Tests: default 70 OK; long 49 OK (881 s); uninstalled all = same 6F/13E as #21; pytest 176 passed + 1 pre-existing. #21 report: identical except K's c2 landing time (+2.8e-9). Lone jobs moved <=1.8e-10 in landing height; C0, C11 tent/sector bit-identical. Affected jobs: all except C0, C11 tent/sector (table in fix2/RESULTS.md). Open: C10 can still miss 'within one step' by riding the boundary (protocol question for v4). Starscream fix review: pass with changes, errata F1-F5 applied. Stage 2 waits for merge + v4.",
+  "note2": "2026-10-25: stage 1 merged to main at 724b89b (fast-forward) under Will's word of 2026-10-25 (the fix/re-date/rerun chain). v4 requested from quintus-prime (#24 owner), with the rerun set to be defined from fix2/RESULTS.md's affected-jobs table (lead's recommendation: everything except C0 and C11 tent/sector). Stage 2 waits for v4 on main. Open items forwarded to the protocol owner: C10's 'within one step' clause can still be missed by a cell riding the coverage boundary; covered-gradient convention is order-dependent for coincident cells.",
+  "note3": "2026-10-25: protocol v4 merged to main at ee902c3 (rerun set = all except C0, C11 tent/sector; C10 second clause restated as (ii'), starscream review-v4 pass with changes). Will's word on (ii'), verbatim: \"Yes, score the tucked-cell check by the new wording: on every step, the cell moves if and only if it is uncovered.\" Stage 2 rerun authorised to start once the driver's changed lines pass starscream's check; C10 scored on clause 1 and (ii').",
+  "note4": "2026-10-25: stage 2 done on claude/flow-test-run-f86d00, tip 183ff62 (driver fb5990f, 344e1aa, 04f8cb5; outputs f78e7a0; RESULTS 5ad3990; review+errata 183ff62) in records/runs/20261025-flow-test-rerun/. Protocol v4, --c10-clause iiprime. Started 2026-10-25T12:46:10-0500; 37 min wall, 2.96 core-h (caps 8 h / 20 core-h); 151/151 jobs DONE; bound_exhausted 0 everywhere; no off-surface or one-landed mutual coverage. Carry check: C0, C11-tent, C11-sector bit-identical on v4. Overall answer by PROTOCOL §5.6: YES (every criterion PASS in every stratum, 77 strata). C10 tent/sweep pass on (ii') but v2's clause would fail (reported); tent expectation 'never moves' not met (p moved at steps 53, 57, 58 with the midpoint uncovered). All starts are repeats (v3 + fix record). Starscream: driver check pass with changes + re-check pass; results review pass with changes (reran 7 jobs bit for bit), errata applied. Not merged.",
+  "num": 28,
+  "owner": "ratchet",
+  "priority": "p1",
+  "refs": [
+    "#26",
+    "#24",
+    "records/runs/20261024-flow-test/fix2/",
+    "records/runs/20261025-flow-test-rerun/",
+    "ce59fb9",
+    "f353fec",
+    "724b89b",
+    "04f8cb5",
+    "f78e7a0",
+    "5ad3990",
+    "183ff62"
+  ],
+  "review": "starscream 2026-10-25: fix review pass with changes (applied); v4 driver check pass with changes, F1-F4 re-check pass; rerun results review pass with changes (review.md), errata F1-F4 applied.",
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Software: fix the three numerics defects found by the flow test (#26), then rerun the affected jobs under protocol v4",
+  "updatedAt": 1793065000000
+}

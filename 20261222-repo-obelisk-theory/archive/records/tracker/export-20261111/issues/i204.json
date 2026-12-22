@@ -1,0 +1,28 @@
+{
+  "author": "claude",
+  "body": "Will opened the Claude Code session b7231f99 on 2026-11-13 03:54Z with a message whose first line he wrote himself, \"OBELISK HEAD - theory advancement\", in place of the placeholder line of a prompt the session e13cf057 had rendered for him (ledger row 325); the rest of the message is that rendered prompt, agent-written, word for word, carried by him by hand. Its instructions are read as his direction; its wording is not attributed to him.\n\nScope: run the onboarding brief's first checks (section 6) and report them; change the dated lead note at the top of CLAUDE.md, as that message instructs; carry ledger row 325 (the session e13cf057's last row, on its branch only) onto this branch so the ledger stays continuous, and add a row for the opening message (his one typed line as his words, the rest as carried agent-written text); open one issue for each of the three readiness steps (#205, #206, #207). Nothing on main, nothing pushed, no theory text, no adoption.\n\nDone when: the check results are reported to Will; the lead note and the ledger rows are committed on this branch; the ledger row's quotes are machine-checked against the transcript; the branch is merged to main on Will's word (this issue closes with that merge).",
+  "branch": "claude/head-b7231f99-20261113 (working copy .claude/worktrees/head-b7231f99, cut from main at d6b238ae)",
+  "comments": 0,
+  "createdAt": 1794542349300,
+  "labels": [
+    "bookkeeping"
+  ],
+  "note_closed": "2026-11-13: CLOSED with the merge (7c7d7fef on main, pushed to neworigin on Will's word, ledger row 330). The lead note, ledger rows 325 to 347 (quotes machine-checked by the reviewer against both transcripts: every row passes) and the onboarding checks are on main.",
+  "note_committed": "COMMITTED 2026-11-13 05:05Z: 769b09a6 on claude/head-b7231f99-20261113 (one commit ahead of main d6b238ae; 25 files), on Will's \"Commit the working tree changes with a sensible message.\" (ledger row 328, dec-20261113-commit-head-session-work; the text the app's Commit button sends, clicked or typed not shown). Holds the lead note, ledger rows 325 (copied unchanged from e13cf057's 53c3a73b, said so in the message) to 328, and the work of #205 to #208. Not pushed; main not moved.",
+  "note_finished": "FINISHED 2026-11-13 UTC (head session b7231f99), NOT COMMITTED. Checks in the main checkout at d6b238ae (main = neworigin/main as recorded locally; no fetch was run): check_proofs PASS, check_docs PASS, check_research PASS (pinned 349), make check PASS (101 and 241 tests, 2 skipped; repository verification 0 errors; operating-state passed); claims_register --statements FAIL, 101 differences, known (#48). Every branch ahead of main maps to an open issue. Found: the worker session #203 is at 0ae1dbcb, not main's tip, and has uncommitted files (a run folder and three new Lean modules), left alone; five open issues (#3, #5, #12, #79, #108) name branches not in this checkout. In the working copy .claude/worktrees/head-b7231f99 (branch claude/head-b7231f99-20261113 = main): the lead note at the top of CLAUDE.md; ledger row 325 copied from 53c3a73b (first by cherry-pick, then the commit undone by soft reset because the standing rule is no commit until Will says when; the row is kept uncommitted); ledger row 326, the opening message (his one typed line as his words; the rest checked by script identical to e13cf057's rendered prompt and recorded as agent-written); the README count sentence (326 rows); records/runs/20261113-head-readiness/ (brief.md, READINESS.md). check_docs passes in the working copy; the research and operating-state checks cannot run there without untracked helpers in the main checkout, to be run before any merge.",
+  "note_started": "STARTED 2026-11-13 UTC by the head session b7231f99, on the opening message described in the body.",
+  "num": 204,
+  "owner": "head session b7231f99",
+  "priority": "p2",
+  "refs": [
+    147,
+    195,
+    196,
+    202,
+    203
+  ],
+  "reviewer": "starscream (the ledger row's attribution only)",
+  "status": "done",
+  "title": "Head session b7231f99: onboarding checks, the lead note, and the ledger rows for its opening",
+  "updatedAt": 1794555300000
+}

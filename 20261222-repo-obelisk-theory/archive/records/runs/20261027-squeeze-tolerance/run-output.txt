@@ -1,0 +1,176 @@
+squeeze75 (tracker #75) mode run; HEAD 33c82f90a5483fafd4b69c7cddf36902f723211b; predictions.md sha256 f380babfd6f69165f141e850138a922a0ab842236d1ea27f5c0fb4508d41248c; predictions last committed: 33c82f90a5483fafd4b69c7cddf36902f723211b 2026-10-27T19:35:45-05:00; cwd /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/run75-empty
+interpreter /Library/Developer/CommandLineTools/usr/bin/python3 3.9.6; this file blob e57529a03079af3f5aaaca09809893b1f4f992d7 sha256 8eb1b48beb2cc56dddd8f58287c97cf1c09ebea19774691ad043d1243150aa28; last committed: 33c82f90a5483fafd4b69c7cddf36902f723211b 2026-10-27T19:35:45-05:00
+  import records/runs/20261027-shared-bias/shared73.py blob 7856356a7b8cef132394fd3eb536ecdd60d8565a; shared73.PREFIX rm64; shared73.S 2000
+  gate reference records/runs/20261027-shared-bias/review-probe-rev73.json blob 0ce880a9e2aa562bcc89371e1ee04ddb41a084c0; records/runs/20261027-real-motion-scope-v2/results.json blob 2f6b2f629a0a0d5babb4ee0900243fdc6183c8a7
+  records/runs/20261027-real-motion-scope-v2/pilot64.py blob e63ac53fca35d00d8c75af62c1854eb3eb9af78c
+  records/runs/20261027-real-motion-scope/timescale_check.py blob c41f3545b27d62b52f97290bc51b33a611c6f227
+  records/runs/20261027-real-motion-scope/timescale_check_v2.py blob 28691f0bb1d4f8a00da7df15c26862e8ad62b0e3
+  records/runs/20261024-ident-protocol/lik.py blob c94086e7cf8a2196a26cf44cfcc3c88862ce0fd0
+  package/src/obelisk/flow.py blob e95d53385ea6eb571e0125c9be2942e166bf2432
+  package/src/obelisk/regions.py blob 6fff659ebe704bba39d8c3894413a87f3fdc4867
+  package/src/obelisk/polar.py blob d218bc27c52077b4583e5d2f60982eb0e2dce29e
+  package/src/obelisk/cells.py blob d38ca69ad3b97061ff13a48ad431b359b4fdc794
+  package/src/obelisk/geometry.py blob bfa15e79a74705b54721d3e7c8393cfcbe3d05da
+  package/src/obelisk/worlds/flow_world.py blob f2e499c779e52bb0fc5468ef9b4da5a608c118cf
+  obelisk.flow resolves to /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/package/src/obelisk/flow.py
+  sector cache /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/records/runs/20261027-ident-test-v5/work/sector_cache.json git hash-object 5ec09901ab5199ccddd8946c2c515a40c839dfb9
+  uncommitted in the run folder: ?? records/runs/20261027-squeeze-tolerance/run-output.txt; ?? records/runs/20261027-squeeze-tolerance/start-time.txt; ?? records/runs/20261027-squeeze-tolerance/time-output.txt
+  centres: departure 0.54, height 0.511; groups N (10, 20, 40, 80); dispatch cap 37 min
+  rule self-test: perfect, every truth named: counts=True (required True)
+  rule self-test: always names the sweep: counts=False (required False)
+  rule self-test: tent-sweep perfect, tent-sector at chance: counts=False (required False)
+  rule self-test: tent rarely named, never wrong when named: counts=False (required False)
+  rule self-test: 3 of 50 wrong under one truth (6%): counts=False (required False)
+  rule self-test: 2 of 40 named wrong (5%, upper 16.9%): counts=False (required False)
+  rule self-test: 1 of 50 wrong under each truth: counts=True (required True)
+conditions, in run order: base, d_dx0.95, d_dx1.05, dc_dx0.9, d_dx0.97, d_dx1.03, dc_dx0.97, dc_dx1.03, d_hx0.97, d_hx1.03, dc_hx0.97, dc_hx1.03, dc_dx0.95, dc_dx1.05, d_hx0.95, d_hx1.05, dc_hx0.95, dc_hx1.05, d_dx0.93, d_dx1.07, dc_dx0.93, dc_dx1.07, d_hx0.93, d_hx1.07, dc_hx0.93, dc_hx1.07
+[stage] generate D: 2000 jobs, 99.4 s wall (process +100 s)
+[stage] score base (base, ring 0): 2000 jobs, 33.7 s wall (process +133 s)
+[stage] score d_dx0.95 (gate, ring 2): 2000 jobs, 35.3 s wall (process +169 s)
+[stage] score d_dx1.05 (gate, ring 2): 2000 jobs, 37.4 s wall (process +206 s)
+[stage] score dc_dx0.9 (gate, ring None): 2000 jobs, 36.4 s wall (process +242 s)
+[stage] score d_dx0.97 (factor, ring 1): 2000 jobs, 35.7 s wall (process +278 s)
+[stage] score d_dx1.03 (factor, ring 1): 2000 jobs, 31.2 s wall (process +309 s)
+[stage] score dc_dx0.97 (factor, ring 1): 2000 jobs, 36.3 s wall (process +346 s)
+[stage] score dc_dx1.03 (factor, ring 1): 2000 jobs, 36.0 s wall (process +382 s)
+[stage] score d_hx0.97 (factor, ring 1): 2000 jobs, 37.0 s wall (process +419 s)
+[stage] score d_hx1.03 (factor, ring 1): 2000 jobs, 36.0 s wall (process +455 s)
+[stage] score dc_hx0.97 (factor, ring 1): 2000 jobs, 31.4 s wall (process +486 s)
+[stage] score dc_hx1.03 (factor, ring 1): 2000 jobs, 27.1 s wall (process +513 s)
+[stage] score dc_dx0.95 (factor, ring 2): 2000 jobs, 26.9 s wall (process +540 s)
+[stage] score dc_dx1.05 (factor, ring 2): 2000 jobs, 27.9 s wall (process +568 s)
+[stage] score d_hx0.95 (factor, ring 2): 2000 jobs, 30.5 s wall (process +598 s)
+[stage] score d_hx1.05 (factor, ring 2): 2000 jobs, 34.7 s wall (process +633 s)
+[stage] score dc_hx0.95 (factor, ring 2): 2000 jobs, 36.1 s wall (process +669 s)
+[stage] score dc_hx1.05 (factor, ring 2): 2000 jobs, 36.7 s wall (process +706 s)
+[stage] score d_dx0.93 (factor, ring 3): 2000 jobs, 30.9 s wall (process +737 s)
+[stage] score d_dx1.07 (factor, ring 3): 2000 jobs, 33.9 s wall (process +771 s)
+[stage] score dc_dx0.93 (factor, ring 3): 2000 jobs, 32.7 s wall (process +803 s)
+[stage] score dc_dx1.07 (factor, ring 3): 2000 jobs, 32.0 s wall (process +835 s)
+[stage] score d_hx0.93 (factor, ring 3): 2000 jobs, 29.6 s wall (process +865 s)
+[stage] score d_hx1.07 (factor, ring 3): 2000 jobs, 33.9 s wall (process +899 s)
+[stage] score dc_hx0.93 (factor, ring 3): 2000 jobs, 36.0 s wall (process +935 s)
+[stage] score dc_hx1.07 (factor, ring 3): 2000 jobs, 36.5 s wall (process +971 s)
+scoring finished at +971.4 s; cut: none
+GATES {"G-a base": true, "G-r d_dx0.95": true, "G-r d_dx1.05": true, "G-r dc_dx0.9": true}  interpretable: True
+
+clips (height clipped, axis distance clipped): {"d_dx0.95": [69, 0], "d_dx1.05": [69, 0], "dc_dx0.9": [69, 0], "d_dx0.97": [69, 0], "d_dx1.03": [69, 0], "dc_dx0.97": [69, 0], "dc_dx1.03": [69, 0], "d_hx0.97": [70, 0], "d_hx1.03": [69, 0], "dc_hx0.97": [6, 0], "dc_hx1.03": [153, 0], "dc_dx0.95": [69, 0], "dc_dx1.05": [69, 0], "d_hx0.95": [70, 0], "d_hx1.05": [69, 0], "dc_hx1.05": [182, 0], "d_dx0.93": [69, 0], "d_dx1.07": [69, 0], "dc_dx0.93": [69, 0], "dc_dx1.07": [69, 0], "d_hx0.93": [70, 0], "d_hx1.07": [69, 0], "dc_hx1.07": [210, 0]}
+
+Decision arm, PS, x1.25, condition (a) off. Per truth tent | sector | sweep: named/groups [conf_t tent/sector/sweep] dated err % | path-alone err % | the two answers differ % (of named).
+Counts = the frozen counting rule, all truths; tent = the tent's own part of it.
+base       N10  COUNTS tent:Y | 178/200 [171/0/7] t3.9 r7.9 x7.3 | 194/200 [0/194/0] t0.0 r0.0 x0.0 | 200/200 [0/0/200] t0.0 r0.0 x0.0
+base       N20  COUNTS tent:Y | 99/100 [98/0/1] t1.0 r2.0 x1.0 | 100/100 [0/100/0] t0.0 r0.0 x0.0 | 100/100 [0/0/100] t0.0 r0.0 x0.0
+base       N40  COUNTS tent:Y | 50/50 [50/0/0] t0.0 r0.0 x0.0 | 50/50 [0/50/0] t0.0 r0.0 x0.0 | 50/50 [0/0/50] t0.0 r0.0 x0.0
+base       N80  COUNTS tent:Y | 25/25 [25/0/0] t0.0 r0.0 x0.0 | 25/25 [0/25/0] t0.0 r0.0 x0.0 | 25/25 [0/0/25] t0.0 r0.0 x0.0
+d_dx0.95   N10  no     tent:n | 175/200 [152/0/23] t13.1 r42.3 x29.1 | 194/200 [1/193/0] t0.5 r1.0 x0.5 | 200/200 [0/0/200] t0.0 r0.0 x0.0
+d_dx0.95   N20  no     tent:n | 99/100 [94/0/5] t5.1 r33.3 x28.3 | 100/100 [0/100/0] t0.0 r0.0 x0.0 | 100/100 [0/0/100] t0.0 r0.0 x0.0
+d_dx0.95   N40  COUNTS tent:Y | 50/50 [50/0/0] t0.0 r30.0 x30.0 | 50/50 [0/50/0] t0.0 r0.0 x0.0 | 50/50 [0/0/50] t0.0 r0.0 x0.0
+d_dx0.95   N80  COUNTS tent:Y | 25/25 [25/0/0] t0.0 r20.0 x20.0 | 25/25 [0/25/0] t0.0 r0.0 x0.0 | 25/25 [0/0/25] t0.0 r0.0 x0.0
+d_dx1.05   N10  COUNTS tent:Y | 181/200 [180/0/1] t0.6 r1.7 x1.1 | 194/200 [0/194/0] t0.0 r0.0 x0.0 | 200/200 [0/0/200] t0.0 r15.5 x15.5
+d_dx1.05   N20  COUNTS tent:Y | 100/100 [99/0/1] t1.0 r1.0 x0.0 | 100/100 [0/100/0] t0.0 r0.0 x0.0 | 100/100 [0/0/100] t0.0 r5.0 x5.0
+d_dx1.05   N40  COUNTS tent:Y | 50/50 [50/0/0] t0.0 r0.0 x0.0 | 50/50 [0/50/0] t0.0 r0.0 x0.0 | 50/50 [0/0/50] t0.0 r0.0 x0.0
+d_dx1.05   N80  COUNTS tent:Y | 25/25 [25/0/0] t0.0 r0.0 x0.0 | 25/25 [0/25/0] t0.0 r0.0 x0.0 | 25/25 [0/0/25] t0.0 r0.0 x0.0
+dc_dx0.9   N10  no     tent:n | 173/200 [48/0/125] t72.3 r83.8 x17.3 | 193/200 [2/191/0] t1.0 r3.1 x2.1 | 200/200 [0/0/200] t0.0 r0.0 x0.0
+dc_dx0.9   N20  no     tent:n | 99/100 [26/0/73] t73.7 r88.9 x19.2 | 100/100 [0/100/0] t0.0 r0.0 x0.0 | 100/100 [0/0/100] t0.0 r0.0 x0.0
+dc_dx0.9   N40  no     tent:n | 50/50 [11/0/39] t78.0 r96.0 x18.0 | 50/50 [0/50/0] t0.0 r0.0 x0.0 | 50/50 [0/0/50] t0.0 r0.0 x0.0
+dc_dx0.9   N80  no     tent:n | 25/25 [6/0/19] t76.0 r100.0 x24.0 | 25/25 [0/25/0] t0.0 r0.0 x0.0 | 25/25 [0/0/25] t0.0 r0.0 x0.0
+d_dx0.97   N10  no     tent:n | 177/200 [162/0/15] t8.5 r20.9 x12.4 | 194/200 [0/194/0] t0.0 r0.0 x0.0 | 200/200 [0/0/200] t0.0 r0.0 x0.0
+d_dx0.97   N20  COUNTS tent:Y | 99/100 [96/0/3] t3.0 r8.1 x5.1 | 100/100 [0/100/0] t0.0 r0.0 x0.0 | 100/100 [0/0/100] t0.0 r0.0 x0.0
+d_dx0.97   N40  COUNTS tent:Y | 50/50 [50/0/0] t0.0 r2.0 x2.0 | 50/50 [0/50/0] t0.0 r0.0 x0.0 | 50/50 [0/0/50] t0.0 r0.0 x0.0
+d_dx0.97   N80  COUNTS tent:Y | 25/25 [25/0/0] t0.0 r0.0 x0.0 | 25/25 [0/25/0] t0.0 r0.0 x0.0 | 25/25 [0/0/25] t0.0 r0.0 x0.0
+d_dx1.03   N10  COUNTS tent:Y | 179/200 [177/0/2] t1.1 r0.6 x0.6 | 194/200 [0/194/0] t0.0 r0.0 x0.0 | 200/200 [0/0/200] t0.0 r1.0 x1.0
+d_dx1.03   N20  COUNTS tent:Y | 100/100 [99/0/1] t1.0 r1.0 x0.0 | 100/100 [0/100/0] t0.0 r0.0 x0.0 | 100/100 [0/0/100] t0.0 r0.0 x0.0
+d_dx1.03   N40  COUNTS tent:Y | 50/50 [50/0/0] t0.0 r0.0 x0.0 | 50/50 [0/50/0] t0.0 r0.0 x0.0 | 50/50 [0/0/50] t0.0 r0.0 x0.0
+d_dx1.03   N80  COUNTS tent:Y | 25/25 [25/0/0] t0.0 r0.0 x0.0 | 25/25 [0/25/0] t0.0 r0.0 x0.0 | 25/25 [0/0/25] t0.0 r0.0 x0.0
+dc_dx0.97  N10  no     tent:n | 177/200 [158/0/19] t10.7 r19.8 x10.2 | 194/200 [0/194/0] t0.0 r0.0 x0.0 | 200/200 [0/0/200] t0.0 r0.0 x0.0
+dc_dx0.97  N20  no     tent:n | 99/100 [94/0/5] t5.1 r7.1 x4.0 | 100/100 [0/100/0] t0.0 r0.0 x0.0 | 100/100 [0/0/100] t0.0 r0.0 x0.0
+dc_dx0.97  N40  COUNTS tent:Y | 50/50 [50/0/0] t0.0 r0.0 x0.0 | 50/50 [0/50/0] t0.0 r0.0 x0.0 | 50/50 [0/0/50] t0.0 r0.0 x0.0
+dc_dx0.97  N80  COUNTS tent:Y | 25/25 [25/0/0] t0.0 r0.0 x0.0 | 25/25 [0/25/0] t0.0 r0.0 x0.0 | 25/25 [0/0/25] t0.0 r0.0 x0.0
+dc_dx1.03  N10  COUNTS tent:Y | 179/200 [177/0/2] t1.1 r0.6 x0.6 | 194/200 [0/194/0] t0.0 r0.0 x0.0 | 200/200 [0/0/200] t0.0 r1.0 x1.0
+dc_dx1.03  N20  COUNTS tent:Y | 100/100 [99/0/1] t1.0 r1.0 x0.0 | 100/100 [0/100/0] t0.0 r0.0 x0.0 | 100/100 [0/0/100] t0.0 r0.0 x0.0
+dc_dx1.03  N40  COUNTS tent:Y | 50/50 [50/0/0] t0.0 r0.0 x0.0 | 50/50 [0/50/0] t0.0 r0.0 x0.0 | 50/50 [0/0/50] t0.0 r0.0 x0.0
+dc_dx1.03  N80  COUNTS tent:Y | 25/25 [25/0/0] t0.0 r0.0 x0.0 | 25/25 [0/25/0] t0.0 r0.0 x0.0 | 25/25 [0/0/25] t0.0 r0.0 x0.0
+d_hx0.97   N10  COUNTS tent:Y | 178/200 [175/1/2] t1.7 r1.1 x0.6 | 194/200 [0/194/0] t0.0 r0.0 x0.0 | 200/200 [0/0/200] t0.0 r1.0 x1.0
+d_hx0.97   N20  COUNTS tent:Y | 99/100 [98/0/1] t1.0 r1.0 x0.0 | 100/100 [0/100/0] t0.0 r0.0 x0.0 | 100/100 [0/0/100] t0.0 r0.0 x0.0
+d_hx0.97   N40  COUNTS tent:Y | 50/50 [50/0/0] t0.0 r0.0 x0.0 | 50/50 [0/50/0] t0.0 r0.0 x0.0 | 50/50 [0/0/50] t0.0 r0.0 x0.0
+d_hx0.97   N80  COUNTS tent:Y | 25/25 [25/0/0] t0.0 r0.0 x0.0 | 25/25 [0/25/0] t0.0 r0.0 x0.0 | 25/25 [0/0/25] t0.0 r0.0 x0.0
+d_hx1.03   N10  no     tent:n | 179/200 [165/0/14] t7.8 r18.4 x10.6 | 194/200 [0/194/0] t0.0 r0.0 x0.0 | 200/200 [0/0/200] t0.0 r0.0 x0.0
+d_hx1.03   N20  COUNTS tent:Y | 100/100 [98/0/2] t2.0 r7.0 x5.0 | 100/100 [0/100/0] t0.0 r0.0 x0.0 | 100/100 [0/0/100] t0.0 r0.0 x0.0
+d_hx1.03   N40  COUNTS tent:Y | 50/50 [50/0/0] t0.0 r0.0 x0.0 | 50/50 [0/50/0] t0.0 r0.0 x0.0 | 50/50 [0/0/50] t0.0 r0.0 x0.0
+d_hx1.03   N80  COUNTS tent:Y | 25/25 [25/0/0] t0.0 r0.0 x0.0 | 25/25 [0/25/0] t0.0 r0.0 x0.0 | 25/25 [0/0/25] t0.0 r0.0 x0.0
+dc_hx0.97  N10  COUNTS tent:Y | 178/200 [175/1/2] t1.7 r1.1 x0.6 | 194/200 [0/194/0] t0.0 r0.0 x0.0 | 200/200 [0/0/200] t0.0 r1.0 x1.0
+dc_hx0.97  N20  COUNTS tent:Y | 99/100 [98/0/1] t1.0 r1.0 x0.0 | 100/100 [0/100/0] t0.0 r0.0 x0.0 | 100/100 [0/0/100] t0.0 r0.0 x0.0
+dc_hx0.97  N40  COUNTS tent:Y | 50/50 [50/0/0] t0.0 r0.0 x0.0 | 50/50 [0/50/0] t0.0 r0.0 x0.0 | 50/50 [0/0/50] t0.0 r0.0 x0.0
+dc_hx0.97  N80  COUNTS tent:Y | 25/25 [25/0/0] t0.0 r0.0 x0.0 | 25/25 [0/25/0] t0.0 r0.0 x0.0 | 25/25 [0/0/25] t0.0 r0.0 x0.0
+dc_hx1.03  N10  no     tent:n | 179/200 [164/0/15] t8.4 r18.4 x10.1 | 194/200 [0/194/0] t0.0 r0.0 x0.0 | 200/200 [0/0/200] t0.0 r0.0 x0.0
+dc_hx1.03  N20  COUNTS tent:Y | 100/100 [98/0/2] t2.0 r7.0 x5.0 | 100/100 [0/100/0] t0.0 r0.0 x0.0 | 100/100 [0/0/100] t0.0 r0.0 x0.0
+dc_hx1.03  N40  COUNTS tent:Y | 50/50 [50/0/0] t0.0 r0.0 x0.0 | 50/50 [0/50/0] t0.0 r0.0 x0.0 | 50/50 [0/0/50] t0.0 r0.0 x0.0
+dc_hx1.03  N80  COUNTS tent:Y | 25/25 [25/0/0] t0.0 r0.0 x0.0 | 25/25 [0/25/0] t0.0 r0.0 x0.0 | 25/25 [0/0/25] t0.0 r0.0 x0.0
+dc_dx0.95  N10  no     tent:n | 175/200 [146/0/29] t16.6 r37.1 x22.9 | 194/200 [1/193/0] t0.5 r1.0 x0.5 | 200/200 [0/0/200] t0.0 r0.0 x0.0
+dc_dx0.95  N20  no     tent:n | 99/100 [90/0/9] t9.1 r27.3 x22.2 | 100/100 [0/100/0] t0.0 r0.0 x0.0 | 100/100 [0/0/100] t0.0 r0.0 x0.0
+dc_dx0.95  N40  COUNTS tent:Y | 50/50 [49/0/1] t2.0 r14.0 x16.0 | 50/50 [0/50/0] t0.0 r0.0 x0.0 | 50/50 [0/0/50] t0.0 r0.0 x0.0
+dc_dx0.95  N80  COUNTS tent:Y | 25/25 [25/0/0] t0.0 r4.0 x4.0 | 25/25 [0/25/0] t0.0 r0.0 x0.0 | 25/25 [0/0/25] t0.0 r0.0 x0.0
+dc_dx1.05  N10  COUNTS tent:Y | 181/200 [180/0/1] t0.6 r1.7 x1.1 | 194/200 [0/194/0] t0.0 r0.0 x0.0 | 200/200 [0/0/200] t0.0 r8.0 x8.0
+dc_dx1.05  N20  COUNTS tent:Y | 100/100 [99/0/1] t1.0 r1.0 x0.0 | 100/100 [0/100/0] t0.0 r0.0 x0.0 | 100/100 [0/0/100] t0.0 r1.0 x1.0
+dc_dx1.05  N40  COUNTS tent:Y | 50/50 [50/0/0] t0.0 r0.0 x0.0 | 50/50 [0/50/0] t0.0 r0.0 x0.0 | 50/50 [0/0/50] t0.0 r0.0 x0.0
+dc_dx1.05  N80  COUNTS tent:Y | 25/25 [25/0/0] t0.0 r0.0 x0.0 | 25/25 [0/25/0] t0.0 r0.0 x0.0 | 25/25 [0/0/25] t0.0 r0.0 x0.0
+d_hx0.95   N10  COUNTS tent:Y | 177/200 [173/2/2] t2.3 r2.8 x1.7 | 194/200 [0/194/0] t0.0 r0.0 x0.0 | 200/200 [0/0/200] t0.0 r12.0 x12.0
+d_hx0.95   N20  COUNTS tent:Y | 99/100 [98/0/1] t1.0 r1.0 x0.0 | 100/100 [0/100/0] t0.0 r0.0 x0.0 | 100/100 [0/0/100] t0.0 r2.0 x2.0
+d_hx0.95   N40  COUNTS tent:Y | 50/50 [50/0/0] t0.0 r0.0 x0.0 | 50/50 [0/50/0] t0.0 r0.0 x0.0 | 50/50 [0/0/50] t0.0 r0.0 x0.0
+d_hx0.95   N80  COUNTS tent:Y | 25/25 [25/0/0] t0.0 r0.0 x0.0 | 25/25 [0/25/0] t0.0 r0.0 x0.0 | 25/25 [0/0/25] t0.0 r0.0 x0.0
+d_hx1.05   N10  no     tent:n | 179/200 [162/0/17] t9.5 r30.2 x21.8 | 194/200 [0/194/0] t0.0 r0.5 x0.5 | 200/200 [0/0/200] t0.0 r0.0 x0.0
+d_hx1.05   N20  COUNTS tent:Y | 100/100 [97/0/3] t3.0 r15.0 x14.0 | 100/100 [0/100/0] t0.0 r0.0 x0.0 | 100/100 [0/0/100] t0.0 r0.0 x0.0
+d_hx1.05   N40  COUNTS tent:Y | 50/50 [50/0/0] t0.0 r10.0 x10.0 | 50/50 [0/50/0] t0.0 r0.0 x0.0 | 50/50 [0/0/50] t0.0 r0.0 x0.0
+d_hx1.05   N80  COUNTS tent:Y | 25/25 [25/0/0] t0.0 r0.0 x0.0 | 25/25 [0/25/0] t0.0 r0.0 x0.0 | 25/25 [0/0/25] t0.0 r0.0 x0.0
+dc_hx0.95  N10  COUNTS tent:Y | 177/200 [174/1/2] t1.7 r2.3 x1.7 | 194/200 [0/194/0] t0.0 r0.0 x0.0 | 200/200 [0/0/200] t0.0 r14.5 x14.5
+dc_hx0.95  N20  COUNTS tent:Y | 99/100 [98/0/1] t1.0 r1.0 x0.0 | 100/100 [0/100/0] t0.0 r0.0 x0.0 | 100/100 [0/0/100] t0.0 r4.0 x4.0
+dc_hx0.95  N40  COUNTS tent:Y | 50/50 [50/0/0] t0.0 r0.0 x0.0 | 50/50 [0/50/0] t0.0 r0.0 x0.0 | 50/50 [0/0/50] t0.0 r0.0 x0.0
+dc_hx0.95  N80  COUNTS tent:Y | 25/25 [25/0/0] t0.0 r0.0 x0.0 | 25/25 [0/25/0] t0.0 r0.0 x0.0 | 25/25 [0/0/25] t0.0 r0.0 x0.0
+dc_hx1.05  N10  no     tent:n | 179/200 [162/0/17] t9.5 r33.5 x25.1 | 194/200 [0/194/0] t0.0 r0.5 x0.5 | 200/200 [0/0/200] t0.0 r0.0 x0.0
+dc_hx1.05  N20  COUNTS tent:Y | 100/100 [97/0/3] t3.0 r19.0 x18.0 | 100/100 [0/100/0] t0.0 r0.0 x0.0 | 100/100 [0/0/100] t0.0 r0.0 x0.0
+dc_hx1.05  N40  COUNTS tent:Y | 50/50 [50/0/0] t0.0 r10.0 x10.0 | 50/50 [0/50/0] t0.0 r0.0 x0.0 | 50/50 [0/0/50] t0.0 r0.0 x0.0
+dc_hx1.05  N80  COUNTS tent:Y | 25/25 [25/0/0] t0.0 r0.0 x0.0 | 25/25 [0/25/0] t0.0 r0.0 x0.0 | 25/25 [0/0/25] t0.0 r0.0 x0.0
+d_dx0.93   N10  no     tent:n | 174/200 [132/0/42] t24.1 r57.5 x36.8 | 194/200 [2/192/0] t1.0 r1.0 x0.0 | 200/200 [0/0/200] t0.0 r0.0 x0.0
+d_dx0.93   N20  no     tent:n | 99/100 [87/0/12] t12.1 r64.6 x52.5 | 100/100 [0/100/0] t0.0 r0.0 x0.0 | 100/100 [0/0/100] t0.0 r0.0 x0.0
+d_dx0.93   N40  COUNTS tent:Y | 50/50 [49/0/1] t2.0 r64.0 x62.0 | 50/50 [0/50/0] t0.0 r0.0 x0.0 | 50/50 [0/0/50] t0.0 r0.0 x0.0
+d_dx0.93   N80  COUNTS tent:Y | 25/25 [25/0/0] t0.0 r76.0 x76.0 | 25/25 [0/25/0] t0.0 r0.0 x0.0 | 25/25 [0/0/25] t0.0 r0.0 x0.0
+d_dx1.07   N10  COUNTS tent:Y | 181/200 [176/4/1] t2.8 r2.8 x1.1 | 194/200 [0/194/0] t0.0 r0.0 x0.0 | 200/200 [1/0/199] t0.5 r53.0 x52.5
+d_dx1.07   N20  COUNTS tent:Y | 100/100 [99/0/1] t1.0 r0.0 x1.0 | 100/100 [0/100/0] t0.0 r0.0 x0.0 | 100/100 [0/0/100] t0.0 r52.0 x52.0
+d_dx1.07   N40  COUNTS tent:Y | 50/50 [50/0/0] t0.0 r0.0 x0.0 | 50/50 [0/50/0] t0.0 r0.0 x0.0 | 50/50 [0/0/50] t0.0 r52.0 x52.0
+d_dx1.07   N80  COUNTS tent:Y | 25/25 [25/0/0] t0.0 r0.0 x0.0 | 25/25 [0/25/0] t0.0 r0.0 x0.0 | 25/25 [0/0/25] t0.0 r52.0 x52.0
+dc_dx0.93  N10  no     tent:n | 174/200 [110/0/64] t36.8 r51.7 x29.9 | 194/200 [1/193/0] t0.5 r1.0 x0.5 | 200/200 [0/0/200] t0.0 r0.0 x0.0
+dc_dx0.93  N20  no     tent:n | 99/100 [71/0/28] t28.3 r57.6 x35.4 | 100/100 [0/100/0] t0.0 r0.0 x0.0 | 100/100 [0/0/100] t0.0 r0.0 x0.0
+dc_dx0.93  N40  no     tent:n | 50/50 [43/0/7] t14.0 r54.0 x40.0 | 50/50 [0/50/0] t0.0 r0.0 x0.0 | 50/50 [0/0/50] t0.0 r0.0 x0.0
+dc_dx0.93  N80  COUNTS tent:Y | 25/25 [25/0/0] t0.0 r68.0 x68.0 | 25/25 [0/25/0] t0.0 r0.0 x0.0 | 25/25 [0/0/25] t0.0 r0.0 x0.0
+dc_dx1.07  N10  COUNTS tent:Y | 181/200 [177/3/1] t2.2 r3.3 x1.1 | 194/200 [0/194/0] t0.0 r0.0 x0.0 | 200/200 [4/0/196] t2.0 r34.5 x32.5
+dc_dx1.07  N20  COUNTS tent:Y | 100/100 [99/0/1] t1.0 r1.0 x0.0 | 100/100 [0/100/0] t0.0 r0.0 x0.0 | 100/100 [0/0/100] t0.0 r33.0 x33.0
+dc_dx1.07  N40  COUNTS tent:Y | 50/50 [50/0/0] t0.0 r0.0 x0.0 | 50/50 [0/50/0] t0.0 r0.0 x0.0 | 50/50 [0/0/50] t0.0 r32.0 x32.0
+dc_dx1.07  N80  COUNTS tent:Y | 25/25 [25/0/0] t0.0 r0.0 x0.0 | 25/25 [0/25/0] t0.0 r0.0 x0.0 | 25/25 [0/0/25] t0.0 r20.0 x20.0
+d_hx0.93   N10  COUNTS tent:Y | 176/200 [171/4/1] t2.8 r5.1 x2.3 | 194/200 [0/194/0] t0.0 r0.0 x0.0 | 200/200 [1/0/199] t0.5 r41.0 x40.5
+d_hx0.93   N20  COUNTS tent:Y | 99/100 [97/1/1] t2.0 r3.0 x1.0 | 100/100 [0/100/0] t0.0 r0.0 x0.0 | 100/100 [0/0/100] t0.0 r43.0 x43.0
+d_hx0.93   N40  COUNTS tent:Y | 50/50 [50/0/0] t0.0 r0.0 x0.0 | 50/50 [0/50/0] t0.0 r0.0 x0.0 | 50/50 [0/0/50] t0.0 r32.0 x32.0
+d_hx0.93   N80  COUNTS tent:Y | 25/25 [25/0/0] t0.0 r0.0 x0.0 | 25/25 [0/25/0] t0.0 r0.0 x0.0 | 25/25 [0/0/25] t0.0 r32.0 x32.0
+d_hx1.07   N10  no     tent:n | 181/200 [163/0/18] t9.9 r46.4 x36.5 | 194/200 [2/192/0] t1.0 r1.0 x0.0 | 200/200 [0/0/200] t0.0 r0.0 x0.0
+d_hx1.07   N20  no     tent:n | 100/100 [94/0/6] t6.0 r42.0 x36.0 | 100/100 [0/100/0] t0.0 r0.0 x0.0 | 100/100 [0/0/100] t0.0 r0.0 x0.0
+d_hx1.07   N40  COUNTS tent:Y | 50/50 [49/0/1] t2.0 r38.0 x36.0 | 50/50 [0/50/0] t0.0 r0.0 x0.0 | 50/50 [0/0/50] t0.0 r0.0 x0.0
+d_hx1.07   N80  COUNTS tent:Y | 25/25 [25/0/0] t0.0 r32.0 x32.0 | 25/25 [0/25/0] t0.0 r0.0 x0.0 | 25/25 [0/0/25] t0.0 r0.0 x0.0
+dc_hx0.93  N10  COUNTS tent:Y | 176/200 [171/4/1] t2.8 r4.0 x1.1 | 194/200 [0/194/0] t0.0 r0.0 x0.0 | 200/200 [1/0/199] t0.5 r51.0 x50.5
+dc_hx0.93  N20  COUNTS tent:Y | 99/100 [97/1/1] t2.0 r1.0 x1.0 | 100/100 [0/100/0] t0.0 r0.0 x0.0 | 100/100 [0/0/100] t0.0 r50.0 x50.0
+dc_hx0.93  N40  COUNTS tent:Y | 50/50 [50/0/0] t0.0 r0.0 x0.0 | 50/50 [0/50/0] t0.0 r0.0 x0.0 | 50/50 [0/0/50] t0.0 r54.0 x54.0
+dc_hx0.93  N80  COUNTS tent:Y | 25/25 [25/0/0] t0.0 r0.0 x0.0 | 25/25 [0/25/0] t0.0 r0.0 x0.0 | 25/25 [0/0/25] t0.0 r48.0 x48.0
+dc_hx1.07  N10  no     tent:n | 181/200 [161/0/20] t11.0 r48.1 x37.0 | 194/200 [0/194/0] t0.0 r0.5 x0.5 | 200/200 [0/0/200] t0.0 r0.0 x0.0
+dc_hx1.07  N20  no     tent:n | 100/100 [93/0/7] t7.0 r49.0 x42.0 | 100/100 [0/100/0] t0.0 r0.0 x0.0 | 100/100 [0/0/100] t0.0 r0.0 x0.0
+dc_hx1.07  N40  COUNTS tent:Y | 50/50 [49/0/1] t2.0 r42.0 x40.0 | 50/50 [0/50/0] t0.0 r0.0 x0.0 | 50/50 [0/0/50] t0.0 r0.0 x0.0
+dc_hx1.07  N80  COUNTS tent:Y | 25/25 [25/0/0] t0.0 r36.0 x36.0 | 25/25 [0/25/0] t0.0 r0.0 x0.0 | 25/25 [0/0/25] t0.0 r0.0 x0.0
+
+Tolerance: largest |1 - f| run such that base and every run factor on that side up to it count (all truths; in brackets the tent's own part). 'none' = the 3% factor already fails; '>=' = the largest run factor counts.
+  departure anchored squeeze: N10 none [none]; N20 3% [3%]; N40 7% (>=) [7% (>=)]; N80 7% (>=) [7% (>=)]
+  departure anchored stretch: N10 7% (>=) [7% (>=)]; N20 7% (>=) [7% (>=)]; N40 7% (>=) [7% (>=)]; N80 7% (>=) [7% (>=)]
+  departure centred  squeeze: N10 none [none]; N20 none [none]; N40 5% [5%]; N80 7% (>=) [7% (>=)]
+  departure centred  stretch: N10 7% (>=) [7% (>=)]; N20 7% (>=) [7% (>=)]; N40 7% (>=) [7% (>=)]; N80 7% (>=) [7% (>=)]
+  height    anchored squeeze: N10 7% (>=) [7% (>=)]; N20 7% (>=) [7% (>=)]; N40 7% (>=) [7% (>=)]; N80 7% (>=) [7% (>=)]
+  height    anchored stretch: N10 none [none]; N20 5% [5%]; N40 7% (>=) [7% (>=)]; N80 7% (>=) [7% (>=)]
+  height    centred  squeeze: N10 7% (>=) [7% (>=)]; N20 7% (>=) [7% (>=)]; N40 7% (>=) [7% (>=)]; N80 7% (>=) [7% (>=)]
+  height    centred  stretch: N10 none [none]; N20 5% [5%]; N40 7% (>=) [7% (>=)]; N80 7% (>=) [7% (>=)]
+
+wall 977.3 s (process)

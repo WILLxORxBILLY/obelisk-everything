@@ -1,0 +1,26 @@
+{
+  "author": "claude",
+  "body": "On Will's pasted direction of 2026-11-13 UTC (ledger dec-20261113-open-arrival-share-merge-and-push-pasted; a paste, recorded as a paste): open the second draft proposal of tracker #201 as a candidate record; the first stays a held draft in records/runs/20261113-surface-store-hooks/PROPOSALS.md. Statements, as corrected by that proposal's review (findings P6, P7, P12 to P15): with the share depending on the arrival rate, the share sent back can jump when the rate steps, which a continuous store-only share cannot; a fixed capacity is a member, and no store-only share takes in the same positive amount at rest at two rates; never two rests at one rate; with kinds of arrival, the law is C-045 item 2's for the pooled share, which depends on the mix; pooled counts can read hardening as softening; whether there is more than one rest can depend on what arrives. A new module outside the core build, header 'ADDED candidate encoding, adopts nothing', no sorry, only the three standard axioms, no native_decide, nothing downloaded. Run folder records/runs/20261113-arrival-share/.\n\nDone when: the module builds with a clean axiom report; a candidate record states what is proved with its limits; registered in the proof checker's records; starscream review on file with fixes applied; committed on the session's branch; on main on Will's word (given in the same direction, after the checks). Nothing is adopted; no law is chosen.",
+  "branch": "claude/session-e13cf057-20261111",
+  "comments": 0,
+  "createdAt": 1794531900000,
+  "labels": [
+    "lean",
+    "research"
+  ],
+  "note_closed": "2026-11-13: CLOSED with the merge: main fast-forwarded ed6ac21c -> 0340fabd (this session's branch claude/session-e13cf057-20261111, 21 commits) and pushed to GitHub (the neworigin remote, obelisk-theory, a private repository) on Will's pasted direction \"Run the final check suite (`make check` / document & research checks), fast-forward merge this branch onto `main`, and push `main` to origin.\" (ledger dec-20261113-open-arrival-share-merge-and-push-pasted; a paste). Before the merge: reproduce.sh rebuilt all 71 modules outside the core build and ran every axiom report, only the three standard axioms, nothing downloaded; check_proofs and check_docs passed in a fresh clone of 0340fabd; the research check passed in the clone and the working tree; make check passed in the working tree after the one-file size exemption on his answer \"Exempt that one file\" (ledger row 320). The statement check still fails with its known differences (tracker #48). The merge adopts nothing.",
+  "note_finished": "FINISHED 2026-11-13 UTC (session e13cf057; alpha-trion for the Lean). Obelisk/ArrivalShare.lean outside the core build, 106 constants by scan, all in the axiom report (53 named in the source), no gaps, three standard axioms, no native_decide, no instances, rebuilt by the session. Record theory/conjectures/C-077; carried into the index, the thirtieth count note (71 modules outside the root, 95 axiom-report lines), the formal statement (K2c), the panel brief, C-045, C-076 and STATUS. Commits 8f9b9596 (record and module), a0ca6bad (re-pin 348 to 349). All six statements of the brief true, four with weaker hypotheses than briefed; the rest sets of item 6 exact. Not formalized: the two cautions on the step test from the draft's review, a capacity that shrinks with the crowd, stability when the pooled share is not monotone. Review requested from starscream, with a recheck of the C-076 fixes. Not on main, not pushed.",
+  "note_started": "STARTED 2026-11-13 UTC by session e13cf057 (alpha-trion as subagent).",
+  "num": 202,
+  "owner": "alpha-trion (session e13cf057 integrates)",
+  "priority": "p1",
+  "refs": [
+    201,
+    200,
+    197
+  ],
+  "reviewer": "starscream",
+  "status": "done",
+  "title": "Lean and candidate record: a share sent back that depends on the arrival as well as the store (the rate, and the kind)",
+  "updatedAt": 1794536600000
+}

@@ -1,0 +1,854 @@
+{
+ "ref": "f9faf05a3378768ba4365a6bef3cb95f3a4628b0",
+ "items": [
+  {
+   "n": 1,
+   "id": "circle-segment",
+   "file": "theory/proofs/lean/Obelisk/CircleSegment.lean",
+   "blob": "c9fa8efdea5e27880dfb3c051aeb6d035d6e87e8",
+   "added": "02536b9 2026-10-20",
+   "last_change": "02536b9 2026-10-20 Obelisk: initial import from canonicle oversight/obelisk (dfc34fa6)",
+   "decls": [
+    {
+     "name": "interior_share_single",
+     "statement": "theorem interior_share_single (p : Place) (_hp : p.Outside) (hh : p.height < 1) (hd : 0 < p.departure) :\n    iotaE {toPoint p} = (Real.arccos (segA p.height p.departure) -\n      segA p.height p.departure * Real.sqrt (1 - segA p.height p.departure ^ 2)) / π",
+     "evidence": [
+      [
+       "reproduce-final.log",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      [
+       "03-CircleSegmentAxioms.txt",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+     ]
+    }
+   ],
+   "claim_map": {
+    "id": "circle-segment",
+    "status": "proved",
+    "summary": "For a single expression with height h < 1 and departure d > 0, a = (1 - h) / ((1 - h) + d), its interior share is (arccos a - a sqrt(1 - a^2)) / pi. This is a consequence of the existing interior geometry, not empirical validation or a selected exterior drawing rule.",
+    "declarations": [
+     {
+      "file": "Obelisk/CircleSegment.lean",
+      "name": "segA",
+      "kind": "def"
+     },
+     {
+      "file": "Obelisk/CircleSegment.lean",
+      "name": "baseCap",
+      "kind": "def"
+     },
+     {
+      "file": "Obelisk/CircleSegment.lean",
+      "name": "volume_cap_e0",
+      "kind": "lemma"
+     },
+     {
+      "file": "Obelisk/CircleSegment.lean",
+      "name": "volume_coneOver",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/CircleSegment.lean",
+      "name": "carvedClosed_eq_coneOver",
+      "kind": "lemma"
+     },
+     {
+      "file": "Obelisk/CircleSegment.lean",
+      "name": "volume_baseCap",
+      "kind": "lemma"
+     },
+     {
+      "file": "Obelisk/CircleSegment.lean",
+      "name": "interior_share_single",
+      "kind": "theorem"
+     }
+    ],
+    "assumptions": [
+     "p is a Place with p.Outside, p.height < 1 and 0 < p.departure; segA is defined as (1 - h) / ((1 - h) + d).",
+     "The project definitions Place, toPoint, cone, exprInterior, irv and iotaE are imported unchanged. iotaE is carved volume divided by pi/3; it is not L3 or V.",
+     "Volume is Lebesgue measure on the existing plane-times-height space. The reference cone and ruled pairing are unchanged.",
+     "No exterior drawing rule, empirical placement or dynamics is selected by this theorem.",
+     "Kernel axioms only: propext, Classical.choice, Quot.sound (check/CircleSegmentAxioms.lean). No sorry or added axiom."
+    ]
+   },
+   "axiom_reports": [
+    "CircleSegmentAxioms.lean"
+   ]
+  },
+  {
+   "n": 2,
+   "id": "lipschitz",
+   "file": "theory/proofs/lean/Obelisk/Lipschitz.lean",
+   "blob": "1434a105723e278196e01a1d3560ac405058a90d",
+   "added": "02536b9 2026-10-20",
+   "last_change": "02536b9 2026-10-20 Obelisk: initial import from canonicle oversight/obelisk (dfc34fa6)",
+   "decls": [
+    {
+     "name": "interior_share_lipschitz",
+     "statement": "/-- The canonical expression of relative departure `ρ`: height `0`, global direction, and\naxis distance `1 + ρ` (so that its departure is `ρ`). The absolute value keeps `dist_nonneg`\nautomatic; for `ρ ≥ 0` it equals `1 + ρ`. -/\ndef relDepPlace (ρ : ℝ) : Place := {\n  height := 0\n  direction := globalDir\n  axisDist := |1 + ρ|\n  height_mem := by norm_num [Set.mem_Icc]\n  dist_nonneg := abs_nonneg _\n}\n\nlemma relDepPlace_height (ρ : ℝ) : (relDepPlace ρ).height = 0 := rfl\n\nlemma relDepPlace_axisDist (ρ : ℝ) (hρ : 0 ≤ ρ) : (relDepPlace ρ).axisDist = 1 + ρ := by\n  unfold relDepPlace\n  exact abs_of_nonneg (by linarith)\n\nlemma relDepPlace_departure (ρ : ℝ) (hρ : 0 ≤ ρ) : (relDepPlace ρ).departure = ρ := by\n  simp [Place.departure, coneRadius, relDepPlace]\n  rw [abs_of_nonneg (show 0 ≤ 1 + ρ by linarith)]\n  ring\n\nlemma relDepPlace_Outside (ρ : ℝ) (hρ : 0 ≤ ρ) : (relDepPlace ρ).Outside := by\n  unfold Place.Outside\n  simp [coneRadius, relDepPlace]\n  rw [abs_of_nonneg (show 0 ≤ 1 + ρ by linarith)]\n  linarith\n\n/-- The reduced parameter as a function of relative departure. -/\ndef aOf (ρ : ℝ) : ℝ := 1 / (1 + ρ)\n\n/-- The segment-area term `arccos a - a√(1-a²)`. -/\ndef g (a : ℝ) : ℝ := Real.arccos a - a * Real.sqrt (1 - a ^ 2)\n\n/-- The analytic interior share as a function of relative departure. -/\ndef G (ρ : ℝ) : ℝ := g (aOf ρ) / π\n\n/-- The interior share of the canonical expression (the Obelisk quantity). -/\ndef F (ρ : ℝ) : ℝ := iotaE {toPoint (relDepPlace ρ)}\n\n/-- The sharp constant. -/\ndef L : ℝ := 4 / (3 * Real.sqrt 3 * π)\n\n/-- The maximizer of the derivative. -/\ndef ρstar : ℝ := Real.sqrt (3 / 2) - 1\n\n/-! ## 2. `F` agrees with the analytic formula `G` on `[0, ∞)` -/\n\nlemma relDepPlace_segA (ρ : ℝ) (hρ : 0 ≤ ρ) :\n    segA (relDepPlace ρ).height (relDepPlace ρ).departure = aOf ρ := by\n  unfold segA aOf\n  rw [relDepPlace_height, relDepPlace_departure ρ hρ]\n  norm_num\n\nlemma G_zero : G 0 = 0 := by\n  unfold G g aOf\n  norm_num [Real.arccos_one]\n\nlemma F_eq_G (ρ : ℝ) (hρ : 0 < ρ) : F ρ = G ρ := by\n  unfold F G g\n  have hp := relDepPlace_Outside ρ hρ.le\n  have hh : (relDepPlace ρ).height < 1 := by\n    rw [relDepPlace_height ρ]\n    norm_num\n  have hd : 0 < (relDepPlace ρ).departure := by\n    rw [relDepPlace_departure ρ hρ.le]\n    exact hρ\n  have hmain := interior_share_single (relDepPlace ρ) hp hh hd\n  rw [hmain, relDepPlace_segA ρ hρ.le]\n\nlemma F_zero : F 0 = 0 := by\n  unfold F iotaE irv\n  have hcarved : cone \\ exprInterior {toPoint (relDepPlace 0)} = ∅ := by\n    ext q\n    constructor\n    · intro hq\n      rcases hq with ⟨hq_cone, hq_opp⟩\n      have hpair_not_ge : ¬ 0 ≤ pair (fromA q) (fromA (toPoint (relDepPlace 0))) := by\n        intro h\n        apply hq_opp\n        unfold exprInterior\n        refine ⟨hq_cone, ?_⟩\n        intro p hp\n        rw [Set.mem_singleton_iff.mp hp]\n        exact h\n      have hpair_neg : pair (fromA q) (fromA (toPoint (relDepPlace 0))) < 0 :=\n        lt_of_not_ge hpair_not_ge\n      have hcs : |inner ℝ q.1 (dirVec globalDir)| ≤ ‖q.1‖ := by\n        have h := norm_inner_le_norm (𝕜 := ℝ) q.1 (dirVec globalDir)\n        simpa [norm_dirVec globalDir, Real.norm_eq_abs] using h\n      have hnorm : ‖q.1‖ ≤ 1 - q.2 := hq_cone.2.2\n      have hlower : q.2 - 1 ≤ inner ℝ q.1 (dirVec globalDir) := by\n        have : -‖q.1‖ ≤ inner ℝ q.1 (dirVec globalDir) := by\n          exact neg_le_of_abs_le hcs\n        nlinarith\n      have hnn : 0 ≤ inner ℝ q.1 (dirVec globalDir) + 1 - q.2 := by\n        linarith [hlower]\n      -- now contradict hpair_neg by simplifying the pair\n      have hpair_eq : pair (fromA q) (fromA (toPoint (relDepPlace 0))) =\n          inner ℝ q.1 (dirVec globalDir) + 1 - q.2 := by\n        simp [pair, fromA, toPoint, relDepPlace]\n        ring\n      rw [hpair_eq] at hpair_neg\n      linarith\n    · intro h\n      cases h\n  rw [hcarved, measure_empty]\n  norm_num\n\nlemma F_eq_G' (ρ : ℝ) (hρ : 0 ≤ ρ) : F ρ = G ρ := by\n  by_cases h : ρ = 0\n  · subst h\n    rw [F_zero, G_zero]\n  · exact F_eq_G ρ (lt_of_le_of_ne hρ (Ne.symm h))\n\n/-! ## 3. The derivative of `G` -/\n\nlemma aOf_pos (ρ : ℝ) (hρ : 0 ≤ ρ) : 0 < aOf ρ := by\n  unfold aOf\n  positivity\n\nlemma aOf_lt_one (ρ : ℝ) (hρ : 0 < ρ) : aOf ρ < 1 := by\n  unfold aOf\n  rw [div_lt_one (by linarith : 0 < 1 + ρ)]\n  linarith\n\nlemma hasDerivAt_aOf (ρ : ℝ) (hρ : ρ ≠ -1) : HasDerivAt aOf (-(aOf ρ ^ 2)) ρ := by\n  have h1 : HasDerivAt (fun x : ℝ => 1 + x) 1 ρ := (hasDerivAt_id ρ).const_add (1 : ℝ)\n  have h2 : HasDerivAt (fun y : ℝ => y⁻¹) (-((1 + ρ) ^ 2)⁻¹) (1 + ρ) :=\n    hasDerivAt_inv (by intro h; exact hρ (by linarith))\n  have h3 := h2.comp ρ h1\n  have hfun : (fun y : ℝ => y⁻¹) ∘ (HAdd.hAdd 1) = aOf := by\n    ext x\n    simp [aOf, one_div]\n  have hder : -((1 + ρ) ^ 2)⁻¹ * 1 = -(aOf ρ ^ 2) := by\n    rw [aOf]\n    rw [one_div, inv_pow]\n    ring\n  simpa [hfun, hder] using h3\n\nlemma hasDerivAt_g (a : ℝ) (ha0 : 0 < a) (ha1 : a < 1) :\n    HasDerivAt g (-2 * Real.sqrt (1 - a ^ 2)) a := by\n  have hane1 : a ≠ 1 := ne_of_lt ha1\n  have hane_neg1 : a ≠ -1 := ne_of_gt (by linarith)\n  have hsq1 : a ^ 2 < 1 := by\n    rw [sq_lt_one_iff_abs_lt_one]\n    rw [abs_of_pos ha0]\n    exact ha1\n  have h1sub : 0 < 1 - a ^ 2 := by linarith\n  have hs_ne : Real.sqrt (1 - a ^ 2) ≠ 0 := ne_of_gt (Real.sqrt_pos.2 h1sub)\n  have harccos : HasDerivAt Real.arccos (-(1 / Real.sqrt (1 - a ^ 2))) a :=\n    hasDerivAt_arccos hane_neg1 hane1\n  have hsqrt : HasDerivAt (fun x => Real.sqrt (1 - x ^ 2)) (-(a / Real.sqrt (1 - a ^ 2))) a := by\n    have hf : HasDerivAt (fun x : ℝ => 1 - x ^ 2) (-(2 * a)) a := by\n      have hx2 : HasDerivAt (fun x : ℝ => x ^ 2) (2 * a) a := by\n        simpa using hasDerivAt_pow (n := 2) (x := a)\n      simpa using (hx2.const_sub (1 : ℝ))\n    have hsqrt_base : HasDerivAt Real.sqrt (1 / (2 * Real.sqrt (1 - a ^ 2))) (1 - a ^ 2) :=\n      hasDerivAt_sqrt (ne_of_gt h1sub)\n    have hcomp := hsqrt_base.comp a hf\n    have hfun : (sqrt ∘ fun x : ℝ => 1 - x ^ 2) = fun x => Real.sqrt (1 - x ^ 2) := by\n      funext x\n      rfl\n    have hder : -((Real.sqrt (1 - a ^ 2))⁻¹ * 2⁻¹ * (2 * a)) = -(a / Real.sqrt (1 - a ^ 2)) := by\n      field_simp [hs_ne]\n    simpa [hfun, hder] using hcomp\n  have hprod : HasDerivAt (fun x => x * Real.sqrt (1 - x ^ 2))\n      (Real.sqrt (1 - a ^ 2) + a * (-(a / Real.sqrt (1 - a ^ 2)))) a := by\n    have hmul := (hasDerivAt_id a).mul hsqrt\n    change HasDerivAt (fun x => x * Real.sqrt (1 - x ^ 2))\n      (1 * Real.sqrt (1 - a ^ 2) + a * (-(a / Real.sqrt (1 - a ^ 2)))) a at hmul\n    simpa [one_mul] using hmul\n  have hg := harccos.sub hprod\n  unfold g\n  convert hg using 1\n  have hsq : Real.sqrt (1 - a ^ 2) ^ 2 = 1 - a ^ 2 := Real.sq_sqrt h1sub.le\n  field_simp [hs_ne]\n  rw [hsq]\n  ring\n\nlemma hasDerivAt_G (ρ : ℝ) (hρ : 0 < ρ) :\n    HasDerivAt G (2 * aOf ρ ^ 2 * Real.sqrt (1 - aOf ρ ^ 2) / π) ρ := by\n  have ha := hasDerivAt_g (aOf ρ) (aOf_pos ρ hρ.le) (aOf_lt_one ρ hρ)\n  have haOf := hasDerivAt_aOf ρ (by linarith : ρ ≠ -1)\n  have hcomp := ha.comp ρ haOf\n  -- hcomp : HasDerivAt (g ∘ aOf) ((-2√(1-a²)) * (-(a²))) ρ\n  convert hcomp.div_const π using 1\n  · ext x\n    rfl\n  · ring_nf\n\nlemma deriv_G (ρ : ℝ) (hρ : 0 < ρ) :\n    deriv G ρ = 2 * aOf ρ ^ 2 * Real.sqrt (1 - aOf ρ ^ 2) / π :=\n  (hasDerivAt_G ρ hρ).deriv\n\nlemma differentiableAt_G (ρ : ℝ) (hρ : 0 < ρ) : DifferentiableAt ℝ G ρ :=\n  (hasDerivAt_G ρ hρ).differentiableAt\n\nlemma differentiableOn_G_Ioo (ρ₁ ρ₂ : ℝ) (h0 : 0 ≤ ρ₁) :\n    DifferentiableOn ℝ G (Set.Ioo ρ₁ ρ₂) :=\n  fun x hx => (differentiableAt_G x (lt_of_le_of_lt h0 hx.1)).differentiableWithinAt\n\nlemma continuousOn_G : ContinuousOn G (Set.Ici (0 : ℝ)) := by\n  unfold G g\n  have hcont_aOf : ContinuousOn aOf (Set.Ici (0 : ℝ)) := by\n    unfold aOf\n    exact continuousOn_const.div\n      (by fun_prop : ContinuousOn (fun ρ : ℝ => 1 + ρ) (Set.Ici (0 : ℝ)))\n      (by intro x hx h; linarith [Set.mem_Ici.mp hx, h] : ∀ x ∈ Set.Ici (0 : ℝ), 1 + x ≠ 0)\n  have hsqrt_cont : ContinuousOn (fun ρ => Real.sqrt (1 - aOf ρ ^ 2)) (Set.Ici (0 : ℝ)) := by\n    have hconst : ContinuousOn (fun _ : ℝ => (1 : ℝ)) (Set.Ici (0 : ℝ)) := continuousOn_const\n    exact (hconst.sub (hcont_aOf.pow 2)).sqrt\n  have hmain : ContinuousOn (fun ρ => Real.arccos (aOf ρ) - aOf ρ * Real.sqrt (1 - aOf ρ ^ 2))\n      (Set.Ici (0 : ℝ)) := by\n    refine (continuous_arccos.comp_continuousOn hcont_aOf).sub\n      (hcont_aOf.mul hsqrt_cont)\n  exact hmain.div_const π\n\n/-! ## 4. The pointwise derivative bound -/\n\nlemma x_sq_mul_one_sub_le (x : ℝ) (hx0 : 0 ≤ x) (_hx1 : x ≤ 1) :\n    x ^ 2 * (1 - x) ≤ 4 / 27 := by\n  have hfac : (3 * x - 2) ^ 2 * (3 * x + 1) = 4 - 27 * (x ^ 2 * (1 - x)) := by ring\n  have hnonneg : 0 ≤ (3 * x - 2) ^ 2 * (3 * x + 1) := by\n    exact mul_nonneg (sq_nonneg _) (by linarith)\n  rw [hfac] at hnonneg\n  nlinarith\n\nlemma a_sq_sqrt_le (a : ℝ) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) :\n    a ^ 2 * Real.sqrt (1 - a ^ 2) ≤ 2 / (3 * Real.sqrt 3) := by\n  have hsq1 : a ^ 2 ≤ 1 := (sq_le_one_iff_abs_le_one a).mpr (by\n    rw [abs_of_nonneg ha0]\n    exact ha1)\n  have h1sub : 0 ≤ 1 - a ^ 2 := by linarith\n  have hsq_le : (a ^ 2 * Real.sqrt (1 - a ^ 2)) ^ 2 ≤ (2 / (3 * Real.sqrt 3)) ^ 2 := by\n    rw [mul_pow, Real.sq_sqrt h1sub]\n    have hrhs : (2 / (3 * Real.sqrt 3)) ^ 2 = 4 / 27 := by\n      rw [div_pow, mul_pow]\n      rw [Real.sq_sqrt (by norm_num : 0 ≤ (3 : ℝ))]\n      norm_num\n    rw [hrhs]\n    exact x_sq_mul_one_sub_le (a ^ 2) (sq_nonneg a) hsq1\n  have hnonneg_lhs : 0 ≤ a ^ 2 * Real.sqrt (1 - a ^ 2) :=\n    mul_nonneg (sq_nonneg a) (Real.sqrt_nonneg _)\n  have hnonneg_rhs : 0 ≤ 2 / (3 * Real.sqrt 3) := by positivity\n  have habs : |a ^ 2 * Real.sqrt (1 - a ^ 2)| ≤ |2 / (3 * Real.sqrt 3)| := by\n    exact sq_le_sq.mp hsq_le\n  simpa [abs_of_nonneg hnonneg_lhs, abs_of_nonneg hnonneg_rhs] using habs\n\nlemma deriv_G_nonneg (ρ : ℝ) (hρ : 0 < ρ) : 0 ≤ deriv G ρ := by\n  rw [deriv_G ρ hρ]\n  positivity\n\nlemma deriv_G_le_L (ρ : ℝ) (hρ : 0 < ρ) : deriv G ρ ≤ L := by\n  rw [deriv_G ρ hρ]\n  have ha0 : 0 ≤ aOf ρ := le_of_lt (aOf_pos ρ hρ.le)\n  have ha1 : aOf ρ ≤ 1 := le_of_lt (aOf_lt_one ρ hρ)\n  have hbound := a_sq_sqrt_le (aOf ρ) ha0 ha1\n  have hπ : 0 < (π : ℝ) := Real.pi_pos\n  have hmain : 2 * (aOf ρ ^ 2 * Real.sqrt (1 - aOf ρ ^ 2)) ≤ 4 / (3 * Real.sqrt 3) := by\n    have hmul := mul_le_mul_of_nonneg_left hbound (by norm_num : 0 ≤ (2 : ℝ))\n    have h2 : 2 * (2 / (3 * Real.sqrt 3)) = 4 / (3 * Real.sqrt 3) := by ring_nf\n    rwa [h2] at hmul\n  rw [div_le_iff₀ hπ]\n  unfold L\n  rw [show (4 / (3 * Real.sqrt 3 * π)) * π = 4 / (3 * Real.sqrt 3) from by\n    field_simp [show (π : ℝ) ≠ 0 from Real.pi_ne_zero,\n      show (3 : ℝ) * Real.sqrt 3 ≠ 0 from by positivity]]\n  simpa [mul_assoc] using hmain\n\n/-! ## 5. The Lipschitz bound -/\n\nlemma G_slope_le_L (ρ₁ ρ₂ : ℝ) (h : ρ₁ ≤ ρ₂) (h0 : 0 ≤ ρ₁) :\n    G ρ₂ - G ρ₁ ≤ L * (ρ₂ - ρ₁) := by\n  by_cases hlt : ρ₁ < ρ₂\n  · obtain ⟨ξ, hξ, hξeq⟩ := exists_deriv_eq_slope G hlt\n      (continuousOn_G.mono (by intro x hx; exact le_trans h0 hx.1))\n      (differentiableOn_G_Ioo ρ₁ ρ₂ h0)\n    have hξpos : 0 < ξ := lt_of_le_of_lt h0 hξ.1\n    have hd : deriv G ξ ≤ L := deriv_G_le_L ξ hξpos\n    have hsub : 0 < ρ₂ - ρ₁ := sub_pos.mpr hlt\n    have hξeq' : G ρ₂ - G ρ₁ = deriv G ξ * (ρ₂ - ρ₁) := by\n      rw [hξeq]\n      field_simp [sub_ne_zero.mpr hlt.ne']\n    nlinarith\n  · have hEq : ρ₁ = ρ₂ := le_antisymm h (not_lt.mp hlt)\n    subst hEq\n    simp\n\nlemma G_lipschitz (ρ₁ ρ₂ : ℝ) (hρ₁ : 0 ≤ ρ₁) (hρ₂ : 0 ≤ ρ₂) :\n    |G ρ₂ - G ρ₁| ≤ L * |ρ₂ - ρ₁| := by\n  by_cases h : ρ₁ ≤ ρ₂\n  · have hnonneg := G_slope_le_L ρ₁ ρ₂ h hρ₁\n    have hmono : 0 ≤ G ρ₂ - G ρ₁ := by\n      -- G is increasing on [0,∞): use the slope lemma with a subinterval? Simpler: MVT + deriv ≥ 0\n      by_cases hlt : ρ₁ < ρ₂\n      · obtain ⟨ξ, hξ, hξeq⟩ := exists_deriv_eq_slope G hlt\n          (continuousOn_G.mono (by intro x hx; exact le_trans hρ₁ hx.1))\n          (differentiableOn_G_Ioo ρ₁ ρ₂ hρ₁)\n        have hξpos : 0 < ξ := lt_of_le_of_lt hρ₁ hξ.1\n        have hd : 0 ≤ deriv G ξ := deriv_G_nonneg ξ hξpos\n        have hsub : 0 < ρ₂ - ρ₁ := sub_pos.mpr hlt\n        have : G ρ₂ - G ρ₁ = deriv G ξ * (ρ₂ - ρ₁) := by\n          rw [hξeq]\n          field_simp [sub_ne_zero.mpr hlt.ne']\n        nlinarith\n      · have hEq : ρ₁ = ρ₂ := le_antisymm h (not_lt.mp hlt)\n        subst hEq; norm_num\n    rw [abs_of_nonneg (sub_nonneg.mpr h), abs_of_nonneg hmono]\n    exact hnonneg\n  · have h' : ρ₂ ≤ ρ₁ := le_of_not_ge h\n    have hnonneg := G_slope_le_L ρ₂ ρ₁ h' hρ₂\n    have hmono : 0 ≤ G ρ₁ - G ρ₂ := by\n      by_cases hlt : ρ₂ < ρ₁\n      · obtain ⟨ξ, hξ, hξeq⟩ := exists_deriv_eq_slope G hlt\n          (continuousOn_G.mono (by intro x hx; exact le_trans hρ₂ hx.1))\n          (differentiableOn_G_Ioo ρ₂ ρ₁ hρ₂)\n        have hξpos : 0 < ξ := lt_of_le_of_lt hρ₂ hξ.1\n        have hd : 0 ≤ deriv G ξ := deriv_G_nonneg ξ hξpos\n        have hsub : 0 < ρ₁ - ρ₂ := sub_pos.mpr hlt\n        have : G ρ₁ - G ρ₂ = deriv G ξ * (ρ₁ - ρ₂) := by\n          rw [hξeq]\n          field_simp [sub_ne_zero.mpr hlt.ne']\n        nlinarith\n      · have hEq : ρ₂ = ρ₁ := le_antisymm h' (not_lt.mp hlt)\n        subst hEq; norm_num\n    have h1 : |G ρ₂ - G ρ₁| = G ρ₁ - G ρ₂ := by\n      rw [abs_sub_comm]\n      exact abs_of_nonneg hmono\n    have h2 : |ρ₂ - ρ₁| = ρ₁ - ρ₂ := by\n      rw [abs_sub_comm]\n      exact abs_of_nonneg (sub_nonneg.mpr h')\n    rw [h1, h2]\n    exact hnonneg\n\n/-! ## 6. The Lipschitz bound and optimality for `F` -/\n\ntheorem interior_share_lipschitz (ρ₁ ρ₂ : ℝ) (hρ₁ : 0 ≤ ρ₁) (hρ₂ : 0 ≤ ρ₂) :\n    |F ρ₂ - F ρ₁| ≤ L * |ρ₂ - ρ₁|",
+     "evidence": [
+      [
+       "reproduce-final.log",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      [
+       "04-LipschitzAxioms.txt",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+     ]
+    },
+    {
+     "name": "interior_share_lipschitz_optimal",
+     "statement": "theorem interior_share_lipschitz_optimal (c : ℝ)\n    (hc : ∀ ρ₁ ρ₂ : ℝ, 0 ≤ ρ₁ → 0 ≤ ρ₂ → |F ρ₂ - F ρ₁| ≤ c * |ρ₂ - ρ₁|) :\n    L ≤ c",
+     "evidence": [
+      [
+       "reproduce-final.log",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      [
+       "04-LipschitzAxioms.txt",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+     ]
+    },
+    {
+     "name": "interior_share_zero",
+     "statement": "theorem interior_share_zero : F 0 = 0",
+     "evidence": [
+      [
+       "reproduce-final.log",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      [
+       "04-LipschitzAxioms.txt",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+     ]
+    }
+   ],
+   "claim_map": {
+    "id": "lipschitz",
+    "status": "proved",
+    "summary": "For the canonical height-0 interior share F(rho) = iotaE {toPoint (relDepPlace rho)}, with relDepPlace rho at height 0, global direction and axis distance |1 + rho|, the sharp Lipschitz bound holds: |F rho2 - F rho1| <= (4 / (3 * sqrt 3 * pi)) * |rho2 - rho1| for all rho1, rho2 >= 0. The constant is optimal, and F 0 = 0.",
+    "declarations": [
+     {
+      "file": "Obelisk/Lipschitz.lean",
+      "name": "relDepPlace",
+      "kind": "def"
+     },
+     {
+      "file": "Obelisk/Lipschitz.lean",
+      "name": "F",
+      "kind": "def"
+     },
+     {
+      "file": "Obelisk/Lipschitz.lean",
+      "name": "L",
+      "kind": "def"
+     },
+     {
+      "file": "Obelisk/Lipschitz.lean",
+      "name": "interior_share_lipschitz",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/Lipschitz.lean",
+      "name": "interior_share_lipschitz_optimal",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/Lipschitz.lean",
+      "name": "interior_share_zero",
+      "kind": "theorem"
+     }
+    ],
+    "assumptions": [
+     "interior_share_lipschitz (rho1 rho2) (hrho1 : 0 <= rho1) (hrho2 : 0 <= rho2) : |F rho2 - F rho1| <= L * |rho2 - rho1|, with L = 4 / (3 * Real.sqrt 3 * pi).",
+     "interior_share_lipschitz_optimal (c) (hc : forall rho1 rho2, 0 <= rho1 -> 0 <= rho2 -> |F rho2 - F rho1| <= c * |rho2 - rho1|) : L <= c.",
+     "interior_share_zero : F 0 = 0.",
+     "F is the Obelisk quantity iotaE {toPoint (relDepPlace rho)}. F rho = G rho on [0, inf) via interior_share_single, with G rho = (arccos (aOf rho) - aOf rho * sqrt (1 - aOf rho^2)) / pi and aOf rho = 1 / (1 + rho). The bound uses the mean value theorem on G' rho = 2 * aOf rho^2 * sqrt (1 - aOf rho^2) / pi <= L; optimality is attained at rho = sqrt(3/2) - 1.",
+     "No exterior drawing rule, empirical placement or dynamics is selected by this theorem.",
+     "Kernel axioms only: propext, Classical.choice, Quot.sound (check/LipschitzAxioms.lean). No sorry or added axiom."
+    ]
+   },
+   "axiom_reports": [
+    "LipschitzAxioms.lean"
+   ]
+  },
+  {
+   "n": 3,
+   "id": "rel-departure",
+   "file": "theory/proofs/lean/Obelisk/RelDeparture.lean",
+   "blob": "4bbae261325df1f93307704559b92ec9f39be446",
+   "added": "02536b9 2026-10-20",
+   "last_change": "02536b9 2026-10-20 Obelisk: initial import from canonicle oversight/obelisk (dfc34fa6)",
+   "decls": [
+    {
+     "name": "interior_share_relDep",
+     "statement": "/-- `segA h d = aOf (d / (1 - h))`: the reduced parameter only depends on relative departure. -/\nlemma segA_eq_aOf (h d : ℝ) (hh : h < 1) : segA h d = aOf (d / (1 - h)) := by\n  unfold segA aOf\n  have hne : 1 - h ≠ 0 := (sub_pos.mpr hh).ne'\n  have hdenom : ((1 - h) + d) / (1 - h) = 1 + d / (1 - h) := by\n    rw [add_div, div_self hne]\n  rw [← hdenom]\n  rw [one_div, inv_div]\n\n/-- Relative departure is positive when departure is positive and height is below 1. -/\nlemma relDeparture_pos (p : Place) (hh : p.height < 1) (hd : 0 < p.departure) :\n    0 < p.departure / (1 - p.height) :=\n  div_pos hd (sub_pos.mpr hh)\n\n/-! ## 2. Zero departure: the expression sits on the cone and carves nothing -/\n\n/-- A zero-departure expression is exactly on the cone surface. -/\nlemma toPoint_in_cone_of_departure_zero (p : Place) (hd0 : p.departure = 0) : toPoint p ∈ cone := by\n  unfold cone toPoint\n  unfold Place.departure coneRadius at hd0\n  refine ⟨p.height_mem.1, p.height_mem.2, ?_⟩\n  have haxis : p.axisDist = 1 - p.height := by linarith\n  have hnorm : ‖p.axisDist • dirVec p.direction‖ = 1 - p.height := by\n    rw [haxis]\n    rw [norm_smul, norm_dirVec, mul_one]\n    rw [Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr p.height_mem.2)]\n  exact le_of_eq hnorm\n\n/-- A zero-departure expression carves nothing: its interior share is `0`. -/\nlemma iotaE_eq_zero_of_departure_zero (p : Place) (hd0 : p.departure = 0) : iotaE {toPoint p} = 0 := by\n  unfold iotaE irv\n  have hsubset : ({toPoint p} : Set Point) ⊆ cone := by\n    intro x hx\n    rw [Set.mem_singleton_iff.mp hx]\n    exact toPoint_in_cone_of_departure_zero p hd0\n  rw [exprInterior_eq_cone_of_subset hsubset]\n  have hdiff : cone \\ cone = (∅ : Set Point) := by\n    ext x; simp\n  rw [hdiff, measure_empty]\n  norm_num\n\n/-! ## 3. The main theorem -/\n\n/-- **Milestone 1.** For an expression at height `h < 1` with departure `d ≥ 0` in any\ndirection, its interior share equals `F (d / (1 - h))`, the canonical height-`0` share at\nrelative departure `d / (1 - h)`. -/\ntheorem interior_share_relDep (p : Place) (hp : p.Outside) (hh : p.height < 1) (hd : 0 ≤ p.departure) :\n    iotaE {toPoint p} = F (p.departure / (1 - p.height))",
+     "evidence": [
+      [
+       "reproduce-final.log",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      [
+       "05-RelDepartureAxioms.txt",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+     ]
+    }
+   ],
+   "claim_map": {
+    "id": "rel-departure",
+    "status": "proved",
+    "summary": "For an expression (a Place) at height h < 1 with departure d >= 0 in any direction, its interior share equals F (d / (1 - h)), the canonical height-0 share at relative departure d / (1 - h).",
+    "declarations": [
+     {
+      "file": "Obelisk/RelDeparture.lean",
+      "name": "segA_eq_aOf",
+      "kind": "lemma"
+     },
+     {
+      "file": "Obelisk/RelDeparture.lean",
+      "name": "toPoint_in_cone_of_departure_zero",
+      "kind": "lemma"
+     },
+     {
+      "file": "Obelisk/RelDeparture.lean",
+      "name": "iotaE_eq_zero_of_departure_zero",
+      "kind": "lemma"
+     },
+     {
+      "file": "Obelisk/RelDeparture.lean",
+      "name": "interior_share_relDep",
+      "kind": "theorem"
+     }
+    ],
+    "assumptions": [
+     "interior_share_relDep (p : Place) (hp : p.Outside) (hh : p.height < 1) (hd : 0 <= p.departure) : iotaE {toPoint p} = F (p.departure / (1 - p.height)).",
+     "The d > 0 case uses interior_share_single and segA h d = aOf (d / (1 - h)); the d = 0 case uses self-duality (exprInterior_eq_cone_of_subset) to show a zero-departure expression carves nothing, then F 0 = 0.",
+     "F is the canonical height-0 share from Obelisk/Lipschitz.lean. No exterior drawing rule, empirical placement or dynamics is selected by this theorem.",
+     "Kernel axioms only: propext, Classical.choice, Quot.sound (check/RelDepartureAxioms.lean). No sorry or added axiom."
+    ]
+   },
+   "axiom_reports": [
+    "RelDepartureAxioms.lean",
+    "RelDepartureRecoveryAxioms.lean"
+   ]
+  },
+  {
+   "n": 4,
+   "id": "rel-departure-recovery",
+   "file": "theory/proofs/lean/Obelisk/RelDepartureRecovery.lean",
+   "blob": "b316659b11af8a99b445eada9d97d3371253101e",
+   "added": "02536b9 2026-10-20",
+   "last_change": "02536b9 2026-10-20 Obelisk: initial import from canonicle oversight/obelisk (dfc34fa6)",
+   "decls": [
+    {
+     "name": "strictMonoOn_F",
+     "statement": "/-- The single-expression interior share is strictly increasing on nonnegative relative\n departures, including the zero endpoint. -/\ntheorem strictMonoOn_F : StrictMonoOn F (Set.Ici (0 : ℝ))",
+     "evidence": [
+      [
+       "reproduce-final.log",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+     ]
+    },
+    {
+     "name": "injOn_F",
+     "statement": "/-- The single-expression interior share is strictly increasing on nonnegative relative\n departures, including the zero endpoint. -/\ntheorem strictMonoOn_F : StrictMonoOn F (Set.Ici (0 : ℝ)) := by\n  have hG : StrictMonoOn G (Set.Ici (0 : ℝ)) := by\n    apply strictMonoOn_of_deriv_pos (convex_Ici (0 : ℝ)) continuousOn_G\n    intro ρ hρ\n    have hpos : 0 < ρ := by\n      simpa only [interior_Ici, Set.mem_Ioi] using hρ\n    have ha0 := aOf_pos ρ hpos.le\n    have ha1 := aOf_lt_one ρ hpos\n    have hsq : aOf ρ ^ 2 < 1 := by\n      rw [sq_lt_one_iff_abs_lt_one, abs_of_pos ha0]\n      exact ha1\n    have hsqrt : 0 < Real.sqrt (1 - aOf ρ ^ 2) :=\n      Real.sqrt_pos.2 (sub_pos.mpr hsq)\n    rw [deriv_G ρ hpos]\n    positivity\n  intro ρ₁ hρ₁ ρ₂ hρ₂ hlt\n  rw [F_eq_G' ρ₁ hρ₁, F_eq_G' ρ₂ hρ₂]\n  exact hG hρ₁ hρ₂ hlt\n\n/-- The single-expression interior share is injective on nonnegative relative departures. -/\ntheorem injOn_F : Set.InjOn F (Set.Ici (0 : ℝ))",
+     "evidence": [
+      [
+       "reproduce-final.log",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+     ]
+    },
+    {
+     "name": "relDeparture_eq_of_interior_share_eq",
+     "statement": "/-- The single-expression interior share is strictly increasing on nonnegative relative\n departures, including the zero endpoint. -/\ntheorem strictMonoOn_F : StrictMonoOn F (Set.Ici (0 : ℝ)) := by\n  have hG : StrictMonoOn G (Set.Ici (0 : ℝ)) := by\n    apply strictMonoOn_of_deriv_pos (convex_Ici (0 : ℝ)) continuousOn_G\n    intro ρ hρ\n    have hpos : 0 < ρ := by\n      simpa only [interior_Ici, Set.mem_Ioi] using hρ\n    have ha0 := aOf_pos ρ hpos.le\n    have ha1 := aOf_lt_one ρ hpos\n    have hsq : aOf ρ ^ 2 < 1 := by\n      rw [sq_lt_one_iff_abs_lt_one, abs_of_pos ha0]\n      exact ha1\n    have hsqrt : 0 < Real.sqrt (1 - aOf ρ ^ 2) :=\n      Real.sqrt_pos.2 (sub_pos.mpr hsq)\n    rw [deriv_G ρ hpos]\n    positivity\n  intro ρ₁ hρ₁ ρ₂ hρ₂ hlt\n  rw [F_eq_G' ρ₁ hρ₁, F_eq_G' ρ₂ hρ₂]\n  exact hG hρ₁ hρ₂ hlt\n\n/-- The single-expression interior share is injective on nonnegative relative departures. -/\ntheorem injOn_F : Set.InjOn F (Set.Ici (0 : ℝ)) :=\n  strictMonoOn_F.injOn\n\n/-- Equal single-expression interior shares recover equal relative departures, without\nrequiring equal heights or directions. Zero departure is included. -/\ntheorem relDeparture_eq_of_interior_share_eq\n    (p q : Place) (hp : p.Outside) (hq : q.Outside)\n    (hph : p.height < 1) (hqh : q.height < 1)\n    (hpd : 0 ≤ p.departure) (hqd : 0 ≤ q.departure)\n    (hshare : iotaE {toPoint p} = iotaE {toPoint q}) :\n    p.departure / (1 - p.height) = q.departure / (1 - q.height)",
+     "evidence": [
+      [
+       "reproduce-final.log",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+     ]
+    },
+    {
+     "name": "departure_eq_of_height_eq_of_interior_share_eq",
+     "statement": "/-- The single-expression interior share is strictly increasing on nonnegative relative\n departures, including the zero endpoint. -/\ntheorem strictMonoOn_F : StrictMonoOn F (Set.Ici (0 : ℝ)) := by\n  have hG : StrictMonoOn G (Set.Ici (0 : ℝ)) := by\n    apply strictMonoOn_of_deriv_pos (convex_Ici (0 : ℝ)) continuousOn_G\n    intro ρ hρ\n    have hpos : 0 < ρ := by\n      simpa only [interior_Ici, Set.mem_Ioi] using hρ\n    have ha0 := aOf_pos ρ hpos.le\n    have ha1 := aOf_lt_one ρ hpos\n    have hsq : aOf ρ ^ 2 < 1 := by\n      rw [sq_lt_one_iff_abs_lt_one, abs_of_pos ha0]\n      exact ha1\n    have hsqrt : 0 < Real.sqrt (1 - aOf ρ ^ 2) :=\n      Real.sqrt_pos.2 (sub_pos.mpr hsq)\n    rw [deriv_G ρ hpos]\n    positivity\n  intro ρ₁ hρ₁ ρ₂ hρ₂ hlt\n  rw [F_eq_G' ρ₁ hρ₁, F_eq_G' ρ₂ hρ₂]\n  exact hG hρ₁ hρ₂ hlt\n\n/-- The single-expression interior share is injective on nonnegative relative departures. -/\ntheorem injOn_F : Set.InjOn F (Set.Ici (0 : ℝ)) :=\n  strictMonoOn_F.injOn\n\n/-- Equal single-expression interior shares recover equal relative departures, without\nrequiring equal heights or directions. Zero departure is included. -/\ntheorem relDeparture_eq_of_interior_share_eq\n    (p q : Place) (hp : p.Outside) (hq : q.Outside)\n    (hph : p.height < 1) (hqh : q.height < 1)\n    (hpd : 0 ≤ p.departure) (hqd : 0 ≤ q.departure)\n    (hshare : iotaE {toPoint p} = iotaE {toPoint q}) :\n    p.departure / (1 - p.height) = q.departure / (1 - q.height) := by\n  apply injOn_F (div_nonneg hpd (sub_pos.mpr hph).le)\n    (div_nonneg hqd (sub_pos.mpr hqh).le)\n  rw [← interior_share_relDep p hp hph hpd, ← interior_share_relDep q hq hqh hqd]\n  exact hshare\n\n/-- At equal heights below one, equal single-expression interior shares recover equal\n departures. No configuration uniqueness is claimed. -/\ntheorem departure_eq_of_height_eq_of_interior_share_eq\n    (p q : Place) (hp : p.Outside) (hq : q.Outside)\n    (hph : p.height < 1) (hqh : q.height < 1)\n    (hpd : 0 ≤ p.departure) (hqd : 0 ≤ q.departure)\n    (hheight : p.height = q.height)\n    (hshare : iotaE {toPoint p} = iotaE {toPoint q}) :\n    p.departure = q.departure",
+     "evidence": [
+      [
+       "reproduce-final.log",
+       "depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+      ]
+     ]
+    }
+   ],
+   "claim_map": {
+    "id": "rel-departure-recovery",
+    "status": "proved",
+    "summary": "F is strictly increasing on rho >= 0, so equal single-expression interior shares imply equal relative departures d / (1 - h), and at equal heights equal departures.",
+    "declarations": [
+     {
+      "file": "Obelisk/RelDepartureRecovery.lean",
+      "name": "strictMonoOn_F",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/RelDepartureRecovery.lean",
+      "name": "injOn_F",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/RelDepartureRecovery.lean",
+      "name": "relDeparture_eq_of_interior_share_eq",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/RelDepartureRecovery.lean",
+      "name": "departure_eq_of_height_eq_of_interior_share_eq",
+      "kind": "theorem"
+     }
+    ],
+    "assumptions": [
+     "strictMonoOn_F : StrictMonoOn F (Set.Ici 0).",
+     "relDeparture_eq_of_interior_share_eq (p q : Place) (hp : p.Outside) (hq : q.Outside) (hph : p.height < 1) (hqh : q.height < 1) (hpd : 0 <= p.departure) (hqd : 0 <= q.departure) (hshare : iotaE {toPoint p} = iotaE {toPoint q}) : p.departure / (1 - p.height) = q.departure / (1 - q.height).",
+     "departure_eq_of_height_eq_of_interior_share_eq: as above with p.height = q.height, concluding p.departure = q.departure.",
+     "Single expressions only; recovery for configurations is not claimed (see arrangement).",
+     "No exterior drawing rule, empirical placement or dynamics is selected by this theorem.",
+     "Kernel axioms only: propext, Classical.choice, Quot.sound (check/RelDepartureRecoveryAxioms.lean). No sorry or added axiom."
+    ]
+   },
+   "axiom_reports": [
+    "RelDepartureRecoveryAxioms.lean"
+   ]
+  },
+  {
+   "n": 5,
+   "id": "boundary",
+   "file": "theory/proofs/lean/Obelisk/Boundary.lean",
+   "blob": "ed0957b7a2908db7e8ed10fb9e8a1723151c634f",
+   "added": "02536b9 2026-10-20",
+   "last_change": "02536b9 2026-10-20 Obelisk: initial import from canonicle oversight/obelisk (dfc34fa6)",
+   "decls": [
+    {
+     "name": "interior_share_top",
+     "statement": "/-- The set of points whose horizontal part is orthogonal to a fixed nonzero `n` has measure\nzero (it lies in a proper subspace times the height line). -/\nlemma plane_null {n : Plane} (hn : n ≠ 0) : volume {q : Point | inner ℝ q.1 n = 0} = 0 := by\n  set S : Submodule ℝ Plane := LinearMap.ker (innerₛₗ ℝ n) with hS\n  have hne : S ≠ ⊤ := by\n    intro h\n    have hmem : n ∈ S := by rw [h]; exact Submodule.mem_top\n    rw [hS, LinearMap.mem_ker, innerₛₗ_apply_apply, real_inner_self_eq_norm_sq] at hmem\n    have := norm_pos_iff.2 hn\n    nlinarith\n  have h0 : volume (S : Set Plane) = 0 := Measure.addHaar_submodule volume S hne\n  have hsub : {q : Point | inner ℝ q.1 n = 0} ⊆ (S : Set Plane) ×ˢ (Set.univ : Set ℝ) := by\n    intro q hq\n    refine ⟨?_, Set.mem_univ _⟩\n    show q.1 ∈ S\n    rw [hS, LinearMap.mem_ker, innerₛₗ_apply_apply, real_inner_comm]\n    exact hq\n  refine measure_mono_null hsub ?_\n  rw [Measure.volume_eq_prod, Measure.prod_prod, h0, zero_mul]\n\n/-! ## 2. The carved region of a top-height point is a half-cone -/\n\n/-- For a point at height `1`, the pairing loses its vertical term, so the carved region is\nthe part of the cone on the far side of the vertical plane orthogonal to `p.1`. -/\ntheorem carved_top_eq {p : Point} (hp : p.2 = 1) :\n    cone \\ exprInterior {p} = {q | q ∈ cone ∧ inner ℝ q.1 p.1 < 0} := by\n  ext q\n  rw [mem_carved_single]\n  have e : pair (fromA q) (fromA p) = inner ℝ q.1 p.1 := by\n    change inner ℝ q.1 p.1 + (1 - q.2) * (1 - p.2) = inner ℝ q.1 p.1\n    rw [hp]; ring\n  rw [e]; rfl\n\n/-! ## 3. At height `1`, one expression carves exactly half (point form) -/\n\n/-- **At height `1`, one off-axis point carves exactly half of the interior.** Re-declared\nfrom the research archive (`lean-test/Obelisk/Deep2/G4.lean:895`) against this tree's `iotaE`.\nThe carved region and its mirror image across the axis are disjoint, have equal volume, and\ntogether with a null plane cover the cone; `carved_single_le_half` gives the other half. -/\ntheorem iotaE_top_half {p : Point} (hp : p.2 = 1) (hr : p.1 ≠ 0) : iotaE {p} = 1 / 2 := by\n  have hK : MeasurableSet (cone \\ exprInterior {p}) :=\n    cone_isClosed.measurableSet.diff\n      (by rw [exprInterior_eq_dualIn]; exact (dualIn_isClosed _).measurableSet)\n  have hpre : volume (mirror ⁻¹' (cone \\ exprInterior {p})) = volume (cone \\ exprInterior {p}) :=\n    mirror_measurePreserving.measure_preimage hK.nullMeasurableSet\n  have hcover : cone ⊆ (cone \\ exprInterior {p}) ∪ (mirror ⁻¹' (cone \\ exprInterior {p})) ∪\n      {q : Point | inner ℝ q.1 p.1 = 0} := by\n    intro q hq\n    rcases lt_trichotomy (inner ℝ q.1 p.1) 0 with h | h | h\n    · left; left; rw [carved_top_eq hp]; exact ⟨hq, h⟩\n    · right; exact h\n    · left; right\n      rw [Set.mem_preimage, carved_top_eq hp]\n      refine ⟨?_, ?_⟩\n      · obtain ⟨a, b, c⟩ := hq\n        refine ⟨a, b, ?_⟩\n        show ‖-q.1‖ ≤ 1 - q.2\n        rw [norm_neg]; exact c\n      · show inner ℝ (-q.1) p.1 < 0\n        rw [inner_neg_left]; linarith\n  have hle : volume cone ≤ 2 * volume (cone \\ exprInterior {p}) := by\n    calc volume cone ≤ volume ((cone \\ exprInterior {p}) ∪ (mirror ⁻¹' (cone \\ exprInterior {p}))\n          ∪ {q : Point | inner ℝ q.1 p.1 = 0}) := measure_mono hcover\n      _ ≤ volume (cone \\ exprInterior {p}) + volume (mirror ⁻¹' (cone \\ exprInterior {p})) +\n          volume {q : Point | inner ℝ q.1 p.1 = 0} :=\n          (measure_union_le _ _).trans (add_le_add_left (measure_union_le _ _) _)\n      _ = 2 * volume (cone \\ exprInterior {p}) := by rw [hpre, plane_null hr, add_zero, two_mul]\n  have hge := carved_single_le_half p (show p ∈ slab from ⟨by rw [hp]; norm_num, le_of_eq hp⟩)\n  have heq : 2 * volume (cone \\ exprInterior {p}) = volume cone := le_antisymm hge hle\n  have hreal := congrArg ENNReal.toReal heq\n  rw [ENNReal.toReal_mul, volume_cone, ENNReal.toReal_ofReal (by positivity)] at hreal\n  have h2 : (2 : ENNReal).toReal = 2 := by norm_num\n  rw [h2] at hreal\n  unfold iotaE irv\n  rw [div_eq_iff (by positivity)]\n  linarith\n\n/-! ## 4. Deliverable 1: an expression at height `1` with positive departure has share `1/2` -/\n\n/-- At height `1` the cone radius is `0`, so departure is the axis distance itself. -/\nlemma departure_top (p : Place) (h1 : p.height = 1) : p.departure = p.axisDist := by\n  unfold Place.departure coneRadius\n  rw [h1]; ring\n\n/-- A height-`1` place with positive departure is a legitimate expression position: on or\nbeyond the surface and not at the apex. -/\nlemma Outside_of_top (p : Place) (h1 : p.height = 1) (hd : 0 < p.departure) : p.Outside := by\n  rw [departure_top p h1] at hd\n  unfold Place.Outside coneRadius\n  rw [h1]\n  exact ⟨by linarith, fun h => by linarith [h.2]⟩\n\n/-- **An expression at height `1` with positive departure has interior share exactly `1/2`**,\nin every direction and for every positive departure. -/\ntheorem interior_share_top (p : Place) (h1 : p.height = 1) (hd : 0 < p.departure) :\n    iotaE {toPoint p} = 1 / 2",
+     "evidence": [
+      [
+       "reproduce-final.log",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+     ]
+    },
+    {
+     "name": "F_tendsto_half",
+     "statement": "/-- The set of points whose horizontal part is orthogonal to a fixed nonzero `n` has measure\nzero (it lies in a proper subspace times the height line). -/\nlemma plane_null {n : Plane} (hn : n ≠ 0) : volume {q : Point | inner ℝ q.1 n = 0} = 0 := by\n  set S : Submodule ℝ Plane := LinearMap.ker (innerₛₗ ℝ n) with hS\n  have hne : S ≠ ⊤ := by\n    intro h\n    have hmem : n ∈ S := by rw [h]; exact Submodule.mem_top\n    rw [hS, LinearMap.mem_ker, innerₛₗ_apply_apply, real_inner_self_eq_norm_sq] at hmem\n    have := norm_pos_iff.2 hn\n    nlinarith\n  have h0 : volume (S : Set Plane) = 0 := Measure.addHaar_submodule volume S hne\n  have hsub : {q : Point | inner ℝ q.1 n = 0} ⊆ (S : Set Plane) ×ˢ (Set.univ : Set ℝ) := by\n    intro q hq\n    refine ⟨?_, Set.mem_univ _⟩\n    show q.1 ∈ S\n    rw [hS, LinearMap.mem_ker, innerₛₗ_apply_apply, real_inner_comm]\n    exact hq\n  refine measure_mono_null hsub ?_\n  rw [Measure.volume_eq_prod, Measure.prod_prod, h0, zero_mul]\n\n/-! ## 2. The carved region of a top-height point is a half-cone -/\n\n/-- For a point at height `1`, the pairing loses its vertical term, so the carved region is\nthe part of the cone on the far side of the vertical plane orthogonal to `p.1`. -/\ntheorem carved_top_eq {p : Point} (hp : p.2 = 1) :\n    cone \\ exprInterior {p} = {q | q ∈ cone ∧ inner ℝ q.1 p.1 < 0} := by\n  ext q\n  rw [mem_carved_single]\n  have e : pair (fromA q) (fromA p) = inner ℝ q.1 p.1 := by\n    change inner ℝ q.1 p.1 + (1 - q.2) * (1 - p.2) = inner ℝ q.1 p.1\n    rw [hp]; ring\n  rw [e]; rfl\n\n/-! ## 3. At height `1`, one expression carves exactly half (point form) -/\n\n/-- **At height `1`, one off-axis point carves exactly half of the interior.** Re-declared\nfrom the research archive (`lean-test/Obelisk/Deep2/G4.lean:895`) against this tree's `iotaE`.\nThe carved region and its mirror image across the axis are disjoint, have equal volume, and\ntogether with a null plane cover the cone; `carved_single_le_half` gives the other half. -/\ntheorem iotaE_top_half {p : Point} (hp : p.2 = 1) (hr : p.1 ≠ 0) : iotaE {p} = 1 / 2 := by\n  have hK : MeasurableSet (cone \\ exprInterior {p}) :=\n    cone_isClosed.measurableSet.diff\n      (by rw [exprInterior_eq_dualIn]; exact (dualIn_isClosed _).measurableSet)\n  have hpre : volume (mirror ⁻¹' (cone \\ exprInterior {p})) = volume (cone \\ exprInterior {p}) :=\n    mirror_measurePreserving.measure_preimage hK.nullMeasurableSet\n  have hcover : cone ⊆ (cone \\ exprInterior {p}) ∪ (mirror ⁻¹' (cone \\ exprInterior {p})) ∪\n      {q : Point | inner ℝ q.1 p.1 = 0} := by\n    intro q hq\n    rcases lt_trichotomy (inner ℝ q.1 p.1) 0 with h | h | h\n    · left; left; rw [carved_top_eq hp]; exact ⟨hq, h⟩\n    · right; exact h\n    · left; right\n      rw [Set.mem_preimage, carved_top_eq hp]\n      refine ⟨?_, ?_⟩\n      · obtain ⟨a, b, c⟩ := hq\n        refine ⟨a, b, ?_⟩\n        show ‖-q.1‖ ≤ 1 - q.2\n        rw [norm_neg]; exact c\n      · show inner ℝ (-q.1) p.1 < 0\n        rw [inner_neg_left]; linarith\n  have hle : volume cone ≤ 2 * volume (cone \\ exprInterior {p}) := by\n    calc volume cone ≤ volume ((cone \\ exprInterior {p}) ∪ (mirror ⁻¹' (cone \\ exprInterior {p}))\n          ∪ {q : Point | inner ℝ q.1 p.1 = 0}) := measure_mono hcover\n      _ ≤ volume (cone \\ exprInterior {p}) + volume (mirror ⁻¹' (cone \\ exprInterior {p})) +\n          volume {q : Point | inner ℝ q.1 p.1 = 0} :=\n          (measure_union_le _ _).trans (add_le_add_left (measure_union_le _ _) _)\n      _ = 2 * volume (cone \\ exprInterior {p}) := by rw [hpre, plane_null hr, add_zero, two_mul]\n  have hge := carved_single_le_half p (show p ∈ slab from ⟨by rw [hp]; norm_num, le_of_eq hp⟩)\n  have heq : 2 * volume (cone \\ exprInterior {p}) = volume cone := le_antisymm hge hle\n  have hreal := congrArg ENNReal.toReal heq\n  rw [ENNReal.toReal_mul, volume_cone, ENNReal.toReal_ofReal (by positivity)] at hreal\n  have h2 : (2 : ENNReal).toReal = 2 := by norm_num\n  rw [h2] at hreal\n  unfold iotaE irv\n  rw [div_eq_iff (by positivity)]\n  linarith\n\n/-! ## 4. Deliverable 1: an expression at height `1` with positive departure has share `1/2` -/\n\n/-- At height `1` the cone radius is `0`, so departure is the axis distance itself. -/\nlemma departure_top (p : Place) (h1 : p.height = 1) : p.departure = p.axisDist := by\n  unfold Place.departure coneRadius\n  rw [h1]; ring\n\n/-- A height-`1` place with positive departure is a legitimate expression position: on or\nbeyond the surface and not at the apex. -/\nlemma Outside_of_top (p : Place) (h1 : p.height = 1) (hd : 0 < p.departure) : p.Outside := by\n  rw [departure_top p h1] at hd\n  unfold Place.Outside coneRadius\n  rw [h1]\n  exact ⟨by linarith, fun h => by linarith [h.2]⟩\n\n/-- **An expression at height `1` with positive departure has interior share exactly `1/2`**,\nin every direction and for every positive departure. -/\ntheorem interior_share_top (p : Place) (h1 : p.height = 1) (hd : 0 < p.departure) :\n    iotaE {toPoint p} = 1 / 2 := by\n  apply iotaE_top_half\n  · show p.height = 1\n    exact h1\n  · show p.axisDist • dirVec p.direction ≠ 0\n    have hr : p.axisDist ≠ 0 := by\n      rw [departure_top p h1] at hd\n      exact hd.ne'\n    have hv : dirVec p.direction ≠ 0 := by\n      intro h0\n      have hn := norm_dirVec p.direction\n      rw [h0, norm_zero] at hn\n      norm_num at hn\n    exact smul_ne_zero hr hv\n\n/-! ## 5. Deliverable 2: `F ρ → 1/2` as `ρ → ∞` -/\n\n/-- The reduced parameter `aOf ρ = 1 / (1 + ρ)` tends to `0` at infinity. -/\nlemma aOf_tendsto_zero : Tendsto aOf atTop (𝓝 0) := by\n  have h1 : Tendsto (fun ρ : ℝ => 1 + ρ) atTop atTop :=\n    tendsto_atTop_add_const_left atTop (1 : ℝ) tendsto_id\n  have h2 := h1.inv_tendsto_atTop\n  refine h2.congr (fun ρ => ?_)\n  show (1 + ρ)⁻¹ = aOf ρ\n  rw [aOf, one_div]\n\n/-- The segment-area term is continuous. -/\nlemma continuous_g : Continuous g := by\n  unfold g\n  fun_prop\n\n/-- `g 0 = π / 2`: a half disc. -/\nlemma g_zero : g 0 = π / 2 := by\n  unfold g\n  simp [Real.arccos_zero]\n\n/-- The analytic share `G` tends to `1/2` at infinity. -/\nlemma G_tendsto_half : Tendsto G atTop (𝓝 (1 / 2)) := by\n  have hg0π : g 0 / π = 1 / 2 := by\n    rw [g_zero, div_eq_iff Real.pi_ne_zero]\n    ring\n  have h := ((continuous_g.tendsto 0).comp aOf_tendsto_zero).div_const π\n  rw [hg0π] at h\n  exact h\n\n/-- **The canonical interior share tends to `1/2` as the relative departure tends to\ninfinity**: `lim_{ρ → ∞} F ρ = 1 / 2`. -/\ntheorem F_tendsto_half : Tendsto F atTop (𝓝 (1 / 2))",
+     "evidence": [
+      [
+       "reproduce-final.log",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+     ]
+    },
+    {
+     "name": "interior_share_boundary",
+     "statement": "/-- The set of points whose horizontal part is orthogonal to a fixed nonzero `n` has measure\nzero (it lies in a proper subspace times the height line). -/\nlemma plane_null {n : Plane} (hn : n ≠ 0) : volume {q : Point | inner ℝ q.1 n = 0} = 0 := by\n  set S : Submodule ℝ Plane := LinearMap.ker (innerₛₗ ℝ n) with hS\n  have hne : S ≠ ⊤ := by\n    intro h\n    have hmem : n ∈ S := by rw [h]; exact Submodule.mem_top\n    rw [hS, LinearMap.mem_ker, innerₛₗ_apply_apply, real_inner_self_eq_norm_sq] at hmem\n    have := norm_pos_iff.2 hn\n    nlinarith\n  have h0 : volume (S : Set Plane) = 0 := Measure.addHaar_submodule volume S hne\n  have hsub : {q : Point | inner ℝ q.1 n = 0} ⊆ (S : Set Plane) ×ˢ (Set.univ : Set ℝ) := by\n    intro q hq\n    refine ⟨?_, Set.mem_univ _⟩\n    show q.1 ∈ S\n    rw [hS, LinearMap.mem_ker, innerₛₗ_apply_apply, real_inner_comm]\n    exact hq\n  refine measure_mono_null hsub ?_\n  rw [Measure.volume_eq_prod, Measure.prod_prod, h0, zero_mul]\n\n/-! ## 2. The carved region of a top-height point is a half-cone -/\n\n/-- For a point at height `1`, the pairing loses its vertical term, so the carved region is\nthe part of the cone on the far side of the vertical plane orthogonal to `p.1`. -/\ntheorem carved_top_eq {p : Point} (hp : p.2 = 1) :\n    cone \\ exprInterior {p} = {q | q ∈ cone ∧ inner ℝ q.1 p.1 < 0} := by\n  ext q\n  rw [mem_carved_single]\n  have e : pair (fromA q) (fromA p) = inner ℝ q.1 p.1 := by\n    change inner ℝ q.1 p.1 + (1 - q.2) * (1 - p.2) = inner ℝ q.1 p.1\n    rw [hp]; ring\n  rw [e]; rfl\n\n/-! ## 3. At height `1`, one expression carves exactly half (point form) -/\n\n/-- **At height `1`, one off-axis point carves exactly half of the interior.** Re-declared\nfrom the research archive (`lean-test/Obelisk/Deep2/G4.lean:895`) against this tree's `iotaE`.\nThe carved region and its mirror image across the axis are disjoint, have equal volume, and\ntogether with a null plane cover the cone; `carved_single_le_half` gives the other half. -/\ntheorem iotaE_top_half {p : Point} (hp : p.2 = 1) (hr : p.1 ≠ 0) : iotaE {p} = 1 / 2 := by\n  have hK : MeasurableSet (cone \\ exprInterior {p}) :=\n    cone_isClosed.measurableSet.diff\n      (by rw [exprInterior_eq_dualIn]; exact (dualIn_isClosed _).measurableSet)\n  have hpre : volume (mirror ⁻¹' (cone \\ exprInterior {p})) = volume (cone \\ exprInterior {p}) :=\n    mirror_measurePreserving.measure_preimage hK.nullMeasurableSet\n  have hcover : cone ⊆ (cone \\ exprInterior {p}) ∪ (mirror ⁻¹' (cone \\ exprInterior {p})) ∪\n      {q : Point | inner ℝ q.1 p.1 = 0} := by\n    intro q hq\n    rcases lt_trichotomy (inner ℝ q.1 p.1) 0 with h | h | h\n    · left; left; rw [carved_top_eq hp]; exact ⟨hq, h⟩\n    · right; exact h\n    · left; right\n      rw [Set.mem_preimage, carved_top_eq hp]\n      refine ⟨?_, ?_⟩\n      · obtain ⟨a, b, c⟩ := hq\n        refine ⟨a, b, ?_⟩\n        show ‖-q.1‖ ≤ 1 - q.2\n        rw [norm_neg]; exact c\n      · show inner ℝ (-q.1) p.1 < 0\n        rw [inner_neg_left]; linarith\n  have hle : volume cone ≤ 2 * volume (cone \\ exprInterior {p}) := by\n    calc volume cone ≤ volume ((cone \\ exprInterior {p}) ∪ (mirror ⁻¹' (cone \\ exprInterior {p}))\n          ∪ {q : Point | inner ℝ q.1 p.1 = 0}) := measure_mono hcover\n      _ ≤ volume (cone \\ exprInterior {p}) + volume (mirror ⁻¹' (cone \\ exprInterior {p})) +\n          volume {q : Point | inner ℝ q.1 p.1 = 0} :=\n          (measure_union_le _ _).trans (add_le_add_left (measure_union_le _ _) _)\n      _ = 2 * volume (cone \\ exprInterior {p}) := by rw [hpre, plane_null hr, add_zero, two_mul]\n  have hge := carved_single_le_half p (show p ∈ slab from ⟨by rw [hp]; norm_num, le_of_eq hp⟩)\n  have heq : 2 * volume (cone \\ exprInterior {p}) = volume cone := le_antisymm hge hle\n  have hreal := congrArg ENNReal.toReal heq\n  rw [ENNReal.toReal_mul, volume_cone, ENNReal.toReal_ofReal (by positivity)] at hreal\n  have h2 : (2 : ENNReal).toReal = 2 := by norm_num\n  rw [h2] at hreal\n  unfold iotaE irv\n  rw [div_eq_iff (by positivity)]\n  linarith\n\n/-! ## 4. Deliverable 1: an expression at height `1` with positive departure has share `1/2` -/\n\n/-- At height `1` the cone radius is `0`, so departure is the axis distance itself. -/\nlemma departure_top (p : Place) (h1 : p.height = 1) : p.departure = p.axisDist := by\n  unfold Place.departure coneRadius\n  rw [h1]; ring\n\n/-- A height-`1` place with positive departure is a legitimate expression position: on or\nbeyond the surface and not at the apex. -/\nlemma Outside_of_top (p : Place) (h1 : p.height = 1) (hd : 0 < p.departure) : p.Outside := by\n  rw [departure_top p h1] at hd\n  unfold Place.Outside coneRadius\n  rw [h1]\n  exact ⟨by linarith, fun h => by linarith [h.2]⟩\n\n/-- **An expression at height `1` with positive departure has interior share exactly `1/2`**,\nin every direction and for every positive departure. -/\ntheorem interior_share_top (p : Place) (h1 : p.height = 1) (hd : 0 < p.departure) :\n    iotaE {toPoint p} = 1 / 2 := by\n  apply iotaE_top_half\n  · show p.height = 1\n    exact h1\n  · show p.axisDist • dirVec p.direction ≠ 0\n    have hr : p.axisDist ≠ 0 := by\n      rw [departure_top p h1] at hd\n      exact hd.ne'\n    have hv : dirVec p.direction ≠ 0 := by\n      intro h0\n      have hn := norm_dirVec p.direction\n      rw [h0, norm_zero] at hn\n      norm_num at hn\n    exact smul_ne_zero hr hv\n\n/-! ## 5. Deliverable 2: `F ρ → 1/2` as `ρ → ∞` -/\n\n/-- The reduced parameter `aOf ρ = 1 / (1 + ρ)` tends to `0` at infinity. -/\nlemma aOf_tendsto_zero : Tendsto aOf atTop (𝓝 0) := by\n  have h1 : Tendsto (fun ρ : ℝ => 1 + ρ) atTop atTop :=\n    tendsto_atTop_add_const_left atTop (1 : ℝ) tendsto_id\n  have h2 := h1.inv_tendsto_atTop\n  refine h2.congr (fun ρ => ?_)\n  show (1 + ρ)⁻¹ = aOf ρ\n  rw [aOf, one_div]\n\n/-- The segment-area term is continuous. -/\nlemma continuous_g : Continuous g := by\n  unfold g\n  fun_prop\n\n/-- `g 0 = π / 2`: a half disc. -/\nlemma g_zero : g 0 = π / 2 := by\n  unfold g\n  simp [Real.arccos_zero]\n\n/-- The analytic share `G` tends to `1/2` at infinity. -/\nlemma G_tendsto_half : Tendsto G atTop (𝓝 (1 / 2)) := by\n  have hg0π : g 0 / π = 1 / 2 := by\n    rw [g_zero, div_eq_iff Real.pi_ne_zero]\n    ring\n  have h := ((continuous_g.tendsto 0).comp aOf_tendsto_zero).div_const π\n  rw [hg0π] at h\n  exact h\n\n/-- **The canonical interior share tends to `1/2` as the relative departure tends to\ninfinity**: `lim_{ρ → ∞} F ρ = 1 / 2`. -/\ntheorem F_tendsto_half : Tendsto F atTop (𝓝 (1 / 2)) := by\n  have hGF : G =ᶠ[atTop] F :=\n    (eventually_ge_atTop (0 : ℝ)).mono (fun ρ hρ => (F_eq_G' ρ hρ).symm)\n  exact G_tendsto_half.congr' hGF\n\n/-! ## 6. Deliverable 3: the two results side by side, connected only by their statements -/\n\n/-- The relative-departure expression is **not** an instance at height `1`: there the quotient\n`departure / (1 - height)` is `d / 0`, which Lean evaluates to `0`, so the literal expression\n`F (departure / (1 - height))` is `F 0 = 0`, not the share `1/2` of `interior_share_top`. This\nis a remark about the formula's domain (the hypothesis `height < 1` of\n`interior_share_relDep`), not a statement about any interior share. -/\nlemma relDep_formula_degenerate_at_top (p : Place) (h1 : p.height = 1) :\n    F (p.departure / (1 - p.height)) = 0 := by\n  rw [h1, sub_self, div_zero, F_zero]\n\n/-- **Boundary behaviour of the single-expression interior share, both sides stated exactly.**\n(i) Below the top (`height < 1`, `departure ≥ 0`) the share is `F` of the relative departure\n(`interior_share_relDep`); (ii) `F` tends to `1/2` as the relative departure tends to infinity\n(`F_tendsto_half`); (iii) at the top (`height = 1`, `departure > 0`) the share is exactly `1/2`\n(`interior_share_top`). The height hypotheses of (i) and (iii) are disjoint; nothing is stated\nabout `iotaE {toPoint p}` as `p.height → 1`, and no continuous extension through A is claimed. -/\ntheorem interior_share_boundary :\n    (∀ p : Place, p.Outside → p.height < 1 → 0 ≤ p.departure →\n        iotaE {toPoint p} = F (p.departure / (1 - p.height))) ∧\n    Tendsto F atTop (𝓝 (1 / 2)) ∧\n    (∀ p : Place, p.height = 1 → 0 < p.departure → iotaE {toPoint p} = 1 / 2)",
+     "evidence": [
+      [
+       "reproduce-final.log",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+     ]
+    }
+   ],
+   "claim_map": {
+    "id": "boundary",
+    "status": "proved",
+    "summary": "For a Place at height 1 with positive departure, iotaE {toPoint p} = 1/2. Separately, F tends to 1/2 as relative departure tends to infinity. interior_share_boundary conjoins these with the below-top relative-departure theorem; it proves no continuous extension through A.",
+    "declarations": [
+     {
+      "file": "Obelisk/Boundary.lean",
+      "name": "plane_null",
+      "kind": "lemma"
+     },
+     {
+      "file": "Obelisk/Boundary.lean",
+      "name": "carved_top_eq",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/Boundary.lean",
+      "name": "iotaE_top_half",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/Boundary.lean",
+      "name": "Outside_of_top",
+      "kind": "lemma"
+     },
+     {
+      "file": "Obelisk/Boundary.lean",
+      "name": "interior_share_top",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/Boundary.lean",
+      "name": "F_tendsto_half",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/Boundary.lean",
+      "name": "relDep_formula_degenerate_at_top",
+      "kind": "lemma"
+     },
+     {
+      "file": "Obelisk/Boundary.lean",
+      "name": "interior_share_boundary",
+      "kind": "theorem"
+     }
+    ],
+    "assumptions": [
+     "interior_share_top (p : Place) (h1 : p.height = 1) (hd : 0 < p.departure) : iotaE {toPoint p} = 1 / 2.",
+     "iotaE_top_half {p : Point} (hp : p.2 = 1) (hr : p.1 != 0) : iotaE {p} = 1 / 2.",
+     "F_tendsto_half : Tendsto F atTop (nhds (1 / 2)). F is the current canonical share from Lipschitz, not the archive constant.",
+     "interior_share_boundary is the conjunction of interior_share_relDep, F_tendsto_half and interior_share_top. The below-top clause requires p.Outside, p.height < 1 and 0 <= p.departure.",
+     "relDep_formula_degenerate_at_top (p) (h1 : p.height = 1) : F (p.departure / (1 - p.height)) = 0, because Lean uses division by zero = 0. It is a formula-domain fact, not a statement that the top share vanishes.",
+     "No continuity through A, top-pair theorem, exterior drawing rule, empirical placement, dynamics or adoption is claimed.",
+     "Kernel axioms only: propext, Classical.choice, Quot.sound (check/BoundaryAxioms.lean). No sorry or added axiom."
+    ]
+   },
+   "axiom_reports": [
+    "BoundaryAxioms.lean"
+   ]
+  },
+  {
+   "n": 6,
+   "id": "arrangement",
+   "file": "theory/proofs/lean/Obelisk/Arrangement.lean",
+   "blob": "453e0e61942553e29a42c1ad378174b2f1c4c1ab",
+   "added": "02536b9 2026-10-20",
+   "last_change": "02536b9 2026-10-20 Obelisk: initial import from canonicle oversight/obelisk (dfc34fa6)",
+   "decls": [
+    {
+     "name": "interior_share_pair_same_dir",
+     "statement": "/-- **Union reduction.** The carved region of two expressions is the union of the carved regions\nof each. -/\ntheorem carved_union_pair (P Q : Point) :\n    cone \\ exprInterior {P, Q} = (cone \\ exprInterior {P}) ∪ (cone \\ exprInterior {Q}) := by\n  rw [carved_eq_iUnion ({P, Q} : Set Point)]\n  exact Set.biUnion_pair P Q (fun p => cone \\ exprInterior {p})\n\nlemma carved_single_measurableSet (P : Point) : MeasurableSet (cone \\ exprInterior {P}) :=\n  cone_isClosed.measurableSet.diff\n    (by rw [exprInterior_eq_dualIn]; exact (dualIn_isClosed _).measurableSet)\n\n/-- A larger single carved region, a larger singleton share. -/\nlemma iotaE_single_mono {P Q : Point}\n    (h : cone \\ exprInterior {P} ⊆ cone \\ exprInterior {Q}) : iotaE {P} ≤ iotaE {Q} := by\n  unfold iotaE irv\n  exact div_le_div_of_nonneg_right\n    (ENNReal.toReal_mono (carved_finite _) (measure_mono h)) (by positivity)\n\n/-! ## 2. Same direction: the carved regions are nested -/\n\n/-- **Nesting.** Two expressions in the same direction: the carved region of the one with the\nsmaller relative departure `d / (1 - h)` lies inside the carved region of the other. -/\ntheorem carved_subset_of_same_dir (p q : Place) (hdir : p.direction = q.direction)\n    (hhp : p.height < 1) (hhq : q.height < 1) (hrp : 0 < p.axisDist) (hrq : 0 < q.axisDist)\n    (hle : p.departure / (1 - p.height) ≤ q.departure / (1 - q.height)) :\n    cone \\ exprInterior {toPoint p} ⊆ cone \\ exprInterior {toPoint q} := by\n  intro x hx\n  rw [mem_carved_single] at hx ⊢\n  refine ⟨hx.1, ?_⟩\n  have hx1 : 0 ≤ 1 - x.2 := sub_nonneg.mpr hx.1.2.1\n  have h1p : 0 < 1 - p.height := sub_pos.mpr hhp\n  have h1q : 0 < 1 - q.height := sub_pos.mpr hhq\n  have hcross : p.axisDist * (1 - q.height) ≤ q.axisDist * (1 - p.height) := by\n    rw [div_le_div_iff₀ h1p h1q] at hle\n    unfold Place.departure coneRadius at hle\n    nlinarith [hle]\n  have hp := hx.2\n  rw [carved_pair x p, real_inner_smul_right] at hp\n  rw [carved_pair x q, real_inner_smul_right, ← hdir]\n  set t := inner ℝ x.1 (dirVec p.direction) with ht\n  have hA : 0 < q.axisDist * -(p.axisDist * t + (1 - x.2) * (1 - p.height)) :=\n    mul_pos hrq (neg_pos.mpr hp)\n  have hB : (1 - x.2) * (p.axisDist * (1 - q.height)) ≤\n      (1 - x.2) * (q.axisDist * (1 - p.height)) :=\n    mul_le_mul_of_nonneg_left hcross hx1\n  have hC : p.axisDist * (q.axisDist * t + (1 - x.2) * (1 - q.height)) < 0 := by\n    nlinarith [hA, hB]\n  by_contra hcon\n  have := mul_nonneg hrp.le (not_lt.mp hcon)\n  linarith\n\n/-- **Same direction: the joint share is the maximum of the singleton shares.** -/\ntheorem iotaE_pair_same_dir (p q : Place) (hp : p.Outside) (hq : q.Outside)\n    (hhp : p.height < 1) (hhq : q.height < 1) (hdir : p.direction = q.direction) :\n    iotaE {toPoint p, toPoint q} = max (iotaE {toPoint p}) (iotaE {toPoint q}) := by\n  have hrp := axisDist_pos_of_outside p hp\n  have hrq := axisDist_pos_of_outside q hq\n  rcases le_total (p.departure / (1 - p.height)) (q.departure / (1 - q.height)) with hle | hle\n  · have hsub := carved_subset_of_same_dir p q hdir hhp hhq hrp hrq hle\n    have hmono : iotaE {toPoint p} ≤ iotaE {toPoint q} := iotaE_single_mono hsub\n    rw [max_eq_right hmono]\n    unfold iotaE irv\n    rw [carved_union_pair, Set.union_eq_right.mpr hsub]\n  · have hsub := carved_subset_of_same_dir q p hdir.symm hhq hhp hrq hrp hle\n    have hmono : iotaE {toPoint q} ≤ iotaE {toPoint p} := iotaE_single_mono hsub\n    rw [max_eq_left hmono]\n    unfold iotaE irv\n    rw [carved_union_pair, Set.union_eq_left.mpr hsub]\n\n/-- Same direction, in terms of the canonical share `F` of the two relative departures. -/\ntheorem interior_share_pair_same_dir (p q : Place) (hp : p.Outside) (hq : q.Outside)\n    (hhp : p.height < 1) (hhq : q.height < 1) (hdir : p.direction = q.direction) :\n    iotaE {toPoint p, toPoint q} =\n      max (F (p.departure / (1 - p.height))) (F (q.departure / (1 - q.height)))",
+     "evidence": [
+      [
+       "reproduce-final.log",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+     ]
+    },
+    {
+     "name": "interior_share_pair_antipodal",
+     "statement": "/-- **Union reduction.** The carved region of two expressions is the union of the carved regions\nof each. -/\ntheorem carved_union_pair (P Q : Point) :\n    cone \\ exprInterior {P, Q} = (cone \\ exprInterior {P}) ∪ (cone \\ exprInterior {Q}) := by\n  rw [carved_eq_iUnion ({P, Q} : Set Point)]\n  exact Set.biUnion_pair P Q (fun p => cone \\ exprInterior {p})\n\nlemma carved_single_measurableSet (P : Point) : MeasurableSet (cone \\ exprInterior {P}) :=\n  cone_isClosed.measurableSet.diff\n    (by rw [exprInterior_eq_dualIn]; exact (dualIn_isClosed _).measurableSet)\n\n/-- A larger single carved region, a larger singleton share. -/\nlemma iotaE_single_mono {P Q : Point}\n    (h : cone \\ exprInterior {P} ⊆ cone \\ exprInterior {Q}) : iotaE {P} ≤ iotaE {Q} := by\n  unfold iotaE irv\n  exact div_le_div_of_nonneg_right\n    (ENNReal.toReal_mono (carved_finite _) (measure_mono h)) (by positivity)\n\n/-! ## 2. Same direction: the carved regions are nested -/\n\n/-- **Nesting.** Two expressions in the same direction: the carved region of the one with the\nsmaller relative departure `d / (1 - h)` lies inside the carved region of the other. -/\ntheorem carved_subset_of_same_dir (p q : Place) (hdir : p.direction = q.direction)\n    (hhp : p.height < 1) (hhq : q.height < 1) (hrp : 0 < p.axisDist) (hrq : 0 < q.axisDist)\n    (hle : p.departure / (1 - p.height) ≤ q.departure / (1 - q.height)) :\n    cone \\ exprInterior {toPoint p} ⊆ cone \\ exprInterior {toPoint q} := by\n  intro x hx\n  rw [mem_carved_single] at hx ⊢\n  refine ⟨hx.1, ?_⟩\n  have hx1 : 0 ≤ 1 - x.2 := sub_nonneg.mpr hx.1.2.1\n  have h1p : 0 < 1 - p.height := sub_pos.mpr hhp\n  have h1q : 0 < 1 - q.height := sub_pos.mpr hhq\n  have hcross : p.axisDist * (1 - q.height) ≤ q.axisDist * (1 - p.height) := by\n    rw [div_le_div_iff₀ h1p h1q] at hle\n    unfold Place.departure coneRadius at hle\n    nlinarith [hle]\n  have hp := hx.2\n  rw [carved_pair x p, real_inner_smul_right] at hp\n  rw [carved_pair x q, real_inner_smul_right, ← hdir]\n  set t := inner ℝ x.1 (dirVec p.direction) with ht\n  have hA : 0 < q.axisDist * -(p.axisDist * t + (1 - x.2) * (1 - p.height)) :=\n    mul_pos hrq (neg_pos.mpr hp)\n  have hB : (1 - x.2) * (p.axisDist * (1 - q.height)) ≤\n      (1 - x.2) * (q.axisDist * (1 - p.height)) :=\n    mul_le_mul_of_nonneg_left hcross hx1\n  have hC : p.axisDist * (q.axisDist * t + (1 - x.2) * (1 - q.height)) < 0 := by\n    nlinarith [hA, hB]\n  by_contra hcon\n  have := mul_nonneg hrp.le (not_lt.mp hcon)\n  linarith\n\n/-- **Same direction: the joint share is the maximum of the singleton shares.** -/\ntheorem iotaE_pair_same_dir (p q : Place) (hp : p.Outside) (hq : q.Outside)\n    (hhp : p.height < 1) (hhq : q.height < 1) (hdir : p.direction = q.direction) :\n    iotaE {toPoint p, toPoint q} = max (iotaE {toPoint p}) (iotaE {toPoint q}) := by\n  have hrp := axisDist_pos_of_outside p hp\n  have hrq := axisDist_pos_of_outside q hq\n  rcases le_total (p.departure / (1 - p.height)) (q.departure / (1 - q.height)) with hle | hle\n  · have hsub := carved_subset_of_same_dir p q hdir hhp hhq hrp hrq hle\n    have hmono : iotaE {toPoint p} ≤ iotaE {toPoint q} := iotaE_single_mono hsub\n    rw [max_eq_right hmono]\n    unfold iotaE irv\n    rw [carved_union_pair, Set.union_eq_right.mpr hsub]\n  · have hsub := carved_subset_of_same_dir q p hdir.symm hhq hhp hrq hrp hle\n    have hmono : iotaE {toPoint q} ≤ iotaE {toPoint p} := iotaE_single_mono hsub\n    rw [max_eq_left hmono]\n    unfold iotaE irv\n    rw [carved_union_pair, Set.union_eq_left.mpr hsub]\n\n/-- Same direction, in terms of the canonical share `F` of the two relative departures. -/\ntheorem interior_share_pair_same_dir (p q : Place) (hp : p.Outside) (hq : q.Outside)\n    (hhp : p.height < 1) (hhq : q.height < 1) (hdir : p.direction = q.direction) :\n    iotaE {toPoint p, toPoint q} =\n      max (F (p.departure / (1 - p.height))) (F (q.departure / (1 - q.height))) := by\n  rw [iotaE_pair_same_dir p q hp hq hhp hhq hdir,\n    interior_share_relDep p hp hhp (p.departure_nonneg hp),\n    interior_share_relDep q hq hhq (q.departure_nonneg hq)]\n\n/-! ## 3. Opposite directions: the carved regions are disjoint -/\n\n/-- Turning a direction by a half-turn negates its unit vector. -/\nlemma dirVec_add_pi (θ : Real.Angle) : dirVec (θ + π) = -dirVec θ := by\n  ext i\n  fin_cases i <;> simp [dirVec, Real.Angle.cos_add_pi, Real.Angle.sin_add_pi]\n\n/-- **Disjointness.** Two expressions in opposite directions carve disjoint regions. The offsets\n`(1 - z) * (1 - h)` of the two constraints are kept; only `0 < axisDist` is used. -/\ntheorem carved_disjoint_of_antipodal (p q : Place) (hdir : q.direction = p.direction + π)\n    (hrp : 0 < p.axisDist) (hrq : 0 < q.axisDist) :\n    Disjoint (cone \\ exprInterior {toPoint p}) (cone \\ exprInterior {toPoint q}) := by\n  rw [Set.disjoint_left]\n  intro x hxp hxq\n  rw [mem_carved_single] at hxp hxq\n  have hx1 : 0 ≤ 1 - x.2 := sub_nonneg.mpr hxp.1.2.1\n  have h1p : 0 ≤ 1 - p.height := sub_nonneg.mpr p.height_mem.2\n  have h1q : 0 ≤ 1 - q.height := sub_nonneg.mpr q.height_mem.2\n  have hp := hxp.2\n  have hq := hxq.2\n  rw [carved_pair x p, real_inner_smul_right] at hp\n  rw [carved_pair x q, real_inner_smul_right, hdir, dirVec_add_pi, inner_neg_right] at hq\n  have hoff_p : 0 ≤ (1 - x.2) * (1 - p.height) := mul_nonneg hx1 h1p\n  have hoff_q : 0 ≤ (1 - x.2) * (1 - q.height) := mul_nonneg hx1 h1q\n  have ht_neg : inner ℝ x.1 (dirVec p.direction) < 0 := by\n    by_contra h\n    have := mul_nonneg hrp.le (not_lt.mp h)\n    linarith\n  have ht_pos : 0 < inner ℝ x.1 (dirVec p.direction) := by\n    by_contra h\n    have := mul_nonneg hrq.le (neg_nonneg.mpr (not_lt.mp h))\n    linarith\n  linarith\n\n/-- **Opposite directions: the joint share is the sum of the singleton shares.** -/\ntheorem iotaE_pair_antipodal (p q : Place) (hp : p.Outside) (hq : q.Outside)\n    (hdir : q.direction = p.direction + π) :\n    iotaE {toPoint p, toPoint q} = iotaE {toPoint p} + iotaE {toPoint q} := by\n  have hdisj := carved_disjoint_of_antipodal p q hdir\n    (axisDist_pos_of_outside p hp) (axisDist_pos_of_outside q hq)\n  unfold iotaE irv\n  rw [carved_union_pair, measure_union hdisj (carved_single_measurableSet _),\n    ENNReal.toReal_add (carved_finite _) (carved_finite _), add_div]\n\n/-- Opposite directions, in terms of the canonical share `F` of the two relative departures. -/\ntheorem interior_share_pair_antipodal (p q : Place) (hp : p.Outside) (hq : q.Outside)\n    (hhp : p.height < 1) (hhq : q.height < 1) (hdir : q.direction = p.direction + π) :\n    iotaE {toPoint p, toPoint q} =\n      F (p.departure / (1 - p.height)) + F (q.departure / (1 - q.height))",
+     "evidence": [
+      [
+       "reproduce-final.log",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+     ]
+    },
+    {
+     "name": "no_joint_share_from_singleton_shares",
+     "statement": "/-- **Union reduction.** The carved region of two expressions is the union of the carved regions\nof each. -/\ntheorem carved_union_pair (P Q : Point) :\n    cone \\ exprInterior {P, Q} = (cone \\ exprInterior {P}) ∪ (cone \\ exprInterior {Q}) := by\n  rw [carved_eq_iUnion ({P, Q} : Set Point)]\n  exact Set.biUnion_pair P Q (fun p => cone \\ exprInterior {p})\n\nlemma carved_single_measurableSet (P : Point) : MeasurableSet (cone \\ exprInterior {P}) :=\n  cone_isClosed.measurableSet.diff\n    (by rw [exprInterior_eq_dualIn]; exact (dualIn_isClosed _).measurableSet)\n\n/-- A larger single carved region, a larger singleton share. -/\nlemma iotaE_single_mono {P Q : Point}\n    (h : cone \\ exprInterior {P} ⊆ cone \\ exprInterior {Q}) : iotaE {P} ≤ iotaE {Q} := by\n  unfold iotaE irv\n  exact div_le_div_of_nonneg_right\n    (ENNReal.toReal_mono (carved_finite _) (measure_mono h)) (by positivity)\n\n/-! ## 2. Same direction: the carved regions are nested -/\n\n/-- **Nesting.** Two expressions in the same direction: the carved region of the one with the\nsmaller relative departure `d / (1 - h)` lies inside the carved region of the other. -/\ntheorem carved_subset_of_same_dir (p q : Place) (hdir : p.direction = q.direction)\n    (hhp : p.height < 1) (hhq : q.height < 1) (hrp : 0 < p.axisDist) (hrq : 0 < q.axisDist)\n    (hle : p.departure / (1 - p.height) ≤ q.departure / (1 - q.height)) :\n    cone \\ exprInterior {toPoint p} ⊆ cone \\ exprInterior {toPoint q} := by\n  intro x hx\n  rw [mem_carved_single] at hx ⊢\n  refine ⟨hx.1, ?_⟩\n  have hx1 : 0 ≤ 1 - x.2 := sub_nonneg.mpr hx.1.2.1\n  have h1p : 0 < 1 - p.height := sub_pos.mpr hhp\n  have h1q : 0 < 1 - q.height := sub_pos.mpr hhq\n  have hcross : p.axisDist * (1 - q.height) ≤ q.axisDist * (1 - p.height) := by\n    rw [div_le_div_iff₀ h1p h1q] at hle\n    unfold Place.departure coneRadius at hle\n    nlinarith [hle]\n  have hp := hx.2\n  rw [carved_pair x p, real_inner_smul_right] at hp\n  rw [carved_pair x q, real_inner_smul_right, ← hdir]\n  set t := inner ℝ x.1 (dirVec p.direction) with ht\n  have hA : 0 < q.axisDist * -(p.axisDist * t + (1 - x.2) * (1 - p.height)) :=\n    mul_pos hrq (neg_pos.mpr hp)\n  have hB : (1 - x.2) * (p.axisDist * (1 - q.height)) ≤\n      (1 - x.2) * (q.axisDist * (1 - p.height)) :=\n    mul_le_mul_of_nonneg_left hcross hx1\n  have hC : p.axisDist * (q.axisDist * t + (1 - x.2) * (1 - q.height)) < 0 := by\n    nlinarith [hA, hB]\n  by_contra hcon\n  have := mul_nonneg hrp.le (not_lt.mp hcon)\n  linarith\n\n/-- **Same direction: the joint share is the maximum of the singleton shares.** -/\ntheorem iotaE_pair_same_dir (p q : Place) (hp : p.Outside) (hq : q.Outside)\n    (hhp : p.height < 1) (hhq : q.height < 1) (hdir : p.direction = q.direction) :\n    iotaE {toPoint p, toPoint q} = max (iotaE {toPoint p}) (iotaE {toPoint q}) := by\n  have hrp := axisDist_pos_of_outside p hp\n  have hrq := axisDist_pos_of_outside q hq\n  rcases le_total (p.departure / (1 - p.height)) (q.departure / (1 - q.height)) with hle | hle\n  · have hsub := carved_subset_of_same_dir p q hdir hhp hhq hrp hrq hle\n    have hmono : iotaE {toPoint p} ≤ iotaE {toPoint q} := iotaE_single_mono hsub\n    rw [max_eq_right hmono]\n    unfold iotaE irv\n    rw [carved_union_pair, Set.union_eq_right.mpr hsub]\n  · have hsub := carved_subset_of_same_dir q p hdir.symm hhq hhp hrq hrp hle\n    have hmono : iotaE {toPoint q} ≤ iotaE {toPoint p} := iotaE_single_mono hsub\n    rw [max_eq_left hmono]\n    unfold iotaE irv\n    rw [carved_union_pair, Set.union_eq_left.mpr hsub]\n\n/-- Same direction, in terms of the canonical share `F` of the two relative departures. -/\ntheorem interior_share_pair_same_dir (p q : Place) (hp : p.Outside) (hq : q.Outside)\n    (hhp : p.height < 1) (hhq : q.height < 1) (hdir : p.direction = q.direction) :\n    iotaE {toPoint p, toPoint q} =\n      max (F (p.departure / (1 - p.height))) (F (q.departure / (1 - q.height))) := by\n  rw [iotaE_pair_same_dir p q hp hq hhp hhq hdir,\n    interior_share_relDep p hp hhp (p.departure_nonneg hp),\n    interior_share_relDep q hq hhq (q.departure_nonneg hq)]\n\n/-! ## 3. Opposite directions: the carved regions are disjoint -/\n\n/-- Turning a direction by a half-turn negates its unit vector. -/\nlemma dirVec_add_pi (θ : Real.Angle) : dirVec (θ + π) = -dirVec θ := by\n  ext i\n  fin_cases i <;> simp [dirVec, Real.Angle.cos_add_pi, Real.Angle.sin_add_pi]\n\n/-- **Disjointness.** Two expressions in opposite directions carve disjoint regions. The offsets\n`(1 - z) * (1 - h)` of the two constraints are kept; only `0 < axisDist` is used. -/\ntheorem carved_disjoint_of_antipodal (p q : Place) (hdir : q.direction = p.direction + π)\n    (hrp : 0 < p.axisDist) (hrq : 0 < q.axisDist) :\n    Disjoint (cone \\ exprInterior {toPoint p}) (cone \\ exprInterior {toPoint q}) := by\n  rw [Set.disjoint_left]\n  intro x hxp hxq\n  rw [mem_carved_single] at hxp hxq\n  have hx1 : 0 ≤ 1 - x.2 := sub_nonneg.mpr hxp.1.2.1\n  have h1p : 0 ≤ 1 - p.height := sub_nonneg.mpr p.height_mem.2\n  have h1q : 0 ≤ 1 - q.height := sub_nonneg.mpr q.height_mem.2\n  have hp := hxp.2\n  have hq := hxq.2\n  rw [carved_pair x p, real_inner_smul_right] at hp\n  rw [carved_pair x q, real_inner_smul_right, hdir, dirVec_add_pi, inner_neg_right] at hq\n  have hoff_p : 0 ≤ (1 - x.2) * (1 - p.height) := mul_nonneg hx1 h1p\n  have hoff_q : 0 ≤ (1 - x.2) * (1 - q.height) := mul_nonneg hx1 h1q\n  have ht_neg : inner ℝ x.1 (dirVec p.direction) < 0 := by\n    by_contra h\n    have := mul_nonneg hrp.le (not_lt.mp h)\n    linarith\n  have ht_pos : 0 < inner ℝ x.1 (dirVec p.direction) := by\n    by_contra h\n    have := mul_nonneg hrq.le (neg_nonneg.mpr (not_lt.mp h))\n    linarith\n  linarith\n\n/-- **Opposite directions: the joint share is the sum of the singleton shares.** -/\ntheorem iotaE_pair_antipodal (p q : Place) (hp : p.Outside) (hq : q.Outside)\n    (hdir : q.direction = p.direction + π) :\n    iotaE {toPoint p, toPoint q} = iotaE {toPoint p} + iotaE {toPoint q} := by\n  have hdisj := carved_disjoint_of_antipodal p q hdir\n    (axisDist_pos_of_outside p hp) (axisDist_pos_of_outside q hq)\n  unfold iotaE irv\n  rw [carved_union_pair, measure_union hdisj (carved_single_measurableSet _),\n    ENNReal.toReal_add (carved_finite _) (carved_finite _), add_div]\n\n/-- Opposite directions, in terms of the canonical share `F` of the two relative departures. -/\ntheorem interior_share_pair_antipodal (p q : Place) (hp : p.Outside) (hq : q.Outside)\n    (hhp : p.height < 1) (hhq : q.height < 1) (hdir : q.direction = p.direction + π) :\n    iotaE {toPoint p, toPoint q} =\n      F (p.departure / (1 - p.height)) + F (q.departure / (1 - q.height)) := by\n  rw [iotaE_pair_antipodal p q hp hq hdir,\n    interior_share_relDep p hp hhp (p.departure_nonneg hp),\n    interior_share_relDep q hq hhq (q.departure_nonneg hq)]\n\n/-! ## 4. The witness: indistinguishable by singleton interior share, different joint shares -/\n\n/-- A departing expression carves a region of positive volume (W6), so its share is positive. -/\nlemma iotaE_single_pos (p : Place) (hp : p.Outside) (hd : 0 < p.departure) :\n    0 < iotaE {toPoint p} := by\n  have hX : ∀ x ∈ ({toPoint p} : Set Point), 0 ≤ x.2 ∧ x.2 ≤ 1 := by\n    intro x hx\n    rw [Set.mem_singleton_iff.mp hx]\n    exact ⟨p.height_mem.1, p.height_mem.2⟩\n  have hne : volume (cone \\ exprInterior {toPoint p}) ≠ 0 := by\n    intro h0\n    have hmem : toPoint p ∈ cone := (irvVol_zero_iff _ hX).mp h0 (Set.mem_singleton _)\n    have := (toPoint_mem_cone_iff p hp).mp hmem\n    linarith\n  have hpos : 0 < irv {toPoint p} := ENNReal.toReal_pos hne (carved_finite _)\n  unfold iotaE\n  exact div_pos hpos (by positivity)\n\n/-- Witness place: height `½`, global direction, distance `1` from the axis (departure `½`,\nrelative departure `1`); the same direction as `plA`. -/\ndef wSame : Place := ⟨1 / 2, globalDir, 1, ⟨by norm_num, by norm_num⟩, by norm_num⟩\n\n/-- Witness place: height `½`, local direction, distance `1` from the axis (departure `½`,\nrelative departure `1`); the direction opposite to `plA`. -/\ndef wOpp : Place := ⟨1 / 2, localDir, 1, ⟨by norm_num, by norm_num⟩, by norm_num⟩\n\nlemma wSame_outside : wSame.Outside := by\n  refine ⟨?_, ?_⟩\n  · show coneRadius (1 / 2) ≤ 1\n    unfold coneRadius; norm_num\n  · rintro ⟨h1, _⟩\n    norm_num [wSame] at h1\n\nlemma wOpp_outside : wOpp.Outside := by\n  refine ⟨?_, ?_⟩\n  · show coneRadius (1 / 2) ≤ 1\n    unfold coneRadius; norm_num\n  · rintro ⟨h1, _⟩\n    norm_num [wOpp] at h1\n\nlemma wSame_dep : wSame.departure = 1 / 2 := by norm_num [Place.departure, coneRadius, wSame]\n\nlemma wOpp_dep : wOpp.departure = 1 / 2 := by norm_num [Place.departure, coneRadius, wOpp]\n\n/-- The local pole is the global pole turned by a half-turn. -/\nlemma localDir_eq_globalDir_add_pi : localDir = globalDir + (π : Real.Angle) := by\n  unfold localDir globalDir\n  rw [Real.Angle.coe_zero, zero_add]\n\n/-- Singleton share of `plA`: relative departure `1 / (1 - 0) = 1`. -/\ntheorem witness_single_plA : iotaE {toPoint plA} = F 1 := by\n  rw [interior_share_relDep plA plA_outside (by norm_num [plA]) (by rw [plA_dep]; norm_num),\n    plA_dep]\n  norm_num [plA]\n\n/-- Singleton share of `wSame`: relative departure `(1/2) / (1 - 1/2) = 1`. -/\ntheorem witness_single_wSame : iotaE {toPoint wSame} = F 1 := by\n  rw [interior_share_relDep wSame wSame_outside (by norm_num [wSame])\n    (by rw [wSame_dep]; norm_num), wSame_dep]\n  norm_num [wSame]\n\n/-- Singleton share of `wOpp`: relative departure `(1/2) / (1 - 1/2) = 1`. -/\ntheorem witness_single_wOpp : iotaE {toPoint wOpp} = F 1 := by\n  rw [interior_share_relDep wOpp wOpp_outside (by norm_num [wOpp])\n    (by rw [wOpp_dep]; norm_num), wOpp_dep]\n  norm_num [wOpp]\n\nlemma F_one_pos : 0 < F 1 := by\n  rw [← witness_single_plA]\n  exact iotaE_single_pos plA plA_outside (by rw [plA_dep]; norm_num)\n\n/-- Same direction: the joint share of `plA` and `wSame` is `F 1`. -/\ntheorem witness_joint_same : iotaE {toPoint plA, toPoint wSame} = F 1 := by\n  rw [iotaE_pair_same_dir plA wSame plA_outside wSame_outside (by norm_num [plA])\n    (by norm_num [wSame]) rfl, witness_single_plA, witness_single_wSame, max_self]\n\n/-- Opposite directions: the joint share of `plA` and `wOpp` is `2 * F 1`. -/\ntheorem witness_joint_opp : iotaE {toPoint plA, toPoint wOpp} = 2 * F 1 := by\n  rw [iotaE_pair_antipodal plA wOpp plA_outside wOpp_outside localDir_eq_globalDir_add_pi,\n    witness_single_plA, witness_single_wOpp, two_mul]\n\ntheorem witness_joint_ne :\n    iotaE {toPoint plA, toPoint wSame} ≠ iotaE {toPoint plA, toPoint wOpp} := by\n  rw [witness_joint_same, witness_joint_opp]\n  intro h\n  linarith [F_one_pos]\n\n/-- **Relative arrangement matters.** The places `plA`, `wSame`, `wOpp` are indistinguishable by\nsingleton interior share (each has share `F 1`), yet the same-direction pair `{plA, wSame}` has\njoint share `F 1` and the opposite-direction pair `{plA, wOpp}` has joint share `2 * F 1`, and\nthese differ. -/\ntheorem arrangement_matters :\n    (iotaE {toPoint plA} = F 1 ∧ iotaE {toPoint wSame} = F 1 ∧ iotaE {toPoint wOpp} = F 1) ∧\n    iotaE {toPoint plA, toPoint wSame} = F 1 ∧\n    iotaE {toPoint plA, toPoint wOpp} = 2 * F 1 ∧\n    iotaE {toPoint plA, toPoint wSame} ≠ iotaE {toPoint plA, toPoint wOpp} :=\n  ⟨⟨witness_single_plA, witness_single_wSame, witness_single_wOpp⟩, witness_joint_same,\n    witness_joint_opp, witness_joint_ne⟩\n\n/-- Existential form: two pairs of outside places, matched one-to-one by singleton interior\nshare, with different joint shares. -/\ntheorem exists_pair_indistinguishable_by_singleton_share :\n    ∃ p₁ p₂ q₁ q₂ : Place, p₁.Outside ∧ p₂.Outside ∧ q₁.Outside ∧ q₂.Outside ∧\n      iotaE {toPoint p₁} = iotaE {toPoint q₁} ∧ iotaE {toPoint p₂} = iotaE {toPoint q₂} ∧\n      iotaE {toPoint p₁, toPoint p₂} ≠ iotaE {toPoint q₁, toPoint q₂} :=\n  ⟨plA, wSame, plA, wOpp, plA_outside, wSame_outside, plA_outside, wOpp_outside, rfl,\n    witness_single_wSame.trans witness_single_wOpp.symm, witness_joint_ne⟩\n\n/-- **Obstruction.** The joint share is not a function of the two singleton shares. -/\ntheorem no_joint_share_from_singleton_shares :\n    ¬ ∃ Φ : ℝ → ℝ → ℝ, ∀ p q : Place, p.Outside → q.Outside →\n      iotaE {toPoint p, toPoint q} = Φ (iotaE {toPoint p}) (iotaE {toPoint q})",
+     "evidence": [
+      [
+       "reproduce-final.log",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+     ]
+    }
+   ],
+   "claim_map": {
+    "id": "arrangement",
+    "status": "proved",
+    "summary": "The joint interior share of two expressions is not determined by their singleton shares. The carved region of a pair is the union of the single carved regions. For two expressions in the same direction (height < 1) the joint share is the maximum of the singleton shares, max (F rho1) (F rho2); for antipodal directions the carved regions are disjoint and the joint share is the sum, F rho1 + F rho2. No function of the two singleton shares gives the joint share.",
+    "declarations": [
+     {
+      "file": "Obelisk/Arrangement.lean",
+      "name": "carved_union_pair",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/Arrangement.lean",
+      "name": "carved_subset_of_same_dir",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/Arrangement.lean",
+      "name": "iotaE_pair_same_dir",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/Arrangement.lean",
+      "name": "interior_share_pair_same_dir",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/Arrangement.lean",
+      "name": "carved_disjoint_of_antipodal",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/Arrangement.lean",
+      "name": "iotaE_pair_antipodal",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/Arrangement.lean",
+      "name": "interior_share_pair_antipodal",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/Arrangement.lean",
+      "name": "arrangement_matters",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/Arrangement.lean",
+      "name": "exists_pair_indistinguishable_by_singleton_share",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/Arrangement.lean",
+      "name": "no_joint_share_from_singleton_shares",
+      "kind": "theorem"
+     }
+    ],
+    "assumptions": [
+     "interior_share_pair_same_dir (p q : Place) (hp : p.Outside) (hq : q.Outside) (hhp : p.height < 1) (hhq : q.height < 1) (hdir : p.direction = q.direction) : iotaE {toPoint p, toPoint q} = max (F (p.departure / (1 - p.height))) (F (q.departure / (1 - q.height))).",
+     "interior_share_pair_antipodal (p q : Place) (hp : p.Outside) (hq : q.Outside) (hhp : p.height < 1) (hhq : q.height < 1) (hdir : q.direction = p.direction + pi) : iotaE {toPoint p, toPoint q} = F (p.departure / (1 - p.height)) + F (q.departure / (1 - q.height)).",
+     "no_joint_share_from_singleton_shares : not (exists Phi : Real -> Real -> Real, forall p q : Place, p.Outside -> q.Outside -> iotaE {toPoint p, toPoint q} = Phi (iotaE {toPoint p}) (iotaE {toPoint q})).",
+     "Two exact regimes only (same direction, antipodal); intermediate directions are not computed.",
+     "No exterior drawing rule, empirical placement or dynamics is selected by this theorem.",
+     "Kernel axioms only: propext, Classical.choice, Quot.sound (check/ArrangementAxioms.lean). No sorry or added axiom."
+    ]
+   },
+   "axiom_reports": [
+    "ArrangementAxioms.lean"
+   ]
+  },
+  {
+   "n": 7,
+   "id": "aperture",
+   "file": "theory/proofs/lean/Obelisk/Aperture.lean",
+   "blob": "0a711e6808c1ab2b66cd16c0ca81608f9ff3b016",
+   "added": "02536b9 2026-10-20",
+   "last_change": "02536b9 2026-10-20 Obelisk: initial import from canonicle oversight/obelisk (dfc34fa6)",
+   "decls": [
+    {
+     "name": "aperture_selfDual_iff",
+     "statement": "/-- **Aperture lemma.** Among the circular cones `roundCone s = {q | ‖q.1‖ ≤ s * q.2}` (for\n`s > 0` the `u ≥ 0` side condition holds automatically), the cone is self-dual for the Euclidean\npairing `pair` if and only if `s = 1`. -/\ntheorem aperture_selfDual_iff (s : ℝ) (hs : 0 < s) :\n    dual (roundCone s) = roundCone s ↔ s = 1",
+     "evidence": [
+      [
+       "reproduce-final.log",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      [
+       "02-ApertureAxioms.txt",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+     ]
+    },
+    {
+     "name": "selfDual_cone_rescaled",
+     "statement": "/-- **Aperture lemma.** Among the circular cones `roundCone s = {q | ‖q.1‖ ≤ s * q.2}` (for\n`s > 0` the `u ≥ 0` side condition holds automatically), the cone is self-dual for the Euclidean\npairing `pair` if and only if `s = 1`. -/\ntheorem aperture_selfDual_iff (s : ℝ) (hs : 0 < s) :\n    dual (roundCone s) = roundCone s ↔ s = 1 := by\n  constructor\n  · intro h\n    rw [dual_roundCone s hs] at h\n    have m1 : (s • e0, (1 : ℝ)) ∈ roundCone s := by\n      simp [roundCone, norm_smul, norm_e0, abs_of_pos hs]\n    have m2 : ((1 / s) • e0, (1 : ℝ)) ∈ roundCone (1 / s) := by\n      simp [roundCone, norm_smul, norm_e0, abs_of_pos hs]\n    rw [← h] at m1\n    rw [h] at m2\n    simp only [roundCone, Set.mem_ofPred_eq, norm_smul, norm_e0, Real.norm_eq_abs, abs_of_pos hs,\n      mul_one, abs_div, abs_one] at m1 m2\n    have h1 : s ≤ 1 / s := m1\n    have h2 : 1 / s ≤ s := m2\n    have : s = 1 / s := le_antisymm h1 h2\n    have hsq : s * s = 1 := by field_simp at this; nlinarith\n    nlinarith\n  · rintro rfl\n    exact dual_roundCone_one\n\n/-! ## 2. The rescaled reduced parameter -/\n\n/-- The reduced parameter `a` of the aperture-`lam` cone at height `h` with departure `d`:\n`a = lam(1-h) / (lam(1-h) + d)`. For `lam = 1` this is `segA h d`. -/\ndef apertureA (lam h d : ℝ) : ℝ := lam * (1 - h) / (lam * (1 - h) + d)\n\n/-- The reduced parameter of the aperture-`lam` cone equals `aOf` of the relative departure\n`d / (lam(1-h))`. -/\nlemma apertureA_eq_aOf (lam h d : ℝ) (hlam : 0 < lam) (hh : h < 1) :\n    apertureA lam h d = aOf (d / (lam * (1 - h))) := by\n  unfold apertureA aOf\n  have hne : lam * (1 - h) ≠ 0 := mul_ne_zero hlam.ne' (sub_pos.mpr hh).ne'\n  have hdenom : (lam * (1 - h) + d) / (lam * (1 - h)) = 1 + d / (lam * (1 - h)) := by\n    rw [add_div, div_self hne]\n  rw [← hdenom]\n  rw [one_div, inv_div]\n\n/-! ## 3. The rescaling consequence -/\n\n/-- The self-dual cone `roundCone 1`, under the radius rescaling `(x, u) ↦ (lam • x, u)`, is the\naperture-`lam` cone `roundCone lam`. This is an image equality, not a duality assertion\nfor the image under the original or a rescaled pairing. -/\nlemma selfDual_cone_rescaled (lam : ℝ) (hlam : 0 < lam) :\n    (fun q : Plane × ℝ => (lam • q.1, q.2)) '' roundCone 1 = roundCone lam",
+     "evidence": [
+      [
+       "reproduce-final.log",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      [
+       "02-ApertureAxioms.txt",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+     ]
+    },
+    {
+     "name": "interior_share_aperture",
+     "statement": "/-- **Aperture lemma.** Among the circular cones `roundCone s = {q | ‖q.1‖ ≤ s * q.2}` (for\n`s > 0` the `u ≥ 0` side condition holds automatically), the cone is self-dual for the Euclidean\npairing `pair` if and only if `s = 1`. -/\ntheorem aperture_selfDual_iff (s : ℝ) (hs : 0 < s) :\n    dual (roundCone s) = roundCone s ↔ s = 1 := by\n  constructor\n  · intro h\n    rw [dual_roundCone s hs] at h\n    have m1 : (s • e0, (1 : ℝ)) ∈ roundCone s := by\n      simp [roundCone, norm_smul, norm_e0, abs_of_pos hs]\n    have m2 : ((1 / s) • e0, (1 : ℝ)) ∈ roundCone (1 / s) := by\n      simp [roundCone, norm_smul, norm_e0, abs_of_pos hs]\n    rw [← h] at m1\n    rw [h] at m2\n    simp only [roundCone, Set.mem_ofPred_eq, norm_smul, norm_e0, Real.norm_eq_abs, abs_of_pos hs,\n      mul_one, abs_div, abs_one] at m1 m2\n    have h1 : s ≤ 1 / s := m1\n    have h2 : 1 / s ≤ s := m2\n    have : s = 1 / s := le_antisymm h1 h2\n    have hsq : s * s = 1 := by field_simp at this; nlinarith\n    nlinarith\n  · rintro rfl\n    exact dual_roundCone_one\n\n/-! ## 2. The rescaled reduced parameter -/\n\n/-- The reduced parameter `a` of the aperture-`lam` cone at height `h` with departure `d`:\n`a = lam(1-h) / (lam(1-h) + d)`. For `lam = 1` this is `segA h d`. -/\ndef apertureA (lam h d : ℝ) : ℝ := lam * (1 - h) / (lam * (1 - h) + d)\n\n/-- The reduced parameter of the aperture-`lam` cone equals `aOf` of the relative departure\n`d / (lam(1-h))`. -/\nlemma apertureA_eq_aOf (lam h d : ℝ) (hlam : 0 < lam) (hh : h < 1) :\n    apertureA lam h d = aOf (d / (lam * (1 - h))) := by\n  unfold apertureA aOf\n  have hne : lam * (1 - h) ≠ 0 := mul_ne_zero hlam.ne' (sub_pos.mpr hh).ne'\n  have hdenom : (lam * (1 - h) + d) / (lam * (1 - h)) = 1 + d / (lam * (1 - h)) := by\n    rw [add_div, div_self hne]\n  rw [← hdenom]\n  rw [one_div, inv_div]\n\n/-! ## 3. The rescaling consequence -/\n\n/-- The self-dual cone `roundCone 1`, under the radius rescaling `(x, u) ↦ (lam • x, u)`, is the\naperture-`lam` cone `roundCone lam`. This is an image equality, not a duality assertion\nfor the image under the original or a rescaled pairing. -/\nlemma selfDual_cone_rescaled (lam : ℝ) (hlam : 0 < lam) :\n    (fun q : Plane × ℝ => (lam • q.1, q.2)) '' roundCone 1 = roundCone lam := by\n  ext q\n  constructor\n  · rintro ⟨p, hp, rfl⟩\n    simp only [roundCone, Set.mem_ofPred_eq, norm_smul, Real.norm_eq_abs, abs_of_pos hlam, one_mul] at hp ⊢\n    exact mul_le_mul_of_nonneg_left hp hlam.le\n  · intro hq\n    refine ⟨(lam⁻¹ • q.1, q.2), ?_, by ext <;> simp [smul_smul, mul_inv_cancel₀ hlam.ne']⟩\n    simp only [roundCone, Set.mem_ofPred_eq, norm_smul, Real.norm_eq_abs,\n      abs_of_nonneg (inv_nonneg.mpr hlam.le), one_mul] at hq ⊢\n    have hmul := mul_le_mul_of_nonneg_left hq (inv_nonneg.mpr hlam.le)\n    rwa [← mul_assoc, inv_mul_cancel₀ hlam.ne', one_mul] at hmul\n\n/-- **Formula identity.** At `lam > 0`, `h < 1`, `d ≥ 0`, the circle-segment expression\nwith the rescaled parameter equals the same canonical share `F` at the rescaled argument.\nNo new cone, pairing or measure-valued interior is defined by this statement. -/\ntheorem interior_share_aperture (lam h d : ℝ) (hlam : 0 < lam) (hh : h < 1) (hd : 0 ≤ d) :\n    (Real.arccos (apertureA lam h d) - apertureA lam h d * Real.sqrt (1 - apertureA lam h d ^ 2)) / π =\n      F (d / (lam * (1 - h)))",
+     "evidence": [
+      [
+       "reproduce-final.log",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      [
+       "02-ApertureAxioms.txt",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+     ]
+    }
+   ],
+   "claim_map": {
+    "id": "aperture",
+    "status": "proved",
+    "summary": "For s > 0, roundCone s is self-dual for the Euclidean pairing pair if and only if s = 1. For lam > 0, radius rescaling maps roundCone 1 onto roundCone lam. For h < 1 and d >= 0, the circle-segment expression with parameter apertureA lam h d equals F (d / (lam * (1 - h))). The rescaling results are an image equality and a formula identity, not self-duality under a rescaled pairing or a measure computation for a new cone.",
+    "declarations": [
+     {
+      "file": "Obelisk/Aperture.lean",
+      "name": "aperture_selfDual_iff",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/Aperture.lean",
+      "name": "apertureA",
+      "kind": "def"
+     },
+     {
+      "file": "Obelisk/Aperture.lean",
+      "name": "apertureA_eq_aOf",
+      "kind": "lemma"
+     },
+     {
+      "file": "Obelisk/Aperture.lean",
+      "name": "selfDual_cone_rescaled",
+      "kind": "lemma"
+     },
+     {
+      "file": "Obelisk/Aperture.lean",
+      "name": "interior_share_aperture",
+      "kind": "theorem"
+     }
+    ],
+    "assumptions": [
+     "aperture_selfDual_iff (s : Real) (hs : 0 < s) : dual (roundCone s) = roundCone s <-> s = 1.",
+     "interior_share_aperture (lam h d : Real) (hlam : 0 < lam) (hh : h < 1) (hd : 0 <= d) : (arccos (apertureA lam h d) - apertureA lam h d * sqrt (1 - apertureA lam h d ^ 2)) / pi = F (d / (lam * (1 - h))).",
+     "apertureA lam h d = lam * (1 - h) / (lam * (1 - h) + d), and apertureA lam h d = aOf (d / (lam * (1 - h))). The self-dual cone roundCone 1, radius-rescaled by lam, is roundCone lam (selfDual_cone_rescaled).",
+     "No exterior drawing rule, empirical placement or dynamics is selected by this theorem.",
+     "Kernel axioms only: propext, Classical.choice, Quot.sound (check/ApertureAxioms.lean). No sorry or added axiom."
+    ]
+   },
+   "axiom_reports": [
+    "ApertureAxioms.lean"
+   ]
+  },
+  {
+   "n": 8,
+   "id": "diminishing-returns",
+   "file": "theory/proofs/lean/Obelisk/DiminishingReturns.lean",
+   "blob": "04ccc35079ab9332062f6c885567363def118e85",
+   "added": "02536b9 2026-10-20",
+   "last_change": "02536b9 2026-10-20 Obelisk: initial import from canonicle oversight/obelisk (dfc34fa6)",
+   "decls": [
+    {
+     "name": "iotaE_mono",
+     "statement": "/-- The interior of a union of place sets is the intersection of the interiors. -/\ntheorem exprInterior_union (X Y : Set Point) :\n    exprInterior (X ∪ Y) = exprInterior X ∩ exprInterior Y := by\n  ext q\n  constructor\n  · rintro ⟨hq, hall⟩\n    exact ⟨⟨hq, fun p hp => hall p (Or.inl hp)⟩, ⟨hq, fun p hp => hall p (Or.inr hp)⟩⟩\n  · rintro ⟨⟨hq, hX⟩, ⟨-, hY⟩⟩\n    refine ⟨hq, fun p hp => ?_⟩\n    rcases hp with hp | hp\n    · exact hX p hp\n    · exact hY p hp\n\n/-- The carved region of a union is the union of the carved regions. -/\ntheorem carved_union (X Y : Set Point) :\n    cone \\ exprInterior (X ∪ Y) = (cone \\ exprInterior X) ∪ (cone \\ exprInterior Y) := by\n  rw [exprInterior_union, Set.sdiff_inter]\n\n/-- **Monotone, set form.** Adding expression places cannot shrink the carved region. -/\ntheorem carved_mono {X Y : Set Point} (h : X ⊆ Y) :\n    cone \\ exprInterior X ⊆ cone \\ exprInterior Y :=\n  Set.sdiff_subset_sdiff_right (exprInterior_anti h)\n\n/-- The carved region of an intersection lies in the intersection of the carved regions. -/\ntheorem carved_inter_subset (X Y : Set Point) :\n    cone \\ exprInterior (X ∩ Y) ⊆ (cone \\ exprInterior X) ∩ (cone \\ exprInterior Y) :=\n  Set.subset_inter (carved_mono Set.inter_subset_left) (carved_mono Set.inter_subset_right)\n\n/-- Every carved region is measurable: the cone is closed and so is the interior. -/\ntheorem carved_measurableSet (X : Set Point) : MeasurableSet (cone \\ exprInterior X) :=\n  cone_isClosed.measurableSet.diff\n    (by rw [exprInterior_eq_dualIn]; exact (dualIn_isClosed _).measurableSet)\n\n/-- With no expression, nothing is carved. -/\ntheorem carved_empty : cone \\ exprInterior (∅ : Set Point) = ∅ := by\n  rw [exprInterior_eq_cone_of_subset (Set.empty_subset _), Set.sdiff_self]\n\n/-! ## 2. Monotone: carved volume, interior residual, share -/\n\n/-- Adding expression places cannot decrease the carved volume. -/\ntheorem volume_carved_mono {X Y : Set Point} (h : X ⊆ Y) :\n    volume (cone \\ exprInterior X) ≤ volume (cone \\ exprInterior Y) :=\n  measure_mono (carved_mono h)\n\n/-- Adding expression places cannot decrease the interior residual. -/\ntheorem irv_mono {X Y : Set Point} (h : X ⊆ Y) : irv X ≤ irv Y :=\n  irv_le_of_subset (exprInterior_anti h)\n\n/-- **Monotone, share form.** Adding expression places cannot decrease the share. -/\ntheorem iotaE_mono {X Y : Set Point} (h : X ⊆ Y) : iotaE X ≤ iotaE Y",
+     "evidence": [
+      [
+       "reproduce-final.log",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+     ]
+    },
+    {
+     "name": "iotaE_submodular",
+     "statement": "/-- The interior of a union of place sets is the intersection of the interiors. -/\ntheorem exprInterior_union (X Y : Set Point) :\n    exprInterior (X ∪ Y) = exprInterior X ∩ exprInterior Y := by\n  ext q\n  constructor\n  · rintro ⟨hq, hall⟩\n    exact ⟨⟨hq, fun p hp => hall p (Or.inl hp)⟩, ⟨hq, fun p hp => hall p (Or.inr hp)⟩⟩\n  · rintro ⟨⟨hq, hX⟩, ⟨-, hY⟩⟩\n    refine ⟨hq, fun p hp => ?_⟩\n    rcases hp with hp | hp\n    · exact hX p hp\n    · exact hY p hp\n\n/-- The carved region of a union is the union of the carved regions. -/\ntheorem carved_union (X Y : Set Point) :\n    cone \\ exprInterior (X ∪ Y) = (cone \\ exprInterior X) ∪ (cone \\ exprInterior Y) := by\n  rw [exprInterior_union, Set.sdiff_inter]\n\n/-- **Monotone, set form.** Adding expression places cannot shrink the carved region. -/\ntheorem carved_mono {X Y : Set Point} (h : X ⊆ Y) :\n    cone \\ exprInterior X ⊆ cone \\ exprInterior Y :=\n  Set.sdiff_subset_sdiff_right (exprInterior_anti h)\n\n/-- The carved region of an intersection lies in the intersection of the carved regions. -/\ntheorem carved_inter_subset (X Y : Set Point) :\n    cone \\ exprInterior (X ∩ Y) ⊆ (cone \\ exprInterior X) ∩ (cone \\ exprInterior Y) :=\n  Set.subset_inter (carved_mono Set.inter_subset_left) (carved_mono Set.inter_subset_right)\n\n/-- Every carved region is measurable: the cone is closed and so is the interior. -/\ntheorem carved_measurableSet (X : Set Point) : MeasurableSet (cone \\ exprInterior X) :=\n  cone_isClosed.measurableSet.diff\n    (by rw [exprInterior_eq_dualIn]; exact (dualIn_isClosed _).measurableSet)\n\n/-- With no expression, nothing is carved. -/\ntheorem carved_empty : cone \\ exprInterior (∅ : Set Point) = ∅ := by\n  rw [exprInterior_eq_cone_of_subset (Set.empty_subset _), Set.sdiff_self]\n\n/-! ## 2. Monotone: carved volume, interior residual, share -/\n\n/-- Adding expression places cannot decrease the carved volume. -/\ntheorem volume_carved_mono {X Y : Set Point} (h : X ⊆ Y) :\n    volume (cone \\ exprInterior X) ≤ volume (cone \\ exprInterior Y) :=\n  measure_mono (carved_mono h)\n\n/-- Adding expression places cannot decrease the interior residual. -/\ntheorem irv_mono {X Y : Set Point} (h : X ⊆ Y) : irv X ≤ irv Y :=\n  irv_le_of_subset (exprInterior_anti h)\n\n/-- **Monotone, share form.** Adding expression places cannot decrease the share. -/\ntheorem iotaE_mono {X Y : Set Point} (h : X ⊆ Y) : iotaE X ≤ iotaE Y :=\n  div_le_div_of_nonneg_right (irv_mono h) (by positivity)\n\ntheorem irv_empty : irv (∅ : Set Point) = 0 := by\n  unfold irv; rw [carved_empty, measure_empty, ENNReal.toReal_zero]\n\ntheorem iotaE_empty : iotaE (∅ : Set Point) = 0 := by\n  unfold iotaE; rw [irv_empty, zero_div]\n\n/-! ## 3. Submodular: carved volume, interior residual, share -/\n\n/-- **Submodular, carved-volume form.** The volume of the carved region is a submodular function\nof the expression places. -/\ntheorem volume_carved_submodular (X Y : Set Point) :\n    volume (cone \\ exprInterior (X ∪ Y)) + volume (cone \\ exprInterior (X ∩ Y)) ≤\n      volume (cone \\ exprInterior X) + volume (cone \\ exprInterior Y) :=\n  calc volume (cone \\ exprInterior (X ∪ Y)) + volume (cone \\ exprInterior (X ∩ Y))\n      = volume ((cone \\ exprInterior X) ∪ (cone \\ exprInterior Y)) +\n          volume (cone \\ exprInterior (X ∩ Y)) := by rw [carved_union]\n    _ ≤ volume ((cone \\ exprInterior X) ∪ (cone \\ exprInterior Y)) +\n          volume ((cone \\ exprInterior X) ∩ (cone \\ exprInterior Y)) :=\n        add_le_add le_rfl (measure_mono (carved_inter_subset X Y))\n    _ = volume (cone \\ exprInterior X) + volume (cone \\ exprInterior Y) :=\n        measure_union_add_inter _ (carved_measurableSet Y)\n\n/-- **Submodular, interior-residual form** (real-valued). -/\ntheorem irv_submodular (X Y : Set Point) :\n    irv (X ∪ Y) + irv (X ∩ Y) ≤ irv X + irv Y := by\n  have h := ENNReal.toReal_mono (ENNReal.add_ne_top.mpr ⟨carved_finite X, carved_finite Y⟩)\n    (volume_carved_submodular X Y)\n  rw [ENNReal.toReal_add (carved_finite _) (carved_finite _),\n    ENNReal.toReal_add (carved_finite _) (carved_finite _)] at h\n  exact h\n\n/-- **Submodular, share form.** -/\ntheorem iotaE_submodular (X Y : Set Point) :\n    iotaE (X ∪ Y) + iotaE (X ∩ Y) ≤ iotaE X + iotaE Y",
+     "evidence": [
+      [
+       "reproduce-final.log",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+     ]
+    },
+    {
+     "name": "iotaE_marginal_antitone",
+     "statement": "/-- The interior of a union of place sets is the intersection of the interiors. -/\ntheorem exprInterior_union (X Y : Set Point) :\n    exprInterior (X ∪ Y) = exprInterior X ∩ exprInterior Y := by\n  ext q\n  constructor\n  · rintro ⟨hq, hall⟩\n    exact ⟨⟨hq, fun p hp => hall p (Or.inl hp)⟩, ⟨hq, fun p hp => hall p (Or.inr hp)⟩⟩\n  · rintro ⟨⟨hq, hX⟩, ⟨-, hY⟩⟩\n    refine ⟨hq, fun p hp => ?_⟩\n    rcases hp with hp | hp\n    · exact hX p hp\n    · exact hY p hp\n\n/-- The carved region of a union is the union of the carved regions. -/\ntheorem carved_union (X Y : Set Point) :\n    cone \\ exprInterior (X ∪ Y) = (cone \\ exprInterior X) ∪ (cone \\ exprInterior Y) := by\n  rw [exprInterior_union, Set.sdiff_inter]\n\n/-- **Monotone, set form.** Adding expression places cannot shrink the carved region. -/\ntheorem carved_mono {X Y : Set Point} (h : X ⊆ Y) :\n    cone \\ exprInterior X ⊆ cone \\ exprInterior Y :=\n  Set.sdiff_subset_sdiff_right (exprInterior_anti h)\n\n/-- The carved region of an intersection lies in the intersection of the carved regions. -/\ntheorem carved_inter_subset (X Y : Set Point) :\n    cone \\ exprInterior (X ∩ Y) ⊆ (cone \\ exprInterior X) ∩ (cone \\ exprInterior Y) :=\n  Set.subset_inter (carved_mono Set.inter_subset_left) (carved_mono Set.inter_subset_right)\n\n/-- Every carved region is measurable: the cone is closed and so is the interior. -/\ntheorem carved_measurableSet (X : Set Point) : MeasurableSet (cone \\ exprInterior X) :=\n  cone_isClosed.measurableSet.diff\n    (by rw [exprInterior_eq_dualIn]; exact (dualIn_isClosed _).measurableSet)\n\n/-- With no expression, nothing is carved. -/\ntheorem carved_empty : cone \\ exprInterior (∅ : Set Point) = ∅ := by\n  rw [exprInterior_eq_cone_of_subset (Set.empty_subset _), Set.sdiff_self]\n\n/-! ## 2. Monotone: carved volume, interior residual, share -/\n\n/-- Adding expression places cannot decrease the carved volume. -/\ntheorem volume_carved_mono {X Y : Set Point} (h : X ⊆ Y) :\n    volume (cone \\ exprInterior X) ≤ volume (cone \\ exprInterior Y) :=\n  measure_mono (carved_mono h)\n\n/-- Adding expression places cannot decrease the interior residual. -/\ntheorem irv_mono {X Y : Set Point} (h : X ⊆ Y) : irv X ≤ irv Y :=\n  irv_le_of_subset (exprInterior_anti h)\n\n/-- **Monotone, share form.** Adding expression places cannot decrease the share. -/\ntheorem iotaE_mono {X Y : Set Point} (h : X ⊆ Y) : iotaE X ≤ iotaE Y :=\n  div_le_div_of_nonneg_right (irv_mono h) (by positivity)\n\ntheorem irv_empty : irv (∅ : Set Point) = 0 := by\n  unfold irv; rw [carved_empty, measure_empty, ENNReal.toReal_zero]\n\ntheorem iotaE_empty : iotaE (∅ : Set Point) = 0 := by\n  unfold iotaE; rw [irv_empty, zero_div]\n\n/-! ## 3. Submodular: carved volume, interior residual, share -/\n\n/-- **Submodular, carved-volume form.** The volume of the carved region is a submodular function\nof the expression places. -/\ntheorem volume_carved_submodular (X Y : Set Point) :\n    volume (cone \\ exprInterior (X ∪ Y)) + volume (cone \\ exprInterior (X ∩ Y)) ≤\n      volume (cone \\ exprInterior X) + volume (cone \\ exprInterior Y) :=\n  calc volume (cone \\ exprInterior (X ∪ Y)) + volume (cone \\ exprInterior (X ∩ Y))\n      = volume ((cone \\ exprInterior X) ∪ (cone \\ exprInterior Y)) +\n          volume (cone \\ exprInterior (X ∩ Y)) := by rw [carved_union]\n    _ ≤ volume ((cone \\ exprInterior X) ∪ (cone \\ exprInterior Y)) +\n          volume ((cone \\ exprInterior X) ∩ (cone \\ exprInterior Y)) :=\n        add_le_add le_rfl (measure_mono (carved_inter_subset X Y))\n    _ = volume (cone \\ exprInterior X) + volume (cone \\ exprInterior Y) :=\n        measure_union_add_inter _ (carved_measurableSet Y)\n\n/-- **Submodular, interior-residual form** (real-valued). -/\ntheorem irv_submodular (X Y : Set Point) :\n    irv (X ∪ Y) + irv (X ∩ Y) ≤ irv X + irv Y := by\n  have h := ENNReal.toReal_mono (ENNReal.add_ne_top.mpr ⟨carved_finite X, carved_finite Y⟩)\n    (volume_carved_submodular X Y)\n  rw [ENNReal.toReal_add (carved_finite _) (carved_finite _),\n    ENNReal.toReal_add (carved_finite _) (carved_finite _)] at h\n  exact h\n\n/-- **Submodular, share form.** -/\ntheorem iotaE_submodular (X Y : Set Point) :\n    iotaE (X ∪ Y) + iotaE (X ∩ Y) ≤ iotaE X + iotaE Y := by\n  unfold iotaE\n  rw [← add_div, ← add_div]\n  exact div_le_div_of_nonneg_right (irv_submodular X Y) (by positivity)\n\n/-! ## 4. Diminishing returns: the marginal contribution falls as the set grows -/\n\n/-- Diminishing returns for an arbitrary added set `U` (interior residual). -/\ntheorem irv_marginal_antitone_set {S T : Set Point} (h : S ⊆ T) (U : Set Point) :\n    irv (T ∪ U) - irv T ≤ irv (S ∪ U) - irv S := by\n  have h1 := irv_submodular (S ∪ U) T\n  have h2 : (S ∪ U) ∪ T = T ∪ U := by\n    rw [Set.union_right_comm, Set.union_eq_right.mpr h]\n  have h3 : irv S ≤ irv ((S ∪ U) ∩ T) :=\n    irv_mono (Set.subset_inter Set.subset_union_left h)\n  rw [h2] at h1\n  linarith\n\n/-- Diminishing returns for an arbitrary added set `U` (share). -/\ntheorem iotaE_marginal_antitone_set {S T : Set Point} (h : S ⊆ T) (U : Set Point) :\n    iotaE (T ∪ U) - iotaE T ≤ iotaE (S ∪ U) - iotaE S := by\n  unfold iotaE\n  rw [← sub_div, ← sub_div]\n  exact div_le_div_of_nonneg_right (irv_marginal_antitone_set h U) (by positivity)\n\n/-- Diminishing returns for one added place (interior residual). -/\ntheorem irv_marginal_antitone {S T : Set Point} (h : S ⊆ T) (e : Point) :\n    irv (T ∪ {e}) - irv T ≤ irv (S ∪ {e}) - irv S :=\n  irv_marginal_antitone_set h {e}\n\n/-- **Diminishing returns, point form.** For expression places `S ⊆ T` and a place `e`, the\nmarginal share of `e` on top of `T` is at most its marginal share on top of `S`. -/\ntheorem iotaE_marginal_antitone {S T : Set Point} (h : S ⊆ T) (e : Point) :\n    iotaE (T ∪ {e}) - iotaE T ≤ iotaE (S ∪ {e}) - iotaE S",
+     "evidence": [
+      [
+       "reproduce-final.log",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+     ]
+    },
+    {
+     "name": "iotaE_marginal_le_single",
+     "statement": "/-- The interior of a union of place sets is the intersection of the interiors. -/\ntheorem exprInterior_union (X Y : Set Point) :\n    exprInterior (X ∪ Y) = exprInterior X ∩ exprInterior Y := by\n  ext q\n  constructor\n  · rintro ⟨hq, hall⟩\n    exact ⟨⟨hq, fun p hp => hall p (Or.inl hp)⟩, ⟨hq, fun p hp => hall p (Or.inr hp)⟩⟩\n  · rintro ⟨⟨hq, hX⟩, ⟨-, hY⟩⟩\n    refine ⟨hq, fun p hp => ?_⟩\n    rcases hp with hp | hp\n    · exact hX p hp\n    · exact hY p hp\n\n/-- The carved region of a union is the union of the carved regions. -/\ntheorem carved_union (X Y : Set Point) :\n    cone \\ exprInterior (X ∪ Y) = (cone \\ exprInterior X) ∪ (cone \\ exprInterior Y) := by\n  rw [exprInterior_union, Set.sdiff_inter]\n\n/-- **Monotone, set form.** Adding expression places cannot shrink the carved region. -/\ntheorem carved_mono {X Y : Set Point} (h : X ⊆ Y) :\n    cone \\ exprInterior X ⊆ cone \\ exprInterior Y :=\n  Set.sdiff_subset_sdiff_right (exprInterior_anti h)\n\n/-- The carved region of an intersection lies in the intersection of the carved regions. -/\ntheorem carved_inter_subset (X Y : Set Point) :\n    cone \\ exprInterior (X ∩ Y) ⊆ (cone \\ exprInterior X) ∩ (cone \\ exprInterior Y) :=\n  Set.subset_inter (carved_mono Set.inter_subset_left) (carved_mono Set.inter_subset_right)\n\n/-- Every carved region is measurable: the cone is closed and so is the interior. -/\ntheorem carved_measurableSet (X : Set Point) : MeasurableSet (cone \\ exprInterior X) :=\n  cone_isClosed.measurableSet.diff\n    (by rw [exprInterior_eq_dualIn]; exact (dualIn_isClosed _).measurableSet)\n\n/-- With no expression, nothing is carved. -/\ntheorem carved_empty : cone \\ exprInterior (∅ : Set Point) = ∅ := by\n  rw [exprInterior_eq_cone_of_subset (Set.empty_subset _), Set.sdiff_self]\n\n/-! ## 2. Monotone: carved volume, interior residual, share -/\n\n/-- Adding expression places cannot decrease the carved volume. -/\ntheorem volume_carved_mono {X Y : Set Point} (h : X ⊆ Y) :\n    volume (cone \\ exprInterior X) ≤ volume (cone \\ exprInterior Y) :=\n  measure_mono (carved_mono h)\n\n/-- Adding expression places cannot decrease the interior residual. -/\ntheorem irv_mono {X Y : Set Point} (h : X ⊆ Y) : irv X ≤ irv Y :=\n  irv_le_of_subset (exprInterior_anti h)\n\n/-- **Monotone, share form.** Adding expression places cannot decrease the share. -/\ntheorem iotaE_mono {X Y : Set Point} (h : X ⊆ Y) : iotaE X ≤ iotaE Y :=\n  div_le_div_of_nonneg_right (irv_mono h) (by positivity)\n\ntheorem irv_empty : irv (∅ : Set Point) = 0 := by\n  unfold irv; rw [carved_empty, measure_empty, ENNReal.toReal_zero]\n\ntheorem iotaE_empty : iotaE (∅ : Set Point) = 0 := by\n  unfold iotaE; rw [irv_empty, zero_div]\n\n/-! ## 3. Submodular: carved volume, interior residual, share -/\n\n/-- **Submodular, carved-volume form.** The volume of the carved region is a submodular function\nof the expression places. -/\ntheorem volume_carved_submodular (X Y : Set Point) :\n    volume (cone \\ exprInterior (X ∪ Y)) + volume (cone \\ exprInterior (X ∩ Y)) ≤\n      volume (cone \\ exprInterior X) + volume (cone \\ exprInterior Y) :=\n  calc volume (cone \\ exprInterior (X ∪ Y)) + volume (cone \\ exprInterior (X ∩ Y))\n      = volume ((cone \\ exprInterior X) ∪ (cone \\ exprInterior Y)) +\n          volume (cone \\ exprInterior (X ∩ Y)) := by rw [carved_union]\n    _ ≤ volume ((cone \\ exprInterior X) ∪ (cone \\ exprInterior Y)) +\n          volume ((cone \\ exprInterior X) ∩ (cone \\ exprInterior Y)) :=\n        add_le_add le_rfl (measure_mono (carved_inter_subset X Y))\n    _ = volume (cone \\ exprInterior X) + volume (cone \\ exprInterior Y) :=\n        measure_union_add_inter _ (carved_measurableSet Y)\n\n/-- **Submodular, interior-residual form** (real-valued). -/\ntheorem irv_submodular (X Y : Set Point) :\n    irv (X ∪ Y) + irv (X ∩ Y) ≤ irv X + irv Y := by\n  have h := ENNReal.toReal_mono (ENNReal.add_ne_top.mpr ⟨carved_finite X, carved_finite Y⟩)\n    (volume_carved_submodular X Y)\n  rw [ENNReal.toReal_add (carved_finite _) (carved_finite _),\n    ENNReal.toReal_add (carved_finite _) (carved_finite _)] at h\n  exact h\n\n/-- **Submodular, share form.** -/\ntheorem iotaE_submodular (X Y : Set Point) :\n    iotaE (X ∪ Y) + iotaE (X ∩ Y) ≤ iotaE X + iotaE Y := by\n  unfold iotaE\n  rw [← add_div, ← add_div]\n  exact div_le_div_of_nonneg_right (irv_submodular X Y) (by positivity)\n\n/-! ## 4. Diminishing returns: the marginal contribution falls as the set grows -/\n\n/-- Diminishing returns for an arbitrary added set `U` (interior residual). -/\ntheorem irv_marginal_antitone_set {S T : Set Point} (h : S ⊆ T) (U : Set Point) :\n    irv (T ∪ U) - irv T ≤ irv (S ∪ U) - irv S := by\n  have h1 := irv_submodular (S ∪ U) T\n  have h2 : (S ∪ U) ∪ T = T ∪ U := by\n    rw [Set.union_right_comm, Set.union_eq_right.mpr h]\n  have h3 : irv S ≤ irv ((S ∪ U) ∩ T) :=\n    irv_mono (Set.subset_inter Set.subset_union_left h)\n  rw [h2] at h1\n  linarith\n\n/-- Diminishing returns for an arbitrary added set `U` (share). -/\ntheorem iotaE_marginal_antitone_set {S T : Set Point} (h : S ⊆ T) (U : Set Point) :\n    iotaE (T ∪ U) - iotaE T ≤ iotaE (S ∪ U) - iotaE S := by\n  unfold iotaE\n  rw [← sub_div, ← sub_div]\n  exact div_le_div_of_nonneg_right (irv_marginal_antitone_set h U) (by positivity)\n\n/-- Diminishing returns for one added place (interior residual). -/\ntheorem irv_marginal_antitone {S T : Set Point} (h : S ⊆ T) (e : Point) :\n    irv (T ∪ {e}) - irv T ≤ irv (S ∪ {e}) - irv S :=\n  irv_marginal_antitone_set h {e}\n\n/-- **Diminishing returns, point form.** For expression places `S ⊆ T` and a place `e`, the\nmarginal share of `e` on top of `T` is at most its marginal share on top of `S`. -/\ntheorem iotaE_marginal_antitone {S T : Set Point} (h : S ⊆ T) (e : Point) :\n    iotaE (T ∪ {e}) - iotaE T ≤ iotaE (S ∪ {e}) - iotaE S :=\n  iotaE_marginal_antitone_set h {e}\n\n/-- The marginal share of a place is never negative. -/\ntheorem iotaE_marginal_nonneg (S : Set Point) (e : Point) :\n    0 ≤ iotaE (S ∪ {e}) - iotaE S :=\n  sub_nonneg.mpr (iotaE_mono Set.subset_union_left)\n\n/-- **Redundancy.** The marginal share of a place never exceeds its share on its own. -/\ntheorem iotaE_marginal_le_single (S : Set Point) (e : Point) :\n    iotaE (S ∪ {e}) - iotaE S ≤ iotaE {e}",
+     "evidence": [
+      [
+       "reproduce-final.log",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+     ]
+    },
+    {
+     "name": "iotaE_marginal_le_half",
+     "statement": "/-- The interior of a union of place sets is the intersection of the interiors. -/\ntheorem exprInterior_union (X Y : Set Point) :\n    exprInterior (X ∪ Y) = exprInterior X ∩ exprInterior Y := by\n  ext q\n  constructor\n  · rintro ⟨hq, hall⟩\n    exact ⟨⟨hq, fun p hp => hall p (Or.inl hp)⟩, ⟨hq, fun p hp => hall p (Or.inr hp)⟩⟩\n  · rintro ⟨⟨hq, hX⟩, ⟨-, hY⟩⟩\n    refine ⟨hq, fun p hp => ?_⟩\n    rcases hp with hp | hp\n    · exact hX p hp\n    · exact hY p hp\n\n/-- The carved region of a union is the union of the carved regions. -/\ntheorem carved_union (X Y : Set Point) :\n    cone \\ exprInterior (X ∪ Y) = (cone \\ exprInterior X) ∪ (cone \\ exprInterior Y) := by\n  rw [exprInterior_union, Set.sdiff_inter]\n\n/-- **Monotone, set form.** Adding expression places cannot shrink the carved region. -/\ntheorem carved_mono {X Y : Set Point} (h : X ⊆ Y) :\n    cone \\ exprInterior X ⊆ cone \\ exprInterior Y :=\n  Set.sdiff_subset_sdiff_right (exprInterior_anti h)\n\n/-- The carved region of an intersection lies in the intersection of the carved regions. -/\ntheorem carved_inter_subset (X Y : Set Point) :\n    cone \\ exprInterior (X ∩ Y) ⊆ (cone \\ exprInterior X) ∩ (cone \\ exprInterior Y) :=\n  Set.subset_inter (carved_mono Set.inter_subset_left) (carved_mono Set.inter_subset_right)\n\n/-- Every carved region is measurable: the cone is closed and so is the interior. -/\ntheorem carved_measurableSet (X : Set Point) : MeasurableSet (cone \\ exprInterior X) :=\n  cone_isClosed.measurableSet.diff\n    (by rw [exprInterior_eq_dualIn]; exact (dualIn_isClosed _).measurableSet)\n\n/-- With no expression, nothing is carved. -/\ntheorem carved_empty : cone \\ exprInterior (∅ : Set Point) = ∅ := by\n  rw [exprInterior_eq_cone_of_subset (Set.empty_subset _), Set.sdiff_self]\n\n/-! ## 2. Monotone: carved volume, interior residual, share -/\n\n/-- Adding expression places cannot decrease the carved volume. -/\ntheorem volume_carved_mono {X Y : Set Point} (h : X ⊆ Y) :\n    volume (cone \\ exprInterior X) ≤ volume (cone \\ exprInterior Y) :=\n  measure_mono (carved_mono h)\n\n/-- Adding expression places cannot decrease the interior residual. -/\ntheorem irv_mono {X Y : Set Point} (h : X ⊆ Y) : irv X ≤ irv Y :=\n  irv_le_of_subset (exprInterior_anti h)\n\n/-- **Monotone, share form.** Adding expression places cannot decrease the share. -/\ntheorem iotaE_mono {X Y : Set Point} (h : X ⊆ Y) : iotaE X ≤ iotaE Y :=\n  div_le_div_of_nonneg_right (irv_mono h) (by positivity)\n\ntheorem irv_empty : irv (∅ : Set Point) = 0 := by\n  unfold irv; rw [carved_empty, measure_empty, ENNReal.toReal_zero]\n\ntheorem iotaE_empty : iotaE (∅ : Set Point) = 0 := by\n  unfold iotaE; rw [irv_empty, zero_div]\n\n/-! ## 3. Submodular: carved volume, interior residual, share -/\n\n/-- **Submodular, carved-volume form.** The volume of the carved region is a submodular function\nof the expression places. -/\ntheorem volume_carved_submodular (X Y : Set Point) :\n    volume (cone \\ exprInterior (X ∪ Y)) + volume (cone \\ exprInterior (X ∩ Y)) ≤\n      volume (cone \\ exprInterior X) + volume (cone \\ exprInterior Y) :=\n  calc volume (cone \\ exprInterior (X ∪ Y)) + volume (cone \\ exprInterior (X ∩ Y))\n      = volume ((cone \\ exprInterior X) ∪ (cone \\ exprInterior Y)) +\n          volume (cone \\ exprInterior (X ∩ Y)) := by rw [carved_union]\n    _ ≤ volume ((cone \\ exprInterior X) ∪ (cone \\ exprInterior Y)) +\n          volume ((cone \\ exprInterior X) ∩ (cone \\ exprInterior Y)) :=\n        add_le_add le_rfl (measure_mono (carved_inter_subset X Y))\n    _ = volume (cone \\ exprInterior X) + volume (cone \\ exprInterior Y) :=\n        measure_union_add_inter _ (carved_measurableSet Y)\n\n/-- **Submodular, interior-residual form** (real-valued). -/\ntheorem irv_submodular (X Y : Set Point) :\n    irv (X ∪ Y) + irv (X ∩ Y) ≤ irv X + irv Y := by\n  have h := ENNReal.toReal_mono (ENNReal.add_ne_top.mpr ⟨carved_finite X, carved_finite Y⟩)\n    (volume_carved_submodular X Y)\n  rw [ENNReal.toReal_add (carved_finite _) (carved_finite _),\n    ENNReal.toReal_add (carved_finite _) (carved_finite _)] at h\n  exact h\n\n/-- **Submodular, share form.** -/\ntheorem iotaE_submodular (X Y : Set Point) :\n    iotaE (X ∪ Y) + iotaE (X ∩ Y) ≤ iotaE X + iotaE Y := by\n  unfold iotaE\n  rw [← add_div, ← add_div]\n  exact div_le_div_of_nonneg_right (irv_submodular X Y) (by positivity)\n\n/-! ## 4. Diminishing returns: the marginal contribution falls as the set grows -/\n\n/-- Diminishing returns for an arbitrary added set `U` (interior residual). -/\ntheorem irv_marginal_antitone_set {S T : Set Point} (h : S ⊆ T) (U : Set Point) :\n    irv (T ∪ U) - irv T ≤ irv (S ∪ U) - irv S := by\n  have h1 := irv_submodular (S ∪ U) T\n  have h2 : (S ∪ U) ∪ T = T ∪ U := by\n    rw [Set.union_right_comm, Set.union_eq_right.mpr h]\n  have h3 : irv S ≤ irv ((S ∪ U) ∩ T) :=\n    irv_mono (Set.subset_inter Set.subset_union_left h)\n  rw [h2] at h1\n  linarith\n\n/-- Diminishing returns for an arbitrary added set `U` (share). -/\ntheorem iotaE_marginal_antitone_set {S T : Set Point} (h : S ⊆ T) (U : Set Point) :\n    iotaE (T ∪ U) - iotaE T ≤ iotaE (S ∪ U) - iotaE S := by\n  unfold iotaE\n  rw [← sub_div, ← sub_div]\n  exact div_le_div_of_nonneg_right (irv_marginal_antitone_set h U) (by positivity)\n\n/-- Diminishing returns for one added place (interior residual). -/\ntheorem irv_marginal_antitone {S T : Set Point} (h : S ⊆ T) (e : Point) :\n    irv (T ∪ {e}) - irv T ≤ irv (S ∪ {e}) - irv S :=\n  irv_marginal_antitone_set h {e}\n\n/-- **Diminishing returns, point form.** For expression places `S ⊆ T` and a place `e`, the\nmarginal share of `e` on top of `T` is at most its marginal share on top of `S`. -/\ntheorem iotaE_marginal_antitone {S T : Set Point} (h : S ⊆ T) (e : Point) :\n    iotaE (T ∪ {e}) - iotaE T ≤ iotaE (S ∪ {e}) - iotaE S :=\n  iotaE_marginal_antitone_set h {e}\n\n/-- The marginal share of a place is never negative. -/\ntheorem iotaE_marginal_nonneg (S : Set Point) (e : Point) :\n    0 ≤ iotaE (S ∪ {e}) - iotaE S :=\n  sub_nonneg.mpr (iotaE_mono Set.subset_union_left)\n\n/-- **Redundancy.** The marginal share of a place never exceeds its share on its own. -/\ntheorem iotaE_marginal_le_single (S : Set Point) (e : Point) :\n    iotaE (S ∪ {e}) - iotaE S ≤ iotaE {e} := by\n  have h := iotaE_marginal_antitone (Set.empty_subset S) e\n  rwa [Set.empty_union, iotaE_empty, sub_zero] at h\n\n/-- **Redundancy.** A place already present contributes nothing. -/\ntheorem iotaE_marginal_eq_zero_of_mem {S : Set Point} {e : Point} (he : e ∈ S) :\n    iotaE (S ∪ {e}) - iotaE S = 0 := by\n  rw [Set.union_singleton, Set.insert_eq_of_mem he, sub_self]\n\n/-- One expression's share is at most ½ (the share form of `carved_single_le_half`). -/\ntheorem iotaE_single_le_half {p : Point} (hp : p ∈ slab) : iotaE {p} ≤ 1 / 2 := by\n  have h := carved_single_le_half p hp\n  rw [volume_cone] at h\n  have h' := ENNReal.toReal_mono ENNReal.ofReal_ne_top h\n  rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity), ENNReal.toReal_ofNat] at h'\n  unfold iotaE irv\n  rw [div_le_iff₀ (by positivity)]\n  linarith\n\n/-- The marginal share of a place of the slab is at most ½. -/\ntheorem iotaE_marginal_le_half (S : Set Point) {e : Point} (he : e ∈ slab) :\n    iotaE (S ∪ {e}) - iotaE S ≤ 1 / 2",
+     "evidence": [
+      [
+       "reproduce-final.log",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+     ]
+    },
+    {
+     "name": "iotaE_marginal_le_relDep",
+     "statement": "/-- The interior of a union of place sets is the intersection of the interiors. -/\ntheorem exprInterior_union (X Y : Set Point) :\n    exprInterior (X ∪ Y) = exprInterior X ∩ exprInterior Y := by\n  ext q\n  constructor\n  · rintro ⟨hq, hall⟩\n    exact ⟨⟨hq, fun p hp => hall p (Or.inl hp)⟩, ⟨hq, fun p hp => hall p (Or.inr hp)⟩⟩\n  · rintro ⟨⟨hq, hX⟩, ⟨-, hY⟩⟩\n    refine ⟨hq, fun p hp => ?_⟩\n    rcases hp with hp | hp\n    · exact hX p hp\n    · exact hY p hp\n\n/-- The carved region of a union is the union of the carved regions. -/\ntheorem carved_union (X Y : Set Point) :\n    cone \\ exprInterior (X ∪ Y) = (cone \\ exprInterior X) ∪ (cone \\ exprInterior Y) := by\n  rw [exprInterior_union, Set.sdiff_inter]\n\n/-- **Monotone, set form.** Adding expression places cannot shrink the carved region. -/\ntheorem carved_mono {X Y : Set Point} (h : X ⊆ Y) :\n    cone \\ exprInterior X ⊆ cone \\ exprInterior Y :=\n  Set.sdiff_subset_sdiff_right (exprInterior_anti h)\n\n/-- The carved region of an intersection lies in the intersection of the carved regions. -/\ntheorem carved_inter_subset (X Y : Set Point) :\n    cone \\ exprInterior (X ∩ Y) ⊆ (cone \\ exprInterior X) ∩ (cone \\ exprInterior Y) :=\n  Set.subset_inter (carved_mono Set.inter_subset_left) (carved_mono Set.inter_subset_right)\n\n/-- Every carved region is measurable: the cone is closed and so is the interior. -/\ntheorem carved_measurableSet (X : Set Point) : MeasurableSet (cone \\ exprInterior X) :=\n  cone_isClosed.measurableSet.diff\n    (by rw [exprInterior_eq_dualIn]; exact (dualIn_isClosed _).measurableSet)\n\n/-- With no expression, nothing is carved. -/\ntheorem carved_empty : cone \\ exprInterior (∅ : Set Point) = ∅ := by\n  rw [exprInterior_eq_cone_of_subset (Set.empty_subset _), Set.sdiff_self]\n\n/-! ## 2. Monotone: carved volume, interior residual, share -/\n\n/-- Adding expression places cannot decrease the carved volume. -/\ntheorem volume_carved_mono {X Y : Set Point} (h : X ⊆ Y) :\n    volume (cone \\ exprInterior X) ≤ volume (cone \\ exprInterior Y) :=\n  measure_mono (carved_mono h)\n\n/-- Adding expression places cannot decrease the interior residual. -/\ntheorem irv_mono {X Y : Set Point} (h : X ⊆ Y) : irv X ≤ irv Y :=\n  irv_le_of_subset (exprInterior_anti h)\n\n/-- **Monotone, share form.** Adding expression places cannot decrease the share. -/\ntheorem iotaE_mono {X Y : Set Point} (h : X ⊆ Y) : iotaE X ≤ iotaE Y :=\n  div_le_div_of_nonneg_right (irv_mono h) (by positivity)\n\ntheorem irv_empty : irv (∅ : Set Point) = 0 := by\n  unfold irv; rw [carved_empty, measure_empty, ENNReal.toReal_zero]\n\ntheorem iotaE_empty : iotaE (∅ : Set Point) = 0 := by\n  unfold iotaE; rw [irv_empty, zero_div]\n\n/-! ## 3. Submodular: carved volume, interior residual, share -/\n\n/-- **Submodular, carved-volume form.** The volume of the carved region is a submodular function\nof the expression places. -/\ntheorem volume_carved_submodular (X Y : Set Point) :\n    volume (cone \\ exprInterior (X ∪ Y)) + volume (cone \\ exprInterior (X ∩ Y)) ≤\n      volume (cone \\ exprInterior X) + volume (cone \\ exprInterior Y) :=\n  calc volume (cone \\ exprInterior (X ∪ Y)) + volume (cone \\ exprInterior (X ∩ Y))\n      = volume ((cone \\ exprInterior X) ∪ (cone \\ exprInterior Y)) +\n          volume (cone \\ exprInterior (X ∩ Y)) := by rw [carved_union]\n    _ ≤ volume ((cone \\ exprInterior X) ∪ (cone \\ exprInterior Y)) +\n          volume ((cone \\ exprInterior X) ∩ (cone \\ exprInterior Y)) :=\n        add_le_add le_rfl (measure_mono (carved_inter_subset X Y))\n    _ = volume (cone \\ exprInterior X) + volume (cone \\ exprInterior Y) :=\n        measure_union_add_inter _ (carved_measurableSet Y)\n\n/-- **Submodular, interior-residual form** (real-valued). -/\ntheorem irv_submodular (X Y : Set Point) :\n    irv (X ∪ Y) + irv (X ∩ Y) ≤ irv X + irv Y := by\n  have h := ENNReal.toReal_mono (ENNReal.add_ne_top.mpr ⟨carved_finite X, carved_finite Y⟩)\n    (volume_carved_submodular X Y)\n  rw [ENNReal.toReal_add (carved_finite _) (carved_finite _),\n    ENNReal.toReal_add (carved_finite _) (carved_finite _)] at h\n  exact h\n\n/-- **Submodular, share form.** -/\ntheorem iotaE_submodular (X Y : Set Point) :\n    iotaE (X ∪ Y) + iotaE (X ∩ Y) ≤ iotaE X + iotaE Y := by\n  unfold iotaE\n  rw [← add_div, ← add_div]\n  exact div_le_div_of_nonneg_right (irv_submodular X Y) (by positivity)\n\n/-! ## 4. Diminishing returns: the marginal contribution falls as the set grows -/\n\n/-- Diminishing returns for an arbitrary added set `U` (interior residual). -/\ntheorem irv_marginal_antitone_set {S T : Set Point} (h : S ⊆ T) (U : Set Point) :\n    irv (T ∪ U) - irv T ≤ irv (S ∪ U) - irv S := by\n  have h1 := irv_submodular (S ∪ U) T\n  have h2 : (S ∪ U) ∪ T = T ∪ U := by\n    rw [Set.union_right_comm, Set.union_eq_right.mpr h]\n  have h3 : irv S ≤ irv ((S ∪ U) ∩ T) :=\n    irv_mono (Set.subset_inter Set.subset_union_left h)\n  rw [h2] at h1\n  linarith\n\n/-- Diminishing returns for an arbitrary added set `U` (share). -/\ntheorem iotaE_marginal_antitone_set {S T : Set Point} (h : S ⊆ T) (U : Set Point) :\n    iotaE (T ∪ U) - iotaE T ≤ iotaE (S ∪ U) - iotaE S := by\n  unfold iotaE\n  rw [← sub_div, ← sub_div]\n  exact div_le_div_of_nonneg_right (irv_marginal_antitone_set h U) (by positivity)\n\n/-- Diminishing returns for one added place (interior residual). -/\ntheorem irv_marginal_antitone {S T : Set Point} (h : S ⊆ T) (e : Point) :\n    irv (T ∪ {e}) - irv T ≤ irv (S ∪ {e}) - irv S :=\n  irv_marginal_antitone_set h {e}\n\n/-- **Diminishing returns, point form.** For expression places `S ⊆ T` and a place `e`, the\nmarginal share of `e` on top of `T` is at most its marginal share on top of `S`. -/\ntheorem iotaE_marginal_antitone {S T : Set Point} (h : S ⊆ T) (e : Point) :\n    iotaE (T ∪ {e}) - iotaE T ≤ iotaE (S ∪ {e}) - iotaE S :=\n  iotaE_marginal_antitone_set h {e}\n\n/-- The marginal share of a place is never negative. -/\ntheorem iotaE_marginal_nonneg (S : Set Point) (e : Point) :\n    0 ≤ iotaE (S ∪ {e}) - iotaE S :=\n  sub_nonneg.mpr (iotaE_mono Set.subset_union_left)\n\n/-- **Redundancy.** The marginal share of a place never exceeds its share on its own. -/\ntheorem iotaE_marginal_le_single (S : Set Point) (e : Point) :\n    iotaE (S ∪ {e}) - iotaE S ≤ iotaE {e} := by\n  have h := iotaE_marginal_antitone (Set.empty_subset S) e\n  rwa [Set.empty_union, iotaE_empty, sub_zero] at h\n\n/-- **Redundancy.** A place already present contributes nothing. -/\ntheorem iotaE_marginal_eq_zero_of_mem {S : Set Point} {e : Point} (he : e ∈ S) :\n    iotaE (S ∪ {e}) - iotaE S = 0 := by\n  rw [Set.union_singleton, Set.insert_eq_of_mem he, sub_self]\n\n/-- One expression's share is at most ½ (the share form of `carved_single_le_half`). -/\ntheorem iotaE_single_le_half {p : Point} (hp : p ∈ slab) : iotaE {p} ≤ 1 / 2 := by\n  have h := carved_single_le_half p hp\n  rw [volume_cone] at h\n  have h' := ENNReal.toReal_mono ENNReal.ofReal_ne_top h\n  rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity), ENNReal.toReal_ofNat] at h'\n  unfold iotaE irv\n  rw [div_le_iff₀ (by positivity)]\n  linarith\n\n/-- The marginal share of a place of the slab is at most ½. -/\ntheorem iotaE_marginal_le_half (S : Set Point) {e : Point} (he : e ∈ slab) :\n    iotaE (S ∪ {e}) - iotaE S ≤ 1 / 2 :=\n  (iotaE_marginal_le_single S e).trans (iotaE_single_le_half he)\n\n/-- **Redundancy against relative departure.** The marginal share of an expression at height\n`h < 1` with departure `d ≥ 0` is at most `F (d / (1 - h))`, its own share (`interior_share_relDep`). -/\ntheorem iotaE_marginal_le_relDep (S : Set Point) (p : Place) (hp : p.Outside) (hh : p.height < 1)\n    (hd : 0 ≤ p.departure) :\n    iotaE (S ∪ {toPoint p}) - iotaE S ≤ F (p.departure / (1 - p.height))",
+     "evidence": [
+      [
+       "reproduce-final.log",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+     ]
+    }
+   ],
+   "claim_map": {
+    "id": "diminishing-returns",
+    "status": "proved",
+    "summary": "The interior share iotaE is monotone and submodular on sets of expression points, with iotaE of the empty set equal to 0. Hence the marginal share of adding an expression is nonnegative, never increases as the set grows, is at most its singleton share, at most 1/2, and at most F (d / (1 - h)) for a place at height < 1. With monotonicity this gives max_e iotaE {e} <= iotaE S <= min(1, sum_e iotaE {e}) for finite S.",
+    "declarations": [
+     {
+      "file": "Obelisk/DiminishingReturns.lean",
+      "name": "carved_union",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/DiminishingReturns.lean",
+      "name": "carved_mono",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/DiminishingReturns.lean",
+      "name": "iotaE_mono",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/DiminishingReturns.lean",
+      "name": "iotaE_empty",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/DiminishingReturns.lean",
+      "name": "iotaE_submodular",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/DiminishingReturns.lean",
+      "name": "iotaE_marginal_antitone",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/DiminishingReturns.lean",
+      "name": "iotaE_marginal_nonneg",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/DiminishingReturns.lean",
+      "name": "iotaE_marginal_le_single",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/DiminishingReturns.lean",
+      "name": "iotaE_marginal_le_half",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/DiminishingReturns.lean",
+      "name": "iotaE_marginal_le_relDep",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/DiminishingReturns.lean",
+      "name": "iotaE_placesOf_submodular",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/DiminishingReturns.lean",
+      "name": "iotaE_placesOf_marginal_le_relDep",
+      "kind": "theorem"
+     }
+    ],
+    "assumptions": [
+     "iotaE_mono {X Y : Set Point} (h : X subset Y) : iotaE X <= iotaE Y.",
+     "iotaE_submodular (X Y : Set Point) : iotaE (X union Y) + iotaE (X inter Y) <= iotaE X + iotaE Y.",
+     "iotaE_marginal_le_relDep (S : Set Point) (p : Place) (hp : p.Outside) (hh : p.height < 1) (hd : 0 <= p.departure) : iotaE (S union {toPoint p}) - iotaE S <= F (p.departure / (1 - p.height)).",
+     "The finite sandwich is now stated and proved separately in Obelisk/FiniteSandwich.lean; see finite-sandwich for its exact finite-set hypotheses and nonempty maximum form. This registration adds no joint-angle result or further promotion.",
+     "No exterior drawing rule, empirical placement or dynamics is selected by this theorem.",
+     "Kernel axioms only: propext, Classical.choice, Quot.sound (check/DiminishingReturnsAxioms.lean). No sorry or added axiom."
+    ]
+   },
+   "axiom_reports": [
+    "DiminishingReturnsAxioms.lean"
+   ]
+  },
+  {
+   "n": 9,
+   "id": "finite-sandwich",
+   "file": "theory/proofs/lean/Obelisk/FiniteSandwich.lean",
+   "blob": "e6b3726d29154f72c02d1d05725c725717f95333",
+   "added": "377a2a0 2026-10-20",
+   "last_change": "377a2a0 2026-10-20 Refresh to canonicle 6599a39c (W-015 span-binding repair)",
+   "decls": [
+    {
+     "name": "iotaE_finset_le_sum",
+     "statement": "/-- The joint interior share of a finite set is at most the sum of its singleton shares. -/\ntheorem iotaE_finset_le_sum (S : Finset Point) :\n    iotaE (↑S : Set Point) ≤ ∑ p ∈ S, iotaE {p}",
+     "evidence": [
+      [
+       "reproduce-final.log",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+     ]
+    },
+    {
+     "name": "iotaE_finset_sandwich",
+     "statement": "/-- The joint interior share of a finite set is at most the sum of its singleton shares. -/\ntheorem iotaE_finset_le_sum (S : Finset Point) :\n    iotaE (↑S : Set Point) ≤ ∑ p ∈ S, iotaE {p} := by\n  unfold iotaE\n  rw [← Finset.sum_div]\n  apply div_le_div_of_nonneg_right _ (by positivity)\n  unfold irv\n  calc\n    (volume (cone \\ exprInterior (↑S : Set Point))).toReal ≤\n        (∑ p ∈ S, volume (cone \\ exprInterior {p})).toReal :=\n      ENNReal.toReal_mono\n        (ENNReal.sum_ne_top.mpr fun p _ => carved_finite {p})\n        (irv_le_sum S)\n    _ = ∑ p ∈ S, (volume (cone \\ exprInterior {p})).toReal :=\n      ENNReal.toReal_sum fun p _ => carved_finite {p}\n\n/-- **Finite sandwich, including the empty-set convention.** Every singleton share in `S` is at\nmost its joint share; that joint share is at most both `1` and the sum of the singleton shares. -/\ntheorem iotaE_finset_sandwich (S : Finset Point) :\n    (∀ p ∈ S, iotaE {p} ≤ iotaE (↑S : Set Point)) ∧\n      iotaE (↑S : Set Point) ≤ min 1 (∑ p ∈ S, iotaE {p})",
+     "evidence": [
+      [
+       "reproduce-final.log",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+     ]
+    },
+    {
+     "name": "iotaE_finset_sandwich_nonempty",
+     "statement": "/-- The joint interior share of a finite set is at most the sum of its singleton shares. -/\ntheorem iotaE_finset_le_sum (S : Finset Point) :\n    iotaE (↑S : Set Point) ≤ ∑ p ∈ S, iotaE {p} := by\n  unfold iotaE\n  rw [← Finset.sum_div]\n  apply div_le_div_of_nonneg_right _ (by positivity)\n  unfold irv\n  calc\n    (volume (cone \\ exprInterior (↑S : Set Point))).toReal ≤\n        (∑ p ∈ S, volume (cone \\ exprInterior {p})).toReal :=\n      ENNReal.toReal_mono\n        (ENNReal.sum_ne_top.mpr fun p _ => carved_finite {p})\n        (irv_le_sum S)\n    _ = ∑ p ∈ S, (volume (cone \\ exprInterior {p})).toReal :=\n      ENNReal.toReal_sum fun p _ => carved_finite {p}\n\n/-- **Finite sandwich, including the empty-set convention.** Every singleton share in `S` is at\nmost its joint share; that joint share is at most both `1` and the sum of the singleton shares. -/\ntheorem iotaE_finset_sandwich (S : Finset Point) :\n    (∀ p ∈ S, iotaE {p} ≤ iotaE (↑S : Set Point)) ∧\n      iotaE (↑S : Set Point) ≤ min 1 (∑ p ∈ S, iotaE {p}) := by\n  constructor\n  · intro p hp\n    exact iotaE_mono (Set.singleton_subset_iff.mpr (by simpa using hp))\n  · exact le_min (iotaE_mem _).2 (iotaE_finset_le_sum S)\n\n/-- **Finite sandwich, nonempty largest-singleton form.** -/\ntheorem iotaE_finset_sandwich_nonempty (S : Finset Point) (hS : S.Nonempty) :\n    S.sup' hS (fun p => iotaE {p}) ≤ iotaE (↑S : Set Point) ∧\n      iotaE (↑S : Set Point) ≤ min 1 (∑ p ∈ S, iotaE {p})",
+     "evidence": [
+      [
+       "reproduce-final.log",
+       "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+     ]
+    }
+   ],
+   "claim_map": {
+    "id": "finite-sandwich",
+    "status": "proved",
+    "summary": "For every S : Finset Point, every singleton share in S is at most iotaE (↑S : Set Point), and that joint share is at most min 1 (∑ p ∈ S, iotaE {p}). For hS : S.Nonempty, the largest singleton is stated explicitly as S.sup' hS (fun p => iotaE {p}). The all-finite form includes the empty set; this is a declaration plus proof, not further theory promotion.",
+    "declarations": [
+     {
+      "file": "Obelisk/FiniteSandwich.lean",
+      "name": "iotaE_finset_le_sum",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/FiniteSandwich.lean",
+      "name": "iotaE_finset_sandwich",
+      "kind": "theorem"
+     },
+     {
+      "file": "Obelisk/FiniteSandwich.lean",
+      "name": "iotaE_finset_sandwich_nonempty",
+      "kind": "theorem"
+     }
+    ],
+    "assumptions": [
+     "theorem iotaE_finset_le_sum (S : Finset Point) :\n    iotaE (↑S : Set Point) ≤ ∑ p ∈ S, iotaE {p}",
+     "theorem iotaE_finset_sandwich (S : Finset Point) :\n    (∀ p ∈ S, iotaE {p} ≤ iotaE (↑S : Set Point)) ∧\n      iotaE (↑S : Set Point) ≤ min 1 (∑ p ∈ S, iotaE {p})",
+     "theorem iotaE_finset_sandwich_nonempty (S : Finset Point) (hS : S.Nonempty) :\n    S.sup' hS (fun p => iotaE {p}) ≤ iotaE (↑S : Set Point) ∧\n      iotaE (↑S : Set Point) ≤ min 1 (∑ p ∈ S, iotaE {p})",
+     "S is a Finset Point. Only iotaE_finset_sandwich_nonempty additionally assumes hS : S.Nonempty; its maximum is Finset.sup'. No separate Outside, slab, height or positive-departure hypothesis is required by these declarations.",
+     "The existing Point, cone, exprInterior, irv and iotaE definitions are used unchanged. The upper bound uses irv_le_sum and carved_finite; the lower bound uses iotaE_mono; the unit bound uses iotaE_mem.",
+     "For S = ∅ the singleton lower clause is vacuous and the finite-sum upper clause specializes to zero, consistently with the existing iotaE_empty theorem.",
+     "No circle-segment formula specialization, exterior drawing rule, empirical placement, dynamics, joint-share-versus-angle result or further theoretical promotion is claimed.",
+     "Kernel axioms only: propext, Classical.choice, Quot.sound (check/FiniteSandwichAxioms.lean). No sorry, admit or added axiom."
+    ]
+   },
+   "axiom_reports": [
+    "FiniteSandwichAxioms.lean"
+   ]
+  }
+ ]
+}

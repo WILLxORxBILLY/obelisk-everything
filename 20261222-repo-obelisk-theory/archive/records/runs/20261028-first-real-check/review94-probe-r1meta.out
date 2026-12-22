@@ -1,0 +1,18 @@
+== gate_log.jsonl: n=40
+  latency median 5.18 s, p90 7.23, max 7.56, mean 5.20
+  notional total_cost_usd sum 0.0224
+  input tokens/call median 1874, output tokens/call median 696, mean out 704
+  rate-limit statuses [('allowed', 'five_hour')]; overage fields [(False, 'rejected', 'org_level_disabled')]
+  window five_hour: utilization min 0.28 max 0.28
+  window seven_day: utilization min 0.13 max 0.13
+  first start 2026-10-28T14:40:08.183Z, last end 2026-10-28T14:41:06.455Z
+  date lines ['2026-10-28']; versions ['2.1.311']
+== reads_log.jsonl: n=872
+  latency median 5.37 s, p90 6.79, max 12.21, mean 5.44
+  notional total_cost_usd sum 0.4496
+  input tokens/call median 1803, output tokens/call median 726, mean out 740
+  rate-limit statuses [('allowed', 'five_hour')]; overage fields [(False, 'rejected', 'org_level_disabled')]
+  window five_hour: utilization min 0.28 max 0.32
+  window seven_day: utilization min 0.13 max 0.14
+  first start 2026-10-28T14:42:57.387Z, last end 2026-10-28T15:02:49.405Z
+  date lines ['2026-10-28']; versions ['2.1.311']
