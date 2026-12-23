@@ -48,7 +48,7 @@ Three readings in this session's chat summary were its own. They are not in this
 1. **A position was added.** Versions 1 and 2 did not say what the algorithm is. Billy's standing wish is for positions and not for lists of open questions. The part "A joined reading" gives one, with its tests.
 2. **The naming was the wrong way round in the first draft of that position.** The draft made the preservation rule the core and force one use of it. The refuters showed that the register names the whole layer of judgment "Force logic", and that AI texts from 2026-12-20 state force first.
 3. **"Minimum repair" is not the "minimality" of the register.** The draft took them as one. The repair rests on item F24, which was taken out of the register.
-4. **"Binary x sign" is not the same algebra as `other` and `change`.** It is larger. The two roots are not shown to be one.
+4. **"Binary x sign" is not the same algebra as `other` and `change`.** It is larger: it keeps a sign and an order of factors. A calculation by this session joins the two on three points (part "A joined reading", point 5). No text proves that they are one start.
 5. **The 89 minutes.** The draft said that the register text came 89 minutes after the six-step answer. The register words first appear 74 minutes after it, as an AI answer in another session. The paste of the rule came at 89 minutes. No text links the two sessions.
 6. **The search for the name now covers every file** (point 9 of "In short").
 7. **Three fact-checkers then tested the position sentence by sentence.** They found 47 faults: quotes out of context, claims wider than their source, and labels without a speaker or a date. All are corrected.

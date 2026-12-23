@@ -19,6 +19,7 @@ Each `.evidence.jsonl` file holds the quotes that a report rests on, with file, 
 - The three readings (the draft and the two independent ones) agree on a skeleton: one relation between a record and an answer, read at all record values (recovery) or at one (force); a colliding pair when it fails; the same test on futures; and choice left outside.
 - The refuters and the critic changed ten points of the draft. The largest: the register names the whole layer of judgment "Force logic", so force is not one use among others; the "minimum repair" is not the "minimality" of the register; "binary x sign" is larger than the algebra of `other` and `change`.
 - No verdict of "holds" was given to all ten claims by any refuter. No claim was overturned at its centre.
+- After the tests, the orchestrating agent made one calculation of its own (`../../tools/sign_check.py`, its own script): the register's comparison is the sign that two of Core's signed words pick up when they change order. It joins the two starting points on three counts. It is not a Lean proof.
 
 ## Limits
 
