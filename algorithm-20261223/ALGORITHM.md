@@ -8,7 +8,7 @@ Agent-written, 2026-12-23, for Billy. One document in four parts, plus templates
 
 **Status words.** "Lean-checked" and "proved" mean that the source says so. I re-ran no Lean and no program from the collection. "My check" means my own program, `checks/algorithm_check.py`, written from the source text and run here (output in `checks/algorithm_check.log`; 15 of 15 pass). "My reading" marks my own interpretation.
 
-**Drive.** Version 2 of this document (same day) folds in all twelve syntheses on Billy's Drive from Dec 22, 21:15 UTC to Dec 23, 19:30 UTC, read in full through the Drive connector. Five of them (Dec 23, 11:20 to 19:23 UTC) are newer than anything in this repo. Drive files are cited as `drive:NAME §n`, with the Drive file id in the table "The Drive files" below. At Billy's request they are now copied byte for byte, with their zips, into `5-conversations/20261223-drive-recovery-syntheses/`; `drive:NAME` means the file of that name there.
+**Drive.** Version 2 of this document (same day) folds in all sixteen syntheses on Billy's Drive from Dec 22, 21:15 UTC to Dec 23, 21:15 UTC, read in full through the Drive connector. Five of them (Dec 23, 11:20 to 19:23 UTC) are newer than anything in this repo. Drive files are cited as `drive:NAME §n`, with the Drive file id in the table "The Drive files" below. At Billy's request they are now copied byte for byte, with their zips, into `5-conversations/20261223-drive-recovery-syntheses/`; `drive:NAME` means the file of that name there.
 
 **Order.** Newest material counts most. Material from before about 2026-11-26 is early. Who wrote a text gives it no weight by itself.
 
@@ -47,7 +47,7 @@ Why it works, in one line (my reading, tested in section 1.12): the claimed "two
 
 ---
 
-## What the Drive adds (Dec 22, 21:15 UTC, to Dec 23, 19:30 UTC)
+## What the Drive adds (Dec 22, 21:15 UTC, to Dec 23, 21:15 UTC)
 
 ### The Drive files
 
@@ -55,6 +55,10 @@ All are AI-written recovery syntheses in Billy's Drive folder `13e31s1DH1Dum2GBh
 
 | Modified (UTC) | File | Drive id | In this repo before this session |
 |---|---|---|---|
+| Dec 23, 21:15 | `PUBLIC-RECORD-AND-INVARIANT-RECOVERY.md` | `1v2_YjVcSLPoQYnFnpweZJPfMcXng-cf2` | no |
+| Dec 23, 20:52 | `ROUTING-AND-RELATIONAL-QUOTIENT.md` | `1oCbAjXueAyQ03HU35al19sGaX148sLiT` | no |
+| Dec 23, 20:24 | `MULTI-CUT-COMPLEXITY-AND-ADMISSION.md` | `1ptIhreI23ibp6IiV0LQcznWDHMbrYS63` | no |
+| Dec 23, 19:52 | `RECURSIVE-MEMORY-AND-OBSERVATION.md` | `11mOQMKqADRqbflbcImn_BkOlYCj8Ka2J` | no |
 | Dec 23, 19:30 | `OVERLAP-ORDER-RECIPROCITY-AND-COMPOSITION.md` | `1yealFLz6HjruFpScvvCWRb3x9uhXqvEm` | no |
 | Dec 23, 19:23 | `FIVE-CONTACT-TO-CONTEXTUAL-REUSE.md` | `1kqykBUaqMwGgSIH-RMD7yyMbFiCfdp4J` | no |
 | Dec 23, 18:56 | `GAMMA-FROM-RETENTION-TO-SELECTION.md` | `1Qj2DIEHIlnIe9WLiO8JqSHUHnt94mCBF` | no |
@@ -120,6 +124,20 @@ Every one of them says the 121 overnight recording gaps stay open: "**Native rec
 
 **18. Preserving a query is a further demand, not D4 itself.** "Applying D4 to a query and demanding that the query be preserved wherever possible are logically different." (`3-studies/exchange-and-witnesses/gamma-reciprocal-01a2913b/Report.md`, line 79). My reading: this is the cleanest statement of what selection costs. The judgment says what a record can answer. Choosing a next act needs an obligation added to the target, and the obligation must be named in 𝒜.
 
+**19. The full prediction record can be silent about every event.** "With R(w) available, first d event bits need 2^d tags. ... With R(C^d w) available, reconstructing R(w) and events needs 6^d tags." And: "every event sequence of length d occurs" on one fibre of the full record (`drive:RECURSIVE-MEMORY §1`). My reading: the test always speaks about a named target. Passing it for all future answers says nothing about what happened along the way; that history is a different target with its own price.
+
+**20. Learning a record is not storing it.** For an unknown subspace, a fixed run "forces binomial(d,floor(d/2)) independent preparations", while an adaptive design needs "≤d+floor(d²/4) preparations" (`drive:RECURSIVE-MEMORY §4`). So acquisition (layer 5) has its own minimum, separate from the size of the record.
+
+**21. An algebra that permits a move does not mandate it.** "Exactly F_q(x)=x+e(q)B(x,q)q follows, and e(q) is free. Global equivariance plus one observed change forces all turns; the idle rule remains admissible without motion." (`drive:MULTI-CUT §4`). This is F18's turn derived again by stripping, with the idle rule still standing: the same edge as item 8.
+
+**22. Prices depend on the exact pricing model.** "The supplied scalar hit operation is equivalent to one AND only when XOR, constants and fan-out are free". "A single trace, endpoint, observed rank and shared circuit cannot be priced interchangeably." (`drive:MULTI-CUT §1`). And the HC4 rank test does not grow with size: for HC5 "quartic contraction rank is *14*" (`drive:MULTI-CUT §2`).
+
+**23. A restored endpoint is weaker than a true return.** An old 414-write exchange "restored labels but left borrowed history affected in 153 visible starts"; the 1,610-word construction restores all hidden states too (`drive:ROUTING §1`). And "even marked regular history cannot decode the entire next menu from endpoint through four results" (`drive:ROUTING §2`). My reading: the test must name restoration of hidden state as part of the target, or a visible pass hides a collision.
+
+**24. A scalar predictive record can omit structure an implementation needs.** "exact future scalar decoding requires L₀=V", but an exact physical memory "must instead lift the generated *-algebra A"; for $A=\oplus M_{d_j}$ "the stated unassisted memory dimension is Σd_j, not dim V" (`drive:ROUTING §5`). A concrete gap: "d_unitary=64, d_central=d_Pauli=128" for eight signed equations in 25 involutions (`drive:ROUTING §4`).
+
+**25. Recovery from a related record, as a fixed point.** "A B-row decoder from a K-row exists iff each positive pair has a distinguishing probe outside the two endpoint profiles, equivalently K(K(B))=B." (`drive:PUBLIC-RECORD §4`). "A repair tag and invariant target answer the same fibre question in opposite directions." (same section). And a public-record ceiling: "At 20%, the limits are 16% vs 64%" between stabilizer-limited and unrestricted memory (`drive:PUBLIC-RECORD §1`).
+
 ### The exact statements behind items 1, 3 and 8
 
 The premidnight zip holds the archived Lean files the syntheses cite. Copied exactly (comments included); dated before the incident cutoff of Dec 21, 00:15 UTC by that synthesis; not re-run by me.
@@ -172,7 +190,7 @@ theorem governor_reversible_predictive_synthesis_iff
 In plain words: a record r with supplement s can be run forward by reversible steps and still give every future answer exactly when (1) equal r and s mean equal futures, which is the judgment applied to all futures, and (2) no action merges two different futures.
 
 
-**What the Drive does not change.** None of the twelve closes a recording gap, finds the missing late sources (`Shared.optimal`, `Escape.wordCube`, the prime theorem file), or derives a selection law from bare comparison. The spine's last line on this: "the central uncompleted integration is a proof of a compositional primitive contract that itself forces the relevant observation family, selection/persistence criteria, weighting and compatible joint realization."
+**What the Drive does not change.** None of the sixteen closes a recording gap, finds the missing late sources (`Shared.optimal`, `Escape.wordCube`, the prime theorem file), or derives a selection law from bare comparison. The spine's last line on this: "the central uncompleted integration is a proof of a compositional primitive contract that itself forces the relevant observation family, selection/persistence criteria, weighting and compatible joint realization."
 
 ---
 
@@ -327,7 +345,7 @@ So Theorem B is Theorem A applied to one particular record: the record that othe
 
 **Why this explains the results** (my reading). The algorithm forces every claim into a finite statement: cases, a record, an answer. In the Obelisk material, records are almost always built from comparison, and comparison is the commutation form of signed words (section 1.9). So the obstructions that appear are fibres of commutation records: radicals, ranks, kernels, cosets. The algorithm finds the same object across fields because it reduces each field to one question: which pairs does this commutation record fail to separate? Paid cost enters the same way: F9 gets the product `B(pA, qZ) = pq` from the form with input-dependent operands (`spec/F9/text.md`).
 
-**Source support, found on the Drive after the first version.** The archived `boundary-29078` result states the same thing as a theorem: an ambiguity in the radical of the internal pairing is invisible to every comparison probe, and separating k such directions needs an extension of rank k (`drive:PROOF-BANK §2`; quoted in "What the Drive adds", item 4).
+**Source support, found on the Drive after the first version.** The archived `boundary-29078` result states the same thing as a theorem: an ambiguity in the radical of the internal pairing is invisible to every comparison probe, and separating k such directions needs an extension of rank k (`drive:PROOF-BANK §2`; quoted in What the Drive adds, item 4).
 
 **Limits of this test.** I checked the identity in finite linear algebra only. I did not check the outside results the Dec 19 overview lists under each theorem (the APW Conjecture 33 refutation, SIC separations and others). Results that are not about a commutation record still use Theorem A alone: Force-to-SAT, the all-length memory theorem, the prime power-mean result. So the "two mathematical structures" are better read as one test and one record that keeps recurring.
 
@@ -436,7 +454,7 @@ Every form keeps the same middle: fix cases, record and answer; find two cases w
 
 # Part 3. What it achieved
 
-Newest first; rows D1 to D15 come from the Drive syntheses of Dec 23 and are the newest. For each result: what it says, how the algorithm produced it (which step did the work), its status, and the evidence. Status words: **Lean** (the source reports a Lean check), **written** (a written proof), **finite** (an exhaustive or sampled computation), **refuted** (a counterexample), **open**. "Mine" means I reproduced it in `checks/algorithm_check.py`.
+Newest first; rows D1 to D21 come from the Drive syntheses of Dec 23 and are the newest. For each result: what it says, how the algorithm produced it (which step did the work), its status, and the evidence. Status words: **Lean** (the source reports a Lean check), **written** (a written proof), **finite** (an exhaustive or sampled computation), **refuted** (a counterexample), **open**. "Mine" means I reproduced it in `checks/algorithm_check.py`.
 
 In every line below the algorithm's contribution has the same shape (my reading): a claim was turned into cases, a record and an answer; then either a collision was found, or the absence of one was proved, and the premises that made it work were named.
 
@@ -456,6 +474,12 @@ In every line below the algorithm's contribution has the same shape (my reading)
 | D10 | **The repair is forced in content and counted exactly.** "r is sufficient iff r=q XOR c"; minimum labels "max over attained r of the number of distinct T rows at r" | Minimum repair (`CANON.md` question 3) | archived Lean (`Boundary.lean`, `boundary-29078`) | `drive:HOW-THE-BREAKTHROUGHS §4`, `drive:PROOF-BANK §2` |
 | D11 | **Comparison is blind to its radical.** Separating k directions in the radical needs an extension of rank k | Test on the comparison record | archived report and Lean | `drive:PROOF-BANK §2` |
 | D12 | **Answer, readiness and restoration cost 2, 3 and 6 requests,** with the exact formula `D=min_p(|p|+max(d0,d1))` | Changing the terminal obligation changes the task | archived; BFS replay there | `drive:EXECUTION-SETTLEMENT §V` |
+| D16 | **Event history is a separate target.** On one fibre of the full prediction record every event sequence of length d occurs; recovering events with the record costs $6^d$ tags | The test with history, not futures, as the target | archived written proof and Lean; 27,990-tape replay there | `drive:RECURSIVE-MEMORY §1` |
+| D17 | **Fixed against adaptive acquisition.** Learning an unknown subspace: central binomial preparations for a fixed run, at most $d+\lfloor d^2/4\rfloor$ adaptively | Minimum cost at the acquisition layer | archived; replayed there to d=5 | `drive:RECURSIVE-MEMORY §4` |
+| D18 | **The turn again, with idle allowed.** "Exactly F_q(x)=x+e(q)B(x,q)q follows, and e(q) is free." | Stripping: every rule meeting two requirements | archived; replayed there in dimensions 2 and 4 | `drive:MULTI-CUT §4` |
+| D19 | **Cubic shared cost.** For disjoint cubics, "J1=J2=2m, J3=2m−1 for m≥2" | Minimum paid products, decoder uncharged | written theorem; partial Lean; finite control there | `drive:MULTI-CUT §1` |
+| D20 | **Quantum against Pauli dimension.** "d_unitary=64, d_central=d_Pauli=128" | Minimum carrier for a required relation | archived proof; exact matrix replay of the upper constructions there | `drive:ROUTING §4` |
+| D21 | **Decoder from the derived comparison** iff "K(K(B))=B"; failure under closure iff an isolated triangle | The test on a derived record | archived; replayed there on all graphs to six positions | `drive:PUBLIC-RECORD §4` |
 | D13 | **The price of reusing a chart across overlapping slots** is the largest fibre at each cut: $\mu^k$ inputs in the largest fibre, so $\lceil\log_2\mu^k\rceil$ supplement bits | The test after composition, with the minimum repair counted per seam | archived proof and Lean; 762-mask replay there | `drive:OVERLAP-ORDER §§1–2`; `overlap-order-01a2915b/Proof.md` line 131 |
 | D14 | **From two replies to the cone.** One two-answer question gives `X² = Z² = I,   XZ = −ZX,   (XZ)² = −I.` and the pooled cone `t²−x²−z²=4(AD−B²).` | Stripping: build only from finite replies and name each added operation | archived written proof and Lean; determinant controls replayed there | `axiom-return-1220/Result.md` lines 7, 45, 104 |
 | D15 | **Reciprocal transfer needs every product sector.** 4,096 permission menus: 3,969 complete, 36 minimal two-edge menus; the full term needs at least 11 shared ANDs, and 11 are attained | The test on admission, then the paid cost | archived report and Lean; replayed there | `drive:OVERLAP-ORDER §4` |
@@ -689,7 +713,7 @@ prove force(r12,1,change(ac,bd),0)
 ## What I could not check
 
 - I ran no Lean, no Rust, no Swift and no Python from the collection. Every "Lean-checked", "proved" and "verified" above is the source's own word, except where marked "mine".
-- I read the twelve Drive syntheses in full and copied them with their zips, but did not read the zips through (exact archived sources, Lean files, `.obl` programs and the replays written by that session). Results the syntheses mark as "replayed there" were not replayed by me. The 11 GB v11 master on the Drive was not opened.
+- I read the sixteen Drive syntheses in full and copied them with their zips (one 12 MB zip was over the connector's limit and is not copied), but did not read the zips through (exact archived sources, Lean files, `.obl` programs and the replays written by that session). Results the syntheses mark as "replayed there" were not replayed by me. The 11 GB v11 master on the Drive was not opened.
 - The overnight work of Dec 21 is rebuilt from screen recordings. 121 gaps remain open (`deep-pass-20261222/WRITE-UP.md`, "The Codex recovery count"). I did not unpack the split recovery zips; I relied on the deep-pass claims for them.
 - I did not count the sessions that received the Dec 20 order "FORCIBLY USE OBELISK ALGORITHM TO PROVE REDUCE OR UNIFY".
 - I did not check the outside results that the Dec 19 overview lists under its two theorems, including the APW Conjecture 33 refutation.

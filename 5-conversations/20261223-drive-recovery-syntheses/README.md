@@ -6,10 +6,14 @@ Agent-written, 2026-12-23. Copied at Billy's request ("Yeah then keep going", De
 
 **Checks done when copying.** Every file's size equals the size Drive reports. Four files also match the SHA-256 that an earlier session recorded in `deep-pass-20261222/DRIVE-FILES-NEWER-THAN-COPY.tsv` (`THE-OPERATIONAL-SPINE.md`, `BREAKTHROUGH-READING-MAP.md`, and the spine and breakthrough-passages zips). All 14 zips pass `unzip -t`. Checksums of every file are in `../20261223-drive-recovery-syntheses.sha256`. No script inside the zips was run.
 
-**Not copied.** The 11 GB recovery master v11 (15 parts) and its small receipts (`V11-MASTER-RECEIPT.json`, `V11-SPLIT-*`, `V10-FULL-MEMBER-REBUILD-*`, `Codex-v10-exact-original-tail-71-paths.zip`, `Codex-Obelisk-v11-portable-master-verification-kit.zip`). Many source files the zips recover are already in `3-studies/`.
+**Not copied.** The 12 MB multi-cut zip (see the table), the 11 GB recovery master v11 (15 parts) and its small receipts (`V11-MASTER-RECEIPT.json`, `V11-SPLIT-*`, `V10-FULL-MEMBER-REBUILD-*`, `Codex-v10-exact-original-tail-71-paths.zip`, `Codex-Obelisk-v11-portable-master-verification-kit.zip`). Many source files the zips recover are already in `3-studies/`.
 
 | Drive modified (UTC) | Synthesis | Zip with it |
 |---|---|---|
+| Dec 23, 21:15 | `PUBLIC-RECORD-AND-INVARIANT-RECOVERY.md` | `Codex-Obelisk-public-record-invariant-recovery-20261223.zip` |
+| Dec 23, 20:52 | `ROUTING-AND-RELATIONAL-QUOTIENT.md` | `Codex-Obelisk-routing-relational-quotient-20261223.zip` |
+| Dec 23, 20:24 | `MULTI-CUT-COMPLEXITY-AND-ADMISSION.md` | not copied: `Codex-Obelisk-multi-cut-complexity-admission-20261223.zip` (11,947,981 bytes, Drive id `1kN13nc-Qa36nj0Rm7BALa490FUeMVva6`) is over the connector's 10 MB download limit |
+| Dec 23, 19:52 | `RECURSIVE-MEMORY-AND-OBSERVATION.md` | `Codex-Obelisk-recursive-memory-observation-20261223.zip` |
 | Dec 23, 19:30 | `OVERLAP-ORDER-RECIPROCITY-AND-COMPOSITION.md` | `Codex-Obelisk-overlap-order-reciprocity-composition-20261223.zip` |
 | Dec 23, 19:23 | `FIVE-CONTACT-TO-CONTEXTUAL-REUSE.md` | `Codex-Obelisk-five-contact-contextual-reuse-20261223.zip` |
 | Dec 23, 18:56 | `GAMMA-FROM-RETENTION-TO-SELECTION.md` | `Codex-Obelisk-gamma-retention-selection-and-growth-20261223.zip` |
