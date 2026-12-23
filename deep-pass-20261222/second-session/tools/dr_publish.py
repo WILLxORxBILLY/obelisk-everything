@@ -42,6 +42,8 @@ for t,(fid,mod,cre) in META.items():
     p=where[t]; old[t]=[t,fid,mod,cre,str(os.path.getsize(p)),sha(p),'no','checksum of this session\'s download']
 p15=S+'/drive-v11/parts/part15'
 old['Codex-Obelisk-recovery-MASTER-v11-20261222.zip.part15-of-15']=['Codex-Obelisk-recovery-MASTER-v11-20261222.zip.part15-of-15','17orP4aqKPE1H6LSeRhabYSmTjim0cZcB','2026-12-22T23:08:20Z','2026-12-23T02:50:11Z',str(os.path.getsize(p15)),sha(p15),'no','downloaded by this session; the checksum is equal to the one in the manifest in the Drive']
+old['PUBLIC-RECORD-AND-INVARIANT-RECOVERY.md']=['PUBLIC-RECORD-AND-INVARIANT-RECOVERY.md','1v2_YjVcSLPoQYnFnpweZJPfMcXng-cf2','2026-12-23T21:15:59Z','2026-12-23T21:16:57Z','11438','','no','seen in the listing of 21:40 UTC; not downloaded and not read in this version']
+old['Codex-Obelisk-public-record-invariant-recovery-20261223.zip']=['Codex-Obelisk-public-record-invariant-recovery-20261223.zip','1-IPasTX-QEoYCPxZRaQ0kBP2r-Kg8GA8','2026-12-23T21:15:59Z','2026-12-23T21:16:58Z','2967647','','no','seen in the listing of 21:40 UTC; not downloaded and not read in this version']
 old['Codex-Obelisk-multi-cut-complexity-admission-20261223.zip']=['Codex-Obelisk-multi-cut-complexity-admission-20261223.zip','1kN13nc-Qa36nj0Rm7BALa490FUeMVva6','2026-12-23T20:24:45Z','2026-12-23T20:25:33Z','11947981','','no','not downloaded: the connector does not download a file of more than 10 MB']
 order=sorted(old.values(), key=lambda r:(r[3] or r[2], r[0]))
 with open(R+'/FILES.tsv','w',encoding='utf8',newline='') as f:

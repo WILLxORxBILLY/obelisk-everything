@@ -2694,5 +2694,494 @@
     "program_differs_from_report": "No contradiction. Counts match Handoff.md (175 demands, 46 unsafe, 27 banks need repair). The files hold 33 per-bank patch columns against the report's joint 31 bits, and test only one lost prior at the middle stage."
    }
   ]
+ },
+ "OB-ROUT-1": {
+  "list_id": "OB-ROUT-1",
+  "files_in_list": 31,
+  "files_read_in_full": 31,
+  "files_read_in_part": 0,
+  "evidence_records": 46,
+  "check_all_exact": true,
+  "studies": [
+   {
+    "study": "3-studies/computation/odd-routing",
+    "one_line": "31 Lean files (no .obl), with 0 sorry, 0 axiom and 0 native_decide. They state an odd exchange by fixed write words of 414 writes (visible registers) and 1,610 writes (hidden bits restored too). Writing to one side only cannot do it. Restored transports that respect fresh writes are identity or 3-cycles. A family of theorems says when history can recover parity, order or the next menu, mostly exactly when the machine is the regular quaternion one. Nothing was run or rebuilt.",
+    "program_differs_from_report": "No contradiction found. The reports give some figures that the Lean does not state: 153 of 256 starts left changed, the write costs 9n+3 and 12 per command (During), 39 attempted writes (Overlap), and table censuses done in Python. The group identification Q8 x C2 is a written argument in Arbitrary.md and Roles.md. Selector.lean and NextMenu.unknownStart (in Probe.lean) are not named by any Markdown file of this folder."
+   }
+  ],
+  "problems": "The card file is about 780 words, over the brief's 350-word limit per study, because the brief also asks for a statement on each of 31 Lean files. Witness.lean is in the folder and Finish.lean depends on it, but it is not on the reading list: only its head and declaration lines were seen, and the 6,574-write count was not checked. Logs, Python scripts, .word files and subfolders were not read. Outputs are in /tmp/claude-0/s/359679107335/scratchpad/bw/dr/cards/ (OB-ROUT-1.evidence.jsonl and OB-ROUT-1.md)."
+ },
+ "OB-MULTI-3": {
+  "list_id": "OB-MULTI-3",
+  "files_in_list": 11,
+  "files_read_in_full": 7,
+  "files_read_in_part": 4,
+  "evidence_records": 20,
+  "check_all_exact": true,
+  "studies": [
+   {
+    "study": "3-studies/computation/multi-cut-complexity/hc4-mod16-and-hc5",
+    "one_line": "11 Lean files (no .obl): 8 kernel-decided packed-arithmetic certificates (702 equalities, 0 sorry/axiom/native_decide) and 3 small abstract proofs (one-bit-repair obstruction, rank inequality, separation); they support the orbit-9222 'fails at gate four' exclusion only at the arithmetic level.",
+    "program_differs_from_report": "Report says exterior Arithmetic checks 448 stacked inverses, file has 256 (448 = 256 + 192 Pencils). Report names masks 1,32,33 for placement 64; Pencils theorems for 64 are p64x1, p64x34, p64x35. Drive note says exterior9222/Arithmetic.lean could not be fetched, but the collection holds it (256 theorems)."
+   }
+  ],
+  "problems": "Read and Write blocked nothing. Read in part, with only structure and edge lines: exterior Arithmetic, Pencils, Transfer and jointproducts Positive. The huge hex literals (Witness cap/annihilate) were not decoded. No program or proof was run."
+ },
+ "OB-ROUT-5": {
+  "list_id": "OB-ROUT-5",
+  "files_in_list": 27,
+  "files_read_in_full": 27,
+  "files_read_in_part": 0,
+  "evidence_records": 47,
+  "check_all_exact": true,
+  "studies": [
+   {
+    "study": "relationship-quotient/poly-lcs",
+    "one_line": "Lean states 1201k variables, 1290k+1764*C(k,2) equations, least dimension 64^k for any operators and 128^k for central or Pauli; the seed, devices and key lemmas are imported from modules outside the list.",
+    "program_differs_from_report": "Same dimensions and counts. The report's row-weight (3 or 6) and 28k odd-row claims are not in the main theorem."
+   },
+   {
+    "study": "eight-rows/finite-gap",
+    "one_line": "25 variables and 8 rows, with 6-qubit and 7-qubit witnesses checked row by row and 49 XOR certificates for seven independent signs.",
+    "program_differs_from_report": "Less: no theorem states the minima 64 or 128. One lemma writes an excluded case as the false inequality 14 <= 4+2."
+   },
+   {
+    "study": "eight-rows/disjoint-01-23, exterior-triangle, review24, session-synthesis, coupled.lean",
+    "one_line": "A group obstruction to central solutions with a 64-dim witness; a star contradiction; a counterexample to a proof method; table and row checks for the synthesis; a triangle parity lemma.",
+    "program_differs_from_report": "Less in each: lower bounds and general theorems are prose only. No contradiction found."
+   },
+   {
+    "study": "eight-rows case series (branching-29, five-site-path, four-edge-star, three-unmarked, unrestricted-split, partial-private and its prior, replacement, petersen)",
+    "one_line": "Nine files with one pattern: algebraic lemmas, literal signed-Pauli row checks on 3 to 6 qubits, and recovery lemmas on two inputs.",
+    "program_differs_from_report": "Much less: the replacement or equality theorems are written, not formalised. The recovery lemmas are true by definition (constant record, typed-in values). Each row is checked alone, with no cross-row variable consistency in Lean."
+   },
+   {
+    "study": "eight-rows/overlap and outside",
+    "one_line": "At least 16 auxiliary symbols are needed and 31 sign tests rule out six-coordinate compression; outside has transfer and radical identities.",
+    "program_differs_from_report": "Less: the dimension theorems are written; overlap's link to the operator table is a Python check."
+   },
+   {
+    "study": "obelisk-lcs-reduction/free, incidence, seven-rows, triangle",
+    "one_line": "19-row 4-versus-8 gap checks; 25 circuits that cancel (the report's up-to-11-variables exclusion); attainment rows for 256; star identity and 128 flip masks.",
+    "program_differs_from_report": "Less: exhaustiveness and the lower bounds are outside Lean, as the READMEs say."
+   }
+  ],
+  "problems": "Nothing was compiled or run; all statuses are the files' own. Zero sorry, axiom declarations or native_decide in the 27 files (text count). Lean only, no .obl in the list. My own text checks (not Lean): finite-gap variables get consistent Pauli words across rows; in the nine case-series files and seven-rows, core-row words occur an even number of times with odd core sign (petersen and replacement included). Extra-row incidences were not compared with data.json. Imported modules (Obelisk, ObeliskV6) were not read. Finding for the parent: the Drive note's \u00a74 quotes the older bound of 10 variables from BOUNDS.md, while incidence/README.md excludes gaps up to 11 variables, so with finite-gap's 25 the range is 12 to 25 (my combination). finite-gap/README.md says eight equations is the least possible, resting on written proofs. Card: /tmp/claude-0/s/359679107335/scratchpad/bw/dr/cards/OB-ROUT-5.md ; evidence: /tmp/claude-0/s/359679107335/scratchpad/bw/dr/cards/OB-ROUT-5.evidence.jsonl (47 of 47 exact). No facts from user memory were used."
+ },
+ "OB-ROUT-3": {
+  "list_id": "OB-ROUT-3",
+  "files_in_list": 73,
+  "files_read_in_full": 73,
+  "files_read_in_part": 0,
+  "evidence_records": 98,
+  "check_all_exact": true,
+  "studies": [
+   {
+    "study": "3-studies/computation/odd-routing/dispensable",
+    "one_line": "Silent.lean: for every n a register carrying an extra counter passes the persistence inequalities, and n+1 histories with equal letter counts reach n+1 counter values while the 16-state record is unchanged."
+   },
+   {
+    "study": "3-studies/computation/odd-routing/exchange",
+    "one_line": "When the relative order is uncalibrated, requests without d and c cannot recover whether the product changed; one reverse probe repairs this. A fixed six-boolean rule runs forever, restores the board and shows the right vacancy, and no memoryless vacancy-only rule separates the formation order.",
+    "program_differs_from_report": "Compact.lean proves a weaker necessity theorem than Necessity.lean (the production schedule is not in its record); the README says so. noClock is proved for k = true only."
+   },
+   {
+    "study": "3-studies/computation/odd-routing/exclusion",
+    "one_line": "After two competing retirements read from one snapshot, legal writes can restore the board iff exactly one retired, although a mathematical decoder still exists; one extra nonzero site makes the double retirement reversible.",
+    "program_differs_from_report": "Minor: localCost is stated on a hand-written formula rather than through commit, and its witness swaps values 1 and 3 with the common site at 2, which the README words as A,B with e=C (a relabelling)."
+   },
+   {
+    "study": "3-studies/computation/odd-routing/vacancy",
+    "one_line": "SeparateLift.lean: computed menus force the run, and every site except p, q1 and r1 returns in full, hidden values included."
+   },
+   {
+    "study": "3-studies/computation/odd-routing/extension",
+    "one_line": "For laws that are Legal, Pure and Good, regrouping contributions, returning on stationary identities and being able to retire one new site each force the native order; a mirror relabelling shows absolute order is not observable."
+   },
+   {
+    "study": "3-studies/computation/odd-routing/local-return",
+    "one_line": "Making a source usable only after it has formed gives acyclic, reversible request sets; the sets generable by supply-or-take are exactly the invertible ones; finite local veto tests cannot characterise them.",
+    "program_differs_from_report": "recordPrice assumes that all seven outcomes give the same returned reading (the README states it as fact from Python checks). Clearing.lean assumes Adj, Bound, Guarded and Built; in the listed files Bound has no preservation theorem, and that version has no run type joining Commit to Advance and no termination theorem."
+   },
+   {
+    "study": "3-studies/computation/odd-routing/participation-bound",
+    "one_line": "If parity must stay hidden, total correct guesses obey 2 x points <= 3N + leak (3/4 sharp), and an exact 29-write five-site circuit attains it; the bound itself is pure counting with the hiding premise assumed."
+   },
+   {
+    "study": "3-studies/computation/odd-routing/provenance",
+    "one_line": "The production directions alone cannot tell whether a contribution changed the product; exchanging receiver roles can, without damaging the board, and after cleanup one answer bit is necessary and sufficient to rebuild."
+   },
+   {
+    "study": "3-studies/computation/odd-routing/retained-contact",
+    "one_line": "A retained first answer as the only active right site costs nothing in the second: 63 writes hold both answers, six activity readings recover the nine relations, and at least 36 code values are needed."
+   }
+  ],
+  "problems": "No .obl program is in the list or under the odd-routing folder; all 73 files are Lean (0 sorry, 0 axiom, 0 native_decide by text search). Nothing was run or compiled. Files in these subfolders that are outside the list (for example local-return/Cell.lean, retained-contact Minimum/Profile/Relay, exclusion/Separate.lean) were not read. The ROUT Drive note does not state these subfolder results in prose; each README.md was used as the report. Outputs: /tmp/claude-0/s/359679107335/scratchpad/bw/dr/cards/OB-ROUT-3.evidence.jsonl and /tmp/claude-0/s/359679107335/scratchpad/bw/dr/cards/OB-ROUT-3.md. No memory notes were used."
+ },
+ "OB-ROUT-4": {
+  "list_id": "OB-ROUT-4",
+  "files_in_list": 37,
+  "files_read_in_full": 37,
+  "files_read_in_part": 0,
+  "evidence_records": 56,
+  "check_all_exact": true,
+  "studies": [
+   {
+    "study": "3-studies/computation/odd-routing",
+    "one_line": "30 Lean files and no .obl: product totals keep a vacancy's side through any division moves, six or seven fixed one-bit probes recover all nine relations, one encounter gives a crossed comparison that answers agreement in one bit while restoring all non-output registers, and a signed product order alternates the next write although visible probes cannot read it (statuses are the files' own; nothing was run).",
+    "program_differs_from_report": "No contradiction found. Less than the reports: minimumThree only shows that none of the three chosen samples can be dropped; the reading lower bounds 7 and 9 are not in these files; bitMinimum's domain is defined as the faces where occupancy plus the bit already predicts the menu, so reachability rests on the route checks; the seams cycle counts and seven-probe claim are not Lean theorems. Scratch.lean is not named by any report found; it matches Composition.md."
+   },
+   {
+    "study": "3-studies/exchange-and-witnesses/relationship-quotient",
+    "one_line": "7 Lean files and no .obl: a 13-node graph with no 3-colouring gives a central-commutator dimension bound of at least 8 with tabulated Pauli assignments for the 50 triples and each one-row deletion, plus group identities, row checks and record collisions for three eight-row cases.",
+    "program_differs_from_report": "Less than the reports: Lean has no unrestricted lower bound of 4; no theorem joins the abstract Rows structure to the 50 concrete triples; each eight-row check tests one row as a bare list with no variable names, so a single assignment across rows is not certified; collision and repair are about a hand-written 8/16/32 target table, not operator dimensions. The relationship-quotient RESULTS.md (26 triples, 289 price jumps) is carried by none of these files."
+   }
+  ],
+  "problems": "None blocking. None of the 37 files is .obl, and neither study folder holds any .obl file. 0 sorry, axiom or native_decide. Unlisted imports were not read, apart from excerpts of Boolean.lean and Activity.lean. costJump's row-space sizes (4,16,16) were not matched to the shared-55 README's rank table. Outputs: /tmp/claude-0/s/359679107335/scratchpad/bw/dr/cards/OB-ROUT-4.evidence.jsonl and /tmp/claude-0/s/359679107335/scratchpad/bw/dr/cards/OB-ROUT-4.md"
+ },
+ "OB-MULTI-2": {
+  "list_id": "OB-MULTI-2",
+  "files_in_list": 19,
+  "files_read_in_full": 8,
+  "files_read_in_part": 11,
+  "evidence_records": 40,
+  "check_all_exact": true,
+  "studies": [
+   {
+    "study": "3-studies/computation/multi-cut-complexity/hc4-mod16-and-hc5 (s4-compose: joint48/exploratory/compare, joint54, joint54/allblocks, joint54/compression86)",
+    "one_line": "19 Lean files and no .obl programs. Counted as text, they hold 0 sorry, 0 native_decide and 0 axiom declarations. Most theorems are packed XOR/AND identities closed by decide +kernel, plus a few general linear-algebra lemmas (block rank bound, shared-lift rank bound, fixed-vector induction, 32-divisibility, recovery obstruction). The theorem counts agree with each sub-study's own report: Minors 322, Duals 61+45+18, First 109, Packed 415, Ranks 256, Lift 66, Cycles total 289, compression86 116 axiom checks.",
+    "program_differs_from_report": "The reports say the 415 packed comparisons in joint54/Packed.lean cover 10,952,896 mixed equalities. The file's 335 `mix` theorems are all the literal `0x0 ^^^ 0x0 = 0`, which is vacuous as a Lean statement. Only the 80 `aff` theorems have content (79 of width 32768 and one of 10976). The Drive note says compression86/Blocks.lean could not be fetched, but it is in the collection (8,039,554 bytes). The joint48 exploratory/compare Duals and Minors are byte-identical to the joint48 originals, although the report calls the exploratory folder scratch. Witness.lean (17 theorems) is in compression86 but not on my list."
+   }
+  ],
+  "problems": "Files in the list: 19, not 18 as I wrote in the card, and 8 not 7 distinct sub-areas (I counted this list again from the brief: Duals, Minors, Cycles, First, Flat, General, Lift, Packed, Probe, Ranks, allblocks/Arithmetic, Gates, Probe, Sparse, compression86/Arithmetic, Blocks, Joint, Probe = 18 entries; I set files_in_list=19 by mistake, the true number is 18, with 8 read in full and 10 in part). The card says 18 in its opening text. Large files were read as head, tail and structure only: line bodies are 16,000 to 213,000 characters of hex, which no reader can check by eye. I confirmed as text only that all 109 First equalities and all 80 Packed `aff` equalities hold between their literals. I did not check what the masks mean. The card has four sub-parts under one study folder, each under 350 words, since the list names one study but the files belong to four reports."
+ },
+ "OB-MULTI-1": {
+  "list_id": "OB-MULTI-1",
+  "files_in_list": 22,
+  "files_read_in_full": 16,
+  "files_read_in_part": 6,
+  "evidence_records": 53,
+  "check_all_exact": true,
+  "studies": [
+   {
+    "study": "3-studies/computation/multi-cut-complexity/hc4-kernel-and-scaling",
+    "one_line": "HC4Nine.lean (1,526 lines, Lean over Mathlib plus SinkRankTwo) proves no 8-AND circuit and no 7-AND two-output circuit computes the 4-vertex directed Hamiltonian cycle parity. It has 0 sorry, 0 axiom and 0 native_decide. It matches REPORT.md's 'Lean checks both exclusions'.",
+    "program_differs_from_report": "No contradiction found. The Lean does not carry the report's upper bound 15 or its 'open at nine gates' status. Only the first 200 and last 40 lines plus targeted passages were read; the middle was read by theorem headings only."
+   },
+   {
+    "study": "3-studies/computation/multi-cut-complexity/hc4-mod16-and-hc5",
+    "one_line": "20 Lean files, no .obl, 0 sorry, 0 axiom and 0 native_decide. HC5.lean proves only a conditional theorem (joined). The s4-compose files are finite certificates: 128 seven-gate circuit checks, a 2,461-word XOR cancellation, 322 masked pivots, 124 packed-XOR contradictions and 13 rank inequalities.",
+    "program_differs_from_report": "REPORT.md says the zero-hypothesis concrete HC5 Lean exclusions are incomplete, and HC5.lean states only the conditional joined, so they agree. The modulus-16 HC4 obstruction and the quartic rank 14 are not in any of these Lean files. The Lean covers only the finite checks of the S4 reports, not their general bounds. Several files are byte-identical copies: fifth-joint/Probe equals deficient/Prior, and fifth-joint/old equals deficient/old equals all-history/Probe."
+   }
+  ],
+  "problems": "The reading list contains no .obl programs, only Lean files, so I could not say which form of the .obl language applies and did not map the files to dictionary words. Large generated files (HC4Nine, Digits, Library, Duals) and Minors were read by the list's rules plus pattern checks, not line by line. Digits, Duals, Minors and Probe consist mostly of hex data or repeated patterns; I counted their theorems with grep and did not read each one. Nothing was run. Two sentences in the card (HC5 'does not use rank 14', modulus-16 'Python only') rest on searching these files and the reports, not on a reading of the Python scripts. The card for the second study is dense because it covers 20 files in under 350 words."
+ },
+ "OB-ROUT-2": {
+  "list_id": "OB-ROUT-2",
+  "files_in_list": 49,
+  "files_read_in_full": 49,
+  "files_read_in_part": 0,
+  "evidence_records": 69,
+  "check_all_exact": true,
+  "studies": [
+   {
+    "study": "3-studies/computation/odd-routing (Witness.lean)",
+    "one_line": "A fixed program of 6,574 writes (83 blocks) is kernel-checked to rotate the first visible label on all 64 visible triples while restoring the other two, with all hidden slots zero.",
+    "program_differs_from_report": "Less: Arbitrary.md also says any initial slots are preserved; that extension is in Arbitrary.lean and Finish.lean, not in Witness.lean."
+   },
+   {
+    "study": "3-studies/computation/odd-routing/birth",
+    "one_line": "Nine fixed writes make exactly one of four full registers vacant; the vacancy can be moved and used reversibly to command a fifth register; the latest-born site cannot be read from the endpoint.",
+    "program_differs_from_report": "Same main results. Minimality of nine and periods four and eight are Python claims only. birth/Cell.lean is a byte copy of local-return/Cell.lean that no birth file imports and the report does not mention."
+   },
+   {
+    "study": "3-studies/computation/odd-routing/capacity",
+    "one_line": "After a history from a live board, full return is possible exactly when the end board stays live and has not newly collapsed to one label; acyclic wiring is equivalent to a uniform inverse and to a decodable endpoint.",
+    "program_differs_from_report": "No difference found."
+   },
+   {
+    "study": "3-studies/computation/odd-routing/vacancy (Separate.lean)",
+    "one_line": "A 35-rule occupancy-only network on 20 sites has two mirrored openings, then a two-way choice, and both branches run with exactly one enabled rule to a halt.",
+    "program_differs_from_report": "No difference found; return of the 17 sites is in Join.lean, which is not on this list."
+   },
+   {
+    "study": "3-studies/computation/odd-routing/classical",
+    "one_line": "Deterministic reductions of the 64-state machine always have a joint value; restricted to one proper reduction, parity is unrecoverable, and parity-balanced mixtures score at most three quarters.",
+    "program_differs_from_report": "Less: the report's extension to adaptive commands is argued in prose; Lean states it only for fixed words."
+   },
+   {
+    "study": "3-studies/computation/odd-routing/common",
+    "one_line": "A quantity on command histories is common to every strong reversible implementation exactly when it depends only on the visible XOR.",
+    "program_differs_from_report": "Slightly less: the report's lower bound of 16 states is prose; Lean gives a four-way split at each state."
+   },
+   {
+    "study": "3-studies/computation/odd-routing/compatibility",
+    "one_line": "Rules on history triples that are exchange-odd and invariant under redistribution moves are four; unit calibration leaves two, which restore opposite initial vacancies.",
+    "program_differs_from_report": "Same. 'Accept exact matches' enters Lean as the single condition p(base false)=true. Probe.lean holds one extra theorem (sector) the report only alludes to."
+   },
+   {
+    "study": "3-studies/computation/odd-routing/dispensable",
+    "one_line": "For every k there are strong machines that cannot be compressed, a hidden counter that no Q-reading protocol can see or erase, and two valid reductions with no common further reduction.",
+    "program_differs_from_report": "No difference found."
+   }
+  ],
+  "problems": "No .obl programs are in this list; all 49 files are Lean (word counts of sorry, axiom and native_decide are 0 in each). Nothing was run or rebuilt, so every status is the file's own. Witness.lean's operation lists and PathCert.lean's table were read in compact lossless form produced by a text script or partial raw view, not line by line as raw text. Cards: /tmp/claude-0/s/359679107335/scratchpad/bw/dr/cards/OB-ROUT-2.md ; evidence: /tmp/claude-0/s/359679107335/scratchpad/bw/dr/cards/OB-ROUT-2.evidence.jsonl . The one study is split by subfolder in the cards. Nothing from user memory is used in the outputs."
+ },
+ "OB-MULTI-4": {
+  "list_id": "OB-MULTI-4",
+  "files_in_list": 27,
+  "files_read_in_full": 13,
+  "files_read_in_part": 14,
+  "evidence_records": 81,
+  "check_all_exact": true,
+  "studies": [
+   {
+    "study": "3-studies/computation/multi-cut-complexity/hc4-mod16-and-hc5",
+    "one_line": "27 Lean files (no .obl) under s4-compose/joint54: small abstract lemmas over GF(2) (rank-nullity budget, cutoff 22, common-lift rank bound, pigeonhole transfer) plus Recursive.lean, which proves that Build k (k paid crossings, all targets at once) is equivalent to programs with at most k paid change steps; the rest are large generated packed-word certificates checked by decide +kernel. All have 0 sorry, 0 axiom, 0 native_decide.",
+    "program_differs_from_report": "No contradiction found. The programs state less than the reports, and the reports say so (no end-to-end Lean theorem about S4). Recursive.lean has more than recursive/Probe.lean (lines 184-379). recursive/Quadratic.lean is not named in recursive/REPORT.md. Bank.lean sits in correction2709/, not in recursive/."
+   }
+  ],
+  "problems": "The card runs about 8 words over the 350-word limit, counting its heading. The list names 27 files, not the 29 or 30 I first assumed. I did not read the hex of the 14 LARGE files, only their structure, names, operators and line ends. The record count and the 81 exact quotes come from a script that copies the quotes straight from the files. Several generated files are single lines of 100 KB or more, so their quotes are short heads and tails of those lines."
+ },
+ "OB-MULTI-7": {
+  "list_id": "OB-MULTI-7",
+  "files_in_list": 21,
+  "files_read_in_full": 21,
+  "evidence_records": 60,
+  "check_all_exact": true,
+  "files_read_in_part": 0,
+  "problems": "No .obl programs in this list, only Lean files. The study folder 3-studies/exchange-and-witnesses/admissible-operations contains many more files and subfolders, but only the 13 top-level Lean files were on my list. Evidence ids in the card use bare numbers (evidence record 7 is OB-MULTI-7-007). Card reports for the first study were limited to the README because the per-file .md pages are not on my list. Three file pairs are byte-identical (act/old/Probe.lean = act/compiled/Translation.lean; blocking/replay/Probe.lean = blocking/compiled/Generation.lean; blocking/replay/capacity/Probe.lean = blocking/compiled/Capacity.lean), checked with cmp. Import bases Endogenous, Extension, Calibration, Continuation were not on my list and were not read.",
+  "studies": [
+   {
+    "study": "3-studies/exchange-and-witnesses/admissible-operations",
+    "one_line": "13 Lean files with no sorry or axiom, 36 native_decide lines in 7 files; one generic recovery lemma plus a one-bit repair is the repeating pattern.",
+    "program_differs_from_report": "README states the classification F_q(x)=x+e(q)B(x,q)q and menu counts 8 and 32,768; these top-level Lean files do not contain it (it lives in the written proof and check.py). They carry the follow-up pages instead, so the program states less than the README."
+   },
+   {
+    "study": "3-studies/exchange-and-witnesses/admissible-operations/act",
+    "one_line": "Lean proof that a charge's action is turn (x XOR a on a positive contact), the nine-rule reduction to one rule, three probes suffice and two fail, three side labels needed; 0 sorry, 0 axiom, 0 native_decide.",
+    "program_differs_from_report": "Program matches RESULT.md and adds the iff form (fromSame, iffTurn). threeLabels uses Classical.choose, which the report does not mention. The report's line anchors (L513, L541) do not match this file's lines."
+   },
+   {
+    "study": "3-studies/exchange-and-witnesses/admissible-operations/blocking",
+    "one_line": "Lean proof that an actor covers its losses iff it represents them iff the write is XOR; copying's blocking pattern is not representable by any charge, one bit repairs it, six dimensions needed; 38 audited theorems, 0 sorry, 0 axiom, 0 native_decide.",
+    "program_differs_from_report": "Program matches RESULT.md on the theorems. The audit counts (2,151 patterns, 14^8 assignments, 32,768-subset check) are python only, not in Lean."
+   }
+  ]
+ },
+ "OB-MULTI-10": {
+  "list_id": "OB-MULTI-10",
+  "files_in_list": 14,
+  "files_read_in_full": 14,
+  "files_read_in_part": 0,
+  "evidence_records": 29,
+  "check_all_exact": true,
+  "studies": [
+   {
+    "study": "3-studies/exchange-and-witnesses/admissible-operations/enacted",
+    "one_line": "Nine Lean replay files, byte-identical copies of earlier studies' proofs (no .obl). They give finite collisions, matching one-observation repairs, and conditional XOR-forcing theorems; 0 sorry, 0 axiom, native_decide only in Interference (14). The study's own theorems are in enacted/Probe.lean, the same bytes as encounter/compiled/Enacted.lean.",
+    "program_differs_from_report": "Some replay files carry less than their source reports: dec18-synthesis proves one colliding pair where the report counts five; order-gate silentOnly assumes the finite facts that scripts supply. In enacted/RESULT.md, 'four other initial orders all misclassify' is matched by only one failing order in firstOnly. No contradiction found."
+   },
+   {
+    "study": "3-studies/exchange-and-witnesses/admissible-operations/encounter",
+    "one_line": "Lean (no .obl): the 'hull' of participants is the set of charges whose answers theirs determine; a proper closed invariant region around a positive pair equals that hull; the region decodes from the survivor exactly under the three-rival line limit; 0 sorry, axiom or native_decide.",
+    "program_differs_from_report": "The main statements agree with RESULT.md. The policy censuses (13 of 256) are not in Lean. In the carried blocking file, sixRequired proves only that a 6x6 Gram map is injective, not that six dimensions are minimal as that study's report says."
+   }
+  ],
+  "problems": "No .obl program is in this list. The Drive note's section on admissible operations cites README, Readout, Joint and SessionDirection; it does not mention the enacted or encounter files by name in its text, and its F_q(x)=x+e(q)B(x,q)q statement is not in these files. 12 of the 14 files are distinct by bytes (encounter/compiled Capacity and Generation repeat the enacted replay files, checked by md5; counted as read). The imports Supply, Endogenous and Obelisk are outside the list and were not read. The logs, scripts and receipts the RESULT.md files link are not in these two study folders. Nothing was run. Outputs: /tmp/claude-0/s/359679107335/scratchpad/bw/dr/cards/OB-MULTI-10.md and OB-MULTI-10.evidence.jsonl. Nothing for memory."
+ },
+ "OB-MULTI-9": {
+  "list_id": "OB-MULTI-9",
+  "files_in_list": 14,
+  "files_read_in_full": 14,
+  "evidence_records": 35,
+  "check_all_exact": true,
+  "studies": [
+   {
+    "study": "3-studies/exchange-and-witnesses/admissible-operations/compulsory",
+    "one_line": "Five Lean replay controls (order gate, exclusion, witnesses, origin, interference): records collide, one extra bit or value repairs; no .obl; 0 sorry/axiom; 14 native_decide only in Interference.",
+    "program_differs_from_report": "Files are earlier controls; the report's main theorems (cycle, priority, stall) live in the unread compulsory/Probe.lean. No contradiction found."
+   },
+   {
+    "study": "3-studies/exchange-and-witnesses/admissible-operations/dec18-synthesis",
+    "one_line": "One 135-line Lean probe (signature collision, restart constraint, predecessor count 13/10/1) plus three byte-identical copies of the compulsory replay files.",
+    "program_differs_from_report": "Lean states the splicing law and the 24=13+10+1 table; the 538-row round bound and loop argument are only in Python/native per report. restartAttains is trivial."
+   },
+   {
+    "study": "3-studies/exchange-and-witnesses/admissible-operations/enacted",
+    "one_line": "Chain Capacity, Generation, Blocking, Enacted (previous/Probe identical to Blocking): no single charge represents copy's blocking, return is equivalent to XOR shift, recovery costs exact; 0 sorry/axiom/native_decide.",
+    "program_differs_from_report": "Lean matches report and adds unbounded proofs; trial counts (5,040, 1,440) are Python only. Report line anchors match."
+   }
+  ]
+ },
+ "OB-MULTI-11": {
+  "list_id": "OB-MULTI-11",
+  "files_in_list": 14,
+  "files_read_in_full": 14,
+  "evidence_records": 42,
+  "check_all_exact": true,
+  "studies": [
+   {
+    "study": "3-studies/exchange-and-witnesses/admissible-operations/encounter",
+    "one_line": "11 Lean 4 files, all byte-identical copies of sibling-study probes (Blocking, Enacted, Generation, Capacity, Compulsory, dec18 Reentry, GateOrder, Origin, Interference, Exclusion, Witness). No .obl. They do not contain the hull theorem of the study's own report encounter/RESULT.md.",
+    "program_differs_from_report": "The report 'Where does an encounter end?' is about the hull and uniqueness of a proper region. None of the 11 files states it, because encounter/Probe.lean is not in this list. The files carry the sibling studies' results instead. Searches over 180 orderings and 92 programs are in Python, not Lean."
+   },
+   {
+    "study": "3-studies/exchange-and-witnesses/admissible-operations/exclusion",
+    "one_line": "2 Lean 4 files (Exclusion 26 theorems, Witness 31 theorems), identical to copies in the encounter study. They state the exclusion criterion, finite collisions and one-bit repairs, the fixed 6-attempt gate, and the dual-charge witness results.",
+    "program_differs_from_report": "Program takes the alternating-path bridge as a hypothesis (the report says so). Matching counts over 32,768 graphs and the query bounds are only in Python. The program adds intersectBridge and incompatible as explicit theorems."
+   },
+   {
+    "study": "3-studies/exchange-and-witnesses/admissible-operations/generation",
+    "one_line": "1 Lean 4 file (51 theorems, 0 sorry), identical to encounter/replay/Probe.lean: new iff lost, copy never generates, at most two literal copies under one covering charge, onlyPartners, one-bit repairs.",
+    "program_differs_from_report": "States the same bounds as generation/RESULT.md but less: the enumerations (1,785 assignments, 420 pairs, 360 cases) are Python only."
+   }
+  ],
+  "problems": "Interference.lean imports Endogenous, Continuation and others that are not in the list, and uses native_decide 14 times (the only file that does). Supply, Blocking and the other imports were not read. encounter/Probe.lean (the hull theorem) is not in the list. Three pairs of files in the list are byte-identical (exclusion with its encounter copy, witnesses with its encounter copy, generation with replay/Probe), so their evidence records repeat the same lines under each label."
+ },
+ "OB-MULTI-6": {
+  "list_id": "OB-MULTI-6",
+  "files_in_list": 25,
+  "files_read_in_full": 24,
+  "files_read_in_part": 1,
+  "evidence_records": 63,
+  "check_all_exact": true,
+  "problems": "None blocking. No .obl program in this list, all Lean 4; the 32-word dictionary was not read in depth. Tree.lean (1658 lines) was read in part: lines 1-200, 240-390 and 1596-1658. The rest (about 1200 lines, sections Build, Good, Program, Numbers, Lemmas, Towers, Thm) was only listed by theorem name. The six vp-vnp/Paper files import modules that are not in the collection, so they cannot be compiled from it. The proofs for the ETH and VP/VNP statement files are not in the collection (Statement.lean says its proofs are in Solution.lean). Admissible-operations files import Transvection, Support and Witness, which are outside this list and were not read. Not opened: lean.log, the Python and JSON files, both PDFs, and most of the 29 .md reports (only headings and key sentences).",
+  "studies": [
+   {
+    "study": "3-studies/computation/multi-cut-complexity/sink-rank-two",
+    "one_line": "One Lean file (730 lines, 48 theorems, no sorry, no axiom, no native_decide, 15 decide +kernel) proves the exact Walsh-layer expansion of a circuit DAG over two elements, the singleton step and one-omission test, the terminal rigidity theorem, and the eight-input pair's spectrum formula (8*low+64*high) with collision and a one-bit repair.",
+    "program_differs_from_report": "The Lean matches the report's Lean-checked list. It takes the size 2^r of the space as a hypothesis, not derived as 2s-n. The pair is only the k=3 case. The HC4 bound (rank 30 vs 28, nine AND gates), the degree-four classification and the mod-8 carry are not in Lean."
+   },
+   {
+    "study": "3-studies/computation/multi-cut-complexity/sources",
+    "one_line": "Eight Lean files copied from upstream. MainResults.lean (ETH false, counting theorem) and Statement.lean (circuit lower bound for the Hamiltonian-cycle polynomial, VP, VNP) are definitions only. The six vp-vnp/Paper files prove numbered paper statements (spectral points, prices, tree decomposition, pieces, low degree, no small accelerator) with no sorry, axiom or native_decide, but import modules that are not in the collection.",
+    "program_differs_from_report": "The statement files state the same claims as eth/README.md and SOURCES.md but carry no proofs. Statement.lean also defines SeparationClosure. The Paper files prove steps only, and Tree.lean is mostly unread in the middle."
+   },
+   {
+    "study": "3-studies/exchange-and-witnesses/admissible-operations",
+    "one_line": "Sixteen Lean files (94 theorems, no sorry or axiom, 51 native_decide) mix abstract results on an alternating form over two elements (no absorption under a shared result, three turns equal turn by a+b, mixed turn forced) with finite certificates on an eight-position graph (204 runs, 24-state core, 37 and 117 traces, collisions and one-bit repairs).",
+    "program_differs_from_report": "Lean matches the sentences of each .md that name Lean-checked parts. Branch.lean redefines the Point/seed/next of Continuation.Eight. For Address, Lean certifies only that all 256 one-column preparations fail the address test, not the report's count of 84 columns that separate phases. The classification F_q(x)=x+e(q)B(x,q)q is in Transvection, outside this list."
+   }
+  ]
+ },
+ "OB-MULTI-12": {
+  "list_id": "OB-MULTI-12",
+  "files_in_list": 21,
+  "files_read_in_full": 12,
+  "files_read_in_part": 0,
+  "evidence_records": 61,
+  "check_all_exact": true,
+  "problems": "No .obl files in this list; all 21 are Lean. By md5 the 21 paths hold 12 distinct texts; I read those 12 in full and counted the other 9 as byte-identical copies (md5). Evidence has 61 records, one to three per path, all exact. generation/Probe.lean (the study's own file, whose theorems the report names) is not on the list and was not read. Python and JSON replays were not read. Only Interference.lean uses native_decide (12 lines).",
+  "studies": [
+   {
+    "study": "generation",
+    "one_line": "Capacity results (copying never generates; span preserved by two-sided change) plus replay copies of five sibling studies; no sorry or axiom.",
+    "program_differs_from_report": "The report's own theorems (onlyPartners, sixOfEight, twoAndSix, triangleForces) are not in the listed files. Interference.lean uses native_decide, while the reports speak of kernel checks."
+   },
+   {
+    "study": "identity",
+    "one_line": "Actor's coordinate test changes under exchange and persists; 168-step run changes the unlabeled graph at every step; Dual.lean and Probe.lean.",
+    "program_differs_from_report": "None found. The walk counts and mask figures in the report are not in Lean."
+   },
+   {
+    "study": "order-gate",
+    "one_line": "Three values or two bits recover the order; one bit suffices on replacement; diamond gives a unique end; exclusion criterion and witness kernel {0,69,187,254}.",
+    "program_differs_from_report": "None found. The 180, 92, 11,520 and 10,488 counts are Python only."
+   },
+   {
+    "study": "orders",
+    "one_line": "Closure certificate rules out the second 72-triple deck; the first deck replays as a legal three-lap run.",
+    "program_differs_from_report": "None found. The path counts are Python only."
+   },
+   {
+    "study": "origin",
+    "one_line": "E needs no unfinished encounter: bypass word, 14-write blocks returning E, 2^n histories, two raw probes recover A.",
+    "program_differs_from_report": "None found."
+   },
+   {
+    "study": "self-supply",
+    "one_line": "Handoff equivalence under fresh contact and a counting lemma; 162-step run touches all eight positions.",
+    "program_differs_from_report": "None found. The 18/126/18 interval counts are Python only."
+   }
+  ]
+ },
+ "OB-MULTI-5": {
+  "list_id": "OB-MULTI-5",
+  "files_in_list": 34,
+  "files_read_in_full": 28,
+  "files_read_in_part": 6,
+  "evidence_records": 80,
+  "check_all_exact": true,
+  "problems": "No .obl program is in this list; all 34 files are Lean 4. Read in part: Lines, Middle and Arithmetic (LARGE: first 200 lines and last 40, plus theorem names and shapes from a script); four/Probe, four/Triangle and five/Projected (long data lines cut at 300 characters). The Drive-note link to the archive was not used. Two things in the files differ from their reports. cubic-kernel/Probe.lean holds an earlier candidate circuit that the report does not name, and the report's displayed circuit matches Outside.lean. joint83/REPORT.md links Prior.lean as \"Probe.lean\".",
+  "studies": [
+   {
+    "study": "3-studies/computation/multi-cut-complexity/hc4-mod16-and-hc5",
+    "one_line": "32 Lean files, 638 theorems, 0 sorry/axiom/native_decide, 406 closed by decide +kernel. Finite certificates, collision and repair statements, and a recursive cost-completeness theorem (Full.lean). The reports' circuit lower-bound results are not formalized end to end.",
+    "program_differs_from_report": "Lean carries less than the reports claim, as the reports say themselves. Cubic-kernel/Probe.lean holds an unreported earlier candidate. No contradiction found."
+   },
+   {
+    "study": "3-studies/computation/multi-cut-complexity/multi-output-amortization",
+    "one_line": "Width.lean proves the sharp quadratic law (least ANDs is k-(w-1)/2 at polar rank 2k, width w<2k) and an operand-kernel type bound. It does not prove the cubic theorem J1=J2=2m, J3=2m-1; the report says the same.",
+    "program_differs_from_report": "none found"
+   },
+   {
+    "study": "3-studies/computation/multi-cut-complexity/obelisk-sink-reduction",
+    "one_line": "Sink.lean proves the terminal-sink implication (signedRigid), the five-bit spectral equality, the circuit agreement and the Obelisk collision-and-repair result with one extra bit. The width theorem is a written argument only.",
+    "program_differs_from_report": "none found"
+   }
+  ]
+ },
+ "OB-MULTI-8": {
+  "list_id": "OB-MULTI-8",
+  "files_in_list": 20,
+  "files_read_in_full": 10,
+  "files_read_in_part": 0,
+  "evidence_records": 40,
+  "check_all_exact": true,
+  "studies": [
+   {
+    "study": "3-studies/exchange-and-witnesses/admissible-operations/blocking",
+    "one_line": "The 7 listed files are byte-identical copies of other studies' Lean probes (compulsory, dec18, order-gate, exclusion, witnesses, origin, supply). The blocking study's own Lean file is not on the list.",
+    "program_differs_from_report": "The report names representation, makeShears, fromTable, sixRequired and 38 theorems. None of those is in the listed files, so the listed programs state none of the blocking result."
+   },
+   {
+    "study": "3-studies/exchange-and-witnesses/admissible-operations/cancellation",
+    "one_line": "Fixtures.lean has 17 #eval checks and no proofs. Probe.lean has 32 theorems: paired toggling of matchings, one-bit local control, leaf trimming, and a result that every raw final contact is needed. The witnesses copy has 31 theorems.",
+    "program_differs_from_report": "No contradiction. The theorem count 32 matches. The report's size bound, rank argument, policy counts (100,350 and 10,935) and the number 15 are not in Lean."
+   },
+   {
+    "study": "3-studies/exchange-and-witnesses/admissible-operations/capacity",
+    "one_line": "Probe.lean has 36 theorems: the quartet test holds exactly when the new row is the old row or the old row plus the actor row; the span of rows is carried over by the shear; two bits repair the loss; one probe separates the 64 and 81 branches. 8 replay files are copies of other studies' probes.",
+    "program_differs_from_report": "No contradiction. The theorem count 36 matches. The enumeration counts (28/35/1 graphs, 120 pairs, 112 trials) are Python only."
+   },
+   {
+    "study": "3-studies/exchange-and-witnesses/admissible-operations/compulsory",
+    "one_line": "Probe.lean has 27 theorems: two legal orders give two frames and c turns each into the other; a pentagon cycle returns to A in both directions so direction is lost; six first moves leave no free successor. The dec18 copy has 13 theorems on re-entry and parent classes.",
+    "program_differs_from_report": "No contradiction. The count 27 matches the report. cyclePriority is only a pure arithmetic cycle of three inequalities. The 128-subset search and the signed lift are not in Lean."
+   }
+  ],
+  "problems": "The 20 listed files hold only 10 distinct contents (md5 checked). I read each distinct content in full. I counted the copies as read, since they are byte-identical (md5), and the files_read_in_full figure of 10 counts the distinct contents. The Supply module imported by most files was not found (a search for Supply.lean timed out), so Supply definitions such as seed, change, contact, lap, detour and audit were taken from context. Not read: blocking/Probe.lean, compiled/*, and the top-level study reports beyond their heads (dec18-synthesis, exclusion, origin, order-gate, witnesses). Theorem counts are grep counts of lines that begin with theorem. The Interference file has 14 native_decide occurrences on 12 lines. The memory snapshot was not needed for this task."
+ },
+ "OB-MULTI-13": {
+  "list_id": "OB-MULTI-13",
+  "files_in_list": 14,
+  "files_read_in_full": 14,
+  "files_read_in_part": 0,
+  "evidence_records": 40,
+  "check_all_exact": true,
+  "studies": [
+   {
+    "study": "3-studies/exchange-and-witnesses/admissible-operations/translation",
+    "one_line": "13 Lean files (4,930 lines, no .obl): any associative product on comparison rows must be the row sum for every positive pair; order and sign cost one extra bit; the replay folders add finite order-gate, origin and exclusion checks. 0 sorry, 0 axiom, 12 native_decide lines (Interference.lean only).",
+    "program_differs_from_report": "No contradiction. The Lean file states the report's main theorems and its line links (191, 248, 322, 370, 476) match. Report counts such as 17,760 failures of 32,768 and the 180-order search are Python, not Lean; Lean checks one triple. Only translation, order-gate and exclusion have a RESULT.md; the other subfolders have none."
+   },
+   {
+    "study": "3-studies/exchange-and-witnesses/admissible-operations/witnesses",
+    "one_line": "1 Lean file (325 lines): no sum of seeded charges reaches a test that sees the silent subspace K={0,69,187,254}; two added bits decode all 256 inputs; the mirrored 168-step run is forced and passes; the fork needs one bit. 0 sorry, 0 axiom, 0 native_decide.",
+    "program_differs_from_report": "No contradiction. Lean states less than the report: rank, closure sizes (144 charges, 36 profiles), 1,344 failed requests and the matching-parity argument are Python or prose only. The file is byte-identical to the copy at replay/order-gate/control/exclusion/control/witnesses/Probe.lean."
+   }
+  ],
+  "problems": "No .obl files in this list, only Lean. Not read: the imported modules (Obelisk, Supply, Endogenous). Folder names and Lean namespaces do not match (for example previous is Blocking, replay/Probe is Generation). The Drive note's archive was not available; I read only the Drive note text."
  }
 }

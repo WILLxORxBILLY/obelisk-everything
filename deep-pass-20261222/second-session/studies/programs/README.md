@@ -6,8 +6,8 @@ Until 23 December the readers of the studies read the reports of each study. The
 
 ## What is here
 
-- `OB-*.md` (35 cards so far): the program files and Lean files that the notes of the live Drive name as exact sources. 774 files in the lists; 1172 quotes.
-- `PG-*.md` (73 cards): every other program file of the collection, by distinct content. 2875 files in the lists (2347 read in full, 528 in part: long typed-in columns and generated files were read at the head and the tail and counted by script); 3281 quotes.
+- `OB-*.md` (53 cards): the program files and Lean files that fourteen notes of the live Drive name as exact sources. 1,247 files in the lists (558 program files and 575 Lean files by distinct content); 2,132 quotes.
+- `PG-*.md` (73 cards): every other program file of the collection, by distinct content (2,849 files). With the `OB` cards, every program file of the collection has been through one reader. 2875 files in the lists (2347 read in full, 528 in part: long typed-in columns and generated files were read at the head and the tail and counted by script); 3281 quotes.
 - `evidence/`: the quotes of each card, one JSON line each. All are exact by script (`../../tools/bw_check.py`).
 - `lists/`: the reading list of each card.
 - `PROGRAMS-A.md`, `PROGRAMS-B.md`, `PROGRAMS-C.md`: first tables of programs against reports, before the checkers corrected them. The corrected table is part 1 of `../../PROGRAMS.md`.
@@ -18,7 +18,7 @@ The brief is `../../briefs/OBL-READ-BRIEF.md`. For each study a card says: what 
 
 ## What the cards found, in short
 
-`../../PROGRAMS.md` has the table. For the studies that the Drive notes name: in most studies the program files and Lean files state less than the report. Finite tables, upper bounds and single steps stand in the files. The lower bound, the minimum, the classification or the general theorem often stands in prose alone. In about a quarter of the studies some judgment is empty (it cannot fail) or typed in (it checks typed columns, not how they were computed).
+`../../PROGRAMS.md` has the table. For the studies that the first twelve Drive notes name (113 rows): in most studies the program files and Lean files state less than the report. Finite tables, upper bounds and single steps stand in the files. The lower bound, the minimum, the classification or the general theorem often stands in prose alone. In about a quarter of the studies some judgment is empty (it cannot fail) or typed in (it checks typed columns, not how they were computed).
 
 ## Limits
 

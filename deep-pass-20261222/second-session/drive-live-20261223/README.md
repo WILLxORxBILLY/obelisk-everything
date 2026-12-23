@@ -69,7 +69,13 @@ An hourly check of the folder is set in this session. It lists what is new, read
 - The counts that a note says it replayed are the note's own account.
 - A checksum that is equal shows that the bytes are equal. It does not show that a reader read the file: see `../studies/programs/` for what was read.
 
-### Still later (19:52 to 20:53 UTC)
+### Still later (19:52 to 21:16 UTC)
 
-Three more notes came while the work above went on: `RECURSIVE-MEMORY-AND-OBSERVATION.md` (19:52 UTC), `MULTI-CUT-COMPLEXITY-AND-ADMISSION.md` (20:24 UTC) and `ROUTING-AND-RELATIONAL-QUOTIENT.md` (20:52 UTC), each with an archive. `FILES.tsv` and `MEMBERS.tsv` hold them. The first is folded into version 5 of the thread in full, like the others. The archive of the second has 11,947,981 bytes, which is over the limit of 10 MB of the connector: it was not downloaded. Its note was read, and the study folders that the note names are in the repository. The counts in the text above are as of 19:40 UTC: with these three notes the folder holds 56 items that were made after the copy was taken (40 small files that were downloaded, one archive over the limit, and the 15 parts).
+Four more notes came while the work above went on, each with an archive. `FILES.tsv` and `MEMBERS.tsv` hold them.
+
+- `RECURSIVE-MEMORY-AND-OBSERVATION.md` (19:52 UTC), `MULTI-CUT-COMPLEXITY-AND-ADMISSION.md` (20:24 UTC) and `ROUTING-AND-RELATIONAL-QUOTIENT.md` (20:52 UTC) are folded into version 5 of the thread like the others: a writer and a checker for each, and readers for their program files and Lean files.
+- The archive of the note of 20:24 UTC has 11,947,981 bytes. That is over the limit of 10 MB of the connector, so it was not downloaded. Its note was read. The study folders that the note names are in the repository, and the readers read their Lean files there. The note names two Lean files that the recovery could not fetch; both are in the repository.
+- `PUBLIC-RECORD-AND-INVARIANT-RECOVERY.md` (21:15 UTC) and its archive were seen in the listing of 21:40 UTC. They are not downloaded and not read in version 5. The hourly check takes them next.
+- The counts in the text above are as of 19:40 UTC. Now the folder holds 58 items that were made after the copy was taken: 43 small files and the 15 parts. 40 of the 43 were downloaded and read.
+- The newest map of sources that this session holds is in the archive of 20:52 UTC. It counts 7,363 path references, with 5,648 distinct checksums, as unmatched in the custody that the recovery examined. All 5,648 are in this repository, by checksum. The 28 that are not here are the same 28 as before.
 
