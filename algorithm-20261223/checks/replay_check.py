@@ -372,4 +372,29 @@ cyc=survivor[0][O(1,0)]==Dd(1,2) and survivor[0][Dd(1,2)]==O(1,2) and survivor[0
 check(f"wiring: 12 states, {ntab} full tables, {len(restr)} rules on the eight O/D states; predecessor {cnt['p']*other}/{cnt['p']}, no-undo {cnt['n']*other}/{cnt['n']}, both {cnt['b']*other}/{cnt['b']}; survivor is the cycle O->D'->O'->D->O: {cyc} (source: 1,296; 81; 64/4; 256/16; 16/1)",
       len(st12)==12 and ntab==1296 and len(restr)==81 and (cnt['p']*other,cnt['p'],cnt['n']*other,cnt['n'],cnt['b']*other,cnt['b'])==(64,4,256,16,16,1) and cyc)
 
+# 13. XOR forced at the fusion boundary (Fork, Dec 21 UI 12:35 AM; recovered passage SRC-1fdf0f09ab734d77, lines 251-317).
+#     f(a,h), g(b,h) with a,b private, h shared and essential to both, independent variation over (a,b,h).
+#     Claim: a nonconstant decoder D(f,g) independent of h must be XOR or its complement, and then f=F(a)^u(h), g=G(b)^u(h).
+def fusion_check(A,Bn,H):
+    dom_f=[(a,h) for a in range(A) for h in range(H)]; dom_g=[(b,h) for b in range(Bn) for h in range(H)]
+    ess=lambda fn,P: any(fn[(p,h)]!=fn[(p,h2)] for p in range(P) for h in range(H) for h2 in range(H))
+    bad=0; fields_ok=True; xor_cases=0
+    fs=[dict(zip(dom_f,v)) for v in itertools.product([0,1],repeat=len(dom_f))]; fs=[f for f in fs if ess(f,A)]
+    gs=[dict(zip(dom_g,v)) for v in itertools.product([0,1],repeat=len(dom_g))]; gs=[g for g in gs if ess(g,Bn)]
+    for f in fs:
+        for g in gs:
+            for dt in itertools.product([0,1],repeat=4):
+                D=lambda x,y:dt[2*x+y]
+                out={(a,b,h):D(f[(a,h)],g[(b,h)]) for a in range(A) for b in range(Bn) for h in range(H)}
+                if len(set(out.values()))<2: continue
+                if any(out[(a,b,h)]!=out[(a,b,0)] for a in range(A) for b in range(Bn) for h in range(H)): continue
+                if dt not in ((0,1,1,0),(1,0,0,1)): bad+=1; continue
+                xor_cases+=1
+                u={h:f[(0,h)]^f[(0,0)] for h in range(H)}
+                fields_ok&= all(f[(a,h)]^u[h]==f[(a,0)] for a in range(A) for h in range(H)) and all(g[(b,h)]^u[h]==g[(b,0)] for b in range(Bn) for h in range(H))
+    return bad,xor_cases,fields_ok
+r1=fusion_check(2,2,2); r2=fusion_check(2,2,3); r3=fusion_check(3,2,2)
+check(f"fusion: other surviving decoders {r1[0]},{r2[0]},{r3[0]}; XOR cases {r1[1]},{r2[1]},{r3[1]}, each with a common field u(h) (domains 2x2x2, 2x2x3, 3x2x2)",
+      r1[0]==r2[0]==r3[0]==0 and min(r1[1],r2[1],r3[1])>0 and r1[2] and r2[2] and r3[2])
+
 print(f"\n{sum(OK)} of {len(OK)} replays pass")
