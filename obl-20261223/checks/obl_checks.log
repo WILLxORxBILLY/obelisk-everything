@@ -57,3 +57,6 @@ PASS quarter turn: (JT)(JT) = -1 on the record and its image exactly when every 
 PASS two readings and one next reading: of 16 rules one visits all four pairs in a single loop, 00 01 11 10
 PASS futures of a row of n under guarded crossing, by the block formula: 1 2 7 50 788 26282 ... 33085864561012 at n=10
 PASS rules from two inputs, XOR and the swap: 16, and only two keep a repeat and can be undone: pass, and x + s(x+y)
+PASS sign from truth tables: swap S and compare-with-input D give SD = NDS and SDSD = N; as net counts X^2=Z^2=1, XZ=-ZX
+PASS operation forced: no new witness + positive comparisons kept leaves, for each actor, exactly idle or the turn (all cases in 2 and 4 bits)
+PASS state is not history: two pasts, one with an event at the first pair and one without, give the same output for every later input (all endings up to 7)

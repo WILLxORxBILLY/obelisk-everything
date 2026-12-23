@@ -455,3 +455,31 @@ say('futures of a row of n under guarded crossing, by the block formula: 1 2 7 5
 _vs=list(itertools.product((0,1),repeat=2)); _sw=lambda v:(v[1],v[0]); _x2=lambda *q:(sum(v[0] for v in q)%2,sum(v[1] for v in q)%2)
 _t=[k for k in itertools.product((0,1),repeat=4) if (lambda g: all(g(x,x)==x for x in _vs) and all(len({g(x,y) for y in _vs})==4 for x in _vs))(lambda x,y,k=k:_x2(*[v for b,v in zip(k,(x,_sw(x),y,_sw(y))) if b]))]
 say('rules from two inputs, XOR and the swap: 16, and only two keep a repeat and can be undone: pass, and x + s(x+y)',_t==[(0,0,1,0),(1,1,0,1)])
+
+# from the Drive texts of Dec 23, 19:30 to 20:52 UTC, and the studies they lead to
+_ro=list(itertools.product((0,1),repeat=2)); _S=lambda r:(r[1],r[0]); _Dd=lambda r:(r[0],1-r[1]); _Nn=lambda r:(1-r[0],1-r[1])
+_nc=lambda r:tuple(1-2*v for v in r)
+say('sign from truth tables: swap S and compare-with-input D give SD = NDS and SDSD = N; as net counts X^2=Z^2=1, XZ=-ZX',all(_S(_Dd(r))==_Nn(_Dd(_S(r))) and _S(_Dd(_S(_Dd(r))))==_Nn(r) and _nc(_S(r))==(_nc(r)[1],_nc(r)[0]) and _nc(_Dd(r))==(_nc(r)[0],-_nc(r)[1]) for r in _ro))
+def _turns(n):
+    V=range(1,4**n); B=lambda u,v:sum(((u>>2*i)&1)*((v>>2*i+1)&1)+((u>>2*i+1)&1)*((v>>2*i)&1) for i in range(n))%2
+    good=True
+    for q in V:
+        opt={x:[y for y in range(4**n) if all(B(a,y)==0 for a in range(4**n) if B(a,q)==0 and B(a,x)==0)] for x in V}; sol=[]
+        def go(k,m):
+            if k==len(V)+1: sol.append(dict(m)); return
+            for y in opt[k]:
+                if all(B(j,k)==0 or B(m[j],y)==1 for j in m): m[k]=y; go(k+1,m); del m[k]
+        go(1,{}); good&= len(sol)==2 and all(any(all(m[x]==x^(q if e and B(x,q) else 0) for x in V) for m in sol) for e in (0,1))
+    return good
+say('operation forced: no new witness + positive comparisons kept leaves, for each actor, exactly idle or the turn (all cases in 2 and 4 bits)',_turns(1) and _turns(2))
+def _scan(w):
+    o='';i=0
+    while i+1<len(w):
+        if w[i]!=w[i+1]: o+=w[i]
+        i+=2
+    return o,(w[-1] if len(w)%2 else '')
+_E=lambda u:''.join('AB' if c=='A' else 'BA' for c in u); _ok=True
+for u in ('A','BA','ABB'):
+    for r in ('','A','B'):
+        a='AA'+_E(u)+r; b=_E(u)+'AA'+r; _ok&= (a[0]==a[1]) and (b[0]!=b[1]) and all(_scan(a+''.join(z))==_scan(b+''.join(z)) for k in range(8) for z in itertools.product('AB',repeat=k))
+say('state is not history: two pasts, one with an event at the first pair and one without, give the same output for every later input (all endings up to 7)',_ok)
