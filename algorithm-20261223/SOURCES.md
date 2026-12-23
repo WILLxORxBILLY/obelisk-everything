@@ -2,7 +2,7 @@
 
 Agent-written, 2026-12-23.
 
-Every id used above, with its file, line and date as recorded in `deep-pass-20261222/` (`claims/`, `prior-tests/`, `missing-pass/`). The exact quote for each is in that id's `.jsonl` line. `drive:` files are on Billy's Drive and not in this repo.
+Every id used in `ALGORITHM.md`, with its file, line and date as recorded in `deep-pass-20261222/` (`claims/`, `prior-tests/`, `missing-pass/`). The exact quote for each is in that id's `.jsonl` line. `drive:` files are on Billy's Drive and not in this repo.
 
 | Id | File and line | Date |
 |---|---|---|
