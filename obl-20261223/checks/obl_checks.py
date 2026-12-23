@@ -417,3 +417,41 @@ for z in itertools.product(range(-2,3),repeat=4):
 say('one law on signed collections: for each of 624 labels exactly one reading survives (up to baseline and scale), the squared complex overlap; without the label 4 survive',_g==_t==624 and 10-_rk(_b)==4)
 # two ways round: the signs of the two orders of x and z are opposite, so equal weights cancel in one port
 say('two orders in superposition: XZ+ZX=0 and XZ-ZX is not 0, so one port is certain and nothing is random',mm(PX,PZ)==[[-e for e in r] for r in mm(PZ,PX)])
+
+# from the Drive syntheses of Dec 22-23
+import random as _r; _r.seed(5)
+_mm=lambda A,B:[[sum(a*b for a,b in zip(r,c)) for c in zip(*B)] for r in A]; _su=lambda A,B:[[a-b for a,b in zip(r,s)] for r,s in zip(A,B)]; _tr=lambda A:[list(c) for c in zip(*A)]
+_okD=_okF=_okQ=True; _seen=set()
+for _ in range(1500):
+    n=_r.choice((4,6)); R=[_r.randrange(3) for _ in range(n)]; y=[_r.choice((1,-1)) for _ in range(n)]; Id=[[_F(i==j) for j in range(n)] for i in range(n)]
+    P=[[_F(R[i]==R[j],R.count(R[i])) for j in range(n)] for i in range(n)]; T=[[_F(y[i]*(i==j)) for j in range(n)] for i in range(n)]
+    L=_mm(_su(Id,P),_mm(T,P)); PTP=_mm(P,_mm(T,P)); Df=_su(P,_mm(PTP,PTP)); _okD&=_mm(_tr(L),L)==Df
+    fb=[{y[i] for i in range(n) if R[i]==r} for r in set(R)]; forced=all(len(s)==1 for s in fb); bal=all(sum(y[i] for i in range(n) if R[i]==r)==0 for r in set(R))
+    _okF&= forced==all(x==0 for r in Df for x in r)
+    JT=_mm(_su([[2*x for x in r] for r in P],Id),T); sq=_mm(JT,JT); car=_tr(P)+_tr(_mm(T,P))
+    _okQ&= bal==all([sum(a*b for a,b in zip(row,c)) for row in sq]==[-x for x in c] for c in car); _seen.add((bal,forced))
+say('forgetting: the defect of asking twice through a record is L*L, and it is zero exactly when the answer is forced (1,500 random records)',_okD and _okF)
+say('quarter turn: (JT)(JT) = -1 on the record and its image exactly when every record value leaves the answer evenly balanced (same 1,500)',_okQ and len(_seen)==3)
+_g=[]
+for f in itertools.product((0,1),repeat=4):
+    s=(0,0); t=[]
+    while s not in t: t.append(s); s=(s[1],f[2*s[0]+s[1]])
+    if len(t)==4 and s==(0,0): _g.append(t)
+say('two readings and one next reading: of 16 rules one visits all four pairs in a single loop, 00 01 11 10',_g==[[(0,0),(0,1),(1,1),(1,0)]])
+def _co(n):
+    if n==0: yield (); return
+    for a in range(1,n+1):
+        for r in _co(n-a): yield (a,)+r
+_f={}; _N=[]
+for n in range(1,11):
+    s=c=0
+    for a in _co(n):
+        if a==(n,): continue
+        p=1
+        for x in a: p*=_f[x]
+        s+=p*2**sum(a[i]*a[j] for i in range(len(a)) for j in range(i+2,len(a))); c+=p
+    _f[n]=2**(n*(n-1)//2)-s; _N.append(c+_f[n])
+say('futures of a row of n under guarded crossing, by the block formula: 1 2 7 50 788 26282 ... 33085864561012 at n=10',_N==[1,2,7,50,788,26282,1771437,237243586,62930459236,33085864561012])
+_vs=list(itertools.product((0,1),repeat=2)); _sw=lambda v:(v[1],v[0]); _x2=lambda *q:(sum(v[0] for v in q)%2,sum(v[1] for v in q)%2)
+_t=[k for k in itertools.product((0,1),repeat=4) if (lambda g: all(g(x,x)==x for x in _vs) and all(len({g(x,y) for y in _vs})==4 for x in _vs))(lambda x,y,k=k:_x2(*[v for b,v in zip(k,(x,_sw(x),y,_sw(y))) if b]))]
+say('rules from two inputs, XOR and the swap: 16, and only two keep a repeat and can be undone: pass, and x + s(x+y)',_t==[(0,0,1,0),(1,1,0,1)])
