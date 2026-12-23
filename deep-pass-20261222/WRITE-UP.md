@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 10, 2026-12-23. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 11, 2026-12-23. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
 0. **The newest synthesis**, Dec 22, 23:06 UTC, on Billy's Drive and not yet in this repo. It is a reading of the overnight work, not new work.
 1. **The overnight sessions**, Dec 20 evening to Dec 21 late morning, phone time. They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
@@ -17,6 +17,8 @@ Agent-written. Version 10, 2026-12-23. Billy asked that everything rest on the l
 The Obelisk algorithm is **one test, run in a loop**. The newest synthesis sorts everything into six layers. The first two are Force and the test. The last one, what makes a next step actually happen, "is not implied by any of the first five." (Q98 to Q101)
 
  The overnight work states it as its governing test: "We seek two admissible realizations with the same retained record and different answers to that question. If we find them, the claimed implication fails. We then investigate the smallest additional distinction that would force the answer." (`ov-beal-002`, UI 7:43 AM, Dec 21)
+
+No overnight file writes the algorithm out as numbered steps. This governing test, Force and the D7 grammar are the closest (reports `O-beal-b`, `O-blueprint`, `O-newest`). The newest numbered statements are older: four moves on Dec 20 (Q66) and six steps on Dec 18 (Q35).
 
 - **The test is the whole-record case of Force.** "In ordinary English, a record preserves a question exactly when every attainable record value forces an answer to that question." (`mp-implfork-005`). Force Logic is the central layer: "Force Logic is the connection between constructing a distinction and establishing what that distinction entails." (`mp-register-009`)
 - **Force gives four answers.** In the newest naming (UI 10:15 to 10:42 AM, Dec 21): Is (every compatible case satisfies the question), Isn't (none does), Both (both kinds exist), Neither (no case fits the given conditions) (`ov-chain-008`). A fifth status, Unknown, means the computation ran out. It is not an answer (`ov-beal-006`).
@@ -48,6 +50,16 @@ It also maps 15 links between the five threads, and marks each one as a direct i
 
 **What they are.** After the last saved export, work went on in four Codex views on the Mac mini: Blueprint (the same thread as the last saved session), Fork, Beal and Atlas, with Portfolio material folded in. The recovery's chain index "preserves the midnight foundations, the accumulation from about 6 AM, and the last visible answers near 10:47–10:49 AM." (`ov-chain-001`, `ov-fork-001`, `ov-beal-001`, `ov-atlas-001`). These texts are read off screen recordings. The reports mark what is exact visible text, what is reconstruction and where gaps remain. The newest recovery kit, on the Drive since Dec 22, says: "The 121 overnight dialogue gaps are separate; no unseen transcript content has been invented." (`ov-new-001`)
 
+**Thread by thread.** Six readers read every overnight report in full (588 claims, `claims/O-*.jsonl`; reports `reports/O-*.md`).
+
+| Thread | Phone times | What it did | Last thing visible |
+|---|---|---|---|
+| Blueprint | Sunday 8:55 PM (the 23:59 UTC request) to 10:42 AM | Proved the small language deterministic and set out direction. In the morning: the four Force names, a set update that keeps every compatible case, a fast decoder for one family. The production compiler stayed unchanged (`O-blueprint`). | A request at 10:42 AM timed out with no separate result (`O-fork-146`, `O-fork-147`). |
+| Fork | 12:19 AM to 8:17 AM | Removed "permission" and "contact" from the foundation. Derived XOR from fusion. Found an evaluator bug, marked a release blocker (`O-fork-011`). At 5:47 AM, maximum entropy at both ends forces one reversible wiring, and a self-return was refuted (`O-fork-055`). 6:48 AM: the compression defect. 8:17 AM: a P versus NP characterisation, not a proof (`O-fork`). | Billy's 9:57 AM request to join three threads has no visible answer (`O-fork-091`). |
+| Beal | about 6:44 AM to 10:47 AM | Random F18 turns and their convergence; the observer counted inside the system; an exact paid cost (reported Lean checked); a quarter turn under supplied conditions; an arithmetic decoder (reported Lean checked). The F18 turn is not the geometric quarter turn (`O-beal-b-013`). | After 10:47 AM an algorithm on moments alone was started, with no result (`O-beal-a-072`). |
+| Atlas | about 1:44 AM to 10:49 AM | Audited and graded results, with Obelisk fit as 20 percent of the score. Kept its results apart from what the primitives force (`O-atlas`). | "No completed result after10:49 preserved." (`O-atlas-051`) |
+| Portfolio and Reductions | Dec 20 to Dec 21, 00:33 UTC | Set the objective the others share: keep what future questions need, and count each cost apart. Proposed, not proved, a capacity theorem (`O-atlas`, `O-newest`). | The 00:33 UTC report. |
+
 **Midnight to about 1:40 AM (Fork and Blueprint).**
 
 - XOR is derived, not assumed: a distinction that must survive fusion and must not depend on the shared interior has to be XOR or its complement (`ov-fork-005`, UI 12:35 AM; a Lean version at 12:53 AM).
@@ -63,7 +75,7 @@ It also maps 15 links between the five threads, and marks each one as a direct i
 - Entropy is recast as recoverability. Force comes before probability: a free answer is not yet an entropy value (`ov-fork-018`). Forcing an answer, lowering entropy and predicting well are three different aims, so what must be kept depends on which one is asked (`ov-new-008`, `ov-beal-014`).
 - Beal: under stated premises the next step is a quarter turn, `T(a,b) = (b, 1 XOR a)`, reported Lean checked (`ov-beal-011`). The premises are supplied: "Whether that reachability follows from a more primitive Obelisk requirement remains open." (`ov-beal-012`). By 10:17 the reports add that the quarter turn is not picked in general (`ov-beal-013`).
 - Beal: the exact number of paid `change` steps for one circuit model is reported proved in Lean. It is not a P versus NP result (`ov-beal-015`). Putting the observer inside the system removes the outside controller's advantage (`ov-beal-016`).
-- Geometry: "The geometry is representing consequences of the distinctions and their composition. It supplies no independent dynamics." (`ov-fork-016`, UI 7:29 AM). A Dec 22 survey records Billy's note of Dec 21 that the cone is derived, not a starting object (`mp-after-010`; a digest, the note itself is not in the collection).
+- Geometry: "The geometry is representing consequences of the distinctions and their composition. It supplies no independent dynamics." (`ov-fork-016`, UI 7:29 AM). Billy had set this scope earlier, at UI 4:57 AM: geometry will never establish dynamics (`O-fork-032`; the rebuild shows only his opening words). A Dec 22 survey records Billy's note of Dec 21 that the cone is derived, not a starting object (`mp-after-010`; a digest, the note itself is not in the collection).
 - Blueprint, UI 10:15 to 10:42 AM: the four Force answers get their newest names (above). For one declared model the Force answer has a direct procedure with polynomial bounds, explicitly not a general theorem (`mp-after-004`, `ov-chain-019`). None of this went into the production compiler: "General theorem/compact algorithm were reference work, not incorporated into production compiler or independently certified in Lean." (`mp-after-006`, `ov-chain-020`)
 - P versus NP: the Fork gives a conditional characterisation and says the unrestricted question stays open (`ov-fork-021`, `ov-chain-017`).
 - Where it stops: Beal's last visible work turns a proved decoder into an algorithm that reads only observed moments, unfinished (`ov-beal-019`). At UI 9:57 AM Billy asked to join three long sessions toward P versus NP. No answer is visible (`ov-new-002`).
@@ -206,7 +218,8 @@ Newest first.
 6. **Production.** The newest results are reference work outside the production compiler (`mp-after-006`, `ov-chain-020`). The trusted first edition takes only a small part of the language (`mp-implfork-011`).
 7. **The word `model`.** The built dictionary has 32 words. Billy ordered `model` out (`mp-after-016`). The Codex blueprint dropped the session wrapper but kept the count (`mp-implfork-001`). This is open for Billy to decide.
 8. **Two sets of four names.** The four profiles (is, isn't, both, neither) and the four Force answers are different objects. The newest naming gives the Force answers the same four names (`ov-chain-008`). The register's own proposed match differs (`mp-peer-005`). A frame must be chosen to link them (Q28).
-9. **How old the idea is.** None of the 172 readers of the older folders found this algorithm, the test in a loop, written down before December. Before then there are other procedures, such as motion laws for the cone model and designs for how expressions meet. Most of them are AI drafts that were never adopted. The parts that last are in "Where the parts came from". Outside Obelisk, the starting point "has established antecedents in automata theory, observability and predictive-state representations." (`mp-parallel-004`)
+9. **Is keeping and recovering the centre?** The Observatory answer of Dec 21, 00:15 UTC, in the background folder, says that making "recovery, retention and transfer the organizing principle" had missed what two sessions had already found insufficient (`O-newest-063`). The newest synthesis organizes around keeping and cost again (`O-newest-002`). Neither text answers the other.
+10. **How old the idea is.** None of the 172 readers of the older folders found this algorithm, the test in a loop, written down before December. Before then there are other procedures, such as motion laws for the cone model and designs for how expressions meet. Most of them are AI drafts that were never adopted. The parts that last are in "Where the parts came from". Outside Obelisk, the starting point "has established antecedents in automata theory, observability and predictive-state representations." (`mp-parallel-004`)
 
 ## The leads from the first session
 
@@ -222,6 +235,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
+
+**Version 11.** Adds the full read of every overnight report (588 claims), a thread-by-thread table, Billy's 4:57 AM correction on geometry, and the tension over keeping as the centre.
 
 **Version 10.** Adds the newest synthesis, the operational spine, from the Drive (Q98 to Q105).
 
@@ -470,6 +485,7 @@ Each finding is in `missing-pass/<id without its number>.jsonl`. Files that star
 
 - **Reading packs:** all 488 were read. By their readers' own account, 413 were read in full. `NOT-READ.md` gives what the other 75 skipped or only skimmed. `COVERAGE.csv` lists every pack. `PACK-CONTENTS.csv` says which file is in which pack. 
 - **Text found only in PDFs, web pages, tables and data files** is in packs `J-extra` (current) and `K-older-extra` (older).
+- **Overnight full read, Dec 23:** six readers read every overnight report and the newest Drive files in full: 588 claims, every quote exact (`claims/O-*.jsonl`, `reports/O-*.md`).
 - **Missing pass, Dec 22:** 15 finder agents read the newest material again, and 5 checkers tried to refute each finding: 305 findings, 213 confirmed, 87 partly confirmed, 5 refuted. Every quote passed the script check. Their reports are in `missing-pass/`.
 - **Drive files newer than the copy:** read in a scratch folder outside the repo. The operational spine and its edge table and notes were read in full; its Lean evidence files are copies of files already in the collection. The v11 master itself (11.3 GB, still being uploaded in 15 parts) was not read. The 55 new source files in the breakthrough-passages zip, the reading map and the v11 kit's notes were read in full. The 4.5 MB receipts table and most build scripts in the other two zips were not read.
 - **Hidden session messages:** 699 different requests and answers are marked `[withheld]` in the short session copies (`Grand150/src`). 433 have their text in the saved session files (packs `L-withheld`). This includes the Dec 13 session that built Core. The other 266 have their text in the longer copies (`GrandRead/history`). All of that text is now in the packs.
