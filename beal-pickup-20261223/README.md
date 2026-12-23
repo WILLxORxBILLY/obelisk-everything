@@ -12,6 +12,8 @@ with supplements in `05-`, `08-`, `09-`, `10-sprint30*` of the same zip and `11-
 - `B16-decoder.obl`: the finished B16 step in table-form .obl.
 - `b16_parity_decoder.py`: the decoder that reads the powers of 2, with its tests.
 - `B16-parity.obl`: the parity law for lengths 4 and 3 in table-form .obl.
+- `b16_local2.py`, `b16_lift.py`, `b16_m13.py`, `b16_m13_search.py`, `b16_structured2.py`:
+  the last open lengths for p = 5 (16 excluded, 13 found).
 - `b16_parity.py`, `b16_parity_check.py`, `b16_local.py`, `b16_structured.py`: the range of
   the forcing (parity theorem, local tests, collision search).
 - `b16_decoder.py`, `b16_sharpness.py`, `f18_process.py`, `f18_mixture.py`,

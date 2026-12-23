@@ -166,13 +166,31 @@ In one small window (a = 5u with u up to 3, b from -2 to 17) the number of colli
 the proof in section 1 (1, 2, 3, 4 entries in four classes and 2 in the fifth), so that
 counting step is the true reason for the triangular bound at small p.
 
-**The state for p = 5, four means, m not a multiple of 5:**
-- m = 1 to 9: no collision (the record's theorem; m = 1, 2, 3, 4, 6, 8, 9 also by the local
-  tests alone, `b16_local.py`, modulo 64 and 81).
-- m = 11: no collision (2a).
-- m = 12, 14, 17, 18, 19, 21, 22, 23, 24, 26, 27: collisions exist.
-- m = 13 and m = 16: **open.** No collision in the windows searched (m = 13: u up to 6).
-  No obstruction modulo 64, 81 or 25.
+**The state for p = 5, four means, m not a multiple of 5. Every length up to 27 is decided:**
+
+| m | result | how |
+|---|---|---|
+| 1, 2, 3, 4, 6, 7, 8, 9 | no collision | the record's theorem (also the local tests, except 7) |
+| 11 | no collision | parity test, by hand (2a) |
+| 16 | no collision | exact 2-adic test at level 7, by machine (`b16_local2.py`) |
+| 12, 13, 14, 17, 18, 19, 21, 22, 23, 24, 26, 27 | collision | explicit pairs |
+
+- m = 16. The parity test leaves one pattern (all of b even, a mixed). The exact test with
+  the low 7 bits of every entry (sums of C(x,1..4) to precision 128, 64, 64, 16) has no
+  solution in lowest form. This is a finite exhaustive computation, not a short proof.
+  The same test excludes 8 at level 6 and 6 and 11 at level 5.
+- m = 13: (0, 10, 10, 25, 40) and (0, 1, 3, 6, 7, 9, 15, 18, 21, 25, 36, 37, 43) share the
+  means 17, 485, 16325, 594125. The reason it is rare: 13 is itself a prime, so the
+  argument of section 1 runs in the other direction. The first pattern is not possible
+  for five residues modulo 13 (0 of 6,188 multisets), and the second pattern leaves 209
+  residue patterns for the list of length 13 (three up to shift and scale). The example
+  has every residue modulo 13 once. `b16_m13.py`, `b16_m13_search.py`.
+
+**A correction to the earlier searches.** Each run of `b16_structured.py` covers the lists
+a = 5u whose largest u is exactly the stated value, not all values up to it. So "none
+found" in those outputs is weaker than it reads. It no longer matters for p = 5 (11 and 16
+are proved, 13 is found). For p = 7 it does: m = 23, 24, 26, 27 have no collision with
+largest u = 3 (and 2 and 4 for m = 23), and that is all that is known.
 
 ### 2c. The least added distinction past the bound
 
@@ -291,16 +309,17 @@ Three lengths 2m-2, 2m-1, 2m with weights 1/6, 1/2, 1/3: distance times 4^m grow
 
 ## 6. What is still open after this pass
 
-1. p = 5: is there a collision at m = 13 or m = 16? (section 2b)
-2. p = 7: the first length past 21 that has a collision. 22 is excluded; 23 has none in
-   the windows searched.
+1. p = 5 past 27: does every length from 17 on (not a multiple of 5) have a collision?
+2. p = 7: the first length past 21 that has a collision. 22, 25 and 29 are excluded by
+   parity; 23, 24, 26, 27 have none in small windows.
 3. The parity decoder with the least number of means: can the extra means (one, or h
    for an even length) be removed? (2d)
-4. Exact attainment for all m, as a proof (section 3).
-5. Crossover at nine for all m, as a proof (section 4).
-6. Same-length rational minimum: 9 <= N(8) <= 12, and n_Q(k) = k+1 in general (B15).
-7. Does the start force minimum predictive memory and persistence, or are they separate
+4. A short proof that p = 5, m = 16 has no collision (the machine test is exact, but long).
+5. Exact attainment for all m, as a proof (section 3).
+6. Crossover at nine for all m, as a proof (section 4).
+7. Same-length rational minimum: 9 <= N(8) <= 12, and n_Q(k) = k+1 in general (B15).
+8. Does the start force minimum predictive memory and persistence, or are they separate
    conditions (B14, the record's own open question at 10:02 AM)?
-8. Lean: none of the written proofs of the record or of this folder was machine-checked.
+9. Lean: none of the written proofs of the record or of this folder was machine-checked.
    The Lean sources of the Beal session are not in this collection. The parity argument
    is a classical kind of argument; I did not check the literature for the statement.
