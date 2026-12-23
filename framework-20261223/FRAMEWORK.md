@@ -171,6 +171,8 @@ reg_p2 = braid(reg_id, [0, 1, 1, 0, 1, 1])
 - **The half law at Γ** (`3-studies/otherness/gamma-half-01a2913b/Report.md`). With N² = 0 and NL + LN = I, the unique return is M = LNL, and an idempotent readout of B = N + M must be Q = (I ± B)/2 with PQP = P/2: "In particular the coefficient was fixed by idempotence." The half holds exactly when the outgoing test respects the inputs' common symmetry. Without it, a one-parameter family gives PQₐP = (1 + a)P/2.
 - **The signed lift is forced, its central sign is not.** "The signed lift is forced to anticommute." But between the split case and the quaternion case: "The three-axis symmetry alone leaves this bit free." "**The discriminating experiment is to compare XY with YX against a shared sign reference.**" (`3-studies/otherness/gamma-logic-01a2913b/Report.md` §5).
 
+**The sign from two replies** (`3-studies/otherness/axiom-return-1220/Result.md`, Dec 20 by folder). From one two-answer question, with swap S, comparison D and reversal N: "SD = NDS                 SDSD = N". "**The second operation in the signed product is D.**" On net counts this gives "X² = Z² = I,   XZ = −ZX,   (XZ)² = −I." "No extra sign register is needed." Plain words: the anticommuting pair is built from reply-swapping and reply-comparing; it is not assumed.
+
 **6. Open.** That bare comparison forces the signed lift (binary × sign); `pt-start` found no proof. Deriving R1. The register's Pauli reading is marked "not yet source-checked" (`SPEC/F8/text.md:27`); my check confirms it.
 
 ---
@@ -399,6 +401,8 @@ refute reuse(profiles, v_both, [turn(A)])
 
 **Primary source.** "A Boolean polynomial of degree at most d reverses on every edge iff no odd collection of legal edges has D_d sum zero." (`3-studies/exchange-and-witnesses/clocks-29078/Read.md`). Plain words: a reversal clock of a given degree exists exactly when no odd set of moves cancels.
 
+**The cone from pooled replies** (`3-studies/otherness/axiom-return-1220/Result.md` §3 on). Pool pair counts $A=\sum a_i^2$, $B=\sum a_ib_i$, $D=\sum b_i^2$. Then "t=A+D,   x=2B,   z=A−D" and "t²−x²−z²=4(AD−B²)." "A zero record is the apex." "Real closure gives exactly t≥√(x²+z²). The real completion is extra." The same algebra gives back the three regions: "A nonzero boundary form gives a square-zero action. Strict interior gives negative square and exterior positive square." Plain words: the cone is the shape of pooled comparison counts; it is not postulated. Limit: "The derivation does not make every operational permission a consequence of existence."
+
 **6. Open.** The fusion 2-category step. Whether recoverable distinctions force a causal light cone ("The entire sequence has not been established", `r3-physics-009`). Curvature as gravity (dimension 12). The angle of the chart versus the oriented azimuth: "There is still a genuine identification problem" (`VERBATIM-LOAD-BEARING-EXCERPTS.md:393`).
 
 ---
@@ -518,6 +522,10 @@ refute reuse(profiles, v_both, [turn(A)])
 - **Repeating the crossing** (`3-studies/exchange-and-witnesses/gamma-joint-01a2913b/Report.md`): "Repeating the actual ordered F19 crossing admits zero of the 119 viable first moves through the next crossing." On any finite graph with the same guard, "a receiver has **at most one** partner for which the ordered F19 crossing can repeat indefinitely." Choosing the least wiring extension gives "original controller **31**. This last result is a conditional selection theorem."
 - **D4 cannot move an empty menu** (`3-studies/exchange-and-witnesses/gamma-growth-01a2913b/Report.md` §8): "D4 can require an occurrence under a named target and menu. It cannot make an empty menu advance."
 - **D4 does not recover the sender** (`3-studies/otherness/gamma-reduction-01a2913b/Report.md`): "The sender selected by the linked contact rule **cannot** be recovered universally from D4."
+
+**The quarter turn appears as a reply cycle** (`3-studies/memory-and-records/context-1220/Cycle.md`, Dec 19 to 20). On three sites with the existing crossing, consecutive agreement replies obey "(a,b) ↦ (b,¬a)", giving "(0,0) → (0,1) → (1,1) → (1,0) → (0,0)." This is the quarter turn of dimension 9, found before the overnight work. Limit: "We recovered the action of a composite. We did not recover permission to execute its factors separately." And: "knowing every future answer to one question can still leave an agent unable to act."
+
+**A copy forces wiring** (`3-studies/otherness/wiring-01a290db/Report.md`). "Formation alone allows every connected graph on three named sites. Recurrent use with two copies continuously present forces two specific contacts." The proof is a counting rule: "A deterministic map is injective on its periodic states."
 
 **6. Open.** A2: whether the expression's own construction forces which step occurs. A1 as a law, not a form. Where the twin study's pulse comes from. O22.1.
 
