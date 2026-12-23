@@ -4,11 +4,11 @@ Agent-written, 2026-12-23, for Billy. One document in four parts, plus templates
 
 **How to read the evidence.** Ids in backticks (`Q35`, `ov-fork-005`, `r3-cost-024`) are checked claims in `deep-pass-20261222/`. Each holds an exact quote, a file, a line and a date. "Q" numbers are `WRITE-UP-Q…` in `deep-pass-20261222/claims/WRITE-UP.jsonl`. `SOURCES.md` in this folder gives the file, line and date for every id used here. Where I quote a file directly, the path is given in place. `zip!member` means a file inside a zip. `drive:` means a file on Billy's Drive that is not in this repo; its quote comes from the deep-pass claims.
 
-**Quote checks.** Quotes from repo files and deep-pass claims were checked word for word by a script. Quotes from the Drive syntheses were copied from the connector's text and checked by eye only.
+**Quote checks.** Quotes from repo files and deep-pass claims were checked word for word by a script. Quotes from the Drive syntheses were checked word for word by the same script against the copies in `5-conversations/20261223-drive-recovery-syntheses/`.
 
 **Status words.** "Lean-checked" and "proved" mean that the source says so. I re-ran no Lean and no program from the collection. "My check" means my own program, `checks/algorithm_check.py`, written from the source text and run here (output in `checks/algorithm_check.log`; 13 of 13 pass). "My reading" marks my own interpretation.
 
-**Drive.** Version 2 of this document (same day) folds in all twelve syntheses on Billy's Drive from Dec 22, 21:15 UTC to Dec 23, 19:30 UTC, read in full through the Drive connector. Five of them (Dec 23, 11:20 to 19:23 UTC) are newer than anything in this repo. Drive files are cited as `drive:NAME §n`, with the Drive file id in the table "The Drive files" below. They are not copied into the repo: where they go is Billy's call.
+**Drive.** Version 2 of this document (same day) folds in all twelve syntheses on Billy's Drive from Dec 22, 21:15 UTC to Dec 23, 19:30 UTC, read in full through the Drive connector. Five of them (Dec 23, 11:20 to 19:23 UTC) are newer than anything in this repo. Drive files are cited as `drive:NAME §n`, with the Drive file id in the table "The Drive files" below. At Billy's request they are now copied byte for byte, with their zips, into `5-conversations/20261223-drive-recovery-syntheses/`; `drive:NAME` means the file of that name there.
 
 **Order.** Newest material counts most. Material from before about 2026-11-26 is early. Who wrote a text gives it no weight by itself.
 
@@ -53,7 +53,7 @@ Why it works, in one line (my reading, tested in section 1.12): the claimed "two
 
 All are AI-written recovery syntheses in Billy's Drive folder `13e31s1DH1Dum2GBhbzFGwXoprqVt3NF7`. Each comes with a zip of exact archived sources from the sealed research repository `obelisk-research-20261220` at commit `9eed5b7d`, and with new standard-library replays written by that session. "Replayed there" below means that session's own replay, not mine and not a Lean run.
 
-| Modified (UTC) | File | Drive id | In this repo before today |
+| Modified (UTC) | File | Drive id | In this repo before this session |
 |---|---|---|---|
 | Dec 23, 19:30 | `OVERLAP-ORDER-RECIPROCITY-AND-COMPOSITION.md` | `1yealFLz6HjruFpScvvCWRb3x9uhXqvEm` | no |
 | Dec 23, 19:23 | `FIVE-CONTACT-TO-CONTEXTUAL-REUSE.md` | `1kqykBUaqMwGgSIH-RMD7yyMbFiCfdp4J` | no |
@@ -85,7 +85,7 @@ Every one of them says the 121 overnight recording gaps stay open: "**Native rec
 
 **4. The commutation radical is in the archive, as a theorem.** "when an ambiguity subspace H of dimension k is in the radical of the internal alternating pairing U, every generated comparison probe using only U is blind to H. Exact separation of the k directions requires the extension E/U→H\* to have rank k, hence at least k independent comparison directions." (`drive:PROOF-BANK §2`). This is the source-side form of my finding in section 1.12: the radical of the comparison form is exactly what the comparison record cannot separate, and the repair is counted by rank.
 
-**5. A shared choice needs a cover, not a partition.** "exact single answer admits a partition, shared legal choice can require a cover." The cover theorem: a history machine succeeds iff it has sets $C_m$ so $x\in C_{i(x)}$, $g(m)\in\bigcap_{x\in C_m} P(x)$ and $T_a(C_m)\subseteq C_{\delta(a,m)}$. In one example the minima are "static report needs 2 labels; current-world deterministic update with both externally supplied turns needs 4; history memory may use 3 overlapping sets" (`drive:WITNESS-TO-AUTONOMY §2`, archived `concord-29159`). My reading: this is the algorithm's judgment generalised from "one required answer" to "a set of permitted answers". The test becomes: does every class of the record share at least one permitted action, and does that stay true after every step?
+**5. A shared choice needs a cover, not a partition.** "exact single answer admits a partition, shared legal choice can require a cover." The cover theorem: a history machine succeeds iff it has sets $C_m$ so $x\in C_{i(x)}$, $g(m)\in\bigcap_{x\in C_m} P(x)$ and $T_a(C_m)\subseteq C_{\delta(a,m)}$. In one example the minima are "static report needs 2 labels; current-world deterministic update with both externally supplied turns needs 4; history memory may use 3 overlapping sets" (`drive:WITNESS-TO-AUTONOMY §2`, archived `concord-29159`). My reading: this is the algorithm's judgment generalised from one required answer to a set of permitted answers. The test becomes: does every class of the record share at least one permitted action, and does that stay true after every step?
 
 **6. Force on a tuple sees joint support; marginals do not.** "all Boolean force answers on a tuple exactly characterize its joint attained support, provided singleton predicates are available. Marginal {free,free} can't distinguish support {00,11} from {01,10}; XOR is forced 0 versus 1." (`drive:CROSSINGS §2`). So Force must be run on the joint question, not on each part.
 
@@ -190,7 +190,7 @@ In my random sample of 1,500 cases, the frozen supplement was larger than re-enc
 
 **What the minimum does not say.** Dec 21, 00:11 UTC: "The lower bound concerns information. **It does not establish the need for an external authority, a random generator or a separately stored bit.**" (`pt-algorithm-006`). The repair is a count. Where the missing distinction comes from is a separate question.
 
-**Settled by archived proofs found on the Drive** (see "What the Drive adds", item 3): the content of the repair is forced (on the unresolved domain it is the question itself, up to a constant), and its size is F24's K taken over the whole row of future results. Who supplies it stays open.
+**Settled by archived proofs found on the Drive** (see What the Drive adds, item 3): the content of the repair is forced (on the unresolved domain it is the question itself, up to a constant), and its size is F24's K taken over the whole row of future results. Who supplies it stays open.
 
 **My reading.** The working method means the minimum repair; the register means the coarsest record. They answer different questions: how small can a record be and still work, against how little must be added to this record. A run must say which one it computes, and, if it adds, from what menu. Billy has not ruled on this.
 
@@ -637,7 +637,7 @@ prove force(r12,1,change(ac,bd),0)
 ## What I could not check
 
 - I ran no Lean, no Rust, no Swift and no Python from the collection. Every "Lean-checked", "proved" and "verified" above is the source's own word, except where marked "mine".
-- I read the twelve Drive syntheses in full through the Drive connector, but not their zips (exact archived sources, Lean files, `.obl` programs and the replays written by that session). Results the syntheses mark as "replayed there" were not replayed by me. The 11 GB v11 master on the Drive was not opened.
+- I read the twelve Drive syntheses in full and copied them with their zips, but did not read the zips through (exact archived sources, Lean files, `.obl` programs and the replays written by that session). Results the syntheses mark as "replayed there" were not replayed by me. The 11 GB v11 master on the Drive was not opened.
 - The overnight work of Dec 21 is rebuilt from screen recordings. 121 gaps remain open (`deep-pass-20261222/WRITE-UP.md`, "The Codex recovery count"). I did not unpack the split recovery zips; I relied on the deep-pass claims for them.
 - I did not count the sessions that received the Dec 20 order "FORCIBLY USE OBELISK ALGORITHM TO PROVE REDUCE OR UNIFY".
 - I did not check the outside results that the Dec 19 overview lists under its two theorems, including the APW Conjecture 33 refutation.
