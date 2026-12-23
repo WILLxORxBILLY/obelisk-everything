@@ -102,6 +102,14 @@ Q=[
 (95, 'history', 'Thread label T02.', 'Blueprint (T02) and the explicit source it integrated', '5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Fork-Blueprint-arc.md', '2026-12-22'),
 (96, 'history', 'Thread label T03.', 'Beal — reconstructed midnight-to-morning mathematical arc (T03)', '5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Beal-arc.md', '2026-12-22'),
 (97, 'history', 'The phone clock against UTC.', "G00988 — actual user's next directive, Sunday 8:55 PM", '5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!02-current/Blueprint-pre-midnight-supplement.md', '2026-12-22'),
+(98, 'algorithm', 'The newest synthesis: what the overnight work is.', 'The overnight work is best understood as a **progressive reduction of the resource requirements of forced continuation**.', 'drive:THE-OPERATIONAL-SPINE.md', '2026-12-22 23:06 UTC (Drive time)'),
+(99, 'algorithm', 'Layer 1.', '1. **Semantic existence:** nonempty fibre, unique target on it.', 'drive:THE-OPERATIONAL-SPINE.md', '2026-12-22 23:06 UTC (Drive time)'),
+(100, 'algorithm', 'Layer 2.', '2. **Observation sufficiency:** which record/future-profile collisions remain.', 'drive:THE-OPERATIONAL-SPINE.md', '2026-12-22 23:06 UTC (Drive time)'),
+(101, 'algorithm', 'Layer 6.', '6. **Enactment and selection:** how an actual successor, physical amplitude or stochastic law is chosen. This last layer is not implied by any of the first five.', 'drive:THE-OPERATIONAL-SPINE.md', '2026-12-22 23:06 UTC (Drive time)'),
+(102, 'algorithm', 'The minimal state.', "The actual minimal predictive state is the range of F, not the size of X, a geometry's ambient dimension, or a scalar entropy. If all initial compatible states have the same target answer then it is forced.", 'drive:THE-OPERATIONAL-SPINE.md', '2026-12-22 23:06 UTC (Drive time)'),
+(103, 'algorithm', 'What is still to be proved.', 'But the central uncompleted integration is a proof of a compositional primitive contract that itself forces the relevant observation family, selection/persistence criteria, weighting and compatible joint realization.', 'drive:THE-OPERATIONAL-SPINE.md', '2026-12-22 23:06 UTC (Drive time)'),
+(104, 'history', 'It is a synthesis, not a transcript.', 'This is a source-grounded synthesis, not another verbatim native transcript.', 'drive:Codex-Obelisk-cross-lane-operational-spine-20261222.zip!README.md', '2026-12-22 23:06 UTC (Drive time)'),
+(105, 'history', 'Gap count unchanged by it.', 'Existing 121 transcript boundaries are unchanged.', 'drive:THE-OPERATIONAL-SPINE.md', '2026-12-22 23:06 UTC (Drive time)'),
 ]
 ws=lambda t: re.sub(r'\s+',' ',t).strip()
 out=open('deep-pass-20261222/claims/WRITE-UP.jsonl','w')

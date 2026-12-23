@@ -1,7 +1,8 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 9, 2026-12-22. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 10, 2026-12-23. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
+0. **The newest synthesis**, Dec 22, 23:06 UTC, on Billy's Drive and not yet in this repo. It is a reading of the overnight work, not new work.
 1. **The overnight sessions**, Dec 20 evening to Dec 21 late morning, phone time. They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. 7 newer files were added to Billy's Google Drive on Dec 22 at about 22:53 UTC and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
 2. **The last saved session**, Dec 20, 18:04 UTC, to Dec 21, 00:40 UTC.
 3. **Billy's register** of foundations, D1 to D7 and F1 to F22, in place by Dec 18.
@@ -13,7 +14,9 @@ Agent-written. Version 9, 2026-12-22. Billy asked that everything rest on the la
 
 ## In short
 
-The Obelisk algorithm is **one test, run in a loop**. The overnight work states it as its governing test: "We seek two admissible realizations with the same retained record and different answers to that question. If we find them, the claimed implication fails. We then investigate the smallest additional distinction that would force the answer." (`ov-beal-002`, UI 7:43 AM, Dec 21)
+The Obelisk algorithm is **one test, run in a loop**. The newest synthesis sorts everything into six layers. The first two are Force and the test. The last one, what makes a next step actually happen, "is not implied by any of the first five." (Q98 to Q101)
+
+ The overnight work states it as its governing test: "We seek two admissible realizations with the same retained record and different answers to that question. If we find them, the claimed implication fails. We then investigate the smallest additional distinction that would force the answer." (`ov-beal-002`, UI 7:43 AM, Dec 21)
 
 - **The test is the whole-record case of Force.** "In ordinary English, a record preserves a question exactly when every attainable record value forces an answer to that question." (`mp-implfork-005`). Force Logic is the central layer: "Force Logic is the connection between constructing a distinction and establishing what that distinction entails." (`mp-register-009`)
 - **Force gives four answers.** In the newest naming (UI 10:15 to 10:42 AM, Dec 21): Is (every compatible case satisfies the question), Isn't (none does), Both (both kinds exist), Neither (no case fits the given conditions) (`ov-chain-008`). A fifth status, Unknown, means the computation ran out. It is not an answer (`ov-beal-006`).
@@ -21,6 +24,25 @@ The Obelisk algorithm is **one test, run in a loop**. The overnight work states 
 - **What acts.** Billy, Dec 20 at 23:41 UTC: "When was this ever not a single launch of an expression i.e. an LLM session i.e. an agent i.e. human LLM both whatever it’s all treated as a sovereign unit unto itself" (`mp-lastturns-004`). The answer: "The expression is already the agent. The launch is already the instantiation. Sovereignty belongs to the expression itself." (`mp-lastturns-005`)
 - **The words.** The program's dictionary has 32 words (Q82). Overnight, the Fork checked them again: "There is no need to introduce a 33rd word for permission." (`ov-fork-008`). The 31 comes from Billy's own order in a Gemini session: "Get 'model' the fuck out of here. Stop all that. An expression is an ai session, that's it. Interchangeable with 'agent'" (`mp-after-016`). The Codex blueprint carried out the rule and kept the count: "There is no session-creating `model(...)` wrapper. Never rewrite the history to a fictitious deployed 31-token compiler." (`mp-implfork-001`). So the built count is 32. Whether `model` should go entirely is Billy's call.
 - **What it still cannot do.** It does not make anything happen by itself. The overnight work names the gap: "The principal outstanding challenge is closing the remaining gap between an available interaction and self-directed enactment, while accounting for how the admissible interaction space itself evolves." (`ov-chain-005`, UI about 1:07 AM). Or: "how the result of one expression becomes a participant in another expression, without somebody external deciding that it should." (`ov-fork-014`, UI about 3:46 AM)
+
+## The newest synthesis: the operational spine (Dec 22, 23:06 UTC)
+
+It is on Billy's Drive since Dec 22 at 23:06 UTC and not yet in this repo. The recovery effort wrote it as a reading of the overnight work: "This is a source-grounded synthesis, not another verbatim native transcript." (Q104). It adds no new results. It sorts what the five threads did.
+
+Its summary: "The overnight work is best understood as a **progressive reduction of the resource requirements of forced continuation**." (Q98). It splits the work into six layers:
+
+1. Semantic existence: some case fits the conditions, and it has one answer. That is Force (Q99).
+2. Observation sufficiency: which pairs of cases the record cannot tell apart. That is the test (Q100).
+3. State transition: the record stays sufficient under the allowed operations.
+4. Representation and memory: how many future classes must be kept.
+5. Acquisition and computation: what it costs to get and use the record.
+6. Enactment and selection: what makes one next step happen. "This last layer is not implied by any of the first five." (Q101)
+
+Layers 3 to 5 are in the same list, at lines 29 to 31. Its core statement of the test: "The actual minimal predictive state is the range of F, not the size of X, a geometry's ambient dimension, or a scalar entropy. If all initial compatible states have the same target answer then it is forced." (Q102). Here F is the full list of answers that one case gives to every allowed future sequence of operations.
+
+What it says is still to be proved: "But the central uncompleted integration is a proof of a compositional primitive contract that itself forces the relevant observation family, selection/persistence criteria, weighting and compatible joint realization." (Q103). In plain words: no one has yet shown that the starting rules themselves force which observations count, which next step is taken, and how cases are weighted.
+
+It also maps 15 links between the five threads, and marks each one as a direct import, a shared mathematical result or only a parallel (`CROSS-LANE-EDGES` in its zip). It leaves the gap count as it was: "Existing 121 transcript boundaries are unchanged." (Q105)
 
 ## The latest: the overnight sessions (Dec 20 evening to Dec 21 morning)
 
@@ -201,6 +223,8 @@ In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open
 
 ## Corrections
 
+**Version 10.** Adds the newest synthesis, the operational spine, from the Drive (Q98 to Q105).
+
 **Version 9.**
 
 - Version 8 called the Dec 20 to 21 session the latest. The overnight sessions are later (`ov-chain-001`, `mp-after-001`, `mp-peer-002`).
@@ -229,7 +253,7 @@ Another session that Billy opened checked version 4 of this write-up against the
 
 ## Sources
 
-The full quotes are in `claims/WRITE-UP.jsonl`.
+The full quotes are in `claims/WRITE-UP.jsonl`. Files that start with `drive:` are on Billy's Drive and not yet in this repo.
 
 | Id | Date | File | Line or message |
 |---|---|---|---|
@@ -330,6 +354,14 @@ The full quotes are in `claims/WRITE-UP.jsonl`.
 | Q95 | 2026-12-22 | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Fork-Blueprint-arc.md` | 185 |
 | Q96 | 2026-12-22 | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Beal-arc.md` | 1 |
 | Q97 | 2026-12-22 | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!02-current/Blueprint-pre-midnight-supplement.md` | 388 |
+| Q98 | 2026-12-22 23:06 UTC (Drive time) | `drive:THE-OPERATIONAL-SPINE.md` | 5 |
+| Q99 | 2026-12-22 23:06 UTC (Drive time) | `drive:THE-OPERATIONAL-SPINE.md` | 27 |
+| Q100 | 2026-12-22 23:06 UTC (Drive time) | `drive:THE-OPERATIONAL-SPINE.md` | 28 |
+| Q101 | 2026-12-22 23:06 UTC (Drive time) | `drive:THE-OPERATIONAL-SPINE.md` | 32 |
+| Q102 | 2026-12-22 23:06 UTC (Drive time) | `drive:THE-OPERATIONAL-SPINE.md` | 21 |
+| Q103 | 2026-12-22 23:06 UTC (Drive time) | `drive:THE-OPERATIONAL-SPINE.md` | 100 |
+| Q104 | 2026-12-22 23:06 UTC (Drive time) | `drive:Codex-Obelisk-cross-lane-operational-spine-20261222.zip!README.md` | 3 |
+| Q105 | 2026-12-22 23:06 UTC (Drive time) | `drive:THE-OPERATIONAL-SPINE.md` | 107 |
 
 ### Findings used above
 
@@ -439,7 +471,7 @@ Each finding is in `missing-pass/<id without its number>.jsonl`. Files that star
 - **Reading packs:** all 488 were read. By their readers' own account, 413 were read in full. `NOT-READ.md` gives what the other 75 skipped or only skimmed. `COVERAGE.csv` lists every pack. `PACK-CONTENTS.csv` says which file is in which pack. 
 - **Text found only in PDFs, web pages, tables and data files** is in packs `J-extra` (current) and `K-older-extra` (older).
 - **Missing pass, Dec 22:** 15 finder agents read the newest material again, and 5 checkers tried to refute each finding: 305 findings, 213 confirmed, 87 partly confirmed, 5 refuted. Every quote passed the script check. Their reports are in `missing-pass/`.
-- **Drive files newer than the copy:** read in a scratch folder outside the repo. The 55 new source files in the breakthrough-passages zip, the reading map and the v11 kit's notes were read in full. The 4.5 MB receipts table and most build scripts in the other two zips were not read.
+- **Drive files newer than the copy:** read in a scratch folder outside the repo. The operational spine and its edge table and notes were read in full; its Lean evidence files are copies of files already in the collection. The v11 master itself (11.3 GB, still being uploaded in 15 parts) was not read. The 55 new source files in the breakthrough-passages zip, the reading map and the v11 kit's notes were read in full. The 4.5 MB receipts table and most build scripts in the other two zips were not read.
 - **Hidden session messages:** 699 different requests and answers are marked `[withheld]` in the short session copies (`Grand150/src`). 433 have their text in the saved session files (packs `L-withheld`). This includes the Dec 13 session that built Core. The other 266 have their text in the longer copies (`GrandRead/history`). All of that text is now in the packs.
 - **Session text found later:** 105 requests and answers that are only in the longer session copies (`GrandRead/history`) were packed and read (pack `M-gap-000`). So were 14,363 progress notes that the AI wrote while it worked and that hold text found nowhere else (packs `N-notes`). Another session found the first of these two gaps.
 - **Left out of the packs:** exact repeats, progress notes with no new text, raw number files (`DATA-FILES-NOT-READ.csv`), generated or outside data (`EXTRA-TEXT-NOT-READ.csv`), `.obl` programs and tables, program code, logs, and images other than the notebook page.
