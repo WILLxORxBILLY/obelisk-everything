@@ -16,7 +16,7 @@ Agent-written, 2026-12-23. Billy's request for this session: walk through every 
 - **[Lean, here]**: I proved it again in my own Lean file, `checks/Core.lean` (Lean 4.15.0, no Mathlib; compiled with no errors).
 - **[written]**: a written proof in the source.
 - **[finite]**: a finite or brute-force check in the source.
-- **[finite, here]**: I checked it again by brute force in a scratch calculation of my own (`checks/checks.py`, output in `checks/checks.log`; all 12 pass). The tool is Python. Python is not part of Obelisk; it is only my calculator here. None of these checks is written in `.obl`.
+- **[finite, here]**: I checked it again by brute force in a scratch calculation of my own (`checks/checks.py`, output in `checks/checks.log`; all 12 pass). The tool is Python. Python is not part of Obelisk; it is only my calculator here. Eight of them are now also written in `.obl` (`checks/obl/`, 80 judgments; read its README for what is and is not expressible, and note the evaluator has not run them).
 - **[open]**: no proof found.
 - **[supplied]**: a premise put in by hand.
 

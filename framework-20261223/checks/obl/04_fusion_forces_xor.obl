@@ -1,0 +1,48 @@
+# Checks the overnight fusion theorem (Dec 21): readings f = a + h and g = b + h share the interior h.
+# Of all 16 bits k(f, g), exactly four are fixed by (a, b) without h: the two constants, XOR and XNOR.
+# So the only informative surviving consequences are XOR and its complement.
+model Fusion {
+  case [c000, c001, c010, c011, c100, c101, c110, c111]
+}
+read a = [0, 0, 0, 0, 1, 1, 1, 1]
+read b = [0, 0, 1, 1, 0, 0, 1, 1]
+read h = [0, 1, 0, 1, 0, 1, 0, 1]
+read one = [1, 1, 1, 1, 1, 1, 1, 1]
+read f = other(a, h)
+read g = other(b, h)
+read nf = other(f, one)
+read ng = other(g, one)
+read k0000 = other(f, f)
+prove covers([a, b], k0000)
+read k0001 = change(f, g)
+refute covers([a, b], k0001)
+read k0010 = g
+refute covers([a, b], k0010)
+read k0011 = other(g, change(f, g))
+refute covers([a, b], k0011)
+read k0100 = f
+refute covers([a, b], k0100)
+read k0101 = other(f, change(f, g))
+refute covers([a, b], k0101)
+read k0110 = other(f, g)
+prove covers([a, b], k0110)
+read k0111 = other(other(f, g), change(f, g))
+refute covers([a, b], k0111)
+read k1000 = one
+prove covers([a, b], k1000)
+read k1001 = other(one, change(f, g))
+refute covers([a, b], k1001)
+read k1010 = other(one, g)
+refute covers([a, b], k1010)
+read k1011 = other(other(one, g), change(f, g))
+refute covers([a, b], k1011)
+read k1100 = other(one, f)
+refute covers([a, b], k1100)
+read k1101 = other(other(one, f), change(f, g))
+refute covers([a, b], k1101)
+read k1110 = other(other(one, f), g)
+prove covers([a, b], k1110)
+read k1111 = other(other(other(one, f), g), change(f, g))
+refute covers([a, b], k1111)
+# XOR survives as the private disagreement itself
+prove force(one, 1, other(other(f, g), other(a, b)), 0)
