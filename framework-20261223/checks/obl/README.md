@@ -2,7 +2,7 @@
 
 Agent-written, 2026-12-23. Each file states one claim from FRAMEWORK.md as `.obl` judgments, using only `case`, `read`, `other`, `change`, `covers`, `force`, `derive`, `build`, `prove` and `refute`. These are the finite-1 words plus `derive` and `build`.
 
-**Not yet run by the Obelisk evaluator.** The Rust `obelisk-lang` is collection code, so I did not run it. Instead I read its rules in `fundamental-9d56c052/rust/src/dictionary.rs` and `engine.rs`, coded those rules by hand in a scratch file outside the repo, and checked every line. All 80 judgments come out as written. Running `obelisk-lang` is not possible from the collection: it needs the `obelisk-core` crate from `obelisk-v8`, which is not in the collection or on GitHub (probably on the Mac mini). Once that crate is here, `obelisk-lang` on these files settles them.
+**Run by the Obelisk evaluator, Dec 23: 80 of 80 judgments satisfied.** I built `obelisk-lang` from a scratch copy of `fundamental-9d56c052/rust` (Billy allowed the build and the run). Its dependency `obelisk-core` (from `obelisk-v8`) is not in the collection, so I wrote a stand-in for the only two items it imports, `receipt` and `otherness::Space`: `receipts/obelisk-core-STANDIN.rs`. `Space` puts port i at row D[i] and sets b(a,x) = u·x where Du = a. Only `02a_f4_constant_k3.obl` declares a `compare` table, so only it touches the stand-in. Every file ran with `obelisk-lang run`, exit 0, `all_satisfied: true`; the full receipts are in `receipts/`. Before that I had checked all 80 by hand against `dictionary.rs` and `engine.rs`, with the same result.
 
 | File | Claim | Judgments |
 |---|---|---|
