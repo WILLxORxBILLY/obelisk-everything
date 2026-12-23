@@ -39,7 +39,7 @@ So the algorithm has a centre and a whole:
 | Geometry and quantum | the comparison form is the commutation form of signed words; the cone is a chart of the test | F8, F18, Core `Sign.swift` |
 | Limit | it does not choose the question and does not choose the next step | D6 amendment, A1, A2, `Q13` |
 
-Why it works, in one line (my reading, tested in section 1.12): the claimed "two structures" behind its results are one. The commutation form is the record that otherness supplies, and the "radical index" is the number of fibres of that record. Everything the algorithm proved is the fibre test applied to a record that someone stated exactly.
+Why it works, in one line (my reading, tested in section 1.12): the claimed "two mathematical structures" behind its results are one. The commutation form is the record that otherness supplies, and the "radical index" is the number of fibres of that record. Everything the algorithm proved is the fibre test applied to a record that someone stated exactly.
 
 ---
 
@@ -49,7 +49,7 @@ Why it works, in one line (my reading, tested in section 1.12): the claimed "two
 
 **The register's form.** D4: "What distinctions must survive?" with the boxed rule `R(x)=R(y) ⟹ q(x)=q(y)`, and "`R` is what survives; `q` is what must remain determinable." (`1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D4/text.md`, by Dec 18). F15 makes it general for any answer type: `R ⊢ q ⟺ ∀x,y, R(x)=R(y) ⇒ q(x)=q(y)`, "Every distinction required by the outcome must survive in the record." (`spec/F15/text.md`). D7 keeps it outside the grammar as `recover(record, query)` (`Q18`, `Q89`).
 
-**The built form.** The 32-word dictionary does the test with `covers`: "Checks ∀ i<j, W(i)=W(j) ⟹ q(i)=q(j); emits first-appearance decoder or least collision (i₀,j₀)." (`fundamental-9d56c052/DICTIONARY.md`, word 19). The parser retires `recover`: "unified under 'covers(W, q)' and 'force(W, w, q)'" (`Q68`).
+**The built form.** The 32-word dictionary does the test with `covers`: "Checks $\forall i<j,\; W(i)=W(j) \implies q(i)=q(j)$; emits first-appearance decoder or least collision $(i_0,j_0)$." (`fundamental-9d56c052/DICTIONARY.md`, word 19). The parser retires `recover`: "unified under 'covers(W, q)' and 'force(W, w, q)'" (`Q68`).
 
 **Earliest named form.** Dec 12 glossary: "The verifier used here tests whether a requested answer is constant on each class of cases with the same available record." (`Q1`). Dec 13, a session told to use only the algorithm: "If two cases share a record and require different answers, that record is insufficient." (`Q2`).
 
@@ -81,13 +81,13 @@ Force is the judgment read at one record value. F16: compatible cases `F_r = {x 
 
 ## 1.3 The certificate: proof or collision
 
-F17: "determination ⟺ finite derivability", with `S ⊢_derive q ⟺ q ∈ S^⊥⊥` and `S^⊥ = {(x,y) : ∀s∈S, s(x)=s(y)}` (`spec/F17/text.md`). "F17 states that the semantic judgment `recover` and the syntactic judgment "has a derivation" coincide." (`mp-register-013`). The assumptions are load-bearing: finite cases, finite readings, the constant 1, and R1. "Without the constant, the closure falls short of `S^⊥⊥` in 324 of 400 cases" (`mp-register-012`).
+F17 boxes the statement that determination is equivalent to finite derivability, with `S ⊢_derive q ⟺ q ∈ S^⊥⊥` and `S^⊥ = {(x,y) : ∀s∈S, s(x)=s(y)}` (`spec/F17/text.md`). "F17 states that the semantic judgment `recover` and the syntactic judgment "has a derivation" coincide." (`mp-register-013`). The assumptions are load-bearing: finite cases, finite readings, the constant 1, and R1. "Without the constant, the closure falls short of `S^⊥⊥` in 324 of 400 cases" (`mp-register-012`).
 
-The built word `derive`: "Constructive `proof_or_collision`: synthesizes folded `Formula<k>` if `covers`, else returns least twin (i₀,j₀)." (`DICTIONARY.md`, word 24). So every run of the test ends in a checkable object: a formula built from the readings with `other` and `change`, or the least pair that breaks it. `perp` lists every pair the readings cannot separate (word 22). `prove` and `refute` ask for the positive or the negative verdict and emit a Lean certificate with a SHA-256 receipt (words 31, 32).
+The built word `derive`: "Constructive `proof_or_collision`: synthesizes folded `Formula<k>` if `covers`, else returns least twin $(i_0,j_0)$." (`DICTIONARY.md`, word 24). So every run of the test ends in a checkable object: a formula built from the readings with `other` and `change`, or the least pair that breaks it. `perp` lists every pair the readings cannot separate (word 22). `prove` and `refute` ask for the positive or the negative verdict and emit a Lean certificate with a SHA-256 receipt (words 31, 32).
 
 **A "no" is a result.** Dec 17 referee note: "A "no" with a witness, followed by an exact statement of what must be added, is the designed output of the method." (`Q36`). `CANON.md`: "The collision and exact minimum repair together are a positive result." (`pt-algorithm-018`).
 
-**Canonical witness.** D4 already asked which pair a checker returns: "it must be fixed (e.g. least pair in a fixed order of X), or the trace will vary." (`spec/D4/text.md`, O4.5). F15 fixes it: "the least pair of `Δq \ ΔR` under a fixed order on X". This matters in practice; two engines differ (section 4.6).
+**Canonical witness.** D4 already asked: "If the checker emits counterexamples, which pair it returns must be fixed (e.g. least pair in a fixed order of X), or the trace will vary." (`spec/D4/text.md`, O4.5). F15 fixes it: "the least pair of `Δq \ ΔR` under a fixed order on X". This matters in practice; two engines differ (section 4.6).
 
 ## 1.4 The minimum repair
 
@@ -109,7 +109,7 @@ In my random sample of 1,500 cases, the frozen supplement was larger than re-enc
 
 **What the minimum does not say.** Dec 21, 00:11 UTC: "The lower bound concerns information. **It does not establish the need for an external authority, a random generator or a separately stored bit.**" (`pt-algorithm-006`). The repair is a count. Where the missing distinction comes from is a separate question.
 
-**My reading.** The working method means the minimum repair; the register means the coarsest record. They answer different questions: "how small can a record be and still work" against "how little must be added to this record". A run must say which one it computes, and, if it adds, from what menu. Billy has not ruled on this.
+**My reading.** The working method means the minimum repair; the register means the coarsest record. They answer different questions: how small can a record be and still work, against how little must be added to this record. A run must say which one it computes, and, if it adds, from what menu. Billy has not ruled on this.
 
 ## 1.5 Stripping what was supplied: forced against supplied
 
@@ -150,7 +150,7 @@ Dec 18: "6. Repeat after composition." (`Q35`). This is the only numbered text w
 
 - **Closure helps.** What a record determines is closed under `other`, `change`, tuples and post-processing (D4, D5, F15). So composing determined answers gives determined answers.
 - **Composition can still break a record.** "Consequently, **preserving comparison is insufficient to guarantee preservation of identity.** The compiler must respect the full promised observation boundary." (`ov-chain-012`). The compression defect measures what composition loses (section 3, item "compression defect").
-- **Words.** `compose` "Eliminates shared port q via quadratic compilation" and can be undefined; `reuse` checks that a record stays sufficient after a step (`DICTIONARY.md`, words 16, 25).
+- **Words.** `compose` "Eliminates shared port $q$ via quadratic compilation" and can be undefined; `reuse` checks that a record stays sufficient after a step (`DICTIONARY.md`, words 16, 25).
 - **Where expressions compose.** "Two expressions can directly interact precisely through a shared port on the fusion boundary." (`mp-editions-006`). Early form, Dec 8: "Two expressions sharing outer ports $(x, y)$ **compete**; expressions factoring $(x, k) + (k, y)$ **compose**" (`Q61`).
 
 ## 1.8 Cost
@@ -179,7 +179,7 @@ Dec 18: "6. Repeat after composition." (`Q35`). This is the only numbered text w
 
 The last saved session ran the algorithm on direction itself (Dec 21, 00:11 and 00:40 UTC, `conversation/main.md`). It found the exact edge of what is forced. The fused profile of a positive turn is forced in either direction; which participant changes is not; exactly one of two new comparisons must become positive. The direction "is already there whenever the relevant asymmetry is already there. The Obelisk algorithm can recover it, establish the minimum record required to preserve it, and certify precisely when the expressions genuinely permit more than one direction." (`Q86`). The open question it left: "does the expression's existing construction force which one is enacted next, or is the complete collection of available interactions itself the required result?" (`Q22`). This is the worked example of Part 4.
 
-## 1.12 Why it works: testing the "two structures" claim
+## 1.12 Why it works: testing the "two mathematical structures" claim
 
 **The claim.** A Dec 19 overview: "The original question — why the Obelisk algorithm discovers theorems — has a partial answer now: it is repeatedly constructing the same two mathematical structures (fibre factorization + commutator radical index) across domains that did not know they shared them." (`4-outside-problems/20261222-repo-obelisk-research-20261220/sources/local/Downloads/Obelisk-Full-Picture-19Dec.md`, line 170; Dec 19, about 05:58 CST; `gap-portfolio-017`). Its Theorem A is the recovery theorem. Its Theorem B is "the Pimsner–Popa complete index $$2^{\dim V - \dim \mathrm{rad}(B)}$$ of an alternating bilinear commutator form B." (same file, lines 111 to 128).
 
@@ -190,9 +190,9 @@ The last saved session ran the algorithm on direction itself (Dec 21, 00:11 and 
 
 So Theorem B is Theorem A applied to one particular record: the record that otherness supplies. This fits the register, where comparison is the fundamental operation and the records of F3 are comparisons with anchors (`mp-register-006`, `mp-register-007`).
 
-**Why this explains the results** (my reading). The algorithm forces every claim into a finite statement: cases, a record, an answer. In the Obelisk material, records are almost always built from comparison, and comparison is the commutation form of signed words (section 1.9). So the obstructions that appear are fibres of commutation records: radicals, ranks, kernels, cosets. The algorithm finds the same object across fields because it reduces each field to "which pairs does this commutation record fail to separate". Paid cost enters the same way: F9 gets the product `B(pA, qZ) = pq` from the form with input-dependent operands (`spec/F9/text.md`).
+**Why this explains the results** (my reading). The algorithm forces every claim into a finite statement: cases, a record, an answer. In the Obelisk material, records are almost always built from comparison, and comparison is the commutation form of signed words (section 1.9). So the obstructions that appear are fibres of commutation records: radicals, ranks, kernels, cosets. The algorithm finds the same object across fields because it reduces each field to one question: which pairs does this commutation record fail to separate? Paid cost enters the same way: F9 gets the product `B(pA, qZ) = pq` from the form with input-dependent operands (`spec/F9/text.md`).
 
-**Limits of this test.** I checked the identity in finite linear algebra only. I did not check the outside results the Dec 19 overview lists under each theorem (the APW Conjecture 33 refutation, SIC separations and others). Results that are not about a commutation record still use Theorem A alone: Force-to-SAT, the all-length memory theorem, the prime power-mean result. So "two structures" is better read as "one test, and one record that keeps recurring".
+**Limits of this test.** I checked the identity in finite linear algebra only. I did not check the outside results the Dec 19 overview lists under each theorem (the APW Conjecture 33 refutation, SIC separations and others). Results that are not about a commutation record still use Theorem A alone: Force-to-SAT, the all-length memory theorem, the prime power-mean result. So the "two mathematical structures" are better read as one test and one record that keeps recurring.
 
 ---
 
@@ -287,14 +287,14 @@ These sessions wrote their own wrappers around the same middle (a collision, the
 | Four steps (cone3d) | "`1. What is forced?` → `2. What collides?` → `3. Minimum repair & complete index` → `4. Inhabitance & next irreducible reduction`" | `F-outside-047-001` |
 | Four steps (Sibson) | "Obelisk 4-Step Assumption-Stripping, Fibre-Collision & Minimum-Repair Algorithm", with collision as step 3 and repair as step 4 | `F-outside-047-002`, `F-outside-047-006`, `F-outside-047-007` |
 | Split, Map, Force, Check, Repair (quadratic codes) | "`Split -> Map -> Force -> Check -> Repair`" | `F-outside-049-001` |
-| Another "four Canon questions" | Q1 the hidden space, Q2 the observation map, Q3 constancy on fibres, Q4 the certificate | `F-outside-049-003` to `007` |
+| Another set of "four Obelisk Canon questions" | Q1 the hidden space, Q2 the observation map, Q3 constancy on fibres, Q4 the certificate | `F-outside-049-003` to `007` |
 | Conjecture loop (24-cell) | "formulate a sharp structural conjecture, probe it ... collide any failure or unexpected witness against algebraic invariants" | `F-outside-045-001` |
 
 **The Antigravity lanes.** In a set of Antigravity studies (date unknown, December): "The mathematical line common to the studies is that a coarse observation can identify distinct states with different answers. The relevant theorem identifies either a sufficient repair or the size of the fibre that any repairing observation must distinguish." (`gap-providers-025`, `3-studies/whole-picture-and-reviews/verbatim-29199/agy.md`).
 
 ## 2.6 What the forms share
 
-Every form keeps the same middle: fix cases, record and answer; find two cases with one record and two answers; report the repair. They differ in four places: whether they start by stripping premises (`CANON.md`, Dec 21) or by fixing the admissible set (Dec 18); whether the repair is "derived" (Dec 18), "investigated" (Dec 21) or "proved with a lower bound" (`CANON.md`); whether they repeat after composition (only Dec 18); and how they certify (Lean and receipts in the dossiers, `prove`/`refute` in `.obl`). The protocol in Part 4 keeps the middle and makes each of the four choices explicit.
+Every form keeps the same middle: fix cases, record and answer; find two cases with one record and two answers; report the repair. They differ in four places: whether they start by stripping premises (`CANON.md`, Dec 21) or by fixing the admissible set (Dec 18); whether the repair is "derived" (Dec 18), "investigated" (Dec 21) or proved with a lower bound (`CANON.md`); whether they repeat after composition (only Dec 18); and how they certify (Lean and receipts in the dossiers, `prove`/`refute` in `.obl`). The protocol in Part 4 keeps the middle and makes each of the four choices explicit.
 
 
 # Part 3. What it achieved
@@ -356,7 +356,7 @@ A no with a witness is a designed output (`Q36`). These are the ones the record 
 | 10 | One least collision across engines | "the Fundamental `covers` kernel scans first index then second and returns collision `(0,3)`. v8 pushes the first conflict encountered during an arrival scan and returns `(1,2)`." | `mp-editions-018`; mine (Core's scan gives (1,2) too) |
 | 11 | A line witness | "With A=B the inner commutator vanishes and the implementation sets the shared-port flag for every C." | `Source-Audit.md` section 4 |
 | 12 | Obligation and permission layers the AI had added | "I then promoted that proposed mechanism into a foundational architectural requirement" (withdrawn) | `mp-editions-005`, `mp-implfork-002` |
-| 13 | "Non-invertible symmetry forces memory" | "The broad claim that non-invertible symmetry itself forces persistent memory is false at the channel level." | `r3-physics-039` |
+| 13 | The claim that non-invertible symmetry forces memory | "The broad claim that non-invertible symmetry itself forces persistent memory is false at the channel level." | `r3-physics-039` |
 | 14 | Indivisibility from fusion | "the indivisible shadow of the defect came from its signs, not from its fusion rule. A closed route." | `r3-physics-038` |
 | 15 | A Gemini four-value arithmetic | "it loses a distinction between the formal defect and the combined support of the two invertible labels." | `gap-providers-020` |
 | 16 | A universal pair-product obstruction (K11) | "Seed 716651 refutes the universal pair-product obstruction" | `gap-results-014` |
@@ -517,7 +517,7 @@ prove force(r12,1,change(ac,bd),0)
 4. Next reduction: "**Does the distinction determining where that forced result participates next already exist somewhere in the complete operative expression?**" Billy's next order at 00:27 UTC attacked exactly that (`Q8`), and the 00:40 answer is item 17 of Part 3.
 
 **What the example teaches.**
-- The algorithm did not answer "yes, deterministic" or "no". It split the claim into what is forced (the profile, the parity of AC and BD) and what is supplied (which side changes), with a witness and a one-bit repair.
+- The algorithm did not answer a plain yes or no. It split the claim into what is forced (the profile, the parity of AC and BD) and what is supplied (which side changes), with a witness and a one-bit repair.
 - The recorded `derive` certificate for the repaired record is correct but not cheap: 1,074 characters with 20 `change` nodes (counted from `Direction.json`), where `other(bit(1), direction)` gives AC with no paid step (ac = [1,0], direction = [0,1]). That is F17's "no optimality claim" in practice. If cost matters, search for the cheapest formula as a separate step (`build`, `encode`).
 
 ---
@@ -529,7 +529,7 @@ prove force(r12,1,change(ac,bd),0)
 - The overnight work of Dec 21 is rebuilt from screen recordings. 121 gaps remain open (`deep-pass-20261222/WRITE-UP.md`, "The Codex recovery count"). I did not unpack the split recovery zips; I relied on the deep-pass claims for them.
 - I did not count the sessions that received the Dec 20 order "FORCIBLY USE OBELISK ALGORITHM TO PROVE REDUCE OR UNIFY".
 - I did not check the outside results that the Dec 19 overview lists under its two theorems, including the APW Conjecture 33 refutation.
-- My check of the "two structures" claim is finite linear algebra over GF(2) with up to 6 dimensions and random forms. It is not a proof, though the identity it checks is standard.
+- My check of the "two mathematical structures" claim is finite linear algebra over GF(2) with up to 6 dimensions and random forms. It is not a proof, though the identity it checks is standard.
 - The 26,000 claims in `deep-pass-20261222/claims/` were searched by keyword, not read in full. Some uses of the algorithm may be missing from Part 2.
 - The two sibling documents (`framework-20261223/FRAMEWORK.md`, `obl-20261223/OBL.md`) were not on the remote when I looked, so I could not align with them.
 - The five Dec 22 to 23 syntheses on Billy's Drive were read only through the write-up's quotes.
@@ -564,3 +564,216 @@ prove force(r12,1,change(ac,bd),0)
 11. **What the quarter turn needs.** One overnight answer says "Nothing about angles, orthogonality, entropy, Hilbert space or spatial dimension has been stipulated." (`pt-supplied-013`). Another, about the same line: "We still supply a real linear rank condition and a common weighted record." (`pt-supplied-014`). Both can be true of different steps, but the reports do not say which step needs which.
 12. **"Zero `Classical.choice`".** `DICTIONARY.md` claims zero `Classical.choice` for its kernel. The recovery theorem it rests on uses `Classical.choose` in its proof (`Recovery.lean`), and `CANON.md` allows `Classical.choice` among the permitted axioms. These are different files, so this is a tension in wording, not a false statement I could show.
 
+## Sources
+
+Every id used above, with its file, line and date as recorded in `deep-pass-20261222/` (`claims/`, `prior-tests/`, `missing-pass/`). The exact quote for each is in that id's `.jsonl` line. `drive:` files are on Billy's Drive and not in this repo.
+
+| Id | File and line | Date |
+|---|---|---|
+| `Q1` | `3-studies/otherness/earlier/Obeliskal-Theory/notes/Glossary.md`:5 | 2026-12-12 |
+| `Q2` | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/45`:4185 | 2026-12-13 12:31 UTC |
+| `Q3` | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md`:3086 | 2026-12-21 00:11 UTC |
+| `Q4` | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/CANON.md`:19 | 2026-12-17 or later |
+| `Q7` | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/CANON.md`:22 | 2026-12-17 or later |
+| `Q8` | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md`:3276 | 2026-12-21 00:27 UTC |
+| `Q12` | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/45`:4218 | 2026-12-13 12:31 UTC |
+| `Q13` | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/45`:4220 | 2026-12-13 12:31 UTC |
+| `Q15` | `6-older/20261222-repo-obelisk-v5/Obelisk/Recovery.lean`:5 | 2026-12-05 or earlier |
+| `Q16` | `2-core-and-proofs/20261222-repo-obelisk-v6/core/Obelisk/Recovery.lean`:2 | 2026-12-15 or earlier |
+| `Q17` | `3-studies/apps-and-tools/earlier/obelisk-core/README.md`:34 | 2026-12-13 |
+| `Q18` | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D7/text.md`:22 | by 2026-12-18 |
+| `Q20` | `1-obl-language/obelisk_expression_session_agent_full_dossier.zip!obelisk_expression_session_agent_full_dossier/chapters/05_SOVEREIGN_31_WORD_AGENT_HARNESS_SPECIFICATION.md`:73 | 2026-12-21 |
+| `Q22` | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md`:3976 | 2026-12-21 00:40 UTC |
+| `Q23` | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md`:3920 | 2026-12-21 00:40 UTC |
+| `Q32` | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/29`:5716 | 2026-12-17 17:10 UTC |
+| `Q35` | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/28`:10704 | 2026-12-18 19:23 UTC |
+| `Q36` | `2-core-and-proofs/20261222-repo-obelisk-v7-ship/verification/dec17-0053-all-sessions.md`:112 | 2026-12-17, 03:45 |
+| `Q37` | `3-studies/whole-picture-and-reviews/grand-synthesis-1218-d/Turns.tsv`:65 | 2026-12-17 |
+| `Q40` | `3-studies/outside-problems/lane3-dynamic-ports-noisy-synthesis-and-approval/lean/ObeliskAlgorithmForcedSynthesis.lean`:13 | date unknown |
+| `Q42` | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/CANON.md`:19 | 2026-12-17 or later |
+| `Q45` | `3-studies/apps-and-tools/earlier/obelisk-core/README.md`:33 | 2026-12-13 |
+| `Q50` | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js`:22.1.6373 | 2026-12-13 18:07 UTC |
+| `Q54` | `6-older/20261222-repo-obelisk-theory/theory/sources/l3-closure/ORIGINAL-DIALOGUE.md`:2011 | 2026-09-22 |
+| `Q61` | `6-older/20261222-repo-obelisk-v4/context/03-research/sources/retired-2026-12-08-gameplan/obelisk_v4_master_gameplan.md`:34 | 2026-12-08 |
+| `Q66` | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/6`:2185 | 2026-12-20 02:21 UTC |
+| `Q67` | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/6`:2437 | 2026-12-20 02:30 UTC |
+| `Q68` | `1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/rust/src/ast.rs`:214 | date unknown |
+| `Q69` | `3-studies/apps-and-tools/earlier/obelisk-core/Sources/Compiler.swift`:32 | 2026-12-13 |
+| `Q74` | `1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/rust/src/dictionary.rs`:966 | date unknown |
+| `Q78` | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md`:2552 | 2026-12-20 23:59 UTC |
+| `Q85` | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md`:3922 | 2026-12-21 00:40 UTC |
+| `Q86` | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md`:3982 | 2026-12-21 00:40 UTC |
+| `Q87` | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md`:3928 | 2026-12-21 00:40 UTC |
+| `Q88` | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D7/text.md`:17 | by 2026-12-18 |
+| `Q89` | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D7/text.md`:22 | by 2026-12-18 |
+| `Q99` | `drive:THE-OPERATIONAL-SPINE.md`:27 | 2026-12-22 23:06 UTC (Drive time) |
+| `Q101` | `drive:THE-OPERATIONAL-SPINE.md`:32 | 2026-12-22 23:06 UTC (Drive time) |
+| `Q106` | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a26759-4efe-76b1-b0b8-2292d8568d7c.js`:35.1.8852 | 2026-12-17 07:23 UTC |
+| `Q107` | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a26759-4efe-76b1-b0b8-2292d8568d7c.js`:35.1.8852 | 2026-12-17 07:23 UTC |
+| `Q110` | `drive:HOW-THE-BREAKTHROUGHS-BECAME-POSSIBLE.md`:3 | 2026-12-23 00:50 UTC (Drive time) |
+| `Q113` | `drive:Codex-Obelisk-recursive-foundations-exact-source-addendum-20261223.zip!README.md`:9 | 2026-12-23 00:54 UTC (Drive time) |
+| `Q114` | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F15/text.md`:13 | by 2026-12-18 |
+| `Q116` | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/archive/F23-F24-rolled-back.md`:38 | 2026-12-18 |
+| `Q117` | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/archive/F23-F24-rolled-back.md`:1 | 2026-12-18 |
+| `Q118` | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a288cc-d32f-75f3-a792-fdf4486cb123.js`:20.2.1806 | 2026-12-18 20:31 UTC |
+| `Q119` | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a288cc-d32f-75f3-a792-fdf4486cb123.js`:20.2.1913 | 2026-12-18 20:38 UTC |
+| `Q127` | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js`:22.1.155 | 2026-12-13 14:08 UTC |
+| `Q128` | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js`:22.1.880 | 2026-12-13 14:44 UTC |
+| `Q129` | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js`:22.1.7452 | 2026-12-13 19:07 UTC |
+| `Q130` | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js`:22.1.7461 | 2026-12-13 19:10 UTC |
+| `Q131` | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js`:22.1.7862 | 2026-12-13 19:23 UTC |
+| `Q133` | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a266e7-3e80-7882-aeef-aa69f9fac4bc.js`:9.1.32610 | 2026-12-20 09:29 UTC |
+| `Q140` | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F18/text.md`:22 | by 2026-12-18 |
+| `Q145` | `3-studies/exchange-and-witnesses/compose-contact-29199/Join.md`:34 | by 2026-12-21 00:39 UTC (sealed archive) |
+| `Q150` | `3-studies/exchange-and-witnesses/compose-contact-29199/Join.md`:20 | by 2026-12-21 00:39 UTC (sealed archive) |
+| `Q151` | `drive:RESEARCH-TRAJECTORY-AND-RECURSIVE-CONTACT.md`:19 | 2026-12-23 02:52 UTC (Drive time) |
+| `Q152` | `drive:RESEARCH-TRAJECTORY-AND-RECURSIVE-CONTACT.md`:44 | 2026-12-23 02:52 UTC (Drive time) |
+| `Q156` | `3-studies/apps-and-tools/earlier/obelisk-core/Sources/Sign.swift`:118 | 2026-12-13 (Core) |
+| `Q157` | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F8/text.md`:25 | by 2026-12-18 |
+| `Q158` | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F8/text.md`:27 | by 2026-12-18 |
+| `Q159` | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F8/text.md`:27 | by 2026-12-18 |
+| `Q161` | `3-studies/exchange-and-witnesses/metric-29078/Read.md`:24 | by 2026-12-21 00:39 UTC (sealed archive) |
+| `Q162` | `3-studies/exchange-and-witnesses/metric-29078/Read.md`:21 | by 2026-12-21 00:39 UTC (sealed archive) |
+| `Q163` | `drive:PROOF-BANK-AND-MEMORY-LAW.md`:54 | 2026-12-23 03:49 UTC (Drive time) |
+| `Q164` | `3-studies/exchange-and-witnesses/frame-query-01a290db/Result.md`:5 | by 2026-12-21 00:39 UTC (sealed archive) |
+| `Q165` | `drive:PROOF-BANK-AND-MEMORY-LAW.md`:22 | 2026-12-23 03:49 UTC (Drive time) |
+| `Q166` | `drive:PROOF-BANK-AND-MEMORY-LAW.md`:26 | 2026-12-23 03:49 UTC (Drive time) |
+| `Q168` | `3-studies/exchange-and-witnesses/metric-29078/Read.md`:9 | by 2026-12-21 00:39 UTC (sealed archive) |
+| `A-obl-002-029` | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-settlement-20261220/contacts/Theorem.md`:9 | 2026-12-20 |
+| `F-outside-045-001` | `4-outside-problems/24cell_contextuality_dossier_p1_p15/24cell_dossier_sources_lean4_ontology_and_code.zip!24cell_contextuality_dossier_p1_p15/01_MONOLITHIC_HUMAN_AND_AI_DOSSIER.md`:41 | 2026-12-22 |
+| `F-outside-047-001` | `4-outside-problems/obelisk_cone3d_2adic_session_dossier.zip!obelisk_cone3d_2adic_session_dossier/docs/01_SESSION_CHRONICLE_AND_REASONING_ARC.md`:3 | 2026-12-21 |
+| `F-outside-047-002` | `4-outside-problems/obelisk_em_p7_sibson_chain_rule_complete_dossier.zip!obelisk_em_p7_sibson_chain_rule_complete_dossier/01_MASTER_DOSSIER_DOCS/OBELISK_SIBSON_COMPLETE_DOSSIER.md`:6 | 2026-12-21 |
+| `F-outside-047-006` | `4-outside-problems/obelisk_em_p7_sibson_chain_rule_complete_dossier.zip!obelisk_em_p7_sibson_chain_rule_complete_dossier/01_MASTER_DOSSIER_DOCS/OBELISK_SIBSON_COMPLETE_DOSSIER.md`:180 | 2026-12-21 |
+| `F-outside-047-007` | `4-outside-problems/obelisk_em_p7_sibson_chain_rule_complete_dossier.zip!obelisk_em_p7_sibson_chain_rule_complete_dossier/01_MASTER_DOSSIER_DOCS/OBELISK_SIBSON_COMPLETE_DOSSIER.md`:181 | 2026-12-21 |
+| `F-outside-048-002` | `4-outside-problems/obelisk_fourth_moment_all_n_session_dossier.zip!obelisk_fourth_moment_all_n_session_dossier/01_ARC_OF_REASONING/01_METHODOLOGY_OBELISK_ALGORITHM.md`:9 | 2026-12-21 |
+| `F-outside-049-001` | `4-outside-problems/quadratic_ecc_obelisk_master_dossier_phases1_to_13.zip!quadratic_ecc_obelisk_master_dossier_phases1_to_13/00_MASTER_INDEX_AND_DOSSIER/MASTER_DOSSIER.md`:5 | 2026-12-21 |
+| `F-outside-049-003` | `4-outside-problems/quadratic_ecc_obelisk_master_dossier_phases1_to_13.zip!quadratic_ecc_obelisk_master_dossier_phases1_to_13/05_VERBATIM_CODE_PROOFS_AND_RECEIPTS/OBELISK_PHASE12.md`:5 | 2026-12-21 |
+| `O-beal-b-013` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!10-sprint30f/Beal-late-F18-chronology.md`:146 | date unknown |
+| `O-blueprint-036` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/VERBATIM-LOAD-BEARING-EXCERPTS.md`:271 | 2026-12-21 |
+| `O-fork-055` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!06-sprint30b/Fork-0527-to-0547-reconstruction.md`:749 | 2026-12-21 |
+| `O-fork-090` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Fork-Blueprint-arc.md`:179 | 2026-12-21 |
+| `O-newest-002` | `drive:THE-OPERATIONAL-SPINE.md`:7 | 2026-12-22 |
+| `O-newest-008` | `drive:THE-OPERATIONAL-SPINE.md`:46 | 2026-12-22 |
+| `O-newest-063` | `drive:Codex-Obelisk-all-recoverable-breakthrough-passages-20261222.zip!sources/SRC-42766e6c14292d52-POST-CUTOFF-EXACT.jsonl#entry-221.md`:1 | 2026-12-21 |
+| `gap-billy-004` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!06-sprint30b/Native-rate-Fork-geometry-and-pivot.md`:138 | Dec 21, about 3:46 AM UI |
+| `gap-billy-008` | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md`:2552 | 2026-12-20 23:59:24 UTC |
+| `gap-billy-016` | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/1`:2426 (key 1.1.7608) | 2026-12-20 18:48:05 UTC |
+| `gap-geometry-007` | `7-background/obelisk-survey-v6-to-current-20261222-v3.zip!obelisk-survey-v6-to-current-20261222-v3/03_third_pass_whole_picture.md`:33 | 2026-12-22 |
+| `gap-geometry-008` | `7-background/obelisk-survey-v6-to-current-20261222-v3.zip!obelisk-survey-v6-to-current-20261222-v3/03_third_pass_whole_picture.md`:95 | 2026-12-22 |
+| `gap-geometry-009` | `7-background/obelisk-survey-v6-to-current-20261222-v3.zip!obelisk-survey-v6-to-current-20261222-v3/03b_update_after_reading_the_rest.md`:52 | 2026-12-22 |
+| `gap-geometry-018` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!02-current/Fork-load-bearing-excerpts-sprint30.md`:178 | 2026-12-21 UI after 6:48 AM |
+| `gap-geometry-019` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!02-current/Fork-load-bearing-excerpts-sprint30.md`:112 | 2026-12-21 UI 6:48 AM |
+| `gap-geometry-028` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/OCR-S09-all-registered.md`:6259 | 2026-12-21 UI 4:57 AM |
+| `gap-portfolio-004` | `4-outside-problems/20261222-repo-obelisk-research-20261220/conversation/Reductions.md`:963 | 2026-12-21T00:33:46Z |
+| `gap-portfolio-015` | `4-outside-problems/20261222-repo-obelisk-research-20261220/Synthesis.md`:5 | 2026-12-20 |
+| `gap-portfolio-017` | `4-outside-problems/20261222-repo-obelisk-research-20261220/sources/local/Downloads/Obelisk-Full-Picture-19Dec.md`:170 | 2026-12-19 |
+| `gap-providers-001` | `1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md`:44 | 2026-12-19 (dictionary of Dec 19 11:09 UTC per FINDINGS) |
+| `gap-providers-002` | `1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/rust/src/dictionary.rs`:1053 | date unknown |
+| `gap-providers-012` | `1-obl-language/obelisk_session_c_0b90a1b2e4db364e_full_dossier.zip!obelisk_session_c_0b90a1b2e4db364e_full_dossier/07_PRIMARY_UPLOADED_CORPUS/lang.pdf`:p.2 | about 2026-12-08 to 12-10 |
+| `gap-providers-014` | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-blueprint-20261220/Blueprint.md`:32 | 2026-12-20 |
+| `gap-providers-016` | `1-obl-language/obelisk_expression_session_agent_full_dossier.zip!obelisk_expression_session_agent_full_dossier/chapters/05_SOVEREIGN_31_WORD_AGENT_HARNESS_SPECIFICATION.md`:62 | 2026-12-18 to 12-21 (packaged 12-21) |
+| `gap-providers-020` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!05-sprint30-completion/Atlas-morning-supplement.md`:86 | 2026-12-21, about UI 8:42 AM |
+| `gap-providers-024` | `3-studies/whole-picture-and-reviews/verbatim-29199/agy.md`:13 | date unknown (December) |
+| `gap-providers-025` | `3-studies/whole-picture-and-reviews/verbatim-29199/agy.md`:15 | date unknown (December) |
+| `gap-providers-026` | `3-studies/whole-picture-and-reviews/verbatim-29199/grok.md`:939 | 2026-12-19 03:15:54 UTC |
+| `gap-results-003` | `4-outside-problems/20261222-repo-obelisk-research-20261220/Top-25.md`:337 | 2026-12-20 |
+| `gap-results-006` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Atlas-arc.md`:49 | 2026-12-21 (UI about 9:50 AM) |
+| `gap-results-014` | `4-outside-problems/20261222-repo-obelisk-research-20261220/sources/local/Developer/obelisk-v6/audit-8d-2026-12-18/THEOREMS_LEDGER.md`:137 | 2026-12-18 |
+| `gap-results-020` | `2-core-and-proofs/20261222-repo-obelisk-v7-ship/verification/dec17-harper-rank8-fullchain-referee.md`:77 | 2026-12-17 |
+| `gap-results-024` | `drive:THE-OPERATIONAL-SPINE.md`:80 | 2026-12-22 |
+| `gap-results-025` | `drive:THE-OPERATIONAL-SPINE.md`:80 | 2026-12-22 |
+| `gap-results-026` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Beal-arc.md`:712 | date unknown |
+| `gap-results-028` | `5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!13-sprint30i/Beal-middle-native-rate-reconstruction.md`:41 | 2026-12-21 |
+| `gap-results-030` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Beal-arc.md`:32 | 2026-12-21 |
+| `gap-results-031` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Beal-arc.md`:115 | 2026-12-21 |
+| `gap-results-033` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/latex/Beal-arc.tex`:1747 | 2026-12-21 |
+| `gap-results-037` | `4-outside-problems/sporadic_sics_full_dossier_waves1_7.zip!sporadic_sics_full_dossier_waves1_7/06_CONJECTURES_DEAD_ENDS_AND_FRONTIERS.md`:30 | 2026-12-21 |
+| `gap-results-048` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Atlas-arc.md`:49 | 2026-12-21 |
+| `mp-after-016` | `1-obl-language/obelisk_expression_session_agent_full_dossier.zip!obelisk_expression_session_agent_full_dossier/chapters/01_ARC_OF_REASONING_AND_FORMULATION_CHRONICLE.md`:73 | date unknown (turn 32 of a session whose first turns are 2026-12-18); dossier packaged 2026-12-21 |
+| `mp-editions-003` | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-final-20261220/Report.md`:293 | 2026-12-20 21:57 UTC |
+| `mp-editions-005` | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md`:1850 | 2026-12-20 23:42:52 UTC |
+| `mp-editions-006` | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md`:1910 | 2026-12-20 23:55:59 UTC |
+| `mp-editions-012` | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-final-20261220/Report.md`:97 | 2026-12-20 21:57 UTC |
+| `mp-editions-015` | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-settlement-20261220/Settlement.md`:127 | 2026-12-20 20:43 UTC |
+| `mp-editions-018` | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-blueprint-20261220/implementation/Source-Audit.md`:63 | 2026-12-20 18:44 UTC |
+| `mp-editions-019` | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-blueprint-20261220/implementation/Source-Audit.md`:78 | 2026-12-20 18:44 UTC |
+| `mp-implfork-002` | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md`:1850 (message 7197) | 2026-12-20 23:42:52 UTC (supersedes implementation.md 22:57:04) |
+| `mp-implfork-007` | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-implementation-edition/Blueprint.md`:36 | 2026-12-20 (Blueprint.md edition date; delivered 22:39 UTC) |
+| `mp-lastturns-016` | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md`:3954 | 2026-12-21 00:40:38 UTC |
+| `mp-lastturns-017` | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md`:3776 | 2026-12-21 00:40:38 UTC |
+| `mp-mainearly-015` | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md`:1173 | 2026-12-20 21:57:26 UTC |
+| `mp-peer-005` | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F16/text.md`:29 | by 2026-12-19 |
+| `mp-peer-015` | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D6/text.md`:27 | by 2026-12-18 |
+| `mp-peer-018` | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md`:3159 | 2026-12-21 00:11 UTC |
+| `mp-register-006` | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F3/text.md`:3 | by 2026-12-18 |
+| `mp-register-007` | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/_layers/01-foundation.preamble.md`:3 | by 2026-12-18 |
+| `mp-register-011` | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F12/text.md`:14 | by 2026-12-18 |
+| `mp-register-012` | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F17/text.md`:12 | by 2026-12-18 |
+| `mp-register-013` | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F17/text.md`:15 | by 2026-12-18 |
+| `ov-beal-002` | `5-conversations/20261222-codex-recovery-additions/new-in-1.69GB-version.zip!12-sprint30h/Beal-native-rate-fill-ins.md`:7 | 2026-12-21 local (report gives no date), inside the UI 7:43 AM answer (G00440) |
+| `ov-beal-006` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Beal-arc.md`:28 | 2026-12-21 local (report gives no date), early morning, clock footer not visible |
+| `ov-beal-008` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!10-sprint30f/Beal-late-F18-chronology.md`:248 | 2026-12-21 local (report gives no date), UI 7:43 AM |
+| `ov-beal-011` | `5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!13-sprint30i/Beal-middle-native-rate-reconstruction.md`:61 | 2026-12-21 local (report gives no date), after the UI 9:55 AM footer |
+| `ov-beal-012` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!05-sprint30-completion/Beal-morning-supplement.md`:438 | 2026-12-21 local (report gives no date), UI about 9:58 AM |
+| `ov-beal-014` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!08-sprint30d/Beal-0853-to-0935-visible-provenance.md`:83 | 2026-12-21 local (report gives no date), UI 9:05 AM |
+| `ov-beal-015` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Beal-arc.md`:467 | 2026-12-21 local (report gives no date), UI 8:27 to 8:36 AM |
+| `ov-beal-016` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Beal-arc.md`:409 | 2026-12-21 local (report gives no date), UI about 8:10 AM |
+| `ov-beal-018` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Beal-arc.md`:699 | 2026-12-21 local (report gives no date), near UI 10:47 AM |
+| `ov-chain-004` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!07-sprint30c/Native-rate-S09-appendix.md`:211 | 2026-12-21, UI after the 1:07 AM footer |
+| `ov-chain-008` | `5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!13-sprint30i/T02-language-memory-reconstruction.md`:26 | 2026-12-21, UI between 10:15 and 10:42 AM |
+| `ov-chain-009` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!02-current/Midnight-foundation-excerpts-sprint30.md`:355 | 2026-12-21, UI 1:00 AM answer |
+| `ov-chain-010` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!02-current/Midnight-foundation-excerpts-sprint30.md`:217 | 2026-12-21, UI 12:53 AM |
+| `ov-chain-011` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!02-current/Midnight-foundation-excerpts-sprint30.md`:413 | 2026-12-21, UI about 1:00 AM |
+| `ov-chain-012` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!02-current/Midnight-foundation-excerpts-sprint30.md`:457 | 2026-12-21, UI about 1:00 AM |
+| `ov-chain-013` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/VERBATIM-LOAD-BEARING-EXCERPTS.md`:536 | 2026-12-21, UI 6:48 AM |
+| `ov-chain-016` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/VERBATIM-LOAD-BEARING-EXCERPTS.md`:552 | 2026-12-21, UI 8:36 AM |
+| `ov-chain-017` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Codex-midnight-to-morning-breakthrough-chain.md`:43 | 2026-12-21, UI 8:17 AM |
+| `ov-fork-005` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!09-sprint30e/Fork-S13-midnight-native-rate-reconstruction.md`:251 | Dec 21 overnight, UI 12:35 AM (phone display) |
+| `ov-fork-008` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!06-sprint30b/Fork-0118-to-0124-contact-permission.md`:212 | Dec 21 overnight, UI 1:18 AM (phone display) |
+| `ov-fork-009` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!06-sprint30b/Fork-0118-to-0124-contact-permission.md`:212 | Dec 21 overnight, UI 1:18 AM (phone display) |
+| `ov-fork-011` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!09-sprint30e/Fork-S13-midnight-native-rate-reconstruction.md`:426 | Dec 21 overnight, UI 12:19 AM and 12:35 AM (phone display) |
+| `ov-fork-019` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!06-sprint30b/Fork-0527-to-0547-reconstruction.md`:161 | Dec 21 overnight, UI 5:47 AM footer (phone display) |
+| `ov-fork-020` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!06-sprint30b/Fork-0527-to-0547-reconstruction.md`:901 | Dec 21 overnight, UI 5:47 AM footer (phone display) |
+| `ov-fork-021` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!02-current/Fork-load-bearing-excerpts-sprint30.md`:364 | Dec 21 overnight, UI 8:17 AM footer (phone display) |
+| `ov-fork-024` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!06-sprint30b/Fork-0118-to-0124-contact-permission.md`:894 | Dec 21 overnight, UI 1:25 AM (phone display) |
+| `pt-algorithm-006` | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md`:3110 | 2026-12-21 00:11 UTC |
+| `pt-algorithm-009` | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md`:657-661 | 2026-12-20 UTC (session of Dec 20-21) |
+| `pt-algorithm-016` | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/14`:3 | 2026-12-17 |
+| `pt-algorithm-018` | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/CANON.md`:34 | 2026-12-17 or later |
+| `pt-algorithm-024` | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Five-01a289a3/Proofs/recovered/7c56133e5e43dd5d.md`:166 | 2026-12-12 |
+| `pt-supplied-001` | `drive:EXECUTION-SETTLEMENT-AND-RESEARCH-PRIORITY.md`:section III | 2026-12-23 01:27:59 UTC (Drive modified time) |
+| `pt-supplied-007` | `drive:Codex-Obelisk-recursive-foundations-exact-source-addendum-20261223.zip!common-29199-Result.md`:33 | study date not given; added to Drive 2026-12-23 00:54 UTC |
+| `pt-supplied-012` | `5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!13-sprint30i/Beal-middle-native-rate-reconstruction.md`:35 | 2026-12-21, UI about 9:58 AM |
+| `pt-supplied-013` | `5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!13-sprint30i/Beal-middle-native-rate-reconstruction.md`:41 | 2026-12-21, UI about 9:58 AM |
+| `pt-supplied-014` | `5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!13-sprint30i/Beal-middle-native-rate-reconstruction.md`:17 | 2026-12-21, UI 9:55 AM |
+| `pt-supplied-020` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!09-sprint30e/Fork-S13-midnight-native-rate-reconstruction.md`:266 | 2026-12-21, UI 12:35 AM |
+| `pt-supplied-021` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!09-sprint30e/Fork-S13-midnight-native-rate-reconstruction.md`:317 | 2026-12-21, UI 12:35 AM |
+| `pt-supplied-022` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!02-current/Midnight-foundation-excerpts-sprint30.md`:396 | 2026-12-21, UI about 1:00 AM |
+| `pt-supplied-023` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!02-current/Midnight-foundation-excerpts-sprint30.md`:413 | 2026-12-21, UI about 1:00 AM |
+| `pt-supplied-027` | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F22/text.md`:13 | register in place by 2026-12-18 |
+| `r3-architecture-016` | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-implementation-edition/Blueprint.md`:304 | 2026-12-20 |
+| `r3-architecture-017` | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-implementation-edition/Blueprint.md`:1038 | 2026-12-20 |
+| `r3-asks-007` | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/9`:34355 | 2026-12-20T12:52:29Z |
+| `r3-asks-032` | `3-studies/exchange-and-witnesses/wave-function-01a288f9/synthesis-final/output/pdf/Obelisk-Foundations.pdf`:p.1 | date not in file |
+| `r3-cost-002` | `drive:THE-OPERATIONAL-SPINE.md`:line 60 | 2026-12-22 23:06 UTC (Drive) |
+| `r3-cost-007` | `5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!13-sprint30i/Beal-middle-native-rate-reconstruction.md`:line ~516 (G00311) | Dec 21, UI 8:27 AM (add 3h for UTC) |
+| `r3-cost-008` | `5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!13-sprint30i/Beal-middle-native-rate-reconstruction.md`:line ~526 (G00311) | Dec 21, UI 8:27 AM (add 3h for UTC) |
+| `r3-cost-012` | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a29199-f285-7a13-8fa2-fbbe89cf00d2.js`:key 9305 | 2026-12-20 13:11:18 UTC |
+| `r3-cost-014` | `3-studies/exchange-and-witnesses/exponential-29199/Read.md`:last paragraph | 2026-12-20 (sealed by Dec 21 00:39 UTC) |
+| `r3-cost-020` | `3-studies/observatory-NOT-AUTHORITATIVE/GrandFinal/Inquiry.md`:model section | 2026-12-20 (Dec 20 GrandFinal folder) |
+| `r3-cost-023` | `1-obl-language/obelisk_expression_session_agent_full_dossier.zip!obelisk_expression_session_agent_full_dossier/provenance_sources/upstream_transcripts/feasibility_transcript.md`:line 7519 | 2026-12-18 |
+| `r3-cost-024` | `1-obl-language/obelisk_expression_session_agent_full_dossier.zip!obelisk_expression_session_agent_full_dossier/provenance_sources/upstream_transcripts/feasibility_transcript.md`:line 7506 | 2026-12-18 |
+| `r3-cost-025` | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js`:key 21025 | 2026-12-18 08:39:38 UTC |
+| `r3-cost-027` | `3-studies/obl-language/rust-lean-review-01a288cc/dec13-18/Sessions.md`:line 1042 | 2026-12-18 |
+| `r3-cost-028` | `3-studies/computation/multi-cut-complexity/hc4-mod16-and-hc5/s4-compose/joint83/REPORT83.md`:line 21 | 2026-12-18 |
+| `r3-cost-039` | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js`:key 7440 | 2026-12-13 19:07:02 UTC |
+| `r3-cost-040` | `3-studies/computation/force-complexity-01a288cc/README.md`:section 'The standard complexity definitions' | Dec 18-20 (undated) |
+| `r3-cost-051` | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a267b6-5db1-7e20-b07c-ece0ee34678b.js`:key 8343 | 2026-12-12 21:25:47 UTC |
+| `r3-cost-052` | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a267b6-5db1-7e20-b07c-ece0ee34678b.js`:key 8142 | 2026-12-12 21:18:31 UTC |
+| `r3-cost-053` | `3-studies/computation/pnp-resume-01a29159/orthogonality/01a26848.md`:after message 4231 | 2026-12-12 14:42:39 UTC |
+| `r3-cost-054` | `3-studies/computation/pnp-resume-01a29159/orthogonality/01a26848.md`:message 4231 | 2026-12-12 14:42:39 UTC |
+| `r3-cost-057` | `drive:Codex-Obelisk-all-recoverable-breakthrough-passages-20261222.zip!BREAKTHROUGH-READING-MAP.md`:section 2 | 2026-12-22 (Drive) |
+| `r3-physics-027` | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/5`:5777 (key 5.1.16045) | 2026-12-20 13:01:45 UTC |
+| `r3-physics-030` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!10-sprint30f/foundation-other-editions/obl-complete-edition/Blueprint.md`:981 | 2026-12-20 or 21 (edition, no time) |
+| `r3-physics-038` | `2-core-and-proofs/20261222-repo-obelisk-v6/blueprint/src/dynamics.tex`:184 | by 2026-12-22 (repo copy) |
+| `r3-physics-039` | `4-outside-problems/20261222-repo-obelisk-research-20261220/obelisk-audit522/register.csv`:6365 | unknown |

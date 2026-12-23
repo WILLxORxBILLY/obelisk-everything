@@ -20,7 +20,7 @@ Agent-written, 2026-12-23. Both template forms filled with one run from the reco
 | C | repair in bits; all three measures |
 | Witness order | least pair |
 
-**2. Premise stripped.** "Either positive direction is permitted" is kept. The claim "the graph alone forces the successor" is the one under test.
+**2. Premise stripped.** "Either positive direction is permitted" is kept. The claim under test is that the graph alone forces the successor.
 
 **3. Test.** `covers([AB,AC,AD,BC,BD,CD], AC)` gives Collision(0, 1): same record, AC = 1 in `bc`, 0 in `cb`.
 
