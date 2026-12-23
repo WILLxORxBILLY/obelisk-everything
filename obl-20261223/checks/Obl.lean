@@ -1,0 +1,361 @@
+/-
+Own proofs of the core of .obl, written from the definitions in OBL.md.
+Nothing is imported from the collection. Only Lean's own library is used.
+Check it with:  lean Obl.lean
+-/
+namespace Obl
+
+/-! ## 1. Queries: input, other, change -/
+
+inductive Query (I : Type) where
+  | input  : I → Query I
+  | other  : Query I → Query I → Query I
+  | change : Query I → Query I → Query I
+
+namespace Query
+variable {I : Type}
+
+def eval (v : I → Bool) : Query I → Bool
+  | input i => v i
+  | other p q => eval v p ^^ eval v q
+  | change p q => eval v p && eval v q
+
+def uses : Query I → I → Prop
+  | input i, j => i = j
+  | other p q, j => uses p j ∨ uses q j
+  | change p q, j => uses p j ∨ uses q j
+
+/-- Same inputs, same answer, at any depth. -/
+theorem deterministic (q : Query I) (v w : I → Bool)
+    (h : ∀ i, q.uses i → v i = w i) : q.eval v = q.eval w := by
+  induction q with
+  | input i => exact h i rfl
+  | other p q hp hq =>
+    simp only [eval]; rw [hp fun i a => h i (.inl a), hq fun i a => h i (.inr a)]
+  | change p q hp hq =>
+    simp only [eval]; rw [hp fun i a => h i (.inl a), hq fun i a => h i (.inr a)]
+end Query
+
+/-! ## 2. The test: what a record keeps, and force -/
+
+/-- A record answers a question exactly when equal records give equal answers. -/
+theorem recover_iff {X R T : Type} [Nonempty T] (r : X → R) (q : X → T) :
+    (∃ d : R → T, ∀ x, d (r x) = q x) ↔ ∀ x y, r x = r y → q x = q y := by
+  constructor
+  · rintro ⟨d, h⟩ x y e; rw [← h x, ← h y, e]
+  · intro h
+    classical
+    refine ⟨fun a => if k : ∃ x, r x = a then q k.choose else Classical.choice ‹_›, fun x => ?_⟩
+    have k : ∃ y, r y = r x := ⟨x, rfl⟩
+    simp only [dite_eq_left k]
+    exact h _ _ k.choose_spec
+
+inductive Answer where | is | isnt | both | neither
+  deriving DecidableEq
+
+def Holds {X R : Type} (r : X → R) (q : X → Bool) (a : R) : Answer → Prop
+  | .is => (∃ x, r x = a ∧ q x = true) ∧ ¬ ∃ x, r x = a ∧ q x = false
+  | .isnt => (¬ ∃ x, r x = a ∧ q x = true) ∧ ∃ x, r x = a ∧ q x = false
+  | .both => (∃ x, r x = a ∧ q x = true) ∧ ∃ x, r x = a ∧ q x = false
+  | .neither => (¬ ∃ x, r x = a ∧ q x = true) ∧ ¬ ∃ x, r x = a ∧ q x = false
+
+/-- Force always has one answer, and only one. -/
+theorem force_unique {X R : Type} (r : X → R) (q : X → Bool) (a : R) :
+    ∃ s, Holds r q a s ∧ ∀ t, Holds r q a t → t = s := by
+  by_cases p : ∃ x, r x = a ∧ q x = true <;> by_cases n : ∃ x, r x = a ∧ q x = false
+  · exact ⟨.both, ⟨p, n⟩, fun t h => by
+      cases t
+      · exact absurd n h.2
+      · exact absurd p h.1
+      · rfl
+      · exact absurd p h.1⟩
+  · exact ⟨.is, ⟨p, n⟩, fun t h => by
+      cases t
+      · rfl
+      · exact absurd p h.1
+      · exact absurd h.2 n
+      · exact absurd p h.1⟩
+  · exact ⟨.isnt, ⟨p, n⟩, fun t h => by
+      cases t
+      · exact absurd h.1 p
+      · rfl
+      · exact absurd h.1 p
+      · exact absurd n h.2⟩
+  · exact ⟨.neither, ⟨p, n⟩, fun t h => by
+      cases t
+      · exact absurd h.1 p
+      · exact absurd h.2 n
+      · exact absurd h.1 p
+      · rfl⟩
+
+/-! ## 3. Comparison, fusion and the turn, in any size -/
+
+structure Space where
+  V : Type
+  add : V → V → V
+  zero : V
+  B : V → V → Bool
+  comm : ∀ x y, add x y = add y x
+  assoc : ∀ x y z, add (add x y) z = add x (add y z)
+  add_zero : ∀ x, add x zero = x
+  add_self : ∀ x, add x x = zero
+  symm : ∀ x y, B x y = B y x
+  silent : ∀ x, B x x = false
+  linear : ∀ x y z, B (add x y) z = (B x z ^^ B y z)
+
+namespace Space
+variable (S : Space)
+
+theorem linear' (x y z : S.V) : S.B z (S.add x y) = (S.B z x ^^ S.B z y) := by
+  rw [S.symm, S.linear, S.symm x, S.symm y]
+
+theorem B_zero (x : S.V) : S.B x S.zero = false := by
+  rw [← S.add_self x, S.linear']; simp
+
+theorem cancel (x a : S.V) : S.add (S.add x a) a = x := by
+  rw [S.assoc, S.add_self, S.add_zero]
+
+/-- `turn a x`: a acts on x. -/
+def turn (a x : S.V) : S.V := if S.B a x then S.add x a else x
+
+theorem B_turn (a x z : S.V) : S.B (S.turn a x) z = (S.B x z ^^ (S.B a x && S.B a z)) := by
+  unfold turn; cases h : S.B a x <;> simp [S.linear]
+
+/-- The turn undoes itself. -/
+theorem turn_turn (a x : S.V) : S.turn a (S.turn a x) = x := by
+  cases h : S.B a x
+  · simp [turn, h]
+  · have k : S.B a (S.add x a) = true := by rw [S.linear', S.silent, h]; rfl
+    simp [turn, h, k, S.cancel]
+
+/-- The turn keeps every comparison. -/
+theorem turn_keeps (a x y : S.V) : S.B (S.turn a x) (S.turn a y) = S.B x y := by
+  rw [S.B_turn, S.symm x, S.symm a (S.turn a y), S.B_turn, S.B_turn, S.silent, S.symm y a, S.symm y x]
+  cases S.B x y <;> cases S.B a x <;> cases S.B a y <;> rfl
+
+/-- If two things are other, the result does not depend on who acts. -/
+theorem same_result (a x : S.V) (h : S.B a x = true) : S.turn a x = S.turn x a := by
+  simp [turn, h, S.symm x a, S.comm]
+
+/-- F19: a turn passes through a turn. -/
+theorem crossing (a b x : S.V) :
+    S.turn a (S.turn b x) = S.turn (S.turn a b) (S.turn a x) := by
+  have add_turn : ∀ p q, S.turn a (S.add p q) = S.add (S.turn a p) (S.turn a q) := by
+    intro p q
+    have sh : ∀ u v w : S.V, S.add (S.add u w) v = S.add (S.add u v) w := fun u v w => by
+      rw [S.assoc, S.comm w v, ← S.assoc]
+    cases i : S.B a p <;> cases j : S.B a q <;> simp only [turn, S.linear', i, j] <;> simp
+    · rw [S.assoc]
+    · rw [sh]
+    · rw [← S.assoc, sh p q a, S.cancel]
+  have k := S.turn_keeps a b x
+  cases h : S.B b x
+  · rw [h] at k
+    have e1 : S.turn b x = x := by simp [turn, h]
+    have e2 : S.turn (S.turn a b) (S.turn a x) = S.turn a x := by
+      generalize S.turn a b = u at k ⊢
+      generalize S.turn a x = v at k ⊢
+      simp [turn, k]
+    rw [e1, e2]
+  · rw [h] at k
+    have e1 : S.turn b x = S.add x b := by simp [turn, h]
+    have e2 : S.turn (S.turn a b) (S.turn a x) = S.add (S.turn a x) (S.turn a b) := by
+      generalize S.turn a b = u at k ⊢
+      generalize S.turn a x = v at k ⊢
+      simp [turn, k]
+    rw [e1, e2, add_turn]
+
+/-! ## 4. The step -/
+
+/-- **Who acts.** Take two things that are other. Suppose `q` is picked from the pair alone, so
+that every turn that keeps the pair also keeps `q`. Then `q` is silent to everything, or `q`
+answers every question exactly as the fusion of the two. -/
+theorem who_acts (P H q : S.V) (h : S.B P H = true)
+    (keep : ∀ u, S.turn u P = P → S.turn u H = H → S.turn u q = q)
+    (swap : S.turn (S.add P H) q = q) :
+    (∀ t, S.B q t = false) ∨ (∀ t, S.B q t = S.B (S.add P H) t) := by
+  have fixed : ∀ u, S.turn u q = q → S.B q u = false := by
+    intro u e
+    cases k : S.B u q
+    · rw [S.symm, k]
+    · have e' : S.add q u = q := by simpa [turn, k] using e
+      have z : S.B q u = S.B S.zero u := by
+        have : S.add (S.add q u) q = S.add q q := by rw [e']
+        rw [S.add_self, S.comm q u, S.assoc, S.add_self, S.add_zero] at this
+        rw [this, S.B_zero, S.symm, S.B_zero]
+      rw [z, S.symm, S.B_zero]
+  have sil : ∀ u, S.B u P = false → S.B u H = false → S.B q u = false := fun u a b =>
+    fixed u (keep u (by simp [turn, a]) (by simp [turn, b]))
+  have c := fixed _ swap
+  rw [S.linear'] at c
+  have key : ∀ t, S.B q t = (S.B q P && (S.B P t ^^ S.B H t)) := by
+    intro t
+    have hp : S.B H P = true := by rw [S.symm, h]
+    cases a : S.B P t <;> cases b : S.B H t
+    · have := sil t (by rw [S.symm, a]) (by rw [S.symm, b]); simp [this]
+    · have := sil (S.add t P) (by rw [S.linear, S.symm t, a, S.silent]; rfl)
+        (by rw [S.linear, S.symm t, b, h]; rfl)
+      rw [S.linear'] at this; revert this; cases S.B q t <;> cases S.B q P <;> simp
+    · have := sil (S.add t H) (by rw [S.linear, S.symm t, a, hp]; rfl)
+        (by rw [S.linear, S.symm t, b, S.silent]; rfl)
+      rw [S.linear'] at this; revert this c
+      cases S.B q t <;> cases S.B q P <;> cases S.B q H <;> simp
+    · have := sil (S.add (S.add t P) H) (by rw [S.linear, S.linear, S.symm t, a, S.silent, hp]; rfl)
+        (by rw [S.linear, S.linear, S.symm t, b, h, S.silent]; rfl)
+      rw [S.linear', S.linear'] at this; revert this c
+      cases S.B q t <;> cases S.B q P <;> cases S.B q H <;> simp
+  cases d : S.B q P
+  · exact .inl fun t => by rw [key, d]; rfl
+  · exact .inr fun t => by rw [key, d, S.linear]; rfl
+
+/-- So neither of the two can be picked as the actor from the pair alone. -/
+theorem no_member_acts (P H : S.V) (h : S.B P H = true) :
+    ¬ (∀ t, S.B P t = S.B (S.add P H) t) ∧ ¬ (∀ t, S.B H t = S.B (S.add P H) t) := by
+  have hp : S.B H P = true := by rw [S.symm, h]
+  constructor
+  · intro e; have := e P; rw [S.silent, S.linear, S.silent, hp] at this; cases this
+  · intro e; have := e H; rw [S.silent, S.linear, S.silent, h] at this; cases this
+
+/-- **What it does.** The fusion of the pair, acting, exchanges the two. -/
+theorem fusion_swaps (P H : S.V) (h : S.B P H = true) :
+    S.turn (S.add P H) P = H ∧ S.turn (S.add P H) H = P := by
+  have hp : S.B H P = true := by rw [S.symm, h]
+  constructor
+  · simp [turn, S.linear, S.silent, hp, ← S.assoc, S.add_self]; rw [S.comm, S.add_zero]
+  · simp [turn, S.linear, S.silent, h]; rw [S.comm P H, ← S.assoc, S.add_self, S.comm, S.add_zero]
+
+/-- **Whether.** Doing nothing keeps every comparison, undoes itself, adds no witness and uses no
+name. So none of these demands can bring a step about. -/
+theorem idle_allowed :
+    let idle : S.V → S.V → S.V := fun _ x => x
+    (∀ a x y, S.B (idle a x) (idle a y) = S.B x y) ∧ (∀ a x, idle a (idle a x) = x) ∧
+    (∀ a x z, S.B z a = false → S.B z x = false → S.B z (idle a x) = false) ∧
+    (∀ g : S.V → S.V, ∀ a x, idle (g a) (g x) = g (idle a x)) :=
+  ⟨fun _ _ _ => rfl, fun _ _ => rfl, fun _ _ _ _ h => h, fun _ _ _ => rfl⟩
+end Space
+
+/-! ## 5. The four charges: one change anywhere forces every turn -/
+
+abbrev C := Bool × Bool
+def B (u v : C) : Bool := (u.1 && v.2) ^^ (u.2 && v.1)
+def plus (u v : C) : C := (u.1 ^^ v.1, u.2 ^^ v.2)
+def T (a x : C) : C := if B a x then plus x a else x
+def n1 : C := (true, false)
+def n2 : C := (false, true)
+def n3 : C := (true, true)
+
+def tab (a b c : C) (x : C) : C := if x = n1 then a else if x = n2 then b else if x = n3 then c else (false, false)
+def all : List C := [(false,false), n1, n2, n3]
+def live : List C := [n1, n2, n3]
+/-- no new witness, and what is other stays other -/
+def good (q : C) (f : C → C) : Bool :=
+  live.all fun x => (all.all fun a => B a q || B a x || !(B a (f x))) &&
+    live.all fun y => !(B x y) || B (f x) (f y)
+
+/-- For each actor only two rules pass: idle and the turn. -/
+theorem idle_or_turn : ∀ q ∈ live, ∀ a ∈ all, ∀ b ∈ all, ∀ c ∈ all,
+    good q (tab a b c) = true →
+      (∀ x ∈ live, tab a b c x = x) ∨ (∀ x ∈ live, tab a b c x = T q x) := by decide
+
+/-- If the rule also ignores names, the choice is the same for every actor. `e q` says that q acts. -/
+theorem one_change (e : C → Bool)
+    (names : ∀ a ∈ live, ∀ q ∈ live, e (T a q) = e q) :
+    (∀ q ∈ live, e q = false) ∨ (∀ q ∈ live, e q = true) := by
+  have h12 := names n3 (by decide) n1 (by decide)
+  have h13 := names n2 (by decide) n1 (by decide)
+  have a1 : T n3 n1 = n2 := by decide
+  have a2 : T n2 n1 = n3 := by decide
+  rw [a1] at h12; rw [a2] at h13
+  cases h : e n1
+  · left; intro q hq; simp only [live, List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl <;> simp_all
+  · right; intro q hq; simp only [live, List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl <;> simp_all
+
+/-! ## 6. The sign, and superposition with whole numbers -/
+
+/-- A question about one bit, as its two replies. -/
+def swap (r : Bool × Bool) := (r.2, r.1)
+def compare (r : Bool × Bool) := (r.1, !r.2)     -- each reply against its own input
+def flip (r : Bool × Bool) := (!r.1, !r.2)
+theorem sign_from_truth_tables : ∀ r, swap (compare r) = flip (compare (swap r)) := by
+  rintro ⟨_ | _, _ | _⟩ <;> rfl
+
+structure M where (a b c d : Int)
+  deriving DecidableEq
+@[ext] theorem M.ext' {p q : M} (h1 : p.a = q.a) (h2 : p.b = q.b) (h3 : p.c = q.c) (h4 : p.d = q.d) : p = q := by
+  cases p; cases q; simp_all
+def mul (p q : M) : M := ⟨p.a*q.a+p.b*q.c, p.a*q.b+p.b*q.d, p.c*q.a+p.d*q.c, p.c*q.b+p.d*q.d⟩
+def sum (s : Int) (p : M) (t : Int) (q : M) : M := ⟨s*p.a+t*q.a, s*p.b+t*q.b, s*p.c+t*q.c, s*p.d+t*q.d⟩
+def one : M := ⟨1,0,0,1⟩
+def X : M := ⟨0,1,1,0⟩
+def Z : M := ⟨1,0,0,-1⟩
+def E : M := mul X Z
+
+theorem orders_differ_by_sign : mul X Z = sum (-1) (mul Z X) 0 one := by decide
+theorem square_is_minus : mul E E = sum (-1) one 0 one := by decide
+
+/-- A sum of the two questions, asked twice, is a plain number: x² + z². -/
+theorem superposed_question (x z : Int) :
+    mul (sum x X z Z) (sum x X z Z) = sum (x*x+z*z) one 0 one := by
+  ext <;> simp [mul, sum, X, Z, one] <;> grind
+
+/-- Two sums are other exactly when their weights are at right angles. -/
+theorem right_angles (x z u w : Int) :
+    (mul (sum x X z Z) (sum u X w Z) = sum (-1) (mul (sum u X w Z) (sum x X z Z)) 0 one) ↔
+      x*u + z*w = 0 := by
+  constructor
+  · intro h; have := congrArg M.a h; simp [mul, sum, X, Z, one] at this; grind
+  · intro h; ext <;> simp [mul, sum, X, Z, one] <;> grind
+
+/-- Weigh "nothing" by p and "E" by q, and pass the question Z through. -/
+def pass (p q : Int) (v : M) : M := mul (mul (sum p one q E) v) (sum p one (-q) E)
+
+theorem pass_Z (p q : Int) : pass p q Z = sum (p*p - q*q) Z (2*p*q) X := by
+  ext <;> simp [pass, mul, sum, X, Z, one, E] <;> grind
+
+/-- **The weights are forced.** The outcome is one of the named questions, and not a mix, only when
+one weight is zero or the two weights are equal in size. -/
+theorem balanced (p q : Int) :
+    (p*p - q*q = 0 ∨ 2*p*q = 0) ↔ (p = 0 ∨ q = 0 ∨ p = q ∨ p = -q) := by
+  constructor
+  · rintro (h | h)
+    · have : (p - q) * (p + q) = 0 := by grind
+      rcases Int.mul_eq_zero.mp this with k | k
+      · right; right; left; omega
+      · right; right; right; omega
+    · rcases Int.mul_eq_zero.mp h with k | k
+      · rcases Int.mul_eq_zero.mp k with k | k
+        · omega
+        · exact .inl k
+      · exact .inr (.inl k)
+  · rintro (h | h | h | h) <;> subst h
+    · right; simp
+    · right; simp
+    · left; omega
+    · left; grind
+
+/-- Balanced, once: Z becomes X. That is the turn. Balanced, twice: Z returns with its sign turned. -/
+theorem balanced_is_turn : pass 1 1 Z = sum 2 X 0 one ∧ pass 1 1 (pass 1 1 Z) = sum (-4) Z 0 one := by decide
+
+end Obl
+
+#print axioms Obl.Query.deterministic
+#print axioms Obl.recover_iff
+#print axioms Obl.force_unique
+#print axioms Obl.Space.turn_turn
+#print axioms Obl.Space.turn_keeps
+#print axioms Obl.Space.same_result
+#print axioms Obl.Space.crossing
+#print axioms Obl.Space.who_acts
+#print axioms Obl.Space.no_member_acts
+#print axioms Obl.Space.fusion_swaps
+#print axioms Obl.Space.idle_allowed
+#print axioms Obl.idle_or_turn
+#print axioms Obl.one_change
+#print axioms Obl.sign_from_truth_tables
+#print axioms Obl.superposed_question
+#print axioms Obl.right_angles
+#print axioms Obl.pass_Z
+#print axioms Obl.balanced
+#print axioms Obl.balanced_is_turn

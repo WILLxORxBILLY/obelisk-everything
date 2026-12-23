@@ -483,3 +483,17 @@ for u in ('A','BA','ABB'):
     for r in ('','A','B'):
         a='AA'+_E(u)+r; b=_E(u)+'AA'+r; _ok&= (a[0]==a[1]) and (b[0]!=b[1]) and all(_scan(a+''.join(z))==_scan(b+''.join(z)) for k in range(8) for z in itertools.product('AB',repeat=k))
 say('state is not history: two pasts, one with an event at the first pair and one without, give the same output for every later input (all endings up to 7)',_ok)
+
+# from the Drive text of Dec 23, 21:15 UTC
+def _K(n,B): 
+    r=[tuple(x) for x in B]; return [[int(i!=j and r[i]!=r[j] and not B[i][j]) for j in range(n)] for i in range(n)]
+ok=c=0
+for n in range(1,6):
+    P=list(itertools.combinations(range(n),2))
+    for m in range(2**len(P)):
+        B=[[0]*n for _ in range(n)]
+        for k,(i,j) in enumerate(P):
+            if m>>k&1: B[i][j]=B[j][i]=1
+        w=all(any(B[i][t]!=B[j][t] for t in range(n) if B[t]!=B[i] and B[t]!=B[j]) for i,j in P if B[i][j])
+        c+=1; ok+= (_K(n,_K(n,B))==B)==w
+say('silence between different things gives otherness back exactly when every other pair has an outside witness (all 1,099 tables on 1 to 5 things)',ok==c==1099)
