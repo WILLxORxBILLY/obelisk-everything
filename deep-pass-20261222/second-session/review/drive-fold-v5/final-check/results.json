@@ -1,0 +1,485 @@
+{
+ "K2-drive-notes": {
+  "share": "K2-drive-notes",
+  "statements_checked": 440,
+  "faults": [
+   {
+    "part": "B6",
+    "old": "The exact source files that a note names are in the collection, with the same bytes.",
+    "new": "The exact source files that a note packs in its archive are in the collection, with the same bytes, with two exceptions (**my check**, by hash against this session's index of the collection): the 21 message files of the note on 17 to 20 December, and 51 of the 99 source documents of the passage register, have no file of the same bytes there.",
+    "reason": "The sentence is given as true of all the notes. A hash check of every packed source file against the session's index of the repository (all_labels.tsv, which goes into zips) finds all files under exact/ or evidence/ of twelve archives in the collection, and the seven Lean files of the HOW archive, but none of its 21 files evidence/messages/M01..M21 and only 48 of the 99 files under sources/ of the passages archive (three notes that the reading map links, BEAL-NATIVE-PRECISION-NOTE, BLUEPRINT-NATIVE-ADJUDICATION and ATLAS-NATIVE-REVIEW, are among the 51). drive-new-20261223/members.tsv marks the same 21 files in_repo = no.",
+    "severity": "medium"
+   },
+   {
+    "part": "B6",
+    "old": "(22 December, 23:08 UTC). Three notes on custody.",
+    "new": "(Drive times, in the order of the names: 23 December, 00:51 UTC; 22 December, 23:08 UTC; 23 December, 02:52 UTC). Three notes on custody.",
+    "reason": "Only V11-SPLIT-README.md has the Drive time 22 December 23:08. The Drive listing (drive-listing-20261223-1930.json) gives V11-RECOVERY-SCOPE-AND-VERSIONS.md 2026-12-23T00:51 (its line 3: 'Last checked: 2026-12-23, approximately 00:50 UTC') and V11-DRIVE-DELIVERY-COMPLETE.md 2026-12-23T02:52 (its line 3: 'on 2026-12-23 at approximately 02:50 UTC'; members.json of drive-new-20261223b agrees).",
+    "severity": "medium"
+   },
+   {
+    "part": "B6",
+    "old": "It selects 194 paths from the studies witness-29078, concord-29159 and seed-return-29159: 15 Lean files, 175 `.obl` programs, four reports [DN-WITN-01, DN-WITN-26, DN-WITN-44, OB-WITN-1-001].",
+    "new": "It selects 194 paths: 15 Lean files, 175 `.obl` programs, four reports. Its sections name the studies witness-29078, concord-29159 and seed-return-29159; the 153 files that it fetched lie in five study folders (those three, history-control-29159 and history-replay-29159), and 41 paths are copies [DN-WITN-01, DN-WITN-26, DN-WITN-44, OB-WITN-1-001].",
+    "reason": "The 194 paths are not all of the three named studies. Under exact/ of the archive: concord-29159 93, witness-29078 42, history-control-29159 28, audit-observation-29159 12, c76-fusion-2cat 10, history-replay-29159 6, and one each in seed-return-29159, gamma-compose-01a2913b, compose-audit-3e80. ALIAS-RECEIPTS.json lists the 41 copies; the 153 fetched files are 93 + 26 + 27 + 6 + 1 in five folders. The note (line 4) gives only the counts by kind.",
+    "severity": "medium"
+   },
+   {
+    "part": "B6",
+    "old": "Nobody put the version 11 master together again from the Drive [T-cust-07].",
+    "new": "This check did not put the version 11 master together again from the Drive [T-cust-07].",
+    "reason": "The record says only: 'a new independent Drive-origin reassembly was not performed in this check' (RECEIVER-HANDOFF-20261223.md, line 10). 'Nobody' is wider than the source.",
+    "severity": "low"
+   },
+   {
+    "part": "B6",
+    "old": "The table has 36 exact results of these notes.",
+    "new": "The table has 36 rows of exact results of these notes; two results are met twice, each through two notes: the classes of the guarded step (26,282 on six places) and the countdown with a different future at each diagonal state.",
+    "reason": "Two pairs of rows give one result. The countdown of seed-return-29159/Oscillator.lean is the row of the proof-bank note [DN-BANK-59] and again the row of the witness note [DN-WITN-17]; both cite history-control-29159/README.md line 21. The count 26,282 of the guarded step on six places is in the row of the execution note [DN-EXEC-31] and in the row of the crossings note [DN-CROSS-35]. So the table does not hold 36 different results.",
+    "severity": "low"
+   },
+   {
+    "part": "B6",
+    "old": "Replayed by the recovery session, by its account: both on all 243 labelled orders of at most four points, and a code of three bits on seven cases [DN-EXEC-65].",
+    "new": "Replayed by the recovery session, by its account: the fibre law and the fair-entropy formula on all 243 labelled orders of at most four points, and a code of three bits on seven cases [DN-EXEC-65].",
+    "reason": "'both' has no clear referent after a list of four results. The README of the addendum, line 15: 'ENTROPY-CONTROLS.json verifies the entire fibre size law and fair-entropy formula for all 243 labelled posets of size up to four.'",
+    "severity": "low"
+   },
+   {
+    "part": "B6",
+    "old": "The last is carried unchanged [DN-EXEC-101].",
+    "new": "The files of the sixth study, `concordance-29199`, are carried unchanged, and the note states no result from them [DN-EXEC-101].",
+    "reason": "After the sentence on the n² bits, 'The last' reads as that result. The record is about the sixth study: 'concordance-29199-Read.md and actual Masks.lean (82,239 bytes) recover the source-level finite comparative/complexity study with its stated family checks, unchanged' (README, line 32).",
+    "severity": "low"
+   },
+   {
+    "part": "B6",
+    "old": "For n laws, n tests.",
+    "new": "For n laws, at least n tests; n are enough on a permitted directed cycle.",
+    "reason": "A dropped condition. overlap-order-01a2915b/Concordance.md, line 73: 'For n laws at least n tests are needed. A permitted directed cycle attains n. An oriented open chain cannot certify both endpoints without an additional operation.' The note, line 26: 'n tests suffice on a permitted directed cycle'.",
+    "severity": "low"
+   },
+   {
+    "part": "B6",
+    "old": "- **`drive-live-20261223/RESEARCH-TRAJECTORY-AND-RECURSIVE-CONTACT.md`** (23 December, 02:52 UTC). RESEARCH-TRAJECTORY-AND-RECURSIVE-CONTACT.md, 23 December, 02:52 UTC. Title:",
+    "new": "- **RESEARCH-TRAJECTORY-AND-RECURSIVE-CONTACT.md** (23 December, 02:52 UTC). Title:",
+    "reason": "The name and the time stand twice, and the head uses a file label where the other digests use the name. A rule of the text (plain, short).",
+    "severity": "low"
+   },
+   {
+    "part": "B6",
+    "old": "- **`drive-live-20261223/Codex-Obelisk-trajectory-and-recursive-contact-20261223.zip!README.md`** (23 December, 02:52 UTC). README.md, the second note, inside the archive of the trajectory note (Drive time of the archive: 23 December, 02:52 UTC).",
+    "new": "- **The README of the trajectory archive** (`README.md` in `Codex-Obelisk-trajectory-and-recursive-contact-20261223.zip`; Drive time of the archive: 23 December, 02:52 UTC).",
+    "reason": "The time stands twice and 'the second note' has no referent: the README is a member of the archive, not one of the twelve notes on the work.",
+    "severity": "low"
+   },
+   {
+    "part": "B6",
+    "old": "- **`drive-live-20261223/RECURSIVE-MEMORY-AND-OBSERVATION.md`** (23 December, 19:52 UTC). RECURSIVE-MEMORY-AND-OBSERVATION.md, 23 December, 19:52 UTC, the newest note:",
+    "new": "- **RECURSIVE-MEMORY-AND-OBSERVATION.md** (23 December, 19:52 UTC). The newest note. Title:",
+    "reason": "The name and the time stand twice. A rule of the text.",
+    "severity": "low"
+   },
+   {
+    "part": "B6",
+    "old": "A check of this pass, by script and not a record: each of the 5,259 passages stands word for word in its own source document.",
+    "new": "**My check**, by script and not a record: each of the 5,259 passages stands word for word in its own source document.",
+    "reason": "A restatement by the session's script must be marked **my check**. The statement itself holds: my own script finds each exact_text of the 5,259 rows of CLAIM-AND-LIMIT-BLOCKS.jsonl inside its source file (5,259 of 5,259; 4,703 distinct).",
+    "severity": "low"
+   },
+   {
+    "part": "B6",
+    "old": "- **The execution note** (23 December, 01:27 UTC).",
+    "new": "- **The execution note** (`EXECUTION-SETTLEMENT-AND-RESEARCH-PRIORITY.md`, 23 December, 01:27 UTC).",
+    "reason": "The digest does not name its file, so a reader cannot match it to the note. The other digests of notes give the file name.",
+    "severity": "low"
+   },
+   {
+    "part": "B6",
+    "old": "- **Proof bank and memory law** (23 December, 03:49 UTC).",
+    "new": "- **Proof bank and memory law** (`PROOF-BANK-AND-MEMORY-LAW.md`, 23 December, 03:49 UTC).",
+    "reason": "The digest does not name its file.",
+    "severity": "low"
+   }
+  ],
+  "verdict": "Step 3.17 is sound in its mathematics, numbers and statuses: 14 faults, none high. Every note has a digest and no digest is of a missing note. All 36 rows agree with the notes and with the source reports I opened; the count sentence is right (requirement 11, admissible 25, context 13, differ 2, record 4). No digest or row says a later result follows from an earlier one. Three medium faults concern custody and selection: the \"same bytes\" sentence fails for 21 message files and 51 of 99 register documents; one Drive time is given for three custody notes but fits one; the witness digest gives 194 paths to three studies when five supplied them. Lean statuses are as the sources state; I ran nothing from the collection. Report: /tmp/claude-0/s/359679107335/scratchpad/bw/m/check6/K2-drive-notes.md"
+ },
+ "K1-main-page": {
+  "share": "K1-main-page",
+  "statements_checked": 140,
+  "faults": [
+   {
+    "part": "A1",
+    "old": "Under them the test gives the least record for each declared requirement.",
+    "new": "Under them the test gives one coarsest record for each of three declared requirements: 29 classes to enact one send, 33 to take every request [DN-GAMMA-39, T-sel-18], and 30 to keep every source that one send can keep [T-sel-02]. With the length of the path given, the least is 33 classes, and two policies reach it [DN-GAMMA-57].",
+    "reason": "Overstated. gamma-reciprocal Report.md line 141: with a known path length two policies need 33 classes and \"They are incomparable\": no one least record. Lines 7 and 108: the source demand needs 30 classes, not the 29. gamma-necessity Report.md lines 14 and 19 give R with 33 classes and C and R as coarsest. All four ids are in the index; T-sel-02 and T-sel-18 are not yet cited in any part.",
+    "severity": "medium"
+   },
+   {
+    "part": "A1",
+    "old": "Which requirement holds is not derived.",
+    "new": "Which requirement holds is not derived, and that the record is the coarsest one is not derived either [ST-B072-004].",
+    "reason": "The 24 fixed sends and the five choices exist only on the coarsest record. gamma-necessity Report.md line 58: \"A larger record may distinguish 48 and 56 and choose F. There is no unconditional claim that nature minimizes memory.\"; line 144: not proved \"that the physical boundary selects the coarsest possible realization\". The reading names the requirement as the one thing not derived.",
+    "severity": "medium"
+   },
+   {
+    "part": "A1",
+    "old": "This is the test of row 8 once more, \"with the source as the query\" [T-sel-06].",
+    "new": "The demand uses the test of row 8 once more, \"with the source as the query\" [T-sel-06]. No policy on the 29 classes meets it in full: the best one keeps 31 of 32 such sources, and to split the missed preparation off gives one coarsest record of 30 classes [T-sel-02] (**my check** N37, N38).",
+    "reason": "Dropped condition. gamma-reciprocal Report.md line 7: \"It still misses one preparation. Separating that preparation gives a unique coarsest 30-class realization.\"; line 102: 31 of 32. Selection0.obl line 72 proves that no controller meets all certificates. Also the source calls the edge property D4, not the demand (line 75 against line 79).",
+    "severity": "medium"
+   },
+   {
+    "part": "A1",
+    "old": "The report of the first says what is missing:",
+    "new": "The report of the second of the two studies says what is missing:",
+    "reason": "Wrong source. DN-GAMMA-59 is gamma-reciprocal Report.md line 151, the study of the added demand. After \"Two studies\" and \"A second study\", \"the first\" reads as the study of the 29 classes (gamma-necessity).",
+    "severity": "medium"
+   },
+   {
+    "part": "A1",
+    "old": "A second study asks for the least extension that works in both directions.",
+    "new": "A third study of that session, on the same graph, asks which send needs the least added wiring for the same two to cross again, whichever of the two starts.",
+    "reason": "Wrong number. DN-GAMMA-61 and DN-GAMMA-62 are from gamma-joint Report.md (lines 126, 135), a third study beside gamma-necessity and gamma-reciprocal. Its line 7: \"the least wiring extension that makes repetition possible in both starting directions\"; line 94: the extension is hypothetical and judged at each preparation.",
+    "severity": "medium"
+   },
+   {
+    "part": "A1",
+    "old": "Ids that start with `DN-` come from the notes of the live Drive folder.",
+    "new": "Ids that start with `DN-` come from the notes of the live Drive folder and from the source files that those notes name; those source files are in the repository.",
+    "reason": "Wrong for most DN ids. Of 1,254 records in bw/dr/out/DN-*.evidence.jsonl, 653 point at files of the repository (604 under 3-studies). DN-GAMMA-40, 59, 61 and 62, cited in section 1, are study reports in the repository.",
+    "severity": "medium"
+   },
+   {
+    "part": "A1",
+    "old": "Seven more notes came on 23 December, from 18:19 to 19:52 UTC (3.17).",
+    "new": "Six more notes on the work came on 23 December, from 18:19 to 19:52 UTC, and one note on custody (3.17).",
+    "reason": "Wrong number. drive-live-20261223/FILES.tsv: six notes on the work from 18:19 to 19:52 UTC (WITNESS, CROSSINGS, GAMMA, FIVE-CONTACT, OVERLAP, RECURSIVE-MEMORY). The seventh, RECEIVER-HANDOFF, is of 11:20 UTC and is a note on custody; step 3.17 says it holds nothing for the open point.",
+    "severity": "medium"
+   },
+   {
+    "part": "A1",
+    "old": "Each takes studies of 19 and 20 December as the exact sources under the results of the night [T-note-11].",
+    "new": "The six take files of studies from before the night as their exact sources; one says so of its own sources [T-note-11].",
+    "reason": "One id from one note (GAMMA, line 6) carries a claim about seven. The custody note takes no study. RECURSIVE-MEMORY names the study higher-frontier-dec18, so \"19 and 20 December\" does not hold for all.",
+    "severity": "medium"
+   },
+   {
+    "part": "A1",
+    "old": "Version 4 had one line from one of them (3.11).",
+    "new": "Version 4 had four lines from the two, all in 3.11: the 29 classes, two limits of that result, and the rule that an update shared by every branch tells no branch apart.",
+    "reason": "Wrong number. pre-apply/B3.md cites gamma-necessity three times (ST-B072-001, ST-B072-003, ST-B072-004) and gamma-reciprocal once (ST-B014-008).",
+    "severity": "medium"
+   },
+   {
+    "part": "A1",
+    "old": "Version 5 folds in the live Google Drive folder in full: twelve notes of 22 and 23 December with their archives, and the program files and Lean files that those notes name as their exact sources.",
+    "new": "Version 5 folds in the live Google Drive folder as it stood on 23 December at 20:08 UTC: twelve notes of 22 and 23 December with their archives, and the program files and Lean files that those notes name as their exact sources. Two notes that came after that, at 20:24 and 20:52 UTC, are not in this version.",
+    "reason": "\"In full\" is out of date against the session's own tables. drive-live-20261223/FILES.tsv and README.md (\"Still later\") list MULTI-CUT-COMPLEXITY-AND-ADMISSION.md (20:24) and ROUTING-AND-RELATIONAL-QUOTIENT.md (20:52) with their archives: 56 items, not 52. No part of version 5 names them.",
+    "severity": "medium"
+   },
+   {
+    "part": "C4",
+    "old": "An hourly check of the folder is set.",
+    "new": "An hourly check of the folder is set. It found two more notes, of 20:24 and 20:52 UTC, each with an archive; one of the two archives is over the limit of 10 MB and was not downloaded. The tables list them (`drive-live-20261223/FILES.tsv`). This file does not use them yet.",
+    "reason": "Same point as the header. The counts 52, 37, twelve, four, seventeen and four are right as of 20:08 UTC (counted from the two FILES.tsv). The tables now hold four more items.",
+    "severity": "medium"
+   },
+   {
+    "part": "A1",
+    "old": "**My check** N33 to N38 computes them, and every count above, from the definitions in the two reports, in both wirings.",
+    "new": "**My check** N33 to N38 computes, from the definitions in the two reports and in both wirings, the counts 97, 29, 24, five and 32 and the sets of sources that these columns encode. It does not read the columns. It does not compute the other ways to count sources, the third study or the record of requests.",
+    "reason": "tools/thread_math_check.py lines 452 to 510: N36 computes the sets of sources for the five open classes, N37 the counts 32 and 31. No line builds or compares the 32-entry columns, and nothing computes the twelve policies, the known length, policy 31 or the 33 classes. (A script of this check built the columns from the definitions: all 32 equal the typed ones in Selection0.obl and Selection1.obl.)",
+    "severity": "low"
+   },
+   {
+    "part": "A1",
+    "old": "What a result takes as given is most often what is *admissible*, that is a rule, a guard, a wiring or a list of participants (25 rows); then the *context* (13); then the *requirement* (11).",
+    "new": "What a result takes as given is most often what is *admissible*, that is a rule, a guard, a wiring or a list of participants (25 rows); then the *context* (13); then the *requirement* (11). A row can name two.",
+    "reason": "The counts are right (36 rows; 25, 13, 11, 4, 2, counted from B6), but 25 + 13 + 11 is 49 of 36 rows. B6 says \"(a row can name two)\"; section 1 drops it.",
+    "severity": "low"
+   },
+   {
+    "part": "A1",
+    "old": "- **One finite model shows the shape of the open point exactly (new in version 5).**",
+    "new": "- **In one finite model the open point has an exact shape (new in version 5).**",
+    "reason": "The heading reads as if one model showed the shape of the open point in general. The body says \"in this model\", and the report limits itself to one receiver (gamma-reciprocal Report.md line 9).",
+    "severity": "low"
+   },
+   {
+    "part": "A1",
+    "old": "The record asks it on 18 December, from the side of the start:",
+    "new": "The record asks a question of this kind on 18 December, from the side of the start (the match is **my reading**):",
+    "reason": "A judgment not marked. Grand150/src/20 line 7469 asks whether recursive comparison forces the formation, availability, selection and retention of its later comparisons. That this is the question of the five roles, \"does the start force its own contract\", is the session's join.",
+    "severity": "low"
+   },
+   {
+    "part": "A1",
+    "old": "The text of 18 December ends on the same point:",
+    "new": "The account of the long session, of the same day, ends on the same point:",
+    "reason": "Now unclear. The bullet has two texts of 18 December since the change. W1-L08-e1 is Grand150/src/28 line 11406 (19:23 UTC), not the answer of 20:05 UTC in src/20.",
+    "severity": "low"
+   },
+   {
+    "part": "A1",
+    "old": "Each note of 23 December takes studies of the collection, with their program files and Lean files, as the exact sources under the results of the night [T-note-11].",
+    "new": "The notes of 23 December on the work name files of the collection as their exact sources: reports, program files and Lean files of studies from before the night. One says so of its own sources [T-note-11].",
+    "reason": "Too wide. The three custody notes of 23 December take no study, and one id from the GAMMA note cannot carry \"each\". By B6 the FIVE-CONTACT note has no program file.",
+    "severity": "low"
+   },
+   {
+    "part": "A1",
+    "old": "4. **The collection already holds what the recovery still looks for.**",
+    "new": "4. **The collection already holds the source files that the recovery counts as unmatched.**",
+    "reason": "Too wide. The claim holds for the 6,524 checksums (checked again here). It does not hold for the 28 files that the map has as index only, nor for the 121 recording gaps (section 8).",
+    "severity": "low"
+   },
+   {
+    "part": "C1",
+    "old": "One finite model of the session that began on 19 December has the exact form of this (section 1).",
+    "new": "One finite model of the session that began on 19 December shows the like in exact counts, for the choice of a send at one receiver (section 1; **my reading**).",
+    "reason": "A join not marked. The model of 21 December is about a law for the next interaction; the gamma model is about one send at one receiver under a given guard. No source says that one has the form of the other.",
+    "severity": "low"
+   },
+   {
+    "part": "C1",
+    "old": "A program file was read in 34 rows, and in none of them do the programs carry all that the report says.",
+    "new": "A program file was read in 34 rows. In 33 of them the programs state less than the report; the other one has no report.",
+    "reason": "PROGRAMS.md part 1: of the 34 rows with a program file read, 33 have a verdict of less and one (gamma-force-01a2913b) is \"no report found\".",
+    "severity": "low"
+   },
+   {
+    "part": "C1",
+    "old": "The bridge to P against NP is an implication; its reader found the hypothesis proved for no NP language [OB-EARLY-1-001, OB-EARLY-1-009].",
+    "new": "The bridge to P against NP is an implication; its reader found nothing in the file that proves the hypothesis for any NP language [OB-EARLY-1-001, OB-EARLY-1-009].",
+    "reason": "Scope dropped. Card OB-EARLY-1 line 12: \"Nothing in this file proves it for any NP language.\"",
+    "severity": "low"
+   },
+   {
+    "part": "C1",
+    "old": "The newest notes of the Drive carry this answer in an archive, as one of the texts from before the night (3.17).",
+    "new": "One note of the Drive (23 December, 00:50 UTC) carries this answer in its archive, as one of 21 messages from before the night (3.17).",
+    "reason": "One archive holds it: Codex-Obelisk-premidnight-proof-antecedents-20261222.zip, evidence/messages/M05, the archive of HOW-THE-BREAKTHROUGHS-BECAME-POSSIBLE.md. No other unpacked archive has the sentence.",
+    "severity": "low"
+   },
+   {
+    "part": "C4",
+    "old": "The other Lean files and the data files are still in no reading list.",
+    "new": "Of the other Lean files, those that the two notes of 20:24 and 20:52 UTC name are in reading lists (`studies/programs/lists/`, `OB-MULTI-*` and `OB-ROUT-*`), and this file does not use them yet. The rest of the Lean files and the data files are in no reading list.",
+    "reason": "studies/programs/lists/ holds 18 lists OB-MULTI-* and OB-ROUT-* with 472 Lean files (374 with distinct content).",
+    "severity": "low"
+   }
+  ],
+  "verdict": "The changes by hand hold in substance: 23 faults, 11 medium, 12 low, none high. The status table and the open question of 18 December are exact. I rebuilt the finite model with my own script, in both wirings: every count is right, nothing holds in one wiring only, and the typed columns of both Selection programs equal what the definitions give. The counts of sections 4 and 8 are right; I hashed the whole repository again for the checksum claims. The worst faults: the reading says \"the least record for each declared requirement\" (false with the path length given; 30 classes, not 29, for the source demand); three studies are told as two; the DN ids are described wrongly; \"in full\" misses two later notes. Report: /tmp/claude-0/s/359679107335/scratchpad/bw/m/check6/K1-main-page.md"
+ },
+ "K3-programs-and-merges": {
+  "share": "K3-programs-and-merges",
+  "statements_checked": 166,
+  "faults": [
+   {
+    "part": "B4",
+    "old": "\n- **The overnight review of outside results** (Atlas session). One measurement effect costs different memory by order of access: for 120 spins, at least 73 qubits in ring order and at most 8 in column order, within its shared-record construction [DN-MAP-118, DN-MAP-119]. A proposed rate 2^(2−t) for codes is beaten by an existing rate t/2^t from t = 5 on [DN-MAP-122]. By the reading map the 2,656 graded assessments are not verified theorems [DN-MAP-36]. By the recovered report the theorem was reported Lean-checked at 10:47 AM by the screen clock [DN-SPINE-39]. Its mechanism is a null space of dimension one, spanned by the reciprocals modulo p, whose least whole-number mass is p(p − 1)/2 [DN-SPINE-67]. The sharp example is p = 7 and m = 15: the first five means agree and the sixth differ by 48/7, recomputed by the recovery session, by its account [DN-SPINE-16, DN-SPINE-150].",
+    "new": " By the recovered report the theorem was reported Lean-checked at 10:47 AM by the screen clock [DN-SPINE-39]. Its mechanism is a null space of dimension one, spanned by the reciprocals modulo p, whose least whole-number mass is p(p − 1)/2 [DN-SPINE-67]. The sharp example is p = 7 and m = 15: the first five means agree and the sixth differ by 48/7, recomputed by the recovery session, by its account [DN-SPINE-16, DN-SPINE-150].\n- **The overnight review of outside results** (Atlas session). One measurement effect costs different memory by order of access: for 120 spins, at least 73 qubits in ring order and at most 8 in column order, within its shared-record construction [DN-MAP-118, DN-MAP-119]. A proposed rate 2^(2−t) for codes is beaten by an existing rate t/2^t from t = 5 on [DN-MAP-122]. By the reading map the 2,656 graded assessments are not verified theorems [DN-MAP-36].",
+    "reason": "Two additions had one anchor, the last sentence of the bullet *Arithmetic as a decoder* (MAP 13, a new bullet; SPINE 20, three sentences that continue the anchor). The new bullet went in first, so the three sentences on the prime theorem now end the bullet on the overnight review of outside results, where 'the theorem was reported Lean-checked' reads as a status of that review. DN-SPINE-39, DN-SPINE-67, DN-SPINE-16 and DN-SPINE-150 are all on the prime theorem of O-newest-020 (THE-OPERATIONAL-SPINE.md line 80; Beal-arc.md lines 710 to 714). The old text starts with the line break before the bullet and holds six sentences, because this is a move. The new text puts the three sentences back after the anchor.",
+    "severity": "medium"
+   },
+   {
+    "part": "B3",
+    "old": "\n- **A trigger from a hidden difference.** In the study of pooled readings (3.8) a gate on two independent trials opens with chance one half plus a weighted square of the hidden difference [DN-TRAJ-36]. Two preparations are the least for a rule whose mean rises on both sides of the reference; under a full-support reference no finite count gives zero false openings [DN-TRAJ-38, DN-TRAJ-39]. Connection, reference, timing, independent preparations and gate rule are supplied; no single opening is guaranteed [DN-TRAJ-37]. In exact form: whether a whole run of requests is carried out is one reading, and each further request multiplies in one comparison, taken after the crossings before it [DN-CROSS-32]. On three places the run of two requests is the product of two comparisons of the start, so two tables with the same first permissions can part at the second request [DN-CROSS-33]. Without the guard, and with no other reply, one class is enough [DN-CROSS-34]. In the growing seed of 3.9 the supplied rules leave exactly one enabled send to the chosen receiver per step [OB-GAMMA-1-032, ST-B013-046]. All four allocation rules keep the standing pair repeatable at equal cost and give the second pair four laws; demanding that the second pair return without end leaves three rules, late losses and recoveries two, and neither least rank nor least links picks one [ST-B013-048, DN-GAMMA-79, DN-GAMMA-83]. The recovery session replayed the derived recurrence, not the seed, by its account [DN-GAMMA-27]. In the copy model of 3.9 the output of a copy sets up a second interaction through the same fixed wiring: four contacts act on a fresh pair in one of two ways, by whether the last label of the copy is even or odd, and give back all three controlling labels; this needs fresh records and connections [DN-FIVE-83]. A separate encoding in the same model evaluates Boolean formulas on allocated sites, and the report says of it: \"The formula still comes from the wiring.\" [ST-B012-023]. In the Ising realization of the bullet on recurrence, the parity that keeps a pair's relation through an exchange also hides one new distinction, between two challenges, from every operation inside the pair [DN-OVER-71]. With operations and final readings held inside the pair, one crossing to the outside before the challenge and one after are needed, and the two are enough [DN-OVER-72, DN-OVER-73]. Written, by the study; how the first uneven contact forms is its open choice [DN-OVER-74].",
+    "new": " In exact form: whether a whole run of requests is carried out is one reading, and each further request multiplies in one comparison, taken after the crossings before it [DN-CROSS-32]. On three places the run of two requests is the product of two comparisons of the start, so two tables with the same first permissions can part at the second request [DN-CROSS-33]. Without the guard, and with no other reply, one class is enough [DN-CROSS-34]. In the growing seed of 3.9 the supplied rules leave exactly one enabled send to the chosen receiver per step [OB-GAMMA-1-032, ST-B013-046]. All four allocation rules keep the standing pair repeatable at equal cost and give the second pair four laws; demanding that the second pair return without end leaves three rules, late losses and recoveries two, and neither least rank nor least links picks one [ST-B013-048, DN-GAMMA-79, DN-GAMMA-83]. The recovery session replayed the derived recurrence, not the seed, by its account [DN-GAMMA-27]. In the copy model of 3.9 the output of a copy sets up a second interaction through the same fixed wiring: four contacts act on a fresh pair in one of two ways, by whether the last label of the copy is even or odd, and give back all three controlling labels; this needs fresh records and connections [DN-FIVE-83]. A separate encoding in the same model evaluates Boolean formulas on allocated sites, and the report says of it: \"The formula still comes from the wiring.\" [ST-B012-023]. In the Ising realization of the bullet on recurrence, the parity that keeps a pair's relation through an exchange also hides one new distinction, between two challenges, from every operation inside the pair [DN-OVER-71]. With operations and final readings held inside the pair, one crossing to the outside before the challenge and one after are needed, and the two are enough [DN-OVER-72, DN-OVER-73]. Written, by the study; how the first uneven contact forms is its open choice [DN-OVER-74].\n- **A trigger from a hidden difference.** In the study of pooled readings (3.8) a gate on two independent trials opens with chance one half plus a weighted square of the hidden difference [DN-TRAJ-36]. Two preparations are the least for a rule whose mean rises on both sides of the reference; under a full-support reference no finite count gives zero false openings [DN-TRAJ-38, DN-TRAJ-39]. Connection, reference, timing, independent preparations and gate rule are supplied; no single opening is guaranteed [DN-TRAJ-37].",
+    "reason": "Five additions had one anchor, the one sentence of the bullet *An interaction that opens another* [ST-B063-006, ST-B063-009]. TRAJ 6 is a new bullet and went in first; CROSS 2, GAMMA 10, FIVE 13 and OVER 9 continue the anchor and now stand inside the new bullet *A trigger from a hidden difference*. So 'In exact form: whether a whole run of requests is carried out is one reading' (DN-CROSS-32, on guarded requests) now reads as the exact form of the trigger, and the bullet on an interaction that opens another has lost all its cases. The old text starts with the line break before the bullet and holds the whole bullet, because this is a move. The new text puts the eleven sentences back after the anchor and the trigger bullet after them.",
+    "severity": "medium"
+   },
+   {
+    "part": "B7",
+    "old": "| The degree rule for the one legal sender, as one circuit over every ordered pair of ten points, on seven graphs | exchange-and-witnesses/witness-29078 (copies in compose-contact-29199) | `Peer0`, `Peer1`, `Peer2`, `Peer4`, `Peer6`, `step0` to `step6`, `Reborn0` to `Reborn6`; `Original0` to `Original6` are copies | none: no prove, refute, force or covers line | none on the readers' lists (`Relay.lean` in the study folder states the moves, by a reader) | A circuit that states the law; nothing is judged in it | [OB-BANK-4-013, OB-BANK-4-014, OB-BANK-5-001] |",
+    "new": "| The degree rule for the one legal sender, as one circuit over every ordered pair of ten points, on seven graphs | exchange-and-witnesses/witness-29078 (copies in compose-contact-29199) | `Peer0`, `Peer1`, `Peer2`, `Peer4`, `Peer6`, `step0` to `step6`, `Reborn0` to `Reborn6`; `Original0` to `Original6` are copies | none: no prove, refute, force or covers line | `Relay.lean`, `step0` to `step6`: on each of seven typed-in graphs exactly one sender can send to the receiver, and the next graph is the one written; step 6 leads back to graph 3 | A circuit that states the law; nothing is judged in it. The seven sends are Lean checks by `decide +kernel`, by the report | [OB-BANK-4-013, OB-BANK-4-014, OB-BANK-5-001, OB-WITN-1-006, OB-WITN-1-007, ST-B017-005] |",
+    "reason": "The row says that no Lean file beside these programs is on a reader's list. One is: Relay.lean was read by the reader of card OB-WITN-1 (records OB-WITN-1-006 to OB-WITN-1-008). I opened it: lines 24 to 30 state `uniqueMove g_i a = true ∧ update g_i g_(i+1) a = true` for seven typed-in graphs, by `decide +kernel`; Read.md line 80 says 'Relay verifies the concrete graph transitions'. Part 1 of PROGRAMS.md (row witness-29078) and step 3.11 of the thread (B3, 'Lean checks the seven sends, by the report') already say so. The programs themselves hold no judgment (I counted none in the 19 files; each Peer, step and Reborn file of one index is the same file, and the Original files are copies). The same row stands in PROGRAMS.md, part 2.",
+    "severity": "medium"
+   },
+   {
+    "part": "B2",
+    "old": "A second construction, also without outside input (19 December): on pairs (n, k) a source emits B and moves to (n+1, n+1) when k is 0, and else emits A and lowers k [OB-WITN-1-001, DN-WITN-72].",
+    "new": "The closed source of that study is a countdown (19 December): on pairs (n, k) it emits B and moves to (n+1, n+1) when k is 0, and else emits A and lowers k [OB-WITN-1-001, DN-WITN-72].",
+    "reason": "Two additions with one anchor (BANK 10 and WITN 9) describe one source, and the join presents them as two constructions. The 'closed source with a bounded description' whose 'first N diagonal states' need N memory values is DN-BANK-59, history-control-29159/README.md line 21; the source on pairs (n, k) is DN-WITN-72, the same README, line 19, and the diagonal states are its states (n, n). Oscillator.lean, which I opened, is the Lean file of that same source, by README line 19.",
+    "severity": "medium"
+   },
+   {
+    "part": "B2",
+    "old": "Both stand in Lean, by the study's account [DN-RECUR-38].",
+    "new": "Both stand in Lean, by the study's account [DN-RECUR-38]. What such a table leaves out has an exact price there, counted in values of an added label, a tag: beside the table, the first d decisions need exactly 2^d values; given the table after d passes, the table before needs 3^d, and the table before with the d decisions 6^d [DN-RECUR-34, DN-RECUR-08]. Lean has the bound 6^d and a decoder that reaches it, above one fixed final word, by the study; the other counts are written deductions [OB-RECUR-3-025, DN-RECUR-71]. The recovery session replayed 27,990 built tapes at depths 1 to 5, by its account; the general proofs are the study's [DN-RECUR-10].",
+    "reason": "A hand merge left out the addition RECUR 1 (the tag counts 2^d, 3^d, 6^d) with the ground 'the same correction as one of the BANK package, which is applied' (overrides.json). No change of the BANK package holds this: its three changes in B2 (indices 10, 11, 12) are on other studies, and RECUR 1 is an addition, not a correction. The counts now stand only in step 3.17 (B6), and in B2 the applied addition RECUR 2 refers to 'the tag counts' that B2 never gives. The new text restores the addition where the model is described, with the two points of its checker mended (the replay is depths 1 to 5 only; 'tag' is explained). Sources: Joint.md lines 76 and 81, Joint.lean line 148, the Drive note line 26.",
+    "severity": "medium"
+   },
+   {
+    "part": "B3",
+    "old": "The two differ in one comparison only, that of places 1 and 6 [ST-B063-010, DN-CROSS-07].",
+    "new": "The tables 712 and 728 differ in one comparison only, that of places 1 and 6 [ST-B063-010, DN-CROSS-07].",
+    "reason": "Two additions had one anchor, the sentence on the tables 712 and 728. EXEC 3 went in first, so 'The two' of CROSS 1 now follows 'Both need named positions and the stated step' and reads as the test and the search of EXEC 3. ST-B063-010: 'The pair 712 and 728 agrees on every original comparison except g4.'",
+    "severity": "medium"
+   },
+   {
+    "part": "B7",
+    "old": "The table below has one row for each of 15 studies that sections 1 and 4 and step 3.17 rest on.",
+    "new": "The table below has 15 rows, for 14 studies that sections 1 and 4 and step 3.17 rest on; one study has two rows.",
+    "reason": "A count. The 15 rows name 14 studies: reciprocity-01a290db has two rows (Complete.obl with Parity.obl, and BellChoice.obl).",
+    "severity": "medium"
+   },
+   {
+    "part": "B7",
+    "old": "The file `PROGRAMS.md`, beside this file, has all 226 rows, result by result, and a table of the 113 studies with what their program files and Lean files state against what their reports say.",
+    "new": "The file `PROGRAMS.md`, beside this file, has all 226 rows, result by result, and a table of 113 rows, each a study or a part of a study with its own files, with what their program files and Lean files state against what their reports say.",
+    "reason": "A count. Part 1 of PROGRAMS.md has 113 rows, not 113 studies: 30 rows are parts of continuation-readout, 5 of higher-frontier-dec18, and concord-29078 and concordance-29199 have two rows each; by folder there are 78 studies (my count by script). Section 4 says it rightly: 'A row is a study, or a part of a study with its own files'. The 226 rows of part 2 are right.",
+    "severity": "medium"
+   },
+   {
+    "part": "B2",
+    "old": "\n- **World, history, present output and future are four things.** One finite machine has two code bits and a letter supplied from outside at each step: its world 00 carries three memory values, and its present output does not fix the next [DN-BANK-21, DN-BANK-22, DN-BANK-55]. Lean proves that every output is permitted after every word, not that three values are needed [OB-BANK-5-016, OB-BANK-5-015]. Six reachable pairs and 32,764 runs up to length 12 were replayed by the recovery session, by its account [DN-BANK-22].\n- **Moving and recognising are two tasks.** In one study (three sites on a known graph; start and access supplied), the next move needs no extra bit on a direct route and one on a detour; knowing that a delivery is ready needs one and none [DN-CROSS-13, DN-CROSS-53, ST-B107-003]. One carried bit serves both on all the supplied routes [DN-CROSS-54]. Of 256 tables for updating that bit exactly 16 work (replayed by the recovery session, by its account) [DN-CROSS-55, DN-CROSS-14]. A whole present state can fall short too. In the copy model of *Where memory begins*, ask that the stable copies return with both copies of the label always present, and that a receiving state (the unmatched label in the middle) be met on the way. With the contact 2–3 removed, the detour 110 → 211 → 101 → 211 → 110 meets the triple 211 twice and needs two different next steps; one added bit is needed and is enough, by the report's finite checks [DN-FIVE-06, DN-FIVE-34, DN-FIVE-39]. With no added state and 2–3 missing (for y = 1) or 1–2 missing (for y = 3), this is impossible, by a Lean statement [ST-B071-001, OB-FIVE-1-007].",
+    "new": " A whole present state can fall short too. In the copy model of *Where memory begins*, ask that the stable copies return with both copies of the label always present, and that a receiving state (the unmatched label in the middle) be met on the way. With the contact 2–3 removed, the detour 110 → 211 → 101 → 211 → 110 meets the triple 211 twice and needs two different next steps; one added bit is needed and is enough, by the report's finite checks [DN-FIVE-06, DN-FIVE-34, DN-FIVE-39]. With no added state and 2–3 missing (for y = 1) or 1–2 missing (for y = 3), this is impossible, by a Lean statement [ST-B071-001, OB-FIVE-1-007].\n- **World, history, present output and future are four things.** One finite machine has two code bits and a letter supplied from outside at each step: its world 00 carries three memory values, and its present output does not fix the next [DN-BANK-21, DN-BANK-22, DN-BANK-55]. Lean proves that every output is permitted after every word, not that three values are needed [OB-BANK-5-016, OB-BANK-5-015]. Six reachable pairs and 32,764 runs up to length 12 were replayed by the recovery session, by its account [DN-BANK-22].\n- **Moving and recognising are two tasks.** In one study (three sites on a known graph; start and access supplied), the next move needs no extra bit on a direct route and one on a detour; knowing that a delivery is ready needs one and none [DN-CROSS-13, DN-CROSS-53, ST-B107-003]. One carried bit serves both on all the supplied routes [DN-CROSS-54]. Of 256 tables for updating that bit exactly 16 work (replayed by the recovery session, by its account) [DN-CROSS-55, DN-CROSS-14].",
+    "reason": "Four additions had one anchor, 'This holds once later meeting tests are allowed.', in the bullet *Pairwise comparisons are not a state*. BANK 11 and CROSS 7 are new bullets and went in before FIVE 5, which continues the anchor ('A whole present state can fall short too'). It now ends the bullet *Moving and recognising are two tasks*, a study of three sites on a known graph, though it is about the copy model. The old text starts with the line break before the first new bullet and holds both bullets, because this is a move. The new text puts the four sentences back in the bullet that they continue.",
+    "severity": "low"
+   },
+   {
+    "part": "C1",
+    "old": "A program file was read in 34 rows, and in none of them do the programs carry all that the report says.",
+    "new": "A program file was read in 34 rows: in 33 of them the program files and Lean files state less than the report, and one has no report.",
+    "reason": "Counted by script on part 1 of PROGRAMS.md: 113 rows; 58, 30, 19, 3 and 3 are right; a program file was read in 34 rows. Of those 34, 9 have the verdict less, 24 less with empty or typed-in judgments, and one (otherness/gamma-force-01a2913b) has the verdict 'no report found', so nothing is compared there. The same sentence stands in PROGRAMS.md, part 1.",
+    "severity": "low"
+   },
+   {
+    "part": "B3",
+    "old": "A record that keeps eligibility needs three classes; with an incomplete grant for one orientation it needs six, and six are reached [DN-TRAJ-92, DN-TRAJ-104].",
+    "new": "With eligibility only, the least number of classes is three, against the six above [DN-TRAJ-92, DN-TRAJ-104].",
+    "reason": "A sentence stands twice after the hand merge of TRAJ 11 behind BANK 0. Nine sentences earlier the same paragraph has 'A sharp count goes with it: ... has at least six classes, and six are enough, for the stated future menu [DN-BANK-36, DN-BANK-09]'. DN-BANK-36 and DN-TRAJ-92 are one line, frame-query-01a290db/Result.md line 72. Only the three classes are new.",
+    "severity": "low"
+   },
+   {
+    "part": "B3",
+    "old": "The note keeps apart \"the present grant, its reusable future quotient, and the target bit\" [T-bank-05].",
+    "new": "The note of 23 December with the recount keeps apart \"the present grant, its reusable future quotient, and the target bit\" [T-bank-05].",
+    "reason": "After the hand merge four sentences on the study stand between the recount and 'The note', and no note is named in the paragraph. T-bank-05 is PROOF-BANK-AND-MEMORY-LAW.md line 22, the note of 23 December (03:49 UTC) that holds the recount.",
+    "severity": "low"
+   },
+   {
+    "part": "C4",
+    "old": "The readers of the programs found a like limit in a study of 20 December: several generated certificates prove a verdict over typed columns of numbers, not over the program's expressions [OB-OVER-1-032, OB-OVER-1-026].",
+    "new": "The readers of the programs found another limit of generated certificates in a study of 20 December: several prove a verdict over typed columns of numbers, not over the program's expressions [OB-OVER-1-032, OB-OVER-1-026].",
+    "reason": "After the hand merge this sentence follows the one on the generator that is not shown repaired, so 'a like limit' points at the wrong sentence. It was written to follow 'each compiled statement holds only for its own file and its exact hypothesis'. The content is right: Study.lean line 7 and Pair.lean line 963 are literal columns.",
+    "severity": "low"
+   },
+   {
+    "part": "C4",
+    "old": "A study of 19 December says that some certificates check only the head of a tuple, and that its count over 4,096 menus is not a Lean result [DN-OVER-65].",
+    "new": "A study of 19 December says that some certificates check only the head of a tuple, and that its classification of 4,096 menus is a written proof and a calculation, not a Lean result [DN-OVER-65].",
+    "reason": "Verification.md line 7 of reciprocity-01a290db: 'The 4,096-menu classification is a written proof and an exhaustive finite calculation. It is not included in the eleven Lean results.' It is a classification, and the source gives its standing.",
+    "severity": "low"
+   },
+   {
+    "part": "B2",
+    "old": "A second construction does it at fixed rank: a seed of 63 ports and rank 50 gains six occurrences per expansion, by a supplied write rule and a guard that counts them [DN-GAMMA-76, DN-GAMMA-75, DN-GAMMA-26].",
+    "new": "A third construction does it at fixed rank: a seed of 63 ports and rank 50 gains six occurrences per expansion, by a supplied write rule and a guard that counts them [DN-GAMMA-76, DN-GAMMA-75, DN-GAMMA-26].",
+    "reason": "Three additions had one anchor and two of them open with 'A second construction'. In the order as it stands the conditional construction of the anchor is the first, the closed countdown source the second, and this growing seed (gamma-growth-01a2913b) the third.",
+    "severity": "low"
+   },
+   {
+    "part": "B2",
+    "old": "The same report has a stronger lemma: if one part needs at least r paid steps, and the other, for each fixed input of the first, has over its own independent even inputs a signed mean with an odd numerator over 2^p, the shared program needs at least r + p [DN-SPINE-35].",
+    "new": "The report of the law for independent blocks (`Shared.optimal`, above) has a stronger lemma: if one part needs at least r paid steps, and the other, for each fixed input of the first, has over its own independent even inputs a signed mean with an odd numerator over 2^p, the shared program needs at least r + p [DN-SPINE-35].",
+    "reason": "Two additions had one anchor. MAP 11 went in first, so 'The same report' of SPINE 9 now points at the recovered answer on interval families (Fork arc, DN-MAP-70). The lemma is `Shared.protectedCost` of the Beal session (DN-SPINE-35: 'Its stronger Shared.protectedCost lemma').",
+    "severity": "low"
+   },
+   {
+    "part": "B2",
+    "old": "The law holds for the named independent blocks only: arbitrary yes-or-no functions do not add up in this cost [DN-SPINE-57].",
+    "new": "The block law holds for the named independent blocks only: arbitrary yes-or-no functions do not add up in this cost [DN-SPINE-57].",
+    "reason": "The same join: after MAP 11 'The law' reads as the pairing method of the interval families. DN-SPINE-57 limits the shared-cost theorem.",
+    "severity": "low"
+   },
+   {
+    "part": "B2",
+    "old": "Those 24 bits name one realization, not a set of outcomes [DN-SPINE-13]. At a known visible organization, under independent choices, the set of possible outcomes takes 11 bits (1,597 sets), the odd multiplicities 10, both together 14, and the exact chances no bounded number [O-newest-014, DN-SPINE-89]. After r independent round trips the chance of return is (1 + 3/9^r)/4: replayed by the recovery session for r from 1 to 5, by its account [O-newest-015].",
+    "new": "The 24 bits above name one realization, not a set of outcomes [DN-SPINE-13]. The 11 bits stand for 1,597 sets of possible outcomes, and the counts assume independent choices [O-newest-014, DN-SPINE-89]. The recovery session checked the chance of return again for r from 1 to 5, by its account [O-newest-015].",
+    "reason": "Two additions had one anchor (MAP 12 and SPINE 13) and state the same results one after the other: 11, 10 and 14 bits with unbounded exact chances, and the return chance (1 + 3/9^r)/4, each twice within four sentences. And 'Those 24 bits' now stands three sentences from the 24. The new text keeps what SPINE 13 adds: the reading of the 24 bits, the 1,597 sets, the condition, the replay. The old text is three sentences.",
+    "severity": "low"
+   },
+   {
+    "part": "B2",
+    "old": "Fix k and promise that exactly one k-bit prefix extends to a solution: by the report, P differs from NP exactly when every finite panel of fast questions has one record value that leaves all 2^k target words possible; a conditional equivalence, written [DN-SPINE-77, DN-SPINE-34].",
+    "new": "It is the statement for k bits in the bullet on the report of the night of 20 to 21 December, under *P against NP in this structure* below: a conditional equivalence, written [DN-SPINE-77, DN-SPINE-34].",
+    "reason": "The same statement stands twice in this step, from two packages: here (SPINE 10) and 23 lines below in a bullet of its own (MAP 9, [DN-MAP-154, DN-MAP-66]). DN-SPINE-77 and DN-MAP-66 are one line of one source, Fork-Blueprint-arc.md line 244.",
+    "severity": "low"
+   },
+   {
+    "part": "B2",
+    "old": "One ambiguous exchange repeated with independent even choices returns with chance (1 + 3/9^r)/4, which is 1/3 at r = 1 (my arithmetic): the chances keep changing after the possible outcomes stop growing [DN-MAP-69, DN-MAP-115].",
+    "new": "One ambiguous exchange repeated with independent even choices returns with chance (1 + 3/9^r)/4, which is 1/3 at r = 1 by the source as well: the chances keep changing after the possible outcomes stop growing [DN-MAP-69, DN-MAP-115].",
+    "reason": "The value 1/3 is in the source, not the writer's arithmetic: DN-MAP-69, 'exact return probability1/3 under independent uniform'. And '(my arithmetic)' is not one of the two marks of the text (**my reading**, **my check**).",
+    "severity": "low"
+   },
+   {
+    "part": "B3",
+    "old": "The rule is also a program of the language, on eight cases: readiness with the pulse does not fix the choice, readiness with the mark does not, the three together do, and exactly one paid step builds it [OB-BANK-1-012].",
+    "new": "The rule of the fork, the first of the two, is also a program of the language, on eight cases: readiness with the pulse does not fix the choice, readiness with the mark does not, the three together do, and exactly one paid step builds it [OB-BANK-1-012].",
+    "reason": "Two additions had one anchor. TRAJ 7 went in first ('The same study has a second rule, for when a send happens'), so 'The rule' of BANK 17 now reads as that second rule, the gate with tickets. Fork.obl, which I opened, is the first rule: selectOne = change(ready, other(pulse, mark)).",
+    "severity": "low"
+   },
+   {
+    "part": "B3",
+    "old": "The program beside the text judges this on two cases: the record of the interaction does not fix whether that delay is required; the answer is free until the demand is named, and forced once every original must recur [OB-BANK-5-018].",
+    "new": "The program beside the quoted text judges the quote on two cases: the record of the interaction does not fix whether the delay of the quote is required; the answer is free until the demand is named, and forced once every original must recur [OB-BANK-5-018].",
+    "reason": "Three additions had one anchor, 'So an obligation needs a question.' TRAJ 9 went in first, so 'this' and 'that delay' of BANK 15 now stand five sentences from the quote with delay 22 and read as the count of TRAJ 9. Read.md line 60 of force-return-29199 ties Ends.obl to that quote.",
+    "severity": "low"
+   },
+   {
+    "part": "B1",
+    "old": "One study uses this count at a cut in the middle of a step: when the step as a whole loses nothing, the least added alphabet at the cut is the largest set of inputs behind one reading there [DN-OVER-07].",
+    "new": "One study uses the count of labels at a cut in the middle of a step: when the step as a whole loses nothing, the least added alphabet at the cut is the largest set of inputs behind one reading there [DN-OVER-07].",
+    "reason": "Two additions had one anchor. BANK 6 went in first, so 'this count' of OVER 11 now reads as the k comparison directions of BANK 6. It means the count at the head of the bullet, the largest number of different answers inside one record value.",
+    "severity": "low"
+   },
+   {
+    "part": "B1",
+    "old": "One study gets both from one count of occupied levels and a supplied counting: unnamed blocks of two segments and of one; weight one per history and edit [DN-EXEC-104].",
+    "new": "One study gets carrier and weights from one count of occupied levels and a supplied counting: unnamed blocks of two segments and of one; weight one per history and edit [DN-EXEC-104].",
+    "reason": "Four additions had one anchor, 'Carrier and weights are supplied (bridge 11)'. MAP 2 and SPINE 5 went in first, so 'both' of EXEC 9 now follows two entropies and two counts of record values. The writer's reason names what is meant: carrier and weights.",
+    "severity": "low"
+   },
+   {
+    "part": "B1",
+    "old": "The exact statement, for a tuple of k yes-or-no readings with every Boolean question of the tuple allowed: two record values agree on every force answer exactly when the same joint values occur under both [ST-B109-006, DN-CROSS-45].",
+    "new": "The plain example has an exact statement, for a tuple of k yes-or-no readings with every Boolean question of the tuple allowed: two record values agree on every force answer exactly when the same joint values occur under both [ST-B109-006, DN-CROSS-45].",
+    "reason": "Two additions had one anchor, the sentence on the sets {00, 11} and {01, 10}. EXEC 11 went in first, so 'The exact statement' of CROSS 6 now follows 'both statements are in the study's Lean file' and reads as a statement of that study.",
+    "severity": "low"
+   },
+   {
+    "part": "B4",
+    "old": "In the program of the study seven readings recover the unordered class and not the ordered pair, and one orientation bit repairs it [DN-TRAJ-81].",
+    "new": "DROP",
+    "reason": "A sentence stands twice in one bullet, from two packages. Three sentences earlier BANK 20 has 'on 21 states seven OR bits give the orbit label of each state and not the ordered state, and one orientation bit more gives it [OB-BANK-4-008, ...]'. DN-TRAJ-81 and OB-BANK-4-008 are the same three lines, identity-29199/Silent.obl line 49.",
+    "severity": "low"
+   },
+   {
+    "part": "B7",
+    "old": "| A record that advances by one shared update on every branch cannot tell the branches apart, after any number of steps. | 3-studies/exchange-and-witnesses/gamma-reciprocal-01a2913b | none | none | Probe.lean `blind`: if every admitted edge advances z by the same u, any two choices that follow edges give the same z after n steps. Also `price`: three states with one successor need an extra value with at least three settings. | Lean file checked, by the report; the 32 x 1,680 products are host enumerations and not a kernel formalization, by the same report | [OB-GAMMA-3-015, OB-GAMMA-3-016, ST-B014-009] |",
+    "new": "| A record that advances by one shared update on every branch cannot tell the branches apart, after any number of steps. | 3-studies/exchange-and-witnesses/gamma-reciprocal-01a2913b | none for this result; the three programs of the study judge other results | none | Probe.lean `blind`: if every admitted edge advances z by the same u, any two choices that follow edges give the same z after n steps. Also `price`: three states with one successor need an extra value with at least three settings. | Lean file checked, by the report; the 32 x 1,680 products are host enumerations and not a kernel formalization, by the same report | [OB-GAMMA-3-015, OB-GAMMA-3-016, ST-B014-009] |",
+    "reason": "The cell 'none' reads as if the study had no program. Its folder holds Selection0.obl, Selection1.obl and Compose.obl (I opened them); section 4 itself cites Selection0.obl of this study for the five choices [OB-GAMMA-3-020]. None of the three judges this result.",
+    "severity": "low"
+   },
+   {
+    "part": "B7",
+    "old": "Readers read each Lean file as text, and a search counted `sorry`, `axiom` and `native_decide`.",
+    "new": "Readers read the Lean files on their lists as text, some long ones in part, and a search counted `sorry`, `axiom` and `native_decide`.",
+    "reason": "Part 1 of PROGRAMS.md says of several rows that a Lean file was read in part or that others in the folder were not read: 'SharedCert.lean ... read in part', 'statements read, proofs not', 'header and theorem list read', '1 Lean of 16'. The same sentence stands in PROGRAMS.md, 'How to read this file'.",
+    "severity": "low"
+   },
+   {
+    "part": "B7",
+    "old": "| A contact is live exactly for opposite parity; on three sites a live contact keeps a live edge and shifts a phase by 1 or 3 modulo four | `context-1220` | no `.obl` program; Lean file `Encounter.lean` | no `.obl` judgment; Lean checks by `decide` over 16 pairs and 64 triples | `same_test`, `every_choice` (it also states that the other pivot undoes the move), `visible` (a match is phase 2 or 3) | Lean, by the study; the theorem for graphs is written only | [OB-FIVE-1-004, DN-FIVE-95] |",
+    "new": "| A contact is live exactly for opposite parity; on three sites a live contact keeps a live edge and shifts a phase by 1 or 3 modulo four | `context-1220` | no `.obl` program; Lean file `Encounter.lean` | no `.obl` judgment; Lean checks by `decide` over 16 pairs and 64 triples | `same_test`, `every_choice` (it also states that the other pivot undoes the move), `visible` (a match is phase 2 or 3) | Lean, by the study; the theorem for graphs is a written proof, with an enumeration for three to five vertices, by the study | [OB-FIVE-1-004, DN-FIVE-95] |",
+    "reason": "DN-FIVE-95, context-1220/README.md line 80: 'The arbitrary graph proof is written, with independent enumeration for three through five vertices.' Step 3.11 gives the same standing more fully.",
+    "severity": "low"
+   }
+  ],
+  "verdict": "Step 3.18 and the counts of section 4 hold against the files, but for one row (a Lean file that was read is called unread) and three counts. The hand merges are right in substance; one repeats a sentence, and one skip dropped an addition on a false ground. The joins are the weak place. Where several additions shared one anchor sentence they were chained in package order: two bullets are broken, one status stands under the wrong heading, one source is given as two constructions, and a dozen words lost what they point at. All 29 fixes are local. Three are moves with long old texts. Exact texts: /tmp/claude-0/s/359679107335/scratchpad/bw/scripts/k3/faults_all.json. Report: /tmp/claude-0/s/359679107335/scratchpad/bw/m/check6/K3-programs-and-merges.md."
+ }
+}

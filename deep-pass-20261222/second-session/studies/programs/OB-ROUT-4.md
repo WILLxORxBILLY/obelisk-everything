@@ -1,0 +1,37 @@
+## 3-studies/computation/odd-routing
+- **Programs:** 30 Lean files, no `.obl`. Groups: retained-contact 4, scratch 1, seams 8, session-synthesis 2, single-encounter 1, succession 9, vacancy 5. All read in full. 0 `sorry`, `axiom`, `native_decide` (kernel `decide`). Imports: each other, `Obelisk`, and unlisted siblings (Capacity, Cost, Five, Feedback, Separate, SeparateLift, Launch).
+- **Declared and built:** four labels 0..3 (0 vacant), mixed table F, registers with a visible and a hidden part, XOR writes with fourth-power identity. Collisions use `recovery_iff_constant_on_fibres`.
+- **Judged in Lean:**
+  - retained-contact: a kept answer plus one bit recovers the signal; a five-contact relay; a live partner lets three contacts carry all the visible board carries [001-005].
+  - scratch: history transports respecting fresh writes are the three rotations [006-007].
+  - seams: the product keeps the vacancy side through any division moves; eight transfers return; word-built formation rules work only with one uniform order; recovering the source pair needs 96 tag values [008-016].
+  - session-synthesis: seven activity bits (word lengths 3,4,5,5,4,6,14) or six (4,5,5,6,8,8) decode nine relations [017-020].
+  - single-encounter: two receiver choices give four output codes, one bit answers agreement, all non-output registers return; the path record answers exactly when the machine is regular [021-023].
+  - succession: a signed order alternates the next address; visible probes cannot read it [024-033].
+  - vacancy: 34-rule network; occupancy plus one bit fixes the next action; occupancy-only rules can loop forever [034-041].
+- **Reports:** the README in retained-contact, seams, session-synthesis, single-encounter, succession, vacancy. Scratch: `Composition.md`, same statement; it does not name the file. They mostly match.
+- **Less than the report, or differences:**
+  - `minimumThree` shows only that none of the three chosen samples can be dropped.
+  - The lower bounds 7 and 9 on readings are not in these files.
+  - `bitMinimum` takes as domain the faces where occupancy plus the bit already predicts the menu. Reachability rests on the route checks.
+  - Seams' cycle counts and seven binary probes are not Lean theorems.
+  - `single-encounter/Probe.lean` matches the SHA-256 its README names.
+- **Not read:** unlisted imports, except excerpts of Boolean.lean and Activity.lean.
+
+## 3-studies/exchange-and-witnesses/relationship-quotient
+- **Programs:** 7 Lean files, no `.obl`, all read in full. 0 `sorry`, `axiom`, `native_decide`.
+- **Declared:** a 13-node, 23-edge graph; 64 labels and 50 triples (one negative); four diagnostic inputs for each of three eight-row cases.
+- **Judged:**
+  - The graph has no 3-colouring. Row equations with central commutators need dimension at least 8 [042-045].
+  - Tabulated Pauli assignments: all 50 rows within three qubits; each 49 within two, or scalars for the six square rows [046-047].
+  - Eight-rows: a triangle parity lemma [048]; three probes with group identities, a constant-record collision, and 32 concrete signed rows each [049-056].
+- **Imports:** `ObeliskV6...DetectorTransfer`, `Obelisk`, `Obelisk.Readings.BinarySign`, Mathlib `Commute`.
+- **Reports:** `obelisk-lcs-reduction/README.md`; `eight-rows/Partial.md`; the README in adjacent-59, shared-55, disconnected-31.
+- **Less than the reports:**
+  - "d_unitary=4, d_Pauli=d_central=8": Lean has the central bound and the Pauli tables. The unrestricted 4 is written argument.
+  - No Lean theorem joins the abstract `Rows` to the 50 concrete triples.
+  - Each eight-row `check` tests one row as a bare list. Rows carry no variable names, so one assignment across rows is not certified.
+  - The `collision` and `repair` theorems concern a hand-written target table 8/16/32, not operator dimensions. The READMEs say the operator bridge is outside Lean.
+  - `costJump` gives row-space sizes 4,16,16; I did not match them to the README's rank table.
+  - `RESULTS.md` (26 triples, 289 jumps) is carried by none of these files.
+- **Not read:** unlisted imports; the written Proof.md files beyond a search; BOUNDS.md, GAME.md.

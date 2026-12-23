@@ -1,0 +1,252 @@
+{
+ "package": "MULTI",
+ "notes_read_in_full": [
+  "MULTI-CUT-COMPLEXITY-AND-ADMISSION.md"
+ ],
+ "note_parts": [
+  {
+   "note": "MULTI-CUT-COMPLEXITY-AND-ADMISSION.md",
+   "part": "Inventory and custody (header)",
+   "result": "What the archive holds: 264 files with distinct bytes, 136 more copies, 400 path matches (146 Markdown, 251 Lean, 3 PDF). Two Lean files were not fetched. 8,408 references and 5,970 distinct checksums stay unmatched; 121 gaps of the recordings stay [DN-MULTI-02, DN-MULTI-03, DN-MULTI-04].",
+   "model_and_conditions": "A custody statement, not a result of the work.",
+   "sources": "The archive (not read here: 11.9 MB, over the limit of the connector). The two study folders of the collection hold 148 Markdown, 255 Lean and 3 PDF files, and no .obl file, by a count of this pass.",
+   "replayed_or_reported": "The recovery session's own accounting.",
+   "limit_stated": "The sources are archived files, not fresh messages; the two missing Lean files are not replaced by inference [DN-MULTI-03, DN-MULTI-04].",
+   "in_thread": "wrong in the thread",
+   "thread_place": "A1 section 2 point 4 and C4 section 8 call 6,524 the newest count; corrected. New step 3.17 (digest)."
+  },
+  {
+   "note": "MULTI-CUT-COMPLEXITY-AND-ADMISSION.md",
+   "part": "1. The exact boolean pricing model matters",
+   "result": "The three-place hit equals one AND, gate by gate, only with XOR, constants and fan-out free. For m separate products of three, J1 = J2 = 2m and J3 = 2m - 1 (m at least 2): at equality exactly m products feed no later product. The joint cost of all signed transitions can be far above the cost of the decision, and the reverse [DN-MULTI-05, DN-MULTI-08, DN-MULTI-09, DN-MULTI-07].",
+   "model_and_conditions": "Boolean circuits on the full cube. Paid: each AND of two affine combinations of inputs and earlier ANDs, in the encoder. Free: XOR, constants, fan-out, and any truth table on at most w affine outputs (the decoder) [DN-MULTI-30].",
+   "sources": "3-studies/computation/multi-cut-complexity/REPORT.md, full-chain/REPORT.md, multi-output-amortization/REPORT.md and Width.lean",
+   "replayed_or_reported": "Replayed by the recovery session, by its account: 37,440 truth rows for m = 2 to 5; 4,096 dependency masks for four products (1,470 of rank two, 1,158 with two coordinate units). The theorem itself is reported [DN-MULTI-11].",
+   "limit_stated": "The Lean file proves the quadratic bound and the operand-kernel bound, not the cubic theorem; the replay does not prove the theorem for all sizes; never use a cost that charges the decoder or forbids reuse [DN-MULTI-10, DN-MULTI-11].",
+   "in_thread": "partly",
+   "thread_place": "3.10 (B2): the width curve and its status are there and are right. Added: the bridge hit to AND, the m terminal products, the limit of the Lean file, the general family behind the 152."
+  },
+  {
+   "note": "MULTI-CUT-COMPLEXITY-AND-ADMISSION.md",
+   "part": "2. HC4/HC5 target checks, not unjustified general circuit claims",
+   "result": "The target is the parity of the number of directed Hamiltonian cycles. Four vertices: a rank of 30 against a cap of 28 gives at least nine paid steps; Lean has the exclusions of the older report; nine is open. Five vertices: the same rank is 14, so the test does not carry over; the bound uses derivative ranks and counts, and its Lean exclusions are incomplete [DN-MULTI-12, DN-MULTI-13, DN-MULTI-14].",
+   "model_and_conditions": "One-output circuits with XOR, constants and fan-out free and ANDs paid; 12 and 20 inputs (one bit for each directed arc).",
+   "sources": "3-studies/computation/multi-cut-complexity/obelisk-sink-reduction, sink-rank-two, hc4-kernel-and-scaling, hc4-mod16-and-hc5 (REPORT.md of each; Sink.lean, SinkRankTwo.lean, HC4Nine.lean, HC5.lean)",
+   "replayed_or_reported": "Replayed, by its account: all 4,096 and 1,048,576 truth rows, the exact signed counts, valuations 4 and 5, the ranks 30 and 14. The lower bounds are reported [DN-MULTI-15, DN-MULTI-16].",
+   "limit_stated": "The checks give the arithmetic of the targets, no further lower bound; cut ranks do not add; the modulus-16 reading does not settle nine gates [DN-MULTI-16, DN-MULTI-14, DN-MULTI-13].",
+   "in_thread": "partly",
+   "thread_place": "3.10 (B2) has 9 to 14 and the exclusion of 8 for four vertices; section 5 (C2b) has the 16 for five vertices from the release. Added: the reason (30 against 28), nine open with the modulo-8 witnesses, the rank 14, the conditional Lean theorem."
+  },
+  {
+   "note": "MULTI-CUT-COMPLEXITY-AND-ADMISSION.md",
+   "part": "3. Early S4 higher moments and unresolved arbitrary-circuit claim",
+   "result": "S4 is the satisfiability indicator of one fixed template of 32 coordinates on four variables. Its top degree gives at least 31 paid steps. One family of circuits is excluded by the older cubic argument; circuits with shared wires are not. A rival with 31 ANDs matches selected low moments. A later sharp bound covers the first three gates only [DN-MULTI-17, DN-MULTI-18].",
+   "model_and_conditions": "The same circuit model; one fixed function of 32 bits, not the set of all instances.",
+   "sources": "3-studies/computation/multi-cut-complexity/hc4-mod16-and-hc5/s4-top-four, s4-feedback-tests, s4-frame-obstruction, s4-cubic-reduction, s4-compose (transport, joint54 and below)",
+   "replayed_or_reported": "Replayed, by its account: the top four layers 1, 0, 432, 1504 over all 65,535 subsets; row weight 27, H squared the identity, rank 16 of H + I; triple incidence 141; a polynomial of 385 terms modulo 16 at 530 frequencies [DN-MULTI-19].",
+   "limit_stated": "Not an exhaustive search over 2^32 inputs, not a compiler certificate, not a result on P against NP; the two missing proof files are recorded as missing [DN-MULTI-19, DN-MULTI-29].",
+   "in_thread": "no",
+   "thread_place": "Added in 3.10 (B2), with the recursive cost theorem of the same folder; one limit of its certificates added in section 8 (C4)."
+  },
+  {
+   "note": "MULTI-CUT-COMPLEXITY-AND-ADMISSION.md",
+   "part": "4. The supplied operation menu cannot be recovered from bare charge alone",
+   "result": "Two tests give exactly F_q(x) = x + e(q)B(x,q)q, with e(q) free; independence of names and one observed change force all turns; the idle rule stays admissible; a set of moves without labels fixes no indexed operation. A second calibration by two uses has three relaxed solutions on the plane. In the serial boundary model two rows allow a safe first exchange in four signature classes, every stationary two-row rule later loses the plane, and tests of width three suffice [DN-MULTI-21, DN-MULTI-22, DN-MULTI-24].",
+   "model_and_conditions": "A supplied nondegenerate alternating binary space; a deterministic map for each controller; the two tests (no new witness; positive comparisons survive). For the boundary: every nonzero charge once, one exchange done, a stationary rule without names or memory.",
+   "sources": "3-studies/exchange-and-witnesses/admissible-operations/README.md, Readout.md, Joint.md, SessionDirection.md (and Serial.md, Renewal.md; Joint.lean, Serial.lean, Renewal.lean)",
+   "replayed_or_reported": "Replayed, by its account: two choices for each controller, 8 and 32,768 menus, groups of 6 and 720; a positive control for the width-three rule. The impossibility for two rows is reported from the certificate of the older study [DN-MULTI-23, DN-MULTI-25].",
+   "limit_stated": "No hardware access, time or cost follows; the lower bound is on every permitted continuation, not on a favourable one [DN-MULTI-23, DN-MULTI-24].",
+   "in_thread": "partly",
+   "thread_place": "3.3 (A2b) has the classification and the free bit; 3.11 (B3) has the first edge. Added: the counts, the set of moves against the indexed rule, the two-use calibration, the width three; one sentence in section 7 (C3)."
+  },
+  {
+   "note": "MULTI-CUT-COMPLEXITY-AND-ADMISSION.md",
+   "part": "5. Why this matters for the recovered breakthrough chain",
+   "result": "The note names these results as precursors of two results of the night, and says that an algebra which permits a move does not mandate it, and that recovery for one step is weaker than safe reuse without end [DN-MULTI-26, DN-MULTI-27].",
+   "model_and_conditions": "A reading by the recovery session, not a result.",
+   "sources": "the note itself",
+   "replayed_or_reported": "A reading; nothing replayed.",
+   "limit_stated": "No missing proof is invented and no separation is claimed; the three PDF files were not audited one by one [DN-MULTI-27, DN-MULTI-28].",
+   "in_thread": "yes",
+   "thread_place": "Section 1 (the open point; row 16) and 3.11 hold the same line. No sentence of the thread says that these studies are precursors of the night; the digest of 3.17 carries it as the note's reading."
+  }
+ ],
+ "replacements": [
+  {
+   "part": "A1",
+   "kind": "correction",
+   "old": "It also proves no lower bound that grows faster than the number of inputs [FX-B2-10]",
+   "new": "For circuits of any depth, with sums, constants and reuse free, it proves no lower bound that grows faster than the number of inputs [FX-B2-10]",
+   "reason": "Row 10 of table B is too wide as it stands. Its source says this for the unrestricted one-output model with sums free, in one study [FX-B2-10]; step 3.10 of the thread itself has bounds above every polynomial at bounded depth [RS-B2-12, ST-B010-023]. The new text names the model: which steps are free, and no limit on depth."
+  },
+  {
+   "part": "A1",
+   "kind": "correction",
+   "old": "The newest map of the recovery counts 6,524 source files as unmatched in the custody that it examined [T-cust-06].",
+   "new": "A map of the recovery of 23 December counts 6,524 source files as unmatched in the custody that it examined [T-cust-06]; a later note of that day counts 5,970 [DN-MULTI-04].",
+   "reason": "Section 2, point 4: the count of 6,524 is no longer the newest. This note, of 20:24 UTC, counts 5,970 distinct checksums [DN-MULTI-04]. (Another note of the same batch, on routing, has a still lower count; if its package changes the same sentence, keep one.)"
+  },
+  {
+   "part": "C4",
+   "kind": "correction",
+   "old": "The newest map of the recovery still counts 6,524 source files as unmatched in the custody that it examined [T-cust-06].",
+   "new": "A map of the recovery of 23 December counts 6,524 source files as unmatched in the custody that it examined [T-cust-06]. A later note of that day (20:24 UTC) counts 5,970 distinct checksums, and names two Lean files that it could not fetch [DN-MULTI-04, DN-MULTI-03]. Both files are in this repository, and readers of this pass read them [OB-MULTI-2-035, OB-MULTI-3-004].",
+   "reason": "Section 8: the same stale count. The note also names two Lean files that it could not fetch; both are in the collection (8,039,554 and 8,597,600 bytes) and were read by the readers of this pass. (The routing note of the same batch may touch the same sentence.)"
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "In the frozen program one sign crossing is one AND [L05-force-and-complexity-047].",
+   "new": "In the frozen program one sign crossing is one AND [L05-force-and-complexity-047]. A study of circuits has the same bridge for the three-place hit: with sums (XOR), constants and reuse free, hit(x,y,z) = x + z + (x + y)(y + z) and uv = hit(u,0,v) + u + v, so circuits of hits and circuits of ANDs have equal paid counts, gate by gate, also with several outputs [DN-MULTI-35]. It adds: \"A network of existential constraints has different semantics.\" [DN-MULTI-35].",
+   "reason": "Part 1 of the note: which model the prices hold in. The thread says what is paid and what is free; it lacks the exact bridge between the hit of the start and the AND gate, and the limit that a network of constraints is another thing."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "For a sum of m products of three fresh bits, width w up to 3m − 2 costs 2m minus the whole part of 2(w − 1)/3; a written proof [ST-R027-008, D-core-026-015].",
+   "new": "For a sum of m products of three fresh bits, width w up to 3m − 2 costs 2m minus the whole part of 2(w − 1)/3; a written proof [ST-R027-008, D-core-026-015]. A study gives the reason at widths 1 to 3 (costs 2m, 2m and 2m − 1, for m at least 2): every best one-output circuit has exactly m products that feed no later product; only the encoder's products are counted [DN-MULTI-31, DN-MULTI-32, DN-MULTI-30]. Its Lean file proves the degree-two curve and a bound on operand kernels, not this theorem [DN-MULTI-33, OB-MULTI-5-076]. The recovery session replayed 37,440 truth rows, by its account [DN-MULTI-11].",
+   "reason": "Part 1: J1 = J2 = 2m, J3 = 2m - 1, what is paid and what is free, and what the Lean file does and does not prove. The thread has the curve; it lacks the reason (the m terminal products), the limit of the Lean file in the study folder, and the replay."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "One example gives three prices for three things: one paid step for a decision, 18 bits of kept memory, and 152 paid steps to give all signed outputs together, by written arguments and finite checks [RS-B2-10].",
+   "new": "One example gives three prices for three things: one paid step for a decision, 18 bits of kept memory, and 152 paid steps to give all signed outputs together, by written arguments and finite checks [RS-B2-10]. The 152 is one case of an exact family: for an even number n of inputs, the product of the sums of two parts of them costs one paid step, and all its signed transition bits together cost n(n − 1)/2 − 1 [DN-MULTI-36]. The reverse fails too: adding one stated function changes no signed edge, and that function costs at least n − 1 paid steps [DN-MULTI-37].",
+   "reason": "Part 1: joint cost against decision cost, in both directions. The thread has the case n = 18 only (152 = 18 x 17 / 2 - 1)."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "No circuit with 8 paid steps computes it [ST-R027-006, FX-B2-11].",
+   "new": "No circuit with 8 paid steps computes it [ST-R027-006, FX-B2-11]. The reason, in the study of the collection that has the bound: every signed count over all inputs is divisible by 16 and not by 32, and the degree-four part of one residue bit has rank 30, where eight paid steps allow at most 28 [ST-B007-003, DN-MULTI-12, DN-MULTI-15]. A written proof with exact finite arithmetic; the recovery session computed the 30 again, by its account [DN-MULTI-49, DN-MULTI-15].",
+   "reason": "Part 2: the thread states the bound of nine and not why it holds. The rank gap is the whole argument, and it is the thing that fails at five vertices."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "By a referee note of 17 December this bound is proved in Lean for every circuit in normal form; that the normal form loses nothing is written, not formal [D-core-024-032, BD-G4-01].",
+   "new": "By a referee note of 17 December this bound is proved in Lean for every circuit in normal form; that the normal form loses nothing is written, not formal [D-core-024-032, BD-G4-01]. The Lean file is in the collection: its two main theorems take one hypothesis, that the circuit computes the target, and exclude 8 paid steps, and 7 with two outputs under any decoder [OB-MULTI-1-002, OB-MULTI-1-003].",
+   "reason": "Part 2: the thread gives the Lean status through a referee note. The readers of this pass read the file itself (123 theorems; a search of this pass found no sorry and no native_decide in it)."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "That removes one strategy for nine and ten, not every such circuit [DN-CROSS-30].",
+   "new": "That removes one strategy for nine and ten, not every such circuit [DN-CROSS-30]. The study of the bound leaves nine open as well: two circuits with nine paid steps pass its whole test modulo 8 and fail modulo 16, and its later results \"leave unrestricted nine-gate circuits open\" [DN-MULTI-44, DN-MULTI-40]. Bounds on separate splits of the inputs do not add: \"Charging independent splits additively would double count gates.\" [DN-MULTI-46].",
+   "reason": "Part 2, the limits of the claim for four vertices: nine is open, a test of truncated counts is not enough, and split bounds do not add."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "Its decoy of eight products passes every coordinate rank test and differs from the target on 1,936 outputs; written, with finite checks, no Lean [DN-CROSS-66, ST-B004-008, ST-B004-011].",
+   "new": "Its decoy of eight products passes every coordinate rank test and differs from the target on 1,936 outputs; written, with finite checks, no Lean [DN-CROSS-66, ST-B004-008, ST-B004-011]. For five vertices, on 20 inputs, the same rank is 14 and the test gives nothing; a test on derivatives gives at least 16 paid steps, and 15 with two outputs, by a written proof with a finite calculation [DN-MULTI-42, DN-MULTI-43]. A Lean file has the counting step as a conditional theorem: \"The requested zero-hypothesis concrete Lean exclusions are incomplete.\" [DN-MULTI-45]. The recovery session computed the 14 again, by its account [DN-MULTI-16].",
+   "reason": "Part 2, the limits of the claim for five vertices. Step 3.10 does not have the five-vertex case at all; the table of section 5 has only the release paper."
+  },
+  {
+   "part": "C2b",
+   "kind": "addition",
+   "old": "| HC5 | The five-vertex form of the round-trip parity of 3.10: at least 16 paid steps, by a written proof with a computation; nothing in that section is formal. | The release and the five paths | [D-core-024-021] |",
+   "new": "| HC5 | The five-vertex form of the round-trip parity of 3.10: at least 16 paid steps, by a written proof with a computation; nothing in that section is formal. A later study has the counting step as a conditional Lean theorem and calls its concrete exclusions incomplete (3.10). | The release and the five paths | [D-core-024-021, DN-MULTI-45] |",
+   "reason": "The row is right for the paper of the release. A later study of the collection has a Lean file for the counting step, conditional, and says that the concrete exclusions are incomplete."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "This counts products in a finite circuit; the study infers nothing on running time [DN-OVER-62].",
+   "new": "This counts products in a finite circuit; the study infers nothing on running time [DN-OVER-62]. The same count by degree gives the first bound for a harder target, S4: whether the clauses that 32 input bits switch on, in the complete template on four variables, can all be met; it needs at least 31 paid steps [DN-MULTI-51, DN-MULTI-17, ST-B006-002]. Whether 31 are enough is open: one family of circuits is excluded by a written proof, and 4,993 explicit circuits with 31 paid steps match the low-order records [DN-MULTI-53, DN-MULTI-54, ST-B006-004].",
+   "reason": "Part 3 of the note. The thread has nothing on this target. The model matters: one fixed template, not all instances; the bound is linear; the exclusion covers one family."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "Then E is 1 exactly while the budget is below the cost, which restates the definition of the cost [L06-entropy-memory-curvature-013, FX-B2-13].",
+   "new": "Then E is 1 exactly while the budget is below the cost, which restates the definition of the cost [L06-entropy-memory-curvature-013, FX-B2-13]. One Lean file states the cost as a recursion and proves it complete: a bank of readings reaches a target with budget k exactly when a program of sums and at most k paid crossings has the target as a wire, and a dual refutation exists exactly when none does; by the report and the file [DN-MULTI-57, OB-MULTI-4-062, OB-MULTI-4-067].",
+   "reason": "From the Lean files that the note selects (the S4 line): the cost of row 10 as a recursion with an exact dual, stated in the words other, change and changeCount. This is the one general theorem among the certificates of that folder."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "And a price for a memory does not carry over to the price of one answer [ST-B011-040].",
+   "new": "And a price for a memory does not carry over to the price of one answer [ST-B011-040]. A short spectral record does not decide a saving either: two functions of five bits agree on every named residue and cost 3 at width one, and 2 against 3 at width two; one more bit separates them, and a like pair defeats every fixed number of residue bits [DN-MULTI-82, ST-B007-002, DN-MULTI-81]. Lean has the five-bit pair, by the report [DN-MULTI-50, OB-MULTI-5-080].",
+   "reason": "Part 5 names this as a precursor (moments that agree while the circuits differ). It is the loop of section 1 run on cost: a collision of a record, and its least repair, one bit."
+  },
+  {
+   "part": "A2b",
+   "kind": "addition",
+   "old": "Independence of names makes the bit the same for all: \"One observed change anywhere now forces every turn.\" [ST-B079-019].",
+   "new": "Independence of names makes the bit the same for all: \"One observed change anywhere now forces every turn.\" [ST-B079-019]. On two bits 8 menus pass both tests, on four 32,768, two of them kept by every renaming; all turns together generate every change that keeps all comparisons, 720 on four bits, the count of **my check** N8 (replayed by the recovery session, by its account) [DN-MULTI-60, DN-MULTI-62, DN-MULTI-23]. A set of permitted moves is less: \"A set of moves and a deterministic response indexed by one charge are different specifications.\" [DN-MULTI-59]. And: \"Neither test demands motion.\" [DN-MULTI-58].",
+   "reason": "Part 4: e(q) is free, the idle rule stays admissible, and the menu cannot be recovered from the bare charge. The thread has the classification and the free bit; it lacks the counts, the join to its own count of 720, and the difference between a set of moves and an indexed rule."
+  },
+  {
+   "part": "A2b",
+   "kind": "addition",
+   "old": "A third takes a change signature and kept comparisons [ST-B034-006].",
+   "new": "A third takes a change signature and kept comparisons [ST-B034-006]. One more reads a single bit per trial: let each actor leave silent targets fixed, apply a then b for every crossing pair, and require that a's final comparison with the target equal b's first one; this holds exactly for the turn, with no assumption of linearity, names, confinement or motion [DN-MULTI-65]. Without the rule for silent targets, three of 216 assignments pass on the plane; a written proof with a finite check [DN-MULTI-66, DN-MULTI-67].",
+   "reason": "Part 4, the Readout file: a derivation of the turn from two uses and one comparison, and the exact ambiguity when its calibration is dropped. Not in the thread."
+  },
+  {
+   "part": "B3",
+   "kind": "addition",
+   "old": "No deterministic rule without names picks one first directed edge [ST-B024-005].",
+   "new": "No deterministic rule without names picks one first directed edge [ST-B024-005]. In that model (each charge once, then one exchange) a set of permitted contacts can still be safe: one rule on the current graph keeps the plane of the first encounter readable under every order, yet \"Actual event selection and liveness do not follow.\" [DN-MULTI-75, DN-MULTI-74]. What a safe rule must read is exact: the two end rows alone never suffice without end, and three rows do; written proofs, 13 certificates in Lean by native decision [DN-MULTI-71, DN-MULTI-72, DN-MULTI-73].",
+   "reason": "Part 4, second half: recovery for one step is weaker than safe reuse without end. The thread cites this study for the first edge only; the exact width (two rows fail, three suffice) and the sentence that selection does not follow are not in it."
+  },
+  {
+   "part": "C3",
+   "kind": "addition",
+   "old": "A positive comparison is not a permission [ST-B063-013].",
+   "new": "A positive comparison is not a permission [ST-B063-013]. Nor does a set of permitted moves fix an operation: on the plane two sets of moves respect every renaming and only one holds a turn, and the note of 23 December (20:24 UTC) heads its part on this \"The supplied operation menu cannot be recovered from bare charge alone\" [DN-MULTI-20, DN-MULTI-59].",
+   "reason": "Section 7, gap 8: the headline of part 4 in the list of gaps. It is one more exact case of a supplied part of the contract (what is admissible)."
+  },
+  {
+   "part": "C4",
+   "kind": "addition",
+   "old": "A study of 19 December says that some certificates check only the head of a tuple, and that its classification of 4,096 menus is a written proof and a calculation, not a Lean result [DN-OVER-65].",
+   "new": "A study of 19 December says that some certificates check only the head of a tuple, and that its classification of 4,096 menus is a written proof and a calculation, not a Lean result [DN-OVER-65]. In the study of S4, one Lean file of 415 packed comparisons, which by the report cover 10,952,896 mixed equalities, holds 335 theorems that read 0 xor 0 = 0 as written: they are true and say nothing about the data [DN-MULTI-92, OB-MULTI-2-018].",
+   "reason": "Found by the readers of the Lean files and checked again in the file in this pass (335 lines of that one form). It belongs with the other limits of generated certificates in section 8. It does not contradict the report, which says that the kernel checks listed identities on supplied data."
+  }
+ ],
+ "digests": [
+  {
+   "note": "MULTI-CUT-COMPLEXITY-AND-ADMISSION.md",
+   "drive_time_utc": "2026-12-23 20:24",
+   "text": "**MULTI-CUT-COMPLEXITY-AND-ADMISSION.md** (Drive, 23 December, 20:24 UTC). It selects two study folders, `multi-cut-complexity` and `admissible-operations`: 400 paths (146 Markdown, 251 Lean, 3 PDF, no `.obl`) [DN-MULTI-02]. The archive itself was not read (too large); the source files were read in the collection. (1) Only the encoder's products are paid; m products of three cost 2m, 2m and 2m − 1 at widths 1 to 3; Lean has less [DN-MULTI-08, DN-MULTI-10]. (2) Four vertices: rank 30 against 28, nine steps open; five vertices: rank 14, Lean incomplete [DN-MULTI-12, DN-MULTI-13, DN-MULTI-14]. (3) S4 is one fixed template; at least 31 steps; rivals match low moments [DN-MULTI-17, DN-MULTI-18]. (4) Two tests give the turn up to one free bit; a set of moves fixes no indexed operation; safe reuse needs three rows [DN-MULTI-21, DN-MULTI-24]. Replayed, by its account: truth tables, ranks 30 and 14, layers of S4, 8 and 32,768 menus [DN-MULTI-11, DN-MULTI-15, DN-MULTI-16, DN-MULTI-19, DN-MULTI-23]. Limits: no new lower bound; two Lean files not fetched, which the collection holds [DN-MULTI-16, DN-MULTI-03, OB-MULTI-2-035]. For the open point it changes nothing (**my reading**): an algebra that permits a move does not mandate it [DN-MULTI-27]."
+  }
+ ],
+ "obl_rows": [
+  "| For m separate products of three bits (m at least 2), widths 1, 2 and 3 cost 2m, 2m and 2m − 1 paid steps | 3-studies/computation/multi-cut-complexity/multi-output-amortization | none | none | Width.lean `quadratic_width`: for degree two with polar rank 2k and width w from 1 to below 2k, the least count is k minus the whole part of (w − 1)/2. `operand_types`: a bound on restriction types over the operand kernel, for a target with no period. The cubic theorem is not in the file | the cubic theorem is a written proof; the Lean file is checked, by the report; they have separate status | [DN-MULTI-31, DN-MULTI-33, OB-MULTI-5-076, OB-MULTI-5-077] |",
+  "| Two functions of five bits agree on a short spectral record and differ in cost at width two; one more bit separates them | 3-studies/computation/multi-cut-complexity/obelisk-sink-reduction | none | none | Sink.lean `sameSpectrum`: the two short spectra are equal. `collision_repair`: no decoder recovers the label from that record, every repair must differ on the two, one stated bit does. `signedRigid`: the terminal-sink implication | Lean file checked, by the report; the width theorem and the expansion from circuits are written arguments | [DN-MULTI-82, DN-MULTI-50, OB-MULTI-5-078, OB-MULTI-5-079, OB-MULTI-5-080] |",
+  "| The four-vertex round-trip parity needs at least nine paid steps: the degree-four part of one residue bit has rank 30, and eight steps allow at most 28 | 3-studies/computation/multi-cut-complexity/sink-rank-two | none | none | SinkRankTwo.lean `gateRigidity`: the terminal implication for a circuit that meets the residue condition. `collisionRepair`: for a pair of eight-input functions the short reading does not recover the mode and one bit does. The bound for four vertices is not in the file | the bound is a written proof with exact finite arithmetic; Lean checks the expansion steps and the eight-input pair, by the report | [ST-B007-003, DN-MULTI-49, OB-MULTI-6-001, OB-MULTI-6-003] |",
+  "| No circuit with 8 paid steps computes the four-vertex parity, and none with 7 and two outputs under any decoder | 3-studies/computation/multi-cut-complexity/hc4-kernel-and-scaling | none | none | HC4Nine.lean `noEight` and `noSevenTwo`: each takes one hypothesis, that the circuit computes the target, and ends in False | Lean checks both exclusions, by the report; nine steps are open, and the upper bound 15 is a computation outside Lean | [OB-MULTI-1-002, OB-MULTI-1-003, ST-B005-004, DN-MULTI-40] |",
+  "| The five-vertex parity needs at least 16 paid steps, and 15 with two outputs | 3-studies/computation/multi-cut-complexity/hc4-mod16-and-hc5 | none | none | HC5.lean `joined`: from supplied hypotheses (at most 10 unit products, a group of directions of at least 2^(u+2) elements, stated populations of ranks) it derives False. No theorem ties these hypotheses to the 24 cycles | a written proof with a finite calculation; the Lean theorem is conditional and the concrete exclusions are incomplete, by the report | [DN-MULTI-43, DN-MULTI-45, DN-MULTI-47, OB-MULTI-1-006] |",
+  "| No product of sixteen two-bit functions, after an affine change of the 32 inputs, matches the top four layers of S4 | 3-studies/computation/multi-cut-complexity/hc4-mod16-and-hc5/s4-cubic-reduction | none | none | Probe.lean `basis_sum_ne`: the sum over a proper part of a basis differs from the sum over all of it; `six_mixed`: one identity in six bits. The exclusion is not in the file | a written proof on computed coefficients; Lean checks two components only, by the report; circuits with shared wires are not excluded | [DN-MULTI-54, OB-MULTI-5-071] |",
+  "| Of 199 normalized patterns for the first three gates of a circuit with 31 paid steps for S4, 151 are excluded and 48 stay open | 3-studies/computation/multi-cut-complexity/hc4-mod16-and-hc5/s4-compose/joint54 | none | none | First.lean, Packed.lean, Ranks.lean: 109, 415 and 256 equalities between packed bit words, closed by the kernel. Of the 415, 335 read 0 xor 0 = 0 as written | the kernel checks listed identities on supplied data; the reduction from circuits and the enumerations are written or computed, by the report | [ST-B006-001, ST-B006-003, DN-MULTI-92, OB-MULTI-2-016, OB-MULTI-2-018, OB-MULTI-2-020] |",
+  "| The recursive cost is complete: budget k reaches a target exactly when a program of sums and at most k paid crossings has it as a wire | 3-studies/computation/multi-cut-complexity/hc4-mod16-and-hc5/s4-compose/joint54/recursive | none | none | Recursive.lean `complete`: that equivalence. `costDual`: a refutation at budget k exists exactly when no build does. `separation`: the same for programs. The file uses the words `other`, `change` and `changeCount` | proved in Lean, by the report; the exclusions of the same folder are packed arithmetic, not one theorem from end to end | [DN-MULTI-57, OB-MULTI-4-062, OB-MULTI-4-067, OB-MULTI-4-068] |",
+  "| To keep the plane of the first encounter readable after every permitted contact, a stationary rule without names must read three rows at once: two fail, three are enough | 3-studies/exchange-and-witnesses/admissible-operations | none | none | Joint.lean `certificates`: 13 listed paths pass a check of legality, of equal signature and of a symmetry that moves the plane, on four bits, by `native_decide`. `lower`: equal readings with different planes bar recovery | written proofs; the 13 certificates rest on native decision, which trusts the compiler | [DN-MULTI-71, DN-MULTI-72, DN-MULTI-73, DN-MULTI-79, OB-MULTI-7-004] |",
+  "| One rule on the current graph keeps that plane readable under every order of its permitted contacts; it selects no contact | 3-studies/exchange-and-witnesses/admissible-operations | none | none | Serial.lean `prefixes`: every reachable state keeps the invariant. `unique` and `recover`: the graph gives back the two rows, from stated geometric hypotheses | Lean for the invariant and for recovery from the hypotheses; the geometry and the symmetry arguments are written, by the report | [DN-MULTI-74, DN-MULTI-75, DN-MULTI-83, OB-MULTI-7-023, OB-MULTI-7-024, OB-MULTI-7-025] |",
+  "| The current graph can hold the next instruction when consecutive contacts share no participant: three patterns in a cycle | 3-studies/exchange-and-witnesses/admissible-operations | none | none | Renewal.lean `rigidity`: of 720 changes of basis only the identity carries a listed pattern to a listed pattern. `retainedCheck`, `releasedCheck`: the transition tables. All three by `native_decide`. `untouched`: a reading that is equal before and after cannot recover a permission that changed | Lean checks rigidity and tables; the geometric reductions are written, by the report; no readout by itself and no compelled activity | [DN-MULTI-84, DN-MULTI-85, DN-MULTI-77, OB-MULTI-7-017, OB-MULTI-7-018, OB-MULTI-7-019] |",
+  "| On 16 profiles an action that fixes exactly the silent pairs and respects relabelings is the turn; the composite of two crossing actions is no single charge's action | 3-studies/exchange-and-witnesses/admissible-operations/act | none | none | Probe.lean `unique`, `noCharge`; `threeLabels`: three side labels recover the target from the composite | the file closes its finite checks with the kernel; no `native_decide`, by the reader | [DN-MULTI-91, OB-MULTI-7-035, OB-MULTI-7-036, OB-MULTI-7-038] |",
+  "| For a crossing pair with a spare quartet, the target's new row keeps every distinguishable quartet exactly when it is the old row or that plus the actor's | 3-studies/exchange-and-witnesses/admissible-operations/capacity | none | none | Probe.lean `characterization`, with hypotheses symmetry, silent diagonal, a crossing pair and `room` | 36 theorems, no `native_decide`, by the reader; the graph counts of the report are computed outside Lean | [RS-A2b-19, OB-MULTI-8-038] |",
+  "| A composition law on rows forces the product of a crossing pair to be the row sum; rows do not recover the order of a product; one bit does | 3-studies/exchange-and-witnesses/admissible-operations/translation | none | none | Probe.lean `force`, `orderCost`, `minSign`; the neighbour condition is a hypothesis | Lean, no `native_decide`, by the reader; the counts of the report are computed outside Lean | [DN-MULTI-90, OB-MULTI-13-001, OB-MULTI-13-002, OB-MULTI-13-003] |",
+  "| A crossing pair fixes one proper region: a proper set that holds the pair, is closed under recovery and is kept by the pair's symmetries equals its hull | 3-studies/exchange-and-witnesses/admissible-operations/encounter | none | none | Probe.lean `uniqueProper`, `hullFixed` | 32 theorems, no `native_decide`, by the reader; no rule against contact across the region follows, by the report | [DN-MULTI-86, OB-MULTI-10-021, OB-MULTI-10-022] |",
+  "| Copying has a blocking pattern that no charge realizes; one more bit recovers it | 3-studies/exchange-and-witnesses/admissible-operations/blocking | none | none | Probe.lean `chargeFailure`: the direct read does not recover the parity of the blocking answers of copying; `oneBit`: with one added bit it does; `fromTable` | 38 theorems, no `native_decide`, by the reader | [DN-MULTI-88, OB-MULTI-7-047, OB-MULTI-7-048, OB-MULTI-7-049] |",
+  "| A blocking pattern can act on later contacts though no single charge has its profile | 3-studies/exchange-and-witnesses/admissible-operations/enacted | none | none | Probe.lean `noSingle`: none of the 16 charges gives the pattern of the three-write circuit; `oneHelper`: no single helper does | 31 theorems, no `native_decide`, by the reader; the preparation and the contacts are supplied, by the report | [DN-MULTI-87, OB-MULTI-9-023, OB-MULTI-9-024] |",
+  "| In a table closed under sums a result is new exactly when a probe that saw both inputs loses contact; at most two of eight targets are plain copies | 3-studies/exchange-and-witnesses/admissible-operations/generation | none | none | Probe.lean `characterize`, `sixOfEight` | 51 theorems, no `native_decide`, by the reader; a world where every encounter copies stays admissible, by the report | [DN-MULTI-89, OB-MULTI-11-040, OB-MULTI-11-041] |"
+ ],
+ "bearing_on_main_statement": "Nothing in the note, in its two study folders or in their Lean files contradicts the main statement. Each result is exact under a declared model, and the note names the model each time: which products are paid in part 1, the target and the test in part 2, one fixed template in part 3, the completed binary space and the two tests in part 4 [DN-MULTI-08, DN-MULTI-12, DN-MULTI-17, DN-MULTI-21]. It claims no separation [DN-MULTI-27]. Row 10 of table B (checked with care). It holds against the note, with one fault of width in its last sentence: the source says that no bound above linear is proved in the unrestricted one-output model with sums free, and step 3.10 itself has bounds above every polynomial at bounded depth [FX-B2-10, RS-B2-12]. I give one correction that names the model. Every bound of this package is linear: 2m on 3m inputs, 9 on 12, 16 on 20, 31 on 32 [DN-MULTI-31, ST-B007-003, DN-MULTI-43, DN-MULTI-17]; the report says so [DN-MULTI-34]. The row does not say what is paid; step 3.10 does, and it agrees with the note: the encoder's products are paid and the decoder is free [DN-MULTI-30]. Step 3.10. The two width curves, the bounds 9 to 14 for four vertices and the Lean status are right against the sources. The 15 of the note is the upper bound of the older report; the 14 of the thread is from a file of 20 December [DN-MULTI-13, ST-R002-019]. The note's words on a nine-gate exclusion are loose: the Lean theorem excludes eight paid steps, and nine is open [OB-MULTI-1-002, DN-MULTI-40]. Row 3 of table A, step 3.3 and step 3.11 (the form of the act). They agree with part 4: e(q) = 0 is rest and e(q) = 1 is the turn, and \"Neither test demands motion.\" [DN-MULTI-58]. The open point. Part 4 gives one more exact case of permitted against enacted, and one distinction that the short form does not have: a set of permitted moves is not an operation indexed by its actor [DN-MULTI-59]. It also measures what a safe rule must read, three rows [DN-MULTI-72]. None of this is derived from the start: the completed space, the form of the question and the access are supplied [ST-B024-002, DN-MULTI-64, DN-MULTI-72]. So it is one more row for the table of 3.17 with *admissible* and *context* supplied (**my reading**); it changes nothing in the main statement. Sections 2 and 8: the count of 6,524 unmatched files is no longer the newest [DN-MULTI-04].",
+ "evidence_records": 93,
+ "evidence_all_exact": true,
+ "contradictions": [
+  {
+   "sentence": "## 5. Why this matters for the recovered breakthrough chain",
+   "place": "drive-live-20261223/MULTI-CUT-COMPLEXITY-AND-ADMISSION.md, line 40 [DN-MULTI-93]",
+   "why": "Wording only; no contradiction of the main statement. The note uses the word chain for its own reading of what came before the night. It proves no step from one result to the next, and the thread keeps that word away from the tables of section 1."
+  },
+  {
+   "sentence": "Historical report records the nine-gate scalar exclusion and two-output eight-gate lower bound as Lean checked, scalar upper bound 15 from a particular constructed DAG.",
+   "place": "the same note, line 22 [DN-MULTI-13]",
+   "why": "Not a contradiction of the main statement: a loose wording of the note against its own source. The Lean theorem excludes circuits with eight paid steps (so nine is the lower bound), and the report marks nine gates as open [OB-MULTI-1-002, DN-MULTI-40]. The thread has it right in 3.10."
+  }
+ ],
+ "not_done": "No .obl program exists in the two study folders (a search of this pass found none; all thirteen cards say the same), so every row of obl_rows has Lean only. The archive of the note (11.9 MB) was not read; I read the source files in the collection. Nothing was run. Thread: read in full A1 (sections 1 and 2), 3.10 in B2, lines 1 to 36 and the status and reading at the end of 3.11 in B3, the head of section 4 in C1 and section 7 in C3. The middle of 3.11 (lines 37 to 50) was read with long lines cut at 2,600 characters. The other parts (A2a, A2c, B1, B4, B5, C2, C2b, C4, and 3.9 in B2) were searched by study ids, key words and numbers and read at the places found; they were not read from first line to last. B6 and B7 were not changed and not read beyond their heads. Sources read in full: multi-output-amortization/REPORT.md, the top REPORT.md, hc4-mod16-and-hc5/REPORT.md, s4-top-four, s4-feedback-tests, s4-frame-obstruction and s4-cubic-reduction reports, admissible-operations README.md, Readout.md, Joint.md, Serial.md, Maintain.md, Renewal.md, SessionDirection.md. Read in part: full-chain/REPORT.md (sections 1 and 3 at the lines cited), hc4-kernel-and-scaling/REPORT.md, sink-rank-two/REPORT.md, obelisk-sink-reduction/REPORT.md, transport/REPORT.md, the sub-study RESULT.md files (first paragraphs). Lean files: I opened the statements that the rows name (Width, Sink, SinkRankTwo, HC4Nine, HC5, Recursive, Joint, Serial, Renewal, the Probe files of act, capacity, translation, encounter, blocking, enacted, generation, the two S4 Probe files, Packed) and counted sorry and native_decide as text; I did not read these files in full, the readers did. No rows for these sub-studies of admissible-operations, which the cards OB-MULTI-8 to 13 cover: witnesses, exclusion, order-gate, compulsory, identity, orders, origin, self-supply, cancellation, dec18-synthesis; nor for the files Absorption, Action, Address, Adjacency, Antecedent, Branch, Calibration, Collision, Continuation, Contribution, Coupling, Endogenous, Extension, Interference, Maintain, Onset, Preparation, Recruitment, ResultClosure, Shared, Support, Witness; nor for the other S4 folders (joint48, joint83, allblocks, compression86, exterior9222, jointproducts, kernelpush, quotient1, rawkernel, slack, uniform) and sources/ (copies of two outside papers with definitions only, by the card OB-MULTI-6). Not checked: whether the 5,970 unmatched checksums of the note are in the repository (the earlier 6,524 were compared; this count was not). The note ROUTING-AND-RELATIONAL-QUOTIENT.md of the same batch has a lower count and may change the same two custody sentences. The count of 255 Lean files in the two folders against 251 in the note was not reconciled. One finding beyond the note: 335 of the 415 theorems of joint54/Packed.lean read 0 xor 0 = 0 as written (checked in the file)."
+}

@@ -1,0 +1,33 @@
+# Cards for OB-MULTI-9
+
+Common to all three studies: the list holds only Lean 4 files and no `.obl` program. None of them uses the 32-word dictionary. The Lean files model the work with a list of eight masks, a bit table of comparisons and a `change` function on that list. The recovery test of the dictionary (`covers`) appears as the library theorem `Obelisk.recovery_iff_constant_on_fibres`: a read recovers a target exactly when equal reads give equal targets. Every file prints axioms at the end and has 0 `sorry` and 0 `axiom`. Statuses are the files' own; nothing was rebuilt.
+
+## 3-studies/exchange-and-witnesses/admissible-operations/compulsory
+- **What the programs are:** 5 Lean files, no `.obl`. Order-gate Probe (262 lines, 18 theorems), exclusion Probe (325 lines, 26), witnesses Probe (325 lines, 31), origin Probe (236 lines, 22), supply Interference (129 lines, 10). The first four import `Obelisk` and `Supply`; Interference imports `Endogenous`. They are replayed controls of earlier studies, not the main Probe of this study. The main `compulsory/Probe.lean` is not on the list.
+- **What is declared:** eight positions with masks 1,2,4,8,16,32,64,128; comparison rows 102,121,193,130,34,211,167,108. Start frames A, B, C (and D, E, X). Word lists of 6, 14, 24, 72, 168 writes.
+- **What is built:** a positive contact lets one position add its mask to another; silent attempts do nothing. Guarded scripts, 14-step blocks, a 24-step lap. In the witnesses file, an inductive "built from seeded charges" set and a 16-dimensional joint space with matrix inverse. Paid steps: 0 in the dictionary's sense.
+- **What is judged:** about 107 `theorem` lines, nearly all one of three kinds. (1) Collision: one record, two different targets, so no decoder exists [OB-MULTI-9-002, -005, -008, -012, -014]. (2) Minimum: a supplement works exactly when it separates the cases; often one bit, once three values [-003, -006, -015]. (3) Computed fact by `decide +kernel` (e.g. six gate scripts [-001], 35 incoming cases [-013], exact radical {0,69,187,254} [-008], 31 equations force 28 unknowns [-009]). Also unbounded laws [-004, -007, -010, -011, -018].
+- **In Lean:** 0 `sorry`, 0 `axiom`. `native_decide`: 14 uses, all in Interference (trusting the compiler). Other files use only `decide +kernel`.
+- **What result of the study this carries:** `compulsory/RESULT.md` says "No in the supplied eight-participant system": a cycle with no terminal state, and no universal priority. The files here carry the controls it replays (order cannot be recovered, exclusion cannot be told, a bystander can witness). They state less. The report's cycle, priority and stall theorems are in the unread main Probe.
+- **What the programs show that the report does not say:** the order-gate files hold a unique-end theorem from a diamond law (`uniqueEnd`). `oneFails` proves no single Boolean helps in the witness space. No contradiction found.
+- **Not read:** `compulsory/Probe.lean`, `replay/dec18-synthesis/Probe.lean`, all logs and Python. Middle lines of witnesses Probe were read through a diff against the exclusion file.
+
+## 3-studies/exchange-and-witnesses/admissible-operations/dec18-synthesis
+- **What the programs are:** 4 Lean files. Probe (135 lines, 13 theorems, imports `Obelisk`, `Supply`), plus three replay copies under `replay/order-gate/`. The three copies are byte-identical to the compulsory order-gate, exclusion and witnesses files (same md5).
+- **What is declared:** same eight masks and rows; frame A, then E (A followed by 1→6); eight-slot index list.
+- **What is built:** colour signatures (degree and neighbour-degree counts); a legal-run test `fired`; a class function (0,1,2,3) from perfect-matching tests; no paid step.
+- **What is judged:** collision on two vertices' second-round signature, repaired by one third-round test [OB-MULTI-9-017]; fresh-start collision `noRestart`, bound `restartMinimum`; a splicing law [-018]; example eight-write path; two predecessor counts 24 = 13 + 10 + 1 [-019]. For the copies see [-020, -021, -022].
+- **In Lean:** 0 `sorry`, 0 `axiom`, 0 `native_decide`; `decide +kernel` six times.
+- **What result of the study this carries:** `dec18-synthesis/RESULT.md`, "A restriction on every possible implementation": the only permissible successful paths from A are the direct one-step resolutions. Lean states the table 13/10/1 and the splicing law, which is a generic logic fact. The loop argument and 538-row round bound are not in Lean (report says native and Python).
+- **What the programs show that the report does not say:** `restartAttains` is trivially true because the supplied bit is the answer itself.
+- **Not read:** the report's JSON and Python.
+
+## 3-studies/exchange-and-witnesses/admissible-operations/enacted
+- **What the programs are:** 5 Lean files. Probe (456 lines, 31 theorems; imports `Obelisk`, `Blocking`); compiled/Blocking (550 lines, 38; imports `Obelisk`, `Generation`); compiled/Capacity (451, 36; imports `Obelisk`); compiled/Generation (673, 51; imports `Obelisk`, `Capacity`); previous/Probe is byte-identical to Blocking (same md5). Chain: Capacity, Generation, Blocking, Enacted.
+- **What is declared:** a comparison table B on any type; the 16-charge four-bit table `paired`; the eight-slot table `positive`. Actor 1, helpers 4 and 8.
+- **What is built:** `copy` (actor replaces target if positive); a three-write circuit; terms over actor, rival, helper; the `Made`, `Built`, `Local` closures. Paid step: none.
+- **What is judged:** structural laws, e.g. new profile equals lost contact [-033], opportunity iff inhibited second write [-034], return forces a new profile [-035], output keeps scenes iff shape [-030]. Blocking: no single charge represents copy's blocking [-023, -026, -029], charge exists iff shift law [-028]. One helper never enough [-024]. Return iff XOR [-025]. Recovery: collision [-031] and two-bit repair [-032].
+- **In Lean:** 0 `sorry`, 0 `axiom`, 0 `native_decide`. Some proofs name `Classical` (`byContradiction`, `choose`): 2, 4 and 7 lines in Probe, Blocking, Generation. Axiom prints are the file's claim.
+- **What result of the study this carries:** `enacted/RESULT.md` says "Yes, a blocking pattern can make a difference to later interactions even when no single charge has its profile". Lean matches and more: unbounded proofs. Counts like 5,040 trials and 1,440 releases are Python.
+- **What the programs show that the report does not say:** `copyCannot`, `ancestor`, `triangleForces`. Report anchors (#L137, #L307, #L403) match.
+- **Not read:** logs, Python, `blocking/RESULT.md`.
