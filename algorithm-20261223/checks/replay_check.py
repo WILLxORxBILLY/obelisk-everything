@@ -1,6 +1,6 @@
 """Own replays of counts the Drive syntheses report. Agent-written 2026-12-23.
 Reimplements from the stated rules; runs no file from the collection. python3 -I replay_check.py"""
-import itertools
+import itertools, collections
 OK=[]
 def check(name,c): OK.append(c); print(f"{len(OK):2d} {'PASS' if c else 'FAIL'} {name}")
 
@@ -215,5 +215,63 @@ for n in range(1,7):
     closed.append(cc); tri.append(ct)
 check(f"all {total} graphs to six positions: K-row decoder exists iff K(K(B))=B iff every positive pair has an outside witness", okA and total==33867)
 check(f"positive-closed graphs n=1..6 {closed}, with isolated triangle {tri} (source: 1,1,2,11,66,361 and 0,0,1,10,65,360); decoder fails iff isolated triangle", okB and closed==[1,1,2,11,66,361] and tri==[0,0,1,10,65,360])
+
+# 8. One continuing actuator (3-studies/otherness/gamma-necessity-01a2913b/Report.md; GAMMA §4):
+#    legal(i,s) iff s_i=1 and |s & L_i|=1; next = s xor M_i; keep the greatest set of states with an infinite path;
+#    pairs survive while some send continues both into a surviving pair; source: 97 states, 119 edges, 79/14/4,
+#    pair counts 9409,2815,981,777,765,761,761 and 29 classes, on both wirings.
+WIR={0:([76,84,59,181,110,156,147,104],[0,0,35,161,98,128,131,0]),
+     1:([206,213,35,161,98,156,147,107],[76,84,0,0,0,28,16,104])}
+res8=[]
+for w,(M,L) in WIR.items():
+    legal=lambda i,st:(st>>i)&1 and bin(st&L[i]).count('1')==1
+    V=set(range(256))
+    while True:
+        V2={st for st in V if any(legal(i,st) and (st^M[i]) in V for i in range(8))}
+        if V2==V: break
+        V=V2
+    acts={st:[i for i in range(8) if legal(i,st) and (st^M[i]) in V] for st in V}
+    edges=sum(len(a) for a in acts.values()); outd=sorted(collections.Counter(len(a) for a in acts.values()).items())
+    Rel={(x,y) for x in V for y in V}; seq=[len(Rel)]
+    while True:
+        R2={(x,y) for (x,y) in Rel if any(i in acts[y] and (x^M[i],y^M[i]) in Rel for i in acts[x])}
+        seq.append(len(R2))
+        if R2==Rel: break
+        Rel=R2
+    eq=all((y,x) in Rel for (x,y) in Rel) and all((x,z) in Rel for (x,y) in Rel for (y2,z) in Rel if y==y2)
+    cls={frozenset(y for y in V if (x,y) in Rel) for x in V}
+    res8.append((len(V),edges,outd,seq,eq,len(cls)))
+import collections
+ok=all(r[0]==97 and r[1]==119 and r[2]==[(1,79),(2,14),(3,4)] and r[3]==[9409,2815,981,777,765,761,761] and r[4] and r[5]==29 for r in res8)
+check(f"one continuing actuator, both wirings: {[(r[0],r[1],r[5]) for r in res8]} (states, edges, classes); pair counts {res8[0][3]} (source: 97, 119, 79/14/4, 9409..761, 29 classes)", ok)
+
+# 9. Phase on the same system (gamma-necessity §3): x = M^-1 s, k = |s & Omega|, n = k + sum_acting (3-d_i) x_i mod 4,
+#    claimed n(t)=n(s)+1 mod 4 on every legal edge; image sizes along continuing paths 97,72,56,43,35,33,32,32,32.
+def solve(M,st):            # x with xor_i x_i M_i = st
+    for x in range(256):
+        acc=0
+        for i in range(8):
+            if x>>i&1: acc^=M[i]
+        if acc==st: return x
+ok9=True; imgs=[]
+for w,(M,L) in WIR.items():
+    legal=lambda i,st:(st>>i)&1 and bin(st&L[i]).count('1')==1
+    Om=0
+    for l in L: Om|=l
+    acting=[i for i in range(8) if L[i]]
+    ok9&= all((M[i]&Om)==L[i] and bin(L[i]).count('1')%2==1 for i in acting)
+    X={st:solve(M,st) for st in range(256)}
+    def n(st): return (bin(st&Om).count('1')+sum((3-bin(L[i]).count('1'))*((X[st]>>i)&1) for i in acting))%4
+    ok9&= all(n(st^M[i])==(n(st)+1)%4 for st in range(256) for i in range(8) if legal(i,st))
+    V=set(range(256))
+    while True:
+        V2={st for st in V if any(legal(i,st) and (st^M[i]) in V for i in range(8))}
+        if V2==V: break
+        V=V2
+    cur=set(V); sizes=[len(cur)]
+    for _ in range(8):
+        cur={st^M[i] for st in cur for i in range(8) if legal(i,st) and (st^M[i]) in V}; sizes.append(len(cur))
+    imgs.append(sizes)
+check(f"phase n(t)=n(s)+1 mod 4 on every legal edge of both wirings; image sizes {imgs[0]} (source: 97,72,56,43,35,33,32,32,32)", ok9 and all(x==[97,72,56,43,35,33,32,32,32] for x in imgs))
 
 print(f"\n{sum(OK)} of {len(OK)} replays pass")
