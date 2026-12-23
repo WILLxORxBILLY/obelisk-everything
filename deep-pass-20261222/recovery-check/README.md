@@ -27,3 +27,7 @@ At the level of source files, the recovery's open list is already closed by this
 ## Checked again with the 21:15 UTC crosswalk
 
 `CUMULATIVE-SOURCE-MAP-CROSSWALK.csv` in `Codex-Obelisk-public-record-invariant-recovery-20261223.zip` (21:15 UTC) lists 6,653 rows (5,268 different files) as unmatched. All 5,268 are in this repo, byte for byte (`summary-2115.json`, `unmatched-found-here-2115.tsv`). The 20:52 UTC pack again lists `compression86/Blocks.lean` and `exterior9222/Arithmetic.lean` as fetch failures; both are here (result 2 above). The index-only rows are the same as before.
+
+## The Drive, searched for the missing session text (21:30 UTC)
+
+The whole Drive was searched, not only the `obelisk` folder. No file has a title with `rollout-2026-12`. The nine `.jsonl` files changed after Dec 10 are all in this repo with the same name and size (seven in `3-studies/whole-picture-and-reviews/earlier/tonight-theorems/catalog/`, two in a capacity dossier zip in `4-outside-problems`). A full-text search for three missing session ids finds them only inside the recovery's own zips. So the missing session text is not on the Drive either, as far as these searches show.
