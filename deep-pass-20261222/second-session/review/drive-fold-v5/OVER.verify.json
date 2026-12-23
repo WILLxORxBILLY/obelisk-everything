@@ -1,0 +1,129 @@
+{
+ "package": "OVER",
+ "entries_checked": 49,
+ "faults": [
+  {
+   "entry_kind": "replacement",
+   "index": 8,
+   "severity": "medium",
+   "verdict": "fix",
+   "reason": "The quantifier is wrong. The new text says that a pair-sufficient reading 'tells pq from qp exactly when' the group maps onto the shear group. The source says that such a reading EXISTS exactly then (condition-audit-1220/Result.md line 26; Probe.lean `bridge`, line 254: an existence statement on both sides). The zero reading is pair-sufficient and tells nothing apart, so the sentence as written is false.",
+   "new_text": "The test \"fails on the four named distinctions themselves\" [BD-G2-13].\n- **With totals over pairs of switches: exactly.** Take a group with generators p and q, and whole-number readings whose totals are fixed by all tables of pairs of switches [DN-OVER-83]. Some such reading tells pq from qp exactly when the group maps onto the integer shear group, p and q going to its two generators; Lean, by the study's account [DN-OVER-82, OB-OVER-3-006]. A reading that is never negative, of degree at most three, cannot tell ab from ba [ST-B107-018]."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 16,
+   "severity": "medium",
+   "verdict": "fix",
+   "reason": "Stated as general where the source has one chart. The new text says a finished exact crossing 'still licenses neither fixed order of its two writes'. The cited record says: 'Table 13 requires an extra bit for either fixed order. Table 21 permits both.' (overlap-order-01a2915b/Proof.md line 5, ST-B015-017). The result is that the crossing CAN fail to license either order, not that it always does.",
+   "new_text": "Faithful replacements, each found alone, then compose on any network with a delay on every cycle; without the delay the conclusion fails [J-extra-017-015, BD-G4-03]. A study of 20 December has a limit inside one step: a finished crossing that is exact, made by one reusable local rule, can still license neither fixed order of its two writes without one more bit; one chart does so, and another allows both (3.11) [ST-B015-017]. The newest note reads this as a failure of reuse under composition where each finished encounter obeys the same algebra [DN-OVER-28]."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 3,
+   "severity": "medium",
+   "verdict": "fix",
+   "reason": "Wrong name for the free local move. The new text says 'the guarded step is free on each side'. In the thread the guarded step (B3, 'The exact state under a guarded step') leaves a silent pair unchanged. The study has 'unrestricted local F19 crossings on each side' (reciprocity-01a290db/Report.md lines 5, 21, 31), which swap a silent pair; its guarded move is the shared turn across the boundary. The thread's word for C(a,b) = (T_a b, a) is 'the crossing'. Also 'two sides hold triples of distinct profiles' rests on no cited record (it is Report.md line 17; DN-OVER-63 is line 21 and holds only the twelve bits). 'Holds one admitted contact' should be 'an': the source says at least one.",
+   "new_text": "Permission is not comparison: in one built graph a positive comparison is refused, because the target lacks a neighbour of degree one [ST-B063-013]. One study counts the permission that a boundary needs. Its model has two sides; the crossing is free on each side, and twelve supplied bits each permit one transfer across and its reverse [ST-B013-010, DN-OVER-63]. Every transfer can be made exactly when each of two classes holds an admitted contact: 3,969 of 4,096 menus, and both placements somewhere are not enough [ST-B013-010, DN-OVER-59, ST-B013-012]. Replayed by the recovery session, by its account; nothing here selects a contact [DN-OVER-15, ST-B013-013]."
+  },
+  {
+   "entry_kind": "row",
+   "index": 0,
+   "severity": "medium",
+   "verdict": "fix",
+   "reason": "The row misreads the program. Autonomous.obl line 38, `prove covers([dt,ds,et,es],[at,as,bt,bs])`, tests the pair after ONE step of the rule (d and e are built from a and b at lines 10 to 16; the two-step pair is f and g, lines 18 to 24). The two-step pair is only compared with the typed crossing x, y by four `force` judgments (lines 29 to 36). The reader's record OB-OVER-1-014 carries the same misreading in its claim; its quote is exact.",
+   "new_text": "| Chart 13: two steps of the rule give the stored crossing; the pair after one step gives the input; neither one-write cut of that crossing does; one flag repairs each. | exchange-and-witnesses/overlap-order-01a2915b | Autonomous.obl | `force` proves the four error readings of two steps against the typed crossing 0; `covers` proved for the pair after one step, refuted for each one-write cut, proved again with one flag added | Probe.lean `collision`, `neitherOrder`; Autonomous.lean proves the verdicts on typed columns | run, by the study; Lean by its account | [OB-OVER-1-014, OB-OVER-1-004, OB-OVER-1-015] |"
+  },
+  {
+   "entry_kind": "row",
+   "index": 7,
+   "severity": "medium",
+   "verdict": "fix",
+   "reason": "'The two outputs alone' is wrong. In LocalCut.obl the columns c, d are the two carried values; y = g(c,d) is the OUTPUT of the first slot and x = f(c,.)^-1(d) is the INPUT of the second slot (the map H of Proof.md line 127; I checked both columns against F and G of table 12, Proof.md line 88). So `refute covers([y,x],carries)` is the place 10 itself: a kept output just before a kept input. Change 4 states this correctly; the row and the reader's record OB-OVER-1-010 do not. Every column of this program is typed in.",
+   "new_text": "| Chart 12, two neighbouring slots: the kept output of the first with the kept input of the second does not give the two carried values; one flag repairs it. | exchange-and-witnesses/overlap-order-01a2915b | LocalCut.obl | `covers` refuted for that output and input together, proved with the flag added; every column is typed in | LocalCut.lean `j_2_covers_refuted`, on typed columns | certificate checked in Lean, by the study; the formula for n slots is a written proof | [OB-OVER-1-010, OB-OVER-1-011, DN-OVER-43] |"
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 2,
+   "severity": "medium",
+   "verdict": "fix",
+   "reason": "The first sentence says the opposite of the result on a plain reading. 'Does not fix the order of its two writes' reads as 'the order is free'. On chart 13 neither fixed order works without one more bit. The note has 'does not imply intermediate order freedom' (line 12, DN-OVER-04), and the digest of the same changes file has 'does not free'. One word changes; the rest of the addition is right against Proof.md lines 5, 60, 84 and the table at line 100, and against REPLAY.json.",
+   "new_text": "The contact is taken as enabled: the conditions fix what it does, not that it occurs [RS-B3-11]. A finished crossing does not free the order of its two writes. A pair law on three symbols has 24 charts (ways to store its results); on chart 13 one rule, used twice, gives the crossing and reverses at the shared wire, yet each fixed order of writes needs one more bit [ST-B015-017, OB-OVER-1-004]. Both orders lose nothing exactly when the rule keeps the ordered total between its steps: charts 15 and 21, by the recovery session's replay [DN-OVER-37, DN-OVER-06]."
+  },
+  {
+   "entry_kind": "row",
+   "index": 27,
+   "severity": "low",
+   "verdict": "fix",
+   "reason": "Same quantifier fault as change 8: the Lean theorem `bridge` says that SOME pair-sufficient reading tells pq from qp exactly when the group maps onto the shear group. Also `nonnegSwap` is for degree at most three, not degree three.",
+   "new_text": "| Some pair-sufficient reading tells pq from qp exactly when the group maps onto the integer shear group; a reading that is never negative, of degree at most three, cannot. | whole-picture-and-reviews/condition-audit-1220 | none (Lean only) | no .obl judgment | Probe.lean `bridge`, `nonnegSwap`, `signed_transfer` | Lean by the study's account; three arguments are on paper | [OB-OVER-3-006, OB-OVER-3-005, OB-OVER-3-004] |"
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 9,
+   "severity": "low",
+   "verdict": "fix",
+   "reason": "Too wide. 'Hides a new challenge from every operation inside the pair': the source hides one distinction, between the challenges w and w+1100; the sum of the two challenge bits stays readable inside (frontier-01a290db/Report.md lines 119 to 121, and line 13: 'hides a fresh distinction'). The rest is right against lines 123, 135 and 181.",
+   "new_text": "Under a supplied guard a crossing can open a silent position, yet \"Neither the choice to request it nor a new independent bit follows from this calculation.\" [ST-B063-006, ST-B063-009]. In the Ising realization of the bullet on recurrence, the parity that keeps a pair's relation through an exchange also hides one new distinction, between two challenges, from every operation inside the pair [DN-OVER-71]. With operations and final readings held inside the pair, one crossing to the outside before the challenge and one after are needed, and the two are enough [DN-OVER-72, DN-OVER-73]. Written, by the study; how the first uneven contact forms is its open choice [DN-OVER-74]."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 13,
+   "severity": "low",
+   "verdict": "fix",
+   "reason": "The second sentence lacks its model. The written machine decides the language 0*1*, which is the no-added-memory question for table 12 only; for table 21 every mask is free (overlap-order Proof.md lines 135 and 143). As written the sentence reads as a statement about any pair law.",
+   "new_text": "In one device of d bits, the exact next state of an actor that is live at the origin costs at least d \u2212 1 in every least one-to-one labelling, and one labelling attains it [ST-B018-023]. One pair law on three symbols, each written as two flags, costs exactly three paid steps on its nine promised cases: three are built, and three rectangles of cases show that fewer cannot do; the lower bound is a written argument [DN-OVER-47, OB-OVER-1-020]. For the same law, whether a cut through a line of slots needs no added memory (3.9) is decided by a written machine within 2(n + 1) steps; Lean, by the study's account [OB-OVER-1-009, DN-OVER-48]."
+  },
+  {
+   "entry_kind": "row",
+   "index": 8,
+   "severity": "low",
+   "verdict": "fix",
+   "reason": "No chart is named, and the statement is false for table 21, where no mask loses anything (Proof.md line 135). Sweep.obl builds table 12 (its lines 11 and 12 are the two flags of N' of Proof.md line 139).",
+   "new_text": "| Chart 12, three slots: the four masks with a kept output just before a kept input lose information; the other four do not. | exchange-and-witnesses/overlap-order-01a2915b | Sweep.obl | `covers` refuted for 010, 100, 101, 110 and proved for 000, 001, 011, 111 | Study.lean proves the verdicts on typed columns | run, by the study; 762 masks are native checks, not in the program | [OB-OVER-1-031, DN-OVER-46] |"
+  },
+  {
+   "entry_kind": "row",
+   "index": 2,
+   "severity": "low",
+   "verdict": "fix",
+   "reason": "'Undone by one flip' misstates the theorem. Probe.lean `reciprocal` (line 55) and Proof.md line 77 say L R L = R: the action, the flip and the action again leave only the flip, so the flip turns each action into its inverse. One flip after the action does not undo it.",
+   "new_text": "| Chart 13: either local action, one flip of the shared middle symbol, then the same action again leave only the flip; so the flip turns each action into its inverse. | exchange-and-witnesses/overlap-order-01a2915b | Shared.obl | `force` proves three error columns 0; the columns are typed in as zeros, not computed | Probe.lean `reciprocal` | the program restates it; the Lean theorem carries it, by the study's account | [OB-OVER-1-029, OB-OVER-1-030, DN-OVER-57] |"
+  },
+  {
+   "entry_kind": "row",
+   "index": 11,
+   "severity": "low",
+   "verdict": "fix",
+   "reason": "The status cell says that no program lists the failure on 24 charts. Atlas.obl does hold both braid codes for the 24 charts as typed columns (lines 14 and 15: the left code is 13 on every chart, the right code is never 13), so they differ on all 24. What is missing is a judgment that states it: the one judgment, `refute covers(lbraid,rbraid)`, is weaker, as the row itself says.",
+   "new_text": "| The raw crossing obeys the braid law on all 27 triples; the stored charts do not. | exchange-and-witnesses/overlap-order-01a2915b | Braid.obl, Atlas.obl | `force` proves the two braid paths equal; in Atlas one `covers` between the two braid codes is refuted, which is less than the claim | Probe.lean `reciprocal`, `obstruct` | run, by the study; Lean by its account; no judgment states the failure on each of the 24 charts; the two typed braid columns of Atlas differ on all 24 | [OB-OVER-1-018, OB-OVER-1-017, OB-OVER-1-005] |"
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 15,
+   "severity": "low",
+   "verdict": "fix",
+   "reason": "Wording. In a generated certificate the columns were written by the generator, not typed by anyone; 'typed columns of numbers' can also be read as 'columns with a type'. The fact itself holds: Study.lean line 7 and Pair.lean line 963 prove verdicts over literal lists. The two statements of the studies are right against Evidence.md line 15 and Verification.md line 7.",
+   "new_text": "The newest note says why this matters: a generated certificate once dropped two parameters and stated a false obstruction; the proof checker rejected it; so each compiled statement holds only for its own file and its exact hypothesis [T-bank-10, T-bank-11]. The readers of the programs found a like limit in a study of 20 December: several generated certificates prove a verdict over columns written out as numbers, not over the program's expressions [OB-OVER-1-032, OB-OVER-1-026]. That study says that its certificates do not certify the whole interpreter [DN-OVER-54]. A study of 19 December says that some certificates check only the head of a tuple, and that its count over 4,096 menus is not a Lean result [DN-OVER-65]."
+  },
+  {
+   "entry_kind": "digest",
+   "index": 0,
+   "severity": "low",
+   "verdict": "fix",
+   "reason": "Two small things. The digest says 'five study folders' and does not name them, though the brief asks which studies the note selects and the cited record DN-OVER-02 names them. And 'no replay in a proof checker' widens a limit that the note states for one proof only (line 55: the operator calculation and the two-letter proof). The corrected paragraph has 190 words.",
+   "new_text": "**OVERLAP-ORDER-RECIPROCITY-AND-COMPOSITION.md** (23 December, 19:30 UTC). It selects five study folders (overlap-order-01a2915b, reciprocity-01a290db, frontier-01a290db, condition-audit-1220, axiom-return-1220) and two linked sources: 122 archive paths, 47 Markdown, 20 Lean, 55 .obl [DN-OVER-01, DN-OVER-02]. Results, in order. A finished crossing does not free the order of its two writes [DN-OVER-04]. An exact count of memory at a cut through a line of slots [DN-OVER-09]. One far-end test for both write orders, which two unlike laws can pass while both fail [DN-OVER-13]. Transfer across a boundary needs one admitted contact in each of two classes; eleven paid steps [DN-OVER-14, DN-OVER-16]. Two replies give the cone, yet not every map of directions [DN-OVER-18]. A pair cycles through four records under a rule that reads its own record [DN-OVER-24]. Two compiler faults, kept as history [DN-OVER-27]. It replayed: 24 charts, 762 masks, 576 pairs, 4,096 menus, 16 rules, small determinants [DN-OVER-06, DN-OVER-10, DN-OVER-15, DN-OVER-25, DN-OVER-21]. Limits: one proof not replayed in a proof checker, no bound on running time, no stand-in for the missing overnight proofs [DN-OVER-25, DN-OVER-16, DN-OVER-30]. For the open point it changes nothing: each result holds under supplied charts, permissions and preparations [ST-B015-018, DN-OVER-30]."
+  },
+  {
+   "entry_kind": "bearing",
+   "index": 0,
+   "severity": "low",
+   "verdict": "fix",
+   "reason": "One sentence goes past the sources. 'The sentence under the bridges ... has an exact case in its favour' is the writer's inference; no source joins the write-order result to the bridges of section 1. Its clause is also general ('does not license either order') where the source has one chart that fails and one that allows both. And 'no program that lists the braid failure on 24 charts' is not exact: Atlas.obl holds the two braid codes for 24 charts; no judgment states the failure. The rest of the statement holds: I found no sentence in the note, the sources or the programs that contradicts the main statement.",
+   "new_text": "Nothing in the note, in its five study folders or in their programs contradicts the main statement. Each result is stated under supplied things: charts, preparations, permission bits, one Ising realization, a menu of stages [ST-B015-018, DN-OVER-63, DN-OVER-70]. The note ends by saying that these sources do not stand in for the missing overnight proofs [DN-OVER-30]. What bears on section 1, which I did not rewrite. Row 8 is supported: one study uses the same repair at a cut inside a step [DN-OVER-07]. Row 7 stays right; it does not say one limit that the source and the note add: every direction is reached, yet not every map of directions [DN-OVER-18]. Step 3.5 had one wrong sentence on the diamond; it is corrected above. Rows 9 and 10 gain exact laws under their own contracts: memory at a cut, three paid steps, eleven paid steps. The sentence on eleven paid steps in 3.10 named no target; it is corrected above. Rows 11 and 12 are unchanged: the study keeps the choice of which pair meets next as an admitted action, and a cut without loss is a permission, not a mandate [DN-OVER-40]. Row 16 and gap 8 gain an exact count of how much permission a transfer needs; the permissions stay supplied [ST-B013-010]. The sentence under the bridges, that none of them composes two parts into one run, is not contradicted. One result is of a like kind, by my reading and not by any source: on one chart a finished crossing that is exact licenses neither fixed order of its two writes without one more bit, and on another chart it licenses both [ST-B015-017]. Two places are now out of date and are left for the writer of step 3.17: the short form says that the newest notes are of 22 and 23 December and quotes two of them; section 8 names two newest notes of 02:52 and 03:49 UTC. This note is of 19:30 UTC. One caution. Part 8 of the note joins these studies to the overnight work, for example as \"anticipating the Beal rank-cost correction\" [DN-OVER-29]. No source proves such a join; the thread should give it as the note's reading. The note also says *chain* for the morning sequence; that word should not reach the tables of section 1. On the programs. The readers found columns that are typed in and not computed (the reversal errors of Shared.obl, the columns of Atlas.obl and Roots.obl), certificates that prove verdicts over typed columns, and no judgment that states the braid failure on each of the 24 charts, nor any program with the 762 masks, the formula for n slots or the 576 pairs [OB-OVER-1-029, OB-OVER-1-032]. This narrows what the studies' own word for their status covers. It contradicts no result. The rows of the table say it case by case."
+  }
+ ],
+ "bearing_verdict": "The bearing statement holds in substance: I found no sentence in the note, in the source files that I opened or in the programs that contradicts the main statement of the thread, and every result of the note is stated under supplied things (charts, preparations, permission bits, one Ising realization, a stage rule). Its row numbers match section 1, and its caution about part 8 of the note is right: the joins to the overnight work are the note's reading, not a proved result. Two of its sentences needed a fix (given as fault 'bearing'): the claim that the write-order result is 'an exact case in favour' of the sentence under the bridges is the writer's inference and was stated as general; and Atlas.obl does hold the braid codes for 24 charts, only no judgment states the failure. One thing to add to its part on the programs: two rows had carried a reader's misreading of a program (Autonomous.obl: the pair after one step, not two; LocalCut.obl: an output with an input, not two outputs). Both are corrected in the rows; neither changes a result of the study.",
+ "verdict": "Sound work with fifteen fixes and nothing to drop. I checked 49 entries: 18 changes, 1 digest, 29 rows and the bearing statement. Mechanics all pass: every old text occurs exactly once in its part file under /tmp/claude-0/s/359679107335/scratchpad/bw/t/v5/; every addition starts from its old text and has at most 80 words; every id prints; all 173 stored quotes of the package (86 of the writer, 87 of the readers) are exact; the one quote in new text is inside its record; no 'ladder' or 'chain', no sorting by who wrote. Six faults are medium: change 8 (a wrong quantifier that makes the shear statement false as written), change 16 (general where the source has one chart), change 3 (the free local move is called 'the guarded step', which is a different move in the thread), change 2 (first sentence reads as the opposite of the result), row 0 and row 7 (each misreads its program; the reader's record has the same misreading). Nine are low: changes 9, 13, 15; rows 2, 8, 11, 27; the digest; the bearing. Sound as written: changes 0, 1, 4, 5, 6, 7, 10, 11, 12, 14, 17 and 23 rows, each checked at the source line or judgment line; the replay counts of the note agree with REPLAY.json and EXTRA-REPLAY.json in the archive, read as text. Order of applying matters: change 1 points to change 3; changes 5, 12, 16 and 17 point to changes 2 and 3; change 9 points to change 7; change 13 points to change 4; if one is not applied, the pointer in the other hangs. Changes 14 and 16 say 'the newest note' for this note, while C4 and the short form still use those words for the notes of 02:52 and 03:49 UTC; the writer flagged this for step 3.17 and I did not count it as a fault. Nothing was run and no proof was rebuilt. Not read: overlap-order Words.md and Complexity.md, frontier Evidence.md and its sub-reports, reciprocity Concordance.md and Dictionary.md in full, boundary Junction.md, Slice.lean, and Pair.lean, Study.lean and Endpoint.obl beyond their judgment lines and cited lines. All three reader cards were there. No fact in this result comes from memory notes. Report: /tmp/claude-0/s/359679107335/scratchpad/bw/dr/out/OVER.verify.md (698 words).",
+ "missed_by_the_writer": "Results of the note that matter by logic and mathematics, are in no change, and that I did not find in the thread (Grep of the part files for the study names and key words). (1) Part 3, the far-end test on a network: for independently chosen laws every law must stand in each role; n tests are enough on a permitted directed cycle; an open oriented line cannot certify both ends without one more test; with one unknown law, two encounters and one yes-or-no reading are least under the contract (overlap-order Concordance.md lines 57 and 71; note line 26). (2) Part 4: one admitted contact is enough when the set of permissions is the same under one common change of comparison frame; a passive relabelling does not give that premise; side exchange with reversal is weaker and can fail (reciprocity Report.md lines 5 and 35). (3) Part 4: the second placement comes from one supplied shared turn carried through a braid when the crossings between are allowed; shortest forward words have 5, 8 and 11 crossings; choosing between the direct and the carried turn needs exactly one placement bit; no single unguarded word serves both placements (Report.md lines 43 to 53). Row 19 has only the first of these. (4) Parts 1 and 2: table 12 has one free order and one that costs a bit, so one known good order is a separate and stronger fact; the exact count of attained records d^k q^(n-2k) and the whole histogram; the reflected raw crossing costs one ternary symbol per place; table 21 loses nothing at any mask; the only free order of finishing each slot once is right to left; and requiring both writes to do something rejects the one positive chart, whose second write is idle (Proof.md lines 88, 109, 129 to 135). (5) Part 5: a reading that is never negative tells the swap at degree exactly four, with totals 12 and 10 against signed totals 6 and 6; the shear group is forced as a quotient even when the dynamics hold more hidden states; a separating family of signed pair readings forces transfer without a cover condition (condition-audit Result.md lines 35, 37, 45; row 27 names the Lean theorem only). (6) Part 6: the update of the pair's record with a carry, m' = m + e + 2(1 - a) mod 4, which is what makes the four-cycle; change 7 gives the cycle and not the law (frontier Cycle.md line 25). Already in the thread, so not missed: the one role bit for two ports (A2c), the counter-model of one thing alone (section 1, row 1), and the swap and comparison that reverse both replies (A2c)."
+}

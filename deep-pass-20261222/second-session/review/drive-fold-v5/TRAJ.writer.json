@@ -1,0 +1,336 @@
+{
+ "package": "TRAJ",
+ "notes_read_in_full": [
+  "drive-live-20261223/RESEARCH-TRAJECTORY-AND-RECURSIVE-CONTACT.md",
+  "drive-live-20261223/Codex-Obelisk-trajectory-and-recursive-contact-20261223.zip!README.md"
+ ],
+ "note_parts": [
+  {
+   "note": "drive-live-20261223/RESEARCH-TRAJECTORY-AND-RECURSIVE-CONTACT.md",
+   "part": "Custody and chronology",
+   "result": "The note selects 55 files of the research repository sealed on 21 December, 00:39 UTC [DN-TRAJ-01, DN-TRAJ-22]. By my count of the archive: 27 Lean files, 12 texts, 9 scripts, 6 logs and one source map; no .obl program. The source map has 12,600 rows and is a map, not a copy of each object [DN-TRAJ-02].",
+   "model_and_conditions": "No mathematics. A statement about files and hashes.",
+   "sources": "exact/Archive.md, exact/Source-map.csv, COVERAGE.json, SOURCE-RECEIPTS.json, SOURCE-MAP-CUSTODY-CROSSWALK.csv",
+   "replayed_or_reported": "The note reports that each file matches its Git hash [DN-TRAJ-01]. No result is replayed here.",
+   "limit_stated": "The seal predates most of the overnight results; the contents of the 10,384 queued references are not verified; no missing overnight turn is recovered; 121 recording gaps stay open [DN-TRAJ-01, DN-TRAJ-03].",
+   "in_thread": "partly",
+   "thread_place": "A1, short form (the contracts differ): 55 files, sealed on 21 December; the ids given there, T-traj-02 and T-traj-03, do not hold the count or the seal. C4, section 8: the archive is listed as not opened."
+  },
+  {
+   "note": "drive-live-20261223/RESEARCH-TRAJECTORY-AND-RECURSIVE-CONTACT.md",
+   "part": "1. Actual early overnight research activity",
+   "result": "Ten literature searches within 32 seconds on 21 December UTC and one failed control query [DN-TRAJ-04]. A numeric script: lower and upper numbers in bits for a binary case; at signal 10^-6 an exact lower bound for the group C4, 4563/13679126 nats, above an upper bound for the group V4, 841/2666106 nats; tensors at n = 2 to 6; mixtures at n = 2 to 4; 20,000 sampled cases [DN-TRAJ-07, DN-TRAJ-26, DN-TRAJ-27]. The note calls the seven parity-wyner Lean files the formal antecedent [DN-TRAJ-08].",
+   "model_and_conditions": "A weak signal T on two groups of four elements, by the script; the log does not name the quantity that is bounded. The Lean files are about another, older statement: noisy parity on n signs and its least shared randomness, the infimum of mutual information over finite mixtures of independent signs [OB-TRAJ-1-001]. They state: the envelope formula; n \u2212 1 bits at the sharp relation; two branches with one tangent point for n at least 3; attainment for n at least 2; a slope per sign that tends to log 2 [OB-TRAJ-1-008, OB-TRAJ-1-009, OB-TRAJ-1-012, OB-TRAJ-1-014, OB-TRAJ-1-013]. They do not state the C4 and V4 inequality or the numbers of the log. My reading: the upper number of the binary lines, (3 f(s) \u2212 f(t)) / log 2 with s the cube root of t, has the form of the Lean cost g at n = 3 minus f [DN-TRAJ-28, DN-TRAJ-31]; no file says so.",
+   "sources": "obelisk-alpha-trajectory-20261220: trends.log, read.log, checks.log, verify.py; palomar/parity-wyner: Challenge, Solution, ParityModel, ParityFit, ParityWyner, ParityWynerTangent, Shannon (Lean)",
+   "replayed_or_reported": "Replayed by the recovery session, by its account: the numeric script verify.py, with output equal to the archived log byte for byte [DN-TRAJ-06]. The replay log in the archive carries the same hash as checks.log in the label list of this pass, and ends with the same lines [DN-TRAJ-127]. Reported only: the searches, the papers opened, the Lean files.",
+   "limit_stated": "The replay covers the finite checks, not the weak-signal asymptotics or any physical implementation [DN-TRAJ-06]. The read log does not prove that a final ranking of the literature existed [DN-TRAJ-05]. No fresh Lean build is claimed [DN-TRAJ-08]. The challenge file states its seven theorems with sorry; the solution file closes them [DN-TRAJ-32, OB-TRAJ-1-016].",
+   "in_thread": "partly",
+   "thread_place": "B4, step 3.14: noisy parity is named as one of four stand-alone Lean projects. The searches and the check on C4 and V4 are nowhere in the thread."
+  },
+  {
+   "note": "drive-live-20261223/RESEARCH-TRAJECTORY-AND-RECURSIVE-CONTACT.md",
+   "part": "2. Observation does not choose action: Contact",
+   "result": "For a law of ordered pairs on n bins read through pooled end points: recovery holds exactly when the response scores with the constant miss at most one direction and their pointwise products span all bins [DN-TRAJ-33]. On the cylinder exactly n \u2212 2 response channels are needed and enough [DN-TRAJ-34]. Two independent preparations are the least for a feedback rule whose mean rises on both sides of the reference; no gate has zero false openings at a finite count [DN-TRAJ-38, DN-TRAJ-39].",
+   "model_and_conditions": "A finite classical model: the matched cylinder, pooled readings, two draws kept on one site, the full zero-lag baseline supplied, exact laws, linear access [DN-TRAJ-118, DN-TRAJ-34, DN-TRAJ-35]. For the gate: the connection, the reference, the timing, independent preparations and the gate rule are supplied [DN-TRAJ-37].",
+   "sources": "3-studies/exchange-and-witnesses/contact-29199: Result.md, Probe.lean",
+   "replayed_or_reported": "Reported. The Lean file holds five theorems: the rank-one obstruction, the decoder step, and three scalar inequalities [OB-TRAJ-1-034, OB-TRAJ-1-035, OB-TRAJ-1-036, DN-TRAJ-41]. The dimension theorem, the count n \u2212 2 and the gate law are written proofs [DN-TRAJ-40]. The note names Probe.lean beside the results and does not say which of them it covers.",
+   "limit_stated": "The note: an information and trigger result, not an authorization theorem [DN-TRAJ-10]. The study: a positive residual raises access in expectation only, and creates no port [DN-TRAJ-37].",
+   "in_thread": "no",
+   "thread_place": "None. Proposed: B1 step 3.8 (the criterion and the count) and B3 step 3.11 (the trigger)."
+  },
+  {
+   "note": "drive-live-20261223/RESEARCH-TRAJECTORY-AND-RECURSIVE-CONTACT.md",
+   "part": "2. Composition: the gate and the frozen successor",
+   "result": "A deterministic successor that freezes on rejection is the successor iterated by the number of acceptances [DN-TRAJ-47]. The record of the gate needs exactly five bits after the first trial (18 values) and eight after the second (154 levels) [DN-TRAJ-43, DN-TRAJ-44]. In the unique-contact part the graph alone picks the contact, and the gate adds one paid step [DN-TRAJ-46].",
+   "model_and_conditions": "A finite compiled model on a graph of ten participants with seven configurations; a grant wire, independent preparations and independent uniform integer tickets are supplied; a host outside the programs keeps history and applies the writes [DN-TRAJ-45, DN-TRAJ-55].",
+   "sources": "3-studies/exchange-and-witnesses/compose-contact-29199: Join.md, Compose.lean, Seam.lean, V8Core.lean; in the collection also Keep.obl, Pair.obl, Admit.obl, Contact.obl, Seam.obl",
+   "replayed_or_reported": "Reported. Compose.lean states the frozen-successor theorem in general [OB-TRAJ-1-017]. Seam.obl and its certificate carry the one paid step of the gate [DN-TRAJ-57, OB-TRAJ-1-028]. The counts 18 and 154 stand in Join.md; Keep.obl, Pair.obl and Admit.obl are circuits of reads with no judgment line (my check of the files).",
+   "limit_stated": "The note: the tickets are a supplied mechanism, not made by the syntax [DN-TRAJ-11]. The study: translation, ticket distribution, independence, timing and permissions are separate obligations [DN-TRAJ-55].",
+   "in_thread": "no",
+   "thread_place": "None for the gate. Proposed: B3 step 3.11, the bullet on the kept mark."
+  },
+  {
+   "note": "drive-live-20261223/RESEARCH-TRAJECTORY-AND-RECURSIVE-CONTACT.md",
+   "part": "2. Composition: the fork",
+   "result": "At a fork of two candidates that a symmetry of the whole graph swaps, a shared pulse alone cannot select one [T-fork-02]. The two snapshots before the fork are symmetric too; the snapshot three sends back holds an edge of exactly one twin [DN-TRAJ-49]. The six sends that begin with the choice return the graph to the fork and renew the mark [DN-TRAJ-50].",
+   "model_and_conditions": "One graph of eight participants; the pulse is supplied; the kept edge must stay with its occurrence; three is the least lookback for adjacent graph snapshots only [DN-TRAJ-51, T-fork-07].",
+   "sources": "compose-contact-29199: Join.md, Fork.lean, Renewal.lean; in the collection also Fork.obl, Select.obl, Renew.obl",
+   "replayed_or_reported": "Reported. Fork.obl has five judgments and a generated Lean certificate [DN-TRAJ-56, OB-TRAJ-1-020, OB-TRAJ-1-023]. Renewal.lean has 22 theorems, 20 by kernel decision, for the fork menu, the symmetric snapshots, the choice and the six sends back, on three incoming histories [OB-TRAJ-1-025, OB-TRAJ-1-026, DN-TRAJ-58, DN-TRAJ-59].",
+   "limit_stated": "The note: the bound of three steps is for adjacent graph snapshots, not for arbitrary kept bits [DN-TRAJ-12]. The study: a finite test program; no general law of execution [T-fork-06].",
+   "in_thread": "wrong in the thread",
+   "thread_place": "Right in B3 step 3.11 (a kept mark and one paid step) and in row 12 of section 1. Wrong in C3, section 7, order of attack: the sentence on the graph is put after the fork, and three sends are said to tell the twins apart. The same in the last row of the dated list of B3."
+  },
+  {
+   "note": "drive-live-20261223/RESEARCH-TRAJECTORY-AND-RECURSIVE-CONTACT.md",
+   "part": "2. Force",
+   "result": "One demand, to keep every positive return that some action reaches, gives on 4,346 classes: one covering action in 1,300, two in 2, all five in 2,477, none in 567 [DN-TRAJ-13, DN-TRAJ-61]. The same five trajectories give opposed mandatory answers under two questions [ST-B074-042]. Two stricter questions give other counts [DN-TRAJ-64].",
+   "model_and_conditions": "Families of four partitions of six points into three blocks; a supplied interaction of join and split; five supplied actions (no delay, or one extra generation for one input); a budget of one generation; simultaneous update [ST-B074-043].",
+   "sources": "3-studies/otherness/force-return-29199: Read.md, Probe.lean; in the collection also Preserve.obl, Return.obl, Ends.obl, Pulse.obl, Collision.obl, Enact.obl, Action.obl",
+   "replayed_or_reported": "Reported. Six Lean theorems give the general criteria: mandatory, forbidden, and the test by coverage [OB-TRAJ-2-021, OB-TRAJ-2-022, DN-TRAJ-67]. The four counts come from a census program; no judgment of an .obl file states them: Preserve.obl holds ten consistency checks on the 4,346 cases [DN-TRAJ-125, DN-TRAJ-126]. The note gives the counts with no status.",
+   "limit_stated": "The note: the action menu, the question and the budget are supplied [DN-TRAJ-13]. The study: it does not break the two ties, and nothing shows that the population computes the counterfactual [ST-B074-045, DN-TRAJ-66].",
+   "in_thread": "partly",
+   "thread_place": "B3 step 3.11, item 5 of what is not forced; row 18 of section 1 quotes the note; C3 gap 11. The census and the exact criterion are missing."
+  },
+  {
+   "note": "drive-live-20261223/RESEARCH-TRAJECTORY-AND-RECURSIVE-CONTACT.md",
+   "part": "3. Closure, identity, and complexity: Generation and identity",
+   "result": "Generation: a permitted return of a reduced side to the inputs is kept apart from strict interaction [DN-TRAJ-14, DN-TRAJ-70]. With storage, seeds with one large block generate every partition exactly when, for each label, the blocks that avoid it connect the rest [DN-TRAJ-71]. Two systems with the same first readings reach 203 and 28 under strict replacement [DN-TRAJ-72]. Identity: an incidence table with no names gives back the participants and the unordered reduced pair; the order stays open, one bit for each unequal pair [DN-TRAJ-76, DN-TRAJ-77].",
+   "model_and_conditions": "Generation: partitions of a finite label set under join and reduced side, with the extra permission supplied [DN-TRAJ-70]. Identity: n at least 3; the two sorts of the table, which reply is yes, repeated column tokens and the coverage are supplied [RS-B4-08].",
+   "sources": "exchange-and-witnesses/generate-29199 and identity-29199: Result.md, Probe.lean; in the collection also Regrow.obl and Silent.obl",
+   "replayed_or_reported": "Reported. Generation: four Lean theorems for the obstruction; the all-size proofs are written [OB-TRAJ-2-015, OB-TRAJ-2-016, DN-TRAJ-74]. Regrow.obl has one judgment, and by the report it does not run the full saturation [DN-TRAJ-132, DN-TRAJ-75]. Identity: five Lean theorems for steps; the reconstruction is a written proof; Silent.obl has three judgments [OB-TRAJ-2-017, OB-TRAJ-2-018, DN-TRAJ-81, DN-TRAJ-80].",
+   "limit_stated": "The note: a mathematical identification is not an absolute historical orientation [DN-TRAJ-14]. The study: no first observation follows from bare existence [DN-TRAJ-79].",
+   "in_thread": "partly",
+   "thread_place": "Identity: B4 step 3.13 (sides can be derived). Generation: nowhere."
+  },
+  {
+   "note": "drive-live-20261223/RESEARCH-TRAJECTORY-AND-RECURSIVE-CONTACT.md",
+   "part": "3. Joint retention",
+   "result": "Only OR and XOR compose as one-bit readings of a history [T-joint-01]. For contacts on many labels the whole record is a partition and a set of odd labels, with one rule of composition [ST-B017-036]. One local relation presents the record at every finite size [DN-TRAJ-82, DN-TRAJ-83]. For ordered pairs of partitions the reduced pair is the complete invariant of visible moves [DN-TRAJ-85].",
+   "model_and_conditions": "A supplied binary observation along a trace; contacts that can be told apart; all lists of differences admitted; readings that forget order [FX-B1-13, FX-B1-14].",
+   "sources": "exchange-and-witnesses/joint-29199: Result.md, Probe.lean; in the collection also Cuts.obl",
+   "replayed_or_reported": "Reported. Seven Lean declarations; the all-size graph arguments are written proofs [DN-TRAJ-87, OB-TRAJ-2-019, OB-TRAJ-2-020]. Cuts.obl has three judgments on 27 cases [DN-TRAJ-88].",
+   "limit_stated": "The note: a reusable record that still loses on composition, not a claim that all relations are interchangeable [DN-TRAJ-15].",
+   "in_thread": "partly",
+   "thread_place": "B1 step 3.7 (why OR and XOR), row 4 and bridge 4 of section 1. The local relation, the exact loss and the reduced pair are missing."
+  },
+  {
+   "note": "drive-live-20261223/RESEARCH-TRAJECTORY-AND-RECURSIVE-CONTACT.md",
+   "part": "3. Frame query",
+   "result": "A record that is stable under both crossings misses the orientation exactly when some non-zero frame turn fixes it everywhere [ST-B012-025]. A yes-or-no grant that is its own reusable record and refuses neutral-middle cases is always no [DN-TRAJ-90]. Three classes for eligibility; six with an incomplete grant, and six are reached [DN-TRAJ-92].",
+   "model_and_conditions": "The four-charge crossing domain: 18 ordered triples of the neutral charge and two different non-zero charges; two local crossings as the futures; a stated record [ST-B012-026]. On a promised domain with the passage 010 the result changes [DN-TRAJ-91].",
+   "sources": "exchange-and-witnesses/frame-query-01a290db: Result.md, Verification.md, proof/Probe.lean and five generated Lean certificates; in the collection also six .obl programs and 64 banks",
+   "replayed_or_reported": "Reported. Probe.lean: 23 theorems, by the study [DN-TRAJ-96, OB-TRAJ-2-009, OB-TRAJ-2-010, OB-TRAJ-2-011]. Six programs with 71 judgments; the 4,096 bank judgments are test cases [DN-TRAJ-97].",
+   "limit_stated": "The note: the result depends on the allowed future menu [DN-TRAJ-16]. The study: nothing obliges a participant to carry out the contact [ST-B012-028].",
+   "in_thread": "partly",
+   "thread_place": "B3 step 3.11 (choice is the test); C2b, the row frame-query bank. The bare grant, the class counts and the positive example are missing."
+  },
+  {
+   "note": "drive-live-20261223/RESEARCH-TRAJECTORY-AND-RECURSIVE-CONTACT.md",
+   "part": "3. Cost",
+   "result": "The price of a set of outputs that must all be produced is the least dimension, above the free readings, of a final space in which products that stay inside it generate them [DN-TRAJ-105]. For all products of three distinct inputs out of 3 to 6: 2, 5, 12, 22 [ST-B014-021].",
+   "model_and_conditions": "Inputs, constants, sums, cancellation and fan-out are free; each product of two available sums costs one; every listed output must become a wire [ST-B014-023].",
+   "sources": "exchange-and-witnesses/cycle-reuse-01a29159: THEOREM.md, Inside.lean, Six.lean, Suffix.lean (README.md in the collection)",
+   "replayed_or_reported": "Reported. Inside.lean: the closure and the joint run; Six.lean: one six-point step; the dimension count, the four prices and the growth bound are written proofs [DN-TRAJ-107, ST-B014-024, OB-TRAJ-1-038, OB-TRAJ-1-039, OB-TRAJ-1-040]. Suffix.lean is another result, a divisibility bound for an inductive class of circuits; its header speaks of every circuit, and the study says that the conversion from concrete circuits is not proved [DN-TRAJ-128, DN-TRAJ-109, DN-TRAJ-108]. The note lists Suffix.lean and does not say what it states.",
+   "limit_stated": "The note: a predecessor of the selector cost of the morning; not the missing late source [DN-TRAJ-17]. The study: no scalar separation follows [ST-B014-022].",
+   "in_thread": "partly",
+   "thread_place": "B2 step 3.10, exact prices, shared products. The rule was cited to the id of the cost model; see the correction."
+  },
+  {
+   "note": "drive-live-20261223/RESEARCH-TRAJECTORY-AND-RECURSIVE-CONTACT.md",
+   "part": "4. The quantitative decoder bridge",
+   "result": "Six scores of one record of four real numbers agree for two records exactly when the records are equal or opposite [DN-TRAJ-110]. The error obeys 3D \u2264 S \u2264 6D, and both constants are reached [DN-TRAJ-111]. Depth three is needed, and six fixed scores are needed in that menu [DN-TRAJ-113, DN-TRAJ-114].",
+   "model_and_conditions": "Four real contrasts; two supplied exchanges T and U and two pushes; repeated access to the raw quadratic score on copies of one record [DN-TRAJ-112, DN-TRAJ-130].",
+   "sources": "4-outside-problems/20261222-repo-obelisk-research-20261220/sources/local/ArkenOS/obelisk-v7-ship/palomar/.work/whole-corpus: RESULT.md, SixReadings.lean",
+   "replayed_or_reported": "Reported. The Lean file states the identity for the error, both bounds, the equivalence and a decoder theorem [OB-TRAJ-2-024, DN-TRAJ-115, DN-TRAJ-116, OB-TRAJ-2-023, DN-TRAJ-117]. Not in Lean: that the constants are reached, depth three, six scores needed. The file imports a module Scores that the readers did not find in the collection.",
+   "limit_stated": "The note: no adaptive lower bound, no physical meter, and no proof that records or a cone force a dynamics [DN-TRAJ-18, DN-TRAJ-19]. Not in the note: an atlas of 21 December counts the recovery as known and keeps only the sharp ratio [F-outside-047-034].",
+   "in_thread": "partly",
+   "thread_place": "B4 step 3.14, among the claims to narrow. The result itself was not stated."
+  },
+  {
+   "note": "drive-live-20261223/RESEARCH-TRAJECTORY-AND-RECURSIVE-CONTACT.md",
+   "part": "5. What connects, and what does not",
+   "result": "An order in six items: what a menu can recover; what is forgotten and a trigger; trigger, permission and execution apart from information; a history mark that breaks a symmetry and is renewed; decoders and lower bounds once the future experiment is fixed; the overnight results as later recorded claims [T-traj-02, T-traj-03, DN-TRAJ-20].",
+   "model_and_conditions": "The order is the note's own. It proves no dependence between the studies. Four joins are in the sources themselves: the gate of the contact study feeds the fork [DN-TRAJ-52]; the generation, identity and force studies build on the joint study and on one another, by their own first paragraphs.",
+   "sources": "The note itself",
+   "replayed_or_reported": "A reading by the recovery session.",
+   "limit_stated": "No general endogenous selection law, no fast solver for all sizes, no settlement of P against NP and no physical dynamics follows [T-traj-04].",
+   "in_thread": "partly",
+   "thread_place": "A1 short form (twice), the last row of the dated list of B3, C3 gap 11 and order of attack."
+  },
+  {
+   "note": "drive-live-20261223/Codex-Obelisk-trajectory-and-recursive-contact-20261223.zip!README.md",
+   "part": "README.md of the archive (whole file)",
+   "result": "The reading order of the archive; the folder exact/ holds the archived bytes; reconstructed analysis is kept apart from exact source [DN-TRAJ-135, DN-TRAJ-21].",
+   "model_and_conditions": "No mathematics.",
+   "sources": "The archive itself",
+   "replayed_or_reported": "It reports that the replay output matched the archived check log [DN-TRAJ-21].",
+   "limit_stated": "No recording gap is closed; the master of version 11 is not changed [DN-TRAJ-21].",
+   "in_thread": "no",
+   "thread_place": "None."
+  }
+ ],
+ "replacements": [
+  {
+   "part": "C3",
+   "kind": "correction",
+   "old": "The graph still supplies who acts [T-traj-09].",
+   "new": "The present graph does not pick at the fork: the rule that picks the sender there uses history that the present graph has forgotten [DN-TRAJ-42]. Away from the fork the graph alone picks the one contact, and the gate decides only whether that contact is carried out [T-traj-09, DN-TRAJ-46].",
+   "reason": "In the note this sentence stands before the fork, in the part on the unique contact. The study says that the graph alone selects the unique contact, and that the rule for the sender at the fork uses history that the current graph has forgotten. Placed after the fork, the thread reads as if the graph picked the twin."
+  },
+  {
+   "part": "C3",
+   "kind": "correction",
+   "old": "At a fork of two like actors a shared pulse alone does not select; three enacted sends tell the twins apart, and six more renew the mark: \"a repeatable selection mechanism\" [T-traj-08].",
+   "new": "At a fork of two like actors a shared pulse alone does not select; the graph as it stood three sends back holds an edge of exactly one twin, and the six sends that begin with the choice bring the graph back to the fork with the mark renewed: \"a repeatable selection mechanism\" [T-traj-08, DN-TRAJ-49, DN-TRAJ-50].",
+   "reason": "The thread dropped the stored edge: it is the snapshot three sends back that tells the twins apart, not three sends. The study counts the six senders with the choice included, so they are not six more."
+  },
+  {
+   "part": "B3",
+   "kind": "correction",
+   "old": "| 23 Dec 02:52 | a later note: at the fork six sends renew the mark, \"yielding a repeatable selection mechanism\"; the graph still supplies who acts; no general selection law follows | [T-traj-08, T-traj-09, T-traj-04] |",
+   "new": "| 23 Dec 02:52 | a later note: at the fork the six sends that begin with the choice renew the mark, \"yielding a repeatable selection mechanism\"; away from the fork the graph alone picks the one contact; no general selection law follows | [T-traj-08, DN-TRAJ-50, T-traj-09, DN-TRAJ-46, T-traj-04] |",
+   "reason": "The same fault as in section 7: the sentence on the graph belongs to the unique-contact part, before the fork. At the fork the present graph is symmetric and a kept edge picks."
+  },
+  {
+   "part": "B2",
+   "kind": "correction",
+   "old": "Shared products: with sums and reuse free, one study gives an exact rule for what a set of products can share [ST-B014-023], and exact prices for small sizes [ST-B014-021].",
+   "new": "Shared products: with sums, constants and reuse free, and each product of two available sums paid once [ST-B014-023], one study gives the exact price of a set of outputs that must all be produced. It is the least dimension, above the free readings, of a final space in which products that stay inside it generate the outputs [DN-TRAJ-105]. For all products of three distinct inputs out of 3, 4, 5 and 6 the price is 2, 5, 12 and 22 [ST-B014-021, DN-TRAJ-106]. These are written proofs; Lean covers the closure step and one six-point step [ST-B014-024, DN-TRAJ-107].",
+   "reason": "The id given for the exact rule holds the cost model, not the rule. The sentence did not say what the small sizes are sizes of, nor the status. The rule, the task and the status are now stated from the theorem file."
+  },
+  {
+   "part": "C4",
+   "kind": "correction",
+   "old": "Two archives that reached the Drive on 23 December (about 1.3 MB and 1.4 MB) were not opened; by their notes they hold copies of files of the research repository, with receipts.",
+   "new": "Two archives that reached the Drive on 23 December (about 1.3 MB and 1.4 MB) were not opened for version 4; by their notes they hold copies of files of the research repository, with receipts. The archive of about 1.3 MB goes with the note on the research trajectory and is now opened: 55 files, 27 of them Lean files, and no `.obl` program [DN-TRAJ-22]. Readers read its Lean files, and the programs that the named studies hold in the collection.",
+   "reason": "Out of date for this package: the archive of the trajectory note was opened and read in this run. The same sentence also covers the archive of the proof-bank note; the package BANK may propose its own change to it."
+  },
+  {
+   "part": "B1",
+   "kind": "addition",
+   "old": "And for two paired observations: \"Which point was sampled can be forgotten. Which two observations belonged together must survive until they interact.\" [ST-B026-007].",
+   "new": "And for two paired observations: \"Which point was sampled can be forgotten. Which two observations belonged together must survive until they interact.\" [ST-B026-007]. One study counts exactly what pooled end-point readings of a law of ordered pairs on n bins leave hidden, when two draws on one site may be kept [DN-TRAJ-118, DN-TRAJ-119]. Recovery holds exactly when the response scores, with the constant, miss at most one direction and their pointwise products span all bins [DN-TRAJ-33]. On the cylinder exactly n \u2212 2 response channels are needed and enough, given the zero-lag baseline; written proofs, with Lean for one step [DN-TRAJ-34, DN-TRAJ-40].",
+   "reason": "The contact study is not in the thread. It is an exact criterion with a sharp count, in a linear-access model with the baseline supplied."
+  },
+  {
+   "part": "B3",
+   "kind": "addition",
+   "old": "Under a supplied guard a crossing can open a silent position, yet \"Neither the choice to request it nor a new independent bit follows from this calculation.\" [ST-B063-006, ST-B063-009].",
+   "new": "Under a supplied guard a crossing can open a silent position, yet \"Neither the choice to request it nor a new independent bit follows from this calculation.\" [ST-B063-006, ST-B063-009].\n- **A trigger from a hidden difference.** In the study of pooled readings (3.8) a gate on two independent trials opens with chance one half plus a multiple of the squared hidden difference [DN-TRAJ-36]. Two preparations are the least for a rule whose mean rises on both sides of the reference; under a full-support reference no gate has zero false openings at any finite count [DN-TRAJ-38, DN-TRAJ-39]. Connection, reference, timing and gate rule are supplied; nothing is forced [DN-TRAJ-37].",
+   "reason": "A trigger with exact minimal resources, and its limit, from the same study; the thread has no entry for it in the list of demands that force or favour a step."
+  },
+  {
+   "part": "B3",
+   "kind": "addition",
+   "old": "Limit: a finite test program; no general law of execution [T-fork-06].",
+   "new": "Limit: a finite test program; no general law of execution [T-fork-06]. The same study has a second rule, for when a send happens. A successor that freezes on rejection is the successor iterated by the number of acceptances; a Lean theorem states it [DN-TRAJ-47, OB-TRAJ-1-017]. The record of the gate needs exactly five bits after the first trial, and eight after the second if the ticket comes last [DN-TRAJ-43, DN-TRAJ-44]. Its law needs independent integer tickets, which are supplied [DN-TRAJ-45].",
+   "reason": "The thread holds the fork and not the gate. The frozen-successor statement is the one result of this study that is a general Lean theorem."
+  },
+  {
+   "part": "B3",
+   "kind": "addition",
+   "old": "The choice renews the mark that the next choice needs [T-fork-05].",
+   "new": "The choice renews the mark that the next choice needs [T-fork-05]. Three is the least lookback for adjacent graph snapshots: the two snapshots before the fork are symmetric too [DN-TRAJ-49, DN-TRAJ-51]. The pulse can be the gate of the trigger below. Then the chance to repeat minus the chance to switch equals minus a multiple of the squared hidden difference; it carries a magnitude and not the sign, and the graph does not force the convention [DN-TRAJ-52, DN-TRAJ-53, DN-TRAJ-54].",
+   "reason": "An exact identity joins two studies of the note inside the source itself: the information result of the contact study becomes a statistic of who sends at the fork."
+  },
+  {
+   "part": "B3",
+   "kind": "addition",
+   "old": "So an obligation needs a question.",
+   "new": "So an obligation needs a question. The same study counts one demand on 4,346 classes of preparations: keep every positive return that some action reaches, with five supplied actions [DN-TRAJ-60, ST-B074-043]. One action covers in 1,300 classes, two in 2, all five in 2,477, none in 567 [DN-TRAJ-61]. Two stricter questions give other counts on the same dynamics [DN-TRAJ-64]. An action is mandatory exactly when it covers every return and each rival misses one, in Lean; the counts come from a program [ST-B074-044, DN-TRAJ-67].",
+   "reason": "The thread has the counter-model and not the census or the exact criterion. The counts show how often one demand does force one act."
+  },
+  {
+   "part": "B3",
+   "kind": "addition",
+   "old": "And a supplied law that picks the unique contact \"includes commitment to take the unique admissible contact\" [ST-B096-005].",
+   "new": "And a supplied law that picks the unique contact \"includes commitment to take the unique admissible contact\" [ST-B096-005]. One census has a collision of this kind with its least repair. Two candidates share the richest record of that study; one is mandatory and one forbidden [DN-TRAJ-68]. One more bit, the outcome of a counterfactual third step, is needed and enough [DN-TRAJ-65]. Nothing shows that the population computes it [DN-TRAJ-66].",
+   "reason": "A collision and its least repair for a choice, written as a program with five judgments; it shows the loop of section 4 run on a duty."
+  },
+  {
+   "part": "B3",
+   "kind": "addition",
+   "old": "A recount of 23 December runs all 4,096 menus of grants: 184 never fix the orientation, and they are exactly the menus that some non-zero frame turn fixes [BD-G6-21, T-bank-02].",
+   "new": "A recount of 23 December runs all 4,096 menus of grants: 184 never fix the orientation, and they are exactly the menus that some non-zero frame turn fixes [BD-G6-21, T-bank-02]. In the same domain a yes-or-no grant that must be its own reusable record, and that refuses every case with the neutral charge in the middle, is always no [DN-TRAJ-90, OB-TRAJ-2-010]. A record that keeps eligibility needs three classes; with an incomplete grant for one orientation it needs six, and six are reached [DN-TRAJ-92, DN-TRAJ-104]. Both are Lean, by the study [DN-TRAJ-96]. On a promised domain with one completed passage the orientation itself is a reversible permission [DN-TRAJ-91].",
+   "reason": "The thread has the criterion and the count of menus. It lacks the obstruction for a bare grant, the sharp number of classes, and the positive example that depends on the allowed future."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "So rising counts alone do not prove that a record lasts [ST-B044-024].",
+   "new": "So rising counts alone do not prove that a record lasts [ST-B044-024]. In one study of partitions that meet in pairs, each generation is only what the pairs of the last one produce, with a supplied permission to feed a reduced side back in [DN-TRAJ-120, DN-TRAJ-70]. Two systems with the same input shapes and first block counts then part: one reaches all 203 partitions of six labels, the other stops at 28 [DN-TRAJ-136, DN-TRAJ-72]. Keeping one record for one step turns the second into full generation; exactly one such delay works [DN-TRAJ-73].",
+   "reason": "The generation study is not in the thread. It is an exact finite case where equal first readings hide different futures, and where one kept record decides."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "In one device of d bits, the exact next state of an actor that is live at the origin costs at least d \u2212 1 in every least one-to-one labelling, and one labelling attains it [ST-B018-023].",
+   "new": "In one device of d bits, the exact next state of an actor that is live at the origin costs at least d \u2212 1 in every least one-to-one labelling, and one labelling attains it [ST-B018-023]. In the study of triples of charges (3.11, choice) the orientation of a triple, read from six raw probe columns, needs all six columns and costs two paid steps, not one [DN-TRAJ-124, DN-TRAJ-94, DN-TRAJ-101]. A grant for one orientation costs exactly one [DN-TRAJ-139]. With another menu of operations a turn-and-compare expression names the orientation directly [DN-TRAJ-94].",
+   "reason": "An exact small price that is written as build judgments in a program; it shows that the price belongs to the menu of readings."
+  },
+  {
+   "part": "B1",
+   "kind": "addition",
+   "old": "Two records combine by joining the first parts and adding the second: \"(P,T) + (Q,U) = (P \u2228 Q, T \u25b3 U).\" [ST-B017-036].",
+   "new": "Two records combine by joining the first parts and adding the second: \"(P,T) + (Q,U) = (P \u2228 Q, T \u25b3 U).\" [ST-B017-036]. One local relation presents this record at every finite size: the path x, y, z may be replaced by x, y, x, z; written, with one step in Lean [DN-TRAJ-82, DN-TRAJ-83, DN-TRAJ-89]. When two records with known first parts are joined and only the joined second part is shown, exactly d more bits recover the two second parts in the worst case; d counts the independent cycles in the graph that joins the two sets of blocks [DN-TRAJ-84, DN-TRAJ-121, DN-TRAJ-122].",
+   "reason": "The thread has the record and its rule of composition. It lacks the single relation that presents it and the exact loss on composition."
+  },
+  {
+   "part": "B1",
+   "kind": "addition",
+   "old": "Every reading into a system where repeating changes nothing sees only the OR part [T-joint-03].",
+   "new": "Every reading into a system where repeating changes nothing sees only the OR part [T-joint-03]. A second result of that study is for ordered pairs of partitions under visible moves: a merge that changes the public join, or its reverse [DN-TRAJ-123]. The complete invariant is the reduced pair [DN-TRAJ-85]. The space of ambiguities is not enough: at four labels six ordered pairs of matchings share join, meet and that space, and are six different classes [DN-TRAJ-86]. Written proofs [DN-TRAJ-87].",
+   "reason": "A complete invariant with a small counter-model against a natural weaker record; the identity and generation studies rest on it."
+  },
+  {
+   "part": "B1",
+   "kind": "addition",
+   "old": "Its strongest contribution, by that search: the rebuilding from the signed comparison [FX-B1-04].",
+   "new": "Its strongest contribution, by that search: the rebuilding from the signed comparison [FX-B1-04].\n- **One recovery with an error bound.** Six scores of copies of one record of four real numbers, under two supplied exchanges, agree for two records exactly when these are equal or opposite. The error S obeys 3D \u2264 S \u2264 6D, D being the product of the two squared distances; Lean [OB-TRAJ-2-023, DN-TRAJ-115, DN-TRAJ-116]. That six fixed scores are needed there is written [DN-TRAJ-114]. By the atlas of 3.14 the recovery was known; the sharp ratio stays [F-outside-047-034].",
+   "reason": "The thread names this result only in the list of claims to narrow. Its content, its Lean status and its limits were missing; the caveat of the atlas stays beside it."
+  },
+  {
+   "part": "B4",
+   "kind": "addition",
+   "old": "The study calls the entry of the table \"a proposed observable with a specified access requirement\" [RS-B4-09].",
+   "new": "The study calls the entry of the table \"a proposed observable with a specified access requirement\" [RS-B4-09]. The table does not give the order. With ordered rows kept as anonymous tokens, the two rows of an unequal pair can swap independently: one open bit for each such pair [DN-TRAJ-76, DN-TRAJ-77]. In the program of the study seven readings recover the unordered class and not the ordered pair, and one orientation bit repairs it [DN-TRAJ-81]. The reconstruction itself is a written proof [DN-TRAJ-80].",
+   "reason": "The exact remainder of the reconstruction: what the table cannot fix, and its least repair, with the program that states it."
+  },
+  {
+   "part": "B4",
+   "kind": "addition",
+   "old": "Four results are packed as stand-alone Lean projects with stated scope: noisy parity, four-vertex cycles, Clifford transition bounds and two-port visibility [FX-B4-07, RS-B4-03].",
+   "new": "Four results are packed as stand-alone Lean projects with stated scope: noisy parity, four-vertex cycles, Clifford transition bounds and two-port visibility [FX-B4-07, RS-B4-03]. The noisy-parity files state the least shared randomness that makes the n signs independent (Wyner's common information): a lower convex envelope minus an entropy term; n \u2212 1 bits at the sharp relation; for n at least 3 a line, then the curve, with one tangent point [OB-TRAJ-1-001, OB-TRAJ-1-008, OB-TRAJ-1-009, OB-TRAJ-1-012]. The challenge file states the seven theorems with `sorry`, and the solution file closes them [DN-TRAJ-32, OB-TRAJ-1-016].",
+   "reason": "The thread names the project and not what it states. The note of 23 December calls these files the formal antecedent of the trajectory study."
+  },
+  {
+   "part": "B4",
+   "kind": "addition",
+   "old": "For the four-vertex cycle the project gives a cost \"between 9 and 15\" [RS-B4-02]; a text of 20 December gives 9 to 14 (3.10) [ST-R018-007].",
+   "new": "For the four-vertex cycle the project gives a cost \"between 9 and 15\" [RS-B4-02]; a text of 20 December gives 9 to 14 (3.10) [ST-R018-007]. One study that was unfinished at the seal of 21 December left a numeric script on weak signals over the groups C4 and V4: at signal 10^-6 an exact lower bound for C4 exceeds an upper bound for V4; the log does not name the quantity [DN-TRAJ-24, DN-TRAJ-26, DN-TRAJ-29]. A note of 23 December reran the script with the same output byte for byte: replayed by the recovery session, by its account [DN-TRAJ-06]. That replays finite checks only [DN-TRAJ-06].",
+   "reason": "The one thing that the recovery session replayed by itself in this note. The thread should say what was replayed and what was not."
+  }
+ ],
+ "digests": [
+  {
+   "note": "drive-live-20261223/RESEARCH-TRAJECTORY-AND-RECURSIVE-CONTACT.md",
+   "drive_time_utc": "2026-12-23 02:52",
+   "text": "RESEARCH-TRAJECTORY-AND-RECURSIVE-CONTACT.md, 23 December, 02:52 UTC. Title: \"The missing link: from information to lawful contact, and from contact to future recovery\" [T-traj-01]. It selects 55 files of the repository sealed on 21 December: 27 Lean files, no `.obl` program [DN-TRAJ-22, DN-TRAJ-01]. Results, in its order. Ten literature searches and one numeric check on two groups [DN-TRAJ-04, DN-TRAJ-07]. Contact: exactly n \u2212 2 response channels; two preparations for a trigger [DN-TRAJ-09, DN-TRAJ-10]. Composition: a frozen successor counts acceptances; at a symmetric fork a kept edge selects and is renewed [DN-TRAJ-11, T-traj-08]. Force: one dynamics, different duties under different questions [DN-TRAJ-13]. Then generation, identity, joint retention, the frame query, the shared prices 2, 5, 12, 22 [DN-TRAJ-14, DN-TRAJ-15, DN-TRAJ-16, DN-TRAJ-17]. Six scores recover a record up to sign [DN-TRAJ-18]. It replayed one thing by itself: the numeric script, byte for byte [DN-TRAJ-06]. Limits: no other content verified, no fresh Lean build, no recording gap closed [DN-TRAJ-03, DN-TRAJ-08, DN-TRAJ-21]. For the open point it changes nothing: menus, questions and tickets are supplied [DN-TRAJ-13], and \"No general endogenous selection law, all-size efficient SAT solver, P vs NP settlement, or physical dynamics follows.\" [T-traj-04]."
+  },
+  {
+   "note": "drive-live-20261223/Codex-Obelisk-trajectory-and-recursive-contact-20261223.zip!README.md",
+   "drive_time_utc": "2026-12-23 02:52 (the time of the archive that holds it)",
+   "text": "README.md, the second note, inside the archive of the trajectory note (Drive time of the archive: 23 December, 02:52 UTC). It selects nothing by itself. It gives the reading order: the note, the coverage file, the crosswalk of the source map, the receipts [DN-TRAJ-135]. It says that the folder `exact/` holds the archived bytes and that reconstructed analysis is kept apart from exact source [DN-TRAJ-135, DN-TRAJ-21]. It replays nothing; it reports that the replay output matched the archived check log [DN-TRAJ-21]. Limits: no recording gap is closed, and the master of version 11 is not changed [DN-TRAJ-21]. It changes nothing for the open point of section 1."
+  }
+ ],
+ "obl_rows": [
+  "| For noisy parity on n signs the least shared randomness is a convex envelope minus an entropy term; n \u2212 1 bits at the sharp relation | 2-core-and-proofs/20261222-repo-obelisk-palomar/parity-wyner | no `.obl` program; seven Lean files | none | `wyner_eq`, `wyner_one`, `wyner_explicit_unique`, `finite_attainment`, `kappa_div_tendsto` in ParityWyner.lean and ParityWynerTangent.lean, restated in Solution.lean | Lean: Challenge.lean states seven theorems with `sorry` and Solution.lean closes them; the note claims no fresh build; the numbers of the note's part 1 are in a script log, not in these files | [OB-TRAJ-1-008, DN-TRAJ-134, OB-TRAJ-1-012, OB-TRAJ-1-014, OB-TRAJ-1-013, DN-TRAJ-32, DN-TRAJ-08] |",
+  "| Equal readings with equal symmetric parts, and a rank-one difference along a direction with three non-zero entries, fix the pair law; one draw cannot beat the reference both ways | 3-studies/exchange-and-witnesses/contact-29199 | no `.obl` program; Probe.lean | none | `kill`, `decoder`, `one_copy`, `trigger`, `excess` | Lean for these five steps; the dimension theorem, the count n \u2212 2 and the gate law are written proofs | [OB-TRAJ-1-034, OB-TRAJ-1-035, OB-TRAJ-1-036, DN-TRAJ-41, DN-TRAJ-40] |",
+  "| At a symmetric fork the sender is fixed by readiness, a common pulse and a kept mark; no two of the three readings are enough; one paid step | 3-studies/exchange-and-witnesses/compose-contact-29199 | Fork.obl; Select.obl is the same text | on 8 cases: `covers` refuted for ready with pulse and for ready with mark, proved for all three; `build` refuted at 0 paid steps and proved at 1 | Fork.lean, a generated certificate with one theorem for each judgment | evaluator judgments with a Lean certificate; by the report a finite test program, with no general law of execution | [DN-TRAJ-56, OB-TRAJ-1-020, OB-TRAJ-1-021, OB-TRAJ-1-022, OB-TRAJ-1-023, T-fork-06] |",
+  "| Carrying out a contact needs the gate and readiness together: neither alone fixes it; one paid step | 3-studies/exchange-and-witnesses/compose-contact-29199 | Seam.obl | on 4 cases: `covers` refuted for the gate alone and for readiness alone, proved for both; `build` refuted at 0 and proved at 1 | Seam.lean, a generated certificate | evaluator judgments with a Lean certificate | [DN-TRAJ-57, OB-TRAJ-1-027, OB-TRAJ-1-028] |",
+  "| A deterministic step that freezes on rejection is that step iterated by the number of acceptances | 3-studies/exchange-and-witnesses/compose-contact-29199 | no `.obl` program; Compose.lean over V8Core.lean | none | `count`, `stable`, `future` | Lean, hand-written, for every successor and every list of inputs | [OB-TRAJ-1-017, OB-TRAJ-1-018, OB-TRAJ-1-019, DN-TRAJ-47, DN-TRAJ-140] |",
+  "| After either choice six sends bring the graph of eight back to the fork; the two snapshots before it are symmetric; the edge three sends back picks the sender | 3-studies/exchange-and-witnesses/compose-contact-29199 | Renew.obl: 2,560 reads and no judgment line | none in the program; by the report 56 directed candidates passed in compiled checks | Renewal.lean: `forkMenu`, 16 edge theorems and `lag0` to `lag2`, by kernel decision on three incoming histories | Lean for the listed graphs; the program is a compiled circuit with an outside host for history | [OB-TRAJ-1-025, OB-TRAJ-1-026, DN-TRAJ-58, DN-TRAJ-59, DN-TRAJ-131] |",
+  "| The record of the gate needs exactly five bits after the first trial (18 values) and eight after the second (154 levels) | 3-studies/exchange-and-witnesses/compose-contact-29199 | Keep.obl, Pair.obl, Admit.obl: circuits of reads | none: no judgment line in the three files; the counts stand in Join.md | none | reported; the counts stand in the report of the study | [DN-TRAJ-43, DN-TRAJ-44, DN-TRAJ-45] |",
+  "| The same five trajectories give opposed mandatory answers under two questions; the interaction does not fix which delay is mandatory | 3-studies/otherness/force-return-29199 | Ends.obl | 7 judgments proved and 1 refuted: `covers(sameInteraction, routeMust4)` is refuted | Probe.lean: `must_iff`, `forbidden_iff`, `all_tests`, general criteria | evaluator judgments; six Lean theorems on general implications | [DN-TRAJ-69, DN-TRAJ-63, OB-TRAJ-2-021, OB-TRAJ-2-022, DN-TRAJ-67] |",
+  "| Two candidates share one record value; one is mandatory and one forbidden; one bit from a counterfactual third step repairs it | 3-studies/otherness/force-return-29199 | Collision.obl; also Pulse.obl and Enact.obl | on 2 cases: at record 3296 the duty is free; `covers(shape, must)` refuted; `covers([shape, third], must)` proved | Probe.lean: `ambiguous`, equal readings with different answers give no decoder | evaluator judgments; nothing shows that the population computes the bit | [DN-TRAJ-68, DN-TRAJ-65, DN-TRAJ-66] |",
+  "| On 4,346 classes one demand gives one covering action in 1,300, two in 2, five in 2,477, none in 567 | 3-studies/otherness/force-return-29199 | Preserve.obl, 4,346 cases; Return.obl for two stricter questions | 10 `force` judgments proved: consistency checks, such as that mandatory and forbidden never hold together; no judgment states the four counts | Probe.lean: `must_iff`, `forbidden_iff` | the counts come from a census program; reported | [DN-TRAJ-125, DN-TRAJ-126, DN-TRAJ-61, DN-TRAJ-64] |",
+  "| Join and reduced side computed as path closure on the twelve ordered inputs of a six-point witness | 3-studies/exchange-and-witnesses/generate-29199 | Regrow.obl: 1,790 lines, 850 `change`, 12 cases | 1 judgment: the 30 input columns cover the output column s01 | Probe.lean: `preserveJoin`, `preserveSplit`, `cannotRefine`, `blind` | by the report the program is checked against a script and does not run the full saturation; the all-size proofs are written | [DN-TRAJ-132, DN-TRAJ-75, OB-TRAJ-2-015, OB-TRAJ-2-016, DN-TRAJ-74] |",
+  "| Seven readings recover the unordered class and not the ordered pair; one orientation bit repairs it | 3-studies/exchange-and-witnesses/identity-29199 | Silent.obl: 21 cases, 7 `change` | `covers` proved for the orbit, refuted for the ordered pair, proved for the ordered pair with one orientation bit | Probe.lean: `recognize`, `noOrientation`, `inOne`, `side`, `bool_instance` | evaluator judgments with labels supplied from outside; the reconstruction is a written proof | [DN-TRAJ-81, DN-TRAJ-80, OB-TRAJ-2-017, OB-TRAJ-2-018] |",
+  "| Retention readings and parity readings do not recover each other; two parity cuts recover the third | 3-studies/exchange-and-witnesses/joint-29199 | Cuts.obl: 27 cases, 9 `change` | 2 `covers` refuted, 1 proved | Probe.lean: `only_two`, `no_bit`, `replacement`, `complete`, `two_laws`, `triangle_or`, `triangle_xor` | evaluator judgments; seven Lean declarations; the all-size graph arguments are written | [DN-TRAJ-88, OB-TRAJ-2-019, OB-TRAJ-2-020, DN-TRAJ-89, DN-TRAJ-87] |",
+  "| Three banks of readings on the 18 triples give 3, 9 and 18 classes; only the bank with both axes fixes the orientation | 3-studies/exchange-and-witnesses/frame-query-01a290db | obl/Anchors.obl | 3 `compile` proved (3, 9, 18); `covers` of the orientation refuted twice and proved once; `derive` refuted from 5 reads and proved from 6 | proof/Anchors.lean, a generated certificate, `j_0` to `j_7` | evaluator judgments with a Lean certificate | [DN-TRAJ-98, OB-TRAJ-1-045, OB-TRAJ-1-046, OB-TRAJ-1-047, OB-TRAJ-1-048, OB-TRAJ-1-049] |",
+  "| The grant, eligible and of one orientation, is derived with the orientation and not from incident readings; one paid step; 3, 4, 6 classes; the grant alone is not reusable | 3-studies/exchange-and-witnesses/frame-query-01a290db | obl/Crossing.obl, 21 judgments | `derive` proved with the orientation and refuted without it; `build` proved at 1 and refuted at 0; `compile` gives 3, 4 and 6; `reuse` refuted for the grant | proof/Crossing.lean, generated; proof/Probe.lean: `criterion`, `sharp`, `attained` | evaluator judgments with a Lean certificate; Probe.lean by its own check | [DN-TRAJ-99, DN-TRAJ-100, OB-TRAJ-2-001, OB-TRAJ-2-002, OB-TRAJ-2-003, OB-TRAJ-2-011, DN-TRAJ-104] |",
+  "| A record stable under both crossings misses the orientation exactly when a frame turn fixes it everywhere; a stable yes-or-no record that refuses neutral-middle cases is always no | 3-studies/exchange-and-witnesses/frame-query-01a290db | obl/banks, 64 files with 4,096 orientation judgments | each bank judgment is one test case of one menu | proof/Probe.lean: `dichotomy`, `bare`, for every record type | Lean, 23 theorems by the study; the 4,096 rows are test cases, not general proofs | [OB-TRAJ-2-009, OB-TRAJ-2-010, DN-TRAJ-96, DN-TRAJ-97] |",
+  "| For one grant the record through depths 0 to 4 does not fix the orientation, and the record through depth 5 does | 3-studies/exchange-and-witnesses/frame-query-01a290db | obl/Depth.obl, 9 judgments | `covers` of the orientation refuted for through0 to through4 and proved for through5 | proof/Depth.lean, generated | evaluator judgments with a Lean certificate; the future columns are typed-in lists, checked by a separate script by the study | [DN-TRAJ-102, OB-TRAJ-2-005, OB-TRAJ-2-006, DN-TRAJ-95] |",
+  "| On the 12 eligible contacts, with the passage 010 as the only future, the permission is free, reusable and reversible, with two classes | 3-studies/exchange-and-witnesses/frame-query-01a290db | obl/Live.obl, 10 judgments | `force` gives free; `reuse` proved for both sides; `reversible` proved; `compile` gives 2 | proof/Live.lean, generated | evaluator judgments with a Lean certificate | [DN-TRAJ-103, OB-TRAJ-2-007, OB-TRAJ-2-008, DN-TRAJ-91] |",
+  "| From six raw probe columns one paid step does not build the orientation; one paid step builds a grant for one orientation | 3-studies/exchange-and-witnesses/frame-query-01a290db | obl/Cost.obl, 14 judgments | `build` of the orientation refuted at 1; `build` of the rare grant refuted at 0 and proved at 1 | none: no certificate for this program in the folder proof | evaluator judgments, with a separate enumeration by the study; the least count of two is the report's | [DN-TRAJ-101, DN-TRAJ-139, DN-TRAJ-94] |",
+  "| The gap against a held reference pair is free over 72 cases, flips when only the target changes frame, and is zero for the contact's own pair | 3-studies/exchange-and-witnesses/frame-query-01a290db | obl/Relative.obl, 9 judgments | 9 `force` judgments proved: free; forced 1 under reversal; forced 0 for the own pair; forced 0 and 1 for each frame turn | proof/Relative.lean, generated | evaluator judgments with a Lean certificate | [DN-TRAJ-138, DN-TRAJ-137, OB-TRAJ-2-012, OB-TRAJ-2-013, OB-TRAJ-2-014] |",
+  "| The wires that can be built are the least set closed under free sums and paid products inside the final space; one run builds a list of targets together | 3-studies/exchange-and-witnesses/cycle-reuse-01a29159 | no `.obl` program; Inside.lean, Six.lean | none | `least`, `sound`, `extend`, `simultaneous`; `keep`, the six-point step on 4,096 inputs | Lean for the closure and one step; the dimension count, the prices 2, 5, 12, 22 and the growth bound are written proofs | [OB-TRAJ-1-038, OB-TRAJ-1-039, OB-TRAJ-1-040, DN-TRAJ-107, ST-B014-024] |",
+  "| For an inductive class of circuits with s products on n inputs, 2 to the power n \u2212 s divides every Walsh sum; a witness then bounds s from below | 3-studies/exchange-and-witnesses/cycle-reuse-01a29159 | no `.obl` program; Suffix.lean | none | `xorAndDag_walsh_two_adic_dvd`, `xorAndDag_walsh_lb`, `from_one_projection`, all about the inductive `DagBound` | Lean; the header speaks of every circuit, and the study says that the conversion from concrete circuits is not proved | [OB-TRAJ-1-041, OB-TRAJ-1-042, OB-TRAJ-1-043, DN-TRAJ-109, DN-TRAJ-128, DN-TRAJ-108] |",
+  "| Six scores of one record of four real numbers agree for two records exactly when the records are equal or opposite; the error lies between 3D and 6D | 4-outside-problems/20261222-repo-obelisk-research-20261220/sources/local/ArkenOS/obelisk-v7-ship/palomar/.work/whole-corpus | no `.obl` program; SixReadings.lean | none | `certificate`, `lower`, `upper`, `complete`, `decoder` | Lean for these; that both constants are reached, depth three and six scores needed are written with finite checks; the file imports a module Scores that the readers did not find; the recovery was known, by an atlas of 21 December | [OB-TRAJ-2-024, DN-TRAJ-115, DN-TRAJ-116, OB-TRAJ-2-023, DN-TRAJ-117, DN-TRAJ-114, F-outside-047-034] |"
+ ],
+ "bearing_on_main_statement": "Nothing in the note, in its second note or in the programs and Lean files contradicts the main statement. The note supports it in its own words. It says that the action menu, the question and the budget of the force study are supplied [DN-TRAJ-13]; that the tickets of the gate are supplied and not made by the syntax [DN-TRAJ-11]; that the frame result depends on the allowed future menu [DN-TRAJ-16]; and it closes: \"No general endogenous selection law, all-size efficient SAT solver, P vs NP settlement, or physical dynamics follows.\" [T-traj-04]. The studies say the same of their own parts: the contact gate has its connection, reference, timing and rule supplied [DN-TRAJ-37]; the generation study adds a permission that the composition law does not give [DN-TRAJ-70]; the force study finds no unique duty without a question [DN-TRAJ-63]. Two sentences of the note come closest to a wider claim, and neither is one. First, note line 17: \"The subsequent six sends regenerate that mark, yielding a repeatable selection mechanism.\" [T-traj-08]. This is one graph of eight participants with a supplied pulse; the study calls it a finite test program with no general law of execution [T-fork-06]. Second, note line 37: \"Put the exact results in order of logical dependence, not fabricated native turn adjacency\" [T-traj-02]. The note gives an order and proves no dependence. The thread must not turn that order into one result following from another. The sources themselves hold one exact join between two of the studies: with the pulse taken from the gate of the contact study, repeat minus switch at the fork equals minus a multiple of the squared hidden difference [DN-TRAJ-52]. What bears on the short form and the tables of section 1, which I did not rewrite. (1) Short form, the contracts differ: the sentence on 55 files sealed on 21 December is right, but its ids T-traj-02 and T-traj-03 do not hold the count or the seal; DN-TRAJ-22 and DN-TRAJ-01 do. The order of the note also has a sixth item, the overnight results, which are not in the 55 files and which the note keeps as later recorded claims [DN-TRAJ-20]. (2) Row 12 is right. It could say that the old edge is the one from three sends back and that three is the least lookback for graph snapshots [DN-TRAJ-51]. (3) Row 18 is right. Its quoted sentence is the note's wording; the study's own is that no unique obligation is derived without a question [DN-TRAJ-63]. (4) Row 19, access: the contact study is one more exact case in a linear-access model, recovery exactly when the responses miss at most one direction and their products span all bins [DN-TRAJ-33]. (5) Row 10: the study behind the shared products gives an exact price for a set of outputs, by written proofs, and says that no scalar separation follows [ST-B014-022]. The Lean files against the note. The note names Lean files beside results without saying what each file covers. The seven parity files state the common information of noisy parity; they do not state the comparison of the groups C4 and V4 or any number of the log [OB-TRAJ-1-008, DN-TRAJ-26]. The contact file covers five small steps, not the dimension theorem or the count n \u2212 2 [DN-TRAJ-40]. The four counts of the force study and the widths 18 and 154 of the gate are in no Lean statement and in no judgment of a program [DN-TRAJ-125, DN-TRAJ-43]. Suffix.lean, listed under the cost theorem, is another result, and its link to concrete circuits is not proved [DN-TRAJ-108]. The six-readings file states the bounds and the equivalence, not that the constants are reached [DN-TRAJ-115, DN-TRAJ-116]. One thing the note leaves out: an atlas of 21 December counts the six-readings recovery as known [F-outside-047-034].",
+ "evidence_records": 140,
+ "evidence_all_exact": true,
+ "contradictions": [],
+ "not_done": "Nothing was run and no proof was rebuilt. Both cards were there. Not read: the two source maps of the archive (4.0 MB and 4.9 MB), SHA256SUMS.txt, SOURCE-RECEIPTS.json past its first record; in the trajectory folder the scripts other than verify.py and the logs citations.log, controls.log and queries.log. Lean files: I read SixReadings.lean, Compose.lean and Renewal.lean in full and the contact Probe.lean nearly in full; of the other Lean files only the theorem lines, with the readers' cards for the rest; V8Core.lean only at one line. Programs: I read Fork.obl, Seam.obl and Collision.obl in full and the judgment lines of the others; the long columns of Preserve.obl, Return.obl, Regrow.obl, Contact.obl, Renew.obl, Pair.obl and the 64 banks were not read. The written theorem behind the numeric check on the groups C4 and V4 is not in the archive, and I did not search the collection for it; so I could not name the quantity that the two bounds are bounds of. Of the thread, in section 5 (C2) I read the long rows up to their first 3,000 characters; the index of 120 names is not in that part file. The changes to A1 that I describe under bearing are not given as replacements, by the rule of this run. The correction to C4 touches a sentence that also covers the archive of the proof-bank note; the package BANK may propose another change to the same sentence. Nobody checked my choice of what to add; the kinds of the 55 files (27 Lean, 12 texts, 9 scripts, 6 logs, one source map) are my own count of the unpacked archive."
+}

@@ -1,0 +1,44 @@
+[
+ {
+  "package": "SPINE",
+  "index": 4,
+  "part": "B5.md",
+  "kind": "correction",
+  "reason": "Wrong object: the exponent 1/3 and the order 2^\u2212m belong to the static count of compatible completions (the cited record says static), not to the random turn. The note keeps the two apart.",
+  "checker": "fix",
+  "checker_reason": "The correction is right: the exponent 1/3 and the order 2^\u2212m belong to the static count (Beal arc, lines 147 and 160), the 7:43 AM proof to the random turn with drawn lengths (BD-G6-17). One phrase stays unclear: \"the leading coefficient\" does not say of what. By BD-G6-17 it is the coefficient of m\u00b2 in the exponent: minus log2 of the distance is m\u00b2/2 plus a term of order m log m.",
+  "merged_by_hand": "the same correction as MAP 0; joined there",
+  "why": "left out by hand: the same correction as MAP 0; joined there"
+ },
+ {
+  "package": "TRAJ",
+  "index": 4,
+  "part": "C4",
+  "kind": "correction",
+  "reason": "Out of date for this package: the archive of the trajectory note was opened and read in this run. The same sentence also covers the archive of the proof-bank note; the package BANK may propose its own change to it.",
+  "merged_by_hand": "the session's own change to section 8 replaces this sentence and says that all the archives are read",
+  "why": "left out by hand: the session's own change to section 8 replaces this sentence and says that all the archives are read"
+ },
+ {
+  "package": "BANK",
+  "index": 2,
+  "part": "C4",
+  "kind": "correction",
+  "reason": "No longer true for the 1.4 MB archive: its 130 .obl programs and 19 Lean files were read by six readers in this run. The package of the other archive (about 1.3 MB) may change this same sentence; the two changes must be merged by hand.",
+  "checker": "fix",
+  "checker_reason": "Two faults. The numbers 130 and 19 are not in the cited records: DN-BANK-01 gives 131 distinct files (100 .obl, 17 Lean, 14 texts) and DN-BANK-02 gives 32 further paths that are copies; 130 and 19 count paths, copies included. And the mark **my check** is defined in A1.md line 13 as a line of tools/thread_math_check.py (70 lines); a comparison of files is not one of them. The byte comparison itsel",
+  "merged_by_hand": "the session's own change to section 8 replaces this sentence and says that all the archives are read",
+  "why": "left out by hand: the session's own change to section 8 replaces this sentence and says that all the archives are read"
+ },
+ {
+  "package": "RECUR",
+  "index": 1,
+  "part": "B2",
+  "kind": "addition",
+  "reason": "Part 1 of the note. The thread has no exact count for what a full table of later answers misses. Source: Joint.md, table of section 4 (lines 74 to 79); Joint.lean, theorem sharp (line 148).",
+  "checker": "fix",
+  "checker_reason": "'Replayed by the recovery session' has no scope, so it reads as a replay of the three counts for every d. The replay built all 6^d records over three final words for depths 1 to 5 only (27,990 tapes; note line 26 and the replay script read as text); the note says that the general proofs are not shown by testing. 'Tag' is not explained at its first use. The counts themselves are right against Joint",
+  "merged_by_hand": "the same correction as one of the BANK package, which is applied",
+  "why": "left out by hand: the same correction as one of the BANK package, which is applied"
+ }
+]

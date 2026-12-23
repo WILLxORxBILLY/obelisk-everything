@@ -20,8 +20,11 @@ for n, line in enumerate(body.split('\n'), 1):
 print('quoted strings of 12+ characters not found in a record cited on the same line:', len(loose))
 for l in loose: print('   line', l[0], '|', l[1])
 src = open(f'{S}/bw/t/THREAD-sources.md', encoding='utf8').read()
-open(OUT, 'w', encoding='utf8').write(body.rstrip() + '\n\n' + src)
+# from version 5 the table of sources is a file of its own: with it the thread passed 1 MB, and large files do not render well
+SRC_OUT = OUT.replace('THE-THREAD.md', 'THE-THREAD-SOURCES.md')
+open(SRC_OUT, 'w', encoding='utf8').write('# Sources of THE-THREAD.md\n\nAgent-written, 2026-12-23, second deep-pass session. For each id that `THE-THREAD.md` cites: the file, the line, the date and the exact words. A script checked every quoted passage word for word. A file label that starts with `drive-live-` names a file of the live Google Drive folder that is not in the repository.\n\n' + src)
+open(OUT, 'w', encoding='utf8').write(body.rstrip() + '\n\n## Sources\n\nThe table of sources is the file `THE-THREAD-SOURCES.md`, beside this file. It has one row for each id.\n')
 SL = re.compile(r'(?!x)x')   # the word list of the slur scan is not kept in the repo
-full = open(OUT, encoding='utf8').read()
-print('slur scan hits:', len(SL.findall(full)), '| bytes:', len(full.encode()), '| author-lens words in body:', len(re.findall(r'AI-written|user-typed|user side|AI side|user-side|AI answer|the AI\b', body)))
+full = open(OUT, encoding='utf8').read() + open(SRC_OUT, encoding='utf8').read()
+print('slur scan hits:', len(SL.findall(full)), '| bytes of the thread:', os.path.getsize(OUT), 'of its sources:', os.path.getsize(SRC_OUT), '| author-lens words in body:', len(re.findall(r'AI-written|user-typed|user side|AI side|user-side|AI answer|the AI\b', body)))
 sys.exit(r.returncode)

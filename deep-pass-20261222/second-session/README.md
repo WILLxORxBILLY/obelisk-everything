@@ -8,10 +8,13 @@ Billy pointed this session at the running deep-pass session (branch `claude/mode
 
 | File | What it is |
 |---|---|
-| `THE-THREAD.md` | **Start with this file.** Version 4. The whole work threaded by its logic. It rests on the record's own foundational statement of 18 December, with its five roles and its stated frontier. 19 rows: each is one question, with the collision that the record found and the least repair, under its own contract. Eleven bridges between rows. What the Obelisk algorithm is. The named list of 20 December. The gaps. What the earlier versions had wrong |
+| `THE-THREAD.md` | **Start with this file.** Version 5: the live Google Drive folder is folded in (the notes of 22 and 23 December, step 3.17) and the program files that those notes name (step 3.18). Its table of sources is now the file `THE-THREAD-SOURCES.md`. The whole work threaded by its logic. It rests on the record's own foundational statement of 18 December, with its five roles and its stated frontier. 19 rows: each is one question, with the collision that the record found and the least repair, under its own contract. Eleven bridges between rows. What the Obelisk algorithm is. The named list of 20 December. The gaps. What the earlier versions had wrong |
+| `PROGRAMS.md` | What the program files (`.obl`) and Lean files state, against what the reports say: one table by study and one table result by result, for the studies that the Drive notes name |
+| `studies/programs/` | Cards of a full read of the program files of the collection (108 reading lists) and of the Lean files that the Drive notes name. Every quote exact by script |
+| `review/drive-fold-v5/` | How the Drive notes went into version 5: for each note the writer's exact changes, the checker's report, what was applied, and the last check |
 | `studies/` | The full read of the 735 study folders and of the research repository of 20 December: one card for each study, a summary for each family in the order of its logic, and every quote checked |
 | `NAMED-TOPICS.md` | 120 topics that the record names, from "five velocities" to "Wilson loops". For each: what it is in this work, its newest text, its status, and what joins it to the rest of the work |
-| `tools/thread_math_check.py` | My own check of the mathematics that the thread states: 70 lines, all pass. Most lines restate results that the record already has. It uses no code from the collection |
+| `tools/thread_math_check.py` | My own check of the mathematics that the thread states: 76 lines, all pass. Most lines restate results that the record already has. It uses no code from the collection |
 | `review/thread-check/` | Five independent readers tried to refute version 1 of the thread: 83 faults, each with a fix. Version 2 is the rewrite |
 | `review/thread-check-v3/` | Five more readers tried to refute version 3: 103 faults. The worst: it said that the parts form one run |
 | `review/thread-fix-v4/` | Eight agents corrected sections 3 and 5 from those faults, each fix checked against the source file; a second agent checked each corrected part |
@@ -20,7 +23,7 @@ Billy pointed this session at the running deep-pass session (branch `claude/mode
 | `review/link-cards/`, `review/named-topics/`, `review/thread-evidence/` | What the thread is built on: 16 cards on the bodies of work, 6 tables of topics, and the records copied by the orchestrating agent. 1,546 quotes, all checked by script |
 | `ALGORITHM-LATEST-FIRST.md` | The dated record of the name "Obelisk algorithm", newest first, with a source for every statement. Its position ("A joined reading") is replaced by `THE-THREAD.md` |
 | `review/joined-reading/` | How that position was built and tested: a first draft of ten claims, two independent builds, five refuters, one critic, three fact-checkers |
-| `drive-live-20261223/` | Nine more files and eight parts of a large archive that reached the live Drive after the first check. What is in them |
+| `drive-live-20261223/` | Everything that reached the live Drive after the first check, to 23 December 20:53 UTC: the notes, the archives, every member compared with the repo by checksum, the contents of the 11 GB archive, and the recovery's map of sources against the repo |
 | `coverage/NAME-SEARCH.md` | A search of every file for the name "Obelisk algorithm". It starts on 2026-12-12 |
 | `review/are-you-sure/` | The second check. Billy asked "You sure?". Three more agents tried to disprove the summary and version 1 of the account. No wrong quote or date. Ten statements overstated, twelve short of context, one wrong. |
 | `overnight-sessions/` | A second read of the newest material: the 99 source reports of the overnight sessions of 2026-12-21. 13 readers, 677 checked claims. No report defines the algorithm or lists its steps |

@@ -1,0 +1,313 @@
+{
+ "package": "WITN",
+ "notes_read_in_full": [
+  "WITNESS-TO-AUTONOMY-AND-COST.md"
+ ],
+ "note_parts": [
+  {
+   "note": "WITNESS-TO-AUTONOMY-AND-COST.md",
+   "part": "Custody (head of the note)",
+   "result": "The note selects 194 file paths: 15 Lean files, 175 .obl programs and four reports. 153 are byte-distinct files; 41 are aliases with the same bytes [DN-WITN-02, DN-WITN-01].",
+   "model_and_conditions": "No mathematics. A statement of what was fetched and how it was checked.",
+   "sources": "The research repository of 20 December; receipts and a cross-walk in the archive (not read here).",
+   "replayed_or_reported": "Checksums compared by the recovery session, by its account [DN-WITN-01].",
+   "limit_stated": "Unmatched paths are not necessarily missing from the repository; 121 recording boundaries stay open [DN-WITN-03].",
+   "in_thread": "no",
+   "thread_place": "Section 8 (C4) has the count 121 for version 11 and says that two archives of 23 December were not opened; it does not have this archive."
+  },
+  {
+   "note": "WITNESS-TO-AUTONOMY-AND-COST.md",
+   "part": "1. A relation changes who can act (Witness): the seven sends",
+   "result": "Under one local degree rule seven sends follow, each the only legal one. The seven older points have the same graph at steps 0 and 3, yet at step 3 only the added point H can send. H was the one lower common neighbour at the earlier send by E [DN-WITN-04, DN-WITN-05, ST-B017-001].",
+   "model_and_conditions": "A graph of ten points: seven older, three added [DN-WITN-26]. The rule and its execution are supplied [FX-B3-05]. Simple undirected graphs; the sender toggles the links of the receiver.",
+   "sources": "witness-29078/Read.md; Relay.lean (step0 to step6, indist) [OB-WITN-1-007, OB-WITN-1-008].",
+   "replayed_or_reported": "Replayed by the recovery session by itself: every ordered pair, every next graph, the return to graph 3 [DN-WITN-05]. Lean status reported, not replayed [DN-WITN-22].",
+   "limit_stated": "A supplied law; no claim about every physical system [DN-WITN-07].",
+   "in_thread": "partly",
+   "thread_place": "Step 3.11 (B3), bullet *Exactly one legal send*: the rule, the takeover and the loss of permission were there; the return of the seven older points and the status were not. Additions 1 and 6."
+  },
+  {
+   "note": "WITNESS-TO-AUTONOMY-AND-COST.md",
+   "part": "1. Witness: the census",
+   "result": "With one, two and three added points the census has 128, 16,512 and 2,862,080 enumerated graphs; an added point takes over at once in 0, 0 and 23. Three added points are the least for this prefix and an immediate takeover [DN-WITN-27].",
+   "model_and_conditions": "The older graph is fixed; every attachment and every inner link of the added points is tried; the prefix of senders G, E, F is kept [DN-WITN-27].",
+   "sources": "witness-29078/Read.md (census.cpp and counts are named there; not in the archive).",
+   "replayed_or_reported": "Replayed by the recovery session in its own C++ program, with the same counts [DN-WITN-06].",
+   "limit_stated": "Least only for this older graph, this prefix and an immediate takeover; two are enough for some delayed takeovers [DN-WITN-07, DN-WITN-27].",
+   "in_thread": "no",
+   "thread_place": "Step 3.11 (B3). Addition 2."
+  },
+  {
+   "note": "WITNESS-TO-AUTONOMY-AND-COST.md",
+   "part": "1. Witness: readout against return",
+   "result": "Equal pair returns fix the deleted positions only up to an orthogonal binary change. Up to width three that is a renaming; at width four it need not be, and the two cases can have different senders. Every triple parity added fixes the positions up to renaming [DN-WITN-08, DN-WITN-29, DN-WITN-30, DN-WITN-31].",
+   "model_and_conditions": "Binary field; the returns are U = BBᵀ for the incidence B of survivors to deleted positions; B has full column rank and least width [DN-WITN-28, DN-WITN-29].",
+   "sources": "witness-29078/Read.md.",
+   "replayed_or_reported": "Reported only. The triple reconstruction is a written argument and was not replayed [DN-WITN-09].",
+   "limit_stated": "Depends on full column rank [DN-WITN-31].",
+   "in_thread": "no",
+   "thread_place": "Step 3.8 (B1), *What single readings miss*. Addition 13."
+  },
+  {
+   "note": "WITNESS-TO-AUTONOMY-AND-COST.md",
+   "part": "1. Witness: no separate table of returns",
+   "result": "An encoding on the cut H, I, J folds the three departed points into the seven survivors. It is injective on all 256 settings of eight links of D. H may send exactly when hj = 1, which on the survivors is one paid step on two links [DN-WITN-33, DN-WITN-34, OB-WITN-1-030].",
+   "model_and_conditions": "All links outside D, and AD, are fixed; eight links of D vary [DN-WITN-10]. The encoding is a new construction of the study; a decoder with fixed positions [DN-WITN-32].",
+   "sources": "witness-29078/Read.md; Trace.obl with Trace.lean (same bytes as FinalTrace.lean); Local.obl with Local.lean [OB-WITN-1-026, OB-WITN-1-011].",
+   "replayed_or_reported": "Replayed by the recovery session: 256 different surviving graphs, 64 where H may send [DN-WITN-10].",
+   "limit_stated": "An injective encoding on that family; not a general theorem on memory [DN-WITN-10]. Qualification need not mean a unique sender outside the run [DN-WITN-34].",
+   "in_thread": "no",
+   "thread_place": "Step 3.9 (B2), *Memory needs no store of its own*. Addition 7."
+  },
+  {
+   "note": "WITNESS-TO-AUTONOMY-AND-COST.md",
+   "part": "1. Witness: the three-bit code and the compiler",
+   "result": "Three bits of the graph step by sums and one shared product through five codes. Senders repeat with period two and the graph with period four. No finite autonomous permutation with a fixed readout reproduces the transient for ever [ST-B017-002, DN-WITN-39, DN-WITN-40, DN-WITN-11].",
+   "model_and_conditions": "The seven steps that occur under the supplied rule. A cut, an encoding, port bindings, the contact law and execution are assumed; a host compiles from examples [ST-B017-003].",
+   "sources": "witness-29078/Read.md; Compile.obl, Shared.obl; Carry.lean (succession, twoLaps, erased) [OB-WITN-1-018, OB-WITN-1-029, OB-WITN-1-009, OB-WITN-1-010].",
+   "replayed_or_reported": "The seven code steps were replayed by the recovery session [DN-WITN-11]. Lean status reported.",
+   "limit_stated": "That the interactions build the compiler is not shown: it \"would require an additional result\" [ST-B017-004]. The note: a hidden distinction can carry later effects, \"without proving they originate a new actuator\" [DN-WITN-12].",
+   "in_thread": "no",
+   "thread_place": "Step 3.9 (B2), after the definition of state, and step 3.11 (B3), end of *Exactly one legal send*. Additions 8 and 3."
+  },
+  {
+   "note": "WITNESS-TO-AUTONOMY-AND-COST.md",
+   "part": "2. Exact output against choice among permitted outputs (Concord): the minima",
+   "result": "In the example of four profiles a static report needs 2 labels, memory fixed by the present profile needs exactly 4 under both turns, and memory of the history can use 3 overlapping sets. In the general family the minima are 2, n and n+1. A common permitted decision is not the whole table of permissions [DN-WITN-13, DN-WITN-44, ST-B111-011, DN-WITN-48, ST-B111-012].",
+   "model_and_conditions": "Two turns supplied from outside; a decision is due at the start and after every word; the permissions are a declared experiment [DN-WITN-43]. General family: n ≥ 3 movable worlds and n outputs, world j forbids only output j, one fixed world permits outputs 1 and 2, the letters give every permutation of the movable worlds [DN-WITN-54].",
+   "sources": "concord-29159/README.md; Policy.obl, History.obl, Hyperedge.obl, Permission.obl; Exact.lean (selection) [OB-WITN-1-085, OB-WITN-1-076, OB-WITN-1-067].",
+   "replayed_or_reported": "The force judgments of the local programs are among the 525 that the recovery session replayed; its replay file gives the scope for each path (not read here) [DN-WITN-21]. The minima themselves are reported.",
+   "limit_stated": "The family assumes a full permutation action [DN-WITN-55]. Three and four states both take two bits: a distinction of state counts [DN-WITN-48].",
+   "in_thread": "partly",
+   "thread_place": "Row 17 of table B (A1) has 2, n, n+1 and the cover. Steps 3.9 and 3.11 lacked the example, the unit and the price of the table of permissions. Additions 4 and 9."
+  },
+  {
+   "note": "WITNESS-TO-AUTONOMY-AND-COST.md",
+   "part": "2. Concord: the cover theorem",
+   "result": "A machine with a start memory, an update and an output gives a permitted output after every word exactly when sets of worlds exist, one for each memory value, that the start, the output and every turn respect. So an exact single answer admits a partition, and a shared legal choice can require a cover [DN-WITN-49, DN-WITN-50, DN-WITN-14].",
+   "model_and_conditions": "Total deterministic turns chosen from outside; dynamics that do not depend on the output; arbitrary types [DN-WITN-49, DN-WITN-51].",
+   "sources": "concord-29159/README.md; Cover.lean (reachCover) [OB-WITN-1-064].",
+   "replayed_or_reported": "Reported. No Lean was run by the recovery session [DN-WITN-22].",
+   "limit_stated": "Letters from outside and evolution independent of the output are assumptions; an act that can be refused also needs equal enabledness in each set [DN-WITN-14, DN-WITN-51].",
+   "in_thread": "no",
+   "thread_place": "Step 3.11 (B3), *Choice is the test*, and step 3.7 (B1). Additions 5 and 14. Row 17 names the cover without the theorem."
+  },
+  {
+   "note": "WITNESS-TO-AUTONOMY-AND-COST.md",
+   "part": "2. Concord: the answers on P against NP",
+   "result": "A bound for a vector of outputs does not pass to one answer unless every admissible circuit owes it. The m+n cost for graphs with two sides is a written argument with conditional Lean pieces. The results on observers bind observers, not every circuit. Nothing on P against NP is established [DN-WITN-15, DN-WITN-63, DN-WITN-64, DN-WITN-65].",
+   "model_and_conditions": "The model of each of the 29 answers is its own; the strict programs test finite outputs against supplied tables [DN-WITN-66].",
+   "sources": "concord-29159/Chain.md, Tracks.md, README.md; 73 programs in strict/ [DN-WITN-61].",
+   "replayed_or_reported": "The 168 force judgments of the strict group were replayed, with the same 33,492 output bits [DN-WITN-21]. The bounds are reported.",
+   "limit_stated": "No universal result and no efficient selector [DN-WITN-15]. The strict checks prove neither where a table comes from nor an optimum [DN-WITN-61].",
+   "in_thread": "partly",
+   "thread_place": "Step 3.10 (B2) has the open status and the m+n bound without its status. Additions 11 and 12."
+  },
+  {
+   "note": "WITNESS-TO-AUTONOMY-AND-COST.md",
+   "part": "2. Concord: the compiler audit",
+   "result": "A generated certificate turned a rejection at budget zero into one at budget one. A separate Lean file states the true budgets and that the emitted claim is false. The certificate writer was not changed [DN-WITN-16, ST-B111-014, OB-WITN-1-065, OB-WITN-1-066, DN-WITN-62].",
+   "model_and_conditions": "One target, the product xy, at width one, read from x and x XOR y [OB-WITN-1-082].",
+   "sources": "concord-29159/README.md; Orientation.obl, Orientation.cert.lean, Exact.lean [OB-WITN-1-068].",
+   "replayed_or_reported": "Reported. No Lean was run [DN-WITN-22].",
+   "limit_stated": "Not a compiler fix; the certificate is evidence of a failure, not a proof of the false statement [DN-WITN-16].",
+   "in_thread": "partly",
+   "thread_place": "Step 3.12 (B4), *A fault in the reference program*, and section 8 (C4) have the fault. Addition 15 gives what stays."
+  },
+  {
+   "note": "WITNESS-TO-AUTONOMY-AND-COST.md",
+   "part": "3. Infinite future classes against internally chosen motion: the oscillator",
+   "result": "An autonomous countdown on pairs (n, k) reaches every state (n, n). From it the first B comes at step n, and before that only A. So different diagonal states have different futures [DN-WITN-17, OB-WITN-1-001, OB-WITN-1-002, OB-WITN-1-003].",
+   "model_and_conditions": "A supplied law of transition on an unbounded state; no selector, random bit or time index from outside [DN-WITN-17, DN-WITN-72].",
+   "sources": "seed-return-29159/Oscillator.lean; the prose is in history-control-29159/README.md [DN-WITN-73].",
+   "replayed_or_reported": "Replayed by the recovery session: 100 checkpoints and all 4,950 pairs of first-B offsets [DN-WITN-17]. The Lean proof is reported.",
+   "limit_stated": "Not a proof that a finite machine or a physical system makes the law [DN-WITN-17].",
+   "in_thread": "partly",
+   "thread_place": "Section 5 (C2), row *a bounded seed*, names the study behind it; step 3.9 (B2) did not have the construction. Additions 10 and 16."
+  },
+  {
+   "note": "WITNESS-TO-AUTONOMY-AND-COST.md",
+   "part": "3. The join that the note draws",
+   "result": "The four-state schedule and the countdown are different tasks, and neither gives a general dynamics. Witness, cover and countdown each show a kept distinction under a different contract [DN-WITN-18, DN-WITN-19].",
+   "model_and_conditions": "A reading by the note, not a result.",
+   "sources": "The note itself.",
+   "replayed_or_reported": "Not a computation.",
+   "limit_stated": "It names the three contracts as different [DN-WITN-19].",
+   "in_thread": "yes",
+   "thread_place": "Section 1 (A1), *The contracts differ from part to part*. The note says the same of its three results; see bearing_on_main_statement."
+  },
+  {
+   "note": "WITNESS-TO-AUTONOMY-AND-COST.md",
+   "part": "4. Receiver verification and exact boundaries",
+   "result": "The recovery session checked 525 force judgments in 175 program paths with its own parser, among them the 168 of the strict group with 33,492 output bits. Eighteen force judgments and 168 other judgments were not replayed [DN-WITN-20, DN-WITN-21].",
+   "model_and_conditions": "Literal Boolean vectors; other read as XOR, change as AND, force over the attained fibre [DN-WITN-20].",
+   "sources": "The 175 .obl paths of the archive; the replay script and logs are the recovery session's own.",
+   "replayed_or_reported": "This part is the replay. Census, graph and countdown were replayed too [DN-WITN-22].",
+   "limit_stated": "No interpreter and no Lean was run; each kernel status stays the original report's [DN-WITN-22].",
+   "in_thread": "no",
+   "thread_place": "Step 3.10 (B2). Addition 11 has the count for the strict group."
+  },
+  {
+   "note": "WITNESS-TO-AUTONOMY-AND-COST.md",
+   "part": "5. Pre-incident Observatory acceptance comparisons",
+   "result": "A list of what earlier acceptance tests asked and what was checked since; 121 recording boundaries stay unresolved [DN-WITN-24].",
+   "model_and_conditions": "No mathematics.",
+   "sources": "Two pages and one file outside the collection, linked in the note; not opened.",
+   "replayed_or_reported": "Reported.",
+   "limit_stated": "No diagnosis of the Mac mini; a synthesis, not a replacement for verbatim recovery [DN-WITN-23, DN-WITN-25].",
+   "in_thread": "no",
+   "thread_place": "Section 8 (C4) has 121 open gaps for version 11 from another note. Nothing to add to the mathematics."
+  }
+ ],
+ "replacements": [
+  {
+   "part": "B3",
+   "kind": "addition",
+   "old": "The rule: A sends to B if they touch, B touches a point of degree one, and exactly one common neighbour has smaller degree than A [RS-B3-05].",
+   "new": "The rule: A sends to B if they touch, B touches a point of degree one, and exactly one common neighbour has smaller degree than A [RS-B3-05]. The graph is seven older points and three added ones, H, I and J [DN-WITN-26]. After three sends the seven older points have their first graph again, and now only H can send; H was the one lower common neighbour at the second send [ST-B017-001, OB-WITN-1-008]. Lean checks the seven sends, by the report, and the recovery session replayed them by itself, by its account [ST-B017-005, OB-WITN-1-007, DN-WITN-05].",
+   "reason": "Part 1 of the note, its main result. The thread had the takeover but not what makes it sharp: the seven older points have exactly the same graph at steps 0 and 3, and who can act differs. Relay.lean states it (indist)."
+  },
+  {
+   "part": "B3",
+   "kind": "addition",
+   "old": "The new sender then removes its own permission: \"The actual selector gives no credit for past participation.\" [RS-B3-04].",
+   "new": "The new sender then removes its own permission: \"The actual selector gives no credit for past participation.\" [RS-B3-04]. A census of the same study keeps the older graph and adds one, two or three points in every way: 128, 16,512 and 2,862,080 enumerated graphs; among those that keep the first three senders, an added point takes over at once in 0, 0 and 23 [DN-WITN-27]. So three are the least for this graph, this prefix and an immediate takeover: \"Two suffice for some delayed takeovers.\" [DN-WITN-27]. An executable check; replayed by the recovery session, by its account [ST-B017-005, DN-WITN-06].",
+   "reason": "Part 1 of the note: the census and its limit. Not in the thread."
+  },
+  {
+   "part": "B3",
+   "kind": "addition",
+   "old": "A reverse law fits the same configurations: \"The existing primitives do not choose between them.\" [T-main-32].",
+   "new": "A reverse law fits the same configurations: \"The existing primitives do not choose between them.\" [T-main-32]. The witness study states its own limit: it assumes a cut, an encoding, port bindings, the contact law and execution, and a host compiles the programs from examples [ST-B017-003]. \"Establishing that the interactions themselves construct that compiler would require an additional result.\" [ST-B017-004]. The note of 23 December that reads it draws the same line: \"invisible latent distinctions can carry future effects, without proving they originate a new actuator\" [DN-WITN-12].",
+   "reason": "Part 1 of the note: what is and is not shown about an autonomous compiler. This is the limit that bears on the open point, in the words of the source and of the note."
+  },
+  {
+   "part": "B3",
+   "kind": "addition",
+   "old": "\"For a record R and permission relation A, a uniform allowed choice exists exactly when each attained fibre has an action in the intersection of all its A(x).\" [T-choice-01].",
+   "new": "\"For a record R and permission relation A, a uniform allowed choice exists exactly when each attained fibre has an action in the intersection of all its A(x).\" [T-choice-01]. One study of 20 December has this equivalence as a Lean theorem for arbitrary types, with the axiom of choice, by its account [OB-WITN-1-067, DN-WITN-53]. Its example of four profiles prices the difference: the whole table of permissions costs exactly one paid step, and one legal choice costs none [DN-WITN-44, DN-WITN-45, OB-WITN-1-085, OB-WITN-1-086]. \"Pointwise existence allows a different choice for every hidden world.\" [DN-WITN-56].",
+   "reason": "Part 2 of the note: a common decision is not the whole table of permissions. Exact.lean (selection) and Policy.obl carry it; the thread cited another study for the criterion and had no price."
+  },
+  {
+   "part": "B3",
+   "kind": "addition",
+   "old": "A choice is also wider than the test on pairs: \"AB, AC, BC have pairwise agreements and no common choice.\" [T-live-01] (row 17 of section 1).",
+   "new": "A choice is also wider than the test on pairs: \"AB, AC, BC have pairwise agreements and no common choice.\" [T-live-01] (row 17 of section 1). Over all words of later turns the test is a cover; Lean, by a study of 20 December [DN-WITN-50]. The turns are total, come from outside and ignore the output [DN-WITN-49, DN-WITN-51]. A machine gives a permitted output after every word exactly when each memory value has a set of worlds such that each world lies in its start value's set, the output is permitted on the whole set, and each turn carries a set into the next value's set [DN-WITN-49, OB-WITN-1-064].",
+   "reason": "Part 2 of the note: the cover theorem (Cover.lean, reachCover). Row 17 names the cover; no step stated the theorem or its conditions."
+  },
+  {
+   "part": "B3",
+   "kind": "addition",
+   "old": "| 19 Dec | a study: the next step is a matching, forced only when it is unique | [ST-B074-020] |",
+   "new": "| 19 Dec | a study: the next step is a matching, forced only when it is unique | [ST-B074-020] |\n| 19 Dec | a study: when the seven older points of a graph return, an added former witness is the only legal sender, under a supplied degree law; that the interactions build the compiler \"would require an additional result\" | [ST-B017-004, ST-B017-001] |",
+   "reason": "The dated list of 3.11 had no row for the witness study, which the thread cites in the same step."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "\"Nothing that is deterministically recoverable from what is presently available needs to be separately retained.\" [T-mem-01].",
+   "new": "\"Nothing that is deterministically recoverable from what is presently available needs to be separately retained.\" [T-mem-01]. One study of 19 December shows it on a graph: three points leave, a fixed rule toggles links among the seven that stay, and over the 256 settings of eight links the surviving graphs all differ [DN-WITN-32, DN-WITN-33, DN-WITN-10]. Whether the departed witness may send is then one paid step on two surviving links; neither link alone decides it [DN-WITN-34, OB-WITN-1-030]. The note of 23 December limits it: \"an injective encoding on that family, not a general memory theorem\" [DN-WITN-10].",
+   "reason": "Part 1 of the note, *No separate return-table ledger*. Trace.obl carries the one paid step. Not in the thread."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "State is then the class of traces with the same futures [REG-D4h].",
+   "new": "State is then the class of traces with the same futures [REG-D4h]. A worked case of 19 December: on a run of seven sends under a supplied law, three bits of the graph fix the next three by sums and one product: \"No prior sender, step number or separate trace is read.\" [ST-B017-002]. The five codes that occur are exactly the classes of equal future senders; senders repeat with period two, the graph with period four [DN-WITN-39]. Lean for the recurrence, by the report; a host compiled it after the run [OB-WITN-1-009, ST-B017-005, DN-WITN-37, ST-B017-003].",
+   "reason": "Part 1 of the note: the reduced code, the two periods, and that the five codes are the classes of future senders (F22 for this observation). Carry.lean carries the recurrence. Not in the thread."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "That is for exact answers; with several acceptable answers a least record need not be unique [FX-B2-02].",
+   "new": "That is for exact answers; with several acceptable answers a least record need not be unique [FX-B2-02]. For a choice among permitted outputs under supplied turns the least memory is a least cover of the worlds; where memory must be a function of the present world, a partition [DN-WITN-50, DN-WITN-51]. In one example of four profiles and two turns: 2 states for one report, exactly 4 for memory fixed by the present profile, 3 for memory of the history [DN-WITN-44, ST-B111-011, DN-WITN-48]. \"Both three and four states take two fixed-width bits. This is a state-count distinction.\" [DN-WITN-48].",
+   "reason": "Part 2 of the note: an exact answer admits a partition, a shared legal choice can require a cover; the finite example 2, 4, 3 and its unit. Step 3.9 gave the table of futures as the least record and had no word on the cover."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "In one conditional construction, with numbers of unbounded range, one fixed bit needs memory without bound [ST-B013-025, ST-B013-026, FX-B2-05].",
+   "new": "In one conditional construction, with numbers of unbounded range, one fixed bit needs memory without bound [ST-B013-025, ST-B013-026, FX-B2-05]. A second construction needs no outside input (19 December): on pairs (n, k) a source emits B and moves to (n+1, n+1) when k is 0, and else emits A and lowers k [OB-WITN-1-001, DN-WITN-72]. Every (n, n) is reached and its first B comes after n steps, so no two such states share a future; Lean, by the study's account; 100 checkpoints replayed by the recovery session, by its account [OB-WITN-1-003, DN-WITN-85, OB-WITN-1-002, DN-WITN-73, DN-WITN-17]. The law and the unbounded state are supplied [DN-WITN-17].",
+   "reason": "Part 3 of the note: the oscillator of seed-return-29159. Its proof file was in no reading list and the thread did not have it."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "At bounded depth of one kind of mixing the same audit confirms bounds above every polynomial; only at unrestricted depth do its bounds stay linear [RS-B2-12, ST-B010-023].",
+   "new": "At bounded depth of one kind of mixing the same audit confirms bounds above every polynomial; only at unrestricted depth do its bounds stay linear [RS-B2-12, ST-B010-023]. One study of 20 December checks 73 programs of this line in a stricter way: \"Constant zero covers constant one. It therefore cannot test equality.\" [DN-WITN-61]. Each program forces the difference between its built output and a listed table to zero on every listed case; 33,492 output bits agree, replayed by the recovery session, by its account [DN-WITN-61, DN-WITN-21]. The same study says of its last four arguments, on observers: \"None forces a candidate circuit to use those observers.\" [DN-WITN-65].",
+   "reason": "Parts 2 and 4 of the note: the strict programs, what they check and what they do not. Not in the thread."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "More exact prices: for a graph on m vertices, n of them on an edge, one explicit function of 3m bits costs at least m + n paid steps, and exactly m + n when the graph has two sides with every edge between them [ST-B011-052].",
+   "new": "More exact prices: for a graph on m vertices, n of them on an edge, one explicit function of 3m bits costs at least m + n paid steps, and exactly m + n when the graph has two sides with every edge between them [ST-B011-052]. By a second study this is a written argument: \"Lean covers the conditional rank and averaging pieces. The graph sweep remains written mathematics.\" [DN-WITN-64]. One program builds the case of a matching of 24 edges with 96 paid steps and matches its listed table on 256 rows; such a check \"cannot establish a minimum over all circuits\" [OB-WITN-6-011, OB-WITN-6-013, DN-WITN-66].",
+   "reason": "Part 2 of the note gives the status of the m+n cost. The thread stated the bound with no status."
+  },
+  {
+   "part": "B1",
+   "kind": "addition",
+   "old": "A registry of limits carried from an older version adds: with no limit on the distribution, readings of one and two variables at a time are blind to structure among three [ST-R015-005].",
+   "new": "A registry of limits carried from an older version adds: with no limit on the distribution, readings of one and two variables at a time are blind to structure among three [ST-R015-005]. A study of 19 December has an exact case: delete positions of a graph and keep, for every two survivors, the parity of their common deleted neighbours [DN-WITN-28]. At the least width these pair parities fix the deleted columns up to an orthogonal binary change: a renaming up to width three, and at width four one that is none and changes who sends [DN-WITN-29, DN-WITN-30]. Adding every triple parity fixes them up to renaming, given full column rank; written only [DN-WITN-31, DN-WITN-09].",
+   "reason": "Part 1 of the note, *Readout versus return*. Not in the thread."
+  },
+  {
+   "part": "B1",
+   "kind": "addition",
+   "old": "The sets {0,1}, {1,2}, {0,2} meet two by two and share no answer [FX-B1-12].",
+   "new": "The sets {0,1}, {1,2}, {0,2} meet two by two and share no answer [FX-B1-12]. One study of 20 December counts the repair for such a choice when nothing happens later: the least number of report values is the least number of colours such that no colour class holds a set of cases with no common permitted answer [DN-WITN-52]. With one permitted answer for each case this is ordinary recovery [DN-WITN-52]. Under later turns, an act whose refusal can be seen also needs equal enabledness inside each set [DN-WITN-51].",
+   "reason": "Part 2 of the note and the README behind it: the least repair for a choice with no later turns, and the condition for partial operations. Step 3.7 had the collision of three and no count."
+  },
+  {
+   "part": "B4",
+   "kind": "addition",
+   "old": "For one refutation its certificate writer emits a statement that is false for AND, and Lean rejected it [ST-B115-015, ST-B111-014].",
+   "new": "For one refutation its certificate writer emits a statement that is false for AND, and Lean rejected it [ST-B115-015, ST-B111-014]. One of the two studies states the true budgets in a separate Lean file: no build with zero paid steps, one with one paid step, and the emitted claim false [OB-WITN-1-065, OB-WITN-1-066, DN-WITN-62]. \"No compiler edit was made.\" [DN-WITN-62]. A note of 23 December adds: \"The emitted certificate is evidence of a failure, not a proof of the false statement.\" [DN-WITN-16].",
+   "reason": "Part 2 of the note, *Compiler audit*. The thread had the fault and not that it stays unfixed, nor the file that states the true budgets."
+  },
+  {
+   "part": "C2",
+   "kind": "addition",
+   "old": "In a third study the seed supplies the rule of growth; the pairing does not force it [ST-B039-041]",
+   "new": "In a third study the seed supplies the rule of growth; the pairing does not force it [ST-B039-041]. Its source is a countdown whose states (n, n) all have different futures, so the first N of them need N memory values [OB-WITN-1-002, DN-WITN-74]. No finite deterministic autonomous machine alone gives a legal output for ever on that run, by a written proof, while a controller with supplied selectors needs two bits [ST-B039-039, ST-B039-041]",
+   "reason": "Part 3 of the note. The row named the study and not its result: a closed system needs memory without bound where a controller with supplied turns needs two bits."
+  }
+ ],
+ "digests": [
+  {
+   "note": "WITNESS-TO-AUTONOMY-AND-COST.md",
+   "drive_time_utc": "2026-12-23 18:19",
+   "text": "**`WITNESS-TO-AUTONOMY-AND-COST.md`** (23 December, 18:19 UTC). It selects 194 file paths: 15 Lean files, 175 `.obl` programs, four reports; 41 are aliases [DN-WITN-01]. Results, in its order. Under a supplied degree rule a former witness is the only sender when seven older points return; three added points are least for that prefix [DN-WITN-05, DN-WITN-07]. Pair returns fix deleted positions up to an orthogonal binary change; triple parities repair it [DN-WITN-08]. An encoding and a three-bit code replace a table of returns, on one family [DN-WITN-10, DN-WITN-11]. A choice among permitted outputs needs a cover; minima 2, n, n+1 [DN-WITN-13, DN-WITN-14]. Nothing on P against NP is established [DN-WITN-15]. A certificate fault stays unfixed [DN-WITN-16]. A countdown source has a different future at every diagonal state [DN-WITN-17]. Replayed by itself, by its account: 525 force judgments, the census, the seven sends, the code, 100 countdown checkpoints [DN-WITN-21, DN-WITN-22, DN-WITN-17]. Its limits: no interpreter or Lean ran; the triple argument is written; each law is supplied [DN-WITN-22, DN-WITN-09, DN-WITN-17]. It changes nothing for the open point: the results hold under different contracts and show no new actor [DN-WITN-19, DN-WITN-12]."
+  }
+ ],
+ "obl_rows": [
+  "| Under one degree rule seven sends are each the only legal one. The seven older points have one graph at steps 0 and 3; only at 3 can H send. | exchange-and-witnesses/witness-29078 | none judges it; `Act3.obl` builds H's send and judges nothing | none in `.obl` | `Relay.lean`: `step0` to `step6` (one legal sender, the exact next graph, step 6 back to graph 3) and `indist` | Lean, by the report; the compiler, census and encoding have executable checks only; the seven sends were replayed by the recovery session, by its account | [OB-WITN-1-007, OB-WITN-1-008, OB-WITN-1-014, ST-B017-005, DN-WITN-05] |",
+  "| In the full graph H may send exactly when the links HD and JD are both there: one paid step, and neither link alone decides it. | exchange-and-witnesses/witness-29078 | `Local.obl` | `refute covers(hd, qualifies)`, `refute covers(jd, qualifies)`, `refute build([hd, jd], [qualifies], 0)`, `prove build([hd, jd], [qualifies], 1)`: no single link fixes it, no free build, one paid step builds it | `Local.lean`: four generated theorems, one for each judgment | judged in the program, with a generated Lean certificate beside it; the report does not name this file | [OB-WITN-1-025, OB-WITN-1-026, OB-WITN-1-004, OB-WITN-1-005] |",
+  "| With the three added points folded into the seven survivors, whether H may send is read from two surviving links: from both, from neither alone, with one paid step. | exchange-and-witnesses/witness-29078 | `Trace.obl` | `prove derive([eg,be],target)`, `refute derive([eg],target)`, `refute derive([be],target)`, `refute build([eg,be],[target],0)`, `prove build([eg,be],[target],1)` | `Trace.lean`, the same bytes as `FinalTrace.lean`: `j_0_derive_proved`, `j_3_build0_refuted` | certificate checked, by the report; holds on these inputs, not outside the run | [OB-WITN-1-030, OB-WITN-1-011, OB-WITN-1-012, DN-WITN-34] |",
+  "| On the seven steps that occur, each of fourteen link flips is a formula in three bits of the graph; one shared product is enough for all. | exchange-and-witnesses/witness-29078 | `Compile.obl`; `Shared.obl` writes all fourteen with one `change` and judges nothing | fourteen `prove derive([rEG,rBC,rDG],t..)`: each flip can be derived from the three bits on the seven cases | none | executable check, by the report; made after the run by a host | [OB-WITN-1-018, OB-WITN-1-029, DN-WITN-35, DN-WITN-37, ST-B017-005] |",
+  "| Three bits step through five codes by sums and one product; the same masks applied twice cancel; a readout that never merges backwards still gives two codes one value. | exchange-and-witnesses/witness-29078 | none (`Shared.obl` holds the formulas) | none in `.obl` | `Carry.lean`: `succession`, `twoLaps`, `difference`, `erased` | Lean, by the report | [OB-WITN-1-009, OB-WITN-1-010, DN-WITN-41, DN-WITN-42, ST-B017-005] |",
+  "| In the example of four profiles the whole table of permissions costs exactly one paid step, and one legal choice costs none. | whole-picture-and-reviews/concord-29159 | `Policy.obl` | `prove build([x,y],[a,b,c],1)`, `refute build([x,y],[a,b,c],0)`, `prove build([x,y],[x,chooseB,zero],0)`; `prove force(x,0,b,1)` and `prove force(x,1,a,1)`: the reading x fixes a permitted action | none | passed in the interpreter, by the README (11 local programs, 99 judgments) | [OB-WITN-1-085, OB-WITN-1-086, DN-WITN-68, DN-WITN-45, DN-WITN-59] |",
+  "| The reading x can be reused under turn A and not under turn B; under both turns it needs four future classes. | whole-picture-and-reviews/concord-29159 | `Policy.obl` | `prove reuse(points,x,[turn(A)])`, `refute reuse(points,x,[turn(B)])`, `prove compile(points,x,[turn(A),turn(B)],4)` | none | passed, by the README; by the README this test on one view does not show that four is the least over every permitted choice | [OB-WITN-1-086, OB-WITN-1-087, DN-WITN-46] |",
+  "| Three memories of the history give a permitted output on all six reachable pairs; output and next memory depend on memory alone; memory and profile do not fix each other. | whole-picture-and-reviews/concord-29159 | `History.obl` | `prove force(one,1,legal,1)`; `prove covers(mem,actA)`, `(mem,actB)`, `(mem,afterA)`, `(mem,afterB)`; `refute covers(profile,mem)`, `refute covers(mem,profile)`, `refute covers(mem,c)` | `history-replay-29159/Machine.lean` and `history-control-29159/Control.lean`: `legalForever` (the two-bit code is legal after every word) | passed, by the README; the program does not judge that the turns keep the six pairs closed; the Lean statement does that | [OB-WITN-1-076, DN-WITN-47, DN-WITN-84] |",
+  "| A machine with memory gives a permitted output after every word of supplied turns exactly when a cover of the worlds exists that start, output and every turn respect. | whole-picture-and-reviews/concord-29159 | none | none in `.obl` | `Cover.lean`: `reachCover`, for arbitrary types; the same theorem stands again in `Machine.lean` and `Control.lean` | Lean, without axioms, by the README | [OB-WITN-1-064, DN-WITN-50, DN-WITN-49] |",
+  "| A choice read from a record exists exactly when each record value has one action permitted in all its cases. Three cases can agree two by two and share nothing. | whole-picture-and-reviews/concord-29159 | `Hyperedge.obl`, `Permission.obl` | Hyperedge: three `prove force` lines give each two cases a forced action; with no record all three actions are judged free; one report bit forces b at 0 and c at 1. Permission: some action is always legal (`prove force(unit,1,r3,1)`), yet at the record value 0 both permissions are judged free | `Exact.lean`: `selection` (with `Classical.choose`) | passed, by the README; Lean by the README | [OB-WITN-1-067, OB-WITN-1-077, OB-WITN-1-078, OB-WITN-1-084, DN-WITN-69, DN-WITN-70, DN-WITN-53] |",
+  "| The product xy cannot be built from x and x XOR y with no paid step; one is enough. The generated certificate denies that one is enough, falsely. | whole-picture-and-reviews/concord-29159 | `Orientation.obl` | `refute build([x,gap],[joint],0)`, `prove build([x,gap],[joint],1)`, `refute encode([x,gap],joint,1,0)`, `prove encode([x,gap],joint,1,1)` | `Exact.lean`: `zeroBudgetImpossible`, `oneBudgetSuffices`, `emittedClaimFalse`; `Orientation.cert.lean`: `j_18_encode_w1_b1_refuted`, the false export | the program passed at run time; Lean rejected the generated theorem; no compiler edit was made, by the README | [OB-WITN-1-082, OB-WITN-1-065, OB-WITN-1-066, OB-WITN-1-068, ST-B111-014, DN-WITN-62] |",
+  "| All four force results occur on one record: forced 0, forced 1, free, infeasible. | whole-picture-and-reviews/concord-29159 | `Orientation.obl` | four `prove force(report,k,y,r)` lines, for k = 0, 1, 2, 3, with the results 0, 1, free and infeasible | `Exact.lean`: `fourValues` | passed, by the README | [OB-WITN-1-081, DN-WITN-71] |",
+  "| The product xy and its value after turn A share one paid step; xy alone does not give the next value; under turn A three future classes are enough. | whole-picture-and-reviews/concord-29159 | `Profile.obl` | `refute covers(joint,nextJoint)`, `prove covers([joint,x],nextJoint)`, `prove compile(points,joint,[turn(A)],3)`, `prove build([x,y],[joint,nextJoint],1)`, `refute build([x,y],[joint,nextJoint],0)` | `Profile.cert.lean`: `j_4_compile_checked` (three classes), `j_5_reversible_proved` | passed; the certificate completed, by the README | [OB-WITN-1-088, OB-WITN-1-071, OB-WITN-1-072] |",
+  "| A composition can be refused. A record that reads nothing cannot be reused across such a step; one bit that says whether the step is enabled can. | whole-picture-and-reviews/concord-29159 | `Partial.obl` | `prove compose(ab, bc)`, three `refute compose`, `refute reuse(lines, blank, [compose(bc)])`, `prove reuse(lines, enabled, [compose(bc)])` | `Partial.cert.lean`: `j_6_reuse_proved`; its theorem for one refusal says only that 2 is not 0 | passed; the certificate request is outside the README's totals | [OB-WITN-1-083, OB-WITN-1-069, OB-WITN-1-070, DN-WITN-62] |",
+  "| On the frame of two ports the turn law T_a T_x = T_(T_a x) T_a holds in each component on all 64 cases, and a turn done twice is rest. | whole-picture-and-reviews/concord-29159 | `Conjugate.obl` | four `prove force(unit,1,r..,0)`: each difference is forced 0 on every case | none | passed, by the README | [OB-WITN-1-074, OB-WITN-1-075] |",
+  "| The three pairwise differences of three bits do not give one bit back; one anchor bit and two differences give the rest with no paid step. | whole-picture-and-reviews/concord-29159 | `Signs.obl` | `refute covers([r1,r2,r3],x)`, `prove covers([x,r1,r2],z)`, `prove derive([x,r1,r2],y)`, `prove build([x,r1,r2],[y,z],0)` | none | passed, by the README | [OB-WITN-1-089] |",
+  "| A flag is free when a formula can be made true and forced 0 when it cannot: that a witness exists shows as freedom of a switch. | whole-picture-and-reviews/concord-29159 | `Switch.obl` | `prove force(legalSat,1,flag,..)` with the result free, `prove force(legalUnsat,1,flag,0)`, `prove switch(1,[[1,1,1],[-1,-1,-1]])`, `refute switch(1,[[1,1,1]])` | `Switch.cert.lean`: `j_2_switch_checked` | passed; the certificate request is outside the README's totals | [OB-WITN-1-090, OB-WITN-1-073, DN-WITN-62] |",
+  "| Of eight equal reads the sum is always 0 and cannot give the input back; the product of all eight can. | whole-picture-and-reviews/concord-29159 | `Observe.obl` | `prove force(unit,1,r7,0)`, `refute covers(r7,at0)`, `prove force(unit,1,r29,0)`, `prove covers(r28,at0)` | none | passed, by the README; it binds an observer, not a circuit for one decision | [OB-WITN-1-079, OB-WITN-1-080, DN-WITN-58] |",
+  "| 73 programs from the studies on P against NP: each built circuit equals a listed table on every listed case. They show no least cost. | whole-picture-and-reviews/concord-29159 (`strict/`) | 73 files, among them `pnp-transversal__Matching96.obl` (96 paid steps), `pnp-directed-72__Matching72.obl` (72), `pnp-graph-turns__Stair0.obl` (8), `pnp-controlled-turns__Controlled0.obl` (6) | 168 judgments of one form, `prove force(other(u0,u0),0,other(output,[table]),0)`: over all cases the difference between output and table is forced 0 | none in the folder | 33,492 output bits matched, by the README, which adds that this proves neither where the tables come from nor an optimum; replayed by the recovery session, by its account | [OB-WITN-6-013, OB-WITN-2-019, OB-WITN-3-006, OB-WITN-2-008, DN-WITN-61, DN-WITN-66, DN-WITN-21] |",
+  "| For L supplied turns three controllers give the permitted report: one keeps a reusable code (1+2L paid steps), one computes only the last report (2L), one stores the world (2L). | memory-and-records/history-control-29159 | `Replay0.obl` to `Replay5.obl`, `Terminal0.obl` to `Terminal5.obl`, `Profile0.obl` to `Profile5.obl` | 75 judgments of one form, `prove force(unit,1,other(wire,[table]),0)`: each judged wire equals a listed table on all 2^(L+2) cases | `Control.lean`: `legalForever`, `profileStepSafe`, `lastRead` | upper bounds from built circuits, by the README; Lean for the two algebraic claims | [OB-WITN-1-033, OB-WITN-1-035, OB-WITN-1-031, DN-WITN-77, DN-WITN-78, DN-WITN-79, ST-B039-042, DN-WITN-82, DN-WITN-83] |",
+  "| One countdown cell of width w (borrow, increment, reload) equals its tables on every pair 0 ≤ k ≤ n < 2^w, for w from 1 to 5. | memory-and-records/history-control-29159 | ten files `Seed1part0.obl` to `Seed5part4.obl` | 98 judgments of the form `prove force(unit,1,other(wire,[table]),0)` | none for the cell | raw checks, by the README | [OB-WITN-1-037, OB-WITN-1-038, DN-WITN-81] |",
+  "| Two memory bits, updated with two paid steps for each turn, give the permitted report after 0 to 5 supplied turns. | memory-and-records/history-replay-29159 | `Trace0.obl` to `Trace5.obl` | 63 `prove force` judgments: the two memory bits and the report equal listed tables at every time | `Machine.lean`: `reachCover`, `legalForever` | Lean applies the cover theorem to the Boolean equations, by the README of the study | [OB-WITN-1-058, OB-WITN-1-059, OB-WITN-1-063, DN-WITN-87, DN-WITN-84] |",
+  "| A countdown source reaches every state (n, n); from it the first B comes after exactly n steps; so two different such states have different futures. | exchange-and-witnesses/seed-return-29159 | none | none in `.obl` | `Oscillator.lean`: `diagonal_reachable`, `first_B`, `before_first_B`, `diagonal_distinguishable` | Lean, by the report of history-control-29159; 100 checkpoints replayed by the recovery session, by its account; the law and the unbounded state are supplied | [OB-WITN-1-001, OB-WITN-1-003, OB-WITN-1-002, DN-WITN-85, DN-WITN-73, DN-WITN-17] |"
+ ],
+ "bearing_on_main_statement": "Nothing in the note, in its programs or in its Lean files contradicts the main statement. Three things support it. First, the note says of its own three results that witness, cover and countdown each show a kept distinction under a different contract [DN-WITN-19]; that is the sentence of section 1, that the contracts differ from part to part. Second, each result names what is supplied: the degree rule and its execution [FX-B3-05]; permissions that are \"a declared experiment\" [DN-WITN-43]; a supplied law and an unbounded state [DN-WITN-17]. Third, on the open point the note and its source keep the line. A hidden distinction can carry later effects, \"without proving they originate a new actuator\" [DN-WITN-12]; that the interactions build the compiler \"would require an additional result\" [ST-B017-004]. So the note changes nothing for the open point. It adds a second run under the same supplied rule, on a larger graph, beside the run of 21 December [T-main-31, RS-B3-05]. Row 17 of table B is right against the README: 2, n and n+1, in that order, for static memory, memory of the history and memory of the present world, in the family that the row names [ST-B111-012, DN-WITN-54]. I propose no change to it. Three things it leaves out, for whoever rewrites section 1. The unit is memory states, and three and four states both take two bits [DN-WITN-48]. The family has a rule of permission: world j forbids only output j, and the fixed world permits outputs 1 and 2 [DN-WITN-54]. And the words on the cover hold for the least memory: a partition is a special case of a cover, and the controller that stores the world is one [DN-WITN-76, DN-WITN-51]. Step 3.11 is right against part 1 of the note. Its rule, takeover and loss of permission match Read.md [RS-B3-05, ST-B017-001, RS-B3-04]. Its reading that the answer of 21 December runs the same rule on the seven older points with the same three senders holds: Relay.lean has the senders 6, 4 and 5 to point 3 in its first three steps, and so has the answer of 21 December [OB-WITN-1-007, DN-WITN-86]. What it lacked is in the additions. For the short form and the tables, three points. Bridge 10 and row 17 say that one question of the sixth layer has an exact criterion; the cover theorem is a second one, for every word of supplied turns, and it has a Lean statement [OB-WITN-1-064, DN-WITN-50]. Row 9 gives the table of all later answers as the least repair; that is for exact answers, and for a choice the object can be an overlapping cover [DN-WITN-57]. Row 12 and 3.11 have a model where a mark is renewed; the witness study is a second model where a kept difference itself decides who can act, with the compiler supplied by a host [ST-B017-001, ST-B017-003].",
+ "contradictions": [],
+ "evidence_records": 87,
+ "evidence_all_exact": true,
+ "not_done": "All six cards were there. I ran nothing from the collection or from the archive. Of the 73 strict programs I opened eight (their judgment line, their count of paid steps and cases) and counted the judgment lines of all 73 by script; the rest rests on the readers' cards. I did not read the receipts, the cross-walk or the replay JSON of the archive, so the scope of the replay for each path is the note's own summary. I did not open the two pages and the file that part 5 links to. What the note calls the four-state 0011 result is not matched to a passage of the thread: it may be the recurrence bullet of 3.11, and no source that I read says so. The archive also holds alias copies under four other folder names (gamma-compose-01a2913b, compose-audit-3e80, audit-observation-29159, c76-fusion-2cat); I compared checksums for three pairs and did not study those folders. census.cpp, fold.py and odd.py, which Read.md names, are not in the archive; I did not look for them in the collection. Section 8 of the thread (C4) still says that two archives of 23 December were not opened and that program and Lean files are in no reading list; the readers of this package have now read this archive, and I left those sentences alone because they concern all packages. Nothing in this result comes from memory notes."
+}

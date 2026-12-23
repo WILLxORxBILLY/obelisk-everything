@@ -21,6 +21,11 @@ META={
  'Codex-Obelisk-five-contact-contextual-reuse-20261223.zip':('1UDuwzUbc5JqddmsfDyQH8iPQShGqqPDL','2026-12-23T19:23:35Z','2026-12-23T19:24:18Z'),
  'OVERLAP-ORDER-RECIPROCITY-AND-COMPOSITION.md':('1yealFLz6HjruFpScvvCWRb3x9uhXqvEm','2026-12-23T19:30:17Z','2026-12-23T19:30:50Z'),
  'Codex-Obelisk-overlap-order-reciprocity-composition-20261223.zip':('11gRgNub457myGLj83y83OnfEj432OBYK','2026-12-23T19:30:17Z','2026-12-23T19:30:50Z'),
+ 'RECURSIVE-MEMORY-AND-OBSERVATION.md':('11mOQMKqADRqbflbcImn_BkOlYCj8Ka2J','2026-12-23T19:52:47Z','2026-12-23T19:53:27Z'),
+ 'Codex-Obelisk-recursive-memory-observation-20261223.zip':('1p2h-d3DDVXkFuk-8krirkbitdFCllP6u','2026-12-23T19:52:48Z','2026-12-23T19:53:28Z'),
+ 'MULTI-CUT-COMPLEXITY-AND-ADMISSION.md':('1ptIhreI23ibp6IiV0LQcznWDHMbrYS63','2026-12-23T20:24:42Z','2026-12-23T20:25:31Z'),
+ 'ROUTING-AND-RELATIONAL-QUOTIENT.md':('1oCbAjXueAyQ03HU35al19sGaX148sLiT','2026-12-23T20:52:54Z','2026-12-23T20:53:29Z'),
+ 'Codex-Obelisk-routing-relational-quotient-20261223.zip':('13chU-LptKcvaC2xk_VJ8vsQWSvgM7i0L','2026-12-23T20:52:55Z','2026-12-23T20:53:30Z'),
 }
 def sha(p):
     h=hashlib.sha256()
@@ -28,7 +33,7 @@ def sha(p):
         for b in iter(lambda: f.read(1<<20), b''): h.update(b)
     return h.hexdigest()
 where={}
-for N in ('drive-new-20261223','drive-new-20261223b','drive-new-20261223c'):
+for N in ('drive-new-20261223','drive-new-20261223b','drive-new-20261223c','drive-new-20261223d','drive-new-20261223e'):
     d=f'{S}/{N}/files'
     for f in os.listdir(d): where.setdefault(f, f'{d}/{f}')
 # FILES.tsv: keep the old rows, add or replace the later ones
@@ -37,13 +42,14 @@ for t,(fid,mod,cre) in META.items():
     p=where[t]; old[t]=[t,fid,mod,cre,str(os.path.getsize(p)),sha(p),'no','checksum of this session\'s download']
 p15=S+'/drive-v11/parts/part15'
 old['Codex-Obelisk-recovery-MASTER-v11-20261222.zip.part15-of-15']=['Codex-Obelisk-recovery-MASTER-v11-20261222.zip.part15-of-15','17orP4aqKPE1H6LSeRhabYSmTjim0cZcB','2026-12-22T23:08:20Z','2026-12-23T02:50:11Z',str(os.path.getsize(p15)),sha(p15),'no','downloaded by this session; the checksum is equal to the one in the manifest in the Drive']
+old['Codex-Obelisk-multi-cut-complexity-admission-20261223.zip']=['Codex-Obelisk-multi-cut-complexity-admission-20261223.zip','1kN13nc-Qa36nj0Rm7BALa490FUeMVva6','2026-12-23T20:24:45Z','2026-12-23T20:25:33Z','11947981','','no','not downloaded: the connector does not download a file of more than 10 MB']
 order=sorted(old.values(), key=lambda r:(r[3] or r[2], r[0]))
 with open(R+'/FILES.tsv','w',encoding='utf8',newline='') as f:
     w=csv.writer(f, delimiter='\t', lineterminator='\n'); w.writerow(head); w.writerows(order)
 # MEMBERS.tsv: add the members of the later archives
 mrows=list(csv.reader(open(R+'/MEMBERS.tsv',encoding='utf8'), delimiter='\t')); mh=mrows[0]; have={(r[0],r[1]) for r in mrows[1:]}
 add=0
-for N in ('drive-new-20261223b','drive-new-20261223c'):
+for N in ('drive-new-20261223b','drive-new-20261223c','drive-new-20261223d','drive-new-20261223e'):
     for m in json.load(open(f'{S}/{N}/members.json')):
         if not m['container']: continue
         k=(m['container'], m['path'])

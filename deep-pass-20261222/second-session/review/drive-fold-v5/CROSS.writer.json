@@ -1,0 +1,263 @@
+{
+ "package": "CROSS",
+ "notes_read_in_full": [
+  "CROSSINGS-CONTINUITY-AND-ADMISSION.md"
+ ],
+ "note_parts": [
+  {
+   "note": "CROSSINGS-CONTINUITY-AND-ADMISSION.md",
+   "part": "header (Dec 23 recovery increment)",
+   "result": "What the archive holds: 64 newly retrieved files with distinct bytes and 18 more paths with the same bytes, 82 paths in all (27 Markdown, 11 Lean, 44 .obl). It closes no gap of the native dialogue; 121 stay open. [DN-CROSS-01, DN-CROSS-29]",
+   "model_and_conditions": "A custody statement, not a result of the work.",
+   "sources": "the archive itself (COVERAGE.json gives the same counts)",
+   "replayed_or_reported": "The recovery session's own accounting.",
+   "limit_stated": "The unmatched paths of the source map are not proven absent elsewhere. [DN-CROSS-99]",
+   "in_thread": "no",
+   "thread_place": "new step 3.17 (digest)"
+  },
+  {
+   "note": "CROSSINGS-CONTINUITY-AND-ADMISSION.md",
+   "part": "1. The crossing law itself produces a future distinction, but does not select a new act",
+   "result": "The recovery test, put to every permitted later request, has an exact finite answer. A crossing makes a later request depend on a comparison that the first permissions do not show. On six places: 26,282 classes, 73,168 admitted and 58,242 refused pairs of class and request, 15 bits; classes by depth 1, 32, 317, ... 26,280, 26,282, complete at depth 15. Tables 712 and 728 part first at depth 15. The law does not choose the request and makes no new independent variable. [DN-CROSS-03, DN-CROSS-05, DN-CROSS-06, DN-CROSS-07, DN-CROSS-08]",
+   "model_and_conditions": "Ordered slots; a symmetric binary comparison table with zero diagonal; requests name neighbouring slots; a request is carried out only when the compared pair reads one (the guard, supplied); the crossing sends (x,y) to (x+y,x); steps are deterministic and the reply is fully described. [ST-B063-008, DN-CROSS-32]",
+   "sources": "3-studies/observatory-NOT-AUTHORITATIVE/concordance-full-29078/Read.md (no program of this study is in the archive)",
+   "replayed_or_reported": "Replayed by the recovery session, by its account: every transition for the 64 tables on four slots and the 32,768 on six, the counts by depth, the fixed point, the 32 tables, 16 and 16, 31 classes. The counts by depth are in the note only; the source report has the end counts. Reported only: the original bank of 613 tests and its native run. [DN-CROSS-04, DN-CROSS-07, DN-CROSS-09]",
+   "limit_stated": "Without the guard and with no other reply one state is enough. Depth 15 and width 15 are different quantities. The 613 words are not independent bits and not a least set. [DN-CROSS-08, DN-CROSS-09]",
+   "in_thread": "partly",
+   "thread_place": "B3 (3.11), the bullet on the exact state under a guarded step and the bullet on an interaction that opens another; B2 (3.9), the bullet on the guarded step. The thread has 26,282, the pair 712 and 728 and the limit; it lacks the recursion, the counts by depth, depth against width, the 32 tables and the single comparison."
+  },
+  {
+   "note": "CROSSINGS-CONTINUITY-AND-ADMISSION.md",
+   "part": "2a. Common-core factorization",
+   "result": "If the updates along firing paths compose, each update is a map into one common core followed by a map out of it; a return is rest exactly when the map out is onto; the values on which a return acts are the legal values outside the image, their number the size of the fibre less the size of the core. [ST-B115-012, OB-CROSS-1-052, OB-CROSS-1-053]",
+   "model_and_conditions": "A connected active component; a non-empty set of legal memory values at each profile; silent turns act as rest; all firing paths between the same end points give the same update. The Lean file assumes the law of composition outright. [ST-B115-013, DN-CROSS-41]",
+   "sources": "3-studies/whole-picture-and-reviews/concordance-3e80/Report.md section 3; Split.lean",
+   "replayed_or_reported": "Reported. The note does not say that it replayed this part.",
+   "limit_stated": "Maps of sets are not projections at right angles in a Hilbert space; the later variance identity needs its weighted inner product and involution, not this law alone. [DN-CROSS-10]",
+   "in_thread": "partly",
+   "thread_place": "B1 (3.7), the last bullet before the reading on OR and XOR. The thread has the statement; it lacks the exact form, the Lean hypothesis and the note's limit."
+  },
+  {
+   "note": "CROSSINGS-CONTINUITY-AND-ADMISSION.md",
+   "part": "2b. The legal-domain escape",
+   "result": "A uniform finite carrier cannot hold both the end profile and a return that differs from rest; a domain where the fresh mark is legal at one profile only can. Four legal states, all reached from one start; the direct step and the path of three steps differ at one of six states only, and that state is not legal. [ST-B115-014, DN-CROSS-48, DN-CROSS-43]",
+   "model_and_conditions": "The binary plane with three active profiles; one memory bit, legal at one profile only; any firing step clears it; the demand is to tell the three end profiles apart and a return from rest at one of them. [DN-CROSS-48]",
+   "sources": "concordance-3e80/Report.md section 4; Circuit.obl, Typed.obl, Domain.obl, Four.obl, Typed.lean",
+   "replayed_or_reported": "Replayed by the recovery session, by its account: closure and exactly one excluded state. [DN-CROSS-11]",
+   "limit_stated": "Four is a least count of legal states for that demand, not a lower bound on a coherent quantum dimension; a count of a uniform carrier is another count. [DN-CROSS-11, DN-CROSS-44]",
+   "in_thread": "partly",
+   "thread_place": "B1 (3.7), same bullet: the thread has the four states; it lacks how the domain escapes the obstruction and the limit of the count."
+  },
+  {
+   "note": "CROSSINGS-CONTINUITY-AND-ADMISSION.md",
+   "part": "2c. Joint support, and the certificate fault",
+   "result": "All Boolean force answers on a tuple are fixed exactly by which joint values occur, given the singleton predicates. Equal marginal answers go with different joint answers: on {00,11} and {01,10} each bit is free and their difference is forced to 0 and to 1. A reader of the least witness index sees more. The compiler's negative certificate dropped width and budget; Proof.obl and Unify.lean keep the two cases apart. [DN-CROSS-45, DN-CROSS-47, DN-CROSS-46, ST-B115-015]",
+   "model_and_conditions": "One record value (a fibre); a tuple of k yes-or-no readings; every Boolean question of the tuple allowed, with the constants needed to form the singleton predicates. [DN-CROSS-50]",
+   "sources": "concordance-3e80/Report.md sections 2 and 5; concord-29078/Read.md section 2; Unify.obl, Unify.lean, concord-29078/Supports.obl, Proof.obl",
+   "replayed_or_reported": "Reported. No replay of this part is claimed in the note.",
+   "limit_stated": "Witness ids change the observation contract; no upstream patch is inferred. [DN-CROSS-12]",
+   "in_thread": "partly",
+   "thread_place": "B1 (3.7), the bullet with the plain example, has the two sets; B4 has the certificate fault. The exact statement and its count of tests are missing."
+  },
+  {
+   "note": "CROSSINGS-CONTINUITY-AND-ADMISSION.md",
+   "part": "3. The seam: movement and recognition are different tasks",
+   "result": "On a direct route the next move needs no extra bit and recognising readiness needs one; on a detour the reverse. One carried bit serves both on the supplied routes. Exactly 16 of 256 update tables work. The sign increment is one product of two low bits; three responses give the pair of low bits: three classes on mixed triples, four on all; full equality needs six on mixed triples. Two implementations give the same compiled data and are not the same process. [DN-CROSS-13, DN-CROSS-14, DN-CROSS-16, DN-CROSS-17]",
+   "model_and_conditions": "Three named sites on one of three known two-edge graphs; labels modulo four; a start with the carried bit at zero; access to the named sites; crossings and two square reads as the menu. All supplied. [ST-B107-003, DN-CROSS-61]",
+   "sources": "3-studies/whole-picture-and-reviews/concordance-01a290db/Join.md, Map.md, Evidence.md, ten reader notes, proof/Probe.lean",
+   "replayed_or_reported": "Replayed by the recovery session, by its account: the 256 tables (16 found) and the 16 pairs modulo four for the increment criterion. Reported: the two implementations, the pivot invariant, the six joint states. [DN-CROSS-14, DN-CROSS-15]",
+   "limit_stated": "Equal compiled bits do not mean equal physical histories; the six joint states count shared information, not permission to read one after the other undisturbed; no physical interior mechanism is claimed. [DN-CROSS-17, DN-CROSS-62]",
+   "in_thread": "no",
+   "thread_place": "none; proposed for B2 (3.9), two new bullets and one sentence under predicting against running"
+  },
+  {
+   "note": "CROSSINGS-CONTINUITY-AND-ADMISSION.md",
+   "part": "4a. HC4: the bounds and the tests of the output",
+   "result": "A decoy circuit passes 263,424 coordinate rank tests and every Walsh comparison modulo 64 and differs from the target on 1,936 outputs. The conditional scalar obstruction removes one strategy (five products spent on six differences alone), not every circuit of nine or ten products; the unrestricted cost stays 9 to 14. The cubic argument bounds continuations of one prefix only. Exact recovery of the output: a cubic test and Walsh agreement modulo 128 at 157 frequencies; modulo 64 fails on 64 shifts. [DN-CROSS-66, ST-B004-008, DN-CROSS-30, DN-CROSS-68, DN-CROSS-71, DN-CROSS-69, DN-CROSS-70]",
+   "model_and_conditions": "The parity of directed round trips through four vertices, on 12 inputs; circuits of XOR and AND with XOR, constants and reuse free; in the frontier-cut study every function of the six pair differences is free as well. [ST-B004-006, ST-B004-007]",
+   "sources": "3-studies/computation/hc4-frontier-cut, hc4-cubic-mixing, hc4-residual-audit (README.md of each)",
+   "replayed_or_reported": "Reported only: the note says that these are historical results and exact report sources, not a new kernel replay. [DN-CROSS-18]",
+   "limit_stated": "Not every nine- or ten-product circuit is excluded; the tests of the output give no gate bound; no Lean. [DN-CROSS-30, ST-B004-026, ST-B004-011]",
+   "in_thread": "partly",
+   "thread_place": "B2 (3.10), the bullet on one hard small case, has 9 to 14 and the bound of 9; nothing of these three studies."
+  },
+  {
+   "note": "CROSSINGS-CONTINUITY-AND-ADMISSION.md",
+   "part": "4b. HC4: readings, slots and the lowered circuit",
+   "result": "With the reference and six unknown shift bits, slot a reads the common quadratic part plus a sum of inputs, and two slots answer one parity. Under six supplied basis turns the slot indices fall into eight orbits; of 256 unions the least closed set has 18 slots, and six unions attain it. The generic compiler output used 2, 4 and 6 inputs for 21, 35 and 7 outputs; the explicit lowering with 3 AND, 350 XOR and 9 INV keeps the access by pairs. [DN-CROSS-76, DN-CROSS-19, DN-CROSS-31]",
+   "model_and_conditions": "64 affine shifts of the reference function, assumed; the reference supplied; readings counted, decoding free; updates by permutation of slots only and readout as the difference of a pair; the table, the turns and their order supplied. [ST-B004-012, ST-B004-013, ST-B004-020]",
+   "sources": "hc4-native-repair, hc4-clever-fix, hc4-obl-compose (README.md, nine .obl files, Probe.lean, SharedCert.lean)",
+   "replayed_or_reported": "Replayed by the recovery session, by its account: the 256 unions, the minimum 18, six optimal unions, the 63 pair demands and 6,912 slot-update identities on 64 inputs. Reported: the compiler result and the lowered circuit. [DN-CROSS-19]",
+   "limit_stated": "The minimum is for updates by permutation of those slot functions with paired readout; six hidden bits with recomputation are another model; the price of two readings is not a count of gates; the certificate proves evaluated tables, not the compiler. [DN-CROSS-20, DN-CROSS-31, DN-CROSS-27]",
+   "in_thread": "no",
+   "thread_place": "none; proposed for B2 (3.10), after the sentence that a price for a memory is not the price of one answer"
+  },
+  {
+   "note": "CROSSINGS-CONTINUITY-AND-ADMISSION.md",
+   "part": "5. A derived profile is not self-admitting",
+   "result": "On the seven-point graph three sends change the receiver by the sum of the three senders, silent on the old rows. A witness H can see it, but H then ties for the next send. A second point I removes the tie and adds no dimension: on 12 extensions I has the row of A plus the sum. Yet the menu of legal moves differs in 48 of 72 matched states with I absent or present. A roster that the compiler supplies is not a derivation of enlistment. [DN-CROSS-28, DN-CROSS-22, DN-CROSS-23]",
+   "model_and_conditions": "One built graph of seven points under one degree rule for who may send; the sends are taken as performed; extensions by two points; states matched on the same table of eight; the roster and the order of turns are supplied by the programs. [ST-B110-007, DN-CROSS-80, ST-B004-035]",
+   "sources": "3-studies/whole-picture-and-reviews/missing-29078/Read.md, Seven.obl, Nine.obl and their Lean files; 3-studies/computation/hc4-thread-crosswalk/README.md, Derived.obl, Derived.lean",
+   "replayed_or_reported": "Replayed by the recovery session, by its account: the 16,512 graphs, the 12 loops, the identity through all 72 stages, the 48 of 72 menus. [DN-CROSS-22]",
+   "limit_stated": "It supports keeping apart the resource at hand, the kept relation and the next operation. It does not establish an automatic compiler, physical access, spontaneous motion or a universal lower bound. A common lawful choice can survive a change of menu, and can fail to exist elsewhere. [DN-CROSS-24, DN-CROSS-23]",
+   "in_thread": "no",
+   "thread_place": "none; proposed for B3 (3.11), under exactly one legal send and under four claims, and for section 7, gap 8"
+  },
+  {
+   "note": "CROSSINGS-CONTINUITY-AND-ADMISSION.md",
+   "part": "Reproduction and scope",
+   "result": "Three scripts of the recovery session, crossing, HC4 and seam, are said to have passed; their JSON and log files hold the counts. No Lean and no .obl interpreter was run; kernel claims of the sources are recorded as reported. [DN-CROSS-25]",
+   "model_and_conditions": "Python scripts of the recovery session; not run here.",
+   "sources": "the archive: crossing_replay.py, hc4_replay.py, seam_replay.py and their JSON and log files (read as text; the logs agree with the numbers in the note)",
+   "replayed_or_reported": "The recovery session's own statement.",
+   "limit_stated": "Historical kernel claims are not replaced by new proofs. [DN-CROSS-25]",
+   "in_thread": "no",
+   "thread_place": "new step 3.17 (digest)"
+  }
+ ],
+ "replacements": [
+  {
+   "part": "B3",
+   "kind": "addition",
+   "old": "The classes of tables for one to six places number 1, 2, 7, 50, 788 and 26,282 [A-obl-001-036].",
+   "new": "The classes of tables for one to six places number 1, 2, 7, 50, 788 and 26,282 [A-obl-001-036]. For six places a note of 23 December counts the classes by depth, the longest run of requests used: 1, 32, 317, 1,289, 4,449, 10,169, 16,703, 21,469, 23,775, 24,998, 25,808, 26,152, 26,228, 26,263, 26,280 and 26,282 at depths 0 to 15, and no new class at depth 16 (replayed by the recovery session, by its account) [DN-CROSS-05, DN-CROSS-06, DN-CROSS-04].",
+   "reason": "Part 1 of the note: what the crossing law forces over every later request, as counts of classes by depth. The thread has only the end count."
+  },
+  {
+   "part": "B3",
+   "kind": "addition",
+   "old": "Two of the 32,768 tables on six places, 712 and 728, answer alike through every run of fourteen requests; at the fifteenth one refuses and the other continues [O-newest-070, BD-G6-25, ST-R008-015].",
+   "new": "Two of the 32,768 tables on six places, 712 and 728, answer alike through every run of fourteen requests; at the fifteenth one refuses and the other continues [O-newest-070, BD-G6-25, ST-R008-015]. The two differ in one comparison only, that of places 1 and 6 [ST-B063-010, DN-CROSS-07]. Exactly 32 tables pass the same first fourteen requests; for all of them the fifteenth answer is that comparison, and before it they fill 31 classes [DN-CROSS-36, DN-CROSS-40]. Fifteen is the greatest depth that tells two tables apart, and fifteen bits is the width of a state with 26,282 values: \"These are different measurements.\" [DN-CROSS-37].",
+   "reason": "Part 1: depth against width, and the single comparison that the fifteenth request exposes. The thread lacks both."
+  },
+  {
+   "part": "B3",
+   "kind": "addition",
+   "old": "Under a supplied guard a crossing can open a silent position, yet \"Neither the choice to request it nor a new independent bit follows from this calculation.\" [ST-B063-006, ST-B063-009].",
+   "new": "Under a supplied guard a crossing can open a silent position, yet \"Neither the choice to request it nor a new independent bit follows from this calculation.\" [ST-B063-006, ST-B063-009]. In exact form: whether a whole run of requests is carried out is one reading, and each further request multiplies in one comparison, taken after the crossings before it [DN-CROSS-32]. On three places the run of two requests is the product of two comparisons of the start, so two tables with the same first permissions can part at the second request [DN-CROSS-33]. Without the guard, and with no other reply, one class is enough [DN-CROSS-34].",
+   "reason": "Part 1: the exact recursion behind the bullet, and the condition (the guard) without which nothing must be kept."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "One audited proof gives it as the least state for every length, under the guarded rule with named positions [ST-B057-011].",
+   "new": "One audited proof gives it as the least state for every length, under the guarded rule with named positions [ST-B057-011]. For a fixed number of places a finite test settles every length: equal records must give equal permission at each place and equal records after each accepted request [DN-CROSS-03, ST-B063-007]. It fixes the least number of states, not of tests: on six places 613 tests separate the 26,282 states, and they \"are neither 613 independent bits nor a shortest program\" [DN-CROSS-35].",
+   "reason": "Part 1: why a finite check settles every length, and that the count of states is not a count of tests or of independent bits."
+  },
+  {
+   "part": "B1",
+   "kind": "addition",
+   "old": "Then the memory values that a return leaves unchanged form one common core, and a return differs from rest exactly at the values outside it; a receiver still needs a reading that sees them [ST-B115-012].",
+   "new": "Then the memory values that a return leaves unchanged form one common core, and a return differs from rest exactly at the values outside it; a receiver still needs a reading that sees them [ST-B115-012]. In exact form, each path update is a map into the core followed by a map out of it, and a return is rest exactly when the map out reaches every legal value [OB-CROSS-1-052, OB-CROSS-1-053]. The Lean file takes as a hypothesis that path updates compose [OB-CROSS-1-051, DN-CROSS-41]. A note of 23 December sets a limit: these are maps of sets, not projections at right angles, so the later variance identity needs its weighted inner product and its involution besides [DN-CROSS-10].",
+   "reason": "Part 2: the exact factorization as the Lean file states it, its hypothesis, and the limit that the note sets on joining it to the overnight result."
+  },
+  {
+   "part": "B1",
+   "kind": "addition",
+   "old": "On one cell, when a memory value need not be legal at every profile, the least memory that tells the three active end profiles apart, and a return from rest at one of them, has four states [ST-B115-014].",
+   "new": "On one cell, when a memory value need not be legal at every profile, the least memory that tells the three active end profiles apart, and a return from rest at one of them, has four states [ST-B115-014]. There the fresh mark is legal at one profile only, and any firing step clears it [DN-CROSS-48, OB-CROSS-2-001]. The direct step and the path of three steps then differ at one state only, and that state is not legal (closure and that one state replayed by the recovery session, by its account) [DN-CROSS-43, OB-CROSS-1-055, DN-CROSS-11]. The four counts legal states: such a count \"cannot establish a minimum coherent quantum dimension\" [DN-CROSS-44].",
+   "reason": "Part 2: how the legal domain escapes the uniform obstruction, and the limit of the count."
+  },
+  {
+   "part": "B1",
+   "kind": "addition",
+   "old": "The sets {00, 11} and {01, 10} leave each bit free; the first forces *do they differ* to no, the second to yes [R3-newest-033].",
+   "new": "The sets {00, 11} and {01, 10} leave each bit free; the first forces *do they differ* to no, the second to yes [R3-newest-033]. The exact statement, for a tuple of k yes-or-no readings with every Boolean question of the tuple allowed: two record values agree on every force answer exactly when the same joint values occur under both [ST-B109-006, DN-CROSS-45]. To tell every such set apart by fixed tests, 2^k tests are needed and are enough, for k at least 2 [DN-CROSS-51]. A reader who also sees which case is the first witness sees more, so that is another contract [DN-CROSS-46, DN-CROSS-12].",
+   "reason": "Part 2: the thread has the example; the record has the exact statement with its condition and its count."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "This holds once later meeting tests are allowed.",
+   "new": "This holds once later meeting tests are allowed.\n- **Moving and recognising are two tasks.** In one study of 19 December (three sites on a known graph; start and access supplied), the next move needs no extra bit on a direct route and one on a detour; knowing that a delivery is ready needs one and none [DN-CROSS-13, DN-CROSS-53, ST-B107-003]. One carried bit serves both on all the supplied routes [DN-CROSS-54]. Of 256 tables for updating that bit exactly 16 work (replayed by the recovery session, by its account) [DN-CROSS-55, DN-CROSS-14].",
+   "reason": "Part 3 (the seam): the thread holds nothing of this study. The result is an exact split between two demands on one record."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "In one study a single extra permitted operation changes the accuracy of a classical record, and leaves exact quantum storage unchanged at every step; its example with six end points separates first at step six [ST-B074-001].",
+   "new": "In one study a single extra permitted operation changes the accuracy of a classical record, and leaves exact quantum storage unchanged at every step; its example with six end points separates first at step six [ST-B074-001].\n- **Predicting a change of sign, recognising an equality and keeping a total are three counts.** In the study of three sites above, three states predict every later change of the carried sign on triples of mixed parity and four on all triples; equality under crossings needs six and ten [DN-CROSS-57, DN-CROSS-59]. The total also needs its start or its present value [DN-CROSS-58]. So making the sign, seeing it and keeping it \"have different minima\" [DN-CROSS-60].",
+   "reason": "Part 3: three least records for three demands on the same sign."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "For running it, \"the representation that minimizes the information needed to generate a phenomenon can be arbitrarily worse\" [ST-R036-001].",
+   "new": "For running it, \"the representation that minimizes the information needed to generate a phenomenon can be arbitrarily worse\" [ST-R036-001]. Nor are equal compiled data equal processes: in the study of three sites above, two ways of building the carried bit give the checker the same recovery data, and one of them leaves the copy sector inside its word [DN-CROSS-89, DN-CROSS-88]. The report says of the match: \"It cannot certify equality of the internal processes.\" [DN-CROSS-56].",
+   "reason": "Part 3: a limit on what a compiled check certifies."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "The study adds: \"This is a restriction on implementations.\" [ST-B002-021].",
+   "new": "The study adds: \"This is a restriction on implementations.\" [ST-B002-021]. A study of 22 December gives the circuit every function of six pair differences for free: it still needs six paid steps, so a circuit that spends five products on those differences alone costs at least eleven [ST-B004-006, DN-CROSS-65]. That removes one strategy for nine and ten, not every such circuit [DN-CROSS-30]. Its decoy of eight products passes every coordinate rank test and differs from the target on 1,936 outputs; written, with finite checks, no Lean [DN-CROSS-66, ST-B004-008, ST-B004-011].",
+   "reason": "Part 4: the newest conditional bound on the four-vertex case and the counterexample to the rank method. The thread has only 9 to 14."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "One study's best bounds stay linear, up to five quarters of n with an outside result: \"No \u03c9(n) lower bound is proved.\" [FX-B2-10].",
+   "new": "One study's best bounds stay linear, up to five quarters of n with an outside result: \"No \u03c9(n) lower bound is proved.\" [FX-B2-10]. An exact test of the output gives no bound either: a function equals the four-vertex target exactly when it passes a test of its cubic part and agrees with the target's Walsh coefficients (signed counts over all inputs) modulo 128 at 157 frequencies [ST-B004-025, DN-CROSS-69]. Modulo 64 the test fails: 64 functions pass, the target among them [DN-CROSS-70]. The study, not checked in Lean, says: \"It supplies no lower bound on the number of gates that can meet those conditions.\" [ST-B004-026, ST-B004-030].",
+   "reason": "Part 4: an exact characterization of the output that gives no gate bound; the sharp modulus."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "And a price for a memory does not carry over to the price of one answer [ST-B011-040].",
+   "new": "And a price for a memory does not carry over to the price of one answer [ST-B011-040]. Readings are a third unit: \"This is an observation cost, separate from AND count.\" [ST-B004-013]. For those 64 functions, with the reference supplied, each decision that is not constant takes two readings, all six hidden bits take six, and fourteen fixed readings answer all 63 decisions in pairs [ST-B004-014, ST-B004-015, ST-B003-015]. Kept under six supplied turns by permutation alone the set needs 18; with recomputation six bits are enough (the 18 replayed by the recovery session, by its account) [ST-B004-018, ST-B004-019, DN-CROSS-72, DN-CROSS-19].",
+   "reason": "Part 4: costs change with the operation and the observer; five exact counts in one unit that is not the paid step."
+  },
+  {
+   "part": "B3",
+   "kind": "addition",
+   "old": "A reverse law fits the same configurations: \"The existing primitives do not choose between them.\" [T-main-32].",
+   "new": "A reverse law fits the same configurations: \"The existing primitives do not choose between them.\" [T-main-32]. One study (19 December) extends the seven-point graph under the same rule: one lap of three sends changes the receiver by the sum of the senders, unseen by the seven old rows [DN-CROSS-77, OB-CROSS-2-016]. One added witness that sees it gains standing to send and ties at the fifth send; a second point removes the tie [ST-B110-009, DN-CROSS-79]. Twelve of 16,512 such pairs keep all six sends unique and tell the laps apart (replayed by the recovery session, by its account) [ST-B110-006, DN-CROSS-22].",
+   "reason": "Part 5: the witness that records the lap changes who may act. The thread holds nothing of this study."
+  },
+  {
+   "part": "B3",
+   "kind": "addition",
+   "old": "Permission is not comparison: in one built graph a positive comparison is refused, because the target lacks a neighbour of degree one [ST-B063-013].",
+   "new": "Permission is not comparison: in one built graph a positive comparison is refused, because the target lacks a neighbour of degree one [ST-B063-013]. Nor does a derived profile admit itself: in twelve extensions of the seven-point graph above, the second added point has the comparison row of an old point plus the lap sum, and adds no dimension [ST-B004-031, DN-CROSS-83]. Yet on the same table of eight the menu of permitted sends differs in 48 of 72 matched states with that point on the roster or off it; the program supplies the roster, and the least repair is one bit, its membership [ST-B004-034, ST-B004-035, DN-CROSS-85].",
+   "reason": "Part 5: a profile that the table already holds does not thereby become a participant; membership is one more supplied bit."
+  },
+  {
+   "part": "C3",
+   "kind": "addition",
+   "old": "That an operation exists, that it is permitted, that a trigger selects it and that its output lasts are four claims [ST-B068-004].",
+   "new": "That an operation exists, that it is permitted, that a trigger selects it and that its output lasts are four claims [ST-B068-004]. Who counts as a participant is supplied as well: in one study a profile that the table already holds changes the menu of permitted sends in 48 of 72 matched states, and the study \"does not derive H, spontaneous enlistment, a timing rule or a physical storage bound\" [ST-B004-036, ST-B004-034].",
+   "reason": "Part 5, placed in the list of gaps: the roster is a supplied part of the contract."
+  }
+ ],
+ "digests": [
+  {
+   "note": "CROSSINGS-CONTINUITY-AND-ADMISSION.md",
+   "drive_time_utc": "2026-12-23 18:42",
+   "text": "**CROSSINGS-CONTINUITY-AND-ADMISSION.md** (Drive, 23 December, 18:42 UTC). It selects 82 source paths (27 Markdown, 11 Lean, 44 .obl) and names eleven studies [DN-CROSS-01]. (1) Under a supplied guard a crossing makes a later request depend on a comparison that the first permissions do not show; six places give 26,282 classes, complete at depth 15; the law does not choose the request [DN-CROSS-06, DN-CROSS-08]. (2) Path updates that compose pass through one common core; four legal states are the least for end point and return together; force questions see joint values, not marginal answers [DN-CROSS-10, DN-CROSS-11, DN-CROSS-12]. (3) Moving and recognising need different bits; 16 of 256 update tables serve both [DN-CROSS-13, DN-CROSS-14]. (4) On the four-vertex case, 18 slots are least under supplied turns [DN-CROSS-19, DN-CROSS-20]. (5) A derived profile does not admit itself: the roster is supplied [DN-CROSS-23]. Replayed by itself: class counts, four states, 16 tables, 18 slots, the census of 16,512 [DN-CROSS-04, DN-CROSS-11, DN-CROSS-14, DN-CROSS-19, DN-CROSS-22]. Limits: no Lean or .obl was run; lower bounds are as reported [DN-CROSS-25, DN-CROSS-18]. For the open point (my reading) it adds one supplied item, the roster, and derives none [DN-CROSS-24]."
+  }
+ ],
+ "obl_rows": [
+  "| On seven points one lap of three sends changes the receiver by the sum of the three senders; no old point sees it, and two laps restore the receiver | 3-studies/whole-picture-and-reviews/missing-29078 | Seven.obl, Seven.lean | three `covers` against a silent read, all proved: the one-lap change, the two-lap change, and the change plus the sum are each the same at every port | Seven.lean: the sum reads zero at all seven ports, by `decide` | 16 theorems certified by the 32-word compiler, by the report; the program supplies the order of the turns | [OB-CROSS-2-012, OB-CROSS-2-013, OB-CROSS-2-016, DN-CROSS-96, DN-CROSS-80] |",
+  "| With two added points the one-lap change is no longer the same at every port: the added witness H sees it; two laps still restore | 3-studies/whole-picture-and-reviews/missing-29078 | Nine.obl, Nine.lean | two `covers` proved (change plus sum; two laps) and one refuted (the one-lap change) | Nine.lean: the refutation by the collision of ports A and H; the comparison of the sum with H is true | 17 theorems certified, by the report; the census and the selection are not in these files | [OB-CROSS-2-014, OB-CROSS-2-017, OB-CROSS-2-018, DN-CROSS-96, DN-CROSS-80] |",
+  "| The derived ninth profile, an old point plus the lap sum, has its stated comparison row on a roster of nine; the row of the lap sum is not constant | 3-studies/computation/hc4-thread-crosswalk | Derived.obl, Derived.lean | nine `covers` proved (each roster row equals its pasted row up to a constant) and one refuted (the row of the sum); no paid step | Derived.lean: the sum pairs to one with H only; the refutation by a collision of two cases | 13 declarations checked, by the report; the program supplies the roster; the rows are also compared directly, since `covers` accepts a constant gap | [OB-CROSS-1-027, OB-CROSS-1-028, OB-CROSS-1-025, OB-CROSS-1-026, DN-CROSS-97, ST-B004-035, DN-CROSS-86] |",
+  "| Path updates that compose pass through one common core; a return is rest exactly when the map out of the core reaches every value | 3-studies/whole-picture-and-reviews/concordance-3e80 | Split.lean | none in .obl | theorems chart, transport, erasure, realize, under the hypothesis `join` that updates compose | all four implications without axioms, by the report | [OB-CROSS-1-051, OB-CROSS-1-052, OB-CROSS-1-053, DN-CROSS-42, DN-CROSS-41] |",
+  "| On four legal states every crossing closes; the direct step equals the path of three steps on each legal state and differs at one state only, an illegal one | 3-studies/whole-picture-and-reviews/concordance-3e80 | Circuit.obl, Typed.obl, Typed.lean | Circuit.obl: 38 `force` judgments (27 crossing gaps forced 0; closure; fusion forced 0 on legal states and free on all six cases; the state that loses its mark named); Typed.obl: 7 `force` | Typed.lean: closedDomain, typedCross, legalFusion, outside, inside, exactRepair | Circuit is run by the language and its update is checked apart in Typed.lean, by the report | [OB-CROSS-2-001, OB-CROSS-2-002, OB-CROSS-2-003, OB-CROSS-2-007, OB-CROSS-1-055, OB-CROSS-1-056, DN-CROSS-98] |",
+  "| From one start, the end profile of four reachable words does not fix whether anything fired; two bits fix the history and both end profiles | 3-studies/whole-picture-and-reviews/concordance-3e80 | Four.obl | one `covers` refuted, one `force` free, three `derive` proved, two `derive` refuted; the readings are pasted tables | none | run; one of six programs with 84 judgments, which the report calls executions, not theorems | [OB-CROSS-2-005, DN-CROSS-90] |",
+  "| Which site may hold the extra value: the count of states does not fix whether fusion and history both hold; two bits do | 3-studies/whole-picture-and-reviews/concordance-3e80 | Domain.obl | seven `force` proved, one `covers` refuted, one `derive` proved; the readings are pasted tables | none | run; among the same 84 judgments | [OB-CROSS-2-004, DN-CROSS-90] |",
+  "| On two bits neither alone gives their difference; AND and OR together need one paid step; AND alone is encoded with none at width two, one at width one | 3-studies/whole-picture-and-reviews/concordance-3e80 | Unify.obl, Unify.lean | 19 judgments: 6 `force`, 6 `covers`, 3 `derive`, 2 `build` (budget 0 refuted, budget 1 proved), 2 `encode` proved (width 2 with budget 0; width 1 with budget 1); that width 1 needs the paid step is not judged here | Unify.lean: build at budget 0 refuted by cancellation; one shared product gives AND | 23 Lean checks for 19 judgments, by the report | [OB-CROSS-2-009, OB-CROSS-2-010, OB-CROSS-2-011, OB-CROSS-1-058, OB-CROSS-1-059, DN-CROSS-91] |",
+  "| For each of the 15 non-empty sets of joint values of two bits: which of seven questions are forced and which are free | 3-studies/whole-picture-and-reviews/concord-29078 | Supports.obl | 105 `force` judgments, 50 proved and 55 refuted; one paid step, shared by four indicator questions | none in the package | run: the report's 105 judgments on non-empty fibres | [OB-CROSS-1-034, OB-CROSS-1-035, DN-CROSS-87] |",
+  "| The product of two bits is not derivable from one bit; with three more questions it costs one paid step; alone, one at width one and none at width two | 3-studies/whole-picture-and-reviews/concord-29078 | Proof.obl, Checked.obl | Proof.obl: 15 judgments, with `build` refuted at budget 0 and proved at 1, and `encode` at width 2, at width 1 budget 0 (refuted) and at width 1 budget 1; Checked.obl is the same without that refuted row | none in the package | Proof.obl passes the interpreter, and Lean rejected the false statement that the certificate writer made for the refuted row; Checked.obl has a compiler certificate, by the report | [OB-CROSS-1-032, OB-CROSS-1-033, OB-CROSS-1-029, ST-B109-009, DN-CROSS-93] |",
+  "| The least reusable record of the joint bit of two ports has three classes under one turn and four under two | 3-studies/whole-picture-and-reviews/concord-29078 | Memory.obl | two `compile` judgments proved, with 3 and 4 classes | none | run: the report counts it as a replay of two judgments | [OB-CROSS-1-030, DN-CROSS-90] |",
+  "| On 24 listed cases, changed and still positive together recover the turn; with the actor fixed, target and output stay free | 3-studies/whole-picture-and-reviews/concord-29078 | Orbit.obl | 7 judgments: two `force` proved, two `force` refuted, one `derive` proved, two `derive` refuted; two paid steps; the readings are pasted tables | none | run; a finite check that illustrates the general argument, by the report | [OB-CROSS-1-031, DN-CROSS-94] |",
+  "| Two square steps add the centre's two rails to a carried bit; two ticks flip it, four restore it; the visit can be decoded exactly when the two increments differ | 3-studies/whole-picture-and-reviews/concordance-01a290db | proof/Probe.lean | none in .obl | paired, half, full, distinguish, all_tables (the update tables that work are exactly the free ones), jointFix, futureLink, common_increment | proved in Lean, by the report; the graph argument and the match of the two constructions are written, with finite enumeration | [OB-CROSS-1-036, OB-CROSS-1-037, OB-CROSS-1-038, DN-CROSS-64] |",
+  "| For 64 shifted functions: fourteen slots, each the common part plus a sum of inputs; each of 63 parities is the difference of two slots; no single slot gives it | 3-studies/computation/hc4-obl-compose | Shared.obl, SharedCert.lean | 267 judgments: 140 `covers` proved, 126 `covers` refuted, one `build` at budget 0; three paid steps in all, for the common part | SharedCert.lean: one theorem or more for each judgment, the refutations by a named pair of cases | 273 checked declarations for 267 judgments, by the report; they prove evaluated tables, not the compiler | [OB-CROSS-1-008, OB-CROSS-1-009, OB-CROSS-1-010, OB-CROSS-1-021, OB-CROSS-1-022, DN-CROSS-92, ST-B004-024] |",
+  "| The set of 18 slots is closed under six supplied turns: each turned slot is again a slot, and each of 63 parities is still the difference of two slots | 3-studies/computation/hc4-obl-compose | Closed.obl, Probe.lean | 193 judgments: 18 slots, 108 slot updates and 63 pair decoders as `covers` proved, and 4 on continuation | Probe.lean: localTurn, and reindex (a word of steps acts on the index of a reading in reverse order) | execution passes 193 judgments, by the report; that 18 is the least is checked in Python, in no program | [OB-CROSS-1-014, OB-CROSS-1-015, OB-CROSS-1-016, OB-CROSS-1-002, OB-CROSS-1-003, DN-CROSS-75, DN-CROSS-95] |",
+  "| The common part alone cannot be reused under the six turns: two states agree on it and their successors differ; its least reusable record has 64 classes | 3-studies/computation/hc4-obl-compose | Continuation.obl, Closed.obl, Probe.lean | `compile` with 64 classes proved; `reuse` of the common part refuted; `reuse` and `reversible` of the compiled record proved | Probe.lean: continuation (a bank of readings that separates states through differences of pairs stays equal along every word) | run, by the report | [OB-CROSS-1-012, OB-CROSS-1-016, OB-CROSS-1-001, ST-B004-022] |",
+  "| One product of two inputs needs budget one; a difference of two readings needs none; the 18 slots come from the common part and the inputs at no further price | 3-studies/computation/hc4-obl-compose | Cross.obl, Pair.obl, Pack.obl | three `build` judgments proved, at budgets 1, 0 and 0 | none | pieces of the lowered circuit, which keeps the access by pairs, by the note | [OB-CROSS-1-005, OB-CROSS-1-006, OB-CROSS-1-007, DN-CROSS-31] |"
+ ],
+ "bearing_on_main_statement": "Nothing in the note, in its eleven studies or in their programs contradicts the main statement. Each result is exact under a declared contract, and the note says each time what is supplied: the guard in part 1, the law that path updates compose and the legal domain in part 2, the start and the access to the sites in part 3, the reference and the turns in part 4, the roster and the order of turns in part 5 [ST-B063-008, DN-CROSS-10, ST-B107-003, ST-B004-020, DN-CROSS-23]. What bears on the short form and the tables of section 1, with no change proposed there. Row 9 and row 16: part 1 is the exact case of the table of all later answers with refusals counted. It adds depth against width, and it says in its own words that the law does not choose the request [DN-CROSS-08]. That agrees with row 18 and with the open point; it does not close them. The open point: part 5 adds one supplied item that the short form does not list, the roster, that is who counts as a participant. A profile that the table already holds changes the menu in 48 of 72 matched states, and the roster is supplied [DN-CROSS-22, DN-CROSS-23]. This is one case of the first of the five roles, what is admissible, not being given by the comparison table. It is shown in one built graph under one degree rule, not as a law. Bridge 11: the note says that the common-core law of 20 December gives maps of sets, and that the later variance identity needs its weighted inner product and involution besides [DN-CROSS-10]. That agrees with the bridge's own sentence that the carrier and the measure are supplied. Row 10: part 4 adds exact counts in another unit, readings, and a conditional bound; the range 9 to 14 stands [DN-CROSS-68]. One caution for whoever edits: the note calls two older results a precise antecedent of overnight results [DN-CROSS-26, DN-CROSS-12]. That is the recovery session's reading. No source proves that the later result follows from the earlier one, so the thread should not say so.",
+ "evidence_records": 99,
+ "evidence_all_exact": true,
+ "contradictions": [],
+ "not_done": "No correction: I found no sentence of the thread that is wrong or too wide against this note or its sources; all sixteen changes are additions. Thread: read in full A1, B3, C1 and C3 (sections 1, 2, 4, 6, 7 and step 3.11). The other parts (A2a, A2b, A2c, B1, B2, B4, B5, C2, C2b, C4) were searched by the ids of the study cards, by key words and by the numbers, and read at the places found (3.7 in B1; the lists of 3.9 and 3.10 in B2); they were not read from the first line to the last. Sources: read in full the reports concordance-full-29078/Read.md, concordance-3e80/Report.md, concord-29078/Read.md (to section 7), concordance-01a290db/Join.md, the seven HC4 README files and missing-29078/Read.md. Not read: concordance-01a290db/Map.md, Evidence.md, Brief.md and the ten reader notes; concordance-3e80/Lexicon.md and Threads.md; participation-trace/uniform/ORDER.md; concordance-29199/Read.md. Programs: read in full Seven.obl, Nine.obl, Derived.obl, Typed.obl, Domain.obl, Four.obl, Unify.obl, Proof.obl, Memory.obl, Orbit.obl, Split.lean, Typed.lean and both Probe.lean files; for Circuit.obl, Supports.obl, Shared.obl, Closed.obl, Continuation.obl, Panel.obl and Envelope.obl I read the head and counted the judgment lines; Seven.lean, Nine.lean, Derived.lean, Unify.lean, SharedCert.lean, Target.obl, Readout.obl, Cross.obl, Pair.obl and Pack.obl rest on the readers' cards. The five programs of concordance-29199 are in the archive and on the readers' card, but the note does not discuss that study and I did not read its report, so there is no row for it. No program of concordance-full-29078 is in the archive, so part 1 has no row. The replay scripts were not read; their JSON and log files were read as text and agree with the note. Nothing was run. Nothing from the memory notes was used as a fact."
+}

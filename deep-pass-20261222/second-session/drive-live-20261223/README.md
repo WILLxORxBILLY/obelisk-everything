@@ -69,3 +69,7 @@ An hourly check of the folder is set in this session. It lists what is new, read
 - The counts that a note says it replayed are the note's own account.
 - A checksum that is equal shows that the bytes are equal. It does not show that a reader read the file: see `../studies/programs/` for what was read.
 
+### Still later (19:52 to 20:53 UTC)
+
+Three more notes came while the work above went on: `RECURSIVE-MEMORY-AND-OBSERVATION.md` (19:52 UTC), `MULTI-CUT-COMPLEXITY-AND-ADMISSION.md` (20:24 UTC) and `ROUTING-AND-RELATIONAL-QUOTIENT.md` (20:52 UTC), each with an archive. `FILES.tsv` and `MEMBERS.tsv` hold them. The first is folded into version 5 of the thread in full, like the others. The archive of the second has 11,947,981 bytes, which is over the limit of 10 MB of the connector: it was not downloaded. Its note was read, and the study folders that the note names are in the repository. The counts in the text above are as of 19:40 UTC: with these three notes the folder holds 56 items that were made after the copy was taken (40 small files that were downloaded, one archive over the limit, and the 15 parts).
+

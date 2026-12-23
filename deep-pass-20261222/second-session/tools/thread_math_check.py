@@ -449,4 +449,63 @@ qn = lambda u: u[0] & u[1]
 say('N32 the sign table of a sum of three, and the sign of a product of three real words, hold only products of two: no product of three',
     all(qn(add(add(u, v), w)) == qn(u) ^ qn(v) ^ qn(w) ^ B(u, v) ^ B(u, w) ^ B(v, w) for u in V for v in V for w in V)
     and all((mul(mul(a, b), c)[2] >> 1) == (a[2] >> 1) ^ (b[2] >> 1) ^ (c[2] >> 1) ^ (a[1] & b[0]) ^ (a[1] & c[0]) ^ (b[1] & c[0]) for a in real for b in real for c in real))
+# N33 to N38: the selection model at one receiver (two studies of the session that began on 19 December), from the definitions in the reports
+import collections as _c
+_W = {0: ([76, 84, 59, 181, 110, 156, 147, 104], [0, 0, 35, 161, 98, 128, 131, 0]),
+      1: ([206, 213, 35, 161, 98, 156, 147, 107], [76, 84, 0, 0, 0, 28, 16, 104])}
+def _sel_model(w):
+    Mw, Lw = _W[w]
+    legal = lambda i, s: (s >> i) & 1 == 1 and bin(s & Lw[i]).count('1') == 1      # the send i is allowed: its own contact is there, and exactly one lower neighbour
+    Vs = set(range(256))
+    while True:                                                                     # keep only preparations that can go on for ever
+        V2 = {s for s in Vs if any(legal(i, s) and (s ^ Mw[i]) in Vs for i in range(8))}
+        if V2 == Vs: break
+        Vs = V2
+    return Vs, {(s, i): s ^ Mw[i] for s in Vs for i in range(8) if legal(i, s) and (s ^ Mw[i]) in Vs}
+def _sel_common(Vs, opts):                                                          # two preparations may share a record value only if one named send serves both and leads to such a pair again
+    R = {(x, y) for x in Vs for y in Vs}; counts = [len(R)]
+    while True:
+        R2 = {(x, y) for (x, y) in R if any(i in opts[y] and (opts[x][i], opts[y][i]) in R for i in opts[x])}
+        counts.append(len(R2))
+        if R2 == R: return counts, R
+        R = R2
+def _sel_classes(Vs, R):
+    eq = all((y, x) in R for (x, y) in R) and all((x, x) in R for x in Vs) and all((x, z) in R for (x, y) in R for z in Vs if (y, z) in R)
+    cl = []; seen = set()
+    for x in sorted(Vs):
+        if x not in seen:
+            c = sorted(y for y in Vs if (x, y) in R); cl.append(c); seen.update(c)
+    return eq, cl
+def _sel_run(w):
+    Vs, E = _sel_model(w)
+    opts = {s: {i: t for (s2, i), t in E.items() if s2 == s} for s in Vs}
+    counts, R = _sel_common(Vs, opts); eq, cl = _sel_classes(Vs, R); cidx = {x: k for k, c in enumerate(cl) for x in c}
+    acts = [[i for i in range(8) if all(i in opts[x] for x in c) and len({cidx[opts[x][i]] for x in c}) == 1] for c in cl]
+    back = _c.defaultdict(set)
+    for (s, i), t in E.items(): back[t].add(s)
+    uniq = {(s, i) for (s, i), t in E.items() if back[t] == {s}}                    # the result of this send has one possible source
+    amb = [(c, a, [sorted(x for x in c if (x, i) in uniq) for i in a]) for c, a in zip(cl, acts) if len(a) == 2]
+    best = max(sum(1 for k, c in enumerate(cl) for x in c if (x, pick[k]) in uniq) for pick in itertools.product(*acts))
+    opts2 = {s: ({i: t for i, t in o.items() if (s, i) in uniq} if any((s, i) in uniq for i in o) else dict(o)) for s, o in opts.items()}
+    counts2, R2 = _sel_common(Vs, opts2); eq2, cl2 = _sel_classes(Vs, R2); cidx2 = {x: k for k, c in enumerate(cl2) for x in c}
+    acts2 = [[i for i in range(8) if all(i in opts2[x] for x in c) and len({cidx2[opts2[x][i]] for x in c}) == 1] for c in cl2]
+    return dict(V=len(Vs), E=len(E), counts=counts, eq=eq, cl=cl, acts=acts, amb=amb, chances=len({s for (s, i) in uniq}), best=best, counts2=counts2, eq2=eq2, cl2=cl2, acts2=acts2)
+_s0, _s1 = _sel_run(0), _sel_run(1)
+say('N33 in both wirings 97 preparations can go on for ever, with 119 allowed sends among them',
+    all(s['V'] == 97 and s['E'] == 119 for s in (_s0, _s1)))
+say('N34 the pairs that one record value may hold fall 9409, 2815, 981, 777, 765, 761 and stop; what is left is an equivalence with 29 classes, in both wirings',
+    all(s['counts'] == [9409, 2815, 981, 777, 765, 761, 761] and s['eq'] and len(s['cl']) == 29 for s in (_s0, _s1)))
+say('N35 in 24 of the 29 classes one named send is fixed, in five there are two: 32 policies, in both wirings',
+    all(sorted(len(a) for a in s['acts']) == [1] * 24 + [2] * 5 for s in (_s0, _s1)))
+_names = 'BCEFGHIJ'
+_tab0 = {(69, 70, 77, 78, 85, 86, 93, 94): ('EI', [[], [70, 85, 86, 93]]), (150,): ('EG', [[150], []]), (164, 172): ('EH', [[172], [164, 172]]),
+         (176, 184): ('GH', [[], [176, 184]]), (200, 204, 216, 220): ('FI', [[], [216]])}
+say('N36 wiring 0: in each of the five open classes the sources that one choice lets be found again contain those of the other choice, strictly: the choices I, E, H, H, I, by inclusion alone',
+    {tuple(c): (''.join(_names[i] for i in a), sets) for c, a, sets in _s0['amb']} == _tab0
+    and all((set(sets[0]) < set(sets[1])) or (set(sets[1]) < set(sets[0])) for c, a, sets in _s0['amb'] + _s1['amb']))
+say('N37 32 preparations have a send whose result has one possible source; the best policy on the 29 classes keeps 31 of them, in both wirings',
+    all(s['chances'] == 32 and s['best'] == 31 for s in (_s0, _s1)))
+say('N38 with each such preparation held to those sends the pairs fall 9409, 2401, 927, 769, 759, 755 and stop: 30 classes, one send in each; the new class is 220 alone in wiring 0 and 179 alone in wiring 1',
+    all(s['counts2'] == [9409, 2401, 927, 769, 759, 755, 755] and s['eq2'] and len(s['cl2']) == 30 and all(len(a) == 1 for a in s['acts2']) for s in (_s0, _s1))
+    and [220] in _s0['cl2'] and [200, 204, 216] in _s0['cl2'] and [179] in _s1['cl2'])
 print('ALL OK' if ok else 'SOMETHING FAILED'); sys.exit(0 if ok else 1)

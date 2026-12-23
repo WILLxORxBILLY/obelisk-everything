@@ -1,0 +1,251 @@
+{
+ "package": "RECUR",
+ "notes_read_in_full": [
+  "drive-live-20261223/RECURSIVE-MEMORY-AND-OBSERVATION.md"
+ ],
+ "note_parts": [
+  {
+   "note": "drive-live-20261223/RECURSIVE-MEMORY-AND-OBSERVATION.md",
+   "part": "Custody, exact files, limits",
+   "result": "The note selects 290 distinct source files and 342 further paths with the same hashes: 632 paths, 300 texts, 195 Lean files, 137 `.obl` programs [DN-RECUR-01]. They belong to six named studies and to duplicate copies in one archive [DN-RECUR-02]. By my count of the unpacked archive: continuation-readout 122 files (no `.obl`), exchange-concordance-285a9 89 (84 `.obl`), higher-frontier-dec18 48 (no `.obl`), endogenous-285a9 23, contact-memory-285a9 20, audit-observation-29159 20, the duplicate archive SignArrow-3e80 231, and 78 texts of a folder that the note does not name, c76-fusion-2cat.",
+   "model_and_conditions": "No mathematics. A statement about files and hashes.",
+   "sources": "COVERAGE.json, receipts/, ALIAS-RECEIPTS.json, exact/sources/worktree/",
+   "replayed_or_reported": "Reported: each file matched to two hashes [DN-RECUR-01]. Nothing mathematical is replayed here.",
+   "limit_stated": "Equal hashes do not prove equal histories [DN-RECUR-02]. 121 recording gaps of the overnight work are unchanged; no new claim of a kernel check or of a physical device [DN-RECUR-03].",
+   "in_thread": "no",
+   "thread_place": "A1 (short form) and B6 (step 3.17) give 19:52 UTC as the time of the last note; B6 has no entry for this note. C4 (section 8) still names two notes of 02:52 and 03:49 UTC as the two newest."
+  },
+  {
+   "note": "drive-live-20261223/RECURSIVE-MEMORY-AND-OBSERVATION.md",
+   "part": "1. Exact prediction state can miss every event, even with unrestricted suffixes",
+   "result": "A table of the answers to every later completion question fixes nothing about the inner events: above every such table every finite run of first-pair decisions occurs, and inside one class of equal tables the delayed decisions are linearly independent [DN-RECUR-07, ST-B043-001, OB-RECUR-3-023, OB-RECUR-3-024]. Exact tag counts: 2^d for the first d events beside the table; 3^d for the table before d passes, given the table after; 6^d for both [DN-RECUR-08, DN-RECUR-34]. Least worst length of a word that reaches all joint records over a fixed final word y: 2^d|y| + 3(2^d − 1). A reversible run with one fixed permutation costs k^d + T(k−1)k^(d−1) states, 27 and 126 at d = 2, T = 3 [DN-RECUR-09, DN-RECUR-37, DN-RECUR-64].",
+   "model_and_conditions": "All finite words in two letters. One pass compares aligned pairs from a fixed left boundary: equal pairs emit nothing, AB emits A, BA emits B, a last single letter is pending; the emitted word goes to the next pass [DN-RECUR-06]. The test is completion after any appended suffix. Boundary, suffixes and event are part of the experiment; nothing is random [DN-RECUR-32].",
+   "sources": "3-studies/memory-and-records/continuation-readout/whole-theory/Joint.md and README.md (derivation H31 to H39); Joint.lean; addresses/Probe.lean for 3^d.",
+   "replayed_or_reported": "Replayed by the recovery session, by its account: 27,990 built tapes over three final words at depths 1 to 5; every word up to length 7 and 17 for the sharp lengths at d = 1 and 2; 80 finite counts of the reversible price. The general equivalence and the independence are the source's proofs, not shown by the tests [DN-RECUR-10].",
+   "limit_stated": "The counts of turns and answers in the source are not a roster of the overnight transcripts [DN-RECUR-05]. A different boundary, or a view of the event, is a different interface [DN-RECUR-07]. Recovery of the raw word is a different problem [DN-RECUR-08]. The source: no claim about preparation, copying, selection of a trace, a prior or a physical substrate [DN-RECUR-39].",
+   "in_thread": "partly",
+   "thread_place": "B2, step 3.9, the paragraph *Gap, and the link to 3.11*: one sentence with [ST-B043-001]. The model is not named there, and the counts 2^d, 3^d, 6^d, the independence and the reversible price are absent. B4 holds the fair-law result of the same study [ST-B041-001]."
+  },
+  {
+   "note": "drive-live-20261223/RECURSIVE-MEMORY-AND-OBSERVATION.md",
+   "part": "2. Independent success of an observed bit is not entropy of a deterministic path",
+   "result": "Three statements about one pair of observations are kept apart. With chance p on one of two preparations the measured entropy of the next report is h₂(p), 0.080793 bits at p = 0.01; the score over opposite pairs is 1 whatever the weights; the weighted sign correlation is 1 − 2p, zero exactly at one half [DN-RECUR-11, ST-B111-006, ST-B111-007, DN-RECUR-47]. The turn underneath can be undone, yet no chance map on the visible reports exists [DN-RECUR-12, DN-RECUR-48]. A deterministic generator needs unboundedly many state distinctions while its entropy given the seed is zero [DN-RECUR-13, DN-RECUR-49]. Gate counts on one trace of 256 updates: 3,580 against 2,560 AND with and without the carry.",
+   "model_and_conditions": "Two actual profiles, 10 and 11, and two turns A and B; a declared law on the pair. The generator is a counter machine with growing registers and a supplied selector [ST-B111-007].",
+   "sources": "3-studies/whole-picture-and-reviews/audit-observation-29159/README.md; Pair.obl, Tick.obl, Profile and Seed programs; Sources.lean (no theorem).",
+   "replayed_or_reported": "Reported only. The note says that the cost counts are not replayed in this pass [DN-RECUR-13].",
+   "limit_stated": "No separation of P from NP is taken over; panel formation with an uncharged decoder, the uniform class condition and the storage of a running generator are three different things [DN-RECUR-12]. The source: the product counts are costs of the given constructions; a minimum is not established [DN-RECUR-51].",
+   "in_thread": "no",
+   "thread_place": "B2 (step 3.9) and C2 (row *a bounded seed*) hold the countdown source from a neighbouring study [ST-B039-041]; they do not say that its entropy given the seed is zero. C2, row *ONE BIT; Shannon entropy; orthogonality*, holds the right-angle statement and not the three-way split."
+  },
+  {
+   "note": "drive-live-20261223/RECURSIVE-MEMORY-AND-OBSERVATION.md",
+   "part": "3. A homogeneous finite-support dynamics can exhibit indivisible readings",
+   "result": "Rule 90 on finite rows, from one occupied cell. At T = 2^m the T/2 − 1 inner marks have different histories at chosen arrival times, so the least reusable record has that many labels [DN-RECUR-14, ST-B039-031]. Read at two marks at three times, the middle readings are equal and the last differ, so no single chance map carries the middle reading to the end [DN-RECUR-15, ST-B039-030]. The rule itself is one-to-one on finite rows; the loss is in the reading [DN-RECUR-56]. Entropy depends on the law that picks the mark: log₂ M for a uniform mark, zero for a fixed one [DN-RECUR-52].",
+   "model_and_conditions": "One homogeneous rule, one seed, a passive mark that selects a local history and writes nothing, declared reading times, a declared law on the marks [DN-RECUR-73, ST-B039-032].",
+   "sources": "3-studies/memory-and-records/endogenous-285a9/Bridges.md; proof/FutureDistinction.lean; models/Indivisible.obl. Kept as files only: the protocols and models of contact-memory-285a9 and 89 paths of exchange-concordance-285a9 [DN-RECUR-18].",
+   "replayed_or_reported": "Replayed by the recovery session, by its account: 512 updates; T from 4 to 256; the marked matrix triangular and one-to-one; state counts 1, 3, 7, 15, 31, 63, 127; the two-mark and uniform-mark checks for each T from 8. The digital evolution was not run again [DN-RECUR-17].",
+   "limit_stated": "The link to the signed defect is the equal-column obstruction only; Rule 90 is not identified with a defect; a map that cannot be undone can still give readings that divide [DN-RECUR-16, ST-B039-033]. The contact protocols are digital experiments, not physical observations [DN-RECUR-18].",
+   "in_thread": "no",
+   "thread_place": "C2 (section 5) has rows *indivisible stochastics* and *a bounded seed that makes unboundedly many distinctions necessary*; neither holds Rule 90. No part file names the study."
+  },
+  {
+   "note": "drive-live-20261223/RECURSIVE-MEMORY-AND-OBSERVATION.md",
+   "part": "4. Learning an unknown subgroup and storing it have different exact costs",
+   "result": "An unknown binary subspace is learned from one exact bit: does the subspace with the added controls fill the space. Runs fixed in advance need exactly C(d, ⌊d/2⌋) fresh preparations; runs that use earlier answers need at most d + ⌊d²/4⌋; the first gap is at d = 4, six against five [DN-RECUR-19, DN-RECUR-41, DN-RECUR-72, DN-RECUR-42, DN-RECUR-44]. These are costs of acquiring, not of storing [DN-RECUR-20, DN-RECUR-43].",
+   "model_and_conditions": "The same subspace on each preparation; a run only adds basis controls; one exact bit, which is granted; cost counts fresh preparations, with computation and storage of answers free [DN-RECUR-70, DN-RECUR-40, DN-RECUR-46].",
+   "sources": "3-studies/memory-and-records/continuation-readout/README.md and Scaling.md. No Lean file and no `.obl` program carries this part (reader's card OB-RECUR-2).",
+   "replayed_or_reported": "Replayed by the recovery session, by its account: all subspaces for d = 1 to 5 (2, 5, 16, 67, 374); all proper named queries needed (1, 3, 7, 15, 31); fixed runs 1, 2, 3, 6, 10; basis-exchange worst counts 1, 3, 5, 8, 11; best adaptive runs 1, 2, 3, 5 to d = 4. Not replayed: the source's lower bound at d = 4 with pauses [DN-RECUR-21].",
+   "limit_stated": "A rival with a constant reply defeats every reset; the bound against the fixed design holds for the stated experiment only; no best adaptive count at d = 5 [DN-RECUR-20, DN-RECUR-21]. The source: written arguments with finite checks; a Lean proof, a source of fresh preparations and access to the bit are open [DN-RECUR-45].",
+   "in_thread": "no",
+   "thread_place": "B2, step 3.9, *Who chooses the actor* holds another count of fixed against adaptive (2m against m + 1). Rows 9 and 10 of table B and step 3.10 price memory and building; none prices this acquisition."
+  },
+  {
+   "note": "drive-live-20261223/RECURSIVE-MEMORY-AND-OBSERVATION.md",
+   "part": "5. Braid closure: sign, query cost, capacity and linear rank are distinct",
+   "result": "A hidden braid on n strands is read through closures after any appended braid. The signed value has exactly 2^n·n! future profiles, its square 2^(n−1)·n!; with the end permutation known, n queries against n − 1; one signed knot value gives back the sign that the square loses [DN-RECUR-22, DN-RECUR-59, DN-RECUR-60]. Keeping the sign doubles the states and lowers the linear rank, to 2^(n−1) against C(2n, n)/2 [DN-RECUR-23, DN-RECUR-61]. On three strands the adaptive depths are three (signed) and four (squared) [DN-RECUR-24, DN-RECUR-68].",
+   "model_and_conditions": "A mathematical oracle: each query on a fresh copy, cost one for any suffix, no noise, a record must answer every allowed suffix; a signed reading needs a common phase reference, a separate resource [DN-RECUR-58].",
+   "sources": "3-studies/whole-picture-and-reviews/higher-frontier-dec18/Proof.md; Probe.lean for the trace panel on the guarded rotations.",
+   "replayed_or_reported": "Replayed by the recovery session, by its account, on the unsigned side only: signed permutations for n = 2, 3, 4; 37,456 pairs; profile counts 4, 24, 192; pure-only counts 3, 11, 47; ranks 3, 10, 35 modulo a prime; on three strands the best fixed counts 4, 9, 16, 24 and adaptive depth four. The signed formulas and the real-rank proofs are the source's [DN-RECUR-25].",
+   "limit_stated": "The general adaptive lower bound for signed queries on links is open [DN-RECUR-24, DN-RECUR-62]. The source: a written deduction with prior art, no claim of priority; the signed, adaptive and all-size arguments are outside the Lean file [DN-RECUR-57, DN-RECUR-63].",
+   "in_thread": "no",
+   "thread_place": "No part file holds it. The thread cites other studies that build on this folder [ST-B021-002]."
+  },
+  {
+   "note": "drive-live-20261223/RECURSIVE-MEMORY-AND-OBSERVATION.md",
+   "part": "6. What this contributes to the overnight breakthroughs",
+   "result": "The note reads its five parts as proofs from before the night, not as new overnight messages. Its joins: the fibre theorem is an older, stronger form of the later equivalence of contexts [DN-RECUR-26]; the reversible state cost adds with the steps where the tags grow by powers [DN-RECUR-27]; Rule 90 is an earlier case of loss and return of a distinction [DN-RECUR-28]; learning needs repeatable preparations and access, and rank, number of bits and cost are not interchangeable [DN-RECUR-29]; full profiles, true histories, actions, evidence and holders are separate things [DN-RECUR-30].",
+   "model_and_conditions": "A reading by the recovery session. No new result.",
+   "sources": "The five parts above.",
+   "replayed_or_reported": "A reading; nothing replayed.",
+   "limit_stated": "No separation of complexity classes is proved [DN-RECUR-26]. Rule 90 is not identified with the later carriers [DN-RECUR-28]. The 121 gaps stay open and every source claim keeps its recorded scope [DN-RECUR-30].",
+   "in_thread": "partly",
+   "thread_place": "The split of the fifth point agrees with the six layers of table B in A1 [T-spine-02, T-spine-03]. The joins themselves are not in the thread."
+  },
+  {
+   "note": "drive-live-20261223/RECURSIVE-MEMORY-AND-OBSERVATION.md",
+   "part": "Verification",
+   "result": "Two scripts of the recovery session, replay.py and sequential_replay.py, are new finite controls; their logged results are REPLAY.json and SEQUENTIAL-REPLAY.json [DN-RECUR-31]. I read both result files as text: their numbers agree with the note.",
+   "model_and_conditions": "Finite checks only.",
+   "sources": "replay.py, sequential_replay.py, REPLAY.json, SEQUENTIAL-REPLAY.json in the archive.",
+   "replayed_or_reported": "The recovery session's own replays, by its account. Nothing was run here.",
+   "limit_stated": "No Lean file was compiled again and no overnight transcript was recovered [DN-RECUR-31].",
+   "in_thread": "no",
+   "thread_place": "none"
+  }
+ ],
+ "replacements": [
+  {
+   "part": "B2",
+   "kind": "correction",
+   "old": "A record of every future leaves the events free: in one model every finite run of first decisions fits it [ST-B043-001].",
+   "new": "A table of every later answer to one declared test can leave the events inside free. The model: all finite words in two letters; one pass compares aligned pairs from a fixed left boundary and feeds what it emits to the next pass; the test asks whether a word with a suffix added completes with no letter left pending [DN-RECUR-06, DN-RECUR-32]. There, every finite run of first-pair decisions occurs above every such table [ST-B043-001, OB-RECUR-3-023]. Inside one class of equal tables the delayed decisions are linearly independent [OB-RECUR-3-024]. A different boundary, or a view of the event, is a different interface [DN-RECUR-33].",
+   "reason": "Too wide. The source proves this for the table of answers to one completion test over appended suffixes, from a fixed left boundary; it says that boundary, suffixes and event are part of the experiment (Joint.md, line 16) and that observing the branch or changing the alignment changes the interface (line 62). The thread says *a record of every future* and names no model. The new text names the model, says *every such table* as the source proves, and adds the independence that Joint.lean states (line 195)."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "One later account names what goes with the table: \"the rule for obtaining its successors\" [ST-B125-001].",
+   "new": "One later account names what goes with the table: \"the rule for obtaining its successors\" [ST-B125-001]. What the table leaves out has an exact price in one model, the recursive comparison of letter pairs (end of this step). Beside the table, the first d inner events need exactly 2^d tag values; given the table after d passes, the table before needs 3^d, and table with events 6^d [DN-RECUR-34]. Lean for 6^d above one fixed final word, by the study; the rest written; replayed by the recovery session, by its account [OB-RECUR-3-025, DN-RECUR-71, DN-RECUR-10].",
+   "reason": "Part 1 of the note. The thread has no exact count for what a full table of later answers misses. Source: Joint.md, table of section 4 (lines 74 to 79); Joint.lean, theorem sharp (line 148)."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "A finite reversible machine for all lengths exists exactly when each command permutes the settled classes [BD-G2-10].",
+   "new": "A finite reversible machine for all lengths exists exactly when each command permutes the settled classes [BD-G2-10]. One more exact total, in the model of recursive comparison with d digits of k values each: run under one fixed permutation, T passes need k^d + T(k−1)k^(d−1) states, 27 for the pending letters alone and 126 with the events at d = 2, T = 3 [DN-RECUR-37, DN-RECUR-64]. By the note of 23 December this total adds with each pass, where the tag counts of the table grow by powers [DN-RECUR-27]. A written proof [DN-RECUR-38].",
+   "reason": "Part 1 of the note, the price of a reversible run. The thread has the general recursion and no closed form in this model. Source: Joint.md, section 5 (lines 91 to 97)."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "With 2^p starts and 2^q exchanges, q at least 2, the worst case costs p minus q bits, or none [ST-B046-001].",
+   "new": "With 2^p starts and 2^q exchanges, q at least 2, the worst case costs p minus q bits, or none [ST-B046-001].\n- **Learning a record is priced apart from storing it.** For an unknown binary subspace, the same on each preparation, and runs that only add basis controls and read one exact bit: runs fixed in advance need exactly C(d, ⌊d/2⌋) fresh preparations, runs using earlier answers at most d + ⌊d²/4⌋, six against five at d = 4 [DN-RECUR-70, DN-RECUR-41, DN-RECUR-72, DN-RECUR-42, DN-RECUR-44]. Written, with finite checks; replayed in small cases by the recovery session, by its account [DN-RECUR-45, DN-RECUR-21].",
+   "reason": "Part 4 of the note. The thread has no count for acquiring a record in this model; step 3.9 holds one other count of fixed against adaptive. Source: Scaling.md, lines 9 to 27 and the table at line 37."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "So *fixed* and *cheap to build* are different things, and 3.7 says where the difference sits.",
+   "new": "So *fixed* and *cheap to build* are different things, and 3.7 says where the difference sits.\n- Paid steps price building. Getting the record is a third thing, with exact counts of its own in fresh preparations (3.9, *Learning a record*); the study that has them says: \"These are bounds on runs, not claims about the cost of storing the answer.\" [DN-RECUR-43]. Its exact bit is granted, and against a rival with a constant reply no number of resets recovers the unknown [DN-RECUR-46, DN-RECUR-45].",
+   "reason": "Part 4 of the note, checked against step 3.10: that step prices building in paid steps and names no price for acquiring. Source: Scaling.md, lines 33 and 49; README.md, line 3."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "A later study builds this order at every size under its strict rule: a hand reduction to bounded checks, not Lean for every width [DN-EXEC-137, DN-EXEC-139].",
+   "new": "A later study builds this order at every size under its strict rule: a hand reduction to bounded checks, not Lean for every width [DN-EXEC-137, DN-EXEC-139]. A deterministic run shows the same split with no chance at all. In one audit a generator with no fresh random input needs a new record for every n, and at a fixed time its entropy given the seed is zero: \"Unbounded reachable distinctions measure a different property.\" [DN-RECUR-49, DN-RECUR-13]. For Rule 90 with a marked cell: \"The Shannon entropy is a property of the sampling law on those profiles.\" [DN-RECUR-52].",
+   "reason": "Parts 2 and 3 of the note. The bullet has the case of less than two bits of entropy; the sources give the case of zero entropy with unbounded need. Placed at the end of the bullet, after the text that another package added. Sources: audit-observation-29159/README.md, line 46; endogenous-285a9/Bridges.md, line 17."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "A check of 17 December found only the lower bound registered [D-core-025-024].",
+   "new": "A check of 17 December found only the lower bound registered [D-core-025-024].\n- **What closing a braid keeps.** A hidden braid on n strands is read through closures after any appended braid, by a signed value at one root or by its square, each query on a fresh copy [DN-RECUR-58]. In that written deduction the signed reading has exactly 2^n·n! future profiles and the square half as many; with the end permutation known, n queries against n − 1, and one signed knot value is exactly the missing bit [DN-RECUR-59, DN-RECUR-60, DN-RECUR-57].",
+   "reason": "Part 5 of the note. No part file holds the braid-closure study. Source: higher-frontier-dec18/Proof.md, lines 9 to 15 and 62."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "With arbitrary expectation readings the first gap costs dim V − dim L0 more independent readings, and the second gap can exist without the first [DN-SPINE-97].",
+   "new": "With arbitrary expectation readings the first gap costs dim V − dim L0 more independent readings, and the second gap can exist without the first [DN-SPINE-97]. Nor does the number of states follow the linear rank. In the braid study of the bullet above, keeping the sign doubles the states and lowers the rank of the full table of responses, from C(2n, n)/2 to 2^(n−1): 10 against 4 on three strands [DN-RECUR-61, DN-RECUR-23].",
+   "reason": "Part 5 of the note: state count and linear rank move in opposite directions. Source: higher-frontier-dec18/Proof.md, line 64."
+  },
+  {
+   "part": "C2",
+   "kind": "addition",
+   "old": "Shannon's formula is supplied [D3-information-memory-007]",
+   "new": "Shannon's formula is supplied [D3-information-memory-007]. One audit of 19 December keeps three statements about one pair of observations apart. With chance p on one of two preparations: the measured Shannon entropy of the next report is h₂(p), 0.080793 bits at p = 0.01; the score over opposite pairs is 1 whatever the weights; the weighted sign correlation is 1 − 2p, zero exactly at one half [ST-B111-006, ST-B111-007, DN-RECUR-47]. A program carries the first step: the present report does not fix the next [OB-RECUR-6-035]",
+   "reason": "Part 2 of the note. The row joins the bit to the right angle; the audit shows that three quantities with those names differ on one pair. Source: audit-observation-29159/README.md, line 9; Pair.obl, lines 12 and 13."
+  },
+  {
+   "part": "C2",
+   "kind": "addition",
+   "old": "For the Kramers-Wannier defect the failure \"lives in the cross terms of a signed sum\" [J-extra-021-028]",
+   "new": "For the Kramers-Wannier defect the failure \"lives in the cross terms of a signed sum\" [J-extra-021-028]. A deterministic rule with no sign gives one more case (17 December). Rule 90 on finite rows is one-to-one, yet the reading at a passive mark merges two marks at one time and parts them at the next, so no single chance map carries the middle reading on; a program states the two-mark table [ST-B039-030, DN-RECUR-56, OB-RECUR-3-031]. \"Indivisibility is a claim about one shared map across preparations.\" [DN-RECUR-53]",
+   "reason": "Part 3 of the note. The row has cases with and without a sign; this one is a deterministic local rule that loses nothing. Source: endogenous-285a9/Bridges.md, lines 38, 40 and 52; models/Indivisible.obl. Placed at the end of the row."
+  },
+  {
+   "part": "C2",
+   "kind": "addition",
+   "old": "When this source supplies the turns of a world of four profiles with declared permissions, no finite deterministic autonomous machine alone gives a permitted output for ever, by a written proof; a controller with supplied selectors needs two bits [ST-B039-040, ST-B039-039, ST-B039-041]",
+   "new": "When this source supplies the turns of a world of four profiles with declared permissions, no finite deterministic autonomous machine alone gives a permitted output for ever, by a written proof; a controller with supplied selectors needs two bits [ST-B039-040, ST-B039-039, ST-B039-041]. In a fourth, Rule 90 from one occupied cell: at T = 2^m, answering all declared arrival readings for the T/2 − 1 inner marks needs that many states [ST-B039-031]. The cell beside the seed fires exactly at the times 2^k − 1, so no autonomous machine with a finite list of states makes that stream; stated in Lean [OB-RECUR-3-026, OB-RECUR-3-027]. Finding the mark and timing the reading are priced apart [ST-B039-032]",
+   "reason": "Part 3 of the note. This row is the named topic of the study and lacks it. Source: endogenous-285a9/Bridges.md, line 13; proof/FutureDistinction.lean, lines 325 and 395."
+  },
+  {
+   "part": "C3",
+   "kind": "addition",
+   "old": "Memory is exact only for a supplied list (3.9).",
+   "new": "Memory is exact only for a supplied list (3.9). And a full list for one test does not hold what happened: in one model every finite run of inner events fits every table of later answers, and telling d of them apart costs exactly 2^d tag values (3.9) [ST-B043-001, DN-RECUR-34].",
+   "reason": "Part 1 of the note, for gap 14 of section 7: the gap says that the list is supplied; the source adds that even the full list for one test leaves the events free."
+  },
+  {
+   "part": "B3",
+   "kind": "addition",
+   "old": "The recovery session replayed the second count only, by its account [DN-GAMMA-20].",
+   "new": "The recovery session replayed the second count only, by its account [DN-GAMMA-20]. A table of every later answer to one test does not hold the branch either: in one model of recursive comparison, whether the first pair tied or emitted is free at every pass, above every such table (3.9) [ST-B043-001, DN-RECUR-33].",
+   "reason": "Part 1 of the note, for item 6 of step 3.11 (the branch taken). Source: Joint.md, lines 3 and 62."
+  },
+  {
+   "part": "C1",
+   "kind": "addition",
+   "old": "The record prices repairs in several units: labels [ST-R008-003], requests [ST-B065-001], paid steps [T-dict-21], and states (3.9).",
+   "new": "The record prices repairs in several units: labels [ST-R008-003], requests [ST-B065-001], paid steps [T-dict-21], and states (3.9). One more unit is the fresh preparation: learning an unknown subspace has exact counts of runs, apart from the cost of storing it (3.9) [DN-RECUR-43].",
+   "reason": "Part 4 of the note, for section 4: the list of units lacks the unit of acquiring. Source: Scaling.md, line 33."
+  }
+ ],
+ "digests": [
+  {
+   "note": "drive-live-20261223/RECURSIVE-MEMORY-AND-OBSERVATION.md",
+   "drive_time_utc": "2026-12-23 19:52",
+   "text": "RECURSIVE-MEMORY-AND-OBSERVATION.md, 23 December, 19:52 UTC, the newest note. Title: \"Recursive memory, unobservable events, and the cost of learning a record\" [DN-RECUR-65]. It selects six studies with duplicate copies: 632 paths, 300 texts, 195 Lean files, 137 `.obl` programs [DN-RECUR-01, DN-RECUR-02]. Results, in its order. One: a table of every later answer can miss every inner event; tag counts 2^d, 3^d, 6^d [DN-RECUR-07, DN-RECUR-08]. Two: measured entropy, the opposite-pair score and sign correlation are three statements [DN-RECUR-11]. Three: Rule 90 needs T/2 − 1 states and has a reading with no divider [DN-RECUR-14, DN-RECUR-15]. Four: learning a subspace costs C(d, ⌊d/2⌋) fixed runs, at most d + ⌊d²/4⌋ adaptive ones [DN-RECUR-19]. Five: on braid closures the sign doubles the states and lowers the rank [DN-RECUR-22, DN-RECUR-23]. It replayed finite counts for parts 1, 3, 4 and 5, not the gate counts of part 2 [DN-RECUR-10, DN-RECUR-17, DN-RECUR-21, DN-RECUR-25, DN-RECUR-13]. Limits: no Lean compiled again; 121 recording gaps open; these are proofs from before the night [DN-RECUR-31, DN-RECUR-03, DN-RECUR-26]. For the open point it changes nothing. It adds one exact limit: a full table of later answers leaves what happened free [DN-RECUR-07]."
+  }
+ ],
+ "obl_rows": [
+  "| A table of every later answer to the completion test permits every finite run of first-pair events; the joint digits above one final word number 6^n | 3-studies/memory-and-records/continuation-readout/whole-theory | no `.obl` program; `Joint.lean` | none | `unrestricted`, `independentWithin`, `exactRepair`, `six`, `sharp` | Lean by the study's account; the length and reversible-price formulas are written proofs; not compiled again by the note | [OB-RECUR-3-023, OB-RECUR-3-024, OB-RECUR-3-025, DN-RECUR-67, DN-RECUR-38] |",
+  "| The reply to every later completion question needs exactly 3^d tag values on words shorter than 2^d; a reply of finite rank is constant | 3-studies/memory-and-records/continuation-readout/addresses, recursive | no `.obl` program; `addresses/Probe.lean`, `recursive/Probe.lean` | none | `minimum`, `flat`; a 3^d lower bound for the d-level reader | Lean by the study's account; the count for words of any length is written only (reader's card) | [OB-RECUR-1-030, OB-RECUR-1-031, OB-RECUR-3-006, ST-B041-002] |",
+  "| Delayed copies of any test that is not constant are linearly independent; later answers with a tag recover the inner trace exactly when the tag is one-to-one | 3-studies/memory-and-records/continuation-readout/closure-verdict | no `.obl` program; `Closure.lean` | none | the independence theorem; `traceRepair` | Lean; the least count 2^n at fixed n is written only (reader's card) | [OB-RECUR-2-005, OB-RECUR-2-006] |",
+  "| In one recursive family, a biased rate needs a one-to-one tag on the 2^d tapes at depth d; predictive dimension is finite exactly at rate one half | 3-studies/memory-and-records/continuation-readout/addresses | no `.obl` program; `Storage.lean` | none | `minimum`, `dichotomy` | Lean by the study's account | [OB-RECUR-1-028, OB-RECUR-1-029] |",
+  "| Under reproduction in every window, the futures after AB and BA agree exactly when the law is fair; six returns are enough | 3-studies/memory-and-records/continuation-readout/addresses | no `.obl` program; `Memory.lean` | none | `rigid`, `six`, `hiddenBound` | Lean by the study's account | [OB-RECUR-1-025, OB-RECUR-1-026, OB-RECUR-1-027] |",
+  "| Erasing finished return tests leaves one free rate p; one added bound between weights a contact apart leaves only the rate (3 − √5)/2 | 3-studies/memory-and-records/continuation-readout/refinements, elapsed | no `.obl` program; `refinements/Probe.lean`, `elapsed/Probe.lean` | none | `consistent`, `contactSelection`, `calibration` | Lean by the study's account; an audit in the folder refutes uniqueness without the bound | [OB-RECUR-2-019, OB-RECUR-2-018, OB-RECUR-2-017, ST-B043-004] |",
+  "| Where a step merges two pasts, no formula in the later readings gives a test that tells them apart | 3-studies/memory-and-records/continuation-readout/finite-reach | no `.obl` program; `Temporal.lean` | none | `no_later_formula` | Lean; the statement on rank is written only (reader's card) | [OB-RECUR-2-024] |",
+  "| With r and s unknown moves, the start is recoverable exactly when i + r + s < j | 3-studies/memory-and-records/continuation-readout/collective | no `.obl` program; `Collective.lean` | none | `robust` | Lean by the study's account | [OB-RECUR-2-008] |",
+  "| Two fields: four mixed contacts recover the joint summary, and any reading that recovers it has at least 16 values | 3-studies/memory-and-records/continuation-readout/crossing, paired | no `.obl` program; `Crossing.lean`, `Paired.lean` | none | `jointRead`, `bound`, `joint_min` | Lean by the study's account | [OB-RECUR-2-010, OB-RECUR-2-012, OB-RECUR-3-013] |",
+  "| On a finite table, closure under disagreement holds exactly when every position is exposed and critical | 3-studies/memory-and-records/continuation-readout/dependence, emergence | no `.obl` program; `Dependence.lean`, `Third.lean` | none | `finite_iff`, `characterization` | Lean by the study's account | [OB-RECUR-2-013, OB-RECUR-2-021] |",
+  "| After one common letter, recovering d remainders needs exactly d + 1 tag values; the closure test is the least of its class | 3-studies/memory-and-records/continuation-readout/unresolved, identity | no `.obl` program; `unresolved/Probe.lean`, `identity/Probe.lean` | none | `exactRepair`, `least`, `dichotomy` | Lean by the study's account | [OB-RECUR-2-030, OB-RECUR-2-029, OB-RECUR-2-026] |",
+  "| On 12 positions each position's degree tells whether it received the first move; with no permission rule six alternating exchanges restore the table and lose who went first | 3-studies/memory-and-records/continuation-readout/imprint, arrow | no `.obl` program; `Proof.lean`, `Arrow.lean`, `Read.lean` | none | `selfRead`, `six`, `eraser` | Lean, with one finite check over 144 pairs | [OB-RECUR-2-032, OB-RECUR-1-033, OB-RECUR-1-034, OB-RECUR-2-001] |",
+  "| A rule that drops a link between ends with equal neighbourhoods changes nothing when done twice; reading the input back needs a one-to-one tag | 3-studies/memory-and-records/continuation-readout/no-trace | no `.obl` program; `Probe.lean` | none | `settled`, `repairLaw` | Lean by the study's account | [OB-RECUR-3-001, OB-RECUR-3-003] |",
+  "| For every rate p a law with full support reproduces itself under every fixed tie schedule; it breaks erasure unless p is one half | 3-studies/memory-and-records/continuation-readout/recursive | no `.obl` program; `Bias.lean` | none | `survives`, `biasBreaksErasure` | Lean by the study's account | [OB-RECUR-3-004, OB-RECUR-3-005] |",
+  "| A finite column space gives scales that are periodic in the end; the fair law follows only with supplied readout and limit hypotheses | 3-studies/memory-and-records/continuation-readout/finite-law | no `.obl` program; `Probe.lean` | none | `periodic`; the hypotheses stand in the statement | Lean for these; the folder's text states more than Lean and says so (reader's card) | [OB-RECUR-1-024, OB-RECUR-1-023, ST-B041-001] |",
+  "| In Rule 90 from one seed the cell beside the seed fires exactly at the times 2^k − 1; no autonomous machine with finitely many states makes that stream | 3-studies/memory-and-records/endogenous-285a9 | no `.obl` program for this; `proof/FutureDistinction.lean` | none | `rule90_site_one_pulse`, `no_finite_rule90_generator` | Lean (imports Std only); it proves neither the count T/2 − 1 nor the reading with no divider (reader's card) | [OB-RECUR-3-026, OB-RECUR-3-027] |",
+  "| Two marks, three times: the first reading fixes the middle one, the middle does not fix the last, first and last fix each other | 3-studies/memory-and-records/endogenous-285a9 | `models/Indivisible.obl` | `covers(before,during)` proved; `covers(during,after)` refuted; `covers(before,after)` and its reverse proved | none | a program with expected results; it matches the two-mark table of the report | [OB-RECUR-3-031, ST-B039-030] |",
+  "| For all phases of cycles of length up to n, 2n − 2 later readings tell every case apart and 2n − 3 leave a pair | 3-studies/memory-and-records/endogenous-285a9 | `models/Phases2.obl` to `Phases8.obl` | `perp` of the first 2n − 3 readings refuted, of 2n − 2 proved | none | programs; no report of the folder states this count (reader's card) | [OB-RECUR-3-033, OB-RECUR-3-034] |",
+  "| On 2^n cases, n atom readings tell all cases apart and none of them is fixed by the others | 3-studies/memory-and-records/endogenous-285a9 | `models/Profiles1.obl` to `Profiles6.obl` | `perp` of the n readings proved; n `covers` refuted | none | programs | [OB-RECUR-3-035, OB-RECUR-3-036] |",
+  "| From two bits, *do they differ* is free and *both yes* costs one paid step | 3-studies/memory-and-records/endogenous-285a9 | `models/Contact.obl` | `build` of the sum at price 0 proved, of the product at price 0 refuted; all three at price 1 proved; a `cancel` that fails once the product is added | none | a program | [OB-RECUR-3-029, OB-RECUR-3-030] |",
+  "| The local rule g = (a differs from b) and (b differs from c): three applications equal two; it is 1 exactly on 010 and 101 | 3-studies/memory-and-records/contact-memory-285a9 | `models/Echo_*.obl`, `Strip3` to `Strip6` | Echo: one paid product equals the table; Strips: each window product is independent of the inputs and the other products | `proof/Closure.lean`: `image`, `stable`, `separated`, `truth` | Lean (imports Std only); the folder holds plans and no report (reader's card) | [OB-RECUR-1-001, OB-RECUR-1-002, OB-RECUR-1-003, OB-RECUR-1-006, OB-RECUR-1-017] |",
+  "| In pairs of contacts the visible value does not recover the answer; incoming, write, carrier and answer recover one another in a cycle | 3-studies/memory-and-records/contact-memory-285a9 | seven `models/Pairs*.obl` | `covers([pair,visible],answer)` refuted; four `covers` proved in a cycle | none | programs; the reader counts 1,731 pairs | [OB-RECUR-1-011, OB-RECUR-1-012] |",
+  "| Three colours, two sides: a side's next colour is fixed by the other side's colour and not by its own; the move costs one paid product | 3-studies/obl-language/exchange-concordance-285a9 | `models/Exchange.obl` | `covers([a],nextA)` refuted, `covers([b],nextA)` proved; `build` of the move at price 0 refuted, at price 1 proved | `proof/Exchange.lean` (a certificate); `proof/ExchangeDirect.lean`: `primitive` (period 6), `must_distinguish` | Lean certificates restate the program; the folder has no report in prose (reader's cards) | [OB-RECUR-6-009, OB-RECUR-6-010, OB-RECUR-3-039, OB-RECUR-3-042, OB-RECUR-3-041] |",
+  "| Twelve histories under one braid: the missing colour, alone or with the order bit, cannot be reused; with the missing colour before it, it can | 3-studies/obl-language/exchange-concordance-285a9 | `models/Passage.obl` | `compile` gives 6, 12 and 2 classes; `reuse` refuted twice and proved twice | `proof/Passage.lean` | a Lean certificate; not proved to be the coarsest record (reader's card) | [OB-RECUR-6-019, OB-RECUR-6-020, OB-RECUR-3-044, OB-RECUR-3-045] |",
+  "| The sign of a triple product that does not commute decides who moved; the plain triple does not | 3-studies/obl-language/exchange-concordance-285a9 | `models/Handed.obl` | `covers(rotor,mover)` proved; `covers(square,mover)` refuted | `proof/Handed.lean` | a Lean certificate; its signs are written tables (reader's card) | [OB-RECUR-6-012, OB-RECUR-3-043] |",
+  "| No second reading fixed in advance fixes the target; a second reading chosen by the first does | 3-studies/obl-language/exchange-concordance-285a9 | `models/Adaptive.obl` | `covers([first,left],desired)` and `covers([first,right],desired)` refuted; `covers(chosen,desired)` proved, with `chosen` a `branch` | none | a program | [OB-RECUR-3-046] |",
+  "| In 49 tables the own view with a code of the arriving colour fixes the reply; the own view alone does not; in most tables no one-bit code is enough | 3-studies/obl-language/exchange-concordance-285a9 | 49 `models/Color_*.obl` | `covers([lip,encoded],answer)` proved; `covers([lip],answer)` refuted; eight one-bit codes judged in each file | none | programs; for one table a session report says four symbols where the program shows only more than one bit (reader's card) | [OB-RECUR-4-014, OB-RECUR-5-001, OB-RECUR-5-003, OB-RECUR-6-001, OB-RECUR-4-037] |",
+  "| Two channel bits fix whether a side stays live, and neither bit alone does | 3-studies/obl-language/exchange-concordance-285a9 | `models/Both_*.obl` (two files) | `covers([east,west],leftLive)` proved; each bit alone refuted; `force` of the product both ways | none | programs; the three targets are one column (reader's card) | [OB-RECUR-4-008, OB-RECUR-4-007, OB-RECUR-4-009] |",
+  "| Two preparations with one present report: the report after the turn B is not fixed by it; one more bit fixes it | 3-studies/whole-picture-and-reviews/audit-observation-29159 | `Pair.obl` | `covers(now,afterB)` refuted; `covers([now,y],afterB)` proved; `force(now,0,afterB,\"free\")` proved | none: `Sources.lean` has no theorem, only display commands | a program of seven judgments; the entropy values are in no program (reader's card) | [OB-RECUR-6-035, DN-RECUR-66, OB-RECUR-6-034] |",
+  "| The generator and its controller as gate circuits against their tables, for widths up to 5 | 3-studies/whole-picture-and-reviews/audit-observation-29159 | `Tick.obl`, `Profile0.obl` to `Profile5.obl`, `Seed1` to `Seed5` (parts) | `force` judgments that an output equals its table (137 by the reader's count) | none | programs; the report gives 3w − 1 paid products at every width, the programs reach width 5; the run costs are in no program and are not replayed by the note | [OB-RECUR-6-036, OB-RECUR-6-038, OB-RECUR-6-040, DN-RECUR-50, DN-RECUR-13] |",
+  "| Four intensity probes tell apart all guarded rotations; any record that fixes all knot signs fixes the signed input | 3-studies/whole-picture-and-reviews/higher-frontier-dec18 | no `.obl` program; `Probe.lean` | none | `separates`, `recover`, `collision`, `sign_required` | Lean; the signed, adaptive and all-size results of the report are outside it, by the report | [OB-RECUR-6-046, OB-RECUR-6-047, DN-RECUR-63] |",
+  "| Same future exactly when same quaternion code holds exactly under three conditions: common doubles, a return, a double that can be seen | 3-studies/whole-picture-and-reviews/higher-frontier-dec18/foundation | no `.obl` program; `foundation/Probe.lean`, `Models.lean`, `Signed.lean` | none | `triangle`, `conjunction`, `commute_iff` | Lean by the study's account | [OB-RECUR-6-049, OB-RECUR-6-048, OB-RECUR-6-051] |",
+  "| The three conditions do not follow from one another: one rule has the last alone, and the classes under the first alone are given by one index | 3-studies/whole-picture-and-reviews/higher-frontier-dec18/otherness | no `.obl` program; `otherness/Probe.lean`, `Common.lean` | none | `copied`, `binarySeparation` | Lean; the counts of futures in the report are not in Lean (reader's card) | [OB-RECUR-7-002, OB-RECUR-7-001, OB-RECUR-7-003, OB-RECUR-6-056] |",
+  "| Squares of window values cannot give the sign of one loop of eight letters; a four-entry test at a seam reads 2t quarter turns | 3-studies/whole-picture-and-reviews/higher-frontier-dec18/reference | no `.obl` program; `Width.lean`, `Seam.lean`, `reference/Probe.lean` | none | `contiguous`, `lower`, `exactSign`, `implements` | Lean; that width four is enough is written only (reader's card) | [OB-RECUR-7-008, OB-RECUR-7-009, OB-RECUR-7-006, OB-RECUR-7-004] |",
+  "| A word of 345 operations performs one map and restores the borrowed registers; a route is not trivial exactly when its indices take two values | 3-studies/whole-picture-and-reviews/higher-frontier-dec18/otherness/fixtures/twist | no `.obl` program; `Circuit.lean`, `RegisterTable.lean`, `Routes.lean` | none | `restored`, `certificate`, `nonzero_iff` | Lean; no report of the folder states these three files (reader's card) | [OB-RECUR-6-052, OB-RECUR-6-054, OB-RECUR-6-055] |"
+ ],
+ "bearing_on_main_statement": "Nothing in the note, in its source files or in the programs and Lean files contradicts the main statement. The note supports it. Each of its five results is stated with its own model: the boundary, the suffixes and the event are part of the experiment in part 1 [DN-RECUR-32]; the exact bit of part 4 is granted [DN-RECUR-46]; the reading of part 5 is a mathematical oracle [DN-RECUR-58]. It claims no law of selection: the source of part 1 makes no claim about autonomous selection of a trace [DN-RECUR-39], and the source of part 4 leaves open an internal source of fresh preparations [DN-RECUR-45]. Rows 9 and 10 of table B, checked against parts 1 and 4. Row 9 is right for its question: the table of all later answers is the least record for later answers. Part 1 puts an exact limit beside it: in one model that table leaves every run of inner events free, at exact prices 2^d, 3^d and 6^d [DN-RECUR-34]. So the words *state, memory* in row 9 mean state for prediction; a record of what happened is a further demand. The thread says this once, in step 3.9, and I give a tighter text and the counts there. Row 10 is right for its question, the price of building in paid steps. Part 4 shows that acquiring has exact counts of its own, in fresh preparations, and the source keeps them apart from storing [DN-RECUR-43]. Row 10 carries layer 5, which the thread names as acquiring and computing, and gives a price for computing only. I do not change either row: neither is wrong against a source. For the open point the note changes nothing. Two things bear on how it is worded. First, the fifth point of the note keeps full profiles, true histories, actions, acquired evidence and holders apart [DN-RECUR-30]; that agrees with the six layers [T-spine-02, T-spine-03]. Second, part 1 is an exact case for the clause of the short form on what happens: even a complete table of later answers to one test does not hold the events, so a law of events cannot be read off a law of prediction in that model [DN-RECUR-33]. One sentence of the short form is too narrow against this note. A1, the bullet *The newest notes*, says of the seven notes from 18:19 to 19:52 UTC: *Each takes studies of 19 and 20 December as the exact sources under the results of the night*, with the id T-note-11. The sources of this note are dated 17 to 19 December: the study on learning a subspace is of 17 December [DN-RECUR-74], the derivation behind part 1 has its cutoff on 18 December [DN-RECUR-75], the braid study is a deduction of 18 December [DN-RECUR-57], and the audit is of 19 December [ST-B111-006]. The record that the sentence cites is from another note and gives no dates. I do not rewrite the short form; the fix is to say *studies of 17 to 20 December*. Section 8 (C4) still names two notes of 02:52 and 03:49 UTC as the two newest; step 3.17 (B6) has no entry yet for this note.",
+ "evidence_records": 75,
+ "evidence_all_exact": true,
+ "contradictions": [
+  {
+   "sentence": "Each takes studies of 19 and 20 December as the exact sources under the results of the night [T-note-11].",
+   "place": "A1, section 1, the short form, the bullet *The newest notes* (line 31 of the part file)",
+   "why": "Not a contradiction of the main statement: a sentence of the short form that is too narrow for this note. Its sources are dated 17 to 19 December: Scaling.md is of 17 December [DN-RECUR-74], the derivation H31 to H39 has its cutoff on 18 December [DN-RECUR-75], Proof.md is a deduction of 18 December [DN-RECUR-57], the audit is of 19 December [ST-B111-006]. The cited record T-note-11 is from another note and holds no dates."
+  }
+ ],
+ "not_done": "All seven reader cards were there and were used. I read the note, the seven cards, the six source reports that the note names (Joint.md, the README and Scaling.md of continuation-readout, the README of audit-observation-29159, Bridges.md, Proof.md) and, at the lines that matter, Joint.lean, addresses/Probe.lean, closure-verdict/Closure.lean, FutureDistinction.lean (its list of statements), higher-frontier-dec18/Probe.lean, contact-memory Closure.lean and the programs Pair.obl, Indivisible.obl, Site.obl, Phases2.obl, Contact.obl, Adaptive.obl, Passage.obl, Exchange.obl and Pairs0. Of the thread I read A1, B2 (steps 3.9 and 3.10) and section 7 in full; for B3, C1 and C2 I read the start of each paragraph and the rows and items that I change in full; A2a, A2b, A2c, B1, B4, B5, C2b and C4 I searched for the study folders, the study ids and the key words, and did not read line by line. The whole-theory README (29 KB) and H.md I searched for H31 to H39 and the transcript counts; I did not read them in full. For the rows of the table on .obl whose Lean files I did not open myself (rows on Storage, Memory, refinements, elapsed, finite-reach, collective, crossing, paired, dependence, emergence, unresolved, identity, imprint, arrow, no-trace, Bias, finite-law, foundation, otherness, reference, twist, Handed, Both and the Color series beyond the judgments quoted), I checked the row against the readers' stored passages, which the checker finds word for word in the files; I did not read those files again. Part 4 of the note has no program and no Lean file, so it has no row. Results of the package left without a row: sharing, single, triangle, origin, synthesis/Reach, actual/Recursive, the smaller control programs of exchange-concordance (All2 to All6, AllFutures, Audit, Choice, Clockless, Receive, TwoHands, ToContact, ToHistory, Neighborhood, Population, Trace) and of contact-memory (Acquire, Exit, Reached, Silent, Neighborhood), and Site, Tile and Order of endogenous-285a9; the readers' cards hold them. The part files changed while I worked: all of them were written again at 20:35, with the changes of earlier packages and the new parts B6 (3.17) and B7 (3.18). I checked every old text again against the changed files, moved five additions to the end of their bullet or row where another package had added text after my first place, and dropped one correction to A1 that was already made there. I did not read the changed parts again in full, so an addition of mine may repeat something that another package added in the same hour; I searched the changed files for the study folders, for Rule 90, the braid study and the counts, and found nothing of them. Nothing was run. No proof was rebuilt. I did not change C4 or the short form of A1; both need this note (see the bearing)."
+}

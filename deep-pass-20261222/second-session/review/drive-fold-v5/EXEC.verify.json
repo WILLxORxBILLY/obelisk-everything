@@ -1,0 +1,145 @@
+{
+ "package": "EXEC",
+ "entries_checked": 32,
+ "faults": [
+  {
+   "entry_kind": "row",
+   "index": 5,
+   "severity": "high",
+   "verdict": "fix",
+   "reason": "The row states, for every update that keeps inclusion, that the pooled run equals a branch at a step exactly when that branch holds every branch then. Lean `Fusion.hit` proves one direction only (maximal-29199/Probe.lean, line 18). The other direction is false by the study's own census: pooling at steps 0, 1, 2 fails in 17,388, 7,322 and 180 menus that do have a greatest branch (Read.md, line 25). The written equivalence is between a branch that is greatest from some step on and pooling at some step (Read.md, line 17). Also: the digit in `fused2`, `fused3`, `early3` names the branch (five of each, compared with `top0` to `top4`), not a pooling step; the claims of records DN-EXEC-166 and DN-EXEC-167 read it as a step and should be corrected too.",
+   "new_text": "| For an update that keeps inclusion: if the pooled run equals one branch at a step, that branch holds every branch at that step; the inclusion-greatest states must be kept | `3-studies/exchange-and-witnesses/maximal-29199` | `Twin.obl`, `Sharp.obl` | `Twin.obl`: for each of five branches, on all 31 menus, the reading `fused` and the reading `top` never differ (five `force` judgments); by the report these compare *the pooled run equals this branch* with *this branch holds the union*, after ten updates. The number in a name is the branch: with all five offered, `fused2` and `fused3` are both forced 1 and `early2` is forced 0. `Sharp.obl`: `early3` forced 0, `fused3` forced 1; the long generated readings were not traced | `Probe.lean`: `Fusion.hit` (this direction only), `persist`, `prune`, `essential` | general implications in Lean; the converse, for a branch that is greatest from some step on and pooling at some step, is written; census computed; by the report | [DN-EXEC-172, DN-EXEC-166, DN-EXEC-167, DN-EXEC-171, DN-EXEC-128, DN-EXEC-135, DN-EXEC-136, DN-EXEC-134, OB-EARLY-1-045] |"
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 12,
+   "severity": "high",
+   "verdict": "fix",
+   "reason": "Same fault as row 5, in prose. \"The pooled set, run on, equals one actual branch at some step exactly when that branch holds every other from some step on\" reads as pooling at the start; that direction fails in the study's census (pooling at steps 0 to 2 fails in menus with a greatest branch). The source's equivalence needs \"pooling at some step\" and says it does not predict how early pooling can start (maximal-29199/Read.md, line 17). The limit of the least-family result (negative questions can need the dropped cases, line 21, DN-EXEC-130) was left out.",
+   "new_text": "An end point need not fix what may come next either: in one class of reusable machines two histories reach the same end point at every preparation and allow different next results [RS-B3-15]. Pooling has an exact test, for any update that keeps inclusion: pooling at some step, then running on, gives one actual branch exactly when that branch holds every other from some step on; it does not say how early [DN-EXEC-128, DN-EXEC-135]. The inclusion-greatest branches are the least family of actual states for positive questions of existence; negative questions can need more [DN-EXEC-129, DN-EXEC-130]. In 35 census cases a greatest branch exists and no symmetry-respecting rule can name it [DN-EXEC-133]."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 10,
+   "severity": "medium",
+   "verdict": "fix",
+   "reason": "\"Two snapshots recover every preparation\" is too wide. The same report shows that the hidden m is found only by a delay of up to n \u2212 1 ticks, and that this horizon is sharp (common-29199/Result.md, line 73); the source's words are \"full two-snapshot recovery\" for the unordered reading of the pair (line 41). Also m is the smaller of the two lengths inside the block of two occurrences, not of \"two block lengths\". The triple (m, i, j) is not in the quote of DN-EXEC-110; DN-EXEC-92 holds it.",
+   "new_text": "The matched cylinder shares this [H-older-docs-033-024]. One study names what is lost in its own model of the cylinder: the smaller, m, of the two lengths in its block of two. The exact state for every later reading is the triple (m, i, j): n\u00b2(n + 1)/2 states on n levels [DN-EXEC-92, DN-EXEC-110]. In that family, two snapshots of the unnamed reading recover the ordered pair in full exactly when the two blocks differ in size [DN-EXEC-109]. Written proofs; Lean checks named identities [DN-EXEC-112]."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 13,
+   "severity": "medium",
+   "verdict": "fix",
+   "reason": "The numbers 3/4 and 3/11 lack their model. They hold for a = b = 2, in the extended model where any set of designated seeds may be delayed, and they are the mass on the upper outcomes (law-29199/Read.md, line 74; statement 3 at line 11 says this changes the preparation budget). \"On the same outcomes\" names none of this. The clause \"every stationary law gives each orbit any weight\" does not parse; the source says every stationary law spreads a weight evenly along each orbit and any such mixture is stationary (lines 66 to 70).",
+   "new_text": "The weights of a reading are supplied in each part [T-how-01]. One study's dynamics leaves them free. Under its strict rule, on prepared runs, each recurrent orbit is a fixed point or a two-cycle; a law of chance is kept exactly when it spreads a weight evenly along each orbit; any weights do [DN-EXEC-140, DN-EXEC-141]. With any chosen seeds delayed and two states on each level, two such laws, symmetric and of full support, put 3/4 and 3/11 on the upper outcomes; a hand reduction to bounded checks [DN-EXEC-143, DN-EXEC-139]."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 5,
+   "severity": "medium",
+   "verdict": "fix",
+   "reason": "\"The count is of crossings carried out, not of machine time\" has no count before it: the bullet counts bits (ST-B074-006). As written it says that the bit count is a count of crossings. The source's crossing count is separate: of the order of n\u00b2 crossings are necessary and sufficient to read the free entries back (forced-29078/Read.md, line 55). The corrected text states that count.",
+   "new_text": "Refusal is what forces memory: \"If there is no refusal and no other output, every state permits every word. A one-state implementation suffices.\" [ST-B074-009]. The forced record is linear: after each accepted run the next guard is a sum of entries of the first table, and two tables have the same executable words exactly when their difference is invisible to every such guard [DN-EXEC-145]. In the family the (n \u2212 2)(n \u2212 3)/2 free entries leave the opening run unchanged, and each changes a later run [DN-EXEC-146, ST-B074-006]. Reading them back takes of the order of n\u00b2 crossings; machine time is another count [DN-EXEC-147]."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 7,
+   "severity": "low",
+   "verdict": "fix",
+   "reason": "\"When every difference must occur the gap is smaller, still without bound\" is a comparison of two results that no source makes, and \"the gap\" is not defined (the memory need in that case is m bits only for an affine code). The source gives the least fair entropy at full width: log\u2082 m plus a bounded number, reached by the two-level order with b near log\u2082 m (exponential-29199/Read.md, lines 59 and 67).",
+   "new_text": "In the model of such sets with each element switched on by a fair coin: \"An arbitrarily large exact memory requirement can coexist with less than two bits of Shannon entropy.\" [ST-R035-005]. When every difference must occur, the least entropy under fair switches is log\u2082 m plus a bounded number, for m points [DN-EXEC-79]. An order of a lower and b upper points reaches it, with b near log\u2082 m: 2^a + 2^b \u2212 1 records, every difference, entropy b + a/2^b [DN-EXEC-77, DN-EXEC-79]. A later study builds this order at every size under its strict rule: a hand reduction to bounded checks, not Lean for every width [DN-EXEC-137, DN-EXEC-139]."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 9,
+   "severity": "low",
+   "verdict": "fix",
+   "reason": "\"Builds both from a single reading\" is too wide: the report lists the counting among what is supplied (common-29199/Result.md, line 17), with unit mass for each history and unit conductance for each edit. The block sizes were missing: the masses 2i + 1 hold for a block of two against a block of one (lines 13 and 27; other sizes give other masses, line 37). \"Zero commutator\" was not explained.",
+   "new_text": "Carrier and weights are supplied (bridge 11) [O-newest-009]. One study gets both from one count of occupied levels and a supplied counting: unnamed blocks of two segments and of one; weight one per history and edit [DN-EXEC-104]. It gets masses 2i + 1 and the loss on repeating as an exact square of rank n(n \u2212 1) [DN-EXEC-105, DN-EXEC-107, DN-EXEC-108]. Weighing components and links makes the two operators commute, so the counting is a premise; its loss is not shown to be the later one [DN-EXEC-106, DN-EXEC-90, DN-EXEC-93]."
+  },
+  {
+   "entry_kind": "row",
+   "index": 1,
+   "severity": "low",
+   "verdict": "fix",
+   "reason": "Turns reach the 255 non-zero profiles; the zero profile is made by `produce(A,A)` (Path.obl, line 7; the report's table gives 255 for the added actor of weight four). \"In general\" hid the condition that every probe and every sum of two probes may act.",
+   "new_text": "| Eight probes in a path: adding actor `other(A,H)` lets turns reach all 255 non-zero profiles; with pair sums as actors, only complete graphs on 4, or 6 or more, fail | `3-studies/exchange-and-witnesses/enactment-3e80` | `Path.obl` | 256 judgments `prove covers(gap0, gapN)`: the difference between each profile (255 reached by turns, the zero one made by `produce`) and its sum built apart is covered by the zero reading | `Local.lean`: `clique`, `trapped`, `disjoint`, `permission` (local steps, not the classification) | classification, symmetry bound and rank theorem written; Lean checks local steps; by the report | [DN-EXEC-169, DN-EXEC-170, DN-EXEC-49, DN-EXEC-45, DN-EXEC-46, DN-EXEC-47, DN-EXEC-48, DN-EXEC-52, OB-EARLY-1-025] |"
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 3,
+   "severity": "low",
+   "verdict": "fix",
+   "reason": "\"The same study\" follows a sentence that cites three other sources (tables 712 and 728), so it has no clear referent. The limit sentence cites DN-EXEC-33, which the source states for the block record; the note's limit for all these results is DN-EXEC-10.",
+   "new_text": "Two of the 32,768 tables on six places, 712 and 728, answer alike through every run of fourteen requests; at the fifteenth one refuses and the other continues [O-newest-070, BD-G6-25, ST-R008-015]. The study that proves the block record has an exact test for one entry far from the diagonal, when every neighbour reading is given and all other entries are free: finitely many requests find the entry on every such table exactly when at most one silent neighbour pair lies between its two places [DN-EXEC-35]. With a smaller set of candidate tables a search can succeed where this test fails [DN-EXEC-36]. Both need named positions and the stated step [DN-EXEC-10, DN-EXEC-33]."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 14,
+   "severity": "low",
+   "verdict": "fix",
+   "reason": "\"Says which actors must be permitted\" is stronger than the source, which asks which actor permissions suffice and says that no added actor is necessary outside the exceptional graphs (enactment-3e80/Proof.md, lines 5 and 13).",
+   "new_text": "So the weak form of the open claim is built; the strong form fails on that bank. A second study builds the weak form with one fixed law for each table and says which permissions for actors are enough. With every probe and every sum of two probes as actor, turns reach every non-zero profile unless the reduced graph is complete on 4 points or on 6 or more; one sum of three then repairs it [DN-EXEC-49, DN-EXEC-51]. That a formed sum may act is assumed; the proof is written, and Lean checks local steps [DN-EXEC-168, DN-EXEC-52]."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 15,
+   "severity": "low",
+   "verdict": "fix",
+   "reason": "\"Makes five needless grants\" should be \"at least five\": the source says five unnecessary actions are unavoidable for any such rule on the full record; the six-coordinate rule makes seven (concordance-29199/Read.md, lines 84 to 91).",
+   "new_text": "A symmetry that swaps two actions defeats the choice at a fixed input, and one orientation bit repairs it [T-choice-02]. One study has the test for grants made place by place: each candidate applies one yes-or-no rule to its record, some candidates must be granted, some refused, and a family gets one grant at most. A rule exists exactly when the record classes that meet the required candidates hold no refused one and at most one of each family [DN-EXEC-153, DN-EXEC-173]. On its 18 families every such rule on the full record makes at least five needless grants [DN-EXEC-154, DN-EXEC-155]."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 16,
+   "severity": "low",
+   "verdict": "fix",
+   "reason": "The quote of DN-EXEC-58 covers the n + 27 bounds only; the note's sentence in DN-EXEC-22 covers n + 1, n + 7 and n + 27. The audit reports two explicit bounds of this kind, so \"one explicit bound\" becomes \"an explicit bound\" (audit_pnp_cycle6_7.md, line 57).",
+   "new_text": "At bounded depth of one kind of mixing the same audit confirms bounds above every polynomial; only at unrestricted depth do its bounds stay linear [RS-B2-12, ST-B010-023]. The part of the audit on the two later cycles reports an explicit bound, at least 8r + 1 paid steps for one family on 12r inputs, which by the note of 23 December is above one earlier ceiling [DN-EXEC-56, DN-EXEC-22]. Its bounds n + 1, n + 7 and n + 27 are for functions that exist and are not written down [DN-EXEC-22, DN-EXEC-58]. All of these are linear [DN-EXEC-57]."
+  },
+  {
+   "entry_kind": "row",
+   "index": 8,
+   "severity": "low",
+   "verdict": "fix",
+   "reason": "\"The full record of 24 bits\" is true of `Envelope.obl` (lines 272 and 273). `Panel.obl` refutes cover by six chosen bits (lines 56 and 57). The row gave one description for both programs.",
+   "new_text": "| A local rule of grants exists exactly when the least grant is legal; on the 18 families a grant leaves the rescue free and a refusal forces no rescue | `3-studies/whole-picture-and-reviews/concordance-29199` | `Envelope.obl`, `Panel.obl` | `Envelope.obl`: the full record of 24 bits does not cover gain or success (`refute covers`); `Panel.obl`: six chosen bits do not either; `force(grant,1,gain,\"free\")` and `force(grant,0,gain,0)` | `Selection.lean`: `policy`, `conflicts`; `Masks.lean`, parts `Envelope` and `Panel`: fourteen finite checks each | theorem with a Lean proof, by the report; the programs are finite checks | [DN-EXEC-163, DN-EXEC-173, DN-EXEC-153, DN-EXEC-155, DN-EXEC-156] |"
+  },
+  {
+   "entry_kind": "digest",
+   "index": 0,
+   "severity": "low",
+   "verdict": "fix",
+   "reason": "The digest does not say which studies the note selects, as the brief for digests asks. The corrected text names the sources of parts III and IV and stays within 190 words.",
+   "new_text": "**The execution note** (23 December, 01:27 UTC). It reads 33 exact files; 17 are new to the catalogue, two of them Lean [DN-EXEC-26]. Part I: three typed orders after the cutoff of 21 December; the second, for a deep research pass, has no final answer in the snapshot [DN-EXEC-01, DN-EXEC-02]. Part II: the turn is a candidate ingredient of an execution law; the guarded step is another operation [DN-EXEC-05, BD-G6-03]. Part III, from the contacts theorem: the exact state under the guarded step at every length, a count law, a test for one far entry [DN-EXEC-07, DN-EXEC-08, DN-EXEC-10]. Part IV, from `enactment-3e80` and `necessity-29078`: the exact set of viable actors [DN-EXEC-12, DN-EXEC-13]. Part V: task 85 [DN-EXEC-17]. Part VI: six research directions, kept as past judgments [DN-EXEC-04]. Part VII: an audit with linear bounds only [DN-EXEC-22]. Part VIII: what is missing [DN-EXEC-23]. Replayed by the recovery session, by its account: all 33,867 tables on one to six places; the depths 2, 3 and 6 [DN-EXEC-09, DN-EXEC-16]. Limits: no new overnight turn, no new Lean run [DN-EXEC-25, DN-EXEC-26]. Nothing changes for the open point: the admitted actions are not derived [DN-EXEC-11]."
+  },
+  {
+   "entry_kind": "digest",
+   "index": 1,
+   "severity": "low",
+   "verdict": "fix",
+   "reason": "The digest leaves out one limit that the note states and that matters for joining results: the projection form is not the later identity, and matching them needs the same contexts, averaging and normalization (the note, line 17; DN-EXEC-66).",
+   "new_text": "**The angular and entropy addendum** (23 December, 00:52 UTC; the note of the archive `Codex-Obelisk-exact-angular-and-entropy-source-addendum-20261223`). Six paths, five distinct files, from the pinned backup: one written derivation, one Lean file, one list of declaration places, three logs [DN-EXEC-60, DN-EXEC-84]. The angular Lean file: on three rational ports the triangle transport is the quarter turn, and twice it gives minus the start; two snapshots recover a state exactly when the pair of readings is one-to-one [DN-EXEC-62]. The exponential study: every difference of records occurs exactly when no three points stand in a row [DN-EXEC-64]; the fibre law and the entropy formula under fair switches [DN-EXEC-65]; the entropy identity, its correction term and a projection form [DN-EXEC-66]; a two-level order with entropy near log m [DN-EXEC-67, DN-EXEC-79]. Replayed by the recovery session, by its account: both on all 243 labelled orders of at most four points, and a code of three bits on seven cases [DN-EXEC-65]. Limits: some linked files were not found; no new Lean run; ports and transport are supplied; the projection form is not matched to the later identity [DN-EXEC-61, DN-EXEC-63, DN-EXEC-66]. It changes nothing for the open point."
+  },
+  {
+   "entry_kind": "digest",
+   "index": 2,
+   "severity": "low",
+   "verdict": "fix",
+   "reason": "The digest says \"six studies\" and names one. The corrected text names all six, in the order of its sentences, within 190 words.",
+   "new_text": "**The recursive foundations addendum** (23 December, 00:54 UTC; the note of the archive `Codex-Obelisk-recursive-foundations-exact-source-addendum-20261223`). Eleven paths from the same backup: seven reports and four Lean files, of six studies: `common-29199`, `self-admit-29199`, `maximal-29199`, `law-29199`, `forced-29078`, `concordance-29199` [DN-EXEC-87]. One count of occupied levels gives the masses of the cylinder and the loss on repeating as an exact square; the weights are part of the premise [DN-EXEC-89, DN-EXEC-91, DN-EXEC-90]. Pooling different histories before the update can make false outputs [DN-EXEC-94]. The inclusion-greatest states are the least family for positive questions of existence; in 35 cases no name of a winner is fixed [DN-EXEC-95, DN-EXEC-96]. Record width without bound under strict generation; recurrence with stationarity does not fix the weights [DN-EXEC-97, DN-EXEC-98]. With no requested target, execution alone forces of the order of n\u00b2 bits [DN-EXEC-99]. The last is carried unchanged [DN-EXEC-101]. The recovery session replayed no count here; it recomputed the file hashes [DN-EXEC-87]. Limits: Lean checks parts only; no overnight turn is closed; no claim of autonomy [DN-EXEC-88, DN-EXEC-103]. For the open point it sharpens one part: a proof, in one model, that the dynamics leaves the weights free [DN-EXEC-98, DN-EXEC-141]."
+  },
+  {
+   "entry_kind": "bearing",
+   "index": 0,
+   "severity": "low",
+   "verdict": "fix",
+   "reason": "Two statements are wider than their sources. \"The least-grant theorem is a local form of the same test\" is a reading: the report opens that part as a different interface (concordance-29199/Read.md, line 64). \"An independent replay of six sizes\" lacks \"by its account\". The status of the law study (a hand reduction to bounded checks) is added. The verdict itself, no contradiction, stands.",
+   "new_text": "Nothing in the three notes, in the study files that they carry, or in the Lean files and programs that I read contradicts the main statement. They support it in their own words: the execution note says of the all-length record that it is not a derivation of the action family from comparison [DN-EXEC-11]; the recursive addendum says that weights are part of the premise and ends with no claim of unrestricted autonomy [DN-EXEC-90, DN-EXEC-103]. What bears on section 1, with no rewrite proposed there. Row 18 and the short-form bullet on the open point: the law study is a proof, in one model and by a hand reduction to bounded checks, that a deterministic recurrent dynamics with stationarity leaves the weights free [DN-EXEC-141, DN-EXEC-143, DN-EXEC-139]; the common study gets weights from one reading, and only by a supplied counting [DN-EXEC-106]. Both are evidence for the row, not a repair of it. Row 12: the exact set of viable actors is already in 3.11; one sentence there was too wide and is corrected (the actors agree in the comparisons that S sees, not as changes of S) [DN-EXEC-40]. Row 9: the block record under the guarded step now has its count law and a replay of six sizes by the recovery session, by its account [DN-EXEC-34, DN-EXEC-09]. The sentence before table B (two, three and six requests): replayed by the recovery session, by its account; the row stands [DN-EXEC-16]. Row 17: the least-grant theorem is a test of the same kind at another interface, with one rule applied at each place; that it is a form of the row's test is my reading [DN-EXEC-153]. Row 10: the audit gives an explicit linear bound, 8r + 1 on 12r inputs; this agrees with the row [DN-EXEC-56, DN-EXEC-57]. No row of the two tables is wrong against these sources."
+  }
+ ],
+ "bearing_verdict": "The writer's verdict stands: nothing in the three notes, the eight study copies, the Lean files or the programs contradicts the main statement of the thread. I looked for a counter-case and found none. Two things bear on it more than the writer says. (1) law-29199 is a negative result for one route to the open point: in that model a deterministic dynamics, stationarity, symmetry under permuting copies and full support together still leave the weights free (Read.md, lines 66 to 74). That is evidence for row 18, as the writer says. (2) common-29199 joins two parts inside one model: one tie event gives the orientation contrast and the memory loss, and the weights come from a supplied counting (Result.md, lines 45 to 59). This is a join of the kind that section 1 lists as bridges; it is not one realization across contracts, and the study itself says that the cylinder does not fix the process under it. Two sentences of the bearing text were too wide and are corrected in the faults: the least-grant theorem as a form of row 17's test is a reading, and the replay of six sizes is by the recovery session's account.",
+ "verdict": "Usable after fixes; nothing is dropped. 32 entries checked (17 replacements, 3 digests, 11 rows, the bearing). 17 faults: 2 high, 3 medium, 12 low. The two high faults are one mathematical error, stated twice (row 5 and replacement 12): an if-and-only-if at a single step that the Lean file proves in one direction only and that the study's own census refutes in the other. The three medium faults are missing or wrong conditions (replacements 10, 13, 5). Found right as written: replacements 0, 1, 2, 4, 6, 8, 11 and rows 0, 2, 3, 4, 6, 7, 9, 10 (rows 2 and 9 have no .obl program and say so). Mechanical checks all pass: 173 stored quotes exact, every old text occurs exactly once in its part file, every cited id resolves, every quote is inside a stored quote on its line, no banned word, no sorting by who wrote. The thread's existing sentences on forced-29078, necessity-29078, the order ideals, the entropy identity, the block record and task 85 agree with the sources, apart from the sentence that replacement 0 corrects. All eleven study copies in the recursive addendum, and the two in the angular addendum, are byte-equal to the collection's files. The card OB-EARLY-1 was there and agrees with the rows; it covers Lean files only, so I checked every row in the .obl file itself. Two evidence claims are wrong and outside the three lists: DN-EXEC-166 and DN-EXEC-167 read the digit in fused2, fused3, early3 as a pooling step; it is the branch. Not done: 21 exact files of the execution archive that carry no change here were not read (among them the two Blueprint editions, Settlement.md, Portfolio.md, Top-25.md, the F02, D11 and U1 sheets); Masks.lean was read at its statements; Path.obl, Envelope.obl, Panel.obl, Twin.obl and Sharp.obl of maximal-29199 and the three self-admit programs were read at their declarations and judgment lines; nothing was run. Report: /tmp/claude-0/s/359679107335/scratchpad/bw/dr/out/EXEC.verify.md",
+ "missed_by_the_writer": "Results that matter by logic and mathematics, in no change and not in the thread. (1) A sourced join of two studies: the contacts theorem says that the differences which the forced study's guards cannot see are exactly the entries between blocks that are not neighbours; the rank at one preparation is n(n \u2212 1)/2 \u2212 D, and a fixed-width name needs \u2308log\u2082 N(n)\u2309 bits, two different counts (contacts/Theorem.md, line 26). (2) A sourced join of two thread bullets: for distinct-state switches the correction term of the entropy identity is zero, even with biased inputs, because each fibre is a subcube; duplicate causes break it (exponential-29199/Read.md, line 41). (3) Same file, line 53: the seven records have a code of three bits; one paid step is necessary and sufficient, and an extra contact (B OR C) moves that step into acquisition, which the study does not price. Line 31: one function Z(q) gives every entropy of the record, and its curvature is zero exactly for points with no order among them. (4) common-29199: one tie event gives the orientation contrast in its first moment and the memory loss in its variance (lines 45 to 59); the weights are the ones of largest entropy on the histories behind a reading (line 27); the cylinder does not fix the process under it [DN-EXEC-111, unused]; the two rank counts n(n \u2212 1) and 2n(n \u2212 1) are two resolutions, not a sum (line 65). (5) enactment-3e80: on a complete graph a deterministic update that respects every renaming reaches at most four profiles, whatever is permitted, and marks need 2^b \u2265 r \u2212 1 [DN-EXEC-50, unused]; this prices the mark of row 12 in one model. Also the rank theorem d = rank([D; T]) \u2212 rank(D) for added comparisons, and the path result that exactly 126 actors of weight four complete the reach. (6) self-admit-29199: on recurrent phases, inclusion of productive pairs, of outputs and of populations are the same, so the interaction's own questions identify the population [DN-EXEC-119, DN-EXEC-120, unused]; 554 of 1,142 failures are invisible to a check of outputs alone (Read.md, line 43); Bridges.md gives the failure as a measurable gap, forget then compose against compose then forget, equal to D(pool) minus pool(D) (line 17). That this has the form of the compression defect is my reading, not a result. (7) maximal-29199: no depth bound follows from strict generation alone [DN-EXEC-132, unused]. (8) law-29199: the seed set alone does not fix the outcome [DN-EXEC-144, unused]; H(state) = H(w) + mass on two-cycles and H(record) = H(w) (line 72). (9) forced-29078: 341 languages among 1,024 tables with only the first place open, nine bits against ten raw probes as two costs [DN-EXEC-148, DN-EXEC-151, unused]. (10) Execution note, part V: the exact form of an answer-only transcript (first informative reply equals the target up to complement, later replies constant in a branch) and the formula for the depth (Inquiry.md, lines 15 to 23). (11) necessity-29078: the direct theorem (target held to x or y and a positive contact give the actor x + y) is only in row 0, not in the thread's text; the hidden choice of actor costs log\u2082|H| bits (Read.md, line 42). The writer also noted, rightly, that section 8 of the thread says two archives of 23 December were not opened and that this sentence will need a replacement when step 3.17 goes in; none is proposed."
+}
