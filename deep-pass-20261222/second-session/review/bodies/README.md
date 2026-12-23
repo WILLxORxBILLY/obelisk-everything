@@ -4,7 +4,7 @@ Agent-written, 2026-12-23. A count of cited passages for each top folder showed 
 
 - `chunk-reports/`: readers went through those indexed passages in 40 parts. Each report lists up to 30 items that matter by logic and mathematics, with their ids, and says whether the thread holds them.
 - `BODY-<key>.md`: one writer for each body merged the reports, verified the leading items against the source files, and wrote: what the body is; what it holds in the order of its logic; what the thread lacks from it; where the thread is wrong against it; the names that section 5 lacks; what later work replaced; how the body orders the whole.
-- `bodies-applied.json`, when it is there: the exact corrections and additions that were then brought into the thread, each checked against its source.
+- `bodies-applied.json`: the 35 corrections and 118 additions that were then brought into the thread, each checked against its source by the agent that wrote it, with a short digest of each body (step 3.16 of the thread) and 112 names for section 5. A last round of readers then checked each of these changes again (`../thread-check-v4/last-check/`).
 
 The briefs are `../../briefs/BODY-BRIEF.md` and `../../briefs/APPLY-BODIES-BRIEF.md`.
 

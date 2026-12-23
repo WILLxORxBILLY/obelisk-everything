@@ -19,6 +19,8 @@ for f in glob.glob(S + '/bw/m/check3/*.md') + glob.glob(S + '/bw/m/check3/*.faul
 for f in glob.glob(V + '/*.changes.md') + glob.glob(V + '/*.verify.md'): put(f, R + '/review/thread-fix-v4/' + os.path.basename(f))
 put(V + '/journal-results.json', R + '/review/thread-fix-v4/results-of-the-agents.json')
 put(V + '/doubts-settled.json', R + '/review/thread-fix-v4/doubts-settled.json')
+put(V + '/last-check.json', R + '/review/thread-fix-v4/last-check.json')
+put(V + '/manual-patches-final.json', R + '/review/thread-fix-v4/changes-merged-by-hand-final.json')
 put(V + '/manual-patches.json', R + '/review/thread-fix-v4/changes-merged-by-hand.json')
 for f in glob.glob(S + '/bw/m/check5/*.md') + glob.glob(S + '/bw/m/check5/*.faults.json'): put(f, R + '/review/thread-check-v4/last-check/' + os.path.basename(f))
 for f in glob.glob(V + '/in/*.md'): put(f, R + '/review/thread-fix-v4/parts-before/' + os.path.basename(f))

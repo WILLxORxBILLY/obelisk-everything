@@ -387,4 +387,66 @@ pts4 = list(itertools.product(BIT, repeat=4)); aff4 = [(c,) + a for c in BIT for
 val4 = lambda f: tuple(f[0] ^ (sum(f[k + 1] & x[k] for k in range(4)) % 2) for x in pts4); affv4 = {val4(f) for f in aff4}
 chi4 = tuple((x[0] & x[3]) ^ (x[1] & x[2]) for x in pts4)
 say('N25 the pairing of two things that are live in every bit cannot be made with one paid product and sums (all 1024 pairs of readings); two products make it', not any(tuple(a ^ (b & c) for a, b, c in zip(chi4, pf, pg)) in affv4 for pf in affv4 for pg in affv4))
+# ---- checks added after the last check of version 4 (my own code; the referee's script was read as a guide) ----
+zero_ = lambda n_: [[Fr(0)] * n_ for _ in range(n_)]
+scal_ = lambda c_, A_: [[Fr(c_) * x for x in row] for row in A_]
+# N26: bridge 11 needs a step that is symmetric
+Pn = dg(1, 0); Tn = [[Fr(1), Fr(0)], [Fr(5), Fr(-1)]]
+PTPn = mmul(mmul(Pn, Tn), Pn); Dn = madd(Pn, mmul(PTPn, PTPn), -1); Ln = mmul(mmul(madd(eye(2), Pn, -1), Tn), Pn)
+say('N26 for a step that undoes itself and is not symmetric, the loss P - (PTP)^2 can be zero while the step sends a kept state out of the record', mmul(Tn, Tn) == eye(2) and Dn == zero_(2) and Ln != zero_(2))
+# N27: the quarter turn of bridge 11 holds on the smallest space only
+P3n = dg(1, 0, 0); T3n = [[Fr(0), Fr(1), Fr(0)], [Fr(1), Fr(0), Fr(0)], [Fr(0), Fr(0), Fr(1)]]; J3n = madd(scal_(2, P3n), eye(3), -1)
+a3n = madd(mmul(J3n, T3n), mmul(T3n, J3n)); JT3n = mmul(J3n, T3n); sq3 = mmul(JT3n, JT3n)
+say('N27 on three dimensions the step can send everything kept out of the record while the sign of the record and the step do not anticommute; on the smallest space that holds what is kept and where the step sends it, they do, and their product squares to -1',
+    mmul(mmul(P3n, T3n), P3n) == zero_(3) and a3n != zero_(3) and sq3 != scal_(-1, eye(3)) and all(a3n[r][c] == 0 for r in (0, 1) for c in (0, 1)) and all(sq3[r][c] == (-1 if r == c else 0) for r in (0, 1) for c in (0, 1)))
+# N28: bridges 1 and 11 joined
+ok28 = True
+for (a_, b_, c_) in [(3, 4, 5), (5, 12, 13), (8, 15, 17), (0, 1, 1), (1, 0, 1)]:
+    k_ = Fr(a_, c_); s_ = Fr(b_, c_); Tk = [[k_, s_], [s_, -k_]]; PTPk = mmul(mmul(Pn, Tk), Pn)
+    ok28 = ok28 and mmul(Tk, Tk) == eye(2) and madd(Pn, mmul(PTPk, PTPk), -1) == scal_(1 - k_ * k_, Pn)
+say('N28 take the two readings of bridge 1, with UV + VU = 2k, as record and step: the loss of bridge 11 is the plain number 1 - k^2, nothing at k = 1 or -1 and full at k = 0', ok28)
+# N29: the controlled form of the ordered exchange
+say('N29 with a bit x that switches the exchange on and a bit y that switches the sign on: sign, exchange, sign, exchange gives minus the start exactly when both bits are one',
+    all(mm(mm(mat((0, y, 0)), mat((x, 0, 0))), mm(mat((0, y, 0)), mat((x, 0, 0)))) == mat((0, 0, 2 * (x & y))) for x in BIT for y in BIT))
+# N30: the price of the sign of a product, with one choice of sign for each charge, used for both inputs and the output
+pts4n = list(itertools.product(BIT, repeat=4))
+aff4n = {tuple(c ^ (sum(f[k] & x[k] for k in range(4)) % 2) for x in pts4n) for c in BIT for f in itertools.product(BIT, repeat=4)}
+def price(tab):
+    if tab in aff4n: return 0
+    for pf in aff4n:
+        for pg in aff4n:
+            if tuple(t_ ^ (a & b) for t_, a, b in zip(tab, pf, pg)) in aff4n: return 1
+    return 2
+def prices(lifts):
+    out = set()
+    for pick in itertools.product(BIT, repeat=3):
+        sec = {(0, 0): 0}
+        for ch, b in zip([(1, 0), (0, 1), (1, 1)], pick): sec[ch] = lifts[ch][b]
+        tab = []
+        for (x1, z1, x2, z2) in pts4n:
+            c = mul((x1, z1, sec[(x1, z1)]), (x2, z2, sec[(x2, z2)])); d = (c[2] - sec[(c[0], c[1])]) % 4
+            tab.append(d >> 1)
+        out.add(price(tuple(tab)))
+    return out
+say('N30 the sign of a product of two signed charges costs one paid product for the real words and two for the words where every square is -1, for every choice of signs',
+    prices({(1, 0): (0, 2), (0, 1): (0, 2), (1, 1): (0, 2)}) == {1} and prices({(1, 0): (1, 3), (0, 1): (1, 3), (1, 1): (0, 2)}) == {2})
+# N31: choice is wider than the test for one answer
+random.seed(3); ok31 = True
+for _ in range(3000):
+    nx = random.randint(1, 5); na = random.randint(1, 4); ny = random.randint(1, 3)
+    read = [random.randrange(ny) for _ in range(nx)]; okm = [[random.random() < 0.6 for _ in range(na)] for _ in range(nx)]
+    exists = any(all(okm[x][f[read[x]]] for x in range(nx)) for f in itertools.product(range(na), repeat=ny))
+    crit = all(any(all(okm[x][a] for x in range(nx) if read[x] == y) for a in range(na)) for y in set(read))
+    ok31 = ok31 and exists == crit
+    ans = [random.randrange(na) for _ in range(nx)]                                  # each case allows exactly one answer
+    one = any(all(f[read[x]] == ans[x] for x in range(nx)) for f in itertools.product(range(na), repeat=ny))
+    ok31 = ok31 and one == all(ans[x] == ans[y] for x in range(nx) for y in range(nx) if read[x] == read[y])
+menus = [{'A', 'B'}, {'A', 'C'}, {'B', 'C'}]
+say('N31 a choice from the record exists exactly when each record value has one action that all its cases allow; with one allowed answer for each case this is the test of row 8; three menus AB, AC, BC agree in pairs and share nothing',
+    ok31 and all(menus[i_] & menus[j_] for i_ in range(3) for j_ in range(3)) and not (menus[0] & menus[1] & menus[2]))
+# N32: at the third input the sign table and the real signed words keep only products of two
+qn = lambda u: u[0] & u[1]
+say('N32 the sign table of a sum of three, and the sign of a product of three real words, hold only products of two: no product of three',
+    all(qn(add(add(u, v), w)) == qn(u) ^ qn(v) ^ qn(w) ^ B(u, v) ^ B(u, w) ^ B(v, w) for u in V for v in V for w in V)
+    and all((mul(mul(a, b), c)[2] >> 1) == (a[2] >> 1) ^ (b[2] >> 1) ^ (c[2] >> 1) ^ (a[1] & b[0]) ^ (a[1] & c[0]) ^ (b[1] & c[0]) for a in real for b in real for c in real))
 print('ALL OK' if ok else 'SOMETHING FAILED'); sys.exit(0 if ok else 1)

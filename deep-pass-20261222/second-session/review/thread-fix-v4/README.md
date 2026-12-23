@@ -8,4 +8,4 @@ Agent-written, 2026-12-23. Eight agents each corrected one part of version 3 fro
 - `results-of-the-agents.json`: the structured results, with what each correcting agent still thought wrong (`still_wrong`) and what each checking agent named as not handled (`unhandled_faults`).
 - The corrected parts are in `../thread-parts/v4/`. The new evidence records are in `../thread-evidence/` (files that start with `v4-`).
 
-The correcting agents worked under a limit on length and left some known doubts in place. A last round without that limit settles them; its results are in `doubts-settled.json` when it is done.
+The correcting agents worked under a limit on length and left some known doubts in place. A further round without that limit went through them against the sources: `doubts-settled.json` holds 212 changes and 162 points left as they were, each with a reason. `changes-merged-by-hand.json` holds the few changes that the orchestrating agent merged by hand where two agents had changed one sentence. `last-check.json` holds the 187 faults of the last round of eleven readers (see `../thread-check-v4/`), each with its exact old and new text; all were applied.

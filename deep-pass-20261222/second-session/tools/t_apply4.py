@@ -25,7 +25,7 @@ json.dump(bodies, open(V + '/bodies-applied.json', 'w', encoding='utf8'), ensure
 json.dump(doubts, open(V + '/doubts-settled.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 print('body groups:', sorted(v['group'] for v in bodies), '| doubt parts:', sorted(v['part'] for v in doubts))
 os.makedirs(V + '/pre-apply', exist_ok=True)
-PARTS = ['A1', 'A2a', 'A2b', 'A2c', 'B1', 'B2', 'B3', 'B4', 'C1', 'C2', 'C3', 'C4']
+PARTS = ['A1', 'A2a', 'A2b', 'A2c', 'B1', 'B2', 'B3', 'B4', 'B5', 'C1', 'C2', 'C2b', 'C3', 'C4']
 for p in PARTS:
     if not os.path.exists(f'{V}/pre-apply/{p}.md'): shutil.copyfile(f'{V}/{p}.md', f'{V}/pre-apply/{p}.md')
 text = {p: open(f'{V}/pre-apply/{p}.md', encoding='utf8').read() for p in PARTS}
@@ -58,7 +58,12 @@ for part, tag, n, old, new in bad:
             if text[part].count(c) == 1:
                 text[part] = text[part].replace(c, c + add, 1); applied[part].append((c, c + add)); cnt['applied after a changed anchor'] += 1; done = True; break
     if not done: still.append((part, tag, n, old, new))
-bad = still
+# third pass: a change whose old text was itself added by a later change can apply now
+still2 = []
+for part, tag, n, old, new in still:
+    if old and text[part].count(old) == 1 and old != new: text[part] = text[part].replace(old, new, 1); cnt['applied in a later pass'] += 1
+    else: still2.append((part, tag, n, old, new))
+bad = still2
 # changes merged by hand, kept in a file so that a re-run applies them again
 mp = V + '/manual-patches.json'
 if os.path.exists(mp):
@@ -69,6 +74,23 @@ if os.path.exists(mp):
         else: print('  MANUAL PATCH DOES NOT MATCH:', m['part'], m['old_text'][:80])
     bad = [b for b in bad if not any(b[3][:60] in (m.get('covers') or '') for m in json.load(open(mp, encoding='utf8')))]
 cnt['NOT applied'] = len(bad)
+# the last check: exact replacements of the eleven readers, applied after everything else
+last = [v for v in results('wf_d4277e9b-922') if 'faults' in v and 'key' in v]
+json.dump(last, open(V + '/last-check.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+lastbad = []
+for v in last:
+    for f in v['faults']:
+        part, old, new = f['part'], f['old_text'], f['new_text']
+        if part in text and old and text[part].count(old) == 1 and old != new: text[part] = text[part].replace(old, new, 1); cnt['applied last check ' + f['severity']] += 1
+        else: lastbad.append((v['key'], part, f['severity'], (text[part].count(old) if part in text and old else -1), old, new, f.get('what_is_wrong', '')))
+print('last check: reports', sorted(v['key'] for v in last), '| not applied:', len(lastbad))
+json.dump([dict(key=b[0], part=b[1], severity=b[2], matches=b[3], old_text=b[4], new_text=b[5], what=b[6]) for b in lastbad], open(V + '/last-check-not-applied.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+fp = V + '/manual-patches-final.json'
+if os.path.exists(fp):
+    for m in json.load(open(fp, encoding='utf8')):
+        k = text[m['part']].count(m['old_text'])
+        if k >= 1 and (k == 1 or m.get('all')): text[m['part']] = text[m['part']].replace(m['old_text'], m['new_text']); cnt['applied by hand, final'] += 1
+        else: print('  FINAL PATCH DOES NOT MATCH (' + str(k) + '):', m['part'], m['old_text'][:90])
 print(dict(cnt))
 json.dump([dict(part=b[0], tag=b[1], matches=b[2], old_text=b[3], new_text=b[4]) for b in bad], open(V + '/not-applied.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 for b in bad: print(f'  NOT APPLIED {b[0]} [{b[1]}] matches={b[2]} | OLD: {b[3][:90]!r}')
