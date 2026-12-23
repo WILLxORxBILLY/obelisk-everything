@@ -165,7 +165,7 @@ theorem crossing (a b x : S.V) :
       simp [turn, k]
     rw [e1, e2, add_turn]
 
-/-! ## 4. The step -/
+/-! ## 4. What a pair of marks can single out -/
 
 /-- **Who acts.** Take two things that are other. Suppose `q` is picked from the pair alone, so
 that every turn that keeps the pair also keeps `q`. Then `q` is silent to everything, or `q`
@@ -224,8 +224,8 @@ theorem fusion_swaps (P H : S.V) (h : S.B P H = true) :
   · simp [turn, S.linear, S.silent, hp, ← S.assoc, S.add_self]; rw [S.comm, S.add_zero]
   · simp [turn, S.linear, S.silent, h]; rw [S.comm P H, ← S.assoc, S.add_self, S.comm, S.add_zero]
 
-/-- **Whether.** Doing nothing keeps every comparison, undoes itself, adds no witness and uses no
-name. So none of these demands can bring a step about. -/
+/-- A comparison table is static. Doing nothing keeps every comparison, undoes itself, adds no witness and uses no
+name. This is about the table of marks, not about an expression. An expression is what runs. -/
 theorem idle_allowed :
     let idle : S.V → S.V → S.V := fun _ x => x
     (∀ a x y, S.B (idle a x) (idle a y) = S.B x y) ∧ (∀ a x, idle a (idle a x) = x) ∧
