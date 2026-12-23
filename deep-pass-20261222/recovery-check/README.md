@@ -23,3 +23,7 @@ Each hash was looked up in an index of every file in this repo, members of zips 
 ## What it means
 
 At the level of source files, the recovery's open list is already closed by this repo. What stays open is session text: the 149 files above and the 121 overnight message gaps.
+
+## Checked again with the 21:15 UTC crosswalk
+
+`CUMULATIVE-SOURCE-MAP-CROSSWALK.csv` in `Codex-Obelisk-public-record-invariant-recovery-20261223.zip` (21:15 UTC) lists 6,653 rows (5,268 different files) as unmatched. All 5,268 are in this repo, byte for byte (`summary-2115.json`, `unmatched-found-here-2115.tsv`). The 20:52 UTC pack again lists `compression86/Blocks.lean` and `exterior9222/Arithmetic.lean` as fetch failures; both are here (result 2 above). The index-only rows are the same as before.
