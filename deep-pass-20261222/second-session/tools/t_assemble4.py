@@ -2,7 +2,7 @@
 usage: python3 -I t_assemble4.py   (then run t_build.py)"""
 import json, os, subprocess, sys, shutil
 S = '/tmp/claude-0/s/359679107335/scratchpad'; V = S + '/bw/t/v4'; T = S + '/bw/t'
-ORDER = {'THREAD-A.md': ['A1', 'A2a', 'A2b', 'A2c'], 'THREAD-B.md': ['B1', 'B2', 'B3', 'B4'], 'THREAD-C.md': ['C1', 'C2', 'C3', 'C4']}
+ORDER = {'THREAD-A.md': ['A1', 'A2a', 'A2b', 'A2c'], 'THREAD-B.md': ['B1', 'B2', 'B3', 'B4', 'B5'], 'THREAD-C.md': ['C1', 'C2', 'C2b', 'C3', 'C4']}
 missing = [p for ps in ORDER.values() for p in ps if not os.path.exists(f'{V}/{p}.md')]
 if missing: print('missing parts:', missing); sys.exit(1)
 ev = sorted(f for f in os.listdir(V) if f.endswith('.evidence.jsonl') and os.path.getsize(f'{V}/{f}') > 0)

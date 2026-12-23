@@ -18,6 +18,9 @@ for f in glob.glob(S + '/bw/m/check3/*.md') + glob.glob(S + '/bw/m/check3/*.faul
 # the correction of the parts
 for f in glob.glob(V + '/*.changes.md') + glob.glob(V + '/*.verify.md'): put(f, R + '/review/thread-fix-v4/' + os.path.basename(f))
 put(V + '/journal-results.json', R + '/review/thread-fix-v4/results-of-the-agents.json')
+put(V + '/doubts-settled.json', R + '/review/thread-fix-v4/doubts-settled.json')
+put(V + '/manual-patches.json', R + '/review/thread-fix-v4/changes-merged-by-hand.json')
+for f in glob.glob(S + '/bw/m/check5/*.md') + glob.glob(S + '/bw/m/check5/*.faults.json'): put(f, R + '/review/thread-check-v4/last-check/' + os.path.basename(f))
 for f in glob.glob(V + '/in/*.md'): put(f, R + '/review/thread-fix-v4/parts-before/' + os.path.basename(f))
 # the check of the rewritten main sections
 for f in glob.glob(S + '/bw/m/check4/*.md') + glob.glob(S + '/bw/m/check4/*.faults.json'): put(f, R + '/review/thread-check-v4/' + os.path.basename(f))
@@ -33,8 +36,8 @@ for f in ('THREAD-A.md', 'THREAD-B.md', 'THREAD-C.md'): put(S + '/bw/t/' + f, R 
 for f in glob.glob(S + '/bw/t/T-evidence-*.jsonl'): put(f, R + '/review/thread-evidence/' + os.path.basename(f))
 for f in glob.glob(V + '/*.evidence.jsonl'):
     if os.path.getsize(f) > 0: put(f, R + '/review/thread-evidence/v4-' + os.path.basename(f))
-for t in ('thread_math_check.py', 't_assemble4.py', 't_grab.py', 'st_publish.py', 't_publish4.py'): put(S + '/tools/' + t, R + '/tools/' + t)
+for t in ('thread_math_check.py', 't_assemble4.py', 't_grab.py', 'st_publish.py', 't_publish4.py', 't_apply4.py', 't_cited.py'): put(S + '/tools/' + t, R + '/tools/' + t)
 for t in ('t_build.py', 't_dots.py'): put(S + '/tools/' + t, R + '/tools/' + t, blank_rx=True)
-for src, name in ((V + '/FIX-BRIEF.md', 'FIX-BRIEF.md'), (V + '/VERIFY-BRIEF.md', 'VERIFY-BRIEF.md'), (V + '/APPLY-BODIES-BRIEF.md', 'APPLY-BODIES-BRIEF.md'), (S + '/bw/m/CHECK3-BRIEF.md', 'CHECK3-BRIEF.md'), (S + '/bw/m/CHECK4-BRIEF.md', 'CHECK4-BRIEF.md'), (S + '/bw/m/BODY-BRIEF.md', 'BODY-BRIEF.md')): put(src, R + '/briefs/' + name)
+for src, name in ((V + '/FIX-BRIEF.md', 'FIX-BRIEF.md'), (V + '/VERIFY-BRIEF.md', 'VERIFY-BRIEF.md'), (V + '/APPLY-BODIES-BRIEF.md', 'APPLY-BODIES-BRIEF.md'), (S + '/bw/m/CHECK3-BRIEF.md', 'CHECK3-BRIEF.md'), (S + '/bw/m/CHECK4-BRIEF.md', 'CHECK4-BRIEF.md'), (S + '/bw/m/BODY-BRIEF.md', 'BODY-BRIEF.md'), (V + '/RESIDUAL-BRIEF.md', 'RESIDUAL-BRIEF.md'), (S + '/bw/m/CHECK5-BRIEF.md', 'CHECK5-BRIEF.md')): put(src, R + '/briefs/' + name)
 print('files copied:', n, '| files with a slur hit:', len(hits))
 for h in hits: print('   HIT', h[0].replace(R + '/', ''), h[1])
