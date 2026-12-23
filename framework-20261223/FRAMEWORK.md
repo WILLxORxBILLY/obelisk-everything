@@ -165,6 +165,12 @@ reg_p2 = braid(reg_id, [0, 1, 1, 0, 1, 1])
 - **The crossing rule is forced among XOR-and-substitution terms.** "The pure two-variable language of XOR and substitution has 16 possible term functions. Independent exhaustive replay finds exactly two obeying repeated-question preservation and invertibility in partner: passive exchange and $F(x,y)=x\oplus s(x\oplus y)$. Only the latter is active." This "yields the existing crossing rule $2x-y$ modulo four in the designated chart." (`DRIVE:GAMMA` §1). Plain words: once a step must keep the repeated question and be undoable, only one active rule is left.
 - **Limit.** "No signed exchange phase follows from the field predicates alone." (`DRIVE:GAMMA` §1). The half-law pair "is a construction from the supplied contact and strict function substitution, not a consequence of bare positivity or a forced emission."
 
+**Primary sources behind the Drive summary** (all in the collection; the Drive zips hold byte-identical copies).
+- **The crossing derived** (`3-studies/otherness/gamma-logic-01a2913b/Report.md`, Dec 20 by folder): in the pure language of two question variables with XOR and substitution s, require a repeated question to stay itself, reversibility in y, and some change. "Then necessarily F(x,y) = x ⊕ s(x ⊕ y)." "In the official chart is = 0, neither = 1, is not = 2, both = 3, this is precisely 2x−y mod 4." "No spectral phase, harmonicity or equivariance was used to select F." Plain words: the existing crossing is the only active, undoable rule in that language.
+- **The two fields alone do not force emission.** "These equations allow an identity update with one constant report at every site. Even a mandatory visit to Γ changes nothing in this example. It is an exact countermodel to compulsory emission from these invariants." (same file, §1).
+- **The half law at Γ** (`3-studies/otherness/gamma-half-01a2913b/Report.md`). With N² = 0 and NL + LN = I, the unique return is M = LNL, and an idempotent readout of B = N + M must be Q = (I ± B)/2 with PQP = P/2: "In particular the coefficient was fixed by idempotence." The half holds exactly when the outgoing test respects the inputs' common symmetry. Without it, a one-parameter family gives PQₐP = (1 + a)P/2.
+- **The signed lift is forced, its central sign is not.** "The signed lift is forced to anticommute." But between the split case and the quaternion case: "The three-axis symmetry alone leaves this bit free." "**The discriminating experiment is to compare XY with YX against a shared sign reference.**" (`3-studies/otherness/gamma-logic-01a2913b/Report.md` §5).
+
 **6. Open.** That bare comparison forces the signed lift (binary × sign); `pt-start` found no proof. Deriving R1. The register's Pauli reading is marked "not yet source-checked" (`SPEC/F8/text.md:27`); my check confirms it.
 
 ---
@@ -317,6 +323,12 @@ refute reuse(profiles, v_both, [turn(A)])
 - **Unbounded futures from a supplied law.** The countdown oscillator: "Distinct diagonal states therefore have different future words." It "is a supplied transition law and unbounded state" (`DRIVE:WITNESS` §3).
 - **Fixed rank, unbounded futures.** "A stationary finite full state carrier cannot have infinitely many distinct deterministic future words." Growth needs a supplied allocation: "no free rank-only infinite memory." (`DRIVE:GAMMA` §7).
 
+**Primary sources behind the Drive summary.**
+- **First Mark Theorem** (`3-studies/exchange-and-witnesses/port-holonomy-3e80/Proof.md`): with any memory, even infinite or quantum, if silence acts as identity and every F19 crossing is an equality of the port update, then "For fixed starting profile x, the final profile y and the single Boolean m indicating whether any turn fired determine the complete memory transformation." Plain words: after any run, only where you ended and whether anything fired matter.
+- **Common Core Theorem** (`3-studies/whole-picture-and-reviews/concordance-3e80/Report.md` §3): "A positive return can distinguish itself from inactivity exactly at the legal memory values outside the image of the common core."
+- **Cover law** (`3-studies/whole-picture-and-reviews/concord-29159/README.md`): a history machine succeeds iff there are sets $C_m$ with $x\in C_{i(x)}$, $g(m)\in\bigcap_{x\in C_m}P(x)$, $T_a(C_m)\subseteq C_{\delta(a,m)}$. "Requiring memory to factor through the present world restricts this to partitions." In the full-permutation family the minima are 2, n and n+1 for static, history and current-world memory.
+- **The boundary law** (`3-studies/exchange-and-witnesses/boundary-29078/Read.md` §1): "On a finite domain the minimum unrestricted number of new labels is max over attained r of the number of distinct T rows at r." And: "Extra time or random coins independent of the hidden history cannot restore exact recovery."
+
 **6. Open.** O22.1 (does a query enact itself). The physical step from memory class to density matrix beyond d = 4 and 16. Pricing the storage of a delayed mark (dimension 11).
 
 ---
@@ -384,6 +396,8 @@ refute reuse(profiles, v_both, [turn(A)])
 - **Reversal clock.** For a legal edge, a reversing polynomial exists "exactly by absence of an odd zero-sum dependency". The quadratic "fails exactly 36→123 and 48→111, and the cubic reverses all 70." For amplitudes on reversing edges, "grade operator Γ and transfer T anticommute" (`DRIVE:PROOFBANK` §3).
 - **Six readings with an error bound.** "Equality of six scores iff w=±v; exact error certificate 3D ≤ S ≤ 6D where D=‖v−w‖²‖v+w‖². Both constants attained." (`DRIVE:TRAJECTORY` §4).
 - **Set retractions are not projections.** The common-core factorization "is a meaningful earlier link to the overnight projection/return compression defect, but set retractions are not orthogonal Hilbert projections." (`DRIVE:CROSSINGS` §2).
+
+**Primary source.** "A Boolean polynomial of degree at most d reverses on every edge iff no odd collection of legal edges has D_d sum zero." (`3-studies/exchange-and-witnesses/clocks-29078/Read.md`). Plain words: a reversal clock of a given degree exists exactly when no odd set of moves cancels.
 
 **6. Open.** The fusion 2-category step. Whether recoverable distinctions force a causal light cone ("The entire sequence has not been established", `r3-physics-009`). Curvature as gravity (dimension 12). The angle of the chart versus the oriented azimuth: "There is still a genuine identification problem" (`VERBATIM-LOAD-BEARING-EXCERPTS.md:393`).
 
@@ -496,6 +510,14 @@ refute reuse(profiles, v_both, [turn(A)])
 - **A takeover needs a past witness.** In the seven-participant relay, "H was the unique qualifying witness at E's earlier action", and three added vertices are necessary "for this fixed old graph, chosen prefix and immediate takeover predicate" (`DRIVE:WITNESS` §1).
 - **A derived profile does not admit itself.** "This derived ninth profile is already algebraically present in the first eight-dimensional space." "A roster supplied by the compiler is not a derivation of enlistment." (`DRIVE:CROSSINGS` §5).
 - **The crossing opens a later request but does not choose it.** "a crossing opens a later request that was not readable from immediate permissions. It does not choose the request or create a new independent variable." (`DRIVE:CROSSINGS` §1).
+
+**Primary sources behind the Drive summary** (Dec 20 by folder; all in the collection).
+- **29 classes** (`3-studies/otherness/gamma-necessity-01a2913b/Report.md`): "On the original degree rule, asking the current record to enact one continuing interaction forces a unique coarsest partition of 97 viable preparations into 29 classes." Example: "G is compulsory if this permissible identification is made." Limit: "There is no unconditional claim that nature minimizes memory."
+- **A built-in phase, no clock.** On every legal edge the phase n advances by one: "n(t)=n(s)+1 mod 4 on every legal edge". "No global clock, Euclidean basis, angle or history register was added." (same file §3).
+- **Reciprocal composition does not select** (`3-studies/exchange-and-witnesses/gamma-reciprocal-01a2913b/Report.md`): "Every one of the 32 controllers composes with every one of the 1,680 reversible supplements." "Applying D4 to a query and demanding that the query be preserved wherever possible are logically different." With that added obligation the choice is "**I E H H I**, zero-based policy 23"; with the composed all-length obligation plus the permission record, "only the F policy simultaneously attains both minima".
+- **Repeating the crossing** (`3-studies/exchange-and-witnesses/gamma-joint-01a2913b/Report.md`): "Repeating the actual ordered F19 crossing admits zero of the 119 viable first moves through the next crossing." On any finite graph with the same guard, "a receiver has **at most one** partner for which the ordered F19 crossing can repeat indefinitely." Choosing the least wiring extension gives "original controller **31**. This last result is a conditional selection theorem."
+- **D4 cannot move an empty menu** (`3-studies/exchange-and-witnesses/gamma-growth-01a2913b/Report.md` §8): "D4 can require an occurrence under a named target and menu. It cannot make an empty menu advance."
+- **D4 does not recover the sender** (`3-studies/otherness/gamma-reduction-01a2913b/Report.md`): "The sender selected by the linked contact rule **cannot** be recovered universally from D4."
 
 **6. Open.** A2: whether the expression's own construction forces which step occurs. A1 as a law, not a form. Where the twin study's pulse comes from. O22.1.
 
@@ -665,7 +687,7 @@ What is still supplied, in every dimension, is what happens next: which step, in
 
 - **No Lean from the collection was compiled.** Every "[Lean, source]" is the source's word. My own Lean file covers only the small finite and abstract laws listed in it.
 - **Overnight material** is rebuilt from screen recordings. 121 gaps remain open in the Drive v11 count (Q92); this repo's v10 says 177 of 891 (Q91). Clipped text was not filled in.
-- **The Drive files** were read in full through the Drive connector on Dec 23 (ten Markdown syntheses, listed under the citation key). Their zips, the v11 master (15 parts, 11.3 GB) and the verification kit were not opened.
+- **The Drive files** were read in full through the Drive connector on Dec 23 (ten Markdown syntheses, listed under the citation key). Their zips are extracts of Billy's sealed repository `obelisk-research-20261220` at `9eed5b7`. I cloned that commit and matched all 15,974 of its files by git blob hash: every one is already in this collection, byte for byte. So the theory sources inside the Drive zips are here, and the main ones are now cited directly. What the zips add beyond that is the recovery team's replay scripts, receipts and crosswalks, which I did not fetch. The v11 master (15 parts, 11.3 GB) was not opened. Drive quotes were copied from the Drive text and could not be checked by script against a local file.
 - **`Shared.optimal`**, the shared-cost Lean theorem, is reported checked on screen; its file is not in the collection (`r3-cost-002`).
 - **v6** (6 MB `WALL.md`, 12,016 theorems claimed) was read through `THEORY.md`, `README.md` and parts of `OPEN.md` only.
 - **Not reached:** the Dec 21 Codex Cloud tasks (text not in the collection, `pt-latest-001` to `-004`); the Mac mini's newer work (offline); `5-conversations` dossiers beyond the master and the two additions zips; `6-older` beyond quoted lines; most of `4-outside-problems`.
@@ -701,4 +723,5 @@ What is still supplied, in every dimension, is what happens next: which step, in
 - **C13. Gap counts.** 177 of 891 open (v10, in repo) versus 121 (v11, Drive). Same gaps, newer count.
 - **C14. Language.** September: "language is a convention to communicate meaning, it isn't the meaning itself." (Q63). Dec 20: "The language is the logic is the math is the meaning is the memory" (Q30).
 - **C15. Geometry and dynamics.** Nov 22 hope that the cone invites quantum field theory (`gap-geometry-044`) versus Dec 21: "The geometry will never "establish" any "dynamics"" (Q134).
+- **C17. Which controller is selected depends on the declared criterion.** On the same seven-port receiver: preserving one-send source identification picks policy 23 (I E H H I); the composed all-length obligation with the permission record picks the F policy; the least wiring extension for repeatable crossing picks controller 31 (`3-studies/exchange-and-witnesses/gamma-reciprocal-01a2913b/Report.md`, `gamma-joint-01a2913b/Report.md`). Not a contradiction of fact, but three supplied criteria, three different "selected" next acts.
 - **C16. F24's own count.** The register reports re-encoding wins in 84 of 400 cases; my independent random draw gives 114 of 400. Not a contradiction of the claim (it is a sampled rate), but the rate depends on the sampling.
