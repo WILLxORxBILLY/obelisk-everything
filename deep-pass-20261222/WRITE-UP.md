@@ -1,8 +1,8 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 11, 2026-12-23. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 12, 2026-12-23. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
-0. **The newest synthesis**, Dec 22, 23:06 UTC, on Billy's Drive and not yet in this repo. It is a reading of the overnight work, not new work.
+0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 20 evening to Dec 21 late morning, phone time. They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
 2. **The last saved session**, Dec 20, 18:04 UTC, to Dec 21, 00:40 UTC.
 3. **Billy's register** of foundations, D1 to D7 and F1 to F22, in place by Dec 18.
@@ -45,6 +45,17 @@ Layers 3 to 5 are in the same list, at lines 29 to 31. Its core statement of the
 What it says is still to be proved: "But the central uncompleted integration is a proof of a compositional primitive contract that itself forces the relevant observation family, selection/persistence criteria, weighting and compatible joint realization." (Q103). In plain words: no one has yet shown that the starting rules themselves force which observations count, which next step is taken, and how cases are weighted.
 
 It also maps 15 links between the five threads, and marks each one as a direct import, a shared mathematical result or only a parallel (`CROSS-LANE-EDGES` in its zip). It leaves the gap count as it was: "Existing 121 transcript boundaries are unchanged." (Q105)
+
+### The prehistory (Dec 23, 00:50 UTC)
+
+A second synthesis by the recovery effort traces the overnight results back to exact messages of Dec 17 to 20. Its claim: "The overnight research progressively removed supplied structure from these questions." (Q110). Its own limit: "A dated mathematical antecedent is not proof of direct native import." (Q111)
+
+Two of its sources, found and checked here in the collection:
+
+- **Dec 17, 07:23 UTC, session 35.** "Two distinguishable histories can merge while preserving every future distinction." Here "Let \(P(h)\) represent every answer that can still arise from a history under every permitted continuation." (Q106, Q107). Two histories may merge exactly when their P(h) agree, so the least memory is the number of different P(h). That is the test, applied to histories.
+- **Dec 20, 09:29 UTC, session 9.** An AI passage ends: "That is the next irreducible boundary between what exists as a distinction, what can act as a distinction, and what must actually happen." (Q108). Billy selected it and added: "CONTINUE TO PURSUE THIS HIGH LEVERAGE FRONTIER BREAKTHROUGHS AGGRESSIVELY" (Q109). He sent the same note to about 13 sessions between 09:23 and 09:35 UTC. The synthesis calls this Billy's own message. The boundary words are the AI's; Billy picked them out and pushed them.
+
+What it says remains: "The program must show whether the primitive architecture imposes the operative family of questions, the selection and persistence criteria, weights, and composition-preserving realization." (Q112). A source note added with it makes the same point about the study behind the compression defect: "**Weights are part of the premise.**" (Q113). That study is in this repo, for example `3-studies/otherness/common-29199/Result.md`.
 
 ## The latest: the overnight sessions (Dec 20 evening to Dec 21 morning)
 
@@ -195,6 +206,7 @@ Most of this is from before Dec 11. Billy said to take everything from before ab
 | Charge and otherness | Dec 12, 02:12 | "it is just charge and otherness" | Q10 |
 | binary × sign | Dec 12, 07:55 | "the axiom is the algebra. y = binary x sign" | Q51 |
 | The test, compiled | Dec 13 | Core is built | Q47 to Q49 |
+| The test, for histories | Dec 17, 07:23 | "Two distinguishable histories can merge while preserving every future distinction." | Q106 |
 
 Three readings made here, from the table:
 
@@ -235,6 +247,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
+
+**Version 12.** Adds the second synthesis from the Drive (the prehistory, Dec 23, 00:50 UTC), with its two key sources found in the collection, and corrects its claim that the Dec 20 boundary words are Billy's own.
 
 **Version 11.** Adds the full read of every overnight report (588 claims), a thread-by-thread table, Billy's 4:57 AM correction on geometry, and the tension over keeping as the centre.
 
@@ -377,6 +391,14 @@ The full quotes are in `claims/WRITE-UP.jsonl`. Files that start with `drive:` a
 | Q103 | 2026-12-22 23:06 UTC (Drive time) | `drive:THE-OPERATIONAL-SPINE.md` | 100 |
 | Q104 | 2026-12-22 23:06 UTC (Drive time) | `drive:Codex-Obelisk-cross-lane-operational-spine-20261222.zip!README.md` | 3 |
 | Q105 | 2026-12-22 23:06 UTC (Drive time) | `drive:THE-OPERATIONAL-SPINE.md` | 107 |
+| Q106 | 2026-12-17 07:23 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a26759-4efe-76b1-b0b8-2292d8568d7c.js` | 35.1.8852 |
+| Q107 | 2026-12-17 07:23 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a26759-4efe-76b1-b0b8-2292d8568d7c.js` | 35.1.8852 |
+| Q108 | 2026-12-20 09:29 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a266e7-3e80-7882-aeef-aa69f9fac4bc.js` | 9.1.32610 |
+| Q109 | 2026-12-20 09:29 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a266e7-3e80-7882-aeef-aa69f9fac4bc.js` | 9.1.32610 |
+| Q110 | 2026-12-23 00:50 UTC (Drive time) | `drive:HOW-THE-BREAKTHROUGHS-BECAME-POSSIBLE.md` | 3 |
+| Q111 | 2026-12-23 00:50 UTC (Drive time) | `drive:HOW-THE-BREAKTHROUGHS-BECAME-POSSIBLE.md` | 3 |
+| Q112 | 2026-12-23 00:50 UTC (Drive time) | `drive:HOW-THE-BREAKTHROUGHS-BECAME-POSSIBLE.md` | 131 |
+| Q113 | 2026-12-23 00:54 UTC (Drive time) | `drive:Codex-Obelisk-recursive-foundations-exact-source-addendum-20261223.zip!README.md` | 9 |
 
 ### Findings used above
 
@@ -487,7 +509,7 @@ Each finding is in `missing-pass/<id without its number>.jsonl`. Files that star
 - **Text found only in PDFs, web pages, tables and data files** is in packs `J-extra` (current) and `K-older-extra` (older).
 - **Overnight full read, Dec 23:** six readers read every overnight report and the newest Drive files in full: 588 claims, every quote exact (`claims/O-*.jsonl`, `reports/O-*.md`).
 - **Missing pass, Dec 22:** 15 finder agents read the newest material again, and 5 checkers tried to refute each finding: 305 findings, 213 confirmed, 87 partly confirmed, 5 refuted. Every quote passed the script check. Their reports are in `missing-pass/`.
-- **Drive files newer than the copy:** read in a scratch folder outside the repo. The operational spine and its edge table and notes were read in full; its Lean evidence files are copies of files already in the collection. The v11 master itself (11.3 GB, still being uploaded in 15 parts) was not read. The 55 new source files in the breakthrough-passages zip, the reading map and the v11 kit's notes were read in full. The 4.5 MB receipts table and most build scripts in the other two zips were not read.
+- **Drive files newer than the copy:** read in a scratch folder outside the repo. The prehistory synthesis, its notes and the two source addenda notes were read in full. Its 21 archived message bodies are copies of session messages; two were found in the collection (Q106, Q108), the rest were not matched one by one. Every source file in the two addenda is already in this repo, byte for byte. The operational spine and its edge table and notes were read in full; its Lean evidence files are copies of files already in the collection. The v11 master itself (11.3 GB, still being uploaded in 15 parts) was not read. The 55 new source files in the breakthrough-passages zip, the reading map and the v11 kit's notes were read in full. The 4.5 MB receipts table and most build scripts in the other two zips were not read.
 - **Hidden session messages:** 699 different requests and answers are marked `[withheld]` in the short session copies (`Grand150/src`). 433 have their text in the saved session files (packs `L-withheld`). This includes the Dec 13 session that built Core. The other 266 have their text in the longer copies (`GrandRead/history`). All of that text is now in the packs.
 - **Session text found later:** 105 requests and answers that are only in the longer session copies (`GrandRead/history`) were packed and read (pack `M-gap-000`). So were 14,363 progress notes that the AI wrote while it worked and that hold text found nowhere else (packs `N-notes`). Another session found the first of these two gaps.
 - **Left out of the packs:** exact repeats, progress notes with no new text, raw number files (`DATA-FILES-NOT-READ.csv`), generated or outside data (`EXTRA-TEXT-NOT-READ.csv`), `.obl` programs and tables, program code, logs, and images other than the notebook page.
