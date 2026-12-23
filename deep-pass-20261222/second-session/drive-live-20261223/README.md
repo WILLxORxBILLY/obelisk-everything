@@ -30,3 +30,42 @@ See the part "New in the live Drive" of `../ALGORITHM-LATEST-FIRST.md`. In short
 
 - Nobody ran anything from these files. The zips hold two scripts of the recovery. They were not run and not read.
 - The listing can be out of date in minutes. More files can be there now.
+
+## Later on 23 December (02:52 to 19:30 UTC)
+
+Added on 2026-12-23 at about 20:00 UTC. Billy's words that day: "i feel like you aren't even folding in all the stuff from the google drive". He was right. This session had read the notes that had come by 03:49 UTC and had opened none of the archives that came with them. It had not seen the six notes that came from 11:20 to 19:30 UTC.
+
+### What was done
+
+1. **The whole folder was listed by time of creation** (19:40 UTC, read only). 50 items were made in the folder after the copy in the repository was taken: 35 small files and the 15 parts of the version 11 master. `FILES.tsv` now lists all of them that are of 22 December 23:08 UTC or later; the seven of 22 December before that are in `../drive-live-20261222/FILES.tsv`.
+2. **All 35 small files were downloaded** to scratch folders of this session and unpacked there. None was copied into the repository. Billy decides what goes where.
+3. **Every file inside the archives was compared with the repository by checksum**: `MEMBERS.tsv` (1,854 rows). The eight archives of 02:52 to 19:30 UTC hold exact copies of source files of the research repository (in the folders `exact/` and `strict/`), the notes, and the recovery's own replay scripts, receipts and maps. Every exact copy of a source file is in the repository already, by checksum.
+4. **The notes were read in full**, each by one writer and one checker, against `../THE-THREAD.md`. Step 3.17 of that file says what each note holds. The changes that went into the file, and what the checkers refused, are in `../review/drive-fold-v5/`.
+5. **The program files and Lean files that the notes name were read.** No reader had read them before: the earlier readers of the studies read the reports. 585 files in 28 reading lists; 926 quotes, all exact by script. The cards are in `../studies/programs/`. They say, study by study, what a program or a Lean file states and what stands only in the report.
+
+### The version 11 master
+
+- 15 parts, 11,284,035,411 bytes. The connector does not download a file of more than 10 MB. Parts 1 to 14 (805,306,368 bytes each) were not read.
+- Part 15 (9,746,259 bytes) was downloaded. Its checksum is the one that the manifest in the Drive gives. The notes in the Drive say that nobody had read a checksum back from the Drive; for part 15 that is now done.
+- The table of contents of the archive is at its end, in part 15. It lists 51 files, all stored without compression: `V11-MASTER-CONTENTS.tsv` (with the parts that each file lies in).
+- The largest file is a rebuild of version 10 with 18,343 member files (3.2 GB). The receipts file in the Drive gives a checksum for each member. All 18,343 checksums are in this repository.
+- Not in the repository, and not read: 21 packages of images from the screen recordings, three of original media and four volumes of rebuilt frames (6.83 GB together), eight packages of later recovery sprints (0.88 GB), and two versions of a searchable catalog (0.35 GB).
+
+### The recovery's map of sources against the repository
+
+Each archive of 18:19 to 19:30 UTC holds a map of the source files that the recovered sessions declare (`CUMULATIVE-SOURCE-MAP-CROSSWALK.csv`, 12,600 rows). The newest one counts 9,440 path references, with 6,524 distinct checksums, as unmatched in the custody that the recovery examined. The notes say that this is no proof of absence.
+
+- **All 6,524 are in this repository, by checksum.** Of the 8,486 distinct checksums that the map declares, 8,458 are here.
+- **28 are not here** (29 rows): `SOURCE-MAP-FILES-NOT-IN-THE-REPO.tsv`. The map marks them as index only: the recovery has their names and checksums, not their bytes. They are: the study folder `weave-3e80-1220` (ten files), ten transcripts under `turn-master-1/history`, four files of `admissible-operations/session-weave`, and four single files.
+- 210 more rows give no checksum of content: 113 session transcripts (`.jsonl`), and other files that the map names only. They are in the same list, not compared.
+
+### A check that keeps running
+
+An hourly check of the folder is set in this session. It lists what is new, reads it, folds it into the thread and says what changed.
+
+### Limits
+
+- Nobody ran anything from these files. The replay scripts in the archives are the recovery's own; they were read as text where a writer needed them.
+- The counts that a note says it replayed are the note's own account.
+- A checksum that is equal shows that the bytes are equal. It does not show that a reader read the file: see `../studies/programs/` for what was read.
+
