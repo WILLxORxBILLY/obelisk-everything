@@ -160,6 +160,11 @@ Q=[
 (153, 'history', 'What the v11 delivery confirms.', 'This confirms delivery of the recovery master, not completeness of the original native Codex transcripts.', 'drive:V11-DRIVE-DELIVERY-COMPLETE.md', '2026-12-23 02:52 UTC (Drive time)'),
 (154, 'memory', 'History mark.', 'A history mark can break a current symmetry and be renewed by a return; memory cost is a function of what can be read, written, and retained, not raw ambient dimension.', 'drive:RESEARCH-TRAJECTORY-AND-RECURSIVE-CONTACT.md', '2026-12-23 02:52 UTC (Drive time)'),
 (155, 'history', 'The alpha search ran.', 'The ten targeted arXiv searches run between 00:33:17 and 00:33:49 UTC December 21', 'drive:RESEARCH-TRAJECTORY-AND-RECURSIVE-CONTACT.md', '2026-12-23 02:52 UTC (Drive time)'),
+(156, 'math', 'Core: the product of signed words.', 'phase: (phase + right.phase + (z.dot(right.x) ? 2 : 0)) % 4)', '3-studies/apps-and-tools/earlier/obelisk-core/Sources/Sign.swift', '2026-12-13 (Core)'),
+(157, 'math', 'F8: a symplectic space.', '(V, B) is a symplectic space over GF(2) of even dimension r (F7).', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F8/text.md', 'by 2026-12-18'),
+(158, 'math', 'F8: the Pauli reading.', "The table is exactly the commutation table of single-qubit Paulis with is ↦ X, isn't ↦ Z, both ↦ Y, neither ↦ I (1 = anticommute).", '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F8/text.md', 'by 2026-12-18'),
+(159, 'math', 'F8: marked unchecked.', 'Quantum reading (background knowledge, not yet source-checked; strengthens OF.3).', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F8/text.md', 'by 2026-12-18'),
+(160, 'math', 'Core: choose from the crossing.', 'other(no, crossing(probe, other(yes, no)))', '3-studies/apps-and-tools/earlier/obelisk-core/Sources/Sign.swift', '2026-12-13 (Core)'),
 ]
 ws=lambda t: re.sub(r'\s+',' ',t).strip()
 out=open('deep-pass-20261222/claims/WRITE-UP.jsonl','w')
