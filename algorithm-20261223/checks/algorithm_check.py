@@ -5,7 +5,7 @@ import itertools, random, math
 random.seed(20261223)
 OK = []; TESTED = []
 def check(name, cond):
-    OK.append((name, bool(cond))); print(("PASS " if cond else "FAIL ") + name)
+    OK.append((name, bool(cond))); print(f"{len(OK):2d} " + ("PASS " if cond else "FAIL ") + name)
 
 # ---------- 1. The test (covers / recovery) and Force ----------
 def covers_rust(R, q):   # dictionary.rs eval_covers: least i, then least j

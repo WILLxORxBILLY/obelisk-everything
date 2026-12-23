@@ -1,0 +1,40 @@
+# Obelisk algorithm run in the trusted eight words: case, read, other, change, covers, force, prove, refute.
+# Template. Agent-written, 2026-12-23. Not run here. Syntax follows the recorded run
+# 1-obl-language/20261222-repo-obelisk-obl-foundations/obl-forced-29580/Direction.obl.
+# `model` appears only because the existing reader needs it to open file scope.
+# Billy ordered `model` out ("An expression is an ai session"); drop this line when the reader allows it.
+# Every name below is a placeholder. Replace <...>.
+
+model <Name> { case [<c0>, <c1>, <c2>, <c3>] }   # X: admissible cases, in fixed order 0..N-1
+
+# S: the record. One aligned column per reading, one entry per case.
+read <s1> = [<0|1>, <0|1>, <0|1>, <0|1>]
+read <s2> = [<0|1>, <0|1>, <0|1>, <0|1>]
+# read one = [1, 1, 1, 1]                        # the constant 1, only if declared
+
+# T: the required answer, as a column or as a term over readings.
+read <t> = [<0|1>, <0|1>, <0|1>, <0|1>]
+# <t2> = other(<s1>, change(<s1>, <s2>))          # 'other' free, 'change' paid 1 per distinct node
+
+# The test. Write the verdict you expect; the evaluator checks it.
+prove covers([<s1>, <s2>], <t>)                  # forced: equal records give equal answers
+# refute covers([<s1>, <s2>], <t>)               # not forced: returns the least colliding pair
+
+# Force at one record value w of one reading (four answers, least witnesses).
+prove force(<s1>, <w>, <t>, "free")              # Both: both answers occur at this value
+# prove force(<s1>, <w>, <t>, 1)                 # Is
+# prove force(<s1>, <w>, <t>, 0)                 # Isn't
+# prove force(<s1>, <w>, <t>, "infeasible")      # Neither: no case has this value
+
+# Forced consequences even where T itself is free.
+prove force(<s1>, <w>, other(<t>, <t2>), 1)
+prove force(<s1>, <w>, change(<t>, <t2>), 0)
+
+# Minimum repair: add the smallest distinction and test again.
+read <repair> = [<0|1>, <0|1>, <0|1>, <0|1>]
+prove covers([<s1>, <s2>, <repair>], <t>)
+
+# Outside the eight words, used when the formulation needs them (legacy-32, not trusted):
+#   derive([...], t)   formula or least twin      perp([...])        pairs the record cannot separate
+#   reuse(...)         test after one step        compile(...)       smallest machine for all futures
+#   switch(n, clauses) Force on satisfiability

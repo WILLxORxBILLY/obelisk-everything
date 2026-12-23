@@ -97,7 +97,7 @@ The working method asks for more than a collision. Dec 18: "5. Derive the least 
 
 **The built `covers` still returns it.** On a collision the Rust kernel counts the most distinct answers behind one record value (`supplement_labels`), and the dictionary states "supplement repair width `⌈log₂ m⌉` bits (`0` iff `Determined`)" (`gap-providers-001`, `gap-providers-002`). That is the F24 quantity with the old record kept fixed.
 
-**Three different measures carry the same name.** My check 2 shows they differ often:
+**Three different measures carry the same name.** My check 4 shows they differ often:
 
 | Measure | Source | What it counts |
 |---|---|---|
@@ -157,7 +157,7 @@ Dec 18: "6. Repeat after composition." (`Q35`). This is the only numbered text w
 
 **Gates.** `other` is free and `change` is paid. D5: under "XOR free, product costs 1", every non-affine two-input function costs exactly 1 (`spec/D5/text.md`). F11: a program is a DAG and "cost = number of distinct `*` nodes. A named result is paid once." The record names the standard count: "At width one, this equals multiplicative complexity." (`r3-cost-023`). Why the split is not arbitrary (my reading, with the write-up's check `deep-pass-20261222/tools/math_check.py`): in Core's signed product, bits add by XOR and only the sign records order, and the crossing that moves the sign is AND (`Q156`, `Q45`).
 
-**Force on compact inputs costs as much as SAT.** "The switch is forced false precisely when the formula is unsatisfiable." (`r3-cost-024`). So "An efficient all-input decision of switch forcedness would also decide SAT by complementing its answer." (`r3-cost-040`). The built word `switch`: "`ForcedFalse(0)` iff `UNSAT`, `Free(0, mask)` iff `SAT`" (`DICTIONARY.md`, word 21). My check 4 confirms the equivalence on 400 random 3-CNFs over three variables.
+**Force on compact inputs costs as much as SAT.** "The switch is forced false precisely when the formula is unsatisfiable." (`r3-cost-024`). So "An efficient all-input decision of switch forcedness would also decide SAT by complementing its answer." (`r3-cost-040`). The built word `switch`: "`ForcedFalse(0)` iff `UNSAT`, `Free(0, mask)` iff `SAT`" (`DICTIONARY.md`, word 21). My check 7 confirms the equivalence on 400 random 3-CNFs over three variables.
 
 **Three costs, not one** (`r3-cost`): gates (above); requests, "We charge one per request including restoration." (`r3-cost-020`); and memory, the size of the smallest record. "Cost of obtaining one distinction is not cost of retaining all distinctions." (`r3-cost-057`). The Dec 21 Reductions answer adds that the layers "cannot generally be collapsed into a single scalar." (`gap-portfolio-004`).
 
@@ -183,7 +183,7 @@ The last saved session ran the algorithm on direction itself (Dec 21, 00:11 and 
 
 **The claim.** A Dec 19 overview: "The original question — why the Obelisk algorithm discovers theorems — has a partial answer now: it is repeatedly constructing the same two mathematical structures (fibre factorization + commutator radical index) across domains that did not know they shared them." (`4-outside-problems/20261222-repo-obelisk-research-20261220/sources/local/Downloads/Obelisk-Full-Picture-19Dec.md`, line 170; Dec 19, about 05:58 CST; `gap-portfolio-017`). Its Theorem A is the recovery theorem. Its Theorem B is "the Pimsner–Popa complete index $$2^{\dim V - \dim \mathrm{rad}(B)}$$ of an alternating bilinear commutator form B." (same file, lines 111 to 128).
 
-**What I found: the two are one structure.** My check 5 (`checks/algorithm_check.py`, checks 5 and 6):
+**What I found: the two are one structure.** My checks 5 and 6 (`checks/algorithm_check.py`):
 
 1. Read each element v of V by its commutation with every element, `R(v) = (B(s,v))_{s∈V}`. The number of distinct records, that is the number of fibres, is exactly `2^(dim V − dim rad B)` on every one of 200 random alternating forms. So the "radical index" is the fibre count of the commutation record.
 2. Read only by a set S of probes. A commutation target `t(v) = B(w,v)` passes the test exactly when `w` lies in `span(S) + rad(B)`. This held for every w on 145 random forms. That is F17's `S^⊥⊥` written for the commutation form.
@@ -371,4 +371,196 @@ From the results search (`deep-pass-20261222/prior-tests/gap-results.md`) and my
 - It has closed no famous open problem. The 31-AND bound, K11, P versus NP and the unrestricted entropy inequalities stay open.
 - In every line the result that matters is what had to be supplied. The newest synthesis: "No general endogenous selection law, all-size efficient SAT solver, P vs NP settlement, or physical dynamics follows." (`Q152`).
 - Atlas totals (2,660) count graded assessments, not verified theorems (`gap-results-048`).
+
+
+# Part 4. How to run it going forward
+
+A protocol for a person or an AI session. It is written in the terms of `.obl` and the register, and it adds no new word and no new rule. Each step names the register item or the word it uses. Where the record leaves a choice open, the protocol says "declare" instead of choosing; those are Billy's calls.
+
+Templates in this folder:
+- `TEMPLATE-internal.md`: the report, in plain sections.
+- `TEMPLATE.obl`: the same run in the trusted eight words.
+- `WORKED-EXAMPLE.md`: the example below, filled in both forms.
+
+## 4.1 The protocol
+
+**Step 0. Ground.** Use only words and items that exist: the 32 words, the register D1 to D7 and F1 to F22, and named results with their files. Any other word is "adjacent language" and must be marked as such. This is how the Dec 21 run did it: "Executable `.obl` words appear in `code`. ... Mathematical notation and explanatory English are adjacent language. ... I have introduced no new `.obl` primitive." (`conversation/main.md`, 00:40 UTC). Billy's rule: "NO NEW NATIVE RULES." (`gap-billy-016`).
+
+**Step 1. Formulate (F12).** Write `𝓕 = (X, S, T, 𝒜, C)` and a required equality `E` if a rewrite is involved (F14).
+
+| Field | Say | `.obl` |
+|---|---|---|
+| X, cases | the admissible cases, in a fixed order `0..N-1`; finite, or say how they are bounded | `case` |
+| S, readings | what is kept of each case; each a Boolean or multivalued column; the constant 1 only if declared | `read` |
+| T, target | the answer that must be fixed | `read` (target column) or an `other`/`change` term |
+| 𝒜, constructions | which constructions and interactions are allowed: `other`, `change`, and any admitted law (A1) or selector (A2) | named terms |
+| C, cost | `other` free, `change` 1 per distinct node; the work bound for Unknown, in steps or cases; the repair measure (4.2) | stated in the report |
+
+**Step 2. Strip.** List every premise. For each, ask: does the conclusion survive without it (`CANON.md` question 1)? A premise is supplied if removing it admits a case that breaks the conclusion. Name that case.
+
+**Step 3. Test (`covers`).** Run `covers(S, T)`. One of two things comes back:
+- `Determined`: no two cases with one record and two answers. The answer is forced.
+- `Collision(i₀, j₀)`: the least such pair under the fixed order. The answer is not forced on that pair.
+
+**Step 4. Force (`force`).** For each record value that matters, run `force(S, r, T)`. Report Is, Isn't, Both or Neither, with the least witnesses. Report Unknown only if the work bound ran out, and give the bound. Never write Unknown for Both, or Both for Unknown.
+
+**Step 5. Certificate (`derive`, `prove`, `refute`).** For a pass, `derive` emits a formula from the readings. For a fail, it returns the least twin. State each verdict with `prove` or `refute`. Note that `derive` gives a correct formula, not a cheap one (F17: "no optimality claim"; see 4.4).
+
+**Step 6. Repair.** If there is a collision, find the minimum repair, and say which measure (4.2). Give a lower bound against every permitted rival and a construction that meets it (`CANON.md` question 3). Say where the added distinction could come from, or say that the count does not tell you (`pt-algorithm-006`).
+
+**Step 7. Repeat after composition.** If the result will be composed with another expression, or a step will be applied, run the test again after it: `reuse` for one step, `compile` for all futures (F21, F22). A pass before composition says nothing about after (`ov-chain-012`).
+
+**Step 8. Report.** Four sections, in this order (`Q32`, `CANON.md`):
+1. What is forced: the result, the smallest premises, and the certificate.
+2. What is supplied: each premise, each collision witness, each choice.
+3. The minimum repair: the measure, the lower bound, the construction.
+4. The next irreducible reduction: the remaining implication with its quantifiers.
+
+**Step 9. Outcome.** Billy's order names three outcomes: "PROVE REDUCE OR UNIFY" (`Q133`). In terms of the run (my reading):
+- **Prove**: the test passes under the stated 𝓕, with a certificate.
+- **Reduce**: a premise is shown to be unnecessary (stripping), or a word is shown to reduce to another (as `reuse` to `covers`, `ov-fork-009`).
+- **Unify**: two results are shown to be one test on one record (as section 1.12, or the five readings of one obstruction, `O-fork-090`).
+- A **refutation** with a witness is a fourth, equal outcome (`Q36`).
+
+**Step 10. Scope and replay.** State the exact file and hypothesis of every "proved" and "Lean-checked". Keep receipts. Run twice. See 4.3.
+
+## 4.2 Choices the record leaves open (declare them)
+
+| Choice | Options in the record | Default to state (my suggestion) |
+|---|---|---|
+| Repair measure | frozen supplement `⌈log₂ K⌉` (F24, `covers`); re-encoding (F24 note); fewest probes from a menu (Core) | name it in C; report all that apply |
+| Least collision order | first index then second (Rust `covers`); arrival scan (Core, v8) | the register's: least pair under a fixed order (F15, D4 O4.5) |
+| Constant 1 | available (D5) or an added assumption (F4, F17) | declare it in S |
+| Force names | Is, Isn't, Both, Neither (Dec 21); Forced true, Forced false, Free/Undetermined, Infeasible (F16, built) | give both, once |
+| Required equality | six kinds (F14) | name the one a rewrite must keep |
+| `model` | needed by the existing reader to open a file; ordered out by Billy (`mp-after-016`) | use it only as file scope, and say so |
+
+## 4.3 Known failure modes, with the record's own witness
+
+| Failure | What happened | Guard |
+|---|---|---|
+| **Smuggled premise** | An AI added "accepted obligation" and promoted it "into a foundational architectural requirement, introducing grants, mandates, acceptance events" (`mp-editions-005`). Billy: "do not smuggle in your own definitions" (`gap-billy-004`). | Step 0 and Step 2. Every word in the report is either a dictionary word, a register item, or marked adjacent. |
+| **Claim not scoped to its file and hypothesis** | The fifth Drive synthesis concludes that every "compiled" statement must be scoped to its exact file and hypothesis (write-up, "The proof bank"). The prime-mean result is "a historical report until the actual file is recovered and independently replayed." (`gap-results-025`). | Step 10. Quote the declaration, its file, and its hypotheses; print its axioms. |
+| **Certificate generator that dropped its parameters** | "Failed synthesis sends every negative through `EncodeRefutedOneOne`, whose payload drops both source parameters. The generated Lean theorem concerns width one and budget one." (`mp-editions-019`). | Check that the certificate states the same domain, width, budget and claim as the run. A Lean check of a different statement proves nothing about this one. |
+| **Two engines disagree on the least collision** | For `R=[0,1,1,0]`, `q=[0,0,1,1]`: Rust `covers` gives (0,3); v8 and Core give (1,2) (`mp-editions-018`; mine). In my random sample the witnesses differed in 255 of 2,050 collisions, while the verdicts always agreed. | Fix the order in the formulation (4.2). Compare verdicts across engines, and compare witnesses only under one order. |
+| **Unknown confused with Free** | F16 keeps them apart: Undetermined (Free, Both) is a property of the cases; Unknown is "a property of the checker". The built dictionary text blurs it: "budget-capped or open asymptotic queries return `Undetermined`" (`DICTIONARY.md` section 1, item 6). | Report Both only with its two least witnesses. Report Unknown only with the bound that ran out. |
+| **Weights treated as forced** | "**Weights are part of the premise.**" (`Q113`). Equal partitions with different weights give different results (`pt-supplied-007`). | Any entropy, probability or measure goes in the premise list. |
+| **Profiles confused with Force answers** | "the names must not be identified" (`mp-peer-005`). | Say which of the two readings a name is. |
+| **A geometric reading taken as a derivation** | "I will also keep the enacted F18 turn distinct from the geometric quarter turn." (`O-beal-b-013`). | Treat a geometric match as a reading until a construction joins it. |
+| **A lower bound on information read as a mechanism** | "It does not establish the need for an external authority, a random generator or a separately stored bit." (`pt-algorithm-006`). | Report the count and, separately, where the bit could come from. |
+
+## 4.4 The worked example, from the record
+
+**Source.** `conversation/main.md`, Dec 20, 23:59 UTC request and Dec 21, 00:11 UTC answer (sections V to X). The program as run is `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-forced-29580/Direction.obl` (same text in `obl-direction-29580/`); its recorded output is `obl-direction-29580/Direction.json`. I did not run the collection's evaluator. I reproduced every number below with my own code (`checks/algorithm_check.py`, checks 8 to 11).
+
+**The question.** Billy: "Prove that it is 100% deterministic. Prove it forcibly using the obelisk algorithm." (`Q78`). The claim under test: the present comparison graph alone forces the next graph.
+
+**Formulate.**
+- X: the two admitted directions of one positive turn across BC on the chain A – B – C – D: `bc` (B acts on C) and `cb` (C acts on B).
+- S: the six comparisons before the turn: AB, AC, AD, BC, BD, CD. They are the same in both cases: 1, 0, 0, 1, 0, 1.
+- T: AC after the turn.
+- 𝒜: the F18 turn on the graph: when i acts on j, `G'_jk = G_jk ⊕ G_ik` for every other k (`conversation/main.md`, section IX).
+- C: `other` free, `change` 1; repair measured in bits.
+
+**Run.**
+
+| | AB | AC | AD | BC | BD | CD |
+|---|---:|---:|---:|---:|---:|---:|
+| Before | 1 | 0 | 0 | 1 | 0 | 1 |
+| B acts on C | 1 | **1** | 0 | 1 | **0** | 1 |
+| C acts on B | 1 | **0** | 0 | 1 | **1** | 1 |
+
+(Table from `conversation/main.md`, section VII; mine, check 8.)
+
+**The program, as recorded** (`obl-forced-29580/Direction.obl`, exact):
+
+```obl
+model Direction { case [bc,cb] }
+read r01 = [1,1]
+read r02 = [0,0]
+read r03 = [0,0]
+read r12 = [1,1]
+read r13 = [0,0]
+read r23 = [1,1]
+read direction = [0,1]
+read ac = [1,0]
+read bd = [0,1]
+prove force(r12,1,ac,"free")
+refute force(r12,1,ac)
+refute covers([r01,r02,r03,r12,r13,r23],ac)
+refute derive([r01,r02,r03,r12,r13,r23],ac)
+prove covers([r01,r02,r03,r12,r13,r23,direction],ac)
+prove derive([r01,r02,r03,r12,r13,r23,direction],ac)
+prove force(direction,0,ac,1)
+prove force(direction,1,ac,0)
+prove force(direction,0,bd,0)
+prove force(direction,1,bd,1)
+prove force(r12,1,other(ac,bd),1)
+prove force(r12,1,change(ac,bd),0)
+```
+
+**Recorded results** (`Direction.json`), with my reading:
+
+| Judgment | Recorded evidence | Meaning |
+|---|---|---|
+| `force(r12,1,ac)` | `"status":"free"`, least_true 0, least_false 1 | Both: AC after is not forced |
+| `covers([six],ac)` | `"collision":[0,1]`, `"supplement_labels":2` | the two directions share every record and differ on AC; repair width `⌈log₂ 2⌉ = 1` bit |
+| `derive([six],ac)` | `"least_twin":[0,1]` | no formula exists; the twin is the certificate |
+| `covers([six, direction],ac)` | `"status":"determined"` | one added bit, the direction, repairs it |
+| `force(r12,1,other(ac,bd),1)` | forced true | exactly one of AC and BD becomes positive: forced |
+| `force(r12,1,change(ac,bd),0)` | forced false | they never both become positive: forced |
+
+**Report.**
+1. Forced: the fused profile of a positive turn is the same in either direction (section V of the answer, reported Lean-checked); and AC ⊕ BD = 1, AC · BD = 0. "**Exactly one of the two new comparisons must become positive.**"
+2. Supplied: the direction. Witness: cases 0 and 1 (bc, cb), same record, AC = 1 against 0. Verdict on the claim: "**REFUTED**, for the claim that the complete present comparison graph alone forces the next comparison graph whenever either positive direction is permitted."
+3. Minimum repair: one bit, by all three measures (mine, check 11). "One additional bit is necessary and sufficient to distinguish the two admitted directions in this example." And: "The lower bound concerns information. **It does not establish the need for an external authority, a random generator or a separately stored bit.**"
+4. Next reduction: "**Does the distinction determining where that forced result participates next already exist somewhere in the complete operative expression?**" Billy's next order at 00:27 UTC attacked exactly that (`Q8`), and the 00:40 answer is item 17 of Part 3.
+
+**What the example teaches.**
+- The algorithm did not answer "yes, deterministic" or "no". It split the claim into what is forced (the profile, the parity of AC and BD) and what is supplied (which side changes), with a witness and a one-bit repair.
+- The recorded `derive` certificate for the repaired record is correct but not cheap: 1,074 characters with 20 `change` nodes (counted from `Direction.json`), where `other(bit(1), direction)` gives AC with no paid step (ac = [1,0], direction = [0,1]). That is F17's "no optimality claim" in practice. If cost matters, search for the cheapest formula as a separate step (`build`, `encode`).
+
+---
+
+## What I could not check
+
+- I ran no Lean, no Rust, no Swift and no Python from the collection. Every "Lean-checked", "proved" and "verified" above is the source's own word, except where marked "mine".
+- Drive files (`drive:`) are not in this repo. Their quotes come from the deep-pass claims, which were checked against those files by earlier sessions, not by me.
+- The overnight work of Dec 21 is rebuilt from screen recordings. 121 gaps remain open (`deep-pass-20261222/WRITE-UP.md`, "The Codex recovery count"). I did not unpack the split recovery zips; I relied on the deep-pass claims for them.
+- I did not count the sessions that received the Dec 20 order "FORCIBLY USE OBELISK ALGORITHM TO PROVE REDUCE OR UNIFY".
+- I did not check the outside results that the Dec 19 overview lists under its two theorems, including the APW Conjecture 33 refutation.
+- My check of the "two structures" claim is finite linear algebra over GF(2) with up to 6 dimensions and random forms. It is not a proof, though the identity it checks is standard.
+- The 26,000 claims in `deep-pass-20261222/claims/` were searched by keyword, not read in full. Some uses of the algorithm may be missing from Part 2.
+- The two sibling documents (`framework-20261223/FRAMEWORK.md`, `obl-20261223/OBL.md`) were not on the remote when I looked, so I could not align with them.
+- The five Dec 22 to 23 syntheses on Billy's Drive were read only through the write-up's quotes.
+
+## Dimensions the starting list missed
+
+1. **The certificate and its canonical form.** Proof-or-collision (F17, `derive`), the least-pair rule (D4 O4.5, F15), receipts and double runs. The algorithm is only as deterministic as its witness order.
+2. **Unknown as a resource contract.** The work bound is part of C, counted in steps or cases (F16).
+3. **The repair has three measures,** not one (section 1.4).
+4. **The commutation record.** Most Obelisk records are comparisons, so most obstructions are radicals of the commutation form (section 1.12).
+5. **Refusal is observable.** What may be erased depends on what every authorized use can lose; permission and refusal belong in the view (`gap-providers-012`, `gap-providers-014`).
+6. **Who asks, and when.** "The strongest shared question is how much a machine must retain when the person choosing its next task can change." (`gap-portfolio-015`). Timing of the question changes the memory cost.
+7. **Layers that do not collapse.** Existence, sufficiency, transition, memory, acquisition, enactment (the Dec 22 spine, `Q99` to `Q101`); the Reductions answer lists ten (`gap-portfolio-004`). Each has its own minimum.
+8. **Symmetry as the source of collisions.** What a frame turn fixes, no record resolves (`Q164`); bare exchange symmetry gives silence (`r3-asks-007`).
+9. **Direction from asymmetry of what is forced.** "Strict containment of forced-question sets determines the unique direction of new answers" (`Q87`), and three-valued records (free, forced 0, forced 1) per question.
+10. **Weights as premises** (`Q113`). Entropy enters only with a supplied law.
+11. **The algorithm applied to its own language.** Words removed or reduced: permission, contact, `reuse` to `covers`, `recover` to `covers` and `force`.
+12. **Inner product as a condition.** Angles exist only when nothing coalesces under repeated action (`Q161` to `Q163`).
+
+## Where the record contradicts itself
+
+1. **The four names.** F16 proposes both = forced true, neither = forced false, is and isn't = undetermined, and says the names "must not be identified" (`mp-peer-005`). The Dec 21 naming gives the Force answers the profile names Is, Isn't, Both, Neither (`ov-chain-008`). The 31-word design orders the answers in Belnap's knowledge order, "`Free -> {ForcedFalse, ForcedTrue} -> Infeasible`" (`gap-providers-016`), which in Belnap's usual naming would swap both and neither (`gap-providers` reader's inference).
+2. **"Undetermined".** In F16 it means both answers occur (Free). In `DICTIONARY.md` "budget-capped or open asymptotic queries return `Undetermined`", which is F16's Unknown. `VerdictVal` lists `Undetermined` beside `Proved`, `Refuted`, `Infeasible`.
+3. **Minimum repair.** The working method adds the least distinction (Dec 18, `CANON.md`, Dec 21). The register keeps only the coarsest record and rolled F24 back (`Q114`, `Q117`). The built `covers` still returns F24's width (`gap-providers-001`). Core returns a probe count from a menu (`Q69`). Three measures, one name.
+4. **Least collision.** Rust `covers` and v8 (and Core) return different least pairs on the same rows (`mp-editions-018`). Each calls its own pair canonical.
+5. **The constant 1.** D5 treats it as available; F4 and F17 treat it as an added assumption (`r3-register`; `mp-register-012`).
+6. **"Four questions".** `CANON.md` has four (forced, supplied, repair, next). The A1 section of Dec 20 has four different ones (`pt-algorithm-009`). The quadratic-codes dossier has a third set of "four Obelisk Canon questions" (`F-outside-049-003`).
+7. **The step lists.** Six steps (Dec 18), four moves (Dec 20), four questions (`CANON.md`), a ten-item checklist (Dec 21), and four dossier variants all carry the name and differ at the start and the end (Part 2).
+8. **`model`.** Billy ordered it out (`mp-after-016`). The built dictionary keeps 32 words with `model`; the 31-word version was never built (`Q20`); the blueprint keeps it as file scope only (`mp-editions-003`). The worked example still opens with `model Direction { case [bc,cb] }`.
+9. **Derived or supplied.** Register texts say "derived" for many items; every status file says `supplied`, with no Lean file and no test attached (`r3-register`; `spec/F15/status.yaml`).
+10. **Recovery as the centre.** An Observatory answer of Dec 21, 00:15 UTC: "I made the mathematics of recovery, retention and transfer the organizing principle of the whole undertaking. **Both of these sessions had already identified why that was insufficient.**" (`O-newest-063`). The Dec 22 spine organizes around keeping and cost again (`O-newest-002`). Neither answers the other.
+11. **What the quarter turn needs.** One overnight answer says "Nothing about angles, orthogonality, entropy, Hilbert space or spatial dimension has been stipulated." (`pt-supplied-013`). Another, about the same line: "We still supply a real linear rank condition and a common weighted record." (`pt-supplied-014`). Both can be true of different steps, but the reports do not say which step needs which.
+12. **"Zero `Classical.choice`".** `DICTIONARY.md` claims zero `Classical.choice` for its kernel. The recovery theorem it rests on uses `Classical.choose` in its proof (`Recovery.lean`), and `CANON.md` allows `Classical.choice` among the permitted axioms. These are different files, so this is a tension in wording, not a false statement I could show.
 
