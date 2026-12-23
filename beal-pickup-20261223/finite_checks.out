@@ -1,0 +1,65 @@
+
+== B00/B01  turns on a positive pair
+ claim: each turn has order 2, the product has order 3 | found: 2 2 3
+ claim: ABA = BAB | found: True
+ claim: even words give 3 maps, odd words give 3 maps | found: [2, 3, 3, 3, 3, 3, 3, 3]
+ claim: with a fixed request count, at most 2 initial profiles share a final one when D(a,b)=0, 3 when D(a,b)=1 | found: [2, 2, 2, 2] [3, 3, 3, 3]
+
+== B02  all comparison-preserving maps in dimension four
+ claim: 720 maps | found: 720
+   displacement rank 0, some x compares positively with its image: False: 1 maps, least number of turns [0], equal to rank: 1
+   displacement rank 1, some x compares positively with its image: True: 15 maps, least number of turns [1], equal to rank: 15
+   displacement rank 2, some x compares positively with its image: False: 15 maps, least number of turns [3], equal to rank: 0
+   displacement rank 2, some x compares positively with its image: True: 85 maps, least number of turns [2], equal to rank: 85
+   displacement rank 3, some x compares positively with its image: True: 300 maps, least number of turns [3, 4], equal to rank: 210
+   displacement rank 4, some x compares positively with its image: True: 304 maps, least number of turns [4, 5], equal to rank: 184
+ claim: 704 positive maps, 494 with turns = rank, by rank 15/15, 85/85, 210/300, 184/304 | found: 704 494 [(15, 15), (85, 85), (210, 300), (184, 304)]
+ claim (Callan 1976): every exception needs exactly one extra turn | found extra turns: [0, 1]
+
+== B02  dimension-six counterexample to 'some minimum-rank extension is reached in rank-many turns'
+ comparison table is non-degenerate: True
+ claim: least displacement rank 4, two such extensions with images (9,12,10,8,25,43) and (9,12,10,8,23,37) | found: 2 extensions, least rank 4 [(9, 12, 10, 8, 23, 37), (9, 12, 10, 8, 25, 43)]
+ claim: neither is a product of four (or fewer) turns | found reachable in <=4: [False, False]
+ claim: five turns with actors 13,7,6,2,1 reach one | found: True
+
+== B03/B04  the reduced family P(m,a,u) from the three-branch recurrence
+ record counts of admissible triples: 945 through m=20, 1,221 through m=22, 1,522 rivals through m=24 | found: 945 1221 1522
+ every law is a probability law (m<=32): True
+ claim: F(-2)=...=F(-2^a)=0 and (-1)^m F(-2^r)>0 for r>a | found: True
+ claim: F(2) = 2 - 2^(1-m)(1-2^-u)/(1-4^-a) | found: True
+ claim: E[(-2)^J] = 0 if a>0, (-1/2)^m if a=0 | found: True
+ claim: the law at (m,m,m) is prod (2^r+z)/(2^r+1) | found: True
+ claim: (m,m,m) is the unique farthest law from pi (record: m<=24) | found for m<=32: True | least relative gap to the runner-up: 2.328e-10
+ claim: 2^m dTV -> C for the worst case and (2/3)C for (m,0,0) | found at m=32: 1.0 0.666666667 (in units of C)
+
+== B08  the seven-point obstruction
+ C has nonzero rows and C^T C = 0.  Rows that occur an odd number of times form a set S of distinct
+ nonzero words with sum of v v^T = 0.  Number of such sets by size, words of 4 bits: {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 15, 8: 15}
+ words of 5 bits: {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 155}
+ claim: an odd number of rows needs at least 7, and 7 forces the seven nonzero words of a 3-bit space | found: least odd size 7 ; sets of size 7 in 4 bits: 15 = number of 3-dim subspaces of a 4-bit space (15)
+ hence the lengths that can occur are 2a+7b: missing 1, 3, 5 (N(m,m,0)=3m+1 exactly for m in {1,3,5})
+
+== B11  affine reversible maps: period against rank
+ record count: 323,930 affine permutations in dimensions 1-4 | found: 323930
+ period, least dimension, least rank(A-I) found | record formula (d_min, extra changes):
+   [(2, 1, 0, (1, 0)), (3, 2, 2, (2, 2)), (4, 2, 1, (2, 1)), (5, 4, 4, (4, 4)), (6, 3, 2, (3, 2)), (7, 3, 3, (3, 3)), (8, 4, 3, (4, 3)), (12, 4, 3, (4, 3)), (14, 4, 3, (4, 3)), (15, 4, 4, (4, 4))]
+ all agree with the record formula: True
+ claim: P(a,b,c,d)=(a+1,b+a,d,c+d) has order 12, one 4-cycle and one 12-cycle, fixed counts 0,0,0,4,0,16 | found: 12 [4, 12] [0, 0, 0, 4, 0, 16]
+ claim: 77 = 7 x 11 needs 13 dimensions, not ord_77(2) = 30 | found: 13 30
+
+== B14  the quarter turn from two consecutive distinctions
+ claim: one orbit through all four pairs forces g(a,b) = 1+a | found: [(1, 1, 0, 0)] (g listed as g(00),g(01),g(10),g(11))
+ claim: complete cycles for windows k=2,3,4,5: 1,2,16,2048; with exact half-period reversal: 1,0,0,0 | found: [(1, 1), (2, 0), (16, 0), (2048, 0)]
+ claim: exact-period counts 2/2, 12/4, 240/16, 65,280/256; N/2 <= q <= r with equality exactly at half-period reversal | found: {2: (2, 2), 4: (12, 4), 8: (240, 16), 16: (65280, 256)} True
+ claim: random runs of length >= 2 with mean 4 store 1.8113 bits, the fixed 0011 cycle stores 2 | found: 1.8113
+ phase bound Pr[b(T^m x) = b(x)] <= e/(2m+e): proof in one line: a run of length L has exactly L-m positions
+   that agree with the reading m steps later, so agreements = N - m*(number of runs) <= N - 2m = e.
+
+== B15  arithmetic controls
+ claim: (m, growth, change probability) = (1,2,.5),(2,1.618034,.381966),(3,1.465571,.317672),(4,1.380278,.275508),(5,1.324718,.245122) | found: [(1, 2.0, 0.5), (2, 1.618034, 0.381966), (3, 1.465571, 0.317672), (4, 1.380278, 0.275508), (5, 1.324718, 0.245122)]
+ claim: Q(t) = prod(t-i) + t/(2^n (n+1)) keeps one root in each (i-1/2, i+1/2) | found for n=2..12: True
+ claim: 3a^2 = 2(x^2+xy+y^2) has no nonzero rational solution | found integer solutions with 0<a<60, |x|,|y|<=60: 0
+
+real	1m43.693s
+user	1m42.720s
+sys	0m0.075s

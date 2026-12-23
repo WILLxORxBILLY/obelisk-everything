@@ -1,0 +1,23 @@
+# beal-pickup-20261223
+
+Agent-written, 2026-12-23. Not committed. Nothing in the collection was changed.
+
+The Beal Codex session is in the recovery zips, not in a plain folder:
+`Codex-Obelisk-recovery-MASTER-20261222.zip` → `01-previous/Beal-arc.md` (B00 to B16),
+with supplements in `05-`, `08-`, `09-`, `10-sprint30*` of the same zip and `11-` to
+`14-sprint30*` of the two later zips under `20261222-codex-recovery-additions`.
+
+- `NEW-RESULTS.md`: what was added here. Start with this file.
+- `LEDGER.md`: all 62 results of the session, each as record, query, control, status.
+- `B16-decoder.obl`: the finished B16 step in table-form .obl.
+- `b16_decoder.py`, `b16_sharpness.py`, `f18_process.py`, `f18_mixture.py`,
+  `finite_checks.py`, `obl_mini.py`, `gen_b16_obl.py`: the checks. `*.out`: their output.
+
+Run again (plain Python 3, no packages):
+
+    python3 b16_decoder.py
+    python3 finite_checks.py
+    python3 f18_process.py 130
+    python3 f18_mixture.py 16 24
+    python3 b16_sharpness.py
+    python3 gen_b16_obl.py && python3 obl_mini.py B16-decoder.obl

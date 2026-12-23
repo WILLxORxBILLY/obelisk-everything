@@ -1,0 +1,10 @@
+B16-decoder.obl: 9/9 judgments hold
+    ok   refute covers(means3, length_is_five) | least colliding cases: (48, 198)
+    ok   prove covers([means3, mean4], length_is_five) 
+    ok   prove derive([means3, mean4], length_is_five) 
+    ok   prove covers([means3, mean4], decoder) 
+    ok   prove covers(decoder, length_is_five) 
+    ok   prove force(decoder, 1, length_is_five, 1) 
+    ok   prove force(decoder, 0, length_is_five, 0) 
+    ok   prove force(means3, 48, length_is_five, "free") 
+    ok   refute force(means3, 48, length_is_five) 
