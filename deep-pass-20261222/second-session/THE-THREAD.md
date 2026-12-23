@@ -8,7 +8,7 @@ Agent-written, 2026-12-23, second deep-pass session. This file replaces the posi
 - A rival formulation wins when it gives more from less. Each gap in the logic is marked as a gap.
 - Each claim has a source id in square brackets. The table at the end gives the file, the line, the date and the exact words. A script checked every quoted passage word for word.
 - **Kernel-checked** means that the source says a proof checker (Lean) accepted it. Nobody rebuilt a proof in this pass.
-- Lines marked **my calculation** are mine. A script of mine checks each one: `tools/thread_math_check.py`, 20 lines, all pass. It uses no code from the collection.
+- Lines marked **my calculation** are mine. A script of mine checks each one: `tools/thread_math_check.py`, 28 lines, all pass. It uses no code from the collection.
 - Lines marked **my reading** are judgments. They are not results.
 
 ## 1. The whole in one page
@@ -41,6 +41,12 @@ The line "the axiom is the algebra. y = binary x sign" [13-studies-topics-00276]
 | System | one expression, alone | two expressions at a shared port | what survives the meeting |
 | Method | take a supplied thing away | name the least thing that must be added | proved, or refuted with a collision |
 
+**Three bridges carry most of the weight.**
+
+1. **The sign is one full bit.** Two yes-or-no observables give opposite results in the two orders exactly when a reading of one leaves one full bit open on each side of the other [T-v6-15]. Kernel-checked by the source's account.
+2. **The sign makes the cone round.** Observables that do this in pairs have a square that is a plain number, and that is the round cone [T-v6-16].
+3. **The cone is the force table of the test.** The remainder has a weight for yes and a weight for no. Where one of them is zero the answer is forced, and that is the boundary of the cone (**my calculation**, section 3.8).
+
 **What the Obelisk algorithm is, in this thread (my reading).** It is the test, the price and the stripping loop, run on this structure:
 
 1. State the cases, the record and the question.
@@ -61,7 +67,7 @@ The last answer cut the whole down to one judgment and a way of work. That was w
 3. The cone, the notebook page, the agents, entropy, memory and cost are not outside. Each is the structure or the test at one level.
 4. The loop is not outside the language. `covers`, `force`, `derive`, `prove` and `refute` are its steps, and they are words of the language [T-main-16].
 5. I ranked statements by who wrote them. That measure does not exist in this work. It is removed.
-6. I treated the four force results and the four distinctions as wholly apart. There is a natural one-to-one map (check M8). The record does not yet show that the map keeps the algebra (section 3.7).
+6. I treated the four force results and the four distinctions as wholly apart. They are two shadows of one pair of counts (section 3.8, check M12).
 
 ## 3. The chain, step by step
 
@@ -143,6 +149,7 @@ One word has two uses. In the dictionary, charge names the four profiles [T-dict
 - As relabelings the two commute. As operations one order is minus the other [L01-core-v6-003, L01-core-v6-005].
 - **My calculation** (checks M4 and M5): on the four profiles, the first exchange is the turn by *both*. The second is that turn followed by fusing with *both*. *Both* is the one profile whose square has the minus sign.
 - A second route reaches the same sign from two sharp yes-or-no observables that each exchange the other's outcomes [L01-core-v6-007].
+- **The sign is one full bit.** One v6 file proves both directions: one bit of entropy gained on each side forces the two observables to anticommute, and anticommuting observables give one bit [T-v6-14, T-v6-15]. The entropy is the collision one [T-v6-17]. Status: kernel-checked by the source's account. So the sign, the right angle and the full bit are one condition.
 
 ### 3.5 One remainder: the cone, two fields, the boundary, the ports
 
@@ -153,7 +160,7 @@ This is the main theorem of the v6 proofs: "the invariants are the signature str
 - The boundary is the line where radius equals one minus height. This needs one stated input, the chart [T-v6-07]. A later module shows the chart is forced by four conditions [L01-core-v6-012]. Status: kernel-checked by the source's account.
 - The geometry is classical. What is new is the dictionary from each region to a sign class [T-v6-08].
 
-**The sign is what makes the cone round (my calculation, check M6).** The square of a mix of the two exchanges is a plain number only because the cross terms cancel, and they cancel only because of the sign. Without the sign the boundary is a pyramid; v6 has that control [T-v6-13].
+**The sign is what makes the cone round (my calculation, check M6).** The square of a mix of the two exchanges is a plain number only because the cross terms cancel, and they cancel only because of the sign. Without the sign the boundary is a pyramid; v6 has that control [T-v6-13]. The v6 file on the one bit states the same step: ports that anticommute in pairs give the round cone [T-v6-16].
 
 **Ports.** A point of the model is a form on directions. Its ports are the directions where the form is zero (**my calculation**, check M10; v6 states it [T-v6-10]). Outside the cone there are two ports. On the boundary there is one. Inside there is none. So the boundary is where two ports merge, and every point outside is a pair of ports.
 
@@ -190,7 +197,7 @@ This is the main theorem of the v6 proofs: "the invariants are the signature str
 
 So the distance between *fixed* and *free to build* is the part of the dual above the pairs, and it is counted in paid steps. Force logic reads the pairs. Cost reads the rest. This is why an account of the language cannot leave force logic out [T-impl-01, T-impl-05].
 
-**The four force results and the four distinctions.** There is a natural one-to-one map: the set of answers that can still occur is none, yes only, no only, or both; these go to neither, is, is not, both (**my calculation**, check M8). The map keeps the order of the sets. **Gap:** no text shows that it keeps fusion or the pairing. The register and a text of 20 December say the two fours need an explicit translation [REG-F16c, T-impl-07]. One table of 21 December uses the four names for the force results [L16-overnight-and-recovery-003]. Not settled.
+**The four force results and the four distinctions.** There is a natural one-to-one map: the set of answers that can still occur is none, yes only, no only, or both; these go to neither, is, is not, both (**my calculation**, check M8). The map keeps the order of the sets. It does not keep fusion: merging two record values is OR for the force results and XOR for the profiles. The register and a text of 20 December say the two fours need an explicit translation [REG-F16c, T-impl-07]. One table of 21 December uses the four names for the force results [L16-overnight-and-recovery-003]. Section 3.8 gives the translation: both fours are shadows of one pair of counts.
 
 ### 3.8 The test with weights: entropy, the right angle, one bit
 
@@ -200,6 +207,16 @@ So the distance between *fixed* and *free to build* is the part of the dual abov
 - **The boundary is where two entropies are equal.** For every entropy of a wide class, a point is inside, on, or outside the cone as its entropy is above, equal to, or below that of the reference [L06-entropy-memory-curvature-040, T-bridge-03].
 - **The residual.** In one chart the gap between the cone and its carrier equals a difference of entropies [T-bridge-02]. The identity is exact (**my calculation**, check M6e). It cannot see how the residuals are paired [T-bridge-06].
 - **Two numbers carry the rest.** The first is the gap between a reading and its reference [T-bridge-08]. The second is the gap between two ways of pairing the same parts [T-bridge-09]. Sums of single readings never see the second. The same second number appears in hidden pairing, in games, in growth against decay, in conditional information and in lost memory [T-bridge-13].
+
+**The test, the structure and the cone are one count (my calculation, checks M11 to M13).**
+
+- Count the cases of one record value: Y answer yes, N answer no. The number of collisions is Y times N. Merging two record values adds the counts. The collisions that the merge creates are the cross term.
+- So the product counts collisions, the sum merges, and the cross term is the pairing. This is the structure of 3.3 with a meaning: `change` counts collisions, `other` merges, and the pairing is what a merge costs.
+- **The two fours.** Keep only *zero or not* of the two counts: these are the four force results. Keep only *even or odd*: these are the four profiles, with fusion, the sign and the pairing. The two fours are two shadows of one pair of counts. They agree when a record value holds at most one case of each answer. They differ otherwise. This is why the record asks for an explicit translation, and why one table can still use the same names.
+- **Entropy is the collision rate.** The chance that two draws from one record value differ is the linear entropy. It is twice the determinant.
+- **The cone is the force table.** Read the remainder along its own axis: it has a weight for yes and a weight for no. Both zero: the tip, nothing is possible. One zero: the boundary, the answer is forced. Both positive: inside, the answer is free. Opposite signs: outside. So the boundary of the cone is exactly where the answer is forced.
+- **The height of the cone.** Every state is a share of the even state, where one full bit is open, plus a pure rest, where nothing is open. The height of the boundary is the first share [T-v6-09]. This is the exact sense of the line of 13 December on maximum entropy and the one-bit mappings [T-typed-13].
+- **Status.** Each line is elementary, and my script checks it. The record has the parts: the test, the collision measure of entropy [T-v6-17], the determinant, the boundary as equal entropy. I found no text in the record that states the count identity itself. I also found no text that maps the profiles of the register onto counts of a record value; the algebra is the same, the map is mine.
 
 ### 3.9 The test over every later question: memory and state
 
@@ -510,7 +527,7 @@ The test for an account is the recovery test: could two different versions of th
 | There are two roots, joined only by a calculation of mine. | Two things that happen to agree, and one object in two notations. | Checks M1 to M3, and the record's own statement that comparison fixes the pairing and leaves the sign open [L03-the-start-033, L03-the-start-044]. | One object: a free part, a paid part, a pairing. |
 | The cone, the notebook page, the agents, entropy, memory and cost are machinery outside the algorithm. | A work with one core and many side lines, and a work that is one thing at many levels. | Each level has its bridge: the sign makes the cone round (M6); ports are roots (M10); the boundary is equal entropy [L06-entropy-memory-curvature-040]; memory is the test over later questions [L06-entropy-memory-curvature-023]; cost is the dual above the pairs (M7). | Section 1, the table of levels. |
 | The loop is outside the language; no program runs it. | A method beside the language, and a method whose steps are words of the language. | `covers`, `force`, `derive`, `prove`, `refute` are in the 32 words [T-main-16]; the runtime runs `force` and `derive` [T-job-07]. | The steps are in the language. What no program does is choose the next strip: the open step. |
-| The four force results and the four distinctions are apart. | Two unrelated fours, and one four seen twice. | A one-to-one map that keeps order exists (M8). No text shows it keeps the algebra [REG-F16c, T-impl-07]. | A marked gap, not a wall. |
+| The four force results and the four distinctions are apart. | Two unrelated fours, and one four seen twice. | Both are shadows of one pair of counts: zero-or-not gives the force results, even-or-odd gives the profiles (M12). The record asks for a translation [REG-F16c, T-impl-07]; this is one. | Joined by a calculation of mine. No text in the record states it. |
 | What is open is a remainder at the edge. | A finished theory with a loose end, and a theory whose first question is still its open question. | The same question in nine wordings over ten days (3.11), equal to the first question of 3.1. | The open step is the frontier. |
 | A statement counts by who wrote it. | Not a collision in the record. A measure that I brought in. | The work is weighed by its logic, its mathematics and how much a formulation gives from how little. | Removed. The author stays as a plain field in the source table. |
 
@@ -519,14 +536,14 @@ The test for an account is the recovery test: could two different versions of th
 1. **From otherness to the sign.** Not forced. One pairing fits four sign tables (M3). Whether positivity or otherness alone gives the sign is open; the tests so far say no [L03-the-start-029, L03-the-start-059].
 2. **From the pair to the cone.** Needs positivity and the chart. The chart is reported forced by four conditions [L01-core-v6-012]. Nobody rebuilt it here.
 3. **From the sandwich side to the cone.** The 2-category is not built; the cone as its boundary is not stated or proved anywhere [L01-core-v6-060].
-4. **The two fours.** The map of section 3.7 keeps order. Fusion and the pairing: not shown.
+4. **The two fours.** Section 3.8 joins them as two shadows of one pair of counts. That is my calculation. No text in the record states it, and no text maps the register's profiles onto counts of a record value.
 5. **The register's three words and the 32 words.** No derivation of the 32 from the three [L07-obl-language-017].
 6. **Fixed against cheap.** The gap is exact (M7). No bound above linear is established; P against NP is not settled [T-dict-10].
 7. **What happens next.** Not forced by comparison alone [T-main-14]. Partial results in 3.11.
 8. **Physics.** Gravity and the quantum rule need added postulates; counter-pairs exist [L06-entropy-memory-curvature-051, L03-the-start-059].
 9. **Meaning.** That the regions of the cone carry meaning, as the first picture says, is shown nowhere [L11-notebook-and-images-049].
 
-**My reading of the order of attack.** Gap 4 is the cheapest and may pay most: if the map keeps the pairing, force logic and the four distinctions are one algebra, and the test is no longer a second thing beside the structure. Gap 7 is the frontier. Gap 1 decides whether there is one axiom or two.
+**My reading of the order of attack.** Gap 4 is the cheapest and may pay most. If the count identity of 3.8 holds as a theorem inside the language, then force logic, the four distinctions and the cone are one algebra, and the test is no longer a second thing beside the structure. Gap 7 is the frontier. Gap 1 decides whether there is one axiom or two.
 
 ## 8. What this pass did not read or check
 
@@ -534,7 +551,7 @@ The test for an account is the recovery test: could two different versions of th
 - **Not rebuilt.** No proof was compiled and no program from the collection was run. Every kernel-checked label is the source's own account. An audit of 18 December found files that did not compile [L05-force-and-complexity-044].
 - **Recovery gaps.** 121 gaps remain in the recovered recordings [SCOPE-01]. Part 15 of 15 of the newest archive was not yet in the Drive at the last listing; parts 01 to 14 were not downloaded.
 - **Read in part.** Each of the 16 link readers lists what it only searched. The largest: proof bodies, the 36 falsification reviews, most study folders beyond their main file, pictures inside zips.
-- **Checks on this file.** Quotes: checked by script. Calculations: checked by script. An independent hostile read of this file had not finished when this version was written.
+- **Checks on this file.** Quotes: checked by script. Calculations: checked by script (`tools/thread_math_check.py`, 28 lines). Five independent readers tried to refute the file; `review/thread-check/` holds their reports and what was changed.
 
 ## Sources
 
@@ -550,6 +567,8 @@ Every id cited above. "When" is the time of the message where the saved session 
 | `L03-the-start-033` | undated (context folder; after the register) | ai | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/GrandRead/Foundations2.md` : 21 | The comparison determines this polarization. It leaves all linear shifts of $Q$ indistinguishable. |
 | `13-studies-topics-00276` | 2026-12-12 | billy-typed | `3-studies/obl-language/rust-lean-review-01a288cc/chronological/Sessions.md` : 652 | the axiom is the algebra. y = binary x sign |
 | `LEAN-01` | undated | code | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/core/Obelisk/Recovery.lean` : 0 | a target is recovered from a reading exactly when it is constant on the reading's fibres |
+| `T-v6-15` | in the v6 repo, 5 to 15 December 2026 | code comment (Lean file) | `2-core-and-proofs/20261222-repo-obelisk-v6/ObeliskV6/Analysis/Information/OneBitClifford.lean` : 27 | So one bit on each sector of `U` forces `UV + VU = 0` (`one_bit_forces_anticomm`), and conversely anticommuting ports compress each sector of `U` to zero (`compress_zero_of_anticomm`), hence give one  |
+| `T-v6-16` | in the v6 repo, 5 to 15 December 2026 | code comment (Lean file) | `2-core-and-proofs/20261222-repo-obelisk-v6/ObeliskV6/Analysis/Information/OneBitClifford.lean` : 30 | ports that pairwise satisfy this have `(Σ xᵢUᵢ)² = \|x\|² I`: the round cone `t ≥ \|x\|`. |
 | `T-job-08` | 2026-12-20T07:47 | ai | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a29203-e7d8-72b0-a291-3d4eaa6bb09e.js` : 1 | I left otherness and charge out of the main argument where they belonged. I started with a record and a question, which already assumes there’s something distinguishable to record. |
 | `L12-observatory-025` | 2026-12-21 | ai | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/conversation/messages.jsonl` : 221 | I missed the center of the project in my previous synthesis. I made the mathematics of recovery, retention and transfer the organizing principle of the whole undertaking. |
 | `T-main-16` | 2026-12-21T00:11 | ai | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` : 2572 | Its 32 words are: \| \| \| \| \| \|---\|---\|---\|---\| \| `model` \| `port` \| `line` \| `case` \| \| `word` \| `bit` \| `read` \| `compare` \| \| `other` \| `change` \| `branch` \| `turn` \| \| `braid` \| `produce` \| `witness |
@@ -593,6 +612,8 @@ Every id cited above. "When" is the time of the message where the saved session 
 | `L01-core-v6-003` | undated (repo last commit 2026-12-15) | ai | `2-core-and-proofs/20261222-repo-obelisk-v6/core/Obelisk/Distinctions.lean` : 22 | `exch_anticommute`, `quarter_twice`: as maps of directions the two exchanges commute; as maps of pairs they differ by the sign, and their composite applied twice is the sign. |
 | `L01-core-v6-005` | undated (repo last commit 2026-12-15) | ai | `2-core-and-proofs/20261222-repo-obelisk-v6/core/ObeliskV6/Forms/HarmonicQuadruple.lean` : 21 | `swaps_commute_projectively`, `lifts_anticommute`, `lifts_do_not_commute`: `XZ` and `ZX` act on every point of the line alike, while `XZ = −ZX` as matrices. |
 | `L01-core-v6-007` | 2026-12-15 | ai | `2-core-and-proofs/20261222-repo-obelisk-v6/THEORY.md` : 76 | **O3. Each duality exchanges the other's outcomes:** $P(b \mid a) = \tfrac12$. This forces $\kappa = 0$, so $UV = -VU$. |
+| `T-v6-14` | in the v6 repo, 5 to 15 December 2026 | code comment (Lean file) | `2-core-and-proofs/20261222-repo-obelisk-v6/ObeliskV6/Analysis/Information/OneBitClifford.lean` : 7 | # One bit of collision entropy forces the compression `½P`, and with both outcomes the # anticommutation `UV + VU = 0` |
+| `T-v6-17` | in the v6 repo, 5 to 15 December 2026 | code comment (Lean file) | `2-core-and-proofs/20261222-repo-obelisk-v6/ObeliskV6/Analysis/Information/OneBitClifford.lean` : 20 | So one bit of Rényi-2 gain on the sector's maximally mixed state says the next port is fair and private on that sector. |
 | `T-v6-03` | 2026-12-15 (date in the file) | document (v6 THEORY.md) | `2-core-and-proofs/20261222-repo-obelisk-v6/THEORY.md` : 121 | **Theorem (the invariants are the signature strata of one remainder).** |
 | `L01-core-v6-008` | 2026-12-15 | ai | `2-core-and-proofs/20261222-repo-obelisk-v6/THEORY.md` : 13 | From that pair, with positivity and one comparison against the state both dualities keep, comes a single remainder form $D = \rho - h\,\omega$. Its signature strata are exactly the invariants of `core |
 | `L01-core-v6-009` | 2026-12-15 | ai | `2-core-and-proofs/20261222-repo-obelisk-v6/THEORY.md` : 121 | **Theorem (the invariants are the signature strata of one remainder).** Assume P1–P4 (or O1–O3 with P3–P4). |

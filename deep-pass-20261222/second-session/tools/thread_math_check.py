@@ -95,4 +95,48 @@ say(f'M7c one new paid product halves the dual (one dimension), {trials} cases',
 # M8: the four force results and the four charges as sets
 sub = {frozenset(): NEI, frozenset({1}): IS, frozenset({0}): ISNT, frozenset({0, 1}): BOTH}
 say('M8 the four sets of possible answers map one to one onto the four charges; set inclusion becomes coordinate order', len(set(sub.values())) == 4 and all((a <= b) == (sub[a][0] <= sub[b][0] and sub[a][1] <= sub[b][1]) for a in sub for b in sub))
+
+# M11: counts on a fibre. Y cases answer yes, N answer no.
+import math
+c11 = True
+for Y in range(0, 6):
+    for N in range(0, 6):
+        cases = [1] * Y + [0] * N
+        coll = sum(1 for i in range(len(cases)) for j in range(i + 1, len(cases)) if cases[i] != cases[j])
+        c11 = c11 and coll == Y * N
+        if Y + N:
+            differ = Fr(sum(1 for a_ in cases for b_ in cases if a_ != b_), (Y + N) ** 2)        # two draws with replacement
+            pr = Fr(Y, Y + N); r_ = abs(Fr(Y - N, Y + N))
+            c11 = c11 and differ == 1 - pr * pr - (1 - pr) ** 2 == 2 * (pr * (1 - pr)) == (1 - r_ * r_) / 2
+say('M11a the number of collisions in a fibre is (yes count) x (no count); the chance that two draws differ is the linear entropy, twice the determinant, (1 - r^2)/2', c11)
+c11b = all((Y1 + Y2) * (N1 + N2) == Y1 * N1 + Y2 * N2 + (Y1 * N2 + N1 * Y2) for Y1 in range(5) for N1 in range(5) for Y2 in range(5) for N2 in range(5))
+say('M11b merging two fibres adds the counts; the collisions that the merge creates are the cross term', c11b)
+# M12: two shadows of the count pair: zero-or-not (force result) and even-or-odd (profile)
+sup = lambda Y, N: (int(Y > 0), int(N > 0)); par = lambda Y, N: (Y % 2, N % 2)
+rng = [(Y, N) for Y in range(5) for N in range(5)]
+say('M12a zero-or-not: merging is OR; the value is the force result (none, yes only, no only, both)', all(sup(a[0] + b[0], a[1] + b[1]) == (sup(*a)[0] | sup(*b)[0], sup(*a)[1] | sup(*b)[1]) for a in rng for b in rng))
+say('M12b even-or-odd: merging is XOR (fusion); AND of the value is the collision count mod 2; the pairing is the cross collisions mod 2', all(par(a[0] + b[0], a[1] + b[1]) == add(par(*a), par(*b)) and q(par(*a)) == (a[0] * a[1]) % 2 and B(par(*a), par(*b)) == (a[0] * b[1] + a[1] * b[0]) % 2 for a in rng for b in rng))
+say('M12c the two shadows agree when a fibre holds at most one case of each answer, and differ otherwise (2 yes, 0 no)', all(sup(Y, N) == par(Y, N) for Y in (0, 1) for N in (0, 1)) and sup(2, 0) != par(2, 0))
+# M13: the regions of the cone are the force results of the two weights of the remainder
+c13 = True
+for x, z, h in pts:
+    t = 1 - h; D = lin((t / 2, I2), (x / 2, X), (z / 2, Z)); d = det(D); tr = D[0][0] + D[1][1]
+    zero = (D == [[0, 0], [0, 0]])
+    # weights (eigenvalues) l1 >= l2 with l1 + l2 = tr and l1 * l2 = d; classify by signs without square roots
+    if zero: region, force = 'tip', 'none possible'
+    elif d == 0: region, force = 'boundary', 'forced'
+    elif d > 0: region, force = ('inside' if tr > 0 else 'inside (negative sheet)'), 'free'
+    else: region, force = 'outside', 'opposite signs'
+    posdef = D[0][0] > 0 and d > 0
+    c13 = c13 and ((region == 'inside') == posdef) and ((region == 'boundary') == (d == 0 and not zero)) and ((region == 'outside') == (d < 0))
+say('M13a inside = both weights positive (free); boundary = one weight zero (forced); outside = weights of opposite sign; tip = both zero', c13)
+c13b = True
+for (a_, b_, c_) in [(3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), (20, 21, 29)]:
+    for sc in (Fr(1, 2), Fr(1, 3), Fr(9, 10)):
+        x, z, r_ = Fr(a_, c_) * sc, Fr(b_, c_) * sc, sc
+        rho = lin((Fr(1, 2), I2), (x / 2, X), (z / 2, Z)); hmax = 1 - r_
+        rest = lin((1, rho), (-hmax / 2, I2))                                  # rho - hmax * (I/2)
+        sigma = lin((1 / r_, rest))
+        c13b = c13b and det(sigma) == 0 and sigma[0][0] + sigma[1][1] == 1 and det(lin((1, rho), (-(hmax + Fr(1, 100)) / 2, I2))) < 0
+say('M13b every state = (1 - r) x the even state + r x a pure state; removing more than (1 - r) leaves the cone', c13b)
 print('ALL OK' if ok else 'SOMETHING FAILED'); sys.exit(0 if ok else 1)
