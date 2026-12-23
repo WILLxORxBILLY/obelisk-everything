@@ -16,5 +16,6 @@
 16 PASS selector obstruction: table q/c {(0, 0): 63, (0, 1): 56, (1, 0): 72, (1, 1): 64}, every positive turn flips c and keeps q, closure sizes [8, 24, 78, 136], max matching 240 of 255, singular lines 1575 with {35} per point, S=16 (source: 63/56/72/64, 8->24->78->136, 240, 1,575 and 35, S=16)
 17 PASS wiring: 12 states, 1296 full tables, 81 rules on the eight O/D states; predecessor 64/4, no-undo 256/16, both 16/1; survivor is the cycle O->D'->O'->D->O: True (source: 1,296; 81; 64/4; 256/16; 16/1)
 18 PASS fusion: other surviving decoders 0,0,0; XOR cases 24,72,56, each with a common field u(h) (domains 2x2x2, 2x2x3, 3x2x2)
+19 PASS only two invariant alternating comparisons on wires, n = 3, 4, 5 endpoints: [2, 2, 2] forms, equal to silence and shared-incidence parity: [True, True, True]
 
-18 of 18 replays pass
+19 of 19 replays pass

@@ -397,4 +397,28 @@ r1=fusion_check(2,2,2); r2=fusion_check(2,2,3); r3=fusion_check(3,2,2)
 check(f"fusion: other surviving decoders {r1[0]},{r2[0]},{r3[0]}; XOR cases {r1[1]},{r2[1]},{r3[1]}, each with a common field u(h) (domains 2x2x2, 2x2x3, 3x2x2)",
       r1[0]==r2[0]==r3[0]==0 and min(r1[1],r2[1],r3[1])>0 and r1[2] and r2[2] and r3[2])
 
+# 14. Only two interaction laws (recovered passage SRC-bd3053b6dc58b70a-Midnight-foundation-excerpts, line 396):
+#     wires are endpoint pairs e_i+e_j in F2^n; a comparison is a binary alternating bilinear form on their span (the even vectors);
+#     invariance under every renaming of endpoints leaves only silence and the parity of shared incidence.
+def two_laws(n):
+    basis=[(1<<0)|(1<<k) for k in range(1,n)]          # a basis of the even-weight vectors
+    dim=n-1
+    def coords(v):                                       # v even: v = sum c_k basis_k with c_k = bit k of v (k>=1)
+        return [(v>>k)&1 for k in range(1,n)]
+    evens=[v for v in range(2**n) if bin(v).count('1')%2==0]
+    perms=list(itertools.permutations(range(n)))
+    gens=[perms[1],tuple([1,0]+list(range(2,n)))] if n>2 else perms
+    gens=[tuple(list(range(1,n))+[0]),tuple([1,0]+list(range(2,n)))]
+    perm=lambda pm,v:sum(1<<pm[i] for i in range(n) if v>>i&1)
+    found=[]
+    for G in itertools.product([0,1],repeat=dim*dim):
+        f=lambda u,v:sum(G[a*dim+b]*cu*cv for a,cu in enumerate(coords(u)) for b,cv in enumerate(coords(v)))%2
+        if any(f(u,u) for u in basis) or any(f(basis[a],basis[b])!=f(basis[b],basis[a]) for a in range(dim) for b in range(dim)): continue
+        if all(f(perm(pm,u),perm(pm,v))==f(u,v) for pm in gens for u in basis for v in basis):
+            found.append(tuple(f(u,v) for u in evens for v in evens))
+    silent=tuple(0 for u in evens for v in evens); parity=tuple(bin(u&v).count('1')%2 for u in evens for v in evens)
+    return set(found)=={silent,parity}, len(found)
+r14=[two_laws(n) for n in (3,4,5)]
+check(f"only two invariant alternating comparisons on wires, n = 3, 4, 5 endpoints: {[x[1] for x in r14]} forms, equal to silence and shared-incidence parity: {[x[0] for x in r14]}", all(x[0] for x in r14))
+
 print(f"\n{sum(OK)} of {len(OK)} replays pass")
