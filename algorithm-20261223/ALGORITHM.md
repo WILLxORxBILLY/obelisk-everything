@@ -124,7 +124,7 @@ Every one of them says the 121 overnight recording gaps stay open: "**Native rec
 
 The premidnight zip holds the archived Lean files the syntheses cite. Copied exactly (comments included); dated before the incident cutoff of Dec 21, 00:15 UTC by that synthesis; not re-run by me.
 
-The repair is the question itself, up to a constant (`5-conversations/20261223-drive-recovery-syntheses/Codex-Obelisk-premidnight-proof-antecedents-20261222.zip!evidence/lean/L01-Boundary.lean`, lines 38 to 43):
+The repair is the question itself, up to a constant (`5-conversations/20261223-drive-recovery-syntheses/Codex-Obelisk-premidnight-proof-antecedents-20261222.zip!evidence/lean/L01-Boundary.lean`, lines 37 to 42):
 
 ```lean
 -- On one unresolved information class, a sufficient binary answer
@@ -137,7 +137,7 @@ theorem oneBit {X : Type} (q r : X → Bool)
 
 In plain words: if the required answer is still open, a one-bit record passes the test exactly when it is that answer or its complement. My check 14 confirms it on 2,000 random cases. My check 15 confirms the companion count from `boundary-29078`: the smallest extra label is the largest number of distinct answers behind one record value.
 
-Complete present data does not fix which enabled action occurs (`5-conversations/20261223-drive-recovery-syntheses/Codex-Obelisk-premidnight-proof-antecedents-20261222.zip!evidence/lean/L03-Direction-Probe.lean`, lines 132 to 152):
+Complete present data does not fix which enabled action occurs (`5-conversations/20261223-drive-recovery-syntheses/Codex-Obelisk-premidnight-proof-antecedents-20261222.zip!evidence/lean/L03-Direction-Probe.lean`, lines 132 to 147; the definitions on lines 134 to 137 and the proof of the first theorem are left out):
 
 ```lean
 -- Full present data, including a complete answer for every finite future request list.
