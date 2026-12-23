@@ -118,6 +118,12 @@ Q=[
 (111, 'history', 'The prehistory synthesis: its limit.', 'A dated mathematical antecedent is not proof of direct native import.', 'drive:HOW-THE-BREAKTHROUGHS-BECAME-POSSIBLE.md', '2026-12-23 00:50 UTC (Drive time)'),
 (112, 'algorithm', 'The prehistory synthesis: what remains.', 'The program must show whether the primitive architecture imposes the operative family of questions, the selection and persistence criteria, weights, and composition-preserving realization.', 'drive:HOW-THE-BREAKTHROUGHS-BECAME-POSSIBLE.md', '2026-12-23 00:50 UTC (Drive time)'),
 (113, 'history', 'Weights are supplied.', '**Weights are part of the premise.**', 'drive:Codex-Obelisk-recursive-foundations-exact-source-addendum-20261223.zip!README.md', '2026-12-23 00:54 UTC (Drive time)'),
+(114, 'core', 'Register minimality.', 'the coarsest sufficient record for q is the partition by q itself', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F15/text.md', 'by 2026-12-18'),
+(115, 'core', 'F24, the least supplement.', 'For an existing record R that must also recover a target q, the minimum supplementary alphabet size is', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/archive/F23-F24-rolled-back.md', '2026-12-18'),
+(116, 'core', 'F24 finding.', 'Keeping R fixed and adding `⌈log₂ K⌉` bits is not always optimal overall. In 84 of 400 cases,', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/archive/F23-F24-rolled-back.md', '2026-12-18'),
+(117, 'history', 'F23 and F24 rolled back.', 'Rolled back from SPEC.md (2026-12-18, author request: "roll it back to f22")', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/archive/F23-F24-rolled-back.md', '2026-12-18'),
+(118, 'history', 'The request that cut the language down.', "IS ALL OF THIS NECESSARY? STRIP OUT EVERYTHING THAT HASN'T EARNED A SPOT", '7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a288cc-d32f-75f3-a792-fdf4486cb123.js', '2026-12-18', '20.2.1806'),
+(119, 'history', 'The answer that cut it.', 'No. The 209 definitions were excessive for the language itself.', '7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a288cc-d32f-75f3-a792-fdf4486cb123.js', '2026-12-18', '20.2.1913'),
 ]
 ws=lambda t: re.sub(r'\s+',' ',t).strip()
 out=open('deep-pass-20261222/claims/WRITE-UP.jsonl','w')

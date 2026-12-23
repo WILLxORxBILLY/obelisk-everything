@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 12, 2026-12-23. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 13, 2026-12-23. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
 0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 20 evening to Dec 21 late morning, phone time. They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
@@ -14,7 +14,7 @@ Agent-written. Version 12, 2026-12-23. Billy asked that everything rest on the l
 
 ## In short
 
-The Obelisk algorithm is **one test, run in a loop**. The newest synthesis sorts everything into six layers. The first two are Force and the test. The last one, what makes a next step actually happen, "is not implied by any of the first five." (Q98 to Q101)
+The Obelisk algorithm is **one test, run in a loop**. In this collection the loop is a way of working, a person with an AI session. Core runs the test when it is called (Q69), and nothing read here runs the steps by itself. The newest synthesis sorts everything into six layers. The first two are Force and the test. The last one, what makes a next step actually happen, "is not implied by any of the first five." (Q98 to Q101)
 
  The overnight work states it as its governing test: "We seek two admissible realizations with the same retained record and different answers to that question. If we find them, the claimed implication fails. We then investigate the smallest additional distinction that would force the answer." (`ov-beal-002`, UI 7:43 AM, Dec 21)
 
@@ -116,6 +116,8 @@ A copy is in `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/
 - **Determination is derivation (F17).** An answer is fixed by the readings exactly when it can be built from them. So recovery gives a formula, and failure gives a separating pair (`mp-register-013`).
 - **Turn, crossing, trace, state, memory (F18 to F22).** A trace is the ordered list of interactions. A state is the class of traces with the same observable futures (`mp-register-014`). F22's claim that every generated query enacts itself as a trace is still open (`mp-register-015`).
 - **Charge is derived (D6).** Charge, fusion, pairing, turn, crossing, state, memory and force are listed as not primitive (`mp-register-004`).
+- **Minimality is the coarsest record that is enough.** The register says "the coarsest sufficient record for q is the partition by q itself" (Q114). The least addition to a record that is already kept, the minimum repair the working method uses, was item F24: "For an existing record R that must also recover a target q, the minimum supplementary alphabet size is" a stated count (Q115). Billy had F23 and F24 taken out on Dec 18 (Q117). F24's own note: "Keeping R fixed and adding `⌈log₂ K⌉` bits is not always optimal overall. In 84 of 400 cases," a fresh code for the whole record is smaller (Q116).
+- **Where the small language was first written.** On Dec 18 at 20:31 UTC Billy asked: "IS ALL OF THIS NECESSARY? STRIP OUT EVERYTHING THAT HASN'T EARNED A SPOT" (Q118). The answer at 20:38 UTC: "No. The 209 definitions were excessive for the language itself." (Q119). It cut the language down to one kind of expression, a question, and one constructor, otherness. D7 holds the same grammar.
 - **Constants are an added assumption.** A constant 1 cannot always be built from comparisons (`mp-peer-016`, `mp-register-012`).
 
 ## Earlier statements of the test (Dec 12 to 18)
@@ -231,7 +233,8 @@ Newest first.
 7. **The word `model`.** The built dictionary has 32 words. Billy ordered `model` out (`mp-after-016`). The Codex blueprint dropped the session wrapper but kept the count (`mp-implfork-001`). This is open for Billy to decide.
 8. **Two sets of four names.** The four profiles (is, isn't, both, neither) and the four Force answers are different objects. The newest naming gives the Force answers the same four names (`ov-chain-008`). The register's own proposed match differs (`mp-peer-005`). A frame must be chosen to link them (Q28).
 9. **Is keeping and recovering the centre?** The Observatory answer of Dec 21, 00:15 UTC, in the background folder, says that making "recovery, retention and transfer the organizing principle" had missed what two sessions had already found insufficient (`O-newest-063`). The newest synthesis organizes around keeping and cost again (`O-newest-002`). Neither text answers the other.
-10. **How old the idea is.** None of the 172 readers of the older folders found this algorithm, the test in a loop, written down before December. Before then there are other procedures, such as motion laws for the cone model and designs for how expressions meet. Most of them are AI drafts that were never adopted. The parts that last are in "Where the parts came from". Outside Obelisk, the starting point "has established antecedents in automata theory, observability and predictive-state representations." (`mp-parallel-004`)
+10. **The minimum repair.** The working method adds the least extra distinction (step 5 of Dec 18, the minimum repair of `CANON.md`, the overnight governing test). The register keeps only the coarsest record that is enough, and its least-supplement item, F24, was taken out on Dec 18 (Q114 to Q117). Which one the method means is not settled.
+11. **How old the idea is.** None of the 172 readers of the older folders found this algorithm, the test in a loop, written down before December. Before then there are other procedures, such as motion laws for the cone model and designs for how expressions meet. Most of them are AI drafts that were never adopted. The parts that last are in "Where the parts came from". A search for the name itself found it in no plain-text file of `6-older`. Outside Obelisk, the starting point "has established antecedents in automata theory, observability and predictive-state representations." (`mp-parallel-004`)
 
 ## The leads from the first session
 
@@ -247,6 +250,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
+
+**Version 13.** Says that the loop is a way of working, not a program. Adds the register's own minimality and the rolled-back F24, where the small language was first written (Dec 18, 20:38 UTC), and an open item on the minimum repair.
 
 **Version 12.** Adds the second synthesis from the Drive (the prehistory, Dec 23, 00:50 UTC), with its two key sources found in the collection, and corrects its claim that the Dec 20 boundary words are Billy's own.
 
@@ -399,6 +404,12 @@ The full quotes are in `claims/WRITE-UP.jsonl`. Files that start with `drive:` a
 | Q111 | 2026-12-23 00:50 UTC (Drive time) | `drive:HOW-THE-BREAKTHROUGHS-BECAME-POSSIBLE.md` | 3 |
 | Q112 | 2026-12-23 00:50 UTC (Drive time) | `drive:HOW-THE-BREAKTHROUGHS-BECAME-POSSIBLE.md` | 131 |
 | Q113 | 2026-12-23 00:54 UTC (Drive time) | `drive:Codex-Obelisk-recursive-foundations-exact-source-addendum-20261223.zip!README.md` | 9 |
+| Q114 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F15/text.md` | 13 |
+| Q115 | 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/archive/F23-F24-rolled-back.md` | 28 |
+| Q116 | 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/archive/F23-F24-rolled-back.md` | 38 |
+| Q117 | 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/archive/F23-F24-rolled-back.md` | 1 |
+| Q118 | 2026-12-18 20:31 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a288cc-d32f-75f3-a792-fdf4486cb123.js` | 20.2.1806 |
+| Q119 | 2026-12-18 20:38 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a288cc-d32f-75f3-a792-fdf4486cb123.js` | 20.2.1913 |
 
 ### Findings used above
 
