@@ -12,5 +12,6 @@
 12 PASS positive-closed graphs n=1..6 [1, 1, 2, 11, 66, 361], with isolated triangle [0, 0, 1, 10, 65, 360] (source: 1,1,2,11,66,361 and 0,0,1,10,65,360); decoder fails iff isolated triangle
 13 PASS one continuing actuator, both wirings: [(97, 119, 29), (97, 119, 29)] (states, edges, classes); pair counts [9409, 2815, 981, 777, 765, 761, 761] (source: 97, 119, 79/14/4, 9409..761, 29 classes)
 14 PASS phase n(t)=n(s)+1 mod 4 on every legal edge of both wirings; image sizes [97, 72, 56, 43, 35, 33, 32, 32, 32] (source: 97,72,56,43,35,33,32,32,32)
+15 PASS frame-query census: 18 triples, 12 eligible; depths 1..5 [50, 1264, 1542, 1038, 18], never 184; never-resolved = fixed by a frame turn (184) (source: 50,1264,1542,1038,18 and 184)
 
-14 of 14 replays pass
+15 of 15 replays pass

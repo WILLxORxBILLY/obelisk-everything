@@ -274,4 +274,34 @@ for w,(M,L) in WIR.items():
     imgs.append(sizes)
 check(f"phase n(t)=n(s)+1 mod 4 on every legal edge of both wirings; image sizes {imgs[0]} (source: 97,72,56,43,35,33,32,32,32)", ok9 and all(x==[97,72,56,43,35,33,32,32,32] for x in imgs))
 
+# 10. Frame-query census (3-studies/exchange-and-witnesses/frame-query-01a290db/Result.md; PROOF-BANK §1).
+Zc,Ec,Mc,Fc=(0,0),(1,0),(0,1),(1,1)
+Bf=lambda u,v:(u[0]*v[1]+u[1]*v[0])%2
+Tt=lambda a,b:((b[0]+Bf(a,b)*a[0])%2,(b[1]+Bf(a,b)*a[1])%2)
+NZ=[Ec,Mc,Fc]
+trip=[t for t in itertools.product([Zc,Ec,Mc,Fc],repeat=3) if t.count(Zc)==1 and len(set(t)-{Zc})==2]
+elig=[t for t in trip if (Bf(t[1],t[0])+Bf(t[1],t[2]))%2==1]
+def C(i,t):
+    t=list(t); a,x=t[i],t[i+1]; t[i],t[i+1]=Tt(a,x),a; return tuple(t)
+chi={t:Bf(Fc,Tt(t[0],Tt(t[1],Tt(t[2],Ec)))) for t in trip}
+idx={t:k for k,t in enumerate(trip)}
+nxt=[[idx[C(i,t)] for t in trip] for i in (0,1)]
+g={c:{t:tuple(Tt(c,u) for u in t) for t in trip} for c in NZ}
+depths=collections.Counter(); fixed_never=True; nfixed=0
+for m in range(4096):
+    grant={elig[k] for k in range(12) if m>>k&1}
+    cls=[int(t in grant) for t in trip]; d=0; resolved=None
+    while True:
+        if all(chi[trip[a]]==chi[trip[b]] for a in range(18) for b in range(18) if cls[a]==cls[b]): resolved=d; break
+        sig=[(cls[a],cls[nxt[0][a]],cls[nxt[1][a]]) for a in range(18)]
+        ids={}; new=[ids.setdefault(x,len(ids)) for x in sig]
+        if len(set(new))==len(set(cls)): break
+        cls=new; d+=1
+    isfixed=any(all((g[c][t] in grant)==(t in grant) for t in trip) for c in NZ)
+    nfixed+=isfixed; fixed_never&= isfixed==(resolved is None)
+    depths[resolved if resolved is not None else 'never']+=1
+got10=[depths[k] for k in (1,2,3,4,5)]+[depths["never"]]; assert depths[0]==0
+check(f"frame-query census: 18 triples, 12 eligible; depths 1..5 {got10[:5]}, never {got10[5]}; never-resolved = fixed by a frame turn ({nfixed}) (source: 50,1264,1542,1038,18 and 184)",
+      len(trip)==18 and len(elig)==12 and got10==[50,1264,1542,1038,18,184] and nfixed==184 and fixed_never)
+
 print(f"\n{sum(OK)} of {len(OK)} replays pass")
