@@ -1,0 +1,636 @@
+# The formal framework of Obelisk, dimension by dimension
+
+Agent-written, 2026-12-23. Billy's request for this session: walk through every dimension of the formal theoretical framework of Obelisk.
+
+## How to read this
+
+**One object.** Obelisk is not a theory plus tools, and not a software build. Billy, Dec 20, 13:33 UTC: "The language is the logic is the math is the meaning is the memory" (WRITE-UP Q30). Each "dimension" below is one face of the same object. Section 5 of every dimension says how that face is the same object as the others, and how it is written in `.obl`.
+
+**Order.** Newest material first inside each dimension. Material from before about Nov 26 is marked early. Who wrote a text carries no weight here. Where two texts differ, I say which formulation is sharper and why, and mark that as my reading.
+
+**Each dimension has six parts.** 1 Formal content. 2 Built from, and what is supplied. 3 Status. 4 Newest form and what changed. 5 Same object, and `.obl`. 6 Open.
+
+**Status marks.**
+
+- **[Lean, source]**: the source says a Lean proof exists. Not rebuilt unless marked.
+- **[Lean, here]**: I proved it again in my own Lean file, `checks/Core.lean` (Lean 4.15.0, no Mathlib; compiled with no errors).
+- **[written]**: a written proof in the source.
+- **[finite]**: a finite or brute-force check in the source.
+- **[finite, here]**: I checked it again with my own program, `checks/checks.py` (output in `checks/checks.log`; all 12 checks pass).
+- **[open]**: no proof found.
+- **[supplied]**: a premise put in by hand.
+
+I re-ran `deep-pass-20261222/tools/math_check.py` (agent-written, not collection code). All seven checks pass again (`checks/math_check.rerun.log`). No program from the collection was run. I unpacked the three recovery zips into a scratch folder outside the repo. All three matched their SHA256 files.
+
+**Citations.** A quote is followed by its file, line where I have it, and date. `zip!member` names a file inside a zip. Q numbers are the checked quotes of `deep-pass-20261222/claims/WRITE-UP.jsonl`. Ids such as `r3-cost-024` or `ov-fork-005` are checked findings in `deep-pass-20261222/prior-tests/` and `deep-pass-20261222/missing-pass/`. Paths are shortened with:
+
+- `SPEC/` = `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/` (Billy's register; in place by Dec 18).
+- `FND/` = `1-obl-language/20261222-repo-obelisk-obl-foundations/`.
+- `V6/` = `2-core-and-proofs/20261222-repo-obelisk-v6/` (repo copy; `THEORY.md` is dated "As of 15 December 2026").
+- `OV:` = `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!`; `OV1.69:` and `OV3.26:` = the two additions zips. These are overnight sessions of Dec 21 (00:40 to about 13:49 UTC), rebuilt from screen recordings. Phone time is UTC minus 3 (WRITE-UP, `pt-latest`).
+
+## Contents
+
+The starting list, in order:
+
+1. Foundation: otherness and comparison
+2. Algebra: binary × sign, the symplectic form, the charges, the turn, the crossing
+3. Logic: Force, the four answers, Unknown, the two readings
+4. Preservation and recovery: the test
+5. Formulation, derivation, equivalence, determinism
+6. Trace, state, memory
+7. Composition: fusion, ports, two fields and their boundary
+8. Geometry: the cone chart, the metric condition, curvature, the light cone
+9. Cost and complexity
+10. Entropy, information, energy, orthogonality
+11. Dynamics: execution, selection, what happens next
+12. Physics readings
+13. The language as the framework
+14. The method
+
+Dimensions the starting list missed (found here):
+
+15. Symmetry: what a symmetry fixes, no record can tell apart
+16. Identity and sovereignty
+17. Communication and direction between expressions
+18. Conservation, continuation and disclosure
+19. Gauge, holonomy and cohomology
+20. Generation versus execution
+21. Probability and weights
+22. Time and order
+
+Then: the whole in one picture, what I could not check, the missed dimensions in one list, and the contradictions.
+
+---
+
+## 1. Foundation: otherness and comparison
+
+**1. Formal content.**
+
+The register's foundation, verbatim: "Obelisk is a language for constructing queries, determining which distinctions matter, and computing what must survive an interaction. Everything begins with otherness. The fundamental mathematical operation is comparison. The fundamental computational problem is preservation. The fundamental resource is the ability to construct a distinction that was previously expensive or inaccessible." (`SPEC/_layers/01-foundation.preamble.md:3`, by Dec 18).
+
+- **F1.** `U` is a collection of items. "Items have no required internal representation; they may be specified entirely by their relationships." (`SPEC/F1/text.md`).
+- **F2.** `D : U × U → {0,1}` with `D(a,a) = 0` (nothing is other to itself), `D(a,b) = D(b,a)` (otherness is mutual), `∃a,b: D(a,b) = 1` (at least one difference exists) (`SPEC/F2/text.md`).
+- **F3.** `q_a(x) = D(a, x)`. A question is otherness read from one fixed item, the anchor `a`. "a leaf `input` is named by its anchor `a`." (`SPEC/F3/text.md`).
+- **F4.** `[p, q](x) = p(x) ⊕ q(x)`, with no depth limit. In plain words: two questions combine into the question of where they disagree.
+- **D1 to D3.** One kind of expression, the query `q : X → {0,1}`; one constructor, `other`; the grammar `query := input | other(query, query)` (`SPEC/D1`, `D2`, `D3`).
+
+Consequences stated in F4 [finite]: D is the adjacency matrix of a simple graph. The number of distinct queries is `2^rank(D)`, and "`rank(D)` is always **even** and ≥ 2" (`SPEC/F4/text.md`). I checked the even rank on 3,000 random tables [finite, here].
+
+Why XOR and not another rule. The only bit table that is symmetric, silent on the diagonal and positive somewhere is XOR. This is `only_xor` in `FND/fundamental-9d56c052/lean/Fundamental.lean:30` [Lean, source]. I proved it again [Lean, here]. Plain words: once otherness is mutual and self-silent, "do they differ" is the only way two answers can combine.
+
+**2. Built from, and supplied.**
+
+- Built from: nothing earlier. F1 and F2 are the start.
+- Supplied: the items, the anchors, and one positive pair. "These are the assumptions of the comparison model; anything below must account for further assumptions." (`SPEC/F2/text.md`). A single silent item satisfies F1 (`pt-start-010`).
+- **The constant 1.** The register disagrees with itself (see Contradictions, C1). D5: "constants are available as inputs" (`SPEC/D5/text.md:19`). F4 says the D5 claim "is **an additional assumption** under F1–F4, to be stated" (`SPEC/F4/text.md:15`). F4's own check: the constant 1 is reachable on the complete graph K_n exactly when n is even. I confirmed this for n = 2 to 8 [finite, here]. F5 adds: on a positive pair, `[A,B]` is the constant 1 on that pair only; "Globally `[A,B]` was constant on all of U in 453 of 1809 valid trials (25%), so a global constant remains an assumption." (`SPEC/F5/text.md`).
+
+**3. Status.** Every register item's `status.yaml` says `status: supplied`, `lean: []`, `tests: []` (for example `SPEC/F2/status.yaml`). The listed earlier evidence for F2 is "`recursive-otherness/Terms.only_bit`". The facts above are register cell checks [finite] plus `only_xor` [Lean, source; Lean, here].
+
+**4. Newest form, and what changed.**
+
+- Dec 21, overnight (UI about 1:00 AM): otherness is read again as **parity of shared incidence**. "Given the recovered geometry, suppose comparison must be binary, alternating, bilinear and independent of arbitrary endpoint names. There are exactly two possibilities in this model. - Everything is silent. - Comparison is the parity of shared incidence. A single positive encounter eliminates the first possibility." (`OV:02-current/Midnight-foundation-excerpts-sprint30.md:396`). Plain words: if things are their ports, two things are other when they share an odd number of ports. "Bilinear" and "name-free" are premises (`pt-supplied-022`).
+- Dec 20, unified edition: "Existence alone permits a single silent item. A positive comparison still permits many items." (`FND/obl-unified/Read.md:30`).
+- Earlier statements of the start (Dec 11 to 13): "it is just charge and otherness" (Q10, Dec 12); "y = binary x sign" (Q51, Dec 12); "1. positivity exists", "two alternatives", "the dualities emerge" (`3-studies/otherness/common-29199/Result.md`, quoting Dec 11). "These formulations are historically related. Their complete mathematical equivalence remains an open foundational question." (`mp-peer-023`, Dec 20).
+- **A different start in v6.** "Obelisk is a metric-free theory of the boundary between two fields. It starts from four distinctions (is, is not; both, neither) and two dualities, each exchanging one pair." (`V6/THEORY.md:11`, Dec 15). See dimension 7 and Contradiction C3.
+- Early (Oct to Nov): "the only real approach at the outset is to deterministically define a discrete set of "things" that are not A" (Q57, Nov 16 or 17).
+
+**5. Same object, and `.obl`.** Otherness is the comparison `compare`, and `other` is its recursion. In `.obl`:
+
+```obl
+compare = [[0, 1], [1, 0]]
+q_neutral = other(a, a)
+```
+
+(both from `FND/obl-unified/Read.md:715` and `:724`). Dimension 2 shows that otherness is exactly "the order of two signed words matters". Dimension 4 shows that the anchor question `q_a` is the simplest record.
+
+**6. Open.**
+
+- Deriving one positive pair, or any anchor, from something smaller.
+- Equivalence of the four starting statements (otherness; charge and otherness; binary × sign; two fields and four distinctions) (`mp-peer-023`).
+- The global constant 1.
+
+---
+
+## 2. Algebra: binary × sign, the symplectic form, the charges, the turn, the crossing
+
+**1. Formal content.**
+
+- **F7, fusion.** "Fusion is pointwise disagreement: `p + q = [p,q]`." The profiles form `V = span_{F2}{D(a,-) : a ∈ U}`, with `|V| = 2^r` (`SPEC/F7/text.md`).
+- **F8, comparison of built questions.** `B(Σ r(a_i), Σ r(b_j)) = ⊕ D(a_i, b_j)`. On the four-charge plane, `B(u,v) = u1·v2 ⊕ u2·v1`. "(V, B) is a symplectic space over GF(2) of even dimension r (F7)." (`SPEC/F8/text.md:25`). Plain words: comparison extends to every built question, and it is a perfect pairing in which nothing pairs with itself.
+- **F5, the four charges** from one positive pair: is `A` (0,1), isn't `B` (1,0), both `[A,B]` (1,1), neither `[A,A]` (0,0) (`SPEC/F5/text.md`).
+- **D5 and F9, the paid step.** `change(p,q)(x) = p(x)·q(x)`. "XOR + constants give exactly the 8 affine functions; adding one product gives all 16." (`SPEC/D5/text.md`) [finite; finite, here]. F9 names what makes the product possible: "scaling an axis by an input-dependent bit (`p ↦ pA`). That is a controlled operation, not a consequence of F1–F8. Listed as assumption **R1 (controlled placement)**." (`SPEC/F9/text.md`).
+- **F18, the turn.** `T_a(x) = x + B(a,x)a`, with `T_a² = I` and `B(T_a x, T_a y) = B(x,y)` (`SPEC/F18/text.md`). Plain words: if a and x are other, x takes a on; if not, x is left alone. Doing it twice undoes it, and it keeps every comparison. "The involution law therefore rests exactly on **self-silence** `B(a,a) = 0`" On the charge plane the three turns "generate all 6 permutations of {is, isn't, both}".
+- **F19, the crossing.** `T_a T_x = T_{T_a(x)} T_a`, and the braid relation `σ₁σ₂σ₁ = σ₂σ₁σ₂` [finite] (`SPEC/F19/text.md`). Plain words: an actor can pass a factor and turn it, and the total effect stays the same.
+- **Core's binary × sign.** Core multiplies signed words. Bits add by XOR, and the sign moves when order matters: "phase: (phase + right.phase + (z.dot(right.x) ? 2 : 0)) % 4)" (`3-studies/apps-and-tools/earlier/obelisk-core/Sources/Sign.swift`, Dec 13; Q156).
+
+**The joining theorem, checked.** Two signed words are other exactly when their order matters. Both orders give the same bits, and their signs are opposite exactly when the two are other. The F8 table is exactly the table of "does order matter" in Core's product. Every pattern of otherness is such a pattern. Core's crossing is AND, and its `choose` is if-then-else. The turn F18 is conjugation by `(I + iP_a)/√2`, ignoring overall phase. All [finite, here], by `deep-pass-20261222/tools/math_check.py` re-run today. The turn laws (involution, keeps B, linear, crossing identity, the six permutations) are [Lean, here] on the charge plane.
+
+**2. Built from, and supplied.** F7 from F4 and F6; F8 from F2 and F7; F18 from F8; F19 from F18. Supplied: R1 for the product, a frame (an ordered positive pair) for the names, and the constant 1 for full Boolean reach.
+
+**3. Status.** All register items `supplied`. Earlier evidence listed: `Cell.all_four`, `Terms.unique`, `alternating`, `fusion`, `Cell.pairing`, `Obelisk.BinarySign.crossing_eq_and` "(no axioms)", and for F18 and F19 "`Comp13.universal_symplectic_transvection_ybe` (any char-2 CommRing, alternating symmetric B; propext only)" (`SPEC/F*/status.yaml`). In the collection: `turn_preserves`, `turn_involutive`, `crossing_preserves`, `four_profiles_emerge`, `turn_order_matters` in `FND/fundamental-9d56c052/lean/Fundamental.lean:108-206` [Lean, source].
+
+**4. Newest form, and what changed.**
+
+- Dec 20, 20:50 UTC, and `FND/obl-a1-a2-derivation/Findings.md:13`: the turn is **forced** as the only nontrivial change under stated conditions. "Either f is zero or f=b. Both work. This derives the F18 turn as the unique nonidentity map within these constraints, even allowing arbitrary nonlinear selectors." The conditions: the actor adds only itself, and every comparison is preserved across the whole carrier [written; Lean for the selector step, per source].
+- Dec 21, UI about 1:00 AM: a signed, fermionic form. With Clifford generators, `E_ij = γ_iγ_j`, `E_ij² = −I`, `E_ij E_jk = E_ik`. "The shared interior endpoint disappears from the product." Conjugation by `(I+E_ij)/√2` "implements the recovered endpoint exchange when signs are forgotten." (`OV:02-current/Midnight-foundation-excerpts-sprint30.md:415-441`). This is my check's statement again, in another basis.
+- Caution on words. In Core, "crossing" is AND. In the register, the crossing F19 is an actor passing a factor (`mp-register-003`).
+
+**5. Same object, and `.obl`.** In my reading, this is the one structure every other dimension uses. Comparison is the symplectic form. Charge is a one-site signed word. The turn is a Clifford symmetry. Free XOR and paid AND is the cost of dimension 9. The sign is the record of order of dimension 22. In `.obl`:
+
+```obl
+word w_j = word("X", "Z")
+order_ab = turn(b, turn(a, a))
+reg_p2 = braid(reg_id, [0, 1, 1, 0, 1, 1])
+```
+
+(`FND/obl-unified/Read.md:696, 743, 752`). The dictionary rule for `word`: "`(x, z, p) = i^p X^x Z^z` via `p' = (p+q+2⟨z,u⟩) mod 4`" (`FND/fundamental-9d56c052/DICTIONARY.md`).
+
+**6. Open.** That bare comparison forces the signed lift (binary × sign); `pt-start` found no proof. Deriving R1. The register's Pauli reading is marked "not yet source-checked" (`SPEC/F8/text.md:27`); my check confirms it.
+
+---
+
+## 3. Logic: Force, the four answers, Unknown, the two readings
+
+**1. Formal content.**
+
+- **F16, Force.** For a kept value r, the compatible cases are `F_r = {x : R(x) = r}`, and `R=r ⊩ q=y ⟺ F_r ≠ ∅ ∧ ∀x ∈ F_r, q(x)=y` (`SPEC/F16/text.md`). Plain words: an observation forces an answer when some case fits it and every case that fits gives that answer.
+- **The four answers** are the set of compatible answers, `q(F_r) ⊆ {0,1}`: ∅ Infeasible, {0} Forced false, {1} Forced true, {0,1} Undetermined. "A checker that runs out of resources reports **unknown**." "Unknown is a property of the checker under C, not of (R, r, q)" (`SPEC/F16/text.md:13`).
+- **The opening example**, [Lean, here]: "Someone tells you that two hidden bits disagree. Can both be one? You can answer **no** without knowing either bit." (`FND/obl-unified/Read.md:7`). Disagreement 1 forces "both one" false; disagreement 0 leaves it free.
+
+**2. Built from, and supplied.** From F15 (dimension 4). Supplied: the case set X, the record R and the question q (the formulation, dimension 5). For Unknown, a resource bound "measured in deterministic units (evaluation steps, cases examined), never wall-clock time" (F16).
+
+**3. Status.** F16 cell 30 [finite]: "`R ⊢ q` iff no retained value r is Undetermined." The Lean dictionary has `evalForce_infeasible_iff` (`FND/fundamental-9d56c052/lean/ForceDictionary.lean:463`) [Lean, source]. My Lean file proves the opening example [Lean, here].
+
+**4. Newest form, and what changed.**
+
+- **Newest names (Dec 21, UI 10:15 to 10:42 AM):** "| Is | Every compatible realization satisfies question | | Isn't | Compatible realizations exist and none satisfies it | | Both | Satisfying and nonsatisfying coexist | | Neither | Supplied conditions admit no realization |" (`OV3.26:13-sprint30i/T02-language-memory-reconstruction.md:26`). And: "Force decision checks P=∃x C(x)∧Q(x), N=∃x C(x)∧¬Q(x)." (same file, line 15). Plain words: Force reads two bits, "is there a yes-case" and "is there a no-case".
+- Dec 22, 23:06 UTC, Drive synthesis: Neither "marks infeasibility, not an unknown truth" (`r3-four-025`).
+- **Force is the centre of the language.** Dec 21, UI midnight: "**You can’t adequately explain how** `.obl` **works without defining Force Logic.**" and "I confused **mathematical reducibility with explanatory dispensability.**" (`OV:02-current/Midnight-foundation-excerpts-sprint30.md:9, 15`).
+- **Force on taking part.** "**Force Logic now determines when participation itself is forced, when abstention is forced, when either remains possible, and when no admissible local response exists.**" (`ov-chain-004`, Dec 21 UI after 1:07 AM).
+- **Force before probability.** "Free does not necessarily mean maximum entropy. A question whose possibilities occur in a 999-to-1 ratio is still free." (`OV:06-sprint30b/Fork-0527-to-0547-reconstruction.md`, UI 5:47 AM).
+- **Two readings of the four names.** As profiles (F5) they are two replies of a question at two probes, and they combine by XOR, with neither as zero. As Force answers they are "yes-case exists" and "no-case exists", and they combine by union (add a case) or intersection (add a condition). "There is no relabeling that preserves both operations. Every set united with itself stays itself. Every profile fused with itself becomes zero." (`FND/obl-unified/Read.md:105`, Dec 20). The register itself says the names "must not be identified", and its proposed map "is **not** a bijection" (`SPEC/F16/text.md:29`).
+- **Billy's two opposed pairs** (Nov 12; Dec 9; Dec 20, 23:13 UTC, `r3-four-013`): is against isn't, and is both against is neither (`FND/obl-unified/Read.md:40-41`). "Swapping the two replies exchanges the first pair. Swapping and complementing exchanges the second." "The two permutations commute. Only the first fixes 00. The second therefore needs more than linear turns, all of which fix zero." (`FND/obl-unified/Read.md:40-69`). My reading, from `r3-four`: on the Force answers, the first map is asking the negated question, and the second exchanges union with intersection. That is why one design orders the answers from Free down and another from Infeasible up.
+
+**5. Same object, and `.obl`.** Force is the test (dimension 4) read at one record value. `covers` is Force at every value. In `.obl`:
+
+```obl
+read a = [0,0,1,1]
+read b = [0,1,0,1]
+read difference = other(a,b)
+read joint = change(a,b)
+prove force(difference, 1, joint, 0)
+prove force(difference, 0, joint, "free")
+refute covers(difference, joint)
+```
+
+(`OV:01-previous/VERBATIM-LOAD-BEARING-EXCERPTS.md:168-177`, Dec 21; same program in `FND/obl-unified/Read.md:153-160`, Dec 20).
+
+**6. Open.**
+
+- One frozen text for the names. The dictionary texts do not carry the Dec 21 names (`r3-words`).
+- "Undetermined", "Free", "Underdetermined" and "Both" name the same status in different texts.
+- The register's own proposed map of charges to answers (F16) differs from the Dec 21 names. See Contradiction C2.
+
+---
+
+## 4. Preservation and recovery: the test
+
+**1. Formal content.**
+
+- **D4 and F15.** `R ⊢ q ⟺ ∀x,y, R(x)=R(y) ⇒ q(x)=q(y)`, equivalently `Δq ⊆ ΔR`, equivalently `q = g∘R` (`SPEC/F15/text.md`). Plain words: a record keeps a question exactly when two cases that look the same in the record never need different answers. Every difference the answer needs must survive in the record.
+- **The proof.** `recovery_iff_constant_on_fibres` (`FND/sources/obelisk-v7/core/Obelisk/Recovery.lean`): "A decoder is required only on readings that can occur." I proved the same statement in my own words [Lean, here].
+- **A "no" is a result.** If the test fails, the least pair in `Δq \ ΔR` is the witness. F15 asks that the checker return "the least pair of `Δq \ ΔR` under a fixed order on X".
+- **F17, determination equals derivation.** `S ⊢_derive q ⟺ q ∈ S^⊥⊥`, where `S^⊥` is the pairs every s in S cannot tell apart. In the register's boxed form, determination ⟺ finite derivability, under finite X, finite S, constant 1 and R1 (`SPEC/F17/text.md`). Plain words: a question is fixed by what you read exactly when you can build it from what you read. "Without the constant, the closure falls short of `S^⊥⊥` in 324 of 400 cases", so the constant "is a load-bearing assumption" (`SPEC/F17/text.md:12`). I reproduced this: equal in 300 of 300 random cases with the constant, short in 233 of 300 without [finite, here].
+- **Minimality.** "the coarsest sufficient record for q is the partition by q itself" (F15). For a set of questions, the partition by joint answers (D4).
+
+**2. Built from, and supplied.** From D1 only; it needs no algebra. Supplied: X, R, q. For F17: the constant 1 and R1.
+
+**3. Status.** D4 and F15 list "`Obelisk.recovery_iff_constant_on_fibres`" (K7); F17 lists "`LogicOfSigns.completeness` (finite S: Derives S b ↔ b ∈ Perp.close S)" (`SPEC/F17/status.yaml`). v6 holds it with "Proofs unchanged; only imports changed" (Q16). The dictionary proves `evalCovers_sound_complete` and `deriveFormula_sound_complete` (`ForceDictionary.lean:540, 677`) [Lean, source]. My checks: [Lean, here] for the theorem; [finite, here] for F17.
+
+**4. Newest form, and what changed.**
+
+- Dec 22, 23:06 UTC (Drive): "The actual minimal predictive state is the range of F, not the size of X, a geometry's ambient dimension, or a scalar entropy. If all initial compatible states have the same target answer then it is forced." (Q102).
+- Dec 21, UI 7:43 AM, the governing test: "We seek two admissible realizations with the same retained record and different answers to that question. If we find them, the claimed implication fails. We then investigate the smallest additional distinction that would force the answer." (`ov-beal-002`).
+- Dec 21, UI midnight: three views of one property. "**Force** examines one observed record." "**Covers** examines all attainable records." "**Recovery** establishes that an answer can be reconstructed from the record." (`OV:02-current/Midnight-foundation-excerpts-sprint30.md:122-124`).
+- **F24 rolled back.** F24 gave the least supplement to a frozen record, `K = max_r |q(R^{-1}(r))|`, with `⌈log₂ K⌉` extra bits. Its own note: "In 84 of 400 cases, `⌈log₂|R|⌉ + ⌈log₂ K⌉ > ⌈log₂|{(R(x), q(x))}|⌉`: re-encoding the joint record from scratch saves bits." (`SPEC/archive/F23-F24-rolled-back.md:38`). Billy had F23 and F24 removed on Dec 18 (Q117). I reproduced the effect: 114 of 400 random cases [finite, here]. The built word `covers` still returns this width when it fails (`gap-providers-001`).
+- The unified edition restates the supplement exactly: "If V is fixed, the least unrestricted private alphabet has size max over attained v of the number of different H values among cases with V = v." (`FND/obl-unified/Read.md:314`).
+- Lineage, earlier: Dec 12 glossary (Q1); Dec 13 Core runs it as `finite` (Q69); Oct 27 the question "what the next moment depends on" (Q65, early).
+
+**5. Same object, and `.obl`.** This is the test of the method (dimension 14), the meaning clause of the one object ("an answer is fixed exactly when it can be built from what is kept"), and the base of memory (dimension 6). In `.obl`: `prove covers(read_a, which_item)`, `refute covers(silent_read, which_item)`, `prove derive([r_a, r_b], v_both)`, `prove perp([r_a, r_b])` (`FND/obl-unified/Read.md:794, 883, 827, 813`).
+
+**6. Open.** Which minimality the method means: the register's coarsest record, or the working method's least added distinction (F24, rolled back). The cost of finding a derivation (dimension 9).
+
+---
+
+## 5. Formulation, derivation, equivalence, determinism (F12 to F14)
+
+**1. Formal content.**
+
+- **F12.** `𝓕 = (X, S, T, 𝒜, C)`: admissible cases, available queries, required outcomes, permitted constructions and interactions, resource accounting. "Assumptions are no longer global: constant availability, R1, finiteness, the execution law and selection are _components of a formulation_. A result holds relative to its 𝓕." (`SPEC/F12/text.md`).
+- **F13.** "`a` and `[[a,b],b]` have the same outcome profile but different construction traces." "a query's _profile_ is its meaning; its _derivation_ is its trace." "_No silent rewriting._" (`SPEC/F13/text.md`).
+- **F14.** Six equalities: syntactic, extensional, mechanical, trace, resource, contextual. "A compiler must establish the equality required by the formulation before replacing one expression with another." Determinism is itself an equality: "same program and inputs ⇒ outputs extensionally equal **and** traces equal under trace equality, across runs and machines." (`SPEC/F14/text.md`).
+
+**2. Built from, and supplied.** From F1 to F11. Everything put in by hand lives in 𝓕. This is where "supplied" has its formal home.
+
+**3. Status.** Definitions; F13 cell 22 [finite]. Determinism: proved for the small question language (Q23); "Not established for the axioms alone" (Q25); refuted for "the saved state alone always forces one direction before the next request" (Q24).
+
+**4. Newest form, and what changed.**
+
+- Dec 20: a sixth field E, the required equality: "Attach E in the versioned envelope of the five-field formulation." (`FND/obl-unified/Read.md:1240`).
+- Dec 21, UI after 10:24 AM: "We can now reconcile deterministic execution with genuinely unresolved alternatives without introducing randomness, a global scheduler, or an arbitrary choice of realization." (`ov-chain-007`). The update keeps every compatible case: `U' = {u ⊕ s | u ∈ U, s ∈ S}` (`OV3.26:13-sprint30i/T02-language-memory-reconstruction.md:20-22`).
+- Dec 20 unified edition: "A deterministic answer can be “free”, “refused” or “unknown”." (`FND/obl-unified/Read.md:515`).
+
+**5. Same object, and `.obl`.** The formulation is the `model` frame of a `.obl` file: `model Four { case [ff, ft, tf, tt] }` (`FND/obl-unified/Read.md:153`). The dictionary rule for `case`: "Fixes canonical index order `0..N-1` for all evaluations, least witnesses, decoders, and quotients." (`DICTIONARY.md`). That fixed order is what makes witnesses deterministic.
+
+**6. Open.** O14.1, where E lives. Whether `model` is a word at all (dimension 13). Determinism from the axioms alone.
+
+---
+
+## 6. Trace, state, memory
+
+**1. Formal content.**
+
+- **F20.** `h = a₁a₂⋯aₙ`; traces form the free monoid over admitted actions.
+- **F21.** `Q_h(t) = view(ht)`; `h ∼ h' ⟺ ∀t, Q_h(t) = Q_{h'}(t)`. "This is the Myhill–Nerode construction; the D4 "State" row is now a theorem, not a definition." (`SPEC/F21/text.md:12`).
+- **F22.** `State = Trace/∼`; `Q_{ha}(t) = Q_h(at)`. "Determinism of state update is a theorem, not an assumption." Open: "the stronger claim that every recursively generated comparison query necessarily enacts itself as a trace" (O22.1).
+- Plain words: a history is a question about the future. Two histories are the same state when no allowed future can tell them apart. The smallest memory is the number of such classes.
+
+**2. Built from, and supplied.** From F15 applied to traces. Supplied: the admitted actions (A1) and `view`.
+
+**3. Status.** F21 and F22 cell 39 [finite]; listed earlier evidence: "`ObeliskSearch.memory_iff`, `Dynamics.Consolidation.coarsest_closed`, `Interface.Component.equiv_coarsest`, `ClosureMemory.quotient`" and "`Comp13.universal_continuation_congruence_iff`" (`SPEC/F22/status.yaml`). The right congruence `h ∼ h' ⇒ ha ∼ h'a` is argued in full in `FND/conversation/main.md` (section "XII. The Markovian proof", Dec 20, 23:55 UTC).
+
+**4. Newest form, and what changed.** Newest first.
+
+- **Description is not storage** (Dec 23, 03:49 UTC, Drive): "a bounded description does not imply bounded storage, and zero entropy for a fixed seed/tick does not imply finite predictive state." (Q167).
+- **Memory at every length** for the guarded crossing. "**Two preparations have identical replies for every finite request word exactly when their final cuts and all within-block tables agree.**" (`FND/obl-settlement-20261220/contacts/Theorem.md:9`) [written; census through 7 sites]. Its table of distinct futures (7, 50, 788, 26,282, 1,771,437, ...) I reproduced from its recurrence for n = 3 to 7 and 10 [finite, here]. "It is not a derivation of that family from naked comparison." (Q139).
+- **Growing precision.** "Growing precision with Markovian update; finite local operations no history operand need not imply bounded information." (`OV3.26:13-sprint30i/T02-language-memory-reconstruction.md:115`).
+- **Memory from interaction** (Dec 21, UI 1:00 AM): "**An expression’s memory is the structure of distinctions that its possible interactions can still expose.**" (`ov-chain-009`). The contact law `b_p(T_a x) = b_p(x) ⊕ β(p,a)b_a(x)`: "a contact changes what you can observe precisely through the distinction carried across a crossing." Required states grow 2, 4, 8, 16 as more neighbours may act (`OV:02-current/Midnight-foundation-excerpts-sprint30.md:287-310`).
+- **Replacing memory** (Dec 21, UI 12:53 AM): `L(L(A)) = L(A)` and `L(L(A) ∪ B) = L(A ∪ B)`; "A proposed replacement $R$ preserves the entire continuing ability of $A$, across every possible future addition of expressions, exactly when" L(R) = L(A). (same file, lines 195-219) [Lean, source].
+- **The compression defect** (Dec 21, UI 6:48 AM): `D = PT²P − (PTP)² = PT(I−P)TP = L*L`. "**The minimum number of additional linear dimensions required to preserve repeated application of this distinction is exactly the rank of its compression defect.**" For N answer words with positive weight, `rank D = N − 1` (`OV:01-previous/VERBATIM-LOAD-BEARING-EXCERPTS.md:261-311`) [written; 12 supporting Lean results per source]. I checked `rank D = N − 1` on 200 random supports [finite, here].
+- **memory.obl** (Dec 20): "For each owner, the committed mathematical state is the executable source memory.obl." A new state is the old source plus new lines (`FND/house-29203/network/sovereign/Runtime.md:11`).
+- **Memory without a history operand** (Dec 21): "The present structure contains whatever differences still matter to its possible continuations." (`OV:01-previous/VERBATIM-LOAD-BEARING-EXCERPTS.md:90`).
+- **The memory class is the quantum state.** "For a specified experiment, the irreducible predictive object is the class of histories with the same future answers. If all projective tests of a pure quantum system are allowed, that class is a ray. A wave function is a choice of coordinates for it. A smaller control menu can require less. A controller with memory can require more." (`3-studies/exchange-and-witnesses/wave-function-01a288f9/synthesis-final/output/pdf/Obelisk-Foundations.pdf`, page 1; date unknown, Dec 18 to 20 by its session). Its own limit: "The strongest unconditional conclusion here is the recovery criterion. The strongest physical claim remains conditional." (page 15). The density-matrix step is a "Conditional theorem for d = 4 and 16" (page 12).
+- Earlier: Dec 17, "Two distinguishable histories can merge while preserving every future distinction." (Q106). F23 "Memory is state" was withdrawn Dec 18; its text: "**state is the minimal memory.**" (`SPEC/archive/F23-F24-rolled-back.md`).
+
+**5. Same object, and `.obl`.** Memory is the test (dimension 4) applied to all futures. In `.obl` it is the word `compile`, the "minimal Nerode machine", and `reuse`, "refusal-aware continuation congruence" (`DICTIONARY.md`):
+
+```obl
+q_turn_a = compile(profiles, v_both, [turn(A)])
+refute reuse(profiles, v_both, [turn(A)])
+```
+
+(`FND/obl-unified/Read.md:780, 836`). In the runtime, memory is the `.obl` source itself.
+
+**6. Open.** O22.1 (does a query enact itself). The physical step from memory class to density matrix beyond d = 4 and 16. Pricing the storage of a delayed mark (dimension 11).
+
+---
+
+## 7. Composition: fusion, compete and compose, ports, two fields and their boundary
+
+**1. Formal content.**
+
+- **XOR is forced by fusion** (Dec 21, UI 12:35 to 12:53 AM). For readings `f(a,h)`, `g(b,h)` that both depend on a shared interior h, an informative bit built from them that does not depend on h must be `k(x,y) = x ⊕ y ⊕ k(0,0)`, and `f(a,h) = F(a) ⊕ u(h)`, `g(b,h) = G(b) ⊕ u(h)` (`OV:02-current/Midnight-foundation-excerpts-sprint30.md:161-177`) [Lean, source: "All three theorems report zero axiom dependencies"]. I checked the finite case with two values each: only XOR and its complement survive [finite, here]. Premise: private and shared parts vary independently (`pt-supplied-020`).
+- **Shared ports.** "Two expressions can directly interact precisely through a shared port on the fusion boundary." (`FND/conversation/main.md:1910`, Dec 20, about 23:48 UTC). In v6: "Two exterior elements share exactly one port" iff [A,B] ≠ 0 and [A,B]² = 0, and then the shared port is ker [A,B] (C5, `V6/THEORY.md`) [Lean, source].
+- **The architecture.** "**The boundary carries the interaction. Each sovereign expression carries its own continuation.**" (`FND/conversation/main.md:2165`). For a port p: `m_i = act_{i,p}(s_i,u_i)`, `(r_i) = Φ_p((m_i), j_p)`, `s_i' = upd_{i,p}(s_i,u_i,r_i)`; "No participant needs other private state" (`OV3.26:13-sprint30i/T02-language-memory-reconstruction.md:214`).
+- **Two fields and their boundary.** "The original Obelisk architecture begins with two fields and the boundary where they meet." (`FND/conversation/main.md:1922`, Dec 20, 23:55 UTC). v6: "Obelisk is a metric-free model of the boundary between two fields, built as the boundary of a SymTFT sandwich and aimed at a fusion 2-category." (`V6/OPEN.md:3`).
+- **v6 main theorem.** From four distinctions on a projective line and two dualities, "these force a harmonic quadruple and two anticommuting involutions" X and Z. The remainder `D = ρ − hω` satisfies `4 det D = (1−h)² − x² − z²`, and every locked invariant is a sign stratum of D: interior = positive definite, boundary Γ₀ = rank one, exterior = indefinite, apex A = zero (`V6/THEORY.md`, "The main theorem") [Lean, source; tagged JOIN].
+- **Compete and compose** (early, Dec 8 to 9, v4): "**Dual Modes of Interaction:** Expressions may both **compete** and **compose**." (`r3-architecture-035`). Two expressions with the same two ends compete; two that chain through a middle one compose (Q61).
+
+**2. Built from, and supplied.** XOR-from-fusion: from F2 and "survive fusion" plus independence. v6: from System P (four points on a line, projectivities, positivity, comparison with ω, a chart), "Stated choice" each (`V6/THEORY.md`, Axioms). Ports: from the port model of v6 or from incidence.
+
+**3. Status.** Fusion theorem [Lean, source; finite, here]. v6 sandwich: "Lean checks π|_H = 0, the nonzero class and the double-coset count; the 2-category is not built." (C26, CITED). Compete has no law: "I found no law, built or written as final, for who competes, wins, survives or dies." (`r3-architecture`).
+
+**4. Newest form, and what changed.**
+
+- Dec 21, UI 12:53 AM, the chain, drawn as a column of arrows in the source: Distinction, then Shared computational boundary, then Fusion, then Surviving consequence, then New available expression, then Further interaction (`OV:02-current/Midnight-foundation-excerpts-sprint30.md:236-250`).
+- Dec 21, UI 12:53 AM: "the closure theorem concerns a fixed, additive family of local operations. Destructive transformations, measurement disturbance, changing permissions and noncommuting interactions require their corresponding continuation semantics." (line 255).
+- Dec 21, UI 1:24 AM: "**For the directed-line fragment, the expressions themselves can generate the complete family of composition tests needed to determine which distinctions must survive.**" (`ov-fork-010`).
+- Dec 21: ports can be recovered from outputs alone (six anonymous readings, four junctions; `OV:02-current/Midnight-foundation-excerpts-sprint30.md:367-390`).
+- The incidence identity `yᵀ(Mᵀx) = (My)ᵀx` and its two kernels: ker Mᵀ is "Different underlying realities producing the same available observations", and ker M is "Different constructions producing the same observable conclusion"; "alternative proofs are related by combinations of closed cycles" (`OV:01-previous/VERBATIM-LOAD-BEARING-EXCERPTS.md:19-55`).
+- "Meeting, admissibility, enactment and influence are kept apart. A shared port does not mean anything ran" (`mp-lastturns-007`).
+
+**5. Same object, and `.obl`.** `other` is fusion; dimension 2 is its algebra; dimension 6 is what must survive it. In `.obl`: `port [a, b]`, `line e_ab = compose(e_ac, e_cb)`, `w_star = witness(e_cs, e_ac, e_cb)` (`FND/obl-unified/Read.md:673, 771, 766`). `compose` "Eliminates shared port $q$ via quadratic compilation" (`DICTIONARY.md`).
+
+**6. Open.**
+
+- The fusion 2-category itself (T4 in `V6/THEORY.md`: a 2-category "with the following properties" is a target).
+- Joining the register's binary space to v6's two fields; for the cone step the record says the boundary part "is supported only as data on both sides, with no statement that joins them." (`gap-geometry-008`).
+- A law for compete.
+
+---
+
+## 8. Geometry: the cone chart, the metric condition, curvature, the light cone
+
+**1. Formal content.**
+
+- **The cone chart of the test** (Dec 21, UI 6:48 AM). Split a signed bit X into its mean, the part the record explains and the rest: `1 = d² + V + U`. Put `r² = d² + U`; then `0 ≤ d ≤ r ≤ 1`, "Exactly the scalar inequalities of the Obelisk cone–cylinder chart" (`OV:02-current/Fork-load-bearing-excerpts-sprint30.md:82-106`). On the cone `r = d`: "Every attained record forces the answer". Outside: "At least one distinction remains unresolved". On the cylinder `r = 1`: "The record is independent of the binary answer". I checked `1 = d² + V + U` and the inequalities on 500 random records [finite, here]. The source calls the match "proposed" and "operationally testable".
+- **One distinction, two places.** "**The same maximally entropic distinction occupies the perimeter or the center according to what is recoverable through the record.**" (same file, line 143).
+- **When there is a geometry at all.** Describe each case by all its future answers; "Equality means indistinguishability under all future participation." (`3-studies/exchange-and-witnesses/metric-29078/Read.md:9`). Then "There is one positive inner product on V preserved by every action." (line 24) exactly when "For every a and every distinct x,y in X, δ(Aⁿx,Aⁿy) does not tend to zero." (line 21). "Exact recovery alone does not produce this inner product; the no-asymptotic-coalescence condition is the sharp additional hypothesis in this formulation." (Q163, Drive, Dec 23). Plain words: angles exist exactly when repeated action never makes two different cases merge. I checked the study's examples: `M = [[1,1],[−2,−1]]` has `M² = −I` and keeps `[[2,1],[1,1]]`; the echo test's determinant, trace and boundedness rule [finite, here].
+- **v6 geometry.** The locked primitives: apex A at (r=0, h=1), boundary `r = 1 − h`, two fields meeting along Γ₀, cells by two setpoints (`FND/sources/obelisk-v7/core/Obelisk/Primitives.lean`). With Y = iXZ, "the strata are the causal classes of Minkowski space and the boundary is the future light cone" (`V6/README.md`).
+- **Curvature as holonomy.** Under a stated transport choice (μ = 1), "a star of three cells is flat", and around any triangle of cells the holonomy has H² = −1 (C67, `V6/THEORY.md`) [Lean, source; JOIN].
+- **The chart is forced** under four conditions: linear, respects interior and boundary, commutes with the swap, reads the axis as ω (C86, `V6/THEORY.md`) [Lean, source].
+
+**2. Built from, and supplied.** The chart: from a signed bit, a record and squared lengths, plus a weighting. The metric: from future profiles, a menu of words and bounded readings, plus no coalescence. v6: System P's stated choices. Holonomy: a transport choice.
+
+**3. Status.** Chart [written; 15 Lean supporting results per source; finite, here]. Metric criterion [written; `Metric.lean` checks algebra steps per source; finite, here on examples]. v6 [Lean, source].
+
+**4. Newest form, and what changed.**
+
+- Dec 21: Billy's note that the cone is derived; a Dec 22 survey reads it as combinatorics, then sign, then cone, "as a fusion 2-category boundary" (`gap-geometry-007`, `-008`). The last step has no joining statement.
+- Dec 21, UI 7:29 AM: "The geometry is representing consequences of the distinctions and their composition. It supplies no independent dynamics." (`ov-fork-016`). Billy, UI 4:57 AM: "The geometry will never "establish" any "dynamics"" (Q134).
+- Dec 21, crossing levels: "the full two-level frontier": `3721U ≥ 3t(64t − 61)` (`OV:02-current/Fork-load-bearing-excerpts-sprint30.md:271`) [written].
+- **Slope 1 is stipulated, not derived** (see Contradiction C4).
+- Early: Oct 22, a given 45 degree cone (`gap-geometry-046`); about Dec 9, "there is no cone" (`gap-geometry-043`).
+
+**5. Same object, and `.obl`.** The chart is a picture of Force (dimension 3): cone = forced, cylinder = blind. Unfurling: `ds² = dd²/(1−d²) + (1−d²)dφ²`; "The first coefficient is exactly the binary Fisher information." (`OV:02-current/Fork-load-bearing-excerpts-sprint30.md:156-164`). In `.obl`: `read onceBit = other(mark,target)`; `read twiceBit = other(onceBit,target)` (lines 22-24), the program the chart is computed from. The v6 word `witness` computes a squared commutator that is zero exactly when a line attaches to a shared port (`DICTIONARY.md`, word 15).
+
+**6. Open.** The fusion 2-category step. Whether recoverable distinctions force a causal light cone ("The entire sequence has not been established", `r3-physics-009`). Curvature as gravity (dimension 12). The angle of the chart versus the oriented azimuth: "There is still a genuine identification problem" (`VERBATIM-LOAD-BEARING-EXCERPTS.md:393`).
+
+---
+
+## 9. Cost and complexity
+
+**1. Formal content.**
+
+- **Cost model.** `other` costs 0, `change` costs 1, each distinct product once (F9, F11). "At width one, this equals multiplicative complexity." (`r3-cost-023`, Dec 18). Plain words: the cost of a function is its least number of AND gates when XOR is free.
+- **The full adder** needs exactly one paid step: `carry = [a,[a,b]*[a,c]]`; "Zero changes cannot suffice because carry is nonlinear." (`SPEC/F11/text.md`). Why one is needed, [Lean, here]: every XOR-with-constants function has even weight on the four-row square, and AND has odd weight.
+- **The shared cost theorem** (Dec 21, UI 8:36 AM): `MC(AY) = Σ_{i: A_·i ≠ 0} max(m_i − 1, 0)` as an `IsLeast` statement `Shared.optimal` (`OV:01-previous/VERBATIM-LOAD-BEARING-EXCERPTS.md:554-579`) [Lean, source, screen-reported]. Also `Shared.protectedCost`: `MC(F,G) ≥ r + p` from an irreducible denominator `2^p`.
+- **Force and SAT.** "The switch is forced false precisely when the formula is unsatisfiable." (`r3-cost-024`, Dec 18; first Dec 12). So "An efficient all-input decision of switch forcedness would also decide SAT by complementing its answer." (`r3-cost-040`).
+- **P versus NP as an orthogonality statement.** `P ≠ NP iff ∃ L ∈ NP, ∃ (xᵢ,yᵢ) ∈ P⊥∞, ∀ i, L(xᵢ) ≠ L(yᵢ)` (`3-studies/computation/pnp-foundations-map/README.md`, section 3). In Lean: `ClassP_ne_ClassNP_iff_orthogonal_sequence` and `ClassP_eq_ClassNP_iff_panel_entropy_zero` (`FND/fundamental-9d56c052/lean/StandardComplexity.lean:1436, 1456`); their logged axioms are `propext, Classical.choice, Quot.sound` (`StandardComplexity.log:14-19`) [Lean, source]. Plain words: P differs from NP exactly when some NP question can tell apart pairs that every fixed P question eventually cannot.
+- **The critical binary exponential.** "In every cover of width $d$, all nonzero words appear.": `min |r(W)| = 2^d − 1` (`3-studies/memory-and-records/minimum-recovery/critical-cover/README.md`) [Lean, source: `Saturation.lean`]. I checked it on 60 random graphs [finite, here]. For graphs, `d = ⌈log₂ χ(G)⌉`.
+- **Three charges.** "One binary distinction is insufficient. Two independent binary distinctions recover all four charge states." (`r3-cost-052`) and "Three nonneutral charges suffice. Two provably cannot implement NAND" (`r3-cost-051`), Dec 12.
+
+**2. Built from, and supplied.** From D5 and F9 to F11; R1 and the constant 1 are supplied. The SAT link uses the standard NP-completeness of 3-SAT.
+
+**3. Status.** Adder [finite; Lean, here for the parity step]. `Shared.optimal` is "a source recovery obligation" (`r3-cost-002`, Drive, Dec 22): reported checked on screen, file not found. P versus NP: "This is a *characterization*, not a proof of P≠NP." (`ov-chain-017`). 31-AND target S₄: "Odd accepting parity forces s≥31" (`r3-cost-028`); no 31-AND circuit and no proof of 32 (`r3-cost-027`) [open]. HC₄ between 9 and 14 [open].
+
+**4. Newest form, and what changed.**
+
+- Dec 22, 23:06 UTC (Drive): "This E is the declared Boolean obstruction index, not automatically measured Shannon entropy or a physical equality." (`r3-cost-001`) and "A polynomial-time interval algorithm isn't a solution for arbitrary SAT predicates." (`r3-cost-003`).
+- Dec 21, UI 10:42 AM: polynomial bounds "for the specified computations. They do not establish a universal polynomial-time theorem for arbitrary mathematical predicates." (`ov-chain-019`).
+- **Three costs, not one** (`r3-cost`): gates (AND count), requests ("We charge one per request including restoration", `r3-cost-020`), and memory (the least record).
+- Dec 21, the strict-access count forces the Fano plane: "seven does **not** follow from primality; it follows from number of nonzero vectors in three binary dimensions with parity constraints" (`OV:01-previous/Beal-arc.md`, B08 section) [written].
+- Dec 13: the two compiled force procedures need at least 2^m steps on one family; "It leaves the question about all possible algorithms open." (Q132).
+
+**5. Same object, and `.obl`.** Cost is the algebra (dimension 2): order leaves a sign, and the sign is the paid step. In `.obl`: `prove switch(1, [[1, 1, 1], [-1, -1, -1]])`, `refute build([x2, y2], [xy2], 0)`, `prove encode([bx, by_w, bz], xyz, 3, 0)`, `prove decide(...)`, `prove perp_inf(...)` (`FND/obl-unified/Read.md:808-869`).
+
+**6. Open.** P versus NP. S₄ at 31 or 32. HC₄. Billy's hypothesis "it does up to the point of the binary critical exponential" (`r3-cost-050`).
+
+---
+
+## 10. Entropy, information, energy, orthogonality
+
+**1. Formal content.**
+
+- **One quantity** (Dec 21, UI 6:48 AM). For an answer with probability p inside a record value, put `m = 1 − 2p` and `δ = 1 − m² = 4p(1−p)`. Then, in the source's table: Force is δ = 0, "precisely when an answer is forced"; Freedom is δ > 0, "precisely when both answers occur"; orthogonality of compared signs and maximum binary Shannon entropy are both δ = 1; the probability of a failed reconstructed return is δ/2 (`OV:02-current/Fork-load-bearing-excerpts-sprint30.md:65-76`). And `I − W² = ((1−m²)/2)[[1,−1],[−1,1]]`.
+- **Orthogonality is entropy, made exact.** The largest conditional entropy of Q given R, over fair pairs x, y with Q(x) ≠ Q(y), is 0 if recovery is possible and 1 if recovery fails (boxed in `OV:06-sprint30b/Fork-0527-to-0547-reconstruction.md`, UI 5:47 AM). "That is why the statement *orthogonality is entropy* has genuine mathematical content, provided we retain the full pairing, question and probability law." (`r3-cost-059`).
+- **Many differences, little entropy.** "the critical binary exponential can be fully saturated while the Shannon entropy of the surviving information grows only logarithmically in the critical width." (`r3-cost-012`, Dec 20, 13:11 UTC).
+- **Three aims.** "Exact force, entropy reduction and successful prediction are three distinct optimization problems that can diverge enormously inside the same underlying system." (`ov-beal-014`).
+- **Energy.** "False as a universal identity. Equal entropies can conceal opposite energetic configurations." (`r3-physics-015`); hidden energy orthogonal to the readings has "an exact mathematical formulation through conditional expectation and the existing involution fold." (`r3-physics-016`), Dec 20.
+- **Temperature** (v6): "its inverse temperature is its Hilbert distance `log((1 + r)/(1 − r))` from ω" (C44, `V6/README.md`) [Lean, source; JOIN].
+
+**2. Built from, and supplied.** From Force and a probability law. The weights are supplied: "**Weights are part of the premise.**" (Q113).
+
+**3. Status.** The δ table and the sphere [written; Lean for supporting results per source]. "This was automated screening followed by targeted contextual reading" (`VERBATIM-LOAD-BEARING-EXCERPTS.md:532`). Energy answers [written, scoped]. "| Maximum entropy universally equals minimum physical energy | Unestablished |" (`r3-physics-021`).
+
+**4. Newest form, and what changed.**
+
+- Dec 22, 23:06 UTC: the P-versus-NP entropy is a declared obstruction index, not Shannon entropy (`r3-cost-001`).
+- Dec 21: "Force comes before probability: a free answer is not yet an entropy value" (WRITE-UP, `ov-fork-018`).
+- Dec 21: identical averages, different Force: two `.obl` expressions agree on every averaged curvature, entropy and influence, yet `prove force(x,0,f,0)` and `prove force(x,0,g,"free")` (`VERBATIM-LOAD-BEARING-EXCERPTS.md:487-503`). "The compression defect remembers where the unresolved distinctions live. Its average forgets where they live." (line 513).
+- Dec 12, 14:42 UTC: "Every fixed question eventually becomes blind to the distinction." (`r3-cost-054`, early December).
+
+**5. Same object, and `.obl`.** Entropy is the Force answer weighted. Free means positive entropy; forced means zero. In `.obl`, `prove perp_inf(...)` is the "eventual blindness" form, and `force` returns the free or forced status that the entropy then weights.
+
+**6. Open.** Billy's "grand unification of entropies" (`r3-cost-013`) as one theorem. A universal energy statement. Where the weights come from.
+
+---
+
+## 11. Dynamics: execution, selection, what happens next
+
+**1. Formal content.**
+
+- **D6 amendment.** "Execution still requires an actual law specifying what can happen. Autonomous execution additionally requires a selection mechanism. Neither is a consequence of static comparison alone." (`SPEC/D6/text.md:27`).
+- **D7, the two admissions.** "**A1 Execution law** (model assumption): what interactions can happen" and "**A2 Selection mechanism** (operational requirement for autonomous agents): which permitted interaction is enacted." The form: "Selection must be a total function of the agent's record with a fixed, specified tie-break. Probabilistic selection is admissible only as an explicit seed in the record." (`SPEC/D7/text.md:39`).
+- **A1, in part.** The turn is the unique nonidentity change under its conditions (dimension 2). "This derives the F18 turn as the unique nonidentity map within these constraints" (`FND/obl-a1-a2-derivation/Findings.md:13`).
+- **Symmetry gives silence.** "Yet deterministic exchange symmetry forces silence." (`r3-asks-007`, Dec 20, 12:52 UTC). "An intrinsic deterministic rule must commute with every relabeling that preserves B. The symmetry Tₓ fixes x, so it fixes F(x)." (`Obelisk-Foundations.pdf`, page 3).
+- **The stabilizer criterion.** "**A deterministic anonymous selector exists on a preparation orbit iff its permitted menu contains an action fixed by that preparation's stabilizer.**" (`FND/obl-settlement-20261220/foundations/FOUNDATIONS.md`, section 3) [written].
+- **The quarter turn from least memory** (Dec 21, UI 9:58 AM). For a binary reading where both values can repeat, "The smallest adequate predictive record has four states. The minimizing observable sequence is uniquely determined up to its starting position: 001100110011..." with `T(a,b) = (b, 1⊕a)`, `T² = −I`, `T⁴ = I`. "It still requires a selection principle, namely minimizing sufficient predictive memory." (`VERBATIM-LOAD-BEARING-EXCERPTS.md:767-803`). I checked the uniqueness of 0011 [finite, here] and the order 4 [Lean, here]. Without full reachability it fails: "**Maximal entropy, force and reversibility alone do not select the quarter turn. Reachability across the entire pair space does.**" (`OV:05-sprint30-completion/Beal-morning-supplement.md`).
+
+**2. Built from, and supplied.** A1 and A2 are not built; they are admissions. Every candidate rule below is supplied.
+
+**3. Status.** A1 and A2: "not admitted" (WRITE-UP register table). The Seventh Participant: 18 Lean theorems per source (`FND/participation-trace/selector/README.md`). Twin study: finite, with Lean for named parts.
+
+**4. Newest form, and what changed.** Newest first.
+
+- Dec 23, 01:28 UTC (Drive): "The exact earlier user demand about what must actually happen is not satisfied just because there is a unique visible effect." (Q138).
+- Dec 22, 23:06 UTC: enactment and selection "is not implied by any of the first five" layers (Q101).
+- Dec 21, UI about 1:07 AM: "The principal outstanding challenge is closing the remaining gap between an available interaction and self-directed enactment" (`ov-chain-005`).
+- Dec 21, 00:40 UTC, the last saved question: "**When several distinctions can be supplied, does the expression's existing construction force which one is enacted next, or is the complete collection of available interactions itself the required result?**" (`FND/conversation/main.md:3976`). Same answer: "I would withdraw the suggestion that the architecture generally requires an independently supplied direction bit." (line 3954).
+- **Three tie-breakers in the record**, each with something supplied:
+  1. A direction rule on the present graph, the Seventh Participant. "**A send can create the contact that uniquely qualifies for the next send.**" "Seven is the minimum size of a connected fixed graph supporting an endless fresh handoff under any deterministic anonymous present-graph policy" (`FND/participation-trace/selector/README.md`). But: "The forward and reverse laws are individually deterministic. The existing primitives do not choose between them." (`FND/conversation/main.md:3159`).
+  2. A history mark, the twin study: "An equivariant deterministic selector supplied only swap-invariant inputs must give them the same answer. A scalar pulse cannot select exactly one." (`3-studies/exchange-and-witnesses/compose-contact-29199/Join.md:34`). "The snapshot three enacted sends back contains exactly one of the two edges to D." (line 36). Rule: `take(x,D) = change(ready(x,D), other(b,m(x)))` (line 38). "This regenerates the mark for the next fork." (line 40). "Neither an external name nor an arbitrary tie-break appears in the local rule." (line 42). Still supplied: the pulse b, readiness, and a host that "schedules transactions, retains history" (line 20).
+  3. A third witness: "an observer whose entire accessible information consists of the relative distinction between these participants cannot detect that the encounter occurred." (`r3-asks-035`).
+- **The bounded seed.** Billy, Dec 20, 12:35 UTC: "HOW A BOUNDED SEED AUTONOMOUSLY GENERATES INTERACTIONS THAT MAKE UNBOUNDEDLY MANY DISTINCTIONS NECESSARY" (`gap-billy-028`). Answer, 13:01 UTC: "**We have a constructive answer to the bounded-seed question, under explicit assumptions.**" (`r3-physics-027`); "A finite deterministic closed system with \(N\) complete states can have at most \(N\) different autonomous futures." (`r3-physics-029`); "Its rule, seed and supply of cells are inputs." (`r3-physics-030`).
+- **No scheduler.** "NO SCHEDULER. ZERO SCHEDULING." (`r3-architecture-024`, Dec 20). The runtime: "No network delivery, background polling, scheduler or publication occurs." (`r3-architecture-010`).
+- **Occurrence versus consequence.** "With the same probes, values, comparison, permission relation and deterministic conditional updates, a service that receives no invocation can have the empty trace. A service invoked once can have a one-step trace. A rule requiring one of those behaviors is an extra premise." (`FND/obl-a1-a2-derivation/Findings.md`). Repeating an observation kept "exactly the same possible answers while producing a distinct history" (Q125).
+- Early: Oct 23, "we don't have a dynamics algorithm or anything" (Q120). Oct 29, "the theory stays silent on motion" (Q121).
+
+**5. Same object, and `.obl`.** My reading: the two branches of the 00:40 question are the forced and free cases of one Force judgment applied to taking part (`ov-chain-004`). The twin rule is written in the D7 words alone (`change`, `other`). In `.obl`, the dictionary word `enact` evaluates signed words or a swap across shared boundary ports (`DICTIONARY.md`, word 18), and its unified-edition note: "That calculation supplies no authority to contact another owner or operate a device." (`FND/obl-unified/Read.md:783`).
+
+**6. Open.** A2: whether the expression's own construction forces which step occurs. A1 as a law, not a form. Where the twin study's pulse comes from. O22.1.
+
+---
+
+## 12. Physics readings
+
+**1. Formal content, by topic.** Each is a reading under stated premises.
+
+- **Quantum.** The F8 table is the Pauli commutation table (dimension 2) [finite, here]. The turn is Clifford conjugation [finite, here]. A ray is the memory class under all projective tests (dimension 6). Fixed-detector minima: to identify a charge, m−1 actors; to recover every response coordinate, m+1 (`Obelisk-Foundations.pdf`, pages 13 to 14) [written]. Quantum memory: `D_T = 2^{b−r}`, where r is half the symplectic rank of the readable distinctions (`4-outside-problems/20261222-repo-obelisk-research-20261220/conversation/Reductions.md`, section 8) [written; finite check of 1,072 cases per source].
+- **Fields.** v6: two fields as sign strata of one remainder (dimension 7). Tunnelling: "the forbidden region is the exterior stratum" (C74).
+- **Gravity.** v6, T3: Jacobson's equilibrium is matched "term for term" under a cited Bisognano–Wichmann state; "Still open: the step from the balance on every cut to" the Einstein equation G_ab = 8πG T_ab, "(Jacobson's, cited)" (`V6/THEORY.md`, T3) [CITED]. Five observer velocities recover 19 of 20 curvature components (`r3-asks-025`, Dec 12). "Gravitational backreaction does not follow from the proposed exchange axiom." (`r3-physics-032`).
+- **Light cone.** "C14. An interior generator gives a light cone." (`r3-physics-010`) [Lean, source; JOIN]. Not derived from recoverable distinctions (`r3-physics-009`).
+- **Indivisible processes.** "Signs, not fusion, make indivisibility." (C52, `V6/THEORY.md`) [Lean, source; NEW]. "No one stochastic map on those columns can give both returns." (`r3-physics-036`). "No framework built from non-negative or order data yields indivisible memory, a time orientation or the `Q₈` class." (`V6/OPEN.md:4051`).
+- **Non-invertible symmetry.** The fold is the condensation defect, `C = 1 + η`, `C² = 2C` (C45). "The broad claim that non-invertible symmetry itself forces persistent memory is false at the channel level." (`r3-physics-039`).
+- **Causal order.** "The graph returns. The occurrences remain causally ordered." (`r3-physics-003`). "A strict causal order on individual matchings invariant under all relabelings must be empty." (`r3-physics-006`, Dec 11).
+
+**2. Built from, and supplied.** Each reading adds: a sign or phase, a scale, an instrument, a law or a cited physical postulate. "The record proves such things once the law, the probe and the weights are given." (WRITE-UP, my reading shared with `r3-physics`).
+
+**3. Status.** As listed per item. The sources deny having derived a causal cone, curvature, a time unit or a universal decay law (`gap-results-042`, `-045`).
+
+**4. Newest form.** Dec 21, UI 7:43 AM: "a universal decay law cannot follow from F18 alone." (`ov-beal-004`). Dec 21: "The overarching objective is to discover how much mathematics and physics the existing definitions force before we supply any of the familiar structures ourselves." (`ov-beal-009`).
+
+**5. Same object, and `.obl`.** My reading: each physics thread has one shape. Keep a record, ask a question, and a hidden sign, phase or history makes two cases collide; a new contact repairs it. That is the test (dimension 4). In `.obl`, `word` carries the sign, and `enact` evaluates signed words across ports.
+
+**6. Open.** Every derivation of a physical law, unit or event from bare comparison.
+
+---
+
+## 13. The language as the framework
+
+**1. Formal content.**
+
+- **D7, the trusted grammar.** `q ::= input | other(q, q) | change(q, q)` "// paid extension", and one external judgment `recover(record, query)`. "Everything else must justify its existence through construction, a specific operational requirement, or an additional model assumption." (`SPEC/D7/text.md`).
+- **The 32 words** of the built dictionary, Lean `dict_exact_32_unique_tokens` (`ForceDictionary.lean:769`) [Lean, source]. The full list with definitions is in WRITE-UP, "Reference: the 32 words".
+- **finite-1**, a proposed trusted slice: "One explicit nonempty ordered case bank. Supplied aligned Boolean columns and unit only if declared. Ordered records, named acyclic terms, XOR, paid AND, signed requests for coverage or force." (WRITE-UP, quoting `obl-complete-edition/Blueprint.md:308`). Plain words: D7 with the test brought inside as `covers` and `force`.
+- **Count.** The working tree holds 6,454 `.obl` files, 3,271 distinct by content (counted here by SHA-256; the brief's 3,282 may include files inside zips, which I did not count).
+
+**2. Built from, and supplied.** D7 from D1 to D6. The 32 words were built by Antigravity and Codex beside D7 (`mp-editions-002`).
+
+**3. Status.** D7: a 24-line Lean definition (Q76), no parser. The Rust `obelisk-lang` runs finite tables. finite-1: "a stage still to be built" (`r3-architecture-017`).
+
+**4. Newest form, and what changed.**
+
+- Dec 21, UI 12:19 to 12:35 AM: the midnight compiler accepts "finite named cases, binary and multivalued reading columns, other, change, covers, force, prove and refute" (`ov-fork-011`); the same eight as finite-1.
+- Dec 21, UI 1:18 AM: "There is no need to introduce a 33rd word for permission." (`ov-fork-008`); "contact" retired as an undefined starting term (`ov-fork-024`).
+- Dec 20, 23:17 UTC: "And calling the 32 words “the entire language” was itself imprecise." (`ov-chain-003`).
+- Billy on `model`: "Get 'model' the fuck out of here. Stop all that. An expression is an ai session, that's it. Interchangeable with 'agent'" (`mp-after-016`). The 31-word design was never built (Q20).
+- Dec 20, 13:33 UTC: "The language is the logic is the math is the meaning is the memory" (Q30). Early, September: "language is a convention to communicate meaning, it isn't the meaning itself." (Q63).
+
+**5. Same object.** The eight finite-1 words are the whole object in small: `case` and `read` are the cases and record; `other` and `change` the algebra; `covers` and `force` the test and the logic; `prove` and `refute` the two verdicts. Memory is a `.obl` file (dimension 6).
+
+**6. Open.** A parser for D7. One frozen dictionary text (three wordings exist, `r3-words`). Whether `model` stays. Defects marked as release blockers: `covers` returns different least collisions in two engines; `compose` and `reuse` disagree on one direction (`r3-words`).
+
+---
+
+## 14. The method
+
+**1. Formal content.**
+
+- **The test, as six steps** (Dec 18, 19:23 UTC): "1. Specify what is admissible. 2. Specify what survives observation. 3. Find two possibilities that collide. 4. Determine whether they disagree on something required. 5. Derive the least additional distinction that separates them. 6. Repeat after composition." (Q35).
+- **The four questions** (v7 `CANON.md`, Dec 17 or later): "What is forced? Give the theorem and the smallest premises used. Remove each disputed assumption in turn and record whether the conclusion survives." "What is supplied? Name each choice." "What is the minimum repair?" "What is the next irreducible reduction?" (`FND/sources/obelisk-v7/CANON.md`; Q4 to Q7).
+- **The procedure.** Dec 13, 19:10 UTC: "ALGORITHM IS THAT PROCEDURE" (Q130), the procedure "that reads both outcomes" (Q129), meant "in its entirety" (Q127, Q128).
+- **Billy's orders.** Dec 20: "FORCIBLY USE OBELISK ALGORITHM TO PROVE REDUCE OR UNIFY" (Q133). Dec 21, 00:27 UTC: "Use the Obelisk algorithm. Strip everything supplied. Prove it from the actual foundations. No smuggling." (Q8). "NO NEW NATIVE RULES." (`gap-billy-016`).
+- **The discipline** (Dec 21, UI 7:43 AM): every result records "existing definition, constituent expressions, dependency edges, supplied assumptions, retained record, query, force judgment, counterexample, minimum repair, verification." (`ov-beal-008`).
+
+**2. Built from.** It is the test (dimension 4) turned on claims, with the formulation (dimension 5) recording what was supplied.
+
+**3. Status.** A way of working, not a program. Core runs the test as one operation, `finite` (Q69).
+
+**4. Newest form.** Dec 21, UI 7:43 AM, the governing test (dimension 4). Earliest: Sept 22, "algorithmically loop through that process" (Q54, early).
+
+**5. Same object, and `.obl`.** The method is Force applied to the work itself. In `.obl`, `prove` and `refute` are the two outcomes: "A successful refutation is a positive research result." (`FND/obl-unified/Read.md:881`).
+
+**6. Open.** Whether "minimum repair" means the coarsest record (register) or the least supplement (F24, withdrawn).
+
+---
+
+## 15. Symmetry: what a symmetry fixes, no record can tell apart (missed by the starting list)
+
+**1. Formal content.**
+
+- "A reusable record Q fails to determine the orientation χ precisely when some nonzero simultaneous frame turn fixes Q everywhere." (Q164). Replay: "The 184 unresolved menus coincide exactly with the menus fixed by some nonzero frame turn: 180 fixed by exactly one, 4 fixed by all three." (Q165, Dec 23 Drive).
+- "A new label computed solely from r can never distinguish an already-collided pair." (Q166).
+- The stabilizer criterion of dimension 11. The Echo Theorem: "If exactly one opening direction has two fixed endpoints, the next graph either has no such direction or has only the very same send, which restores the original graph." (`FND/participation-trace/selector/README.md`) [Lean, source].
+
+**2 to 6.** Built from the test plus a symmetry group; supplied: the group and the menu. Status [finite; written]. Newest Dec 23. Same object: symmetry is why A2 is open and why a repair must be a new read. Open: a general theorem joining the frame-turn result to selection. In `.obl`: no word names a symmetry; `refute` with a collision is how a fixed pair shows up.
+
+## 16. Identity and sovereignty (missed)
+
+**1. Formal content.**
+
+- "**The expression is already the agent. The launch is already the instantiation. Sovereignty belongs to the expression itself.**" (`r3-architecture-001`, Dec 20, 23:42 UTC). "An expression's sovereignty over itself does not give it sovereignty over another expression." (`r3-architecture-004`).
+- "**preserving comparison is insufficient to guarantee preservation of identity.**" Six readings, three comparison classes (`OV:02-current/Midnight-foundation-excerpts-sprint30.md:445-457`).
+- "No expression using only these local operations can universally certify individual addressability across arbitrary unknown connected organizations." (connected double cover; `OV3.26:13-sprint30i/T02-language-memory-reconstruction.md:82`).
+- "Two meet. Two can change. Two remain two." (`VERBATIM-LOAD-BEARING-EXCERPTS.md:114`).
+
+**2 to 6.** Supplied: the launch. Status: settled by ruling, plus finite counterexamples. Newest Dec 21. Same object: an expression is a query (meaning) and a sovereign continuing unit (memory); "Keep those uses typed." (`FND/obl-unified/Read.md:455`). Open: whether the two uses are one.
+
+## 17. Communication and direction between expressions (missed)
+
+**1. Formal content.**
+
+- Direction of new information: with K(A) the questions A forces, A can give B new answers on exactly `K(A) \ K(B)` (`VERBATIM-LOAD-BEARING-EXCERPTS.md:138-151`). Census: of 6,561 ordered pairs, 2,384 allow productive interaction both ways (`FND/conversation/main.md`, Dec 20).
+- Minimum one-way message: inputs may share a message exactly when their relative rows `D_l(r) = F(l,r) ⊕ F(l,r₀)` coincide; "every rectangular loop formed between them must have zero parity" (`OV:02-current/Midnight-foundation-excerpts-sprint30.md:491-495`) [Lean, source: `Message.lean`].
+- Local viability: `R_ij ← R_ij ∩ (R_ik ∘ R_kj)` converges to the global pairwise answers "within this fragment" (same file, line 467).
+- Games: "CHSH is the negative square" (C59); Kelly value of a shared port (C54) (`V6/THEORY.md`).
+
+**2 to 6.** Built from Force plus a transfer rule. Status [Lean, source; finite]. Same object: communication is Force across a port. Open: beyond binary and pairwise.
+
+## 18. Conservation, continuation and disclosure (missed)
+
+**1. Formal content.**
+
+- "**The pair (T,P′) has exactly the distinctions of P.**" For reversible questioning, transcript plus next state equals the starting state (`FND/obl-settlement-20261220/contacts/Theorem.md`, "A conservation law"; `FND/obl-final-20261220/Conservation.lean`, "No axioms reported").
+- Disclosure: `Δq ⊆ ΔV ⊆ ΔP` and `ΔH ⊆ Δ(V,S)`; "A public view exists exactly if P preserves q." (`FND/obl-unified/Read.md:310-314`).
+- Continuation: "If each transfer preserves every promised observation and maps each allowed successor to another related state, induction preserves the promise through any finite chain." (`FND/obl-unified/Read.md:530`).
+
+**2 to 6.** Built from the test with two records. Status [Lean, source for conservation]. Newest Dec 20. Same object: the test run twice, for the receiver and for the custodian. Open: costs of acquisition.
+
+## 19. Gauge, holonomy and cohomology (missed)
+
+**1. Formal content.**
+
+- Binary Wilson loop: `a'(x,y) = a(x,y) ⊕ g(x) ⊕ g(y)`, `W(γ) = (−1)^{⊕ a(e)}`; "discrete gauge structure follows interchangeability/transport, equation of motion still assumes specified minimum-exchange mechanism." (`T02-language-memory-reconstruction.md:66-71`).
+- Holonomy H² = −I on triangles (C67). An anomaly no abelian subgroup sees, on Q₈ and on Q₈ × ℤ/2 (C63, C76, `V6/THEORY.md`) [Lean, source].
+
+**2 to 6.** Supplied: a transport choice; cited theorems for the sandwich. Same object: the sign of dimension 2 is the 2-cocycle of the sandwich, "Their sign is a nontrivial 2-cocycle" (`V6/THEORY.md`, section 1). Open: the fusion 2-category.
+
+## 20. Generation versus execution (missed)
+
+**1. Formal content.** "the cheapest way to generate something can be far from the cheapest way to run it reversibly" (`gap-portfolio-005`). The reversible memory rate: `lim (log₂ D_T)/T = log₂ max ρ(R)` (spectral radius); the Fibonacci example gives `log₂((1+√5)/2) ≈ 0.694` bits per update while "The system continues to have only 32 observable classes." (`4-outside-problems/20261222-repo-obelisk-research-20261220/conversation/Reductions.md`, sections 5 to 6) [written; "proposed theorem"].
+
+**2 to 6.** Supplied: reversibility, the command ensemble. Status: written, not reviewed ("Written arguments, not reviewed", WRITE-UP). Same object: memory (dimension 6) under a reversible law. Open: the general stateful theorem.
+
+## 21. Probability and weights (missed as a separate dimension)
+
+"**Weights are part of the premise.**" (Q113). "Probability | Require specified weighting mechanism" (`T02-language-memory-reconstruction.md:126`). "Change the weighting and the effect vanishes" (`pt-supplied-007`). Same object: weights turn a Force answer into an entropy value (dimension 10). Open: whether combinatorics of interaction fixes multiplicities ("how feasible multiplicities emerge from the combinatorics of interactions themselves", `VERBATIM-LOAD-BEARING-EXCERPTS.md:483`).
+
+## 22. Time and order (missed as a separate dimension)
+
+"REMEMBER OBELISK IS PURE MARKOVIAN NO GLOBAL CLOCK" (`r3-asks-012`, Dec 20). "event index identifies occurrence not global clock" (`T02-language-memory-reconstruction.md:213`). "Static evaluation supplies no clock." (`FND/obl-unified/Read.md:1172`). The sign of two signed words records which came first; it does not choose (dimension 2). Billy on this organizing effort only: "we'll have very different treatment on how we even think about a clock" (`CLAUDE.md`). Open: what fires.
+
+---
+
+## The whole, in one picture (my reading)
+
+Two things are other exactly when their order matters. That is checked here against Core's own product rule. Combining is free, by XOR, and XOR is the only possible way. The sign that order leaves is the one paid step, AND. From that algebra come the four charges, the turn and the crossing.
+
+A record keeps a question exactly when equal records never need different answers. Force reads this at one record value and gives four answers. Determination is derivation. Memory is the same test over all futures; in the full quantum case its class is a ray. Geometry is a chart of the same test: the cone is "forced" and the cylinder is "blind". An inner product exists exactly when nothing is ever merged. Cost is the AND count, and reading Force on compact inputs decides SAT.
+
+What is still supplied, in every dimension, is what happens next: which step, in what order, with what weight. Full symmetry gives silence. A record cannot tell apart what a symmetry fixes. The nearest candidate law picks from a history mark that a returning cycle renews, and it still needs a supplied pulse.
+
+---
+
+## What I could not check
+
+- **No Lean from the collection was compiled.** Every "[Lean, source]" is the source's word. My own Lean file covers only the small finite and abstract laws listed in it.
+- **Overnight material** is rebuilt from screen recordings. 121 gaps remain open in the Drive v11 count (Q92); this repo's v10 says 177 of 891 (Q91). Clipped text was not filled in.
+- **The five Drive syntheses** (Dec 22 to 23) are not in this repo. I used them only through the checked quotes in WRITE-UP (Q98 to Q168) and the prior tests.
+- **`Shared.optimal`**, the shared-cost Lean theorem, is reported checked on screen; its file is not in the collection (`r3-cost-002`).
+- **v6** (6 MB `WALL.md`, 12,016 theorems claimed) was read through `THEORY.md`, `README.md` and parts of `OPEN.md` only.
+- **Not reached:** the Dec 21 Codex Cloud tasks (text not in the collection, `pt-latest-001` to `-004`); the Mac mini's newer work (offline); `5-conversations` dossiers beyond the master and the two additions zips; `6-older` beyond quoted lines; most of `4-outside-problems`.
+- **The 3,282 `.obl` count** of the brief: I count 3,271 distinct in the working tree; I did not count `.obl` files inside zips.
+- **The frame-turn replay** (Q164, Q165) and the twin study were not re-run; I had no definitions file outside the Drive.
+
+## Dimensions the starting list missed
+
+1. **Symmetry** as its own dimension: what a symmetry fixes, no record tells apart; the stabilizer criterion for selection (dimension 15).
+2. **Identity and sovereignty**: the expression is the agent; comparison does not keep identity (16).
+3. **Communication and direction**: K(A) \ K(B); minimum one-way message; local viability; games (17).
+4. **Conservation, continuation, disclosure**: transcript plus next state equals the start; privacy as nested records (18).
+5. **Gauge, holonomy, cohomology**: binary Wilson loops; anomalies no abelian probe sees (19).
+6. **Generation versus execution**: reversible memory rates (20).
+7. **Probability and weights**, which every entropy and every chart needs and none derives (21).
+8. **Time and order**: occurrence index without a clock (22).
+9. **Inside listed dimensions:** the compression defect `PT(I−P)TP` (memory); the memory closure `L(L(A)) = L(A)` (memory); the quarter turn from least memory (dynamics); the Fano plane forced by strict access (cost); the critical cover theorem as a recovery theorem (cost); the chart is forced, C86 (geometry); temperature as distance from ω, C44 (entropy).
+
+## Where the record contradicts itself
+
+- **C1. The constant 1.** D5: "constants are available as inputs" (`SPEC/D5/text.md:19`). F4: an "additional assumption" (`SPEC/F4/text.md:15`). F17: "load-bearing" (`SPEC/F17/text.md:12`). F5: a local constant only.
+- **C2. Four names to four Force answers.** Register F16 proposal: is and isn't map to Undetermined, both to Forced true, neither to Forced false (`SPEC/F16/text.md`). Dec 21 naming: Is = forced true, Isn't = forced false, Both = free, Neither = infeasible (`T02-language-memory-reconstruction.md:26`). The register itself says the names "must not be identified".
+- **C3. Where it starts.** Register: "Everything begins with otherness." v6: "It starts from four distinctions (is, is not; both, neither) and two dualities" (`V6/THEORY.md:11`). Equivalence is open (`mp-peer-023`).
+- **C4. Is the cone's slope derived?** v7 Primitives: "The shape of the boundary is derived from these invariants, not assumed" (`Primitives.lean:17`). v6 README: "`Primitives.lean` stipulates the ordered boundary `r = 1 − h` (slope 1 in its own unit)" (`V6/README.md:11`). My reading: the cone shape (a ray from A) is derived; the slope 1 is stipulated.
+- **C5. "Crossing".** Core: crossing is AND. Register F19: crossing is an actor passing a factor (`mp-register-003`).
+- **C6. Charge.** Dec 12: "it is just charge and otherness" (Q10). D6: charge is not primitive.
+- **C7. Is the turn a law?** F18: "not yet a law" (`SPEC/F18/text.md:22`). Dec 20: the turn is derived as the unique change, under conditions (`Findings.md:13`). Not a strict contradiction: the second derives the form, not the occurrence.
+- **C8. Number of words.** 32 built; 31 designed and never built; Billy named no count.
+- **C9. Grants.** The Grand Plan: "Active coordination needs a valid grant." (`r3-architecture-028`). Dec 20, 23:42 UTC: the grant and mandate layer withdrawn as the AI's own addition (`r3-architecture-003`).
+- **C10. Recovery as the centre.** Dec 21, 00:15 UTC: "I made the mathematics of recovery, retention and transfer the organizing principle of the whole undertaking." called a mistake (`r3-architecture-032`). Dec 22 syntheses organize around keeping and cost again (`O-newest-002`).
+- **C11. Proof status of `Shared.optimal`.** Dec 21: "now formally proved in Lean, end to end" (`ov-beal-015`). Dec 22: "remains a source recovery obligation" (`r3-cost-002`).
+- **C12. Direction.** Dec 20, earlier: the architecture needs a supplied direction bit. Dec 21, 00:40 UTC: "I would withdraw the suggestion that the architecture generally requires an independently supplied direction bit." (`main.md:3954`).
+- **C13. Gap counts.** 177 of 891 open (v10, in repo) versus 121 (v11, Drive). Same gaps, newer count.
+- **C14. Language.** September: "language is a convention to communicate meaning, it isn't the meaning itself." (Q63). Dec 20: "The language is the logic is the math is the meaning is the memory" (Q30).
+- **C15. Geometry and dynamics.** Nov 22 hope that the cone invites quantum field theory (`gap-geometry-044`) versus Dec 21: "The geometry will never "establish" any "dynamics"" (Q134).
+- **C16. F24's own count.** The register reports re-encoding wins in 84 of 400 cases; my independent random draw gives 114 of 400. Not a contradiction of the claim (it is a sampled rate), but the rate depends on the sampling.
