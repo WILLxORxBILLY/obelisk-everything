@@ -1,0 +1,197 @@
+# The Obelisk algorithm: every dimension, how it is invoked, what it did, how to run it
+
+Agent-written, 2026-12-23, for Billy. One document in four parts, plus templates in this folder.
+
+**How to read the evidence.** Ids in backticks (`Q35`, `ov-fork-005`, `r3-cost-024`) are checked claims in `deep-pass-20261222/`. Each holds an exact quote, a file, a line and a date. "Q" numbers are `WRITE-UP-Q…` in `deep-pass-20261222/claims/WRITE-UP.jsonl`. The table "Sources" at the end gives the file, line and date for every id used here. Where I quote a file directly, the path is given in place. `zip!member` means a file inside a zip. `drive:` means a file on Billy's Drive that is not in this repo; its quote comes from the deep-pass claims.
+
+**Status words.** "Lean-checked" and "proved" mean that the source says so. I re-ran no Lean and no program from the collection. "My check" means my own program, `checks/algorithm_check.py`, written from the source text and run here (output in `checks/algorithm_check.log`; 13 of 13 pass). "My reading" marks my own interpretation.
+
+**Order.** Newest material counts most. Material from before about 2026-11-26 is early. Who wrote a text gives it no weight by itself.
+
+---
+
+## In one page
+
+The centre is one judgment. Fix the admissible cases, what is kept of each case (the record), and the answer that is required. If two cases have the same record and need different answers, the answer is not forced, and that pair is the result. If there is no such pair, the answer is forced, and a decoder exists. In Lean:
+
+```lean
+theorem recovery_iff_constant_on_fibres (read : X → Y) (target : X → Z) :
+    (∃ decode : {y // ∃ x, read x = y} → Z, ∀ x, decode ⟨read x, x, rfl⟩ = target x) ↔
+    (∀ x x', read x = read x' → target x = target x')
+```
+
+(`1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/core/Obelisk/Recovery.lean`, carried from v5 "Proofs unchanged", `Q15`, `Q16`.) In plain words: a decoder exists exactly when equal records always come with equal answers.
+
+On Dec 13 a session said the complexity question "is about **one procedure that reads both outcomes**" (`Q129`). Billy, 19:10 UTC: "ALGORITHM IS THAT PROCEDURE" (`Q130`). The same day he asked for it "in its entirety" with "the quantum, memory, composition and dynamics machinery" (`Q127`), and again: "i said in its entirety." (`Q128`).
+
+So the algorithm has a centre and a whole:
+
+| Dimension | What it is | Where it lives |
+|---|---|---|
+| Judgment | equal records force equal answers | D4, F15, `covers`, the Lean theorem |
+| Force | the judgment on one record value: Is, Isn't, Both, Neither; Unknown if the check ran out | F16, `force` |
+| Certificate | a formula when it passes, the least colliding pair when it fails | F17, `derive`, `prove`, `refute` |
+| Minimum repair | the least added distinction that resolves a collision (three different measures exist) | F24 (rolled back), `covers` width, Core `finite` probes |
+| Stripping | name what was supplied; remove each premise and retest | F12, D7, `CANON.md` |
+| Histories and futures | state is the histories with the same futures; memory is what futures can still expose | F20 to F22, `compile`, `reuse` |
+| Composition | run the test again after things are put together | Dec 18 step 6, `compose`, `reuse` |
+| Cost | `other` free, `change` paid; reading Force on compact inputs decides SAT | D5, F11, `build`, `encode`, `switch` |
+| Geometry and quantum | the comparison form is the commutation form of signed words; the cone is a chart of the test | F8, F18, Core `Sign.swift` |
+| Limit | it does not choose the question and does not choose the next step | D6 amendment, A1, A2, `Q13` |
+
+Why it works, in one line (my reading, tested in section 1.12): the claimed "two structures" behind its results are one. The commutation form is the record that otherness supplies, and the "radical index" is the number of fibres of that record. Everything the algorithm proved is the fibre test applied to a record that someone stated exactly.
+
+---
+
+# Part 1. Every dimension of the algorithm
+
+## 1.1 The judgment
+
+**The register's form.** D4: "What distinctions must survive?" with the boxed rule `R(x)=R(y) ⟹ q(x)=q(y)`, and "`R` is what survives; `q` is what must remain determinable." (`1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D4/text.md`, by Dec 18). F15 makes it general for any answer type: `R ⊢ q ⟺ ∀x,y, R(x)=R(y) ⇒ q(x)=q(y)`, "Every distinction required by the outcome must survive in the record." (`spec/F15/text.md`). D7 keeps it outside the grammar as `recover(record, query)` (`Q18`, `Q89`).
+
+**The built form.** The 32-word dictionary does the test with `covers`: "Checks ∀ i<j, W(i)=W(j) ⟹ q(i)=q(j); emits first-appearance decoder or least collision (i₀,j₀)." (`fundamental-9d56c052/DICTIONARY.md`, word 19). The parser retires `recover`: "unified under 'covers(W, q)' and 'force(W, w, q)'" (`Q68`).
+
+**Earliest named form.** Dec 12 glossary: "The verifier used here tests whether a requested answer is constant on each class of cases with the same available record." (`Q1`). Dec 13, a session told to use only the algorithm: "If two cases share a record and require different answers, that record is insufficient." (`Q2`).
+
+**Why the judgment is cheap and the work is not** (my reading). The Lean proof is ten lines. The judgment is decided "by one grouping pass" on finite cases (`spec/F15/text.md`). The work is in stating the cases, the record and the answer exactly. That is why the algorithm is mostly a discipline of formulation (section 1.5).
+
+**Properties the register checked by brute force** (finite checks, "session cells"; `spec/D4`, `spec/F15`):
+- Closed under construction: if `R ⊢ p` and `R ⊢ q` then `R ⊢ other(p,q)` and `R ⊢ change(p,q)`. "Consequence: checking the leaves (probes) suffices to check every program." (D4, D5.)
+- Tuples: a multi-output program passes exactly when each output passes (F15).
+- Unique minimum: "the coarsest sufficient record for q is the partition by q itself" (`Q114`).
+
+## 1.2 Force: the four answers, and Unknown
+
+Force is the judgment read at one record value. F16: compatible cases `F_r = {x : R(x) = r}`, and `R=r ⊩ q=y ⟺ F_r ≠ ∅ ∧ ∀x∈F_r, q(x)=y` (`spec/F16/text.md`).
+
+| Compatible answers | F16 name | Built name (`ForceVal`, `Q74`) | Newest name (Dec 21, UI 10:15 to 10:42 AM, `ov-chain-008`) |
+|---|---|---|---|
+| none | Infeasible | `Infeasible` | Neither: "Supplied conditions admit no realization" |
+| only 0 | Forced false | `ForcedFalse { least_false }` | Isn't: "Compatible realizations exist and none satisfies it" |
+| only 1 | Forced true | `ForcedTrue { least_true }` | Is: "Every compatible realization satisfies question" |
+| both | Undetermined | `Free { least_false, least_true }` | Both: "Satisfying and nonsatisfying coexist" |
+
+**Unknown is not a fifth answer.** F16: "A checker that runs out of resources reports **unknown**." and "Unknown is a property of the checker under C, not of (R, r, q); the spec must keep the two apart in traces." Its bound is counted "in deterministic units (evaluation steps, cases examined), never wall-clock time". Overnight: "Unknown is a separate computational status, not a truth value" (`ov-beal-006`).
+
+**Unknown is not Free.** Both (Free) is a proved result: two cases with the same record and different answers exist, and the built `force` names the least of each. Unknown means no result. The last saved session said it plainly: "A deterministic calculation can prove that the available information permits both answers. There is no inconsistency in that." (`conversation/main.md`, Dec 21, 00:11 UTC, section IV).
+
+**The test is Force on every value.** F16: "`R ⊢ q` iff no retained value r is Undetermined." My check confirms the equivalence on 3,000 random cases (check 3).
+
+**Two readings of the same four names.** The four profiles of F5 (is, isn't, both, neither from one positive pair) and the four Force answers are different objects. The register says "the names must not be identified" (`mp-peer-005`). See "Contradictions".
+
+## 1.3 The certificate: proof or collision
+
+F17: "determination ⟺ finite derivability", with `S ⊢_derive q ⟺ q ∈ S^⊥⊥` and `S^⊥ = {(x,y) : ∀s∈S, s(x)=s(y)}` (`spec/F17/text.md`). "F17 states that the semantic judgment `recover` and the syntactic judgment "has a derivation" coincide." (`mp-register-013`). The assumptions are load-bearing: finite cases, finite readings, the constant 1, and R1. "Without the constant, the closure falls short of `S^⊥⊥` in 324 of 400 cases" (`mp-register-012`).
+
+The built word `derive`: "Constructive `proof_or_collision`: synthesizes folded `Formula<k>` if `covers`, else returns least twin (i₀,j₀)." (`DICTIONARY.md`, word 24). So every run of the test ends in a checkable object: a formula built from the readings with `other` and `change`, or the least pair that breaks it. `perp` lists every pair the readings cannot separate (word 22). `prove` and `refute` ask for the positive or the negative verdict and emit a Lean certificate with a SHA-256 receipt (words 31, 32).
+
+**A "no" is a result.** Dec 17 referee note: "A "no" with a witness, followed by an exact statement of what must be added, is the designed output of the method." (`Q36`). `CANON.md`: "The collision and exact minimum repair together are a positive result." (`pt-algorithm-018`).
+
+**Canonical witness.** D4 already asked which pair a checker returns: "it must be fixed (e.g. least pair in a fixed order of X), or the trace will vary." (`spec/D4/text.md`, O4.5). F15 fixes it: "the least pair of `Δq \ ΔR` under a fixed order on X". This matters in practice; two engines differ (section 4.6).
+
+## 1.4 The minimum repair
+
+The working method asks for more than a collision. Dec 18: "5. Derive the least additional distinction that separates them." (`Q35`). Dec 21, 00:11 UTC: "The Obelisk algorithm is supposed to do more than exhibit a collision. It should determine exactly what must survive to resolve it." (`Q3`). Overnight: "We then investigate the smallest additional distinction that would force the answer." (`ov-beal-002`).
+
+**The register does not keep this item.** It keeps only the coarsest sufficient record (`Q114`). Its least-supplement item, F24, was taken out on Dec 18 at Billy's request: "Rolled back from SPEC.md (2026-12-18, author request: "roll it back to f22")" (`Q117`). F24 read: "For an existing record R that must also recover a target q, the minimum supplementary alphabet size is" `K = max_r |q(R⁻¹(r))|`, and "the necessary additional binary memory is `⌈log₂ K⌉`" (`spec/archive/F23-F24-rolled-back.md`).
+
+**The built `covers` still returns it.** On a collision the Rust kernel counts the most distinct answers behind one record value (`supplement_labels`), and the dictionary states "supplement repair width `⌈log₂ m⌉` bits (`0` iff `Determined`)" (`gap-providers-001`, `gap-providers-002`). That is the F24 quantity with the old record kept fixed.
+
+**Three different measures carry the same name.** My check 2 shows they differ often:
+
+| Measure | Source | What it counts |
+|---|---|---|
+| Frozen supplement | F24, `covers` | bits added to the kept record: `⌈log₂ K⌉` |
+| Re-encoding | F24's own note | bits for a fresh code of record and answer together. F24: "Keeping R fixed and adding `⌈log₂ K⌉` bits is not always optimal overall. In 84 of 400 cases," a fresh code is smaller (`Q116`) |
+| Fewest probes from a menu | Core `finite`, `protection` in `Finite.swift` | how many supplied probe columns must be added. Core: "Optional probes give minimum repair." (`Q69`) |
+
+In my random sample of 1,500 cases, the frozen supplement was larger than re-encoding in 576, and the fewest-probe count was larger than the frozen bit count in 255 (`checks/algorithm_check.log`). F24 itself said the formulation "must state whether the existing record is **frozen** ... or **re-encodable**".
+
+**What the minimum does not say.** Dec 21, 00:11 UTC: "The lower bound concerns information. **It does not establish the need for an external authority, a random generator or a separately stored bit.**" (`pt-algorithm-006`). The repair is a count. Where the missing distinction comes from is a separate question.
+
+**My reading.** The working method means the minimum repair; the register means the coarsest record. They answer different questions: "how small can a record be and still work" against "how little must be added to this record". A run must say which one it computes, and, if it adds, from what menu. Billy has not ruled on this.
+
+## 1.5 Stripping what was supplied: forced against supplied
+
+Billy, Dec 21, 00:27 UTC: "Use the Obelisk algorithm. Strip everything supplied. Prove it from the actual foundations. No smuggling." (`Q8`). Dec 20, 23:59 UTC: "Do not smuggle claims or definitions in here that are not sourced to actual provenance" (`gap-billy-008`).
+
+**The formulation makes every premise visible.** F12: "A formulation specifies the problem being asked: `𝓕 = (X, S, T, 𝒜, C)`", with X the admissible cases, S the available queries, T the required outcomes, 𝒜 the permitted constructions and interactions ("home of A1 (execution law) and A2 (selection)"), and C the resource accounting. "Assumptions are no longer global: constant availability, R1, finiteness, the execution law and selection are _components of a formulation_. A result holds relative to its 𝓕." (`mp-register-011`). F14 proposes a sixth field, the required equality `E` (`spec/F14/text.md`, O14.1).
+
+**D7 says what may be supplied.** "Everything else must justify its existence through construction, a specific operational requirement, or an additional model assumption." (`Q88`).
+
+**`CANON.md` turns stripping into a test** (`1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/CANON.md`, Dec 17 or later):
+1. "What is forced? Give the theorem and the smallest premises used. Remove each disputed assumption in turn and record whether the conclusion survives."
+2. "What is supplied? Name each choice. For each failed implication give admissible x and y with the same record and different targets."
+3. "What is the minimum repair? Prove a lower bound against every permitted rival and give an attaining construction at that cost. Mark unmatched bounds open."
+4. "What is the next irreducible reduction? State the remaining implication with its quantifiers and the obstruction that survives the repair."
+
+So stripping is the judgment applied to the claim itself (my reading): the cases are the models that meet the remaining premises, and the answer is the conclusion. A premise is "supplied" exactly when removing it lets in a model where the conclusion fails.
+
+**The result of stripping is a split.** Every report says what was forced and what was supplied. The newest synthesis: "The overnight research progressively removed supplied structure from these questions." (`Q110`). The register, run on itself, sorts into two lists (`pt-supplied`): forced by the register alone are the algebra, the four profiles from one positive pair once a frame is chosen, the turn, the smallest deterministic state once actions are given, and the impossibility results. Still supplied are which question is asked, which step happens, in what order, how often, with what weight. "**Weights are part of the premise.**" (`Q113`).
+
+## 1.6 Histories and futures: state and memory
+
+The test applied to histories is the theory of state.
+
+- **Dec 17, 07:23 UTC.** "Two distinguishable histories can merge while preserving every future distinction." (`Q106`), with "Let \(P(h)\) represent every answer that can still arise from a history under every permitted continuation." (`Q107`).
+- **Register F21.** `Q_h(t) = view(ht)`: "The trace now defines a query." Two traces are equal when all future answers agree. F22: `State = Trace/~`, and the update `Q_{ha}(t) = Q_h(at)`. "Determinism of state update is a theorem, not an assumption." (`pt-supplied-027`). F21: "the D4 "State" row is now a theorem, not a definition" (Myhill–Nerode, checked on 300 random machines).
+- **Memory as a closure, overnight.** "**An expression’s memory is the structure of distinctions that its possible interactions can still expose.**" (`ov-chain-009`, UI 1:00 AM, Dec 21). The replacement test: a record "preserves the entire continuing ability of $A$, across every possible future addition of expressions, exactly when" (`ov-chain-010`).
+- **The all-length memory theorem.** Dec 20 settlement: "**Two preparations have identical replies for every finite request word exactly when their final cuts and all within-block tables agree.**" (`A-obl-002-029`, `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-settlement-20261220/contacts/Theorem.md`). The procedure: "Merge neighbors whenever any original comparison across their two intervals is positive. Repeat. Retain the final cuts and every comparison inside each final block. Erase the remote rectangles." (`mp-editions-015`). Its limit, Dec 23: "Architecture has a true all-length predictive record under an explicitly admitted action family. It is not a derivation of that family from naked comparison." (`pt-supplied-001`).
+- **Words.** `compile` finds the smallest machine for all futures; `reuse` "Tests refusal-aware continuation congruence"; `reversible` tests both directions (`DICTIONARY.md`, words 17, 25, 26). Overnight: "The exact definition of `reuse` in the existing dictionary even reduces the entire issue to `covers`." (`ov-fork-009`).
+- **Refusal is part of what is kept.** An early note: "permission to perform an action must itself count as observable." (`gap-providers-012`). The Dec 20 blueprint: "A compiler may erase only distinctions that every authorized use can afford to lose." (`gap-providers-014`).
+- **Quantum case.** "For a specified experiment, the irreducible predictive object is the class of histories with the same future answers. If all projective tests of a pure quantum system are allowed, that class is a ray." (`r3-asks-032`).
+- **Conservation.** "The original state determines the transcript and successor. The transcript and successor together reconstruct the original state." (`mp-mainearly-015`, Dec 20, 21:57 UTC, reported Lean-checked).
+
+Core's `finite` does the same on finite tables: with actions and a composition table, `closePartition` refines the record until it is stable under every context, and returns "the smallest observation-preserving finite quotient under the supplied contexts" (`Q17`; `3-studies/apps-and-tools/earlier/obelisk-core/Sources/Finite.swift`).
+
+## 1.7 Composition
+
+Dec 18: "6. Repeat after composition." (`Q35`). This is the only numbered text with the repeat. The reasons it must be repeated, from the record:
+
+- **Closure helps.** What a record determines is closed under `other`, `change`, tuples and post-processing (D4, D5, F15). So composing determined answers gives determined answers.
+- **Composition can still break a record.** "Consequently, **preserving comparison is insufficient to guarantee preservation of identity.** The compiler must respect the full promised observation boundary." (`ov-chain-012`). The compression defect measures what composition loses (section 3, item "compression defect").
+- **Words.** `compose` "Eliminates shared port q via quadratic compilation" and can be undefined; `reuse` checks that a record stays sufficient after a step (`DICTIONARY.md`, words 16, 25).
+- **Where expressions compose.** "Two expressions can directly interact precisely through a shared port on the fusion boundary." (`mp-editions-006`). Early form, Dec 8: "Two expressions sharing outer ports $(x, y)$ **compete**; expressions factoring $(x, k) + (k, y)$ **compose**" (`Q61`).
+
+## 1.8 Cost
+
+**Gates.** `other` is free and `change` is paid. D5: under "XOR free, product costs 1", every non-affine two-input function costs exactly 1 (`spec/D5/text.md`). F11: a program is a DAG and "cost = number of distinct `*` nodes. A named result is paid once." The record names the standard count: "At width one, this equals multiplicative complexity." (`r3-cost-023`). Why the split is not arbitrary (my reading, with the write-up's check `deep-pass-20261222/tools/math_check.py`): in Core's signed product, bits add by XOR and only the sign records order, and the crossing that moves the sign is AND (`Q156`, `Q45`).
+
+**Force on compact inputs costs as much as SAT.** "The switch is forced false precisely when the formula is unsatisfiable." (`r3-cost-024`). So "An efficient all-input decision of switch forcedness would also decide SAT by complementing its answer." (`r3-cost-040`). The built word `switch`: "`ForcedFalse(0)` iff `UNSAT`, `Free(0, mask)` iff `SAT`" (`DICTIONARY.md`, word 21). My check 4 confirms the equivalence on 400 random 3-CNFs over three variables.
+
+**Three costs, not one** (`r3-cost`): gates (above); requests, "We charge one per request including restoration." (`r3-cost-020`); and memory, the size of the smallest record. "Cost of obtaining one distinction is not cost of retaining all distinctions." (`r3-cost-057`). The Dec 21 Reductions answer adds that the layers "cannot generally be collapsed into a single scalar." (`gap-portfolio-004`).
+
+## 1.9 Geometry
+
+- **The comparison form is a commutation form.** F8: "(V, B) is a symplectic space over GF(2) of even dimension r (F7)." (`Q157`). "The table is exactly the commutation table of single-qubit Paulis" (`Q158`), marked by the register "not yet source-checked" (`Q159`); the write-up's own check confirms it against Core's product rule.
+- **The turn.** F18: `T_a(x) = x + B(a,x)a`, with `T_a² = I` and `B` preserved. "It is a candidate *ingredient* of the execution law (A1), but not yet a law" (`Q140`). Under stated conditions it is the only nontrivial change: "With full comparison preservation and no additional reference beyond the actor, exactly identity or the actor’s turn." (`mp-implfork-007`).
+- **The cone is a chart of the test.** Overnight, UI 6:48 AM: on the cone "Every attained record forces the answer", outside it "At least one distinction remains unresolved", on the cylinder "The record is independent of the binary answer" (`gap-geometry-019`). Billy, UI 4:57 AM: "The geometry will never “establish” any “dynamics”. Use obelisk algorithm and ground yourself in .obl. The geometry itself is emergent from combinatorics." (`gap-geometry-028`).
+- **When angles exist.** "There is one positive inner product on V preserved by every action." (`Q161`) exactly when repeated action never brings two different cases together (`Q162`). "Exact recovery alone does not produce this inner product" (`Q163`).
+
+## 1.10 What it does not do
+
+- **It does not choose the question.** "The requested answer is an input to the verifier." (`Q12`). "It cannot select the requirement by itself." (`Q13`). "A question is not derivable from the transition relation merely because evaluating it is deterministic." (`Q151`).
+- **It does not choose the next step.** D6 amendment: "Execution still requires an actual law specifying what can happen. Autonomous execution additionally requires a selection mechanism. Neither is a consequence of static comparison alone." (`mp-peer-015`). The newest synthesis: enactment and selection "is not implied by any of the first five" layers (`Q101`). Where a law is supplied, the algorithm reads it exactly, but "The forward and reverse laws are individually deterministic. The existing primitives do not choose between them." (`mp-peer-018`).
+- **It does not say whether nature supplies something.** "The algorithm tests determinacy relative to supplied records and answers, not whether nature supplies a proposed operation." (`Q37`).
+- **Symmetry gives silence.** "Yet deterministic exchange symmetry forces silence." (`r3-asks-007`). See section 3, item 1.
+
+## 1.11 The algorithm turned on time and choice
+
+The last saved session ran the algorithm on direction itself (Dec 21, 00:11 and 00:40 UTC, `conversation/main.md`). It found the exact edge of what is forced. The fused profile of a positive turn is forced in either direction; which participant changes is not; exactly one of two new comparisons must become positive. The direction "is already there whenever the relevant asymmetry is already there. The Obelisk algorithm can recover it, establish the minimum record required to preserve it, and certify precisely when the expressions genuinely permit more than one direction." (`Q86`). The open question it left: "does the expression's existing construction force which one is enacted next, or is the complete collection of available interactions itself the required result?" (`Q22`). This is the worked example of Part 4.
+
+## 1.12 Why it works: testing the "two structures" claim
+
+**The claim.** A Dec 19 overview: "The original question — why the Obelisk algorithm discovers theorems — has a partial answer now: it is repeatedly constructing the same two mathematical structures (fibre factorization + commutator radical index) across domains that did not know they shared them." (`4-outside-problems/20261222-repo-obelisk-research-20261220/sources/local/Downloads/Obelisk-Full-Picture-19Dec.md`, line 170; Dec 19, about 05:58 CST; `gap-portfolio-017`). Its Theorem A is the recovery theorem. Its Theorem B is "the Pimsner–Popa complete index $$2^{\dim V - \dim \mathrm{rad}(B)}$$ of an alternating bilinear commutator form B." (same file, lines 111 to 128).
+
+**What I found: the two are one structure.** My check 5 (`checks/algorithm_check.py`, checks 5 and 6):
+
+1. Read each element v of V by its commutation with every element, `R(v) = (B(s,v))_{s∈V}`. The number of distinct records, that is the number of fibres, is exactly `2^(dim V − dim rad B)` on every one of 200 random alternating forms. So the "radical index" is the fibre count of the commutation record.
+2. Read only by a set S of probes. A commutation target `t(v) = B(w,v)` passes the test exactly when `w` lies in `span(S) + rad(B)`. This held for every w on 145 random forms. That is F17's `S^⊥⊥` written for the commutation form.
+
+So Theorem B is Theorem A applied to one particular record: the record that otherness supplies. This fits the register, where comparison is the fundamental operation and the records of F3 are comparisons with anchors (`mp-register-006`, `mp-register-007`).
+
+**Why this explains the results** (my reading). The algorithm forces every claim into a finite statement: cases, a record, an answer. In the Obelisk material, records are almost always built from comparison, and comparison is the commutation form of signed words (section 1.9). So the obstructions that appear are fibres of commutation records: radicals, ranks, kernels, cosets. The algorithm finds the same object across fields because it reduces each field to "which pairs does this commutation record fail to separate". Paid cost enters the same way: F9 gets the product `B(pA, qZ) = pq` from the form with input-dependent operands (`spec/F9/text.md`).
+
+**Limits of this test.** I checked the identity in finite linear algebra only. I did not check the outside results the Dec 19 overview lists under each theorem (the APW Conjecture 33 refutation, SIC separations and others). Results that are not about a commutation record still use Theorem A alone: Force-to-SAT, the all-length memory theorem, the prime power-mean result. So "two structures" is better read as "one test, and one record that keeps recurring".
+
+---
