@@ -64,7 +64,7 @@ My reading: one gap runs from October to today. It was asked first about the con
 - **Overnight.** 4:57 AM phone time, Billy: "The geometry will never "establish" any "dynamics"" (Q134).
 - **The newest syntheses.** Dec 22, 23:06 UTC: enactment and selection "is not implied by any of the first five" layers (Q101). Dec 23, 01:28 UTC: "The exact earlier user demand about what must actually happen is not satisfied just because there is a unique visible effect." (Q138).
 
-What changed along the way is how exact the question is. Who acts is settled: the expression. The form of a change, the turn, is derived under stated conditions. The direction can be recovered from the expression when the needed difference is already there (Q86, `pt-open-020`). Open: does the expression's own construction force which change happens, or must that be supplied (`pt-open`)?
+What changed along the way is how exact the question is. Who acts is settled: the expression. The form of a change, the turn, is derived under stated conditions. The direction can be recovered from the expression when the needed difference is already there (Q86, `pt-open-020`). Open: does the expression's own construction force which change happens, or must that be supplied (`pt-open`)? My reading of the two branches of the 00:40 question: they are the forced and the free case of one Force judgment applied to taking part, which the overnight work already defined (`ov-chain-004`). Where taking part is forced, one continuation follows. Where it is free, the whole collection of available interactions is the result. This still does not say why a forced step occurs at all. The 20:50 UTC answer put it exactly: uniqueness fixes what must happen only "if an enactment is required" (`pt-open-028`).
 
 One more link, my reading only. What the algebra does give is cycles. The turn undoes itself in two steps (Q141). The guarded crossing returns to its start in three (Q142). The overnight quarter turn returns in four (`gap-results-028`). In October Billy wrote that in a closed system "cycles are endogenous to the system" (`pt-open-038`). No text joins the two. A cycle still does not say which step comes next.
 
@@ -723,6 +723,7 @@ Each item is in `prior-tests/<id without its number>.jsonl`, with its exact quot
 | pt-open-020 | 2026-12-21 00:40:38 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 3954 |
 | pt-open-024 | 2026-12-20 23:42:52 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 1848 |
 | pt-open-027 | 2026-12-20 23:41:53 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 1798 |
+| pt-open-028 | 2026-12-20 20:50:48 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 980 |
 | pt-open-035 | 2026-12-20 05:32:03 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/6` | 3531 |
 | pt-open-038 | early (source path dated 2026-10-12) | `4-outside-problems/20261222-repo-obelisk-research-20261220/obelisk-results-20261220/studies.csv` | 10574 |
 | pt-start-002 | survey 2026-12-22; note 2026-12-21 | `7-background/obelisk-survey-v6-to-current-20261222-v3.zip!obelisk-survey-v6-to-current-20261222-v3/07_cone_as_given_files.md` | 3 |
