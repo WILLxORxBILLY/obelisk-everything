@@ -165,6 +165,14 @@ Q=[
 (158, 'math', 'F8: the Pauli reading.', "The table is exactly the commutation table of single-qubit Paulis with is ↦ X, isn't ↦ Z, both ↦ Y, neither ↦ I (1 = anticommute).", '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F8/text.md', 'by 2026-12-18'),
 (159, 'math', 'F8: marked unchecked.', 'Quantum reading (background knowledge, not yet source-checked; strengthens OF.3).', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F8/text.md', 'by 2026-12-18'),
 (160, 'math', 'Core: choose from the crossing.', 'other(no, crossing(probe, other(yes, no)))', '3-studies/apps-and-tools/earlier/obelisk-core/Sources/Sign.swift', '2026-12-13 (Core)'),
+(161, 'geometry', 'An inner product exists...', '4. There is one positive inner product on V preserved by every action.', '3-studies/exchange-and-witnesses/metric-29078/Read.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
+(162, 'geometry', '...exactly when nothing coalesces.', '1. For every a and every distinct x,y in X, δ(Aⁿx,Aⁿy) does not tend to zero.', '3-studies/exchange-and-witnesses/metric-29078/Read.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
+(163, 'geometry', 'The sharp added hypothesis.', 'Exact recovery alone does not produce this inner product; the no-asymptotic-coalescence condition is the sharp additional hypothesis in this formulation.', 'drive:PROOF-BANK-AND-MEMORY-LAW.md', '2026-12-23 03:49 UTC (Drive time)'),
+(164, 'symmetry', 'What a turn fixes, no record tells apart.', 'A reusable record Q fails to determine the orientation χ precisely when some nonzero simultaneous frame turn fixes Q everywhere.', '3-studies/exchange-and-witnesses/frame-query-01a290db/Result.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
+(165, 'symmetry', 'The 4,096-menu replay.', 'The 184 unresolved menus coincide exactly with the menus fixed by some nonzero frame turn: 180 fixed by exactly one, 4 fixed by all three.', 'drive:PROOF-BANK-AND-MEMORY-LAW.md', '2026-12-23 03:49 UTC (Drive time)'),
+(166, 'memory', 'A repair must be a new read.', 'A new label computed solely from r can never distinguish an already-collided pair.', 'drive:PROOF-BANK-AND-MEMORY-LAW.md', '2026-12-23 03:49 UTC (Drive time)'),
+(167, 'memory', 'Description is not storage.', 'a bounded description does not imply bounded storage, and zero entropy for a fixed seed/tick does not imply finite predictive state.', 'drive:PROOF-BANK-AND-MEMORY-LAW.md', '2026-12-23 03:49 UTC (Drive time)'),
+(168, 'geometry', 'What a profile is.', 'Equality means indistinguishability under all future participation.', '3-studies/exchange-and-witnesses/metric-29078/Read.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
 ]
 ws=lambda t: re.sub(r'\s+',' ',t).strip()
 out=open('deep-pass-20261222/claims/WRITE-UP.jsonl','w')

@@ -1,8 +1,8 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 16, 2026-12-23. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 17, 2026-12-23. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
-0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28 and 02:52 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
+0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28, 02:52 and 03:49 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 21, 00:40 to about 13:49 UTC (9:40 PM to 10:49 AM phone time). They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
 2. **The last saved session**, Dec 20, 18:04 UTC, to Dec 21, 00:40 UTC.
 3. **Billy's register** of foundations, D1 to D7 and F1 to F22, in place by Dec 18.
@@ -57,7 +57,9 @@ Read together, the record describes one object:
 
 The same point in one line, Dec 20, 13:33 UTC: "The language is the logic is the math is the meaning is the memory" (Q30). The reply: "I was separating things you meant as identical." (Q124). Earlier versions of this write-up made the same mistake.
 
-**Its picture is the cone.** Overnight (6:48 AM phone time) the Fork matched the cone and cylinder to the test: on the cone "Every attained record forces the answer", outside it "At least one distinction remains unresolved", and on the cylinder "The record is independent of the binary answer" (`gap-geometry-019`, `gap-geometry-020`). Billy that night: "The geometry itself is emergent from combinatorics." (`gap-geometry-028`). He placed the origin of every expression in "the cleavage of where the cylinder and the cone base converge on the same “disk”" (`r3-asks-018`), and an answer found "the center of the cleavage is maximum entropy and the circumference is minimum entropy" (`r3-asks-020`). So the cone, the given stage from September to November (`gap-geometry-046`), is now a chart of the test. Billy's note of Dec 21 says the cone is derived; its last step, "as a fusion 2-category boundary", has no joining statement (`pt-start-002`, `gap-geometry-008`).
+**Its picture is the cone.** Overnight (6:48 AM phone time) the Fork matched the cone and cylinder to the test: on the cone "Every attained record forces the answer", outside it "At least one distinction remains unresolved", and on the cylinder "The record is independent of the binary answer" (`gap-geometry-019`, `gap-geometry-020`). Billy that night: "The geometry itself is emergent from combinatorics." (`gap-geometry-028`). He placed the origin of every expression in "the cleavage of where the cylinder and the cone base converge on the same “disk”" (`r3-asks-018`), and an answer found "the center of the cleavage is maximum entropy and the circumference is minimum entropy" (`r3-asks-020`). So the cone, the given stage from September to November (`gap-geometry-046`), is now a chart of the test.
+
+**Why there is a geometry at all.** One study, sealed by Dec 21, 00:39 UTC, gives an exact condition (`3-studies/exchange-and-witnesses/metric-29078/Read.md`). Describe each case by all its future answers: "Equality means indistinguishability under all future participation." (Q168). Then "There is one positive inner product on V preserved by every action." (Q161) exactly when "For every a and every distinct x,y in X, δ(Aⁿx,Aⁿy) does not tend to zero." (Q162), that is, when repeated action never brings two different cases together. "Exact recovery alone does not produce this inner product; the no-asymptotic-coalescence condition is the sharp additional hypothesis in this formulation." (Q163). My reading: angles, and so orthogonality, appear exactly when nothing is ever forgotten. Billy's note of Dec 21 says the cone is derived; its last step, "as a fusion 2-category boundary", has no joining statement (`pt-start-002`, `gap-geometry-008`).
 
 **Where it acts: two fields and their boundary.** "The original Obelisk architecture begins with two fields and the boundary where they meet." (`r3-asks-002`, Dec 20, 23:55 UTC). v6 puts it as "a metric-free model of the boundary between two fields, built as the boundary of a SymTFT sandwich and aimed at a fusion 2-category." (`r3-asks-003`). Billy had asked on Dec 20: "LIKE WHY ARE YOU NOT TALKING ABOUT PORTS AT THE FUSION BOUNDARY AND THE INTERIOR FIELD BEING THE SHARED INTERFACE" (`r3-asks-001`). Expressions meet through shared ports on that boundary: "The boundary carries the interaction. Each sovereign expression carries its own continuation." (`r3-architecture-005`). The overnight XOR result is a result about this boundary: a distinction that must survive fusion, and must not depend on the shared interior, has to be XOR (`ov-fork-005`).
 
@@ -129,6 +131,8 @@ Why it stays open, in one line: full symmetry gives silence. "Yet deterministic 
 - **A third witness.** Two participants that read only their relation cannot even tell that they met: "an observer whose entire accessible information consists of the relative distinction between these participants cannot detect that the encounter occurred." (`r3-asks-035`).
 
 The signed algebra of part 1 carries the order of two occurrences in its sign. It records which came first. It does not choose.
+
+The same principle has an exact form. "A reusable record Q fails to determine the orientation χ precisely when some nonzero simultaneous frame turn fixes Q everywhere." (Q164). A Dec 23 replay of all 4,096 menus of that experiment confirms it: "The 184 unresolved menus coincide exactly with the menus fixed by some nonzero frame turn: 180 fixed by exactly one, 4 fixed by all three." (Q165). And a repair cannot come from the record itself: "A new label computed solely from r can never distinguish an already-collided pair." (Q166). My reading: what a symmetry fixes, no record can tell apart, and what breaks the tie must be a new read from outside the record.
 
 The closest the record comes to a selection law is one study, sealed in the research archive by Dec 21, 00:39 UTC (`3-studies/exchange-and-witnesses/compose-contact-29199/Join.md`). Two actors reach a fork as exact twins. "An equivariant deterministic selector supplied only swap-invariant inputs must give them the same answer. A scalar pulse cannot select exactly one." (Q145). The past breaks the tie: "The snapshot three enacted sends back contains exactly one of the two edges to D." (Q146). The rule is written in `.obl` words: "take(x,D) = change(ready(x,D), other(b,m(x)))." (Q147). Here m(x) is that old edge and b is a shared pulse. The six sends that follow bring the graph back to the same fork, and "This regenerates the mark for the next fork." (Q148). So memory, a returning cycle and the language make a repeatable choice together, and "Neither an external name nor an arbitrary tie-break appears in the local rule." (Q149). Still supplied: the pulse that picks "repeat" or "switch", the readiness test, and a host that "schedules transactions, retains history" (Q150). My reading: this has the form the register asks for, a choice made from the agent's own record (`gap-providers-007`), with the record keeping its own tie-breaker alive. It does not say where the pulse comes from.
 
@@ -262,6 +266,18 @@ A fourth synthesis, `RESEARCH-TRAJECTORY-AND-RECURSIVE-CONTACT.md`, came with 55
 5. Once a future experiment is fixed, exact decoders and lower bounds make sense.
 
 Two of its points join the open question. Asking is not derived: "A question is not derivable from the transition relation merely because evaluating it is deterministic." (Q151). And a choice can be made from history (part 7). Its own limit: "No general endogenous selection law, all-size efficient SAT solver, P vs NP settlement, or physical dynamics follows." (Q152). It also shows that the search Billy asked for at 00:30 UTC on Dec 21 ran: "The ten targeted arXiv searches run between 00:33:17 and 00:33:49 UTC December 21" (Q155). No final ranking is in the capture.
+
+### The proof bank (Dec 23, 03:49 UTC)
+
+A fifth synthesis, `PROOF-BANK-AND-MEMORY-LAW.md`, came with 163 source files from the same sealed research archive. All 163 are already in this collection, byte for byte (checked here by hash). Its points that join the account:
+
+- **What cannot be resolved is what a symmetry fixes.** Its replay of 4,096 menus (Q165), joined to the frame-query result (Q164). See part 7.
+- **A repair must be a new read.** "A new label computed solely from r can never distinguish an already-collided pair." (Q166).
+- **Why there is a geometry.** The inner-product condition of part 2 (Q161 to Q163).
+- **Memory is not the visible action, and description is not storage.** "a bounded description does not imply bounded storage, and zero entropy for a fixed seed/tick does not imply finite predictive state." (Q167).
+- **A certificate defect.** A generated certificate dropped its width and budget and claimed a false one-gate obstruction; Lean rejected it. The synthesis concludes that every "compiled" statement must be scoped to its exact file and hypothesis.
+
+It closes none of the 121 gaps.
 
 ## The latest: the overnight sessions (Dec 21, 00:40 to about 13:49 UTC)
 
@@ -476,6 +492,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
+
+**Version 17.** Adds the fifth Drive synthesis (Dec 23, 03:49 UTC). Two of its sources join the account exactly: what a symmetry fixes, no record tells apart (Q164, Q165), and an inner product on future answers exists exactly when repeated action never merges two cases (Q161 to Q163).
 
 **Version 16.** Billy asked again for one account that joins everything. New: the account now starts from the algebra, checked here: two things are other exactly when their order matters (Q156 to Q160, `tools/math_check.py`). Also new: the two readings of the four names; the Force-to-SAT chain and the three kinds of cost; the trusted core of the language; two fields and their boundary; the Observatory as the system served; three symmetry breakers; the answered bounded-seed question; the physics answers; and full reference tables of the register and the 32 words.
 
@@ -873,6 +891,14 @@ The full quotes are in `claims/WRITE-UP.jsonl`. Files that start with `drive:` a
 | Q158 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F8/text.md` | 27 |
 | Q159 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F8/text.md` | 27 |
 | Q160 | 2026-12-13 (Core) | `3-studies/apps-and-tools/earlier/obelisk-core/Sources/Sign.swift` | 18 |
+| Q161 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/exchange-and-witnesses/metric-29078/Read.md` | 24 |
+| Q162 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/exchange-and-witnesses/metric-29078/Read.md` | 21 |
+| Q163 | 2026-12-23 03:49 UTC (Drive time) | `drive:PROOF-BANK-AND-MEMORY-LAW.md` | 54 |
+| Q164 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/exchange-and-witnesses/frame-query-01a290db/Result.md` | 5 |
+| Q165 | 2026-12-23 03:49 UTC (Drive time) | `drive:PROOF-BANK-AND-MEMORY-LAW.md` | 22 |
+| Q166 | 2026-12-23 03:49 UTC (Drive time) | `drive:PROOF-BANK-AND-MEMORY-LAW.md` | 26 |
+| Q167 | 2026-12-23 03:49 UTC (Drive time) | `drive:PROOF-BANK-AND-MEMORY-LAW.md` | 44 |
+| Q168 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/exchange-and-witnesses/metric-29078/Read.md` | 9 |
 
 ### Findings used above
 
@@ -1137,6 +1163,6 @@ Each item is in `prior-tests/<id without its number>.jsonl`, with its exact quot
 - **Third round, Dec 23:** 7 agents searched what version 15 still missed, and built the register and word tables (`prior-tests/r3-*`). 320 evidence quotes, all exact after one file path was corrected. One maths check run here, of my own writing (`tools/math_check.py`).
 - **Four Codex Cloud tasks**, listed under "Today" at 16:35 UTC on Dec 21: Implement Polynomial Joint Decoder; Review December P vs NP results; Assess Grid-Fold Publication Readout; Review Verified Prime Obstruction. Their content is not in the collection (`pt-latest-001` to `pt-latest-004`).
 - **Billy's Dec 21 note** that the cone is derived is known only through a Dec 22 survey (`pt-start-002`).
-- **The v11 master** (11,284,035,411 bytes, 15 parts) was complete on the Drive by about 02:50 UTC on Dec 23. Its receipt says: "This confirms delivery of the recovery master, not completeness of the original native Codex transcripts." (Q153). It is too large for this container and was not read. The third and fourth syntheses and their packs were read in full; all 33 and all 55 of their source files are already in the collection.
+- **The v11 master** (11,284,035,411 bytes, 15 parts) was complete on the Drive by about 02:50 UTC on Dec 23. Its receipt says: "This confirms delivery of the recovery master, not completeness of the original native Codex transcripts." (Q153). It is too large for this container and was not read. The third, fourth and fifth syntheses and their packs were read in full; all 33, 55 and 163 of their source files are already in the collection.
 - **Cut off:** two outside papers, `2609.37699.pdf` and `2612.02613.pdf`, cannot be opened.
 - **Not in this repo:** the Drive files listed in `DRIVE-FILES-NEWER-THAN-COPY.tsv` (read here from a scratch copy), `SIDE_STUDY_PROTOCOL.md`, v8, most of the v7 source, the October raw record of about 8 GB, and the ArkenOS folder itself. A copy of its register, D1 to D7 and F1 to F22, is in `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/`.
