@@ -25,7 +25,7 @@ Agent-written, 2026-12-23, about 21:30 UTC. This check only reads. It does not c
 **No misquote was found.** The quotes that the script could not match are of three kinds:
 
 - **Short or symbolic strings** with no run of four plain words, such as formulas and single terms (73). Not checked.
-- **Paths the script cannot read**: short forms that the document defines (`SPEC/`, `V6/`, `FND/`), and PDFs. Checked by hand for 15, all exact: for example `SPEC/F4/text.md`, `SPEC/F16/text.md`, `SPEC/F17/text.md`, `V6/README.md`, and `GAMMA-FROM-RETENTION-TO-SELECTION.md` on the Drive.
+- **Paths the script cannot read**: short forms that the document defines (`SPEC/`, `V6/`, `FND/`), and PDFs. Checked again for 16, with the short forms written out: all 16 exact. They are in `SPEC/F3`, `F4`, `F14` to `F17`, `V6/README.md`, `V6/THEORY.md`, `DICTIONARY.md` and `GAMMA-FROM-RETENTION-TO-SELECTION.md` on the Drive.
 - **The document's own words in quotation marks**: terms, plain-English glosses, and false pairs of quote marks that the script read as one quote.
 
 **Quotes of agent-written text.** About 40 quotes in FRAMEWORK and ALGORITHM match only the deep pass (`WRITE-UP.md`, reader claims, belief tests) or the other walkthrough, not a primary source. Most are marked as such (for example "(WRITE-UP, `ov-fork-018`)", "(`r3-architecture`)"). Read them as readings, not as source text. They are listed in `second-pass.tsv` (rows with `found_in` under `deep-pass-20261222/` or `SCRATCH/wt/`).
