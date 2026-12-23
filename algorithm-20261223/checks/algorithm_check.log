@@ -11,5 +11,7 @@
 11 PASS minimum repair is one bit, by all three measures
 12 PASS exactly three ordered factorizations (a,x),(c,a),(x,c) of T_a T_x for every positive pair, n=2 and n=4
 13 PASS quarter turn T(a,b)=(b,1 xor a) has one 4-cycle through all four states
+14 PASS Boundary.oneBit: on a domain where q takes both values, r passes the test iff r = q xor c
+15 PASS boundary-29078: least extra label alphabet = max over attained r of distinct T values (F24's K)
 
-13 of 13 checks pass
+15 of 15 checks pass

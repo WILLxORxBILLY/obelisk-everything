@@ -147,4 +147,19 @@ qt = lambda s: (s[1], 1 ^ s[0]); s0 = (0, 0); orb = [s0]
 for _ in range(4): orb.append(qt(orb[-1]))
 check("quarter turn T(a,b)=(b,1 xor a) has one 4-cycle through all four states", orb[4] == s0 and len(set(orb[:4])) == 4)
 
+# ---------- 7. Archived Boundary.oneBit and boundary-29078 minimum labels (Drive, Dec 23) ----------
+ok1 = ok2 = True
+for _ in range(2000):
+    n = random.randint(2, 7); q = [random.randint(0, 1) for _ in range(n)]
+    if len(set(q)) < 2: continue
+    for r in itertools.product([0, 1], repeat=n):
+        ok1 &= recovers(list(r), q) == any(all(r[i] == q[i] ^ c for i in range(n)) for c in (0, 1))
+for _ in range(400):  # least alphabet of an extra label w with (R, w) recovering T = max over r of distinct T rows
+    n = random.randint(2, 6); R = [random.randint(0, 2) for _ in range(n)]; T = [random.randint(0, 2) for _ in range(n)]
+    K = max(len({T[b] for b in range(n) if R[b] == R[a]}) for a in range(n))
+    least = next(m for m in range(1, n + 1) if any(recovers(list(zip(R, w)), T) for w in itertools.product(range(m), repeat=n)))
+    ok2 &= least == K
+check("Boundary.oneBit: on a domain where q takes both values, r passes the test iff r = q xor c", ok1)
+check("boundary-29078: least extra label alphabet = max over attained r of distinct T values (F24's K)", ok2)
+
 print(f"\n{sum(o for _, o in OK)} of {len(OK)} checks pass")

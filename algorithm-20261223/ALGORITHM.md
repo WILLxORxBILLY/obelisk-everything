@@ -6,7 +6,7 @@ Agent-written, 2026-12-23, for Billy. One document in four parts, plus templates
 
 **Quote checks.** Quotes from repo files and deep-pass claims were checked word for word by a script. Quotes from the Drive syntheses were checked word for word by the same script against the copies in `5-conversations/20261223-drive-recovery-syntheses/`.
 
-**Status words.** "Lean-checked" and "proved" mean that the source says so. I re-ran no Lean and no program from the collection. "My check" means my own program, `checks/algorithm_check.py`, written from the source text and run here (output in `checks/algorithm_check.log`; 13 of 13 pass). "My reading" marks my own interpretation.
+**Status words.** "Lean-checked" and "proved" mean that the source says so. I re-ran no Lean and no program from the collection. "My check" means my own program, `checks/algorithm_check.py`, written from the source text and run here (output in `checks/algorithm_check.log`; 15 of 15 pass). "My reading" marks my own interpretation.
 
 **Drive.** Version 2 of this document (same day) folds in all twelve syntheses on Billy's Drive from Dec 22, 21:15 UTC to Dec 23, 19:30 UTC, read in full through the Drive connector. Five of them (Dec 23, 11:20 to 19:23 UTC) are newer than anything in this repo. Drive files are cited as `drive:NAME §n`, with the Drive file id in the table "The Drive files" below. At Billy's request they are now copied byte for byte, with their zips, into `5-conversations/20261223-drive-recovery-syntheses/`; `drive:NAME` means the file of that name there.
 
@@ -119,6 +119,58 @@ Every one of them says the 121 overnight recording gaps stay open: "**Native rec
 **17. From one two-answer question to the signed law and the cone.** "It starts from an available two-answer question. It recovers the exchanges, the signed composition law, an exact distinction between four directions and every rational direction, and the cone of pooled comparisons." (`3-studies/otherness/axiom-return-1220/Result.md`, line 7). The pooled counts obey `t²−x²−z²=4(AD−B²).` (same file, line 104). The quarter turn appears earlier than the overnight work: "Consecutive replies transform by (a,b) ↦ (b,¬a)" (`3-studies/memory-and-records/context-1220/Cycle.md`, line 22). The same file's limit: "We recovered the action of a composite. We did not recover permission to execute its factors separately."
 
 **18. Preserving a query is a further demand, not D4 itself.** "Applying D4 to a query and demanding that the query be preserved wherever possible are logically different." (`3-studies/exchange-and-witnesses/gamma-reciprocal-01a2913b/Report.md`, line 79). My reading: this is the cleanest statement of what selection costs. The judgment says what a record can answer. Choosing a next act needs an obligation added to the target, and the obligation must be named in 𝒜.
+
+### The exact statements behind items 1, 3 and 8
+
+The premidnight zip holds the archived Lean files the syntheses cite. Copied exactly (comments included); dated before the incident cutoff of Dec 21, 00:15 UTC by that synthesis; not re-run by me.
+
+The repair is the question itself, up to a constant (`5-conversations/20261223-drive-recovery-syntheses/Codex-Obelisk-premidnight-proof-antecedents-20261222.zip!evidence/lean/L01-Boundary.lean`, lines 38 to 43):
+
+```lean
+-- On one unresolved information class, a sufficient binary answer
+-- is exactly the required bit up to exchanging its labels.
+theorem oneBit {X : Type} (q r : X → Bool)
+    (h0 : ∃ x, q x = false) (h1 : ∃ y, q y = true) :
+    (∀ i j, r i = r j → q i = q j) ↔
+      ∃ c : Bool, ∀ x, r x = (q x ^^ c) := by
+```
+
+In plain words: if the required answer is still open, a one-bit record passes the test exactly when it is that answer or its complement. My check 14 confirms it on 2,000 random cases. My check 15 confirms the companion count from `boundary-29078`: the smallest extra label is the largest number of distinct answers behind one record value.
+
+Complete present data does not fix which enabled action occurs (`5-conversations/20261223-drive-recovery-syntheses/Codex-Obelisk-premidnight-proof-antecedents-20261222.zip!evidence/lean/L03-Direction-Probe.lean`, lines 132 to 152):
+
+```lean
+-- Full present data, including a complete answer for every finite future request list.
+-- A case is an actual enabled action. No duplicated hidden selector.
+theorem complete (m : Machine S Act) (s : S) (obs : S → O)
+    (dir : Act → Bool) (a : optionsAt m s) :
+    Reads (before m s obs) (fun b => dir b.val) ↔
+       ∀ b : optionsAt m s, dir a.val = dir b.val := by
+theorem minimum {R : Type} (m : Machine S Act) (s : S) (obs : S → O)
+    (dir : Act → Bool) (r : optionsAt m s → R) :
+    Reads (fun b => (before m s obs b,r b)) (fun b => dir b.val) ↔
+    ∀ a b : optionsAt m s, dir a.val ≠ dir b.val → r a ≠ r b := by
+```
+
+In plain words: the whole present state, with every future answer, reads the direction only if all enabled actions share it; an added record repairs it exactly when it separates every two enabled actions of different direction. This is the worked example of Part 4, stated for every machine.
+
+A reusable record for all futures (`5-conversations/20261223-drive-recovery-syntheses/Codex-Obelisk-premidnight-proof-antecedents-20261222.zip!evidence/lean/L07-Governor.lean`, from line 1976):
+
+```lean
+theorem governor_reversible_predictive_synthesis_iff
+    {X R S Act Ans : Type} [Fintype X] [Nonempty X]
+    (r : X → R) (s : X → S) (δ : Act → X → X) (readAns : X → Ans) :
+    let F := futureProfile δ readAns
+    open Classical in
+    ((∃ (Q : Type) (_ : Fintype Q) (enc : R × S → Q) (step : Act → Equiv.Perm Q) (out : Q → Ans),
+        ∀ (x : X) (w : List Act),
+          out (w.foldl (fun q a => step a q) (enc (r x, s x))) = F x w) ↔
+      ((∀ x y : X, r x = r y → s x = s y → F x = F y) ∧
+       (∀ (a : Act) (x y : X), (fun w => F x (a :: w)) = (fun w => F y (a :: w)) → F x = F y))) ∧
+```
+
+In plain words: a record r with supplement s can be run forward by reversible steps and still give every future answer exactly when (1) equal r and s mean equal futures, which is the judgment applied to all futures, and (2) no action merges two different futures.
+
 
 **What the Drive does not change.** None of the twelve closes a recording gap, finds the missing late sources (`Shared.optimal`, `Escape.wordCube`, the prime theorem file), or derives a selection law from bare comparison. The spine's last line on this: "the central uncompleted integration is a proof of a compositional primitive contract that itself forces the relevant observation family, selection/persistence criteria, weighting and compatible joint realization."
 
