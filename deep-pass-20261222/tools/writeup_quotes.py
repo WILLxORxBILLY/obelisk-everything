@@ -215,6 +215,12 @@ Q=[
 (208, 'selection', 'One change forces all.', '**One observed change anywhere now forces every turn.**', '3-studies/exchange-and-witnesses/admissible-operations/README.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
 (209, 'cost', 'Four things priced differently.', 'A single trace, endpoint, observed rank and shared circuit cannot be priced interchangeably.', 'drive:MULTI-CUT-COMPLEXITY-AND-ADMISSION.md', '2026-12-23 20:24 UTC (Drive time)'),
 (210, 'cost', 'When a step is one AND.', 'The supplied scalar hit operation is equivalent to one AND only when XOR, constants and fan-out are free:', 'drive:MULTI-CUT-COMPLEXITY-AND-ADMISSION.md', '2026-12-23 20:24 UTC (Drive time)'),
+(211, 'geometry', 'v7: the boundary shape is derived.', 'The shape of the boundary is derived from these invariants, not assumed', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/core/Obelisk/Primitives.lean', 'date unknown (v7 copy)'),
+(212, 'geometry', 'v6: the slope is stipulated.', '`Primitives.lean` stipulates the ordered boundary `r = 1 − h` (slope 1 in its own unit)', '2-core-and-proofs/20261222-repo-obelisk-v6/README.md', 'date unknown (v6 copy)'),
+(213, 'language', 'The dictionary claims no Classical.choice.', '**Executable Kernel Backing (`0` `Classical.choice`, `0` `sorry`, `0` floats, `0` storage primitives):**', '1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md', 'by 2026-12-20'),
+(214, 'language', 'A log in the same folder lists it.', "'ObeliskFundamental.fibre_iff' depends on axioms: [Classical.choice]", '1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/lean/Fundamental.log', 'by 2026-12-20'),
+(215, 'logic', 'The dictionary uses Undetermined for a stopped check.', 'budget-capped or open asymptotic queries return `Undetermined` rather than guessing or diverging silently.', '1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md', 'by 2026-12-20'),
+(216, 'logic', 'F16 keeps Unknown apart.', 'Unknown is a property of the checker under C, not of (R, r, q); the spec must keep the two apart in traces.', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F16/text.md', 'by 2026-12-18'),
 ]
 ws=lambda t: re.sub(r'\s+',' ',t).strip()
 out=open('deep-pass-20261222/claims/WRITE-UP.jsonl','w')

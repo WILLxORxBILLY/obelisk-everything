@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 22, 2026-12-23. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 23, 2026-12-23. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
 0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28, 02:52 and 03:49 UTC and eight more from 18:19 to 20:24 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 21, 00:40 to about 13:49 UTC (9:40 PM to 10:49 AM phone time). They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
@@ -169,6 +169,22 @@ Each physics thread has the same shape (`r3-physics`, my reading shared): keep a
 
 Two things are other exactly when their order matters. Combining them is free; the sign their order leaves is the one paid step. From that algebra come the four charges, the turn, universal computation at three charges, and the cost that P versus NP asks about. Obelisk is one object built on it: an expression whose meaning is what its kept record forces, whose memory is the smallest record that keeps every future answer, and which in the full quantum case is the quantum state. The algorithm is the procedure that reads what is forced. A person with AI sessions applies it to everything, Obelisk included, and each result says what was forced and what was supplied. What is still supplied every time is what happens next: which step, in what order, with what weight. Full symmetry gives silence, and the sign records an order without choosing it. Billy named that gap in October as the missing dynamics algorithm. The newest work has made it exact. The nearest the record comes to closing it is a choice made from the expression's own history and renewed by a returning cycle, which still needs a supplied pulse.
 
+
+## The three walkthroughs (Dec 23)
+
+Billy asked for three more passes, each in its own session: the formal framework, the `.obl` language, and the algorithm. Each is agent-written, on its own branch, and quotes its sources with file and line. Their quotes were checked here: no misquote was found (`walkthrough-quote-check/README.md`).
+
+- **The framework** (`framework-20261223/FRAMEWORK.md`, branch `claude/obelisk-framework-walkthrough`, about 14,400 words). Fourteen dimensions from the starting list, and eight more that the list missed: symmetry; identity and sovereignty; communication and direction; conservation, continuation and disclosure; gauge, holonomy and cohomology; generation against execution; probability and weights; time and order. It lists 17 places where the record disagrees with itself. It also cloned Billy's sealed repository `obelisk-research-20261220` and matched all 15,974 of its files to this collection by git hash.
+- **The `.obl` language** (`obl-20261223/OBL.md`, branch `claude/obl-language-walkthrough`, about 17,700 words). Core logic, definitions, ontology, Force logic, combinatorics, research and every `.obl` lineage, with 60 tests of its own. Its one-line reading: ".obl is one comparison, applied to its own results, and one test, applied to its own consequences." It lists 15 disagreements. By its count, 82 percent of the 3,271 `.obl` files stay inside the trusted eight words plus `model`.
+- **The algorithm** (`algorithm-20261223/ALGORITHM.md`, branch `claude/obelisk-algorithm-walkthrough`). Every part of the test, how it has been invoked (spoken orders, written procedures, Core's `finite`, the `.obl` words, the outside-problem dossiers), what it did, and how to run it again: a protocol, the choices the record leaves open, the known ways it fails, and a worked example (`TEMPLATE-internal.md`, `WORKED-EXAMPLE.md`). Its reading of the orders from Dec 20 on: a verb such as prove, reduce, unify, derive or attack; the word "forcibly"; the algorithm by name; and a grounding rule, with Billy's "NO NEW NATIVE RULES." (`gap-billy-016`).
+
+**Three disagreements that this write-up did not have.** Checked here against the files:
+
+- **Is the slope of the cone derived?** v7: "The shape of the boundary is derived from these invariants, not assumed" (Q211). v6: "`Primitives.lean` stipulates the ordered boundary `r = 1 − h` (slope 1 in its own unit)" (Q212). The framework's reading: the shape is derived, and the slope 1 is set by hand.
+- **`Classical.choice`.** The dictionary says: "**Executable Kernel Backing (`0` `Classical.choice`, `0` `sorry`, `0` floats, `0` storage primitives):**" (Q213). That holds for `ForceDictionary.log`. Three other logs in the same folder list theorems that use it, for example "'ObeliskFundamental.fibre_iff' depends on axioms: [Classical.choice]" (Q214).
+- **Two meanings of "Undetermined".** The dictionary: "budget-capped or open asymptotic queries return `Undetermined` rather than guessing or diverging silently." (Q215). F16 calls that case Unknown and keeps it apart: "Unknown is a property of the checker under C, not of (R, r, q); the spec must keep the two apart in traces." (Q216).
+
+**Copies of the Drive files.** The `.obl` walkthrough copied fourteen Drive syntheses and three recovered texts into `obl-20261223/drive/` on its branch. The algorithm walkthrough copied Drive syntheses and their zips into `5-conversations/20261223-drive-recovery-syntheses/` on its branch (36 files). This branch has no such copies. Whether any of them come into the collection is Billy's decision.
 
 ## Beliefs tested in versions 14 to 16
 
@@ -519,6 +535,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
+
+**Version 23.** Adds "The three walkthroughs (Dec 23)": what each walkthrough adds, and three disagreements in the record that this write-up did not have (Q211 to Q216).
 
 **Version 22.** Adds the check of the recovery's open list against this repo: all 6,234 files it lists as unmatched are here, and so are the two Lean files it could not fetch. Session text is what stays open (`recovery-check/README.md`).
 
@@ -978,6 +996,12 @@ The full quotes are in `claims/WRITE-UP.jsonl`. Files that start with `drive:` a
 | Q208 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/exchange-and-witnesses/admissible-operations/README.md` | 38 |
 | Q209 | 2026-12-23 20:24 UTC (Drive time) | `drive:MULTI-CUT-COMPLEXITY-AND-ADMISSION.md` | 13 |
 | Q210 | 2026-12-23 20:24 UTC (Drive time) | `drive:MULTI-CUT-COMPLEXITY-AND-ADMISSION.md` | 10 |
+| Q211 | date unknown (v7 copy) | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/core/Obelisk/Primitives.lean` | 17 |
+| Q212 | date unknown (v6 copy) | `2-core-and-proofs/20261222-repo-obelisk-v6/README.md` | 11 |
+| Q213 | by 2026-12-20 | `1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md` | 4 |
+| Q214 | by 2026-12-20 | `1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/lean/Fundamental.log` | 13 |
+| Q215 | by 2026-12-20 | `1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md` | 26 |
+| Q216 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F16/text.md` | 33 |
 
 ### Findings used above
 
