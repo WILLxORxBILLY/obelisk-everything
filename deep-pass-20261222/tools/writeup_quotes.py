@@ -209,6 +209,12 @@ Q=[
 (202, 'physics', 'Indivisible readings of a reversible rule.', 'The measured entropy goes from one bit to zero to one, and the uncertainty about \\(B\\) given the measured bit goes from zero to one to zero.', '3-studies/memory-and-records/endogenous-285a9/Bridges.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
 (203, 'physics', 'The rule itself is injective.', "On the CA's finite-support state space the full update itself is injective.", '3-studies/memory-and-records/endogenous-285a9/Bridges.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
 (204, 'history', "Billy's list, quoted in the study.", 'ONE BIT. SHANNON ENTROPY. NON INVERTIBLE SYMMETRIES AND INDIVISIBLE STOCHASTICS.', '3-studies/memory-and-records/endogenous-285a9/Bridges.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
+(205, 'selection', 'The tests do not demand motion.', 'Neither test demands motion.', '3-studies/exchange-and-witnesses/admissible-operations/README.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
+(206, 'selection', 'The turn is forced up to one bit.', 'F_q(x) = x + e(q) B(x,q) q.', '3-studies/exchange-and-witnesses/admissible-operations/README.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
+(207, 'selection', 'Either value of the bit works.', 'Every assignment of those bits works.', '3-studies/exchange-and-witnesses/admissible-operations/README.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
+(208, 'selection', 'One change forces all.', '**One observed change anywhere now forces every turn.**', '3-studies/exchange-and-witnesses/admissible-operations/README.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
+(209, 'cost', 'Four things priced differently.', 'A single trace, endpoint, observed rank and shared circuit cannot be priced interchangeably.', 'drive:MULTI-CUT-COMPLEXITY-AND-ADMISSION.md', '2026-12-23 20:24 UTC (Drive time)'),
+(210, 'cost', 'When a step is one AND.', 'The supplied scalar hit operation is equivalent to one AND only when XOR, constants and fan-out are free:', 'drive:MULTI-CUT-COMPLEXITY-AND-ADMISSION.md', '2026-12-23 20:24 UTC (Drive time)'),
 ]
 ws=lambda t: re.sub(r'\s+',' ',t).strip()
 out=open('deep-pass-20261222/claims/WRITE-UP.jsonl','w')
