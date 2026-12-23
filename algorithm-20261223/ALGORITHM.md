@@ -1,10 +1,14 @@
 # The Obelisk algorithm: every dimension, how it is invoked, what it did, how to run it
 
-Agent-written, 2026-12-23, for Billy. One document in four parts, plus templates in this folder.
+Agent-written, 2026-12-23, for Billy. One document in four parts, plus templates in this folder. Version 2: the Drive syntheses of Dec 22 to 23 folded in.
 
 **How to read the evidence.** Ids in backticks (`Q35`, `ov-fork-005`, `r3-cost-024`) are checked claims in `deep-pass-20261222/`. Each holds an exact quote, a file, a line and a date. "Q" numbers are `WRITE-UP-Q…` in `deep-pass-20261222/claims/WRITE-UP.jsonl`. `SOURCES.md` in this folder gives the file, line and date for every id used here. Where I quote a file directly, the path is given in place. `zip!member` means a file inside a zip. `drive:` means a file on Billy's Drive that is not in this repo; its quote comes from the deep-pass claims.
 
+**Quote checks.** Quotes from repo files and deep-pass claims were checked word for word by a script. Quotes from the Drive syntheses were copied from the connector's text and checked by eye only.
+
 **Status words.** "Lean-checked" and "proved" mean that the source says so. I re-ran no Lean and no program from the collection. "My check" means my own program, `checks/algorithm_check.py`, written from the source text and run here (output in `checks/algorithm_check.log`; 13 of 13 pass). "My reading" marks my own interpretation.
+
+**Drive.** Version 2 of this document (same day) folds in all eleven syntheses on Billy's Drive from Dec 22, 21:15 UTC to Dec 23, 19:23 UTC, read in full through the Drive connector. Five of them (Dec 23, 11:20 to 19:23 UTC) are newer than anything in this repo. Drive files are cited as `drive:NAME §n`, with the Drive file id in the table "The Drive files" below. They are not copied into the repo: where they go is Billy's call.
 
 **Order.** Newest material counts most. Material from before about 2026-11-26 is early. Who wrote a text gives it no weight by itself.
 
@@ -40,6 +44,72 @@ So the algorithm has a centre and a whole:
 | Limit | it does not choose the question and does not choose the next step | D6 amendment, A1, A2, `Q13` |
 
 Why it works, in one line (my reading, tested in section 1.12): the claimed "two mathematical structures" behind its results are one. The commutation form is the record that otherness supplies, and the "radical index" is the number of fibres of that record. Each result in Part 3 is the fibre test applied to a record that someone stated exactly.
+
+---
+
+## What the Drive adds (Dec 22, 21:15 UTC, to Dec 23, 19:23 UTC)
+
+### The Drive files
+
+All are AI-written recovery syntheses in Billy's Drive folder `13e31s1DH1Dum2GBhbzFGwXoprqVt3NF7`. Each comes with a zip of exact archived sources from the sealed research repository `obelisk-research-20261220` at commit `9eed5b7d`, and with new standard-library replays written by that session. "Replayed there" below means that session's own replay, not mine and not a Lean run.
+
+| Modified (UTC) | File | Drive id | In this repo before today |
+|---|---|---|---|
+| Dec 23, 19:23 | `FIVE-CONTACT-TO-CONTEXTUAL-REUSE.md` | `1kqykBUaqMwGgSIH-RMD7yyMbFiCfdp4J` | no |
+| Dec 23, 18:56 | `GAMMA-FROM-RETENTION-TO-SELECTION.md` | `1Qj2DIEHIlnIe9WLiO8JqSHUHnt94mCBF` | no |
+| Dec 23, 18:42 | `CROSSINGS-CONTINUITY-AND-ADMISSION.md` | `1RrntTgO4wntxkEG64arduqvJJLU3fS_4` | no |
+| Dec 23, 18:19 | `WITNESS-TO-AUTONOMY-AND-COST.md` | `1kMogXHmuC92YefYW2p9wbYt2e6sKfDD7` | no |
+| Dec 23, 11:20 | `RECEIVER-HANDOFF-20261223.md` | `1uTQuMwmUQ_rfK9jlLBFjWZXpx607Q82n` | no |
+| Dec 23, 03:49 | `PROOF-BANK-AND-MEMORY-LAW.md` | `1NF1C11q36o-liRWk3hLmB_hU2shsfI9f` | quotes only |
+| Dec 23, 02:52 | `RESEARCH-TRAJECTORY-AND-RECURSIVE-CONTACT.md` | `1M1Ljprt84nQBDH2BF4tW_TZ4uhbRgTqr` | quotes only |
+| Dec 23, 01:27 | `EXECUTION-SETTLEMENT-AND-RESEARCH-PRIORITY.md` | `1rS5MkOQYyT6ooDNZbwR2sA7vj78f17NY` | quotes only |
+| Dec 23, 00:50 | `HOW-THE-BREAKTHROUGHS-BECAME-POSSIBLE.md` | `15l3sy8M_QscioxGwSFSpblAv0-12wokk` | quotes only |
+| Dec 22, 23:06 | `THE-OPERATIONAL-SPINE.md` | `1gJ7WiB5chOWDTIts6GR0zyaqSkh52oNg` | quotes only |
+| Dec 22, 21:15 | `BREAKTHROUGH-READING-MAP.md` | `1OAhYlj0b997RpjxLYPy86GcUJ63jY8o0` | quotes only |
+
+Every one of them says the 121 overnight recording gaps stay open: "**Native recording gaps remain 121:** Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0." (`drive:FIVE-CONTACT §Custody`).
+
+### What they change in the account of the algorithm
+
+**1. The test is defined over all futures, and its record is a reusable quotient.** The spine fixes the object: "The actual minimal predictive state is the range of F, not the size of X, a geometry's ambient dimension, or a scalar entropy. If all initial compatible states have the same target answer then it is forced." (`drive:THE-OPERATIONAL-SPINE §I`). It adds an archived criterion for a reusable record: `governor_reversible_predictive_synthesis_iff` requires that "(r,s) must identify F and for every allowed a, equality of all continuations prefixed by a implies equality of the original future profiles", and it "gives a lower bound on any finite predictive carrier by card(range F)" (same section). Force is sharpened too: "Force is unique attained answer on a **nonempty** fibre, not mere lack of counterexample." (`drive:BREAKTHROUGH-READING-MAP §1`).
+
+**2. The six layers are six separate tests, each with its own minimum.** "1. **Semantic existence** ... 2. **Observation sufficiency** ... 3. **State transition** ... 4. **Representation and memory** ... 5. **Acquisition and computation** ... 6. **Enactment and selection** ... This last layer is not implied by any of the first five." (`drive:THE-OPERATIONAL-SPINE §I`). My reading: every run of the algorithm must say which layer it is testing; most confusions in the record come from moving a result from one layer to another.
+
+**3. The minimum repair is settled in two exact forms.** This answers the open item in section 1.4.
+- *What must be added is forced, up to a constant.* Archived `Boundary.lean`: "if a Boolean question q attains both answers, r is sufficient iff r=q XOR c for some constant bit c on that unresolved domain. This forces what new distinction must be acquired, not which participant supplies it." (`drive:HOW-THE-BREAKTHROUGHS §4`).
+- *How much must be added is F24's K, for all futures.* Archived `boundary-29078`: "The minimum unrestricted labels are max over attained r of the number of distinct T rows at r; the decoder is supplied r. A new label computed solely from r can never distinguish an already-collided pair." (`drive:PROOF-BANK §2`). That is the quantity F24 named and the register rolled back, now proved for the whole row of future results.
+- My reading: the register's coarsest record and the method's least repair are both right, for different questions. The repair is forced in content (the question itself, up to complement), counted exactly (the largest number of future rows behind one record value), and free only in who supplies it.
+
+**4. The commutation radical is in the archive, as a theorem.** "when an ambiguity subspace H of dimension k is in the radical of the internal alternating pairing U, every generated comparison probe using only U is blind to H. Exact separation of the k directions requires the extension E/U→H\* to have rank k, hence at least k independent comparison directions." (`drive:PROOF-BANK §2`). This is the source-side form of my finding in section 1.12: the radical of the comparison form is exactly what the comparison record cannot separate, and the repair is counted by rank.
+
+**5. A shared choice needs a cover, not a partition.** "exact single answer admits a partition, shared legal choice can require a cover." The cover theorem: a history machine succeeds iff it has sets $C_m$ so $x\in C_{i(x)}$, $g(m)\in\bigcap_{x\in C_m} P(x)$ and $T_a(C_m)\subseteq C_{\delta(a,m)}$. In one example the minima are "static report needs 2 labels; current-world deterministic update with both externally supplied turns needs 4; history memory may use 3 overlapping sets" (`drive:WITNESS-TO-AUTONOMY §2`, archived `concord-29159`). My reading: this is the algorithm's judgment generalised from "one required answer" to "a set of permitted answers". The test becomes: does every class of the record share at least one permitted action, and does that stay true after every step?
+
+**6. Force on a tuple sees joint support; marginals do not.** "all Boolean force answers on a tuple exactly characterize its joint attained support, provided singleton predicates are available. Marginal {free,free} can't distinguish support {00,11} from {01,10}; XOR is forced 0 versus 1." (`drive:CROSSINGS §2`). So Force must be run on the joint question, not on each part.
+
+**7. The test runs through crossings and refusals, and depth is not width.** Archived `concordance-full-29078`: the coverage criterion "extends to all permitted future observations". For six slots, the replay there finds "26,282 classes ... fixed-width memory 15 bits", and two inputs "coincide through depth 14, first separate at depth 15". "Depth 15 and width 15 are different quantities." (`drive:CROSSINGS §1`). The all-length theorem behind it is now replayed there for $n=1..6$: "Future-class counts 1,2,7,50,788,26,282 exactly match the source." (`drive:EXECUTION-SETTLEMENT §III`).
+
+**8. Who acts, and what selects.** Several archived results fix the edge of the algorithm:
+- "even complete present state (machine, observation and all future response data) cannot determine which enabled action occurs if enabled directions differ." (`drive:HOW-THE-BREAKTHROUGHS §4`, archived `Direction-Probe.lean` L138–150).
+- "actor uniqueness iff the only hidden translation d is zero." (`drive:EXECUTION-SETTLEMENT §IV`).
+- A diagnostic can exist without being chosen: two rule classes "agree forever in ordinary execution, disagree at exactly one of 136 reachable states ... The ordinary autonomous selector chooses E after G rather than H. Thus the diagnostic is available but not automatically selected." (`drive:HOW-THE-BREAKTHROUGHS §3`).
+- A selector law that does work, given its predicate: "The sender is selected by the *same local graph predicate* at each step" (`drive:WITNESS-TO-AUTONOMY §1`).
+- Selection needs a declared criterion: "A result saying the next answer is recoverable on an attained record does not impose universal ambition to preserve every future origin; selection follows only after declaring the criterion." (`drive:GAMMA §5`).
+- A positive-turn selector is impossible without extra options: a matching reaches "exactly 240 of 255 distinct outputs. Deficit 15 preparations, **not 15 bits**" (`drive:GAMMA §3`).
+- One continuing actuator has an exact minimum: "29 classes suffice and are necessary for **one indefinitely continuing actuator**" (`drive:GAMMA §4`).
+
+**9. Where the crossing law comes from.** "The pure two-variable language of XOR and substitution has 16 possible term functions. Independent exhaustive replay finds exactly two obeying repeated-question preservation and invertibility in partner: passive exchange and $F(x,y)=x\oplus s(x\oplus y)$. Only the latter is active. ... This yields the existing crossing rule $2x-y$ modulo four in the designated chart." (`drive:GAMMA §1`). This is the algorithm's stripping step producing a primitive: list every law that meets the requirement, and find one active survivor.
+
+**10. Formation, recurrence and permission cost differently.** "Formation permits every connected graph in the stated model." Recurrence forces edges, and its collision is repaired by "One auxiliary bit". "Four successful-contact futures suffice, but named-edge permission takes six." "The exact reusable program is a partial map, not just its current output." (`drive:FIVE-CONTACT §§2, 4, 6`). My reading: the record that predicts answers is not the record that predicts what may be done, and neither is the record that lets the program be reused.
+
+**11. The quarter turn from loss.** The spine gives the exact identity: on ran P, $D=I-(PTP)^2=PT(I-P)TP=L^*L$ with $L=(I-P)TP$, and when $PTP=0$, $(JT)^2=-I$ with $J=2P-I$. "A signed quarter turn can therefore be a consequence of a specific loss of information after composition, not a given angle." (`drive:THE-OPERATIONAL-SPINE §II`). It also warns: "The later Beal predictive-state minimum supplies a different route to a quarter turn. They are compatible, but the bridge identifying their measures and carriers is not yet proven."
+
+**12. Growth is supplied.** "A stationary finite full state carrier cannot have infinitely many distinct deterministic future words." Unbounded futures at fixed rank need a write rule that is "**additional** to F7-F8" (`drive:GAMMA §7`).
+
+**13. Certificate failures, more of them.** "`Orientation.cert.lean` historically widened budget zero to budget one in its rejection statement." (`drive:WITNESS-TO-AUTONOMY §2`). "The historical compiler correct-output result silently used 2,4,6 inputs for 21,35,7 outputs." (`drive:CROSSINGS §4`). And a receiver gotcha: "The evidence\_unit\_id is an exact normalized text identity, not an occurrence ID." (`drive:RECEIVER-HANDOFF`).
+
+**14. The order of the reasoning.** The trajectory synthesis puts the results "in order of logical dependence": incidence and future equivalence; a rank test as a trigger; trigger, permission and execution kept apart; a history mark that breaks symmetry and is renewed; then exact decoders and bounds (`drive:RESEARCH-TRAJECTORY §5`). My reading: this is the algorithm's own order of application, and Part 4's protocol follows it.
+
+**What the Drive does not change.** None of the eleven closes a recording gap, finds the missing late sources (`Shared.optimal`, `Escape.wordCube`, the prime theorem file), or derives a selection law from bare comparison. The spine's last line on this: "the central uncompleted integration is a proof of a compositional primitive contract that itself forces the relevant observation family, selection/persistence criteria, weighting and compatible joint realization."
 
 ---
 
@@ -108,6 +178,8 @@ The working method asks for more than a collision. Dec 18: "5. Derive the least 
 In my random sample of 1,500 cases, the frozen supplement was larger than re-encoding in 576, and the fewest-probe count was larger than the frozen bit count in 255 (`checks/algorithm_check.log`). F24 itself said the formulation "must state whether the existing record is **frozen** ... or **re-encodable**".
 
 **What the minimum does not say.** Dec 21, 00:11 UTC: "The lower bound concerns information. **It does not establish the need for an external authority, a random generator or a separately stored bit.**" (`pt-algorithm-006`). The repair is a count. Where the missing distinction comes from is a separate question.
+
+**Settled by archived proofs found on the Drive** (see "What the Drive adds", item 3): the content of the repair is forced (on the unresolved domain it is the question itself, up to a constant), and its size is F24's K taken over the whole row of future results. Who supplies it stays open.
 
 **My reading.** The working method means the minimum repair; the register means the coarsest record. They answer different questions: how small can a record be and still work, against how little must be added to this record. A run must say which one it computes, and, if it adds, from what menu. Billy has not ruled on this.
 
@@ -191,6 +263,8 @@ The last saved session ran the algorithm on direction itself (Dec 21, 00:11 and 
 So Theorem B is Theorem A applied to one particular record: the record that otherness supplies. This fits the register, where comparison is the fundamental operation and the records of F3 are comparisons with anchors (`mp-register-006`, `mp-register-007`).
 
 **Why this explains the results** (my reading). The algorithm forces every claim into a finite statement: cases, a record, an answer. In the Obelisk material, records are almost always built from comparison, and comparison is the commutation form of signed words (section 1.9). So the obstructions that appear are fibres of commutation records: radicals, ranks, kernels, cosets. The algorithm finds the same object across fields because it reduces each field to one question: which pairs does this commutation record fail to separate? Paid cost enters the same way: F9 gets the product `B(pA, qZ) = pq` from the form with input-dependent operands (`spec/F9/text.md`).
+
+**Source support, found on the Drive after the first version.** The archived `boundary-29078` result states the same thing as a theorem: an ambiguity in the radical of the internal pairing is invisible to every comparison probe, and separating k such directions needs an extension of rank k (`drive:PROOF-BANK §2`; quoted in "What the Drive adds", item 4).
 
 **Limits of this test.** I checked the identity in finite linear algebra only. I did not check the outside results the Dec 19 overview lists under each theorem (the APW Conjecture 33 refutation, SIC separations and others). Results that are not about a commutation record still use Theorem A alone: Force-to-SAT, the all-length memory theorem, the prime power-mean result. So the "two mathematical structures" are better read as one test and one record that keeps recurring.
 
@@ -299,7 +373,7 @@ Every form keeps the same middle: fix cases, record and answer; find two cases w
 
 # Part 3. What it achieved
 
-Newest first. For each result: what it says, how the algorithm produced it (which step did the work), its status, and the evidence. Status words: **Lean** (the source reports a Lean check), **written** (a written proof), **finite** (an exhaustive or sampled computation), **refuted** (a counterexample), **open**. "Mine" means I reproduced it in `checks/algorithm_check.py`.
+Newest first; rows D1 to D12 come from the Drive syntheses of Dec 23 and are the newest. For each result: what it says, how the algorithm produced it (which step did the work), its status, and the evidence. Status words: **Lean** (the source reports a Lean check), **written** (a written proof), **finite** (an exhaustive or sampled computation), **refuted** (a counterexample), **open**. "Mine" means I reproduced it in `checks/algorithm_check.py`.
 
 In every line below the algorithm's contribution has the same shape (my reading): a claim was turned into cases, a record and an answer; then either a collision was found, or the absence of one was proved, and the premises that made it work were named.
 
@@ -307,6 +381,18 @@ In every line below the algorithm's contribution has the same shape (my reading)
 
 | # | Result | How the algorithm produced it | Status | Evidence |
 |---:|---|---|---|---|
+| D1 | **Five-contact formation, recurrence and permission.** Formation allows every connected graph; recurrence forces edges and a one-bit repair; "Four successful-contact futures suffice, but named-edge permission takes six."; "The exact reusable program is a partial map, not just its current output." | The test run separately for answers, for permissions and for reuse; each collision gets its own repair | written in archived reports; finite replay there (Dec 23, 19:23 UTC) | `drive:FIVE-CONTACT §§2, 4, 6` |
+| D2 | **The crossing law is the one active survivor.** Of 16 term functions in XOR and substitution, exactly two obey "repeated-question preservation and invertibility in partner"; only $F(x,y)=x\oplus s(x\oplus y)$ is active, giving the crossing $2x-y$ mod 4 | Stripping: list every law meeting the requirement | archived report; exhaustive replay there | `drive:GAMMA §1` |
+| D3 | **Minimum for one continuing actuator.** "29 classes suffice and are necessary for **one indefinitely continuing actuator**"; exact recovery with one extra bit "has **minimum raw Boolean degree four**" | The test on continuation with a common action per class (greatest viable fixed point) | archived report; recomputed there | `drive:GAMMA §4` |
+| D4 | **No injective positive-turn selector.** Matching reaches "exactly 240 of 255 distinct outputs. Deficit 15 preparations, **not 15 bits**" | Collision count as a matching deficit | archived report; replayed there | `drive:GAMMA §3` |
+| D5 | **Selection needs a declared criterion.** With one extra obligation, "exactly 30 classes and one stationary policy"; "selection follows only after declaring the criterion" | The test with a stated obligation added to the target | archived report; replayed there | `drive:GAMMA §5` |
+| D6 | **Crossings open later distinctions.** Six slots: 26,282 future classes, 15 bits fixed width, first separation at depth 15; "Depth 15 and width 15 are different quantities." | `covers` extended to all future words with refusal | archived report; independent recount there | `drive:CROSSINGS §1` |
+| D7 | **Force on a tuple equals joint support** (given singleton predicates); marginals cannot tell {00,11} from {01,10} | Force on the joint question | archived report | `drive:CROSSINGS §2` |
+| D8 | **A shared choice needs a cover.** The cover theorem for history machines; example minima 2, 4 and 3 overlapping sets; in the general family 2, n, n+1 | The judgment generalised from one answer to a set of permitted answers | archived Lean and report (`concord-29159`) | `drive:WITNESS-TO-AUTONOMY §2` |
+| D9 | **A local selector law.** The sender is chosen by "the *same local graph predicate* at each step"; three extra vertices are necessary for the fixed graph and takeover predicate | The test on who may act, with a stated predicate | archived Lean; C++ census replayed there | `drive:WITNESS-TO-AUTONOMY §1` |
+| D10 | **The repair is forced in content and counted exactly.** "r is sufficient iff r=q XOR c"; minimum labels "max over attained r of the number of distinct T rows at r" | Minimum repair (`CANON.md` question 3) | archived Lean (`Boundary.lean`, `boundary-29078`) | `drive:HOW-THE-BREAKTHROUGHS §4`, `drive:PROOF-BANK §2` |
+| D11 | **Comparison is blind to its radical.** Separating k directions in the radical needs an extension of rank k | Test on the comparison record | archived report and Lean | `drive:PROOF-BANK §2` |
+| D12 | **Answer, readiness and restoration cost 2, 3 and 6 requests,** with the exact formula `D=min_p(|p|+max(d0,d1))` | Changing the terminal obligation changes the task | archived; BFS replay there | `drive:EXECUTION-SETTLEMENT §V` |
 | 1 | **What a frame turn fixes, no record resolves.** "A reusable record Q fails to determine the orientation χ precisely when some nonzero simultaneous frame turn fixes Q everywhere." And a repair must be a new read: "A new label computed solely from r can never distinguish an already-collided pair." | The test run over all 4,096 menus of one experiment; every collision matched a symmetry: "The 184 unresolved menus coincide exactly with the menus fixed by some nonzero frame turn: 180 fixed by exactly one, 4 fixed by all three." | written; finite replay (Dec 23, on Drive) | `Q164` (sealed by Dec 21, 00:39 UTC), `Q165`, `Q166` |
 | 2 | **Prime power means.** "for prime p≥5, 0<m<p(p−1)/2, p∤m, equality of ordinary power means through degree p−1 forces all entries equal." | A decoder from moments exists exactly when equal moments force equal lists; proved "directly using the existing `Obelisk.recovery_iff_constant_on_fibres` theorem" | Lean reported (UI 10:41 to 10:47 AM, Dec 21); "a historical report until the actual file is recovered and independently replayed" | `gap-results-024`, `gap-results-026`, `ov-beal-018`, `gap-results-025` |
 | 3 | **Quarter turn under stated premises.** Supply Force (two readings fix the next), Coverage (all four pairs attainable) and Reachability; then exactly one four-step cycle, `T(a,b) = (b, 1 XOR a)`. "Nothing about angles, orthogonality, entropy, Hilbert space or spatial dimension has been stipulated." | Force applied to the next reading; uniqueness by the recovery theorem: "This uniqueness result now passes Lean verification against Obelisk’s existing recovery theorem." | Lean reported; premises supplied: "Whether that reachability follows from a more primitive Obelisk requirement remains open."; mine (the 4-cycle) | `pt-supplied-012`, `pt-supplied-013`, `ov-beal-011`, `ov-beal-012`, `gap-results-028` |
@@ -362,6 +448,9 @@ A no with a witness is a designed output (`Q36`). These are the ones the record 
 | 16 | A universal pair-product obstruction (K11) | "Seed 716651 refutes the universal pair-product obstruction" | `gap-results-014` |
 | 17 | P versus NP statements in a Dec 17 report | "not proved here, and not checked by anyone. They should be marked as imported and unverified, or removed." | `gap-results-020` |
 | 18 | APW Conjecture 33 (an outside problem) | "refutes APW Conjecture 33"; "two states in one output fibre with different coherent information" | `Obelisk-Full-Picture-19Dec.md` lines 93 and 117 (Dec 19); not checked here |
+| 20 | A rejection certificate | "`Orientation.cert.lean` historically widened budget zero to budget one in its rejection statement." | `drive:WITNESS-TO-AUTONOMY §2` |
+| 21 | A compiler correctness claim | "The historical compiler correct-output result silently used 2,4,6 inputs for 21,35,7 outputs." | `drive:CROSSINGS §4` |
+| 22 | An HC4 rank test | "passes 263,424 coordinate tests and Walsh mod-64 comparisons but disagrees on 1,936 outputs" | `drive:CROSSINGS §4` |
 | 19 | Identifying the F18 turn with the geometric quarter turn | "I will also keep the enacted F18 turn distinct from the geometric quarter turn. The former is an involution." | `O-beal-b-013` |
 
 ## 3.3 What the ledger shows
@@ -398,15 +487,19 @@ Templates in this folder:
 
 **Step 2. Strip.** List every premise. For each, ask: does the conclusion survive without it (`CANON.md` question 1)? A premise is supplied if removing it admits a case that breaks the conclusion. Name that case.
 
+**Step 2b. Name the layer.** Say which of the spine's six layers the run tests: existence, sufficiency, transition, memory, acquisition, or enactment (`drive:THE-OPERATIONAL-SPINE §I`). A result proved at one layer says nothing about the others.
+
+**Step 2c. One answer or a set of permitted answers?** If any permitted action will do, the record needs a cover, not a partition (`drive:WITNESS-TO-AUTONOMY §2`). Test that every record class shares a permitted action, and that this survives each step.
+
 **Step 3. Test (`covers`).** Run `covers(S, T)`. One of two things comes back:
 - `Determined`: no two cases with one record and two answers. The answer is forced.
 - `Collision(i₀, j₀)`: the least such pair under the fixed order. The answer is not forced on that pair.
 
-**Step 4. Force (`force`).** For each record value that matters, run `force(S, r, T)`. Report Is, Isn't, Both or Neither, with the least witnesses. Report Unknown only if the work bound ran out, and give the bound. Never write Unknown for Both, or Both for Unknown.
+**Step 4. Force (`force`).** Run it on the joint question, not on the parts: marginals cannot see joint support (`drive:CROSSINGS §2`). For each record value that matters, run `force(S, r, T)`. Report Is, Isn't, Both or Neither, with the least witnesses. Report Unknown only if the work bound ran out, and give the bound. Never write Unknown for Both, or Both for Unknown.
 
 **Step 5. Certificate (`derive`, `prove`, `refute`).** For a pass, `derive` emits a formula from the readings. For a fail, it returns the least twin. State each verdict with `prove` or `refute`. Note that `derive` gives a correct formula, not a cheap one (F17: "no optimality claim"; see 4.4).
 
-**Step 6. Repair.** If there is a collision, find the minimum repair, and say which measure (4.2). Give a lower bound against every permitted rival and a construction that meets it (`CANON.md` question 3). Say where the added distinction could come from, or say that the count does not tell you (`pt-algorithm-006`).
+**Step 6. Repair.** If there is a collision, find the minimum repair, and say which measure (4.2). Give a lower bound against every permitted rival and a construction that meets it (`CANON.md` question 3). Say where the added distinction could come from, or say that the count does not tell you (`pt-algorithm-006`). On an unresolved binary domain the repair must be the question itself up to a constant, and for all futures its size is the largest number of distinct future rows behind one record value (`drive:HOW-THE-BREAKTHROUGHS §4`, `drive:PROOF-BANK §2`). A label computed from the record alone never repairs anything.
 
 **Step 7. Repeat after composition.** If the result will be composed with another expression, or a step will be applied, run the test again after it: `reuse` for one step, `compile` for all futures (F21, F22). A pass before composition says nothing about after (`ov-chain-012`).
 
@@ -447,6 +540,8 @@ Templates in this folder:
 | **Weights treated as forced** | "**Weights are part of the premise.**" (`Q113`). Equal partitions with different weights give different results (`pt-supplied-007`). | Any entropy, probability or measure goes in the premise list. |
 | **Profiles confused with Force answers** | "the names must not be identified" (`mp-peer-005`). | Say which of the two readings a name is. |
 | **A geometric reading taken as a derivation** | "I will also keep the enacted F18 turn distinct from the geometric quarter turn." (`O-beal-b-013`). | Treat a geometric match as a reading until a construction joins it. |
+| **A certificate that silently changed its claim** | "`Orientation.cert.lean` historically widened budget zero to budget one in its rejection statement." (`drive:WITNESS-TO-AUTONOMY §2`) | Store the claim, the expected budget and the returned certificate separately. |
+| **Depth read as width, or answers read as permissions** | "Depth 15 and width 15 are different quantities." (`drive:CROSSINGS §1`); "Four successful-contact futures suffice, but named-edge permission takes six." (`drive:FIVE-CONTACT §4`) | Count each separately, and say which one is reported. |
 | **A lower bound on information read as a mechanism** | "It does not establish the need for an external authority, a random generator or a separately stored bit." (`pt-algorithm-006`). | Report the count and, separately, where the bit could come from. |
 
 ## 4.4 The worked example, from the record
@@ -525,14 +620,13 @@ prove force(r12,1,change(ac,bd),0)
 ## What I could not check
 
 - I ran no Lean, no Rust, no Swift and no Python from the collection. Every "Lean-checked", "proved" and "verified" above is the source's own word, except where marked "mine".
-- Drive files (`drive:`) are not in this repo. Their quotes come from the deep-pass claims, which were checked against those files by earlier sessions, not by me.
+- I read the eleven Drive syntheses in full through the Drive connector, but not their zips (exact archived sources, Lean files, `.obl` programs and the replays written by that session). Results the syntheses mark as "replayed there" were not replayed by me. The 11 GB v11 master on the Drive was not opened.
 - The overnight work of Dec 21 is rebuilt from screen recordings. 121 gaps remain open (`deep-pass-20261222/WRITE-UP.md`, "The Codex recovery count"). I did not unpack the split recovery zips; I relied on the deep-pass claims for them.
 - I did not count the sessions that received the Dec 20 order "FORCIBLY USE OBELISK ALGORITHM TO PROVE REDUCE OR UNIFY".
 - I did not check the outside results that the Dec 19 overview lists under its two theorems, including the APW Conjecture 33 refutation.
 - My check of the "two mathematical structures" claim is finite linear algebra over GF(2) with up to 6 dimensions and random forms. It is not a proof, though the identity it checks is standard.
 - The 26,000 claims in `deep-pass-20261222/claims/` were searched by keyword, not read in full. Some uses of the algorithm may be missing from Part 2.
 - The two sibling documents (`framework-20261223/FRAMEWORK.md`, `obl-20261223/OBL.md`) were not on the remote when I looked, so I could not align with them.
-- The five Dec 22 to 23 syntheses on Billy's Drive were read only through the write-up's quotes.
 
 ## Dimensions the starting list missed
 
@@ -548,12 +642,16 @@ prove force(r12,1,change(ac,bd),0)
 10. **Weights as premises** (`Q113`). Entropy enters only with a supplied law.
 11. **The algorithm applied to its own language.** Words removed or reduced: permission, contact, `reuse` to `covers`, `recover` to `covers` and `force`.
 12. **Inner product as a condition.** Angles exist only when nothing coalesces under repeated action (`Q161` to `Q163`).
+13. **Partition against cover.** A single required answer needs a partition; a set of permitted answers needs a cover (Drive item 5).
+14. **The layer of a result.** Six layers, each with its own minimum (Drive item 2).
+15. **Reuse of a program as a partial map,** not its current output (`drive:FIVE-CONTACT §6`).
+16. **Depth against width** of a distinguishing future (`drive:CROSSINGS §1`).
 
 ## Where the record contradicts itself
 
 1. **The four names.** F16 proposes both = forced true, neither = forced false, is and isn't = undetermined, and says the names "must not be identified" (`mp-peer-005`). The Dec 21 naming gives the Force answers the profile names Is, Isn't, Both, Neither (`ov-chain-008`). The 31-word design orders the answers in Belnap's knowledge order, "`Free -> {ForcedFalse, ForcedTrue} -> Infeasible`" (`gap-providers-016`), which in Belnap's usual naming would swap both and neither (`gap-providers` reader's inference).
 2. **"Undetermined".** In F16 it means both answers occur (Free). In `DICTIONARY.md` "budget-capped or open asymptotic queries return `Undetermined`", which is F16's Unknown. `VerdictVal` lists `Undetermined` beside `Proved`, `Refuted`, `Infeasible`.
-3. **Minimum repair.** The working method adds the least distinction (Dec 18, `CANON.md`, Dec 21). The register keeps only the coarsest record and rolled F24 back (`Q114`, `Q117`). The built `covers` still returns F24's width (`gap-providers-001`). Core returns a probe count from a menu (`Q69`). Three measures, one name.
+3. **Minimum repair.** The working method adds the least distinction (Dec 18, `CANON.md`, Dec 21). The register keeps only the coarsest record and rolled F24 back (`Q114`, `Q117`). The built `covers` still returns F24's width (`gap-providers-001`). Core returns a probe count from a menu (`Q69`). Three measures, one name. The archived `boundary-29078` result proves F24's quantity for all futures (`drive:PROOF-BANK §2`), so the register's rollback now stands against a proved theorem of the same kind.
 4. **Least collision.** Rust `covers` and v8 (and Core) return different least pairs on the same rows (`mp-editions-018`). Each calls its own pair canonical.
 5. **The constant 1.** D5 treats it as available; F4 and F17 treat it as an added assumption (`r3-register`; `mp-register-012`).
 6. **"Four questions".** `CANON.md` has four (forced, supplied, repair, next). The A1 section of Dec 20 has four different ones (`pt-algorithm-009`). The quadratic-codes dossier has a third set of "four Obelisk Canon questions" (`F-outside-049-003`).
