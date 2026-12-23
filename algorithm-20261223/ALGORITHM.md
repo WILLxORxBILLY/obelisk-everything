@@ -195,3 +195,104 @@ So Theorem B is Theorem A applied to one particular record: the record that othe
 **Limits of this test.** I checked the identity in finite linear algebra only. I did not check the outside results the Dec 19 overview lists under each theorem (the APW Conjecture 33 refutation, SIC separations and others). Results that are not about a commutation record still use Theorem A alone: Force-to-SAT, the all-length memory theorem, the prime power-mean result. So "two structures" is better read as "one test, and one record that keeps recurring".
 
 ---
+
+# Part 2. How it is invoked
+
+Every form found, newest first. "Who" is who wrote the form. The form's weight comes from what it does, not from who wrote it.
+
+## 2.1 Spoken orders
+
+| Date (UTC unless UI) | Form, exact words | Source |
+|---|---|---|
+| Dec 21, UI about 3:46 AM | "do not smuggle in your own definitions forcibly ground your output in .obl and use obelisk algorithm" | `gap-billy-004` |
+| Dec 21, UI after 6 AM | "PURSUE ATTACK FIND THE PRECISE MAX ENT BOUNDARIES IN OBELISK MODEL DERIVE REDUCE UNIFY GENERALIZE FORCIBLY USING OBELISK ALGORITHM" | `gap-geometry-018` |
+| Dec 21, UI 4:57 AM | "Use obelisk algorithm and ground yourself in .obl. The geometry itself is emergent from combinatorics." | `gap-geometry-028` |
+| Dec 21, 00:27 | "THEN ATTACK THAT. Does the complete operative expression ALREADY contain the distinction that forces the direction of interaction? Use the Obelisk algorithm. Strip everything supplied. Prove it from the actual foundations. No smuggling." | `conversation/main.md` line 3276, `Q8` |
+| Dec 20, 23:59 | "Prove that it is 100% deterministic. Prove it forcibly using the obelisk algorithm. Do not smuggle claims or definitions in here that are not sourced to actual provenance and do not use language that is not .obl approved (if using an adjacent word, say so)." | `conversation/main.md` line 2552, `Q78` |
+| Dec 20, 09:29 | "FORCIBLY USE OBELISK ALGORITHM TO PROVE REDUCE OR UNIFY" (the brief for this document says it went to about 13 sessions; I did not count them) | `Q133` |
+| Dec 19, 03:15 | To Grok: "i want it to be done using obelisk algorithm's force logic" | `gap-providers-026` |
+| date unknown (December), Antigravity | "FORCIBLY USE OBELISK ALGORITHM FOR THIS TASK. DO NOT STOP UNTIL BREAKTHROUGH." | `gap-providers-024` |
+| Dec 18, 08:39 | "Use the full native Obelisk algorithm to prove that T+Q forces a rank or alternating-decomposition contradiction across gates 16–30 in every unrestricted 31-AND DAG, or construct a counterexample." | `r3-cost-025` |
+| Dec 17 to 18, pasted task | "Goal: Run the Obelisk algorithm (`Obelisk.recovery_iff_constant_on_fibres` ...) on tonight's harvested minimum-repair conditions" | `pt-algorithm-016` |
+| Dec 13, 14:08 to 19:10 | "package the obelisk algorithm in its entirety ... include the quantum, memory, composition and dynamics machinery."; "i said in its entirety."; "ALGORITHM IS THAT PROCEDURE" | `Q127`, `Q128`, `Q130` |
+| Dec 13, 18:07 | "compile the actual Obelisk algorithm from binary × sign in its entirety. Make it composable, deterministic, and secure" | `Q50` |
+| Dec 12 | "now a doc of some sort that shows which and how MAJOR formulas equations laws etc that the obelisk algorithm recovers combinatorially." | `pt-algorithm-024` |
+| Sept 22 (early) | "put the different arguments in question next to each other and assess them relatively, algorithmically loop through that process" | `Q54` |
+
+The shape of the order is stable from Dec 20 on (my reading): a verb from {prove, reduce, unify, derive, generalize, attack}, the word "forcibly", the algorithm by name, and a grounding rule ("ground ... in .obl", "no smuggling", "strip everything supplied"). The grounding rule is Billy's: "NO NEW NATIVE RULES." (`gap-billy-016`).
+
+## 2.2 Written procedures
+
+| Date | Form | Steps, exact | Source |
+|---|---|---|---|
+| Dec 21, UI 7:43 AM | Beal governing test | "We seek two admissible realizations with the same retained record and different answers to that question. If we find them, the claimed implication fails. We then investigate the smallest additional distinction that would force the answer." | `ov-beal-002` |
+| Dec 21, UI 7:43 AM | Beal checklist for every connection | "existing definition, constituent expressions, dependency edges, supplied assumptions, retained record, query, force judgment, counterexample, minimum repair, verification." | `ov-beal-008` |
+| Dec 20, 02:21 | Four moves (Billy: "Pretty solid. Good work.", `Q67`) | "Find the distinctions it preserves. Find the distinctions it collapses. Determine whether the collapse changes a required consequence. Establish what additional information would repair it." | `Q66` |
+| Dec 18, 19:23 | Six steps: "The entire algorithm follows." | "1. Specify what is admissible. 2. Specify what survives observation. 3. Find two possibilities that collide. 4. Determine whether they disagree on something required. 5. Derive the least additional distinction that separates them. 6. Repeat after composition." | `Q35` |
+| Dec 17, 17:10 | Four mandatory report sections | "End your report with the four mandatory Obelisk sections: (1) What the record forced, (2) What it did NOT force (exact collision witnesses + supplied choices), (3) Exact minimum repair, (4) Next foundational reduction." | `Q32` |
+| Dec 17 or later | `CANON.md` four questions, "Assumption stripping and collision loop" | What is forced? What is supplied? What is the minimum repair? What is the next irreducible reduction? (full text in 1.5) | `Q4` to `Q7`, `Q42` |
+| date unknown | A Lean file names three parts | "`Finite.swift:collision`, SOS-DP `protection` minimum-probe repair, and `closePartition` Moore/Myhill-Nerode quotient closure" | `Q40` |
+| Dec 20, A1 section | A different "four questions" | "There are four questions hiding inside A1. 1. What is the result of a comparison?" (then the induced change, which are admissible, what makes one occur). Not the `CANON.md` list. | `pt-algorithm-009` |
+
+## 2.3 In code: Core's `finite` (Dec 13)
+
+`3-studies/apps-and-tools/earlier/obelisk-core/Sources/Compiler.swift`, line 32: `"finite": Entry("Compile a finite decoder or return a collision. Optional probes give minimum repair. Actions and both slots of a composition table give the stable observation quotient."` The body is in `Finite.swift`:
+
+- `collision(ids, targets)` scans rows in order and compares each row with the first row of its record class. It returns the first conflict it meets.
+- `Decision.compile` builds a decision graph when there is no collision. Each branch is evaluated through `Exchange.choose`, Core's if-then-else built from the crossing.
+- `protection(record, answer, columns)` finds the fewest probe columns that remove every collision, by a subset dynamic programme, and returns "minimum", "optimal_count", the chosen probes and a decoder.
+- `closePartition(observations, contexts)` refines the record until it is stable under every action and both slots of a composition table, and compiles the quotient's observe, action and compose maps.
+
+Core does not run a loop by itself. The caller picks the operations and their order (`deep-pass-20261222/WRITE-UP.md`, "How the versions relate"). Core also runs the force procedures of Dec 13: `force_compile`, `force_graph`, `phase_fold`. "Both decide individual instances exactly within their work limits. Neither resolves \(P\) vs. \(NP\)." (`Q131`).
+
+## 2.4 In `.obl`: the words that invoke it
+
+Definitions copied from `1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md` ("Deterministic Operational Rule" column; the Rust text in `rust/src/dictionary.rs` is worded differently):
+
+| Word | Rule, exact | What it is in the algorithm (my reading) |
+|---|---|---|
+| `covers` | "Checks $\forall i<j,\; W(i)=W(j) \implies q(i)=q(j)$; emits first-appearance decoder or least collision $(i_0,j_0)$." | the test |
+| `force` | "Scans fibre $W^{-1}(w)$ in order `0..N-1` into the 4-valued Force Lattice with least witnesses." | Force on one record value |
+| `derive` | "Constructive `proof_or_collision`: synthesizes folded `Formula<k>` if `covers`, else returns least twin $(i_0,j_0)$." | the certificate |
+| `perp` | "Enumerates hidden twin pairs $S^\perp = \{(i,j) : i<j \land \forall s\in S, s(i)=s(j)\}$ and bidual $S^{\perp\perp}$." | every pair the record cannot separate |
+| `reuse` | "Tests refusal-aware continuation congruence $\operatorname{Covers}((W, a), \operatorname{map}(W, \delta(\cdot, a)))$." | the test after a step |
+| `switch` | "3-CNF switch $\operatorname{Extend}(F,s) \iff (s=0 \lor \operatorname{SAT}(F))$: `ForcedFalse(0)` iff `UNSAT`, `Free(0, mask)` iff `SAT`." | Force on satisfiability |
+| `prove` | "Emits standalone `.cert.lean` importing `ForceDictionary`/`UnifiedDots` and checks exit `0` + SHA-256 receipt." | ask for the positive verdict |
+| `refute` | "Certifies negation via least collision, empty fibre, Borel trap, backward collision, or shared-lift rank witness." | ask for the negative verdict |
+
+Related words: `compile` (smallest machine for all futures), `reversible` (both directions), `build` and `encode` (the paid cost), `cancel` (parity obstruction), `decide` and `perp_inf` (the P versus NP statements).
+
+**The trusted core.** The proposed "finite-1" slice: "One explicit nonempty ordered case bank. Supplied aligned Boolean columns and unit only if declared. Ordered records, named acyclic terms, XOR, paid AND, signed requests for coverage or force." (`obl-complete-edition/Blueprint.md`, line 308; quoted in `deep-pass-20261222/WRITE-UP.md`). The midnight compiler of Dec 21 accepts "finite named cases, binary and multivalued reading columns, other, change, covers, force, prove and refute." (`ov-fork-011`). As words: `case`, `read`, `other`, `change`, `covers`, `force`, `prove`, `refute`. That is D7 with its outside judgment brought inside (my reading, agreeing with the write-up). finite-1 is proposed, not built (`r3-architecture-016`, `r3-architecture-017`).
+
+**How it looked in a real run** (Dec 21, 00:11 UTC, `conversation/main.md`, section VII):
+
+```obl
+prove force(r12,1,ac,"free")
+refute force(r12,1,ac)
+refute covers(
+  [r01,r02,r03,r12,r13,r23],ac
+)
+refute derive(
+  [r01,r02,r03,r12,r13,r23],ac
+)
+```
+
+## 2.5 In the outside-problem dossiers
+
+These sessions wrote their own wrappers around the same middle (a collision, then the smallest repair). They change the start and the end.
+
+| Form | Steps | Source (all packaged Dec 21 or 22) |
+|---|---|---|
+| Five-stage loop (fourth moment) | "1. **Quotient / Symmetry Reduction First (Never Brute-Force Ambient Space)**" 2. "Adversarial Falsification of Naive Relaxations" 3. "Exact Rational / Integer Certification" 4. "Formal Lean 4.36.0 Encoding & Axiom Purity" 5. "Cryptographic Receipts & Information-Theoretic Probes" | `4-outside-problems/obelisk_fourth_moment_all_n_session_dossier.zip!obelisk_fourth_moment_all_n_session_dossier/01_ARC_OF_REASONING/01_METHODOLOGY_OBELISK_ALGORITHM.md`, lines 7 to 23; `F-outside-048-002` to `006` |
+| Four steps (cone3d) | "`1. What is forced?` → `2. What collides?` → `3. Minimum repair & complete index` → `4. Inhabitance & next irreducible reduction`" | `F-outside-047-001` |
+| Four steps (Sibson) | "Obelisk 4-Step Assumption-Stripping, Fibre-Collision & Minimum-Repair Algorithm", with collision as step 3 and repair as step 4 | `F-outside-047-002`, `F-outside-047-006`, `F-outside-047-007` |
+| Split, Map, Force, Check, Repair (quadratic codes) | "`Split -> Map -> Force -> Check -> Repair`" | `F-outside-049-001` |
+| Another "four Canon questions" | Q1 the hidden space, Q2 the observation map, Q3 constancy on fibres, Q4 the certificate | `F-outside-049-003` to `007` |
+| Conjecture loop (24-cell) | "formulate a sharp structural conjecture, probe it ... collide any failure or unexpected witness against algebraic invariants" | `F-outside-045-001` |
+
+**The Antigravity lanes.** In a set of Antigravity studies (date unknown, December): "The mathematical line common to the studies is that a coarse observation can identify distinct states with different answers. The relevant theorem identifies either a sufficient repair or the size of the fibre that any repairing observation must distinguish." (`gap-providers-025`, `3-studies/whole-picture-and-reviews/verbatim-29199/agy.md`).
+
+## 2.6 What the forms share
+
+Every form keeps the same middle: fix cases, record and answer; find two cases with one record and two answers; report the repair. They differ in four places: whether they start by stripping premises (`CANON.md`, Dec 21) or by fixing the admissible set (Dec 18); whether the repair is "derived" (Dec 18), "investigated" (Dec 21) or "proved with a lower bound" (`CANON.md`); whether they repeat after composition (only Dec 18); and how they certify (Lean and receipts in the dossiers, `prove`/`refute` in `.obl`). The protocol in Part 4 keeps the middle and makes each of the four choices explicit.
+
