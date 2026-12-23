@@ -94,30 +94,101 @@ length_is_five)` and six more: 9 of 9 hold under F15/F16 (`obl_mini.py`, which a
 - After composition: a shift or a rational scale of the list does not change the answer.
   All allowed m can be mixed in one set of alternatives.
 
-## 2. B16 range: where the forcing stops
+## 2. B16 range: a second forcing law, and where the forcing stops
 
-**Computed here (`b16_sharpness.py`).** The bound m < p(p-1)/2 cannot be replaced by "p does
-not divide m". At p = 5 (triangular number 10) there are true collisions at m = 12:
+### 2a. The parity theorem (new, proved here)
 
-| list of length 5 | list of length 12 | common means of powers 1..4 |
+**Theorem.** Take two lists of rational numbers with lengths n and m that have no common
+factor. If their power means 1 .. J are equal and n·m < 2^J, both lists are constant.
+
+So the record of J power means forces the length as soon as 2^J is larger than the product
+of the two lengths. The lengths do not need to be prime.
+
+**Proof.** Multiply by a common denominator: the lists are integer lists a (length n) and b
+(length m). Equal means 1..J say that n·(sum of b_i^j) = m·(sum of a_i^j) for j = 0..J.
+So the polynomial D(X) = n·(sum of X^(b_i)) - m·(sum of X^(a_i)) and its first J
+derivatives are zero at X = 1, and D(X) = (X - 1)^(J+1) Q(X) with integer Q. Put X = -1.
+Let E be (number of even entries) - (number of odd entries). Then
+
+    n·E_b - m·E_a is divisible by 2^(J+1).
+
+Its size is at most 2nm < 2^(J+1), so n·E_b = m·E_a. No common factor: n divides E_a, and
+E_a has the parity of n and size at most n, so E_a = n or -n, and then E_b = m or -m with
+the same sign. All entries of both lists have one parity. Subtract it, halve, and repeat:
+the differences of the entries are divisible by every power of 2. Both lists are constant.
+
+**Check (computed here, `b16_parity_check.py`).** 14 pairs of lengths with n·m < 2^J, every
+pair of integer lists in a box: 0 shared records. Control, one mean fewer: lengths 5 and 4
+with three means share 14 records in the box, for example (0,1,2,3,4) and (0,2,2,4).
+
+**What it does to B16.** With the record's J = p - 1 means:
+
+| p | record's range (m below) | parity range (m up to) |
 |---|---|---|
-| 0, 0, 5, 5, 10 | -1, -1, 1, 1, 3, 3, 3, 4, 7, 8, 10, 10 | 4, 30, 250, 2250 |
-| 0, 5, 5, 10, 15 | 0, 0, 2, 4, 4, 7, 7, 8, 9, 13, 14, 16 | 7, 75, 925, 12375 |
+| 5 | 10 | 3 |
+| 7 | 21 | 9 |
+| 11 | 55 | 93 |
+| 13 | 78 | 315 |
+| 17 | 136 | 3,855 |
+| 23 | 253 | 182,361 |
+| 31 | 465 | 34,636,833 |
 
-These are the only two in the windows searched, up to shift, scale and reflection (the
-search also returns their mirror images and their doubles).
+- From p = 11 on, the parity range is larger than the triangular range, and it grows like
+  2^p / p. The triangular bound is the right bound only for small primes.
+- The record's largest table rows need far fewer observations than p - 1 means:
+  (p, m) = (23, 252): 13 means, not 22. (29, 405): 14, not 28. (31, 464): 14, not 30.
+  (101, 5049): 19, not 100.
+- Real lists do not obey this. The record has real pairs of combined length k + 2 or
+  k + 3 that agree on k - 1 means. Rational lists with lengths that have no common factor
+  need n·m >= 2^(k-1). The real against rational gap of B16 is exponential, not 2.
 
-The residue counts of the length-12 lists are exactly the reciprocal pattern of the proof
-(counts 1, 2, 3, 4 in the four classes away from one class, and 2 in that class). So the
-proof's counting step is the true reason for the bound, not a loss in the argument.
+**Finer form.** When n·m >= 2^J the congruence can still have no solution other than
+"all one parity". For p = 5, J = 4 this happens at m = 11:
+5·E_b = 11·E_a (mod 32) gives E_b = 15·E_a (mod 32); E_a is 1, 3 or 5 up to sign, so E_b is
+15, 13 or 11 up to sign, and only 11 fits in a list of 11 entries. **So p = 5, m = 11 has no
+collision.** The same test (`b16_parity.py`) excludes, past the triangular number:
+p = 7: m = 22, 25, 29, 36, 43, 50, 57. p = 11: 83 of the 100 allowed lengths from 56 to 165.
+p = 13: all 144 allowed lengths from 79 to 234.
 
-Windows searched, all exhaustive: a = 5u with largest u up to 5 for m = 11, up to 4 for
-m = 12, 13, 14 (and u = 5 for m = 12 in a narrower window); b any integer list within 1 to 3
-units outside the span of a. Exact windows are in `b16_sharpness.out`.
+### 2b. Where collisions do exist (computed here, `b16_structured.py`)
 
-m = 11 (the first allowed length past the bound), m = 13 and m = 14: no collision in these
-windows. **Open:** does a collision exist at m = p(p-1)/2 + 1? The residue count allows it;
-the search has not found one. If there is none, the theorem's range grows by one.
+p = 5, four means. One example for each of the first three lengths:
+
+| length 5 | other list | its length |
+|---|---|---|
+| 0, 0, 5, 5, 10 | -1, -1, 1, 1, 3, 3, 3, 4, 7, 8, 10, 10 | 12 |
+| 0, 5, 10, 10, 20 | 0, 0, 3, 3, 4, 6, 6, 11, 12, 12, 15, 15, 16, 23 | 14 |
+| 0, 0, 5, 5, 15 | -1, -1, 0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 7, 12, 12, 16, 16 | 17 |
+
+In one small window (a = 5u with u up to 3, b from -2 to 17) the number of collisions is
+62 at m = 17, 6 at 18, 62 at 19, 18 at 21, 488 at 22, 136 at 23, 388 at 24, 420 at 26,
+2,494 at 27. The residue counts of the first example are exactly the reciprocal pattern of
+the proof in section 1 (1, 2, 3, 4 entries in four classes and 2 in the fifth), so that
+counting step is the true reason for the triangular bound at small p.
+
+**The state for p = 5, four means, m not a multiple of 5:**
+- m = 1 to 9: no collision (the record's theorem; m = 1, 2, 3, 4, 6, 8, 9 also by the local
+  tests alone, `b16_local.py`, modulo 64 and 81).
+- m = 11: no collision (2a).
+- m = 12, 14, 17, 18, 19, 21, 22, 23, 24, 26, 27: collisions exist.
+- m = 13 and m = 16: **open.** No collision in the windows searched (m = 13: u up to 6).
+  No obstruction modulo 64, 81 or 25.
+
+### 2c. The least added distinction past the bound
+
+- By 2a, six means force the length for p = 5 against m = 12 (60 < 64), where four do not.
+- One more mean is already enough for the collisions of the reciprocal pattern: for a
+  list of length p whose sum is not divisible by p (after the normalisation of section 1),
+  the p-th central moment has residue sigma, not zero, and for the other list that residue
+  is (1/m)·(sum of c_r r^p) = (1/m)·(sum of c_r r) = 0. Example: (0,0,5,5,10) has fifth
+  power mean 21,250 and its partner of length 12 has 20,944.
+
+### 2d. The decoder in the new range
+
+The decoder of section 1 is proved for the triangular range only. For the lengths that 2a
+adds, the record still forces the length, so a decoder exists (F15). An algorithm that
+reads the moments only is **open** for that range. It must read the powers of 2 in the
+record, not the powers of p.
 
 ## 3. B05: the exact optimum is reached at every small size
 
@@ -162,11 +233,15 @@ Three lengths 2m-2, 2m-1, 2m with weights 1/6, 1/2, 1/3: distance times 4^m grow
 
 ## 6. What is still open after this pass
 
-1. A collision or a proof of none at m = p(p-1)/2 + 1 (section 2).
-2. Exact attainment for all m, as a proof (section 3).
-3. Crossover at nine for all m, as a proof (section 4).
-4. Same-length rational minimum: 9 <= N(8) <= 12, and n_Q(k) = k+1 in general (B15).
-5. Does the start force minimum predictive memory and persistence, or are they separate
+1. p = 5: is there a collision at m = 13 or m = 16? (section 2b)
+2. p = 7: the first length past 21 that has a collision. 22 is excluded; 23 has none in
+   the windows searched.
+3. A decoder on the moments alone for the range that the parity theorem adds (2d).
+4. Exact attainment for all m, as a proof (section 3).
+5. Crossover at nine for all m, as a proof (section 4).
+6. Same-length rational minimum: 9 <= N(8) <= 12, and n_Q(k) = k+1 in general (B15).
+7. Does the start force minimum predictive memory and persistence, or are they separate
    conditions (B14, the record's own open question at 10:02 AM)?
-6. Lean: none of the written proofs of the record was replayed. The Lean sources of the
-   Beal session are not in this collection.
+8. Lean: none of the written proofs of the record or of this folder was machine-checked.
+   The Lean sources of the Beal session are not in this collection. The parity argument
+   is a classical kind of argument; I did not check the literature for the statement.

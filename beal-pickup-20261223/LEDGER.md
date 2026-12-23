@@ -240,11 +240,14 @@ Count: 62 entries. Replayed or proved here: 31. Arithmetic of printed values rec
 59. **Prime obstruction.** p >= 5, 0 < m < p(p-1)/2, p not dividing m, equal power means
     1..p-1 imply both lists constant. Record status: Lean (10:41 AM). Here: proved again
     as the correctness of the decoder (NEW-RESULTS section 1); no collision in the box.
+    **New here:** a second law by parity (NEW-RESULTS 2a): lengths with no common factor
+    and n·m < 2^J force constancy with J means. For p >= 11 it gives a larger range than
+    the triangular one, and it needs far fewer means.
 60. **Sharp in the number of powers.** p = 7: (1..7) against the list of length 15 agree
     on five means and differ by 48/7 on the sixth. Here: replayed exactly.
 61. **Decoder exists** (`recovery_iff_constant_on_fibres`); **the algorithm on moments
     alone was started and is not in the record.** Here: done (NEW-RESULTS section 1).
 62. **Precision.** First differing mean differs by at least j!/(p m D^j) on a grid of
     denominator D. Record status: written corollary. Here: not replayed.
-    **New here:** the range in m is sharp in kind: collisions exist at p = 5, m = 12
-    (NEW-RESULTS section 2).
+    **New here:** past the triangular number collisions exist for p = 5 at m = 12, 14, 17
+    and more; m = 11 is excluded by parity; m = 13 and 16 are open (NEW-RESULTS section 2).
