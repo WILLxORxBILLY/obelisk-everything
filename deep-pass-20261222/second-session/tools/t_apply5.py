@@ -7,8 +7,8 @@ usage: t_apply5.py [--dry]"""
 import json, os, sys, shutil, re
 S='/tmp/claude-0/s/359679107335/scratchpad'; V=S+'/bw/t/v5'; O=S+'/bw/dr/out'
 dry='--dry' in sys.argv
-ORDER=['MAP','SPINE','EXEC','TRAJ','BANK','WITN','CROSS','GAMMA','FIVE','OVER','RECUR','MULTI','ROUT']
-HOLD=['MULTI','ROUT']                    # written against the text after the last check began: t_final5.py puts their changes in
+ORDER=['MAP','SPINE','EXEC','TRAJ','BANK','WITN','CROSS','GAMMA','FIVE','OVER','RECUR','MULTI','ROUT','PUB']
+HOLD=['MULTI','ROUT','PUB']                    # written against the text after the last check began: t_final5.py puts their changes in
 PARTS=['A1','A2a','A2b','A2c','B1','B2','B3','B4','B5','C1','C2','C2b','C3','C4']
 text={p: open(f'{V}/pre-apply/{p}.md',encoding='utf8').read() for p in PARTS}
 applied=[]; notapplied=[]
@@ -102,6 +102,9 @@ if os.path.exists(hp):
     for d in json.load(open(hp,encoding='utf8')): dig.append((d['drive_time_utc'], d['note'], 'HAND', ' '.join(d['text'].split())))
 dig.sort()
 rows=[]
+ROWFIX={}; rowfixed=[]; rowmiss=[]            # fixes by hand to single rows, where a checker named a row and gave no corrected row
+if os.path.exists(f'{V}/row-fixes.json'):
+    for x in json.load(open(f'{V}/row-fixes.json',encoding='utf8')): ROWFIX.setdefault((x['package'],x['index']),[]).append(x)
 for key,(w,v) in packs.items():
     F=faults_of(v,'row')
     for i,r in enumerate(w.get('obl_rows',[])):
@@ -109,6 +112,9 @@ for key,(w,v) in packs.items():
         if f and f.get('verdict')=='drop': continue
         if f and f.get('new_text'): r=f['new_text']
         r=' '.join(r.split())
+        for x in ROWFIX.get((key,i),[]):
+            if r.count(x['old'])==1: r=r.replace(x['old'],x['new']); rowfixed.append((key,i))
+            else: rowmiss.append((key,i,x['old'][:60]))
         if r.count('|')>=8: rows.append((key, r))
 json.dump(dict(digests=dig, rows=rows), open(f'{V}/drive-digests-rows.json','w'), indent=1)
 json.dump(applied, open(f'{V}/drive-applied.json','w'), indent=1); json.dump(notapplied, open(f'{V}/drive-not-applied.json','w'), indent=1)
@@ -116,6 +122,6 @@ import collections
 print('packages:', list(packs)); print('applied', len(applied), dict(collections.Counter((a['package'],a['kind']) for a in applied)))
 print('not applied', len(notapplied), dict(collections.Counter(a['why'][:28] for a in notapplied)))
 print('by hand applied', hand, '| by hand not found:', handmiss)
-print('digests', len(dig), '| rows', len(rows))
+print('digests', len(dig), '| rows', len(rows), '| rows fixed by hand', len(rowfixed), '| row fixes that found no place:', rowmiss)
 if not dry:
     for p in PARTS: open(f'{V}/{p}.md','w',encoding='utf8').write(text[p])

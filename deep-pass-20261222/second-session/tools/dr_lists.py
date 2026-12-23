@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Build reading lists of the .obl and Lean files of one Drive archive.
-usage: dr_lists.py KEY <zip title> <note title> <reading folder under scratch>
-Adds the package to bw/dr/plan.json and writes bw/dr/lists/OB-KEY-n.md."""
-import sys, json, collections, os, csv, re
+usage: dr_lists.py KEY <zip title> <note title> <reading folder under scratch> [--unread]
+Adds the package to bw/dr/plan.json and writes bw/dr/lists/OB-KEY-n.md.
+With --unread, a file that already stands on an earlier reading list is left out."""
+import sys, json, collections, os, csv, re, glob
 csv.field_size_limit(10**9)
 S='/tmp/claude-0/s/359679107335/scratchpad'; R='/home/user/obelisk-everything'
 key, zipn, note, folder = sys.argv[1:5]
@@ -12,6 +13,14 @@ for r in csv.DictReader(open(S+'/all_labels.tsv', encoding='utf8'), delimiter='\
 CUST=re.compile(r'(^|/)(receipts/|CUMULATIVE-SOURCE-MAP|SOURCE-MAP-CUSTODY|SHA256SUMS|ALIAS-RECEIPTS|SOURCE-RECEIPTS|COVERAGE\.json|.*RECEIPTS\.csv|FILE-INDEX|.*MANIFEST|.*INDEX\.csv)', re.I)
 M=json.load(open(f'{S}/{folder}/members.json'))
 seen=set(); src=[]; pkg=[]
+ALREADY=set()
+if '--unread' in sys.argv:
+    for f in glob.glob(S+'/bw/dr/lists/*.md'):
+        if os.path.basename(f).startswith(f'OB-{key}-'): continue
+        for line in open(f,encoding='utf8'):
+            mm=re.search(r'label `([^`]+)`', line)
+            if mm: ALREADY.add(mm.group(1))
+skipped=0
 for m in M:
     if m['container']!=zipn: continue
     p=m['path']; ext=os.path.splitext(p)[1].lower()
@@ -19,6 +28,7 @@ for m in M:
     if p.startswith('exact/') or p.startswith('strict/'):
         if ext not in ('.obl','.lean') or m['sha256'] in seen: continue
         seen.add(m['sha256'])
+        if ALREADY and any(l in ALREADY for l in bysha.get(m['sha256'],[])): skipped+=1; continue
         labs=[l for l in bysha.get(m['sha256'],[]) if '!' not in l and os.path.exists(R+'/'+l)]
         labs.sort(key=lambda l:(0 if l.startswith('3-studies/') else 1 if l.startswith('2-core') else 2, len(l)))
         lab=labs[0] if labs else None
@@ -50,3 +60,4 @@ for i,l in enumerate(lists,1):
 json.dump(plan, open(S+'/bw/dr/plan.json','w'), indent=1)
 print(key, 'unique exact .obl/.lean:', len(src), '| lists:', [(x['id'], x['files'], x['kb'], x['studies']) for x in plan[key]['lists']], '| package files:', len(pkg))
 print('not in the collection by checksum among these:', sum(1 for s in src if s['label'].startswith('drive-live')))
+if '--unread' in sys.argv: print('left out, already on an earlier reading list:', skipped)
