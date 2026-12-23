@@ -97,3 +97,9 @@ All numbers above are about the repo. Until 22:50 UTC neither the measurements n
 - The recovery now counts 121 open gaps in the overnight sessions. The repo copy says 177 of 891.
 - The newest material is the set of overnight sessions of 2026-12-21, rebuilt from phone recordings. The 99 source reports of that set were read again in full by this session, with the question of what they say the algorithm is.
 
+## Update, 2026-12-23 01:30 UTC
+
+- The live Drive folder was listed three more times. Nine more files and eight parts of the version 11 archive are there and not in the repo: `drive-live-20261223/`.
+- A script searched 48,058 different file contents for the name "Obelisk algorithm", with every file inside the zips and the text of 309 PDFs: `coverage/NAME-SEARCH.md`. Images were not searched.
+- The register of the language (`1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/`, D1 to D7 and F1 to F22) was read in full, first-hand, for the part "A joined reading" of the account.
+

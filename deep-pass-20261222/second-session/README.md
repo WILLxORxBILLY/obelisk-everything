@@ -8,7 +8,10 @@ Billy pointed this session at the running deep-pass session (branch `claude/mode
 
 | File | What it is |
 |---|---|
-| `ALGORITHM-LATEST-FIRST.md` | What the record says the Obelisk algorithm is, newest first, with a source for every statement. Version 2: corrected after a second check |
+| `ALGORITHM-LATEST-FIRST.md` | What the record says the Obelisk algorithm is, newest first, with a source for every statement. Version 3: it now has a position, "A joined reading", after the summary |
+| `review/joined-reading/` | How that position was built and tested: a first draft of ten claims, two independent builds, five refuters, one critic, three fact-checkers |
+| `drive-live-20261223/` | Nine more files and eight parts of a large archive that reached the live Drive after the first check. What is in them |
+| `coverage/NAME-SEARCH.md` | A search of every file for the name "Obelisk algorithm". It starts on 2026-12-12 |
 | `review/are-you-sure/` | The second check. Billy asked "You sure?". Three more agents tried to disprove the summary and version 1 of the account. No wrong quote or date. Ten statements overstated, twelve short of context, one wrong. |
 | `overnight-sessions/` | A second read of the newest material: the 99 source reports of the overnight sessions of 2026-12-21. 13 readers, 677 checked claims. No report defines the algorithm or lists its steps |
 | `drive-live-20261222/` | The first check against the live Google Drive folder. Seven files are there and not in the repo. What is in them, and what they change |
@@ -29,6 +32,7 @@ Billy pointed this session at the running deep-pass session (branch `claude/mode
 | Part | Folder | Work | Check |
 |---|---|---|---|
 | The account | `ALGORITHM-LATEST-FIRST.md`, `review/account-sections/` | Seven sections by seven writers, and a top part by the orchestrating agent | A second agent fact-checked each section sentence by sentence. A third applied the corrections. A script checked every id and quote. The top part had the script check only. |
+| The joined reading | `review/joined-reading/` | The orchestrating agent read the register in full and wrote ten claims. Two agents built their own statements without the claims. Five tried to refute the claims. One critic compared the results. | 478 evidence quotes, all script-checked. Three more agents then tested the final text sentence by sentence (133 sentences, 47 faults, all corrected). |
 | The second check | `review/are-you-sure/` | Three agents tried to disprove the account's top part and this session's summary, each from the source files | 78 new evidence quotes, all script-checked. The corrections are in version 2 of the account. |
 | The overnight sessions | `overnight-sessions/` | Thirteen readers read the 99 source reports in full. One agent wrote the section of the account from their reports. | 677 quotes script-checked. The section passed the id and quote check. Nobody checked the readers' choice of what to report. |
 | The live Drive | `drive-live-20261222/` | The live folder was listed and seven new files were downloaded to a scratch folder. Four readers read the 583 KB of text that the repo does not have. | 140 quotes script-checked. Each file inside was compared with the repo by checksum. |
@@ -46,6 +50,8 @@ Billy pointed this session at the running deep-pass session (branch `claude/mode
 
 - The first session had 341 of 477 packs read when this session copied its claims (commit `96ba1cf1`). Later claims are not in the sweep.
 - Until 2026-12-22, 22:50 UTC this session worked from the copy of the Drive folder in the repo and not from the live Drive. The live folder has been checked once since then.
-- Version 1 of the account stated some points too flatly. See the part "What the second check changed" of the account.
+- Version 1 of the account stated some points too flatly. See the parts "What the second check changed" and "What the third pass changed" of the account.
+- The live Drive folder changes by the minute. The last listing here was on 2026-12-23 at 01:25 UTC.
+- "A joined reading" is a position of this session. It is not a statement by Billy and not a finding of the record.
 - The account is checked against the claims and files that are cited. It can still be wrong where a reader chose badly what to report.
 - The screen-recording frames, most Lean proof bodies, the binaries and the raw data files were not read by anyone.

@@ -9,5 +9,8 @@ for p in sys.argv[1:]:
         e = json.loads(l); i = e.get('id')
         if not i: continue
         E[i] = dict(src=src, quote=e.get('quote'), file=e.get('file'), line=e.get('line'), date=e.get('date'), speaker=e.get('speaker'), claim=e.get('claim'), topic=e.get('topic')); n += 1
-json.dump(E, open(S + '/bw/d/evidence.json', 'w'), ensure_ascii=False)
+import os
+tmp = S + '/bw/d/evidence.json.tmp'
+json.dump(E, open(tmp, 'w'), ensure_ascii=False)
+os.replace(tmp, S + '/bw/d/evidence.json')
 print('added or replaced', n, '| index size', len(E))

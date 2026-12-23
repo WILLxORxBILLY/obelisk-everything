@@ -1,0 +1,402 @@
+[
+ {
+  "part": "S0b-joined.md, subsections 3 (\"What it is asked about\"), 4 (\"The way of work\") and 5 (\"Where it starts: two roots that are not shown to be one\")",
+  "sentences_checked": 33,
+  "problems": [
+   {
+    "where": "3, bullet 2, sentence 1",
+    "sentence": "The newest saved session shows a run.",
+    "kind": "says more than the source",
+    "problem": "Two faults. (a) The source shows an AI answer that says it ran the algorithm ('I ran the actual Obelisk algorithm... The proof uses the existing .obl evaluator, the original Obelisk Core binary, the local Obelisk compiler and Lean 4.36'). Nothing was rerun, so 'shows a run' states the AI's claim as a fact of the record. (b) 'Newest' has no limit. This session ends 2026-12-21 00:40 UTC. Subsection 4 itself cites later work ('the overnight sessions', screen clock 7:43 AM), and subsection 6 cites texts of 2026-12-22 and 23. It is the newest session saved as a full dated transcript (the 186 sessions/*.js files end by 2026-12-20 18:48 UTC), not the newest session in the collection.",
+    "fix": "The newest session saved in full (conversation/main.md, ends 2026-12-21 00:40 UTC) holds an AI answer that says it ran the algorithm. Nobody has rerun it. [W5-s12-e2, MAIN-10]",
+    "source": "1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md lines 2550-2566 and message headers at 3274-3280"
+   },
+   {
+    "where": "3, bullet 2, sentence 4",
+    "sentence": "Its method was \"Use F12, F15 and F16.\" [MAIN-01]",
+    "kind": "says more than the source",
+    "problem": "The line stands under the heading 'II. What exactly must be proved?'. It sets up the statement to be proved (cases X, record R, outcome q, existence and preservation). The proof that follows uses induction on the grammar, Lean, the Core binary and a native counterexample (sections III to XIII). 'Its method' makes one set-up line the whole method.",
+    "fix": "It set up what must be proved with \"Use F12, F15 and F16.\" [MAIN-01]",
+    "source": "1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md lines 2607-2647"
+   },
+   {
+    "where": "4, bullet 1, sentence 2",
+    "sentence": "The AI answer of 2026-12-18 has it as six steps [W1-s02-e1].",
+    "kind": "unclear wording",
+    "problem": "There are several AI answers of 2026-12-18 in this section (this one at 19:23 UTC in another session; the M05 answer at 20:05 and the D1 to D7 answer at 20:38 in session 01a288cc). 'The AI answer' does not say which. Also the source does not call the six steps a way of work. It says 'The entire algorithm follows.' and derives them from the recovery theorem. The list has no step for stripping what is supplied.",
+    "fix": "An AI answer of 2026-12-18, 19:23 UTC, gives six steps and calls them \"The entire algorithm\" [W1-s02-e1].",
+    "source": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/28 lines 10621 (header 28.2.815, role A) and 10702-10711"
+   },
+   {
+    "where": "4, bullet 1, sentence 3",
+    "sentence": "The newest list is from the overnight sessions (Beal, screen clock 7:43 AM): \"existing definition, constituent expressions, dependency edges, supplied assumptions, retained record, query, force judgment, counterexample, minimum repair, verification\" [R3-newest-057].",
+    "kind": "missing limit",
+    "problem": "Three limits are missing. (a) The quoted words are not the AI's own words. The file is a recovery session's reading of screen-recording frames ('This is a reading of the visible native answer'). Line 248 is outside the block quotes: it is the reader's summary of a table, headed 'Required information table'. (b) The file gives no calendar date and says 'The precise timezone of each UI footer is not inferred'. The date 2026-12-21 is only in the evidence label, so 'newest' rests on that. (c) The source calls it a table of required information under 'The discipline I will apply going forward', not a list of steps.",
+    "fix": "The latest one found is in a recovered reading of a screen recording (Beal thread, screen clock 7:43 AM, no date or time zone in the file). The reader sums up a \"Required information table\" under \"The discipline I will apply going forward\": \"existing definition, constituent expressions, dependency edges, supplied assumptions, retained record, query, force judgment, counterexample, minimum repair, verification\" [R3-newest-057]. These are the reader's words, not the AI's.",
+    "source": "/tmp/claude-0/s/359679107335/scratchpad/scan/5-conversations/x/00003/10-sprint30f/Beal-late-F18-chronology.md lines 3, 246-256 (label 5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!10-sprint30f/Beal-late-F18-chronology.md)"
+   },
+   {
+    "where": "4, bullet 3, sentence 1",
+    "sentence": "The standing order asks for more than the judgment gives: \"FORCIBLY USE OBELISK ALGORITHM TO DERIVE NEW MATHS OR INVARIANTS ETC, ELSE REDUCE OR FALSIFY OR GENERALIZE OR UNIFY.\" [c11-032]",
+    "kind": "wrong date, speaker or label",
+    "problem": "No speaker and no date, where the other quotes in this section have both. The source is one user message (role U, message 17.1.43863, 2026-12-20 01:56 UTC). 'Standing' is fair: the order recurs in many user messages, and this exact wording, with 'OR INVARIANTS ETC', is one of several wordings. The sentence should say so.",
+    "fix": "The user side repeats one order in many messages. One wording (2026-12-20, 01:56 UTC) asks for more than the judgment gives: \"FORCIBLY USE OBELISK ALGORITHM TO DERIVE NEW MATHS OR INVARIANTS ETC, ELSE REDUCE OR FALSIFY OR GENERALIZE OR UNIFY.\" [c11-032]",
+    "source": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/GrandRead/history/17 line 10130"
+   },
+   {
+    "where": "4, bullet 4, sentence 3",
+    "sentence": "So a person with an AI session is already one expression.",
+    "kind": "says more than the source",
+    "problem": "The user message is a question on a selected passage ('Activation. Who can accept an obligation and authorize autonomous work?'): 'When was this ever not a single launch of an expression i.e. an LLM session i.e. an agent i.e. human LLM both whatever it's all treated as a sovereign unit unto itself'. The plain reading 'a human and an LLM together are one expression' is the AI's, in its answer one minute later (table row 'Human–LLM combination operating as one unit | Expression'). The draft gives it as following from the user's words alone.",
+    "fix": "The AI answer (23:42 UTC) read this as: a human and an LLM that work as one unit are one expression [R3-newest-014; the AI table at main.md line 1826 has no evidence id yet].",
+    "source": "1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md lines 1790-1828"
+   },
+   {
+    "where": "4, bullet 4, sentence 4",
+    "sentence": "\"That alone does not select the next operation.\" [R1-register-045]",
+    "kind": "wrong date, speaker or label",
+    "problem": "No speaker label. The quote follows a line marked 'User-typed, 2026-12-20', so it reads as the user's. It is from EDITIONS.md, the AI-written guide to the studies ('The unit of participation is settled for this design. That alone does not select the next operation.').",
+    "fix": "The AI-written guide to the studies (EDITIONS.md, 2026-12-20) adds: \"That alone does not select the next operation.\" [R1-register-045]",
+    "source": "1-obl-language/20261222-repo-obelisk-obl-foundations/EDITIONS.md line 27"
+   },
+   {
+    "where": "5, bullet 1, heading",
+    "sentence": "Binary x sign (2026-12-12 and 13).",
+    "kind": "wrong date, speaker or label",
+    "problem": "The three cited items are all the Core package, dated 2026-12-13 (zip member times 12:18 to 13:57 on Dec 13). None gives 2026-12-12. The only Dec 12 item in this subsection is the 'ternary port axiom' of M05-02, which the draft counts as a different candidate. The user statement 'the axiom is the algebra. y = binary x sign' is quoted in PROVENANCE.md without a date; other evidence rows give it as 'date unknown' or 2026-12-11.",
+    "fix": "Binary x sign (the Core package, 2026-12-13; the user statement it cites has no date there).",
+    "source": "3-studies/apps-and-tools/earlier/obelisk-core/README.md line 3; PROVENANCE.md line 3; member dates in 3-studies/apps-and-tools/earlier/Obelisk-Core-1.0.0-arm64.zip"
+   },
+   {
+    "where": "5, bullet 1, sentence 4",
+    "sentence": "In it AND is a theorem, `crossing_eq_and` [R4-history-046].",
+    "kind": "missing limit",
+    "problem": "The theorem is true as stated, but `crossing` is defined with moves applied only if an input bit is set ('if x then exchange ...', 'if z then conditional ...'). So the control by an input bit is built into the definition. Set beside the next bullet ('It needs ... a controlled operation'), the sentence reads as if the first root gets AND with no such step. The register's F9 lists this same theorem as its prior evidence.",
+    "fix": "In it `crossing_eq_and` proves that the crossing equals AND. The crossing is defined with moves that are applied only when an input bit is set [R4-history-046].",
+    "source": "3-studies/apps-and-tools/earlier/obelisk-core/proofs/BinarySign.lean lines 5-22; 1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F9/status.yaml"
+   },
+   {
+    "where": "5, bullet 2, sentence 2",
+    "sentence": "This root drops the sign.",
+    "kind": "not supported by the cited evidence",
+    "problem": "No evidence is cited for this sentence. D2 supports 'no phase and no order' (XOR, commutative, GF(2)). But the register's F17 states its result for 'the signed Boolean calculus with constants', and F8 and F9 mention phase and a commutation sign as background. The word 'drops' comes from the AI remark cited in bullet 3, which is about signed return counts. As a flat fact about the register it says more than the register does.",
+    "fix": "Its one constructor is XOR, with no phase and no order of factors [REG-D2]. F17 still names \"the signed Boolean calculus with constants\" [R2-code-033 is in the same file].",
+    "source": "1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D2/text.md lines 9-14; F17/text.md line 2; F8/text.md line 27"
+   },
+   {
+    "where": "5, bullet 2, sentence 3",
+    "sentence": "It needs two more assumptions: a constant 1 [R2-code-033], and a controlled operation to get AND from the crossing: \"That is a controlled operation, not a consequence of F1–F8.\" [R4-history-043]",
+    "kind": "missing limit",
+    "problem": "(a) The sentence does not say what the assumptions are needed for. In the register they are needed for Boolean completeness and for 'determination iff finite derivability' (F17: 'So \"with constants\" is a load-bearing assumption'), not for the root as such. F9 also says the constant is 'Locally supplied by F5's both on a frame; globally still an assumption'. (b) F9 does not speak of a 'crossing'. It gets the product from the pairing of two transverse axes, B(pA, qZ) = pq; the controlled operation is 'scaling an axis by an input-dependent bit'. 'Crossing' is Core's word.",
+    "fix": "To be Boolean complete it needs two more assumptions: a constant 1 (given locally by a frame, assumed globally) [R2-code-033], and a controlled operation to get the product from the pairing of two axes: \"That is a controlled operation, not a consequence of F1–F8.\" [R4-history-043]",
+    "source": "1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F17/text.md line 12; F9/text.md lines 6, 17, 24-26"
+   },
+   {
+    "where": "5, bullet 3, sentence 2",
+    "sentence": "The AI that kept the register wrote: \"the signed calculus carries trace information that the GF(2) profile drops\" [R4-history-036].",
+    "kind": "quote out of context",
+    "problem": "Speaker and date are right (AI 'Optimus', 2026-12-18 22:30 UTC, the session that built the spec). But in context 'signed' means 'signed return counts' in a PDF summary of the Dec 13 to 18 sessions that the user had just attached: 's and bbs give the same query under ⊕, but their signed counts differ (1 vs 9)'. The AI offers it as 'a concrete candidate for where memory lives'. It does not name Core or binary x sign, and it does not say the two roots differ. Under this heading the quote reads as a statement about the two roots.",
+    "fix": "The AI that kept the register wrote, of the signed return counts in a summary PDF of the earlier sessions: \"the signed calculus carries trace information that the GF(2) profile drops\" [R4-history-036]. It did not name Core.",
+    "source": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/GrandRead/history/P17 lines 1890-1945"
+   },
+   {
+    "where": "5, bullet 3, sentence 3",
+    "sentence": "An AI answer of the same evening names a third candidate, a \"ternary port axiom\" of 2026-12-12, and says that the reductions are not shown to be the same [M05-02].",
+    "kind": "says more than the source",
+    "problem": "The source compares two things only: 'The December 12 ternary port axiom is also a genuine competing reduction. We have not established that its entire expressive content and the recursive binary comparison construction are mutually derivable.' It does not mention binary x sign, so 'third' is the draft's count and 'the reductions' reads as all three. Also this answer is in the same session as the D1 to D7 answer, 33 minutes before it (20:05 UTC, which is early afternoon in US Central time), so it is not a later word and 'evening' is loose.",
+    "fix": "An AI answer 33 minutes earlier in the same session (20:05 UTC) names another candidate, \"The December 12 ternary port axiom\", and says it and the recursive binary comparison construction are not shown to be derivable from each other [M05-02]. It does not mention binary x sign.",
+    "source": "/tmp/claude-0/s/359679107335/scratchpad/drive-new-20261223/x/Codex-Obelisk-premidnight-proof-antecedents-20261222/evidence/messages/M05-71fc1c2fda4d.md (whole file; receipt in MESSAGE-RECEIPTS.csv row M05: thread 01a288cc, role A, 2026-12-18T20:05:22Z); 7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a288cc-d32f-75f3-a792-fdf4486cb123.js rows 25 and 27"
+   }
+  ],
+  "holds": "I printed all 27 cited evidence items and read each source around the cited line. These hold as written: the F12 formulation and both F12 quotes; the user request of 2026-12-20 23:59 UTC, the AI's \"I ran the actual Obelisk algorithm\" of 2026-12-21 00:11 UTC and the next user request at 00:27 UTC (speaker and order right); the CANON.md heading, its four questions, what question 1 asks and where the collision pair sits; the six-step text and its time and role; Core's first line, the phase and order of factors in BinarySign.lean and the Core date of 2026-12-13; the register items D1, D2, D5, F2, F9 and F17 quotes; and the \"Universal equivalence ... remains unproved\" line in the AI answer of 2026-12-18 20:38 UTC, which is the answer the D1 to D7 text follows. The position sentences (\"These lists do not map one to one to the rule\", \"The judgment decides, shows a pair and sizes a repair\", \"To find new results is the work of the session that uses it\") are worded as the reading's own and do not pose as record.",
+  "not_checked": "I ran no program, proof or Lean file, so every \"verified\", \"proved\" and \"I ran\" in the sources is still only a claim. I did not check the calendar date 2026-12-21 of the Beal screen recording (the file has none; it is only in the evidence label), nor the date of CANON.md (the evidence says undated; it links a ledger named dec17), nor the 19:23:38 UTC time of the six-step answer beyond its message number and role. Whether the two user requests in main.md and the repeated order were typed or pasted I judged from style and the \"Request\"/\"U\" marks only. I did not check subsections 1, 2, 6, 7, 8 or the opening, beyond reading them once; the phrases \"newest saved statement\" and \"last saved answer\" there have the same missing limit as \"newest saved session\" in subsection 3."
+ },
+ {
+  "part": "S0b-joined.md: opening paragraph, \"The position in short\", subsection 1 (\"One relation, read two ways\") and subsection 2 (\"What it gives\")",
+  "sentences_checked": 54,
+  "problems": [
+   {
+    "where": "Subsection 1, last bullet",
+    "sentence": "The judgment stands outside the language: \"This is a _judgement_, not an expression.\" [REG-D4k]",
+    "kind": "quote out of context",
+    "problem": "The next sentence in D4 says the opposite of \"outside the language\": \"The language now has two layers: queries (D1–D3) and the preservation check over them.\" D7, headed \"The resulting language\", lists the grammar \"and one external judgment\", and explains external as: it judges programs, is not itself a query, and cannot appear inside q. So the judgment is outside the expressions (queries), but it is a layer of the language.",
+    "fix": "The judgment is not an expression of the language. The register makes it a second layer over the queries: \"This is a _judgement_, not an expression.\" [REG-D4k] D7 calls it \"_external_\": it judges programs and cannot appear inside a query [R5-rival-017].",
+    "source": "1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D4/text.md:13; sources/spec/D7/text.md:11 and :22"
+   },
+   {
+    "where": "Subsection 2, fourth bullet (futures)",
+    "sentence": "This part needs steps that the language does not give yet: \"State, Memory and Reuse speak of traces, futures and successors. No construct yet supplies steps or traces.\" [R1-register-002]",
+    "kind": "quote out of context",
+    "problem": "The quote is D4's open item O4.3. A later register item answers it: F20 says traces are the free monoid over admitted actions and \"This supplies the successor structure that O4.3 asked for\". F21 adds \"Every construct in the D4 table is now derived.\" What the register still leaves open at that point is which actions may extend a trace (A1), which one is enacted (A2), and where the observation map `view` comes from. The sentence presents the older note as the present state of the register.",
+    "fix": "D4 noted that no construct supplied steps or traces [R1-register-002]. F20 then gives traces as lists of admitted actions and says this is what D4 asked for. It leaves open which actions are admitted and which one happens: \"Still open: **which** actions may extend h\" [B1-base-and-code-011]. Where `view` comes from is open too [R1-register-038].",
+    "source": "sources/spec/D4/text.md:36; sources/spec/F20/text.md:4 and :8; sources/spec/F21/text.md:15 and :18"
+   },
+   {
+    "where": "Subsection 2, last bullet",
+    "sentence": "The newest saved statement names these outputs: \"The Obelisk algorithm can recover it, establish the minimum record required to preserve it, and certify precisely when the expressions genuinely permit more than one direction.\" [MAIN-11]",
+    "kind": "says more than the source",
+    "problem": "Three faults. (1) Scope: \"it\" is the direction of interaction between two expressions in one implemented model (the sentence before is \"The direction is already there whenever the relevant asymmetry is already there.\"); it is not a general list of what the algorithm gives. (2) \"these outputs\" does not match the bullets above: the sentence names recovery, a minimum record (which this section itself says is not the repair) and a certificate that more than one direction is permitted; it does not name the repair or the futures. (3) Label: it is an AI answer of 2026-12-21 00:40 UTC, the last answer of the saved main session. The same draft calls texts of 2026-12-22 and 2026-12-23 \"the two newest texts\", so \"newest saved statement\" is wrong, and the speaker is not named.",
+    "fix": "The last answer of the saved main session (AI, 2026-12-21 00:40 UTC) names three outputs for one question, the direction between two expressions: \"The Obelisk algorithm can recover it, establish the minimum record required to preserve it, and certify precisely when the expressions genuinely permit more than one direction.\" [MAIN-11] That sentence does not name the repair or the futures.",
+    "source": "1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md:3276 (request), :3280 (answer header), :3982 to :3984"
+   },
+   {
+    "where": "Subsection 1, third bullet",
+    "sentence": "From 2026-12-20 the texts state force first: \"In ordinary English, a record preserves a question exactly when every attainable record value forces an answer to that question.\" [R5-rival-027]",
+    "kind": "says more than the source",
+    "problem": "One AI answer (2026-12-20 23:17 UTC) is cited for a claim about \"the texts\" from that date on, and the speaker is not named. A second AI text of the same date does define recovery from force (obl-unified/Read.md line 119, R3-newest-031), so the claim can stand for AI texts if both are cited. I found no user-side text that states preservation through force. The overnight line \"The force logic comes first\" (R5-rival-053) means before the vocabulary of the language, not before preservation, so it should not be used here.",
+    "fix": "From 2026-12-20 AI texts state force first and preservation through it: \"In ordinary English, a record preserves a question exactly when every attainable record value forces an answer to that question.\" [R5-rival-027, R3-newest-031]",
+    "source": "conversation/implementation.md:1502 (answer header 23:17:59 UTC) and :1686; obl-unified/Read.md:119; Codex-Obelisk-recovery-MASTER-20261222.zip!06-sprint30b/Native-rate-Fork-boundaries.md:272 to :276"
+   },
+   {
+    "where": "Opening paragraph",
+    "sentence": "The three independent readings agree on the frame below.",
+    "kind": "says more than the source",
+    "problem": "The critic file says the skeleton stands and both blind builders reach it: one relation read at all record values (recovery) or at one (force), a colliding pair, the same test on futures, execution and selection outside. But the frame below is headed \"force logic and the way of work that uses it\". Neither builder names it so: B1 says \"one exact check on a finite list of cases, plus the repair\", B2 says \"a test, and a loop built on that test\", and both list force as one part. The thesis itself (T5) had force logic as one use, and the critic marks that as refuted. The name for the whole comes from refuter R5. The critic also lists five points where the builders differ.",
+    "fix": "The three readings agree on the skeleton: one relation read at all record values or at one, a colliding pair when it fails, the same test on futures, and choice left outside. The name \"force logic\" for the whole comes from a refuter, not from the three readings [R5-rival-019].",
+    "source": "/tmp/claude-0/s/359679107335/scratchpad/bw/j/CRITIC.md:7, :29 to :33; bw/j/B1-base-and-code.md:7; bw/j/B2-history-and-newest.md:3; bw/j/THESIS.md (T5); bw/j/R5-rival.md:5 to :9"
+   },
+   {
+    "where": "Opening paragraph",
+    "sentence": "The files are in `review/joined-reading/`.",
+    "kind": "not supported by the cited evidence",
+    "problem": "No folder named joined-reading exists in the collection at the time of this check. `deep-pass-20261222/second-session/review/` exists but has no such subfolder. The thesis, the two builder reports, the five refuter reports and the critic file are only in the session work folder /tmp/claude-0/s/359679107335/scratchpad/bw/j/.",
+    "fix": "Copy the files of bw/j/ to `deep-pass-20261222/second-session/review/joined-reading/` before this text goes out, and give that full path. Until then write: \"The files are in the session's work folder and are not yet in the collection.\"",
+    "source": "/home/user/obelisk-everything/deep-pass-20261222/second-session/review/ (listing); /tmp/claude-0/s/359679107335/scratchpad/bw/j/ (listing)"
+   },
+   {
+    "where": "Opening paragraph",
+    "sentence": "Five agents tried to refute the claims, each from one kind of source.",
+    "kind": "says more than the source",
+    "problem": "Four refuters had one kind of source each (register, code, newest texts, history). The fifth, R5, did not: its report is headed \"the thesis against three rival readings\" and draws on register, dictionary, sessions and overnight texts.",
+    "fix": "Five agents tried to refute the claims: four each from one kind of source (the register, the code, the newest texts, the history) and one from rival readings.",
+    "source": "/tmp/claude-0/s/359679107335/scratchpad/bw/j/R5-rival.md:1 to :21; R1-register.md:1; R2-code.md:1; R3-newest.md:1; R4-history.md:1"
+   },
+   {
+    "where": "The position in short",
+    "sentence": "Read at all record values, it is recovery, the test that the first texts under the name describe.",
+    "kind": "missing limit",
+    "problem": "This is a claim about the record inside the position paragraph, with no evidence and without the limit that section 7 gives: the first texts that define the name as this test are AI texts (2026-12-13 01:08 UTC and 14:08 UTC). The first dated user-typed message under the name (2026-12-13 01:08 UTC) orders its use \"as a verifier\" and does not say what it is; later that day user-typed messages point at binary x sign and at the force procedure. The 2026-12-12 glossary entry has no speaker label.",
+    "fix": "Read at all record values, it is recovery. The first texts that define the name describe this test, and they are AI texts (see 7) [R5-rival-010, R4-history-001].",
+    "source": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/GrandRead/history/29:21 and :23; Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js rows at lines 146, 6373, 7461 (read through e_show records R4-history-001, R5-rival-005, K-003, c10-006)"
+   },
+   {
+    "where": "The position in short",
+    "sentence": "No program runs it by itself.",
+    "kind": "missing limit",
+    "problem": "A flat claim about the record with no evidence in this section. The evidence that exists is narrower: Core runs the listed steps once (Compiler.swift), the .obl engine evaluates each judgment once in file order (engine.rs), the expression runtime has no scheduler. Nobody ran anything, the source of the overnight adapter is not in the collection, and one study program does choose the next question from a menu of four (R2-code-041).",
+    "fix": "No program read in the collection runs it by itself [X-code-core-022, X-code-obl-029, R2-code-039]. One study program picks the next question from a menu of four [R2-code-041].",
+    "source": "3-studies/apps-and-tools/earlier/obelisk-core/Sources/Compiler.swift:133 to :140; e_show records X-code-obl-029 (fundamental-9d56c052/rust/src/engine.rs:3627), R2-code-039, R2-code-041, R2-code-049; /tmp/claude-0/s/359679107335/scratchpad/bw/j/R2-code.md:15"
+   },
+   {
+    "where": "Subsection 1, fourth bullet",
+    "sentence": "On 2026-12-20 a user-typed message did not accept an account of `.obl` without it: \"DO YOU EVEN LAY OUT . OBL AND HOW IT WORKS WITHOUT THESE FORCE LOGIC DEFINITIONS AND EVERYTHING IN THE FIRST\" [R5-rival-025].",
+    "kind": "quote out of context",
+    "problem": "The quote is cut after the first word of the question (\"HOW ...\") and before its end (\"... PLACE? PLEASE HELP ME UNDERSTAND\"). As cut it reads as a yes/no question and stops in mid phrase. The message is a comment on the selected passage \"The entire 32-word language is now included\" and asks how .obl can be laid out at all without the force logic definitions. \"did not accept\" is a reading of that question; it is the AI answer that treats it as a correction.",
+    "fix": "On 2026-12-20 a user-typed comment on the AI's 32-word account asked how `.obl` can be laid out at all without it: \"LAY OUT . OBL AND HOW IT WORKS WITHOUT THESE FORCE LOGIC DEFINITIONS\" [R5-rival-025]. The AI took it as a correction:",
+    "source": "conversation/implementation.md:1500 to :1508"
+   },
+   {
+    "where": "Subsection 1, fourth bullet",
+    "sentence": "\"Force logic\" is the name of the whole layer of judgment, not of one use.",
+    "kind": "missing limit",
+    "problem": "True of the register: layer 05-force holds F15, F16 and F17 and its heading is \"OBELISK — V. Force logic\". But the cited record R5-rival-019 quotes ORDER.tsv, which shows only \"05-force\"; the name is in `_layers/05-force.preamble.md` line 1. And the AI answer of 2026-12-20 that the same bullet goes on to quote does not use the name that way: its table lists \"Force Logic\" and \"Preservation\" as two separate layers. The sentence is general, so it needs \"in the register\" and that limit.",
+    "fix": "In the register, \"Force logic\" is the name of the whole layer of judgment, not of one use: the layer headed \"V. Force logic\" holds the rule (F15), force (F16) and derivability (F17) [R5-rival-019]. The AI answer of 2026-12-20 quoted below still lists Force Logic and Preservation as two layers (implementation.md lines 1532 and 1533; no evidence record yet).",
+    "source": "sources/spec/ORDER.tsv:23 to :25; sources/spec/_layers/05-force.preamble.md:1; conversation/implementation.md:1528 to :1539"
+   },
+   {
+    "where": "Subsection 1, first bullet",
+    "sentence": "Its theorem is `recovery_iff_constant_on_fibres` [LEAN-01].",
+    "kind": "says more than the source",
+    "problem": "The Lean file is in the older obelisk-v7 core (\"Carried into v6 from obelisk-v5\"), not in the register. The register's own status files for D4 and F15 list the theorem only under `prior_evidence`, with `lean: []` and `status: supplied`. \"Its theorem\" reads as if the register item were proved by it. The statement of the theorem does match the rule.",
+    "fix": "The Lean theorem `recovery_iff_constant_on_fibres` states the same test [LEAN-01]. The register's status files list it as prior evidence for D4 and F15; the items have no Lean file of their own [R1-register-018].",
+    "source": "sources/obelisk-v7/core/Obelisk/Recovery.lean:2 and :7 to :9; sources/spec/D4/status.yaml:8; sources/spec/F15/status.yaml (lean: [], prior_evidence)"
+   },
+   {
+    "where": "Subsection 2, first bullet",
+    "sentence": "If the record is enough: a decoder [LEAN-01].",
+    "kind": "says more than the source",
+    "problem": "The cited theorem proves that a decoder exists, only on record values that can occur, and by a choice argument (Classical.choose); it does not produce one. That a decoder is actually given is shown by the code, not by this theorem (Core's `protection` returns a `decoder` field).",
+    "fix": "If the record is enough: a decoder exists for the record values that occur [LEAN-01]. Core's finite check returns one [R2-code-010].",
+    "source": "sources/obelisk-v7/core/Obelisk/Recovery.lean:6 to :17; 3-studies/apps-and-tools/earlier/obelisk-core/Sources/Finite.swift:188 to :191"
+   },
+   {
+    "where": "Subsection 2, third bullet (repair)",
+    "sentence": "Core and obelisk-local still compute a repair, each in its own way [R2-code-010, R2-code-044].",
+    "kind": "wrong date, speaker or label",
+    "problem": "\"still\" places the two programs after the rollback of F24 (2026-12-18). The evidence dates Core's code 2026-12-13, five days before F24 was written and withdrawn, and gives no date for obelisk-local 1.6.0. Both are filed under `apps-and-tools/earlier`. What the code does is described correctly: Core keeps the record and adds the fewest offered probes; obelisk-local returns the largest number of different answers in one record class and its bit count, which is the F24 formula.",
+    "fix": "Core (code dated 2026-12-13, before F24) and obelisk-local (version 1.6.0, undated) each compute a repair, in different ways [R2-code-010, R2-code-044].",
+    "source": "3-studies/apps-and-tools/earlier/obelisk-core/Sources/Finite.swift:156 to :192; 3-studies/apps-and-tools/earlier/obelisk-local/src/obelisk_local/recovery.py:63 to :88; obelisk-local/pyproject.toml:7"
+   },
+   {
+    "where": "Subsection 1, second bullet",
+    "sentence": "The outcomes are infeasible, forced false, forced true and undetermined.",
+    "kind": "missing limit",
+    "problem": "No evidence id on this sentence, and F16 gives these four only for a yes/no question. For other answer types F16 says the status is any subset of the answers. Small, but the position paragraph speaks of questions in general.",
+    "fix": "For a yes/no question the outcomes are infeasible, forced false, forced true and undetermined [REG-F16b].",
+    "source": "sources/spec/F16/text.md:6 to :11 and :19"
+   }
+  ],
+  "holds": "I read the whole section, printed every evidence record cited in the opening, the short position and subsections 1 and 2, and opened each source around the cited line: register items D4, D7, F15, F16, F17, F20, F21, F22, ORDER.tsv, the layer headings, the status files and the F23/F24 archive; Recovery.lean; Core's Finite.swift and obelisk-local's recovery.py; the 2026-12-20 implementation fork (lines 1494 to 1700) and the end of the main session; and the session's own thesis, builder, refuter and critic files. These hold as written: the two D4 quotes and \"The central semantic judgment\"; force as preservation at one record value and \"unknown\" as a fact about the checker; the layer 05-force holding F15, F16, F17 under the heading \"V. Force logic\"; the date, speaker and wording of the AI answer of 2026-12-20 23:17 UTC; one grouping pass to decide and up to 2^|S| products to write the formula (F17); the collision pair; the repair only in F24 and the rollback on 2026-12-18; that register minimality is the answer's own partition and not the repair; a trace as a question about its continuations and state as traces with the same futures; ten claims, two builders, five refuters, one critic, ten listed changes, and that no report says anything was run. Fifteen sentences have faults, listed above; the most serious are two register quotes whose context says something else (D4k and O4.3) and the MAIN-11 sentence.",
+  "not_checked": "Subsections 3 to 8 and \"What would change this position\" were read once but not checked. I did not recheck that quotes match their sources word for word (a script did that). I could not verify from the files that the orchestrating agent read the register \"in full\" or that the two builders did not see the claims; the builder reports contain no claim numbers, which is consistent with it. The session rows behind R4-history-001, R5-rival-005, K-003, c10-006 and CRITIC-008 (the 2026-12-13 Observatory session file) and the engine.rs, Runtime.md and Protocol.md lines behind X-code-obl-029, R2-code-039 and R2-code-041 were read through their evidence records only, not opened in the source. The date of obelisk-local 1.6.0 was not established. For the fix on \"force first\" I opened obl-unified/Read.md and the overnight file, but I did not search the whole collection for user-side texts that state preservation through force. Nothing was run from the collection. No new memory-worthy facts beyond what is in the problems list; one thing the main session may want to keep: the joined-reading work files live only in the scratchpad folder bw/j/ and are not yet copied into the repository (seen by listing both folders)."
+ },
+ {
+  "part": "S0b-joined.md, subsections 6, 7, 8 and \"What would change this position\"",
+  "sentences_checked": 46,
+  "problems": [
+   {
+    "where": "7, bullet 1, sentence 3",
+    "sentence": "No user message found defines it (keyword search of 2,704 records from 2026-12-12 on).",
+    "kind": "not supported by the cited evidence",
+    "problem": "The evidence index holds user-typed messages of 2026-12-13 that say what the algorithm is: \"And by that I mean the core logic. The singular axiom from which it has all propagated.\" [R5-rival-003, 17:25 UTC], the order to compile it \"from binary × sign\" [R5-rival-005], and that the algorithm \"is that procedure\" [K-003, which the draft itself cites in subsection 8]. Also, the 2,704-record search belongs to a different question: the refuter's report says it found no user-side sentence that rejects \"it is a recovery test\" in 2,704 user-side records, \"keyword search, not a full read\".",
+    "fix": "The user side says of it, on 2026-12-13: \"And by that I mean the core logic. The singular axiom from which it has all propagated.\" [R5-rival-003], and that it \"is that procedure\", said of the force procedure [K-003]. No user message found defines it as the recovery test, and none found rejects that reading (keyword search of 2,704 user-side records from 2026-12-12 on, not a full read).",
+    "source": "/home/user/obelisk-everything/7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js rows with line 5189 and 7461; /tmp/claude-0/s/359679107335/scratchpad/bw/j/R5-rival.md line 15"
+   },
+   {
+    "where": "What would change this position, bullet 1",
+    "sentence": "A text where the user side says what the algorithm is.",
+    "kind": "missing limit",
+    "problem": "Such texts are already in the record and in the evidence index (user-typed, 2026-12-13: R5-rival-003, R5-rival-005, K-003). As written, the bullet says none exists.",
+    "fix": "A newer text where the user side says what the algorithm is. The ones found are all of 2026-12-13 and do not agree with each other: the core logic and \"singular axiom\" [R5-rival-003], compiled \"from binary × sign\" [R5-rival-005], and the force procedure [K-003].",
+    "source": "same session file, rows with line 5189, 6373 and 7461"
+   },
+   {
+    "where": "7, bullet 3, sentence 2",
+    "sentence": "The register and the last saved answer keep them apart from the four names is, isn't, both, neither [REG-F16c, R3-newest-020].",
+    "kind": "says more than the source",
+    "problem": "R3-newest-020 is not about the four force outcomes. \"Those four circumstances\" in main.md are four cases of direction between two expressions (one can supply the other, the other the one, both, neither). The same answer shows they are not the force statuses: its table has \"Forced 1 | Forced 1 | Both directions\" and \"Forced 0 | Forced 1 | Neither direction\". Only the register sentence [REG-F16c] is about the force outcomes.",
+    "fix": "The register keeps them apart from the four names is, isn't, both, neither [REG-F16c]. The last answer in `conversation/main.md` (AI, 2026-12-21 00:40 UTC) does the same for its own four cases of direction (one supplies the other, the other the one, both, neither): \"Their relationship to the F5 charge names requires an explicit choice of frame and interpretation.\" [R3-newest-020]",
+    "source": "/home/user/obelisk-everything/1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md lines 3962-3972, 3569-3572, 3695-3745"
+   },
+   {
+    "where": "7, bullet 2, sentence 3",
+    "sentence": "Its words first appear as an AI answer of 2026-12-18, 20:38 UTC, to the user-typed order \"IS ALL OF THIS NECESSARY? STRIP OUT EVERYTHING THAT HASN'T EARNED A SPOT\" [R4-history-031, R4-history-026].",
+    "kind": "says more than the source",
+    "problem": "\"Its\" is the whole register (29 items). The 20:38:01 answer holds only the words of D1 to D7. The words of F1 to F22 first appear in the next AI answer of that session, 21:01:59 UTC, in reply to the user-typed \"okay so lay it all out\" (already in the index as CRITIC-009 and R4-history-034).",
+    "fix": "The words of D1 to D7 first appear as an AI answer of 2026-12-18, 20:38 UTC, to the user-typed order \"IS ALL OF THIS NECESSARY? STRIP OUT EVERYTHING THAT HASN'T EARNED A SPOT\" [R4-history-031, R4-history-026]. The words of F1 to F22 first appear in the next AI answer of that session, 21:01 UTC, to the user-typed \"okay so lay it all out\" [CRITIC-009, R4-history-034].",
+    "source": "/home/user/obelisk-everything/7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a288cc-d32f-75f3-a792-fdf4486cb123.js rows with line 1806, 1913, 1922, 1933"
+   },
+   {
+    "where": "6, bullet 2, sentence 3",
+    "sentence": "So what must survive is also counted as supplied.",
+    "kind": "quote out of context",
+    "problem": "The bullet lists this as open and stops at the user question. In the source the message opens \"YES EXACTLY.\" and takes up a step that the AI answer before it proposed (\"The remaining supplied object is now remarkably specific\"). The AI answer straight after it says \"Yes. We can remove the independently supplied preservation requirement.\" for a model it built, and then moves the open item on: \"We have supplied positive comparison as the criterion of admission.\" [S-sessions-049-049]. A reader of the draft cannot tell that the record holds an AI claim that this point was closed in one model (not rechecked).",
+    "fix": "So what must survive is also counted as supplied. The AI answer that followed says it removed that requirement in one model it built, and names the next supplied thing: \"We have supplied positive comparison as the criterion of admission.\" [S-sessions-049-049] That answer was not rechecked here.",
+    "source": "/home/user/obelisk-everything/7-background/20261222-observatory-context-NOT-AUTHORITATIVE/GrandRead/history/6 lines 21321-21329, 21379, 21385, about 22420"
+   },
+   {
+    "where": "6, bullet 5",
+    "sentence": "The two newest texts keep it open.",
+    "kind": "wrong date, speaker or label",
+    "problem": "They are not the two newest. In the same Drive set the index has V11-RECOVERY-SCOPE-AND-VERSIONS.md at 00:51 UTC [SCOPE-01] and the README of the recursive-foundations source addendum at 00:54 UTC [RECUR-01], both after HOW (00:50 UTC); V11-SPLIT-README (23:08 UTC) is after SPINE (23:06 UTC). Also \"2026-12-23\" for HOW is a UTC file time: the same file (same SHA-256) sits in a zip named \"premidnight-proof-antecedents-20261222\" with the zip clock 2026-12-22 18:50, so the two texts are 1 h 44 min apart on one evening, not a day apart. Both are AI texts and the bullet does not say so.",
+    "fix": "Two of the newest texts, both AI, keep it open (file times in UTC). 2026-12-22 23:06: \"This last layer is not implied by any of the first five.\" [SPINE-01] 2026-12-23 00:50 (18:50 on 2026-12-22 by the zip clock): \"The program must show whether the primitive architecture imposes the operative family of questions, the selection and persistence criteria, weights, and composition-preserving realization.\" [HOW-01] Three files in the same Drive set are a few minutes newer [SCOPE-01, RECUR-01].",
+    "source": "/tmp/claude-0/s/359679107335/scratchpad/drive-new-20261223/members.tsv; files/THE-OPERATIONAL-SPINE.md line 32; files/HOW-THE-BREAKTHROUGHS-BECAME-POSSIBLE.md line 131; zip listings of the four zips in files/"
+   },
+   {
+    "where": "8, bullet 1, sentence 5",
+    "sentence": "The newest text agrees for the theorem: \"Not a polynomial algorithm.\" [SPINE-05]",
+    "kind": "wrong date, speaker or label",
+    "problem": "SPINE is not the newest text (the draft's own subsection 6 dates HOW after it, and other files are newer still). And \"the theorem\" reads as the force theorem of 2026-12-13 named two sentences before; in the source the words are said of the recovery theorem `recovery_iff_constant_on_fibres` (\"gives the immediate static criterion using a decoder on the attained image and classical choice\"). It is an AI text.",
+    "fix": "An AI text of 2026-12-22 says the same of the recovery theorem `recovery_iff_constant_on_fibres`: \"Not a polynomial algorithm.\" [SPINE-05]",
+    "source": "/tmp/claude-0/s/359679107335/scratchpad/drive-new-20261223/files/THE-OPERATIONAL-SPINE.md line 23"
+   },
+   {
+    "where": "8, bullet 2, sentence 2",
+    "sentence": "This speaks for a wider reading: the algorithm is the whole language and its run.",
+    "kind": "quote out of context",
+    "problem": "The quoted message does not name the algorithm. In full it is about `.obl`: \"No. Ground everything in .obl. Everything that occurs in an expression is .obl. The language is the logic is the math is the meaning is the memory\". The draft also gives no speaker or date for it (user-typed, 2026-12-20 13:33 UTC). That it speaks for a reading of \"the algorithm\" is the draft's inference and should be marked as one.",
+    "fix": "\"The language is the logic is the math is the meaning is the memory\" (user-typed, 2026-12-20, said of `.obl`; the message does not name the algorithm) [K-040]. It can be read for a wider reading: the algorithm is the whole language and its run.",
+    "source": "/home/user/obelisk-everything/7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/5 line 6320"
+   },
+   {
+    "where": "7, bullet 4, sentence 3",
+    "sentence": "The compiler of the overnight sessions is a different program, and its source is not here [R2-code-049].",
+    "kind": "says more than the source",
+    "problem": "The source does not say \"compiler\" or \"different program\". It says: \"I implemented a Rust adapter using the existing .obl parser, type checker and evaluator, together with the pinned Obelisk Core executable.\" So it is reported as an adapter on top of the existing parser, type checker and evaluator. The file is an AI claim read from a screen recording (\"on-screen transcript, not raw rollout\"; clock labels not taken as UTC). \"Its source is not here\" is a search result, not something the cited line shows.",
+    "fix": "The overnight sessions report a new Rust adapter \"using the existing .obl parser, type checker and evaluator, together with the pinned Obelisk Core executable\" (AI text, read from a screen recording) [R2-code-049]. Its source was not found in the collection.",
+    "source": "/tmp/claude-0/s/359679107335/scratchpad/scan/5-conversations/x/00003/09-sprint30e/Fork-S13-midnight-native-rate-reconstruction.md lines 3 and 398-410"
+   },
+   {
+    "where": "7, bullet 2, sentence 1",
+    "sentence": "The register is not checked work.",
+    "kind": "says more than the source",
+    "problem": "The status files show only that the register has no Lean file and no test of its own. Several item texts do carry check notes, e.g. F16 \"Verified (session cell 30, 3000 random R, binary q, |X| = 7)\" and F17 \"Verified (session cell 33, 400 random S ...)\" [R2-code-033], and D4 lists the Lean theorem as earlier evidence [R1-register-018]. The draft's own subsection 1 quotes from the F16 \"Verified\" note. \"Not checked work\" is wider than what the status files show.",
+    "fix": "The register has no Lean file and no test of its own. All 29 items have the status \"supplied\", with `lean: []` and `tests: []` [R2-code-025, R1-register-018]. Some item texts carry notes of random-case checks in a session notebook [R2-code-033], and D4 lists the Lean theorem as earlier evidence only [R1-register-018]. None of this was rerun here.",
+    "source": "/home/user/obelisk-everything/1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/*/status.yaml (29 files); sources/spec/F16/text.md; sources/spec/F17/text.md line 12"
+   },
+   {
+    "where": "6, bullet 4, sentence 2",
+    "sentence": "The set of possible next steps can be computed.",
+    "kind": "missing limit",
+    "problem": "The source limits this to one model and states it as a condition: \"If the required result is the complete collection, the construction above determines it exactly in the implemented model.\" The draft states it as a general fact, with no speaker (AI) and no evidence id.",
+    "fix": "If the wanted result is the full set of possible next steps, the AI answer says its construction \"determines it exactly in the implemented model\" (main.md line 3978; no evidence id yet). To pick one of several still needs something more [MAIN-08].",
+    "source": "/home/user/obelisk-everything/1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md lines 3974-3980"
+   },
+   {
+    "where": "6, bullet 4, sentence 1",
+    "sentence": "The last saved answer made the open point smaller: \"The remaining foundational issue is narrower than A1 and A2 were previously framed.\" [MAIN-07]",
+    "kind": "unclear wording",
+    "problem": "\"The last saved answer\" has no date, speaker or file, and the next bullet cites texts that are two days newer. It is the last answer in `conversation/main.md` (AI, 2026-12-21 00:40:38 UTC).",
+    "fix": "The last answer in `conversation/main.md` (AI, 2026-12-21 00:40 UTC) made the open point smaller: \"The remaining foundational issue is narrower than A1 and A2 were previously framed.\" [MAIN-07]",
+    "source": "main.md line 3280 (answer header) and line 3974"
+   },
+   {
+    "where": "8, bullet 1, sentence 3",
+    "sentence": "The AI said: \"A uniform polynomial bound for extracting it is the step still to prove.\" [CRITIC-007]",
+    "kind": "quote out of context",
+    "problem": "The order is turned round. This sentence is in the AI's force-theorem answer itself (19:06:02 UTC), before the user reply \"Then we have solved the p vs np problem\" (19:06:54 UTC). Placed after the two user messages, it reads as the AI's reply to them. The AI's actual reply (19:07:02 UTC) begins \"The force theorem leaves P vs. NP unresolved.\"",
+    "fix": "The AI's force-theorem answer had already said: \"A uniform polynomial bound for extracting it is the step still to prove.\" [CRITIC-007]",
+    "source": "/home/user/obelisk-everything/7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js rows with line 7428, 7437, 7440, 7461"
+   },
+   {
+    "where": "8, bullet 3, sentence 1",
+    "sentence": "The machinery \"in its entirety\" of 2026-12-13 [c10-064], the cone and the notebook page [17-images-00001], and the physics.",
+    "kind": "missing limit",
+    "problem": "No speaker is given, and the quote is cut so that its subject is lost. It is a user-typed order: \"package the obelisk algorithm in its entirety ... include the quantum, memory, composition and dynamics machinery.\" So on 2026-12-13 the user side used the name to cover that machinery. That is a user-side use that speaks against the narrow reading, and the bullet should say so plainly, as the two bullets before it do.",
+    "fix": "The user-typed order of 2026-12-13 to package \"the obelisk algorithm in its entirety\", with \"the quantum, memory, composition and dynamics machinery\" included [c10-064]. This reading leaves that machinery out. It also leaves out the cone and the notebook page [17-images-00001], and the physics.",
+    "source": "same session file, rows with line 146 and 155 (also GrandRead/history/22 line 26)"
+   },
+   {
+    "where": "What would change this position, bullet 2",
+    "sentence": "`SIDE_STUDY_PROTOCOL.md`, which one dossier names beside `CANON.md` as the source of the algorithm [W3-L05-e1].",
+    "kind": "says more than the source",
+    "problem": "Not one dossier: two dossiers of 2026-12-21 name it beside `CANON.md` under \"Obelisk Algorithm\" (pauli_quadrics, and fermionic_mre: \"Methodology: Obelisk Algorithm (`Obelisk.Recovery`, `CANON.md`, `SIDE_STUDY_PROTOCOL.md`, `vigilant-disposition`)\" [F-outside-046-022]). Both are AI texts; no speaker is given. Several study reports in 3-studies also link to it as the \"side-study protocol\" that was used. That it is not in the collection holds (no file label matches).",
+    "fix": "`SIDE_STUDY_PROTOCOL.md`, which two AI-written dossiers of 2026-12-21 name beside `CANON.md` under \"Obelisk Algorithm\" [W3-L05-e1, F-outside-046-022]. It is not in the collection.",
+    "source": "/tmp/claude-0/s/359679107335/scratchpad/scan/4-outside-problems/x/00014/pauli_quadrics_dossier/01_MASTER_DOSSIER/DOSSIER_MONOLITH.md line 56; .../x/00003/fermionic_mre_obelisk_complete_dossier/00_INDEX_AND_MANIFEST.md line 4"
+   },
+   {
+    "where": "7, bullet 3, sentence 3",
+    "sentence": "The newest texts use those four names for the force outcomes [R3-newest-005, R3-newest-048].",
+    "kind": "missing limit",
+    "problem": "The two citations are one source told twice: the Force table of the overnight Blueprint session. R3-newest-048 is that table as read from a screen recording (\"Displayed original agent claims only\"; clock not established as UTC), and SPINE's sentence begins \"Blueprint gives ...\" and sums it up. Both are AI texts. \"The newest texts\" suggests two independent recent uses.",
+    "fix": "The overnight Blueprint session (AI, read from a screen recording) names the force outcomes Is, Isn't, Both, Neither [R3-newest-048], and the AI summary of 2026-12-22 repeats that [R3-newest-005].",
+    "source": "/tmp/claude-0/s/359679107335/scratchpad/scan/5-conversations/x/00002/13-sprint30i/T02-language-memory-reconstruction.md lines 2 and 19-31; /tmp/claude-0/s/359679107335/scratchpad/drive-new-20261223/files/THE-OPERATIONAL-SPINE.md line 64"
+   },
+   {
+    "where": "7, bullet 1, sentence 1",
+    "sentence": "The first texts that define the name as the test are AI texts: \"apply Obelisk’s recovery test at each major claim\" [R5-rival-010]; \"The algorithm itself is remarkably compact.\" [R4-history-001]",
+    "kind": "says more than the source",
+    "problem": "The first quote does not define the name. It is an AI progress note (2026-12-13 01:08 UTC) that answers the user-typed order to use the algorithm \"as a verifier\" [c10-006] by putting \"Obelisk's recovery test\" in its place. Only the second (AI answer, 2026-12-13 14:08 UTC) describes the algorithm as the test. The sentence gives no dates.",
+    "fix": "The first texts that read the name as the test are AI texts of 2026-12-13. A progress note answers the user-typed order to use the algorithm \"AS A VERIFIER\" [c10-006] with \"apply Obelisk’s recovery test at each major claim\" [R5-rival-010]. An answer 13 hours later says: \"The algorithm itself is remarkably compact.\" [R4-history-001]",
+    "source": "/home/user/obelisk-everything/7-background/20261222-observatory-context-NOT-AUTHORITATIVE/GrandRead/history/29 rows 14-15; session 01a26fb9-...js rows with line 109 and 146"
+   },
+   {
+    "where": "7, bullet 2, sentence 4",
+    "sentence": "That answer calls the one-rule core \"My recommendation\" [R4-history-028].",
+    "kind": "unclear wording",
+    "problem": "\"One-rule core\" is the draft's phrase. The recommendation has three parts, and its \"core\" is two constructors, not one rule: \"freeze the recursive core at `input` and `other`, retain `change` as the explicitly priced computational extension, and use preservation as the governing semantic rule.\"",
+    "fix": "That answer gives the cut as \"My recommendation\": a core of `input` and `other`, `change` as a priced extension, and preservation as the governing rule [R4-history-028].",
+    "source": "session 01a288cc-d32f-75f3-a792-fdf4486cb123.js row with line 1913 (last paragraphs)"
+   },
+   {
+    "where": "7, bullet 4, sentence 4",
+    "sentence": "Some programs make the cases themselves: `switch` tries every assignment of a formula [R2-code-011].",
+    "kind": "says more than the source",
+    "problem": "The code loops over the assignments and returns at the first one that satisfies the formula. It goes through all of them only when none satisfies it.",
+    "fix": "Some programs make the cases themselves: `switch` tries the assignments of a formula one by one until one satisfies it, and all of them if none does [R2-code-011].",
+    "source": "/home/user/obelisk-everything/1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/rust/src/dictionary.rs lines 1128-1150"
+   }
+  ],
+  "holds": "I printed all 34 cited records and read each source around its line. These hold as written: the pasted text of 2026-12-18 20:59 UTC on execution and selection, and that the labels A1 and A2 first come from the AI (confirmed in the transcript itself, P17 line 378, not only in the AI-written settlement); the user-typed message of 2026-12-20 and the register's open claim in F22; MAIN-07 and MAIN-08 at 2026-12-21 00:40 UTC; the SPINE and HOW quotes in context; the pasted prompt of 2026-12-17 that puts the name and the theorem together; all 29 status files (supplied, no Lean, no tests); the 20:31 order and the 20:38 answer for D1 to D7; the changed wording of the first paste; REG-F16c; the Cargo dependency on a crate that no file label in the collection matches; the 2026-12-13 user-typed messages CRITIC-008 and K-003; R5-rival-058; the D6 rows on geometry and quantum operations; and that SIDE_STUDY_PROTOCOL.md is not in the collection. The position sentences (\"in this reading\", the last two bullets of \"What would change\") are worded as position, not as fact of the record.",
+  "not_checked": "Subsections 1 to 5 and the opening paragraphs were read once and not checked. Times for files without timestamps (GrandRead/history/N, Grand150/src/N) are taken from the evidence index. I did not re-run the searches behind three negative statements: that the adapter's source is absent, that these AI texts are the very first to read the name as the test, and the count of 2,704 records. I did not establish the UTC date of the overnight screen-clock texts (R3-newest-048, R2-code-049). The notebook page was checked against its transcription only, not the image. No program, proof or build was run. Nothing in this report comes from memory notes."
+ }
+]
