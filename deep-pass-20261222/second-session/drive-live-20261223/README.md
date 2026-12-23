@@ -57,7 +57,18 @@ Each archive of 18:19 to 19:30 UTC holds a map of the source files that the reco
 
 - **All 6,524 are in this repository, by checksum.** Of the 8,486 distinct checksums that the map declares, 8,458 are here.
 - **28 are not here** (29 rows): `SOURCE-MAP-FILES-NOT-IN-THE-REPO.tsv`. The map marks them as index only: the recovery has their names and checksums, not their bytes. They are: the study folder `weave-3e80-1220` (ten files), ten transcripts under `turn-master-1/history`, four files of `admissible-operations/session-weave`, and four single files.
-- 210 more rows give no checksum of content: 113 session transcripts (`.jsonl`), and other files that the map names only. They are in the same list, not compared.
+- **Corrected on 23 December, 22:50 UTC.** An earlier form of this section said that 210 more rows give no checksum. That was wrong. The map has a second checksum column (`audit_sha256`), and 186 of those rows have a value in it. I had not compared that column. Compared now, with the map of 21:15 UTC:
+  - The map is the source map of the snapshot `4-outside-problems/20261222-repo-obelisk-research-20261220`, prepared 2026-12-21 00:39 UTC by its `Archive.md`. Its 12,600 rows: 12,349 with a copy in that snapshot, 226 indexed without a copy, 19 references to places outside, and 6 where a later version was copied.
+  - Of the 226 indexed rows, 41 are in the repository by checksum all the same, 180 are not, and 5 give no checksum.
+  - The 180: the 29 rows above, and 151 rows with a checksum in the second column only. The 151 are 112 raw session files (`.jsonl`), 17 `.gz` files on an external volume, 10 texts, 9 `.zst` files, one database, one archive and one file without an ending.
+  - Six rows have two checksums (the map calls them "later version": five texts of `GrandRead` and `Observatory.pdf`). The repository holds a file with the first checksum of each and none with the second. By `Archive.md`, the copy is the later version, and the earlier digest is recorded apart.
+  - 24 rows have no checksum and were not compared: the 19 references to places outside and 5 indexed rows.
+  - `SOURCE-MAP-FILES-NOT-IN-THE-REPO.tsv` now holds these 210 rows (29, 151, 6 and 24), with both checksum columns. `tools/dr_map_gaps.py` builds it.
+- **The raw session files** (`RAW-SESSION-FILES-INDEXED-ONLY.tsv`, 113 rows). The snapshot indexed the raw files of the sessions and did not copy them. Looked up by the session id in each file name:
+  - 55 have a copy of the session in the repository, in another form, in a file named by the same id (`Pass62/sessions/`, `Observatory-01a289a3/sessions/`).
+  - 19 are a part of a session copy in `Grand150/src/`, by `Grand150/close.json`. That file gives a checksum for each part, and for all 19 it equals the checksum in the map.
+  - One is in the repository by checksum. One has no id in its name.
+  - **For 37, no copy of the session was found.** Tables of the snapshot name each of them, and its register holds excerpts of their answers: 102 rows, at least one for each of the 37 (`obelisk-integrated-20261220/register.csv` in that snapshot). The 37 are 22 Codex sessions (15 of 18 December, two each of 17, 19 and 20 December, one of 12 December), 13 Claude Code sessions and two others. The search: every text file of the repository, for the session id. A checksum or an id cannot show whether more of their text is here under another name.
 
 ### A check that keeps running
 
