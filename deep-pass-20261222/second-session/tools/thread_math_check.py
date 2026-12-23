@@ -247,4 +247,144 @@ say('N11b to make every answer that the record fixes buildable, the number of ne
 # N12: two turns commute exactly when the two things do not cross (on two bits and on four bits)
 T4 = lambda a: (lambda x: add4(x, a) if B4(a, x) else x)
 say('N12 two turns give the same result in both orders exactly when their pairing is 0', all((all(T(a)(T(b)(x)) == T(b)(T(a)(x)) for x in V) == (B(a, b) == 0)) for a in V for b in V) and all((all(T4(a)(T4(b)(x)) == T4(b)(T4(a)(x)) for x in V4) == (B4(a, b) == 0)) for a in V4 for b in V4))
+# N13: a turn, read at an unchanged probe, is one sum and one product of two comparisons (four bits, all 4096 triples)
+say('N13 the comparison of a turned thing with a probe = the old comparison, plus the product of the two comparisons with the actor', all(B4(T4(u)(v), z) == B4(v, z) ^ (B4(u, v) & B4(u, z)) for u in V4 for v in V4 for z in V4))
+# N14: the rule for signed words against the real 2 by 2 tables: X swaps, Z gives opposite signs
+def mat(w):
+    x, z, p = w; ph = (1, 1j, -1, -1j)[p]
+    Xm = ((0, 1), (1, 0)) if x else ((1, 0), (0, 1)); Zm = ((1, 0), (0, -1)) if z else ((1, 0), (0, 1))
+    return tuple(tuple(ph * sum(Xm[r][k] * Zm[k][c] for k in (0, 1)) for c in (0, 1)) for r in (0, 1))
+mm = lambda A, Bm: tuple(tuple(sum(A[r][k] * Bm[k][c] for k in (0, 1)) for c in (0, 1)) for r in (0, 1))
+say('N14 for the words i^p X^x Z^z the two bits add, and the phase adds twice the AND of the left z with the right x (all 256 products, against the tables)', all(mm(mat(a), mat(b)) == mat(mul(a, b)) for a in W for b in W))
+# N15: a count of two bits is a sum and one carry; "at least one" and the count part at the third bit
+e2 = lambda t: (t[0] & t[1]) ^ (t[1] & t[2]) ^ (t[0] & t[2])
+say('N15a for two bits: a + b = (a XOR b) + 2 (a AND b), and OR = XOR + AND', all(a + b == (a ^ b) + 2 * (a & b) and (a | b) == (a ^ b) ^ (a & b) for a in BIT for b in BIT))
+say('N15b for three bits: the second digit of the count is the sum of the three pair products; OR minus XOR has one more term, the triple product; so the two differ exactly at 1,1,1', all((((sum(t) >> 1) & 1) == e2(t)) and (((t[0] | t[1] | t[2]) ^ (t[0] ^ t[1] ^ t[2])) == e2(t) ^ (t[0] & t[1] & t[2])) for t in itertools.product(BIT, repeat=3)))
+# N16: row 3 with its condition: a change x -> x + f(x) a, with any function f at all, that keeps every comparison is rest or the turn by a
+okn16 = True
+import itertools as _it
+for a in V4:
+    if not any(a): continue
+    cross = [B4(a, x) for x in V4]; good = 0
+    for bits in range(1 << 16):
+        f = [(bits >> k) & 1 for k in range(16)]
+        F = [add4(x, a) if f[k] else x for k, x in enumerate(V4)]
+        if all(B4(F[i], F[j]) == B4(V4[i], V4[j]) for i in range(16) for j in range(i + 1, 16)):
+            good += 1; okn16 = okn16 and (not any(f) or f == cross)
+    okn16 = okn16 and good == 2
+say('N16 on four bits, for each of the 15 actors a: of the 65536 changes that move each thing by a or not at all, exactly two keep every comparison: rest, and the turn by a', okn16)
+# N17: what repeating a step loses (a step T that undoes itself, a record P of what is kept); exact fractions, no rounding
+def mmul(A, Bm): return [[sum(A[r][k] * Bm[k][c] for k in range(len(Bm))) for c in range(len(Bm[0]))] for r in range(len(A))]
+def madd(A, Bm, sgn=1): return [[A[r][c] + sgn * Bm[r][c] for c in range(len(A[0]))] for r in range(len(A))]
+def eye(n): return [[Fr(int(r == c)) for c in range(n)] for r in range(n)]
+def tr(A): return [list(x) for x in zip(*A)]
+random.seed(11); okn17 = True
+for _ in range(200):
+    n = random.randint(2, 5); v = [Fr(random.randint(-3, 3)) for _ in range(n)]
+    if not any(v): continue
+    vv = sum(x * x for x in v)
+    Tm = [[Fr(int(r == c)) - 2 * v[r] * v[c] / vv for c in range(n)] for r in range(n)]          # a mirror: symmetric, and its own inverse
+    k = random.randint(1, n - 1); Pm = [[Fr(int(r == c and r < k)) for c in range(n)] for r in range(n)]
+    PTP = mmul(mmul(Pm, Tm), Pm); L = mmul(mmul(madd(eye(n), Pm, -1), Tm), Pm)
+    D = madd(Pm, mmul(PTP, PTP), -1)
+    okn17 = okn17 and mmul(Tm, Tm) == eye(n) and D == mmul(tr(L), L)
+    zeroL = all(x == 0 for row in L for x in row); keeps = mmul(mmul(Pm, Tm), Pm) == mmul(Tm, Pm)
+    okn17 = okn17 and (zeroL == keeps)
+say('N17a for a step that undoes itself and a record of what is kept: the loss P - (PTP)^2 equals L*L with L = (1-P)TP, and it is zero exactly when the step sends what is kept into what is kept (200 random cases, exact fractions)', okn17)
+P2 = [[Fr(1), Fr(0)], [Fr(0), Fr(0)]]; T2 = [[Fr(0), Fr(1)], [Fr(1), Fr(0)]]; J2 = madd(mmul([[Fr(2), Fr(0)], [Fr(0), Fr(2)]], P2), eye(2), -1); JT = mmul(J2, T2)
+say('N17b when the step sends everything kept out of the record (PTP = 0), J = 2P - 1 and T anticommute, and (JT)^2 = -1: a quarter turn', mmul(mmul(P2, T2), P2) == [[0, 0], [0, 0]] and madd(mmul(J2, T2), mmul(T2, J2)) == [[0, 0], [0, 0]] and mmul(JT, JT) == [[-1, 0], [0, -1]])
+# ---- checks added after the referee's report on version 4 (my own code; the referee's script was read as a guide) ----
+# N18: one form in six places. t(w, w') = the sign bit of the left word AND the exchange bit of the right word; a word is (x, z)
+tt = lambda w, v: w[1] & v[0]
+say('N18a with t = left sign bit AND right exchange bit: the pairing is t in both orders, added; "both yes" is t of a word with itself; the carry of two bits and the gap between OR and XOR are t on single bits; the product pq is t on two axes that cross',
+    all(B(u, v) == tt(u, v) ^ tt(v, u) for u in V for v in V) and all((u[0] & u[1]) == tt(u, u) for u in V)
+    and all(a + b == (a ^ b) + 2 * tt((a, a), (b, b)) and (a | b) == a ^ b ^ tt((a, a), (b, b)) for a in BIT for b in BIT)
+    and all((pp & qq) == tt((0, pp), (qq, 0)) == B((0, pp), (qq, 0)) for pp in BIT for qq in BIT))
+aff1 = [(c, a, b) for c in BIT for a in BIT for b in BIT]; ev1 = lambda f, u: f[0] ^ (f[1] & u[0]) ^ (f[2] & u[1])
+say('N18b no single product of a reading of one thing with a reading of the other gives the pairing on one cell (64 pairs of readings, with or without a constant added)',
+    not any(all((ev1(f, u) & ev1(g, v)) ^ c == B(u, v) for u in V for v in V) for f in aff1 for g in aff1 for c in BIT))
+# N19: two turns, read at a probe, bring one product of three comparisons (all 65536 cases on four bits)
+ok19 = True; need3 = False
+for u in V4:
+    for w in V4:
+        for v in V4:
+            bwv = B4(w, v); buw = B4(u, w); buv = B4(u, v)
+            x = T4(u)(T4(w)(v))
+            for z in V4:
+                two = B4(v, z) ^ (bwv & B4(w, z)) ^ (buv & B4(u, z)); three = bwv & buw & B4(u, z)
+                got = B4(x, z); ok19 = ok19 and got == two ^ three; need3 = need3 or got != two
+say('N19 two turns read at a probe: the old comparison, two products of two, and one product of three comparisons; the product of three cannot be left out', ok19 and need3)
+# N20: the rule for signed words, as products
+real = [w for w in W if w[2] % 2 == 0]
+say('N20a for the eight real words (a sign, no factor i) the sign of a product = sign + sign + (left sign bit AND right exchange bit): one product; the real words are closed',
+    all(mul(a, b) in real and (mul(a, b)[2] >> 1) == ((a[2] >> 1) ^ (b[2] >> 1) ^ (a[1] & b[0])) for a in real for b in real))
+say('N20b with quarter turns a second product comes in, the carry of the two factors i: i times i is -1',
+    all((mul(a, b)[2] >> 1) == ((a[2] >> 1) ^ (b[2] >> 1) ^ ((a[2] & 1) & (b[2] & 1)) ^ (a[1] & b[0])) for a in W for b in W) and mul((0, 0, 1), (0, 0, 1)) == (0, 0, 2))
+# N21: when a product of two readings costs nothing (three input bits; a reading is a sum of input bits and a constant)
+pts3 = list(itertools.product(BIT, repeat=3)); affs3 = [(c,) + a for c in BIT for a in itertools.product(BIT, repeat=3)]
+val3 = lambda f: tuple(f[0] ^ (sum(f[k + 1] & x[k] for k in range(3)) % 2) for x in pts3)
+affset3 = {val3(f) for f in affs3}; ok21 = True; livefree = 0
+for f in affs3:
+    for g in affs3:
+        pf, pg = val3(f), val3(g); prod = tuple(a & b for a, b in zip(pf, pg)); const = lambda v_: len(set(v_)) == 1
+        free_expected = const(pf) or const(pg) or pf == pg or pf == tuple(1 - a for a in pg)
+        ok21 = ok21 and ((prod in affset3) == free_expected)
+        if prod in affset3 and not const(pf) and not const(pg): livefree += 1
+say('N21 a product of two readings is a sum again (so it costs nothing) exactly when one factor is fixed, or the two are equal, or they are opposite; some products of two live readings are free', ok21 and livefree > 0)
+# N22: row 3, its two further conditions
+V3s = list(itertools.product(BIT, repeat=3)); B3s = lambda u, v: (u[0] & v[1]) ^ (u[1] & v[0])        # the third direction crosses nothing
+def keepers(Bf, vecs, a):
+    n_ = 0
+    for bits in range(1 << len(vecs)):
+        F = [tuple(x ^ y for x, y in zip(v, a)) if (bits >> k) & 1 else v for k, v in enumerate(vecs)]
+        if all(Bf(F[i_], F[j_]) == Bf(vecs[i_], vecs[j_]) for i_ in range(len(vecs)) for j_ in range(i_, len(vecs))): n_ += 1
+    return n_
+say('N22a if the actor crosses nothing, all 256 changes that move each thing by the actor or not at all keep every comparison; if it crosses something, exactly two do', keepers(B3s, V3s, (0, 0, 1)) == 256 and keepers(B3s, V3s, (1, 0, 1)) == 2)
+basis4 = [(1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)]
+def lin(cols):
+    def f(x):
+        r = (0, 0, 0, 0)
+        for k in range(4):
+            if x[k]: r = add4(r, cols[k])
+        return r
+    return f
+SP4 = [cols for cols in itertools.product(V4[1:], repeat=4) if all(B4(cols[a_], cols[b_]) == B4(basis4[a_], basis4[b_]) for a_ in range(4) for b_ in range(a_ + 1, 4))]
+ok22 = len(SP4) == 720
+for a in V4[1:]:
+    perp = [c for c in V4[1:] if B4(a, c) == 0]
+    tabs = set()
+    for cols in SP4:
+        F = lin(cols)
+        if all(F(T4(c)(x)) == T4(c)(F(x)) for c in perp for x in V4): tabs.add(tuple(F(x) for x in V4))
+    ok22 = ok22 and tabs == {tuple(V4), tuple(T4(a)(x) for x in V4)}
+say('N22b of the 720 changes that keep every comparison on four bits, those that give the same result before or after every turn that leaves the actor fixed are exactly rest and the turn by the actor (all 15 actors)', ok22)
+# N23: bridge 1, its conditions
+def dg(*d): return [[Fr(d[r]) if r == c else Fr(0) for c in range(len(d))] for r in range(len(d))]
+def scal_on(Mx, Px):
+    C = mmul(mmul(Px, Mx), Px); n_ = len(Px)
+    ks = {C[r][c] / Px[r][c] for r in range(n_) for c in range(n_) if Px[r][c] != 0}
+    return len(ks) <= 1 and all(C[r][c] == (list(ks)[0] if ks else 0) * Px[r][c] for r in range(n_) for c in range(n_))
+is_num = lambda Mx: all(Mx[r][c] == (Mx[0][0] if r == c else 0) for r in range(len(Mx)) for c in range(len(Mx)))
+anti = lambda A_, B_: madd(mmul(A_, B_), mmul(B_, A_))
+U2 = dg(1, -1)
+say('N23a without a condition the statement of bridge 1 fails: for the constant reading V = 1 each outcome of U gives the same chances, and UV + VU is not a plain number', scal_on(eye(2), dg(1, 0)) and scal_on(eye(2), dg(0, 1)) and not is_num(anti(U2, eye(2))))
+m3 = [Fr(1, 3), Fr(2, 3), Fr(2, 3)]; V3m = [[2 * m3[r] * m3[c] - (1 if r == c else 0) for c in range(3)] for r in range(3)]
+say('N23b one outcome is not enough: a case where one outcome of U gives the same chances for V, the other does not, and UV + VU is not a plain number', mmul(V3m, V3m) == eye(3) and scal_on(V3m, dg(1, 0, 0)) and not scal_on(V3m, dg(0, 1, 1)) and not is_num(anti(dg(1, -1, -1), V3m)))
+X2m = [[Fr(0), Fr(1)], [Fr(1), Fr(0)]]; ok23c = True
+for (a_, b_, c_) in [(3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), (20, 21, 29)]:
+    k_ = Fr(a_, c_); s_ = Fr(b_, c_)
+    Vm = [[k_ * U2[r][c] + s_ * X2m[r][c] for c in range(2)] for r in range(2)]
+    Vp = [[(Vm[r][c] - k_ * U2[r][c]) / s_ for c in range(2)] for r in range(2)]
+    ok23c = ok23c and mmul(Vm, Vm) == eye(2) and anti(U2, Vm) == [[2 * k_, 0], [0, 2 * k_]] and mmul(Vp, Vp) == eye(2) and anti(U2, Vp) == [[0, 0], [0, 0]]
+say('N23c when UV + VU = 2k with k between -1 and 1, the reading (V - kU) / sqrt(1 - k^2) is sharp, and with U one order is minus the other (five exact cases)', ok23c)
+# N24: what "live" means for the turn
+ok24a = all(B(T((pp & A_[0], pp & A_[1]))((qq & C_[0], qq & C_[1])), z) == (qq & B(C_, z)) ^ (pp & qq & B(A_, C_) & B(A_, z)) for A_ in V for C_ in V for z in V for pp in BIT for qq in BIT)
+say('N24a actor = a named thing switched by one input bit p, target = a named thing switched by one input bit q, probe named: the reading is one sum and one product, pq times two fixed comparisons', ok24a)
+tab24 = tuple(B(T(u)((1, 0)), (0, 1)) for u in V); aff2set = {tuple(c ^ (a & u[0]) ^ (b & u[1]) for u in V) for c in BIT for a in BIT for b in BIT}
+say('N24b if the two bits of the actor itself are the input, the turn of a named target read at a named probe is already a product, not a sum', tab24 not in aff2set)
+# N25: the pairing of two things that are live in every bit, on one cell
+pts4 = list(itertools.product(BIT, repeat=4)); aff4 = [(c,) + a for c in BIT for a in itertools.product(BIT, repeat=4)]
+val4 = lambda f: tuple(f[0] ^ (sum(f[k + 1] & x[k] for k in range(4)) % 2) for x in pts4); affv4 = {val4(f) for f in aff4}
+chi4 = tuple((x[0] & x[3]) ^ (x[1] & x[2]) for x in pts4)
+say('N25 the pairing of two things that are live in every bit cannot be made with one paid product and sums (all 1024 pairs of readings); two products make it', not any(tuple(a ^ (b & c) for a, b, c in zip(chi4, pf, pg)) in affv4 for pf in affv4 for pg in affv4))
 print('ALL OK' if ok else 'SOMETHING FAILED'); sys.exit(0 if ok else 1)

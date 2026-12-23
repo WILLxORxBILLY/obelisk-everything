@@ -24,19 +24,19 @@ The first two versions of `../THE-THREAD.md` used almost nothing from the study 
 | `otherness` | 18 | 18 | 82 |
 | `memory-and-records` | 13 | 13 | 54 |
 | `computation` | 10 | 10 | 49 |
-| `whole-picture-and-reviews` | 24 | 5 | 18 |
+| `whole-picture-and-reviews` | 24 | 24 | 66 |
 | `outside-problems` | 17 | 17 | 30 |
 | `gravity-and-charge` | 3 | 3 | 25 |
 | `obl-language` | 10 | 10 | 20 |
 | `apps-and-tools` | 1 | 1 | 9 |
 | `observatory-NOT-AUTHORITATIVE` | 5 | 5 | 10 |
 | `research-repository` | 43 | 43 | 113 |
-| **All** | 168 | 149 | 547 |
+| **All** | 168 | 168 | 595 |
 
-- Evidence quotes: 2652. A script checked each one word for word against its source file: 2652 exact.
-- Family summaries: 23.
+- Evidence quotes: 2971. A script checked each one word for word against its source file: 2971 exact.
+- Family summaries: 26.
 - Study folders in all: 735. With text of their own: 448. The rest are in `TWINS.tsv`.
-- Reading lists with no card file yet: B102, B103, B109, B110, B111, B112, B113, B114, B115, B116, B117, B118, B119, B120, B121, B122, B123, B124, B125.
+- Every reading list has its card file.
 
 ## How it was done
 

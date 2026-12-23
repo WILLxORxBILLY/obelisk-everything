@@ -1,0 +1,174 @@
+{
+ "key": "H2-bridges-and-mathematics",
+ "faults": [
+  {
+   "severity": "high",
+   "kind": "wrong mathematics",
+   "where": "A1.md, section 1, 'One term, six places', the paragraph above the table",
+   "what_is_wrong": "The lead sentence says each of the six is a plain sum plus one product of two comparisons. That is false for two rows. (1) The pairing is not one product: no product of a reading of one thing with a reading of the other gives it (my check T1, all 64 pairs of readings). It is the product taken in both orders, added. The pairing of two fully live things costs two paid steps on one cell (T4). (2) With a phase of quarter turns, two factors i bring a second product, the carry (B6a); one product holds only for the eight real words (B6b); on n cells the rule has one product for each cell. The sentence on the third input is true and incomplete: a second turn read at a probe also gains a product of three (T3a), while sign tables and word products stay pairwise (T3c). A stronger true statement exists and makes the reading exact (T2): one term t, the left sign bit AND the right exchange bit, gives all the places. So 'one form' is honest; 'one quantity' is said by no source.",
+   "what_the_source_says": "T-v6-18: 'q(a + b) = q(a) + q(b) + χ(a, b)'. The dictionary gives the pairing as two products, 'χ(u, v) = (u₁∧v₂) ⊕ (u₂∧v₁)' (DICTIONARY.md line 37), and the word rule on n cells as '(p + q + 2⟨z,u⟩) mod 4' (line 39). T-joint-03 says a reading into a group sees only the XOR part of a history, so the places are not one quantity in one model. My checks are in /tmp/claude-0/s/359679107335/scratchpad/bw/scripts/h2_check.py.",
+   "old_text": "In each place below the thing is a plain sum plus one product of two comparisons. Each line is in the record or in my check. That the six are one term is my reading. It holds for two inputs. At the third input *at least one* and the count part (**my check** N15b).",
+   "new_text": "In each place below the thing is a plain sum plus one term of the second degree. In four rows that term is one product of two bits. In two rows it is more. The pairing is the product taken in both orders, added: two products, and no single product gives it. With a phase of quarter turns, two factors i bring a second product, the carry; on n cells the word rule has one product for each cell. The exact link: let t be the left sign bit AND the right exchange bit. The pairing is t in both orders, added. The sign table *both yes* and the carry of a count are t of a word with itself. The gap between *at least one* and *do they differ* is t on two single bits. The paid step is t on two axes that cross (**my check**; add these lines to the script). Each line of the table is in the record or in my check. That the six share one form is my reading. No source says that they are one quantity in one model. The form holds for two inputs. At the third input the places part. The sign table, the signed words and the second digit of the count keep only products of two. *At least one* gains a product of three (**my check** N15b). So does a second turn read at a probe: the product of the comparisons of the first actor with the target, of the two actors, and of the second actor with the probe (**my check**)."
+  },
+  {
+   "severity": "medium",
+   "kind": "wrong mathematics",
+   "where": "A1.md, table 'One term, six places', row 'The sign table of a sum'",
+   "what_is_wrong": "The column is headed 'The one product'. The pairing is two products on one cell, added. A reader takes the pairing for a single AND.",
+   "what_the_source_says": "DICTIONARY.md line 37: 'alternating pairing χ(u, v) = (u₁∧v₂) ⊕ (u₂∧v₁)'. My check T1: no single product fits; T2: the pairing is the word term in both orders.",
+   "old_text": "| The sign table of a sum | the two sign values | the pairing of the two |",
+   "new_text": "| The sign table of a sum | the two sign values | the pairing of the two: the product in both orders, added |"
+  },
+  {
+   "severity": "medium",
+   "kind": "a condition dropped",
+   "where": "A1.md, the sentence under the table 'One term, six places' (when the product is free and when paid)",
+   "what_is_wrong": "The source gives a needed condition; the document writes it as a sufficient one. A product of two readings that both depend on the input can still be free: the same reading twice, or a reading and its opposite. On three input bits 28 such products are free (my check F1). The exact rule is: a product is paid when sums do not already give it. The record also has two ways to count cost, and the sentence fits only one of them.",
+   "what_the_source_says": "T-reg-03 (F9, line 24): 'The product appears only because **both** operands depend on the same input x.' Register D5, line 33: 'idempotent (`change(p,p) = p`)'. D5, line 55: 'Cost is a deterministic function of the term. It is _not_ a function of the meaning'. DICTIONARY.md, line 42: 'each paid step appends one nonlinear `a_m & b_m ∉ Aff`'.",
+   "old_text": "The product costs nothing when one of its two factors is a fixed bit. It is the paid step when both depend on the input [T-reg-03].",
+   "new_text": "A product is paid only when it is new: when sums of the readings already there do not give it. The reference program counts so: \"each paid step appends one nonlinear `a_m & b_m ∉ Aff`\" (DICTIONARY.md, line 42; needs an id). So the product costs nothing when one of its two factors is a fixed bit. It also costs nothing when the two factors are the same reading or opposite readings: the register has the law \"idempotent (`change(p,p) = p`)\" (D5, line 33; needs an id). That both factors depend on the input is needed, and is not enough: \"The product appears only because **both** operands depend on the same input x.\" [T-reg-03]. The register also has a second way to count, by the written term: \"Cost is a deterministic function of the term. It is _not_ a function of the meaning\" (D5, line 55; needs an id)."
+  },
+  {
+   "severity": "medium",
+   "kind": "wider than the source",
+   "where": "A1.md, section 1, 'Three kinds of step', the sentence under the table; and the last cell of the row 'Language'",
+   "what_is_wrong": "The reference program charges a paid step to three words, not one: change, branch and compose. compose joins two named lines through a shared port and costs 1. The document's main statement is about composition, so this price belongs in the page.",
+   "what_the_source_says": "ForceDictionary.lean, line 754: 'Intrinsic paid nonlinear crossing charge of a primitive step (`1` for `change` and quadratic `compose`, `0` otherwise).' The definition below it reads '| .change | .branch | .compose => 1'. DICTIONARY.md, lines 123 and 128, gives `branch` and `compose` the paid cost 1.",
+   "old_text": "`change` is the one paid step [REG-D5, T-dict-02].",
+   "new_text": "`change` is the unit of price [REG-D5, T-dict-02]. The reference program charges one unit to three words: `change`, `branch` (one `change` inside it) and `compose`, which joins two lines through a shared port: \"`1` for `change` and quadratic `compose`, `0` otherwise\" (ForceDictionary.lean, line 754; needs an id). In the table, the last cell of the row *Language* becomes: `change`; also `compose`, at the same price."
+  },
+  {
+   "severity": "medium",
+   "kind": "wider than the source",
+   "where": "A1.md, the last sentence under the table 'One term, six places' (the line between free and paid)",
+   "what_is_wrong": "The reading fits the register (F9, R1) and most of the dictionary: compare, turn, braid, produce and word hold products of fixed bits and cost 0; change on two readings costs 1. But the dictionary has a counter-example: compose acts on two named lines and costs 1. And 'live' alone is not enough (see the fault on the sentence before).",
+   "what_the_source_says": "T-reg-03: 'The resource is exactly this: scaling an axis by an input-dependent bit (`p ↦ pA`).' DICTIONARY.md rows 08, 12, 13, 14 (cost 0) and row 16, `compose`, cost 1.",
+   "old_text": "It is the line between a named thing and a live one (**my reading**).",
+   "new_text": "It is the line between a product that sums already give and one that they do not. In the reference program this falls almost where named things end and live ones begin. `compare`, `turn`, `braid`, `produce` and `word` hold products of fixed bits and cost 0. `change` on two readings costs 1. There is one exception: `compose` joins two named lines through a shared port and costs 1 (**my reading**)."
+  },
+  {
+   "severity": "medium",
+   "kind": "wider than the source",
+   "where": "A1.md, section 1, bridge 7",
+   "what_is_wrong": "The cited sentence is about these two closures. But the document drops the limit that follows it in the source, and says 'the record's form of P against NP'. It also drops that the second closure runs inside a proposed final space. As written, a reader thinks some fixed answers cannot be built at all. On a finite list of cases every fixed answer can be built with enough paid steps. The gap is a price.",
+   "what_the_source_says": "Map.md, line 36: 'In the shared Boolean bank the direction reverses. Inside a proposed final space, begin with affine wires and span only products of already built wires that stay inside it. The fixed point is the largest buildable subspace. ... The first closure can say yes where a proposed construction still fails. This is the substantive connection to the P versus NP work. No general complexity separation follows.' foundations-01a289f0/README.md, line 122: 'Thus full closure ends precisely at the span of the pairs.'",
+   "old_text": "The second asks which answers free steps and paid steps can build. The gap between the two is the cost of row 10. It is also the record's form of P against NP (3.10).",
+   "new_text": "The second starts from the free readings and adds products, inside a proposed final space. It asks what can be built there. With enough paid steps every fixed answer can be built: \"full closure ends precisely at the span of the pairs\" (foundations-01a289f0/README.md, line 122; needs an id). So the gap between the two is a price, the number of paid steps: the cost of row 10. The source calls this \"the substantive connection to the P versus NP work\" and adds: \"No general complexity separation follows.\" [T-closure-01] (3.10)."
+  },
+  {
+   "severity": "medium",
+   "kind": "a condition dropped",
+   "where": "A1.md, section 1, bridge 1, the sentence on k = 0",
+   "what_is_wrong": "The test alone gives UV + VU = 2k with k free. The sign (k = 0) needs one more demand, the fair coin. The sentence reads as if k = 0 came with the test. 'The cone is round' is true only in the chart with the two readings as axes: the Lean statement is about a quarter turn of those two coordinates. A stronger true statement exists (my check B1d): for real numbers and any k between −1 and 1, the reading (V − kU)/√(1 − k²) is sharp and has the sign rule with U. So the sign is present at every such k; k only says how the second reading sits to it.",
+   "what_the_source_says": "v6 THEORY.md, lines 87 to 88: 'O1–O2 alone keep $\\kappa$ free.' Line 76: 'O3. Each duality exchanges the other's outcomes: P(b | a) = 1/2. This forces κ = 0'. HarmonicQuadruple.lean, line 287: 'theorem round_iff (c : Rat) : (∀ a b, qc c (-b) a = qc c a b) ↔ c = 0'. OneBitClifford.lean: one bit of collision entropy on the evenly mixed state of each outcome.",
+   "old_text": "At k = 0 one order is minus the other, the cone is round, and after one reading the other is a fair coin: one full bit [L01-core-v6-007, T-v6-22, T-v6-15].",
+   "new_text": "The test leaves k free: \"O1–O2 alone keep κ free\" (v6 THEORY.md, lines 87 to 88, where κ is written $\\kappa$; needs an id). k = 0 is one more demand: after one reading the other is a fair coin, one full bit [L01-core-v6-007, T-v6-15]. Then one order is minus the other. Drawn with the two readings as axes, the cone is round exactly at k = 0 [T-v6-22]. For real numbers and any k between −1 and 1 the same cone is there on slanted axes: the reading (V − kU)/√(1 − k²) is sharp, and with U one order is minus the other (**my check**; add it to the script)."
+  },
+  {
+   "severity": "low",
+   "kind": "a condition dropped",
+   "where": "A1.md, section 1, bridge 1, the title",
+   "what_is_wrong": "The title says the sign is the test. The source gets the sign from the test and one more demand (the fair coin).",
+   "what_the_source_says": "v6 THEORY.md, lines 87 to 91: 'O1–O2 alone keep $\\kappa$ free. ... So O3 is the operational form of choosing Ising.'",
+   "old_text": "**The sign is the test, put to two readings.**",
+   "new_text": "**The sign comes from the test, put to two readings, and one more demand.**"
+  },
+  {
+   "severity": "low",
+   "kind": "unclear",
+   "where": "A1.md, section 1, bridge 1, the sentence with the equivalence",
+   "what_is_wrong": "'One outcome of U' can be read as 'a single outcome'. The equivalence needs both outcomes. My check B1c: on three dimensions one outcome can pass while the other fails, U and V do not commute, and UV + VU is not a plain number. The symbols also need plain words. The condition 'do not commute' is right: it is the hypothesis of the Lean theorem. The exact exclusion is weaker (V is not plus or minus 1), which is how the v6 theory file states it.",
+   "what_the_source_says": "ResponseSufficiency.lean, lines 105 to 114: 'theorem sufficiency_forces ... (sP : P * V * P = kp * P) (sQ : Q * V * Q = kq * Q) (nontriv : P * V * Q ≠ 0) (torsion : ...)'. v6 THEORY.md, line 71: 'For each outcome a of U, every internal state compatible with a gives the same probabilities for the next outcome of V.' Line 69: 'neither a multiple of I'.",
+   "old_text": "Every inner state of one outcome of U gives the same chances for V exactly when UV + VU = 2k for a plain number k [ST-R009-003].",
+   "new_text": "For each of the two outcomes of U, every inner state with that outcome gives the same chances for V. This holds exactly when the two orders of reading, added, come to a plain number: UV + VU = 2k [ST-R009-003]. One outcome is not enough (**my check**)."
+  },
+  {
+   "severity": "medium",
+   "kind": "wrong mathematics",
+   "where": "A1.md, section 1, bridge 6",
+   "what_is_wrong": "(1) 'Twice the AND of two of them' does not say which two. The record calls that choice decisive. (2) 'One sum and one product' is exact only for the eight real words. With a phase of quarter turns the phases add as numbers 0 to 3, and two factors i bring a second product, the carry (my check B6a, B6c). (3) The source proves the rule on n cells: one product for each cell. (4) 'So binary x sign multiplies ... as the turn does' is the writer's step. It stands before 'Kernel-checked', so the label seems to cover it. The answer to the brief's question: yes, the one-cell rule is what the source's rule gives; the product rule itself is a definition, and the theorems are that it agrees with doing the two actions in turn (compiled_action), that it is associative (grouping), and that the crossing is AND (crossing_eq_and).",
+   "what_the_source_says": "L02-v7-release-015: 'The extra phase is twice the binary dot product of the left z and right x.' BinarySign.lean (copy of 13 December): 'def Word.mul ... ⟨xor left.x right.x, xor left.z right.z, left.p + right.p + phase (dot left.z right.x)⟩' with p in Fin 4. T-bs-01: 'Even then, which two actions overlap oddly remains decisive.' DICTIONARY.md line 39: 'Real 1-cell D_8: 8 words {±I, ±Z, ±X, ±J}'.",
+   "old_text": "Their two bits add, and the phase adds twice the AND of two of them [L02-v7-release-015] (**my check** N14). So binary x sign multiplies by one sum and one product, as the turn does. Kernel-checked by the source's account.",
+   "new_text": "Their two bits add. The phases add as numbers from 0 to 3, plus twice the AND of the left word's sign bit and the right word's exchange bit [L02-v7-release-015] (**my check** N14). On n cells it is one such AND for each cell, added. Kernel-checked by the source's account. For the eight real words (a sign, no factor i) this is one sum and one product: the signs add, plus that one AND. With quarter turns two factors i bring a second product, the carry: i times i is −1 (**my check**). So binary x sign, read as the real words, multiplies by one sum and one product. A turn read at a probe has the same form (**my reading**)."
+  },
+  {
+   "severity": "medium",
+   "kind": "a condition dropped",
+   "where": "A1.md, section 1, 'Row 3 in full'",
+   "what_is_wrong": "One demand of the source is missing: things with the same comparisons count as one, so the actor crosses at least one thing. Without it the sentence is false: if the actor crosses nothing, all 256 changes of that form on three bits keep every comparison (my check R3a). N16 tests only the 15 actors of a pairing with no silent thing. A stronger form is in the record and passes my check R3c: the form 'by the actor or not at all' need not be assumed; it follows from commuting with every turn that leaves the actor fixed.",
+   "what_the_source_says": "ST-R036-012 (Language2.md, line 17): 'Passing from formal generator sums to V = F_2^m / ker M identifies exactly the equal comparison profiles and gives the separated alternating form B. Suppose actor a ≠ 0 updates by F(x) = x + f(x)a and preserves every comparison. ... Choose z with B(a,z) = 1.' T-fnd-01 (Foundations2.md, line 19): 'Let a be visible, F preserve B, and F commute with the transvections ... fixing a. ... Therefore Fx − x belongs to (a^⊥)^⊥ = ⟨a⟩.'",
+   "old_text": "Row 3 in full: a change by one actor, which moves each thing by that actor or not at all, and keeps every comparison, is rest or the turn (**my check** N16).",
+   "new_text": "Row 3 in full: count things with the same comparisons as one thing, and take an actor that crosses at least one thing. A change by that actor, which moves each thing by that actor or not at all, and keeps every comparison, is rest or the turn [ST-R036-012] (**my check** N16, on four bits). If the actor crosses nothing, every change of that form keeps every comparison (**my check**). The form need not be assumed. A change that keeps every comparison, and gives the same result before or after every turn that leaves the actor fixed, moves each thing by the actor or not at all [T-fnd-01] (**my check**, on four bits)."
+  },
+  {
+   "severity": "low",
+   "kind": "not the best formulation",
+   "where": "A1.md, section 1, bridge 2",
+   "what_is_wrong": "'Smallest possible' is right: the source says four is the first possibility. Three things are weak. The model is missing (yes-or-no readings; sums and the constant free). The title cannot be followed, and 'sets of cases whose answers cancel' does not say whose answers. And the source has a stronger result that the bridge leaves at 'larger ones exist': every least set of 2m cases carries a pairing on m − 1 cells (my check B2a: 4, 16 and 64 classes for 4, 6 and 8 cases, each with a pairing that has no silent class). That part is a written proof in the source, not a kernel check.",
+   "what_the_source_says": "foundations-01a289f0/README.md, line 59: 'Make constants, disagreement and reuse free'. Line 100: 'After identifying complements the space has dimension |S|−2, with a nondegenerate alternating pairing.' Line 104: 'Six cases and beyond. ... The quotient has 16 elements.' Line 106: 'Four is the first possibility. Every finite size 2m ≥ 4 occurs'. Line 168: 'The general dimension, minimal-support, full-closure and recursion arguments above are written proofs.'",
+   "old_text": "**The pairing is the first thing the test cannot see past a pair.** Run the test on sets of cases whose answers cancel. The smallest possible obstruction beyond a pair has four cases, and it carries the pairing [ST-B070-006]. Larger ones exist (3.7).",
+   "new_text": "**Past pairs, the first thing the test meets is the pairing.** The model: yes-or-no readings; sums and the constant are free. Take every set of cases on which each free reading says yes an even number of times. An answer is free exactly when it also says yes an even number of times on each such set. A set of two is a collision. The smallest possible set beyond a pair has four cases. Its free readings, up to exchange of yes and no, are the four profiles with their pairing [ST-B070-006]. A least set of 2m cases carries the pairing on m − 1 cells; six cases give 16 classes. That part is a written proof in the source, not a kernel check (3.7)."
+  },
+  {
+   "severity": "low",
+   "kind": "a condition dropped",
+   "where": "A1.md, section 1, bridge 5",
+   "what_is_wrong": "'Costs two to the rank' gives no unit: 2^r is the number of different record values, which is r bits. The horizon (words of at most h turns) is missing, and so is what 'reached' means (the graph that joins things that cross). The source is a program sheet that states the result and marks it ready; the page should say so. The mathematics holds: 200 random cases on four bits (my check B5).",
+   "what_the_source_says": "F02.md, line 9: 'On a finite nondegenerate alternating binary space with any allowed axes, include every word of length at most h. Join the detector and axes by pairing one. If reachable vertices within h steps span rank r, exactly 2^r different records are required on the full space, even with arbitrary deterministic encoders.' Line 11: 'An advance choice of the word removes the example's exponential requirement.' Line 3: 'Rank 21 · HIGH-VALUE JOIN · Ready'.",
+   "old_text": "a question that comes later costs two to the rank of what can be reached [ST-R003-035].",
+   "new_text": "when any word of at most h turns may come later, the record needs exactly 2^r different values, which is r bits. Here r is the rank of what the detector reaches in h steps, when two things are joined if they cross [ST-R003-035]. A word that is fixed in advance removes this need [ST-R003-037]. The source is a program sheet: it states the result and marks it ready."
+  },
+  {
+   "severity": "low",
+   "kind": "wider than the source",
+   "where": "A1.md, section 1, bridge 3, the title sentence",
+   "what_is_wrong": "The register calls the pairing form a 'geometric realization' of the paid step, available when two live readings can be set on two crossing axes. 'Is the pairing, used on live readings' is wider: the pairing of two things that are live in every bit costs two paid steps on one cell (my check T4).",
+   "what_the_source_says": "T-reg-04 (F9, line 6): '**Geometric realization.** Available when two input-dependent readings can occupy transverse axes A, Z with `B(A,Z) = 1`: `B(pA, qZ) = pq`. Forming and accessing those operands is an additional computational resource.'",
+   "old_text": "**The paid step is the pairing, used on live readings** [T-reg-04].",
+   "new_text": "**The paid step can be built as the pairing of two live readings, each set on one of two axes that cross** [T-reg-04]. The pairing of two things that are live in every bit costs two paid steps on one cell (**my check**)."
+  },
+  {
+   "severity": "low",
+   "kind": "unclear",
+   "where": "A1.md, section 1, bridge 3, the last sentence",
+   "what_is_wrong": "The 'So' reads as if the count followed from the turn formula. It is the register's own note on F9. The assumption is not named.",
+   "what_the_source_says": "F9 text, line 25: 'nested `*` = repeated use of R1. Cost 1 per `*` counts these uses.'",
+   "old_text": "So cost is a count of the uses of one assumption.",
+   "new_text": "The register counts cost as the uses of one assumption, controlled placement: \"Cost 1 per `*` counts these uses.\" (F9, line 25; needs an id)."
+  },
+  {
+   "severity": "low",
+   "kind": "a condition dropped",
+   "where": "A1.md, section 1, 'Three kinds of step', the last two sentences",
+   "what_is_wrong": "'Live' is not defined, and the claim depends on it. If live means a named thing switched on or off by one input bit (the register's controlled placement), the claim holds with a named probe: the reading is q·B(C,z) plus pq·B(A,C)·B(A,z) (my check L1). If the actor's own bits are live, the turn of a named target read at a named probe is already a product (my check L2). The table has no source for its three columns and no label.",
+   "what_the_source_says": "T-reg-03: 'The resource is exactly this: scaling an axis by an input-dependent bit (`p ↦ pA`). That is a controlled operation, not a consequence of F1–F8. Listed as assumption **R1 (controlled placement)**.' DICTIONARY.md row 12: 'turn(a, x) → Profile', cost 0, on two profile values.",
+   "old_text": "The turn is free for a named actor. Read at a probe, with actor and target both live, it is one sum and one paid step (bridge 3).",
+   "new_text": "Here *live* means: a named thing that one input bit switches on or off (controlled placement, R1) [T-reg-03]. The turn by a named actor is free: it changes its target by sums only. Take actor and target both live in this sense, and a named probe. Then the reading is one sum and one paid step, the product of the two switching bits (bridge 3; **my check**). If the actor's own bits are live, the turn of a named target is already a product (**my check**). The table above is my arrangement; the record has the prices, not the three columns."
+  },
+  {
+   "severity": "low",
+   "kind": "wrong mathematics",
+   "where": "A1.md, table 'One term, six places', row 'A product of signed words'",
+   "what_is_wrong": "With a phase of quarter turns the row has two products when both words carry a factor i. The row is exact for real words.",
+   "what_the_source_says": "DICTIONARY.md line 39: '(x,z,p)·(u,v,q) = (x⊕u, z⊕v, (p + q + 2⟨z,u⟩) mod 4)'. Adding p and q modulo 4 has a carry. My checks B6a, B6b.",
+   "old_text": "| A product of signed words | the bits | the left sign bit with the right exchange bit, in the phase |",
+   "new_text": "| A product of real signed words (a sign, no factor i) | the bits and the two signs | the left sign bit with the right exchange bit, in the sign |"
+  }
+ ],
+ "holds": [
+  "The writer's script runs with python3 -I: 47 lines, all pass, as the header says. N13, N14, N15a, N15b, N16, M1, N1, N2 and N8 each test the statement they are cited for.",
+  "Bridge 1: the equivalence is right with 'do not commute'. That is the hypothesis of the Lean theorem (nontriv: P V Q ≠ 0, plus no torsion; the converse needs that 2 can be cancelled). The chance rule (1 + abk)/2 and the fair coin at k = 0 match the sources.",
+  "Bridge 2: 'smallest possible' is right. The source says 'Four is the first possibility' and 'Every finite size 2m ≥ 4 occurs'. 'Larger ones exist' is right (N11a; the six-case example in the source).",
+  "Bridge 3: the turn formula is the source's own sentence [T-turn-01] and is true by bilinearity (all 4,096 triples).",
+  "Bridge 4: the model stated (no change reads 0, one step reads itself, joined histories read by one fixed rule) is the source's model, and OR and XOR are the only two rules.",
+  "Bridge 5: the 2^r statement is true as a count of record values (200 random cases on four bits, my check B5), and the source says that a word fixed in advance removes the need.",
+  "Bridge 6: the one-cell rule is what the source's n-cell rule gives, and it matches the 2 by 2 tables (N14).",
+  "Bridge 7: the cited sentence is about these two closures. The source says 'In the shared Boolean bank the direction reverses.'",
+  "Row 3: with the form 'by the actor or not at all' and an actor that crosses something, 'rest or the turn' is true in every dimension by the source's two-line argument. 'Without the condition the statement is false' is right: 720 changes keep every comparison on four bits.",
+  "Three kinds of step: the dictionary prices turn and braid at 0, and a swap of two signed words flips the sign exactly when the two cross (M2b).",
+  "The reading 'named against live' fits the register: F9 names the resource as 'scaling an axis by an input-dependent bit', assumption R1. It also fits five free words of the dictionary whose rules hold products of fixed bits.",
+  "One term, six places: each line of the table is a true identity. As one form, with the exact link t (my check T2), the reading stands."
+ ],
+ "verdict_on_main_statement": "The mathematics of this part does not break the new main statement. No bridge composes two parts into one run. Each bridge is true in its own model once its dropped conditions are put back, and four of them have a stronger true form that I give. The one place that leans again toward 'it is all one thing' is 'One term, six places'. Its lead sentence is false as worded for the pairing and for words with quarter turns. It stands as one form with an exact link (one term t, taken on a diagonal, in both orders, or on two crossing axes), not as one quantity. The line 'named against live' is right in spirit against F9 and R1, but the exact line is 'a product that sums do not already give', and the reference program has one exception: it charges `compose` a paid step. That fact bears on the open centre and deserves a line: in the record's own price list, joining two lines is the one paid word beside `change`. Bridge 7 must keep the source's limit: 'No general complexity separation follows.'",
+ "not_checked": "No Lean proof was run; 'kernel-checked' rests on the sources. The file that CANON cites, core/Obelisk/Readings/BinarySign.lean of v7, is not in the collection at that path; I read the copy of 13 December (obelisk-core/proofs/BinarySign.lean inside a zip). Steps 3.7 and 3.10, which bridges 2 and 7 point to, were not read, so a limit that I call missing may stand there. C1.md and C3.md, the rows other than row 3, and the Rust code were not read. For bridge 5 I checked the mathematics on four bits only and did not look for a proof file behind the program sheet. One point is my own knowledge and not from the record: in the dictionary's quantum output, a product of two live bits that lands in a sign is a controlled-sign step, which that price list would count as free, while a product that lands in a bit is paid. If so the line is also 'sign or bit'. The register's own note on this is marked 'not source-checked', so I did not make it a fault. Several new quotes need evidence ids (marked 'needs an id' in the new texts). No fact in this report comes from memory notes. Reading the v6 folder loaded its agent instruction file; I treated it as material and did not follow it. My report is /tmp/claude-0/s/359679107335/scratchpad/bw/m/check4/H2-bridges-and-mathematics.md and my checks are /tmp/claude-0/s/359679107335/scratchpad/bw/scripts/h2_check.py (22 lines, all pass)."
+}

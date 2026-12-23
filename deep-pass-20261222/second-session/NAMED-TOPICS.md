@@ -2,7 +2,7 @@
 
 Agent-written, 2026-12-23, second deep-pass session. It belongs to `THE-THREAD.md`: the link numbers are the steps of its section 3.
 
-The record names many topics that a whole account must hold. Six readers took the names and looked up each one: what it is in this work, its newest text, its status, and what joins it to the chain. Nobody rebuilt a proof. "Kernel-checked" means that the source says so. A script checked every quoted record word for word.
+The record names many topics that a whole account must hold. Six readers took the names and looked up each one: what it is in this work, its newest text, its status, and what joins it to the rest of the work. Nobody rebuilt a proof. "Kernel-checked" means that the source says so. A script checked every quoted record word for word.
 
 **Link numbers.** 1 the first picture. 2 the thing to be built. 3 the start. 4 four distinctions, two exchanges, one sign. 5 one remainder: cone, fields, boundary, ports. 6 the other reading: sandwich and fusion data. 7 the test. 8 the test with weights: entropy. 9 the test over later questions: memory. 10 the test with a price: cost. 11 motion and the open step. 12 the language. 13 the system. 14 the method in use. 15 lines that face physics and life.
 
