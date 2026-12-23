@@ -3,5 +3,6 @@
  3 PASS fixed-width memory for n=6: ceil(log2 26282) = 15 bits (source: 15)
  4 PASS Task 85 worst-case depths from scratch: {'answer': 2, 'both ready': 3, 'restore': 6} (source: 2, 3, 6)
  5 PASS world 726: orders 12 and 21 leave tables 885 and 404; request 0 replies 1 and 0 (source: 885 and 404, request 0 distinguishes them)
+ 6 PASS 16 term functions; survivors ['F=y (passive exchange)', 'F=x xor s(x xor y)']; active ones ['F=x xor s(x xor y)'] (source: exactly two, only x xor s(x xor y) active)
 
-5 of 5 replays pass
+6 of 6 replays pass

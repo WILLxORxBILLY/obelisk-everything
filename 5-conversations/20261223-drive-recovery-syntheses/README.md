@@ -6,7 +6,9 @@ Agent-written, 2026-12-23. Copied at Billy's request ("Yeah then keep going", De
 
 **Checks done when copying.** Every file's size equals the size Drive reports. Four files also match the SHA-256 that an earlier session recorded in `deep-pass-20261222/DRIVE-FILES-NEWER-THAN-COPY.tsv` (`THE-OPERATIONAL-SPINE.md`, `BREAKTHROUGH-READING-MAP.md`, and the spine and breakthrough-passages zips). All 14 zips pass `unzip -t`. Checksums of every file are in `../20261223-drive-recovery-syntheses.sha256`. No script inside the zips was run.
 
-**Not copied.** The 12 MB multi-cut zip (see the table), the 11 GB recovery master v11 (15 parts) and its small receipts (`V11-MASTER-RECEIPT.json`, `V11-SPLIT-*`, `V10-FULL-MEMBER-REBUILD-*`, `Codex-v10-exact-original-tail-71-paths.zip`, `Codex-Obelisk-v11-portable-master-verification-kit.zip`). Many source files the zips recover are already in `3-studies/`.
+**What is new to the repo.** By SHA-256, every archived source file inside these zips (the `exact/` trees recovered from `obelisk-research-20261220`) already exists in this repo as a loose file. What the zips add is the recovery's own material: 99 recovered overnight passages in the breakthrough-passages zip (`sources/SRC-*.md`), message excerpts, receipts, crosswalks and the replay scripts that effort wrote. Counted on Dec 23 against all loose `.md`, `.lean`, `.obl`, `.py`, `.json`, `.txt`, `.tex` and `.csv` files.
+
+**Not copied.** The 12 MB multi-cut zip (see the table) and the 11 GB recovery master v11 (15 parts) and its small receipts (`V11-MASTER-RECEIPT.json`, `V11-SPLIT-*`, `V10-FULL-MEMBER-REBUILD-*`, `Codex-v10-exact-original-tail-71-paths.zip`, `Codex-Obelisk-v11-portable-master-verification-kit.zip`). Many source files the zips recover are already in `3-studies/`.
 
 | Drive modified (UTC) | Synthesis | Zip with it |
 |---|---|---|

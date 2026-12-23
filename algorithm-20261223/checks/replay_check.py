@@ -112,5 +112,24 @@ enc=lambda t:sum(b<<k for k,b in enumerate(t))
 t=bits(726); a=req(req(t,1)[1],2)[1]; b=req(req(t,2)[1],1)[1]
 check(f"world 726: orders 12 and 21 leave tables {enc(a)} and {enc(b)}; request 0 replies {req(a,0)[0]} and {req(b,0)[0]} (source: 885 and 404, request 0 distinguishes them)", (enc(a),enc(b))==(885,404) and req(a,0)[0]!=req(b,0)[0])
 
-# Not replayed: GAMMA's 16-term-function claim (needs its substitution language).
+# 3. The crossing law as the one active survivor (GAMMA §1; 3-studies/otherness/gamma-logic-01a2913b/Report.md §3).
+# Questions are rows on a two-point orbit; s swaps the two entries; terms are XOR-combinations of x, s(x), y, s(y): 16 term functions.
+rows=list(itertools.product([0,1],repeat=2)); sw=lambda r:(r[1],r[0]); xr=lambda a,b:(a[0]^b[0],a[1]^b[1])
+def term(c):
+    def F(x,y):
+        out=(0,0)
+        for bit,v in zip(c,(x,sw(x),y,sw(y))):
+            if bit: out=xr(out,v)
+        return out
+    return F
+survivors=[]
+for c in itertools.product([0,1],repeat=4):
+    F=term(c)
+    keeps=all(F(x,x)==x for x in rows)                                # a repeated question remains itself
+    rev=all(len({F(x,y) for y in rows})==4 for x in rows)             # reversible in y at each x
+    if keeps and rev: survivors.append((c, any(F(x,y)!=y for x in rows for y in rows)))
+names={(0,0,1,0):'F=y (passive exchange)',(1,1,0,1):'F=x xor s(x xor y)'}
+check(f"16 term functions; survivors {[names.get(c,c) for c,_ in survivors]}; active ones {[names.get(c,c) for c,a in survivors if a]} (source: exactly two, only x xor s(x xor y) active)",
+      len(survivors)==2 and [c for c,a in survivors if a]==[(1,1,0,1)])
+
 print(f"\n{sum(OK)} of {len(OK)} replays pass")
