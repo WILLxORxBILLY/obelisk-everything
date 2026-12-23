@@ -8,7 +8,7 @@ Agent-written, 2026-12-23, for Billy. One document in four parts, plus templates
 
 **Status words.** "Lean-checked" and "proved" mean that the source says so. I re-ran no Lean and no program from the collection. "My check" means my own program, `checks/algorithm_check.py`, written from the source text and run here (output in `checks/algorithm_check.log`; 13 of 13 pass). "My reading" marks my own interpretation.
 
-**Drive.** Version 2 of this document (same day) folds in all eleven syntheses on Billy's Drive from Dec 22, 21:15 UTC to Dec 23, 19:23 UTC, read in full through the Drive connector. Five of them (Dec 23, 11:20 to 19:23 UTC) are newer than anything in this repo. Drive files are cited as `drive:NAME §n`, with the Drive file id in the table "The Drive files" below. They are not copied into the repo: where they go is Billy's call.
+**Drive.** Version 2 of this document (same day) folds in all twelve syntheses on Billy's Drive from Dec 22, 21:15 UTC to Dec 23, 19:30 UTC, read in full through the Drive connector. Five of them (Dec 23, 11:20 to 19:23 UTC) are newer than anything in this repo. Drive files are cited as `drive:NAME §n`, with the Drive file id in the table "The Drive files" below. They are not copied into the repo: where they go is Billy's call.
 
 **Order.** Newest material counts most. Material from before about 2026-11-26 is early. Who wrote a text gives it no weight by itself.
 
@@ -47,7 +47,7 @@ Why it works, in one line (my reading, tested in section 1.12): the claimed "two
 
 ---
 
-## What the Drive adds (Dec 22, 21:15 UTC, to Dec 23, 19:23 UTC)
+## What the Drive adds (Dec 22, 21:15 UTC, to Dec 23, 19:30 UTC)
 
 ### The Drive files
 
@@ -55,6 +55,7 @@ All are AI-written recovery syntheses in Billy's Drive folder `13e31s1DH1Dum2GBh
 
 | Modified (UTC) | File | Drive id | In this repo before today |
 |---|---|---|---|
+| Dec 23, 19:30 | `OVERLAP-ORDER-RECIPROCITY-AND-COMPOSITION.md` | `1yealFLz6HjruFpScvvCWRb3x9uhXqvEm` | no |
 | Dec 23, 19:23 | `FIVE-CONTACT-TO-CONTEXTUAL-REUSE.md` | `1kqykBUaqMwGgSIH-RMD7yyMbFiCfdp4J` | no |
 | Dec 23, 18:56 | `GAMMA-FROM-RETENTION-TO-SELECTION.md` | `1Qj2DIEHIlnIe9WLiO8JqSHUHnt94mCBF` | no |
 | Dec 23, 18:42 | `CROSSINGS-CONTINUITY-AND-ADMISSION.md` | `1RrntTgO4wntxkEG64arduqvJJLU3fS_4` | no |
@@ -66,6 +67,8 @@ All are AI-written recovery syntheses in Billy's Drive folder `13e31s1DH1Dum2GBh
 | Dec 23, 00:50 | `HOW-THE-BREAKTHROUGHS-BECAME-POSSIBLE.md` | `15l3sy8M_QscioxGwSFSpblAv0-12wokk` | quotes only |
 | Dec 22, 23:06 | `THE-OPERATIONAL-SPINE.md` | `1gJ7WiB5chOWDTIts6GR0zyaqSkh52oNg` | quotes only |
 | Dec 22, 21:15 | `BREAKTHROUGH-READING-MAP.md` | `1OAhYlj0b997RpjxLYPy86GcUJ63jY8o0` | quotes only |
+
+**The sources are in this repo.** The studies these syntheses recover from the sealed archive are already in `3-studies/` (for example `3-studies/exchange-and-witnesses/gamma-reciprocal-01a2913b/`, `3-studies/otherness/gamma-necessity-01a2913b/`, `3-studies/otherness/axiom-return-1220/`, `3-studies/whole-picture-and-reviews/concord-29159/`, `3-studies/exchange-and-witnesses/overlap-order-01a2915b/`, `3-studies/exchange-and-witnesses/frontier-01a290db/`). Where I quote a study directly below, the quote was checked against that file. The parent session's write-up version 19 (branch `claude/modest-ramanujan-xt1cwm`) covers the same six newest syntheses.
 
 Every one of them says the 121 overnight recording gaps stay open: "**Native recording gaps remain 121:** Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0." (`drive:FIVE-CONTACT §Custody`).
 
@@ -108,6 +111,14 @@ Every one of them says the 121 overnight recording gaps stay open: "**Native rec
 **13. Certificate failures, more of them.** "`Orientation.cert.lean` historically widened budget zero to budget one in its rejection statement." (`drive:WITNESS-TO-AUTONOMY §2`). "The historical compiler correct-output result silently used 2,4,6 inputs for 21,35,7 outputs." (`drive:CROSSINGS §4`). And a receiver gotcha: "The evidence\_unit\_id is an exact normalized text identity, not an occurrence ID." (`drive:RECEIVER-HANDOFF`).
 
 **14. The order of the reasoning.** The trajectory synthesis puts the results "in order of logical dependence": incidence and future equivalence; a rank test as a trigger; trigger, permission and execution kept apart; a history mark that breaks symmetry and is renewed; then exact decoders and bounds (`drive:RESEARCH-TRAJECTORY §5`). My reading: this is the algorithm's own order of application, and Part 4's protocol follows it.
+
+**15. Composition has a price, set by the largest fibre.** "It is not valid to reuse a pair chart independently on overlapping slots without charging the decoding." (`drive:OVERLAP-ORDER §1`). For a chain of slots with k mixed cuts, the archived proof gives "d^k q^(n−2k) attained records,     μᵏ inputs in its largest fibre." (`3-studies/exchange-and-witnesses/overlap-order-01a2915b/Proof.md`, line 131). So the supplement is $\lceil\log_2 \mu^k\rceil$ bits: the F24 count again, multiplied across isolated seams. This is the cost that step 6 of Dec 18, "Repeat after composition", has to pay.
+
+**16. A relation that lasts blocks the next distinction.** "The very parity that made the relation durable obstructs a new distinction." (`3-studies/exchange-and-witnesses/frontier-01a290db/Report.md`, line 121). The next encounter can recover another distinction only with new access from outside.
+
+**17. From one two-answer question to the signed law and the cone.** "It starts from an available two-answer question. It recovers the exchanges, the signed composition law, an exact distinction between four directions and every rational direction, and the cone of pooled comparisons." (`3-studies/otherness/axiom-return-1220/Result.md`, line 7). The pooled counts obey `t²−x²−z²=4(AD−B²).` (same file, line 104). The quarter turn appears earlier than the overnight work: "Consecutive replies transform by (a,b) ↦ (b,¬a)" (`3-studies/memory-and-records/context-1220/Cycle.md`, line 22). The same file's limit: "We recovered the action of a composite. We did not recover permission to execute its factors separately."
+
+**18. Preserving a query is a further demand, not D4 itself.** "Applying D4 to a query and demanding that the query be preserved wherever possible are logically different." (`3-studies/exchange-and-witnesses/gamma-reciprocal-01a2913b/Report.md`, line 79). My reading: this is the cleanest statement of what selection costs. The judgment says what a record can answer. Choosing a next act needs an obligation added to the target, and the obligation must be named in 𝒜.
 
 **What the Drive does not change.** None of the eleven closes a recording gap, finds the missing late sources (`Shared.optimal`, `Escape.wordCube`, the prime theorem file), or derives a selection law from bare comparison. The spine's last line on this: "the central uncompleted integration is a proof of a compositional primitive contract that itself forces the relevant observation family, selection/persistence criteria, weighting and compatible joint realization."
 
@@ -373,7 +384,7 @@ Every form keeps the same middle: fix cases, record and answer; find two cases w
 
 # Part 3. What it achieved
 
-Newest first; rows D1 to D12 come from the Drive syntheses of Dec 23 and are the newest. For each result: what it says, how the algorithm produced it (which step did the work), its status, and the evidence. Status words: **Lean** (the source reports a Lean check), **written** (a written proof), **finite** (an exhaustive or sampled computation), **refuted** (a counterexample), **open**. "Mine" means I reproduced it in `checks/algorithm_check.py`.
+Newest first; rows D1 to D15 come from the Drive syntheses of Dec 23 and are the newest. For each result: what it says, how the algorithm produced it (which step did the work), its status, and the evidence. Status words: **Lean** (the source reports a Lean check), **written** (a written proof), **finite** (an exhaustive or sampled computation), **refuted** (a counterexample), **open**. "Mine" means I reproduced it in `checks/algorithm_check.py`.
 
 In every line below the algorithm's contribution has the same shape (my reading): a claim was turned into cases, a record and an answer; then either a collision was found, or the absence of one was proved, and the premises that made it work were named.
 
@@ -393,6 +404,9 @@ In every line below the algorithm's contribution has the same shape (my reading)
 | D10 | **The repair is forced in content and counted exactly.** "r is sufficient iff r=q XOR c"; minimum labels "max over attained r of the number of distinct T rows at r" | Minimum repair (`CANON.md` question 3) | archived Lean (`Boundary.lean`, `boundary-29078`) | `drive:HOW-THE-BREAKTHROUGHS §4`, `drive:PROOF-BANK §2` |
 | D11 | **Comparison is blind to its radical.** Separating k directions in the radical needs an extension of rank k | Test on the comparison record | archived report and Lean | `drive:PROOF-BANK §2` |
 | D12 | **Answer, readiness and restoration cost 2, 3 and 6 requests,** with the exact formula `D=min_p(|p|+max(d0,d1))` | Changing the terminal obligation changes the task | archived; BFS replay there | `drive:EXECUTION-SETTLEMENT §V` |
+| D13 | **The price of reusing a chart across overlapping slots** is the largest fibre at each cut: $\mu^k$ inputs in the largest fibre, so $\lceil\log_2\mu^k\rceil$ supplement bits | The test after composition, with the minimum repair counted per seam | archived proof and Lean; 762-mask replay there | `drive:OVERLAP-ORDER §§1–2`; `overlap-order-01a2915b/Proof.md` line 131 |
+| D14 | **From two replies to the cone.** One two-answer question gives `X² = Z² = I,   XZ = −ZX,   (XZ)² = −I.` and the pooled cone `t²−x²−z²=4(AD−B²).` | Stripping: build only from finite replies and name each added operation | archived written proof and Lean; determinant controls replayed there | `axiom-return-1220/Result.md` lines 7, 45, 104 |
+| D15 | **Reciprocal transfer needs every product sector.** 4,096 permission menus: 3,969 complete, 36 minimal two-edge menus; the full term needs at least 11 shared ANDs, and 11 are attained | The test on admission, then the paid cost | archived report and Lean; replayed there | `drive:OVERLAP-ORDER §4` |
 | 1 | **What a frame turn fixes, no record resolves.** "A reusable record Q fails to determine the orientation χ precisely when some nonzero simultaneous frame turn fixes Q everywhere." And a repair must be a new read: "A new label computed solely from r can never distinguish an already-collided pair." | The test run over all 4,096 menus of one experiment; every collision matched a symmetry: "The 184 unresolved menus coincide exactly with the menus fixed by some nonzero frame turn: 180 fixed by exactly one, 4 fixed by all three." | written; finite replay (Dec 23, on Drive) | `Q164` (sealed by Dec 21, 00:39 UTC), `Q165`, `Q166` |
 | 2 | **Prime power means.** "for prime p≥5, 0<m<p(p−1)/2, p∤m, equality of ordinary power means through degree p−1 forces all entries equal." | A decoder from moments exists exactly when equal moments force equal lists; proved "directly using the existing `Obelisk.recovery_iff_constant_on_fibres` theorem" | Lean reported (UI 10:41 to 10:47 AM, Dec 21); "a historical report until the actual file is recovered and independently replayed" | `gap-results-024`, `gap-results-026`, `ov-beal-018`, `gap-results-025` |
 | 3 | **Quarter turn under stated premises.** Supply Force (two readings fix the next), Coverage (all four pairs attainable) and Reachability; then exactly one four-step cycle, `T(a,b) = (b, 1 XOR a)`. "Nothing about angles, orthogonality, entropy, Hilbert space or spatial dimension has been stipulated." | Force applied to the next reading; uniqueness by the recovery theorem: "This uniqueness result now passes Lean verification against Obelisk’s existing recovery theorem." | Lean reported; premises supplied: "Whether that reachability follows from a more primitive Obelisk requirement remains open."; mine (the 4-cycle) | `pt-supplied-012`, `pt-supplied-013`, `ov-beal-011`, `ov-beal-012`, `gap-results-028` |
@@ -448,6 +462,8 @@ A no with a witness is a designed output (`Q36`). These are the ones the record 
 | 16 | A universal pair-product obstruction (K11) | "Seed 716651 refutes the universal pair-product obstruction" | `gap-results-014` |
 | 17 | P versus NP statements in a Dec 17 report | "not proved here, and not checked by anyone. They should be marked as imported and unverified, or removed." | `gap-results-020` |
 | 18 | APW Conjecture 33 (an outside problem) | "refutes APW Conjecture 33"; "two states in one output fibre with different coherent information" | `Obelisk-Full-Picture-19Dec.md` lines 93 and 117 (Dec 19); not checked here |
+| 23 | A negative-control splice | "Another earlier negative-control splice used T\_h(z) rather than T\_X(z)" | `drive:OVERLAP-ORDER §7` |
+| 24 | A stored adjacent braid on charts | "No chart satisfies its literal stored adjacent braid." | `drive:OVERLAP-ORDER §1` |
 | 20 | A rejection certificate | "`Orientation.cert.lean` historically widened budget zero to budget one in its rejection statement." | `drive:WITNESS-TO-AUTONOMY §2` |
 | 21 | A compiler correctness claim | "The historical compiler correct-output result silently used 2,4,6 inputs for 21,35,7 outputs." | `drive:CROSSINGS §4` |
 | 22 | An HC4 rank test | "passes 263,424 coordinate tests and Walsh mod-64 comparisons but disagrees on 1,936 outputs" | `drive:CROSSINGS §4` |
@@ -541,6 +557,7 @@ Templates in this folder:
 | **Profiles confused with Force answers** | "the names must not be identified" (`mp-peer-005`). | Say which of the two readings a name is. |
 | **A geometric reading taken as a derivation** | "I will also keep the enacted F18 turn distinct from the geometric quarter turn." (`O-beal-b-013`). | Treat a geometric match as a reading until a construction joins it. |
 | **A certificate that silently changed its claim** | "`Orientation.cert.lean` historically widened budget zero to budget one in its rejection statement." (`drive:WITNESS-TO-AUTONOMY §2`) | Store the claim, the expected budget and the returned certificate separately. |
+| **A chart reused across overlapping slots** | "It is not valid to reuse a pair chart independently on overlapping slots without charging the decoding." (`drive:OVERLAP-ORDER §1`) | Charge the decoding at every cut; the price is the largest fibre. |
 | **Depth read as width, or answers read as permissions** | "Depth 15 and width 15 are different quantities." (`drive:CROSSINGS §1`); "Four successful-contact futures suffice, but named-edge permission takes six." (`drive:FIVE-CONTACT §4`) | Count each separately, and say which one is reported. |
 | **A lower bound on information read as a mechanism** | "It does not establish the need for an external authority, a random generator or a separately stored bit." (`pt-algorithm-006`). | Report the count and, separately, where the bit could come from. |
 
@@ -620,7 +637,7 @@ prove force(r12,1,change(ac,bd),0)
 ## What I could not check
 
 - I ran no Lean, no Rust, no Swift and no Python from the collection. Every "Lean-checked", "proved" and "verified" above is the source's own word, except where marked "mine".
-- I read the eleven Drive syntheses in full through the Drive connector, but not their zips (exact archived sources, Lean files, `.obl` programs and the replays written by that session). Results the syntheses mark as "replayed there" were not replayed by me. The 11 GB v11 master on the Drive was not opened.
+- I read the twelve Drive syntheses in full through the Drive connector, but not their zips (exact archived sources, Lean files, `.obl` programs and the replays written by that session). Results the syntheses mark as "replayed there" were not replayed by me. The 11 GB v11 master on the Drive was not opened.
 - The overnight work of Dec 21 is rebuilt from screen recordings. 121 gaps remain open (`deep-pass-20261222/WRITE-UP.md`, "The Codex recovery count"). I did not unpack the split recovery zips; I relied on the deep-pass claims for them.
 - I did not count the sessions that received the Dec 20 order "FORCIBLY USE OBELISK ALGORITHM TO PROVE REDUCE OR UNIFY".
 - I did not check the outside results that the Dec 19 overview lists under its two theorems, including the APW Conjecture 33 refutation.
