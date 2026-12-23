@@ -120,7 +120,7 @@ Every one of them says the 121 overnight recording gaps stay open: "**Native rec
 
 **18. Preserving a query is a further demand, not D4 itself.** "Applying D4 to a query and demanding that the query be preserved wherever possible are logically different." (`3-studies/exchange-and-witnesses/gamma-reciprocal-01a2913b/Report.md`, line 79). My reading: this is the cleanest statement of what selection costs. The judgment says what a record can answer. Choosing a next act needs an obligation added to the target, and the obligation must be named in 𝒜.
 
-**What the Drive does not change.** None of the eleven closes a recording gap, finds the missing late sources (`Shared.optimal`, `Escape.wordCube`, the prime theorem file), or derives a selection law from bare comparison. The spine's last line on this: "the central uncompleted integration is a proof of a compositional primitive contract that itself forces the relevant observation family, selection/persistence criteria, weighting and compatible joint realization."
+**What the Drive does not change.** None of the twelve closes a recording gap, finds the missing late sources (`Shared.optimal`, `Escape.wordCube`, the prime theorem file), or derives a selection law from bare comparison. The spine's last line on this: "the central uncompleted integration is a proof of a compositional primitive contract that itself forces the relevant observation family, selection/persistence criteria, weighting and compatible joint realization."
 
 ---
 
@@ -462,7 +462,7 @@ A no with a witness is a designed output (`Q36`). These are the ones the record 
 | 16 | A universal pair-product obstruction (K11) | "Seed 716651 refutes the universal pair-product obstruction" | `gap-results-014` |
 | 17 | P versus NP statements in a Dec 17 report | "not proved here, and not checked by anyone. They should be marked as imported and unverified, or removed." | `gap-results-020` |
 | 18 | APW Conjecture 33 (an outside problem) | "refutes APW Conjecture 33"; "two states in one output fibre with different coherent information" | `Obelisk-Full-Picture-19Dec.md` lines 93 and 117 (Dec 19); not checked here |
-| 23 | A negative-control splice | "Another earlier negative-control splice used T\_h(z) rather than T\_X(z)" | `drive:OVERLAP-ORDER §7` |
+| 23 | A negative-control splice | "Another earlier negative-control splice used T_h(z) rather than T_X(z)" | `drive:OVERLAP-ORDER §7` |
 | 24 | A stored adjacent braid on charts | "No chart satisfies its literal stored adjacent braid." | `drive:OVERLAP-ORDER §1` |
 | 20 | A rejection certificate | "`Orientation.cert.lean` historically widened budget zero to budget one in its rejection statement." | `drive:WITNESS-TO-AUTONOMY §2` |
 | 21 | A compiler correctness claim | "The historical compiler correct-output result silently used 2,4,6 inputs for 21,35,7 outputs." | `drive:CROSSINGS §4` |
