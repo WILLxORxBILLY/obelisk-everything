@@ -183,12 +183,26 @@ counting step is the true reason for the triangular bound at small p.
   is (1/m)·(sum of c_r r^p) = (1/m)·(sum of c_r r) = 0. Example: (0,0,5,5,10) has fifth
   power mean 21,250 and its partner of length 12 has 20,944.
 
-### 2d. The decoder in the new range
+### 2d. The decoder in the new range (partly done)
 
 The decoder of section 1 is proved for the triangular range only. For the lengths that 2a
-adds, the record still forces the length, so a decoder exists (F15). An algorithm that
-reads the moments only is **open** for that range. It must read the powers of 2 in the
-record, not the powers of p.
+adds, the record still forces the length, so a decoder exists (F15).
+
+**Done (computed here, `b16_parity_decoder.py`).** If the list is an integer list in lowest
+form for the prime 2 (its entries are not all of one parity), the record gives the square
+of the parity balance: with d the difference of two independent draws,
+g = sum over j <= J of (-2)^j E[C(d, j)] is a fixed combination of the J means, and
+g = (E/L)^2 modulo 2^(J+1). When both candidate lengths are odd, have no common factor and
+2nm <= 2^J, only the true length L makes g·L^2 the square of an odd integer smaller than
+L. Reason: a second length would give L·E' = L'·E up to sign, so L divides E. Test: 37,491
+random lists for ten pairs of lengths, 0 wrong answers.
+
+**Open.** To find that lowest form (the power of 2 that scales the list) from the record
+alone. Below the true scale g is 1; at the true scale it is not 1. A start value that is
+surely below the true scale is the missing step. One even length is also not done.
+
+**Also open for p = 5:** m = 16 has no collision for u up to 5, and no obstruction
+modulo 64.
 
 ## 3. B05: the exact optimum is reached at every small size
 
