@@ -29,8 +29,13 @@ I re-ran `deep-pass-20261222/tools/math_check.py` (agent-written, not collection
 - `V6/` = `2-core-and-proofs/20261222-repo-obelisk-v6/` (repo copy; `THEORY.md` is dated "As of 15 December 2026").
 - `OV:` = `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!`; `OV1.69:` and `OV3.26:` = the two additions zips. These are overnight sessions of Dec 21 (00:40 to about 13:49 UTC), rebuilt from screen recordings. Phone time is UTC minus 3 (WRITE-UP, `pt-latest`).
 
-**Drive files, read in full on Dec 23.** Cited as `DRIVE:<name>` with the file's Drive modified time (UTC). None is in the repo yet. Newest first:
+**Drive files, read in full on Dec 23.** Cited as `DRIVE:<name>` with the file's Drive modified time (UTC). None is in the repo yet; every primary source they cite is. Newest first:
 
+- `DRIVE:ROUTING` = `ROUTING-AND-RELATIONAL-QUOTIENT.md`, Dec 23 20:52.
+- `DRIVE:MULTICUT` = `MULTI-CUT-COMPLEXITY-AND-ADMISSION.md`, Dec 23 20:24.
+- `DRIVE:RECURSIVE` = `RECURSIVE-MEMORY-AND-OBSERVATION.md`, Dec 23 19:52.
+- `DRIVE:OVERLAP` = `OVERLAP-ORDER-RECIPROCITY-AND-COMPOSITION.md`, Dec 23 19:30.
+- `DRIVE:FIVE` = `FIVE-CONTACT-TO-CONTEXTUAL-REUSE.md`, Dec 23 19:23.
 - `DRIVE:GAMMA` = `GAMMA-FROM-RETENTION-TO-SELECTION.md`, Dec 23 18:56 (with `Codex-Obelisk-gamma-retention-selection-and-growth-20261223.zip`).
 - `DRIVE:CROSSINGS` = `CROSSINGS-CONTINUITY-AND-ADMISSION.md`, Dec 23 18:42.
 - `DRIVE:WITNESS` = `WITNESS-TO-AUTONOMY-AND-COST.md`, Dec 23 18:19.
@@ -42,7 +47,7 @@ I re-ran `deep-pass-20261222/tools/math_check.py` (agent-written, not collection
 - `DRIVE:SPINE` = `THE-OPERATIONAL-SPINE.md`, Dec 22 23:06.
 - `DRIVE:MAP` = `BREAKTHROUGH-READING-MAP.md`, Dec 22 21:15.
 
-All ten are readings of archived source files from Billy's sealed research repository (`obelisk-research-20261220` at `9eed5b7d`), checked by hash, plus fresh finite replays. They add many exact results, listed below under each dimension as **Drive, Dec 22–23**. The four Dec 23 afternoon files are the newest material in the whole record.
+All ten are readings of archived source files from Billy's sealed research repository (`obelisk-research-20261220` at `9eed5b7d`), checked by hash, plus fresh finite replays. They add many exact results, listed below under each dimension as **Drive, Dec 22–23**. The nine Dec 23 afternoon and evening files are the newest material in the whole record. The last five (19:23 to 20:52) recover older primary studies, Dec 17 to 20, that the overnight work rested on.
 
 ## Contents
 
@@ -172,6 +177,8 @@ reg_p2 = braid(reg_id, [0, 1, 1, 0, 1, 1])
 - **The signed lift is forced, its central sign is not.** "The signed lift is forced to anticommute." But between the split case and the quaternion case: "The three-axis symmetry alone leaves this bit free." "**The discriminating experiment is to compare XY with YX against a shared sign reference.**" (`3-studies/otherness/gamma-logic-01a2913b/Report.md` §5).
 
 **The sign from two replies** (`3-studies/otherness/axiom-return-1220/Result.md`, Dec 20 by folder). From one two-answer question, with swap S, comparison D and reversal N: "SD = NDS                 SDSD = N". "**The second operation in the signed product is D.**" On net counts this gives "X² = Z² = I,   XZ = −ZX,   (XZ)² = −I." "No extra sign register is needed." Plain words: the anticommuting pair is built from reply-swapping and reply-comparing; it is not assumed.
+
+**The turn is classified, its firing is not** (`3-studies/exchange-and-witnesses/admissible-operations/README.md`; `DRIVE:MULTICUT` §4). Require no new witness outside span(q,x) and preservation of positive comparisons. Then "For each q there is exactly one bit e(q) such that" "F_q(x) = x + e(q) B(x,q) q." The bit e(q) is free: "the idle rule remains admissible without motion" (`DRIVE:MULTICUT` §4). Plain words: the algebra fixes what a turn is; it does not make it happen.
 
 **6. Open.** That bare comparison forces the signed lift (binary × sign); `pt-start` found no proof. Deriving R1. The register's Pauli reading is marked "not yet source-checked" (`SPEC/F8/text.md:27`); my check confirms it.
 
@@ -331,6 +338,14 @@ refute reuse(profiles, v_both, [turn(A)])
 - **Cover law** (`3-studies/whole-picture-and-reviews/concord-29159/README.md`): a history machine succeeds iff there are sets $C_m$ with $x\in C_{i(x)}$, $g(m)\in\bigcap_{x\in C_m}P(x)$, $T_a(C_m)\subseteq C_{\delta(a,m)}$. "Requiring memory to factor through the present world restricts this to partitions." In the full-permutation family the minima are 2, n and n+1 for static, history and current-world memory.
 - **The boundary law** (`3-studies/exchange-and-witnesses/boundary-29078/Read.md` §1): "On a finite domain the minimum unrestricted number of new labels is max over attained r of the number of distinct T rows at r." And: "Extra time or random coins independent of the hidden history cannot restore exact recovery."
 
+**Drive, Dec 23 evening.**
+- **A complete prediction record can miss every event.** For the pair scanner, "Even on any given full original R, every event sequence of length d occurs". Costs: "With R(w) available, first d event bits need 2^d tags"; reconstructing R(w) from R(C^d w) needs 3^d; R(w) and events need 6^d (`DRIVE:RECURSIVE` §1; source `continuation-readout/whole-theory`).
+- **Indivisible readings from an injective rule.** Under Rule 90, "no single stochastic divider can transport the middle observation to the end on these preparations." "The underlying rule is injective on finite support by Laurent polynomial multiplication; the loss is observational." (`DRIVE:RECURSIVE` §3; source `3-studies/memory-and-records/endogenous-285a9/Bridges.md`).
+- **Learning a record costs differently from storing it.** A fixed run needs binomial(d, ⌊d/2⌋) preparations; an adaptive design needs "≤d+floor(d²/4)" (`DRIVE:RECURSIVE` §4).
+- **Scalar prediction versus physical memory.** "Reading L₀ suffices for every future probability exactly when L₀ = V." (`3-studies/exchange-and-witnesses/relationship-quotient/obelisk-lcs-reduction/eight-rows/session-synthesis/Synthesis.md`). An exact physical memory must keep the operator algebra: "For A=⊕ M_dj, the stated unassisted memory dimension is Σd_j, not dim V." (`DRIVE:ROUTING` §5).
+- **A restored endpoint is weaker than a return.** The old 414-write exchange "restored labels but left borrowed history affected in 153 visible starts"; the 1,610-word construction restores all hidden states (`DRIVE:ROUTING` §1).
+- **Full next-menu recording forces exponential state.** "Unrestricted branching then requires 2^(n−1) states for fixed first result at length n. A finite reversible system cannot supply this under unbounded branching" (`DRIVE:ROUTING` §2).
+
 **6. Open.** O22.1 (does a query enact itself). The physical step from memory class to density matrix beyond d = 4 and 16. Pricing the storage of a delayed mark (dimension 11).
 
 ---
@@ -360,6 +375,12 @@ refute reuse(profiles, v_both, [turn(A)])
 - "Meeting, admissibility, enactment and influence are kept apart. A shared port does not mean anything ran" (`mp-lastturns-007`).
 
 **5. Same object, and `.obl`.** `other` is fusion; dimension 2 is its algebra; dimension 6 is what must survive it. In `.obl`: `port [a, b]`, `line e_ab = compose(e_ac, e_cb)`, `w_star = witness(e_cs, e_ac, e_cb)` (`FND/obl-unified/Read.md:673, 771, 766`). `compose` "Eliminates shared port $q$ via quadratic compilation" (`DICTIONARY.md`).
+
+**Drive, Dec 23 evening.**
+- **Completed crossings do not give intermediate order** (`3-studies/exchange-and-witnesses/overlap-order-01a2915b/Proof.md`): "The universal implication fails." "Table 13 requires an extra bit for either fixed order. Table 21 permits both." The chain price is exact: $N_{records}=d^kq^{n-2k}$, $M_{max}=\mu^k$, $w=\lceil\log_2\mu^k\rceil$, so "extra memory exactly multiplicative across isolated seams" (`DRIVE:OVERLAP` §2, §8).
+- **One good local reading is not compositional correctness.** "For heterogeneous laws the reading is BᵢAⱼ, not the conjunction of their individual good properties." (`DRIVE:OVERLAP` §3).
+- **Reciprocal passage needs two sectors** (`3-studies/exchange-and-witnesses/reciprocity-01a290db/Report.md`): "all asymmetric transfers can be realized exactly when **each of two classes contains an admitted contact**." Of 4,096 permission masks, 3,969 are complete (`DRIVE:OVERLAP` §4).
+- **Formation versus recurrence.** "Formation permits every connected graph in the stated model." Two local conditions force the four-cycle $O(y,h)\to D(y,h')\to O(y,h')\to D(y,h)\to O(y,h)$; "Exact recurrence is not an automatic clock or ability to stop" (`DRIVE:FIVE` §2).
 
 **6. Open.**
 
@@ -439,6 +460,13 @@ refute reuse(profiles, v_both, [turn(A)])
 - **Costs depend on the task.** Simultaneous Boolean task costs "2,5,12,22 for n=3,4,5,6 in the stated access model" (`DRIVE:TRAJECTORY` §3). HC₄ slot model: "minimum 18 slots, six optimal unions" (`DRIVE:CROSSINGS` §4). A restricted HC₄ continuation needs six products: "not a general lower bound for arbitrary circuits or for P versus NP." (`DRIVE:PROOFBANK` §5).
 - **Order-convex differences.** For records that are order ideals, $\{A\triangle B\} = \mathrm{Conv}(P)$, so "all 2^m difference patterns are attained iff height(P)≤2". "State count, difference saturation, and weighted entropy must not be equated." (`DRIVE:PREHISTORY` §6).
 
+**Drive, Dec 23 evening.**
+- **What one AND costs depends on the model.** "hit(x,y,z)=x XOR z XOR (x XOR y)(y XOR z)"; "uv=hit(u,0,v) XOR u XOR v." "A single trace, endpoint, observed rank and shared circuit cannot be priced interchangeably." (`DRIVE:MULTICUT` §1; source `3-studies/computation/multi-cut-complexity/`).
+- **Disjoint cubics.** "J1=J2=2m, J3=2m−1 for m≥2", with the decoder uncharged (`DRIVE:MULTICUT` §1).
+- **HC4 and HC5.** HC4 quartic rank 30 against a cap of 28; "The target HC5's corresponding quartic contraction rank is *14*, so the HC4 rank test does not generalize by increasing size." S4 gives "a scalar 31-gate lower bound by the usual AND degree model" (`DRIVE:MULTICUT` §2–3).
+- **Order costs work, not time.** For mixed pairs a decreasing potential $P=\sum w_i m_i$ gives exact maxima "3,15,54,174,537" for 2–6 pairs; "No elapsed time assumption" (`DRIVE:FIVE` §3).
+- **Reciprocal passage circuit.** "≥11 shared ANDs"; "This is finite multiplicative complexity. It is not a general lower bound on runtime or circuit depth." (`DRIVE:OVERLAP` §4).
+
 **6. Open.** P versus NP. S₄ at 31 or 32. HC₄. Billy's hypothesis "it does up to the point of the binary critical exponential" (`r3-cost-050`).
 
 ---
@@ -466,6 +494,8 @@ refute reuse(profiles, v_both, [turn(A)])
 - Dec 12, 14:42 UTC: "Every fixed question eventually becomes blind to the distinction." (`r3-cost-054`, early December).
 
 **5. Same object, and `.obl`.** Entropy is the Force answer weighted. Free means positive entropy; forced means zero. In `.obl`, `prove perp_inf(...)` is the "eventual blindness" form, and `force` returns the free or forced status that the entropy then weights.
+
+**Drive, Dec 23 evening.** "at p=.01 about .080793 bits" of conditional report entropy, while the domain-level opposite-pair score "is one regardless of the selected weights". A deterministic oscillator gives "unbounded state distinctions in a deterministic run whose seed-conditioned entropy is zero." (`DRIVE:RECURSIVE` §2; source `3-studies/whole-picture-and-reviews/audit-observation-29159/README.md`). Plain words: state count, entropy and orthogonality are three different numbers.
 
 **6. Open.** Billy's "grand unification of entropies" (`r3-cost-013`) as one theorem. A universal energy statement. Where the weights come from.
 
@@ -551,6 +581,11 @@ refute reuse(profiles, v_both, [turn(A)])
 
 **5. Same object, and `.obl`.** My reading: each physics thread has one shape. Keep a record, ask a question, and a hidden sign, phase or history makes two cases collide; a new contact repairs it. That is the test (dimension 4). In `.obl`, `word` carries the sign, and `enact` evaluates signed words across ports.
 
+**Drive, Dec 23 evening.**
+- **A quantum-versus-Pauli dimension gap.** Eight signed commuting-row constraints on 25 involutions give "d_unitary=64, d_central=d_Pauli=128" (`DRIVE:ROUTING` §4; source `3-studies/exchange-and-witnesses/relationship-quotient/obelisk-lcs-reduction/eight-rows/finite-gap/Proof.md`).
+- **A Bell-sector cycle from one current rule.** "Reversibility forces g depend only on u; two constant rules give Klein four, two conditional rules cyclic four." "This is a measurable sector cycle, not a global complex scalar or a promise of whole-system recurrence." (`DRIVE:OVERLAP` §6).
+- **The cone, again.** "Invariant quadratic form unique up to scale does not imply unique invariant norm." The binary stage menu "does NOT generate every rational projective transformation"; "2I+X has determinant 3." (`DRIVE:OVERLAP` §5).
+
 **6. Open.** Every derivation of a physical law, unit or event from bare comparison.
 
 ---
@@ -581,6 +616,8 @@ refute reuse(profiles, v_both, [turn(A)])
 **Drive, Dec 22–23.**
 - A receiver replay checked recovered `.obl` programs with an independent parser: "Across 175 recovered .obl paths it verified 525 force judgments", matching "the original reported **33,492 output bit comparisons**, in 168 force judgments." No native interpreter was run there either (`DRIVE:WITNESS` §4).
 - Compiler defect, preserved: a historical certificate "widened budget zero to budget one"; "The emitted certificate is evidence of a failure, not a proof of the false statement." (`DRIVE:WITNESS` §2).
+
+**Drive, Dec 23 evening.** Compiler cautions preserved in the sources: "The earlier evaluator passed a zero-budget request whose generated certificate wrongly attempted a one-gate impossibility. Lean rejected it" (`DRIVE:OVERLAP` §7).
 
 **6. Open.** A parser for D7. One frozen dictionary text (three wordings exist, `r3-words`). Whether `model` stays. Defects marked as release blockers: `covers` returns different least collisions in two engines; `compose` and `reuse` disagree on one direction (`r3-words`).
 
@@ -680,6 +717,8 @@ refute reuse(profiles, v_both, [turn(A)])
 "REMEMBER OBELISK IS PURE MARKOVIAN NO GLOBAL CLOCK" (`r3-asks-012`, Dec 20). "event index identifies occurrence not global clock" (`T02-language-memory-reconstruction.md:213`). "Static evaluation supplies no clock." (`FND/obl-unified/Read.md:1172`). The sign of two signed words records which came first; it does not choose (dimension 2). Billy on this organizing effort only: "we'll have very different treatment on how we even think about a clock" (`CLAUDE.md`). Open: what fires.
 
 ---
+
+**Drive, Dec 23 evening.** Order is a priced resource, not time: an exact decreasing potential bounds the cost of a legal continuation with "No elapsed time assumption" (`DRIVE:FIVE` §3); the overlap chain price is "an additive *cut* resource, not dynamical time, rank, thermodynamic entropy, or a general algorithm for physical permission" (`DRIVE:OVERLAP` §2).
 
 ## The whole, in one picture (my reading)
 
