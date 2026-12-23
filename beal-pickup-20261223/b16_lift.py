@@ -14,7 +14,7 @@ def v2int(x):
     while x % 2 == 0: x //= 2; v += 1
     return v
 
-def trial(n, m, K, depth, rng, free=4):
+def trial(n, m, K, depth, rng, free=4, budget=400):
     A = [0] * n; B = [0] * m
     vk = [v2int(factorial(k)) for k in range(K)]
     best = 0; nodes = [0]
@@ -28,7 +28,7 @@ def trial(n, m, K, depth, rng, free=4):
     def rec(L):
         nonlocal best
         nodes[0] += 1
-        if nodes[0] > 400: return True          # budget: stop this trial
+        if nodes[0] > budget: return True       # budget: stop this trial
         if L > depth: return True
         bit = 1 << (L - 1)
         for i in range(n): A[i] = (A[i] & (bit - 1)) | (bit if rng.random() < 0.5 else 0)
@@ -63,7 +63,7 @@ if __name__ == "__main__":
     for m in [int(x) for x in sys.argv[4:]]:
         hist = {}
         for _ in range(trials):
-            d = trial(n, m, n, depth, rng)
+            d = trial(n, m, n, depth, rng, free=n - 1 if n > 5 else 4, budget=400 if n <= 5 else 120)
             hist[d] = hist.get(d, 0) + 1
         top = max(hist)
         print(f"n={n} m={m}: deepest level reached {top} of {depth} (in {hist[top]} of {trials} trials); "

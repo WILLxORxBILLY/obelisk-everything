@@ -252,5 +252,5 @@ Count: 62 entries. Replayed or proved here: 31. Arithmetic of printed values rec
 62. **Precision.** First differing mean differs by at least j!/(p m D^j) on a grid of
     denominator D. Record status: written corollary. Here: not replayed.
     **New here:** past the triangular number collisions exist for p = 5 at m = 12, 14, 17
-    and more; m = 11 and m = 16 are excluded; every length up to 27 is decided
+    and more; m = 11 and m = 16 are excluded; every length up to 29 is decided
     (NEW-RESULTS section 2b).

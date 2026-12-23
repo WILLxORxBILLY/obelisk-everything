@@ -166,14 +166,14 @@ In one small window (a = 5u with u up to 3, b from -2 to 17) the number of colli
 the proof in section 1 (1, 2, 3, 4 entries in four classes and 2 in the fifth), so that
 counting step is the true reason for the triangular bound at small p.
 
-**The state for p = 5, four means, m not a multiple of 5. Every length up to 27 is decided:**
+**The state for p = 5, four means, m not a multiple of 5. Every length up to 29 is decided:**
 
 | m | result | how |
 |---|---|---|
 | 1, 2, 3, 4, 6, 7, 8, 9 | no collision | the record's theorem (also the local tests, except 7) |
 | 11 | no collision | parity test, by hand (2a) |
 | 16 | no collision | exact 2-adic test at level 7, by machine (`b16_local2.py`) |
-| 12, 13, 14, 17, 18, 19, 21, 22, 23, 24, 26, 27 | collision | explicit pairs |
+| 12, 13, 14, 17, 18, 19, 21, 22, 23, 24, 26, 27, 28, 29 | collision | explicit pairs |
 
 - m = 16. The parity test leaves one pattern (all of b even, a mixed). The exact test with
   the low 7 bits of every entry (sums of C(x,1..4) to precision 128, 64, 64, 16) has no
@@ -189,8 +189,14 @@ counting step is the true reason for the triangular bound at small p.
 **A correction to the earlier searches.** Each run of `b16_structured.py` covers the lists
 a = 5u whose largest u is exactly the stated value, not all values up to it. So "none
 found" in those outputs is weaker than it reads. It no longer matters for p = 5 (11 and 16
-are proved, 13 is found). For p = 7 it does: m = 23, 24, 26, 27 have no collision with
-largest u = 3 (and 2 and 4 for m = 23), and that is all that is known.
+are proved, 13 is found).
+
+**The state for p = 7, six means.** Past 21 the exact tests exclude m = 22, 25, 29, 36, 43
+(2-adic, level 6, `b16_local2_p7.out`; the same lengths as the parity test) and 50, 57
+(parity test). The 3-adic test at level 3 excludes nothing up to 48. No collision is known
+for p = 7. Searched without a hit: m = 23, 24, 26, 27 with largest u = 3; m = 23 with
+largest u = 2 to 9 for the one pattern "every residue modulo 23 once" (`b16_p7_m23.out`).
+The first length past 21 that has a collision is open.
 
 ### 2c. The least added distinction past the bound
 
@@ -309,7 +315,7 @@ Three lengths 2m-2, 2m-1, 2m with weights 1/6, 1/2, 1/3: distance times 4^m grow
 
 ## 6. What is still open after this pass
 
-1. p = 5 past 27: does every length from 17 on (not a multiple of 5) have a collision?
+1. p = 5 past 29: does every length from 17 on (not a multiple of 5) have a collision?
 2. p = 7: the first length past 21 that has a collision. 22, 25 and 29 are excluded by
    parity; 23, 24, 26, 27 have none in small windows.
 3. The parity decoder with the least number of means: can the extra means (one, or h
