@@ -1,5 +1,7 @@
  1 PASS guarded adjacent crossing, future classes n=1..6 = [1, 2, 7, 50, 788, 26282] (source: 1,2,7,50,788,26282)
  2 PASS block formula N(n), n=1..10 = [1, 2, 7, 50, 788, 26282, 1771437, 237243586, 62930459236, 33085864561012]; matches brute force for n<=6, and the recurrence values 1771437, 237243586, 62930459236, 33085864561012 for n=7..10
  3 PASS fixed-width memory for n=6: ceil(log2 26282) = 15 bits (source: 15)
+ 4 PASS Task 85 worst-case depths from scratch: {'answer': 2, 'both ready': 3, 'restore': 6} (source: 2, 3, 6)
+ 5 PASS world 726: orders 12 and 21 leave tables 885 and 404; request 0 replies 1 and 0 (source: 885 and 404, request 0 distinguishes them)
 
-3 of 3 replays pass
+5 of 5 replays pass
