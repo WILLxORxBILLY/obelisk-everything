@@ -10,7 +10,10 @@ for l in open('obl-20261223/quotes.jsonl'):
             if '!' in f:
                 z,m=f.split('!')
                 if not os.path.exists(z) and extra: z=os.path.join(extra,os.path.basename(z))
-                zf=zipfile.ZipFile(z); c[f]=n(zf.read([x for x in zf.namelist() if x.endswith(m)][0]).decode('utf8','replace'))
+                zf=zipfile.ZipFile(z); raw=zf.read([x for x in zf.namelist() if x.endswith(m)][0])
+                if m.endswith('.pdf'):
+                    import subprocess; c[f]=n(subprocess.run(['pdftotext','-','-'],input=raw,capture_output=True).stdout.decode('utf8','replace'))
+                else: c[f]=n(raw.decode('utf8','replace'))
             elif f.endswith('.pdf'):
                 import subprocess; c[f]=n(subprocess.run(['pdftotext','-layout',f,'-'],capture_output=True,text=True).stdout)
             else: c[f]=n(open(f,encoding='utf8',errors='replace').read())
