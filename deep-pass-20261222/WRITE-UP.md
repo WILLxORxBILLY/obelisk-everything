@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 24, 2026-12-23. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 25, 2026-12-23. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
 0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28, 02:52 and 03:49 UTC and ten more from 18:19 to 21:15 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 21, 00:40 to about 13:49 UTC (9:40 PM to 10:49 AM phone time). They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
@@ -538,6 +538,8 @@ In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open
 
 ## Corrections
 
+**Version 25.** Corrects version 24. It said the missing session text was most likely only on a Mac and called the 121 missing messages. Billy: "It's all there". The overnight recordings and full-rate frames are on the Drive in the v11 master; 25 of the sessions known to the recovery only by name are in the Observatory copies; the 121 are boundaries between recorded screens (Q226).
+
 **Version 24.** Adds the 20:52 and 21:15 UTC syntheses: the price of reading the whole next menu, reading the future against carrying it, and stripping a premise made exact (Q217 to Q225).
 
 **Version 23.** Adds "The three walkthroughs (Dec 23)": what each walkthrough adds, and three disagreements in the record that this write-up did not have (Q211 to Q216).
@@ -1015,6 +1017,7 @@ The full quotes are in `claims/WRITE-UP.jsonl`. Files that start with `drive:` a
 | Q223 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/otherness/invariant-crosscheck/two_histories/Synthesis.md` | 21 |
 | Q224 | 2026-12-23 20:52 UTC (Drive time) | `drive:ROUTING-AND-RELATIONAL-QUOTIENT.md` | 28 |
 | Q225 | 2026-12-23 21:15 UTC (Drive time) | `drive:PUBLIC-RECORD-AND-INVARIANT-RECOVERY.md` | 31 |
+| Q226 | 2026-12-23 00:50 UTC (Drive time) | `drive:V11-RECOVERY-SCOPE-AND-VERSIONS.md` | 6 |
 
 ### Findings used above
 
@@ -1275,7 +1278,7 @@ Each item is in `prior-tests/<id without its number>.jsonl`, with its exact quot
 - **Session text found later:** 105 requests and answers that are only in the longer session copies (`GrandRead/history`) were packed and read (pack `M-gap-000`). So were 14,363 progress notes that the AI wrote while it worked and that hold text found nowhere else (packs `N-notes`). Another session found the first of these two gaps.
 - **Left out of the packs:** exact repeats, progress notes with no new text, raw number files (`DATA-FILES-NOT-READ.csv`), generated or outside data (`EXTRA-TEXT-NOT-READ.csv`), `.obl` programs and tables, program code, logs, and images other than the notebook page.
 - **Quote check:** 25,455 quotes in the reader claims were checked against their files. All but one match. That one, `F-outside-012-028`, is not used. 12 quotes from one saved log match only after the line numbers that a file-reading tool printed between the words are taken out (`tools/README.md`).
-- **The recovery's open list, Dec 23:** the Codex recovery's crosswalk (19:52 UTC) lists 6,234 source files as not yet matched. All 6,234 are in this repo, byte for byte. Its 21:15 UTC crosswalk lists 5,268; all are here too. Of 245 files it knows only by name, 41 are here, and 55 more are session transcripts whose messages are here in another form (`Pass62/sessions`). 149 are not here; most are Codex and Claude Code session files from a Mac. No raw Codex session file is here, so the 121 overnight message gaps stay open (`recovery-check/README.md`).
+- **The recovery's open list, Dec 23:** the Codex recovery's crosswalk (19:52 UTC) lists 6,234 source files as not yet matched. All 6,234 are in this repo, byte for byte. Its 21:15 UTC crosswalk lists 5,268; all are here too. Of 245 files it knows only by name, 41 are here, and 55 more are session transcripts whose messages are here in another form (`Pass62/sessions`). Of the other 149, 25 are sessions whose text is in the Observatory copies (`Grand150`); for the rest this check found index rows and excerpts, which does not show the text is absent. The overnight screen recordings, and frames rebuilt from them at the full frame rate, are on the Drive in the v11 master, which this session cannot open (the connector stops at 10 MB). The recovery's 121 are "boundaries in recorded material, not a count of all original native turns or all missing files." (Q226) (`recovery-check/README.md`).
 - **The three walkthroughs, Dec 23:** framework, algorithm and `.obl`, each on its own branch. Their quotes were checked by script and by hand: no misquote found; about 40 quote agent-written text, mostly marked as such (`walkthrough-quote-check/README.md`).
 - **Belief tests and area searches, Dec 23:** 11 agents, reports and evidence in `prior-tests/` (brief: `PRIOR-TEST-BRIEF.md`). 375 evidence quotes: 368 exact, 6 exact once markdown marks are dropped, 1 a copy of Q54.
 - **Third round, Dec 23:** 7 agents searched what version 15 still missed, and built the register and word tables (`prior-tests/r3-*`). 320 evidence quotes, all exact after one file path was corrected. One maths check run here, of my own writing (`tools/math_check.py`).

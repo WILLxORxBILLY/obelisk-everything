@@ -17,12 +17,12 @@ Each hash was looked up in an index of every file in this repo, members of zips 
 3. **Files the recovery knows only by name.** 245 rows are "index only" or "remote reference": the recovery has a name and a hash, but not the file.
    - 41 are in this repo, byte for byte.
    - For 55 more, all session transcripts, this repo has the session's messages in another form: `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/` (62 sessions, Dec 4 to Dec 20; that capture ends at 18:48:16 UTC on Dec 20).
-   - 149 are not here in either form. Most are Codex and Claude Code session files (`.codex/sessions`, `.claude/projects` under `/Users/will/`). Others are backup and worktree files. List: `index-only.tsv` (rows with `no` and no Pass62 mark).
-4. **No raw Codex session file is here.** No file in this repo has `.codex/sessions` in its path or a `rollout-2026` name. The overnight sessions ran on the Mac mini on Dec 21, after the Pass62 capture ends. So these checks fill none of the 121 overnight message gaps that the recovery reports.
+   - Of the other 149, 25 are Codex sessions whose text is in the Observatory copies: 10 are sessions of `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150` (text in `Grand150/src/<i>`, map in `Grand150/close.json`), and 15 are earlier parts of Grand150 sessions. For the remaining 124 this check matched only index rows, excerpts or other versions of the same files, for example the "Session excerpts" in `obelisk-results-20261220/index.html` and the session list `obl-reconciliation-20261220/claude/code-sessions.tsv`. That does not show that their text is absent. List: `index-only.tsv`.
+4. **The overnight sessions.** They ran on the Mac mini on Dec 21, after the Pass62 capture ends; their record is the screen recordings. The recordings themselves (S06 to S14, `ScreenRecording_12-21-2026 ... .MP4`) are on Billy's Drive inside the v11 recovery master: `Codex-original-media-01-of-03.zip` to `03-of-03.zip`, the frames rebuilt at the full frame rate (`Codex-v10-native-frame-reconstruction-01-of-04.zip` to `04-of-04.zip`), and 21 picture packages. They are in parts 5 to 14 of the 15 parts. This session has not opened them: the Drive connector here stops at 10 MB, and each part is 805 MB. The 121 that the recovery counts are not missing messages: "These are boundaries in recorded material, not a count of all original native turns or all missing files." (`V11-RECOVERY-SCOPE-AND-VERSIONS.md` on the Drive, 00:50 UTC).
 
 ## What it means
 
-At the level of source files, the recovery's open list is already closed by this repo. What stays open is session text: the 149 files above and the 121 overnight message gaps.
+At the level of source files, the recovery's open list is already closed by this repo. The overnight record is on the Drive, in the v11 master. An earlier version of this note said that the session text was most likely only on a Mac and called the 121 "missing messages". Both were wrong; Billy said so ("It's all there").
 
 ## Checked again with the 21:15 UTC crosswalk
 
@@ -30,4 +30,4 @@ At the level of source files, the recovery's open list is already closed by this
 
 ## The Drive, searched for the missing session text (21:30 UTC)
 
-The whole Drive was searched, not only the `obelisk` folder. No file has a title with `rollout-2026-12`. The nine `.jsonl` files changed after Dec 10 are all in this repo with the same name and size (seven in `3-studies/whole-picture-and-reviews/earlier/tonight-theorems/catalog/`, two in a capacity dossier zip in `4-outside-problems`). A full-text search for three missing session ids finds them only inside the recovery's own zips. So the missing session text is not on the Drive either, as far as these searches show.
+The whole Drive was searched, not only the `obelisk` folder. No file has a title with `rollout-2026-12`. The nine `.jsonl` files changed after Dec 10 are all in this repo with the same name and size (seven in `3-studies/whole-picture-and-reviews/earlier/tonight-theorems/catalog/`, two in a capacity dossier zip in `4-outside-problems`). A full-text search for three missing session ids finds them only inside the recovery's own zips. These searches were by file name and found no raw session file. They missed the v11 master, whose parts carry other names (see result 4).

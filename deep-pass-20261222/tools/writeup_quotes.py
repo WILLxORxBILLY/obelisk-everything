@@ -230,6 +230,7 @@ Q=[
 (223, 'algorithm', 'Invariant and repair are one test in two directions.', '**A fact that survives loss is constant across the conflicts. A repair tag must separate the conflicts on which the desired answer changes.**', '3-studies/otherness/invariant-crosscheck/two_histories/Synthesis.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
 (224, 'memory', 'Programs can merge at one endpoint.', 'Distinct programs can merge at a common endpoint without violating injectivity of one fixed program.', 'drive:ROUTING-AND-RELATIONAL-QUOTIENT.md', '2026-12-23 20:52 UTC (Drive time)'),
 (225, 'otherness', 'A new distinction is not an operation.', 'a third profile can force a new distinction, but not necessarily an operation', 'drive:PUBLIC-RECORD-AND-INVARIANT-RECOVERY.md', '2026-12-23 21:15 UTC (Drive time)'),
+(226, 'history', 'What the 121 count is.', 'These are boundaries in recorded material, not a count of all original native turns or all missing files.', 'drive:V11-RECOVERY-SCOPE-AND-VERSIONS.md', '2026-12-23 00:50 UTC (Drive time)'),
 ]
 ws=lambda t: re.sub(r'\s+',' ',t).strip()
 out=open('deep-pass-20261222/claims/WRITE-UP.jsonl','w')
