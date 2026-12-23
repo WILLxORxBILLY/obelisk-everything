@@ -204,6 +204,11 @@ Q=[
 (197, 'fields', 'The interior element.', 'An interior J has σ(J) = j < 0 and no fixed port.', '3-studies/otherness/gamma-half-01a2913b/Report.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
 (198, 'memory', 'Durability against novelty.', 'The very parity that made the relation durable obstructs a new distinction.', '3-studies/exchange-and-witnesses/frontier-01a290db/Report.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
 (199, 'composition', 'Composition is not free.', 'It is not valid to reuse a pair chart independently on overlapping slots without charging the decoding.', 'drive:OVERLAP-ORDER-RECIPROCITY-AND-COMPOSITION.md', '2026-12-23 19:30 UTC (Drive time)'),
+(200, 'memory', 'The full future record is silent on events.', 'On the full domain of finite words, every exact completion profile permits every prescribed finite sequence of first-pair decisions. This holds even when the earlier profile is fully specified.', '3-studies/memory-and-records/continuation-readout/whole-theory/Joint.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
+(201, 'memory', 'State is not the event log.', 'The proof distinguishes the retained state from the events one would have to log separately.', '3-studies/memory-and-records/continuation-readout/whole-theory/Joint.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
+(202, 'physics', 'Indivisible readings of a reversible rule.', 'The measured entropy goes from one bit to zero to one, and the uncertainty about \\(B\\) given the measured bit goes from zero to one to zero.', '3-studies/memory-and-records/endogenous-285a9/Bridges.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
+(203, 'physics', 'The rule itself is injective.', "On the CA's finite-support state space the full update itself is injective.", '3-studies/memory-and-records/endogenous-285a9/Bridges.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
+(204, 'history', "Billy's list, quoted in the study.", 'ONE BIT. SHANNON ENTROPY. NON INVERTIBLE SYMMETRIES AND INDIVISIBLE STOCHASTICS.', '3-studies/memory-and-records/endogenous-285a9/Bridges.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
 ]
 ws=lambda t: re.sub(r'\s+',' ',t).strip()
 out=open('deep-pass-20261222/claims/WRITE-UP.jsonl','w')
