@@ -2,7 +2,7 @@
 
 Agent-written, 2026-12-23. Each file states one claim from FRAMEWORK.md as `.obl` judgments, using only `case`, `read`, `other`, `change`, `covers`, `force`, `derive`, `build`, `prove` and `refute`. These are the finite-1 words plus `derive` and `build`.
 
-**Not yet run by the Obelisk evaluator.** The Rust `obelisk-lang` is collection code, so I did not run it. Instead I read its rules in `fundamental-9d56c052/rust/src/dictionary.rs` and `engine.rs`, coded those rules by hand in a scratch file outside the repo, and checked every line. All 80 judgments come out as written. Run `obelisk-lang` on these files to settle them for real.
+**Not yet run by the Obelisk evaluator.** The Rust `obelisk-lang` is collection code, so I did not run it. Instead I read its rules in `fundamental-9d56c052/rust/src/dictionary.rs` and `engine.rs`, coded those rules by hand in a scratch file outside the repo, and checked every line. All 80 judgments come out as written. Running `obelisk-lang` is not possible from the collection: it needs the `obelisk-core` crate from `obelisk-v8`, which is not in the collection or on GitHub (probably on the Mac mini). Once that crate is here, `obelisk-lang` on these files settles them.
 
 | File | Claim | Judgments |
 |---|---|---|
