@@ -1,6 +1,6 @@
 # Second deep-pass session
 
-Agent-written, 2026-12-22. Session: https://claude.ai/code/session_01K7geJk5Vu2tctVyA13hgsb
+Agent-written, 2026-12-22, updated 2026-12-23. Session: https://claude.ai/code/session_01K7geJk5Vu2tctVyA13hgsb
 
 Billy pointed this session at the running deep-pass session (branch `claude/modest-ramanujan-xt1cwm`). This folder holds what this session added. No collected file was moved or changed.
 
@@ -8,7 +8,11 @@ Billy pointed this session at the running deep-pass session (branch `claude/mode
 
 | File | What it is |
 |---|---|
-| `ALGORITHM-LATEST-FIRST.md` | What the record says the Obelisk algorithm is, newest first, with a source for every statement. Version 3: it now has a position, "A joined reading", after the summary |
+| `THE-THREAD.md` | **Start with this file.** The whole work threaded in the order of its logic: one structure (otherness, the sign, the pairing between them), one test (what a record forces), one open step (what happens next). It gives the chain step by step, what the Obelisk algorithm is, the gaps in the logic, and what the last answer had wrong |
+| `NAMED-TOPICS.md` | 120 topics that the record names, from "five velocities" to "Wilson loops". For each: what it is in this work, its newest text, its status, and what joins it to the chain |
+| `tools/thread_math_check.py` | The check of the calculations that the thread states as its own: 20 lines, all pass. It uses no code from the collection |
+| `review/link-cards/`, `review/named-topics/`, `review/thread-evidence/` | What the thread is built on: 16 cards on the bodies of work, 6 tables of topics, and the records copied by the orchestrating agent. 1,546 quotes, all checked by script |
+| `ALGORITHM-LATEST-FIRST.md` | The dated record of the name "Obelisk algorithm", newest first, with a source for every statement. Its position ("A joined reading") is replaced by `THE-THREAD.md` |
 | `review/joined-reading/` | How that position was built and tested: a first draft of ten claims, two independent builds, five refuters, one critic, three fact-checkers |
 | `drive-live-20261223/` | Nine more files and eight parts of a large archive that reached the live Drive after the first check. What is in them |
 | `coverage/NAME-SEARCH.md` | A search of every file for the name "Obelisk algorithm". It starts on 2026-12-12 |
@@ -22,6 +26,7 @@ Billy pointed this session at the running deep-pass session (branch `claude/mode
 
 ## How the material is weighed
 
+- What decides importance is the logic, the mathematics, how compelling a formulation is and how elegant the model is. (Billy, 2026-12-23: "We follow logic and maths and compelling formulations and modeling elegance, etc.") `THE-THREAD.md` is ordered that way.
 - For this effort the latest material counts as the "greatest". Material from before about 2026-11-26 is taken with a huge grain of salt.
 - Who wrote a text is recorded as a plain fact. It carries no weight either way. (Billy, 2026-12-22: "IT DOES NOT MATTER WHETHER I WROTE IT OR NOT. THERE IS NO RULE AROUND BILLY QUOTES".)
 - Every quote was checked word for word against its source file by a script before it was used. A later check of all cited quotes found two that were not in the file their record named (another copy of the session has the words). Version 2 of the account cites the right copy.
@@ -31,6 +36,7 @@ Billy pointed this session at the running deep-pass session (branch `claude/mode
 
 | Part | Folder | Work | Check |
 |---|---|---|---|
+| The thread | `THE-THREAD.md`, `NAMED-TOPICS.md`, `review/link-cards/`, `review/named-topics/`, `review/thread-evidence/` | Sixteen readers each wrote a card on one body of the work. Six readers placed 120 named topics. The orchestrating agent read the v6 theory file, the dictionary of the 32 words, the language conversation and the sessions of 18 and 20 December itself, and wrote the thread | Every id and quote checked by script (249 records cited in the thread, 393 in the topics file). The thread's own calculations checked by `tools/thread_math_check.py`. Five independent readers then tried to refute the thread; see `review/thread-check/` when it is there |
 | The account | `ALGORITHM-LATEST-FIRST.md`, `review/account-sections/` | Seven sections by seven writers, and a top part by the orchestrating agent | A second agent fact-checked each section sentence by sentence. A third applied the corrections. A script checked every id and quote. The top part had the script check only. |
 | The joined reading | `review/joined-reading/` | The orchestrating agent read the register in full and wrote ten claims. Two agents built their own statements without the claims. Five tried to refute the claims. One critic compared the results. | 478 evidence quotes, all script-checked. Three more agents then tested the final text sentence by sentence (133 sentences, 47 faults, all corrected). |
 | The second check | `review/are-you-sure/` | Three agents tried to disprove the account's top part and this session's summary, each from the source files | 78 new evidence quotes, all script-checked. The corrections are in version 2 of the account. |

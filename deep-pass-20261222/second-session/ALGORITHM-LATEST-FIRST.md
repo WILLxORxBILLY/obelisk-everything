@@ -1,5 +1,7 @@
 # What the Obelisk algorithm is: a latest-first account
 
+> 2026-12-23: the position in this file ("A joined reading") is replaced by `THE-THREAD.md`. That file threads the whole work in the order of its logic. The dated record of the name below still stands.
+
 Agent-written, 2026-12-22, by the second deep-pass session (https://claude.ai/code/session_01K7geJk5Vu2tctVyA13hgsb). It is built from the checked results of both deep-pass sessions.
 
 **Version 3, 2026-12-23.** Version 2 (2026-12-22, late evening UTC) came after Billy asked "You sure?" and asked if the work was checked against the Google Drive: three more checkers tried to disprove version 1, and the live Drive folder was read for the first time. Version 3 adds three things. First, a position: "A joined reading", built from the register of the language and tested by eight more agents. Second, the newest Drive files, up to 2026-12-23, 01:32 UTC. Third, a search of every file for the name. The lists of what each pass changed are near the end.
