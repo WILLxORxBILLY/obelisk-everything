@@ -11,6 +11,8 @@ for l in open('obl-20261223/quotes.jsonl'):
                 z,m=f.split('!')
                 if not os.path.exists(z) and extra: z=os.path.join(extra,os.path.basename(z))
                 zf=zipfile.ZipFile(z); c[f]=n(zf.read([x for x in zf.namelist() if x.endswith(m)][0]).decode('utf8','replace'))
+            elif f.endswith('.pdf'):
+                import subprocess; c[f]=n(subprocess.run(['pdftotext','-layout',f,'-'],capture_output=True,text=True).stdout)
             else: c[f]=n(open(f,encoding='utf8',errors='replace').read())
             if f.endswith(('.jsonl','.js')): c[f]=n(c[f].replace('\\"','"').replace('\\n',' '))
         except (FileNotFoundError,zipfile.BadZipFile): c[f]=None

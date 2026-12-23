@@ -365,3 +365,24 @@ a=[0,0,1,1]; b=[0,1,0,1]; X=lambda p,q:[i^j for i,j in zip(p,q)]; N=lambda p,q:[
 say('Four.obl: all its force, covers and build-a-repair claims hold',force(d,1,j)=="Isn't" and force(d,0,j)=='Both' and force(d,9,j)=='Neither' and force(j,1,a)=='Is' and not covers(d,j) and covers(Z(d,a),j) and N(a,X(u,d))==j)
 k=[0,0,0,1]
 say('Decision.obl: one bit of an even split leaves "both" open, the uneven split settles it',not covers([0]*4,k) and not covers(a,k) and not covers(b,k) and covers(k,k) and covers(X(k,u),k) and covers(Z(a,b),k))
+
+# superposition: questions added with weights (own 2x2 arithmetic, no libraries)
+mm=lambda A,B:[[sum(A[i][k]*B[k][j] for k in range(len(B))) for j in range(len(B[0]))] for i in range(len(A))]
+PX,PY,PZ=[[0,1],[1,0]],[[0,-1j],[1j,0]],[[1,0],[0,-1]]
+comb=lambda v:[[sum(c*P[i][j] for c,P in zip(v,(PX,PY,PZ))) for j in range(2)] for i in range(2)]
+okQ=True
+for _ in range(1000):
+    v,w=[[random.randint(-9,9) for _ in range(3)] for _ in range(2)]; A=comb(v); B_=comb(w); s=2*sum(p*q for p,q in zip(v,w)); L_,R_=mm(A,B_),mm(B_,A)
+    okQ&=all(L_[i][j]+R_[i][j]==(s if i==j else 0) for i in range(2) for j in range(2))
+say('superposed questions: A(v)A(w)+A(w)A(v) = 2(v.w), so they are independent exactly when v and w are perpendicular',okQ)
+# fifteen pairs of six marks: a grid of six triples always multiplies to -1, and the signs have 2^10 solutions
+kr=lambda A,B:[[A[i//2][j//2]*B[i%2][j%2] for j in range(4)] for i in range(4)]; I2_=[[1,0],[0,1]]
+g5=[kr(PX,I2_),kr(PY,I2_),kr(PZ,PX),kr(PZ,PY),kr(PZ,PZ)]; pr={(0,i+1):g5[i] for i in range(5)}
+for i,j in itertools.combinations(range(5),2): pr[(i+1,j+1)]=[[1j*e for e in r] for r in mm(g5[i],g5[j])]
+mt=[m for m in itertools.combinations(pr,3) if len(set(sum(m,())))==6]; sg={m:mm(mm(pr[m[0]],pr[m[1]]),pr[m[2]])[0][0].real for m in mt}
+gr=[[int(all(len(set(e)&set(c))==1 for e in m)) for m in mt] for c in itertools.combinations(range(6),3) if 0 in c]
+def pg(r):
+    x=1
+    for t_,m in zip(r,mt): x*=sg[m] if t_ else 1
+    return x
+say('fifteen pairs: every one of the 10 grids multiplies to -1 (no fixed list of 15 answers can do this); 2^10 sign choices',len(mt)==15 and all(pg(r)==-1 for r in gr) and 15-rank([int(''.join(map(str,r)),2) for r in gr])==10)
