@@ -10,6 +10,8 @@ with supplements in `05-`, `08-`, `09-`, `10-sprint30*` of the same zip and `11-
 - `NEW-RESULTS.md`: what was added here. Start with this file.
 - `LEDGER.md`: all 62 results of the session, each as record, query, control, status.
 - `B16-decoder.obl`: the finished B16 step in table-form .obl.
+- `b16_parity_decoder.py`: the decoder that reads the powers of 2, with its tests.
+- `B16-parity.obl`: the parity law for lengths 4 and 3 in table-form .obl.
 - `b16_parity.py`, `b16_parity_check.py`, `b16_local.py`, `b16_structured.py`: the range of
   the forcing (parity theorem, local tests, collision search).
 - `b16_decoder.py`, `b16_sharpness.py`, `f18_process.py`, `f18_mixture.py`,
@@ -22,7 +24,7 @@ Run again (plain Python 3, no packages):
     python3 f18_process.py 130
     python3 f18_mixture.py 16 24
     python3 b16_sharpness.py
-    python3 b16_parity.py && python3 b16_parity_check.py
+    python3 b16_parity.py && python3 b16_parity_check.py && python3 b16_parity_decoder.py
     python3 b16_local.py 5 34 2:5 3:3 5:2
     python3 b16_structured.py 5 12,3,3 14,4,3 17,3,2
     python3 gen_b16_obl.py && python3 obl_mini.py B16-decoder.obl

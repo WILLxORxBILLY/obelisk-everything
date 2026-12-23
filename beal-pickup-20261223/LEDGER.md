@@ -246,7 +246,9 @@ Count: 62 entries. Replayed or proved here: 31. Arithmetic of printed values rec
 60. **Sharp in the number of powers.** p = 7: (1..7) against the list of length 15 agree
     on five means and differ by 48/7 on the sixth. Here: replayed exactly.
 61. **Decoder exists** (`recovery_iff_constant_on_fibres`); **the algorithm on moments
-    alone was started and is not in the record.** Here: done (NEW-RESULTS section 1).
+    alone was started and is not in the record.** Here: done twice. One decoder reads the
+    powers of p (NEW-RESULTS section 1, triangular range). One reads the powers of 2
+    (NEW-RESULTS 2d, the parity range, with the scale found from the record).
 62. **Precision.** First differing mean differs by at least j!/(p m D^j) on a grid of
     denominator D. Record status: written corollary. Here: not replayed.
     **New here:** past the triangular number collisions exist for p = 5 at m = 12, 14, 17

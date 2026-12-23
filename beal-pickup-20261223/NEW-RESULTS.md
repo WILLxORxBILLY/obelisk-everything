@@ -183,26 +183,70 @@ counting step is the true reason for the triangular bound at small p.
   is (1/m)·(sum of c_r r^p) = (1/m)·(sum of c_r r) = 0. Example: (0,0,5,5,10) has fifth
   power mean 21,250 and its partner of length 12 has 20,944.
 
-### 2d. The decoder in the new range (partly done)
+### 2d. The decoder in the new range (done for odd lengths)
 
-The decoder of section 1 is proved for the triangular range only. For the lengths that 2a
-adds, the record still forces the length, so a decoder exists (F15).
+The decoder of section 1 reads the powers of p and is proved for the triangular range.
+This one reads the powers of 2. It is for candidate lengths that are odd, have no common
+factor, and satisfy 2·L·L' <= 2^J for each pair (one mean more than the forcing needs).
 
-**Done (computed here, `b16_parity_decoder.py`).** If the list is an integer list in lowest
-form for the prime 2 (its entries are not all of one parity), the record gives the square
-of the parity balance: with d the difference of two independent draws,
-g = sum over j <= J of (-2)^j E[C(d, j)] is a fixed combination of the J means, and
-g = (E/L)^2 modulo 2^(J+1). When both candidate lengths are odd, have no common factor and
-2nm <= 2^J, only the true length L makes g·L^2 the square of an odd integer smaller than
-L. Reason: a second length would give L·E' = L'·E up to sign, so L divides E. Test: 37,491
-random lists for ten pairs of lengths, 0 wrong answers.
+**The decoder (`b16_parity_decoder.py`).** Input: the J means, nothing else.
 
-**Open.** To find that lowest form (the power of 2 that scales the list) from the record
-alone. Below the true scale g is 1; at the true scale it is not 1. A start value that is
-surely below the true scale is the missing step. One even length is also not done.
+1. From the means, compute the moments of d = the difference of two independent draws
+   from the list. A shift of the list does not change them.
+2. Scale. For a trial exponent kappa, look at the numbers E[C(d / 2^kappa, j)] for
+   j = 1 .. J (C is the binomial coefficient; each is a fixed combination of the moments).
+   Take k = the largest kappa for which all of them have odd denominators.
+3. Balance. g = sum over j <= J of (-2)^j E[C(d / 2^k, j)].
+4. Answer the one candidate L for which g·L^2, modulo 2^(J+1), is the square of an odd
+   integer smaller than L in size.
 
-**Also open for p = 5:** m = 16 has no collision for u up to 5, and no obstruction
-modulo 64.
+**Theorem (proved here).** For every nonconstant rational list of one of the candidate
+lengths, step 2 returns the power of 2 that is common to all differences of the entries,
+and step 4 returns the length of the list.
+
+**Proof.** Write the list as x = c + 2^k v, where k is the largest exponent for which all v
+are 2-adic integers. Then the v are not all of one parity. Let o be the number of odd v.
+
+*Step 2 finds k.* For kappa <= k the numbers d / 2^kappa are 2-adic integers, binomial
+coefficients of integers are integers, and the length is odd, so the test passes.
+If the test passes at kappa it passes at kappa - 1: the series for (1+t)^(2D) is the series
+for (1+t)^D at 2t + t^2, which has integer coefficients. So it is enough to show the test
+fails at kappa = k + 1. There D = d/2. Split the pairs by the parity of d:
+E[(1+t)^D] = A(t) + (1+t)^(1/2) B(t), where A and B have 2-integral coefficients and
+B(0) = 2·o·(L - o) / L^2 (the share of pairs with odd d). Let 2s = (1+t)^(1/2) - 1, so that
+2s·(2s + 2) = t. If the test passed, 2s·B would be 2-integral up to t^J. Put 2s·B = t·I.
+Then B = (2s + 2)·I, so I is 2-integral, 2s·I = B - 2I is 2-integral up to t^(J-1), and
+B(0) = 2·I(0). Repeat J times: B(0) is divisible by 2^J. But o·(L - o) has one odd factor
+and one even factor below L, so B(0) has at most 1 + log2(L) factors of 2, and
+J >= 1 + log2(L) + log2(L'). Contradiction.
+
+*Step 3.* At the true scale, d is the difference of two entries v, and
+sum over all j of (-2)^j C(d, j) = (1 - 2)^d = (-1)^d. The terms past J are divisible by
+2^(J+1). So g = E[(-1)^d] = (E[(-1)^v])^2 = (E/L)^2 modulo 2^(J+1), with E = L - 2o.
+
+*Step 4.* E is odd and smaller than L in size, so the true L passes. If L' passed with E',
+then (E·L')^2 = (E'·L)^2 modulo 2^(J+1). Both are odd, so E·L' = E'·L or -E'·L modulo 2^J.
+The two sides differ by less than 2·L·L' <= 2^J, so they are equal. L and L' have no
+common factor, so L divides E. That is not possible.
+
+**One even length (proved here).** Candidates n (odd) and m = 2^h·m1 (m1 odd), no common
+factor. Run steps 1 to 4 with the single candidate n. Answer n if it is accepted, m if not.
+This is correct when 2^J >= 2·n·m·2^h and 2^J >= m^2.
+Reason: a list of length n is accepted (the theorem above). For a list of length m, step 2
+stops at or below the true scale (the same argument after the denominators are cleared;
+it needs 2^J >= m^2), so g·m^2 = E^2 modulo 2^(J+1) with E the even-minus-odd count at that scale.
+If n were accepted with an odd F, then (E·n)^2 = (F·m)^2 modulo 2^(J+1); divide out 2^h
+from E and m and take roots as before: n·(E/2^h) = F·m1 or its negative, so n divides F.
+That is not possible.
+
+**Checks (computed here).** Every nonconstant integer list in a box for lengths 3 and 5
+(2,230 lists); 15,000 random rational lists with a hidden scale and shift for ten pairs of
+odd lengths up to 17; 9,000 hard cases where the number of odd entries is a power of two
+and the entries are large; 11,996 lists for ten pairs with one even length. Wrong length
+or wrong scale: 0 in all four.
+
+**Cost in means.** Odd lengths: one mean more than the forcing needs. One even length
+m = 2^h·m1: h more than that. Example p = 11 against m = 56 (h = 3): 14 means.
 
 ## 3. B05: the exact optimum is reached at every small size
 
@@ -250,7 +294,8 @@ Three lengths 2m-2, 2m-1, 2m with weights 1/6, 1/2, 1/3: distance times 4^m grow
 1. p = 5: is there a collision at m = 13 or m = 16? (section 2b)
 2. p = 7: the first length past 21 that has a collision. 22 is excluded; 23 has none in
    the windows searched.
-3. A decoder on the moments alone for the range that the parity theorem adds (2d).
+3. The parity decoder with the least number of means: can the extra means (one, or h
+   for an even length) be removed? (2d)
 4. Exact attainment for all m, as a proof (section 3).
 5. Crossover at nine for all m, as a proof (section 4).
 6. Same-length rational minimum: 9 <= N(8) <= 12, and n_Q(k) = k+1 in general (B15).
