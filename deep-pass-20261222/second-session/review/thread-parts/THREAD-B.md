@@ -1,130 +1,229 @@
 
+### 3.7 The test: what is forced
+
+- **The theorem.** A target can be recovered from a reading exactly when equal readings give equal targets [LEAN-01, L01-core-v6-038]. It is short. It was carried unchanged from the older version [L10-before-december-045].
+- **Read at one record value: force.** Take the cases that fit the record value. If none: impossible. If all say no: forced false. If all say yes: forced true. If both occur: free [REG-F16a, L05-force-and-complexity-028].
+- **A plain example.** Told only that two readings differ, it follows that they are not both yes [T-impl-06].
+- **Read over all values: the judgment.** Every distinction that the answer needs must survive in the record [REG-F15b]. The register calls this "The central semantic judgment." [REG-F15a].
+- **The closure.** Take the pairs that a set of questions cannot tell apart. Take every question that agrees on all those pairs. That is all that the set fixes [T-story-06, T-map-02]. Fixed equals derivable by a finite formula. The cost is a separate matter [REG-F17].
+- **When it fails.** There is a least collision, and a least repair counted in bits [T-dict-15].
+
+**Where the word "force" comes from.**
+
+- On the evening of 11 December in Chicago (12 December UTC) the order is to recover the theorems from charge and otherness through "FORCING" [13-studies-topics-00059].
+- Minutes later an answer turns the repository's own recovery test into a forcing theorem: take two realizations that agree on all that is kept, and ask if their consequences differ [04-research-portfolio-01121, T-force-03]. So forcing here is the theorem above, read as Cohen reads it.
+- Its limit, in its own words: it does not formalize the hierarchy of names or any independence statement [T-force-02].
+- On 18 December one answer takes back the claim that Cohen forcing was the logic under all the sessions of those two days [D4-computation-055].
+- The dictionary keeps Cohen's name for the free result [T-dict-03]. Three constructions carry the word in the record [L05-force-and-complexity-020].
+
+**Pairs test fixed. Squares test free.** The dictionary has the parts [T-dict-07, T-dict-08].
+
+- Take all even sets of cases on which every reading cancels. Call this the dual.
+- An answer is fixed by the record exactly when no two-case member of the dual separates it. Those members are the collisions (**my check** M7a).
+- An answer can be built with free steps alone exactly when every member of the dual cancels on it (**my check** M7b).
+- On a full table the smallest members above the pairs are squares of four cases. On a partial table the smallest member can be larger: six cases in a small example (**my check** N11a; a referee of version 1 found it).
+- A paid step removes one dimension of the dual when its product is new, and none otherwise [T-dict-20] (**my check** M7c).
+- So for all fixed answers together the price is exact: the number of record values minus the number of independent free readings (**my check** N11b). For one answer the dual says only whether the price is zero. The price of one answer is not a dimension. That is where P against NP sits (3.10).
+
+**The four force results and the four profiles.**
+
+- Write each force result as two bits: *a yes-case exists*, *a no-case exists*. Then the four results sit on the same four values as the four profiles. The force results are the four sets of answers that can still occur, ordered by inclusion [T-reg-05], and inclusion becomes the order of the bits (**my check** M8).
+- They do not share an algebra. Joining two sets of cases joins force results by OR: a thing joined with itself is unchanged. Fusion is XOR: a thing fused with itself cancels. The two differ in 7 of 16 pairs, and no one-to-one map turns one into the other (**my check** N2).
+- The record says so three times. The register: "the names must not be identified" [T-reg-06]. A text of 20 December [T-impl-07]. A recovered text of 21 December, which keeps three fours apart [L16-overnight-and-recovery-016]. One table of 21 December uses the four names for the force results, with a warning [L05-force-and-complexity-058].
+
+**Why OR and XOR, and nothing else.** One study asks which one-bit readings of a history compose.
+
+- With a start value and single steps given, and nothing else assumed, only two rules are possible. They give "ever changed" (OR) and "finished different" (XOR) [T-joint-01].
+- Read together they have three values. The third, changed and returned, cannot be told from never changed by the end point alone. The difference lives in a kept history [T-joint-02].
+- Every reading into a group sees only the XOR part. Every reading into a system where repeating changes nothing sees only the OR part [T-joint-03].
+
+**My reading.** Force is the OR reading. The profile is the XOR reading. The gap between them is the AND term, since OR = XOR + AND (**my check** N1). That term counts the changes that cancelled. So what a record must keep beyond the net result is exactly what cancelled. It is the same paid term as in 3.3, met in the test. This is why an account of the language cannot leave force logic out [T-impl-01, T-impl-05].
+
+### 3.8 The test with weights: entropy, the right angle, one bit
+
+- Weigh the two cases of a collision evenly. Same record: one bit is open. Different record: none [L06-entropy-memory-curvature-010].
+- Two yes-or-no readings are at a right angle exactly when their disagreement is one full bit [L06-entropy-memory-curvature-002, T-story-07]. Kernel-checked by the source's account. Shannon's formula is taken as given [L06-entropy-memory-curvature-004].
+- "Orthogonal" has two uses: the reading splits the pair evenly, or the reading cannot see the pair [L06-entropy-memory-curvature-008]. They meet when one pairing stands for both [T-map-04].
+- **The boundary is where two entropies are equal.** For every score of a wide class, Shannon entropy among them, a point is inside, on, or outside the cone as its score is above, equal to, or below that of the reference [L06-entropy-memory-curvature-040, T-bridge-03]. So this is the boundary equation again. The choice of entropy only sets how far apart two points count as.
+- **The residual.** In one chart the gap between the cone and its carrier equals twice a difference of linear entropies [T-bridge-02]. It is exact by algebra (**my check** M6e). It is not the Shannon difference. It cannot see how the residuals are paired [T-bridge-06].
+- **Two numbers carry the rest.** The first is the gap between a reading and its reference [T-bridge-08]. The second is the gap between two ways of pairing the same parts [T-bridge-09]. Sums of single readings never see the second. The same second number appears in hidden pairing, in games, in growth against decay, in conditional information and in lost memory [T-bridge-13].
+
+**The closed cone is the force table (my check M13).**
+
+- Read the remainder along its own axis. It has a weight for yes and a weight for no.
+- Both zero: the tip, nothing is possible. One zero: the boundary, the answer is forced. Both positive: inside, the answer is free.
+- Outside, one weight is below zero. No count of cases can be below zero. So the force table stops at the boundary.
+- In the two-replies study the outside is the reading across two batches [T-two-07]. In the plan of 3.2 the outside is where the agents are. **My reading:** the outside is not a state of one record. It is a relation between two.
+
+**Collisions are a count of pairs.** In one record value with Y yes-cases and N no-cases there are Y times N collisions. The chance that two draws differ is the linear entropy (**my check** M11). The two-replies study has the same count as its square reading [T-two-06]. v6 measures the one bit of 3.4 with this entropy [T-v6-17].
+
 ### 3.9 The test over every later question: memory and state
 
 - Put *every question that may still come* in the place of the one question. Then two pasts are the same state exactly when no later test can tell them apart [L06-entropy-memory-curvature-023]. The v6 proofs already state memory this way [L06-entropy-memory-curvature-028].
 - In the register this is the step where a trace becomes a query, called "One of the central reductions of Obelisk." [REG-F21a]. State is then the class of traces with the same futures [REG-D4h].
 - **Memory needs no store of its own.** "Nothing that is deterministically recoverable from what is presently available needs to be separately retained." [T-mem-01]. The language has no word for storage [T-dict-05]. Computation changes what can be told apart; memory is what can still be told apart afterwards [T-mem-02].
 - The same result from another side (21 December): an expression's memory is the distinctions that its possible interactions can still expose [L16-overnight-and-recovery-010].
-- **The critical binary exponential.** Three results carry this name [T-story-13]. The one that matters most here: each new independent later question doubles what must be kept [T-map-03]. One question can make the whole state necessary, and two turns are enough [T-main-20]. The "binomial" form: every single loss can be undone, yet no pair of losses can [T-story-14]. Limit: these bound a record that must serve later questions. They do not bound every way to decide one answer [L06-entropy-memory-curvature-020].
-- This is the plan of 3.2 made exact: memory with no global clock is the state that the futures need, and nothing more.
+
+**The critical binary exponential.** Three results carry this name [T-story-13, D4-computation-060].
+
+- The one that matters most here: for a full binary population and linear later questions, each new independent later question doubles the number of states that must be told apart [T-map-03, T-fnd-04]. On a smaller set of cases the count is lower.
+- One question can make the whole state necessary, and two steps of the kind called a turn are enough [T-main-20].
+- The binomial form: every single loss can be undone, yet no pair of losses can [T-story-14].
+- A separate result of 13 December, the critical binomial exponent, is the least record width that keeps every distinction that allowed later tests can expose [D4-computation-062].
+- Limit: these bound a record that must serve later questions. They do not bound every way to decide one answer [L06-entropy-memory-curvature-020].
+
+**The portfolio of 20 December makes this its centre.**
+
+- What joins its 64 programs: "The strongest shared question is how much a machine must retain when the person choosing its next task can change." [T-port-06].
+- It keeps five requirements apart: enough to answer one question; enough to answer any later question; able to get that knowledge; able to encode it well; able to keep it reversibly [T-port-01].
+- One program, exact reversible memory, is named the leading candidate for the mathematical centre [T-port-02].
+- Two exact trades. In one stated family, choosing the reader late costs 17 more bits [T-port-03]. In another, one more memory bit can halve the paid steps [T-port-04].
+- Status: the scores are judgments, and the written proofs and finite checks still need independent review [L08-portfolio-frontier-032].
+
+**Gap, and the link to 3.11.** *Every question that may still come* is a supplied list. A record of the future exists once the actions are given; the actions are not derived [EXEC-01]. So what must be kept is exact for a given set of later questions, and the set itself waits on 3.11.
+
+This is the plan of 3.2 made exact: memory with no global clock is the state that the futures need, and nothing more.
 
 ### 3.10 The test with a price: cost, and P against NP
 
-- Only `change` is paid. `other`, constants and reuse are free [L05-force-and-complexity-032, L05-force-and-complexity-033]. In the frozen program one sign crossing is one AND [L05-force-and-complexity-047].
-- The cost of a question is the least number of paid steps that build a record from which it can be read. For one output bit this is the standard count of AND gates [T-dict-09, L05-force-and-complexity-026].
-- So *fixed* and *cheap to build* are different things, and section 3.7 says exactly where the difference sits.
-- **P against NP in this structure.** The line "p is orthogonal to np" [13-studies-topics-00285] became an exact restatement: P differs from NP exactly when some run of same-record, different-answer pairs stays hidden from every fast test [L05-force-and-complexity-040, L06-entropy-memory-curvature-014]. Status: an equivalence, kernel-checked by the source's account [L05-force-and-complexity-041]. The hard step is missing [L06-entropy-memory-curvature-015].
-- **Status by date.** 13 December: two exact search procedures, exponential on one family; neither resolves it [L05-force-and-complexity-013]. 14 December: a circuit version, found empty on 17 December [L05-force-and-complexity-016]. 18 December: a hostile audit finds no bound above linear and a file that does not compile [L05-force-and-complexity-042, L05-force-and-complexity-044]. 20 December: a claimed closure is taken back [L05-force-and-complexity-049]. 21 December: a characterisation, not a proof [L05-force-and-complexity-056]. The dictionary says the separation stays conditional [T-dict-10]. Counts and entropies do not give the cost [T-map-05].
-- **My reading.** The restatement is elegant and it is real mathematics. It is not a proof either way. The record says so at every date.
+- Only `change` is paid. `other`, constants and reuse are free [L05-force-and-complexity-032, L05-force-and-complexity-033]. So are the turn and the braid [T-dict-19]. In the frozen program one sign crossing is one AND [L05-force-and-complexity-047].
+- **Cost depends on the width of the record.** The cost of a question at a width is the least number of paid steps that build a record of at most that many bits from which the question can be read. The last reading is free. At width one this is the standard count of AND gates. At full width it is zero [T-dict-21, L05-force-and-complexity-026].
+- So *fixed* and *cheap to build* are different things, and 3.7 says where the difference sits.
+- **The same comparison is easy as a formula and complete as a constraint.** As a formula it makes only sums. As a constraint on three active profiles it builds every truth table [T-comp-01].
 
-### 3.11 Motion, and the one open step
+**P against NP in this structure.**
 
-**What the structure gives.**
+- The line "p is orthogonal to np" [13-studies-topics-00285] became an exact restatement. It is the closure of 3.7, run on the fast tests.
+- P differs from NP exactly when there is an endless run of pairs with opposite answers, such that each fixed fast test agrees on all but a finite number of them [L05-force-and-complexity-040, L06-entropy-memory-curvature-014]. Any single pair can be told apart by some fast test.
+- Status: an equivalence, kernel-checked by the source's account [L05-force-and-complexity-041]. The hard step is missing [L06-entropy-memory-curvature-015].
+- The portfolio has the same in another form: a fast record that avoids every collision between a live case and a dead one [T-port-05].
 
-- The turn: a thing changes another exactly when their pairing is 1 [REG-F18]. It undoes itself and keeps the pairing. On the four profiles the three turns are the three swaps of is, is not and both (**my calculation**, check M4).
-- Under a turn a question gains a new term exactly where the pairing is not zero [T-map-01]. So the turn is the paid part, in motion.
-- The crossing: an identity between turns; carrying it out needs an admitted interaction [L07-obl-language-013].
-- 21 December: an informative yes-or-no result that survives joining must be *do they differ* or its mirror [L16-overnight-and-recovery-009]. This derives the free part from survival, where the register had laid it down.
+**Status by date.** 12 December: the exact restatement; the needed run of pairs is not proved [L05-force-and-complexity-006]. 13 December: one message calls a fast reader of the forced switch the algorithm that solves the problem [K-003]; the answers of the same hour report two exact search procedures, exponential on one family, and say that neither resolves it [L05-force-and-complexity-013]. 14 December: a version for circuits; on 17 December its condition is found impossible to meet, so it says nothing [L05-force-and-complexity-016]. 18 December: a hostile audit finds no bound above linear and a file that does not compile [L05-force-and-complexity-042, L05-force-and-complexity-044]. 20 December: a claimed closure is taken back [L05-force-and-complexity-049]. 21 December: a characterisation, not a proof [L05-force-and-complexity-056]. The dictionary says the separation stays conditional [T-dict-10]. Counts and entropies do not give the cost [T-map-05].
 
-**What it does not give.** The register says it at the start: execution needs a law for what can happen, autonomous execution needs a way to select, and neither follows from static comparison alone [REG-D6a]. The stronger claim, that every generated query must enact itself, is marked open [REG-F22].
+**My reading.** The restatement is real mathematics and it is elegant: P against NP becomes the question whether one full bit stays open after every finite list of fast tests. It is not a proof either way. Every claim of a solution in the record is answered or taken back in the record.
 
-**The same question, nine times.**
+### 3.11 Motion, and what happens next
 
-| Date (UTC) | The wording | Source |
+**What is forced.**
+
+- The turn: a thing changes another exactly when their pairing is 1 [REG-F18]. On the four profiles the three turns are the three swaps of is, is not and both [T-reg-07].
+- The turn is forced up to doing nothing. Under stated conditions the only laws are rest and the turn [T-fnd-01] (**my check** N8).
+- Under a turn a question becomes another free question [T-map-01]. A product appears only when both sides are live readings [T-reg-03].
+- At a pair that crosses, the one thing that both sides agree on is their sum [T-next-01] (**my check** N9).
+- The crossing is an identity between turns. Carrying it out needs an admitted interaction [L07-obl-language-013].
+
+**What is not forced. Four exact results.**
+
+1. **That anything happens.** The empty occurrence relation meets every restriction [T-next-04]. An idle policy stays possible even where the turn is allowed [T-fnd-01]. The register says it at the start: execution needs a law for what can happen [REG-D6a].
+2. **A second name.** A deterministic rule that respects renaming, with any memory, never emits anything but that one sum [T-next-02, T-next-03]. On the four positions every such law stops or cycles with period two [T-next-05].
+3. **Which of two like things acts.** Take a fork whose two candidates are exchanged by a symmetry of the whole graph. A shared pulse cannot select exactly one of them [T-fork-02]. The comparison graph does not fix which expression changes; the least repair is one bit [T-main-21].
+4. **An order at the end point.** Two translations in the two orders reach the same end. An order is kept only if a later reading must decode it [T-fnd-03].
+
+**The least additions found.**
+
+- **An observation is not an instruction.** A legal contact, authority to keep observations, and an execution rule are still needed [T-fork-01].
+- **A kept mark and one paid step.** The rule at the fork: take(x,D) = change(ready(x,D), other(b,m(x))) [T-fork-03]. In words: a candidate acts when it is ready and its kept mark differs from a common pulse (**my check** N10).
+- One bit for each candidate is enough, and none is not [T-fork-04]. The mark must be kept with its occurrence. A global bit does not work, and no outside name or tie-break is used [T-fork-07].
+- The choice renews the mark that the next choice needs [T-fork-05].
+- Limit: a finite test program. No general law of execution is claimed [T-fork-06].
+- **Direction is the test at both ends.** An answer can pass only from where it is forced to where it is free [T-main-24]. This holds under the transfer rule already in place [T-main-25]. The outside direction bit is withdrawn [T-main-23].
+- A sufficient state fixes its successor once the action is fixed [T-main-22].
+
+**The askings and the answers, one dated list.**
+
+| Date (UTC) | Text | Source |
 |---|---|---|
+| 12 Dec | why one evolution and not a competing one, from otherness itself | [01-codex-01805] |
 | 12 Dec | which compositions nature realizes, with no law of evolution put in | [13-studies-topics-00295] |
-| 13 Dec | "so when does the comparison become a charge?" | [01-codex-02252] |
 | 17 Dec | which interaction occurs next, with no scheduler and no clock | [01-codex-01602] |
+| 17 Dec | the study *Which interaction comes next?*: one sum; no second name; rest is allowed | [T-next-01, T-next-02, T-next-04] |
+| 17 Dec | can the least repair of a collision force a unique next interaction | [01-codex-01535] |
+| 17 Dec | what forces a relationship to become a participant | [01-codex-01130] |
 | 18 Dec | derive that the turn happens | [01-codex-01237] |
+| 18 to 20 Dec | the register: a law and a way to select are needed; neither follows from static comparison | [REG-D6a] |
 | 20 Dec | how the relation itself requires the next interaction, and its sign | [01-codex-00125] |
 | 20 Dec | close A1, A2, R1 and F22: can comparison make the actor, its permission and its selection | [01-codex-00580] |
 | 20 Dec | strip the supplied preservation requirement: can the interactions themselves force what must survive | [01-codex-00159] |
 | 20 Dec | "When does a record of a structure become a participant in its continued development?" | [T-job-04] |
+| about 20 Dec | the fork study: a kept mark and one paid step select; the choice renews the mark | [T-fork-03, T-fork-05] |
 | 21 Dec | does the whole expression already hold the distinction that forces the direction | [02-obl-language-00018] |
+| 21 Dec | verdicts: the graph does not fix which expression changes; one bit repairs it; comparison alone does not give execution and selection | [T-main-21, T-main-14] |
+| 22 to 23 Dec | the newest whole-accounts: enactment and selection "is not implied by any of the first five" | [SPINE-01] |
 
-**How far the answers go.**
+**Status.** The strong form says that comparison alone makes an event occur, or picks one. It has counter-models in the record since 17 December. That is a negative result. It is not an open question. The register splits the claim in two. The weak form: some law and some history realize each query. The strong form: no law is added. The strong form conflicts with the register unless the law itself can be derived [T-reg-10]. What is open is the least addition in general: a law that something occurs, and where the first mark comes from.
 
-- An ordered turn has one result. A positive turn gives the same profile in either direction. The comparison graph does not fix which expression changes; the least repair is one bit [T-main-21].
-- A sufficient state fixes its successor once the action is fixed [T-main-22].
-- The direction can be recovered where the expressions hold an asymmetry; the outside direction bit is withdrawn [T-main-23].
-- Comparison alone does not supply execution and selection: "NOT ESTABLISHED" [T-main-14].
-- The newest texts (22 to 23 December) say the same. The last of six layers, enactment and selection, "is not implied by any of the first five" [SPINE-01]. The predictive record holds under an admitted family of actions; it is not a derivation of that family [EXEC-01].
-- The earlier whole-accounts agree on this gap [L13-earlier-syntheses-056].
-
-**My reading.** This is the frontier, and it is one question. It is also the first question of 3.1 in exact form: when does what survives start to act?
+**My reading.** The record's finite answers have one form each time: one kept bit, and one use of the paid step. A role bit for two ports (3.5). A mark at the fork. One bit for which expression changes. And the paid step is the pairing on live readings (3.3). So the sign, the product and the next step may be one question: each asks what lets a comparison act on its own result. The two-replies study gets the sign exactly there, by comparing a reply with the input it answered. I found no text that joins the three. It is also the first question of 3.1 in exact form: when does what survives start to act?
 
 ### 3.12 The language: the structure, written down
 
 - **The small language.** One kind of expression, the query. One recursive rule, `other`. One paid step, `change`. One outside judgment, `recover` [REG-D1, REG-D2, REG-D5, REG-D7b, MAIN-06]. Everything else must earn its place [REG-D7a].
 - **What it is for:** "Obelisk is a language for constructing queries, determining which distinctions matter, and computing what must survive an interaction." [T-reg-01].
-- **The 32 words** [T-main-16, T-dict-04]. Grouped by what they do (**my grouping**):
+- **The 32 words** [T-main-16, T-dict-04]. The reference program puts them in six divisions [T-div-01, T-div-02, T-div-03, T-div-04, T-div-05, T-div-06]:
 
-| Group | Words |
-|---|---|
-| Things | `model`, `port`, `line`, `case`, `word`, `bit`, `read` |
-| The free part and the paid part | `compare`, `other`, `change`, `branch` |
-| Motion | `turn`, `braid`, `produce`, `witness`, `compose`, `compile`, `enact` |
-| The test | `covers`, `force`, `switch`, `perp`, `cancel`, `derive`, `reuse`, `reversible` |
-| The price | `build`, `encode` |
-| Standard classes | `decide`, `perp_inf` |
-| Verdicts | `prove`, `refute` |
+| Division, by the program's name | Words | In plain words |
+|---|---|---|
+| I. Sovereign Model, Port and Active 2-End State | `model`, `port`, `line`, `case`, `word` | the things |
+| II. Force-Logic Formula Constructors | `bit`, `read`, `compare`, `other`, `change`, `branch` | the small calculus: inputs, sums, the paid step |
+| III. Endogenous Sovereign Multi-End Operators | `turn`, `braid`, `produce`, `witness`, `compose`, `compile`, `enact` | what a line can do |
+| IV. Force-Logic Judgments | `covers`, `force`, `switch`, `perp`, `cancel`, `derive`, `reuse`, `reversible` | the test and its closure |
+| V. Shared Formation Cost and Standard Complexity | `build`, `encode`, `decide`, `perp_inf` | the price |
+| VI. Kernel Verification and Certificate Directives | `prove`, `refute` | the verdicts |
 
 - A state exists only as an active line between two ends [T-dict-11]. This is the pair of ports of 3.5.
 - `change` is glossed as the failed rewiring of four marks on the cone [T-dict-02]. One file restates a cell outside the cone as a wire between two boundary marks; kernel-checked by the source's log [L07-obl-language-022, L07-obl-language-023].
 - **The layers, each with its question** [T-impl-02, T-impl-03, T-impl-04]: what exists and can be told apart; what structures follow; how new questions are built; what must follow from what is known; what must survive a change; how the answer is produced; what must survive for later; how it is written and run; how it is checked; how the work accumulates.
-- **Deterministic.** The same program and inputs must give equal outputs and equal traces [L07-obl-language-003]. The tool can emit quantum circuit files [T-dict-12]. The oldest name for the aim is a "quantum reasoning language" [L07-obl-language-002].
-- **One thing, not five.** "The language is the logic is the math is the meaning is the memory" [T-typed-10]. In this thread that line is exact: the logic is the test, the math is the structure, the meaning is what a thing excludes, the memory is what can still be told apart, and the language has one word for each.
-- **Two forms, not yet joined.** The register's three words and the 32-word dictionary come from different sessions. Dictionary items were taken out of the register on 18 December [L07-obl-language-017]. No text derives all 32 words from the three.
+- **Deterministic.** The same program and inputs must give equal outputs and equal traces [L07-obl-language-003]. The tool can emit quantum circuit files [T-dict-12]. One repo names the aim in three words, "quantum reasoning language" [L07-obl-language-002].
+- **One thing, not five (my reading).** "The language is the logic is the math is the meaning is the memory" [T-typed-10]. In this thread: the logic is the test; the math is the comparison with its sign; the meaning is what a thing excludes; the memory is what can still be told apart.
+- **Two forms, partly joined.** `other` and `change` are in both forms. The register's outside judgment `recover` is retired in the reference program, and `covers` and `force` take its place [T-dict-23]. Divisions I, III and V are not derived from the three words. The dictionary items were set apart from the register on 19 December [T-find-01, L07-obl-language-017]. A later answer takes back calling the 32 words the entire language [L07-obl-language-037].
 
 ### 3.13 The system: sovereign expressions that meet at ports
 
 - **The unit.** One launch is one expression is one sovereign unit: an AI session, an agent, or a person with one [02-obl-language-00014, T-main-08]. One context per expression, never read by another [T-main-17].
 - **The unit in the mathematics.** In the v6 code an agent is an outside element, a pair of ports [T-v6-06]. "Agents relate only through the ports they are wired to." [T-v6-05].
-- **Meeting.** Two expressions can interact exactly through a shared port on the fusion boundary [T-main-10]. The commutator of the two finds the shared port (check M10b) [T-v6-04, T-agent-03]. Two meet, two change, two remain two [T-main-09].
+- **Meeting.** Two expressions can interact exactly through a shared port on the fusion boundary [T-main-10]. The commutator of the two finds the shared port [T-v6-04, T-agent-03] (**my check** M10b). Two meet, two change, two remain two [T-main-09].
 - **The cone as the space of wires.** A cell outside the cone is a pair of places on the boundary [T-cone-01]. The proposal of 18 December: let the derivations be the configuration of the space itself [01-codex-00854, T-cone-04]. Then the language and the thing it runs on may be one [T-cone-05].
-- **The runtime.** Each owner's state is an `.obl` file. `force` says what the expression can answer. `derive` builds a formula from what has become fixed [L07-obl-language-026, T-job-07]. Only the finite computation is deterministic, by its own account [L07-obl-language-027].
-- **The architecture in one paragraph** [T-main-11]: present distinctions fix the attachments; attachments fix what interactions are available; a selected and enacted interaction changes the distinctions; the result keeps exactly what its admitted future needs.
-- **The research home.** The Observatory was ordered on 19 December as the permanent home [L12-observatory-016]. Its last edition takes back its own centre: it had made recovery the organizing principle, and that theory starts only after participants exist [L12-observatory-025, L12-observatory-027]. The repo's start file records that its reading is not to be treated as authoritative. I use it as context only.
+- **The runtime.** Each owner's state is an `.obl` file. `force` says what the expression can answer. `derive` builds a formula from what has become fixed [L07-obl-language-026, T-job-07]. Only the finite computation on supplied inputs is deterministic, by its own account [L07-obl-language-027].
+- **The architecture, as an aim** [T-main-11]: present distinctions fix or carry the attachments; attachments fix what interactions are available; a selected and enacted interaction changes the distinctions; the result keeps exactly what its admitted future needs. The words *selected* and *enacted* in it are the open step of 3.11.
+- **The research home.** The Observatory was set on 19 December as the near-term home of the research [L12-observatory-016]. Its last edition takes back its own centre: it had made recovery the organizing principle, and that theory starts only after participants exist [L12-observatory-025, L12-observatory-027]. The repo's start file records that its reading of the whole is not to be treated as authoritative. I do not adopt that reading. I use the texts of that folder where the logic holds; about a quarter of the sources below are there.
 
 ### 3.14 The method in use
 
-**The name, by date.**
+**The name and the steps, one dated list.**
 
-| Date | Use | Source |
+| Date | Text | Source |
 |---|---|---|
+| 12 Dec | the book's section on the algorithm: group the cases by record; return a conflicting pair or a decoder | [L04-otherness-book-dec12-13-005] |
 | 12 Dec | find the invariant; derive from otherness and charge alone; compile, compact, compose | [13-studies-topics-00331] |
 | 12 Dec | a verifier at every step, checked with Lean | [13-studies-topics-00322] |
 | 12 Dec | it "recovers combinatorially" the major formulas and laws | [01-codex-02628] |
 | 13 Dec | a package, "in its entirety", with the quantum, memory, composition and dynamics machinery | [01-codex-00926] |
 | 13 Dec | "the core logic. The singular axiom from which it has all propagated"; every answer repeatable | [03-observatory-00566] |
 | 13 Dec | compiled "from binary × sign in its entirety" | [03-observatory-00570] |
+| 13 Dec | one fast procedure that reads the forced switch for every formula, called the algorithm that solves P against NP | [K-003] |
 | 13 Dec | used on itself | [03-observatory-00591] |
 | 13 Dec | "The force logic forces the solution, always" | [03-observatory-00579] |
+| 17 Dec | one test, then find a collision, report it, find the smallest added distinction | [D-core-024-001] |
 | 18 Dec | "Find the collisions, establish the minimum repairs" | [01-codex-02481] |
 | 18 Dec | "Complete the Obelisk loop" | [01-codex-01700] |
 | 18 Dec | a language native to Obelisk: "START FROM THE ACTUAL AXIOMS AND THE ENTIRE ALGORITHM" | [02-obl-language-00028] |
+| 18 Dec | "The entire algorithm follows.", with six steps | [T-alg-01] |
 | 19 Dec | "obelisk algorithm's force logic" | [12-studies-whole-picture-00078] |
-| 20 Dec | derive new maths, else reduce or falsify or generalize or unify | [01-codex-00511] |
+| 19 Dec | derive new maths, else reduce or falsify or generalize or unify | [01-codex-00511] |
 | 20 Dec | compile and compose at the end; every thing reduced and in concordance; find the bridges | [T-typed-01] |
+| 20 Dec | find what a representation keeps, what it collapses, whether the collapse changes a needed consequence, and what would repair it | [T-story-05] |
+| 20 Dec | remove the construction, see what remains, see if the construction comes back | [T-90-02] |
 | 21 Dec | "Strip everything supplied. Prove it from the actual foundations. No smuggling." | [02-obl-language-00018] |
-
-**The steps, as the record states them.**
-
-- The book of 12 December: group the cases by record; return a conflicting pair or a decoder [L04-otherness-book-dec12-13-005].
-- A note of 17 December: one test, then find a collision, report it, find the smallest added distinction [D-core-024-001].
-- The v7 guide: four questions that every result must answer, the first being "What is forced?" [L02-v7-release-011].
-- 20 December: find what a representation keeps, what it collapses, whether the collapse changes a needed consequence, and what would repair it [T-story-05].
-- The correction of method: remove the construction, see what remains, see if the construction comes back [T-90-02].
-- 21 December: run the preservation test, show the collision, compute the least that must be kept [L07-obl-language-042].
+| 21 Dec | run the preservation test, show the collision, compute the least that must be kept | [L07-obl-language-042] |
+| no date | the guide of the newer proofs: four questions that every result must answer, the first being "What is forced?" | [L02-v7-release-011] |
 
 **Where it ran.**
 
-- On Obelisk itself. Each strip is one step of the chain above: six axioms to one; the cone from given to derived; memory from a stored thing to nothing stored; the preservation requirement itself. The newest texts read the last night of work the same way: supplied structure removed step by step [HOW-02].
-- On outside problems: fifteen dossiers. Most name a loop of strip, collide, repair, promote [L09-outside-dossiers-001, L09-outside-dossiers-009]. Two import the recovery theorem; several restate it [L09-outside-dossiers-034]. One file writes the program's three routines as theorems [L09-outside-dossiers-050].
-- In the portfolio: 64 ranked programs. What joins them, in its own words: what a record must keep when the next question is chosen later [L08-portfolio-frontier-016]. Its two kernel engines are the test [L08-portfolio-frontier-044] and the commutation form with its blind part [L08-portfolio-frontier-045]: the two halves of section 3.7.
+- On Obelisk itself. Each row of the table in section 1 is one run. So are these: six axioms to one; the cone from given to derived; memory from a stored thing to nothing stored; the preservation requirement itself. The newest texts read the last night of work the same way: supplied structure removed step by step [HOW-02].
+- On outside problems: fifteen dossiers. Most name a loop of strip, collide, repair, promote [L09-outside-dossiers-001, L09-outside-dossiers-009]. Two import the recovery theorem; several restate it [L09-outside-dossiers-034]. One file writes the program's routines as theorems [L09-outside-dossiers-050].
+- In the portfolio: 64 ranked programs, joined by the question of 3.9 [L08-portfolio-frontier-016]. A dossier of the next day names two kernel engines: the test [L08-portfolio-frontier-044], and the form of things that commute or anticommute, with its blind part [L08-portfolio-frontier-045]. These are the test and the pairing.
 - On an account of Obelisk: could two different versions of the theory give the same account? If so, the account has lost a distinction [T-90-01].
 
-**A plain fact.** The programs run the test, the repair and the price on tables that are given to them. No program in the collection chooses what to strip next. That choice is the open step of 3.11.
+**A plain fact, with its limit.** The programs that I read run the test, the repair and the price on tables that are given to them. None of them chooses what to strip next. One study program does choose a next step: it picks the next contact from a menu, with a fixed tie-break [T-prog-01]. Not all code was read. **My reading:** the choice of the next strip is the open step of 3.11, met in the method.
 
 ### 3.15 The lines that face physics and life
 
@@ -132,6 +231,7 @@ These are orders to derive a named thing from the start with nothing put in. The
 
 - **The aim:** recover gravity, "AND THEN IT IS A THEORY ABOUT EVERYTHING" [01-codex-01291].
 - **Curvature and the cone:** "curvature emerges, and the cone is representative of curvature" [13-studies-topics-00063]. In the structure: the sign makes the cone round (3.5).
+- **Light:** the light cone of 3.5 is a cone in a space of forms. It is not shown to be the light cone of space and time [L03-the-start-027].
 - **Gravity:** Einstein's equation follows only if equal energy records always give equal geometry answers. That is a postulate [L06-entropy-memory-curvature-049, L06-entropy-memory-curvature-050]. A counter-pair exists: charge and otherness alone do not entail it [L06-entropy-memory-curvature-051]. Negative result.
 - **The quantum rule:** the chain from otherness to the probability rule fails without added inputs [L03-the-start-059].
 - **Consciousness:** read as self-simulation and valence [01-codex-02252]; one line of studies builds a small system that acts before it loses a distinction [T-story-17]. An operational example, not a theory of experience.

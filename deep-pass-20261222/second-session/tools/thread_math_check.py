@@ -16,7 +16,7 @@ say('M1 pairing = q(u+v)+q(u)+q(v) with q = AND, all 16 pairs', all(B(u, v) == q
 # M2: signed words (x, z, p) = i^p X^x Z^z on one cell, product rule of the dictionary
 def mul(a, b): return (a[0] ^ b[0], a[1] ^ b[1], (a[2] + b[2] + 2 * (a[1] & b[0])) % 4)
 W = [(x, z, p) for x in (0, 1) for z in (0, 1) for p in range(4)]
-say('M2a square of a word has sign (-1)^AND(x,z)', all(mul(w, w) == (0, 0, (2 * w[2] + 2 * (w[0] & w[1])) % 4) for w in W))
+say('M2a the square of a real word (no factor i) has sign (-1)^AND(x,z); a factor i flips it', all(mul(w, w) == (0, 0, (2 * w[2] + 2 * (w[0] & w[1])) % 4) for w in W) and all(mul(w, w) == (0, 0, 2 * (w[0] & w[1])) for w in W if w[2] % 2 == 0) and mul((1, 1, 1), (1, 1, 1)) == (0, 0, 0))
 say('M2b swapping two words changes the sign exactly when the pairing is 1', all(mul(a, b) == (lambda c: (c[0], c[1], (c[2] + 2 * B(a[:2], b[:2])) % 4))(mul(b, a)) for a in W for b in W))
 # M3: the four sign tables that fit one pairing
 refs = [(a, b) for a in (0, 1) for b in (0, 1)]
@@ -44,10 +44,12 @@ I2 = [[1, 0], [0, 1]]; X = [[0, 1], [1, 0]]; Z = [[1, 0], [0, -1]]; J = mm(X, Z)
 det = lambda A: A[0][0] * A[1][1] - A[0][1] * A[1][0]
 say('M6a X^2 = Z^2 = I, XZ = -ZX, (XZ)^2 = -I', mm(X, X) == I2 and mm(Z, Z) == I2 and mm(X, Z) == lin((-1, mm(Z, X))) and mm(J, J) == lin((-1, I2)))
 random.seed(7); pts = [(Fr(random.randint(-9, 9), random.randint(1, 9)), Fr(random.randint(-9, 9), random.randint(1, 9)), Fr(random.randint(0, 9), 9)) for _ in range(300)]
-say('M6b (xX+zZ)^2 = (x^2+z^2) I: the cross terms cancel because of the sign', all(mm(lin((x, X), (z, Z)), lin((x, X), (z, Z))) == lin((x * x + z * z, I2)) for x, z, h in pts))
+say('M6b (xX+zZ)^2 = (x^2+z^2) I for the anticommuting pair', all(mm(lin((x, X), (z, Z)), lin((x, X), (z, Z))) == lin((x * x + z * z, I2)) for x, z, h in pts))
 say('M6c 4 det D = (1-h)^2 - x^2 - z^2 for D = ((1-h) I + xX + zZ)/2', all(4 * det(lin(((1 - h) / 2, I2), (x / 2, X), (z / 2, Z))) == (1 - h) ** 2 - x * x - z * z for x, z, h in pts))
-say('M6d control: with two commuting exchanges the square is not a number times I (pyramid, not cone)', any(mm(lin((x, Z), (z, I2)), lin((x, Z), (z, I2))) != lin((x * x + z * z, I2)) for x, z, h in pts))
-say('M6e r^2 - t^2 = 2[L(t) - L(r)] with L(u) = (1-u^2)/2', all((x * x) - (h * h) == 2 * ((1 - h * h) / 2 - (1 - x * x) / 2) for x, z, h in pts))
+V2 = [[Fr(3, 5), Fr(4, 5)], [Fr(4, 5), Fr(-3, 5)]]      # a second reading with V^2 = I and ZV + VZ = 2k I, k = 3/5
+say('M6d for two readings with UV + VU = 2k the square of a mix is (x^2 + z^2 + 2k xz) I: a plain number always; round only at k = 0', mm(V2, V2) == lin((1, I2)) and lin((1, mm(Z, V2)), (1, mm(V2, Z))) == lin((Fr(6, 5), I2)) and all(mm(lin((x, Z), (z, V2)), lin((x, Z), (z, V2))) == lin((x * x + z * z + Fr(6, 5) * x * z, I2)) for x, z, h in pts))
+say('M6f control: two independent commuting readings give a square pyramid t >= |x| + |z|', all((min(t + a * x + b * z for a in (1, -1) for b in (1, -1)) >= 0) == (t >= abs(x) + abs(z)) for x, z, t in pts))
+say('M6e r^2 - t^2 = 2[L(t) - L(r)] with L(u) = (1-u^2)/2, the linear entropy (true by algebra; not the Shannon difference)', all((x * x) - (h * h) == 2 * ((1 - h * h) / 2 - (1 - x * x) / 2) for x, z, h in pts))
 # M10: ports of the exterior element J D are the directions where the form w^T D w is zero
 def quad(D, w): return sum(w[i] * D[i][j] * w[j] for i in range(2) for j in range(2))
 def wedge(a, b): return a[0] * b[1] - a[1] * b[0]
@@ -57,7 +59,7 @@ for x, z, h in pts[:120]:
     for w in [(Fr(a), Fr(b)) for a in range(-4, 5) for b in range(-4, 5) if (a, b) != (0, 0)]:
         Aw = (A[0][0] * w[0] + A[0][1] * w[1], A[1][0] * w[0] + A[1][1] * w[1])
         okp = okp and ((wedge(w, Aw) == 0) == (quad(D, w) == 0))
-say('M10a a direction is kept by J D exactly when the form of D is zero on it (ports are roots)', okp)
+say('M10a a direction is kept by J D exactly when the form of D is zero on it (this line does not count ports)', okp)
 def el(p, r):                                   # the traceless element with ports p and r (as a rational matrix)
     return [[-(p[0] * r[1] + p[1] * r[0]), 2 * p[0] * r[0]], [-2 * p[1] * r[1], p[0] * r[1] + p[1] * r[0]]]
 def com(A, C): return lin((1, mm(A, C)), (-1, mm(C, A)))
@@ -139,4 +141,110 @@ for (a_, b_, c_) in [(3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), (20, 21, 
         sigma = lin((1 / r_, rest))
         c13b = c13b and det(sigma) == 0 and sigma[0][0] + sigma[1][1] == 1 and det(lin((1, rho), (-(hmax + Fr(1, 100)) / 2, I2))) < 0
 say('M13b every state = (1 - r) x the even state + r x a pure state; removing more than (1 - r) leaves the cone', c13b)
+
+# ---- version 2: lines that restate, in my own script, results that the record has ----
+BIT = (0, 1)
+# N1: readings of a history that compose (joint-29199): unit laws leave only OR and XOR; OR = XOR + AND
+gs = [g for g in itertools.product(BIT, repeat=4) if all(g[2 * 0 + b] == b and g[2 * b + 0] == b for b in BIT)]
+say('N1 a rule g with g(0,b) = g(b,0) = b is OR or XOR, nothing else; and OR = XOR + AND', sorted(gs) == [(0, 1, 1, 0), (0, 1, 1, 1)] and all((x | y) == (x ^ y) ^ (x & y) for x in BIT for y in BIT))
+# N2: the four force results join by OR; the four profiles fuse by XOR; no one-to-one map turns one into the other
+orj = lambda u, v: (u[0] | v[0], u[1] | v[1])
+say('N2 of the 24 one-to-one maps of the four values, none turns OR-joining into XOR-fusing (they differ in 7 of 16 pairs)', sum(1 for u in V for v in V if orj(u, v) != add(u, v)) == 7 and not any(all(dict(zip(V, perm))[orj(u, v)] == add(dict(zip(V, perm))[u], dict(zip(V, perm))[v]) for u in V for v in V) for perm in itertools.permutations(V)))
+# N3: the four sign tables are AND, AND with one bit turned, AND with the other turned, OR; all have the same pairing
+tabs = {'both': lambda u: u[0] & u[1], 'is only': lambda u: u[0] & (1 - u[1]), 'is not only': lambda u: (1 - u[0]) & u[1], 'at least one': lambda u: u[0] | u[1]}
+say('N3 the four sign tables with 0 on "neither": both / is only / is not only / at least one; each has the same pairing; "at least one" marks all three', all(all(B(u, v) == t(add(u, v)) ^ t(u) ^ t(v) for u in V for v in V) and t((0, 0)) == 0 for t in tabs.values()) and sorted(sum(t(u) for u in V) for t in tabs.values()) == [1, 1, 1, 3] and len({tuple(t(u) for u in V) for t in tabs.values()}) == 4)
+# N4: change is the pairing used on two live readings (register F9): B(pA, qZ) = pq when B(A, Z) = 1
+sc = lambda p, u: (p & u[0], p & u[1])
+say('N4 B(pA, qZ) = pq for every pair A, Z that crosses and all bits p, q', all(B(sc(p, a), sc(qq, z)) == (p & qq) for a in V for z in V if B(a, z) for p in BIT for qq in BIT))
+# N5: from two replies (axiom-return-1220): rows (f(0), f(1)); S swaps the inputs, D compares each reply with its input, N reverses both
+Sx = lambda r: (r[1], r[0]); Dx = lambda r: (r[0], 1 - r[1]); Nx = lambda r: (1 - r[0], 1 - r[1])
+rowsall = list(itertools.product(BIT, repeat=2))
+comp = lambda *fs: (lambda r: __import__('functools').reduce(lambda acc, f: f(acc), reversed(fs), r))
+def nf(k, i, j): return comp(*([Nx] * k + [Sx] * i + [Dx] * j))
+say('N5a SD = NDS and SDSD = N, on all four rows; S and NS commute', all(comp(Sx, Dx)(r) == comp(Nx, Dx, Sx)(r) and comp(Sx, Dx, Sx, Dx)(r) == Nx(r) and comp(Sx, Nx, Sx)(r) == comp(Nx, Sx, Sx)(r) for r in rowsall))
+say('N5b the eight maps N^k S^i D^j are different and multiply by (k,i,j)(l,m,n) = (k+l+jm, i+m, j+n)', len({tuple(nf(k, i, j)(r) for r in rowsall) for k in BIT for i in BIT for j in BIT}) == 8 and all(tuple(comp(nf(k, i, j), nf(l, m, n))(r) for r in rowsall) == tuple(nf((k + l + j * m) % 2, (i + m) % 2, (j + n) % 2)(r) for r in rowsall) for k in BIT for i in BIT for j in BIT for l in BIT for m in BIT for n in BIT))
+# N6: comparing every ordered pair of replies gives the square; pooled batches give the cone test
+c6 = True
+for ap in range(4):
+    for am in range(4):
+        for bp in range(3):
+            for bm in range(3):
+                like = ap * ap + am * am; unlike = 2 * ap * am
+                c6 = c6 and like - unlike == (ap - am) ** 2 and (ap - am) * (bp - bm) == ap * bp + am * bm - ap * bm - am * bp
+random.seed(11)
+for _ in range(300):
+    vs = [(random.randint(-4, 4), random.randint(-4, 4)) for _ in range(random.randint(1, 4))]
+    A = sum(a * a for a, b in vs); Bq = sum(a * b for a, b in vs); Dq = sum(b * b for a, b in vs)
+    t, x, z = A + Dq, 2 * Bq, A - Dq
+    c6 = c6 and t * t - x * x - z * z == 4 * (A * Dq - Bq * Bq) == 4 * sum((vs[i][0] * vs[j][1] - vs[j][0] * vs[i][1]) ** 2 for i in range(len(vs)) for j in range(i + 1, len(vs))) and t * t - x * x - z * z >= 0
+say('N6 like minus unlike over all ordered pairs of replies is the square of the net count; pooled tables satisfy t^2 - x^2 - z^2 = 4(AD - B^2) >= 0, zero exactly when all replies lie on one line', c6)
+# N7: the same two vectors pooled (inside) and crossed (outside): one integer decides both
+c7 = True
+for _ in range(300):
+    pv = (random.randint(-5, 5), random.randint(-5, 5)); kv = (random.randint(-5, 5), random.randint(-5, 5)); br = pv[0] * kv[1] - pv[1] * kv[0]
+    pooled = (pv[0] ** 2 + kv[0] ** 2) * (pv[1] ** 2 + kv[1] ** 2) - (pv[0] * pv[1] + kv[0] * kv[1]) ** 2
+    # F(w) = [p,w][k,w] as a symmetric form: coefficients of w1^2, w1 w2, w2^2
+    f11 = pv[1] * kv[1]; f12 = -(pv[0] * kv[1] + pv[1] * kv[0]); f22 = pv[0] * kv[0]
+    c7 = c7 and pooled == br * br and 4 * f11 * f22 - f12 * f12 == -br * br
+say('N7 for the same two vectors p, k: det of the pooled table = [p,k]^2 and 4 det of the cross reading = -[p,k]^2', c7)
+# N8: on four bits with a pairing, the maps that keep the pairing and fix everything silent to a are rest and the turn by a
+n4 = 4
+def B4(u, v): return (u[0] & v[1]) ^ (u[1] & v[0]) ^ (u[2] & v[3]) ^ (u[3] & v[2])
+V4 = list(itertools.product(BIT, repeat=n4)); add4 = lambda u, v: tuple(a ^ b for a, b in zip(u, v))
+basis = [(1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)]
+def lmap(cols): return lambda x: tuple(__import__('functools').reduce(lambda acc, c: add4(acc, c), [cols[i] for i in range(n4) if x[i]], (0,) * n4))
+SP = []
+for cols in itertools.product(V4[1:], repeat=n4):
+    if all(B4(cols[i], cols[j]) == B4(basis[i], basis[j]) for i in range(n4) for j in range(i + 1, n4)): SP.append(cols)
+okn8 = len(SP) == 720
+for a4 in [(1, 0, 0, 0), (1, 1, 0, 0), (1, 0, 1, 0), (1, 1, 1, 1)]:
+    perp = [x for x in V4 if B4(a4, x) == 0]; Ta = lambda x, a4=a4: add4(x, a4) if B4(a4, x) else x
+    fix = [cols for cols in SP if all(lmap(cols)(x) == x for x in perp)]
+    okn8 = okn8 and len(fix) == 2 and all(any(lmap(c)(x) != x for x in V4) == (tuple(lmap(c)(x) for x in V4) == tuple(Ta(x) for x in V4)) for c in fix)
+say('N8 among the 720 maps of four bits that keep the pairing, exactly two fix everything silent to a: rest, and the turn by a', okn8)
+# N9: a positive pair singles out one charge (next-from-otherness): the only active q fixed by every symmetry that keeps the unordered pair is P + H
+okn9 = True
+for Pp, Hh in [((1, 0, 0, 0), (0, 1, 0, 0)), ((1, 0, 1, 0), (0, 1, 0, 0)), ((1, 1, 0, 1), (0, 1, 0, 0))]:
+    if not B4(Pp, Hh): okn9 = False
+    st = [c for c in SP if {lmap(c)(Pp), lmap(c)(Hh)} == {Pp, Hh}]
+    fixed = [qv for qv in V4[1:] if all(lmap(c)(qv) == qv for c in st)]
+    okn9 = okn9 and fixed == [add4(Pp, Hh)]
+say('N9 for a pair P, H that crosses, the only non-zero thing fixed by every symmetry that keeps the unordered pair is P + H', okn9)
+# N10: the rule at a symmetric fork (compose-contact-29199): take(x) = change(ready(x), other(b, m(x)))
+say('N10 with both twins ready, take = ready AND (b XOR mark) picks exactly one twin for every pulse b exactly when the two marks differ', all((sum(1 & (b ^ m) for m in (m1, m2)) == 1) == (m1 != m2) for b in BIT for m1 in BIT for m2 in BIT))
+# N11: fixed against free to build, with honest conditions
+ok11 = True
+cases6 = [(0,) * 5] + [tuple(1 if i == j else 0 for i in range(5)) for j in range(5)] + [(1,) * 5]
+dual6 = [Sub for r in range(2, 8, 2) for Sub in itertools.combinations(range(7), r) if all(sum(cases6[c][i] for c in Sub) % 2 == 0 for i in range(5))]
+ok11 = ok11 and [len(x) for x in dual6] == [6]
+say('N11a on a partial table the smallest member of the dual can have six cases (the cases 0, e1..e5, e1+...+e5 with five readings)', ok11)
+def rank2(vecs):
+    vecs = [int(''.join(map(str, v)), 2) for v in vecs]; r = 0
+    for bit in reversed(range(64)):
+        piv = next((v for v in vecs if (v >> bit) & 1), None)
+        if piv is None: continue
+        vecs = [v ^ piv if (v >> bit) & 1 and v != piv else v for v in vecs if v != piv] ; r += 1
+    return r
+ok11b = True
+random.seed(5)
+for _ in range(200):
+    ncase = random.randint(3, 9); nread = random.randint(1, 4)
+    reads = [tuple(random.randint(0, 1) for _ in range(ncase)) for _ in range(nread)]
+    classes = sorted({tuple(r[c] for r in reads) for c in range(ncase)}); ncl = len(classes)
+    fn = lambda f: tuple(f(cl) for cl in classes)                       # a function of the record, as a vector over the record values
+    free = [fn(lambda cl: 1)] + [fn(lambda cl, i=i: cl[i]) for i in range(nread)]
+    have = list(free); paid = 0
+    while rank2(have) < ncl:                                            # add products that are new, one at a time
+        done = False
+        for u in list(have):
+            for v in list(have):
+                w = tuple(a & b for a, b in zip(u, v))
+                if rank2(have + [w]) > rank2(have): have.append(w); paid += 1; done = True; break
+            if done: break
+        if not done: ok11b = False; break
+    ok11b = ok11b and paid == ncl - rank2(free)
+say('N11b to make every answer that the record fixes buildable, the number of new paid products is (record values) minus (independent free readings, the constant 1 counted)', ok11b)
+# N12: two turns commute exactly when the two things do not cross (on two bits and on four bits)
+T4 = lambda a: (lambda x: add4(x, a) if B4(a, x) else x)
+say('N12 two turns give the same result in both orders exactly when their pairing is 0', all((all(T(a)(T(b)(x)) == T(b)(T(a)(x)) for x in V) == (B(a, b) == 0)) for a in V for b in V) and all((all(T4(a)(T4(b)(x)) == T4(b)(T4(a)(x)) for x in V4) == (B4(a, b) == 0)) for a in V4 for b in V4))
 print('ALL OK' if ok else 'SOMETHING FAILED'); sys.exit(0 if ok else 1)

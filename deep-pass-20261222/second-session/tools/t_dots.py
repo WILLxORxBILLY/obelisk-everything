@@ -35,8 +35,8 @@ for key in sorted(TITLES):
     out += ['## ' + TITLES[key], ''] + body + ['']
     for c in rows:
         st = re.sub(r'\[[^\]]*\]|\([^)]*\)', '', c[3]); st = re.sub(r'\s+', ' ', st).strip()
-        st1 = re.split(r'(?<=[.;])\s', st)[0].rstrip('.;')
-        if len(st1) > 120: st1 = st1[:117].rsplit(' ', 1)[0] + ' ...'
+        st1 = st.rstrip('.;')                      # the whole status, not only its first clause
+        if len(st1) > 260: st1 = st1[:257].rsplit(' ', 1)[0] + ' ...'
         short.append('| ' + re.sub(r'\[[^\]]*\]', '', c[0]).strip() + ' | ' + c[4] + ' | ' + st1 + ' |'); nrows += 1
 doc = '\n'.join(out); tmp = f'{S}/bw/t/NAMED-body.md'
 for ph in ('CURVATURE LIGHT MEMORY', 'zero or C76', 'same or different'):      # titles and glosses, not quotes of the cited record
@@ -46,6 +46,6 @@ r = subprocess.run(['python3', '-I', f'{S}/tools/e_check_doc.py', tmp, '--source
 print(r.stdout[-1500:]); print(r.stderr[-500:])
 full = doc.rstrip() + '\n\n' + open(f'{S}/bw/t/NAMED-sources.md', encoding='utf8').read()
 open('/home/user/obelisk-everything/deep-pass-20261222/second-session/NAMED-TOPICS.md', 'w', encoding='utf8').write(full)
-open(f'{S}/bw/t/DOTS.md', 'w', encoding='utf8').write('\n'.join(short) + '\n')
+open(f'{S}/bw/t/DOTS.md', 'w', encoding='utf8').write(re.sub(r'["“”]', '', '\n'.join(short)) + '\n')   # names and statuses without quote marks: the full file has the exact words and their ids
 SL = re.compile(r'(?!x)x')   # the word list of the slur scan is not kept in the repo
 print('rows:', nrows, '| bytes:', len(full.encode()), '| slur hits:', len(SL.findall(full)), '| lens words left:', re.findall(r'[^.|]{0,40}\b(?:user-typed|AI-written|user side|AI side|the AI|an AI)\b[^.|]{0,30}', doc)[:8])
