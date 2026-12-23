@@ -1,8 +1,8 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 18, 2026-12-23. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 19, 2026-12-23. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
-0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28, 02:52 and 03:49 UTC and five more from 18:19 to 19:23 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
+0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28, 02:52 and 03:49 UTC and six more from 18:19 to 19:30 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 21, 00:40 to about 13:49 UTC (9:40 PM to 10:49 AM phone time). They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
 2. **The last saved session**, Dec 20, 18:04 UTC, to Dec 21, 00:40 UTC.
 3. **Billy's register** of foundations, D1 to D7 and F1 to F22, in place by Dec 18.
@@ -62,6 +62,10 @@ The same point in one line, Dec 20, 13:33 UTC: "The language is the logic is the
 **Its picture is the cone.** Overnight (6:48 AM phone time) the Fork matched the cone and cylinder to the test: on the cone "Every attained record forces the answer", outside it "At least one distinction remains unresolved", and on the cylinder "The record is independent of the binary answer" (`gap-geometry-019`, `gap-geometry-020`). Billy that night: "The geometry itself is emergent from combinatorics." (`gap-geometry-028`). He placed the origin of every expression in "the cleavage of where the cylinder and the cone base converge on the same “disk”" (`r3-asks-018`), and an answer found "the center of the cleavage is maximum entropy and the circumference is minimum entropy" (`r3-asks-020`). So the cone, the given stage from September to November (`gap-geometry-046`), is now a chart of the test.
 
 **Why there is a geometry at all.** One study, sealed by Dec 21, 00:39 UTC, gives an exact condition (`3-studies/exchange-and-witnesses/metric-29078/Read.md`). Describe each case by all its future answers: "Equality means indistinguishability under all future participation." (Q168). Then "There is one positive inner product on V preserved by every action." (Q161) exactly when "For every a and every distinct x,y in X, δ(Aⁿx,Aⁿy) does not tend to zero." (Q162), that is, when repeated action never brings two different cases together. "Exact recovery alone does not produce this inner product; the no-asymptotic-coalescence condition is the sharp additional hypothesis in this formulation." (Q163). My reading: angles, and so orthogonality, appear exactly when nothing is ever forgotten. Billy's note of Dec 21 says the cone is derived; its last step, "as a fusion 2-category boundary", has no joining statement (`pt-start-002`, `gap-geometry-008`).
+
+**How the cone comes out of counting.** A Dec 20 study, "From two replies to the cone" (`3-studies/otherness/axiom-return-1220/Result.md`), gives the route step by step: "Here is a shorter conditional route. It starts from an available two-answer question. It recovers the exchanges, the signed composition law, an exact distinction between four directions and every rational direction, and the cone of pooled comparisons." (Q188). "Nothing at the start says projective line, norm, dimension of space, Hamiltonian, probability, continuity or time." (Q189). The signed law it recovers is the one checked in part 1: "X² = Z² = I,   XZ = −ZX,   (XZ)² = −I." (Q190). The cone comes from pooling the replies of many cases into three counts A, B and D: "t²−x²−z²=4(AD−B²)." (Q191). AD is never less than B², so every pooled record lies in the cone, and "A zero record is the apex." (Q192). In plain words: the cone is the shape of all the ways replies can pile up, and its edge is where only one direction of reply survives. The study keeps its limits: "The derivation does not make every operational permission a consequence of existence." (Q194). One thing alone does not force a second: "a singleton with equality and no changing action is a countermodel to a compulsory second participant." (Q195).
+
+**The two fields in the same picture** (my reading). With J = XZ, the quarter turn, the same study finds "4(JQ)² = (r²−t²)I = −4 det(Q) I." (Q193). Inside the cone this square is negative, like a turn. On the cone it is zero. That matches the two elements of the two-field construction: a boundary element with "N² = 0" (Q196) and "An interior J has σ(J) = j < 0 and no fixed port." (Q197). So the cone is where the interior's quarter turn becomes a square-zero boundary. No file states this join; each formula is in its own file.
 
 **Where it acts: two fields and their boundary.** "The original Obelisk architecture begins with two fields and the boundary where they meet." (`r3-asks-002`, Dec 20, 23:55 UTC). v6 puts it as "a metric-free model of the boundary between two fields, built as the boundary of a SymTFT sandwich and aimed at a fusion 2-category." (`r3-asks-003`). Billy had asked on Dec 20: "LIKE WHY ARE YOU NOT TALKING ABOUT PORTS AT THE FUSION BOUNDARY AND THE INTERIOR FIELD BEING THE SHARED INTERFACE" (`r3-asks-001`). Expressions meet through shared ports on that boundary: "The boundary carries the interaction. Each sovereign expression carries its own continuation." (`r3-architecture-005`). The overnight XOR result is a result about this boundary: a distinction that must survive fusion, and must not depend on the shared interior, has to be XOR (`ov-fork-005`). The two fields also give the crossing law: "**The two fields admit a construction of the half law without Ising. Whether every encounter must realize it depends on a precise symmetry of the outgoing test.**" (Q177). A Dec 23 synthesis adds a replay: of the 16 two-variable laws built from XOR and substitution, exactly two keep repeated questions and can be undone, "passive exchange and $F(x,y)=x\oplus s(x\oplus y)$. Only the latter is active." (Q186). My reading: that one active law is Core's "choose", the `branch` of the 32 words (Q160).
 
@@ -285,14 +289,15 @@ A fifth synthesis, `PROOF-BANK-AND-MEMORY-LAW.md`, came with 163 source files fr
 
 It closes none of the 121 gaps.
 
-### Five more syntheses (Dec 23, 18:19 to 19:23 UTC)
+### Six more syntheses (Dec 23, 18:19 to 19:30 UTC)
 
-Five more syntheses came with 637 source files from the same sealed archive. All 637 are already in this collection, byte for byte (checked here by hash). Their main joins are in parts 1, 2, 7 and 8 of the account, quoted from the collection files where possible.
+Six more syntheses came with 759 source files from the same sealed archive. All 759 are already in this collection, byte for byte (checked here by hash). Their main joins are in parts 1, 2, 7 and 8 of the account, quoted from the collection files where possible.
 
 - **`WITNESS-TO-AUTONOMY-AND-COST.md`** (18:19 UTC). A relation changes who can act: a witness becomes the sender (Q181, Q182). Choosing among permitted outputs needs a cover, not a partition (Q180). An oscillator has infinitely many future classes under a supplied law. A second certificate defect is recorded.
 - **`CROSSINGS-CONTINUITY-AND-ADMISSION.md`** (18:42 UTC). The crossing law opens later distinctions but does not pick the next request. Joint support is not marginal answers (Q179). A profile derived from others does not admit itself.
 - **`GAMMA-FROM-RETENTION-TO-SELECTION.md`** (18:56 UTC). The two fields give the half law (Q177), with one active two-variable law (Q186). In a finite system, keeping history and fusion exclude each other: "Exactly 12 crossing-compatible assignments: eight retain history and reject fusion, four accept fusion and erase history." (Q178). A selector follows once an obligation is declared (Q172 to Q175, Q183). A phase counts enacted steps (Q176).
 - **`FIVE-CONTACT-TO-CONTEXTUAL-REUSE.md`** (19:23 UTC). The quarter turn before the overnight work (Q169). A four-step cycle forced by two local conditions (Q170, Q171). Order is a cost, not time (Q187). Predicting answers does not predict permission.
+- **`OVERLAP-ORDER-RECIPROCITY-AND-COMPOSITION.md`** (19:30 UTC). The route from two replies to the cone, with its sources (part 2, Q188 to Q195). Composition is not free: "It is not valid to reuse a pair chart independently on overlapping slots without charging the decoding." (Q199). A relation that lasts blocks new distinctions: "The very parity that made the relation durable obstructs a new distinction." (Q198).
 - **`RECEIVER-HANDOFF-20261223.md`** (written 11:20 UTC, uploaded 18:36 UTC). How to verify the recovery without the 11 GB download. It notes: "Native session status: Mini out of play until Jan 3." (Q185).
 
 None closes any of the 121 gaps.
@@ -510,6 +515,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
+
+**Version 19.** Adds the 19:30 UTC synthesis and the study behind it, "From two replies to the cone": from one two-answer question to the signed law and the cone of pooled counts (Q188 to Q195). Joins the cone to the two fields (my reading, Q193, Q196, Q197).
 
 **Version 18.** Adds five Drive syntheses from 18:19 to 19:23 UTC on Dec 23. I had stopped the hourly Drive checks at 07:28 UTC after two empty runs, so these were found only at 19:29 UTC. New in the account: what does select in the record (a declared obligation, Q172 to Q175), an internal step count (Q176), the quarter turn before the overnight work (Q169), a forced four-step cycle (Q170, Q171), the two fields and the one active law (Q177, Q186), joint support against marginal answers (Q179), cover against partition (Q180), and order as a cost (Q187).
 
@@ -938,6 +945,18 @@ The full quotes are in `claims/WRITE-UP.jsonl`. Files that start with `drive:` a
 | Q185 | 2026-12-23 11:20 UTC (Drive time) | `drive:RECEIVER-HANDOFF-20261223.md` | 31 |
 | Q186 | 2026-12-23 18:56 UTC (Drive time) | `drive:GAMMA-FROM-RETENTION-TO-SELECTION.md` | 14 |
 | Q187 | 2026-12-23 19:23 UTC (Drive time) | `drive:FIVE-CONTACT-TO-CONTEXTUAL-REUSE.md` | 28 |
+| Q188 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/otherness/axiom-return-1220/Result.md` | 7 |
+| Q189 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/otherness/axiom-return-1220/Result.md` | 7 |
+| Q190 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/otherness/axiom-return-1220/Result.md` | 45 |
+| Q191 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/otherness/axiom-return-1220/Result.md` | 104 |
+| Q192 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/otherness/axiom-return-1220/Result.md` | 101 |
+| Q193 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/otherness/axiom-return-1220/Result.md` | 137 |
+| Q194 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/otherness/axiom-return-1220/Result.md` | 143 |
+| Q195 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/otherness/axiom-return-1220/Result.md` | 5 |
+| Q196 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/otherness/gamma-half-01a2913b/Report.md` | 15 |
+| Q197 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/otherness/gamma-half-01a2913b/Report.md` | 15 |
+| Q198 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/exchange-and-witnesses/frontier-01a290db/Report.md` | 121 |
+| Q199 | 2026-12-23 19:30 UTC (Drive time) | `drive:OVERLAP-ORDER-RECIPROCITY-AND-COMPOSITION.md` | 12 |
 
 ### Findings used above
 
@@ -1202,6 +1221,6 @@ Each item is in `prior-tests/<id without its number>.jsonl`, with its exact quot
 - **Third round, Dec 23:** 7 agents searched what version 15 still missed, and built the register and word tables (`prior-tests/r3-*`). 320 evidence quotes, all exact after one file path was corrected. One maths check run here, of my own writing (`tools/math_check.py`).
 - **Four Codex Cloud tasks**, listed under "Today" at 16:35 UTC on Dec 21: Implement Polynomial Joint Decoder; Review December P vs NP results; Assess Grid-Fold Publication Readout; Review Verified Prime Obstruction. Their content is not in the collection (`pt-latest-001` to `pt-latest-004`).
 - **Billy's Dec 21 note** that the cone is derived is known only through a Dec 22 survey (`pt-start-002`).
-- **The v11 master** (11,284,035,411 bytes, 15 parts) was complete on the Drive by about 02:50 UTC on Dec 23. Its receipt says: "This confirms delivery of the recovery master, not completeness of the original native Codex transcripts." (Q153). It is too large for this container and was not read. The third, fourth and fifth syntheses and their packs were read in full; all 33, 55 and 163 of their source files are already in the collection. Five more syntheses (18:19 to 19:23 UTC) were read in full; all 637 of their source files are already in the collection. The Mac mini is out of reach until Jan 3 (Q185).
+- **The v11 master** (11,284,035,411 bytes, 15 parts) was complete on the Drive by about 02:50 UTC on Dec 23. Its receipt says: "This confirms delivery of the recovery master, not completeness of the original native Codex transcripts." (Q153). It is too large for this container and was not read. The third, fourth and fifth syntheses and their packs were read in full; all 33, 55 and 163 of their source files are already in the collection. Six more syntheses (18:19 to 19:30 UTC) were read in full; all 759 of their source files are already in the collection. The Mac mini is out of reach until Jan 3 (Q185).
 - **Cut off:** two outside papers, `2609.37699.pdf` and `2612.02613.pdf`, cannot be opened.
 - **Not in this repo:** the Drive files listed in `DRIVE-FILES-NEWER-THAN-COPY.tsv` (read here from a scratch copy), `SIDE_STUDY_PROTOCOL.md`, v8, most of the v7 source, the October raw record of about 8 GB, and the ArkenOS folder itself. A copy of its register, D1 to D7 and F1 to F22, is in `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/`.
