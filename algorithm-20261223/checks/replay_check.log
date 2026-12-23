@@ -13,5 +13,7 @@
 13 PASS one continuing actuator, both wirings: [(97, 119, 29), (97, 119, 29)] (states, edges, classes); pair counts [9409, 2815, 981, 777, 765, 761, 761] (source: 97, 119, 79/14/4, 9409..761, 29 classes)
 14 PASS phase n(t)=n(s)+1 mod 4 on every legal edge of both wirings; image sizes [97, 72, 56, 43, 35, 33, 32, 32, 32] (source: 97,72,56,43,35,33,32,32,32)
 15 PASS frame-query census: 18 triples, 12 eligible; depths 1..5 [50, 1264, 1542, 1038, 18], never 184; never-resolved = fixed by a frame turn (184) (source: 50,1264,1542,1038,18 and 184)
+16 PASS selector obstruction: table q/c {(0, 0): 63, (0, 1): 56, (1, 0): 72, (1, 1): 64}, every positive turn flips c and keeps q, closure sizes [8, 24, 78, 136], max matching 240 of 255, singular lines 1575 with {35} per point, S=16 (source: 63/56/72/64, 8->24->78->136, 240, 1,575 and 35, S=16)
+17 PASS wiring: 12 states, 1296 full tables, 81 rules on the eight O/D states; predecessor 64/4, no-undo 256/16, both 16/1; survivor is the cycle O->D'->O'->D->O: True (source: 1,296; 81; 64/4; 256/16; 16/1)
 
-15 of 15 replays pass
+17 of 17 replays pass

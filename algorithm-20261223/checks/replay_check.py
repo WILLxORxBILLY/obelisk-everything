@@ -304,4 +304,72 @@ got10=[depths[k] for k in (1,2,3,4,5)]+[depths["never"]]; assert depths[0]==0
 check(f"frame-query census: 18 triples, 12 eligible; depths 1..5 {got10[:5]}, never {got10[5]}; never-resolved = fixed by a frame turn ({nfixed}) (source: 50,1264,1542,1038,18 and 184)",
       len(trip)==18 and len(elig)==12 and got10==[50,1264,1542,1038,18,184] and nfixed==184 and fixed_never)
 
+# 11. Selector obstruction (3-studies/otherness/gamma-reduction-01a2913b/Report.md; GAMMA §3).
+Mr=[76,84,59,181,110,156,147,104]
+Mb=lambda i,j:(Mr[i]>>j)&1
+assert all(Mb(i,j)==Mb(j,i) for i in range(8) for j in range(8)) and all(Mb(i,i)==0 for i in range(8))
+Bq=lambda u,v:sum(((u>>i)&1)*((v>>j)&1)*Mb(i,j) for i in range(8) for j in range(8))%2
+cq=lambda x:sum(((x>>i)&1)*((x>>j)&1)*Mb(i,j) for i in range(8) for j in range(i+1,8))%2
+qq=lambda x:cq(x)^(bin(x).count('1')%2)
+moves=lambda x:[x^(1<<i) for i in range(8) if Bq(1<<i,x)]
+flip_ok=all(cq(y)!=cq(x) and qq(y)==qq(x) for x in range(256) for y in moves(x))
+tab={(a,b):sum(1 for x in range(1,256) if qq(x)==a and cq(x)==b) for a in (0,1) for b in (0,1)}
+dirs=set(1<<i for i in range(8)); sizes=[len(dirs)]
+while True:
+    new=dirs|{v^(Bq(a,v)*a) for a in dirs for v in dirs}
+    if new==dirs: break
+    dirs=new; sizes.append(len(dirs))
+# maximum bipartite matching: nonzero inputs -> outputs by one positive primitive move
+match={}
+def aug(x,seen):
+    for y in moves(x):
+        if y in seen: continue
+        seen.add(y)
+        if y not in match or aug(match[y],seen): match[y]=x; return True
+    return False
+msize=sum(aug(x,set()) for x in range(1,256))
+zeros=[x for x in range(1,256) if cq(x)==0]
+lines={frozenset((x,y,x^y)) for x in zeros for y in zeros if x!=y and cq(x^y)==0 and Bq(x,y)==0}
+perpt=collections.Counter(p for L in lines for p in L)
+S=sum((-1)**cq(x) for x in range(256))
+check(f"selector obstruction: table q/c {tab}, every positive turn flips c and keeps q, closure sizes {sizes}, max matching {msize} of 255, singular lines {len(lines)} with {set(perpt.values())} per point, S={S} (source: 63/56/72/64, 8->24->78->136, 240, 1,575 and 35, S=16)",
+      tab=={(0,0):63,(0,1):56,(1,0):72,(1,1):64} and flip_ok and sizes==[8,24,78,136] and msize==240 and len(lines)==1575 and set(perpt.values())=={35} and S==16)
+
+# 12. Forced four-step cycle (3-studies/otherness/wiring-01a290db/Report.md §3; FIVE-CONTACT §2).
+rail={0:(1,0),1:(0,0),2:(0,1),3:(1,1)}; lab={v:k for k,v in rail.items()}
+def Bx(a,b): return ((2*a-b)%4,a)
+def Bi(u,v): return (v,(2*v-u)%4)
+def Rm(a,b): ra,rb=rail[a],rail[b]; return (lab[(ra[0]&rb[0],ra[1]&rb[1])],lab[(ra[0]|rb[0],ra[1]|rb[1])])
+st12=[t for t in itertools.product(range(4),repeat=3) if sorted(t,key=lambda z:z%2)[0]%2==0 and sum(1 for z in t if z%2==0)==1
+      and len({z for z in t if z%2==1})==1]
+def succs(t):
+    out=set()
+    for (i,j) in ((0,1),(1,2)):                      # the minimum graph: edges 1-2 and 2-3
+        for op in (Bx,Bi,Rm):
+            u=list(t); u[i],u[j]=op(t[i],t[j]); u=tuple(u)
+            if u!=t and u in st12: out.add(u)
+    return sorted(out)
+opts={t:succs(t) for t in st12}
+ntab=1
+for t in st12: ntab*=len(opts[t])
+def O(y,h): return (1,1,h) if y==1 else (h,3,3)
+def Dd(y,h): return (1,h,1) if y==1 else (3,h,3)
+eight=[f(y,h) for y in (1,3) for h in (0,2) for f in (O,Dd)]
+restr=list(itertools.product(*[opts[t] for t in eight]))
+def conds(f):
+    pred=all(any(f[s]==O(y,h) for s in eight) for y in (1,3) for h in (0,2))
+    noundo=all(f.get(f[O(y,h)])!=O(y,h) for y in (1,3) for h in (0,2))
+    return pred,noundo
+cnt=collections.Counter()
+for r in restr:
+    f=dict(zip(eight,r)); pr,nu=conds(f)
+    cnt['p']+=pr; cnt['n']+=nu; cnt['b']+=pr and nu
+other=1
+for t in st12:
+    if t not in eight: other*=len(opts[t])
+survivor=[dict(zip(eight,r)) for r in restr if all(conds(dict(zip(eight,r))))]
+cyc=survivor[0][O(1,0)]==Dd(1,2) and survivor[0][Dd(1,2)]==O(1,2) and survivor[0][O(1,2)]==Dd(1,0) and survivor[0][Dd(1,0)]==O(1,0) if len(survivor)==1 else False
+check(f"wiring: 12 states, {ntab} full tables, {len(restr)} rules on the eight O/D states; predecessor {cnt['p']*other}/{cnt['p']}, no-undo {cnt['n']*other}/{cnt['n']}, both {cnt['b']*other}/{cnt['b']}; survivor is the cycle O->D'->O'->D->O: {cyc} (source: 1,296; 81; 64/4; 256/16; 16/1)",
+      len(st12)==12 and ntab==1296 and len(restr)==81 and (cnt['p']*other,cnt['p'],cnt['n']*other,cnt['n'],cnt['b']*other,cnt['b'])==(64,4,256,16,16,1) and cyc)
+
 print(f"\n{sum(OK)} of {len(OK)} replays pass")
