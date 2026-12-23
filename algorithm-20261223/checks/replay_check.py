@@ -132,4 +132,88 @@ names={(0,0,1,0):'F=y (passive exchange)',(1,1,0,1):'F=x xor s(x xor y)'}
 check(f"16 term functions; survivors {[names.get(c,c) for c,_ in survivors]}; active ones {[names.get(c,c) for c,a in survivors if a]} (source: exactly two, only x xor s(x xor y) active)",
       len(survivors)==2 and [c for c,a in survivors if a]==[(1,1,0,1)])
 
+# 4. Compression defect (THE-OPERATIONAL-SPINE §II): with T*=T, T^2=I and P an orthogonal projection,
+#    on ran P: D = I-(PTP)^2 = PT(I-P)TP = L*L with L=(I-P)TP; and if PTP=0 then (JT)^2=-I on ran P + T ran P, J=2P-I.
+import numpy as np
+rng=np.random.default_rng(20261223); ok1=ok2=True
+for _ in range(300):
+    n=int(rng.integers(2,8)); Q,_=np.linalg.qr(rng.normal(size=(n,n)))
+    T=Q@np.diag(rng.choice([-1.0,1.0],n))@Q.T
+    k=int(rng.integers(1,n)); U,_=np.linalg.qr(rng.normal(size=(n,k))); P=U@U.T
+    L=(np.eye(n)-P)@T@P
+    ok1&=np.allclose(P-(P@T@P)@(P@T@P), P@T@(np.eye(n)-P)@T@P) and np.allclose(P@T@(np.eye(n)-P)@T@P, L.T@L)
+for _ in range(100):   # PTP=0: T swaps a subspace V with an orthogonal subspace W
+    k=int(rng.integers(1,4)); n=2*k+int(rng.integers(0,3)); Q,_=np.linalg.qr(rng.normal(size=(n,n)))
+    V,W=Q[:,:k],Q[:,k:2*k]; R=Q[:,2*k:]
+    T=V@W.T+W@V.T+R@np.diag(rng.choice([-1.0,1.0],n-2*k))@R.T; P=V@V.T
+    C=Q[:,:2*k]; J=2*P-np.eye(n)
+    ok2&=np.allclose(P@T@P,0) and np.allclose(C.T@(J@T@J@T)@C,-np.eye(2*k))
+check("compression defect: D = I-(PTP)^2 = PT(I-P)TP = L*L on ran P (300 random cases)", ok1)
+check("when PTP=0, (JT)^2 = -I on ran P + T ran P with J=2P-I (100 random cases)", ok2)
+
+# 5. The cone of pooled counts (3-studies/otherness/axiom-return-1220/Result.md): net count over all ordered pairs of a batch
+#    with a+ matches and a- mismatches is (a+ - a-)^2; pooled A,B,D give t^2-x^2-z^2 = 4(AD-B^2) = 4*sum_{i<j}(a_i b_j - a_j b_i)^2.
+import random as _r; _r.seed(7); ok=True
+for _ in range(2000):
+    batches=[(_r.randint(0,4),_r.randint(0,4),_r.randint(0,4),_r.randint(0,4)) for _ in range(_r.randint(1,4))]
+    a=[ap-am for ap,am,bp,bm in batches]; b=[bp-bm for ap,am,bp,bm in batches]
+    for ap,am,bp,bm in batches:
+        rep=[1]*ap+[-1]*am; ok&=sum(u*v for u in rep for v in rep)==(ap-am)**2
+    A=sum(x*x for x in a); Bc=sum(x*y for x,y in zip(a,b)); D=sum(y*y for y in b)
+    t,x,z=A+D,2*Bc,A-D
+    ok&= t*t-x*x-z*z==4*(A*D-Bc*Bc)==4*sum((a[i]*b[j]-a[j]*b[i])**2 for i in range(len(a)) for j in range(i+1,len(a)))
+check("pooled counts: self-pair net count (a+ - a-)^2, and t^2-x^2-z^2 = 4(AD-B^2) = 4 sum (a_i b_j - a_j b_i)^2 (2,000 cases)", ok)
+
+# 6. Order ideals (HOW-THE-BREAKTHROUGHS §6, M16): {A xor B : A,B ideals} = convex subsets; all subsets convex iff height <= 2.
+def posets(m):
+    E=[(i,j) for i in range(m) for j in range(m) if i!=j]
+    for bitsE in itertools.product([0,1],repeat=len(E)):
+        R={e for e,bb in zip(E,bitsE) if bb}
+        if any((j,i) in R for (i,j) in R): continue
+        if any((i,k) not in R for (i,j) in R for (j2,k) in R if j==j2 and i!=k): continue
+        yield R
+cnt=[];ok_conv=ok_h=True
+for m in range(0,5):
+    c=0
+    for R in posets(m):
+        c+=1; le=lambda i,j:i==j or (i,j) in R
+        subs=[frozenset(x for x in range(m) if (S>>x)&1) for S in range(2**m)]
+        ideals=[S for S in subs if all(i in S for j in S for i in range(m) if le(i,j))]
+        diffs={A^B for A in ideals for B in ideals}
+        conv={S for S in subs if all(y in S for x in S for z in S for y in range(m) if le(x,y) and le(y,z))}
+        ok_conv&= diffs==conv
+        height3=any((i,j) in R and (j,k) in R for i in range(m) for j in range(m) for k in range(m))
+        ok_h&= (len(diffs)==2**m) == (not height3)
+    cnt.append(c)
+check(f"labelled posets on 0..4 points {cnt} (source: 1,1,3,19,219); ideal differences = convex sets; all 2^m patterns iff no 3-chain", cnt==[1,1,3,19,219] and ok_conv and ok_h)
+
+# 7. Outside witness and isolated triangle (3-studies/otherness/invariant-crosscheck/README.md; PUBLIC-RECORD §4).
+okA=okB=True; closed=[]; tri=[]; total=0
+for n in range(1,7):
+    E=[(i,j) for i in range(n) for j in range(i+1,n)]; cc=ct=0
+    for m in range(2**len(E)):
+        total+=1
+        B=[[0]*n for _ in range(n)]
+        for k,(i,j) in enumerate(E):
+            if m>>k&1: B[i][j]=B[j][i]=1
+        row=[tuple(r) for r in B]
+        K=[[int(row[x]!=row[y] and B[x][y]==0) for y in range(n)] for x in range(n)]
+        krow=[tuple(r) for r in K]
+        dec=all(row[x]==row[y] for x in range(n) for y in range(n) if krow[x]==krow[y])
+        KK=[[int(krow[x]!=krow[y] and K[x][y]==0) for y in range(n)] for x in range(n)]
+        wit=all(any(row[z]!=row[x] and row[z]!=row[y] and B[z][x]!=B[z][y] for z in range(n))
+                for x in range(n) for y in range(n) if B[x][y])
+        okA&= dec==(KK==B)==wit
+        if all(any(row[z]==tuple(a^b for a,b in zip(row[x],row[y])) for z in range(n)) for x in range(n) for y in range(n) if B[x][y]):
+            cc+=1
+            profs=set(row)
+            def sees(p,q): return p[row.index(q)] if q in row else 0
+            iso=any(all(sees(a,b) for a in T for b in T if a!=b) and all(not sees(o,a) for o in profs-set(T) for a in T)
+                    for T in itertools.combinations(profs,3))
+            okB&= (not dec)==iso
+            ct+=iso
+    closed.append(cc); tri.append(ct)
+check(f"all {total} graphs to six positions: K-row decoder exists iff K(K(B))=B iff every positive pair has an outside witness", okA and total==33867)
+check(f"positive-closed graphs n=1..6 {closed}, with isolated triangle {tri} (source: 1,1,2,11,66,361 and 0,0,1,10,65,360); decoder fails iff isolated triangle", okB and closed==[1,1,2,11,66,361] and tri==[0,0,1,10,65,360])
+
 print(f"\n{sum(OK)} of {len(OK)} replays pass")
