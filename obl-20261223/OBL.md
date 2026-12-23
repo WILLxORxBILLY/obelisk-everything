@@ -7,7 +7,7 @@ Agent-written, 2026-12-23, for Billy (William Miller).
 **How to read it**
 
 - A mark like [Q12] is an exact quote. The table at the end gives its file, line and date. A script checked every quote word for word.
-- **Checked here** means I wrote my own test from the written definition and ran it (`checks/obl_checks.py`: 50 tests, all pass). No program from the collection was run.
+- **Checked here** means I wrote my own test from the written definition and ran it (`checks/obl_checks.py`: 52 tests, all pass). No program from the collection was run.
 - "Lean" and "Lean log" mean the file or its log says so. I had no Lean here, so I did not rebuild any proof.
 - "My reading" marks what I conclude myself.
 - "By 2026-12-18" means the text was in place by that date. Phone times on Dec 21 are three hours behind UTC.
@@ -696,27 +696,43 @@ Two limits. The law is F19 with a guard added, so it is not F19 as written. And 
 - `braid` generates Q8 on three places. Not checked.
 - The overnight Lean counts, such as 686 checked declarations, are read from screen recordings.
 
-### 6.6 Quantum: superposition is derived, and it is deterministic
+### 6.6 Quantum: superposition is derived, in Lean, and it is deterministic
 
-The `oblsk` repo names the language: “quantum reasoning language” [Q206]. An earlier draft of this document gave quantum one row and one line. That was too little.
+The `oblsk` repo names the language: “quantum reasoning language” [Q206]. Earlier drafts of this document gave this too little, and one said the proofs were not in Lean. They are. The main ones are in `Obelisk-Minimal-Bridges.zip`.
 
-**Step 1. The algebra gives superposed questions (Dec 12).** Add the exchange, the sign and their product with weights: `A(v) = xX + yY + zZ`. “Construct a superposition of the generators.” [Q207] Multiplying two of them gives a new law: “The inner product emerges from the algebra.” [Q208] In plain words: a weighted sum of questions (squares of the weights adding to 1) is again a question with two answers, and two such questions are fully independent exactly when their weights are at right angles. **Checked here** on 1,000 random pairs. Nothing is random in it.
+**Step 1. The exchange gives signed records.** Start from encounters. Each has two ends and a reversal. Two slots give eight records in four opposite pairs. The four pairs are is, isn't, both and neither. The two exchanges X and Z commute on the four names. On the records they do not: “Keeping the two records behind each name preserves the difference between the two orders.” [Q207] That difference is the sign.
 
-**Step 2. Comparison forces the wave (Dec 18).** Start with a finite comparison table: silent on itself, mutual, and closed under positive pairs. “For a positive pair, exactly two labels share that signature.” [Q209] So a target x can only move into x and a+x, the same two that the turn joins. Let the move be continuous and undoable. Then it must be a rotation: `cos(ωt) x + sin(ωt) (a+x)`. That is a superposition of the target and its turn, and the study builds it with “No Hilbert space used” [Q210].
+**Step 2. Combining records gives superposition.** Add records together, and let a record and its reverse cancel. A state is then four whole numbers `(a, b, s, t)`: signed amounts of is, isn't, both and neither, held together. “No distance, angle, ratio or geometric shape enters the construction.” [Q208] This is superposition. It is built, not assumed as a wave.
 
-**Step 3. Fifteen questions force all two-qubit states (Dec 18).** Fifteen questions made from pairs of six marks must have signs that no fixed list of answers can have. **Checked here:** all 10 grids multiply to -1, and 2^10 sign choices are left. The study then concludes: “Unitary control reaches every pure state.” [Q211] Its states are vectors with complex weights. So every superposition of two qubits is reached.
+**Step 3. One law fixes how a superposition is read.** Fix one nonempty label z. H fills an open slot both ways, or empties each filled slot in turn. The law is:
 
-**Step 4. The encounters compute their own interference (Dec 20).** A bank of ordinary exchanges produces the squared size of a sum of paths, with no complex arithmetic in the machine: “The machine produces its squared amplitude as an ordinary internal charge record.” [Q212]
+`[a+b] + [a-b]  <->  [z+Ha] + [z+Hb]`
 
-**Memory is the state.** “For a specified experiment, the irreducible predictive object is the class of histories with the same future answers.” [Q213] If every test of a pure system is allowed, that class is the quantum state, up to phase. That is F22 with quantum tests. (Quoted from a PDF through the deep pass's evidence file.)
+H is not picked by hand: “Two yes-or-no distinctions at that label select the least rule up to reversing all its outputs.” [Q209] And the reading is not assumed to be a probability: “There is no sign, bound, continuity, linearity, known probability, or calibration hypothesis.” [Q210] The result: “This rule fixes every nonconstant real reading up to its baseline and overall scale.” [Q211] What is left is the squared size of a complex overlap, which is the quantum rule for reading a state. So the complex numbers and the squared size come out. They do not go in.
 
-**It is deterministic.** The rotation is fixed by its rate and its duration. The weights change by an exact rule. F22 says the same of any state: the next state follows from the present one and the act. Superposition is not chance. It is more than one answer carried exactly.
+- **In Lean:** `least_to_born`, `least_prediction` and `one_input_born`. The log says: “'Forcing.Reconstruction.Copies.least_to_born' depends on axioms: [propext, Classical.choice, Quot.sound]” [Q212]. Those are Lean's three standard axioms. I did not rebuild it.
+- **Checked here, by my own exact calculation:** for all 624 labels z with entries from -2 to 2, exactly one reading survives, and it is the squared overlap. Without the label, four survive.
 
-**What the derivations add to bare comparison.** The Dec 18 study lists them: “The origin of the signed response symmetry, continuous reversible controls, joint product rules and sharp preparation remains unresolved.” [Q214] The proofs of steps 2 and 3 are written, with finite checks, and are not in Lean. I checked only the two parts marked above.
+**Step 4. The states and whole test sequences become matrices (v6, Lean).** `exists_operationalMatrixRepresentation` starts from preparations and tests that answer each other equally. It ends with complex matrices for every state and every finite sequence of tests. “No new metric or matrix-existence hypothesis enters the statement.” [Q213]
 
-**Where the record speaks against it.** D6 (by Dec 18) says superposition is not yet derivable. The study in step 4, which is the newer text, says “Deriving physical quantum superposition and Born sampling from the original primitives remains open.” [Q215] My reading: these do not clash. Superposition is derived from comparison plus the four premises above. It is not derived from bare comparison alone.
+**Step 5. Inside the `.obl` foundations (Dec 20, Lean).** `phase/Reference.lean` puts the two orders of X and Z on the two arms of one superposition. They arrive with opposite signs, and the answer is certain. The arms can be read alone, and then the answer is half and half. The file proves each result with whole numbers. It also shows a limit: the same comparison table fits two different sign groups, and only a superposed test tells them apart.
 
-**What is missing in the language.** The words that carry the sign are `word`, `enact` and `braid`. `force` reads a list of cases. The one that would join them, force on superposed questions, is not in the 32 words or in finite-1 (my reading).
+**It is deterministic.** Three texts say how.
+
+- Dec 20: “The witness computes an exact distribution, explains the collision when only native channels are admitted, and checks the literal gate recipe against the signed-word semantics. It requires neither a hardware device nor a sampled bit.” [Q214]
+- Dec 21, 00:11 UTC: every finite query, and Force itself, has exactly one result. This is proved in Lean. “A deterministic calculation can prove that the available information permits both answers. There is no inconsistency in that.” [Q215]
+- Dec 21, morning: “We can now reconcile deterministic execution with genuinely unresolved alternatives without introducing randomness, a global scheduler, or an arbitrary choice of realization.” [Q186] The rule is `U' = { u + s }`: carry every state that fits, through every effect that fits (4.6, Direction). Then Force reads the whole set: Is, Isn't, Both or Neither.
+
+So superposition is not chance. It is more than one answer, carried exactly. Which question you ask decides how much of it you see. The Dec 21 text keeps four things apart: what is possible, how many ways, odd or even, and how likely.
+
+**Other routes to the same place.** The Dec 12 algebra: a weighted sum `xX + yY + zZ` is again a two-answer question, and “The inner product emerges from the algebra.” [Q216] **Checked here.** The Dec 18 wave study gets the rotation `cos(ωt) x + sin(ωt) (a+x)` from the comparison table with “No Hilbert space used” [Q217], then all two-qubit states. That study says its own last pages are written proofs, not Lean.
+
+**What the texts still list as open.**
+
+- The first exchange law gives the pairs. Signed collections, the filling rule and the law in step 3 are “additional choices” [Q218]. The last link, “Connecting the [port axiom](Cancellation.lean) to that choice of readings remains open.” [Q219]
+- Dec 21, on the exchange network: “Combinatorial exchange, invariant loop sign and minimum memory established independently; coherent preparation and amplitude measurement additional assumptions.” [Q220]
+- Dec 20: “Deriving physical quantum superposition and Born sampling from the original primitives remains open.” [Q221] The word there is physical. D6 says superposition is not yet derivable. D6 does not mention the Dec 12 proofs.
+- My reading: superposition as computation is derived and proved. What nature does with it is the open part.
 
 ### 6.7 One with the others, and what is open
 
@@ -736,16 +752,16 @@ Newest first.
 
 | When | Name | What it was | What survives |
 |---|---|---|---|
-| Dec 21, 10:15-10:42 AM phone | **The Dec 21 design** | New force names; keep every state that fits; a fast force decoder for one family. “The path itself need never become a readable object in .obl.” [Q216] | The newest meaning of `force`. Not in the compiler |
+| Dec 21, 10:15-10:42 AM phone | **The Dec 21 design** | New force names; keep every state that fits; a fast force decoder for one family. “The path itself need never become a readable object in .obl.” [Q222] | The newest meaning of `force`. Not in the compiler |
 | Dec 21, 12:19-1:25 AM phone | **The midnight compiler** and the clean-up | A study compiler for eight words, run through Core. Permission and contact removed. XOR derived from fusion. Lines generate their own next lines | The eight-word core. The cleaned vocabulary |
 | Dec 20, 18:44 UTC to Dec 21, 00:40 UTC | **The Dec 20 editions** | Fourteen stages in `EDITIONS.md` | See below |
-| Dec 18 to 21 | **Gemini's 31 words** | The 32 without `model`. Each expression is one private session forever | “**`Expression ≡ AI Session ≡ Agent` (`model` Excised, `32 -> 31` Words)**” [Q217] The rule survived. The build never happened: “reducing the closed lexicon from **32 words to 31 words**” [Q218] was a plan |
-| Dec 18 to 20 | **The 32-word dictionary** (`fundamental-9d56c052`) | A Rust reader and evaluator with Lean files. “Antigravity and Codex then developed the 32-word finite candidate.” [Q219] | It is what runs. All 3,271 files are written in it |
-| Dec 18, 20:59 UTC on | **The register and D7** | “The author defined the small language in ArkenOS.” [Q220] “Gives D7's small query calculus and external recovery judgement.” [Q221] | The foundation. Every later version keeps `other`, `change` and the outside test |
+| Dec 18 to 21 | **Gemini's 31 words** | The 32 without `model`. Each expression is one private session forever | “**`Expression ≡ AI Session ≡ Agent` (`model` Excised, `32 -> 31` Words)**” [Q223] The rule survived. The build never happened: “reducing the closed lexicon from **32 words to 31 words**” [Q224] was a plan |
+| Dec 18 to 20 | **The 32-word dictionary** (`fundamental-9d56c052`) | A Rust reader and evaluator with Lean files. “Antigravity and Codex then developed the 32-word finite candidate.” [Q225] | It is what runs. All 3,271 files are written in it |
+| Dec 18, 20:59 UTC on | **The register and D7** | “The author defined the small language in ArkenOS.” [Q226] “Gives D7's small query calculus and external recovery judgement.” [Q227] | The foundation. Every later version keeps `other`, `change` and the outside test |
 | Dec 18 | **v8** | A full token language: `state`, `probe`, `action`, `allow`, `wire`, `recover`, `by cert` | Its test (`recover`, `reuse`, `least`) became `covers`, `reuse`, `compile`. Its containers were retired |
 | Dec 18 | **The `.ob` boundary prototype** | A small working language of `boundary`, `allow`, `compare`, `need`, `run` on signed words | The idea that adding one allowed move can make a merge illegal |
 | Dec 12 to 13 | **Core** | binary x sign, compiled | Words `word`, `enact`, `branch`; the algebra of part 1 |
-| Dec 8 to 10 (dated by “Dec 8–10, stateful expressions and checked forgetting” [Q222]) | **Checked forgetting** | `interface`, `protocol`, `state`, `action`, `observe`, `checkpoint` | The central test, as a compiler rule |
+| Dec 8 to 10 (dated by “Dec 8–10, stateful expressions and checked forgetting” [Q228]) | **Checked forgetting** | `interface`, `protocol`, `state`, `action`, `observe`, `checkpoint` | The central test, as a compiler rule |
 | Dec 8 | **The stateful expression** | An expression that acts, gets a reply and changes itself, in Lean | The expression as a participant |
 | Oct 11-12 (early) | **The October ontology** | Content, expression, state, agent, relative to A | Expression as "how"; moments in order, no clock |
 
@@ -753,17 +769,17 @@ Newest first.
 
 **One line runs through all of them: what may be forgotten?**
 
-- **Dec 10.** “the compiler can infer minimal persistent state, certify representation changes, or emit concrete failure replays” [Q223] The example is an approval that can be selected, approved and revoked. It needs 2, 5 or 6 states as more actions are allowed: “forcing all **6 classes**” [Q224]. **Checked here:** 2, 5, 6.
-- **Dec 18, prototype.** “A program describes a boundary, the ways its two sides may interact and what must remain answerable afterward. The compiler derives a representation.” [Q225]
+- **Dec 10.** “the compiler can infer minimal persistent state, certify representation changes, or emit concrete failure replays” [Q229] The example is an approval that can be selected, approved and revoked. It needs 2, 5 or 6 states as more actions are allowed: “forcing all **6 classes**” [Q230]. **Checked here:** 2, 5, 6.
+- **Dec 18, prototype.** “A program describes a boundary, the ways its two sides may interact and what must remain answerable afterward. The compiler derives a representation.” [Q231]
 - **Dec 18, register.** “What distinctions must survive?” [Q64]
 - **Dec 20, dictionary.** `covers`, `reuse`, `compile`.
 - **Dec 21.** Memory is what possible interactions can still expose.
 
 **A second line is the slow removal of things put in by hand.** v8 had states, permissions, wires and certificates as words. The dictionary replaced them with shared ports and survival. The midnight work removed permission and contact as ideas. The 31-word design removed `model`. D7 has none of them to remove.
 
-**A third line is the expression.** On Dec 8 it acts and changes: “**Start with an expression that can act, receive a reply and change its own state.**” [Q226] On Dec 18 it is a query (D1). On Dec 20 it is the one who acts (3.5), and its memory is an .obl program (3.5). The start and the end of the line meet.
+**A third line is the expression.** On Dec 8 it acts and changes: “**Start with an expression that can act, receive a reply and change its own state.**” [Q232] On Dec 18 it is a query (D1). On Dec 20 it is the one who acts (3.5), and its memory is an .obl program (3.5). The start and the end of the line meet.
 
-**Open here:** no written map takes a program in one of these forms to another. A Dec 20 edition warns: “If a translation cannot recover a lawful endogenous transform, keep the original dialect and mark the missing translation.” [Q227]
+**Open here:** no written map takes a program in one of these forms to another. A Dec 20 edition warns: “If a translation cannot recover a lawful endogenous transform, keep the original dialect and mark the missing translation.” [Q233]
 
 ### 7.2 The v8 tokens
 
@@ -775,26 +791,26 @@ goal = "recover(R,q)" | "reuse(R,L)" | "least(R,L)" | "realize(tag,T)"
      | "decide(L,t)" | "bound(quantity,relation,endpoint)" ;
 ```
 
-`reuse`, `build`, `encode` and `decide` came through unchanged. `recover` became `covers` and `force`. `least` became `compile`. v8 itself says it had no parser: “There is no general parser, quantum simulator or universal circuit lower-bound solver in this bootstrap.” [Q228]
+`reuse`, `build`, `encode` and `decide` came through unchanged. `recover` became `covers` and `force`. `least` became `compile`. v8 itself says it had no parser: “There is no general parser, quantum simulator or universal circuit lower-bound solver in this bootstrap.” [Q234]
 
 ### 7.3 The Dec 20 editions
 
 | Stage | What changed, in the archive's words |
 |---|---|
-| 1 Blueprint | “Connected the grammar, computation and source history to one design.” [Q229] |
-| 2 Reconciliation | “Revisited provider coverage, translations and missing grounds.” [Q230] |
-| 3 Settlement | “Worked through contact, inquiry, verification and the six questions.” [Q231] It holds the memory theorem (6.4) |
-| 4 A1 and A2 | “Separated a permitted change, an occurrence and the selection of a next action.” [Q232] |
-| 5 Final | “Joined the decisions with evidence, task selection, transfer and conservation.” [Q233] |
-| 6 First phone edition | “Made the report accessible on a phone.” [Q234] |
-| 7 Implementation | “Added the implementation audit, acceptance tests and simulated handoff.” [Q235] |
-| 8 Foundations | “Put primitives, definitions and combinatorics before implementation.” [Q236] |
-| 9 Complete | “Brought the architecture and adder example into one report.” [Q237] It holds the grammar, finite-1 and legacy-32 |
-| 10 Four distinctions | “Made the four probe profiles explicit.” [Q238] |
-| 11 Unified | “Integrated the fork’s force correction, memory, adaptive cost, proof dependencies and continuation.” [Q239] |
-| 12 Participation | “Applied the one-launch correction to the meeting of independently continuing expressions.” [Q240] |
-| 13 Force | “Separated the determined result of a given operation from the choice of direction.” [Q241] |
-| 14 Direction | “Restored the private records and tested what is recoverable with a particular question or with the entire prior state.” [Q242] |
+| 1 Blueprint | “Connected the grammar, computation and source history to one design.” [Q235] |
+| 2 Reconciliation | “Revisited provider coverage, translations and missing grounds.” [Q236] |
+| 3 Settlement | “Worked through contact, inquiry, verification and the six questions.” [Q237] It holds the memory theorem (6.4) |
+| 4 A1 and A2 | “Separated a permitted change, an occurrence and the selection of a next action.” [Q238] |
+| 5 Final | “Joined the decisions with evidence, task selection, transfer and conservation.” [Q239] |
+| 6 First phone edition | “Made the report accessible on a phone.” [Q240] |
+| 7 Implementation | “Added the implementation audit, acceptance tests and simulated handoff.” [Q241] |
+| 8 Foundations | “Put primitives, definitions and combinatorics before implementation.” [Q242] |
+| 9 Complete | “Brought the architecture and adder example into one report.” [Q243] It holds the grammar, finite-1 and legacy-32 |
+| 10 Four distinctions | “Made the four probe profiles explicit.” [Q244] |
+| 11 Unified | “Integrated the fork’s force correction, memory, adaptive cost, proof dependencies and continuation.” [Q245] |
+| 12 Participation | “Applied the one-launch correction to the meeting of independently continuing expressions.” [Q246] |
+| 13 Force | “Separated the determined result of a given operation from the choice of direction.” [Q247] |
+| 14 Direction | “Restored the private records and tested what is recoverable with a particular question or with the entire prior state.” [Q248] |
 
 The editions disagree on one matter. The early ones add an "accepted obligation" so that an expression must go on. At 23:42 UTC that was withdrawn (2.4). The later editions still print parts of it.
 
@@ -838,29 +854,29 @@ What the object still lacks is one thing, seen from each side:
 - Definitions: no word enacts. `enact` calculates.
 - Ontology: a state is known by its futures, but nothing starts one.
 - Force: force says what follows if a step is taken.
-- Research: symmetry gives silence. “**Therefore the unmarked positive comparison alone cannot select one participant.**” [Q243]
+- Research: symmetry gives silence. “**Therefore the unmarked positive comparison alone cannot select one participant.**” [Q249]
 
-The nearest the record comes to closing it is a choice made from an expression's own past, written in .obl words: “take(x,D) = change(ready(x,D), other(b,m(x)))” [Q244] Here `m(x)` is a mark left by an earlier act, and the act renews the mark. The pulse `b` is still supplied.
+The nearest the record comes to closing it is a choice made from an expression's own past, written in .obl words: “take(x,D) = change(ready(x,D), other(b,m(x)))” [Q250] Here `m(x)` is a mark left by an earlier act, and the act renews the mark. The pulse `b` is still supplied.
 
 ---
 
 ## 9. Where the record contradicts itself
 
-1. **Is constant 1 free?** D5: “constants are available as inputs” [Q245] F4: “is **an additional assumption** under F1–F4, to be stated” [Q246] The candidate's code supplies it always. A pair that is other gives a 1 on its own two places, but not everywhere. **Checked here:** with n things all other to each other, 1 can be built when n is even and not when n is odd. A study shows the price on the nonzero cases of n readings. With a free 1: “The affine budget is zero.” [Q247] Without it: “The strict budget is exactly n−1.” [Q248]
+1. **Is constant 1 free?** D5: “constants are available as inputs” [Q251] F4: “is **an additional assumption** under F1–F4, to be stated” [Q252] The candidate's code supplies it always. A pair that is other gives a 1 on its own two places, but not everywhere. **Checked here:** with n things all other to each other, 1 can be built when n is even and not when n is odd. A study shows the price on the nonzero cases of n readings. With a free 1: “The affine budget is zero.” [Q253] Without it: “The strict budget is exactly n−1.” [Q254]
 2. **"Both" and "neither" mean different things in the two readings.** The profile *both* is a definite yes; the force answer Both is open (4.3).
-3. **"Undetermined" has two meanings.** In F16 it means both answers fit. In the dictionary it means the checker stopped: “budget-capped or open asymptotic queries return `Undetermined`” [Q249] F16 calls that Unknown.
-4. **"State" has two meanings.** The dictionary: “There Is Only State (`>= 2` Distinct Boundary Ends, Zero Idle State)” [Q250] F22: a class of pasts. The first says no state is idle. The A1 study says a service that is never called can have an empty past: “a service that receives no invocation can have the empty trace” [Q251]
+3. **"Undetermined" has two meanings.** In F16 it means both answers fit. In the dictionary it means the checker stopped: “budget-capped or open asymptotic queries return `Undetermined`” [Q255] F16 calls that Unknown.
+4. **"State" has two meanings.** The dictionary: “There Is Only State (`>= 2` Distinct Boundary Ends, Zero Idle State)” [Q256] F22: a class of pasts. The first says no state is idle. The A1 study says a service that is never called can have an empty past: “a service that receives no invocation can have the empty trace” [Q257]
 5. **"Crossing" has two meanings.** In Core and the dictionary it is AND. In F19 it is one thing passing another.
 6. **Permission.** The Dec 20 editions put it inside what must be seen. The Dec 21 work removes it. The code still says `permission_mismatch`. The two agree on the mathematics: a refusal must be visible.
 7. **`model`.** Billy ordered it out. Every one of the 3,271 files opens with it.
-8. **The name of the profile at A.** F5 calls it is. The 31-word dossier calls it isn't: “realize `isNot` $= (0, 1)$ (at $x = A$)” [Q252]. The dossier puts the dictionary's coordinate names on the answers. v6 also differs from F8 on the signed words: “The stated choice is `neither = 0`, `is = Z`, `isNot = X`,” [Q253] while F8 has “is ↦ X, isn't ↦ Z” [Q254]. The names depend on the frame; the structure does not.
+8. **The name of the profile at A.** F5 calls it is. The 31-word dossier calls it isn't: “realize `isNot` $= (0, 1)$ (at $x = A$)” [Q258]. The dossier puts the dictionary's coordinate names on the answers. v6 also differs from F8 on the signed words: “The stated choice is `neither = 0`, `is = Z`, `isNot = X`,” [Q259] while F8 has “is ↦ X, isn't ↦ Z” [Q260]. The names depend on the frame; the structure does not.
 9. **"Complete grammar".** D3 calls `input` and `other` complete. D5 adds `change`.
-10. **The crossing in use is not F19.** F19 swaps two things even when they are not other. The memory theorem and the live tests use a guard and leave them in place. “In the pilot, a silent guarded request leaves both original positions untouched.” [Q255]
-11. **How deterministic it is.** The dictionary: “Why Semantics Is 100% Computationally Deterministic” [Q256] The overnight Fork found one evaluator that disagrees with itself (2.6). What is proved is smaller: every finite question has one value for its inputs.
+10. **The crossing in use is not F19.** F19 swaps two things even when they are not other. The memory theorem and the live tests use a guard and leave them in place. “In the pilot, a silent guarded request leaves both original positions untouched.” [Q261]
+11. **How deterministic it is.** The dictionary: “Why Semantics Is 100% Computationally Deterministic” [Q262] The overnight Fork found one evaluator that disagrees with itself (2.6). What is proved is smaller: every finite question has one value for its inputs.
 12. **`Classical.choice`.** Claimed to be zero throughout; the logs show it in three of the four files (6.1).
 13. **Checked forgetting and its own example.** The `.obl` text of Approval logs the target on each approval. The Lean model drops that. With the log kept, the first interface needs 4 classes, not 2. **Checked here.**
 14. **Who owns "existence".** It is a register item (F1) and is not one of the 32 words.
-15. **Is superposition derived?** D6 says not yet. The Dec 12 and Dec 18 studies derive it, the second with four added premises (6.6).
+15. **Is superposition derived?** D6 says not yet. The Dec 12 Lean proofs derive it from signed records and one law (6.6). The Dec 20 and 21 texts leave the physical side open.
 
 ---
 
@@ -874,7 +890,7 @@ The nearest the record comes to closing it is a choice made from an expression's
 6. **Keeping every state that fits**, instead of choosing one (Dec 21, about 10:20 AM).
 7. **Two missing words that matter:** .obl has no word for before or now (3.1).
 8. **What the 3,271 files really use.** 82 percent stay inside the trusted eight words plus `model`.
-9. **October's ontology.** “An expression is how content manifests relative to A at a moment, located at a point outside the cone” [Q257] and “A state is the set of expressions present at its moment.” [Q258] It is early. Its rule on time still holds: “The general theory uses moments in order and nothing more” [Q259]
+9. **October's ontology.** “An expression is how content manifests relative to A at a moment, located at a point outside the cone” [Q263] and “A state is the set of expressions present at its moment.” [Q264] It is early. Its rule on time still holds: “The general theory uses moments in order and nothing more” [Q265]
 10. **The zero-row result.** A free 1 and no free 1 are joined by one extra case in which every reading is 0 (`arkenos-source-3e80/Read.md`).
 
 ---
@@ -889,14 +905,14 @@ The nearest the record comes to closing it is a choice made from an expression's
 - **ArkenOS, v8's `SPEC.md` and the production compiler's newest source** are not in this repo. The register here is a copy.
 - **The five syntheses of Dec 22-23 on Drive** were not read. I used their main points from the write-up, version 17.
 - **The sibling document** `framework-20261223/FRAMEWORK.md` was not on the remote when I looked.
-- **The quantum study in 6.6** was checked in two parts only. The geometry study in 6.3 was quoted, not checked.
+- **The Lean files in 6.6** were read, not rebuilt. I checked the core of step 3 and three smaller facts by my own calculation. The geometry study in 6.3 was quoted, not checked.
 - **I did not read every study.** For the older lineages I relied on the write-up's readers to find the files, then read the main ones myself.
 
 ---
 
 ## Sources
 
-259 quotes. The same list with full text is in `quotes.jsonl`. `zip!member` means a file inside a zip. The two recovery zips are stored in pieces; `./rejoin.sh` rebuilds them.
+265 quotes. The same list with full text is in `quotes.jsonl`. `zip!member` means a file inside a zip. The two recovery zips are stored in pieces; `./rejoin.sh` rebuilds them.
 
 | Id | File and line | Date |
 |---|---|---|
@@ -1106,56 +1122,62 @@ The nearest the record comes to closing it is a choice made from an expression's
 | Q204 | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-settlement-20261220/contacts/Theorem.md`:15 | 2026-12-20 |
 | Q205 | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!02-current/Midnight-foundation-excerpts-sprint30.md`:257 | 2026-12-21, 12:53 AM phone time |
 | Q206 | `1-obl-language/20261222-repo-oblsk/README.md`:2 | date unknown |
-| Q207 | `3-studies/computation/pnp-resume-01a29159/orthogonality/01a26848.md`:487 | 2026-12-12 07:57 UTC |
-| Q208 | `3-studies/computation/pnp-resume-01a29159/orthogonality/01a26848.md`:505 | 2026-12-12 07:57 UTC |
-| Q209 | `3-studies/exchange-and-witnesses/wave-function-01a288f9/unified/output/pdf/Obelisk-Wave.pdf`:258 | 2026-12-18 |
-| Q210 | `3-studies/exchange-and-witnesses/wave-function-01a288f9/unified/output/pdf/Obelisk-Wave.pdf`:294 | 2026-12-18 |
-| Q211 | `3-studies/exchange-and-witnesses/wave-function-01a288f9/unified/output/pdf/Obelisk-Wave.pdf`:468 | 2026-12-18 |
-| Q212 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/17`:11051 | 2026-12-20 07:09 UTC |
-| Q213 | `deep-pass-20261222/prior-tests/r3-asks.jsonl`:32 | date not in file; copied from 3-studies/exchange-and-witnesses/wave-function-01a288f9/synthesis-final/output/pdf/Obelisk-Foundations.pdf, p.1 |
-| Q214 | `3-studies/exchange-and-witnesses/wave-function-01a288f9/unified/output/pdf/Obelisk-Wave.pdf`:664 | 2026-12-18 |
-| Q215 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/17`:11146 | 2026-12-20 07:09 UTC |
-| Q216 | `5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!14-sprint30j/Blueprint-S07-native-rate-reconstruction.md`:178 | 2026-12-21, 10:15-10:42 AM phone time |
-| Q217 | `1-obl-language/obelisk_expression_session_agent_full_dossier.zip!chapters/05_SOVEREIGN_31_WORD_AGENT_HARNESS_SPECIFICATION.md`:5 | packaged 2026-12-21 |
-| Q218 | `1-obl-language/obelisk_expression_session_agent_full_dossier.zip!chapters/01_ARC_OF_REASONING_AND_FORMULATION_CHRONICLE.md`:74 | Gemini session Dec 18-21, packaged 2026-12-21 |
-| Q219 | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-blueprint-20261220/outside/FINDINGS.md`:3 | 2026-12-20 |
-| Q220 | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-blueprint-20261220/outside/FINDINGS.md`:3 | 2026-12-20 |
-| Q221 | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-settlement-20261220/authority/Authority.md`:9 | 2026-12-20 |
-| Q222 | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-blueprint-20261220/Blueprint.md`:32 | 2026-12-20 (first blueprint) |
-| Q223 | `1-obl-language/obelisk_session_c_0b90a1b2e4db364e_full_dossier.zip!03_PROOFS_THEOREMS_CONJECTURES_COUNTEREXAMPLES/04_OBL_COMPILER_CALCULUS_C1_C2_C3_M1.md`:11 | Dec 10 language note; packaged 2026-12-21 |
-| Q224 | `1-obl-language/obelisk_session_c_0b90a1b2e4db364e_full_dossier.zip!03_PROOFS_THEOREMS_CONJECTURES_COUNTEREXAMPLES/04_OBL_COMPILER_CALCULUS_C1_C2_C3_M1.md`:19 | Dec 10 language note; packaged 2026-12-21 |
-| Q225 | `3-studies/obl-language/rust-lean-review-01a288cc/native/README.md`:3 | 2026-12-18 |
-| Q226 | `3-studies/obl-language/rust-lean-review-01a288cc/initial-lean/README.md`:3 | 2026-12-18, about 2026-12-08 |
-| Q227 | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-complete-edition/Blueprint.md`:221 | 2026-12-20 23:12 UTC (edition) |
-| Q228 | `4-outside-problems/20261222-repo-obelisk-research-20261220/sources/local/Developer/obelisk-v8/README.md`:5 | 2026-12-18 |
-| Q229 | `1-obl-language/20261222-repo-obelisk-obl-foundations/EDITIONS.md`:9 | 2026-12-20 to 21 |
-| Q230 | `1-obl-language/20261222-repo-obelisk-obl-foundations/EDITIONS.md`:10 | 2026-12-20 to 21 |
-| Q231 | `1-obl-language/20261222-repo-obelisk-obl-foundations/EDITIONS.md`:11 | 2026-12-20 to 21 |
-| Q232 | `1-obl-language/20261222-repo-obelisk-obl-foundations/EDITIONS.md`:12 | 2026-12-20 to 21 |
-| Q233 | `1-obl-language/20261222-repo-obelisk-obl-foundations/EDITIONS.md`:13 | 2026-12-20 to 21 |
-| Q234 | `1-obl-language/20261222-repo-obelisk-obl-foundations/EDITIONS.md`:14 | 2026-12-20 to 21 |
-| Q235 | `1-obl-language/20261222-repo-obelisk-obl-foundations/EDITIONS.md`:15 | 2026-12-20 to 21 |
-| Q236 | `1-obl-language/20261222-repo-obelisk-obl-foundations/EDITIONS.md`:16 | 2026-12-20 to 21 |
-| Q237 | `1-obl-language/20261222-repo-obelisk-obl-foundations/EDITIONS.md`:17 | 2026-12-20 to 21 |
-| Q238 | `1-obl-language/20261222-repo-obelisk-obl-foundations/EDITIONS.md`:18 | 2026-12-20 to 21 |
-| Q239 | `1-obl-language/20261222-repo-obelisk-obl-foundations/EDITIONS.md`:19 | 2026-12-20 to 21 |
-| Q240 | `1-obl-language/20261222-repo-obelisk-obl-foundations/EDITIONS.md`:20 | 2026-12-20 to 21 |
-| Q241 | `1-obl-language/20261222-repo-obelisk-obl-foundations/EDITIONS.md`:21 | 2026-12-20 to 21 |
-| Q242 | `1-obl-language/20261222-repo-obelisk-obl-foundations/EDITIONS.md`:22 | 2026-12-20 to 21 |
-| Q243 | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md`:3339 | 2026-12-21 00:40 UTC |
-| Q244 | `3-studies/exchange-and-witnesses/compose-contact-29199/Join.md`:38 | by 2026-12-21 00:39 UTC |
-| Q245 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D5/text.md`:19 | by 2026-12-18 |
-| Q246 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F4/text.md`:15 | by 2026-12-18 |
-| Q247 | `3-studies/obl-language/arkenos-source-3e80/Read.md`:25 | date unknown (Dec 18-20) |
-| Q248 | `3-studies/obl-language/arkenos-source-3e80/Read.md`:25 | date unknown (Dec 18-20) |
-| Q249 | `1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md`:26 | by 2026-12-20 |
-| Q250 | `1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/README.md`:7 | by 2026-12-20 |
-| Q251 | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-a1-a2-derivation/Findings.md`:7 | 2026-12-20 |
-| Q252 | `1-obl-language/obelisk_expression_session_agent_full_dossier.zip!chapters/02_FOUNDATIONAL_MATHEMATICS_PROOFS_AND_DERIVATIONS.md`:17 | packaged 2026-12-21 |
-| Q253 | `2-core-and-proofs/20261222-repo-obelisk-v6/OPEN.md`:124 | by 2026-12-15 (v6) |
-| Q254 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F8/text.md`:27 | by 2026-12-18 |
-| Q255 | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-complete-edition/lexicon.txt`:13 | 2026-12-20 |
-| Q256 | `1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md`:11 | by 2026-12-20 |
-| Q257 | `6-older/20261222-repo-obelisk-theory/theory/current-source/RULINGS.jsonl`:48 | 2026-10-12 00:37 UTC |
-| Q258 | `6-older/20261222-repo-obelisk-theory/theory/current-source/RULINGS.jsonl`:48 | 2026-10-12 00:37 UTC |
-| Q259 | `6-older/20261222-repo-obelisk-theory/theory/current-source/RULINGS.jsonl`:47 | 2026-10-12 00:37 UTC |
+| Q207 | `3-studies/otherness/Obelisk-Minimal-Bridges.zip!forcing/reconstruction/README.md`:15 | 2026-12-12 |
+| Q208 | `3-studies/otherness/Obelisk-Minimal-Bridges.zip!forcing/bridges/README.md`:24 | 2026-12-12 |
+| Q209 | `3-studies/otherness/Obelisk-Minimal-Bridges.zip!forcing/bridges/README.md`:3 | 2026-12-12 |
+| Q210 | `3-studies/otherness/Obelisk-Minimal-Bridges.zip!forcing/reduction/README.md`:41 | 2026-12-12 |
+| Q211 | `3-studies/otherness/Obelisk-Minimal-Bridges.zip!forcing/reduction/README.md`:7 | 2026-12-12 |
+| Q212 | `3-studies/otherness/Obelisk-Minimal-Bridges.zip!forcing/bridges/check.txt`:349 | 2026-12-12 |
+| Q213 | `2-core-and-proofs/20261222-repo-obelisk-v6/ObeliskV6/Analysis/Substrate/OperationalMatrixRepresentation.lean`:239 | by 2026-12-15 (v6) |
+| Q214 | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!obl-settlement-20261220/foundations/phase/README.md`:5 | 2026-12-20 |
+| Q215 | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md`:2747 | 2026-12-21 00:11 UTC |
+| Q216 | `3-studies/computation/pnp-resume-01a29159/orthogonality/01a26848.md`:505 | 2026-12-12 07:57 UTC |
+| Q217 | `3-studies/exchange-and-witnesses/wave-function-01a288f9/unified/output/pdf/Obelisk-Wave.pdf`:294 | 2026-12-18 |
+| Q218 | `3-studies/otherness/Obelisk-Minimal-Bridges.zip!forcing/reduction/README.md`:24 | 2026-12-12 |
+| Q219 | `3-studies/otherness/Obelisk-Minimal-Bridges.zip!forcing/bridges/README.md`:104 | 2026-12-12 |
+| Q220 | `5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!14-sprint30j/Blueprint-S07-native-rate-reconstruction.md`:175 | 2026-12-21, 10:15-10:42 AM phone time |
+| Q221 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/17`:11146 | 2026-12-20 07:09 UTC |
+| Q222 | `5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!14-sprint30j/Blueprint-S07-native-rate-reconstruction.md`:178 | 2026-12-21, 10:15-10:42 AM phone time |
+| Q223 | `1-obl-language/obelisk_expression_session_agent_full_dossier.zip!chapters/05_SOVEREIGN_31_WORD_AGENT_HARNESS_SPECIFICATION.md`:5 | packaged 2026-12-21 |
+| Q224 | `1-obl-language/obelisk_expression_session_agent_full_dossier.zip!chapters/01_ARC_OF_REASONING_AND_FORMULATION_CHRONICLE.md`:74 | Gemini session Dec 18-21, packaged 2026-12-21 |
+| Q225 | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-blueprint-20261220/outside/FINDINGS.md`:3 | 2026-12-20 |
+| Q226 | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-blueprint-20261220/outside/FINDINGS.md`:3 | 2026-12-20 |
+| Q227 | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-settlement-20261220/authority/Authority.md`:9 | 2026-12-20 |
+| Q228 | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-blueprint-20261220/Blueprint.md`:32 | 2026-12-20 (first blueprint) |
+| Q229 | `1-obl-language/obelisk_session_c_0b90a1b2e4db364e_full_dossier.zip!03_PROOFS_THEOREMS_CONJECTURES_COUNTEREXAMPLES/04_OBL_COMPILER_CALCULUS_C1_C2_C3_M1.md`:11 | Dec 10 language note; packaged 2026-12-21 |
+| Q230 | `1-obl-language/obelisk_session_c_0b90a1b2e4db364e_full_dossier.zip!03_PROOFS_THEOREMS_CONJECTURES_COUNTEREXAMPLES/04_OBL_COMPILER_CALCULUS_C1_C2_C3_M1.md`:19 | Dec 10 language note; packaged 2026-12-21 |
+| Q231 | `3-studies/obl-language/rust-lean-review-01a288cc/native/README.md`:3 | 2026-12-18 |
+| Q232 | `3-studies/obl-language/rust-lean-review-01a288cc/initial-lean/README.md`:3 | 2026-12-18, about 2026-12-08 |
+| Q233 | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-complete-edition/Blueprint.md`:221 | 2026-12-20 23:12 UTC (edition) |
+| Q234 | `4-outside-problems/20261222-repo-obelisk-research-20261220/sources/local/Developer/obelisk-v8/README.md`:5 | 2026-12-18 |
+| Q235 | `1-obl-language/20261222-repo-obelisk-obl-foundations/EDITIONS.md`:9 | 2026-12-20 to 21 |
+| Q236 | `1-obl-language/20261222-repo-obelisk-obl-foundations/EDITIONS.md`:10 | 2026-12-20 to 21 |
+| Q237 | `1-obl-language/20261222-repo-obelisk-obl-foundations/EDITIONS.md`:11 | 2026-12-20 to 21 |
+| Q238 | `1-obl-language/20261222-repo-obelisk-obl-foundations/EDITIONS.md`:12 | 2026-12-20 to 21 |
+| Q239 | `1-obl-language/20261222-repo-obelisk-obl-foundations/EDITIONS.md`:13 | 2026-12-20 to 21 |
+| Q240 | `1-obl-language/20261222-repo-obelisk-obl-foundations/EDITIONS.md`:14 | 2026-12-20 to 21 |
+| Q241 | `1-obl-language/20261222-repo-obelisk-obl-foundations/EDITIONS.md`:15 | 2026-12-20 to 21 |
+| Q242 | `1-obl-language/20261222-repo-obelisk-obl-foundations/EDITIONS.md`:16 | 2026-12-20 to 21 |
+| Q243 | `1-obl-language/20261222-repo-obelisk-obl-foundations/EDITIONS.md`:17 | 2026-12-20 to 21 |
+| Q244 | `1-obl-language/20261222-repo-obelisk-obl-foundations/EDITIONS.md`:18 | 2026-12-20 to 21 |
+| Q245 | `1-obl-language/20261222-repo-obelisk-obl-foundations/EDITIONS.md`:19 | 2026-12-20 to 21 |
+| Q246 | `1-obl-language/20261222-repo-obelisk-obl-foundations/EDITIONS.md`:20 | 2026-12-20 to 21 |
+| Q247 | `1-obl-language/20261222-repo-obelisk-obl-foundations/EDITIONS.md`:21 | 2026-12-20 to 21 |
+| Q248 | `1-obl-language/20261222-repo-obelisk-obl-foundations/EDITIONS.md`:22 | 2026-12-20 to 21 |
+| Q249 | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md`:3339 | 2026-12-21 00:40 UTC |
+| Q250 | `3-studies/exchange-and-witnesses/compose-contact-29199/Join.md`:38 | by 2026-12-21 00:39 UTC |
+| Q251 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D5/text.md`:19 | by 2026-12-18 |
+| Q252 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F4/text.md`:15 | by 2026-12-18 |
+| Q253 | `3-studies/obl-language/arkenos-source-3e80/Read.md`:25 | date unknown (Dec 18-20) |
+| Q254 | `3-studies/obl-language/arkenos-source-3e80/Read.md`:25 | date unknown (Dec 18-20) |
+| Q255 | `1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md`:26 | by 2026-12-20 |
+| Q256 | `1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/README.md`:7 | by 2026-12-20 |
+| Q257 | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-a1-a2-derivation/Findings.md`:7 | 2026-12-20 |
+| Q258 | `1-obl-language/obelisk_expression_session_agent_full_dossier.zip!chapters/02_FOUNDATIONAL_MATHEMATICS_PROOFS_AND_DERIVATIONS.md`:17 | packaged 2026-12-21 |
+| Q259 | `2-core-and-proofs/20261222-repo-obelisk-v6/OPEN.md`:124 | by 2026-12-15 (v6) |
+| Q260 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F8/text.md`:27 | by 2026-12-18 |
+| Q261 | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-complete-edition/lexicon.txt`:13 | 2026-12-20 |
+| Q262 | `1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md`:11 | by 2026-12-20 |
+| Q263 | `6-older/20261222-repo-obelisk-theory/theory/current-source/RULINGS.jsonl`:48 | 2026-10-12 00:37 UTC |
+| Q264 | `6-older/20261222-repo-obelisk-theory/theory/current-source/RULINGS.jsonl`:48 | 2026-10-12 00:37 UTC |
+| Q265 | `6-older/20261222-repo-obelisk-theory/theory/current-source/RULINGS.jsonl`:47 | 2026-10-12 00:37 UTC |

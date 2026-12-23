@@ -386,3 +386,34 @@ def pg(r):
     for t_,m in zip(r,mt): x*=sg[m] if t_ else 1
     return x
 say('fifteen pairs: every one of the 10 grids multiplies to -1 (no fixed list of 15 answers can do this); 2^10 sign choices',len(mt)==15 and all(pg(r)==-1 for r in gr) and 15-rank([int(''.join(map(str,r)),2) for r in gr])==10)
+
+# one law on signed collections of the four names: [a+b]+[a-b] <-> [z+Ha]+[z+Hb]
+# By hand: b=0 gives w(z+Ha)=2w(a)-w(0); put back, Q=w-w(0) satisfies Q(a+b)+Q(a-b)=2Q(a)+2Q(b), so Q is a quadratic form.
+# Here: solve for every quadratic form that passes, exactly, for 624 labels z.
+from fractions import Fraction as _F
+def _H(v): a,b,s,t=v; return (-s-t,t-s,a+b,a-b)
+_ix=[(i,j) for i in range(4) for j in range(i,4)]
+_row=lambda v:[v[i]*v[j] for i,j in _ix]
+_ad=lambda x,y:tuple(p+q for p,q in zip(x,y)); _sb=lambda x,y:tuple(p-q for p,q in zip(x,y))
+def _rk(R):
+    R=[[_F(x) for x in r] for r in R]; p=0
+    for c in range(10):
+        q=next((i for i in range(p,len(R)) if R[i][c]),None)
+        if q is None: continue
+        R[p],R[q]=R[q],R[p]; k=R[p][c]; R[p]=[x/k for x in R[p]]
+        for i in range(len(R)):
+            if i!=p and R[i][c]: f=R[i][c]; R[i]=[x-f*y for x,y in zip(R[i],R[p])]
+        p+=1
+    return p
+_V=list(itertools.product((-1,0,1),repeat=4)); _b=[[x-2*y for x,y in zip(_row(_H(v)),_row(v))] for v in _V]
+def _N(z,v):
+    P=(-z[1],z[0],-z[3],z[2]); d=lambda x,y:sum(p*q for p,q in zip(x,y)); return 2*d(P,v)**2+d(_H(P),v)**2
+_g=0; _t=0
+for z in itertools.product(range(-2,3),repeat=4):
+    if not any(z): continue
+    _t+=1
+    rs_=[[p+q-r-s for p,q,r,s in zip(_row(_ad(a,b)),_row(_sb(a,b)),_row(_ad(z,_H(a))),_row(_ad(z,_H(b))))] for a in _V[::5] for b in _V[::7]]+_b+[_row(z)]
+    _g+= 10-_rk(rs_)==1 and all(_N(z,_ad(a,b))+_N(z,_sb(a,b))==_N(z,_ad(z,_H(a)))+_N(z,_ad(z,_H(b))) for a in _V[::3] for b in _V[::4])
+say('one law on signed collections: for each of 624 labels exactly one reading survives (up to baseline and scale), the squared complex overlap; without the label 4 survive',_g==_t==624 and 10-_rk(_b)==4)
+# two ways round: the signs of the two orders of x and z are opposite, so equal weights cancel in one port
+say('two orders in superposition: XZ+ZX=0 and XZ-ZX is not 0, so one port is certain and nothing is random',mm(PX,PZ)==[[-e for e in r] for r in mm(PZ,PX)])
