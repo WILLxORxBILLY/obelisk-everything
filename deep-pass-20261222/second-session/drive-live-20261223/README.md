@@ -71,11 +71,11 @@ An hourly check of the folder is set in this session. It lists what is new, read
 
 ### Still later (19:52 to 21:16 UTC)
 
-Four more notes came while the work above went on, each with an archive. `FILES.tsv` and `MEMBERS.tsv` hold them.
+Four more notes came while the work above went on, each with an archive. No further file had come by 21:58 UTC. `FILES.tsv` and `MEMBERS.tsv` hold them.
 
 - `RECURSIVE-MEMORY-AND-OBSERVATION.md` (19:52 UTC), `MULTI-CUT-COMPLEXITY-AND-ADMISSION.md` (20:24 UTC) and `ROUTING-AND-RELATIONAL-QUOTIENT.md` (20:52 UTC) are folded into version 5 of the thread like the others: a writer and a checker for each, and readers for their program files and Lean files.
 - The archive of the note of 20:24 UTC has 11,947,981 bytes. That is over the limit of 10 MB of the connector, so it was not downloaded. Its note was read. The study folders that the note names are in the repository, and the readers read their Lean files there. The note names two Lean files that the recovery could not fetch; both are in the repository.
-- `PUBLIC-RECORD-AND-INVARIANT-RECOVERY.md` (21:15 UTC) and its archive were seen in the listing of 21:40 UTC. They are not downloaded and not read in version 5. The hourly check takes them next.
-- The counts in the text above are as of 19:40 UTC. Now the folder holds 58 items that were made after the copy was taken: 43 small files and the 15 parts. 40 of the 43 were downloaded and read.
-- The newest map of sources that this session holds is in the archive of 20:52 UTC. It counts 7,363 path references, with 5,648 distinct checksums, as unmatched in the custody that the recovery examined. All 5,648 are in this repository, by checksum. The 28 that are not here are the same 28 as before.
+- `PUBLIC-RECORD-AND-INVARIANT-RECOVERY.md` (21:15 UTC) and its archive were taken in by the hourly check at 21:58 UTC. The note was read in full and has its entry in step 3.17 of the thread, written by the session from the note and the reports of its two studies. A second agent checked it and found nine faults, one of them serious (a condition was dropped from one theorem); all nine are corrected. Its report is `review/drive-fold-v5/final-check/K4-note-of-2115.md`. No writer took the note apart against the other steps. Its 67 program files have cards from the second pass over the programs. Of its 499 Lean files that agent read three as text; no reader has read the others.
+- The counts in the text above are as of 19:40 UTC. Now the folder holds 58 items that were made after the copy was taken: 43 small files and the 15 parts. 42 of the 43 were downloaded and read; the one that was not is the archive over the limit.
+- The newest map of sources that this session holds is in the archive of 21:15 UTC. It counts 6,653 path references, with 5,268 distinct checksums, as unmatched in the custody that the recovery examined. All 5,268 are in this repository, by checksum (the map of 20:52 UTC had 5,648; all were here too). The 28 that are not here are the same 28 as before.
 
