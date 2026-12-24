@@ -541,3 +541,77 @@ for _ in range(140):
     if (D18(mid)>=0)==sgn: lo=mid
     else: hi=mid
 print("where D(1/18) changes sign:",str((lo+hi)/2)[:16], "| sign below:", "nonnegative" if sgn else "negative")
+print("== 13. Two-triangle continuation table (3-studies/otherness/Otherness-Actuality/Continuation.md)")
+import itertools
+B=lambda x,y:(((x&1)*((y>>1)&1))^(((x>>1)&1)*(y&1))^(((x>>2)&1)*((y>>3)&1))^(((x>>3)&1)*((y>>2)&1)))
+V=list(range(1,16))
+tris=sorted({frozenset((x,y,x^y)) for x in V for y in V if x!=y and B(x,y)},key=sorted)
+mask=lambda S:sum(1<<(v-1) for v in S)
+T=[mask(t) for t in tris]
+def ssum(m):
+    r=0
+    for v in V:
+        if m>>(v-1)&1: r^=v
+    return r
+ctx={0:{0}}
+ctx[1]={0}|set(T)
+ctx[2]=ctx[1]|{a|b for a in T for b in T}
+reach={0}; frontier=[0]
+while frontier:
+    m=frontier.pop()
+    for t in T:
+        if m|t not in reach: reach.add(m|t); frontier.append(m|t)
+row=[[ssum(m|c) for m in range(1<<15)] for c in []]
+res={}
+for k in (0,1,2):
+    C=sorted(ctx[k])
+    sig_all=len({tuple(ssum(m|c) for c in C) for m in range(1<<15)})
+    sig_tri=len({tuple(ssum(m|c) for c in C) for m in reach})
+    res[k]=(len(C),sig_all,sig_tri)
+print("triangles",len(tris),"triangle-union supports",len(reach),"| depth: (contexts, classes on all subsets, classes on triangle unions):",res)
+# two triangles meeting at x: empty vs full support, and XOR merge
+x=1; ts=[t for t in tris if x in t][:2]
+print("full support sums to zero:",ssum((1<<15)-1)==0,"| bits needed for 6,115 supports:",(len(reach)-1).bit_length())
+print("== 14. Reset Lifetime and Directional Preparation (3-studies/whole-picture-and-reviews/recovery-export/README.md)")
+import itertools
+def good_counts(U,N,nmax):
+    # U: dict (b,e) -> (out_bit, e'); S_n = reservoirs that give output 0 for every n-bit input sequence
+    S=set(range(N)); out=[len(S)]
+    for n in range(1,nmax+1):
+        S={e for e in range(N) if all(U[(b,e)][0]==0 and U[(b,e)][1] in prevS for b in (0,1))} if False else S
+        out.append(None)
+    return out
+def S_sizes(U,N,nmax):
+    sizes=[N]; prev=set(range(N))
+    for n in range(1,nmax+1):
+        cur={e for e in range(N) if all(U[(b,e)][0]==0 and U[(b,e)][1] in prev for b in (0,1))}
+        sizes.append(len(cur)); prev=cur
+    return sizes
+ok_bound=True; attained=True
+for N in range(1,5):
+    dom=[(b,e) for b in (0,1) for e in range(N)]
+    best=[0]*4
+    for p in itertools.permutations(dom):
+        U=dict(zip(dom,p)); s=S_sizes(U,N,3)
+        ok_bound&= all(s[n]<=N//2**n for n in range(4))
+        best=[max(a,b) for a,b in zip(best,s)]
+    attained&= best==[N//2**n for n in range(4)]
+cons=True
+for N in range(1,65):
+    U={(b,e):divmod(2*e+b,N) for b in (0,1) for e in range(N)}
+    cons&= S_sizes(U,N,8)==[N//2**n for n in range(9)]
+N=512
+F={(b,e):divmod(2*e+b,N) for b in (0,1) for e in range(N)}
+inv={v:k for k,v in F.items()}
+Bk={(q,r):inv[(q,r)] for q in (0,1) for r in range(N)}   # backward device: input q, reservoir r -> (b, e)
+def sets(U,nmax):
+    out=[set(range(N))]
+    for n in range(1,nmax+1):
+        out.append({e for e in range(N) if all(U[(b,e)][0]==0 and U[(b,e)][1] in out[-1] for b in (0,1))})
+    return out
+SF=sets(F,11); SB=sets(Bk,11)
+dirn=[(len(SF[n]),len(SB[n]),len(SF[n]&SB[n])) for n in range(12)]
+want=[(2**(9-n) if n<=9 else 0,)*2+(2**max(9-2*n,0) if n<=9 else 0,) for n in range(12)]
+print("bound |S_n| <= floor(N/2^n) for every permutation, N=1..4:",ok_bound,"| maximum attained:",attained,"| construction sharp for N=1..64, n<=8:",cons)
+print("N=512 forward, backward, both:",dirn[:11])
+print("matches 2^(9-n), 2^(9-n), 2^max(9-2n,0) for n<=9 and 0 beyond:",dirn==want)

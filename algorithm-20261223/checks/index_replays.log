@@ -42,6 +42,13 @@ m = 3 {'positive': 1008, 'commuting': 945, 'construction works': True}
 t=1/5: P = 6.6840441553753528 | P/28 = 0.2387158626919768 | s = 0.110342359856 b = 0.110342359856
 switch where 2r/(1+14r) reaches s: 0.04347826086956
 where D(1/18) changes sign: 0.04348533668489 | sign below: nonnegative
+== 13. Two-triangle continuation table (3-studies/otherness/Otherness-Actuality/Continuation.md)
+triangles 20 triangle-union supports 6115 | depth: (contexts, classes on all subsets, classes on triangle unions): {0: (1, 16, 16), 1: (21, 16384, 5989), 2: (211, 32768, 6115)}
+full support sums to zero: True | bits needed for 6,115 supports: 13
+== 14. Reset Lifetime and Directional Preparation (3-studies/whole-picture-and-reviews/recovery-export/README.md)
+bound |S_n| <= floor(N/2^n) for every permutation, N=1..4: True | maximum attained: True | construction sharp for N=1..64, n<=8: True
+N=512 forward, backward, both: [(512, 512, 512), (256, 256, 128), (128, 128, 32), (64, 64, 8), (32, 32, 2), (16, 16, 1), (8, 8, 1), (4, 4, 1), (2, 2, 1), (1, 1, 1), (0, 0, 0)]
+matches 2^(9-n), 2^(9-n), 2^max(9-2n,0) for n<=9 and 0 beyond: True
 
 == 1 (full run with --full, same code, Dec 24)
 graphs/ranks {3: (4, {0: 4, 1: 16}), 4: (38, {0: 38, 1: 36, 2: 550}), 5: (728, {0: 728, 1: 360, 2: 2195, 3: 51965})} cases 55892 formula failures 0 time 201.9

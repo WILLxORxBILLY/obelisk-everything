@@ -468,6 +468,13 @@ These confirm section 1.14, sense 1: the test must include the questions that th
    - Dimension 4 has 60 positive and 45 commuting pairs.
 12. **The record optimum** (`3-studies/exchange-and-witnesses/01a2820c-untracked-v7/record-optimum`). From the stated law, $P/28=0.2387158626919768$ at 20% noise; the source gives 0.2387158626919…. The switch where four-position interference must vanish is where $D(1/18)$ changes sign, at 0.04348533668489; the source gives 0.0434853366848…. My first try used a different criterion and got 1/23; that was my error, not the source's. Not checked: the stabilizer crossing at 0.24486…, which needs a polynomial from another study.
 
+13. **The two-triangle continuation table** (`3-studies/otherness/Otherness-Actuality`, Dec 17). There are 15 nonzero 4-bit vectors and 20 positive triangles; the answer is the XOR sum after a union with up to k triangles. The context counts are 1, 21 and 211. The classes on all subsets are 16, 16,384 and 32,768. The classes on the 6,115 triangle unions are 16, 5,989 and 6,115, needing 13 bits. All match the table.
+14. **Reset Lifetime and Directional Preparation** (`3-studies/whole-picture-and-reviews/recovery-export`).
+   - $|S_n|\le\lfloor N/2^n\rfloor$ holds for every permutation with N = 1 to 4, and the maximum is attained.
+   - The stated construction is sharp for N up to 64.
+   - For N = 512 the forward and backward devices accept $2^{9-n}$ preparations each, and $2^{\max(9-2n,0)}$ work both ways, as stated.
+   - In plain words: a reversible reset can only clear incoming bits for as long as its reservoir has room. The preparation that makes it work picks a direction.
+
 **Skipped:** `grounding-29199` ("3 of 29 columns"). Its closure circuit is defined in another folder, and the wording is not exact enough to rebuild it without guessing.
 
 **Could not rerun:** `nist-recovery`. Its raw NIST tables are not in the collection; the folder holds only the README and a Lean file.
@@ -478,7 +485,7 @@ These confirm section 1.14, sense 1: the test must include the questions that th
 - `cycle-reuse-01a29159` says "An invariant quadratic had been treated as affine."
 - `obl-a1-a2-derivation` proposes changes to decisions 03, 04 and 16 of the Dec 20 language reconciliation.
 
-Apart from the twelve replays above, none of these was rerun by me. The P vs NP cycle folders and several outside-problem folders use very confident wording. Nobody rechecked them.
+Apart from the fourteen replays above, none of these was rerun by me. The P vs NP cycle folders and several outside-problem folders use very confident wording. Nobody rechecked them.
 
 ---
 
