@@ -599,6 +599,15 @@ In short:
 - That the state of several sides is one table of amounts, and that asking keeps the part that fits the reply (steps 19 to 23).
 - That a reply is a fact about the case that holds, and does not alter that case (step 12). Turns do alter it, and they are treated separately.
 
+- **That any two sides can ask the meeting question, and that the questions of one side are silent to the questions of the other (steps 19 to 28).** This is the largest thing put in. See the next lines.
+
+**Ports on the fusion boundary are not derived here yet.** In the record, two expressions meet only through a port that both hold on the fusion boundary. A line is a pair of ports, two lines are other when they share exactly one port, and fusion cancels the shared port.
+
+- That fits steps 1 to 6. Put a on ports A and B, and b on ports B and C. Then a + b is on A and C, and the table of step 3 is the count of shared ports.
+- It does not fit steps 19 to 28 as they stand. There, each side has its own ports and shares none, and Y is asked by any two sides without a reason why they can. If two sides do hold one port in common, some of their lines are other, and are not silent.
+- "Port" in steps 11, 20 and 22 means a place where answers pass. It is not yet the shared port of the fusion boundary.
+- The two fields and the boundary between them are not used at all.
+
 ## Not done here
 
 - A proof that 10, 11, 13 and 17 axes are the most for 5 to 8 wires. They are the most found.
