@@ -801,6 +801,26 @@ Billy asked me to follow the math and logic. This section does not survey the ar
 
 **What steps 35 to 39 add.** Communication is the recovery test on the receiver. Conservation is the recovery test on the past, with the transcript as its price. Gauge is the recovery test on a symmetry group, and its curvature is the comparison B as a sign. None adds structure.
 
+**Forcing generation, probability and time** [Lean, mine: `checks/GenProbTime.lean`, exit 0].
+
+40. **Running reversibly costs the growth of histories.** By step 37, a non-injective update must emit a transcript. Over T steps the transcripts are the distinct histories, counted by powers of the predecessor matrix, so the reversible rate is log₂ of its spectral radius. In the source's Fibonacci example (no two marks in a row) the number of histories is exactly F(T + 2), checked for T up to 29 by matrix powers and up to 15 by direct count, and log₂ F(62)/60 = 0.698 against log₂ φ = 0.694. The current state still has only two classes. So generating the present costs one bit, and running it reversibly costs about 0.694 bits per update, without bound: "the cheapest way to generate something can be far from the cheapest way to run it reversibly". *Reduction:* generation is recovery of the present; execution is recovery of the past (step 37), and their prices differ by the growth of the fibres.
+41. **Probability: what the test forces and what it leaves.** (a) Invariance forces the uniform table: (tI + xX + zZ)/2 is fixed by both X and Z exactly when x = z = 0, so with trace one it is I/2. (b) Between other tests the trace rule forces ½ (steps 12, 26). (c) At other angles nothing forces the weight: (1 + t)/2 and (1 + t³)/2 both give 1, 0 and ½ at t = 1, −1, 0 and both satisfy f(t) + f(−t) = 1, yet give ¾ and 9/16 at t = ½. (d) Rational weights come from counts, a share of replicated batches (step 9); irrational weights are the real completion. *So* the weights are forced exactly at the forced points (0, ½, 1, by Force and by symmetry) and supplied everywhere between. That is the exact extent of "**Weights are part of the premise.**"
+42. **A clock is a derived quantity, and its period is forced.** A phase with n(t) = n(s) + 1 mod m on every legal send exists exactly for moduli that divide every cycle's net length. On wiring 0 of the seven-port receiver, over all 256 preparations and every legal send, m = 1, 2 and 4 work and every other m up to 12 fails. So the mod-4 phase of step 11 is the finest clock the dynamics carries, and it comes from the dynamics: "REMEMBER OBELISK IS PURE MARKOVIAN NO GLOBAL CLOCK".
+43. **Order is counted, not timed.** The three pairwise-other turns of one pair give 3 different results over their 6 orders; three mutually silent turns give 1. The number of distinct outcomes is what an order costs to record, and by step 39 its sign is the cocycle B. An event index names an occurrence, not a time.
+
+**What steps 40 to 43 add.** Generation and execution are the test on the present and on the past. Probability is forced at exactly the points the test forces, and supplied between them. Time is a phase the dynamics carries, with its period forced by the cycles, and order is the count of outcomes that depend on it. None adds structure.
+
+**Where the chain ends.** Every dimension of the framework has now been forced through the one comparison B and its one test (steps 1 to 43, 14 Lean files, all exit 0). Each is the test read at a different level: algebra, logic, memory, geometry, entropy, orthogonality, symmetry, composition, cost, dynamics, physics, language, identity, communication, conservation, gauge, generation, probability and time. The supplied items, collected:
+- the first other pair;
+- the constant, where the parity of the comparison graph fails (step 2);
+- whether a turn fires, and so the order of a word (steps 4, 24);
+- the criterion that selects among allowed actions (step 11);
+- the weights between the forced points (step 41);
+- the real completion (step 9);
+- for physics, a complex scalar, the trace rule, a generator with a time, and a shared sign reference (step 28).
+
+Everything else is forced.
+
 **The logic of the whole chain.** Steps 1 to 10 are forced once one other pair and its questions are given. Every step after the pair adds no new primitive: the constants, the crossing, the turn, the charge, the sign and the cone are all the one comparison B read at a different level, and the Force answers are the same GF(2)² read as attainable-answer sets. What is never forced, at any step, is *that something happens*: the bit e(q) in step 4, the real completion in step 9, the criterion in step 11, and the weights behind every entropy value in steps 13 to 18. The record says the same thing in each dimension; the chain shows it is one gap, the firing of the turn.
 
 ## The whole, in one picture (my reading)
