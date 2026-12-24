@@ -826,6 +826,23 @@ Billy asked me to follow the math and logic. This section does not survey the ar
 
 So the gap is a genuine primitive. It cannot follow from B, because B's own symmetries act transitively on every choice it would have to make. This also settles C12 (below).
 
+**Attacking the candidate laws** [Lean, mine: `checks/Selection.lean` (Mathlib, every size, standard axioms only) and `checks/Candidates.lean` (core, wiring 0)]. The record offers several laws for what fires. Each is put through the exact form of the gap from steps 44 to 47.
+
+48. **No law built from the comparison alone can choose.** The turn by the target x itself fixes x and moves every enabled actor a to a + x (`no_invariant_choice`). With any marks added, invariant choices come in pairs, so a unique choice never exists (`never_unique`). Both are proved for every size. So any candidate that does select must bring in a datum the comparison lacks.
+49. **What each candidate forces, and what it brings in.** On the seven-port receiver the named wiring already breaks the symmetry, so laws can select there. My recomputation from the bare graph, wiring 0, gives 119 continuing edges, 29 classes and 5 tied classes:
+
+| Candidate law | What it forces | What it leaves or needs | Source |
+|---|---|---|---|
+| Least memory (coarsest record) | 24 of 29 classes | 5 binary ties, 32 policies; it does not select | `gamma-necessity-01a2913b`; my `Wiring.lean` |
+| Preserve a unique source wherever possible | I, E, H, H, I on the 5 ties (policy 23), recomputed here: identified sets {}/{70,85,86,93}, {150}/{}, {172}/{164,172}, {}/{176,184}, {}/{216} | misses 220; a 30-class repair is then unique; needs the direction from source to target and the obligation "wherever possible" | `gamma-reciprocal-01a2913b`; my `Candidates.lean` |
+| The same law reversed in time (preserve a unique target) | nothing: every send already has a unique target | it never selects | my `Candidates.lean` |
+| Composed obligations at every probe length, plus the permission record | the F policy, 34 joint classes | needs a known probe length and two obligations | `gamma-reciprocal-01a2913b` |
+| Least wiring extension that lets the crossing repeat | controller 31 | needs the least-extension choice, made per preparation | `gamma-joint-01a2913b` |
+| Repeat the ordered crossing | on any graph, at most one partner | on wiring 0, zero of 119 first moves; no move at all | `gamma-joint-01a2913b` |
+| A history mark renewed by a returning cycle | which mark carries the record | still needs a supplied pulse | `GAMMA` §2, `port-holonomy-3e80` |
+
+50. **The verdict.** Every candidate that selects adds one explicit datum the comparison does not contain: a direction of time with a preservation obligation, a probe length, or a least-extension choice. Reversing time turns the source law into a law that selects nothing, so its selection comes from the direction. The three that select pick three different policies (C17). By step 48 none of them can follow from B alone. *So the firing gap is a genuine primitive.* Whatever selects the next act is supplied, and the record's candidates are three different ways of supplying it.
+
 **Proved for every size** [Lean with Mathlib v4.15.0, mine: `checks/AllSizes.lean`, exit 0; `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`, no `sorry`]. The finite checks above stop at a size. These ten theorems remove the size bound for the steps they cover:
 - **Step 2, every n:** the constant is in the XOR span of K_n's rows exactly when n is even (`constant_in_Kn`).
 - **Step 9, every list of replies:** t² − x² − z² = 4(AD − B²) (`cone_identity`) and (Σ ab)² ≤ (Σ a²)(Σ b²) (`cone_nonneg`), so pooled counts always lie in the cone.
@@ -851,7 +868,7 @@ So the gap is a genuine primitive. It cannot follow from B, because B's own symm
 
 **What is still checked only by size, and why.** The remaining finite checks are counts about particular objects, not claims with a size parameter: the 29 classes and the mod-4 phase of the seven-port receiver (steps 11, 42), the six-state crossing quotient (step 20), the AND-cost tables for n = 2 and 3 (step 21), the group orders 6, 720, 36 and 120 (steps 22, 23), and the Fibonacci example (step 40). Every general statement behind them is now proved for every size.
 
-**Where the chain ends.** Every dimension of the framework has now been forced through the one comparison B and its one test (steps 1 to 47, 21 Lean files, all exit 0; every step that has a size parameter is proved for every size). Each is the test read at a different level: algebra, logic, memory, geometry, entropy, orthogonality, symmetry, composition, cost, dynamics, physics, language, identity, communication, conservation, gauge, generation, probability and time. The supplied items, collected:
+**Where the chain ends.** Every dimension of the framework has now been forced through the one comparison B and its one test (steps 1 to 50, 23 Lean files, all exit 0; every step that has a size parameter is proved for every size). Each is the test read at a different level: algebra, logic, memory, geometry, entropy, orthogonality, symmetry, composition, cost, dynamics, physics, language, identity, communication, conservation, gauge, generation, probability and time. The supplied items, collected:
 - the first other pair;
 - the constant, where the parity of the comparison graph fails (step 2);
 - whether anything fires: one global bit (steps 4, 45);

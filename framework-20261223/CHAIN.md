@@ -1,6 +1,6 @@
 # The Obelisk chain
 
-Agent-written, 2026-12-24. This is the short form of the chain in `FRAMEWORK.md`. It starts from one pair of things that are other to each other. Each step says what is forced and what is supplied, and names the Lean check. All checks are mine. All 21 Lean files compile (exit 0). Logs are in `checks/`.
+Agent-written, 2026-12-24. This is the short form of the chain in `FRAMEWORK.md`, steps 1 to 50. It starts from one pair of things that are other to each other. Each step says what is forced and what is supplied, and names the Lean check. All checks are mine. All 23 Lean files compile (exit 0). Logs are in `checks/`.
 
 **Two kinds of check.**
 - **[all sizes]**: a theorem proved for every size, in Lean with Mathlib v4.15.0. It uses only the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and no `sorry`.
@@ -76,12 +76,22 @@ Agent-written, 2026-12-24. This is the short form of the chain in `FRAMEWORK.md`
 42. **A clock comes from the dynamics.** On the receiver, a phase that advances by one exists only for moduli 1, 2 and 4. [finite, one object: `GenProbTime.lean`]
 43. **Order is counted, not timed.** [finite: `GenProbTime.lean`]
 
-## 8. The firing gap
+## 8. The firing gap and the candidate laws
 
 44. **The crossing law is name-independence.** [all sizes: `crossing_law`]
 45. **The firing freedom is one global bit.** [all sizes: `one_global_bit`, `AllSizes2.lean`]
 46. **No rule that respects the comparison can choose which enabled actor fires.** The only invariant weighting is uniform. [all sizes: `enabled_transitive`, `AllSizes2.lean`]
 47. **A record of profiles narrows the choice to a pair {a, T_x a}, never to one.** One orientation bit always remains. [all sizes: `turn_add_silent`, `AllSizes.lean`; finite: `Firing.lean`]
+
+48. **No law built from the comparison alone can choose.** The turn by the target moves every enabled actor; with any marks, invariant choices come in pairs. [all sizes: `no_invariant_choice`, `never_unique`, `Selection.lean`]
+49. **The record's candidate laws each bring in a datum.**
+    - Least memory leaves 32 policies and does not select.
+    - Preserving a unique source picks I E H H I (policy 23). Recomputed here from the graph [finite: `Candidates.lean`]. It uses the direction of time; its time-reverse selects nothing.
+    - Composed obligations pick the F policy, using a probe length.
+    - The least wiring extension picks controller 31, using an extension choice.
+    - Repeating the crossing allows no move on the actual wiring.
+    - A returning history mark still needs a pulse.
+50. **Verdict: the firing gap is a genuine primitive.** Every selecting candidate adds a datum B lacks, and the three that select disagree (C17).
 
 ---
 
@@ -113,8 +123,8 @@ Everything else is forced.
 
 ## How to rerun
 
-- **Core files** (`Chain`, `Cone`, `Gamma`, `Wiring`, `Cycle`, `Geometry`, `Reduce`, `Dynamics`, `Physics`, `LangId`, `CommGauge`, `GenProbTime`, `Firing`): run `lean File.lean` with Lean 4.15.0.
-- **Mathlib files** (`AllSizes`, `AllSizes2`, `Classify`, `Symplectic`, `GaugeCount`): in a checkout of Mathlib tag `v4.15.0`, run `lake exe cache get`, then `lake env lean File.lean`.
+- **Core files** (`Chain`, `Cone`, `Gamma`, `Wiring`, `Cycle`, `Geometry`, `Reduce`, `Dynamics`, `Physics`, `LangId`, `CommGauge`, `GenProbTime`, `Firing`, `Candidates`): run `lean File.lean` with Lean 4.15.0.
+- **Mathlib files** (`AllSizes`, `AllSizes2`, `Classify`, `Symplectic`, `GaugeCount`, `Selection`): in a checkout of Mathlib tag `v4.15.0`, run `lake exe cache get`, then `lake env lean File.lean`.
 - **`.obl` checks:** see `checks/obl/README.md`. All 80 judgments are satisfied by `obelisk-lang`, built against a stand-in for the missing `obelisk-core` crate. The stand-in is not used by any judgment.
 
 Quotes and sources for every step are in `FRAMEWORK.md`, section "Following the math".
