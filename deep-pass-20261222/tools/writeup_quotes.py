@@ -310,6 +310,16 @@ Q=[
 (303, 'witness', 'F13: in the pure fragment only cost and trace differ.', 'In the pure fragment no observable distinguishes `a` from `[[a,b],b]` except cost and trace.', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F13/text.md', 'by 2026-12-18'),
 (304, 'witness', 'Multiplicity: the remaining premise.', 'The remaining premise is whether each occurrence must contribute separately.', '3-studies/otherness/Otherness-Actuality/Multiplicity/README.md', 'date unknown (Otherness-Actuality study)'),
 (305, 'witness', 'Multiplicity: repeats may be ignored.', 'Without a reason to exclude projection onto represented charges, the algebra admits a repetition-insensitive model.', '3-studies/otherness/Otherness-Actuality/Multiplicity/README.md', 'date unknown (Otherness-Actuality study)'),
+(306, 'roots', 'D1: one kind of expression.', 'There is one kind of expression: a query.', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D1/text.md', 'by 2026-12-18'),
+(307, 'roots', 'D2: self-cancelling.', 'Self-cancelling: `other(p,p)` is the constant-0 query. Nothing is other than itself.', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D2/text.md', 'by 2026-12-18'),
+(308, 'roots', 'F7: profiles form a vector space.', 'The generated profiles form a binary vector space', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F7/text.md', 'by 2026-12-18'),
+(309, 'roots', 'F8: comparison extended to profiles.', 'Extend D bilinearly through both arguments:', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F8/text.md', 'by 2026-12-18'),
+(310, 'roots', 'F13: no silent rewriting.', 'The reference semantics must not simplify `[[a,b],b]` to `a`, since that changes the derivation and so the trace.', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F13/text.md', 'by 2026-12-18'),
+(311, 'roots', '.obl compare.', 'Evaluates symmetric irreflexive $D(u,v)$ on atoms and bilinear $B(s,t) = m(s)^\\top D m(t)$ on profiles.', '1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md', 'by 2026-12-20'),
+(312, 'roots', '.obl turn.', 'Endogenous transvection $T_a(x) = x \\oplus B(a,x)a$', '1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md', 'by 2026-12-20'),
+(313, 'roots', '.obl produce.', 'Jacobi-unique positive production $F(x,y) = B(x,y)\\cdot(x \\oplus y)$', '1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md', 'by 2026-12-20'),
+(314, 'roots', '.obl witness is a different word.', 'Computes $N=[A,B]$, $\\omega=\\operatorname{tr}(CN)$', '1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md', 'by 2026-12-20'),
+(315, 'roots', '.obl: no stored record.', 'No `Memory`, `Record`, `keep`, global `wire` matrix', '1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/README.md', 'by 2026-12-20'),
 ]
 ws=lambda t: re.sub(r'\s+',' ',t).strip()
 out=open('deep-pass-20261222/claims/WRITE-UP.jsonl','w')

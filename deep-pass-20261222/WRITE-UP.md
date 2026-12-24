@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 39, 2026-12-24. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 40, 2026-12-24. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
 0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28, 02:52 and 03:49 UTC and ten more from 18:19 to 21:15 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 21, 00:40 to about 13:49 UTC (9:40 PM to 10:49 AM phone time). They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
@@ -219,7 +219,11 @@ F2's one existential condition, "At least one distinction exists" (Q275), holds 
 
 F15 already calls a separating pair a witness (Q290). From the turn T_a(x) = x + B(a,x)·a (F18), two identities follow from bilinearity and self-silence; I checked both exhaustively (`tools/witness_check.py`) and did not find them stated in the collection. First, B(T_a x, x) = B(a, x): the turned target is other to its former self by exactly the comparison bit. Second, a probe p sees the change by B(a,x)·B(p,a): the viewer must be other to the actor. Because the turn undoes itself (Q293), a final state cannot tell "fired" from "frozen": both end at y exactly when B(a,y) = 1, half of all states. So a witness is the turn plus one bit kept outside the reversible state; with it, every history is told apart. That is the record step F18 says is still missing (Q291, Q292). My reading: under the adopted F2, the first witness is also the first irreversible record, and occurrence and memory start together. Details: `open-questions/HOW-A-WITNESS-HAPPENS.md`.
 
-**Do kept witnesses count as new items? No, on the side of meaning.** An item is its relationships (Q299), and a kept witness shows every probe exactly what its actor shows, or nothing if the turn did not fire: as an item it is a copy of its actor (checked, `tools/witness_item_check.py`). Repeats cancel under XOR, and F22 merges 3,616 traces into 15 states at N = 16. Only raw traces grow: "A trace is an ordered collection of enacted interactions" (Q300), combined by concatenation, which does not cancel (Q301). So the Multiplicity premise, "whether each occurrence must contribute separately" (Q304), is yes on the trace side and no on the profile side. My position: continuation cannot come from the witness itself; it must come from A1, interactions whose admission depends on the trace, which is where the register itself puts it (Q288, Q302).
+**Do kept witnesses count as new items? No, on the side of meaning.** An item is its relationships (Q299), and a kept witness shows every probe exactly what its actor shows, or nothing if the turn did not fire: as an item it is a copy of its actor (checked, `tools/witness_item_check.py`). Repeats cancel under XOR, and F22 merges 3,616 traces into 15 states at N = 16. Only raw traces grow: "A trace is an ordered collection of enacted interactions" (Q300), combined by concatenation, which does not cancel (Q301). So the Multiplicity premise, "whether each occurrence must contribute separately" (Q304), is yes on the trace side and no on the profile side. I concluded that continuation must come from A1 (Q288, Q302); that held only under reading E and is withdrawn (see the next section): under reading I, which Billy adopted, the same equality of rows forces the next step.
+
+## How the chain is rooted in the register and .obl (Dec 24)
+
+From the language up: one expression, the query (Q306); one constructor, `other`, self-cancelling (Q307); items are their relationships (Q299). Profiles form a binary vector space (Q308), and comparison extends to them (Q309), the .obl word `compare` (Q311). Derived and checked on 349 random tables (`tools/roots_check.py`): pairing a profile with an item's profile gives its outcome at that item, so the comparison is alternating and non-degenerate. The space every check used is F7 and F8, not an outside model; only its size was chosen. The step is .obl `turn` (Q312) and `produce` (Q313). A positive encounter produces x + y, other to both inputs; a silent one produces nothing. The trace is the record of enacted interactions and never cancels (Q300, Q301); .obl has no other store (Q315). With Billy's two decisions (F2 witnessed; reading I, Q289, Q310), the produced trace is a new item with an old item's row, and the symmetry premise forces its comparisons next: no last step (other session's `continuation.py`, rerun here). The one link the register does not state is that symmetry premise. My reading: it is F13's "profile = meaning" applied to the law of what happens. Corrections: the record step is not supplied (F20 gives it), and version 39's "continuation must come from A1" held only under reading E and is withdrawn. Details: `open-questions/ROOTS.md`.
 
 ## The "supplied" items, searched (Dec 24)
 
@@ -601,6 +605,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
+
+**Version 40.** Adds "How the chain is rooted in the register and .obl"; corrects version 38 (F20 gives the record) and withdraws the A1 conclusion of version 39 under reading I (Q306 to Q315).
 
 **Version 39.** Adds the test of whether kept witnesses are new items: no on the side of meaning (a witness is a copy of its actor), yes only as raw trace; continuation must come from A1 (Q299 to Q305).
 
@@ -1189,6 +1195,16 @@ The full quotes are in `claims/WRITE-UP.jsonl`. Files that start with `drive:` a
 | Q303 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F13/text.md` | 26 |
 | Q304 | date unknown (Otherness-Actuality study) | `3-studies/otherness/Otherness-Actuality/Multiplicity/README.md` | 24 |
 | Q305 | date unknown (Otherness-Actuality study) | `3-studies/otherness/Otherness-Actuality/Multiplicity/README.md` | 24 |
+| Q306 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D1/text.md` | 3 |
+| Q307 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D2/text.md` | 13 |
+| Q308 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F7/text.md` | 5 |
+| Q309 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F8/text.md` | 3 |
+| Q310 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F13/text.md` | 20 |
+| Q311 | by 2026-12-20 | `1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md` | 120 |
+| Q312 | by 2026-12-20 | `1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md` | 124 |
+| Q313 | by 2026-12-20 | `1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md` | 126 |
+| Q314 | by 2026-12-20 | `1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md` | 127 |
+| Q315 | by 2026-12-20 | `1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/README.md` | 8 |
 
 ### Findings used above
 

@@ -24,7 +24,7 @@ F15 already uses the word for a pair: "a pair in `Δq \ ΔR` is exactly the witn
 - the target becomes other to its former self by exactly that bit; and
 - a record that the reversible turns cannot undo keeps before and after apart. One bit is enough.
 
-The first two are algebra already in the register. The third is the step F18 says is missing: "nothing so far says which turns may occur, when, or what record they leave." (Q291), and "Irreversible steps (recording, consumption, disclosure: ports) are still to be supplied." (Q292). Executing a turn "requires an admitted interaction." (Q294). The Actuality study gives the same condition in general form: "An observation that a record differs plus a justified account of its exclusive source can certify a performed discrimination without a clock." (Q295).
+The first two are algebra already in the register. The third is the step F18 says is missing (corrected in `ROOTS.md`: F20 gives it, since a trace is the record of enacted interactions and never cancels): "nothing so far says which turns may occur, when, or what record they leave." (Q291), and "Irreversible steps (recording, consumption, disclosure: ports) are still to be supplied." (Q292). Executing a turn "requires an admitted interaction." (Q294). The Actuality study gives the same condition in general form: "An observation that a record differs plus a justified account of its exclusive source can certify a performed discrimination without a clock." (Q295).
 
 ## What the adopted reading of F2 now commits to (my reading)
 
@@ -58,4 +58,6 @@ An item is fixed by its relationships: "Items have no required internal represen
 
 **What this means for continuation.** Under the adopted reading, witnessing alone does not force more steps: everything comparison can see (profiles, F21 queries, F22 states) stays finite. The growing thing is the raw trace, and comparison does not see it in the pure fragment: "In the pure fragment no observable distinguishes `a` from `[[a,b],b]` except cost and trace." (Q303). F13 says when it starts to matter: "The distinction becomes operational only once 𝒜 includes interactions that consume, disclose or alter permissions (A1)." (Q288). And F20 says what A1 decides: which "actions may extend h (execution law A1, presumably `𝒜` as a function of h)" (Q302).
 
-**My position.** Continuation cannot come from the witness itself. It has to come from A1: interactions whose admission depends on the trace (what has been consumed, disclosed or permitted). Then the growing trace bears on what can happen next, and comparison sees it through what is admitted. This is the place the register itself names, and it is the next thing to test.
+**Withdrawn (Dec 24, see `ROOTS.md`):** the position below held only under reading E. Billy adopted reading I in another session, and under it the equality of rows found above is what forces the next step.
+
+**My position (withdrawn).** Continuation cannot come from the witness itself. It has to come from A1: interactions whose admission depends on the trace (what has been consumed, disclosed or permitted). Then the growing trace bears on what can happen next, and comparison sees it through what is admitted. This is the place the register itself names, and it is the next thing to test.
