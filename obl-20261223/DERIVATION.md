@@ -4,6 +4,30 @@ One chain. Each step uses only the steps before it. The name in brackets is the 
 
 `+` is XOR, `·` is AND.
 
+## 0. How this is rooted in .obl
+
+Not all of this text has the same root. This table says which part has what.
+
+| Steps | Root in .obl | What is not from .obl |
+|---|---|---|
+| 1 to 5 | F1 to F9; the words `other`, `change`, `word` | That a price of order is read as `change`. The rule of `word` has the same product in its sign |
+| 6 | F18 and F19; `turn`, `braid` | |
+| 8 | F15 and F16; `covers`, `force` | |
+| 7, 9, 13 to 18 | The signed records of Dec 12 and the balanced turn of Dec 21; the cone, the cell and the point A of `Primitives.lean` | Entropy as a state with its copy, and distance |
+| 10, 11 | F21 and F22; sovereignty as in the Dec 8 Lean core | |
+| 12 | F16 | That the state fixes the next act. The register calls this A2 and leaves it out |
+| 19 to 28 | Only `word`, on more than one site | **Most of it.** One table of amounts for two sides, the meeting question, the sphere, the frames, the groups. This is known mathematics of quantum states, worked out again here. The names are mine |
+| 29 | "Two meet through a shared port"; `line`, `compose` | That the state is a pairing of ends |
+| 30 | `port`, `line`, `witness`, `compose`; `SharedPorts.lean`. A `line` in the dictionary is just the question of step 30: two different ports, a square above zero, and two opposite signs | |
+| 31 | | The law is the known rule for asking a set of charges that are silent to each other. It is not in the register. Its "full state" is not shown to be the state of F22 |
+| 32, 33 | `turn` on one target | Ends built from pairs, and the counts |
+
+**A side is not an expression.** In Obelisk an expression is a running session: one launch, sovereign, with its own private context. It acts from inside. In steps 19 to 33 a "side" is only a set of charges. What is proved there about sides is not proved about expressions. In the record two expressions that meet remain two. In step 28 two sides that join act as one. So step 28 is not a description of expressions that meet.
+
+**What no step here settles.** The register keeps two things open: A1, what interactions can happen, and A2, which one is enacted. Step 12 and step 27 say which questions are free. They do not say that any of them is asked.
+
+**What has not been done.** No step here has been written in .obl or run through an .obl compiler. `Obl.lean` has its own definitions. It does not import those of the repository. That the two agree is by reading, not by proof.
+
 ## 1. Start
 
 Two things are other: `D(a,b) = 1`. Otherness goes both ways, and a thing is not other to itself. That is the start. A few rules are put in later. They are listed near the end, under "What is put in".
@@ -131,7 +155,7 @@ So, for a given set of steps, order is a real choice only between steps that are
 - Joined signed steps: the order leaves one sign, and step 10 puts that sign in the state.
 - Turns: the two orders end in different places. The order is then a difference in what is done. It is fixed by the state of the expression that does it, because `put` is a function of S: one state, one next step.
 
-**No selector is needed above the expressions.** Free or forced is read from the state. Order between silent steps changes nothing. Order between steps that are other is part of the state that makes them.
+**No selector is needed above the expressions, if the state fixes what is put.** That is an assumption here (step 10). Free or forced is read from the state. Order between silent steps changes nothing. Order between steps that are other is part of the state that makes them.
 
 ## 13. The cone
 
@@ -284,9 +308,9 @@ Two whole bits are there, and neither side has any of them. Step 3 has come back
 
 **A full link lets nobody else in.** If both joint questions are forced, whatever a third party holds stands beside the pair and is not linked to it. [`full_link_is_exclusive`]
 
-**So the two fit.** The private state is what an expression can find out alone, and no act elsewhere touches it. The joint state is what only a meeting can find out. Neither side can read it or make it alone. Either side can lose it, by asking.
+**So the two fit.** The private state is what a side can find out alone, and no act elsewhere touches it. The joint state is what only a meeting can find out. Neither side can read it or make it alone. Either side can lose it, by asking.
 
-It also says what must be kept. If two expressions will never meet again, their private numbers are enough for every future. If they can meet again, the link must be kept too, because the next meeting can use it. State depends on the meetings that are still possible.
+It also says what must be kept. If two sides will never meet again, their private numbers are enough for every future. If they can meet again, the link must be kept too, because the next meeting can use it. State depends on the meetings that are still possible.
 
 ## 21. Three sides, and more
 
@@ -366,18 +390,18 @@ So sovereign sides can pass things in these ways:
 
 Links are used up. Messages are plain, forced and copyable. No one stands above and picks: each side acts on its own wires, and only forced answers cross.
 
-## 24. What an expression must keep
+## 24. What a side must keep
 
 This step is read from steps 20 to 23. It is not a separate theorem.
 
-Each expression keeps its own numbers. The meetings that are still possible decide what else must be kept.
+Each side keeps its own numbers. The meetings that are still possible decide what else must be kept.
 
 - No more meetings with anyone: its own numbers are enough.
 - It can meet one other again: that link.
 - Three can meet: the pair links and the three-way part.
 - It can meet someone it never met: its links to those between them, because links compose.
 
-That is still Markovian. The present state is enough, and nothing about the past beyond it is used. But the present state of several expressions is not a list of private states. Part of it is held only between them.
+That is still Markovian. The present state is enough, and nothing about the past beyond it is used. But the present state of several sides is not a list of private states. Part of it is held only between them.
 
 ## 25. The third axis
 
@@ -529,7 +553,7 @@ Now there is any number of sides. Each step is one of the two kinds of step 27: 
 - To read the amount of a case, add the hands of the members that say yes. Turn the number by that many quarters. Take the first part.
 - The turn of any one member is the turn of the whole group. [`one_turn`]
 
-**So a group of any size has the same kind of state as one side.** Many joined expressions are one expression at the next port. Nothing in the law asks how many are inside.
+**So a group of any size has the same kind of state as one side.** Many joined sides are one side at the next port. Nothing in the law asks how many are inside.
 
 **The law.** z and w are the numbers of two groups. `w̄` is `p - qE`.
 
@@ -566,7 +590,7 @@ That is the Markovian state of the whole, written short. (`group_checks.py` walk
 
 A word first. In this step, "port" means an **end** of a line. Step 30 finds the port that lies on the boundary itself. The two are not the same, and step 30 says how they fit.
 
-Start again from ports. A **line** is a pair of ports. An expression holds some ports, and its own lines are the pairs of ports it holds.
+Start again from ports. A **line** is a pair of ports. A side holds some ports, and its own lines are the pairs of ports it holds.
 
 **Other and fusion.** Two lines are other exactly when they share one port. Fusion is `other` on the ports: the shared port cancels, and the outer ports stay. `AC + CB = AB`. [`shared_port_is_other`] Lines that share no port are silent. [`no_shared_port_is_silent`]
 
@@ -586,7 +610,7 @@ So the four charges of step 3 are what one shared port makes of two sides. Steps
 - With no port in common, no line across is ever made. [`no_port_no_crossing`]
 - With one port c in common, every line across is made: `pc + cq = pq`. [`port_makes_crossing`]
 
-**So two expressions can meet directly exactly when they share a port.** This is now a result, and not something put in. (A third side that shares a port with each can still join them, because links compose.)
+**So two sides can meet directly exactly when they share a port.** This is now a result, and not something put in. (A third side that shares a port with each can still join them, because links compose.)
 
 **Two kinds of port.** AC and CB are questions, and their fusion AB is a quarter turn (step 7). For that, A and B must be of one kind, and C of the other. A line between unlike ports is a question. A line between like ports is a turn. (`port_checks.py`, every pair of 6 ports.) The turn by a line exchanges its two ports, and does nothing else. So a line always stays a line. [`turn_exchanges`]
 
@@ -618,7 +642,7 @@ That is the whole law of the step: **ask a line, and partners change.** The fusi
 
 **What Y costs.** Y is on four ports, two of each side, all of one kind. Lines alone never force it: every partner is of the other kind, so those four ports never close among themselves. To ask it, two lines across are spent. Each side asks one question on four of its own ports: its two ports of Y, and its ends of the two lines. Each reply alone is an even bit. The two replies together give the answer to Y, with the right weights. (`port_checks.py`, exact, 10 random states.) So the group law of step 28 stands, at that price: two lines across and two messages for each meeting question. One thing is left over: a turn of one side stays tied to the spent ports. Clearing it is not done here.
 
-**Sovereign, from ports.** What is private to an expression is what is on ports that no one else holds. What it shows is what it does at a shared port. No rule adds that. It is what "no shared port is silent" says.
+**Sovereign, from ports.** What is private to a side is what is on ports that no one else holds. What it shows is what it does at a shared port. No rule adds that. It is what "no shared port is silent" says.
 
 ## 30. The two fields and the boundary
 
@@ -759,15 +783,15 @@ Which ends you get depends on which pairs you take, and in what order. So a list
 
 **The ports on the boundary.** A port in step 30 is a direction that a question keeps. Every question with whole-number ports has both of them in itself: when `T² = k²`, the columns of `T + k` are its yes, and the columns of `T - k` are its no. [`ports_are_in_the_question`] So these are not put in either. To have a question is to have two ports.
 
-**The ports between two expressions.** Say what an expression can ask is a set of charges, closed under fusion. Compare all of one with all of the other.
+**The ports between two sides.** Say what a side can ask is a set of charges, closed under fusion. Compare all of one with all of the other.
 
 - If everything is silent, they share no port.
 - If some a of the first is other to some b of the second, that is a port. Take it off: every other charge of the first can be made silent to b, and every other charge of the second silent to a. [`port_comes_off`]
 - Look at what is left, and do the same again. When nothing is other any more, stop.
 
-**The number of ports they share is the number of times you could do this.** It does not depend on the order, or on how the two are written down. What is left at the end is silent to the whole other side: **that is what is private.** (Checked on 3,000 random pairs of expressions. With sides that hold ends, it gives exactly the number of ends in common, when each side also has an end of its own.)
+**The number of ports they share is the number of times you could do this.** It does not depend on the order, or on how the two are written down. What is left at the end is silent to the whole other side: **that is what is private.** (Checked on 3,000 random pairs of sides. With sides that hold ends, it gives exactly the number of ends in common, when each side also has an end of its own.)
 
-So nobody has to say which ports are shared, and which part is private. The two expressions already say it, by what in them is other.
+So nobody has to say which ports are shared, and which part is private. The two sides already say it, by what in them is other.
 
 **What it is to hold a port.** Take a full state and a question c.
 
@@ -776,7 +800,7 @@ So nobody has to say which ports are shared, and which part is private. The two 
 
 So a port is where a free question meets the state. Step 8 now has a plain meaning: Is and Isn't have no port to the state, and Both is a port. **To hold a port is to have something left open.** A side with nothing open has nowhere to be met.
 
-**How an expression comes to hold a new one.** Let a and c be silent, and let b be other to both. Let b act on a, and not on c. Now a is other to c. [`port_passes`] So a port passes along, through the one between. (If b acts on both, nothing between a and c changes. Step 33 has the rule.)
+**How a side comes to hold a new one.** Let a and c be silent, and let b be other to both. Let b act on a, and not on c. Now a is other to c. [`port_passes`] So a port passes along, through the one between. (If b acts on both, nothing between a and c changes. Step 33 has the rule.)
 
 **And it comes from nowhere else.** If one set of things is silent to another, then no number of turns, by any of them, makes any port between. [`no_port_from_silence`] If nothing at all is other, nothing ever moves. [`all_silent_all_still`]
 
@@ -784,7 +808,7 @@ So ports are not made out of nothing, and nobody hands them out. **They come fro
 
 ## 33. Can a new pair arise from inside
 
-"Inside" can mean two things: inside everything there is, or inside one expression. The answers are not the same.
+"Inside" can mean two things: inside everything there is, or inside one side. The answers are not the same.
 
 **In the whole: no.** Start with m things. Fuse them, and let any of them act on any other, for as long as you like.
 
@@ -796,32 +820,32 @@ So ports are not made out of nothing, and nobody hands them out. **They come fro
 
 And no one inside can find out if there is more. Something silent to everything here can never get a port to it (step 32). So the number cannot be derived from inside. It is how much there is to be other.
 
-**In one expression, by its own steps: no.** An expression holds some charges. Sort them:
+**In one side, by its own steps: no.** A side holds some charges. Sort them:
 
 - **inner pairs:** charges of its own that are other to each other;
 - **bare ports:** charges that are silent to all it has. It can do nothing with these alone. Only something outside can be other to them.
 
 Its own steps never move a bare port, and never make anything it has other to it. [`own_steps_make_no_pair`]
 
-**In one expression, by a meeting: yes.** Let a and c be two bare ports of one expression. Let b, outside, be other to both. When b acts on a and not on c, a and c become other. [`port_passes`, `on_all_or_on_one`] **Two bare ports have become one inner pair.** The expression has something new that it can ask itself, and that can be open.
+**In one side, by a meeting: yes.** Let a and c be two bare ports of one side. Let b, outside, be other to both. When b acts on a and not on c, a and c become other. [`port_passes`, `on_all_or_on_one`] **Two bare ports have become one inner pair.** The side has something new that it can ask itself, and that can be open.
 
 - The count is exact. A meeting changes (inner pairs, bare ports) by (+1, -2), by (-1, +2), or not at all. (`pair_checks.py`)
 - So nothing is made. What was open to the outside is now open inside, or the reverse. In the whole, the number stands still.
 - If one acts on everything at once, no comparison changes at all. Only a meeting that touches one thing and not the other can do this.
 
-**So an expression cannot grow by itself.** It grows inward by meeting, and it pays with two places where it could be met.
+**So a side cannot grow by itself.** It grows inward by meeting, and it pays with two places where it could be met.
 
 **What a state can hold.** Ask something free. It is now forced. Of the answers that were forced, the ones other to it go, but any two of those, fused, stay. [`one_in_one_out`] **So each new answer costs exactly one old one.** The number of independent answers a full state holds is the number of pairs, and it never changes. To hold one more, there must be one more pair.
 
 A count is different. The amounts of step 30 can grow without end in one pair. So a port can count its meetings for ever, in a fixed number of pairs. What is bounded is how many answers can be forced at one time.
 
-**New expressions can arise from inside.** Let a and b be any inner pair. Everything else can be written as some of a and b, fused with a rest that is silent to both. [`cut_off_a_pair`] So whoever has two pairs or more can be cut into two that are silent to each other. Each is then private to the other. Step 28 went the other way: joined expressions are one.
+**New sides can arise from inside.** Let a and b be any inner pair. Everything else can be written as some of a and b, fused with a rest that is silent to both. [`cut_off_a_pair`] So whoever has two pairs or more can be cut into two that are silent to each other. Each is then private to the other. Step 28 went the other way: joined sides act as one.
 
-**The number of pairs is fixed. The number of expressions is not.** How the pairs are cut into expressions is a matter of who is joined to whom.
+**The number of pairs is fixed. The number of sides is not.** How the pairs are cut into sides is a matter of who is joined to whom.
 
 ## 34. It closes
 
-Start: two things are other. Step 5: that means their order matters. Step 7: that means they are at right angles. Step 12: for a given set of steps, order is the only choice, and it exists exactly where two steps are other. Step 16: entropy is how far a state is other to its own copy. Step 20: the four charges it makes are the four ways two sides can be joined. Step 23: `other` is also how two links make a third. Step 25: the sign of a square is a thing's `change` with itself, and what a side has open is its lean along the axis that only a meeting has. Step 26: one frame serves all states up to four wires, and `change` is what ends it. Step 27: an own question and the meeting question are other, and each opens the other. Step 28: joined sides act as one side. Step 29: two things are other when they share one port, so the pair of step 1 is already two sides at one port. Step 30: the two fields are the two signs of a square, the boundary is equal amounts of both, and what crosses it is `other`. Step 31: asking is meeting, carried all the way. Step 32: a port is otherness itself, so ports are no longer put in. Step 33: the number of pairs is fixed, and expressions are how they are cut. It is one relation all the way.
+Start: two things are other. Step 5: that means their order matters. Step 7: that means they are at right angles. Step 12: for a given set of steps, order is the only choice, and it exists exactly where two steps are other. Step 16: entropy is how far a state is other to its own copy. Step 20: the four charges it makes are the four ways two sides can be joined. Step 23: `other` is also how two links make a third. Step 25: the sign of a square is a thing's `change` with itself, and what a side has open is its lean along the axis that only a meeting has. Step 26: one frame serves all states up to four wires, and `change` is what ends it. Step 27: an own question and the meeting question are other, and each opens the other. Step 28: joined sides act as one side. Step 29: two things are other when they share one port, so the pair of step 1 is already two sides at one port. Step 30: the two fields are the two signs of a square, the boundary is equal amounts of both, and what crosses it is `other`. Step 31: asking is meeting, carried all the way. Step 32: a port is otherness itself, so ports are no longer put in. Step 33: the number of pairs is fixed, and sides are how they are cut. It is one relation all the way.
 
 | | Forced | Balanced |
 |---|---|---|
@@ -846,14 +870,14 @@ In short:
 8. The whole is always on the surface. What a side has open is its lean along the third axis.
 9. One frame can serve all states up to four wires, and no more.
 10. A state is the question it forces. Asking itself cuts the link and opens the meeting. The meeting makes the link and opens the self.
-11. Joined expressions are one expression. Meeting multiplies, leaving divides, and nothing is lost.
+11. Joined sides act as one side. Meeting multiplies, leaving divides, and nothing is lost.
 12. Two can meet directly exactly when they share a port. Ask a line, and partners change.
 13. The only order is each side's own, and who took the shared port first.
 14. A turn is interior, a question is exterior, and a forced answer is on the boundary, where the two fields are equal.
 15. At a shared port, only the difference crosses.
 16. One law: ask c, keep what is silent to c, add c. Meeting at a port without end is the same as asking.
 17. To hold a port is to have something left open. Ports come from otherness, and from nothing else.
-18. The number of pairs never changes. An expression gets a new inner pair only by meeting, and each new answer costs one old one.
+18. The number of pairs never changes. A side gets a new inner pair only by meeting, and each new answer costs one old one.
 
 ## What is put in, and not derived
 
@@ -863,7 +887,7 @@ In short:
 - That an expression has a state, and that the state gives what it puts and how it takes (step 10). This is what an expression is.
 - That the state of several sides is one table of amounts, and that asking keeps the part that fits the reply (steps 19 to 23).
 - That a reply is a fact about the case that holds, and does not alter that case (step 12). Turns do alter it, and they are treated separately.
-- Which charges an expression can ask. That is who the expression is, and step 32 finds its ports from it.
+- Which charges a side can ask. Step 32 finds its ports from it.
 - How many pairs there are. Step 33 shows that this cannot be derived from inside.
 - In steps 19 to 28, that the questions of one side are silent to the questions of the other. Step 29 says when: off the shared port.
 
@@ -872,7 +896,8 @@ In short:
 - Step 31 in Lean for the full table of amounts itself. The law for charges, and the algebra for mixes, are in Lean. That the table follows them is checked by exact count.
 - The two fields for more than one pair at once.
 - The fusion 2-category that the record aims at.
-- What decides how the pairs are cut into expressions (step 33).
+- What decides how the pairs are cut into sides (step 33), and what a side has to do with an expression.
+- The whole text in .obl itself, run through a compiler.
 - Whether b acts on one thing or on all. Both are used here. Step 33 says how they differ, and not when each one happens.
 - The count of ports in step 32 is proved for one port at a time. That the total never depends on the order is checked by count.
 - The turn that stays tied to the spent ports when Y is asked (step 29).
