@@ -383,7 +383,7 @@ The record joins entropy, orthogonality, the cone and the inner product to the j
 
 ## 1.15 Results this document lacked until Dec 24: the meeting, sovereignty, conservation, symmetry and cost (checked)
 
-A sweep on Dec 24 showed that 464 study folders were not cited here at all. An index of them is in progress (`STUDY-INDEX.md`, when done). The two sibling walkthroughs had also gone further. This section adds the results that bear most directly on the test. Items marked "sibling" are agent-written derivations on other branches, not record; I checked their core with my own code.
+A sweep on Dec 24 showed that 464 study folders were not cited here at all. They are now indexed in `STUDY-INDEX.md` (section 1.16). The two sibling walkthroughs had also gone further. This section adds the results that bear most directly on the test. Items marked "sibling" are agent-written derivations on other branches, not record; I checked their core with my own code.
 
 **1. The meeting decides between message and link, and the receiver can act back** (sibling: `obl-20261223/DERIVATION.md` on branch `claude/obl-language-walkthrough`, commit 68f7c39f, step 20). Two sides meet when b becomes other(a,b). If the sender is forced, its answer crosses as a plain message. If it is free, it becomes a shared link instead. And: "**If side 2 is forced on X,** side 2 stays as it was, and side 1 takes the sign." (line 268). "Force decides which one a meeting is." (line 271). Each side's open amount equals the shared link, and asking on one side breaks the link without the other side seeing it. **Mine:** on 500 random cases, each side's gap is $4\,\mathrm{link}^2$, the meeting gives link $=u_0u_1(v_0^2-v_1^2)$, a side forced on X stays unchanged while the other takes its sign, and forgetting the X lean raises the gap by exactly $x^2$ (the sibling's step 17: "**Forgetting is the only step here that opens a state.**", line 195). This is the sharpest form of backreaction in section 1.14: reading through a port can change the reader's own sign without changing the other side.
 
@@ -398,6 +398,58 @@ A sweep on Dec 24 showed that 464 study folders were not cited here at all. An i
 **6. Not yet in this document, and not checked by me** (record or sibling, with their paths in the framework walkthrough, dimensions 16 to 20): sovereignty ("An expression's sovereignty over itself does not give it sovereignty over another expression."), the one-way message condition (zero parity on every rectangular loop), binary gauge and Wilson loops, holonomy $H^2=-I$, the reversible memory rate $\log_2$ of a spectral radius with 32 observable classes, the Fisher metric $1/\delta$, and Wyner cost against execution cost.
 
 **A tension to record.** The language walkthrough says: "**No selector is needed above the expressions.**" (`obl-20261223/DERIVATION.md`, line 134): the state itself says which questions are free steps. This document and the framework walkthrough say the firing is supplied ("What is never forced, at any step, is *that something happens*", `FRAMEWORK.md`, line 763). My reading: both hold. The state fixes which steps are possible and what an expression puts; it does not fix that the expression runs. See Contradictions.
+
+
+## 1.16 What the 464 uncited study folders add (from `STUDY-INDEX.md`)
+
+`STUDY-INDEX.md` holds one checked record per folder. Six readers in this session wrote the records. I then rechecked every quote: 453 match exactly at the stated line, and 11 are in PDF or Word files that the readers checked. What follows are the results that change or sharpen this document. The dates are the folders' own, mostly Dec 12 to 20; many state none.
+
+**The test, said the same way everywhere.** The studies state one test in many forms, and they agree:
+- Plain words: "Take two possible cases. Keep the record fixed. Try to change the answer. If you succeed, you have found the exact reason the record fails. If no admissible pair works, the record suffices." (`3-studies/otherness/foundations-01a289f0/README.md:7`; date unknown).
+- A logic theorem: "There is no pair of realizations agreeing on S and differing on b." (`3-studies/otherness/Obelisk-Logical-Calculus/minimum-recovery/calculus/README.md:11`; date unknown).
+- Linear algebra: "Require a linear record capable of recovering $g(x)$. Its kernel must be contained in $K_g$. Otherwise two inputs with equal records have different answers." (`3-studies/otherness/Otherness-Invariant/README.md:13`; date unknown).
+- The repair is the same test on a longer record: "A decoder on actual records exists iff r(x) = r(y) implies t(x) = t(y) for every x,y in W. A repair f works iff this same implication holds with record (r,f)." (`3-studies/whole-picture-and-reviews/whole-session-01a267b6/SYNTHESIS.md:9`; date unknown).
+- The force statuses and `covers`: "The empty set is infeasible. A singleton forces its value. Both values mean free. An unfinished search gives unknown. covers holds iff no attained fibre is free." (`3-studies/whole-picture-and-reviews/concord-29078/Read.md:11`; 19 December 2026).
+
+**All three repair prices in one place.** "With unrestricted auxiliary labels, count distinct t answers inside each r fibre and take the maximum. Count states only when the target separates them. With a probe menu, every conflicting pair must be separated by at least one selected probe." (`3-studies/whole-picture-and-reviews/whole-map-1220/Map.md:34`; date unknown (mentions December 20)). This is what section 1.6 calls the three measures of minimum repair. The record has them side by side, so they are not a conflict. The same price, measured on real NIST data: "Thus the exact worst-case alphabet is max m and fixed width is ceil(log2(max m)). This requires sender access to the target or a distinguishing source and a shared lookup table." (`3-studies/memory-and-records/nist-recovery/README.md:11`; 18 December 2026). On a network, the fewest sensors: "On any connected network in the model below, put an equality sensor at an edge incident to each cut vertex. An edge can serve both its endpoints. If there are no cut vertices, any one edge suffices. Every omitted cut vertex leaves an exact collision." (`3-studies/exchange-and-witnesses/descent-3e80-ports/Proof.md:5`; date unknown).
+
+**Where the test must be widened.**
+1. *Several acceptable answers.* "A deterministic choice from record r exists exactly when the intersection of A(h) over histories reading r is nonempty." (`3-studies/whole-picture-and-reviews/convergence-29203/Map.md:29`; through 20 December 2026). Agreeing in pairs is not enough: the menus {a,b}, {a,c} and {b,c} overlap in pairs and share no action (the reader's example). This is the cover-versus-partition point of Part 1, as one exact condition.
+2. *One message for several readers.* "A specified finite alphabet suffices exactly when the graph of classes, with an edge for each conflict, can be colored with that many labels." (`3-studies/obl-language/obl-reconciliation-20261220/Release.md:15`; 20 December 2026). The minimum repair is a coloring number, not a fibre count.
+3. *Separable is weaker than decodable.* "For an acquired binary answer, recovery by the complete profile means every pair giving different acquired answers is separable by some future test. This does not guarantee one common single-shot decoder." (`3-studies/exchange-and-witnesses/future-encounter/README.md:9`; date unknown).
+4. *Feasibility is two records meeting.* "Starting from one question, work backward to the least memory it demands. Starting from the interactions, work forward to the finest record a finite reversible machine can sustain. The question is feasible exactly when the second record contains the first." (`3-studies/whole-picture-and-reviews/Grand-Synthesis-01a28995/Synthesis.md:7`; date unknown).
+
+**Reuse and transport force memory.**
+- "Two reusable records share a current observation, one common context sends them to different observations, and every reusable implementation must retain the distinction. The closed-carrier minimum is three records." (`3-studies/memory-and-records/memory-from-composition/README.md:5`; date unknown).
+- "So preserving even one distinction and continuing every turn forces recovery of the entire original state from the reached record." (`3-studies/exchange-and-witnesses/transport-cost/README.md:19`; date unknown).
+- "For a fixed bank of available probes, a record recovers every expression iff it recovers every probe. Necessity follows by choosing input expressions." (`3-studies/exchange-and-witnesses/compose-audit-3e80/Read.md:7`; date unknown).
+- "For fixed starting profile x, the final profile y and the single Boolean m indicating whether any turn fired determine the complete memory transformation." (`3-studies/exchange-and-witnesses/port-holonomy-3e80/Proof.md:20`; date unknown).
+- The least memory for affine updates: "The minimum number of stored bits for affine updates and affine readout is dim V − 1." (`3-studies/computation/pnp-port-reduction/README.md:10`; date unknown).
+
+But compulsory reuse is not unconditional. Three studies refute it, and the readers flag each: "An archive defeats unconditional reuse." (`Otherness-Reuse`), "A single edge suffices to refute compulsory reuse." (`difference-of-differences`), and "So the unconditional claim fails." (`composition-forcing`). The exact paths are in the index.
+
+**Backreaction, more cases** (35 folders are tagged with it in the index).
+- "Adding evidence changes the set of questions that can be answered. A record can satisfy all the original requirements and immediately fail its own test." (`3-studies/exchange-and-witnesses/gamma-witness-01a2913b/Report.md:7`; date unknown).
+- "A contact can alter which later writes are legal, and the resulting differences can determine the minimum operating record." (`3-studies/memory-and-records/endogenous-285a9/Physics.md:3`; date unknown).
+- "A question specifies what must be answerable. A derivation shows how an answer follows. An execution can change which questions are available next." (`3-studies/whole-picture-and-reviews/arc-01a288cc/README.md:5`; 18 December 2026).
+- The menu grows and the old record fails: "With control A, histories AA and BB agree on the total and every even comparison. Their odd answers differ because A stays A while B becomes C. By Obelisk.recovery_iff_constant_on_fibres the old record cannot decode the enlarged task." (`3-studies/computation/odd-routing/README.md:25`; date unknown (cites 18 December 2026)).
+
+These confirm section 1.14, sense 1: the test must include the questions that the record itself makes available.
+
+**Exact one-bit and label counts.** Each of these results gives a precise count:
+- "There are two independent failures of recovery. The first identifies a pair wound twice with a commutator of overlapping pairs. The second identifies the empty braid with a nested commutator. Each failure costs exactly one extra binary coordinate in the problem below." (`3-studies/exchange-and-witnesses/loops-01a2915b/Report.md:5`; date unknown).
+- "For a pre-erasure side label s apply that very theorem to (r,s). An r-fibre with h different targets requires h distinct label values there." (`3-studies/exchange-and-witnesses/SignArrow-3e80/Proof.md:13`; date unknown).
+- "In particular, given g and m, the missing parity function needs zero extra bits in the first case and exactly dim S bits in the second." (`3-studies/whole-picture-and-reviews/synthesis-3e80-ports/Theorems.md:15`; date unknown).
+- "For every fixed positive exchange budget, there are starts where each time separately needs one bit, and any $r$ selected times need exactly $r$ fixed bits." (`3-studies/memory-and-records/persistent-memory/README.md:9`; December 12, 2026).
+- "Every even report needs 64 compulsory labels, at least one more for the largest error, and at least 22 to cover errors in six positions." (`3-studies/exchange-and-witnesses/01a2820c-untracked-v7/record-optimum/README.md:19`; date unknown).
+
+**Corrections the studies make to themselves.** 13 folders are corrections. Four affect claims elsewhere in the record:
+- `minimum-recovery` says its orbit test "fails on the four named distinctions themselves".
+- `charge-bridge-29078` says "This invalidates that example as evidence of a relationship choosing its own test."
+- `cycle-reuse-01a29159` says "An invariant quadratic had been treated as affine."
+- `obl-a1-a2-derivation` proposes changes to decisions 03, 04 and 16 of the Dec 20 language reconciliation.
+
+None of these was rerun by me. The P vs NP cycle folders and several outside-problem folders use very confident wording. Nobody rechecked them.
 
 ---
 
@@ -821,3 +873,8 @@ The two sibling documents were pushed while this one was being written: `framewo
 12. **"Zero `Classical.choice`".** `DICTIONARY.md` opens with "`0` `Classical.choice`". Its own logs show 6, 11 and 18 mentions in `Fundamental.log`, `StandardComplexity.log` and `UnifiedDots.log`, and 0 only in `ForceDictionary.log` (my count). The recovery theorem uses `Classical.choose` in its proof (`Recovery.lean`), and `CANON.md` allows `Classical.choice`. So the headline is true of one file only.
 
 13. **Is a selector needed?** The language walkthrough (sibling, agent-written): "**No selector is needed above the expressions.**" (`obl-20261223/DERIVATION.md`, line 134). The framework walkthrough and section 3 of this document: the firing is supplied. The record itself has both: one continuing actuator needs exactly 29 classes, yet "a larger reversible record cannot choose between allowed actions" (`drive:GAMMA` §4–5). My reading in 1.15: the state fixes what can happen, not that it happens.
+
+14. **Did P vs NP cycle 5 compile?** A Dec 18 audit says cycle 5 "fails to compile" and has no `REPORT.md` (`3-studies/outside-problems/em-audit-2026-12-18/wave2/audit_pnp_cycle3_5.md`, line 21). `3-studies/computation/pnp-cycle5/REPORT.md` exists and reports PASS. Found by the study index; not rerun.
+15. **Is the P vs NP closure complete?** Cycle 17 is titled "Complete Unconditional Closure of `dim(A_lin) = 1`" (`3-studies/computation/pnp-cycle17/REPORT.md`, line 1). The foundations map says of cycles 17 and 18 that an isolation audit "shows the final list theorem does not prove the required circuit implications. The d=1 and d=2 cases also remain distinct." (`3-studies/computation/pnp-foundations-map/README.md`, line 75). Not rerun.
+16. **Is reuse compulsory?** Some studies derive that reuse forces retained memory (`memory-from-composition`, `transport-cost`). Others refute the unconditional form (`Otherness-Reuse`, `difference-of-differences`, `composition-forcing`). Read together, the forcing holds under the stated continuation requirement and fails without it.
+17. **How much does one law carry?** A Dec 18 synthesis says "The assistant had made a unique-other law carry too much of the argument" (`3-studies/whole-picture-and-reviews/grand-synthesis-1218-b/Synthesis.md`, line 24), against the one-law presentations (`3-studies/otherness/one-law 4`).
