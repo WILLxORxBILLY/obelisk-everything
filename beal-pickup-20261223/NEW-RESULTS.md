@@ -964,9 +964,14 @@ the semantics ("no silent rewriting"; "traces are defined on derivations"). Unde
 Billy's F2 reading plus the symmetry premise already in use give not only a first step but
 an unending sequence of steps, ordered by which trace each one needs.
 
+**Decision (Billy, 2026-12-24, in this session): "Adopt reading I".** A performed trace is a
+new item: a derivation, with the profile of the item it equals in meaning, compared through
+that profile. With F2 read as witnessed and the comparison symmetries, every performed step
+now forces a later step, and there is no last step. The register files in the collection are
+not edited; this is recorded here.
+
 **Limits.**
-- It is a reading, like the F2 decision, not a derivation from the comparisons alone. Whether
-  to adopt it is Billy's call.
+- It is a reading, like the F2 decision, not a derivation from the comparisons alone.
 - Under I, the identity of indiscernibles holds for meanings (profiles), not for items: two
   items with one profile differ only by derivation. That is F13's separation; section 10's
   "discernible = changeable" is a statement about meanings.
@@ -992,7 +997,8 @@ an unending sequence of steps, ordered by which trace each one needs.
 9b. Fork and Beal shared one premise: why a step must add a distinction. Derived (10) from
     F22, self-silence and the identity of indiscernibles.
 9c. That a step happens at all: settled by Billy's F2 reading (WHY-A-STEP.md). That a next
-    step happens: forced under reading I of traces (11); the reading is Billy's call.
+    step happens: forced under reading I of traces (11), adopted by Billy on 2026-12-24. Left:
+    a clock (how long a step takes, or any measure on the order of steps).
 10. Lean: none of the written proofs of the record or of this folder was machine-checked.
    The Lean sources of the Beal session are not in this collection. The parity argument
    is a classical kind of argument; I did not check the literature for the statement.
