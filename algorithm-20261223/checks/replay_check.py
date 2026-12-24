@@ -421,4 +421,24 @@ def two_laws(n):
 r14=[two_laws(n) for n in (3,4,5)]
 check(f"only two invariant alternating comparisons on wires, n = 3, 4, 5 endpoints: {[x[1] for x in r14]} forms, equal to silence and shared-incidence parity: {[x[0] for x in r14]}", all(x[0] for x in r14))
 
+# 15. Prime power means (Beal, Dec 21 UI 10:41 to 10:47; recovered passage SRC-da171fc326ab5903-Beal-arc.md, lines 700-712).
+from fractions import Fraction as Fr
+mean=lambda L,k:Fr(sum(x**k for x in L),len(L))
+Aw=[1,2,3,4,5,6,7]; Bw=[1,1,2,2,2,4,4,4,4,4,6,6,6,7,7]
+w_ok=[mean(Aw,k) for k in range(1,6)]==[mean(Bw,k) for k in range(1,6)]==[4,20,112,668,4144] and mean(Aw,6)-mean(Bw,6)==Fr(48,7) and mean(Aw,6)==Fr(184820,7) and mean(Bw,6)==26396
+# bounded search at p=5: integer lists with entries 1..7, a 5-list and an m-list, 0<m<10, 5 does not divide m,
+# with equal power means of degrees 1..4; the theorem says all entries must then be equal.
+def msets(n,vals): return itertools.combinations_with_replacement(vals,n)
+vals=range(1,8); P5={}
+for L in msets(5,vals): P5.setdefault(tuple(mean(L,k) for k in range(1,5)),[]).append(L)
+viol=0; checked=0
+for m in (1,2,3,4,6,7,8,9):
+    for Lm in msets(m,vals):
+        checked+=1; key=tuple(mean(Lm,k) for k in range(1,5))
+        for L5 in P5.get(key,[]):
+            if len(set(L5))>1 or len(set(Lm))>1: viol+=1
+rep10=sum(1 for L in msets(5,range(1,5)) if len(set(L))>1)   # p | m: a doubled 5-list matches every mean
+check(f"prime power means: p=7, m=15 witness has equal means 4,20,112,668,4144 and sixth means 184820/7 vs 26396 (difference 48/7): {w_ok}; p=5 bounded search over {checked} m-lists with entries 1..7: {viol} counterexamples; doubling any of {rep10} nonconstant 5-lists evades it at m=10, as stated",
+      w_ok and viol==0)
+
 print(f"\n{sum(OK)} of {len(OK)} replays pass")

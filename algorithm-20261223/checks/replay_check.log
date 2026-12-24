@@ -17,5 +17,6 @@
 17 PASS wiring: 12 states, 1296 full tables, 81 rules on the eight O/D states; predecessor 64/4, no-undo 256/16, both 16/1; survivor is the cycle O->D'->O'->D->O: True (source: 1,296; 81; 64/4; 256/16; 16/1)
 18 PASS fusion: other surviving decoders 0,0,0; XOR cases 24,72,56, each with a common field u(h) (domains 2x2x2, 2x2x3, 3x2x2)
 19 PASS only two invariant alternating comparisons on wires, n = 3, 4, 5 endpoints: [2, 2, 2] forms, equal to silence and shared-incidence parity: [True, True, True]
+20 PASS prime power means: p=7, m=15 witness has equal means 4,20,112,668,4144 and sixth means 184820/7 vs 26396 (difference 48/7): True; p=5 bounded search over 10977 m-lists with entries 1..7: 0 counterexamples; doubling any of 52 nonconstant 5-lists evades it at m=10, as stated
 
-19 of 19 replays pass
+20 of 20 replays pass
