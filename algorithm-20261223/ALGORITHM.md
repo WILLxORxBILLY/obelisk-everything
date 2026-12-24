@@ -532,6 +532,15 @@ These confirm section 1.14, sense 1: the test must include the questions that th
 
 26. **A sign must be used, not only made** (`3-studies/whole-picture-and-reviews/weave-second-01a28a52`, section 2). On one active triple with signed forms, the order condition leaves 12 free sign bits: 4,096 tables. Exactly 8 satisfy every check $(xy)x=x(yx)$, as stated. So the consistency of reusing a parent forces the second contact to read the sign of the first.
 
+27. **The exact price of sharing six Walsh readings** (`3-studies/computation/hc4-native-repair`). H is the XOR of the monomials 785, 2145, 674, 1290, 1108 and 2188 (`hc4-residual-audit/README.md`). From its full Walsh spectrum:
+   - The 4,096 frequencies give 952 distinct reading columns, all of degree two.
+   - Both stated six-sets separate all 64 labels. Every XOR of the second set (23, 30, 85, 135, 1079, 308) is balanced.
+   - Every column of the restricted family has weight 28 or 36, so six cannot work there; seven suffice.
+   - There are 268 balanced columns, in 16 groups of 16 and 3 of 4, each spanning at most dimension 5.
+   - The cost tables are 6, 9, 48 for the first set and 10, 9, 24, 20 for the second, as stated.
+   - So exactly six readings recover the label, and at most ten single decisions keep the two-reading price.
+   - Not checked: "the unique minimum inside that pool", because the 12-probe pool is not listed.
+
 **Skipped:** `grounding-29199` ("3 of 29 columns"). Its closure circuit is defined in another folder, and the wording is not exact enough to rebuild it without guessing.
 
 **Could not rerun:** `nist-recovery`. Its raw NIST tables are not in the collection; the folder holds only the README and a Lean file.
@@ -542,7 +551,7 @@ These confirm section 1.14, sense 1: the test must include the questions that th
 - `cycle-reuse-01a29159` says "An invariant quadratic had been treated as affine."
 - `obl-a1-a2-derivation` proposes changes to decisions 03, 04 and 16 of the Dec 20 language reconciliation.
 
-Apart from the twenty-six replays above, none of these was rerun by me. The P vs NP cycle folders and several outside-problem folders use very confident wording. Nobody rechecked them.
+Apart from the twenty-seven replays above, none of these was rerun by me. The P vs NP cycle folders and several outside-problem folders use very confident wording. Nobody rechecked them.
 
 ---
 
