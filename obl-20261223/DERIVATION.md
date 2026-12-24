@@ -56,7 +56,7 @@ The charge of the joined step is the same in both orders. Only one sign differs,
 
 Give the swap X and the mark Z whole-number amounts. From step 5, `XZ = -ZX`. [`orders_differ_by_sign`]
 
-- `(xX + zZ)² = x² + z²`. A sum of questions is again a question. [`superposed_question`]
+- `(xX + zZ)² = x² + z²`. A sum of questions is again a question. [`superposed_question`] (These are the questions whose two answers are at right angles. Step 30 has all of them.)
 - Two sums are other exactly when `x·u + z·w = 0`, at right angles. [`right_angles`]
 - Let `E = XZ`. Then `E² = -1`. [`square_is_minus`]
 - Pass Z through `p + qE`. The result is `(p² - q²)Z + 2pq·X`. [`pass_Z`]
@@ -564,6 +564,8 @@ That is the Markovian state of the whole, written short. (`group_checks.py` walk
 
 ## 29. The meeting, from the shared port
 
+A word first. In this step, "port" means an **end** of a line. Step 30 finds the port that lies on the boundary itself. The two are not the same, and step 30 says how they fit.
+
 Start again from ports. A **line** is a pair of ports. An expression holds some ports, and its own lines are the pairs of ports it holds.
 
 **Other and fusion.** Two lines are other exactly when they share one port. Fusion is `other` on the ports: the shared port cancels, and the outer ports stay. `AC + CB = AB`. [`shared_port_is_other`] Lines that share no port are silent. [`no_shared_port_is_silent`]
@@ -588,7 +590,7 @@ So the four charges of step 3 are what one shared port makes of two sides. Steps
 
 **Two kinds of port.** AC and CB are questions, and their fusion AB is a quarter turn (step 7). For that, A and B must be of one kind, and C of the other. A line between unlike ports is a question. A line between like ports is a turn. (`port_checks.py`, every pair of 6 ports.) The turn by a line exchanges its two ports, and does nothing else. So a line always stays a line. [`turn_exchanges`]
 
-The record has two fields and a boundary where they meet. Two kinds of port, with every question going from one kind to the other, look like that. That is my reading, and it is not proved.
+Step 30 shows what the two kinds are: an end of one kind lies in the exterior field, and an end of the other kind lies in the interior field.
 
 **The state is a pairing.** Let all the forced questions be lines. Then every port is in exactly one of them: each port has one partner.
 
@@ -618,9 +620,81 @@ That is the whole law of the step: **ask a line, and partners change.** The fusi
 
 **Sovereign, from ports.** What is private to an expression is what is on ports that no one else holds. What it shows is what it does at a shared port. No rule adds that. It is what "no shared port is silent" says.
 
-## 30. It closes
+## 30. The two fields and the boundary
 
-Start: two things are other. Step 5: that means their order matters. Step 7: that means they are at right angles. Step 12: for a given set of steps, order is the only choice, and it exists exactly where two steps are other. Step 16: entropy is how far a state is other to its own copy. Step 20: the four charges it makes are the four ways two sides can be joined. Step 23: `other` is also how two links make a third. Step 25: the sign of a square is a thing's `change` with itself, and what a side has open is its lean along the axis that only a meeting has. Step 26: one frame serves all states up to four wires, and `change` is what ends it. Step 27: an own question and the meeting question are other, and each opens the other. Step 28: joined sides act as one side. Step 29: two things are other when they share one port, so the pair of step 1 is already two sides at one port. It is one relation all the way.
+Steps 7 and 13 used right angles. That is a measure, and it was put in. Take it out again, and the two fields appear.
+
+**All that one pair can make.** Besides a plain amount, that is `T = xX + zZ + eE`. [`el_is_sum`] Its square is a plain number:
+
+`T² = x² + z² - e²` [`square_is_field`]
+
+The sign of that number has three values, and nothing else is needed to tell them apart.
+
+**Ports.** A **direction** is a pair of amounts, up to size. A **port** of T is a direction that T keeps.
+
+| `T²` | Ports | Field |
+|---|---|---|
+| above 0 | two | **exterior** |
+| 0 | one | **the boundary** |
+| below 0 | none | **interior** |
+
+[`two_ports`, `ports_and_fields`, `interior_no_port`] (`field_checks.py` counts the ports of every element with amounts from -6 to 6.)
+
+- **Exterior: a question.** Its two ports are its yes and its no. T keeps one and turns the sign of the other.
+- **Boundary: one direction.** That is a forced answer.
+- **Interior: a turn.** It keeps no direction, so it has nothing to show. From outside, no port of it can be found.
+
+These are the two fields of the record: the same three cases, with the same count of ports. The point A is where T is nothing at all, so it is in neither field.
+
+**States.** A state with whole t and leans x, z lies in the interior exactly when its gap is above zero, and on the boundary exactly when its gap is zero. [`state_in_field`] **An open state is interior. A forced state is on the boundary. A question is exterior.** The cone of step 13 is this boundary.
+
+**Records.** In step 18 a record has h and r, with `r² - (1 - h)²` equal to what stays hidden. That is never below zero. So a record is never interior. It is a cell of the exterior field, or it is on the boundary `r = 1 - h`, and there it forces the answer everywhere. (For records with some lean, checked in exact fractions on 4,000 random ones.)
+
+**What the boundary is made of.** Take a of X, which is exterior, and c of E, which is interior.
+
+`(aX + cE)² = a² - c²` [`boundary_is_equal_amounts`]
+
+**It is on the boundary exactly when the two amounts are equal.** So the boundary is not a third thing. It is one part of each field, in equal amounts.
+
+- X with E is Z: a line from one field to the other is a **question**. Its two ports are the two equal mixes, `X - E` and `X + E`. The line crosses the boundary two times: once at yes and once at no.
+- X with Z is E: a line that stays among exterior ends is a **turn**. It has no port.
+
+[`line_across_the_fields`] This is why step 29 found two kinds of end, and why every question goes from one kind to the other. When such a line is forced, its two ends act the same on the state. [`forced_line_joins`] **So a state of step 29 is a way to join the two fields, end to end.**
+
+**The bracket.** For two directions p and q, let `[p,q] = p₁q₂ - p₂q₁`. It is zero for p with itself, and it changes sign when they change places. [`bracket_rules`] Counted by two, it is `other` on the charges. [`other_is_bracket`] The two ports of a question are p and q, and its square is `[p,q]²`. So `other`, with amounts and a sign, is what the two fields are made from. No distance and no angle is used.
+
+**Two questions meet.** Let one have ports p, q and the other r, s. Do them in both orders, and take the difference. The field of that is the sign of
+
+`[p,r]·[p,s]·[q,r]·[q,s]` [`meeting_field`]
+
+- **Zero: on the boundary.** This is so exactly when they share a port. [`shared_iff_boundary`]
+- **Below zero: interior.** Their ports lie crosswise. The meeting is a turn. X and Z are such a pair. [`linked_pair`]
+- **Above zero: exterior.** Their ports lie apart.
+
+So X and Z, which began this text, share an end but no port. What they share is interior. Only the first case is a meeting at the boundary.
+
+**What crosses at a shared port.** Let all questions here have one port in common. Then each has one number left, for its other port: a for one side, b for the other. Put the two questions together:
+
+**What comes out is `a - b`, and nothing else.** [`only_the_difference`]
+
+- Add the same amount to both, and nothing changes. What the two hold in common does not show. The meeting by itself tells neither a nor b. [`common_part_is_private`]
+- Meetings at one port add: `(a - b) + (b - c) = a - c`. The one between drops out. [`meetings_add`]
+- Counted by two, the difference is `other(a,b)`. [`difference_is_other`]
+
+**So the first word of .obl is what a port does.** `other` is what crosses when two meet at the boundary.
+
+**Memory, and the arrow.** Repeat the same meeting n times.
+
+- At a port the result is n times the difference. It never comes back to nothing, unless there was no difference. [`never_returns`] Every direction moves, except the port. [`only_the_port_stays`]
+- In the interior, four quarter turns are nothing. It comes back, and it does not count. [`interior_returns`]
+
+So the interior can go around without a trace. The boundary keeps count. There is no clock in this: the count is the number of meetings at that port, and it is in the present state.
+
+**How this fits step 29.** The counting there holds for any lines with two ends: who can meet, and what fusion cancels. The law that partners change is for ends, where the shared end is interior and the meeting is a turn. At a true port of the boundary the law is `a - b`. How both work in one state with many sides is not done here.
+
+## 31. It closes
+
+Start: two things are other. Step 5: that means their order matters. Step 7: that means they are at right angles. Step 12: for a given set of steps, order is the only choice, and it exists exactly where two steps are other. Step 16: entropy is how far a state is other to its own copy. Step 20: the four charges it makes are the four ways two sides can be joined. Step 23: `other` is also how two links make a third. Step 25: the sign of a square is a thing's `change` with itself, and what a side has open is its lean along the axis that only a meeting has. Step 26: one frame serves all states up to four wires, and `change` is what ends it. Step 27: an own question and the meeting question are other, and each opens the other. Step 28: joined sides act as one side. Step 29: two things are other when they share one port, so the pair of step 1 is already two sides at one port. Step 30: the two fields are the two signs of a square, the boundary is equal amounts of both, and what crosses it is `other`. It is one relation all the way.
 
 | | Forced | Balanced |
 |---|---|---|
@@ -648,6 +722,8 @@ In short:
 11. Joined expressions are one expression. Meeting multiplies, leaving divides, and nothing is lost.
 12. Two can meet directly exactly when they share a port. Ask a line, and partners change.
 13. The only order is each side's own, and who took the shared port first.
+14. A turn is interior, a question is exterior, and a forced answer is on the boundary, where the two fields are equal.
+15. At a shared port, only the difference crosses.
 
 ## What is put in, and not derived
 
@@ -663,7 +739,9 @@ In short:
 
 ## Not done here
 
-- The two fields and the boundary between them, as more than a reading (step 29). The two kinds of port are found. That they are the two fields is not shown.
+- One law for many sides that has both the boundary port of step 30 and the ends of step 29.
+- The two fields for more than one pair at once.
+- The fusion 2-category that the record aims at.
 - Where the ports come from, and how an expression comes to hold one.
 - The turn that stays tied to the spent ports when Y is asked (step 29).
 - Port states between two pairings, with amounts in between.

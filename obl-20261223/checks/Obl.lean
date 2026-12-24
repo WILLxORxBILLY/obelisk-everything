@@ -1741,6 +1741,171 @@ theorem two_takes (m : Nat → Nat) (c p q s : Nat) (h1 : m c = p) (h2 : m q = s
 theorem rest_stands_still (m : Nat → Nat) (p q i : Nat) (a : i ≠ p) (b : i ≠ q) (c : i ≠ m p) (d : i ≠ m q) :
     rewire m p q i = m i := by simp [rewire, a, b, c, d]
 
+/-! ## 28. The two fields and the boundary -/
+
+/-- Everything one pair can make besides a plain amount: x of X, z of Z, e of E. -/
+def el (x z e : Int) : M := ⟨z, x - e, x + e, -z⟩
+theorem el_is_sum (x z e : Int) : el x z e = sum 1 (sum x X z Z) e E := by
+  simp [el, sum, X, Z, E, mul]; omega
+/-- The field number. Above zero: the exterior field. Zero: the boundary. Below zero: the interior field. -/
+def fieldOf (x z e : Int) : Int := x*x + z*z - e*e
+/-- **The field number is the square.** -/
+theorem square_is_field (x z e : Int) : mul (el x z e) (el x z e) = sum (fieldOf x z e) one 0 one := by
+  simp [el, mul, sum, one, fieldOf]; refine ⟨?_, ?_, ?_⟩ <;> grind
+
+/-- A direction, and the bracket of two: zero with itself, and turned over when the two change places. -/
+abbrev Dir := Int × Int
+def br (p q : Dir) : Int := p.1*q.2 - p.2*q.1
+def on (m : M) (w : Dir) : Dir := (m.a*w.1 + m.b*w.2, m.c*w.1 + m.d*w.2)
+theorem bracket_rules (p q : Dir) : br p p = 0 ∧ br q p = -(br p q) := by
+  constructor <;> simp [br] <;> grind
+/-- `other` on charges is the bracket, counted by two. -/
+theorem other_is_bracket (u v : C) :
+    B u v = decide ((br (bit u.1, bit u.2) (bit v.1, bit v.2)) % 2 ≠ 0) := by
+  obtain ⟨a, b⟩ := u; obtain ⟨c, d⟩ := v; revert a b c d; decide
+/-- A port of m is a direction that m keeps. -/
+def IsPort (m : M) (w : Dir) : Prop := w ≠ (0, 0) ∧ br w (on m w) = 0
+
+/-- **The interior field has no port.** -/
+theorem interior_no_port (x z e : Int) (h : fieldOf x z e < 0) (w : Dir) : ¬ IsPort (el x z e) w := by
+  obtain ⟨u, v⟩ := w
+  rintro ⟨n, k⟩
+  have f : (x+e)*(u*u) - 2*(z*(u*v)) - (x-e)*(v*v) = 0 := by
+    have : br (u, v) (on (el x z e) (u, v)) = (x+e)*(u*u) - 2*(z*(u*v)) - (x-e)*(v*v) := by
+      simp [br, on, el]; grind
+    rw [← this]; exact k
+  have g : ((x+e)*u - z*v)*((x+e)*u - z*v) = fieldOf x z e * (v*v) := by simp only [fieldOf]; grind
+  have v0 : v = 0 := by
+    apply Classical.byContradiction; intro nv
+    have p : 0 < v*v := by
+      rcases Int.lt_or_gt_of_ne nv with k | k
+      · exact Int.mul_pos_of_neg_of_neg k k
+      · exact Int.mul_pos k k
+    have := Int.mul_neg_of_neg_of_pos h p
+    have := sq_nonneg ((x+e)*u - z*v); omega
+  subst v0
+  have a0 : x + e ≠ 0 := by
+    intro a; have : e = -x := by omega
+    subst this; have := sq_nonneg z; simp only [fieldOf, Int.neg_mul_neg] at h; omega
+  have : (x+e)*(u*u) = 0 := by simpa using f
+  rcases Int.mul_eq_zero.mp this with q | q
+  · exact a0 q
+  · apply n; rcases Int.mul_eq_zero.mp q with q | q <;> simp [q]
+
+/-- The question with the two ports p and q. No right angle is asked for. -/
+def quest (p q : Dir) : M := ⟨-(p.1*q.2 + p.2*q.1), 2*(p.1*q.1), -(2*(p.2*q.2)), p.1*q.2 + p.2*q.1⟩
+/-- It keeps p and q, one with each sign: yes and no. Its square is the bracket squared. -/
+theorem two_ports (p q : Dir) :
+    on (quest p q) p = (-(br p q) * p.1, -(br p q) * p.2) ∧
+    on (quest p q) q = (br p q * q.1, br p q * q.2) ∧
+    mul (quest p q) (quest p q) = sum (br p q * br p q) one 0 one := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [on, quest, br, mul, sum, one] <;> grind
+/-- **Two ports are in the exterior field when they differ, and on the boundary when they are one.** Never
+in the interior. -/
+theorem ports_and_fields (p q : Dir) : 0 ≤ br p q * br p q ∧ (br p q * br p q = 0 ↔ br p q = 0) := by
+  refine ⟨sq_nonneg _, fun h => ?_, fun h => by rw [h]; rfl⟩
+  rcases Int.mul_eq_zero.mp h with h | h <;> exact h
+
+/-- **The boundary is one part of each field, in equal amounts.** X is exterior and E is interior. -/
+theorem boundary_is_equal_amounts (a c : Int) :
+    mul (sum a X c E) (sum a X c E) = sum (a*a - c*c) one 0 one := by
+  simp [mul, sum, X, E, Z, one]; grind
+/-- **The line between the two fields is a question, and its two ports are the two equal mixes.** X with E
+is Z. `X - E` gives only the direction is, and `X + E` gives only isn't. X with Z, both exterior, is E,
+which has no port. -/
+theorem line_across_the_fields : mul X E = Z ∧ mul X Z = E ∧
+    (∀ w, on (sum 1 X (-1) E) w = (2*w.2, 0)) ∧ (∀ w, on (sum 1 X 1 E) w = (0, 2*w.1)) ∧
+    (∀ u, on Z (u, 0) = (u, 0)) ∧ (∀ v, on Z (0, v) = (0, -v)) := by
+  refine ⟨by decide, by decide, ?_, ?_, ?_, ?_⟩ <;> intro w <;> simp [on, sum, X, E, Z, mul] <;> omega
+
+/-- **Open states are interior, and forced states are on the boundary.** Take a state, and put E after it. -/
+theorem state_in_field (s : St) :
+    mul (sum s.t one 1 (sum s.x X s.z Z)) E = el (-s.z) s.x s.t ∧ fieldOf (-s.z) s.x s.t = -s.gap := by
+  constructor
+  · simp [mul, sum, one, X, Z, E, el]; omega
+  · simp [fieldOf, St.gap]; grind
+
+/-- If the line PQ is forced on f, then Q and P do the same to f. So their difference, one end from each
+field, gives nothing: the state is where the two fields are joined. -/
+theorem forced_line_joins {A : Type} (P Q : (A → Int) → A → Int) (f : A → Int) (hP : ∀ g, P (P g) = g) :
+    P (Q f) = f ↔ Q f = P f := by
+  constructor
+  · intro h; have := congrArg P h; rwa [hP] at this
+  · intro h; rw [h, hP]
+
+/-! ### Two questions, and the field of their meeting -/
+def cross (m k : M) : M := sum 1 (mul m k) (-1) (mul k m)
+/-- The field number of the meeting of two questions, from the brackets of their ports. -/
+theorem meeting_field (p q r s : Dir) :
+    mul (cross (quest p q) (quest r s)) (cross (quest p q) (quest r s)) =
+      sum (16 * ((br p r * br p s) * (br q r * br q s))) one 0 one := by
+  obtain ⟨p1, p2⟩ := p; obtain ⟨q1, q2⟩ := q; obtain ⟨r1, r2⟩ := r; obtain ⟨s1, s2⟩ := s
+  simp only [mul, cross, quest, sum, one, br, M.mk.injEq]; refine ⟨?_, ?_, ?_, ?_⟩ <;> grind
+/-- **The meeting is on the boundary exactly when the two share a port.** -/
+theorem shared_iff_boundary (p q r s : Dir) :
+    16 * ((br p r * br p s) * (br q r * br q s)) = 0 ↔
+      br p r = 0 ∨ br p s = 0 ∨ br q r = 0 ∨ br q s = 0 := by
+  constructor
+  · intro h
+    have h := (Int.mul_eq_zero.mp h).resolve_left (by decide)
+    rcases Int.mul_eq_zero.mp h with h | h <;> rcases Int.mul_eq_zero.mp h with h | h <;> simp [h]
+  · rintro (h | h | h | h) <;> simp [h]
+/-- X and Z have four different ports, and their meeting is interior: a turn. -/
+theorem linked_pair : cross X Z = sum 2 E 0 one ∧ quest (1,0) (0,1) = sum (-1) Z 0 one ∧
+    quest (1,1) (1,-1) = sum 2 X 0 one ∧
+    (br (1,0) (1,1) * br (1,0) (1,-1)) * (br (0,1) (1,1) * br (0,1) (1,-1)) = -1 := by decide
+
+/-! ### Meeting at a port -/
+/-- Every question that has the port (1,0), with the other port at (a,1). -/
+def at_port (a : Int) : M := ⟨1, -(2*a), 0, -1⟩
+theorem at_port_ports (a : Int) : mul (at_port a) (at_port a) = one ∧ on (at_port a) (1,0) = (1,0) ∧
+    on (at_port a) (a,1) = (-a, -1) := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [at_port, mul, one, on] <;> omega
+/-- What one meeting leaves: a shift along the boundary at that port. -/
+def shift (d : Int) : M := ⟨1, 2*d, 0, 1⟩
+/-- **Only the difference crosses.** -/
+theorem only_the_difference (a b : Int) : mul (at_port a) (at_port b) = shift (a - b) := by
+  simp [at_port, mul, shift]; omega
+/-- So what both hold in common never shows. -/
+theorem common_part_is_private (a b k : Int) :
+    mul (at_port (a+k)) (at_port (b+k)) = mul (at_port a) (at_port b) := by
+  rw [only_the_difference, only_the_difference]; congr 1; omega
+/-- Meetings at one port add up, and do not depend on who was between. -/
+theorem meetings_add (a b c d e : Int) : mul (shift d) (shift e) = shift (d + e) ∧
+    mul (mul (at_port a) (at_port b)) (mul (at_port b) (at_port c)) = mul (at_port a) (at_port c) := by
+  have k : ∀ d e, mul (shift d) (shift e) = shift (d+e) := by intro d e; simp [shift, mul]; omega
+  refine ⟨k d e, ?_⟩
+  rw [only_the_difference, only_the_difference, only_the_difference, k]; congr 1; omega
+/-- **It never comes back.** Repeat the same meeting n times: the shift is n times as big. -/
+def again (m : M) : Nat → M | 0 => one | n+1 => mul (again m n) m
+theorem never_returns (d : Int) (hd : d ≠ 0) (n : Nat) : again (shift d) n = shift (n*d) ∧
+    (again (shift d) n = one → n = 0) := by
+  have k : ∀ n : Nat, again (shift d) n = shift (n*d) := by
+    intro n; induction n with
+    | zero => simp [again, shift, one]
+    | succ n ih => rw [again, ih, (meetings_add 0 0 0 (n*d) d).1]; congr 1; push_cast; grind
+  refine ⟨k n, fun h => ?_⟩
+  rw [k n] at h
+  have e : 2*((n:Int)*d) = 0 := congrArg M.b h
+  have e : (n:Int)*d = 0 := by omega
+  rcases Int.mul_eq_zero.mp e with h | h
+  · omega
+  · exact absurd h hd
+/-- A meeting in the interior does come back: four quarter turns are nothing. -/
+theorem interior_returns : again (mul X Z) 4 = one := by decide
+/-- At a port, the only direction a real meeting keeps is the port itself. -/
+theorem only_the_port_stays (d : Int) (hd : d ≠ 0) (w : Dir) : br w (on (shift d) w) = 0 ↔ w.2 = 0 := by
+  obtain ⟨u, v⟩ := w
+  have : br (u, v) (on (shift d) (u, v)) = -(2*d)*(v*v) := by simp [br, on, shift]; grind
+  rw [this]; constructor
+  · intro h; rcases Int.mul_eq_zero.mp h with h | h
+    · omega
+    · rcases Int.mul_eq_zero.mp h with h | h <;> exact h
+  · intro h; simp only at h; subst h; simp
+/-- Counted by two, the difference is `other`. -/
+theorem difference_is_other (a b : Bool) : decide ((bit a - bit b) % 2 ≠ 0) = (a ^^ b) := by
+  cases a <;> cases b <;> decide
+
 end Obl
 
 #print axioms Obl.Query.deterministic
@@ -1912,3 +2077,25 @@ end Obl
 #print axioms Obl.stays_apart
 #print axioms Obl.two_takes
 #print axioms Obl.rest_stands_still
+#print axioms Obl.el_is_sum
+#print axioms Obl.square_is_field
+#print axioms Obl.bracket_rules
+#print axioms Obl.other_is_bracket
+#print axioms Obl.interior_no_port
+#print axioms Obl.two_ports
+#print axioms Obl.ports_and_fields
+#print axioms Obl.boundary_is_equal_amounts
+#print axioms Obl.line_across_the_fields
+#print axioms Obl.state_in_field
+#print axioms Obl.forced_line_joins
+#print axioms Obl.meeting_field
+#print axioms Obl.shared_iff_boundary
+#print axioms Obl.linked_pair
+#print axioms Obl.at_port_ports
+#print axioms Obl.only_the_difference
+#print axioms Obl.common_part_is_private
+#print axioms Obl.meetings_add
+#print axioms Obl.never_returns
+#print axioms Obl.interior_returns
+#print axioms Obl.only_the_port_stays
+#print axioms Obl.difference_is_other
