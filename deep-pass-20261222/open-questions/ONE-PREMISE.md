@@ -82,3 +82,15 @@ So among these laws, only the fair one is the same when compared with itself.
 - The general proof is written; only the recursive family is Lean-checked.
 - Full support and a finite record are conditions beyond identity plus change.
 - The Born-rule routes (calibration, the tie requirement) rest on their own premises and are not tied here.
+
+### Correction to round 3: where the pairs come from (Billy's question)
+
+Billy asked how these pairs happen in a Markov system whose only updates are at the fusion boundary ports. The source answers.
+
+- **A return is one port excursion.** "A is a direct unchanged return and B is a change to a triangle followed by a compulsory change back to a path." (Q255). Each return ends at the same graph.
+- **The port's own memory of one return is one bit.** "For fixed starting profile x, the final profile y and the single Boolean m indicating whether any turn fired determine the complete memory transformation." (Q257). A return ends where it began, so what the port keeps of it is only m: did a turn fire (B) or not (A).
+- **The pairing is not made by the ports.** "The phase, the grouping and the convention for reporting order are supplied." (Q256).
+
+To pair, a reader needs two things beyond the port's one bit: a slot holding the first return of a pair, and a phase bit saying first or second. The combined state is still Markov, but those two parts belong to the reader, not to the port dynamics. Reading consecutive pairs from a different boundary, or overlapping them, is a different comparator with a different law.
+
+So round 3 holds in a narrower form. Identity read as self-comparison means: the return law is unchanged when read by this supplied pair comparator. The port dynamics does not perform that comparison by itself. My reading: what the comparator does is report only changes (AB or BA) and stay silent on repeats (AA, BB), the same split as identity and continuation. But the alignment of the pairs is an added phase, not a consequence of port-only updating.
