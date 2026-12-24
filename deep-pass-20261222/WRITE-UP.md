@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 30, 2026-12-24. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 31, 2026-12-24. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
 0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28, 02:52 and 03:49 UTC and ten more from 18:19 to 21:15 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 21, 00:40 to about 13:49 UTC (9:40 PM to 10:49 AM phone time). They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
@@ -197,6 +197,17 @@ So the record and the answer are other (their order matters) exactly when the re
 **One reading of all five (mine).** Two replies whose order matters give a signed product. That product is a quarter turn. A quarter turn is orthogonality made into a step, and doing it twice gives "not". Watching only part of it makes information leave and come back, which is entropy before any law of weights. So what memory must keep is the phase of the turn (which of the four states), not only the visible bit.
 
 **The constant 1 lives at the zero record.** The register disagrees with itself on whether 1 is free (C1 in the framework walkthrough). F17 says what is at stake: "the queries lost are exactly those yielding 1 where every s ∈ S yields 0 (cell 5)" (Q233). Checked here on 400 random draws: with 1, derivation reaches every forced question; without it, it falls short exactly when some case reads 0 on every kept question, and only questions that say 1 there are lost. That rule predicts a shortfall in about 314 of 400 draws of the register's kind (about ±8); the register reports 324 on its own draw. My reading: without 1, everything derived says 0 where every kept question says 0, as a linear map keeps the origin in place; the constant is what lets a question leave that point. The cone study puts the zero record at the apex (Q192). So the dispute about the constant is a dispute about whether "nothing kept" is a special place.
+
+## One premise: an expression continues as itself (Dec 24)
+
+The record derives the crossing from three conditions: "Require a repeated question to remain itself, reversibility in y at each x, and some change to a partner. Then necessarily" (Q244). Take only the first and the last as what it means to be an expression: identity (a repeated question remains itself) and continuation (change never stops; the .obl dictionary's "There Is Only State (`>= 2` Distinct Boundary Ends, Zero Idle State)", Q246). Checked here by brute force in the overnight Beal model, with reachability, reversibility and minimum memory not assumed (`tools/one_premise_check.py`, 7 of 7):
+
+- One reading cannot carry an expression. With two readings exactly one rule of 16 survives: (a, b) → (b, not a), the quarter turn.
+- Its states form one cycle through all four pairs. Reachability and reversibility come out of the premise; they are not put in.
+- State is "The state is the equivalence class of traces with identical observable futures:" (Q245); the shown word 0011… has four such classes, so no minimum-memory principle has to be chosen.
+- The only law that stays the same from step to step gives each pair 1/4. One reading then leaves the next evenly split (where the quarter turn lives, Q234); two readings force it.
+
+Not closed: with a record of three readings, 12 rules survive, so the smallest record that can carry an expression is doing work. Continuation is part of the premise, so occurrence is assumed, not derived; the countermodels against bare occurrence stand. The handoff, 29-class and general-weight routes are not yet tied to the premise. Details: `open-questions/ONE-PREMISE.md`.
 
 ## The "supplied" items, searched (Dec 24)
 
@@ -578,6 +589,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
+
+**Version 31.** Adds "One premise": identity plus continuation force the quarter turn, reachability and reversibility in the overnight model; checked (Q244 to Q246).
 
 **Version 30.** Adds "The supplied items, searched": 110 checked findings on which question, which step, weights, the zero record, reachability and enactment (`open-questions/`).
 
@@ -1086,6 +1099,9 @@ The full quotes are in `claims/WRITE-UP.jsonl`. Files that start with `drive:` a
 | Q241 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/exchange-and-witnesses/exponential-29199/Read.md` | 55 |
 | Q242 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/exchange-and-witnesses/exponential-29199/Read.md` | 31 |
 | Q243 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/exchange-and-witnesses/exponential-29199/Read.md` | 67 |
+| Q244 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/otherness/gamma-logic-01a2913b/Report.md` | 56 |
+| Q245 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F22/text.md` | 2 |
+| Q246 | by 2026-12-20 | `1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/README.md` | 7 |
 
 ### Findings used above
 

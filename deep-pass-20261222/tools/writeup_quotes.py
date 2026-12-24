@@ -248,6 +248,9 @@ Q=[
 (241, 'entropy', 'Exponentially many differences, small entropy.', 'the count is 2^a + 2^b − 1 while all 2^(a+b) differences occur including zero. Under fair independent activation H = b + a·2^(−b).', '3-studies/exchange-and-witnesses/exponential-29199/Read.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
 (242, 'entropy', 'One sum gives every entropy.', "Define Z(q) = Σ_J 2^(−q c(J)). It equals Tr ρ^q for the diagonal law of J. Consequently support entropy is log₂ Z(0), Shannon is −(log₂ Z)'(1), collision is −log₂ Z(2), Rényi is log₂ Z(q)/(1−q)", '3-studies/exchange-and-witnesses/exponential-29199/Read.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
 (243, 'entropy', 'Entropy near log2 m.', 'In particular choosing b = ceil(log₂ m) for m ≥ 2 gives H ≤ ceil(log₂ m)+1 in the complete two-level example.', '3-studies/exchange-and-witnesses/exponential-29199/Read.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
+(244, 'logic', 'The crossing from identity, reversibility and change.', 'Require a repeated question to remain itself, reversibility in y at each x, and some change to a partner. Then necessarily', '3-studies/otherness/gamma-logic-01a2913b/Report.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
+(245, 'memory', 'State is future-equivalence.', 'The state is the equivalence class of traces with identical observable futures:', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F22/text.md', 'by 2026-12-18'),
+(246, 'language', 'No idle state.', 'There Is Only State (`>= 2` Distinct Boundary Ends, Zero Idle State)', '1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/README.md', 'by 2026-12-20'),
 ]
 ws=lambda t: re.sub(r'\s+',' ',t).strip()
 out=open('deep-pass-20261222/claims/WRITE-UP.jsonl','w')
