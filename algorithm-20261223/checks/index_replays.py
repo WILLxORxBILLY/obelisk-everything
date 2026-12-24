@@ -802,3 +802,40 @@ fut={p:tuple(e[p|q] for q in pats) for p in pats}
 m=len(set(fut.values()))
 print("selections needing 16:",count,"(source 219,012) | minimal group patterns:",len(minimal),"(17) | minimal selections by size:",dict(sorted(sizes.items())),"total",sum(sizes.values()),"(85: 7, 3, 42, 33)")
 print("future classes on groups:",m,"| with the 8 required lines: 256 x",m,"=",256*m,"states ->",math.ceil(math.log2(256*m)),"bits (source 15)")
+print("== 21. Inevitability: the Boolean gadget and B_n = (3^n+3)/6 (3-studies/otherness/inevitability/boundary.md). The full realization of every table is not checked.")
+import itertools
+pal=(0,1,2)
+surv=sorted({(x,y) for x in range(3) for y in range(3) if y!=2
+             for n1 in range(3) for n2 in range(3) if n1 not in (x,y,2) and n2 not in (x,y,1)})
+perms=list(itertools.permutations(range(3)))
+def orbits(n): return len({min(tuple(p[c] for c in t) for p in perms) for t in itertools.product(range(3),repeat=n)})
+ok=all(orbits(n)==(3**n+3)//6 for n in range(1,8))
+print("gadget survivors (x,y):",surv,"(source (0,0),(1,1),(2,1)) | orbits = (3^n+3)/6 for n=1..7:",ok,"| n=10:",(3**10+3)//6)
+print("== 22. Four-Name Theorem (3-studies/exchange-and-witnesses/witness-composition/REPORT.md)")
+import itertools
+def rankF2(rows):
+    rows=list(rows); r=0
+    for bit in range(len(rows)):
+        piv=next((i for i in range(r,len(rows)) if rows[i]>>bit&1),None)
+        if piv is None: continue
+        rows[r],rows[piv]=rows[piv],rows[r]
+        for i in range(len(rows)):
+            if i!=r and rows[i]>>bit&1: rows[i]^=rows[r]
+        r+=1
+    return r
+ok=True; cases=0
+for n in range(2,7):
+    E=list(itertools.combinations(range(n),2))
+    for m in range(1,2**len(E)):
+        D=[[0]*n for _ in range(n)]
+        for i,(a,b) in enumerate(E):
+            if m>>i&1: D[a][b]=D[b][a]=1
+        rk=rankF2([sum(D[i][j]<<j for j in range(n)) for i in range(n)])
+        for d,p in E:
+            if not D[d][p]: continue
+            cases+=1
+            others=[x for x in range(n) if x not in (d,p)]
+            test=any((D[x][y]^(D[x][d]&D[p][y])^(D[x][p]&D[d][y]))==1 for x in others for y in others if x!=y)
+            ok&= (rk>=4)==test
+kb=all(rankF2([sum((1 if (i<a)!=(j<a) else 0)<<j for j in range(a+b)) for i in range(a+b)])==2 for a in range(1,6) for b in range(1,6))
+print("Four-Name test agrees with rank >= 4 on",cases,"(graph, positive edge) cases up to 6 names:",ok,"| complete bipartite graphs have rank 2:",kb)

@@ -507,6 +507,12 @@ These confirm section 1.14, sense 1: the test must include the questions that th
    - A record predicting the cost after every future addition needs $256\times101=25{,}856$ states, which is exactly 15 bits.
    - This checks the rule against its stated counts. It does not check β itself, which needs the underlying quantum calculation.
 
+21. **Inevitability** (`3-studies/otherness/inevitability`, Dec 11). The stated gadget leaves exactly the pairs (0,0), (1,1) and (2,1). The orbit count $B_n=(3^n+3)/6$ holds for n = 1 to 7, and is 9,842 at n = 10. So an exact record of how n named inputs can respond may need 9,842 bits for ten inputs. Not checked: the full construction realizing every invariant table, whose clause gadget is defined in another file.
+22. **The Four-Name Theorem** (`3-studies/exchange-and-witnesses/witness-composition`).
+   - A first extra independent pair exists exactly when some two further names give an odd number of positive perfect matchings.
+   - This agrees with the F₂ rank test in all 251,085 (graph, positive edge) cases up to 6 names.
+   - Complete bipartite graphs have rank 2.
+
 **Skipped:** `grounding-29199` ("3 of 29 columns"). Its closure circuit is defined in another folder, and the wording is not exact enough to rebuild it without guessing.
 
 **Could not rerun:** `nist-recovery`. Its raw NIST tables are not in the collection; the folder holds only the README and a Lean file.
@@ -517,7 +523,7 @@ These confirm section 1.14, sense 1: the test must include the questions that th
 - `cycle-reuse-01a29159` says "An invariant quadratic had been treated as affine."
 - `obl-a1-a2-derivation` proposes changes to decisions 03, 04 and 16 of the Dec 20 language reconciliation.
 
-Apart from the twenty replays above, none of these was rerun by me. The P vs NP cycle folders and several outside-problem folders use very confident wording. Nobody rechecked them.
+Apart from the twenty-two replays above, none of these was rerun by me. The P vs NP cycle folders and several outside-problem folders use very confident wording. Nobody rechecked them.
 
 ---
 
