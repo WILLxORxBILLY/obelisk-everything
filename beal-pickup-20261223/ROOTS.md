@@ -41,6 +41,9 @@ All of them hold under `rooted/obl_native.py` (`rooted/native.out`).
 | Section 10, claim 3: a profile silent to all is indiscernible from neither, and no turn moves it; a profile with a positive partner is moved, and the move is seen | `rooted/Silent.obl` (8/8) | F2, F8, F18; boundary of reducibility (K_g of the comparison response is the radical) |
 | Section 11: the trace `turn(a,b)` has the profile of c, and no comparison tells the two apart, before or after a later turn | `rooted/Trace.obl` (6/6) | F2, F8, F13, F18 |
 | The central invariant: `T_a T_x = T_{T_a x} T_a` on every probe for a positive pair; the other order fails | `rooted/Crossing.obl` (14/14) | F18, F19 |
+| 8d: of the non-constant readings of period at most 4, only 0011 leaves the next reading free at each value and is covered by one added reading | `rooted/Reading_*.obl` (6 programs, 18/18) | F15, F16 |
+| The order of every word of one to three turns (21 types): only the four with independent, connected actors have order 4; all others have order 1, 2, 3 or 6 | `rooted/Orders.obl` (149/149) | F8, F18, F20 |
+| Each of those four types makes 0011 and meets the 8d judgments | `rooted/Witness_*.obl` (4 programs, 16/16) | F8, F15, F16, F18 |
 
 What these show beyond the earlier Python checks:
 - **Reading I was already in the register.** Invariant 13 says equal behaviour cannot merge
@@ -52,6 +55,16 @@ What these show beyond the earlier Python checks:
 - **The crossing puts the trace to work.** The right side of the central invariant uses
   `turn(a,x)`, the trace of performing a against x, as an actor. Continuation (section 11) is
   the crossing read with invariant 13: the moved factor is a new participant.
+- **The B14 chain is native end to end.** F16 fibre by fibre plus one added reading leaves only
+  0011 (`Reading_*`). 0011 has period 4. An orbit's period divides the word's order, and only
+  independent, connected three-turn words have order 4 (`Orders`). Each of them makes 0011
+  (`Witness_*`). So the least turns (three), connectedness and the quarter turn follow. Three
+  steps are argued in prose, not in .obl:
+  - a reading fixed by its last two values has at most four states, so its period is at most 4;
+  - an orbit's period divides the order of the word;
+  - the 21 representatives stand for every word of at most three turns, in every dimension. This
+    rests on Witt's theorem and on the span argument of section 8; the representatives are in
+    GF(2)^6.
 - **"A step adds a distinction" is the boundary of reducibility.**
   - A difference in K_g changes no response, and the optimal record (the coset record) erases it.
   - A step whose displacement lies in K_g is erased with it. That is section 10, claim 1, read
@@ -62,7 +75,7 @@ What these show beyond the earlier Python checks:
 
 | Section | Rests on | Supplied, not derived |
 |---|---|---|
-| 8b to 8d persistence, balance, connectedness | F15, F16, F18, F20 | step 5 read as "least turns" and "least window"; the 18 December algorithm is in a NOT-AUTHORITATIVE folder |
+| 8b, 8c (balance and persistence at three turns; four-turn table) | F15, F16, F18, F20 | step 5 read as "least turns" and "least window"; the 18 December algorithm is in a NOT-AUTHORITATIVE folder. 8d now has native programs (above), with the same reading of step 5. |
 | 9b unique least move | F15, F18 | a cost model (F12's C) counting turns |
 | 10 claim 1 | F21, F22 | none beyond F22's equivalence |
 | 11 stopped-world test | F2 (as witnessed), F13, F18, F21 | the comparison symmetries as a premise on what is performed (from WHY-A-STEP.md) |

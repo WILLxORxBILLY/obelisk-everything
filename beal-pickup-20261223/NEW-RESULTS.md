@@ -993,6 +993,11 @@ F21's trace, give section 11's reading. The central invariant (F19 crossing) use
 response sees (in K_g) is erased by the optimal record (`Otherness-Invariant`); for the
 comparison response that set is the radical (`rooted/Silent.obl`).
 
+**The B14 chain (8 to 8d) is native.** Only 0011 meets F16 fibre by fibre with one added
+reading (`rooted/Reading_*.obl`). Of the 21 word types of at most three turns, only the four
+with independent, connected actors have order 4 (`rooted/Orders.obl`, 149 judgments), and
+each makes 0011 (`rooted/Witness_*.obl`).
+
 `ROOTS.md` lists, for every section, what it rests on and what it supplies. Sections 1 to 7
 are mathematics on top of the frame, with supplied structure (a measure, a moment record,
 amplitudes); they are not consequences of the primitives.
