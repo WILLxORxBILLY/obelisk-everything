@@ -1,0 +1,17 @@
+N = 4
+PASS  1 the turned target is other to its former self exactly by the comparison: B(T_a x, x) = B(a, x)
+PASS  2 a probe p sees the change exactly when it is other to the actor: B(p, T_a x) - B(p, x) = B(a, x) B(p, a)
+PASS  3 nothing witnesses itself: T_a(a) = a
+PASS  4 a positive comparison always has a viewer: if B(a,x) = 1 some probe sees the change
+PASS  5 the turn undoes itself: T_a(T_a x) = x, so "turned and turned back" ends where "frozen" ends
+PASS  6 final state y: "fired" and "frozen" histories both end at y exactly when B(a, y) = 1 (2 of 4 states for every a)
+PASS  7 the pair (final state, fired bit) fixes the history: before-state and whether it fired
+N = 16
+PASS  1 the turned target is other to its former self exactly by the comparison: B(T_a x, x) = B(a, x)
+PASS  2 a probe p sees the change exactly when it is other to the actor: B(p, T_a x) - B(p, x) = B(a, x) B(p, a)
+PASS  3 nothing witnesses itself: T_a(a) = a
+PASS  4 a positive comparison always has a viewer: if B(a,x) = 1 some probe sees the change
+PASS  5 the turn undoes itself: T_a(T_a x) = x, so "turned and turned back" ends where "frozen" ends
+PASS  6 final state y: "fired" and "frozen" histories both end at y exactly when B(a, y) = 1 (8 of 16 states for every a)
+PASS  7 the pair (final state, fired bit) fixes the history: before-state and whether it fired
+ALL PASS

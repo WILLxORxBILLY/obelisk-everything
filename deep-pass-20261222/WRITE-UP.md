@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 37, 2026-12-24. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 38, 2026-12-24. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
 0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28, 02:52 and 03:49 UTC and ten more from 18:19 to 21:15 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 21, 00:40 to about 13:49 UTC (9:40 PM to 10:49 AM phone time). They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
@@ -214,6 +214,10 @@ Nothing static forces a step: "Even a unique allowed act can be left unperformed
 F2's one existential condition, "At least one distinction exists" (Q275), holds in the frozen world when read statically. Read as performed (a distinction has been witnessed), it fails there and only there; with the comparison symmetries every positive comparison is then performed, one orbit (checked, `tools/step_check.py`; Q284). My position: that reading is the smallest change that makes a step happen. It adds no reader, measure, record size or duty, but it is a decision, not a derivation, and it says nothing about a next step. Details and the other routes: `open-questions/WHY-A-STEP.md`.
 
 **Decision (Billy, Dec 24, in chat): "Adopt that reading".** F2 is now read as "a distinction has been witnessed". So at least one step has happened, and in a finite space with its symmetries every positive comparison is performed, then nothing more. Further steps are forced only if each performed trace becomes a new item, as F21 says ("The trace now defines a query.", Q289), with positive comparisons in the already-performed family. That is the next test (`open-questions/WHY-A-STEP.md`, section 7).
+
+## How a witness happens (Dec 24)
+
+F15 already calls a separating pair a witness (Q290). From the turn T_a(x) = x + B(a,x)·a (F18), two identities follow from bilinearity and self-silence; I checked both exhaustively (`tools/witness_check.py`) and did not find them stated in the collection. First, B(T_a x, x) = B(a, x): the turned target is other to its former self by exactly the comparison bit. Second, a probe p sees the change by B(a,x)·B(p,a): the viewer must be other to the actor. Because the turn undoes itself (Q293), a final state cannot tell "fired" from "frozen": both end at y exactly when B(a,y) = 1, half of all states. So a witness is the turn plus one bit kept outside the reversible state; with it, every history is told apart. That is the record step F18 says is still missing (Q291, Q292). My reading: under the adopted F2, the first witness is also the first irreversible record, and occurrence and memory start together. Details: `open-questions/HOW-A-WITNESS-HAPPENS.md`.
 
 ## The "supplied" items, searched (Dec 24)
 
@@ -595,6 +599,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
+
+**Version 38.** Adds "How a witness happens": the turned target is other to its former self exactly by the comparison; the state cannot hold the witness; one kept bit can; checked (Q290 to Q298).
 
 **Version 37.** Records Billy's decision to read F2 as "a distinction has been witnessed", and where continuation now sits (Q289).
 
@@ -1163,6 +1169,15 @@ The full quotes are in `claims/WRITE-UP.jsonl`. Files that start with `drive:` a
 | Q287 | date unknown (Otherness-Actuality study; a sibling file is dated 17 December 2026) | `3-studies/otherness/Otherness-Actuality/Distinguishing.md` | 36 |
 | Q288 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F13/text.md` | 26 |
 | Q289 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F21/text.md` | 6 |
+| Q290 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F15/text.md` | 14 |
+| Q291 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F18/text.md` | 22 |
+| Q292 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F18/text.md` | 22 |
+| Q293 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F18/text.md` | 10 |
+| Q294 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F19/text.md` | 7 |
+| Q295 | date unknown (Otherness-Actuality study; a sibling file is dated 17 December 2026) | `3-studies/otherness/Otherness-Actuality/Distinguishing.md` | 36 |
+| Q296 | date unknown (sealed archive by 2026-12-21 00:39 UTC) | `3-studies/exchange-and-witnesses/port-holonomy-3e80/Proof.md` | 20 |
+| Q297 | date unknown (sealed archive by 2026-12-21 00:39 UTC) | `3-studies/exchange-and-witnesses/port-holonomy-3e80/Proof.md` | 20 |
+| Q298 | 2026-12-20 (folder date) | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-reconciliation-20261220/Blueprint.md` | 153 |
 
 ### Findings used above
 
