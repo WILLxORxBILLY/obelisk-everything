@@ -1132,3 +1132,11 @@ J=axes[8]; J_ok=all(abs(w(x^J)-w(x))==2 for x in range(1,256) if B(J,x))
 Rw=all(w(R(x))==w(x) for x in range(256))
 print("branches (required repeat, branch, boundary orbits, branch colours, repeat colour):",res)
 print("ordinary anchors preserve w:",anch_ok,"| active J changes w by exactly 2:",J_ok,"| reversal preserves w:",Rw,"| weight layers:",sorted({w(x) for x in range(1,256)}))
+print("== 31. Arrival Bit Theorem: the bit flips under reversal on every legal arrival (3-studies/memory-and-records/standing-3e80/Proof.md)")
+exec(open('/tmp/claude-0/s/756915953289/scratchpad/rep2/standing.py').read().split("print(")[0])
+bit=lambda v,i:(v>>i)&1          # A=bit0 ... H=bit7
+b=lambda x,a:bit(a,2)^bit(a,4)^bit(a,6)^(bit(a,0)&bit(x,1))
+arr=[(p,p^a,a) for p in range(1,256) for a in axes if B(a,p)]
+flip=all(b(R(x),R(a))==1-b(x,a) for p,x,a in arr)
+legal_R=all(R(a) in axes for a in axes)
+print("legal arrivals:",len(arr),"| reversal maps axes to axes:",legal_R,"| b(Rx,Ra) = 1 - b(x,a) on every legal arrival:",flip)
