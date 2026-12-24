@@ -10,6 +10,7 @@ with supplements in `05-`, `08-`, `09-`, `10-sprint30*` of the same zip and `11-
 - `NEW-RESULTS.md`: what was added here. Start with this file.
 - `LEDGER.md`: all 62 results of the session, each as record, query, control, status.
 - `B16-decoder.obl`: the finished B16 step in table-form .obl.
+- `cylinder_join.py`: the entropy frame joined to the angular quarter turn on the cylinder.
 - `entropy_geometry.py`: the entropy part of the record, replayed, with the angle form.
 - `b16_p5_classification.py`: the complete answer for p = 5.
 - `b16_digits.py`: the digit law (what the record forces modulo small prime powers).

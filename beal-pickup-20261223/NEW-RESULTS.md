@@ -468,17 +468,55 @@ actor hidden gives 60 and 120 (cos = 1/2), U = 3/4, V = 1/4, H = 0.811278.
   the entry) and its entropy h2((1 + d)/2). Example: 15 entries, 4 means. The same holds
   for the two low binary digits with more means.
 
-### 7e. What is not joined (stated so that it is not read as joined)
+### 7e. The cylinder joined (`cylinder_join.py`, n = 2 to 5)
 
-`angular-29199` builds a quarter turn on another carrier: the matched cylinder with its
-stationary law, where the metric is the curvature of relative entropy, R and K are
-complementary projections, and J = Z X with Z = R - K and X the exchange made from the
-crossing C = R W K. The algebra is the same as 7b: two mirrors, "what is visible" and "what
-is exchanged", whose product squares to -I on the active span, with the singular values
-of the crossing in the place of sin a. The record does not identify the two carriers
-("carrier/measure identification still open" in the 23 December notes), and nothing here
-does. A real identification would need a record and a sign reading on the cylinder whose
-fibre means m_r give those singular values.
+The 20 December `angular-29199` work builds a quarter turn on the matched cylinder
+(`engine/arena/hosts.py`, MatchedCylinder): the record is the unordered site, R splits mass
+inside it by the stationary law, K = I - R, the tick is W = I + tau L, the crossing is
+C = R W K, and J = Z X with Z = R - K and X the polar part of C. Replayed here: C is
+injective on the hidden space and J squares to -I on its active span, for n = 2 to 5.
+
+**The join (proved here; checked to 1e-15).**
+1. Take the two-time experiment: the site now and the site after one tick. By detailed
+   balance its law is symmetric, so "swap the two times" is a mirror S on these cases,
+   and S = 2Q - I where Q is the record "forget which time came first". **The tick is
+   this mirror seen from time 0**: W = (time swap) compressed to functions of the site now.
+2. So the angular quarter turn and the Beal quarter turn are one construction: the
+   polar part of the crossing of a mirror across a record. They differ only in the
+   second mirror. Beal: a sign reading (it stays inside each case; static). Angular:
+   the time-order mirror (it moves between cases; dynamic).
+3. The Beal frame applied to the pair (record at time 0, time swap) gives angles with
+   cos a = the eigenvalues of R W R. On the cylinder they run from 0 to about 145
+   degrees, and some are near 90 (n = 5: 90.54 degrees).
+4. The unresolved variance splits exactly. For a visible f:
+
+       unresolved variance of the time swap = |K W f|^2 + (1 - |W f|^2).
+
+   The first part is the angular crossing: what one tick turns into hidden information
+   that is still at time 0. The second part is what the tick moves away to time 1.
+   On the cylinder the angular part is 0.2% to 8% of the total. For a small tick it is
+   second order in the tick size, and the loss is first order.
+5. The hidden space of the angular theorem is the orientation of the site. The native
+   sign reading "exterior or interior" (radial bin larger than depth bin) has a crossing
+   K T R that spans the whole hidden space, one direction per unordered pair, with
+   cos a = (r_i - r_j)/(r_i + r_j) and sin a = 2·sqrt(r_i r_j)/(r_i + r_j): the ratio of
+   the geometric mean to the arithmetic mean of the two ring weights. So the skew part Q
+   of the angular theorem is orientation information, and its entropy per pair is
+   h2(r_i/(r_i + r_j)).
+
+**What does not join, and why (proved here).** The identification asked for in 7e of the
+last pass, a sign reading whose fibre means give the tick's crossing values, is
+impossible in that strict form. A sign reading stays inside each case, so seen from the
+site now it is a multiplication: it never moves mass between sites, and the tick does.
+On the native cases with the native record the only angles a sign reading can have are
+the ones in point 5, and the tick's values do not fit them up to one scale (n = 3: gap
+0.40; n = 4: gap 0.47, after normalising both lists).
+
+**Result.** Three mirrors on one set of cases: the record (unordered site now), the sign
+reading (exterior or interior), and time order (forget which time came first). Beal's
+quarter turn is the record with the sign reading. The angular quarter turn is the record
+with time order, polar part. The entropy accounts of both are the same identity
+(d^2 + V + U = 1), and point 4 says how the time-order account divides between them.
 
 ## 6. What is still open after this pass
 
