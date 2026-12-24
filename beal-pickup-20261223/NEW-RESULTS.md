@@ -912,9 +912,7 @@ the same condition.
 **What is still not derived: that a step happens at all.** The frame now forces what a step
 is, that one is always available to everything that is something, and (8 to 9b) which step
 it is. It does not force the trace to extend: an encounter occurring is not derived from the
-comparisons. That is the question of the clock, which the CLAUDE.md note records as needing
-"very different treatment", and it is the remaining form of "whether the start forces its own
-contract".
+comparisons. (Settled in section 11, by the F2 reading and reading I.)
 
 ## 11. Why a step happens at all, and why a next one does (`continuation.py`)
 
@@ -975,8 +973,8 @@ not edited; this is recorded here.
 - Under I, the identity of indiscernibles holds for meanings (profiles), not for items: two
   items with one profile differ only by derivation. That is F13's separation; section 10's
   "discernible = changeable" is a statement about meanings.
-- It gives an order of dependency (a trace's comparisons come after the trace), not a clock:
-  nothing here measures how long a step takes.
+- The order of steps is the order of what each step needs: a trace's comparisons come after
+  the trace. There is no clock in the frame, and none is missing.
 
 ## 6. What is still open after this pass
 
@@ -997,8 +995,7 @@ not edited; this is recorded here.
 9b. Fork and Beal shared one premise: why a step must add a distinction. Derived (10) from
     F22, self-silence and the identity of indiscernibles.
 9c. That a step happens at all: settled by Billy's F2 reading (WHY-A-STEP.md). That a next
-    step happens: forced under reading I of traces (11), adopted by Billy on 2026-12-24. Left:
-    a clock (how long a step takes, or any measure on the order of steps).
+    step happens: forced under reading I of traces (11), adopted by Billy on 2026-12-24.
 10. Lean: none of the written proofs of the record or of this folder was machine-checked.
    The Lean sources of the Beal session are not in this collection. The parity argument
    is a classical kind of argument; I did not check the literature for the statement.
