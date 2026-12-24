@@ -1,4 +1,4 @@
-# Agent-written, 2026-12-24. Checks for steps 14 to 20 of DERIVATION.md. Own code, no libraries, about one second.
+# Agent-written, 2026-12-24. Checks for steps 13 to 18 of DERIVATION.md. Own code, no libraries, about one second.
 import random,math
 from fractions import Fraction as F
 random.seed(3)

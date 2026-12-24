@@ -746,6 +746,126 @@ theorem no_list (x1 x2 z1 z2 e : Int) (hx1 : x1*x1 = 1) (hx2 : x2*x2 = 1) (hz1 :
     rw [this, hx1, hx2, hz1, hz2]; rfl
   rw [one_way, e0] at this; simp at this
 
+/-! ## 16. Sovereignty and the joint state -/
+
+/-- What side 2 can find out alone: its own numbers. `own2 f b b` are the weights of its two answers,
+and `own2 f false true` is half its lean on X. -/
+def own2 (f : Two) (b b' : Bool) : Int := f false b * f false b' + f true b * f true b'
+def own1 (f : Two) (a a' : Bool) : Int := f a false * f a' false + f a true * f a' true
+
+/-- Anything side 1 does alone, as a table of amounts. -/
+def act1 (p q r s : Int) (f : Two) : Two := fun a b =>
+  if a then r * f false b + s * f true b else p * f false b + q * f true b
+
+/-- **Sovereign.** Side 1 may do any step that can be undone. Nothing that side 2 can find out alone
+changes. (N is the common size, which drops out of every share.) -/
+theorem alone_changes_nothing_there (p q r s N : Int) (h1 : p*p + r*r = N) (h2 : q*q + s*s = N)
+    (h3 : p*q + r*s = 0) (f : Two) (b b' : Bool) :
+    own2 (act1 p q r s f) b b' = N * own2 f b b' := by
+  simp only [own2, act1, Bool.false_eq_true, ite_false, ite_true]; grind
+
+/-- Side 1 may also ask itself and keep the reply. Until the reply crosses, side 2 is as before:
+its numbers are the sum over both replies. -/
+def reply1 (r : Bool) (f : Two) : Two := fun a b => if a = r then f a b else 0
+theorem asking_there_shows_nothing_here (f : Two) (b b' : Bool) :
+    own2 (reply1 false f) b b' + own2 (reply1 true f) b b' = own2 f b b' := by
+  simp [own2, reply1]
+
+/-- What the two hold together. -/
+def link (f : Two) : Int := f false false * f true true - f false true * f true false
+
+/-- **One number, seen from both sides.** The gap of side 1 and the gap of side 2 are the same: the
+square of the link. -/
+theorem same_gap (f : Two) :
+    own1 f false false * own1 f true true - own1 f false true * own1 f false true = link f * link f ∧
+    own2 f false false * own2 f true true - own2 f false true * own2 f false true = link f * link f := by
+  constructor <;> simp only [own1, own2, link] <;> grind
+
+/-- No link exactly when the joint state is the two states side by side. -/
+def beside (u v : Bool → Int) : Two := fun a b => u a * v b
+theorem beside_no_link (u v : Bool → Int) : link (beside u v) = 0 := by simp only [link, beside]; grind
+theorem no_link_beside (f : Two) (h : link f = 0) :
+    ∃ (k : Int) (u v : Bool → Int), k ≠ 0 ∧ ∀ a b, k * f a b = u a * v b := by
+  simp only [link] at h
+  by_cases z : ∃ a b, f a b ≠ 0
+  · obtain ⟨a0, b0, n⟩ := z
+    refine ⟨f a0 b0, fun a => f a b0, fun b => f a0 b, n, ?_⟩
+    intro a b; cases a0 <;> cases b0 <;> cases a <;> cases b <;> grind
+  · refine ⟨1, fun _ => 0, fun _ => 0, by decide, fun a b => ?_⟩
+    have : f a b = 0 := Classical.byContradiction fun n => z ⟨a, b, n⟩
+    simp [this]
+
+/-- Neither side can make or break the link alone: it only takes the size of the step. -/
+theorem alone_keeps_link (p q r s : Int) (f : Two) :
+    link (act1 p q r s f) = (p*s - q*r) * link f := by
+  simp only [link, act1, Bool.false_eq_true, ite_false, ite_true]; grind
+
+/-- Asking breaks it: once side 1 keeps a reply, there is no link left. -/
+theorem asking_breaks_link (r : Bool) (f : Two) : link (reply1 r f) = 0 := by
+  cases r <;> simp [link, reply1]
+
+/-- **The meeting.** `other`, done across the port: side 2 becomes other(side 1, side 2). -/
+def across (f : Two) : Two := fun a b => f a (a ^^ b)
+theorem across_twice (f : Two) : across (across f) = f := by
+  funext a b; cases a <;> cases b <;> rfl
+
+/-- What a meeting of two separate sides links. -/
+theorem meeting_links (u v : Bool → Int) :
+    link (across (beside u v)) = (u false * u true) * (v false * v false - v true * v true) := by
+  simp [link, across, beside]; grind
+/-- **A forced answer crosses as a message, and leaves no link.** -/
+theorem message (r : Bool) (v : Bool → Int) (c : Int) :
+    across (beside (fun a => if a = r then c else 0) v) =
+      beside (fun a => if a = r then c else 0) (fun b => v (r ^^ b)) := by
+  funext a b; cases a <;> cases r <;> simp [across, beside]
+/-- **It also acts back.** If side 2 is forced on X, side 2 stays, and side 1 takes the sign. -/
+theorem acts_back (u : Bool → Int) (c : Int) :
+    across (beside u (fun b => if b then -c else c)) =
+      beside (fun a => if a then -(u a) else u a) (fun b => if b then -c else c) := by
+  funext a b; cases a <;> cases b <;> simp [across, beside, Int.mul_neg, Int.neg_mul]
+
+/-- **Direction is a matter of the question.** The one step carries X from side 1 to side 2, and Z from
+side 2 to side 1. -/
+theorem both_directions (f : Two) :
+    across (X1 (across f)) = X1 (X2 f) ∧ across (Z2 (across f)) = Z1 (Z2 f) ∧
+    across (Z1 (across f)) = Z1 f ∧ across (X2 (across f)) = X2 f := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> funext a b <;> cases a <;> cases b <;> simp [across, X1, X2, Z1, Z2]
+
+/-- A balanced side 1 and a forced side 2 meet. The result is the shared state. -/
+theorem shared_is_made : across (beside (fun _ => 1) (fun b => if b then 0 else 1)) = shared := by
+  funext a b; cases a <;> cases b <;> rfl
+
+/-! ### The four charges are what two sides hold together -/
+
+/-- Side 1 alone puts a charge on the shared state: a swap, a mark, both or neither. -/
+def held (x z : Bool) : Two :=
+  let f := if z then Z1 shared else shared
+  if x then X1 f else f
+/-- The charge is read by the two joint questions, and by those alone. -/
+theorem read_together : ∀ x z,
+    Z1 (Z2 (held x z)) = (if x then neg (held x z) else held x z) ∧
+    X1 (X2 (held x z)) = (if z then neg (held x z) else held x z) := by
+  intro x z; cases x <;> cases z <;> constructor <;> funext a b <;> cases a <;> cases b <;> rfl
+/-- Each side alone finds the same numbers for all four: exactly balanced. -/
+theorem seen_by_neither : ∀ x z b b',
+    own1 (held x z) b b' = own1 shared b b' ∧ own2 (held x z) b b' = own2 shared b b' := by decide
+/-- The four are fully apart from each other. -/
+def meetIn (f g : Two) : Int := f false false * g false false + f false true * g false true +
+  f true false * g true false + f true true * g true true
+theorem four_apart : ∀ x z x' z', (meetIn (held x z) (held x' z') = 0) ↔ ¬ (x = x' ∧ z = z') := by decide
+
+/-- **A full link is exclusive.** If the two joint questions are both forced, then whatever any third
+party holds stands beside the pair, and is not linked to it. -/
+theorem full_link_is_exclusive (f : Bool → Bool → Bool → Int)
+    (hx : ∀ a b c, f (!a) (!b) c = f a b c) (hz : ∀ a b c, a ≠ b → f a b c = 0) :
+    ∃ w : Bool → Int, ∀ a b c, f a b c = shared a b * w c := by
+  refine ⟨fun c => f false false c, fun a b c => ?_⟩
+  cases a <;> cases b
+  · simp [shared]
+  · simp [shared, hz false true c (by decide)]
+  · simp [shared, hz true false c (by decide)]
+  · have := hx false false c; simp [shared]; simpa using this
+
 end Obl
 
 #print axioms Obl.Query.deterministic
@@ -810,3 +930,20 @@ end Obl
 #print axioms Obl.each_side_balanced
 #print axioms Obl.two_ways
 #print axioms Obl.no_list
+#print axioms Obl.alone_changes_nothing_there
+#print axioms Obl.asking_there_shows_nothing_here
+#print axioms Obl.same_gap
+#print axioms Obl.beside_no_link
+#print axioms Obl.no_link_beside
+#print axioms Obl.alone_keeps_link
+#print axioms Obl.across_twice
+#print axioms Obl.meeting_links
+#print axioms Obl.message
+#print axioms Obl.acts_back
+#print axioms Obl.both_directions
+#print axioms Obl.shared_is_made
+#print axioms Obl.read_together
+#print axioms Obl.seen_by_neither
+#print axioms Obl.four_apart
+#print axioms Obl.full_link_is_exclusive
+#print axioms Obl.asking_breaks_link
