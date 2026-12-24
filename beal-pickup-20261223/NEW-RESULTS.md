@@ -724,6 +724,52 @@ derived criterion so far except the actors' comparison graph. B14's principle (l
 memory: 4 against 6 states) would also separate them, but that is the supplied principle
 this work replaces.
 
+### 8d. Connectedness derived: the minimality step applied twice (`connectedness.py`)
+
+The fibre-wise requirement of 8c creates a collision: two moments with the same current
+reading and different next readings. The algorithm's next move is step 5: derive the least
+additional distinction that separates them. Measured in readings: the least number of past
+readings that, with the current one, force the next.
+
+**Theorem (proved).** A periodic binary reading meets the fibre-wise requirement and is
+resolved by one added reading exactly when it is 0011.
+Proof: if the last two readings force the next, there are at most 4 states (00, 01, 10,
+11), so the period is at most 4. The non-constant readings of period at most 4 are 01,
+001, 011, 0001, 0111 and 0011. In all but 0011 some current value forces the next one
+(01: both values; the others: the value that occurs once). Only 0011 is left.
+(Checked over all 8,798 primitive readings with period up to 16: the only one.)
+
+**Consequence.** This holds for any word, at any number of turns. Then:
+- 0011 needs at least three turns (8b, 8c), so the first application of step 5 (least
+  enacted turns) gives exactly three;
+- at three turns, 0011 is produced exactly by actors that all interact (section 8).
+So connectedness is not a premise. It follows.
+
+**At three turns (all comparison patterns):**
+
+| actors | reading | added readings to resolve | states | U | turn per step |
+|---|---|---|---|---|---|
+| connected (chain or triangle) | 0011 | 1 | 4 | 1 | 90 degrees |
+| one positive pair + a silent actor | 000111 | 2 | 6 | 8/9 | 70.5, 109.5 degrees |
+
+Without the second minimality the readings that meet the requirement grow fast with the
+window: 1 at window 2 (0011), 11 at window 3, 152 at window 4, 1,208 at window 5.
+
+**The full chain, everything derived from the frame:**
+F16 judged fibre by fibre (every current reading leaves the next Undetermined) + the
+algorithm's step 5 (least additional distinction), applied to resolving the collision and
+to enacting the motion => the reading 0011, three F18 turns, actors that all interact, the
+quarter turn T(a, b) = (b, 1 + a) with 4 states and a turn of exactly 90 degrees per step.
+Balance, persistence, least turns and connectedness all come out.
+
+**How this relates to B14.** The second application of step 5 is B14's "least predictive
+memory" (window 2 is 4 states). What changes is its status: it is the same minimality step
+the algorithm already uses, applied at the stage of resolving a collision, not a separate
+principle; and with it the other premises (persistence, balance, least turns,
+connectedness) are consequences. The identification of step 5 with "least turns" and with
+"least window" is my reading of the 18 December statement, which is in the folder marked
+not authoritative.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
@@ -738,8 +784,8 @@ this work replaces.
 7. Same-length rational minimum: 9 <= N(8) <= 12, and n_Q(k) = k+1 in general (B15).
 8. Cylinder and F18: done for n = 2 and n = 4 (7g). Open: the 8-step path with blocks
    that are not cosets, and any n = 2^k >= 8.
-9. B14's premises: least memory, persistence and balance are derived (8, 8b, 8c); least
-   turns is the algorithm's step 5. Open: derive connectedness (0011 against 000111).
+9. B14's premises: all derived (8 to 8d) from F16 fibre by fibre and the algorithm's
+   step 5. What rests on interpretation: reading step 5 as least turns and as least window.
 10. Lean: none of the written proofs of the record or of this folder was machine-checked.
    The Lean sources of the Beal session are not in this collection. The parity argument
    is a classical kind of argument; I did not check the literature for the statement.

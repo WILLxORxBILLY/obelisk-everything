@@ -10,6 +10,7 @@ with supplements in `05-`, `08-`, `09-`, `10-sprint30*` of the same zip and `11-
 - `NEW-RESULTS.md`: what was added here. Start with this file.
 - `LEDGER.md`: all 62 results of the session, each as record, query, control, status.
 - `B16-decoder.obl`: the finished B16 step in table-form .obl.
+- `connectedness.py`: connectedness from the minimality step applied to resolving the collision.
 - `least_and_balance.py`: balance from F16 fibre by fibre; what four turns give without minimality.
 - `persistence.py`: persistence derived at the least cost from balance and non-forcing.
 - `quarter_turn_*.py`: B14's premise with the native cost of least F18 turns.

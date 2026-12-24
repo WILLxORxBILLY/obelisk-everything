@@ -1,0 +1,12 @@
+== Part 1: three-turn words that meet the fibre-wise requirement
+ comparisons [0, 0, 1] (not connected): reading 000111: window 3 (least added readings 2), states 6, U = 8/9, angle [70.53, 109.47]
+ comparisons [0, 1, 0] (not connected): reading 000111: window 3 (least added readings 2), states 6, U = 8/9, angle [70.53, 109.47]
+ comparisons [0, 1, 1] (connected): reading 0011: window 2 (least added readings 1), states 4, U = 1, angle [90.0]
+ comparisons [1, 0, 0] (not connected): reading 000111: window 3 (least added readings 2), states 6, U = 8/9, angle [70.53, 109.47]
+ comparisons [1, 0, 1] (connected): reading 0011: window 2 (least added readings 1), states 4, U = 1, angle [90.0]
+ comparisons [1, 1, 0] (connected): reading 0011: window 2 (least added readings 1), states 4, U = 1, angle [90.0]
+ comparisons [1, 1, 1] (connected): reading 0011: window 2 (least added readings 1), states 4, U = 1, angle [90.0]
+
+== Part 2: every periodic binary reading with period up to 16
+ 8798 primitive readings; meeting the requirement and resolved by one added reading: ['0011']
+ readings that meet the requirement, by least window: {2: (1, ['0011']), 3: (11, ['00011', '00111', '000111', '001011']), 4: (152, ['000011', '001111', '0000111', '0001111']), 5: (1208, ['0000011', '0010011', '0011011', '0011111'])}
