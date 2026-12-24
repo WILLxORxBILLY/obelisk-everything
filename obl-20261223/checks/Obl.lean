@@ -414,6 +414,136 @@ theorem odds_are_not_the_state (k : M) (o : M) (h1 : o.a = o.b) (h2 : o.c = o.d)
     (mul k o).a = (mul k o).b ∧ (mul k o).c = (mul k o).d := by
   simp [mul, h1, h2]
 
+/-! ## 8. The start: one pair that is other -/
+
+/-- Comparing two yes-or-no answers: mutual, silent on itself, and not always silent.
+Only one rule does this, and it is `other`. -/
+theorem other_is_forced (f : Bool → Bool → Bool) (both_ways : ∀ a b, f a b = f b a)
+    (silent : ∀ a, f a a = false) (some_other : ∃ a b, f a b = true) :
+    ∀ a b, f a b = (a ^^ b) := by
+  have k : f true false = true := by
+    obtain ⟨a, b, h⟩ := some_other
+    cases a <;> cases b
+    · rw [silent] at h; cases h
+    · rw [both_ways]; exact h
+    · exact h
+    · rw [silent] at h; cases h
+  intro a b
+  cases a <;> cases b <;> simp [silent, k, both_ways false true]
+
+/-- One pair that is other fixes the comparison of all four charges. -/
+theorem comparison_is_forced (f : C → C → Bool) (both_ways : ∀ u v, f u v = f v u)
+    (silent : ∀ u, f u u = false) (adds : ∀ u v w, f (plus u v) w = (f u w ^^ f v w))
+    (pair : f n1 n2 = true) : ∀ u v, f u v = B u v := by
+  have z : ∀ w, f (false, false) w = false := by
+    intro w
+    have := adds n1 n1 w
+    rw [show plus n1 n1 = (false, false) from rfl] at this
+    rw [this]; cases f n1 w <;> rfl
+  have z' : ∀ w, f w (false, false) = false := fun w => by rw [both_ways, z]
+  have h21 : f n2 n1 = true := by rw [both_ways, pair]
+  have h31 : f n3 n1 = true := by
+    rw [show n3 = plus n1 n2 from rfl, adds, silent, h21]; rfl
+  have h32 : f n3 n2 = true := by
+    rw [show n3 = plus n1 n2 from rfl, adds, silent, pair]; rfl
+  have h13 : f n1 n3 = true := by rw [both_ways, h31]
+  have h23 : f n2 n3 = true := by rw [both_ways, h32]
+  simp only [n1, n2, n3] at *
+  rintro ⟨_ | _, _ | _⟩ ⟨_ | _, _ | _⟩ <;> simp [B, z, z', silent, pair, h21, h31, h32, h13, h23]
+
+/-- What order leaves behind. Move the mark of `u` past the swap of `v`: the price is one `change`. -/
+def left (u v : C) : Bool := u.2 && v.1
+/-- The two orders differ exactly when the two are other. -/
+theorem order_is_otherness : ∀ u v, (left u v ^^ left v u) = B u v := by
+  rintro ⟨_ | _, _ | _⟩ ⟨_ | _, _ | _⟩ <;> rfl
+
+/-- A signed step: a charge and one sign bit. Joining two adds the charges and pays one `change`. -/
+def join (u v : C × Bool) : C × Bool := (plus u.1 v.1, u.2 ^^ v.2 ^^ left u.1 v.1)
+/-- In either order the charge is the same. The sign differs exactly when the two are other. -/
+theorem orders_differ_by_one_sign (u v : C × Bool) :
+    (join u v).1 = (join v u).1 ∧ ((join u v).2 ^^ (join v u).2) = B u.1 v.1 := by
+  obtain ⟨⟨a, b⟩, s⟩ := u; obtain ⟨⟨c, d⟩, t⟩ := v
+  constructor
+  · simp [join, plus, Bool.xor_comm]
+  · cases a <;> cases b <;> cases c <;> cases d <;> cases s <;> cases t <;> rfl
+
+/-! ## 9. Force and the sign are one measure -/
+
+/-- At one record value let m cases say yes and n say no. The return through the record fails by
+(m+n)² - (m-n)², which is 4mn. -/
+theorem failure (m n : Int) : (m + n) * (m + n) - (m - n) * (m - n) = 4 * (m * n) := by grind
+/-- No failure exactly when the answer is forced. -/
+theorem forced_iff (m n : Int) : (m + n) * (m + n) - (m - n) * (m - n) = 0 ↔ m = 0 ∨ n = 0 := by
+  rw [failure]; constructor
+  · intro h; exact Int.mul_eq_zero.mp (by omega)
+  · rintro (h | h) <;> subst h <;> simp
+/-- Full failure exactly when yes and no are balanced. -/
+theorem balanced_iff (m n : Int) :
+    (m + n) * (m + n) - (m - n) * (m - n) = (m + n) * (m + n) ↔ m = n := by
+  constructor
+  · intro h
+    have k : (m - n) * (m - n) = 0 := by omega
+    rcases Int.mul_eq_zero.mp k with h | h <;> omega
+  · intro h; subst h; simp
+
+/-! ## 10. The next step of an expression -/
+
+/-- What an expression holds: the cases still open to it. A reply `b` to the question `q` closes
+the cases that answer otherwise. -/
+def ask {X : Type} (U : X → Prop) (q : X → Bool) (b : Bool) : X → Prop := fun x => U x ∧ q x = b
+
+/-- **A question is a step exactly when it is free.** If the present state already forces the answer,
+the reply changes nothing. If it does not, the reply always changes the state. -/
+theorem step_iff_free {X : Type} (U : X → Prop) (q : X → Bool) (x0 : X) :
+    (∃ x, U x ∧ ¬ ask U q (q x0) x) ↔ ∃ x, U x ∧ q x ≠ q x0 := by
+  constructor
+  · rintro ⟨x, u, h⟩; exact ⟨x, u, fun e => h ⟨u, e⟩⟩
+  · rintro ⟨x, u, h⟩; exact ⟨x, u, fun a => h a.2⟩
+
+/-- **Order of questions does not matter.** Both orders leave the same state. -/
+theorem questions_commute {X : Type} (U : X → Prop) (p q : X → Bool) (a b : Bool) :
+    ask (ask U p a) q b = ask (ask U q b) p a := by
+  funext x; simp only [ask]; exact propext ⟨fun ⟨⟨u, h⟩, k⟩ => ⟨⟨u, k⟩, h⟩, fun ⟨⟨u, h⟩, k⟩ => ⟨⟨u, k⟩, h⟩⟩
+
+/-- Asking again changes nothing. -/
+theorem question_once {X : Type} (U : X → Prop) (q : X → Bool) (b : Bool) :
+    ask (ask U q b) q b = ask U q b := by
+  funext x; simp only [ask]; exact propext ⟨fun h => h.1, fun h => ⟨h, h.2⟩⟩
+
+namespace Space
+variable (S : Space)
+
+/-- Two turns that are silent to each other can come in either order. -/
+theorem silent_turns_commute (a b x : S.V) (h : S.B a b = false) :
+    S.turn a (S.turn b x) = S.turn b (S.turn a x) := by
+  rw [S.crossing a b x]
+  have : S.turn a b = b := by simp [turn, h]
+  rw [this]
+
+/-- Two turns that are other cannot: the two orders send `a` to different places. -/
+theorem other_turns_differ (a b : S.V) (h : S.B a b = true) :
+    S.turn a (S.turn b a) ≠ S.turn b (S.turn a a) := by
+  have hb : S.B b a = true := by rw [S.symm, h]
+  have e1 : S.turn a (S.turn b a) = b := by
+    have k : S.B a (S.add a b) = true := by rw [S.linear', S.silent, h]; rfl
+    simp only [turn, hb, ite_true, k]
+    rw [S.comm a b, S.cancel]
+  have e2 : S.turn b (S.turn a a) = S.add a b := by simp [turn, S.silent, hb]
+  rw [e1, e2]
+  intro e
+  have := congrArg (S.B b) e
+  rw [S.linear', S.silent, hb] at this; cases this
+
+/-- **Order matters exactly when the two steps are other.** -/
+theorem order_matters_iff (a b : S.V) :
+    (∀ x, S.turn a (S.turn b x) = S.turn b (S.turn a x)) ↔ S.B a b = false := by
+  constructor
+  · intro h; cases k : S.B a b
+    · rfl
+    · exact absurd (h a) (S.other_turns_differ a b k)
+  · intro h x; exact S.silent_turns_commute a b x h
+end Space
+
 end Obl
 
 #print axioms Obl.Query.deterministic
@@ -442,3 +572,16 @@ end Obl
 #print axioms Obl.odds_look_alike
 #print axioms Obl.difference_returns
 #print axioms Obl.odds_are_not_the_state
+#print axioms Obl.other_is_forced
+#print axioms Obl.comparison_is_forced
+#print axioms Obl.order_is_otherness
+#print axioms Obl.failure
+#print axioms Obl.forced_iff
+#print axioms Obl.balanced_iff
+#print axioms Obl.step_iff_free
+#print axioms Obl.questions_commute
+#print axioms Obl.question_once
+#print axioms Obl.Space.silent_turns_commute
+#print axioms Obl.Space.other_turns_differ
+#print axioms Obl.Space.order_matters_iff
+#print axioms Obl.orders_differ_by_one_sign
