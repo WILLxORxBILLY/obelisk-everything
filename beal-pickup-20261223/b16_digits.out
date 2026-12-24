@@ -1,0 +1,11 @@
+== 1. every pair of integer lists of one length with equal means, in a box
+  length 4, means 1..2, entries 0..14: 848 records shared by 2 or more lists; mod 2: law does not apply, different histograms in 80; mod 4: law does not apply, different histograms in 646; mod 3: law does not apply, different histograms in 363; mod 5: law does not apply, different histograms in 734
+  length 4, means 1..3, entries 0..24: 158 records shared by 2 or more lists; mod 2: law applies, different histograms in 0; mod 4: law does not apply, different histograms in 62; mod 3: law applies, different histograms in 0; mod 5: law does not apply, different histograms in 66
+  length 5, means 1..3, entries 0..14: 296 records shared by 2 or more lists; mod 2: law applies, different histograms in 0; mod 4: law does not apply, different histograms in 180; mod 3: law does not apply, different histograms in 0; mod 5: law does not apply, different histograms in 212
+  length 6, means 1..4, entries 0..12: 6 records shared by 2 or more lists; mod 2: law applies, different histograms in 0; mod 4: law does not apply, different histograms in 4; mod 3: law applies, different histograms in 0; mod 5: law does not apply, different histograms in 5
+  length 6, means 1..5, entries 0..24: 12 records shared by 2 or more lists; mod 2: law applies, different histograms in 0; mod 4: law does not apply, different histograms in 0; mod 3: law applies, different histograms in 0; mod 5: law does not apply, different histograms in 0
+  length 7, means 1..4, entries 0..9: 2 records shared by 2 or more lists; mod 2: law applies, different histograms in 0; mod 4: law does not apply, different histograms in 2; mod 3: law applies, different histograms in 0; mod 5: law does not apply, different histograms in 2
+== 2. number of even entries of an integer list, read from its means (needs 2L < 2^(J+1))
+  10500 random lists (lengths 7 to 100, 3 to 7 means), wrong parity counts: 0
+== 3. counts modulo 4, read from the means (needs (2L)^2 < 2^(J+1))
+  2000 random lists (lengths 5 to 40, 6 to 12 means), wrong or not unique: 0

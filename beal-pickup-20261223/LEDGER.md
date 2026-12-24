@@ -242,7 +242,9 @@ Count: 62 entries. Replayed or proved here: 31. Arithmetic of printed values rec
     as the correctness of the decoder (NEW-RESULTS section 1); no collision in the box.
     **New here:** a second law by parity (NEW-RESULTS 2a): lengths with no common factor
     and n·m < 2^J force constancy with J means. For p >= 11 it gives a larger range than
-    the triangular one, and it needs far fewer means.
+    the triangular one, and it needs far fewer means. Both laws are readings of one
+    divisibility statement, which also forces the counts of entries modulo small prime
+    powers (NEW-RESULTS 2e).
 60. **Sharp in the number of powers.** p = 7: (1..7) against the list of length 15 agree
     on five means and differ by 48/7 on the sixth. Here: replayed exactly.
 61. **Decoder exists** (`recovery_iff_constant_on_fibres`); **the algorithm on moments

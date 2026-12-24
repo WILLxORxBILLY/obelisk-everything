@@ -58,8 +58,10 @@ def run(n, ms, K, L, l=2):
 
 if __name__ == "__main__":
     n = int(sys.argv[1]); spec = sys.argv[2]; ms = [int(x) for x in sys.argv[3:]]
-    l, L = (int(v) for v in spec.split(":")) if ":" in spec else (2, int(spec))
+    parts = [int(v) for v in spec.split(":")] if ":" in spec else [2, int(spec)]
+    l, L = parts[0], parts[1]
+    K = parts[2] if len(parts) > 2 else n      # use only C(x,1..K-1): still a necessary test
     t0 = time.time()
-    out, mods = run(n, ms, n, L, l)
+    out, mods = run(n, ms, K, L, l)
     print(f"n={n}, prime {l}, level {L} (precision {mods}): lengths with NO solution: {[m for m in ms if not out[m]]}; "
           f"lengths with a solution: {[m for m in ms if out[m]]} [{time.time()-t0:.0f}s]")

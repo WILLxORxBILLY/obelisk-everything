@@ -193,8 +193,9 @@ are proved, 13 is found).
 
 **The state for p = 7, six means.** Past 21 the exact tests exclude m = 22, 25, 29, 36, 43
 (2-adic, level 6, `b16_local2_p7.out`; the same lengths as the parity test) and 50, 57
-(parity test). The 3-adic test at level 3 excludes nothing up to 48. No collision is known
-for p = 7. Searched without a hit: m = 23, 24, 26, 27 with largest u = 3; m = 23 with
+(parity test). The 3-adic test at level 3 excludes nothing up to 48. Deeper 2-adic tests on part of the
+equations (level 7 with four of the six, level 8 with three) also exclude nothing more.
+No collision is known for p = 7. Searched without a hit: m = 23, 24, 26, 27 with largest u = 3; m = 23 with
 largest u = 2 to 9 for the one pattern "every residue modulo 23 once" (`b16_p7_m23.out`).
 The first length past 21 that has a collision is open.
 
@@ -271,6 +272,56 @@ or wrong scale: 0 in all four.
 
 **Cost in means.** Odd lengths: one mean more than the forcing needs. One even length
 m = 2^h·m1: h more than that. Example p = 11 against m = 56 (h = 3): 14 means.
+
+### 2e. One law behind all of section 1 and section 2, and what else it forces
+
+**The law.** Two integer lists a (length n) and b (length m) have equal power means 1..J
+exactly when the polynomial n·(sum of X^(b_i)) - m·(sum of X^(a_i)) is divisible by
+(X - 1)^(J+1). Every result above is a reading of this one statement at a root of unity:
+
+- at -1: the parity theorem and its decoder (2a, 2d);
+- at a root of order p: the record's residue-count step and the decoder of section 1
+  (first "all a_i are in one class modulo p", then the reciprocal pattern);
+- at a root of order 13, in the other direction: the residue patterns that found the
+  collision at m = 13 (2b);
+- at roots of order 4, 8, ..: the deeper 2-adic tests that exclude m = 16 (2b).
+
+**The digit law (proved here).** For a prime l and a class r modulo l^e, let phi be the
+number of units modulo l^e. If (2·n·m)^phi < l^(J+1), then
+
+    n · (number of b_i in class r) = m · (number of a_i in class r)   for every r.
+
+So lists with the same J means have the same share of entries in every class modulo a
+small prime power. For two lists of one length L the length cancels and the condition is
+(2L)^phi < l^(J+1).
+
+**Proof.** At a root of unity z of order l^f (f <= e), the value of the polynomial is
+divisible by (1 - z)^(J+1), whose norm is l^(J+1). The value is a combination of powers of
+z with the integer coefficients c_r = n·(count of b in r) - m·(count of a in r), whose
+sizes add to at most 2nm, so its norm is at most (2nm)^phi. A nonzero value would need a
+norm of at least l^(J+1). So the value is zero for every f <= e, and then the c_r, taken
+modulo l^e, are all zero.
+
+**What it forces beyond the length (the query changes, the record stays).**
+- The parity count: 4 means of an integer list of 15 entries fix how many entries are
+  even. 7 means do it for 100 entries.
+- The counts modulo 4: 9 means of a list of 15 entries fix all four counts.
+- With lengths that have no common factor, the law says n divides each count of a, so
+  all of a is in one class. That is the first step of the parity theorem; halving and
+  repeating gives the rest.
+
+**Checks (computed here, `b16_digits.py`).**
+- Every pair of integer lists of one length with equal means in a box, six settings:
+  where the condition holds, the histograms are equal in every case (modulo 2 and 3);
+  where it does not hold, they differ (for example length 4 with two means: 80 of 848
+  shared records have different parity counts).
+- The parity count read from the means: 10,500 random lists, lengths 7 to 100, 0 wrong.
+- The four counts modulo 4 read from the means: 2,000 random lists, lengths 5 to 40,
+  0 wrong and always unique.
+
+**In the Obelisk form.** Record: J power means. Query: the share of entries in each class
+modulo l^e. The record covers the query when (2nm)^phi < l^(J+1). Below that there are
+collisions, and the least added distinction is the next mean.
 
 ## 3. B05: the exact optimum is reached at every small size
 
