@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 25, 2026-12-23. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 26, 2026-12-24. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
 0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28, 02:52 and 03:49 UTC and ten more from 18:19 to 21:15 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 21, 00:40 to about 13:49 UTC (9:40 PM to 10:49 AM phone time). They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
@@ -177,6 +177,8 @@ Billy asked for three more passes, each in its own session: the formal framework
 - **The framework** (`framework-20261223/FRAMEWORK.md`, branch `claude/obelisk-framework-walkthrough`, about 14,400 words). Fourteen dimensions from the starting list, and eight more that the list missed: symmetry; identity and sovereignty; communication and direction; conservation, continuation and disclosure; gauge, holonomy and cohomology; generation against execution; probability and weights; time and order. It lists 17 places where the record disagrees with itself. It also cloned Billy's sealed repository `obelisk-research-20261220` and matched all 15,974 of its files to this collection by git hash.
 - **The `.obl` language** (`obl-20261223/OBL.md`, branch `claude/obl-language-walkthrough`, about 17,700 words). Core logic, definitions, ontology, Force logic, combinatorics, research and every `.obl` lineage, with 60 tests of its own. Its one-line reading: ".obl is one comparison, applied to its own results, and one test, applied to its own consequences." It lists 15 disagreements. By its count, 82 percent of the 3,271 `.obl` files stay inside the trusted eight words plus `model`.
 - **The algorithm** (`algorithm-20261223/ALGORITHM.md`, branch `claude/obelisk-algorithm-walkthrough`). Every part of the test, how it has been invoked (spoken orders, written procedures, Core's `finite`, the `.obl` words, the outside-problem dossiers), what it did, and how to run it again: a protocol, the choices the record leaves open, the known ways it fails, and a worked example (`TEMPLATE-internal.md`, `WORKED-EXAMPLE.md`). Its reading of the orders from Dec 20 on: a verb such as prove, reduce, unify, derive or attack; the word "forcibly"; the algorithm by name; and a grounding rule, with Billy's "NO NEW NATIVE RULES." (`gap-billy-016`).
+
+- **The Beal pick-up** (folder `beal-pickup-20261223`, branch `claude/charming-lamport-jwhw0a`, agent-written, not Lean-checked). The overnight Beal session stopped in the middle of a step: "Then agent begins turning existence proof into an algorithm operating on moments alone" (Q227); the record marks it open. The pick-up session finished that step: a decoder that reads only the power means of a list and tells "length p" from the other allowed lengths, with a written proof and exact checks, plus a ledger of all 62 Beal results. It ran the method as the record states it: collide, then find the least added distinction.
 
 **Three disagreements that this write-up did not have.** Checked here against the files:
 
@@ -537,6 +539,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
+
+**Version 26.** Adds the Beal pick-up: the step that the overnight Beal session left open at 10:47 AM, finished by another session (Q227).
 
 **Version 25.** Corrects version 24. It said the missing session text was most likely only on a Mac and called the 121 missing messages. Billy: "It's all there". The overnight recordings and full-rate frames are on the Drive in the v11 master; 25 of the sessions known to the recovery only by name are in the Observatory copies; the 121 are boundaries between recorded screens (Q226).
 
@@ -1018,6 +1022,7 @@ The full quotes are in `claims/WRITE-UP.jsonl`. Files that start with `drive:` a
 | Q224 | 2026-12-23 20:52 UTC (Drive time) | `drive:ROUTING-AND-RELATIONAL-QUOTIENT.md` | 28 |
 | Q225 | 2026-12-23 21:15 UTC (Drive time) | `drive:PUBLIC-RECORD-AND-INVARIANT-RECOVERY.md` | 31 |
 | Q226 | 2026-12-23 00:50 UTC (Drive time) | `drive:V11-RECOVERY-SCOPE-AND-VERSIONS.md` | 6 |
+| Q227 | 2026-12-21, UI 10:47 AM (rebuilt from screen recordings) | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Beal-arc.md` | 704 |
 
 ### Findings used above
 
