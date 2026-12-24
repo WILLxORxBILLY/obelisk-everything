@@ -318,11 +318,11 @@ T is `m² - 4·link₀·link₁`, which tells how many directions make this zero
 
 - `T > 0`: two directions do.
 - `T = 0`: one direction does, or all do.
-- `T < 0`: none does. [`cannot_unlink`]
+- `T < 0`: none does. [`cannot_unlink`] This is for the two axes X and Z only. Step 25 adds the third axis, and then one always does.
 
 **The triangle.** `gap₃ ≤ gap₁ + gap₂`. [`two_plus_two`] So the three gaps are the squared sides of a triangle with no angle past a right angle. The angle at side 3 is a right angle exactly when sides 1 and 2 are left unlinked, whatever side 3 asks. [`right_angle_iff`] **Right angle means nothing between them, here too.**
 
-**A state made of `change`.** T can be below zero. Then the pair parts add up to more than the gap: they overlap. Take equal amounts, and let the sign be the `change` of every pair:
+**A state made of `change`.** T can be below zero. Then the pair parts add up to more than the gap: they overlap. Step 25 settles this. Take equal amounts, and let the sign be the `change` of every pair:
 
 `sign = a·b + b·c + a·c`
 
@@ -377,9 +377,69 @@ Each expression keeps its own numbers. The meetings that are still possible deci
 
 That is still Markovian. The present state is enough, and nothing about the past beyond it is used. But the present state of several expressions is not a list of private states. Part of it is held only between them.
 
-## 25. It closes
+## 25. The third axis
 
-Start: two things are other. Step 5: that means their order matters. Step 7: that means they are at right angles. Step 12: for a given set of steps, order is the only choice, and it exists exactly where two steps are other. Step 16: entropy is how far a state is other to its own copy. Step 20: the four charges it makes are the four ways two sides can be joined. Step 23: `other` is also how two links make a third. It is one relation all the way.
+X and Z are two axes. "Both" is the third charge, and it squares to `-1`. Why, and where is its axis?
+
+**Why `-1`.** The sign of a square is the `change` of a charge with itself, `u₁·u₂`. A swap pays nothing, a mark pays nothing, and "both" pays one. [`square_is_own_change`]
+
+**One side alone has no third axis.** To make the square `+1`, "both" needs a unit: something that commutes with everything on that side, and squares to `-1`.
+
+- What commutes with X and Z on one side is a plain amount. So there is no unit there. [`no_unit_alone`]
+- What is other to X and Z on one side is an amount of "both". Its square is never above zero. [`no_third_alone`]
+
+**The unit is the other side's "both".** It commutes with all that side 1 has, and it squares to `-1`. [`the_unit`] Nothing new is put in. So the third axis is
+
+`Y = both₁ · both₂`
+
+It is a yes-or-no question, and it is other to X and to Z. [`third_axis`] With that unit there is only one such axis. [`third_axis_unique`] **The third axis exists only at a meeting.**
+
+**The sphere.** Take one side and one partner wire. Let x, y, z be the leans on X, Y, Z.
+
+`x² + y² + z² = t²`, always. [`sphere`]
+
+So the whole is always on the surface. And the gap of step 13 has a name:
+
+`gap = t² - x² - z² = y²`, with `y = 2·link` [`gap_is_third`]
+
+**What a side has open is its lean along the third axis.** The gap, the entropy and the link are that one lean. The disk of step 15 is the shadow of the sphere, as one side sees it. A side alone can find the size of y, and never its sign. [`hand_is_hidden`]
+
+**Three turns.**
+
+- A side's own turn goes around the third axis. It trades x and z, and y stays. [`own_turn`]
+- The other two turns need the partner. They trade x or z for y. [`meeting_turns`]
+
+So a meeting is what moves a state between "leaning" and "linked". That is step 20 again, now as a turn of the sphere.
+
+**No one has to hold the unit for all.** Two sides can have two different partners, and so two units. If "both together" is forced to `-1` on the two partners, the two units act as one on that state.
+
+Any number of sides can do this among themselves. Give every case the same amount, with the sign that `change` pays on every pair. Then "both together" is forced to `-1` on every two of them. [`agreed_unit`] **That is what the state made of `change` in step 21 is: one unit, agreed by all and held by none.** No common clock or outside mark is needed.
+
+**The three-way number is settled.** Let side 3 ask along the third axis. What is left between sides 1 and 2 has squared size `p₁₂² + T`. [`after_third_question`] So T is never less than `-p₁₂²`. [`three_floor`]
+
+| | true pair share | three-way share |
+|---|---|---|
+| `T ≥ 0` | `p²` | `T` |
+| `T < 0` | `p² + T` | `-T` |
+
+The shares add up to the gap in both rows, and none is below zero. [`shared_out`, `shares_settled`] The overlap of step 21 is gone. T below zero meant that part of the "pair" lean was not a link, but the agreed unit. In the state made of `change`, the true pair share is 0. [`paid_has_no_pair`]
+
+(That the true pair share is the least that side 3 can leave, over all its questions, is checked by number in `third_axis_checks.py`. It is not proved.)
+
+**More partner wires, more axes.** Count the questions that are all other to each other, X and Z among them:
+
+| Wires, with its own | Axes | Gap is |
+|---|---|---|
+| 1 | 2 | 0 |
+| 2 | 3 | 1 square |
+| 3 | 5 | 3 squares |
+| 4 | 9 | 7 squares |
+
+Each time, the squares of the leans add up exactly to t². (Two wires: `sphere`. Three wires: [`five_axes`]. Four wires, and the counts: `third_axis_checks.py`, exact.) So "the third axis" is what one partner wire gives. More partners give more ways to be linked, and the gap is always their squares added up.
+
+## 26. It closes
+
+Start: two things are other. Step 5: that means their order matters. Step 7: that means they are at right angles. Step 12: for a given set of steps, order is the only choice, and it exists exactly where two steps are other. Step 16: entropy is how far a state is other to its own copy. Step 20: the four charges it makes are the four ways two sides can be joined. Step 23: `other` is also how two links make a third. Step 25: the sign of a square is a thing's `change` with itself, and what a side has open is its lean along the axis that only a meeting has. It is one relation all the way.
 
 | | Forced | Balanced |
 |---|---|---|
@@ -401,6 +461,7 @@ In short:
 5. The cone is where the record leaves nothing free.
 6. A meeting can force what neither side holds. A forced answer crosses as a message, and a free one becomes a link.
 7. Links compose by `other`.
+8. The whole is always on the surface. What a side has open is its lean along the third axis.
 
 ## What is put in, and not derived
 
@@ -413,7 +474,8 @@ In short:
 
 ## Not done here
 
-- The third axis on one side alone. "Both" squares to `-1` there, so it needs a unit that commutes with everything. The form would be `t² - x² - y² - z²`. Step 19 reaches "both" through a meeting instead.
+- Whether the count of axes in step 25 has a pattern past four wires.
+- The proof that the true pair share is the least that side 3 can leave.
 - Whether the amounts in the table of step 23 are the least that will do.
 - A full sharing law for four or more sides. Step 21 gives the total for any number, and the exact split for three.
 - More than one pair of charges on one side, except where a theorem says any size (steps 6 and 12).

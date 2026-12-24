@@ -1152,6 +1152,173 @@ theorem finding_tells_nothing (x z y w : Bool) (q : Bool → Int) :
     carry x z (carry y w q) true * carry x z (carry y w q) true = q false * q false + q true * q true := by
   cases x <;> cases z <;> cases y <;> cases w <;> simp [carry, held, shared, X1, Z1] <;> grind
 
+/-! ## 23. The third axis -/
+
+/-- The sign of a square is the `change` of a charge with itself. "Both" pays one; the rest pay none. -/
+theorem square_is_own_change : mul one one = one ∧ mul X X = one ∧ mul Z Z = one ∧
+    mul E E = sum (-1) one 0 one ∧
+    left (false, false) (false, false) = false ∧ left n1 n1 = false ∧ left n2 n2 = false ∧ left n3 n3 = true := by
+  decide
+
+/-- **One side alone has no unit.** What commutes with X and with Z is a plain amount. -/
+theorem no_unit_alone (m : M) (hx : mul m X = mul X m) (hz : mul m Z = mul Z m) :
+    m = sum m.a one 0 one := by
+  obtain ⟨a, b, c, d⟩ := m
+  simp only [mul, X, Z, sum, one, M.mk.injEq] at *; omega
+/-- **One side alone has no third axis.** What is other to X and to Z is an amount of "both", and its
+square is never above zero. -/
+theorem no_third_alone (m : M) (hx : mul m X = sum (-1) (mul X m) 0 one)
+    (hz : mul m Z = sum (-1) (mul Z m) 0 one) :
+    ∃ k, m = sum k E 0 one ∧ mul m m = sum (-(k*k)) one 0 one := by
+  obtain ⟨a, b, c, d⟩ := m
+  simp only [mul, X, Z, sum, one, M.mk.injEq] at hx hz
+  refine ⟨c, ?_, ?_⟩
+  · simp only [E, mul, X, Z, sum, one, M.mk.injEq]; omega
+  · have a0 : a = 0 := by omega
+    have d0 : d = 0 := by omega
+    have b0 : b = -c := by omega
+    subst a0; subst d0; subst b0
+    simp only [mul, sum, one, M.mk.injEq]; refine ⟨?_, ?_, ?_, ?_⟩ <;> grind
+
+/-- **The other side's "both" is the unit.** It commutes with everything side 1 has, and squares to -1. -/
+theorem the_unit (f : Two) : E2 (X1 f) = X1 (E2 f) ∧ E2 (Z1 f) = Z1 (E2 f) ∧ E2 (E2 f) = neg f := by
+  refine ⟨?_, ?_, ?_⟩ <;> funext a b <;> cases a <;> cases b <;> simp [E2, X2, Z2, X1, Z1, neg]
+/-- The third axis: "both together". -/
+def Y (f : Two) : Two := E1 (E2 f)
+/-- It is a yes-or-no question, and it is other to X and to Z. -/
+theorem third_axis (f : Two) : Y (Y f) = f ∧ Y (X1 f) = neg (X1 (Y f)) ∧ Y (Z1 f) = neg (Z1 (Y f)) := by
+  refine ⟨?_, ?_, ?_⟩ <;> funext a b <;> cases a <;> cases b <;> simp [Y, E1, E2, X2, Z2, X1, Z1, neg]
+
+/-- Any step on one side and one partner wire, as a table of amounts. -/
+abbrev Step := Bool → Bool → Bool → Bool → Int
+def run (m : Step) (f : Two) : Two := fun a b =>
+  m a b false false * f false false + m a b false true * f false true +
+  m a b true false * f true false + m a b true true * f true true
+def sgn (b : Bool) : Int := if b then -1 else 1
+/-- **There is only one third axis.** Take any step that is other to X and to Z, and commutes with the
+unit. Then it is `(k + h·unit)` times "both", so if its square is a plain amount it is one of the two
+alone: `k` "both", whose square is not above zero, or `h` "both together". -/
+theorem third_axis_unique (m : Step)
+    (hx : ∀ a b c d, m (!a) b c d = -(m a b (!c) d))
+    (hz : ∀ a b c d, sgn a * m a b c d = -(sgn c * m a b c d))
+    (hj : ∀ a b c d, sgn b * m a (!b) c d = -(sgn d * m a b c (!d))) :
+    ∃ k h : Int, ∀ f, run m f = fun a b => k * E1 f a b + h * Y f a b := by
+  have zero : ∀ a b d, m a b a d = 0 := by
+    intro a b d; have := hz a b a d; cases a <;> simp [sgn] at this <;> omega
+  refine ⟨m true false false false, -(m true false false true), fun f => ?_⟩
+  have h1 := hx true false true false; have h2 := hx true false true true
+  have h3 := hx true true true false; have h4 := hx true true true true
+  have j1 := hj true false false false; have j2 := hj true false false true
+  simp only [Bool.not_true, Bool.not_false, sgn, Bool.false_eq_true, ite_false, ite_true] at h1 h2 h3 h4 j1 j2
+  have e1 : m true true false false = -(m true false false true) := by omega
+  have e2 : m true true false true = m true false false false := by omega
+  funext a b
+  cases a <;> cases b <;> simp [run, zero, Y, E1, E2, X1, Z1, X2, Z2, h1, h2, h3, h4, e1, e2] <;> grind
+
+/-! ### The sphere -/
+def size (f : Two) : Int := f false false * f false false + f false true * f false true +
+  f true false * f true false + f true true * f true true
+/-- **The whole is always on the sphere.** -/
+theorem sphere (f : Two) : size f * size f =
+    lean_on X1 f * lean_on X1 f + lean_on Y f * lean_on Y f + lean_on Z1 f * lean_on Z1 f := by
+  simp [size, lean_on, Y, E1, E2, X1, X2, Z1, Z2]; grind
+/-- **The gap of a side is the square of its third lean,** and the third lean is twice the link. -/
+theorem gap_is_third (f : Two) :
+    (St.mk (size f) (lean_on X1 f) (lean_on Z1 f)).gap = lean_on Y f * lean_on Y f ∧
+    lean_on Y f = 2 * link f := by
+  constructor <;> simp [St.gap, size, lean_on, Y, E1, E2, X1, X2, Z1, Z2, link] <;> grind
+/-- A side alone sees the size of the third lean, and never its sign. -/
+theorem hand_is_hidden (f : Two) (a a' : Bool) :
+    own1 (Z2 f) a a' = own1 f a a' ∧ lean_on Y (Z2 f) = - lean_on Y f := by
+  constructor
+  · cases a <;> cases a' <;> simp [own1, Z2] <;> grind
+  · simp [lean_on, Y, E1, E2, X1, X2, Z1, Z2]; grind
+
+/-! ### Three turns -/
+def turnY (p q : Int) (f : Two) : Two := fun a b => p * f a b + q * E1 f a b
+def turnZ (p q : Int) (f : Two) : Two := fun a b => p * f a b + q * Z1 (E2 f) a b
+def turnX (p q : Int) (f : Two) : Two := fun a b => p * f a b + q * X1 (E2 f) a b
+/-- Its own turn goes around the third axis: the third lean stays. -/
+theorem own_turn (p q : Int) (f : Two) :
+    lean_on Y (turnY p q f) = (p*p+q*q) * lean_on Y f ∧
+    lean_on X1 (turnY p q f) = (p*p-q*q) * lean_on X1 f + 2*(p*q) * lean_on Z1 f ∧
+    lean_on Z1 (turnY p q f) = (p*p-q*q) * lean_on Z1 f - 2*(p*q) * lean_on X1 f := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [turnY, lean_on, Y, E1, E2, X1, X2, Z1, Z2] <;> grind
+/-- The other two turns need the other side. They trade an own lean for the third. -/
+theorem meeting_turns (p q : Int) (f : Two) :
+    lean_on Z1 (turnZ p q f) = (p*p+q*q) * lean_on Z1 f ∧
+    lean_on Y (turnZ p q f) = (p*p-q*q) * lean_on Y f - 2*(p*q) * lean_on X1 f ∧
+    lean_on X1 (turnX p q f) = (p*p+q*q) * lean_on X1 f ∧
+    lean_on Y (turnX p q f) = (p*p-q*q) * lean_on Y f + 2*(p*q) * lean_on Z1 f := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [turnZ, turnX, lean_on, Y, E1, E2, X1, X2, Z1, Z2] <;> grind
+
+/-! ### No one holds the unit for all -/
+/-- The sign that `change` pays on every pair, when k of the sides say yes. -/
+def paidSign : Nat → Int
+  | 0 => 1
+  | k+1 => (if k % 2 = 0 then 1 else -1) * paidSign k
+theorem paid_two (k : Nat) : paidSign (k+2) = - paidSign k := by
+  simp only [paidSign]
+  rcases Nat.mod_two_eq_zero_or_one k with h | h
+  · have : (k+1) % 2 = 1 := by omega
+    simp [h, this]
+  · have : (k+1) % 2 = 0 := by omega
+    simp [h, this]
+def yes (b : Bool) : Nat := if b then 1 else 0
+/-- **Any number of sides can agree on one unit by `change` alone.** Look at any two of them, with m yes
+among the rest. "Both together" is forced on the two, with the same sign for every two. -/
+theorem agreed_unit (m : Nat) :
+    let f : Two := fun a b => paidSign (m + yes a + yes b)
+    E1 (E2 f) = neg f := by
+  intro f; funext a b
+  have h := paid_two m
+  cases a <;> cases b <;> simp [f, E1, E2, X1, X2, Z1, Z2, neg, yes, Nat.add_assoc] <;> omega
+
+/-! ### The three-way number, settled -/
+/-- Side 3 asks along its third axis, `(1, ±unit)`. What is left between 1 and 2 has a plain part
+`link₀ - link₁` and a unit part `±mix`. Its squared size is `pair² + T`. -/
+theorem after_third_question (g h : Two) :
+    (link g - link h) * (link g - link h) + mix g h * mix g h = pair g h * pair g h + three g h := by
+  simp only [pair, three]; generalize link g = x; generalize link h = y; generalize mix g h = m; grind
+/-- So `T` is never less than `-pair²`. -/
+theorem three_floor (g h : Two) : 0 ≤ pair g h * pair g h + three g h := by
+  rw [← after_third_question]; have := sq_nonneg (link g - link h); have := sq_nonneg (mix g h); omega
+/-- **With the third axis, nothing overlaps.** When T is below zero, the shares are these three, and
+none of them is below zero. -/
+theorem shares_settled (f : Three) (neg : three (cut1 f false) (cut1 f true) < 0) :
+    let T := three (cut1 f false) (cut1 f true)
+    let p2 := pair (cut3 f false) (cut3 f true) * pair (cut3 f false) (cut3 f true) + T
+    let p3 := pair (cut2 f false) (cut2 f true) * pair (cut2 f false) (cut2 f true) + T
+    gapOf (cut1 f false) (cut1 f true) = p2 + p3 + (-T) ∧ 0 ≤ p2 ∧ 0 ≤ p3 ∧ 0 < -T := by
+  have w := three_way f
+  have a := three_floor (cut3 f false) (cut3 f true); have b := three_floor (cut2 f false) (cut2 f true)
+  have c := shared_out f
+  simp only []
+  refine ⟨by omega, ?_, by omega, by omega⟩
+  rw [w.1, w.2]; exact a
+/-- The state made of `change` has no pair link left at all. -/
+theorem paid_has_no_pair : pair (cut3 paid false) (cut3 paid true) * pair (cut3 paid false) (cut3 paid true)
+    + three (cut1 paid false) (cut1 paid true) = 0 := by decide
+
+/-! ### More partner wires, more axes -/
+/-- Side 1 with two partner wires: five questions, each other to the rest, and an exact sphere. -/
+def sum3 (q : Three → Three) (f : Three) : Int :=
+  let g := q f
+  f false false false * g false false false + f false false true * g false false true +
+  f false true false * g false true false + f false true true * g false true true +
+  f true false false * g true false false + f true false true * g true false true +
+  f true true false * g true true false + f true true true * g true true true
+def A1 (f : Three) : Three := fun a b c => f (!a) b c
+def A2 (f : Three) : Three := fun a b c => if a then -(f a b c) else f a b c
+def A3 (f : Three) : Three := E1' (E3' f)
+def A4 (f : Three) : Three := E1' (E2' (fun a b c => f a b (!c)))
+def A5 (f : Three) : Three := E1' (E2' (fun a b c => if c then -(f a b c) else f a b c))
+theorem five_axes (f : Three) : sum3 id f * sum3 id f = sum3 A1 f * sum3 A1 f + sum3 A2 f * sum3 A2 f +
+    sum3 A3 f * sum3 A3 f + sum3 A4 f * sum3 A4 f + sum3 A5 f * sum3 A5 f := by
+  simp only [sum3, id, A1, A2, A3, A4, A5, E1', E2', E3', Bool.not_true, Bool.not_false,
+    Bool.false_eq_true, ite_false, ite_true]
+  grind
+
 end Obl
 
 #print axioms Obl.Query.deterministic
@@ -1259,3 +1426,21 @@ end Obl
 #print axioms Obl.no_link_without_the_message
 #print axioms Obl.ask_X_other_reply
 #print axioms Obl.finding_tells_nothing
+#print axioms Obl.square_is_own_change
+#print axioms Obl.no_unit_alone
+#print axioms Obl.no_third_alone
+#print axioms Obl.the_unit
+#print axioms Obl.third_axis
+#print axioms Obl.third_axis_unique
+#print axioms Obl.sphere
+#print axioms Obl.gap_is_third
+#print axioms Obl.hand_is_hidden
+#print axioms Obl.own_turn
+#print axioms Obl.meeting_turns
+#print axioms Obl.paid_two
+#print axioms Obl.agreed_unit
+#print axioms Obl.after_third_question
+#print axioms Obl.three_floor
+#print axioms Obl.shares_settled
+#print axioms Obl.paid_has_no_pair
+#print axioms Obl.five_axes
