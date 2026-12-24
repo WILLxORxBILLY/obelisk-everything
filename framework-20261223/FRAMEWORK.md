@@ -824,7 +824,17 @@ Billy asked me to follow the math and logic. This section does not survey the ar
 
 So the gap is a genuine primitive. It cannot follow from B, because B's own symmetries act transitively on every choice it would have to make. This also settles C12 (below).
 
-**Where the chain ends.** Every dimension of the framework has now been forced through the one comparison B and its one test (steps 1 to 43, 14 Lean files, all exit 0). Each is the test read at a different level: algebra, logic, memory, geometry, entropy, orthogonality, symmetry, composition, cost, dynamics, physics, language, identity, communication, conservation, gauge, generation, probability and time. The supplied items, collected:
+**Proved for every size** [Lean with Mathlib v4.15.0, mine: `checks/AllSizes.lean`, exit 0; `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`, no `sorry`]. The finite checks above stop at a size. These ten theorems remove the size bound for the steps they cover:
+- **Step 2, every n:** the constant is in the XOR span of K_n's rows exactly when n is even (`constant_in_Kn`).
+- **Step 9, every list of replies:** t² − x² − z² = 4(AD − B²) (`cone_identity`) and (Σ ab)² ≤ (Σ a²)(Σ b²) (`cone_nonneg`), so pooled counts always lie in the cone.
+- **Step 12, every ring where 2 is a unit:** if A² = 1 and AB = −BA then (1 + A)(1 + B)(1 + A) = 2(1 + A), that is PQP = P/2 (`half_law`).
+- **Steps 13 and 16, every probability:** 4p(1 − p) = 1 − (1 − 2p)² (`delta_eq`), and the Fisher coefficient is 1/(1 − m²) (`fisher_eq`).
+- **Step 19, every type, finite or not:** Q is constant on R's fibres exactly when every permutation preserving R preserves Q (`recover_iff_perm_invariant`).
+- **Step 39, every biadditive sign:** the cocycle law (`cocycle`).
+- **Step 44, every GF(2) module with a symmetric alternating form:** the crossing law T_a T_q T_a = T_{T_a q} (`crossing_law`).
+- **Step 47, every such module:** a turn by an actor silent to x commutes with adding x (`turn_add_silent`), so for every size, a record of profiles leaves invariant choices in pairs and never singles out one.
+
+**Where the chain ends.** Every dimension of the framework has now been forced through the one comparison B and its one test (steps 1 to 47, 16 Lean files, all exit 0, ten steps proved for every size). Each is the test read at a different level: algebra, logic, memory, geometry, entropy, orthogonality, symmetry, composition, cost, dynamics, physics, language, identity, communication, conservation, gauge, generation, probability and time. The supplied items, collected:
 - the first other pair;
 - the constant, where the parity of the comparison graph fails (step 2);
 - whether anything fires: one global bit (steps 4, 45);
