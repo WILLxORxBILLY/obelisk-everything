@@ -645,4 +645,48 @@ fixed=collections.Counter(2*s_ for s_ in (1,2)); ind=collections.Counter(a+b for
 check(f"history shows in two-step statistics only: fixed shift {dict((k,Fr(v,2)) for k,v in fixed.items())}, fresh shifts {dict((k,Fr(v,4)) for k,v in ind.items())} (source: 1/2,0,1/2 and 1/4,1/2,1/4)",
       fixed[2]*2==2*1 and fixed[3]==0 and Fr(fixed[4],2)==Fr(1,2) and (Fr(ind[2],4),Fr(ind[3],4),Fr(ind[4],4))==(Fr(1,4),Fr(1,2),Fr(1,4)))
 
+# 21. Sibling walkthrough derivations, checked independently (agent-written on other branches, Dec 24; not record):
+#     OBL DERIVATION steps 17 and 20, FRAMEWORK steps 19 and 21.
+rngs=np.random.default_rng(21); ok_link=ok_meet=ok_kick=ok_forget=True
+X=np.array([[0,1],[1,0]]); Zm=np.diag([1,-1])
+for _ in range(500):
+    f=rngs.normal(size=(2,2)); f/=np.linalg.norm(f)
+    rho1=f@f.T; rho2=f.T@f; link=np.linalg.det(f)
+    gap=lambda r:(np.trace(r))**2-(np.trace(r@X))**2-(np.trace(r@Zm))**2
+    ok_link&= abs(gap(rho1)-4*link**2)<1e-12 and abs(gap(rho2)-4*link**2)<1e-12
+    u=rngs.normal(size=2); v=rngs.normal(size=2)
+    g=np.array([[u[a]*v[a^b] for b in (0,1)] for a in (0,1)])          # b becomes other(a,b)
+    ok_meet&= abs(np.linalg.det(g)-u[0]*u[1]*(v[0]**2-v[1]**2))<1e-12
+    for sgn in (1,-1):                                                  # side 2 forced on X: v0 = sgn*v1
+        vv=np.array([1.0,sgn]); h=np.array([[u[a]*vv[a^b] for b in (0,1)] for a in (0,1)])
+        u_after=np.array([u[0],sgn*u[1]])                               # side 1 takes the sign
+        ok_kick&= np.allclose(h,np.outer(u_after,vv)) and abs(np.linalg.det(h))<1e-12
+    t,xx,zz=1.0,rngs.uniform(-.5,.5),rngs.uniform(-.5,.5)
+    ok_forget&= abs((t*t-zz*zz)-((t*t-xx*xx-zz*zz)+xx*xx))<1e-12       # dropping the X lean adds x^2 to the gap
+check("meeting algebra: each side's gap = 4*link^2; a meeting b->other(a,b) on unlinked sides gives link = u0*u1*(v0^2-v1^2); a side forced on X stays unchanged and the other side takes its sign (acts back); forgetting the X lean raises the gap by x^2",
+      ok_link and ok_meet and ok_kick and ok_forget)
+# symmetry is recovery: Q recoverable from R iff Q is fixed by every permutation fixing R (all Q, R on 4 points)
+sym_ok=True
+for Rt in itertools.product(range(3),repeat=4):
+    G_=[pm for pm in itertools.permutations(range(4)) if all(Rt[pm[i]]==Rt[i] for i in range(4))]
+    for Qt in itertools.product(range(2),repeat=4):
+        rec=all(Qt[i]==Qt[j] for i in range(4) for j in range(4) if Rt[i]==Rt[j])
+        inv=all(Qt[pm[i]]==Qt[i] for pm in G_ for i in range(4))
+        sym_ok&= rec==inv
+# cost = number of ANDs: 3-input functions with 0, 1, 2 products (XOR and constants free)
+aff=[tuple((c^(a&1&x)^((a>>1)&1&y)^((a>>2)&1&z)) for x in (0,1) for y in (0,1) for z in (0,1)) for a in range(8) for c in (0,1)]
+aff=[a_ for a_ in aff]
+A0={tuple(v) for v in aff}
+A1={tuple(l0[i]^(l1[i]&l2[i]) for i in range(8)) for l0 in aff for l1 in aff for l2 in aff}
+prods={tuple(l1[i]&l2[i] for i in range(8)) for l1 in aff for l2 in aff}
+A2=set()
+for g_ in prods:                                   # the second product may take the first product as an input
+    ext=[tuple(l[i]^(c_&g_[i]) for i in range(8)) for l in aff for c_ in (0,1)]
+    for l0 in ext:
+        for l3 in ext:
+            for l4 in ext: A2.add(tuple(l0[i]^(l3[i]&l4[i]) for i in range(8)))
+A2|=A1
+check(f"symmetry is recovery on 4 points (all R with 3 values, all binary Q): {sym_ok}; 3-input cost by products: {len(A0)} free, {len(A1-A0)} one, {len(A2-A1)} two, {256-len(A2)} more (sibling: 16, 112, 128, 0)",
+      sym_ok and (len(A0),len(A1-A0),len(A2-A1),256-len(A2))==(16,112,128,0))
+
 print(f"\n{sum(OK)} of {len(OK)} replays pass")

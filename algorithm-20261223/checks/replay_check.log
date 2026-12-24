@@ -26,5 +26,7 @@
 26 PASS finite case of the geometry criterion: no coalescence, onto, distance-preserving and invariant inner product agree in 400 of 400 random machines (235 with all four, 165 with none)
 27 PASS transfer theorem: 771 connected graphs on 2-5 vertices, 55894 edge patterns, 7521 graph/endpoint choices, 1842 force a changed cycle, 5679 permit a silent route, Laplacian test agrees with cuts: True; four frames 512 of 4,096 pairs keep the return pattern; complete graphs 3..9: silent pair exactly for odd n: True (source: 771, 55,894, 7,521, 1,842, 5,679; 512)
 28 PASS history shows in two-step statistics only: fixed shift {2: Fraction(1, 2), 4: Fraction(1, 2)}, fresh shifts {2: Fraction(1, 4), 3: Fraction(1, 2), 4: Fraction(1, 4)} (source: 1/2,0,1/2 and 1/4,1/2,1/4)
+29 PASS meeting algebra: each side's gap = 4*link^2; a meeting b->other(a,b) on unlinked sides gives link = u0*u1*(v0^2-v1^2); a side forced on X stays unchanged and the other side takes its sign (acts back); forgetting the X lean raises the gap by x^2
+30 PASS symmetry is recovery on 4 points (all R with 3 values, all binary Q): True; 3-input cost by products: 16 free, 112 one, 128 two, 0 more (sibling: 16, 112, 128, 0)
 
-28 of 28 replays pass
+30 of 30 replays pass
