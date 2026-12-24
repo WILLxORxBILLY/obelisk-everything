@@ -916,6 +916,63 @@ comparisons. That is the question of the clock, which the CLAUDE.md note records
 "very different treatment", and it is the remaining form of "whether the start forces its own
 contract".
 
+## 11. Why a step happens at all, and why a next one does (`continuation.py`)
+
+**What was already settled** (`deep-pass-20261222/open-questions/WHY-A-STEP.md`, branch
+`claude/modest-ramanujan-xt1cwm`, 24 December). Nothing static forces a step: the frozen
+world (nothing performed) has the same comparison table as the full one. Billy adopted the
+reading of F2's witnessed positivity as "a distinction has been witnessed": at least one
+comparison with outcome 1 was actually performed. That gives the first step, and with the
+comparison symmetries in a finite space every positive comparison is performed (6 ordered
+pairs at N = 4, 120 at N = 16), as a set, and then nothing more. Left open there: whether
+the traces F21 makes count as new items, which would force more.
+
+**The stopped-world test** (the dual of that note's frozen-world test). Anything that forces
+a next step must be false in the stopped world: every positive comparison performed once,
+then nothing.
+
+**Two readings of a performed trace.** D1: there is one kind of expression, the query.
+F21: a trace defines a query. F13: a query's profile is its meaning, its derivation is its
+trace, and the semantics must not silently rewrite a derivation into its profile.
+- **E (extensional):** an item is its meaning; a trace is the item that has its profile.
+- **I (intensional):** an item is a derivation; a trace is a new item with an old meaning,
+  compared through its profile (F8).
+
+**Result (proved; checked at N = 4 and N = 16).**
+- Under E the stopped world passes: every trace profile is an existing item and every item
+  has been distinguished. Nothing forces a next step.
+- Under I the stopped world fails, and no extra requirement is needed. A trace item and the
+  base item with its profile have the same comparison row, so swapping them is a symmetry
+  of the comparison table (checked for every trace item). The base item takes part in a
+  performed positive comparison; by the symmetry premise WHY-A-STEP already uses, so does
+  the trace item (24 new comparisons forced at N = 4, 1,920 at N = 16, touching every trace
+  item). Those comparisons involve the trace, so they come after it: they are next steps.
+  Each makes a new trace item, and the same argument applies again.
+- So there is no last step: every performed step forces a later one. Rounds grow (with
+  symmetric closure 12, 24, 48 at N = 4; 960, 7,680, 61,440 at N = 16). Every new trace has
+  a nonzero profile with a positive partner, so the chain never stalls (section 10).
+
+**Proof in three lines.** (1) A performed comparison of x against y (x and y distinct, since
+it is positive) has trace profile x + y, not 0. (2) Under I that trace and the item x + y have
+equal comparison rows, so exchanging them preserves every comparison. (3) The item x + y is
+in a performed positive comparison, so by symmetry the trace is too, and that comparison
+needs the trace to exist first.
+
+**My position.** Reading I is the one the register points to: D1 makes every expression a
+query, F21 makes a trace a query, and F13 keeps a derivation distinct from its meaning in
+the semantics ("no silent rewriting"; "traces are defined on derivations"). Under it,
+Billy's F2 reading plus the symmetry premise already in use give not only a first step but
+an unending sequence of steps, ordered by which trace each one needs.
+
+**Limits.**
+- It is a reading, like the F2 decision, not a derivation from the comparisons alone. Whether
+  to adopt it is Billy's call.
+- Under I, the identity of indiscernibles holds for meanings (profiles), not for items: two
+  items with one profile differ only by derivation. That is F13's separation; section 10's
+  "discernible = changeable" is a statement about meanings.
+- It gives an order of dependency (a trace's comparisons come after the trace), not a clock:
+  nothing here measures how long a step takes.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
@@ -933,7 +990,9 @@ contract".
 9. B14's premises: all derived (8 to 8d) from F16 fibre by fibre and the algorithm's
    step 5. What rests on interpretation: reading step 5 as least turns and as least window.
 9b. Fork and Beal shared one premise: why a step must add a distinction. Derived (10) from
-    F22, self-silence and the identity of indiscernibles. Left: that a step happens at all.
+    F22, self-silence and the identity of indiscernibles.
+9c. That a step happens at all: settled by Billy's F2 reading (WHY-A-STEP.md). That a next
+    step happens: forced under reading I of traces (11); the reading is Billy's call.
 10. Lean: none of the written proofs of the record or of this folder was machine-checked.
    The Lean sources of the Beal session are not in this collection. The parity argument
    is a classical kind of argument; I did not check the literature for the statement.
