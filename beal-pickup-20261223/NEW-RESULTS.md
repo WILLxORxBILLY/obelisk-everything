@@ -1068,6 +1068,80 @@ Proof:
 - So sections 3 to 5 are results about one chosen measure. The forced content, without any
   measure, is the bound J >= m - t and its attainment.
 
+## 14. The turn derived, and what the 23 December syntheses add
+
+Sources: the 13 syntheses of 23 December in Billy's Drive folder `obelisk`. Each quote below
+was checked in the file itself.
+
+### 14a. F18 follows from the comparison, the witness and symmetry (`turn_derived.py`)
+
+`MULTI-CUT-COMPLEXITY-AND-ADMISSION.md`, section 4: "impose both no-new-witness outside
+span(q,x) and preservation of positive comparisons on deterministic indexed map F_q. Exactly
+F_q(x)=x+e(q)B(x,q)q follows, and e(q) is free. Global equivariance plus one observed change
+forces all turns; the idle rule remains admissible without motion."
+
+**Replayed here** (n = 2 and 4, every actor, every map). The conditions:
+- (i) F_q(x) lies in span(q, x);
+- (ii) positive comparisons stay positive;
+- (iii) neither stays neither (F6).
+
+These leave exactly two maps per actor, the identity and the turn. That gives 8 and 32,768
+menus, the source's counts. Without (iii) there are four: zero has no positive comparison to
+preserve, so it may be sent to q.
+
+The comparison symmetries are transitive on actors, so a menu that respects them is all-idle
+or all-turn.
+
+**The join.**
+- "One observed change" is Billy's reading of F2: a distinction has been witnessed.
+- "Global equivariance" is the Blueprint's first option when symmetry defeats choice: retain
+  the invariant set.
+- So F2 read as witnessed, F8 and that rule give F18 for every actor. The turn is not a
+  separate primitive.
+- The idle rule is section 10's step that changes nothing: admissible, but not a step in the
+  F22 sense.
+
+### 14b. What reading I adds beyond the profile is one bit (my reading)
+
+`GAMMA-FROM-RETENTION-TO-SELECTION.md`, section 2. With a turn, "arbitrary port effect on full
+memory, silence as identity, and full F19 crossing equality, all positive paths with the same
+endpoints have equal effects ... Retain endpoint and one first-activity bit."
+
+So in that model a trace item differs from the item with its profile by one bit: whether a
+positive comparison has acted. That is the bit Billy's F2 reading asks for. Reading I, under
+full F19, keeps the derivation's identity, but its effect beyond the endpoint is that one bit.
+The join is mine. The source's conditions (port effects on full memory, silence as identity)
+are part of it.
+
+### 14c. Qualifications
+
+- **Continuation is a premise.** `HOW-THE-BREAKTHROUGHS-BECAME-POSSIBLE.md`, section 1, on a
+  message of 17 December: "future continuation is an additional premise: bare otherness does
+  not itself supply evolution." This agrees with 11b.
+- **"Changes nothing" must name what is unchanged.** The same file, section 4: "Silent
+  crossing and refusal differ: position may change without new knowledge, whereas refusal does
+  not enact the interaction." Section 10, claim 1, is about the F22 state class. A silent F19
+  crossing swaps the ordered slots (Blueprint, F19 paragraph). That changes position without
+  changing any profile.
+- **Step 5 fixes what is added, not who adds it.** The same file, section 4, on Boundary.lean:
+  r is sufficient iff r = q XOR c; "This forces what new distinction must be acquired, not
+  which participant supplies it." In 8d the added reading is fixed up to complement; which
+  actor supplies it is not.
+- **Step 5 is a declared criterion.** `GAMMA`, section 5: "selection follows only after
+  declaring the criterion." The B14 chain holds once step 5 is declared as least turns and
+  least window, as 8c and 8d say.
+
+### 14d. The quarter turn appears independently, with a second cost
+
+`FIVE-CONTACT-TO-CONTEXTUAL-REUSE.md`, section 4 (context-1220, `Cycle.md`, 20 December): in
+the 48 mixed-parity triple sector, "consecutive answers transform (a,b)→(b,¬a). Four
+successful-contact futures suffice, but named-edge permission takes six." That is B14's
+T(a, b) = (b, 1 + a) with 4 states, in a different model. The same source adds a second
+measure: "Named-edge permissions require 2n states, not four."
+
+So 4 is the cost of predicting answers, not of predicting which act is permitted. B14's 0011
+is the answer side only.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?

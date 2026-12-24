@@ -29,6 +29,16 @@ theory. This is an audit, section by section, of `NEW-RESULTS.md`.
   - Earlier `.obl` files in this folder (`B16-decoder.obl`, `B16-parity.obl`) are table form,
     read by `obl_mini.py`. Their tables were computed in Python, so they are not native.
 
+## The turn itself is derived (`NEW-RESULTS.md` 14a, `turn_derived.py`)
+
+F18 follows from three things:
+- F2 read as witnessed ("one observed change");
+- F8 with F6: no new witness outside span(q, x), positive comparisons kept, neither kept;
+- the Blueprint's invariant-set rule ("global equivariance").
+
+Checked in dimensions 2 and 4, matching the source's counts. So everything below that uses
+`turn` rests on F2, F6, F8 and that rule.
+
 ## Rooted natively: written in .obl from ports, compare, other and turn
 
 All of them hold under `rooted/obl_native.py` (`rooted/native.out`).
