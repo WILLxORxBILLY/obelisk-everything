@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 29, 2026-12-24. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 30, 2026-12-24. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
 0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28, 02:52 and 03:49 UTC and ten more from 18:19 to 21:15 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 21, 00:40 to about 13:49 UTC (9:40 PM to 10:49 AM phone time). They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
@@ -197,6 +197,17 @@ So the record and the answer are other (their order matters) exactly when the re
 **One reading of all five (mine).** Two replies whose order matters give a signed product. That product is a quarter turn. A quarter turn is orthogonality made into a step, and doing it twice gives "not". Watching only part of it makes information leave and come back, which is entropy before any law of weights. So what memory must keep is the phase of the turn (which of the four states), not only the visible bit.
 
 **The constant 1 lives at the zero record.** The register disagrees with itself on whether 1 is free (C1 in the framework walkthrough). F17 says what is at stake: "the queries lost are exactly those yielding 1 where every s ∈ S yields 0 (cell 5)" (Q233). Checked here on 400 random draws: with 1, derivation reaches every forced question; without it, it falls short exactly when some case reads 0 on every kept question, and only questions that say 1 there are lost. That rule predicts a shortfall in about 314 of 400 draws of the register's kind (about ±8); the register reports 324 on its own draw. My reading: without 1, everything derived says 0 where every kept question says 0, as a linear map keeps the origin in place; the constant is what lets a question leave that point. The cone study puts the zero record at the apex (Q192). So the dispute about the constant is a dispute about whether "nothing kept" is a special place.
+
+## The "supplied" items, searched (Dec 24)
+
+Billy: "find all these answers they're all somewhere to be found". Six readers searched the whole collection for each item this write-up called supplied or open. 110 findings, every quote exact by script: `open-questions/README.md`. In short:
+
+- **Which question:** nobody has to choose. Each item is a question, closure under otherness fixes the family, a history is a question about its continuations, and on directed lines the expressions generate all their own tests. The full proof for the whole algebra is not done.
+- **Which step, and in what order:** order and direction are forced (strict containment of forced questions; a built-in phase; the four-step order under minimum memory). Which step is forced once a duty is stated (one survivor of the successful menus). That a step occurs from the primitives alone is not found.
+- **Weights:** forced under stated conditions in several ways (every window reproducing the law; erasure; squared overlap from calibration or a tie requirement). The same structure also allows every bias, so the conditions do the work.
+- **"Nothing kept":** zero is built; the constant one matters only at the all-zero case, and is built from the probes when that case does not occur.
+- **Reaching every state:** forced from minimum predictive memory plus an entry condition; minimum memory is itself a chosen principle.
+- **Does the start force its own duty:** no, for the bare primitives (countermodels); yes, once a duty such as a required handoff or one continuing actor is added.
 
 ## The three walkthroughs (Dec 23)
 
@@ -567,6 +578,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
+
+**Version 30.** Adds "The supplied items, searched": 110 checked findings on which question, which step, weights, the zero record, reachability and enactment (`open-questions/`).
 
 **Version 29.** Adds: the angle of the turn, the residual and the entropy are three measures of what the record misses (checked); entropy as the bits a record value fixes, with one sum for every kind of entropy (Q237 to Q243).
 
