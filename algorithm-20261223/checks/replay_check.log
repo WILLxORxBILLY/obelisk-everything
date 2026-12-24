@@ -23,5 +23,6 @@
 23 PASS entropy = sum h2(p_i) I_i - DTC with DTC >= 0; squared orthogonal residual = 2p(1-p)I; at fair input H(Y)+DTC = 2 sum of residuals; OR of two of four fair bits: H=0.811278, total influence 1, DTC=0.188722
 24 PASS the fair entropy minimum at saturated width m is at most ceil(log2 m)+1 for m = 2..199 (logarithmic despite 2^m differences)
 25 PASS cone chart: 1=d^2+V+U and 0<=d<=r<=1 always; cone r=d exactly when every record forces the answer (1009 cases); cylinder r=1 exactly when the record is independent (1699 cases); I-W^2=(delta/2)[[1,-1],[-1,1]], failed return delta/2, delta=1 exactly at maximum entropy
+26 PASS finite case of the geometry criterion: no coalescence, onto, distance-preserving and invariant inner product agree in 400 of 400 random machines (235 with all four, 165 with none)
 
-25 of 25 replays pass
+26 of 26 replays pass

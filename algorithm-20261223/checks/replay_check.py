@@ -550,4 +550,52 @@ for pp in [Fr(1,3),Fr(1,5),Fr(2,7),Fr(1,2),Fr(9,10)]:
     okT&= abs(h2(float(pp))-1)<1e-12 if dl==1 else h2(float(pp))<1
 check(f"cone chart: 1=d^2+V+U and 0<=d<=r<=1 always; cone r=d exactly when every record forces the answer ({nforced} cases); cylinder r=1 exactly when the record is independent ({nind} cases); I-W^2=(delta/2)[[1,-1],[-1,1]], failed return delta/2, delta=1 exactly at maximum entropy", okS and okCone and okCyl and okT)
 
+# 19. When future participation determines geometry (3-studies/exchange-and-witnesses/metric-29078/Read.md), finite case.
+#     Random finite machines with real readouts; X = distinct future profiles (words up to length L); A = prefix by a.
+#     Check: (1) no pair coalesces under repetition  <=>  (2) A maps X onto X  <=>  (3) A preserves the sup distance
+#     <=>  (4) some positive inner product on V = span(X - X) is preserved by every action.
+rngg=np.random.default_rng(3); agree=0; trials=0; both_kinds=[0,0]
+for _ in range(400):
+    n=int(rngg.integers(2,6)); acts_=2
+    perm_mode=rngg.random()<0.5
+    delta_=[(rngg.permutation(n) if perm_mode else rngg.integers(0,n,size=n)) for _ in range(acts_)]
+    readout=rngg.integers(-2,3,size=n).astype(float)
+    L=2*n; words=[w for k in range(L+1) for w in itertools.product(range(acts_),repeat=k)]
+    def run(st,w):
+        for a in w: st=delta_[a][st]
+        return st
+    prof=lambda st:tuple(readout[run(st,w)] for w in words)
+    X=sorted({prof(st) for st in range(n)})
+    rep={prof(st):st for st in range(n)}
+    Aon=[{x:prof(delta_[a][rep[x]]) for x in X} for a in range(acts_)]
+    c1=all(len(set(Aon[a].values()))==len(X) for a in range(acts_))           # injective on finite X  <=> no coalescence
+    c2=all(set(Aon[a].values())==set(X) for a in range(acts_))
+    sup=lambda x,y:max(abs(u-v) for u,v in zip(x,y))
+    c3=all(abs(sup(Aon[a][x],Aon[a][y])-sup(x,y))<1e-12 for a in range(acts_) for x in X for y in X)
+    # (4): build the group generated on X if all actions permute X, average the Gram form over it; else test invertibility on V
+    D=np.array([np.subtract(x,X[0]) for x in X[1:]]) if len(X)>1 else np.zeros((0,len(words)))
+    if D.shape[0]==0: c4=True
+    else:
+        Bv=np.linalg.svd(D)[2][:np.linalg.matrix_rank(D)]          # orthonormal basis rows of V
+        def matA(a):
+            imgs=np.array([np.subtract(Aon[a][x],Aon[a][X[0]]) for x in X[1:]])
+            co=np.linalg.lstsq(D@Bv.T,imgs@Bv.T,rcond=None)[0]          # V-coordinates map (row convention)
+            return co
+        Ms=[matA(a) for a in range(acts_)]
+        if all(abs(np.linalg.det(M_))>1e-9 for M_ in Ms):
+            G=np.eye(len(Bv)); frontier=[np.eye(len(Bv))]; group=[np.eye(len(Bv))]
+            for _ in range(200):
+                new=[]
+                for g_ in frontier:
+                    for M_ in Ms:
+                        h_=g_@M_
+                        if not any(np.allclose(h_,q_) for q_ in group): group.append(h_); new.append(h_)
+                if not new or len(group)>500: break
+                frontier=new
+            G=sum(g_@g_.T for g_ in group)
+            c4=len(group)<=500 and all(np.allclose(M_@G@M_.T,G) for M_ in Ms)
+        else: c4=False
+    trials+=1; agree+= c1==c2==c3==c4; both_kinds[int(c1)]+=1
+check(f"finite case of the geometry criterion: no coalescence, onto, distance-preserving and invariant inner product agree in {agree} of {trials} random machines ({both_kinds[1]} with all four, {both_kinds[0]} with none)", agree==trials and min(both_kinds)>0)
+
 print(f"\n{sum(OK)} of {len(OK)} replays pass")
