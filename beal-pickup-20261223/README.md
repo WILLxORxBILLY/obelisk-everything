@@ -10,6 +10,7 @@ with supplements in `05-`, `08-`, `09-`, `10-sprint30*` of the same zip and `11-
 - `NEW-RESULTS.md`: what was added here. Start with this file.
 - `LEDGER.md`: all 62 results of the session, each as record, query, control, status.
 - `B16-decoder.obl`: the finished B16 step in table-form .obl.
+- `quarter_turn_*.py`: B14's premise with the native cost of least F18 turns.
 - `cylinder_f18*.py`: the cylinder as an average of F18 turns (n = 2 tick, n = 4 generator,
   rate bound, coset search for n = 8).
 - `cylinder_two_mirror.py`: second run of the cylinder join (general two-mirror law, F18 check).

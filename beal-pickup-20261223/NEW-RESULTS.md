@@ -597,6 +597,43 @@ Beal F18 frame are one process: the random F18 process with a fixed actor law, r
 through "which site". The cylinder's dissipation is the hidden actor. Keep the actor and
 the tick becomes a single mirror (an F18 turn) with no loss.
 
+## 8. B14's open premise with a native cost
+
+**The record's question (B14, 10:02 AM).** A binary reading with persistence (each value
+holds for at least m readings) and the least predictive memory forces the quarter turn 0011
+(m = 2). The record says the choice "least memory" is supplied, not derived from the kernel.
+
+**Native replacement.** Cost = the least number of F18 turns that enact the map. Question:
+among deterministic F18 words, read by comparison with a fixed profile, which persistent
+readings come first, and are they the quarter turn? (`quarter_turn_cost.py`,
+`quarter_turn_actors.py`, `quarter_turn_types.py`)
+
+**Theorem (proved by exhaustion over all types; valid in every dimension).** A k-turn word
+moves only inside the span of its actors, so dimension 2k shows every reading it can make;
+and by Witt's theorem a word is fixed up to the symplectic group by the comparisons and the
+linear relations of its actors. All 21 types of words with one to three turns were tested
+in GF(2)^6.
+
+- No word of one or two turns has a persistent reading. (One turn gives 01; two turns on
+  a positive pair give order three, the record's B00 counterexample, with a run of 1.)
+- Three turns is the least cost. A three-turn word has a persistent reading exactly when
+  its actors are independent and at least one pair compares positively.
+- At that cost the comparison graph decides the pattern:
+  - actors in one connected piece (a chain a-b-c of positive comparisons, or a triangle):
+    the only persistent reading is **0011, the quarter turn**;
+  - one positive pair and one silent actor: the only persistent reading is 000111.
+
+In Sp(4,2) (the symmetric group on six letters, with turns as swaps) these are the 90
+four-cycles and the 120 "three-cycle times a separate swap" maps.
+
+**What this changes.** B14's supplied principle "least predictive memory" can be replaced
+by two native ones: least enacted turns (F18 cost) and one connected piece of comparisons
+(the actors all interact). Both pick the quarter turn, and here they agree with B14: the
+quarter turn needs 4 predictive states, its only rival 6.
+
+**What it does not change.** Persistence (each value holds at least two readings) is still
+supplied. Without it the cheapest motion is a single turn, which reads 01.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
@@ -611,8 +648,8 @@ the tick becomes a single mirror (an F18 turn) with no loss.
 7. Same-length rational minimum: 9 <= N(8) <= 12, and n_Q(k) = k+1 in general (B15).
 8. Cylinder and F18: done for n = 2 and n = 4 (7g). Open: the 8-step path with blocks
    that are not cosets, and any n = 2^k >= 8.
-9. Does the start force minimum predictive memory and persistence, or are they separate
-   conditions (B14, the record's own open question at 10:02 AM)?
+9. Does the start force persistence? Least memory is replaced by least turns plus one
+   connected piece of comparisons (section 8); persistence itself is still supplied.
 10. Lean: none of the written proofs of the record or of this folder was machine-checked.
    The Lean sources of the Beal session are not in this collection. The parity argument
    is a classical kind of argument; I did not check the literature for the statement.
