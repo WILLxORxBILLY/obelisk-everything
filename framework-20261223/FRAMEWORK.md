@@ -810,10 +810,26 @@ Billy asked me to follow the math and logic. This section does not survey the ar
 
 **What steps 40 to 43 add.** Generation and execution are the test on the present and on the past. Probability is forced at exactly the points the test forces, and supplied between them. Time is a phase the dynamics carries, with its period forced by the cycles, and order is the count of outcomes that depend on it. None adds structure.
 
+**Attacking the firing gap** [Lean, mine: `checks/Firing.lean`, exit 0, in 1, 2 and 3 pairs]. Every dimension leaves the same thing unforced: whether a turn fires, and which. Here I force it as far as the comparison allows, using the strongest law the comparison itself supplies, name-independence.
+
+44. **The crossing law is name-independence.** T_a ∘ T_q ∘ T_a = T_{T_a q} as maps, for all a and q. So relabelling by any turn carries the rule "turn by q" to the rule "turn by the relabelled q". A firing bit that respects the comparison must be constant on orbits.
+45. **So the firing freedom is one bit.** The turns act transitively on nonzero profiles, so a name-independent firing bit is constant: either nothing ever fires, or every enabled turn can. The per-actor freedom, 2^(4^k − 1) menus, collapses to one global bit: whether anything happens. This is "One observed change anywhere now forces every turn." (`3-studies/exchange-and-witnesses/admissible-operations/README.md`), checked.
+46. **No name-independent rule can choose which actor fires.** At a nonzero target x, the enabled actors are the 2^(2k − 1) profiles other to x. The turns that fix x already move any enabled actor to any other. So a rule that respects the comparison cannot pick one deterministically, and the only invariant weighting is uniform, 1/2^(2k − 1). *Consequence:* the comparison alone yields either no event or a uniform mixture over enabled actors. That is the second forced point of step 41: weights are forced by symmetry exactly here.
+47. **A record of profiles can narrow the choice to two, never to one.** Mark profiles in the record and keep only the turns that fix the marks and x. With one mark m other to x, exactly two actors are fixed: m and m ⊕ x. With two marks, the number of fixed actors is 0, 2 or 4 over all 3,375 cases, never 1. The reason holds for any number of marks: every turn that fixes x commutes with a ↦ a ⊕ x = T_x(a), so fixed actors come in pairs. One bit is always left, which of a and T_x(a) fires, that is, the orientation of the crossing.
+
+**What steps 44 to 47 settle.** The firing gap is now exact. It has three parts:
+- one global bit: whether anything happens;
+- a symmetry-breaking record, which the comparison cannot supply (otherwise only a uniform mixture);
+- one orientation bit per crossing pair, which no record of profiles can supply.
+
+So the gap is a genuine primitive. It cannot follow from B, because B's own symmetries act transitively on every choice it would have to make. This also settles C12 (below).
+
 **Where the chain ends.** Every dimension of the framework has now been forced through the one comparison B and its one test (steps 1 to 43, 14 Lean files, all exit 0). Each is the test read at a different level: algebra, logic, memory, geometry, entropy, orthogonality, symmetry, composition, cost, dynamics, physics, language, identity, communication, conservation, gauge, generation, probability and time. The supplied items, collected:
 - the first other pair;
 - the constant, where the parity of the comparison graph fails (step 2);
-- whether a turn fires, and so the order of a word (steps 4, 24);
+- whether anything fires: one global bit (steps 4, 45);
+- a symmetry-breaking record, or else a uniform mixture over enabled actors (step 46);
+- one orientation bit per crossing pair, which no record of profiles supplies (step 47);
 - the criterion that selects among allowed actions (step 11);
 - the weights between the forced points (step 41);
 - the real completion (step 9);
@@ -870,7 +886,7 @@ What is still supplied, in every dimension, is what happens next: which step, in
 - **C9. Grants.** The Grand Plan: "Active coordination needs a valid grant." (`r3-architecture-028`). Dec 20, 23:42 UTC: the grant and mandate layer withdrawn as the AI's own addition (`r3-architecture-003`).
 - **C10. Recovery as the centre.** Dec 21, 00:15 UTC: "I made the mathematics of recovery, retention and transfer the organizing principle of the whole undertaking." called a mistake (`r3-architecture-032`). Dec 22 syntheses organize around keeping and cost again (`O-newest-002`).
 - **C11. Proof status of `Shared.optimal`.** Dec 21: "now formally proved in Lean, end to end" (`ov-beal-015`). Dec 22: "remains a source recovery obligation" (`r3-cost-002`). The Dec 22 spine adds that the late names were "not found among 813 distinct archived Lean source objects" (`DRIVE:SPINE` §III).
-- **C12. Direction.** Dec 20, earlier: the architecture needs a supplied direction bit. Dec 21, 00:40 UTC: "I would withdraw the suggestion that the architecture generally requires an independently supplied direction bit." (`main.md:3954`).
+- **C12. Direction.** Dec 20, earlier: the architecture needs a supplied direction bit. Dec 21, 00:40 UTC: "I would withdraw the suggestion that the architecture generally requires an independently supplied direction bit." (`main.md:3954`). **Settled by the math (chain step 47):** whenever the record is made of profiles, a unique deterministic choice needs exactly one supplied orientation bit, which of a and T_x(a); no profile record can supply it. Where the record names its ports outright (as on the seven-port receiver) the symmetry is already broken, and a selection criterion is supplied instead (C17). So both statements hold in their own setting: the Dec 20 claim for profile records, the Dec 21 withdrawal for named wirings.
 - **C13. Gap counts.** 177 of 891 open (v10, in repo) versus 121 (v11, Drive). Same gaps, newer count.
 - **C14. Language.** September: "language is a convention to communicate meaning, it isn't the meaning itself." (Q63). Dec 20: "The language is the logic is the math is the meaning is the memory" (Q30). **Settled by the math (chain steps 29 and 30):** terms are convention, and the set of nameable functions is forced: exactly the determined ones. Both statements hold, at two levels.
 - **C15. Geometry and dynamics.** Nov 22 hope that the cone invites quantum field theory (`gap-geometry-044`) versus Dec 21: "The geometry will never "establish" any "dynamics"" (Q134).
