@@ -320,6 +320,13 @@ Q=[
 (313, 'roots', '.obl produce.', 'Jacobi-unique positive production $F(x,y) = B(x,y)\\cdot(x \\oplus y)$', '1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md', 'by 2026-12-20'),
 (314, 'roots', '.obl witness is a different word.', 'Computes $N=[A,B]$, $\\omega=\\operatorname{tr}(CN)$', '1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md', 'by 2026-12-20'),
 (315, 'roots', '.obl: no stored record.', 'No `Memory`, `Record`, `keep`, global `wire` matrix', '1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/README.md', 'by 2026-12-20'),
+(316, 'symmetry', 'The register rule for symmetric choice.', 'A deterministic choice respecting relabeling must be fixed by every symmetry of the visible situation.', '1-obl-language/20261222-repo-obelisk-obl-foundations/obl-implementation-edition/Blueprint.md', '2026-12-20 (folder date)'),
+(317, 'symmetry', 'The three options.', 'If symmetry defeats individual choice, retain the invariant set, use an authorized priority or record an unresolved conflict.', '1-obl-language/20261222-repo-obelisk-obl-foundations/obl-implementation-edition/Blueprint.md', '2026-12-20 (folder date)'),
+(318, 'symmetry', 'D1: everything is built from queries.', 'Everything else must be built from queries.', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D1/text.md', 'by 2026-12-18'),
+(319, 'symmetry', 'F3: a query reads through comparison.', '`q_a(x) = D(a, x)`. `x` is the probe, `q_a(x)` the outcome', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F3/text.md', 'by 2026-12-18'),
+(320, 'symmetry', 'F12: selection lives in the formulation.', '**home of A1 (execution law) and A2 (selection)**', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F12/text.md', 'by 2026-12-18'),
+(321, 'symmetry', 'F12: assumptions are not global.', 'Assumptions are no longer global: constant availability, R1, finiteness, the execution law and selection are _components of a formulation_.', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F12/text.md', 'by 2026-12-18'),
+(322, 'symmetry', 'A derived profile does not admit itself.', 'A derived profile is not self-admitting', 'drive:CROSSINGS-CONTINUITY-AND-ADMISSION.md', '2026-12-23 (Drive)'),
 ]
 ws=lambda t: re.sub(r'\s+',' ',t).strip()
 out=open('deep-pass-20261222/claims/WRITE-UP.jsonl','w')

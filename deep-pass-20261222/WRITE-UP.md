@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 40, 2026-12-24. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 41, 2026-12-24. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
 0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28, 02:52 and 03:49 UTC and ten more from 18:19 to 21:15 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 21, 00:40 to about 13:49 UTC (9:40 PM to 10:49 AM phone time). They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
@@ -224,6 +224,15 @@ F15 already calls a separating pair a witness (Q290). From the turn T_a(x) = x +
 ## How the chain is rooted in the register and .obl (Dec 24)
 
 From the language up: one expression, the query (Q306); one constructor, `other`, self-cancelling (Q307); items are their relationships (Q299). Profiles form a binary vector space (Q308), and comparison extends to them (Q309), the .obl word `compare` (Q311). Derived and checked on 349 random tables (`tools/roots_check.py`): pairing a profile with an item's profile gives its outcome at that item, so the comparison is alternating and non-degenerate. The space every check used is F7 and F8, not an outside model; only its size was chosen. The step is .obl `turn` (Q312) and `produce` (Q313). A positive encounter produces x + y, other to both inputs; a silent one produces nothing. The trace is the record of enacted interactions and never cancels (Q300, Q301); .obl has no other store (Q315). With Billy's two decisions (F2 witnessed; reading I, Q289, Q310), the produced trace is a new item with an old item's row, and the symmetry premise forces its comparisons next: no last step (other session's `continuation.py`, rerun here). The one link the register does not state is that symmetry premise. My reading: it is F13's "profile = meaning" applied to the law of what happens. Corrections: the record step is not supplied (F20 gives it), and version 39's "continuation must come from A1" held only under reading E and is withdrawn. Details: `open-questions/ROOTS.md`.
+
+## The symmetry premise, followed through (Dec 24)
+
+The register's rule is "A deterministic choice respecting relabeling must be fixed by every symmetry of the visible situation." (Q316), with three options when symmetry blocks a choice (Q317). Checked exhaustively at N = 4 (`tools/symmetry_premise_check.py`), the premise splits three ways.
+- **Derived.** A law is built from queries (Q318), and a query reads its argument only through comparison (Q319). So under reading I a trace item is treated exactly as the base item with its profile, and the stopped world is not fixed by the symmetries: the smallest fixed set holding it is all 27 positive comparisons.
+- **A choice.** A law may still give a priority to particular profiles ("perform x against y only"). That run is one step and stops. With no priority the steps never stop (6, 48, 2,112, 3,134,208). F12 places selection in a formulation (Q320, Q321). My reading: in the bare frame nothing authorizes a priority, so every step forces a later one; a stop is a fact about a formulation.
+- **What fails without the first part.** If the law could see derivation, the stopped world is fixed by its symmetries and stopping is consistent.
+
+My reading: existence counts derivations and action counts meanings, which is F13's split (Q276). A trace taking part is still Billy's decision: "A derived profile is not self-admitting" (Q322). Details: `open-questions/SYMMETRY-PREMISE.md`.
 
 ## The "supplied" items, searched (Dec 24)
 
@@ -605,6 +614,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
+
+**Version 41.** Adds the symmetry premise followed through: one part derived from D1 and F3, one a choice placed in a formulation by F12, and the stopped world consistent if the law could see derivation; checked (Q316 to Q322).
 
 **Version 40.** Adds "How the chain is rooted in the register and .obl"; corrects version 38 (F20 gives the record) and withdraws the A1 conclusion of version 39 under reading I (Q306 to Q315).
 
@@ -1205,6 +1216,13 @@ The full quotes are in `claims/WRITE-UP.jsonl`. Files that start with `drive:` a
 | Q313 | by 2026-12-20 | `1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md` | 126 |
 | Q314 | by 2026-12-20 | `1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md` | 127 |
 | Q315 | by 2026-12-20 | `1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/README.md` | 8 |
+| Q316 | 2026-12-20 (folder date) | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-implementation-edition/Blueprint.md` | 362 |
+| Q317 | 2026-12-20 (folder date) | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-implementation-edition/Blueprint.md` | 362 |
+| Q318 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D1/text.md` | 11 |
+| Q319 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F3/text.md` | 3 |
+| Q320 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F12/text.md` | 10 |
+| Q321 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F12/text.md` | 14 |
+| Q322 | 2026-12-23 (Drive) | `drive:CROSSINGS-CONTINUITY-AND-ADMISSION.md` | 44 |
 
 ### Findings used above
 
