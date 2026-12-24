@@ -6,7 +6,13 @@ completion`, `06-sprint30b`, `09-sprint30e`). Footers: 12:19 AM to 8:17 AM, then
 request with no visible answer. The record gives no calendar date or time zone.
 
 Same reading guide as `LEDGER.md`. "Replayed" = rebuilt from the written definitions and
-computed exactly (`fork_replay.py`, `fork_bridges.py`). Fork's own status words are kept.
+computed exactly (`fork_replay.py`, `fork_replay2.py`, `fork_bridges.py`). Fork's own status
+words are kept.
+
+Count: 44 entries (with lettered sub-entries). Replayed exactly here: 27. The 9:57 request:
+picked up (entry 39). Not replayed: 16, either because the setting is missing from every
+recovered source (for example 12, 13, 21, 26, 28, 32, 35) or because the entry is a statement
+of architecture or a definition rather than a computable result (for example 2, 4, 15, 22).
 
 ---
 
@@ -28,8 +34,13 @@ computed exactly (`fork_replay.py`, `fork_bridges.py`). Fork's own status words 
 5. **Transfer.** Under occupied binary transfer A gives B exactly K(A) minus K(B);
    6,561 ordered four-question profiles, 2,384 mutually productive pairs. Here: replayed
    (6,561 and 2,384; formula 9^4 - 2·7^4 + 5^4).
-6. **Network theorem** (fixed contacts, irreversible acquisition; 254,253 configurations).
-   Here: not replayed (setting not complete in the main record).
+6. **Network theorem.** One binary question on a fixed contact graph; each node forced 0,
+   forced 1 or free; a forced node gives its answer to an adjacent free node. All orders end
+   in the same profile iff no connected region of initially free nodes touches both a forced
+   0 and a forced 1 (setting from the S13 supplement). Here: replayed exactly by exploring
+   every order: configurations 3, 18, 216, 5,184, 248,832 and unique results 3, 18, 204,
+   4,224, 158,832 for 1 to 5 nodes (totals 254,253 and 163,281); the boundary condition
+   agrees with the exploration in every case.
 7. **Signed incidence** H(y, x) = (-1)^(y.M^T x): rank r gives 2^r classes and entropy r
    bits under a supplied distribution. Here: the ring case replayed (item 8).
 8. **Ring.** D = 2^(-n/2) H: D*D = DD* = I + G, DG = GD = D, D^2 = T(I + G), not invertible
@@ -39,11 +50,18 @@ computed exactly (`fork_replay.py`, `fork_bridges.py`). Fork's own status words 
    ten +I and six -I. Here: replayed (with i·X·Z as the Hermitian involution).
 10. **Holonomy.** beta(T_a u, v) = beta(u, v) + beta(a, u) beta(a, v), and
     beta(T_a u, T_a v) = beta(u, v). Here: replayed for every a, u, v in dimensions 2, 4, 6.
+10b. **Crossing.** For a positive pair a, x with c = a + x: T_a(x) = T_x(a) = c, the turns do
+    not commute, and T_a T_x = T_c T_a = T_x T_c (fills the clipped relation, S13 G01206).
+    Here: replayed for every positive pair in dimensions 2, 4, 6.
 
 ## F02. 12:35 to 1:00 AM: force XOR from a shared interior
 
-11. **Fusion forces XOR** when the shared input is essential and the interior is
-    eliminated (reported Lean, arbitrary input types). Exact hypotheses clipped. Not replayed.
+11. **Fusion forces XOR.** Readings f(a, h), g(b, h) with h essential to both; a
+    nonconstant distinction made from the two readings that does not change with h is
+    f + g + c (written statement in the S13 supplement; reported Lean). Here: replayed
+    exhaustively for one private bit each and one or two shared bits (192 cases, every one
+    XOR or its complement), and the example f = 1+a+bc, g = bc+d gives a+d; with OR in
+    place of AND the result is constant.
 12. **Substitution.** A replacement preserves all continuing ability iff L(R) = L(A) in the
     additive model; L's definition missing. Not replayed.
 13. **Closure growth.** At most 2 + 2n + 10·binom(n, 2) results with two essential
@@ -69,7 +87,11 @@ computed exactly (`fork_replay.py`, `fork_bridges.py`). Fork's own status words 
 20. **Invisible variations.** K_f = variations invisible everywhere; translates agree iff
     x + y in K_f; minimal memory V / K_f; the turn T_a descends iff a in K_f or K_f-perp.
     Here: replayed on 400 random functions on GF(2)^4 (proof: T_a(x + k) = T_a(x) + k +
-    beta(a, k) a).
+    beta(a, k) a). **Census** (supplement 0130): of all 65,536 functions on GF(2)^4, 28,520
+    have no nontrivial answer-preserving turn, 23,520 exactly one, 13,496 several. Here:
+    replayed exactly, with "nontrivial" = not the identity on V / K_f (my reading; counting
+    every turn with a not 0 gives 27,648 / 23,040 / 14,848 instead). Open in the record:
+    why a uniquely determined turn must occur.
 
 ## F06. Finite completion, active representation, missing entropy
 
@@ -101,7 +123,15 @@ computed exactly (`fork_replay.py`, `fork_bridges.py`). Fork's own status words 
     Here: replayed.
 30. **Compression defect.** D = P T^2 P - (P T P)^2 = L*L. Here: replayed (section 7a).
 31. **The triangle.** 1 = d^2 + V + U. Here: replayed (section 7a), with the angle form (7b).
-32. **Same mean, different entropy** (7/8; .875 vs .903075308). Pending exact definitions.
+32. **Same mean, different entropy** (7/8; .875 vs .903075308). Not replayed: no source
+    gives the two functions. Worked example from the supplement replayed: two fair bits,
+    Y = A + B; keeping A gives U = 1, V = 0, one bit; keeping A + B gives U = 0, V = 1.
+32b. **One crossing** forces r^2 - d^2 = (3/64) r^4, so the conditional entropy is at most
+    0.0928819774 bits. Here: replayed (from the bound of item 34).
+32c. **Symmetric frame** d^2 - X^2 - Z^2 = 3(ab + bc + ca). Here: replayed exactly.
+32d. **Rational unit vectors** have an odd denominator and exactly one odd numerator, so a
+    zero sum needs an even number (the 52-point argument). Here: replayed (508 points).
+32e. **Antipodal pair** H(Y|X) = H2(h/2): 0, .5436, .8113, .9544, 1. Here: replayed.
 
 ## F10. 6:48 to 7:29 AM: entropy boundaries and the operator quarter turn
 
@@ -109,8 +139,9 @@ computed exactly (`fork_replay.py`, `fork_bridges.py`). Fork's own status words 
     and joined to Beal's 0011 (Bridge 2, section 8d).
 34. **Bound** H(Y|R) <= g(sqrt(1 - U)), g(a) = H2((1 - a)/2). Here: the same bound appears
     in 7b (derived independently there).
-35. **256 functions of three fair inputs:** balanced 70, affine 16 replayed; "18" pending the
-    exact condition.
+35. **256 functions of three fair inputs:** balanced 70 and affine 16 replayed. The "18"
+    is not defined in any recovered source; "balanced and uncorrelated with each input"
+    gives 8, so the record means some other condition. Not replayed.
 
 ## F11. 7:29 to 8:17 AM: full hidden cube and the selector law
 

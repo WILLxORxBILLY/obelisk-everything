@@ -780,7 +780,12 @@ defect D = L*L appear, and its 7:29 AM report has the operator quarter turn and 
 selector law. It ends at 9:57 AM with a request that has no visible answer: read the other
 threads (Beal among them) and find the bridges, using the Obelisk algorithm.
 
-**Replayed exactly** (definitions complete in the record): the incidence identity; the ring
+**Replayed exactly** (27 of 44 ledger entries; settings from the record and its supplements):
+the network theorem's whole census (254,253 configurations, 163,281 with one result; the
+boundary condition agrees with exploring every order); the fusion theorem (XOR forced, 192
+cases); the descent census 28,520 / 23,520 / 13,496 of all 65,536 functions; the one-crossing
+bound 0.0928819774 bits; the crossing T_a T_x = T_c T_a = T_x T_c for all 2,142 positive
+pairs; the incidence identity; the ring
 matrices D*D = I + G, DG = GD = D, D^2 = T(I + G) for n = 2 to 6; the signed loop (ten +I,
 six -I); the holonomy law for every turn in dimensions 2, 4, 6; the transfer counts 6,561 and
 2,384; the 192 of 19,683 rectangle tables; the descent law for invisible variations; the
