@@ -226,3 +226,52 @@ minusI = [[Fr(-1) if i == j else Fr(0) for j in range(4)] for i in range(4)]
 one = [Fr(1)] * 4; tvec = [Fr(1), Fr(1), Fr(-1), Fr(-1)]
 c9 = (JT2 != minusI) and matvec(JT2, one) == [-x for x in one] and matvec(JT2, tvec) == [-x for x in tvec]
 print(('PASS ' if c9 else 'FAIL ') + '9 (JT)^2 = -I on the carrier but not on the whole space when a fibre has four cases')
+
+# --- 10. The angle. In one class of n cases with k answers yes, mean answer m = (2k - n)/n. On the carrier
+# (the class's constant e1 and e2 = t - m e1) the matrix of JT is [[m, 1 - m^2], [-1, m]] in the basis (e1, e2):
+# trace 2m and determinant 1, a rotation whose cosine is m. The answer's variance in the class is 1 - m^2.
+good = True
+for n in range(1, 9):
+    for k in range(0, n + 1):
+        m = Fr(2 * k - n, n)
+        t = [1] * k + [-1] * (n - k)
+        e1 = [Fr(1)] * n
+        e2 = [Fr(ti) - m for ti in t]
+        P = [[Fr(1, n)] * n for _ in range(n)]
+        Tm = [[Fr(t[i]) if i == j else Fr(0) for j in range(n)] for i in range(n)]
+        Jm = [[2 * P[i][j] - (1 if i == j else 0) for j in range(n)] for i in range(n)]
+        JT = matmul(Jm, Tm)
+        img1, img2 = matvec(JT, e1), matvec(JT, e2)
+        good &= img1 == [m * a - b for a, b in zip(e1, e2)]                    # JT e1 = m e1 - e2
+        good &= img2 == [(1 - m * m) * a + m * b for a, b in zip(e1, e2)]      # JT e2 = (1-m^2) e1 + m e2
+        var = Fr(sum((ti - m) ** 2 for ti in t), n)
+        good &= var == 1 - m * m
+print(('PASS ' if good else 'FAIL ') + '10 on the carrier JT is a rotation with cosine m (trace 2m, det 1); variance in the class = 1 - m^2')
+
+# --- 11. Entropy counts the bits the record leaves free (exponential study). Complete two-level order: a lower
+# points below b upper points; a fair independent switch per point; J = the down-closure of what is switched on.
+# Brute force the law of J and compare its Shannon entropy with H = b + a 2^-b, and with E c(J).
+good = True
+for a in range(1, 5):
+    for b in range(1, 5):
+        pts = list(range(a + b)); lower = set(range(a)); upper = set(range(a, a + b))
+        below = {x: (set() if x in lower else set(lower)) for x in pts}        # strictly below x
+        law = {}
+        for mask in range(1 << (a + b)):
+            on = {x for x in pts if mask >> x & 1}
+            J = set(on)
+            for x in on:
+                J |= below[x]
+            key = frozenset(J)
+            law[key] = law.get(key, 0) + 1
+        tot = 1 << (a + b)
+        H = sum(-(c / tot) * math.log2(c / tot) for c in law.values())
+        good &= abs(H - (b + a * 2 ** -b)) < 1e-12
+        # the fibre over J has 2^(|J| - |max J|) switch vectors (maximal points on, strict interior free),
+        # so its codimension is c(J) = m - |J| + |max J| and Pr(J) = 2^(-c(J)), H = E c(J)
+        for J, cnt in law.items():
+            maxJ = {x for x in J if not any(x in below[y] for y in J)}
+            good &= cnt == 2 ** (len(J) - len(maxJ))
+        Ec = sum((cnt / tot) * (a + b - math.log2(cnt)) for cnt in law.values())
+        good &= abs(H - Ec) < 1e-12
+print(('PASS ' if good else 'FAIL ') + '11 two-level order: fibre of J has 2^(|J|-|max J|) inputs, H = E c(J) = b + a 2^-b, for all a, b up to 4')

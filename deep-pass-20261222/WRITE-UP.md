@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 28, 2026-12-24. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 29, 2026-12-24. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
 0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28, 02:52 and 03:49 UTC and ten more from 18:19 to 21:15 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 21, 00:40 to about 13:49 UTC (9:40 PM to 10:49 AM phone time). They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
@@ -172,7 +172,7 @@ Two things are other exactly when their order matters. Combining them is free; t
 
 ## Following the math: one quarter turn, read five ways (Dec 24)
 
-Billy: "Keep following the math and logic and geometry and entropy and orthogonality etc". This part follows one object through all five. Each step was checked here by my own script (`tools/quarter_turn_check.py`, 25 checks, all pass; log beside it). Where no source is quoted, the join is my reading.
+Billy: "Keep following the math and logic and geometry and entropy and orthogonality etc". This part follows one object through all five. Each step was checked here by my own script (`tools/quarter_turn_check.py`, 27 checks, all pass; log beside it). Where no source is quoted, the join is my reading.
 
 **The object.** A Dec 20 study: "Consecutive replies transform by (a,b) ↦ (b,¬a), exactly the input exchange followed by pointwise disagreement with the input" (Q169). Overnight the Beal session found that, if two readings force the next, all four pairs occur and each can reach each, this is the only rule, a quarter turn; reported Lean-checked (`ov-beal-011`). Checked here: done twice, it turns both replies into their opposites; done four times, it gives the start.
 
@@ -189,6 +189,10 @@ Billy: "Keep following the math and logic and geometry and entropy and orthogona
 - The carrier matters: with four cases in one class, (JT)² is −I on the carrier but not on the whole space.
 
 So the record and the answer are other (their order matters) exactly when the record is blind to the answer, and they commute exactly when it forces the answer. The overnight Beal session found the same turn a second way and said what picks it: "Maximal entropy, force and reversibility alone do not select the quarter turn. Reachability across the entire pair space does." (Q235), and "The angle was never supplied." (Q236). My reading: the balanced answer, which is the full bit of entropy, is where the turn lives, and reachability is what picks it out among the rules. No angle is put in by hand.
+
+**Angle, residual and entropy measure one thing: what the record misses.** Take one class of the record and let m be the average signed answer in it (+1 if all say yes, −1 if all say no). Checked here, exactly, for every class of up to eight cases: on the carrier, JT is a rotation whose cosine is m; the part the record misses has size 1 − m², which is the answer's variance in the class; and the answer's entropy in the class is h₂((1 + m)/2). All three are zero when the record forces the answer (no turn, no residual, 0 bits), and all are largest when the class is evenly split (a quarter turn, residual 1, 1 bit). A Dec 20 study has the pieces in Lean. Going around a triangle of three ports turns (x, y) into (−y, x): "theorem turn (x y : ℚ) : triangleHol a b c ⟨x,y⟩ = ⟨-y,x⟩" (Q238). Twice gives the negative: "triangleHol a b c (triangleHol a b c v) = negP v" (Q239). And the aligned part and the right-angle part add up to the whole: "(u*x+v*y)^2 + (u*y-v*x)^2 = (u^2+v^2)*(x^2+y^2)" (Q237). My reading: the first square is what the record sees, the second is what it misses.
+
+**Entropy counts the bits a record value fixes.** A Dec 20 study: "Pr(J) = 2^(−c(J)),      H(J) = E c(J) = Σₓ 2^(−number strictly above x)." (Q240). Here c(J) is how many switch bits the record value fixes; the rest stay free. One sum gives every kind of entropy: "Define Z(q) = Σ_J 2^(−q c(J)). It equals Tr ρ^q for the diagonal law of J. Consequently support entropy is log₂ Z(0), Shannon is −(log₂ Z)'(1), collision is −log₂ Z(2), Rényi is log₂ Z(q)/(1−q)" (Q242). That is one exact answer to Billy's Dec 20 question about "our grand unification of entropies" (`r3-cost-013`). And the gap between differences and entropy is exact: "the count is 2^a + 2^b − 1 while all 2^(a+b) differences occur including zero. Under fair independent activation H = b + a·2^(−b)." (Q241), so "choosing b = ceil(log₂ m) for m ≥ 2 gives H ≤ ceil(log₂ m)+1 in the complete two-level example." (Q243). Checked here for every a and b up to 4, together with the size of each class. In plain words: all 2^m differences can occur while the record holds only about log₂ m bits. This is the "critical binary exponential" against the logarithmic entropy.
 
 **One reading of all five (mine).** Two replies whose order matters give a signed product. That product is a quarter turn. A quarter turn is orthogonality made into a step, and doing it twice gives "not". Watching only part of it makes information leave and come back, which is entropy before any law of weights. So what memory must keep is the phase of the turn (which of the four states), not only the visible bit.
 
@@ -563,6 +567,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
+
+**Version 29.** Adds: the angle of the turn, the residual and the entropy are three measures of what the record misses (checked); entropy as the bits a record value fixes, with one sum for every kind of entropy (Q237 to Q243).
 
 **Version 28.** Adds where the quarter turn comes from: the record forgets an evenly split answer; forced answers commute with the record, evenly split ones make the turn; checked here (Q234 to Q236).
 
@@ -1060,6 +1066,13 @@ The full quotes are in `claims/WRITE-UP.jsonl`. Files that start with `drive:` a
 | Q234 | 2026-12-22 23:06 UTC (Drive time) | `drive:THE-OPERATIONAL-SPINE.md` | 48 |
 | Q235 | 2026-12-21, 9:55-9:58 AM phone time | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!05-sprint30-completion/Beal-morning-supplement.md` | 436 |
 | Q236 | 2026-12-21, 9:55-9:58 AM phone time | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!05-sprint30-completion/Beal-morning-supplement.md` | 275 |
+| Q237 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/otherness/angular-29199/Probe.lean` | 26 |
+| Q238 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/otherness/angular-29199/Probe.lean` | 11 |
+| Q239 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/otherness/angular-29199/Probe.lean` | 14 |
+| Q240 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/exchange-and-witnesses/exponential-29199/Read.md` | 29 |
+| Q241 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/exchange-and-witnesses/exponential-29199/Read.md` | 55 |
+| Q242 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/exchange-and-witnesses/exponential-29199/Read.md` | 31 |
+| Q243 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/exchange-and-witnesses/exponential-29199/Read.md` | 67 |
 
 ### Findings used above
 
