@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 32, 2026-12-24. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 33, 2026-12-24. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
 0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28, 02:52 and 03:49 UTC and ten more from 18:19 to 21:15 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 21, 00:40 to about 13:49 UTC (9:40 PM to 10:49 AM phone time). They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
@@ -208,6 +208,8 @@ The record derives the crossing from three conditions: "Require a repeated quest
 - The only law that stays the same from step to step gives each pair 1/4. One reading then leaves the next evenly split (where the quarter turn lives, Q234); two readings force it.
 
 **The 29 classes come from the same premise.** The 29-class study asks exactly identity and continuation: "**The same record must be able to make the same named send and determine its own next record.**" (Q247) and "A finite state survives precisely when it admits an infinite path." (Q248), and finds "On the original degree rule, asking the current record to enact one continuing interaction forces a unique coarsest partition of 97 viable preparations into 29 classes." (Q249); "Exactly 24 classes have a single common choice." (Q250). Rebuilt and checked here from its own tables (`tools/twentynine_check.py`): all its counts match. New: the states that recur form exactly eight four-step cycles, on each of which two senders alternate. Bits that one sender flips read 0011 and a pair of them goes round all four values: the quarter turn of the overnight model. The graph, its guard and the five ties stay supplied.
+
+**The weights come from the same premise, read through self-comparison.** The weight theorem: "Suppose the distribution of the emitted word is F on length k for every n and every 0 ≤ k ≤ n. If the family of conditional continuation laws has finite linear span over the reals, then" every word w has weight 2^(−|w|) (Q251), with "No stationary start, irreducibility, bounded likelihood ratios, independent trials, initial equality of AB and BA or assumed order forgetting enter the proof." (Q252). The window compares the expression with itself pair by pair and keeps only the pairs where order shows. So its condition is identity read through self-comparison; with full support (every return stays possible) and a finite record, the weights are fair. Checked here (`tools/weights_check.py`): the fair law reproduces itself; biased and correlated laws do not. A finite record alone is not enough (Q253); in one family the equivalence is Lean-checked (Q254). Full support is stronger than "change never stops", and the general proof is written, not machine-checked.
 
 Not closed: with a record of three readings, 12 rules survive, so the smallest record that can carry an expression is doing work. Continuation is part of the premise, so occurrence is assumed, not derived; the countermodels against bare occurrence stand. The handoff, 29-class and general-weight routes are not yet tied to the premise. Details: `open-questions/ONE-PREMISE.md`.
 
@@ -591,6 +593,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
+
+**Version 33.** Adds: the weights tie to the premise read as self-comparison, with full support and a finite record; checked (Q251 to Q254).
 
 **Version 32.** Adds: the 29-class result rests on the same premise (identity plus continuation); rebuilt and checked; its recurring part is eight quarter-turn cycles (Q247 to Q250).
 
@@ -1110,6 +1114,10 @@ The full quotes are in `claims/WRITE-UP.jsonl`. Files that start with `drive:` a
 | Q248 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/otherness/gamma-necessity-01a2913b/Report.md` | 35 |
 | Q249 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/otherness/gamma-necessity-01a2913b/Report.md` | 5 |
 | Q250 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/otherness/gamma-necessity-01a2913b/Report.md` | 60 |
+| Q251 | date unknown (sealed archive by 2026-12-21 00:39 UTC) | `3-studies/memory-and-records/continuation-readout/finite-law/README.md` | 3 |
+| Q252 | date unknown (sealed archive by 2026-12-21 00:39 UTC) | `3-studies/memory-and-records/continuation-readout/finite-law/README.md` | 7 |
+| Q253 | date unknown (sealed archive by 2026-12-21 00:39 UTC) | `3-studies/memory-and-records/continuation-readout/finite-law/README.md` | 146 |
+| Q254 | date unknown (sealed archive by 2026-12-21 00:39 UTC) | `3-studies/memory-and-records/continuation-readout/recursive-storage/README.md` | 83 |
 
 ### Findings used above
 

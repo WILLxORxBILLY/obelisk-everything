@@ -54,3 +54,31 @@ Under these, the study finds: "On the original degree rule, asking the current r
 - that a send happens at all. Continuation is still part of the premise.
 
 The study itself says: "There is no unconditional claim that nature minimizes memory." Here the 29 classes are the coarsest record that can do the job, not a chosen minimum: every working record refines them.
+
+## Round 3: the weights (Dec 24)
+
+Check: `../tools/weights_check.py`, log beside it (6 of 6 pass, exact fractions, windows of up to five pairs).
+
+**The theorem.** The finite-law study (`3-studies/memory-and-records/continuation-readout/finite-law/README.md`): "Suppose the distribution of the emitted word is F on length k for every n and every 0 ≤ k ≤ n. If the family of conditional continuation laws has finite linear span over the reals, then" every word w has weight 2^(−|w|) (Q251). And "No stationary start, irreducibility, bounded likelihood ratios, independent trials, initial equality of AB and BA or assumed order forgetting enter the proof." (Q252).
+
+**Its premises, read as the one premise.**
+- **Identity, as self-comparison.** The window compares the expression with itself pair by pair. It drops the pairs where nothing differs (AA, BB) and keeps the pairs where order shows (AB, BA). Asking that this gives back the same law is asking that the expression, read through its own comparison, is itself.
+- **Continuation, as full support.** Every return stays possible. This is stronger than "change never stops".
+- **A finite record.** Finite predictive dimension; with the register's "state = future-equivalence" (Q245), the state is finite.
+
+**Checked here.**
+- The fair law reproduces itself under its own pair comparison.
+- Biased laws (p = 1/3, 3/5), sticky and switching correlated laws, and a biased start followed by fair returns all fail.
+
+So among these laws, only the fair one is the same when compared with itself.
+
+**Each part is needed.**
+- A finite record alone is not enough: "Every independent source with 0 < p < 1 has rank one and the same support for every future and grouped test. The target law differs." (Q253).
+- In the study's recursive family the whole equivalence is kernel-checked: "finite predictive dimension  ↔  p = 1/2  ↔  raw law = fair  ↔  exhaustive erasure." (Q254).
+
+**How it meets rounds 1 and 2.** The quarter turn of round 1 gives fair weights for one and two readings (1/2 and 1/4). It is deterministic, though, so it has no full support, and the theorem does not reach its longer words. The fair law is what the premise forces once every return stays possible.
+
+**What stays supplied or open.**
+- The general proof is written; only the recursive family is Lean-checked.
+- Full support and a finite record are conditions beyond identity plus change.
+- The Born-rule routes (calibration, the tie requirement) rest on their own premises and are not tied here.
