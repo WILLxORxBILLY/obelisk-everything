@@ -1,0 +1,21 @@
+6 shortfall without the constant: 314 of 400 (the register reports 324 of 400 on its own draw)
+PASS 1a orbit (0,0)->(0,1)->(1,1)->(1,0)->(0,0)
+PASS 1b T applied twice = complement both
+PASS 1c T has order 4
+PASS 2a T in signs is (u,v)->(v,-u)
+PASS 2b each state is orthogonal to the next (dot product 0)
+PASS 3a X^2 = Z^2 = I
+PASS 3b XZ = -ZX (order matters)
+PASS 3c (XZ)^2 = -I
+PASS 3d XZ is the quarter-turn matrix [[0,-1],[1,0]]
+PASS 3e XZ (aX+bZ) = bX - aZ, i.e. (a,b) -> (b,-a)
+PASS 4a M^2 = (x^2+z^2-t^2) I for 2000 exact random cases
+PASS 4b on the cone M is not zero but M^2 = 0
+PASS 4c pooled counts lie in the cone: t^2-x^2-z^2 = 4(AD-B^2) >= 0
+PASS 5a observed entropy is 1, 0, 1
+PASS 5b middle columns equal, last columns differ
+PASS 6a with the constant: closure = S-perp-perp in 400 of 400
+PASS 6b without it: short exactly when some case reads 0 on every kept question
+PASS 6c every missing question is one that says 1 at such an all-zero case
+PASS 7 when q is outside the span of the reads, x+h and x-h read the same and answer differently
+all pass

@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 26, 2026-12-24. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 27, 2026-12-24. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
 0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28, 02:52 and 03:49 UTC and ten more from 18:19 to 21:15 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 21, 00:40 to about 13:49 UTC (9:40 PM to 10:49 AM phone time). They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
@@ -169,6 +169,22 @@ Each physics thread has the same shape (`r3-physics`, my reading shared): keep a
 
 Two things are other exactly when their order matters. Combining them is free; the sign their order leaves is the one paid step. From that algebra come the four charges, the turn, universal computation at three charges, and the cost that P versus NP asks about. Obelisk is one object built on it: an expression whose meaning is what its kept record forces, whose memory is the smallest record that keeps every future answer, and which in the full quantum case is the quantum state. The algorithm is the procedure that reads what is forced. A person with AI sessions applies it to everything, Obelisk included, and each result says what was forced and what was supplied. What is still supplied every time is what happens next: which step, in what order, with what weight. Full symmetry gives silence, and the sign records an order without choosing it. Billy named that gap in October as the missing dynamics algorithm. The newest work has made it exact. The nearest the record comes to closing it is a choice made from the expression's own history and renewed by a returning cycle, which still needs a supplied pulse.
 
+
+## Following the math: one quarter turn, read five ways (Dec 24)
+
+Billy: "Keep following the math and logic and geometry and entropy and orthogonality etc". This part follows one object through all five. Each step was checked here by my own script (`tools/quarter_turn_check.py`, 19 checks, all pass; log beside it). Where no source is quoted, the join is my reading.
+
+**The object.** A Dec 20 study: "Consecutive replies transform by (a,b) ↦ (b,¬a), exactly the input exchange followed by pointwise disagreement with the input" (Q169). Overnight the Beal session found that, if two readings force the next, all four pairs occur and each can reach each, this is the only rule, a quarter turn; reported Lean-checked (`ov-beal-011`). Checked here: done twice, it turns both replies into their opposites; done four times, it gives the start.
+
+1. **Logic.** Write each reply as a sign, +1 for yes and −1 for no. The rule becomes (u, v) ↦ (v, −u). "Not" becomes "minus".
+2. **Algebra.** From two replies one study builds "X² = Z² = I,   XZ = −ZX,   (XZ)² = −I." (Q190). Checked here: XZ is exactly the matrix of a quarter turn, and XZ times (aX + bZ) is bX − aZ, which is the rule (a, b) ↦ (b, −a). So the reply cycle is the signed product of the two replies, acting on the replies themselves.
+3. **Geometry.** In the cone of pooled replies: "A nonzero boundary form gives a square-zero action. Strict interior gives negative square and exterior positive square." (Q228). Checked here: xX + zZ + tXZ squares to (x² + z² − t²) times the identity. So every element inside the cone is a scaled quarter turn, like XZ; on the cone the square is zero; outside it is positive. The reply cycle is the simplest element inside. "A zero record is the apex" (Q192).
+4. **Orthogonality.** A quarter turn takes every direction to one at right angles. Checked here: as sign vectors, each pair of replies is orthogonal to the next, in all four states. In the real case the same idea is the test itself: two states give the same reading exactly when their difference is orthogonal to everything that is read. "Otherwise take the nonzero Hilbert–Schmidt residual H of a future projection orthogonal to L₀. It is traceless. For sufficiently small ε the states I/d ± εH agree now and disagree on that projection." (Q229; checked here on 300 exact random cases). The Boolean form is the register's F17: "`S^⊥` is the kernel of the record `R = (s)_{s∈S}`, so `q ∈ S^⊥⊥` is exactly `R ⊢ q` (F15)." (Q230). And the recovery's reading of the overnight moment theorem says the same in a third language: "orthogonality emerges from indistinguishability in the *real unequal-size bound* via cumulative distributions, sign changes, polynomial orthogonality and an invertible Vandermonde" (Q231).
+5. **Entropy.** Start the pair at (a, no) with a a fair bit, run the cycle, and watch only the first reply. It reads a, then "no" for both starts, then "not a". Checked here: its entropy goes 1, 0, 1 bit, and no stochastic map can take the middle reading to the last, because the middle readings are equal and the last ones differ. That is the Rule 90 study's argument, "The middle columns coincide. Multiplication on the left by any matrix \(K\) preserves that equality. The last columns differ, so no stochastic divider from the middle to the end exists." (Q232), in its smallest case, with a reversible law. The bit never left; it moved into the reply that was not watched.
+
+**One reading of all five (mine).** Two replies whose order matters give a signed product. That product is a quarter turn. A quarter turn is orthogonality made into a step, and doing it twice gives "not". Watching only part of it makes information leave and come back, which is entropy before any law of weights. So what memory must keep is the phase of the turn (which of the four states), not only the visible bit.
+
+**The constant 1 lives at the zero record.** The register disagrees with itself on whether 1 is free (C1 in the framework walkthrough). F17 says what is at stake: "the queries lost are exactly those yielding 1 where every s ∈ S yields 0 (cell 5)" (Q233). Checked here on 400 random draws: with 1, derivation reaches every forced question; without it, it falls short exactly when some case reads 0 on every kept question, and only questions that say 1 there are lost. That rule predicts a shortfall in about 314 of 400 draws of the register's kind (about ±8); the register reports 324 on its own draw. My reading: without 1, everything derived says 0 where every kept question says 0, as a linear map keeps the origin in place; the constant is what lets a question leave that point. The cone study puts the zero record at the apex (Q192). So the dispute about the constant is a dispute about whether "nothing kept" is a special place.
 
 ## The three walkthroughs (Dec 23)
 
@@ -539,6 +555,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
+
+**Version 27.** Adds "Following the math": the reply cycle as a quarter turn read as logic, algebra, geometry, orthogonality and entropy, with my own checks (`tools/quarter_turn_check.py`), and the constant 1 placed at the zero record (Q228 to Q233).
 
 **Version 26.** Adds the Beal pick-up: the step that the overnight Beal session left open at 10:47 AM, finished by another session (Q227).
 
@@ -1023,6 +1041,12 @@ The full quotes are in `claims/WRITE-UP.jsonl`. Files that start with `drive:` a
 | Q225 | 2026-12-23 21:15 UTC (Drive time) | `drive:PUBLIC-RECORD-AND-INVARIANT-RECOVERY.md` | 31 |
 | Q226 | 2026-12-23 00:50 UTC (Drive time) | `drive:V11-RECOVERY-SCOPE-AND-VERSIONS.md` | 6 |
 | Q227 | 2026-12-21, UI 10:47 AM (rebuilt from screen recordings) | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Beal-arc.md` | 704 |
+| Q228 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/otherness/axiom-return-1220/Result.md` | 139 |
+| Q229 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/exchange-and-witnesses/relationship-quotient/obelisk-lcs-reduction/eight-rows/session-synthesis/Synthesis.md` | 45 |
+| Q230 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F17/text.md` | 15 |
+| Q231 | 2026-12-22 (the recovery reading a Dec 21 recording) | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!04-pixel-evidence/final-receipt/Codex-pass45-two-final-manual-checks.zip!START-HERE.md` | 7 |
+| Q232 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/memory-and-records/endogenous-285a9/Bridges.md` | 38 |
+| Q233 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F17/text.md` | 12 |
 
 ### Findings used above
 
