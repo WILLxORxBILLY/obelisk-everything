@@ -475,6 +475,16 @@ These confirm section 1.14, sense 1: the test must include the questions that th
    - For N = 512 the forward and backward devices accept $2^{9-n}$ preparations each, and $2^{\max(9-2n,0)}$ work both ways, as stated.
    - In plain words: a reversible reset can only clear incoming bits for as long as its reservoir has room. The preparation that makes it work picks a direction.
 
+15. **Five entropy readings recover a state up to sign** (`3-studies/exchange-and-witnesses/Obelisk-Reverse-Entropy`).
+   - All 10 triples of the references $e_1,e_2,e_3,n,s$ span.
+   - The example $(2,-1,\pm2)/3$ agrees on the first four readings, with fifth projections −1/9 and 7/9, as stated.
+   - Every four-reference subset has a two-pair counterexample, so five is minimal.
+16. **Two four-bit experiments** (`3-studies/exchange-and-witnesses/composition-01a2915b`). From relation (1), $A_0+A_2+B_0+B_1=P(A)P(B)$:
+   - There are 128 attainable panels.
+   - Deleting any one of the eight positions leaves 96 answers, so all eight fixed probes are needed.
+   - The stated adaptive protocol recovers every panel with 7 answers, the counting minimum.
+   - Not checked: the claim that the 128 panels are exactly the group's word answers, and the two-test result given D. Both need the word action, which is defined earlier in the study.
+
 **Skipped:** `grounding-29199` ("3 of 29 columns"). Its closure circuit is defined in another folder, and the wording is not exact enough to rebuild it without guessing.
 
 **Could not rerun:** `nist-recovery`. Its raw NIST tables are not in the collection; the folder holds only the README and a Lean file.
@@ -485,7 +495,7 @@ These confirm section 1.14, sense 1: the test must include the questions that th
 - `cycle-reuse-01a29159` says "An invariant quadratic had been treated as affine."
 - `obl-a1-a2-derivation` proposes changes to decisions 03, 04 and 16 of the Dec 20 language reconciliation.
 
-Apart from the fourteen replays above, none of these was rerun by me. The P vs NP cycle folders and several outside-problem folders use very confident wording. Nobody rechecked them.
+Apart from the sixteen replays above, none of these was rerun by me. The P vs NP cycle folders and several outside-problem folders use very confident wording. Nobody rechecked them.
 
 ---
 
