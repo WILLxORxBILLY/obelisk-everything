@@ -1,0 +1,612 @@
+# Steps 8, 26, 28 and 39: signed words. XZ = -ZX, squares, the quaternion case, and the
+# cocycle: the sign of a product is associative and its antisymmetric part is the comparison
+model One {
+  case [c0]
+}
+read flat = [0]
+word I1 = word("I")
+word X1 = word("X")
+word Z1 = word("Z")
+word J1 = word("J")
+word w_0 = enact(I1, I1, I1)
+s_0 = enact(w_0, "sign")
+read r_0 = [s_0]
+prove force(flat, 0, r_0, 0)
+word w_1 = enact(I1, X1, I1)
+s_1 = enact(w_1, "sign")
+read r_1 = [s_1]
+prove force(flat, 0, r_1, 0)
+word w_2 = enact(I1, Z1, I1)
+s_2 = enact(w_2, "sign")
+read r_2 = [s_2]
+prove force(flat, 0, r_2, 0)
+word w_3 = enact(I1, J1, I1)
+s_3 = enact(w_3, "sign")
+read r_3 = [s_3]
+prove force(flat, 0, r_3, 0)
+word w_4 = enact(X1, I1, I1)
+s_4 = enact(w_4, "sign")
+read r_4 = [s_4]
+prove force(flat, 0, r_4, 0)
+word w_5 = enact(X1, X1, I1)
+s_5 = enact(w_5, "sign")
+read r_5 = [s_5]
+prove force(flat, 0, r_5, 0)
+word w_6 = enact(X1, Z1, I1)
+s_6 = enact(w_6, "sign")
+read r_6 = [s_6]
+prove force(flat, 0, r_6, 0)
+word w_7 = enact(X1, J1, I1)
+s_7 = enact(w_7, "sign")
+read r_7 = [s_7]
+prove force(flat, 0, r_7, 0)
+word w_8 = enact(Z1, I1, I1)
+s_8 = enact(w_8, "sign")
+read r_8 = [s_8]
+prove force(flat, 0, r_8, 0)
+word w_9 = enact(Z1, X1, I1)
+s_9 = enact(w_9, "sign")
+read r_9 = [s_9]
+prove force(flat, 0, r_9, 1)
+word w_10 = enact(Z1, Z1, I1)
+s_10 = enact(w_10, "sign")
+read r_10 = [s_10]
+prove force(flat, 0, r_10, 0)
+word w_11 = enact(Z1, J1, I1)
+s_11 = enact(w_11, "sign")
+read r_11 = [s_11]
+prove force(flat, 0, r_11, 1)
+word w_12 = enact(J1, I1, I1)
+s_12 = enact(w_12, "sign")
+read r_12 = [s_12]
+prove force(flat, 0, r_12, 0)
+word w_13 = enact(J1, X1, I1)
+s_13 = enact(w_13, "sign")
+read r_13 = [s_13]
+prove force(flat, 0, r_13, 1)
+word w_14 = enact(J1, Z1, I1)
+s_14 = enact(w_14, "sign")
+read r_14 = [s_14]
+prove force(flat, 0, r_14, 0)
+word w_15 = enact(J1, J1, I1)
+s_15 = enact(w_15, "sign")
+read r_15 = [s_15]
+prove force(flat, 0, r_15, 1)
+word w_16 = enact(enact(I1, I1, I1), I1, I1)
+s_16 = enact(w_16, "sign")
+read r_16 = [s_16]
+prove force(flat, 0, r_16, 0)
+word w_17 = enact(I1, enact(I1, I1, I1), I1)
+s_17 = enact(w_17, "sign")
+read r_17 = [s_17]
+prove force(flat, 0, r_17, 0)
+word w_18 = enact(enact(I1, I1, I1), X1, I1)
+s_18 = enact(w_18, "sign")
+read r_18 = [s_18]
+prove force(flat, 0, r_18, 0)
+word w_19 = enact(I1, enact(I1, X1, I1), I1)
+s_19 = enact(w_19, "sign")
+read r_19 = [s_19]
+prove force(flat, 0, r_19, 0)
+word w_20 = enact(enact(I1, I1, I1), Z1, I1)
+s_20 = enact(w_20, "sign")
+read r_20 = [s_20]
+prove force(flat, 0, r_20, 0)
+word w_21 = enact(I1, enact(I1, Z1, I1), I1)
+s_21 = enact(w_21, "sign")
+read r_21 = [s_21]
+prove force(flat, 0, r_21, 0)
+word w_22 = enact(enact(I1, I1, I1), J1, I1)
+s_22 = enact(w_22, "sign")
+read r_22 = [s_22]
+prove force(flat, 0, r_22, 0)
+word w_23 = enact(I1, enact(I1, J1, I1), I1)
+s_23 = enact(w_23, "sign")
+read r_23 = [s_23]
+prove force(flat, 0, r_23, 0)
+word w_24 = enact(enact(I1, X1, I1), I1, I1)
+s_24 = enact(w_24, "sign")
+read r_24 = [s_24]
+prove force(flat, 0, r_24, 0)
+word w_25 = enact(I1, enact(X1, I1, I1), I1)
+s_25 = enact(w_25, "sign")
+read r_25 = [s_25]
+prove force(flat, 0, r_25, 0)
+word w_26 = enact(enact(I1, X1, I1), X1, I1)
+s_26 = enact(w_26, "sign")
+read r_26 = [s_26]
+prove force(flat, 0, r_26, 0)
+word w_27 = enact(I1, enact(X1, X1, I1), I1)
+s_27 = enact(w_27, "sign")
+read r_27 = [s_27]
+prove force(flat, 0, r_27, 0)
+word w_28 = enact(enact(I1, X1, I1), Z1, I1)
+s_28 = enact(w_28, "sign")
+read r_28 = [s_28]
+prove force(flat, 0, r_28, 0)
+word w_29 = enact(I1, enact(X1, Z1, I1), I1)
+s_29 = enact(w_29, "sign")
+read r_29 = [s_29]
+prove force(flat, 0, r_29, 0)
+word w_30 = enact(enact(I1, X1, I1), J1, I1)
+s_30 = enact(w_30, "sign")
+read r_30 = [s_30]
+prove force(flat, 0, r_30, 0)
+word w_31 = enact(I1, enact(X1, J1, I1), I1)
+s_31 = enact(w_31, "sign")
+read r_31 = [s_31]
+prove force(flat, 0, r_31, 0)
+word w_32 = enact(enact(I1, Z1, I1), I1, I1)
+s_32 = enact(w_32, "sign")
+read r_32 = [s_32]
+prove force(flat, 0, r_32, 0)
+word w_33 = enact(I1, enact(Z1, I1, I1), I1)
+s_33 = enact(w_33, "sign")
+read r_33 = [s_33]
+prove force(flat, 0, r_33, 0)
+word w_34 = enact(enact(I1, Z1, I1), X1, I1)
+s_34 = enact(w_34, "sign")
+read r_34 = [s_34]
+prove force(flat, 0, r_34, 1)
+word w_35 = enact(I1, enact(Z1, X1, I1), I1)
+s_35 = enact(w_35, "sign")
+read r_35 = [s_35]
+prove force(flat, 0, r_35, 1)
+word w_36 = enact(enact(I1, Z1, I1), Z1, I1)
+s_36 = enact(w_36, "sign")
+read r_36 = [s_36]
+prove force(flat, 0, r_36, 0)
+word w_37 = enact(I1, enact(Z1, Z1, I1), I1)
+s_37 = enact(w_37, "sign")
+read r_37 = [s_37]
+prove force(flat, 0, r_37, 0)
+word w_38 = enact(enact(I1, Z1, I1), J1, I1)
+s_38 = enact(w_38, "sign")
+read r_38 = [s_38]
+prove force(flat, 0, r_38, 1)
+word w_39 = enact(I1, enact(Z1, J1, I1), I1)
+s_39 = enact(w_39, "sign")
+read r_39 = [s_39]
+prove force(flat, 0, r_39, 1)
+word w_40 = enact(enact(I1, J1, I1), I1, I1)
+s_40 = enact(w_40, "sign")
+read r_40 = [s_40]
+prove force(flat, 0, r_40, 0)
+word w_41 = enact(I1, enact(J1, I1, I1), I1)
+s_41 = enact(w_41, "sign")
+read r_41 = [s_41]
+prove force(flat, 0, r_41, 0)
+word w_42 = enact(enact(I1, J1, I1), X1, I1)
+s_42 = enact(w_42, "sign")
+read r_42 = [s_42]
+prove force(flat, 0, r_42, 1)
+word w_43 = enact(I1, enact(J1, X1, I1), I1)
+s_43 = enact(w_43, "sign")
+read r_43 = [s_43]
+prove force(flat, 0, r_43, 1)
+word w_44 = enact(enact(I1, J1, I1), Z1, I1)
+s_44 = enact(w_44, "sign")
+read r_44 = [s_44]
+prove force(flat, 0, r_44, 0)
+word w_45 = enact(I1, enact(J1, Z1, I1), I1)
+s_45 = enact(w_45, "sign")
+read r_45 = [s_45]
+prove force(flat, 0, r_45, 0)
+word w_46 = enact(enact(I1, J1, I1), J1, I1)
+s_46 = enact(w_46, "sign")
+read r_46 = [s_46]
+prove force(flat, 0, r_46, 1)
+word w_47 = enact(I1, enact(J1, J1, I1), I1)
+s_47 = enact(w_47, "sign")
+read r_47 = [s_47]
+prove force(flat, 0, r_47, 1)
+word w_48 = enact(enact(X1, I1, I1), I1, I1)
+s_48 = enact(w_48, "sign")
+read r_48 = [s_48]
+prove force(flat, 0, r_48, 0)
+word w_49 = enact(X1, enact(I1, I1, I1), I1)
+s_49 = enact(w_49, "sign")
+read r_49 = [s_49]
+prove force(flat, 0, r_49, 0)
+word w_50 = enact(enact(X1, I1, I1), X1, I1)
+s_50 = enact(w_50, "sign")
+read r_50 = [s_50]
+prove force(flat, 0, r_50, 0)
+word w_51 = enact(X1, enact(I1, X1, I1), I1)
+s_51 = enact(w_51, "sign")
+read r_51 = [s_51]
+prove force(flat, 0, r_51, 0)
+word w_52 = enact(enact(X1, I1, I1), Z1, I1)
+s_52 = enact(w_52, "sign")
+read r_52 = [s_52]
+prove force(flat, 0, r_52, 0)
+word w_53 = enact(X1, enact(I1, Z1, I1), I1)
+s_53 = enact(w_53, "sign")
+read r_53 = [s_53]
+prove force(flat, 0, r_53, 0)
+word w_54 = enact(enact(X1, I1, I1), J1, I1)
+s_54 = enact(w_54, "sign")
+read r_54 = [s_54]
+prove force(flat, 0, r_54, 0)
+word w_55 = enact(X1, enact(I1, J1, I1), I1)
+s_55 = enact(w_55, "sign")
+read r_55 = [s_55]
+prove force(flat, 0, r_55, 0)
+word w_56 = enact(enact(X1, X1, I1), I1, I1)
+s_56 = enact(w_56, "sign")
+read r_56 = [s_56]
+prove force(flat, 0, r_56, 0)
+word w_57 = enact(X1, enact(X1, I1, I1), I1)
+s_57 = enact(w_57, "sign")
+read r_57 = [s_57]
+prove force(flat, 0, r_57, 0)
+word w_58 = enact(enact(X1, X1, I1), X1, I1)
+s_58 = enact(w_58, "sign")
+read r_58 = [s_58]
+prove force(flat, 0, r_58, 0)
+word w_59 = enact(X1, enact(X1, X1, I1), I1)
+s_59 = enact(w_59, "sign")
+read r_59 = [s_59]
+prove force(flat, 0, r_59, 0)
+word w_60 = enact(enact(X1, X1, I1), Z1, I1)
+s_60 = enact(w_60, "sign")
+read r_60 = [s_60]
+prove force(flat, 0, r_60, 0)
+word w_61 = enact(X1, enact(X1, Z1, I1), I1)
+s_61 = enact(w_61, "sign")
+read r_61 = [s_61]
+prove force(flat, 0, r_61, 0)
+word w_62 = enact(enact(X1, X1, I1), J1, I1)
+s_62 = enact(w_62, "sign")
+read r_62 = [s_62]
+prove force(flat, 0, r_62, 0)
+word w_63 = enact(X1, enact(X1, J1, I1), I1)
+s_63 = enact(w_63, "sign")
+read r_63 = [s_63]
+prove force(flat, 0, r_63, 0)
+word w_64 = enact(enact(X1, Z1, I1), I1, I1)
+s_64 = enact(w_64, "sign")
+read r_64 = [s_64]
+prove force(flat, 0, r_64, 0)
+word w_65 = enact(X1, enact(Z1, I1, I1), I1)
+s_65 = enact(w_65, "sign")
+read r_65 = [s_65]
+prove force(flat, 0, r_65, 0)
+word w_66 = enact(enact(X1, Z1, I1), X1, I1)
+s_66 = enact(w_66, "sign")
+read r_66 = [s_66]
+prove force(flat, 0, r_66, 1)
+word w_67 = enact(X1, enact(Z1, X1, I1), I1)
+s_67 = enact(w_67, "sign")
+read r_67 = [s_67]
+prove force(flat, 0, r_67, 1)
+word w_68 = enact(enact(X1, Z1, I1), Z1, I1)
+s_68 = enact(w_68, "sign")
+read r_68 = [s_68]
+prove force(flat, 0, r_68, 0)
+word w_69 = enact(X1, enact(Z1, Z1, I1), I1)
+s_69 = enact(w_69, "sign")
+read r_69 = [s_69]
+prove force(flat, 0, r_69, 0)
+word w_70 = enact(enact(X1, Z1, I1), J1, I1)
+s_70 = enact(w_70, "sign")
+read r_70 = [s_70]
+prove force(flat, 0, r_70, 1)
+word w_71 = enact(X1, enact(Z1, J1, I1), I1)
+s_71 = enact(w_71, "sign")
+read r_71 = [s_71]
+prove force(flat, 0, r_71, 1)
+word w_72 = enact(enact(X1, J1, I1), I1, I1)
+s_72 = enact(w_72, "sign")
+read r_72 = [s_72]
+prove force(flat, 0, r_72, 0)
+word w_73 = enact(X1, enact(J1, I1, I1), I1)
+s_73 = enact(w_73, "sign")
+read r_73 = [s_73]
+prove force(flat, 0, r_73, 0)
+word w_74 = enact(enact(X1, J1, I1), X1, I1)
+s_74 = enact(w_74, "sign")
+read r_74 = [s_74]
+prove force(flat, 0, r_74, 1)
+word w_75 = enact(X1, enact(J1, X1, I1), I1)
+s_75 = enact(w_75, "sign")
+read r_75 = [s_75]
+prove force(flat, 0, r_75, 1)
+word w_76 = enact(enact(X1, J1, I1), Z1, I1)
+s_76 = enact(w_76, "sign")
+read r_76 = [s_76]
+prove force(flat, 0, r_76, 0)
+word w_77 = enact(X1, enact(J1, Z1, I1), I1)
+s_77 = enact(w_77, "sign")
+read r_77 = [s_77]
+prove force(flat, 0, r_77, 0)
+word w_78 = enact(enact(X1, J1, I1), J1, I1)
+s_78 = enact(w_78, "sign")
+read r_78 = [s_78]
+prove force(flat, 0, r_78, 1)
+word w_79 = enact(X1, enact(J1, J1, I1), I1)
+s_79 = enact(w_79, "sign")
+read r_79 = [s_79]
+prove force(flat, 0, r_79, 1)
+word w_80 = enact(enact(Z1, I1, I1), I1, I1)
+s_80 = enact(w_80, "sign")
+read r_80 = [s_80]
+prove force(flat, 0, r_80, 0)
+word w_81 = enact(Z1, enact(I1, I1, I1), I1)
+s_81 = enact(w_81, "sign")
+read r_81 = [s_81]
+prove force(flat, 0, r_81, 0)
+word w_82 = enact(enact(Z1, I1, I1), X1, I1)
+s_82 = enact(w_82, "sign")
+read r_82 = [s_82]
+prove force(flat, 0, r_82, 1)
+word w_83 = enact(Z1, enact(I1, X1, I1), I1)
+s_83 = enact(w_83, "sign")
+read r_83 = [s_83]
+prove force(flat, 0, r_83, 1)
+word w_84 = enact(enact(Z1, I1, I1), Z1, I1)
+s_84 = enact(w_84, "sign")
+read r_84 = [s_84]
+prove force(flat, 0, r_84, 0)
+word w_85 = enact(Z1, enact(I1, Z1, I1), I1)
+s_85 = enact(w_85, "sign")
+read r_85 = [s_85]
+prove force(flat, 0, r_85, 0)
+word w_86 = enact(enact(Z1, I1, I1), J1, I1)
+s_86 = enact(w_86, "sign")
+read r_86 = [s_86]
+prove force(flat, 0, r_86, 1)
+word w_87 = enact(Z1, enact(I1, J1, I1), I1)
+s_87 = enact(w_87, "sign")
+read r_87 = [s_87]
+prove force(flat, 0, r_87, 1)
+word w_88 = enact(enact(Z1, X1, I1), I1, I1)
+s_88 = enact(w_88, "sign")
+read r_88 = [s_88]
+prove force(flat, 0, r_88, 1)
+word w_89 = enact(Z1, enact(X1, I1, I1), I1)
+s_89 = enact(w_89, "sign")
+read r_89 = [s_89]
+prove force(flat, 0, r_89, 1)
+word w_90 = enact(enact(Z1, X1, I1), X1, I1)
+s_90 = enact(w_90, "sign")
+read r_90 = [s_90]
+prove force(flat, 0, r_90, 0)
+word w_91 = enact(Z1, enact(X1, X1, I1), I1)
+s_91 = enact(w_91, "sign")
+read r_91 = [s_91]
+prove force(flat, 0, r_91, 0)
+word w_92 = enact(enact(Z1, X1, I1), Z1, I1)
+s_92 = enact(w_92, "sign")
+read r_92 = [s_92]
+prove force(flat, 0, r_92, 1)
+word w_93 = enact(Z1, enact(X1, Z1, I1), I1)
+s_93 = enact(w_93, "sign")
+read r_93 = [s_93]
+prove force(flat, 0, r_93, 1)
+word w_94 = enact(enact(Z1, X1, I1), J1, I1)
+s_94 = enact(w_94, "sign")
+read r_94 = [s_94]
+prove force(flat, 0, r_94, 0)
+word w_95 = enact(Z1, enact(X1, J1, I1), I1)
+s_95 = enact(w_95, "sign")
+read r_95 = [s_95]
+prove force(flat, 0, r_95, 0)
+word w_96 = enact(enact(Z1, Z1, I1), I1, I1)
+s_96 = enact(w_96, "sign")
+read r_96 = [s_96]
+prove force(flat, 0, r_96, 0)
+word w_97 = enact(Z1, enact(Z1, I1, I1), I1)
+s_97 = enact(w_97, "sign")
+read r_97 = [s_97]
+prove force(flat, 0, r_97, 0)
+word w_98 = enact(enact(Z1, Z1, I1), X1, I1)
+s_98 = enact(w_98, "sign")
+read r_98 = [s_98]
+prove force(flat, 0, r_98, 0)
+word w_99 = enact(Z1, enact(Z1, X1, I1), I1)
+s_99 = enact(w_99, "sign")
+read r_99 = [s_99]
+prove force(flat, 0, r_99, 0)
+word w_100 = enact(enact(Z1, Z1, I1), Z1, I1)
+s_100 = enact(w_100, "sign")
+read r_100 = [s_100]
+prove force(flat, 0, r_100, 0)
+word w_101 = enact(Z1, enact(Z1, Z1, I1), I1)
+s_101 = enact(w_101, "sign")
+read r_101 = [s_101]
+prove force(flat, 0, r_101, 0)
+word w_102 = enact(enact(Z1, Z1, I1), J1, I1)
+s_102 = enact(w_102, "sign")
+read r_102 = [s_102]
+prove force(flat, 0, r_102, 0)
+word w_103 = enact(Z1, enact(Z1, J1, I1), I1)
+s_103 = enact(w_103, "sign")
+read r_103 = [s_103]
+prove force(flat, 0, r_103, 0)
+word w_104 = enact(enact(Z1, J1, I1), I1, I1)
+s_104 = enact(w_104, "sign")
+read r_104 = [s_104]
+prove force(flat, 0, r_104, 1)
+word w_105 = enact(Z1, enact(J1, I1, I1), I1)
+s_105 = enact(w_105, "sign")
+read r_105 = [s_105]
+prove force(flat, 0, r_105, 1)
+word w_106 = enact(enact(Z1, J1, I1), X1, I1)
+s_106 = enact(w_106, "sign")
+read r_106 = [s_106]
+prove force(flat, 0, r_106, 1)
+word w_107 = enact(Z1, enact(J1, X1, I1), I1)
+s_107 = enact(w_107, "sign")
+read r_107 = [s_107]
+prove force(flat, 0, r_107, 1)
+word w_108 = enact(enact(Z1, J1, I1), Z1, I1)
+s_108 = enact(w_108, "sign")
+read r_108 = [s_108]
+prove force(flat, 0, r_108, 1)
+word w_109 = enact(Z1, enact(J1, Z1, I1), I1)
+s_109 = enact(w_109, "sign")
+read r_109 = [s_109]
+prove force(flat, 0, r_109, 1)
+word w_110 = enact(enact(Z1, J1, I1), J1, I1)
+s_110 = enact(w_110, "sign")
+read r_110 = [s_110]
+prove force(flat, 0, r_110, 1)
+word w_111 = enact(Z1, enact(J1, J1, I1), I1)
+s_111 = enact(w_111, "sign")
+read r_111 = [s_111]
+prove force(flat, 0, r_111, 1)
+word w_112 = enact(enact(J1, I1, I1), I1, I1)
+s_112 = enact(w_112, "sign")
+read r_112 = [s_112]
+prove force(flat, 0, r_112, 0)
+word w_113 = enact(J1, enact(I1, I1, I1), I1)
+s_113 = enact(w_113, "sign")
+read r_113 = [s_113]
+prove force(flat, 0, r_113, 0)
+word w_114 = enact(enact(J1, I1, I1), X1, I1)
+s_114 = enact(w_114, "sign")
+read r_114 = [s_114]
+prove force(flat, 0, r_114, 1)
+word w_115 = enact(J1, enact(I1, X1, I1), I1)
+s_115 = enact(w_115, "sign")
+read r_115 = [s_115]
+prove force(flat, 0, r_115, 1)
+word w_116 = enact(enact(J1, I1, I1), Z1, I1)
+s_116 = enact(w_116, "sign")
+read r_116 = [s_116]
+prove force(flat, 0, r_116, 0)
+word w_117 = enact(J1, enact(I1, Z1, I1), I1)
+s_117 = enact(w_117, "sign")
+read r_117 = [s_117]
+prove force(flat, 0, r_117, 0)
+word w_118 = enact(enact(J1, I1, I1), J1, I1)
+s_118 = enact(w_118, "sign")
+read r_118 = [s_118]
+prove force(flat, 0, r_118, 1)
+word w_119 = enact(J1, enact(I1, J1, I1), I1)
+s_119 = enact(w_119, "sign")
+read r_119 = [s_119]
+prove force(flat, 0, r_119, 1)
+word w_120 = enact(enact(J1, X1, I1), I1, I1)
+s_120 = enact(w_120, "sign")
+read r_120 = [s_120]
+prove force(flat, 0, r_120, 1)
+word w_121 = enact(J1, enact(X1, I1, I1), I1)
+s_121 = enact(w_121, "sign")
+read r_121 = [s_121]
+prove force(flat, 0, r_121, 1)
+word w_122 = enact(enact(J1, X1, I1), X1, I1)
+s_122 = enact(w_122, "sign")
+read r_122 = [s_122]
+prove force(flat, 0, r_122, 0)
+word w_123 = enact(J1, enact(X1, X1, I1), I1)
+s_123 = enact(w_123, "sign")
+read r_123 = [s_123]
+prove force(flat, 0, r_123, 0)
+word w_124 = enact(enact(J1, X1, I1), Z1, I1)
+s_124 = enact(w_124, "sign")
+read r_124 = [s_124]
+prove force(flat, 0, r_124, 1)
+word w_125 = enact(J1, enact(X1, Z1, I1), I1)
+s_125 = enact(w_125, "sign")
+read r_125 = [s_125]
+prove force(flat, 0, r_125, 1)
+word w_126 = enact(enact(J1, X1, I1), J1, I1)
+s_126 = enact(w_126, "sign")
+read r_126 = [s_126]
+prove force(flat, 0, r_126, 0)
+word w_127 = enact(J1, enact(X1, J1, I1), I1)
+s_127 = enact(w_127, "sign")
+read r_127 = [s_127]
+prove force(flat, 0, r_127, 0)
+word w_128 = enact(enact(J1, Z1, I1), I1, I1)
+s_128 = enact(w_128, "sign")
+read r_128 = [s_128]
+prove force(flat, 0, r_128, 0)
+word w_129 = enact(J1, enact(Z1, I1, I1), I1)
+s_129 = enact(w_129, "sign")
+read r_129 = [s_129]
+prove force(flat, 0, r_129, 0)
+word w_130 = enact(enact(J1, Z1, I1), X1, I1)
+s_130 = enact(w_130, "sign")
+read r_130 = [s_130]
+prove force(flat, 0, r_130, 0)
+word w_131 = enact(J1, enact(Z1, X1, I1), I1)
+s_131 = enact(w_131, "sign")
+read r_131 = [s_131]
+prove force(flat, 0, r_131, 0)
+word w_132 = enact(enact(J1, Z1, I1), Z1, I1)
+s_132 = enact(w_132, "sign")
+read r_132 = [s_132]
+prove force(flat, 0, r_132, 0)
+word w_133 = enact(J1, enact(Z1, Z1, I1), I1)
+s_133 = enact(w_133, "sign")
+read r_133 = [s_133]
+prove force(flat, 0, r_133, 0)
+word w_134 = enact(enact(J1, Z1, I1), J1, I1)
+s_134 = enact(w_134, "sign")
+read r_134 = [s_134]
+prove force(flat, 0, r_134, 0)
+word w_135 = enact(J1, enact(Z1, J1, I1), I1)
+s_135 = enact(w_135, "sign")
+read r_135 = [s_135]
+prove force(flat, 0, r_135, 0)
+word w_136 = enact(enact(J1, J1, I1), I1, I1)
+s_136 = enact(w_136, "sign")
+read r_136 = [s_136]
+prove force(flat, 0, r_136, 1)
+word w_137 = enact(J1, enact(J1, I1, I1), I1)
+s_137 = enact(w_137, "sign")
+read r_137 = [s_137]
+prove force(flat, 0, r_137, 1)
+word w_138 = enact(enact(J1, J1, I1), X1, I1)
+s_138 = enact(w_138, "sign")
+read r_138 = [s_138]
+prove force(flat, 0, r_138, 1)
+word w_139 = enact(J1, enact(J1, X1, I1), I1)
+s_139 = enact(w_139, "sign")
+read r_139 = [s_139]
+prove force(flat, 0, r_139, 1)
+word w_140 = enact(enact(J1, J1, I1), Z1, I1)
+s_140 = enact(w_140, "sign")
+read r_140 = [s_140]
+prove force(flat, 0, r_140, 1)
+word w_141 = enact(J1, enact(J1, Z1, I1), I1)
+s_141 = enact(w_141, "sign")
+read r_141 = [s_141]
+prove force(flat, 0, r_141, 1)
+word w_142 = enact(enact(J1, J1, I1), J1, I1)
+s_142 = enact(w_142, "sign")
+read r_142 = [s_142]
+prove force(flat, 0, r_142, 1)
+word w_143 = enact(J1, enact(J1, J1, I1), I1)
+s_143 = enact(w_143, "sign")
+read r_143 = [s_143]
+prove force(flat, 0, r_143, 1)
+word iX = word("iX")
+word iZ = word("iZ")
+word w_144 = enact(iX, iX, I1)
+s_144 = enact(w_144, "sign")
+read r_144 = [s_144]
+prove force(flat, 0, r_144, 1)
+word w_145 = enact(iZ, iZ, I1)
+s_145 = enact(w_145, "sign")
+read r_145 = [s_145]
+prove force(flat, 0, r_145, 1)
+word w_146 = enact(enact(iX, iZ, I1), enact(iX, iZ, I1), I1)
+s_146 = enact(w_146, "sign")
+read r_146 = [s_146]
+prove force(flat, 0, r_146, 1)
+word w_147 = enact(X1, X1, I1)
+s_147 = enact(w_147, "sign")
+read r_147 = [s_147]
+prove force(flat, 0, r_147, 0)
+word w_148 = enact(Z1, Z1, I1)
+s_148 = enact(w_148, "sign")
+read r_148 = [s_148]
+prove force(flat, 0, r_148, 0)
+word w_149 = enact(J1, J1, I1)
+s_149 = enact(w_149, "sign")
+read r_149 = [s_149]
+prove force(flat, 0, r_149, 1)

@@ -868,6 +868,12 @@ So the gap is a genuine primitive. It cannot follow from B, because B's own symm
 
 **What is still checked only by size, and why.** The remaining finite checks are counts about particular objects, not claims with a size parameter: the 29 classes and the mod-4 phase of the seven-port receiver (steps 11, 42), the six-state crossing quotient (step 20), the AND-cost tables for n = 2 and 3 (step 21), the group orders 6, 720, 36 and 120 (steps 22, 23), and the Fibonacci example (step 40). Every general statement behind them is now proved for every size.
 
+**Rooted in `.obl`** (Dec 24, after Billy asked how the chain is rooted in the language: `chain-obl/README.md`). The core steps are rewritten as `.obl` judgments, using only the 32 dictionary words, and run by `obelisk-lang`: **13,006 judgments in 11 files, all satisfied.** The steps run in `.obl` are 1, 3, 4 (form), 6, 7, 8, 10, 21, 24, 26, 28, 30, 31, 32, 33, 35, 37, 38 (loops), 39, 43, 44, 46 and 47; steps 19, 29 and 36 are partly in it. The geometry, entropy, probability, physics matrices, group classification, all-size quantifiers and the seven-port receiver lie outside the language: no word or judgment states them. Two findings:
+- In `.obl` the constant is primitive, since `build` and `derive` include 1.
+- In `.obl` the program text supplies what fires, since no word chooses a turn.
+
+Files 01, 03, 04, 24 and 31 use `compare` and `turn` through my stand-in `obelisk-core`, which passes all 40 shipped-example judgments. They must be rerun against the real crate.
+
 **Where the chain ends.** Every dimension of the framework has now been forced through the one comparison B and its one test (steps 1 to 50, 23 Lean files, all exit 0; every step that has a size parameter is proved for every size). Each is the test read at a different level: algebra, logic, memory, geometry, entropy, orthogonality, symmetry, composition, cost, dynamics, physics, language, identity, communication, conservation, gauge, generation, probability and time. The supplied items, collected:
 - the first other pair;
 - the constant, where the parity of the comparison graph fails (step 2);

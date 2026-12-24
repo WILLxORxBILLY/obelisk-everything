@@ -1,0 +1,155 @@
+# Steps 1 and 6: one other pair gives four profiles; produce(x, y) = B(x, y)(x + y) shows
+# which pairs are other; charge (fusion) is other on profiles with unit q0
+model Pair {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+q0 = other(a, a)
+qa = other(a, q0)
+qb = other(b, q0)
+qab = other(a, b)
+read zero = q0
+z_0 = other(q0, q0)
+read r_0 = z_0
+prove force(zero, 0, r_0, 0)
+z_1 = other(produce(q0, q0), q0)
+read r_1 = z_1
+prove force(zero, 0, r_1, 0)
+z_2 = other(other(q0, q0), q0)
+read r_2 = z_2
+prove force(zero, 0, r_2, 0)
+z_3 = other(q0, qa)
+read r_3 = z_3
+refute force(zero, 0, r_3, 0)
+z_4 = other(produce(q0, qa), q0)
+read r_4 = z_4
+prove force(zero, 0, r_4, 0)
+z_5 = other(other(q0, qa), qa)
+read r_5 = z_5
+prove force(zero, 0, r_5, 0)
+z_6 = other(q0, qb)
+read r_6 = z_6
+refute force(zero, 0, r_6, 0)
+z_7 = other(produce(q0, qb), q0)
+read r_7 = z_7
+prove force(zero, 0, r_7, 0)
+z_8 = other(other(q0, qb), qb)
+read r_8 = z_8
+prove force(zero, 0, r_8, 0)
+z_9 = other(q0, qab)
+read r_9 = z_9
+refute force(zero, 0, r_9, 0)
+z_10 = other(produce(q0, qab), q0)
+read r_10 = z_10
+prove force(zero, 0, r_10, 0)
+z_11 = other(other(q0, qab), qab)
+read r_11 = z_11
+prove force(zero, 0, r_11, 0)
+z_12 = other(qa, q0)
+read r_12 = z_12
+refute force(zero, 0, r_12, 0)
+z_13 = other(produce(qa, q0), q0)
+read r_13 = z_13
+prove force(zero, 0, r_13, 0)
+z_14 = other(other(qa, q0), qa)
+read r_14 = z_14
+prove force(zero, 0, r_14, 0)
+z_15 = other(qa, qa)
+read r_15 = z_15
+prove force(zero, 0, r_15, 0)
+z_16 = other(produce(qa, qa), q0)
+read r_16 = z_16
+prove force(zero, 0, r_16, 0)
+z_17 = other(other(qa, qa), q0)
+read r_17 = z_17
+prove force(zero, 0, r_17, 0)
+z_18 = other(qa, qb)
+read r_18 = z_18
+refute force(zero, 0, r_18, 0)
+z_19 = other(produce(qa, qb), qab)
+read r_19 = z_19
+prove force(zero, 0, r_19, 0)
+z_20 = other(other(qa, qb), qab)
+read r_20 = z_20
+prove force(zero, 0, r_20, 0)
+z_21 = other(qa, qab)
+read r_21 = z_21
+refute force(zero, 0, r_21, 0)
+z_22 = other(produce(qa, qab), qb)
+read r_22 = z_22
+prove force(zero, 0, r_22, 0)
+z_23 = other(other(qa, qab), qb)
+read r_23 = z_23
+prove force(zero, 0, r_23, 0)
+z_24 = other(qb, q0)
+read r_24 = z_24
+refute force(zero, 0, r_24, 0)
+z_25 = other(produce(qb, q0), q0)
+read r_25 = z_25
+prove force(zero, 0, r_25, 0)
+z_26 = other(other(qb, q0), qb)
+read r_26 = z_26
+prove force(zero, 0, r_26, 0)
+z_27 = other(qb, qa)
+read r_27 = z_27
+refute force(zero, 0, r_27, 0)
+z_28 = other(produce(qb, qa), qab)
+read r_28 = z_28
+prove force(zero, 0, r_28, 0)
+z_29 = other(other(qb, qa), qab)
+read r_29 = z_29
+prove force(zero, 0, r_29, 0)
+z_30 = other(qb, qb)
+read r_30 = z_30
+prove force(zero, 0, r_30, 0)
+z_31 = other(produce(qb, qb), q0)
+read r_31 = z_31
+prove force(zero, 0, r_31, 0)
+z_32 = other(other(qb, qb), q0)
+read r_32 = z_32
+prove force(zero, 0, r_32, 0)
+z_33 = other(qb, qab)
+read r_33 = z_33
+refute force(zero, 0, r_33, 0)
+z_34 = other(produce(qb, qab), qa)
+read r_34 = z_34
+prove force(zero, 0, r_34, 0)
+z_35 = other(other(qb, qab), qa)
+read r_35 = z_35
+prove force(zero, 0, r_35, 0)
+z_36 = other(qab, q0)
+read r_36 = z_36
+refute force(zero, 0, r_36, 0)
+z_37 = other(produce(qab, q0), q0)
+read r_37 = z_37
+prove force(zero, 0, r_37, 0)
+z_38 = other(other(qab, q0), qab)
+read r_38 = z_38
+prove force(zero, 0, r_38, 0)
+z_39 = other(qab, qa)
+read r_39 = z_39
+refute force(zero, 0, r_39, 0)
+z_40 = other(produce(qab, qa), qb)
+read r_40 = z_40
+prove force(zero, 0, r_40, 0)
+z_41 = other(other(qab, qa), qb)
+read r_41 = z_41
+prove force(zero, 0, r_41, 0)
+z_42 = other(qab, qb)
+read r_42 = z_42
+refute force(zero, 0, r_42, 0)
+z_43 = other(produce(qab, qb), qa)
+read r_43 = z_43
+prove force(zero, 0, r_43, 0)
+z_44 = other(other(qab, qb), qa)
+read r_44 = z_44
+prove force(zero, 0, r_44, 0)
+z_45 = other(qab, qab)
+read r_45 = z_45
+prove force(zero, 0, r_45, 0)
+z_46 = other(produce(qab, qab), q0)
+read r_46 = z_46
+prove force(zero, 0, r_46, 0)
+z_47 = other(other(qab, qab), q0)
+read r_47 = z_47
+prove force(zero, 0, r_47, 0)

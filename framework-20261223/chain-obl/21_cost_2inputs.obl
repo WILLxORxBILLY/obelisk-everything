@@ -1,0 +1,46 @@
+# Step 21 and 29: every function of 2 inputs, built with its least number of paid crossings
+model Bank {
+  case [c0, c1, c2, c3]
+}
+read x0 = [0, 1, 0, 1]
+read x1 = [0, 0, 1, 1]
+read f0 = [0, 0, 0, 0]
+prove build([x0, x1], [f0], 0)
+read f1 = [1, 0, 0, 0]
+prove build([x0, x1], [f1], 1)
+refute build([x0, x1], [f1], 0)
+read f2 = [0, 1, 0, 0]
+prove build([x0, x1], [f2], 1)
+refute build([x0, x1], [f2], 0)
+read f3 = [1, 1, 0, 0]
+prove build([x0, x1], [f3], 0)
+read f4 = [0, 0, 1, 0]
+prove build([x0, x1], [f4], 1)
+refute build([x0, x1], [f4], 0)
+read f5 = [1, 0, 1, 0]
+prove build([x0, x1], [f5], 0)
+read f6 = [0, 1, 1, 0]
+prove build([x0, x1], [f6], 0)
+read f7 = [1, 1, 1, 0]
+prove build([x0, x1], [f7], 1)
+refute build([x0, x1], [f7], 0)
+read f8 = [0, 0, 0, 1]
+prove build([x0, x1], [f8], 1)
+refute build([x0, x1], [f8], 0)
+read f9 = [1, 0, 0, 1]
+prove build([x0, x1], [f9], 0)
+read f10 = [0, 1, 0, 1]
+prove build([x0, x1], [f10], 0)
+read f11 = [1, 1, 0, 1]
+prove build([x0, x1], [f11], 1)
+refute build([x0, x1], [f11], 0)
+read f12 = [0, 0, 1, 1]
+prove build([x0, x1], [f12], 0)
+read f13 = [1, 0, 1, 1]
+prove build([x0, x1], [f13], 1)
+refute build([x0, x1], [f13], 0)
+read f14 = [0, 1, 1, 1]
+prove build([x0, x1], [f14], 1)
+refute build([x0, x1], [f14], 0)
+read f15 = [1, 1, 1, 1]
+prove build([x0, x1], [f15], 0)

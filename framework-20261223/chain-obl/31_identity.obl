@@ -1,0 +1,16 @@
+# Step 31: a name survives comparison exactly when no other port has the same row
+model Star {
+  port [A, B, C]
+  compare = [[0, 0, 1], [0, 0, 1], [1, 1, 0]]
+}
+q0 = other(A, A)
+read zero = q0
+d_ab = other(A, B)
+d_ac = other(A, C)
+read r_ab = d_ab
+read r_ac = d_ac
+prove force(zero, 0, r_ab, 0)
+refute force(zero, 0, r_ac, 0)
+read which = [0, 1, 0]
+read seen_A = A
+refute covers(seen_A, which)

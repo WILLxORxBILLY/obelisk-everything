@@ -1,0 +1,14 @@
+# Step 7: Force returns one of four statuses, the four subsets of {0, 1} attained on a fibre
+model Bank {
+  case [c0, c1, c2, c3]
+}
+read W = [0, 0, 1, 1]
+read q_is = [1, 1, 0, 1]
+read q_isnot = [0, 0, 1, 1]
+read q_both = [0, 1, 0, 0]
+# fibre W = 0 is {c0, c1}
+prove force(W, 0, q_is, 1)
+prove force(W, 0, q_isnot, 0)
+prove force(W, 0, q_both, "free")
+# fibre W = 2 is empty
+prove force(W, 2, q_both, "infeasible")

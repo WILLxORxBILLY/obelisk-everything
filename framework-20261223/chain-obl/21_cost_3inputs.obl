@@ -1,0 +1,759 @@
+# Step 21 and 29: every function of 3 inputs, built with its least number of paid crossings
+model Bank {
+  case [c0, c1, c2, c3, c4, c5, c6, c7]
+}
+read x0 = [0, 1, 0, 1, 0, 1, 0, 1]
+read x1 = [0, 0, 1, 1, 0, 0, 1, 1]
+read x2 = [0, 0, 0, 0, 1, 1, 1, 1]
+read f0 = [0, 0, 0, 0, 0, 0, 0, 0]
+prove build([x0, x1, x2], [f0], 0)
+read f1 = [1, 0, 0, 0, 0, 0, 0, 0]
+prove build([x0, x1, x2], [f1], 2)
+refute build([x0, x1, x2], [f1], 1)
+read f2 = [0, 1, 0, 0, 0, 0, 0, 0]
+prove build([x0, x1, x2], [f2], 2)
+refute build([x0, x1, x2], [f2], 1)
+read f3 = [1, 1, 0, 0, 0, 0, 0, 0]
+prove build([x0, x1, x2], [f3], 1)
+refute build([x0, x1, x2], [f3], 0)
+read f4 = [0, 0, 1, 0, 0, 0, 0, 0]
+prove build([x0, x1, x2], [f4], 2)
+refute build([x0, x1, x2], [f4], 1)
+read f5 = [1, 0, 1, 0, 0, 0, 0, 0]
+prove build([x0, x1, x2], [f5], 1)
+refute build([x0, x1, x2], [f5], 0)
+read f6 = [0, 1, 1, 0, 0, 0, 0, 0]
+prove build([x0, x1, x2], [f6], 1)
+refute build([x0, x1, x2], [f6], 0)
+read f7 = [1, 1, 1, 0, 0, 0, 0, 0]
+prove build([x0, x1, x2], [f7], 2)
+refute build([x0, x1, x2], [f7], 1)
+read f8 = [0, 0, 0, 1, 0, 0, 0, 0]
+prove build([x0, x1, x2], [f8], 2)
+refute build([x0, x1, x2], [f8], 1)
+read f9 = [1, 0, 0, 1, 0, 0, 0, 0]
+prove build([x0, x1, x2], [f9], 1)
+refute build([x0, x1, x2], [f9], 0)
+read f10 = [0, 1, 0, 1, 0, 0, 0, 0]
+prove build([x0, x1, x2], [f10], 1)
+refute build([x0, x1, x2], [f10], 0)
+read f11 = [1, 1, 0, 1, 0, 0, 0, 0]
+prove build([x0, x1, x2], [f11], 2)
+refute build([x0, x1, x2], [f11], 1)
+read f12 = [0, 0, 1, 1, 0, 0, 0, 0]
+prove build([x0, x1, x2], [f12], 1)
+refute build([x0, x1, x2], [f12], 0)
+read f13 = [1, 0, 1, 1, 0, 0, 0, 0]
+prove build([x0, x1, x2], [f13], 2)
+refute build([x0, x1, x2], [f13], 1)
+read f14 = [0, 1, 1, 1, 0, 0, 0, 0]
+prove build([x0, x1, x2], [f14], 2)
+refute build([x0, x1, x2], [f14], 1)
+read f15 = [1, 1, 1, 1, 0, 0, 0, 0]
+prove build([x0, x1, x2], [f15], 0)
+read f16 = [0, 0, 0, 0, 1, 0, 0, 0]
+prove build([x0, x1, x2], [f16], 2)
+refute build([x0, x1, x2], [f16], 1)
+read f17 = [1, 0, 0, 0, 1, 0, 0, 0]
+prove build([x0, x1, x2], [f17], 1)
+refute build([x0, x1, x2], [f17], 0)
+read f18 = [0, 1, 0, 0, 1, 0, 0, 0]
+prove build([x0, x1, x2], [f18], 1)
+refute build([x0, x1, x2], [f18], 0)
+read f19 = [1, 1, 0, 0, 1, 0, 0, 0]
+prove build([x0, x1, x2], [f19], 2)
+refute build([x0, x1, x2], [f19], 1)
+read f20 = [0, 0, 1, 0, 1, 0, 0, 0]
+prove build([x0, x1, x2], [f20], 1)
+refute build([x0, x1, x2], [f20], 0)
+read f21 = [1, 0, 1, 0, 1, 0, 0, 0]
+prove build([x0, x1, x2], [f21], 2)
+refute build([x0, x1, x2], [f21], 1)
+read f22 = [0, 1, 1, 0, 1, 0, 0, 0]
+prove build([x0, x1, x2], [f22], 2)
+refute build([x0, x1, x2], [f22], 1)
+read f23 = [1, 1, 1, 0, 1, 0, 0, 0]
+prove build([x0, x1, x2], [f23], 1)
+refute build([x0, x1, x2], [f23], 0)
+read f24 = [0, 0, 0, 1, 1, 0, 0, 0]
+prove build([x0, x1, x2], [f24], 1)
+refute build([x0, x1, x2], [f24], 0)
+read f25 = [1, 0, 0, 1, 1, 0, 0, 0]
+prove build([x0, x1, x2], [f25], 2)
+refute build([x0, x1, x2], [f25], 1)
+read f26 = [0, 1, 0, 1, 1, 0, 0, 0]
+prove build([x0, x1, x2], [f26], 2)
+refute build([x0, x1, x2], [f26], 1)
+read f27 = [1, 1, 0, 1, 1, 0, 0, 0]
+prove build([x0, x1, x2], [f27], 1)
+refute build([x0, x1, x2], [f27], 0)
+read f28 = [0, 0, 1, 1, 1, 0, 0, 0]
+prove build([x0, x1, x2], [f28], 2)
+refute build([x0, x1, x2], [f28], 1)
+read f29 = [1, 0, 1, 1, 1, 0, 0, 0]
+prove build([x0, x1, x2], [f29], 1)
+refute build([x0, x1, x2], [f29], 0)
+read f30 = [0, 1, 1, 1, 1, 0, 0, 0]
+prove build([x0, x1, x2], [f30], 1)
+refute build([x0, x1, x2], [f30], 0)
+read f31 = [1, 1, 1, 1, 1, 0, 0, 0]
+prove build([x0, x1, x2], [f31], 2)
+refute build([x0, x1, x2], [f31], 1)
+read f32 = [0, 0, 0, 0, 0, 1, 0, 0]
+prove build([x0, x1, x2], [f32], 2)
+refute build([x0, x1, x2], [f32], 1)
+read f33 = [1, 0, 0, 0, 0, 1, 0, 0]
+prove build([x0, x1, x2], [f33], 1)
+refute build([x0, x1, x2], [f33], 0)
+read f34 = [0, 1, 0, 0, 0, 1, 0, 0]
+prove build([x0, x1, x2], [f34], 1)
+refute build([x0, x1, x2], [f34], 0)
+read f35 = [1, 1, 0, 0, 0, 1, 0, 0]
+prove build([x0, x1, x2], [f35], 2)
+refute build([x0, x1, x2], [f35], 1)
+read f36 = [0, 0, 1, 0, 0, 1, 0, 0]
+prove build([x0, x1, x2], [f36], 1)
+refute build([x0, x1, x2], [f36], 0)
+read f37 = [1, 0, 1, 0, 0, 1, 0, 0]
+prove build([x0, x1, x2], [f37], 2)
+refute build([x0, x1, x2], [f37], 1)
+read f38 = [0, 1, 1, 0, 0, 1, 0, 0]
+prove build([x0, x1, x2], [f38], 2)
+refute build([x0, x1, x2], [f38], 1)
+read f39 = [1, 1, 1, 0, 0, 1, 0, 0]
+prove build([x0, x1, x2], [f39], 1)
+refute build([x0, x1, x2], [f39], 0)
+read f40 = [0, 0, 0, 1, 0, 1, 0, 0]
+prove build([x0, x1, x2], [f40], 1)
+refute build([x0, x1, x2], [f40], 0)
+read f41 = [1, 0, 0, 1, 0, 1, 0, 0]
+prove build([x0, x1, x2], [f41], 2)
+refute build([x0, x1, x2], [f41], 1)
+read f42 = [0, 1, 0, 1, 0, 1, 0, 0]
+prove build([x0, x1, x2], [f42], 2)
+refute build([x0, x1, x2], [f42], 1)
+read f43 = [1, 1, 0, 1, 0, 1, 0, 0]
+prove build([x0, x1, x2], [f43], 1)
+refute build([x0, x1, x2], [f43], 0)
+read f44 = [0, 0, 1, 1, 0, 1, 0, 0]
+prove build([x0, x1, x2], [f44], 2)
+refute build([x0, x1, x2], [f44], 1)
+read f45 = [1, 0, 1, 1, 0, 1, 0, 0]
+prove build([x0, x1, x2], [f45], 1)
+refute build([x0, x1, x2], [f45], 0)
+read f46 = [0, 1, 1, 1, 0, 1, 0, 0]
+prove build([x0, x1, x2], [f46], 1)
+refute build([x0, x1, x2], [f46], 0)
+read f47 = [1, 1, 1, 1, 0, 1, 0, 0]
+prove build([x0, x1, x2], [f47], 2)
+refute build([x0, x1, x2], [f47], 1)
+read f48 = [0, 0, 0, 0, 1, 1, 0, 0]
+prove build([x0, x1, x2], [f48], 1)
+refute build([x0, x1, x2], [f48], 0)
+read f49 = [1, 0, 0, 0, 1, 1, 0, 0]
+prove build([x0, x1, x2], [f49], 2)
+refute build([x0, x1, x2], [f49], 1)
+read f50 = [0, 1, 0, 0, 1, 1, 0, 0]
+prove build([x0, x1, x2], [f50], 2)
+refute build([x0, x1, x2], [f50], 1)
+read f51 = [1, 1, 0, 0, 1, 1, 0, 0]
+prove build([x0, x1, x2], [f51], 0)
+read f52 = [0, 0, 1, 0, 1, 1, 0, 0]
+prove build([x0, x1, x2], [f52], 2)
+refute build([x0, x1, x2], [f52], 1)
+read f53 = [1, 0, 1, 0, 1, 1, 0, 0]
+prove build([x0, x1, x2], [f53], 1)
+refute build([x0, x1, x2], [f53], 0)
+read f54 = [0, 1, 1, 0, 1, 1, 0, 0]
+prove build([x0, x1, x2], [f54], 1)
+refute build([x0, x1, x2], [f54], 0)
+read f55 = [1, 1, 1, 0, 1, 1, 0, 0]
+prove build([x0, x1, x2], [f55], 2)
+refute build([x0, x1, x2], [f55], 1)
+read f56 = [0, 0, 0, 1, 1, 1, 0, 0]
+prove build([x0, x1, x2], [f56], 2)
+refute build([x0, x1, x2], [f56], 1)
+read f57 = [1, 0, 0, 1, 1, 1, 0, 0]
+prove build([x0, x1, x2], [f57], 1)
+refute build([x0, x1, x2], [f57], 0)
+read f58 = [0, 1, 0, 1, 1, 1, 0, 0]
+prove build([x0, x1, x2], [f58], 1)
+refute build([x0, x1, x2], [f58], 0)
+read f59 = [1, 1, 0, 1, 1, 1, 0, 0]
+prove build([x0, x1, x2], [f59], 2)
+refute build([x0, x1, x2], [f59], 1)
+read f60 = [0, 0, 1, 1, 1, 1, 0, 0]
+prove build([x0, x1, x2], [f60], 0)
+read f61 = [1, 0, 1, 1, 1, 1, 0, 0]
+prove build([x0, x1, x2], [f61], 2)
+refute build([x0, x1, x2], [f61], 1)
+read f62 = [0, 1, 1, 1, 1, 1, 0, 0]
+prove build([x0, x1, x2], [f62], 2)
+refute build([x0, x1, x2], [f62], 1)
+read f63 = [1, 1, 1, 1, 1, 1, 0, 0]
+prove build([x0, x1, x2], [f63], 1)
+refute build([x0, x1, x2], [f63], 0)
+read f64 = [0, 0, 0, 0, 0, 0, 1, 0]
+prove build([x0, x1, x2], [f64], 2)
+refute build([x0, x1, x2], [f64], 1)
+read f65 = [1, 0, 0, 0, 0, 0, 1, 0]
+prove build([x0, x1, x2], [f65], 1)
+refute build([x0, x1, x2], [f65], 0)
+read f66 = [0, 1, 0, 0, 0, 0, 1, 0]
+prove build([x0, x1, x2], [f66], 1)
+refute build([x0, x1, x2], [f66], 0)
+read f67 = [1, 1, 0, 0, 0, 0, 1, 0]
+prove build([x0, x1, x2], [f67], 2)
+refute build([x0, x1, x2], [f67], 1)
+read f68 = [0, 0, 1, 0, 0, 0, 1, 0]
+prove build([x0, x1, x2], [f68], 1)
+refute build([x0, x1, x2], [f68], 0)
+read f69 = [1, 0, 1, 0, 0, 0, 1, 0]
+prove build([x0, x1, x2], [f69], 2)
+refute build([x0, x1, x2], [f69], 1)
+read f70 = [0, 1, 1, 0, 0, 0, 1, 0]
+prove build([x0, x1, x2], [f70], 2)
+refute build([x0, x1, x2], [f70], 1)
+read f71 = [1, 1, 1, 0, 0, 0, 1, 0]
+prove build([x0, x1, x2], [f71], 1)
+refute build([x0, x1, x2], [f71], 0)
+read f72 = [0, 0, 0, 1, 0, 0, 1, 0]
+prove build([x0, x1, x2], [f72], 1)
+refute build([x0, x1, x2], [f72], 0)
+read f73 = [1, 0, 0, 1, 0, 0, 1, 0]
+prove build([x0, x1, x2], [f73], 2)
+refute build([x0, x1, x2], [f73], 1)
+read f74 = [0, 1, 0, 1, 0, 0, 1, 0]
+prove build([x0, x1, x2], [f74], 2)
+refute build([x0, x1, x2], [f74], 1)
+read f75 = [1, 1, 0, 1, 0, 0, 1, 0]
+prove build([x0, x1, x2], [f75], 1)
+refute build([x0, x1, x2], [f75], 0)
+read f76 = [0, 0, 1, 1, 0, 0, 1, 0]
+prove build([x0, x1, x2], [f76], 2)
+refute build([x0, x1, x2], [f76], 1)
+read f77 = [1, 0, 1, 1, 0, 0, 1, 0]
+prove build([x0, x1, x2], [f77], 1)
+refute build([x0, x1, x2], [f77], 0)
+read f78 = [0, 1, 1, 1, 0, 0, 1, 0]
+prove build([x0, x1, x2], [f78], 1)
+refute build([x0, x1, x2], [f78], 0)
+read f79 = [1, 1, 1, 1, 0, 0, 1, 0]
+prove build([x0, x1, x2], [f79], 2)
+refute build([x0, x1, x2], [f79], 1)
+read f80 = [0, 0, 0, 0, 1, 0, 1, 0]
+prove build([x0, x1, x2], [f80], 1)
+refute build([x0, x1, x2], [f80], 0)
+read f81 = [1, 0, 0, 0, 1, 0, 1, 0]
+prove build([x0, x1, x2], [f81], 2)
+refute build([x0, x1, x2], [f81], 1)
+read f82 = [0, 1, 0, 0, 1, 0, 1, 0]
+prove build([x0, x1, x2], [f82], 2)
+refute build([x0, x1, x2], [f82], 1)
+read f83 = [1, 1, 0, 0, 1, 0, 1, 0]
+prove build([x0, x1, x2], [f83], 1)
+refute build([x0, x1, x2], [f83], 0)
+read f84 = [0, 0, 1, 0, 1, 0, 1, 0]
+prove build([x0, x1, x2], [f84], 2)
+refute build([x0, x1, x2], [f84], 1)
+read f85 = [1, 0, 1, 0, 1, 0, 1, 0]
+prove build([x0, x1, x2], [f85], 0)
+read f86 = [0, 1, 1, 0, 1, 0, 1, 0]
+prove build([x0, x1, x2], [f86], 1)
+refute build([x0, x1, x2], [f86], 0)
+read f87 = [1, 1, 1, 0, 1, 0, 1, 0]
+prove build([x0, x1, x2], [f87], 2)
+refute build([x0, x1, x2], [f87], 1)
+read f88 = [0, 0, 0, 1, 1, 0, 1, 0]
+prove build([x0, x1, x2], [f88], 2)
+refute build([x0, x1, x2], [f88], 1)
+read f89 = [1, 0, 0, 1, 1, 0, 1, 0]
+prove build([x0, x1, x2], [f89], 1)
+refute build([x0, x1, x2], [f89], 0)
+read f90 = [0, 1, 0, 1, 1, 0, 1, 0]
+prove build([x0, x1, x2], [f90], 0)
+read f91 = [1, 1, 0, 1, 1, 0, 1, 0]
+prove build([x0, x1, x2], [f91], 2)
+refute build([x0, x1, x2], [f91], 1)
+read f92 = [0, 0, 1, 1, 1, 0, 1, 0]
+prove build([x0, x1, x2], [f92], 1)
+refute build([x0, x1, x2], [f92], 0)
+read f93 = [1, 0, 1, 1, 1, 0, 1, 0]
+prove build([x0, x1, x2], [f93], 2)
+refute build([x0, x1, x2], [f93], 1)
+read f94 = [0, 1, 1, 1, 1, 0, 1, 0]
+prove build([x0, x1, x2], [f94], 2)
+refute build([x0, x1, x2], [f94], 1)
+read f95 = [1, 1, 1, 1, 1, 0, 1, 0]
+prove build([x0, x1, x2], [f95], 1)
+refute build([x0, x1, x2], [f95], 0)
+read f96 = [0, 0, 0, 0, 0, 1, 1, 0]
+prove build([x0, x1, x2], [f96], 1)
+refute build([x0, x1, x2], [f96], 0)
+read f97 = [1, 0, 0, 0, 0, 1, 1, 0]
+prove build([x0, x1, x2], [f97], 2)
+refute build([x0, x1, x2], [f97], 1)
+read f98 = [0, 1, 0, 0, 0, 1, 1, 0]
+prove build([x0, x1, x2], [f98], 2)
+refute build([x0, x1, x2], [f98], 1)
+read f99 = [1, 1, 0, 0, 0, 1, 1, 0]
+prove build([x0, x1, x2], [f99], 1)
+refute build([x0, x1, x2], [f99], 0)
+read f100 = [0, 0, 1, 0, 0, 1, 1, 0]
+prove build([x0, x1, x2], [f100], 2)
+refute build([x0, x1, x2], [f100], 1)
+read f101 = [1, 0, 1, 0, 0, 1, 1, 0]
+prove build([x0, x1, x2], [f101], 1)
+refute build([x0, x1, x2], [f101], 0)
+read f102 = [0, 1, 1, 0, 0, 1, 1, 0]
+prove build([x0, x1, x2], [f102], 0)
+read f103 = [1, 1, 1, 0, 0, 1, 1, 0]
+prove build([x0, x1, x2], [f103], 2)
+refute build([x0, x1, x2], [f103], 1)
+read f104 = [0, 0, 0, 1, 0, 1, 1, 0]
+prove build([x0, x1, x2], [f104], 2)
+refute build([x0, x1, x2], [f104], 1)
+read f105 = [1, 0, 0, 1, 0, 1, 1, 0]
+prove build([x0, x1, x2], [f105], 0)
+read f106 = [0, 1, 0, 1, 0, 1, 1, 0]
+prove build([x0, x1, x2], [f106], 1)
+refute build([x0, x1, x2], [f106], 0)
+read f107 = [1, 1, 0, 1, 0, 1, 1, 0]
+prove build([x0, x1, x2], [f107], 2)
+refute build([x0, x1, x2], [f107], 1)
+read f108 = [0, 0, 1, 1, 0, 1, 1, 0]
+prove build([x0, x1, x2], [f108], 1)
+refute build([x0, x1, x2], [f108], 0)
+read f109 = [1, 0, 1, 1, 0, 1, 1, 0]
+prove build([x0, x1, x2], [f109], 2)
+refute build([x0, x1, x2], [f109], 1)
+read f110 = [0, 1, 1, 1, 0, 1, 1, 0]
+prove build([x0, x1, x2], [f110], 2)
+refute build([x0, x1, x2], [f110], 1)
+read f111 = [1, 1, 1, 1, 0, 1, 1, 0]
+prove build([x0, x1, x2], [f111], 1)
+refute build([x0, x1, x2], [f111], 0)
+read f112 = [0, 0, 0, 0, 1, 1, 1, 0]
+prove build([x0, x1, x2], [f112], 2)
+refute build([x0, x1, x2], [f112], 1)
+read f113 = [1, 0, 0, 0, 1, 1, 1, 0]
+prove build([x0, x1, x2], [f113], 1)
+refute build([x0, x1, x2], [f113], 0)
+read f114 = [0, 1, 0, 0, 1, 1, 1, 0]
+prove build([x0, x1, x2], [f114], 1)
+refute build([x0, x1, x2], [f114], 0)
+read f115 = [1, 1, 0, 0, 1, 1, 1, 0]
+prove build([x0, x1, x2], [f115], 2)
+refute build([x0, x1, x2], [f115], 1)
+read f116 = [0, 0, 1, 0, 1, 1, 1, 0]
+prove build([x0, x1, x2], [f116], 1)
+refute build([x0, x1, x2], [f116], 0)
+read f117 = [1, 0, 1, 0, 1, 1, 1, 0]
+prove build([x0, x1, x2], [f117], 2)
+refute build([x0, x1, x2], [f117], 1)
+read f118 = [0, 1, 1, 0, 1, 1, 1, 0]
+prove build([x0, x1, x2], [f118], 2)
+refute build([x0, x1, x2], [f118], 1)
+read f119 = [1, 1, 1, 0, 1, 1, 1, 0]
+prove build([x0, x1, x2], [f119], 1)
+refute build([x0, x1, x2], [f119], 0)
+read f120 = [0, 0, 0, 1, 1, 1, 1, 0]
+prove build([x0, x1, x2], [f120], 1)
+refute build([x0, x1, x2], [f120], 0)
+read f121 = [1, 0, 0, 1, 1, 1, 1, 0]
+prove build([x0, x1, x2], [f121], 2)
+refute build([x0, x1, x2], [f121], 1)
+read f122 = [0, 1, 0, 1, 1, 1, 1, 0]
+prove build([x0, x1, x2], [f122], 2)
+refute build([x0, x1, x2], [f122], 1)
+read f123 = [1, 1, 0, 1, 1, 1, 1, 0]
+prove build([x0, x1, x2], [f123], 1)
+refute build([x0, x1, x2], [f123], 0)
+read f124 = [0, 0, 1, 1, 1, 1, 1, 0]
+prove build([x0, x1, x2], [f124], 2)
+refute build([x0, x1, x2], [f124], 1)
+read f125 = [1, 0, 1, 1, 1, 1, 1, 0]
+prove build([x0, x1, x2], [f125], 1)
+refute build([x0, x1, x2], [f125], 0)
+read f126 = [0, 1, 1, 1, 1, 1, 1, 0]
+prove build([x0, x1, x2], [f126], 1)
+refute build([x0, x1, x2], [f126], 0)
+read f127 = [1, 1, 1, 1, 1, 1, 1, 0]
+prove build([x0, x1, x2], [f127], 2)
+refute build([x0, x1, x2], [f127], 1)
+read f128 = [0, 0, 0, 0, 0, 0, 0, 1]
+prove build([x0, x1, x2], [f128], 2)
+refute build([x0, x1, x2], [f128], 1)
+read f129 = [1, 0, 0, 0, 0, 0, 0, 1]
+prove build([x0, x1, x2], [f129], 1)
+refute build([x0, x1, x2], [f129], 0)
+read f130 = [0, 1, 0, 0, 0, 0, 0, 1]
+prove build([x0, x1, x2], [f130], 1)
+refute build([x0, x1, x2], [f130], 0)
+read f131 = [1, 1, 0, 0, 0, 0, 0, 1]
+prove build([x0, x1, x2], [f131], 2)
+refute build([x0, x1, x2], [f131], 1)
+read f132 = [0, 0, 1, 0, 0, 0, 0, 1]
+prove build([x0, x1, x2], [f132], 1)
+refute build([x0, x1, x2], [f132], 0)
+read f133 = [1, 0, 1, 0, 0, 0, 0, 1]
+prove build([x0, x1, x2], [f133], 2)
+refute build([x0, x1, x2], [f133], 1)
+read f134 = [0, 1, 1, 0, 0, 0, 0, 1]
+prove build([x0, x1, x2], [f134], 2)
+refute build([x0, x1, x2], [f134], 1)
+read f135 = [1, 1, 1, 0, 0, 0, 0, 1]
+prove build([x0, x1, x2], [f135], 1)
+refute build([x0, x1, x2], [f135], 0)
+read f136 = [0, 0, 0, 1, 0, 0, 0, 1]
+prove build([x0, x1, x2], [f136], 1)
+refute build([x0, x1, x2], [f136], 0)
+read f137 = [1, 0, 0, 1, 0, 0, 0, 1]
+prove build([x0, x1, x2], [f137], 2)
+refute build([x0, x1, x2], [f137], 1)
+read f138 = [0, 1, 0, 1, 0, 0, 0, 1]
+prove build([x0, x1, x2], [f138], 2)
+refute build([x0, x1, x2], [f138], 1)
+read f139 = [1, 1, 0, 1, 0, 0, 0, 1]
+prove build([x0, x1, x2], [f139], 1)
+refute build([x0, x1, x2], [f139], 0)
+read f140 = [0, 0, 1, 1, 0, 0, 0, 1]
+prove build([x0, x1, x2], [f140], 2)
+refute build([x0, x1, x2], [f140], 1)
+read f141 = [1, 0, 1, 1, 0, 0, 0, 1]
+prove build([x0, x1, x2], [f141], 1)
+refute build([x0, x1, x2], [f141], 0)
+read f142 = [0, 1, 1, 1, 0, 0, 0, 1]
+prove build([x0, x1, x2], [f142], 1)
+refute build([x0, x1, x2], [f142], 0)
+read f143 = [1, 1, 1, 1, 0, 0, 0, 1]
+prove build([x0, x1, x2], [f143], 2)
+refute build([x0, x1, x2], [f143], 1)
+read f144 = [0, 0, 0, 0, 1, 0, 0, 1]
+prove build([x0, x1, x2], [f144], 1)
+refute build([x0, x1, x2], [f144], 0)
+read f145 = [1, 0, 0, 0, 1, 0, 0, 1]
+prove build([x0, x1, x2], [f145], 2)
+refute build([x0, x1, x2], [f145], 1)
+read f146 = [0, 1, 0, 0, 1, 0, 0, 1]
+prove build([x0, x1, x2], [f146], 2)
+refute build([x0, x1, x2], [f146], 1)
+read f147 = [1, 1, 0, 0, 1, 0, 0, 1]
+prove build([x0, x1, x2], [f147], 1)
+refute build([x0, x1, x2], [f147], 0)
+read f148 = [0, 0, 1, 0, 1, 0, 0, 1]
+prove build([x0, x1, x2], [f148], 2)
+refute build([x0, x1, x2], [f148], 1)
+read f149 = [1, 0, 1, 0, 1, 0, 0, 1]
+prove build([x0, x1, x2], [f149], 1)
+refute build([x0, x1, x2], [f149], 0)
+read f150 = [0, 1, 1, 0, 1, 0, 0, 1]
+prove build([x0, x1, x2], [f150], 0)
+read f151 = [1, 1, 1, 0, 1, 0, 0, 1]
+prove build([x0, x1, x2], [f151], 2)
+refute build([x0, x1, x2], [f151], 1)
+read f152 = [0, 0, 0, 1, 1, 0, 0, 1]
+prove build([x0, x1, x2], [f152], 2)
+refute build([x0, x1, x2], [f152], 1)
+read f153 = [1, 0, 0, 1, 1, 0, 0, 1]
+prove build([x0, x1, x2], [f153], 0)
+read f154 = [0, 1, 0, 1, 1, 0, 0, 1]
+prove build([x0, x1, x2], [f154], 1)
+refute build([x0, x1, x2], [f154], 0)
+read f155 = [1, 1, 0, 1, 1, 0, 0, 1]
+prove build([x0, x1, x2], [f155], 2)
+refute build([x0, x1, x2], [f155], 1)
+read f156 = [0, 0, 1, 1, 1, 0, 0, 1]
+prove build([x0, x1, x2], [f156], 1)
+refute build([x0, x1, x2], [f156], 0)
+read f157 = [1, 0, 1, 1, 1, 0, 0, 1]
+prove build([x0, x1, x2], [f157], 2)
+refute build([x0, x1, x2], [f157], 1)
+read f158 = [0, 1, 1, 1, 1, 0, 0, 1]
+prove build([x0, x1, x2], [f158], 2)
+refute build([x0, x1, x2], [f158], 1)
+read f159 = [1, 1, 1, 1, 1, 0, 0, 1]
+prove build([x0, x1, x2], [f159], 1)
+refute build([x0, x1, x2], [f159], 0)
+read f160 = [0, 0, 0, 0, 0, 1, 0, 1]
+prove build([x0, x1, x2], [f160], 1)
+refute build([x0, x1, x2], [f160], 0)
+read f161 = [1, 0, 0, 0, 0, 1, 0, 1]
+prove build([x0, x1, x2], [f161], 2)
+refute build([x0, x1, x2], [f161], 1)
+read f162 = [0, 1, 0, 0, 0, 1, 0, 1]
+prove build([x0, x1, x2], [f162], 2)
+refute build([x0, x1, x2], [f162], 1)
+read f163 = [1, 1, 0, 0, 0, 1, 0, 1]
+prove build([x0, x1, x2], [f163], 1)
+refute build([x0, x1, x2], [f163], 0)
+read f164 = [0, 0, 1, 0, 0, 1, 0, 1]
+prove build([x0, x1, x2], [f164], 2)
+refute build([x0, x1, x2], [f164], 1)
+read f165 = [1, 0, 1, 0, 0, 1, 0, 1]
+prove build([x0, x1, x2], [f165], 0)
+read f166 = [0, 1, 1, 0, 0, 1, 0, 1]
+prove build([x0, x1, x2], [f166], 1)
+refute build([x0, x1, x2], [f166], 0)
+read f167 = [1, 1, 1, 0, 0, 1, 0, 1]
+prove build([x0, x1, x2], [f167], 2)
+refute build([x0, x1, x2], [f167], 1)
+read f168 = [0, 0, 0, 1, 0, 1, 0, 1]
+prove build([x0, x1, x2], [f168], 2)
+refute build([x0, x1, x2], [f168], 1)
+read f169 = [1, 0, 0, 1, 0, 1, 0, 1]
+prove build([x0, x1, x2], [f169], 1)
+refute build([x0, x1, x2], [f169], 0)
+read f170 = [0, 1, 0, 1, 0, 1, 0, 1]
+prove build([x0, x1, x2], [f170], 0)
+read f171 = [1, 1, 0, 1, 0, 1, 0, 1]
+prove build([x0, x1, x2], [f171], 2)
+refute build([x0, x1, x2], [f171], 1)
+read f172 = [0, 0, 1, 1, 0, 1, 0, 1]
+prove build([x0, x1, x2], [f172], 1)
+refute build([x0, x1, x2], [f172], 0)
+read f173 = [1, 0, 1, 1, 0, 1, 0, 1]
+prove build([x0, x1, x2], [f173], 2)
+refute build([x0, x1, x2], [f173], 1)
+read f174 = [0, 1, 1, 1, 0, 1, 0, 1]
+prove build([x0, x1, x2], [f174], 2)
+refute build([x0, x1, x2], [f174], 1)
+read f175 = [1, 1, 1, 1, 0, 1, 0, 1]
+prove build([x0, x1, x2], [f175], 1)
+refute build([x0, x1, x2], [f175], 0)
+read f176 = [0, 0, 0, 0, 1, 1, 0, 1]
+prove build([x0, x1, x2], [f176], 2)
+refute build([x0, x1, x2], [f176], 1)
+read f177 = [1, 0, 0, 0, 1, 1, 0, 1]
+prove build([x0, x1, x2], [f177], 1)
+refute build([x0, x1, x2], [f177], 0)
+read f178 = [0, 1, 0, 0, 1, 1, 0, 1]
+prove build([x0, x1, x2], [f178], 1)
+refute build([x0, x1, x2], [f178], 0)
+read f179 = [1, 1, 0, 0, 1, 1, 0, 1]
+prove build([x0, x1, x2], [f179], 2)
+refute build([x0, x1, x2], [f179], 1)
+read f180 = [0, 0, 1, 0, 1, 1, 0, 1]
+prove build([x0, x1, x2], [f180], 1)
+refute build([x0, x1, x2], [f180], 0)
+read f181 = [1, 0, 1, 0, 1, 1, 0, 1]
+prove build([x0, x1, x2], [f181], 2)
+refute build([x0, x1, x2], [f181], 1)
+read f182 = [0, 1, 1, 0, 1, 1, 0, 1]
+prove build([x0, x1, x2], [f182], 2)
+refute build([x0, x1, x2], [f182], 1)
+read f183 = [1, 1, 1, 0, 1, 1, 0, 1]
+prove build([x0, x1, x2], [f183], 1)
+refute build([x0, x1, x2], [f183], 0)
+read f184 = [0, 0, 0, 1, 1, 1, 0, 1]
+prove build([x0, x1, x2], [f184], 1)
+refute build([x0, x1, x2], [f184], 0)
+read f185 = [1, 0, 0, 1, 1, 1, 0, 1]
+prove build([x0, x1, x2], [f185], 2)
+refute build([x0, x1, x2], [f185], 1)
+read f186 = [0, 1, 0, 1, 1, 1, 0, 1]
+prove build([x0, x1, x2], [f186], 2)
+refute build([x0, x1, x2], [f186], 1)
+read f187 = [1, 1, 0, 1, 1, 1, 0, 1]
+prove build([x0, x1, x2], [f187], 1)
+refute build([x0, x1, x2], [f187], 0)
+read f188 = [0, 0, 1, 1, 1, 1, 0, 1]
+prove build([x0, x1, x2], [f188], 2)
+refute build([x0, x1, x2], [f188], 1)
+read f189 = [1, 0, 1, 1, 1, 1, 0, 1]
+prove build([x0, x1, x2], [f189], 1)
+refute build([x0, x1, x2], [f189], 0)
+read f190 = [0, 1, 1, 1, 1, 1, 0, 1]
+prove build([x0, x1, x2], [f190], 1)
+refute build([x0, x1, x2], [f190], 0)
+read f191 = [1, 1, 1, 1, 1, 1, 0, 1]
+prove build([x0, x1, x2], [f191], 2)
+refute build([x0, x1, x2], [f191], 1)
+read f192 = [0, 0, 0, 0, 0, 0, 1, 1]
+prove build([x0, x1, x2], [f192], 1)
+refute build([x0, x1, x2], [f192], 0)
+read f193 = [1, 0, 0, 0, 0, 0, 1, 1]
+prove build([x0, x1, x2], [f193], 2)
+refute build([x0, x1, x2], [f193], 1)
+read f194 = [0, 1, 0, 0, 0, 0, 1, 1]
+prove build([x0, x1, x2], [f194], 2)
+refute build([x0, x1, x2], [f194], 1)
+read f195 = [1, 1, 0, 0, 0, 0, 1, 1]
+prove build([x0, x1, x2], [f195], 0)
+read f196 = [0, 0, 1, 0, 0, 0, 1, 1]
+prove build([x0, x1, x2], [f196], 2)
+refute build([x0, x1, x2], [f196], 1)
+read f197 = [1, 0, 1, 0, 0, 0, 1, 1]
+prove build([x0, x1, x2], [f197], 1)
+refute build([x0, x1, x2], [f197], 0)
+read f198 = [0, 1, 1, 0, 0, 0, 1, 1]
+prove build([x0, x1, x2], [f198], 1)
+refute build([x0, x1, x2], [f198], 0)
+read f199 = [1, 1, 1, 0, 0, 0, 1, 1]
+prove build([x0, x1, x2], [f199], 2)
+refute build([x0, x1, x2], [f199], 1)
+read f200 = [0, 0, 0, 1, 0, 0, 1, 1]
+prove build([x0, x1, x2], [f200], 2)
+refute build([x0, x1, x2], [f200], 1)
+read f201 = [1, 0, 0, 1, 0, 0, 1, 1]
+prove build([x0, x1, x2], [f201], 1)
+refute build([x0, x1, x2], [f201], 0)
+read f202 = [0, 1, 0, 1, 0, 0, 1, 1]
+prove build([x0, x1, x2], [f202], 1)
+refute build([x0, x1, x2], [f202], 0)
+read f203 = [1, 1, 0, 1, 0, 0, 1, 1]
+prove build([x0, x1, x2], [f203], 2)
+refute build([x0, x1, x2], [f203], 1)
+read f204 = [0, 0, 1, 1, 0, 0, 1, 1]
+prove build([x0, x1, x2], [f204], 0)
+read f205 = [1, 0, 1, 1, 0, 0, 1, 1]
+prove build([x0, x1, x2], [f205], 2)
+refute build([x0, x1, x2], [f205], 1)
+read f206 = [0, 1, 1, 1, 0, 0, 1, 1]
+prove build([x0, x1, x2], [f206], 2)
+refute build([x0, x1, x2], [f206], 1)
+read f207 = [1, 1, 1, 1, 0, 0, 1, 1]
+prove build([x0, x1, x2], [f207], 1)
+refute build([x0, x1, x2], [f207], 0)
+read f208 = [0, 0, 0, 0, 1, 0, 1, 1]
+prove build([x0, x1, x2], [f208], 2)
+refute build([x0, x1, x2], [f208], 1)
+read f209 = [1, 0, 0, 0, 1, 0, 1, 1]
+prove build([x0, x1, x2], [f209], 1)
+refute build([x0, x1, x2], [f209], 0)
+read f210 = [0, 1, 0, 0, 1, 0, 1, 1]
+prove build([x0, x1, x2], [f210], 1)
+refute build([x0, x1, x2], [f210], 0)
+read f211 = [1, 1, 0, 0, 1, 0, 1, 1]
+prove build([x0, x1, x2], [f211], 2)
+refute build([x0, x1, x2], [f211], 1)
+read f212 = [0, 0, 1, 0, 1, 0, 1, 1]
+prove build([x0, x1, x2], [f212], 1)
+refute build([x0, x1, x2], [f212], 0)
+read f213 = [1, 0, 1, 0, 1, 0, 1, 1]
+prove build([x0, x1, x2], [f213], 2)
+refute build([x0, x1, x2], [f213], 1)
+read f214 = [0, 1, 1, 0, 1, 0, 1, 1]
+prove build([x0, x1, x2], [f214], 2)
+refute build([x0, x1, x2], [f214], 1)
+read f215 = [1, 1, 1, 0, 1, 0, 1, 1]
+prove build([x0, x1, x2], [f215], 1)
+refute build([x0, x1, x2], [f215], 0)
+read f216 = [0, 0, 0, 1, 1, 0, 1, 1]
+prove build([x0, x1, x2], [f216], 1)
+refute build([x0, x1, x2], [f216], 0)
+read f217 = [1, 0, 0, 1, 1, 0, 1, 1]
+prove build([x0, x1, x2], [f217], 2)
+refute build([x0, x1, x2], [f217], 1)
+read f218 = [0, 1, 0, 1, 1, 0, 1, 1]
+prove build([x0, x1, x2], [f218], 2)
+refute build([x0, x1, x2], [f218], 1)
+read f219 = [1, 1, 0, 1, 1, 0, 1, 1]
+prove build([x0, x1, x2], [f219], 1)
+refute build([x0, x1, x2], [f219], 0)
+read f220 = [0, 0, 1, 1, 1, 0, 1, 1]
+prove build([x0, x1, x2], [f220], 2)
+refute build([x0, x1, x2], [f220], 1)
+read f221 = [1, 0, 1, 1, 1, 0, 1, 1]
+prove build([x0, x1, x2], [f221], 1)
+refute build([x0, x1, x2], [f221], 0)
+read f222 = [0, 1, 1, 1, 1, 0, 1, 1]
+prove build([x0, x1, x2], [f222], 1)
+refute build([x0, x1, x2], [f222], 0)
+read f223 = [1, 1, 1, 1, 1, 0, 1, 1]
+prove build([x0, x1, x2], [f223], 2)
+refute build([x0, x1, x2], [f223], 1)
+read f224 = [0, 0, 0, 0, 0, 1, 1, 1]
+prove build([x0, x1, x2], [f224], 2)
+refute build([x0, x1, x2], [f224], 1)
+read f225 = [1, 0, 0, 0, 0, 1, 1, 1]
+prove build([x0, x1, x2], [f225], 1)
+refute build([x0, x1, x2], [f225], 0)
+read f226 = [0, 1, 0, 0, 0, 1, 1, 1]
+prove build([x0, x1, x2], [f226], 1)
+refute build([x0, x1, x2], [f226], 0)
+read f227 = [1, 1, 0, 0, 0, 1, 1, 1]
+prove build([x0, x1, x2], [f227], 2)
+refute build([x0, x1, x2], [f227], 1)
+read f228 = [0, 0, 1, 0, 0, 1, 1, 1]
+prove build([x0, x1, x2], [f228], 1)
+refute build([x0, x1, x2], [f228], 0)
+read f229 = [1, 0, 1, 0, 0, 1, 1, 1]
+prove build([x0, x1, x2], [f229], 2)
+refute build([x0, x1, x2], [f229], 1)
+read f230 = [0, 1, 1, 0, 0, 1, 1, 1]
+prove build([x0, x1, x2], [f230], 2)
+refute build([x0, x1, x2], [f230], 1)
+read f231 = [1, 1, 1, 0, 0, 1, 1, 1]
+prove build([x0, x1, x2], [f231], 1)
+refute build([x0, x1, x2], [f231], 0)
+read f232 = [0, 0, 0, 1, 0, 1, 1, 1]
+prove build([x0, x1, x2], [f232], 1)
+refute build([x0, x1, x2], [f232], 0)
+read f233 = [1, 0, 0, 1, 0, 1, 1, 1]
+prove build([x0, x1, x2], [f233], 2)
+refute build([x0, x1, x2], [f233], 1)
+read f234 = [0, 1, 0, 1, 0, 1, 1, 1]
+prove build([x0, x1, x2], [f234], 2)
+refute build([x0, x1, x2], [f234], 1)
+read f235 = [1, 1, 0, 1, 0, 1, 1, 1]
+prove build([x0, x1, x2], [f235], 1)
+refute build([x0, x1, x2], [f235], 0)
+read f236 = [0, 0, 1, 1, 0, 1, 1, 1]
+prove build([x0, x1, x2], [f236], 2)
+refute build([x0, x1, x2], [f236], 1)
+read f237 = [1, 0, 1, 1, 0, 1, 1, 1]
+prove build([x0, x1, x2], [f237], 1)
+refute build([x0, x1, x2], [f237], 0)
+read f238 = [0, 1, 1, 1, 0, 1, 1, 1]
+prove build([x0, x1, x2], [f238], 1)
+refute build([x0, x1, x2], [f238], 0)
+read f239 = [1, 1, 1, 1, 0, 1, 1, 1]
+prove build([x0, x1, x2], [f239], 2)
+refute build([x0, x1, x2], [f239], 1)
+read f240 = [0, 0, 0, 0, 1, 1, 1, 1]
+prove build([x0, x1, x2], [f240], 0)
+read f241 = [1, 0, 0, 0, 1, 1, 1, 1]
+prove build([x0, x1, x2], [f241], 2)
+refute build([x0, x1, x2], [f241], 1)
+read f242 = [0, 1, 0, 0, 1, 1, 1, 1]
+prove build([x0, x1, x2], [f242], 2)
+refute build([x0, x1, x2], [f242], 1)
+read f243 = [1, 1, 0, 0, 1, 1, 1, 1]
+prove build([x0, x1, x2], [f243], 1)
+refute build([x0, x1, x2], [f243], 0)
+read f244 = [0, 0, 1, 0, 1, 1, 1, 1]
+prove build([x0, x1, x2], [f244], 2)
+refute build([x0, x1, x2], [f244], 1)
+read f245 = [1, 0, 1, 0, 1, 1, 1, 1]
+prove build([x0, x1, x2], [f245], 1)
+refute build([x0, x1, x2], [f245], 0)
+read f246 = [0, 1, 1, 0, 1, 1, 1, 1]
+prove build([x0, x1, x2], [f246], 1)
+refute build([x0, x1, x2], [f246], 0)
+read f247 = [1, 1, 1, 0, 1, 1, 1, 1]
+prove build([x0, x1, x2], [f247], 2)
+refute build([x0, x1, x2], [f247], 1)
+read f248 = [0, 0, 0, 1, 1, 1, 1, 1]
+prove build([x0, x1, x2], [f248], 2)
+refute build([x0, x1, x2], [f248], 1)
+read f249 = [1, 0, 0, 1, 1, 1, 1, 1]
+prove build([x0, x1, x2], [f249], 1)
+refute build([x0, x1, x2], [f249], 0)
+read f250 = [0, 1, 0, 1, 1, 1, 1, 1]
+prove build([x0, x1, x2], [f250], 1)
+refute build([x0, x1, x2], [f250], 0)
+read f251 = [1, 1, 0, 1, 1, 1, 1, 1]
+prove build([x0, x1, x2], [f251], 2)
+refute build([x0, x1, x2], [f251], 1)
+read f252 = [0, 0, 1, 1, 1, 1, 1, 1]
+prove build([x0, x1, x2], [f252], 1)
+refute build([x0, x1, x2], [f252], 0)
+read f253 = [1, 0, 1, 1, 1, 1, 1, 1]
+prove build([x0, x1, x2], [f253], 2)
+refute build([x0, x1, x2], [f253], 1)
+read f254 = [0, 1, 1, 1, 1, 1, 1, 1]
+prove build([x0, x1, x2], [f254], 2)
+refute build([x0, x1, x2], [f254], 1)
+read f255 = [1, 1, 1, 1, 1, 1, 1, 1]
+prove build([x0, x1, x2], [f255], 0)

@@ -95,6 +95,15 @@ Agent-written, 2026-12-24. This is the short form of the chain in `FRAMEWORK.md`
 
 ---
 
+## How the chain is rooted in `.obl`
+
+The core steps are written as `.obl` judgments, using only the 32 dictionary words, and decided by `obelisk-lang`. That is **13,006 judgments in 11 files, all satisfied** (`chain-obl/README.md`).
+- **In the language:** steps 1, 3, 4 (form), 6, 7, 8, 10, 21, 24, 26, 28, 30, 31, 32, 33, 35, 37, 38 (loops), 39, 43, 44, 46 and 47.
+- **Partly in it:** steps 19, 29 and 36.
+- **Outside it:** geometry, entropy, probability, physics matrices, the all-size quantifiers, group classification, and the seven-port receiver. These are mathematics on the record, checked in Lean, not stated by `.obl`.
+- **Findings:** in `.obl` the constant is primitive, and the program text supplies what fires.
+- **Caveat:** steps that use `compare` and `turn` run through a stand-in `obelisk-core`, which passes the language's 40 shipped-example judgments.
+
 ## What is supplied, and only this
 
 - the first other pair;

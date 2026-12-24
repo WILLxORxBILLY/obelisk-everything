@@ -1,0 +1,30 @@
+# Steps 35 to 38: communication, message, conservation and gauge as recovery judgments
+model Bank {
+  case [c0, c1, c2, c3, c4, c5, c6, c7]
+}
+# 35: A holds x, B holds y; their XOR is forced only jointly
+read x = [0, 1, 0, 1, 0, 1, 0, 1]
+read y = [0, 0, 1, 1, 0, 0, 1, 1]
+read xy = [0, 1, 1, 0, 0, 1, 1, 0]
+prove covers([x, y], xy)
+refute covers([x], xy)
+refute covers([y], xy)
+# 37: a non-injective update u keeps every distinction only with a transcript of size = largest fibre (2)
+read u = [0, 0, 1, 1, 0, 0, 1, 1]
+read t = [0, 1, 0, 1, 0, 1, 0, 1]
+read state0 = [0, 1, 0, 1, 0, 1, 0, 1]
+read state1 = [0, 0, 1, 1, 0, 0, 1, 1]
+read state2 = [0, 0, 0, 0, 1, 1, 1, 1]
+read hi = [0, 0, 0, 0, 1, 1, 1, 1]
+refute covers([u, hi], state0)
+prove covers([u, hi, t], state0)
+# 38: edge labels on a triangle (cases = the 8 labellings); the Wilson loop recovers the gauge class
+read e01 = [0, 1, 0, 1, 0, 1, 0, 1]
+read e12 = [0, 0, 1, 1, 0, 0, 1, 1]
+read e02 = [0, 0, 0, 0, 1, 1, 1, 1]
+read loop = [0, 1, 1, 0, 1, 0, 0, 1]
+read gauge_class = [0, 1, 1, 0, 1, 0, 0, 1]
+prove covers(loop, gauge_class)
+prove covers(gauge_class, loop)
+refute covers(e01, gauge_class)
+refute covers([e01, e12], gauge_class)
