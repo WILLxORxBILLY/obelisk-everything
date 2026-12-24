@@ -2235,6 +2235,147 @@ theorem ports_are_in_the_question (x z e k : Int) (h : fieldOf x z e = k*k) :
   simp only [fieldOf] at h
   constructor <;> simp [mul, el, sum, one] <;> refine ⟨?_, ?_, ?_, ?_⟩ <;> grind
 
+/-! ## 31. Can a new pair arise from inside -/
+namespace Space
+variable (S : Space)
+
+theorem add_mid (a b c d : S.V) : S.add (S.add a b) (S.add c d) = S.add (S.add a c) (S.add b d) := by
+  rw [S.assoc, ← S.assoc b c d, S.comm b c, S.assoc c b d, ← S.assoc]
+theorem sel_fuse (e : Nat → S.V) (s t : Ports) : ∀ n,
+    S.add (S.sel e s n) (S.sel e t n) = S.sel e (fuse s t) n
+  | 0 => S.add_zero S.zero
+  | n+1 => by
+    have ih := sel_fuse e s t n
+    cases x : s n <;> cases y : t n
+    · simp [sel, fuse, x, y, ← ih]
+    · simp [sel, fuse, x, y, ← ih, S.assoc]
+    · simp only [sel, fuse, x, y, ← ih]
+      simp only [ite_true, ite_false, Bool.false_eq_true, Bool.xor_false]
+      rw [S.assoc, S.comm (e n), ← S.assoc]
+    · simp only [sel, fuse, x, y, ← ih]
+      simp only [ite_true, ite_false, Bool.false_eq_true, Bool.xor_self]
+      rw [S.add_mid, S.add_self, S.add_zero]
+/-- x is a fusion of some of the first m things. -/
+def Inside (e : Nat → S.V) (m : Nat) (x : S.V) : Prop := ∃ s, x = S.sel e s m
+theorem inside_add (e : Nat → S.V) (m : Nat) (x y : S.V) (hx : S.Inside e m x) (hy : S.Inside e m y) :
+    S.Inside e m (S.add x y) := by
+  obtain ⟨s, rfl⟩ := hx; obtain ⟨t, rfl⟩ := hy; exact ⟨fuse s t, S.sel_fuse e s t m⟩
+/-- **What is made from inside is inside.** A turn of one by another gives nothing outside their fusions. -/
+theorem turn_stays_inside (e : Nat → S.V) (m : Nat) (a x : S.V) (ha : S.Inside e m a) (hx : S.Inside e m x) :
+    S.Inside e m (S.turn a x) := by
+  unfold turn; split
+  · exact S.inside_add e m x a hx ha
+  · exact hx
+
+/-- Things that can each be told apart by a test of their own: v i is other to w i, and silent to every other
+w j. If they are all fusions of m things, there are at most m of them. -/
+theorem no_more_than_put_in (e : Nat → S.V) : ∀ m (J : List Nat) (v w : Nat → S.V), J.Nodup →
+    (∀ i ∈ J, S.Inside e m (v i)) → (∀ i ∈ J, ∀ j ∈ J, S.B (v i) (w j) = decide (i = j)) → J.length ≤ m
+  | 0, J, v, w, _, hin, hB => by
+    cases J with
+    | nil => simp
+    | cons i J =>
+      obtain ⟨s, h⟩ := hin i (by simp)
+      have := hB i (by simp) i (by simp)
+      rw [h, sel, S.symm, S.B_zero] at this; simp at this
+  | m+1, J, v, w, nd, hin, hB => by
+    by_cases all : ∀ i ∈ J, S.Inside e m (v i)
+    · exact Nat.le_succ_of_le (no_more_than_put_in e m J v w nd all hB)
+    · obtain ⟨p, n⟩ := Classical.not_forall.mp all
+      obtain ⟨hp, n⟩ := Classical.not_imp.mp n
+      have form : ∀ i ∈ J, S.Inside e m (v i) ∨ S.Inside e m (S.add (v i) (v p)) := by
+        intro i hi
+        obtain ⟨s, hs⟩ := hin i hi; obtain ⟨t, ht⟩ := hin p hp
+        have tm : t m = true := by
+          cases k : t m
+          · exact absurd ⟨t, by rw [ht]; simp [sel, k]⟩ n
+          · rfl
+        cases k : s m
+        · left; exact ⟨s, by rw [hs]; simp [sel, k]⟩
+        · right; refine ⟨fuse s t, ?_⟩
+          rw [hs, ht, S.sel_fuse]; simp [sel, fuse, k, tm]
+      let v' : Nat → S.V := fun i =>
+        @ite _ (S.Inside e m (v i)) (Classical.propDecidable _) (v i) (S.add (v i) (v p))
+      have k := no_more_than_put_in e m (J.erase p) v' w (nd.erase p) (by
+          intro i hi
+          have hi' := (List.Nodup.mem_erase_iff nd).mp hi
+          simp only [v']; split
+          · next h => exact h
+          · next h => exact (form i hi'.2).resolve_left h) (by
+          intro i hi j hj
+          have hi' := (List.Nodup.mem_erase_iff nd).mp hi
+          have hj' := (List.Nodup.mem_erase_iff nd).mp hj
+          simp only [v']; split
+          · exact hB i hi'.2 j hj'.2
+          · rw [S.linear, hB i hi'.2 j hj'.2, hB p hp j hj'.2]
+            have : ¬ p = j := fun h => hj'.1 h.symm
+            simp [this])
+      rw [List.length_erase_of_mem hp] at k
+      have := List.length_pos_of_mem hp
+      omega
+
+/-- **The number of pairs is fixed.** a i and b i are k pairs: other to each other, and silent to all the rest.
+If all of them are made from m things, then 2k is at most m. -/
+theorem pairs_are_fixed (e : Nat → S.V) (m k : Nat) (a b : Nat → S.V)
+    (ha : ∀ i, i < k → S.Inside e m (a i)) (hb : ∀ i, i < k → S.Inside e m (b i))
+    (ab : ∀ i j, i < k → j < k → S.B (a i) (b j) = decide (i = j))
+    (aa : ∀ i j, i < k → j < k → S.B (a i) (a j) = false)
+    (bb : ∀ i j, i < k → j < k → S.B (b i) (b j) = false) : 2 * k ≤ m := by
+  let v : Nat → S.V := fun i => if i < k then a i else b (i - k)
+  let w : Nat → S.V := fun i => if i < k then b i else a (i - k)
+  have := S.no_more_than_put_in e m (List.range (2*k)) v w List.nodup_range (by
+      intro i hi; have hi := List.mem_range.mp hi
+      simp only [v]; split
+      · next h => exact ha i h
+      · exact hb _ (by omega)) (by
+      intro i hi j hj; have hi := List.mem_range.mp hi; have hj := List.mem_range.mp hj
+      simp only [v, w]
+      by_cases p : i < k <;> by_cases q : j < k <;> simp only [p, q, ite_true, ite_false]
+      · exact ab i j p q
+      · rw [aa i _ p (by omega)]; have : i ≠ j := by omega
+        simp [this]
+      · rw [bb _ j (by omega) q]; have : i ≠ j := by omega
+        simp [this]
+      · rw [S.symm, ab _ _ (by omega) (by omega)]
+        by_cases r : i = j
+        · subst r; simp
+        · have : j - k ≠ i - k := by omega
+          simp [r, this])
+  simpa using this
+
+/-- If one acts on all, nothing between them changes. If b acts on a and not on c, their comparison can. -/
+theorem on_all_or_on_one (a b c : S.V) :
+    S.B (S.turn b a) (S.turn b c) = S.B a c ∧ S.B (S.turn b a) c = (S.B a c ^^ (S.B b a && S.B b c)) :=
+  ⟨S.turn_keeps b a c, S.B_turn b a c⟩
+/-- **A bare port stays bare by one's own steps.** a is silent to all the expression has. Its own turns never
+move a, and never make it other to anything it has. -/
+theorem own_steps_make_no_pair (A : S.V → Prop) (a : S.V) (bare : ∀ x, A x → S.B x a = false) (x y : S.V)
+    (hx : A x) (hy : A y) : S.turn x a = a ∧ S.B (S.turn x y) a = false := by
+  constructor
+  · simp [turn, bare x hx]
+  · rw [S.B_turn, bare y hy, bare x hx]; simp
+
+/-- **One new answer, one old one lost.** Ask a free c. Of the forced charges, those other to c go. But any two
+of those, fused, stay. So exactly one independent answer is lost, and one is gained. -/
+theorem one_in_one_out (F : S.V → Prop) (h : S.Full F) (c s t : S.V) (hs : F s) (ht : F t)
+    (sc : S.B s c = true) (tc : S.B t c = true) :
+    ¬ S.asked F c s ∧ S.asked F c (S.add s t) ∧ S.asked F c c := by
+  refine ⟨?_, ⟨?_, .inl (S.full_adds h hs ht)⟩, ⟨S.silent c, .inr ?_⟩⟩
+  · rintro ⟨k, _⟩; rw [sc] at k; cases k
+  · rw [S.linear, sc, tc]; rfl
+  · rw [S.add_self, h]; intro s _; rw [S.symm]; exact S.B_zero s
+
+/-- **A pair can be cut off.** a and b are other. Every x is some of a and b, fused with a rest that is silent
+to both. So whoever holds a pair can be cut into two that are silent to each other. -/
+theorem cut_off_a_pair (a b x : S.V) (ab : S.B a b = true) :
+    let r := S.add (if S.B x b then S.add x a else x) (if S.B x a then b else S.zero)
+    S.B r a = false ∧ S.B r b = false := by
+  have ba : S.B b a = true := by rw [S.symm]; exact ab
+  have za : S.B S.zero a = false := by rw [S.symm]; exact S.B_zero a
+  have zb : S.B S.zero b = false := by rw [S.symm]; exact S.B_zero b
+  cases p : S.B x b <;> cases q : S.B x a <;> simp [S.linear, p, q, ab, ba, za, zb, S.silent]
+end Space
+
 end Obl
 
 #print axioms Obl.Query.deterministic
@@ -2451,3 +2592,13 @@ end Obl
 #print axioms Obl.Space.all_silent_all_still
 #print axioms Obl.kind_rule
 #print axioms Obl.ports_are_in_the_question
+#print axioms Obl.Space.add_mid
+#print axioms Obl.Space.sel_fuse
+#print axioms Obl.Space.inside_add
+#print axioms Obl.Space.turn_stays_inside
+#print axioms Obl.Space.no_more_than_put_in
+#print axioms Obl.Space.pairs_are_fixed
+#print axioms Obl.Space.on_all_or_on_one
+#print axioms Obl.Space.own_steps_make_no_pair
+#print axioms Obl.Space.one_in_one_out
+#print axioms Obl.Space.cut_off_a_pair
