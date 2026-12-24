@@ -52,9 +52,13 @@ What these show beyond the earlier Python checks:
   be two cases (`Profiles.obl`, `case turned = [first, second]`, both with profile 11).
   `Trace.obl` is the same pattern. So "a performed trace is a new item" is invariants 13 and 14
   applied to F21's trace, not a new reading. I should have rooted it there in section 11.
-- **The crossing puts the trace to work.** The right side of the central invariant uses
-  `turn(a,x)`, the trace of performing a against x, as an actor. Continuation (section 11) is
-  the crossing read with invariant 13: the moved factor is a new participant.
+- **The crossing makes the trace available, and no more.** The right side of the central
+  invariant uses `turn(a,x)`, the trace of performing a against x, as an actor. Per the Drive
+  synthesis of 23 December, the crossing "produces a future distinction, but does not select a
+  new act", and "A derived profile is not self-admitting". So continuation (section 11) rests
+  on one more premise: what is performed respects the comparison symmetries. In the register,
+  that is the first of three options: "retain the invariant set, use an authorized priority or
+  record an unresolved conflict" (Blueprint). See `NEW-RESULTS.md` 11b.
 - **The B14 chain is native end to end.** F16 fibre by fibre plus one added reading leaves only
   0011 (`Reading_*`). 0011 has period 4. An orbit's period divides the word's order, and only
   independent, connected three-turn words have order 4 (`Orders`). Each of them makes 0011
@@ -78,7 +82,7 @@ What these show beyond the earlier Python checks:
 | 8b, 8c (balance and persistence at three turns; four-turn table) | F15, F16, F18, F20 | step 5 read as "least turns" and "least window"; the 18 December algorithm is in a NOT-AUTHORITATIVE folder. 8d now has native programs (above), with the same reading of step 5. |
 | 9b unique least move | F15, F18 | a cost model (F12's C) counting turns |
 | 10 claim 1 | F21, F22 | none beyond F22's equivalence |
-| 11 stopped-world test | F2 (as witnessed), F13, F18, F21 | the comparison symmetries as a premise on what is performed (from WHY-A-STEP.md) |
+| 11 stopped-world test | F2 (as witnessed), F13, F18, F21, invariants 13 and 14 | the comparison symmetries as a premise on what is performed (from WHY-A-STEP.md): the first of the Blueprint's three options when symmetry defeats choice; the trace does not admit itself (11b) |
 | Fork replays (9, FORK-LEDGER) | the Fork session's own definitions | the session's incidence and ring constructions are its own, replayed, not derived from F1 to F22 |
 
 ## Not rooted in the primitives: mathematics built on top, with supplied structure

@@ -977,6 +977,39 @@ not edited; this is recorded here.
 - The order of steps is the order of what each step needs: a trace's comparisons come after
   the trace. There is no clock in the frame, and none is missing.
 
+### 11b. Correction from the Drive syntheses of 23 December
+
+Three syntheses in Billy's Drive folder `obelisk` (23 December, read on 24 December) qualify
+sections 11 and 12:
+- `CROSSINGS-CONTINUITY-AND-ADMISSION.md`, section 1: "The crossing law itself produces a
+  future distinction, but does not select a new act." A crossing "opens a later request that
+  was not readable from immediate permissions. It does not choose the request or create a new
+  independent variable."
+- The same file, section 5: "A derived profile is not self-admitting." "A roster supplied by
+  the compiler is not a derivation of enlistment."
+- `OVERLAP-ORDER-RECIPROCITY-AND-COMPOSITION.md`, section 5: "The actual mathematical route is
+  more specific than saying that positivity automatically creates a second entity. Singleton
+  and inert two-state countermodels defeat that implication."
+
+**What this changes.**
+- Section 12 said the crossing "puts the trace to work as a new factor". That is too strong.
+  The crossing makes the trace available as an actor (a future distinction). It does not
+  perform any act with it.
+- In section 11 the trace item does not admit itself. The later step is forced only by the
+  premise taken from WHY-A-STEP.md: what is performed respects the comparison symmetries.
+  Remove that premise and the stopped world is consistent under reading I too.
+- That premise is one of three options in the register's own rule: "If symmetry defeats
+  individual choice, retain the invariant set, use an authorized priority or record an
+  unresolved conflict" (Blueprint, "Derive a policy before optimizing it"). Continuation is
+  forced only on the first option. With an authorized priority, or a recorded conflict,
+  nothing here forces a next step.
+
+**Scope of 8d** (`WITNESS-TO-AUTONOMY-AND-COST.md`, section 3): "The four-state 0011 result
+concerns a minimum predictable periodic schedule under its persistence/coverage assumptions.
+The oscillator shows why an unrestricted sequence of future offsets may instead force
+infinitely many classes." The native B14 chain holds for periodic readings of finite words
+only.
+
 ## 12. Rooted in the primitives and the invariant (`ROOTS.md`, `rooted/`)
 
 Sections 8, 10 and 11 are now also written as native `.obl` programs from ports, `compare`,
@@ -986,8 +1019,9 @@ collection that carry it.
 
 **Reading I is invariants 13 and 14.** "Equal behavior alone cannot merge distinct
 participants" (13) and "A correction creates a new accountable occurrence" (14), applied to
-F21's trace, give section 11's reading. The central invariant (F19 crossing) uses the trace
-`turn(a,x)` as an actor (`rooted/Crossing.obl`).
+F21's trace, give section 11's reading. The central invariant (F19 crossing) makes the trace
+`turn(a,x)` available as an actor (`rooted/Crossing.obl`); it does not perform an act with it
+(11b).
 
 **"A step adds a distinction" is the boundary of reducibility.** A displacement that no
 response sees (in K_g) is erased by the optimal record (`Otherness-Invariant`); for the
