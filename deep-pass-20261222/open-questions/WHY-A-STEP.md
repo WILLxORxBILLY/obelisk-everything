@@ -4,7 +4,7 @@ Agent-written, 2026-12-24. Check: `../tools/step_check.py` (log beside it), on t
 
 ## 1. What is settled
 
-- Nothing static forces a step. The two worlds, "frozen" (nothing performed) and "full", have the same comparison table, and "Even a unique allowed act can be left unperformed." (Q278). "Definability alone cannot pick a meaning for occurrence." (Q281). Lean-checked in the Actuality study (`erase`, `frozen`).
+- Nothing static forces a step. The two worlds, "frozen" (nothing performed) and "full", have the same comparison table, and "Even a unique allowed act can be left unperformed." (Q278). "Definability alone cannot pick a meaning for occurrence." (Q281). Reported Lean-checked in the Actuality study (`erase`, `frozen`); not rerun here.
 - Any new principle must pass this test: "Produce an enacted transition requirement which an enabled-but-frozen expansion violates and independently audit its source, without assuming the obligation the proof was meant to derive." (Q279). The quick form: "The cheapest test of any proposed additional principle is substitution of E empty in this four-element model." (Q280).
 
 ## 2. The freedom comes from a choice the register already made
