@@ -560,7 +560,7 @@ Now there is any number of sides. Each step is one of the two kinds of step 27: 
 
 That is the Markovian state of the whole, written short. (`group_checks.py` walks 840 random steps with 2 to 6 sides, and keeps the full table beside the short record. They agree after every step.)
 
-**How far this goes.** The law covers the two kinds of question of step 27. From any start, once every side has asked itself one time, every side is a group of one, and the law holds from then on. Other joint questions, such as `X₁X₂` alone, and the port of step 22, can lead outside it.
+**How far this goes.** The law covers the two kinds of question of step 27. From any start, once every side has asked itself one time, every side is a group of one, and the law holds from then on. Other joint questions, such as `X₁X₂` alone, and the port of step 22, can lead outside it. Step 31 has the law for those too.
 
 ## 29. The meeting, from the shared port
 
@@ -690,11 +690,62 @@ So X and Z, which began this text, share an end but no port. What they share is 
 
 So the interior can go around without a trace. The boundary keeps count. There is no clock in this: the count is the number of meetings at that port, and it is in the present state.
 
-**How this fits step 29.** The counting there holds for any lines with two ends: who can meet, and what fusion cancels. The law that partners change is for ends, where the shared end is interior and the meeting is a turn. At a true port of the boundary the law is `a - b`. How both work in one state with many sides is not done here.
+**How this fits step 29.** The counting there holds for any lines with two ends: who can meet, and what fusion cancels. The law that partners change is for ends, where the shared end is interior and the meeting is a turn. At a true port of the boundary the law is `a - b`. Step 31 joins the two.
 
-## 31. It closes
+## 31. One law
 
-Start: two things are other. Step 5: that means their order matters. Step 7: that means they are at right angles. Step 12: for a given set of steps, order is the only choice, and it exists exactly where two steps are other. Step 16: entropy is how far a state is other to its own copy. Step 20: the four charges it makes are the four ways two sides can be joined. Step 23: `other` is also how two links make a third. Step 25: the sign of a square is a thing's `change` with itself, and what a side has open is its lean along the axis that only a meeting has. Step 26: one frame serves all states up to four wires, and `change` is what ends it. Step 27: an own question and the meeting question are other, and each opens the other. Step 28: joined sides act as one side. Step 29: two things are other when they share one port, so the pair of step 1 is already two sides at one port. Step 30: the two fields are the two signs of a square, the boundary is equal amounts of both, and what crosses it is `other`. It is one relation all the way.
+Two laws are left. Step 29: ask a line, and partners change. Step 30: at a shared port, only the difference crosses. They are one law.
+
+**The state.** Call a state **full** if the charges it forces are exactly the charges that are silent to all the charges it forces. Nothing can be added to it, and nothing in it disturbs anything else in it.
+
+**The law.**
+
+> **Ask c. Keep every forced charge that is silent to c. Add c.**
+
+- A full state stays full. [`law_keeps_full`]
+- **It cannot be any other way.** Take any full state that has c in it, and that keeps every forced charge silent to c. It is this one. [`law_is_forced`]
+- It is a step exactly when c is not already forced. [`law_step`]
+
+So the law of the step is not chosen. It is what is left when c is answered and nothing is lost without need.
+
+This holds for any number of sides and for every question that is a charge: a side's own question, the meeting question of steps 25 to 28, `X₁X₂` alone, and a line between two ends. "Partners change" is one case of it. [`partners_from_law`] (`law_checks.py` asks 160 random charges on 1 to 4 wires, and compares with the full table each time. All agree.)
+
+**With amounts.** Take any number of ends, some exterior and some interior. A **mix** gives an amount to each end. Two mixes have a bracket: multiply end by end, and count interior ends with a minus. A mix whose bracket with itself is zero is on the boundary. That is a port, now for many sides.
+
+The state of step 29 is then a set of ports, all silent to each other, as many as there are ends of one field. It need not be a pairing of single ends. It can lie anywhere between pairings.
+
+**The meeting, for many sides.** Two questions share the port v. Their other ports are p and q. One after the other, they do exactly what `m = p - q` does. Nothing else of p or q shows. [`only_the_difference_many`] Differences add. [`moves_add`] On a mix w that is silent to v, a meeting only adds some of v.
+
+**Asking is meeting, again and again.** Ask a line with ports v and o, and let the reply be v. Let s be the state's own port that is not silent to v, in the same size as o. Then
+
+`m = o - s`
+
+is the difference between the question and the state. The state after the reply is
+
+- v, and
+- the mirror in m of everything the state had that was silent to v.
+
+All of these are silent to each other, and what was silent to m too is kept as it was. [`asked_is_silent`] (Compared with the full table of amounts on 168 random questions, with ends mixed in many amounts. All agree, exactly.)
+
+Now do not ask. Only meet at v, with that same difference m, over and over. After k times:
+
+- s has gone to v, and that part grows as k².
+- Everything silent to v has gone to its mirror in m, with some v. That part grows as k.
+- What is left of the start does not grow at all. [`asking_is_meeting`]
+
+**So meeting without end goes to exactly the state that asking gives.** The two laws are one. A meeting at a port moves the state a little toward the port, by the difference. A reply is that, carried all the way.
+
+Three things follow.
+
+- **What a reply is.** A question and a state meet at a port. What crosses is the difference between them. When it is all across, the question is forced.
+- **The arrow.** Each single meeting can be undone: meet with `-m`. The end of all of them cannot. The way back is lost only there. I read this as the same one-way step as in step 17.
+- **No clock.** k counts meetings at one port. It is not time.
+
+(This needs `[m,m]` not zero. Which of the two ports the reply is, stays open: that is the one whole bit.)
+
+## 32. It closes
+
+Start: two things are other. Step 5: that means their order matters. Step 7: that means they are at right angles. Step 12: for a given set of steps, order is the only choice, and it exists exactly where two steps are other. Step 16: entropy is how far a state is other to its own copy. Step 20: the four charges it makes are the four ways two sides can be joined. Step 23: `other` is also how two links make a third. Step 25: the sign of a square is a thing's `change` with itself, and what a side has open is its lean along the axis that only a meeting has. Step 26: one frame serves all states up to four wires, and `change` is what ends it. Step 27: an own question and the meeting question are other, and each opens the other. Step 28: joined sides act as one side. Step 29: two things are other when they share one port, so the pair of step 1 is already two sides at one port. Step 30: the two fields are the two signs of a square, the boundary is equal amounts of both, and what crosses it is `other`. Step 31: asking is meeting, carried all the way. It is one relation all the way.
 
 | | Forced | Balanced |
 |---|---|---|
@@ -724,6 +775,7 @@ In short:
 13. The only order is each side's own, and who took the shared port first.
 14. A turn is interior, a question is exterior, and a forced answer is on the boundary, where the two fields are equal.
 15. At a shared port, only the difference crosses.
+16. One law: ask c, keep what is silent to c, add c. Meeting at a port without end is the same as asking.
 
 ## What is put in, and not derived
 
@@ -739,12 +791,11 @@ In short:
 
 ## Not done here
 
-- One law for many sides that has both the boundary port of step 30 and the ends of step 29.
+- Step 31 in Lean for the full table of amounts itself. The law for charges, and the algebra for mixes, are in Lean. That the table follows them is checked by exact count.
 - The two fields for more than one pair at once.
 - The fusion 2-category that the record aims at.
 - Where the ports come from, and how an expression comes to hold one.
 - The turn that stays tied to the spent ports when Y is asked (step 29).
-- Port states between two pairings, with amounts in between.
 - A proof that 10, 11, 13 and 17 axes are the most for 5 to 8 wires. They are the most found.
 - The mixed-axes part of step 26, in Lean.
 - The proof that the true pair share is the least that side 3 can leave.

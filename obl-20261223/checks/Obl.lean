@@ -1906,6 +1906,189 @@ theorem only_the_port_stays (d : Int) (hd : d ≠ 0) (w : Dir) : br w (on (shift
 theorem difference_is_other (a b : Bool) : decide ((bit a - bit b) % 2 ≠ 0) = (a ^^ b) := by
   cases a <;> cases b <;> decide
 
+/-! ## 29. One law -/
+
+namespace Space
+variable (S : Space)
+/-- A full state: the forced charges are exactly those that are silent to all forced charges. -/
+def Full (F : S.V → Prop) : Prop := ∀ v, F v ↔ ∀ s, F s → S.B v s = false
+/-- Ask c. Keep what was forced and is silent to c, and add c. -/
+def asked (F : S.V → Prop) (c : S.V) : S.V → Prop := fun v => S.B v c = false ∧ (F v ∨ F (S.add v c))
+theorem full_adds {F : S.V → Prop} (h : S.Full F) {a b : S.V} (ha : F a) (hb : F b) : F (S.add a b) := by
+  rw [h]; intro s hs; rw [S.linear, (h a).mp ha s hs, (h b).mp hb s hs]; rfl
+
+/-- **The law keeps a state full.** -/
+theorem law_keeps_full (F : S.V → Prop) (h : S.Full F) (c : S.V) : S.Full (S.asked F c) := by
+  intro v; constructor
+  · rintro ⟨vc, hv⟩ s ⟨sc, hs⟩
+    have cs : S.B c s = false := by rw [S.symm]; exact sc
+    rcases hv with hv | hv <;> rcases hs with hs | hs
+    · exact (h v).mp hv s hs
+    · have := (h v).mp hv _ hs; rw [S.linear', vc] at this; simpa using this
+    · have := (h _).mp hv s hs; rw [S.linear, cs] at this; simpa using this
+    · have := (h _).mp hv _ hs
+      rw [S.linear, S.linear', S.linear', vc, cs, S.silent] at this; simpa using this
+  · intro H
+    have vc : S.B v c = false := H c ⟨S.silent c, by
+      right; rw [S.add_self, h]; intro s _; rw [S.symm]; exact S.B_zero s⟩
+    refine ⟨vc, ?_⟩
+    by_cases all : ∀ s, F s → S.B c s = false
+    · left; rw [h]; intro s hs
+      exact H s ⟨by rw [S.symm]; exact all s hs, .inl hs⟩
+    · obtain ⟨s0, n⟩ := Classical.not_forall.mp all
+      obtain ⟨h0, n⟩ := Classical.not_imp.mp n
+      have n : S.B c s0 = true := by cases k : S.B c s0 <;> simp_all
+      have key : ∀ s, F s → S.B v s = (S.B c s && S.B v s0) := by
+        intro s hs
+        cases k : S.B c s
+        · simpa using H s ⟨by rw [S.symm]; exact k, .inl hs⟩
+        · have a := S.full_adds h hs h0
+          have b : S.B (S.add s s0) c = false := by rw [S.linear, S.symm s, S.symm s0, k, n]; rfl
+          have := H _ ⟨b, .inl a⟩
+          rw [S.linear'] at this
+          cases x : S.B v s <;> cases y : S.B v s0 <;> simp_all
+      cases k : S.B v s0
+      · left; rw [h]; intro s hs; rw [key s hs, k]; simp
+      · right; rw [h]; intro s hs; rw [S.linear, key s hs, k]; simp
+/-- **The law is forced.** Any full state that has c in it, and that keeps every forced charge silent to c,
+is this one. -/
+theorem law_is_forced (F G : S.V → Prop) (h : S.Full F) (hG : S.Full G) (c : S.V) (gc : G c)
+    (keeps : ∀ s, F s → S.B s c = false → G s) : ∀ v, G v ↔ S.asked F c v := by
+  have A := S.law_keeps_full F h c
+  have sub : ∀ v, S.asked F c v → G v := by
+    rintro v ⟨vc, hv | hv⟩
+    · exact keeps v hv vc
+    · have k : S.B (S.add v c) c = false := by rw [S.linear, vc, S.silent]; rfl
+      have := S.full_adds hG (keeps _ hv k) gc
+      rwa [S.cancel] at this
+  intro v; constructor
+  · intro gv; rw [A]; intro s hs; exact (hG v).mp gv s (sub s hs)
+  · exact sub v
+/-- A question is a step exactly when it is not already forced. -/
+theorem law_step (F : S.V → Prop) (h : S.Full F) (c : S.V) :
+    (∀ v, S.asked F c v ↔ F v) ↔ F c := by
+  constructor
+  · intro H; rw [← H]
+    refine ⟨S.silent c, .inr ?_⟩
+    rw [S.add_self, h]; intro s _; rw [S.symm]; exact S.B_zero s
+  · intro fc v; constructor
+    · rintro ⟨_, hv | hv⟩
+      · exact hv
+      · have := S.full_adds h hv fc; rwa [S.cancel] at this
+    · intro hv; exact ⟨(h v).mp hv c fc, .inl hv⟩
+/-- Partners change, as one case of the law: c and d are forced and both other to q, and q is asked. Then
+q is forced, and so is the fusion of all three. -/
+theorem partners_from_law (F : S.V → Prop) (h : S.Full F) (c d q : S.V) (fc : F c) (fd : F d)
+    (a : S.B c q = true) (b : S.B d q = true) :
+    S.asked F q q ∧ S.asked F q (S.add (S.add c d) q) ∧ ¬ S.asked F q c := by
+  refine ⟨((S.law_step (S.asked F q) (S.law_keeps_full F h q) q).mp ?_), ⟨?_, .inr ?_⟩, ?_⟩
+  · intro v; constructor
+    · rintro ⟨vc, hv | hv⟩
+      · exact hv
+      · exact ⟨vc, by have := hv.2; rw [S.cancel] at this; exact this.symm⟩
+    · intro hv; exact ⟨hv.1, .inl hv⟩
+  · rw [S.linear, S.linear, a, b, S.silent]; rfl
+  · rw [S.cancel]; exact S.full_adds h fc fd
+  · rintro ⟨k, _⟩; rw [a] at k; cases k
+end Space
+
+/-! ### With amounts, on any number of ends -/
+/-- A mix of ends, in amounts. `g i` is +1 for an exterior end and -1 for an interior end. -/
+abbrev Mix := Nat → Int
+def fm (g : Mix) : Nat → Mix → Mix → Int
+  | 0, _, _ => 0
+  | n+1, u, v => fm g n u v + g n * (u n * v n)
+theorem fm_symm (g : Mix) : ∀ n u v, fm g n u v = fm g n v u
+  | 0, _, _ => rfl
+  | n+1, u, v => by simp only [fm, fm_symm g n u v, Int.mul_comm (u n)]
+theorem fm_lin (g : Mix) (a b c : Int) (x y z u : Mix) : ∀ n,
+    fm g n (fun i => a * x i + b * y i + c * z i) u = a * fm g n x u + b * fm g n y u + c * fm g n z u
+  | 0 => by simp [fm]
+  | n+1 => by simp only [fm, fm_lin g a b c x y z u n]; grind
+/-- The question with ports v and p (their bracket is 1), acting on a mix. -/
+def flip2 (g : Mix) (n : Nat) (v p w : Mix) : Mix := fun i =>
+  (-1) * w i + (2 * fm g n w p) * v i + (2 * fm g n w v) * p i
+/-- What a meeting at the port v does, when the difference is m. -/
+def move (g : Mix) (n : Nat) (v m : Mix) (w : Mix) : Mix := fun i =>
+  1 * w i + (-(2 * fm g n w m) - 2 * (fm g n w v * fm g n m m)) * v i + (2 * fm g n w v) * m i
+/-- **Only the difference crosses, on any number of ends.** Two questions share the port v. Their other
+ports are p and q. One after the other, they do what `p - q` does, and nothing else of p or q shows. -/
+theorem only_the_difference_many (g : Mix) (n : Nat) (v p q w : Mix) (vv : fm g n v v = 0)
+    (pp : fm g n p p = 0) (qq : fm g n q q = 0) (pv : fm g n p v = 1) (qv : fm g n q v = 1) :
+    flip2 g n v p (flip2 g n v q w) = move g n v (fun i => 1 * p i + (-1) * q i + 0 * v i) w := by
+  have vp : fm g n v p = 1 := by rw [fm_symm, pv]
+  have vq : fm g n v q = 1 := by rw [fm_symm, qv]
+  have qp : fm g n q p = fm g n p q := fm_symm g n q p
+  have a : ∀ u, fm g n (flip2 g n v q w) u =
+      (-1) * fm g n w u + (2 * fm g n w q) * fm g n v u + (2 * fm g n w v) * fm g n q u := by
+    intro u; exact fm_lin g _ _ _ w v q u n
+  have b : ∀ u, fm g n u (fun i => 1 * p i + (-1) * q i + 0 * v i) = fm g n u p - fm g n u q := by
+    intro u; rw [fm_symm, fm_lin, fm_symm g n p u, fm_symm g n q u]; grind
+  have c : fm g n (fun i => 1 * p i + (-1) * q i + 0 * v i) (fun i => 1 * p i + (-1) * q i + 0 * v i) =
+      -(2 * fm g n p q) := by rw [b, fm_lin, fm_lin, pp, qq, qp, vp, vq]; grind
+  rw [b] at c
+  funext i
+  show (-1) * flip2 g n v q w i + (2 * fm g n (flip2 g n v q w) p) * v i +
+    (2 * fm g n (flip2 g n v q w) v) * p i = _
+  rw [a, a]; simp only [move, b, vv, qv, vp, qp]; simp only [flip2]; grind
+/-- Meetings at one port add their differences. -/
+theorem moves_add (g : Mix) (n : Nat) (v m k w : Mix) (vv : fm g n v v = 0) (mv : fm g n m v = 0)
+    (kv : fm g n k v = 0) :
+    move g n v m (move g n v k w) = move g n v (fun i => 1 * m i + 1 * k i + 0 * v i) w := by
+  have vm : fm g n v m = 0 := by rw [fm_symm, mv]
+  have vk : fm g n v k = 0 := by rw [fm_symm, kv]
+  have km : fm g n k m = fm g n m k := fm_symm g n k m
+  have a : ∀ u, fm g n (move g n v k w) u = 1 * fm g n w u +
+      (-(2 * fm g n w k) - 2 * (fm g n w v * fm g n k k)) * fm g n v u + (2 * fm g n w v) * fm g n k u := by
+    intro u; exact fm_lin g _ _ _ w v k u n
+  have b : ∀ u, fm g n u (fun i => 1 * m i + 1 * k i + 0 * v i) = fm g n u m + fm g n u k := by
+    intro u; rw [fm_symm, fm_lin, fm_symm g n m u, fm_symm g n k u]; grind
+  have c : fm g n (fun i => 1 * m i + 1 * k i + 0 * v i) (fun i => 1 * m i + 1 * k i + 0 * v i) =
+      fm g n m m + 2 * fm g n m k + fm g n k k := by rw [b, fm_lin, fm_lin, vm, vk, km]; grind
+  rw [b] at c
+  funext i
+  show 1 * move g n v k w i + (-(2 * fm g n (move g n v k w) m) -
+    2 * (fm g n (move g n v k w) v * fm g n m m)) * v i + (2 * fm g n (move g n v k w) v) * m i = _
+  rw [a, a]; simp only [vv, kv, vm, km]; simp only [move, b]; grind
+
+/-- The mirror in m, times its size. -/
+def mirror (g : Mix) (n : Nat) (m w : Mix) : Mix := fun i =>
+  fm g n m m * w i + (-(2 * fm g n w m)) * m i + 0 * w i
+/-- **The state after asking is again a state.** Its parts are v, and the mirror in m of everything that was
+silent to v. They are all silent to each other. What was silent to m too is kept as it was. -/
+theorem asked_is_silent (g : Mix) (n : Nat) (v m w u : Mix) (wv : fm g n w v = 0) (mv : fm g n m v = 0)
+    (wu : fm g n w u = 0) :
+    fm g n (mirror g n m w) v = 0 ∧ fm g n (mirror g n m w) (mirror g n m u) = 0 ∧
+    (fm g n w m = 0 → ∀ i, mirror g n m w i = fm g n m m * w i) := by
+  have a0 : ∀ x y, fm g n (mirror g n m x) y =
+      fm g n m m * fm g n x y + (-(2 * fm g n x m)) * fm g n m y + 0 * fm g n x y := by
+    intro x y; exact fm_lin g _ _ _ x m x y n
+  refine ⟨?_, ?_, ?_⟩
+  · rw [a0, wv, mv]; simp
+  · have a : ∀ x y, fm g n (mirror g n m x) y =
+        fm g n m m * fm g n x y + (-(2 * fm g n x m)) * fm g n m y + 0 * fm g n x y := by
+      intro x y; exact fm_lin g _ _ _ x m x y n
+    rw [a, fm_symm g n w (mirror g n m u), fm_symm g n m (mirror g n m u), a, a, fm_symm g n u w, wu,
+      fm_symm g n m w]
+    grind
+  · intro h i; simp [mirror, h]
+/-- **Asking is meeting, again and again.** Let the state hold w, silent to v, and s, with bracket 1 to v.
+Meet at v with difference m, k times over. Then:
+the second line says that s goes to v, at the rate k²;
+the third says that w, freed of the part along s, goes to its mirror in m (and v), at the rate k. -/
+theorem asking_is_meeting (g : Mix) (n : Nat) (v m w s : Mix) (k : Int) (wv : fm g n w v = 0)
+    (sv : fm g n s v = 1) :
+    let km : Mix := fun i => k * m i + 0 * m i + 0 * m i
+    let M := fm g n m m
+    (∀ i, move g n v km s i = -(2*k*k*M) * v i + k * (2 * m i - 2 * fm g n s m * v i) + s i) ∧
+    (∀ i, k * M * move g n v km w i - fm g n w m * move g n v km s i =
+      k * (mirror g n m w i + 2 * (fm g n w m * fm g n s m) * v i) - fm g n w m * s i) := by
+  intro km M
+  have e : ∀ x, fm g n x km = k * fm g n x m := by
+    intro x; rw [fm_symm]; simp only [km, fm_lin, fm_symm g n m x]; grind
+  have e2 : fm g n km m = k * M := by rw [fm_symm, e]
+  constructor <;> intro i <;> simp only [move, mirror, e, e2, wv, sv] <;> simp only [km, M] <;> grind
+
 end Obl
 
 #print axioms Obl.Query.deterministic
@@ -2099,3 +2282,14 @@ end Obl
 #print axioms Obl.interior_returns
 #print axioms Obl.only_the_port_stays
 #print axioms Obl.difference_is_other
+#print axioms Obl.Space.full_adds
+#print axioms Obl.Space.law_keeps_full
+#print axioms Obl.Space.law_is_forced
+#print axioms Obl.Space.law_step
+#print axioms Obl.Space.partners_from_law
+#print axioms Obl.fm_symm
+#print axioms Obl.fm_lin
+#print axioms Obl.only_the_difference_many
+#print axioms Obl.moves_add
+#print axioms Obl.asked_is_silent
+#print axioms Obl.asking_is_meeting
