@@ -1,6 +1,6 @@
 # .obl, derived
 
-One chain. Each step uses only the steps before it. The name in brackets is the Lean theorem in `checks/Obl.lean`. That file imports nothing. Lean 4.36 accepts all of it, with no gaps.
+One chain. Each step uses only the steps before it. The name in brackets is the Lean theorem in `checks/Obl.lean`. That file imports nothing. Lean 4.36 accepts all of it, with no gaps. Where a step was checked by exact count or by number instead, it says so.
 
 `+` is XOR, `·` is AND.
 
@@ -131,20 +131,145 @@ So, for a given set of steps, order is a real choice only between steps that are
 
 **No selector is needed above the expressions.** Free or forced is read from the state. Order between silent steps changes nothing. Order between steps that are other is part of the state that makes them.
 
-## 13. It closes
+## 14. The cone
 
-Step 1: two things are other. Step 5: that means their order matters. Step 12: for a given set of steps, order is the only choice, and it exists exactly where two steps are other. The start and the end are one statement.
+Write a state in amounts: the whole t, and how far it leans on Z and on X, as z and x. For m yes and n no on Z: `t = m + n`, `z = m - n`, `x = 0`.
 
-In four lines:
+`gap = t² - x² - z²`
+
+- For counts, the gap is `4mn`. That is the failure of step 9. [`gap_is_failure`]
+- No direction gets a negative weight exactly when `t ≥ 0` and `gap ≥ 0`. [`cone`]
+
+That region is a cone. Nobody drew it. It is what "no negative weight" means.
+
+- **On the surface** the gap is 0. One single direction is a line on the surface. [`ray_on_cone`]
+- **On the axis** x = z = 0, and every question is balanced.
+
+The weight that one direction gives to another is the square of their overlap. [`overlap_squared`]
+
+## 15. Right angles
+
+Two questions are other exactly when they are at right angles (step 7). Inside the cone this has a result:
+
+**If the state fully forces one of them, it is exactly balanced on the other.** [`forced_then_balanced`]
+
+So two questions that are other can never both be forced. Certainty about one is an open bit on the other.
+
+## 16. The geometry is not flat
+
+Two things can be done to a state without opening it.
+
+- **Turn:** pass it through `p + qE`. The gap keeps its size against the whole. [`turning_keeps`] The balanced one is a quarter turn of the disk. [`quarter`]
+- **Evidence:** join an independent reply to the same question. The counts multiply: `(m·m', n·n')`. [`evidence`] This pushes the state toward the surface and keeps the form. [`push_keeps`]
+
+Turns and pushes together keep `t² - x² - z²`. That form is all the geometry there is. Distance follows from it:
+
+- From the centre, the distance to a state is half the log of its odds, `½·log(m/n)`. Evidence adds along it.
+- The surface is endlessly far away. No finite amount of mixed evidence forces an answer.
+- Two leans at right angles give `cosh c = cosh a · cosh b`, and not `c² = a² + b²`. So the space curves inward.
+
+(The three lines on distance are checked by number in `geometry_checks.py`. The forms are proved.)
+
+## 17. Entropy
+
+Take a state and an independent copy of it. Compare them with `other`. Of `(m+n)²` pairs, `2mn` differ.
+
+**Twice that is the gap.** [`gap_is_self_otherness`]
+
+A thing is not other to itself (step 1). A state can be other to its own copy, and the amount is its entropy. It is zero when the answer is forced, and greatest when balanced.
+
+Counting says the same. The m yes and n no can be arranged in `(m+n)!/(m!·n!)` ways. That is 1 exactly when the answer is forced, and most when balanced. Its log is the number of bits. Taken per case, for many cases, the gap and the bits agree at both ends. In between they are different measures.
+
+**Wear.** Compare two independent states with `other`, and their leans multiply. [`leaning_multiplies`] Do it k times and a lean z, as a share of the whole, becomes `z^k`. Unless the lean is full, that is exponential decay to one whole bit, with no clock in it.
+
+So the two ways to join pull apart: evidence adds distance from the centre, and `other` wears it down.
+
+## 18. The arrow
+
+Turns and evidence keep the form. Dropping the lean on X does not:
+
+`gap after = gap before + x²` [`forgetting`]
+
+It can only grow, and it stays the same only if there was nothing to drop. **Forgetting is the only step here that opens a state.** That is the one-way step.
+
+## 19. The cone and the cylinder
+
+Now hold a record r, and ask q through it. Three amounts add up to one whole:
+
+`d² + U + V = 1`
+
+- d: how far q leans before you look.
+- V: what the record tells. It is a sum of squares. [`told_part`]
+- U: what stays hidden. It is the gap at each record value, added up. [`hidden_part`]
+
+Put `h = 1 - d` and `r² = d² + U`. Then every record lies in
+
+`1 - h ≤ r ≤ 1`
+
+- **`r = 1 - h`, the cone:** U = 0. The record forces the answer everywhere.
+- **`r = 1`, the cylinder:** V = 0. The record tells nothing.
+
+| Place | r | h | |
+|---|---|---|---|
+| Apex | 0 | 1 | balanced before, fully told: one whole bit is told |
+| Base rim | 1 | 0 | forced before you look |
+| Upper rim | 1 | 1 | balanced, and nothing told: one whole bit is hidden |
+
+The upper rim is maximum entropy given the record. By step 9 it is where the signed return, done twice, is `-1`. **The quarter turn lives where the record is blind.** Apex and upper rim have the same open question. They differ by one bit of record.
+
+(The region, and both edges, are checked in exact fractions on 3,000 random records.)
+
+## 20. Two at once
+
+Give each side of a meeting its own pair: X₁, Z₁ and X₂, Z₂.
+
+- On one side, X and Z are other. [`one_side_other`] Asked jointly, `X₁X₂` and `Z₁Z₂` are silent to each other. [`joint_silent`] So both can be forced together.
+- One side's "both" squares to `-1`. Alone, it is not a yes-or-no question. [`both_alone`] Joined with the other side's "both", it squares to `+1`. [`both_together`] **It can be asked only at the meeting.**
+
+Take the state where the two bits agree, in equal amounts.
+
+- `X₁X₂` and `Z₁Z₂` are both forced. [`shared_forced`]
+- Each side alone is exactly balanced on its own X and Z. [`each_side_balanced`]
+
+The meeting is on the cone, and each side is on the axis. Entropy is 0 for the two together, and one whole bit for each. **So the state of a meeting is more than the two states side by side.** What is forced belongs to neither side.
+
+Nor was it there before. Join the joint questions in two ways. Both give "both together", with opposite signs. [`two_ways`] No list of answers written down beforehand can do that. [`no_list`] The answer comes from the meeting.
+
+## 21. It closes
+
+Start: two things are other. Step 5: that means their order matters. Step 7: that means they are at right angles. Step 12: for a given set of steps, order is the only choice, and it exists exactly where two steps are other. Step 17: entropy is how far a state is other to its own copy. It is one relation all the way.
+
+| | Forced | Balanced |
+|---|---|---|
+| Force | Is, Isn't | Both, evenly |
+| Return through the record | clean | fails fully |
+| Counts | mn = 0 | m = n |
+| Cone of states | on the surface | on the axis |
+| Record | on the cone | on the upper rim |
+| Entropy | 0 | one bit |
+| Order | commutes with the record | `-1` after two |
+| A question at right angles to it | balanced | |
+
+In five lines:
 
 1. `other` is the only comparison.
 2. `change` is what order costs.
 3. Force is whether a question comes back.
 4. A step is a question that the present state leaves free.
+5. The cone is where the record leaves nothing free.
+6. A meeting can force what neither side holds.
 
 ## What is put in, and not derived
 
 - That comparison respects `other` (step 4).
-- That amounts can be added and can cancel (step 7).
+- That amounts can be added and can cancel (step 7), and that a weight is never negative (step 14).
+- That a copy, a second state or a piece of evidence is independent of the first (steps 16 and 17).
 - That an expression has a state, and that the state gives what it puts and how it takes (step 10). This is what an expression is.
 - That a reply is a fact about the case that holds, and does not alter that case (step 12). Turns do alter it, and they are treated separately.
+
+## Not done here
+
+- The third axis on one side alone. "Both" squares to `-1` there, so it needs a unit that commutes with everything. The form would be `t² - x² - y² - z²`. Step 20 reaches "both" through a meeting instead.
+- How the shared state of step 20 fits the put and take of steps 10 and 11. Those steps treat each side as having a state of its own.
+- More than one pair of charges, except where a theorem says any size (steps 6 and 12).
+- The general count of steps 14 to 19 for many questions at once.

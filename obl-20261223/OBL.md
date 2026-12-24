@@ -2,7 +2,7 @@
 
 Agent-written, 2026-12-23, for Billy (William Miller).
 
-**`DERIVATION.md` is the main text: one chain, no quotes, every step proved.** This file is the record behind it: what the sources say, and where they differ.
+**`DERIVATION.md` is the main text: one chain, no quotes. Each step is proved in Lean or checked by exact count, and it says which.** This file is the record behind it: what the sources say, and where they differ.
 
 .obl is Obelisk itself. “No. Ground everything in .obl. Everything that occurs in an expression is .obl. The language is the logic is the math is the meaning is the memory” [Q33] So this document does not separate the language from the logic, the mathematics, the meaning or the memory. Its parts are five views of one object, plus the combinatorics, which Billy named in the same list: “Where the fuck are my primitives the force logic the ontology the definitions the combinatorics like what????” [Q34]
 

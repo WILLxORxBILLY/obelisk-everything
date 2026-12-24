@@ -544,6 +544,208 @@ theorem order_matters_iff (a b : S.V) :
   · intro h x; exact S.silent_turns_commute a b x h
 end Space
 
+/-! ## 11. The cone -/
+
+/-- A state in amounts: `t` is the whole, `x` and `z` are how far it leans on the questions X and Z. -/
+structure St where (t x z : Int)
+/-- What is left open. -/
+def St.gap (s : St) : Int := s.t*s.t - s.x*s.x - s.z*s.z
+/-- The weight the state gives to the direction (u,v). -/
+def St.weight (s : St) (u v : Int) : Int := (s.t+s.z)*(u*u) + 2*s.x*(u*v) + (s.t-s.z)*(v*v)
+
+/-- m cases yes and n cases no. The gap is the failure of the return. -/
+def cases (m n : Int) : St := ⟨m+n, 0, m-n⟩
+theorem gap_is_failure (m n : Int) : (cases m n).gap = 4*(m*n) := by simp [cases, St.gap]; grind
+
+theorem sq_nonneg (a : Int) : 0 ≤ a*a := by
+  rcases Int.le_total 0 a with h | h
+  · exact Int.mul_nonneg h h
+  · exact Int.mul_nonneg_of_nonpos_of_nonpos h h
+
+theorem sq_lt (a b : Int) (h : 0 ≤ a) (k : a < b) : a*a < b*b := by
+  have := Int.mul_pos (show 0 < b - a by omega) (show 0 < b + a by omega)
+  have e : (b-a)*(b+a) = b*b - a*a := by grind
+  omega
+
+/-- **The cone is forced.** No direction gets a negative weight exactly when the state is in the cone. -/
+theorem cone (s : St) : (∀ u v, 0 ≤ s.weight u v) ↔ 0 ≤ s.t ∧ 0 ≤ s.gap := by
+  constructor
+  · intro h
+    have a : 0 ≤ s.t + s.z := by have := h 1 0; simpa [St.weight] using this
+    have b : 0 ≤ s.t - s.z := by have := h 0 1; simpa [St.weight] using this
+    refine ⟨by omega, ?_⟩
+    have c := h (-s.x) (s.t+s.z)
+    have e : s.weight (-s.x) (s.t+s.z) = (s.t+s.z) * s.gap := by simp [St.weight, St.gap]; grind
+    rw [e] at c
+    rcases Int.lt_or_eq_of_le a with p | p
+    · exact Int.nonneg_of_mul_nonneg_right c p
+    · have d1 := h 1 (-s.x); have d2 := h 1 (s.x)
+      have k : s.t = -s.z := by omega
+      have w := h s.t (-s.x)
+      by_cases x0 : s.x = 0
+      · simp only [St.gap, x0, k, Int.neg_mul_neg]; omega
+      · exfalso
+        have f := h (-(s.x*(s.t-s.z+1))) (1*(s.x*s.x))
+        have g : s.weight (-(s.x*(s.t-s.z+1))) (1*(s.x*s.x)) =
+            -((s.x*s.x)*(s.x*s.x))*(s.t-s.z+2) := by
+          simp only [St.weight, ← p]; grind
+        rw [g] at f
+        have x2 : 0 < s.x*s.x := by
+          rcases Int.lt_or_gt_of_ne x0 with q | q
+          · exact Int.mul_pos_of_neg_of_neg q q
+          · exact Int.mul_pos q q
+        have x4 := Int.mul_pos x2 x2
+        have := Int.mul_pos x4 (show 0 < s.t-s.z+2 by omega)
+        rw [Int.neg_mul] at f; omega
+  · rintro ⟨ht, hg⟩ u v
+    have a : 0 ≤ s.t + s.z := by
+      apply Classical.byContradiction; intro n
+      have p : s.t < -s.z := by omega
+      have : s.t*s.t < s.z*s.z := by
+        have := sq_lt s.t (-s.z) ht p; rwa [Int.neg_mul_neg] at this
+      have := sq_nonneg s.x; simp only [St.gap] at hg; omega
+    have b : 0 ≤ s.t - s.z := by
+      apply Classical.byContradiction; intro n
+      have p : s.t < s.z := by omega
+      have := sq_lt s.t s.z ht p
+      have := sq_nonneg s.x; simp only [St.gap] at hg; omega
+    rcases Int.lt_or_eq_of_le a with p | p
+    · have e : (s.t+s.z) * s.weight u v = ((s.t+s.z)*u+s.x*v)*((s.t+s.z)*u+s.x*v) + s.gap*(v*v) := by
+        simp [St.weight, St.gap]; grind
+      have : 0 ≤ (s.t+s.z) * s.weight u v := by
+        rw [e]; exact Int.add_nonneg (sq_nonneg _) (Int.mul_nonneg hg (sq_nonneg v))
+      exact Int.nonneg_of_mul_nonneg_right this p
+    · have x0 : s.x = 0 := by
+        have k : s.t = -s.z := by omega
+        have : s.x*s.x = 0 := by
+          have := sq_nonneg s.x; simp only [St.gap, k] at hg
+          have : (-s.z) * (-s.z) = s.z*s.z := by grind
+          omega
+        rcases Int.mul_eq_zero.mp this with h | h <;> exact h
+      simp only [St.weight, ← p, x0]
+      have := Int.mul_nonneg b (sq_nonneg v); simpa using this
+
+/-- A single direction, as a state. It lies on the cone itself. -/
+def ray (u v : Int) : St := ⟨u*u+v*v, 2*(u*v), u*u-v*v⟩
+theorem ray_on_cone (u v : Int) : (ray u v).gap = 0 := by simp [ray, St.gap]; grind
+/-- **The reading rule.** The weight that one direction gives to another is the square of their overlap. -/
+theorem overlap_squared (a b u v : Int) : (ray a b).weight u v = 2*((a*u+b*v)*(a*u+b*v)) := by
+  simp [ray, St.weight]; grind
+
+/-! ## 12. Right angles -/
+
+/-- **Two questions that are other cannot both be forced.** If the state fully leans on Z, it is
+exactly balanced on X. -/
+theorem forced_then_balanced (s : St) (h : 0 ≤ s.gap) (f : s.z = s.t ∨ s.z = -s.t) : s.x = 0 := by
+  have : s.z*s.z = s.t*s.t := by rcases f with f | f <;> rw [f] <;> grind
+  have := sq_nonneg s.x
+  have : s.x*s.x = 0 := by simp only [St.gap] at h; omega
+  rcases Int.mul_eq_zero.mp this with h | h <;> exact h
+
+/-- Turning: the step `p + qE` turns the leaning and keeps the cone. -/
+def turned (p q : Int) (s : St) : St :=
+  ⟨(p*p+q*q)*s.t, (p*p-q*q)*s.x + 2*(p*q)*s.z, (p*p-q*q)*s.z - 2*(p*q)*s.x⟩
+theorem turning_keeps (p q : Int) (s : St) :
+    (turned p q s).gap = (p*p+q*q)*(p*p+q*q)*s.gap := by simp [turned, St.gap]; grind
+/-- The balanced step is a quarter turn of the disk. Four of them come home. -/
+theorem quarter (s : St) : turned 1 1 s = ⟨2*s.t, 2*s.z, -(2*s.x)⟩ := by simp [turned]
+
+/-! ## 13. Two ways to join, and entropy -/
+
+/-- Take two independent states and compare them with `other`. Yes when they differ. -/
+def differ (m n m' n' : Int) : Int × Int := (m*m' + n*n', m*n' + n*m')
+/-- The leanings multiply. So comparing again and again wears any leaning away at a fixed rate. -/
+theorem leaning_multiplies (m n m' n' : Int) :
+    (differ m n m' n').1 - (differ m n m' n').2 = (m-n)*(m'-n') ∧
+    (differ m n m' n').1 + (differ m n m' n').2 = (m+n)*(m'+n') := by
+  simp [differ]; constructor <;> grind
+/-- **Entropy is otherness of a state with its own copy.** Twice the number of pairs that differ is
+the gap. -/
+theorem gap_is_self_otherness (m n : Int) : 2*(differ m n m n).2 = (cases m n).gap := by
+  simp [differ, cases, St.gap]; grind
+
+/-- Join two independent replies to the same question. Cases must fit both, so counts multiply. -/
+def agree (s s' : St) : St := ⟨s.t*s'.t + s.z*s'.z, 0, s.t*s'.z + s.z*s'.t⟩
+theorem evidence (m n m' n' : Int) :
+    agree (cases m n) (cases m' n') = ⟨2*(m*m' + n*n'), 0, 2*(m*m' - n*n')⟩ := by
+  simp [agree, cases]; grind
+/-- **Evidence keeps the cone too.** -/
+theorem evidence_keeps (s : St) (a b : Int) :
+    (St.mk (s.t*a + s.z*b) 0 (s.t*b + s.z*a)).gap = (a*a - b*b) * (s.t*s.t - s.z*s.z) := by
+  simp [St.gap]; grind
+/-- With leaning on X as well: the push along Z by weights a² and b² keeps the whole form. -/
+def pushed (a b : Int) (s : St) : St :=
+  ⟨(a*a+b*b)*s.t + (a*a-b*b)*s.z, 2*(a*b)*s.x, (a*a-b*b)*s.t + (a*a+b*b)*s.z⟩
+theorem push_keeps (a b : Int) (s : St) : (pushed a b s).gap = 4*((a*b)*(a*b))*s.gap := by
+  simp [pushed, St.gap]; grind
+
+/-- **Only forgetting opens the gap.** Dropping the lean on X adds exactly x². -/
+theorem forgetting (s : St) : (St.mk s.t 0 s.z).gap = s.gap + s.x*s.x := by simp [St.gap]; grind
+
+/-! ## 14. The cone and the cylinder of a record -/
+
+/-- A record with two values: m, n cases at the first and m', n' at the second. `N` and `N'` are the
+sizes, `s` and `s'` the leanings. The hidden part of the answer is 4mn and 4m'n' put together. -/
+theorem hidden_part (m n m' n' : Int) :
+    (m+n)*(m'+n')*((m+n)+(m'+n')) - ((m-n)*(m-n)*(m'+n') + (m'-n')*(m'-n')*(m+n))
+      = 4*(m*n)*(m'+n') + 4*(m'*n')*(m+n) := by grind
+/-- The part that the record tells is a square. It is zero exactly when both values lean alike. -/
+theorem told_part (N s N' s' : Int) :
+    (N+N')*(s*s*N' + s'*s'*N) - (s+s')*(s+s')*(N*N') = (s*N'-s'*N)*(s*N'-s'*N) := by grind
+
+/-! ## 15. Two pairs at once -/
+
+/-- Signed whole-number amounts on two bits, one bit for each side of a meeting. -/
+abbrev Two := Bool → Bool → Int
+def X1 (f : Two) : Two := fun a b => f (!a) b
+def X2 (f : Two) : Two := fun a b => f a (!b)
+def Z1 (f : Two) : Two := fun a b => if a then -(f a b) else f a b
+def Z2 (f : Two) : Two := fun a b => if b then -(f a b) else f a b
+/-- "Both", on one side. -/
+def E1 (f : Two) : Two := X1 (Z1 f)
+def E2 (f : Two) : Two := X2 (Z2 f)
+def neg (f : Two) : Two := fun a b => -(f a b)
+
+/-- On one side, the swap and the mark are other. -/
+theorem one_side_other (f : Two) : X1 (Z1 f) = neg (Z1 (X1 f)) := by
+  funext a b; cases a <;> cases b <;> simp [X1, Z1, neg]
+/-- Asked jointly, they are silent to each other. -/
+theorem joint_silent (f : Two) : X1 (X2 (Z1 (Z2 f))) = Z1 (Z2 (X1 (X2 f))) := by
+  funext a b; cases a <;> cases b <;> simp [X1, X2, Z1, Z2]
+/-- "Both" on one side squares to -1, so it is not a yes-or-no question there. -/
+theorem both_alone (f : Two) : E1 (E1 f) = neg f := by
+  funext a b; cases a <;> cases b <;> simp [E1, X1, Z1, neg]
+/-- "Both" on the two sides together squares to +1. It is a question only at the meeting. -/
+theorem both_together (f : Two) : E1 (E2 (E1 (E2 f))) = f := by
+  funext a b; cases a <;> cases b <;> simp [E1, E2, X1, X2, Z1, Z2]
+
+/-- The state in which the two bits agree, with equal amounts. -/
+def shared : Two := fun a b => if a == b then 1 else 0
+/-- Both joint questions are forced on it. -/
+theorem shared_forced : X1 (X2 shared) = shared ∧ Z1 (Z2 shared) = shared := by
+  constructor <;> funext a b <;> cases a <;> cases b <;> rfl
+def lean_on (q : Two → Two) (f : Two) : Int :=
+  f false false * q f false false + f false true * q f false true +
+  f true false * q f true false + f true true * q f true true
+/-- Each side alone is exactly balanced, on every one of its questions. -/
+theorem each_side_balanced : lean_on X1 shared = 0 ∧ lean_on Z1 shared = 0 ∧ lean_on X2 shared = 0 ∧
+    lean_on Z2 shared = 0 := by decide
+
+/-- Joining the joint questions two ways gives "both together" with opposite signs. -/
+theorem two_ways (f : Two) : X1 (X2 (Z1 (Z2 f))) = E1 (E2 f) ∧
+    X1 (Z2 (Z1 (X2 f))) = neg (E1 (E2 f)) := by
+  constructor <;> funext a b <;> cases a <;> cases b <;> simp [E1, E2, X1, X2, Z1, Z2, neg]
+/-- **No list of answers written down beforehand can do this.** Answers are ±1, and joint answers are
+products of the answers they are joined from. -/
+theorem no_list (x1 x2 z1 z2 e : Int) (hx1 : x1*x1 = 1) (hx2 : x2*x2 = 1) (hz1 : z1*z1 = 1)
+    (hz2 : z2*z2 = 1) (one_way : (x1*x2)*(z1*z2) = e) (other_way : (x1*z2)*(z1*x2) = -e) : False := by
+  have h : (x1*x2)*(z1*z2) = (x1*z2)*(z1*x2) := by grind
+  have e0 : e = 0 := by omega
+  have : ((x1*x2)*(z1*z2))*((x1*x2)*(z1*z2)) = 1 := by
+    have : ((x1*x2)*(z1*z2))*((x1*x2)*(z1*z2)) = (x1*x1)*(x2*x2)*((z1*z1)*(z2*z2)) := by grind
+    rw [this, hx1, hx2, hz1, hz2]; rfl
+  rw [one_way, e0] at this; simp at this
+
 end Obl
 
 #print axioms Obl.Query.deterministic
@@ -585,3 +787,26 @@ end Obl
 #print axioms Obl.Space.other_turns_differ
 #print axioms Obl.Space.order_matters_iff
 #print axioms Obl.orders_differ_by_one_sign
+#print axioms Obl.gap_is_failure
+#print axioms Obl.cone
+#print axioms Obl.ray_on_cone
+#print axioms Obl.overlap_squared
+#print axioms Obl.forced_then_balanced
+#print axioms Obl.turning_keeps
+#print axioms Obl.quarter
+#print axioms Obl.leaning_multiplies
+#print axioms Obl.gap_is_self_otherness
+#print axioms Obl.evidence
+#print axioms Obl.evidence_keeps
+#print axioms Obl.push_keeps
+#print axioms Obl.forgetting
+#print axioms Obl.hidden_part
+#print axioms Obl.told_part
+#print axioms Obl.one_side_other
+#print axioms Obl.joint_silent
+#print axioms Obl.both_alone
+#print axioms Obl.both_together
+#print axioms Obl.shared_forced
+#print axioms Obl.each_side_balanced
+#print axioms Obl.two_ways
+#print axioms Obl.no_list
