@@ -108,3 +108,58 @@ bank=Bank(range(64)); q=bank.read(lambda u:u)
 rd=lambda t:bank.read(lambda u:((Wv[t^S(u)]-Wv[t])//64)%2)
 judge("readings at 19,26,37,44,81,103, u",record(*[rd(t) for t in (19,26,37,44,81,103)]),q,expect=True)
 judge("readings at 19,26,37,44,81, u",record(*[rd(t) for t in (19,26,37,44,81)]),q,expect=False)
+print("== I. Junction Theorem as covers (3-studies/exchange-and-witnesses/descent-3e80-ports): the sensor history record against the relative state")
+import random
+random.seed(5)
+def blocks(n,E):
+    adj={i:[] for i in range(n)}
+    for a,b in E: adj[a].append(b); adj[b].append(a)
+    disc={}; low={}; st=[]; out=[]; t=[0]
+    def dfs(u,p):
+        disc[u]=low[u]=t[0]; t[0]+=1
+        for v in adj[u]:
+            if v==p: continue
+            if v not in disc:
+                st.append((u,v)); dfs(v,u); low[u]=min(low[u],low[v])
+                if low[v]>=disc[u]:
+                    comp=set()
+                    while True:
+                        e=st.pop(); comp|=set(e)
+                        if e==(u,v): break
+                    out.append(comp)
+            elif disc[v]<disc[u]: st.append((u,v)); low[u]=min(low[u],disc[v])
+    dfs(0,-1); return out
+def rS(n,E,S):
+    Bk=blocks(n,E); d={}
+    for b in Bk:
+        for v in b: d[v]=d.get(v,0)+1
+    D={v for e in S for v in e}
+    return sum(len(b)-2 for b in Bk if b&D)+sum(d[v]-1 for v in d if d[v]>1 and v in D)
+def predict_record(n,E,S,piv,L):
+    states=[s for s in itertools.product(range(4),repeat=n) if sum(1 for i in range(n) if s[i]%2!=s[0]%2) in (1,n-1)]
+    def step(s,e):
+        p,q=piv[e]
+        if s[p]%2==s[q]%2: return s,0
+        t=list(s); t[p]=(2*s[p]-s[q])%4; t[q]=s[p]; return tuple(t),1
+    obs=lambda s:tuple(int(s[a]==s[b]) for a,b in S)
+    def prof(s):
+        out=[obs(s)]; frontier=[(s,())]
+        for _ in range(L):
+            nf=[]
+            for x,w in frontier:
+                for k,e in enumerate(E):
+                    y,f=step(x,e); out.append((w+(k,),f,obs(y))); nf.append((y,w+(k,)))
+            frontier=nf
+        return tuple(out)
+    return states,prof
+frame=lambda s:min(tuple((sg*v+c)%4 for v in s) for sg in (1,-1) for c in range(4))
+agree=0; total=0
+for n,E in ((4,[(0,1),(1,2),(2,3)]),(4,[(0,1),(1,2),(2,0),(2,3)]),(4,[(0,1),(1,2),(2,3),(3,0)])):
+    piv={e:(e if random.random()<.5 else (e[1],e[0])) for e in E}
+    for k in range(len(E)+1):
+        for S in itertools.combinations(E,k):
+            states,prof=predict_record(n,E,list(S),piv,n+2)
+            bank=Bank(states)
+            ok,_=covers(bank.read(prof),bank.read(frame))
+            total+=1; agree+= ok==(rS(n,E,S)==n-2)
+print(f"covers(sensor history to depth n+2, relative state) proves exactly when r(S) = n-2: {agree} of {total} (graph, sensor set) cases")

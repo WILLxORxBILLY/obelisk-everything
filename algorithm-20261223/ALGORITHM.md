@@ -629,6 +629,7 @@ Billy asked how any of this is rooted in .obl logic and definitions and in the t
   - `refute covers(current readout o, readout after context c)`, least collision (a,b) (the three-record minimum, which is `reuse`);
   - `prove covers(readings at 19,26,37,44,81,103, u)` but `refute` with five (HC₄);
   - `refute covers` for every five completion answers, all 4,368 sets (continuation readout).
+  - on three four-site networks with every sensor set, `covers(sensor history, relative state)` proves exactly when the Junction formula gives zero missing bits, 40 of 40 cases. The history is read to depth n + 2, a bounded form of "every finite word".
 
 **Layer 2: the algebra is the core's, built from a supplied comparison table.** The core builds the comparison space as $V=F_2^m/\ker M$ with $B([x],[y])=x^TMy$ from a symmetric, self-silent table M. It defines the turn $T_a(x)=x+B(a,x)a$, which is involutive and obeys the crossing law (same file, §03). My evaluator builds B and $T_a$ from M as `other` and `change` terms. For the two-cell table, the path D of `standing-3e80` and the rows of `gamma-reduction`, B is alternating, symmetric and separating, $T_a$ is involutive, and $T_aT_x=T_{T_ax}T_a$ holds. So those studies use core objects. What they supply is the table M and the availability of the turns. The studies say so:
 - "Keep the original comparison table and all active permissions available." (`standing-3e80/Proof.md`, line 11);
