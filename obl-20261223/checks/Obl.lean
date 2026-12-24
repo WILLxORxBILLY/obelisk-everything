@@ -1381,6 +1381,101 @@ theorem one_axis_per_state (L : List (Int × Int)) :
     | nil => simp [overAll, S00, S01]
     | cons x L ih => obtain ⟨a, b⟩ := x; simp only [overAll, S00, S01, ih]; grind
   rw [key]; grind
+/-! ## 25. Which question -/
+
+/-- **A state is the question it forces.** Add X, Y and Z in the amounts of the state's own leans. That
+question answers yes on the state, with certainty. -/
+theorem state_is_its_question (f : Two) (a b : Bool) :
+    lean_on X1 f * X1 f a b + lean_on Y f * Y f a b + lean_on Z1 f * Z1 f a b = size f * f a b := by
+  cases a <;> cases b <;> simp [size, lean_on, Y, E1, E2, X1, X2, Z1, Z2] <;> grind
+
+/-- **What is open to one is closed to the other.** The openness of the side's best own question is y².
+The openness of the meeting question is x² + z². Together they are always the whole. -/
+theorem open_trade (f : Two) :
+    let own := size f * size f - (lean_on X1 f * lean_on X1 f + lean_on Z1 f * lean_on Z1 f)
+    let meeting := size f * size f - lean_on Y f * lean_on Y f
+    own = lean_on Y f * lean_on Y f ∧ own + meeting = size f * size f := by
+  have := sphere f; simp only []; constructor <;> omega
+
+/-- Ask the meeting question, and keep the reply `s` (+1 or -1). -/
+def askY (s : Int) (f : Two) : Two := fun a b => f a b + s * Y f a b
+/-- **The meeting question always leaves a full link,** whatever the state was and whatever the reply. -/
+theorem meeting_question_links (s : Int) (hs : s*s = 1) (f : Two) :
+    lean_on X1 (askY s f) = 0 ∧ lean_on Z1 (askY s f) = 0 ∧
+    lean_on Y (askY s f) = s * size (askY s f) ∧
+    size (askY s f) = 2 * (size f + s * lean_on Y f) := by
+  have h : s = 1 ∨ s = -1 := by
+    have : (s-1)*(s+1) = 0 := by grind
+    rcases Int.mul_eq_zero.mp this with h | h <;> omega
+  rcases h with h | h <;> subst h <;>
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [size, lean_on, askY, Y, E1, E2, X1, X2, Z1, Z2] <;> grind
+
+/-- Side 1 asks itself along (u,v), and keeps the yes. (The no is the same along (-v,u).) -/
+def askOwn (u v : Int) (f : Two) : Two := fun a b => (if a then v else u) * (u * f false b + v * f true b)
+/-- **An own question always leaves no link,** whatever the state was. -/
+theorem own_question_unlinks (u v : Int) (f : Two) : link (askOwn u v f) = 0 ∧
+    lean_on Y (askOwn u v f) = 0 := by
+  constructor <;> simp [link, lean_on, askOwn, Y, E1, E2, X1, X2, Z1, Z2] <;> grind
+/-- If there is no link, the meeting question is exactly balanced. If the link is full, every own
+question is exactly balanced. -/
+theorem each_opens_the_other (f : Two) :
+    (link f = 0 → lean_on Y f = 0) ∧
+    (lean_on Y f * lean_on Y f = size f * size f → lean_on X1 f = 0 ∧ lean_on Z1 f = 0) := by
+  constructor
+  · intro h; rw [(gap_is_third f).2, h]; rfl
+  · intro h
+    have s := sphere f
+    have a := sq_nonneg (lean_on X1 f); have b := sq_nonneg (lean_on Z1 f)
+    have a0 : lean_on X1 f * lean_on X1 f = 0 := by omega
+    have b0 : lean_on Z1 f * lean_on Z1 f = 0 := by omega
+    constructor
+    · rcases Int.mul_eq_zero.mp a0 with h | h <;> exact h
+    · rcases Int.mul_eq_zero.mp b0 with h | h <;> exact h
+
+/-- **The choice is private.** Whatever direction (u,v) side 1 asks along, side 2's numbers, over both
+replies, are as before. -/
+theorem choice_is_private (u v : Int) (f : Two) (b b' : Bool) :
+    (u * f false b + v * f true b) * (u * f false b' + v * f true b') +
+    (-v * f false b + u * f true b) * (-v * f false b' + u * f true b') = (u*u+v*v) * own2 f b b' := by
+  simp only [own2]; grind
+/-- On the shared state, side 2 is left along the same direction. -/
+theorem same_direction_there (u v : Int) (b : Bool) :
+    u * shared false b + v * shared true b = if b then v else u := by cases b <;> simp [shared]
+
+/-- **Only one own question leaves the side's own numbers as they are: the one along its lean.** Ask
+along (u,v), and let the reply go. The gap grows by the square of the lean at right angles. -/
+theorem along_the_lean (u v : Int) (s : St) :
+    let c := u*u - v*v; let d := 2*(u*v)
+    let k := s.z*c + s.x*d
+    (u*u+v*v)*(u*u+v*v)*(s.t*s.t) - k*k =
+      (u*u+v*v)*(u*u+v*v)*s.gap + (s.x*c - s.z*d)*(s.x*c - s.z*d) := by
+  simp only [St.gap]; grind
+
+/-- **A third joins.** Sides 1 and 3 share a full link, and side 2 stands alone with amounts v. Sides 1
+and 2 ask the meeting question. Then no two have a pair link of their own, and all of it is three-way. -/
+def joined (s : Int) (v : Bool → Int) : Three :=
+  let g : Three := fun a b c => shared a c * v b
+  fun a b c => g a b c + s * E1' (E2' g) a b c
+theorem a_third_joins (s : Int) (hs : s*s = 1) (v : Bool → Int) :
+    let f := joined s v
+    let T := three (cut1 f false) (cut1 f true)
+    pair (cut3 f false) (cut3 f true) * pair (cut3 f false) (cut3 f true) + T = 0 ∧
+    pair (cut2 f false) (cut2 f true) * pair (cut2 f false) (cut2 f true) + T = 0 ∧
+    pair (cut1 f false) (cut1 f true) * pair (cut1 f false) (cut1 f true) + T = 0 ∧
+    gapOf (cut1 f false) (cut1 f true) = -T := by
+  have h : s = 1 ∨ s = -1 := by
+    have : (s-1)*(s+1) = 0 := by grind
+    rcases Int.mul_eq_zero.mp this with h | h <;> omega
+  rcases h with h | h <;> subst h <;>
+    refine ⟨?_, ?_, ?_, ?_⟩ <;>
+    simp [joined, shared, E1', E2', three, pair, mix, link, gapOf, cut1, cut2, cut3] <;> grind
+/-- **One leaves.** From the state made of `change`, side 3 asks itself along any direction. The other two
+are left with a full link, whatever the direction. -/
+theorem one_leaves (u v : Int) :
+    let g := asked u v (cut3 paid false) (cut3 paid true)
+    2 * link g = -(size g) ∧ size g = 4*(u*u+v*v) := by
+  constructor <;> simp [asked, cut3, paid, link, size] <;> grind
+
 end Obl
 
 #print axioms Obl.Query.deterministic
@@ -1511,3 +1606,13 @@ end Obl
 #print axioms Obl.marks_pay_nothing
 #print axioms Obl.six_cannot
 #print axioms Obl.one_axis_per_state
+#print axioms Obl.state_is_its_question
+#print axioms Obl.open_trade
+#print axioms Obl.meeting_question_links
+#print axioms Obl.own_question_unlinks
+#print axioms Obl.each_opens_the_other
+#print axioms Obl.choice_is_private
+#print axioms Obl.same_direction_there
+#print axioms Obl.along_the_lean
+#print axioms Obl.a_third_joins
+#print axioms Obl.one_leaves

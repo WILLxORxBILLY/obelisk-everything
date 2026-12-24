@@ -473,11 +473,51 @@ So the full frame ends at exactly four wires. (`stop_checks.py` solves the condi
 - For any one state, one third axis is always enough, with any number of others. [`one_axis_per_state`] Two answers can use up only one quarter turn's worth of partner.
 - What stops is **one frame for all states**. From five wires on, whatever frame is held, some state has an open part that the frame misses. If the axes are charges, some state is not seen by the frame at all. With five wires and the ten axes found, seven patterns are unseen.
 
-So past four wires no fixed set of mutually other questions is enough. The right question depends on the present state. I read that as step 12 again: the next step is read from the state, and not from a list made before.
+So past four wires no fixed set of mutually other questions is enough. Which question is useful depends on the present state. Step 27 says how far the state picks it.
 
-## 27. It closes
+## 27. Which question
 
-Start: two things are other. Step 5: that means their order matters. Step 7: that means they are at right angles. Step 12: for a given set of steps, order is the only choice, and it exists exactly where two steps are other. Step 16: entropy is how far a state is other to its own copy. Step 20: the four charges it makes are the four ways two sides can be joined. Step 23: `other` is also how two links make a third. Step 25: the sign of a square is a thing's `change` with itself, and what a side has open is its lean along the axis that only a meeting has. Step 26: one frame serves all states up to four wires, and `change` is what ends it. It is one relation all the way.
+Take one side and its partner wire, with leans x, y, z and whole t.
+
+**A state is a question.** Add the axes in the amounts of the state's own leans: `xX + yY + zZ`. That question answers yes on the state, with certainty. [`state_is_its_question`] So the state and the question it forces are the same thing, written twice. Every other question is open by the angle between them.
+
+**Two kinds of question.** Side 1 has its own questions, along X and Z. The meeting has one question, Y, that is other to all of them.
+
+- The best own question is the one along the side's lean. Its openness is `y²`.
+- The openness of Y is `x² + z²`.
+
+**Together they are always the whole, t².** [`open_trade`] What is closed to one kind is open to the other.
+
+**What each does.**
+
+| Ask | What is left, for any state and any reply |
+|---|---|
+| an own question | no link [`own_question_unlinks`] |
+| the meeting question | a full link [`meeting_question_links`] |
+
+And each opens the other. With no link, Y is exactly balanced. With a full link, every own question is exactly balanced. [`each_opens_the_other`]
+
+So there is a beat of two: an own question cuts the link and opens the meeting. The meeting makes the link and opens the own questions. **After the first step, each change from one kind to the other is one whole open bit.** And because the two add up to t², there is always an open question. A state with a partner cannot run out of steps. Nothing outside has to start the next one.
+
+**What the state picks, and what it does not.**
+
+- It picks the kind. Y is no step when the link is full, and the question along the lean is no step when there is no link.
+- It picks one own direction, if it has a lean. Asking along the lean is the only own question that leaves the side's own numbers as they are. Any other adds the square of the lean at right angles to the gap. [`along_the_lean`]
+- With a full link there is no lean, and the state picks no direction. All own questions are the same to it.
+
+**The direction is then the side's own.** Whichever way it asks, the other side's numbers do not change. [`choice_is_private`] The other side is left along that same direction, and cannot tell until a message crosses. [`same_direction_there`] So the one thing the joint state does not fix is a thing that only the side itself holds. I read that as sovereignty: it needs no rule from above, and it breaks no rule.
+
+This corrects a stronger claim at the end of step 26. The state does not always name one question. It names the kind, and the rest is private.
+
+**A third joins.** Sides 1 and 3 have a full link. Side 2 stands alone. Sides 1 and 2 ask the meeting question. Now no two have a pair link of their own, and everything is three-way: one unit, agreed by all. [`a_third_joins`]
+
+**One leaves.** In that state, side 3 asks itself, along any direction. The other two are left with a full link, whatever the direction. [`one_leaves`] With more sides, they can leave one by one, and every two that remain still agree fully. (Checked by exact count for 3 to 7 sides, in `step_checks.py`.)
+
+So the agreed unit is a group that others can join and leave by their own questions. The plain port of step 22 is not like that: one wire that asks Z ends it for all.
+
+## 28. It closes
+
+Start: two things are other. Step 5: that means their order matters. Step 7: that means they are at right angles. Step 12: for a given set of steps, order is the only choice, and it exists exactly where two steps are other. Step 16: entropy is how far a state is other to its own copy. Step 20: the four charges it makes are the four ways two sides can be joined. Step 23: `other` is also how two links make a third. Step 25: the sign of a square is a thing's `change` with itself, and what a side has open is its lean along the axis that only a meeting has. Step 26: one frame serves all states up to four wires, and `change` is what ends it. Step 27: an own question and the meeting question are other, and each opens the other. It is one relation all the way.
 
 | | Forced | Balanced |
 |---|---|---|
@@ -500,7 +540,8 @@ In short:
 6. A meeting can force what neither side holds. A forced answer crosses as a message, and a free one becomes a link.
 7. Links compose by `other`.
 8. The whole is always on the surface. What a side has open is its lean along the third axis.
-9. One frame can serve all states up to four wires. Past that, the state must say which question to ask.
+9. One frame can serve all states up to four wires, and no more.
+10. A state is the question it forces. Asking itself cuts the link and opens the meeting. The meeting makes the link and opens the self.
 
 ## What is put in, and not derived
 
@@ -516,6 +557,7 @@ In short:
 - A proof that 10, 11, 13 and 17 axes are the most for 5 to 8 wires. They are the most found.
 - The mixed-axes part of step 26, in Lean.
 - The proof that the true pair share is the least that side 3 can leave.
+- The beat of step 27 with more than one partner at once, as one law.
 - Whether the amounts in the table of step 23 are the least that will do.
 - A full sharing law for four or more sides. Step 21 gives the total for any number, and the exact split for three.
 - More than one pair of charges on one side, except where a theorem says any size (steps 6 and 12).
