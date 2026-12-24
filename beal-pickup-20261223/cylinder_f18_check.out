@@ -1,0 +1,11 @@
+cylinder n = 2 tick from hosts.py, columns = from (0,0), (0,1), (1,0), (1,1):
+[[0.25     0.25     0.166667 0.      ]
+ [0.25     0.25     0.       0.166667]
+ [0.5      0.       0.583333 0.25    ]
+ [0.       0.5      0.25     0.583333]]
+average of the F18 turns 7 and 9, compressed to the sites: [['1/4', '1/4', '1/6', '0'], ['1/4', '1/4', '0', '1/6'], ['1/2', '0', '7/12', '1/4'], ['0', '1/2', '1/4', '7/12']]
+equal: True
+weights of the blocks equal the stationary law: [Fraction(1, 8), Fraction(1, 8), Fraction(3, 8), Fraction(3, 8)] vs [0.125, 0.125, 0.375, 0.375]
+B(7, 9) = 0 (0: the two actors are silent to each other, so the two turns commute)
+ actor 0111: swaps {('A', 'C'): 1, ('A', 'B'): 1, ('C', 'D'): 2}
+ actor 1001: swaps {('A', 'C'): 1, ('B', 'D'): 2, ('C', 'D'): 1}

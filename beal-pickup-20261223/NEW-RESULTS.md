@@ -537,6 +537,66 @@ A second, independent run reached the same result as 7e. What it adds:
   of it inside. And the n visible directions outside the active planes are not the n
   diagonal sites (cosines 1.00, 0.69, 0.56 at n = 3).
 
+### 7g. The cylinder built from F18 turns (n = 2 and n = 4)
+
+Question from 7e/7f: is there an Obelisk record on the cylinder under which its mirror is
+an F18 turn? Reformulated: is the cylinder tick an average of F18 turns over a hidden actor
+(the random F18 process of B05 with some actor law), read through a record "which site"?
+If so, the mirror one level up is simply the turn with the actor kept in the case.
+
+**The law that connects them (proved; checked on the B05 process, m = 1, 2, 3).** If a tick
+is an average of mirrors over a hidden actor, then for every direction u
+
+    what one tick erases  =  1 - |W u|^2  =  average over actors of |T_a u - W u|^2,
+
+the spread over the actor. Keep the actor and nothing is erased. This is B06's sentence
+"loss concerns retention and actor information, not a change in the reversible transform",
+now as an equation, and it is the "erased" term of 7e point 4.
+
+**n = 2: the cylinder's own tick is two F18 turns (checked exactly against `hosts.py`).**
+On GF(2)^4 (16 equal cases), with the four sites as blocks of 2, 2, 6, 6 cases:
+
+    W = I + L/4  =  1/2 · T_0001  +  1/2 · T_1000
+
+One radial actor and one vertical actor, silent to each other (the two turns commute).
+A second, non-product form also works: 1/2 · T_0111 + 1/2 · T_1001 (`cylinder_f18.py`).
+
+**n = 4: the generator is F18 turns (checked exactly, 256 cases, error 0).** The cylinder
+generator splits as radial plus vertical, and each part is an average of turns on its own
+GF(2)^4. Together, on GF(2)^8, with the 16 sites as blocks:
+
+    L  =  2(T_00000111 - I) + (T_00001111 - I) + 2(T_01010000 - I) + (T_11000000 - I)
+
+so I + tau·L is an average of F18 turns for every tau up to 1/6.
+
+**Two limits (proved).**
+- *Half the mass.* One turn moves exactly half of the cases (those with B(a, x) = 1). So an
+  average of turns moves at most half the mass per step, and tau · E[out rate] <= 1/2. For
+  the cylinder E[out rate] = 4(n-1)/n, so tau <= n / (8(n-1)). The cylinder's own tick
+  (tau = 1/4) fits only for n = 2. For n = 4 the bound 1/6 is attained (least total rate
+  over every partition of each part: 3 + 3).
+- *Counting.* With equal-weight cases the blocks must hold 4^m · (2i+1)/n^3 cases, so n
+  must be a power of 2. n = 3, 5, 6, 7, .. are not records of an F18 process in this sense.
+
+**What the radial chain is (proved; checked n = 2 to 8).** The cylinder's radial chain is
+the walk on an n x n square grid read through the square shell max(x, y): shell i has 2i+1
+points and 2(i+1) edges to the next shell. So the cylinder is a three-dimensional grid walk
+read through (shell radius, height), and it is an F18 process for every n for which the
+n-step path is one.
+
+**n = 8 is open.** The 8-step path has no F18 form when its blocks are the cosets of a
+subspace, in any path order, on GF(2)^6 or GF(2)^8 (both kinds of subspace; 2,520 orders
+each; `cylinder_f18_cosets.py`). The reason for the simple labelings can be seen by hand:
+a turn's move vector is fixed by its comparison functional, so when the block bits cut
+across a symplectic pair, the middle moves 1-2, 3-4, 5-6 cannot be made without also
+moving cases between blocks that are not neighbours. Blocks that are not cosets were not
+searched.
+
+**Reading this.** For n = 2 and n = 4 the angular quarter turn of `angular-29199` and the
+Beal F18 frame are one process: the random F18 process with a fixed actor law, read
+through "which site". The cylinder's dissipation is the hidden actor. Keep the actor and
+the tick becomes a single mirror (an F18 turn) with no loss.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
@@ -549,8 +609,8 @@ A second, independent run reached the same result as 7e. What it adds:
 5. Exact attainment for all m, as a proof (section 3).
 6. Crossover at nine for all m, as a proof (section 4).
 7. Same-length rational minimum: 9 <= N(8) <= 12, and n_Q(k) = k+1 in general (B15).
-8. Cylinder and F18: is there an Obelisk record on the cylinder under which the time-
-   swap mirror of 7e is an F18 turn? (the one-level-up join is proved; this is not)
+8. Cylinder and F18: done for n = 2 and n = 4 (7g). Open: the 8-step path with blocks
+   that are not cosets, and any n = 2^k >= 8.
 9. Does the start force minimum predictive memory and persistence, or are they separate
    conditions (B14, the record's own open question at 10:02 AM)?
 10. Lean: none of the written proofs of the record or of this folder was machine-checked.

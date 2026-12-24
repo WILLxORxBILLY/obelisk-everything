@@ -1,0 +1,22 @@
+== the generator splits: L = L_radial (x) I + I (x) L_vertical
+ n=2: max difference 0.0e+00
+ n=3: max difference 0.0e+00
+ n=4: max difference 0.0e+00
+
+== the parts as averages of F18 turns (pattern = coupling per link, up to one scale)
+ n = 2 radial, GF(2)^2, block sizes 1, 3:
+ radial n=2: 2 partitions checked [0s]: FOUND
+   blocks: {0: [3], 1: [0, 1, 2]}
+   actor law (relative rates): [(1, '1')]
+ n = 2 vertical, GF(2)^2, block sizes 2, 2:
+ vertical n=2: 1 partitions checked [0s]: FOUND
+   blocks: {0: [0, 1], 1: [2, 3]}
+   actor law (relative rates): [(2, '1')]
+ n = 4 radial, GF(2)^4, block sizes 1, 3, 5, 7, couplings 1 : 2 : 3:
+ radial n=4: 3961 partitions checked [0s]: FOUND
+   blocks: {0: [3], 1: [0, 1, 2], 2: [4, 5, 6, 7, 8], 3: [9, 10, 11, 12, 13, 14, 15]}
+   actor law (relative rates): [(1, '1'), (4, '2'), (7, '1')]
+ n = 4 vertical, GF(2)^4, block sizes 4, 4, 4, 4, couplings 1 : 1 : 1:
+ vertical n=4: 1 partitions checked [0s]: FOUND
+   blocks: {0: [0, 1, 2, 3], 1: [4, 5, 6, 7], 2: [8, 9, 10, 11], 3: [12, 13, 14, 15]}
+   actor law (relative rates): [(5, '1/2'), (12, '1/4')]

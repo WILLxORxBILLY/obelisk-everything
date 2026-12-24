@@ -1,0 +1,20 @@
+== 1. radial chain = shell max(x, y) of the n x n grid walk
+ n=2: shell sizes [1, 3] (= 2i+1); difference from the cylinder's radial chain: 0.0e+00
+ n=3: shell sizes [1, 3, 5] (= 2i+1); difference from the cylinder's radial chain: 1.1e-16
+ n=4: shell sizes [1, 3, 5, 7] (= 2i+1); difference from the cylinder's radial chain: 1.1e-16
+ n=5: shell sizes [1, 3, 5, 7, 9] (= 2i+1); difference from the cylinder's radial chain: 4.4e-16
+ n=8: shell sizes [1, 3, 5, 7, 9, 11, 13, 15] (= 2i+1); difference from the cylinder's radial chain: 4.4e-16
+
+== 2. the n-step path as an average of F18 turns
+ n=2, GF(2)^2, blocks = top bits: FOUND, total rate 2 (half-mass bound 2); law [('10', '2')]
+ n=2, GF(2)^2, blocks = top bits in Gray order: FOUND, total rate 2 (half-mass bound 2); law [('10', '2')]
+ n=2, GF(2)^2, blocks = low bits: FOUND, total rate 2 (half-mass bound 2); law [('01', '2')]
+ n=4, GF(2)^4, blocks = top bits: FOUND, total rate 3 (half-mass bound 3); law [('0101', '2'), ('1100', '1')]
+ n=4, GF(2)^4, blocks = top bits in Gray order: FOUND, total rate 3 (half-mass bound 3); law [('0101', '2'), ('1000', '1')]
+ n=4, GF(2)^4, blocks = low bits: FOUND, total rate 3 (half-mass bound 3); law [('0011', '1'), ('0101', '2')]
+ n=8, GF(2)^6, blocks = top bits: no valid actor set covers every link
+ n=8, GF(2)^6, blocks = top bits in Gray order: no valid actor set covers every link
+ n=8, GF(2)^6, blocks = low bits: no valid actor set covers every link
+ n=16, GF(2)^8, blocks = top bits: no valid actor set covers every link
+ n=16, GF(2)^8, blocks = top bits in Gray order: no valid actor set covers every link
+ n=16, GF(2)^8, blocks = low bits: no valid actor set covers every link
