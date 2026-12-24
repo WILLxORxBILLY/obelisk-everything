@@ -518,6 +518,25 @@ quarter turn is the record with the sign reading. The angular quarter turn is th
 with time order, polar part. The entropy accounts of both are the same identity
 (d^2 + V + U = 1), and point 4 says how the time-order account divides between them.
 
+### 7f. Additions from a second run (`cylinder_two_mirror.py`)
+
+A second, independent run reached the same result as 7e. What it adds:
+
+- **The law holds for any self-adjoint operator, not only a mirror.** For any record P
+  and any self-adjoint W: P W - W P = sigma · (Z X) on every active plane, with Z X a
+  quarter turn. If W is a mirror, J W = cos a + sin a · (Z X) with sin a = sigma. So the
+  quarter turn is the direction of the commutator, and the Beal angle is how far a
+  mirror turns along it. Checked on 200 random records with random W and 200 with random
+  sign readings (error below 1e-13).
+- **F18 turns lose nothing.** An F18 turn acting on the cases is an involution, so the
+  "moved to time 1" part of 7e point 4 is exactly zero: all 16 turns on two pairs give
+  (P W P)^2 + C C* = P with error 0. The Beal frame is the reversible case of the
+  cylinder's identity.
+- **Two more facts that a sign reading cannot match.** Only 36 to 50 percent of the
+  tick's crossing stays inside one unordered site (n = 2 to 6); a sign reading keeps all
+  of it inside. And the n visible directions outside the active planes are not the n
+  diagonal sites (cosines 1.00, 0.69, 0.56 at n = 3).
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
@@ -530,8 +549,10 @@ with time order, polar part. The entropy accounts of both are the same identity
 5. Exact attainment for all m, as a proof (section 3).
 6. Crossover at nine for all m, as a proof (section 4).
 7. Same-length rational minimum: 9 <= N(8) <= 12, and n_Q(k) = k+1 in general (B15).
-8. Does the start force minimum predictive memory and persistence, or are they separate
+8. Cylinder and F18: is there an Obelisk record on the cylinder under which the time-
+   swap mirror of 7e is an F18 turn? (the one-level-up join is proved; this is not)
+9. Does the start force minimum predictive memory and persistence, or are they separate
    conditions (B14, the record's own open question at 10:02 AM)?
-9. Lean: none of the written proofs of the record or of this folder was machine-checked.
+10. Lean: none of the written proofs of the record or of this folder was machine-checked.
    The Lean sources of the Beal session are not in this collection. The parity argument
    is a classical kind of argument; I did not check the literature for the statement.

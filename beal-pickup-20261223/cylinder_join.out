@@ -1,65 +1,44 @@
-== 1. Two-mirror law, general
- 200 random records and random self-adjoint W: (ZX)^2 = -I, [P,W] = sigma * ZX, ZX = the sign pattern: largest error 6.4e-15
- 200 random records with a sign reading: J T = cos a + sin a * (ZX) on each plane, and the strengths are sqrt(1 - m_r^2): largest error 8.6e-14
-
-== n = 2: cylinder, 4 sites
- pi_ik = (2i+1)/n^3: True;  W stochastic and >= 0: True;  W self-adjoint (1/pi metric): True;  R a projection: True
- active planes 1 (= n(n-1)/2 = 1); (ZX)^2 = -I error 1.3e-15; [R,W] = sigma * ZX error 5.6e-17
- crossing strengths of the generator (4 x those of one tick): [0.816497]
- orientation reading sign(i-k): strengths sqrt((2i+1)(2k+1))/(i+k+1) = [0.866025]
- ratio, sorted against sorted: [0.942809]  (a common scale would make these equal)
- share of the tick's crossing that stays inside one fibre: 0.500000  (a sign reading keeps all of it inside)
- the n visible directions off the active span, against the n diagonal sites: cosines [1.0, 0.707107]
- time reversal of two-step histories is a reflection: True; its compression to functions of the first site equals the tick: True
-
-== n = 3: cylinder, 9 sites
- pi_ik = (2i+1)/n^3: True;  W stochastic and >= 0: True;  W self-adjoint (1/pi metric): True;  R a projection: True
- active planes 3 (= n(n-1)/2 = 3); (ZX)^2 = -I error 1.8e-15; [R,W] = sigma * ZX error 1.1e-16
- crossing strengths of the generator (4 x those of one tick): [0.748333, 0.565594, 0.27944]
- orientation reading sign(i-k): strengths sqrt((2i+1)(2k+1))/(i+k+1) = [0.968246, 0.866025, 0.745356]
- ratio, sorted against sorted: [0.772875, 0.653092, 0.374908]  (a common scale would make these equal)
- share of the tick's crossing that stays inside one fibre: 0.414281  (a sign reading keeps all of it inside)
- the n visible directions off the active span, against the n diagonal sites: cosines [1.0, 0.69386, 0.558497]
- time reversal of two-step histories is a reflection: True; its compression to functions of the first site equals the tick: True
-
-== n = 4: cylinder, 16 sites
- pi_ik = (2i+1)/n^3: True;  W stochastic and >= 0: True;  W self-adjoint (1/pi metric): True;  R a projection: True
- active planes 6 (= n(n-1)/2 = 6); (ZX)^2 = -I error 2.8e-15; [R,W] = sigma * ZX error 1.7e-16
- crossing strengths of the generator (4 x those of one tick): [0.748025, 0.532095, 0.506033, 0.269275, 0.204493, 0.151292]
- orientation reading sign(i-k): strengths sqrt((2i+1)(2k+1))/(i+k+1) = [0.986013, 0.968246, 0.916515, 0.866025, 0.745356, 0.661438]
- ratio, sorted against sorted: [0.758636, 0.549545, 0.552128, 0.310932, 0.274356, 0.228733]  (a common scale would make these equal)
- share of the tick's crossing that stays inside one fibre: 0.387144  (a sign reading keeps all of it inside)
- the n visible directions off the active span, against the n diagonal sites: cosines [1.0, 0.693801, 0.575009, 0.448354]
- time reversal of two-step histories is a reflection: True; its compression to functions of the first site equals the tick: True
-
-== n = 5: cylinder, 25 sites
- pi_ik = (2i+1)/n^3: True;  W stochastic and >= 0: True;  W self-adjoint (1/pi metric): True;  R a projection: True
- active planes 10 (= n(n-1)/2 = 10); (ZX)^2 = -I error 2.9e-15; [R,W] = sigma * ZX error 5.9e-16
- crossing strengths of the generator (4 x those of one tick): [0.748001, 0.53215, 0.487535, 0.453139, 0.271546, 0.214691, 0.196547, 0.145809, 0.117822, 0.092235]
- orientation reading sign(i-k): strengths sqrt((2i+1)(2k+1))/(i+k+1) = [0.992157, 0.986013, 0.968246, 0.958315, 0.916515, 0.866025, 0.866025, 0.745356, 0.661438, 0.6]
- ratio, sorted against sorted: [0.753914, 0.539699, 0.503524, 0.47285, 0.296281, 0.247904, 0.226953, 0.195624, 0.178129, 0.153725]  (a common scale would make these equal)
- share of the tick's crossing that stays inside one fibre: 0.373070  (a sign reading keeps all of it inside)
- the n visible directions off the active span, against the n diagonal sites: cosines [1.0, 0.699995, 0.573423, 0.47502, 0.380296]
- time reversal of two-step histories is a reflection: True; its compression to functions of the first site equals the tick: True
-
-== n = 6: cylinder, 36 sites
- pi_ik = (2i+1)/n^3: True;  W stochastic and >= 0: True;  W self-adjoint (1/pi metric): True;  R a projection: True
- active planes 15 (= n(n-1)/2 = 15); (ZX)^2 = -I error 5.8e-15; [R,W] = sigma * ZX error 1.8e-16
- crossing strengths of the generator (4 x those of one tick): [0.748001, 0.532106, 0.487551, 0.440165, 0.415916, 0.271485, 0.218234, 0.204159, 0.185379, 0.152798, 0.131673, 0.110305, 0.095631, 0.074628, 0.061216]
- orientation reading sign(i-k): strengths sqrt((2i+1)(2k+1))/(i+k+1) = [0.994987, 0.992157, 0.986013, 0.974996, 0.968246, 0.958315, 0.927025, 0.916515, 0.866025, 0.866025, 0.820652, 0.745356, 0.661438, 0.6, 0.552771]
- ratio, sorted against sorted: [0.751769, 0.536313, 0.494467, 0.451454, 0.429557, 0.283295, 0.235414, 0.222756, 0.214057, 0.176436, 0.160449, 0.14799, 0.144581, 0.124381, 0.110743]  (a common scale would make these equal)
- share of the tick's crossing that stays inside one fibre: 0.363597  (a sign reading keeps all of it inside)
- the n visible directions off the active span, against the n diagonal sites: cosines [1.0, 0.707535, 0.567329, 0.491209, 0.398078, 0.337488]
- time reversal of two-step histories is a reflection: True; its compression to functions of the first site equals the tick: True
-
-== 5. The Beal triangle for a tick: four terms, with dissipation
- For a record R and a self-adjoint tick W, on the visible space:
-   R = (R W R)^2 + C C* + R (I - W^2) R,   C = R W K.
- For a reflection (a sign reading, or an F18 turn acting on the cases) W^2 = I and the last term is 0:
- that is the Beal triangle, cos^2 a + sin^2 a = 1 on each plane.
- n=2: identity error 5.6e-17; average over the non-constant visible directions: stays 0.0972, crosses to hidden 0.0208, dissipated 0.8819
- n=3: identity error 3.3e-16; average over the non-constant visible directions: stays 0.2074, crosses to hidden 0.0120, dissipated 0.7806
- n=4: identity error 1.1e-16; average over the non-constant visible directions: stays 0.2384, crosses to hidden 0.0086, dissipated 0.7531
- n=5: identity error 3.3e-16; average over the non-constant visible directions: stays 0.2506, crosses to hidden 0.0066, dissipated 0.7427
- n=6: identity error 2.2e-16; average over the non-constant visible directions: stays 0.2563, crosses to hidden 0.0054, dissipated 0.7384
- F18 turns on m = 2 pairs (all 16 actors), record = first member of each pair: W^2 = I and (PWP)^2 + CC* = P, largest error 0.0e+00
+n=2: hidden dimension 1; crossing C = R W K has rank 1 (injective on hidden: True); |J^2 + I| on the active span = 4.4e-16
+      two-time law is symmetric (detailed balance): 0.0e+00; the time swap S is a reflection: |S^2 - I| = 0.0e+00; |compression of S to time-0 functions - W| = 5.6e-17
+      Q = (I + S)/2 is the record 'forget which time came first': idempotent 0.0e+00, symmetric 0.0e+00
+      any sign reading on the two-time cases compresses to a diagonal operator (largest off-diagonal entry over 50 random readings: 0.0e+00); W is not diagonal
+      for visible f: unresolved variance of the time swap = |K W f|^2 (angular part) + 1 - |W f|^2 (one-tick loss): largest error 4.2e-16
+      exterior/interior sign: its crossing K T R has 1 singular values, equal to 2 sqrt(r_i r_j)/(r_i + r_j): True; it spans the hidden space: True
+      tick crossing values / tau: [0.8165]
+      sign-reading angles sin a:  [0.86603]
+      closest match of the tick's normalised crossing values by normalised sign-reading angles: max gap 0.0
+      angles of (record at time 0, time swap), from cos a = eigenvalues of R W R: [0.0, 76.1, 117.55] degrees
+      share of each unresolved variance that is the angular part |K W f|^2: from 0.0144 to 0.0769
+n=3: hidden dimension 3; crossing C = R W K has rank 3 (injective on hidden: True); |J^2 + I| on the active span = 1.0e-15
+      two-time law is symmetric (detailed balance): 0.0e+00; the time swap S is a reflection: |S^2 - I| = 0.0e+00; |compression of S to time-0 functions - W| = 1.1e-16
+      Q = (I + S)/2 is the record 'forget which time came first': idempotent 0.0e+00, symmetric 0.0e+00
+      any sign reading on the two-time cases compresses to a diagonal operator (largest off-diagonal entry over 50 random readings: 0.0e+00); W is not diagonal
+      for visible f: unresolved variance of the time swap = |K W f|^2 (angular part) + 1 - |W f|^2 (one-tick loss): largest error 4.4e-16
+      exterior/interior sign: its crossing K T R has 3 singular values, equal to 2 sqrt(r_i r_j)/(r_i + r_j): True; it spans the hidden space: True
+      tick crossing values / tau: [0.27944, 0.56559, 0.74833]
+      sign-reading angles sin a:  [0.74536, 0.86603, 0.96825]
+      closest match of the tick's normalised crossing values by normalised sign-reading angles: max gap 0.3964
+      angles of (record at time 0, time swap), from cos a = eigenvalues of R W R: [0.0, 44.88, 63.94, 76.79, 94.28, 122.21] degrees
+      share of each unresolved variance that is the angular part |K W f|^2: from 0.0065 to 0.0396
+n=4: hidden dimension 6; crossing C = R W K has rank 6 (injective on hidden: True); |J^2 + I| on the active span = 1.1e-15
+      two-time law is symmetric (detailed balance): 0.0e+00; the time swap S is a reflection: |S^2 - I| = 0.0e+00; |compression of S to time-0 functions - W| = 1.1e-16
+      Q = (I + S)/2 is the record 'forget which time came first': idempotent 0.0e+00, symmetric 0.0e+00
+      any sign reading on the two-time cases compresses to a diagonal operator (largest off-diagonal entry over 50 random readings: 0.0e+00); W is not diagonal
+      for visible f: unresolved variance of the time swap = |K W f|^2 (angular part) + 1 - |W f|^2 (one-tick loss): largest error 4.4e-16
+      exterior/interior sign: its crossing K T R has 6 singular values, equal to 2 sqrt(r_i r_j)/(r_i + r_j): True; it spans the hidden space: True
+      tick crossing values / tau: [0.15129, 0.20449, 0.26927, 0.50603, 0.53209, 0.74803]
+      sign-reading angles sin a:  [0.66144, 0.74536, 0.86603, 0.91652, 0.96825, 0.98601]
+      closest match of the tick's normalised crossing values by normalised sign-reading angles: max gap 0.4686
+      angles of (record at time 0, time swap), from cos a = eigenvalues of R W R: [0.0, 34.1, 48.05, 61.11, 73.14, 82.14, 90.49, 93.44, 112.85, 136.25] degrees
+      share of each unresolved variance that is the angular part |K W f|^2: from 0.0031 to 0.0326
+n=5: hidden dimension 10; crossing C = R W K has rank 10 (injective on hidden: True); |J^2 + I| on the active span = 2.2e-15
+      two-time law is symmetric (detailed balance): 3.5e-18; the time swap S is a reflection: |S^2 - I| = 0.0e+00; |compression of S to time-0 functions - W| = 5.6e-17
+      Q = (I + S)/2 is the record 'forget which time came first': idempotent 0.0e+00, symmetric 0.0e+00
+      any sign reading on the two-time cases compresses to a diagonal operator (largest off-diagonal entry over 50 random readings: 0.0e+00); W is not diagonal
+      for visible f: unresolved variance of the time swap = |K W f|^2 (angular part) + 1 - |W f|^2 (one-tick loss): largest error 2.2e-16
+      exterior/interior sign: its crossing K T R has 10 singular values, equal to 2 sqrt(r_i r_j)/(r_i + r_j): True; it spans the hidden space: True
+      tick crossing values / tau: [0.09224, 0.11782, 0.14581, 0.19655, 0.21469, 0.27155, 0.45314, 0.48754, 0.53215, 0.748]
+      sign-reading angles sin a:  [0.6, 0.66144, 0.74536, 0.86603, 0.86603, 0.91652, 0.95831, 0.96825, 0.98601, 0.99216]
+      closest match of the tick's normalised crossing values by normalised sign-reading angles: max gap None
+      angles of (record at time 0, time swap), from cos a = eigenvalues of R W R: [0.0, 27.44, 38.48, 50.04, 59.29, 70.28, 73.2, 77.91, 84.81, 90.54, 92.86, 105.47, 109.36, 125.28, 144.86] degrees
+      share of each unresolved variance that is the angular part |K W f|^2: from 0.0017 to 0.0260
