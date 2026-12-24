@@ -303,6 +303,13 @@ Q=[
 (296, 'witness', 'The fired bit is a port.', 'Conversely this Boolean is itself an admissible port.', '3-studies/exchange-and-witnesses/port-holonomy-3e80/Proof.md', 'date unknown (sealed archive by 2026-12-21 00:39 UTC)'),
 (297, 'witness', 'A port may discard it.', 'A particular port may discard the bit.', '3-studies/exchange-and-witnesses/port-holonomy-3e80/Proof.md', 'date unknown (sealed archive by 2026-12-21 00:39 UTC)'),
 (298, 'witness', 'A crossing can be undone, the transcript kept.', 'If the observation model permits those replies, a probe can change a preparation, expose a hidden relation and restore the preparation without erasing the transcript.', '1-obl-language/20261222-repo-obelisk-obl-foundations/obl-reconciliation-20261220/Blueprint.md', '2026-12-20 (folder date)'),
+(299, 'witness', 'F1: items are their relationships.', 'Items have no required internal representation; they may be specified entirely by their relationships.', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F1/text.md', 'by 2026-12-18'),
+(300, 'witness', 'F20: a trace records enacted interactions.', 'A trace is an ordered collection of enacted interactions', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F20/text.md', 'by 2026-12-18'),
+(301, 'witness', 'F20: traces concatenate.', 'Traces form the free monoid over admitted actions (concatenation, identity ε).', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F20/text.md', 'by 2026-12-18'),
+(302, 'witness', 'F20: which actions may extend a trace is A1.', 'actions may extend h (execution law A1, presumably `𝒜` as a function of h)', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F20/text.md', 'by 2026-12-18'),
+(303, 'witness', 'F13: in the pure fragment only cost and trace differ.', 'In the pure fragment no observable distinguishes `a` from `[[a,b],b]` except cost and trace.', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F13/text.md', 'by 2026-12-18'),
+(304, 'witness', 'Multiplicity: the remaining premise.', 'The remaining premise is whether each occurrence must contribute separately.', '3-studies/otherness/Otherness-Actuality/Multiplicity/README.md', 'date unknown (Otherness-Actuality study)'),
+(305, 'witness', 'Multiplicity: repeats may be ignored.', 'Without a reason to exclude projection onto represented charges, the algebra admits a repetition-insensitive model.', '3-studies/otherness/Otherness-Actuality/Multiplicity/README.md', 'date unknown (Otherness-Actuality study)'),
 ]
 ws=lambda t: re.sub(r'\s+',' ',t).strip()
 out=open('deep-pass-20261222/claims/WRITE-UP.jsonl','w')

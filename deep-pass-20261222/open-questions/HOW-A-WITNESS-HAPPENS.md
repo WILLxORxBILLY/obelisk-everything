@@ -38,3 +38,24 @@ The kept bit is a new distinction (fired or not), and the port study says it is 
 
 - One turn at a time, in the binary alternating space of V6.
 - The record step (iii) is supplied, not derived. The port result is from a different model with its own two assumptions.
+
+## Test: do kept witnesses count as new items? (Dec 24)
+
+Check: `../tools/witness_item_check.py` (log beside it), exhaustive at N = 4 and 16. Quotes Q299 to Q305.
+
+An item is fixed by its relationships: "Items have no required internal representation; they may be specified entirely by their relationships." (Q299). So a kept witness, as an item, is what it shows each probe: the change in that probe's reading.
+
+**Result: no, on the side of meaning.**
+- A kept witness shows every probe exactly what its actor shows. If the turn did not fire, it shows nothing. In formula: B(p, x) + B(p, T_a x) = m·B(p, a). Checked for every a, x, p. So as an item, the witness of a turn by a is a copy of a, or zero.
+- Closing the items under witnesses, three rounds, adds no new item (4 and 16 profiles stay 4 and 16) and no new positive comparison (3 and 60 stay 3 and 60).
+- The fired bit is fixed by the actor and the before-state (it is B(a, x)). It is new only against the final state.
+- The register combines profiles by XOR, and "Self-cancelling: `other(p,p)` is the constant-0 query." So two witnesses of the same actor combine to nothing; only their parity survives.
+- F22 merges traces into states by identical futures. In the turn system with one fixed probe as the view, 3,616 traces of length up to 3 fall into 15 states at N = 16. The merged record does not grow.
+
+**Result: yes, on the side of traces.** "A trace is an ordered collection of enacted interactions" (Q300), and "Traces form the free monoid over admitted actions (concatenation, identity ε)." (Q301). Concatenation does not cancel: the trace "a then a" is not the empty trace. Raw traces grow without bound (15, 225, 3,375 at N = 16), while their witnesses' profiles stay among the same 16.
+
+**So the Multiplicity premise is answered two ways in the register (my reading).** The study's open point is "The remaining premise is whether each occurrence must contribute separately." (Q304), and "Without a reason to exclude projection onto represented charges, the algebra admits a repetition-insensitive model." (Q305). On the trace side, F20 already makes each occurrence count separately. On the profile side, D2's self-cancelling makes repeats cancel. Witnesses are new only on the trace side.
+
+**What this means for continuation.** Under the adopted reading, witnessing alone does not force more steps: everything comparison can see (profiles, F21 queries, F22 states) stays finite. The growing thing is the raw trace, and comparison does not see it in the pure fragment: "In the pure fragment no observable distinguishes `a` from `[[a,b],b]` except cost and trace." (Q303). F13 says when it starts to matter: "The distinction becomes operational only once 𝒜 includes interactions that consume, disclose or alter permissions (A1)." (Q288). And F20 says what A1 decides: which "actions may extend h (execution law A1, presumably `𝒜` as a function of h)" (Q302).
+
+**My position.** Continuation cannot come from the witness itself. It has to come from A1: interactions whose admission depends on the trace (what has been consumed, disclosed or permitted). Then the growing trace bears on what can happen next, and comparison sees it through what is admitted. This is the place the register itself names, and it is the next thing to test.

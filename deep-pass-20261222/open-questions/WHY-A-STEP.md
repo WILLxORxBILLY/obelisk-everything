@@ -62,4 +62,4 @@ What it gives now, with the checks above:
 Where continuation now sits (my reading, not yet checked):
 - In a fixed finite space this forces a finite set of performances, and then nothing more. Performing x against y gives x + y, which is already in the space.
 - More steps are forced only if performing adds new items. F21 says a performed trace becomes one: "The trace now defines a query." (Q289). If each performed comparison adds its trace as a new item, and the new items keep positive comparisons with old ones in the same symmetry family, the adopted reading forces those comparisons too, and so on without end.
-- So the open point is now narrow: do the traces F21 makes count as new items of the same comparison space, with positive comparisons in the one family that is already performed? That is the next thing to test.
+- So the open point is now narrow: do the traces F21 makes count as new items of the same comparison space, with positive comparisons in the one family that is already performed? Tested in `HOW-A-WITNESS-HAPPENS.md`: no on the side of meaning; only raw traces grow; continuation must come from A1.

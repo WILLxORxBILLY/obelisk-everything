@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 38, 2026-12-24. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 39, 2026-12-24. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
 0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28, 02:52 and 03:49 UTC and ten more from 18:19 to 21:15 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 21, 00:40 to about 13:49 UTC (9:40 PM to 10:49 AM phone time). They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
@@ -218,6 +218,8 @@ F2's one existential condition, "At least one distinction exists" (Q275), holds 
 ## How a witness happens (Dec 24)
 
 F15 already calls a separating pair a witness (Q290). From the turn T_a(x) = x + B(a,x)·a (F18), two identities follow from bilinearity and self-silence; I checked both exhaustively (`tools/witness_check.py`) and did not find them stated in the collection. First, B(T_a x, x) = B(a, x): the turned target is other to its former self by exactly the comparison bit. Second, a probe p sees the change by B(a,x)·B(p,a): the viewer must be other to the actor. Because the turn undoes itself (Q293), a final state cannot tell "fired" from "frozen": both end at y exactly when B(a,y) = 1, half of all states. So a witness is the turn plus one bit kept outside the reversible state; with it, every history is told apart. That is the record step F18 says is still missing (Q291, Q292). My reading: under the adopted F2, the first witness is also the first irreversible record, and occurrence and memory start together. Details: `open-questions/HOW-A-WITNESS-HAPPENS.md`.
+
+**Do kept witnesses count as new items? No, on the side of meaning.** An item is its relationships (Q299), and a kept witness shows every probe exactly what its actor shows, or nothing if the turn did not fire: as an item it is a copy of its actor (checked, `tools/witness_item_check.py`). Repeats cancel under XOR, and F22 merges 3,616 traces into 15 states at N = 16. Only raw traces grow: "A trace is an ordered collection of enacted interactions" (Q300), combined by concatenation, which does not cancel (Q301). So the Multiplicity premise, "whether each occurrence must contribute separately" (Q304), is yes on the trace side and no on the profile side. My position: continuation cannot come from the witness itself; it must come from A1, interactions whose admission depends on the trace, which is where the register itself puts it (Q288, Q302).
 
 ## The "supplied" items, searched (Dec 24)
 
@@ -599,6 +601,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
+
+**Version 39.** Adds the test of whether kept witnesses are new items: no on the side of meaning (a witness is a copy of its actor), yes only as raw trace; continuation must come from A1 (Q299 to Q305).
 
 **Version 38.** Adds "How a witness happens": the turned target is other to its former self exactly by the comparison; the state cannot hold the witness; one kept bit can; checked (Q290 to Q298).
 
@@ -1178,6 +1182,13 @@ The full quotes are in `claims/WRITE-UP.jsonl`. Files that start with `drive:` a
 | Q296 | date unknown (sealed archive by 2026-12-21 00:39 UTC) | `3-studies/exchange-and-witnesses/port-holonomy-3e80/Proof.md` | 20 |
 | Q297 | date unknown (sealed archive by 2026-12-21 00:39 UTC) | `3-studies/exchange-and-witnesses/port-holonomy-3e80/Proof.md` | 20 |
 | Q298 | 2026-12-20 (folder date) | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-reconciliation-20261220/Blueprint.md` | 153 |
+| Q299 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F1/text.md` | 3 |
+| Q300 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F20/text.md` | 2 |
+| Q301 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F20/text.md` | 4 |
+| Q302 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F20/text.md` | 8 |
+| Q303 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F13/text.md` | 26 |
+| Q304 | date unknown (Otherness-Actuality study) | `3-studies/otherness/Otherness-Actuality/Multiplicity/README.md` | 24 |
+| Q305 | date unknown (Otherness-Actuality study) | `3-studies/otherness/Otherness-Actuality/Multiplicity/README.md` | 24 |
 
 ### Findings used above
 
