@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 35, 2026-12-24. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 36, 2026-12-24. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
 0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28, 02:52 and 03:49 UTC and ten more from 18:19 to 21:15 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 21, 00:40 to about 13:49 UTC (9:40 PM to 10:49 AM phone time). They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
@@ -206,6 +206,12 @@ Versions 31 to 34 claimed that one premise, "an expression continues as itself",
 - **The weights do not follow from the premise.** The theorem assumes "Let F be a normalized, splitting, strictly positive real weight on binary return words. Form disjoint pairs from the stated origin, delete AA and BB, and send AB to A and BA to B." (Q267), plus reproduction in every window and finite rank, which F22 does not supply: "A finite number of cells at each instant and unbounded rank coexist." (Q268). The pairing is done by a supplied reader (Q256), not by port updates. The 0011 law from round 1 fails the theorem's own test: at three pairs it emits 010 and 101, words it gives weight 0 (checked). The port-memory line (Q257) is from a different model, under "These are explicit operational assumptions." (Q271).
 
 What survives: in Beal's model, with a two-reading record, the quarter turn is the one rule with both readings recurring in runs of at least two. The 29-class counts are confirmed. The fair law reproduces itself under the pair reader, and the five other laws tried do not. Which step occurs, and why, stays open. Details: `open-questions/ONE-PREMISE.md`.
+
+## Why a step happens at all (Dec 24)
+
+Nothing static forces a step: "Even a unique allowed act can be left unperformed." (Q278). The register made that so. D1: "A query is something that can cause a computation relative to an argument." (Q273). It asked "is a query's meaning its outcome (extensional) or its outcome plus the computation that produced it (intensional)?" (Q274), and F13 answered "Both, separated: a query's _profile_ is its meaning; its _derivation_ is its trace." (Q276), with "Separate occurrence, extensional value, trace and construction." (Q277). So "A prefilled table can have exactly the same entries as a returned table." (Q287).
+
+F2's one existential condition, "At least one distinction exists" (Q275), holds in the frozen world when read statically. Read as performed (a distinction has been witnessed), it fails there and only there; with the comparison symmetries every positive comparison is then performed, one orbit (checked, `tools/step_check.py`; Q284). My position: that reading is the smallest change that makes a step happen. It adds no reader, measure, record size or duty, but it is a decision, not a derivation, and it says nothing about a next step. Details and the other routes: `open-questions/WHY-A-STEP.md`.
 
 ## The "supplied" items, searched (Dec 24)
 
@@ -587,6 +593,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
+
+**Version 36.** Adds "Why a step happens at all": the frozen countermodels follow from F13's choice to keep occurrence apart from meaning; reading F2's witnessed positivity as performed is the smallest change that makes a step happen, and with symmetry every positive comparison occurs; checked (Q273 to Q288).
 
 **Version 35.** After Billy asked me to read everything back, three independent checkers audited my Dec 23 to 24 additions and found 77 problems (`audit-20261224/`). This version fixes them. The one-premise chain of versions 31 to 34 is withdrawn: its premise was my relabel, the record size did the work, and the weights do not follow. "Following the math" is rewritten to mark what is supplied (signs, measure, carrier) and to drop joins and wrong math. The Dec 23 parts are corrected on the 121 gaps, the Beal record (cut off, not stopped), the one free bit, signs, and the quote check (Q258 to Q272).
 
@@ -1134,6 +1142,22 @@ The full quotes are in `claims/WRITE-UP.jsonl`. Files that start with `drive:` a
 | Q270 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/memory-and-records/endogenous-285a9/Bridges.md` | 38 |
 | Q271 | date unknown (sealed archive by 2026-12-21 00:39 UTC) | `3-studies/exchange-and-witnesses/port-holonomy-3e80/Proof.md` | 18 |
 | Q272 | overnight Dec 20 to 21 (date as filed) | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Codex-midnight-to-morning-breakthrough-chain.md` | 29 |
+| Q273 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D1/text.md` | 3 |
+| Q274 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D1/text.md` | 18 |
+| Q275 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F2/text.md` | 9 |
+| Q276 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F13/text.md` | 16 |
+| Q277 | 2026-12-20 (folder date) | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-implementation-edition/Decisions.md` | 190 |
+| Q278 | 2026-12-20 (folder date) | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-reconciliation-20261220/Blueprint.md` | 141 |
+| Q279 | 2026-12-20 (folder date) | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-settlement-20261220/authority/Authority.md` | 78 |
+| Q280 | date unknown (Otherness-Actuality study; a sibling file is dated 17 December 2026) | `3-studies/otherness/Otherness-Actuality/Instantiation.md` | 51 |
+| Q281 | date unknown (Otherness-Actuality study; a sibling file is dated 17 December 2026) | `3-studies/otherness/Otherness-Actuality/Instantiation.md` | 34 |
+| Q282 | date unknown (Otherness-Actuality study; a sibling file is dated 17 December 2026) | `3-studies/otherness/Otherness-Actuality/README.md` | 29 |
+| Q283 | date unknown (Otherness-Actuality study; a sibling file is dated 17 December 2026) | `3-studies/otherness/Otherness-Actuality/README.md` | 31 |
+| Q284 | date unknown (Otherness-Actuality study; a sibling file is dated 17 December 2026) | `3-studies/otherness/Otherness-Actuality/README.md` | 29 |
+| Q285 | date unknown (Otherness-Actuality study; a sibling file is dated 17 December 2026) | `3-studies/otherness/Otherness-Actuality/Distinguishing.md` | 3 |
+| Q286 | date unknown (Otherness-Actuality study; a sibling file is dated 17 December 2026) | `3-studies/otherness/Otherness-Actuality/Distinguishing.md` | 36 |
+| Q287 | date unknown (Otherness-Actuality study; a sibling file is dated 17 December 2026) | `3-studies/otherness/Otherness-Actuality/Distinguishing.md` | 36 |
+| Q288 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F13/text.md` | 26 |
 
 ### Findings used above
 
