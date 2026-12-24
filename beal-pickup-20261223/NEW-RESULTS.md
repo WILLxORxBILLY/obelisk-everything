@@ -634,6 +634,50 @@ quarter turn needs 4 predictive states, its only rival 6.
 **What it does not change.** Persistence (each value holds at least two readings) is still
 supplied. Without it the cheapest motion is a single turn, which reads 01.
 
+### 8b. Persistence derived (`persistence.py`)
+
+Persistence (every run of the reading lasts at least two steps) was the one supplied premise
+left in section 8. It follows at the least cost from two weak conditions that the frame
+already has:
+
+- **balanced:** over a cycle the reading has no preferred value (the bias d = 0 of 7a);
+- **not forced:** the current reading does not determine the next one. In F15 terms, the
+  record "this reading" does not cover the query "next reading" (U > 0 in 7a), so each
+  step adds a distinction.
+
+**Theorem (proved by exhaustion over all 21 word types; valid in every dimension).**
+- With one or two turns, no reading is both balanced and not forced. One turn gives 01
+  (balanced, but forced: the next reading is always the flip). A positive pair gives 001
+  (not forced, but biased).
+- With three turns, balanced and not forced leaves exactly two readings, 0011 and 000111,
+  and **both are persistent**. Persistence is not assumed; it comes out.
+- Then section 8 applies: actors in one connected piece give 0011, the quarter turn;
+  a positive pair plus a silent actor gives 000111.
+
+In the entropy frame (record = current reading, query = next reading):
+
+| reading | bias | unresolved U | H(next given current) | turn per step |
+|---|---|---|---|---|
+| 0011 | 0 | 1 | 1 bit | 90 degrees |
+| 000111 | 0 | 8/9 | 0.918 bit | 70.5 and 109.5 degrees |
+| 01 (one turn) | 0 | 0 | 0 | 0 and 180 degrees |
+| 001 (positive pair) | 1/3 | 2/3 | 0.667 bit | 0 and 90 degrees |
+
+So the connected cheapest motion is the quarter turn in both senses at once: the orbit
+0011, and a turn of exactly 90 degrees per step in the sense of 7b (the current reading
+gives no information about the next).
+
+**The full chain, with nothing supplied from outside the frame:**
+least enacted F18 turns + a balanced reading + a reading that is not forced + actors that
+all interact => the quarter turn 0011, T(a, b) = (b, 1 + a), with 4 predictive states.
+B14's two supplied premises (least predictive memory; persistence) are both replaced.
+
+**Limits.** It is a least-cost statement. Balance and non-forcing alone do not give
+persistence: 001011 (period 6) is balanced and not forced and has a run of length 1. The
+four conditions are native to the frame, but they are still choices: "least turns" is a
+selection principle, and "balanced" excludes the cheaper biased motion 001. Whether the start
+forces those two is the next layer of the same question.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
@@ -648,8 +692,9 @@ supplied. Without it the cheapest motion is a single turn, which reads 01.
 7. Same-length rational minimum: 9 <= N(8) <= 12, and n_Q(k) = k+1 in general (B15).
 8. Cylinder and F18: done for n = 2 and n = 4 (7g). Open: the 8-step path with blocks
    that are not cosets, and any n = 2^k >= 8.
-9. Does the start force persistence? Least memory is replaced by least turns plus one
-   connected piece of comparisons (section 8); persistence itself is still supplied.
+9. B14's premises: least memory and persistence are both replaced (sections 8, 8b) by
+   least turns, balance, non-forcing and connected actors. Open: does the start force
+   least turns and balance?
 10. Lean: none of the written proofs of the record or of this folder was machine-checked.
    The Lean sources of the Beal session are not in this collection. The parity argument
    is a classical kind of argument; I did not check the literature for the statement.

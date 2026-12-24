@@ -1,0 +1,36 @@
+== every non-constant reading of every word type, with (balanced, not forced, persistent)
+ 1 turn(s), comparisons [], relations none: 01 B
+ 2 turn(s), comparisons [0], relations none: 01 B
+ 2 turn(s), comparisons [1], relations none: 001 U, 011 U
+ 3 turn(s), comparisons [0, 0, 0], relations none: 01 B
+ 3 turn(s), comparisons [0, 0, 0], relations [3]: 01 B
+ 3 turn(s), comparisons [0, 0, 0], relations [3, 5, 6]: 01 B
+ 3 turn(s), comparisons [0, 0, 0], relations [5]: 01 B
+ 3 turn(s), comparisons [0, 0, 0], relations [6]: 01 B
+ 3 turn(s), comparisons [0, 0, 0], relations [7]: 01 B
+ 3 turn(s), comparisons [0, 0, 1], relations none: 01 B, 001 U, 011 U, 000111 B U P
+ 3 turn(s), comparisons [0, 1, 0], relations none: 01 B, 001 U, 011 U, 000111 B U P
+ 3 turn(s), comparisons [0, 1, 1], relations none: 01 B, 0001 U, 0011 B U P, 0111 U
+ 3 turn(s), comparisons [0, 1, 1], relations [3]: 01 B
+ 3 turn(s), comparisons [1, 0, 0], relations none: 01 B, 001 U, 011 U, 000111 B U P
+ 3 turn(s), comparisons [1, 0, 1], relations none: 01 B, 0001 U, 0011 B U P, 0111 U
+ 3 turn(s), comparisons [1, 0, 1], relations [5]: 01 B
+ 3 turn(s), comparisons [1, 1, 0], relations none: 01 B, 0001 U, 0011 B U P, 0111 U
+ 3 turn(s), comparisons [1, 1, 0], relations [6]: 01 B
+ 3 turn(s), comparisons [1, 1, 1], relations none: 01 B, 0001 U, 0011 B U P, 0111 U
+ 3 turn(s), comparisons [1, 1, 1], relations [7]: 01 B
+ (B = balanced, U = not forced, P = persistent)
+
+== what 'balanced and not forced' leaves, by cost
+ 1 turn(s): nothing
+ 2 turn(s): nothing
+ 3 turn(s): ['0011', '000111']; all persistent: True
+
+== the general fact: which balanced, unforced periodic patterns are not persistent?
+ shortest periods with a balanced, unforced pattern that has a run of length 1: {6: ['001011', '001101', '001101', '001011'], 8: ['00010111', '00011011', '00011101', '00100111'], 10: ['0000101111', '0000110111', '0000111011', '0000111101'], 12: ['000001011111', '000001101111', '000001110111', '000001111011']}
+
+== the two survivors in the entropy frame (section 7a/7b): record = current reading, query = next reading
+ 0011: bias d = 0; unresolved U = 1; H(next | current) = 1.0000 bit; turn angle per step [90.0] degrees
+ 000111: bias d = 0; unresolved U = 8/9; H(next | current) = 0.9183 bit; turn angle per step [70.53, 109.47] degrees
+ 01: bias d = 0; unresolved U = 0; H(next | current) = 0.0000 bit; turn angle per step [0.0, 180.0] degrees
+ 001: bias d = 1/3; unresolved U = 2/3; H(next | current) = 0.6667 bit; turn angle per step [0.0, 90.0] degrees
