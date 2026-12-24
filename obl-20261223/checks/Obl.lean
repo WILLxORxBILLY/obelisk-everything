@@ -4,6 +4,7 @@ Nothing is imported from the collection. Only Lean's own library is used.
 Check it with:  lean Obl.lean
 -/
 namespace Obl
+set_option linter.unusedSimpArgs false
 
 /-! ## 1. Queries: input, other, change -/
 
@@ -866,6 +867,291 @@ theorem full_link_is_exclusive (f : Bool → Bool → Bool → Int)
   · simp [shared, hz true false c (by decide)]
   · have := hx false false c; simp [shared]; simpa using this
 
+/-! ## 17. One side against any number of others -/
+
+/-- One side has two answers. `L` lists, for every case of all the others together, the amount with
+answer 0 and the amount with answer 1. -/
+def S00 : List (Int × Int) → Int | [] => 0 | (a, _) :: L => a*a + S00 L
+def S11 : List (Int × Int) → Int | [] => 0 | (_, b) :: L => b*b + S11 L
+def S01 : List (Int × Int) → Int | [] => 0 | (a, b) :: L => a*b + S01 L
+/-- The square of the link of one case with each later case. -/
+def row (a b : Int) : List (Int × Int) → Int | [] => 0 | (c, d) :: L => (a*d-b*c)*(a*d-b*c) + row a b L
+def links : List (Int × Int) → Int | [] => 0 | (a, b) :: L => row a b L + links L
+
+theorem row_sum (a b : Int) : ∀ L, row a b L = a*a*S11 L - 2*(a*b)*S01 L + b*b*S00 L
+  | [] => by simp [row, S00, S11, S01]
+  | (c, d) :: L => by simp only [row, S00, S11, S01, row_sum a b L]; grind
+/-- **The gap of one side is the sum of its squared links with all the rest,** for any number of others. -/
+theorem gap_is_links : ∀ L, S00 L * S11 L - S01 L * S01 L = links L
+  | [] => by simp [links, S00, S11, S01]
+  | (a, b) :: L => by
+    have ih := gap_is_links L
+    simp only [links, S00, S11, S01, row_sum]; grind
+theorem row_nonneg (a b : Int) : ∀ L, 0 ≤ row a b L
+  | [] => by simp [row]
+  | (c, d) :: L => by have := sq_nonneg (a*d-b*c); have := row_nonneg a b L; simp only [row]; omega
+theorem links_nonneg : ∀ L, 0 ≤ links L
+  | [] => by simp [links]
+  | (a, b) :: L => by have := row_nonneg a b L; have := links_nonneg L; simp only [links]; omega
+theorem row_zero (a b : Int) : ∀ L, row a b L = 0 → ∀ p ∈ L, a*p.2 - b*p.1 = 0
+  | [], _ => by simp
+  | (c, d) :: L, h => by
+    have h1 := sq_nonneg (a*d-b*c); have h2 := row_nonneg a b L
+    simp only [row] at h
+    have e : (a*d-b*c)*(a*d-b*c) = 0 := by omega
+    have e2 : row a b L = 0 := by omega
+    intro p hp
+    rcases List.mem_cons.mp hp with rfl | hp
+    · rcases Int.mul_eq_zero.mp e with k | k <;> exact k
+    · exact row_zero a b L e2 p hp
+/-- **No gap, no link with anyone.** -/
+theorem closed_is_unlinked : ∀ L, S00 L * S11 L - S01 L * S01 L = 0 →
+    ∀ p ∈ L, ∀ q ∈ L, p.1*q.2 - p.2*q.1 = 0 := by
+  intro L h; rw [gap_is_links] at h
+  induction L with
+  | nil => intro p hp; cases hp
+  | cons x L ih =>
+    obtain ⟨a, b⟩ := x
+    have h1 := row_nonneg a b L; have h2 := links_nonneg L
+    simp only [links] at h
+    have r0 := row_zero a b L (by omega)
+    have l0 := ih (by omega)
+    intro p hp q hq
+    rcases List.mem_cons.mp hp with rfl | hp <;> rcases List.mem_cons.mp hq with rfl | hq
+    · simp only []; grind
+    · exact r0 q hq
+    · have := r0 p hp; grind
+    · exact l0 p hp q hq
+
+/-! ## 18. Three sides -/
+
+abbrev Three := Bool → Bool → Bool → Int
+/-- What is left of the other two when one side is at a given answer. -/
+def cut1 (f : Three) (a : Bool) : Two := fun b c => f a b c
+def cut2 (f : Three) (b : Bool) : Two := fun a c => f a b c
+def cut3 (f : Three) (c : Bool) : Two := fun a b => f a b c
+/-- The part of the link that needs both answers. -/
+def mix (g h : Two) : Int := g false false * h true true + h false false * g true true
+  - g false true * h true false - h false true * g true false
+def three (g h : Two) : Int := mix g h * mix g h - 4 * (link g * link h)
+def gapOf (g h : Two) : Int :=
+  let o := fun (x y : Two) => x false false * y false false + x false true * y false true
+    + x true false * y true false + x true true * y true true
+  o g g * o h h - o g h * o g h
+
+/-- **There is one three-way number.** It is the same from every side. -/
+theorem three_way (f : Three) :
+    three (cut1 f false) (cut1 f true) = three (cut2 f false) (cut2 f true) ∧
+    three (cut2 f false) (cut2 f true) = three (cut3 f false) (cut3 f true) := by
+  constructor <;> simp only [three, mix, link, cut1, cut2, cut3] <;> grind
+
+/-- How far two sides lean, together, on "both together": the link summed over the third side. -/
+def pair (g h : Two) : Int := link g + link h
+theorem pair_is_lean (g : Two) : lean_on (fun f => E1 (E2 f)) g = 2 * link g := by
+  simp [lean_on, E1, E2, X1, X2, Z1, Z2, link]; grind
+
+/-- **What one side has open is shared out exactly:** with the second, with the third, and with both
+at once. Nothing is left over. -/
+theorem shared_out (f : Three) :
+    gapOf (cut1 f false) (cut1 f true) =
+      pair (cut3 f false) (cut3 f true) * pair (cut3 f false) (cut3 f true) +
+      pair (cut2 f false) (cut2 f true) * pair (cut2 f false) (cut2 f true) +
+      three (cut1 f false) (cut1 f true) := by
+  simp only [gapOf, pair, three, mix, link, cut1, cut2, cut3]; grind
+
+/-- No side is more open than the other two together. -/
+theorem two_plus_two (f : Three) :
+    gapOf (cut3 f false) (cut3 f true) ≤ gapOf (cut1 f false) (cut1 f true) + gapOf (cut2 f false) (cut2 f true) := by
+  have e : gapOf (cut1 f false) (cut1 f true) + gapOf (cut2 f false) (cut2 f true) -
+      gapOf (cut3 f false) (cut3 f true) =
+      2*(link (cut3 f false) * link (cut3 f false)) + 2*(link (cut3 f true) * link (cut3 f true)) +
+      mix (cut3 f false) (cut3 f true) * mix (cut3 f false) (cut3 f true) := by
+    simp only [gapOf, mix, link, cut1, cut2, cut3]; grind
+  have := sq_nonneg (link (cut3 f false)); have := sq_nonneg (link (cut3 f true))
+  have := sq_nonneg (mix (cut3 f false) (cut3 f true)); omega
+
+/-- One side asks along the direction (u,v). This is what is left of the other two. -/
+def asked (u v : Int) (g h : Two) : Two := fun a b => u * g a b + v * h a b
+/-- **The third side's question decides the link of the other two.** -/
+theorem link_after_asking (u v : Int) (g h : Two) :
+    link (asked u v g h) = u*u*link g + u*v*mix g h + v*v*link h := by
+  simp only [link, mix, asked]; grind
+theorem mix_after (p q r s : Int) (g h : Two) :
+    mix (asked p q g h) (asked r s g h) = 2*(p*r)*link g + (p*s+q*r)*mix g h + 2*(q*s)*link h := by
+  simp only [link, mix, asked]; grind
+/-- No side can change the three-way number alone, by a step that can be undone. -/
+theorem alone_keeps_three (p q r s : Int) (g h : Two) :
+    three (asked p q g h) (asked r s g h) = (p*s-q*r)*(p*s-q*r) * three g h := by
+  simp only [three, mix_after, link_after_asking]
+  generalize link g = x; generalize link h = y; generalize mix g h = m; grind
+/-- If the three-way number is below zero, no question of the third side unlinks the other two. -/
+theorem cannot_unlink (u v : Int) (g h : Two) (neg : three g h < 0) (z : link (asked u v g h) = 0) :
+    u = 0 ∧ v = 0 := by
+  rw [link_after_asking] at z; simp only [three] at neg
+  generalize link g = x at *; generalize link h = y at *; generalize mix g h = m at *
+  have e : (2*x*u+m*v)*(2*x*u+m*v) = (m*m-4*(x*y))*(v*v) := by grind
+  have v0 : v = 0 := by
+    apply Classical.byContradiction; intro n
+    have p : 0 < v*v := by
+      rcases Int.lt_or_gt_of_ne n with k | k
+      · exact Int.mul_pos_of_neg_of_neg k k
+      · exact Int.mul_pos k k
+    have := Int.mul_neg_of_neg_of_pos neg p
+    have := sq_nonneg (2*x*u+m*v); omega
+  subst v0
+  have x0 : x ≠ 0 := by intro h; subst h; have := sq_nonneg m; simp at neg; omega
+  have : x*(u*u) = 0 := by grind
+  rcases Int.mul_eq_zero.mp this with h | h
+  · exact absurd h x0
+  · rcases Int.mul_eq_zero.mp h with h | h <;> exact ⟨h, rfl⟩
+
+/-- When two others meet, the third keeps all its own numbers. -/
+theorem others_meet (f : Three) :
+    gapOf (across (cut1 f false)) (across (cut1 f true)) = gapOf (cut1 f false) (cut1 f true) := by
+  simp [gapOf, across]; grind
+
+/-! ## 19. A port with any number of wires -/
+
+/-- All the wires at one port carry the same free answer, in equal amounts. -/
+def port (x : List Bool) : Int :=
+  (if x.all (fun b => !b) then 1 else 0) + (if x.all (fun b => b) then 1 else 0)
+/-- One more wire joins by one more `other`: a blank wire takes the answer of one that is there. -/
+theorem wire_joins (a y : Bool) (x : List Bool) :
+    port (a :: y :: x) = if y = a then port (a :: x) else 0 := by
+  cases a <;> cases y <;> simp [port]
+/-- One wire asks X. The rest stay one port. -/
+theorem ask_X_keeps_port (x : List Bool) : port (false :: x) + port (true :: x) = port x := by
+  simp [port]
+/-- One wire asks Z. The rest are each forced, side by side: all no, or all yes. -/
+theorem ask_Z_ends_port (x : List Bool) :
+    port (false :: x) = (if x.all (fun b => !b) then 1 else 0) ∧
+    port (true :: x) = (if x.all (fun b => b) then 1 else 0) := by simp [port]
+/-- At a three-wire port no two are linked by themselves. All of it is three-way. -/
+def port3 : Three := fun a b c => port [a, b, c]
+theorem port3_is_three_way : pair (cut3 port3 false) (cut3 port3 true) = 0 ∧
+    pair (cut2 port3 false) (cut2 port3 true) = 0 ∧ pair (cut1 port3 false) (cut1 port3 true) = 0 ∧
+    three (cut1 port3 false) (cut1 port3 true) = 1 := by decide
+/-- The other extreme: exactly one of three is yes. All of it is in pairs, and none is three-way. -/
+def one3 : Three := fun a b c => if (a && !b && !c) || (!a && b && !c) || (!a && !b && c) then 1 else 0
+theorem one3_is_in_pairs : three (cut1 one3 false) (cut1 one3 true) = 0 ∧
+    pair (cut3 one3 false) (cut3 one3 true) = -1 ∧ pair (cut2 one3 false) (cut2 one3 true) = -1 ∧
+    gapOf (cut1 one3 false) (cut1 one3 true) = 2 := by decide
+
+/-! ## 20. How links compose -/
+
+/-- **Links compose by `other`.** A is linked to B with charge (x,z). B is linked to C with charge
+(x',z'). B asks its own two wires together and finds the charge (y,w). Then A and C are linked, and
+the charge is the `other` of the three. A and C never met. -/
+theorem links_compose : ∀ x z x' z' y w : Bool,
+    let l := fun a d => held x z a false * held y w false false * held x' z' false d
+      + held x z a false * held y w false true * held x' z' true d
+      + held x z a true * held y w true false * held x' z' false d
+      + held x z a true * held y w true true * held x' z' true d
+    (∀ a d, l a d = held (x ^^ x' ^^ y) (z ^^ z' ^^ w) a d) ∨
+    (∀ a d, l a d = - held (x ^^ x' ^^ y) (z ^^ z' ^^ w) a d) := by decide
+
+/-- A question carried through a charge. -/
+def carry (x z : Bool) (q : Bool → Int) : Bool → Int := fun b =>
+  q false * held x z false b + q true * held x z true b
+theorem carry_table (q : Bool → Int) : carry false false q = q ∧
+    carry true false q = (fun b => q (!b)) ∧ carry false true q = (fun b => if b then -(q b) else q b) := by
+  refine ⟨?_, ?_, ?_⟩ <;> funext b <;> cases b <;> simp [carry, held, shared, X1, Z1]
+/-- The same charge again brings it back, up to one common sign. -/
+theorem carry_back (x z : Bool) (q : Bool → Int) :
+    carry x z (carry x z q) = q ∨ carry x z (carry x z q) = fun b => -(q b) := by
+  cases x <;> cases z
+  · left; funext b; cases b <;> simp [carry, held, shared, X1, Z1]
+  · left; funext b; cases b <;> simp [carry, held, shared, X1, Z1]
+  · left; funext b; cases b <;> simp [carry, held, shared, X1, Z1]
+  · right; funext b; cases b <;> simp [carry, held, shared, X1, Z1]
+/-- **A free question crosses whole.** Side 1 holds any q and one end of a link (x,z). It asks the two
+together and finds (y,w). Side 2 then holds q, carried by the `other` of the two charges. -/
+theorem crosses_whole (x z y w : Bool) (q : Bool → Int) :
+    carry x z (carry y w q) = carry (x ^^ y) (z ^^ w) q ∨
+    carry x z (carry y w q) = fun b => -(carry (x ^^ y) (z ^^ w) q b) := by
+  have key : (∀ a d, held y w a false * held x z false d + held y w a true * held x z true d
+        = held (x ^^ y) (z ^^ w) a d) ∨
+      (∀ a d, held y w a false * held x z false d + held y w a true * held x z true d
+        = -held (x ^^ y) (z ^^ w) a d) := by
+    revert x z y w; decide
+  rcases key with k | k
+  · left; funext b; have k0 := k false b; have k1 := k true b; simp only [carry]; grind
+  · right; funext b; have k0 := k false b; have k1 := k true b; simp only [carry]; grind
+/-- **A free answer cannot be copied.** If `other` onto a blank gave two copies side by side, one of
+the two amounts would be zero, and the answer would be forced. -/
+theorem no_copy (q : Bool → Int)
+    (h : ∀ a b, across (beside q (fun b => if b then 0 else 1)) a b = q a * q b) :
+    q false = 0 ∨ q true = 0 := by
+  have k := h false true
+  have z : across (beside q (fun b => if b then 0 else 1)) false true = 0 := by simp [across, beside]
+  rw [z] at k
+  exact Int.mul_eq_zero.mp k.symm
+
+/-! ## 21. The triangle, and a state made of `change` -/
+
+/-- The three gaps are the squared sides of a triangle with no angle past a right angle. The angle at
+side 3 is a right angle exactly when, whatever side 3 asks, sides 1 and 2 are left unlinked. -/
+theorem right_angle_iff (f : Three) :
+    gapOf (cut3 f false) (cut3 f true) = gapOf (cut1 f false) (cut1 f true) + gapOf (cut2 f false) (cut2 f true)
+      ↔ ∀ u v, link (asked u v (cut3 f false) (cut3 f true)) = 0 := by
+  have e : gapOf (cut1 f false) (cut1 f true) + gapOf (cut2 f false) (cut2 f true) -
+      gapOf (cut3 f false) (cut3 f true) =
+      2*(link (cut3 f false) * link (cut3 f false)) + 2*(link (cut3 f true) * link (cut3 f true)) +
+      mix (cut3 f false) (cut3 f true) * mix (cut3 f false) (cut3 f true) := by
+    simp only [gapOf, mix, link, cut1, cut2, cut3]; grind
+  simp only [link_after_asking]
+  generalize link (cut3 f false) = x at *; generalize link (cut3 f true) = y at *
+  generalize mix (cut3 f false) (cut3 f true) = m at *
+  constructor
+  · intro h u v
+    have := sq_nonneg x; have := sq_nonneg y; have := sq_nonneg m
+    have x0 : x*x = 0 := by omega
+    have y0 : y*y = 0 := by omega
+    have m0 : m*m = 0 := by omega
+    have x1 : x = 0 := by rcases Int.mul_eq_zero.mp x0 with h | h <;> exact h
+    have y1 : y = 0 := by rcases Int.mul_eq_zero.mp y0 with h | h <;> exact h
+    have m1 : m = 0 := by rcases Int.mul_eq_zero.mp m0 with h | h <;> exact h
+    simp [x1, y1, m1]
+  · intro h
+    have a := h 1 0; have b := h 0 1; have c := h 1 1
+    have x1 : x = 0 := by omega
+    have y1 : y = 0 := by omega
+    have m1 : m = 0 := by omega
+    subst x1; subst y1; subst m1; omega
+
+/-- Equal amounts, with the sign that `change` pays on every pair. -/
+def paid : Three := fun a b c => if ((a && b) ^^ (b && c) ^^ (a && c)) then -1 else 1
+def E1' (f : Three) : Three := fun a b c => if a then f (!a) b c else -(f (!a) b c)
+def E2' (f : Three) : Three := fun a b c => if b then f a (!b) c else -(f a (!b) c)
+def E3' (f : Three) : Three := fun a b c => if c then f a b (!c) else -(f a b (!c))
+/-- "Both together" is forced on all three pairs at once. The three-way number is below zero. -/
+theorem both_on_every_pair : E1' (E2' paid) = (fun a b c => -(paid a b c)) ∧
+    E2' (E3' paid) = (fun a b c => -(paid a b c)) ∧ E1' (E3' paid) = (fun a b c => -(paid a b c)) ∧
+    three (cut1 paid false) (cut1 paid true) = -16 ∧
+    pair (cut3 paid false) (cut3 paid true) = -4 ∧ gapOf (cut1 paid false) (cut1 paid true) = 16 := by
+  refine ⟨?_, ?_, ?_, by decide, by decide, by decide⟩ <;>
+    funext a b c <;> cases a <;> cases b <;> cases c <;> rfl
+
+/-- Until B's finding crosses, A and C see nothing: over the four findings together, each of their four
+joint cases has the same weight, and there is no signed relation between cases. -/
+theorem no_link_without_the_message : ∀ x z a d a' d' : Bool,
+    let s := fun y w => held (x ^^ y) (z ^^ w) a d * held (x ^^ y) (z ^^ w) a' d'
+    s false false + s false true + s true false + s true true =
+      if a = a' ∧ d = d' then 2 else 0 := by decide
+
+/-! ## 22. The other reply, and what the asker learns -/
+
+/-- One wire asks X and gets the other reply. The rest are one port with a mark on one wire. -/
+theorem ask_X_other_reply (a : Bool) (x : List Bool) :
+    port (false :: a :: x) - port (true :: a :: x) =
+      if a then -(port (a :: x)) else port (a :: x) := by
+  cases a <;> simp [port]
+/-- **Side 1 learns nothing about q.** All four findings (y,w) carry the same weight, whatever q is. -/
+theorem finding_tells_nothing (x z y w : Bool) (q : Bool → Int) :
+    carry x z (carry y w q) false * carry x z (carry y w q) false +
+    carry x z (carry y w q) true * carry x z (carry y w q) true = q false * q false + q true * q true := by
+  cases x <;> cases z <;> cases y <;> cases w <;> simp [carry, held, shared, X1, Z1] <;> grind
+
 end Obl
 
 #print axioms Obl.Query.deterministic
@@ -947,3 +1233,29 @@ end Obl
 #print axioms Obl.four_apart
 #print axioms Obl.full_link_is_exclusive
 #print axioms Obl.asking_breaks_link
+#print axioms Obl.gap_is_links
+#print axioms Obl.links_nonneg
+#print axioms Obl.closed_is_unlinked
+#print axioms Obl.three_way
+#print axioms Obl.pair_is_lean
+#print axioms Obl.shared_out
+#print axioms Obl.two_plus_two
+#print axioms Obl.link_after_asking
+#print axioms Obl.alone_keeps_three
+#print axioms Obl.cannot_unlink
+#print axioms Obl.others_meet
+#print axioms Obl.wire_joins
+#print axioms Obl.ask_X_keeps_port
+#print axioms Obl.ask_Z_ends_port
+#print axioms Obl.port3_is_three_way
+#print axioms Obl.one3_is_in_pairs
+#print axioms Obl.links_compose
+#print axioms Obl.carry_table
+#print axioms Obl.carry_back
+#print axioms Obl.crosses_whole
+#print axioms Obl.no_copy
+#print axioms Obl.right_angle_iff
+#print axioms Obl.both_on_every_pair
+#print axioms Obl.no_link_without_the_message
+#print axioms Obl.ask_X_other_reply
+#print axioms Obl.finding_tells_nothing

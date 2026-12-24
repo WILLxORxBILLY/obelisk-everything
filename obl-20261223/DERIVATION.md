@@ -286,9 +286,100 @@ Two whole bits are there, and neither side has any of them. Step 3 has come back
 
 It also says what must be kept. If two expressions will never meet again, their private numbers are enough for every future. If they can meet again, the link must be kept too, because the next meeting can use it. State depends on the meetings that are still possible.
 
-## 21. It closes
+## 21. Three sides, and more
 
-Start: two things are other. Step 5: that means their order matters. Step 7: that means they are at right angles. Step 12: for a given set of steps, order is the only choice, and it exists exactly where two steps are other. Step 16: entropy is how far a state is other to its own copy. Step 20: the four charges it makes are the four ways two sides can be joined. It is one relation all the way.
+Now `f(a,b,c)` is the state of three sides. Sides 1, 2 and 3 each keep their own numbers.
+
+**One side against all the rest.** List every case of the others together. The gap of one side is the sum of its squared links over every two of those cases. This holds for any number of others. [`gap_is_links`] So a side with no gap is linked to nobody. [`closed_is_unlinked`] **To be forced is to stand alone.**
+
+**How the gap is shared out.** Let `p₁₂` be the lean of sides 1 and 2, together, on "both together": their link, added up over side 3's two answers.
+
+`gap₁ = p₁₂² + p₁₃² + T`
+
+- `p₁₂²` is held with side 2, `p₁₃²` with side 3. T is held only with the two at once. Nothing is left over. [`shared_out`]
+- T is one number, and it is the same from every side. [`three_way`]
+- No side can change T alone, by a step that can be undone. [`alone_keeps_three`]
+- When two sides meet, the third keeps its own gap. [`others_meet`]
+
+**The two ends.**
+
+| State | p² with each | T | gap |
+|---|---|---|---|
+| One free answer on all three wires | 0 | 1 | 1 |
+| Exactly one of the three is yes | 1 | 0 | 2 |
+
+In the first, everything is three-way, and no two are linked by themselves. In the second, everything is in pairs. [`port3_is_three_way`, `one3_is_in_pairs`]
+
+**The third side decides the link of the other two.** Let side 3 ask along the direction (u,v). The link left between 1 and 2 is
+
+`link₀·u² + m·u·v + link₁·v²` [`link_after_asking`]
+
+T is `m² - 4·link₀·link₁`, which tells how many directions make this zero. So T says which questions of side 3 unlink the other two:
+
+- `T > 0`: two directions do.
+- `T = 0`: one direction does, or all do.
+- `T < 0`: none does. [`cannot_unlink`]
+
+**The triangle.** `gap₃ ≤ gap₁ + gap₂`. [`two_plus_two`] So the three gaps are the squared sides of a triangle with no angle past a right angle. The angle at side 3 is a right angle exactly when sides 1 and 2 are left unlinked, whatever side 3 asks. [`right_angle_iff`] **Right angle means nothing between them, here too.**
+
+**A state made of `change`.** T can be below zero. Then the pair parts add up to more than the gap: they overlap. Take equal amounts, and let the sign be the `change` of every pair:
+
+`sign = a·b + b·c + a·c`
+
+Then "both together" is forced on all three pairs at once. [`both_on_every_pair`] So one joint question can be forced for every pair of the three. A full link cannot: it needs both joint questions forced, and that shuts everyone else out (step 20).
+
+## 22. A port with many wires
+
+A port holds one answer. Put a free answer on it.
+
+- One more wire joins by one more `other`. [`wire_joins`]
+- One wire asks X: the rest are still one port. For one of the two replies, it has a mark on one wire. [`ask_X_keeps_port`, `ask_X_other_reply`]
+- One wire asks Z: the port ends, and every other wire is forced to the same answer. [`ask_Z_ends_port`]
+- With three wires or more, any two of them always agree, and still hold no link. (Counted for 3 to 8 wires.)
+
+So a port gives plain agreement to any two, and holds the rest in all of them together. **What a wire asks decides if the port lives.**
+
+**A free answer cannot be copied.** If `other` onto a blank wire gave two copies side by side, the answer would have to be forced. [`no_copy`] A forced answer can be copied to any number of wires. A free one is only shared.
+
+## 23. Links compose, and questions cross
+
+A is linked to B with charge u. B is linked to C with charge v. A and C have never met. B asks its own two wires together, and finds the charge w.
+
+**Now A and C are linked, and the charge is `u + v + w`.** [`links_compose`]
+
+Links compose by `other`. The rule that compares two answers is the rule that joins two links.
+
+- Until w crosses, A and C see nothing new. Their joint cases are even. [`no_link_without_the_message`]
+- w is forced once B has found it, so it can cross as a plain message.
+
+The same step carries a free question. Side 1 holds any free question q, and one end of a link with charge u. It asks the two together and finds w. **Side 2 then holds q, turned by `u + w`.** [`crosses_whole`] When w arrives, it undoes that by the same charge again, up to one common sign. [`carry_back`] Side 1 never learns q: all four findings carry the same weight, whatever q is. [`finding_tells_nothing`]
+
+So sovereign sides can pass things in these ways:
+
+| What crosses | What is enough | What is left at the port |
+|---|---|---|
+| A forced answer | one message | nothing |
+| A free question, whole | one full link and two message bits | nothing |
+| A link to a third side | two links and two message bits | nothing |
+
+Links are used up. Messages are plain, forced and copyable. No one stands above and picks: each side acts on its own wires, and only forced answers cross.
+
+## 24. What an expression must keep
+
+This step is read from steps 20 to 23. It is not a separate theorem.
+
+Each expression keeps its own numbers. The meetings that are still possible decide what else must be kept.
+
+- No more meetings with anyone: its own numbers are enough.
+- It can meet one other again: that link.
+- Three can meet: the pair links and the three-way part.
+- It can meet someone it never met: its links to those between them, because links compose.
+
+That is still Markovian. The present state is enough, and nothing about the past beyond it is used. But the present state of several expressions is not a list of private states. Part of it is held only between them.
+
+## 25. It closes
+
+Start: two things are other. Step 5: that means their order matters. Step 7: that means they are at right angles. Step 12: for a given set of steps, order is the only choice, and it exists exactly where two steps are other. Step 16: entropy is how far a state is other to its own copy. Step 20: the four charges it makes are the four ways two sides can be joined. Step 23: `other` is also how two links make a third. It is one relation all the way.
 
 | | Forced | Balanced |
 |---|---|---|
@@ -301,7 +392,7 @@ Start: two things are other. Step 5: that means their order matters. Step 7: tha
 | Order | commutes with the record | `-1` after two |
 | A question at right angles to it | balanced | |
 
-In five lines:
+In short:
 
 1. `other` is the only comparison.
 2. `change` is what order costs.
@@ -309,6 +400,7 @@ In five lines:
 4. A step is a question that the present state leaves free.
 5. The cone is where the record leaves nothing free.
 6. A meeting can force what neither side holds. A forced answer crosses as a message, and a free one becomes a link.
+7. Links compose by `other`.
 
 ## What is put in, and not derived
 
@@ -316,12 +408,13 @@ In five lines:
 - That amounts can be added and can cancel (step 7), and that a weight is never negative (step 13).
 - That a copy, a second state or a piece of evidence is independent of the first (steps 15 and 16).
 - That an expression has a state, and that the state gives what it puts and how it takes (step 10). This is what an expression is.
+- That the state of several sides is one table of amounts, and that asking keeps the part that fits the reply (steps 19 to 23).
 - That a reply is a fact about the case that holds, and does not alter that case (step 12). Turns do alter it, and they are treated separately.
 
 ## Not done here
 
 - The third axis on one side alone. "Both" squares to `-1` there, so it needs a unit that commutes with everything. The form would be `t² - x² - y² - z²`. Step 19 reaches "both" through a meeting instead.
-- Links among three or more sides, beyond the last result of step 20.
-- Links on more than one pair of charges.
-- More than one pair of charges, except where a theorem says any size (steps 6 and 12).
+- Whether the amounts in the table of step 23 are the least that will do.
+- A full sharing law for four or more sides. Step 21 gives the total for any number, and the exact split for three.
+- More than one pair of charges on one side, except where a theorem says any size (steps 6 and 12).
 - The general count of steps 13 to 18 for many questions at once.
