@@ -454,4 +454,100 @@ for ft in itertools.product([0,1],repeat=4):
 check(f"quarter turn: {len(bij)} bijective shift rules, single four-cycle only for f table {one_cycle} (f(a,b)=1 xor a); the swap (f=a) is bijective with split orbits",
       one_cycle==[(1,1,0,0)] and (0,0,1,1) in bij)
 
+# 17. Entropy of future permissions, and entropy as orthogonal residual (3-studies/exchange-and-witnesses/exponential-29199/Read.md).
+from math import log2
+def h2(x): return 0.0 if x in (0,1) else -x*log2(x)-(1-x)*log2(1-x)
+def ideal_of(X,m,le): return frozenset(y for y in range(m) for x in range(m) if (X>>x)&1 and le(y,x))
+okL=okH=True
+for m in range(1,5):
+    for R in posets(m):
+        le=lambda i,j:i==j or (i,j) in R
+        P={}
+        for X in range(2**m):
+            J=ideal_of(X,m,le); P[J]=P.get(J,0)+Fr(1,2**m)
+        for J,pr in P.items():
+            mx=[x for x in J if not any((x,y) in R for y in J)]
+            okL&= pr==Fr(1,2**(m-len(J)+len(mx)))
+        H=-sum(float(pr)*log2(pr) for pr in P.values())
+        Hf=sum(2**-sum(1 for y in range(m) if (x,y) in R) for x in range(m))
+        okH&= abs(H-Hf)<1e-12
+okT=True
+for a in range(1,4):
+    for b in range(1,4):
+        m=a+b; R={(i,j) for i in range(a) for j in range(a,m)}; le=lambda i,j:i==j or (i,j) in R
+        P={}
+        for X in range(2**m):
+            J=ideal_of(X,m,le); P[J]=P.get(J,0)+Fr(1,2**m)
+        H=-sum(float(pr)*log2(pr) for pr in P.values())
+        Z=lambda q:sum(float(pr)**q for pr in P.values())
+        okT&= len(P)==2**a+2**b-1 and abs(H-(b+a*2**-b))<1e-12 and all(abs(Z(q)-((2**b-1)*2**(-b*q)+2**a*2**(-(a+b)*q)))<1e-12 for q in (0,0.5,1,2,3))
+check("permission entropy: Pr(J)=2^-c(J), c=m-|J|+|max J|, and H(J)=sum over x of 2^-(number above x), on all 243 posets to 4 points; two-level orders give 2^a+2^b-1 records, H=b+a*2^-b and the stated spectrum Z(q)", okL and okH and okT)
+# H(Y) = sum_i h2(p_i) I_i - DTC(X|Y); and at fair input H(Y)+DTC = 2 sum_i E||(1-R_i) e(Y)||^2 (R_i = projection onto functions of X_-i).
+def decomp(Yf,ps):
+    n=len(ps); xs=list(itertools.product([0,1],repeat=n))
+    w={x:np.prod([ps[i] if x[i] else 1-ps[i] for i in range(n)]) for x in xs}
+    PY=collections.Counter()
+    for x in xs: PY[Yf(x)]+=w[x]
+    HY=-sum(q*log2(q) for q in PY.values() if q>0)
+    HXgY=-sum(w[x]*log2(w[x]/PY[Yf(x)]) for x in xs)
+    I=[sum(w[x] for x in xs if Yf(x)!=Yf(x[:i]+(1-x[i],)+x[i+1:])) for i in range(n)]
+    cond=sum((1-I[i])*h2(ps[i]) for i in range(n))
+    DTC=HXgY-cond
+    vals=sorted(PY); res=[]
+    for i in range(n):
+        tot=0.0
+        for x in xs:
+            x0,x1=x[:i]+(0,)+x[i+1:],x[:i]+(1,)+x[i+1:]
+            ey=np.array([float(Yf(x)==v) for v in vals])
+            ce=(1-ps[i])*np.array([float(Yf(x0)==v) for v in vals])+ps[i]*np.array([float(Yf(x1)==v) for v in vals])
+            tot+=w[x]*float(np.sum((ey-ce)**2))
+        res.append(tot)
+    return HY,I,DTC,res
+OR=lambda x:x[1]|x[2]
+HY,I,DTC,_=decomp(OR,[0.5]*4)
+okOR=abs(HY-0.811278)<1e-6 and abs(sum(I)-1)<1e-12 and abs(DTC-0.188722)<1e-6
+okD=True; okP=True
+rngp=np.random.default_rng(5)
+for _ in range(60):
+    n=int(rngp.integers(2,5)); tbl=rngp.integers(0,3,size=2**n)
+    Yf=lambda x,tbl=tbl:int(tbl[int(''.join(map(str,x)),2)])
+    ps=list(rngp.uniform(0.1,0.9,size=n))
+    HY,I,DTC,res=decomp(Yf,ps)
+    okD&= DTC>-1e-12 and abs(HY-(sum(h2(ps[i])*I[i] for i in range(n))-DTC))<1e-9
+    okP&= all(abs(res[i]-2*ps[i]*(1-ps[i])*I[i])<1e-9 for i in range(n))
+    HY,I,DTC,res=decomp(Yf,[0.5]*n)
+    okP&= abs(HY+DTC-2*sum(res))<1e-9
+check(f"entropy = sum h2(p_i) I_i - DTC with DTC >= 0; squared orthogonal residual = 2p(1-p)I; at fair input H(Y)+DTC = 2 sum of residuals; OR of two of four fair bits: H=0.811278, total influence 1, DTC=0.188722", okOR and okD and okP)
+mins=all(min(b+(m-b)/2**b for b in range(1,m+1))<=(m-1).bit_length()+1 for m in range(2,200))
+check("the fair entropy minimum at saturated width m is at most ceil(log2 m)+1 for m = 2..199 (logarithmic despite 2^m differences)", mins)
+
+# 18. The cone chart as a picture of the test (Fork, Dec 21 UI 6:48 AM; recovered passage SRC-c88918d811690ab7, lines ~60-120).
+#     Signed answer X = +-1, record R. d = |E X|, V = Var E[X|R], U = E Var(X|R): 1 = d^2+V+U, r^2 = d^2+U, 0 <= d <= r <= 1.
+#     Cone r=d iff every attained record forces X (the test); cylinder r=1 iff E[X|R] is constant (record independent of X).
+rngc=np.random.default_rng(11); okS=okCone=okCyl=True; nforced=nind=0
+for _ in range(3000):
+    k=int(rngc.integers(1,5)); joint=rngc.random((k,2))
+    mode=rngc.integers(0,3)
+    if mode==1:  # make every record value force X
+        for r_ in range(k): joint[r_,int(rngc.integers(0,2))]=0
+    if mode==2:  # make R independent of X
+        px=rngc.random(); pr_=rngc.random(k); joint=np.outer(pr_,[px,1-px])
+    joint/=joint.sum(); pR=joint.sum(1); xs_=np.array([1.0,-1.0])
+    EX=float((joint*xs_).sum()); cm=(joint*xs_).sum(1)/np.where(pR>0,pR,1)
+    V=float((pR*(cm-EX)**2).sum()); U=float((pR*(1-cm**2)).sum()); d=abs(EX); r=(d*d+U)**0.5
+    okS&= abs(d*d+V+U-1)<1e-12 and d<=r+1e-12 and r<=1+1e-12
+    forced=all(min(joint[i])<1e-15 for i in range(k) if pR[i]>0)
+    okCone&= (abs(r-d)<1e-9)==forced; nforced+=forced
+    indep=np.allclose(cm[pR>0],EX)
+    okCyl&= (abs(r-1)<1e-9)==indep; nind+=indep
+# the delta table for one binary answer with bias p
+okT=True
+for pp in [Fr(1,3),Fr(1,5),Fr(2,7),Fr(1,2),Fr(9,10)]:
+    m=1-2*pp; dl=1-m*m
+    W=[[1-pp,pp],[pp,1-pp]]; W2=[[sum(W[i][k_]*W[k_][j] for k_ in range(2)) for j in range(2)] for i in range(2)]
+    okT&= dl==4*pp*(1-pp) and all((Fr(int(i==j))-W2[i][j])==dl/2*(1 if i==j else -1) for i in range(2) for j in range(2))
+    okT&= (1-W2[0][0])==dl/2                       # failed reconstructed return
+    okT&= abs(h2(float(pp))-1)<1e-12 if dl==1 else h2(float(pp))<1
+check(f"cone chart: 1=d^2+V+U and 0<=d<=r<=1 always; cone r=d exactly when every record forces the answer ({nforced} cases); cylinder r=1 exactly when the record is independent ({nind} cases); I-W^2=(delta/2)[[1,-1],[-1,1]], failed return delta/2, delta=1 exactly at maximum entropy", okS and okCone and okCyl and okT)
+
 print(f"\n{sum(OK)} of {len(OK)} replays pass")

@@ -19,5 +19,9 @@
 19 PASS only two invariant alternating comparisons on wires, n = 3, 4, 5 endpoints: [2, 2, 2] forms, equal to silence and shared-incidence parity: [True, True, True]
 20 PASS prime power means: p=7, m=15 witness has equal means 4,20,112,668,4144 and sixth means 184820/7 vs 26396 (difference 48/7): True; p=5 bounded search over 10977 m-lists with entries 1..7: 0 counterexamples; doubling any of 52 nonconstant 5-lists evades it at m=10, as stated
 21 PASS quarter turn: 4 bijective shift rules, single four-cycle only for f table [(1, 1, 0, 0)] (f(a,b)=1 xor a); the swap (f=a) is bijective with split orbits
+22 PASS permission entropy: Pr(J)=2^-c(J), c=m-|J|+|max J|, and H(J)=sum over x of 2^-(number above x), on all 243 posets to 4 points; two-level orders give 2^a+2^b-1 records, H=b+a*2^-b and the stated spectrum Z(q)
+23 PASS entropy = sum h2(p_i) I_i - DTC with DTC >= 0; squared orthogonal residual = 2p(1-p)I; at fair input H(Y)+DTC = 2 sum of residuals; OR of two of four fair bits: H=0.811278, total influence 1, DTC=0.188722
+24 PASS the fair entropy minimum at saturated width m is at most ceil(log2 m)+1 for m = 2..199 (logarithmic despite 2^m differences)
+25 PASS cone chart: 1=d^2+V+U and 0<=d<=r<=1 always; cone r=d exactly when every record forces the answer (1009 cases); cylinder r=1 exactly when the record is independent (1699 cases); I-W^2=(delta/2)[[1,-1],[-1,1]], failed return delta/2, delta=1 exactly at maximum entropy
 
-21 of 21 replays pass
+25 of 25 replays pass
