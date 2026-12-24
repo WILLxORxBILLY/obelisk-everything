@@ -39,3 +39,35 @@ Items are many: under reading I, derivations exist as distinct items (F13: no si
 - The Dec 23 synthesis warns that algebraic presence is not participation: "A derived profile is not self-admitting" (Q322), and "A roster supplied by the compiler is not a derivation of enlistment." So a trace item taking part is Billy's reading-I decision, not something derived.
 - "Bare frame means no priority" is my reading of F12, not a register statement.
 - Exhaustive at N = 4 only. The other session's swap result covers N = 16.
+
+## Grounded in the language: the symmetry premise is a theorem of the grammar (Dec 24)
+
+Billy's condition for adopting "no priority in the bare frame": "As long as it's grounded in obelisk framework and .obl. Like follow the math and logic". Check: `../tools/bare_law_check.py` (log beside it), exhaustive at N = 4 and 16. Quotes Q323 to Q330.
+
+**The setting, all from the register and .obl.**
+- A law of what is performed is built from queries (D1, Q318).
+- The grammar is closed: "Syntax is closed: no names, literals, constants or binders." (Q323). The only names are anchors: "Resolves O3.4: a leaf `input` is named by its anchor `a`." (Q324). In .obl the leaf is `compare`.
+- The operations are `other`, "Pointwise disagreement `eval(φ,ρ) ⊕ eval(ψ,ρ)`; self-cancelling" (Q326), and `change`, "Nonlinear crossing `eval(φ,ρ) ∧ eval(ψ,ρ)`" (Q327).
+- Zero is always there and one is not: "This is the identity of `[·,·]` (D2) and is always constructible, unlike the constant 1." (Q325). In .obl the constant is `bit`: "Constant leaf: `eval(bit(b), ρ) = b`." (Q328).
+
+**The derivation.** A law about whether the pair (u, v) is performed, singling out nothing else, can anchor its leaves only at u and v. That gives four leaves: u against u, u against v, v against u, v against v.
+- Self-silence makes the first and last 0. Symmetry makes the middle two the same comparison.
+- `other` and `change` on {0, the comparison} give back only those two.
+
+So:
+- With no constant, the only laws are "perform nothing" and "perform every positive comparison". Checked.
+- With the constant 1 supplied, the only laws are nothing, every positive, every silent, and everything. Checked.
+- F2 read as witnessed excludes every law that performs no positive comparison. The ones left all perform every positive comparison. Checked.
+- Both bare laws are fixed by every turn, so they set no priority. Checked.
+
+**A priority needs something singled out.** Add one third anchor w, and 64 laws appear at N = 4 (128 at N = 16). All but 2 of them are moved by some turn: they single out w. Checked. In .obl, singling out has a home: `case` "Fixes canonical index order `0..N-1` for all evaluations, least witnesses, decoders, and quotients." (Q329), and `model` "Isolates carrier, port set, ordered cases, and declared laws; forbids implicit cross-model casts." (Q330). That matches F12: selection is a component of a formulation (Q320, Q321).
+
+**Result.** In the bare frame (no model scope, no anchor beyond the pair, no supplied order), the grammar can write exactly one law that meets F2 read as witnessed: perform every positive comparison. With the constant 1 supplied there is a second, which also performs every silent pair; it too performs every positive comparison. Under reading I, trace items enter that law through their profiles, so every step forces a later one (part 2 above: 6, 48, 2,112, 3,134,208 at N = 4). The symmetry premise is no longer a premise here: it is what the closed grammar can say.
+
+**Limits.**
+- The law is taken to decide pairs one at a time, from the pair alone. A law that looks at the whole current set of items at once would need a binder, which D3 excludes.
+- Exhaustive at N = 4 and 16.
+
+## Decision (Billy, Dec 24, in chat)
+
+Adopted on the condition that it is grounded in the framework and .obl, which the section above shows: in the bare frame there is no priority, the only law meeting F2 read as witnessed performs every positive comparison, and under reading I the steps never stop. The register files in the collection are not changed.

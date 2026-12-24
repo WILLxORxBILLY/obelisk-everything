@@ -327,6 +327,14 @@ Q=[
 (320, 'symmetry', 'F12: selection lives in the formulation.', '**home of A1 (execution law) and A2 (selection)**', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F12/text.md', 'by 2026-12-18'),
 (321, 'symmetry', 'F12: assumptions are not global.', 'Assumptions are no longer global: constant availability, R1, finiteness, the execution law and selection are _components of a formulation_.', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F12/text.md', 'by 2026-12-18'),
 (322, 'symmetry', 'A derived profile does not admit itself.', 'A derived profile is not self-admitting', 'drive:CROSSINGS-CONTINUITY-AND-ADMISSION.md', '2026-12-23 (Drive)'),
+(323, 'bare-law', 'D3: no names, literals, constants or binders.', 'Syntax is closed: no names, literals, constants or binders.', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D3/text.md', 'by 2026-12-18'),
+(324, 'bare-law', 'F3: a leaf is named by its anchor.', 'Resolves O3.4: a leaf `input` is named by its anchor `a`.', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F3/text.md', 'by 2026-12-18'),
+(325, 'bare-law', 'F6: zero always, one only if supplied.', 'This is the identity of `[·,·]` (D2) and is always constructible, unlike the constant 1.', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F6/text.md', 'by 2026-12-18'),
+(326, 'bare-law', '.obl other.', 'Pointwise disagreement `eval(φ,ρ) ⊕ eval(ψ,ρ)`; self-cancelling', '1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md', 'by 2026-12-20'),
+(327, 'bare-law', '.obl change.', 'Nonlinear crossing `eval(φ,ρ) ∧ eval(ψ,ρ)`', '1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md', 'by 2026-12-20'),
+(328, 'bare-law', '.obl bit.', 'Constant leaf: `eval(bit(b), ρ) = b`.', '1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md', 'by 2026-12-20'),
+(329, 'bare-law', '.obl case: order is fixed in a domain.', 'Fixes canonical index order `0..N-1` for all evaluations, least witnesses, decoders, and quotients.', '1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md', 'by 2026-12-20'),
+(330, 'bare-law', '.obl model: ordered cases and laws live in a scope.', 'Isolates carrier, port set, ordered cases, and declared laws; forbids implicit cross-model casts.', '1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md', 'by 2026-12-20'),
 ]
 ws=lambda t: re.sub(r'\s+',' ',t).strip()
 out=open('deep-pass-20261222/claims/WRITE-UP.jsonl','w')
