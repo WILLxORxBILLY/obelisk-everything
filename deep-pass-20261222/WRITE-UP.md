@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 36, 2026-12-24. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 37, 2026-12-24. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
 0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28, 02:52 and 03:49 UTC and ten more from 18:19 to 21:15 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 21, 00:40 to about 13:49 UTC (9:40 PM to 10:49 AM phone time). They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
@@ -212,6 +212,8 @@ What survives: in Beal's model, with a two-reading record, the quarter turn is t
 Nothing static forces a step: "Even a unique allowed act can be left unperformed." (Q278). The register made that so. D1: "A query is something that can cause a computation relative to an argument." (Q273). It asked "is a query's meaning its outcome (extensional) or its outcome plus the computation that produced it (intensional)?" (Q274), and F13 answered "Both, separated: a query's _profile_ is its meaning; its _derivation_ is its trace." (Q276), with "Separate occurrence, extensional value, trace and construction." (Q277). So "A prefilled table can have exactly the same entries as a returned table." (Q287).
 
 F2's one existential condition, "At least one distinction exists" (Q275), holds in the frozen world when read statically. Read as performed (a distinction has been witnessed), it fails there and only there; with the comparison symmetries every positive comparison is then performed, one orbit (checked, `tools/step_check.py`; Q284). My position: that reading is the smallest change that makes a step happen. It adds no reader, measure, record size or duty, but it is a decision, not a derivation, and it says nothing about a next step. Details and the other routes: `open-questions/WHY-A-STEP.md`.
+
+**Decision (Billy, Dec 24, in chat): "Adopt that reading".** F2 is now read as "a distinction has been witnessed". So at least one step has happened, and in a finite space with its symmetries every positive comparison is performed, then nothing more. Further steps are forced only if each performed trace becomes a new item, as F21 says ("The trace now defines a query.", Q289), with positive comparisons in the already-performed family. That is the next test (`open-questions/WHY-A-STEP.md`, section 7).
 
 ## The "supplied" items, searched (Dec 24)
 
@@ -593,6 +595,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
+
+**Version 37.** Records Billy's decision to read F2 as "a distinction has been witnessed", and where continuation now sits (Q289).
 
 **Version 36.** Adds "Why a step happens at all": the frozen countermodels follow from F13's choice to keep occurrence apart from meaning; reading F2's witnessed positivity as performed is the smallest change that makes a step happen, and with symmetry every positive comparison occurs; checked (Q273 to Q288).
 
@@ -1158,6 +1162,7 @@ The full quotes are in `claims/WRITE-UP.jsonl`. Files that start with `drive:` a
 | Q286 | date unknown (Otherness-Actuality study; a sibling file is dated 17 December 2026) | `3-studies/otherness/Otherness-Actuality/Distinguishing.md` | 36 |
 | Q287 | date unknown (Otherness-Actuality study; a sibling file is dated 17 December 2026) | `3-studies/otherness/Otherness-Actuality/Distinguishing.md` | 36 |
 | Q288 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F13/text.md` | 26 |
+| Q289 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F21/text.md` | 6 |
 
 ### Findings used above
 

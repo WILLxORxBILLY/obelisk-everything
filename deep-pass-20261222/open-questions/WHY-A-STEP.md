@@ -50,3 +50,16 @@ Limits:
 - It undoes part of F13: positivity would be witnessed by a derivation that occurred, not by the profile alone. Profile equality as meaning can stay.
 - It gives at least one step, and with symmetry every positive comparison, as a set. It says nothing about order, repetition, or a next step after now. Continuation stays open.
 - Whether to read F2 this way is Billy's call.
+
+## 7. Decision (Billy, Dec 24, in chat): "Adopt that reading"
+
+F2's witnessed positivity is read as "a distinction has been witnessed": at least one comparison with outcome 1 was actually performed. The register files in the collection are not changed; this is recorded here and in the write-up.
+
+What it gives now, with the checks above:
+- At least one step has happened.
+- With the comparison symmetries, in a finite nondegenerate space, every positive comparison is performed: 3 at N = 4, 60 at N = 16 (one orbit, checked).
+
+Where continuation now sits (my reading, not yet checked):
+- In a fixed finite space this forces a finite set of performances, and then nothing more. Performing x against y gives x + y, which is already in the space.
+- More steps are forced only if performing adds new items. F21 says a performed trace becomes one: "The trace now defines a query." (Q289). If each performed comparison adds its trace as a new item, and the new items keep positive comparisons with old ones in the same symmetry family, the adopted reading forces those comparisons too, and so on without end.
+- So the open point is now narrow: do the traces F21 makes count as new items of the same comparison space, with positive comparisons in the one family that is already performed? That is the next thing to test.

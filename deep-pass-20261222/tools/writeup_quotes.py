@@ -293,6 +293,7 @@ Q=[
 (286, 'step', 'Evidence needs performed tests.', 'For S empty it requires R to be constant.', '3-studies/otherness/Otherness-Actuality/Distinguishing.md', 'date unknown (Otherness-Actuality study; a sibling file is dated 17 December 2026)'),
 (287, 'step', 'A prefilled table looks the same.', 'A prefilled table can have exactly the same entries as a returned table.', '3-studies/otherness/Otherness-Actuality/Distinguishing.md', 'date unknown (Otherness-Actuality study; a sibling file is dated 17 December 2026)'),
 (288, 'step', 'Where occurrence becomes operational.', 'The distinction becomes operational only once 𝒜 includes interactions that consume, disclose or alter permissions (A1).', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F13/text.md', 'by 2026-12-18'),
+(289, 'step', 'F21: each trace defines a query.', 'The trace now defines a query.', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F21/text.md', 'by 2026-12-18'),
 ]
 ws=lambda t: re.sub(r'\s+',' ',t).strip()
 out=open('deep-pass-20261222/claims/WRITE-UP.jsonl','w')
