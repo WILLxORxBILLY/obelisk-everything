@@ -666,3 +666,139 @@ def adaptive(A,B):
     b3=(A[0]+A[2]+B[2])%2; return (A,(B[0],b1,B[2],b3)),7
 ad_ok=all(adaptive(A,B)[0]==(A,B) for A,B in S)
 print("attainable panels:",len(S),"| answers left after deleting each position:",dele,"| adaptive 7-answer protocol recovers every panel:",ad_ok)
+print("== 17. Returns after a record (3-studies/whole-picture-and-reviews/session-boundary-01a2820c/Return.md)")
+import itertools, numpy as np
+from fractions import Fraction as F
+from math import sqrt, sin, pi
+perms=[(0,1,2),(1,0,2),(2,1,0),(0,2,1),(1,2,0),(2,0,1)]     # identity, three transpositions, two three-cycles
+def sign(p):
+    s=1
+    for i in range(3):
+        for j in range(i+1,3):
+            if p[i]>p[j]: s=-s
+    return s
+v=[F(sign(p),6) for p in perms]
+D=[F(1),0,0,0,0,0]
+psi=[D[i]-2*v[i] for i in range(6)]
+w=[x*x for x in psi]
+inv=lambda p:tuple(sorted(range(3),key=lambda k:p[k]))
+parts={'constant':[list(range(6))],'changed?':[[0],[1,2,3,4,5]],
+       'up to exchange':[[0],[1],[2],[3],[4,5]],'full':[[i] for i in range(6)]}
+ret={k:sum(sum(w[i] for i in P)**2 for P in Ps) for k,Ps in parts.items()}
+fixed=[i for i,p in enumerate(perms) if inv(p)==p]
+print("psi =",[str(x) for x in psi],"weights",[str(x) for x in w],"| exchange fixes",fixed)
+print("returns:",{k:str(r) for k,r in ret.items()})
+# two-branch formula: U = I + (z-1)|u><u|, u = normalized signed sum over all N permutations of s depths
+ok=True
+for s in (2,3,4):
+    P=list(itertools.permutations(range(s))); N=len(P)
+    sg=np.array([1 if sum(1 for i in range(s) for j in range(i+1,s) if p[i]>p[j])%2==0 else -1 for p in P],float)
+    u=sg/np.linalg.norm(sg); Dv=np.zeros(N); Dv[P.index(tuple(range(s)))]=1
+    for phi in np.linspace(0.1,3.1,7):
+        z=np.exp(1j*phi); U=np.eye(N)+(z-1)*np.outer(u,u); ps=U@Dv
+        p_off=1-abs(ps[P.index(tuple(range(s)))])**2
+        ok&= abs(p_off-4*(N-1)*sin(phi/2)**2/N**2)<1e-12
+eps=F(1,50); A=2*sqrt(eps*(1-eps)); R=1-2*0.25*(1-A)
+print("p = 4(N-1)sin^2(phi/2)/N^2 for N = 2, 6, 24:",ok,"| balanced split, crossover 1/50: echo",R,"(source 16/25 =",16/25,")")
+print("== 18. Closure against inputs: 27 and 3 (3-studies/exchange-and-witnesses/encounter-to-closure-dec18/Bridge.md)")
+import itertools
+F=lambda x,y:((2*x-y)%3,x)
+def act(word,t):
+    t=list(t)
+    for c in word:
+        i=0 if c=='l' else 1
+        t[i],t[i+1]=F(t[i],t[i+1])
+    return tuple(t)
+seed=(0,0,1)                                   # (a,a,b)
+after=act('lrr',seed); tri=len(set(after))==3
+# the six candidate two-place laws on distinct active inputs; only (z,x) completes the triangle from (a,a,b) via l r r
+def law(k):
+    def f(x,y):
+        if x==y: return (x,y)
+        z=3-x-y
+        return [(x,y),(y,x),(x,z),(z,y),(y,z),(z,x)][k]
+    return f
+def act_law(f,word,t):
+    t=list(t)
+    for c in word:
+        i=0 if c=='l' else 1
+        t[i],t[i+1]=f(t[i],t[i+1])
+    return tuple(t)
+completing=[k for k in range(6) if len(set(act_law(law(k),'lrr',seed)))==3]
+# matrices on (u,v) row vectors, u=x-y, v=y-z
+def mat(word):
+    cols=[]
+    for e in ((1,0),(0,1)):
+        # pick a triple with k=0: x=k+v, y=k-u+v, z=k-u
+        u,v=e; t=(v%3,(-u+v)%3,(-u)%3); s=act(word,t)
+        cols.append(((s[0]-s[1])%3,(s[1]-s[2])%3))
+    return tuple(cols)                          # rows: image of e1, e2 (row-vector convention)
+mul=lambda A,B:tuple(tuple(sum(A[i][k]*B[k][j] for k in range(2))%3 for j in range(2)) for i in range(2))
+I=((1,0),(0,1)); mI=((2,0),(0,2))
+Ml,Mr=mat('l'),mat('r')
+G={I}; fr=[I]
+while fr:
+    g=fr.pop()
+    for h in (Ml,Mr):
+        n=mul(g,h)
+        if n not in G: G.add(n); fr.append(n)
+MP,MQ,MPQ=mat('lrr'),mat('rrl'),mat('lrrrrl')
+Qgrp={I,mI,MP,mul(MP,mI),MQ,mul(MQ,mI),MPQ,mul(MPQ,mI)}
+closed=all(mul(a,b) in Qgrp for a in Qgrp for b in Qgrp)
+sq=all(mul(M,M)==mI for M in (MP,MQ,MPQ)); anti=mat('rrllrr')==mul(MPQ,mI)
+# closing colorings: fixed points of the word on all 27 triples
+words={'identity':'','P':'lrr','Q':'rrl','PQ':'lrrrrl','PP':'lrrlrr','QP':'rrllrr','PPP':'lrr'*3,'QQQ':'rrl'*3}
+C={k:sum(act(w,t)==t for t in itertools.product(range(3),repeat=3)) for k,w in words.items()}
+print("seed (a,a,b) after l r r is a triangle:",tri,"| completing laws among six:",completing,"(index 5 = (z,x), F)")
+print("M_l",Ml,"M_r",Mr,"| (lr)^3 = -I:",mat('lr'*3)==mI,"lrl = rlr:",mat('lrl')==mat('rlr'),"| group order",len(G))
+print("M_P",MP,"M_Q",MQ,"M_PQ",MPQ,"| squares -I:",sq,"QP = -PQ:",anti,"| quaternion subgroup of 8 closed:",closed and len(Qgrp)==8)
+print("closing colorings C(w):",C)
+print("== 19. Neutral records (3-studies/memory-and-records/neutral-records/README.md)")
+import itertools, numpy as np
+cls_ok=all(len({tuple(s[i]^s[0] for i in range(1,n)) for s in itertools.product((0,1),repeat=n)})==2**(n-1) and
+           all((tuple(s[i]^s[0] for i in range(1,n))==tuple(t[i]^t[0] for i in range(1,n)))==(s==t or s==tuple(1-x for x in t))
+               for s in itertools.product((0,1),repeat=n) for t in itertools.product((0,1),repeat=n)) for n in range(1,7))
+Pm={'I':np.eye(2),'X':np.array([[0,1],[1,0]]),'Y':np.array([[0,-1j],[1j,0]]),'Z':np.diag([1,-1])}
+def kron(ws):
+    M=np.eye(1)
+    for w in ws: M=np.kron(M,Pm[w])
+    return M
+ok=True
+for n in (1,2,3):
+    C=kron('X'*n)
+    for w in itertools.product('IXYZ',repeat=n):
+        W=kron(w); inv=np.allclose(C@W@C,W)
+        ok&= inv==(sum(c in 'YZ' for c in w)%2==0)
+Xex=(np.kron(Pm['X'],Pm['X'])+np.kron(Pm['Y'],Pm['Y'])).real/2
+A=np.array([0,1,0,0.]); B=np.array([0,0,1,0.])
+ex_ok=np.allclose(Xex,np.outer(A,B)+np.outer(B,A)) and np.allclose(Xex@(A+B),A+B) and np.allclose(Xex@(A-B),-(A-B))
+print("route strings: comparisons identify exactly s and its complement, 2^(n-1) classes, n=1..6:",cls_ok)
+print("Pauli word survives conjugation by X^n iff #Y+#Z is even, n=1..3:",ok,"| exchange observable has eigenvalues +1, -1 on (A±B):",ex_ok)
+print("== 20. Tetrahedron Theorem counts and the 15-bit record (3-studies/exchange-and-witnesses/beta-relations/README.md). Checks the rule against its own counts, not beta itself.")
+import itertools, math
+groups={'A':[1,7,24],'B':[2,22],'C':[3],'D':[4],'E':[5,20,21],'F':[6,18],'G':[8],'H':[9],'I':[23],'J':[26]}
+required=[10,11,13,15,16,17,19,25]; free=[12,14]
+assert sorted(sum(groups.values(),[])+required+free)==list(range(1,27))
+L='ABCDEFGHIJ'
+def expensive(on):
+    o=lambda *g:all(x in on for x in g)
+    if o('B','E') or o('C','G') or o('A','G','H'): return True
+    BC_EG=o('B','C') or o('E','G')
+    coral=o('A','B') or (o('H') and BC_EG); blue=BC_EG or (o('H') and o('A','B')); gold=o('A','G')
+    if coral and (o('D','J') or o('F','I')): return True
+    if blue and (o('D','F') or o('I','J')): return True
+    if gold and (o('D','I') or o('F','J')): return True
+    return False
+pats=[frozenset(c) for k in range(11) for c in itertools.combinations(L,k)]
+e={p:expensive(p) for p in pats}
+assert all(e[p] <= e[q] for p in pats for q in pats if p<=q), "not monotone"
+count=sum(math.prod((2**len(groups[g])-1) if g in p else 1 for g in L) for p in pats if e[p])*4
+minimal=[p for p in pats if e[p] and not any(e[p-{g}] for g in p)]
+sizes={}
+for p in minimal:
+    n=math.prod(len(groups[g]) for g in p); sizes[8+len(p)]=sizes.get(8+len(p),0)+n
+# future-addition classes on group patterns
+fut={p:tuple(e[p|q] for q in pats) for p in pats}
+m=len(set(fut.values()))
+print("selections needing 16:",count,"(source 219,012) | minimal group patterns:",len(minimal),"(17) | minimal selections by size:",dict(sorted(sizes.items())),"total",sum(sizes.values()),"(85: 7, 3, 42, 33)")
+print("future classes on groups:",m,"| with the 8 required lines: 256 x",m,"=",256*m,"states ->",math.ceil(math.log2(256*m)),"bits (source 15)")

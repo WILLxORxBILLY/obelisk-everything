@@ -485,6 +485,28 @@ These confirm section 1.14, sense 1: the test must include the questions that th
    - The stated adaptive protocol recovers every panel with 7 answers, the counting minimum.
    - Not checked: the claim that the 128 panels are exactly the group's word answers, and the two-test result given D. Both need the word action, which is defined earlier in the study.
 
+17. **What a record costs the return** (`3-studies/whole-picture-and-reviews/session-boundary-01a2820c`, `Return.md`).
+   - The prepared state $\psi=(2,1,1,1,-1,-1)/3$ follows from the reflection.
+   - Printing a constant, "did the pairing change", the pairing up to exchange, or the full pairing gives returns 1, 41/81, 23/81 and 7/27, as stated.
+   - The two-branch formula $p=4(N-1)\sin^2(\varphi/2)/N^2$ holds for N = 2, 6 and 24.
+   - The echo at crossover 1/50 is 16/25.
+   - In plain words: the more a record keeps about the midpoint, the less often the system can return. This is backreaction measured as a probability.
+18. **Closing outputs against inputs** (`3-studies/exchange-and-witnesses/encounter-to-closure-dec18`, `Bridge.md`).
+   - Of the six candidate laws, only $F(x,y)=(2x-y,x)$ completes the triangle from $(a,a,b)$.
+   - The contact matrices are as stated, with $(\ell r)^3=-I$ and $\ell r\ell=r\ell r$, generating 24 matrices.
+   - $M_P$, $M_Q$ and $M_{PQ}$ match, each squares to $-I$, and $QP=-PQ$. The eight form a closed quaternion group.
+   - The closing colorings are 27 for the identity and 3 for every other element, including the central $-I$.
+   - So the sign that every internal comparison misses becomes visible once each ending is compared with its beginning.
+19. **Neutral records** (`3-studies/memory-and-records/neutral-records`).
+   - Equal comparisons mean equal or complementary strings, giving $2^{n-1}$ classes, for n = 1 to 6.
+   - A Pauli word survives the simultaneous flip exactly when its count of Y and Z is even, for n = 1 to 3.
+   - The exchange observable separates $A\pm B$.
+20. **The Tetrahedron Theorem's counts** (`3-studies/exchange-and-witnesses/beta-relations`). From the stated rule:
+   - 219,012 selections need dimension 16.
+   - There are 17 minimal patterns and 85 minimal selections, sized 7, 3, 42 and 33 at 10 to 13 lines.
+   - A record predicting the cost after every future addition needs $256\times101=25{,}856$ states, which is exactly 15 bits.
+   - This checks the rule against its stated counts. It does not check β itself, which needs the underlying quantum calculation.
+
 **Skipped:** `grounding-29199` ("3 of 29 columns"). Its closure circuit is defined in another folder, and the wording is not exact enough to rebuild it without guessing.
 
 **Could not rerun:** `nist-recovery`. Its raw NIST tables are not in the collection; the folder holds only the README and a Lean file.
@@ -495,7 +517,7 @@ These confirm section 1.14, sense 1: the test must include the questions that th
 - `cycle-reuse-01a29159` says "An invariant quadratic had been treated as affine."
 - `obl-a1-a2-derivation` proposes changes to decisions 03, 04 and 16 of the Dec 20 language reconciliation.
 
-Apart from the sixteen replays above, none of these was rerun by me. The P vs NP cycle folders and several outside-problem folders use very confident wording. Nobody rechecked them.
+Apart from the twenty replays above, none of these was rerun by me. The P vs NP cycle folders and several outside-problem folders use very confident wording. Nobody rechecked them.
 
 ---
 
