@@ -441,4 +441,17 @@ rep10=sum(1 for L in msets(5,range(1,5)) if len(set(L))>1)   # p | m: a doubled 
 check(f"prime power means: p=7, m=15 witness has equal means 4,20,112,668,4144 and sixth means 184820/7 vs 26396 (difference 48/7): {w_ok}; p=5 bounded search over {checked} m-lists with entries 1..7: {viol} counterexamples; doubling any of {rep10} nonconstant 5-lists evades it at m=10, as stated",
       w_ok and viol==0)
 
+# 16. Quarter turn from two readings (THE-OPERATIONAL-SPINE §V): successor (a,b) -> (b, f(a,b)) for the 16 Boolean f;
+#     requiring all four pairs on one cycle (bijective, reachable) leaves only f = 1 xor a: 00->01->11->10->00. Swap is bijective but splits.
+one_cycle=[]; bij=[]
+for ft in itertools.product([0,1],repeat=4):
+    st=lambda a,b:(b,ft[2*a+b])
+    img={st(a,b) for a in (0,1) for b in (0,1)}
+    if len(img)==4:
+        bij.append(ft); x=(0,0); orbit=[x]
+        for _ in range(3): x=st(*x); orbit.append(x)
+        if len(set(orbit))==4 and st(*orbit[-1])==(0,0): one_cycle.append(ft)
+check(f"quarter turn: {len(bij)} bijective shift rules, single four-cycle only for f table {one_cycle} (f(a,b)=1 xor a); the swap (f=a) is bijective with split orbits",
+      one_cycle==[(1,1,0,0)] and (0,0,1,1) in bij)
+
 print(f"\n{sum(OK)} of {len(OK)} replays pass")
