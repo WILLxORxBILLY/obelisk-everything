@@ -1279,6 +1279,964 @@
   [
    "PUB",
    "| Cube game: scaled optimum at least e^(\u22121/2) in any limit, eventually below any number above e^(1/2); last signed norm at most 1.576322 under moment and face hypotheses. | `3-studies/outside-problems/public-record-magic-limit` (folders `\u2026/leading`, `\u2026/extremal`, `\u2026/flux/response`) | none for the interval; for the last bound `Bound.obl` and `Repair.obl` check finite tables (their own row) | no `.obl` judgment states a bound on the game | `possibleConstant` (`leading/Lower.lean`); `uniformWalk`, `eventualWalk` (`extremal/Ceiling.lean`); `finish` (`response/Probe.lean`) and the weighted form in `Integrated.lean`; `threshold`: g below w for r = 51, 52 and from 53, from cost and amplitude hypotheses | Lean for each end of the interval, as separate theorems; for 1.576322 Lean has the implication and the tables, and the steps that tie them to the operator are written, by the report and by the reader; the constant is open | [OB-PUB-4-012, OB-PUB-4-056, OB-PUB-4-057, OB-PUB-6-033, OB-PUB-6-030, OB-PUB-6-034, DN-PUB-88, DN-PUB-84] |"
+  ],
+  [
+   "PGLA",
+   "| A turn at one positive contact gives the same next graph in both directions exactly when neither end has another positive contact; on four ports 12 of 192 contacts agree | 1-obl-language/20261222-repo-obelisk-obl-foundations/obl-forced-29580 | `banks/m1.obl` to `banks/m63.obl` | none: each of the 63 programs only turns every positive contact both ways; the study's script compares the results and asserts the condition contact by contact | `Direction.both_directions` (line 35), `Direction.fixed` (line 15) and `Direction.record_alone` (line 51), `Probe.lean` | Lean 4.36 checked 15 new results, by the report; the count stands in the study's log; nothing rerun here | [DN-PGLA-01, DN-PGLA-02, DN-PGLA-04, DN-PGLA-06, DN-PGLA-08, DN-PGLA-09, PG-001-028, PG-001-029] |"
+  ],
+  [
+   "PGLA",
+   "| On a path of four ports the six comparisons before a turn across the middle contact do not fix the new comparison of A and C; the direction bit does | 1-obl-language/20261222-repo-obelisk-obl-foundations/obl-forced-29580 | `Direction.obl` (two cases; every column typed in from the results of `Both.obl`) | `refute covers` and `refute derive` from the six columns; `prove covers` and `prove derive` with `direction`; `prove force(r12,1,ac,\"free\")` | `Direction.split` (line 97), `Direction.concrete_force` (line 181) and `Direction.one_bit` (line 62), `Probe.lean` | accepted, by the report; the judgments check typed-in columns; Lean as in the row above. Part 2 already has two rows that name this program: one on its two `force` lines, and one, filed under `obl-direction-29580`, on the six comparisons and the direction bit. New here: every column is typed in, and the Lean statements beside it | [PG-001-022, PG-001-023, DN-PGLA-66, DN-PGLA-73, DN-PGLA-03] |"
+  ],
+  [
+   "PGLA",
+   "| For a positive pair a turn in either direction gives the same profile; with the two participants kept apart, the comparison with the original tells which slot was turned | 1-obl-language/20261222-repo-obelisk-obl-foundations/obl-forced-29580 | `Profiles.obl` | `prove force(u,1,v,1)`, `prove force(v,1,u,1)` and `prove covers(u,v)` on the two turns; `prove force(x,1,y,\"free\")` and `refute covers(x,y)` on a turned slot against a kept one | `Direction.turned_profile` (line 78) and `Direction.slot` (line 86), `Probe.lean` | accepted, by the report; both turned readings are the constant 1 in the program, so the three judgments on them hold by construction | [PG-001-024, PG-001-025, DN-PGLA-71, DN-PGLA-72, DN-PGLA-80] |"
+  ],
+  [
+   "PGLA",
+   "| Under the supplied degree rule, on three graphs of seven ports, exactly one ordered pair may act in each graph | 1-obl-language/20261222-repo-obelisk-obl-foundations/obl-forced-29580 | `Seven.obl` (147 cases, 31 typed-in columns, 51 paid steps) | `prove force(one,1,other(ready,expected),0)`: the rule equals a typed-in column with three ones; three more `force` lines follow from the product | none in the folder; the report cites `participation-trace/selector/Probe.lean` for the one match and the next graph | accepted, by the report; the degree bits come from a data file; the next graph and the reverse rule are not in the program | [PG-001-026, PG-001-027, DN-PGLA-16, DN-PGLA-13, DN-PGLA-10] |"
+  ],
+  [
+   "PGLA",
+   "| The same degree rule beside the runtime: over 126 ordered pairs in three phases the admitted pair is the one with an edge, a leaf and a unique lower neighbour | 1-obl-language/20261222-repo-obelisk-obl-foundations/house-29203/network/sovereign | `Fresh.obl` | `prove force(unit,1,error,0)` against a typed-in column with three ones; `refute covers([phase,receiver],admitted)` | none | `Runtime.md` does not name the program; the page *Causal nets* of the folder shows it (`view.js`, lines 6 and 27); its generating script checks the return to the first graph and that each send makes the next contact | [PG-001-003, DN-PGLA-61, DN-PGLA-20, DN-PGLA-21, DN-PGX-04] |"
+  ],
+  [
+   "PGLA",
+   "| A transfer commits exactly when four conditions hold together: authority, a shared port, a forced reading, the receiver's assent; no three of them fix the commit | 1-obl-language/20261222-repo-obelisk-obl-foundations/house-29203/network/sovereign | `Admission.obl` (16 cases, three paid steps) | `prove covers` from the four columns; four `refute covers` with one column dropped; four `prove force(commit,1,\u00b7,1)` | none | named by the runtime's report; the judgments follow from the form of the product; the host reads its gate from the computed column | [PG-001-001, PG-001-002, DN-PGLA-19, DN-PGLA-18, DN-PGLA-63, DN-PGLA-64] |"
+  ],
+  [
+   "PGLA",
+   "| Ordered lines compose through a shared middle port, in the order where the second end of the first line is the first end of the second | 1-obl-language/20261222-repo-obelisk-obl-foundations/house-29203/network/sovereign; 1-obl-language/20261222-repo-obelisk-obl-foundations/obl-direction-29580 | `Junctions.obl`, `Wire.obl` | ten `prove compose` on four ports, no refusal judged; in `Wire.obl` two `prove compose` and two `refute compose` for the reversed orders | `Flow.wire` (line 127), `Probe.lean` of obl-direction-29580: with one shared port and the fitting order the outer ends differ | named by both reports; the ten compositions are those of the runtime's four owner pairs | [PG-001-005, PG-001-006, PG-001-020, DN-PGLA-65, DN-PGLA-77, DN-PGLA-85] |"
+  ],
+  [
+   "PGLA",
+   "| On four sites the three bits relative to one site and the eight classes of futures fix each other; one or two of the three bits are not enough | 1-obl-language/20261222-repo-obelisk-obl-foundations/house-29203/network/sovereign | `Signed.obl`, `Odd.obl` (16 cases each) | `prove covers(relative,future)`, `prove covers(future,relative)`, three `refute covers`, four `prove covers(relative,next\u2026)`; the class columns are typed in | none | `Runtime.md` does not name the programs; the page *Causal nets* of the folder says that the three relative bits suffice (`view.js`, line 6); the classes and the steps are in the generating script | [PG-001-007, PG-001-008, DN-PGX-01] |"
+  ],
+  [
+   "PGLA",
+   "| A formula with three paid steps picks the states that every step leaves unchanged: two of sixteen when the sign control is 0, none when it is 1 | 1-obl-language/20261222-repo-obelisk-obl-foundations/house-29203/network/sovereign | `Signed.obl`, `Odd.obl` | `prove force(unit,1,delta,0)`: the formula equals the typed-in column `stable`; in `Odd.obl` also `prove force(unit,1,stable,0)` | none | `Runtime.md` does not name the programs; the page *Causal nets* of the folder shows the stable assignments of both cycles (`view.js`, line 10); that the typed-in column lists the states unchanged by every step, for an even and an odd cycle of signs, is the generating script's computation | [PG-001-008, PG-001-009, PG-001-010, DN-PGX-03] |"
+  ],
+  [
+   "PGLA",
+   "| Two cross writes, each depending on the other copy, lose information together; one more bit, a xor d, gives all eight bits back | 1-obl-language/20261222-repo-obelisk-obl-foundations/house-29203/network/sovereign | `TwoCopies.obl` (256 cases, three paid steps) | `refute covers(record,target)`, `prove covers([record,repair],target)` and two `prove force` lines for an explicit decoder | none | `Runtime.md` does not name the program; the page *Causal nets* of the folder says that saving a xor d splits every collision (`view.js`, line 6) | [PG-001-011, PG-001-012, DN-PGX-02] |"
+  ],
+  [
+   "PGLA",
+   "| On one shared question exactly one side can send exactly when exactly one side forces an answer, and then the forcing side sends | 1-obl-language/20261222-repo-obelisk-obl-foundations/obl-direction-29580 | `Local.obl` (nine cases, six typed-in columns) | `prove force(unit,1,other(other(canA,canB),unequal),0)` and `prove force(unequal,1,other(canA,knownA),0)` | `Flow.one` (line 108), `Probe.lean` | 19 Lean theorems and 29 judgments, by the report; who can send is typed in. Part 2 has a row on two other judgments of this program (the two `covers` lines) | [PG-001-014, DN-PGLA-31, DN-PGLA-79, J-extra-000-063] |"
+  ],
+  [
+   "PGLA",
+   "| On the question of who sent, one key gives each of the four results of force: one sender, the other, free, and no case | 1-obl-language/20261222-repo-obelisk-obl-foundations/obl-direction-29580 | `Requests.obl` (four typed cases) | `prove force(key,0,sender,0)`, `prove force(key,1,sender,1)`, `prove force(key,2,sender,\"free\")`, `prove force(key,3,sender,\"infeasible\")` | none for these lines; `Flow.complete` (line 138) has the general form | accepted, by the report. Part 2 has a row on another judgment of this program: prior, key and message do not cover the sender | [DN-PGLA-60, PG-001-019, DN-SPINE-127] |"
+  ],
+  [
+   "PGLA",
+   "| On the two requests that give a new answer the saved prior leaves the sender free and the key fixes it | 1-obl-language/20261222-repo-obelisk-obl-foundations/obl-direction-29580 | `NewReading.obl` (two typed cases) | `prove force(prior,1,sender,\"free\")`, `refute covers(prior,sender)`, `prove covers(key,sender)`, `prove derive([key],sender)` | none | accepted, by the report | [PG-001-015] |"
+  ],
+  [
+   "PGLA",
+   "| One comparison reads which of the two products of two turns was applied | 1-obl-language/20261222-repo-obelisk-obl-foundations/obl-direction-29580 | `Order.obl` | none: the column `test` is computed and not judged; the script asserts its values 1 and 0 | `Passage.order` (line 18), `Probe.lean` | Lean, by the report. Part 2 has a row on the two `covers` judgments of this program | [PG-001-016, DN-PGLA-78, DN-PGLA-84, mp-forcedir-005] |"
+  ],
+  [
+   "PGLA",
+   "| Each of 57 trees of requests returns the original comparison of sites 0 and 3 on the eight declared tables of its task | 1-obl-language/20261222-repo-obelisk-obl-foundations/obl-settlement-20261220/inquiry | `native/task10.obl` to `native/task95.obl` (57 files, 64 cases each, 17 to 99 paid steps) | one `prove force(inside,1,errorBit,0)` in each file: the error is forced to 0 on the eight cases marked `inside` | `Policies.lean`: 57 statements `j0`, one for each program, by kernel decision on packed columns | accepted and checked in Lean, by the report; nothing is judged on the other 56 cases of a file | [PG-003-003, PG-002-001, PG-001-031, DN-PGLA-41, DN-PGLA-37, DN-PGLA-82] |"
+  ],
+  [
+   "PGLA",
+   "| The difference of two readings with one of the two fixes their product, and a formula with one more paid step equals the product (that the difference alone does not fix it is in a row of part 2) | 1-obl-language/20261222-repo-obelisk-obl-foundations/obl-unified | `Four.obl` (four cases, 13 judgments) | `refute covers(difference,joint)`, `prove covers([difference,a],joint)`, `refute derive([difference],joint)`, `prove derive([difference,a],joint)`, `prove force(unit,1,other(joint,repaired),0)` | `Obelisk.kernel` (line 63), `Composition.lean` | 13 accepted, by the report | [PG-003-006, PG-003-007, PG-003-008, DN-PGLA-75, DN-PGLA-49] |"
+  ],
+  [
+   "PGLA",
+   "| A controller of nine private requests and a change of record format with one product agree with their tables on all 1,024 padded inputs | 1-obl-language/20261222-repo-obelisk-obl-foundations/obl-unified | `Resume.obl` (1,024 cases, 911 columns, 330 paid steps) | 32 `prove force(unit,1,other(X,expectedX),0)`: each built column equals a typed-in table | `Planes.lean`: `check_ask0` and 31 like it, by kernel decision; `roundtrip` (line 78) and `one_required` (line 100), `Composition.lean`: the change of format returns and needs one product | 32 accepted; Lean verified 32 equalities; the translation code is trusted, by the report | [PG-003-011, PG-003-012, PG-003-013, DN-PGLA-74, DN-PGLA-50, OB-EARLY-1-036, DN-PGLA-48] |"
+  ],
+  [
+   "PGLA",
+   "| The triple parities of four targets of four bits equal a typed-in table on all 256 pairs of shifts, or its complement; two targets of weight nine have different tables | 3-studies/computation/pnp-ceiling | `Point.obl`, `Triple.obl`, `NineA.obl`, `NineB.obl` (256 cases, 32 paid steps each) | one `prove covers(other(u0,u0),other(u94,[table]))` in each file: against the zero record the built column differs from the table by a constant | `Ceiling.decode` (line 34), `Probe.lean`: the fibre decoder; no Lean statement on the table | evaluated by the pinned programs, by the report; the decoder, the rank and the least record are written proofs; a later study holds the files again as strict equalities | [PG-003-018, PG-003-019, PG-003-020, PG-003-021, PG-003-022, PG-003-023, DN-PGLA-55, DN-PGLA-51, DN-WITN-61] |"
+  ],
+  [
+   "PGLA",
+   "| A function of four bits with two products sits inside an odd function of six bits built with seven; it equals a typed-in table on 64 inputs, or its complement | 3-studies/computation/pnp-ceiling | `Lift.obl` (64 cases, seven paid steps) | `prove covers(other(u0,u0),other(u20,[table]))` | `Ceiling.evalPoint` (line 7), `Probe.lean`: an abstract lemma on maps that keep zero and AND; none on the bound | evaluated, by the report; the bound of n + 1 more products is a written proof | [PG-003-014, PG-003-015, PG-003-016, DN-PGLA-54, DN-PGLA-57] |"
+  ],
+  [
+   "PGCO",
+   "| With one independent switch bit for each of three shears at m = 3, the answer is built with six paid steps and matches a table on all 512 inputs | 3-studies/computation/pnp-controlled-turns | `Controlled0.obl`, `Controlled256.obl` | one `prove covers` in each: under a constant record the difference between the output (6 `change`) and a 256-entry table is the same on every case | `Scalar.lean`: `bound` (a build with k crossings separates at most 2^k control settings, under two conditions on shifts), `flatFree`, `eraseStep` | the count m + r is built; that it is least is a written deduction; `bound` is kernel-checked, by the report; the strict copy in concord-29159 forces the difference to 0 | [PG-004-001, PG-004-002, PG-004-003, DN-PGCO-01, DN-PGCO-25, ST-B009-014] |"
+  ],
+  [
+   "PGCO",
+   "| Switches given as a product of two vectors: the answer is built with 2m = 6 paid steps at m = 3, with one index on the left side | 3-studies/computation/pnp-factored-exact | `Fold0.obl`, `Fold256.obl` | one `prove covers` in each, of the same form, against a table with 112 ones | `Extract.lean`: `form`, `extractOne`, `composeOne` (one coordinate at a time) | the construction only; the lower bound and the step to m coordinates are written proofs, by the report | [PG-004-016, PG-004-017, PG-004-019, DN-PGCO-26, ST-B011-007, ST-B011-011] |"
+  ],
+  [
+   "PGCO",
+   "| The matching of 18 edges on 108 bits is built with 72 paid steps and matches a table on 256 sampled rows; two local identities hold on all their settings | 3-studies/computation/pnp-directed-72 | `Matching72.obl`, `Cancel0.obl`, `Cancel256.obl`, `Cross.obl` | one `prove covers` in each: Matching72 against a table with 156 ones; the three others against the all-zero table, so their output is constant on 512 and on 256 settings | `Directed.lean`: `cancel`, `crossCoeff`, `clash` | upper bound and two local identities; the sweep and the count for the lower bound 72 are written arguments, by the report | [PG-004-013, PG-004-015, PG-004-006, PG-004-010, DN-PGCO-27, ST-B011-006] |"
+  ],
+  [
+   "PGCO",
+   "| The staircase graph on four vertices: 8 = m + n paid steps, on every one of the 4,096 inputs, in 16 batches | 3-studies/computation/pnp-graph-turns | `Stair0.obl` to `Stair3840.obl` (16 files, one body) | one `prove covers` in each batch, against 7 distinct tables in all | `Charge.lean`: `amortized` (8d \u2264 8k + r), `seven`, `disappears`, `restored`, `orthogonal` | upper bound on one graph; the lower bounds of the report are written arguments with the abstract Lean recurrence | [PG-004-020, PG-004-021, PG-004-022, PG-004-052, DN-PGCO-28, ST-B011-018, ST-B011-021] |"
+  ],
+  [
+   "PGCO",
+   "| Six disjoint edges: the target is built with 24 paid steps and matches a table on 212 rows; the last-gate circuit on all 64 settings | 3-studies/computation/pnp-six-closure | `Matching.obl`, `LastGate.obl`, `Leaf1.obl`, `Leaf17.obl`, `Leaf33.obl`, `Leaf49.obl` | one `prove covers` in each: Matching (24 `change`), LastGate (4), each Leaf (18) | `Last.lean`: `one`, `weighted`, `obstruction`, `inactive`, `zeroEnd`, `packing` | upper bound and test tables; the lower bound 12 + 12 is a written proof, not a kernel check of the minimum, by the report | [PG-007-008, PG-007-009, PG-007-004, PG-007-006, PG-007-007, DN-PGCO-33, ST-B011-047, ST-B011-051] |"
+  ],
+  [
+   "PGCO",
+   "| Two graphs on 144 inputs, a matching and a crossed one, each built with 96 = m + n paid steps and matched to its table on 256 sampled rows | 3-studies/computation/pnp-transversal | `Matching96.obl`, `Crossed96.obl`, `Opposite.obl` | one `prove covers` in each; `Opposite.obl` judges the product of a column with its complement to be constant, an identity | `Rank.lean`: `translate`, `independentCount`, `average` | the upper construction on samples of 2^144 inputs; the sweep for the lower bound is written mathematics, by the report | [PG-007-012, PG-007-014, PG-007-016, PG-007-011, DN-PGCO-32, ST-B011-052, ST-B011-055] |"
+  ],
+  [
+   "PGCO",
+   "| Matched pairs with an added permutation, six cases: the bank has n + D + [k > 0] judged readings and D + k paid steps | 3-studies/computation/pnp-port-reduction | `Pair6.obl`, `Swap6.obl`, `Ring6.obl`, `Pair8.obl`, `Swap8.obl`, `Ring8.obl` | 7, 13, 21, 9, 15 and 36 `prove covers`, one for each reading of the bank against a listed table; 3, 7, 15, 4, 8 and 28 `change` | `Pair6.cert.lean`: seven `covers` theorems | the bank is built; that it is least is a proof on paper; by the report a Python script checks each table entry, zero included | [PG-006-013, PG-006-015, PG-006-017, PG-006-019, PG-006-020, PG-006-022, DN-PGCO-02, DN-PGCO-04, ST-B011-039] |"
+  ],
+  [
+   "PGCO",
+   "| x1x2x3 + x4x5 is built with three products on all 32 inputs: the report's target where linear identities certify 2 and quadratic ones 3 | 3-studies/computation/pnp-history | `Joint.obl` (beside it `Sparse5.obl`, `Sparse7.obl`, `Sparse8.obl`, `Witness.obl`) | one `prove covers` in each; Joint: 3 `change`, a table with 10 ones | `Probe.lean`: `noSeparator`, `collision` | the circuit only; that three products are needed, and the barrier theorem, are written proofs, by the report | [PG-005-006, DN-PGCO-29, ST-B011-024, ST-B011-026] |"
+  ],
+  [
+   "PGCO",
+   "| On eight clause bits: satisfiability is built with 7 paid steps and the second decision with 35; ten programs give the bits of four block sums; all 256 cases | 3-studies/computation/pnp-orbit | `Full.obl`, `Visible.obl`, `Sum0Bit0.obl` to `Sum3Bit0.obl` | one `prove covers` in each of 12 files | `Probe.lean`: `invisible`, `reveal`, `noDecode` | tables matched; the observation theorem and the size of the rival's circuit are written proofs, by the report; that `Visible.obl` is the rival B\u2082 is the reader's reading | [PG-005-025, PG-006-010, PG-006-011, DN-PGCO-31, ST-B011-033, ST-B011-036] |"
+  ],
+  [
+   "PGCO",
+   "| Of all 512 rules that pick one of two encounters at nine states of a junction, eight lose nothing; one of them reaches the required preparation from the uniform start | 3-studies/exchange-and-witnesses/endogenous-01a2915b | `Exhaust.obl` (512 cases; no typed-in next-state column; what each encounter does is written into the expressions); `Admission.obl` on the eight survivors | 17 `force` proved, among them: lossless equals a mask of three bits on every rule; lossless and preparing equals one named rule; among lossless rules preparing is free; 1 `covers` refuted. Admission: some right encounter, and none at the two silent cells with no positive outer comparison, equals that rule | `log/optional/Exhaust.lean` decides literal vectors (reader's card) | programs with expected results; the report is the session's answer of 20 December, outside the folder: these conditions do not by themselves force the preparation; one line of the blueprint's evidence file has the counts eight and one | [PG-008-019, PG-008-020, DN-PGCO-17, DN-PGCO-38, DN-PGCO-19, PG-008-022, PG-008-023, DN-PGCO-16, S-sessions-016-049] |"
+  ],
+  [
+   "PGCO",
+   "| Two rival grants on one bank of pair comparisons each cost exactly one paid step, each has the same value again at the reflected successor, and they differ | 3-studies/exchange-and-witnesses/endogenous-01a2915b | `Rivals.obl` | `build` at 0 refuted and at 1 proved for each grant; `force`: the difference of the two is free over all cases; both retrace errors forced 0; 2 `covers`: the successor recovers the state | none for this file | a program with expected results; the listed successor columns are judged against the computed ones; its header calls the assignment of types a hypothesis; by the session's notes only one of the two prepares the target, which this file does not judge | [PG-008-016, PG-008-017, PG-008-018, DN-PGCO-20, DN-PGCO-39, DN-PGCO-21, N-notes-002-023] |"
+  ],
+  [
+   "PGCO",
+   "| The permission for the right encounter costs exactly one paid step; the next state recovers the one before; at a silent middle, access through it alone lacks the needed value | 3-studies/exchange-and-witnesses/endogenous-01a2915b | `Attach.obl`, `Junction.obl`, `Boundary.obl` | Attach 88 judgments, Junction 115, Boundary 38: `build` at 0 refuted and at 1 proved; `covers` of the state by its successor; in Boundary four `force` on the cases with no escape, and one for the direct reading | `Attach.lean`: the 88 judgments of `Attach.obl` (reader's card) | programs with expected results; the report is the session's answer of 20 December, outside the folder; `Boundary.obl` calls its limit on access an extra premise of admission | [PG-008-006, PG-008-007, PG-008-008, PG-008-012, PG-008-013, PG-008-014, PG-008-015, S-sessions-016-048] |"
+  ],
+  [
+   "PGCO",
+   "| Two rings round one receiver, four pairs of sizes: a typed-in clock column is judged derivable from readings that tell all states apart; nine steps cancel all bits and pairs | 3-studies/exchange-and-witnesses/clocks-29078 | `Cycle3_4.obl`, `Cycle3_5.obl`, `Cycle3_6.obl`, `Cycle4_6.obl`; `Obstruction.obl`; `Grade.obl` (no judgment) | 5 `prove derive`: the clock is all zero for the two pairs with gcd 1, two bit columns for gcd 3, one for gcd 2. Obstruction: `cancel` proved for 28 columns on 18 cases, refuted when the cubic column is added | `Odd.lean`: `legal`, `grading`, `noQuad` | the `derive` judgments hold for any column (text count of this pass); the theorem on the gcd is a written proof; the obstruction is also in Lean | [PG-007-031, PG-007-032, PG-007-033, PG-007-034, PG-007-036, PG-007-035, DN-PGCO-15, OB-BANK-1-011, DN-BANK-50] |"
+  ],
+  [
+   "PGCO",
+   "| In the larger device of the study, the exact next state under an actor live at the origin: one product for d = 2, three for d = 4 | 3-studies/exchange-and-witnesses/first-orbit-3e80 | `Seed.obl`, `Degree.obl`, `Orbit.obl` | Seed, 13 judgments: `build` at 0 refuted, at 1 proved; `encode` 0 at width 2 and 1 at width 1. Degree, 3: gap forced 0 on 16 inputs; `cancel` proved for the four input bits, refuted for the target. Orbit: 61 `covers` under a constant record, 12 of an expression against itself | `Orbit.lean`: `three`, `four`, `dichotomy`, `freeObject`; `Parity.lean`; `Seed.lean` (generated) | the bound d \u2212 1 for even d is a written proof; Lean has the classification on the plane; by the report | [PG-009-009, PG-009-010, PG-009-006, PG-009-007, PG-009-008, DN-PGCO-12, DN-PGCO-13, DN-PGCO-14, ST-B018-023] |"
+  ],
+  [
+   "PGCO",
+   "| From two bits, *at least one* and *both yes* together cost exactly one paid step; *both yes* is free from *at least one* and *do they differ* | 3-studies/exchange-and-witnesses/remainder-29199 | `Both.obl` | `build` of the pair at 0 refuted, at 1 proved; `build` of *both yes* from the other two at 0 proved; `covers` refuted | `Probe.lean`: `forced` (above both inputs, a on (a, a), order kept: the join), `safe`, `cancel_iff`, `decode` | same as the report; join uniqueness in the Lean log, by the report | [PG-009-035, DN-PGCO-10, DN-PGCO-08, DN-PGCO-37] |"
+  ],
+  [
+   "PGCO",
+   "| On four profiles one shared paid step builds both targets, the product and its sum with one input; `build` gives the all-ones column at no paid step | 3-studies/exchange-and-witnesses/compose-audit-3e80 | `Joint.obl`, `Constants.obl` | Joint, 26 judgments: `build` of the two targets at 0 refuted and at 1 proved; `compile` to 3 and to 4 classes; `reuse` and `reversible` proved and refuted. Constants: 1 `prove build` at budget 0 | `Joint.lean`, `Strict.lean` and three more (not read by the card) | the two build counts as in the report; two of the 26 judgments are `covers` of a reading by itself; that no number of paid steps gives the constant without one stands in the report only, which calls this a boundary of convention | [PG-007-040, PG-007-041, PG-007-039, ST-B018-012, DN-PGCO-22] |"
+  ],
+  [
+   "PGCO",
+   "| Two gates on nine inputs, before and after one crossing: both lose nothing; one keeps its second output predictable from itself, the rival keeps neither | 3-studies/exchange-and-witnesses/separate-01a2915b | `Steps.obl` | 8 `covers`: 5 proved, 3 refuted | `Probe.lean`: `classify` (a braiding root of the crossing is (a + k(a \u2212 b), b + k(a \u2212 b)) with k\u00b7k\u00b7x = x), `realize`, `form`; `Steps.lean` (generated) | two instances only; the classification is in Lean in both directions, by the evidence file; placement and return costs are hand arguments | [PG-010-004, PG-010-005, DN-PGCO-05, DN-PGCO-36, ST-B016-006] |"
+  ],
+  [
+   "PGCO",
+   "| A closed evaluator cannot tell x from x + R; with one more reading the bit is recovered; sign rows for n = 4; six axes need the repaired readings | 3-studies/exchange-and-witnesses/boundary-29078 | `Closed.obl`, `Split.obl`, `Defect.obl`, `Walk.obl` | Closed: `perp` refuted. Split: 2 `covers` refuted, 2 proved, `perp` proved, 3 `force` 0. Defect: 2 refuted, 16 `covers` and 64 `force` proved. Walk: 2 refuted, 12 `covers` proved | `Probe.lean`, six theorems (row of the proof-bank note) | finite cases; the count for k hidden directions and the sizes other than 4 are written or in Python (reader's card) | [PG-007-019, PG-007-020, PG-007-021, PG-007-022, PG-007-023, PG-007-025, ST-B016-029] |"
+  ],
+  [
+   "PGCO",
+   "| On the plane of two ports the raw view under one turn compiles to four states; the middle reading leaves the later one free, and the earlier one fixes it | 3-studies/exchange-and-witnesses/formation-3e80 | `Formation.obl`, `two_continuations.obl` | Formation, 13: `compile` to 4, `reuse` proved, 5 `force`, 4 `covers` refuted, 1 proved, 1 `derive`. two_continuations, 5 `force`: three classes partition 36 ordered pairs | `Formation.lean`: `root`, `fourOnly` and five more; `Memory.lean`, `Monoid.lean` (reader's card) | the columns (1,0), (1,1), (1,0) as in the report; the counts 6, 6 and 24 are not judged; the theorem on 2^n states is in Lean, by the report | [PG-009-011, PG-009-012, PG-009-013, ST-B018-025] |"
+  ],
+  [
+   "PGCO",
+   "| On nine input pairs of three profiles the two outputs together recover the input and neither alone does, for the fold and for its rival | 3-studies/exchange-and-witnesses/confluence-01a2915b | `Fold.obl`, `Undo.obl`, `Residue.obl`, `Rival.obl` | 11 `covers`: Fold and Undo 2 proved and 2 refuted each; Residue 1 and 1; Rival 1 proved | `Probe.lean` (`whole`, `regroup`, `different`, `loss` and others); four generated files | finite tables; that opposite readings do not force annihilation, and the group of odd order, are in the report and its Lean lemmas | [PG-007-042, PG-007-043, PG-007-044, PG-007-046, ST-B014-041] |"
+  ],
+  [
+   "PGCO",
+   "| Over nine ordered inputs a crossing keeps the reading of the ordered total as a partition and not the other reading; the two together recover the input | 3-studies/exchange-and-witnesses/order-01a2915b | `Contacts.obl` | 6 `covers`: 4 proved, 2 refuted | `Probe.lean`: `forced` and ten more; `Contacts.lean` (generated) | same finite facts as the report; the forcing theorem is in Lean only, by the study's account | [PG-009-026, PG-009-027, ST-B015-011] |"
+  ],
+  [
+   "PGCO",
+   "| After four calls the visible end state does not give the starting bit; with the emitted bit kept it does; the two-turn chart is one-to-one | 3-studies/memory-and-records/active-01a2915b | `Return.obl`, `Turns.obl`, `Star.obl` | 13 `covers`: Return 4 proved and 1 refuted, Turns 4 and 1, Star 2 and 1 | `Probe.lean`: `obstruction`, `collision`, `repair`, `balance`, `escape` and five more; three generated files | one two-state witness; the bound for every bijection is a written proof with Lean for local steps, by the report | [PG-010-016, PG-010-017, PG-010-018, ST-B039-006] |"
+  ],
+  [
+   "PGCO",
+   "| The three non-zero profiles compile to three states and run reversibly under the three turns; on all four, one reading is not reusable and the pair is | 3-studies/memory-and-records/quotient-3e80 | `Controls.obl`, `Feedback.obl`, `Lines.obl` | Controls 8 judgments (`compile`, `reversible`, `reuse`, 1 `covers` refuted); Feedback 5 (`force`, `covers`, `derive`); Lines 4 (`witness`, `compose`) | `Core.lean`, `Global.lean`, `Internal.lean`; `Feedback.lean` (generated) (reader's card) | the concrete cases; the statement on states with an active past is a written proof with Lean for the core identities, by the report | [PG-010-043, PG-010-044, PG-010-045, ST-B040-006] |"
+  ],
+  [
+   "PGCO",
+   "| On 16 sign cases a typed-in column equal to the parity of four sign bits is derivable from all four and from no three; a relative sign is constant | 3-studies/exchange-and-witnesses/sign-29078 and metric-29078 | `Derive.obl`, `Relative.obl`; `Exchange.obl`, `Futures.obl` | Derive 6 and Exchange 7 judgments: `derive` proved from the four bits and refuted from each three, `covers` by their sum proved. Relative: 2 `covers` under a constant proved, 2 refuted. Futures: 3 `derive` proved, 2 refuted | `Sign.lean`: `forced`; `Metric.lean`, six identities; two generated files | truth tables over typed-in columns; the amplitude theorem and the four-way equivalence are Lean algebra and written proofs, by the reports | [PG-010-006, PG-010-007, PG-009-024, PG-009-025, ST-B016-045, DN-BANK-65] |"
+  ],
+  [
+   "PGLB",
+   "| On 30 candidate families of four positions, ten fixed tests on triples tell the families apart, and so do seven readings chosen in turn. | 3-studies/memory-and-records/recur-29199 | `Repair.obl` | 30 cases: `refute covers([pairs],which)`; `prove covers` of `which` by ten typed test columns; `prove covers` by `r0` and six built readings (33 paid steps) | `Probe.lean` `third`, `recur`, `collision`, `anchor`: steps of the general theorem for n at least 5; none for the counts ten and seven | verified by the frozen core, by the report; that ten and seven are least comes from a separate search; the 20 test columns are typed in | [PG-011-010, PG-011-012, DN-PGLB-10, DN-PGLB-11, DN-PGLB-12] |"
+  ],
+  [
+   "PGLB",
+   "| A state has an active past exactly when every actor applied twice leaves it in place; on four profiles exactly one state has none. | 3-studies/memory-and-records/quotient-3e80 | none for the theorem; `Orbit.obl` judges the assumed identities | 61 `prove covers(z,reading)`: a constant record covers each of 12 gap, 9 rule, 36 crossing and 4 fuse readings, built with `other` and `turn` only, no paid step; 12 of the 36 crossing readings compare an expression with itself and hold by form (my count) | `Core.lean` `image`, `merger`, `uniqueLeaf` (0 `sorry` by text search) | Lean proof, by the report; abstract Lean proofs and executable tables are separate checks, by the report; `covers` by the zero record would pass a constant one too (the report of standing-3e80 says so of the same form; my reading for this file) | [DN-PGLB-47, DN-PGLB-48, DN-PGLB-49, PG-011-002, PG-011-003, PG-011-004, DN-PGLB-04, DN-PGLB-05] |"
+  ],
+  [
+   "PGLB",
+   "| On one pair of ports, the reading dx is no sum of x and y: one paid step is needed and enough; at width 2 it costs none. | 3-studies/memory-and-records/quotient-3e80 | `Panel.obl` | `refute build([x,y],[dx],0)`, `prove build([x,y],[dx,origin],1)`; `encode` 0 at width 2 and 1 at width 1; `refute covers([dx,y],x)` | none on the reading list | the report says that these judgments use declared language costs (Report.md, line 65; the cited record ends one sentence before) | [PG-011-005, PG-011-006, DN-PGLB-04, DN-PGX-11] |"
+  ],
+  [
+   "PGLB",
+   "| Cycles of 296 and of 270 turns on the path of eight anchors: each step is a constant away from a written sum of anchors, the last from the start. | 3-studies/memory-and-records/standing-3e80 | `Mirror.obl`, `Oriented.obl` | 296 and 270 `prove covers(zero,gap)`; no paid step; the sum of the two end anchors acts 12 and 36 times | `Standing.lean`: five small steps, by the report; not the bounds | the two programs replay native turns, by the report; a separate Python verifier checks that the gaps are zero; the bounds 270 and 296 are written proofs | [PG-011-023, PG-011-024, PG-011-026, PG-011-027, DN-PGLB-05, DN-PGLB-06, ST-B040-012] |"
+  ],
+  [
+   "PGLB",
+   "| One circuit on nine bits gives the next profile and the arrival mark on the 296 occupied states. | 3-studies/memory-and-records/standing-3e80 | `Selector.obl` | 9 `prove covers(zero,diff)`: each of eight next bits and the mark differs from a typed column by a constant over 296 rows; 503 paid steps | none | a construction, not a least gate count, by the report | [PG-011-029, PG-011-030, PG-011-031, DN-PGLB-46, DN-PGLB-09] |"
+  ],
+  [
+   "PGLB",
+   "| A mark made of one linear reading and one product of two others cannot be built with sums alone; one paid step builds it. | 3-studies/memory-and-records/standing-3e80 | `Reference.obl` | six cases: `refute build([odd,left,near],[mark],0)`, `prove build([odd,left,near],[mark],1)` | none read | by the report one product is sharp for a reversal-odd sign from two profiles, sums being free; the whole selector is not counted | [PG-011-028, DN-PGLB-07] |"
+  ],
+  [
+   "PGLB",
+   "| On 30 configurations (rings of 3 and 5) the grade, the sheet bit plus one phase bit, gives the asked mark; the sheet bit alone gives no formula. | 3-studies/memory-and-records/seam-29078 | `Grade.obl` | `prove covers(grade,asked)`, `refute derive([h],asked)`; the typed column `asked` equals the built grade (my reading of the columns) | `Witness.lean`: three small steps, by the report | a program; the counting proofs are in prose, by the report | [PG-011-021, DN-PGLB-14] |"
+  ],
+  [
+   "PGLB",
+   "| The circuit of guards and writes for the two rings with one added participant, on 30 configurations before its send and on 14, 4, 4 and 2 after. | 3-studies/memory-and-records/seam-29078 | `Gate1.obl` to `Gate4.obl`, `After1.obl` to `After4.obl` | none: no `prove` or `refute` line; 81 paid steps in each file | none for the circuit | by the report the programs recalculate every guard; the class counts 3n, 6n and 6n(n \u2212 1) are prose | [PG-011-013, PG-011-014, PG-011-015, PG-011-016, PG-011-017, DN-PGLB-14, DN-PGLB-13] |"
+  ],
+  [
+   "PGLB",
+   "| With the all-zero case present, the OR of three readings costs two paid steps; on the seven other cases the constant costs none. | 3-studies/obl-language/arkenos-source-3e80 | `Origin.obl`, `Restricted.obl` | 8 cases: `refute build([a,b,c],[active],1)`, `prove build([a,b,c],[active],2)`; 7 cases: `prove build([a,b,c],[active],0)`, which the free constant of `build` gives by itself (my reading) | `Center.lean`: the direction that removes the constant, by the report | both runtime checks passed, by the report; the generated `Restricted.lean` failed strict Lean for an unused argument, and a copy with one binder renamed passes; the bound n \u2212 1 for every n is a written degree argument | [PG-011-032, PG-011-033, DN-PGLB-15, DN-PGLB-16, DN-PGLB-17] |"
+  ],
+  [
+   "PGLB",
+   "| For 71 tasks the computed answer is the asked comparison on all eight rows and the trace gives it; the answer gives the trace in 26 tasks, not in 45. | 3-studies/obl-language/obl-final-20261220 | 71 files `policies/Policy*.obl` | in each file `prove force(unit,1,other(resultBit,e03),0)` and `prove covers(recorded,e03)`; `covers(e03,recorded)` proved in 26 files and refuted in 45 | `Policies.lean` (213 theorems by text count; not read) | checked by the native evaluator and Lean, by the report; finite simulations on supplied tables; in the 26 the record is the last reply, so two of the three judgments follow from the first | [DN-PGLB-18, DN-PGLB-19, PG-015-025, PG-015-004, DN-PGLB-27, PG-015-039] |"
+  ],
+  [
+   "PGLB",
+   "| On 96 tasks the selector gives one shortest first act in tasks 31 and 49, a tie in 24 tasks and no strict plan in 70. | 3-studies/obl-language/obl-final-20261220 | `Choice.obl` | six `prove force(unit,1,other(built,witness),0)`: four first-act flags, the tie flag and the no-plan flag equal six typed columns; 1,558 paid steps | `Selector.lean` (6 theorems by text count; not read) | six checked output columns, by the report; that words of length four are enough is an outside closure, by the report; the counts are of the typed columns (my count) | [PG-014-043, DN-PGLB-20] |"
+  ],
+  [
+   "PGLB",
+   "| Task 85: one order gives the opposite of the answer as its reply, the other the answer; the first keeps the left contact ready, the second the right. | 3-studies/obl-language/obl-final-20261220 | `Futures.obl` | 8 `prove force` on eight rows; two of them say that the other contact is left free; 2 paid steps | `FuturesCheck.lean` (24 theorems by text count; not read) | program and Lean, by the report | [DN-PGLB-45, PG-014-045] |"
+  ],
+  [
+   "PGLB",
+   "| Task 85: one plan gives the answer and leaves both contacts ready, with a trace that the answer fixes; a return sets nine readings to 1,0,0, 0,1,0, 0,0,1. | 3-studies/obl-language/obl-final-20261220 | `Return85.obl` | answer forced equal to `wanted`; `readyLeft` and `readyRight` forced 1; `covers` both ways between each of two traces and the answer (the second trace holds the answer itself, so that direction holds by form); nine more `force` lines; 130 paid steps | `Postcondition.lean` (16 theorems by text count; not read) | the two upper constructions, three and six requests, are proved by program and Lean, by the report; the lower bounds come from outside searches | [PG-014-047, DN-PGLB-22] |"
+  ],
+  [
+   "PGLB",
+   "| Task 85 after loss: a decoder on the answer and two private bits reproduces typed columns for checkpoint table, reply and next table; the answer alone does not fix it. | 3-studies/obl-language/obl-final-20261220 | `Acquire85.obl`, `Resume85.obl` | Acquire, 8 rows: the three bits, two of them built from eight typed readings, separate all eight rows; the typed table index has eight different values, so `covers(post,record)` and the three refutations with fewer bits hold by counting (my reading). Resume, 32 rows: 21 `force` against typed columns; the ten comparisons, the reply and the successor are built from the three bits and the request, so both `prove covers` hold by construction (my reading); `covers(answer,current)` refuted | `Handoff.lean` (30 theorems by text count; not read) | 30 finite checks, by the report; a count of state distinctions with a known menu and decoder, by the report | [PG-014-042, PG-014-046, DN-PGLB-21, DN-PGLB-25, DN-PGLB-26] |"
+  ],
+  [
+   "PGLB",
+   "| The answer with the fifth and seventh of seven replies fixes the ten comparisons of the checkpoint; no two of the three do. | 3-studies/obl-language/obl-implementation-edition | `TwoTap.obl` | 32 rows: 21 `prove force` against typed columns; the ten comparisons are built from the three bits alone, so `covers` by the three holds by construction (my reading); `covers` refuted for each two; 88 paid steps | `TwoTap.lean` (279 theorems by text count; not read) | the pinned run satisfied all 25 commands, by the report; no least gate count is claimed | [PG-015-041, PG-015-042, DN-PGLB-28, DN-PGLB-53] |"
+  ],
+  [
+   "PGLB",
+   "| Study 7 with one of six columns lost: a two-valued label with the five left gives the release and back; a five-valued label alone does; the two-valued alone does not. | 3-studies/obl-language/obl-final-20261220 | `Erasure.obl` | 16 rows: 12 `prove covers` (six losses, two directions); `covers(large,q)` and `covers(q,large)` proved; `covers(small,q)` and `covers(q,small)` refuted; 1 paid step | none on the reading list | a program; that two losses need all five classes is the report's argument | [PG-014-044, DN-PGLB-52] |"
+  ],
+  [
+   "PGLB",
+   "| For 175 readers of 62 tables: the reader's view with the label gives its answer, and the view with the answer gives the label. | 3-studies/obl-language/obl-reconciliation-20261220 | 62 files `proof/offers/Release*.obl` | 350 `prove covers`, two for each reader; the label is typed in | `Release.lean`: the general criterion, by the report (not read) | the tables check recovery and its converse and take a label as given, by the report | [DN-PGLB-29, PG-016-016, PG-017-001] |"
+  ],
+  [
+   "PGLB",
+   "| For each of 62 studies a store and its outputs are built from typed inputs: 95 stored bits and 97 output bits equal typed columns, and 350 recoveries hold. | 3-studies/obl-language/obl-reconciliation-20261220 | 62 files `proof/stores/Store*.obl` | 192 `prove force(unit,1,diff,0)` and 350 `prove covers` (my count of the text) | `Storage.lean` (542 theorems by text count; not read) | interpreter and Lean passed, by the report; the least alphabets and the 87 bits are a clique argument and a search outside the programs | [DN-PGLB-33, DN-PGLB-34, DN-PGLB-32, PG-018-002, PG-018-003] |"
+  ],
+  [
+   "PGLB",
+   "| 97 output bits of 62 direct encoders equal their typed targets. | 3-studies/obl-language/obl-reconciliation-20261220 | 62 files `proof/encoders/Encode*.obl` | 97 `prove force(unit,1,diff,0)` (my count of the text); 18 files have no paid step (reader's card) | `Encoders.lean` (97 theorems by text count; not read) | programs; no least gate count is claimed: in `Encode23.obl` a parity of three inputs is built with four paid steps | [PG-016-011, PG-016-012, PG-016-013] |"
+  ],
+  [
+   "PGLB",
+   "| With two senders and one receiver, the choice of the first sender is not fixed by its facts and the receiver's; the rival's offer, key and price fix it. | 3-studies/obl-language/obl-reconciliation-20261220 | `live/Pair.obl` | 4 rows: one `prove force` (never both senders); `covers` of the choice refuted (the fifteen columns of the first sender and the receiver are constant, so this says that the choice varies), then proved with the rival's three readings; `covers` of a next-state bit refuted; four `covers` proved once the choice bit is given | none | the report says that all seven native judgments check these distinctions; the file has eight judgment lines (my count) | [PG-015-047, PG-015-048, DN-PGLB-35] |"
+  ],
+  [
+   "PGLB",
+   "| On 1,000, 360, 24 and 4 rows the selector never chooses both senders. | 3-studies/obl-language/obl-reconciliation-20261220 | `live/batchTwo.obl`, `live/batchThree.obl`, `live/batchRights.obl`, `live/Choice.obl` | one `prove force(unit,1,overlap,0)` in each file; nothing else is judged | none | the agreement of the selector with a set-based policy on 127,384 rows is a host comparison, by the report; no Lean claim about all decisions | [PG-016-003, PG-015-043, PG-015-044, PG-015-045, DN-PGLB-36] |"
+  ],
+  [
+   "PGLB",
+   "| One seed under the neighbour-sum rule: on a line the next cell reads yes at ticks 1, 3, 7, 15, 31; on a ring of 32, not at 31. | 3-studies/obl-language/silent-seed-01a2915b | `growth/Line.obl`, `growth/Ring.obl` | 43 `prove force` in each file, one for each tick 0 to 42, with a null seed beside the pulse; only `other`, no paid step | none | ran in the pinned evaluator, by the report; that no finite machine makes the stream is a written proof; a ring of 2^r sites is zero from tick 2^(r\u22121) on | [PG-018-022, PG-018-023, DN-PGLB-37, DN-PGLB-38] |"
+  ],
+  [
+   "PGLB",
+   "| On 16 states the six pair comparisons do not fix the next contact; one colour bit at the junction does; the selector costs one paid step and not none. | 3-studies/obl-language/silent-seed-01a2915b | `Choose.obl` | `covers` of the five action flags refuted from the six comparisons and from the eight profile readings, proved with the colour bit; `build` proved at 1 and refuted at 0; 12 `force` for the next state; the new state covers the old | none | a program; the cycle of 16 is not judged (reader's card); the colour read is added access, by the study | [DN-PGLB-44, PG-018-010, PG-018-011] |"
+  ],
+  [
+   "PGLB",
+   "| Counts for the earlier row on 49 colour tables: one arriving-colour bit is enough in 14, not in 35; two tables alike but for the own view differ. | 3-studies/obl-language/exchange-concordance-285a9 | 49 files `models/Color_*.obl`; the pair is `Color_abd27a5d547b13ed.obl` and `Color_e98a46529734b0fa.obl` | eight `covers([lip,codeK],answer)` in each file, proved or refuted | none | programs with typed columns; the counts 14 and 35 are mine, from the text; no report in the folder | [PG-013-037, PG-013-038, PG-013-039, PG-012-002, PG-011-058] |"
+  ],
+  [
+   "PGOA",
+   "| One word of eight crossings on a star with a spoke takes (x, 0, s, q) to (x, 0, s + q, q); x zero or s, q crossing s. | 3-studies/obl-language/silent-seed-01a2915b | port/Port.obl | `force` proves, for each of the eight steps and for the end, that no slot of sixteen comparisons shows a difference from the expected four site values; the steps are turns placed by hand; the 58 `braid` terms are built and never judged | none | run: the pinned evaluator passed 80 judgments, by the report; the match of turns and crossings and the minimum of eight are a checker that the folder does not hold | [DN-PGOA-01, DN-PGOA-09, DN-PGOA-08, DN-PGOA-06, DN-PGOA-03] |"
+  ],
+  [
+   "PGOA",
+   "| A rival word with the same eight directed contacts gives back the whole start; so the start and the number of contacts do not fix the end. | 3-studies/obl-language/silent-seed-01a2915b | port/Port.obl | `force` proves the same check of no difference against the start values after the rival word, for x zero and for x s | none | run, by the report | [DN-PGOA-04, DN-PGOA-05, DN-PGOA-10] |"
+  ],
+  [
+   "PGOA",
+   "| On the path Q\u2013Y\u2013Z the ordered product of the three turns, put to s, reads 1 against q at the start and 0 at the target. | 3-studies/obl-language/silent-seed-01a2915b | port/Port.obl | two `force` judgments, each on one comparison | none | run, by the report; that every crossing on the path keeps this product, so that no word there reaches the target, is a written argument | [PG-019-003, DN-PGOA-07] |"
+  ],
+  [
+   "PGOA",
+   "| On 62 tables with 175 demands, a typed release lets each reader recover its answer from reading and release, and reading with answer gives back the release. | 3-studies/observatory-NOT-AUTHORITATIVE/ActiveObservatory | store/1.obl to store/62.obl | two `covers` judgments for each reader and each release, all proved | none | run: 1,980 judgments passed, by the report; the release columns are typed in by the host builder | [DN-PGOA-18, ST-B063-021, DN-PGOA-15] |"
+  ],
+  [
+   "PGOA",
+   "| A typed stored label gives every group its release; its counts of values over the 62 tables multiply to a number between 2^86 and 2^87, which is 87 bits. | 3-studies/observatory-NOT-AUTHORITATIVE/ActiveObservatory | store/1.obl to store/62.obl | `covers` proves that the panel with the supplied index fixes the label (for the panel alone it is refuted in 24 files) and that the label fixes each release | none | run, by the report; that no smaller label works is a host enumeration; no program holds the product (recounted from the typed columns in this pass) | [PG-019-066, DN-PGOA-14, DN-PGOA-15, DN-PGOA-17] |"
+  ],
+  [
+   "PGOA",
+   "| Study 40: the label for recovery alone has two values, and the stored label for exact releases has three. | 3-studies/observatory-NOT-AUTHORITATIVE/ActiveObservatory | store/40.obl | `covers` proved for the two-valued label 0110 and for the three-valued label 0122 with its release | none | run, by the report; that two values cannot do is a written argument | [DN-PGOA-19, PG-019-066, ST-B063-022] |"
+  ],
+  [
+   "PGOA",
+   "| Prior readings gone: for 120 of 175 demands the old release gives the answer and tells no more; 9 lose recovery only, 2 tell too much only, 44 fail both. | 3-studies/observatory-NOT-AUTHORITATIVE/Grand150 | return/1.obl to return/62.obl | for each demand two `covers` judgments between the old release alone and the answer, each proved or refuted; the same pair again with one reading removed at a time | none | run: 3,593 judgments passed, by the report; the generator sets each verdict from its own test first; the four counts agree with the judgments, by a text count of this pass | [DN-PGOA-22, PG-022-008, PG-022-025, DN-PGOA-37, DN-PGOA-35] |"
+  ],
+  [
+   "PGOA",
+   "| Study 40 after loss: the shared release 0122 still gives both answers and tells more than either. | 3-studies/observatory-NOT-AUTHORITATIVE/Grand150 | return/40.obl | `covers` proved from the release to each answer and refuted from each answer to the release | none | run, by the report; that no shared release can do is a written argument | [PG-022-012, PG-022-011, DN-PGOA-23] |"
+  ],
+  [
+   "PGOA",
+   "| The store after loss cuts the rows exactly as the tuple of all required answers; its counts of values multiply to a number between 2^101 and 2^102. | 3-studies/observatory-NOT-AUTHORITATIVE/Grand150 | return/1.obl to return/62.obl | two `covers` judgments, store to tuple and tuple to store, proved in each file; the typed store column is the generator's numbering of the attained tuples, so both hold by the way the column is made | none | run, by the report; that this is the least store is a written theorem; no program holds the product (recounted from the typed columns in this pass) | [PG-022-009, DN-PGOA-20, DN-PGOA-21] |"
+  ],
+  [
+   "PGOA",
+   "| Each new release comes from the store after loss and cuts the rows exactly as its answer does. | 3-studies/observatory-NOT-AUTHORITATIVE/Grand150 | return/1.obl to return/62.obl | three `covers` judgments for each of the 175 demands, proved; each release column is the generator's numbering of the values of its answer, so the two judgments between release and answer hold by the way it is made | none | run, by the report; the release columns are typed in | [PG-022-010] |"
+  ],
+  [
+   "PGOA",
+   "| Two demands of one study can share a release after loss only when each answer fixes the other; over the 175 demands that leaves 108 groups. | 3-studies/observatory-NOT-AUTHORITATIVE/Grand150 | groups/1.obl to groups/62.obl | `covers` in both directions between every two typed answer columns, 211 proved and 166 refuted | none | run: 377 judgments, by the report; the count 108 is a host calculation; three files hold one judgment of a column against itself | [PG-022-001, PG-022-003, DN-PGOA-68, DN-PGOA-26, DN-PGOA-64] |"
+  ],
+  [
+   "PGOA",
+   "| A store and a reader for each demand, as trees of branches: state bits from the supplied bits, reader bits from state bits alone; reader and answer fix each other. | 3-studies/observatory-NOT-AUTHORITATIVE/Grand150 | compiled/1.obl to compiled/62.obl | `force` proves each built bit equal to its typed column (323 judgments); `covers` both ways between reader and answer (350) | none | run: 673 judgments, by the report, which claims no least number of gates; 869 written `change`, 132 of them in branches with two equal children, and 112 state bits, by a text count of this pass | [PG-021-005, PG-021-007, PG-020-035, DN-PGOA-24, DN-PGOA-25, PG-021-010] |"
+  ],
+  [
+   "PGOA",
+   "| Acceptance is authorization and invocation together; the evidence of today and yesterday with the right to ask does not fix it. | 3-studies/observatory-NOT-AUTHORITATIVE/Grand150 | Encounter.obl | `covers` refuted from the evidence with authorization, proved from authorization with invocation | none | run, by the study; the eight worlds are all values of three typed bits; `accepted` is built as `change(authorized,invoked)`, so the proved judgment holds by that definition | [DN-PGOA-31, PG-019-067] |"
+  ],
+  [
+   "PGOA",
+   "| The reply is right on accepted worlds; a zero reply does not tell a refusal from a fall, and with acceptance shown the answer stays free on refused worlds. | 3-studies/observatory-NOT-AUTHORITATIVE/Grand150 | Encounter.obl | `force` proves the reply correct where accepted and reads the answer as free where not; two `covers` refuted | none | run, by the study; the reply is defined as acceptance and answer both yes, so the first judgment holds by that definition | [PG-019-068, DN-PGOA-32, DN-PGOA-29] |"
+  ],
+  [
+   "PGOA",
+   "| In 35 of 163 session histories equal exported text is followed by different text; in 128 it is not. | 3-studies/observatory-NOT-AUTHORITATIVE/Grand150 | traces/ (163 files) | `covers` from the text key to the next text, refuted in 35 files and proved in 128; a second judgment repeats it on an equal column | none | run: 1,304 judgments, by the report; the generator sets each verdict from the data first | [DN-PGOA-33, PG-023-016, PG-029-007, DN-PGOA-36] |"
+  ],
+  [
+   "PGOA",
+   "| Role with mask flag does not fix the next one in 159 of 163 histories; in 155, positions of one user turn differ on being a visible final answer. | 3-studies/observatory-NOT-AUTHORITATIVE/Grand150 | traces/ (163 files) | two `covers` judgments in each file; the second is refuted in exactly the 155 files whose answer column holds a 1 and proved in the 8 where it is zero on every row; the first is proved only in four files of two or three positions | none | run, by the report; the counts 159, 155, 8 and four are text counts | [PG-023-016, PG-023-020, PG-025-003, PG-028-005] |"
+  ],
+  [
+   "PGOA",
+   "| 99 small tables for the reader notes: one read does not fix a target, and in most files a richer read does. | 3-studies/observatory-NOT-AUTHORITATIVE/Grand150 | cases/ (99 files) | `covers` refuted 125 times and proved 103 times on typed columns; 12 files hold refutations only | none | run: 228 judgments, by the report, which calls them finite examples on stated rows; 98 of the 99 files build nothing | [DN-PGOA-35, PG-020-001, PG-019-085, PG-020-009] |"
+  ],
+  [
+   "PGOA",
+   "| On a triangle of signs, one parity bit of the change restores the cycle class on all 64 pairs; the three change bits give back the exact signs. | 3-studies/observatory-NOT-AUTHORITATIVE/GrandRead | native/CycleReturn.obl | `force` proves the class error zero; `covers` refuted from the changed signs with the parity bit to the start signs, and proved with the three change bits | Receipt.lean `necessary` and `sufficient` state the general law of receipts, not this table | run: sixteen judgments, by a report in the background copy of the folder; the three judgments of exact return hold by the form of their expressions; no judgment says that two change bits fail | [DN-PGOA-55, PG-030-013, DN-PGOA-69, DN-PGOA-53, DN-PGOA-54, DN-PGOA-70] |"
+  ],
+  [
+   "PGOA",
+   "| Task 85, after the handoff: a private word of 11 to 18 requests restores the ten entries; two bits decoded from its replies fix the old table, neither alone. | 3-studies/observatory-NOT-AUTHORITATIVE/GrandRead | native/Diagnose0.obl to Diagnose5.obl | ten `force` judgments against typed original columns; three `covers` proved and two refuted in each file | none | run, by the report; that the lengths are least is a host search, with a second script, by the report | [PG-030-014, PG-030-015, DN-PGOA-56, DN-PGOA-48, DN-PGOA-47] |"
+  ],
+  [
+   "PGOB",
+   "| Task 85, contacts 1 and 2 promised: one public schedule answers, shows both contacts ready on either reply, and restores the table; deadlines 2, 3 and 6, by the report. | 3-studies/observatory-NOT-AUTHORITATIVE/GrandRead | native/Duty85M6P127.obl | Eight typed-in tables. `force`: the complement of the second reply equals entry (0,3) in all eight. Two `covers`: the list of replies and that entry fix each other. Four readiness `force` lines, two on each reply; one is `force(v22,1,v22,1)`, true by its form. Ten `force` lines: each entry returns. The reply list has 2 prefix replies, then 2 and 4 gated ones. No judgment states a deadline or that no schedule is shorter. | none | passed in the pinned interpreter, by the report (one of 229 witnesses); the deadlines, and that they are best, are host search by two solvers, by the report | [PG-034-084, PG-034-085, PG-034-086, DN-PGOB-44, DN-PGOB-45, DN-PGOB-46, DN-PGOB-89, ST-B066-005, DN-PGOB-09, DN-PGOB-57] |"
+  ],
+  [
+   "PGOB",
+   "| Task 85 with contact 3 promised: two schedules, which the report gives as the only two best, with deadlines (2,4,6) and (3,3,6); (2,3,6) cannot be met. | 3-studies/observatory-NOT-AUTHORITATIVE/GrandRead | native/Duty85M8P128.obl; native/Duty85M8P129.obl | Each file: one answer `force`, two `covers`, one readiness `force` on each reply, ten returns. P128: 2 prefix replies, then 2 and 4 gated ones. P129: 3 prefix replies, then 1 and 3. No judgment compares the two schedules or excludes (2,3,6). | none | passed, by the report; that exactly these two are best is host search, by the report | [PG-034-087, PG-034-088, PG-034-089, PG-034-090, PG-034-091, PG-034-092, DN-PGOB-49, DN-PGOB-50, DN-PGOB-02, DN-PGOB-58, DN-PGOB-59] |"
+  ],
+  [
+   "PGOB",
+   "| Task 82, contact 3 promised: a handoff by request six costs twelve requests to the return; a handoff at seven costs nine. The same with contacts 2 and 3. | 3-studies/observatory-NOT-AUTHORITATIVE/GrandRead | native/Duty82M8P110.obl; native/Duty82M8P111.obl; native/Duty82M12P113.obl; native/Duty82M12P114.obl | Each file: `force` that the fourth reply equals entry (0,3), two `covers`, one or two readiness `force` lines on each reply, ten returns. P110: 4 prefix replies, then 3 and 8 gated ones. P111: 4, then 3 and 5. No judgment states a cost. | none | passed, by the report; the costs are host search, by the report | [PG-034-036, PG-034-037, PG-034-038, PG-034-039, PG-034-040, PG-034-041, PG-034-018, PG-034-019, PG-034-020, PG-034-021, PG-034-022, PG-034-023, DN-PGOB-51, DN-PGOB-52, DN-PGOB-03, DN-PGOB-08, DN-PGOB-60, DN-PGOB-61] |"
+  ],
+  [
+   "PGOB",
+   "| In task 85 a promise of one contact picks the order of the first two requests: contact 1 with order 1 then 2, contact 2 with 2 then 1. | 3-studies/observatory-NOT-AUTHORITATIVE/GrandRead | native/Duty85M2P125.obl; native/Duty85M4P126.obl | P125: the first request is gated by entry (1,2); the answer is the complement of the second reply; contact 1 reads 1 at the handoff on both replies. P126: the first request is gated by entry (2,3); the answer is the second reply; contact 2 reads 1 on both replies. Each has two `covers` and ten returns. | none | passed, by the report; cost (2,2,6) for both, by the data file of the study | [PG-034-078, PG-034-079, PG-034-080, PG-034-081, PG-034-082, PG-034-083, DN-PGOB-47, DN-PGOB-48, DN-PGOB-63, DN-PGOB-64, A-obl-001-038] |"
+  ],
+  [
+   "PGOB",
+   "| Of 1,536 pairs of a menu and a set of contacts, 226 can be met; 223 have one best triple of deadlines and three have two. | 3-studies/observatory-NOT-AUTHORITATIVE/GrandRead | the 229 files native/Duty*.obl (192 read on the cards PG-032 to PG-038; the other 37, tasks 30 to 43, on the cards PG-030 and PG-031) | By a count of the texts in this pass, every file has one shape: 11 `force` equalities (one answer, ten returns), two `covers`, two readiness `force` lines for each promised contact; 3,731 judgments, each a `prove`. The file names cover 226 pairs, three of them twice. No judgment says that a pair cannot be met or that a schedule is best. At least 66 judgments test nothing of the schedule: 51 readiness lines have the form `force(g,1,g,1)`, which holds whenever g is 1 in some case, and in 15 files one return line checks an entry that the schedule never rewrites. | none | passed in the pinned interpreter, by the report; exhaustion is host search, two solvers agree, by the report | [DN-PGOB-08, DN-PGOB-09, DN-PGOB-34, DN-PGOB-36, PG-034-086, PG-033-011, DN-PGX-27, DN-PGX-20, DN-PGX-21] |"
+  ],
+  [
+   "PGOB",
+   "| Six menus admit all four contacts at once. | 3-studies/observatory-NOT-AUTHORITATIVE/GrandRead | native/Duty90M15P148.obl; Duty91M15P164.obl; Duty92M15P180.obl; Duty93M15P196.obl; Duty94M15P212.obl; Duty95M15P228.obl | Eight readiness `force` lines in each file, four on each reply; they stand after the last request of each branch. By a comparison of the texts in this pass the six files differ only in six typed-in columns, and the four neighbour entries are all ones in each menu. | none | passed, by the report; by the data file of the study the cost is (4,9,9): the handoff comes with the return | [PG-035-013, PG-035-014, PG-035-015, PG-037-018, PG-037-035, DN-PGOB-53, DN-PGOB-78, DN-PGOB-79, DN-PGOB-80, DN-PGOB-62, DN-PGOB-08] |"
+  ],
+  [
+   "PGOB",
+   "| Every schedule has the strict public form: the whole public history and the answer fix each other. | 3-studies/observatory-NOT-AUTHORITATIVE/GrandRead | all 853 files native/Duty*.obl and native/Use*.obl | `prove covers(seen,e03)` and `prove covers(e03,seen)` in every file, by a count of the texts in this pass; `seen` is the list of replies, a prefix and then pairs of a branch gate and a gated reply. In a Use file the choice of the receiver is fixed, so the history does not show it. | none | passed, by the report | [PG-034-084, PG-043-060, DN-PGOB-45, DN-PGOB-55, DN-PGOB-05, DN-PGOB-09] |"
+  ],
+  [
+   "PGOB",
+   "| If the receiver may wait or use one promised contact once at the handoff, task 85 with contacts 1 and 2 has best deadlines (2,3,7), by the report. | 3-studies/observatory-NOT-AUTHORITATIVE/GrandRead | native/Use85M6P136A0.obl; native/Use85M6P136A1.obl; native/Use85M6P136A2.obl | One file for each choice, eight cases each: one answer `force`, two `covers`, four readiness lines, ten returns. The request of the receiver is written as an ordinary gated request, the first after the readiness lines. Reply lists: 2 prefix replies, then 2 and 4 (wait), 2 and 6 (use 1), 5 and 4 (use 2). No judgment joins the three choices or states the 7. The file for waiting has the digest of Duty85M6P127.obl. | none | passed, by the report (624 programs, 10,572 judgments); the deadlines are a search by two programs, by the report | [PG-043-058, PG-043-059, PG-043-060, PG-043-061, PG-043-062, PG-043-063, DN-PGOB-54, DN-PGOB-55, DN-PGOB-56, DN-PGOB-81, DN-PGOB-11, DN-PGOB-65, DN-PGOB-73, DN-PGOB-74] |"
+  ],
+  [
+   "PGOB",
+   "| With the receiver free to act, 226 pairs can be met, with 238 best schedules; each schedule is written out once for each permitted choice. | 3-studies/observatory-NOT-AUTHORITATIVE/GrandRead | the 624 files native/Use*.obl (179 read on the cards PG-038 to PG-044; 137 more, of tasks 91 to 95, on the cards PG-045 to PG-050) | The shape of the Duty files, with one fixed choice in each; 10,572 judgments, each a `prove`. By counts of the texts in this pass: 238 policies, with k + 1 files for k offered contacts; 545 distinct texts; 303 files equal a Duty file; 79 files for a use equal the file for waiting; 158 readiness lines have the form `force(g,1,g,1)`, which holds whenever g is 1 in some case, and in 34 files one return line checks an entry that the schedule never rewrites; the 545 distinct texts, each counted once, hold 9,249 judgments. No judgment compares choices or states a cost. | none | passed, by the report; 226 and 238 by two searches, by the report; the verification file of the study counts a repeated program once | [DN-PGOB-17, DN-PGOB-19, DN-PGOB-34, DN-PGOB-35, DN-PGOB-36, DN-PGOB-71, DN-PGOB-72, PG-040-008, DN-PGX-27] |"
+  ],
+  [
+   "PGOB",
+   "| With the receiver free to act, task 79 with contact 0 has two best schedules, (4,5,11) and (4,6,9); twelve pairs have two, against three when the receiver only inspects. | 3-studies/observatory-NOT-AUTHORITATIVE/GrandRead | native/Use79M1P87A0.obl; native/Use79M1P87A1.obl; native/Use79M1P88A0.obl; native/Use79M1P88A1.obl | Each file has the same four kinds of judgment, for one policy and one choice. P87 puts the readiness line of the reply-1 branch after one branch request, P88 after two. No judgment compares the two policies. | none | passed, by the report; the two triples by the data file of the study; the count of twelve is a count of that file in this pass (238 entries over 226 pairs, none with three) | [PG-041-007, PG-041-008, PG-041-009, PG-041-010, DN-PGOB-66, DN-PGOB-67, DN-PGOB-17] |"
+  ],
+  [
+   "PGOB",
+   "| One expression for task 85 sets the eight tables beside the three choices of the receiver; the return reads only the answer and two receipt bits. | 3-studies/observatory-NOT-AUTHORITATIVE/GrandRead | native/Receiver85.obl | 24 cases, 18 `prove` and 5 `refute`. Proved: the answer is decoded; contacts 1 and 2 read 1 at the handoff; the history before the handoff and the answer fix each other; ten entries return (one line is `other(e04,e04)`, true by its form); the full history and the pair of answer and choice fix each other; the starting table with both receipt bits fixes the table after the act (by construction: the program computes that table from the typed-in table and the two typed-in bits). Refuted: that the answer alone fixes the history; that the starting table fixes the table after the act with no receipt, or with any one of three single bits. | Receipt.lean has the general statement (next row); no file joins the program to it | passed: 23 judgments, by the report and by the verification table of the study; the bound of seven requests is not judged | [PG-038-006, PG-038-007, PG-038-008, PG-038-009, DN-PGOB-39, DN-PGOB-40, DN-PGOB-41, DN-PGOB-42, DN-PGOB-43, DN-PGOB-20, DN-PGOB-21, DN-PGOB-22, DN-PGOB-36] |"
+  ],
+  [
+   "PGOB",
+   "| With one-to-one returns, one for each act alone, and every receipt value in use, a receipt of another's act allows a common return exactly when equal receipts mean equal effects. | 3-studies/observatory-NOT-AUTHORITATIVE/GrandRead | none for the general statement; native/Receiver85.obl judges one instance | none | Receipt.lean. `necessary`: if every return map is one-to-one and the returns chosen by receipt restore every row, then equal receipts give equal effect maps. `sufficient`: if each act alone has an admissible one-to-one return, every receipt value is in use, and equal receipts give equal effects, then an admissible one-to-one return for each receipt restores every row. No `sorry`. | Lean; by the log in the fuller copy of the study, `necessary` depends on Quot.sound and `sufficient` on Classical.choice. The least number of receipt symbols stands in prose only | [ST-B066-001, DN-PGOB-23, DN-PGOB-24, DN-PGOB-25, DN-PGOB-31, DN-PGOB-82, DN-PGOB-13] |"
+  ],
+  [
+   "PGOB",
+   "| A legal word that brings the promised record back for all acts with one signal exists, for each signal, exactly when equal signals mean equal records left; under three conditions. | 3-studies/observatory-NOT-AUTHORITATIVE/GrandRead | none on these cards (native/CycleReturn.obl is on another card) | none | CommonReturn.lean. `fibres`: a policy from signals to words exists exactly when each signal value has one word good for all its acts. `observed_effects`: with every signal value in use, each act with a good word of its own, and legal words that preserve and reflect equality of the observation, that holds exactly when equal signals give equal observed effects on every row. `triples`: of three things, every two are avoided by a third and none avoids all three. No `sorry`. | Lean, by the log in the fuller copy of the study (Classical.choice; propext and Classical.choice; no axiom). Its report, Return.md, is in that copy only | [DN-PGOB-26, DN-PGOB-27, DN-PGOB-28, DN-PGOB-29, DN-PGOB-30, DN-PGOB-32, DN-PGOB-83, C-observatory-013-011, C-observatory-013-012] |"
+  ],
+  [
+   "PGOB",
+   "| With the act of the receiver fully hidden (one receipt for all acts), an offered positive contact must be isolated; two neighbouring positive contacts never pass. | 3-studies/observatory-NOT-AUTHORITATIVE/GrandRead | none | none | none | written argument in the report, which says that it holds beyond the 96 menus | [DN-PGOB-15, DN-PGOB-84, DN-PGOB-16] |"
+  ],
+  [
+   "PGOB",
+   "| In this bank the least receipt has as many symbols as there are permitted choices: 1, 2, 3, 4, 5 for 0 to 4 offered contacts. | 3-studies/observatory-NOT-AUTHORITATIVE/GrandRead | none states it; by their names the Use files come as k + 1 files for each policy with k offered contacts | none | none | search by two programs, by the report, which calls the equality \"a property of this bank\" [DN-PGOB-19] | [DN-PGOB-17, DN-PGOB-18, DN-PGOB-19] |"
+  ],
+  [
+   "PGOB",
+   "| Under independent sign reversals at three sites the product of the three edge signs does not change; no two edge signs fix it; two with the product fix the third. | 3-studies/observatory-NOT-AUTHORITATIVE/GrandRead | native/Triangle.obl | 64 typed-in cases (eight sign patterns, eight conventions); only `other`, no paid step. `prove force`: the product before and the product after agree in every case. `prove covers`: the product fixes the product after; two edges (xy, yz) and the product fix the third edge (zx); the same for the other two edges is not judged. The first `prove covers` follows from the `prove force`. Five `refute covers`: each pair of edges does not fix the product; the product does not fix the three edges; the three edges do not fix a re-signed edge. | none | checked by the unchanged interpreter, by the report; 8 judgments in the verification table of the study. The statement for trees is prose | [PG-038-001, PG-038-002, DN-PGOB-38, DN-PGOB-37, DN-PGOB-88] |"
+  ],
+  [
+   "PGOC",
+   "| In 26 of 95 recorded histories some text comes twice with different next text; in the other 69 no text comes twice, so the same judgment is empty | 3-studies/observatory-NOT-AUTHORITATIVE/GrandRead | `traces/*.obl`, 95 of the 178 position tables (for example `traces/12.obl`, `traces/L287.obl`) | `covers(textKey,nextText)` and `covers(utterance,nextText)`: refuted in 26 files, proved in 69. The two columns are equal in all 95 files, so the two lines are one test; in each of the 69 the text key differs at every position (a text count) | none | run, by the check file of the background copy (178 tables, 1,424 judgments); the generator computes each verdict before it writes the line | [PG-051-003, PG-056-001, PG-055-003, DN-PGOC-08, DN-PGOC-09, DN-PGOC-10] |"
+  ],
+  [
+   "PGOC",
+   "| The visible role does not fix the next role in 91 of 95 histories (the other four have two positions); the user-turn group never fixes the available-answer flag | 3-studies/observatory-NOT-AUTHORITATIVE/GrandRead | the same 95 files | `covers(roleKey,laterRole)` refuted in 91 files and proved in 4; `covers(entryKey,availableAnswer)` refuted in all 95 | none | run, by the check file of the background copy | [PG-053-001, PG-055-004, PG-056-006] |"
+  ],
+  [
+   "PGOC",
+   "| In all 95 histories the refined record fixes its successor and the available-answer flag, the position number fixes the next text, and the role fixes the visible question | 3-studies/observatory-NOT-AUTHORITATIVE/GrandRead | the same 95 files | four `covers` lines proved in every file (380 lines); each holds by the way the generator builds the columns | none | run, by the check file of the background copy; by construction | [PG-055-003, DN-PGOC-11, DN-PGOC-12, DN-PGOC-43] |"
+  ],
+  [
+   "PGOC",
+   "| Last stage of a guarded handoff: pool, gate, first masked answer and event answer recover the second masked answer; none of the last three is recovered from the other three | 3-studies/observatory-NOT-AUTHORITATIVE/Observatory-01a289a3 | `Gate.obl` | on 16 cases, 1 `covers` proved and 4 refuted; the fourth refutation: all four do not fix the first private parity (judged over all cases, not only the refused ones) | none | tested by the study's guard calculation; the count 1 + 2^(165+d) of the full handoff is a written proof, and the gate bit is supplied | [PG-056-009, PG-056-010, DN-PGOC-49, DN-PGOC-20, DN-PGOC-37] |"
+  ],
+  [
+   "PGOC",
+   "| Under one return law the first H readings and two clipped offsets recover each other, and the H readings do not fix the next: H = 2, 4, 8, 16 | 3-studies/observatory-NOT-AUTHORITATIVE/Observatory-01a289a3 | `Return2.obl`, `Return4.obl`, `Return8.obl`, `Return16.obl` | on 15, 28, 66 and 190 listed starts: `covers` proved both ways between the readings and the typed-in offset bits; `covers` of the next reading refuted; 46, 140, 472 and 1,712 paid steps run the law | none | run on four finite panels, by the study; the count 1 + H + \u230a(H\u22121)\u00b2/4\u230b is a written proof, compared to H = 64 by a host enumeration | [PG-056-011, PG-056-012, PG-056-013, PG-056-014, DN-PGOC-34, PG-056-015, DN-PGOC-15, DN-PGOC-37] |"
+  ],
+  [
+   "PGOC",
+   "| One owner's knowledge of an unknown two-input function: each known entry is one paid cut of the 16 possible functions; 81 partial tables | 3-studies/observatory-NOT-AUTHORITATIVE/Observatory-01a289a3 | `cases/`: 81 files named by 0, 1 and u, and `cases/repeat.obl` | none: 1,200 `force` readings with no expected result and 218 paid steps (a text count of this pass) | none | run in the evaluator, with receipts in a data file, by the study; that only the known entries are forced is a written argument | [PG-056-016, PG-056-017, PG-056-018, PG-057-001, PG-057-002, PG-057-003, DN-PGOC-24, DN-PGOC-37] |"
+  ],
+  [
+   "PGOC",
+   "| Each of the 16 two-input functions is derived as a term over the two inputs | 3-studies/observatory-NOT-AUTHORITATIVE/Observatory-01a289a3 | `cases/0000-derived.obl` to `cases/1111-derived.obl` (16 files) | none: one `derive` line in each file with no expected result; the written evaluation term beside it is not compared with the target | none | derived and evaluated again in the evaluator, by the study | [PG-056-019, PG-056-020, DN-PGOC-22] |"
+  ],
+  [
+   "PGOC",
+   "| On four profiles of two ports the product of both comparisons is not a reusable record under a turn by A; the compiled record is reusable, reversible, with three classes | 3-studies/observatory-NOT-AUTHORITATIVE/ground-29078 | `Frame.obl` | `reuse` refuted for the present reading and proved for the compiled record; `reversible` proved; `compile` proved with the count 3 | `Frame.lean`: `j_0_reuse_refuted`, `j_1_reuse_proved`, `j_2_reversible_proved`, `j_3_compile_checked` (3 distinct classes; the record covers the reading; it is reusable). 55 theorems; sorry 0, axiom 0, native_decide 0 | run, with a Lean certificate of the same pass, by the report; the program says 3 and not which classes | [PG-057-006, PG-057-007, DN-PGOC-41, DN-PGOC-32, DN-PGOC-31, ST-B063-011] |"
+  ],
+  [
+   "PGOC",
+   "| On the two ports a turn of B by A gives the profile 11, and a production of A by A gives zero: 48 evaluations of compare, turn and produce | 3-studies/observatory-NOT-AUTHORITATIVE/ground-29078 | `Frame.obl` | none: 48 evaluations with no expected result | `Frame.lean`: one theorem for each value, for example `alg_turnAtAOnB_verified` and `alg_produceAtAOnA_verified` | Lean certificate, by the report | [DN-PGOC-45, DN-PGOC-46, DN-PGOC-47, DN-PGOC-31] |"
+  ],
+  [
+   "PGOC",
+   "| At a fork with two permitted sends, the record fixes the receiver and the next value of one edge and leaves the writer free | 3-studies/observatory-NOT-AUTHORITATIVE/ground-29078 | `Allowed.obl` | on six typed-in cases: 2 `force` proved, 1 `force` refuted (the writer), 1 `covers` refuted; one proved line is about a column that is 1 on all six cases | none | run, by the report (the run ledger of its session); the columns come from the host's graph calculation | [PG-057-004, PG-057-005, DN-PGOC-29, DN-PGOC-44, DN-PGOC-40] |"
+  ],
+  [
+   "PGOC",
+   "| The permission rule of a prepared graph as one circuit: for 440 ordered pairs a permission bit and the edges that it would write, on eight graphs | 3-studies/observatory-NOT-AUTHORITATIVE/ground-29078 | `Contact.obl` (34,731 lines) | none: no judgment line; 440 permission readings, 252 of them the constant zero; 11,741 paid steps and 22,515 free ones (a text count of this pass) | none | computed; checked against a separate graph calculation by a host script, finite, by the report | [PG-057-008, DN-PGOC-33, DN-PGOC-28, DN-PGOC-30] |"
+  ],
+  [
+   "PGOU",
+   "| A turn by C = A + B and the turns B, A, B end alike; their marks of a positive step differ by the product uv. | `3-studies/otherness/substrate-29078` | `Fusion.obl` | 8 cases (u, v, route), 16 judgments: both coordinates of the two end points are forced equal; the difference of the two marks is forced equal to `change(u,v)`; the marked result is not covered by the end point, is free where uv = 1, is derived from u, v, route and not from u, v; `build` refuted at 1 paid step and proved at 2; `cancel` proved for u, v, route over all eight cases and refuted once the mark is added | `Fusion.lean`, a generated certificate: one theorem for each judgment, among them `j_14_build1_refuted` | interpreter receipt with a generated Lean certificate, by the report; the certificates concern the emitted goals | [DN-PGOU-82, DN-PGOU-81, PG-058-017, PG-058-018, DN-PGOU-06] |"
+  ],
+  [
+   "PGOU",
+   "| With a supplied route bit, the least exact record for four menus of requests has 4, 5, 6, 7 classes and costs 0, 2, 1, 2 shared paid steps. | `3-studies/otherness/substrate-29078` | `Continuation.obl`, `Cost.obl` | Continuation, port form on two planes, eight profiles, 10 judgments: `compile` proves 4, 5, 6 and 7 classes; `reuse` proved or refuted by menu; `reversible` proved; the record does not cover the route. Cost, eight typed cases, 16 judgments: `covers` both ways between each encoding and a typed class column; `build` proved at 0, 2, 1, 2 and refuted at one fewer where above zero | `Continuation.lean`, a generated certificate with the four `compile` counts; none for Cost | interpreter receipts; a Lean certificate for Continuation only; the bound over every encoding is a written argument; the row with eight classes is not compiled | [PG-058-014, PG-058-016, DN-PGOU-03, DN-PGOU-04, DN-PGOU-06] |"
+  ],
+  [
+   "PGOU",
+   "| A supplied route bit is replaced by a comparison that the round already makes; the programs judge only that each round's contact is positive. | `3-studies/otherness/generated-29078` | `Return.obl`, `Cut.obl`, `Full.obl`, `Short.obl`, `Erase.obl`, `Long.obl` | Port form, two ports, no paid step. One judgment each: the contact of every round is forced 1 (four rounds in Return and Cut, six in the others). Return and Cut differ in one line a round and carry the same judgment; so do Full, Short, Erase and Long; the column `flips` is built and not judged | `Probe.lean`: `allSilent`, `localLaw`, `phases`, `positive`, `lost`, `conjugate`, `feedback`, by `decide` on the binary plane | interpreter receipts; Lean for the identities on every positive frame of the plane; the report's periods six and three and the lost frame swap are in no judgment | [PG-057-012, PG-057-013, PG-057-015, DN-PGOU-12, DN-PGOU-13, DN-PGOU-11] |"
+  ],
+  [
+   "PGOU",
+   "| At the common end point the two comparisons of the end point do not tell which actor comes next; one more bit, whether the fold survived, does. | `3-studies/otherness/generated-29078` | `Histories.obl` | 8 cases (a direct turn and three turns, on four arguments), 6 judgments: `covers` refuted twice for the two comparisons and proved with the live bit; `derive` proved; where both comparisons are 1 the actor is free; the actor bit is forced equal to the live bit on all cases | none for this program | interpreter receipt; by the report a native check finds the ambiguity only at the common end point | [DN-PGOU-15, PG-057-019, PG-057-020] |"
+  ],
+  [
+   "PGOU",
+   "| Which of two graphs writes next derives from eight bits with one carried mark, not without it; the mark is a sum; the choice is written with 48 paid steps. | `3-studies/otherness/origin-29078` | `Learn.obl`, `All.obl`, `Step1.obl` to `Step6.obl` | Learn, 88 cases with typed columns: `derive` proved with the mark and refuted without. All and the six Step files have no judgment: they build `side` (48 `change`), ten gated senders, the next eight bits, and `carry`, the sum of five flip bits; All also holds a second form `derived` (500 `change`) and judges no equality of the two | `Origin.lean`: `short`, `sizes`, `enough`, `needed`, `obstruction` (names only; not read here) | interpreter receipts; by the report the search and the synthesis are host computations and the polynomial is a finite interpolation | [PG-058-006, DN-PGOU-18, DN-PGOU-19, PG-058-007, DN-PGOU-16, DN-PGOU-17, ST-B074-027] |"
+  ],
+  [
+   "PGOU",
+   "| On 92 records the label of the graph is derivable from five contact bits and four time replies, and not from all eight contact bits with three. | `3-studies/otherness/interference-29078` | `Learn.obl`; `Basis.obl`, `Branches0.obl`, `Branches1.obl`, `Cycle.obl`, `Decide.obl` | Learn: `derive` proved once and refuted once, on typed columns. The other five have no judgment: Basis builds eight coordinates and `grade` by sums; each Branches file builds two-step paths and their signs with 153 `change`; Cycle one step by sums; Decide one expression with 593 `change` | `Grade.lean`: `inverse`, `unique` (reading 245 alone of 256 is odd on every write mask); `Quotient.lean` | interpreter receipts; Lean for the grade; that the grade reverses on every edge, the cancellations and the return after four steps are in no program judgment | [PG-058-001, PG-057-041, PG-057-043, PG-057-045, PG-057-047, OB-BANK-6-006, DN-PGOU-21, DN-PGOU-22] |"
+  ],
+  [
+   "PGOU",
+   "| The test has four answers. Telling cases apart is not building: x and y tell four corners apart, their product costs one paid step, a product of three costs two. | `3-studies/otherness/grounding-29199` | `Fibres.obl`, `ContactPairs.obl`, `Third.obl`, `Margins.obl` | Fibres, 4 cases, 11 judgments: forced 0, forced 1, free and infeasible, each proved; a `force` with no stated answer refuted on the free and on the empty value. ContactPairs: `build` of OR and XOR refuted at 0 and proved at 1; `cancel` proved for x, y and refuted with the product. Third: `build` of the triple product refuted at 1 and proved at 2. Margins, 8 cases: the parity of three bits is free at each value of each pair | none | interpreter receipts, by the study's table of checks | [PG-057-026, PG-057-021, PG-057-036, PG-057-030, DN-PGOU-33] |"
+  ],
+  [
+   "PGOU",
+   "| On 72 choices of a delay a record of shapes leaves success open; three more replies settle it and no two of 29 do; rescue takes two. | `3-studies/otherness/grounding-29199` | `Delay.obl`, `Minimal.obl`, `Gain.obl`, `Decision.obl` | Typed columns on 72 cases. Delay, 59 judgments: 48 `force` values of the record; every proper part of the three replies refuted and all three proved. Minimal: 406 `covers` refuted, one proved. Gain: nine single tests refuted, two replies proved for the rescue target, three for the joint target. Decision: a built prediction with 47 `change` is forced equal to the target column | none | interpreter receipts; a fitted decoder on 72 cases, with the lower bound inside the menu, by the report | [PG-057-024, PG-057-025, PG-057-032, PG-057-031, PG-057-028, PG-057-022, DN-PGOU-29, DN-PGOU-30] |"
+  ],
+  [
+   "PGOU",
+   "| On the 64 triples of four levels, three records of one occupancy read match 10, 16 and 40 classes; each coarser one fails to give the finer. | `3-studies/otherness/grounding-29199` (the result is of `3-studies/otherness/common-29199`) | `Occupancy.obl`; `common-29199/Contact.obl` builds the same read with no judgment | 64 cases, 9 `change`, 10 judgments: `covers` both ways between each built record and a typed class column; the count read does not cover the ordered pair, nor the pair the record with the tie bits | `common-29199/Probe.lean`: `occupiedMax`, `joinForced`, `shell`, `defect`, `turn`; none states the count 40 | interpreter receipt; the count n\u00b2(n + 1)/2 is a written proof in the common report; the class columns are typed in, and 10, 16, 40 are my counts of their labels | [PG-057-033, DN-PGOU-83, PG-057-009, DN-EXEC-110, DN-PGOU-23] |"
+  ],
+  [
+   "PGOU",
+   "| On two positive pairs, two readings before an exchange do not recover a sign and the readings after it do. | `3-studies/otherness/otherness-01a290db` | `proof/Bridge.obl` | Port form, four ports, no paid step, 3 judgments: `covers` refuted before the exchange and proved after it; the third, `covers` of four gap comparisons by their own difference, shows only that the four are equal | `proof/Bridge.lean`, a generated certificate, has the gap as the zero profile (`alg_gap_verified`); `proof/Probe.lean`, 35 theorems by the study's count, not read here | interpreter receipt with a generated certificate; the general turn law is Lean by the study's account | [PG-058-011, PG-058-012, DN-PGOU-24, DN-PGOU-85, ST-B070-016] |"
+  ],
+  [
+   "PGOU",
+   "| At a shared port the two response axes and their sum do not recover one another. | `3-studies/otherness/substitution-01a290db` | `proof/Bridge.obl` | Port form, two ports, four turns, no paid step: 5 `covers` refuted, none proved | `proof/Bridge.lean`, a generated certificate; `proof/Probe.lean`, which the report cites at line 301, not read here | interpreter receipt; that F is the only possible new value is Lean by the report, and is not in the program | [PG-058-013, DN-PGOU-25] |"
+  ],
+  [
+   "PGOU",
+   "| On a typed census of 119 rows for 18 subgroups, object fusion changed exactly on the rows of order eight; a change of rank does not fix it. | `3-studies/outside-problems/c76-fusion-2cat` (folder `obelisk-gauging-reduction/concordance`) | `Gauging.obl` | 119 cases, typed columns, 9 judgments: `covers` both ways between the flag for order eight and the flag for changed fusion; `force` at both values; the columns for a change of homomorphisms and for a change of rank do not cover the change of fusion | none in the folder; the report names the folder `lean-gauging` for the category statements | interpreter receipt over a supplied census, by the report | [PG-059-017, PG-059-016, DN-PGOU-48, DN-PGOU-49] |"
+  ],
+  [
+   "PGOU",
+   "| Six-case monitor: the least exact record has 2, 3, 5, 6 states by alphabet and costs 1, 1, 1, 0 paid steps; sums alone need 4, 4, 6, 6 states. | `3-studies/outside-problems/c76-fusion-2cat` (folder `\u2026/concordance`) | `Residual.obl`, `Price.obl`, `Affine.obl`, `Route.obl` | Residual, 36 judgments: each code covers the answer and its views, is closed under its own operations and is split by the next. Price, 143: `build` refuted at 0 and proved at 1 for three records, proved at 0 for the fourth; `covers` both ways against sixteen partitions made by sums. Affine: a two-bit panel of sums, built at 0, decodes by one product; `encode` proved at width 2 with no paid step. Route: one correction product covers the answer and not the setting | `Residual.lean`: `characterization` (equal answers after every word exactly when the codes are equal), `least`, and `price` for banks of sums | interpreter receipts and Lean, by the report; the operations of the monitor are supplied diagnostics | [PG-059-024, PG-059-025, DN-PGOU-51, DN-PGOU-71, DN-PGOU-52, PG-059-027, DN-PGOU-53, DN-PGOU-54, DN-PGOU-43] |"
+  ],
+  [
+   "PGOU",
+   "| The present support flags of six switches are built with five paid steps, in stages of 2, 2 and 1; each switch is needed for the safe verdict. | `3-studies/outside-problems/c76-fusion-2cat` (folder `\u2026/compiled-observation`) | `C76.obl`, `Detector.obl`, `Joint.obl`, `Pair.obl`, `Merge.obl` | C76, port form on three planes, 64 profiles, 12 judgments: four built flags forced equal to typed witness columns; three `build` proved (2, 2, 1), none refuted. Detector, 128 profiles: leaving out any one of six switches fails to cover `safe`. Joint: a product of three refuted at 1 and proved at 2. Pair: one product refuted at 0, proved at 1. Merge: proved at 2 only | `cert/C76.lean` and `Composed.lean`, by the report (not read here) | interpreter receipts with Lean certificates, by the report; that five is least is a written argument on degree | [PG-058-021, DN-PGOU-76, PG-058-027, PG-058-029, PG-058-031, PG-058-030, DN-PGOU-35] |"
+  ],
+  [
+   "PGOU",
+   "| For every grouping of six switches, the answers with one group left out and the answers to all unions of grants determine each other. | `3-studies/outside-problems/c76-fusion-2cat` (folder `\u2026/compiled-observation`) | `Raw.obl`, `Conclusive.obl`, `Ready.obl`, `Grants.obl` | Raw, Conclusive, Ready: 64 cases, 64 typed view tables, 406 `covers` each, all proved: both directions for 203 groupings. Grants, 64 built products, 11 judgments: six leave-one-out answers and all 64 answers cover each other, and so do the six answers and the six switches; each of the six is needed; the present answer alone does not cover the rest | `Probe.lean`: `Repair.minimum` (through the recovery theorem, any requirements), `Repair.product`, `Adaptive.lower` (as many probes as active groups, for nested requirements) | interpreter receipts; Lean for the general statements, by the report; only Grants refutes a smaller record | [PG-058-023, PG-058-025, PG-059-001, PG-059-002, PG-058-028, DN-PGOU-39, DN-PGOU-40, DN-PGOU-36] |"
+  ],
+  [
+   "PGOU",
+   "| In one table a last hit forces the untwisted world only with a calibration bit; in others each conclusive hit forces a world; a miss or pooled click forces none. | `3-studies/outside-problems/c76-fusion-2cat` (folders `\u2026/compiled-observation`, `execution`, `incidence`, `concordance`) | `Reports.obl`, `Outcomes.obl`, `Exits.obl`, `Events.obl`, `Pooled.obl` | Typed tables of 2 to 326 cases. Reports, 9 judgments: `force` gives 1 on a first hit, free on a bare last hit, 0 on a calibrated one, infeasible on a symbol that does not occur; the symbol with the calibration bit covers both verdicts. Outcomes and Exits: two conclusive values forced, the miss free, one more symbol infeasible. Events: a hit forces one world, a miss is free. Pooled: support does not cover the world; a supplied rate does | `Probe.lean` and `Joined.lean` of those folders, by the reports (not read here) | interpreter receipts over verifier tables; that no finite sampled transcript certifies a world is Lean by the reports, and no program judgment | [PG-059-004, PG-059-005, PG-061-055, PG-061-062, PG-059-013, PG-059-019] |"
+  ],
+  [
+   "PGOU",
+   "| One static apparatus has eight completions: its static read leaves every switch free; all enabling futures need three bits; the joint verdict costs two paid steps. | `3-studies/outside-problems/c76-fusion-2cat` (folder `\u2026/execution`) | `Authority.obl`, `Repair.obl` | Authority, port form, eight profiles, 15 judgments: under a read that is one value on all cases each switch and the joint verdict are free; `covers` refuted for each pair of switches; `build` refuted at 1 and proved at 2. Repair, 8 cases: eight built responses forced equal to typed columns; the responses and the three bits cover each other; the present response alone does not cover them | `Joined.lean` and `Probe.lean`, by the report (`Execution.uniformChoice`, `Join76.noStaticRun`; not read here) | interpreter receipts; the statement for arbitrary inner state is Lean by the report | [DN-PGOU-74, DN-PGOU-75, DN-PGOU-61, DN-PGOU-73, PG-061-058, PG-061-059, RS-B3-17, DN-PGOU-60] |"
+  ],
+  [
+   "PGOU",
+   "| One grouped repair compiles to four states that can be reused and cannot be run backwards; recording readiness alone gives two and loses them. | `3-studies/outside-problems/c76-fusion-2cat` (folders `\u2026/compiled-observation`, `\u2026/concordance`) | `Reset.obl`, `Profile.obl` | Reset, port form, 7 judgments: `compile` under `produce(A)` proves 4 classes, equal to a two-bit code; `reuse` proved; `reversible` refuted; readiness alone compiles to 2 and does not cover the four. Profile, four profiles: a product reading compiles to 3 classes under one turn and 4 under two; reversible under the turn, not under `produce` | none named for these two | interpreter receipts | [PG-059-006, PG-059-007, PG-059-022, PG-059-023] |"
+  ],
+  [
+   "PGOU",
+   "| Two support flags share five paid steps and a selected response takes seven, each forced equal to typed tables. | `3-studies/outside-problems/c76-fusion-2cat` (folder `\u2026/concordance`) | `Shared.obl`, `Selected.obl` | Shared, 64 cases: two built flags forced equal to typed columns; neither flag alone covers both. Selected, 256 cases: the built response forced equal to the typed one; without the twist bit the inputs do not cover it; a positive response forces twist 0. Neither has a `build` judgment | none | interpreter receipts; that five and seven are least is a written argument on degree, outside the interpreter, by the report | [PG-059-029, PG-059-028, DN-PGOU-50, DN-PGOU-70] |"
+  ],
+  [
+   "PGOU",
+   "| Updating two exclusion bits from a tagged event: a build with two paid steps is refuted in a program whose certificate checks one only. | `3-studies/outside-problems/c76-fusion-2cat` (folder `\u2026/obl-composition`) | `Update.obl`, `Event.obl`, `Latch.obl`, `Fibre.obl`, `reject.obl` | Update, 16 cases: `build` of both updates refuted at 2, its one judgment. Event: `build` refuted at 0 for one exclusion bit and proved at 1 for both. Latch: proved at 1. Fibre, 6 cases: setting and click do not cover the hidden target. reject repeats Fibre's table and states that judgment as proved, against its own columns; by its name it may be a control that the interpreter must reject (my guess; no file in the folder says) | `Probe.lean`: `two_fail`, `three_work` | by the report the emitted theorem for Update is true and weaker than requested, and the bound is in the Lean file; the report does not name reject.obl | [DN-PGOU-57, DN-PGOU-55, DN-PGOU-56, PG-061-074, PG-061-076, DN-PGOU-59, DN-PGOU-58] |"
+  ],
+  [
+   "PGOU",
+   "| On 28 clicked records one joint bit for noncommutation, or two separate bits, give the untwisted-only mark; neither draw alone nor the sum of the two bits does. | `3-studies/outside-problems/c76-fusion-2cat` (folder `\u2026/noncommuting-interference`) | `Mark.obl` | 28 cases, typed columns, 5 judgments: `covers` refuted for each whole draw label (8 and 4 values) and for the parity of the two bits, proved for the commutator column and for the pair of bits. The commutator column is typed equal to the target column (my comparison of the text), so that proof holds by construction; the proof from the pair of bits does not | `Probe.lean`: `Active.noXor`, by the report (not read here) | interpreter receipt with a certificate; by the report the extra bit is a hypothetical refinement | [DN-PGOU-65, DN-PGOU-64, PG-061-072] |"
+  ],
+  [
+   "PGOU",
+   "| 206 records of the recovery test: in 186 the first record collides with its target, in 20 it recovers it. | `3-studies/outside-problems/c76-fusion-2cat` (folder `\u2026/concordance/bank`) | `Record0000.obl` to `Record0205.obl` | Each has typed label tables for a given record, a target and up to 12 extra readings, and `covers` for the record, then for sets of extra readings, smallest first, to the first success or to the end: 14,226 judgments, 125 proved. No expression is built | none | interpreter receipts; by my count of the text every judgment agrees with its table, 105 records are repaired by supplied readings, 44 of those by a set that holds the target column, and 180 bodies are distinct | [DN-PGOU-47, PG-059-030, PG-059-031, PG-060-005, PG-060-024, PG-061-006] |"
+  ],
+  [
+   "PGOU",
+   "| Helper programs: adders and two long runs of comparison steps forced equal to typed tables; 144 commutator signs read by the language; a noisy report alone leaves a secret free. | `3-studies/outside-problems/public-record-magic-limit` (folders `\u2026/projected/joint` and `joint/linked`) | `Column.obl`, `Carry.obl`, `Compare.obl`, `Words.obl`, `Channel.obl`, `linked/Clique.obl` | Column, 4,096 cases: four bits of a count of twelve bits, 10 `change`, forced equal to typed columns. Carry, 256 cases: five bits, 4 `change`. Compare, 6 cases, and Clique, 60: runs of 192 and 88 paid steps, each forced equal to one typed column. Words: 144 signs read by `enact`, covered by a reading that differs on every case. Channel, 4 cases: the report alone does not force the secret; report and error derive it with no paid step | none for these programs | interpreter receipts; by the grounding file the host repeats the checked tables; the one judgment of Words holds by construction | [PG-061-090, PG-061-091, PG-061-086, PG-061-094, PG-061-108, PG-061-106, PG-061-089] |"
+  ],
+  [
+   "PGRE",
+   "| A message once shown stays: an old shared label is not fixed by the reader's own answer; the new staged messages are, and the last one gives the answer. | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/GrandFinal/native` | `1.obl` (the same pattern in all 62 bank files) | bank 1, first demand, 4 cases: `covers(answer, old history)` refuted; `covers(repaired record, answer)`, `covers(answer, [early, middle, end message])` and `covers(end message, answer)` proved; every built column is forced equal to a typed column | none | native receipts, by the report; the lower bounds are a counting proof with a host-side search | [PG-071-062, PG-071-063, DN-PGRE-11, DN-PGRE-06, DN-PGRE-09] |"
+  ],
+  [
+   "PGRE",
+   "| Over 62 banks and 175 demands: in 46 demands (31 banks) the answer does not fix the old history; in 27 banks the old record does not fix the answer. | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/GrandFinal/native` | `1.obl` to `62.obl` | 2,195 judgments by my count of the text: 951 `force` proved, 1,171 `covers` proved, 73 `covers` refuted (27 on the old record, 46 on the old history) | none | the counts 175, 46, 31 and 27 are the report's and match the files; the 31 bits of the repair and the lengths 98, 100 and 102 are in no bank file | [PG-071-061, PG-073-005, E-studies-026-051, DN-PGRE-63, DN-PGRE-08] |"
+  ],
+  [
+   "PGRE",
+   "| Only five banks have messages that change from stage to stage (7, 10, 55, 56, 62); on their 6,000 joint rows the prefix implications hold. | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/GrandFinal/native` | `7.obl`, `10.obl`, `55.obl`, `56.obl`, `62.obl`, `Pages.obl` | Pages, 6,000 rows: 16 `covers` proved and 2 refuted (the second prefix does not fix the full answer of bank 7, the first does not fix that of bank 10). In the other 57 banks the typed early, middle and end columns are equal (my comparison of the text), so there the judgments with one side column removed hold through the release alone | none | exhaustive check of the active table, by the report; the product over the other 57 banks is an argument | [PG-073-016, PG-073-017, PG-072-042, PG-072-044, DN-PGRE-10] |"
+  ],
+  [
+   "PGRE",
+   "| A circuit of `other` and `change` computes the 102-bit record from the joint answers; it is checked on 65 sampled joint answers. | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/GrandFinal/native` | `Progressive.obl` | 102 `force` judgments: each output bit equals a typed column on the 65 cases; 3,802 `change` in the text | none | a sampled implementation check, by the report; decoder, search and grouping are host-side | [PG-073-018, DN-PGRE-09] |"
+  ],
+  [
+   "PGRE",
+   "| On eight listed tables of five places one policy answers and leaves both contacts ready, another answers and restores all ten entries; public replies and answer fix each other. | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/GrandFinal/native` | `Ready85.obl`, `Restore85.obl` | Ready85, 8 cases: the computed answer is forced equal to the comparison of places 0 and 3; `covers(replies, answer)` and `covers(answer, replies)` proved; two contacts forced 1. Restore85: the same two `covers`, and ten `force` that each final entry equals the first one | none | each program checks one policy; that 2, 3 and 6 requests are least comes from two host solvers, by the report | [PG-073-019, PG-073-020, DN-PGRE-48, DN-EXEC-53] |"
+  ],
+  [
+   "PGRE",
+   "| At one preparation with two viable senders, two paid steps on four comparisons with two inactive ports give both preference bits, on all 156 labelled wirings. | `3-studies/whole-picture-and-reviews/frontier-dec20-01a2913b` | `Four.obl` | 156 cases: two outputs, each a sum plus one `change`, are forced equal to two typed tables (2 `force` proved); by my count the tables hold 48 ones each, never together, and 60 cases have neither | none | exact finite computation and written proofs, no Lean, by the report; that four comparisons and two paid steps are least is in a host script and a written argument, not in the program | [PG-062-032, PG-062-033, E-studies-048-017, E-studies-048-018, DN-PGRE-03, DN-PGRE-04, DN-PGRE-60, DN-PGRE-61, ST-B107-009] |"
+  ],
+  [
+   "PGRE",
+   "| The sign that parts two devices with equal fully read histories is the product of two permission readings: not buildable with no paid step, buildable with one. | `3-studies/whole-picture-and-reviews/recurrence-audit-3e80` | `Permission.obl` | on four profiles, `build` of `change(left,right)` from the two readings is refuted at 0 paid steps and proved at 1; 1,152 turn witnesses for nine actors, each `covers(zero, \u2026)` proved | `Erasure.lean` in the folder, not read here; by the report Lean covers signed branch traces, a parity lemma, the binary recovery theorem and one dimension bound | written proofs with exact rank certificates; graph counts, ranks and the carrier theorem are outside Lean, by the report | [PG-062-037, PG-062-036, DN-PGRE-20, DN-PGRE-17, ST-B115-020] |"
+  ],
+  [
+   "PGRE",
+   "| Turn witnesses for the classification of clocks on eight probes: 381 turns over all 255 nonzero actors. | `3-studies/whole-picture-and-reviews/recurrence-audit-3e80` | `Clock.obl` | 381 judgments of one form: the turn of one profile by another equals a third (`covers(zero, \u2026)` of their difference, proved); no judgment states the clock or the count 135 | none for the classification | a written proof with an audit by enumeration; the general proof does not rest on the enumeration, by the report | [PG-062-034, PG-062-035, DN-PGRE-25, DN-PGRE-22, DN-PGRE-26] |"
+  ],
+  [
+   "PGRE",
+   "| With the request H allowed, two ordinary permission bits recover every pre-send class and neither alone does; with descendants as starts four bits are needed, each one. | `3-studies/whole-picture-and-reviews/synthesis-29078` | `LiveTest.obl`, `WholeTest.obl`, `WatchTest.obl` | reduced tables of 3, 5 and 2 cases with typed columns: `derive([v2,v3], needed)` proved and each alone refuted; `derive([u2,v1,v2,v3], needed)` proved and each drop of one refuted; `derive([h], needed)` proved | none | Python over all 1,536 sensor sets and a core replay, by the report; the proof for the family is written; no Lean | [PG-062-038, PG-062-040, PG-062-039, DN-PGRE-12, DN-PGRE-15, DN-PGRE-16, E-studies-051-018] |"
+  ],
+  [
+   "PGRE",
+   "| Four rows, three readers: each reader needs one bit; a label written before the reader is chosen needs four values, and the readers' inputs together give it. | `4-outside-problems/20261222-repo-obelisk-research-20261220/BlindSpots62/models` (the same bytes stand under `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/BlindSpots62/models`) | `12.obl` | three `covers` refuted for the three readers; with a typed label of four values all three are proved; `covers(union of the inputs, label)` proved | none | native check of typed labels; the host script computes conflicts, labels and cliques, by the report | [PG-062-047, PG-062-048, DN-PGRE-35, DN-PGRE-32, F-outside-000-010] |"
+  ],
+  [
+   "PGRE",
+   "| A label can be enough and not obtainable: three values repair both demands, and the pooled readings do not give the label. | `4-outside-problems/20261222-repo-obelisk-research-20261220/BlindSpots62/models` | `46.obl` | 8 cases: with the typed label both demands are covered; `covers(pooled readings, label)` refuted; with a typed column `acquired` the label is covered | none | native check; the column `acquired` stands for information that a protocol would have to obtain, by the report | [DN-PGRE-34, DN-PGRE-33, ST-R008-013] |"
+  ],
+  [
+   "PGRE",
+   "| The typed common labels of the 62 studies have 2, 3, 4 and 16 values in 35, 18, 8 and 1 files; their product, 3^18 \u00d7 2^55, takes 84 bits. | `4-outside-problems/20261222-repo-obelisk-research-20261220/BlindSpots62/models` | `1.obl` to `62.obl` | each file: with the typed label every failed demand is covered (`covers` proved); 766 judgments in the 62 files, by my count of the text | none | the product, the cliques and the bound are the host's and the report's; the report's table prints the exponent 53 beside 84 bits, and its text gives the number that equals 3^18 \u00d7 2^55 | [PG-062-063, PG-062-048, DN-PGRE-64, ST-R008-011, F-outside-000-036] |"
+  ],
+  [
+   "PGRE",
+   "| 66 typed bit columns repair the first failed test of each of 62 studies: one bit in 60 files, two in one, four in one. | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/repairs` (the same bytes stand under `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Pass62/repairs`) | `1.obl` to `62.obl` | appended to each study: record with bits covers the target; record with target covers the bits; with any one bit dropped it fails; 533 judgments, 247 of them refuted | none | the host numbers the answers and types the bits; that the width is least comes from the count of answers in one record value, not from the deletions, by the report | [PG-064-022, PG-064-038, PG-064-047, DN-PGRE-38, DN-PGRE-51, DN-PGRE-62] |"
+  ],
+  [
+   "PGRE",
+   "| For two studies taken together (3 by 16 answers, 48 cases) six typed bits recover both answers, and none of the six can be dropped. | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/composed` | `Joint.obl` | `covers(present, [wave, translation])` refuted; with six typed bits proved; with any five refuted (six judgments) | none | that six is least follows from the count of 48 answers under one record value, not from a judgment; the product over all 62 studies, 66 bits, is a written proof; the full product was not enumerated, by the report | [PG-063-043, PG-063-044, DN-PGRE-50, DN-PGRE-51, ST-R008-004] |"
+  ],
+  [
+   "PGRE",
+   "| With the answers of 62 studies in disjoint ranges, 139 cases: the caller with four bits, or the caller with the slot, fixes the answer; no single reading does. | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/composed` | `RequestOrder.obl` | three single readings refuted; `covers([caller, four bits], flat)` and `covers([caller, slot], flat)` proved; each drop of one bit refuted | none | the counts 139, 16 and 62 are stated by the report; no judgment states a count | [PG-063-045, PG-063-046, DN-PGRE-49] |"
+  ],
+  [
+   "PGRE",
+   "| On a ring of 62 links a site with its link gives the next site; two links alone give no site; chains rebuilt forward and backward equal every site. | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/composed` | `Ring.obl` | 185 cases: 122 `force` that the forward and backward chains equal the sites; 62 `covers([site, link], next site)` proved; 62 `covers([two links], site)` refuted | none | native check on supplied cases; the report extends it by linearity on unit vectors, and a host script checks 3,844 identities | [PG-063-047, PG-063-048, DN-PGRE-52, ST-R008-005] |"
+  ],
+  [
+   "PGRE",
+   "| The fifteenth request of one run gates two private answers and one event: without the gate the answers are not fixed, and the shorter runs do not give the gate. | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/composed` | `Contact.obl` | 16 cases: the gate is the last of a chain of single `change` steps; `covers([pool, gate, left answer, audit], all answers)` proved; three menus with one reading dropped refuted; the full menu does not give one owner's bit; `covers([pool, short runs], gate)` refuted | none | by the report the least number of states at the handoff is five; no judgment states five | [PG-063-037, PG-063-036, PG-063-035, DN-PGRE-53] |"
+  ],
+  [
+   "PGRE",
+   "| On the 32 tables that pass fourteen requests of one run, the fifteenth reply equals one comparison of the start; the 611 shorter runs do not fix it. | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/concordance-full-29078` | `Fibre.obl` | 32 cases: `covers(611 short words, last word)` refuted; the fourteenth word forced 1; `covers` between `g4` and the last word proved both ways; their difference forced 0 | none | a generated program with a core replay, by the report; the 31 classes before the test and the split 16 and 16 are not judged | [PG-073-036, PG-073-037, PG-073-035, DN-PGRE-46] |"
+  ],
+  [
+   "PGRE",
+   "| In 62 traces of session histories the present role never fixes the next role; in 22 the same text is followed by different text. | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/traces` | `1.obl` to `62.obl` | 8 `covers` per file, 496 in all, 166 refuted; `covers(role, next role)` refuted in all 62; `covers(text, next text)` refuted in 22 | none | the host computes the labels and the verdicts and writes them in; in 61 files the label of the later sequence equals the position number, so the judgments from it cannot fail (my count of the text) | [PG-066-002, PG-070-001, DN-PGRE-36, DN-PGRE-37, DN-PGRE-40, DN-PGRE-42] |"
+  ],
+  [
+   "PGRE",
+   "| In 62 files of turn markers three recoveries from two columns hold by construction; six tests of single markers differ from file to file. | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/turns` | `1.obl` to `62.obl` | 9 `covers` per file, 558 in all, 206 refuted; each derived column is a function of the two columns that the last three judgments list, and those three are proved in all 62 files | none | the markers are exact word patterns, a retrieval aid by the report; the host writes the verdicts | [PG-070-015, PG-070-016, PG-071-058, DN-PGRE-65, DN-PGRE-42] |"
+  ],
+  [
+   "PGRE",
+   "| `derive`, asked for a reading that is among its own inputs, returned a formula with 63 paid steps; the same file proves four other outputs buildable with one. | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/decoders` | `7.obl` | `force` proved: the pasted formula equals the reading on 16 cases; `build` of four outputs refuted at 0 paid steps and proved at 1 | none | the product count describes the returned tree, with no claim of least cost, by the report; the 63 is my count of the text | [PG-064-086, PG-064-087, PG-064-085, DN-PGRE-57, DN-PGRE-41] |"
+  ],
+  [
+   "PGRE",
+   "| On four sites, all joined, three triangle signs fix the fourth and the coarse class; the coarse class does not fix them; they do not fix the six edge signs. | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/GrandRead/native` | `Four.obl` | 64 cases: 2 `covers` proved, 5 refuted | none | the interpreter gives the finite comparison; that no later time helps is a written closed-walk argument, by the report | [PG-073-025, PG-073-026, DN-PGRE-54, DN-PGRE-30] |"
+  ],
+  [
+   "PGRE",
+   "| Among the sixteen two-by-two bit tables the row and column checks leave two, by the report; the checks do not fix which diagonal holds. | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/WholePicture/case` | `orientation.obl`, `compact6.obl`, `compact9.obl`; the other 36 files of the folder hold no judgment | orientation: 4 `force` proved on the tables that pass, and `covers(checks, preferred diagonal)` refuted; compact: each table is built from its two indices with no paid step (`build` at 0 proved) | `Orientation.lean`, not on the reading list: by the report it checks the equal-margin reduction, a determinant, a flow and a product obstruction | by the report the program returns both tables before the reading; the files that propose, receive, repeat and oppose a reading only name `force` results | [PG-073-030, PG-073-027, PG-073-032, DN-PGRE-55, DN-PGRE-66, DN-PGRE-47] |"
+  ],
+  [
+   "PGRE",
+   "| In one study the report says that each of two endpoint readings fails to recover one indicator; in the program one of the two is that indicator's column. | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/studies` | `34.obl` | 5 cases: `covers(rival endpoint, sign)` and `covers(other endpoint, indicator)` refuted; both readings together proved for both targets; the typed rival endpoint column equals the typed indicator column | none | the report calls this a test of finite fibres, with a prefix argument for all lengths; program and report disagree on one clause | [PG-065-017, PG-065-018, DN-PGRE-43] |"
+  ]
+ ],
+ "audit": [
+  [
+   "PGLA",
+   "| 1-obl-language/20261222-repo-obelisk-obl-foundations/house-29203/network/sovereign | less, and some judgments are empty or typed in | Six programs, 51 judgments: the rule of commitment as a product of four conditions (Admission, 9), ten compositions of lines (Junctions, 10), the degree rule on 126 cases (Fresh, 5), relative bits against future classes and the unchanged states under an even and an odd cycle of signs (Signed 12, Odd 11), two cross writes and their repair by one bit (TwoCopies, 4). | `Runtime.md` names Admission and Junctions only and says what they say. The other four are shown on the page *Causal nets* that `Runtime.md` links (line 3); its text is in `view.js` (lines 6, 10 and 27) and says what they state: the three relative bits suffice, the stable assignments of both cycles, one saved bit a xor d splits every collision of the two cross writes, the unique lower common neighbour. Only there or in the script: the return of the graph in three steps and the counts of collisions. Typed in: the class, next and stable columns of Signed and Odd; the edge, leaf, unique and expected columns of Fresh. By construction: the four `force` lines of Admission and three of Fresh follow from the product. The behaviour of the runtime and its counts of requests are in the report and its tests, not in a program. | [PG-001-001, PG-001-002, PG-001-003, PG-001-006, PG-001-007, PG-001-008, PG-001-010, PG-001-012, DN-PGLA-18, DN-PGLA-63, DN-PGX-01, DN-PGX-02, DN-PGX-03, DN-PGX-04] |"
+  ],
+  [
+   "PGLA",
+   "| 1-obl-language/20261222-repo-obelisk-obl-foundations/obl-direction-29580 (its own six programs) | less, and some judgments are empty or typed in | 29 judgments in five programs (Order 5, Wire 4, Requests 8, NewReading 4, Local 8): on typed cases, who can send and who gives a new answer; prior, key and message do not cover the sender; the order in which lines compose; one reading tells the two changed factor pairs apart. | Only in the report, the Lean file or the script: exactly three pairs with one total effect; the order read from the product; three crossings return the pair; the least records of 16 and 81 classes; the counts over 6,561 pairs; the symmetry argument. `Factors.obl` has no judgment. Every column of Local, Requests and NewReading is typed in. Part 1 of `PROGRAMS.md` has a row for this folder on its Lean file alone, with the verdict *more than the report* (the report there is a README that names the theorems and does not state them). This row is on the programs: the two verdicts are for different files and do not conflict. | [PG-001-013, PG-001-014, PG-001-015, PG-001-017, PG-001-018, PG-001-020, DN-PGLA-22, DN-PGLA-28, DN-PGLA-29, DN-PGLA-84] |"
+  ],
+  [
+   "PGLA",
+   "| 1-obl-language/20261222-repo-obelisk-obl-foundations/obl-forced-29580 | less, and some judgments are empty or typed in | 23 judgments in four programs (Both 2, Direction 12, Profiles 5, Seven 4): on two typed cases the six old comparisons do not cover the new one and the direction bit does; exactly one of two new comparisons is positive; the two turns give one profile; the degree rule equals a typed-in column on 147 cases. | Only in the report, the Lean file or the script: the exact condition for the two directions to agree and the count 12 of 192 (the 63 bank programs of the count and the three of seven ports have no judgment); the next graph of the seven-port rule and every later step; the reverse rule. Typed in: all nine columns of Direction and 31 columns of Seven. By construction: three `force` lines of Seven and the three judgments of Profiles on constant columns; the two `compose` lines of Both say nothing of the two turned graphs. | [PG-001-021, PG-001-022, PG-001-023, PG-001-025, PG-001-027, PG-001-028, PG-001-030, DN-PGLA-05, DN-PGLA-06, DN-PGLA-13, DN-PGLA-14] |"
+  ],
+  [
+   "PGLA",
+   "| 1-obl-language/20261222-repo-obelisk-obl-foundations/obl-settlement-20261220/inquiry | less than the report | 57 programs, one judgment each: the tree of requests of one solved task returns the original comparison on the eight declared tables. Each file also lists the 56 other tables with the same public readings; no judgment uses them. | Only in the report: 57 of 96 tasks and 54 by a fixed word; the three tasks solved by trees only; 456 of 456 against 228 of 456 with updates off; 2,424 of 3,192 on the other tables; the 39 failures, 12 of them with no surviving pair; the least depths. `Policies.lean` restates the 57 judgments and no more. | [PG-001-031, PG-002-001, PG-003-003, DN-PGLA-32, DN-PGLA-33, DN-PGLA-34, DN-PGLA-37, DN-PGLA-41, DN-PGLA-76] |"
+  ],
+  [
+   "PGLA",
+   "| 1-obl-language/20261222-repo-obelisk-obl-foundations/obl-unified (Four.obl and Resume.obl, not read before) | less, and some judgments are empty or typed in | Four: 13 judgments on four cases, the same as sections 6, 10 and 11 of `Read.md`. Resume: 32 judgments that the columns of a generated controller equal typed-in tables on 1,024 padded inputs; one paid step in the change of format. | Only in the report: the four checkpoints and the two more bits; the costs 8 and 7, 9 and 8, 10 and 9 of resuming; world 726 and its route. That one product is needed for the change of format is in `Composition.lean` (`one_required`), not in the program. The 84 valid inputs are the ones of a typed-in column. The report itself says that the translation code is trusted. Part 1 of `PROGRAMS.md` has a row for this folder on one Lean file, with no program read and the verdict *same as the report*. This row is on the two programs: the two verdicts are for different files. | [PG-003-006, PG-003-007, PG-003-012, PG-003-013, DN-PGLA-43, DN-PGLA-45, DN-PGLA-48, DN-PGLA-49, OB-EARLY-1-036] |"
+  ],
+  [
+   "PGLA",
+   "| 3-studies/computation/pnp-ceiling | less, and some judgments are empty or typed in | Five programs, one `covers` judgment each against the zero record: four tables of triple parities (256 cases) and one padded function (64 cases) differ from typed-in tables by a constant, so they are equal or complementary. | Only in the report, as written proofs: the ceiling n \u2212 1 of the linear record, the decoder from the table, N \u2212 1 \u2212 n bits, the exact restatement of the count of paid steps, the bound for padding. Lean has one abstract lemma and the fibre decoder. Only in the programs: two targets of weight nine with different tables (169 and 121 ones); the README names neither. | [PG-003-016, PG-003-020, PG-003-021, PG-003-022, PG-003-023, DN-PGLA-55, DN-PGLA-57, ST-B009-010] |"
+  ],
+  [
+   "PGCO",
+   "| `3-studies/computation/`: `pnp-controlled-turns`, `pnp-factored-exact`, `pnp-graph-turns`, `pnp-six-closure`, `pnp-port-reduction`, `pnp-history`, `pnp-orbit` | less than the report | 49 programs, 144 judgments, every one `prove covers` under a constant record: a built circuit of sums and products differs from a listed table by the same value on every case. The counts of paid steps are those of the reports: 6, 6, 8, 24, the six banks, 3, and 7 against 35. | Every lower bound and every minimum (m + r, 2m, m + n on nested neighbourhoods, 24, n + D + [k > 0] stored bits with D + k paid steps, two of the three barrier theorems); written proofs with Lean for single steps. The tables are typed in. | [PG-004-002, PG-004-017, PG-004-022, PG-007-009, PG-006-013, PG-005-006, PG-005-025, ST-B009-014, ST-B011-011, ST-B011-021, ST-B011-051, ST-B011-039, ST-B011-026, ST-B011-036] |"
+  ],
+  [
+   "PGCO",
+   "| `3-studies/computation/`: `pnp-directed-72`, `pnp-transversal`, `pnp-shared-selectors`, `pnp-law` | less, and some judgments are empty or typed in | 19 programs, one `prove covers` each. Matching72 (72 `change`), Matching96 and Crossed96 (96 each) match tables on 256 sampled rows. The selector programs compute single blocks and edge terms. The law programs: three prefix products, three guard circuits with 22 to 24 products, two sums of 16 products. | The lower bounds 72 and m + n, the bound by the matching number, and the barrier theorem on histories. `Opposite.obl` judges an identity. `Cancel0.obl` and `Cancel256.obl`: 4 of 17 products multiply a wire that is constant 0 in the batch. `Edge0.obl`, `Edge11.obl`: 11 of 12 terms are zero, so 33 of 36 products multiply by zero; `Group0.obl` builds six tests that it never uses (readers' cards). `pnp-law/PointLaw.obl`: each of its 16 products has a factor that is 0 on all 64 listed cases, and its table is all zero; `HiddenLaw.obl`: 13 of 16 (text count of this check). In `pnp-law/Cheap.obl` one built run of products is never read by the judgment. | [PG-004-015, PG-004-006, PG-007-011, PG-007-014, PG-007-016, PG-006-026, PG-006-029, PG-006-024, PG-007-002, PG-005-019, PG-005-023, PG-005-024, ST-B011-006, ST-B011-055, ST-B011-046, ST-B011-031] |"
+  ],
+  [
+   "PGCO",
+   "| `3-studies/exchange-and-witnesses/endogenous-01a2915b` | less than the report | 9 programs, 353 judgments. Exhaust: over all 512 rules, lossless is a mask of three bits (eight rules) and one of the eight also reaches the preparation from the uniform start. Admission, on the eight: some right encounter, and none at the two silent cells where the outer comparison is not positive, is that same rule. Rivals: two grants at one paid step each, both retrace, they differ; by their listed successors they are rules 76 and 146 of the census (text check of this pass). Attach, Junction, Boundary: the permission costs exactly one paid step; the next state recovers the state before. | The report is not in the folder: it is the session's answer of 20 December, 12:31 UTC, kept in the archived transcripts. Only it states the conclusion: the attachments, reciprocity, least decision cost and no outside clock \"do not by themselves force the desired preparation\" [S-sessions-016-049]; and that of the two rivals only one prepares the target [N-notes-002-023]. What each encounter does at each state is written into the expressions of `Exhaust.obl` by hand. `Blocks.lean` proves a statement on a literal all-true vector, not on the 2,147 reads of `Blocks.obl` (reader's card). | [PG-008-003, PG-008-007, PG-008-013, PG-008-017, PG-008-019, PG-008-020, PG-008-023, PG-008-025, PG-008-026, PG-008-027, DN-PGCO-16, S-sessions-016-048, S-sessions-016-049, N-notes-002-023] |"
+  ],
+  [
+   "PGCO",
+   "| `3-studies/exchange-and-witnesses/clocks-29078` | less, and some judgments are empty or typed in | 6 programs. Four Cycle files: 5 `prove derive` of a typed-in clock column. Obstruction: nine steps cancel every bit and pair product and not the cubic. Grade: two products for the cubic, one for the quadratic, no judgment. | The theorem on the gcd and the criterion for every degree; written proofs. The `derive` judgments hold for any column, since the readings tell all listed states apart (text count of this pass); for the two pairs with gcd 1 the column is all zero. The guards and writes are built and never judged. Part 1 of `PROGRAMS.md` has a row for this folder on its Lean file, with no program read and the verdict *less than the report*. The two agree; this row adds the judgments that hold for any column. | [PG-007-030, PG-007-031, PG-007-032, PG-007-033, PG-007-034, PG-007-035, PG-007-036, DN-PGCO-15, DN-BANK-50] |"
+  ],
+  [
+   "PGCO",
+   "| `3-studies/exchange-and-witnesses/boundary-29078` | less, and some judgments are empty or typed in | 4 programs, 106 judgments: a closed evaluator has a hidden twin; a split record with one more reading recovers the bit; sign rows at n = 4; on six axes the local readings miss the cancelled pairs and the repaired ones give every reading. | That k hidden directions need exactly k new comparison directions, the sizes n = 1 to 6, and the tidal scalar. `covers(allQ,u)` in `Closed.obl` holds by form: u is one of the three readings of allQ. Part 1 of `PROGRAMS.md` has a row for this folder on its Lean file, with no program read and the verdict *less than the report*. The two agree; this row adds one judgment that holds by form. | [PG-007-019, PG-007-020, PG-007-022, PG-007-024, PG-007-025, ST-B016-029] |"
+  ],
+  [
+   "PGCO",
+   "| `3-studies/exchange-and-witnesses/first-orbit-3e80` | less, and some judgments are empty or typed in | 3 of the folder's 6 programs, 77 judgments (the other three, Controls, Lines and Tests, are the same files as in quotient-3e80): one product for d = 2, three for d = 4 with the parity obstruction, and 61 laws of turn and crossing on the plane. | The bound d \u2212 1 for every even d, in the larger of the two devices; written. In `Orbit.obl` all 61 judgments are `covers` under a constant record, and 12 compare an expression with itself; by the report a Python driver checks literal zero (reader's card). | [PG-009-006, PG-009-007, PG-009-008, PG-009-009, DN-PGCO-12, ST-B018-023] |"
+  ],
+  [
+   "PGCO",
+   "| `3-studies/exchange-and-witnesses/entropy-29199`, `ignite-29078` | less, and some judgments are empty or typed in | entropy: 13 programs that build circuits (a comparator with 10 paid steps in 11 batches, a decoder with 738, an encoder with 31) and judge nothing. ignite: `Control.obl`, 4 `derive` on 16 settings; `Rule5.obl` and `Rule8.obl` build 604 and 1,351 products and judge nothing. | Every result. By the reports the checks are in Python scripts (`native.py`), which the readers did not find in the folders. A file with no judgment cannot fail. | [PG-008-031, PG-009-002, PG-009-004, PG-009-005, PG-009-016, PG-009-017, DN-PGCO-23, DN-PGCO-24] |"
+  ],
+  [
+   "PGCO",
+   "| `3-studies/exchange-and-witnesses/enactment-3e80`, `clock-lift-3e80`, `clock-standing-3e80` | less than the report | Three generated programs with 256, 1,023 and 2,035 `prove covers` under a constant record and no paid step: each profile reached by turns against its written sum; tree edges of the lifted graph; 1,012 additions and 1,023 seven-turn words. | The classification, the 510 labels, the rank bounds and the universal record. Each judgment fixes a gap as constant, not as zero. In `Standing.obl` each seven-turn word is judged after a sum with its own input; the reader could not tell from the text how that gap comes out constant, and claims no flaw. For `enactment-3e80` part 1 of `PROGRAMS.md` has a row on the Lean file, with the verdict *less than the report*, and says that what `Path.obl` judges was not known. This row says it; the verdicts agree. | [PG-008-001, PG-008-002, PG-007-026, PG-007-027, PG-007-028, PG-007-029, ST-B018-001, ST-B018-006] |"
+  ],
+  [
+   "PGCO",
+   "| `3-studies/exchange-and-witnesses/compose-audit-3e80`, `remainder-29199` | less, and some judgments are empty or typed in | `Joint.obl`: one shared paid step builds both targets, with 26 judgments on classes, reuse and reversal. `Constants.obl`: the constant column at budget 0. `Both.obl`: OR with AND costs exactly one paid step. | compose-audit-3e80: that a grammar with no constant cannot build the all-ones column stands in the report only; the substitution theorem is in Lean, by the report. In `Joint.obl` two judgments are `covers` of a reading by itself and hold by form. remainder-29199: the lattice theorems are in Lean and the counts and the plane theorem are written arguments, by the report; for `Both.obl` the report says the same as the program. | [PG-007-039, PG-007-040, PG-007-041, PG-009-035, DN-PGCO-10, DN-PGCO-22, DN-PGCO-37, ST-B018-012] |"
+  ],
+  [
+   "PGCO",
+   "| `3-studies/exchange-and-witnesses/`: `admission-01a2915b`, `complete-01a2915b`, `confluence-01a2915b`, `order-01a2915b`, `projector-01a2915b`, `reference-01a2915b`, `separate-01a2915b`, `incidence-01a290db`, `return-01a290db`, `formation-3e80`; `3-studies/memory-and-records/`: `active-01a2915b`, `incidence-memory-01a2915b`, `quotient-3e80` (Controls, Feedback and Lines only; its other three programs have a row of their own) | less than the report; for `reference-01a2915b`: less, and some judgments are empty or typed in | 27 programs with `covers`, `force`, `compile` and `reuse` judgments on small domains (2 to 48 cases): the finite tables of each report's local facts, such as which reading recovers which. | The theorems: the forced tables and devices, the classification of roots, the bounds for every bijection, the costs said to be necessary. `projector-01a2915b` and `reference-01a2915b/Changes.obl` show that one and four paid steps are enough; no `build` judgment says that fewer fail. In `reference-01a2915b/Coupled.obl` one judgment holds with the constant one. | [PG-007-018, PG-007-037, PG-007-044, PG-009-026, PG-009-028, PG-009-032, PG-009-033, PG-010-004, PG-009-019, PG-009-036, PG-009-011, PG-010-016, PG-010-040, PG-010-043] |"
+  ],
+  [
+   "PGCO",
+   "| `3-studies/exchange-and-witnesses/`: `metric-29078`, `sign-29078`, `splice-29078`, `typing-01a290db` | less, and some judgments are empty or typed in | 10 programs. Truth tables on 16 sign cases; a 3 by 5 system whose local readings recover each wire; two and four equality tests give the offset bits; a chart of four labels. | The metric equivalence, the amplitude theorem, the product theorem, the two positive contacts. In `Exchange.obl` and `Derive.obl` the judged column is typed in and equals the parity of the four bits. In `splice-29078/Split.obl` five `covers` compare a column with a literal copy of itself. In `typing-01a290db/proof/Bridge.obl` the one proved judgment compares two columns that are equal entry for entry. For `metric-29078` part 1 of `PROGRAMS.md` has a row on the two Lean files, with no program read and the same verdict. | [PG-009-024, PG-009-025, PG-010-006, PG-010-007, PG-010-008, PG-010-011, PG-010-012, PG-010-014, PG-010-015] |"
+  ],
+  [
+   "PGCO",
+   "| `3-studies/exchange-and-witnesses/`: `maximal-29199`, `self-admit-29199`, `gamma-compose-01a2913b` (`Receiver.obl`) | less than the report | `Sharp.obl`, `Twin.obl`: 15 `force` over 31 menus after ten unrolled updates. `Admit.obl`, `Commute.obl`, `Contact.obl`: 11 `force` and 1 refuted `covers` over 4,346 and 5 cases. `Receiver.obl`: one paid step is necessary and enough for two outputs; three computed permissions against typed tables. | The census counts of both 29199 studies, the symmetry that exchanges two branches, and the seven-state machine of gamma-compose. The input pairs of `Commute.obl` are chosen by the host, by the report (reader's card). Part 1 of `PROGRAMS.md` has rows for `maximal-29199` and `self-admit-29199` on their Lean files alone, each with the verdict *same as the report*; this row is on their programs, so the verdicts are for different files. `Receiver.obl` was read for part 1, whose row for `gamma-compose-01a2913b` has the verdict *less, and some judgments are empty or typed in*; on that program this row adds nothing. | [PG-009-021, PG-009-022, PG-009-023, PG-009-037, PG-010-001, PG-010-002, PG-010-003, PG-009-014, PG-009-015] |"
+  ],
+  [
+   "PGCO",
+   "| `3-studies/memory-and-records/pairing-29199` | less than the report | `Nine.obl`: the AND of nine edge bits by 8 `change`, judged once against the column that is 1 on the last of 512 cases. | That nine is sharp, the 18 types and the uniqueness of the optimal pairing; a program check in another language and Lean for abstract uniqueness, by the report. | [PG-010-041, PG-010-042, ST-B039-047] |"
+  ],
+  [
+   "PGCO",
+   "| `3-studies/memory-and-records/contact-memory-285a9`, `endogenous-285a9` | less, and some judgments are empty or typed in | The second reader's cards agree with the rows of part 1: 17 programs with 99 judgments, and 18 programs with 68. Counts checked again here as text. | As in part 1. One addition: in `Reached_*.obl` a circuit of three products fits two typed-in columns and one product is refused; two are not tried. | [PG-010-019, PG-010-023, PG-010-026, PG-010-027, PG-010-028, PG-010-029, PG-010-034, PG-010-035, PG-010-037] |"
+  ],
+  [
+   "PGLB",
+   "| `3-studies/memory-and-records/quotient-3e80` (Orbit, Panel and Tests; its other three programs, Controls, Feedback and Lines, are on card PG-010, in the family row that begins with `admission-01a2915b`) | less, and some judgments are empty or typed in | Orbit.obl: 61 judgments that a constant record covers a difference reading built with `other` and `turn` only. Panel.obl, 13: one paid step is needed for dx and is enough; width 2 makes it free. Tests.obl, 8: a force table, two `switch`, one `decide`, one `perp_inf`. | The Active Image, Binary Carrier and Return Bit theorems stand in Lean, by the report (`Core.lean` `image`, `merger`, `uniqueLeaf`; 0 `sorry` by text search); the Triangle theorem is a paper corollary, by the report (Report.md, line 24). The Three-State and Feedback Fork theorems have Lean and, beside it, a program each that is not among these three: Controls.obl compiles the triangle to three states, reversibly, and Feedback.obl judges the concrete fork. Orbit, Panel and Tests hold the identities that the theorems assume. In Orbit 12 of the 36 crossing judgments compare an expression with itself and hold by form (my count). A `covers` by the zero record would pass a constant one too (my reading; the report of standing-3e80 says so of the same form). | [PG-011-002, PG-011-003, PG-011-005, PG-011-006, PG-011-008, PG-010-043, PG-010-045, DN-PGLB-47, DN-PGLB-48, DN-PGLB-49, DN-PGLB-04, DN-PGLB-05, DN-PGX-10] |"
+  ],
+  [
+   "PGLB",
+   "| `3-studies/memory-and-records/recur-29199` | less, and some judgments are empty or typed in | Repair.obl, 3 judgments on 30 cases: a constant reading does not tell the 30 families apart; ten typed test columns do; seven readings do, six of them built with 33 paid steps. | The theorem for n at least 5, the count of 30 families, that ten and seven are least (a separate search, by the report), and the seven fixed tests at n = 5. The 20 test columns are typed in: the second judgment is on typed columns alone, and the first refutes a constant record, which holds by form. `Probe.lean` has four steps of the general proof. | [PG-011-010, PG-011-012, DN-PGLB-10, DN-PGLB-11, DN-PGLB-12, ST-B039-051] |"
+  ],
+  [
+   "PGLB",
+   "| `3-studies/memory-and-records/seam-29078` | less, and some judgments are empty or typed in | Gate1 to Gate4 and After1 to After4: one circuit of guards in four forms that differ in four lines (one form for each attachment of H), each used before and after H, 81 paid steps each, on 30, 14, 4, 4 and 2 cases. ForecastCheck.obl: three `refute derive` of an offer from a constant. Grade.obl: the grade covers the asked mark and the sheet bit alone gives no formula. | The class counts 3n, 6n and 6n(n \u2212 1), the word length n + 6 and the recurrence for the count after H. The eight circuit files have no judgment. ForecastCheck proves `covers` three times between two equal typed columns. In Grade the typed column `asked` equals the built grade (my reading of the columns). | [PG-011-013, PG-011-017, PG-011-020, PG-011-021, DN-PGLB-13, DN-PGLB-14, ST-B039-036] |"
+  ],
+  [
+   "PGLB",
+   "| `3-studies/memory-and-records/standing-3e80` | less, and some judgments are empty or typed in | Mirror.obl and Oriented.obl: 296 and 270 turns with no paid step, each step judged against a written sum of anchors. Reference.obl: one paid step is needed for a mark with one product. Selector.obl: nine output bits judged against typed columns on 296 rows, 503 paid steps. | The lower bounds 270 and 296, the least count of 12 uses of the added actor, that every profile is visited, and that one product is necessary for every reversal-odd sign of two profiles (Reference.obl refutes it without a product for one mark on three readings). Every `covers(zero,\u2026)` passes for a constant one too; the report gives the zero check to a Python verifier. The nine expected columns of Selector are typed in. | [PG-011-024, PG-011-027, PG-011-028, PG-011-031, DN-PGLB-05, DN-PGLB-06, DN-PGLB-09, ST-B040-012] |"
+  ],
+  [
+   "PGLB",
+   "| `3-studies/obl-language/arkenos-source-3e80` | less, and some judgments are empty or typed in | Origin.obl: the OR of three readings is refused at one paid step and built at two. Restricted.obl: on the seven non-zero cases the constant is built at none; the free constant of `build` gives this by itself (my reading). | The equation for every bank (the cost with no constant equals the cost with one after the zero case is added) and the price n \u2212 1 for every n. Lean has the direction that removes the constant, by the report; the lower bound is a written degree argument. The generated `Restricted.lean` failed strict Lean for an unused argument. | [PG-011-032, PG-011-033, DN-PGLB-15, DN-PGLB-16, DN-PGLB-17] |"
+  ],
+  [
+   "PGLB",
+   "| `3-studies/obl-language/exchange-concordance-285a9` (second reading of the 84 programs; the row of the first reading stands above) | less, and some judgments are empty or typed in | Agrees with the first reading. New counts from the text: of the 49 Color tables some one-bit code is enough in 14 and none in 35; in the 35 the listed code has three values in 23 and four in 12. Two tables with the same arrivals and answers differ only in the own view: one bit is enough in one, none in the other. | No report in the folder. The three Neighborhood files judge `covers` by six bits that separate all 64 cases, which cannot fail; `force(enabled,1,clash,0)` in Exchange.obl holds by its form; the Color and Receive columns are typed in (as in the first reading). | [PG-013-037, PG-013-038, PG-013-039, PG-014-014, PG-014-007, PG-012-002, PG-011-058] |"
+  ],
+  [
+   "PGLB",
+   "| `3-studies/obl-language/fundamental-9d56c052` (the five example programs) | same as the report | 40 judgments in five files (4, 2, 5, 13, 16) that use the words of the dictionary on small models: recovery and force at a live and a silent read, a sign that needs a live end, witness and compose at a shared port, reversible and reuse under `turn` and `produce`, shared cost of two products. | README and DICTIONARY describe the language and the examples exercise it. One difference (my reading): the README says that no raw integer state-transition array exists, in a sentence on memory and on the transformations passed to `compile`, `reuse` and `reversible`; example 05 gives the word `decide` a table of integer transition rules. | [PG-014-032, PG-014-033, PG-014-034, PG-014-035, PG-014-036, DN-PGLB-42, DN-PGLB-55] |"
+  ],
+  [
+   "PGLB",
+   "| `3-studies/obl-language/obl-a1-a2-derivation` (Decision.obl, not read in the first pass) | same as the report | Decision.obl, 7 judgments on four cases: the product of two inputs is not fixed by one input; it is fixed by a detector of the joint case, by its opposite, and by both inputs. | Nothing more for the program; Findings.md says that the detector is supplied as a hypothetical instrument. The typed column `direct` equals the built target, so the proofs with the detector hold by the choice of column; the proof from both inputs holds by construction; the first refutation is of a constant record (my reading). The report of obl-final-20261220 names this file as the source of a counter-model with a parity question; the target here is the product, not the parity. Part 1 of `PROGRAMS.md` has a row for this folder on its Lean file, with no program read and the same verdict. The two agree; this row adds the program. | [PG-014-038, DN-PGLB-40, DN-PGLB-41, DN-PGLB-24] |"
+  ],
+  [
+   "PGLB",
+   "| `3-studies/obl-language/obl-complete-edition` (Adder.obl) | same as the report | Adder.obl, 8 judgments on eight cases: sum and two forms of the carry equal typed columns; the sum does not give the carry; `build` of sum and carry is refused at no paid step and accepted at one. | Nothing more for the program. `Adder.lean` beside it states that the carry is no sum of inputs and constants. | [PG-014-039, PG-014-040, DN-PGLB-43, DN-PGLB-56] |"
+  ],
+  [
+   "PGLB",
+   "| `3-studies/obl-language/obl-echo-audit-3e80` | more than the report | view.obl, 19 judgments; its first 28 lines equal example 04 of fundamental-9d56c052. New there: the record made for one turn keeps one reading and not the other, cannot be reused under the second turn, and with both turns the compiled record has 4 classes; a reading against the sum of the two ports cannot be reused under either turn and compiles to 4 classes. | No report in the folder. Two files of other folders name the program: `3-studies/whole-picture-and-reviews/whole-3e80-obl/Map.md` (line 83) lists it under its answer 77 with one sentence, that a low-bit question fails on a complement class; `3-studies/whole-picture-and-reviews/concordance-29199/Programs.md` (line 164) lists it with 19 judgments, accepted. The verdict is my reading: the program states more than that one sentence. Two judgments, `covers(r_a,r_a)` and `covers(complement,complement)`, hold by their form. | [PG-014-041, DN-PGLB-57, DN-PGX-15, DN-PGX-17] |"
+  ],
+  [
+   "PGLB",
+   "| `3-studies/obl-language/obl-final-20261220` (77 programs: 71 policies, Choice, Futures, Erasure, Acquire85, Resume85, Return85) | less, and some judgments are empty or typed in | Policies: answer, recovery from the trace, and the converse (proved in 26, refuted in 45). Choice: six selector columns on 96 tasks. Futures, Return85: the two orders of task 85 and the plan that leaves both contacts ready. Acquire85, Resume85: the answer and two label bits fix the checkpoint and the next step. Erasure: one loss in study 7. | Every lower bound: the depths 2, 3 and 6, the least numbers of transcripts, that length four is enough for the selector. The theorem on the public inquiry and the conservation law are Lean files, not programs. Typed in: the six witness columns of Choice, the expected columns of Resume85. By construction (my reading): the two `prove covers` of Resume85, whose targets are built from the covering bits; in Acquire85 the converse and the three refutations hold by counting, the typed index having eight different values; in Return85 one trace holds the answer itself. In the 26 strict policies two of three judgments follow from the first; the constant replies are not judged. | [DN-PGLB-18, DN-PGLB-20, DN-PGLB-22, DN-PGLB-27, PG-014-042, PG-014-043, PG-014-045, PG-014-046, PG-014-047, PG-015-025] |"
+  ],
+  [
+   "PGLB",
+   "| `3-studies/obl-language/obl-implementation-edition` (TwoTap.obl) | less, and some judgments are empty or typed in | TwoTap.obl, 25 judgments on 32 rows: 21 built columns equal typed columns; the answer with two stored replies covers the ten comparisons of the checkpoint; no two of the three do. | That seven requests are needed and that the fifth and seventh replies are the ones to keep. The 21 expected columns are typed in; the report says that they occur only in the assertion suffix. No least gate count is claimed. The ten comparisons are built from the three bits alone, so the `covers` by the three holds by construction (my reading); the three refutations are the content. | [PG-015-041, PG-015-042, DN-PGLB-28, DN-PGLB-53] |"
+  ],
+  [
+   "PGLB",
+   "| `3-studies/obl-language/obl-reconciliation-20261220` (207 programs: 62 release tables, 62 stores, 62 encoders, 6 repairs, 8 in `live`, 7 owner files) | less, and some judgments are empty or typed in | Release tables: recovery and its converse for 175 readers, the label given. Stores: one store and its outputs for each study, 192 bits against typed columns and 350 recoveries. Encoders: 97 output bits. Pair.obl: the choice among two senders needs the rival's readings. Four batch files: never both senders. Six repair files: 24 `force` lines. | The criterion for one message (Lean and prose), the least alphabets and the 87 bits (a search), the agreement with the policy on 127,384 rows and the eleven accepted states of the four-owner trial (host files). The seven owner files ask `force` with no expected value and judge nothing. Labels and targets are typed in. | [DN-PGLB-29, DN-PGLB-33, DN-PGLB-34, DN-PGLB-36, DN-PGLB-54, PG-016-003, PG-016-004, PG-016-011, PG-015-047, PG-017-176] |"
+  ],
+  [
+   "PGLB",
+   "| `3-studies/obl-language/silent-seed-01a2915b` (8 of its 9 programs) | less, and some judgments are empty or typed in | Choose.obl: six comparisons do not fix the next contact, one colour bit does, at one paid step. Line.obl and Ring.obl: the pulse at ticks 1, 3, 7, 15, 31 on the line and 1, 3, 7, 15 on the ring of 32. Gap.obl and Pools.obl: four pools of twelve later readings recover the case and each is needed. Transfer.obl, Coupled.obl, Defect.obl: 26, 3 and 5 judgments. | That no finite machine makes the stream, the least number of eleven single readings, and the passage through the silent junction (`port/Port.obl` has a row of its own). Coupled.obl judges no bit of the next register (reader's card); its first judgment holds by form, the pulse being a product with the release bit (my reading). In Gap.obl 13 of 19 judgments are on a constant record and hold whatever the later readings are, so long as none is constant (my reading). The coupling to the two growing addresses is supplied, by the study. | [DN-PGLB-44, PG-018-013, PG-018-019, PG-018-020, PG-018-022, PG-018-023, PG-018-025, DN-PGLB-37, DN-PGLB-39] |"
+  ],
+  [
+   "PGOA",
+   "| `3-studies/obl-language/silent-seed-01a2915b` (port/Port.obl only; the other eight programs of the folder are on list PG-018) | less than the report | One program, 80 judgments. Both words of eight contacts end as the report says, for x zero and for x s; the reverse word leads from the target back to the start; with a non-zero charge at the junction that is silent to s and q, the same word writes s + q (for x s only). Also: the shared-port witnesses of the star, and the product of turns on the path. | The minimum of eight, the search of 3,456 states, the return of the carriers and the blocked admission rules stand in the report alone; its checker and its trace file are not in the folder. The steps are turns placed by hand; the 58 `braid` terms are built and never judged. Of the route of three contacts only the write is judged. | [DN-PGOA-01, DN-PGOA-03, DN-PGOA-06, DN-PGOA-08, DN-PGOA-63, DN-PGOA-67, PG-019-001, PG-019-003] |"
+  ],
+  [
+   "PGOA",
+   "| `3-studies/observatory-NOT-AUTHORITATIVE/ActiveObservatory` (store/, 62 programs; each is the program of `BlindSpots62/models` with a block added; the same 62 files stand in `7-background/20261222-observatory-context-NOT-AUTHORITATIVE`) | less, and some judgments are empty or typed in | 1,980 judgments, as the report counts: 766 carried from the earlier stage and 1,214 new. The new ones say, table by table, that the stored label follows from the panel with the supplied index, that it gives each of 91 group releases and each of 175 single releases, and that each release meets the two demands. | The bit totals (25, 66, 67, 84, 87, 95, 97), the claim that no smaller label works and the relay of four owners stand in the report alone; minimality is a Python enumeration, by the report. Every label column is typed in by the builder. The supplied index is zero on every row in 38 files, so the judgments that add it say nothing new there; in the other 24 the program refutes that the panel alone fixes the label, as the report says. The products behind 25, 84 and 87 bits can be recounted from the typed columns, and agree (a text count of this pass). | [DN-PGOA-15, DN-PGOA-18, DN-PGOA-65, DN-PGOA-66, DN-PGOA-72, DN-PGOA-17, DN-PGOA-14, PG-019-066] |"
+  ],
+  [
+   "PGOA",
+   "| `3-studies/observatory-NOT-AUTHORITATIVE/Grand150` (Encounter.obl) | same as the report | Eleven judgments on eight worlds. Today's gap alone does not give the direction; with yesterday's gap it does. Acceptance needs authorization and invocation. The reply is right where accepted; it does not tell a refusal from a fall; with acceptance shown, the answer stays free on refused worlds. | Nothing more: the report states these results and says that the program models a protocol. No judgment is typed in: the readings are built, with two paid steps. But four of the eleven judgments hold by the definitions of the built readings, for any columns (lines 17, 19, 20 and 25); the refutations hold because the three typed bits take all eight values. | [PG-019-067, PG-019-068, DN-PGOA-31, DN-PGOA-32, DN-PGOA-29, DN-PGOA-30] |"
+  ],
+  [
+   "PGOA",
+   "| `3-studies/observatory-NOT-AUTHORITATIVE/Grand150` (return/, 62 programs; each is `ActiveObservatory/store/N.obl` with a block added) | less, and some judgments are empty or typed in | 3,593 judgments: the 1,980 of the store stage and 1,613 added. Added, for each of 175 demands: whether the old release alone gives the answer and the answer alone gives the release, and the same with one reading removed at a time; a new store that cuts the rows as the tuple of answers; a new release with the cut of its answer. | The loss theorem, that the new store is least, the 102 bits and the twenty studies that grow stand in the report alone. The new columns are typed in. For the 964 lines on the old releases `return.py` (in the background copy only) sets each prove or refute from its own test, so a pass shows that two evaluations agree. The 649 lines on the new store and the new releases are written as prove with no test, on columns that the generator makes by numbering the answers, so they hold by the way the columns are made. The counts 120, 9, 2 and 44 and the product behind 102 bits can be recounted from the files, and agree (a text count of this pass). | [DN-PGOA-35, DN-PGOA-37, DN-PGOA-22, DN-PGOA-21, PG-022-009, PG-022-010, PG-022-012] |"
+  ],
+  [
+   "PGOA",
+   "| `3-studies/observatory-NOT-AUTHORITATIVE/Grand150` (compiled/ and groups/, 62 programs each) | less, and some judgments are empty or typed in | compiled/: 673 judgments. Each program builds a store and a reader for each demand as trees of branches, proves each built bit equal to a typed column, and proves that reader and answer fix each other. groups/: 377 judgments, `covers` both ways between every two answer columns of a study. | The packed store of 102 bits is built by no program: the compiled programs keep whole bits for each study, 112 in all. The 108 groups and the 124 bits are a host calculation. The report claims no least number of gates; of the 869 written `change`, 132 stand in branches with two equal children. The answer columns of groups/ are typed in, and three of its files hold one judgment of a column against itself (a text count of this pass for the numbers 112, 132 and three). | [DN-PGOA-24, DN-PGOA-25, DN-PGOA-38, DN-PGOA-27, DN-PGOA-26, DN-PGOA-64, DN-PGOA-68, PG-021-010] |"
+  ],
+  [
+   "PGOA",
+   "| `3-studies/observatory-NOT-AUTHORITATIVE/Grand150` (traces/, 163 programs) | less, and some judgments are empty or typed in | 1,304 judgments, eight in each file, on one row for each recorded position (31,075 rows). Three depend on the data: equal text against the next text (refuted in 35 files), role key against the next role key (refuted in 159), user turn against a visible final answer (refuted in 155). | The report says that the compiler computes a stable partition for future role and availability; the programs take it as a typed column, and in 156 files it gives every position a class of its own. Four judgments hold by the way the generator makes the columns, and one repeats another on an equal column. The third of the three is proved in exactly the 8 files where the answer column is zero on every row, and refuted in exactly the 155 where it holds a 1, so it says only that a visible final answer exists. The second is proved only in four files of two or three positions; its role key holds the mask flag too. The generator (in the background copy only) sets each verdict from the data (a text count of this pass for 156, 159, 155 and 8). | [DN-PGOA-33, DN-PGOA-34, DN-PGOA-36, DN-PGOA-58, DN-PGOA-39, PG-029-005, PG-029-007, PG-028-006, PG-023-020] |"
+  ],
+  [
+   "PGOA",
+   "| `3-studies/observatory-NOT-AUTHORITATIVE/Grand150` (cases/, 99 programs) | less, and some judgments are empty or typed in | 228 judgments on typed tables of 2 to 16 rows: a read does not fix a target (125 refuted), and a richer read does (103 proved). Twelve files hold refutations only. | Each table belongs to a reader note; the mathematics of the note is not in the table, and the report calls the family finite examples on stated rows. Every column is typed in but four that cases/H1.obl builds; the other 98 files build nothing. Two tables are the same parity table under two names (116 and 117). | [DN-PGOA-35, E-studies-025-020, PG-019-085, PG-019-086, PG-020-001, PG-020-009, PG-020-026] |"
+  ],
+  [
+   "PGOA",
+   "| `3-studies/observatory-NOT-AUTHORITATIVE/GrandRead` (native/: CycleReturn and Diagnose0 to Diagnose5; the 37 duty programs and the two Lean files of the same cards are in the row of the 229 `Duty` programs and in the row of the Lean files) | less, and some judgments are empty or typed in | 106 judgments in the seven programs (a text count of this pass). The six diagnostic programs: a private word restores the table and two decoded bits fix it. CycleReturn: one parity bit restores the cycle class of a triangle. | The least lengths of the diagnostic words stand in the report alone, as host searches. The ten original columns of the diagnostic programs are typed in. In CycleReturn the three judgments of exact return hold by the form of their expressions, and no judgment says that two change bits fail. The report of CycleReturn stands only in the background copy of the folder. Of the 37 duty programs of these cards: tasks 30 to 35, 42 and 43 are not named in the report, and in six files one handoff judgment is `force(v49,1,v49,1)`, which holds whenever v49 is 1 in some case. | [DN-PGOA-43, DN-PGOA-42, DN-PGOA-47, PG-031-013, PG-031-014, PG-030-015, DN-PGOA-69, DN-PGOA-53, DN-PGX-27] |"
+  ],
+  [
+   "PGOB",
+   "| `3-studies/observatory-NOT-AUTHORITATIVE/GrandRead`: the 229 programs `native/Duty*.obl` (192 read on the cards PG-032 to PG-038, tasks 43 to 95; the other 37, tasks 30 to 43, on the cards PG-030 and PG-031) | less, and some judgments are empty or typed in | One supplied schedule on the eight typed-in tables of one menu. Judged, each by `prove`: one reply, or its complement, equals entry (0,3) in every case; the list of replies and that entry fix each other; each promised contact reads 1 at the handoff on each reply; each of the ten entries returns. 3,731 judgments by a count of the texts, the number of the report. | Only in Duties.md: each deadline triple, that it is best, that 226 of 1,536 pairs can be met, that 223 have one best triple and three have two, and the composition claim (host search by two solvers; written proof). 51 readiness judgments have the form `force(g,1,g,1)`, which holds whenever g is 1 in some case; 15 return judgments check an entry that the schedule never rewrites, and cannot fail. The menus are typed in; no judgment ties them to the bank of 96. | [DN-PGOB-08, DN-PGOB-09, DN-PGOB-06, DN-PGOB-46, DN-PGOB-89, PG-034-084, PG-034-085, PG-034-086, PG-035-014, PG-037-018, DN-PGX-27, DN-PGX-20, DN-PGX-21] |"
+  ],
+  [
+   "PGOB",
+   "| `3-studies/observatory-NOT-AUTHORITATIVE/GrandRead`: the 624 programs `native/Use*.obl` (179 read on the cards PG-038 to PG-044; 137 more, of tasks 91 to 95, on the cards PG-045 to PG-050) | less, and some judgments are empty or typed in | The same four checks for one policy and one fixed choice of the receiver; the request of the receiver stands in the word as an ordinary gated request. 10,572 judgments by a count of the texts, the number of the report. 624 files hold 545 distinct texts: 303 equal a Duty file, and 79 files for a use equal the file for waiting. | Only in Duties.md: the deadlines when the receiver may act, with (2,3,7) for task 85, given a receipt of the choice; the 238 best schedules; the receipt sizes 1 to 5; the hidden-action result; the receipt theorem. No file compares two choices or counts the requests of the investigator alone. 158 readiness judgments have the form `force(g,1,g,1)`, which holds whenever g is 1 in some case; 34 return judgments check an entry that the schedule never rewrites, and cannot fail. | [DN-PGOB-10, DN-PGOB-11, DN-PGOB-17, DN-PGOB-18, DN-PGOB-19, DN-PGOB-55, DN-PGOB-71, DN-PGOB-72, DN-PGOB-73, DN-PGOB-74, DN-PGOB-81, PG-043-059, PG-040-008, DN-PGX-27] |"
+  ],
+  [
+   "PGOB",
+   "| `3-studies/observatory-NOT-AUTHORITATIVE/GrandRead`: `native/Receiver85.obl` | less, and some judgments are empty or typed in | 24 cases (eight tables, three choices). 18 `prove` and 5 `refute`, the 23 judgments that the report lists: answer, readiness, the two history tests before the handoff, ten returns, history against the pair of answer and choice, and the receipt tests. The table after the act is fixed by the table before with both receipt bits, and with no single one of three bits. | Only in the report: that seven requests are enough and that seven is best; the general receipt theorem (Receipt.lean has it). One of the ten return judgments is `other(e04,e04)`, true by its form. The last `prove` (the starting table with both receipt bits fixes the table after the act) holds by construction. The two receipt columns are typed in: they are the declared choice of the receiver, not a computed result. | [DN-PGOB-20, DN-PGOB-21, DN-PGOB-22, PG-038-006, PG-038-007, PG-038-008, PG-038-009, DN-PGOB-39, DN-PGOB-40] |"
+  ],
+  [
+   "PGOB",
+   "| `3-studies/observatory-NOT-AUTHORITATIVE/GrandRead`: `native/Triangle.obl` | less than the report | 64 cases; eight judgments. The product of the three edge signs is the same before and after any reversal of site conventions; no two edges fix it; it does not fix the three edges; two edges with it fix the third. Three of the eight are not in the list, in the report, of what the interpreter checks. | Only in Downloads.md: that a tree can always be made positive; completeness for sign patterns on any graph; how to obtain the product from correlations. No judgment is empty. | [PG-038-001, PG-038-002, DN-PGOB-37, DN-PGOB-38] |"
+  ],
+  [
+   "PGOB",
+   "| `3-studies/observatory-NOT-AUTHORITATIVE/GrandRead`: `Receipt.lean` and `CommonReturn.lean` | less than the report | Receipt.lean: both directions of the receipt theorem, for one-to-one returns. CommonReturn.lean: the common-return test (`fibres`); its reduction to equal observed effects under three hypotheses (`observed_effects`); the pattern of three with no common member (`triples`). No `sorry`, no `axiom` declaration and no `native_decide` in either file, by a search of the text. | Only in Duties.md: the least number of receipt symbols, and the hidden-action result. CommonReturn.lean has no report in this folder; Return.md, which states its results, is only in the fuller copy under 7-background. | [DN-PGOB-23, DN-PGOB-24, DN-PGOB-25, DN-PGOB-26, DN-PGOB-27, DN-PGOB-28, DN-PGOB-29, DN-PGOB-31, DN-PGOB-32, DN-PGOB-13, C-observatory-013-011] |"
+  ],
+  [
+   "PGOC",
+   "| 3-studies/observatory-NOT-AUTHORITATIVE/GrandRead (part: 95 of the 178 position tables in `traces/`) | same as the report | 760 cover judgments on 22,990 positions, 522 proved and 238 refuted: text against next text (refuted in 26 histories), role against next role (refuted in 91), turn group against the answer flag (refuted in all 95), and four that are proved in all 95 | The report is `Verification.md`, which the copy of the folder under `3-studies` lacks (the background copy has it); it says the same and counts 178 tables, 1,424 judgments, 33 histories with repeated text. All columns are typed in by a generator that computes each verdict first. Four of the eight judgments hold by construction. The two text judgments are one test (the column `utterance` equals `textKey` in all 95 files), and in the 69 files where it is proved no text comes twice, so it is empty. In 90 of the 95 files no position is hidden, and the two paid steps copy a column. Not in the thread | [PG-051-002, PG-055-003, PG-056-001, DN-PGOC-08, DN-PGOC-09, DN-PGOC-10, DN-PGOC-11, DN-PGOC-12, DN-PGOC-43] |"
+  ],
+  [
+   "PGOC",
+   "| 3-studies/observatory-NOT-AUTHORITATIVE/Observatory-01a289a3 (103 programs: `Gate.obl`, four `Return` files, 98 files in `cases/`; no Lean file) | less, and some judgments are empty or typed in | `Gate.obl`: 1 cover proved and 4 refuted on 16 cases. `Return2`, `4`, `8`, `16`: 3 cover judgments each on 15, 28, 66 and 190 starts. `cases/`: 1,200 `force` readings and 16 `derive` lines | Only in the reports: the handoff count 1 + 2^(165+d) and 166 + d bits (written; the composed receiver is open); the window count 1 + H + \u230a(H\u22121)\u00b2/4\u230b and its proof; the 81 records of one owner and the two-owner counts (a product proof and a host enumeration). The 98 case files have no judgment. The offsets of the `Return` files and the gate bit are typed in. The same files stand in the background copy. In the thread: the window count, and the 81 patterns from a Blueprint copy | [PG-056-010, PG-056-011, PG-056-014, PG-057-003, DN-PGOC-17, DN-PGOC-20, DN-PGOC-15, DN-PGOC-23, DN-PGOC-37, RS-B2-18, RS-B4-12] |"
+  ],
+  [
+   "PGOC",
+   "| 3-studies/observatory-NOT-AUTHORITATIVE/ground-29078 (3 programs; `Frame.lean` beside `Frame.obl`) | less, and some judgments are empty or typed in | `Frame.obl`: 4 judgments (the present reading is not reusable; the compiled record is, with 3 classes) and 48 evaluations; `Frame.lean` has each, 55 theorems. `Allowed.obl`: 4 judgments on six cases. `Contact.obl`: 34,731 lines and no judgment | Only in `Read.md`: which three classes; that sums alone cannot make a product; the refused send from A to H (the program computes that permission and judges nothing; a host script checks). `Allowed.obl`: all five columns are typed in, and one proved `force` is about a column that is 1 on all six cases. The background copy holds `Frame.obl` only. In the thread: the refused send and the four assertions; not the three classes | [PG-057-004, PG-057-005, PG-057-006, PG-057-008, DN-PGOC-32, DN-PGOC-33, DN-PGOC-28, ST-B063-011, ST-B063-013] |"
+  ],
+  [
+   "PGOU",
+   "| `3-studies/otherness/common-29199` | less than the report | One program, `Contact.obl`: on 64 triples it builds the count of occupied levels in two bits, and a tie bit, with no judgment | The report claims only that the test is compiled there. Its quotients, rates, the rank n(n \u2212 1) and the count 40 are in no program of the folder; `Occupancy.obl` of `grounding-29199` states the three records at four levels. Part 1 of `PROGRAMS.md` has a row for this folder on its Lean file, with no program read and the same verdict; the two agree | [PG-057-009, PG-057-010, DN-PGOU-23, PG-057-033] |"
+  ],
+  [
+   "PGOU",
+   "| `3-studies/otherness/generated-29078` | less than the report | Seven programs: six rounds programs with one judgment each, that every contact is positive; `Histories.obl` with six judgments on the common end point | The one judgment is the same in Return and Cut and in Full, Short, Erase and Long, so it does not tell them apart. The periods six and three and the lost frame swap are only in the report; the identities, and that the round sends each of the two reachable actors to the other, are in Lean | [PG-057-012, PG-057-013, PG-057-015, DN-PGOU-15, DN-PGOU-11, DN-PGOU-12] |"
+  ],
+  [
+   "PGOU",
+   "| `3-studies/otherness/grounding-29199` | less, and some judgments are empty or typed in | 14 programs, 557 judgments: the four answers of the test; small prices; the delay repair on 72 typed cases; three records of the occupancy read | The one judgment of `tmp/Wave.obl` cannot fail: its target is built from the inputs and is zero on all cases. In `Decision.obl` 17 of 47 `change` have constant operands. Seven programs are only in the table of checks, `Occupancy.obl` among them. The report itself calls the repair a fitted decoder | [PG-057-038, PG-057-039, PG-057-023, PG-057-031, PG-057-033, DN-PGOU-30] |"
+  ],
+  [
+   "PGOU",
+   "| `3-studies/otherness/interference-29078` | less, and some judgments are empty or typed in | Six programs. `Learn.obl`: two judgments on 92 typed records. The other five build coordinates, the grade, signed two-step paths, one step of the cycle and a long expression, and judge nothing | The report says that Decide applies the label on all 92 records; `Decide.obl` has no target and no judgment. Learn judges that the fourth time reply cannot be dropped, not the other three. That the grade reverses on every edge, and the return after four steps, are in Lean or in scripts only. Part 1 of `PROGRAMS.md` has a row for this folder on its two Lean files, with no program read and the verdict *less than the report*; for the programs the verdict is the one given here, since their only judgments check typed columns | [PG-058-001, PG-057-047, PG-057-041, PG-057-045, DN-PGOU-21, DN-PGOU-22] |"
+  ],
+  [
+   "PGOU",
+   "| `3-studies/otherness/necessity-29078` | less than the report | Two programs. `Law.obl`: six judgments on four cases of two rival laws. `Twin.obl`: eight judgments on four profiles | Law states the report's two masks as free and forced. Twin gives class counts, 2 against 4, for one view; the report's statement for every comparison generated inside is a written argument, and the classification of actors is Lean. Part 1 of `PROGRAMS.md` has a row for this folder on its Lean file, with no program read and the verdict *same as the report*; this row is on the two programs, so the two verdicts are for different files | [PG-058-002, PG-058-004, PG-058-005, DN-PGOU-26, DN-PGOU-27] |"
+  ],
+  [
+   "PGOU",
+   "| `3-studies/otherness/origin-29078` | less, and some judgments are empty or typed in | Eight programs. `Learn.obl`: the choice of graph derives from eight bits and the mark, and not from the eight bits (88 typed cases). `All.obl` and six step programs build the step and judge nothing | The report says that All compares the derived result to a polynomial; the program holds both forms and judges no equality. The run of six registers is in no judgment. The programs show what the report does not price: the reading of the mark is written with 48 paid steps | [PG-058-006, PG-058-007, PG-058-009, DN-PGOU-16, DN-PGOU-18, DN-PGOU-19] |"
+  ],
+  [
+   "PGOU",
+   "| `3-studies/otherness/otherness-01a290db` | less than the report | One program, `proof/Bridge.obl`: three `covers` judgments on two positive pairs, no paid step | The evidence file says that the program checks that the loop output agrees with the original sign. The judgment shows only that four gap comparisons are equal; it would also pass if all were 1. The generated certificate beside it has the gap as the zero profile. The turn law is in `Probe.lean` | [PG-058-011, PG-058-012, DN-PGOU-24, DN-PGOU-85] |"
+  ],
+  [
+   "PGOU",
+   "| `3-studies/otherness/substitution-01a290db` | less than the report | One program, `proof/Bridge.obl`: five `covers` refuted on four turns of two ports | The report's passage says that F is the only possible new value; the program judges no uniqueness, only that the two response axes and their sum do not recover one another | [PG-058-013, DN-PGOU-25] |"
+  ],
+  [
+   "PGOU",
+   "| `3-studies/otherness/substrate-29078` | same as the report | Three programs, 42 judgments: the two routes end alike and their marks differ by a product; class counts 4, 5, 6, 7; prices 0, 2, 1, 2 with one fewer refuted | Same numbers, for the encodings shown. By the report itself the bound over every encoding is a written argument, the row with eight classes is a control that is not compiled, and Cost has no Lean certificate. `nowQ` is defined and not used | [PG-058-014, PG-058-016, PG-058-017, PG-058-018, DN-PGOU-06, DN-PGOU-04] |"
+  ],
+  [
+   "PGOU",
+   "| `3-studies/outside-problems/c76-fusion-2cat` (53 named programs in `obelisk-gauging-reduction`: `binary-frontier`, `commuting-panel`, `compiled-observation`, `concordance`, `endpoint-depth`, `execution`, `incidence`, `noncommuting-interference`, `obl-composition`, `three-returns`) | less, and some judgments are empty or typed in | Finite tables and small built circuits: verdict fibres, repairs by one or two bits, the six-switch controller, grants on all 203 groupings, a six-case monitor with exact prices, three switches of permission | The reports call them finite judgments, and mostly say the same. Less: that five and seven paid steps are least is written; the three grouping programs prove recovery and refute nothing; the census of `Gauging.obl` and the view tables are typed in. In `Pullback.obl` the observed column equals the base column, so the test cannot tell the rule from no rule. `reject.obl` states as proved a `covers` that its own table refutes. For `Update.obl` the emitted theorem is weaker than the judgment, by the report | [PG-058-022, DN-PGOU-35, DN-PGOU-70, PG-058-023, PG-058-032, PG-058-033, DN-PGOU-58, DN-PGOU-59, DN-PGOU-55, DN-PGOU-49] |"
+  ],
+  [
+   "PGOU",
+   "| `3-studies/outside-problems/c76-fusion-2cat` (the bank: 206 programs in `obelisk-gauging-reduction/concordance/bank`) | less, and some judgments are empty or typed in | 14,226 `covers` judgments on typed label tables: 186 first records collide with their target and 20 recover it | The counts are the report's, and the programs give the same. All tables are typed in and unnamed; no program says which study a record is from, which the report's chain file does. By my count 44 of 105 repairs use a set that holds the target column, and the 206 files have 180 distinct bodies, though the report says that identical presentations were removed. The script and data that made the bank are not in the folder, by the readers | [DN-PGOU-47, DN-PGOU-80, PG-059-030, PG-060-005, PG-060-017, PG-061-006] |"
+  ],
+  [
+   "PGOU",
+   "| `3-studies/outside-problems/public-record-magic-limit` (the 18 programs of card PG-061: `recheck`, `rigidity`, `composition`, `projected`, `projected/joint`, `joint/linked`) | less, and some judgments are empty or typed in | Four collisions with repairs; adders, long comparisons and sign tables forced equal to typed columns; small prices; a noisy channel | The rows of `PROGRAMS.md` already say where a proof holds by construction (Joint, Orbit, Arm) and where no `build` judgment states a least count. To add: the helper programs Column, Carry, Compare and Clique check built bits against typed columns only, and the one judgment of Words holds by construction. The report counts 127 judgments in 16 programs in a receipts file that is not in the folder | [PG-061-081, PG-061-091, PG-061-094, PG-061-108, PG-061-106, DN-PGOU-87] |"
+  ],
+  [
+   "PGRE",
+   "| `3-studies/outside-problems/public-record-magic-limit` (folders `\u2026/projected/joint/linked`, `\u2026/linked/flux`, `\u2026/flux/response`, `\u2026/joint/scratch`: the 10 programs of one reading list; the folders hold 42 program files, 31 of them byte-equal copies of programs of the layers above, and `Clique.obl` is on another card) | less, and some judgments are empty or typed in | 10 programs, 34 judgments, finite displayed cases. `Memory.obl`, `Repair.obl` and `Bound.obl` have their rows in part 2. The other seven: a parity of three conflict bits is free once all three are read (`build` proved at 0); a gate needs exactly one paid step (`build` refuted at 0, proved at 1); a phase of three products equals a typed table on 64 cases; six outputs on the incidences of three endpoint masks are forced on three cases (`Exchange.obl`); 1,824 word products are evaluated | the result of the layer: a correction in four letters of order at least 1/r with lower limit at least 1/[e(e+2)], and the open 1/e bound; the cube geometry and the limits are written proofs. The single judgment of `Transport.obl` and that of `Tiny.obl` take the case index as the record, so they hold for any table; the checked tables are typed in | [PG-062-001, PG-062-003, PG-062-004, PG-062-006, PG-062-009, PG-062-011, PG-062-013, DN-PGRE-44, DN-PGRE-45] |"
+  ],
+  [
+   "PGRE",
+   "| `3-studies/whole-picture-and-reviews/audit-observation-29159` (only what the row of part 1 for this study lacks) | less, and some judgments are empty or typed in | as in the row of part 1: 18 programs, 141 judgments. Of the 137 `force` judgments 134 compare a built output with a typed table and three are in `Pair.obl`. The 12 programs of the folder that were on no list (`Replay0` to `Replay5`, `Terminal0` to `Terminal5`) are byte-equal to programs of `3-studies/memory-and-records/history-control-29159` (my checksums) | by the report the product counts of the replays are construction costs, and the minimum for an exact reusable three-state replay is not established | [PG-062-014, PG-062-016, DN-PGRE-56] |"
+  ],
+  [
+   "PGRE",
+   "| `3-studies/whole-picture-and-reviews/frontier-dec20-01a2913b` | less, and some judgments are empty or typed in | one program, 2 judgments: a circuit with two paid steps equals two typed tables on 156 cases | the census (10 of 53 classes), that four comparisons are the only sufficient fixed set and fewer fail adaptively, that one paid step is not enough, and the geometry of valid groups; the two expected tables are typed in | [PG-062-032, PG-062-033, E-studies-048-017, E-studies-048-018, DN-PGRE-03, DN-PGRE-05] |"
+  ],
+  [
+   "PGRE",
+   "| `3-studies/whole-picture-and-reviews/recurrence-audit-3e80` | less than the report | 2 programs: 381 and 1,152 turn witnesses (`covers` of the zero profile, all proved) and one `build` pair: the sign product is refuted at 0 paid steps and proved at 1 | the least carrier (dimension twice the number of edges), the two devices and their ranks, the eleven-step and one-omission results, the parity clock and the classification of clocks: written proofs with rank certificates; Lean covers four pieces, by the report | [PG-062-035, PG-062-036, PG-062-037, DN-PGRE-25, ST-B115-020] |"
+  ],
+  [
+   "PGRE",
+   "| `3-studies/whole-picture-and-reviews/synthesis-29078` | less, and some judgments are empty or typed in | 3 programs, 9 `derive` judgments on tables of 3, 2 and 5 cases: which permission bits derive the target and that none can be dropped | the 120 and 144 starts, the class counts 30, 120 and 136, the depths, the counts of sufficient subsets and the proof for every n; the cases are minimal masks that the host computed and typed in | [PG-062-038, PG-062-039, PG-062-040, DN-PGRE-13, DN-PGRE-16] |"
+  ],
+  [
+   "PGRE",
+   "| `4-outside-problems/20261222-repo-obelisk-research-20261220/BlindSpots62/models` (62 files; the same bytes stand under `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/BlindSpots62/models`) | less, and some judgments are empty or typed in | each file is the study of `Pass62/studies` with a tail: a typed common label under which every failed demand is covered, and a typed column `acquired`; 766 judgments by my count; the label has 2, 3, 4 or 16 values in 35, 18, 8 and 1 files | that a common label is exactly a proper colouring, the cliques that make each count least, and the totals 66, 67, 84 and 25 bits; labels and `acquired` are typed in by the host script. The label counts multiply to 3^18 \u00d7 2^55; the report's table prints 2^53 beside 84 bits | [PG-062-042, PG-062-048, PG-062-063, DN-PGRE-64, ST-R008-011, F-outside-000-036, F-outside-000-010] |"
+  ],
+  [
+   "PGRE",
+   "| `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/studies` (62 files; copies under `7-background/\u2026NOT-AUTHORITATIVE/Pass62/studies`) | less, and some judgments are empty or typed in | 62 finite models of 3 to 32 cases with typed columns, 343 judgments of which 181 are refuted: a smaller record loses a target and a fuller one keeps it | the general theorems, counts and continuations of the 62 study reports. Typed columns decide several judgments: in 28 the marked return is the target column retyped; in 39 the restored scratch is a reading compared with itself. In 34 the report says that each endpoint fails on one indicator, and one endpoint column equals it. In 15 the program states more: with one-sided turns recovery always holds | [PG-065-017, PG-065-018, PG-065-011, PG-065-024, PG-064-012, DN-PGRE-43] |"
+  ],
+  [
+   "PGRE",
+   "| `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/repairs` (62 files; copies as above) | less, and some judgments are empty or typed in | each study with appended code: 66 typed bit columns in all; record with bits covers the first failed target, record with target covers the bits, each dropped bit fails; 533 judgments, 247 refuted, as in the report's table | the least width, which comes from the count of answers in one record value, and the product 3 \u00d7 2^64. The bits are typed in by the host. In 22 of the 36 one-bit repairs whose target is a typed column, the added bit is that column or its complement (my comparison of the text) | [PG-064-022, PG-064-038, PG-064-047, DN-PGRE-38, DN-PGRE-51, DN-PGRE-62] |"
+  ],
+  [
+   "PGRE",
+   "| `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/decoders` (62 files; copies as above) | less, and some judgments are empty or typed in | each repair file with 85 formulas in all that `derive` returned and the host pasted in, each forced equal to its target on every case; 618 judgments | nothing on cost: the report says that the product count describes the returned tree. In `7.obl` the formula for a reading that is among the inputs has 63 paid steps; in six formulas the prediction is the added bit itself (my count of the text) | [PG-064-086, PG-064-087, PG-064-085, PG-064-092, DN-PGRE-57, DN-PGRE-59, DN-PGRE-41] |"
+  ],
+  [
+   "PGRE",
+   "| `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/traces` (62 files; copies as above) | same as the report | 8 `covers` per file on host-computed columns, 496 judgments, 166 refuted: the role never fixes the next role; text fixes the next text except in 22 files | the report says the same: the host computes the labels and the judgments test them. The host also writes each verdict; in 61 files the sequence label equals the position number, and the text column is typed twice under two names, so most proofs cannot fail (my count of the text) | [PG-066-002, PG-070-001, PG-070-002, DN-PGRE-36, DN-PGRE-37, DN-PGRE-40, DN-PGRE-42] |"
+  ],
+  [
+   "PGRE",
+   "| `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/turns` (62 files; copies as above) | same as the report | 9 `covers` per file on columns of word-pattern flags, 558 judgments, 206 refuted | the report calls the flags a retrieval aid. The last three judgments of every file hold by construction, 186 in all; the host writes the verdicts of the other six | [PG-070-015, PG-070-016, PG-071-058, DN-PGRE-65, DN-PGRE-42] |"
+  ],
+  [
+   "PGRE",
+   "| `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/composed` (8 files; copies as above) | less, and some judgments are empty or typed in | 320 judgments, 109 refuted: the gate of the fifteenth request (`Contact`), a ring of 62 links (`Ring`), the disjoint ranges of 139 cases (`RequestOrder`), two studies joined on 48 cases (`Joint`), two bits for a fork (`Forks`), and three smaller ones | the counts 139, 16, 62 and five states, the product of 66 bits over all 62 studies (`Joint` holds two of them), and the 3,844 identities of the host script. The six bits of `Joint` and the four bits and the slot of `RequestOrder` are typed in, as in the repairs | [PG-063-037, PG-063-043, PG-063-045, PG-063-047, PG-063-042, DN-PGRE-49, DN-PGRE-50, DN-PGRE-53] |"
+  ],
+  [
+   "PGRE",
+   "| `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/GrandFinal/native` (62 banks, `Pages`, `Progressive`, `Ready85`, `Restore85`) | less, and some judgments are empty or typed in | per demand: the old history is or is not fixed by the answer, the repaired record gives the answer, the answer fixes the staged messages, the last message gives the answer; 2,195 judgments in the 62 banks, with 175 demands, 46 refuted histories and 27 refuted old records, as in the report | the lengths 98, 100 and 102, their lower bounds, the packing and the loss of two columns; 2, 3 and 6 as least depths. Built columns are checked against typed ones. In 57 banks the three stages have equal columns, so the judgments with a side column removed hold through the release alone; `Progressive` is checked on 65 sampled cases | [PG-071-062, PG-071-063, PG-073-016, PG-073-018, PG-073-019, DN-PGRE-08, DN-PGRE-09, DN-PGRE-10, DN-PGRE-58] |"
+  ],
+  [
+   "PGRE",
+   "| `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/GrandFinal/traces` (7 files of 163 on the reading list) | less than the report | 8 `covers` per file on host-computed columns of one session history each; 56 judgments, 24 refuted; exact text does not fix the next text in five of the seven | the report counts histories with equal text and different next text over the whole edition; one file is one instance. Over all 163 files my text count finds 35 that refute text to next text. The host computes each verdict, as in `Pass62/traces` | [PG-073-021, PG-073-022, PG-073-023, PG-073-024] |"
+  ],
+  [
+   "PGRE",
+   "| `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/GrandRead/native` (`Four.obl`) | less than the report | 7 judgments on 64 cases: three triangle signs fix the fourth and the coarse class; the coarse class does not fix them; no two fix the third; the three do not fix the six edge signs | that the aggregate reading has three values at every time, and the cost of three bits with or without it: an integer calculation and a written argument | [PG-073-025, PG-073-026, DN-PGRE-28, DN-PGRE-29, DN-PGRE-30] |"
+  ],
+  [
+   "PGRE",
+   "| `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/WholePicture/case` (39 files) | less, and some judgments are empty or typed in | 11 judgments in three files: the checks leave two tables and do not fix the preferred diagonal; each table is built from its indices with no paid step | that a proposed value leaves both tables and an accepted reading fixes all four entries, and that the opposite reading leaves none: the 36 other files assert nothing, they name `force` results that a host file records | [PG-073-030, PG-073-027, PG-073-029, PG-073-032, PG-073-034, DN-PGRE-47, DN-PGRE-55] |"
+  ],
+  [
+   "PGRE",
+   "| `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/concordance-full-29078` (`Fibre.obl`; the copy of the study under `3-studies/observatory-NOT-AUTHORITATIVE` has the report only) | less than the report | 5 judgments on 32 cases: the 611 shorter words do not fix the fifteenth admission; the fourteenth is forced 1; the fifteenth and one comparison of the start fix each other | the 31 classes before the test, the split 16 and 16, and the 26,282 states with their closure check | [PG-073-035, PG-073-036, PG-073-037, DN-PGRE-46] |"
   ]
  ]
 }

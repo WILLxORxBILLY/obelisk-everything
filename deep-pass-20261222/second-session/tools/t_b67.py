@@ -113,6 +113,7 @@ KEYS=['gamma-reciprocal','gamma-necessity','concord-29159','concordance-full-290
 picked=[]; used=set()
 for k in KEYS:
     for key,row in D['rows']:
+        if key.startswith('PG'): continue          # step 3.18 keeps the rows of the Drive notes; the other programs are in PROGRAMS.md, part 3
         if k in row and row not in used: picked.append(row); used.add(row); break
 B=['', '### 3.18 Where the results stand in programs', '']
 if joined.get('paragraph_for_step_3_18'): B += [' '.join(joined['paragraph_for_step_3_18'].split()), '']
@@ -140,8 +141,18 @@ for key in NAMES:
     if not rr: continue
     P += [f'### {NAMES[key]}', '', '| Result | Study | Program files | The judgment that carries it | Lean beside it | Status, by the sources | Ids |', '|---|---|---|---|---|---|---|'] + rr + ['']
 pg=sorted(glob.glob(S+'/bw/dr/cards/PG-*.md'))
-P += ['## 3. The other programs of the collection', '',
-      f"The collection has 6,454 program files with the ending `.obl`; 3,271 have distinct content. The files of parts 1 and 2 hold 558 of them. A second pass read the others: 2,849 files in 73 reading lists, by the same brief (136 of them are also in parts 1 and 2). All {len(pg)} lists have their card in `studies/programs/` (the files `PG-*.md`). So every program file of the collection has been through one reader. Those cards are not yet joined to `THE-THREAD.md`, and nobody has checked them. The Lean files of the collection (5,660 with distinct content) were read only where a note of the live Drive names them: 796 files.", '']
+PGN={'PGLA':"The language's own repository (cards PG-001 to PG-003)",'PGCO':'Computation, exchange and witnesses, memory and records (cards PG-004 to PG-010)','PGLB':'Studies of the language (cards PG-011 to PG-018)','PGOA':'The folder `observatory-NOT-AUTHORITATIVE` of the studies, first third (cards PG-019 to PG-031)','PGOB':'The same folder, middle third (cards PG-032 to PG-044)','PGOC':'The same folder, last third (cards PG-045 to PG-057)','PGOU':'Otherness and the outside problems (cards PG-057 to PG-061)','PGRE':'The research snapshot of 21 December, reviews and background (cards PG-062 to PG-073)'}
+PG3=[]
+aud=D.get('audit',[])
+if aud:
+    PG3 += ['### Programs against reports, for these studies', '', 'One row for a study, or for a family of small folders with one answer. The writers who joined the cards wrote the rows, and a second agent checked each one.', '', '| Study | Verdict | What the programs state | What only the report states, or what is empty or typed in | Ids |', '|---|---|---|---|---|'] + [row for k,row in aud] + ['']
+for key in PGN:
+    rr=[row for k,row in D['rows'] if k==key]
+    if not rr: continue
+    PG3 += [f'### {PGN[key]}', '', '| Result | Study | Program files | The judgment that carries it | Lean beside it | Status, by the sources | Ids |', '|---|---|---|---|---|---|---|'] + rr + ['']
+PGTXT=json.load(open(V+'/late-texts.json',encoding='utf8')).get('programs_part_3','')
+P += ['## 3. The other programs of the collection', ''] + ([PGTXT, ''] if PGTXT else []) + PG3 + ['### How the second pass was made', '',
+      f"The collection has 6,454 program files with the ending `.obl`; 3,271 have distinct content. The files of parts 1 and 2 hold 558 of them. A second pass read the others: 2,849 files in 73 reading lists, by the same brief (136 of them are also in parts 1 and 2). All {len(pg)} lists have their card in `studies/programs/` (the files `PG-*.md`). So every program file of the collection has been through one reader. The tables above hold what the writers took from those cards. The Lean files of the collection (5,660 with distinct content) were read only where a note of the live Drive names them: 796 files.", '']
 body='\n'.join(P)+'\n'
 tmp=S+'/bw/t/PROGRAMS-body.md'; open(tmp,'w',encoding='utf8').write(body)
 r=subprocess.run(['python3','-I',S+'/tools/e_check_doc.py',tmp,'--sources',S+'/bw/t/PROGRAMS-sources.md'],capture_output=True,text=True)

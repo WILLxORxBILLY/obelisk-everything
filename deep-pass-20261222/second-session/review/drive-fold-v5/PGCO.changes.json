@@ -1,0 +1,456 @@
+{
+ "package": "PGCO",
+ "cards_read": [
+  "PG-004",
+  "PG-005",
+  "PG-006",
+  "PG-007",
+  "PG-008",
+  "PG-009",
+  "PG-010"
+ ],
+ "studies": [
+  {
+   "study": "3-studies/computation/pnp-controlled-turns",
+   "programs": "2: Controlled0.obl, Controlled256.obl",
+   "what_they_state": "F for m = 3 with three free switch bits, built with 6 paid steps = m + r, judged against tables on all 512 inputs by covers under a constant record. Lean Scalar.lean: bound.",
+   "in_thread": "no",
+   "thread_place": "none before; addition in 3.10 (B2). The strict copies are in 3.10, Bounds as audited."
+  },
+  {
+   "study": "3-studies/computation/pnp-directed-72",
+   "programs": "4: Matching72.obl, Cancel0.obl, Cancel256.obl, Cross.obl",
+   "what_they_state": "72 paid steps for the 18-edge matching on 256 sampled rows; two local identities on all settings.",
+   "in_thread": "partly",
+   "thread_place": "3.10 (B2), only as one of the 73 strict copies"
+  },
+  {
+   "study": "3-studies/computation/pnp-factored-exact",
+   "programs": "2: Fold0.obl, Fold256.obl",
+   "what_they_state": "The factored target at m = 3 with 6 = 2m paid steps.",
+   "in_thread": "no",
+   "thread_place": "none before; addition in 3.10 (B2)"
+  },
+  {
+   "study": "3-studies/computation/pnp-graph-turns",
+   "programs": "16: Stair0.obl to Stair3840.obl",
+   "what_they_state": "The staircase graph on four vertices with 8 = m + n paid steps on all 4,096 inputs.",
+   "in_thread": "partly",
+   "thread_place": "3.10 (B2), only as one of the 73 strict copies"
+  },
+  {
+   "study": "3-studies/computation/pnp-history",
+   "programs": "5: Joint.obl, Sparse5.obl, Sparse7.obl, Sparse8.obl, Witness.obl",
+   "what_they_state": "x1x2x3 + x4x5 with three products; three sparse membership circuits with 6, 28 and 39 products; a sum of ten products.",
+   "in_thread": "no",
+   "thread_place": "none before; addition in 3.10 (B2)"
+  },
+  {
+   "study": "3-studies/computation/pnp-law",
+   "programs": "8: Prefix1-3, Cheap, Payload, Separate, HiddenLaw, PointLaw",
+   "what_they_state": "Three prefix products, three guard circuits with 22 to 24 products, two sums of 16 products; one table each.",
+   "in_thread": "no",
+   "thread_place": "none before; addition in 3.10 (B2)"
+  },
+  {
+   "study": "3-studies/computation/pnp-orbit",
+   "programs": "12: Full.obl, Visible.obl, 10 Sum files",
+   "what_they_state": "Satisfiability on eight clause bits with 7 products, a second decision with 35, the bits of four block sums.",
+   "in_thread": "partly",
+   "thread_place": "3.17 names the study once through the concord study; addition in 3.10 (B2)"
+  },
+  {
+   "study": "3-studies/computation/pnp-port-reduction",
+   "programs": "6: Pair6, Swap6, Ring6, Pair8, Swap8, Ring8",
+   "what_they_state": "Six banks with n + D + [k > 0] judged readings and D + k products.",
+   "in_thread": "wrong in the thread",
+   "thread_place": "3.10 (B2), One method that cannot pass linear: corrected"
+  },
+  {
+   "study": "3-studies/computation/pnp-shared-selectors",
+   "programs": "4: Edge0, Edge11, Group0, Group1",
+   "what_they_state": "Single edge terms and selector blocks against tables; most products multiply by zero.",
+   "in_thread": "partly",
+   "thread_place": "only as strict copies, 3.10"
+  },
+  {
+   "study": "3-studies/computation/pnp-six-closure",
+   "programs": "6: Matching, LastGate, Leaf1, Leaf17, Leaf33, Leaf49",
+   "what_they_state": "24 products for six disjoint edges on 212 rows; a last-gate circuit; four leaf tables.",
+   "in_thread": "partly",
+   "thread_place": "only as strict copies, 3.10"
+  },
+  {
+   "study": "3-studies/computation/pnp-transversal",
+   "programs": "3: Matching96, Crossed96, Opposite",
+   "what_they_state": "96 products for two graphs on 144 inputs, on 256 sampled rows; one identity.",
+   "in_thread": "yes",
+   "thread_place": "3.10 (B2), More exact prices"
+  },
+  {
+   "study": "3-studies/exchange-and-witnesses/admission-01a2915b",
+   "programs": "1: Cut.obl",
+   "what_they_state": "4 covers on nine test blocks: the public data does not recover the reading in the middle of a cut; a finer record does.",
+   "in_thread": "no",
+   "thread_place": "none; nearest is 3.11 (B3), the crossing, charts 15 and 21 from another study"
+  },
+  {
+   "study": "3-studies/exchange-and-witnesses/boundary-29078",
+   "programs": "4: Closed, Split, Defect, Walk",
+   "what_they_state": "106 judgments: hidden twin of a closed evaluator; recovery with one more reading; sign rows at n = 4; two probes on six axes.",
+   "in_thread": "yes",
+   "thread_place": "3.7 (B1): k hidden directions; the programs were not read before"
+  },
+  {
+   "study": "3-studies/exchange-and-witnesses/clock-lift-3e80",
+   "programs": "1: Lift.obl",
+   "what_they_state": "1,023 covers under a constant record: tree edges of the lifted graph.",
+   "in_thread": "no",
+   "thread_place": "none"
+  },
+  {
+   "study": "3-studies/exchange-and-witnesses/clock-standing-3e80",
+   "programs": "1: Standing.obl",
+   "what_they_state": "2,035 covers under a constant record: 1,012 additions and 1,023 seven-turn words.",
+   "in_thread": "yes",
+   "thread_place": "3.3 (A2b) and 3.7 (B1): the record across every crossing; the program was not read before"
+  },
+  {
+   "study": "3-studies/exchange-and-witnesses/clocks-29078",
+   "programs": "6: Cycle3_4, Cycle3_5, Cycle3_6, Cycle4_6, Grade, Obstruction",
+   "what_they_state": "5 derive judgments that hold for any column; the nine-step obstruction to degree two; no judgment in Grade.",
+   "in_thread": "yes",
+   "thread_place": "3.11 (B3), Order without a clock, and Recurrence; addition on what the programs judge"
+  },
+  {
+   "study": "3-studies/exchange-and-witnesses/complete-01a2915b",
+   "programs": "2: Cancel.obl, Wires.obl",
+   "what_they_state": "9 covers on 8 cases: sign tables of a three-use circuit and a reversible route.",
+   "in_thread": "no",
+   "thread_place": "none"
+  },
+  {
+   "study": "3-studies/exchange-and-witnesses/compose-audit-3e80",
+   "programs": "2: Joint.obl, Constants.obl",
+   "what_they_state": "One shared paid step for two targets; class counts; the constant at budget 0.",
+   "in_thread": "no",
+   "thread_place": "none before; addition in 3.10 (B2), The constant has a price too"
+  },
+  {
+   "study": "3-studies/exchange-and-witnesses/confluence-01a2915b",
+   "programs": "4: Fold, Undo, Residue, Rival",
+   "what_they_state": "11 covers: two outputs together recover the input, neither alone.",
+   "in_thread": "no",
+   "thread_place": "none"
+  },
+  {
+   "study": "3-studies/exchange-and-witnesses/enactment-3e80",
+   "programs": "1: Path.obl",
+   "what_they_state": "256 covers under a constant record: all 255 non-zero profiles of the 8-path with one added actor.",
+   "in_thread": "yes",
+   "thread_place": "3.11 (B3), A machine for the weak form; row in PROGRAMS part 2"
+  },
+  {
+   "study": "3-studies/exchange-and-witnesses/endogenous-01a2915b",
+   "programs": "9: Seed, Attach, Junction, Boundary, Rivals, Exhaust, Admission, Blocks, Blind",
+   "what_they_state": "353 judgments. A census of 512 rules; two rival grants; a permission at exactly one paid step; a property that varies by chart. No report.",
+   "in_thread": "no",
+   "thread_place": "none before; addition in 3.11 (B3)"
+  },
+  {
+   "study": "3-studies/exchange-and-witnesses/entropy-29199",
+   "programs": "13: Admit0 to Admit320 (11), Pair26, Renewed",
+   "what_they_state": "Circuits only: no judgment in any file.",
+   "in_thread": "no",
+   "thread_place": "none"
+  },
+  {
+   "study": "3-studies/exchange-and-witnesses/first-orbit-3e80",
+   "programs": "3: Seed, Degree, Orbit",
+   "what_they_state": "d − 1 products at d = 2 and d = 4; 61 laws on the plane.",
+   "in_thread": "wrong in the thread",
+   "thread_place": "3.10 (B2), More exact prices: corrected; addition in 3.7 (B1)"
+  },
+  {
+   "study": "3-studies/exchange-and-witnesses/formation-3e80",
+   "programs": "2: Formation.obl, two_continuations.obl",
+   "what_they_state": "18 judgments: four states under one turn; three classes of 36 ordered pairs.",
+   "in_thread": "partly",
+   "thread_place": "3.11 (B3), item 3 and the dated list; the theorem on 2^n states is not in the thread"
+  },
+  {
+   "study": "3-studies/exchange-and-witnesses/gamma-compose-01a2913b",
+   "programs": "1 on the list: Receiver.obl",
+   "what_they_state": "One paid step for two outputs; three permissions against typed tables.",
+   "in_thread": "yes",
+   "thread_place": "3.14 (B4) and PROGRAMS part 1"
+  },
+  {
+   "study": "3-studies/exchange-and-witnesses/ignite-29078",
+   "programs": "3: Control, Rule5, Rule8",
+   "what_they_state": "4 derive on 16 settings; two generated rule tables with no judgment.",
+   "in_thread": "no",
+   "thread_place": "none"
+  },
+  {
+   "study": "3-studies/exchange-and-witnesses/incidence-01a290db",
+   "programs": "1: proof/Bridge.obl",
+   "what_they_state": "7 covers: a word of three turns against the return on six ports.",
+   "in_thread": "no",
+   "thread_place": "none"
+  },
+  {
+   "study": "3-studies/exchange-and-witnesses/maximal-29199",
+   "programs": "2: Sharp.obl, Twin.obl",
+   "what_they_state": "15 force: the pooled run equals a branch exactly where that branch holds the union, at step ten, on 31 menus.",
+   "in_thread": "yes",
+   "thread_place": "3.11 (B3), item 6; row in PROGRAMS part 2"
+  },
+  {
+   "study": "3-studies/exchange-and-witnesses/metric-29078",
+   "programs": "2: Exchange.obl, Futures.obl",
+   "what_they_state": "12 judgments on typed-in columns.",
+   "in_thread": "yes",
+   "thread_place": "section 1 row 7 and 3.5 (A2c); the programs add nothing to the theorem"
+  },
+  {
+   "study": "3-studies/exchange-and-witnesses/order-01a2915b",
+   "programs": "1: Contacts.obl",
+   "what_they_state": "6 covers on nine ordered inputs.",
+   "in_thread": "no",
+   "thread_place": "none; the theorem forced is in Lean only"
+  },
+  {
+   "study": "3-studies/exchange-and-witnesses/projector-01a2915b",
+   "programs": "2: Routing.obl, Sew.obl",
+   "what_they_state": "10 covers on 8 and 16 cases.",
+   "in_thread": "no",
+   "thread_place": "none"
+  },
+  {
+   "study": "3-studies/exchange-and-witnesses/reference-01a2915b",
+   "programs": "5: Fusion, Reference, Changes, Coupled, Relative",
+   "what_they_state": "36 covers; four paid steps are enough for the scalar form.",
+   "in_thread": "partly",
+   "thread_place": "3.15 (B4): a real reference cannot fix the complex orientation"
+  },
+  {
+   "study": "3-studies/exchange-and-witnesses/remainder-29199",
+   "programs": "1: Both.obl",
+   "what_they_state": "OR with AND costs exactly one paid step; AND is free from OR and XOR.",
+   "in_thread": "no",
+   "thread_place": "none before; addition in 3.7 (B1)"
+  },
+  {
+   "study": "3-studies/exchange-and-witnesses/return-01a290db",
+   "programs": "1: proof/Bridge.obl",
+   "what_they_state": "4 covers on elementary profiles.",
+   "in_thread": "no",
+   "thread_place": "none"
+  },
+  {
+   "study": "3-studies/exchange-and-witnesses/self-admit-29199",
+   "programs": "3: Admit, Commute, Contact",
+   "what_they_state": "11 force and 1 refuted covers over 4,346 representatives and one preparation.",
+   "in_thread": "yes",
+   "thread_place": "3.7 (B1); row in PROGRAMS part 2"
+  },
+  {
+   "study": "3-studies/exchange-and-witnesses/separate-01a2915b",
+   "programs": "1: Steps.obl",
+   "what_they_state": "8 covers on two gates before and after a crossing.",
+   "in_thread": "no",
+   "thread_place": "none before; addition in 3.11 (B3) for its Lean classification"
+  },
+  {
+   "study": "3-studies/exchange-and-witnesses/sign-29078",
+   "programs": "2: Derive.obl, Relative.obl",
+   "what_they_state": "10 judgments on 16 sign cases; the judged column is typed in.",
+   "in_thread": "yes",
+   "thread_place": "3.3 (A2b)"
+  },
+  {
+   "study": "3-studies/exchange-and-witnesses/splice-29078",
+   "programs": "5 on the list: Coupled, Erase, FiveControl, Split, ThreeControl",
+   "what_they_state": "41 judgments; five of them compare a column with its copy.",
+   "in_thread": "yes",
+   "thread_place": "3.13 (B4): sides can be derived"
+  },
+  {
+   "study": "3-studies/exchange-and-witnesses/typing-01a290db",
+   "programs": "1: proof/Bridge.obl",
+   "what_they_state": "5 covers on a chart of four labels; the one proved judgment is automatic.",
+   "in_thread": "no",
+   "thread_place": "none"
+  },
+  {
+   "study": "3-studies/memory-and-records/active-01a2915b",
+   "programs": "3: Star, Turns, Return",
+   "what_they_state": "13 covers on a two-state witness.",
+   "in_thread": "no",
+   "thread_place": "none"
+  },
+  {
+   "study": "3-studies/memory-and-records/contact-memory-285a9",
+   "programs": "17 in models/",
+   "what_they_state": "99 judgments; 1,731 pairs with equal visible reading and different later answer, typed in. No report.",
+   "in_thread": "partly",
+   "thread_place": "3.17 names the study; rows in PROGRAMS parts 1 and 2 stand"
+  },
+  {
+   "study": "3-studies/memory-and-records/endogenous-285a9",
+   "programs": "18 in models/",
+   "what_they_state": "68 judgments; the two-mark table; 2m − 2 later readings tell apart all phases of counters with periods up to m (the count of the theorem of Fine and Wilf for periods m and m − 1; my reading).",
+   "in_thread": "yes",
+   "thread_place": "section 5 (C2) and 3.9 (B2); rows in PROGRAMS parts 1 and 2 stand"
+  },
+  {
+   "study": "3-studies/memory-and-records/incidence-memory-01a2915b",
+   "programs": "1: Wire.obl",
+   "what_they_state": "6 covers on nine inputs.",
+   "in_thread": "partly",
+   "thread_place": "3.5 (A2c): a boundary point carries no bit that the swap flips"
+  },
+  {
+   "study": "3-studies/memory-and-records/pairing-29199",
+   "programs": "1: Nine.obl",
+   "what_they_state": "The AND of nine bits by eight paid steps, one covers.",
+   "in_thread": "no",
+   "thread_place": "none"
+  },
+  {
+   "study": "3-studies/memory-and-records/quotient-3e80",
+   "programs": "3 on the list: Controls, Feedback, Lines",
+   "what_they_state": "17 judgments on the plane of two ports.",
+   "in_thread": "partly",
+   "thread_place": "3.11 (B3): one quoted sentence"
+  }
+ ],
+ "replacements": [
+  {
+   "part": "B2.md",
+   "kind": "correction",
+   "old": "And a price for a memory does not carry over to the price of one answer [ST-B011-040].",
+   "new": "And the price of keeping every later reading ready does not carry over, by a constant factor, to the price of one answer. The family: n = 2m bits in matched pairs, turns inside the pairs, and added permutations of the positions. With one rotation of the positions and n at least 4, setting up the bank that keeps every later turn and reading free of products costs n − 1 times the paid steps of one fixed word, so no constant factor carries a lower bound on that bank over to one fixed decision across this family [ST-B011-040, DN-PGCO-03, DN-PGCO-02]. A written proof; a Lean certificate has seven finite judgments of one of its six programs [ST-B011-039].",
+   "reason": "A condition dropped. The source gives no constant-factor transfer, across one named family, from the paid steps of the bank to one fixed decision. The thread's sentence had no family and no factor, and it called the bank a memory, though the count is of paid steps (README of pnp-port-reduction, lines 23 to 28 and 50)."
+  },
+  {
+   "part": "B2.md",
+   "kind": "correction",
+   "old": "In one device of d bits, the exact next state of an actor that is live at the origin costs at least d − 1 in every least one-to-one labelling, and one labelling attains it [ST-B018-023].",
+   "new": "On a binary space of even dimension d, at least 2, with a pairing that hides nothing, the exact next state of an actor that is live at the origin costs at least d − 1 paid steps in every least one-to-one labelling, and one labelling attains it; a written proof [ST-B018-023, DN-PGCO-11, DN-PGCO-12]. The minimum is over labellings: not every labelling attains it [ST-B018-024]. Two programs state the two smallest cases. For d = 2: with no paid step the build is refused, and with one it passes [PG-009-009]. For d = 4: three products equal the listed target on all 16 inputs, and the target says yes an odd number of times, where each of the four input bits says yes an even number [PG-009-006].",
+   "reason": "Conditions dropped: the source states the bound for even d, at least 2, with a nondegenerate pairing, as a written proof, and as a minimum over labellings that not all attain (Report.md of first-orbit-3e80, lines 64, 78 and 89). The two programs Seed.obl and Degree.obl carry the cases d = 2 and d = 4; no program states the general bound."
+  },
+  {
+   "part": "B2.md",
+   "kind": "addition",
+   "old": "One program builds the case of a matching of 24 edges with 96 paid steps and matches its listed table on 256 rows; such a check \"cannot establish a minimum over all circuits\" [OB-WITN-6-011, OB-WITN-6-013, DN-WITN-66].",
+   "new": "One program builds the case of a matching of 24 edges with 96 paid steps and matches its listed table on 256 rows; such a check \"cannot establish a minimum over all circuits\" [OB-WITN-6-011, OB-WITN-6-013, DN-WITN-66]. Two more exact prices; written proofs. Add to the pairing, for each of r listed pairs of positions, one free switch bit for a shear: the one-bit answer costs exactly m + r paid steps [ST-B009-011, ST-B009-014]. For all pairs between two sides of p and q positions, give the switches as a product of two vectors: exactly 2m, against m + pq, with the same single switches [ST-B011-007, ST-B011-010]. Lean has one general bound: control settings that the target separates, while each free reading shifts by a constant between them, number at most 2^k for k paid steps [DN-PGCO-01]. Four programs build both at m = 3 [PG-004-001, PG-004-016].",
+   "reason": "The thread has the price m + n of this line and not the two prices that its report builds on: m + r for independent switches (pnp-controlled-turns) and 2m for factored switches (pnp-factored-exact). They show that equal access and an equal span of fixed answers do not fix the price. Statuses are the reports' own."
+  },
+  {
+   "part": "B2.md",
+   "kind": "addition",
+   "old": "The study, not checked in Lean, says: \"It supplies no lower bound on the number of gates that can meet those conditions.\" [ST-B004-026, ST-B004-030].",
+   "new": "The study, not checked in Lean, says: \"It supplies no lower bound on the number of gates that can meet those conditions.\" [ST-B004-026, ST-B004-030]. Three more studies close three methods; written proofs, Lean for single steps [ST-B011-026, ST-B011-031, ST-B011-036]. Low-degree identities in the entries of a truth table, valid on every table that s paid steps compute: for one padded target in NP, degree up to four certifies exactly n − 1, any fixed polynomial degree a polynomial number [ST-B011-025]. The histories of all programs through r − 2 products (r padding bits): a sound bound from them and n alone is at most n − 1 on its padded family [ST-B011-029]. Probes of bounded degree and precision that keep the sign symmetry of 3-SAT: one rival decision agrees with satisfiability on all [ST-B011-033].",
+   "reason": "The bullet on methods that cannot pass linear lacks the three barrier studies of the same line (pnp-history, pnp-law, pnp-orbit). Each is stated with its own condition: the degree of the identity, histories through r − 2 products, probes that are invariant with bounded degree and precision."
+  },
+  {
+   "part": "B2.md",
+   "kind": "addition",
+   "old": "Constants are free by convention.",
+   "new": "Constants are free by convention. One program marks where the convention sits: the reference `build` gives the column of all ones at no paid step from two columns that are both zero on one case, and with no constant at hand no number of paid steps gives it there. The report: \"This is a convention boundary.\" [PG-007-039, DN-PGCO-22].",
+   "reason": "A program of compose-audit-3e80 (Constants.obl) carries the point of this paragraph in the language itself; the thread cites the register and other studies only."
+  },
+  {
+   "part": "B2.md",
+   "kind": "addition",
+   "old": "The same study says of its last four arguments, on observers: \"None forces a candidate circuit to use those observers.\" [DN-WITN-65].",
+   "new": "The same study says of its last four arguments, on observers: \"None forces a candidate circuit to use those observers.\" [DN-WITN-65]. In their own study folders the same 73 programs carry the weaker judgment: under a constant record, the difference between output and table is the same on every case, which a table of opposite values would also pass [PG-004-002, PG-006-002]. Bodies and tables are the same in both copies (compared here as text). No judgment in either copy says that fewer paid steps cannot do [DN-WITN-66].",
+   "reason": "The thread says that the 73 programs are checked in a stricter way and does not say what the weaker way is. The readers of the original folders found it: every judgment there is covers under a constant record. I compared the 73 pairs of files as text: same bodies, same tables."
+  },
+  {
+   "part": "B3.md",
+   "kind": "addition",
+   "old": "Lean checks the 16 terms, by its file, and the recovery session replayed them, by its account [OB-GAMMA-5-045, DN-GAMMA-04].",
+   "new": "Lean checks the 16 terms, by its file, and the recovery session replayed them, by its account [OB-GAMMA-5-045, DN-GAMMA-04]. A third study has every braiding root of such a crossing. On an abelian group where doubling is one-to-one and onto, let C(a, b) = (2a − b, a). Any map R on pairs has k uses (k at least 1) equal to C and meets the braid relation on three slots exactly when k times k times x is x for every x and R(a, b) = (a + k(a − b), b + k(a − b)) [DN-PGCO-35, DN-PGCO-05]. On three symbols: C or its inverse [DN-PGCO-07]. Lean, both directions, by the study [DN-PGCO-36]. The four-state chart lies outside this theorem: doubling is not one-to-one modulo four (**my reading**).",
+   "reason": "separate-01a2915b has a Lean theorem (classify, with its converse realize) that fixes every braiding root of the crossing (a, b) to (2a − b, a). The thread has the crossing law from two other studies and not this classification. The last sentence keeps the two results apart: the theorem needs exact halving."
+  },
+  {
+   "part": "B3.md",
+   "kind": "addition",
+   "old": "Growth alone does not force the distinction: 68 other rules keep growing from the first seed and never make it [N-notes-002-038, S-sessions-012-025].",
+   "new": "Growth alone does not force the distinction: 68 other rules keep growing from the first seed and never make it [N-notes-002-038, S-sessions-012-025]. A census of rules has the same shape. One program takes as cases all 512 rules that pick one of two actions at each of nine states of one junction; no next-state column is typed in [DN-PGCO-17]. A rule loses nothing exactly when three bits fix it [PG-008-019]. One rule alone loses nothing and reaches the required preparation; a lossless rule that reads only the partner's side never does [PG-008-020, DN-PGCO-19]. A second program has two rival grants on one bank of comparisons: each costs exactly one paid step, each has the same value again at the reflected successor, and they differ [DN-PGCO-20, PG-008-017, PG-008-018]. The folder has no report.",
+   "reason": "endogenous-01a2915b is not in the thread. Its programs are computed, not typed in: a full census of 512 rules with force judgments, and two rival one-product grants that both retrace. It is one more case of the open point: one supplied demand (the required preparation) selects one rule, and two rivals fit the same bank. The one prose line found for it is in the evidence file of the blueprint study [DN-PGCO-16]."
+  },
+  {
+   "part": "B3.md",
+   "kind": "addition",
+   "old": "The note: \"They do not prove a unique transition or spontaneous physical dynamics.\" [T-bank-07].",
+   "new": "The note: \"They do not prove a unique transition or spontaneous physical dynamics.\" [T-bank-07]. Four programs of the study, for rings of 3 and 4, 3 and 5, 3 and 6, and 4 and 6 senders, build every guard and every write and then judge one thing: that a typed-in clock column can be derived from readings that tell all listed states apart [PG-007-031, PG-007-033, DN-PGCO-15]. That holds for any column (counted here from the columns, as text), so the programs do not test the theorem.",
+   "reason": "The thread gives the two-ring result as a written proof. The study also has four programs for it, and their one kind of judgment holds by construction: derive of a literal column from readings that are one-to-one on the cases. Nothing in them judges that the clock keeps its next value under both sends."
+  },
+  {
+   "part": "B1.md",
+   "kind": "addition",
+   "old": "For a fixed start, such a memory keeps at most the end profile and one mark: did any turn fire [ST-B018-030].",
+   "new": "For a fixed start, such a memory keeps at most the end profile and one mark: did any turn fire [ST-B018-030]. A second study of that session has both cases on the pointed plane of three actors: up to renaming, exactly two reachable devices keep the end point, silence and every crossing, one with three states and one with four [ST-B018-020]. The fourth state is there exactly when some actor sends two distinct states to one; in Lean, by the report [DN-PGCO-14, DN-PGCO-12].",
+   "reason": "first-orbit-3e80 is in the thread for its product bound only. Its main result, kernel-checked by its own account, is the dichotomy between three and four states, which is the same mark seen as a state: the Lean theorem dichotomy says that a merger occurs exactly when the start and the returned state differ."
+  },
+  {
+   "part": "B1.md",
+   "kind": "addition",
+   "old": "The mark is an OR: it tells a return from rest [FX-B1-15, FX-B1-16].",
+   "new": "The mark is an OR: it tells a return from rest [FX-B1-15, FX-B1-16]. One study says what picks OR. Positivity alone admits both OR and XOR; they differ on a duplicate [DN-PGCO-09]. On a lattice, a two-place operation that lies above both inputs, gives a for the pair (a, a) and keeps order is the join; in the study's Lean file [DN-PGCO-08, DN-PGCO-37]. Its program prices the pair: from two bits, *at least one* and *both yes* together cost exactly one paid step; *both yes* is free once *at least one* and *do they differ* are there; *at least one* alone does not give it [PG-009-035, DN-PGCO-10].",
+   "reason": "remainder-29199 is not in the thread. It gives the conditions under which OR is forced (extensive, idempotent, monotone: the join) and a program for the price of OR with AND, which is the gap of bridge 4 of section 1 stated in the language."
+  }
+ ],
+ "digests": [],
+ "obl_rows": [
+  "| With one free switch bit for each of three shears at m = 3, the answer is built with six paid steps and matches a table on all 512 inputs | 3-studies/computation/pnp-controlled-turns | `Controlled0.obl`, `Controlled256.obl` | one `prove covers` in each: under a constant record the difference between the output (6 `change`) and a 256-entry table is the same on every case | `Scalar.lean`: `bound` (a build with k crossings separates at most 2^k control settings, under two conditions on shifts), `flatFree`, `eraseStep` | the count m + r is built; that it is least is a written deduction; `bound` is kernel-checked, by the report; the strict copy in concord-29159 forces the difference to 0 | [PG-004-001, PG-004-002, PG-004-003, DN-PGCO-01, DN-PGCO-25, ST-B009-014] |",
+  "| Switches given as a product of two vectors: the answer is built with 2m = 6 paid steps at m = 3, with one index on the left side | 3-studies/computation/pnp-factored-exact | `Fold0.obl`, `Fold256.obl` | one `prove covers` in each, of the same form, against a table with 112 ones | `Extract.lean`: `form`, `extractOne`, `composeOne` (one coordinate at a time) | the construction only; the lower bound and the step to m coordinates are written proofs, by the report | [PG-004-016, PG-004-017, PG-004-019, DN-PGCO-26, ST-B011-007, ST-B011-011] |",
+  "| The matching of 18 edges on 108 bits is built with 72 paid steps and matches a table on 256 sampled rows; two local identities hold on all their settings | 3-studies/computation/pnp-directed-72 | `Matching72.obl`, `Cancel0.obl`, `Cancel256.obl`, `Cross.obl` | one `prove covers` in each: Matching72 against a table with 156 ones; the three others against the all-zero table, so their output is constant on 512 and on 256 settings | `Directed.lean`: `cancel`, `crossCoeff`, `clash` | upper bound and two local identities; the sweep and the count for the lower bound 72 are written arguments, by the report | [PG-004-013, PG-004-015, PG-004-006, PG-004-010, DN-PGCO-27, ST-B011-006] |",
+  "| The staircase graph on four vertices: 8 = m + n paid steps, on every one of the 4,096 inputs, in 16 batches | 3-studies/computation/pnp-graph-turns | `Stair0.obl` to `Stair3840.obl` (16 files, one body) | one `prove covers` in each batch, against 7 distinct tables in all | `Charge.lean`: `amortized` (8d ≤ 8k + r), `seven`, `disappears`, `restored`, `orthogonal` | upper bound on one graph; the lower bounds of the report are written arguments with the abstract Lean recurrence | [PG-004-020, PG-004-021, PG-004-022, PG-004-052, DN-PGCO-28, ST-B011-018, ST-B011-021] |",
+  "| Six disjoint edges: the target is built with 24 paid steps and matches a table on 212 rows; the last-gate circuit on all 64 settings | 3-studies/computation/pnp-six-closure | `Matching.obl`, `LastGate.obl`, `Leaf1.obl`, `Leaf17.obl`, `Leaf33.obl`, `Leaf49.obl` | one `prove covers` in each: Matching (24 `change`), LastGate (4), each Leaf (18) | `Last.lean`: `one`, `weighted`, `obstruction`, `inactive`, `zeroEnd`, `packing` | upper bound and test tables; the lower bound 12 + 12 is a written proof, not a kernel check of the minimum, by the report | [PG-007-008, PG-007-009, PG-007-004, PG-007-006, PG-007-007, DN-PGCO-33, ST-B011-047, ST-B011-051] |",
+  "| Two graphs on 144 inputs, a matching and a crossed one, each built with 96 = m + n paid steps and matched to its table on 256 sampled rows | 3-studies/computation/pnp-transversal | `Matching96.obl`, `Crossed96.obl`, `Opposite.obl` | one `prove covers` in each; `Opposite.obl` judges the product of a column with its complement to be constant, an identity | `Rank.lean`: `translate`, `independentCount`, `average` | the upper construction on samples of 2^144 inputs; the sweep for the lower bound is written mathematics, by the report | [PG-007-012, PG-007-014, PG-007-016, PG-007-011, DN-PGCO-32, ST-B011-052, ST-B011-055] |",
+  "| Matched pairs with an added permutation, six cases: the bank has n + D + [k > 0] judged readings and D + k paid steps | 3-studies/computation/pnp-port-reduction | `Pair6.obl`, `Swap6.obl`, `Ring6.obl`, `Pair8.obl`, `Swap8.obl`, `Ring8.obl` | 7, 13, 21, 9, 15 and 36 `prove covers`, one for each reading of the bank against a listed table; 3, 7, 15, 4, 8 and 28 `change` | `Pair6.cert.lean`: seven `covers` theorems | the bank is built; that it is least is a proof on paper; by the report a Python script checks each table entry, zero included | [PG-006-013, PG-006-015, PG-006-017, PG-006-019, PG-006-020, PG-006-022, DN-PGCO-02, DN-PGCO-04, ST-B011-039] |",
+  "| x1x2x3 + x4x5 is built with three products on all 32 inputs: the report's target where linear identities certify 2 and quadratic ones 3 | 3-studies/computation/pnp-history | `Joint.obl` (beside it `Sparse5.obl`, `Sparse7.obl`, `Sparse8.obl`, `Witness.obl`) | one `prove covers` in each; Joint: 3 `change`, a table with 10 ones | `Probe.lean`: `noSeparator`, `collision` | the circuit only; that three products are needed, and the barrier theorem, are written proofs, by the report | [PG-005-006, DN-PGCO-29, ST-B011-024, ST-B011-026] |",
+  "| On eight clause bits: satisfiability is built with 7 paid steps and the second decision with 35; ten programs give the bits of four block sums; all 256 cases | 3-studies/computation/pnp-orbit | `Full.obl`, `Visible.obl`, `Sum0Bit0.obl` to `Sum3Bit0.obl` | one `prove covers` in each of 12 files | `Probe.lean`: `invisible`, `reveal`, `noDecode` | tables matched; the observation theorem and the size of the rival's circuit are written proofs, by the report; that `Visible.obl` is the rival B₂ is the reader's reading | [PG-005-025, PG-006-010, PG-006-011, DN-PGCO-31, ST-B011-033, ST-B011-036] |",
+  "| Of the 512 rules that pick one of two actions at nine states of a junction, three bits fix those that lose nothing; one alone also reaches the required preparation | 3-studies/exchange-and-witnesses/endogenous-01a2915b | `Exhaust.obl` (512 cases, no typed-in next-state column); `Admission.obl` on the survivors | 17 `force` proved, among them: lossless equals a mask of three bits on every rule; lossless and preparing equals one named rule; among lossless rules preparing is free; 1 `covers` refuted | `log/optional/Exhaust.lean` decides literal vectors (reader's card) | programs with expected results; no report in the folder; one line of the blueprint's evidence file has the counts eight and one | [PG-008-019, PG-008-020, DN-PGCO-17, DN-PGCO-38, DN-PGCO-19, PG-008-022, DN-PGCO-16] |",
+  "| Two rival grants on one bank of pair comparisons each cost exactly one paid step, each has the same value again at the reflected successor, and they differ | 3-studies/exchange-and-witnesses/endogenous-01a2915b | `Rivals.obl` | `build` at 0 refuted and at 1 proved for each grant; `force`: the difference of the two is free over all cases; both retrace errors forced 0; 2 `covers`: the successor recovers the state | none for this file | a program with expected results; the listed successor columns are judged against the computed ones; its header calls the assignment of types a hypothesis | [PG-008-016, PG-008-017, PG-008-018, DN-PGCO-20, DN-PGCO-39, DN-PGCO-21] |",
+  "| The permission for the right action costs exactly one paid step from present comparisons; the next state recovers the one before; through one port only, the needed value is missing | 3-studies/exchange-and-witnesses/endogenous-01a2915b | `Attach.obl`, `Junction.obl`, `Boundary.obl` | Attach 88 judgments, Junction 115, Boundary 38: `build` at 0 refuted and at 1 proved; `covers` of the state by its successor; in Boundary four `force` on the cases with no escape, and one for the direct reading | `Attach.lean`: the 88 judgments of `Attach.obl` (reader's card) | programs with expected results; no report in the folder | [PG-008-006, PG-008-007, PG-008-008, PG-008-012, PG-008-013, PG-008-014, PG-008-015] |",
+  "| Two rings round one receiver, four pairs of sizes: a typed-in clock column is judged derivable from readings that tell all states apart; nine steps cancel all bits and pairs | 3-studies/exchange-and-witnesses/clocks-29078 | `Cycle3_4.obl`, `Cycle3_5.obl`, `Cycle3_6.obl`, `Cycle4_6.obl`; `Obstruction.obl`; `Grade.obl` (no judgment) | 5 `prove derive`: the clock is all zero for the two pairs with gcd 1, two bit columns for gcd 3, one for gcd 2. Obstruction: `cancel` proved for 28 columns on 18 cases, refuted when the cubic column is added | `Odd.lean`: `legal`, `grading`, `noQuad` | the `derive` judgments hold for any column (text count of this pass); the theorem on the gcd is a written proof; the obstruction is also in Lean | [PG-007-031, PG-007-032, PG-007-033, PG-007-034, PG-007-036, PG-007-035, DN-PGCO-15, OB-BANK-1-011, DN-BANK-50] |",
+  "| The exact next state of an actor live at the origin: one product for d = 2 and three for d = 4; at width 2 the price is 0 | 3-studies/exchange-and-witnesses/first-orbit-3e80 | `Seed.obl`, `Degree.obl`, `Orbit.obl` | Seed, 13 judgments: `build` at 0 refuted, at 1 proved; `encode` 0 at width 2 and 1 at width 1. Degree, 3: gap forced 0 on 16 inputs; `cancel` proved for the four input bits, refuted for the target. Orbit: 61 `covers` under a constant record, 12 of an expression against itself | `Orbit.lean`: `three`, `four`, `dichotomy`, `freeObject`; `Parity.lean`; `Seed.lean` (generated) | the bound d − 1 for even d is a written proof; Lean has the classification on the plane; by the report | [PG-009-009, PG-009-010, PG-009-006, PG-009-007, PG-009-008, DN-PGCO-12, DN-PGCO-13, DN-PGCO-14, ST-B018-023] |",
+  "| From two bits, *at least one* and *both yes* together cost exactly one paid step; *both yes* is free from *at least one* and *do they differ* | 3-studies/exchange-and-witnesses/remainder-29199 | `Both.obl` | `build` of the pair at 0 refuted, at 1 proved; `build` of *both yes* from the other two at 0 proved; `covers` refuted | `Probe.lean`: `forced` (above both inputs, a on (a, a), order kept: the join), `safe`, `cancel_iff`, `decode` | same as the report; join uniqueness in the Lean log, by the report | [PG-009-035, DN-PGCO-10, DN-PGCO-08, DN-PGCO-37] |",
+  "| On four profiles one shared paid step builds both targets, the product and its sum with one input; `build` gives the all-ones column at no paid step | 3-studies/exchange-and-witnesses/compose-audit-3e80 | `Joint.obl`, `Constants.obl` | Joint, 26 judgments: `build` of the two targets at 0 refuted and at 1 proved; `compile` to 3 and to 4 classes; `reuse` and `reversible` proved and refuted. Constants: 1 `prove build` at budget 0 | `Joint.lean`, `Strict.lean` and three more (not read by the card) | same as the report; the report calls the free constant a boundary of convention | [PG-007-040, PG-007-041, PG-007-039, ST-B018-012, DN-PGCO-22] |",
+  "| Two gates on nine inputs, before and after one crossing: both lose nothing; one keeps its second output predictable from itself, the rival keeps neither | 3-studies/exchange-and-witnesses/separate-01a2915b | `Steps.obl` | 8 `covers`: 5 proved, 3 refuted | `Probe.lean`: `classify` (a braiding root of the crossing is (a + k(a − b), b + k(a − b)) with k·k·x = x), `realize`, `form`; `Steps.lean` (generated) | two instances only; the classification is in Lean in both directions, by the evidence file; placement and return costs are hand arguments | [PG-010-004, PG-010-005, DN-PGCO-05, DN-PGCO-36, ST-B016-006] |",
+  "| A closed evaluator cannot tell x from x + R; with one more reading the bit is recovered; sign rows for n = 4; six axes need the repaired readings | 3-studies/exchange-and-witnesses/boundary-29078 | `Closed.obl`, `Split.obl`, `Defect.obl`, `Walk.obl` | Closed: `perp` refuted. Split: 2 `covers` refuted, 2 proved, `perp` proved, 3 `force` 0. Defect: 2 refuted, 16 `covers` and 64 `force` proved. Walk: 2 refuted, 12 `covers` proved | `Probe.lean`, six theorems (row of the proof-bank note) | finite cases; the count for k hidden directions and the sizes other than 4 are written or in Python (reader's card) | [PG-007-019, PG-007-020, PG-007-021, PG-007-022, PG-007-023, PG-007-025, ST-B016-029] |",
+  "| On the plane of two ports the raw view under one turn compiles to four states; the middle reading leaves the later one free, and the earlier one fixes it | 3-studies/exchange-and-witnesses/formation-3e80 | `Formation.obl`, `two_continuations.obl` | Formation, 13: `compile` to 4, `reuse` proved, 5 `force`, 4 `covers` refuted, 1 proved, 1 `derive`. two_continuations, 5 `force`: three classes partition 36 ordered pairs | `Formation.lean`: `root`, `fourOnly` and five more; `Memory.lean`, `Monoid.lean` (reader's card) | the columns (1,0), (1,1), (1,0) as in the report; the counts 6, 6 and 24 are not judged; the theorem on 2^n states is in Lean, by the report | [PG-009-011, PG-009-012, PG-009-013, ST-B018-025] |",
+  "| On nine input pairs of three profiles the two outputs together recover the input and neither alone does, for the fold and for its rival | 3-studies/exchange-and-witnesses/confluence-01a2915b | `Fold.obl`, `Undo.obl`, `Residue.obl`, `Rival.obl` | 11 `covers`: Fold and Undo 2 proved and 2 refuted each; Residue 1 and 1; Rival 1 proved | `Probe.lean` (`whole`, `regroup`, `different`, `loss` and others); four generated files | finite tables; that opposite readings do not force annihilation, and the group of odd order, are in the report and its Lean lemmas | [PG-007-042, PG-007-043, PG-007-044, PG-007-046, ST-B014-041] |",
+  "| Over nine ordered inputs a crossing keeps the reading of the ordered total as a partition and not the other reading; the two together recover the input | 3-studies/exchange-and-witnesses/order-01a2915b | `Contacts.obl` | 6 `covers`: 4 proved, 2 refuted | `Probe.lean`: `forced` and ten more; `Contacts.lean` (generated) | same finite facts as the report; the forcing theorem is in Lean only, by the study's account | [PG-009-026, PG-009-027, ST-B015-011] |",
+  "| After four calls the visible end state does not give the starting bit; with the emitted bit kept it does; the two-turn chart is one-to-one | 3-studies/memory-and-records/active-01a2915b | `Return.obl`, `Turns.obl`, `Star.obl` | 13 `covers`: Return 4 proved and 1 refuted, Turns 4 and 1, Star 2 and 1 | `Probe.lean`: `obstruction`, `collision`, `repair`, `balance`, `escape` and five more; three generated files | one two-state witness; the bound for every bijection is a written proof with Lean for local steps, by the report | [PG-010-016, PG-010-017, PG-010-018, ST-B039-006] |",
+  "| The three non-zero profiles compile to three states and run reversibly under the three turns; on all four, one reading is not reusable and the pair is | 3-studies/memory-and-records/quotient-3e80 | `Controls.obl`, `Feedback.obl`, `Lines.obl` | Controls 8 judgments (`compile`, `reversible`, `reuse`, 1 `covers` refuted); Feedback 5 (`force`, `covers`, `derive`); Lines 4 (`witness`, `compose`) | `Core.lean`, `Global.lean`, `Internal.lean`; `Feedback.lean` (generated) (reader's card) | the concrete cases; the statement on states with an active past is a written proof with Lean for the core identities, by the report | [PG-010-043, PG-010-044, PG-010-045, ST-B040-006] |",
+  "| On 16 sign cases a typed-in column equal to the parity of four sign bits is derivable from all four and from no three; a relative sign is constant | 3-studies/exchange-and-witnesses/sign-29078 and metric-29078 | `Derive.obl`, `Relative.obl`; `Exchange.obl`, `Futures.obl` | Derive 6 and Exchange 7 judgments: `derive` proved from the four bits and refuted from each three, `covers` by their sum proved. Relative: 2 `covers` under a constant proved, 2 refuted. Futures: 3 `derive` proved, 2 refuted | `Sign.lean`: `forced`; `Metric.lean`, six identities; two generated files | truth tables over typed-in columns; the amplitude theorem and the four-way equivalence are Lean algebra and written proofs, by the reports | [PG-010-006, PG-010-007, PG-009-024, PG-009-025, ST-B016-045, DN-BANK-65] |"
+ ],
+ "audit_rows": [
+  "| `3-studies/computation/`: `pnp-controlled-turns`, `pnp-factored-exact`, `pnp-graph-turns`, `pnp-six-closure`, `pnp-port-reduction`, `pnp-history`, `pnp-law`, `pnp-orbit` | less than the report | 57 programs, 152 judgments, every one `prove covers` under a constant record: a built circuit of sums and products differs from a listed table by the same value on every case. The counts of paid steps are those of the reports: 6, 6, 8, 24, the six banks, 3, and 7 against 35. | Every lower bound and every minimum (m + r, 2m, m + n on nested neighbourhoods, 24, n + D + [k > 0], the three barrier theorems); written proofs with Lean for single steps. The tables are typed in. In `pnp-law/Cheap.obl` one built run of products is never read by the judgment. | [PG-004-002, PG-004-017, PG-004-022, PG-007-009, PG-006-013, PG-005-006, PG-005-019, PG-005-025, ST-B009-014, ST-B011-011, ST-B011-021, ST-B011-051, ST-B011-039, ST-B011-026, ST-B011-031, ST-B011-036] |",
+  "| `3-studies/computation/`: `pnp-directed-72`, `pnp-transversal`, `pnp-shared-selectors` | less, and some judgments are empty or typed in | 11 programs, one `prove covers` each. Matching72 (72 `change`), Matching96 and Crossed96 (96 each) match tables on 256 sampled rows. The selector programs compute single blocks and edge terms. | The lower bounds 72 and m + n and the bound by the matching number. `Opposite.obl` judges an identity. `Cancel0.obl` and `Cancel256.obl`: 4 of 17 products multiply a wire that is constant 0 in the batch. `Edge0.obl`, `Edge11.obl`: 11 of 12 terms are zero, so 33 of 36 products multiply by zero; `Group0.obl` builds six tests that it never uses (readers' cards). | [PG-004-015, PG-004-006, PG-007-011, PG-007-014, PG-007-016, PG-006-026, PG-006-029, PG-006-024, PG-007-002, ST-B011-006, ST-B011-055, ST-B011-046] |",
+  "| `3-studies/exchange-and-witnesses/endogenous-01a2915b` | no report found | 9 programs, 353 judgments. Exhaust: over all 512 rules, lossless is a mask of three bits and one rule also prepares. Rivals: two grants at one paid step each, both retrace, they differ. Attach, Junction, Boundary: the permission costs exactly one paid step; the next state recovers the state before. | Nothing: the folder has programs and Lean files only. One line of `obl-blueprint-20261220/pinned/EVIDENCE.md` gives the counts eight and one. `Blocks.lean` proves a statement on a literal all-true vector, not on the 2,147 reads of `Blocks.obl` (reader's card). | [PG-008-003, PG-008-007, PG-008-013, PG-008-017, PG-008-019, PG-008-020, PG-008-023, PG-008-025, PG-008-026, PG-008-027, DN-PGCO-16] |",
+  "| `3-studies/exchange-and-witnesses/clocks-29078` | less, and some judgments are empty or typed in | 6 programs. Four Cycle files: 5 `prove derive` of a typed-in clock column. Obstruction: nine steps cancel every bit and pair product and not the cubic. Grade: two products for the cubic, one for the quadratic, no judgment. | The theorem on the gcd and the criterion for every degree; written proofs. The `derive` judgments hold for any column, since the readings tell all listed states apart (text count of this pass); for the two pairs with gcd 1 the column is all zero. The guards and writes are built and never judged. | [PG-007-030, PG-007-031, PG-007-032, PG-007-033, PG-007-034, PG-007-035, PG-007-036, DN-PGCO-15, DN-BANK-50] |",
+  "| `3-studies/exchange-and-witnesses/boundary-29078` | less than the report | 4 programs, 106 judgments: a closed evaluator has a hidden twin; a split record with one more reading recovers the bit; sign rows at n = 4; on six axes the local readings miss the cancelled pairs and the repaired ones give every reading. | That k hidden directions need exactly k new comparison directions, the sizes n = 1 to 6, and the tidal scalar. `covers(allQ,u)` in `Closed.obl` holds by form: u is one of the three readings of allQ. | [PG-007-019, PG-007-020, PG-007-022, PG-007-024, PG-007-025, ST-B016-029] |",
+  "| `3-studies/exchange-and-witnesses/first-orbit-3e80` | less, and some judgments are empty or typed in | 3 programs, 77 judgments: one product for d = 2, three for d = 4 with the parity obstruction, and 61 laws of turn and crossing on the plane. | The bound d − 1 for every even d; written. In `Orbit.obl` all 61 judgments are `covers` under a constant record, and 12 compare an expression with itself; by the report a Python driver checks literal zero (reader's card). | [PG-009-006, PG-009-007, PG-009-008, PG-009-009, DN-PGCO-12, ST-B018-023] |",
+  "| `3-studies/exchange-and-witnesses/entropy-29199`, `ignite-29078` | less, and some judgments are empty or typed in | entropy: 13 programs that build circuits (a comparator with 10 paid steps in 11 batches, a decoder with 738, an encoder with 31) and judge nothing. ignite: `Control.obl`, 4 `derive` on 16 settings; `Rule5.obl` and `Rule8.obl` build 604 and 1,351 products and judge nothing. | Every result. By the reports the checks are in Python scripts (`native.py`), which the readers did not find in the folders. A file with no judgment cannot fail. | [PG-008-031, PG-009-002, PG-009-004, PG-009-005, PG-009-016, PG-009-017, DN-PGCO-23, DN-PGCO-24] |",
+  "| `3-studies/exchange-and-witnesses/enactment-3e80`, `clock-lift-3e80`, `clock-standing-3e80` | less than the report | Three generated programs with 256, 1,023 and 2,035 `prove covers` under a constant record and no paid step: each profile reached by turns against its written sum; tree edges of the lifted graph; 1,012 additions and 1,023 seven-turn words. | The classification, the 510 labels, the rank bounds and the universal record. Each judgment fixes a gap as constant, not as zero. In `Standing.obl` each seven-turn word is judged after a sum with its own input; the reader could not tell from the text how that gap comes out constant, and claims no flaw. | [PG-008-001, PG-008-002, PG-007-026, PG-007-027, PG-007-028, PG-007-029, ST-B018-001, ST-B018-006] |",
+  "| `3-studies/exchange-and-witnesses/compose-audit-3e80`, `remainder-29199` | same as the report | `Joint.obl`: one shared paid step builds both targets, with 26 judgments on classes, reuse and reversal. `Constants.obl`: the constant column at budget 0. `Both.obl`: OR with AND costs exactly one paid step. | Nothing for these programs. The lattice theorems of remainder-29199 and the substitution theorem of compose-audit-3e80 are in Lean, by the reports. | [PG-007-039, PG-007-040, PG-007-041, PG-009-035, DN-PGCO-10, DN-PGCO-22, ST-B018-012] |",
+  "| `3-studies/exchange-and-witnesses/`: `admission-01a2915b`, `complete-01a2915b`, `confluence-01a2915b`, `order-01a2915b`, `projector-01a2915b`, `reference-01a2915b`, `separate-01a2915b`, `incidence-01a290db`, `return-01a290db`, `formation-3e80`; `3-studies/memory-and-records/`: `active-01a2915b`, `incidence-memory-01a2915b`, `quotient-3e80` | less than the report | 27 programs with `covers`, `force`, `compile` and `reuse` judgments on small domains (2 to 48 cases): the finite tables of each report's local facts, such as which reading recovers which. | The theorems: the forced tables and devices, the classification of roots, the bounds for every bijection, the costs said to be necessary. `projector-01a2915b` and `reference-01a2915b/Changes.obl` show that one and four paid steps are enough; no `build` judgment says that fewer fail. In `reference-01a2915b/Coupled.obl` one judgment holds with the constant one. | [PG-007-018, PG-007-037, PG-007-044, PG-009-026, PG-009-028, PG-009-032, PG-009-033, PG-010-004, PG-009-019, PG-009-036, PG-009-011, PG-010-016, PG-010-040, PG-010-043] |",
+  "| `3-studies/exchange-and-witnesses/`: `metric-29078`, `sign-29078`, `splice-29078`, `typing-01a290db` | less, and some judgments are empty or typed in | 10 programs. Truth tables on 16 sign cases; a 3 by 5 system whose local readings recover each wire; two and four equality tests give the offset bits; a chart of four labels. | The metric equivalence, the amplitude theorem, the product theorem, the two positive contacts. In `Exchange.obl` and `Derive.obl` the judged column is typed in and equals the parity of the four bits. In `splice-29078/Split.obl` five `covers` compare a column with a literal copy of itself. In `typing-01a290db/proof/Bridge.obl` the one proved judgment compares two columns that are equal entry for entry. | [PG-009-024, PG-009-025, PG-010-006, PG-010-007, PG-010-008, PG-010-011, PG-010-012, PG-010-014, PG-010-015] |",
+  "| `3-studies/exchange-and-witnesses/`: `maximal-29199`, `self-admit-29199`, `gamma-compose-01a2913b` (`Receiver.obl`) | less than the report | `Sharp.obl`, `Twin.obl`: 15 `force` over 31 menus after ten unrolled updates. `Admit.obl`, `Commute.obl`, `Contact.obl`: 11 `force` and 1 refuted `covers` over 4,346 and 5 cases. `Receiver.obl`: one paid step is necessary and enough for two outputs; three computed permissions against typed tables. | The census counts of both 29199 studies, the symmetry that exchanges two branches, and the seven-state machine of gamma-compose. The input pairs of `Commute.obl` are chosen by the host, by the report (reader's card). These rows complete the rows of part 1 that read no program. | [PG-009-021, PG-009-022, PG-009-023, PG-009-037, PG-010-001, PG-010-002, PG-010-003, PG-009-014, PG-009-015] |",
+  "| `3-studies/memory-and-records/pairing-29199` | less than the report | `Nine.obl`: the AND of nine edge bits by 8 `change`, judged once against the column that is 1 on the last of 512 cases. | That nine is sharp, the 18 types and the uniqueness of the optimal pairing; a program check in another language and Lean for abstract uniqueness, by the report. | [PG-010-041, PG-010-042, ST-B039-047] |",
+  "| `3-studies/memory-and-records/contact-memory-285a9`, `endogenous-285a9` | less, and some judgments are empty or typed in | The second reader's cards agree with the rows of part 1: 17 programs with 99 judgments, and 18 programs with 68. Counts checked again here as text. | As in part 1. One addition: in `Reached_*.obl` a circuit of three products fits two typed-in columns and one product is refused; two are not tried. | [PG-010-019, PG-010-023, PG-010-026, PG-010-027, PG-010-028, PG-010-029, PG-010-034, PG-010-035, PG-010-037] |"
+ ],
+ "bearing_on_main_statement": "Nothing in these programs contradicts the main statement of the thread. Three things bear on it. (1) The programs of the eleven P against NP folders state upper bounds only: a built circuit and a listed table. Every lower bound stands in prose with Lean for single steps. That agrees with row 10 of table B and with 3.10; it adds exact prices (m + r, 2m, n + D + [k > 0]) and three barrier theorems that 3.10 did not have. (2) endogenous-01a2915b is one more finite case of the open point: over all 512 rules of one junction, losing nothing leaves eight rules, and one supplied demand (a required preparation) leaves one; two rival one-product grants fit the same bank and both retrace. The demand is supplied and the folder has no report. It fits the short form's sentence that a reverse law fits the same configurations; it does not prove or refute it. (3) For the table of section 1: row 12 could cite this census beside the fork model; the row of the short form on .obl as a standard gains a caution, since in 13 of the 45 studies some judgment is empty, typed in or absent (the four Cycle programs of clocks-29078, entropy-29199, the rule files of ignite-29078). Bridge 4 gains a program (Both.obl) and a Lean theorem for when OR is forced. I changed nothing in part A1.",
+ "contradictions": [],
+ "evidence_records": 39,
+ "evidence_all_exact": true,
+ "not_done": "I ran nothing. For the five programs of pnp-ceiling (card PG-003) I only counted the form of the judgment line. I read every small program in full and the large ones by their judgments, comments and counts; of the long generated files (Lift, Standing, Path, Blind, Blocks, Sharp, Twin, Pair26, the Admit batches, Commute) I read heads, tails and judgment lines only. Lean files: statements only, for Scalar, Probe (separate, remainder), Orbit and the theorem lists of the pnp folders; no proof body. Reports: the READMEs of pnp-controlled-turns and pnp-port-reduction in full, the others by the lines that state results and checks; for the 01a2915b and 01a290db studies I rest on the earlier study cards and their quotes. Not checked in the files: the readers' statements on Blind.obl, Blocks.obl, Admission.obl past its judgment lines, Junction.obl past its comments, and the Lean theorem names of formation, confluence, order, active and quotient beyond a search. The counts '57 programs, 152 judgments', '27 programs' and '10 programs' in the family rows are my sums of the per-file counts. Five files of 3-studies/computation stand on card PG-003; I left them. I did not add the results of quotient-3e80, formation-3e80, order-01a2915b, confluence-01a2915b or active-01a2915b to the thread: their theorems are in Lean files that I did not read to the statement."
+}

@@ -30,13 +30,16 @@ for name in ('drive-applied.json', 'drive-not-applied.json', 'manual-patches.jso
 for f in glob.glob(S + '/bw/m/check6/*.md') + glob.glob(S + '/bw/m/check6/*.json'): put(f, R + '/review/drive-fold-v5/final-check/' + os.path.basename(f))
 put(D + '/out/readers.json', R + '/review/drive-fold-v5/results-of-the-readers.json')
 put(V + '/F12-addition.md', R + '/review/drive-fold-v5/F12-addition.md')
+for f in glob.glob(D + '/out/PGX.merge.*') + glob.glob(D + '/out/PG-effective.json') + glob.glob(D + '/out/*.verify.own.json'): put(f, R + '/review/drive-fold-v5/' + os.path.basename(f))
+put(V + '/overrides.json', R + '/review/drive-fold-v5/overrides.json')
+for f in ('PG-WRITE-BRIEF.md','PG-VERIFY-BRIEF.md'): put(D + '/' + f, R + '/briefs/' + f)
 # parts, evidence, tools, briefs
 for f in glob.glob(V + '/[ABC]*.md'):
     b = os.path.basename(f)
     if re.fullmatch(r'[ABC]\d[a-c]?\.md', b): put(f, R + '/review/thread-parts/v5/' + b)
 for f in ('THREAD-A.md', 'THREAD-B.md', 'THREAD-C.md'): put(S + '/bw/t/' + f, R + '/review/thread-parts/' + f)
 for f in glob.glob(S + '/bw/t/T-evidence-*.jsonl'): put(f, R + '/review/thread-evidence/' + os.path.basename(f))
-for t in ('thread_math_check.py', 't_assemble5.py', 't_apply5.py', 't_publish5.py', 'dr_ingest.py', 'dr_lists.py', 'dr_journal.py', 'dr_publish.py', 'dr_map_gaps.py', 't_b67.py', 't_final5.py', 't_entry_full.py', 't_reg_merge.py'): put(S + '/tools/' + t, R + '/tools/' + t)
+for t in ('thread_math_check.py', 't_assemble5.py', 't_apply5.py', 't_publish5.py', 'dr_ingest.py', 'dr_lists.py', 'dr_journal.py', 'dr_publish.py', 'dr_map_gaps.py', 't_b67.py', 't_final5.py', 't_entry_full.py', 't_reg_merge.py', 't_pg_effective.py', 't_pg_merge.py', 't_split_programs.py'): put(S + '/tools/' + t, R + '/tools/' + t)
 put(V + '/make_patches.py', R + '/tools/make_patches_v5.py')
 for t in ('t_build.py', 't_dots.py'): put(S + '/tools/' + t, R + '/tools/' + t, blank_rx=True)
 for name in ('OBL-READ-BRIEF.md', 'DRIVE-WRITE-BRIEF.md', 'DRIVE-VERIFY-BRIEF.md', 'CHECK6-BRIEF.md'): put(D + '/' + name, R + '/briefs/' + name)
