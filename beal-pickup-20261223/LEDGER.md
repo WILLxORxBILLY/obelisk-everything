@@ -17,7 +17,7 @@ How to read each entry:
   `b16_decoder.py`). "Not replayed" = the definitions or the Lean source are not in the
   collection, or the claim is analytic.
 
-Count: 62 entries. Replayed or proved here: 31. Arithmetic of printed values rechecked only: 3. Not replayed: 28.
+Count: 62 entries. Replayed or proved here: 34. Arithmetic of printed values rechecked only: 3. Not replayed: 25.
 
 ---
 
@@ -110,17 +110,19 @@ Count: 62 entries. Replayed or proved here: 31. Arithmetic of printed values rec
 22. **One-turn experiment.** With m positive anchor pairs: the original half-answer is O
     or O + A; forced when A = 0. With uniform inputs H(Y | O, A, C) = 1 - 2^-m. Control:
     same turn, three retentions, three losses (none, at most one bit, extensive). Here:
-    not replayed.
+    replayed for m = 1, 2, 3, with the hidden-actor formula (NEW-RESULTS section 7).
 23. **Central identity.** j = dim(gR meet R); missing answers = m - j; least fixed-width
     repair = m - j; 2^j forced parity questions. Record → query: (retained answers, g)
     against the original answers. This moves the whole F18 law of B05 onto the amount of
     missing information. Record status: Lean reuse of `recovery_iff_constant_on_fibres`
-    for small cases, general written. Here: not replayed (linear algebra, standard).
+    for small cases, general written. Here: replayed on 600 random compositions
+    (NEW-RESULTS 7c).
 24. **Repair with actor knowledge.** b + k >= m + 1. Here: not replayed.
 25. **Survival and return.** S_n = 2^-n; F_n as in NEW-RESULTS section 5; mean time to
     loss 2, to spontaneous return 2^(m+1). Here: replayed for m = 1, 2, 3.
 26. **d^2 + U + V = 1; H(Y|R) = 1 iff PTP = 0 iff JT = -TJ iff (JT)^2 = -I.** One declared
-    experiment, not a general law. Here: not replayed.
+    experiment, not a general law. Here: replayed, with the angle form: cos a = fibre mean,
+    U = sin^2 a (NEW-RESULTS 7a, 7b).
 
 ## B07. Learning, return, the observer's own record
 

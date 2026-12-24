@@ -396,6 +396,90 @@ is the product of (2^r + z)/(2^r + 1). E[(-2)^J_t] = (-2)^m (-1/2 + 3/2^(m+1))^t
 Three lengths 2m-2, 2m-1, 2m with weights 1/6, 1/2, 1/3: distance times 4^m grows by about
 0.84 per unit of m, so the order is m 4^-m, as the supplement says (not 4^-m).
 
+## 7. Entropy in the geometric frame
+
+Sources: Beal B06 and its supplement (the actor-label and entropy-disk passage); the Fork
+compression-defect identity; `entropy-29199/Result.md` and `angular-29199/Result.md` in the
+research repository of 20 December. All checks: `entropy_geometry.py`.
+
+### 7a. The frame (the record's, replayed here)
+
+A yes/no reading is a sign X = +1 or -1 on the cases. A record R cuts the cases into
+fibres. Let m_r be the mean of X on fibre r. Then
+
+    d^2 + V + U = 1,   d = |mean of X|,   V = variance of m_r,   U = mean of (1 - m_r^2).
+
+It is Pythagoras: the reading is one unit arrow, split into three perpendicular parts
+(the constant part, the part the record shows, the part the record does not show).
+- Forced on a fibre means m_r = +1 or -1. Balanced means m_r = 0.
+- **R covers the question (F15) exactly when U = 0 for every weighting.** The force
+  judgment is the zero set of the unresolved part. U is the measure of how far a
+  question is from forced.
+- Operators: P = mean over fibres, T = multiply by X, J = 2P - I. The Fork defect
+  D = P T^2 P - (P T P)^2 = L*L, L = (I - P) T P, multiplies each fibre by its own
+  1 - m_r^2, and U = <1, D 1>. So the Fork compression defect and the Beal unresolved
+  variance are one object. (Checked: error 0; <1, D 1> = 3/4 in the one-turn experiment.)
+
+### 7b. The angle (stated here; it joins the record's "squared sine" and "quarter turn")
+
+On each fibre take the plane of the record function and its signed copy. J is the mirror
+of what the record keeps. T is the mirror of what the reading flips. Their product J T
+turns that plane by an angle a_r with
+
+    cos a_r = m_r,    unresolved variance = sin^2 a_r,    entropy = h2(cos^2(a_r / 2)).
+
+Proof: the two arrows are unit arrows with inner product m_r; J reflects in the first,
+T swaps the two, and two reflections compose to a turn by twice the angle between their
+mirrors. So:
+- forced = angle 0 or 180 degrees (the plane is a line, zero entropy);
+- balanced = 90 degrees = the quarter turn, (J T)^2 = -I, one full bit;
+- every fibre in between has its own angle, and U <= H(X | R) <= h2((1 + sqrt(1 - U))/2).
+The record's chain "H = 1 iff P T P = 0 iff J T = -T J iff (J T)^2 = -I" is the 90 degree
+case of this. Checked on the one-turn experiment: actor kept gives angles 0, 90, 180;
+actor hidden gives 60 and 120 (cos = 1/2), U = 3/4, V = 1/4, H = 0.811278.
+
+### 7c. The F18 results in this frame (replayed from the definitions)
+
+- One turn on m positive pairs: the original half-answer is O or O + A in every case;
+  H(Y | O, actor) = 1 - 2^-m; with the actor hidden Pr(Y = O) = (q+1)/(2q) and
+  H(Y | O) = 1 + m/2 - ((q+1)/(2q)) log2(1 + 1/q) - m/(2q), q = 2^m. All equal to the record
+  for m = 1, 2, 3.
+- Known compositions: every parity question is at a corner, forced or balanced, never
+  between. With j = dim(gR meet R), the original answers take exactly 2^(m-j) values on
+  each fibre, all equally often (600 random compositions, m = 2 and 3). So the missing
+  entropy is m - j bits and the law of j is the F18 law of section 5.
+- The return law F_n is a coordinate here: after n known turns a question that was forced
+  is forced with share V = F_n and balanced with share U = 1 - F_n.
+- Keeping the actor moves a question from V = p^2 to V = p (one turn: 1/4 to 1/2). The
+  turn is the same; the angle changes from 60 degrees to "0 or 90". Entropy is a fact
+  about the record, not about the turn. The record says the same.
+
+### 7d. The arithmetic results in this frame
+
+- A collision is a pair of cases with one record and two answers. On that pair, with
+  equal weight, the question has U = 1 and one full bit. The theorem for p = 5 says: the
+  worst pair entropy of "which length", given four means, is 0 for
+  m = 1, 2, 3, 4, 6, 7, 8, 9, 11, 16 and 1 bit for every other m. The least added
+  distinction (the fifth mean, for the pair of lengths 5 and 12) takes U from 1 to 0.
+  This is the same pair test as the record's `entropy-chain` note uses for SAT.
+- The digit law (2e) is a statement about the bias part d. Take a random entry of an
+  integer list and read its parity sign. Then d = |even - odd| / length, and J means
+  force it. So the means force the angle of that reading (cos a = d with no record on
+  the entry) and its entropy h2((1 + d)/2). Example: 15 entries, 4 means. The same holds
+  for the two low binary digits with more means.
+
+### 7e. What is not joined (stated so that it is not read as joined)
+
+`angular-29199` builds a quarter turn on another carrier: the matched cylinder with its
+stationary law, where the metric is the curvature of relative entropy, R and K are
+complementary projections, and J = Z X with Z = R - K and X the exchange made from the
+crossing C = R W K. The algebra is the same as 7b: two mirrors, "what is visible" and "what
+is exchanged", whose product squares to -I on the active span, with the singular values
+of the crossing in the place of sin a. The record does not identify the two carriers
+("carrier/measure identification still open" in the 23 December notes), and nothing here
+does. A real identification would need a record and a sign reading on the cylinder whose
+fibre means m_r give those singular values.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
