@@ -1,0 +1,30 @@
+# 7. How a line comes to have a port with another, and when it cannot. Register: F2, F4, F7, F8, F18.
+# a, b are other. b, c are other. a, c are silent. e, f are other, and silent to all the rest.
+model Pass {
+  port [a, b, c, e, f]
+  compare = [[0, 1, 0, 0, 0], [1, 0, 1, 0, 0], [0, 1, 0, 0, 0], [0, 0, 0, 0, 1], [0, 0, 0, 1, 0]]
+}
+# b acts on a, and not on c: now they are other
+read before = [compare(a, c)]
+read one    = [compare(turn(b, a), c)]
+prove force([0], 0, before, 0)
+prove force([0], 0, one, 1)
+# b acts on both: nothing between them has changed
+read all_of_them = [compare(turn(b, a), turn(b, c))]
+prove force([0], 0, all_of_them, 0)
+
+# Whatever is made from a, b, c by `other` and `turn` stays silent to e and f
+ab  = other(a, b)
+bc  = other(b, c)
+ac  = other(a, c)
+abc = other(ab, c)
+case made = [a, b, c, ab, bc, ac, abc, turn(b, a), turn(b, c), turn(ab, c), turn(bc, a), turn(turn(b, a), c), turn(abc, b)]
+read none = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(none, 0, compare(e, made), 0)
+prove force(none, 0, compare(f, made), 0)
+# Someone other to both is needed. `other(b, e)` is other to a and to f, which were silent
+g = other(b, e)
+read a_and_f  = [compare(a, f)]
+read passed   = [compare(turn(g, a), f)]
+prove force([0], 0, a_and_f, 0)
+prove force([0], 0, passed, 1)

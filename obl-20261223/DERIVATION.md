@@ -26,7 +26,9 @@ Not all of this text has the same root. This table says which part has what.
 
 **What no step here settles.** The register keeps two things open: A1, what interactions can happen, and A2, which one is enacted. Step 12 and step 27 say which questions are free. They do not say that any of them is asked.
 
-**What has not been done.** No step here has been written in .obl or run through an .obl compiler. `Obl.lean` has its own definitions. It does not import those of the repository. That the two agree is by reading, not by proof.
+**What is written in .obl itself.** The folder `obl/` has nine programs in the 32-word language, run through its own compiler and certified in Lean: 75 claims. They cover steps 1 to 6, 8, 10 to 12, 17, 24, 29, 30, 32 and 33, in part or whole, and the signs in 7, 20 and 25. **Where this text and those programs differ, trust the programs.** `obl/README.md` says what could not be written: amounts, and one state of two sides.
+
+`Obl.lean` has its own definitions. It does not import those of the repository. That the two agree is by reading, except where a program in `obl/` shows it.
 
 ## 1. Start
 
@@ -897,8 +899,8 @@ In short:
 - The two fields for more than one pair at once.
 - The fusion 2-category that the record aims at.
 - What decides how the pairs are cut into sides (step 33), and what a side has to do with an expression.
-- The whole text in .obl itself, run through a compiler.
-- Whether b acts on one thing or on all. Both are used here. Step 33 says how they differ, and not when each one happens.
+- The parts that have no .obl words yet (see `obl/README.md`).
+- When a step touches one thing and when it touches all. The `turn` of .obl acts on one target. `obl/7-Pass.obl` has both cases.
 - The count of ports in step 32 is proved for one port at a time. That the total never depends on the order is checked by count.
 - The turn that stays tied to the spent ports when Y is asked (step 29).
 - A proof that 10, 11, 13 and 17 axes are the most for 5 to 8 wires. They are the most found.

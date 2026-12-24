@@ -1,0 +1,47 @@
+# 6. What is private, what a port is, and what must be kept. Register: F15, F20, F21, F22. Words: compile, covers, reuse, turn.
+# a, b face the meeting. c, d are inside. The inside is silent to a and b.
+model Two {
+  port [a, b, c, d]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+o  = other(a, a)
+ab = other(a, b)
+cd = other(c, d)
+# Every state: what stands at the meeting, fused with what is inside
+case states = [
+  o, a, b, ab,
+  c, other(a, c), other(b, c), other(ab, c),
+  d, other(a, d), other(b, d), other(ab, d),
+  cd, other(a, cd), other(b, cd), other(ab, cd)
+]
+read nothing = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read inside_c = compare(c, states)
+read inside_d = compare(d, states)
+read inside   = [inside_c, inside_d]
+
+# What another sees at the port
+read seen = compare(a, states)
+
+# F22: two states are one state when no future tells them apart. `compile` finds the smallest such state.
+# Futures: anything done at the meeting (a, b), and anything done inside (c, d)
+apart = compile(states, seen, [turn(a), turn(b), turn(c), turn(d)])
+prove compile(states, seen, [turn(a), turn(b), turn(c), turn(d)], 4)
+# The inside never shows, for any number of steps by anyone
+refute covers(apart, inside_c)
+refute covers(apart, inside_d)
+prove force(apart, 0, inside_c, "free")
+prove force(apart, 1, inside_c, "free")
+prove force(apart, 2, inside_c, "free")
+prove force(apart, 3, inside_c, "free")
+# The four are is, isn't, both, neither at the meeting: the record gives those back
+prove covers(apart, [seen, compare(b, states)])
+
+# Now allow one act that is other to both: it touches the meeting and the inside
+joined = compile(states, seen, [turn(a), turn(b), turn(c), turn(d), turn(other(a, c))])
+prove compile(states, seen, [turn(a), turn(b), turn(c), turn(d), turn(other(a, c))], 16)
+prove covers(joined, inside_c)
+prove covers(joined, inside_d)
+# So what must be kept depends on which acts are possible. The old record is not enough any more
+refute reuse(states, apart, [turn(other(a, c))])
+prove reuse(states, apart, [turn(a), turn(b), turn(c), turn(d)])
+prove reuse(states, joined, [turn(a), turn(b), turn(c), turn(d), turn(other(a, c))])

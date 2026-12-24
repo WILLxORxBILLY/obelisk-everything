@@ -1,0 +1,41 @@
+# 3. What order costs. Register: F9; the word rule p' = p + q + 2<z,u>. Two charges u and v, all 16 cases.
+model Order { case 16 }
+# The constant 1 is not free in .obl. It is declared (F10).
+read one = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read us = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read um = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read vs = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read vm = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read nothing = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+# u then v: the mark of u passes the swap of v
+read cost_uv = change(um, vs)
+read cost_vu = change(vm, us)
+read are_other = other(cost_uv, cost_vu)
+
+# The names of the two charges, xored, do not tell if they are other. `change` is needed, two times
+refute covers([other(us, vs), other(um, vm)], are_other)
+refute build([us, um, vs, vm], [are_other], 1)
+prove build([us, um, vs, vm], [are_other], 2)
+
+# With itself: only "both" pays (us = um = 1)
+read is_same = change(other(one, other(us, vs)), other(one, other(um, vm)))
+prove force(is_same, 1, are_other, 0)
+read own = change(us, um)
+prove force([us, um], 3, own, 1)
+prove force([us, um], 1, own, 0)
+prove force([us, um], 2, own, 0)
+
+# The same in signed words. X is a swap, Z is a mark
+word x  = word("X")
+word z  = word("Z")
+word xz = enact(x, z)
+word zx = enact(z, x)
+read orders = [enact(xz, "sign"), enact(zx, "sign")]
+prove force([0, 1], 0, orders, 0)
+prove force([0, 1], 1, orders, 1)
+# Squares: X and Z come back plain, "both" comes back with the sign
+read squares = [enact(enact(x, x), "sign"), enact(enact(z, z), "sign"), enact(enact(xz, xz), "sign")]
+read is_both = [0, 0, 1]
+prove force(is_both, 1, squares, 1)
+prove force(is_both, 0, squares, 0)
