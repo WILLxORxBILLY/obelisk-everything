@@ -561,6 +561,61 @@ These confirm section 1.14, sense 1: the test must include the questions that th
 
 Apart from the twenty-eight replays above, none of these was rerun by me. The P vs NP cycle folders and several outside-problem folders use very confident wording. Nobody rechecked them.
 
+
+## 1.17 What the checks establish, taken together (my reading, Dec 24)
+
+There are 74 checks of my own. There are 15 in `checks/algorithm_check.py`, 30 in `checks/replay_check.py` and 29 in `checks/index_replays.py`. Each was written from the source's stated rules, and none runs code from the collection. Every finite number I rebuilt matches the source. I found three mismatches, and all three were my own errors: a depth offset, a product count, and a switch criterion. Each is recorded where it happened. Grouped by what they say about the algorithm:
+
+1. **One test, many forms.** "Equal records never need different answers" appears as:
+   - a kernel inclusion and the orbits of a symmetry group (replay 30);
+   - a coloring number when one message serves several readers (index 3);
+   - an intersection when several answers are acceptable;
+   - an order-ideal condition (replay 10);
+   - a rank condition (index 22).
+
+   All agree with brute force where I ran both.
+2. **The price of failure is always counted on a fibre, but the unit changes with the access allowed.** Each count is the most targets sharing one record, measured in a different unit:
+   - labels: 3 and 540 (index 8); 2, 4 and 8 (index 4);
+   - probes: 7, 6, 5 and 3 (index 2); 6 and 7 (index 28); 5 (index 15); 8 fixed against 7 adaptive (index 16);
+   - sensors: one per cut vertex (index 1);
+   - stored bits: $n+D+[k>0]$ (index 6);
+   - qubits: $2^{n+\delta}$ (index 9);
+   - group order: 32 (index 7).
+
+   This confirms section 1.6: the three repair measures are one count under three access rules.
+3. **Reuse forces memory, and the forced amount is exact.** Examples:
+   - three records at minimum (index 5);
+   - all or nothing under every turn (index 11);
+   - 29 classes for one continuing actuator (replay 13);
+   - 270 steps to revisit all 255 profiles, a bound attained by an explicit walk (index 25, 27).
+4. **Backreaction is measurable.**
+   - A record lowers the chance of return to 41/81, 23/81 or 7/27 (index 17).
+   - A meeting can make the reader take the sign (replay 29).
+   - A transfer must show in a loop on even complete networks (replay 27).
+   - A reversible reset runs out after $\log_2 N$ steps (index 14).
+5. **Entropy, orthogonality and geometry are the test's failure measured** (section 1.13; replays 22 to 26). The cone is "forced", the cylinder is "blind", and an inner product exists exactly when nothing merges.
+6. **Order without a clock.**
+   - The order of 33 tests is recovered from which erasures fail (index 23).
+   - History shows only in joint statistics (replay 28).
+   - The quarter turn is the one shift rule with a single cycle (replay 21).
+   - A preparation, not the law, picks the direction of a reset (index 14).
+
+**Cross-links the checks turned up** (my reading).
+- The 135/120 split of nonzero states behind the 240-of-255 selector obstruction (replay 16) is the same split that forces the 270-step bound (index 25). Two separate studies meet one quadratic form.
+- The crossing $B(a,b)=(2a-b,a)$ appears in several places:
+  - mod 4, in the port network (index 1) and the wiring study (replay 17);
+  - mod 3, as the Fox-coloring law that closes the quaternion sign (index 18).
+
+  The same rule shape carries the sign in all three.
+
+**What the checks do not establish.**
+- They confirm finite counts, identities and constructions, not the general proofs. I list those proofs as "not checked" item by item: the quantum lower bounds, the "least order 64" bound, the minimum of 17 under full symmetry, β itself, and the cubic HC₄ test.
+- Four sources could not be checked at all, because their data or files are missing from the collection:
+  - the NIST raw tables;
+  - the HC₄ `cover.json` and `certificate.json`;
+  - the house network example;
+  - the BACKREACTION self-check files.
+
 ---
 
 # Part 2. How it is invoked
