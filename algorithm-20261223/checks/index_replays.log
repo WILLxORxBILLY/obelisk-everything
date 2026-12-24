@@ -1,5 +1,5 @@
 == 1. Junction Theorem (3-studies/exchange-and-witnesses/descent-3e80-ports/Proof.md, Evidence.md)
-graphs/ranks {3: (4, {0: 4, 1: 16}), 4: (38, {0: 38, 1: 36, 2: 550}), 5: (728, {0: 216, 1: 198, 2: 855, 3: 7467})} cases 9380 formula failures 0 time 25.6
+graphs/ranks {3: (4, {0: 4, 1: 16}), 4: (38, {0: 38, 1: 36, 2: 550}), 5: (728, {0: 216, 1: 198, 2: 855, 3: 7467})} cases 9380 formula failures 0 time 25.3
 == 2. continuation-readout (3-studies/memory-and-records/continuation-readout/README.md)
 named 8 fixed 7 adaptive 5 transcripts 4 preparations 3
 every 16 fixed 6 adaptive 5 transcripts 4 preparations 3
@@ -74,6 +74,9 @@ future classes on groups: 101 | with the 8 required lines: 256 x 101 = 25856 sta
 gadget survivors (x,y): [(0, 0), (1, 1), (2, 1)] (source (0,0),(1,1),(2,1)) | orbits = (3^n+3)/6 for n=1..7: True | n=10: 9842
 == 22. Four-Name Theorem (3-studies/exchange-and-witnesses/witness-composition/REPORT.md)
 Four-Name test agrees with rank >= 4 on 251085 (graph, positive edge) cases up to 6 names: True | complete bipartite graphs have rank 2: True
+== 23. Clock-free recovery: Single Orbit Theorem (3-studies/exchange-and-witnesses/clock-free/README.md, Grid.md)
+starts distinct: True | failing triples: 33 of 5456 | criterion agrees on all triples: True | on 3,000 random subsets: True
+graph of pairs in two failing triples is one cycle through all 33 tests: True | neighbours of test 0: [1, 32]
 
 == 1 (full run with --full, same code, Dec 24)
 graphs/ranks {3: (4, {0: 4, 1: 16}), 4: (38, {0: 38, 1: 36, 2: 550}), 5: (728, {0: 728, 1: 360, 2: 2195, 3: 51965})} cases 55892 formula failures 0 time 201.9

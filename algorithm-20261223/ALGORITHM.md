@@ -513,6 +513,12 @@ These confirm section 1.14, sense 1: the test must include the questions that th
    - This agrees with the F₂ rank test in all 251,085 (graph, positive edge) cases up to 6 names.
    - Complete bipartite graphs have rank 2.
 
+23. **Order recovered without a clock** (`3-studies/exchange-and-witnesses/clock-free`, `Grid.md`).
+   - On the 33-start orbit with exact integers, exactly 33 of the 5,456 triples of tests fail to identify all starts.
+   - The criterion $|S\cup(S+1)|\ge32$ agrees with identification on every triple and on 3,000 random subsets.
+   - Joining two tests that appear together in two failing triples gives one cycle through all 33 tests. Test 0's neighbors are 1 and 32, so it is the hidden tripling order.
+   - In plain words: the order of the tests is recovered from which erasures fail, with no timestamps, as the study says.
+
 **Skipped:** `grounding-29199` ("3 of 29 columns"). Its closure circuit is defined in another folder, and the wording is not exact enough to rebuild it without guessing.
 
 **Could not rerun:** `nist-recovery`. Its raw NIST tables are not in the collection; the folder holds only the README and a Lean file.
@@ -523,7 +529,7 @@ These confirm section 1.14, sense 1: the test must include the questions that th
 - `cycle-reuse-01a29159` says "An invariant quadratic had been treated as affine."
 - `obl-a1-a2-derivation` proposes changes to decisions 03, 04 and 16 of the Dec 20 language reconciliation.
 
-Apart from the twenty-two replays above, none of these was rerun by me. The P vs NP cycle folders and several outside-problem folders use very confident wording. Nobody rechecked them.
+Apart from the twenty-three replays above, none of these was rerun by me. The P vs NP cycle folders and several outside-problem folders use very confident wording. Nobody rechecked them.
 
 ---
 
