@@ -958,7 +958,8 @@ needs the trace to exist first.
 
 **My position.** Reading I is the one the register points to: D1 makes every expression a
 query, F21 makes a trace a query, and F13 keeps a derivation distinct from its meaning in
-the semantics ("no silent rewriting"; "traces are defined on derivations"). Under it,
+the semantics ("no silent rewriting"; "traces are defined on derivations"). It is also
+invariants 13 and 14 of the foundations (section 12). Under it,
 Billy's F2 reading plus the symmetry premise already in use give not only a first step but
 an unending sequence of steps, ordered by which trace each one needs.
 
@@ -975,6 +976,26 @@ not edited; this is recorded here.
   "discernible = changeable" is a statement about meanings.
 - The order of steps is the order of what each step needs: a trace's comparisons come after
   the trace. There is no clock in the frame, and none is missing.
+
+## 12. Rooted in the primitives and the invariant (`ROOTS.md`, `rooted/`)
+
+Sections 8, 10 and 11 are now also written as native `.obl` programs from ports, `compare`,
+`other` and `turn` (`rooted/`). The reader used, `rooted/obl_native.py`, agrees with the
+obelisk-lang engine's own output on 111 of 111 judgments over the 17 native programs in the
+collection that carry it.
+
+**Reading I is invariants 13 and 14.** "Equal behavior alone cannot merge distinct
+participants" (13) and "A correction creates a new accountable occurrence" (14), applied to
+F21's trace, give section 11's reading. The central invariant (F19 crossing) uses the trace
+`turn(a,x)` as an actor (`rooted/Crossing.obl`).
+
+**"A step adds a distinction" is the boundary of reducibility.** A displacement that no
+response sees (in K_g) is erased by the optimal record (`Otherness-Invariant`); for the
+comparison response that set is the radical (`rooted/Silent.obl`).
+
+`ROOTS.md` lists, for every section, what it rests on and what it supplies. Sections 1 to 7
+are mathematics on top of the frame, with supplied structure (a measure, a moment record,
+amplitudes); they are not consequences of the primitives.
 
 ## 6. What is still open after this pass
 

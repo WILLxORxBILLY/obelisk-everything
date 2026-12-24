@@ -1,0 +1,31 @@
+// A positive pair and a silent actor (compare(a1,a2) = 1, a3 silent to both), repeated (F20).
+// F16: each value of 'now' leaves 'next' free, but two readings do not cover 'next'; three do.
+model Sixth {
+  port [e1,f1,e2,f2,e3,f3]
+  compare = [[0,1,0,0,0,0],[1,0,0,0,0,0],[0,0,0,1,0,0],[0,0,1,0,0,0],[0,0,0,0,0,1],[0,0,0,0,1,0]]
+}
+a1 = e1
+a2 = other(f1,e2)
+a3 = e3
+x0 = other(e1,f3)
+l = other(e1,f3)
+x1 = turn(a1,turn(a2,turn(a3,x0)))
+x2 = turn(a1,turn(a2,turn(a3,x1)))
+x3 = turn(a1,turn(a2,turn(a3,x2)))
+x4 = turn(a1,turn(a2,turn(a3,x3)))
+x5 = turn(a1,turn(a2,turn(a3,x4)))
+back = turn(a1,turn(a2,turn(a3,x5)))
+case now_c = [x0,x1,x2,x3,x4,x5]
+case next_c = [x1,x2,x3,x4,x5,back]
+case before_c = [x5,x0,x1,x2,x3,x4]
+case before2_c = [x4,x5,x0,x1,x2,x3]
+read now = compare(l,now_c)
+read next = compare(l,next_c)
+read before = compare(l,before_c)
+read before2 = compare(l,before2_c)
+read back_is_x0 = compare(l,[back,x0])
+read unit = other(back_is_x0,other(back_is_x0,back_is_x0))
+prove force(now,0,next,"free")
+prove force(now,1,next,"free")
+refute covers([now,before],next)
+prove covers([now,before,before2],next)

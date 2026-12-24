@@ -1,0 +1,35 @@
+// Section 10, claim 3, and the boundary of reducibility (Otherness-Invariant: K_g, the differences no
+// response sees). z is a port silent to every port. No comparison tells z from neither (the zero
+// profile); no comparison tells the turns of z apart from z, so no turn moves it. A port with a
+// positive partner is moved, and comparisons see the move.
+model Silent {
+  port [a,b,z]
+  compare = [[0,1,0],[1,0,0],[0,0,0]]
+}
+neither = other(a,a)
+both = other(a,b)
+case pair = [z,neither]
+read by_a = compare(a,pair)
+read by_b = compare(b,pair)
+read by_z = compare(z,pair)
+read by_both = compare(both,pair)
+read which = [0,1]
+read unit = [1,1]
+case turned = [turn(a,z),turn(b,z),turn(both,z),z]
+read t_a = compare(a,turned)
+read t_b = compare(b,turned)
+read t_z = compare(z,turned)
+read pos = [0,1,0,1]
+read pos2 = [0,0,1,1]
+case moved = [turn(b,a),a]
+read m_a = compare(a,moved)
+read m_b = compare(b,moved)
+read changed = [1,0]
+prove force(unit,1,by_a,0)
+prove force(unit,1,by_b,0)
+prove force(unit,1,by_z,0)
+prove force(unit,1,by_both,0)
+refute covers([by_a,by_b,by_z,by_both],which)
+refute covers([t_a,t_b,t_z],pos)
+refute covers([t_a,t_b,t_z],pos2)
+prove covers([m_a,m_b],changed)

@@ -1,0 +1,87 @@
+# What each result rests on: the primitives, the invariant, and what was supplied
+
+Agent-written, 2026-12-24, after Billy asked how any of this is rooted in .obl logic and the
+theory. This is an audit, section by section, of `NEW-RESULTS.md`.
+
+## The ground used
+
+- **Primitives** (`20261222-repo-obelisk-obl-foundations/sources/spec/`):
+  - F1 items; F2 otherness: self-silence, symmetry, witnessed positivity (read as witnessed, Billy, 24 Dec);
+  - F3 query `q_a(x) = D(a,x)`; F4/F7 `other` (disagreement, fusion); F8 comparison B on profiles;
+  - F9 `change`; F13 profile = meaning, derivation = trace;
+  - F15 recovery (`covers`); F16 force; F18 turn; F19 crossing; F20 to F22 trace, trace as query, state.
+- **The invariant.**
+  - *The central invariant* (Foundations, section 17): the crossing `T_a T_x = T_{T_a x} T_a` (F19).
+  - *The boundary of reducibility*: "The user's proposal is that the boundary of reducibility is
+    the invariant" (`Otherness-Invariant/README.md`). The precise form there is K_g, the
+    differences that no response sees; the coset record by K_g is the unique optimal record.
+  - *The 18 invariants* (Foundations, "The 18 invariants"). Numbers 12 to 14 matter below:
+    - 12, causal integrity: "Preserve dependencies, actual occurrence and meaningful order";
+    - 13, identity continuity: "Equal behavior alone cannot merge distinct participants";
+    - 14, historical integrity: "A correction creates a new accountable occurrence".
+- **The language.** Native `.obl`: `model { port [..] compare = [[..]] }`, `other`, `change`,
+  `turn`, `compare`, `case`, `read`, `force`, `covers`.
+  - The obelisk-lang engine cannot be built here: its `obelisk-core` source is not in the collection.
+  - `rooted/obl_native.py` reads the profile dialect. On all 17 native programs in the collection
+    that carry the engine's own JSON output, it agrees with the engine on 111 of 111 `force` and
+    `covers` judgments (`rooted/validate_reader.py`, `.out`). It does not read `build`, `derive`,
+    `compose` or the graph-form banks.
+  - Earlier `.obl` files in this folder (`B16-decoder.obl`, `B16-parity.obl`) are table form,
+    read by `obl_mini.py`. Their tables were computed in Python, so they are not native.
+
+## Rooted natively: written in .obl from ports, compare, other and turn
+
+All of them hold under `rooted/obl_native.py` (`rooted/native.out`).
+
+| Result | Program | Rests on |
+|---|---|---|
+| B14 premise: three turns on a chain give a reading whose next value is free at each value, and is fixed by one earlier reading | `rooted/Quarter.obl` (4/4) | F2, F8, F18, F20, F15, F16 |
+| A positive pair and a silent actor need two earlier readings | `rooted/Sixth.obl` (4/4) | same |
+| Section 10, claim 2: the reading by x's old value is the turn's own coefficient, and reads 0 before the turn | `rooted/StepSeen.obl` (15/15) | F2 self-silence, F8, F18 |
+| Section 10, claim 3: a profile silent to all is indiscernible from neither, and no turn moves it; a profile with a positive partner is moved, and the move is seen | `rooted/Silent.obl` (8/8) | F2, F8, F18; boundary of reducibility (K_g of the comparison response is the radical) |
+| Section 11: the trace `turn(a,b)` has the profile of c, and no comparison tells the two apart, before or after a later turn | `rooted/Trace.obl` (6/6) | F2, F8, F13, F18 |
+| The central invariant: `T_a T_x = T_{T_a x} T_a` on every probe for a positive pair; the other order fails | `rooted/Crossing.obl` (14/14) | F18, F19 |
+
+What these show beyond the earlier Python checks:
+- **Reading I was already in the register.** Invariant 13 says equal behaviour cannot merge
+  distinct participants. Invariant 14 says a correction creates a new occurrence. F13 says
+  derivation is kept apart from meaning. The language already lets two values with one profile
+  be two cases (`Profiles.obl`, `case turned = [first, second]`, both with profile 11).
+  `Trace.obl` is the same pattern. So "a performed trace is a new item" is invariants 13 and 14
+  applied to F21's trace, not a new reading. I should have rooted it there in section 11.
+- **The crossing puts the trace to work.** The right side of the central invariant uses
+  `turn(a,x)`, the trace of performing a against x, as an actor. Continuation (section 11) is
+  the crossing read with invariant 13: the moved factor is a new participant.
+- **"A step adds a distinction" is the boundary of reducibility.**
+  - A difference in K_g changes no response, and the optimal record (the coset record) erases it.
+  - A step whose displacement lies in K_g is erased with it. That is section 10, claim 1, read
+    through `Otherness-Invariant`.
+  - For the comparison response, K is the radical (`Silent.obl`).
+
+## Rooted through the primitives, but checked in Python, not .obl
+
+| Section | Rests on | Supplied, not derived |
+|---|---|---|
+| 8b to 8d persistence, balance, connectedness | F15, F16, F18, F20 | step 5 read as "least turns" and "least window"; the 18 December algorithm is in a NOT-AUTHORITATIVE folder |
+| 9b unique least move | F15, F18 | a cost model (F12's C) counting turns |
+| 10 claim 1 | F21, F22 | none beyond F22's equivalence |
+| 11 stopped-world test | F2 (as witnessed), F13, F18, F21 | the comparison symmetries as a premise on what is performed (from WHY-A-STEP.md) |
+| Fork replays (9, FORK-LEDGER) | the Fork session's own definitions | the session's incidence and ring constructions are its own, replayed, not derived from F1 to F22 |
+
+## Not rooted in the primitives: mathematics built on top, with supplied structure
+
+| Section | What is supplied |
+|---|---|
+| 1, 2 (B16 decoder, parity law, collisions, digit law) | a moment record of stopping counts, a prime, bounds on lengths; the proofs are number theory on integer lists. Only "the record covers the list" is F15. |
+| 3, 4, 5 (B05 attainment, best count, the process) | a uniform random choice of actor: a measure. The F18 process is defined from turns, but the probabilities are not in the primitives. |
+| 7a to 7d (entropy) | amplitudes, real angles and a trace on a Hilbert space: the quantum reading that F8 itself marks "background knowledge, not yet source-checked" |
+| 7e to 7g (cylinder) | `MatchedCylinder` and the tick W = I + L/4 from `20261222-repo-obelisk-v6/engine` (`dynamics/divider.py`); an operator construction, not a primitive. Different from the cone's cylinder that Billy ruled out on 11 November ("No cylinder. No need for it", TC-037), as far as I can tell; same word only. |
+
+## What this changes
+
+- Sections 10 and 11 now have native programs, and their premises are named in the register:
+  - F2 and F18 for "a step adds a distinction";
+  - invariants 13 and 14 with F13 and F19 for continuation.
+- Sections 1 to 7 are mathematics on top of the frame. They use the F18 process and F15, but
+  each one supplies structure: a measure, a moment record, or amplitudes. They are not
+  consequences of the primitives, and the write-up should not be read as if they were.

@@ -1,0 +1,27 @@
+// Section 11, reading I. Performing a against b (positive) gives the trace t = turn(a,b), an item with
+// the profile of c (a + b = c here) and no port of its own. Every comparison gives t and c the same
+// answer: both compare positively with a and with b, silently with c and t. So no comparison tells
+// the trace from c (F13: derivation is not in the profile), and whatever positive comparison c takes
+// part in, t takes part in with the same answer. Turning the trace by a (a later step that needs t)
+// again gives answers that no comparison tells from turning c.
+model Trace {
+  port [a,b,c]
+  compare = [[0,1,1],[1,0,1],[1,1,0]]
+}
+t = turn(a,b)
+case pair = [t,c]
+read by_a = compare(a,pair)
+read by_b = compare(b,pair)
+read by_c = compare(c,pair)
+read by_t = compare(t,pair)
+read which = [0,1]
+read unit = [1,1]
+case after = [turn(a,t),turn(a,c)]
+read after_b = compare(b,after)
+read after_c = compare(c,after)
+prove force(unit,1,by_a,1)
+prove force(unit,1,by_b,1)
+prove force(unit,1,by_c,0)
+prove force(unit,1,by_t,0)
+refute covers([by_a,by_b,by_c,by_t],which)
+refute covers([after_b,after_c],which)
