@@ -1476,6 +1476,114 @@ theorem one_leaves (u v : Int) :
     2 * link g = -(size g) ∧ size g = 4*(u*u+v*v) := by
   constructor <;> simp [asked, cut3, paid, link, size] <;> grind
 
+/-! ## 26. Many partners at once -/
+
+/-- A group's number `p + qE`, with E² = -1. -/
+abbrev Num := Int × Int
+def nmul (z w : Num) : Num := (z.1*w.1 - z.2*w.2, z.1*w.2 + z.2*w.1)
+def nbar (z : Num) : Num := (z.1, -z.2)
+def nsize (z : Num) : Int := z.1*z.1 + z.2*z.2
+/-- The amount of a case in which the group's count is k. The count adds the hand (+1 or -1) of every
+member that says yes. Each count turns the number by one quarter. -/
+def amt (z : Num) (k : Int) : Int :=
+  if k % 4 = 0 then z.1 else if k % 4 = 1 then z.2 else if k % 4 = 2 then -z.1 else -z.2
+
+theorem amt_two (z : Num) (k : Int) : amt z (k+2) = - amt z k := by
+  have h : k % 4 = 0 ∨ k % 4 = 1 ∨ k % 4 = 2 ∨ k % 4 = 3 := by omega
+  rcases h with h | h | h | h
+  · simp [amt, h, show (k+2) % 4 = 2 by omega]
+  · simp [amt, h, show (k+2) % 4 = 3 by omega]
+  · simp [amt, h, show (k+2) % 4 = 0 by omega]
+  · simp [amt, h, show (k+2) % 4 = 1 by omega]
+theorem amt_back (z : Num) (k : Int) : amt z (k-1) = - amt z (k+1) := by
+  have := amt_two z (k-1); rw [show k-1+2 = k+1 by omega] at this; omega
+
+theorem amt_mul (z w : Num) (k l : Int) :
+    amt z k * amt w l - amt z (k+1) * amt w (l+1) = amt (nmul z w) (k+l) := by
+  have hk : k % 4 = 0 ∨ k % 4 = 1 ∨ k % 4 = 2 ∨ k % 4 = 3 := by omega
+  have hl : l % 4 = 0 ∨ l % 4 = 1 ∨ l % 4 = 2 ∨ l % 4 = 3 := by omega
+  rcases hk with h | h | h | h <;> rcases hl with g | g | g | g <;>
+    simp [amt, nmul, h, g, Int.add_emod] <;> grind
+theorem amt_bar (z w : Num) (k l : Int) :
+    amt z k * amt w l + amt z (k+1) * amt w (l+1) = amt (nmul z (nbar w)) (k-l) := by
+  have hk : k % 4 = 0 ∨ k % 4 = 1 ∨ k % 4 = 2 ∨ k % 4 = 3 := by omega
+  have hl : l % 4 = 0 ∨ l % 4 = 1 ∨ l % 4 = 2 ∨ l % 4 = 3 := by omega
+  rcases hk with h | h | h | h <;> rcases hl with g | g | g | g <;>
+    simp [amt, nmul, nbar, h, g, Int.add_emod, Int.sub_emod] <;> grind
+
+def bit (b : Bool) : Int := if b then 1 else 0
+/-- **Inside a group the meeting question is forced.** Two members with hands g, h; k counts the rest. -/
+theorem forced_inside (z : Num) (k g h : Int) (hg : g = 1 ∨ g = -1) (hh : h = 1 ∨ h = -1) :
+    let f : Two := fun a b => amt z (k + g * bit a + h * bit b)
+    Y f = fun a b => -(g*h) * f a b := by
+  intro f; funext a b
+  have p := amt_two z k; have m := amt_back z k
+  have m2 := amt_two z (k-2); rw [show k-2+2 = k by omega] at m2
+  have e1 : amt z (k + -1 + -1) = amt z (k-2) := by congr 1; omega
+  have e2 : amt z (k + -1) = amt z (k-1) := by congr 1
+  have e3 : amt z (k + 1 + 1) = amt z (k+2) := by congr 1; omega
+  have e4 : amt z (k + -1 + 1) = amt z k := by congr 1; omega
+  have e5 : amt z (k + 1 + -1) = amt z k := by congr 1; omega
+  rcases hg with r | r <;> rcases hh with t | t <;> subst r <;> subst t <;>
+    cases a <;> cases b <;>
+    simp only [f, Y, E1, E2, X1, X2, Z1, Z2, bit, Bool.not_true, Bool.not_false, Bool.false_eq_true,
+      ite_false, ite_true, Int.mul_one, Int.mul_zero, Int.add_zero, Int.neg_mul, Int.one_mul,
+      Int.neg_neg, Int.neg_zero, e1, e2, e3, e4, e5] <;> omega
+
+/-- **Two groups meet, and become one group.** One member of each asks the meeting question. k and l count
+the other members, so the groups can have any size. One reply gives one hand, and the numbers multiply. -/
+theorem groups_join (z w : Num) (k l : Int) (a b : Bool) :
+    askY (-1) (fun a b => amt z (k + bit a) * amt w (l + bit b)) a b =
+      amt (nmul z w) ((k + bit a) + (l + bit b)) := by
+  rw [← amt_mul]
+  have p := amt_back z (k+1); have q := amt_back w (l+1)
+  rw [show k+1-1 = k by omega] at p; rw [show l+1-1 = l by omega] at q
+  cases a <;> cases b <;> simp [askY, Y, E1, E2, X1, X2, Z1, Z2, bit, p, q] <;> grind
+/-- The other reply: the second group comes in with its hands turned over. -/
+theorem groups_join_over (z w : Num) (k l : Int) (a b : Bool) :
+    askY 1 (fun a b => amt z (k + bit a) * amt w (l + bit b)) a b =
+      amt (nmul z (nbar w)) ((k + bit a) - (l + bit b)) := by
+  rw [← amt_bar]
+  have p := amt_back z (k+1); have q := amt_back w (l+1)
+  rw [show k+1-1 = k by omega] at p; rw [show l+1-1 = l by omega] at q
+  cases a <;> cases b <;> simp [askY, Y, E1, E2, X1, X2, Z1, Z2, bit, p, q] <;> grind
+
+/-- **A member leaves.** It asks itself along w, and the rest stay one group. The number divides. -/
+theorem member_leaves (z w : Num) (k : Int) :
+    w.1 * amt z k + w.2 * amt z (k+1) = amt (nmul z (nbar w)) k := by
+  have hk : k % 4 = 0 ∨ k % 4 = 1 ∨ k % 4 = 2 ∨ k % 4 = 3 := by omega
+  rcases hk with h | h | h | h <;> simp [amt, nmul, nbar, h, Int.add_emod] <;> grind
+/-- **Nothing is lost.** Put what left and what stayed together again, and it is the same number. -/
+theorem number_kept (z w : Num) : nmul (nmul z (nbar w)) w = (nsize w * z.1, nsize w * z.2) := by
+  simp [nmul, nbar, nsize]; constructor <;> grind
+/-- The two replies of a joining have the same weight, and so do the two replies of a leaving. -/
+theorem always_balanced (z w : Num) : nsize (nmul z w) = nsize z * nsize w ∧
+    nsize (nmul z (nbar w)) = nsize z * nsize w ∧
+    nsize (nmul z (nbar (-w.2, w.1))) = nsize (nmul z (nbar w)) := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [nmul, nbar, nsize] <;> grind
+/-- The order in which groups join does not matter. -/
+theorem joining_order (z w v : Num) : nmul z w = nmul w z ∧ nmul (nmul z w) v = nmul z (nmul w v) := by
+  constructor <;> simp [nmul] <;> constructor <;> grind
+/-- **Any member's turn is the whole group's turn.** -/
+theorem one_turn (z : Num) (k : Int) (a : Bool) :
+    (if a then amt z k else -(amt z (k+1))) = -(amt z (k + bit a + 1)) := by
+  cases a
+  · simp [bit]
+  · have := amt_two z k; simp [bit, show k+1+1 = k+2 by omega, this]
+
+/-- **Order is local.** Meeting questions never disturb each other, even at a shared side. A side's own
+question disturbs only the meetings of that side. -/
+theorem order_is_local (f : Three) :
+    E1' (E2' (E2' (E3' f))) = E2' (E3' (E1' (E2' f))) ∧
+    A1 (E2' (E3' f)) = E2' (E3' (A1 f)) ∧ A2 (E2' (E3' f)) = E2' (E3' (A2 f)) ∧
+    A1 (E1' (E2' f)) = (fun a b c => -(E1' (E2' (A1 f)) a b c)) ∧
+    A2 (E1' (E2' f)) = (fun a b c => -(E1' (E2' (A2 f)) a b c)) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> funext a b c <;> cases a <;> cases b <;> cases c <;>
+    simp [A1, A2, E1', E2', E3']
+/-- A side alone is a group of one: its two amounts are the two parts of its number. -/
+theorem alone_is_a_group (z : Num) (a : Bool) : amt z (bit a) = if a then z.2 else z.1 := by
+  cases a <;> simp [amt, bit]
+
 end Obl
 
 #print axioms Obl.Query.deterministic
@@ -1616,3 +1724,17 @@ end Obl
 #print axioms Obl.along_the_lean
 #print axioms Obl.a_third_joins
 #print axioms Obl.one_leaves
+#print axioms Obl.amt_two
+#print axioms Obl.amt_back
+#print axioms Obl.amt_mul
+#print axioms Obl.amt_bar
+#print axioms Obl.forced_inside
+#print axioms Obl.groups_join
+#print axioms Obl.groups_join_over
+#print axioms Obl.member_leaves
+#print axioms Obl.number_kept
+#print axioms Obl.always_balanced
+#print axioms Obl.joining_order
+#print axioms Obl.one_turn
+#print axioms Obl.order_is_local
+#print axioms Obl.alone_is_a_group

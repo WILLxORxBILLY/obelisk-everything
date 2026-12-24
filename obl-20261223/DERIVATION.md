@@ -515,9 +515,54 @@ This corrects a stronger claim at the end of step 26. The state does not always 
 
 So the agreed unit is a group that others can join and leave by their own questions. The plain port of step 22 is not like that: one wire that asks Z ends it for all.
 
-## 28. It closes
+## 28. Many partners at once
 
-Start: two things are other. Step 5: that means their order matters. Step 7: that means they are at right angles. Step 12: for a given set of steps, order is the only choice, and it exists exactly where two steps are other. Step 16: entropy is how far a state is other to its own copy. Step 20: the four charges it makes are the four ways two sides can be joined. Step 23: `other` is also how two links make a third. Step 25: the sign of a square is a thing's `change` with itself, and what a side has open is its lean along the axis that only a meeting has. Step 26: one frame serves all states up to four wires, and `change` is what ends it. Step 27: an own question and the meeting question are other, and each opens the other. It is one relation all the way.
+Now there is any number of sides. Each step is one of the two kinds of step 27: a side asks itself, or two sides ask the meeting question. This step gives one law for all of it.
+
+**Groups.** Call two sides joined if their meeting question is forced. If 1 is joined to 2, and 2 to 3, then 1 is joined to 3. So the sides fall into groups. A side alone is a group of one.
+
+**A group has one number.** It is `p + qE`, with `E² = -1`: the number of step 7. A side alone has it too: p and q are the amounts of its two answers. [`alone_is_a_group`]
+
+- Each member has a hand, `+` or `-`: which way round it holds the unit.
+- To read the amount of a case, add the hands of the members that say yes. Turn the number by that many quarters. Take the first part.
+- The turn of any one member is the turn of the whole group. [`one_turn`]
+
+**So a group of any size has the same kind of state as one side.** Many joined expressions are one expression at the next port. Nothing in the law asks how many are inside.
+
+**The law.** z and w are the numbers of two groups. `w̄` is `p - qE`.
+
+| Step | What happens | Number |
+|---|---|---|
+| Two groups meet, one reply | they become one group | `z·w` [`groups_join`] |
+| Two groups meet, the other reply | the same, with the hands of the second turned over | `z·w̄` [`groups_join_over`] |
+| Two of the same group meet | nothing: it is forced, so it is no step | z [`forced_inside`] |
+| A member asks itself, along w | it leaves with w, and the rest stay one group | `z·w̄` [`member_leaves`] |
+
+**Meeting multiplies. Leaving divides.** A number `p + qE` has a size and an angle. So angles add when groups meet, and subtract when a member leaves. For the other reply, turn the second group over, or turn the leaver's angle by a quarter.
+
+**Nothing is lost.** Put together what left and what stayed, and it is the same number, up to size. [`number_kept`]
+
+**Every real step is one whole bit.** When two groups meet, the two replies have equal weight. When a member leaves a group of two or more, the two replies have equal weight. [`always_balanced`] The number never tips a reply. Only a side alone has a lean of its own.
+
+**The number is held by all and by none.** In a group of two or more, each member alone is exactly balanced. The number shows only in all the replies together: each one that leaves takes its angle off, and the last one alone leans by what is left.
+
+**Order is local.**
+
+- Meeting questions never disturb each other, even when they share a side. The order in which groups join does not change the number. [`joining_order`]
+- A side's own question does not disturb the meetings of others.
+- A side's own question and its own meetings are other. There order matters. [`order_is_local`]
+
+**So the only order there is, is each side's own order between asking itself and meeting.** Steps with no side in common have no before and after. There is no common clock, because there is nothing for one to order.
+
+**How a group moves with no one directing it.** Each side makes its own steps, in its own order. Each step reads only the numbers of the groups it touches. Everything else stands still. The whole state is one number for each group and one hand for each side. The full table for n sides has `2ⁿ` amounts, and it is not needed.
+
+That is the Markovian state of the whole, written short. (`group_checks.py` walks 840 random steps with 2 to 6 sides, and keeps the full table beside the short record. They agree after every step.)
+
+**How far this goes.** The law covers the two kinds of question of step 27. From any start, once every side has asked itself one time, every side is a group of one, and the law holds from then on. Other joint questions, such as `X₁X₂` alone, and the port of step 22, can lead outside it.
+
+## 29. It closes
+
+Start: two things are other. Step 5: that means their order matters. Step 7: that means they are at right angles. Step 12: for a given set of steps, order is the only choice, and it exists exactly where two steps are other. Step 16: entropy is how far a state is other to its own copy. Step 20: the four charges it makes are the four ways two sides can be joined. Step 23: `other` is also how two links make a third. Step 25: the sign of a square is a thing's `change` with itself, and what a side has open is its lean along the axis that only a meeting has. Step 26: one frame serves all states up to four wires, and `change` is what ends it. Step 27: an own question and the meeting question are other, and each opens the other. Step 28: joined sides act as one side, and the only order is each side's own. It is one relation all the way.
 
 | | Forced | Balanced |
 |---|---|---|
@@ -542,6 +587,8 @@ In short:
 8. The whole is always on the surface. What a side has open is its lean along the third axis.
 9. One frame can serve all states up to four wires, and no more.
 10. A state is the question it forces. Asking itself cuts the link and opens the meeting. The meeting makes the link and opens the self.
+11. Joined expressions are one expression. Meeting multiplies, leaving divides, and nothing is lost.
+12. The only order is each side's own.
 
 ## What is put in, and not derived
 
@@ -557,7 +604,7 @@ In short:
 - A proof that 10, 11, 13 and 17 axes are the most for 5 to 8 wires. They are the most found.
 - The mixed-axes part of step 26, in Lean.
 - The proof that the true pair share is the least that side 3 can leave.
-- The beat of step 27 with more than one partner at once, as one law.
+- The law of step 28 with the other joint questions and the plain port added.
 - Whether the amounts in the table of step 23 are the least that will do.
 - A full sharing law for four or more sides. Step 21 gives the total for any number, and the exact split for three.
 - More than one pair of charges on one side, except where a theorem says any size (steps 6 and 12).
