@@ -8,6 +8,7 @@ with supplements in `05-`, `08-`, `09-`, `10-sprint30*` of the same zip and `11-
 `14-sprint30*` of the two later zips under `20261222-codex-recovery-additions`.
 
 - `NEW-RESULTS.md`: what was added here. Start with this file.
+- `FORK-LEDGER.md`: the Fork session, every result, with `fork_replay.py` and `fork_bridges.py`.
 - `LEDGER.md`: all 62 results of the session, each as record, query, control, status.
 - `B16-decoder.obl`: the finished B16 step in table-form .obl.
 - `connectedness.py`: connectedness from the minimality step applied to resolving the collision.

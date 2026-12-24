@@ -1,0 +1,33 @@
+== F01 incidence: y.(M^T x) = (My).x, and the meaning of the four spaces
+ 200 random binary incidence matrices: True
+== F01 signed loop: U V U V = (-1)^beta(u,v) I for the signed involutions on one pair
+ all 16 pairs: law holds True; +I 10, -I 6 (record: ten +I and six -I)
+== F01 holonomy: beta(T_a u, v) = beta(u,v) + beta(a,u) beta(a,v);  beta(T_a u, T_a v) = beta(u,v)
+ GF(2)^2, every a, u, v: True
+ GF(2)^4, every a, u, v: True
+ GF(2)^6, every a, u, v: True
+== F01 transfer: A gives B exactly K(A) minus K(B); four questions, three states each
+ ordered profile pairs 6561 (record 6,561); mutually productive 2384 (record 2,384); formula 9^4 - 2*7^4 + 5^4 = 2384
+== F01 ring: H_(y,x) = (-1)^(y . M^T x), D = 2^(-n/2) H, M = vertex-edge incidence of an n-ring
+ n=2: D*D = I+G True; D D* = I+G True; DG = D True; GD = D True; D^2 = T(I+G): one direction True, the other True
+ n=3: D*D = I+G True; D D* = I+G True; DG = D True; GD = D True; D^2 = T(I+G): one direction False, the other True
+ n=4: D*D = I+G True; D D* = I+G True; DG = D True; GD = D True; D^2 = T(I+G): one direction False, the other True
+ n=5: D*D = I+G True; D D* = I+G True; DG = D True; GD = D True; D^2 = T(I+G): one direction False, the other True
+ n=6: D*D = I+G True; D D* = I+G True; DG = D True; GD = D True; D^2 = T(I+G): one direction False, the other True
+== F05 cubic: abc has every pairwise test zero at 0 and a triple effect
+ D_aD_b f = c everywhere: True; D_aD_bD_c f = 1: True; all pairwise tests zero at 000: True
+== F05 rectangles: partial 3x3 tables (0, 1 or missing); every complete rectangle has even parity, yet no r_i + c_j fits
+ tables 19683 (record 19,683); pass every available rectangle but no global fit: 192 (record 192)
+== F05 invisible variations K_f: translates agree iff x + y in K_f; turn T_a descends iff a in K_f or K_f-perp
+ 400 random functions on GF(2)^4: descent law True; memory = |V/K_f| classes True
+== F07 rim thresholds: alpha = 2 arcsin(1/8); winding w needs n alpha >= 2 pi w
+ alpha = 0.250656; least n for w = 1: 26 (record: 1-25 impossible); least n for w = 2: 51 (record: 51+ multiple)
+ Bloch entropy H2((1+r)/2): center 1.0, halfway 0.811, rim 0 (record 1, .811, 0)
+== F09 visible mark: W = [[1-p,p],[p,1-p]], m = 1-2p:  I - W^2 = (1-m^2)/2 [[1,-1],[-1,1]]
+ 21 values of p: True
+== F10 256 Boolean functions of three fair inputs
+ balanced 70 (record 70); balanced and uncorrelated with each input 8 (record 18 'individual + pairwise'?); also uncorrelated with each pair XOR 2; affine (one nonzero Walsh value) 16 (record 16)
+== F11 selector law E(s,w) = k - min(k, w, floor((s+w)/m)); example k = 8, m = 8, w = 4
+ worst remaining entropy by budget s: [(0, 8), (4, 7), (8, 7), (12, 6), (16, 6), (20, 5), (24, 5), (28, 4), (32, 4), (36, 4), (40, 4)]
+ at s = w(m-1): E = k - w for every m >= 2, 1 <= w <= k (k <= 8, m <= 9): True
+ consistent with Beal B09 (cost m-1 per exposed independent selector): exposing w decisions with w record bits costs w(m-1)

@@ -1,0 +1,27 @@
+== Bridge 1. Rigidity: Fork F11 (an optimum exposes a fixed subset of decisions) = Beal B09 (cost l(m-1) for a
+   rank-r parity record on l blocks; equality iff the record spans a coordinate subspace)
+ 283566 parity records on up to 6 blocks: least cost (l = r) exactly when the record is a coordinate subspace: True
+ so Fork's rigidity (fixed subset of original decisions) is Beal's equality case; Fork's law at s = w(m-1)
+ (E = k - w) is Beal's cost w(m-1) for w exposed selectors.
+
+== Bridge 2. The quarter turn: Fork F10 (H(Y|R) = 1 iff (JT)^2 = -I) and Beal B14 (the reading 0011)
+ Section 8d: 0011 is the only reading meeting F16 fibre by fibre and resolved by one added reading; section 7b:
+ its one-step angle is exactly 90 degrees (U = 1). So the Beal pattern and the Fork operator are one quarter turn.
+
+== Bridge 3. Fork F07 (any balanced joint law is a mixture of reversible pairings; deterministic wiring iff the
+   pairing is unique) and section 7g (erasure of a tick = spread over the hidden pairing)
+ n = 52, two complete pairings mixed 0.5:0.5: uniform marginals True; erased = spread over the pairing (50 directions) error 3.3e-16; with one pairing (lam = 1) nothing is erased: True
+ n = 52, two complete pairings mixed 0.3:0.7: uniform marginals True; erased = spread over the pairing (50 directions) error 5.6e-16; with one pairing (lam = 1) nothing is erased: True
+ n = 12, two complete pairings mixed 0.25:0.75: uniform marginals True; erased = spread over the pairing (50 directions) error 6.7e-16; with one pairing (lam = 1) nothing is erased: True
+ so 'forced joint interaction' (Fork: unique pairing) is exactly 'zero erasure' (7g), and maximal marginal
+ entropy is compatible with both.
+
+== Bridge 4. Fork F05 (minimal memory of a result = V / K_f) and Beal B14 / section 8d (least window)
+ For the B14 register T(a, b) = (b, 1 + a) and the reading b: the predictive record has the 4 states of V / K_f
+ distinct futures of the reading from the 4 register states: 4 (no two states share a future: K_f = 0)
+
+== P vs NP status (what the joined records say, nothing more)
+ - Fork F0069 and the entropy-chain note: a polynomial-time general force judgment would decide SAT; P = NP iff some
+   prefix of polynomially clocked tests leaves zero worst-case pair entropy. A characterization, not a separation.
+ - Fork F11 / Beal B09: in the declared independent-selector model the cost and entropy laws are exact and
+   unconditional; transferring them to arbitrary circuits needs a lower bound the records do not have.

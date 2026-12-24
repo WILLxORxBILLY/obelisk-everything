@@ -770,6 +770,48 @@ connectedness) are consequences. The identification of step 5 with "least turns"
 "least window" is my reading of the 18 December statement, which is in the folder marked
 not authoritative.
 
+## 9. The Fork session, and its 9:57 AM request picked up
+
+Ledger: `FORK-LEDGER.md`. Replays: `fork_replay.py`. Bridges: `fork_bridges.py`.
+
+Fork (T04) is the foundation Beal built on: its 12:19 AM report sets force inside the
+architecture, its 6:48 AM report is where the frame 1 = d^2 + V + U and the compression
+defect D = L*L appear, and its 7:29 AM report has the operator quarter turn and the
+selector law. It ends at 9:57 AM with a request that has no visible answer: read the other
+threads (Beal among them) and find the bridges, using the Obelisk algorithm.
+
+**Replayed exactly** (definitions complete in the record): the incidence identity; the ring
+matrices D*D = I + G, DG = GD = D, D^2 = T(I + G) for n = 2 to 6; the signed loop (ten +I,
+six -I); the holonomy law for every turn in dimensions 2, 4, 6; the transfer counts 6,561 and
+2,384; the 192 of 19,683 rectangle tables; the descent law for invisible variations; the
+cubic higher-order effect; the rim thresholds 26 and 51; the visible-mark identity; the
+selector law's example; 70 balanced and 16 affine functions.
+
+**The bridges (checked here):**
+
+1. **Rigidity is one statement.** Fork F11: at s = w(m-1) every optimum exposes a fixed
+   subset of the original decisions. Beal B09: a rank-r parity record on l blocks costs
+   l(m-1), least exactly when l = r. These are the same condition: least cost holds exactly
+   when the record is a coordinate subspace (checked on all 283,566 records of up to three
+   rows on up to six blocks). Fork's E = k - w at s = w(m-1) is Beal's cost w(m-1).
+2. **The quarter turn is one object.** Fork F10's operator condition (JT)^2 = -I and Beal
+   B14's reading 0011 coincide: 0011 has a one-step angle of exactly 90 degrees (7b), and
+   it is the reading that F16 and the minimality step force (8d).
+3. **Forced interaction is zero erasure.** Fork F07: a balanced joint law is a mixture of
+   reversible pairings, and the wiring is deterministic iff the pairing is unique. Section
+   7g: what a tick erases is the spread over the hidden pairing. So "unique pairing" and
+   "nothing erased" are the same condition, and both are compatible with maximal marginal
+   entropy (checked: n = 52 and 12, error below 1e-15).
+4. **Minimal memory is the predictive record.** Fork F05's V / K_f and the B14 register:
+   the four register states have four distinct futures (K_f = 0), the 4 states of 8d.
+
+**P vs NP (what the joined records say, nothing more).** A polynomial-time general force
+judgment would decide SAT (Fork F0069), and P = NP iff some prefix of polynomially clocked
+tests leaves zero worst-case pair entropy (the entropy-chain note): a characterization.
+In the declared independent-selector model the cost and entropy laws are exact and
+unconditional (Fork F11, Beal B09); carrying them to arbitrary circuits needs a lower
+bound that neither record has. No separation is claimed.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
