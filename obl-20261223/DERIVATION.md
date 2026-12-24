@@ -435,11 +435,49 @@ The shares add up to the gap in both rows, and none is below zero. [`shared_out`
 | 3 | 5 | 3 squares |
 | 4 | 9 | 7 squares |
 
-Each time, the squares of the leans add up exactly to t². (Two wires: `sphere`. Three wires: [`five_axes`]. Four wires, and the counts: `third_axis_checks.py`, exact.) So "the third axis" is what one partner wire gives. More partners give more ways to be linked, and the gap is always their squares added up.
+Each time, the squares of the leans add up exactly to t². (Two wires: `sphere`. Three wires: [`five_axes`]. Four wires, and the counts: `third_axis_checks.py`, exact.) So "the third axis" is what one partner wire gives. More partners give more axes, and up to four wires the gap is their squares added up. Step 26 shows that this stops there.
 
-## 26. It closes
+## 26. Where the sphere stops
 
-Start: two things are other. Step 5: that means their order matters. Step 7: that means they are at right angles. Step 12: for a given set of steps, order is the only choice, and it exists exactly where two steps are other. Step 16: entropy is how far a state is other to its own copy. Step 20: the four charges it makes are the four ways two sides can be joined. Step 23: `other` is also how two links make a third. Step 25: the sign of a square is a thing's `change` with itself, and what a side has open is its lean along the axis that only a meeting has. It is one relation all the way.
+Call a set of questions that are all other to each other, with X and Z among them, a **frame**. A frame is **full** if the squares of its leans add up to t² for every state. One to four wires have a full frame. **Five wires or more have none.** `change` is the reason.
+
+**What a full frame needs.** Every axis swaps some of the wires. Take a state with only two cases, in equal amounts: side 1 says no in one and yes in the other, and the partners differ by a pattern s.
+
+- X, Z and the other axes can lean on it only if their swap takes one case to the other. So the only axis that sees this state is one with the swap pattern s.
+- So a full frame needs an axis for every pattern s on the partner wires. With n wires that is `2ⁿ⁻¹` axes, and Z.
+
+**What `change` allows.** The axes are questions, so each has zero `change` with itself. Add several together, and the `change` of the sum is one for each pair that is other. [`own_add`]
+
+Suppose the swaps of the added axes cancel. Then only marks are left, and marks alone pay no `change`. [`marks_pay_nothing`] So the number of pairs must be even.
+
+- Take X and five more axes, with swaps that cancel. Six questions have 15 pairs. 15 is odd. **So six such axes cannot be.** [`six_cannot`]
+- With four partner wires there are such patterns: swap wire 1, wire 2, wire 3, wire 4, and all four. They cancel.
+- More partner wires still have those five patterns.
+- With one, two or three partner wires, the sets of patterns that cancel have 3, 4 or 7 members. With X that is 4, 5 or 8 questions: 6, 10 or 28 pairs. All are even, so nothing stops it, and step 25 has the frames.
+
+So the full frame ends at exactly four wires. (`stop_checks.py` solves the conditions for 1 to 8 wires and agrees.)
+
+**Mixed axes do not help.** The proof above is for axes that are charges. An axis can also be a mix of charges with amounts. Let `N = 2ⁿ⁻¹` be the number of cases of the partners. A full frame then gives `N - 1` quarter turns on the partners, all other to each other. Multiply them in every way. Half of the products, `2ᴺ⁻²`, must be independent of each other, and there is room for only `N²`.
+
+| Wires | N | `2ᴺ⁻²` | `N²` | |
+|---|---|---|---|---|
+| 4 | 8 | 64 | 64 | fits exactly |
+| 5 | 16 | 16,384 | 256 | impossible |
+
+(This part is an argument on paper, not in Lean. The result is known in mathematics as Hurwitz's theorem: sizes multiply only in 1, 2, 4 and 8 dimensions.)
+
+**What stops, and what does not.**
+
+- The number of axes does not stop. The most found for 5, 6, 7 and 8 wires is 10, 11, 13 and 17. A full frame would need 17, 33, 65 and 129.
+- Links do not stop. One side can be linked with any number of others, and its gap is still the sum of its squared links (step 21).
+- For any one state, one third axis is always enough, with any number of others. [`one_axis_per_state`] Two answers can use up only one quarter turn's worth of partner.
+- What stops is **one frame for all states**. From five wires on, whatever frame is held, some state has an open part that the frame misses. If the axes are charges, some state is not seen by the frame at all. With five wires and the ten axes found, seven patterns are unseen.
+
+So past four wires no fixed set of mutually other questions is enough. The right question depends on the present state. I read that as step 12 again: the next step is read from the state, and not from a list made before.
+
+## 27. It closes
+
+Start: two things are other. Step 5: that means their order matters. Step 7: that means they are at right angles. Step 12: for a given set of steps, order is the only choice, and it exists exactly where two steps are other. Step 16: entropy is how far a state is other to its own copy. Step 20: the four charges it makes are the four ways two sides can be joined. Step 23: `other` is also how two links make a third. Step 25: the sign of a square is a thing's `change` with itself, and what a side has open is its lean along the axis that only a meeting has. Step 26: one frame serves all states up to four wires, and `change` is what ends it. It is one relation all the way.
 
 | | Forced | Balanced |
 |---|---|---|
@@ -462,6 +500,7 @@ In short:
 6. A meeting can force what neither side holds. A forced answer crosses as a message, and a free one becomes a link.
 7. Links compose by `other`.
 8. The whole is always on the surface. What a side has open is its lean along the third axis.
+9. One frame can serve all states up to four wires. Past that, the state must say which question to ask.
 
 ## What is put in, and not derived
 
@@ -474,7 +513,8 @@ In short:
 
 ## Not done here
 
-- Whether the count of axes in step 25 has a pattern past four wires.
+- A proof that 10, 11, 13 and 17 axes are the most for 5 to 8 wires. They are the most found.
+- The mixed-axes part of step 26, in Lean.
 - The proof that the true pair share is the least that side 3 can leave.
 - Whether the amounts in the table of step 23 are the least that will do.
 - A full sharing law for four or more sides. Step 21 gives the total for any number, and the exact split for three.

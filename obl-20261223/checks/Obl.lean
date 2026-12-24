@@ -1319,6 +1319,68 @@ theorem five_axes (f : Three) : sum3 id f * sum3 id f = sum3 A1 f * sum3 A1 f + 
     Bool.false_eq_true, ite_false, ite_true]
   grind
 
+/-! ## 24. Where the sphere stops -/
+
+/-- A charge on many wires: a swap and a mark on each. -/
+abbrev Many := Nat → C
+def padd (u v : Many) : Many := fun i => plus (u i) (v i)
+/-- `change` of a charge with itself, over n wires. False: it squares to +1, so it is a question. -/
+def own : Nat → Many → Bool
+  | 0, _ => false
+  | n+1, u => own n u ^^ left (u n) (u n)
+def BB : Nat → Many → Many → Bool
+  | 0, _, _ => false
+  | n+1, u, v => BB n u v ^^ B (u n) (v n)
+
+/-- The `change` of a sum is the two changes, and one more exactly when the two are other. -/
+theorem own_add : ∀ n u v, own n (padd u v) = (own n u ^^ own n v ^^ BB n u v)
+  | 0, _, _ => rfl
+  | n+1, u, v => by
+    simp only [own, BB, own_add n u v, padd]
+    generalize own n u = a; generalize own n v = b; generalize BB n u v = c
+    obtain ⟨p, q⟩ := u n; obtain ⟨r, t⟩ := v n
+    revert a b c p q r t; decide
+theorem BB_add : ∀ n u v w, BB n (padd u v) w = (BB n u w ^^ BB n v w)
+  | 0, _, _, _ => rfl
+  | n+1, u, v, w => by
+    simp only [BB, BB_add n u v w, padd]
+    generalize BB n u w = a; generalize BB n v w = b
+    obtain ⟨p, q⟩ := u n; obtain ⟨r, t⟩ := v n; obtain ⟨x, y⟩ := w n
+    revert a b p q r t x y; decide
+/-- Marks alone pay no `change`. -/
+theorem marks_pay_nothing : ∀ n u, (∀ i, i < n → (u i).1 = false) → own n u = false
+  | 0, _, _ => rfl
+  | n+1, u, h => by
+    simp only [own, marks_pay_nothing n u (fun i k => h i (by omega)), left, h n (by omega)]
+    simp
+
+/-- **Six cannot.** On any number of wires, six questions that are all other to each other cannot have
+swaps that add up to nothing. The six pay one `change` for each of their 15 pairs. 15 is odd, and marks
+alone pay none. -/
+theorem six_cannot (n : Nat) (a b c d e f : Many)
+    (qa : own n a = false) (qb : own n b = false) (qc : own n c = false)
+    (qd : own n d = false) (qe : own n e = false) (qf : own n f = false)
+    (ab : BB n a b = true) (ac : BB n a c = true) (ad : BB n a d = true) (ae : BB n a e = true)
+    (af : BB n a f = true) (bc : BB n b c = true) (bd : BB n b d = true) (be : BB n b e = true)
+    (bf : BB n b f = true) (cd : BB n c d = true) (ce : BB n c e = true) (cf : BB n c f = true)
+    (de : BB n d e = true) (df : BB n d f = true) (ef : BB n e f = true)
+    (none : ∀ i, i < n → (padd (padd (padd (padd (padd a b) c) d) e) f i).1 = false) : False := by
+  have h := marks_pay_nothing n _ none
+  simp [own_add, BB_add, qa, qb, qc, qd, qe, qf, ab, ac, ad, ae, af, bc, bd, be, bf, cd, ce, cf, de, df, ef] at h
+
+/-- `a` and `b` are the amounts of side 1's two answers. The quarter turn in their plane sends `b` to
+`(b·b)a - (a·b)b`, up to size. This is the lean on it. -/
+def overAll (p q : Int) : List (Int × Int) → Int | [] => 0 | (a, b) :: L => a*(p*a - q*b) + overAll p q L
+/-- **For one state, one third axis is always enough,** with any number of others: the lean on it is the
+whole gap. -/
+theorem one_axis_per_state (L : List (Int × Int)) :
+    overAll (S11 L) (S01 L) L = S00 L * S11 L - S01 L * S01 L := by
+  have key : ∀ p q L, overAll p q L = p * S00 L - q * S01 L := by
+    intro p q L
+    induction L with
+    | nil => simp [overAll, S00, S01]
+    | cons x L ih => obtain ⟨a, b⟩ := x; simp only [overAll, S00, S01, ih]; grind
+  rw [key]; grind
 end Obl
 
 #print axioms Obl.Query.deterministic
@@ -1444,3 +1506,8 @@ end Obl
 #print axioms Obl.shares_settled
 #print axioms Obl.paid_has_no_pair
 #print axioms Obl.five_axes
+#print axioms Obl.own_add
+#print axioms Obl.BB_add
+#print axioms Obl.marks_pay_nothing
+#print axioms Obl.six_cannot
+#print axioms Obl.one_axis_per_state
