@@ -678,6 +678,52 @@ four conditions are native to the frame, but they are still choices: "least turn
 selection principle, and "balanced" excludes the cheaper biased motion 001. Whether the start
 forces those two is the next layer of the same question.
 
+### 8c. Balance derived; least turns is the algorithm's minimality step (`least_and_balance.py`)
+
+**Balance from F16.** In 8b "not forced" was the weak, global form: the record "this
+reading" does not cover the query "next reading" somewhere (F15). F16 judges force fibre by
+fibre. In that form the requirement is:
+
+    every attained value of the current reading leaves the next reading Undetermined.
+
+**Theorem (proved by exhaustion over all 21 word types; every dimension).** With one or two
+turns no reading meets it (01: each value forces the flip; 001: the reading 1 forces a 0).
+With three turns it leaves exactly 0011 and 000111, and both are balanced and persistent.
+So balance is not a separate premise: it comes out of the fibre-wise force judgment at the
+least cost.
+
+**Least turns.** The 18 December statement of the algorithm (`Grand150/src/28`, near line
+10700, in the folder marked not authoritative; the memory of this repository records it as
+the statement that held after checks) has as step 5: "Derive the least additional
+distinction that separates them." Read with the record's own cost unit (enacted turns, B02):
+start from no motion, where the requirement fails; add the least number of turns that meets
+it. That is "least turns". So it is the algorithm's own minimality step, not an outside
+principle. (This identification is my reading.)
+
+**It does real work (checked: all 64 comparison patterns of four independent actors, in
+GF(2)^8, every dimension).** Without the minimality step, four-turn words that meet the
+fibre-wise requirement also give
+
+| four actors | readings |
+|---|---|
+| connected, 3 positive comparisons | 00011, 00111, 000111 |
+| connected, 4 | 0011, 00011, 00111, 000111 |
+| connected, 5 | 0011, 000111 |
+| connected, 6 (all pairs) | 00011, 00111 |
+
+00011 and 00111 (period 5) are not balanced. So at four turns balance fails, and only
+minimality excludes these readings.
+
+**The chain now.** Obelisk algorithm step 5 (least added turns) + F16 fibre by fibre (every
+current reading leaves the next Undetermined) + actors that all interact => the quarter
+turn 0011, T(a, b) = (b, 1 + a). Balance, persistence and least memory are all derived.
+
+**What is left: connectedness.** At three turns the requirement is also met by 000111 (a
+positive pair plus a silent actor). The sixth turn and the quarter turn are equal on every
+derived criterion so far except the actors' comparison graph. B14's principle (least
+memory: 4 against 6 states) would also separate them, but that is the supplied principle
+this work replaces.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
@@ -692,9 +738,8 @@ forces those two is the next layer of the same question.
 7. Same-length rational minimum: 9 <= N(8) <= 12, and n_Q(k) = k+1 in general (B15).
 8. Cylinder and F18: done for n = 2 and n = 4 (7g). Open: the 8-step path with blocks
    that are not cosets, and any n = 2^k >= 8.
-9. B14's premises: least memory and persistence are both replaced (sections 8, 8b) by
-   least turns, balance, non-forcing and connected actors. Open: does the start force
-   least turns and balance?
+9. B14's premises: least memory, persistence and balance are derived (8, 8b, 8c); least
+   turns is the algorithm's step 5. Open: derive connectedness (0011 against 000111).
 10. Lean: none of the written proofs of the record or of this folder was machine-checked.
    The Lean sources of the Beal session are not in this collection. The parity argument
    is a classical kind of argument; I did not check the literature for the statement.
