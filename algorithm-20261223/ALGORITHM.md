@@ -519,6 +519,17 @@ These confirm section 1.14, sense 1: the test must include the questions that th
    - Joining two tests that appear together in two failing triples gives one cycle through all 33 tests. Test 0's neighbors are 1 and 32, so it is the hidden tripling order.
    - In plain words: the order of the tests is recovered from which erasures fail, with no timestamps, as the study says.
 
+24. **Two minima that depend on the symmetry demanded** (`anonymous-continuation`, `hc4-obl-compose`).
+   - The K₅ rule $F(x,y)=3(x+y)$ mod 5 is preserved by all 20 affine maps, which reach every contact. Its pivot cycle is 1 → 3 → 4 → 2 → 1. It is not preserved by all of $S_5$, which is why demanding full symmetry raises the minimum (to 17 in the source's search; not checked).
+   - For the HC₄ slots, the turn changes slot $a$ to $a+(1+a_i)e_j$, as stated. There are 8 orbits, and the smallest covering union of orbits has 18 slots. The source's chosen union is one of six minimal ones.
+25. **The Recurring History Theorem, lower bound** (`3-studies/memory-and-records/standing-3e80`). Every fact behind the bound of 270 checks:
+   - the path form is $z(a)\cdot z(x)$, and $v=102$ is the only solution of $Dv$ = all ones;
+   - $c(x)=Q(x+102)$, it vanishes on all nine axes, and every active turn flips it;
+   - 135 nonzero states have color zero and 120 color one, so a recurring walk needs at least 270 steps;
+   - 15 profiles are fixed by reversal, 7 of color zero, giving folded counts 71 and 64.
+
+   Not checked: the attaining walks of 270 and 296. The 135/120 split is the same one behind the 240-of-255 selector obstruction (check 16 of `replay_check.py`: 63 + 72 and 56 + 64). Two separate studies meet the same quadratic form.
+
 **Skipped:** `grounding-29199` ("3 of 29 columns"). Its closure circuit is defined in another folder, and the wording is not exact enough to rebuild it without guessing.
 
 **Could not rerun:** `nist-recovery`. Its raw NIST tables are not in the collection; the folder holds only the README and a Lean file.
@@ -529,7 +540,7 @@ These confirm section 1.14, sense 1: the test must include the questions that th
 - `cycle-reuse-01a29159` says "An invariant quadratic had been treated as affine."
 - `obl-a1-a2-derivation` proposes changes to decisions 03, 04 and 16 of the Dec 20 language reconciliation.
 
-Apart from the twenty-three replays above, none of these was rerun by me. The P vs NP cycle folders and several outside-problem folders use very confident wording. Nobody rechecked them.
+Apart from the twenty-five replays above, none of these was rerun by me. The P vs NP cycle folders and several outside-problem folders use very confident wording. Nobody rechecked them.
 
 ---
 

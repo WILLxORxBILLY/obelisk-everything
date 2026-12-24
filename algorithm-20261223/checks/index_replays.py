@@ -869,3 +869,81 @@ for _ in range(3000):
     rand_ok&= identifies(S)==crit(S)
 print("starts distinct:",len(set(starts))==n,"| failing triples:",len(fail),"of",len(list(itertools.combinations(range(n),3))),"| criterion agrees on all triples:",agree,"| on 3,000 random subsets:",rand_ok)
 print("graph of pairs in two failing triples is one cycle through all 33 tests:",cycle,"| neighbours of test 0:",sorted(adj[0]))
+print("== 24. Five-vertex minimum on K5 and the 18-slot union (3-studies/exchange-and-witnesses/anonymous-continuation/obelisk-paley-reduction/REPORT.md; 3-studies/computation/hc4-obl-compose/README.md)")
+import itertools
+# five-vertex minimum on K5
+F=lambda x,y:(3*(x+y))%5
+contacts=[(x,y) for x in range(5) for y in range(5) if x!=y]
+maps=[(x,y) for x,y in contacts]
+def aff(x,y): return lambda t:(x+(y-x)*t)%5
+pres=all(F(m(a),m(b))==m(F(a,b)) for x,y in maps for m in [aff(x,y)] for a,b in contacts)
+reach={(aff(x,y)(0),aff(x,y)(1)) for x,y in maps}==set(contacts)
+shared=all(F(x,y) not in (x,y) for x,y in contacts)
+cyc=[1]; 
+for _ in range(4): cyc.append(F(0,cyc[-1]))
+s5=all(F(p[a],p[b])==p[F(a,b)] for p in itertools.permutations(range(5)) for a,b in contacts)
+print("K5 rule preserved by all 20 affine maps:",pres,"which reach every contact:",reach,"| answer is a third vertex:",shared,"| pivot-0 cycle:",cyc,"| preserved by all of S5:",s5)
+# why 18
+Q=lambda u:(u[0]&u[1])^(u[2]&u[3])^(u[4]&u[5])
+dot=lambda a,u:sum(((a>>k)&1)&u[k] for k in range(6))%2
+us=list(itertools.product((0,1),repeat=6))
+f=lambda a:tuple(Q(u)^dot(a,u) for u in us)
+idx={f(a):a for a in range(64)}
+def turn(i):
+    j=i^1
+    return lambda u:tuple(u[k]^(u[j] if k==i else 0) for k in range(6))
+upd_ok=True
+for i in range(6):
+    T=turn(i); j=i^1
+    for a in range(64):
+        g=tuple(Q(T(u))^dot(a,T(u)) for u in us)
+        a2=a^((1^((a>>i)&1))<<j)
+        upd_ok&= idx.get(g)==a2
+# orbits: per 2-bit block, 11 fixed, {00,01,10} one orbit
+blocks=lambda a:[(a>>(2*b))&3 for b in range(3)]
+orbit_of=lambda a:tuple(int(x==3) for x in blocks(a))
+orbits={}
+for a in range(64): orbits.setdefault(orbit_of(a),[]).append(a)
+best=None; sizes=[]
+for k in range(0,9):
+    for U in itertools.combinations(sorted(orbits),k):
+        S=[a for o in U for a in orbits[o]]
+        cov={a^b for a in S for b in S if a!=b}
+        if cov>=set(range(1,64)):
+            sizes.append(len(S))
+            if best is None or len(S)<len(best[0]): best=(S,U)
+chosen=[o for o in best[1]]
+print("slot update a -> a + (1+a_i) e_j derived from the turn:",upd_ok,"| orbits:",len(orbits),"| smallest covering union:",len(best[0]),"orbits used (block==11 flags):",chosen)
+src=[a for o in [(1,0,0),(0,1,0)] for a in orbits[o]]
+src_ok={a^b for a in src for b in src if a!=b}>=set(range(1,64))
+mins=[U for k in range(9) for U in itertools.combinations(sorted(orbits),k) if sum(len(orbits[o]) for o in U)==18 and {a^b for a in [x for o in U for x in orbits[o]] for b in [x for o in U for x in orbits[o]] if a!=b}>=set(range(1,64))]
+print("the source's union (one of the first two blocks 11, third not):",len(src),"slots, covers:",src_ok,"| all 18-slot covering unions:",mins)
+print("== 25. Recurring History Theorem, lower bound (3-studies/memory-and-records/standing-3e80/Proof.md). Attainment of 270 and 296 not checked.")
+n=8
+def Dmul(x):   # path adjacency on anchors A..H (bit 0 = A)
+    y=0
+    for i in range(n):
+        s=0
+        for j in (i-1,i+1):
+            if 0<=j<n: s^=(x>>j)&1
+        y|=s<<i
+    return y
+dot=lambda a,b:bin(a&b).count('1')%2
+B=lambda a,x:dot(a,Dmul(x))
+inv=len({Dmul(x) for x in range(256)})==256
+z=lambda x:(x^(x<<1))&0x1FF
+form_ok=all(B(a,x)==dot(z(a),z(x)) for a in range(256) for x in range(256))
+Q=lambda x:(bin(z(x)).count('1')//2)%2
+par=lambda x:bin(x).count('1')%2
+sol=[v for v in range(256) if Dmul(v)==255]
+c=lambda x:Q(x)^par(x)
+c_ok=all(c(x)==Q(x^102) for x in range(256))
+axes=[1<<i for i in range(n)]+[1|(1<<7)]
+axes_ok=all(c(a)==0 for a in axes)
+flip_ok=all(c(x^a)==c(x)^1 for x in range(1,256) for a in axes if B(a,x))
+zero=sum(1 for x in range(1,256) if c(x)==0); one=255-zero
+R=lambda x:int(format(x,'08b')[::-1],2)
+fixed=[x for x in range(1,256) if R(x)==x]; fixed0=sum(1 for x in fixed if c(x)==0)
+print("D invertible:",inv,"| path form = z(a).z(x):",form_ok,"| Dv = all ones only for v =",sol,"(102 = B+C+F+G:",102==0b01100110,") Q(102) =",Q(102))
+print("c(x) = Q(x+102):",c_ok,"| c(a)=0 on all nine axes:",axes_ok,"| every active turn flips c:",flip_ok)
+print("nonzero colour zero / one:",zero,one,"-> walk length >=",2*zero,"| reversal-fixed nonzero profiles:",len(fixed),"of colour zero:",fixed0,"| folded counts:",(zero+fixed0)//2,(one+len(fixed)-fixed0)//2)
