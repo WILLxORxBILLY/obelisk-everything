@@ -969,3 +969,19 @@ for bits in itertools.product((1,-1),repeat=12):
         if not ok: break
     good+=ok
 print("tables satisfying the order condition:",tables,"| satisfying every repeated-outer-letter check (xy)x = x(yx):",good,"(source: 4,096 and 8)")
+print("== 27. Recurring History Theorem, attainment: a 270-step walk found by my search (standing_walk270.txt), checked here independently")
+import os
+_p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'standing_walk270.txt')
+walk=[int(v) for v in open(_p).read().split()]
+def _D(x):
+    y=0
+    for i in range(8):
+        s=0
+        for j in (i-1,i+1):
+            if 0<=j<8: s^=(x>>j)&1
+        y|=s<<i
+    return y
+_axes=[1<<i for i in range(8)]+[1|(1<<7)]
+_B=lambda a,x:bin(a&_D(x)).count('1')%2
+steps_ok=all(any(walk[(k+1)%len(walk)]==walk[k]^a and _B(a,walk[k]) for a in _axes) for k in range(len(walk)))
+print("length",len(walk),"| distinct profiles",len(set(walk)),"| all nonzero:",0 not in walk,"| every step (closing step included) is an active turn on the nine axes:",steps_ok,"| repeat visits:",len(walk)-len(set(walk)))

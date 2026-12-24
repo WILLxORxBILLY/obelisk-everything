@@ -528,7 +528,7 @@ These confirm section 1.14, sense 1: the test must include the questions that th
    - 135 nonzero states have color zero and 120 color one, so a recurring walk needs at least 270 steps;
    - 15 profiles are fixed by reversal, 7 of color zero, giving folded counts 71 and 64.
 
-   Not yet found: an attaining walk of 270. A local search reached walks covering 119 of the 120 color-one states; a longer search is running. The 296 bound is not checked. The 135/120 split is the same one behind the 240-of-255 selector obstruction (check 16 of `replay_check.py`: 63 + 72 and 56 + 64). Two separate studies meet the same quadratic form.
+   **Attained (mine):** my search found a closed walk of exactly 270 steps through all 255 nonzero profiles, every step an active turn, with 15 repeat visits, as the study's table says. The walk is saved as `checks/standing_walk270.txt` and checked independently (check 27). Random Hamiltonian cycles reached at most 115 of the 120 color-one states and a short local search 119. A longer local search succeeded. The 296 reversal-equivariant bound is not checked. The 135/120 split is the same one behind the 240-of-255 selector obstruction (check 16 of `replay_check.py`: 63 + 72 and 56 + 64). Two separate studies meet the same quadratic form.
 
 26. **A sign must be used, not only made** (`3-studies/whole-picture-and-reviews/weave-second-01a28a52`, section 2). On one active triple with signed forms, the order condition leaves 12 free sign bits: 4,096 tables. Exactly 8 satisfy every check $(xy)x=x(yx)$, as stated. So the consistency of reusing a parent forces the second contact to read the sign of the first.
 
