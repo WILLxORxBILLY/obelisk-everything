@@ -83,3 +83,9 @@ def admissible (dim : Nat) (q : Nat) : Nat :=
   go targets []
 #eval ((List.range 4).drop 1).map (admissible 2)     -- expect 2 2 2
 #eval ((List.range 16).drop 1).map (admissible 4)    -- expect fifteen 2s
+
+/-! STEP 5b (C2, exact). F16 reads a label as a ROW (its question's values on two points).
+Its status is the image of the row: is (0,1) and isn't (1,0) both go to "free",
+both (1,1) to forced true, neither (0,0) to forced false. This is F16's table. -/
+theorem f16_image : force [false,true] = bothP ∧ force [true,false] = bothP ∧
+    force [true,true] = isP ∧ force [false,false] = isnotP := by decide
