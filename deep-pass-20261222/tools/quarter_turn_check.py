@@ -150,3 +150,79 @@ ok['7 when q is outside the span of the reads, x+h and x-h read the same and ans
 for k2, v in ok.items():
     print(('PASS ' if v else 'FAIL ') + k2)
 print('all pass' if all(ok.values()) else 'SOME FAIL')
+
+# --- 8. Where the turn comes from: a record P (keep the fibre averages), a signed answer T (T^2 = I), J = 2P - I.
+# Forced answer (constant on every fibre): J and T commute. Evenly balanced answer in every fibre: on the carrier
+# ran P + T ran P, J and T anticommute and (JT)^2 = -I. The defect L = (I - P) T P is zero exactly when forced.
+# The conditional entropy of the answer given the record is 0 bits when forced and 1 bit when evenly balanced.
+import math
+def matmul(A, B):
+    n, m, k = len(A), len(B[0]), len(B)
+    return [[sum(A[i][l] * B[l][j] for l in range(k)) for j in range(m)] for i in range(n)]
+def matvec(A, v):
+    return [sum(A[i][j] * v[j] for j in range(len(v))) for i in range(len(A))]
+rng = random.Random(48)
+res = {'forced_commute': True, 'balanced_anticommute_on_carrier': True, 'balanced_square_minus_one_on_carrier': True,
+       'defect_zero_iff_forced': True, 'entropy_0_or_1': True, 'balanced_seen': 0, 'forced_seen': 0}
+for trial in range(1500):
+    n = rng.randint(2, 8)
+    labels = [rng.randint(0, max(0, n // 2 - 1)) for _ in range(n)]          # the record: a fibre label per case
+    kind = rng.choice(['forced', 'balanced', 'any'])
+    t = [rng.choice((1, -1)) for _ in range(n)]
+    fibres = {}
+    for i, l in enumerate(labels):
+        fibres.setdefault(l, []).append(i)
+    if kind == 'forced':
+        val = {l: rng.choice((1, -1)) for l in fibres}
+        t = [val[labels[i]] for i in range(n)]
+    elif kind == 'balanced':
+        ok_bal = all(len(f) % 2 == 0 for f in fibres.values())
+        if not ok_bal:
+            continue
+        for f in fibres.values():
+            s = f[:]; rng.shuffle(s)
+            for j, i in enumerate(s):
+                t[i] = 1 if j < len(s) // 2 else -1
+    P = [[Fr(1, len(fibres[labels[i]])) if labels[i] == labels[j] else Fr(0) for j in range(n)] for i in range(n)]
+    Tm = [[Fr(t[i]) if i == j else Fr(0) for j in range(n)] for i in range(n)]
+    Jm = [[2 * P[i][j] - (1 if i == j else 0) for j in range(n)] for i in range(n)]
+    forced = all(len(set(t[i] for i in f)) == 1 for f in fibres.values())
+    balanced = all(sum(t[i] for i in f) == 0 for f in fibres.values())
+    Im = [[Fr(1) if i == j else Fr(0) for j in range(n)] for i in range(n)]
+    L = matmul([[Im[i][j] - P[i][j] for j in range(n)] for i in range(n)], matmul(Tm, P))
+    res['defect_zero_iff_forced'] &= ((not any(x for row in L for x in row)) == forced)
+    Hc = 0.0
+    for f in fibres.values():
+        p = sum(1 for i in f if t[i] == 1) / len(f)
+        h = 0.0 if p in (0, 1) else -(p * math.log2(p) + (1 - p) * math.log2(1 - p))
+        Hc += len(f) / n * h
+    if forced:
+        res['forced_seen'] += 1
+        res['forced_commute'] &= matmul(Jm, Tm) == matmul(Tm, Jm)
+        res['entropy_0_or_1'] &= abs(Hc) < 1e-12
+    if balanced:
+        res['balanced_seen'] += 1
+        res['entropy_0_or_1'] &= abs(Hc - 1) < 1e-12
+        carrier = []
+        for f in fibres.values():
+            ind = [Fr(1) if i in f else Fr(0) for i in range(n)]
+            carrier += [ind, matvec(Tm, ind)]
+        JT = matmul(Jm, Tm); TJ = matmul(Tm, Jm)
+        for v in carrier:
+            res['balanced_anticommute_on_carrier'] &= matvec(JT, v) == [-x for x in matvec(TJ, v)]
+            res['balanced_square_minus_one_on_carrier'] &= matvec(JT, matvec(JT, v)) == [-x for x in v]
+print('8 records tried: forced %d, evenly balanced %d' % (res['forced_seen'], res['balanced_seen']))
+for k2 in ['forced_commute', 'balanced_anticommute_on_carrier', 'balanced_square_minus_one_on_carrier', 'defect_zero_iff_forced', 'entropy_0_or_1']:
+    print(('PASS ' if res[k2] else 'FAIL ') + '8 ' + k2)
+
+# --- 9. The carrier matters: one fibre of four cases, answers +,+,-,- (evenly balanced). On the whole space
+# (JT)^2 is not -I; on the carrier (the constant and the answer itself) it is.
+n = 4
+P = [[Fr(1, 4)] * 4 for _ in range(4)]
+Tm = [[Fr([1, 1, -1, -1][i]) if i == j else Fr(0) for j in range(4)] for i in range(4)]
+Jm = [[2 * P[i][j] - (1 if i == j else 0) for j in range(4)] for i in range(4)]
+JT2 = matmul(matmul(Jm, Tm), matmul(Jm, Tm))
+minusI = [[Fr(-1) if i == j else Fr(0) for j in range(4)] for i in range(4)]
+one = [Fr(1)] * 4; tvec = [Fr(1), Fr(1), Fr(-1), Fr(-1)]
+c9 = (JT2 != minusI) and matvec(JT2, one) == [-x for x in one] and matvec(JT2, tvec) == [-x for x in tvec]
+print(('PASS ' if c9 else 'FAIL ') + '9 (JT)^2 = -I on the carrier but not on the whole space when a fibre has four cases')

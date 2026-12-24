@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 27, 2026-12-24. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 28, 2026-12-24. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
 0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28, 02:52 and 03:49 UTC and ten more from 18:19 to 21:15 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 21, 00:40 to about 13:49 UTC (9:40 PM to 10:49 AM phone time). They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
@@ -172,7 +172,7 @@ Two things are other exactly when their order matters. Combining them is free; t
 
 ## Following the math: one quarter turn, read five ways (Dec 24)
 
-Billy: "Keep following the math and logic and geometry and entropy and orthogonality etc". This part follows one object through all five. Each step was checked here by my own script (`tools/quarter_turn_check.py`, 19 checks, all pass; log beside it). Where no source is quoted, the join is my reading.
+Billy: "Keep following the math and logic and geometry and entropy and orthogonality etc". This part follows one object through all five. Each step was checked here by my own script (`tools/quarter_turn_check.py`, 25 checks, all pass; log beside it). Where no source is quoted, the join is my reading.
 
 **The object.** A Dec 20 study: "Consecutive replies transform by (a,b) ↦ (b,¬a), exactly the input exchange followed by pointwise disagreement with the input" (Q169). Overnight the Beal session found that, if two readings force the next, all four pairs occur and each can reach each, this is the only rule, a quarter turn; reported Lean-checked (`ov-beal-011`). Checked here: done twice, it turns both replies into their opposites; done four times, it gives the start.
 
@@ -181,6 +181,14 @@ Billy: "Keep following the math and logic and geometry and entropy and orthogona
 3. **Geometry.** In the cone of pooled replies: "A nonzero boundary form gives a square-zero action. Strict interior gives negative square and exterior positive square." (Q228). Checked here: xX + zZ + tXZ squares to (x² + z² − t²) times the identity. So every element inside the cone is a scaled quarter turn, like XZ; on the cone the square is zero; outside it is positive. The reply cycle is the simplest element inside. "A zero record is the apex" (Q192).
 4. **Orthogonality.** A quarter turn takes every direction to one at right angles. Checked here: as sign vectors, each pair of replies is orthogonal to the next, in all four states. In the real case the same idea is the test itself: two states give the same reading exactly when their difference is orthogonal to everything that is read. "Otherwise take the nonzero Hilbert–Schmidt residual H of a future projection orthogonal to L₀. It is traceless. For sufficiently small ε the states I/d ± εH agree now and disagree on that projection." (Q229; checked here on 300 exact random cases). The Boolean form is the register's F17: "`S^⊥` is the kernel of the record `R = (s)_{s∈S}`, so `q ∈ S^⊥⊥` is exactly `R ⊢ q` (F15)." (Q230). And the recovery's reading of the overnight moment theorem says the same in a third language: "orthogonality emerges from indistinguishability in the *real unequal-size bound* via cumulative distributions, sign changes, polynomial orthogonality and an invertible Vandermonde" (Q231).
 5. **Entropy.** Start the pair at (a, no) with a a fair bit, run the cycle, and watch only the first reply. It reads a, then "no" for both starts, then "not a". Checked here: its entropy goes 1, 0, 1 bit, and no stochastic map can take the middle reading to the last, because the middle readings are equal and the last ones differ. That is the Rule 90 study's argument, "The middle columns coincide. Multiplication on the left by any matrix \(K\) preserves that equality. The last columns differ, so no stochastic divider from the middle to the end exists." (Q232), in its smallest case, with a reversible law. The bit never left; it moved into the reply that was not watched.
+
+**Where the turn comes from: the record forgets a balanced answer.** The Dec 22 synthesis of the overnight work: "When PTP=0 on the recorded subspace, T exchanges it with its orthogonal image; on the minimal carrier ran P + T ran P, J=2P-I and T anticommute. Thus (JT)²=-I. When the record is invariant, J and T commute on the corresponding invariant carrier." (Q234). In plain words: P keeps what the record tells, T is the signed answer, and PTP = 0 says that inside what is kept the answer averages to nothing. Checked here on 1,500 random records with exact fractions:
+
+- When the record forces the answer, J and T commute, the defect (I − P)TP is zero, and the answer's entropy given the record is 0 bits.
+- When every class of the record is evenly split, J and T anticommute on that carrier, (JT)² = −I there, and the entropy is 1 bit.
+- The carrier matters: with four cases in one class, (JT)² is −I on the carrier but not on the whole space.
+
+So the record and the answer are other (their order matters) exactly when the record is blind to the answer, and they commute exactly when it forces the answer. The overnight Beal session found the same turn a second way and said what picks it: "Maximal entropy, force and reversibility alone do not select the quarter turn. Reachability across the entire pair space does." (Q235), and "The angle was never supplied." (Q236). My reading: the balanced answer, which is the full bit of entropy, is where the turn lives, and reachability is what picks it out among the rules. No angle is put in by hand.
 
 **One reading of all five (mine).** Two replies whose order matters give a signed product. That product is a quarter turn. A quarter turn is orthogonality made into a step, and doing it twice gives "not". Watching only part of it makes information leave and come back, which is entropy before any law of weights. So what memory must keep is the phase of the turn (which of the four states), not only the visible bit.
 
@@ -555,6 +563,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
+
+**Version 28.** Adds where the quarter turn comes from: the record forgets an evenly split answer; forced answers commute with the record, evenly split ones make the turn; checked here (Q234 to Q236).
 
 **Version 27.** Adds "Following the math": the reply cycle as a quarter turn read as logic, algebra, geometry, orthogonality and entropy, with my own checks (`tools/quarter_turn_check.py`), and the constant 1 placed at the zero record (Q228 to Q233).
 
@@ -1047,6 +1057,9 @@ The full quotes are in `claims/WRITE-UP.jsonl`. Files that start with `drive:` a
 | Q231 | 2026-12-22 (the recovery reading a Dec 21 recording) | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!04-pixel-evidence/final-receipt/Codex-pass45-two-final-manual-checks.zip!START-HERE.md` | 7 |
 | Q232 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/memory-and-records/endogenous-285a9/Bridges.md` | 38 |
 | Q233 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F17/text.md` | 12 |
+| Q234 | 2026-12-22 23:06 UTC (Drive time) | `drive:THE-OPERATIONAL-SPINE.md` | 48 |
+| Q235 | 2026-12-21, 9:55-9:58 AM phone time | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!05-sprint30-completion/Beal-morning-supplement.md` | 436 |
+| Q236 | 2026-12-21, 9:55-9:58 AM phone time | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!05-sprint30-completion/Beal-morning-supplement.md` | 275 |
 
 ### Findings used above
 
