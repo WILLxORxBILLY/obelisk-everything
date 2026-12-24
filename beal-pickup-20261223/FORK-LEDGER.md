@@ -91,7 +91,9 @@ of architecture or a definition rather than a computable result (for example 2, 
     have no nontrivial answer-preserving turn, 23,520 exactly one, 13,496 several. Here:
     replayed exactly, with "nontrivial" = not the identity on V / K_f (my reading; counting
     every turn with a not 0 gives 27,648 / 23,040 / 14,848 instead). Open in the record:
-    why a uniquely determined turn must occur.
+    why a uniquely determined turn must occur. **Answered for which move** in NEW-RESULTS 9b:
+    determined and certain for 39,450 of 65,536 functions over all words of turns; whether any
+    move occurs rests on one premise shared with Beal.
 
 ## F06. Finite completion, active representation, missing entropy
 

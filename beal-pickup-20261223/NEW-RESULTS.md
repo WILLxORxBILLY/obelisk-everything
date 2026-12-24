@@ -817,6 +817,57 @@ In the declared independent-selector model the cost and entropy laws are exact a
 unconditional (Fork F11, Beal B09); carrying them to arbitrary circuits needs a lower
 bound that neither record has. No separation is claimed.
 
+### 9b. Why the unique turn occurs (`fork_occurrence.py`)
+
+**Fork's open question** (supplement 0130, 1:37 AM): for a function f, the answer-preserving
+turns that move the memory V / K_f are often unique, but "why a uniquely determined
+nontrivial transformation must actually occur" was left open; the experiment dispatched the
+turn from outside.
+
+**Conditions on a step g** (a word of F18 turns):
+1. it keeps the answer: f o g = f (F15, the required query survives);
+2. it erases nothing: by 7g, a step mixed over a hidden actor erases exactly the spread
+   over that actor, so erasing nothing means one determined step, not a gamble;
+3. it enacts something: g is not the identity on the memory V / K_f;
+4. minimality (the algorithm's step 5): the least number of turns.
+
+**Census over all 65,536 functions on GF(2)^4 and all words of turns (exact):**
+
+| least cost | functions | one memory move | several moves |
+|---|---|---|---|
+| 1 turn | 37,016 | 23,520 | 13,496 |
+| 2 turns | 14,088 | 13,050 | 1,038 |
+| 3 turns | 2,880 | 2,880 | 0 |
+| none at any cost | 11,552 | | |
+
+(The 1-turn row is the record's census, 23,520 / 13,496; the record counted single turns
+only, so its 28,520 "no qualifying turn" split into 14,088 at two turns, 2,880 at three and
+11,552 with none at all.)
+
+**Result.**
+- **Determined, and certain.** For 39,450 functions the four conditions leave exactly one
+  move. It is then not dispatched from outside: it is the only step that keeps the answer,
+  erases nothing and enacts something at the least cost. It occurs with certainty, not by
+  chance: a hidden mixture of "neutral" and the move erases at least 0.42 of a direction
+  (30 functions checked), a pure step erases nothing.
+- **Frozen.** For 11,552 functions no step keeps the answer and moves the memory: any change
+  of memory changes the answer.
+- **Ties.** For 14,534 functions several least-cost moves remain, and they move the same
+  number of memory states with the same order. In 5,134 of them the moves are exchanged by
+  symmetries of the answer's partition (f o h = f or 1 - f); then no criterion built from the
+  frame can pick one (any such criterion is invariant under those symmetries), so the move
+  needs one added choice, and by 7g that choice is either recorded or erased. In the other
+  9,400 the moves are not exchanged by symmetry. Example: for f = "the single case p", the
+  turn by p itself is one kind and the six turns by actors silent to p are another. A finer
+  criterion might decide these; none is proposed here.
+
+**What this does and does not derive.** It derives *which* move occurs and that it occurs
+with certainty, from the frame and the minimality step, for 39,450 of 65,536 functions.
+It does not derive *whether* anything occurs: without condition 3, minimality picks the
+neutral step (zero turns, answer kept, nothing erased). Condition 3 is the same premise as
+8c's requirement in the Beal derivation ("each step adds a distinction"). So Fork's open
+question and Beal's reduce to one premise: why a step must add a distinction at all.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
@@ -833,6 +884,7 @@ bound that neither record has. No separation is claimed.
    that are not cosets, and any n = 2^k >= 8.
 9. B14's premises: all derived (8 to 8d) from F16 fibre by fibre and the algorithm's
    step 5. What rests on interpretation: reading step 5 as least turns and as least window.
+9b. Fork and Beal now share one premise: why a step must add a distinction at all (9b).
 10. Lean: none of the written proofs of the record or of this folder was machine-checked.
    The Lean sources of the Beal session are not in this collection. The parity argument
    is a classical kind of argument; I did not check the literature for the statement.

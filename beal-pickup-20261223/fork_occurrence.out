@@ -1,0 +1,21 @@
+Sp(4,2): 720 maps; by least number of turns {0: 1, 1: 15, 2: 85, 3: 225, 4: 274, 5: 120}
+[2s]
+
+least cost of a step that keeps the answer and moves the memory, over all 65,536 functions:
+ cost 1: 37016 functions
+ cost 2: 14088 functions
+ cost 3: 2880 functions
+ cost none: 11552 functions
+ cost 1: exactly one map 23520; several maps 13496, of which with one memory action 0 and with several memory actions 13496
+ cost 2: exactly one map 12960; several maps 1128, of which with one memory action 90 and with several memory actions 1038
+ cost 3: exactly one map 2880; several maps 0, of which with one memory action 0 and with several memory actions 0
+ no such step at any cost: 11552 functions (of which constant functions: 2)
+
+== (ii) on the memory: a hidden mixture of the neutral step and the unique move erases; a single move does not
+ 30 functions with a unique turn: largest erasure of a pure step (neutral alone or the move alone) 0.0e+00; least erasure of a true mixture 0.420
+
+== the several-move cases: does a second minimality decide them?
+ 14534 functions with several least-cost memory moves; decided by: {'fewest moved': 0, 'shortest return': 0, 'fewest moved, then shortest return': 0, 'all moves alike (same moved count and order)': 14534}
+
+== are the several moves exchanged by a symmetry of the answer itself?
+ 14534 functions: symmetries of the answer's partition (f o h = f or 1 - f) carry one least-cost move to every other in 5134
