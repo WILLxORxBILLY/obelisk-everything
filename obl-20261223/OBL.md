@@ -464,6 +464,8 @@ v6 says it in its own terms: “Obelisk is a metric-free model of the boundary b
 
 **A meeting is not a conversation.** Billy, Dec 10: “agents may "wire" across the boundary and do this sort of babbling of the environment for feedback but each agent has its own sovereignty” [Q165]. And how two come to meet: “there can be ports and knots on the boundary that more than one agent happen to wire into simultaneously.” [Q166] Dec 18, as a reminder: “did we not already establish that relata only exist via shared ports on the fusion boundary?” [Q167]
 
+This is now proved from ports: with no port in common, no line across is ever made, and with one, every line across is (`DERIVATION.md`, step 29).
+
 So nobody pairs them up. Each expression wires where its own state takes it. When two are wired into the same port, that is the meeting. Neither needs the other's address, or knows what is inside it.
 
 **Sovereignty is a theorem here.** Let two expressions meet through a port as often as you like. Replace one of them by any other expression that would put the same things on the port, however different it is inside. The second one goes through exactly the same states. Proved in Lean, in my own file: `inside_stays_inside`. The Dec 8 Lean core has it first, for its own lenses: “arbitrarily `e` and `e'` differ inside their private state spaces” [Q168]. So what crosses is only what is expressed at the port.

@@ -1584,6 +1584,163 @@ theorem order_is_local (f : Three) :
 theorem alone_is_a_group (z : Num) (a : Bool) : amt z (bit a) = if a then z.2 else z.1 := by
   cases a <;> simp [amt, bit]
 
+/-! ## 27. The meeting, from the shared port -/
+
+/-- A charge as the ports it is on. Ports are named by numbers below n. -/
+abbrev Ports := Nat → Bool
+def fuse (s t : Ports) : Ports := fun i => s i ^^ t i
+def pline (p q : Nat) : Ports := fun i => (i == p) ^^ (i == q)
+/-- Shared ports, counted by two. -/
+def common : Nat → Ports → Ports → Bool
+  | 0, _, _ => false
+  | n+1, s, t => common n s t ^^ (s n && t n)
+
+theorem common_symm : ∀ n s t, common n s t = common n t s
+  | 0, _, _ => rfl
+  | n+1, s, t => by simp only [common, common_symm n s t, Bool.and_comm]
+theorem common_fuse : ∀ n s t u, common n (fuse s t) u = (common n s u ^^ common n t u)
+  | 0, _, _, _ => rfl
+  | n+1, s, t, u => by
+    simp only [common, common_fuse n s t u, fuse]
+    generalize common n s u = a; generalize common n t u = b
+    cases a <;> cases b <;> cases s n <;> cases t n <;> cases u n <;> rfl
+theorem common_one : ∀ n p (s : Ports), common n (fun i => i == p) s = (decide (p < n) && s p)
+  | 0, p, s => by simp [common]
+  | n+1, p, s => by
+    simp only [common, common_one n p s]
+    by_cases h : n = p
+    · subst h; simp
+    · have e : (n == p) = false := by simp [h]
+      rw [e]
+      by_cases k : p < n
+      · simp [k, Nat.lt_succ_of_lt k]
+      · have : ¬ p < n+1 := by omega
+        simp [k, this]
+/-- A line meets a charge by its two ports. -/
+theorem common_line (n p q : Nat) (hp : p < n) (hq : q < n) (s : Ports) :
+    common n (pline p q) s = (s p ^^ s q) := by
+  have : pline p q = fuse (fun i => i == p) (fun i => i == q) := rfl
+  rw [this, common_fuse, common_one, common_one]; simp [hp, hq]
+
+theorem ne_beq {a b : Nat} (h : a ≠ b) : (a == b) = false := beq_eq_false_iff_ne.mpr h
+
+/-- **Two lines are other exactly when they share one port,** and fusion cancels the shared port. -/
+theorem shared_port_is_other (n p q r : Nat) (hp : p < n) (hq : q < n) (pq : p ≠ q) (qr : q ≠ r) (pr : p ≠ r) :
+    common n (pline p q) (pline q r) = true ∧ fuse (pline p q) (pline q r) = pline p r := by
+  constructor
+  · rw [common_line n p q hp hq]; simp [pline, ne_beq pq, ne_beq qr, ne_beq pr]
+  · funext i; simp only [fuse, pline]
+    cases (i == p) <;> cases (i == q) <;> cases (i == r) <;> rfl
+theorem no_shared_port_is_silent (n p q : Nat) (hp : p < n) (hq : q < n) (s : Ports)
+    (h1 : s p = false) (h2 : s q = false) : common n (pline p q) s = false := by
+  rw [common_line n p q hp hq, h1, h2]; rfl
+
+/-- **The turn by a line exchanges its two ports,** in every charge. So a line stays a line. -/
+def exch (p q i : Nat) : Nat := if i = p then q else if i = q then p else i
+theorem turn_exchanges (n p q : Nat) (hp : p < n) (hq : q < n) (s : Ports) :
+    (if common n (pline p q) s then fuse s (pline p q) else s) = fun i => s (exch p q i) := by
+  rw [common_line n p q hp hq]
+  funext i
+  by_cases a : i = p <;> by_cases b : i = q
+  · subst a; subst b; simp [exch]
+  · subst a; cases h : s i <;> cases k : s q <;> simp [exch, fuse, pline, b, h, k]
+  · subst b; cases h : s i <;> cases k : s p <;> simp [exch, fuse, pline, a, h, k]
+  · cases h : s p <;> cases k : s q <;> simp [exch, fuse, pline, a, b, ne_beq a, ne_beq b]
+
+/-- Fusing any number of lines, each held by side 1 or by side 2. -/
+inductive Made (S1 S2 : Ports) : Ports → Prop
+  | none : Made S1 S2 (fun _ => false)
+  | one (p q : Nat) (s : Ports) : Made S1 S2 s → S1 p = true → S1 q = true → Made S1 S2 (fuse (pline p q) s)
+  | two (p q : Nat) (s : Ports) : Made S1 S2 s → S2 p = true → S2 q = true → Made S1 S2 (fuse (pline p q) s)
+/-- **With no shared port, no fusion of their lines ever crosses.** -/
+theorem no_port_no_crossing (n : Nat) (S1 S2 : Ports) (hn1 : ∀ i, S1 i = true → i < n)
+    (hn2 : ∀ i, S2 i = true → i < n) (apart : ∀ i, S1 i = true → S2 i = false)
+    (p q : Nat) (hp : S1 p = true) (hq : S2 q = true) : ¬ Made S1 S2 (pline p q) := by
+  have none1 : ∀ i, S2 i = true → S1 i = false := by
+    intro i h; cases k : S1 i
+    · rfl
+    · rw [apart i k] at h; cases h
+  have even : ∀ s, Made S1 S2 s → common n s S1 = false := by
+    intro s h
+    induction h with
+    | none =>
+      have : ∀ m, common m (fun _ => false) S1 = false := by
+        intro m; induction m with
+        | zero => rfl
+        | succ m ih => simp [common, ih]
+      exact this n
+    | one a b s _ ha hb ih => rw [common_fuse, common_line n a b (hn1 a ha) (hn1 b hb), ih, ha, hb]; rfl
+    | two a b s _ ha hb ih =>
+      rw [common_fuse, common_line n a b (hn2 a ha) (hn2 b hb), ih, none1 a ha, none1 b hb]; rfl
+  intro h
+  have := even _ h
+  rw [common_line n p q (hn1 p hp) (hn2 q hq), hp, none1 q hq] at this; cases this
+/-- **With one shared port c, every line across is made:** the line of 1 to c, and the line of 2 from c. -/
+theorem port_makes_crossing (S1 S2 : Ports) (c p q : Nat) (c1 : S1 c = true) (c2 : S2 c = true)
+    (hp : S1 p = true) (hq : S2 q = true) : Made S1 S2 (pline p q) := by
+  have h := Made.one p c _ (Made.two c q _ (Made.none (S1 := S1) (S2 := S2)) c2 hq) hp c1
+  have e : fuse (pline p c) (fuse (pline c q) (fun _ => false)) = pline p q := by
+    funext i; simp only [fuse, pline]
+    cases (i == p) <;> cases (i == q) <;> cases (i == c) <;> rfl
+  rw [e] at h; exact h
+
+/-! ### The state is a pairing of ports -/
+/-- What stays forced when a question is asked: what was forced and is silent to it. Lines pr and qs are
+forced, and pq is asked. Each of the two is other to pq. Their fusion is silent to pq, so it stays. With
+pq itself it gives the line rs. -/
+theorem rewiring (n p q r s : Nat) (hp : p < n) (hq : q < n)
+    (pq : p ≠ q) (pr : p ≠ r) (ps : p ≠ s) (qr : q ≠ r) (qs : q ≠ s) :
+    common n (pline p q) (pline p r) = true ∧ common n (pline p q) (pline q s) = true ∧
+    common n (pline p q) (fuse (pline p r) (pline q s)) = false ∧
+    fuse (pline p q) (fuse (pline p r) (pline q s)) = pline r s := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [common_line n p q hp hq]; simp [pline, ne_beq pq.symm, ne_beq pr, ne_beq qr]
+  · rw [common_line n p q hp hq]; simp [pline, ne_beq pq, ne_beq ps, ne_beq qs]
+  · rw [common_line n p q hp hq]; simp [fuse, pline, ne_beq pq, ne_beq pq.symm, ne_beq pr, ne_beq ps, ne_beq qr, ne_beq qs]
+  · funext i; simp only [fuse, pline]
+    cases (i == p) <;> cases (i == q) <;> cases (i == r) <;> cases (i == s) <;> rfl
+theorem silent_stays {A : Type} (Q P : (A → Int) → A → Int) (f : A → Int)
+    (adds : ∀ g h, Q (fun x => g x + h x) = fun x => Q g x + Q h x)
+    (silent : Q (P f) = P (Q f)) (forced : Q f = f) :
+    Q (fun x => f x + P f x) = fun x => f x + P f x := by rw [adds, silent, forced]
+
+/-- `m` gives each port its partner. Ask the line pq: p and q become partners, and so do the two they had. -/
+def rewire (m : Nat → Nat) (p q i : Nat) : Nat :=
+  if i = p then q else if i = q then p else if i = m p then m q else if i = m q then m p else m i
+/-- A pairing stays a pairing. So every port is always in exactly one line. -/
+theorem stays_a_pairing (m : Nat → Nat) (two : ∀ i, m (m i) = i) (no : ∀ i, m i ≠ i) (p q : Nat)
+    (pq : p ≠ q) (new : m p ≠ q) : (∀ i, rewire m p q (rewire m p q i) = i) ∧ ∀ i, rewire m p q i ≠ i := by
+  have a := two p; have b := two q; have c := no p; have d := no q
+  have e : m q ≠ p := fun h => new (by rw [← h, two])
+  have inj : ∀ x y, m x = m y → x = y := fun x y h => by rw [← two x, ← two y, h]
+  constructor
+  · intro i
+    have t := two i; have u := inj i p; have v := inj i q; have w := inj p q
+    simp only [rewire]; grind
+  · intro i
+    have t := two i; have u := inj i p; have v := inj i q; have w := inj p q; have x := no i
+    simp only [rewire]; grind
+/-- A question joins unlike ports. If every pair is unlike, every pair stays unlike. -/
+theorem stays_unlike (k : Nat → Bool) (m : Nat → Nat) (two : ∀ i, m (m i) = i) (h : ∀ i, k (m i) = !(k i))
+    (p q : Nat) (pq : k q = !(k p)) : ∀ i, k (rewire m p q i) = !(k i) := by
+  intro i; have a := h p; have b := h q; have c := h i
+  simp only [rewire]; grind
+/-- **No port shared, no line across, ever.** If 1's ports are paired among themselves, and 1 or 2 asks a
+line on its own ports, they still are. -/
+theorem stays_apart (S1 : Ports) (m : Nat → Nat) (two : ∀ i, m (m i) = i) (h : ∀ i, S1 (m i) = S1 i)
+    (p q : Nat) (same : S1 p = S1 q) : ∀ i, S1 (rewire m p q i) = S1 i := by
+  intro i; have a := h p; have b := h q; have c := h i
+  simp only [rewire]; grind
+/-- **One port, two takes, one line across.** 1 holds c: p is paired with c. 2 has q paired with s. Then 2
+takes c. Now q holds c, and p, inside 1, is paired with s, inside 2. -/
+theorem two_takes (m : Nat → Nat) (c p q s : Nat) (h1 : m c = p) (h2 : m q = s)
+    (cp : c ≠ p) (pq : p ≠ q) (cs : c ≠ s) (ps : p ≠ s) (qs : q ≠ s) :
+    rewire m c q c = q ∧ rewire m c q p = s ∧ rewire m c q s = p := by
+  simp only [rewire]; grind
+/-- What neither touches does not move. -/
+theorem rest_stands_still (m : Nat → Nat) (p q i : Nat) (a : i ≠ p) (b : i ≠ q) (c : i ≠ m p) (d : i ≠ m q) :
+    rewire m p q i = m i := by simp [rewire, a, b, c, d]
+
 end Obl
 
 #print axioms Obl.Query.deterministic
@@ -1738,3 +1895,20 @@ end Obl
 #print axioms Obl.one_turn
 #print axioms Obl.order_is_local
 #print axioms Obl.alone_is_a_group
+#print axioms Obl.common_symm
+#print axioms Obl.common_fuse
+#print axioms Obl.common_one
+#print axioms Obl.common_line
+#print axioms Obl.ne_beq
+#print axioms Obl.shared_port_is_other
+#print axioms Obl.no_shared_port_is_silent
+#print axioms Obl.turn_exchanges
+#print axioms Obl.no_port_no_crossing
+#print axioms Obl.port_makes_crossing
+#print axioms Obl.rewiring
+#print axioms Obl.silent_stays
+#print axioms Obl.stays_a_pairing
+#print axioms Obl.stays_unlike
+#print axioms Obl.stays_apart
+#print axioms Obl.two_takes
+#print axioms Obl.rest_stands_still

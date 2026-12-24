@@ -223,6 +223,8 @@ The upper rim is maximum entropy given the record. By step 9 it is where the sig
 
 ## 19. Two at once
 
+Steps 19 to 28 give each side its own wires, silent to the other side's, and let any two sides ask a joint question. Step 29 says what makes that possible, what it costs, and where it does not hold.
+
 Give each side of a meeting its own pair: X₁, Z₁ and X₂, Z₂.
 
 - On one side, X and Z are other. [`one_side_other`] Asked jointly, `X₁X₂` and `Z₁Z₂` are silent to each other. [`joint_silent`] So both can be forced together.
@@ -560,9 +562,65 @@ That is the Markovian state of the whole, written short. (`group_checks.py` walk
 
 **How far this goes.** The law covers the two kinds of question of step 27. From any start, once every side has asked itself one time, every side is a group of one, and the law holds from then on. Other joint questions, such as `X₁X₂` alone, and the port of step 22, can lead outside it.
 
-## 29. It closes
+## 29. The meeting, from the shared port
 
-Start: two things are other. Step 5: that means their order matters. Step 7: that means they are at right angles. Step 12: for a given set of steps, order is the only choice, and it exists exactly where two steps are other. Step 16: entropy is how far a state is other to its own copy. Step 20: the four charges it makes are the four ways two sides can be joined. Step 23: `other` is also how two links make a third. Step 25: the sign of a square is a thing's `change` with itself, and what a side has open is its lean along the axis that only a meeting has. Step 26: one frame serves all states up to four wires, and `change` is what ends it. Step 27: an own question and the meeting question are other, and each opens the other. Step 28: joined sides act as one side, and the only order is each side's own. It is one relation all the way.
+Start again from ports. A **line** is a pair of ports. An expression holds some ports, and its own lines are the pairs of ports it holds.
+
+**Other and fusion.** Two lines are other exactly when they share one port. Fusion is `other` on the ports: the shared port cancels, and the outer ports stay. `AC + CB = AB`. [`shared_port_is_other`] Lines that share no port are silent. [`no_shared_port_is_silent`]
+
+**Step 1 was already a meeting.** Side 1 holds A and C. Side 2 holds C and B. They share C.
+
+| Charge | Line | Whose |
+|---|---|---|
+| a | AC | side 1's |
+| b | CB | side 2's |
+| both | AB | neither's: its two ports are held by two different sides |
+| neither | none | |
+
+So the four charges of step 3 are what one shared port makes of two sides. Steps 3 to 9 and 13 to 18 can be read as this one meeting.
+
+**Why two sides can meet.** Let the two sides fuse any number of their own lines.
+
+- With no port in common, no line across is ever made. [`no_port_no_crossing`]
+- With one port c in common, every line across is made: `pc + cq = pq`. [`port_makes_crossing`]
+
+**So two expressions can meet directly exactly when they share a port.** This is now a result, and not something put in. (A third side that shares a port with each can still join them, because links compose.)
+
+**Two kinds of port.** AC and CB are questions, and their fusion AB is a quarter turn (step 7). For that, A and B must be of one kind, and C of the other. A line between unlike ports is a question. A line between like ports is a turn. (`port_checks.py`, every pair of 6 ports.) The turn by a line exchanges its two ports, and does nothing else. So a line always stays a line. [`turn_exchanges`]
+
+The record has two fields and a boundary where they meet. Two kinds of port, with every question going from one kind to the other, look like that. That is my reading, and it is not proved.
+
+**The state is a pairing.** Let all the forced questions be lines. Then every port is in exactly one of them: each port has one partner.
+
+- p with its partner is forced. p with any other unlike port is exactly balanced: one whole bit.
+- Ask the line pq, where p was with r and q was with s. Now p is with q, **and r is with s**. [`rewiring`, `silent_stays`]
+- It stays a pairing, always between unlike ports. [`stays_a_pairing`, `stays_unlike`]
+- All other ports stand still. [`rest_stands_still`]
+
+That is the whole law of the step: **ask a line, and partners change.** The fusion `pr + qs` is silent to pq, so it is kept, and that is why r and s find each other. (`port_checks.py` walks 384 random steps on the full table of amounts, with 4 to 10 ports. The state is the pairing after every step, and every real step is one whole bit.)
+
+**How a link is made.** Side 1 takes c: p is with c. Then side 2 takes c: q is with c. Now p, inside side 1, is with q's old partner, inside side 2. [`two_takes`] Two takes of one port, and there is a line across. Neither side asked anything about the other. If they share no port, and start with no line across, they can never make one by their own lines. [`stays_apart`]
+
+**What of steps 19 to 28 comes back, and what changes.**
+
+| Earlier | From the shared port |
+|---|---|
+| A link is made only at a port | Now proved. It takes two takes of one shared port |
+| Links compose | Comes back: a side asks a line on two of its ports, and the partners of those ports, wherever they are, become partners |
+| One whole bit for each real step | Comes back |
+| The rest stands still, and no common clock | Comes back |
+| The beat of two | Comes back as **who holds the port**. While 1 holds c, 2's line to c is open, and the reverse |
+| Nothing one side does shows at the other | Changes. It holds for lines off the shared port. A take of the shared port does show: that is the contact |
+| The only order is each side's own | Changes. Two takes of the same port by two sides are other, so their order matters too |
+| Any two sides can ask Y | Falls. They need lines across, and those need a shared port |
+
+**What Y costs.** Y is on four ports, two of each side, all of one kind. Lines alone never force it: every partner is of the other kind, so those four ports never close among themselves. To ask it, two lines across are spent. Each side asks one question on four of its own ports: its two ports of Y, and its ends of the two lines. Each reply alone is an even bit. The two replies together give the answer to Y, with the right weights. (`port_checks.py`, exact, 10 random states.) So the group law of step 28 stands, at that price: two lines across and two messages for each meeting question. One thing is left over: a turn of one side stays tied to the spent ports. Clearing it is not done here.
+
+**Sovereign, from ports.** What is private to an expression is what is on ports that no one else holds. What it shows is what it does at a shared port. No rule adds that. It is what "no shared port is silent" says.
+
+## 30. It closes
+
+Start: two things are other. Step 5: that means their order matters. Step 7: that means they are at right angles. Step 12: for a given set of steps, order is the only choice, and it exists exactly where two steps are other. Step 16: entropy is how far a state is other to its own copy. Step 20: the four charges it makes are the four ways two sides can be joined. Step 23: `other` is also how two links make a third. Step 25: the sign of a square is a thing's `change` with itself, and what a side has open is its lean along the axis that only a meeting has. Step 26: one frame serves all states up to four wires, and `change` is what ends it. Step 27: an own question and the meeting question are other, and each opens the other. Step 28: joined sides act as one side. Step 29: two things are other when they share one port, so the pair of step 1 is already two sides at one port. It is one relation all the way.
 
 | | Forced | Balanced |
 |---|---|---|
@@ -588,7 +646,8 @@ In short:
 9. One frame can serve all states up to four wires, and no more.
 10. A state is the question it forces. Asking itself cuts the link and opens the meeting. The meeting makes the link and opens the self.
 11. Joined expressions are one expression. Meeting multiplies, leaving divides, and nothing is lost.
-12. The only order is each side's own.
+12. Two can meet directly exactly when they share a port. Ask a line, and partners change.
+13. The only order is each side's own, and who took the shared port first.
 
 ## What is put in, and not derived
 
@@ -599,21 +658,19 @@ In short:
 - That the state of several sides is one table of amounts, and that asking keeps the part that fits the reply (steps 19 to 23).
 - That a reply is a fact about the case that holds, and does not alter that case (step 12). Turns do alter it, and they are treated separately.
 
-- **That any two sides can ask the meeting question, and that the questions of one side are silent to the questions of the other (steps 19 to 28).** This is the largest thing put in. See the next lines.
-
-**Ports on the fusion boundary are not derived here yet.** In the record, two expressions meet only through a port that both hold on the fusion boundary. A line is a pair of ports, two lines are other when they share exactly one port, and fusion cancels the shared port.
-
-- That fits steps 1 to 6. Put a on ports A and B, and b on ports B and C. Then a + b is on A and C, and the table of step 3 is the count of shared ports.
-- It does not fit steps 19 to 28 as they stand. There, each side has its own ports and shares none, and Y is asked by any two sides without a reason why they can. If two sides do hold one port in common, some of their lines are other, and are not silent.
-- "Port" in steps 11, 20 and 22 means a place where answers pass. It is not yet the shared port of the fusion boundary.
-- The two fields and the boundary between them are not used at all.
+- That a side has ports, that a line is a pair of ports, that a side asks only lines on ports it holds, and that ports have a sign rule: different ports are other, and a line between unlike ports squares to `+1` (step 29).
+- In steps 19 to 28, that the questions of one side are silent to the questions of the other. Step 29 says when: off the shared port.
 
 ## Not done here
 
+- The two fields and the boundary between them, as more than a reading (step 29). The two kinds of port are found. That they are the two fields is not shown.
+- Where the ports come from, and how an expression comes to hold one.
+- The turn that stays tied to the spent ports when Y is asked (step 29).
+- Port states between two pairings, with amounts in between.
 - A proof that 10, 11, 13 and 17 axes are the most for 5 to 8 wires. They are the most found.
 - The mixed-axes part of step 26, in Lean.
 - The proof that the true pair share is the least that side 3 can leave.
-- The law of step 28 with the other joint questions and the plain port added.
+- "Port" in step 22 means one answer on many wires. How that comes from the ports of step 29 is not shown.
 - Whether the amounts in the table of step 23 are the least that will do.
 - A full sharing law for four or more sides. Step 21 gives the total for any number, and the exact split for three.
 - More than one pair of charges on one side, except where a theorem says any size (steps 6 and 12).
