@@ -868,6 +868,54 @@ neutral step (zero turns, answer kept, nothing erased). Condition 3 is the same 
 8c's requirement in the Beal derivation ("each step adds a distinction"). So Fork's open
 question and Beal's reduce to one premise: why a step must add a distinction at all.
 
+## 10. Why a step must add a distinction (`step_adds_distinction.py`)
+
+The premise shared by Beal (8c) and Fork (9b): each step adds a distinction. It splits into
+three statements, each with a one-line proof, checked over every comparison form on GF(2)^n
+for n = 2 to 5 (1,098 forms, degenerate ones included), every profile and every actor.
+
+**1. A step that adds no distinction is not a step (F22).** A state is a trace up to "same
+response to every future" (F21, F22). An action that leaves the class unchanged is the
+identity on states: no reading and no later turns can tell it from not acting (checked on
+the B05 process). So "each step adds a distinction" is not an assumption about steps; it is
+what a step is once states have emerged.
+
+**2. Everything that is something can be changed, and its own former value sees the
+change.** T_y(x) = x + B(y, x) y, so the reading by x's old value gives
+
+    B(x, T_y x) = B(x, x) + B(y, x) B(x, y) = B(y, x).
+
+Self-silence (B(x, x) = 0) makes the old value read 0; the reading flips to 1 exactly when
+the turn changes x. And non-degeneracy (F8), which is the identity of indiscernibles
+(distinct profiles have distinct comparison rows), gives every nonzero profile a positive
+partner y, so a changing step exists for every profile that is not nothing.
+
+**3. What no step can change is indiscernible from nothing.** T_y x = x for every y exactly
+when B(., x) = 0, that is, when x is in the radical: no reading tells x from 0. In a
+non-degenerate frame only 0 is unchangeable.
+
+**And it does not run out.** After a changing step the new profile x + y again has a positive
+partner (B(y, x + y) = B(y, x) = 1), so a changing step is always available again
+("repeat after composition", step 6).
+
+**Frozen only relative to a requirement.** Fork's 11,552 frozen functions (9b) are not frozen
+in the frame: every nonzero profile still has changing turns. They are frozen because every
+move of their memory changes the required answer. Stasis is a property of a requirement, not
+of what there is.
+
+**Together.** In the frame there is no step that adds nothing (1); everything discernible
+can be changed and registers its own change (2); what cannot be changed is not there (3).
+So the frame does not need "each step adds a distinction" as a premise: it follows from F22,
+self-silence and the identity of indiscernibles. Being discernible and being changeable are
+the same condition.
+
+**What is still not derived: that a step happens at all.** The frame now forces what a step
+is, that one is always available to everything that is something, and (8 to 9b) which step
+it is. It does not force the trace to extend: an encounter occurring is not derived from the
+comparisons. That is the question of the clock, which the CLAUDE.md note records as needing
+"very different treatment", and it is the remaining form of "whether the start forces its own
+contract".
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
@@ -884,7 +932,8 @@ question and Beal's reduce to one premise: why a step must add a distinction at 
    that are not cosets, and any n = 2^k >= 8.
 9. B14's premises: all derived (8 to 8d) from F16 fibre by fibre and the algorithm's
    step 5. What rests on interpretation: reading step 5 as least turns and as least window.
-9b. Fork and Beal now share one premise: why a step must add a distinction at all (9b).
+9b. Fork and Beal shared one premise: why a step must add a distinction. Derived (10) from
+    F22, self-silence and the identity of indiscernibles. Left: that a step happens at all.
 10. Lean: none of the written proofs of the record or of this folder was machine-checked.
    The Lean sources of the Beal session are not in this collection. The parity argument
    is a classical kind of argument; I did not check the literature for the statement.

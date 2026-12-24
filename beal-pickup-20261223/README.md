@@ -8,6 +8,7 @@ with supplements in `05-`, `08-`, `09-`, `10-sprint30*` of the same zip and `11-
 `14-sprint30*` of the two later zips under `20261222-codex-recovery-additions`.
 
 - `NEW-RESULTS.md`: what was added here. Start with this file.
+- `step_adds_distinction.py`: why a step must add a distinction (every comparison form, n = 2 to 5).
 - `fork_occurrence.py`: why the unique answer-preserving turn occurs (census over all words).
 - `FORK-LEDGER.md`: the Fork session, every result, with `fork_replay.py` and `fork_bridges.py`.
 - `LEDGER.md`: all 62 results of the session, each as record, query, control, status.
