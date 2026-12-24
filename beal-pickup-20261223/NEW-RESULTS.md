@@ -213,13 +213,23 @@ a = 5u whose largest u is exactly the stated value, not all values up to it. So 
 found" in those outputs is weaker than it reads. It no longer matters for p = 5 (11 and 16
 are proved, 13 is found).
 
-**The state for p = 7, six means.** Past 21 the exact tests exclude m = 22, 25, 29, 36, 43
-(2-adic, level 6, `b16_local2_p7.out`; the same lengths as the parity test) and 50, 57
-(parity test). The 3-adic test at level 3 excludes nothing up to 48. Deeper 2-adic tests on part of the
-equations (level 7 with four of the six, level 8 with three) also exclude nothing more.
-No collision is known for p = 7. Searched without a hit: m = 23, 24, 26, 27 with largest u = 3; m = 23 with
-largest u = 2 to 9 for the one pattern "every residue modulo 23 once" (`b16_p7_m23.out`).
-The first length past 21 that has a collision is open.
+**The state for p = 7, six means.** No collision is known for p = 7.
+- Runs (lengths with no collision, by remainder modulo 7): remainder 1 at least to 57
+  (the protected class of 2a); remainder 4 at least to 25 (parity test); remainders 2, 3,
+  5, 6 at least to 16, 17, 19, 20 (the record's theorem).
+- Exact tests that exclude nothing more: 2-adic level 6 with all six equations, level 7
+  with four, level 8 with three; 3-adic level 3 (`b16_local2_p7.out`).
+- A condition on the short list: it must have at least 4 distinct values. A list with at
+  most 3 distinct values is fixed by its first 6 moments (Gauss), so the other list would
+  be the same distribution and its length a multiple of 7.
+- Searches without a hit: m = 23, 24, 26, 27, 30 with a = 7u, largest u = 3; m = 23 with
+  largest u = 2 to 9 for the pattern "every residue modulo 23 once"; symmetric lists at
+  m = 30, 31, 33, 34 with entries up to 56 (`b16_p7_symmetric.out`).
+- Estimate (my count of unknowns against conditions, not a result): the number of
+  collisions with entries up to B is about B^(m-14) / (m! · 4·10^9). This passes 1 only
+  near m = 100 with B near 90. So the first collisions for p = 7 are probably long, dense
+  lists, out of reach of these searches. A lattice method on the multiplicities (they
+  satisfy 7 linear equations) is the tool to try next.
 
 ### 2c. The least added distinction past the bound
 
@@ -391,7 +401,7 @@ Three lengths 2m-2, 2m-1, 2m with weights 1/6, 1/2, 1/3: distance times 4^m grow
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
    Known: remainder 1 runs at least to 57, remainder 4 at least to 25, the others at least
    to 16, 17, 19, 20.
-2. p = 7: no collision is known at all. 23, 24, 26, 27 have none in small windows.
+2. p = 7: no collision is known at all (2b gives what was tried and an estimate).
 3. The parity decoder with the least number of means: can the extra means (one, or h
    for an even length) be removed? (2d)
 4. A short proof that p = 5, m = 16 has no collision (the machine test is exact, but long).
