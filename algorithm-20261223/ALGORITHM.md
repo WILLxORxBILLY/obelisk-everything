@@ -616,6 +616,51 @@ There are 74 checks of my own. There are 15 in `checks/algorithm_check.py`, 30 i
   - the house network example;
   - the BACKREACTION self-check files.
 
+
+## 1.18 How the checks are rooted in .obl and the Obelisk core (Dec 24)
+
+Billy asked how any of this is rooted in .obl logic and definitions and in the theory of Obelisk itself. Here is the honest answer, in three layers.
+
+**Layer 1: the judgment is .obl.** The language's semantic core is: "q ::= input | other(q,q) | change(q,q)", with "other(p,q)(x)   = p(x) XOR q(x)", "change(p,q)(x)  = p(x) AND q(x)" and "R → Q           iff every x,y in X with R(x)=R(y) have Q(x)=Q(y)" (`1-obl-language/20261222-repo-obelisk-obl-foundations/obl-complete-edition/Blueprint.md`, §03). `covers` returns a decoder or the least collision. `force` scans one fibre into infeasible, 0, 1 or free.
+- My earlier replays wrote this test directly in Python.
+- To root them, I wrote an evaluator of exactly these core words from those definitions (`checks/obl_core.py`; it is not Obelisk Core). I re-ran key results as .obl judgments through it (`checks/obl_judgments.py`, log `checks/obl_judgments.log`).
+- Every judgment comes out as the source states. For example:
+  - `prove covers(round 3 set, origin)` and `refute covers(round 4 set, origin)` with `force` = free on 540 answers (SignArrow);
+  - `refute covers(current readout o, readout after context c)`, least collision (a,b) (the three-record minimum, which is `reuse`);
+  - `prove covers(readings at 19,26,37,44,81,103, u)` but `refute` with five (HC₄);
+  - `refute covers` for every five completion answers, all 4,368 sets (continuation readout).
+
+**Layer 2: the algebra is the core's, built from a supplied comparison table.** The core builds the comparison space as $V=F_2^m/\ker M$ with $B([x],[y])=x^TMy$ from a symmetric, self-silent table M. It defines the turn $T_a(x)=x+B(a,x)a$, which is involutive and obeys the crossing law (same file, §03). My evaluator builds B and $T_a$ from M as `other` and `change` terms. For the two-cell table, the path D of `standing-3e80` and the rows of `gamma-reduction`, B is alternating, symmetric and separating, $T_a$ is involutive, and $T_aT_x=T_{T_ax}T_a$ holds. So those studies use core objects. What they supply is the table M and the availability of the turns. The studies say so:
+- "Keep the original comparison table and all active permissions available." (`standing-3e80/Proof.md`, line 11);
+- "This proof takes the earlier family of turns as input, not as a consequence of bare distinguishability." (`transport-cost/README.md`, line 19);
+- "This is a relabeling of profiles that preserves every comparison. Physical availability is a separate question." (`witness-scalar/Reduction.md`, line 17).
+
+**Layer 3: most models supply more, and the record says where.** In F12's terms, (X, S, T, A, C), the supplied parts sit in S (readings) and A (allowed constructions). Examples:
+
+| Study | What is supplied, in its own words | F12 field |
+|---|---|---|
+| `SignArrow-3e80` | the matchings and their rounds: "Each next round is an additional scheduling rule." (`Proof.md`, line 37) | A |
+| `persistent-memory` | "The dynamics is stipulated." (`README.md`, line 18) | A |
+| `continuation-readout` | the completion bit: "We have no procedure here to physically measure that bit or select C76 over zero." (`README.md`, line 3) | S |
+| `descent-3e80-ports`, `wiring-01a290db` | the mod-4 chart: "Use its crossing B(a,b)=(2a−b,a) modulo four" and "The lattice order is additional structure in this bridge." (`wiring-01a290db/Report.md`, line 11) | A |
+| `hc4-obl-compose` | "The basis comparison table, permitted turns and their order are supplied." (`README.md`, line 9) | S, A |
+| entropy and the cone | "**Weights are part of the premise.**" (`Q113`) | S |
+
+The language says plainly why this layer cannot be derived from the algebra: "This proves an algebraic replacement. A rule that refuses silent pairs, a rule that swaps them and an agent that requests neither can all use that algebra. It does not choose among them." (`1-obl-language/20261222-repo-obelisk-obl-foundations/obl-complete-edition/Blueprint.md`, line 122).
+
+**Which checks are forcing results, rooted in otherness itself.** Some results derive a primitive instead of supplying it:
+- XOR forced at fusion (replay 18);
+- only silence or shared-incidence parity as the comparison law (replay 19);
+- the active crossing as the one surviving term of 16 (replay 6);
+- the quarter turn as the one single-cycle shift (replay 21, with reachability supplied);
+- the triangle law $F(x,y)=(2x-y,x)$ selected from six by one observed triangle (index 18);
+- the 4,096 sign tables cut to 8 by reusing a parent (index 26);
+- symmetry as recovery (replay 30).
+
+These are the checks rooted in Obelisk's theory, not only in a study's model.
+
+**My reading.** The algorithm is rooted at two levels. Its test is the .obl judgment `covers`/`force`, and its algebra is the core's B and $T_a$. Every exact count I checked is that judgment run on a model. But the models' tables, dynamics, menus, charts and weights are supplied, and the studies say so. My checks show the studies computed correctly from what they supplied. They do not show that what they supplied follows from Obelisk. That gap is the same one every dimension of the record leaves open: what is supplied, and whether anything forces it. The forcing results above are where the record narrows it.
+
 ---
 
 # Part 2. How it is invoked

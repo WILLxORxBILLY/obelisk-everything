@@ -1,0 +1,28 @@
+== A. The comparison form and the turn are core objects (Blueprint.md section 03)
+two cells: B alternating True, symmetric True, separating True; T_a involutive True; crossing T_a T_x = T_(T_a x) T_a True
+path D on eight anchors: B alternating True, symmetric True, separating True; T_a involutive True; crossing T_a T_x = T_(T_a x) T_a True
+gamma-reduction rows: B alternating True, symmetric True, separating True; T_a involutive True; crossing T_a T_x = T_(T_a x) T_a True
+== B. SignArrow (3-studies/exchange-and-witnesses/SignArrow-3e80): origin from the unmarked comparison set
+prove covers(round 0 set, origin)   [as stated]
+prove covers(round 1 set, origin)   [as stated]
+prove covers(round 2 set, origin)   [as stated]
+prove covers(round 3 set, origin)   [as stated]
+refute covers(round 4 set, origin)   least collision (0, 1)   [as stated]
+force(round 4 set, its one value, origin) = free with 540 witnessed answers
+== C. Quantized pairings (3-studies/memory-and-records/persistent-memory/Precision.md section 6): label plus readout
+refute covers(bins at time 2, start)   least collision (3, 4)   [as stated]
+prove covers(bins at time 2 + one stored bit, start)   [as stated]
+one fixed label for all seven times must make every (label, bins_t) record cover the start: True with 8 labels; with any 4-valued label some time fails: True
+== D. Unknown subspace (3-studies/memory-and-records/continuation-readout)
+prove covers(six answers [W+U=V], W)   [as stated]
+every five answers: refute covers for all 4368 of 4368 five-sets
+== E. Three-record minimum (3-studies/memory-and-records/memory-from-composition/core.md): reuse as covers
+refute covers(current readout o, readout after context c)   least collision (0, 1)   [as stated]
+== F. Clock-free (3-studies/exchange-and-witnesses/clock-free): erasure of three tests
+refute covers(all tests but 0,1,2, start)   least collision (15, 32)   [as stated]
+prove covers(all tests but 0,2,4, start)   [as stated]
+== G. One message for several readers, Study 59 (obl-reconciliation-20261220/Release.md)
+no single label with up to 3 values satisfies covers for both readers and no extra distinction: as stated
+== H. HC4 six readings (3-studies/computation/hc4-native-repair), from H in hc4-residual-audit/README.md
+prove covers(readings at 19,26,37,44,81,103, u)   [as stated]
+refute covers(readings at 19,26,37,44,81, u)   least collision (0, 8)   [as stated]
