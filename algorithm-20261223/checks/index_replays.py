@@ -947,3 +947,25 @@ fixed=[x for x in range(1,256) if R(x)==x]; fixed0=sum(1 for x in fixed if c(x)=
 print("D invertible:",inv,"| path form = z(a).z(x):",form_ok,"| Dv = all ones only for v =",sol,"(102 = B+C+F+G:",102==0b01100110,") Q(102) =",Q(102))
 print("c(x) = Q(x+102):",c_ok,"| c(a)=0 on all nine axes:",axes_ok,"| every active turn flips c:",flip_ok)
 print("nonzero colour zero / one:",zero,one,"-> walk length >=",2*zero,"| reversal-fixed nonzero profiles:",len(fixed),"of colour zero:",fixed0,"| folded counts:",(zero+fixed0)//2,(one+len(fixed)-fixed0)//2)
+print("== 26. One active triple: 4,096 tables, eight survive the repeated-outer-letter checks (3-studies/whole-picture-and-reviews/weave-second-01a28a52/Synthesis.md, section 2)")
+import itertools
+ch=['A','B','C']; third=lambda X,Y:[c for c in ch if c not in (X,Y)][0]
+els=[(s,X) for X in ch for s in (1,-1)]
+pairs=[(x,y) for x in els for y in els if x[1]!=y[1]]
+base=sorted({tuple(sorted([x,y])) for x,y in pairs})
+assert len(pairs)==24 and len(base)==12
+good=0; tables=0
+for bits in itertools.product((1,-1),repeat=12):
+    tab={}
+    for (x,y),b in zip(base,bits):
+        Z=third(x[1],y[1]); tab[(x,y)]=(b,Z); tab[(y,x)]=(-b,Z)
+    tables+=1
+    ok=True
+    for x in els:
+        for y in els:
+            if x[1]==y[1]: continue
+            left=tab[(tab[(x,y)],x)]; right=tab[(x,tab[(y,x)])]
+            if left!=right: ok=False; break
+        if not ok: break
+    good+=ok
+print("tables satisfying the order condition:",tables,"| satisfying every repeated-outer-letter check (xy)x = x(yx):",good,"(source: 4,096 and 8)")

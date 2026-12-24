@@ -528,7 +528,9 @@ These confirm section 1.14, sense 1: the test must include the questions that th
    - 135 nonzero states have color zero and 120 color one, so a recurring walk needs at least 270 steps;
    - 15 profiles are fixed by reversal, 7 of color zero, giving folded counts 71 and 64.
 
-   Not checked: the attaining walks of 270 and 296. The 135/120 split is the same one behind the 240-of-255 selector obstruction (check 16 of `replay_check.py`: 63 + 72 and 56 + 64). Two separate studies meet the same quadratic form.
+   Not yet found: an attaining walk of 270. A local search reached walks covering 119 of the 120 color-one states; a longer search is running. The 296 bound is not checked. The 135/120 split is the same one behind the 240-of-255 selector obstruction (check 16 of `replay_check.py`: 63 + 72 and 56 + 64). Two separate studies meet the same quadratic form.
+
+26. **A sign must be used, not only made** (`3-studies/whole-picture-and-reviews/weave-second-01a28a52`, section 2). On one active triple with signed forms, the order condition leaves 12 free sign bits: 4,096 tables. Exactly 8 satisfy every check $(xy)x=x(yx)$, as stated. So the consistency of reusing a parent forces the second contact to read the sign of the first.
 
 **Skipped:** `grounding-29199` ("3 of 29 columns"). Its closure circuit is defined in another folder, and the wording is not exact enough to rebuild it without guessing.
 
@@ -540,7 +542,7 @@ These confirm section 1.14, sense 1: the test must include the questions that th
 - `cycle-reuse-01a29159` says "An invariant quadratic had been treated as affine."
 - `obl-a1-a2-derivation` proposes changes to decisions 03, 04 and 16 of the Dec 20 language reconciliation.
 
-Apart from the twenty-five replays above, none of these was rerun by me. The P vs NP cycle folders and several outside-problem folders use very confident wording. Nobody rechecked them.
+Apart from the twenty-six replays above, none of these was rerun by me. The P vs NP cycle folders and several outside-problem folders use very confident wording. Nobody rechecked them.
 
 ---
 
