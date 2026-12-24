@@ -453,6 +453,23 @@ These confirm section 1.14, sense 1: the test must include the questions that th
 6. **Stored bits for matched comparisons** (`3-studies/computation/pnp-port-reduction`). I computed dim V − 1 by closing the future readings under all turns. It equals $n+D+[k>0]$ on 44 cases, including the mixed component shapes [2,4], [2,2,4], [4,4] and [2,6].
 7. **The forced bit, 16 to 32** (`3-studies/exchange-and-witnesses/loops-01a2915b`). On the order-16 group E no lift η satisfies $\eta(gh)=\eta(g)+\eta(h)+b(g)a(h)$. The stated order-32 extension is associative, maps onto E and carries the lift. Not checked: the bound "The least possible order is 64", which runs over all groups.
 
+8. **The last reversible step** (`3-studies/exchange-and-witnesses/SignArrow-3e80`). I walked the actual 90-occurrence matchings.
+   - ★ is the midpoint on all 2,025 pairs.
+   - The rounds have sizes 4, 9, 21, 41 and 45, with holes ±6 and ±17 at round 3.
+   - Every one of the 540 origins is recovered through round 3, and all merge at round 4.
+   - Adding none, ±6, ±17 or both gives 1, 1, 3 and 540 targets per reading. The triples (1,14,16), (2,13,17), (4,11,19) and (7,8,22) come out as stated.
+   - Only ±1 fixes both local pairs.
+   - So the only safe strict enlargement is ±6; the next one destroys the origin.
+9. **The Neighborhood Deficit Theorem** (`3-studies/memory-and-records/memory-invariant`). On all 33,866 labeled graphs with 2 to 6 cells, the maximum matching is $n-\delta$. On all 62,523 requested pairs up to 4 cells, the construction's letters agree or one is identity. The six-cell path gives $D=64$ and the star gives $D=1{,}024$. Not checked: the quantum lower bound, which is a written proof over arbitrary devices.
+10. **Witness flips** (`3-studies/exchange-and-witnesses/witness-scalar`). $T_v=T_aT_{a+v}T_a$ for a common witness a holds in 1, 2 and 3 cells. Every flip is reached from the witnesses of any one distinction. Each flip minus the identity has rank one, and two distinct flips composed have rank two.
+11. **The Transport Dichotomy and One Bit Witness theorems** (`3-studies/exchange-and-witnesses/transport-cost`).
+   - Merging any one pair and closing under all turns merges everything, in 1, 2 and 3 cells. So a record that keeps one distinction and continues every turn must keep the whole state.
+   - m perpendicular marks detect the order of every positive pair, and no set of m − 1 marks does (checked fully for m = 1 and 2).
+   - Dimension 4 has 60 positive and 45 commuting pairs.
+12. **The record optimum** (`3-studies/exchange-and-witnesses/01a2820c-untracked-v7/record-optimum`). From the stated law, $P/28=0.2387158626919768$ at 20% noise; the source gives 0.2387158626919…. The switch where four-position interference must vanish is where $D(1/18)$ changes sign, at 0.04348533668489; the source gives 0.0434853366848…. My first try used a different criterion and got 1/23; that was my error, not the source's. Not checked: the stabilizer crossing at 0.24486…, which needs a polynomial from another study.
+
+**Skipped:** `grounding-29199` ("3 of 29 columns"). Its closure circuit is defined in another folder, and the wording is not exact enough to rebuild it without guessing.
+
 **Could not rerun:** `nist-recovery`. Its raw NIST tables are not in the collection; the folder holds only the README and a Lean file.
 
 **Corrections the studies make to themselves.** 13 folders are corrections. Four affect claims elsewhere in the record:
@@ -461,7 +478,7 @@ These confirm section 1.14, sense 1: the test must include the questions that th
 - `cycle-reuse-01a29159` says "An invariant quadratic had been treated as affine."
 - `obl-a1-a2-derivation` proposes changes to decisions 03, 04 and 16 of the Dec 20 language reconciliation.
 
-Apart from the seven replays above, none of these was rerun by me. The P vs NP cycle folders and several outside-problem folders use very confident wording. Nobody rechecked them.
+Apart from the twelve replays above, none of these was rerun by me. The P vs NP cycle folders and several outside-problem folders use very confident wording. Nobody rechecked them.
 
 ---
 

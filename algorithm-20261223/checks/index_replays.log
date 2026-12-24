@@ -1,5 +1,5 @@
 == 1. Junction Theorem (3-studies/exchange-and-witnesses/descent-3e80-ports/Proof.md, Evidence.md)
-graphs/ranks {3: (4, {0: 4, 1: 16}), 4: (38, {0: 38, 1: 36, 2: 550}), 5: (728, {0: 216, 1: 198, 2: 855, 3: 7467})} cases 9380 formula failures 0 time 32.2
+graphs/ranks {3: (4, {0: 4, 1: 16}), 4: (38, {0: 38, 1: 36, 2: 550}), 5: (728, {0: 216, 1: 198, 2: 855, 3: 7467})} cases 9380 formula failures 0 time 26.5
 == 2. continuation-readout (3-studies/memory-and-records/continuation-readout/README.md)
 named 8 fixed 7 adaptive 5 transcripts 4 preparations 3
 every 16 fixed 6 adaptive 5 transcripts 4 preparations 3
@@ -18,6 +18,30 @@ stored bits = n + D + [k>0] on 39 cases: True
 mixed shapes: [(13, 13, [2, 4]), (7, 7, [2, 2, 2]), (15, 15, [2, 2, 4]), (20, 20, [4, 4]), (24, 24, [2, 6])] all equal: True
 == 7. Loops: the forced bit, 16 to 32 (3-studies/exchange-and-witnesses/loops-01a2915b/Report.md)
 no lift eta on E (order 16): True | order-32 extension: associative True homomorphism onto E True eta=t satisfies the law True
+== 8. SignArrow: the last reversible step (3-studies/exchange-and-witnesses/SignArrow-3e80/Proof.md, sections 2 to 4)
+star = midpoint on all 2,025 pairs: True
+round sizes [4, 9, 21, 41, 45] round 1, 2 contents True True round 3 holes ±6, ±17: True
+targets 540 max targets per reading, rounds 0-4: [1, 1, 1, 1, 540]
+forced extension, targets per reading: {'none': 1, '+-6': 1, '+-17': 3, 'both': 540}
+triples [(1, 14, 16), (2, 13, 17), (4, 11, 19), (7, 8, 22)] | orders of 3 and 5: 15 9 multipliers True fixing both pairs: [1, 44]
+== 9. Neighborhood Deficit Theorem (3-studies/memory-and-records/memory-invariant/README.md)
+graphs 33866 matching M = n - delta on all: True | requested pairs checked (n<=4): 62523 letters agree or one is identity: True
+six-cell path: delta 0 D = 64 | six-cell star: delta 4 D = 1024
+== 10. Witness flips (3-studies/exchange-and-witnesses/witness-scalar/Reduction.md)
+m = 1 cells: T_v = T_a T_(a+v) T_a with a common witness, every v reached, rank 1 and 2: (True, True, True)
+m = 2 cells: T_v = T_a T_(a+v) T_a with a common witness, every v reached, rank 1 and 2: (True, True, True)
+m = 3 cells: T_v = T_a T_(a+v) T_a with a common witness, every v reached, rank 1 and 2: (True, True, True)
+== 11. Transport Dichotomy and One Bit Witness (3-studies/exchange-and-witnesses/transport-cost/README.md)
+m = 1 merging any pair under all turns merges everything: True
+m = 2 merging any pair under all turns merges everything: True
+m = 3 merging any pair under all turns merges everything: True
+m = 1 {'positive': 3, 'commuting': 0, 'construction works': True, 'any set of m-1 marks works': False}
+m = 2 {'positive': 60, 'commuting': 45, 'construction works': True, 'any set of m-1 marks works': False}
+m = 3 {'positive': 1008, 'commuting': 945, 'construction works': True}
+== 12. Record optimum at 20% noise and the 0.04348... switch (3-studies/exchange-and-witnesses/01a2820c-untracked-v7/record-optimum/README.md). My first switch criterion (where b changes branch) gave 1/23 and was wrong; the switch is where D(1/18) changes sign.
+t=1/5: P = 6.6840441553753528 | P/28 = 0.2387158626919768 | s = 0.110342359856 b = 0.110342359856
+switch where 2r/(1+14r) reaches s: 0.04347826086956
+where D(1/18) changes sign: 0.04348533668489 | sign below: nonnegative
 
 == 1 (full run with --full, same code, Dec 24)
 graphs/ranks {3: (4, {0: 4, 1: 16}), 4: (38, {0: 38, 1: 36, 2: 550}), 5: (728, {0: 728, 1: 360, 2: 2195, 3: 51965})} cases 55892 formula failures 0 time 201.9

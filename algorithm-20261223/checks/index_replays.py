@@ -319,3 +319,225 @@ hom=all(pi(m32(g,h))==mul(pi(g),pi(h)) for g in G for h in G)
 onto=len({pi(g) for g in G})==16
 lift=all(m32(g,h)[2]==(g[2]+h[2]+b(pi(g))*a(pi(h)))%2 for g in G for h in G)
 print("no lift eta on E (order 16):",no_lift_E,"| order-32 extension: associative",assoc,"homomorphism onto E",hom and onto,"eta=t satisfies the law",lift)
+print("== 8. SignArrow: the last reversible step (3-studies/exchange-and-witnesses/SignArrow-3e80/Proof.md, sections 2 to 4)")
+import itertools, collections, math
+N=45; half=lambda x:(x*23)%N
+# 1. the star operation by walking the alternating component of R_i and R_j (R_i joins e_x to o_{x-i})
+def star(i,j):
+    pairs={}
+    for x in range(N):
+        # walk from e_x: alternate R_i (e->o), R_j (o->e), ...; go halfway around the component
+        comp_len=N//math.gcd(N,(j-i)%N) if i!=j else 1
+        node=('e',x); steps=0; use_i=True
+        while steps<comp_len:
+            if node[0]=='e':
+                node=('o',(node[1]-(i if use_i else j))%N)
+            else:
+                node=('e',(node[1]+(i if use_i else j))%N)
+            use_i=not use_i; steps+=1
+        pairs[x]=node
+    # result must be a matching R_k: e_x -> o_{x-k}
+    ks={(x-pairs[x][1])%N for x in range(N) if pairs[x][0]=='o'}
+    return ks
+star_ok=all(star(i,j)=={half(i+j)} for i in range(N) for j in range(N))
+# 2. rounds of M from S0 = {±3, ±5}
+M=lambda S:{half(a+b) for a in S for b in S}
+S=[{3,42,5,40}]
+for _ in range(4): S.append(M(S[-1]))
+sizes=[len(s) for s in S]
+miss3=sorted(set(range(N))-S[3]); r3_ok=set(miss3)=={6,39,17,28}
+r1_ok=S[1]=={0,1,44,3,42,4,41,5,40}
+r2_ok=S[2]=={0}|{x for d in range(1,6) for x in (d,N-d)}|{x for d in range(18,23) for x in (d,N-d)}
+# 3. origins T(v,u) = {v-8u, v+8u}; reading of an origin = image of the reference set under x -> v + u x
+units=[u for u in range(1,N) if math.gcd(u,N)==1]
+targets={}
+for v in range(N):
+    for u in units:
+        targets.setdefault(frozenset({(v-8*u)%N,(v+8*u)%N}),(v,u))
+img=lambda S0,v,u:frozenset((v+u*x)%N for x in S0)
+def per_reading(sets):
+    fib=collections.defaultdict(set)
+    for T,(v,u) in targets.items(): fib[img(sets,v,u)].add(T)
+    return max(len(f) for f in fib.values())
+rec=[per_reading(S[k]) for k in range(5)]
+add={'none':set(),'+-6':{6,39},'+-17':{17,28},'both':{6,39,17,28}}
+table={k:per_reading(S[3]|a) for k,a in add.items()}
+# triples of u (up to sign) sharing the holes {±6u} after adding ±17
+grp=collections.defaultdict(set)
+for u in units: grp[frozenset({(6*u)%N,(-6*u)%N})].add(min(u,N-u))
+triples=sorted(tuple(sorted(g)) for g in grp.values())
+# subgroup orders and multipliers
+order=lambda a:N//math.gcd(a,N)
+mult_ok=(16*3)%N==3 and {(8*5)%N,(8*40)%N}=={5,40} and {(16*8)%N,(16*37)%N}!={8,37}
+both_fixed=[m for m in units if {(m*3)%N,(m*42)%N}=={3,42} and {(m*5)%N,(m*40)%N}=={5,40}]
+print("star = midpoint on all 2,025 pairs:",star_ok)
+print("round sizes",sizes,"round 1, 2 contents",r1_ok,r2_ok,"round 3 holes ±6, ±17:",r3_ok)
+print("targets",len(targets),"max targets per reading, rounds 0-4:",rec)
+print("forced extension, targets per reading:",table)
+print("triples",triples,"| orders of 3 and 5:",order(3),order(5),"multipliers",mult_ok,"fixing both pairs:",both_fixed)
+print("== 9. Neighborhood Deficit Theorem (3-studies/memory-and-records/memory-invariant/README.md)")
+import itertools
+def graphs(n):
+    E=list(itertools.combinations(range(n),2))
+    for m in range(2**len(E)): yield [E[i] for i in range(len(E)) if m>>i&1]
+def delta(n,E):
+    adj={i:set() for i in range(n)}
+    for a,b in E: adj[a].add(b); adj[b].add(a)
+    best=0
+    for k in range(n+1):
+        for S in itertools.combinations(range(n),k):
+            if any(b in adj[a] for a in S for b in S): continue
+            NS=set().union(*[adj[a] for a in S]) if S else set()
+            best=max(best,len(S)-len(NS))
+    return best,adj
+def matching(n,adj):
+    match={}
+    def aug(i,seen):
+        for j in adj[i]:
+            if j in seen: continue
+            seen.add(j)
+            if j not in match or aug(match[j],seen): match[j]=i; return True
+        return False
+    return sum(aug(i,set()) for i in range(n)),match
+count=0; ok_M=True; ok_letters=True; checked_pairs=0
+for n in range(2,7):
+    for E in graphs(n):
+        count+=1; d,adj=delta(n,E); M,match=matching(n,adj)
+        ok_M&= M==n-d
+        if n<=4:
+            # qubits: matched (left i first-bit, right j second-bit); unmatched bits alone
+            right_of={i:j for j,i in match.items()}
+            q={}
+            for i in range(n):
+                if i in right_of: q[(i,0)]=(('m',i),'X'); q[(right_of[i],1)]=(('m',i),'Z')
+            for i in range(n):
+                for b in (0,1):
+                    if (i,b) not in q: q[(i,b)]=(('u',i,b),'X')
+            labels=[x for x in itertools.product([0,1],repeat=2*n) if any(x)]
+            supp=lambda x:{i for i in range(n) if x[2*i] or x[2*i+1]}
+            B=lambda x,y:sum(x[2*i]*y[2*i+1]+x[2*i+1]*y[2*i] for i in range(n))%2
+            def letters(x):
+                L={}
+                for i in range(n):
+                    for b in (0,1):
+                        if x[2*i+b]: qq,l=q[(i,b)]; L.setdefault(qq,set()).add(l)
+                return L
+            for x in labels:
+                for y in labels:
+                    if x>=y or B(x,y): continue
+                    if any(b in adj[a] for a in supp(x) for b in supp(y)): continue
+                    checked_pairs+=1
+                    Lx,Ly=letters(x),letters(y)
+                    for qq in set(Lx)&set(Ly):
+                        if Lx[qq]!=Ly[qq]: ok_letters=False
+path=[(i,i+1) for i in range(5)]; star=[(0,i) for i in range(1,6)]
+dp=delta(6,path)[0]; ds=delta(6,star)[0]
+print("graphs",count,"matching M = n - delta on all:",ok_M,"| requested pairs checked (n<=4):",checked_pairs,"letters agree or one is identity:",ok_letters)
+print("six-cell path: delta",dp,"D =",2**(6+dp),"| six-cell star: delta",ds,"D =",2**(6+ds))
+print("== 10. Witness flips (3-studies/exchange-and-witnesses/witness-scalar/Reduction.md)")
+import itertools
+def Bform(m):
+    return lambda x,y:sum(((x>>(2*i))&1)*((y>>(2*i+1))&1)^((x>>(2*i+1))&1)*((y>>(2*i))&1) for i in range(m))%2
+def run(m):
+    n=2*m; V=range(1,2**n); B=Bform(m)
+    T=lambda a:tuple(x^(a if B(x,a) else 0) for x in range(2**n))
+    comp=lambda f,g:tuple(f[g[x]] for x in range(2**n))
+    flips={a:T(a) for a in V}
+    ok_formula=True; ok_gen=True; ok_rank=True; I=tuple(range(2**n))
+    for d in V:
+        Fd=[a for a in V if B(d,a)]
+        for v in V:
+            if B(d,v): continue
+            common=[a for a in Fd if B(v,a)]
+            if not common: ok_gen=False; continue
+            a=common[0]
+            ok_formula&= B(d,a^v)==1 and comp(comp(flips[a],flips[a^v]),flips[a])==flips[v]
+    # each flip minus identity has rank one; two distinct flips composed have rank two (counted as size of image of (f - id))
+    def rank_minus_id(f):
+        vecs={x^f[x] for x in range(2**n)}
+        return {1:1,2:1,4:2,8:3}.get(len(vecs),None)
+    ok_rank=all(rank_minus_id(flips[a])==1 for a in V) and all(rank_minus_id(comp(flips[a],flips[b]))==2 for a in V for b in V if a!=b) and all(comp(flips[a],flips[a])==I for a in V)
+    return ok_formula, ok_gen, ok_rank
+for m in (1,2,3): print("m =",m,"cells: T_v = T_a T_(a+v) T_a with a common witness, every v reached, rank 1 and 2:",run(m))
+print("== 11. Transport Dichotomy and One Bit Witness (3-studies/exchange-and-witnesses/transport-cost/README.md)")
+import itertools
+def setup(m):
+    n=2*m; V=list(range(1,2**n))
+    B=lambda x,y:sum(((x>>(2*i))&1)*((y>>(2*i+1))&1)^((x>>(2*i+1))&1)*((y>>(2*i))&1) for i in range(m))%2
+    T={a:{x:(x^a if B(x,a) else x) for x in V} for a in V}
+    return V,B,T
+def dichotomy(m):
+    V,B,T=setup(m); allone=True
+    for x,y in itertools.combinations(V,2):
+        par={v:v for v in V}
+        def f(a):
+            while par[a]!=a: par[a]=par[par[a]]; a=par[a]
+            return a
+        par[f(x)]=f(y); changed=True
+        while changed:
+            changed=False
+            blocks={}
+            for v in V: blocks.setdefault(f(v),[]).append(v)
+            for blk in blocks.values():
+                for a in V:
+                    imgs={f(T[a][v]) for v in blk}
+                    if len(imgs)>1:
+                        it=iter(imgs); r=next(it)
+                        for o in it: par[f(o)]=f(r)
+                        changed=True
+        allone&= len({f(v) for v in V})==1
+    return allone
+def one_bit(m,full=True):
+    V,B,T=setup(m)
+    pos=[(a,b) for a in V for b in V if a<b and B(a,b)]; com=[(a,b) for a in V for b in V if a<b and not B(a,b)]
+    def detects(M):
+        for a,b in pos:
+            if not any((T[b][T[a][x]] in M)!=(T[a][T[b][x]] in M) for x in V): return False
+        return True
+    def never_false(M):   # commuting pairs never give different bits
+        return all((T[b][T[a][x]] in M)==(T[a][T[b][x]] in M) for a,b in com for x in V)
+    construct={1<<(2*i) for i in range(m)}       # one basis direction from each coordinate pair, mutually perpendicular
+    res={"positive":len(pos),"commuting":len(com),"construction works":detects(construct) and never_false(construct)}
+    if full:
+        res["any set of m-1 marks works"]=any(detects(set(M)) for M in itertools.combinations(V,m-1)) if m>1 else False
+    return res
+for m in (1,2,3): print("m =",m,"merging any pair under all turns merges everything:",dichotomy(m))
+for m in (1,2): print("m =",m,one_bit(m))
+print("m = 3",one_bit(3,full=False))
+print("== 12. Record optimum at 20% noise and the 0.04348... switch (3-studies/exchange-and-witnesses/01a2820c-untracked-v7/record-optimum/README.md). My first switch criterion (where b changes branch) gave 1/23 and was wrong; the switch is where D(1/18) changes sign.")
+from decimal import Decimal as Dm, getcontext
+from math import comb
+getcontext().prec=40
+def law(t):
+    t=Dm(t); T=[Dm(comb(8,j))*t**j*(1-t)**(8-j) for j in range(9)]; r=t/(1-t)
+    D=lambda s:7*(T[0]+T[8])/(1-7*s)**2-(T[2]+T[6])/s**2+15*T[4]/(1-3*s)**2
+    s=Dm(1)/18
+    if D(s)<0:
+        lo,hi=Dm(1)/18,Dm(1)/8
+        for _ in range(140):
+            mid=(lo+hi)/2
+            if D(mid)<0: lo=mid
+            else: hi=mid
+        s=(lo+hi)/2
+    c=2*r/(1+14*r); b=min(s,c)
+    z=[1-7*b,Dm(1)/8,b,Dm(1)/8,(1-3*s)/5,Dm(1)/8,s,Dm(1)/8,1-7*s]
+    P=sum(T[j]/z[j] for j in range(9))-1
+    return P,s,b,c
+P,s,b,c=law("0.2")
+print("t=1/5: P =",str(P)[:18],"| P/28 =",str(P/28)[:18],"| s =",str(s)[:14],"b =",str(b)[:14])
+lo,hi=Dm("0.0001"),Dm("0.2")
+for _ in range(140):
+    mid=(lo+hi)/2; _,s_,b_,c_=law(mid)
+    if c_<s_: lo=mid
+    else: hi=mid
+print("switch where 2r/(1+14r) reaches s:",str((lo+hi)/2)[:16])
+def D18(t):
+    t=Dm(t); T=[Dm(comb(8,j))*t**j*(1-t)**(8-j) for j in range(9)]; s=Dm(1)/18
+    return 7*(T[0]+T[8])/(1-7*s)**2-(T[2]+T[6])/s**2+15*T[4]/(1-3*s)**2
+lo,hi=Dm("0.0001"),Dm("0.2")
+sgn=D18(lo)>=0
+for _ in range(140):
+    mid=(lo+hi)/2
+    if (D18(mid)>=0)==sgn: lo=mid
+    else: hi=mid
+print("where D(1/18) changes sign:",str((lo+hi)/2)[:16], "| sign below:", "nonnegative" if sgn else "negative")
