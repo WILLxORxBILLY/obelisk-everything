@@ -2089,6 +2089,152 @@ theorem asking_is_meeting (g : Mix) (n : Nat) (v m w s : Mix) (k : Int) (wv : fm
   have e2 : fm g n km m = k * M := by rw [fm_symm, e]
   constructor <;> intro i <;> simp only [move, mirror, e, e2, wv, sv] <;> simp only [km, M] <;> grind
 
+/-! ## 30. Where the ports come from -/
+
+/-- In one pair, each of the three is the fusion of the other two. So the three are three ends, and also the
+three lines between them. Nothing is added. -/
+theorem ends_are_lines : plus n1 n2 = n3 ∧ plus n2 n3 = n1 ∧ plus n3 n1 = n2 ∧
+    B n1 n2 = true ∧ B n2 n3 = true ∧ B n3 n1 = true := by decide
+
+namespace Space
+variable (S : Space)
+
+/-! ### A port is a free question -/
+/-- **A free question is other to something in the state. A forced question is other to nothing in it.** -/
+theorem port_iff_free (F : S.V → Prop) (h : S.Full F) (c : S.V) :
+    (∃ s, F s ∧ S.B c s = true) ↔ ¬ F c := by
+  constructor
+  · rintro ⟨s, hs, k⟩ fc; rw [(h c).mp fc s hs] at k; cases k
+  · intro n; rw [h] at n
+    obtain ⟨s, k⟩ := Classical.not_forall.mp n
+    obtain ⟨hs, k⟩ := Classical.not_imp.mp k
+    exact ⟨s, hs, by cases x : S.B c s <;> simp_all⟩
+
+/-! ### Ends from pairs -/
+def fus : List S.V → S.V | [] => S.zero | a :: l => S.add a (fus l)
+def odd : List S.V → Bool | [] => false | _ :: l => !(odd l)
+/-- What is other to all of a list is other to its fusion exactly when the list has an odd number. -/
+theorem other_to_all (x : S.V) : ∀ l, (∀ e ∈ l, S.B x e = true) → S.B x (S.fus l) = S.odd l
+  | [], _ => S.B_zero x
+  | a :: l, h => by
+    rw [fus, S.linear', h a (by simp), other_to_all x l (fun e he => h e (by simp [he]))]; simp [odd]
+def AllOther (l : List S.V) : Prop := l.Pairwise (fun a b => S.B a b = true)
+theorem member_and_fusion : ∀ l, S.AllOther l → ∀ e ∈ l, S.B e (S.fus l) = !(S.odd l)
+  | [], _, e, he => by cases he
+  | a :: l, h, e, he => by
+    obtain ⟨ha, hl⟩ := List.pairwise_cons.mp h
+    rcases List.mem_cons.mp he with r | r
+    · subst r; rw [fus, S.linear', S.silent, S.other_to_all e l ha]; simp [odd]
+    · rw [fus, S.linear', S.symm e a, ha e r, member_and_fusion l hl e r]; simp [odd]
+/-- **Every new pair that is other gives two new ends.** l is a set of ends, all other to each other, an even
+number. a and b are other, and silent to all of l. Then there are two more ends, other to all. -/
+theorem ends_grow (l : List S.V) (h : S.AllOther l) (even : S.odd l = false) (a b : S.V)
+    (ab : S.B a b = true) (sa : ∀ e ∈ l, S.B e a = false) (sb : ∀ e ∈ l, S.B e b = false) :
+    S.AllOther (S.add (S.fus l) a :: S.add (S.fus l) b :: l) ∧
+    S.odd (S.add (S.fus l) a :: S.add (S.fus l) b :: l) = false := by
+  have quiet : ∀ x, (∀ e ∈ l, S.B e x = false) → S.B (S.fus l) x = false := by
+    intro x hx
+    have : ∀ m : List S.V, (∀ e ∈ m, S.B e x = false) → S.B (S.fus m) x = false := by
+      intro m; induction m with
+      | nil => intro _; rw [fus, S.symm]; exact S.B_zero x
+      | cons c m ih => intro hm; rw [fus, S.linear, hm c (by simp), ih (fun e he => hm e (by simp [he]))]; rfl
+    exact this l hx
+  have m := S.member_and_fusion l h
+  refine ⟨?_, by simp [odd, even]⟩
+  refine List.pairwise_cons.mpr ⟨?_, List.pairwise_cons.mpr ⟨?_, h⟩⟩
+  · intro e he
+    rcases List.mem_cons.mp he with r | r
+    · subst r; rw [S.linear, S.linear', S.linear', S.silent, quiet b sb, S.symm a, quiet a sa, ab]; rfl
+    · rw [S.symm, S.linear', m e r, sa e r, even]; rfl
+  · intro e he; rw [S.symm, S.linear', m e he, sb e he, even]; rfl
+
+/-- The fusion of the ends i < n that s picks. -/
+def sel (e : Nat → S.V) (s : Ports) : Nat → S.V
+  | 0 => S.zero
+  | n+1 => if s n then S.add (sel e s n) (e n) else sel e s n
+def every : Ports := fun _ => true
+/-- **Other is the count of shared ends.** Let the ends all be other to each other. Then two sets of ends are
+other by the ends they share, plus one more if both have an odd number. For lines, and for all even sets, it
+is just the shared ends. That was the rule put in at step 29. -/
+theorem other_counts_shared_ends (e : Nat → S.V) (n : Nat)
+    (h : ∀ i j, i < n → j < n → i ≠ j → S.B (e i) (e j) = true) (s t : Ports) :
+    S.B (S.sel e s n) (S.sel e t n) = ((common n s every && common n t every) ^^ common n s t) := by
+  have one : ∀ m, m ≤ n → ∀ k, k < n → m ≤ k → ∀ u, S.B (S.sel e u m) (e k) = common m u every := by
+    intro m; induction m with
+    | zero => intro _ k _ _ u; rw [sel, S.symm]; exact S.B_zero _
+    | succ m ih =>
+      intro hm k hk mk u
+      have i := ih (by omega) k hk (by omega) u
+      cases x : u m
+      · simp [sel, x, i, common]
+      · simp [sel, x, S.linear, i, common, every, h m k (by omega) hk (by omega)]
+  have main : ∀ m, m ≤ n → S.B (S.sel e s m) (S.sel e t m) =
+      ((common m s every && common m t every) ^^ common m s t) := by
+    intro m; induction m with
+    | zero => intro _; exact S.B_zero _
+    | succ m ih =>
+      intro hm
+      have i := ih (by omega)
+      have a := one m (by omega) m (by omega) (by omega) s
+      have b := one m (by omega) m (by omega) (by omega) t
+      have c : S.B (e m) (S.sel e t m) = common m t every := by rw [S.symm]; exact b
+      have ev : every m = true := rfl
+      cases x : s m <;> cases y : t m <;>
+        simp only [sel, x, y, common, ev, S.linear, S.linear', i, a, c, S.silent, ite_true, ite_false,
+          Bool.false_eq_true] <;>
+        generalize common m s every = p <;> generalize common m t every = q <;>
+        generalize common m s t = r <;> cases p <;> cases q <;> cases r <;> rfl
+  exact main n (Nat.le_refl n)
+
+/-! ### The ports between two expressions -/
+/-- **One port comes off.** a is held by one expression and b by the other, and they are other. Every other
+charge x of the first can be made silent to b by fusing a in, and every y of the second silent to a. What is
+left between x and y no longer has anything to do with a and b. -/
+theorem port_comes_off (a b : S.V) (ab : S.B a b = true) (x y : S.V) :
+    let x' := if S.B x b then S.add x a else x
+    let y' := if S.B a y then S.add y b else y
+    S.B x' b = false ∧ S.B a y' = false ∧ S.B x' y' = (S.B x y ^^ (S.B x b && S.B a y)) := by
+  cases p : S.B x b <;> cases q : S.B a y <;> simp [S.linear, S.linear', p, q, ab]
+
+/-! ### How an expression comes to hold a port -/
+/-- **A port passes on.** a and c are silent. b is other to both. Let b act on a. Now a is other to c. -/
+theorem port_passes (a b c : S.V) (ab : S.B b a = true) (bc : S.B b c = true) (ac : S.B a c = false) :
+    S.B (S.turn b a) c = true := by rw [S.B_turn, ac, ab, bc]; rfl
+/-- x can become this, by any number of turns by members of H or of G. -/
+inductive Becomes (H G : S.V → Prop) (x : S.V) : S.V → Prop
+  | start : Becomes H G x x
+  | byH (y a : S.V) : Becomes H G x y → H a → Becomes H G x (S.turn a y)
+  | byG (y a : S.V) : Becomes H G x y → G a → Becomes H G x (S.turn a y)
+/-- **No port comes from silence.** If H is silent to G, and x is silent to G, then x stays silent to G, for
+any number of turns by any of them. -/
+theorem no_port_from_silence (H G : S.V → Prop) (hg : ∀ a, H a → ∀ g, G g → S.B a g = false) (x : S.V)
+    (hx : ∀ g, G g → S.B x g = false) : ∀ y, S.Becomes H G x y → ∀ g, G g → S.B y g = false := by
+  intro y h
+  induction h with
+  | start => exact hx
+  | byH y a _ ha ih => intro g gg; rw [S.B_turn, ih g gg, hg a ha g gg]; simp
+  | byG y a _ ga ih =>
+    intro g gg
+    have : S.B a y = false := by rw [S.symm]; exact ih a ga
+    rw [S.B_turn, ih g gg, this]; rfl
+/-- If nothing is other to anything, nothing ever moves. -/
+theorem all_silent_all_still (h : ∀ a b, S.B a b = false) (a x : S.V) : S.turn a x = x := by
+  simp [turn, h]
+end Space
+
+/-- A line between two ends that are other is a question exactly when the ends are of unlike kind. -/
+theorem kind_rule (n : Nat) (p q : Many) (h : BB n p q = true) :
+    own n (padd p q) = false ↔ own n p ≠ own n q := by
+  rw [own_add, h]; cases own n p <;> cases own n q <;> simp
+
+/-- **Every question has its two ports in it.** If T² is k², then each column of `T + k` is a direction that
+T keeps, and each column of `T - k` is one that T turns over. -/
+theorem ports_are_in_the_question (x z e k : Int) (h : fieldOf x z e = k*k) :
+    mul (el x z e) (sum 1 (el x z e) k one) = sum k (sum 1 (el x z e) k one) 0 one ∧
+    mul (el x z e) (sum 1 (el x z e) (-k) one) = sum (-k) (sum 1 (el x z e) (-k) one) 0 one := by
+  simp only [fieldOf] at h
+  constructor <;> simp [mul, el, sum, one] <;> refine ⟨?_, ?_, ?_, ?_⟩ <;> grind
+
 end Obl
 
 #print axioms Obl.Query.deterministic
@@ -2293,3 +2439,15 @@ end Obl
 #print axioms Obl.moves_add
 #print axioms Obl.asked_is_silent
 #print axioms Obl.asking_is_meeting
+#print axioms Obl.ends_are_lines
+#print axioms Obl.Space.port_iff_free
+#print axioms Obl.Space.other_to_all
+#print axioms Obl.Space.member_and_fusion
+#print axioms Obl.Space.ends_grow
+#print axioms Obl.Space.other_counts_shared_ends
+#print axioms Obl.Space.port_comes_off
+#print axioms Obl.Space.port_passes
+#print axioms Obl.Space.no_port_from_silence
+#print axioms Obl.Space.all_silent_all_still
+#print axioms Obl.kind_rule
+#print axioms Obl.ports_are_in_the_question

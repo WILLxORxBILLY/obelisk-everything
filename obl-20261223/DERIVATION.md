@@ -6,7 +6,7 @@ One chain. Each step uses only the steps before it. The name in brackets is the 
 
 ## 1. Start
 
-Two things are other: `D(a,b) = 1`. Otherness goes both ways, and a thing is not other to itself. That is all that is put in.
+Two things are other: `D(a,b) = 1`. Otherness goes both ways, and a thing is not other to itself. That is the start. A few rules are put in later. They are listed near the end, under "What is put in".
 
 ## 2. `other`
 
@@ -743,9 +743,48 @@ Three things follow.
 
 (This needs `[m,m]` not zero. Which of the two ports the reply is, stays open: that is the one whole bit.)
 
-## 32. It closes
+## 32. Where the ports come from
 
-Start: two things are other. Step 5: that means their order matters. Step 7: that means they are at right angles. Step 12: for a given set of steps, order is the only choice, and it exists exactly where two steps are other. Step 16: entropy is how far a state is other to its own copy. Step 20: the four charges it makes are the four ways two sides can be joined. Step 23: `other` is also how two links make a third. Step 25: the sign of a square is a thing's `change` with itself, and what a side has open is its lean along the axis that only a meeting has. Step 26: one frame serves all states up to four wires, and `change` is what ends it. Step 27: an own question and the meeting question are other, and each opens the other. Step 28: joined sides act as one side. Step 29: two things are other when they share one port, so the pair of step 1 is already two sides at one port. Step 30: the two fields are the two signs of a square, the boundary is equal amounts of both, and what crosses it is `other`. Step 31: asking is meeting, carried all the way. It is one relation all the way.
+Step 29 put in ports by hand: that a side has them, that a line is a pair of them, and that lines are other when they share one. None of that has to be put in. It comes from which things are other.
+
+**An end is not a new kind of thing.** Take one pair, a and b. The three charges a, b and both are all other to each other, and each one is the fusion of the other two. [`ends_are_lines`] So the same three are three ends, and also the three lines between them.
+
+**Every new pair gives two ends.** Suppose there is an even set of ends, all other to each other. Take a new pair a, b that is other, and is silent to all of them. Let s be the fusion of the ends so far. Then `s + a` and `s + b` are other to each other and to every end before. [`ends_grow`] So ends come two at a time, one pair for each new otherness. That is why they can be paired in step 29.
+
+- Every charge is a set of ends. (`origin_checks.py`, all charges of 1 to 4 pairs. The set is fixed, up to changing it for all the ends it leaves out.)
+- **Two even sets of ends are other exactly when the number of ends they share is odd.** [`other_counts_shared_ends`] That was the rule of step 29. It is now a result.
+- A line between two ends is a question exactly when the ends are of unlike kind. [`kind_rule`] Take X and "both" from every new pair, and there are always as many ends of one kind as of the other. (Checked for 1 to 8 pairs.)
+
+Which ends you get depends on which pairs you take, and in what order. So a list of ends is one way to write the otherness down. The otherness itself is the thing.
+
+**The ports on the boundary.** A port in step 30 is a direction that a question keeps. Every question with whole-number ports has both of them in itself: when `T² = k²`, the columns of `T + k` are its yes, and the columns of `T - k` are its no. [`ports_are_in_the_question`] So these are not put in either. To have a question is to have two ports.
+
+**The ports between two expressions.** Say what an expression can ask is a set of charges, closed under fusion. Compare all of one with all of the other.
+
+- If everything is silent, they share no port.
+- If some a of the first is other to some b of the second, that is a port. Take it off: every other charge of the first can be made silent to b, and every other charge of the second silent to a. [`port_comes_off`]
+- Look at what is left, and do the same again. When nothing is other any more, stop.
+
+**The number of ports they share is the number of times you could do this.** It does not depend on the order, or on how the two are written down. What is left at the end is silent to the whole other side: **that is what is private.** (Checked on 3,000 random pairs of expressions. With sides that hold ends, it gives exactly the number of ends in common, when each side also has an end of its own.)
+
+So nobody has to say which ports are shared, and which part is private. The two expressions already say it, by what in them is other.
+
+**What it is to hold a port.** Take a full state and a question c.
+
+- If c is forced, nothing in the state is other to it.
+- **If c is free, something in the state is other to it, always.** [`port_iff_free`]
+
+So a port is where a free question meets the state. Step 8 now has a plain meaning: Is and Isn't have no port to the state, and Both is a port. **To hold a port is to have something left open.** A side with nothing open has nowhere to be met.
+
+**How an expression comes to hold a new one.** Let a and c be silent, and let b be other to both. Let b act on a. Now a is other to c. [`port_passes`] So a port passes along, through the one between.
+
+**And it comes from nowhere else.** If one set of things is silent to another, then no number of turns, by any of them, makes any port between. [`no_port_from_silence`] If nothing at all is other, nothing ever moves. [`all_silent_all_still`]
+
+So ports are not made out of nothing, and nobody hands them out. **They come from otherness, and they spread only along otherness.** The first one is step 1: two things are other. This step shows why it cannot be left out: without it there are no ports, no questions and no steps.
+
+## 33. It closes
+
+Start: two things are other. Step 5: that means their order matters. Step 7: that means they are at right angles. Step 12: for a given set of steps, order is the only choice, and it exists exactly where two steps are other. Step 16: entropy is how far a state is other to its own copy. Step 20: the four charges it makes are the four ways two sides can be joined. Step 23: `other` is also how two links make a third. Step 25: the sign of a square is a thing's `change` with itself, and what a side has open is its lean along the axis that only a meeting has. Step 26: one frame serves all states up to four wires, and `change` is what ends it. Step 27: an own question and the meeting question are other, and each opens the other. Step 28: joined sides act as one side. Step 29: two things are other when they share one port, so the pair of step 1 is already two sides at one port. Step 30: the two fields are the two signs of a square, the boundary is equal amounts of both, and what crosses it is `other`. Step 31: asking is meeting, carried all the way. Step 32: a port is otherness itself, so ports are no longer put in. It is one relation all the way.
 
 | | Forced | Balanced |
 |---|---|---|
@@ -776,6 +815,7 @@ In short:
 14. A turn is interior, a question is exterior, and a forced answer is on the boundary, where the two fields are equal.
 15. At a shared port, only the difference crosses.
 16. One law: ask c, keep what is silent to c, add c. Meeting at a port without end is the same as asking.
+17. To hold a port is to have something left open. Ports come from otherness, and from nothing else.
 
 ## What is put in, and not derived
 
@@ -785,8 +825,8 @@ In short:
 - That an expression has a state, and that the state gives what it puts and how it takes (step 10). This is what an expression is.
 - That the state of several sides is one table of amounts, and that asking keeps the part that fits the reply (steps 19 to 23).
 - That a reply is a fact about the case that holds, and does not alter that case (step 12). Turns do alter it, and they are treated separately.
-
-- That a side has ports, that a line is a pair of ports, that a side asks only lines on ports it holds, and that ports have a sign rule: different ports are other, and a line between unlike ports squares to `+1` (step 29).
+- Which charges an expression can ask. That is who the expression is, and step 32 finds its ports from it.
+- That there is more than one pair. Step 32 says what each new pair adds, and not how many there are.
 - In steps 19 to 28, that the questions of one side are silent to the questions of the other. Step 29 says when: off the shared port.
 
 ## Not done here
@@ -794,7 +834,8 @@ In short:
 - Step 31 in Lean for the full table of amounts itself. The law for charges, and the algebra for mixes, are in Lean. That the table follows them is checked by exact count.
 - The two fields for more than one pair at once.
 - The fusion 2-category that the record aims at.
-- Where the ports come from, and how an expression comes to hold one.
+- How many pairs there are, and whether a new pair can arise from inside.
+- The count of ports in step 32 is proved for one port at a time. That the total never depends on the order is checked by count.
 - The turn that stays tied to the spent ports when Y is asked (step 29).
 - A proof that 10, 11, 13 and 17 axes are the most for 5 to 8 wires. They are the most found.
 - The mixed-axes part of step 26, in Lean.
