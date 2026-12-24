@@ -4,6 +4,8 @@ Agent-written, 2026-12-23. Billy's request for this session: walk through every 
 
 ## How to read this
 
+**Short form:** `CHAIN.md` gives the 47-step chain in a few pages, with one line and one check per step.
+
 **One object.** Obelisk is not a theory plus tools, and not a software build. Billy, Dec 20, 13:33 UTC: "The language is the logic is the math is the meaning is the memory" (WRITE-UP Q30). Each "dimension" below is one face of the same object. Section 5 of every dimension says how that face is the same object as the others, and how it is written in `.obl`.
 
 **Order.** Newest material first inside each dimension. Material from before about Nov 26 is marked early. Who wrote a text carries no weight here. Where two texts differ, I say which formulation is sharper and why, and mark that as my reading.

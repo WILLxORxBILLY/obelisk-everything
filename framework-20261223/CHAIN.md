@@ -1,0 +1,120 @@
+# The Obelisk chain
+
+Agent-written, 2026-12-24. This is the short form of the chain in `FRAMEWORK.md`. It starts from one pair of things that are other to each other. Each step says what is forced and what is supplied, and names the Lean check. All checks are mine. All 21 Lean files compile (exit 0). Logs are in `checks/`.
+
+**Two kinds of check.**
+- **[all sizes]**: a theorem proved for every size, in Lean with Mathlib v4.15.0. It uses only the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and no `sorry`.
+- **[finite]**: an exhaustive computation in Lean 4.15.0 core, over every case up to a stated size, or over one particular object.
+
+**One test.** A record R recovers a question Q exactly when Q is constant on each fibre of R. Every step below is this test, read at a different level.
+
+**One comparison.** B(x, y) is symmetric, zero on the diagonal, and nonzero somewhere. Over GF(2): `other` is XOR (free), and `change` is AND (paid).
+
+---
+
+## 1. Foundation and algebra
+
+1. **One other pair gives the four distinctions.** Its profiles are GF(2)², with B((a,b),(c,d)) = ad ⊕ bc. Is, isnot and both are pairwise other. Neither is silent to all. [finite: `Chain.lean` step 1]
+2. **The constant.** 0 is free: r ⊕ r = 0. The constant 1 is in the XOR span of K_n's rows exactly when n is even. [all sizes: `constant_in_Kn`, `AllSizes.lean`]
+3. **The crossing is AND.** AND(u,v) = B((u,0),(0,v)). The turn T_a(x) = x ⊕ B(x,a)·a obeys T_a T_q T_a = T_{T_a q}. [all sizes: `crossing_law`, `AllSizes.lean`]
+4. **The turn's form is forced, its firing is not.** Assume "no new witness" and "positive comparisons survive". Then each controller q acts as x ↦ x + (e·B(x,q))·q, for one free bit e. [all sizes, finite dimension: `turn_classification`, `Classify.lean`]
+5. **The only active, undoable rule is 2x − y mod 4.** Of the 16 XOR-and-swap terms, exactly one is active and invertible. [finite: `Gamma.lean`]
+6. **Charge is otherness on the rails.** Fusion a ⊕ b ⊕ 1 is XOR of the rails, with unit neither. [finite: `Chain.lean` step 4]
+7. **The Force answers are the four subsets of {0,1}.** There are two correct readings. Read a label as a status set, and is = forced true. Read it as a row, and its status is the row's image (the F16 table). [finite: `Chain.lean` steps 5, 5b]
+8. **The sign comes from two replies.** SD = NDS and SDSD = N. On net counts, X² = Z² = I and XZ = −ZX. [finite: `Gamma.lean`, `Cone.lean`]
+
+## 2. Geometry, entropy and orthogonality
+
+9. **The cone is the shape of pooled counts.** t² − x² − z² = 4(AD − B²), and AD − B² ≥ 0. [all sizes: `cone_identity`, `cone_nonneg`, `AllSizes.lean`] *Supplied:* the real completion.
+10. **Memory is the test.** [Lean, earlier session: `recover_iff`, `Core.lean`]
+11. **What happens next needs a supplied criterion.** On the seven-port receiver, one continuing actuator needs 29 classes. There are 32 policies. A mod-4 phase advances on every legal move. [finite, one object: `Wiring.lean`, `Cycle.lean`]
+12. **Otherness is orthogonality, and gives the half law.** If A² = 1 and AB = −BA, then PQP = P/2. [all sizes: `half_law`, `AllSizes.lean`; finite: `Geometry.lean`]
+13. **Orthogonality is maximal entropy.** δ = 4p(1−p) = 1 − m². δ = 0 is forced; δ = 1 is a fair coin. [all sizes: `delta_eq`, `AllSizes.lean`]
+14. **Entropy is recovery.** On a fair pair, the conditional entropy is 0 exactly when the record recovers the question. [finite: `Geometry.lean`]
+15. **The cone chart is total variance.** 1 = d² + V + U. U = 0 exactly when every record value forces the answer. [finite: `Geometry.lean`, 4,096 weightings]
+16. **The metric is Fisher information, which is 1/δ.** [all sizes: `fisher_eq`, `AllSizes.lean`]
+17. **Temperature is Hilbert distance.** β = log((1+m)/(1−m)). [finite, floating point: `Geometry.lean`]
+18. **Equal entropy can hide opposite energy.** [finite: `Geometry.lean`]
+
+## 3. Symmetry, composition and cost
+
+19. **Symmetry is recovery.** Q is constant on R's fibres exactly when every permutation that preserves R also preserves Q. This holds on every type. [all sizes: `recover_iff_perm_invariant`, `AllSizes.lean`]
+20. **Composition is recovery of the future.** The crossing quotient has 6 states on the mixed triples, 5 with one crossing, and 10 on all triples. The sensor split is 56/6/2. These match the source. [finite, one object: `Reduce.lean`]
+21. **Cost is the number of crossings that fire.** Two inputs: 8 functions cost 0 ANDs and 8 cost 1. Three inputs: 16 cost 0, 112 cost 1, 128 cost 2. [finite: `Reduce.lean`]
+
+## 4. Dynamics and physics
+
+22. **The dynamics is the group of turns, and the group is forced.** The turns generate the whole symplectic group. [all sizes, finite dimension: `turns_generate_symplectic`, `Symplectic.lean`] Two turns carry any nonzero profile to any other. [all sizes: `turns_transitive`, `AllSizes2.lean`]
+23. **Charge is conserved for exactly the charged actors.** The turn by a conserves q exactly when q(a) = 1, or a is silent to everything. [all sizes: `charge_conserved`, `AllSizes2.lean`]
+24. **The group does not choose the word.** Turns by other actors do not commute. [finite: `Dynamics.lean`]
+25. **The turn is a quantum gate.** U = I + iH(a) acts on Pauli words as T_a. [finite, all two-qubit words: `Physics.lean`]
+26. **Otherness is anticommutation.** Under the trace rule, other tests give ½. [finite: `Physics.lean`]
+27. **The light cone.** det(tI + xX + yY + zZ) = t² − x² − y² − z². [finite: `Physics.lean`]
+28. **The one free physical bit.** The real lifts give the dihedral group; the lifts by i give the quaternion group. A shared sign reference decides between them. [finite: `Physics.lean`]
+
+## 5. Language and identity
+
+29. **The grammar is complete up to the constant.** `other` and `change` give exactly the functions that are 0 on the all-zero case. With the constant they give every function. [finite: `LangId.lean`]
+30. **Meaning is derivation.** A question is a function of the record exactly when it is a term in the record's columns, the constant, `other` and `change` (F17). [all sizes: `meaning_is_derivation`, `AllSizes2.lean`]
+31. **Identity is recovery of the name.** Two ports have equal comparison rows exactly when they are silent to each other and swapping them is a symmetry. [finite: `LangId.lean`]
+32. **Two remain two.** [finite: `LangId.lean`]
+33. **Sovereignty is one bit.** An actor's own turns reach at most one other value of a partner. [finite: `LangId.lean`]
+34. **Addressability cannot be certified locally.** [finite: `LangId.lean`]
+
+## 6. Communication, conservation and gauge
+
+35. **What one expression can tell another.** A record forces 2^(number of fibres) questions. Two records together can force their XOR, which neither forces alone. [finite: `CommGauge.lean`]
+36. **The least one-way message is the number of distinct rows.** [finite: `CommGauge.lean`, all 512 tables]
+37. **Conservation is injectivity plus a transcript.** The least transcript is the largest fibre. [all sizes: `transcript_lower`, `transcript_exists`, `AllSizes2.lean`]
+38. **Gauge invariants are exactly the loops.** Labellings are gauge-equivalent exactly when every Wilson loop agrees [all sizes: `gauge_iff_loops`, `AllSizes2.lean`]. There are 2^(E − V + 1) classes on a connected graph [all sizes: `gauge_class_count`, `GaugeCount.lean`].
+39. **The crossing sign is a nontrivial 2-cocycle, and its antisymmetric part is B.** [all sizes: `cocycle`, `AllSizes.lean`; finite: `CommGauge.lean`]
+
+## 7. Generation, probability and time
+
+40. **Running reversibly costs the growth of histories.** In the Fibonacci example the cost is log₂ φ ≈ 0.694 bits per update. [finite, one object: `GenProbTime.lean`]
+41. **Probability is forced only at the forced points.** It is 0, ½ or 1, by Force and by symmetry. Elsewhere it is supplied. [finite: `GenProbTime.lean`]
+42. **A clock comes from the dynamics.** On the receiver, a phase that advances by one exists only for moduli 1, 2 and 4. [finite, one object: `GenProbTime.lean`]
+43. **Order is counted, not timed.** [finite: `GenProbTime.lean`]
+
+## 8. The firing gap
+
+44. **The crossing law is name-independence.** [all sizes: `crossing_law`]
+45. **The firing freedom is one global bit.** [all sizes: `one_global_bit`, `AllSizes2.lean`]
+46. **No rule that respects the comparison can choose which enabled actor fires.** The only invariant weighting is uniform. [all sizes: `enabled_transitive`, `AllSizes2.lean`]
+47. **A record of profiles narrows the choice to a pair {a, T_x a}, never to one.** One orientation bit always remains. [all sizes: `turn_add_silent`, `AllSizes.lean`; finite: `Firing.lean`]
+
+---
+
+## What is supplied, and only this
+
+- the first other pair;
+- the constant, where the comparison graph's parity fails (step 2);
+- whether anything fires: one global bit (step 45);
+- a record that breaks the symmetry, without which there is only a uniform mixture (step 46);
+- one orientation bit per crossing, which no record of profiles supplies (step 47);
+- the criterion that selects among allowed actions (step 11);
+- the weights between the forced points (step 41);
+- the real completion (step 9);
+- for physics: a complex scalar, the trace rule, a generator with a time, and a shared sign reference (step 28).
+
+Everything else is forced.
+
+## Contradictions in the record that the math settles
+
+- **C1 (the constant):** derived when the parity condition holds, supplied otherwise (step 2).
+- **C2 (Force names):** two correct maps, label as status and label as row (step 7).
+- **C3 (where it starts):** the four distinctions are the profiles of one other pair (step 1).
+- **C4 (cone slope):** derived from pooled counts; only the real completion is supplied (step 9).
+- **C5 (crossing):** AND and the passing actor are one object at two levels (step 3).
+- **C6 (charge):** XOR of the rails (step 6).
+- **C7 (is the turn a law?):** the form is forced, the firing is free (step 4).
+- **C12 (direction bit):** needed for profile records; replaced by a criterion when ports are named (step 47).
+- **C14 (language):** terms are convention; the set of nameable functions is forced (steps 29–30).
+
+## How to rerun
+
+- **Core files** (`Chain`, `Cone`, `Gamma`, `Wiring`, `Cycle`, `Geometry`, `Reduce`, `Dynamics`, `Physics`, `LangId`, `CommGauge`, `GenProbTime`, `Firing`): run `lean File.lean` with Lean 4.15.0.
+- **Mathlib files** (`AllSizes`, `AllSizes2`, `Classify`, `Symplectic`, `GaugeCount`): in a checkout of Mathlib tag `v4.15.0`, run `lake exe cache get`, then `lake env lean File.lean`.
+- **`.obl` checks:** see `checks/obl/README.md`. All 80 judgments are satisfied by `obelisk-lang`, built against a stand-in for the missing `obelisk-core` crate. The stand-in is not used by any judgment.
+
+Quotes and sources for every step are in `FRAMEWORK.md`, section "Following the math".
