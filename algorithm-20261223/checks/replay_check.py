@@ -598,4 +598,51 @@ for _ in range(400):
     trials+=1; agree+= c1==c2==c3==c4; both_kinds[int(c1)]+=1
 check(f"finite case of the geometry criterion: no coalescence, onto, distance-preserving and invariant inner product agree in {agree} of {trials} random machines ({both_kinds[1]} with all four, {both_kinds[0]} with none)", agree==trials and min(both_kinds)>0)
 
+# 20. Backreaction: the transfer theorem (3-studies/otherness/invariant-crosscheck/two_histories/Synthesis.md, lines 318-351).
+#     Edge changes delta on a graph; boundary b = B delta (odd endpoints); silent = delta is a cut B^T r (no closed return changes).
+#     A transfer from u to v can be silent iff L r = e_u + e_v is solvable over F2 (L = B B^T).
+def connected(n,E):
+    seen={0}; st=[0]
+    while st:
+        x=st.pop()
+        for (a,b) in E:
+            for (p_,q_) in ((a,b),(b,a)):
+                if p_==x and q_ not in seen: seen.add(q_); st.append(q_)
+    return len(seen)==n
+ngraphs=npat=nchoice=nforced=nsilent=0; agree_T=True
+for n in range(2,6):
+    allE=list(itertools.combinations(range(n),2))
+    for mask in range(1,2**len(allE)):
+        E=[allE[i] for i in range(len(allE)) if mask>>i&1]
+        if not connected(n,E): continue
+        ngraphs+=1; npat+=2**len(E)
+        cuts={tuple(int((a in S_)!=(b in S_)) for (a,b) in E) for k in range(n+1) for S_ in itertools.combinations(range(n),k)}
+        bnd=lambda d:frozenset(v for v in range(n) if sum(d[i] for i,(a,b) in enumerate(E) if v in (a,b))%2)
+        silent_b={bnd(c) for c in cuts}
+        for u,v in itertools.combinations(range(n),2):
+            nchoice+=1; sil=frozenset((u,v)) in silent_b
+            nsilent+=sil; nforced+=not sil
+            # the Laplacian test
+            L=np.array([[ (sum(1 for e in E if i in e) if i==j else int((min(i,j),max(i,j)) in E)) %2 for j in range(n)] for i in range(n)])
+            bvec=np.zeros(n,int); bvec[u]=bvec[v]=1
+            solv=any(np.array_equal(L.dot(np.array(r_))%2,bvec) for r_ in itertools.product([0,1],repeat=n))
+            agree_T&= solv==sil
+# four frames: K4, 6 edges, 4,096 ordered pairs of edge assignments, return pattern = parities of the 4 triangles
+E4=list(itertools.combinations(range(4),2)); tris=list(itertools.combinations(range(4),3))
+ret=lambda a:tuple(sum(a[E4.index(e)] for e in itertools.combinations(t,2))%2 for t in tris)
+same=sum(1 for a in itertools.product([0,1],repeat=6) for b_ in itertools.product([0,1],repeat=6) if ret(a)==ret(b_))
+# complete graphs: even n>=4 every pair forced, odd n every pair silent-possible
+kn=True
+for n in range(3,10):
+    Ln=np.array([[ (n-1)%2 if i==j else 1 for j in range(n)] for i in range(n)])
+    img={tuple(Ln.dot(np.array(r_))%2) for r_ in itertools.product([0,1],repeat=n)}
+    pair_silent=tuple(1 if i in (0,1) else 0 for i in range(n)) in img
+    kn&= pair_silent==(n%2==1)
+check(f"transfer theorem: {ngraphs} connected graphs on 2-5 vertices, {npat} edge patterns, {nchoice} graph/endpoint choices, {nforced} force a changed cycle, {nsilent} permit a silent route, Laplacian test agrees with cuts: {agree_T}; four frames {same} of 4,096 pairs keep the return pattern; complete graphs 3..9: silent pair exactly for odd n: {kn} (source: 771, 55,894, 7,521, 1,842, 5,679; 512)",
+      (ngraphs,npat,nchoice,nforced,nsilent,same)==(771,55894,7521,1842,5679,512) and agree_T and kn)
+# Fork XIV (recovered passage SRC-1d550a35ee745fa0, lines ~773-788): one shift chosen once vs chosen afresh, shifts 1 or 2, equal weight
+fixed=collections.Counter(2*s_ for s_ in (1,2)); ind=collections.Counter(a+b for a in (1,2) for b in (1,2))
+check(f"history shows in two-step statistics only: fixed shift {dict((k,Fr(v,2)) for k,v in fixed.items())}, fresh shifts {dict((k,Fr(v,4)) for k,v in ind.items())} (source: 1/2,0,1/2 and 1/4,1/2,1/4)",
+      fixed[2]*2==2*1 and fixed[3]==0 and Fr(fixed[4],2)==Fr(1,2) and (Fr(ind[2],4),Fr(ind[3],4),Fr(ind[4],4))==(Fr(1,4),Fr(1,2),Fr(1,4)))
+
 print(f"\n{sum(OK)} of {len(OK)} replays pass")
