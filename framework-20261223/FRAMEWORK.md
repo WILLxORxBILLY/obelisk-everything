@@ -836,7 +836,7 @@ So the gap is a genuine primitive. It cannot follow from B, because B's own symm
 | Least memory (coarsest record) | 24 of 29 classes | 5 binary ties, 32 policies; it does not select | `gamma-necessity-01a2913b`; my `Wiring.lean` |
 | Preserve a unique source wherever possible | I, E, H, H, I on the 5 ties (policy 23), recomputed here: identified sets {}/{70,85,86,93}, {150}/{}, {172}/{164,172}, {}/{176,184}, {}/{216} | misses 220; a 30-class repair is then unique; needs the direction from source to target and the obligation "wherever possible" | `gamma-reciprocal-01a2913b`; my `Candidates.lean` |
 | The same law reversed in time (preserve a unique target) | nothing: every send already has a unique target | it never selects | my `Candidates.lean` |
-| Composed obligations at every probe length, plus the permission record | the F policy, 34 joint classes | needs a known probe length and two obligations | `gamma-reciprocal-01a2913b` |
+| Composed obligations at every probe length, plus the permission record | the F policy, 34 joint classes; recomputed here: obligations 32/20/12/6/4/3 (77), 48 compliant policies with 2/16/30 at 33/34/35 classes, R refines 13 → 27 → 33, and only the F policy reaches both minima | needs a known probe length and two obligations | `gamma-reciprocal-01a2913b`; my `Fpolicy.lean` |
 | Least wiring extension that lets the crossing repeat | controller 31 | needs the least-extension choice, made per preparation | `gamma-joint-01a2913b` |
 | Repeat the ordered crossing | on any graph, at most one partner | on wiring 0, zero of 119 first moves; no move at all | `gamma-joint-01a2913b` |
 | A history mark renewed by a returning cycle | which mark carries the record | still needs a supplied pulse | `GAMMA` §2, `port-holonomy-3e80` |

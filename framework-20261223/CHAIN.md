@@ -1,6 +1,6 @@
 # The Obelisk chain
 
-Agent-written, 2026-12-24. This is the short form of the chain in `FRAMEWORK.md`, steps 1 to 50. It starts from one pair of things that are other to each other. Each step says what is forced and what is supplied, and names the Lean check. All checks are mine. All 23 Lean files compile (exit 0). Logs are in `checks/`.
+Agent-written, 2026-12-24. This is the short form of the chain in `FRAMEWORK.md`, steps 1 to 50. It starts from one pair of things that are other to each other. Each step says what is forced and what is supplied, and names the Lean check. All checks are mine. All 24 Lean files compile (exit 0). Logs are in `checks/`.
 
 **Two kinds of check.**
 - **[all sizes]**: a theorem proved for every size, in Lean with Mathlib v4.15.0. It uses only the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and no `sorry`.
@@ -87,7 +87,7 @@ Agent-written, 2026-12-24. This is the short form of the chain in `FRAMEWORK.md`
 49. **The record's candidate laws each bring in a datum.**
     - Least memory leaves 32 policies and does not select.
     - Preserving a unique source picks I E H H I (policy 23). Recomputed here from the graph [finite: `Candidates.lean`]. It uses the direction of time; its time-reverse selects nothing.
-    - Composed obligations pick the F policy, using a probe length.
+    - Composed obligations pick the F policy, using a probe length. Recomputed here: 77 obligations, 48 compliant policies, and only F reaches both minima [finite: `Fpolicy.lean`].
     - The least wiring extension picks controller 31, using an extension choice.
     - Repeating the crossing allows no move on the actual wiring.
     - A returning history mark still needs a pulse.
@@ -123,7 +123,7 @@ Everything else is forced.
 
 ## How to rerun
 
-- **Core files** (`Chain`, `Cone`, `Gamma`, `Wiring`, `Cycle`, `Geometry`, `Reduce`, `Dynamics`, `Physics`, `LangId`, `CommGauge`, `GenProbTime`, `Firing`, `Candidates`): run `lean File.lean` with Lean 4.15.0.
+- **Core files** (`Chain`, `Cone`, `Gamma`, `Wiring`, `Cycle`, `Geometry`, `Reduce`, `Dynamics`, `Physics`, `LangId`, `CommGauge`, `GenProbTime`, `Firing`, `Candidates`, `Fpolicy`): run `lean File.lean` with Lean 4.15.0.
 - **Mathlib files** (`AllSizes`, `AllSizes2`, `Classify`, `Symplectic`, `GaugeCount`, `Selection`): in a checkout of Mathlib tag `v4.15.0`, run `lake exe cache get`, then `lake env lean File.lean`.
 - **`.obl` checks:** see `checks/obl/README.md`. All 80 judgments are satisfied by `obelisk-lang`, built against a stand-in for the missing `obelisk-core` crate. The stand-in is not used by any judgment.
 
