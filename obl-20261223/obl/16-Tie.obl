@@ -1,0 +1,21 @@
+# 16. A2, third part: what stays open. Register: F16, F18; A2.
+# Both leave the question free. a and b are other. c is other to b only.
+model Tie {
+  port [a, b, c]
+  compare = [[0, 1, 0], [1, 0, 1], [0, 1, 0]]
+}
+# Case 0: a acts on b. Case 1: b acts on a. In both cases neither side forces the question
+read a_forces = [0, 0]
+read b_forces = [0, 0]
+read who      = [0, 1]
+# What the two force does not say who acts
+prove force([a_forces, b_forces], 0, who, "free")
+refute covers([a_forces, b_forces], who)
+# The new line is the same either way, to every probe
+case became = [turn(a, b), turn(b, a)]
+prove covers([a_forces, b_forces], [compare(a, became), compare(b, became), compare(c, became)])
+# What stays is not the same, and one bit is exactly what is missing
+case stayed = [a, b]
+refute covers([a_forces, b_forces], compare(c, stayed))
+prove covers([a_forces, b_forces, who], compare(c, stayed))
+# 14-Who has the other cases: when just one side forces the question, who acts is given

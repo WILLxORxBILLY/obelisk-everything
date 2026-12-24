@@ -1,0 +1,107 @@
+# 15. A2, second part: when each has something to tell. Register: F13, F15, F16; A2.
+# Three questions: p, q, and r = other(p,q). Whoever knows two of them knows the third. So a state knows
+# none, p, q, r, or all: 5 ways. Two states: 25 cases. Can the order of telling change where they end?
+model Any { case 25 }
+read one = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read none = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read a_p = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1]
+read a_q = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1]
+read a_r = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read b_p = [0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1]
+read b_q = [0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1]
+read b_r = [0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1]
+
+# In some cases A has something B lacks and B has something A lacks. Both directions are real there
+read a_to_b = other(one, change(change(other(one, change(a_p, other(one, b_p))), other(one, change(a_q, other(one, b_q)))), other(one, change(a_r, other(one, b_r)))))
+read b_to_a = other(one, change(change(other(one, change(b_p, other(one, a_p))), other(one, change(b_q, other(one, a_q)))), other(one, change(b_r, other(one, a_r)))))
+read both_ways = change(a_to_b, b_to_a)
+prove force(none, 0, both_ways, "free")
+
+# First order: A tells everything, then B tells everything
+# 1. A tells B about p, if A forces it
+read x1_t = other(b_p, change(a_p, other(a_p, b_p)))
+read x1_p = other(x1_t, change(other(one, x1_t), change(b_q, b_r)))
+read x1_q = other(b_q, change(other(one, b_q), change(x1_t, b_r)))
+read x1_r = other(b_r, change(other(one, b_r), change(x1_t, b_q)))
+# 2. A tells B about q, if A forces it
+read x2_t = other(x1_q, change(a_q, other(a_q, x1_q)))
+read x2_p = other(x1_p, change(other(one, x1_p), change(x2_t, x1_r)))
+read x2_q = other(x2_t, change(other(one, x2_t), change(x1_p, x1_r)))
+read x2_r = other(x1_r, change(other(one, x1_r), change(x1_p, x2_t)))
+# 3. A tells B about r, if A forces it
+read x3_t = other(x2_r, change(a_r, other(a_r, x2_r)))
+read x3_p = other(x2_p, change(other(one, x2_p), change(x2_q, x3_t)))
+read x3_q = other(x2_q, change(other(one, x2_q), change(x2_p, x3_t)))
+read x3_r = other(x3_t, change(other(one, x3_t), change(x2_p, x2_q)))
+# 4. B tells A about p, if B forces it
+read x4_t = other(a_p, change(x3_p, other(x3_p, a_p)))
+read x4_p = other(x4_t, change(other(one, x4_t), change(a_q, a_r)))
+read x4_q = other(a_q, change(other(one, a_q), change(x4_t, a_r)))
+read x4_r = other(a_r, change(other(one, a_r), change(x4_t, a_q)))
+# 5. B tells A about q, if B forces it
+read x5_t = other(x4_q, change(x3_q, other(x3_q, x4_q)))
+read x5_p = other(x4_p, change(other(one, x4_p), change(x5_t, x4_r)))
+read x5_q = other(x5_t, change(other(one, x5_t), change(x4_p, x4_r)))
+read x5_r = other(x4_r, change(other(one, x4_r), change(x4_p, x5_t)))
+# 6. B tells A about r, if B forces it
+read x6_t = other(x5_r, change(x3_r, other(x3_r, x5_r)))
+read x6_p = other(x5_p, change(other(one, x5_p), change(x5_q, x6_t)))
+read x6_q = other(x5_q, change(other(one, x5_q), change(x5_p, x6_t)))
+read x6_r = other(x6_t, change(other(one, x6_t), change(x5_p, x5_q)))
+
+# Second order: mixed
+# 1. B tells A about r, if B forces it
+read y1_t = other(a_r, change(b_r, other(b_r, a_r)))
+read y1_p = other(a_p, change(other(one, a_p), change(a_q, y1_t)))
+read y1_q = other(a_q, change(other(one, a_q), change(a_p, y1_t)))
+read y1_r = other(y1_t, change(other(one, y1_t), change(a_p, a_q)))
+# 2. A tells B about q, if A forces it
+read y2_t = other(b_q, change(y1_q, other(y1_q, b_q)))
+read y2_p = other(b_p, change(other(one, b_p), change(y2_t, b_r)))
+read y2_q = other(y2_t, change(other(one, y2_t), change(b_p, b_r)))
+read y2_r = other(b_r, change(other(one, b_r), change(b_p, y2_t)))
+# 3. B tells A about p, if B forces it
+read y3_t = other(y1_p, change(y2_p, other(y2_p, y1_p)))
+read y3_p = other(y3_t, change(other(one, y3_t), change(y1_q, y1_r)))
+read y3_q = other(y1_q, change(other(one, y1_q), change(y3_t, y1_r)))
+read y3_r = other(y1_r, change(other(one, y1_r), change(y3_t, y1_q)))
+# 4. A tells B about r, if A forces it
+read y4_t = other(y2_r, change(y3_r, other(y3_r, y2_r)))
+read y4_p = other(y2_p, change(other(one, y2_p), change(y2_q, y4_t)))
+read y4_q = other(y2_q, change(other(one, y2_q), change(y2_p, y4_t)))
+read y4_r = other(y4_t, change(other(one, y4_t), change(y2_p, y2_q)))
+# 5. B tells A about q, if B forces it
+read y5_t = other(y3_q, change(y4_q, other(y4_q, y3_q)))
+read y5_p = other(y3_p, change(other(one, y3_p), change(y5_t, y3_r)))
+read y5_q = other(y5_t, change(other(one, y5_t), change(y3_p, y3_r)))
+read y5_r = other(y3_r, change(other(one, y3_r), change(y3_p, y5_t)))
+# 6. A tells B about p, if A forces it
+read y6_t = other(y4_p, change(y5_p, other(y5_p, y4_p)))
+read y6_p = other(y6_t, change(other(one, y6_t), change(y4_q, y4_r)))
+read y6_q = other(y4_q, change(other(one, y4_q), change(y6_t, y4_r)))
+read y6_r = other(y4_r, change(other(one, y4_r), change(y6_t, y4_q)))
+
+# Both orders end in the same place, for all 25 pairs
+prove force(none, 0, other(x6_p, y5_p), 0)
+prove force(none, 0, other(x6_q, y5_q), 0)
+prove force(none, 0, other(x6_r, y5_r), 0)
+prove force(none, 0, other(x3_p, y6_p), 0)
+prove force(none, 0, other(x3_q, y6_q), 0)
+prove force(none, 0, other(x3_r, y6_r), 0)
+# There the two agree. Nothing is left to tell
+prove force(none, 0, other(x6_p, x3_p), 0)
+prove force(none, 0, other(x6_q, x3_q), 0)
+prove force(none, 0, other(x6_r, x3_r), 0)
+# Nothing that was forced is lost
+prove force(a_p, 1, x6_p, 1)
+prove force(a_q, 1, x6_q, 1)
+prove force(a_r, 1, x6_r, 1)
+prove force(b_p, 1, x3_p, 1)
+prove force(b_q, 1, x3_q, 1)
+prove force(b_r, 1, x3_r, 1)
+# On the way, the two orders are not the same. After one telling they differ. Only the end is the same
+refute covers(none, other(x1_p, b_p))
+prove force(none, 0, other(x1_q, b_q), "free")
+prove force(none, 0, other(y1_q, a_q), "free")
+# Where each had something the other lacked, both end knowing everything: more than either had
+prove force(both_ways, 1, change(change(x6_p, x6_q), x6_r), 1)
