@@ -86,7 +86,7 @@ What these show beyond the earlier Python checks:
 | Section | What is supplied |
 |---|---|
 | 1, 2 (B16 decoder, parity law, collisions, digit law) | a moment record of stopping counts, a prime, bounds on lengths; the proofs are number theory on integer lists. Only "the record covers the list" is F15. |
-| 3, 4, 5 (B05 attainment, best count, the process) | a uniform random choice of actor: a measure. The F18 process is defined from turns, but the probabilities are not in the primitives. |
+| 3, 4, 5 (B05 attainment, best count, the process) | a uniform random choice of actor: a measure. The F18 process is defined from turns, but the probabilities are not in the primitives. The register's own rule ("retain the invariant set") gives the native form, section 13: J >= m - t forced, and nothing forced from t = m. |
 | 7a to 7d (entropy) | amplitudes, real angles and a trace on a Hilbert space: the quantum reading that F8 itself marks "background knowledge, not yet source-checked" |
 | 7e to 7g (cylinder) | `MatchedCylinder` and the tick W = I + L/4 from `20261222-repo-obelisk-v6/engine` (`dynamics/divider.py`); an operator construction, not a primitive. Different from the cone's cylinder that Billy ruled out on 11 November ("No cylinder. No need for it", TC-037), as far as I can tell; same word only. |
 

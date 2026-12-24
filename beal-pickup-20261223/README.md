@@ -8,6 +8,7 @@ with supplements in `05-`, `08-`, `09-`, `10-sprint30*` of the same zip and `11-
 `14-sprint30*` of the two later zips under `20261222-codex-recovery-additions`.
 
 - `NEW-RESULTS.md`: what was added here. Start with this file.
+- `b05_invariant_set.py`: B05 without a measure (section 13).
 - `ROOTS.md`: what each result rests on (primitives, the invariant) and what it supplies.
 - `rooted/`: the core results as native `.obl` programs; `obl_native.py` reads them, `validate_reader.py` checks the reader against the engine's output.
 - `continuation.py`: why a next step happens (stopped-world test, readings E and I of a trace).

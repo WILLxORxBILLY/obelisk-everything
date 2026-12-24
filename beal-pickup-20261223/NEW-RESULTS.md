@@ -1002,6 +1002,38 @@ each makes 0011 (`rooted/Witness_*.obl`).
 are mathematics on top of the frame, with supplied structure (a measure, a moment record,
 amplitudes); they are not consequences of the primitives.
 
+## 13. B05 without a measure: the invariant set (`b05_invariant_set.py`)
+
+Sections 3 to 5 use a uniform random actor, and that measure is supplied. The register says
+what to do when no actor can be singled out: "If symmetry defeats individual choice, retain
+the invariant set" (Blueprint, "Derive a policy before optimizing it"). It also says
+"Multiplicity, probability and relative phase demand richer data" (Blueprint, force section).
+The turns act transitively, so no actor is singled out. The native object is therefore the
+set of states that some sequence of actors reaches, judged by F16, not a law on that set.
+
+**Theorem.** W_0 = R (the retained half), W_{t+1} = T_v(W_t), J = dim(W meet R).
+- After t turns, J >= m - t is forced (F16: every reachable state meets it).
+- Every value from m - t to m is reachable. From t = m on, nothing about J is forced.
+
+Proof:
+- *J drops by at most 1 per turn.* T_v W and W share W meet v-perp, which has dimension at
+  least m - 1. So the part of R kept by W loses at most one dimension.
+- *The bound is reached.* Turning by the partner f_i of a retained anchor e_i sends e_i to
+  e_i + f_i and fixes the other e_j. So t such turns give J = m - t.
+
+**Checked from the turn** (m = 1, 2, 3, all actor sequences):
+- At t = m, all 3, 15 and 135 reachable subspaces occur (every Lagrangian of the space).
+- With only actors that change W (section 10: a step that changes nothing is not a step),
+  the first step forces J = m - 1 exactly. From t = m on, every J is again possible.
+
+**What this changes.**
+- In the native form, the budget at which every overlap becomes possible is m turns.
+- B05's 2m (sections 3, 4) is the budget at which a mixture of stopping counts matches the
+  stationary law. That is a statement about weights, and it holds only with the supplied
+  uniform measure.
+- So sections 3 to 5 are results about one chosen measure. The forced content, without any
+  measure, is the bound J >= m - t and its attainment.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
