@@ -104,4 +104,4 @@ for w in (0, 1):
             report.append((''.join(senders), words))
     print('wiring', w, 'recurring cycles found:', len(report), report[:8])
     ok2 &= len(report) == 8
-print(('PASS' if ok2 else 'FAIL') + ' every recurring cycle alternates two senders; bits that one sender flips read 0011 (runs of exactly two), bits both flip read 0101, and a pair of one-sender bits goes round all four values: the round-1 quarter turn')
+print(('PASS' if ok2 else 'FAIL') + ' every recurring cycle alternates two senders; bits that one sender flips read 0011 (runs of exactly two), bits both flip read 0101, and a pair of one-sender bits goes round all four values (H and I are commuting XOR flips; the cycles are already in the study, lines 70, 110, 124)')

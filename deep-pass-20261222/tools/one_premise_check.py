@@ -1,4 +1,6 @@
-"""One-premise check: "an expression continues as itself", read as two conditions on what it shows.
+"""Corrected Dec 24 after audit: the two conditions below are the writer's own, not the conditions of
+gamma-logic line 56; see open-questions/ONE-PREMISE.md.
+One-premise check: "an expression continues as itself", read as two conditions on what it shows.
   identity:      a repeated question remains itself -> every reading, once shown, is shown again next step
                  at least once (every run of equal readings has length >= 2);
   continuation:  some change never stops -> both readings keep coming back (on every recurring path).
@@ -47,7 +49,7 @@ g, cs, step = res[2][0] if len(res[2]) == 1 else (None, None, None)
 ok2 = len(res[2]) == 1 and all(g[(a, b)] == 1 - a for a, b in g)
 print(('PASS' if ok2 else 'FAIL') + ' 2 with two readings exactly one rule survives, next = not(first): (a,b) -> (b, not a)')
 single = ok2 and len(cs) == 1 and len(cs[0]) == 4
-print(('PASS' if single else 'FAIL') + ' 3 its state map is one cycle through all four pairs: reachability and reversibility come out, not in')
+print(('PASS' if single else 'FAIL') + ' 3 its state map is one cycle through all four pairs (with a record of exactly two readings; see check 8)')
 order = [(0, 0)]
 for _ in range(4):
     order.append(step(order[-1]))
@@ -78,4 +80,22 @@ print(('PASS' if p_same == Fr(1, 2) else 'FAIL') + ' 6 stationary law uniform; g
 # 7. state as future-equivalence (F22): the four phases of 0011... have four different futures, so the state is the pair
 w = [0, 0, 1, 1]
 futures = {tuple(w[(i + j) % 4] for j in range(8)) for i in range(4)}
-print(('PASS' if len(futures) == 4 else 'FAIL') + ' 7 the shown word 0011... has exactly four future classes: state = the pair (F22), no minimality chosen')
+print(('PASS' if len(futures) == 4 else 'FAIL') + ' 7 the shown word 0011... has exactly four future classes (F22 state, which F22 itself calls the minimal machine)')
+
+# 8. (added after audit) with three readings, no surviving rule is reversible or reaches every state:
+#    reachability and reversibility in check 3 come from the record size, not the conditions.
+st3 = list(product((0, 1), repeat=3)); rev3 = reach3 = 0
+for g3, cs3, step3 in res[3]:
+    rev3 += len({step3(s) for s in st3}) == 8
+    reach3 += any(len(c) == 8 for c in cs3)
+print(('PASS' if rev3 == 0 and reach3 == 0 and len(res[3]) == 12 else 'FAIL') + ' 8 three readings: 12 rules survive, %d reversible, %d reach every state' % (rev3, reach3))
+# 9. (added after audit) the 0011 law fails the weight theorem's window test
+from fractions import Fraction as Fr2
+w4 = [0, 0, 1, 1]
+Fw = lambda x: Fr2(sum(all(w4[(i + j) % 4] == x[j] for j in range(len(x))) for i in range(4)), 4)
+emitted = set()
+for x in product((0, 1), repeat=6):
+    if Fw(x):
+        emitted.add(tuple(x[2 * i] for i in range(3) if x[2 * i] != x[2 * i + 1]))
+zero = sorted(''.join(map(str, e)) for e in emitted if e and Fw(e) == 0)
+print(('PASS' if zero else 'FAIL') + ' 9 the 0011 law is not reproduced by the pair reader: at three pairs it emits %s, which it gives weight 0' % zero)
