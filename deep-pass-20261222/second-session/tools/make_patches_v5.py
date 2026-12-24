@@ -84,6 +84,9 @@ patch('C4', "A newer rebuild, version 11, leaves 121 by its own note [SCOPE-01].
 patch('C4', "My checks: 70 lines, all pass.", "My checks: 76 lines, all pass.")
 if EX.get('section_8_checks'):
     add('C4', "Nobody checked the corrections of this last round.", " " + EX['section_8_checks'])
+# the register's own word for the conditions of a result (entry F12), found on 23 December late and checked by a second agent
+add('A1', "The newest notes use the word for the declared conditions of a result [T-how-01].", '\n- **In the register of the language the word is *formulation*.** '+open(V+'/F12-addition.md',encoding='utf8').read().strip().split('\n\n')[-1])
+add('A1', "I had not compared.", "\n5. **The register of the language was cited thinly.** The register has 29 entries. This file cited no record of seven of them, and of most others one sentence. On 24 December an agent read the register against this file, entry by entry, and listed 196 statements: 55 stood here, 59 in part, 81 were not found, and one was stated wrongly. Step 3.10 called constants free; the register gives their availability as \"an additional assumption\" [DN-REG-54]. Step 3.12 now has the register entry by entry, section 7 has the open items that the register itself lists, and the short form names the register's own word for the conditions of a result, a *formulation* (section 1). A first form of that sentence said that this file had never cited the entry of the formulation. That was false: section 4 had it in a table, and a second agent said so.")
 json.dump(P, open(V+'/manual-patches.json','w'), indent=1, ensure_ascii=False)
 
 # --- digests by hand: the custody notes

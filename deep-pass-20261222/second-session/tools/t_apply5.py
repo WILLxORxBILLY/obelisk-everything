@@ -7,8 +7,8 @@ usage: t_apply5.py [--dry]"""
 import json, os, sys, shutil, re
 S='/tmp/claude-0/s/359679107335/scratchpad'; V=S+'/bw/t/v5'; O=S+'/bw/dr/out'
 dry='--dry' in sys.argv
-ORDER=['MAP','SPINE','EXEC','TRAJ','BANK','WITN','CROSS','GAMMA','FIVE','OVER','RECUR','MULTI','ROUT','PUB']
-HOLD=['MULTI','ROUT','PUB']                    # written against the text after the last check began: t_final5.py puts their changes in
+ORDER=['MAP','SPINE','EXEC','TRAJ','BANK','WITN','CROSS','GAMMA','FIVE','OVER','RECUR','MULTI','ROUT','PUB','REG']
+HOLD=['MULTI','ROUT','PUB','REG']                    # written against the text after the last check began: t_final5.py puts their changes in
 PARTS=['A1','A2a','A2b','A2c','B1','B2','B3','B4','B5','C1','C2','C2b','C3','C4']
 text={p: open(f'{V}/pre-apply/{p}.md',encoding='utf8').read() for p in PARTS}
 applied=[]; notapplied=[]

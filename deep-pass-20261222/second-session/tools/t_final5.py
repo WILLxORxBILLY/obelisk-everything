@@ -23,7 +23,7 @@ if os.path.exists(fc):
 OV={}
 if os.path.exists(f'{V}/overrides.json'):
     for o in json.load(open(f'{V}/overrides.json',encoding='utf8')): OV[(o['package'], o['index'])]=o
-for key in ('MULTI','ROUT','PUB'):
+for key in ('MULTI','ROUT','PUB','REG'):
     wf=f'{O}/{key}.changes.json'; vf=f'{O}/{key}.verify.json'
     if not (os.path.exists(wf) and os.path.exists(vf)): print('not in yet (no checked changes):', key); continue
     w=json.load(open(wf,encoding='utf8')); v=json.load(open(vf,encoding='utf8'))
