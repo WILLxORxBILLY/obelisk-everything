@@ -443,13 +443,25 @@ These confirm section 1.14, sense 1: the test must include the questions that th
 - "For every fixed positive exchange budget, there are starts where each time separately needs one bit, and any $r$ selected times need exactly $r$ fixed bits." (`3-studies/memory-and-records/persistent-memory/README.md:9`; December 12, 2026).
 - "Every even report needs 64 compulsory labels, at least one more for the largest error, and at least 22 to cover errors in six positions." (`3-studies/exchange-and-witnesses/01a2820c-untracked-v7/record-optimum/README.md:19`; date unknown).
 
+
+**Replayed from the index (mine, Dec 24; `checks/index_replays.py`, log `checks/index_replays.log`).** Each check is my own code, written from the study's stated rules.
+1. **The Junction Theorem** (`3-studies/exchange-and-witnesses/descent-3e80-ports`). It gives the fewest equality sensors on a network and the exact count of predictive states, $N=n\cdot2^{r(S)}$. I built the sites, the mod-4 crossing and the sensors from the rules and refined to the prediction classes. I used every connected labeled graph on 3 to 5 sites and every sensor set, with random pivots: 55,892 cases. The formula held in every case. The rank counts are 4, 16 / 38, 36, 550 / 728, 360, 2,195, 51,965, exactly the source's table (`Evidence.md`).
+2. **Completion tests for an unknown subspace** (`3-studies/memory-and-records/continuation-readout`). Fixed queries 7 and 6; adaptive 5 and 5; one irreversible run at most 4 transcripts; 3 preparations. The yes counts are 1, 5, 11 and 16. All match.
+3. **One message for several readers** (`obl-reconciliation-20261220/Release.md`). The theorem "no conflict inside a forced class; alphabet = coloring number" agrees with brute force over every message on 1,500 random cases (665 with a message, 835 without). Study 59: no single label of any size works, yet each reader alone needs one bit.
+4. **Eight starts, seven times** (`Otherness-Discoveries-2006`, `persistent-memory/Precision.md` §6). From the published integer numerators I computed all four wire bins at all seven times. All match the table and signatures. Each time pairs the starts, and each pair shares a reading exactly once. One time needs 2 labels, all seven need 8 (three bits), and dropping any one time gives 4.
+5. **The Three-Record Minimum** (`memory-from-composition/core.md`). A failed congruence square exists on 3 records and on none smaller (all operations and readouts).
+6. **Stored bits for matched comparisons** (`3-studies/computation/pnp-port-reduction`). I computed dim V − 1 by closing the future readings under all turns. It equals $n+D+[k>0]$ on 44 cases, including the mixed component shapes [2,4], [2,2,4], [4,4] and [2,6].
+7. **The forced bit, 16 to 32** (`3-studies/exchange-and-witnesses/loops-01a2915b`). On the order-16 group E no lift η satisfies $\eta(gh)=\eta(g)+\eta(h)+b(g)a(h)$. The stated order-32 extension is associative, maps onto E and carries the lift. Not checked: the bound "The least possible order is 64", which runs over all groups.
+
+**Could not rerun:** `nist-recovery`. Its raw NIST tables are not in the collection; the folder holds only the README and a Lean file.
+
 **Corrections the studies make to themselves.** 13 folders are corrections. Four affect claims elsewhere in the record:
 - `minimum-recovery` says its orbit test "fails on the four named distinctions themselves".
 - `charge-bridge-29078` says "This invalidates that example as evidence of a relationship choosing its own test."
 - `cycle-reuse-01a29159` says "An invariant quadratic had been treated as affine."
 - `obl-a1-a2-derivation` proposes changes to decisions 03, 04 and 16 of the Dec 20 language reconciliation.
 
-None of these was rerun by me. The P vs NP cycle folders and several outside-problem folders use very confident wording. Nobody rechecked them.
+Apart from the seven replays above, none of these was rerun by me. The P vs NP cycle folders and several outside-problem folders use very confident wording. Nobody rechecked them.
 
 ---
 
