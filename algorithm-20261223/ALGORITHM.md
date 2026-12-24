@@ -541,6 +541,14 @@ These confirm section 1.14, sense 1: the test must include the questions that th
    - So exactly six readings recover the label, and at most ten single decisions keep the two-reading price.
    - Not checked: "the unique minimum inside that pool", because the 12-probe pool is not listed.
 
+28. **When equal Walsh residues force f = H** (`3-studies/computation/hc4-residual-audit`). From the same H:
+   - At modulus 64, exactly 64 affine residuals pass at all 4,096 frequencies. They are exactly the span of the six masks, with no complements. Mask 9 becomes visible at modulus 128.
+   - $W_H(0)=2160$, with residues 112 and 16, so the constant is fixed.
+   - The pair-union matrix over the 66 + 12 = 78 unknowns has full rank 78 over all 220 three-element frequency masks.
+   - The stated formula for $d_T/64$ matches direct Walsh sums on 25 random quadratic residuals.
+   - So the second test pins the residual's nonconstant part, as claimed.
+   - Not checked: the first (cubic) test on 18 six-sets, because `cover.json` and `certificate.json` are not in the collection.
+
 **Skipped:** `grounding-29199` ("3 of 29 columns"). Its closure circuit is defined in another folder, and the wording is not exact enough to rebuild it without guessing.
 
 **Could not rerun:** `nist-recovery`. Its raw NIST tables are not in the collection; the folder holds only the README and a Lean file.
@@ -551,7 +559,7 @@ These confirm section 1.14, sense 1: the test must include the questions that th
 - `cycle-reuse-01a29159` says "An invariant quadratic had been treated as affine."
 - `obl-a1-a2-derivation` proposes changes to decisions 03, 04 and 16 of the Dec 20 language reconciliation.
 
-Apart from the twenty-seven replays above, none of these was rerun by me. The P vs NP cycle folders and several outside-problem folders use very confident wording. Nobody rechecked them.
+Apart from the twenty-eight replays above, none of these was rerun by me. The P vs NP cycle folders and several outside-problem folders use very confident wording. Nobody rechecked them.
 
 ---
 

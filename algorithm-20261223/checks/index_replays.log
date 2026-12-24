@@ -1,5 +1,5 @@
 == 1. Junction Theorem (3-studies/exchange-and-witnesses/descent-3e80-ports/Proof.md, Evidence.md)
-graphs/ranks {3: (4, {0: 4, 1: 16}), 4: (38, {0: 38, 1: 36, 2: 550}), 5: (728, {0: 216, 1: 198, 2: 855, 3: 7467})} cases 9380 formula failures 0 time 25.5
+graphs/ranks {3: (4, {0: 4, 1: 16}), 4: (38, {0: 38, 1: 36, 2: 550}), 5: (728, {0: 216, 1: 198, 2: 855, 3: 7467})} cases 9380 formula failures 0 time 25.2
 == 2. continuation-readout (3-studies/memory-and-records/continuation-readout/README.md)
 named 8 fixed 7 adaptive 5 transcripts 4 preparations 3
 every 16 fixed 6 adaptive 5 transcripts 4 preparations 3
@@ -91,6 +91,8 @@ tables satisfying the order condition: 4096 | satisfying every repeated-outer-le
 length 270 | distinct profiles 255 | all nonzero: True | every step (closing step included) is an active turn on the nine axes: True | repeat visits: 15
 == 28. HC4 Walsh readings: 952 columns, two six-sets, seven in the restricted family, 268 balanced, cost tables (3-studies/computation/hc4-native-repair/README.md; H from hc4-residual-audit/README.md). Several minutes: runs only with --full.
 skipped (use --full); recorded output at the end of the log
+== 29. HC4 residual audit: modulus-64 blindness, 64 passing residuals, DC residues, rank 78, the d_T formula (3-studies/computation/hc4-residual-audit/README.md). Runs only with --full.
+skipped (use --full); recorded output at the end of the log
 
 == 1 (full run with --full, same code, Dec 24)
 graphs/ranks {3: (4, {0: 4, 1: 16}), 4: (38, {0: 38, 1: 36, 2: 550}), 5: (728, {0: 728, 1: 360, 2: 2195, 3: 51965})} cases 55892 formula failures 0 time 201.9
@@ -101,4 +103,9 @@ first six separate all 64: True | second six separate: True every nonempty XOR o
 restricted family: in catalog 64 of 64, weights [28, 36] (28 or 36), minimum readings 7 (7)
 balanced columns: 268 (268) | quadratic groups by size: [(4, 3), (16, 16)] (16 of 16, 3 of 4) | max span dimension in a group: 5 (<= 5)
 cost table first set: {2: 6, 4: 9, 6: 48} (6, 0, 9, 0, 48) | second set: {2: 10, 4: 9, 5: 24, 6: 20} (10, 0, 9, 24, 20)
+
+== 29 (run with --full, same code, Dec 24)
+modulus 64: passing affine residuals 64 = span of the six masks, no complements: True | mask 9 visible mod 128: True
+W_H(0), residue, complement residue: (2160, 112, 16) (2160, 112, 16)
+unknowns 78 (78) | rank of the pair-union matrix over all 220 triples: 78 | d_T/64 formula matches direct Walsh sums (25 residuals x 40 triples): True
 
