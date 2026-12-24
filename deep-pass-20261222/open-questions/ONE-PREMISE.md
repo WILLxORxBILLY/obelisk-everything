@@ -27,3 +27,30 @@ The overnight Beal model: the record keeps the last few readings, and a fixed ru
 - **The size of the record.** With three readings, 12 rules meet both conditions (periods 4, 5 and 6). So "two readings" does work: it is the smallest record that can carry an expression at all, since one cannot.
 - **Occurrence.** Continuation is part of the premise. So this does not derive, from the bare primitives, that a step happens. It shows that if being an expression means identity plus continuation, then the turn, the order, reachability, reversibility, the state and the local weights all follow in this model. The countermodels against bare occurrence (`q6-001` to `q6-005`) stand.
 - **Other routes not yet tied in.** The required handoff with 29 classes, the general weight theorems and the full algebra are different models. This round does not show that they follow from the premise.
+
+## Round 2: the 29 classes (Dec 24)
+
+Check: `../tools/twentynine_check.py`, log beside it. Own code, rebuilt from the study's own tables (`3-studies/otherness/gamma-necessity-01a2913b/Report.md`).
+
+**The study's premises are the same two.**
+- **Continuation:** "A finite state survives precisely when it admits an infinite path." (Q248). Every send changes the state.
+- **Identity:** "**The same record must be able to make the same named send and determine its own next record.**" (Q247).
+
+Under these, the study finds: "On the original degree rule, asking the current record to enact one continuing interaction forces a unique coarsest partition of 97 viable preparations into 29 classes." (Q249).
+
+**Checked here, for both wirings:**
+- 97 states, 119 continuing sends, 79/14/4 states with one, two or three sends.
+- The pair counts 9,409 → 2,815 → 981 → 777 → 765 → 761 → 761.
+- 29 classes. Each passes the whole-fibre test (one send legal at every member, all successors in one class).
+- 24 classes have a single choice; 5 are tied (Q250).
+
+**New here: the recurring part is the quarter turn of round 1.** In both wirings the states that recur form exactly eight separate four-step cycles (32 states). On every cycle two senders, H and I, alternate. The bits that only one of them flips read 0011, runs of exactly two: the word that identity plus continuation forced in round 1. The bits that both flip read 0101. A pair of one-sender bits, one per sender, goes round all four values: the quarter turn.
+
+**So what ties in:** the 29 classes and the quarter turn come from the same premise. In the overnight model the premise forces the quarter turn directly. In this graph model it forces the 29-class record, and every endless run settles into quarter-turn cycles.
+
+**What stays supplied in this model:**
+- the graph and its degree guard;
+- which of the five ties is taken;
+- that a send happens at all. Continuation is still part of the premise.
+
+The study itself says: "There is no unconditional claim that nature minimizes memory." Here the 29 classes are the coarsest record that can do the job, not a chosen minimum: every working record refines them.

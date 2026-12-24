@@ -251,6 +251,10 @@ Q=[
 (244, 'logic', 'The crossing from identity, reversibility and change.', 'Require a repeated question to remain itself, reversibility in y at each x, and some change to a partner. Then necessarily', '3-studies/otherness/gamma-logic-01a2913b/Report.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
 (245, 'memory', 'State is future-equivalence.', 'The state is the equivalence class of traces with identical observable futures:', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F22/text.md', 'by 2026-12-18'),
 (246, 'language', 'No idle state.', 'There Is Only State (`>= 2` Distinct Boundary Ends, Zero Idle State)', '1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/README.md', 'by 2026-12-20'),
+(247, 'selection', 'The 29-class premise is identity of the record.', '**The same record must be able to make the same named send and determine its own next record.**', '3-studies/otherness/gamma-necessity-01a2913b/Report.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
+(248, 'selection', 'The 29-class premise is continuation.', 'A finite state survives precisely when it admits an infinite path.', '3-studies/otherness/gamma-necessity-01a2913b/Report.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
+(249, 'selection', 'The 29 classes.', 'On the original degree rule, asking the current record to enact one continuing interaction forces a unique coarsest partition of 97 viable preparations into 29 classes.', '3-studies/otherness/gamma-necessity-01a2913b/Report.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
+(250, 'selection', 'Five ties remain.', 'Exactly 24 classes have a single common choice.', '3-studies/otherness/gamma-necessity-01a2913b/Report.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
 ]
 ws=lambda t: re.sub(r'\s+',' ',t).strip()
 out=open('deep-pass-20261222/claims/WRITE-UP.jsonl','w')
