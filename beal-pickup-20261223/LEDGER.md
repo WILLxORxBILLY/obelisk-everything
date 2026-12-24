@@ -253,6 +253,5 @@ Count: 62 entries. Replayed or proved here: 31. Arithmetic of printed values rec
     (NEW-RESULTS 2d, the parity range, with the scale found from the record).
 62. **Precision.** First differing mean differs by at least j!/(p m D^j) on a grid of
     denominator D. Record status: written corollary. Here: not replayed.
-    **New here:** past the triangular number collisions exist for p = 5 at m = 12, 14, 17
-    and more; m = 11 and m = 16 are excluded; every length up to 29 is decided
-    (NEW-RESULTS section 2b).
+    **New here:** for p = 5 the question is closed: four means force the length exactly
+    for m in 1, 2, 3, 4, 6, 7, 8, 9, 11, 16 (NEW-RESULTS section 2b).

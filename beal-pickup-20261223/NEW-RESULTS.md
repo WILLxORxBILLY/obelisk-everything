@@ -150,6 +150,17 @@ collision.** The same test (`b16_parity.py`) excludes, past the triangular numbe
 p = 7: m = 22, 25, 29, 36, 43, 50, 57. p = 11: 83 of the 100 allowed lengths from 56 to 165.
 p = 13: all 144 allowed lengths from 79 to 234.
 
+**A whole class is protected (proved here).** For an odd length n and J means there is no
+collision at any length m = 2^J - n·t (t = 1, 2, ..). Reason: the parity congruence becomes
+E_b + t·E_a = 2^J modulo 2^(J+1), and the left side is at most m + t·n = 2^J in size, so
+it is 2^J or -2^J, which needs every entry of both lists to have one parity. For a prime p
+with J = p - 1 these are the lengths that leave remainder 1 on division by p, up to
+2^(p-1) - p: 11 for p = 5; 57 for p = 7; 1013 for p = 11; 4083 for p = 13.
+
+**Lengths come in classes.** If m has a collision, m + n has one too: add one more copy of
+the short list. So in each residue class modulo n the lengths with no collision are an
+initial run, and the question is where each run ends (`b16_parity_classes.out`).
+
 ### 2b. Where collisions do exist (computed here, `b16_structured.py`)
 
 p = 5, four means. One example for each of the first three lengths:
@@ -166,14 +177,25 @@ In one small window (a = 5u with u up to 3, b from -2 to 17) the number of colli
 the proof in section 1 (1, 2, 3, 4 entries in four classes and 2 in the fifth), so that
 counting step is the true reason for the triangular bound at small p.
 
-**The state for p = 5, four means, m not a multiple of 5. Every length up to 29 is decided:**
+**Theorem for p = 5 (complete).** Take a nonconstant rational list of length 5 and a
+rational list of length m, m not a multiple of 5. The four power means force the length
+exactly when m is one of
+
+    1, 2, 3, 4, 6, 7, 8, 9, 11, 16.
+
+For every other m there is a collision.
 
 | m | result | how |
 |---|---|---|
 | 1, 2, 3, 4, 6, 7, 8, 9 | no collision | the record's theorem (also the local tests, except 7) |
 | 11 | no collision | parity test, by hand (2a) |
 | 16 | no collision | exact 2-adic test at level 7, by machine (`b16_local2.py`) |
-| 12, 13, 14, 17, 18, 19, 21, 22, 23, 24, 26, 27, 28, 29 | collision | explicit pairs |
+| 12, 13, 14, 21 | collision | explicit pairs (`b16_p5_classification.py`) |
+| every other m | collision | add copies of the short list to one of the four pairs |
+
+The runs end at 16 (remainder 1), 7 (remainder 2), 8 (remainder 3) and 9 (remainder 4).
+`b16_p5_classification.py` rechecks the four pairs and builds a collision for each of the
+150 other lengths up to 200.
 
 - m = 16. The parity test leaves one pattern (all of b even, a mixed). The exact test with
   the low 7 bits of every entry (sums of C(x,1..4) to precision 128, 64, 64, 16) has no
@@ -366,9 +388,10 @@ Three lengths 2m-2, 2m-1, 2m with weights 1/6, 1/2, 1/3: distance times 4^m grow
 
 ## 6. What is still open after this pass
 
-1. p = 5 past 29: does every length from 17 on (not a multiple of 5) have a collision?
-2. p = 7: the first length past 21 that has a collision. 22, 25 and 29 are excluded by
-   parity; 23, 24, 26, 27 have none in small windows.
+1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
+   Known: remainder 1 runs at least to 57, remainder 4 at least to 25, the others at least
+   to 16, 17, 19, 20.
+2. p = 7: no collision is known at all. 23, 24, 26, 27 have none in small windows.
 3. The parity decoder with the least number of means: can the extra means (one, or h
    for an even length) be removed? (2d)
 4. A short proof that p = 5, m = 16 has no collision (the machine test is exact, but long).
