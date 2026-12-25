@@ -1003,6 +1003,19 @@ sections 11 and 12:
   unresolved conflict" (Blueprint, "Derive a policy before optimizing it"). Continuation is
   forced only on the first option. With an authorized priority, or a recorded conflict,
   nothing here forces a next step.
+- **Settled for the bare frame (Billy, 24 December).** Billy adopted "in the bare frame there
+  is no priority" on the condition that it be grounded in the framework and .obl. The other
+  session grounded it: `deep-pass-20261222/open-questions/SYMMETRY-PREMISE.md` and
+  `tools/bare_law_check.py`, branch `claude/modest-ramanujan-xt1cwm`; rerun here, all pass at
+  N = 4 and 16.
+  - D3's grammar has no names or constants, so a law about the pair (u, v) has only four
+    leaves. Self-silence and symmetry reduce them to 0 and the comparison.
+  - So the only laws are "perform nothing" and "perform every positive comparison". F2 read as
+    witnessed leaves the second.
+  - A priority needs a third anchor, and in .obl singling out lives in a `case` or `model`
+    scope, which F12 calls a formulation.
+  - So in the bare frame only the first option is open, and every step forces a later one.
+    A stop belongs to a formulation.
 
 **Scope of 8d** (`WITNESS-TO-AUTONOMY-AND-COST.md`, section 3): "The four-state 0011 result
 concerns a minimum predictable periodic schedule under its persistence/coverage assumptions.
@@ -1141,6 +1154,38 @@ measure: "Named-edge permissions require 2n states, not four."
 
 So 4 is the cost of predicting answers, not of predicting which act is permitted. B14's 0011
 is the answer side only.
+
+### 14e. The turn and "perform every positive comparison" are one law of the grammar (`turn_from_grammar.py`)
+
+14a used "global equivariance" as a premise. In the bare frame it is not needed: the closed
+grammar does the work, as in 11b.
+
+- Let actor q update target x by adding q or not: x + e(q, x) q. F7: fusion is the only way
+  to combine.
+- e is a law about the pair (q, x) that singles out nothing else, so its leaves are anchored
+  at q and x only. By the argument of `SYMMETRY-PREMISE.md`:
+  - without the constant 1, e is 0 or B(q, x);
+  - with it, e is 0, 1, B(q, x) or 1 + B(q, x).
+- Only 0 and B(q, x) keep every positive comparison (the MULTI-CUT condition). e = 1 and
+  e = 1 + B break it.
+- So the update is idle, or x + B(q, x) q, which is F18.
+- F2 read as witnessed (one observed change) leaves the turn, the same law for every actor.
+- Checked at N = 4 and 16.
+
+**The join.**
+- The turn is "perform every positive comparison" read as an update. Its coefficient is the
+  comparison itself.
+- So three things are one theorem of the closed grammar plus Billy's F2 reading:
+  - the law of what is performed (11b);
+  - the law of how a target changes (14a);
+  - no priority among actors (no actor is singled out).
+- The steps that never stop (11, 11b) are turns. A stop or a priority needs a formulation.
+
+**Limits.**
+- The form "x plus some multiple of q" is taken from F7. Section 4 of MULTI-CUT derives it
+  from "no new witness outside span(q,x)" with zero kept fixed (14a).
+- The law decides each pair from that pair alone. A law that looks at the whole state would
+  need a binder, which D3 excludes.
 
 ## 6. What is still open after this pass
 

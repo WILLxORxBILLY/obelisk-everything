@@ -36,8 +36,12 @@ F18 follows from three things:
 - F8 with F6: no new witness outside span(q, x), positive comparisons kept, neither kept;
 - the Blueprint's invariant-set rule ("global equivariance").
 
-Checked in dimensions 2 and 4, matching the source's counts. So everything below that uses
-`turn` rests on F2, F6, F8 and that rule.
+Checked in dimensions 2 and 4, matching the source's counts. In the bare frame the third item
+is not a premise. D3's closed grammar can write only two laws for actor q on target x: 0 and
+the comparison. That makes the turn the same law as "perform every positive comparison", with
+no priority (14e, `turn_from_grammar.py`; Billy adopted no priority in the bare frame on
+24 December). So everything below that uses `turn` rests on F2 (as witnessed), F3, F6, F7, F8
+and D3.
 
 ## Rooted natively: written in .obl from ports, compare, other and turn
 
