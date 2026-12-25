@@ -1,0 +1,32 @@
+# 25. Three things that can not all hold. Register: F15, F16. From `../running/live.py`, case 8.
+# A asks: are p0 and p2 different? E has just that. B has p0, C has p2. D holds a port with A only, and asks p2.
+model Three { case 8 }
+read one = [1, 1, 1, 1, 1, 1, 1, 1]
+# Two rules that A may keep or not, and the order of what comes
+# tells: what A forces and D asks, A tells
+read tells = [0, 0, 0, 0, 1, 1, 1, 1]
+# own: A takes an answer only while its own question is free
+read own   = [0, 0, 1, 1, 0, 0, 1, 1]
+# order: 0 when E is heard first, 1 when B and C are heard first
+read order = [0, 1, 0, 1, 0, 1, 0, 1]
+
+# If B and C are heard first, A needs both parts, so it takes p2. If E is heard first its question is settled, and it
+# takes p2 only if it does not keep to "own"
+read a_has = other(one, change(other(one, order), own))
+# D can hear of p2 from A only
+read d_has = change(tells, a_has)
+
+# With both rules, what D ends with is the order, and nothing else
+read both_rules = change(tells, own)
+prove force(both_rules, 1, other(d_has, order), 0)
+prove force(both_rules, 1, d_has, "free")
+# Drop "own": D is always told. The price is that A takes p2 when it does not need it
+read only_tells = change(tells, other(one, own))
+prove force(only_tells, 1, d_has, 1)
+prove force(only_tells, 1, a_has, 1)
+# Drop "tells": D is never told, in any order. The price is that A keeps back what it could tell
+read silent = other(one, tells)
+prove force(silent, 1, d_has, 0)
+# So: tell what you can, take no more than you need, and end the same in every order. Any two, and not all three
+prove covers([tells, own, order], d_has)
+refute covers([tells, own], d_has)

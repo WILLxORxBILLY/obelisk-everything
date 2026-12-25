@@ -1,0 +1,54 @@
+
+1. Two, one port. A has seen p0, p1 and asks: are p2 and p3 different? B has seen p2, p3 and asks p0.
+  runs 6, different orders of what was put 4, different ends 1
+  ok    each ends with its own question answered, whatever the order
+  ok    A knows that p2 and p3 differ, and not what they are: it was told its answer and no more
+  ok    all that was put at the port shows p0, and that p2 and p3 differ. p1, p2 and p3 themselves are free to anyone who reads it
+
+2. Three, two ports. A has seen nothing and asks: are p0 and p2 both yes, turned over? B has seen p1, p2. C has seen p0. No one has the whole.
+  runs 6, different orders of what was put 6, different ends 1
+  ok    A hears that the whole is free, asks for the parts it turns on, and gets its answer
+  ok    it never asks p1, which its question does not turn on, and never learns it
+
+3. C asks p1. Only A has it. C and A hold no port together. B, between them, does not ask it.
+  runs 6, different orders of what was put 1, different ends 1
+  ok    C ends with its question free, and nothing false in its memory
+
+   The same three, and now C and A hold a port together.
+  runs 6, different orders of what was put 2, different ends 1
+  ok    C has its answer
+
+4. As in 2, and A is stopped midway and launched again with memory.obl and nothing else.
+  runs 6, different orders of what was put 6, different ends 1
+  ok    the same end. What it is to go on is all in the present state
+
+5. Two that do not fit: B has p1 = 1 and C has p1 = 0. A asks p1 of both.
+  runs 12, different orders of what was put 4, different ends 2
+  ok    A takes the one that comes first, and B and C keep what they have
+  note   ends seen for A: [0, 1] . Here the order does matter: "any order, same end" needs one case that fits all
+
+6. A row: C has p0. B asks p0, and A asks p0. A and C hold no port together.
+  runs 16, different orders of what was put 2, different ends 1
+  ok    what B is told, B can tell. A has its answer in every order
+
+8. A asks: are p0 and p2 different? E has just that. B has p0 and C has p2. D holds a port with A only, and asks p2. Each asks for itself only.
+  runs 20, different orders of what was put 20, different ends 2
+  ok    A has its answer in every order
+  note   ends seen for D: ['1', 'free'] . If A hears E first it needs no more, and never learns what D asks
+
+   The same, and each also asks on what is asked of it.
+  runs 20, different orders of what was put 20, different ends 1
+  ok    D has its answer in every order
+  ok    and A has learned p2, which it did not need
+
+9. 24 groups at random, 4 runs each. All that was seen fits one case. Each asks for itself only.
+  ok    nothing false was ever taken: 24 of 24
+  note   every question ended the same in 24 of 24 groups, and all that was learned was the same in 24
+  note   32 of 74 questions were answered
+
+9. 24 groups at random, 4 runs each. All that was seen fits one case. Each also asks on what is asked of it.
+  ok    nothing false was ever taken: 24 of 24
+  ok    the order made no difference at all, not even to what was learned on the way: 24 of 24
+  note   34 of 74 questions were answered
+
+ALL GOOD

@@ -3,6 +3,7 @@
 
     python3 -I obl-20261223/obl/check.py            everything
     python3 -I obl-20261223/obl/check.py --no-lean  without Lean
+    python3 -I obl-20261223/obl/check.py --live     also run the things in running/ (a minute more)
     python3 -I obl-20261223/obl/check.py --write    also write new receipts and certificates to obl/checked
 
 Needs: cargo (it gets serde_json and sha2 from crates.io) and, for the Lean part, `lean` 4.36.0 on the PATH.
@@ -116,4 +117,7 @@ else:
         if not(g and k): say(False,f'{n}: '+('Lean refuses the certificate' if not g else 'the saved certificate is old. Run with --write'))
     say(all(g and k for _,g,_,k in K),f'Lean accepts {sum(g for _,g,_,_ in K)} of {len(K)} certificates, {sum(c for _,_,c,_ in K)} theorems, no gaps')
     say(o.returncode==0 and o.stdout==open(BASE+'/checks/Obl.log').read() and 'sorryAx' not in o.stdout,f"checks/Obl.lean: {len(re.findall('axioms',o.stdout))} theorems, same as its log")
+# 5. the things that run, if asked
+if '--live' in sys.argv:
+    r=sh([sys.executable,'-I',BASE+'/running/live.py',B,'4']); say(r.returncode==0 and 'ALL GOOD' in r.stdout,'running/live.py'+('' if r.returncode==0 else ': '+(r.stdout+r.stderr)[-400:]))
 print(f'\n{"ALL GOOD" if not bad else str(len(bad))+" PROBLEM(S)"} in {time.time()-t0:.0f} s. Compiler: {B}'); sys.exit(bool(bad))

@@ -1,8 +1,8 @@
 # The derivation, in .obl
 
-Agent-written, 2026-12-24 and 25. Twenty-four programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
+Agent-written, 2026-12-24 and 25. Twenty-five programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
 
-**Result.** 273 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all twenty-four: 324 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 273 of 273.
+**Result.** 280 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all twenty-five: 331 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 280 of 280.
 
 **One command checks all of it, from this repo alone:** `python3 -I obl-20261223/obl/check.py`. It builds the compiler too. About two minutes.
 
@@ -32,6 +32,7 @@ Agent-written, 2026-12-24 and 25. Twenty-four programs, in the 32-word language,
 | `22-Kept` | What was told and what is left, together, are what was there | F18, F20, F22 | 17, 24 |
 | `23-Next` | Which port next, when something is still needed | F12, F15, F16 | 12, 27 |
 | `24-NoPick` | Which port next, when nothing is needed | F2, F8, F18 | 27 |
+| `25-Three` | Tell what you can, take no more than you need, end the same in every order: not all three | F15, F16 | |
 
 ## What was proved here before, and by whom it should be credited
 
@@ -103,6 +104,8 @@ If both force, and not the same, no case fits both. That is Neither.
 - On the way the orders do differ. Only the end is the same.
 - Nothing forced is lost.
 - Where each had something, both end with more than either had.
+
+This needs one thing: that all that can be told is told. `../running` shows how easily that fails.
 
 The reason is simple. A telling only closes cases. What is forced stays forced. So a telling that is possible now is still true later, whatever else happens first. That holds for any number of states, any questions, and any plan of who meets whom. (Checked in plain code, not in .obl: 400 random groups of 2 to 5 states, 6 orders each.)
 
@@ -223,6 +226,6 @@ These have no .obl words. They stay outside until .obl has a reason for them.
 - `checked/` has the receipt and the certificate of each program.
 - The compiler needs a library from obelisk-v8 that is not in the collection. `obelisk-core-stand-in/` is a small one that I wrote in its place: the comparison table and the receipt. Another session (`framework-20261223`) wrote its own, without knowing of this one. The first nineteen programs here give the same claims and the same answers with theirs (one, `7-Pass`, numbers its profiles in another way inside), and all 13,086 of their judgments hold with mine. With it, the compiler gives the same results as the five saved example receipts, the same dictionary receipt byte for byte, and the same certificates byte for byte for examples 01 and 04.
 - `ForceDictionary.lean` and the 19 files under it were built from the collection. `StandardComplexity.lean` needs Mathlib and was not built. Its import line is taken out of the certificates here. None of them uses it.
-- `6-Private` needs `-DmaxRecDepth=100000 -DmaxHeartbeats=4000000`, because it has 16 states. 10 to 24 were run with the same settings.
+- `6-Private` needs `-DmaxRecDepth=100000 -DmaxHeartbeats=4000000`, because it has 16 states. 10 to 25 were run with the same settings.
 - The compiler gives a joint record its numbers in the order its rows first appear, and not as bits. A first form of `18-Repeat` got this wrong, and some of its claims passed without testing anything. It was rewritten. No other program depends on it, except three lines of `3-Order`, where the two orders are the same.
 - No collected file was changed. All building was done in a scratch folder.

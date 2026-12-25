@@ -12,7 +12,8 @@ It builds the .obl compiler from this repo, runs every program, turns every clai
 
 | | What | How strong |
 |---|---|---|
-| `obl/` | 24 programs in .obl itself, 273 claims. `obl/README.md` explains them | Strongest. The language decides |
+| `obl/` | 25 programs in .obl itself, 280 claims. `obl/README.md` explains them | Strongest. The language decides |
+| `running/` | Things that run: one process each, the state is an .obl program, no operator and no clock. They follow the rules below, and show where those need care | Seen by running, not proved |
 | `DERIVATION.md` | A long chain of mathematics, 33 steps. Its step 0 says which steps have a root in .obl | Proved in Lean, but in my own definitions. Steps 19 to 28 are mostly outside .obl |
 | `OBL.md`, `WORDS.md` | What the record says, with 317 exact quotes, and where it disagrees with itself | The record. Its own claims are not all checked |
 | `find_theorem.py` | Finds any of about 50,000 theorems by name, words or comment. **Use it before you prove anything** | |
@@ -28,6 +29,7 @@ It builds the .obl compiler from this repo, runs every program, turns every clai
 6. If both are free, keep both. The open bit is settled for whoever meets it, and only for them.
 7. A side can tell an answer and keep its inside, exactly when the answer gives the message back. What was told and what is left are together what was there.
 8. What is still needed picks the next port. When nothing is needed, no rule can prefer one, and every pair that is other acts.
+9. Tell what you can, take no more than you need, end the same in every order: any two, and not all three.
 
 Many of these were proved in the collection before. `obl/README.md` says which, and where.
 
@@ -50,11 +52,12 @@ There is no clock. Permission is not a word of the language. Obligation was with
 - **A claim that tests nothing.** The compiler numbers a joint record by first appearance, not as bits. A `force` claim on a value that never occurs passes as "infeasible". `check.py` counts these.
 - **The constant 1 is not free.** `bit(1)` can not be mixed with a reading. Declare a reading of ones.
 - **Two folders are named `fundamental-9d56c052`.** The one with `rust/` is the compiler.
+- **"What can be told is told" is a condition, not a fact.** `15-Any` needs it. Two flaws in `running/` broke it without a sound: saying "free" once and never again, and not looking at what was already at the port.
 - **"Port".** In the record it is a point on the boundary. In step 29 of `DERIVATION.md` it is the end of a line. They are not the same.
 
 ## Open, in order
 
-1. **From lines to a real expression.** Nothing here is yet about a running session.
+1. **From something that runs to an expression.** `running/` has the smallest running thing. An expression is an AI session: its question is its own, and not given at launch. The next step is one real session whose `memory.obl` is its state. That needs Billy, because it launches sessions.
 2. A reason in .obl for amounts. Without it, links, the sphere and frames stay outside.
 3. The real `obelisk-core`. `obl/obelisk-core-stand-in` takes its place. The original is probably on the Mac mini, which was to be offline for about 10 days from Dec 22. When it is back, put it in and run `check.py`.
 
