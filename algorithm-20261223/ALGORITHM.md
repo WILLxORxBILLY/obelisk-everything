@@ -641,6 +641,45 @@ Billy asked how any of this is rooted in .obl logic and definitions and in the t
 - **One correction to my own semantics, found this way.** At first one judgment failed, `prove covers(silent,gap)` in `3-studies/whole-picture-and-reviews/missing-29078/Seven.obl`. The study is right and I was wrong. In a port model an expression is observed through its comparison profile Mx, not its coefficients: "the full comparison profile of coefficients x is Mx. Equality means that x and y differ by a member of ker M" (`1-obl-language/20261222-repo-obelisk-obl-foundations/obl-complete-edition/Blueprint.md`, §03). There, gap = G+E+F lies in ker M: "In the original seven rows this is silent, since 60 XOR 102 XOR 90 = 0." (`Read.md`, line 25). With the core reading, all judgments hold. The walk check above is unaffected, because the path table is invertible.
 - **Not covered:** 504 files use further words (`derive`, `compile`, `build`, `braid`, `produce`, `reuse`, `cancel`, typed case banks and others), and 76 have no judgment. The log lists them by first unsupported word.
 
+**Layer 1c: the rest of the language's judgments, including `derive` and `compile`** (Dec 25). I extended the evaluator to the further words that `fundamental-9d56c052/DICTIONARY.md` defines exactly (`checks/obl_eval2.py`, log `checks/obl_eval2.log`). It now works statement by statement, so an unsupported word skips only the judgments that depend on it. The rules:
+- `derive` (row 24, §3.3) proves exactly when `covers` holds. I build its formula from `other` and `change`, as XOR over disjoint minterms, and check that it reproduces the target on every case.
+- `compile` (row 17) is first-appearance partition refinement from the view under the transforms. The stated number is the class count.
+- `reuse` (row 25): equal records stay equal after each transform.
+- `reversible` (row 26, §3.3): `covers(W, view)`, and for each transform, equal records before exactly when equal after.
+- `perp` (row 22): no hidden twin pair. `cancel` (row 23): an even set on which every column sums to zero.
+- `build` and `encode` (rows 27, 28) are budgets: at most k shared products. I check them by exact search, with a budget that skips the largest instances.
+- `switch` (row 21) proves exactly when the 3-CNF is unsatisfiable.
+- `turn`, `produce` (x,y ↦ B(x,y)(x⊕y)), `branch` and `braid` (row 13: (Tₐx, a) at the named position on a register; it reproduces the file's own example, [a,a,b] ↦ [c,c,b]).
+- `compare` against a register reads its first slot, as the files' own name for it, `first`, says.
+
+**Result: 37,448 judgments evaluated, and all hold except one, which is a negative control.** By word:
+
+| Word | Judgments | Hold |
+|---|---:|---:|
+| `covers` | 31,126 | 31,125 |
+| `force` | 5,513 | 5,513 |
+| `derive` | 291 (227 formulas built and checked) | 291 |
+| `build` | 194 | 194 |
+| `cancel` | 115 | 115 |
+| `reuse` | 53 | 53 |
+| `compile` | 51 | 51 |
+| `perp` | 36 | 36 |
+| `reversible` | 29 | 29 |
+| `encode` | 28 | 28 |
+| `switch` | 13 | 13 |
+
+- The one exception is `prove covers(pair,t)` in `3-studies/outside-problems/c76-fusion-2cat/obelisk-gauging-reduction/obl-composition/reject.obl`. That file is `Fibre.obl` with this single judgment flipped, a deliberate negative control. My evaluator rejects it, as it should.
+- **Control** (`checks/obl_eval2_control.py`): flipping every `prove` and `refute` leaves exactly one judgment accepted, the flipped `reject.obl` line. Corrupting one data bit breaks some judgment in 508 of 1,222 files.
+- **Two errors of my own, found by the record and fixed:**
+  - I first applied every `turn` transform as `produce`, a bug in my code. The record's `compile` and `reversible` judgments exposed it.
+  - I first read a multi-column record value as a tuple. The record names it by its class number in first-appearance order (`DICTIONARY.md`, line 24).
+- **Still skipped (about 600 judgments):**
+  - `witness` and `compose`, which need ring-valued geometry (`Port<R>`, ω, Borel traps);
+  - models with ring-valued ports;
+  - `decide` and `perp_inf`, which are uniform machine and asymptotic statements;
+  - instances over the search budget;
+  - judgments that depend on these.
+
 **Layer 2: the algebra is the core's, built from a supplied comparison table.** The core builds the comparison space as $V=F_2^m/\ker M$ with $B([x],[y])=x^TMy$ from a symmetric, self-silent table M. It defines the turn $T_a(x)=x+B(a,x)a$, which is involutive and obeys the crossing law (same file, §03). My evaluator builds B and $T_a$ from M as `other` and `change` terms. For the two-cell table, the path D of `standing-3e80` and the rows of `gamma-reduction`, B is alternating, symmetric and separating, $T_a$ is involutive, and $T_aT_x=T_{T_ax}T_a$ holds. So those studies use core objects. What they supply is the table M and the availability of the turns. The studies say so:
 - "Keep the original comparison table and all active permissions available." (`standing-3e80/Proof.md`, line 11);
 - "This proof takes the earlier family of turns as input, not as a consequence of bare distinguishability." (`transport-cost/README.md`, line 19);
@@ -670,7 +709,7 @@ The language says plainly why this layer cannot be derived from the algebra: "Th
 
 These are the checks rooted in Obelisk's theory, not only in a study's model.
 
-**My reading.** The algorithm is rooted at two levels, and now checked at both. Its test is the .obl judgment `covers`/`force`, and 25,292 of the record's own judgments hold under the core semantics. Its algebra is the core's B and $T_a$. Every exact count I checked is that judgment run on a model. But the models' tables, dynamics, menus, charts and weights are supplied, and the studies say so. My checks show the studies computed correctly from what they supplied. They do not show that what they supplied follows from Obelisk. That gap is the same one every dimension of the record leaves open: what is supplied, and whether anything forces it. The forcing results above are where the record narrows it.
+**My reading.** The algorithm is rooted at two levels, and now checked at both. Its test is the .obl judgment `covers`/`force`, and 37,448 of the record's own judgments, across eleven words from `covers` to `compile`, hold under the dictionary's semantics, apart from one deliberate negative control. Its algebra is the core's B and $T_a$. Every exact count I checked is that judgment run on a model. But the models' tables, dynamics, menus, charts and weights are supplied, and the studies say so. My checks show the studies computed correctly from what they supplied. They do not show that what they supplied follows from Obelisk. That gap is the same one every dimension of the record leaves open: what is supplied, and whether anything forces it. The forcing results above are where the record narrows it.
 
 ---
 

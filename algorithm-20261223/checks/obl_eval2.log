@@ -1,0 +1,20 @@
+unique .obl files: 1521
+  covers      {'as stated': 31125, 'skipped': 89, 'NOT as stated': 1}
+  force       {'as stated': 5513, 'skipped': 202}
+  derive      {'as stated': 291, 'skipped': 8}
+  build       {'as stated': 194, 'skipped': 18}
+  cancel      {'as stated': 115, 'skipped': 2}
+  witness     {'skipped': 111}
+  compose     {'skipped': 98}
+  reuse       {'skipped': 38, 'as stated': 53}
+  compile     {'skipped': 19, 'as stated': 51}
+  reversible  {'skipped': 16, 'as stated': 29}
+  perp        {'skipped': 5, 'as stated': 36}
+  encode      {'as stated': 28, 'skipped': 1}
+  switch      {'as stated': 13}
+  decide      {'skipped': 6}
+  perp_inf    {'skipped': 5}
+other counts: {'derive formulas checked': 227}
+main reasons for skipping: [('name:zero', 39), ('name:profiles', 38), ('not-a-column', 35), ('name:unit', 34), ('name:probes', 18), ('name:probeo', 18), ('name:probet', 18), ('name:ab', 15), ('name:x', 15), ('name:lines', 14), ('name:r_a', 13), ('name:live', 10)]
+judgments not as stated: 1
+    3-studies/outside-problems/c76-fusion-2cat/obelisk-gauging-reduction/obl-composition/reject.obl | prove covers(pair,t)
