@@ -408,6 +408,120 @@ theorem conservation (inv : Rq → P → P) (hinv : ∀ p r, inv r (act p r) = p
     rw [← hinv p (π h), ← hinv q (π h), this]
 end Conservation
 
+/-! ## 16. Two meanings of "least collision" (contradiction 4: Rust and Core return different pairs).
+    On R = [0,1,1,0], q = [0,0,1,1]: (0,3) is the lexicographically least collision; (1,2) is the collision found
+    first by arrival order (least j). Both are collisions and they differ. -/
+def Rex : Fin 4 → Nat := fun i => [0,1,1,0].getD i.val 0
+def qex : Fin 4 → Nat := fun i => [0,0,1,1].getD i.val 0
+def Coll (i j : Fin 4) : Bool := decide (i.val < j.val) && decide (Rex i = Rex j) && decide (qex i ≠ qex j)
+theorem lex_least_is_0_3 : Coll 0 3 = true ∧ ∀ i j : Fin 4, Coll i j = true →
+    (i.val > 0 ∨ (i.val = 0 ∧ j.val ≥ 3)) ∨ (i.val = 0 ∧ j.val = 3) := by decide
+theorem arrival_least_is_1_2 : Coll 1 2 = true ∧ ∀ i j : Fin 4, Coll i j = true → j.val ≥ 2 := by decide
+
+/-! ## 17. The dictionary's four-valued Force fold, proved correct with least witnesses (DICTIONARY §3.2).
+    ForceDictionary.lean proves only the infeasible case (`evalForce_infeasible_iff`); this proves all four. -/
+inductive FV | infeasible | forcedFalse (i : Nat) | forcedTrue (j : Nat) | free (i j : Nat)
+def observe : FV → Nat → Bool → FV
+  | .infeasible, i, false => .forcedFalse i
+  | .infeasible, i, true => .forcedTrue i
+  | .forcedFalse i0, _, false => .forcedFalse i0
+  | .forcedFalse i0, i, true => .free i0 i
+  | .forcedTrue j0, _, true => .forcedTrue j0
+  | .forcedTrue j0, i, false => .free i j0
+  | .free i0 j0, _, _ => .free i0 j0
+section ForceFold
+variable {R : Type} [DecidableEq R] (W : Nat → R) (w : R) (q : Nat → Bool)
+def fold : Nat → FV
+  | 0 => .infeasible
+  | n + 1 => if W n = w then observe (fold n) n (q n) else fold n
+def Inv (n : Nat) : FV → Prop
+  | .infeasible => ∀ i < n, W i ≠ w
+  | .forcedFalse i0 => i0 < n ∧ W i0 = w ∧ q i0 = false ∧ (∀ i < n, W i = w → q i = false) ∧ (∀ i < i0, W i ≠ w)
+  | .forcedTrue j0 => j0 < n ∧ W j0 = w ∧ q j0 = true ∧ (∀ i < n, W i = w → q i = true) ∧ (∀ i < j0, W i ≠ w)
+  | .free i0 j0 => i0 < n ∧ j0 < n ∧ W i0 = w ∧ q i0 = false ∧ W j0 = w ∧ q j0 = true ∧
+      (∀ i < i0, W i = w → q i = true) ∧ (∀ j < j0, W j = w → q j = false)
+theorem fold_inv : ∀ n, Inv W w q n (fold W w q n) := by
+  intro n
+  induction n with
+  | zero => intro i hi; omega
+  | succ n ih =>
+    simp only [fold]
+    by_cases hw : W n = w
+    · rw [if_pos hw]
+      cases hacc : fold W w q n with
+      | infeasible =>
+        rw [hacc] at ih
+        cases hq : q n with
+        | false =>
+          refine ⟨by omega, hw, hq, ?_, ih⟩
+          intro i hi hwi
+          by_cases e : i = n
+          · subst e; exact hq
+          · exact absurd hwi (ih i (by omega))
+        | true =>
+          refine ⟨by omega, hw, hq, ?_, ih⟩
+          intro i hi hwi
+          by_cases e : i = n
+          · subst e; exact hq
+          · exact absurd hwi (ih i (by omega))
+      | forcedFalse i0 =>
+        rw [hacc] at ih
+        obtain ⟨h1, h2, h3, h4, h5⟩ := ih
+        cases hq : q n with
+        | false =>
+          refine ⟨by omega, h2, h3, ?_, h5⟩
+          intro i hi hwi
+          by_cases e : i = n
+          · subst e; exact hq
+          · exact h4 i (by omega) hwi
+        | true =>
+          refine ⟨by omega, by omega, h2, h3, hw, hq, ?_, ?_⟩
+          · intro i hi hwi; exact absurd hwi (h5 i hi)
+          · intro j hj hwj; exact h4 j hj hwj
+      | forcedTrue j0 =>
+        rw [hacc] at ih
+        obtain ⟨h1, h2, h3, h4, h5⟩ := ih
+        cases hq : q n with
+        | true =>
+          refine ⟨by omega, h2, h3, ?_, h5⟩
+          intro i hi hwi
+          by_cases e : i = n
+          · subst e; exact hq
+          · exact h4 i (by omega) hwi
+        | false =>
+          refine ⟨by omega, by omega, hw, hq, h2, h3, ?_, ?_⟩
+          · intro i hi hwi; exact h4 i hi hwi
+          · intro j hj hwj; exact absurd hwj (h5 j hj)
+      | free i0 j0 =>
+        rw [hacc] at ih
+        obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩ := ih
+        exact ⟨by omega, by omega, h3, h4, h5, h6, h7, h8⟩
+    · rw [if_neg hw]
+      cases hacc : fold W w q n with
+      | infeasible =>
+        rw [hacc] at ih; intro i hi
+        by_cases e : i = n
+        · subst e; exact hw
+        · exact ih i (by omega)
+      | forcedFalse i0 =>
+        rw [hacc] at ih; obtain ⟨h1, h2, h3, h4, h5⟩ := ih
+        refine ⟨by omega, h2, h3, ?_, h5⟩
+        intro i hi hwi
+        by_cases e : i = n
+        · subst e; exact absurd hwi hw
+        · exact h4 i (by omega) hwi
+      | forcedTrue j0 =>
+        rw [hacc] at ih; obtain ⟨h1, h2, h3, h4, h5⟩ := ih
+        refine ⟨by omega, h2, h3, ?_, h5⟩
+        intro i hi hwi
+        by_cases e : i = n
+        · subst e; exact absurd hwi hw
+        · exact h4 i (by omega) hwi
+      | free i0 j0 =>
+        rw [hacc] at ih; obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩ := ih
+        exact ⟨by omega, by omega, h3, h4, h5, h6, h7, h8⟩
+end ForceFold
+
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -434,3 +548,6 @@ end ObeliskChain
 #print axioms ObeliskChain.reversible_quotient_iff
 #print axioms ObeliskChain.sufficient_record_refines_future
 #print axioms ObeliskChain.conservation
+#print axioms ObeliskChain.lex_least_is_0_3
+#print axioms ObeliskChain.arrival_least_is_1_2
+#print axioms ObeliskChain.fold_inv
