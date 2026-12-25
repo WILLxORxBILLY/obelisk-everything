@@ -100,6 +100,11 @@ else:
                 m,r=f.result(); del run[f]; done.add(m)
                 if r.returncode: err=m+': '+(r.stdout+r.stderr)[:300]
     say(not err,f'{len(done)} Lean files of the collection built'+(' '+err if err else ''))
+    # proofs of the record that the programs lean on, as they were written
+    def was(t):
+        d,f=t; d=find(d,f); shutil.copyfile(f'{d}/{f}',f'{W}/{f}'); r=lean(['-DwarningAsError=true',f'{W}/{f}'],W); return f,r.returncode==0 and 'sorryAx' not in r.stdout,len(re.findall('Quot|propext|does not depend',r.stdout))
+    with ThreadPoolExecutor(3) as x: O_=list(x.map(was,[('obl-reconciliation-20261220/proof','Release.lean'),('obl-final-20261220','Conservation.lean'),('obl-a1-a2-derivation','Boundary.lean')]))
+    say(all(g for _,g,_ in O_),'proofs of Dec 20 that the programs lean on: '+', '.join(f for f,g,_ in O_ if g))
     big=['-DwarningAsError=true','-DmaxRecDepth=100000','-DmaxHeartbeats=4000000']
     def cert(p):
         n=os.path.basename(p)[:-4]; f=f'{W}/{n}.cert.lean'; sh([B,'certify',p,f],env=dict(os.environ,LEAN_PATH=O))

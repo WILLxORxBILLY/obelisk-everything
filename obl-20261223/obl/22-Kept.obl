@@ -1,0 +1,54 @@
+# 22. What was told and what is left, together, are what was there. Register: F18, F20, F22.
+# This is the conservation theorem of Dec 20 (Conservation.lean), asked in .obl. There: for any inquiry whose acts can be
+# undone, the transcript and the final state together have exactly the distinctions of the first state.
+# Same model as 6-Private: a, b at the meeting, c, d inside
+model Kept {
+  port [a, b, c, d]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+o  = other(a, a)
+ab = other(a, b)
+cd = other(c, d)
+s4 = other(a, c)
+s5 = other(b, c)
+s6 = other(ab, c)
+s7 = other(a, d)
+s8 = other(b, d)
+s9 = other(ab, d)
+s10 = other(a, cd)
+s11 = other(b, cd)
+s12 = other(ab, cd)
+case states = [o, a, b, ab, c, s4, s5, s6, d, s7, s8, s9, cd, s10, s11, s12]
+read was = [compare(a, states), compare(b, states), compare(c, states), compare(d, states)]
+read inside_c = compare(c, states)
+read inside_d = compare(d, states)
+read inside = [inside_c, inside_d]
+
+# Ask with a, then with b. Each asking gives an answer, and turns the state
+case after_a  = [turn(a, o), turn(a, a), turn(a, b), turn(a, ab), turn(a, c), turn(a, s4), turn(a, s5), turn(a, s6), turn(a, d), turn(a, s7), turn(a, s8), turn(a, s9), turn(a, cd), turn(a, s10), turn(a, s11), turn(a, s12)]
+case after_ab = [turn(b, turn(a, o)), turn(b, turn(a, a)), turn(b, turn(a, b)), turn(b, turn(a, ab)), turn(b, turn(a, c)), turn(b, turn(a, s4)), turn(b, turn(a, s5)), turn(b, turn(a, s6)), turn(b, turn(a, d)), turn(b, turn(a, s7)), turn(b, turn(a, s8)), turn(b, turn(a, s9)), turn(b, turn(a, cd)), turn(b, turn(a, s10)), turn(b, turn(a, s11)), turn(b, turn(a, s12))]
+read told = [compare(a, states), compare(b, after_a)]
+read left = [compare(a, after_ab), compare(b, after_ab), compare(c, after_ab), compare(d, after_ab)]
+# Told and left give back what was. Neither does it alone
+prove covers([compare(a, states), compare(b, after_a), compare(a, after_ab), compare(b, after_ab), compare(c, after_ab), compare(d, after_ab)], was)
+refute covers(told, was)
+# What was told says nothing of the inside. All of the inside is still there
+refute covers(told, inside_c)
+refute covers(told, inside_d)
+prove covers([compare(c, after_ab), compare(d, after_ab)], inside)
+# So no one can go on from the transcript alone, as if it were the state
+refute covers(told, left)
+
+# Now one act touches both: e = other(a, c). Ask with a, then with e
+e = other(a, c)
+case after_ae = [turn(e, turn(a, o)), turn(e, turn(a, a)), turn(e, turn(a, b)), turn(e, turn(a, ab)), turn(e, turn(a, c)), turn(e, turn(a, s4)), turn(e, turn(a, s5)), turn(e, turn(a, s6)), turn(e, turn(a, d)), turn(e, turn(a, s7)), turn(e, turn(a, s8)), turn(e, turn(a, s9)), turn(e, turn(a, cd)), turn(e, turn(a, s10)), turn(e, turn(a, s11)), turn(e, turn(a, s12))]
+read told_e = [compare(a, states), compare(e, after_a)]
+# The inside is told, by the difference of the two answers
+prove covers(told_e, inside_c)
+refute covers(told_e, inside_d)
+# Still nothing is lost: told and left give back what was
+prove covers([compare(a, states), compare(e, after_a), compare(a, after_ae), compare(b, after_ae), compare(c, after_ae), compare(d, after_ae)], was)
+
+# `produce` can not be undone, and there the law fails: told and left do not give back what was
+case made = [produce(a, o), produce(a, a), produce(a, b), produce(a, ab), produce(a, c), produce(a, s4), produce(a, s5), produce(a, s6), produce(a, d), produce(a, s7), produce(a, s8), produce(a, s9), produce(a, cd), produce(a, s10), produce(a, s11), produce(a, s12)]
+refute covers([compare(a, states), compare(a, made), compare(b, made), compare(c, made), compare(d, made)], was)

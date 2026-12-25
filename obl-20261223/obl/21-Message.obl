@@ -1,0 +1,29 @@
+# 21. Saying nothing also says something, and one message can not always serve two. Register: F15, F16.
+# Each case is one of the 27 ways to put a message (0, 1 or 2) on three situations.
+model Message { case 27 }
+read one = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+
+# First. The situations: the side is free, or forces no, or forces yes.
+# Only a forced answer may be told (Dec 21). So the message for "no" may only be used when no is forced, and the
+# message for "yes" only when yes is forced. Then no two situations may have the same message
+read free_like_no  = other(one, [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0])
+read free_like_yes = other(one, [0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0])
+read no_like_yes   = other(one, [0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 0])
+read true_telling = change(change(other(one, free_like_no), other(one, free_like_yes)), other(one, no_like_yes))
+read free_shows   = change([0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0], [0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0])
+# In every way of telling truly, being free shows. Silence is an answer to "is it free?"
+prove force(true_telling, 1, free_shows, 1)
+# There are such ways
+refute force(one, 1, true_telling, 0)
+
+# Second. Study 59 of Dec 20. The situations: only A has it, only B has it, both have it.
+# Listener 1 may learn if A has it: 1, 0, 1. Listener 2 may learn if B has it: 0, 1, 1. Neither may learn more.
+# Right for 1: the first and third alike, the second different. Right for 2: the second and third alike, the first different
+read right_for_1 = change(other(one, [0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0]), [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0])
+read right_for_2 = change(other(one, [0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 0]), [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0])
+# For each alone there is a right message
+refute force(one, 1, right_for_1, 0)
+refute force(one, 1, right_for_2, 0)
+# For both at once there is none, of all 27
+prove force(one, 1, change(right_for_1, right_for_2), 0)
+# So two listeners may need two messages. One public message would tell one of them too much, or too little

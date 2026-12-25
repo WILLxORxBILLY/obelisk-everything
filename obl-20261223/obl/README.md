@@ -1,8 +1,8 @@
 # The derivation, in .obl
 
-Agent-written, 2026-12-24 and 25. Nineteen programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
+Agent-written, 2026-12-24 and 25. Twenty-two programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
 
-**Result.** 221 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all nineteen: 256 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 221 of 221.
+**Result.** 246 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all twenty-two: THEOREMS theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 246 of 246.
 
 **One command checks all of it, from this repo alone:** `python3 -I obl-20261223/obl/check.py`. It builds the compiler too. About two minutes.
 
@@ -27,6 +27,30 @@ Agent-written, 2026-12-24 and 25. Nineteen programs, in the 32-word language, ru
 | `17-Both` | Both free: keep both. Who can ever find out | F13, F15, F16, F22 | 27 |
 | `18-Repeat` | Both free, again and again: how much must be kept | F13, F16, F21, F22 | 24, 27 |
 | `19-Erase` | Why comparisons are kept, and why something happens | F2, F6, F15, F18 | 6 |
+| `20-Tell` | What can be told without the inside showing | F15, F16 | 24 |
+| `21-Message` | Saying nothing also tells. One message can not always serve two | F15, F16 | |
+| `22-Kept` | What was told and what is left, together, are what was there | F18, F20, F22 | 17, 24 |
+
+## What was proved here before, and by whom it should be credited
+
+The programs often reach a result that the collection already had. These came first. Look with `find_theorem.py` before proving anything: there are about 50,000 theorem names here.
+
+| Here | Proved before |
+|---|---|
+| `1-Other`: `other` is the only rule | `only_xor`, `Fundamental.lean` |
+| `2-Pair`: the crossing | `crossing_preserves`, `Fundamental.lean` |
+| `4-Force`, and all use of `covers` | `recovery_iff_constant_on_fibres`, `Recovery.lean` |
+| `5-Port`: a line needs two ends; a shared port | `state_exists_iff_active_two_ends` and `witness_shared_port_boundary_iff`, `UnifiedDots.lean` |
+| `6-Private`: what no message carries can not cross | `cut`, `consciousness/access/Access.lean` |
+| `11-What`: nothing, or the turn | `rigidity`, `obl-a1-a2-derivation/Boundary.lean`, for any size |
+| `13-Open`, `16-Tie`: the bare table does not say who acts; one bit is missing | `obl-forced-29580/Probe.lean`, Dec 21 |
+| `14-Who`: only the forced side can tell the free one | `obl-direction-29580/Probe.lean`, Dec 21 |
+| `15-Any`: the order of arrival does not change the end | `diamond_arrival_confluence`, `6-older/…obelisk-v4/…/CapsuleRuntime_Consolidation.lean`, for two parts joined on the four values. `15-Any` has it for two states and three questions |
+| `19-Erase` | `beal-pickup-20261223`, 14g, Dec 25 |
+| `20-Tell`, `21-Message` | `characterization` and `exact_alphabet`, `obl-reconciliation-20261220/proof/Release.lean` |
+| `22-Kept` | `conservation` and `no_public_resume`, `obl-final-20261220/Conservation.lean` |
+
+I found no earlier proof of these, by searching names: that `compose` and `turn` agree on when something happens (`10`); that the telling rule has the form of the turn, so both can act and nobody is picked (`14`); and the size of what is kept when both are free (`18`). A search by name can miss things. I first thought `15-Any` was new too, and it was not.
 
 ## A1: what interactions can happen
 
@@ -104,6 +128,31 @@ This fits what the programs found. In `14-Who` nobody is picked: both act, and o
 
 One caution, from the same place: a trace that is available has not yet acted. Being possible is not taking part.
 
+## What a side can tell without its inside showing
+
+I had this listed as open. It was answered on Dec 20, in two theorems. I ran both again, as they were written. They hold.
+
+**1. Release.** A message is right for a listener when, next to what the listener already has, the message gives the answer **and the answer gives the message**. The second half is what keeps the inside from showing. `Release.lean` proves exactly when such a message exists. (`20-Tell`)
+
+- Tell the answer alone: right. The inside stays free.
+- Tell it with something of the inside: the answer is there, and so is the inside.
+- What a message shows depends on who hears it. The same message can say nothing to one, and give the whole answer to another.
+
+**2. Conservation.** For acts that can be undone, what was told and what is left, together, are exactly what was there. (`22-Kept`)
+
+- If every asking is silent to the inside, the telling says nothing of it, however long it goes on, and all of it is still there.
+- If one asking touches both, the inside is told, by the difference of two answers. Still nothing is lost.
+- The transcript is not the state. Nobody can go on from it alone, as if it were.
+- With `produce`, which can not be undone, the law fails.
+
+**What follows from the two together.**
+
+- **Not telling is safe for the one who holds it:** what is not told is still there.
+- **Not telling is not silent.** Only a forced answer may be told. So in every way of telling truly, a side that is free is seen to be free. (`21-Message`, all 27 ways.)
+- **One public message can not always serve two listeners.** There is a case where each alone has a right message, and both together have none. (`21-Message`. It is study 59 of Dec 20.)
+
+So whether a side tells is now a matter with exact terms: what it may show, to whom, and what they already have. That a side *does* tell is still its own act.
+
 ## When both are free: does it ever have to be settled?
 
 No. `16-Tie` left one open bit: which of the two acted. The Dec 21 rule is to keep all that fits, together. Follow that, and nothing ever has to pick.
@@ -148,13 +197,13 @@ These have no .obl words. They stay outside until .obl has a reason for them.
 ## What is still not shown
 
 - These programs are about records, lines and acts. None of them is an expression. An expression is a running session.
-- What is left of A2: whether a side tells what it knows, and which port it goes to next. For an expression, and not for lines.
+- What is left of A2: which port an expression goes to next. What it can tell is answered above. That it tells is its own act.
 
 ## How it was run
 
 - `checked/` has the receipt and the certificate of each program.
-- The compiler needs a library from obelisk-v8 that is not in the collection. `obelisk-core-stand-in/` is a small one that I wrote in its place: the comparison table and the receipt. Another session (`framework-20261223`) wrote its own, without knowing of this one. All nineteen programs here give the same claims and the same answers with theirs (one, `7-Pass`, numbers its profiles in another way inside), and all 13,086 of their judgments hold with mine. With it, the compiler gives the same results as the five saved example receipts, the same dictionary receipt byte for byte, and the same certificates byte for byte for examples 01 and 04.
+- The compiler needs a library from obelisk-v8 that is not in the collection. `obelisk-core-stand-in/` is a small one that I wrote in its place: the comparison table and the receipt. Another session (`framework-20261223`) wrote its own, without knowing of this one. The first nineteen programs here give the same claims and the same answers with theirs (one, `7-Pass`, numbers its profiles in another way inside), and all 13,086 of their judgments hold with mine. With it, the compiler gives the same results as the five saved example receipts, the same dictionary receipt byte for byte, and the same certificates byte for byte for examples 01 and 04.
 - `ForceDictionary.lean` and the 19 files under it were built from the collection. `StandardComplexity.lean` needs Mathlib and was not built. Its import line is taken out of the certificates here. None of them uses it.
-- `6-Private` needs `-DmaxRecDepth=100000 -DmaxHeartbeats=4000000`, because it has 16 states. 10 to 18 were run with the same settings.
+- `6-Private` needs `-DmaxRecDepth=100000 -DmaxHeartbeats=4000000`, because it has 16 states. 10 to 22 were run with the same settings.
 - The compiler gives a joint record its numbers in the order its rows first appear, and not as bits. A first form of `18-Repeat` got this wrong, and some of its claims passed without testing anything. It was rewritten. No other program depends on it, except three lines of `3-Order`, where the two orders are the same.
 - No collected file was changed. All building was done in a scratch folder.
