@@ -752,7 +752,7 @@ These are the checks rooted in Obelisk's theory, not only in a study's model.
 
 Billy asked me to follow the math, the logic and the theorems and proofs that came before. Two things were done.
 
-**1. The spine re-proved, independently.** I installed Lean 4.15.0 (core only, no Mathlib) and wrote my own proofs (`checks/lean/Chain.lean`, output `checks/lean/Chain.log`). The file imports nothing from the collection. Every theorem compiles with no `sorry`; the log lists the axioms each one uses. They follow the record's chain from the bottom up:
+**1. The spine re-proved, independently.** I installed Lean 4.15.0 (core only, no Mathlib) and wrote my own proofs (`checks/lean/Chain.lean`, output `checks/lean/Chain.log`). The file imports nothing from the collection. There are 17 theorems, and every one compiles with no `sorry`; the log lists the axioms each one uses. They follow the record's chain from the bottom up:
 
 | # | My theorem | The record's statement it re-proves | Axioms |
 |---|---|---|---|
@@ -766,8 +766,11 @@ Billy asked me to follow the math, the logic and the theorems and proofs that ca
 | 8 | `Comparison.T_invol`, `Comparison.crossing` | $T_a$ is involutive and $T_aT_x=T_{T_ax}T_a$, for any alternating form on any exponent-two group (Blueprint §03) | `propext` |
 | 9 | `Comparison.witness_flip`, `silent_commute` | $T_v=T_aT_{a+v}T_a$ for a common witness (`witness-scalar/Reduction.md`); silent turns commute (`order_matters_iff`, one direction) | `propext` |
 | 10 | `release_theorem` | "A legal message exists with an unrestricted alphabet if and only if no conflict has its two ends in one forced class." (`obl-reconciliation-20261220/Release.md`, line 15) | standard |
+| 11 | `Comparison.T_preserves_B` | "This is a relabeling of profiles that preserves every comparison." (`witness-scalar/Reduction.md`) | `propext` |
+| 12 | `symmetry_is_recovery` | Q is recoverable from R exactly when every bijection preserving R preserves Q (sibling FRAMEWORK step 19; the frame-turn result `Q164` is a special case) | `propext` |
+| 13 | `perp_perp_iff_covers` | "$S \vdash q \iff q \in S^{\perp\perp} \iff \operatorname{Covers}(S, q)$" (`DICTIONARY.md` §3.3) | `Quot.sound` |
 
-These are general theorems, not finite cases. Rows 8 and 9 hold for every comparison space at once, and row 10 for every domain and every set of readers. Together they confirm in Lean what the sibling framework walkthrough (agent-written) calls "the one comparison B and its one test, read at a different level" (`framework-20261223/FRAMEWORK.md` on branch `claude/obelisk-framework-walkthrough`): the crossing law, the witness flip, composition, the repair criterion and the release law all follow from the test and the turn algebra.
+These are general theorems, not finite cases. Rows 8, 9 and 11 hold for every comparison space at once. Row 10 holds for every domain and every set of readers, and row 12 for every type with decidable equality. Together they confirm in Lean what the sibling framework walkthrough (agent-written) calls "the one comparison B and its one test, read at a different level" (`framework-20261223/FRAMEWORK.md` on branch `claude/obelisk-framework-walkthrough`): the crossing law, the witness flip, composition, the repair criterion and the release law all follow from the test and the turn algebra.
 
 **2. The record's own Lean, read for gaps** (`checks/lean_audit.py`, log `checks/lean_audit.log`). This is reading only: nothing in the collection was compiled or run. The task forbids running programs from the collection, and most of its Lean needs Lean 4.36 and Mathlib.
 - The collection holds **4,418 unique Lean files with 82,223 theorems and lemmas**.

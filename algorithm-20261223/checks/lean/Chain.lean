@@ -171,6 +171,15 @@ theorem silent_commute (a x y : V) (h : C.B a x = false) : C.T a (C.T x y) = C.T
   rw [crossing]
   have : C.T a x = x := by unfold T; rw [h]; rfl
   rw [this]
+/-- witness-scalar/Reduction.md: "This is a relabeling of profiles that preserves every comparison." -/
+theorem T_preserves_B (a x y : V) : C.B (C.T a x) (C.T a y) = C.B x y := by
+  rw [B_T_left, B_T]
+  have hxa : C.B x a = C.B a x := C.B_symm x a
+  have hya : C.B y a = C.B a y := C.B_symm y a
+  have hxy : C.B y x = C.B x y := C.B_symm y x
+  unfold T
+  cases p : C.B a x <;> cases q : C.B a y <;> cases r : C.B x y <;>
+    simp [p, q, r, hxa, hya, hxy, B_add_right, C.B_add_left, C.B_self]
 end Comparison
 
 
@@ -215,6 +224,44 @@ theorem release_theorem :
       exact h d x y (Forced.symm hy) hr
 end Release
 
+
+/-! ## 10. Symmetry is recovery (sibling FRAMEWORK step 19; frame-query Q164 as a special case).
+    Q is recoverable from R exactly when Q is unchanged by every bijection that preserves R. -/
+def swap {X : Type} [DecidableEq X] (a b : X) (x : X) : X := if x = a then b else if x = b then a else x
+theorem swap_swap {X : Type} [DecidableEq X] (a b x : X) : swap a b (swap a b x) = x := by
+  unfold swap
+  by_cases h1 : x = a
+  · subst h1; by_cases h2 : b = x <;> simp_all
+  · by_cases h2 : x = b
+    · subst h2; simp_all
+    · simp_all
+theorem symmetry_is_recovery {X Y Z : Type} [DecidableEq X] (R : X → Y) (Q : X → Z) :
+    (∀ x x', R x = R x' → Q x = Q x') ↔
+    (∀ σ τ : X → X, (∀ x, τ (σ x) = x) → (∀ x, σ (τ x) = x) → (∀ x, R (σ x) = R x) → ∀ x, Q (σ x) = Q x) := by
+  constructor
+  · intro h σ τ _ _ hR x
+    exact h _ _ (hR x)
+  · intro h x x' hr
+    have hR : ∀ z, R (swap x x' z) = R z := by
+      intro z; unfold swap
+      by_cases h1 : z = x
+      · subst h1; simp [hr]
+      · by_cases h2 : z = x'
+        · subst h2; simp [h1, hr]
+        · simp [h1, h2]
+    have := h (swap x x') (swap x x') (swap_swap x x') (swap_swap x x') hR x
+    have e : swap x x' x = x' := by unfold swap; simp
+    rw [e] at this
+    exact this.symm
+
+/-! ## 11. The double perp (DICTIONARY §3.3: S ⊢ q ⇔ q ∈ S⊥⊥ ⇔ Covers(S, q)). Reads are indexed by any type I. -/
+def Twin {X I B : Type} (S : I → X → B) (x y : X) : Prop := ∀ i, S i x = S i y
+theorem perp_perp_iff_covers {X I B Z : Type} (S : I → X → B) (q : X → Z) :
+    (∀ x y, Twin S x y → q x = q y) ↔ (∀ x y, (fun i => S i x) = (fun i => S i y) → q x = q y) := by
+  constructor
+  · intro h x y e; exact h x y (fun i => congrFun e i)
+  · intro h x y t; exact h x y (funext t)
+
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -231,3 +278,6 @@ end ObeliskChain
 #print axioms ObeliskChain.Comparison.witness_flip
 #print axioms ObeliskChain.Comparison.silent_commute
 #print axioms ObeliskChain.release_theorem
+#print axioms ObeliskChain.Comparison.T_preserves_B
+#print axioms ObeliskChain.symmetry_is_recovery
+#print axioms ObeliskChain.perp_perp_iff_covers
