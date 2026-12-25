@@ -12,7 +12,7 @@ It builds the .obl compiler from this repo, runs every program, turns every clai
 
 | | What | How strong |
 |---|---|---|
-| `obl/` | 22 programs in .obl itself, 246 claims. `obl/README.md` explains them | Strongest. The language decides |
+| `obl/` | 24 programs in .obl itself, 273 claims. `obl/README.md` explains them | Strongest. The language decides |
 | `DERIVATION.md` | A long chain of mathematics, 33 steps. Its step 0 says which steps have a root in .obl | Proved in Lean, but in my own definitions. Steps 19 to 28 are mostly outside .obl |
 | `OBL.md`, `WORDS.md` | What the record says, with 317 exact quotes, and where it disagrees with itself | The record. Its own claims are not all checked |
 | `find_theorem.py` | Finds any of about 50,000 theorems by name, words or comment. **Use it before you prove anything** | |
@@ -27,6 +27,7 @@ It builds the .obl compiler from this repo, runs every program, turns every clai
 5. If one side forces a question and the other is free, only the free one changes. The order of telling does not matter.
 6. If both are free, keep both. The open bit is settled for whoever meets it, and only for them.
 7. A side can tell an answer and keep its inside, exactly when the answer gives the message back. What was told and what is left are together what was there.
+8. What is still needed picks the next port. When nothing is needed, no rule can prefer one, and every pair that is other acts.
 
 Many of these were proved in the collection before. `obl/README.md` says which, and where.
 
@@ -53,10 +54,9 @@ There is no clock. Permission is not a word of the language. Obligation was with
 
 ## Open, in order
 
-1. **Which port does an expression go to next?** The last part of A2. Search first: `Selection.lean`, `Flow` in `obl-direction-29580/Probe.lean`, and `Decision.obl` are the places to start.
-2. From lines to a real expression: nothing here is yet about a running session.
-3. A reason in .obl for amounts. Without it, links, the sphere and frames stay outside.
-4. The real `obelisk-core`. `obl/obelisk-core-stand-in` takes its place. The original is probably on the Mac mini, which was to be offline for about 10 days from Dec 22. When it is back, put it in and run `check.py`.
+1. **From lines to a real expression.** Nothing here is yet about a running session.
+2. A reason in .obl for amounts. Without it, links, the sphere and frames stay outside.
+3. The real `obelisk-core`. `obl/obelisk-core-stand-in` takes its place. The original is probably on the Mac mini, which was to be offline for about 10 days from Dec 22. When it is back, put it in and run `check.py`.
 
 ## The other branches
 

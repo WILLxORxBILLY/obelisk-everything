@@ -1,0 +1,30 @@
+# 24. Which port next, when nothing is needed. Register: F2, F8, F18; A2; no priority in the bare frame (Billy, Dec 24).
+# This follows `no_invariant_choice` and `never_unique` of another session (framework-20261223, Selection.lean).
+# x is a target. a is other to x. Then a+x is other to x as well. Which of the two should act?
+model NoPick {
+  port [a, x, u, v]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+ax = other(a, x)
+case actors = [a, ax]
+read none = [0, 0]
+read which = [0, 1]
+prove force(none, 0, compare(x, actors), 1)
+
+# x itself, acting, puts each in the place of the other, and stays where it is
+case exchanged = [turn(x, a), turn(x, ax)]
+case reversed  = [ax, a]
+prove force(none, 0, other(compare(a, exchanged), compare(a, reversed)), 0)
+prove force(none, 0, other(compare(x, exchanged), compare(x, reversed)), 0)
+prove force([0], 0, [compare(a, turn(x, x))], 1)
+# That act keeps every comparison. So a rule that sees only comparisons can not prefer one of them
+prove force(none, 0, which, "free")
+refute covers(compare(x, actors), which)
+# Things silent to x do not help: they read the same on both
+refute covers([compare(u, actors), compare(v, actors), compare(x, actors)], which)
+
+# It takes something other to exactly one of them. a itself is that: it is silent to a, and other to a+x
+prove covers(compare(a, actors), which)
+# And whichever acts, x becomes a different line. So the two are not the same act
+case became = [turn(a, x), turn(ax, x)]
+prove covers([compare(a, became), compare(x, became)], which)

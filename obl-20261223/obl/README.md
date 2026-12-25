@@ -1,8 +1,8 @@
 # The derivation, in .obl
 
-Agent-written, 2026-12-24 and 25. Twenty-two programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
+Agent-written, 2026-12-24 and 25. Twenty-four programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
 
-**Result.** 246 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all twenty-two: THEOREMS theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 246 of 246.
+**Result.** 273 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all twenty-four: 324 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 273 of 273.
 
 **One command checks all of it, from this repo alone:** `python3 -I obl-20261223/obl/check.py`. It builds the compiler too. About two minutes.
 
@@ -30,6 +30,8 @@ Agent-written, 2026-12-24 and 25. Twenty-two programs, in the 32-word language, 
 | `20-Tell` | What can be told without the inside showing | F15, F16 | 24 |
 | `21-Message` | Saying nothing also tells. One message can not always serve two | F15, F16 | |
 | `22-Kept` | What was told and what is left, together, are what was there | F18, F20, F22 | 17, 24 |
+| `23-Next` | Which port next, when something is still needed | F12, F15, F16 | 12, 27 |
+| `24-NoPick` | Which port next, when nothing is needed | F2, F8, F18 | 27 |
 
 ## What was proved here before, and by whom it should be credited
 
@@ -48,6 +50,8 @@ The programs often reach a result that the collection already had. These came fi
 | `15-Any`: the order of arrival does not change the end | `diamond_arrival_confluence`, `6-older/…obelisk-v4/…/CapsuleRuntime_Consolidation.lean`, for two parts joined on the four values. `15-Any` has it for two states and three questions |
 | `19-Erase` | `beal-pickup-20261223`, 14g, Dec 25 |
 | `20-Tell`, `21-Message` | `characterization` and `exact_alphabet`, `obl-reconciliation-20261220/proof/Release.lean` |
+| `23-Next` | `selection`, `concord-29159/Exact.lean`; `oneBit`, `Boundary.lean`; `selection_repair`, `admissible-operations/Probe.lean`; `Decision.obl` |
+| `24-NoPick` | `no_invariant_choice` and `never_unique`, `framework-20261223/checks/Selection.lean` (needs Mathlib; read here, not run) |
 | `22-Kept` | `conservation` and `no_public_resume`, `obl-final-20261220/Conservation.lean` |
 
 I found no earlier proof of these, by searching names: that `compose` and `turn` agree on when something happens (`10`); that the telling rule has the form of the turn, so both can act and nobody is picked (`14`); and the size of what is kept when both are free (`18`). A search by name can miss things. I first thought `15-Any` was new too, and it was not.
@@ -153,6 +157,21 @@ I had this listed as open. It was answered on Dec 20, in two theorems. I ran bot
 
 So whether a side tells is now a matter with exact terms: what it may show, to whom, and what they already have. That a side *does* tell is still its own act.
 
+## Which port next
+
+This was the last open part of A2. The collection had the pieces, proved. `23-Next` and `24-NoPick` ask them in .obl.
+
+**When something is still needed.** The theorem `selection`: a choice can be made from what you hold exactly when, for each state you can be in, one act does in every case that fits.
+
+- **One asking left, and only one port will do: the next port is forced.** It is the port that gives what is still needed. It is not the port that splits the cases most evenly.
+- **More askings left:** the order does not matter. After each answer the state says if anything is still needed.
+- **No port will do in every case:** then something is missing from the state, and what is missing can be named exactly. With it, each state has its own port.
+- **Two ports will both do:** then they say the same thing, or the same thing turned over. The tie is only in name.
+
+**When nothing is needed.** Then no rule can prefer one act. The target itself, acting, exchanges the candidates and keeps every comparison. So whatever can act comes in pairs, and never alone. This is the bare frame, and there every pair that is other acts (Billy, Dec 24).
+
+**So A2, for the logic, comes to this.** What is still needed picks the port. Nothing needed, nothing picked. No selector stands anywhere. The one thing that .obl does not give is the need itself. It belongs to a formulation (F12): it is the question that the expression has.
+
 ## When both are free: does it ever have to be settled?
 
 No. `16-Tie` left one open bit: which of the two acted. The Dec 21 rule is to keep all that fits, together. Follow that, and nothing ever has to pick.
@@ -197,13 +216,13 @@ These have no .obl words. They stay outside until .obl has a reason for them.
 ## What is still not shown
 
 - These programs are about records, lines and acts. None of them is an expression. An expression is a running session.
-- What is left of A2: which port an expression goes to next. What it can tell is answered above. That it tells is its own act.
+- What an expression needs next is its own question. .obl says what follows from it, and not what it is.
 
 ## How it was run
 
 - `checked/` has the receipt and the certificate of each program.
 - The compiler needs a library from obelisk-v8 that is not in the collection. `obelisk-core-stand-in/` is a small one that I wrote in its place: the comparison table and the receipt. Another session (`framework-20261223`) wrote its own, without knowing of this one. The first nineteen programs here give the same claims and the same answers with theirs (one, `7-Pass`, numbers its profiles in another way inside), and all 13,086 of their judgments hold with mine. With it, the compiler gives the same results as the five saved example receipts, the same dictionary receipt byte for byte, and the same certificates byte for byte for examples 01 and 04.
 - `ForceDictionary.lean` and the 19 files under it were built from the collection. `StandardComplexity.lean` needs Mathlib and was not built. Its import line is taken out of the certificates here. None of them uses it.
-- `6-Private` needs `-DmaxRecDepth=100000 -DmaxHeartbeats=4000000`, because it has 16 states. 10 to 22 were run with the same settings.
+- `6-Private` needs `-DmaxRecDepth=100000 -DmaxHeartbeats=4000000`, because it has 16 states. 10 to 24 were run with the same settings.
 - The compiler gives a joint record its numbers in the order its rows first appear, and not as bits. A first form of `18-Repeat` got this wrong, and some of its claims passed without testing anything. It was rewritten. No other program depends on it, except three lines of `3-Order`, where the two orders are the same.
 - No collected file was changed. All building was done in a scratch folder.
