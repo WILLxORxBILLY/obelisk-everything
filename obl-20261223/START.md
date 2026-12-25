@@ -57,7 +57,7 @@ There is no clock. Permission is not a word of the language. Obligation was with
 
 ## Open, in order
 
-1. **When does an expression stop, and what does telling show?** Two real AI sessions ran on Dec 25 with `memory.obl` as their state (`running/sessions/`). They formed their own questions and ended in the same state. They never took a guess as known. But they stopped by a clock, and they told more than they were asked without thinking what it shows.
+1. **When does an expression stop, and what does asking show?** Two pairs of real AI sessions ran on Dec 25 with `memory.obl` as their state (`running/sessions/`). They formed their own questions, ended in the same state, and never took a guess as known. In run 2 they could see what an answer shows before telling it (the test of `Release.lean`). They told nothing that was not asked. Still open: they stop by a clock; a question and a "free" also show something, and nothing here measures that; one run of each is not proof.
 2. A reason in .obl for amounts. Without it, links, the sphere and frames stay outside.
 3. The real `obelisk-core`. `obl/obelisk-core-stand-in` takes its place. The original is probably on the Mac mini, which was to be offline for about 10 days from Dec 22. When it is back, put it in and run `check.py`.
 

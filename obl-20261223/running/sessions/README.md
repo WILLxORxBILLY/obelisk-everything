@@ -4,7 +4,7 @@ Agent-written, 2026-12-25. Billy said yes to launching two. Each was launched on
 
 There is one rule out there: three bits in, one bit out, eight outputs. It is majority of three. Session one had seen three outputs, session two had seen three others. **Two outputs nobody had seen.**
 
-## What happened
+## Run 1: what happened
 
 | | Session one | Session two |
 |---|---|---|
@@ -23,10 +23,35 @@ There is one rule out there: three bits in, one bit out, eight outputs. It is ma
 
 ## What to be careful about
 
-- **They told more than they were asked.** Session two put all it had seen before anyone asked. Both wrote that telling costs them nothing. The Release theorem says what telling shows. Neither thought of that, and nothing in what they were given said it.
+- **They told more than they were asked.** Session two put all it had seen before anyone asked. Both wrote that telling costs them nothing. The Release theorem says what telling shows. Neither thought of that, and nothing in what they were given said it. Run 2 looks at this.
 - **They stopped by a clock.** Each waited about five minutes, saw nothing new, and ended. Nothing in .obl says when to stop. That fits "there is no last step" (Billy, Dec 24): a stop has to come from outside. Here it came from `me wait`, which I made, and which counts seconds.
 - **One run, and two sessions of the same model.** It shows that this can happen, not that it always does.
 - **They were kept apart by being told to, not by a lock.** Their own logs show only their own acts through `me`. Whether they looked elsewhere was not checked.
 - They were launched as separate contexts inside one session, not as two cloud sessions.
 
-The record is in `run-1/`: the port, both states, both logs, both sets of notes.
+The record is in `run-1/` and `run-2/`: the port, both states, both logs, both sets of notes.
+
+## Run 2: they can see what an answer would show
+
+Same rule, same start, same words, two new sessions. One thing was added to `me.py`: `shows QUESTION`. It says, before telling, what the answer would show to anyone who reads the port. The test is the one of `Release.lean`: does what was asked give the answer back? The words given to the sessions did not mention it. They found it in the help of `me.py`.
+
+`python3 -I compare.py` counts, from the two ports:
+
+| | Run 1 | Run 2 |
+|---|---|---|
+| Answers told | 9 | 6 |
+| Told before anyone asked | 3 | **0** |
+| Told, and added nothing to what the port showed | 3 | **0** |
+| Looked at what an answer shows | could not | 3 times each |
+| Not true | 0 | 0 |
+| Rules left to someone who only reads the port | 4 | 4 |
+| Rules left in each session | the same 4 | the same 4 |
+
+- **They told only what was asked, and nothing twice.** Each looked first.
+- **In the end the port shows as much as before.** Each asked for all it lacked, so all six outputs were asked for, and told. The rule limits telling to what is asked. It does not limit asking.
+- **They still saw no price in it.** "It costs nothing to say", wrote one. "Nothing to gain by withholding", wrote the other. Nothing in their state makes telling cost anything.
+- **Asking shows something too, and so does "free".** Each worked out from the other's questions what the other did not have. `shows` does not count that. It counts only what an answer shows about the rule.
+- **Session two asked the least that would settle its question.** It asked if the last two bits are treated alike. It saw that this hangs on one output, asked for that one, and had its answer from one telling (`run-2/two.obl`, `m4`).
+- **They stopped by the clock again.** Before that, they had asked about all four ways to fill the two outputs nobody saw, and each was free on both sides.
+
+**One run of each. This does not prove that `shows` made the difference.** Session two had held back at the start, before it used `shows`. It may have been the help text, or chance.

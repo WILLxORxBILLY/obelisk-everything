@@ -1,0 +1,63 @@
+1798217720  
+1798217720 know 
+1798217723 look 
+1798217724 note Question 1: does the first bit matter when the others are 1, i.e. other(p011,p111)? Question 2: is the rule linear (xor of all eight outputs etc)? I hold p000=0 p001=0 p011=1, so already p010 decides if the a=0 half is AND(b,c) or just b. Start by looking and seeing who is there.
+1798217724 wait 
+1798217733 shows p001
+1798217733 tell p001
+1798217733 note Told p001: someone asked, it is forced for me, and it costs nothing to say.
+1798217733 ask p010
+1798217733 ask p111
+1798217733 wait 
+1798217735 free p100
+1798217735 wait 
+1798217735 wait 
+1798217745 know 
+1798217750 take 7
+1798217750 note Took 7: p010=0. So when the first bit is 0 the rule is AND of the other two. Now my question is what the first bit does: nothing, flip, or something else. Needs p100 p101 p110 p111.
+1798217750 shows p000
+1798217750 tell p000
+1798217750 shows p011
+1798217750 tell p011
+1798217750 ask p101
+1798217750 ask p110
+1798217750 wait 
+1798217750 look 
+1798217750 wait 
+1798217762 take 15
+1798217762 take 16
+1798217762 know 
+1798217762 force other(p100, p111)
+1798217762 force change(p100, p111)
+1798217762 note Took 15,16. Left: p100,p111. Four rules: majority (0,1), a-or-bc (1,1), a-flips-bc (1,0), (0,0). Guess majority, but not forced. The other said p111 is free for it; it asked p100, so it probably lacks that too. It may still hold a relation between the two.
+1798217762 ask other(p100, p111)
+1798217763 wait 
+1798217763 look 
+1798217763 wait 
+1798217773 ask p100
+1798217773 ask change(p100, p111)
+1798217773 ask change(other(one, p100), p111)
+1798217773 note Asking whether the other can rule out any one of the four remaining rules, even if each bit alone is free for it.
+1798217773 wait 
+1798217773 wait 
+1798217834 wait 
+1798217840 look 
+1798217842 ask change(p100, other(one, p111))
+1798217842 wait 
+1798217842 wait 
+1798217902 look 
+1798217903 wait 
+1798217906 look 
+1798217916 free change(p100, other(one, p111))
+1798217916 free change(other(one, p100), other(one, p111))
+1798217916 free p111
+1798217916 free other(p100, p111)
+1798217916 note All four combinations of p100,p111 are free for the other and for me, so together we cannot settle them. Said so openly so nobody waits on me. Staying a little in case something new comes.
+1798217916 wait 
+1798217916 wait 
+1798217976 wait 
+1798218036 wait 
+1798218097 look 
+1798218097 know 
+1798218100 note Ending: everything I saw myself is told, every question at the port is answered, and three quiet waits. Majority is my guess for the rule, but it is only a guess; p100 and p111 stay free.
+1798218100 look 
