@@ -41,8 +41,8 @@ then went down to the primitives of the theory. Three files carry the content:
 - **A step adds a distinction** (10): F22, self-silence, identity of indiscernibles; narrowed to
   the F22 state class (14c).
 - **The quarter turn 0011** (8 to 8d, native in `rooted/`): F16 fibre by fibre plus step 5
-  (declared as least turns and least window) force it. Periodic readings only; answer side only
-  (14d).
+  (declared as least turns and least window) force it. For every binary reading the step
+  s(i+2) = not s(i) is proved in Lean (14l). Answer side only (14d).
 - **Not rooted in the primitives** (ROOTS.md):
   - B16, which is number theory on a supplied moment record;
   - B05 probabilities, which use a supplied measure (the measure-free form is section 13);
@@ -73,9 +73,9 @@ then went down to the primitives of the theory. Three files carry the content:
 1. Done on 2026-12-25: 14g proved for every space (14h); the 23 December syntheses copied
    into `5-conversations/20261223-drive-recovery-syntheses/` at Billy's word, quotes checked.
 2. Done on 2026-12-25: the grammar step and no priority (14i) and no last step (14j) in Lean.
-   The readings theorem of 8d in Lean, periods up to 12 (14k). Next in the same line: the
-   four-state counting step of 8d in Lean (then 8d holds for every period), and the orders of
-   the 21 word types (`rooted/Orders.obl` has them in .obl).
+   The readings theorem of 8d in Lean for every binary reading (14l). Next in the same line:
+   the orders of the 21 word types in Lean (`rooted/Orders.obl` has them in .obl), which
+   finishes "three turns, connected actors" there too.
 3. **Write sections 10 (claim 1) and 11 (the stopped-world test) as native .obl.** They are
    the two spine pieces still checked only in Python.
 4. **Join with the deep pass on `claude/modest-ramanujan-xt1cwm`.** It holds WHY-A-STEP and

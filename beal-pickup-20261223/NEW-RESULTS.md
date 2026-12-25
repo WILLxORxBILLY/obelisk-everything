@@ -1397,6 +1397,42 @@ check of 8d counted primitive readings too.
 For every period, the step is 8d's counting argument, still in prose. A reading fixed by its
 last two values has at most four states, so its period is at most 4, and 1 to 4 is covered here.
 
+### 14l. The quarter turn for every binary reading, in Lean (`lean/QuarterTurn.lean`)
+
+14k checked 8d's readings up to period 12, and left the step to every period in prose. That step
+is not needed. A stronger theorem holds for every binary reading, periodic or not, with the same
+axiom as the earlier proofs (`propext` only).
+
+**`quarter_turn_law`.** Let s be any binary sequence, with previous `s i`, current `s (i+1)` and
+next `s (i+2)`. Suppose:
+- the current and previous readings fix the next (F15, one added reading);
+- every attained value of the current reading leaves the next one free (F16, fibre by fibre).
+
+Then `s (i+2) = not s i` for every i. So the reading is 0011 up to rotation, and the step on
+(previous, current) is the quarter turn T(a, b) = (b, 1 + a), B14's map.
+
+**The proof.**
+- For a fixed current value, different previous values give different next values.
+- So next = previous XOR h(current), and all four (previous, current) states occur.
+- Three choices of h are excluded:
+  - h = 0 leaves only two states;
+  - h = current keeps the sequence away from (0, 0) unless it starts there and stays;
+  - h = not current does the same for (1, 1).
+- Only h = 1 is left.
+
+`q_covered` and `q_free` show that 0011 meets both conditions, so they are not contradictory.
+
+**What this changes.**
+- 8d holds for every binary reading, not only periodic readings of finite words. That removes
+  the scope limit taken from `WITNESS-TO-AUTONOMY-AND-COST.md` (11b) for the answer side.
+- The counting step and the period bound are no longer needed.
+- The law is the one the 20 December study found in another model: "consecutive answers
+  transform (a,b)→(b,¬a)" (14d).
+- With 14e to 14j: from F2 read as witnessed, the closed grammar, erase nothing, F6 and the two
+  force conditions, both the turn and the quarter turn are proved in Lean for every carrier and
+  every reading.
+- Still declared, not derived: step 5's choice of "one added reading" (14c).
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
@@ -1412,8 +1448,9 @@ last two values has at most four states, so its period is at most 4, and 1 to 4 
 8. Cylinder and F18: done for n = 2 and n = 4 (7g). Open: the 8-step path with blocks
    that are not cosets, and any n = 2^k >= 8.
 9. B14's premises: derived (8 to 8d, native in `rooted/`) from F16 fibre by fibre and the
-   algorithm's step 5, once step 5 is declared as least turns and least window (14c);
-   periodic readings of finite words only; the answer side only, not permission (14d).
+   algorithm's step 5, once step 5 is declared as least turns and least window (14c); the
+   answer side only, not permission (14d). The readings step holds for every binary reading
+   and is proved in Lean (14l).
 9b. Fork and Beal shared one premise: why a step must add a distinction. Derived (10) from
     F22, self-silence and the identity of indiscernibles.
 9c. That a step happens at all: settled by Billy's F2 reading (WHY-A-STEP.md). That a next
