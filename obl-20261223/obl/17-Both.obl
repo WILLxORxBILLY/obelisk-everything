@@ -1,0 +1,52 @@
+# 17. Both free, both kept. Register: F13, F15, F16, F22; the Dec 21 rule: keep all that fits, together.
+# a and b are other, and neither forces the question. One acts on the other. Two cases, and nothing picks.
+# Others: c and d are other to b only. f is other to both. e is silent to both.
+model Both {
+  port [a, b, c, d, e, f]
+  compare = [
+    [0, 1, 0, 0, 0, 1],
+    [1, 0, 1, 1, 0, 1],
+    [0, 1, 0, 0, 0, 0],
+    [0, 1, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0],
+    [1, 1, 0, 0, 0, 0]
+  ]
+}
+read none = [0, 0]
+# Case 0: a acts, so a stays. Case 1: b acts, so b stays
+read who = [0, 1]
+case first  = [a, turn(b, a)]
+case second = [turn(a, b), b]
+prove force(none, 0, who, "free")
+
+# Some things are forced in both cases, so they need no choice. The two are still two, and still other
+read still_other = [compare(a, turn(a, b)), compare(turn(b, a), b)]
+prove force(none, 0, still_other, 1)
+
+# Who can ever find out? Only one that was other to a or to b
+read c1 = compare(c, first)
+read c2 = compare(c, second)
+read d1 = compare(d, first)
+read e1 = compare(e, first)
+read e2 = compare(e, second)
+read f1 = compare(f, first)
+prove covers([c1, c2], who)
+prove covers(f1, who)
+refute covers([e1, e2], who)
+prove force([e1, e2], 0, who, "free")
+
+# When c meets them, the bit is forced, for c. For one that has not met them it is still free.
+# Both hold at the same time, because force is always asked of a record
+prove force(c1, 0, who, 0)
+prove force(c1, 1, who, 1)
+prove force(none, 0, who, "free")
+
+# c and d can find either answer. They can not find different ones, though nothing was picked
+prove force(none, 0, c1, "free")
+prove force(none, 0, d1, "free")
+prove force(none, 0, other(c1, d1), 0)
+# So the two must be kept together. Two separate open bits would be able to disagree
+read one_bit     = [0, 0, 1, 1]
+read another_bit = [0, 1, 0, 1]
+read none4       = [0, 0, 0, 0]
+prove force(none4, 0, other(one_bit, another_bit), "free")

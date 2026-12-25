@@ -1,8 +1,8 @@
 # The derivation, in .obl
 
-Agent-written, 2026-12-24. Sixteen programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
+Agent-written, 2026-12-24. Eighteen programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
 
-**Result.** 173 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all sixteen: 206 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 173 of 173.
+**Result.** 213 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all eighteen: 248 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 213 of 213.
 
 | Program | What it shows | Register | Steps of DERIVATION.md |
 |---|---|---|---|
@@ -22,6 +22,8 @@ Agent-written, 2026-12-24. Sixteen programs, in the 32-word language, run throug
 | `14-Who` | A2: who acts, at one question | F16, F18 | 12, 27 |
 | `15-Any` | A2: when each has something to tell, the order does not matter | F13, F15, F16 | 12 |
 | `16-Tie` | A2: what stays open | F16, F18 | 27 |
+| `17-Both` | Both free: keep both. Who can ever find out | F13, F15, F16, F22 | 27 |
+| `18-Repeat` | Both free, again and again: how much must be kept | F13, F16, F21, F22 | 24, 27 |
 
 ## A1: what interactions can happen
 
@@ -85,6 +87,30 @@ This is not so for lines. There the order of two turns does matter (`2-Pair`), a
 
 **What this rests on.** That only a forced answer can be told, and that the one who hears it keeps the cases that fit. That is the transfer rule of the Dec 21 study. The Dec 20 text warns that not every interaction is of this kind: an expression must also be able to ask what nobody knows.
 
+## When both are free: does it ever have to be settled?
+
+No. `16-Tie` left one open bit: which of the two acted. The Dec 21 rule is to keep all that fits, together. Follow that, and nothing ever has to pick.
+
+**1. The bit is settled for whoever meets it, and only for them.** (`17-Both`)
+
+- A third that was other to a or to b can find out. When it meets them, the bit is forced, for it.
+- For one that has not met them the bit is still free, at the same time. The two do not clash, because force is always asked of a record.
+- One that is silent to both can never find out. For it there is no difference at all.
+- Some things are the same in both cases and need no choice: the new line, and that the two are still two and still other.
+
+**2. The two cases must be kept together, not one by one.** Two others can each find either answer. They can never find different ones, though nothing was picked. Two separate open bits could disagree. The Dec 21 text gives the same warning.
+
+**3. What is kept does not grow without end.** (`18-Repeat`) Let the same two meet again and again, both free each time. After n meetings there are 2ⁿ histories. The states to keep are 2, then 3, then 3, and it stays 3.
+
+- Different histories end in the same state. Who acted first is then gone, and no later question can bring it back.
+- What a state still says about the past is one thing: if the number of meetings was odd.
+
+With more lines the number is larger, and still has an end: 96 for three lines, 3,000 for four. These are all the ways the lines can join the ports with no loop. (`both_checks.py`, in plain code.) It grows fast with the number of lines, and not with the number of meetings.
+
+**4. The next set follows from the present one.** Keeping all that fits, step by step, gives the same as following every history. (500 of 500 random plans, in plain code.) So what is kept is itself a state, and what comes next is determined, though no single case is.
+
+**So with both free, "which one happened" is not a question that has one answer for all.** It has an answer for each record. This is my reading of the programs. They show that nothing needs to pick. They do not show that nothing does.
+
 **The main one is `6-Private`.** It asks F22 directly: which states can no future tell apart? There are 16 states: 4 at the meeting, times 4 inside.
 
 - With any acts at the meeting, and any acts inside, `compile` leaves **4**. They are is, isn't, both and neither at the meeting. The inside never shows. Nobody had to say it is private.
@@ -105,12 +131,13 @@ These have no .obl words. They stay outside until .obl has a reason for them.
 ## What is still not shown
 
 - These programs are about records, lines and acts. None of them is an expression. An expression is a running session.
-- A2 is answered only for telling. It is open when both sides are free, and open as to whether a side tells at all, and where it goes next.
+- A2 is answered only for telling. When both sides are free nothing has to pick, if all that fits is kept. It is open as to whether a side tells at all, and where it goes next.
 
 ## How it was run
 
 - `checked/` has the receipt and the certificate of each program.
 - The compiler needs a library from obelisk-v8 that is not in the collection. `obelisk-core-stand-in/` is a small one that I wrote in its place: the comparison table and the receipt. With it, the compiler gives the same results as the five saved example receipts, the same dictionary receipt byte for byte, and the same certificates byte for byte for examples 01 and 04.
 - `ForceDictionary.lean` and the 19 files under it were built from the collection. `StandardComplexity.lean` needs Mathlib and was not built. Its import line is taken out of the certificates here. None of them uses it.
-- `6-Private` needs `-DmaxRecDepth=100000 -DmaxHeartbeats=4000000`, because it has 16 states. 10 to 16 were run with the same settings.
+- `6-Private` needs `-DmaxRecDepth=100000 -DmaxHeartbeats=4000000`, because it has 16 states. 10 to 18 were run with the same settings.
+- The compiler gives a joint record its numbers in the order its rows first appear, and not as bits. A first form of `18-Repeat` got this wrong, and some of its claims passed without testing anything. It was rewritten. No other program depends on it, except three lines of `3-Order`, where the two orders are the same.
 - No collected file was changed. All building was done in a scratch folder.
