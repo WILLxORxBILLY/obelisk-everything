@@ -764,7 +764,8 @@ Without the second minimality the readings that meet the requirement grow fast w
 window: 1 at window 2 (0011), 11 at window 3, 152 at window 4, 1,208 at window 5.
 
 **The full chain, derived from the frame once step 5 is declared (14c); periodic readings of
-finite words only (11b); the answer side only, not permission (14d):**
+finite words only (11b; lifted in 14l for the readings step); the answer side only, not
+permission (14d):**
 F16 judged fibre by fibre (every current reading leaves the next Undetermined) + the
 algorithm's step 5 (least additional distinction), applied to resolving the collision and
 to enacting the motion => the reading 0011, three F18 turns, actors that all interact, the
@@ -1042,7 +1043,8 @@ Three syntheses in Billy's Drive folder `obelisk` (23 December, read on 24 Decem
 concerns a minimum predictable periodic schedule under its persistence/coverage assumptions.
 The oscillator shows why an unrestricted sequence of future offsets may instead force
 infinitely many classes." The native B14 chain holds for periodic readings of finite words
-only.
+only. (Lifted in 14l: the readings step holds for every binary reading that meets the two
+force conditions. The oscillator does not meet the one-added-reading condition.)
 
 ## 12. Rooted in the primitives and the invariant (`ROOTS.md`, `rooted/`)
 
