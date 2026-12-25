@@ -1,8 +1,10 @@
 # The derivation, in .obl
 
-Agent-written, 2026-12-24. Eighteen programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
+Agent-written, 2026-12-24 and 25. Nineteen programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
 
-**Result.** 213 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all eighteen: 248 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 213 of 213.
+**Result.** 221 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all nineteen: 256 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 221 of 221.
+
+**One command checks all of it, from this repo alone:** `python3 -I obl-20261223/obl/check.py`. It builds the compiler too. About two minutes.
 
 | Program | What it shows | Register | Steps of DERIVATION.md |
 |---|---|---|---|
@@ -24,6 +26,7 @@ Agent-written, 2026-12-24. Eighteen programs, in the 32-word language, run throu
 | `16-Tie` | A2: what stays open | F16, F18 | 27 |
 | `17-Both` | Both free: keep both. Who can ever find out | F13, F15, F16, F22 | 27 |
 | `18-Repeat` | Both free, again and again: how much must be kept | F13, F16, F21, F22 | 24, 27 |
+| `19-Erase` | Why comparisons are kept, and why something happens | F2, F6, F15, F18 | 6 |
 
 ## A1: what interactions can happen
 
@@ -43,13 +46,13 @@ D7 leaves A1 open: which interactions can happen, and so what comes after what. 
 - A line with one port on each side is what joins them. Then, step by step, a line reaches all the way in.
 - In whatever order a chain is joined, the same two ends are left.
 
-**4. What A1 does not settle.** Which of the two acts. The result is the same line, to every probe, so nothing in it says who acted. But the one who stayed is different, and a third line can tell. So it matters later. That it happens at all is not settled either. Both belong to A2.
+**4. What A1 does not settle.** Which of the two acts. The result is the same line, to every probe, so nothing in it says who acted. But the one who stayed is different, and a third line can tell. So it matters later. That it happens at all belongs to A2 too. See "Decided by Billy" below.
 
 **What this rests on.**
 
 - That an interaction is one line acting on another.
 - That the actor can add only itself, or do nothing.
-- That a rule must keep comparisons for all targets, and not only for the one it meets. The Dec 20 study asks for a reason for this. There is none here.
+- That a rule keeps comparisons for all targets. `11-What` gave no reason for it. There is one, found in another session (`beal-pickup-20261223`, 14g): **erase nothing** (F15), and **neither stays neither** (F6). `19-Erase` shows, for one pair, that these two together are the same condition, and that each is needed.
 - In `10-When`, the table of what is other is the count of shared ports. That is the register's own rule for lines.
 
 ## A2: which one happens
@@ -82,10 +85,24 @@ This is not so for lines. There the order of two turns does matter (`2-Pair`), a
 **3. What stays open.**
 
 - **Both are free.** Then neither can tell. A line can still act on a line, and both directions give the same new line. But the one that stays is different, and nothing the two force says which. One bit is missing, exactly. (`16-Tie`) The Dec 21 answer to this is to keep both.
-- **Whether a side tells at all.** The programs say what a telling does, and that the order does not matter if all of it is told. A side can also keep it private.
+- **Whether a side tells what it knows.** The programs say what a telling does, and that the order does not matter if all of it is told. A side can also keep it private.
 - **Which port an expression goes to next,** when it has more than one.
 
 **What this rests on.** That only a forced answer can be told, and that the one who hears it keeps the cases that fit. That is the transfer rule of the Dec 21 study. The Dec 20 text warns that not every interaction is of this kind: an expression must also be able to ask what nobody knows.
+
+## Decided by Billy, 2026-12-24
+
+These were settled in other sessions, after F2, F13 and the grammar were followed there. They are recorded in `beal-pickup-20261223/NEW-RESULTS.md`, section 11, and in `deep-pass-20261222/WRITE-UP.md`, versions 37 and 42. My first text on A2 did not know of them.
+
+1. **F2 is read as witnessed:** a distinction *has been* witnessed. So something has happened. With `19-Erase`, what happened is the turn.
+2. **A performed trace is a new item** ("reading I"). It has the profile of the item it equals in meaning, and it is not the same item.
+3. **In the bare frame there is no priority,** on the condition that this is grounded in .obl. It was: the grammar has no names or constants, so a law about two things can only say "nothing", or "every pair that is other acts". The first is ruled out by 1.
+
+So "does anything happen at all" is answered: yes, and every pair that is other acts. There is no last step. A stop, or a choice of one before another, needs a formulation (F12).
+
+This fits what the programs found. In `14-Who` nobody is picked: both act, and only the free one changes. In `17-Both` both cases are kept.
+
+One caution, from the same place: a trace that is available has not yet acted. Being possible is not taking part.
 
 ## When both are free: does it ever have to be settled?
 
@@ -109,7 +126,7 @@ With more lines the number is larger, and still has an end: 96 for three lines, 
 
 **4. The next set follows from the present one.** Keeping all that fits, step by step, gives the same as following every history. (500 of 500 random plans, in plain code.) So what is kept is itself a state, and what comes next is determined, though no single case is.
 
-**So with both free, "which one happened" is not a question that has one answer for all.** It has an answer for each record. This is my reading of the programs. They show that nothing needs to pick. They do not show that nothing does.
+**So with both free, "which one happened" is not a question that has one answer for all.** It has an answer for each record. This is my reading of the programs. They show that nothing needs to pick. With decision 3 above, in the bare frame nothing does.
 
 **The main one is `6-Private`.** It asks F22 directly: which states can no future tell apart? There are 16 states: 4 at the meeting, times 4 inside.
 
@@ -131,12 +148,12 @@ These have no .obl words. They stay outside until .obl has a reason for them.
 ## What is still not shown
 
 - These programs are about records, lines and acts. None of them is an expression. An expression is a running session.
-- A2 is answered only for telling. When both sides are free nothing has to pick, if all that fits is kept. It is open as to whether a side tells at all, and where it goes next.
+- What is left of A2: whether a side tells what it knows, and which port it goes to next. For an expression, and not for lines.
 
 ## How it was run
 
 - `checked/` has the receipt and the certificate of each program.
-- The compiler needs a library from obelisk-v8 that is not in the collection. `obelisk-core-stand-in/` is a small one that I wrote in its place: the comparison table and the receipt. With it, the compiler gives the same results as the five saved example receipts, the same dictionary receipt byte for byte, and the same certificates byte for byte for examples 01 and 04.
+- The compiler needs a library from obelisk-v8 that is not in the collection. `obelisk-core-stand-in/` is a small one that I wrote in its place: the comparison table and the receipt. Another session (`framework-20261223`) wrote its own, without knowing of this one. All nineteen programs here give the same claims and the same answers with theirs (one, `7-Pass`, numbers its profiles in another way inside), and all 13,086 of their judgments hold with mine. With it, the compiler gives the same results as the five saved example receipts, the same dictionary receipt byte for byte, and the same certificates byte for byte for examples 01 and 04.
 - `ForceDictionary.lean` and the 19 files under it were built from the collection. `StandardComplexity.lean` needs Mathlib and was not built. Its import line is taken out of the certificates here. None of them uses it.
 - `6-Private` needs `-DmaxRecDepth=100000 -DmaxHeartbeats=4000000`, because it has 16 states. 10 to 18 were run with the same settings.
 - The compiler gives a joint record its numbers in the order its rows first appear, and not as bits. A first form of `18-Repeat` got this wrong, and some of its claims passed without testing anything. It was rewritten. No other program depends on it, except three lines of `3-Order`, where the two orders are the same.

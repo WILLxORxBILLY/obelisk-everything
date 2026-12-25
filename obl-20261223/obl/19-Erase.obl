@@ -1,0 +1,35 @@
+# 19. Why comparisons are kept, and why something happens. Register: F2, F6, F15, F18.
+# 11-What asked that comparisons are kept, and gave no reason. The reason is from another session (beal-pickup, 14g):
+# erase nothing, and neither stays neither. Here it is for one pair, in .obl.
+# The same 16 rules as in 11-What: for each of four targets, add the actor a or leave it.
+model Erase { case 16 }
+read one = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read on_neither = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read on_a       = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read on_b       = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read on_both    = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+
+# Adding a exchanges neither with a, and b with both. If only one of two is moved, both land in one place, and what
+# told them apart is erased. So nothing is erased exactly when the two in each couple are treated alike
+read erases_nothing = change(other(one, other(on_neither, on_a)), other(one, other(on_b, on_both)))
+# F6: neither stays neither
+read neither_stays = other(one, on_neither)
+read both_hold = change(erases_nothing, neither_stays)
+# What 11-What had put in
+read keeps = change(change(other(one, on_neither), other(one, on_a)), other(one, other(on_b, on_both)))
+read none = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+# They are the same condition
+prove force(none, 0, other(both_hold, keeps), 0)
+# Each is needed: without F6, or with F6 alone, comparisons need not be kept
+prove force(erases_nothing, 1, keeps, "free")
+prove force(neither_stays, 1, keeps, "free")
+
+# Nothing or the turn. That is one open bit
+prove force(both_hold, 1, on_b, "free")
+# F2 read as "a distinction has been witnessed" (Billy, Dec 24): something was changed. Then it is the turn
+read witnessed = other(one, change(change(other(one, on_neither), other(one, on_a)), change(other(one, on_b), other(one, on_both))))
+read all_three = change(both_hold, witnessed)
+prove force(all_three, 1, on_neither, 0)
+prove force(all_three, 1, on_a, 0)
+prove force(all_three, 1, on_b, 1)
+prove force(all_three, 1, on_both, 1)

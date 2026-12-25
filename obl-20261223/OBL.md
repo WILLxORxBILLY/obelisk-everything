@@ -2,14 +2,14 @@
 
 Agent-written, 2026-12-23, for Billy (William Miller).
 
-**`DERIVATION.md` is the main text: one chain, no quotes. Each step is proved in Lean or checked by exact count, and it says which.** This file is the record behind it: what the sources say, and where they differ.
+**Start with `START.md`.** The strongest part is `obl/`: programs in .obl itself, run through its own compiler. `DERIVATION.md` is the longer chain of mathematics, and it says which steps have a root in .obl. This file is the record behind both: what the sources say, and where they differ.
 
 .obl is Obelisk itself. “No. Ground everything in .obl. Everything that occurs in an expression is .obl. The language is the logic is the math is the meaning is the memory” [Q33] So this document does not separate the language from the logic, the mathematics, the meaning or the memory. Its parts are five views of one object, plus the combinatorics, which Billy named in the same list: “Where the fuck are my primitives the force logic the ontology the definitions the combinatorics like what????” [Q34]
 
 **How to read it**
 
 - A mark like [Q12] is an exact quote. The table at the end gives its file, line and date. A script checked every quote word for word.
-- **Checked here** means I wrote my own test from the written definition and ran it (`checks/obl_checks.py`: 61 tests, all pass). No program from the collection was run.
+- **Checked here** means I wrote my own test from the written definition and ran it (`checks/obl_checks.py`: 61 tests, all pass). No program from the collection was run for this file. The .obl compiler was built and run later, on Dec 24, for `obl/`.
 - "Lean" and "Lean log" mean the file or its log says so. I did not rebuild those files. **My own Lean file** is `checks/Obl.lean`. It proves the core from the written definitions and imports nothing from the collection. When I mean it, I name it.
 - "My reading" marks what I conclude myself.
 - "By 2026-12-18" means the text was in place by that date. Phone times on Dec 21 are three hours behind UTC.
@@ -388,7 +388,7 @@ The same holds for time. “Where in .obl does it define prior or present” [Q1
 |---|---|
 | Which question is asked | supplied |
 | That a step occurs | open (3.8) |
-| Which step occurs | open (A2) |
+| Which step occurs | open (A2) in the register; see `obl/README.md` for what is settled since |
 
 The register states the limit in one line: “Neither is a consequence of static comparison alone.” [Q138]
 
@@ -1012,13 +1012,13 @@ The record writes one such choice is a choice made from an expression's own past
 ## 11. What I could not check
 
 - **Lean.** I proved the core in my own file, `checks/Obl.lean`, with Lean 4.36: no gaps. The collected Lean files were not rebuilt. For those, a "Lean" mark rests on the file or its log.
-- **No program from the collection was run.** The defects in 2.6 are as reported.
+- **No program from the collection was run for this file.** The compiler and 20 Lean files under it were built later, for `obl/`. The defects in 2.6 are as reported.
 - **My tests are small.** Most use up to six items, 16 states or random samples. The size is written in each test.
 - **The words `line`, `decide` and `perp_inf`** were not tested at all. `compose` was tested only on named ports. The counts for `produce` and the Q8 claim for `braid` were not tested.
 - **The overnight texts are read from screen recordings.** Some lines are cut. The study compiler and the 1:24 AM `Line.lean` and `Derived.obl` are named there. Files with the same names exist in `3-studies`, and I did not match them.
 - **ArkenOS, v8's `SPEC.md` and the production compiler's newest source** are not in this repo. The register here is a copy.
 - **The Drive.** Fifteen syntheses of Dec 22-23 were read in full (6.7), and copies are in `drive/`. The v11 recovery file was not opened past its file list: the connection takes files up to 10 MB, and v11 comes in parts of 768 MB. One source zip (`multi-cut-complexity-admission`, 12 MB) was also too large; its text was read. The studies under the syntheses were read in part.
-- **The sibling document** `framework-20261223/FRAMEWORK.md` was not on the remote when I looked.
+- **The sibling document** `framework-20261223/FRAMEWORK.md` was not on the remote when I looked. It is now, on its own branch. `START.md` says how it fits.
 - **The Lean files in 6.6** were read, not rebuilt. I checked the core of step 3 and three smaller facts by my own calculation. The geometry study in 6.3 was quoted, not checked.
 - **I did not read every study.** For the older lineages I relied on the write-up's readers to find the files, then read the main ones myself.
 
