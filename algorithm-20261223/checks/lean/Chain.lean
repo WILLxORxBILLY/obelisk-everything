@@ -932,6 +932,150 @@ theorem complete_graph_constant [DecidableEq U] (l : List U) (hnd : l.Nodup) (ha
     simp; omega
 end Pairing
 
+/-! ## 22. spec/F21 "Bounded futures suffice": with n states, continuations of length ≤ n − 1 already decide `~`
+    (the spec claims ≤ n, on 300 random machines). Any state type listed by l (repeats allowed), any inputs and views. -/
+section BoundedFutures
+attribute [local instance] Classical.propDecidable
+variable {S A O : Type} (δ : S → A → S) (out : S → O)
+def runW : S → List A → S
+  | s, [] => s
+  | s, a :: w => runW (δ s a) w
+def Eqk : Nat → S → S → Prop
+  | 0, s, t => out s = out t
+  | k + 1, s, t => Eqk k s t ∧ ∀ a, Eqk k (δ s a) (δ t a)
+theorem eqk_words : ∀ k (s t : S), Eqk δ out k s t ↔ ∀ w : List A, w.length ≤ k → out (runW δ s w) = out (runW δ t w) := by
+  intro k
+  induction k with
+  | zero =>
+    intro s t
+    constructor
+    · intro h w hw
+      have : w = [] := List.eq_nil_of_length_eq_zero (by omega)
+      subst this; exact h
+    · intro h; exact h [] (by simp)
+  | succ k ih =>
+    intro s t
+    constructor
+    · intro ⟨h1, h2⟩ w hw
+      cases w with
+      | nil => exact (ih s t).mp h1 [] (by simp)
+      | cons a w => exact (ih _ _).mp (h2 a) w (by simp at hw; omega)
+    · intro h
+      refine ⟨(ih s t).mpr (fun w hw => h w (by omega)), fun a => (ih _ _).mpr (fun w hw => ?_)⟩
+      exact h (a :: w) (by simp; omega)
+theorem eqk_refl : ∀ k (s : S), Eqk δ out k s s
+  | 0, _ => rfl
+  | k + 1, s => ⟨eqk_refl k s, fun a => eqk_refl k (δ s a)⟩
+theorem eqk_symm : ∀ k (s t : S), Eqk δ out k s t → Eqk δ out k t s
+  | 0, _, _, h => h.symm
+  | k + 1, s, t, ⟨h1, h2⟩ => ⟨eqk_symm k s t h1, fun a => eqk_symm k _ _ (h2 a)⟩
+theorem eqk_trans : ∀ k (s t u : S), Eqk δ out k s t → Eqk δ out k t u → Eqk δ out k s u
+  | 0, _, _, _, h, g => h.trans g
+  | k + 1, s, t, u, ⟨h1, h2⟩, ⟨g1, g2⟩ => ⟨eqk_trans k s t u h1 g1, fun a => eqk_trans k _ _ _ (h2 a) (g2 a)⟩
+theorem eqk_mono_le : ∀ d k (s t : S), Eqk δ out (k + d) s t → Eqk δ out k s t
+  | 0, _, _, _, h => h
+  | d + 1, k, s, t, h => eqk_mono_le d k s t h.1
+theorem eqk_stable (k : Nat) (hk : ∀ s t : S, Eqk δ out k s t → Eqk δ out (k + 1) s t) :
+    ∀ m (s t : S), Eqk δ out k s t → Eqk δ out (k + m) s t := by
+  intro m
+  induction m with
+  | zero => intro s t h; exact h
+  | succ m ih => intro s t h; exact ⟨ih s t h, fun a => ih _ _ ((hk s t h).2 a)⟩
+noncomputable def cls (R : S → S → Prop) : List S → Nat
+  | [] => 0
+  | x :: xs => (if ∃ y ∈ xs, R x y then 0 else 1) + cls R xs
+theorem cls_le_length (R : S → S → Prop) : ∀ l : List S, cls R l ≤ l.length
+  | [] => by simp [cls]
+  | x :: xs => by
+    have := cls_le_length R xs
+    simp only [cls, List.length_cons]; split <;> omega
+theorem cls_pos (R : S → S → Prop) : ∀ (x : S) (xs : List S), 1 ≤ cls R (x :: xs)
+  | x, [] => by simp [cls]
+  | x, y :: ys => by
+    have := cls_pos R y ys
+    simp only [cls] at this ⊢; split <;> omega
+theorem cls_mono (R R' : S → S → Prop) (hsub : ∀ x y, R' x y → R x y) : ∀ l : List S, cls R l ≤ cls R' l
+  | [] => by simp [cls]
+  | x :: xs => by
+    have ih := cls_mono R R' hsub xs
+    simp only [cls]
+    by_cases h' : ∃ y ∈ xs, R' x y
+    · have h : ∃ y ∈ xs, R x y := let ⟨y, hy, r⟩ := h'; ⟨y, hy, hsub x y r⟩
+      rw [if_pos h, if_pos h']; omega
+    · rw [if_neg h']; split <;> omega
+theorem cls_strict (R R' : S → S → Prop) (hsub : ∀ x y, R' x y → R x y)
+    (Rs : ∀ x y, R x y → R y x) (Rt : ∀ x y z, R x y → R y z → R x z)
+    (R's : ∀ x y, R' x y → R' y x) (R't : ∀ x y z, R' x y → R' y z → R' x z) (R'r : ∀ x, R' x x) :
+    ∀ l : List S, (∃ x ∈ l, ∃ y ∈ l, R x y ∧ ¬ R' x y) → cls R l < cls R' l
+  | [], ⟨_, hx, _⟩ => absurd hx (List.not_mem_nil _)
+  | x :: xs, ⟨u, hu, v, hv, huv, hnuv⟩ => by
+    have mono := cls_mono R R' hsub xs
+    have head : ∀ y ∈ xs, R x y → ¬ R' x y → cls R (x :: xs) < cls R' (x :: xs) := by
+      intro y hy hxy hnxy
+      simp only [cls]
+      rw [if_pos ⟨y, hy, hxy⟩]
+      by_cases h' : ∃ z ∈ xs, R' x z
+      · obtain ⟨z, hz, rz⟩ := h'
+        rw [if_pos ⟨z, hz, rz⟩]
+        have := cls_strict R R' hsub Rs Rt R's R't R'r xs
+          ⟨z, hz, y, hy, Rt z x y (Rs x z (hsub x z rz)) hxy, fun hzy => hnxy (R't x z y rz hzy)⟩
+        omega
+      · rw [if_neg h']; omega
+    rcases List.mem_cons.mp hu with rfl | hu' <;> rcases List.mem_cons.mp hv with rfl | hv'
+    · exact absurd (R'r _) hnuv
+    · exact head v hv' huv hnuv
+    · exact head u hu' (Rs _ _ huv) (fun h => hnuv (R's _ _ h))
+    · have := cls_strict R R' hsub Rs Rt R's R't R'r xs ⟨u, hu', v, hv', huv, hnuv⟩
+      simp only [cls]
+      by_cases h' : ∃ y ∈ xs, R' x y
+      · have h : ∃ y ∈ xs, R x y := let ⟨y, hy, r⟩ := h'; ⟨y, hy, hsub x y r⟩
+        rw [if_pos h, if_pos h']; omega
+      · rw [if_neg h']; split <;> omega
+theorem bounded_futures (l : List S) (hall : ∀ s, s ∈ l) (s t : S)
+    (h : Eqk δ out (l.length - 1) s t) : ∀ m, Eqk δ out m s t := by
+  have hl : 0 < l.length := List.length_pos_of_mem (hall s)
+  have grow : (∀ j, j < l.length → ∃ x y, Eqk δ out j x y ∧ ¬ Eqk δ out (j + 1) x y) →
+      ∀ j, j ≤ l.length → j + 1 ≤ cls (Eqk δ out j) l := by
+    intro hs j
+    induction j with
+    | zero =>
+      intro _
+      cases l with
+      | nil => simp at hl
+      | cons x xs => exact cls_pos _ x xs
+    | succ j ih =>
+      intro hj
+      obtain ⟨x, y, hxy, hn⟩ := hs j (by omega)
+      have := cls_strict (Eqk δ out j) (Eqk δ out (j + 1)) (fun a b hab => hab.1)
+        (eqk_symm δ out j) (eqk_trans δ out j) (eqk_symm δ out (j + 1)) (eqk_trans δ out (j + 1)) (eqk_refl δ out (j + 1))
+        l ⟨x, hall x, y, hall y, hxy, hn⟩
+      have := ih (by omega); omega
+  have stab : ∃ j, j < l.length ∧ ∀ x y, Eqk δ out j x y → Eqk δ out (j + 1) x y := by
+    apply Classical.byContradiction
+    intro hno
+    have hs : ∀ j, j < l.length → ∃ x y, Eqk δ out j x y ∧ ¬ Eqk δ out (j + 1) x y := by
+      intro j hj
+      apply Classical.byContradiction
+      intro hne
+      exact hno ⟨j, hj, fun x y hxy => Classical.byContradiction fun hn => hne ⟨x, y, hxy, hn⟩⟩
+    have h1 := grow hs l.length (Nat.le_refl _)
+    have h2 := cls_le_length (Eqk δ out l.length) l
+    omega
+  obtain ⟨j, hj, hk⟩ := stab
+  have hjs : Eqk δ out j s t := eqk_mono_le δ out (l.length - 1 - j) j s t (by rw [show j + (l.length - 1 - j) = l.length - 1 by omega]; exact h)
+  intro m
+  by_cases hm : m ≤ j
+  · exact eqk_mono_le δ out (j - m) m s t (by rw [show m + (j - m) = j by omega]; exact hjs)
+  · have := eqk_stable δ out j hk (m - j) s t hjs
+    rwa [show j + (m - j) = m by omega] at this
+theorem bounded_futures_words (l : List S) (hall : ∀ s, s ∈ l) (s t : S)
+    (h : ∀ w : List A, w.length ≤ l.length - 1 → out (runW δ s w) = out (runW δ t w)) :
+    ∀ w : List A, out (runW δ s w) = out (runW δ t w) := by
+  intro w
+  have hk := bounded_futures δ out l hall s t ((eqk_words δ out _ s t).mpr h) w.length
+  exact (eqk_words δ out _ s t).mp hk w (Nat.le_refl _)
+end BoundedFutures
+
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -982,3 +1126,6 @@ end ObeliskChain
 #print axioms ObeliskChain.complete_graph_constant
 #print axioms ObeliskChain.Comparison.fibres_are_radical_cosets
 #print axioms ObeliskChain.Comparison.span_plus_radical_recovers
+#print axioms ObeliskChain.cls_strict
+#print axioms ObeliskChain.bounded_futures
+#print axioms ObeliskChain.bounded_futures_words

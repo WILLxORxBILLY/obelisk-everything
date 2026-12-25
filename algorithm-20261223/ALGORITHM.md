@@ -4,14 +4,14 @@ Agent-written, 2026-12-23 to 25, for Billy. One document in four parts, plus tem
 
 **How to read the evidence.** Ids in backticks (`Q35`, `ov-fork-005`, `r3-cost-024`) are checked claims in `deep-pass-20261222/`. Each holds an exact quote, a file, a line and a date. "Q" numbers are `WRITE-UP-Q…` in `deep-pass-20261222/claims/WRITE-UP.jsonl`. `SOURCES.md` in this folder gives the file, line and date for every id used here. Where I quote a file directly, the path is given in place. `zip!member` means a file inside a zip. `drive:` means a file on Billy's Drive that is not in this repo; its quote comes from the deep-pass claims.
 
-**Quote checks.** `checks/quote_check.py` looks up every quotation of 20 or more characters in this document (log `checks/quote_check.log`). It never searches my own folder, `algorithm-20261223/`. Agent-written folders (`deep-pass-20261222`, `inventory-20261222`) count only as a last resort, and the log lists any quote found only there; none is. On Dec 25 all 483 quotes were found:
-- 384 in the cited file, sibling-branch files included (read through git);
+**Quote checks.** `checks/quote_check.py` looks up every quotation of 20 or more characters in this document (log `checks/quote_check.log`). It never searches my own folder, `algorithm-20261223/`. Agent-written folders (`deep-pass-20261222`, `inventory-20261222`) count only as a last resort, and the log lists any quote found only there; none is. On Dec 25 all 484 quotes were found:
+- 385 in the cited file, sibling-branch files included (read through git);
 - 37 in a file the same section cites;
 - 4 in a copy of a cited file under the same name;
 - 49 in a Drive zip, where the cited file is in the master zip. That zip is kept only as git parts that are not checked out;
 - 9 checked by hand, because their source is a PDF, an escaped transcript, or the master zip.
 
-With `--full` (log `checks/quote_check_full.log`), the script joins the master zip and the two addition zips from their git parts in a temporary folder outside the repo. It checks each against its stored SHA-256; all three match. Then 436 quotes are found in the cited file itself, 39 in a file the section cites, 4 in a same-named copy, and only 4 need the hand check (two PDFs, two escaped transcripts). No quote is found only outside what its block or section cites.
+With `--full` (log `checks/quote_check_full.log`), the script joins the master zip and the two addition zips from their git parts in a temporary folder outside the repo. It checks each against its stored SHA-256; all three match. Then 437 quotes are found in the cited file itself, 39 in a file the section cites, 4 in a same-named copy, and only 4 need the hand check (two PDFs, two escaped transcripts). No quote is found only outside what its block or section cites.
 
 **A fix on Dec 25.** Earlier versions of this check also searched my own folder. So a quote could count as "found" only because this document contains it. With that removed, a hand pass over the gaps found one quote attributed to the wrong source (contradiction 13: the words were the sibling FRAMEWORK.md's paraphrase, now replaced by GAMMA's own sentence). It also found two quotes with small changes of case or form ("Strip everything supplied.", "6. Repeat after composition."), and three of my own phrases in quote marks, now plain text. All are fixed. The 72 collection files that are in git but not checked out (skip-worktree: large CSVs, certificates, zip parts) are now read from git when cited.
 
@@ -756,7 +756,7 @@ These are the checks rooted in Obelisk's theory, not only in a study's model.
 
 Billy asked me to follow the math, the logic and the theorems and proofs that came before. Two things were done.
 
-**1. The spine re-proved, independently.** I installed Lean 4.15.0 (core only, no Mathlib) and wrote my own proofs (`checks/lean/Chain.lean`, output `checks/lean/Chain.log`). The file imports nothing from the collection. The file proves 74 theorems: the 48 named in the table below, and 26 helper lemmas they use. Every one compiles with no `sorry` and no warning. The log lists the axioms of the 48. They follow the record's chain from the bottom up:
+**1. The spine re-proved, independently.** I installed Lean 4.15.0 (core only, no Mathlib) and wrote my own proofs (`checks/lean/Chain.lean`, output `checks/lean/Chain.log`). The file imports nothing from the collection. The file proves 86 theorems: the 51 named in the table below, and 35 helper lemmas they use. Every one compiles with no `sorry` and no warning. The log lists the axioms of the 51. They follow the record's chain from the bottom up:
 
 | # | My theorem | The record's statement it re-proves | Axioms |
 |---|---|---|---|
@@ -787,6 +787,7 @@ Billy asked me to follow the math, the logic and the theorems and proofs that ca
 | 25 | `Bd_well_defined`, `Bd_symm`, `Bd_alternating`, `Bd_nondegenerate`, `four_profiles`, `Comparison.T_linear` | spec F8: the pairing of generated queries is well defined, symmetric, alternating, and "every nonzero profile pairs to 1 with some profile" (`sources/spec/F8/text.md`, line 22); spec F5: "the four profiles always occur" (`sources/spec/F5/text.md`, line 13); spec F18: turns are linear | `propext`, `Quot.sound` |
 | 26 | `complete_graph_constant` | spec F4: "_Constant 1 depends on D:_ reachable for K\_n with n even, not for n odd." (`sources/spec/F4/text.md`, line 15), for every n | `propext`, `Quot.sound` |
 | 27 | `Comparison.fibres_are_radical_cosets`, `Comparison.span_plus_radical_recovers` | the core of section 1.12's finding that the two structures are one, for every comparison space: two elements have equal commutation records exactly when they differ by an element of the radical, so the fibres are the radical's cosets; and a target B(w,·) with w in span(S) + rad(B) is recovered by the probes in S. The converse, and the count 2^(dim V − dim rad B), stay finite checks | `propext` |
+| 28 | `cls_strict`, `bounded_futures`, `bounded_futures_words` | spec F21 "Bounded futures suffice" (`spec/F21/text.md`, line 13; checked there on 300 random machines), proved for every machine: on n states, two states that agree on every continuation of length at most n − 1 agree on every continuation. This is one step stronger than the spec's "length ≤ n". The proof counts classes: each refinement that changes the relation adds a class, and there are at most n | standard |
 
 **The spec's random-trial claims.** The spec (`1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/`, dates unknown) backs many general claims only with random trials in its session cells. This is where each now stands:
 
@@ -804,7 +805,7 @@ Billy asked me to follow the math, the logic and the theorems and proofs that ca
 | F18 turns involutive, preserve B, linear | 448 random D | proved, rows 8, 11 and 25 |
 | F19 conjugation | 263 random D | proved, row 8 |
 | F21 right congruence, minimality | 300 random machines | proved, rows 5 and 17 |
-| F21 "Bounded futures suffice" (length ≤ n decides) | 300 random machines | **not proved here** |
+| F21 "Bounded futures suffice" (length ≤ n decides) | 300 random machines | proved, row 28 (length ≤ n − 1 already decides) |
 
 These are general theorems, not finite cases. Rows 8, 9, 11 and 14 hold for every comparison space at once. Row 10 holds for every domain and every set of readers, row 12 for every type with decidable equality, row 15 for every preorder, row 18 for every policy, state space and transcript length, and row 22 for every connected graph. Together they confirm in Lean what the sibling framework walkthrough (agent-written) calls "the one comparison B and its one test, read at a different level" (`framework-20261223/FRAMEWORK.md` on branch `claude/obelisk-framework-walkthrough`): the crossing law, the witness flip, composition, the repair criterion and the release law all follow from the test and the turn algebra.
 
