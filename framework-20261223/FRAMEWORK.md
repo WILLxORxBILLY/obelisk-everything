@@ -858,6 +858,18 @@ So the gap is a genuine primitive. It cannot follow from B, because B's own symm
 
 So every row of the candidate table is now recomputed. None remains source-only.
 
+**Kernel proofs of the finite results** (Dec 25; `checks/DynamicsKernel.lean`, `checks/GenProbTimeKernel.lean`, `checks/ReduceKernel.lean`, logs beside them). Most finite results in my Lean files were `#eval` printouts: compiled evaluation, which the kernel does not check. Each `#eval` whose value the kernel can decide within 10 minutes is now also a theorem `… = value`, proved by `decide +kernel`, with no `native_decide`. 14 now are:
+- step 22: every turn preserves the comparison;
+- step 23: the charge refinements;
+- step 24: other turns do not commute, silent ones do;
+- step 40: histories are counted by the Fibonacci numbers;
+- step 41: the exact fraction checks and the conjugation signs;
+- step 43: the two order counts, 3 and 1;
+- step 19: with only the trivial group, invariance holds and recovery fails;
+- step 20: the quotient sizes 6, 5 and 10, the inverse laws, and the cost counts for two inputs.
+
+Each uses at most the axiom `propext`, and eight use none. The rest stay `#eval`: they are too heavy for the kernel (Wiring's 97-state fixed point, the 720-element group closure, the larger cost counts), use floating point, or have no decidable equality (Fpolicy, Candidates). For those, the evidence is compiled evaluation of my own definitions. The source counts they reproduce are listed with each step.
+
 50. **The verdict.** Every candidate that selects adds one explicit datum the comparison does not contain: a direction of time with a preservation obligation, a probe length, or a least-extension choice. Reversing time turns the source law into a law that selects nothing, so its selection comes from the direction. The three that select pick three different policies (C17). By step 48 none of them can follow from B alone. *So the firing gap is a genuine primitive.* Whatever selects the next act is supplied, and the record's candidates are three different ways of supplying it.
 
 **Proved for every size** [Lean with Mathlib v4.15.0, mine: `checks/AllSizes.lean`, exit 0; `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`, no `sorry`]. The finite checks above stop at a size. These ten theorems remove the size bound for the steps they cover:
@@ -941,7 +953,7 @@ So steps 12, 13, 15, 16 and 17, which I had checked myself, were already proved 
 
 **The Palomar packages** (`checks/build_palomar.py`, `checks/build_palomar.log`). These are the four outside problems in `2-core-and-proofs/20261222-repo-obelisk-palomar`: `hc4-nine`, `parity-wyner`, `rectangular-harper` and `two-port-visibility`. All 18 of their modules compile under their own pins, Lean 4.36.0 and Mathlib v4.36.0. Every `Solution` theorem uses only the standard axioms. That they build is all I checked. I did not check that each `Solution` states exactly what its `Challenge` asks.
 
-**Where the chain ends.** Every dimension of the framework has now been forced through the one comparison B and its one test (steps 1 to 50, 23 Lean files, all exit 0; every step that has a size parameter is proved for every size). Each is the test read at a different level: algebra, logic, memory, geometry, entropy, orthogonality, symmetry, composition, cost, dynamics, physics, language, identity, communication, conservation, gauge, generation, probability and time. The supplied items, collected:
+**Where the chain ends.** Every dimension of the framework has now been forced through the one comparison B and its one test (steps 1 to 50, 27 Lean files of my own, plus two bridges into the existing core, all exit 0; every step that has a size parameter is proved for every size). Each is the test read at a different level: algebra, logic, memory, geometry, entropy, orthogonality, symmetry, composition, cost, dynamics, physics, language, identity, communication, conservation, gauge, generation, probability and time. The supplied items, collected:
 - the first other pair;
 - the constant, where the parity of the comparison graph fails (step 2);
 - whether anything fires: one global bit (steps 4, 45);
