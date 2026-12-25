@@ -478,4 +478,7 @@ def main(roots):
     print(f"TOTAL evaluated {held+notas}, hold {held}, do not hold {notas}, skipped {sk}")
     print("judgments not as stated:",len(bad))
     for p,i in bad[:40]: print("   ",p,"|",i)
-if __name__=='__main__': main(sys.argv[1:] or ['1-obl-language','3-studies'])
+if __name__=='__main__':
+    _REPO=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    if not sys.argv[1:]: os.chdir(_REPO)      # read the collection from the repo root, wherever this runs
+    main(sys.argv[1:] or ['1-obl-language','3-studies'])

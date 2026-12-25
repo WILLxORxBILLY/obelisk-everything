@@ -1,0 +1,80 @@
+# Next steps
+
+Agent-written, 2026-12-25. A list of what would advance the work from here. Section numbers refer to `ALGORITHM.md`. Nothing here is a rule; Billy decides.
+
+## 1. Decisions only Billy can make
+
+1. **The contradictions** ("Where the record contradicts itself", items 1 to 17). Each states both sides with quotes:
+   - the four names;
+   - "Undetermined";
+   - minimum repair;
+   - least collision;
+   - the constant 1;
+   - "four questions";
+   - the step lists;
+   - `model`;
+   - derived or supplied;
+   - recovery as the centre;
+   - what the quarter turn needs;
+   - "zero `Classical.choice`";
+   - is a selector needed;
+   - did P vs NP cycle 5 compile;
+   - is the closure complete;
+   - is reuse compulsory;
+   - how much does one law carry.
+2. **Gaps in the language dictionary**, found by evaluating the record's .obl (section 1.18):
+   - **Registers.** `DICTIONARY.md` does not say what `compare(u, register)` or `compare(register, register)` reads. The files' usage, and every judgment that depends on it (147 uses), fit "the first slot".
+   - **Word letters.** `J` and `Y` as letters: I read J = XZ and Y = iXZ.
+   - **The `perp_inf` special form** `perp_inf("nonuniform_zero_gate", …)` has no finite rule.
+   - **Numeric case banks.** The dictionary rejects "passive integer `case` domains", yet some files use `case 4`.
+   - **Order of `reversible`'s arguments.** The dictionary row gives `reversible(W, view, transforms)`, but the files write `reversible(domain, W, view, transforms)`.
+
+   Each is a one-line ruling.
+3. **The three walkthroughs.** `ALGORITHM.md` (this branch), `FRAMEWORK.md` and `obl-20261223/` (sibling branches) overlap and sometimes disagree; contradiction 13 is one case. Choose whether to merge them, and which wording wins.
+
+## 2. Files to recover
+
+These are cited by later files but are missing from the collection. The Mac mini was due back about 10 days after Dec 22.
+
+| Missing | Cited by | What it would settle |
+|---|---|---|
+| NIST raw tables (`raw/`, `menu.json`, `ledger.tsv`) | `3-studies/memory-and-records/nist-recovery/README.md` | The test on real NIST data (section 1.16) |
+| `cover.json`, `certificate.json`, `triangular.json` | `3-studies/computation/hc4-residual-audit/README.md` | The cubic HC₄ test (index replay 29) |
+| `house-29203/network/Latest.md` | `Blueprint.md` (backreaction row) | The observer network counts 15, 30, 120 and 136 (section 1.14) |
+| `exchange-visibility/self-check/Results.md`, `verdict/Feedback.lean` | `invariant-crosscheck/*` | The BACKREACTION self-check (section 1.14) |
+| `standing-3e80/selected.json` | `standing-3e80/Proof.md`, line 42 | Superseded: `Mirror.obl` carries the 296 walk |
+| The 12 MB multi-cut zip; the 11 GB v11 master | Drive | The archived sources behind the Dec 23 syntheses |
+| Whatever is on the Mac mini | `CLAUDE.md` | The more recent work |
+
+When files arrive, rerun `checks/run_all.py` and `checks/obl_eval2.py` over the new folders.
+
+## 3. Open questions the record itself names
+
+- **What fires.** The selection between allowed actions (A1, A2, section 1.10; contradiction 13). Every dimension leaves this supplied: a larger reversible record "cannot choose between allowed actions" (`drive:GAMMA`).
+- **Self-sustaining expressions.** "Whether the available expressions necessarily generate such complementary participation is the next unresolved mathematical question." (section 1.14).
+- **Supplied against forced.** Which tables, dynamics, menus and weights can be derived instead of supplied (section 1.18). The forcing results listed there are the starting points.
+- **General proofs behind finite checks.** These are not checked:
+  - the quantum lower bounds;
+  - "least order 64";
+  - the minimum of 17 under full symmetry;
+  - β;
+  - the stabilizer crossing;
+  - every "for all n" claim.
+
+## 4. Concrete next work (an agent can do these)
+
+1. **Results still to replay.** Rebuild the index results whose statements are exact but not yet rebuilt:
+   - `order-rank` (512 maps);
+   - `typing-01a290db` (48 maps, 16 classes);
+   - `relationship-quotient` (the Native Rank Theorem);
+   - `odd-routing` (Q₈ × C₂);
+   - `minimality-from-otherness`;
+   - `gravity-signed-queries`;
+   - `grounding-29199`, once its circuit (`generate-29199/Regrow.obl`) is read.
+2. **A semantics document.** Write the evaluator's rules as a plain semantics of the 15 words, with each choice marked against `DICTIONARY.md`, for Billy to rule on.
+3. **Fold in new material** as it arrives. Index new folders the way `STUDY-INDEX.md` was built, and extend the replays.
+4. **After any edit** to `ALGORITHM.md`, run `checks/quote_check.py`. After any change to a check, run `checks/run_all.py` and update the saved log only if the change is intended.
+
+## 5. How to resume in a new session
+
+Read `README.md`, then this file. Run `python3 -I algorithm-20261223/checks/run_all.py` from the repo root; it should print `ALL SAME`. The branch is `claude/obelisk-algorithm-walkthrough`.

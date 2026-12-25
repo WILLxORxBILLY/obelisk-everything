@@ -105,6 +105,8 @@ class Prog:
             raise KeyError('stmt:'+s[:40])
         return results
 roots=sys.argv[1:] or ['1-obl-language','3-studies']
+_REPO=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if not sys.argv[1:]: os.chdir(_REPO)          # read the collection from the repo root, wherever this runs
 seen=set(); stats=collections.Counter(); skipped=collections.Counter(); bad=[]
 for root in roots:
     for r,_,fs in os.walk(root):

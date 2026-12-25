@@ -3,6 +3,8 @@ corrupt one bit of the first 0/1 read literal per file and count files where som
 import os, sys, re, hashlib, random, collections
 sys.argv=[sys.argv[0]]
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'obl_eval2.py')).read().split("if __name__=='__main__'")[0])
+_REPO=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.chdir(_REPO)
 random.seed(3); seen=set(); flipped=collections.Counter(); accepted=collections.Counter(); corrupted=changed=0
 for root in ('1-obl-language','3-studies'):
     for r,_,fs in os.walk(root):

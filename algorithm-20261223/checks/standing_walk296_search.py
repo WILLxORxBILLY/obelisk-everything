@@ -1,6 +1,7 @@
-# Search for the 296-step reversal-equivariant walk (Dec 24). Best 134 of 135 orbits; no walk found. Kept as a record of method; it reads standing.py from the scratch folder where it ran.
+"""Search for the 296-step reversal-equivariant walk (Dec 24). Best result 134 of 135 orbits; no walk found.
+The study's own certificate Mirror.obl attains 296 (see obl_walks.py). Self-contained. Usage: python3 -I standing_walk296_search.py SEED"""
 import random, time, math, sys
-exec(open('/tmp/claude-0/s/756915953289/scratchpad/rep2/standing.py').read().split("print(")[0])
+import os as _os, sys as _sys; _sys.path.insert(0,_os.path.dirname(_os.path.abspath(__file__))); from standing_defs import *
 nbr={x:[x^a for a in axes if B(a,x)] for x in range(1,256)}
 Z=[x for x in range(1,256) if c(x)==0]; O=[x for x in range(1,256) if c(x)==1]
 assert all(c(R(x))==c(x) for x in range(256)) and all((R(y) in nbr[R(x)]) for x in range(1,256) for y in nbr[x])
@@ -74,6 +75,6 @@ if found:
     legal=all(walk[(i+1)%len(walk)] in nbr[walk[i]] for i in range(len(walk)))
     equiv=all(walk[(i+H*2)%len(walk)]==R(walk[i]) for i in range(len(walk)))
     print("found: length",len(walk),"distinct",len(set(walk)),"legal",legal,"reversal-equivariant (half-period shift = R):",equiv,"repeats",len(walk)-len(set(walk)),"J uses",sum(1 for i in range(len(walk)) if walk[i]^walk[(i+1)%len(walk)]==0x81))
-    open('/tmp/claude-0/s/756915953289/scratchpad/rep2/walk296_found.txt','w').write(' '.join(map(str,walk)))
+    open('standing_walk296_found.txt','w').write(' '.join(map(str,walk)))
 else:
     print("no equivariant 296-walk found; best score",best,"of",target,"(not a disproof)")

@@ -1,12 +1,23 @@
 # The Obelisk algorithm: every dimension, how it is invoked, what it did, how to run it
 
-Agent-written, 2026-12-23, for Billy. One document in four parts, plus templates in this folder. Version 2: the Drive syntheses of Dec 22 to 23 folded in.
+Agent-written, 2026-12-23 to 25, for Billy. One document in four parts, plus templates and checks in this folder. Version 3 (Dec 25): the Drive syntheses of Dec 22 to 23 folded in; every study folder indexed (`STUDY-INDEX.md`); key results and the record's own .obl judgments rechecked (sections 1.13 to 1.18). Start with `README.md` in this folder; next steps are in `NEXT.md`.
 
 **How to read the evidence.** Ids in backticks (`Q35`, `ov-fork-005`, `r3-cost-024`) are checked claims in `deep-pass-20261222/`. Each holds an exact quote, a file, a line and a date. "Q" numbers are `WRITE-UP-Q…` in `deep-pass-20261222/claims/WRITE-UP.jsonl`. `SOURCES.md` in this folder gives the file, line and date for every id used here. Where I quote a file directly, the path is given in place. `zip!member` means a file inside a zip. `drive:` means a file on Billy's Drive that is not in this repo; its quote comes from the deep-pass claims.
 
-**Quote checks.** Quotes from repo files and deep-pass claims were checked word for word by a script. Quotes from the Drive syntheses were checked word for word by the same script against the copies in `5-conversations/20261223-drive-recovery-syntheses/`.
+**Quote checks.** `checks/quote_check.py` looks up every quotation of 20 or more characters in this document (log `checks/quote_check.log`). On Dec 25 it found 458 of 468:
+- 274 in the cited file;
+- 37 in what the section cites;
+- 147 elsewhere in the collection.
 
-**Status words.** "Lean-checked" and "proved" mean that the source says so. I re-ran no Lean and no program from the collection. "My check" means my own program, `checks/algorithm_check.py`, written from the source text and run here (output in `checks/algorithm_check.log`; 15 of 15 pass), and `checks/replay_check.py`, which replays results the record reports (30 of 30 pass). "My reading" marks my own interpretation.
+I checked the other 10 by hand. Four are the script pairing quote marks across my own sentences. Two are quotes with "…" gaps whose parts match. Three are exact but short or full of symbols. One is from a sibling branch and is marked as such. Quotes from the Drive syntheses are checked against the copies in `5-conversations/20261223-drive-recovery-syntheses/`.
+
+**Status words.** "Lean-checked" and "proved" mean that the source says so. I re-ran no Lean and no program from the collection. "My check" or "mine" means my own program, written from the source text and run here. There are four sets:
+- `checks/algorithm_check.py`: 15 of 15 pass.
+- `checks/replay_check.py`: 30 of 30 replays of reported results pass.
+- `checks/index_replays.py`: 31 sections on the study index, all as stated.
+- The .obl evaluators `checks/obl_eval2.py` and companions: 38,065 of the record's 38,066 evaluated judgments hold; the one exception is a deliberate negative control.
+
+`checks/run_all.py` reruns everything and compares each run with its saved log. "My reading" marks my own interpretation.
 
 **Drive.** Version 2 of this document (same day) folds in all sixteen syntheses on Billy's Drive from Dec 22, 21:15 UTC to Dec 23, 21:15 UTC, read in full through the Drive connector. Five of them (Dec 23, 11:20 to 19:23 UTC) are newer than anything in this repo. Drive files are cited as `drive:NAME §n`, with the Drive file id in the table "The Drive files" below. At Billy's request they are now copied byte for byte, with their zips, into `5-conversations/20261223-drive-recovery-syntheses/`; `drive:NAME` means the file of that name there.
 
@@ -45,6 +56,14 @@ So the algorithm has a centre and a whole:
 
 Why it works, in one line (my reading, tested in section 1.12): the claimed "two mathematical structures" behind its results are one. The commutation form is the record that otherness supplies, and the "radical index" is the number of fibres of that record. Each result in Part 3 is the fibre test applied to a record that someone stated exactly.
 
+**What has been checked, and what it shows (version 3, my reading).**
+- **The language.** The record's own .obl judgments agree with the language's own definitions: 38,065 of 38,066 evaluated, across 15 words, and the one exception is a deliberate negative control (section 1.18).
+- **The results.** 76 key results were rebuilt from their stated rules, and every number matches (sections 1.13 to 1.17).
+- **Many forms, one test.** Entropy, orthogonality, the cone, the inner product, backreaction, symmetry, composition and cost each turn out to be this one test read at a different level.
+- **What is not shown.** That the tables, dynamics, menus and weights each study supplies follow from Obelisk. The studies say so themselves. The forcing results are where the record narrows that gap (section 1.18).
+
+What to do next is in `NEXT.md`.
+
 ---
 
 ## What the Drive adds (Dec 22, 21:15 UTC, to Dec 23, 21:15 UTC)
@@ -80,7 +99,7 @@ Every one of them says the 121 overnight recording gaps stay open: "**Native rec
 
 **1. The test is defined over all futures, and its record is a reusable quotient.** The spine fixes the object: "The actual minimal predictive state is the range of F, not the size of X, a geometry's ambient dimension, or a scalar entropy. If all initial compatible states have the same target answer then it is forced." (`drive:THE-OPERATIONAL-SPINE §I`). It adds an archived criterion for a reusable record: `governor_reversible_predictive_synthesis_iff` requires that "(r,s) must identify F and for every allowed a, equality of all continuations prefixed by a implies equality of the original future profiles", and it "gives a lower bound on any finite predictive carrier by card(range F)" (same section). Force is sharpened too: "Force is unique attained answer on a **nonempty** fibre, not mere lack of counterexample." (`drive:BREAKTHROUGH-READING-MAP §1`).
 
-**2. The six layers are six separate tests, each with its own minimum.** "1. **Semantic existence** ... 2. **Observation sufficiency** ... 3. **State transition** ... 4. **Representation and memory** ... 5. **Acquisition and computation** ... 6. **Enactment and selection** ... This last layer is not implied by any of the first five." (`drive:THE-OPERATIONAL-SPINE §I`). My reading: every run of the algorithm must say which layer it is testing; most confusions in the record come from moving a result from one layer to another.
+**2. The six layers are six separate tests, each with its own minimum.** "1. **Semantic existence:** ... 2. **Observation sufficiency:** ... 3. **State transition:** ... 4. **Representation and memory:** ... 5. **Acquisition and computation:** ... 6. **Enactment and selection:** ... This last layer is not implied by any of the first five." (`drive:THE-OPERATIONAL-SPINE §I`). My reading: every run of the algorithm must say which layer it is testing; most confusions in the record come from moving a result from one layer to another.
 
 **3. The minimum repair is settled in two exact forms.** This answers the open item in section 1.4.
 - *What must be added is forced, up to a constant.* Archived `Boundary.lean`: "if a Boolean question q attains both answers, r is sufficient iff r=q XOR c for some constant bit c on that unresolved domain. This forces what new distinction must be acquired, not which participant supplies it." (`drive:HOW-THE-BREAKTHROUGHS §4`).
@@ -487,7 +506,7 @@ These confirm section 1.14, sense 1: the test must include the questions that th
 
 17. **What a record costs the return** (`3-studies/whole-picture-and-reviews/session-boundary-01a2820c`, `Return.md`).
    - The prepared state $\psi=(2,1,1,1,-1,-1)/3$ follows from the reflection.
-   - Printing a constant, "did the pairing change", the pairing up to exchange, or the full pairing gives returns 1, 41/81, 23/81 and 7/27, as stated.
+   - Printing a constant, "Did the pairing change?", the pairing up to exchange, or the full pairing gives returns 1, 41/81, 23/81 and 7/27, as stated.
    - The two-branch formula $p=4(N-1)\sin^2(\varphi/2)/N^2$ holds for N = 2, 6 and 24.
    - The echo at crossover 1/50 is 16/25.
    - In plain words: the more a record keeps about the midpoint, the less often the system can return. This is backreaction measured as a probability.
@@ -709,7 +728,7 @@ Billy asked how any of this is rooted in .obl logic and definitions and in the t
 | `SignArrow-3e80` | the matchings and their rounds: "Each next round is an additional scheduling rule." (`Proof.md`, line 37) | A |
 | `persistent-memory` | "The dynamics is stipulated." (`README.md`, line 18) | A |
 | `continuation-readout` | the completion bit: "We have no procedure here to physically measure that bit or select C76 over zero." (`README.md`, line 3) | S |
-| `descent-3e80-ports`, `wiring-01a290db` | the mod-4 chart: "Use its crossing B(a,b)=(2a−b,a) modulo four" and "The lattice order is additional structure in this bridge." (`wiring-01a290db/Report.md`, line 11) | A |
+| `descent-3e80-ports`, `wiring-01a290db` | the mod-4 chart: "Use its crossing B(a,b)=(2a−b,a) modulo four" and "The lattice order is additional structure in this bridge." (`3-studies/otherness/wiring-01a290db/Report.md`, line 11) | A |
 | `hc4-obl-compose` | "The basis comparison table, permitted turns and their order are supplied." (`README.md`, line 9) | S, A |
 | entropy and the cone | "**Weights are part of the premise.**" (`Q113`) | S |
 
@@ -995,6 +1014,10 @@ Templates in this folder:
 
 **Step 10. Scope and replay.** State the exact file and hypothesis of every "proved" and "Lean-checked". Keep receipts. Run twice. See 4.3.
 
+**Checking new work against what is already here** (Dec 25).
+- A new `.obl` program can be checked against the dictionary's semantics by running `python3 -I algorithm-20261223/checks/obl_eval2.py path/to/folder` from the repo root. Each judgment prints as holding, not holding or skipped. The 38,066 judgments already evaluated serve as a conformance suite for any future implementation of the language.
+- `python3 -I algorithm-20261223/checks/run_all.py` reruns every check in this folder and reports any change from its saved log.
+
 ## 4.2 Choices the record leaves open (declare them)
 
 | Choice | Options in the record | Default to state (my suggestion) |
@@ -1107,7 +1130,25 @@ The two sibling documents were pushed while this one was being written: `framewo
 
 ## What I could not check
 
-- I ran no Lean, no Rust, no Swift and no Python from the collection. Every "Lean-checked", "proved" and "verified" above is the source's own word, except where marked "mine".
+- I ran no Lean, no Rust, no Swift and no Python from the collection. Every "Lean-checked", "proved" and "verified" above is the source's own word, except where marked "mine". The collection's .obl files were read as text by my own evaluators (`checks/obl_eval*.py`, `checks/obl_walks.py`); none was executed.
+- **Missing from the collection**, so these cannot be checked:
+  - the NIST raw tables (`nist-recovery`);
+  - HC₄'s `cover.json` and `certificate.json` (`hc4-residual-audit`);
+  - `house-29203/network/Latest.md`;
+  - the BACKREACTION self-check files;
+  - `standing-3e80/selected.json`, although `Mirror.obl` carries the same walk;
+  - the 12 MB multi-cut zip and the 11 GB v11 master on the Drive.
+
+  `NEXT.md` lists where they may be.
+- **General proofs not checked**, beyond their finite cases:
+  - the quantum lower bounds (`memory-invariant`, `gravity-signed-queries`);
+  - "The least possible order is 64" (`loops-01a2915b`);
+  - the minimum of 17 under full symmetry (`anonymous-continuation`);
+  - β itself (`beta-relations`);
+  - the cubic HC₄ test;
+  - the stabilizer crossing 0.24486…;
+  - all "for every n" statements, which I checked only on small n.
+- **My readings in the .obl evaluator**, where the dictionary is silent: `compare` against a register reads its first slot, and two registers compare at their first slots (147 uses, all consistent with the files' judgments). `perp_inf` and `decide` are checked on their listed finite cases only.
 - I read the sixteen Drive syntheses in full and copied them with their zips (one 12 MB zip was over the connector's limit and is not copied), but did not read the zips through (exact archived sources, Lean files, `.obl` programs and the replays written by that session). Results the syntheses mark as "replayed there" were not replayed by me, except the all-length memory theorem, Task 85, the 16-term crossing classification, the compression-defect identity, the cone of pooled counts, the order-ideal theorem, the outside-witness theorem, the 29-class and phase results, the 4,096-menu frame-query census, the 240-of-255 selector obstruction the forced four-step wiring cycle XOR forced at the fusion boundary the two interaction laws, the prime power-mean witness with a bounded search, and the quarter-turn reduction, which I replayed from scratch (`checks/replay_check.py`). By checksum, every archived source file inside the zips is already in this repo as a loose file; what the zips add is the recovery's own material (99 recovered overnight passages, receipts, crosswalks and replay scripts). I searched the recovered passages for uses of the algorithm and added what was missing to Part 2. The 11 GB v11 master and the 12 MB multi-cut zip could not be fetched: the Drive connector refuses downloads over 10 MB.
 - The overnight work of Dec 21 is rebuilt from screen recordings. 121 gaps remain open (`deep-pass-20261222/WRITE-UP.md`, "The Codex recovery count"). I did not unpack the split recovery zips; I relied on the deep-pass claims for them.
 - I did not check the outside results that the Dec 19 overview lists under its two theorems. For the APW Conjecture 33 refutation I located its own statement: "**Conjecture 33**: $Q(\mathcal{N}) \le R(\mathcal{N})$ for every quantum channel $\mathcal{N}$ | Atif–Pradhan–Winter (`arXiv:2306.12416v3`, p. 16) | **REFUTED**" (`4-outside-problems/equality-resolvability-rate-and-quantum-capacity-dossier/02_MATHEMATICAL_COMPENDIUM_THEOREMS_1_TO_24.md`, line 365). Its refutation rests on a resolvability-rate definition and on cited strong-converse papers that I did not check; it is an outside result, not an internal advance.
@@ -1147,7 +1188,7 @@ The two sibling documents were pushed while this one was being written: `framewo
 9. **Derived or supplied.** Register texts say "derived" for many items; every status file says `supplied`, with no Lean file and no test attached (`r3-register`; `spec/F15/status.yaml`).
 10. **Recovery as the centre.** An Observatory answer of Dec 21, 00:15 UTC: "I made the mathematics of recovery, retention and transfer the organizing principle of the whole undertaking. **Both of these sessions had already identified why that was insufficient.**" (`O-newest-063`). The Dec 22 spine organizes around keeping and cost again (`O-newest-002`). Neither answers the other.
 11. **What the quarter turn needs.** One overnight answer says "Nothing about angles, orthogonality, entropy, Hilbert space or spatial dimension has been stipulated." (`pt-supplied-013`). Another, about the same line: "We still supply a real linear rank condition and a common weighted record." (`pt-supplied-014`). Both can be true of different steps, but the reports do not say which step needs which.
-12. **"Zero `Classical.choice`".** `DICTIONARY.md` opens with "`0` `Classical.choice`". Its own logs show 6, 11 and 18 mentions in `Fundamental.log`, `StandardComplexity.log` and `UnifiedDots.log`, and 0 only in `ForceDictionary.log` (my count). The recovery theorem uses `Classical.choose` in its proof (`Recovery.lean`), and `CANON.md` allows `Classical.choice`. So the headline is true of one file only.
+12. **"zero `Classical.choice`".** `DICTIONARY.md` opens with "`0` `Classical.choice`". Its own logs show 6, 11 and 18 mentions in `Fundamental.log`, `StandardComplexity.log` and `UnifiedDots.log`, and 0 only in `ForceDictionary.log` (my count). The recovery theorem uses `Classical.choose` in its proof (`Recovery.lean`), and `CANON.md` allows `Classical.choice`. So the headline is true of one file only.
 
 13. **Is a selector needed?** The language walkthrough (sibling, agent-written): "**No selector is needed above the expressions.**" (`obl-20261223/DERIVATION.md`, line 134). The framework walkthrough and section 3 of this document: the firing is supplied. The record itself has both: one continuing actuator needs exactly 29 classes, yet "a larger reversible record cannot choose between allowed actions" (`drive:GAMMA` §4–5). My reading in 1.15: the state fixes what can happen, not that it happens.
 

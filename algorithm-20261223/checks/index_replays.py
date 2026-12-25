@@ -1115,7 +1115,7 @@ if "--full" in sys.argv:
     print("unknowns",len(U),"(78) | rank of the pair-union matrix over all 220 triples:",rk,"| d_T/64 formula matches direct Walsh sums (25 residuals x 40 triples):",form_ok)
 else: print("skipped (use --full); recorded output at the end of the log")
 print("== 30. Recurring History Theorem, reversal bound: the three branches and the J layers (3-studies/memory-and-records/standing-3e80/Proof.md)")
-exec(open('/tmp/claude-0/s/756915953289/scratchpad/rep2/standing.py').read().split("print(")[0])
+import os as _os, sys as _sys; _sys.path.insert(0,_os.path.dirname(_os.path.abspath(__file__))); from standing_defs import *
 nbr={x:[x^a for a in axes if B(a,x)] for x in range(1,256)}
 orb=lambda x:min(x,R(x))
 def onbrs(o):
@@ -1133,7 +1133,7 @@ Rw=all(w(R(x))==w(x) for x in range(256))
 print("branches (required repeat, branch, boundary orbits, branch colours, repeat colour):",res)
 print("ordinary anchors preserve w:",anch_ok,"| active J changes w by exactly 2:",J_ok,"| reversal preserves w:",Rw,"| weight layers:",sorted({w(x) for x in range(1,256)}))
 print("== 31. Arrival Bit Theorem: the bit flips under reversal on every legal arrival (3-studies/memory-and-records/standing-3e80/Proof.md)")
-exec(open('/tmp/claude-0/s/756915953289/scratchpad/rep2/standing.py').read().split("print(")[0])
+import os as _os, sys as _sys; _sys.path.insert(0,_os.path.dirname(_os.path.abspath(__file__))); from standing_defs import *
 bit=lambda v,i:(v>>i)&1          # A=bit0 ... H=bit7
 b=lambda x,a:bit(a,2)^bit(a,4)^bit(a,6)^(bit(a,0)&bit(x,1))
 arr=[(p,p^a,a) for p in range(1,256) for a in axes if B(a,p)]

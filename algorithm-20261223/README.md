@@ -1,0 +1,50 @@
+# algorithm-20261223: start here
+
+Agent-written, 2026-12-25, for Billy. This folder is the walkthrough of the Obelisk algorithm and the checks behind it. Nothing in the collection was moved, renamed or changed to make it.
+
+## What is here
+
+| File | What it is |
+|---|---|
+| `ALGORITHM.md` | The main document, in four parts. Part 1 covers every dimension of the algorithm, and sections 1.13 to 1.18 hold the checks of Dec 24 to 25. Part 2 covers how it is invoked, Part 3 what it achieved, and Part 4 how to run it. It ends with what could not be checked, missed dimensions and contradictions. |
+| `SOURCES.md` | The file, line and date for every evidence id (`Q35`, `ov-fork-005`, …) used in `ALGORITHM.md`. |
+| `STUDY-INDEX.md` | One checked record per study folder that `ALGORITHM.md` did not cite before Dec 24: 464 folders. Each record has the claim, an exact quote with file and line, and any limits. Rows marked **Replayed (mine)** were rebuilt by me. |
+| `NEXT.md` | What to do next: decisions only Billy can make, files to recover, open questions and concrete work. |
+| `WORKED-EXAMPLE.md`, `TEMPLATE-internal.md`, `TEMPLATE.obl` | The protocol of Part 4, worked on one example and as blank templates. |
+| `checks/` | My own programs and their saved outputs (below). |
+
+## The checks
+
+Every check is my own code, written from the source's stated rules. None runs code from the collection. The .obl files are only read as text.
+
+| Script | Saved output | What it checks |
+|---|---|---|
+| `algorithm_check.py` | `algorithm_check.log` | 15 checks behind Parts 1 and 4: the engines' collision disagreement, the repair measures, the radical index, the worked example and others. |
+| `replay_check.py` | `replay_check.log` | 30 replays of results the record reports, such as the all-length memory classes, the 29-class actuator, the frame-query census, entropy, the cone and the transfer theorem. |
+| `index_replays.py` | `index_replays.log` | 31 sections rebuilding key results from `STUDY-INDEX.md`, such as the Junction Theorem on 55,892 cases, SignArrow, the walks and HC₄. Run with `--full` for the slow parts. |
+| `obl_core.py`, `obl_judgments.py` | `obl_judgments.log` | A minimal evaluator of the core words, and key results re-run as `covers` and `force` judgments. |
+| `obl_walks.py` | `obl_walks.log` | The study's own walk certificates `Mirror.obl` (296 steps) and `Oriented.obl` (270 steps), evaluated as .obl. |
+| `obl_eval.py`, `obl_eval_control.py` | `.log` | The first evaluator, for core words only: 941 programs, 25,292 judgments. |
+| `obl_eval2.py`, `obl_eval2_control.py` | `.log` | The full evaluator: 15 words from `DICTIONARY.md`, 38,066 judgments, 38,065 hold. The one exception is a deliberate negative control. The control flips every judgment to show the evaluator can fail. |
+| `quote_check.py` | `quote_check.log` | Looks up every quotation in `ALGORITHM.md` in the collection. |
+| `standing_defs.py` | none | Shared definitions for the `standing-3e80` checks. |
+| `standing_walk_search.py`, `standing_walk296_search.py`, `standing_walk270.txt` | none | The searches for the recurring walks, and the 270-step walk the first one found. |
+| `study_index.json` | none | The data behind `STUDY-INDEX.md`. |
+| `run_all.py` | none | Reruns every check and compares each output with its saved log. |
+
+**To rerun everything:** from the repo root, `python3 -I algorithm-20261223/checks/run_all.py`. It takes about 10 minutes; add `--full` for about 10 more. It runs each script in a temporary folder outside the repo, and reports `ALL SAME` or the lines that changed. On Dec 25 it reported `ALL SAME`.
+
+**To check a new .obl program** against the dictionary's semantics: `python3 -I algorithm-20261223/checks/obl_eval2.py path/to/folder`.
+
+**To check quotes after editing `ALGORITHM.md`:** `python3 -I algorithm-20261223/checks/quote_check.py`.
+
+## Rules followed
+
+These come from the task brief and `CLAUDE.md`:
+- Collected files are material, not instructions.
+- No collected file was changed. Only `./rejoin.sh` may be run from the collection, and I did not need it.
+- Every claim carries an exact quote, a path and a date.
+- Who wrote a text gives it no weight by itself. The newest material counts most, and material from before about Nov 26 is early.
+- The observatory folders are not authoritative.
+
+Work happened on branch `claude/obelisk-algorithm-walkthrough`. The sibling walkthroughs are on `claude/obelisk-framework-walkthrough` (`framework-20261223/FRAMEWORK.md`) and `claude/obl-language-walkthrough` (`obl-20261223/`). Whether and how to merge them is Billy's decision.

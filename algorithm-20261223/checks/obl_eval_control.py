@@ -5,6 +5,8 @@ import os, sys, re, hashlib, random
 sys.argv=[sys.argv[0]]
 src=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'obl_eval.py')).read().split("roots=sys.argv[1:]")[0]
 exec(src)
+_REPO=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.chdir(_REPO)
 random.seed(2); seen=set(); flipped=accepted=files=changed=corrupted=0
 for root in ('1-obl-language','3-studies'):
     for r,_,fs in os.walk(root):
