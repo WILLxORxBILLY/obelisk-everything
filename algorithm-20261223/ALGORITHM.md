@@ -752,7 +752,7 @@ These are the checks rooted in Obelisk's theory, not only in a study's model.
 
 Billy asked me to follow the math, the logic and the theorems and proofs that came before. Two things were done.
 
-**1. The spine re-proved, independently.** I installed Lean 4.15.0 (core only, no Mathlib) and wrote my own proofs (`checks/lean/Chain.lean`, output `checks/lean/Chain.log`). The file imports nothing from the collection. There are 19 theorems, and every one compiles with no `sorry`; the log lists the axioms each one uses. They follow the record's chain from the bottom up:
+**1. The spine re-proved, independently.** I installed Lean 4.15.0 (core only, no Mathlib) and wrote my own proofs (`checks/lean/Chain.lean`, output `checks/lean/Chain.log`). The file imports nothing from the collection. There are 24 theorems, and every one compiles with no `sorry`; the log lists the axioms each one uses. They follow the record's chain from the bottom up:
 
 | # | My theorem | The record's statement it re-proves | Axioms |
 |---|---|---|---|
@@ -770,8 +770,12 @@ Billy asked me to follow the math, the logic and the theorems and proofs that ca
 | 12 | `symmetry_is_recovery` | Q is recoverable from R exactly when every bijection preserving R preserves Q (sibling FRAMEWORK step 19; the frame-turn result `Q164` is a special case) | `propext` |
 | 13 | `perp_perp_iff_covers` | the dictionary's display formula $S \vdash q \iff q \in S^{\perp\perp} \iff \operatorname{Covers}(S, q)$ (`1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md`, line 79) | `Quot.sound` |
 | 14 | `Comparison.resid_silent`, `four_name_identity` | the Four-Name Theorem's expansion: with $B(d,p)=1$, $x'=x+B(x,p)d+B(x,d)p$ is silent to d and p, and "Direct expansion gives the displayed bit as $B(x',y')$." (`witness-composition/REPORT.md`) | `propext` |
+| 15 | `ideal_difference_convex`, `convex_is_difference` | Critical.gap_iff: "For ideals A and B, the XOR A △ B is order-convex." and "Conversely if C is convex, both ↓C and (↓C) minus C are ideals, and their difference is C." (`3-studies/exchange-and-witnesses/exponential-29199/Read.md`, line 15), for any reflexive, transitive order | none; standard |
+| 16 | `reversible_quotient_iff` | garbage-free reversible execution on a record exactly when equal records stay equal and unequal stay unequal (`zero_record_reversible_iff`, `DICTIONARY.md` §3.3) | standard |
+| 17 | `sufficient_record_refines_future` | `compile` is the coarsest sufficient record: any record that fixes the output and is preserved by every step refines the same-future relation (`DICTIONARY.md` row 17; Myhill–Nerode) | `Quot.sound` |
+| 18 | `run_prefix`, `conservation` | "**The pair (T,P′) has exactly the distinctions of P.**" for a deterministic policy that chooses each request from the transcript, with a left inverse per request (`obl-final-20261220/Conservation.md`, line 5) | `propext` |
 
-These are general theorems, not finite cases. Rows 8, 9, 11 and 14 hold for every comparison space at once. Row 10 holds for every domain and every set of readers, and row 12 for every type with decidable equality. Together they confirm in Lean what the sibling framework walkthrough (agent-written) calls "the one comparison B and its one test, read at a different level" (`framework-20261223/FRAMEWORK.md` on branch `claude/obelisk-framework-walkthrough`): the crossing law, the witness flip, composition, the repair criterion and the release law all follow from the test and the turn algebra.
+These are general theorems, not finite cases. Rows 8, 9, 11 and 14 hold for every comparison space at once. Row 10 holds for every domain and every set of readers, row 12 for every type with decidable equality, row 15 for every preorder, and row 18 for every policy, state space and transcript length. Together they confirm in Lean what the sibling framework walkthrough (agent-written) calls "the one comparison B and its one test, read at a different level" (`framework-20261223/FRAMEWORK.md` on branch `claude/obelisk-framework-walkthrough`): the crossing law, the witness flip, composition, the repair criterion and the release law all follow from the test and the turn algebra.
 
 **2. The record's own Lean, read for gaps** (`checks/lean_audit.py`, log `checks/lean_audit.log`). This is reading only: nothing in the collection was compiled or run. The task forbids running programs from the collection, and most of its Lean needs Lean 4.36 and Mathlib.
 - The collection holds **4,418 unique Lean files with 82,223 theorems and lemmas**.

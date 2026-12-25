@@ -290,6 +290,124 @@ theorem perp_perp_iff_covers {X I B Z : Type} (S : I → X → B) (q : X → Z) 
   · intro h x y e; exact h x y (fun i => congrFun e i)
   · intro h x y t; exact h x y (funext t)
 
+/-! ## 12. Critical.gap_iff (3-studies/exchange-and-witnesses/exponential-29199/Read.md): "For ideals A and B, the XOR
+    A △ B is order-convex ... Conversely if C is convex, both ↓C and (↓C) minus C are ideals, and their difference is C."
+    Sets are predicates; the order is any reflexive, transitive relation. -/
+section Ideals
+variable {P : Type} (le : P → P → Prop)
+def Ideal (A : P → Prop) : Prop := ∀ x y, le x y → A y → A x
+def Convex (C : P → Prop) : Prop := ∀ x y z, le x y → le y z → C x → C z → C y
+def SymmDiff (A B : P → Prop) (x : P) : Prop := (A x ∧ ¬ B x) ∨ (B x ∧ ¬ A x)
+theorem ideal_difference_convex (le_trans : ∀ x y z, le x y → le y z → le x z)
+    (A B : P → Prop) (hA : Ideal le A) (hB : Ideal le B) :
+    Convex le (SymmDiff A B) := by
+  intro x y z hxy hyz hx hz
+  have hxz : le x z := le_trans x y z hxy hyz
+  rcases hx with ⟨hAx, hnBx⟩ | ⟨hBx, hnAx⟩ <;> rcases hz with ⟨hAz, hnBz⟩ | ⟨hBz, hnAz⟩
+  · exact Or.inl ⟨hA y z hyz hAz, fun hBy => hnBx (hB x y hxy hBy)⟩
+  · exact absurd (hB x z hxz hBz) hnBx
+  · exact absurd (hA x z hxz hAz) hnAx
+  · exact Or.inr ⟨hB y z hyz hBz, fun hAy => hnAx (hA x y hxy hAy)⟩
+def Down (C : P → Prop) (x : P) : Prop := ∃ c, C c ∧ le x c
+theorem convex_is_difference (le_refl : ∀ x, le x x) (le_trans : ∀ x y z, le x y → le y z → le x z)
+    (C : P → Prop) (hC : Convex le C) :
+    Ideal le (Down le C) ∧ Ideal le (fun x => Down le C x ∧ ¬ C x) ∧
+    (∀ x, C x ↔ SymmDiff (Down le C) (fun x => Down le C x ∧ ¬ C x) x) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro x y hxy ⟨c, hc, hyc⟩; exact ⟨c, hc, le_trans x y c hxy hyc⟩
+  · intro x y hxy ⟨⟨c, hc, hyc⟩, hny⟩
+    refine ⟨⟨c, hc, le_trans x y c hxy hyc⟩, fun hx => hny ?_⟩
+    exact hC x y c hxy hyc hx hc
+  · intro x
+    constructor
+    · intro hx; exact Or.inl ⟨⟨x, hx, le_refl x⟩, fun h => h.2 hx⟩
+    · intro h
+      rcases h with ⟨_, hn⟩ | ⟨⟨_, hnc⟩, hnd⟩
+      · exact Classical.byContradiction fun hx => hn ⟨‹Down le C x›, hx⟩
+      · exact absurd ‹Down le C x› hnd
+end Ideals
+
+/-! ## 13. Garbage-free reversible execution (UnifiedDots.lean `zero_record_reversible_iff`, DICTIONARY §3.3):
+    the action of a step on record values is well defined and injective exactly when equal records stay equal
+    and unequal records stay unequal. -/
+theorem reversible_quotient_iff {X Y : Type} (W : X → Y) (δ : X → X) :
+    (∃ f : Y → Y, (∀ x, f (W x) = W (δ x)) ∧ (∀ x y, f (W x) = f (W y) → W x = W y)) ↔
+    (∀ x y, W x = W y ↔ W (δ x) = W (δ y)) := by
+  constructor
+  · intro ⟨f, hf, hinj⟩ x y
+    constructor
+    · intro h; rw [← hf x, ← hf y, h]
+    · intro h; exact hinj x y (by rw [hf x, hf y, h])
+  · intro h
+    haveI := Classical.propDecidable
+    refine ⟨fun w => if hw : ∃ x, W x = w then W (δ (Classical.choose hw)) else w, ?_, ?_⟩
+    · intro x
+      have hw : ∃ x', W x' = W x := ⟨x, rfl⟩
+      dsimp only
+      rw [dif_pos hw]
+      exact (h _ _).mp (Classical.choose_spec hw)
+    · intro x y e
+      have hx : ∃ x', W x' = W x := ⟨x, rfl⟩
+      have hy : ∃ y', W y' = W y := ⟨y, rfl⟩
+      dsimp only at e
+      rw [dif_pos hx, dif_pos hy] at e
+      have e1 : W (Classical.choose hx) = W (Classical.choose hy) := (h _ _).mpr e
+      rw [← Classical.choose_spec hx, ← Classical.choose_spec hy, e1]
+
+/-! ## 14. compile is the coarsest sufficient record (DICTIONARY row 17, Myhill–Nerode; sibling step 10 `least_state`):
+    any record that determines all future replies and is preserved by every step refines the same-future relation,
+    and the same-future relation itself is such a record. -/
+theorem sufficient_record_refines_future {S I O R : Type} (step : S → I → S) (out : S → O) (r : S → R)
+    (hout : ∀ s s', r s = r s' → out s = out s')
+    (hstep : ∀ s s' i, r s = r s' → r (step s i) = r (step s' i)) :
+    ∀ s s', r s = r s' → future step out s = future step out s' := by
+  intro s s' h
+  funext w
+  induction w generalizing s s' with
+  | nil => exact hout s s' h
+  | cons i w ih => exact ih (step s i) (step s' i) (hstep s s' i h)
+
+/-! ## 15. Conservation for inquiry (obl-final-20261220/Conservation.md): with a deterministic policy that chooses
+    each request from the transcript so far, and a left inverse for every request, the transcript and the final state
+    together determine the starting state. -/
+section Conservation
+variable {P Rq A : Type} (π : List (Rq × A) → Rq) (ans : P → Rq → A) (act : P → Rq → P)
+def run : Nat → List (Rq × A) → P → List (Rq × A) × P
+  | 0, h, p => (h, p)
+  | n + 1, h, p => run n (h ++ [(π h, ans p (π h))]) (act p (π h))
+theorem run_prefix : ∀ (n : Nat) (h : List (Rq × A)) (p : P), ∃ t, (run π ans act n h p).1 = h ++ t := by
+  intro n
+  induction n with
+  | zero => intro h p; exact ⟨[], by simp [run]⟩
+  | succ n ih =>
+    intro h p
+    obtain ⟨t, ht⟩ := ih (h ++ [(π h, ans p (π h))]) (act p (π h))
+    exact ⟨(π h, ans p (π h)) :: t, by simp [run, ht]⟩
+theorem conservation (inv : Rq → P → P) (hinv : ∀ p r, inv r (act p r) = p) :
+    ∀ (n : Nat) (h : List (Rq × A)) (p q : P), run π ans act n h p = run π ans act n h q → p = q := by
+  intro n
+  induction n with
+  | zero => intro h p q e; simpa [run] using congrArg Prod.snd e
+  | succ n ih =>
+    intro h p q e
+    obtain ⟨t1, ht1⟩ := run_prefix π ans act n (h ++ [(π h, ans p (π h))]) (act p (π h))
+    obtain ⟨t2, ht2⟩ := run_prefix π ans act n (h ++ [(π h, ans q (π h))]) (act q (π h))
+    have e1 : (run π ans act n (h ++ [(π h, ans p (π h))]) (act p (π h))).1 =
+              (run π ans act n (h ++ [(π h, ans q (π h))]) (act q (π h))).1 := by
+      simpa [run] using congrArg Prod.fst e
+    rw [ht1, ht2] at e1
+    simp only [List.append_assoc, List.singleton_append] at e1
+    have e3 := List.append_cancel_left e1
+    have ea : ans p (π h) = ans q (π h) := by
+      injection e3 with e4 _
+      injection e4
+    have e2 : run π ans act n (h ++ [(π h, ans p (π h))]) (act p (π h)) =
+              run π ans act n (h ++ [(π h, ans p (π h))]) (act q (π h)) := by
+      have := e; simp only [run] at this; rw [ea] at this ⊢; exact this
+    have := ih _ _ _ e2
+    rw [← hinv p (π h), ← hinv q (π h), this]
+end Conservation
+
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -311,3 +429,8 @@ end ObeliskChain
 #print axioms ObeliskChain.perp_perp_iff_covers
 #print axioms ObeliskChain.Comparison.resid_silent
 #print axioms ObeliskChain.Comparison.four_name_identity
+#print axioms ObeliskChain.ideal_difference_convex
+#print axioms ObeliskChain.convex_is_difference
+#print axioms ObeliskChain.reversible_quotient_iff
+#print axioms ObeliskChain.sufficient_record_refines_future
+#print axioms ObeliskChain.conservation
