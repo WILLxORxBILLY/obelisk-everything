@@ -8,8 +8,9 @@ Agent-written, 2026-12-24. One record per folder. Six readers in this session wr
 - *Flags* repeats what the folder says about its own limits or about earlier errors, or notes a contradiction.
 
 **Checks.**
-- 453 of 464 quotes match their file exactly, after spaces are collapsed and bold marks removed. Every one of those starts on the stated line or within three lines after it.
-- The other 11 are in PDF or Word files. The readers checked those against extracted text; I did not recheck them.
+- All 464 quotes match their named file, after spaces are collapsed and bold marks removed (`checks/study_index_check.py`, log `checks/study_index_check.log`, Dec 25).
+  - 453 are in text files. 450 of these name a line, and each starts on it or within three lines after; 3 name no line.
+  - 11 are in PDF or Word files, read with `pdftotext` or from the Word file's `document.xml`.
 - Nothing here was rerun. A status word such as "proved" or "Lean-checked" is the folder's own claim.
 
 **Not authoritative, and duplicates.** Folders named NOT-AUTHORITATIVE and folders ending in " 2" (copies) were left out. Byte-identical duplicates found by the readers are noted in their flags.

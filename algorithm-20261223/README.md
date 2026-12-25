@@ -28,6 +28,7 @@ Every check is my own code, written from the source's stated rules. None runs co
 | `obl_eval2.py`, `obl_eval2_control.py` | `.log` | The full evaluator: 15 words from `DICTIONARY.md`, 38,066 judgments, 38,065 hold. The one exception is a deliberate negative control. The control flips every judgment to show the evaluator can fail. |
 | `lean/Chain.lean` | `lean/Chain.log` | My own Lean proofs (Lean 4.15.0, core only) of the spine: the test, the repair criterion, force, memory from composition, fusion forcing XOR, the quarter turn, the turn algebra, the witness flip and the release theorem (section 1.19). |
 | `lean_audit.py` | `lean_audit.log` | A read-only scan of the collection's 4,420 Lean files for `sorry`, `admit`, axioms and `native_decide`. |
+| `study_index_check.py` | `study_index_check.log` | Checks all 464 quotes in `STUDY-INDEX.md` against their named file and line, PDFs and Word files included. |
 | `quote_check.py` | `quote_check.log`, `quote_check_full.log` (with `--full`) | Looks up every quotation in `ALGORITHM.md` in the collection. |
 | `standing_defs.py` | none | Shared definitions for the `standing-3e80` checks. |
 | `standing_walk_search.py`, `standing_walk296_search.py`, `standing_walk270.txt` | none | The searches for the recurring walks, and the 270-step walk the first one found. |
