@@ -700,6 +700,79 @@ theorem transfer_theorem {B : Type} (hs : ∀ a b, adj a b → adj b a) (root : 
     exact (cycle_parity hs _ (fun a b => Bool.xor_comm _ _) root conn).mpr ⟨r, fun _ _ _ => rfl⟩
 end CycleParity
 
+/-! ## 20. The Moving Reference threshold (3-studies/memory-and-records/exchange-visibility/mutual-reference/Results.md,
+    lines 5 and 75): two clean arrays share an observation under at most t unknown substitutions exactly when they
+    differ on at most 2t positions; so a correct decoder that changes the anchor needs a step of at least 2t+1.
+    Registers take values in any type with decidable equality. -/
+section MovingReference
+variable {α : Type} [DecidableEq α]
+def hd : List α → List α → Nat
+  | a :: xs, b :: ys => (if a = b then 0 else 1) + hd xs ys
+  | _, _ => 0
+theorem hd_symm : ∀ xs ys : List α, hd xs ys = hd ys xs
+  | [], [] => rfl
+  | [], _ :: _ => rfl
+  | _ :: _, [] => rfl
+  | a :: xs, b :: ys => by
+    simp only [hd, hd_symm xs ys]
+    by_cases h : a = b
+    · subst h; rfl
+    · rw [if_neg h, if_neg (fun e => h e.symm)]
+theorem hd_triangle : ∀ xs ys zs : List α, ys.length = xs.length → zs.length = xs.length →
+    hd xs ys ≤ hd xs zs + hd zs ys
+  | [], [], [], _, _ => by simp [hd]
+  | a :: xs, b :: ys, c :: zs, h1, h2 => by
+    simp only [List.length_cons, Nat.add_right_cancel_iff] at h1 h2
+    have ih := hd_triangle xs ys zs h1 h2
+    simp only [hd]
+    by_cases hab : a = b <;> by_cases hac : a = c <;> by_cases hcb : c = b <;> simp_all <;> omega
+  | [], _ :: _, _, h1, _ => by simp at h1
+  | _ :: _, [], _, h1, _ => by simp at h1
+  | [], [], _ :: _, _, h2 => by simp at h2
+  | _ :: _, _ :: _, [], _, h2 => by simp at h2
+theorem hd_midpoint : ∀ (xs ys : List α), ys.length = xs.length → ∀ i j, hd xs ys ≤ i + j →
+    ∃ zs : List α, zs.length = xs.length ∧ hd xs zs ≤ i ∧ hd zs ys ≤ j
+  | [], [], _, i, j, _ => ⟨[], rfl, by simp [hd], by simp [hd]⟩
+  | a :: xs, b :: ys, hl, i, j, h => by
+    simp only [List.length_cons, Nat.add_right_cancel_iff] at hl
+    simp only [hd] at h
+    by_cases hab : a = b
+    · subst hab
+      have h' : hd xs ys ≤ i + j := by simpa using h
+      obtain ⟨zs, hz, h1, h2⟩ := hd_midpoint xs ys hl i j h'
+      exact ⟨a :: zs, by simp [hz], by simp [hd, h1], by simp [hd, h2]⟩
+    · rw [if_neg hab] at h
+      by_cases hi : 0 < i
+      · obtain ⟨zs, hz, h1, h2⟩ := hd_midpoint xs ys hl (i - 1) j (by omega)
+        refine ⟨b :: zs, by simp [hz], ?_, ?_⟩
+        · simp only [hd, if_neg hab]; omega
+        · have e : hd (b :: zs) (b :: ys) = hd zs ys := by simp [hd]
+          rw [e]; omega
+      · obtain ⟨zs, hz, h1, h2⟩ := hd_midpoint xs ys hl 0 (j - 1) (by omega)
+        refine ⟨a :: zs, by simp [hz], ?_, ?_⟩
+        · have e : hd (a :: xs) (a :: zs) = hd xs zs := by simp [hd]
+          rw [e]; omega
+        · simp only [hd, if_neg hab]; omega
+  | [], _ :: _, hl, _, _, _ => by simp at hl
+  | _ :: _, [], hl, _, _, _ => by simp at hl
+theorem common_observation_iff (xs ys : List α) (hl : ys.length = xs.length) (t : Nat) :
+    (∃ zs : List α, zs.length = xs.length ∧ hd xs zs ≤ t ∧ hd ys zs ≤ t) ↔ hd xs ys ≤ 2 * t := by
+  constructor
+  · intro ⟨zs, hz, h1, h2⟩
+    have := hd_triangle xs ys zs hl hz
+    rw [hd_symm zs ys] at this; omega
+  · intro h
+    obtain ⟨zs, hz, h1, h2⟩ := hd_midpoint xs ys hl t t (by omega)
+    exact ⟨zs, hz, h1, by rw [hd_symm]; exact h2⟩
+theorem anchor_move_threshold {A : Type} (dec : List α → A) (anchor : List α → A) (t : Nat)
+    (correct : ∀ x z : List α, z.length = x.length → hd x z ≤ t → dec z = anchor x)
+    (x y : List α) (hl : y.length = x.length) (hne : anchor x ≠ anchor y) : 2 * t + 1 ≤ hd x y := by
+  apply Nat.lt_of_not_le
+  intro h
+  obtain ⟨z, hz, h1, h2⟩ := (common_observation_iff x y hl t).mpr h
+  exact hne ((correct x z hz h1).symm.trans (correct y z (by rw [hz, hl]) h2))
+end MovingReference
+
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -734,3 +807,5 @@ end ObeliskChain
 #print axioms ObeliskChain.derive_with_one
 #print axioms ObeliskChain.cycle_parity
 #print axioms ObeliskChain.transfer_theorem
+#print axioms ObeliskChain.common_observation_iff
+#print axioms ObeliskChain.anchor_move_threshold
