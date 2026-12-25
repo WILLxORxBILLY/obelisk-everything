@@ -782,7 +782,7 @@ Billy asked me to follow the math and logic. This section does not survey the ar
 25. **The turn is a quantum gate.** With U_a = I + i·H(a), conjugation U P U† sends the word of profile p to a multiple of the word of profile T_a(p), for every one of the 15 × 16 two-qubit pairs. So F18's profile turn is exactly the Clifford action.
 26. **Otherness is anticommutation, and the trace rule gives one half.** H(a)H(b) = −H(b)H(a) exactly when B(a,b) = 1, for all pairs. For every other pair, tr(PQ) = tr(P)/2: a test read against another test is a fair coin (steps 12 and 13). The trace rule itself is supplied.
 27. **The light cone.** det(tI + xX + yY + zZ) = t² − x² − y² − z², checked on all 2,401 integer points in [−3, 3]⁴. The pooled counts of step 9 give the real slice y = 0; the complex scalar adds y. A Hermitian 2 × 2 table is positive exactly on the future cone. Every unitary conjugation keeps the cone, so by step 19 the cone cannot tell one history from another: "The geometry will never "establish" any "dynamics"" (Q134) is step 19 applied to the cone.
-28. **The one physical bit the math leaves free.** Take two other tests, Z and X. The real lifts generate 8 elements, of which 2 square to −I (the dihedral case). The lifts by i generate 8 elements, of which 6 square to −I (the quaternion case). The two have the same projective action and differ only in the central sign. The math does not choose between them, and comparing XY with YX against a shared sign reference decides it (`3-studies/otherness/gamma-logic-01a2913b/Report.md` §5).
+28. **The one physical bit the math leaves free, unless no axis is preferred.** Corrected Dec 25 (see *The chain inside the existing Obelisk core*): with no preferred axis, the existing core's `noPreferred_forces_q8` forces the quaternion case. Take two other tests, Z and X. The real lifts generate 8 elements, of which 2 square to −I (the dihedral case). The lifts by i generate 8 elements, of which 6 square to −I (the quaternion case). The two have the same projective action and differ only in the central sign. The math does not choose between them, and comparing XY with YX against a shared sign reference decides it (`3-studies/otherness/gamma-logic-01a2913b/Report.md` §5).
 
 **What steps 22 to 28 add.** The dynamics is forced as a group and free as a word. Physics enters through four supplied items, and nowhere else: a complex scalar (which turns the cone's real slice into the light cone and makes the central sign a quaternion choice), the trace rule (which turns the half law into probability one half), a generator with a time (which turns a word into an evolution), and a shared sign reference (which makes the central sign observable). Everything else in this physics is the one comparison B: anticommutation, the Clifford action, conservation of charge, the cone.
 
@@ -894,6 +894,24 @@ Files 01, 03, 04, 24 and 31 use `compare` and `turn` through my stand-in `obelis
 
 The first seven use only `propext` and `Quot.sound`, with no `Classical.choice`, matching the dictionary's own standard. `sign_antisymmetry` also uses `Classical.choice`, which comes from automation. So the core of the chain is now proved about the language's definitions, not about my encodings.
 
+**The chain inside the existing Obelisk core** (Dec 25; `checks/ExistingBridge.lean`, `checks/build_v6core.sh`). Billy asked me to follow the theorems and proofs that existed before me. The existing core is `2-core-and-proofs/20261222-repo-obelisk-v6/core`: 955 files, Lean core only. I built it, from a copy outside the repo, with its declared toolchain, Lean 4.36.0. **It builds in full: 1,914 jobs, 0 errors.** Its 7,464 guard entries pin each declaration's exact statement and axioms with `#guard_msgs`, so a clean build means every one checks exactly as recorded. The source has no `sorry`, no `axiom` of its own, no `native_decide` and no `implemented_by`. The axioms used are only `propext`, `Classical.choice` and `Quot.sound`, and 729 declarations use none.
+- **The chain's objects are the core's objects.** Proved in `ExistingBridge.lean`: fusion is the core's `fuse`, which is XOR of rails. The two dualities are its `d1` (swap) and `d2` (complement after swap). The chain's crossing (2x − y mod 4, x) is its `Bq`. The chain's derived rule F(x, y) = x ⊕ s(x ⊕ y), in rails, is its `sq4`.
+- **Core theorems that already prove chain steps:**
+  - step 10: `Obelisk.recovery_iff_constant_on_fibres`;
+  - steps 3 and 44, in chart form: `FourStates.B_braid`;
+  - step 5, order 4: `FourStates.B_order`;
+  - step 1: `FourStates.dualities_match` and `otherness_eq_chiB`;
+  - step 38: `FourStates.holonomy_gauge_invariant`;
+  - steps 4 and 5: `signed_turn_classified`;
+  - steps 9 and 15: `ChartForced.chart_forced`;
+  - steps 7 and 8: `DictionaryForced.dictionary_forced`;
+  - step 41: `OneBitHarmonic.one_bit_harmonic`.
+- **The core already settles three open points, under its stated assumptions.** It starts from two invertible linear swaps on a 2D span (`DistinctionFrame`):
+  - **The signed lift is forced to anticommute** (`arbitrary_lifts_anticommute`). This closes dimension 2's open item, *that bare comparison forces the signed lift*, given the frame.
+  - **C4: the cone is derived.** `constitutive_four_det` gives 4·det = (1 − h)² − (x² + z²). `constitutive_primitives_emerge` recovers the primitives' apex, interior, lateral interface, exterior site, cone and cells, by the doc comment's description "without assuming `r = 1 - h`". This agrees with chain step 9.
+  - **Step 28's central sign is forced by "no preferred axis".** `noPreferred_forces_q8`: a quadratic refinement of the comparison with no preferred element is exactly the cone refinement, the quaternion one. So the sign is free only if a preferred axis is allowed (the dihedral case has one). I correct step 28 and the list of supplied items accordingly: what physics supplies there is the condition "no preferred axis", or equivalently the complex scalar.
+- **The firing gap, already in the core.** `FourStates.no_equivariant_merge`: no symmetric merge commutes with both dualities. It has the same shape as steps 46 to 48, a law that respects the symmetries and cannot choose.
+
 **Where the chain ends.** Every dimension of the framework has now been forced through the one comparison B and its one test (steps 1 to 50, 23 Lean files, all exit 0; every step that has a size parameter is proved for every size). Each is the test read at a different level: algebra, logic, memory, geometry, entropy, orthogonality, symmetry, composition, cost, dynamics, physics, language, identity, communication, conservation, gauge, generation, probability and time. The supplied items, collected:
 - the first other pair;
 - the constant, where the parity of the comparison graph fails (step 2);
@@ -903,7 +921,7 @@ The first seven use only `propext` and `Quot.sound`, with no `Classical.choice`,
 - the criterion that selects among allowed actions (step 11);
 - the weights between the forced points (step 41);
 - the real completion (step 9);
-- for physics, a complex scalar, the trace rule, a generator with a time, and a shared sign reference (step 28).
+- for physics: the trace rule, a generator with a time, and either a shared sign reference or the condition that no axis is preferred, which forces the quaternion sign (step 28, corrected by the existing core's `noPreferred_forces_q8`).
 
 Everything else is forced.
 

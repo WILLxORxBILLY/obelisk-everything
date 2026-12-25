@@ -12,7 +12,10 @@ mkdir -p "$WORK" && cd "$WORK"
 # 1. Lean 4.15.0
 if [ ! -x lean-4.15.0-linux/bin/lean ]; then
   curl -fL -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.15.0/lean-4.15.0-linux.tar.zst
-  tar --use-compress-program=unzstd -xf lean.tar.zst && rm lean.tar.zst
+  if command -v zstd >/dev/null; then zstd -dq lean.tar.zst -o lean.tar
+  else python3 -c "import zstandard" 2>/dev/null || pip install -q zstandard
+       python3 -c "import zstandard; zstandard.ZstdDecompressor().copy_stream(open('lean.tar.zst','rb'), open('lean.tar','wb'))"; fi
+  tar xf lean.tar && rm lean.tar lean.tar.zst
 fi
 export PATH="$WORK/lean-4.15.0-linux/bin:$PATH"
 

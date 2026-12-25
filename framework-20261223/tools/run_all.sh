@@ -32,6 +32,13 @@ out=$("$FW/checks/build_obl_bridge.sh" "$ML" 2>&1); rc=$?
 echo "$out" | grep -q "error\|sorryAx" && rc=1
 report "checks/OblBridge.lean (via build_obl_bridge.sh)" $rc "error or sorry"
 
+# 3b. the existing Obelisk core (v6, Lean 4.36.0) and the bridge to it; slow (about 25 minutes)
+if [ "${SKIP_V6CORE:-0}" != 1 ]; then
+  out=$("$FW/checks/build_v6core.sh" "$WORK" 2>&1); rc=$?
+  echo "$out" | grep -qE "error:|error\(" && rc=1
+  report "existing v6 core build + checks/ExistingBridge.lean" $rc "see build_v6core.sh"
+fi
+
 # 4. .obl files, decided by obelisk-lang (all judgments must be satisfied)
 for f in "$FW"/checks/obl/*.obl "$FW"/chain-obl/*.obl; do
   "$OBL" run "$f" > /tmp/obl_out.json 2> /tmp/obl_err.txt; rc=$?

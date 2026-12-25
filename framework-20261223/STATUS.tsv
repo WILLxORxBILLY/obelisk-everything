@@ -3,12 +3,12 @@ step	claim	check	kind	in_obl
 2	Constant 1 in span of K_n rows iff n even	AllSizes.lean (constant_in_Kn); checks/obl/02a,02b	all sizes	partly (the language takes 1 as given)
 3	Crossing law T_a T_q T_a = T_{T_a q}	AllSizes.lean (crossing_law); OblBridge.lean (crossing_law); chain-obl/03	all sizes (on .obl dictionary)	yes
 4	Turn form forced, firing bit free	Classify.lean (turn_classification); Chain.lean; OblBridge.lean (turn_involution); chain-obl/04	all sizes, finite dimension	form yes; uniqueness outside
-5	Only active undoable rule is 2x-y mod 4	Gamma.lean	finite	outside
+5	Only active undoable rule is 2x-y mod 4	Gamma.lean; ExistingBridge.lean (chainF_is_core_crossing, Bq_is_chain_crossing); existing core B_braid, B_order	finite	outside
 6	Charge is otherness on the rails	Chain.lean; chain-obl/01	finite	yes
 7	Force answers are the four subsets of {0,1} (two readings)	Chain.lean; chain-obl/07	finite	yes
-8	Sign from two replies: SD=NDS, XZ=-ZX	Gamma.lean; Cone.lean; OblBridge.lean (sign_antisymmetry); chain-obl/08	all sizes (on .obl dictionary) + finite	yes
-9	Cone from pooled counts	AllSizes.lean (cone_identity, cone_nonneg); Cone.lean	all sizes	outside
-10	Memory is the recovery test	Core.lean (recover_iff); ForceDictionary evalCovers_sound_complete; chain-obl/10_30	all sizes (in .obl dictionary)	yes
+8	Sign from two replies: SD=NDS, XZ=-ZX	Gamma.lean; Cone.lean; OblBridge.lean (sign_antisymmetry); existing core arbitrary_lifts_anticommute; chain-obl/08	all sizes (on .obl dictionary) + finite	yes
+9	Cone from pooled counts	AllSizes.lean (cone_identity, cone_nonneg); Cone.lean; existing core constitutive_four_det, constitutive_primitives_emerge	all sizes	outside
+10	Memory is the recovery test	Core.lean (recover_iff); ForceDictionary evalCovers_sound_complete; existing core recovery_iff_constant_on_fibres; chain-obl/10_30	all sizes (in .obl dictionary)	yes
 11	Receiver: 29 classes, 32 policies, mod-4 phase	Wiring.lean; Cycle.lean	finite, one object	outside
 12	Otherness = orthogonality = half law	AllSizes.lean (half_law); Geometry.lean	all sizes	outside
 13	Orthogonality = maximal entropy	AllSizes.lean (delta_eq); Geometry.lean	all sizes	outside
@@ -26,7 +26,7 @@ step	claim	check	kind	in_obl
 25	Turn = Clifford gate	Physics.lean	finite	outside
 26	Otherness = anticommutation; trace rule gives 1/2	Physics.lean; OblBridge.lean (sign_antisymmetry); chain-obl/08	all sizes (signs) + finite	signs yes
 27	Light cone det = t^2-x^2-y^2-z^2	Physics.lean	finite	outside
-28	Free central sign: dihedral vs quaternion	Physics.lean; chain-obl/08	finite	yes
+28	Central sign: free with a preferred axis, quaternion forced without one	Physics.lean; existing core noPreferred_forces_q8; chain-obl/08	finite	yes
 29	Grammar complete up to the constant	LangId.lean; chain-obl/21	finite	partly
 30	Meaning = derivation (F17)	AllSizes2.lean (meaning_is_derivation); ForceDictionary deriveFormula_sound_complete; chain-obl/10_30	all sizes (in .obl dictionary)	yes
 31	Identity = recovery of the name	LangId.lean; chain-obl/31	finite	yes
@@ -36,7 +36,7 @@ step	claim	check	kind	in_obl
 35	Communication: joint records force XOR	CommGauge.lean; chain-obl/35_38	finite	yes
 36	Least one-way message = distinct rows	CommGauge.lean	finite	partly
 37	Conservation = injectivity + transcript (largest fibre)	AllSizes2.lean (transcript_lower, transcript_exists); chain-obl/35_38	all sizes	yes (instance)
-38	Gauge class = Wilson loops; 2^(E-V+1) classes	AllSizes2.lean (gauge_iff_loops); GaugeCount.lean; chain-obl/35_38	all sizes	loops yes; count outside
+38	Gauge class = Wilson loops; 2^(E-V+1) classes	AllSizes2.lean (gauge_iff_loops); GaugeCount.lean; existing core holonomy_gauge_invariant; chain-obl/35_38	all sizes	loops yes; count outside
 39	Crossing sign is a cocycle with antisymmetric part B	AllSizes.lean (cocycle); OblBridge.lean (mul_assoc); chain-obl/08	all sizes (on .obl dictionary)	yes
 40	Reversible cost = growth of histories (log2 phi)	GenProbTime.lean	finite, one object	outside
 41	Probability forced only at forced points	GenProbTime.lean	finite	outside

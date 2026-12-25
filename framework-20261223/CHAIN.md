@@ -50,7 +50,7 @@ Agent-written, 2026-12-24. This is the short form of the chain in `FRAMEWORK.md`
 25. **The turn is a quantum gate.** U = I + iH(a) acts on Pauli words as T_a. [finite, all two-qubit words: `Physics.lean`]
 26. **Otherness is anticommutation.** Under the trace rule, other tests give ½. [finite: `Physics.lean`]
 27. **The light cone.** det(tI + xX + yY + zZ) = t² − x² − y² − z². [finite: `Physics.lean`]
-28. **The one free physical bit.** The real lifts give the dihedral group; the lifts by i give the quaternion group. A shared sign reference decides between them. [finite: `Physics.lean`]
+28. **The central sign.** The real lifts give the dihedral group, which has a preferred axis; the lifts by i give the quaternion group. With no preferred axis the quaternion case is forced (existing core: `noPreferred_forces_q8`); otherwise a shared sign reference decides. [finite: `Physics.lean`; existing core]
 
 ## 5. Language and identity
 
@@ -116,6 +116,25 @@ The core steps are written as `.obl` judgments, using only the 32 dictionary wor
 - two words' signs in opposite orders differ exactly when they are other.
 
 The dictionary's own `evalCovers_sound_complete` and `deriveFormula_sound_complete` give steps 10 and 30. [all sizes: `OblBridge.lean`, rebuilt from the collection file by `build_obl_bridge.sh`]
+
+## The chain inside the existing Obelisk core
+
+The existing core (`2-core-and-proofs/20261222-repo-obelisk-v6/core`, Lean 4.36.0, Lean core only) **builds in full: 1,914 jobs, 0 errors, 7,464 guarded declarations with pinned statements and axioms, no `sorry`, no axioms of its own.** In `ExistingBridge.lean` the chain's fusion, dualities, crossing and derived rule are proved equal to the core's `fuse`, `d1`, `d2`, `Bq` and `sq4`.
+
+The core already proves these chain steps:
+- step 10: `recovery_iff_constant_on_fibres`;
+- steps 3, 44 and 5: `B_braid` and `B_order`;
+- step 38: `holonomy_gauge_invariant`;
+- steps 9 and 15: `chart_forced`;
+- steps 7 and 8: `dictionary_forced`;
+- step 41: `one_bit_harmonic`.
+
+It also settles three points, from two linear swaps (`DistinctionFrame`):
+- the signed lift is forced to anticommute (`arbitrary_lifts_anticommute`);
+- C4, the cone is derived (`constitutive_four_det`, `constitutive_primitives_emerge`);
+- with no preferred axis, the central sign of step 28 is forced to the quaternion case (`noPreferred_forces_q8`). **This corrects step 28.**
+
+Its `no_equivariant_merge`, no symmetric merge commutes with both dualities, has the shape of the firing-gap obstruction (steps 46–48). [`checks/build_v6core.sh`, `checks/ExistingBridge.lean`]
 
 ## What is supplied, and only this
 
