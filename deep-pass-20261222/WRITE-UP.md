@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 42, 2026-12-24. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 43, 2026-12-25. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
 0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28, 02:52 and 03:49 UTC and ten more from 18:19 to 21:15 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 21, 00:40 to about 13:49 UTC (9:40 PM to 10:49 AM phone time). They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
@@ -235,6 +235,10 @@ The register's rule is "A deterministic choice respecting relabeling must be fix
 My reading: existence counts derivations and action counts meanings, which is F13's split (Q276). A trace taking part is still Billy's decision: "A derived profile is not self-admitting" (Q322). Details: `open-questions/SYMMETRY-PREMISE.md`.
 
 **Grounded: the premise is a theorem of the grammar.** Billy adopted "no priority in the bare frame" on the condition that it be grounded in the framework and .obl. It is. The grammar has "no names, literals, constants or binders" (Q323), and its leaves are named by anchors (Q324). So a law about the pair (u, v) that singles out nothing else has only four leaves: u against u, u against v, v against u, v against v. Self-silence and symmetry reduce them to 0 and the comparison itself. `other` and `change` (Q326, Q327) give back only those two. So the bare laws are "nothing" and "every positive comparison". With the constant 1 supplied (Q325, Q328), every silent pair and everything are added. F2 read as witnessed leaves only laws that perform every positive comparison (checked, `tools/bare_law_check.py`). A priority needs a third anchor, and in .obl ordering and singling out live in a `case` or `model` scope (Q329, Q330), which F12 calls a formulation. Under reading I the steps then never stop.
+
+## The weights the bare process gives itself (Dec 25)
+
+The bare process (every positive comparison performed; each leaves a new item with profile u + v, Q313) gives every nonzero meaning the same number of items after every round: 1, 9, 649, 3,369,609 at N = 16, by c(r+1) = c(r) + (N/2)(c(r)² − c(r−1)²). Items with one meaning swap freely, and the turns move any meaning to any other. So the symmetries carry any item to any other, and the no-priority rule (Q316) leaves equal weight per item as the only allowed weight (checked, `tools/measure_check.py`). The measure earlier sections had to supply is here what the rule leaves. A single reading is then 1 on a share (N/2)/(N − 1): 8/15 at N = 16, not 1/2, because the zero meaning is never produced. My reading: otherness leans ahead of sameness by exactly the share "nothing" would have had. With the constant 1 supplied, silent comparisons produce zero-meaning items, and they take over (99.99% by round 4 at N = 16). Details: `open-questions/MEASURE-FROM-THE-PROCESS.md`.
 
 ## The "supplied" items, searched (Dec 24)
 
@@ -616,6 +620,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
+
+**Version 43.** Adds the weights the bare process gives itself: equal weight per item is the only symmetric weight; a single reading is (N/2)/(N-1), not 1/2, because nothing is never produced; with the constant 1, zero takes over.
 
 **Version 42.** Grounds the symmetry premise in the grammar: with no anchor beyond the pair, the only laws are nothing and every positive comparison; F2 read as witnessed leaves every positive comparison. Billy adopted it on that condition (Q323 to Q330).
 
