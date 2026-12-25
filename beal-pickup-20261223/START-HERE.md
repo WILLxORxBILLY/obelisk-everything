@@ -76,13 +76,16 @@ then went down to the primitives of the theory. Three files carry the content:
 1. Done on 2026-12-25: 14g proved for every space (14h); the 23 December syntheses copied
    into `5-conversations/20261223-drive-recovery-syntheses/` at Billy's word, quotes checked.
 2. Done on 2026-12-25: the grammar step and no priority (14i) and no last step (14j) in Lean.
-   The readings theorem of 8d in Lean for every binary reading (14l). Next in the same line:
-   the orders of the 21 word types in Lean (`rooted/Orders.obl` has them in .obl), which
-   finishes "three turns, connected actors" there too.
-3. **Write sections 10 (claim 1) and 11 (the stopped-world test) as native .obl.** They are
+   The readings theorem of 8d in Lean for every binary reading (14l), and which word types
+   realize it (14n). Corrected the same day: no priority and no last step rest on P1 and P2
+   (14m).
+3. **The open choice (Billy's):** selection that reads the present state (no last step follows)
+   or selection that reads history (a stop is consistent). Earlier theorems use both. My
+   assessment: the frame does not decide it. Until he decides, the work keeps both apart.
+4. **Write sections 10 (claim 1) and 11 (the stopped-world test) as native .obl.** They are
    the two spine pieces still checked only in Python.
-4. **Join with the deep pass on `claude/modest-ramanujan-xt1cwm`.** It holds WHY-A-STEP and
+5. **Join with the deep pass on `claude/modest-ramanujan-xt1cwm`.** It holds WHY-A-STEP and
    SYMMETRY-PREMISE, and this folder builds on both.
-5. **The measure question.** Section 13 shows what is forced without a measure. Whether a
+6. **The measure question.** Section 13 shows what is forced without a measure. Whether a
    weight on the invariant set can be forced at all (the register says probability "demands
    richer data") is open.

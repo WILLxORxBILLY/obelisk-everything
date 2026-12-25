@@ -1485,6 +1485,26 @@ makes a trace a query.
 The Lean statements are unchanged and correct. What changes is how they are described: their
 hypotheses include P1 and P2.
 
+### 14n. Which turns make the quarter turn, in Lean (`lean/Orders.lean`)
+
+Section 8's word-type theorem is now checked in Lean by kernel evaluation over all 64 profiles of
+GF(2)^6 and all 64 readings. The 21 representative words are the same as in
+`rooted/Orders.obl`.
+- **`orders`:** each word's order, proved as the identity on every profile with no smaller
+  period. The four types with three independent, connected actors have order 4. The others have
+  order 1, 2, 3 or 6.
+- **`no_law`:** for the 17 other types, no start and no reading give a sequence that obeys the
+  quarter-turn law of 14l.
+- **`law_made`:** each of the four connected types gives a start and a reading that obey it.
+
+**Joined with 14l** (any reading that meets the two force conditions obeys the law): a word of at
+most three turns can produce such a reading exactly when its three actors are independent and
+connected. One or two turns never can. This is section 8's "three turns, connected actors", now
+proved on GF(2)^6.
+
+Still in prose: that the 21 types stand for every word of at most three turns in every dimension
+(Witt's theorem and section 8's span argument).
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?

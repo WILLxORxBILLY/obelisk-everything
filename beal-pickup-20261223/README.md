@@ -14,6 +14,7 @@ with supplements in `05-`, `08-`, `09-`, `10-sprint30*` of the same zip and `11-
 - `turn_from_grammar.py`: the turn as the one law the closed grammar allows (section 14e).
 - `turn_derived.py`: F18 derived from no new witness, kept comparisons and symmetry (section 14a).
 - `b05_invariant_set.py`: B05 without a measure (section 13).
+- `lean/Orders.lean`: orders of the 21 word types and which make the quarter turn (section 14n).
 - `lean/QuarterTurn.lean`: the quarter-turn law for every binary reading (section 14l).
 - `lean/Readings.lean`: the readings theorem of 8d, checked for periods up to 12 (section 14k).
 - `lean/PairLaw.lean`: the grammar step, no priority, and the turn assembled (section 14i).
