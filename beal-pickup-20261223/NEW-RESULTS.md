@@ -1215,6 +1215,34 @@ grammar does the work, as in 11b.
 Not on F7 as an input, and not on symmetry as an outside premise. Proved here for N up to 64
 by enumeration, not for every dimension.
 
+### 14g. Kept comparisons follow from "erase nothing" (`update_no_erasure.py`)
+
+14f assumed that the update keeps every positive comparison. That premise can be replaced by
+two register items:
+
+- **erase nothing:** the update merges no two profiles. This is F15 with the whole profile as
+  the required target, and invariant 5 of the foundations ("Never erase a distinction required
+  by the declared target");
+- **neither stays neither** (F6).
+
+**Checked at N = 4, 16 and 64** over the same 16 grammar-built updates:
+- Exactly four are one-to-one: the identity, the turn, x + q, and x + q when q and x are
+  silent.
+- The last two send neither to q, which creates a witness for the zero profile. F6 removes
+  them.
+- The two left, the identity and the turn, both keep every positive comparison. So kept
+  comparisons come out; they are not put in.
+
+**So F18 rests on:**
+- F2 read as witnessed;
+- the closed grammar with anchored leaves and comparisons on profiles (D3, F3, F8);
+- erase nothing (F15, invariant 5);
+- neither stays neither (F6).
+
+All four are register items. F2's witness then picks the turn over the identity. Comparison
+preservation (F18's own law, `B(T_a x, T_a y) = B(x, y)`) is then a consequence. Proved for
+N up to 64 by enumeration, not for every dimension.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?

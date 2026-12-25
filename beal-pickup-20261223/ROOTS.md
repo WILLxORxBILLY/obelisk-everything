@@ -44,8 +44,8 @@ no priority (14e, `turn_from_grammar.py`; Billy adopted no priority in the bare 
 `update_from_grammar.py`, N = 4, 16, 64). So everything below that uses `turn` rests on:
 - F2 (as witnessed);
 - F3, D3 and F8;
-- kept positive comparisons;
-- F6, on a single charge plane only.
+- erase nothing (F15, invariant 5), from which kept comparisons follow (14g);
+- F6.
 
 ## Rooted natively: written in .obl from ports, compare, other and turn
 
