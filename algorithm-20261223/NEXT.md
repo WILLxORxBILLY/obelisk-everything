@@ -8,8 +8,8 @@ Agent-written, 2026-12-25. A list of what would advance the work from here. Sect
    - the four names;
    - "Undetermined";
    - minimum repair;
-   - least collision;
-   - the constant 1;
+   - least collision (the math is now proved in Lean, `ALGORITHM.md` 1.19 row 19: the two orders give (0,3) and (1,2) on the same rows; only the choice of order is left);
+   - the constant 1 (proved, 1.19 row 21: it changes a verdict only on covered targets that answer 1 on the all-zero record; only the rule "is 1 given?" is left);
    - "four questions";
    - the step lists;
    - `model`;
@@ -72,8 +72,14 @@ When files arrive, rerun `checks/run_all.py` and `checks/obl_eval2.py` over the 
    - `gravity-signed-queries`;
    - `grounding-29199`, once its circuit (`generate-29199/Regrow.obl`) is read.
 2. **A semantics document.** Write the evaluator's rules as a plain semantics of the 15 words, with each choice marked against `DICTIONARY.md`, for Billy to rule on.
-3. **Fold in new material** as it arrives. Index new folders the way `STUDY-INDEX.md` was built, and extend the replays.
-4. **After any edit** to `ALGORITHM.md`, run `checks/quote_check.py`. After any change to a check, run `checks/run_all.py` and update the saved log only if the change is intended.
+3. **More general proofs in Lean** (`checks/lean/Chain.lean`, Lean 4.15 core, no Mathlib). Still open:
+   - the Junction Theorem (`state_exists_iff_active_two_ends`), over any commutative ring;
+   - the transfer theorem (section 1.14);
+   - `cancel` as even, nonempty column-sum-zero sets;
+   - the encode budget J_w.
+   Each new theorem goes into the table in `ALGORITHM.md` 1.19, and `Chain.log` is refreshed.
+4. **Fold in new material** as it arrives. Index new folders the way `STUDY-INDEX.md` was built, and extend the replays.
+5. **After any edit** to `ALGORITHM.md`, run `checks/quote_check.py`. After any change to a check, run `checks/run_all.py` and update the saved log only if the change is intended.
 
 ## 5. How to resume in a new session
 

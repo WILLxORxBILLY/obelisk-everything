@@ -522,6 +522,120 @@ theorem fold_inv : ∀ n, Inv W w q n (fold W w q n) := by
         exact ⟨by omega, by omega, h3, h4, h5, h6, h7, h8⟩
 end ForceFold
 
+/-! ## 18. Contradiction 5, the constant 1, settled by proof. Formulas built from reads, `other` (XOR), `change` (AND)
+    and 0 derive exactly the targets that answer 0 on the all-zero record. With 1 also available, every covered
+    target is derived (the record's `deriveFormula_sound_complete`, whose `Formula` has `bit : Bool`). -/
+inductive CF (k : Nat) where
+  | zero : CF k
+  | read : Fin k → CF k
+  | other : CF k → CF k → CF k
+  | change : CF k → CF k → CF k
+namespace CF
+def eval {k : Nat} : CF k → (Fin k → Bool) → Bool
+  | zero, _ => false
+  | read i, ρ => ρ i
+  | other a b, ρ => xor (eval a ρ) (eval b ρ)
+  | change a b, ρ => eval a ρ && eval b ρ
+theorem eval_zero {k : Nat} : ∀ f : CF k, f.eval (fun _ => false) = false
+  | zero => rfl
+  | read _ => rfl
+  | other a b => by simp [eval, eval_zero a, eval_zero b]
+  | change a b => by simp [eval, eval_zero a]
+def lift {k : Nat} : CF k → CF (k + 1)
+  | zero => zero
+  | read i => read i.castSucc
+  | other a b => other (lift a) (lift b)
+  | change a b => change (lift a) (lift b)
+theorem lift_eval {k : Nat} (x : Fin (k + 1) → Bool) : ∀ f : CF k, (lift f).eval x = f.eval (fun i => x i.castSucc)
+  | zero => rfl
+  | read _ => rfl
+  | other a b => by simp [lift, eval, lift_eval x a, lift_eval x b]
+  | change a b => by simp [lift, eval, lift_eval x a, lift_eval x b]
+end CF
+def ext {k : Nat} (y : Fin k → Bool) (b : Bool) : Fin (k + 1) → Bool :=
+  fun i => if h : i.val < k then y ⟨i.val, h⟩ else b
+theorem ext_restrict {k : Nat} (x : Fin (k + 1) → Bool) : ext (fun i => x i.castSucc) (x (Fin.last k)) = x := by
+  funext i
+  unfold ext
+  by_cases h : i.val < k
+  · rw [dif_pos h]; congr
+  · rw [dif_neg h]; congr; apply Fin.ext; simp; omega
+theorem ext_zero {k : Nat} : ext (fun _ : Fin k => false) false = (fun _ => false) := by
+  funext i; unfold ext; by_cases h : i.val < k <;> simp [h]
+theorem cf_complete : ∀ (k : Nat) (g : (Fin k → Bool) → Bool),
+    ∃ f : CF k, ∀ x, f.eval x = xor (g x) (g (fun _ => false)) := by
+  intro k
+  induction k with
+  | zero =>
+    intro g
+    refine ⟨CF.zero, fun x => ?_⟩
+    have : x = (fun _ => false) := funext (fun i => i.elim0)
+    rw [this]; simp [CF.eval]
+  | succ k ih =>
+    intro g
+    obtain ⟨f0, hf0⟩ := ih (fun y => g (ext y false))
+    obtain ⟨fh, hfh⟩ := ih (fun y => xor (g (ext y false)) (g (ext y true)))
+    have key : ∀ x : Fin (k + 1) → Bool, g x = xor (g (ext (fun i => x i.castSucc) false))
+        ((x (Fin.last k)) && xor (g (ext (fun i => x i.castSucc) false)) (g (ext (fun i => x i.castSucc) true))) := by
+      intro x
+      have hx := ext_restrict x
+      cases hb : x (Fin.last k)
+      · rw [hb] at hx; conv => lhs; rw [← hx]
+        simp
+      · rw [hb] at hx; conv => lhs; rw [← hx]
+        cases g (ext (fun i => x i.castSucc) false) <;> simp
+    have z : g (fun _ => false) = g (ext (fun _ => false) false) := by rw [ext_zero]
+    cases hd : xor (g (ext (fun _ => false) false)) (g (ext (fun _ => false) true)) with
+    | false =>
+      refine ⟨CF.other (CF.lift f0) (CF.change (CF.read (Fin.last k)) (CF.lift fh)), fun x => ?_⟩
+      simp only [CF.eval, CF.lift_eval, hf0, hfh]
+      rw [key x, z, hd]
+      cases x (Fin.last k) <;> cases g (ext (fun i => x i.castSucc) false) <;>
+        cases g (ext (fun i => x i.castSucc) true) <;> cases g (ext (fun _ => false) false) <;> rfl
+    | true =>
+      refine ⟨CF.other (CF.other (CF.lift f0) (CF.read (Fin.last k))) (CF.change (CF.read (Fin.last k)) (CF.lift fh)),
+        fun x => ?_⟩
+      simp only [CF.eval, CF.lift_eval, hf0, hfh]
+      rw [key x, z, hd]
+      cases x (Fin.last k) <;> cases g (ext (fun i => x i.castSucc) false) <;>
+        cases g (ext (fun i => x i.castSucc) true) <;> cases g (ext (fun _ => false) false) <;> rfl
+theorem derive_without_one {X : Type} {k : Nat} (reads : X → Fin k → Bool) (target : X → Bool) :
+    (∃ f : CF k, ∀ n, f.eval (reads n) = target n) ↔
+    ((∀ n m, reads n = reads m → target n = target m) ∧ ∀ n, reads n = (fun _ => false) → target n = false) := by
+  constructor
+  · intro ⟨f, hf⟩
+    refine ⟨fun n m e => by rw [← hf n, ← hf m, e], fun n e => by rw [← hf n, e, CF.eval_zero]⟩
+  · intro ⟨hc, hz⟩
+    haveI := Classical.propDecidable
+    let g : (Fin k → Bool) → Bool := fun ρ => if h : ∃ n, reads n = ρ then target (Classical.choose h) else false
+    have g0 : g (fun _ => false) = false := by
+      show (if h : ∃ n, reads n = (fun _ => false) then target (Classical.choose h) else false) = false
+      by_cases h : ∃ n, reads n = (fun _ => false)
+      · rw [dif_pos h]; exact hz _ (Classical.choose_spec h)
+      · rw [dif_neg h]
+    obtain ⟨f, hf⟩ := cf_complete k g
+    refine ⟨f, fun n => ?_⟩
+    rw [hf, g0]
+    have h : ∃ m, reads m = reads n := ⟨n, rfl⟩
+    show xor (if h : ∃ m, reads m = reads n then target (Classical.choose h) else false) false = target n
+    rw [dif_pos h]; simp
+    exact hc _ _ (Classical.choose_spec h)
+theorem derive_with_one {X : Type} {k : Nat} (reads : X → Fin k → Bool) (target : X → Bool) :
+    (∃ (f : CF k) (c : Bool), ∀ n, xor (f.eval (reads n)) c = target n) ↔
+    (∀ n m, reads n = reads m → target n = target m) := by
+  constructor
+  · intro ⟨f, c, hf⟩ n m e; rw [← hf n, ← hf m, e]
+  · intro hc
+    haveI := Classical.propDecidable
+    let g : (Fin k → Bool) → Bool := fun ρ => if h : ∃ n, reads n = ρ then target (Classical.choose h) else false
+    obtain ⟨f, hf⟩ := cf_complete k g
+    refine ⟨f, g (fun _ => false), fun n => ?_⟩
+    rw [hf]
+    have h : ∃ m, reads m = reads n := ⟨n, rfl⟩
+    show xor (xor (if h : ∃ m, reads m = reads n then target (Classical.choose h) else false) _) _ = target n
+    rw [dif_pos h, Bool.xor_assoc, Bool.xor_self, Bool.xor_false]
+    exact hc _ _ (Classical.choose_spec h)
+
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -551,3 +665,6 @@ end ObeliskChain
 #print axioms ObeliskChain.lex_least_is_0_3
 #print axioms ObeliskChain.arrival_least_is_1_2
 #print axioms ObeliskChain.fold_inv
+#print axioms ObeliskChain.cf_complete
+#print axioms ObeliskChain.derive_without_one
+#print axioms ObeliskChain.derive_with_one
