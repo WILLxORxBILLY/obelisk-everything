@@ -32,7 +32,7 @@ for k in (1, 2):
                     nxt[u ^ v] += cur[u] * cur[v] - prev[u] * prev[v]
         prev, cur = cur, nxt; hist.append(dict(cur))
     sizes = [sorted(set(h.values())) for h in hist]
-    check(' 1 every meaning has the same number of items after every round: %s' % [s[0] for s in sizes], all(len(s) == 1 for s in sizes))
+    check(' 1 starting with one item per nonzero meaning, every meaning has the same number of items after every round: %s' % [s[0] for s in sizes], all(len(s) == 1 for s in sizes))
     c = [s[0] for s in sizes]
     check(' 2 that number follows c(r+1) = c(r) + (N/2)(c(r)^2 - c(r-1)^2)',
           all(c[r + 1] == c[r] + (N // 2) * (c[r] ** 2 - (c[r - 1] if r else 0) ** 2) for r in range(len(c) - 1)))
@@ -82,7 +82,28 @@ for k in (1, 2):
                 nxt[(u ^ v) if B(u, v) else 0] += cur[u] * cur[v] - prev[u] * prev[v]
         prev, cur = cur, nxt
         shares.append(Fr(sum(cur[w] for w in P if B(1, w)), sum(cur.values())))
-    check(' 7 N = %d, constant 1 supplied ("everything"): the share reading 1 falls %s; the zero meaning takes over (%.4f of items)'
+    check(' 7 N = %d, constant 1 ("everything"), IF a silent comparison left a new item of profile 0 (withdrawn reading): the share falls %s; zero takes over (%.4f)'
           % (N, [round(float(s), 4) for s in shares], cur[0] / sum(cur.values())),
           all(b < a for a, b in zip(shares, shares[1:])) and cur[0] / sum(cur.values()) > 0.9)
+# 8. (added after audit) the same, with a silent comparison's trace = the turned target T_x(y) = y (the other branch's
+#    definition): no zero-meaning items, and the share does not move
+P, B = space(1)
+prev = {w: 0 for w in P}; cur = {w: (1 if w else 0) for w in P}; sh = []
+for r in range(4):
+    nxt = dict(cur)
+    for u in P:
+        for v in P:
+            nxt[(u ^ v) if B(u, v) else v] += cur[u] * cur[v] - prev[u] * prev[v]
+    prev, cur = cur, nxt; sh.append(Fr(sum(cur[w] for w in P if B(1, w)), sum(cur.values())))
+check(' 8 N = 4, constant 1, silent trace = turned target: share %s every round, zero-meaning items %d' % (sh[0], cur[0]), len(set(sh)) == 1 and cur[0] == 0)
+# 9. (added after audit) from the minimal start of F2 (items x and y only, N = 4) the counts do not even out
+nz = [1, 2, 3]; prev = {w: 0 for w in nz}; cur = {1: 1, 2: 1, 3: 0}; hist = [[1, 1, 0]]
+for r in range(4):
+    nxt = dict(cur)
+    for u in nz:
+        for v in nz:
+            if B(u, v): nxt[u ^ v] += cur[u] * cur[v] - prev[u] * prev[v]
+    prev, cur = cur, nxt; hist.append([cur[w] for w in nz])
+check(' 9 from the minimal start (x and y only) the counts stay unequal: %s, so equal weight per item is not forced there' % hist,
+      any(len(set(h)) > 1 for h in hist[1:]))
 print('ALL PASS' if ok else 'SOME FAIL')

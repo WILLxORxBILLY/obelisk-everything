@@ -37,14 +37,11 @@ orb = lambda e, G: {frozenset(s[i] for i in e) for s in G}
 check(' 1 seeing comparisons only: the stopped world is not invariant (its smallest invariant superset is all %d positive comparisons)'
       % len(pos_all), not inv(E0, G1) and set().union(*[orb(e, G1) for e in E0]) == pos_all)
 check(' 2 seeing comparisons and derivation (which trace came from which items): the stopped world is invariant', inv(E0, G2))
-# 3. a law built from queries reads items only through comparison, so it treats a trace like the base item of its profile
-law_prof = lambda i, j, sel: sel(prof(items[i]), prof(items[j]))
-c3 = True
-for sel in (lambda a, c: B(a, c), lambda a, c: int(a == 1 and c == 2), lambda a, c: int(a == 3)):
-    for i in range(3, n):
-        b = base.index(prof(items[i]))
-        c3 &= all(law_prof(i, j, sel) == law_prof(b, j, sel) for j in range(n))
-check(' 3 any law that reads items through their profiles treats each trace item exactly as the base item with its profile', c3)
+# 3. (corrected after audit: the old check compared a definition with itself) what is computed here: each trace
+#    item has exactly the comparison row of the base item with its profile, so any law that reads items only through
+#    comparisons (premise P1) cannot tell them apart
+c3 = all(Dm[i] == Dm[base.index(prof(items[i]))] for i in range(3, n))
+check(' 3 each trace item has the same comparison row as the base item with its profile (so a law that reads only comparisons treats them alike)', c3)
 # 4. an authorized priority (anchored law): perform (u, v) only when prof u = x and prof v = y. It reads profiles only,
 #    so it satisfies 3, but it singles out x and y. Run it: one comparison, one trace (profile x + y), then nothing.
 sel = lambda a, c: int(a == 1 and c == 2)
@@ -55,8 +52,9 @@ while True:
     if not todo or steps > 50: break
     for i, j in todo:
         done.add((i, j)); world.append(('t', pr(world[i]), pr(world[j]))); steps += 1
-check(' 4 with an authorized priority (perform x against y only) the run is one step and then stops; F2 read as witnessed holds',
-      steps == 1 and len(done) == 1)
+witnessed = any(B(pr(world[i]), pr(world[j])) for i, j in done)
+check(' 4 with an authorized priority (perform x against y only) the run is one step and then stops; a performed comparison has outcome 1: %s' % witnessed,
+      steps == 1 and len(done) == 1 and witnessed)
 # 5. without a priority (a law fixed by every symmetry of the comparisons) the run never stops (first rounds)
 sel = lambda a, c: B(a, c)
 world = [('b', p) for p in base]; done = set(); rounds = []

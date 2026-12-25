@@ -46,5 +46,13 @@ for k in (1, 2):
                 val = (x, m)
                 if key in hist and hist[key] != val: inj = False
                 hist[key] = val
-    check(' 7 the pair (final state, fired bit) fixes the history: before-state and whether it fired', inj)
+    check(' 7 given the actor, the pair (final state, fired bit) fixes the before-state and whether it fired', inj)
+    # 7b. (added after audit) without the actor it does not: count before-states sharing one (final state, fired bit)
+    share = {}
+    for a in P:
+        for x in P:
+            y = T(a, x); m = B(a, x)
+            share.setdefault((y, m), set()).add(x)
+    worst = max(len(v) for v in share.values())
+    check(' 7b without the actor, up to %d before-states share one (final state, fired bit), so the actor must be known too' % worst, worst > 1)
 print(('ALL PASS' if ok_all else 'SOME FAIL'))

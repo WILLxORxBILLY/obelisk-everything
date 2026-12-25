@@ -1,7 +1,7 @@
 items 9 (3 base, 6 trace); symmetries seeing comparisons only: 1296; seeing comparisons and derivation: 6
 PASS  1 seeing comparisons only: the stopped world is not invariant (its smallest invariant superset is all 27 positive comparisons)
 PASS  2 seeing comparisons and derivation (which trace came from which items): the stopped world is invariant
-PASS  3 any law that reads items through their profiles treats each trace item exactly as the base item with its profile
-PASS  4 with an authorized priority (perform x against y only) the run is one step and then stops; F2 read as witnessed holds
+PASS  3 each trace item has the same comparison row as the base item with its profile (so a law that reads only comparisons treats them alike)
+PASS  4 with an authorized priority (perform x against y only) the run is one step and then stops; a performed comparison has outcome 1: True
 PASS  5 with no priority, each round forces more comparisons than the last: [6, 48, 2112, 3134208]
 ALL PASS

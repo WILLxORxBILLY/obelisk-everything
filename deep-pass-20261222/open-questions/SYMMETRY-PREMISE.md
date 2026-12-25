@@ -8,7 +8,7 @@ Agent-written, 2026-12-24. Check: `../tools/symmetry_premise_check.py` (log besi
 
 Followed through, the premise splits into three parts. One is derived. One is a choice that the register places in a formulation. One fails without the first.
 
-## Part 1, derived: a trace is treated exactly as the item with its profile
+## Part 1, derived given P1 (see the corrected section below): a trace is treated exactly as the item with its profile
 
 - D1: "Everything else must be built from queries." (Q318). So a law of what is performed is built from queries.
 - F3: "`q_a(x) = D(a, x)`. `x` is the probe, `q_a(x)` the outcome" (Q319). A query reads its argument only through comparison.
@@ -40,34 +40,29 @@ Items are many: under reading I, derivations exist as distinct items (F13: no si
 - "Bare frame means no priority" is my reading of F12, not a register statement.
 - Exhaustive at N = 4 only. The other session's swap result covers N = 16.
 
-## Grounded in the language: the symmetry premise is a theorem of the grammar (Dec 24)
+## What the grammar gives, and what it does not (Dec 24; corrected Dec 25 after audit)
 
-Billy's condition for adopting "no priority in the bare frame": "As long as it's grounded in obelisk framework and .obl. Like follow the math and logic". Check: `../tools/bare_law_check.py` (log beside it), exhaustive at N = 4 and 16. Quotes Q323 to Q330.
+Billy's condition for adopting "no priority in the bare frame": "As long as it's grounded in obelisk framework and .obl. Like follow the math and logic". Version 42 said the condition was met and called the premise "a theorem of the grammar". An independent audit (`../audit-20261225/E.jsonl`, E-01 to E-04, E-22) showed that this overstated it. I checked the main points again. What holds:
 
-**The setting, all from the register and .obl.**
-- A law of what is performed is built from queries (D1, Q318).
-- The grammar is closed: "Syntax is closed: no names, literals, constants or binders." (Q323). The only names are anchors: "Resolves O3.4: a leaf `input` is named by its anchor `a`." (Q324). In .obl the leaf is `compare`.
-- The operations are `other`, "Pointwise disagreement `eval(φ,ρ) ⊕ eval(ψ,ρ)`; self-cancelling" (Q326), and `change`, "Nonlinear crossing `eval(φ,ρ) ∧ eval(ψ,ρ)`" (Q327).
-- Zero is always there and one is not: "This is the identity of `[·,·]` (D2) and is always constructible, unlike the constant 1." (Q325). In .obl the constant is `bit`: "Constant leaf: `eval(bit(b), ρ) = b`." (Q328).
+**The classification holds** (`../tools/bare_law_check.py`, exhaustive at N = 4 and 16):
+- A law about whether the pair (u, v) is performed, whose leaves are anchored only at u and v, has four leaves. Self-silence and symmetry reduce them to 0 and the comparison itself, and `other` and `change` give back only those two. So the only such laws are "nothing" and "every positive comparison". With the constant 1, add "every silent pair" and "everything".
+- Every one of these that performs some positive comparison performs all of them.
+- The audit also checked that adding leaves anchored at the pair's produced item u + v, at turned items, or the zero query [p,p] (F6) leaves the list unchanged.
 
-**The derivation.** A law about whether the pair (u, v) is performed, singling out nothing else, can anchor its leaves only at u and v. That gives four leaves: u against u, u against v, v against u, v against v.
-- Self-silence makes the first and last 0. Symmetry makes the middle two the same comparison.
-- `other` and `change` on {0, the comparison} give back only those two.
+**But the restriction is the premise itself, not a consequence of the grammar.**
+- F3 names a leaf by its anchor, and an anchor can be any item: "Resolves O3.4: a leaf `input` is named by its anchor `a`." (Q324). F12 puts which anchors are available, S, in the formulation (Q320, Q321). D3's "no names" (Q323) stands beside F3's anchors; it does not exclude them.
+- A third anchor allows 64 laws at N = 4 and 128 at N = 16, most of them singling the anchor out (checked). Limiting a law to anchors at u and v is exactly "single out nothing". That is the no-priority premise restated.
+- Part 1 above ("derived") rests on a premise too. It assumes the law of what is performed reads items only through their profiles. The register leaves room for the opposite. F13: "The distinction becomes operational only once 𝒜 includes interactions that consume, disclose or alter permissions (A1)." (Q288). F20: the law is "presumably `𝒜` as a function of h" (Q302), and the trace h records derivations.
+- The "bare frame" still uses parts that F12 assigns to a formulation (Q321): an execution law, R1 (which `change` needs), and finiteness. A law over all pairs (u, v) is also a two-place schema, close to the binders D3 excludes (Q323).
+- The register rule used throughout, "A deterministic choice respecting relabeling must be fixed by every symmetry of the visible situation." (Q316), is from the Blueprint, not Billy's register (D1 to D7, F1 to F22). In context it follows an accepted obligation.
+- In .obl, `bit` is a built-in word (Q328), so the constant 1 is not only "supplied" there. Linking .obl `case` and `model` to F12's formulation is my reading.
 
-So:
-- With no constant, the only laws are "perform nothing" and "perform every positive comparison". Checked.
-- With the constant 1 supplied, the only laws are nothing, every positive, every silent, and everything. Checked.
-- F2 read as witnessed excludes every law that performs no positive comparison. The ones left all perform every positive comparison. Checked.
-- Both bare laws are fixed by every turn, so they set no priority. Checked.
+**So the symmetry premise is two choices, not a theorem.**
+- P1: the law of what is performed reads meanings (profiles) only, not derivations.
+- P2: the law uses no anchor beyond the pair it decides, so no priority.
 
-**A priority needs something singled out.** Add one third anchor w, and 64 laws appear at N = 4 (128 at N = 16). All but 2 of them are moved by some turn: they single out w. Checked. In .obl, singling out has a home: `case` "Fixes canonical index order `0..N-1` for all evaluations, least witnesses, decoders, and quotients." (Q329), and `model` "Isolates carrier, port set, ordered cases, and declared laws; forbids implicit cross-model casts." (Q330). That matches F12: selection is a component of a formulation (Q320, Q321).
+Given P1 and P2, decision 1 (F2 read as witnessed) and decision 2 (reading I), the only law performs every positive comparison, and every step forces a later one.
 
-**Result.** In the bare frame (no model scope, no anchor beyond the pair, no supplied order), the grammar can write exactly one law that meets F2 read as witnessed: perform every positive comparison. With the constant 1 supplied there is a second, which also performs every silent pair; it too performs every positive comparison. Under reading I, trace items enter that law through their profiles, so every step forces a later one (part 2 above: 6, 48, 2,112, 3,134,208 at N = 4). The symmetry premise is no longer a premise here: it is what the closed grammar can say.
+## Decision (Billy, Dec 24, in chat), and its condition
 
-**Limits.**
-- The law is taken to decide pairs one at a time, from the pair alone. A law that looks at the whole current set of items at once would need a binder, which D3 excludes.
-- Exhaustive at N = 4 and 16.
-
-## Decision (Billy, Dec 24, in chat)
-
-Adopted on the condition that it is grounded in the framework and .obl, which the section above shows: in the bare frame there is no priority, the only law meeting F2 read as witnessed performs every positive comparison, and under reading I the steps never stop. The register files in the collection are not changed.
+Billy adopted "no priority in the bare frame" on the condition that it be grounded in the framework and .obl. I told him the grounding was shown. After audit, that is not right: the grammar classifies the laws that use no third anchor, but it does not exclude a third anchor. The register places anchors and the execution law in a formulation. So the condition is not met by the argument given. The decision stands only as the two premises P1 and P2 above, until Billy decides. The register files in the collection are not changed.

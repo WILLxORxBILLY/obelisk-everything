@@ -335,6 +335,7 @@ Q=[
 (328, 'bare-law', '.obl bit.', 'Constant leaf: `eval(bit(b), ρ) = b`.', '1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md', 'by 2026-12-20'),
 (329, 'bare-law', '.obl case: order is fixed in a domain.', 'Fixes canonical index order `0..N-1` for all evaluations, least witnesses, decoders, and quotients.', '1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md', 'by 2026-12-20'),
 (330, 'bare-law', '.obl model: ordered cases and laws live in a scope.', 'Isolates carrier, port set, ordered cases, and declared laws; forbids implicit cross-model casts.', '1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md', 'by 2026-12-20'),
+(331, 'witness', 'The probe identity, already in the collection.', 'B(T_q x,r)=B(x,T_q r)=B(x,r)\\oplus B(x,q) B(q,r).', '3-studies/whole-picture-and-reviews/consciousness/comparison/README.md', 'date unknown (in 3-studies)'),
 ]
 ws=lambda t: re.sub(r'\s+',' ',t).strip()
 out=open('deep-pass-20261222/claims/WRITE-UP.jsonl','w')
