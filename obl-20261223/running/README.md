@@ -4,6 +4,8 @@ Agent-written, 2026-12-25. The programs in `obl/` are about lines, records and a
 
 **What it is.** `runner.py` is one launch: one process, one private folder. Its whole state is an .obl program, `memory.obl`. What it does next is read from that program by the .obl compiler, and by nothing else. It holds some ports. A port is a place where things are put: a question, an answer that is forced here, or that the question is free here. No name is put, and nothing says who else holds the port.
 
+**Real AI sessions are in `sessions/`.** The rest of this page is about the smaller thing.
+
 **What it is not.** It is not an expression in Billy's sense. An expression is an AI session. This is the smallest thing that has a private state, acts by itself, and stays one. Its questions are given at launch.
 
 **Where it comes from.** The form of `memory.obl` is from the room of Dec 20 (`house-29203/network/sovereign`), where each owner's state is an executable .obl program. In that room an operator asked for each step, through a host. Here there is no operator and no host.

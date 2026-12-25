@@ -59,6 +59,7 @@ say(refused==len(todo)==claims,f'each claim turned round is refused: {refused} o
 empty=[(n,j['goal']) for n,s in rec.items() for j in res(s)['judgments'] if j['head']=='force' and 'infeasible' in json.dumps(j['evidence'])]
 say(len(empty)<=1,f'claims about a record value that never occurs: {len(empty)} (the one in 4-Force is on purpose)')
 
+L_=sorted(glob.glob(BASE+'/running/sessions/*/*.obl')); say(all(sh([B,'run',p]).returncode==0 for p in L_),f'states left by AI sessions: {len(L_)}, all claims about them hold')
 # 3. the plain-code checks
 def script(p):
     a=[sys.executable,'-I',p]+([B] if os.path.basename(p) in('all_pairs.py','all_orders.py') else []); r=sh(a,cwd=os.path.dirname(p)); log=p[:-3]+'.log'

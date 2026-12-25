@@ -57,7 +57,7 @@ There is no clock. Permission is not a word of the language. Obligation was with
 
 ## Open, in order
 
-1. **From something that runs to an expression.** `running/` has the smallest running thing. An expression is an AI session: its question is its own, and not given at launch. The next step is one real session whose `memory.obl` is its state. That needs Billy, because it launches sessions.
+1. **When does an expression stop, and what does telling show?** Two real AI sessions ran on Dec 25 with `memory.obl` as their state (`running/sessions/`). They formed their own questions and ended in the same state. They never took a guess as known. But they stopped by a clock, and they told more than they were asked without thinking what it shows.
 2. A reason in .obl for amounts. Without it, links, the sphere and frames stay outside.
 3. The real `obelisk-core`. `obl/obelisk-core-stand-in` takes its place. The original is probably on the Mac mini, which was to be offline for about 10 days from Dec 22. When it is back, put it in and run `check.py`.
 
