@@ -13,7 +13,7 @@ theory. This is an audit, section by section, of `NEW-RESULTS.md`.
 - **The invariant.**
   - *The central invariant* (Foundations, section 17): the crossing `T_a T_x = T_{T_a x} T_a` (F19).
   - *The boundary of reducibility*: "The user's proposal is that the boundary of reducibility is
-    the invariant" (`Otherness-Invariant/README.md`). The precise form there is K_g, the
+    the invariant" (`20261222-drive-obelisk/obelisk-v6-wt/Otherness-Invariant/README.md`). The precise form there is K_g, the
     differences that no response sees; the coset record by K_g is the unique optimal record.
   - *The 18 invariants* (Foundations, "The 18 invariants"). Numbers 12 to 14 matter below:
     - 12, causal integrity: "Preserve dependencies, actual occurrence and meaningful order";
@@ -36,7 +36,8 @@ F18 follows from three things:
 - F8 with F6: no new witness outside span(q, x), positive comparisons kept, neither kept;
 - the Blueprint's invariant-set rule ("global equivariance").
 
-Checked in dimensions 2 and 4, matching the source's counts. In the bare frame the third item
+Checked in dimensions 2 and 4 (N = 4 and 16 profiles), matching the source's counts. The
+grammar forms below are checked up to N = 64 by enumeration, not proved for every dimension. In the bare frame the third item
 is not a premise. D3's closed grammar can write only two laws for actor q on target x: 0 and
 the comparison. That makes the turn the same law as "perform every positive comparison", with
 no priority (14e, `turn_from_grammar.py`; Billy adopted no priority in the bare frame on
@@ -69,7 +70,8 @@ What these show beyond the earlier Python checks:
   derivation is kept apart from meaning. The language already lets two values with one profile
   be two cases (`Profiles.obl`, `case turned = [first, second]`, both with profile 11).
   `Trace.obl` is the same pattern. So "a performed trace is a new item" is invariants 13 and 14
-  applied to F21's trace, not a new reading. I should have rooted it there in section 11.
+  applied to F21's trace. It is still a reading Billy adopted, not a derivation from the
+  comparisons alone, but its place in the register is these two invariants. I should have rooted it there in section 11.
 - **The crossing makes the trace available, and no more.** The right side of the central
   invariant uses `turn(a,x)`, the trace of performing a against x, as an actor. Per the Drive
   synthesis of 23 December, the crossing "produces a future distinction, but does not select a
@@ -110,13 +112,16 @@ What these show beyond the earlier Python checks:
 | 1, 2 (B16 decoder, parity law, collisions, digit law) | a moment record of stopping counts, a prime, bounds on lengths; the proofs are number theory on integer lists. Only "the record covers the list" is F15. |
 | 3, 4, 5 (B05 attainment, best count, the process) | a uniform random choice of actor: a measure. The F18 process is defined from turns, but the probabilities are not in the primitives. The register's own rule ("retain the invariant set") gives the native form, section 13: J >= m - t forced, and nothing forced from t = m. |
 | 7a to 7d (entropy) | amplitudes, real angles and a trace on a Hilbert space: the quantum reading that F8 itself marks "background knowledge, not yet source-checked". Native counterpart: force answers on a tuple "exactly characterize its joint attained support, provided singleton predicates are available" (`CROSSINGS-CONTINUITY-AND-ADMISSION.md`, section 2). Entropy needs weights on that support: "A fixed mark on a fixed deterministic orbit has entropy zero" (`RECURSIVE-MEMORY-AND-OBSERVATION.md`, section 3). So the native content of 7's table is the F16 column (free or forced), not the bits. |
-| 7e to 7g (cylinder) | `MatchedCylinder` and the tick W = I + L/4 from `20261222-repo-obelisk-v6/engine` (`dynamics/divider.py`); an operator construction, not a primitive. Different from the cone's cylinder that Billy ruled out on 11 November ("No cylinder. No need for it", TC-037), as far as I can tell; same word only. |
+| 7e to 7g (cylinder) | `MatchedCylinder` and the tick W = I + L/4 from `20261222-repo-obelisk-v6/engine` (`engine/arena/hosts.py`, MatchedCylinder); an operator construction, not a primitive. Different from the cone's cylinder that Billy ruled out on 11 November ("No cylinder. No need for it", TC-037), as far as I can tell; same word only. |
 
 ## What this changes
 
 - Sections 10 and 11 now have native programs, and their premises are named in the register:
-  - F2 and F18 for "a step adds a distinction";
-  - invariants 13 and 14 with F13 and F19 for continuation.
+  - F22, self-silence and the identity of indiscernibles (F2, F8) for "a step adds a
+    distinction" (section 10);
+  - F2 read as witnessed, invariants 13 and 14 (reading I), F13, and no priority in the bare
+    frame (11b) for continuation;
+  - F2 read as witnessed, the closed grammar, erase nothing and F6 for the turn (14e to 14g).
 - Sections 1 to 7 are mathematics on top of the frame. They use the F18 process and F15, but
   each one supplies structure: a measure, a moment record, or amplitudes. They are not
   consequences of the primitives, and the write-up should not be read as if they were.

@@ -357,6 +357,9 @@ collisions, and the least added distinction is the next mean.
 
 ## 3. B05: the exact optimum is reached at every small size
 
+(Sections 3 to 5 use a uniform random actor, a supplied measure. The measure-free content is
+section 13.)
+
 **Record.** For the enacted F18 process, a law on {0..m} is at distance at least pi(J > m)
 from the reference law pi, and a mixture of stopping counts t <= 2m reaches exactly that
 distance for m = 5 and 7..40 (35 certificates). For m = 2, 3, 4, 6 "the tested selection of
@@ -470,6 +473,10 @@ actor hidden gives 60 and 120 (cos = 1/2), U = 3/4, V = 1/4, H = 0.811278.
 
 ### 7e. The cylinder joined (`cylinder_join.py`, n = 2 to 5)
 
+(Words in 7e to 7g such as "time 0", "time 1", "time swap" and "tick" belong to the
+cylinder construction, which is supplied (ROOTS.md). They are not a time measure of the frame;
+there is none.)
+
 The 20 December `angular-29199` work builds a quarter turn on the matched cylinder
 (`engine/arena/hosts.py`, MatchedCylinder): the record is the unordered site, R splits mass
 inside it by the stationary law, K = I - R, the tick is W = I + tau L, the crossing is
@@ -504,8 +511,8 @@ injective on the hidden space and J squares to -I on its active span, for n = 2 
    of the angular theorem is orientation information, and its entropy per pair is
    h2(r_i/(r_i + r_j)).
 
-**What does not join, and why (proved here).** The identification asked for in 7e of the
-last pass, a sign reading whose fibre means give the tick's crossing values, is
+**What does not join, and why (proved here).** The identification asked for in the first run of
+this section, a sign reading whose fibre means give the tick's crossing values, is
 impossible in that strict form. A sign reading stays inside each case, so seen from the
 site now it is a multiplication: it never moves mass between sites, and the tick does.
 On the native cases with the native record the only angles a sign reading can have are
@@ -667,7 +674,7 @@ So the connected cheapest motion is the quarter turn in both senses at once: the
 0011, and a turn of exactly 90 degrees per step in the sense of 7b (the current reading
 gives no information about the next).
 
-**The full chain, with nothing supplied from outside the frame:**
+**The full chain (each item native to the frame; least turns and balance are still choices, see Limits):**
 least enacted F18 turns + a balanced reading + a reading that is not forced + actors that
 all interact => the quarter turn 0011, T(a, b) = (b, 1 + a), with 4 predictive states.
 B14's two supplied premises (least predictive memory; persistence) are both replaced.
@@ -716,7 +723,8 @@ minimality excludes these readings.
 
 **The chain now.** Obelisk algorithm step 5 (least added turns) + F16 fibre by fibre (every
 current reading leaves the next Undetermined) + actors that all interact => the quarter
-turn 0011, T(a, b) = (b, 1 + a). Balance, persistence and least memory are all derived.
+turn 0011, T(a, b) = (b, 1 + a). Balance, persistence and least memory are all derived, once
+step 5 is declared as least turns (see 14c).
 
 **What is left: connectedness.** At three turns the requirement is also met by 000111 (a
 positive pair plus a silent actor). The sixth turn and the quarter turn are equal on every
@@ -743,7 +751,7 @@ Proof: if the last two readings force the next, there are at most 4 states (00, 
 - 0011 needs at least three turns (8b, 8c), so the first application of step 5 (least
   enacted turns) gives exactly three;
 - at three turns, 0011 is produced exactly by actors that all interact (section 8).
-So connectedness is not a premise. It follows.
+So connectedness is not a premise. It follows, once step 5 is declared (14c).
 
 **At three turns (all comparison patterns):**
 
@@ -755,7 +763,8 @@ So connectedness is not a premise. It follows.
 Without the second minimality the readings that meet the requirement grow fast with the
 window: 1 at window 2 (0011), 11 at window 3, 152 at window 4, 1,208 at window 5.
 
-**The full chain, everything derived from the frame:**
+**The full chain, derived from the frame once step 5 is declared (14c); periodic readings of
+finite words only (11b); the answer side only, not permission (14d):**
 F16 judged fibre by fibre (every current reading leaves the next Undetermined) + the
 algorithm's step 5 (least additional distinction), applied to resolving the collision and
 to enacting the motion => the reading 0011, three F18 turns, actors that all interact, the
@@ -801,7 +810,9 @@ selector law's example; 70 balanced and 16 affine functions.
    rows on up to six blocks). Fork's E = k - w at s = w(m-1) is Beal's cost w(m-1).
 2. **The quarter turn is one object.** Fork F10's operator condition (JT)^2 = -I and Beal
    B14's reading 0011 coincide: 0011 has a one-step angle of exactly 90 degrees (7b), and
-   it is the reading that F16 and the minimality step force (8d).
+   it is the reading that F16 and the minimality step force (8d). The 90-degree angle uses
+   the amplitude reading of section 7, which is supplied structure (ROOTS.md), and 0011 is
+   the answer side only (14d).
 3. **Forced interaction is zero erasure.** Fork F07: a balanced joint law is a mixture of
    reversible pairings, and the wiring is deterministic iff the pairing is unique. Section
    7g: what a tick erases is the spread over the hidden pairing. So "unique pairing" and
@@ -811,7 +822,7 @@ selector law's example; 70 balanced and 16 affine functions.
    the four register states have four distinct futures (K_f = 0), the 4 states of 8d.
 
 **P vs NP (what the joined records say, nothing more).** A polynomial-time general force
-judgment would decide SAT (Fork F0069), and P = NP iff some prefix of polynomially clocked
+judgment would decide SAT (Fork F0069), and P = NP iff some prefix of polynomially bounded
 tests leaves zero worst-case pair entropy (the entropy-chain note): a characterization.
 In the declared independent-selector model the cost and entropy laws are exact and
 unconditional (Fork F11, Beal B09); carrying them to arbitrary circuits needs a lower
@@ -863,6 +874,8 @@ only, so its 28,520 "no qualifying turn" split into 14,088 at two turns, 2,880 a
 
 **What this does and does not derive.** It derives *which* move occurs and that it occurs
 with certainty, from the frame and the minimality step, for 39,450 of 65,536 functions.
+Supplied: the cost model (enacted turns, F12's C). "Certain" uses 7g's hidden-actor average
+(not rooted, ROOTS.md) and was checked on 30 functions.
 It does not derive *whether* anything occurs: without condition 3, minimality picks the
 neutral step (zero turns, answer kept, nothing erased). Condition 3 is the same premise as
 8c's requirement in the Beal derivation ("each step adds a distinction"). So Fork's open
@@ -871,8 +884,10 @@ question and Beal's reduce to one premise: why a step must add a distinction at 
 ## 10. Why a step must add a distinction (`step_adds_distinction.py`)
 
 The premise shared by Beal (8c) and Fork (9b): each step adds a distinction. It splits into
-three statements, each with a one-line proof, checked over every comparison form on GF(2)^n
-for n = 2 to 5 (1,098 forms, degenerate ones included), every profile and every actor.
+three statements, each with a one-line proof. Claims 2 and 3 are checked over every comparison
+form on GF(2)^n for n = 2 to 5 (1,098 forms, degenerate ones included), every profile and
+every actor; claim 1 on the B05 process at m = 2 only. Claim 1 is narrowed in 14c: "changes
+nothing" means nothing in the F22 state class.
 
 **1. A step that adds no distinction is not a step (F22).** A state is a trace up to "same
 response to every future" (F21, F22). An action that leaves the class unchanged is the
@@ -912,7 +927,8 @@ the same condition.
 **What is still not derived: that a step happens at all.** The frame now forces what a step
 is, that one is always available to everything that is something, and (8 to 9b) which step
 it is. It does not force the trace to extend: an encounter occurring is not derived from the
-comparisons. (Settled in section 11, by the F2 reading and reading I.)
+comparisons. (Settled in sections 11 and 11b: the F2 reading, reading I, and no priority in
+the bare frame.)
 
 ## 11. Why a step happens at all, and why a next one does (`continuation.py`)
 
@@ -939,7 +955,8 @@ trace, and the semantics must not silently rewrite a derivation into its profile
 **Result (proved; checked at N = 4 and N = 16).**
 - Under E the stopped world passes: every trace profile is an existing item and every item
   has been distinguished. Nothing forces a next step.
-- Under I the stopped world fails, and no extra requirement is needed. A trace item and the
+- Under I the stopped world fails, given the symmetry premise below (11b: in the bare frame it
+  is a theorem of the grammar; without it the stopped world is consistent). A trace item and the
   base item with its profile have the same comparison row, so swapping them is a symmetry
   of the comparison table (checked for every trace item). The base item takes part in a
   performed positive comparison; by the symmetry premise WHY-A-STEP already uses, so does
@@ -948,7 +965,9 @@ trace, and the semantics must not silently rewrite a derivation into its profile
   Each makes a new trace item, and the same argument applies again.
 - So there is no last step: every performed step forces a later one. Rounds grow (with
   symmetric closure 12, 24, 48 at N = 4; 960, 7,680, 61,440 at N = 16). Every new trace has
-  a nonzero profile with a positive partner, so the chain never stalls (section 10).
+  a nonzero profile with a positive partner, so the chain never stalls (section 10). (The 24
+  and 1,920 count comparisons forced by the swaps; the 12, 960 count those the first round's
+  trace items add under symmetric closure. Both are in `continuation.out`.)
 
 **Proof in three lines.** (1) A performed comparison of x against y (x and y distinct, since
 it is positive) has trace profile x + y, not 0. (2) Under I that trace and the item x + y have
@@ -970,7 +989,8 @@ now forces a later step, and there is no last step. The register files in the co
 not edited; this is recorded here.
 
 **Limits.**
-- It is a reading, like the F2 decision, not a derivation from the comparisons alone.
+- It is a reading, like the F2 decision, not a derivation from the comparisons alone. In the
+  register it is invariants 13 and 14 applied to F21's trace (section 12).
 - Under I, the identity of indiscernibles holds for meanings (profiles), not for items: two
   items with one profile differ only by derivation. That is F13's separation; section 10's
   "discernible = changeable" is a statement about meanings.
@@ -1025,8 +1045,10 @@ only.
 
 ## 12. Rooted in the primitives and the invariant (`ROOTS.md`, `rooted/`)
 
-Sections 8, 10 and 11 are now also written as native `.obl` programs from ports, `compare`,
-`other` and `turn` (`rooted/`). The reader used, `rooted/obl_native.py`, agrees with the
+Parts of sections 8, 10 and 11 are now also written as native `.obl` programs from ports,
+`compare`, `other` and `turn` (`rooted/`): 8d and the section 8 word orders, claims 2 and 3 of
+section 10, and the trace pattern of section 11. 8b, 8c, claim 1 of section 10 and the
+stopped-world test of section 11 are checked in Python only (ROOTS.md). The reader used, `rooted/obl_native.py`, agrees with the
 obelisk-lang engine's own output on 111 of 111 judgments over the 17 native programs in the
 collection that carry it.
 
@@ -1060,7 +1082,8 @@ set of states that some sequence of actors reaches, judged by F16, not a law on 
 
 **Theorem.** W_0 = R (the retained half), W_{t+1} = T_v(W_t), J = dim(W meet R).
 - After t turns, J >= m - t is forced (F16: every reachable state meets it).
-- Every value from m - t to m is reachable. From t = m on, nothing about J is forced.
+- Every value from m - t to m is reachable (with every actor: s partner turns give m - s, and
+  the zero actor adds identity steps). From t = m on, nothing about J is forced.
 
 Proof:
 - *J drops by at most 1 per turn.* T_v W and W share W meet v-perp, which has dimension at
@@ -1110,7 +1133,9 @@ or all-turn.
 - "Global equivariance" is the Blueprint's first option when symmetry defeats choice: retain
   the invariant set.
 - So F2 read as witnessed, F8 and that rule give F18 for every actor. The turn is not a
-  separate primitive.
+  separate primitive (checked at n = 2 and 4; in the bare frame the rule is not needed, 14e;
+  14g replaces kept comparisons by erase nothing). Notation: n is the dimension, N = 2^n the
+  number of profiles.
 - The idle rule is section 10's step that changes nothing: admissible, but not a step in the
   F22 sense.
 
@@ -1252,17 +1277,20 @@ N up to 64 by enumeration, not for every dimension.
 3. The parity decoder with the least number of means: can the extra means (one, or h
    for an even length) be removed? (2d)
 4. A short proof that p = 5, m = 16 has no collision (the machine test is exact, but long).
-5. Exact attainment for all m, as a proof (section 3).
-6. Crossover at nine for all m, as a proof (section 4).
+5. Exact attainment for all m, as a proof (section 3; a result about the supplied measure).
+6. Crossover at nine for all m, as a proof (section 4; same measure).
 7. Same-length rational minimum: 9 <= N(8) <= 12, and n_Q(k) = k+1 in general (B15).
 8. Cylinder and F18: done for n = 2 and n = 4 (7g). Open: the 8-step path with blocks
    that are not cosets, and any n = 2^k >= 8.
-9. B14's premises: all derived (8 to 8d) from F16 fibre by fibre and the algorithm's
-   step 5. What rests on interpretation: reading step 5 as least turns and as least window.
+9. B14's premises: derived (8 to 8d, native in `rooted/`) from F16 fibre by fibre and the
+   algorithm's step 5, once step 5 is declared as least turns and least window (14c);
+   periodic readings of finite words only; the answer side only, not permission (14d).
 9b. Fork and Beal shared one premise: why a step must add a distinction. Derived (10) from
     F22, self-silence and the identity of indiscernibles.
 9c. That a step happens at all: settled by Billy's F2 reading (WHY-A-STEP.md). That a next
-    step happens: forced under reading I of traces (11), adopted by Billy on 2026-12-24.
-10. Lean: none of the written proofs of the record or of this folder was machine-checked.
+    step happens: forced under reading I (11, adopted by Billy on 2026-12-24) with no priority
+    in the bare frame (11b, adopted 2026-12-24). The turn itself: derived from F2 (witnessed),
+    the closed grammar, erase nothing and F6 (14e to 14g; checked up to N = 64).
+10. Lean: none of the written proofs of the record or of this folder was machine-checked here.
    The Lean sources of the Beal session are not in this collection. The parity argument
    is a classical kind of argument; I did not check the literature for the statement.

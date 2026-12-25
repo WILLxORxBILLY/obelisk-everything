@@ -93,7 +93,7 @@ of architecture or a definition rather than a computable result (for example 2, 
     every turn with a not 0 gives 27,648 / 23,040 / 14,848 instead). Open in the record:
     why a uniquely determined turn must occur. **Answered for which move** in NEW-RESULTS 9b:
     determined and certain for 39,450 of 65,536 functions over all words of turns; whether any
-    move occurs rests on one premise shared with Beal.
+    move occurs rests on one premise shared with Beal (taken up in NEW-RESULTS 10, 11 and 11b).
 
 ## F06. Finite completion, active representation, missing entropy
 
@@ -124,7 +124,7 @@ of architecture or a definition rather than a computable result (for example 2, 
 29. **Visible mark.** W = [[1-p, p], [p, 1-p]], I - W^2 = (1 - m^2)/2 [[1,-1],[-1,1]].
     Here: replayed.
 30. **Compression defect.** D = P T^2 P - (P T P)^2 = L*L. Here: replayed (section 7a).
-31. **The triangle.** 1 = d^2 + V + U. Here: replayed (section 7a), with the angle form (7b).
+31. **The triangle.** 1 = d^2 + V + U. Here: replayed (section 7b), with the angle form (7b).
 32. **Same mean, different entropy** (7/8; .875 vs .903075308). Not replayed: no source
     gives the two functions. Worked example from the supplement replayed: two fair bits,
     Y = A + B; keeping A gives U = 1, V = 0, one bit; keeping A + B gives U = 0, V = 1.

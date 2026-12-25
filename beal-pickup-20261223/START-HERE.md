@@ -1,0 +1,78 @@
+# Start here
+
+Agent-written, 2026-12-25. Folder `beal-pickup-20261223`, branch `claude/charming-lamport-jwhw0a`.
+What this folder is, what holds, what rests on what, and how to continue.
+
+## What this folder is
+
+It began as a pick-up of the Beal and Fork Codex sessions (records in the recovery zips). It
+then went down to the primitives of the theory. Three files carry the content:
+- `NEW-RESULTS.md`: the results, sections 1 to 14g, with the open list (section 6) at the end.
+  Later sections correct earlier ones, and each correction is flagged where the earlier claim
+  stands.
+- `ROOTS.md`: for every section, what it rests on (primitives, the invariant, Billy's decisions)
+  and what it supplies.
+- `LEDGER.md`, `FORK-LEDGER.md`: every result of the two records, and its status here.
+
+## Decisions Billy adopted (24 December)
+
+1. F2's "witnessed positivity" means a distinction has been witnessed: a comparison with outcome
+   1 was actually performed.
+2. Reading I: a performed trace is a new item, a derivation compared through its profile. In
+   the register it is invariants 13 and 14 applied to F21's trace.
+3. In the bare frame there is no priority. This is a theorem of the closed grammar (D3), shown
+   on branch `claude/modest-ramanujan-xt1cwm` (`deep-pass-20261222/open-questions/SYMMETRY-PREMISE.md`).
+
+## The spine: what follows from what
+
+- **The turn (F18) is derived** (14e to 14g). It follows from:
+  - decision 1;
+  - the closed grammar with anchored leaves (D3, F3, F8);
+  - erase nothing (F15, invariant 5);
+  - neither stays neither (F6).
+  Kept comparisons then follow. Checked up to N = 64 by enumeration.
+- **What is performed is every positive comparison** (11b): decision 1, decision 3.
+- **The turn and "perform every positive comparison" are one law** (14e).
+- **Steps never stop** (11, 11b): decision 2 with the above. Any stop or priority belongs to a
+  formulation (a `model` or `case` scope, F12).
+- **A step adds a distinction** (10): F22, self-silence, identity of indiscernibles; narrowed to
+  the F22 state class (14c).
+- **The quarter turn 0011** (8 to 8d, native in `rooted/`): F16 fibre by fibre plus step 5
+  (declared as least turns and least window) force it. Periodic readings only; answer side only
+  (14d).
+- **Not rooted in the primitives** (ROOTS.md):
+  - B16, which is number theory on a supplied moment record;
+  - B05 probabilities, which use a supplied measure (the measure-free form is section 13);
+  - entropy and amplitudes;
+  - the cylinder.
+
+## Rules this work keeps
+
+- Root every claim in the primitives and the invariant, and say what is supplied. Prefer a
+  native `.obl` program (`rooted/`), checked with `rooted/obl_native.py`, which agrees with the
+  engine's own output on 111 of 111 judgments.
+- Open the source file for every quote. Summaries have dropped conditions before.
+- There is no clock in the theory. Order is the order of what each step needs.
+- Check the Drive folder `obelisk` against `DRIVE-READ.md` (files not yet read), not only
+  for new files.
+- Weigh material by logic, mathematics and elegance, not by who wrote it.
+- When a later result changes an earlier claim, flag it at the earlier claim too.
+
+## How to rerun
+
+`RUN.md` gives the exact command for every saved output. Most scripts need no arguments.
+
+## Where to go next (my assessment, in order)
+
+1. **Prove 14f and 14g for every dimension.** They are checked to N = 64. A proof that only the
+   identity and the turn are one-to-one, keep neither and are built from the two anchored
+   leaves would make the turn a theorem outright.
+2. **Copy the 23 December Drive syntheses into the repository**, so the quotes in 11b and 14
+   can be checked from it. That is Billy's call (he decides where things go).
+3. **Write sections 10 (claim 1) and 11 (the stopped-world test) as native .obl.** They are
+   the two spine pieces still checked only in Python.
+4. **Join with the deep pass on `claude/modest-ramanujan-xt1cwm`.** It holds WHY-A-STEP and
+   SYMMETRY-PREMISE, and this folder builds on both.
+5. **The measure question.** Section 13 shows what is forced without a measure. Whether a
+   weight on the invariant set can be forced at all (the register says probability "demands
+   richer data") is open.

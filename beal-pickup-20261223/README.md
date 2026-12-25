@@ -1,6 +1,7 @@
 # beal-pickup-20261223
 
-Agent-written, 2026-12-23. Not committed. Nothing in the collection was changed.
+Agent-written, 2026-12-23, kept up to date since. Committed on branch `claude/charming-lamport-jwhw0a`. Nothing
+elsewhere in the collection was changed. Start with `START-HERE.md`; `RUN.md` gives every command.
 
 The Beal Codex session is in the recovery zips, not in a plain folder:
 `Codex-Obelisk-recovery-MASTER-20261222.zip` → `01-previous/Beal-arc.md` (B00 to B16),
@@ -13,6 +14,14 @@ with supplements in `05-`, `08-`, `09-`, `10-sprint30*` of the same zip and `11-
 - `turn_from_grammar.py`: the turn as the one law the closed grammar allows (section 14e).
 - `turn_derived.py`: F18 derived from no new witness, kept comparisons and symmetry (section 14a).
 - `b05_invariant_set.py`: B05 without a measure (section 13).
+- `START-HERE.md`: what holds, what rests on what, rules, next steps.
+- `RUN.md`: exact commands for every saved output.
+- `DRIVE-READ.md`: which Drive syntheses were read and where they are used.
+- `b16_p7_m23.py`, `b16_p7_symmetric.py`: p = 7 searches (section 2b).
+- `b16_parity_classes.py`: largest excluded length per residue class (section 2b).
+- `fork_replay2.py`, `fork_occurrence_probe.py`: further Fork replays (section 9, 9b).
+- `gen_parity_obl.py`: writes `B16-parity.obl`.
+- `rooted/gen_native.py`, `rooted/gen_native_b14.py`: write the native programs in `rooted/`.
 - `ROOTS.md`: what each result rests on (primitives, the invariant) and what it supplies.
 - `rooted/`: the core results as native `.obl` programs; `obl_native.py` reads them, `validate_reader.py` checks the reader against the engine's output.
 - `continuation.py`: why a next step happens (stopped-world test, readings E and I of a trace).

@@ -220,6 +220,7 @@ Count: 62 entries. Replayed or proved here: 34. Arithmetic of printed values rec
 53. **Stability.** L <= Delta + H2(r), E TV(P, Q) <= Delta + sqrt(2 Delta); isolation when
     2(sqrt(Delta/2) + Delta) < gamma; crossover at p = (3 - sqrt 5)/2. Here: not replayed.
     **The session's open question:** does the start force minimum memory and persistence?
+    Picked up in NEW-RESULTS 8 to 8d (native in `rooted/`), with the limits in 14c and 14d.
 
 ## B15. Arithmetic controls
 
