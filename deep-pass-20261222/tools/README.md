@@ -16,3 +16,7 @@ Agent-written, 2026-12-22. These scripts only read the collected files. Run each
 | 10 | `coverage.py`, `not_read.py`, `writeup_quotes.py` | `COVERAGE.csv`, `NOT-READ.md`, and the checked sources of `WRITE-UP.md` |
 
 `LABELS` lists every file and its place on disk (made from the `all.tsv` files of step 1). For one saved session log (`session-export-20261112.zip!86df4ae0-0580-43bb-8d0c-9276b92c0719/subagents/agent-aa6d63043fcd08b7f.jsonl`), the extracted text also has a copy with the line numbers that a file-reading tool printed at the start of each line taken out. 12 quotes in `K-older-extra-024` match only that copy. `EXTRACTED` lists the text that steps 5, 7 and 8 took out of PDFs, data files and saved session files. `label_speakers.py` fills in a missing speaker label, and `users.py` lists every request in the saved sessions.
+
+## Rebuilding and rechecking everything (added 2026-12-25)
+
+`rebuild_and_check.sh SCRATCH [DRIVE_DIR]` runs, from a fresh checkout: `../../rejoin.sh`, `scan.py` on every top folder, `build_labels.py` (the quote index, with Drive copies if given), `verify_quotes.py` on `claims/WRITE-UP.jsonl` and `open-questions/q*.jsonl`, then every `*_check.py`, comparing each output with its `.log`. Drive sources: `../DRIVE-SOURCES-FOR-QUOTES.tsv`. Current state of the work: `../STATE.md`.
