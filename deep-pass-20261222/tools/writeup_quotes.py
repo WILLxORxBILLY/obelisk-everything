@@ -343,6 +343,12 @@ Q=[
 (336, 'existing', 'Echo theorem: anonymous choice needs fixed endpoints.', 'Every ordered send selectable by a deterministic anonymous policy has two fixed endpoints.', '1-obl-language/20261222-repo-obelisk-obl-foundations/participation-trace/selector/README.md', 'date unknown (participation-trace study)'),
 (337, 'existing', 'Seventh participant theorem.', '**Seven is the minimum size of a connected fixed graph supporting an endless fresh handoff under any deterministic anonymous present-graph policy**', '1-obl-language/20261222-repo-obelisk-obl-foundations/participation-trace/selector/README.md', 'date unknown (participation-trace study)'),
 (338, 'existing', 'Selector: occurrence still supplied.', 'A comparison must be supplied, and an enabled interaction must occur for the graph to advance.', '1-obl-language/20261222-repo-obelisk-obl-foundations/participation-trace/selector/README.md', 'date unknown (participation-trace study)'),
+(339, 'history', 'The fork study uses forgotten history.', 'The second uses history that the current graph has forgotten.', '3-studies/exchange-and-witnesses/compose-contact-29199/Join.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
+(340, 'history', 'A present-state selector cannot break the swap.', 'An equivariant deterministic selector supplied only swap-invariant inputs must give them the same answer.', '3-studies/exchange-and-witnesses/compose-contact-29199/Join.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
+(341, 'history', 'One bit of history per candidate breaks it.', 'One distinguishing bit per candidate at the fork suffices and zero cannot work.', '3-studies/exchange-and-witnesses/compose-contact-29199/Join.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
+(342, 'history', 'No external name is used.', 'Neither an external name nor an arbitrary tie-break appears in the local rule.', '3-studies/exchange-and-witnesses/compose-contact-29199/Join.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
+(343, 'history', 'Present state alone is not enough (memorylessReturn).', '**A finite tree need not be executable on the current state alone.**', '3-studies/memory-and-records/continuation-readout/refinements/README.md', 'date unknown (continuation-readout study)'),
+(344, 'history', 'The crossing does not select an act.', 'The crossing law itself produces a future distinction, but does not select a new act', 'drive:CROSSINGS-CONTINUITY-AND-ADMISSION.md', '2026-12-23 (Drive)'),
 ]
 ws=lambda t: re.sub(r'\s+',' ',t).strip()
 out=open('deep-pass-20261222/claims/WRITE-UP.jsonl','w')

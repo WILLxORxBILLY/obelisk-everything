@@ -6,7 +6,7 @@ Agent-written, 2026-12-25 (UTC). Keep this page current: update it whenever a de
 
 1. **F2 read as witnessed.** "Adopt that reading": at least one comparison with outcome 1 was actually performed. Source: `open-questions/WHY-A-STEP.md`, section 7.
 2. **Reading I.** "Adopt reading I": a performed trace is a new item, a derivation with an old meaning, compared through its profile. Source: branch `claude/charming-lamport-jwhw0a`, `beal-pickup-20261223/NEW-RESULTS.md`, section 11.
-3. **No priority in the bare frame**, adopted on his condition: "As long as it's grounded in obelisk framework and .obl. Like follow the math and logic". **The condition is not met by the argument given.** The second audit (`audit-20261225/E.jsonl`) showed that limiting a law to the pair's own anchors is the premise itself, not a theorem of the grammar. Billy then said (2026-12-25): "Idk, just follow the math and logic and all the theorems and proofs that have existed before you". Following them: inside one action the premise is a theorem (A1 rigidity, Lean); which item acts and what the policy reads are premises in every earlier theorem (anonymous, present-state policies). So decision 3 is taken as that working premise. Source: `open-questions/SYMMETRY-PREMISE.md`, last section.
+3. **No priority in the bare frame**, adopted on his condition: "As long as it's grounded in obelisk framework and .obl. Like follow the math and logic". **The condition is not met by the argument given.** The second audit (`audit-20261225/E.jsonl`) showed that limiting a law to the pair's own anchors is the premise itself, not a theorem of the grammar. Billy then said (2026-12-25): "Idk, just follow the math and logic and all the theorems and proofs that have existed before you". Following them: inside one action the premise is a theorem (A1 rigidity, Lean); which item acts is anonymous in every earlier policy theorem; what the policy reads differs: the Echo and Seventh Participant theorems read the present state, while the fork study and Lean `memorylessReturn` read history. Under history-reading selection the stopped world stands. So decision 3 holds with that scope: no last step only for present-state anonymous selection. Source: `open-questions/SYMMETRY-PREMISE.md`, last section.
 
 His standing guidance on this work (memory notes): follow logic, maths and elegance, not authorship; there is no clock in Obelisk (order is the order of what each step needs); the collection files are not changed.
 
@@ -22,7 +22,7 @@ Each line says whether it is derived, decided, or my reading, and where it is ch
 | The comparison space is non-degenerate because of F7 and F8, not by assumption | derived | `open-questions/ROOTS.md` | `roots_check.py` |
 | Traces are items | decision 2 | other branch, section 11 | `continuation.py` (other branch) |
 | Given P1 and P2, the only law meeting decision 1 performs every positive comparison | derived given P1 and P2 (the grammar classifies laws with no third anchor; it does not exclude a third anchor) | `open-questions/SYMMETRY-PREMISE.md` | `bare_law_check.py` |
-| No last step: every step forces a later one | derived from decisions 1 and 2 with P1 and P2 | same | `symmetry_premise_check.py` |
+| No last step: every step forces a later one | derived only for selection that is anonymous and reads the present state (P1, P2). Earlier work also selects with history, and then a stop is consistent; the newest synthesis says derived profiles do not admit themselves | same | `symmetry_premise_check.py` |
 | Weights: from a start with one item per nonzero meaning, equal weight per item is the only symmetric weight, and a single reading is 1 on (N/2)/(N−1) of items, because the zero meaning is never produced. From the minimal two-item start, the counts stay unequal | derived given P1, P2 and that start, plus my reading of Q316 for weights | `open-questions/MEASURE-FROM-THE-PROCESS.md` | `measure_check.py` |
 | Inside one action: the targets an acting item changes are none or every positive partner, for any selector, if the action preserves every comparison | theorem (A1 rigidity, Lean; checked over all selectors) | `open-questions/SYMMETRY-PREMISE.md` | `rigidity_check.py` |
 | A priority or a stop needs a third anchor or a derivation-reading law; F12 places anchors and the execution law in a formulation | derived (third anchor) plus F12; the .obl `model`/`case` link is my reading | `open-questions/SYMMETRY-PREMISE.md` | `bare_law_check.py` |
@@ -38,7 +38,7 @@ Earlier results that stand: the 29-class counts (`twentynine_check.py`); in Beal
 
 ## Open
 
-- A selection law that reads the whole trace, not the present state, is outside every existing theorem; under it a stop is consistent. Nothing yet derives present-state selection.
+- Whether selection reads the present state or history. Earlier work does both (Echo and Seventh Participant: present state; the fork study and `memorylessReturn`: history). Only the first gives no last step. Otherwise a next step needs an added duty (`q6-008`).
 - The start: does the bare frame begin with one item for every nonzero meaning, or with fewer (the minimal two items)? The weights depend on it.
 
 - Joint readings under the process's own weights: two probes are not independent; not worked out.

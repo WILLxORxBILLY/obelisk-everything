@@ -85,7 +85,7 @@ So which targets an acting item changes cannot carry a priority, as long as the 
 
 None of them derives anonymity.
 
-**3. What the policy reads: every existing theorem takes the present state.**
+**3. What the policy reads: the policy theorems take the present state (corrected below: other earlier results read history).**
 - "The only state available to a policy is the current graph." (Q335). Q337 says "present-graph policy". The 29-class study asks the "current record" to enact (Q247, Q249).
 - None derives this. The register leaves room for the opposite: derivations differ in "cost and trace" (Q303), and the execution law is "presumably `𝒜` as a function of h" (Q302).
 
@@ -100,4 +100,22 @@ None of them derives anonymity.
 - A selection that reads the whole trace is outside every existing theorem; under it, stopping is consistent.
 - The existing endless result is in a different setting: single sends on a contact graph, from seven participants (Q337). It still states: "A comparison must be supplied, and an enabled interaction must occur for the graph to advance." (Q338).
 
-**Status of decision 3.** It is taken as the working premise of the existing theorems, per Billy's instruction: selection is anonymous and reads the present state. Its part inside one action is a theorem (point 1). Its part about which item acts, and what the policy reads, are the premises that every earlier theorem also uses.
+**Status of decision 3 (as written first; corrected in the next section).** It is taken as the working premise of the existing policy theorems, per Billy's instruction: selection is anonymous and reads the present state. Its part inside one action is a theorem (point 1). Its part about which item acts, and what the policy reads, are the premises that every earlier theorem also uses.
+
+## Earlier results that read history, and what they change (Dec 25)
+
+Billy repeated: "Idk, just follow the math and logic and all the theorems and proofs that have existed before you". Following that further corrects the last section. Not every earlier theorem takes the present state. Quotes Q339 to Q344.
+
+**Earlier results that read history.**
+- The eight-participant fork study: "The second uses history that the current graph has forgotten." (Q339). At a fork where a symmetry swaps two candidates, "An equivariant deterministic selector supplied only swap-invariant inputs must give them the same answer." (Q340). The snapshot three sends back breaks the swap: "One distinguishing bit per candidate at the fork suffices and zero cannot work." (Q341). And "Neither an external name nor an arbitrary tie-break appears in the local rule." (Q342). So a selection that reads history can stay anonymous and still separate what the present state cannot.
+- The refinements study, in Lean (`memorylessReturn`): "**A finite tree need not be executable on the current state alone.**" (Q343). A rule that sees only the current shape and last bit can realize one stopping cut only.
+
+**What this means for the stopped world.** Under reading I, a trace item and the base item with its profile have the same comparison row but different histories: one was derived, the other was not. That is the fork study's situation exactly. A selection that reads history can tell them apart without any name, and then performing the base item's comparisons and not the trace item's is consistent: the stopped world stands. The newest synthesis says the same about derived items: "A derived profile is not self-admitting" (Q322), and "The crossing law itself produces a future distinction, but does not select a new act" (Q344).
+
+**So, following the earlier math, the result is:**
+- **A first step:** forced, by decision 1 (F2 read as witnessed).
+- **Inside an action:** which targets change is a theorem (A1 rigidity: none or every positive partner).
+- **A next step after every step:** forced only for selection that is anonymous and reads the present state, the class of the Echo and Seventh Participant theorems. Earlier results also use anonymous selection that reads history (Q339 to Q343), and under that a stop is consistent.
+- **Nothing in the earlier work picks between the two.** The newest synthesis leans against automatic participation of derived items (Q322, Q344).
+
+**My position.** "No last step" is not established by the framework; it is a consequence of one modelling class. The earlier answer for the bare primitives (`q6-001` to `q6-005`) stands for continuation as it did for the first step. A next step is forced by an added duty, such as enacting one continuing interaction (`q6-008`), or by restricting selection to the present state. Decision 3 is recorded with that scope.
