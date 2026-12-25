@@ -10,12 +10,12 @@ step	claim	check	kind	in_obl
 9	Cone from pooled counts	AllSizes.lean (cone_identity, cone_nonneg); Cone.lean; existing core constitutive_four_det, constitutive_primitives_emerge	all sizes	outside
 10	Memory is the recovery test	Core.lean (recover_iff); ForceDictionary evalCovers_sound_complete; existing core recovery_iff_constant_on_fibres; chain-obl/10_30	all sizes (in .obl dictionary)	yes
 11	Receiver: 29 classes, 32 policies, mod-4 phase	Wiring.lean; Cycle.lean	finite, one object	outside
-12	Otherness = orthogonality = half law	AllSizes.lean (half_law); Geometry.lean	all sizes	outside
-13	Orthogonality = maximal entropy	AllSizes.lean (delta_eq); Geometry.lean	all sizes	outside
+12	Otherness = orthogonality = half law	AllSizes.lean (half_law); Geometry.lean; existing Analysis FaithfulOneBit.one_bit_faithful	all sizes	outside
+13	Orthogonality = maximal entropy	AllSizes.lean (delta_eq); Geometry.lean; existing Analysis FormEntropy.det_state (delta = 4 det)	all sizes	outside
 14	Entropy = recovery	Geometry.lean	finite	outside
-15	Cone chart = total variance	Geometry.lean	finite	outside
-16	Metric = Fisher = 1/delta	AllSizes.lean (fisher_eq)	all sizes	outside
-17	Temperature = Hilbert distance	Geometry.lean	finite (floating point)	outside
+15	Cone chart = total variance	Geometry.lean; existing core chart_forced; existing Analysis FormEntropy.boundary_iff_equal	finite	outside
+16	Metric = Fisher = 1/delta	AllSizes.lean (fisher_eq); existing Analysis FormEntropy.fisher_binary (same statement)	all sizes	outside
+17	Temperature = Hilbert distance	Geometry.lean; existing Analysis FormTemperature.one_quantity, BoostTemperature.beta_is_distance	finite (floating point)	outside
 18	Equal entropy, opposite energy	Geometry.lean	finite	outside
 19	Symmetry = recovery	AllSizes.lean (recover_iff_perm_invariant); chain-obl/10_30	all sizes	partly
 20	Composition = recovery of the future (6/5/10, 56/6/2)	Reduce.lean	finite, one object	outside
@@ -39,7 +39,7 @@ step	claim	check	kind	in_obl
 38	Gauge class = Wilson loops; 2^(E-V+1) classes	AllSizes2.lean (gauge_iff_loops); GaugeCount.lean; existing core holonomy_gauge_invariant; chain-obl/35_38	all sizes	loops yes; count outside
 39	Crossing sign is a cocycle with antisymmetric part B	AllSizes.lean (cocycle); OblBridge.lean (mul_assoc); chain-obl/08	all sizes (on .obl dictionary)	yes
 40	Reversible cost = growth of histories (log2 phi)	GenProbTime.lean	finite, one object	outside
-41	Probability forced only at forced points	GenProbTime.lean	finite	outside
+41	Probability forced only at forced points	GenProbTime.lean; existing core OneBitHarmonic.one_bit_harmonic	finite	outside
 42	Clock derived; moduli 1, 2, 4 only (receiver)	GenProbTime.lean	finite, one object	outside
 43	Order counted, not timed	GenProbTime.lean; chain-obl/24	finite	yes
 44	Crossing law = name-independence	AllSizes.lean; OblBridge.lean	all sizes	yes
@@ -49,3 +49,5 @@ step	claim	check	kind	in_obl
 48	No law from the comparison alone can choose	Selection.lean	all sizes	outside
 49	Candidate laws each bring in a datum	Candidates.lean; Fpolicy.lean (2 rows from source only)	finite, one object	outside
 50	Firing gap is a genuine primitive	Selection.lean + steps 44-49	all sizes + finite	outside (in .obl the program text supplies it)
+v6core	Existing Obelisk core (v6 core/, Lean 4.36.0) builds in full	checks/build_v6core.sh; checks/ExistingBridge.lean	1,914 jobs, 7,464 guarded declarations, 0 errors, no sorry	n/a
+v6root	Existing Analysis layer (v6 root, Mathlib v4.36.0) builds	checks/build_v6root.sh; checks/AnalysisBridge.lean	all modules 0 errors; KrylovPBHCertTen certificate: PENDING	n/a

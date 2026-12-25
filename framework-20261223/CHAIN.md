@@ -136,6 +136,15 @@ It also settles three points, from two linear swaps (`DistinctionFrame`):
 
 Its `no_equivariant_merge`, no symmetric merge commutes with both dualities, has the shape of the firing-gap obstruction (steps 46–48). [`checks/build_v6core.sh`, `checks/ExistingBridge.lean`]
 
+The existing Analysis layer (v6 root, Mathlib v4.36.0, 259 files) also builds. It already proves the chain's geometry and entropy steps over the reals:
+- step 16, word for word: `FormEntropy.fisher_binary`;
+- step 13: `det_state`, so δ = 4·det ρ;
+- step 15: `boundary_iff_equal`;
+- step 17: `FormTemperature.one_quantity` and `beta_is_distance`;
+- step 12: `FaithfulOneBit.one_bit_faithful`.
+
+[`checks/build_v6root.sh`, `checks/AnalysisBridge.lean`]
+
 ## What is supplied, and only this
 
 - the first other pair;

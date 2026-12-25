@@ -912,6 +912,16 @@ The first seven use only `propext` and `Quot.sound`, with no `Classical.choice`,
   - **Step 28's central sign is forced by "no preferred axis".** `noPreferred_forces_q8`: a quadratic refinement of the comparison with no preferred element is exactly the cone refinement, the quaternion one. So the sign is free only if a preferred axis is allowed (the dihedral case has one). I correct step 28 and the list of supplied items accordingly: what physics supplies there is the condition "no preferred axis", or equivalently the complex scalar.
 - **The firing gap, already in the core.** `FourStates.no_equivariant_merge`: no symmetric merge commutes with both dualities. It has the same shape as steps 46 to 48, a law that respects the symmetries and cannot choose.
 
+**The existing Analysis layer** (Dec 25; `checks/AnalysisBridge.lean`, `checks/build_v6root.sh`). The v6 root package adds `ObeliskV6.Analysis`: 259 files on Mathlib v4.36.0, with its guard files. I built it from a copy outside the repo, with Mathlib required at the revision Physlib pins (no Analysis module imports Physlib). **Every module builds with 0 errors** except one, `KrylovPBHCertTen`, a 21 MB kernel certificate (size-10 two-sheet condition) whose build is still running at the time of writing. Its outcome is recorded in `STATUS.tsv`. The existing Analysis layer already proves the chain's geometry and entropy steps, on the reals:
+- **Step 16, word for word:** `FormEntropy.fisher_binary`: (1/2)²/((1 + m)/2) + (−1/2)²/((1 − m)/2) = 1/(1 − m²), the binary Fisher information.
+- **Step 13:** `FormEntropy.det_state`: det ρ = (1 − (x² + z²))/4, so the chain's δ = 1 − m² is 4·det ρ. `spectral_function_of_det`: every spectral quantity is a function of the determinant.
+- **Step 15:** `FormEntropy.boundary_iff_equal`: the boundary is an equality of entropies.
+- **Step 17:** `FormTemperature.one_quantity` and `BoostTemperature.beta_is_distance`: the Hilbert distance from the centre is the log-odds log((1 + r)/(1 − r)), the boost rapidity and the inverse temperature. `HilbertDisk.hilbert_triangle`: it is a distance.
+- **Step 12:** `FaithfulOneBit.one_bit_faithful`: one bit of collision gain on a faithful state holds exactly when the compression P(2Q − 1)P is zero.
+- **Step 27:** `BlochBall.factor_through_r`: the three-direction ball reduces to the real slice.
+
+So steps 12, 13, 15, 16 and 17, which I had checked myself, were already proved in the existing core over the reals, in the same form.
+
 **Where the chain ends.** Every dimension of the framework has now been forced through the one comparison B and its one test (steps 1 to 50, 23 Lean files, all exit 0; every step that has a size parameter is proved for every size). Each is the test read at a different level: algebra, logic, memory, geometry, entropy, orthogonality, symmetry, composition, cost, dynamics, physics, language, identity, communication, conservation, gauge, generation, probability and time. The supplied items, collected:
 - the first other pair;
 - the constant, where the parity of the comparison graph fails (step 2);
