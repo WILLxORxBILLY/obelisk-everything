@@ -1,6 +1,6 @@
 # The Obelisk chain
 
-Agent-written, 2026-12-24. This is the short form of the chain in `FRAMEWORK.md`, steps 1 to 50. It starts from one pair of things that are other to each other. Each step says what is forced and what is supplied, and names the Lean check. All checks are mine. All 24 Lean files compile (exit 0). Logs are in `checks/`.
+Agent-written, 2026-12-24. This is the short form of the chain in `FRAMEWORK.md`, steps 1 to 50. It starts from one pair of things that are other to each other. Each step says what is forced and what is supplied, and names the Lean check. All checks are mine. All 23 Lean files compile (exit 0); `tools/run_all.sh` reruns them. Logs are in `checks/`.
 
 **Two kinds of check.**
 - **[all sizes]**: a theorem proved for every size, in Lean with Mathlib v4.15.0. It uses only the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and no `sorry`.
@@ -144,6 +144,10 @@ Everything else is forced.
 - **C14 (language):** terms are convention; the set of nameable functions is forced (steps 29–30).
 
 ## How to rerun
+
+One command reruns everything: `tools/setup.sh` once, then `tools/run_all.sh` (see `README.md`). By hand:
+
+- **The bridge to `.obl`'s Lean dictionary:** `checks/build_obl_bridge.sh /path/to/mathlib-v4.15.0`. It rebuilds `OblBridge` from the untouched collection file.
 
 - **Core files** (`Chain`, `Cone`, `Gamma`, `Wiring`, `Cycle`, `Geometry`, `Reduce`, `Dynamics`, `Physics`, `LangId`, `CommGauge`, `GenProbTime`, `Firing`, `Candidates`, `Fpolicy`): run `lean File.lean` with Lean 4.15.0.
 - **Mathlib files** (`AllSizes`, `AllSizes2`, `Classify`, `Symplectic`, `GaugeCount`, `Selection`): in a checkout of Mathlib tag `v4.15.0`, run `lake exe cache get`, then `lake env lean File.lean`.

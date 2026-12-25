@@ -1,0 +1,38 @@
+# framework-20261223: start here
+
+Agent-written, Dec 23–25, 2026. This folder walks through every dimension of the formal framework of Obelisk. It derives the framework as one chain from one pair of things that are other to each other, and checks each step: in Lean, in `.obl` with `obelisk-lang`, or both.
+
+## What to read
+
+| File | What it is |
+|---|---|
+| `CHAIN.md` | **Read first.** The 50-step chain in a few pages, with one line and one check per step, what is supplied, the contradictions the math settles, and how the chain is rooted in `.obl`. |
+| `STATUS.tsv` | Every step: the claim, its check files, the kind of check (all sizes, finite, or one object), and whether `.obl` states it. |
+| `NEXT.md` | The open work, best first. |
+| `FRAMEWORK.md` | The full walkthrough: 22 dimensions with sources and exact quotes, the chain sections (Dec 24–25, newest, superseding older per-dimension notes), what I could not check, and the contradictions C1–C17. |
+| `chain-obl/` | The chain written as `.obl` judgments: 13,006 judgments, all satisfied by `obelisk-lang`. Its README maps each step to "in the language", "partly" or "outside". |
+| `checks/` | Every Lean check with its log, the earlier `.obl` checks (`checks/obl/`), and the bridge to the language's own Lean dictionary (`OblBridge.lean`, `build_obl_bridge.sh`). |
+| `tools/` | `setup.sh` (one-time toolchain setup outside the repo), `run_all.sh` (reruns every check), `quote_check.py`, and the stand-in `obelisk-core` crate. |
+
+## How to recheck everything
+
+```sh
+framework-20261223/tools/setup.sh  ~/obelisk-check-tools   # once: Lean 4.15.0, Mathlib v4.15.0 + cache, obelisk-lang
+framework-20261223/tools/run_all.sh ~/obelisk-check-tools  # every Lean file, the bridge, every .obl file, the quotes
+```
+
+Setup downloads Lean, Mathlib's prebuilt cache (about 5 GB) and Rust crates. It needs `git`, `curl`, `zstd`, a Rust toolchain (`cargo`) and `python3`, and about 10 GB of disk. Nothing is written inside the repo. A full run takes about an hour, most of it in the finite receiver checks.
+
+## The standing caveats
+
+1. **The stand-in `obelisk-core`.** `obelisk-lang` needs the `obelisk-core` crate from `obelisk-v8`. That crate is not in the collection or on GitHub; it is probably on the Mac mini. `tools/obelisk-core-standin` provides the two items `obelisk-lang` imports, following the dictionary's definition of `compare`. It passes all 40 judgments in the language's shipped examples. The `.obl` files that use `compare` and `turn` must be rerun against the real crate.
+2. **Kinds of check.** "All sizes" means a Lean theorem with only the standard axioms and no `sorry`. "Finite" means an exhaustive computation up to a stated size. "One object" means a count about one particular system, such as the seven-port receiver. Several finite results use `#eval`, which runs compiled code; it is not a kernel proof.
+3. **Sources.** Quotes from local files are checked word for word by `tools/quote_check.py`. The Drive quotes, which have no local copy, cannot be checked this way. Study files are AI-written; "proved" in a source is the source's word unless a check here says otherwise.
+4. **What `.obl` does not state.** Geometry, entropy, probability, the physics matrices, group classification, the all-size counts and the seven-port receiver are mathematics laid onto the record. Lean checks them; the language does not state them.
+
+## Main results
+
+- Every dimension reduces to one comparison B and its one recovery test.
+- **What is supplied, and only this:** the first other pair; the constant, where parity fails; whether anything fires; a symmetry-breaking record; one orientation bit per crossing; the selection criterion; the weights between the forced points; the real completion; and four items for physics.
+- **The firing gap is a genuine primitive.** No law built from the comparison alone can choose what fires (proved for every size). In `.obl` it is the program text itself.
+- The core of the chain is proved about the `.obl` kernel dictionary's own definitions, for every size.

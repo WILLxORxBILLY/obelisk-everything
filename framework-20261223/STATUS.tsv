@@ -1,0 +1,51 @@
+step	claim	check	kind	in_obl
+1	One other pair gives the four distinctions; B symmetric, alternating	Chain.lean; OblBridge.lean (pairD_symm, pairD_self); chain-obl/01	all sizes (on .obl dictionary) + finite	yes
+2	Constant 1 in span of K_n rows iff n even	AllSizes.lean (constant_in_Kn); checks/obl/02a,02b	all sizes	partly (the language takes 1 as given)
+3	Crossing law T_a T_q T_a = T_{T_a q}	AllSizes.lean (crossing_law); OblBridge.lean (crossing_law); chain-obl/03	all sizes (on .obl dictionary)	yes
+4	Turn form forced, firing bit free	Classify.lean (turn_classification); Chain.lean; OblBridge.lean (turn_involution); chain-obl/04	all sizes, finite dimension	form yes; uniqueness outside
+5	Only active undoable rule is 2x-y mod 4	Gamma.lean	finite	outside
+6	Charge is otherness on the rails	Chain.lean; chain-obl/01	finite	yes
+7	Force answers are the four subsets of {0,1} (two readings)	Chain.lean; chain-obl/07	finite	yes
+8	Sign from two replies: SD=NDS, XZ=-ZX	Gamma.lean; Cone.lean; OblBridge.lean (sign_antisymmetry); chain-obl/08	all sizes (on .obl dictionary) + finite	yes
+9	Cone from pooled counts	AllSizes.lean (cone_identity, cone_nonneg); Cone.lean	all sizes	outside
+10	Memory is the recovery test	Core.lean (recover_iff); ForceDictionary evalCovers_sound_complete; chain-obl/10_30	all sizes (in .obl dictionary)	yes
+11	Receiver: 29 classes, 32 policies, mod-4 phase	Wiring.lean; Cycle.lean	finite, one object	outside
+12	Otherness = orthogonality = half law	AllSizes.lean (half_law); Geometry.lean	all sizes	outside
+13	Orthogonality = maximal entropy	AllSizes.lean (delta_eq); Geometry.lean	all sizes	outside
+14	Entropy = recovery	Geometry.lean	finite	outside
+15	Cone chart = total variance	Geometry.lean	finite	outside
+16	Metric = Fisher = 1/delta	AllSizes.lean (fisher_eq)	all sizes	outside
+17	Temperature = Hilbert distance	Geometry.lean	finite (floating point)	outside
+18	Equal entropy, opposite energy	Geometry.lean	finite	outside
+19	Symmetry = recovery	AllSizes.lean (recover_iff_perm_invariant); chain-obl/10_30	all sizes	partly
+20	Composition = recovery of the future (6/5/10, 56/6/2)	Reduce.lean	finite, one object	outside
+21	Cost = fired crossings (8/8; 16/112/128)	Reduce.lean; chain-obl/21	finite	yes
+22	Turns generate the whole symplectic group; transitive	Symplectic.lean; AllSizes2.lean (turns_transitive); Dynamics.lean	all sizes, finite dimension	outside
+23	Charge conserved exactly for charged actors	AllSizes2.lean (charge_conserved); Dynamics.lean	all sizes	outside
+24	Order of other turns matters	Dynamics.lean; chain-obl/24	finite	yes
+25	Turn = Clifford gate	Physics.lean	finite	outside
+26	Otherness = anticommutation; trace rule gives 1/2	Physics.lean; OblBridge.lean (sign_antisymmetry); chain-obl/08	all sizes (signs) + finite	signs yes
+27	Light cone det = t^2-x^2-y^2-z^2	Physics.lean	finite	outside
+28	Free central sign: dihedral vs quaternion	Physics.lean; chain-obl/08	finite	yes
+29	Grammar complete up to the constant	LangId.lean; chain-obl/21	finite	partly
+30	Meaning = derivation (F17)	AllSizes2.lean (meaning_is_derivation); ForceDictionary deriveFormula_sound_complete; chain-obl/10_30	all sizes (in .obl dictionary)	yes
+31	Identity = recovery of the name	LangId.lean; chain-obl/31	finite	yes
+32	Two remain two	LangId.lean; chain-obl/04	finite	yes
+33	Sovereignty is one bit	LangId.lean; OblBridge.lean (turn_involution); chain-obl/04	finite + all sizes	yes
+34	Addressability not locally certifiable	LangId.lean	finite	outside
+35	Communication: joint records force XOR	CommGauge.lean; chain-obl/35_38	finite	yes
+36	Least one-way message = distinct rows	CommGauge.lean	finite	partly
+37	Conservation = injectivity + transcript (largest fibre)	AllSizes2.lean (transcript_lower, transcript_exists); chain-obl/35_38	all sizes	yes (instance)
+38	Gauge class = Wilson loops; 2^(E-V+1) classes	AllSizes2.lean (gauge_iff_loops); GaugeCount.lean; chain-obl/35_38	all sizes	loops yes; count outside
+39	Crossing sign is a cocycle with antisymmetric part B	AllSizes.lean (cocycle); OblBridge.lean (mul_assoc); chain-obl/08	all sizes (on .obl dictionary)	yes
+40	Reversible cost = growth of histories (log2 phi)	GenProbTime.lean	finite, one object	outside
+41	Probability forced only at forced points	GenProbTime.lean	finite	outside
+42	Clock derived; moduli 1, 2, 4 only (receiver)	GenProbTime.lean	finite, one object	outside
+43	Order counted, not timed	GenProbTime.lean; chain-obl/24	finite	yes
+44	Crossing law = name-independence	AllSizes.lean; OblBridge.lean	all sizes	yes
+45	Firing freedom is one global bit	AllSizes2.lean (one_global_bit)	all sizes	outside
+46	No comparison-only rule chooses the actor	AllSizes2.lean (enabled_transitive); Selection.lean (no_invariant_choice); OblBridge.lean (turn_by_target); chain-obl/04	all sizes	yes (instances)
+47	Profile records narrow choice to pairs, never one	AllSizes.lean (turn_add_silent); Selection.lean (never_unique); Firing.lean	all sizes	yes (instances)
+48	No law from the comparison alone can choose	Selection.lean	all sizes	outside
+49	Candidate laws each bring in a datum	Candidates.lean; Fpolicy.lean (2 rows from source only)	finite, one object	outside
+50	Firing gap is a genuine primitive	Selection.lean + steps 44-49	all sizes + finite	outside (in .obl the program text supplies it)

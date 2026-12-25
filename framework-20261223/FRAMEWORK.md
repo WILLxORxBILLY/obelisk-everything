@@ -4,6 +4,8 @@ Agent-written, 2026-12-23. Billy's request for this session: walk through every 
 
 ## How to read this
 
+**Newest first.** The sections *Following the math* through *Where the chain ends* (Dec 24–25) are the newest part of this file. Where a dimension's own *Open* or status notes conflict with them, the chain sections supersede. `CHAIN.md` is their short form, `STATUS.tsv` lists every step with its check, and `NEXT.md` lists the open work.
+
 **Short form:** `CHAIN.md` gives the 47-step chain in a few pages, with one line and one check per step.
 
 **One object.** Obelisk is not a theory plus tools, and not a software build. Billy, Dec 20, 13:33 UTC: "The language is the logic is the math is the meaning is the memory" (WRITE-UP Q30). Each "dimension" below is one face of the same object. Section 5 of every dimension says how that face is the same object as the others, and how it is written in `.obl`.
@@ -413,7 +415,7 @@ refute reuse(profiles, v_both, [turn(A)])
 - Dec 21: Billy's note that the cone is derived; a Dec 22 survey reads it as combinatorics, then sign, then cone, "as a fusion 2-category boundary" (`gap-geometry-007`, `-008`). The last step has no joining statement.
 - Dec 21, UI 7:29 AM: "The geometry is representing consequences of the distinctions and their composition. It supplies no independent dynamics." (`ov-fork-016`). Billy, UI 4:57 AM: "The geometry will never "establish" any "dynamics"" (Q134).
 - Dec 21, crossing levels: "the full two-level frontier": `3721U ≥ 3t(64t − 61)` (`OV:02-current/Fork-load-bearing-excerpts-sprint30.md:271`) [written].
-- **Slope 1 is stipulated, not derived** (see Contradiction C4).
+- **Slope 1:** the source says it is stipulated in `Primitives.lean`; chain step 9 settles C4. The slope is derived from pooled comparison counts, and only the real completion is supplied.
 - Early: Oct 22, a given 45 degree cone (`gap-geometry-046`); about Dec 9, "there is no cone" (`gap-geometry-043`).
 
 **5. Same object, and `.obl`.** The chart is a picture of Force (dimension 3): cone = forced, cylinder = blind. Unfurling: `ds² = dd²/(1−d²) + (1−d²)dφ²`; "The first coefficient is exactly the binary Fisher information." (`OV:02-current/Fork-load-bearing-excerpts-sprint30.md:156-164`). In `.obl`: `read onceBit = other(mark,target)`; `read twiceBit = other(onceBit,target)` (lines 22-24), the program the chart is computed from. The v6 word `witness` computes a squared commutator that is zero exactly when a line attaches to a shared port (`DICTIONARY.md`, word 15).
@@ -919,7 +921,7 @@ What is still supplied, in every dimension, is what happens next: which step, in
 
 ## What I could not check
 
-- **No Lean from the collection was compiled.** Every "[Lean, source]" is the source's word. My own Lean file covers only the small finite and abstract laws listed in it.
+- **Lean from the collection:** only `ForceDictionary.lean` (the `.obl` kernel dictionary) was compiled, with one documented change; its ten theorems check (`checks/OblBridge.lean`). Every other "[Lean, source]" in this file is the source's word, not my check. My own Lean checks are listed in the chain sections.
 - **Overnight material** is rebuilt from screen recordings. 121 gaps remain open in the Drive v11 count (Q92); this repo's v10 says 177 of 891 (Q91). Clipped text was not filled in.
 - **The `.obl` evaluator needed a stand-in.** `obelisk-lang` depends on `obelisk-v8/rust/crates/obelisk-core`, which is not in the collection, the sealed research repo or GitHub (probably on the Mac mini). With Billy's permission I built it in scratch against a stand-in for the two items it imports (`checks/obl/receipts/obelisk-core-STANDIN.rs`) and ran my eight `.obl` files: **80 of 80 judgments satisfied**, receipts in `checks/obl/receipts/`. None of the files declares `compare`, so no judgment touches the stand-in `Space`; only its JSON `receipt` wrapper is used. The Drive receiver replay ran 525 force judgments with an independent parser (`DRIVE:WITNESS` §4).
 - **The Drive files** were read in full through the Drive connector on Dec 23 (sixteen Markdown syntheses, listed under the citation key). Their zips are extracts of Billy's sealed repository `obelisk-research-20261220` at `9eed5b7`. I cloned that commit and matched all 15,974 of its files by git blob hash: every one is already in this collection, byte for byte. So the theory sources inside the Drive zips are here, and the main ones are now cited directly. What the zips add beyond that is the recovery team's replay scripts, receipts and crosswalks, which I did not fetch. The v11 master (15 parts, 11.3 GB) was not opened. Drive quotes were copied from the Drive text and could not be checked by script against a local file.

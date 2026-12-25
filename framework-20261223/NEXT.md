@@ -1,0 +1,19 @@
+# Open work, best first
+
+Agent-written, Dec 25, 2026. Each item says what to do, why, and what "done" looks like.
+
+1. **Rerun against the real `obelisk-core` when the Mac mini is back (about Jan 1).** Replace `tools/obelisk-core-standin` with `obelisk-v8/rust/crates/obelisk-core`. Then run `tools/run_all.sh`. Done when every `.obl` file passes on the real crate, or each difference is explained.
+2. **Fold in the Mac mini's newer work.** That machine holds material newer than the collection. Read it newest first and update `FRAMEWORK.md`, `CHAIN.md` and `STATUS.tsv` wherever it moves a step. Done when every newer file has been read and either cited or marked as not bearing on the chain.
+3. **Recompute the last two source-only rows of the candidate table (step 49).** These are "repeat the ordered crossing" (zero of 119 first moves) and "least wiring extension" (controller 31). Both need the full 10-port graph from `3-studies/exchange-and-witnesses/origin-29078` and `witness-29078`. Done when both rows are recomputed from the graph.
+4. **Make the finite `#eval` results kernel proofs.** Restate the counts in `Wiring`, `Reduce`, `Fpolicy`, `Candidates`, `Dynamics` and `GenProbTime` as theorems proved by `decide` or `native_decide`. Done when every finite claim is a theorem, or is marked as a computation.
+5. **Remove `Classical.choice` from `sign_antisymmetry`** (`checks/OblBridge.lean`), to match the dictionary's zero-classical standard. Done when `#print axioms` shows only `propext` and `Quot.sound`.
+6. **State more steps in `.obl`.** Step 22 could be partly stated with `compile` and `turn` transforms on profile spaces, and step 36 with a message column. Done when each "outside" step in `chain-obl/README.md` is either written in `.obl` or has its reason confirmed.
+7. **Settle the open register questions with Billy.** Which `.obl` words are final (31 or 32; whether `model` stays); whether the constant is primitive, as the language treats it, or derived, as step 2 allows; and what supplies the firing (step 50). These are his calls.
+8. **Watch the Drive.** New syntheses kept arriving through Dec 23. The newest read is `PUBLIC-RECORD-AND-INVARIANT-RECOVERY.md` (Dec 23 21:15 UTC); nothing newer existed at Dec 24 12:20 UTC.
+
+## Standing rules for anyone continuing
+
+- Cite every claim with the exact quote, file path and date. Mark your own reading as yours.
+- Write each new check as a file under `checks/` or `chain-obl/` with its log, add a row to `STATUS.tsv`, and make sure `tools/run_all.sh` runs it.
+- Never edit collected files. Scratch work goes outside the repo.
+- Prefer stating a step in `.obl` and having `obelisk-lang` decide it. Use Lean for what the language cannot state, and say so.

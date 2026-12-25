@@ -31,6 +31,7 @@ Plain English, short, no jargon. He decides what goes where. Do not publish or s
 - `20261222-codex-recovery-additions`: files that are new or changed in two later versions of that zip. `new-in-1.69GB-version.zip` is from 07:38 CST, Dec 22, and `new-in-3.26GB-version.zip` is from 08:42 CST, Dec 22. Read all of them together; where they differ, the 3.26 GB set is the newest. Its own README (master v10) counts 177 of 891 gaps still open.
 - `20261222-this-mac`: Obelisk files from his MacBook. In `developer/obelisk-research-preview`, the `.git` folder is renamed `dot-git`.
 - `20261222-drive-exports-obelisk-parts`: the Obelisk parts of two Dec 20 exports.
+- `framework-20261223`: agent-written walkthrough of the formal framework, with the chain of 50 steps checked in Lean and in `.obl` (Dec 23–25). Start at its `README.md`. To recheck it, run `tools/setup.sh`, then `tools/run_all.sh`.
 - `*.sha256`: checksums of the copied files, taken before large files were split.
 
 GitHub does not take files over 100 MB, so those are stored in pieces, in a folder named `<file>.parts`. `./rejoin.sh` rebuilds every one next to its folder and checks it. Rebuilt files are ignored by git.
