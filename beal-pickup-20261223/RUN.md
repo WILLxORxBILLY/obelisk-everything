@@ -59,7 +59,8 @@ has no saved output; it was a search tool whose finds are reported in section 2b
 ## Lean
 
 Install Lean 4 with elan (`curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | bash -s -- -y`),
-then `lean lean/UpdateForm.lean` and `lean lean/PairLaw.lean` (saved: `lean/check.log`, which also holds the rerun of
+then `lean lean/UpdateForm.lean`, `lean lean/PairLaw.lean` and `lean lean/Readings.lean` (about a
+minute; saved: `lean/check.log`, which also holds the rerun of
 `20261222-repo-obelisk-obl-foundations/obl-a1-a2-derivation/Boundary.lean`).
 
 ## Quotes

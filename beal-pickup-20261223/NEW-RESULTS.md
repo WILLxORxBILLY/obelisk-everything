@@ -1382,6 +1382,21 @@ reading I, erase nothing and F6:
 
 Each is a theorem for every carrier. The register files are unchanged.
 
+### 14k. The readings theorem of 8d, in Lean (`lean/Readings.lean`)
+
+The finite core of the B14 chain is proved by kernel evaluation (Lean 4.37.1; `lean/check.log`).
+- **`only_0011`:** for every primitive period from 1 to 12, 8,190 lists, two tests are met only
+  by the four rotations of 0011:
+  - each value of the current reading leaves the next one free (F16 fibre by fibre);
+  - the current and previous readings fix the next (F15 with one added reading).
+- **`rotations_meet`:** those four rotations meet both tests.
+
+Primitivity matters. Without it, 00110011 also passes: it is 0011 written twice. The Python
+check of 8d counted primitive readings too.
+
+For every period, the step is 8d's counting argument, still in prose. A reading fixed by its
+last two values has at most four states, so its period is at most 4, and 1 to 4 is covered here.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?

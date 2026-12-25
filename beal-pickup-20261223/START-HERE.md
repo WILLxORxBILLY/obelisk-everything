@@ -73,8 +73,9 @@ then went down to the primitives of the theory. Three files carry the content:
 1. Done on 2026-12-25: 14g proved for every space (14h); the 23 December syntheses copied
    into `5-conversations/20261223-drive-recovery-syntheses/` at Billy's word, quotes checked.
 2. Done on 2026-12-25: the grammar step and no priority (14i) and no last step (14j) in Lean.
-   Next in the same line: the B14 chain (8 to 8d) in Lean. The readings theorem of 8d and
-   the orders of the 21 word types are finite, so they are within reach.
+   The readings theorem of 8d in Lean, periods up to 12 (14k). Next in the same line: the
+   four-state counting step of 8d in Lean (then 8d holds for every period), and the orders of
+   the 21 word types (`rooted/Orders.obl` has them in .obl).
 3. **Write sections 10 (claim 1) and 11 (the stopped-world test) as native .obl.** They are
    the two spine pieces still checked only in Python.
 4. **Join with the deep pass on `claude/modest-ramanujan-xt1cwm`.** It holds WHY-A-STEP and
