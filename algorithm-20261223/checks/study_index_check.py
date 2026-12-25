@@ -11,14 +11,15 @@ def read(path):
     return r.stdout.decode('utf-8','ignore') if r.returncode==0 else None
 rows=json.load(open(os.path.join(HERE,'study_index.json')))
 st=collections.Counter(); bad=[]
-import shutil, tempfile, zipfile
+import shutil, tempfile, zipfile, atexit
 def read_doc(path):
     # PDF via pdftotext, Word via its word/document.xml; files from git are copied to a temporary folder first
     src=path if os.path.isfile(path) else None
     if src is None:
         b=subprocess.run(['git','cat-file','blob','HEAD:'+path],capture_output=True)
         if b.returncode: return None
-        src=os.path.join(tempfile.mkdtemp(prefix='si-'),os.path.basename(path)); open(src,'wb').write(b.stdout)
+        tmp=tempfile.mkdtemp(prefix='si-'); atexit.register(shutil.rmtree,tmp,True)
+        src=os.path.join(tmp,os.path.basename(path)); open(src,'wb').write(b.stdout)
     if path.lower().endswith('.pdf'):
         if not shutil.which('pdftotext'): return None
         return subprocess.run(['pdftotext',src,'-'],capture_output=True).stdout.decode('utf-8','ignore')

@@ -77,7 +77,9 @@ def rebuilt_zip(z):
     import tempfile, hashlib
     parts=sorted(f for f in subprocess.run(['git','ls-files',z+'.parts'],capture_output=True,text=True).stdout.split() if '/part-' in f)
     if not parts: _rebuilt[z]=None; return None
-    out=os.path.join(tempfile.mkdtemp(prefix='qc-zip-'),os.path.basename(z)); h=hashlib.sha256()
+    import atexit, shutil
+    tmp=tempfile.mkdtemp(prefix='qc-zip-'); atexit.register(shutil.rmtree,tmp,True)   # removed when the run ends
+    out=os.path.join(tmp,os.path.basename(z)); h=hashlib.sha256()
     with open(out,'wb') as fo:
         for f in parts:
             b=subprocess.run(['git','cat-file','blob','HEAD:'+f],capture_output=True).stdout; fo.write(b); h.update(b)
