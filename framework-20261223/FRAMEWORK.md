@@ -892,7 +892,7 @@ Files 01, 03, 04, 24 and 31 use `compare` and `turn` through my stand-in `obelis
 - `mul_assoc`: the word product is associative, so its sign is a cocycle (step 39).
 - `sign_antisymmetry`: two words' signs in opposite orders differ exactly when their comparison is 1 (steps 8 and 26).
 
-The first seven use only `propext` and `Quot.sound`, with no `Classical.choice`, matching the dictionary's own standard. `sign_antisymmetry` also uses `Classical.choice`, which comes from automation. So the core of the chain is now proved about the language's definitions, not about my encodings.
+The first seven use only `propext` and `Quot.sound`, with no `Classical.choice`, matching the dictionary's own standard. `sign_antisymmetry` now uses no axioms at all (Dec 25): it reduces to a finite table of 4 phases × 4 phases × 2 × 2 dot bits (`sign_core`), which the kernel decides. So the core of the chain is now proved about the language's definitions, not about my encodings.
 
 **The chain inside the existing Obelisk core** (Dec 25; `checks/ExistingBridge.lean`, `checks/build_v6core.sh`). Billy asked me to follow the theorems and proofs that existed before me. The existing core is `2-core-and-proofs/20261222-repo-obelisk-v6/core`: 955 files, Lean core only. I built it, from a copy outside the repo, with its declared toolchain, Lean 4.36.0. **It builds in full: 1,914 jobs, 0 errors.** Its 7,464 guard entries pin each declaration's exact statement and axioms with `#guard_msgs`, so a clean build means every one checks exactly as recorded. The source has no `sorry`, no `axiom` of its own, no `native_decide` and no `implemented_by`. The axioms used are only `propext`, `Classical.choice` and `Quot.sound`, and 729 declarations use none.
 - **The chain's objects are the core's objects.** Proved in `ExistingBridge.lean`: fusion is the core's `fuse`, which is XOR of rails. The two dualities are its `d1` (swap) and `d2` (complement after swap). The chain's crossing (2x − y mod 4, x) is its `Bq`. The chain's derived rule F(x, y) = x ⊕ s(x ⊕ y), in rails, is its `sq4`.
@@ -930,6 +930,8 @@ The other 239 fail on missing names or cannot resolve an import. They mostly nee
 - **Step 27:** `BlochBall.factor_through_r`: the three-direction ball reduces to the real slice.
 
 So steps 12, 13, 15, 16 and 17, which I had checked myself, were already proved in the existing core over the reals, in the same form.
+
+**The Palomar packages** (`checks/build_palomar.py`, `checks/build_palomar.log`). These are the four outside problems in `2-core-and-proofs/20261222-repo-obelisk-palomar`: `hc4-nine`, `parity-wyner`, `rectangular-harper` and `two-port-visibility`. All 18 of their modules compile under their own pins, Lean 4.36.0 and Mathlib v4.36.0. Every `Solution` theorem uses only the standard axioms. That they build is all I checked. I did not check that each `Solution` states exactly what its `Challenge` asks.
 
 **Where the chain ends.** Every dimension of the framework has now been forced through the one comparison B and its one test (steps 1 to 50, 23 Lean files, all exit 0; every step that has a size parameter is proved for every size). Each is the test read at a different level: algebra, logic, memory, geometry, entropy, orthogonality, symmetry, composition, cost, dynamics, physics, language, identity, communication, conservation, gauge, generation, probability and time. The supplied items, collected:
 - the first other pair;

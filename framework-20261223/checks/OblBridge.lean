@@ -160,17 +160,17 @@ theorem mul_assoc {m : Nat} (w1 w2 w3 : SignedWord m) :
     cases SignedWord.dotBits w1.z w2.x <;> cases SignedWord.dotBits w1.z w3.x <;>
       cases SignedWord.dotBits w2.z w3.x <;> simp <;> omega
 
+/-- the finite core of the sign law: 4 × 4 phases and two dot bits, decided by the kernel -/
+lemma sign_core : ∀ (a b : Fin 4) (d e : Bool),
+    (decide (2 ≤ (a.val + b.val + (if d then 2 else 0)) % 4) ≠
+      decide (2 ≤ (b.val + a.val + (if e then 2 else 0)) % 4)) ↔ (d ≠ e) := by decide
+
 /-- two words' signs in opposite orders differ exactly when the words anticommute,
 i.e. when their comparison ⟨z₁, x₂⟩ ⊕ ⟨z₂, x₁⟩ is 1 (steps 8 and 26), every number of cells -/
 theorem sign_antisymmetry {m : Nat} (w1 w2 : SignedWord m) :
     (SignedWord.signBit (SignedWord.mul w1 w2) ≠ SignedWord.signBit (SignedWord.mul w2 w1)) ↔
-      (SignedWord.dotBits w1.z w2.x ≠ SignedWord.dotBits w2.z w1.x) := by
-  unfold SignedWord.signBit SignedWord.mul
-  simp only
-  have h1 := w1.phase.isLt; have h2 := w2.phase.isLt
-  rcases Bool.eq_false_or_eq_true (SignedWord.dotBits w1.z w2.x) with e1 | e1 <;>
-  rcases Bool.eq_false_or_eq_true (SignedWord.dotBits w2.z w1.x) with e2 | e2 <;>
-  simp only [e1, e2] <;> simp <;> omega
+      (SignedWord.dotBits w1.z w2.x ≠ SignedWord.dotBits w2.z w1.x) :=
+  sign_core w1.phase w2.phase (SignedWord.dotBits w1.z w2.x) (SignedWord.dotBits w2.z w1.x)
 end ObeliskBridge
 
 #print axioms ObeliskBridge.pairD_symm
