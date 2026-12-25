@@ -53,3 +53,4 @@ v6core	Existing Obelisk core (v6 core/, Lean 4.36.0) builds in full	checks/build
 v6root	Existing Analysis layer (v6 root, Mathlib v4.36.0) builds	checks/build_v6root.sh; checks/AnalysisBridge.lean	all modules 0 errors incl. the 21 MB KrylovPBHCertTen certificate (only the Physlib smoke-test guard import is left out)	n/a
 studies	Study proof files cited by the chain, against the existing corpus	checks/study_sweep/	92 of 331 compile (no sorry); the rest need v7 core modules absent from the collection	n/a
 palomar	Four Palomar outside-problem packages build	checks/build_palomar.py	18 of 18 modules compile; Solution theorems use only standard axioms	n/a
+49x	Candidate rows: repeated crossing 0/119; least wiring extension = policy 31	checks/Extension.lean	Lean #eval, recomputed from the source's definitions; graph reconstruction checked against the legality table	n/a

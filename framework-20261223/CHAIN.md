@@ -88,7 +88,7 @@ Agent-written, 2026-12-24. This is the short form of the chain in `FRAMEWORK.md`
     - Least memory leaves 32 policies and does not select.
     - Preserving a unique source picks I E H H I (policy 23). Recomputed here from the graph [finite: `Candidates.lean`]. It uses the direction of time; its time-reverse selects nothing.
     - Composed obligations pick the F policy, using a probe length. Recomputed here: 77 obligations, 48 compliant policies, and only F reaches both minima [finite: `Fpolicy.lean`].
-    - The least wiring extension picks controller 31, using an extension choice.
+    - The least wiring extension picks controller 31, using an extension choice. [recomputed: `checks/Extension.lean`; repeating the crossing passes on 0 of 119 first moves]
     - Repeating the crossing allows no move on the actual wiring.
     - A returning history mark still needs a pulse.
 50. **Verdict: the firing gap is a genuine primitive.** Every selecting candidate adds a datum B lacks, and the three that select disagree (C17).
