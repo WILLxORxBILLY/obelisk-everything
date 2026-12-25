@@ -35,8 +35,9 @@ then went down to the primitives of the theory. Three files carry the content:
 - **What is performed is every positive comparison** (11b): decision 1, decision 3; the
   grammar step is proved in Lean (14i, `witnessed_performs_every_positive`).
 - **The turn and "perform every positive comparison" are one law** (14e).
-- **Steps never stop** (11, 11b): decision 2 with the above. Any stop or priority belongs to a
-  formulation (a `model` or `case` scope, F12).
+- **Steps never stop** (11, 11b): decision 2 with the above; proved in Lean for every carrier,
+  with every step new (14j). Any stop or priority belongs to a formulation (a `model` or `case`
+  scope, F12).
 - **A step adds a distinction** (10): F22, self-silence, identity of indiscernibles; narrowed to
   the F22 state class (14c).
 - **The quarter turn 0011** (8 to 8d, native in `rooted/`): F16 fibre by fibre plus step 5
@@ -71,9 +72,9 @@ then went down to the primitives of the theory. Three files carry the content:
 
 1. Done on 2026-12-25: 14g proved for every space (14h); the 23 December syntheses copied
    into `5-conversations/20261223-drive-recovery-syntheses/` at Billy's word, quotes checked.
-2. Done on 2026-12-25: the grammar step and no priority in Lean (14i). Next in the same line:
-   put the stopped-world step of section 11 into Lean, that under reading I and no priority
-   every performed step forces a later one (checked at N = 4 and 16 so far).
+2. Done on 2026-12-25: the grammar step and no priority (14i) and no last step (14j) in Lean.
+   Next in the same line: the B14 chain (8 to 8d) in Lean. The readings theorem of 8d and
+   the orders of the 21 word types are finite, so they are within reach.
 3. **Write sections 10 (claim 1) and 11 (the stopped-world test) as native .obl.** They are
    the two spine pieces still checked only in Python.
 4. **Join with the deep pass on `claude/modest-ramanujan-xt1cwm`.** It holds WHY-A-STEP and

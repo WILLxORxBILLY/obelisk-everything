@@ -963,7 +963,8 @@ trace, and the semantics must not silently rewrite a derivation into its profile
   the trace item (24 new comparisons forced at N = 4, 1,920 at N = 16, touching every trace
   item). Those comparisons involve the trace, so they come after it: they are next steps.
   Each makes a new trace item, and the same argument applies again.
-- So there is no last step: every performed step forces a later one. Rounds grow (with
+- So there is no last step: every performed step forces a later one (proved for every carrier
+  in Lean, 14j). Rounds grow (with
   symmetric closure 12, 24, 48 at N = 4; 960, 7,680, 61,440 at N = 16). Every new trace has
   a nonzero profile with a positive partner, so the chain never stalls (section 10). (The 24
   and 1,920 count comparisons forced by the swaps; the 12, 960 count those the first round's
@@ -1343,6 +1344,44 @@ Both are theorems for every carrier. Still outside Lean: reading I (Billy's deci
 register, invariants 13 and 14) and the step from it to "no last step", which rests on 11b's
 argument, checked at N = 4 and 16.
 
+### 14j. No last step, in Lean (`lean/PairLaw.lean`)
+
+Section 11's argument, checked so far at N = 4 and 16, is now proved for every carrier. It builds
+on 14i. The setting:
+- items carry profiles, and every profile has an item;
+- what is performed is decided by a grammar law read through profiles (D1, F3; reading I: trace
+  items are items, compared through their profiles);
+- performing i against j makes a trace item with profile `prof i + prof j`;
+- the space is nondegenerate (F8: every nonzero profile has a positive partner).
+
+**The theorems:**
+- **`no_last_step`:** every performed step has a later performed step that uses its trace.
+  - If the pair was positive, its trace profile is not zero: equal profiles compare silently,
+    by self-silence. So it has a positive partner, and the law performs that pair: no priority,
+    14i.
+  - If the pair was silent, the law performs silent pairs, and the trace compared with itself
+    is one.
+- **`endless_chain`:** from one witnessed comparison (F2 read as witnessed) there is an endless
+  chain of performed steps, each using the trace of the one before.
+- **`endless_chain_of_new_steps`:** read reading I as F13 gives it, a trace being a derivation
+  one step deeper than what it was made from. Then no two steps of the chain use the same trace
+  item: every step is new.
+
+Under reading E (a trace is the existing item with its profile), no such depth can exist: the
+trace of the zero profile with itself would be deeper than itself. The chain then only revisits
+old comparisons, which F22 does not count as new steps. So the depth hypothesis is exactly where
+reading I does its work.
+
+Axioms: `propext`, `Classical.choice`, and `Quot.sound` (from the arithmetic tactic); no `sorry`.
+
+**What is now machine-checked from the start.** From F2 read as witnessed, the closed grammar,
+reading I, erase nothing and F6:
+- every positive comparison is performed;
+- each performance is a turn;
+- there is no last step, and every step is new.
+
+Each is a theorem for every carrier. The register files are unchanged.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
@@ -1364,7 +1403,7 @@ argument, checked at N = 4 and 16.
     F22, self-silence and the identity of indiscernibles.
 9c. That a step happens at all: settled by Billy's F2 reading (WHY-A-STEP.md). That a next
     step happens: forced under reading I (11, adopted by Billy on 2026-12-24) with no priority
-    in the bare frame (11b, adopted 2026-12-24). The turn itself: derived from F2 (witnessed),
+    in the bare frame (11b, adopted 2026-12-24); proved for every carrier in Lean (14j). The turn itself: derived from F2 (witnessed),
     the closed grammar, erase nothing and F6 (14e to 14i; the whole chain proved in Lean, 14i).
 10. Lean: none of the written proofs of the record or of this folder was machine-checked here.
    The Lean sources of the Beal session are not in this collection. The parity argument
