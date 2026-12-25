@@ -44,7 +44,7 @@ Earlier results that stand: the 29-class counts (`twentynine_check.py`); in Beal
 - Joint readings under the process's own weights: two probes are not independent; not worked out.
 - How a formulation (a `model` or `case` scope, F12's 𝒜) adds priorities and stops, and what that does to continuation and weights.
 - Whether the process weights meet the finite-law fair law (2^−length) as the rank grows, and what the missing zero meaning means there.
-- The Beal route and the operator route to a quarter turn: "the bridge identifying their measures and carriers is not yet proven" (Q258).
+- The Beal route and the operator route to a quarter turn (Q258). Tested in `open-questions/BRIDGE.md`: under Beal's own stationary law the operator route's condition PTP = 0 holds, and both give a right angle, but they are different operators on different planes (no change of basis identifies them). Open: whether some other record choice joins them.
 - The Born-rule routes rest on their own premises; the tie requirement is equivalent to the rule (q3-008).
 
 ## How to check everything
@@ -57,7 +57,7 @@ Earlier results that stand: the 29-class counts (`twentynine_check.py`); in Beal
 
 Last run, 2026-12-25, after the second audit's fixes: all 12 checks reproduce their logs (logs regenerated where checks were corrected). Quotes: 438 exact, plus 2 "loose", which match once the JavaScript escapes in their source files are undone.
 
-Quotes from Billy's Drive files need copies of them. `DRIVE-SOURCES-FOR-QUOTES.tsv` lists every one with its Drive file id and checksum, and the local folder name for archives. These copies are not in the repo yet: where they go is Billy's call.
+Quotes from Billy's Drive files need copies of them. `DRIVE-SOURCES-FOR-QUOTES.tsv` lists every one with its Drive file id and checksum, and the local folder name for archives. Copies are now in the collection on branch `claude/charming-lamport-jwhw0a`, folder `5-conversations/20261223-drive-recovery-syntheses/` with a checksum file (added by the other session, 2026-12-25), not yet on this branch. `tools/build_labels.py` expects the archives unzipped under the local names in the manifest.
 
 ## Working rules this pass learned
 
@@ -65,6 +65,10 @@ Quotes from Billy's Drive files need copies of them. `DRIVE-SOURCES-FOR-QUOTES.t
 - Before concluding, check the memory notes and the other working branches. A decision taken in another session changed a result here.
 - Mark every join that is mine as "my reading". Say "supplied" for anything a source supplies.
 - A check script must compute what its PASS line says, never set a flag by hand.
+
+## Notes on the other branch
+
+- Its Lean theorem `witnessed_performs_every_positive` (`beal-pickup-20261223/lean/PairLaw.lean`) is proved for laws that "use only the four anchored leaves". That restriction is the no-priority premise (audit E-01), so it proves the classification, not that there is no priority.
 
 ## Branches
 
