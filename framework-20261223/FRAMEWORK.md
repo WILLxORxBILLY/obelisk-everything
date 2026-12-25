@@ -870,6 +870,21 @@ So every row of the candidate table is now recomputed. None remains source-only.
 
 Each uses at most the axiom `propext`, and eight use none. The rest stay `#eval`: they are too heavy for the kernel (Wiring's 97-state fixed point, the 720-element group closure, the larger cost counts), use floating point, or have no decidable equality (Fpolicy, Candidates). For those, the evidence is compiled evaluation of my own definitions. The source counts they reproduce are listed with each step.
 
+**The 29 classes, as kernel theorems** (Dec 25; `checks/WiringCert.lean`, log beside it). The receiver's fixed points are too heavy for the kernel to recompute, so I gave them as certificates:
+- the 97 viable masks, with a death round for each of the other 159;
+- the class of each mask, with a death round for each of the 8,648 pairs across classes.
+
+The kernel checks the certificates in about one minute. Two theorems then turn the finite checks into the definitions:
+- `w0_viable_greatest` (and `w1_…`): every set of masks in which each member has a legal send into the set lies inside the stated 97. Those 97 are closed themselves, so they are exactly the preparations that can continue forever.
+- `classes_greatest`: every relation on viable masks that is closed under joint continuation lies inside "same class". "Same class" is closed itself (`closed2_ok`), so it is exactly the limit of the source's pair refinement.
+
+From these, `class_counts` gives:
+- 29 classes and 761 related pairs, matching the source's 9,409 → … → 761;
+- 24 classes with one common send and five with two, product 32 controllers;
+- 119 continuing edges (`w0_counts`).
+
+The finite checks use only `propext`; the two "greatest" theorems use the three standard axioms. So the source's central receiver result for wiring 0 (`gamma-necessity-01a2913b` §§1–3) is now proved in the kernel, not just evaluated.
+
 50. **The verdict.** Every candidate that selects adds one explicit datum the comparison does not contain: a direction of time with a preservation obligation, a probe length, or a least-extension choice. Reversing time turns the source law into a law that selects nothing, so its selection comes from the direction. The three that select pick three different policies (C17). By step 48 none of them can follow from B alone. *So the firing gap is a genuine primitive.* Whatever selects the next act is supplied, and the record's candidates are three different ways of supplying it.
 
 **Proved for every size** [Lean with Mathlib v4.15.0, mine: `checks/AllSizes.lean`, exit 0; `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`, no `sorry`]. The finite checks above stop at a size. These ten theorems remove the size bound for the steps they cover:
@@ -953,7 +968,7 @@ So steps 12, 13, 15, 16 and 17, which I had checked myself, were already proved 
 
 **The Palomar packages** (`checks/build_palomar.py`, `checks/build_palomar.log`). These are the four outside problems in `2-core-and-proofs/20261222-repo-obelisk-palomar`: `hc4-nine`, `parity-wyner`, `rectangular-harper` and `two-port-visibility`. All 18 of their modules compile under their own pins, Lean 4.36.0 and Mathlib v4.36.0. Every `Solution` theorem uses only the standard axioms. That they build is all I checked. I did not check that each `Solution` states exactly what its `Challenge` asks.
 
-**Where the chain ends.** Every dimension of the framework has now been forced through the one comparison B and its one test (steps 1 to 50, 27 Lean files of my own, plus two bridges into the existing core, all exit 0; every step that has a size parameter is proved for every size). Each is the test read at a different level: algebra, logic, memory, geometry, entropy, orthogonality, symmetry, composition, cost, dynamics, physics, language, identity, communication, conservation, gauge, generation, probability and time. The supplied items, collected:
+**Where the chain ends.** Every dimension of the framework has now been forced through the one comparison B and its one test (steps 1 to 50, 29 Lean files of my own, plus two bridges into the existing core, all exit 0; every step that has a size parameter is proved for every size). Each is the test read at a different level: algebra, logic, memory, geometry, entropy, orthogonality, symmetry, composition, cost, dynamics, physics, language, identity, communication, conservation, gauge, generation, probability and time. The supplied items, collected:
 - the first other pair;
 - the constant, where the parity of the comparison graph fails (step 2);
 - whether anything fires: one global bit (steps 4, 45);
