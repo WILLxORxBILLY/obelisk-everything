@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 45, 2026-12-25. **Start with `STATE.md`**: the short, current map of decisions, results, withdrawals and open items, and how to rerun every check. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 46, 2026-12-25. **Start with `STATE.md`**: the short, current map of decisions, results, withdrawals and open items, and how to rerun every check. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
 0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28, 02:52 and 03:49 UTC and ten more from 18:19 to 21:15 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 21, 00:40 to about 13:49 UTC (9:40 PM to 10:49 AM phone time). They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
@@ -234,7 +234,7 @@ The register's rule is "A deterministic choice respecting relabeling must be fix
 
 My reading: existence counts derivations and action counts meanings, which is F13's split (Q276). A trace taking part is still Billy's decision: "A derived profile is not self-admitting" (Q322). Details: `open-questions/SYMMETRY-PREMISE.md`.
 
-**What the grammar gives, and what it does not (corrected Dec 25 after audit).** A law about the pair (u, v), with leaves anchored only at u and v, can only be "nothing" or "every positive comparison" (with the constant 1, add "every silent" and "everything"). With F2 read as witnessed, every law left performs every positive comparison (checked, `tools/bare_law_check.py`). But version 42 called this "a theorem of the grammar", and that was wrong. Leaves can be anchored at any item (Q324), and F12 puts the available anchors and the execution law in a formulation (Q320, Q321). So limiting a law to the pair's own anchors is the no-priority premise itself. And "the law reads only profiles" is a second premise: F20 lets the law depend on the trace (Q302). The symmetry premise is two choices, P1 (the law reads meanings only) and P2 (no anchor beyond the pair). Billy adopted "no priority" on the condition that it be grounded. The argument given does not meet that condition, so it stands as P1 and P2 until he decides (`open-questions/SYMMETRY-PREMISE.md`).
+**What the grammar gives, and what it does not (corrected Dec 25 after audit).** A law about the pair (u, v), with leaves anchored only at u and v, can only be "nothing" or "every positive comparison" (with the constant 1, add "every silent" and "everything"). With F2 read as witnessed, every law left performs every positive comparison (checked, `tools/bare_law_check.py`). But version 42 called this "a theorem of the grammar", and that was wrong. Leaves can be anchored at any item (Q324), and F12 puts the available anchors and the execution law in a formulation (Q320, Q321). So limiting a law to the pair's own anchors is the no-priority premise itself. And "the law reads only profiles" is a second premise: F20 lets the law depend on the trace (Q302). The symmetry premise is two choices, P1 (the law reads meanings only) and P2 (no anchor beyond the pair). Billy adopted "no priority" on the condition that it be grounded. The argument given does not meet that condition, so it stands as P1 and P2 until he decides (`open-questions/SYMMETRY-PREMISE.md`). **What the existing theorems settle (Dec 25).** Billy: "Idk, just follow the math and logic and all the theorems and proofs that have existed before you". Inside one action no premise is needed. The A1 rigidity theorem (Lean, propext only) shows that if one map on all targets must preserve every comparison (Q332), the selector is none or every positive partner, "even allowing arbitrary nonlinear selectors" (Q333). That is checked here over all 65,536 selectors at N = 16 (`tools/rigidity_check.py`). Which item acts, and what the policy reads, are premises in every earlier theorem: anonymity "adds the further requirement" (Q334; the Echo theorem, Q336; the Seventh Participant theorem, Q337), and "The only state available to a policy is the current graph." (Q335). My reading of the logic: a law built only from what is given is fixed by every symmetry of what is given, so anonymity is what "nothing supplied" means. But under reading I the trace's derivation links are given, and anonymity on them allows a stop; anonymity on the present state forbids it. Following the existing theorems, decision 3 is taken as their working premise (anonymous selection on the present state), with its within-action part a theorem.
 
 ## The weights the bare process gives itself (Dec 25; corrected after audit)
 
@@ -621,6 +621,8 @@ In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open
 
 ## Corrections
 
+**Version 46.** Adds what the existing theorems settle about P1 and P2: inside one action, the A1 rigidity theorem (Lean) removes the premise; which item acts and what it reads are premises in every earlier theorem (anonymous, present-state policies); decision 3 is taken as that working premise, per Billy (Q332 to Q338).
+
 **Version 45.** Second audit (`audit-20261225/`), corrections: the "bare law" is not a theorem of the grammar, since limiting to the pair's anchors is the no-priority premise itself; the symmetry premise is two premises, P1 (the law reads meanings only) and P2 (no anchor beyond the pair); Billy's condition for decision 3 is not met by the argument given; equal weights need every meaning to start with one item; the constant-1 flood is withdrawn; the witness identity is a case of one already in the collection (Q331), not new; F15's witness is a pair the record fails to separate (here "fired" and "frozen" with one final state); the kept witness and the reading-I trace are different objects; stale text after the version 38 and 39 corrections removed; check lines that could not fail fixed or labelled.
 
 **Version 44.** Adds `STATE.md` (the current map), `tools/rebuild_and_check.sh` and `tools/build_labels.py` (rebuild and recheck everything from a fresh checkout; all 12 checks reproduce their logs), and `DRIVE-SOURCES-FOR-QUOTES.tsv` (every Drive source of a quote, with its Drive file id and checksum).
@@ -916,18 +918,18 @@ The full quotes are in `claims/WRITE-UP.jsonl`. Files that start with `drive:` a
 | Id | Date | File | Line or message |
 |---|---|---|---|
 | Q1 | 2026-12-12 | `3-studies/otherness/earlier/Obeliskal-Theory/notes/Glossary.md` | 5 |
-| Q2 | date unknown (session began 2026-12-11) | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/45` | 4185 |
-| Q3 | 2026-12-21 | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 3086 |
+| Q2 | 2026-12-13 12:31 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/45` | 4185 (45.2.3059) |
+| Q3 | 2026-12-21 00:11 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 3086 (main.md message 7776) |
 | Q4 | 2026-12-17 or later | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/CANON.md` | 19 |
 | Q5 | 2026-12-17 or later | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/CANON.md` | 20 |
 | Q6 | 2026-12-17 or later | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/CANON.md` | 21 |
 | Q7 | 2026-12-17 or later | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/CANON.md` | 22 |
-| Q8 | 2026-12-21 | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 3276 |
-| Q9 | date unknown (session began 2026-12-11) | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/33` | 630 |
-| Q10 | date unknown (session began 2026-12-11) | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/45` | 1118 |
-| Q11 | date unknown (session began 2026-12-19) | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/15` | 765 |
-| Q12 | date unknown (session began 2026-12-11) | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/45` | 4218 |
-| Q13 | date unknown (session began 2026-12-11) | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/45` | 4220 |
+| Q8 | 2026-12-21 00:27 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 3276 (main.md message 7783) |
+| Q9 | 2026-12-12 19:24 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/33` | 630 (33.1.6398) |
+| Q10 | 2026-12-12 02:12 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/45` | 1118 (45.2.305) |
+| Q11 | 2026-12-20 01:07 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/15` | 765 (15.1.979) |
+| Q12 | 2026-12-13 12:31 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/45` | 4218 (45.2.3059) |
+| Q13 | 2026-12-13 12:31 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/45` | 4220 (45.2.3059) |
 | Q14 | 2026-12-08 | `6-older/20261222-repo-obelisk-v4/context/03-research/sources/downloads/new-project-gemini-v4-session-print.txt` | 184 |
 | Q15 | 2026-12-05 or earlier | `6-older/20261222-repo-obelisk-v5/Obelisk/Recovery.lean` | 5 |
 | Q16 | 2026-12-15 or earlier | `2-core-and-proofs/20261222-repo-obelisk-v6/core/Obelisk/Recovery.lean` | 2 |
@@ -935,73 +937,73 @@ The full quotes are in `claims/WRITE-UP.jsonl`. Files that start with `drive:` a
 | Q18 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D7/text.md` | 22 |
 | Q19 | 2026-12-21 | `1-obl-language/obelisk_expression_session_agent_full_dossier.zip!obelisk_expression_session_agent_full_dossier/chapters/01_ARC_OF_REASONING_AND_FORMULATION_CHRONICLE.md` | 74 |
 | Q20 | 2026-12-21 | `1-obl-language/obelisk_expression_session_agent_full_dossier.zip!obelisk_expression_session_agent_full_dossier/chapters/05_SOVEREIGN_31_WORD_AGENT_HARNESS_SPECIFICATION.md` | 73 |
-| Q21 | 2026-12-19 or 20 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/6` | 2452 |
-| Q22 | 2026-12-21 | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 3976 |
-| Q23 | 2026-12-21 | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 3920 |
-| Q24 | 2026-12-21 | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 3929 |
-| Q25 | 2026-12-21 | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 3931 |
-| Q26 | 2026-12-18 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/45` | 15097 |
+| Q21 | 2026-12-20 02:48 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/6` | 2452 (6.1.6061) |
+| Q22 | 2026-12-21 00:40 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 3976 (main.md message 8233) |
+| Q23 | 2026-12-21 00:40 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 3920 (main.md message 8233) |
+| Q24 | 2026-12-21 00:40 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 3929 (main.md message 8233) |
+| Q25 | 2026-12-21 00:40 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 3931 (main.md message 8233) |
+| Q26 | 2026-12-18 17:07 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/45` | 15097 (45.3.12603) |
 | Q27 | 2026-12-21 | `1-obl-language/obelisk_session_c_0b90a1b2e4db364e_full_dossier.zip!obelisk_session_c_0b90a1b2e4db364e_full_dossier/01_MASTER_DOSSIER_DOCS/OBELISK_SESSION_FULL_DOSSIER.md` | 255 |
-| Q28 | 2026-12-21 | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 3972 |
-| Q29 | 2026-12-20 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/6` | 21417 |
-| Q30 | 2026-12-20 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/5` | 6320 |
-| Q31 | 2026-12-20 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/6` | 16284 |
-| Q32 | date unknown (session began 2026-12-12) | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/29` | 5716 |
-| Q33 | 2026-12-21 | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 3258 |
+| Q28 | 2026-12-21 00:40 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 3972 (main.md message 8233) |
+| Q29 | 2026-12-20 13:34 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/6` | 21417 (6.1.14205) |
+| Q30 | 2026-12-20 13:33 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/5` | 6320 (5.1.17080) |
+| Q31 | 2026-12-20 11:58 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/6` | 16284 (6.1.12961) |
+| Q32 | 2026-12-17 17:10 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/29` | 5716 (29.1.13198) |
+| Q33 | 2026-12-21 00:11 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 3258 (main.md message 7776) |
 | Q34 | 2026-12-21 | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/earlier-recovery/codex-reconstruction-md-and-latex.zip!sources/S07.md` | 2094 |
-| Q35 | 2026-12-18, 19:23 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/28` | 10704 |
+| Q35 | 2026-12-18 19:23 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/28` | 10704 (28.2.815) |
 | Q36 | 2026-12-17, 03:45 | `2-core-and-proofs/20261222-repo-obelisk-v7-ship/verification/dec17-0053-all-sessions.md` | 112 |
 | Q37 | 2026-12-17 | `3-studies/whole-picture-and-reviews/grand-synthesis-1218-d/Turns.tsv` | 65 |
 | Q38 | 2026-12-17 | `2-core-and-proofs/20261222-repo-obelisk-v7-ship/verification/dec17-0053-all-sessions.md` | 110 |
 | Q39 | 2026-12-17 or later | `4-outside-problems/20261222-repo-obelisk-research-20261220/obelisk-paper-discovery-20261220/works.csv` | 8230 |
 | Q40 | date unknown | `3-studies/outside-problems/lane3-dynamic-ports-noisy-synthesis-and-approval/lean/ObeliskAlgorithmForcedSynthesis.lean` | 13 |
-| Q41 | 2026-12-18, 19:23 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/28` | 10659 |
+| Q41 | 2026-12-18 19:23 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/28` | 10659 (28.2.815) |
 | Q42 | 2026-12-17 or later | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/CANON.md` | 19 |
-| Q43 | 2026-12-20 | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a29078-4de7-7ac1-9ff7-fd22dec5a9f6.js` | 6.1.5690 |
-| Q44 | 2026-12-20 | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a29078-4de7-7ac1-9ff7-fd22dec5a9f6.js` | 6.1.5690 |
+| Q43 | 2026-12-20 02:32 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a29078-4de7-7ac1-9ff7-fd22dec5a9f6.js` | 6.1.5690 |
+| Q44 | 2026-12-20 02:32 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a29078-4de7-7ac1-9ff7-fd22dec5a9f6.js` | 6.1.5690 |
 | Q45 | 2026-12-13 | `3-studies/apps-and-tools/earlier/obelisk-core/README.md` | 33 |
 | Q46 | 2026-12-13 | `3-studies/apps-and-tools/earlier/obelisk-core/PROVENANCE.md` | 3 |
-| Q47 | 2026-12-13 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.146 |
-| Q48 | 2026-12-13 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.6364 |
-| Q49 | 2026-12-13 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.6583 |
-| Q50 | 2026-12-13 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.6373 |
-| Q51 | 2026-12-12 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/40` | 742 |
-| Q52 | 2026-12-13 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.6728 |
-| Q53 | 2026-12-13 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.5189 |
+| Q47 | 2026-12-13 14:08 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.146 |
+| Q48 | 2026-12-13 18:05 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.6364 |
+| Q49 | 2026-12-13 18:22 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.6583 |
+| Q50 | 2026-12-13 18:07 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.6373 |
+| Q51 | 2026-12-12 07:55 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/40` | 742 (40.2.1317) |
+| Q52 | 2026-12-13 18:40 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.6728 |
+| Q53 | 2026-12-13 17:25 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.5189 |
 | Q54 | 2026-09-22 | `6-older/20261222-repo-obelisk-theory/theory/sources/l3-closure/ORIGINAL-DIALOGUE.md` | 2011 |
 | Q55 | 2026-10-19 | `6-older/20261222-repo-obelisk-theory/research/handoffs/obelisk-lead-handoff-20261109/OBELISK-WHAT-IT-IS.md` | 128 |
 | Q56 | 2026-11-12 22:12 UTC | `6-older/20261222-repo-obelisk-theory/research/handoffs/gemini-polarity-20261112/TRANSCRIPT.md` | 21 |
-| Q57 | 2026-11-16 or 17 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/GrandRead/history/133` | 1663 |
+| Q57 | 2026-11-16 or 17 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/GrandRead/history/133` | 1663 (133.1.1533) |
 | Q58 | 2026-11-17 | `4-outside-problems/20261222-repo-obelisk-research-20261220/obelisk-results-20261220/studies.csv` | 6991 |
 | Q59 | 2026-11-14 | `6-older/20261222-repo-obelisk-theory/research/handoffs/investigator-archive-20261114/INVESTIGATOR_ARCHIVE/record/transcript_verbatim.md` | 6724 |
 | Q60 | 2026-12-04 | `6-older/20261222-repo-obelisk-v5/reviews/2026-12-04/carryover/8-v2-v4.md` | 23 |
 | Q61 | 2026-12-08 | `6-older/20261222-repo-obelisk-v4/context/03-research/sources/retired-2026-12-08-gameplan/obelisk_v4_master_gameplan.md` | 34 |
 | Q62 | 2026-12-09 | `6-older/20261222-repo-obelisk-v4/context/03-research/sources/claude-theory-chat-2026-12-09/03-number-free-reduction-and-break-tests.md` | 56 |
 | Q63 | 2026-09-18 | `6-older/20261222-repo-obelisk-theory/research/handoffs/obelisk-lead-handoff-20261109/S2-meaning.md` | 31 |
-| Q64 | 2026-12-20 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/5` | 6321 |
+| Q64 | 2026-12-20 13:33 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/5` | 6321 (5.1.17083) |
 | Q65 | 2026-10-27 | `6-older/20261222-repo-obelisk-theory/archive/records/runs/20261027-contract-refresh-2/outputs/13-check-statements.txt` | 46 |
-| Q66 | 2026-12-20 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/6` | 2185 |
-| Q67 | 2026-12-20 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/6` | 2437 |
+| Q66 | 2026-12-20 02:21 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/6` | 2185 (6.1.5632) |
+| Q67 | 2026-12-20 02:30 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/6` | 2437 (6.1.5648) |
 | Q68 | date unknown | `1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/rust/src/ast.rs` | 214 |
 | Q69 | 2026-12-13 | `3-studies/apps-and-tools/earlier/obelisk-core/Sources/Compiler.swift` | 32 |
 | Q70 | 2026-12-10 | `4-outside-problems/20261222-repo-obelisk-research-20261220/sources/local/Downloads/Obelisk Master Synthesis, Memory Theorems, Checked-Forgetting Language & Lean 4 Formalization.md` | 99 |
 | Q71 | 2026-12-21 | `1-obl-language/obelisk_expression_session_agent_full_dossier.zip!obelisk_expression_session_agent_full_dossier/00_README_AND_MASTER_INDEX.md` | 3 |
 | Q72 | 2026-12-21 | `1-obl-language/obelisk_expression_session_agent_full_dossier.zip!obelisk_expression_session_agent_full_dossier/00_README_AND_MASTER_INDEX.md` | 55 |
-| Q73 | 2026-12-19 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/13` | 9539 |
+| Q73 | 2026-12-19 23:03 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/13` | 9539 (13.1.10570) |
 | Q74 | date unknown | `1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/rust/src/dictionary.rs` | 966 |
-| Q75 | 2026-12-12 | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a267b6-5db1-7e20-b07c-ece0ee34678b.js` | 33.1.1497 |
+| Q75 | 2026-12-12 01:50 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a267b6-5db1-7e20-b07c-ece0ee34678b.js` | 33.1.1497 |
 | Q76 | date unknown | `3-studies/exchange-and-witnesses/compose-audit-3e80/Strict.lean` | 4 |
-| Q77 | 2026-12-20 | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 29 |
-| Q78 | 2026-12-20 | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 2552 |
-| Q79 | 2026-12-20 | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 643 |
-| Q80 | 2026-12-20 | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 645 |
-| Q81 | 2026-12-20 | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 641 |
-| Q82 | 2026-12-21 | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 2570 |
-| Q83 | 2026-12-21 | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 2585 |
-| Q84 | 2026-12-20 | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 72 |
-| Q85 | 2026-12-21 | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 3922 |
-| Q86 | 2026-12-21 | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 3982 |
-| Q87 | 2026-12-21 | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 3928 |
+| Q77 | 2026-12-20 18:04 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 29 (main.md message 13) |
+| Q78 | 2026-12-20 23:59 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 2552 (main.md message 7420) |
+| Q79 | 2026-12-20 20:50 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 643 (main.md message 4512) |
+| Q80 | 2026-12-20 20:50 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 645 (main.md message 4512) |
+| Q81 | 2026-12-20 20:50 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 641 (main.md message 4512) |
+| Q82 | 2026-12-21 00:11 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 2570 (main.md message 7776) |
+| Q83 | 2026-12-21 00:11 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 2585 (main.md message 7776) |
+| Q84 | 2026-12-20 18:44 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 72 (main.md message 1356) |
+| Q85 | 2026-12-21 00:40 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 3922 (main.md message 8233) |
+| Q86 | 2026-12-21 00:40 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 3982 (main.md message 8233) |
+| Q87 | 2026-12-21 00:40 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 3928 (main.md message 8233) |
 | Q88 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D7/text.md` | 17 |
 | Q89 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D7/text.md` | 22 |
 | Q90 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D7/text.md` | 28 |
@@ -1020,10 +1022,10 @@ The full quotes are in `claims/WRITE-UP.jsonl`. Files that start with `drive:` a
 | Q103 | 2026-12-22 23:06 UTC (Drive time) | `drive:THE-OPERATIONAL-SPINE.md` | 100 |
 | Q104 | 2026-12-22 23:06 UTC (Drive time) | `drive:Codex-Obelisk-cross-lane-operational-spine-20261222.zip!README.md` | 3 |
 | Q105 | 2026-12-22 23:06 UTC (Drive time) | `drive:THE-OPERATIONAL-SPINE.md` | 107 |
-| Q106 | 2026-12-17 | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a26759-4efe-76b1-b0b8-2292d8568d7c.js` | 35.1.8852 |
-| Q107 | 2026-12-17 | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a26759-4efe-76b1-b0b8-2292d8568d7c.js` | 35.1.8852 |
-| Q108 | 2026-12-20 | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a266e7-3e80-7882-aeef-aa69f9fac4bc.js` | 9.1.32610 |
-| Q109 | 2026-12-20 | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a266e7-3e80-7882-aeef-aa69f9fac4bc.js` | 9.1.32610 |
+| Q106 | 2026-12-17 07:23 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a26759-4efe-76b1-b0b8-2292d8568d7c.js` | 35.1.8852 |
+| Q107 | 2026-12-17 07:23 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a26759-4efe-76b1-b0b8-2292d8568d7c.js` | 35.1.8852 |
+| Q108 | 2026-12-20 09:29 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a266e7-3e80-7882-aeef-aa69f9fac4bc.js` | 9.1.32610 |
+| Q109 | 2026-12-20 09:29 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a266e7-3e80-7882-aeef-aa69f9fac4bc.js` | 9.1.32610 |
 | Q110 | 2026-12-23 00:50 UTC (Drive time) | `drive:HOW-THE-BREAKTHROUGHS-BECAME-POSSIBLE.md` | 3 |
 | Q111 | 2026-12-23 00:50 UTC (Drive time) | `drive:HOW-THE-BREAKTHROUGHS-BECAME-POSSIBLE.md` | 3 |
 | Q112 | 2026-12-23 00:50 UTC (Drive time) | `drive:HOW-THE-BREAKTHROUGHS-BECAME-POSSIBLE.md` | 131 |
@@ -1032,22 +1034,22 @@ The full quotes are in `claims/WRITE-UP.jsonl`. Files that start with `drive:` a
 | Q115 | 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/archive/F23-F24-rolled-back.md` | 28 |
 | Q116 | 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/archive/F23-F24-rolled-back.md` | 38 |
 | Q117 | 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/archive/F23-F24-rolled-back.md` | 1 |
-| Q118 | 2026-12-18 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a288cc-d32f-75f3-a792-fdf4486cb123.js` | 20.2.1806 |
-| Q119 | 2026-12-18 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a288cc-d32f-75f3-a792-fdf4486cb123.js` | 20.2.1913 |
+| Q118 | 2026-12-18 20:31 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a288cc-d32f-75f3-a792-fdf4486cb123.js` | 20.2.1806 |
+| Q119 | 2026-12-18 20:38 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a288cc-d32f-75f3-a792-fdf4486cb123.js` | 20.2.1913 |
 | Q120 | 2026-10-23 | `6-older/20261222-repo-obelisk-theory/archive/records/runs/20261022-schreiber-reading/dialogue.md` | 11 |
 | Q121 | 2026-10-29 | `6-older/20261222-repo-obelisk-theory/archive/records/runs/20261029-head-note/NOTE.md` | 19 |
-| Q122 | 2026-12-17 | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a26759-4efe-76b1-b0b8-2292d8568d7c.js` | 35.1.8852 |
-| Q123 | 2026-12-13 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.8057 |
-| Q124 | 2026-12-20 | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a29203-e7d8-72b0-a291-3d4eaa6bb09e.js` | 5.1.17405 |
-| Q125 | 2026-12-20 | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a29203-e7d8-72b0-a291-3d4eaa6bb09e.js` | 5.1.17405 |
-| Q126 | 2026-12-20 | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a29203-e7d8-72b0-a291-3d4eaa6bb09e.js` | 5.1.17405 |
-| Q127 | 2026-12-13 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.155 |
-| Q128 | 2026-12-13 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.880 |
-| Q129 | 2026-12-13 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.7452 |
-| Q130 | 2026-12-13 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.7461 |
-| Q131 | 2026-12-13 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.7862 |
-| Q132 | 2026-12-13 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.7862 |
-| Q133 | 2026-12-20 | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a266e7-3e80-7882-aeef-aa69f9fac4bc.js` | 9.1.32610 |
+| Q122 | 2026-12-17 07:23 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a26759-4efe-76b1-b0b8-2292d8568d7c.js` | 35.1.8852 |
+| Q123 | 2026-12-13 19:47 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.8057 |
+| Q124 | 2026-12-20 13:42 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a29203-e7d8-72b0-a291-3d4eaa6bb09e.js` | 5.1.17405 |
+| Q125 | 2026-12-20 13:42 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a29203-e7d8-72b0-a291-3d4eaa6bb09e.js` | 5.1.17405 |
+| Q126 | 2026-12-20 13:42 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a29203-e7d8-72b0-a291-3d4eaa6bb09e.js` | 5.1.17405 |
+| Q127 | 2026-12-13 14:08 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.155 |
+| Q128 | 2026-12-13 14:44 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.880 |
+| Q129 | 2026-12-13 19:07 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.7452 |
+| Q130 | 2026-12-13 19:10 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.7461 |
+| Q131 | 2026-12-13 19:23 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.7862 |
+| Q132 | 2026-12-13 19:23 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.7862 |
+| Q133 | 2026-12-20 09:29 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a266e7-3e80-7882-aeef-aa69f9fac4bc.js` | 9.1.32610 |
 | Q134 | Dec 21, about 4:57 AM phone time | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!06-sprint30b/Fork-0130-to-0527-reconstruction.md` | 88 |
 | Q135 | 2026-12-21 00:27 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/conversation/Export.md` | 12 |
 | Q136 | 2026-12-21 00:30 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/conversation/Portfolio.md` | 3337 |
@@ -1246,6 +1248,13 @@ The full quotes are in `claims/WRITE-UP.jsonl`. Files that start with `drive:` a
 | Q329 | by 2026-12-20 | `1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md` | 116 |
 | Q330 | by 2026-12-20 | `1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md` | 113 |
 | Q331 | date unknown (in 3-studies) | `3-studies/whole-picture-and-reviews/consciousness/comparison/README.md` | 38 |
+| Q332 | 2026-12-20 (folder obl-a1-a2-derivation) | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-a1-a2-derivation/Findings.md` | 9 |
+| Q333 | 2026-12-20 (folder obl-a1-a2-derivation) | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-a1-a2-derivation/Findings.md` | 13 |
+| Q334 | 2026-12-20 (folder obl-a1-a2-derivation) | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-a1-a2-derivation/Findings.md` | 21 |
+| Q335 | date unknown (participation-trace study) | `1-obl-language/20261222-repo-obelisk-obl-foundations/participation-trace/selector/README.md` | 11 |
+| Q336 | date unknown (participation-trace study) | `1-obl-language/20261222-repo-obelisk-obl-foundations/participation-trace/selector/README.md` | 17 |
+| Q337 | date unknown (participation-trace study) | `1-obl-language/20261222-repo-obelisk-obl-foundations/participation-trace/selector/README.md` | 32 |
+| Q338 | date unknown (participation-trace study) | `1-obl-language/20261222-repo-obelisk-obl-foundations/participation-trace/selector/README.md` | 5 |
 
 ### Findings used above
 

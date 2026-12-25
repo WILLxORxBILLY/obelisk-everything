@@ -6,7 +6,7 @@ Agent-written, 2026-12-25 (UTC). Keep this page current: update it whenever a de
 
 1. **F2 read as witnessed.** "Adopt that reading": at least one comparison with outcome 1 was actually performed. Source: `open-questions/WHY-A-STEP.md`, section 7.
 2. **Reading I.** "Adopt reading I": a performed trace is a new item, a derivation with an old meaning, compared through its profile. Source: branch `claude/charming-lamport-jwhw0a`, `beal-pickup-20261223/NEW-RESULTS.md`, section 11.
-3. **No priority in the bare frame**, adopted on his condition: "As long as it's grounded in obelisk framework and .obl. Like follow the math and logic". **The condition is not met by the argument given.** The second audit (`audit-20261225/E.jsonl`) showed that limiting a law to the pair's own anchors is the premise itself, not a theorem of the grammar. It stands as two premises until Billy decides: P1, the law reads meanings only; P2, no anchor beyond the pair. Source: `open-questions/SYMMETRY-PREMISE.md`, last two sections.
+3. **No priority in the bare frame**, adopted on his condition: "As long as it's grounded in obelisk framework and .obl. Like follow the math and logic". **The condition is not met by the argument given.** The second audit (`audit-20261225/E.jsonl`) showed that limiting a law to the pair's own anchors is the premise itself, not a theorem of the grammar. Billy then said (2026-12-25): "Idk, just follow the math and logic and all the theorems and proofs that have existed before you". Following them: inside one action the premise is a theorem (A1 rigidity, Lean); which item acts and what the policy reads are premises in every earlier theorem (anonymous, present-state policies). So decision 3 is taken as that working premise. Source: `open-questions/SYMMETRY-PREMISE.md`, last section.
 
 His standing guidance on this work (memory notes): follow logic, maths and elegance, not authorship; there is no clock in Obelisk (order is the order of what each step needs); the collection files are not changed.
 
@@ -24,6 +24,7 @@ Each line says whether it is derived, decided, or my reading, and where it is ch
 | Given P1 and P2, the only law meeting decision 1 performs every positive comparison | derived given P1 and P2 (the grammar classifies laws with no third anchor; it does not exclude a third anchor) | `open-questions/SYMMETRY-PREMISE.md` | `bare_law_check.py` |
 | No last step: every step forces a later one | derived from decisions 1 and 2 with P1 and P2 | same | `symmetry_premise_check.py` |
 | Weights: from a start with one item per nonzero meaning, equal weight per item is the only symmetric weight, and a single reading is 1 on (N/2)/(N−1) of items, because the zero meaning is never produced. From the minimal two-item start, the counts stay unequal | derived given P1, P2 and that start, plus my reading of Q316 for weights | `open-questions/MEASURE-FROM-THE-PROCESS.md` | `measure_check.py` |
+| Inside one action: the targets an acting item changes are none or every positive partner, for any selector, if the action preserves every comparison | theorem (A1 rigidity, Lean; checked over all selectors) | `open-questions/SYMMETRY-PREMISE.md` | `rigidity_check.py` |
 | A priority or a stop needs a third anchor or a derivation-reading law; F12 places anchors and the execution law in a formulation | derived (third anchor) plus F12; the .obl `model`/`case` link is my reading | `open-questions/SYMMETRY-PREMISE.md` | `bare_law_check.py` |
 
 Earlier results that stand: the 29-class counts (`twentynine_check.py`); in Beal's model with a two-reading record, the quarter turn is the one rule with both readings recurring in runs of at least two (`one_premise_check.py`); the fair law reproduces itself under the supplied pair reader (`weights_check.py`); the quarter turn read several ways, with what each reading supplies (`quarter_turn_check.py`).
@@ -37,7 +38,7 @@ Earlier results that stand: the 29-class counts (`twentynine_check.py`); in Beal
 
 ## Open
 
-- Billy's call on P1 and P2: whether the law of what is performed reads meanings only, and uses no anchor beyond the pair. F20 leaves room for a law that reads the trace.
+- A selection law that reads the whole trace, not the present state, is outside every existing theorem; under it a stop is consistent. Nothing yet derives present-state selection.
 - The start: does the bare frame begin with one item for every nonzero meaning, or with fewer (the minimal two items)? The weights depend on it.
 
 - Joint readings under the process's own weights: two probes are not independent; not worked out.

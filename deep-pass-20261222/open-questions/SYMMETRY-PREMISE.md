@@ -66,3 +66,38 @@ Given P1 and P2, decision 1 (F2 read as witnessed) and decision 2 (reading I), t
 ## Decision (Billy, Dec 24, in chat), and its condition
 
 Billy adopted "no priority in the bare frame" on the condition that it be grounded in the framework and .obl. I told him the grounding was shown. After audit, that is not right: the grammar classifies the laws that use no third anchor, but it does not exclude a third anchor. The register places anchors and the execution law in a formulation. So the condition is not met by the argument given. The decision stands only as the two premises P1 and P2 above, until Billy decides. The register files in the collection are not changed.
+
+## What the existing theorems say about P1 and P2 (Dec 25)
+
+Billy, asked whether to accept P1 and P2: "Idk, just follow the math and logic and all the theorems and proofs that have existed before you". So this section sets out what the earlier proofs in the collection settle and what they assume. Check: `../tools/rigidity_check.py`. Quotes Q332 to Q338.
+
+**1. Inside one action no premise is needed: it is a theorem.** The A1 study proves, in Lean (`obl-a1-a2-derivation/Boundary.lean`, `rigidity`, axioms: propext only):
+- The condition: "Require the same transformation on the whole target carrier to preserve pairwise B." (Q332).
+- The result: the selector is zero or B(a, −). "This derives the F18 turn as the unique nonidentity map within these constraints, even allowing arbitrary nonlinear selectors." (Q333).
+- Checked independently here: of all 65,536 selectors at N = 16, anchored and nonlinear ones included, exactly two preserve every comparison: "none" and "every positive partner".
+
+So which targets an acting item changes cannot carry a priority, as long as the action is one comparison-preserving map on all targets. That part of P2 is proved.
+
+**2. Which item acts: every existing theorem adds anonymity as a premise.**
+- "Uniformity under relabeling adds the further requirement that a selected named action be fixed by every symmetry of the visible situation." (Q334).
+- The Echo theorem (Lean): "Every ordered send selectable by a deterministic anonymous policy has two fixed endpoints." (Q336).
+- The Seventh Participant theorem: "**Seven is the minimum size of a connected fixed graph supporting an endless fresh handoff under any deterministic anonymous present-graph policy**" (Q337).
+
+None of them derives anonymity.
+
+**3. What the policy reads: every existing theorem takes the present state.**
+- "The only state available to a policy is the current graph." (Q335). Q337 says "present-graph policy". The 29-class study asks the "current record" to enact (Q247, Q249).
+- None derives this. The register leaves room for the opposite: derivations differ in "cost and trace" (Q303), and the execution law is "presumably `𝒜` as a function of h" (Q302).
+
+**4. The logic (my reading).** A law built only from what is given is fixed by every symmetry of what is given. Anything definable without extra information is invariant. So anonymity is not a free extra: it is what "nothing supplied" means. But which structure counts as given matters:
+- Under reading I, the derivation links of traces are given (F20).
+- The symmetries that keep those links leave the stopped world fixed (`../tools/symmetry_premise_check.py`, check 2).
+- So anonymity alone does not force continuation. Anonymity on the present state does, and that is P1 together with P2.
+
+**5. Following the existing theorems, as Billy asked.**
+- They work with selection that is anonymous and reads the present state.
+- With that, decisions 1 and 2 give no last step.
+- A selection that reads the whole trace is outside every existing theorem; under it, stopping is consistent.
+- The existing endless result is in a different setting: single sends on a contact graph, from seven participants (Q337). It still states: "A comparison must be supplied, and an enabled interaction must occur for the graph to advance." (Q338).
+
+**Status of decision 3.** It is taken as the working premise of the existing theorems, per Billy's instruction: selection is anonymous and reads the present state. Its part inside one action is a theorem (point 1). Its part about which item acts, and what the policy reads, are the premises that every earlier theorem also uses.
