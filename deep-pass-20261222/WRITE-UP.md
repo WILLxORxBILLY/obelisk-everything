@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 48, 2026-12-25. **Start with `STATE.md`**: the short, current map of decisions, results, withdrawals and open items, and how to rerun every check. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 49, 2026-12-25. **Start with `STATE.md`**: the short, current map of decisions, results, withdrawals and open items, and how to rerun every check. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
 0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28, 02:52 and 03:49 UTC and ten more from 18:19 to 21:15 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 21, 00:40 to about 13:49 UTC (9:40 PM to 10:49 AM phone time). They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
@@ -243,6 +243,10 @@ Under P1 and P2, and starting with one item for every nonzero meaning, the bare 
 ## The two quarter turns: one condition, two operators (Dec 25)
 
 The synthesis left the bridge open: "They are compatible, but the bridge identifying their measures and carriers is not yet proven." (Q258). Tested exactly in Beal's model (`tools/bridge_check.py`). The step is one 4-cycle, so its stationary law is uniform (derived). With the current reading as the record and the next reading as the answer, the operator route's condition PTP = 0 holds (Q234). So both routes apply to one system with one measure. But they give different operators. (JT)² = −I everywhere, turning the planes (constant, answer) and (record, record × answer). Beal's step U has U² ≠ −I: it turns only (record, answer), fixes the constant and negates record × answer. Since conjugation keeps squares, no change of basis identifies them. My reading: the routes agree on the condition and the right angle, but Beal turns the record into the answer while the operator route turns the constant into the answer. Details: `open-questions/BRIDGE.md`.
+
+**Every record choice.** Of the 15 ways to split Beal's four states into record classes, 3 meet PTP = 0, and for none is JT Beal's step (checked). The reason: the constant is always a function of the record; JT sends it to minus the answer, and Beal's step fixes it.
+
+**The process never forgets its start.** From F2's minimal start (two items, N = 4), the newest traces dominate, and the ratio between meanings turns into its reciprocal every round (2.382, 0.420, 2.382 …) for ever. The meanings ever reached are exactly the positive closure of the start: from a full basis at N = 16, only 6 of 15. An item silent to all others never takes part. Only a start with one item per meaning stays uniform (checked, `tools/start_memory_check.py`). My reading: here a measure is not produced by running; it is a fact about where the running began.
 
 ## The "supplied" items, searched (Dec 24)
 
@@ -624,6 +628,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
+
+**Version 49.** Adds: no record choice joins the two quarter turns; the bare process never forgets its start (shares flip for ever from the minimal start; reach is the positive closure).
 
 **Version 48.** Adds the bridge test: both quarter-turn routes apply to the Beal system under its own stationary law, but they are different operators on different planes.
 

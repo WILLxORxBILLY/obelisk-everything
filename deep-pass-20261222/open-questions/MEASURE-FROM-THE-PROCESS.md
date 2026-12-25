@@ -42,3 +42,14 @@ With the turned target, the share stays 2/3 every round at N = 4 and no zero-mea
 
 - Single readings only. Joint readings by two probes are not independent under this measure; not worked out here.
 - Exhaustive at N = 4 for three rounds; recurrence at N = 4 and 16.
+
+## The process never forgets its start (Dec 25)
+
+Check: `../tools/start_memory_check.py` (log beside it), exact integers. Still under P1, P2 and reading I.
+
+- **From F2's minimal start (x and y only, N = 4), the shares never settle.** The newest traces dominate the count. The new x-items come from (y, x + y), the new y-items from (x, x + y), and the new (x + y)-items from (x, y). So the ratio of the x + y share to the x share turns into its reciprocal every round: 2.382, then 0.420, then 2.382, for ever. The even split is a fixed point, but a departure from it never decays. Checked: the product of successive ratios tends to 1 while each ratio stays far from 1.
+- **The meanings ever reached are exactly the positive closure of the start.** Close the start under "add u + v for every positive pair". From a full basis at N = 16, that is only 6 of the 15 meanings: the two planes compare silently, so they never mix. Checked for four starts.
+- **An item silent to every other item never takes part.** Its share falls to 0 (6.7 × 10⁻⁵⁷ after 8 rounds). Checked.
+- **Only a start that every symmetry fixes stays uniform:** one item for every nonzero meaning. A basis start keeps unequal shares for ever. Checked.
+
+So the process's own weights carry its start for ever: which meanings exist at all, and in what ratio. Equal weight per meaning comes out only if the start already has it. My reading: in this frame, a measure is not produced by running. It is a fact about where the running began.

@@ -39,12 +39,12 @@ Earlier results that stand: the 29-class counts (`twentynine_check.py`); in Beal
 ## Open
 
 - Whether selection reads the present state or history. Earlier work does both (Echo and Seventh Participant: present state; the fork study and `memorylessReturn`: history). Only the first gives no last step. Otherwise a next step needs an added duty (`q6-008`).
-- The start: does the bare frame begin with one item for every nonzero meaning, or with fewer (the minimal two items)? The weights depend on it.
+- The start: does the bare frame begin with one item for every nonzero meaning, or with fewer (the minimal two items)? The weights depend on it, for ever: the process never forgets its start (`open-questions/MEASURE-FROM-THE-PROCESS.md`, last section; `start_memory_check.py`). From the minimal start the shares flip between two values each round; only the meanings in the start's positive closure are ever reached.
 
 - Joint readings under the process's own weights: two probes are not independent; not worked out.
 - How a formulation (a `model` or `case` scope, F12's 𝒜) adds priorities and stops, and what that does to continuation and weights.
 - Whether the process weights meet the finite-law fair law (2^−length) as the rank grows, and what the missing zero meaning means there.
-- The Beal route and the operator route to a quarter turn (Q258). Tested in `open-questions/BRIDGE.md`: under Beal's own stationary law the operator route's condition PTP = 0 holds, and both give a right angle, but they are different operators on different planes (no change of basis identifies them). Open: whether some other record choice joins them.
+- The Beal route and the operator route to a quarter turn (Q258). Tested in `open-questions/BRIDGE.md`: under Beal's own stationary law the operator route's condition PTP = 0 holds, and both give a right angle, but they are different operators on different planes (no change of basis identifies them). No record choice joins them: of the 15 possible records, 3 meet the condition, and for none is the operator route's turn Beal's step (it moves the constant, Beal's step fixes it).
 - The Born-rule routes rest on their own premises; the tie requirement is equivalent to the rule (q3-008).
 
 ## How to check everything

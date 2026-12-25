@@ -1,0 +1,9 @@
+PASS  1 N = 4, start {x, y}: the share ratio of x+y to x flips each round (products of successive ratios -> 1: [1.0, 1.0, 1.0]), and stays away from 1 (2.3821, 0.4198)
+PASS  2 N = 16, start basis e1 f1 e2 f2: meanings reached = positive closure of the start (6 meanings)
+PASS  2 N = 16, start three items e1 f1 e2: meanings reached = positive closure of the start (4 meanings)
+PASS  2 N = 16, start e1 f1 and e1+e2: meanings reached = positive closure of the start (6 meanings)
+PASS  2 N = 16, start every nonzero meaning: meanings reached = positive closure of the start (15 meanings)
+PASS  3 N = 16, start e1 f1 e2: e2 is silent to the rest and never takes part (share 6.71e-57 after 8 rounds)
+PASS  4 N = 16, one item per nonzero meaning: uniform after every round
+PASS  5 N = 16, basis start: never uniform; the reached meanings keep 2 different shares
+ALL PASS

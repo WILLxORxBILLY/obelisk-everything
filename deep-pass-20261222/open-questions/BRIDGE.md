@@ -27,3 +27,9 @@ The two routes agree on the condition: an answer evenly split by the record. Bot
 
 - One record choice (the current reading) and one model (Beal's two-reading record).
 - The sign reading is supplied.
+
+## Every record choice (Dec 25)
+
+There are 15 ways to split Beal's four states into record classes. For the next reading as the answer, 3 of them meet PTP = 0, so the operator route applies. For none of them is JT equal to Beal's step, or even of the same square (check 9).
+
+The general reason is one line. The constant function is always a function of the record. JT sends it to minus the answer, because the answer averages to zero within each class. Beal's step leaves the constant fixed. So the two never coincide, whatever the record. Within the operator route, JT sends a record function f to minus answer × f, never to the answer itself unless f is constant.

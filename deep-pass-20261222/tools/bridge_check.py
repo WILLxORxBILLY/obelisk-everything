@@ -50,4 +50,23 @@ check(' 6 Beal\'s step turns the plane (record, answer): r -> a, a -> -r; it fix
 check(' 7 JT turns two other planes: (1, answer) and (record, record*answer)',
       app(JT, one) == [-x for x in a] and app(JT, a) == one and app(JT, r) == [-x for x in ra] and app(JT, ra) == r)
 check(' 8 no change of basis makes them equal: (JT)^2 = -I but U^2 != -I, and conjugation keeps squares', mul(JT, JT) == neg(I) and mul(Um, Um) != neg(I))
+# 9. (added Dec 25) every possible record: all 15 ways to split the four states into record classes. Wherever the
+#    operator route applies (PTP = 0 for the next reading), JT moves the constant (JT 1 = -answer), while Beal's step
+#    fixes it, so no record choice makes them one operator.
+def partitions(xs):
+    if not xs: yield []; return
+    f, rest = xs[0], xs[1:]
+    for p in partitions(rest):
+        for i in range(len(p)): yield p[:i] + [[f] + p[i]] + p[i + 1:]
+        yield [[f]] + p
+applies = joined = 0
+for part in partitions(list(range(n))):
+    cls = {k: i for i, c in enumerate(part) for k in c}
+    Pp = mat(lambda v: [sum(v[k] for k in part[cls[i]]) / len(part[cls[i]]) for i in range(n)])
+    if mul(mul(Pp, Tm), Pp) != [[0] * n for _ in range(n)]: continue
+    applies += 1
+    Jp = [[2 * Pp[i][j] - I[i][j] for j in range(n)] for i in range(n)]
+    JTp = mul(Jp, Tm)
+    joined += (JTp == Um) or (mul(JTp, JTp) == mul(Um, Um))
+check(' 9 of the 15 possible records, %d meet PTP = 0; for none of them is JT equal to Beal\'s step, or even of the same square' % applies, applies > 0 and joined == 0)
 print('ALL PASS' if ok else 'SOME FAIL')
