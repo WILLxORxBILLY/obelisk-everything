@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Agent-written, 2026-12-25. What one AI session holds: its private state, memory.obl, and one port.
+
+  me.py force QUESTION        what your own state says of a question: 0, 1 or free. Private
+  me.py know                  every one of the eight outputs, as your state has it. Private
+  me.py note TEXT             write down a guess or a reason. Private. It changes nothing in your state
+  me.py look                  what has been put at the port so far
+  me.py wait                  wait up to 60 seconds for something new at the port
+  me.py ask QUESTION          put a question at the port
+  me.py tell QUESTION         put your answer at the port. Only what your state forces can be told
+  me.py free QUESTION         put at the port that the question is free for you
+  me.py take NUMBER           take the answer with that number from the port into your state. Refused if nothing would fit
+
+A QUESTION is made of p000 p001 p010 p011 p100 p101 p110 p111 (the output for that input), one, other(a, b), change(a, b).
+other is 1 when the two differ. change is 1 when both are 1. "not a" is other(one, a).
+"""
+import json,os,re,subprocess,sys,time
+H=os.environ['ME']; PORT=os.environ['PORT']; EXE=os.environ['OBL']; K=[format(i,'03b') for i in range(8)]; M=H+'/memory.obl'
+def birth(sees):
+    s='model Possibilities { case 256 }\nread one = ['+','.join('1'*256)+']\n'+''.join(f'read p{k} = ['+','.join(str(m>>i&1) for m in range(256))+']\n' for i,k in enumerate(K))+'read m0 = one\n'
+    for q,v in sees: s=narrow(s,q,v,'seen')
+    return s
+def last(s): return 'm'+str(s.count('\nread m')-1)
+def narrow(s,q,v,how): n=s.count('\nread m'); return s+f'read {how}{n} = '+(q if v else f'other(one, {q})')+f'\nread m{n} = change({last(s)}, {how}{n})\n'
+def good(q):
+    if not re.fullmatch(r'(other|change|p[01]{3}|one|[(), ])+',q): sys.exit('not a question in this form. See: me.py')
+    return q
+def force(s,qs):
+    p=H+'/query.obl'; open(p,'w').write(s+''.join(f'x{i} = force({last(s)}, 1, {q})\n' for i,q in enumerate(qs))); r=subprocess.run([EXE,'run',p],capture_output=True,text=True); os.remove(p)
+    if r.returncode: sys.exit('the compiler refused: '+r.stderr.strip()[:300])
+    v=json.loads(r.stdout)['payload']['result']['values']; return [int(a['value']) if a['status']=='forced' else 'free' if a['status']=='free' else 'none' for a in (v[f'x{i}'] for i in range(len(qs)))]
+def puts(): return [json.load(open(f'{PORT}/{f}')) for f in sorted(os.listdir(PORT),key=lambda f:int(f.split('.')[0])) if f.endswith('.put')]
+def put(x):
+    while True:
+        n=len(puts())+1
+        try: fd=os.open(f'{PORT}/{n}.w',os.O_CREAT|os.O_EXCL|os.O_WRONLY)
+        except FileExistsError: time.sleep(.05); continue
+        os.write(fd,json.dumps(dict(number=n,**x)).encode()); os.close(fd); os.link(f'{PORT}/{n}.w',f'{PORT}/{n}.put'); print('put, number',n); return
+def show(a):
+    for x in a: print(x['number'],'| question:' if 'ask' in x else '| answer:',x.get('ask') or f"{x['of']} is {x['is']}")
+    if not a: print('nothing')
+def main():
+    a=sys.argv[1:]; op=a[0] if a else ''; t=' '.join(a[1:]); s=open(M).read(); seen=H+'/seen'; old=int(open(seen).read()) if os.path.exists(seen) else 0
+    open(H+'/log','a').write(f'{time.time():.0f} {op} {t}\n')
+    if op=='force': print(force(s,[good(t)])[0])
+    elif op=='know': print('\n'.join(f'p{k} {v}' for k,v in zip(K,force(s,['p'+k for k in K]))))
+    elif op=='note': open(H+'/notes.txt','a').write(t+'\n'); print('noted')
+    elif op in('look','wait'):
+        end=time.time()+(60 if op=='wait' else 0)
+        while len(puts())<=old and time.time()<end: time.sleep(.3)
+        p=puts(); show(p if op=='look' else p[old:]); open(seen,'w').write(str(len(p)))
+    elif op=='ask': put({'ask':good(t)})
+    elif op=='tell':
+        v=force(s,[good(t)])[0]
+        if v not in(0,1): sys.exit('not told: your state does not force it. It is '+str(v))
+        put({'of':t,'is':v})
+    elif op=='free':
+        if force(s,[good(t)])[0]!='free': sys.exit('not put: it is not free for you')
+        put({'of':t,'is':'free'})
+    elif op=='take':
+        x=next((x for x in puts() if str(x['number'])==t),None)
+        if not x or x.get('is') not in(0,1): sys.exit('there is no answer with that number')
+        n=narrow(s,good(x['of']),x['is'],'told')
+        if force(n,['one'])[0]=='none': sys.exit('refused: nothing would fit both this and what you have')
+        open(M+'.new','w').write(n); os.replace(M+'.new',M); print('taken')
+    else: print(__doc__)
+if __name__=='__main__': main()
