@@ -24,8 +24,10 @@ the Drive connector, in the folder or elsewhere.
 | EXECUTION-SETTLEMENT-AND-RESEARCH-PRIORITY.md (12-23 01:28) | yes, by a reading agent; quotes not checked by hand | none yet |
 | HOW-THE-BREAKTHROUGHS-BECAME-POSSIBLE.md (12-23 00:51) | yes | 14c |
 
-These syntheses are not in the repository: `20261222-drive-obelisk` is the 22 December copy.
-Quotes from them can be checked only in Drive until Billy copies them in.
+Copies are in the repository since 2026-12-25 (Billy: "Sure"): `5-conversations/20261223-drive-recovery-syntheses/`,
+byte for byte, first copied on branch `claude/obelisk-algorithm-walkthrough`; all 36 checksums
+verified, two files compared again with Drive's raw bytes. The multi-cut zip (12 MB) is not
+copied: it is over the Drive connector's limit.
 
 Not opened by this work: the `.zip` archives beside each synthesis (they hold exact source files,
 `.obl` programs and Lean files), and files from before 2026-12-23. The Beal and Fork records came

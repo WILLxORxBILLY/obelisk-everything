@@ -37,7 +37,9 @@ F18 follows from three things:
 - the Blueprint's invariant-set rule ("global equivariance").
 
 Checked in dimensions 2 and 4 (N = 4 and 16 profiles), matching the source's counts. The
-grammar forms below are checked up to N = 64 by enumeration, not proved for every dimension. In the bare frame the third item
+grammar forms below are checked up to N = 64 by enumeration, and the final step (14g) is
+proved for every space in Lean (14h, `lean/UpdateForm.lean`), alongside the earlier
+`Boundary.rigidity`, which was rerun. In the bare frame the third item
 is not a premise. D3's closed grammar can write only two laws for actor q on target x: 0 and
 the comparison. That makes the turn the same law as "perform every positive comparison", with
 no priority (14e, `turn_from_grammar.py`; Billy adopted no priority in the bare frame on

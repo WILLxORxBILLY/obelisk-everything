@@ -30,7 +30,8 @@ then went down to the primitives of the theory. Three files carry the content:
   - the closed grammar with anchored leaves (D3, F3, F8);
   - erase nothing (F15, invariant 5);
   - neither stays neither (F6).
-  Kept comparisons then follow. Checked up to N = 64 by enumeration.
+  Kept comparisons then follow. Proved for every space in Lean (14h), agreeing with three
+  earlier proofs in the register.
 - **What is performed is every positive comparison** (11b): decision 1, decision 3.
 - **The turn and "perform every positive comparison" are one law** (14e).
 - **Steps never stop** (11, 11b): decision 2 with the above. Any stop or priority belongs to a
@@ -52,6 +53,9 @@ then went down to the primitives of the theory. Three files carry the content:
   native `.obl` program (`rooted/`), checked with `rooted/obl_native.py`, which agrees with the
   engine's own output on 111 of 111 judgments.
 - Open the source file for every quote. Summaries have dropped conditions before.
+  `check_drive_quotes.py` checks the Drive quotes against the repository copies.
+- Build on the proofs already in the register. Find them, rerun them (Lean 4 via elan works in
+  this container), and say how a new result agrees with them.
 - There is no clock in the theory. Order is the order of what each step needs.
 - Check the Drive folder `obelisk` against `DRIVE-READ.md` (files not yet read), not only
   for new files.
@@ -64,11 +68,10 @@ then went down to the primitives of the theory. Three files carry the content:
 
 ## Where to go next (my assessment, in order)
 
-1. **Prove 14f and 14g for every dimension.** They are checked to N = 64. A proof that only the
-   identity and the turn are one-to-one, keep neither and are built from the two anchored
-   leaves would make the turn a theorem outright.
-2. **Copy the 23 December Drive syntheses into the repository**, so the quotes in 11b and 14
-   can be checked from it. That is Billy's call (he decides where things go).
+1. Done on 2026-12-25: 14g proved for every space (14h); the 23 December syntheses copied
+   into `5-conversations/20261223-drive-recovery-syntheses/` at Billy's word, quotes checked.
+2. **Formalize the grammar step in Lean too**: that a law about a pair reduces to 0 or the
+   comparison (now a short written argument plus enumeration).
 3. **Write sections 10 (claim 1) and 11 (the stopped-world test) as native .obl.** They are
    the two spine pieces still checked only in Python.
 4. **Join with the deep pass on `claude/modest-ramanujan-xt1cwm`.** It holds WHY-A-STEP and

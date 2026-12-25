@@ -55,3 +55,13 @@ has no saved output; it was a search tool whose finds are reported in section 2b
   `python3 rooted/validate_reader.py` (saved: `rooted/validate_reader.out`, 111 of 111).
 - Table-form programs: `python3 gen_b16_obl.py`, `python3 gen_parity_obl.py`, then
   `python3 obl_mini.py B16-decoder.obl B16-parity.obl` (saved: `B16-*.obl.out`).
+
+## Lean
+
+Install Lean 4 with elan (`curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | bash -s -- -y`),
+then `lean lean/UpdateForm.lean` (saved: `lean/check.log`, which also holds the rerun of
+`20261222-repo-obelisk-obl-foundations/obl-a1-a2-derivation/Boundary.lean`).
+
+## Quotes
+
+`python3 check_drive_quotes.py` (saved: `check_drive_quotes.out`).

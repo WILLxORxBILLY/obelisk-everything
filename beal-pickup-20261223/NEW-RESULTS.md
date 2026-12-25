@@ -999,8 +999,8 @@ not edited; this is recorded here.
 
 ### 11b. Correction from the Drive syntheses of 23 December
 
-Three syntheses in Billy's Drive folder `obelisk` (23 December, read on 24 December) qualify
-sections 11 and 12:
+Three syntheses in Billy's Drive folder `obelisk` (23 December, read on 24 December; copies in
+`5-conversations/20261223-drive-recovery-syntheses/`) qualify sections 11 and 12:
 - `CROSSINGS-CONTINUITY-AND-ADMISSION.md`, section 1: "The crossing law itself produces a
   future distinction, but does not select a new act." A crossing "opens a later request that
   was not readable from immediate permissions. It does not choose the request or create a new
@@ -1106,8 +1106,9 @@ Proof:
 
 ## 14. The turn derived, and what the 23 December syntheses add
 
-Sources: the 13 syntheses of 23 December in Billy's Drive folder `obelisk`. Each quote below
-was checked in the file itself.
+Sources: the 13 syntheses of 23 December in Billy's Drive folder `obelisk`, now copied byte for
+byte into `5-conversations/20261223-drive-recovery-syntheses/`. Every quote below is checked word
+for word against those copies by `check_drive_quotes.py` (17 of 17).
 
 ### 14a. F18 follows from the comparison, the witness and symmetry (`turn_derived.py`)
 
@@ -1268,6 +1269,41 @@ All four are register items. F2's witness then picks the turn over the identity.
 preservation (F18's own law, `B(T_a x, T_a y) = B(x, y)`) is then a consequence. Proved for
 N up to 64 by enumeration, not for every dimension.
 
+### 14h. The turn, proved for every space, in agreement with the earlier proofs (`lean/`)
+
+**Three earlier proofs already classify the turn.** Each has different premises, and all give
+"identity or turn":
+- **Foundations, section 16** ("F18 · Conditional theorem"), from full comparison
+  preservation plus symmetry under every comparison-preserving involution fixing the actor:
+  "the possibilities on the separated space reduce to: 1. Identity. 2. The actor's turn."
+- **`obl-a1-a2-derivation/Boundary.lean`, `rigidity`**. For an update that adds the actor or
+  not, keeping every comparison holds iff it is never applied or applied exactly on positive
+  comparisons, given a visible actor. Rerun here with Lean 4.37.1: it depends only on
+  `propext`, as its log says (`lean/check.log`).
+- **The admissible-operations classification** (MULTI-CUT, section 4; 14a), from "no new
+  witness" plus kept positive comparisons.
+
+**What this folder adds: 14g for every space** (`lean/UpdateForm.lean`, checked with Lean
+4.37.1, only `propext`).
+- A grammar-built update takes x and q with coefficients that depend on x only through the
+  comparison B(q, x). The leaves reduce to 0 and the comparison (D3, F3, F2).
+- If the update merges no two profiles and keeps neither, it is the identity or the turn.
+- The proof:
+  - the coefficient of x must be 1 on silent targets, else 0 and q collide;
+  - it must be 1 on positive targets, else z and z + q collide;
+  - keeping neither makes the coefficient of q zero on silent targets.
+- The enumeration up to N = 64 (14g) agrees.
+
+**The join.** The register's own proofs and this one reach the turn from four sets of
+premises:
+- symmetry (Foundations);
+- the add-or-not form (Boundary);
+- no new witness (MULTI-CUT);
+- the closed grammar with erase nothing and F6 (here).
+
+The last uses only register items and Billy's F2 reading. So F18 is a theorem of the frame,
+not a primitive, with a machine-checked proof for every space.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
@@ -1290,7 +1326,7 @@ N up to 64 by enumeration, not for every dimension.
 9c. That a step happens at all: settled by Billy's F2 reading (WHY-A-STEP.md). That a next
     step happens: forced under reading I (11, adopted by Billy on 2026-12-24) with no priority
     in the bare frame (11b, adopted 2026-12-24). The turn itself: derived from F2 (witnessed),
-    the closed grammar, erase nothing and F6 (14e to 14g; checked up to N = 64).
+    the closed grammar, erase nothing and F6 (14e to 14h; proved for every space in Lean, 14h).
 10. Lean: none of the written proofs of the record or of this folder was machine-checked here.
    The Lean sources of the Beal session are not in this collection. The parity argument
    is a classical kind of argument; I did not check the literature for the statement.
