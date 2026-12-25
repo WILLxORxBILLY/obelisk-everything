@@ -798,6 +798,7 @@ end ObeliskChain
 #print axioms ObeliskChain.convex_is_difference
 #print axioms ObeliskChain.reversible_quotient_iff
 #print axioms ObeliskChain.sufficient_record_refines_future
+#print axioms ObeliskChain.run_prefix
 #print axioms ObeliskChain.conservation
 #print axioms ObeliskChain.lex_least_is_0_3
 #print axioms ObeliskChain.arrival_least_is_1_2
@@ -807,5 +808,7 @@ end ObeliskChain
 #print axioms ObeliskChain.derive_with_one
 #print axioms ObeliskChain.cycle_parity
 #print axioms ObeliskChain.transfer_theorem
+#print axioms ObeliskChain.hd_triangle
+#print axioms ObeliskChain.hd_midpoint
 #print axioms ObeliskChain.common_observation_iff
 #print axioms ObeliskChain.anchor_move_threshold
