@@ -180,6 +180,34 @@ theorem T_preserves_B (a x y : V) : C.B (C.T a x) (C.T a y) = C.B x y := by
   unfold T
   cases p : C.B a x <;> cases q : C.B a y <;> cases r : C.B x y <;>
     simp [p, q, r, hxa, hya, hxy, B_add_right, C.B_add_left, C.B_self]
+/-- witness-composition/REPORT.md (Four-Name Theorem): x' = x + B(x,p) d + B(x,d) p removes the readings of d and p. -/
+def sm (b : Bool) (a : V) : V := if b then a else C.zero
+def resid (d p x : V) : V := C.add x (C.add (C.sm (C.B x p) d) (C.sm (C.B x d) p))
+theorem B_zero_left (w : V) : C.B C.zero w = false := by
+  have h := C.B_add_left w w w
+  rw [C.add_self] at h
+  rw [h]; cases C.B w w <;> rfl
+theorem B_zero_right (z : V) : C.B z C.zero = false := by
+  rw [C.B_symm]; exact B_zero_left C z
+theorem resid_silent (d p x : V) (hdp : C.B d p = true) :
+    C.B d (C.resid d p x) = false ∧ C.B p (C.resid d p x) = false := by
+  have hpd : C.B p d = true := by rw [C.B_symm]; exact hdp
+  have hxd : C.B d x = C.B x d := C.B_symm d x
+  have hxp : C.B p x = C.B x p := C.B_symm p x
+  unfold resid sm
+  cases e1 : C.B x p <;> cases e2 : C.B x d <;>
+    simp [B_add_right, B_zero_right, B_zero_left, C.B_self, hdp, hpd, hxd, hxp, e1, e2]
+theorem four_name_identity (d p x y : V) (hdp : C.B d p = true) :
+    C.B (C.resid d p x) (C.resid d p y) = xor (C.B x y) (xor (C.B x d && C.B p y) (C.B x p && C.B d y)) := by
+  have hpd : C.B p d = true := by rw [C.B_symm]; exact hdp
+  have s1 : C.B d x = C.B x d := C.B_symm d x
+  have s2 : C.B p x = C.B x p := C.B_symm p x
+  have s3 : C.B d y = C.B y d := C.B_symm d y
+  have s4 : C.B p y = C.B y p := C.B_symm p y
+  have s5 : C.B y x = C.B x y := C.B_symm y x
+  unfold resid sm
+  cases e1 : C.B x p <;> cases e2 : C.B x d <;> cases e3 : C.B y p <;> cases e4 : C.B y d <;>
+    simp [B_add_right, C.B_add_left, B_zero_right, B_zero_left, C.B_self, hdp, hpd, s1, s2, s3, s4, s5, e1, e2, e3, e4]
 end Comparison
 
 
@@ -281,3 +309,5 @@ end ObeliskChain
 #print axioms ObeliskChain.Comparison.T_preserves_B
 #print axioms ObeliskChain.symmetry_is_recovery
 #print axioms ObeliskChain.perp_perp_iff_covers
+#print axioms ObeliskChain.Comparison.resid_silent
+#print axioms ObeliskChain.Comparison.four_name_identity
