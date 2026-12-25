@@ -45,6 +45,29 @@ class Prog:
             if f in ('turn','produce') and len(raw)==1: return ('tr',f,s.prof(s.ev(raw[0])))
             if f=='braid' and len(raw)==1:
                 st=s.ev(raw[0]); return ('tr','braid',tuple(st[1]) if st[0]=='col' else (st[1],))
+            if f=='bit' and len(raw)==1: return ('num',int(raw[0]))
+            if f=='word':
+                r=None
+                for x in raw:
+                    w=s.wparse(x.strip()[1:-1]) if x.strip().startswith('"') else s.ev(x)[1]
+                    r=w if r is None else s.wmul(r,w)
+                return ('word',r)
+            if f=='enact':
+                vals=[s.ev(x) for x in raw]
+                if len(vals)==1 and vals[0][0]=='word': return ('tr','enact',vals[0][1])
+                if len(vals)==2 and vals[1][0]=='str':
+                    w=vals[0][1]; op=vals[1][1]
+                    if op=='inv': return ('word',s.winv(w))
+                    if op=='dual': x,z,ph=w; return ('word',(z,x,(ph+2*sum(i&j for i,j in zip(x,z)))%4))
+                    if op=='sign':
+                        x,z,ph=w
+                        if ph%2: raise Skip('sign-of-odd-phase')
+                        return ('num',(ph//2)%2)
+                    raise Skip('enact-op:'+op)
+                if not all(v[0]=='word' for v in vals): raise Skip('enact-args')
+                r=((),(),0)
+                for v in vals: r=s.wmul(r,v[1])
+                return ('word',r)
             if f=='switch':
                 n=int(raw[0]); cl=eval(raw[1])
                 sat=any(all(any((lit>0 and bits[abs(lit)-1]) or (lit<0 and not bits[abs(lit)-1]) for lit in c) for c in cl)
@@ -54,6 +77,7 @@ class Prog:
             if f in ('other','change'):
                 a,b=args
                 if a[0]=='prof' and b[0]=='prof' and f=='other': return ('prof',tuple(x^y for x,y in zip(a[1],b[1])))
+                if a[0]=='num' and b[0]=='num': return ('num',(a[1]^b[1]) if f=='other' else (a[1]&b[1]))
                 a,b=s.col(a),s.col(b); return ('col',[(x^y) if f=='other' else (x&y) for x,y in zip(a,b)])
             if f=='turn':
                 a,x=s.prof(args[0]),s.prof(args[1]); return ('prof',tuple(xi^(ai&s.Bp(a,x)) for xi,ai in zip(x,a)))
@@ -67,10 +91,25 @@ class Prog:
                 r,y,n=[s.col(a) for a in args]; return ('col',[nn^(rr&(yy^nn)) for rr,yy,nn in zip(r,y,n)])
             if f=='compare':
                 if s.D is None: raise Skip('compare-without-table')
-                u=s.prof(args[0]); v=args[1]
+                v=args[1]
+                if args[0][0]=='reg' and v[0]=='reg':
+                    s.stats['compare of two registers read at first slots (my reading)']+=1
+                    return ('num',s.Bp(args[0][1][0],v[1][0]))
+                u=s.prof(args[0]) if v[0]!='ldom' else None
+                if v[0]=='ldom':
+                    nm=s.portname(raw[0]); return ('col',[int(s.coincide(nm,l[1]) or s.coincide(nm,l[2])) for l in v[1]])
                 if v[0]=='dom': return ('col',[s.Bp(u,p[0] if isinstance(p[0],tuple) else p) for p in v[1]])
                 if v[0]=='reg': return ('num',s.Bp(u,v[1][0]))     # a register is read at its first slot
                 return ('num',s.Bp(u,s.prof(v)))
+            if f=='line' and len(raw)==2:
+                p_,q_=s.portname(raw[0]),s.portname(raw[1])
+                if s.coincide(p_,q_): raise Skip('NoIdleState-line')
+                return ('line',p_,q_)
+            if f=='compose' and len(raw)==1: return ('tr','compose',s.ev(raw[0]))
+            if f=='compose' and len(raw)==2:
+                r=s.compose(s.ev(raw[0]),s.ev(raw[1]))
+                if r is None: raise Skip('compose-refused-as-value')
+                return r
             if f=='compile': return ('col',s.compile(args[0],args[1],args[2]))
             raise Skip('word:'+f)
         if e in s.env: return s.env[e]
@@ -84,8 +123,14 @@ class Prog:
             if s.N is None: raise Skip('profile-as-column')
             return list(s.obs(v[1]))      # port model: the profile read across the ports
         raise Skip('not-a-column')
+    def flat(s,v):
+        if v[0]=='list':
+            out=[]
+            for c in v[1]: out+=s.flat(c)
+            return out
+        return [s.col(v)]
     def rec(s,v):
-        if v[0]=='list': cols=[s.col(c) for c in v[1]]; return [tuple(c[i] for c in cols) for i in range(len(cols[0]))]
+        if v[0]=='list': cols=s.flat(v); return [tuple(c[i] for c in cols) for i in range(len(cols[0]))]
         return [(x,) for x in s.col(v)]
     def covers(s,W,q):
         Wr,qr=s.rec(W),s.rec(q); first={}
@@ -93,6 +138,68 @@ class Prog:
             if w in first and qr[first[w]]!=qr[j]: return False
             first.setdefault(w,j)
         return True
+    def portname(s,e):
+        e=e.strip()
+        if e in getattr(s,'vec',{}) or e in s.atoms: return e
+        v=s.env.get(e)
+        if v and v[0]=='port': return v[1]
+        if v and v[0]=='prof':                       # an alias of a single port
+            idx=[i for i,b in enumerate(v[1]) if b]
+            if len(idx)==1: return s.atoms[idx[0]]
+        raise Skip('not-a-port:'+e)
+    def coincide(s,p,q):
+        vec=getattr(s,'vec',{})
+        if p in vec and q in vec:
+            (u1,v1),(u2,v2)=vec[p],vec[q]; return u1*v2-v1*u2==0
+        return p==q
+    def tl(s,line):
+        (u1,v1),(u2,v2)=s.vec[line[1]],s.vec[line[2]]
+        a,b,c=-(u1*v2+u2*v1),2*u1*u2,-2*v1*v2
+        return [[a,b],[c,-a]]
+    def compose(s,e1,e2):
+        if e1[0]!='line' or e2[0]!='line': raise Skip('compose-args')
+        if s.coincide(e1[2],e2[1]) and not s.coincide(e1[1],e2[2]): return ('line',e1[1],e2[2])
+        return None
+    def witness(s,C,A,B):
+        if not all(x[0]=='line' for x in (C,A,B)): raise Skip('witness-args')
+        if not all(p in getattr(s,'vec',{}) for x in (C,A,B) for p in x[1:]): raise Skip('witness-needs-ring-ports')
+        mm=lambda X,Y:[[sum(X[i][k]*Y[k][j] for k in range(2)) for j in range(2)] for i in range(2)]
+        a,b,c=s.tl(A),s.tl(B),s.tl(C)
+        N=[[mm(a,b)[i][j]-mm(b,a)[i][j] for j in range(2)] for i in range(2)]
+        CN=mm(c,N); return CN[0][0]+CN[1][1]
+    def dtm(s,nst,acc,rules):
+        # read-only input machine: symbol 0 is the start mark, '0' -> 1, '1' -> 2, end of input -> 3; move 2 = right, 0 = left, 1 = stay
+        acc=s.col(acc); R={}
+        for r in rules[1]:
+            q,a,qn,mv=s.col(r); R[(q,a)]=(qn,mv)
+        def run(x):
+            tape=[0]+[1 if ch=='0' else 2 for ch in x]; q=0; pos=0
+            for _ in range(10000):
+                a=tape[pos] if pos<len(tape) else 3
+                if (q,a) not in R: return acc[q]
+                q,mv=R[(q,a)]; pos+= 1 if mv==2 else -1 if mv==0 else 0
+                if pos<0: pos=0
+            raise Skip('dtm-did-not-halt')
+        return run
+    # signed words i^p X^x Z^z over cells (DICTIONARY.md row 05): product (x,z,p)(u,w,q) = (x+u, z+w, p+q+2<z,u>)
+    def wpad(s,a,n):
+        x,z,p=a; return (x+(0,)*(n-len(x)), z+(0,)*(n-len(z)), p)
+    def wmul(s,a,b):
+        n=max(len(a[0]),len(b[0])); a=s.wpad(a,n); b=s.wpad(b,n)
+        x,z,p=a; u,w,q=b
+        return (tuple(i^j for i,j in zip(x,u)),tuple(i^j for i,j in zip(z,w)),(p+q+2*sum(i&j for i,j in zip(z,u)))%4)
+    def winv(s,a):
+        x,z,p=a; return (x,z,(-p-2*sum(i&j for i,j in zip(z,x)))%4)
+    def wparse(s,text):
+        xs=[]; zs=[]; ph=0
+        for ch in text:
+            if ch=='+': continue
+            if ch=='-': ph+=2; continue
+            if ch=='i': ph+=1; continue
+            g={'I':(0,0,0),'X':(1,0,0),'Z':(0,1,0),'J':(1,1,0),'Y':(1,1,1)}.get(ch)
+            if g is None: raise Skip('word-letter:'+ch)
+            xs.append(g[0]); zs.append(g[1]); ph+=g[2]
+        return (tuple(xs),tuple(zs),ph%4)
     def braid(s,reg,steps):
         r=list(reg)
         for k in steps:
@@ -100,6 +207,20 @@ class Prog:
         return tuple(r)
     def step(s,dom,tr,i):
         _,kind,a=tr; x=dom[1][i]
+        if kind=='enact':
+            if dom[0]!='wdom': raise Skip('enact-on-non-words')
+            y=s.wmul(x,a); n=max(len(z[0]) for z in dom[1]+[y])
+            yp=s.wpad(y,n)
+            for k,z in enumerate(dom[1]):
+                if s.wpad(z,n)==yp: return k
+            return -1
+        if kind=='compose':
+            if dom[0]!='ldom': raise Skip('compose-on-profiles')
+            y=s.compose(x,a)
+            if y is None: return -1
+            for k,z in enumerate(dom[1]):
+                if s.coincide(z[1],y[1]) and s.coincide(z[2],y[2]): return k
+            return -1
         if kind=='braid':
             if not isinstance(x[0],tuple): raise Skip('braid-on-profile')
             if max(a)+1>=len(x): return -1
@@ -120,7 +241,7 @@ class Prog:
         if T[0]!='list' or not all(t[0]=='tr' for t in T[1]): raise Skip('transform-kind')
         return T[1]
     def compile(s,dom,view,T):
-        if dom[0]!='dom': raise Skip('compile-domain')
+        if dom[0] not in ('dom','ldom','wdom'): raise Skip('compile-domain')
         T=s.trs(T); n=len(dom[1]); lab=s.rec(view)
         cls=s.relabel(lab)
         while True:
@@ -168,7 +289,7 @@ class Prog:
         n=len(s.col(V[1][0])) if V[0]=='list' else len(s.col(V))
         Vc=[s.col(c) for c in (V[1] if V[0]=='list' else [V])]; Tc=[s.col(c) for c in (T[1] if T[0]=='list' else [T])]
         mask=lambda c:sum(b<<i for i,b in enumerate(c)); full=(1<<n)-1
-        tg=[mask(c) for c in Tc]; budget=[200000]
+        tg=[mask(c) for c in Tc]; budget=[3000000]
         def span(gens):
             sp={0}
             for g in gens:
@@ -234,11 +355,27 @@ class Prog:
                 m=re.match(r'model\s+\w+\s*\{(.*)\}',st)
                 if m:
                     body=m.group(1)
-                    mp=re.search(r'port\s*\[([^\]]*)\]',body)
+                    mp=None
+                    mpos=re.search(r'\bport\s*\[',body)
+                    if mpos:
+                        i0=mpos.end(); d=1; j=i0
+                        while d and j<len(body):
+                            if body[j]=='[': d+=1
+                            elif body[j]==']': d-=1
+                            j+=1
+                        class _M:
+                            def __init__(self,g): self.g=g
+                            def group(self,k): return self.g
+                        mp=_M(body[i0:j-1])
                     if mp:
-                        ports=split_args(mp.group(1))
-                        if any('=' in p for p in ports): raise Skip('ring-ports')
-                        s.atoms=ports; n=len(ports)
+                        ports=split_args(mp.group(1)); s.vec={}
+                        names=[]
+                        for pp in ports:
+                            if '=' in pp:
+                                nm,vv=pp.split('=',1); nm=nm.strip(); s.vec[nm]=tuple(eval(vv.strip()))
+                            else: nm=pp.strip()
+                            names.append(nm)
+                        ports=names; s.atoms=ports; n=len(ports)
                         for k,nm in enumerate(ports): s.env[nm]=('prof',tuple(int(i==k) for i in range(n)))
                         mm=re.search(r'compare\s*=\s*(\[\[.*\]\])',body); mc=re.search(r'compare\s*\(\s*(\[\[.*\]\])\s*\)',body)
                         if mm: s.D=eval(mm.group(1))
@@ -251,16 +388,27 @@ class Prog:
                     mcase=re.search(r'case\s*\[([^\]]*)\]',body)
                     if mcase and not mp: s.N=len(split_args(mcase.group(1)))
                     continue
+                m=re.fullmatch(r'port\s+(\w+)\s*=\s*port\((.*)\)',st)
+                if m:
+                    if not hasattr(s,'vec'): s.vec={}
+                    s.vec[m.group(1)]=tuple(int(x) for x in split_args(m.group(2))); s.env[m.group(1)]=('port',m.group(1)); continue
+                m=re.fullmatch(r'word\s+(\w+)\s*=\s*(.*)',st)
+                if m: s.env[m.group(1)]=s.ev(m.group(2)); continue
+                m=re.fullmatch(r'line\s+(\w+)\s*=\s*(.*)',st)
+                if m: s.env[m.group(1)]=s.ev(m.group(2)); continue
                 m=re.fullmatch(r'case\s+(\w+)\s*=\s*\[(.*)\]',st)
                 if m:
                     vals=[s.ev(x) for x in split_args(m.group(2))]
+                    if all(v[0]=='line' for v in vals): s.env[m.group(1)]=('ldom',vals); s.N=len(vals); continue
+                    if all(v[0]=='word' for v in vals): s.env[m.group(1)]=('wdom',[v[1] for v in vals]); s.N=len(vals); continue
                     if all(v[0]=='reg' for v in vals): profs=[v[1] for v in vals]
                     else: profs=[s.prof(v) for v in vals]
                     s.env[m.group(1)]=('dom',profs); s.N=len(profs); continue
                 m=re.fullmatch(r'(?:read\s+)?(\w+)\s*=\s*(.*)',st)
                 if m and not jm: s.env[m.group(1)]=s.ev(m.group(2)); continue
                 if jm:
-                    kind,word=jm.group(1),jm.group(2); A=[s.ev(a) for a in split_args(jm.group(3))]
+                    kind,word=jm.group(1),jm.group(2)
+                    A=[s.ev(a) for a in split_args(jm.group(3))] if word!='compose' else None
                     if word=='covers': val=s.covers(A[0],A[1])
                     elif word=='force':
                         Wr,qr=s.rec(A[0]),s.rec(A[2]); w=A[1]
@@ -284,6 +432,17 @@ class Prog:
                     elif word=='reversible': val=s.reversible(A[0],A[1],A[2],A[3])
                     elif word=='build': val=s.build(A[0],A[1],A[2][1])
                     elif word=='encode': val=s.encode(A[0],A[1],A[2][1],A[3][1])
+                    elif word=='compose':
+                        raw=split_args(jm.group(3)); val=s.compose(s.ev(raw[0]),s.ev(raw[1])) is not None
+                    elif word=='witness': val=(s.witness(A[0],A[1],A[2])==0)
+                    elif word=='decide':
+                        M=s.dtm(A[0],A[1],A[2]); tests=A[4][1]
+                        val=all(M(t[1][0][1])==t[1][1][1] for t in tests)
+                    elif word=='perp_inf':
+                        if A[0][0]!='num': raise Skip('perp_inf-special-form')
+                        M=s.dtm(A[0],A[1],A[2]); pairs=A[4][1]; N=A[5][1]
+                        val=all(M(pr[1][0][1])==M(pr[1][1][1]) for k,pr in enumerate(pairs) if k>=N)
+                        s.stats['perp_inf checked on listed pairs only']+=1
                     elif word=='switch': val=(A[0][1]==0) if False else None
                     else: raise Skip('word:'+word)
                     out.append((word,kind,(kind=='prove')==val,st[:110]))
@@ -315,6 +474,8 @@ def main(roots):
     for w in sorted(per,key=lambda w:-sum(per[w].values())): print(f"  {w:11s}",dict(per[w]))
     print("other counts:",dict(stats))
     print("main reasons for skipping:",skipwhy.most_common(12))
+    held=sum(per[w]['as stated'] for w in per); notas=sum(per[w]['NOT as stated'] for w in per); sk=sum(per[w]['skipped'] for w in per)
+    print(f"TOTAL evaluated {held+notas}, hold {held}, do not hold {notas}, skipped {sk}")
     print("judgments not as stated:",len(bad))
     for p,i in bad[:40]: print("   ",p,"|",i)
 if __name__=='__main__': main(sys.argv[1:] or ['1-obl-language','3-studies'])
