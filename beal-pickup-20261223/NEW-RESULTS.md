@@ -1304,6 +1304,45 @@ premises:
 The last uses only register items and Billy's F2 reading. So F18 is a theorem of the frame,
 not a primitive, with a machine-checked proof for every space.
 
+### 14i. The grammar step and no priority, in Lean; the whole turn assembled (`lean/PairLaw.lean`)
+
+14h left one step in words: that a law about a pair, built in the closed grammar, reduces to
+"nothing" or the comparison. It is now proved for every carrier.
+
+It uses the register kernel's own definitions of symmetry and self-silence (`Sym`,
+`SilentDiag` in `fundamental-9d56c052/lean/Fundamental.lean`). The laws use only the four
+anchored leaves, `other` and `change`, plus the constant 1 when it is supplied.
+
+**The theorems** (all checked with Lean 4.37.1; `lean/check.log`):
+- **`law_shape`:** every law is `c XOR (d AND D(u,v))`, with c = 0 when no constant is used.
+  So a law sees the pair only through its comparison.
+- **`bare_laws`:** with no constant, a law is "nothing" or the comparison itself. This is the
+  grammar half of `SYMMETRY-PREMISE.md`, now general, not only checked at N = 4 and 16.
+- **`witnessed_performs_every_positive`:** if a law selects one positive pair (F2 read as
+  witnessed), it selects every positive pair. That is no priority, in the bare frame, as a
+  theorem.
+- **`turn_from_grammar`:** an update whose two coefficients are such laws, which merges no two
+  profiles and keeps neither, is the identity or the turn. This joins `law_shape` with 14h, so
+  the turn is derived in one checked chain from:
+  - F2 (symmetry, self-silence, a visible actor);
+  - D3 and F3 (the closed grammar with anchored leaves);
+  - erase nothing (F15);
+  - neither stays neither (F6).
+
+**Axioms.**
+- These use `propext` and `Classical.choice`, both standard; there is no `sorry`.
+- `UpdateForm.lean` and the earlier `Boundary.rigidity` use only `propext`.
+- The extra axiom here likely comes from how Lean compiles the recursive law definition; the
+  argument itself is a case analysis.
+
+**What is now machine-checked, end to end.** From F2 and the closed grammar:
+- what is performed is every positive comparison (no priority);
+- how a target changes is the turn.
+
+Both are theorems for every carrier. Still outside Lean: reading I (Billy's decision; in the
+register, invariants 13 and 14) and the step from it to "no last step", which rests on 11b's
+argument, checked at N = 4 and 16.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
@@ -1326,7 +1365,7 @@ not a primitive, with a machine-checked proof for every space.
 9c. That a step happens at all: settled by Billy's F2 reading (WHY-A-STEP.md). That a next
     step happens: forced under reading I (11, adopted by Billy on 2026-12-24) with no priority
     in the bare frame (11b, adopted 2026-12-24). The turn itself: derived from F2 (witnessed),
-    the closed grammar, erase nothing and F6 (14e to 14h; proved for every space in Lean, 14h).
+    the closed grammar, erase nothing and F6 (14e to 14i; the whole chain proved in Lean, 14i).
 10. Lean: none of the written proofs of the record or of this folder was machine-checked here.
    The Lean sources of the Beal session are not in this collection. The parity argument
    is a classical kind of argument; I did not check the literature for the statement.

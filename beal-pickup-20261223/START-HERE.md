@@ -30,9 +30,10 @@ then went down to the primitives of the theory. Three files carry the content:
   - the closed grammar with anchored leaves (D3, F3, F8);
   - erase nothing (F15, invariant 5);
   - neither stays neither (F6).
-  Kept comparisons then follow. Proved for every space in Lean (14h), agreeing with three
-  earlier proofs in the register.
-- **What is performed is every positive comparison** (11b): decision 1, decision 3.
+  Kept comparisons then follow. Proved for every carrier in Lean (14h, 14i), agreeing with
+  three earlier proofs in the register.
+- **What is performed is every positive comparison** (11b): decision 1, decision 3; the
+  grammar step is proved in Lean (14i, `witnessed_performs_every_positive`).
 - **The turn and "perform every positive comparison" are one law** (14e).
 - **Steps never stop** (11, 11b): decision 2 with the above. Any stop or priority belongs to a
   formulation (a `model` or `case` scope, F12).
@@ -70,8 +71,9 @@ then went down to the primitives of the theory. Three files carry the content:
 
 1. Done on 2026-12-25: 14g proved for every space (14h); the 23 December syntheses copied
    into `5-conversations/20261223-drive-recovery-syntheses/` at Billy's word, quotes checked.
-2. **Formalize the grammar step in Lean too**: that a law about a pair reduces to 0 or the
-   comparison (now a short written argument plus enumeration).
+2. Done on 2026-12-25: the grammar step and no priority in Lean (14i). Next in the same line:
+   put the stopped-world step of section 11 into Lean, that under reading I and no priority
+   every performed step forces a later one (checked at N = 4 and 16 so far).
 3. **Write sections 10 (claim 1) and 11 (the stopped-world test) as native .obl.** They are
    the two spine pieces still checked only in Python.
 4. **Join with the deep pass on `claude/modest-ramanujan-xt1cwm`.** It holds WHY-A-STEP and
