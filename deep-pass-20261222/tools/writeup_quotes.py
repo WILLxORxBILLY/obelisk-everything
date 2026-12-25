@@ -349,6 +349,10 @@ Q=[
 (342, 'history', 'No external name is used.', 'Neither an external name nor an arbitrary tie-break appears in the local rule.', '3-studies/exchange-and-witnesses/compose-contact-29199/Join.md', 'by 2026-12-21 00:39 UTC (sealed archive)'),
 (343, 'history', 'Present state alone is not enough (memorylessReturn).', '**A finite tree need not be executable on the current state alone.**', '3-studies/memory-and-records/continuation-readout/refinements/README.md', 'date unknown (continuation-readout study)'),
 (344, 'history', 'The crossing does not select an act.', 'The crossing law itself produces a future distinction, but does not select a new act', 'drive:CROSSINGS-CONTINUITY-AND-ADMISSION.md', '2026-12-23 (Drive)'),
+(345, 'families', 'The classification hypothesis.', 'A positive pair includes its sum in S. Each transvection with axis in S permutes S.', '3-studies/otherness/Otherness-Actuality/Zoom/Classification.md', 'date unknown (Otherness-Actuality study)'),
+(346, 'families', 'What it classifies.', 'This classifies finite separated populations closed on positive disagreement, with the zero row adjoined for the total count.', '3-studies/otherness/Otherness-Actuality/Zoom/Classification.md', 'date unknown (Otherness-Actuality study)'),
+(347, 'families', 'Its status.', 'The argument below is not a Lean formalization or a priority claim.', '3-studies/otherness/Otherness-Actuality/Zoom/Classification.md', 'date unknown (Otherness-Actuality study)'),
+(348, 'families', 'Population study: positive thirds.', 'A positive pair has its whole-profile sum as its third.', '3-studies/otherness/Otherness-Actuality/Population/README.md', 'date unknown (Otherness-Actuality study)'),
 ]
 ws=lambda t: re.sub(r'\s+',' ',t).strip()
 out=open('deep-pass-20261222/claims/WRITE-UP.jsonl','w')

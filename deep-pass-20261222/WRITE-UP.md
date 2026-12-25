@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 49, 2026-12-25. **Start with `STATE.md`**: the short, current map of decisions, results, withdrawals and open items, and how to rerun every check. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 50, 2026-12-25. **Start with `STATE.md`**: the short, current map of decisions, results, withdrawals and open items, and how to rerun every check. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
 0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28, 02:52 and 03:49 UTC and ten more from 18:19 to 21:15 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 21, 00:40 to about 13:49 UTC (9:40 PM to 10:49 AM phone time). They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
@@ -247,6 +247,8 @@ The synthesis left the bridge open: "They are compatible, but the bridge identif
 **Every record choice.** Of the 15 ways to split Beal's four states into record classes, 3 meet PTP = 0, and for none is JT Beal's step (checked). The reason: the constant is always a function of the record; JT sends it to minus the answer, and Beal's step fixes it.
 
 **The process never forgets its start.** From F2's minimal start (two items, N = 4), the newest traces dominate, and the ratio between meanings turns into its reciprocal every round (2.382, 0.420, 2.382 …) for ever. The meanings ever reached are exactly the positive closure of the start: from a full basis at N = 16, only 6 of 15. An item silent to all others never takes part. Only a start with one item per meaning stays uniform (checked, `tools/start_memory_check.py`). My reading: here a measure is not produced by running; it is a fact about where the running began.
+
+**Which family.** What the process reaches is closed under positive thirds, the hypothesis of the five-family classification (Q345, Q346; written, not Lean, Q347; the population study uses the same closure, Q348). So from a connected start it reaches the full space, the edges on d + 1 or d + 2 marks, or one of two quadratic value-one sets. From one item per member each family stays uniform, and a single reading is a family invariant: at rank 6, 32/63 (full), 5/9, 3/7 and 10/21 (checked, `tools/families_check.py`). So otherness leads in some families and sameness in others; version 43's "otherness is slightly more common" held for the full family only. Which family is set by the given comparison table, which the register leaves supplied.
 
 ## The "supplied" items, searched (Dec 24)
 
@@ -628,6 +630,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
+
+**Version 50.** Adds: the process lives in one of the five classified families; each stays uniform from a full start, and the single-reading law is a family invariant (Q345 to Q348); corrects the "otherness leads" reading of version 43 to the full family only.
 
 **Version 49.** Adds: no record choice joins the two quarter turns; the bare process never forgets its start (shares flip for ever from the minimal start; reach is the positive closure).
 
@@ -1275,6 +1279,10 @@ The full quotes are in `claims/WRITE-UP.jsonl`. Files that start with `drive:` a
 | Q342 | by 2026-12-21 00:39 UTC (sealed archive) | `3-studies/exchange-and-witnesses/compose-contact-29199/Join.md` | 42 |
 | Q343 | date unknown (continuation-readout study) | `3-studies/memory-and-records/continuation-readout/refinements/README.md` | 32 |
 | Q344 | 2026-12-23 (Drive) | `drive:CROSSINGS-CONTINUITY-AND-ADMISSION.md` | 6 |
+| Q345 | date unknown (Otherness-Actuality study) | `3-studies/otherness/Otherness-Actuality/Zoom/Classification.md` | 5 |
+| Q346 | date unknown (Otherness-Actuality study) | `3-studies/otherness/Otherness-Actuality/Zoom/Classification.md` | 23 |
+| Q347 | date unknown (Otherness-Actuality study) | `3-studies/otherness/Otherness-Actuality/Zoom/Classification.md` | 3 |
+| Q348 | date unknown (Otherness-Actuality study) | `3-studies/otherness/Otherness-Actuality/Population/README.md` | 7 |
 
 ### Findings used above
 

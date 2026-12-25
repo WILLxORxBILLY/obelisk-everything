@@ -22,7 +22,7 @@ So, from that start, the measure is not supplied: it is what the no-priority rul
 
 ## What a single reading then gives
 
-A probe reads 1 on a share (N/2)/(N − 1) of the items: 2/3 at N = 4 and 8/15 at N = 16, entropy 0.9968 bit. Checked. It is not exactly 1/2. Over all N meanings a probe is evenly split, but the zero meaning is never produced: a positive comparison of u and v always gives u + v ≠ 0. So the reading leans toward "other" by 1/(2(N − 1)) more than an even split. The cause is that the zero meaning, which every probe reads as 0, is never produced. (Corrected: version 43 called this lean "the share nothing would have taken"; that share would be 1/N.) My reading: otherness is slightly more common than sameness because nothing is never made. As the rank grows, the share tends to 1/2.
+A probe reads 1 on a share (N/2)/(N − 1) of the items: 2/3 at N = 4 and 8/15 at N = 16, entropy 0.9968 bit. Checked. It is not exactly 1/2. Over all N meanings a probe is evenly split, but the zero meaning is never produced: a positive comparison of u and v always gives u + v ≠ 0. So the reading leans toward "other" by 1/(2(N − 1)) more than an even split. The cause is that the zero meaning, which every probe reads as 0, is never produced. (Corrected: version 43 called this lean "the share nothing would have taken"; that share would be 1/N.) (Corrected Dec 25: version 43 read this as "otherness is slightly more common than sameness". That holds for the full family only. In other families of the next section sameness leads.) As the rank grows, the full family's share tends to 1/2.
 
 ## The constant-1 case: withdrawn (corrected Dec 25 after audit)
 
@@ -53,3 +53,29 @@ Check: `../tools/start_memory_check.py` (log beside it), exact integers. Still u
 - **Only a start that every symmetry fixes stays uniform:** one item for every nonzero meaning. A basis start keeps unequal shares for ever. Checked.
 
 So the process's own weights carry its start for ever: which meanings exist at all, and in what ratio. Equal weight per meaning comes out only if the start already has it. My reading: in this frame, a measure is not produced by running. It is a fact about where the running began.
+
+## Which family the process lives in (Dec 25)
+
+Check: `../tools/families_check.py` (log beside it), exact. Quotes Q345 to Q348.
+
+**What the process reaches is a classified object.** The bare process adds u + v for every positive pair, so what it reaches is closed under positive thirds. The population study works with the same closure: "A positive pair has its whole-profile sum as its third." (Q348). The Zoom classification takes exactly that hypothesis: "A positive pair includes its sum in S. Each transvection with axis in S permutes S." (Q345). And: "This classifies finite separated populations closed on positive disagreement, with the zero row adjoined for the total count." (Q346). Its status: "The argument below is not a Lean formalization or a priority claim." (Q347).
+
+The connected families are: the full nonzero space, the edges on d + 1 or d + 2 marks, and the two quadratic value-one sets. So, from a connected start, the bare process reaches one of these families, and which one is fixed by the given comparison table.
+
+**From one item per member, every family stays uniform, and the single reading is a property of the family.** Checked at ranks 4 and 6:
+
+| Rank | Family | Members | A member reads 1 on |
+|---|---|---:|---:|
+| 4 | full nonzero (= edges on 6 marks) | 15 | 8/15 |
+| 4 | edges on 5 marks (= the larger quadratic set) | 10 | 3/5 |
+| 4 | the smaller quadratic set (two triangles, not connected) | 6 | 1/3 |
+| 6 | full nonzero | 63 | 32/63 |
+| 6 | the larger quadratic set | 36 | 5/9 |
+| 6 | the smaller quadratic set (= edges on 8 marks) | 28 | 3/7 |
+| 6 | edges on 7 marks | 21 | 10/21 |
+
+The coincidences at rank 4 and 6 are the ones the classification states.
+
+**So (my reading).** The process's own weights are uniform on the family that the given items complete to. A single reading is then fixed by the family, not by the process. Otherness leads in some families (8/15, 3/5, 32/63, 5/9) and sameness in others (1/3, 3/7, 10/21). For edges on N marks the share is 4(N − 2)/(N(N − 1)), which falls toward 0 as N grows.
+
+So "which weights" comes down to "which family", and that is a fact about the given otherness table (F2), which the register leaves supplied.
