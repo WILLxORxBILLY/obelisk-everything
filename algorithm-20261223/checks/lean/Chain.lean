@@ -214,6 +214,33 @@ theorem T_linear (a x y : V) : C.T a (C.add x y) = C.add (C.T a x) (C.T a y) := 
   rw [B_add_right]
   cases p : C.B a x <;> cases q : C.B a y <;>
     simp [C.add_assoc, C.add_comm, add_left_comm, add_cancel_left]
+/-- Section 1.12, the "two structures" identity, general part 1: two elements have the same commutation record
+    exactly when they differ by an element of the radical. So the fibres of the record are the radical's cosets. -/
+theorem fibres_are_radical_cosets (v v' : V) :
+    (∀ s, C.B s v = C.B s v') ↔ (∀ s, C.B s (C.add v v') = false) := by
+  constructor
+  · intro h s; rw [B_add_right, h s]; cases C.B s v' <;> rfl
+  · intro h s; have := h s; rw [B_add_right] at this
+    revert this; cases C.B s v <;> cases C.B s v' <;> simp
+def sumList : List V → V
+  | [] => C.zero
+  | a :: l => C.add a (sumList l)
+theorem B_sumList (l : List V) (v : V) : C.B (C.sumList l) v = l.foldr (fun a acc => xor (C.B a v) acc) false := by
+  induction l with
+  | nil => exact B_zero_left C v
+  | cons a l ih => simp only [sumList, List.foldr, C.B_add_left, ih]
+/-- part 2, one direction: a commutation target B(w,·) with w in span(S) + rad(B) is recovered by the probes in S. -/
+theorem span_plus_radical_recovers (S : V → Prop) (l : List V) (hl : ∀ s ∈ l, S s) (r : V)
+    (hr : ∀ x, C.B r x = false) (v v' : V) (hv : ∀ s, S s → C.B s v = C.B s v') :
+    C.B (C.add (C.sumList l) r) v = C.B (C.add (C.sumList l) r) v' := by
+  rw [C.B_add_left, C.B_add_left, hr, hr, B_sumList, B_sumList, Bool.xor_false, Bool.xor_false]
+  have : ∀ a ∈ l, C.B a v = C.B a v' := fun a ha => hv a (hl a ha)
+  clear hl hv
+  induction l with
+  | nil => rfl
+  | cons a l ih =>
+    simp only [List.foldr]
+    rw [this a (List.mem_cons_self a l), ih (fun b hb => this b (List.mem_cons_of_mem a hb))]
 end Comparison
 
 
@@ -953,3 +980,5 @@ end ObeliskChain
 #print axioms ObeliskChain.Bd_nondegenerate
 #print axioms ObeliskChain.four_profiles
 #print axioms ObeliskChain.complete_graph_constant
+#print axioms ObeliskChain.Comparison.fibres_are_radical_cosets
+#print axioms ObeliskChain.Comparison.span_plus_radical_recovers
