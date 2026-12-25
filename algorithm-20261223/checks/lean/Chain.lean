@@ -208,6 +208,12 @@ theorem four_name_identity (d p x y : V) (hdp : C.B d p = true) :
   unfold resid sm
   cases e1 : C.B x p <;> cases e2 : C.B x d <;> cases e3 : C.B y p <;> cases e4 : C.B y d <;>
     simp [B_add_right, C.B_add_left, B_zero_right, B_zero_left, C.B_self, hdp, hpd, s1, s2, s3, s4, s5, e1, e2, e3, e4]
+/-- spec/F18: "`T_a` linear (`T_a(x+y) = T_a x + T_a y`)", verified there on 448 random D; here for every space. -/
+theorem T_linear (a x y : V) : C.T a (C.add x y) = C.add (C.T a x) (C.T a y) := by
+  unfold T
+  rw [B_add_right]
+  cases p : C.B a x <;> cases q : C.B a y <;>
+    simp [C.add_assoc, C.add_comm, add_left_comm, add_cancel_left]
 end Comparison
 
 
@@ -773,6 +779,132 @@ theorem anchor_move_threshold {A : Type} (dec : List α → A) (anchor : List α
   exact hne ((correct x z hz h1).symm.trans (correct y z (by rw [hz, hl]) h2))
 end MovingReference
 
+/-! ## 21. The spec's random-trial claims, proved in general (sources/spec/D4, F4, F5, F8). -/
+/-- spec/D4: determinable queries are closed under `other` and `change` ("Verified over 2000 random R"), and the
+    partition by joint outcomes is the coarsest sufficient record ("Verified exhaustively on 21 trials only"). -/
+theorem determinable_closed {X R : Type} (r : X → R) (p q : X → Bool)
+    (hp : ∀ x x', r x = r x' → p x = p x') (hq : ∀ x x', r x = r x' → q x = q x') :
+    (∀ x x', r x = r x' → xor (p x) (q x) = xor (p x') (q x')) ∧ (∀ x x', r x = r x' → (p x && q x) = (p x' && q x')) :=
+  ⟨fun x x' e => by rw [hp x x' e, hq x x' e], fun x x' e => by rw [hp x x' e, hq x x' e]⟩
+theorem joint_outcomes_coarsest {X I Y R : Type} (Q : I → X → Y) (r : X → R) :
+    (∀ i x x', (fun j => Q j x) = (fun j => Q j x') → Q i x = Q i x') ∧
+    ((∀ i x x', r x = r x' → Q i x = Q i x') ↔ (∀ x x', r x = r x' → (fun j => Q j x) = (fun j => Q j x'))) :=
+  ⟨fun i _ _ e => congrFun e i,
+   ⟨fun h x x' e => funext (fun j => h j x x' e), fun h i x x' e => congrFun (h x x' e) i⟩⟩
+
+section Pairing
+variable {U : Type} (D : U → U → Bool)
+def xs (l : List U) (f : U → Bool) : Bool := l.foldr (fun b acc => xor (f b) acc) false
+theorem xs_congr (l : List U) (f g : U → Bool) (h : ∀ b, f b = g b) : xs l f = xs l g := by
+  rw [funext h]
+theorem xs_xor (l : List U) (f g : U → Bool) : xs l (fun b => xor (f b) (g b)) = xor (xs l f) (xs l g) := by
+  induction l with
+  | nil => rfl
+  | cons a l ih =>
+    simp only [xs, List.foldr] at ih ⊢; rw [ih]
+    cases f a <;> cases g a <;> cases List.foldr (fun b acc => xor (f b) acc) false l <;>
+      cases List.foldr (fun b acc => xor (g b) acc) false l <;> rfl
+theorem xs_swap (as bs : List U) (F : U → U → Bool) :
+    xs as (fun a => xs bs (fun b => F a b)) = xs bs (fun b => xs as (fun a => F a b)) := by
+  induction as with
+  | nil => simp only [xs, List.foldr]; induction bs with
+    | nil => rfl
+    | cons b bs ih => simp only [List.foldr] at ih ⊢; rw [← ih]; rfl
+  | cons a as ih =>
+    have e : xs (a :: as) (fun a => xs bs (fun b => F a b)) = xor (xs bs (fun b => F a b)) (xs as (fun a => xs bs (fun b => F a b))) := rfl
+    rw [e, ih, ← xs_xor]; rfl
+/-- profile of a sum of anchors, and the pairing as the double sum ⊕_{i,j} D(a_i, b_j) (spec/F8). -/
+def prof (as : List U) (x : U) : Bool := xs as (fun a => D a x)
+def Bd (as bs : List U) : Bool := xs as (fun a => xs bs (fun b => D a b))
+theorem Bd_well_defined (as as' bs : List U) (h : prof D as = prof D as') : Bd D as bs = Bd D as' bs := by
+  unfold Bd; rw [xs_swap, xs_swap as']
+  have : ∀ b, xs as (fun a => D a b) = xs as' (fun a => D a b) := fun b => congrFun h b
+  simp only [this]
+theorem Bd_symm (hs : ∀ a b, D a b = D b a) (as bs : List U) : Bd D as bs = Bd D bs as := by
+  unfold Bd; rw [xs_swap]; simp only [hs]
+theorem Bd_alternating (hs : ∀ a b, D a b = D b a) (h0 : ∀ a, D a a = false) : ∀ as : List U, Bd D as as = false := by
+  intro as
+  induction as with
+  | nil => rfl
+  | cons a as ih =>
+    unfold Bd at ih ⊢
+    have e1 : xs (a :: as) (fun c => xs (a :: as) (fun b => D c b)) =
+        xor (xor (D a a) (xs as (fun b => D a b))) (xs as (fun c => xor (D c a) (xs as (fun b => D c b)))) := rfl
+    rw [e1, xs_xor, ih, h0]
+    have e2 : xs as (fun c => D c a) = xs as (fun b => D a b) := by simp only [hs]
+    rw [e2]; cases xs as (fun b => D a b) <;> rfl
+theorem Bd_eval (as : List U) (x : U) : Bd D as [x] = prof D as x := by
+  unfold Bd prof; simp only [xs, List.foldr, Bool.xor_false]
+/-- spec/F8 "Non-degenerate on V": pairing with a generator is evaluation at its probe. -/
+theorem Bd_nondegenerate (as : List U) (x : U) (hx : prof D as x = true) : Bd D as [x] = true := by
+  rw [Bd_eval]; exact hx
+/-- spec/F5: for a positive pair, A = D(a,-), B = D(b,-), [A,B] and [A,A] give the four profiles on probes (a,b). -/
+theorem four_profiles (hs : ∀ a b, D a b = D b a) (h0 : ∀ a, D a a = false) (a b : U) (hab : D a b = true) :
+    (D a a, D a b) = (false, true) ∧ (D b a, D b b) = (true, false) ∧
+    (xor (D a a) (D b a), xor (D a b) (D b b)) = (true, true) ∧
+    (xor (D a a) (D a a), xor (D a b) (D a b)) = (false, false) := by
+  have hba : D b a = true := by rw [hs]; exact hab
+  simp [h0, hab, hba]
+/-- spec/F4: "_Constant 1 depends on D:_ reachable for K_n with n even, not for n odd." On the complete graph over
+    any type listed without repeats by l, some anchor set t gives the constant 1 exactly when l has even length. -/
+theorem xs_drop (l : List U) [DecidableEq U] (t : U → Bool) (x : U) (hx : x ∉ l) :
+    xs l (fun a => t a && decide (a ≠ x)) = xs l t := by
+  induction l with
+  | nil => rfl
+  | cons a l ih =>
+    have hax : a ≠ x := fun e => hx (e ▸ List.mem_cons_self a l)
+    have hxl : x ∉ l := fun h => hx (List.mem_cons_of_mem a h)
+    simp only [xs, List.foldr] at ih ⊢
+    rw [ih hxl]; simp [hax]
+theorem xs_remove (l : List U) [DecidableEq U] (hnd : l.Nodup) (t : U → Bool) (x : U) (hx : x ∈ l) :
+    xs l (fun a => t a && decide (a ≠ x)) = xor (xs l t) (t x) := by
+  induction l with
+  | nil => exact absurd hx (List.not_mem_nil x)
+  | cons a l ih =>
+    rw [List.nodup_cons] at hnd
+    by_cases hax : a = x
+    · subst hax
+      have e : xs (a :: l) (fun c => t c && decide (c ≠ a)) = xor (t a && decide (a ≠ a)) (xs l (fun c => t c && decide (c ≠ a))) := rfl
+      rw [e, xs_drop l t a hnd.1]
+      have e2 : xs (a :: l) t = xor (t a) (xs l t) := rfl
+      rw [e2]; cases t a <;> cases xs l t <;> simp
+    · have hxl : x ∈ l := by
+        cases List.mem_cons.mp hx with
+        | inl h => exact absurd h.symm hax
+        | inr h => exact h
+      have e : xs (a :: l) (fun c => t c && decide (c ≠ x)) = xor (t a && decide (a ≠ x)) (xs l (fun c => t c && decide (c ≠ x))) := rfl
+      rw [e, ih hnd.2 hxl]
+      have e2 : xs (a :: l) t = xor (t a) (xs l t) := rfl
+      rw [e2]; cases t a <;> cases xs l t <;> cases t x <;> simp [hax]
+theorem xs_const (l : List U) (c : Bool) : xs l (fun _ => c) = (c && decide (l.length % 2 = 1)) := by
+  induction l with
+  | nil => cases c <;> rfl
+  | cons a l ih =>
+    have e : xs (a :: l) (fun _ => c) = xor c (xs l (fun _ => c)) := rfl
+    rw [e, ih]; simp only [List.length_cons]
+    cases c
+    · rfl
+    · by_cases h : l.length % 2 = 1
+      · have h2 : ¬ ((l.length + 1) % 2 = 1) := by omega
+        simp [h, h2]
+      · have h2 : (l.length + 1) % 2 = 1 := by omega
+        simp [h, h2]
+theorem complete_graph_constant [DecidableEq U] (l : List U) (hnd : l.Nodup) (hall : ∀ x, x ∈ l) :
+    (∃ t : U → Bool, ∀ x, xs l (fun a => t a && decide (a ≠ x)) = true) ↔ l.length % 2 = 0 := by
+  constructor
+  · intro ⟨t, ht⟩
+    have hc : ∀ x, t x = !(xs l t) := by
+      intro x; have := ht x; rw [xs_remove l hnd t x (hall x)] at this
+      revert this; cases xs l t <;> cases t x <;> simp
+    have hconst : xs l t = xs l (fun _ => !(xs l t)) := xs_congr l t _ hc
+    rw [xs_const] at hconst
+    cases hs : xs l t <;> rw [hs] at hconst <;> simp at hconst ⊢ <;> omega
+  · intro h
+    refine ⟨fun _ => true, fun x => ?_⟩
+    rw [xs_remove l hnd _ x (hall x), xs_const]
+    simp; omega
+end Pairing
+
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -812,3 +944,12 @@ end ObeliskChain
 #print axioms ObeliskChain.hd_midpoint
 #print axioms ObeliskChain.common_observation_iff
 #print axioms ObeliskChain.anchor_move_threshold
+#print axioms ObeliskChain.Comparison.T_linear
+#print axioms ObeliskChain.determinable_closed
+#print axioms ObeliskChain.joint_outcomes_coarsest
+#print axioms ObeliskChain.Bd_well_defined
+#print axioms ObeliskChain.Bd_symm
+#print axioms ObeliskChain.Bd_alternating
+#print axioms ObeliskChain.Bd_nondegenerate
+#print axioms ObeliskChain.four_profiles
+#print axioms ObeliskChain.complete_graph_constant

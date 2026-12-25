@@ -752,7 +752,7 @@ These are the checks rooted in Obelisk's theory, not only in a study's model.
 
 Billy asked me to follow the math, the logic and the theorems and proofs that came before. Two things were done.
 
-**1. The spine re-proved, independently.** I installed Lean 4.15.0 (core only, no Mathlib) and wrote my own proofs (`checks/lean/Chain.lean`, output `checks/lean/Chain.log`). The file imports nothing from the collection. The file proves 55 theorems: the 37 named in the table below, and 18 helper lemmas they use. Every one compiles with no `sorry` and no warning. The log lists the axioms of the 37. They follow the record's chain from the bottom up:
+**1. The spine re-proved, independently.** I installed Lean 4.15.0 (core only, no Mathlib) and wrote my own proofs (`checks/lean/Chain.lean`, output `checks/lean/Chain.log`). The file imports nothing from the collection. The file proves 71 theorems: the 46 named in the table below, and 25 helper lemmas they use. Every one compiles with no `sorry` and no warning. The log lists the axioms of the 46. They follow the record's chain from the bottom up:
 
 | # | My theorem | The record's statement it re-proves | Axioms |
 |---|---|---|---|
@@ -779,6 +779,27 @@ Billy asked me to follow the math, the logic and the theorems and proofs that ca
 | 21 | `cf_complete`, `derive_without_one`, `derive_with_one` | D5's reach claim, checked there on 300 random trials, now proved for every number of reads: "the closure of probes under `other` and `change` is exactly `{ g ∘ (probes) : g(0,…,0) = 0 }` (300/300 trials)." (`1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D5/text.md`, line 37, date unknown). With 1 also available, a target is derived exactly when it is covered | standard |
 | 22 | `cycle_parity`, `transfer_theorem` | the Cycle Parity Theorem, "Every closed return agrees between them exactly when δ is a cut." (`3-studies/otherness/invariant-crosscheck/two_histories/Synthesis.md`, line 314, dated there 11 to 18 December 2026), for any connected graph, finite or not; and on top of it the transfer theorem, "Some transfer with boundary b is silent ⇔ Lr = b has a solution" (line 326), for any boundary map that reads only the edges. The record's own `Transfer.lean` assumes the first as a hypothesis: "The graph calculation supplies the kernel equality for 'same'" (line 12) | `propext`, `Classical.choice` |
 | 23 | `hd_triangle`, `hd_midpoint`, `common_observation_iff`, `anchor_move_threshold` | the Moving Reference threshold: "changing that anchor requires a transition spanning at least $2t+1$ observable registers." (`3-studies/memory-and-records/exchange-visibility/mutual-reference/Results.md`, line 5, date unknown), by the route the source gives: "If two clean arrays differ on at most $2t$ positions, split those positions into sets of size at most $t$ each." (line 75). Proved for every t, every array length and every register alphabet | standard |
+| 24 | `determinable_closed`, `joint_outcomes_coarsest` | spec D4: closure under `other` and `change`, and "the coarsest sufficient R is the partition by joint outcomes" (`sources/spec/D4/text.md`, lines 17 and 18) | none; `Quot.sound` |
+| 25 | `Bd_well_defined`, `Bd_symm`, `Bd_alternating`, `Bd_nondegenerate`, `four_profiles`, `Comparison.T_linear` | spec F8: the pairing of generated queries is well defined, symmetric, alternating, and "every nonzero profile pairs to 1 with some profile" (`sources/spec/F8/text.md`, line 22); spec F5: "the four profiles always occur" (`sources/spec/F5/text.md`, line 13); spec F18: turns are linear | `propext`, `Quot.sound` |
+| 26 | `complete_graph_constant` | spec F4: "_Constant 1 depends on D:_ reachable for K\_n with n even, not for n odd." (`sources/spec/F4/text.md`, line 15), for every n | `propext`, `Quot.sound` |
+
+**The spec's random-trial claims.** The spec (`1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/`, dates unknown) backs many general claims only with random trials in its session cells. This is where each now stands:
+
+| Spec item | Its evidence | Now |
+|---|---|---|
+| D4 closure, D4 unique minimum | "Verified over 2000 random R."; "Verified exhaustively on 21 trials only; it is also a short standard argument." | proved, row 24 |
+| D5 reach without 1 | "(300/300 trials)" | proved, row 21 |
+| F4 constant 1 on Kₙ | 3,000 random D, K₂ to K₇ | proved, row 26 |
+| F4 rank even; F7 "the size of V is 2 to the power rank(D)" | 3,000 random D | **not proved here**: needs linear algebra (rank) not in core Lean |
+| F5 four profiles | 1,809 random D | proved, row 25 |
+| F8 pairing well defined, alternating, non-degenerate | 1,323 random D | proved, row 25 |
+| F15 three forms of recovery agree | 3,000 random R | proved, row 1 (and the record's own `Recovery.lean`) |
+| F16 force reading | 3,000 random R | proved, rows 3 and 20 |
+| F17 closure with 1 equals S^⊥⊥ | 400 random S | proved, rows 13 and 21 |
+| F18 turns involutive, preserve B, linear | 448 random D | proved, rows 8, 11 and 25 |
+| F19 conjugation | 263 random D | proved, row 8 |
+| F21 right congruence, minimality | 300 random machines | proved, rows 5 and 17 |
+| F21 "Bounded futures suffice" (length ≤ n decides) | 300 random machines | **not proved here** |
 
 These are general theorems, not finite cases. Rows 8, 9, 11 and 14 hold for every comparison space at once. Row 10 holds for every domain and every set of readers, row 12 for every type with decidable equality, row 15 for every preorder, row 18 for every policy, state space and transcript length, and row 22 for every connected graph. Together they confirm in Lean what the sibling framework walkthrough (agent-written) calls "the one comparison B and its one test, read at a different level" (`framework-20261223/FRAMEWORK.md` on branch `claude/obelisk-framework-walkthrough`): the crossing law, the witness flip, composition, the repair criterion and the release law all follow from the test and the turn algebra.
 
