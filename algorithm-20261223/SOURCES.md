@@ -92,6 +92,7 @@ Every id used in `ALGORITHM.md`, with its file, line and date as recorded in `de
 | `O-newest-008` | `drive:THE-OPERATIONAL-SPINE.md`:46 | 2026-12-22 |
 | `O-newest-063` | `drive:Codex-Obelisk-all-recoverable-breakthrough-passages-20261222.zip!sources/SRC-42766e6c14292d52-POST-CUTOFF-EXACT.jsonl#entry-221.md`:1 | 2026-12-21 |
 | `gap-billy-004` | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!06-sprint30b/Native-rate-Fork-geometry-and-pivot.md`:138 | Dec 21, about 3:46 AM UI |
+| `gap-billy-007` | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md`:3276 | 2026-12-21 00:27:10 UTC |
 | `gap-billy-008` | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md`:2552 | 2026-12-20 23:59:24 UTC |
 | `gap-billy-016` | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/1`:2426 (key 1.1.7608) | 2026-12-20 18:48:05 UTC |
 | `gap-geometry-007` | `7-background/obelisk-survey-v6-to-current-20261222-v3.zip!obelisk-survey-v6-to-current-20261222-v3/03_third_pass_whole_picture.md`:33 | 2026-12-22 |

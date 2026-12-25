@@ -1,4 +1,4 @@
-{'unique Lean files': 4418, 'theorems and lemmas': 82223, 'files with sorry': 5, 'files with axiom': 1, 'files with native_decide': 14}
+{'unique Lean files': 4420, 'theorems and lemmas': 82337, 'files with sorry': 5, 'files with axiom': 1, 'files with native_decide': 14, 'of them read from git (skip-worktree)': 2}
 sorry: 5 files
       7  2-core-and-proofs/20261222-repo-obelisk-palomar/parity-wyner/Challenge.lean
       4  2-core-and-proofs/20261222-repo-obelisk-palomar/two-port-visibility/Challenge.lean
@@ -35,3 +35,8 @@ files of the cited theorems:
    forced_reuse                               3-studies/otherness/wiring-01a290db/proof/Probe.lean   clean
    recovery_iff_constant_on_fibres            3-studies/outside-problems/em-p9-p11-bell-udp-selftest/p10-udp-uda/P10_UdpUdaObstruction.lean   clean
    recovery_iff_constant_on_fibres            3-studies/outside-problems/local-paper-packages-2026-12-19/paper-08-udp-uda-obstruction/lean/P10_UdpUdaObstruction.lean   clean
+Traceback (most recent call last):
+  File "/home/user/obelisk-everything/algorithm-20261223/checks/lean_audit.py", line 44, in <module>
+    t=strip(open(p,errors='ignore').read())
+            ~~~~^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '2-core-and-proofs/20261222-repo-obelisk-v6/Guardrails/ObeliskV6/Analysis/KrylovPBHCertTen.lean (from git; not checked out)'

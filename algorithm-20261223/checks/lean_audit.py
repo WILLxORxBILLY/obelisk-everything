@@ -18,6 +18,20 @@ for root in ('1-obl-language','2-core-and-proofs','3-studies'):
             for tok,pat in (('sorry',r'\bsorry\b'),('admit',r'\badmit\b'),('native_decide',r'\bnative_decide\b'),('axiom',r'^\s*axiom\s')):
                 n=len(re.findall(pat,t,re.M))
                 if n: stats['files with '+tok]+=1; files_with[tok].append((p,n))
+# files kept in git but not checked out (skip-worktree, large certificates): read them from git objects
+import subprocess
+skipped=[l[2:] for l in subprocess.run(['git','ls-files','-v'],capture_output=True,text=True).stdout.split('\n') if l.startswith('S ')]
+for p in skipped:
+    if not p.endswith('.lean') or 'NOT-AUTHORITATIVE' in p: continue
+    if not p.startswith(('1-obl-language','2-core-and-proofs','3-studies')): continue
+    raw=subprocess.run(['git','cat-file','blob','HEAD:'+p],capture_output=True).stdout.decode('utf-8','ignore')
+    h=hashlib.sha256(raw.encode()).hexdigest()
+    if h in seen: continue
+    seen[h]=p+' (from git; not checked out)'; t=strip(raw); stats['unique Lean files']+=1; stats['of them read from git (skip-worktree)']+=1
+    stats['theorems and lemmas']+=len(re.findall(r'^\s*(?:private\s+|protected\s+)?(?:theorem|lemma)\s',t,re.M))
+    for tok,pat in (('sorry',r'\bsorry\b'),('admit',r'\badmit\b'),('native_decide',r'\bnative_decide\b'),('axiom',r'^\s*axiom\s')):
+        n=len(re.findall(pat,t,re.M))
+        if n: stats['files with '+tok]+=1; files_with[tok].append((seen[h],n))
 print(dict(stats))
 for tok in ('sorry','admit','axiom','native_decide'):
     print(f"{tok}: {len(files_with[tok])} files"); 

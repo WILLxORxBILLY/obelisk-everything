@@ -27,14 +27,16 @@ Every check is my own code, written from the source's stated rules. None runs co
 | `obl_eval.py`, `obl_eval_control.py` | `.log` | The first evaluator, for core words only: 941 programs, 25,292 judgments. |
 | `obl_eval2.py`, `obl_eval2_control.py` | `.log` | The full evaluator: 15 words from `DICTIONARY.md`, 38,066 judgments, 38,065 hold. The one exception is a deliberate negative control. The control flips every judgment to show the evaluator can fail. |
 | `lean/Chain.lean` | `lean/Chain.log` | My own Lean proofs (Lean 4.15.0, core only) of the spine: the test, the repair criterion, force, memory from composition, fusion forcing XOR, the quarter turn, the turn algebra, the witness flip and the release theorem (section 1.19). |
-| `lean_audit.py` | `lean_audit.log` | A read-only scan of the collection's 4,418 Lean files for `sorry`, `admit`, axioms and `native_decide`. |
-| `quote_check.py` | `quote_check.log` | Looks up every quotation in `ALGORITHM.md` in the collection. |
+| `lean_audit.py` | `lean_audit.log` | A read-only scan of the collection's 4,420 Lean files for `sorry`, `admit`, axioms and `native_decide`. |
+| `quote_check.py` | `quote_check.log`, `quote_check_full.log` (with `--full`) | Looks up every quotation in `ALGORITHM.md` in the collection. |
 | `standing_defs.py` | none | Shared definitions for the `standing-3e80` checks. |
 | `standing_walk_search.py`, `standing_walk296_search.py`, `standing_walk270.txt` | none | The searches for the recurring walks, and the 270-step walk the first one found. |
 | `study_index.json` | none | The data behind `STUDY-INDEX.md`. |
 | `run_all.py` | none | Reruns every check and compares each output with its saved log. |
 
-**To rerun everything:** from the repo root, `python3 -I algorithm-20261223/checks/run_all.py`. It takes about 10 minutes; add `--full` for about 10 more. If a Lean toolchain is installed (`elan`, `leanprover/lean4:v4.15.0`), it also recompiles `lean/Chain.lean`. It runs each script in a temporary folder outside the repo, and reports `ALL SAME` or the lines that changed. On Dec 25 it reported `ALL SAME`.
+**To rerun everything:** from the repo root, `python3 -I algorithm-20261223/checks/run_all.py`. It takes about 10 minutes; add `--full` for about 10 more. Run `checks/quote_check.py` after any edit to `ALGORITHM.md`; with `--full` it also reads the zips kept only as git parts.
+
+**Files not checked out.** 72 collection files are in git but marked skip-worktree (large CSVs, certificates, sqlite files, zip parts). The checks read them from git where needed (`git ls-files -v | grep '^S'` lists them); nothing is written to the working tree. If a Lean toolchain is installed (`elan`, `leanprover/lean4:v4.15.0`), it also recompiles `lean/Chain.lean`. It runs each script in a temporary folder outside the repo, and reports `ALL SAME` or the lines that changed. On Dec 25 it reported `ALL SAME`.
 
 **To check a new .obl program** against the dictionary's semantics: `python3 -I algorithm-20261223/checks/obl_eval2.py path/to/folder`.
 

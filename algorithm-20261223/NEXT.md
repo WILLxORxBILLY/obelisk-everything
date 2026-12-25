@@ -50,7 +50,7 @@ When files arrive, rerun `checks/run_all.py` and `checks/obl_eval2.py` over the 
 
 ## 3. Open questions the record itself names
 
-- **What fires.** The selection between allowed actions (A1, A2, section 1.10; contradiction 13). Every dimension leaves this supplied: a larger reversible record "cannot choose between allowed actions" (`drive:GAMMA`).
+- **What fires.** The selection between allowed actions (A1, A2, section 1.10; contradiction 13). Every dimension leaves this supplied: a larger reversible record "cannot select between the alternatives" (`drive:GAMMA` §5, line 58).
 - **Self-sustaining expressions.** "Whether the available expressions necessarily generate such complementary participation is the next unresolved mathematical question." (section 1.14).
 - **Supplied against forced.** Which tables, dynamics, menus and weights can be derived instead of supplied (section 1.18). The forcing results listed there are the starting points.
 - **General proofs behind finite checks.** These are not checked:
