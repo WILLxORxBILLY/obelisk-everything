@@ -1187,6 +1187,34 @@ grammar does the work, as in 11b.
 - The law decides each pair from that pair alone. A law that looks at the whole state would
   need a binder, which D3 excludes.
 
+### 14f. The update form from the grammar too (`update_from_grammar.py`)
+
+14e took "x plus a multiple of q" from F7. That form also comes from the grammar.
+
+- An update of x by q that singles out nothing else is a profile built with `other` from the
+  two anchored leaves, x and q.
+- Each leaf enters with a coefficient that is a law about the pair. There are four:
+  - absent;
+  - present;
+  - present when q and x compare positively (`change` with the comparison);
+  - present otherwise (`other` of the leaf with that).
+- None of these needs a constant leaf, so there are 16 updates.
+
+**Checked at N = 4, 16 and 64.**
+- From N = 16 on, exactly two keep every positive comparison: the identity and the turn.
+- At N = 4 (one charge plane) two more keep them. Both send neither to q. Keeping neither as
+  neither (F6) removes them.
+- F2 read as witnessed then leaves the turn (14e).
+
+**So the turn rests only on these:**
+- F2 read as witnessed;
+- F3, D3 and F8: anchored leaves, the closed grammar, comparisons extended to profiles;
+- kept positive comparisons;
+- F6, needed only on a single charge plane.
+
+Not on F7 as an input, and not on symmetry as an outside premise. Proved here for N up to 64
+by enumeration, not for every dimension.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
