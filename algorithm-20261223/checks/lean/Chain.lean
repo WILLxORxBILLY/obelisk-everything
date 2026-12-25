@@ -636,6 +636,70 @@ theorem derive_with_one {X : Type} {k : Nat} (reads : X → Fin k → Bool) (tar
     rw [dif_pos h, Bool.xor_assoc, Bool.xor_self, Bool.xor_false]
     exact hc _ _ (Classical.choose_spec h)
 
+/-! ## 19. The Cycle Parity Theorem (3-studies/otherness/invariant-crosscheck/two_histories/Synthesis.md, "The Cycle
+    Parity Theorem"): on a connected graph, "Every closed return agrees between them exactly when δ is a cut."
+    The record's Transfer.lean takes this as the hypothesis `same`; here it is proved, for any graph, finite or not. -/
+section CycleParity
+variable {V : Type} (adj : V → V → Prop)
+inductive Walk : V → V → Type
+  | nil (v : V) : Walk v v
+  | cons {u v w : V} (h : adj u v) (p : Walk v w) : Walk u w
+variable {adj}
+def Walk.sum (δ : V → V → Bool) : {u w : V} → Walk adj u w → Bool
+  | _, _, .nil _ => false
+  | u, _, @Walk.cons _ _ _ v _ _ p => xor (δ u v) (p.sum δ)
+def Walk.append : {u v w : V} → Walk adj u v → Walk adj v w → Walk adj u w
+  | _, _, _, .nil _, q => q
+  | _, _, _, .cons h p, q => .cons h (p.append q)
+theorem Walk.sum_append (δ : V → V → Bool) : ∀ {u v w : V} (p : Walk adj u v) (q : Walk adj v w),
+    (p.append q).sum δ = xor (p.sum δ) (q.sum δ)
+  | _, _, _, .nil _, q => by simp [Walk.append, Walk.sum]
+  | _, _, _, .cons h p, q => by simp [Walk.append, Walk.sum, Walk.sum_append δ p q, Bool.xor_assoc]
+def Walk.reverse (hs : ∀ a b, adj a b → adj b a) : {u v : V} → Walk adj u v → Walk adj v u
+  | _, _, .nil v => .nil v
+  | _, _, .cons h p => (p.reverse hs).append (.cons (hs _ _ h) (.nil _))
+theorem Walk.sum_reverse (hs : ∀ a b, adj a b → adj b a) (δ : V → V → Bool) (hδ : ∀ a b, δ a b = δ b a) :
+    ∀ {u v : V} (p : Walk adj u v), (p.reverse hs).sum δ = p.sum δ
+  | _, _, .nil _ => rfl
+  | u, _, @Walk.cons _ _ _ v _ h p => by
+    simp only [Walk.reverse, Walk.sum_append, Walk.sum_reverse hs δ hδ p, Walk.sum, hδ v u, Bool.xor_false]
+    cases p.sum δ <;> cases δ u v <;> rfl
+theorem Walk.sum_cut (δ : V → V → Bool) (r : V → Bool) (hr : ∀ a b, adj a b → δ a b = xor (r a) (r b)) :
+    ∀ {u w : V} (p : Walk adj u w), p.sum δ = xor (r u) (r w)
+  | _, _, .nil _ => by simp [Walk.sum]
+  | u, w, @Walk.cons _ _ _ v _ h p => by
+    simp only [Walk.sum, Walk.sum_cut δ r hr p, hr u v h]
+    cases r u <;> cases r v <;> cases r w <;> rfl
+theorem cycle_parity (hs : ∀ a b, adj a b → adj b a) (δ : V → V → Bool) (hδ : ∀ a b, δ a b = δ b a)
+    (root : V) (conn : ∀ v, Nonempty (Walk adj root v)) :
+    (∀ v (c : Walk adj v v), c.sum δ = false) ↔ ∃ r : V → Bool, ∀ a b, adj a b → δ a b = xor (r a) (r b) := by
+  constructor
+  · intro h
+    refine ⟨fun v => (Classical.choice (conn v)).sum δ, fun a b hab => ?_⟩
+    let p := Classical.choice (conn a)
+    let q := Classical.choice (conn b)
+    have hc := h root (p.append ((Walk.cons hab (Walk.nil b)).append (q.reverse hs)))
+    rw [Walk.sum_append, Walk.sum_append, Walk.sum_reverse hs δ hδ] at hc
+    simp only [Walk.sum, Bool.xor_false] at hc
+    show δ a b = xor (p.sum δ) (q.sum δ)
+    revert hc; cases p.sum δ <;> cases δ a b <;> cases q.sum δ <;> simp
+  · intro ⟨r, hr⟩ v c
+    rw [Walk.sum_cut δ r hr c]; simp
+/-- The Transfer Theorem (same file, "Some transfer with boundary b is silent ⇔ Lr = b has a solution"), for any
+    boundary map ∂ that reads only the edges. With L r := ∂ (cut r), as L = B Bᵀ in the source. -/
+theorem transfer_theorem {B : Type} (hs : ∀ a b, adj a b → adj b a) (root : V) (conn : ∀ v, Nonempty (Walk adj root v))
+    (bd : (V → V → Bool) → B) (local_bd : ∀ δ δ', (∀ a b, adj a b → δ a b = δ' a b) → bd δ = bd δ') (b : B) :
+    (∃ δ : V → V → Bool, (∀ a b, δ a b = δ b a) ∧ bd δ = b ∧ ∀ v (c : Walk adj v v), c.sum δ = false) ↔
+    (∃ r : V → Bool, bd (fun x y => xor (r x) (r y)) = b) := by
+  constructor
+  · intro ⟨δ, hδ, hb, hsil⟩
+    obtain ⟨r, hr⟩ := (cycle_parity hs δ hδ root conn).mp hsil
+    exact ⟨r, by rw [← hb]; exact local_bd _ _ (fun a b h => (hr a b h).symm)⟩
+  · intro ⟨r, hr⟩
+    refine ⟨fun x y => xor (r x) (r y), fun a b => Bool.xor_comm _ _, hr, ?_⟩
+    exact (cycle_parity hs _ (fun a b => Bool.xor_comm _ _) root conn).mpr ⟨r, fun _ _ _ => rfl⟩
+end CycleParity
+
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -668,3 +732,5 @@ end ObeliskChain
 #print axioms ObeliskChain.cf_complete
 #print axioms ObeliskChain.derive_without_one
 #print axioms ObeliskChain.derive_with_one
+#print axioms ObeliskChain.cycle_parity
+#print axioms ObeliskChain.transfer_theorem

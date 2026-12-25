@@ -74,7 +74,7 @@ When files arrive, rerun `checks/run_all.py` and `checks/obl_eval2.py` over the 
 2. **A semantics document.** Write the evaluator's rules as a plain semantics of the 15 words, with each choice marked against `DICTIONARY.md`, for Billy to rule on.
 3. **More general proofs in Lean** (`checks/lean/Chain.lean`, Lean 4.15 core, no Mathlib). Still open:
    - the Junction Theorem (`state_exists_iff_active_two_ends`), over any commutative ring;
-   - the transfer theorem (section 1.14);
+   - the transfer theorem's witness direction: b outside the image of L exactly when some h with Lh = 0 has hᵀb = 1 (the theorem itself and the Cycle Parity Theorem are done, 1.19 row 22);
    - `cancel` as even, nonempty column-sum-zero sets;
    - the encode budget J_w.
    Each new theorem goes into the table in `ALGORITHM.md` 1.19, and `Chain.log` is refreshed.
