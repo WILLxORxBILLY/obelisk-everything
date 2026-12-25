@@ -33,6 +33,7 @@ I re-ran `deep-pass-20261222/tools/math_check.py` (agent-written, not collection
 
 **Drive files, read in full on Dec 23.** Cited as `DRIVE:<name>` with the file's Drive modified time (UTC). None is in the repo yet; every primary source they cite is. Newest first:
 
+- `DRIVE:PUBLIC` = `PUBLIC-RECORD-AND-INVARIANT-RECOVERY.md`, Dec 23 21:15 (the newest; nothing newer by Dec 24 12:20 UTC).
 - `DRIVE:ROUTING` = `ROUTING-AND-RELATIONAL-QUOTIENT.md`, Dec 23 20:52.
 - `DRIVE:MULTICUT` = `MULTI-CUT-COMPLEXITY-AND-ADMISSION.md`, Dec 23 20:24.
 - `DRIVE:RECURSIVE` = `RECURSIVE-MEMORY-AND-OBSERVATION.md`, Dec 23 19:52.
@@ -592,6 +593,8 @@ refute reuse(profiles, v_both, [turn(A)])
 - **A Bell-sector cycle from one current rule.** "Reversibility forces g depend only on u; two constant rules give Klein four, two conditional rules cyclic four." "This is a measurable sector cycle, not a global complex scalar or a promise of whole-system recurrence." (`DRIVE:OVERLAP` §6).
 - **The cone, again.** "Invariant quadratic form unique up to scale does not imply unique invariant norm." The binary stage menu "does NOT generate every rational projective transformation"; "2I+X has determinant 3." (`DRIVE:OVERLAP` §5).
 
+**Drive, Dec 23 21:15.** The public-record ceiling: with stabilizer memory and exact public reporting, the visibility multiplier lies between 4ε² + 2ε(1 − 2ε)^(n−1)/(n − 1) and 4ε² + 2ε(1 − ε)^(n−1)/(n − 1). It tends to 4ε², against 4ε(1 − ε) for unrestricted memory. "This is not a general bound on any quantum memory architecture." (`DRIVE:PUBLIC` §1).
+
 **6. Open.** Every derivation of a physical law, unit or event from bare comparison.
 
 ---
@@ -672,6 +675,8 @@ refute reuse(profiles, v_both, [turn(A)])
 - "No expression using only these local operations can universally certify individual addressability across arbitrary unknown connected organizations." (connected double cover; `OV3.26:13-sprint30i/T02-language-memory-reconstruction.md:82`).
 - "Two meet. Two can change. Two remain two." (`VERBATIM-LOAD-BEARING-EXCERPTS.md:114`).
 
+**Drive, Dec 23 21:15.** The invariant crosscheck gives an exact identity criterion. Let K(x, y) hold when the complete comparison rows of x and y differ and B(x, y) = 0. Then "A B-row decoder from a K-row exists iff each positive pair has a distinguishing probe outside the two endpoint profiles, equivalently K(K(B))=B." Under positive-pair closure, "failure occurs iff an isolated triangle of profiles exists." "Here profiles are not physical individuals; repeated rows do not identify positions." (`DRIVE:PUBLIC` §4; source `invariant-crosscheck/`). This sharpens step 31: when a name can be recovered from comparisons is itself a recovery test, applied to the rows.
+
 **2 to 6.** Supplied: the launch. Status: settled by ruling, plus finite counterexamples. Newest Dec 21. Same object: an expression is a query (meaning) and a sovereign continuing unit (memory); "Keep those uses typed." (`FND/obl-unified/Read.md:455`). Open: whether the two uses are one.
 
 ## 17. Communication and direction between expressions (missed)
@@ -703,6 +708,8 @@ refute reuse(profiles, v_both, [turn(A)])
 
 - Binary Wilson loop: `a'(x,y) = a(x,y) ⊕ g(x) ⊕ g(y)`, `W(γ) = (−1)^{⊕ a(e)}`; "discrete gauge structure follows interchangeability/transport, equation of motion still assumes specified minimum-exchange mechanism." (`T02-language-memory-reconstruction.md:66-71`).
 - Holonomy H² = −I on triangles (C67). An anomaly no abelian subgroup sees, on Q₈ and on Q₈ × ℤ/2 (C63, C76, `V6/THEORY.md`) [Lean, source].
+
+**Drive, Dec 23 21:15.** A signed word count decides a norm criterion. The marked anticommutation graph records which requested involutions anticommute, and an exact signed tally of words gives a finite test. "It characterizes asymptotic G→0 across graph sequences, not an efficient algorithm or an individual state's norm." (`DRIVE:PUBLIC` §2). The sign is again the cocycle of step 39.
 
 **2 to 6.** Supplied: a transport choice; cited theorems for the sandwich. Same object: the sign of dimension 2 is the 2-cocycle of the sandwich, "Their sign is a nontrivial 2-cocycle" (`V6/THEORY.md`, section 1). Open: the fusion 2-category.
 
@@ -874,6 +881,17 @@ So the gap is a genuine primitive. It cannot follow from B, because B's own symm
 
 Files 01, 03, 04, 24 and 31 use `compare` and `turn` through my stand-in `obelisk-core`, which passes all 40 shipped-example judgments. They must be rerun against the real crate.
 
+**Proved about `.obl`'s own Lean definitions** (`checks/OblBridge.lean`, rebuilt from the untouched collection file by `checks/build_obl_bridge.sh`). `ForceDictionary.lean`, the language's kernel dictionary, compiles in full under Lean 4.15 with Mathlib. The one change is replacing `import UnifiedDots` with `import Mathlib`, plus the one name it uses from there, `Covers`, copied verbatim. All ten of its own theorems check, including `evalCovers_sound_complete` and `deriveFormula_sound_complete` (steps 10 and 30, proved by the language itself). On top of its definitions, `pairD`, `turnProfile`, `produceProfile`, `otherProfile` and `SignedWord.mul`, I proved these for every number of ports and cells, with every symmetric D whose diagonal is silent:
+- `pairD_symm` and `pairD_self`: the comparison is symmetric and silent on the diagonal (step 1).
+- `turn_involution`: the turn undoes itself (steps 4 and 33).
+- `crossing_law`: T_a T_q T_a = T_{T_a q} (steps 3 and 44).
+- `turn_by_target`: the turn by the target moves every enabled actor a to a + x (steps 46 and 47).
+- `produce_symm`: produce is symmetric.
+- `mul_assoc`: the word product is associative, so its sign is a cocycle (step 39).
+- `sign_antisymmetry`: two words' signs in opposite orders differ exactly when their comparison is 1 (steps 8 and 26).
+
+The first seven use only `propext` and `Quot.sound`, with no `Classical.choice`, matching the dictionary's own standard. `sign_antisymmetry` also uses `Classical.choice`, which comes from automation. So the core of the chain is now proved about the language's definitions, not about my encodings.
+
 **Where the chain ends.** Every dimension of the framework has now been forced through the one comparison B and its one test (steps 1 to 50, 23 Lean files, all exit 0; every step that has a size parameter is proved for every size). Each is the test read at a different level: algebra, logic, memory, geometry, entropy, orthogonality, symmetry, composition, cost, dynamics, physics, language, identity, communication, conservation, gauge, generation, probability and time. The supplied items, collected:
 - the first other pair;
 - the constant, where the parity of the comparison graph fails (step 2);
@@ -904,7 +922,7 @@ What is still supplied, in every dimension, is what happens next: which step, in
 - **No Lean from the collection was compiled.** Every "[Lean, source]" is the source's word. My own Lean file covers only the small finite and abstract laws listed in it.
 - **Overnight material** is rebuilt from screen recordings. 121 gaps remain open in the Drive v11 count (Q92); this repo's v10 says 177 of 891 (Q91). Clipped text was not filled in.
 - **The `.obl` evaluator needed a stand-in.** `obelisk-lang` depends on `obelisk-v8/rust/crates/obelisk-core`, which is not in the collection, the sealed research repo or GitHub (probably on the Mac mini). With Billy's permission I built it in scratch against a stand-in for the two items it imports (`checks/obl/receipts/obelisk-core-STANDIN.rs`) and ran my eight `.obl` files: **80 of 80 judgments satisfied**, receipts in `checks/obl/receipts/`. None of the files declares `compare`, so no judgment touches the stand-in `Space`; only its JSON `receipt` wrapper is used. The Drive receiver replay ran 525 force judgments with an independent parser (`DRIVE:WITNESS` §4).
-- **The Drive files** were read in full through the Drive connector on Dec 23 (fifteen Markdown syntheses, listed under the citation key). Their zips are extracts of Billy's sealed repository `obelisk-research-20261220` at `9eed5b7`. I cloned that commit and matched all 15,974 of its files by git blob hash: every one is already in this collection, byte for byte. So the theory sources inside the Drive zips are here, and the main ones are now cited directly. What the zips add beyond that is the recovery team's replay scripts, receipts and crosswalks, which I did not fetch. The v11 master (15 parts, 11.3 GB) was not opened. Drive quotes were copied from the Drive text and could not be checked by script against a local file.
+- **The Drive files** were read in full through the Drive connector on Dec 23 (sixteen Markdown syntheses, listed under the citation key). Their zips are extracts of Billy's sealed repository `obelisk-research-20261220` at `9eed5b7`. I cloned that commit and matched all 15,974 of its files by git blob hash: every one is already in this collection, byte for byte. So the theory sources inside the Drive zips are here, and the main ones are now cited directly. What the zips add beyond that is the recovery team's replay scripts, receipts and crosswalks, which I did not fetch. The v11 master (15 parts, 11.3 GB) was not opened. Drive quotes were copied from the Drive text and could not be checked by script against a local file.
 - **`Shared.optimal`**, the shared-cost Lean theorem, is reported checked on screen; its file is not in the collection (`r3-cost-002`).
 - **v6** (6 MB `WALL.md`, 12,016 theorems claimed) was read through `THEORY.md`, `README.md` and parts of `OPEN.md` only.
 - **Not reached:** the Dec 21 Codex Cloud tasks (text not in the collection, `pt-latest-001` to `-004`); the Mac mini's newer work (offline); `5-conversations` dossiers beyond the master and the two additions zips; `6-older` beyond quoted lines; most of `4-outside-problems`.

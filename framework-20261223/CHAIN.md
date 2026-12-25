@@ -104,6 +104,19 @@ The core steps are written as `.obl` judgments, using only the 32 dictionary wor
 - **Findings:** in `.obl` the constant is primitive, and the program text supplies what fires.
 - **Caveat:** steps that use `compare` and `turn` run through a stand-in `obelisk-core`, which passes the language's 40 shipped-example judgments.
 
+## Proved about the language's own Lean definitions
+
+`ForceDictionary.lean`, the language's kernel dictionary, compiles in full. One change was needed: the import of `UnifiedDots`, plus the name `Covers` copied verbatim. On its own definitions I proved, for every size:
+- `pairD` is symmetric and silent on the diagonal;
+- the turn is an involution;
+- the crossing law holds;
+- the turn by the target moves every enabled actor;
+- `produce` is symmetric;
+- the word product is associative;
+- two words' signs in opposite orders differ exactly when they are other.
+
+The dictionary's own `evalCovers_sound_complete` and `deriveFormula_sound_complete` give steps 10 and 30. [all sizes: `OblBridge.lean`, rebuilt from the collection file by `build_obl_bridge.sh`]
+
 ## What is supplied, and only this
 
 - the first other pair;
