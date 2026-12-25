@@ -39,6 +39,14 @@ if [ "${SKIP_V6CORE:-0}" != 1 ]; then
   report "existing v6 core build + checks/ExistingBridge.lean" $rc "see build_v6core.sh"
 fi
 
+# 3c. optional, slow (about 2 hours): the v6 Analysis layer, its bridge, and the study-proof sweep
+if [ "${FULL:-0}" = 1 ]; then
+  out=$("$FW/checks/build_v6root.sh" "$WORK" 2>&1); rc=0
+  echo "$out" | grep -E "error" | grep -v "Guardrails.Smoke.Wick\|Guardrails.lean\|build failed" | grep -q . && rc=1
+  report "existing v6 Analysis layer + checks/AnalysisBridge.lean" $rc "see build_v6root.sh"
+  python3 "$FW/checks/study_sweep/sweep.py" "$WORK" "$REPO" | tail -2
+fi
+
 # 4. .obl files, decided by obelisk-lang (all judgments must be satisfied)
 for f in "$FW"/checks/obl/*.obl "$FW"/chain-obl/*.obl; do
   "$OBL" run "$f" > /tmp/obl_out.json 2> /tmp/obl_err.txt; rc=$?

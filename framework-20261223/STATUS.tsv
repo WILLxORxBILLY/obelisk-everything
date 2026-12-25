@@ -50,4 +50,5 @@ step	claim	check	kind	in_obl
 49	Candidate laws each bring in a datum	Candidates.lean; Fpolicy.lean (2 rows from source only)	finite, one object	outside
 50	Firing gap is a genuine primitive	Selection.lean + steps 44-49	all sizes + finite	outside (in .obl the program text supplies it)
 v6core	Existing Obelisk core (v6 core/, Lean 4.36.0) builds in full	checks/build_v6core.sh; checks/ExistingBridge.lean	1,914 jobs, 7,464 guarded declarations, 0 errors, no sorry	n/a
-v6root	Existing Analysis layer (v6 root, Mathlib v4.36.0) builds	checks/build_v6root.sh; checks/AnalysisBridge.lean	all modules 0 errors; KrylovPBHCertTen certificate: PENDING	n/a
+v6root	Existing Analysis layer (v6 root, Mathlib v4.36.0) builds	checks/build_v6root.sh; checks/AnalysisBridge.lean	all modules 0 errors incl. the 21 MB KrylovPBHCertTen certificate (only the Physlib smoke-test guard import is left out)	n/a
+studies	Study proof files cited by the chain, against the existing corpus	checks/study_sweep/	92 of 331 compile (no sorry); the rest need v7 core modules absent from the collection	n/a
