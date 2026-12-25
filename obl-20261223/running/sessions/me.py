@@ -7,6 +7,7 @@
   me.py look                  what has been put at the port so far
   me.py wait                  wait up to 60 seconds for something new at the port
   me.py ask QUESTION          put a question at the port
+  me.py shows QUESTION        before you tell: what your answer would show to anyone who reads the port. Private
   me.py tell QUESTION         put your answer at the port. Only what your state forces can be told
   me.py free QUESTION         put at the port that the question is free for you
   me.py take NUMBER           take the answer with that number from the port into your state. Refused if nothing would fit
@@ -29,6 +30,26 @@ def force(s,qs):
     p=H+'/query.obl'; open(p,'w').write(s+''.join(f'x{i} = force({last(s)}, 1, {q})\n' for i,q in enumerate(qs))); r=subprocess.run([EXE,'run',p],capture_output=True,text=True); os.remove(p)
     if r.returncode: sys.exit('the compiler refused: '+r.stderr.strip()[:300])
     v=json.loads(r.stdout)['payload']['result']['values']; return [int(a['value']) if a['status']=='forced' else 'free' if a['status']=='free' else 'none' for a in (v[f'x{i}'] for i in range(len(qs)))]
+def ask_obl(s,lines):
+    p=H+'/query.obl'; open(p,'w').write(s+'\n'.join(lines)+'\n'); r=subprocess.run([EXE,'run',p],capture_output=True,text=True); os.remove(p)
+    if r.returncode: sys.exit('the compiler refused: '+r.stderr.strip()[:300])
+    return json.loads(r.stdout)['payload']['result']['values']
+def shows(mine,q):
+    """The port, taken as a record of its own. The test is that of Release.lean (Dec 20): does what was asked give the answer back?"""
+    v=force(mine,[q])[0]
+    if v not in(0,1): print('you could not tell it: your state does not force it. It is',v); return
+    pub=birth([]); asked=[]
+    for x in puts():
+        if x.get('is') in(0,1): pub=narrow(pub,x['of'],x['is'],'put')
+        if 'ask' in x and x['ask'] not in asked: asked.append(x['ask'])
+    after=narrow(pub,q,v,'put'); a,b=last(pub),last(after); P=['p'+k for k in K]
+    same=ask_obl(pub,[f'same{i} = force({a}, 1, other({z}, {q}))' for i,z in enumerate(asked)]+[f"back = covers([{', '.join([a]+asked)}], change({a}, {q}))",f'was = force({a}, 1, {q})'])
+    n=lambda s: sum(ask_obl(s,['read left = '+last(s)])['left']); was,now=force(pub,P),force(after,P)
+    print('asked at the port:','yes' if any(same[f'same{i}']['status']=='forced' for i in range(len(asked))) else 'no')
+    if same['was']['status']=='forced': print('the port shows this already. Telling it adds nothing'); return
+    print('rules that fit what is at the port:',n(pub),'now,',n(after),'after')
+    print('outputs it would settle for anyone who reads the port:',', '.join(p for p,x,y in zip(P,was,now) if x=='free' and y!='free') or 'none')
+    print('it shows',"no more than what has been asked" if same['back'] else 'more than what has been asked')
 def puts(): return [json.load(open(f'{PORT}/{f}')) for f in sorted(os.listdir(PORT),key=lambda f:int(f.split('.')[0])) if f.endswith('.put')]
 def put(x):
     while True:
@@ -43,6 +64,7 @@ def main():
     a=sys.argv[1:]; op=a[0] if a else ''; t=' '.join(a[1:]); s=open(M).read(); seen=H+'/seen'; old=int(open(seen).read()) if os.path.exists(seen) else 0
     open(H+'/log','a').write(f'{time.time():.0f} {op} {t}\n')
     if op=='force': print(force(s,[good(t)])[0])
+    elif op=='shows': shows(s,good(t))
     elif op=='know': print('\n'.join(f'p{k} {v}' for k,v in zip(K,force(s,['p'+k for k in K]))))
     elif op=='note': open(H+'/notes.txt','a').write(t+'\n'); print('noted')
     elif op in('look','wait'):
