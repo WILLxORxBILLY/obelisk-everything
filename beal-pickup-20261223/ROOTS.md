@@ -40,8 +40,12 @@ Checked in dimensions 2 and 4, matching the source's counts. In the bare frame t
 is not a premise. D3's closed grammar can write only two laws for actor q on target x: 0 and
 the comparison. That makes the turn the same law as "perform every positive comparison", with
 no priority (14e, `turn_from_grammar.py`; Billy adopted no priority in the bare frame on
-24 December). So everything below that uses `turn` rests on F2 (as witnessed), F3, F6, F7, F8
-and D3.
+24 December). The form "x plus a multiple of q" also comes from the grammar (14f,
+`update_from_grammar.py`, N = 4, 16, 64). So everything below that uses `turn` rests on:
+- F2 (as witnessed);
+- F3, D3 and F8;
+- kept positive comparisons;
+- F6, on a single charge plane only.
 
 ## Rooted natively: written in .obl from ports, compare, other and turn
 

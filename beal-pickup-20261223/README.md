@@ -8,6 +8,7 @@ with supplements in `05-`, `08-`, `09-`, `10-sprint30*` of the same zip and `11-
 `14-sprint30*` of the two later zips under `20261222-codex-recovery-additions`.
 
 - `NEW-RESULTS.md`: what was added here. Start with this file.
+- `update_from_grammar.py`: the update form from the grammar (section 14f).
 - `turn_from_grammar.py`: the turn as the one law the closed grammar allows (section 14e).
 - `turn_derived.py`: F18 derived from no new witness, kept comparisons and symmetry (section 14a).
 - `b05_invariant_set.py`: B05 without a measure (section 13).
