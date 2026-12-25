@@ -951,14 +951,14 @@ The first seven use only `propext` and `Quot.sound`, with no `Classical.choice`,
 
 **The existing Analysis layer** (Dec 25; `checks/AnalysisBridge.lean`, `checks/build_v6root.sh`). The v6 root package adds `ObeliskV6.Analysis`: 259 files on Mathlib v4.36.0, with its guard files. I built it from a copy outside the repo, with Mathlib required at the revision Physlib pins (no Analysis module imports Physlib). **Every module builds with 0 errors,** including `KrylovPBHCertTen`, a 21 MB kernel certificate for the size-10 two-sheet condition (1,316 s). `ObeliskV6.lean`, which imports every layer, builds. The only error is the guard aggregator's import of the Physlib smoke test, which I left out; by its own comment the smoke test "is not a result". So the whole existing v6 corpus builds under its own pins.
 
-**The studies' own proofs** (`checks/study_sweep/`). Against this corpus I compiled the 331 `.lean` files in the 25 study folders the chain cites. 92 compile with no errors and no `sorry`, including:
+**The studies' own proofs** (`checks/study_sweep/`). Against this corpus I compiled the 331 `.lean` files in the 25 study folders the chain cites. 94 compile with no errors and no `sorry`, and one more (`gamma-logic`) compiles once its missing `one-law/Other.lean` import is added. They include:
 - the half law (`gamma-half`);
 - the cone from two replies (`axiom-return-1220`);
 - the First Mark Theorem (`port-holonomy-3e80`);
 - all four `gamma-necessity` files;
 - the reply cycle (`context-1220`), and the `wiring`, `clocks`, `interference`, `five` and `endogenous` proofs.
 
-The other 239 fail on missing names or cannot resolve an import. They mostly need v7 core modules that are not in the collection: `Obelisk.Readings.*`, `OneLaw`, `BinarySign`, `ExchangeSelectors`, `PanelCost`. None of the failures is a proof step that compiles and turns out false. The existing Analysis layer already proves the chain's geometry and entropy steps, on the reals:
+The other 236 fail on missing names or cannot resolve an import. They mostly need v7 core modules that are not in the collection: `Obelisk.Readings.*`, `OneLaw`, `BinarySign`, `ExchangeSelectors`, `PanelCost`. None of the failures is a proof step that compiles and turns out false. The existing Analysis layer already proves the chain's geometry and entropy steps, on the reals:
 - **Step 16, word for word:** `FormEntropy.fisher_binary`: (1/2)²/((1 + m)/2) + (−1/2)²/((1 − m)/2) = 1/(1 − m²), the binary Fisher information.
 - **Step 13:** `FormEntropy.det_state`: det ρ = (1 − (x² + z²))/4, so the chain's δ = 1 − m² is 4·det ρ. `spectral_function_of_det`: every spectral quantity is a function of the determinant.
 - **Step 15:** `FormEntropy.boundary_iff_equal`: the boundary is an equality of entropies.

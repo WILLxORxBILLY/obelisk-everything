@@ -13,10 +13,10 @@ for p in glob.glob(S+'/v6root/.lake/build/lib/lean/**/*.olean',recursive=True):
 EXT=('Mathlib','Std','Lean','Init','Batteries','Aesop','Qq','Plausible','ProofWidgets','LeanSearchClient','ImportGraph')
 def external(m): return m in built or m.split('.')[0] in EXT
 allfiles=[l for l in subprocess.run(['git','-C',REPO,'ls-files','*.lean'],capture_output=True,text=True).stdout.split('\n') if l and ('3-studies/' in l or '1-obl-language/' in l)]
-OUT=S+'/sweep2_out'; SRC=S+'/sweep2_src'; os.makedirs(OUT,exist_ok=True)
+OUT=S+'/sweep4_out'; SRC=S+'/sweep4_src'; os.makedirs(OUT,exist_ok=True)
 status={}   # file -> (state, note)
 modfile={}  # module name in OUT -> file
-log=open(S+'/sweep2.log','w')
+log=open(S+'/sweep4.log','w')
 def candidates(m, near):
     rel=m.replace('.','/')+'.lean'
     cs=[f for f in allfiles if f.endswith('/'+rel)]
@@ -57,11 +57,18 @@ def compile_file(f, mod, depth=0):
     print(status[f][0],mod,f,round(time.time()-t,1),file=log,flush=True)
     return status[f][0] in ('ok','ok_sorry')
 targets=[l.strip() for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'targets.txt')) if l.strip()]
+final={}
+_OUT0,_SRC0=OUT,SRC
 for f in targets:
+    d0=os.path.dirname(f).replace('/','_')
+    if globals().get('_cur')!=d0:
+        _cur=d0; status.clear(); modfile.clear()
+        OUT=_OUT0+'/'+d0; SRC=_SRC0+'/'+d0; os.makedirs(OUT,exist_ok=True)
     d=os.path.dirname(f); mod=os.path.basename(f)[:-5]
     # a file's own module name: path relative to its study folder
     sub=os.path.relpath(f,[x for x in [d] ][0])
     compile_file(f, mod if '/' not in os.path.relpath(f,d) else os.path.relpath(f,d)[:-5].replace('/','.'))
-json.dump(status,open(S+'/sweep2_results.json','w'),indent=0)
-c=Counter(v[0] for k,v in status.items() if k in targets)
+    final[f]=status[f]
+json.dump(final,open(S+'/sweep4_results.json','w'),indent=0)
+c=Counter(v[0] for k,v in final.items())
 print('targets:',dict(c)); print('all compiled incl. dependencies:',dict(Counter(v[0] for v in status.values())))
