@@ -123,7 +123,8 @@ What these show beyond the earlier Python checks:
   - F22, self-silence and the identity of indiscernibles (F2, F8) for "a step adds a
     distinction" (section 10);
   - F2 read as witnessed, invariants 13 and 14 (reading I), F13, and no priority in the bare
-    frame (11b) for continuation, proved in Lean for every carrier (14j);
+    frame (11b) for continuation, proved in Lean for every carrier (14j) given P1 and P2
+    (14m); under history-reading selection a stop is consistent;
   - F2 read as witnessed, the closed grammar, erase nothing and F6 for the turn (14e to 14g).
 - Sections 1 to 7 are mathematics on top of the frame. They use the F18 process and F15, but
   each one supplies structure: a measure, a moment record, or amplitudes. They are not

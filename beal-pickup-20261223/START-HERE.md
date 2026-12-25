@@ -20,24 +20,27 @@ then went down to the primitives of the theory. Three files carry the content:
    1 was actually performed.
 2. Reading I: a performed trace is a new item, a derivation compared through its profile. In
    the register it is invariants 13 and 14 applied to F21's trace.
-3. In the bare frame there is no priority. This is a theorem of the closed grammar (D3), shown
-   on branch `claude/modest-ramanujan-xt1cwm` (`deep-pass-20261222/open-questions/SYMMETRY-PREMISE.md`).
+3. In the bare frame there is no priority, adopted on the condition that it be grounded in the
+   framework and .obl. The argument needs two premises: P1, the law reads profiles only; P2,
+   no anchor beyond the pair (deep-pass audit E-01; `deep-pass-20261222/open-questions/SYMMETRY-PREMISE.md`
+   on branch `claude/modest-ramanujan-xt1cwm`; NEW-RESULTS 14m). It stands with that scope.
 
 ## The spine: what follows from what
 
-- **The turn (F18) is derived** (14e to 14g). It follows from:
+- **The turn (F18) is derived** (14e to 14g). The earlier `Boundary.rigidity` gives it for any
+  selector from the add-or-not form and kept comparisons. This folder's route follows from:
   - decision 1;
-  - the closed grammar with anchored leaves (D3, F3, F8);
+  - the closed grammar with leaves anchored at the pair (D3, F3, F8; the pair-only part is P2);
   - erase nothing (F15, invariant 5);
   - neither stays neither (F6).
   Kept comparisons then follow. Proved for every carrier in Lean (14h, 14i), agreeing with
   three earlier proofs in the register.
-- **What is performed is every positive comparison** (11b): decision 1, decision 3; the
-  grammar step is proved in Lean (14i, `witnessed_performs_every_positive`).
+- **What is performed is every positive comparison** (11b): decision 1, with P1 and P2; proved
+  in Lean for pair-anchored, profile-reading laws (14i, 14m).
 - **The turn and "perform every positive comparison" are one law** (14e).
-- **Steps never stop** (11, 11b): decision 2 with the above; proved in Lean for every carrier,
-  with every step new (14j). Any stop or priority belongs to a formulation (a `model` or `case`
-  scope, F12).
+- **Steps never stop** (11, 11b): decision 2 with P1 and P2; proved in Lean for every carrier,
+  with every step new (14j). Under history-reading selection, which earlier theorems also use,
+  a stop is consistent (14m). Which selection holds is open.
 - **A step adds a distinction** (10): F22, self-silence, identity of indiscernibles; narrowed to
   the F22 state class (14c).
 - **The quarter turn 0011** (8 to 8d, native in `rooted/`): F16 fibre by fibre plus step 5

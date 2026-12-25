@@ -957,7 +957,8 @@ trace, and the semantics must not silently rewrite a derivation into its profile
 - Under E the stopped world passes: every trace profile is an existing item and every item
   has been distinguished. Nothing forces a next step.
 - Under I the stopped world fails, given the symmetry premise below (11b: in the bare frame it
-  is a theorem of the grammar; without it the stopped world is consistent). A trace item and the
+  rests on two premises, P1 and P2, see 14m; without them the stopped world is consistent). A
+  trace item and the
   base item with its profile have the same comparison row, so swapping them is a symmetry
   of the comparison table (checked for every trace item). The base item takes part in a
   performed positive comparison; by the symmetry premise WHY-A-STEP already uses, so does
@@ -1029,7 +1030,8 @@ Three syntheses in Billy's Drive folder `obelisk` (23 December, read on 24 Decem
   is no priority" on the condition that it be grounded in the framework and .obl. The other
   session grounded it: `deep-pass-20261222/open-questions/SYMMETRY-PREMISE.md` and
   `tools/bare_law_check.py`, branch `claude/modest-ramanujan-xt1cwm`; rerun here, all pass at
-  N = 4 and 16.
+  N = 4 and 16. **Corrected in 14m:** the deep pass's second audit showed that the grounding
+  needs two premises, P1 and P2; it is not a theorem of the grammar alone.
   - D3's grammar has no names or constants, so a law about the pair (u, v) has only four
     leaves. Self-silence and symmetry reduce them to 0 and the comparison.
   - So the only laws are "perform nothing" and "perform every positive comparison". F2 read as
@@ -1204,7 +1206,8 @@ grammar does the work, as in 11b.
 **The join.**
 - The turn is "perform every positive comparison" read as an update. Its coefficient is the
   comparison itself.
-- So three things are one theorem of the closed grammar plus Billy's F2 reading:
+- So three things are one theorem of the closed grammar plus Billy's F2 reading, for laws
+  that use only the pair's anchors (P2) and read profiles only (P1); see 14m:
   - the law of what is performed (11b);
   - the law of how a target changes (14a);
   - no priority among actors (no actor is singled out).
@@ -1322,8 +1325,8 @@ anchored leaves, `other` and `change`, plus the constant 1 when it is supplied.
 - **`bare_laws`:** with no constant, a law is "nothing" or the comparison itself. This is the
   grammar half of `SYMMETRY-PREMISE.md`, now general, not only checked at N = 4 and 16.
 - **`witnessed_performs_every_positive`:** if a law selects one positive pair (F2 read as
-  witnessed), it selects every positive pair. That is no priority, in the bare frame, as a
-  theorem.
+  witnessed), it selects every positive pair. This classifies the pair-anchored laws; that a
+  law uses only the pair's anchors is itself the no-priority premise (P2, 14m).
 - **`turn_from_grammar`:** an update whose two coefficients are such laws, which merges no two
   profiles and keeps neither, is the identity or the turn. This joins `law_shape` with 14h, so
   the turn is derived in one checked chain from:
@@ -1339,7 +1342,7 @@ anchored leaves, `other` and `change`, plus the constant 1 when it is supplied.
   argument itself is a case analysis.
 
 **What is now machine-checked, end to end.** From F2 and the closed grammar:
-- what is performed is every positive comparison (no priority);
+- what is performed is every positive comparison (given P1 and P2, 14m);
 - how a target changes is the turn.
 
 Both are theorems for every carrier. Still outside Lean: reading I (Billy's decision; in the
@@ -1378,7 +1381,7 @@ Axioms: `propext`, `Classical.choice`, and `Quot.sound` (from the arithmetic tac
 
 **What is now machine-checked from the start.** From F2 read as witnessed, the closed grammar,
 reading I, erase nothing and F6:
-- every positive comparison is performed;
+- every positive comparison is performed (given P1 and P2, 14m);
 - each performance is a turn;
 - there is no last step, and every step is new.
 
@@ -1435,6 +1438,53 @@ Then `s (i+2) = not s i` for every i. So the reading is 0011 up to rotation, and
   every reading.
 - Still declared, not derived: step 5's choice of "one added reading" (14c).
 
+### 14m. Correction: no priority and no last step rest on two premises, P1 and P2
+
+The deep pass's second audit (`deep-pass-20261222/audit-20261225/E.jsonl`, finding E-01,
+branch `claude/modest-ramanujan-xt1cwm`) applies to 11b, 14e, 14i and 14j. Their `STATE.md`
+says of `witnessed_performs_every_positive`: it "is proved for laws that 'use only the four
+anchored leaves'. That restriction is the no-priority premise (audit E-01), so it proves the
+classification, not that there is no priority." That is right, and the same holds for
+`no_last_step`.
+
+**The two premises** (named as in `SYMMETRY-PREMISE.md`):
+- **P1:** the law of what is performed reads meanings (profiles) only, not derivations. In
+  `PairLaw.lean` this is reading the law at `prof i`, `prof j`.
+- **P2:** the law uses no anchor beyond the pair it decides. In `PairLaw.lean` this is the type
+  `Law` with its four leaves.
+
+The grammar does not exclude a third anchor: F3 names leaves by any anchor, and F12 puts which
+anchors are available in the formulation. Nor does it exclude a law that reads history: F21
+makes a trace a query.
+
+**What the earlier proofs settle** (`SYMMETRY-PREMISE.md`, last two sections, following Billy's
+"follow the math and logic and all the theorems and proofs that have existed before you"):
+- **Inside one action no premise is needed.** `Boundary.rigidity` holds for any selector: an
+  add-or-not update that keeps every comparison is the identity or the turn. It was rerun here
+  (`lean/check.log`).
+- **Which item acts:** every earlier policy theorem assumes anonymity; none derives it.
+- **What the policy reads:** the Echo and Seventh Participant theorems read the present state.
+  The fork study and the Lean theorem `memorylessReturn` read history. Under history-reading
+  anonymous selection, a stop is consistent. A trace item and the base item with its profile
+  differ in history, as in the fork study.
+
+**So, corrected:**
+- **The turn.** `Boundary.rigidity` gives it with no premise on the selector, given the
+  add-or-not form and kept comparisons. 14g and 14h give it from erase nothing and F6, but for
+  coefficients that use the pair's anchors only (P2).
+- **Every positive comparison performed** (11b, 14i): a theorem given P1 and P2, not without
+  them.
+- **No last step, every step new** (11, 14j): a theorem given P1, P2 and reading I. It is a
+  consequence of one modelling class, anonymous present-state selection. It is not established
+  by the frame. Under history-reading selection, a stop is consistent. A next step is then forced
+  only by an added duty (the deep pass cites `q6-008`) or by restricting selection to the present
+  state.
+- **Decision 3** stands with that scope, as the deep pass records it. The choice between
+  present-state and history-reading selection is open, and it is Billy's.
+
+The Lean statements are unchanged and correct. What changes is how they are described: their
+hypotheses include P1 and P2.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
@@ -1457,7 +1507,9 @@ Then `s (i+2) = not s i` for every i. So the reading is 0011 up to rotation, and
     F22, self-silence and the identity of indiscernibles.
 9c. That a step happens at all: settled by Billy's F2 reading (WHY-A-STEP.md). That a next
     step happens: forced under reading I (11, adopted by Billy on 2026-12-24) with no priority
-    in the bare frame (11b, adopted 2026-12-24); proved for every carrier in Lean (14j). The turn itself: derived from F2 (witnessed),
+    in the bare frame (11b, adopted 2026-12-24); proved for every carrier in Lean (14j), given
+    P1 (the law reads profiles only) and P2 (no anchor beyond the pair), see 14m. Under
+    history-reading selection a stop is consistent. Which selection holds is open. The turn itself: derived from F2 (witnessed),
     the closed grammar, erase nothing and F6 (14e to 14i; the whole chain proved in Lean, 14i).
 10. Lean: none of the written proofs of the record or of this folder was machine-checked here.
    The Lean sources of the Beal session are not in this collection. The parity argument

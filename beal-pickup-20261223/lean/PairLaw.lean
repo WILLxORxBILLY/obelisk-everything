@@ -14,7 +14,9 @@ Results:
 * `law_shape`: every such law is `c XOR (d AND D u v)`; with no constant, `c = false`.
 * `bare_laws`: with no constant, a law is "nothing" or "D" itself.
 * `witnessed_performs_every_positive`: if the law selects some positive pair (F2 read as
-  witnessed), it selects every positive pair: no priority.
+  witnessed), it selects every positive pair.  This classifies pair-anchored laws; that a law
+  uses only the pair's anchors is itself the no-priority premise (P2), and reading items only
+  through profiles is P1 (NEW-RESULTS 14m).
 * `turn_from_grammar`: an update whose two coefficients are such laws, that merges no two
   profiles and keeps neither, is the identity or the turn.
 -/
@@ -150,7 +152,9 @@ Items `I` carry profiles `prof : I → V`; every profile has an item (`base`).  
 is decided by a grammar law read through profiles (D1, F3; reading I: trace items are items,
 compared through their profiles).  Performing i against j makes a trace item whose profile is
 `prof i + prof j` (F7, F18 on a positive pair).  Then every performed step has a later
-performed step that uses its trace: there is no last step. -/
+performed step that uses its trace: there is no last step.  Its hypotheses include P1 (the law
+reads `prof i`, `prof j` only) and P2 (`t : Law`, the pair's anchors only); under a law that
+reads history a stop is consistent (NEW-RESULTS 14m). -/
 theorem no_last_step {V I : Type} (D : V → V → Bool) (hs : Sym D) (hd : SilentDiag D)
     (add : V → V → V) (zero : V)
     (cancel : ∀ x y, add x y = zero → x = y)
