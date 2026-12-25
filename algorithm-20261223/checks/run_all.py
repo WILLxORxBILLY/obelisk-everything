@@ -17,7 +17,8 @@ CHECKS=[('algorithm_check.py','algorithm_check.log',[]),
         ('obl_eval.py','obl_eval.log',[]),
         ('obl_eval_control.py','obl_eval_control.log',[]),
         ('obl_eval2.py','obl_eval2.log',[]),
-        ('obl_eval2_control.py','obl_eval2_control.log',[])]
+        ('obl_eval2_control.py','obl_eval2_control.log',[]),
+        ('lean_audit.py','lean_audit.log',[])]
 def norm(text):
     out=[]
     for line in text.splitlines():
@@ -50,4 +51,12 @@ with tempfile.TemporaryDirectory() as tmp:
         if not same:
             ok=False
             for d in list(difflib.unified_diff(want,got,'saved log','this run',lineterm='',n=0))[:12]: print('    ',d[:160])
+# my own Lean proofs, if a Lean 4 toolchain is installed (elan, leanprover/lean4:v4.15.0)
+lean=os.path.expanduser('~/.elan/bin/lean')
+if os.path.exists(lean):
+    r=subprocess.run([lean,os.path.join(HERE,'lean','Chain.lean')],capture_output=True,text=True,timeout=1200)
+    same=norm(r.stdout+r.stderr)==norm(open(os.path.join(HERE,'lean','Chain.log')).read())
+    print(f"{'SAME   ' if same else 'CHANGED'} lean/Chain.lean")
+    ok&=same
+else: print("SKIPPED lean/Chain.lean (no Lean toolchain; install with elan, toolchain leanprover/lean4:v4.15.0)")
 print("ALL SAME" if ok else "SOME CHECKS CHANGED: read the differences above")

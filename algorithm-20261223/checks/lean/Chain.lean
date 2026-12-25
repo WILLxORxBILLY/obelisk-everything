@@ -1,0 +1,233 @@
+/-
+  Chain.lean — independent Lean proofs of the record's spine theorems (mine, Dec 25).
+  Core Lean 4.15.0, no Mathlib, no file from the collection imported.
+  Each theorem names the record's statement it re-proves. Axioms are printed at the end.
+-/
+namespace ObeliskChain
+
+/-! ## 1. The test: `Obelisk.recovery_iff_constant_on_fibres` (Recovery.lean), in the record's exact form. -/
+theorem recovery_iff_constant_on_fibres {X Y Z : Type} (read : X → Y) (target : X → Z) :
+    (∃ decode : {y // ∃ x, read x = y} → Z, ∀ x, decode ⟨read x, x, rfl⟩ = target x) ↔
+    (∀ x x', read x = read x' → target x = target x') := by
+  constructor
+  · intro ⟨d, hd⟩ x x' h
+    have e : (⟨read x, x, rfl⟩ : {y // ∃ x, read x = y}) = ⟨read x', x', rfl⟩ := Subtype.ext h
+    rw [← hd x, ← hd x', e]
+  · intro h
+    refine ⟨fun y => target (Classical.choose y.2), ?_⟩
+    intro x
+    exact h _ _ (Classical.choose_spec (⟨x, rfl⟩ : ∃ x', read x' = read x))
+
+/-! ## 2. The repair criterion (whole-session-01a267b6: "A repair f works iff this same implication holds with record (r,f)").
+    Adding a label s to a record r recovers t exactly when s separates every same-fibre pair with different targets. -/
+theorem repair_criterion {X Y S Z : Type} (r : X → Y) (s : X → S) (t : X → Z) :
+    (∀ x x', (r x, s x) = (r x', s x') → t x = t x') ↔
+    (∀ x x', r x = r x' → t x ≠ t x' → s x ≠ s x') := by
+  constructor
+  · intro h x x' hr ht hs
+    exact ht (h x x' (by rw [hr, hs]))
+  · intro h x x' hrs
+    have hr : r x = r x' := congrArg Prod.fst hrs
+    have hs : s x = s x' := congrArg Prod.snd hrs
+    exact Classical.byContradiction fun ht => h x x' hr ht hs
+
+/-! ## 3. Force on a fibre (F16, DICTIONARY row 20): a fibre is free when it holds two different answers.
+    `covers` holds exactly when no attained record value is free. -/
+def Free {X Y Z : Type} (W : X → Y) (w : Y) (q : X → Z) : Prop :=
+  ∃ x x', W x = w ∧ W x' = w ∧ q x ≠ q x'
+theorem covers_iff_no_free_fibre {X Y Z : Type} (W : X → Y) (q : X → Z) :
+    (∀ x x', W x = W x' → q x = q x') ↔ (∀ w, ¬ Free W w q) := by
+  constructor
+  · intro h w ⟨x, x', hx, hx', hq⟩
+    exact hq (h x x' (hx.trans hx'.symm))
+  · intro h x x' hw
+    exact Classical.byContradiction fun hq => h (W x) ⟨x, x', rfl, hw.symm, hq⟩
+
+/-! ## 4. Memory from composition (memory-from-composition/core.md, the Congruence Boundary and Two-by-Two Witness
+    theorems): if one context separates two records' observations, every reusable summary keeps them apart. -/
+theorem witness_square {S M A : Type} (o : S → A) (star : S → S → S)
+    (r : S → M) (j : M → M → M) (q : M → A)
+    (hj : ∀ x z, q (j (r x) (r z)) = o (star x z))
+    (x y z : S) (hsep : o (star x z) ≠ o (star y z)) : r x ≠ r y := by
+  intro hr
+  apply hsep
+  rw [← hj x z, ← hj y z, hr]
+
+/-- The Three-Record Minimum: on a carrier of two records no failed congruence square exists. -/
+theorem no_square_on_two {A : Type} (o : Bool → A) (star : Bool → Bool → Bool) (x y z : Bool)
+    (hxy : x ≠ y) (ho : o x = o y) : o (star x z) = o (star y z) := by
+  have hall : ∀ u : Bool, o u = o x := by
+    intro u
+    cases u <;> cases x <;> cases y <;> simp_all
+  rw [hall (star x z), hall (star y z)]
+
+/-! ## 5. The present is enough (obl-20261223 DERIVATION step 10, `present_is_enough` / `same_futures_step`):
+    two states with the same future replies keep the same future after any input. -/
+def future {S I O : Type} (step : S → I → S) (out : S → O) (s : S) : List I → O
+  | [] => out s
+  | i :: w => future step out (step s i) w
+theorem same_futures_step {S I O : Type} (step : S → I → S) (out : S → O) (s s' : S)
+    (h : future step out s = future step out s') (i : I) :
+    future step out (step s i) = future step out (step s' i) := by
+  funext w
+  have := congrFun h (i :: w)
+  simpa [future] using this
+
+/-! ## 6. Fusion forces XOR (Fork, Dec 21 12:35 AM: "Every nonconstant surviving binary distinction = f ⊕ g ⊕ c").
+    (a) The common field: if f(a,h) ⊕ g(b,h) does not depend on h, both readings shift by one common u(h). -/
+theorem common_field {A B H : Type} (f : A → H → Bool) (g : B → H → Bool) (a0 : A) (b0 : B) (h0 : H)
+    (hind : ∀ a b h, xor (f a h) (g b h) = xor (f a h0) (g b h0)) :
+    ∃ u : H → Bool, (∀ a h, f a h = xor (f a h0) (u h)) ∧ (∀ b h, g b h = xor (g b h0) (u h)) := by
+  refine ⟨fun h => xor (f a0 h) (f a0 h0), ?_, ?_⟩
+  · intro a h
+    have e1 := hind a b0 h
+    have e2 := hind a0 b0 h
+    cases fa : f a h <;> cases fa0 : f a h0 <;> cases fb : f a0 h <;> cases fb0 : f a0 h0 <;>
+      cases gb : g b0 h <;> cases gb0 : g b0 h0 <;> simp_all
+  · intro b h
+    have e1 := hind a0 b h
+    cases fb : f a0 h <;> cases fb0 : f a0 h0 <;> cases gb : g b h <;> cases gb0 : g b h0 <;> simp_all
+
+/-- (b) A decoder unchanged when both readings flip together is constant, XOR or its complement. -/
+theorem only_the_diagonals (D : Bool → Bool → Bool) (h : ∀ x y, D x y = D (!x) (!y)) :
+    (∀ x y, D x y = D false false) ∨ (∀ x y, D x y = xor x y) ∨ (∀ x y, D x y = !(xor x y)) := by
+  have h1 := h false false
+  have h2 := h false true
+  cases hff : D false false <;> cases hft : D false true <;> simp_all
+  all_goals first
+    | (left; intro x y; cases x <;> cases y <;> simp_all)
+    | (right; left; intro x y; cases x <;> cases y <;> simp_all)
+    | (right; right; intro x y; cases x <;> cases y <;> simp_all)
+
+/-! ## 7. The quarter turn (THE-OPERATIONAL-SPINE §V): of the 16 rules (a,b) ↦ (b, f a b), exactly one puts
+    all four pairs on a single cycle, and it is f a b = ¬a. -/
+def stepQ (f : Bool → Bool → Bool) (p : Bool × Bool) : Bool × Bool := (p.2, f p.1 p.2)
+def singleCycle (f : Bool → Bool → Bool) : Bool :=
+  let s1 := stepQ f (false, false); let s2 := stepQ f s1; let s3 := stepQ f s2; let s4 := stepQ f s3
+  s4 == (false, false) && s1 != (false, false) && s2 != (false, false) && s3 != (false, false)
+  && s1 != s2 && s1 != s3 && s2 != s3
+def ofBits (b0 b1 b2 b3 : Bool) : Bool → Bool → Bool := fun a b =>
+  match a, b with | false, false => b0 | false, true => b1 | true, false => b2 | true, true => b3
+theorem quarter_turn_unique : ∀ b0 b1 b2 b3 : Bool,
+    singleCycle (ofBits b0 b1 b2 b3) = true ↔ (b0, b1, b2, b3) = (true, true, false, false) := by
+  decide
+
+/-! ## 8. The turn algebra (obl-complete-edition Blueprint §03, F18/F19): for any alternating comparison B over an
+    exponent-two group, T_a(x) = x + B(a,x) a is an involution and obeys the crossing law T_a T_x = T_{T_a x} T_a. -/
+structure Comparison (V : Type) where
+  add : V → V → V
+  zero : V
+  add_comm : ∀ x y, add x y = add y x
+  add_assoc : ∀ x y z, add (add x y) z = add x (add y z)
+  add_zero : ∀ x, add x zero = x
+  add_self : ∀ x, add x x = zero
+  B : V → V → Bool
+  B_add_left : ∀ x y z, B (add x y) z = xor (B x z) (B y z)
+  B_symm : ∀ x y, B x y = B y x
+  B_self : ∀ x, B x x = false
+
+namespace Comparison
+variable {V : Type} (C : Comparison V)
+def T (a x : V) : V := if C.B a x then C.add x a else x
+theorem B_add_right (x y z : V) : C.B z (C.add x y) = xor (C.B z x) (C.B z y) := by
+  rw [C.B_symm, C.B_add_left, C.B_symm x, C.B_symm y]
+theorem B_T (a x y : V) : C.B y (C.T a x) = xor (C.B y x) (C.B a x && C.B y a) := by
+  unfold T; cases h : C.B a x <;> simp [B_add_right]
+theorem T_invol (a x : V) : C.T a (C.T a x) = x := by
+  unfold T
+  cases h : C.B a x
+  · simp [h]
+  · have : C.B a (C.add x a) = true := by rw [B_add_right, h, C.B_self]; rfl
+    simp [this, C.add_assoc, C.add_self, C.add_zero]
+theorem B_T_left (a x y : V) : C.B (C.T a x) y = xor (C.B x y) (C.B a x && C.B a y) := by
+  unfold T; cases h : C.B a x <;> simp [C.B_add_left]
+theorem add_left_comm (x y z : V) : C.add x (C.add y z) = C.add y (C.add x z) := by
+  rw [← C.add_assoc, C.add_comm x y, C.add_assoc]
+theorem add_cancel_left (a z : V) : C.add a (C.add a z) = z := by
+  rw [← C.add_assoc, C.add_self, C.add_comm, C.add_zero]
+theorem crossing (a x y : V) : C.T a (C.T x y) = C.T (C.T a x) (C.T a y) := by
+  have hxa : C.B x a = C.B a x := C.B_symm x a
+  have hya : C.B y a = C.B a y := C.B_symm y a
+  have hyx : C.B y x = C.B x y := C.B_symm y x
+  cases p : C.B a x <;> cases q : C.B x y <;> cases r : C.B a y
+  all_goals
+    simp only [T, p, q, r, hxa, hya, hyx, B_add_right, C.B_add_left, C.B_self, Bool.xor_false, Bool.false_xor,
+      Bool.xor_true, Bool.true_xor, Bool.not_false, Bool.not_true, ite_true, ite_false, if_true, if_false,
+      Bool.false_eq_true]
+  all_goals simp [C.add_assoc, C.add_self, C.add_zero, C.add_comm, add_left_comm, add_cancel_left]
+theorem conj (a w y : V) : C.T a (C.T w (C.T a y)) = C.T (C.T a w) y := by
+  rw [crossing, T_invol]
+/-- witness-scalar/Reduction.md: with a common witness a (B(a,v) = 1), T_v = T_a T_(a+v) T_a. -/
+theorem witness_flip (a v y : V) (hav : C.B a v = true) :
+    C.T a (C.T (C.add a v) (C.T a y)) = C.T v y := by
+  rw [conj]
+  have : C.T a (C.add a v) = v := by
+    unfold T
+    have hb : C.B a (C.add a v) = true := by rw [B_add_right, C.B_self, hav]; rfl
+    rw [if_pos hb, C.add_comm a v, C.add_assoc, C.add_self, C.add_zero]
+  rw [this]
+/-- OBL DERIVATION step 12 (one direction of `order_matters_iff`): silent turns commute. -/
+theorem silent_commute (a x y : V) (h : C.B a x = false) : C.T a (C.T x y) = C.T x (C.T a y) := by
+  rw [crossing]
+  have : C.T a x = x := by unfold T; rw [h]; rfl
+  rw [this]
+end Comparison
+
+
+/-! ## 9. One message for several readers (obl-reconciliation-20261220/Release.md, "Exact theorem").
+    A legal message exists exactly when no conflict has both ends in one forced class. -/
+section Release
+variable {X E D V A : Type} (S : X → E) (R : D → X → V) (Q : D → X → A)
+inductive Forced : X → X → Prop
+  | enc {x y} : S x = S y → Forced x y
+  | view {x y} (d : D) : R d x = R d y → Q d x = Q d y → Forced x y
+  | refl (x) : Forced x x
+  | symm {x y} : Forced x y → Forced y x
+  | trans {x y z} : Forced x y → Forced y z → Forced x z
+def Legal {M : Type} (L : X → M) : Prop :=
+  (∀ x y, S x = S y → L x = L y) ∧
+  (∀ d x y, R d x = R d y → Q d x = Q d y → L x = L y) ∧
+  (∀ d x y, R d x = R d y → L x = L y → Q d x = Q d y)
+theorem legal_const_on_forced {M : Type} (L : X → M) (hL : Legal S R Q L) {x y : X}
+    (h : Forced S R Q x y) : L x = L y := by
+  induction h with
+  | enc e => exact hL.1 _ _ e
+  | view d e1 e2 => exact hL.2.1 d _ _ e1 e2
+  | refl => rfl
+  | symm _ ih => exact ih.symm
+  | trans _ _ ih1 ih2 => exact ih1.trans ih2
+theorem release_theorem :
+    (∃ (M : Type) (L : X → M), Legal S R Q L) ↔
+    (∀ d x y, Forced S R Q x y → R d x = R d y → Q d x = Q d y) := by
+  constructor
+  · intro ⟨M, L, hL⟩ d x y hf hr
+    exact hL.2.2 d x y hr (legal_const_on_forced S R Q L hL hf)
+  · intro h
+    refine ⟨X → Prop, fun x => Forced S R Q x, ?_, ?_, ?_⟩
+    · intro x y e; funext z; apply propext
+      exact ⟨fun hz => Forced.trans (Forced.symm (Forced.enc e)) hz, fun hz => Forced.trans (Forced.enc e) hz⟩
+    · intro d x y e1 e2; funext z; apply propext
+      exact ⟨fun hz => Forced.trans (Forced.symm (Forced.view d e1 e2)) hz, fun hz => Forced.trans (Forced.view d e1 e2) hz⟩
+    · intro d x y hr hl
+      have hx : Forced S R Q x x := Forced.refl x
+      have e : Forced S R Q x x = Forced S R Q y x := congrFun hl x
+      have hy : Forced S R Q y x := e ▸ hx
+      exact h d x y (Forced.symm hy) hr
+end Release
+
+end ObeliskChain
+
+#print axioms ObeliskChain.recovery_iff_constant_on_fibres
+#print axioms ObeliskChain.repair_criterion
+#print axioms ObeliskChain.covers_iff_no_free_fibre
+#print axioms ObeliskChain.witness_square
+#print axioms ObeliskChain.no_square_on_two
+#print axioms ObeliskChain.same_futures_step
+#print axioms ObeliskChain.common_field
+#print axioms ObeliskChain.only_the_diagonals
+#print axioms ObeliskChain.quarter_turn_unique
+#print axioms ObeliskChain.Comparison.T_invol
+#print axioms ObeliskChain.Comparison.crossing
+#print axioms ObeliskChain.Comparison.witness_flip
+#print axioms ObeliskChain.Comparison.silent_commute
+#print axioms ObeliskChain.release_theorem

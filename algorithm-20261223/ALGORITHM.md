@@ -17,7 +17,7 @@ I checked the other 10 by hand. Four are the script pairing quote marks across m
 - `checks/index_replays.py`: 31 sections on the study index, all as stated.
 - The .obl evaluators `checks/obl_eval2.py` and companions: 38,065 of the record's 38,066 evaluated judgments hold; the one exception is a deliberate negative control.
 
-`checks/run_all.py` reruns everything and compares each run with its saved log. "My reading" marks my own interpretation.
+`checks/lean/Chain.lean` re-proves the spine in Lean (section 1.19). `checks/run_all.py` reruns everything and compares each run with its saved log. "My reading" marks my own interpretation.
 
 **Drive.** Version 2 of this document (same day) folds in all sixteen syntheses on Billy's Drive from Dec 22, 21:15 UTC to Dec 23, 21:15 UTC, read in full through the Drive connector. Five of them (Dec 23, 11:20 to 19:23 UTC) are newer than anything in this repo. Drive files are cited as `drive:NAME §n`, with the Drive file id in the table "The Drive files" below. At Billy's request they are now copied byte for byte, with their zips, into `5-conversations/20261223-drive-recovery-syntheses/`; `drive:NAME` means the file of that name there.
 
@@ -746,6 +746,40 @@ The language says plainly why this layer cannot be derived from the algebra: "Th
 These are the checks rooted in Obelisk's theory, not only in a study's model.
 
 **My reading.** The algorithm is rooted at two levels, and now checked at both. Its test is the .obl judgment `covers`/`force`, and 38,065 of the record's 38,066 evaluated judgments, across 15 words from `covers` to `compile`, `witness` and `decide`, hold under the dictionary's semantics. The one exception is a deliberate negative control. Its algebra is the core's B and $T_a$. Every exact count I checked is that judgment run on a model. But the models' tables, dynamics, menus, charts and weights are supplied, and the studies say so. My checks show the studies computed correctly from what they supplied. They do not show that what they supplied follows from Obelisk. That gap is the same one every dimension of the record leaves open: what is supplied, and whether anything forces it. The forcing results above are where the record narrows it.
+
+
+## 1.19 Following the proofs: the spine re-proved in Lean, and the record's Lean read for gaps (Dec 25)
+
+Billy asked me to follow the math, the logic and the theorems and proofs that came before. Two things were done.
+
+**1. The spine re-proved, independently.** I installed Lean 4.15.0 (core only, no Mathlib) and wrote my own proofs (`checks/lean/Chain.lean`, output `checks/lean/Chain.log`). The file imports nothing from the collection. Every theorem compiles with no `sorry`; the log lists the axioms each one uses. They follow the record's chain from the bottom up:
+
+| # | My theorem | The record's statement it re-proves | Axioms |
+|---|---|---|---|
+| 1 | `recovery_iff_constant_on_fibres` | the test, in the record's exact form (`Recovery.lean`) | `Classical.choice`, to build the decoder, as in the record (contradiction 12) |
+| 2 | `repair_criterion` | "A repair f works iff this same implication holds with record (r,f)." (`whole-session-01a267b6/SYNTHESIS.md`, line 9) | standard |
+| 3 | `covers_iff_no_free_fibre` | `covers` holds exactly when no attained fibre is free (F16; `DICTIONARY.md` rows 19, 20) | standard |
+| 4 | `witness_square`, `no_square_on_two` | the Two-by-Two Witness and Three-Record Minimum theorems (`memory-from-composition/core.md`) | none; `propext` |
+| 5 | `same_futures_step` | "Same future" is itself a state (sibling `DERIVATION.md`, step 10) | `Quot.sound` |
+| 6 | `common_field`, `only_the_diagonals` | fusion forces XOR, with the common field u(h) (Fork, Dec 21, 12:35 AM) | `propext` |
+| 7 | `quarter_turn_unique` | of the 16 rules (a,b) ↦ (b, f(a,b)), only f = ¬a gives one four-cycle (`THE-OPERATIONAL-SPINE §V`) | none |
+| 8 | `Comparison.T_invol`, `Comparison.crossing` | $T_a$ is involutive and $T_aT_x=T_{T_ax}T_a$, for any alternating form on any exponent-two group (Blueprint §03) | `propext` |
+| 9 | `Comparison.witness_flip`, `silent_commute` | $T_v=T_aT_{a+v}T_a$ for a common witness (`witness-scalar/Reduction.md`); silent turns commute (`order_matters_iff`, one direction) | `propext` |
+| 10 | `release_theorem` | "A legal message exists with an unrestricted alphabet if and only if no conflict has its two ends in one forced class." (`obl-reconciliation-20261220/Release.md`, line 15) | standard |
+
+These are general theorems, not finite cases. Rows 8 and 9 hold for every comparison space at once, and row 10 for every domain and every set of readers. Together they confirm in Lean what the sibling framework walkthrough (agent-written) calls "the one comparison B and its one test, read at a different level" (`framework-20261223/FRAMEWORK.md` on branch `claude/obelisk-framework-walkthrough`): the crossing law, the witness flip, composition, the repair criterion and the release law all follow from the test and the turn algebra.
+
+**2. The record's own Lean, read for gaps** (`checks/lean_audit.py`, log `checks/lean_audit.log`). This is reading only: nothing in the collection was compiled or run. The task forbids running programs from the collection, and most of its Lean needs Lean 4.36 and Mathlib.
+- The collection holds **4,418 unique Lean files with 82,223 theorems and lemmas**.
+- After stripping comments, **5 files contain `sorry`**. Four are `Challenge.lean` files in `2-core-and-proofs/20261222-repo-obelisk-palomar/`, which state problems still to be solved. One is a deliberately bad test file, `vacuity-suite/fixtures/axiom-footprint/bad.lean`.
+- **No file uses `admit`.** The one declared `axiom` is in the same test suite.
+- **14 files use `native_decide`**, all in `3-studies/exchange-and-witnesses/admissible-operations/`. Those proofs also trust compiled code.
+- **Every file that holds a theorem cited in this document is clean**, with none of the above: `recovery_iff_constant_on_fibres`, `deriveFormula_sound_complete`, `zero_record_reversible_iff`, `state_exists_iff_active_two_ends`, `commring_witness_shared_port_discriminant`, `need_edge`, `forced_reuse`, `twoEnough`, `relativeIff`, `factorIff` and `a_no_lift`.
+
+**What this does and does not establish.**
+- The record's proofs, as written, contain no unfinished steps outside challenge statements and test files.
+- I did not type-check them, so whether each one compiles rests on the record's own logs.
+- My Lean re-proofs cover the spine only. The larger results (the Junction Theorem, the transfer theorem, the quantum bounds) remain checked by finite computation (sections 1.13 to 1.17), not by general proof of mine.
 
 ---
 
