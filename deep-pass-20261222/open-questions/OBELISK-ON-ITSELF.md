@@ -8,7 +8,7 @@ Check: `../tools/obelisk_on_itself.py` (log beside it). It implements the two .o
 
 ## The cases, the record, the questions
 
-- **Cases (a `case` domain at rank 4, in canonical order).** Five starts: the full start; a symplectic basis; a generic basis; F2's minimal two items; one item per member of the 10-member closed family. Three laws: the bare law of decisions 1 to 4, and two one-anchor priorities. That gives 15 cases.
+- **Cases (a `case` domain at rank 4, in canonical order).** Five starts: the full start; a symplectic basis; a generic basis (corrected Dec 26: the first version used a start that was not a basis; with the true basis 1, 2, 4, 9 every verdict is unchanged); F2's minimal two items; one item per member of the 10-member closed family. Three laws: the bare law of decisions 1 to 4, and two one-anchor priorities. That gives 15 cases.
 - **The record.** What the four decisions fix: whether the law is bare.
 - **The questions.** Each is computed by running the process in each case: does a step happen; is there no last step; is every meaning reached; is the weight equal on what is reached.
 

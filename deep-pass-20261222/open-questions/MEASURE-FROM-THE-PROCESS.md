@@ -144,3 +144,24 @@ Check: `../tools/born_weights_check.py` (log beside it), exact. Quotes Q350 to Q
 **So (my reading).** Of the route's two inputs, the equal sampling weights now come from the frame, given a start with every charge present. The link between pooled comparison and direct yes rate does not: that is still the tie requirement, and the study shows it is equivalent to the probability rule. So the Born rule is not derived here. What is derived is that the weights it needs are the process's own.
 
 **Limits.** Rank 2 (one qubit) only. The weights need the full start. The study's Lean proofs were not rerun.
+
+## If constructed terms are items, every reading becomes fair (Dec 26)
+
+Check: `../tools/construction_check.py` (log beside it), exact fractions.
+
+**The reading.** D1 says there is one kind of expression, the query. D3 says every tree built with `other` from the leaves is a query. F8 extends comparison to every generated query. Under reading I a derivation is an item. Put together (my reading, not one of Billy's decisions): every constructed term would count as an item. Then the start holds every meaning, zero included, since F6 says `[p,p]` is always constructible.
+
+**The result.**
+- Weigh all terms with n leaves drawn from the start equally. A probe's reading of a term is the parity of its leaves' readings, because comparison is bilinear (F8).
+- So the share of terms a probe reads as 1 is exactly (1 − (1 − 2r)^n)/2, where r is the share of the start that the probe reads as 1. This is the piling-up rule for XOR. Checked exactly for every probe and n = 1 to 12, at ranks 2 and 4, from five starts.
+- If the start spans a nondegenerate space, every nonzero probe has r > 0. So the share tends to exactly 1/2, whatever the start. From the minimal start it is exactly 1/2 at every n.
+- A start that spans less has a probe reading all of it as 0, and that share stays 0 (checked).
+
+**So (my reading).** Under this reading the weight question changes character:
+- **Single readings become fair**, exactly as the finite-law theorem's fair law says for single returns. They no longer depend on the start (given that it spans) or on the family.
+- **The missing zero meaning is gone.** "Nothing" is constructible and takes its share.
+- **What stays start-dependent:** the weights on meanings themselves. From a minimal start they keep alternating between parity classes. That shows in which meanings appear, not in any single reading's fairness.
+
+It is the grammar's own operation, `other` = XOR, that makes readings fair. Whether constructed terms count as items is not decided. It is a fifth reading, beside Billy's four decisions.
+
+**Limits.** Equal weight on terms of one size is a choice of counting. Single readings only. The reading "constructed terms are items" is not adopted.

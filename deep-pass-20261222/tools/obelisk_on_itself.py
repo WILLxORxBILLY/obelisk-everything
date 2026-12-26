@@ -42,7 +42,7 @@ def run(P, B, start, law, rounds=8):
 P, B = space(2); nz = P[1:]; w = 1
 qm = lambda x: (((x & 1) & ((x >> 1) & 1)) ^ (((x >> 2) & 1) & ((x >> 3) & 1)) ^ (x & 1) ^ ((x >> 1) & 1)) & 1
 fam10 = [x for x in nz if qm(x)]          # the 10-member closed family at rank 4 (edges on 5 marks)
-starts = [('full start', nz), ('symplectic basis', [1, 2, 4, 8]), ('generic basis', [1, 2, 4, 6]), ('minimal two items', [1, 2]),
+starts = [('full start', nz), ('symplectic basis', [1, 2, 4, 8]), ('generic basis', [1, 2, 4, 9]), ('minimal two items', [1, 2]),
           ('10-member family', fam10)]
 laws = [('bare law', lambda u, v: True), ('priority: both other to w', lambda u, v: B(w, u) and B(w, v)),
         ('priority: u other to w', lambda u, v: B(w, u))]
