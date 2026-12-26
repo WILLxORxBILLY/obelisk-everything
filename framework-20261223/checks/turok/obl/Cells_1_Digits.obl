@@ -1,0 +1,26 @@
+# A supply of cells: how far can the carry go?  Agent-written, 2026-12-26.  Eight words only.
+# A case is a number m of cells per word (1, 2, 3) and a bound 2^k on the phase (k = 1 to 5).
+# INPUT, from CellCarry.lean and cells.py: consistent = the record's rule is associative, which holds exactly when k <= m + 1.
+# sign = the carry keeps the minus of XZ = -ZX (k >= 2).
+model Cells { case [m1_k1, m1_k2, m1_k3, m1_k4, m1_k5, m2_k1, m2_k2, m2_k3, m2_k4, m2_k5, m3_k1, m3_k2, m3_k3, m3_k4, m3_k5] }
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read c2 = [0,0,0,0,0,1,1,1,1,1,1,1,1,1,1]
+read c3 = [0,0,0,0,0,0,0,0,0,0,1,1,1,1,1]
+read b2 = [0,1,1,1,1,0,1,1,1,1,0,1,1,1,1]
+read b3 = [0,0,1,1,1,0,0,1,1,1,0,0,1,1,1]
+read b4 = [0,0,0,1,1,0,0,0,1,1,0,0,0,1,1]
+read b5 = [0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]
+read consistent = [1,1,0,0,0,1,1,1,0,0,1,1,1,1,0]
+read sign = [0,1,1,1,1,0,1,1,1,1,0,1,1,1,1]
+# one cell, consistent, with the sign: the bound is exactly 4
+prove force(change(other(one,c2),change(consistent,sign)),1,b2,1)
+prove force(change(other(one,c2),change(consistent,sign)),1,b3,0)
+# two cells allow 8, not 16
+prove force(change(c2,change(other(one,c3),change(b3,other(one,b4)))),1,consistent,1)
+prove force(change(c2,change(other(one,c3),consistent)),1,b4,0)
+# three cells allow 16, not 32
+prove force(change(c3,change(b4,other(one,b5))),1,consistent,1)
+prove force(change(c3,consistent),1,b5,0)
+# the bound alone does not decide; the number of cells does
+refute covers([b2,b3,b4,b5], consistent)
+prove covers([c2,c3,b2,b3,b4,b5], consistent)
