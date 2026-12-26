@@ -1,8 +1,8 @@
 # The derivation, in .obl
 
-Agent-written, 2026-12-24 to 26. Forty-one programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
+Agent-written, 2026-12-24 to 26. Forty-two programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
 
-**Result.** 409 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all forty-one: 460 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 409 of 409.
+**Result.** 416 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all forty-two: 467 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 416 of 416.
 
 **One command checks all of it, from this repo alone:** `python3 -I obl-20261223/obl/check.py`. It builds the compiler too. About two minutes.
 
@@ -49,6 +49,7 @@ Agent-written, 2026-12-24 to 26. Forty-one programs, in the 32-word language, ru
 | `39-Whole` | The whole keeps every distinction | F18, F20, F22 | |
 | `40-Stuck` | At the limit, to learn one must tell | F15, F20 | |
 | `41-Done` | Can a ring know that it is done | F12, F13, F15, F22 | |
+| `42-KeepLaw` | What to keep can be how things compare | F15, F22 | |
 
 ## What was proved here before, and by whom it should be credited
 
@@ -216,7 +217,7 @@ I did not find `enough` in the collection. As mathematics it is a known kind of 
 
 F22 has the base: two states are one state when nothing that can still come tells them apart. `Interface.lean` (v6, `core/Obelisk/Readings/Dynamics`) proves that this is the least a component must remember, that it holds inside any larger whole, and the exact point where an old memory is not enough any more (`extension_iff`). In .obl that is `compile` and `reuse` (`6-Private`). Here it is asked of a state with an open question, for questions that `other` alone can make.
 
-**1. The law. Keep what you hold that `other` can make from your question and from what can still come. The rest can go.** This is safe in every case checked: all up to 3 outputs, and for 4 a part of them (`../checks/keep_checks.py`). When what can come is itself closed under `other`, it is also the least. This is checked, and not proved in general. Its two ends are proved:
+**1. The law. Keep what you hold that `other` can make from your question and from what can still come. The rest can go.** **Proved in general** (Dec 26, `../checks/Keep.lean`), for facts made by `other`, when what can come is closed under `other`: keeping only that loses nothing, whatever comes (`Keep.safe`); and it is the least: two states with the question open, where it can still be had, are one state exactly when they keep the same (`Keep.exact`). The other classes: one that has the answer is never one with one that has not (`Keep.has_apart`), and all in which it can never be had are one (`Keep.never_one`). What must be kept can be how things compare, and not any one thing held (`42-KeepLaw`). Before the proof it was checked for all cases up to 3 outputs and many of 4 (`../checks/keep_checks.py`). Its two ends, proved before:
 
 - **The question is open and anything can come: nothing can be let go** (`Stop.must_keep`, `33-Keep`). For each thing you hold there is an answer that settles your question only with that thing. In numbers: there are as many different states as there are open ones, and one more for all in which it is settled.
 - **The question is settled: all but the answer can go** (`Stop.may_go`).
@@ -324,6 +325,6 @@ These have no .obl words. They stay outside until .obl has a reason for them.
 - `checked/` has the receipt and the certificate of each program.
 - The compiler needs a library from obelisk-v8 that is not in the collection. `obelisk-core-stand-in/` is a small one that I wrote in its place: the comparison table and the receipt. Another session (`framework-20261223`) wrote its own, without knowing of this one. The first nineteen programs here give the same claims and the same answers with theirs (one, `7-Pass`, numbers its profiles in another way inside), and all 13,086 of their judgments hold with mine. With it, the compiler gives the same results as the five saved example receipts, the same dictionary receipt byte for byte, and the same certificates byte for byte for examples 01 and 04.
 - `ForceDictionary.lean` and the 19 files under it were built from the collection. `StandardComplexity.lean` needs Mathlib and was not built. Its import line is taken out of the certificates here. None of them uses it.
-- `6-Private` needs `-DmaxRecDepth=100000 -DmaxHeartbeats=4000000`, because it has 16 states. 10 to 41 were run with the same settings.
+- `6-Private` needs `-DmaxRecDepth=100000 -DmaxHeartbeats=4000000`, because it has 16 states. 10 to 42 were run with the same settings.
 - The compiler gives a joint record its numbers in the order its rows first appear, and not as bits. A first form of `18-Repeat` got this wrong, and some of its claims passed without testing anything. It was rewritten. No other program depends on it, except three lines of `3-Order`, where the two orders are the same.
 - No collected file was changed. All building was done in a scratch folder.

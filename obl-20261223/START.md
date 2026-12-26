@@ -12,7 +12,7 @@ It builds the .obl compiler from this repo, runs every program, turns every clai
 
 | | What | How strong |
 |---|---|---|
-| `obl/` | 41 programs in .obl itself, 409 claims. `obl/README.md` explains them | Strongest. The language decides |
+| `obl/` | 42 programs in .obl itself, 416 claims. `obl/README.md` explains them | Strongest. The language decides |
 | `running/` | Things that run: one process each, the state is an .obl program, no operator and no clock. They follow the rules below, and show where those need care | Seen by running, not proved |
 | `DERIVATION.md` | A long chain of mathematics, 33 steps. Its step 0 says which steps have a root in .obl | Proved in Lean, but in my own definitions. Steps 19 to 28 are mostly outside .obl |
 | `OBL.md`, `WORDS.md` | What the record says, with 317 exact quotes, and where it disagrees with itself | The record. Its own claims are not all checked |
@@ -32,7 +32,7 @@ It builds the .obl compiler from this repo, runs every program, turns every clai
 9. Tell what you can, keep no more than you need, end the same in every order: any two and not all three, **if you keep all that you take**. If you pass things on and do not keep them, all three can be had (13).
 10. A question shows that you do not have it. It shows nothing of the rule, whatever you have seen, exactly when `other` alone can make it. If it needs `change`, it can give some of the rule away before any answer is told.
 11. You can know that nothing more will come from those who answer, when your question has come back "free" in every version: turned by each thing you keep back. Each thing kept back doubles them. "I do not have it" from everyone, to the plain question, is not enough. That it is over can never be known from inside.
-12. Keep what `other` can make from your question and what can still come. The rest can go. So: while your question is open and anything can come, nothing can go. When it is settled, all but the answer can go, unless you want to be able to refuse what is false. What is put at a port is not lost when you let it go.
+12. Keep what `other` can make from your question and what can still come. The rest can go. Proved in general, and it is the least (`checks/Keep.lean`). So: while your question is open and anything can come, nothing can go. When it is settled, all but the answer can go, unless you want to be able to refuse what is false. What is put at a port is not lost when you let it go.
 13. To pass on, nothing has to be kept. Turn the question by what you saw, ask on, and turn the answer back. The question carries.
 14. A whole network of states and ports never gains or loses a distinction, in any order of acts. All learning is moving distinctions between states and ports.
 15. A state at its limit, of which nothing is given back by a port, can change what it holds only by telling first. With a limit, to learn one must tell.
@@ -67,7 +67,7 @@ There is no clock. Permission is not a word of the language. Obligation was with
 
 ## Open, in order
 
-1. **Eight runs of real sessions are done** (`running/sessions/`). Run 7: in a row, with a 3-bit limit and "free" only after passing it on, every question was settled; in run 6, without that rule, none was. Run 8, a ring: as predicted before launch (`checks/Ring.lean`), no "free" could ever be put, and yet every question asked was answered. A ring loses the ending, not the answers. A ring can not know that it is done without one supplied thing that is unique (18). The law in 12 is proved at its two ends and checked in between.
+1. **Eight runs of real sessions are done** (`running/sessions/`). Run 7: in a row, with a 3-bit limit and "free" only after passing it on, every question was settled; in run 6, without that rule, none was. Run 8, a ring: as predicted before launch (`checks/Ring.lean`), no "free" could ever be put, and yet every question asked was answered. A ring loses the ending, not the answers. A ring can not know that it is done without one supplied thing that is unique (18).
 2. A reason in .obl for amounts. Without it, links, the sphere and frames stay outside.
 3. The real `obelisk-core`. `obl/obelisk-core-stand-in` takes its place. The original is probably on the Mac mini, which was to be offline for about 10 days from Dec 22. When it is back, put it in and run `check.py`.
 
