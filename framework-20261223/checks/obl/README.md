@@ -22,6 +22,7 @@ Agent-written, 2026-12-23. Each file states one claim from FRAMEWORK.md as `.obl
 | `15a_two_witnesses_nothing_left.obl`, `15b_three_witnesses_one_left.obl` | Step 70 (added Dec 26): for each of the 6 full sets of facts about two witnesses no word is left over (infeasible); for each of the 45 about three, every word left over acts (forced) | 51 |
 | `16a_closed_is_forced.obl`, `16b_open_is_free.obl` | Step 72 (added Dec 26): let go of one fact from a full set. With two witnesses the act that changes it is forced, apart from the facts that stay (18); with three it is free (45) | 63 |
 | `17a_question_decides.obl`, `17b_leftover_moves_questions.obl` | Step 74 (added Dec 26): for two witnesses, a full set of facts and an open question force which held facts stay and which go (72); for three, an act of the left-over witness leaves every question's comparisons with the held facts alone, and moves some questions (60) | 132 |
+| `18_asker_counted_in.obl` | Step 76 (added Dec 26): two witnesses ask two others, 12 cases. After the one act the question alone is not held, the question tied to the asker's word is, and so is the old fact tied to the asker's old fact | 48 |
 
 ## What I could not write in .obl, and why
 
