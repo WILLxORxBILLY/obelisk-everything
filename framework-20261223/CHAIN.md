@@ -1,6 +1,6 @@
 # The Obelisk chain
 
-Agent-written, 2026-12-24. This is the short form of the chain in `FRAMEWORK.md`, steps 1 to 50, plus steps 51–56 (Dec 26): the firing rule from Billy's decisions, and what it can and cannot add. It starts from one pair of things that are other to each other. Each step says what is forced and what is supplied, and names the Lean check. All checks are mine. All 32 Lean files of my own, plus two bridges into the existing core compile (exit 0); `tools/run_all.sh` reruns them. Logs are in `checks/`.
+Agent-written, 2026-12-24. This is the short form of the chain in `FRAMEWORK.md`, steps 1 to 50, plus steps 51–57 (Dec 26): the firing rule from Billy's decisions, and what it can and cannot add. It starts from one pair of things that are other to each other. Each step says what is forced and what is supplied, and names the Lean check. All checks are mine. All 32 Lean files of my own, plus two bridges into the existing core compile (exit 0); `tools/run_all.sh` reruns them. Logs are in `checks/`.
 
 **Two kinds of check.**
 - **[all sizes]**: a theorem proved for every size, in Lean with Mathlib v4.15.0. It uses only the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and no `sorry`.
@@ -119,6 +119,7 @@ The Lean files for this rule were written on `charming-lamport` and rechecked he
   - So every step that uses two or more pairs works in a larger supplied start. These include the sign that forces i (28b), the square (26), one generation (`related/LINCOLN.md`), the seven-port receiver (four pairs; steps 11, 42, 48–49), and the two-pair checks of steps 3, 4 and 22–24. They describe frames the process could live in, not what step 1 produces alone.
   - A start of five mutually other meanings reaches all 15 meanings of two pairs in one round (`five_fill_two_pairs`). That is the "one item for every nonzero meaning" start left open on branch `claude/modest-ramanujan-xt1cwm`.
   - So the open question "is there a second pair?" is exactly the question "what is the start?".
+- **57. After the first step, the constant is never derivable.** The constant row is derivable from comparison rows exactly when some profile q is other to every item. If the world holds x, y and x + y, no q can be: B(q, x) + B(q, y) = B(q, x + y). A step on a positive pair puts x + y into the world. So before any step the supplied pair derives the constant (q = a + b; step 2 for two items), and after the first step it never does again. With decision 1 (a step has happened), contradiction C1 is settled: in the process the constant is not derived, and where it is used it is primitive. That is how `.obl` treats it. [Lean: `ConstantAfterStep.no_constant_after_step`, every frame, no axioms; `constant_before_step`; `world_never_derives_constant`]
 
 **How this fits steps 46–48.** Those steps show that no rule respecting the comparison can choose one enabled actor. The rule above chooses none: it fires every positive pair. So it is consistent with them. It is in fact the uniform law that step 46 says is the only invariant one. My reading: one question stays open. Turns by actors that are other to each other do not commute (step 24), so firing "every positive pair" still needs an order, or a reading in which they act together. I did not find where the other sessions settle this. The Pusey session's reading, Dec 26 (`related/Pusey-third.md`): if a round adds one new item per pair present at its start (decision 2, a trace is a new item), the order inside a round does not matter; if a turn rewrites its target, it does. Its step 26d adds that "a acts on x" and "x acts on a" give opposite signs, which cancel when every positive pair fires.
 
@@ -177,7 +178,7 @@ The existing Analysis layer (v6 root, Mathlib v4.36.0, 259 files) also builds in
 ## What is supplied, and only this
 
 - the start: the first other pair, and any further pair. The process cannot add a pair (step 56);
-- the constant, where the comparison graph's parity fails (step 2);
+- the constant, where the comparison graph's parity fails (step 2). After the first step it is always so (step 57);
 - whether anything fires: one global bit (step 45). Billy's decision 1 sets it: a step has happened (steps 51–54);
 - whether order leaves a trace: one global bit, or one per connected piece if only some actors are admitted (step 26a). It is the question whether a turn done twice is the same as nothing (step 26c). B alone does not set it. Spekkens' toy theory, in Pusey's 2011 notation, has the same labels, the same B and the same turns, and no sign (`related/PUSEY.md` §2.2). Obelisk's derivations set the bit from more than B: step 8 by comparing a reply with its own input, and `arbitrary_lifts_anticommute` by taking the distinctions as linear two-dimensional directions. With the bit on, no fixed answer table exists for two cells (the Mermin–Peres square, `checks/SignSquare.lean`);
 - a record that breaks the symmetry, without which there is only a uniform mixture (step 46);
@@ -191,7 +192,7 @@ Everything else is forced.
 
 ## Contradictions in the record that the math settles
 
-- **C1 (the constant):** derived when the parity condition holds, supplied otherwise (step 2).
+- **C1 (the constant):** derived when the parity condition holds, supplied otherwise (step 2). In the process, after the first step it is never derivable (step 57). With Billy's decision 1, the constant is primitive, as `.obl` has it.
 - **C2 (Force names):** two correct maps, label as status and label as row (step 7).
 - **C3 (where it starts):** the four distinctions are the profiles of one other pair (step 1).
 - **C4 (cone slope):** derived from pooled counts; only the real completion is supplied (step 9).
