@@ -1,8 +1,8 @@
 # The derivation, in .obl
 
-Agent-written, 2026-12-24 to 26. Thirty-two programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
+Agent-written, 2026-12-24 to 26. Thirty-seven programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
 
-**Result.** 349 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all thirty-two: 400 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 349 of 349.
+**Result.** 382 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all thirty-seven: 433 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 382 of 382.
 
 **One command checks all of it, from this repo alone:** `python3 -I obl-20261223/obl/check.py`. It builds the compiler too. About two minutes.
 
@@ -40,6 +40,11 @@ Agent-written, 2026-12-24 to 26. Thirty-two programs, in the 32-word language, r
 | `30-Versions` | How many questions are enough to know that there is no more | F15, F16 | |
 | `31-Hearing` | When "free" is itself an answer | F15, F16 | |
 | `32-Unheard` | What can not be known from inside | F13, F22 | |
+| `33-Keep` | What must be kept for an open question | F15, F22 | |
+| `34-Refuse` | To be able to refuse, more must be kept | F15, F22 | |
+| `35-Put` | What is put at the port can be let go | F18, F20 | |
+| `36-PassOn` | To pass on without keeping | F15, F16, F20 | |
+| `37-ThreeAgain` | The three things of 25, when to pass on is not to keep | F15, F16 | |
 
 ## What was proved here before, and by whom it should be credited
 
@@ -203,6 +208,27 @@ There is one more way. One question that needs `change`, "if what I hold is so, 
 
 I did not find `enough` in the collection. As mathematics it is a known kind of result (linear equations over two values).
 
+## What can be let go
+
+F22 has the base: two states are one state when nothing that can still come tells them apart. `Interface.lean` (v6, `core/Obelisk/Readings/Dynamics`) proves that this is the least a component must remember, that it holds inside any larger whole, and the exact point where an old memory is not enough any more (`extension_iff`). In .obl that is `compile` and `reuse` (`6-Private`). Here it is asked of a state with an open question, for questions that `other` alone can make.
+
+**1. The law. Keep what you hold that `other` can make from your question and from what can still come. The rest can go.** This is safe in every case checked: all up to 3 outputs, and for 4 a part of them (`../checks/keep_checks.py`). When what can come is itself closed under `other`, it is also the least. This is checked, and not proved in general. Its two ends are proved:
+
+- **The question is open and anything can come: nothing can be let go** (`Stop.must_keep`, `33-Keep`). For each thing you hold there is an answer that settles your question only with that thing. In numbers: there are as many different states as there are open ones, and one more for all in which it is settled.
+- **The question is settled: all but the answer can go** (`Stop.may_go`).
+
+**2. That is so when what comes can be trusted.** If false things can come, and you want to refuse them, you must keep what they clash with, also after your question is settled (`34-Refuse`). In `Interface.lean` this is the point that a refusal is seen.
+
+**3. To let go is not to erase, if it was put at a port.** What was told and what is left are together what was (`22-Kept`, `Conservation`). So what you have put at a port, or what the port and the rest give back, you can let go (`35-Put`). What was not put is erased. Then "erase nothing" (`19-Erase`) is broken.
+
+**4. To pass on, nothing has to be kept.** Turn the question by what you saw yourself, and ask on. When the answer is there, turn it back by the same thing, and tell it (`36-PassOn`). A row has an answer together exactly when passing the question on in this way finds it (`Stop.carry`, for a row of any length, `Stop.back`). So the question does the carrying, and not the memory of those in between.
+
+**5. This opens `25-Three`.** There: tell what you can, take no more than you need, the same end in every order: any two and not all three. That stands, if to take is to keep. But one can take a thing to pass it on, and not keep it. Then all three can be had: tell what you can, **keep** no more than you need, the same end in every order (`37-ThreeAgain`). `../running/stop.py` does it with real processes.
+
+It has a price. The ports keep what no one else does, and more questions are asked.
+
+As mathematics, 1 and 4 are of a known kind (least automata, linear equations over two values). I did not find them in the collection in this form.
+
 ## Which port next
 
 This was the last open part of A2. The collection had the pieces, proved. `23-Next` and `24-NoPick` ask them in .obl.
@@ -269,6 +295,6 @@ These have no .obl words. They stay outside until .obl has a reason for them.
 - `checked/` has the receipt and the certificate of each program.
 - The compiler needs a library from obelisk-v8 that is not in the collection. `obelisk-core-stand-in/` is a small one that I wrote in its place: the comparison table and the receipt. Another session (`framework-20261223`) wrote its own, without knowing of this one. The first nineteen programs here give the same claims and the same answers with theirs (one, `7-Pass`, numbers its profiles in another way inside), and all 13,086 of their judgments hold with mine. With it, the compiler gives the same results as the five saved example receipts, the same dictionary receipt byte for byte, and the same certificates byte for byte for examples 01 and 04.
 - `ForceDictionary.lean` and the 19 files under it were built from the collection. `StandardComplexity.lean` needs Mathlib and was not built. Its import line is taken out of the certificates here. None of them uses it.
-- `6-Private` needs `-DmaxRecDepth=100000 -DmaxHeartbeats=4000000`, because it has 16 states. 10 to 32 were run with the same settings.
+- `6-Private` needs `-DmaxRecDepth=100000 -DmaxHeartbeats=4000000`, because it has 16 states. 10 to 37 were run with the same settings.
 - The compiler gives a joint record its numbers in the order its rows first appear, and not as bits. A first form of `18-Repeat` got this wrong, and some of its claims passed without testing anything. It was rewritten. No other program depends on it, except three lines of `3-Order`, where the two orders are the same.
 - No collected file was changed. All building was done in a scratch folder.

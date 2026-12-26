@@ -1,0 +1,23 @@
+# 36. To pass on without keeping. Register: F15, F16, F20. Joined to 29-Split and 30-Versions.
+# Three in a row. A asks p. B is in the middle and holds r. C holds how p, r and s compare. After C comes D, who holds s
+model PassOn { case 8 }
+read one = [1, 1, 1, 1, 1, 1, 1, 1]
+read p = [0, 0, 0, 0, 1, 1, 1, 1]
+read r = [0, 0, 1, 1, 0, 0, 1, 1]
+read s = [0, 1, 0, 1, 0, 1, 0, 1]
+read c_holds = other(other(p, r), s)
+# The question goes out. Each turns it by what it saw itself, and asks on
+read asked_by_b = other(p, r)
+read asked_by_c = other(asked_by_b, c_holds)
+# At the end is one who has it
+prove covers(s, asked_by_c)
+# The answer comes back. Each turns it by the same thing, and tells it
+read told_to_c = asked_by_c
+read told_to_b = other(told_to_c, c_holds)
+read told_to_a = other(told_to_b, r)
+prove force(one, 1, other(told_to_b, asked_by_b), 0)
+prove force(one, 1, other(told_to_a, p), 0)
+# B used r, which it saw itself, and one answer, which it need not keep. By r alone it does not have p, before or after
+refute covers(r, p)
+refute covers(told_to_b, p)
+prove covers([told_to_b, r], told_to_a)

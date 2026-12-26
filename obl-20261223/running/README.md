@@ -25,10 +25,15 @@ Run it: `python3 -I obl-20261223/running/live.py COMPILER`. `obl/check.py` print
 
 ## They stopped too soon (found Dec 26)
 
-`stop.py` compares each end with what the group could settle if all were told. The groups hold how things compare, and ask for single things. In 240 groups made at random they could settle 414 questions together (`stop.log`, ten seeds).
+`stop.py` compares each end with what the group could settle if all were told. The groups hold how things compare, and ask for single things. In 240 groups made at random there are 728 runners, and 414 questions that could be settled together (`stop.log`, ten seeds).
 
-- **Before:** each asked its question, its parts, and what was asked of it. 286 of the 414 ended open.
-- **Now** (`turn`): each also asks each question turned by what it has seen, and passes that on. 0 of the 414 ended open.
+| Way | Ended open, of 414 | Told things kept in memory | Most kept by one |
+|---|---|---|---|
+| `all`: asks its question, its parts, and what is asked of it | 286 | 214 | 3 |
+| `turn`: also asks each question turned by what it saw | 0 | 1193 | 3 |
+| `pass`: turns, passes on, and keeps only the answer to its own question | 0 | 386 | 1 |
+
+`pass` settles all that `turn` does, and keeps far less. It follows `../obl/36-PassOn.obl`. It also has all three things of `../obl/25-Three.obl` in that very case: twelve orders and one end, the outer one has its answer, and the middle one does not keep what it did not need. One was stopped midway and launched again with `memory.obl` alone, and the end was the same. What no one keeps is at the ports, and stays there.
 
 So the order never mattered, and that was true. But "the same end in every order" is not "all that could be had". The first test did not ask that.
 
@@ -46,6 +51,8 @@ Two more things came out of this. The test itself stopped them by a clock, 0.8 s
 |---|---|---|
 | What it learns | No more than its own question turns on | What others ask, too |
 | The end | Its own question comes out the same in each order. Someone who depends on it to hear of something can be left without, in some orders | The same in every order, down to all that was learned |
+
+**Later (Dec 26): this holds for one that keeps all that it takes. The way `pass` above does not, and has all three.**
 
 **Any two, and not all three:** tell what you can; take no more than you need; end the same in every order. `obl/25-Three.obl` has the proof, from case 8 of `live.py`:
 

@@ -1,0 +1,33 @@
+# 33. What must be kept, and what can be let go. Register: F15, F22. Joined to 6-Private, and to Interface.lean in v6:
+# two states are one state when nothing that can still come tells them apart.
+# The question is p. The state holds r and s
+model Keep { case 8 }
+read p = [0, 0, 0, 0, 1, 1, 1, 1]
+read r = [0, 0, 1, 1, 0, 0, 1, 1]
+read s = [0, 1, 0, 1, 0, 1, 0, 1]
+refute covers([r, s], p)
+# The question is open, and anything can come. For each thing let go there is an answer that needed it
+read comes_1 = other(p, r)
+read comes_2 = other(p, s)
+read comes_3 = other(other(p, r), s)
+# let go of r, keep s
+prove covers([r, s, comes_1], p)
+refute covers([s, comes_1], p)
+# let go of s, keep r
+prove covers([r, s, comes_2], p)
+refute covers([r, comes_2], p)
+# keep only how they compare
+read rs = other(r, s)
+prove covers([rs, comes_3], p)
+refute covers([rs, comes_1], p)
+refute covers([rs, comes_2], p)
+# So while the question is open, and anything can come, nothing can be let go
+
+# Now only comes_2 can still come. Then s is needed, and r can go
+prove covers([s, comes_2], p)
+refute covers([r, comes_2], p)
+refute covers([r, s], p)
+# comes_2 has come. Now p is held. r and s add nothing to it
+prove covers(p, p)
+prove force(p, 0, r, "free")
+prove force(p, 0, s, "free")

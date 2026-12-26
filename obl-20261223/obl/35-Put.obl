@@ -1,0 +1,16 @@
+# 35. What is put at the port can be let go. Register: F18, F20. Joined to 22-Kept: told and left together are what was.
+# A state holds r and s
+model Put { case 4 }
+read r = [0, 0, 1, 1]
+read s = [0, 1, 0, 1]
+# r is put at the port. Then r can be let go: what is there and what is kept give both back
+read port_1 = r
+prove covers([port_1, s], [r, s])
+# s was not put. To let go of s is to erase it
+refute covers([port_1, r], s)
+# If how they compare is put, one of the two can go, whichever. Not both
+read port_2 = other(r, s)
+prove covers([port_2, s], [r, s])
+prove covers([port_2, r], [r, s])
+refute covers(port_2, r)
+refute covers(port_2, s)

@@ -1,0 +1,14 @@
+# 34. To be able to refuse, more must be kept. Register: F15, F22.
+# The question p is settled. Someone says what r is, and it may be false
+model Refuse { case 8 }
+read p    = [0, 0, 0, 0, 1, 1, 1, 1]
+read r    = [0, 0, 1, 1, 0, 0, 1, 1]
+read said = [0, 1, 0, 1, 0, 1, 0, 1]
+# What is said does not fit when it differs from r
+read clash = other(r, said)
+# One who kept r can tell. One who kept only the answer to its question can not
+prove covers([r, said], clash)
+refute covers([p, said], clash)
+# It then takes a false thing in, and does not know
+prove force(p, 0, clash, "free")
+prove force(p, 1, clash, "free")

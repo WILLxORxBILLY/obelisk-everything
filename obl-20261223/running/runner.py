@@ -4,11 +4,13 @@
 Its whole state is an .obl program, memory.obl, in the form of the Dec 20 room (house-29203/network/sovereign). In that
 room an operator asked for each step. Here nobody does: what it does next is read from memory.obl by the .obl compiler.
 
-    runner.py COMPILER FOLDER own|all|turn PORT [PORT ...]
+    runner.py COMPILER FOLDER own|all|turn|pass PORT [PORT ...]
 
 own: it asks only its own question, the whole first, then the parts it turns on. When that is settled it takes no more.
 all: it also asks on, at its other ports, what is asked of it, with all the parts, and takes every answer to what it asked.
 turn: as all, and it asks each question also turned by each combination of what it has seen (../obl/30-Versions.obl).
+pass: as turn, and it keeps nothing it was told but the answer to its own question. What others ask it passes on, turned, and
+when an answer is at a port it turns that back and tells it (../obl/36-PassOn.obl).
 
 A port is a folder that others may hold too. What is put there is only: a question, or an answer that is forced here,
 or that the question is free here. No name is put, and nothing says who else is there.
@@ -74,8 +76,32 @@ def main():
     def want(p,q):
         asked.add((p,q)); put(p,{'ask':q})
         for f in there.get((p,q),()): read.discard(f)             # an answer may be at the port already. Then look at it again
+    def pass_on(s):
+        """one step of the way 'pass'. What is in memory.obl: what it saw, and at the end the answer to its own question"""
+        moved=False; new=[(p,f) for p in ports for f in os.listdir(p) if f.endswith('.put') and (p,f) not in read]; rnd.shuffle(new)
+        for p,f in new[:3]:
+            moved=True; read.add((p,f)); x=json.load(open(f'{p}/{f}')); q=x.get('ask') or x['of']
+            if not OK.fullmatch(q): continue
+            if 'ask' in x: open_.add((p,q))
+            elif x['is'] in (0,1): there[(q,x['is'])]=True            # it is at the port, and stays there. This is only where to look
+        mine=o.force(s,[need])[0]=='free'; qs=sorted({q for _,q in open_}|({need} if mine else set()))
+        for q in qs:                                                  # ask on, turned by what it saw
+            for v in turned(q,saw):
+                for p in ports:
+                    if (p,v) not in asked: asked.add((p,v)); put(p,{'ask':v}); moved=True
+        for a in [None]+sorted(there):                                # what it saw, with one answer at a time
+            t=s if a is None else narrow(s,a[0],a[1],'taken'); vs=o.force(t,qs) if qs else []
+            for q,v in zip(qs,vs):
+                if v not in (0,1): continue
+                for p,x in sorted(open_):
+                    if x==q: open_.discard((p,x)); put(p,{'of':q,'is':v}); moved=True
+                if q==need and mine: s=narrow(s,need,v,'told'); keep(s); mine=False; moved=True
+        if not moved: open(home+'/still.new','w').write(str(len(read))); os.replace(home+'/still.new',home+'/still')
+        return moved
     while True:
         s=open(mem).read(); moved=False
+        if way=='pass':
+            moved=pass_on(s); time.sleep(rnd.random()*.02 if moved else .02); continue
         # 1. its own question. While it is free, ask it at every port it holds: nothing here prefers one
         if way=='own': mind=[need] if o.force(s,[need])[0]=='free' else []
         else: mind=[need]+heard; mind+=[a for a in P if any(a in q for q in mind) and a not in mind]

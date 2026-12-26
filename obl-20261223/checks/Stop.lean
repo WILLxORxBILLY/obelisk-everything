@@ -119,6 +119,62 @@ theorem split : ∃ (A B : Bool × Bool → Prop) (p : Question (Bool × Bool)),
   · rintro ⟨c, h⟩; have a := h (true, true) rfl; have b := h (false, true) rfl; exact absurd (a.trans b.symm) (by decide)
   · rintro ⟨c, h⟩; have a := h (true, false) rfl; have b := h (false, true) rfl; exact absurd (a.trans b.symm) (by decide)
   · rintro ⟨x, y⟩ ⟨a, b⟩; revert a b; cases x <;> cases y <;> simp
+/-! What can be let go, and passing on without keeping -/
+theorem other_other (q l : Question X) : other q (other q l) = l := by
+  funext x; simp only [other]; cases q x <;> cases l x <;> rfl
+/-- The question is open, and l is something held that the rest does not give. Then there is an answer that settles the
+question with l, and does not without it. So while anything can come, nothing can be let go -/
+theorem must_keep {K : X → Prop} {q l : Question X} {b c : Bool} (hK : Closed three K) (hq : Flat three q)
+    (hl : Flat three l) (openQ : ¬ Settled K q) (own : ¬ Settled K l) (some : ∃ x, With K (other q l) c x) :
+    Settled (With (With K l b) (other q l) c) q ∧ ¬ Settled (With K (other q l) c) q := by
+  constructor
+  · refine ⟨xor c b, fun x k => ?_⟩
+    have h1 := k.1.2; have h2 := k.2
+    simp only [other, h1] at h2
+    revert h2; cases q x <;> cases b <;> cases c <;> simp
+  · intro s
+    rcases (one_more three hK hq (flat_other three hq hl) some).mp s with s | s
+    · exact openQ s
+    · rw [other_other] at s; exact own s
+/-- Once it is settled it stays settled, whatever comes that fits. So then the rest can go -/
+theorem may_go {K L : X → Prop} {q : Question X} (s : Settled K q) (h : ∀ x, L x → K x) : Settled L q := by
+  obtain ⟨c, k⟩ := s; exact ⟨c, fun x hx => k x (h x hx)⟩
+
+theorem versions_append (q v : Question X) (a b : List (Question X × Bool)) :
+    v ∈ versions q (a ++ b) ↔ ∃ u, u ∈ versions q a ∧ v ∈ versions u b := by
+  induction a generalizing q with
+  | nil => simp [versions]
+  | cons h t ih =>
+    simp only [List.cons_append, versions, List.mem_append, ih]
+    constructor
+    · rintro (⟨u, m, n⟩ | ⟨u, m, n⟩)
+      · exact ⟨u, .inl m, n⟩
+      · exact ⟨u, .inr m, n⟩
+    · rintro ⟨u, m | m, n⟩
+      · exact .inl ⟨u, m, n⟩
+      · exact .inr ⟨u, m, n⟩
+/-- A question passed along a row. Each turns it by things it saw itself, and asks on. The last one, with state K, has it -/
+def Passed (K : X → Prop) : List (List (Question X × Bool)) → Question X → Prop
+  | [], q => Settled K q
+  | h :: t, q => ∃ v, v ∈ versions q h ∧ Passed K t v
+theorem passed_iff (K : X → Prop) (row : List (List (Question X × Bool))) (q : Question X) :
+    Passed K row q ↔ ∃ v, v ∈ versions q row.flatten ∧ Settled K v := by
+  induction row generalizing q with
+  | nil => simp [Passed, versions]
+  | cons h t ih =>
+    simp only [Passed, List.flatten_cons, versions_append, ih]
+    constructor
+    · rintro ⟨v, m, u, n, s⟩; exact ⟨u, ⟨v, m, n⟩, s⟩
+    · rintro ⟨u, ⟨v, m, n⟩, s⟩; exact ⟨v, m, u, n, s⟩
+/-- A row has the answer together exactly when some way of passing the question on finds it. No one has to keep anything
+but what it saw itself -/
+theorem carry {K : X → Prop} (row : List (List (Question X × Bool))) (hK : Closed three K)
+    (hh : ∀ h, h ∈ row.flatten → Flat three h.1) (some : ∃ x, Both K row.flatten x) (q : Question X) (hq : Flat three q) :
+    Settled (Both K row.flatten) q ↔ Passed K row q := by
+  rw [enough three _ hK hh some q hq, passed_iff]
+/-- And the answer comes back by the same turn -/
+theorem back (q l : Question X) (x : X) : xor (other q l x) (l x) = q x := by
+  simp only [other]; cases q x <;> cases l x <;> rfl
 end Stop
 #print axioms Stop.given
 #print axioms Stop.one_more
@@ -126,3 +182,8 @@ end Stop
 #print axioms Stop.count
 #print axioms Stop.only_this
 #print axioms Stop.split
+#print axioms Stop.must_keep
+#print axioms Stop.may_go
+#print axioms Stop.passed_iff
+#print axioms Stop.carry
+#print axioms Stop.back
