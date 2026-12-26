@@ -1856,6 +1856,128 @@ theorem profile_even_rank [DecidableEq U] (hs : ∀ a b, D a b = D b a) (h0 : �
   exact ⟨m, ps, hm, ho, fun v => hsp v trivial, huniq⟩
 end ProfileSpace
 
+/-! ## 27. The Coupled Margin Theorem (relationship-quotient/obelisk-lcs-reduction/eight-rows/Partial.md, line 21):
+    "Bx=d is solvable exactly when the sum of d over every connected component is zero." There it is checked "for all
+    simple graphs on at most five vertices"; here for every finite graph, by the Fredholm theorem of section 23. -/
+section CoupledMargin
+attribute [local instance] Classical.propDecidable
+variable {I : Type} [DecidableEq I] (l : List I) (es : List (I × I))
+def edgeCol (e : I × I) : I → Bool := fun i => xor (decide (i = e.1)) (decide (i = e.2))
+def eadj (u v : I) : Prop := (u, v) ∈ es ∨ (v, u) ∈ es
+theorem dot_edgeCol (hnd : l.Nodup) (hall : ∀ x, x ∈ l) (h : I → Bool) (e : I × I) :
+    dot l h (edgeCol e) = xor (h e.1) (h e.2) := by
+  unfold edgeCol; rw [dot_comm, dot_xor_left, dot_indicator l hnd _ (hall _), dot_indicator l hnd _ (hall _)]
+/-- First form: Bx = d is solvable exactly when d has even sum on every set h that no edge leaves. -/
+theorem margin_fredholm (hnd : l.Nodup) (hall : ∀ x, x ∈ l) (d : I → Bool) :
+    InSpan l (es.map edgeCol) d ↔ ∀ h : I → Bool, (∀ e ∈ es, h e.1 = h e.2) → dot l h d = false := by
+  constructor
+  · intro hs h hc
+    exact fredholm_exclusive l h hs (fun c hc' => by
+      obtain ⟨e, he, rfl⟩ := List.mem_map.mp hc'
+      rw [dot_edgeCol l hnd hall, hc e he]; cases h e.2 <;> rfl)
+  · intro hall' 
+    rcases fredholm l hnd (es.map edgeCol) d with hs | ⟨h, hp, hd⟩
+    · exact hs
+    · have := hall' h (fun e he => by
+        have := hp (edgeCol e) (List.mem_map_of_mem edgeCol he)
+        rw [dot_edgeCol l hnd hall] at this
+        revert this; cases h e.1 <;> cases h e.2 <;> simp)
+      rw [hd] at this; exact absurd this (by decide)
+omit [DecidableEq I] in
+theorem walk_const (h : I → Bool) (hc : ∀ e ∈ es, h e.1 = h e.2) :
+    ∀ {u v : I}, Walk (eadj es) u v → h u = h v
+  | _, _, .nil _ => rfl
+  | _, _, .cons hadj p => by
+    rcases hadj with he | he
+    · exact (hc _ he).trans (walk_const h hc p)
+    · exact (hc _ he).symm.trans (walk_const h hc p)
+theorem filter_length_lt_of_sub (g g' : I → Bool) (hsub : ∀ x, g' x = true → g x = true) (v0 : I)
+    (hg : g v0 = true) (hg' : g' v0 = false) : ∀ m : List I, v0 ∈ m → (m.filter g').length < (m.filter g).length
+  | [], h => absurd h (List.not_mem_nil _)
+  | a :: m, h => by
+    have le : ∀ k : List I, (k.filter g').length ≤ (k.filter g).length := by
+      intro k; induction k with
+      | nil => exact Nat.le_refl _
+      | cons b k ih =>
+        cases hb' : g' b
+        · rw [List.filter_cons_of_neg (by simp [hb'])]
+          cases hb : g b
+          · rw [List.filter_cons_of_neg (by simp [hb])]; exact ih
+          · rw [List.filter_cons_of_pos hb]; simp only [List.length_cons]; exact Nat.le_succ_of_le ih
+        · rw [List.filter_cons_of_pos hb', List.filter_cons_of_pos (hsub b hb')]
+          simp only [List.length_cons]; exact Nat.succ_le_succ ih
+    by_cases ha : a = v0
+    · subst ha
+      rw [List.filter_cons_of_neg (by simp [hg']), List.filter_cons_of_pos hg]
+      simp only [List.length_cons]; exact Nat.lt_succ_of_le (le m)
+    · have hm : v0 ∈ m := by
+        cases List.mem_cons.mp h with
+        | inl e => exact absurd e.symm ha
+        | inr e => exact e
+      have ih := filter_length_lt_of_sub g g' hsub v0 hg hg' m hm
+      cases ha' : g' a
+      · rw [List.filter_cons_of_neg (by simp [ha'])]
+        cases hga : g a
+        · rw [List.filter_cons_of_neg (by simp [hga])]; exact ih
+        · rw [List.filter_cons_of_pos hga]; simp only [List.length_cons]; exact Nat.lt_succ_of_lt ih
+      · rw [List.filter_cons_of_pos ha', List.filter_cons_of_pos (hsub a ha')]
+        simp only [List.length_cons]; exact Nat.succ_lt_succ ih
+/-- The Coupled Margin Theorem: Bx = d is solvable exactly when d sums to 0 on every connected component
+    (the vertices reachable from each v₀). -/
+theorem coupled_margin (hnd : l.Nodup) (hall : ∀ x, x ∈ l) (d : I → Bool) :
+    InSpan l (es.map edgeCol) d ↔
+    ∀ v0 : I, dot l (fun v => decide (Nonempty (Walk (eadj es) v0 v))) d = false := by
+  rw [margin_fredholm l es hnd hall d]
+  have comp_const : ∀ v0, ∀ e ∈ es, decide (Nonempty (Walk (eadj es) v0 e.1)) = decide (Nonempty (Walk (eadj es) v0 e.2)) := by
+    intro v0 e he
+    apply decide_eq_decide.mpr
+    constructor
+    · intro ⟨p⟩; exact ⟨p.append (Walk.cons (Or.inl he) (Walk.nil _))⟩
+    · intro ⟨p⟩; exact ⟨p.append (Walk.cons (Or.inr he) (Walk.nil _))⟩
+  constructor
+  · intro h v0; exact h _ (comp_const v0)
+  · intro hcomp
+    -- induction on the number of listed vertices where h is true
+    have key : ∀ n (h : I → Bool), (l.filter h).length ≤ n → (∀ e ∈ es, h e.1 = h e.2) → dot l h d = false := by
+      intro n
+      induction n with
+      | zero =>
+        intro h hn hc
+        have hz : ∀ i ∈ l, h i = false := fun i hi => by
+          cases hh : h i
+          · rfl
+          · have : i ∈ l.filter h := List.mem_filter.mpr ⟨hi, hh⟩
+            have := List.length_pos_of_mem this; omega
+        unfold dot; exact xs_zero _ l (fun i hi => by rw [hz i hi]; rfl)
+      | succ n ih =>
+        intro h hn hc
+        by_cases hex : ∃ v0, h v0 = true
+        · obtain ⟨v0, hv0⟩ := hex
+          let c : I → Bool := fun v => decide (Nonempty (Walk (eadj es) v0 v))
+          have hcsub : ∀ v, c v = true → h v = true := fun v hv => by
+            have ⟨p⟩ : Nonempty (Walk (eadj es) v0 v) := of_decide_eq_true hv
+            rw [← walk_const es h hc p]; exact hv0
+          let h' : I → Bool := fun v => xor (h v) (c v)
+          have hc' : ∀ e ∈ es, h' e.1 = h' e.2 := fun e he => by
+            show xor (h e.1) (c e.1) = xor (h e.2) (c e.2)
+            rw [hc e he]; show xor (h e.2) (decide _) = xor (h e.2) (decide _); rw [comp_const v0 e he]
+          have hsub : ∀ v, h' v = true → h v = true := fun v hv => by
+            show h v = true
+            cases hcv : c v
+            · simp only [h', hcv, Bool.xor_false] at hv; exact hv
+            · exact hcsub v hcv
+          have hcv0 : c v0 = true := decide_eq_true ⟨Walk.nil v0⟩
+          have hlt := filter_length_lt_of_sub h h' hsub v0 hv0 (by simp only [h', hv0, hcv0]; rfl) l (hall v0)
+          have e1 := ih h' (by omega) hc'
+          have split : dot l h d = xor (dot l h' d) (dot l c d) := by
+            rw [← dot_xor_left]; congr 1; funext v; simp only [h']; cases h v <;> cases c v <;> rfl
+          rw [split, e1, hcomp v0]; rfl
+        · have hz : ∀ v, h v = false := fun v => by
+            cases hh : h v; rfl; exact absurd ⟨v, hh⟩ hex
+          unfold dot; exact xs_zero _ l (fun i _ => by rw [hz i]; rfl)
+    exact fun h hc => key _ h (Nat.le_refl _) hc
+end CoupledMargin
+
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -1887,6 +2009,8 @@ end ObeliskChain
 #print axioms ObeliskChain.Comparison.transport_dichotomy
 #print axioms ObeliskChain.profile_separating
 #print axioms ObeliskChain.profile_even_rank
+#print axioms ObeliskChain.margin_fredholm
+#print axioms ObeliskChain.coupled_margin
 #print axioms ObeliskChain.Comparison.compose_gates
 #print axioms ObeliskChain.Comparison.gates_commute_iff
 #print axioms ObeliskChain.Comparison.witness_exists

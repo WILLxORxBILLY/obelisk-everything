@@ -4,8 +4,8 @@ Agent-written, 2026-12-23 to 25, for Billy. One document in four parts, plus tem
 
 **How to read the evidence.** Ids in backticks (`Q35`, `ov-fork-005`, `r3-cost-024`) are checked claims in `deep-pass-20261222/`. Each holds an exact quote, a file, a line and a date. "Q" numbers are `WRITE-UP-Q…` in `deep-pass-20261222/claims/WRITE-UP.jsonl`. `SOURCES.md` in this folder gives the file, line and date for every id used here. Where I quote a file directly, the path is given in place. `zip!member` means a file inside a zip. `drive:` means a file on Billy's Drive that is not in this repo; its quote comes from the deep-pass claims.
 
-**Quote checks.** `checks/quote_check.py` looks up every quotation of 20 or more characters in this document (log `checks/quote_check.log`). It never searches my own folder, `algorithm-20261223/`. Agent-written folders (`deep-pass-20261222`, `inventory-20261222`) count only as a last resort, and the log lists any quote found only there; none is. On Dec 25 all 501 quotes were found:
-- 401 in the cited file, sibling-branch files included (read through git);
+**Quote checks.** `checks/quote_check.py` looks up every quotation of 20 or more characters in this document (log `checks/quote_check.log`). It never searches my own folder, `algorithm-20261223/`. Agent-written folders (`deep-pass-20261222`, `inventory-20261222`) count only as a last resort, and the log lists any quote found only there; none is. On Dec 25 all 504 quotes were found:
+- 404 in the cited file, sibling-branch files included (read through git);
 - 38 in a file the same section cites;
 - 4 in a copy of a cited file under the same name;
 - 49 in a Drive zip, where the cited file is in the master zip. That zip is kept only as git parts that are not checked out;
@@ -756,7 +756,7 @@ These are the checks rooted in Obelisk's theory, not only in a study's model.
 
 Billy asked me to follow the math, the logic and the theorems and proofs that came before. Two things were done.
 
-**1. The spine re-proved, independently.** I installed Lean 4.15.0 (core only, no Mathlib) and wrote my own proofs (`checks/lean/Chain.lean`, output `checks/lean/Chain.log`). The file imports nothing from the collection. `Chain.lean` proves 139 theorems: the 76 named in rows 1 to 37 of the table below, and 63 helper lemmas they use. Two more files, `NoIdle.lean` and `Witness.lean`, need Lean 4.36.0 for its ring tactic `grind`, and prove the eight theorems of rows L1 and L2. Every one compiles with no `sorry` and no warning. The logs list the axioms of all 84. They follow the record's chain from the bottom up:
+**1. The spine re-proved, independently.** I installed Lean 4.15.0 (core only, no Mathlib) and wrote my own proofs (`checks/lean/Chain.lean`, output `checks/lean/Chain.log`). The file imports nothing from the collection. `Chain.lean` proves 144 theorems: the 78 named in rows 1 to 38 of the table below, and 66 helper lemmas they use. Two more files, `NoIdle.lean` and `Witness.lean`, need Lean 4.36.0 for its ring tactic `grind`, and prove the eight theorems of rows L1 and L2. Every one compiles with no `sorry` and no warning. The logs list the axioms of all 86. They follow the record's chain from the bottom up:
 
 | # | My theorem | The record's statement it re-proves | Axioms |
 |---|---|---|---|
@@ -797,6 +797,7 @@ Billy asked me to follow the math, the logic and the theorems and proofs that ca
 | 35 | `Comparison.symplectic_basis`, `Comparison.sumPairs_unique`, `Comparison.even_rank` | spec F4, "their number is exactly `2^rank(D)`, and `rank(D)` is always **even**" (`sources/spec/F4/text.md`, line 13), and F7: every separating comparison space spanned by a finite list has a symplectic basis, and each element has exactly one coordinate list in it. So the space corresponds one-to-one to lists of m bit-pairs: rank 2m, and 2^(2m) elements. The proof builds the basis by projecting the generators with the Four-Name residual map, so the list shortens at each step. The spec's own space, the profiles of D, is built as such a space in row 37 | standard |
 | 36 | `Comparison.common_partner`, `Comparison.transport_dichotomy` | the Transport Dichotomy Theorem: on the nonzero states of a separating comparison space, "If every turn can continue on its records, g is constant or injective." (`3-studies/exchange-and-witnesses/transport-cost/README.md`, line 15). So keeping even one distinction while every turn continues forces the record to keep the whole state. The proof follows the source's; for its step "Choose a state pairing positively with all three and use two such turns" (line 17), the element u + w is such a state | standard |
 | 37 | `profile_separating`, `profile_even_rank` | spec F4 and F7 for the spec's own space: for every symmetric table D with zero diagonal on finitely many anchors, the profiles P s = Σ_a s_a D(a,·) form a separating comparison space. Its pairing is defined from one chosen coefficient list, and is independent of the choice because D is symmetric. So the profiles correspond one-to-one to m bit-pairs: rank(D) = 2m is even, and there are 2^(2m) distinct queries | standard |
+| 38 | `margin_fredholm`, `coupled_margin` | the Coupled Margin Theorem, "Then Bx=d is solvable exactly when the sum of d over every connected component is zero." (`3-studies/exchange-and-witnesses/relationship-quotient/obelisk-lcs-reduction/eight-rows/Partial.md`, line 21), for every finite graph. The source checked it "for all simple graphs on at most five vertices" and says its checks "do not formalize the graph proof" (line 29). The proof uses the Fredholm theorem of row 29; the dimension count |E| − |V| + c is not proved here | standard |
 
 **Proofs that need Lean 4.36.0** (its ring tactic `grind`; still core Lean only):
 
@@ -828,7 +829,7 @@ These are general theorems, not finite cases:
 - row 10 for every domain and every set of readers;
 - row 12 for every type with decidable equality, and row 15 for every preorder;
 - row 18 for every policy, state space and transcript length, and row 28 for every machine;
-- rows 22, 29 and 31 for every graph, list of columns or number of sites.
+- rows 22, 29, 31 and 38 for every graph, list of columns or number of sites.
 
 Together they confirm in Lean what the sibling framework walkthrough (agent-written) calls "the one comparison B and its one test, read at a different level" (`framework-20261223/FRAMEWORK.md` on branch `claude/obelisk-framework-walkthrough`): the crossing law, the witness flip, composition, the repair criterion and the release law all follow from the test and the turn algebra.
 
