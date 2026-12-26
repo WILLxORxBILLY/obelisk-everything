@@ -54,6 +54,8 @@ Check: `../tools/start_memory_check.py` (log beside it), exact integers. Still u
 
 So the process's own weights carry its start for ever: which meanings exist at all, and in what ratio. Equal weight per meaning comes out only if the start already has it. My reading: in this frame, a measure is not produced by running. It is a fact about where the running began.
 
+(Corrected Dec 26, `whole_fibre_check.py`, last section: this holds for the one-qubit family and for reaches that split into silent pieces. Whenever the reach hangs together and has more than 3 meanings, the shares end at exactly equal weight from every start tested, and the start is remembered only through which family it reaches.)
+
 ## Which family the process lives in (Dec 25)
 
 Check: `../tools/families_check.py` (log beside it), exact. Quotes Q345 to Q348.
@@ -184,3 +186,46 @@ Billy, on whether to adopt "constructed terms are items": "Idk, search deeply an
 **So (my reading).** The math and the material agree. A constructed term is *present*, as a meaning in the comparison space, but it is not an *item*: it does not take part until it is performed. Reading C contradicts decision 2 and .obl's no-idle rule. So it should not be adopted.
 
 **What this does to the previous section.** The piling-up result is a fact about the meaning space, not a weight on items, and even there readings even out only from starts that no probe reads all alike. Under the adopted decisions, items come only from the start and from performances. So the weights are still the process's, and they still depend on the start, as `OBELISK-ON-ITSELF.md` found. The open question stays the start.
+
+## The process forgets its start beyond one qubit (Dec 26)
+
+Billy: "Idk, forcibly using obelisk algorithm. Find new breakthroughs if they exist. This is how we answer questions". Check: `../tools/whole_fibre_check.py` (log beside it).
+
+**The fibre.** Decisions 1 to 4 leave one thing open: F2's given otherness table on the starting items. It also fixes the rank and the comparison, because the meanings are spanned by the items' own rows (F7). (This corrects version 65's "two unrecorded things": the comparison table is the start's own.) A symmetric yes/no table with no self-otherness is a graph, so the fibre is every finite graph with at least one edge. All of them up to 6 items were run, up to relabelling: 202 starting tables.
+
+**Why the limit is simple.** Counts grow so fast that each round's newest items swamp all older ones. So the shares follow one map: a meaning's new share is the sum, over positive pairs adding up to it, of the products of their shares. Iterated from the exact state after 11 rounds; cross-checked against the exact process for 20 rounds.
+
+**What the force judgment returns over the whole fibre:**
+
+| Question | Verdict |
+|---|---|
+| a step happens; no last step; no performance ever makes zero | ForcedTrue |
+| the shares settle (period at most 2) | ForcedTrue |
+| the shares end at equal weight on what is reached | Free |
+| ... given that the reached family hangs together (positive pairs connect it) and has more than 3 meanings | **ForcedTrue** |
+| every connected reached family has the same number of positive pairs per meaning | ForcedTrue |
+
+| Reached family | Meanings | Contraction ratio | Starts | Ending at equal weight |
+|---|---|---|---|---|
+| hangs together | 3 (one qubit) | 1 | 36 | 5 |
+| hangs together | 10 | 2/3 | 65 | 65 |
+| hangs together | 15 (full rank 4) | 1/2 | 41 | 41 |
+| hangs together | 21 | 3/5 | 11 | 11 |
+| hangs together | 36 | 2/5 | 32 | 32 |
+| splits into silent pieces | 6, 9, 13 | – | 17 | 1 |
+
+`covers` with the record "does the reach hang together, and how many meanings" gives a least collision only inside the 3-meaning family. Everywhere else that record settles the limit.
+
+**Why (the contraction).** At equal weight on a family where every meaning has m positive pairs, a small departure ε moves to (1/m)·Aε, where A counts, for each meaning w, the members u with B(u, w) = 1 and u + w in the family. For the full family of rank 2k:
+- A is the comparison graph on the nonzero meanings, whose other eigenvalues are ±2^(k−1);
+- m = 2^(2k−2);
+- so the ratio is 2^(1−k): 1 at rank 2, 1/2 at rank 4, 1/4 at rank 6.
+
+For edges on d marks the three cases computed fit (d − 1)/(2(d − 2)): 1, 2/3 and 3/5 at d = 3, 5, 7. That is a pattern, not a proof. A ratio below 1 makes equal weight attracting near itself. That every start in the family reaches it is checked over the fibre, not proved.
+
+**So (my reading).** This reverses the Dec 25 conclusion that "a measure is not produced by running":
+- **Beyond one qubit, it is produced by running.** From any starting table whose reach hangs together and has more than 3 meanings, the process forgets everything about its start except which family it reaches. It ends at exactly equal weight per meaning. The start's only lasting trace is the family, the positive closure of the start, one of a short list per rank.
+- **One qubit is the single exception.** Its ratio is exactly 1, so a departure from equal weight neither grows nor decays, and the start is remembered for ever. That is the case the Dec 25 section measured. So equal weights 1/3 at one qubit are not forced by running; at every higher rank, connected, equal weight is forced.
+- **Split reaches** (silent pieces) keep the balance between pieces from the start.
+
+**Limits.** Starting tables up to 6 items (ranks up to 6). One trace per performed pair; two per pair (the earlier scripts' count) is the same as doubling the start, which these limits do not depend on. Convergence from every start is checked, not proved; the contraction ratio for the full families is proved.
