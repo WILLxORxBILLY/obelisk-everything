@@ -204,6 +204,12 @@ The Lean files for this rule were written on `charming-lamport` and rechecked he
   - *A witness can be made of witnesses.* What is left has the words, comparisons and charge of a single started pair. With five witnesses and facts that each need four of them (2,592 sets), no word about one or two of the five touches it. Translated into a sixth, it gives complete knowledge in which every fact needs at least four witnesses. [finite: `LeftScan.py`]
   - Known on the physics side as Kramers' theorem (1930) and the five-qubit code. Report: `related/What-is-left.md`.
 
+- **71. The real completion is one bit, not a choice of number system.** Step 9 supplies "the real completion". Force it. The process makes only whole-number counts, so its shares are rational (step 58), and from the minimal start they never settle, so no limit is given.
+  - *Order is native.* Counts are ordered, and so are the forced points 0, ½, 1 (step 41). The rational shares go into any ordered field in exactly one way that keeps sums, products and order (`RealForced.shares_embed_uniquely`).
+  - *Ordered and complete means real.* Any field that keeps that order and in which every bounded set of shares has a least upper bound is the real numbers, by an isomorphism that keeps sums, products and order, and there is only one such isomorphism (`RealForced.ordered_completion_is_real`, `ordered_completion_unique`; Mathlib's uniqueness of complete ordered fields).
+  - *Without order there are other completions* (the p-adic numbers). They cannot keep the order of shares, so the chain excludes them.
+
+  So step 9 shrinks to one bit: whether limits are taken at all. Which numbers the limits are is forced. [Lean: `checks/RealForced.lean`, Mathlib, written and checked here]
 - **72. One act, one fact.** By step 70 the held facts are all that can be known, so an act shows only as a change in them. Like steps 66 to 70, this is about starts with several witnesses, or grown worlds.
   - *One act changes exactly one independent fact, or none.* The changed fact f becomes a + f, which is a fact again, and all that is silent to the act stays. [all sizes, no axioms: `two_changed_facts_share_one`, `replaced_by_a_fact`, `OneActOneFact.lean`]
   - *Distance is disagreement.* If f is held in one full set and g in another, and they are other, then f + g acts, turns f into g, and leaves all that the two share. So the least number of acts between two full sets is the number of facts in which they differ. [all sizes, no axioms: `an_act_settles_one_difference`; finite: `ChangeScan.py`]
@@ -285,7 +291,7 @@ The existing Analysis layer (v6 root, Mathlib v4.36.0, 259 files) also builds in
 - a record that breaks the symmetry, without which there is only a uniform mixture (step 46). A kept item is such a record, and it also gives the complex scalar (step 62). In a start with several witnesses, held facts are such a record: a witness tied to two others has a kept item, and a couple that holds one fact is a disclosure (step 68);
 - the criterion that selects among allowed actions (step 11), which includes whether the earlier or the later actor is used (step 47). With Billy's decisions 3 and 4 (no priority; present state only) and decision 1, every positive comparison fires (steps 51–52, Lean, rechecked here). For held facts it is one thing, which question is asked: the question says which fact is let go and which act fires (steps 72 and 74);
 - the weights between the forced points (step 41). In the process they are the start's counts (step 58);
-- the real completion (step 9);
+- the real completion (step 9): only whether limits are taken; if they are and order is kept, the numbers are forced to be the reals (step 71);
 - for physics: nothing more, once a formulation says how many traces are disclosed, what is kept and which actor is picked (step 64). This line used to list four items. The trace rule is decision 3 applied to readings. A generator with a time is a picked actor, which is the criterion. The one-cell sign reference follows from acting. The complex scalar is a kept item, and with the real weights of step 9 it gives the light cone (step 27) and continuous phases (step 62).
 
 Everything else is forced.
