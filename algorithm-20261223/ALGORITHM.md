@@ -822,7 +822,14 @@ Billy asked me to follow the math, the logic and the theorems and proofs that ca
 | F21 right congruence, minimality | 300 random machines | proved, rows 5 and 17 |
 | F21 "Bounded futures suffice" (length ≤ n decides) | 300 random machines | proved, row 28 (length ≤ n − 1 already decides) |
 
-These are general theorems, not finite cases. Rows 8, 9, 11, 14 and 27 hold for every comparison space at once. Row 10 holds for every domain and every set of readers, row 12 for every type with decidable equality, row 15 for every preorder, row 18 for every policy, state space and transcript length, and row 22 for every connected graph. Together they confirm in Lean what the sibling framework walkthrough (agent-written) calls "the one comparison B and its one test, read at a different level" (`framework-20261223/FRAMEWORK.md` on branch `claude/obelisk-framework-walkthrough`): the crossing law, the witness flip, composition, the repair criterion and the release law all follow from the test and the turn algebra.
+These are general theorems, not finite cases:
+- rows 8, 9, 11, 14, 27, 32, 33, 35 and 36 hold for every comparison space at once (any exponent-two group with an alternating form), separating where the row says so;
+- row 10 for every domain and every set of readers;
+- row 12 for every type with decidable equality, and row 15 for every preorder;
+- row 18 for every policy, state space and transcript length, and row 28 for every machine;
+- rows 22, 29 and 31 for every graph, list of columns or number of sites.
+
+Together they confirm in Lean what the sibling framework walkthrough (agent-written) calls "the one comparison B and its one test, read at a different level" (`framework-20261223/FRAMEWORK.md` on branch `claude/obelisk-framework-walkthrough`): the crossing law, the witness flip, composition, the repair criterion and the release law all follow from the test and the turn algebra.
 
 **2. The record's own Lean, read for gaps** (`checks/lean_audit.py`, log `checks/lean_audit.log`). This is reading only: nothing in the collection was compiled or run. The task forbids running programs from the collection, and most of its Lean needs Lean 4.36 and Mathlib.
 - The collection holds **4,420 unique Lean files with 82,337 theorems and lemmas** (two are large certificates kept in git but not checked out; the audit reads them from git).
