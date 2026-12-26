@@ -27,6 +27,7 @@ Agent-written, 2026-12-24. This is the short form of the chain in `FRAMEWORK.md`
 
 9. **The cone is the shape of pooled counts.** t² − x² − z² = 4(AD − B²), and AD − B² ≥ 0. [all sizes: `cone_identity`, `cone_nonneg`, `AllSizes.lean`] *Supplied:* the real completion.
 10. **Memory is the test.** [Lean, earlier session: `recover_iff`, `Core.lean`]
+    - **With hidden memory, the test becomes a cover.** Memory fixed by the present world is a partition. Memory that may be hidden is a cover: sets of worlds that share an allowed answer, and that every move carries into each other. This is the cover law. [source: `3-studies/whole-picture-and-reviews/concord-29159/Cover.lean`; not rebuilt here]
 11. **What happens next needs a supplied criterion.** On the seven-port receiver, one continuing actuator needs 29 classes. There are 32 policies. A mod-4 phase advances on every legal move. [finite, one object: `Wiring.lean`, `Cycle.lean`]
 12. **Otherness is orthogonality, and gives the half law.** If A² = 1 and AB = −BA, then PQP = P/2. [all sizes: `half_law`, `AllSizes.lean`; finite: `Geometry.lean`]
 13. **Orthogonality is maximal entropy.** δ = 4p(1−p) = 1 − m². δ = 0 is forced; δ = 1 is a fair coin. [all sizes: `delta_eq`, `AllSizes.lean`]
@@ -40,6 +41,7 @@ Agent-written, 2026-12-24. This is the short form of the chain in `FRAMEWORK.md`
 
 19. **Symmetry is recovery.** Q is constant on R's fibres exactly when every permutation that preserves R also preserves Q. This holds on every type. [all sizes: `recover_iff_perm_invariant`, `AllSizes.lean`]
 20. **Composition is recovery of the future.** The crossing quotient has 6 states on the mixed triples, 5 with one crossing, and 10 on all triples. The sensor split is 56/6/2. These match the source. [finite, one object: `Reduce.lean`]
+    - **The count of futures does not see the sign bit; the hidden cover does.** Two cells have 60 pure word-states with the bit on or off. With it off, one hidden state can sit under 15 of them, and 16 hidden states are enough. With it on, it can sit under at most 5, so at least 12 are needed. [finite, possible or impossible answers only: `SignBitScan.py`] For more cells, the hidden memory grows as 2n bits with the bit off, and at least about n²/2 with it on. [cited: Karanjai, Wallman, Bartlett, arXiv:1802.07744]
 21. **Cost is the number of crossings that fire.** Two inputs: 8 functions cost 0 ANDs and 8 cost 1. Three inputs: 16 cost 0, 112 cost 1, 128 cost 2. [finite: `Reduce.lean`]
 
 ## 4. Dynamics and physics
@@ -49,8 +51,12 @@ Agent-written, 2026-12-24. This is the short form of the chain in `FRAMEWORK.md`
 24. **The group does not choose the word.** Turns by other actors do not commute. [finite: `Dynamics.lean`]
 25. **The turn is a quantum gate.** U = I + iH(a) acts on Pauli words as T_a. [finite, all two-qubit words: `Physics.lean`]
 26. **Otherness is anticommutation.** Under the trace rule, other tests give ½. [finite: `Physics.lean`]
+    - **26a. The sign is one global bit.** Take any trace that order could leave. Let it add up over products, vanish on a word with itself and on words silent to everything, and look the same after every turn. Then it is nothing, or it is exactly B. One trace anywhere forces the sign law everywhere. [all sizes: `sign_is_one_bit`, `SignBit.lean`]
+    - **26b. With the bit on, B alone says which menus of words are classical.** Set aside the words silent to the whole menu. A fixed table of answers exists exactly when silence is transitive on the rest. This is Kirby and Love's criterion (arXiv:1904.02260). [no table without transitivity, all sizes: `menu_has_no_table`, `SignBit.lean`; both directions finite, all 32,767 two-cell menus, of which 1,571 are classical: `SignBitScan.py`]
 27. **The light cone.** det(tI + xX + yY + zZ) = t² − x² − y² − z². [finite: `Physics.lean`]
-28. **The central sign.** The real lifts give the dihedral group, which has a preferred axis; the lifts by i give the quaternion group. With no preferred axis the quaternion case is forced (existing core: `noPreferred_forces_q8`); otherwise a shared sign reference decides. [finite: `Physics.lean`; existing core]
+28. **The central sign, for one cell.** The real lifts give the dihedral group, which has a preferred axis; the lifts by i give the quaternion group. With no preferred axis the quaternion case is forced (existing core: `noPreferred_forces_q8`); otherwise a shared sign reference decides. [finite: `Physics.lean`; existing core]
+    - **From two cells on, i is forced.** If the sign bit is on and every turn acts on the signed words, the centre holds an i with i² = −1. With only ±1 in the centre this is impossible. [all sizes: `i_is_forced`, `no_real_only`, `SignBit.lean`]
+    - On two cells "no preferred axis" selects nothing: all 16 central-sign choices pass it, and none of the 16 is kept by every turn. [finite: `SignBitScan.py`]
 
 ## 5. Language and identity
 
@@ -147,7 +153,7 @@ The core already proves these chain steps:
 It also settles three points, from two linear swaps (`DistinctionFrame`):
 - the signed lift is forced to anticommute (`arbitrary_lifts_anticommute`);
 - C4, the cone is derived (`constitutive_four_det`, `constitutive_primitives_emerge`);
-- with no preferred axis, the central sign of step 28 is forced to the quaternion case (`noPreferred_forces_q8`). **This corrects step 28.**
+- with no preferred axis, the central sign of one cell is forced to the quaternion case (`noPreferred_forces_q8`). **This corrects step 28.** It is a one-cell result; step 28 gives the condition for two cells and more.
 
 Its `no_equivariant_merge`, no symmetric merge commutes with both dualities, has the shape of the firing-gap obstruction (steps 46–48). [`checks/build_v6core.sh`, `checks/ExistingBridge.lean`]
 
@@ -165,13 +171,13 @@ The existing Analysis layer (v6 root, Mathlib v4.36.0, 259 files) also builds in
 - the first other pair;
 - the constant, where the comparison graph's parity fails (step 2);
 - whether anything fires: one global bit (step 45). Billy's decision 1 sets it: a step has happened (steps 51–54);
+- whether order leaves a trace: one global bit (step 26a). B alone does not set it. Spekkens' toy theory, in Pusey's 2011 notation, has the same labels, the same B and the same turns, and no sign (`related/PUSEY.md` §2.2). Obelisk's derivations set the bit from more than B: step 8 by comparing a reply with its own input, and `arbitrary_lifts_anticommute` by taking the distinctions as linear two-dimensional directions. With the bit on, no fixed answer table exists for two cells (the Mermin–Peres square, `checks/SignSquare.lean`);
 - a record that breaks the symmetry, without which there is only a uniform mixture (step 46);
 - one orientation bit per crossing, which no record of profiles supplies (step 47);
 - the criterion that selects among allowed actions (step 11). With Billy's decisions 3 and 4 (no priority; present state only) and decision 1, every positive comparison fires (steps 51–52, Lean, rechecked here);
 - the weights between the forced points (step 41);
 - the real completion (step 9);
-- the premise that turns labels into signed words (steps 8, 25–28). B alone does not force the sign. Spekkens' toy theory, in Pusey's 2011 notation, has the same labels, the same B and the same turns, and no sign (`related/PUSEY.md` §2.2). Obelisk's derivations get the sign from more than B: step 8 from comparing a reply with its own input, and `arbitrary_lifts_anticommute` from linear two-dimensional directions. With the sign, no fixed answer table exists for two cells (the Mermin–Peres square, `checks/SignSquare.lean`);
-- for physics: a complex scalar, the trace rule, a generator with a time, and a shared sign reference (step 28).
+- for physics: the trace rule, a generator with a time, and, for one cell, a shared sign reference (step 28). A complex scalar is supplied only for the light cone (step 27) and for continuous phases. For words of two cells or more, i follows from the sign bit once every turn acts on the signed words (step 28).
 
 Everything else is forced.
 
