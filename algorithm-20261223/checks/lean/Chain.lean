@@ -1211,6 +1211,51 @@ theorem cancel_pair [DecidableEq I] (hnd : l.Nodup) (cs : List (I → Bool)) (i 
   constructor
   · intro h c hc; have := h c hc; rw [e] at this; revert this; cases c i <;> cases c j <;> simp
   · intro h c hc; rw [e, h c hc]; cases c j <;> rfl
+/-- b = L r puts b in the span of the columns of L: (L r)_i = Σ_w r_w · col_w(i). -/
+theorem inspan_of_combination (col : I → I → Bool) (r : I → Bool) (b : I → Bool) :
+    ∀ ws : List I, (∀ i ∈ l, b i = xs ws (fun w => r w && col w i)) → InSpan l (ws.map col) b
+  | [], h => InSpan.nil b h
+  | w :: ws, h => by
+    by_cases hr : r w = true
+    · apply InSpan.take
+      apply inspan_of_combination col r _ ws
+      intro i hi
+      have e : xs (w :: ws) (fun w => r w && col w i) = xor (r w && col w i) (xs ws (fun w => r w && col w i)) := rfl
+      rw [h i hi, e, hr]; cases col w i <;> cases xs ws (fun w => r w && col w i) <;> rfl
+    · apply InSpan.skip
+      apply inspan_of_combination col r _ ws
+      intro i hi
+      have e : xs (w :: ws) (fun w => r w && col w i) = xor (r w && col w i) (xs ws (fun w => r w && col w i)) := rfl
+      rw [h i hi, e]; simp [hr]
+/-- The GF(2) Laplacian of the complete graph on the sites listed by l: 1 off the diagonal, n − 1 mod 2 on it. -/
+def completeCol [DecidableEq I] (w i : I) : Bool := if i = w then decide (l.length % 2 = 0) else true
+/-- The Complete Graph Theorem (two_histories/Synthesis.md): "When n is odd, Jb = 0 for every even boundary. Therefore
+    Lb = b, and the cut selected by the endpoints themselves hides the transfer." -/
+theorem complete_graph_odd [DecidableEq I] (hnd : l.Nodup) (hodd : l.length % 2 = 1) (u v : I) (hu : u ∈ l) (hv : v ∈ l) :
+    InSpan l (l.map (completeCol l)) (fun i => xor (decide (i = u)) (decide (i = v))) := by
+  apply inspan_of_combination l (completeCol l) (fun w => xor (decide (w = u)) (decide (w = v)))
+  intro i _
+  have e := dot_xor_left l (fun w => decide (w = u)) (fun w => decide (w = v)) (fun w => completeCol l w i)
+  unfold dot at e
+  rw [show (fun w => xor (decide (w = u)) (decide (w = v)) && completeCol l w i) =
+      (fun w => (xor (decide (w = u)) (decide (w = v)) && (fun w => completeCol l w i) w)) from rfl, e]
+  have e1 := dot_indicator l hnd u hu (fun w => completeCol l w i)
+  have e2 := dot_indicator l hnd v hv (fun w => completeCol l w i)
+  unfold dot at e1 e2
+  rw [e1, e2]
+  unfold completeCol
+  have hne : ¬ (l.length % 2 = 0) := by omega
+  by_cases h1 : i = u <;> by_cases h2 : i = v <;> simp [h1, h2, hne]
+/-- and "When n is even it reduces to J. With at least four vertices every endpoint pair must then change a closed
+    return." Here: any third site w gives the marking h = e_u + e_w with L h = 0 and h u ≠ h v. -/
+theorem complete_graph_even [DecidableEq I] (hnd : l.Nodup) (heven : l.length % 2 = 0) (u v w : I)
+    (hu : u ∈ l) (hv : v ∈ l) (hw : w ∈ l) (huv : u ≠ v) (hwu : w ≠ u) (hwv : w ≠ v) :
+    ¬ InSpan l (l.map (completeCol l)) (fun i => xor (decide (i = u)) (decide (i = v))) := by
+  rw [transfer_witness l hnd (completeCol l) u v hu hv]
+  refine ⟨fun i => xor (decide (i = u)) (decide (i = w)), fun x _ => ?_, ?_⟩
+  · rw [dot_xor_left, dot_indicator l hnd u hu, dot_indicator l hnd w hw]
+    unfold completeCol; simp [heven]
+  · simp [huv, hwu, hwv, Ne.symm huv, Ne.symm hwv, Ne.symm hwu]
 end Fredholm
 
 end ObeliskChain
@@ -1271,3 +1316,6 @@ end ObeliskChain
 #print axioms ObeliskChain.transfer_witness
 #print axioms ObeliskChain.cancel_complete
 #print axioms ObeliskChain.cancel_pair
+#print axioms ObeliskChain.inspan_of_combination
+#print axioms ObeliskChain.complete_graph_odd
+#print axioms ObeliskChain.complete_graph_even
