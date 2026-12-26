@@ -36,5 +36,10 @@ last=max(int(re.match(r'^\| (\d+) \|',l).group(1)) for l in chain_rows)
 d=re.sub(r"`Chain\.lean` proves \d+ theorems: the \d+ named in rows 1 to \d+ of the table below, and \d+ helper lemmas they use\.",
          f"`Chain.lean` proves {decl} theorems: the {len(named)} named in rows 1 to {last} of the table below, and {decl-len(named)} helper lemmas they use.",d)
 d=re.sub(r"The logs list the axioms of all \d+\.",f"The logs list the axioms of all {len(named)+other}.",d)
+deps=os.path.join(HERE,'lean','Deps.log')
+if os.path.exists(deps):
+    nd=int(open(deps,encoding='utf-8').readline().split()[0])
+    d=re.sub(r"There are \d+ theorems: the \d+ of `Chain\.lean` and the 7 axioms of the comparison structure",
+             f"There are {nd} theorems: the {nd-7} of `Chain.lean` and the 7 axioms of the comparison structure",d)
 open(DOC,'w',encoding='utf-8').write(d)
 print(f"quotes {st['quotes']}; Chain.lean {decl} theorems, {len(named)} named (rows 1 to {last}); {other} in the Lean 4.36 files")

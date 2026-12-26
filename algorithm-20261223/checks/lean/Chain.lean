@@ -1159,6 +1159,51 @@ theorem transfer_theorem {B : Type} (hs : ∀ a b, adj a b → adj b a) (root : 
   · intro ⟨r, hr⟩
     refine ⟨fun x y => xor (r x) (r y), fun a b => Bool.xor_comm _ _, hr, ?_⟩
     exact (cycle_parity hs _ (fun a b => Bool.xor_comm _ _) root conn).mpr ⟨r, fun _ _ _ => rfl⟩
+/-- Cycle parity for any graph, connected or not (the Parity Obstruction Theorem of
+    3-studies/otherness/minimality-from-otherness/README.md: "The requested raw equalities can hold exactly when every
+    closed walk has even parity."). Each component's base point is the same choice for all of its vertices. -/
+theorem walk_cast_sum (δ : V → V → Bool) {b : V} : ∀ (x y : V) (e : x = y) (q : Walk adj y b),
+    (e ▸ q : Walk adj x b).sum δ = q.sum δ := by
+  intro x y e q; subst e; rfl
+theorem cycle_parity_general (hs : ∀ a b, adj a b → adj b a) (δ : V → V → Bool) (hδ : ∀ a b, δ a b = δ b a) :
+    (∀ v (c : Walk adj v v), c.sum δ = false) ↔ ∃ r : V → Bool, ∀ a b, adj a b → δ a b = xor (r a) (r b) := by
+  constructor
+  · intro h
+    let base : V → V := fun v => @Classical.epsilon V ⟨v⟩ (fun w => Nonempty (Walk adj w v))
+    have hb : ∀ v, Nonempty (Walk adj (base v) v) := fun v =>
+      @Classical.epsilon_spec V (fun w => Nonempty (Walk adj w v)) ⟨v, ⟨Walk.nil v⟩⟩
+    have same : ∀ a b, adj a b → base a = base b := by
+      intro a b hab
+      have : (fun w => Nonempty (Walk adj w a)) = (fun w => Nonempty (Walk adj w b)) := by
+        funext w; apply propext
+        exact ⟨fun ⟨p⟩ => ⟨p.append (Walk.cons hab (Walk.nil b))⟩, fun ⟨p⟩ => ⟨p.append (Walk.cons (hs a b hab) (Walk.nil a))⟩⟩
+      show @Classical.epsilon V ⟨a⟩ _ = @Classical.epsilon V ⟨b⟩ _
+      rw [this]
+    refine ⟨fun v => (Classical.choice (hb v)).sum δ, fun a b hab => ?_⟩
+    let p := Classical.choice (hb a)
+    let q := Classical.choice (hb b)
+    let q' : Walk adj (base a) b := (same a b hab) ▸ q
+    have hc := h (base a) (p.append ((Walk.cons hab (Walk.nil b)).append (q'.reverse hs)))
+    rw [Walk.sum_append, Walk.sum_append, Walk.sum_reverse hs δ hδ, walk_cast_sum δ _ _ (same a b hab) q] at hc
+    simp only [Walk.sum, Bool.xor_false] at hc
+    show δ a b = xor (p.sum δ) (q.sum δ)
+    revert hc; cases p.sum δ <;> cases δ a b <;> cases q.sum δ <;> simp
+  · intro ⟨r, hr⟩ v c
+    rw [Walk.sum_cut δ r hr c]; simp
+/-- "The only remaining answer freedom is one common flip per component": two solutions differ by a constant along
+    every walk. And "A difference is forced precisely when a connecting path has that parity": along any walk from a to
+    b, r a + r b is the walk's sum. -/
+theorem parity_freedom (δ : V → V → Bool) (r r' : V → Bool) (hr : ∀ a b, adj a b → δ a b = xor (r a) (r b))
+    (hr' : ∀ a b, adj a b → δ a b = xor (r' a) (r' b)) :
+    ∀ {u w : V}, Walk adj u w → xor (r u) (r' u) = xor (r w) (r' w) := by
+  intro u w p
+  have h1 := Walk.sum_cut δ r hr p
+  have h2 := Walk.sum_cut δ r' hr' p
+  rw [h1] at h2
+  revert h2; cases r u <;> cases r w <;> cases r' u <;> cases r' w <;> simp
+theorem parity_forced (δ : V → V → Bool) (r : V → Bool) (hr : ∀ a b, adj a b → δ a b = xor (r a) (r b))
+    {a b : V} (p : Walk adj a b) : xor (r a) (r b) = p.sum δ :=
+  (Walk.sum_cut δ r hr p).symm
 end CycleParity
 
 /-! ## 20. The Moving Reference threshold (3-studies/memory-and-records/exchange-visibility/mutual-reference/Results.md,
@@ -2032,6 +2077,10 @@ end ObeliskChain
 #print axioms ObeliskChain.derive_with_one
 #print axioms ObeliskChain.cycle_parity
 #print axioms ObeliskChain.transfer_theorem
+#print axioms ObeliskChain.walk_cast_sum
+#print axioms ObeliskChain.cycle_parity_general
+#print axioms ObeliskChain.parity_freedom
+#print axioms ObeliskChain.parity_forced
 #print axioms ObeliskChain.hd_triangle
 #print axioms ObeliskChain.hd_midpoint
 #print axioms ObeliskChain.common_observation_iff
