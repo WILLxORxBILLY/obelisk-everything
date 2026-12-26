@@ -59,3 +59,26 @@ The one-anchor parity law is the simplest such case. Its admitted classes ("othe
 - The loop criterion is checked on these 2,045 laws, not proved in general.
 - Laws here depend only on reading classes and admit positive pairs only.
 - The start is one item per meaning.
+
+## The loop theorem, proved (Dec 26)
+
+Check: `../tools/loop_theorem_check.py` (log beside it).
+
+**Setting.**
+- A law L(u, v) that reads profiles only (decision 4). It may use any anchors, and may select silent pairs too.
+- The run is under reading I, from one item for every nonzero meaning.
+- Each round performs every selected ordered pair of distinct existing items not yet performed, and leaves a trace with profile T_u(v).
+
+**Arrows.** For profiles x and y, draw x → T_x(y) if L(x, y), and x → T_y(x) if L(y, x). These are the products that a new item at x can make with an item at y.
+
+**Theorem.** The process never stops exactly when the arrows, followed from the first round's products, reach a loop. Otherwise it stops by round 1 + (the longest arrow path from a first-round product).
+
+**Proof.**
+- **If a loop is reachable, the process never stops.** Every nonzero profile has an item from the start. So a new item at x pairs, in the next round, with the start item at every partner profile y. That pair was never performed, because the item is new. So it leaves a new item one arrow further on. Follow the path from a first-round product to the loop and round it for ever: some new item appears in every round.
+- **If no loop is reachable, the process stops.** Take any item made in round r ≥ 2. Its pair was not performed in round r − 1, so one of its parents is new in round r − 1: every older pair was already performed. Its profile is therefore one arrow from that parent's profile. By induction, every item made in round r sits at the end of an arrow path of r − 1 steps from a first-round product. With no reachable loop, such paths have a greatest length, so no items appear after round 1 + that length.
+
+**Checked:** on all 127 one-anchor laws (silent pairs included) and all 2,045 two-anchor class laws at N = 16. For each, "never stops" matches "loop reachable", and the stopping round is within the bound.
+
+**What it says (my reading).** Under decision 4 and reading I, whether a formulation ever ends is a question about one finite graph: from what it first produces, can it come back? The class-level rule in the previous section is that graph seen through the anchors' reading classes. The one-anchor parity stop is the case where the first products have no arrows at all.
+
+**Limits.** The full start is used in the first half of the proof (every partner profile has an item). From other starts the same argument needs the partner items to exist, which the start's positive closure decides.
