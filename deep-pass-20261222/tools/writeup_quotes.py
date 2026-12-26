@@ -363,6 +363,9 @@ Q=[
 (356, 'recovery', 'None of the open gaps has an archive match.', '"open_with_archive": 0', '5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!14-sprint30j/COUNTS.json', '2026-12-22 (recovery sprint 30j)'),
 (357, 'recovery', 'Clipped gaps need another source.', 'horizontal clipping; separate archive or alternate viewport preferred', '5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!14-sprint30j/NEXT-TARGETS.csv', '2026-12-22 (recovery sprint 30j)'),
 (358, 'recovery', 'Where Codex keeps a session.', '.codex/sessions/2026/12/11/rollout-2026-12-11T18-45-34', '3-studies/obl-language/rust-lean-review-01a288cc/dec13-18/README.md', 'date unknown (in 3-studies)'),
+(359, 'items', 'A derived profile is present but not enlisted.', 'This derived ninth profile is already algebraically present in the first eight-dimensional space.', 'drive:CROSSINGS-CONTINUITY-AND-ADMISSION.md', '2026-12-23 (Drive)'),
+(360, 'items', 'A supplied roster is not enlistment.', 'A roster supplied by the compiler is not a derivation of enlistment.', 'drive:CROSSINGS-CONTINUITY-AND-ADMISSION.md', '2026-12-23 (Drive)'),
+(361, 'items', '.obl rejects the idle line p = q.', 'rejects 1-end idle collapse `p == q`', '1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md', 'date unknown'),
 ]
 ws=lambda t: re.sub(r'\s+',' ',t).strip()
 out=open('deep-pass-20261222/claims/WRITE-UP.jsonl','w')

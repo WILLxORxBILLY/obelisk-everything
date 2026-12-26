@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 62, 2026-12-26. **Start with `STATE.md`**: the short, current map of decisions, results, withdrawals and open items, and how to rerun every check. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 63, 2026-12-26. **Start with `STATE.md`**: the short, current map of decisions, results, withdrawals and open items, and how to rerun every check. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
 0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28, 02:52 and 03:49 UTC and ten more from 18:19 to 21:15 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 21, 00:40 to about 13:49 UTC (9:40 PM to 10:49 AM phone time). They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
@@ -271,6 +271,8 @@ A formulation can add a priority. The simplest is a law that still reads profile
 Billy: "Literally follow the math and logic and geometry of obelisk and do so forcibly using obelisk algorithm". The .obl words `covers` and `force` were implemented as the dictionary defines them. The pass's results were run through them over 15 cases at rank 4 (five starts, the bare law and two priorities), with the record being what the four decisions fix (`tools/obelisk_on_itself.py`). On the bare record, "a step happens" and "no last step" are ForcedTrue, while "every meaning reached" and "equal weight" are Free. With a priority, all four are Free. Within the bare record, `covers` shows that reach is Determined by one extra bit (the start holds every meaning), and equal weight by a different bit (the start is one item per member of a closed family); each bit alone gives a least collision for the other question. My reading: run on itself, the algorithm says the frame forces the step and its continuation, and leaves exactly one thing unrecorded, the starting collection, which fixes reach and weights. Details: `open-questions/OBELISK-ON-ITSELF.md`.
 
 **If constructed terms are items, every reading becomes fair.** D1, D3 and F8 together with reading I would make every constructed term an item (my reading, not adopted). Then, weighing all terms of n leaves from the start equally, a probe's reading is the parity of its leaves' readings, so its share is exactly (1 − (1 − 2r)^n)/2, with r the share of the start it reads as 1. That is the piling-up rule for XOR (checked exactly, `tools/construction_check.py`). From any start that spans a nondegenerate space the share tends to exactly 1/2; from the minimal start it is 1/2 at every n. Zero is constructible and takes its share. So under this reading single readings are fair whatever the start: the grammar's own operation makes them fair.
+
+**But constructed terms are not items.** Billy: "Idk, search deeply and follow the obelisk math and logic and theory". The force judgment over two readings (`tools/constructed_items_check.py`) shows the following. Under the adopted decisions, zero is never an item (ForcedFalse), because comparison is alternating. Under "every constructed term is an item", zero always is one, and no performed trace is new (ForcedFalse), against decision 2. .obl's `line` "rejects 1-end idle collapse `p == q`" (Q361). The Dec 23 Drive synthesis: "This derived ninth profile is already algebraically present in the first eight-dimensional space." (Q359), "A derived profile is not self-admitting" (Q322), "A roster supplied by the compiler is not a derivation of enlistment." (Q360). My reading: a constructed term is present as a meaning but becomes an item only by being performed. So the piling-up result is a fact about the meaning space, not a weight on items, and the weights still depend on the start.
 
 ## The "supplied" items, searched (Dec 24)
 
@@ -652,6 +654,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
+
+**Version 63.** Constructed terms are not items: that reading contradicts decision 2 and the .obl no-idle rule, and the Dec 23 synthesis says a derived profile is present but not self-admitting (Q359 to Q361). Narrows version 62 to the meaning space.
 
 **Version 62.** Adds: if constructed terms are items, every reading tends to exactly 1/2 from any spanning start (the piling-up rule). Corrects a mislabeled start in version 61; its verdicts are unchanged.
 
@@ -1339,6 +1343,9 @@ The full quotes are in `claims/WRITE-UP.jsonl`. Files that start with `drive:` a
 | Q356 | 2026-12-22 (recovery sprint 30j) | `5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!14-sprint30j/COUNTS.json` | 7 |
 | Q357 | 2026-12-22 (recovery sprint 30j) | `5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!14-sprint30j/NEXT-TARGETS.csv` | 184 |
 | Q358 | date unknown (in 3-studies) | `3-studies/obl-language/rust-lean-review-01a288cc/dec13-18/README.md` | 62 |
+| Q359 | 2026-12-23 (Drive) | `drive:CROSSINGS-CONTINUITY-AND-ADMISSION.md` | 46 |
+| Q360 | 2026-12-23 (Drive) | `drive:CROSSINGS-CONTINUITY-AND-ADMISSION.md` | 48 |
+| Q361 | date unknown | `1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md` | 115 |
 
 ### Findings used above
 

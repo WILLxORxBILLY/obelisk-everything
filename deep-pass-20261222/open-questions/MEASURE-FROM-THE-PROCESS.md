@@ -165,3 +165,26 @@ Check: `../tools/construction_check.py` (log beside it), exact fractions.
 It is the grammar's own operation, `other` = XOR, that makes readings fair. Whether constructed terms count as items is not decided. It is a fifth reading, beside Billy's four decisions.
 
 **Limits.** Equal weight on terms of one size is a choice of counting. Single readings only. The reading "constructed terms are items" is not adopted.
+
+## Are constructed terms items? The theory says no (Dec 26)
+
+Billy, on whether to adopt "constructed terms are items": "Idk, search deeply and follow the obelisk math and logic and theory". Check: `../tools/constructed_items_check.py` (log beside it). It runs the .obl force judgment over two readings and four starts at rank 4:
+- reading A: the items are the start plus the performed traces (decisions 1 to 4);
+- reading C: every term built with `other` is an item.
+
+| Question | Reading A | Reading C |
+|---|---|---|
+| the zero meaning is an item | ForcedFalse | ForcedTrue |
+| every performed trace is a new item (decision 2) | ForcedTrue | ForcedFalse |
+
+**Why.**
+- Under A, zero never appears. Comparison is alternating (F7), so no pair u, u is positive. A positive pair has u ≠ v, so its trace u + v is never zero.
+- Under C, every trace that can be performed is already in U, because it is a term built with `other`. So no performance makes a new item, against decision 2 ("a performed trace is a new item"). Under C, zero is always an item, since `[p,p]` is constructible (F6).
+
+**What the material says.**
+- .obl's `line` "rejects 1-end idle collapse `p == q`" (Q361). The idle self-pair is no state.
+- The newest Drive synthesis (Dec 23) says of a derived profile: "This derived ninth profile is already algebraically present in the first eight-dimensional space." (Q359) "A derived profile is not self-admitting" (Q322). "A roster supplied by the compiler is not a derivation of enlistment." (Q360).
+
+**So (my reading).** The math and the material agree. A constructed term is *present*, as a meaning in the comparison space, but it is not an *item*: it does not take part until it is performed. Reading C contradicts decision 2 and .obl's no-idle rule. So it should not be adopted.
+
+**What this does to the previous section.** The piling-up result still holds, but as a fact about the meaning space: counting the constructible terms, every reading tends to 1/2. It is not a weight on items. Under the adopted decisions, items come only from the start and from performances. So the weights are still the process's, and they still depend on the start, as `OBELISK-ON-ITSELF.md` found. The open question stays the start.
