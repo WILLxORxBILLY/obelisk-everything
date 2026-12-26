@@ -33,10 +33,10 @@ Setup downloads Lean, Mathlib's prebuilt cache (about 5 GB) and Rust crates. It 
 ## Main results
 
 - Every dimension reduces to one comparison B and its one recovery test.
-- **What is supplied, and only this:** the first other pair; the constant, where parity fails; whether anything fires; a symmetry-breaking record; one orientation bit per crossing; the selection criterion; the weights between the forced points; the real completion; and, for physics, the trace rule, a generator with a time, and either a shared sign reference or the condition that no axis is preferred.
+- **What is supplied, and only this:** the first other pair; the constant, where parity fails; whether anything fires; whether order leaves a trace (one bit, step 26a); a symmetry-breaking record; one orientation bit per crossing; the selection criterion; the weights between the forced points; the real completion; and, for physics, the trace rule, a generator with a time, a complex scalar for the light cone and continuous phases only, and, for one cell, either a shared sign reference or the condition that no axis is preferred.
 - **The firing gap is a genuine primitive.** No law built from the comparison alone can choose what fires (proved for every size). In `.obl` it is the program text itself.
 - The core of the chain is proved about the `.obl` kernel dictionary's own definitions, for every size.
-- **The existing Obelisk core builds in full** under its own toolchain (v6 `core/`, Lean 4.36.0: 1,914 jobs, 7,464 guarded declarations, no `sorry`). The chain's objects are proved equal to its objects, and it already proves many chain steps (`checks/ExistingBridge.lean`). It also corrects step 28: with no preferred axis, the quaternion sign is forced.
+- **The existing Obelisk core builds in full** under its own toolchain (v6 `core/`, Lean 4.36.0: 1,914 jobs, 7,464 guarded declarations, no `sorry`). The chain's objects are proved equal to its objects, and it already proves many chain steps (`checks/ExistingBridge.lean`). It also corrects step 28: with no preferred axis, the quaternion sign of one cell is forced. From two cells on, i is forced instead, once every turn acts on the signed words (`checks/SignBit.lean`).
 
 ## Related work
 

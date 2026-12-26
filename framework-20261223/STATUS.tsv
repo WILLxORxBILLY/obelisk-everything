@@ -26,7 +26,7 @@ step	claim	check	kind	in_obl
 25	Turn = Clifford gate	Physics.lean	finite	outside
 26	Otherness = anticommutation; trace rule gives 1/2	Physics.lean; OblBridge.lean (sign_antisymmetry); chain-obl/08	all sizes (signs) + finite	signs yes
 27	Light cone det = t^2-x^2-y^2-z^2	Physics.lean	finite	outside
-28	Central sign: free with a preferred axis, quaternion forced without one	Physics.lean; existing core noPreferred_forces_q8; chain-obl/08	finite	yes
+28	Central sign of one cell: free with a preferred axis, quaternion forced without one (two cells and more: 28b)	Physics.lean; existing core noPreferred_forces_q8; chain-obl/08	finite	yes
 29	Grammar complete up to the constant	LangId.lean; chain-obl/21	finite	partly
 30	Meaning = derivation (F17)	AllSizes2.lean (meaning_is_derivation); ForceDictionary deriveFormula_sound_complete; chain-obl/10_30	all sizes (in .obl dictionary)	yes
 31	Identity = recovery of the name	LangId.lean; chain-obl/31	finite	yes
@@ -59,3 +59,7 @@ palomar	Four Palomar outside-problem packages build	checks/build_palomar.py	18 o
 49k	Candidates table and F-policy selection (48 good policies; only F reaches both minima)	checks/PolicyCert.lean	kernel theorems by certificate, importing WiringCert; propext only	n/a
 20k	Sensor count: 56 sensors need 6 states, 6 need 3, 2 need 1	checks/SensorCert.lean	kernel theorem by certificate (stable partitions + separating words; lemma coarsest)	n/a
 turok	Obelisk's two exchanges = Boyle–Turok mirror and duality (radiation + vacuum + curvature)	checks/TurokBridge.lean	Lean 4.36 + Mathlib against the v6 core; standard axioms	n/a
+26a	The sign is one global bit: a turn-invariant order-trace is nothing or B	checks/SignBit.lean (sign_is_one_bit); checks/SignBitScan.py	all sizes + finite (1 to 3 cells)	n/a
+26b	Menu rule: a fixed answer table exists iff silence is transitive off the all-silent words	checks/SignBit.lean (menu_has_no_table); checks/SignBitScan.py	no-table direction all sizes; both directions finite (all two-cell menus)	n/a
+28b	From two cells on, if every turn acts on signed words, the centre holds i with i^2 = -1	checks/SignBit.lean (i_is_forced, no_real_only); checks/SignBitScan.py	all sizes, no axioms + finite	n/a
+20c	Hidden cover: one hidden state under at most 5 of 60 signed two-cell states, against 15 without the sign	checks/SignBitScan.py	finite (possible/impossible answers only)	n/a
