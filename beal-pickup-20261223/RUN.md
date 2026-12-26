@@ -66,3 +66,7 @@ minute; saved: `lean/check.log`, which also holds the rerun of
 ## Quotes
 
 `python3 check_drive_quotes.py` (saved: `check_drive_quotes.out`).
+
+`bash lean/build_kernel.sh SCRATCH_DIR` rebuilds the register kernel (`Fundamental.lean` and its
+import `Obelisk/Recovery.lean`), reruns it, and checks `lean/Distinction.lean` against it (saved:
+`lean/kernel_check.log`).

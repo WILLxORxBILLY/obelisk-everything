@@ -1556,6 +1556,32 @@ one allows a stop that still meets F2 read as witnessed.
 Both theorems check with Lean 4.37.1 (`history_stops`: `propext` only; `priority_stops`:
 `propext`, `Classical.choice`).
 
+### 14q. "A step adds a distinction", on the register kernel's own terms (`lean/Distinction.lean`)
+
+Section 10's claims 2 and 3 are now proved in Lean. They build directly on the register kernel,
+`fundamental-9d56c052/lean/Fundamental.lean`, using its `Term`, `pair`, `turn` and `Same` and
+its theorems `pair_turn`, `pair_sym`, `pair_diag` and `same_iff_all`.
+
+The kernel itself was first rebuilt and rerun here (`lean/build_kernel.sh`, log
+`lean/kernel_check.log`):
+- all 24 of its theorems check;
+- four now also list `Classical.choice` (`four_profiles_emerge`, `neutral_has_no_item_rep`,
+  `both_has_no_item_rep`, `turn_order_matters`). Their saved log is from Lean 4.36.0, and on
+  4.37.1 `decide` brings in that axiom. The proofs are unchanged.
+
+**The theorems** (only `propext`, like `Boundary.rigidity`):
+- **`old_value_reads_coefficient`:** the turned target, read by its own former value, gives the
+  turn's coefficient B(y, x). Before the turn that reading is 0 (self-silence). So a turn
+  changes x exactly when x's old value reads it as 1.
+- **`unmoved_iff_silent`:** no turn moves x, as a profile, exactly when x is silent to every
+  item. That set is the radical: what no comparison tells from neither, the boundary of
+  reducibility for the comparison response.
+- **`actor_still_positive`:** after a changing step the actor still compares positively with the
+  new target. So a changing step is always available again.
+
+Claim 1 of section 10 (a step that changes nothing is no F22 step) is F22's definition. So
+section 10 is now machine-checked, on the register's own kernel.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?

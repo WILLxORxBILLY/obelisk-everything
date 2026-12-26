@@ -121,7 +121,7 @@ What these show beyond the earlier Python checks:
 
 - Sections 10 and 11 now have native programs, and their premises are named in the register:
   - F22, self-silence and the identity of indiscernibles (F2, F8) for "a step adds a
-    distinction" (section 10);
+    distinction" (section 10; claims 2 and 3 in Lean on the register kernel, 14q);
   - F2 read as witnessed, invariants 13 and 14 (reading I), F13, and no priority in the bare
     frame (11b) for continuation, proved in Lean for every carrier (14j) given P1 and P2
     (14m); P1 adopted by Billy on 2026-12-26 (14o), so no last step holds in the bare frame;
