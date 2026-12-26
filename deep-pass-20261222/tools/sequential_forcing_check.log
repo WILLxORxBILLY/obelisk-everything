@@ -1,6 +1,8 @@
-produce  forced steps before symmetry defeats choice, over 202 starts: {0: 136, 1: 14, 8: 52}
-          e.g. 0 forced: start [(0, 1), (0, 2)] (then 2 viable acts, 0 fixed by every symmetry)
-          e.g. 1 forced: start [(0, 1)] (then 3 viable acts, 0 fixed by every symmetry)
-          e.g. 8 forced: start [(0, 1), (0, 3), (1, 2)] (then None viable acts, None fixed by every symmetry)
+produce  forced steps before symmetry defeats choice, over 202 starts: {0: 136, 1: 14, 'never stops (30 checked)': 52}
+          e.g. 0: start [(0, 1), (0, 2)] (then 2 viable acts, 0 fixed by every symmetry)
+          e.g. 1: start [(0, 1)] (then 3 viable acts, 0 fixed by every symmetry)
+          e.g. never stops (30 checked): start [(0, 1), (0, 3), (1, 2)]
+          of the 52 that never stop, 52 settle within one step into repeating one and the same act, adding only copies of one meaning
 turn     forced steps before symmetry defeats choice, over 202 starts: {0: 202}
-          e.g. 0 forced: start [(0, 1)] (then 2 viable acts, 0 fixed by every symmetry)
+          e.g. 0: start [(0, 1)] (then 2 viable acts, 0 fixed by every symmetry)
+PASS with ordered single acts and choice only by symmetry: a directed turn is never forced; produce is forced from a minority of starts, and where it never stops it settles within one step into repeating one act for ever, adding no new meaning

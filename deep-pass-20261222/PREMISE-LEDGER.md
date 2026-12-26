@@ -104,3 +104,12 @@ The Born rule, qubits, the Casimir, the Killing form, free fermions, thermalizat
 - **The other branch calls the continuation question "settled"** (NEW-RESULTS 14o). That depends on decision 3 as standing and on applying rewriting theorems to an adding process (audit F-01); neither holds as stated.
 
 **What stands after all corrections (my reading).** Resting on the register alone: the algebra, meaning the meaning space and comparison, the turn's laws, the crossing, preservation and force, positive closure and the families as sets of meanings, and the operator lens as a proof tool. Resting on Billy's decisions 1, 2 and 4: the readings of F2, of traces and of selection. Everything about a running process, including a step happening repeatedly, "no last step", rounds, the loop theorem and all weights, rests in addition on session-built premises: an execution law and selection the register leaves open, rounds, P2, the stretched Blueprint line, and the counting choices S2 to S5.
+
+## With the register's own traces (`open-questions/SEQUENTIAL-TRACES.md`)
+
+With ordered single acts (F20), decisions 1, 2 and 4, premise P2, and the Blueprint's rule for choice under symmetry (read as: forced exactly when one viable act alone is fixed by every symmetry), over all 202 starting tables up to 6 items:
+- a directed turn is never forced;
+- produce forces nothing from 136 starts and exactly one step from 14 (F2's minimal pair among them);
+- from the other 52, produce settles within one step into repeating one act for ever.
+
+No start forces more than two new meanings. So the endless, growing process rests on the session-built rounds or on a priority. It does not rest on the register's traces.

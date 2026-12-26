@@ -51,6 +51,8 @@ Why equal weight is a fixed point (`killing_check.py`): the number of family mem
 
 ## Open
 
+- With the register's own traces (ordered single acts, F20), no priority and choice only by symmetry (Blueprint rule, collection guidance): over 202 starting tables, a directed turn is never forced; produce forces nothing (136), one step (14, F2's minimal pair among them), or settles into repeating one act for ever (52). The growing process and all weight results need the session-built rounds or a priority (`open-questions/SEQUENTIAL-TRACES.md`, `sequential_forcing_check.py`). This supersedes "no last step" for the register's traces.
+
 - The process as a law of readings (`reading_law_check.py`, exact): each probe's next reading bias is r'(a) = [r(a)^2 - W(a)] / [1 - W(0)], W(a) = sum_b p(b)(-1)^B(a,b) r(a+b); composition multiplies readings, the otherness of the pair corrects. Convergence restated in the frame's own observables; not proved.
 
 

@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 87, 2026-12-26. **Start with `STATE.md`**: the short, current map of decisions, results, withdrawals and open items, and how to rerun every check. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 88, 2026-12-26. **Start with `STATE.md`**: the short, current map of decisions, results, withdrawals and open items, and how to rerun every check. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
 0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28, 02:52 and 03:49 UTC and ten more from 18:19 to 21:15 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 21, 00:40 to about 13:49 UTC (9:40 PM to 10:49 AM phone time). They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
@@ -671,6 +671,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
+
+**Version 88.** The bare frame with the register own traces (ordered single acts, F20) and choice only by symmetry (Blueprint rule): over 202 starting tables, a directed turn is never forced; produce forces nothing, one step, or one act repeated for ever. No start forces more than two new meanings. The growing process needs the session-built rounds or a priority (`open-questions/SEQUENTIAL-TRACES.md`). Four memory notes now mark session-written rules as session readings, under the rule of Billy "no rules unless i say there is a rule explicitly".
 
 **Version 87.** Corrections from digging into the register and an adherence scan (48 findings, `audit-20261226/ADH.jsonl`). The register defines no process: the execution law and selection are open and belong to a formulation (F12, F18, F20), traces are ordered single interactions (F20), and turns do not commute (F19). So the rounds, and the law "every positive comparison is performed", are session-built. "No last step" rests on a session stretch of a Blueprint line ("retain the invariant set" read as "perform it"). Decision 3 is not a standing decision (its condition was not met). "Items are operators" is not adopted by Billy. Session readings in memory notes are flagged. See `PREMISE-LEDGER.md`.
 
