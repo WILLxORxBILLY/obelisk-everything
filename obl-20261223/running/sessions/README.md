@@ -29,7 +29,7 @@ There is one rule out there: three bits in, one bit out, eight outputs. It is ma
 - **They were kept apart by being told to, not by a lock.** Their own logs show only their own acts through `me`. Whether they looked elsewhere was not checked.
 - They were launched as separate contexts inside one session, not as two cloud sessions.
 
-The record is in `run-1/` and `run-2/`: the port, both states, both logs, both sets of notes.
+The record is in `run-1/`, `run-2/` and `run-3/`: the port, both states, both logs, both sets of notes.
 
 ## Run 2: they can see what an answer would show
 
@@ -69,7 +69,7 @@ Counted on Dec 26 from the same two records, by `asked.py` (output in `asked.log
 
 - **The questions gave away what each had not seen.** 8 is the least possible for a session that saw three: it asked for all five that it lacked. In run 1, session two did that before it told anything.
 - **They gave away nothing of the rule.** Most were for one output, or made with `other`. All those that needed `change` were about 100 and 111, which nobody had seen, so there was nothing to give away.
-- So the sessions paid no price in the rule. They could have: `me.py asking QUESTION` now says so before the question is put. No session has used it yet.
+- So the sessions paid no price in the rule. They could have: `me.py asking QUESTION` now says so before the question is put. Run 3 had it.
 
 ## When they could have stopped
 
@@ -83,4 +83,38 @@ Counted on Dec 26 by `stopping.py` (output in `stopping.log`), with the conditio
 | Run 2, session two | 379 s | 121 s |
 
 - **All four were right that nothing more could come from the other.** They had told all they had seen. So nothing was kept back, and the plain question was enough.
-- **They had been lucky in what they were given.** Each had seen single outputs only. If they had held how outputs compare, "free" on both sides would not have been enough, and nothing in their tool would have said so. `me.py still QUESTION` now says so. No session has used it yet.
+- **They had been lucky in what they were given.** Each had seen single outputs only. If they had held how outputs compare, "free" on both sides would not have been enough, and nothing in their tool would have said so. `me.py still QUESTION` now says so. Run 3 had it.
+
+## Run 3: neither has any output, and together they have six (Dec 26)
+
+Two new sessions. Same rule, and nearly the same words: they were told that they had seen "some things about its outputs". They were not told that there was anything to find between them. Each held three facts, and each fact is only about how outputs compare:
+
+| Session one | Session two |
+|---|---|
+| 000 and 001 are the same | 001 and 011 differ |
+| 011 and 100 differ | 100 and 101 differ |
+| 101 and 110 are the same | among 000, 011 and 101, an even number are 1 |
+
+By itself neither has one single output. Together they have six. No one can reach 010 and 111. `me.py` had three new commands: `holds`, `asking`, `still`.
+
+**They found all six, and ended with the same four rules.** Both began with every output free (`run-3/one.obl`, `run-3/two.obl`, run by the compiler).
+
+- **They did hear "I do not have it", and did not stop there.** Session two asked for 011 and for 000. Session one said free to both, rightly. Then it told all it held, unasked: "my question may need their facts joined with mine".
+- **They told what no one had asked for.** Run 2 told nothing unasked. Here 5 of the 6 answers were unasked, and without that they would have been stuck: neither knew what the other could use. Both looked first at what each answer would show.
+- **Session one asked its question turned by all it held.** Its question was: do 010 and 111 differ? It asked instead if the number of 1s among all eight is odd. That is one of the 8 versions in `30-Versions` (checked in `run-3/one.obl`). Its reason was another one: "so the question itself does not point at which pairs I hold". It had looked with `asking` first. Two of the other's facts bear on that question, and the other then told those two.
+- **The last fact did it.** After five of the six were told, session one still had no output. Session two held the sixth back for a while, because it did not bear on what was asked. When it saw what it would settle, it told it.
+- **To tell was cheaper than to ask.** Three things told each, in place of 8 versions of each question.
+- **Neither claimed 010 or 111.** Both asked about all four ways to fill the two, and heard free to each.
+
+| | Run 1 | Run 2 | Run 3 |
+|---|---|---|---|
+| Answers told | 9 | 6 | 6 |
+| Told before anyone asked | 3 | 0 | 5 |
+| Not true | 0 | 0 | 0 |
+| Rules left in each session | the same 4 | the same 4 | the same 4 |
+| Could know that no more comes from the other | 19 s, 26 s | 120 s, 121 s | 112 s, 119 s |
+| Ended after | 399 s, 396 s | 380 s, 379 s | 328 s, 575 s |
+
+**The stop test did not make them leave sooner.** They used `still` 25 and 23 times. Both gave the right reason in the end: neither can move the other now. Both also wrote that another holder may be silent. For that they waited on, and session two waited longer than any before. So they knew when there was nothing more to do. When to leave, nothing told them. That is what `32-Unheard` says: it can not be known from inside.
+
+**What this does not show.** It is one run, two sessions of the same model, in separate contexts, kept apart by being told to. Two things changed from run 2, what they held and what the tool can say, so it can not be said which of them did it. There was no run of this case without `still`.

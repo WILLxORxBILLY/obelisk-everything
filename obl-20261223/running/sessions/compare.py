@@ -20,5 +20,5 @@ for d in sorted(glob.glob(H+'/run-*')):
         nothing=len({v[m] for m in left})==1; n['add_nothing']+=nothing
         if not nothing and not any(len({v[m]^q[m] for m in left})==1 for q in asked): n['not_asked']+=1; un.append(x['of'])
         left={m for m in left if v[m]==x['is']}
-    use={w:sum(' shows ' in l for l in open(f'{d}/{w}.log')) for w in('one','two')}
+    use={w:sum(l.split()[1:2]==['shows'] for l in open(f'{d}/{w}.log')) for w in('one','two')}
     print(os.path.basename(d),n,'| told before anyone asked:',', '.join(un) or 'none','| questions',len(asked),'| "free"',free,'| rules left to a reader of the port',len(left),'| looked at what an answer shows',use)

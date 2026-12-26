@@ -6,6 +6,7 @@
 The reader knows who put what, and starts with every rule (256) and every set of outputs that the asker may have seen (256).
 A question, and a "free", say: this is free for me. If it is free with more, it is free with less, so it is free with what
 was seen at launch. That is the only thing used here.
+Runs 1 and 2 only: there each had seen single outputs. In run 3 they had seen how outputs compare, and this count does not fit that.
 """
 import glob,itertools,json,os,re
 H=os.path.dirname(os.path.abspath(__file__)); K=[format(i,'03b') for i in range(8)]
@@ -21,7 +22,7 @@ def free(v):
 flat=lambda v:all(v[a]^v[b]^v[a^b]^v[0]==0 for a in range(256) for b in range(256))
 memo={}
 SEEN={'one':['000','001','011'],'two':['101','110','010']}
-for d in sorted(glob.glob(H+'/run-*')):
+for d in sorted(glob.glob(H+'/run-[12]')):
     P=[json.loads(l) for l in open(d+'/port.jsonl')]; puts={w:[l.split(' ',2)[1:] for l in open(f'{d}/{w}.log') if l.split(' ',2)[1] in('ask','tell','free')] for w in SEEN}
     # who put what: the only way to deal the port's order into the two logs' orders
     def deal(i,a,b):

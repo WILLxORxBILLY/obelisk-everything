@@ -60,7 +60,7 @@ There is no clock. Permission is not a word of the language. Obligation was with
 
 ## Open, in order
 
-1. **Real sessions with the whole of this.** `me.py` can now say what an answer shows (`shows`), what a question shows (`asking`), and if more can come (`still`). No session has had `asking` or `still`. The hard test: give two sessions things so that each says "free" and together they have it. Will they find it, or stop too soon? It needs Billy's yes, because it launches sessions.
+1. **More than two real sessions.** Three pairs have run (`running/sessions/`). In run 3 neither had any output, together they had six, and they found all six. Next: three sessions, where the one in the middle has to pass on what it does not need itself (`25-Three`, `29-Split`). It needs Billy's yes, because it launches sessions. Also open: when to leave. A side can know that there is nothing more to do. Nothing tells it to go.
 2. A reason in .obl for amounts. Without it, links, the sphere and frames stay outside.
 3. The real `obelisk-core`. `obl/obelisk-core-stand-in` takes its place. The original is probably on the Mac mini, which was to be offline for about 10 days from Dec 22. When it is back, put it in and run `check.py`.
 
