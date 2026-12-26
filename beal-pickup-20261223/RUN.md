@@ -70,3 +70,6 @@ minute; saved: `lean/check.log`, which also holds the rerun of
 `bash lean/build_kernel.sh SCRATCH_DIR` rebuilds the register kernel (`Fundamental.lean` and its
 import `Obelisk/Recovery.lean`), reruns it, and checks `lean/Distinction.lean` against it (saved:
 `lean/kernel_check.log`).
+
+`bash lean/build_traceturn.sh SCRATCH_DIR` builds `UpdateForm` and `PairLaw` as modules and checks
+`lean/TraceTurn.lean` against them (saved: `lean/traceturn_check.log`).

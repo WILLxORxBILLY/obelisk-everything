@@ -14,6 +14,7 @@ with supplements in `05-`, `08-`, `09-`, `10-sprint30*` of the same zip and `11-
 - `turn_from_grammar.py`: the turn as the one law the closed grammar allows (section 14e).
 - `turn_derived.py`: F18 derived from no new witness, kept comparisons and symmetry (section 14a).
 - `b05_invariant_set.py`: B05 without a measure (section 13).
+- `lean/TraceTurn.lean`, `lean/build_traceturn.sh`, `lean/traceturn_check.log`: the trace's profile derived from the turn theorems (section 14v).
 - `lean/Necessity.lean`: section 8's necessity in every carrier (14r), the fourth participant (14s), existence in every nondegenerate carrier (14t).
 - `existence_search.py`: which starts and readings make the quarter turn (section 14s).
 - `lean/Distinction.lean`, `lean/build_kernel.sh`, `lean/kernel_check.log`: section 10 in Lean on the register kernel, and a rerun of that kernel (section 14q).

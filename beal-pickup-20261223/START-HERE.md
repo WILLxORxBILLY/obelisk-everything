@@ -37,8 +37,8 @@ then went down to the primitives of the theory. Three files carry the content:
   - neither stays neither (F6).
   Kept comparisons then follow. Proved for every carrier in Lean given the two-leaf update form
   (14h, 14i; the form is checked to N = 64, 14f, 14u), agreeing with three earlier proofs in the
-  register. Under reading I the process adds the turned target as a new item; that this is the
-  turn the theorems classify is a reading (deep-pass F-01, 14u).
+  register. Under reading I the process adds the turned target as a new item; the rule that
+  produces it is proved to be the turn under stated conditions (14v), closing deep-pass F-01.
 - **What is performed is every positive comparison** (11b): decision 1, with P1 and P2; proved
   in Lean for pair-anchored, profile-reading laws (14i, 14m).
 - **The turn and "perform every positive comparison" are one law** (14e).

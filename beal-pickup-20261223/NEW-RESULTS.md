@@ -1728,6 +1728,8 @@ claimed more than the Lean proves, it is corrected in place. The corrections:
    about one map that rewrites every target. Under reading I the process adds trace items
    instead, and `no_last_step` assumes the trace's profile (`htrace`) rather than deriving it
    from the turn theorems. Applying the rewriting theorems to the adding process is a reading.
+   (Closed in 14v: the rule that produces traces is shown to be the turn under stated
+   conditions, and the continuation theorems are re-proved from it.)
 3. **The fourth participant.** Lean proves `span_never`: the start and the reading are not
    both in the actors' span. The claim "every working reading has a pattern no combination
    gives" holds only with the start an actor (Python). With the start free it is false
@@ -1741,7 +1743,8 @@ claimed more than the Lean proves, it is corrected in place. The corrections:
    law could make an endless chain of null self-comparisons. Under the decisions this cannot
    happen: bare laws plus the witness force the law to be D, and every step then changes a
    profile. `htrace` also asks the trace of a silent pair to have the sum profile. That is not
-   what the turn does on a silent target, though it is harmless in the bare frame.
+   what the turn does on a silent target, though it is harmless in the bare frame. (Fixed in
+   14v: silent traces now keep the target's profile.)
 6. **Hypotheses beyond decisions 1 to 4** (14o): the two-leaf update form, `base` (every profile
    has an item), `htrace`, reading I as derivation depth, and nondegeneracy (F8).
 7. **Formulation.** `history_stops` now has the witnessed hypothesis (a positive pair of
@@ -1756,6 +1759,39 @@ claimed more than the Lean proves, it is corrected in place. The corrections:
 
 None of these changes a Lean statement except the two additions in item 4 and item 7. All were
 rechecked (`lean/check.log`).
+
+### 14v. The trace's profile derived from the turn theorems (`lean/TraceTurn.lean`)
+
+14u's items 2 and 5:
+- `no_last_step` assumed the trace's profile (`htrace`) instead of deriving it;
+- as stated, it gave a silent pair's trace the sum profile, which the turn does not.
+
+Both are fixed in Lean, building on `UpdateForm` and `PairLaw` by importing them
+(`lean/build_traceturn.sh`, log `lean/traceturn_check.log`).
+
+- **`trace_is_turn`** (`propext` only). Under reading I a performance adds a trace item, and its
+  profile is what the rule that produces traces gives for the target. Suppose that rule, for a
+  fixed actor:
+  - is built from the two leaves (target, actor) with coefficients that see only the
+    comparison (the two-leaf form of 14f);
+  - merges no two targets (erase nothing, F15) and keeps neither (F6);
+  - records its witness: some positive target leaves a trace that differs from it (F2 read as
+    witnessed).
+
+  Then the rule is the turn. A positive pair's trace has profile target + actor; a silent
+  pair's trace keeps the target's profile.
+- **`rules_are_turns`** and **`hpos_of_rules`**: if every actor's rule meets those conditions,
+  positive pairs' traces have profile target + actor. That is all the continuation theorems use.
+- **`no_last_step_turn`** and **`endless_chain_of_new_steps_turn`**: 14j re-proved with this trace
+  rule in place of the old `htrace`. They use only positive pairs' traces.
+
+**What this changes.**
+- The link "each performance is a turn" (deep-pass F-01) is now a theorem about the rule that
+  produces traces, under the conditions above. It no longer rests on the rewriting picture of
+  `Boundary.rigidity`.
+- What stays assumed in Lean is the two-leaf form itself (checked to N = 64, 14f).
+- The witness condition is F2 read as witnessed, applied to the trace: when a distinction has
+  been witnessed, the trace shows it.
 
 ## 6. What is still open after this pass
 
