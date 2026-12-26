@@ -12,6 +12,7 @@ Agent-written, 2026-12-23. Each file states one claim from FRAMEWORK.md as `.obl
 | `04_fusion_forces_xor.obl` | Dec 21 fusion theorem: of all 16 bits k(f, g), only constants, XOR and XNOR survive without the shared interior | 17 |
 | `05a_quarter_turn.obl`, `05b_quarter_turn_memory.obl` | Dec 21 quarter turn: order four, not two; one bit is not enough memory, two are | 5 |
 | `06_critical_cover_five_cycle.obl` | Critical cover on an odd cycle: no one-bit cover (all 16 cuts listed); a two-bit cover uses all three nonzero reports | 20 |
+| `07_direction.obl`, `08_twice.obl` | Step 26e (added Dec 26): the order sign is free given the comparison; one `change` on an ordered frame builds it; the present state cannot show that a turn fired until one bit is kept | 16 |
 
 ## What I could not write in .obl, and why
 

@@ -19,7 +19,7 @@ for f in Chain Cone Gamma Wiring Cycle Geometry Reduce Dynamics Physics LangId C
   echo "$out" | grep -q "error" && rc=1
   report "checks/$f.lean" $rc "see output"
 done
-for f in SignBitScan TwiceTurnScan; do
+for f in SignBitScan TwiceTurnScan NoDirectionScan; do
   out=$(python3 -I "$FW/checks/$f.py" 2>&1); rc=$?
   report "checks/$f.py" $rc "$(echo "$out" | tail -1)"
 done
@@ -29,6 +29,11 @@ out=$(cd "$FW/checks" && lean -R . -o "$WORK/olean/WiringCert.olean" WiringCert.
       LEAN_PATH="$WORK/olean" timeout 2400 lean PolicyCert.lean 2>&1); rc=$?
 echo "$out" | grep -q "error\|sorry" && rc=1
 report "checks/PolicyCert.lean (imports WiringCert)" $rc "see output"
+# NoDirection imports the firing rule's PairLaw as a module (the no-priority laws are defined there)
+out=$(cd "$FW/checks/firing" && lean -R . -o "$WORK/olean/PairLaw.olean" PairLaw.lean 2>&1 && cd "$FW/checks" && \
+      LEAN_PATH="$WORK/olean" timeout 1200 lean NoDirection.lean 2>&1); rc=$?
+echo "$out" | grep -q "error\|sorry" && rc=1
+report "checks/NoDirection.lean (imports firing/PairLaw)" $rc "see output"
 
 # 1b. the firing rule from Billy's decisions (Lean written on charming-lamport)
 if [ -x "$WORK/lean-4.36.0-linux/bin/lean" ]; then bash "$FW/checks/firing/build.sh" "$WORK"; rc=$?; report "checks/firing (8 files)" $rc "see build.sh"; fi

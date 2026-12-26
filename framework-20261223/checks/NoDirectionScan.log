@@ -1,0 +1,12 @@
+1. the turn by u+v swaps every other pair u,v: 1,2,3 cells
+2. one change per cell on an ordered frame is half of B
+3. cells=1: states of one item by comparisons only 3, with the direction kept 6; twice flips the kept bit for every other pair
+3. cells=2: states of one item by comparisons only 15, with the direction kept 30; twice flips the kept bit for every other pair
+4. cells=1: 3 other pairs, so 2^3 ways to direct them. Product rules that survive composition: 2^1, the same number as sign renamings of the 3 words, so each is a renaming of any other
+4. cells=2: 60 other pairs, so 2^60 ways to direct them. Product rules that survive composition: 2^11, the same number as sign renamings of the 15 words, so each is a renaming of any other
+5. every other triple a,b,a+b is directed as a cycle; at every target exactly one of a, a+x is picked
+6. one cell, centre +-1: (shape, number of words squaring to -1): {('ranking', 1): 6, ('cycle', 3): 2} distinct directions 8 of 8
+7. cells=1: those rules direct the other pairs in 2^1 ways
+7. cells=2: those rules direct the other pairs in 2^10 ways
+7. cells=3: those rules direct the other pairs in 2^56 ways
+ALL PASS

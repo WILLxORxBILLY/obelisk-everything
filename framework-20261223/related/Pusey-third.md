@@ -2,7 +2,7 @@
 
 Agent-written, Dec 26, 2026. Third pass of the Pusey session, saved as it was sent to Billy.
 
-*Note on saving, Dec 26:* Billy approved the three changes proposed at the end, and they are made in `CHAIN.md` and `FRAMEWORK.md` (steps 26a, 26c and 26d). So the correction in section 5 describes step 26a as it was before. The Lean proofs are in `checks/TwiceTurn.lean`, and the script is `checks/TwiceTurnScan.py`. The earlier reports are `PUSEY.md` and `Pusey-deeper.md`.
+*Note on saving, Dec 26:* Billy approved the three changes proposed at the end, and they are made in `CHAIN.md` and `FRAMEWORK.md` (steps 26a, 26c and 26d). So the correction in section 5 describes step 26a as it was before. The Lean proofs are in `checks/TwiceTurn.lean`, and the script is `checks/TwiceTurnScan.py`. The earlier reports are `PUSEY.md` and `Pusey-deeper.md`. *Corrected later on Dec 26:* section 4 says that "a priority or a direction" can show the sign. A priority alone cannot. The closing question is also answered for the bare frame: see `Forced-twice.md`.
 
 **Short answer.** The second pass found one supplied bit: does order leave a trace? This pass finds what that bit means in Obelisk's own terms. **It is the question whether a turn done twice is the same as nothing.** On labels it always is. On signed words it leaves exactly the order sign. From that, four things follow:
 - With the bit on, the present state can show that a turn fired. No extra mark is needed.
