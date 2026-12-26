@@ -213,7 +213,7 @@ a = 5u whose largest u is exactly the stated value, not all values up to it. So 
 found" in those outputs is weaker than it reads. It no longer matters for p = 5 (11 and 16
 are proved, 13 is found).
 
-**The state for p = 7, six means.** No collision is known for p = 7.
+**The state for p = 7, six means.** (Superseded by section 16: collisions exist, the first at m = 39.) No collision was known for p = 7 when this was written.
 - Runs (lengths with no collision, by remainder modulo 7): remainder 1 at least to 57
   (the protected class of 2a); remainder 4 at least to 25 (parity test); remainders 2, 3,
   5, 6 at least to 16, 17, 19, 20 (the record's theorem).
@@ -1968,6 +1968,82 @@ collection, with the decisive quotes checked in their files, answers it.
   - continuation without end;
   - a growing record kept beside it.
 - Every further structure needs a formulation: a second plane, the quarter turn, a priority, a stop.
+
+## 16. B16 at p = 7, by the Obelisk algorithm: collisions exist, and only finitely many lengths are forced
+
+Files: `b16_p7_sym.py`, `b16_p7_fixedA.py`, `b16_p7_collisions.py` (outputs `.out`, lists in
+`b16_p7_collisions.json`), `lean/Collision7.lean`. Section 2b said no collision was known for
+p = 7 and estimated that the first would be near m = 100.
+
+**Step 1, admissible.** A rational list A of length 7 and a rational list B of length m, where 7
+does not divide m.
+
+**Step 2, record and query.** The record is the six power means. The query is the length.
+
+**Step 3, find a collision: look where the record is blind.**
+- The record cannot see one symmetry. Reflect a list about its centre (x goes to 2c - x). On a
+  list that is symmetric about c, every odd central moment is zero.
+- So on pairs that are symmetric about one centre, the six means are only three equations
+  (equal mu_2, mu_4, mu_6).
+- The law of 2e at a root of order 7 puts A in one class modulo 7. So A = c + 7·(0, +-u, ..).
+- I searched there first, with exact integer solving (CP-SAT).
+
+**The first known collision at p = 7:**
+- A = (-14, -7, -7, 0, 7, 7, 14), length 7.
+- B = (-16, -14, -14, -12, -12, -12, -9, -9, -8, -8, -8, -8, -8, -6, -6, -2, 0, 0, 0, 0, 0, 0, 0, 2, 6, 6, 8, 8, 8, 8, 8, 9, 9, 12, 12, 12, 14, 14, 16), length 39.
+- The six power means are equal (0, 84, 0, 12348, 0, 2218524).
+- Checked two ways:
+  - exact fractions in Python;
+  - Lean kernel evaluation (`lean/Collision7.lean`, `seven_means_equal`).
+
+**All collisions found** (each checked exactly):
+
+| short list A | lengths m of partners found (class mod 7) |
+|---|---|
+| 7·(-2,-1,-1,0,1,1,2) | 39 (4), 73 (3), 74 (4), 78 (1), 80 (3) |
+| 7·(-3,-1,-1,0,1,1,3) | 59 (3), 61 (5), 75 (5), 78 (1), 80 (3) |
+| 7·(-2,-2,-1,0,1,2,2) | 62 (6) |
+
+**Step 4, required.** The lengths differ (7 and 39), so the record does not cover the query.
+
+**Step 5, the least added distinction is two more means, not one.**
+- The seventh mean is equal in all 11 collisions. It is odd, so it is zero on symmetric lists.
+- The eighth mean differs in all 11 (`lean/Collision7.lean`, `eighth_mean_differs`, for m = 39).
+- Section 2c ("one more mean is already enough") holds for its pattern, a list whose sum is not
+  divisible by p. These short lists have a sum divisible by 7, the other branch of section 1's
+  proof. There, one more mean is not enough.
+
+**Step 6, repeat after composition: the lengths form a semigroup.**
+- Join two partners of one A and you get a partner whose length is the sum.
+- Add a copy of A and the length goes up by 7.
+- With the first short list's five lengths (39, 73, 74, 78, 80) and 7, **every m of 150 or more
+  that 7 does not divide has a collision**.
+- So the six means force the length at only finitely many m. Section 2b's estimate (first
+  collision near m = 100) was wrong because symmetry halves the equations.
+
+**Where p = 7 stands, by class modulo 7:**
+- smallest collision found: 78 (class 1), 156 (2), 59 (3), 39 (4), 61 (5), 62 (6);
+- forced, proved: every m below 21 (the record's theorem); 22, 25, 29, 36, 43, 50 and 57 (2a);
+- open: the lengths between those two lists, all below 150.
+
+**Searches with no collision** (exact within their box, integer entries):
+- The short list 7·(-2,-1,-1,0,1,1,2) has no symmetric partner at any length from 22 to 38.
+  This is exhaustive for integer partners: the sixth moment keeps every entry of B within 20,
+  inside the box of 24.
+- No symmetric pair with A in 7·[-4, 4] and B in [-28, 28] at m = 23, 24, 26, 27, 30, 31.
+
+**In the Obelisk form.**
+- On the admissible set, the record (six means) does not cover the query (length).
+- The collisions sit on the fixed set of a symmetry the record cannot see.
+- The least added distinction is the eighth mean.
+- Composition turns one collision into collisions at all large lengths, so "covers" holds at only
+  finitely many m.
+
+**Limits.**
+- All collisions found are symmetric. Pairs that are not symmetric were searched in one window
+  only (m = 40: none with A in [0, 70] and B in [-7, 77]).
+- The open lengths below 150 are not decided.
+- The box results cover integer partners only. A partner with fractions is not excluded by them.
 
 ## 6. What is still open after this pass
 

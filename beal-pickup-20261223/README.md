@@ -16,6 +16,7 @@ with supplements in `05-`, `08-`, `09-`, `10-sprint30*` of the same zip and `11-
 - `b05_invariant_set.py`: B05 without a measure (section 13).
 - `algorithm/run_algorithm.py`, `algorithm/Charge.obl`, `algorithm/Witness.obl`: the six-step algorithm run literally (section 15).
 - `algorithm/run_algorithm2.py`, `algorithm/Grown.obl`, `lean/Grown.lean`: the forced record as a comparison: a withdrawn reading, true as a statement about a formulation (sections 15b, 15c).
+- `b16_p7_sym.py`, `b16_p7_fixedA.py`, `b16_p7_collisions.py`, `b16_p7_collisions.json`, `lean/Collision7.lean`: B16 at p = 7, the first collisions (section 16).
 - `lean/TraceTurn.lean`, `lean/build_traceturn.sh`, `lean/traceturn_check.log`: the trace's profile derived from the turn theorems (section 14v).
 - `lean/Necessity.lean`: section 8's necessity in every carrier (14r), the fourth participant (14s), existence in every nondegenerate carrier (14t).
 - `existence_search.py`: which starts and readings make the quarter turn (section 14s).

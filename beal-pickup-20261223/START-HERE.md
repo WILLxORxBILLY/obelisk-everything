@@ -62,6 +62,9 @@ then went down to the primitives of the theory. Three files carry the content:
   in one charge plane (15c: the sources treat the record as a port or trace, not a comparison; 15b's
   contrary reading is withdrawn). A second plane, and with it the quarter turn, needs a formulation:
   a richer admissible set (step 1 is a formulation component, F12) or an adjoined partner (15c).
+- **B16 at p = 7** (16): the first collisions, found by looking where the record is blind
+  (symmetric pairs). The first is at m = 39. The eighth mean is the least added distinction.
+  Every m of 150 or more has a collision, so only finitely many lengths are forced.
 - **Not rooted in the primitives** (ROOTS.md):
   - B16, which is number theory on a supplied moment record;
   - B05 probabilities, which use a supplied measure (the measure-free form is section 13);
