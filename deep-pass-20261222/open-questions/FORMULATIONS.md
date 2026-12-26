@@ -35,3 +35,27 @@ So "a stop is a fact about a formulation" is true, but such a stop is narrow. In
 - One anchor, six rounds, from one item per meaning; ranks 2, 4 and 6.
 - The count of meanings is of those still gaining items in the sixth round, not their shares.
 - Laws with two or more anchors are not tested.
+
+## Two anchors (Dec 26)
+
+Check: `../tools/two_anchor_check.py` (log beside it), exact, N = 16.
+
+Under decision 4, a law with anchors w1 and w2 reads each item through its two comparisons with them: a reading class (B(w1, x), B(w2, x)), four classes in all. The laws tested admit positive pairs by their unordered pair of classes. There are 2^10 such laws for each case: anchors silent to each other, and anchors positive to each other.
+
+| Anchors | No positive pair | Stop after 1 round | Stop after 2 rounds | Never stop |
+|---|---:|---:|---:|---:|
+| silent to each other | 2 | 38 | 24 | 960 |
+| positive to each other | 1 | 19 | 12 | 992 |
+
+**Two criteria, both checked on every law:**
+- **Stops after one round, exactly when no class it produces is a class it admits.** A product's class is the sum of its parents' classes, because readings add: B(w, u + v) = B(w, u) + B(w, v).
+- **Never stops, exactly when a loop can be reached.** Draw an arrow from each class p to p + c, for each admitted class pair {p, c}. The law never stops exactly when these arrows, followed from the classes it produces, reach a loop. Without a loop every chain of products ends, so the law stops; the longest chain here is two rounds.
+
+**So (my reading).** Two anchors make stops less rare (about 6% of these laws against 1 in 120 for one anchor), and they allow stops after more than one round. But the rule stays one line: a priority stops exactly when what it produces cannot lead back, through classes it admits, to where it started.
+
+The one-anchor parity law is the simplest such case. Its admitted classes ("other to w") never contain a product. With several anchors, the readings against any combination of them add the same way, since B(w1 + w2, x) = B(w1, x) + B(w2, x). So admitting the class "odd against some combination of anchors" is the one-anchor parity law for that combined anchor.
+
+**Limits:**
+- The loop criterion is checked on these 2,045 laws, not proved in general.
+- Laws here depend only on reading classes and admit positive pairs only.
+- The start is one item per meaning.
