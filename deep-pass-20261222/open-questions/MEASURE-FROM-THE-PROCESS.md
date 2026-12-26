@@ -113,11 +113,11 @@ Check: `../tools/many_readings_check.py` (log beside it): every independent set 
 - two readings carry a small negative correlation;
 - the readings hide how the probes compare.
 
-**Limits.** The full family only. For the other families, joint readings already show how the probes compare (previous section); more than two readings are not worked out there.
+**Limits.** The full family only. For the other families, joint readings already show how the probes compare (previous section); more than two readings are worked out there only as far as the next section goes (up to three probes).
 
 ## What fixes the joint law of several readings (Dec 26)
 
-Check: `../tools/probe_relations_check.py` (log beside it). Exhaustive at rank 4; at rank 6, all pairs and 6,000 random triples per family (fixed seed).
+Check: `../tools/probe_relations_check.py` (log beside it). Exhaustive at rank 4; at rank 6, all pairs, and all triples for three families; for the full family and the 36-member quadratic set, 6,000 random triples (fixed seed).
 
 **The result.** In every family, with its own weight (one item per member), the joint law of two or three readings is fixed by two things:
 - how the probes compare with each other;
@@ -129,7 +129,7 @@ In the full family only the sums matter: probes that compare differently but hav
 
 **Limits.** Two and three probes; ranks 4 and 6; sampled triples at rank 6.
 
-## One input of a Born-rule route, supplied by the process (Dec 26)
+## The Born tie route and the process weights (Dec 26, corrected after audit H)
 
 Check: `../tools/born_weights_check.py` (log beside it), exact. Quotes Q350 to Q353.
 
@@ -137,34 +137,29 @@ Check: `../tools/born_weights_check.py` (log beside it), exact. Quotes Q350 to Q
 
 **What the process gives.**
 - At rank 2 the full family is exactly the three charges X, Y, Z. The bare process (decisions 1 to 4, reading I), started with one item per charge, keeps their weights at 1/3 each after every round (checked).
-- So the sampling weights 1/3 come out of the process's own weight, without the tie requirement. Using the process's weight to choose which charge does the comparing is my reading.
-- From F2's minimal start (two charges only) the weights are never 1/3; they flip between about 0.41, 0.41, 0.17 and the reverse (checked).
+- So, from that start, the process's own weights are the same 1/3 that the tie requirement forces. Identifying the study's classical random choice of which test to run with item counts in the process is my reading.
+- From F2's minimal start (two charges only) the weights are never 1/3; they settle into a two-step cycle, about 0.41, 0.41, 0.17 and then 0.23, 0.23, 0.54 (checked).
 - With weights 1/3, the study's counting gives d = (s·n)/3, and the Born rule p = (1 + s·n)/2 is the same statement as the study's p = 2 − 3q (checked on 200 random cases).
 
-**So (my reading).** Of the route's two inputs, the equal sampling weights now come from the frame, given a start with every charge present. The link between pooled comparison and direct yes rate does not: that is still the tie requirement, and the study shows it is equivalent to the probability rule. So the Born rule is not derived here. What is derived is that the weights it needs are the process's own.
+**So (my reading).** In the study the weights are not a second input: its counting holds for any weights, and the tie requirement forces them to 1/3 (Q351, Q352). So the process's 1/3 removes no premise of the route. What it shows is consistency: from a full start, the frame's own weights agree with what the tie requirement forces, and from the minimal start they do not. The Born rule is not derived here; the tie requirement, equivalent to the rule (Q353), is still its one premise. (Corrected after audit H: the first version called the weights one of "two inputs" and said the process supplied it.)
 
 **Limits.** Rank 2 (one qubit) only. The weights need the full start. The study's Lean proofs were not rerun.
 
-## If constructed terms are items, every reading becomes fair (Dec 26)
+## Counting constructed terms: when readings even out (Dec 26, corrected after audit H)
 
 Check: `../tools/construction_check.py` (log beside it), exact fractions.
 
-**The reading.** D1 says there is one kind of expression, the query. D3 says every tree built with `other` from the leaves is a query. F8 extends comparison to every generated query. Under reading I a derivation is an item. Put together (my reading, not one of Billy's decisions): every constructed term would count as an item. Then the start holds every meaning, zero included, since F6 says `[p,p]` is always constructible.
+(Corrected 2026-12-26. The first version of this section said that from any spanning start every reading tends to 1/2, and from the minimal start is 1/2 at every n. Both are false: see the third point below. It also claimed fairness for items; the next section shows constructed terms are not items.)
+
+**The counting.** Weigh all terms built with `other` from n leaves drawn from the start equally. This equal weight per term of one size is a supplied choice of counting; neither reading I nor D3 gives it.
 
 **The result.**
-- Weigh all terms with n leaves drawn from the start equally. A probe's reading of a term is the parity of its leaves' readings, because comparison is bilinear (F8).
-- So the share of terms a probe reads as 1 is exactly (1 − (1 − 2r)^n)/2, where r is the share of the start that the probe reads as 1. This is the piling-up rule for XOR. Checked exactly for every probe and n = 1 to 12, at ranks 2 and 4, from five starts.
-- If the start spans a nondegenerate space, every nonzero probe has r > 0. So the share tends to exactly 1/2, whatever the start. From the minimal start it is exactly 1/2 at every n.
-- A start that spans less has a probe reading all of it as 0, and that share stays 0 (checked).
+- A probe's reading of a term is the parity of its leaves' readings, because comparison is bilinear (F8). So the share of terms a probe reads as 1 is exactly (1 − (1 − 2r)^n)/2, where r is the share of the start that the probe reads as 1. This is the piling-up rule for XOR. Checked exactly for every probe and n = 1 to 12, at ranks 2 and 4, from six starts.
+- The share tends to 1/2 exactly when 0 < r < 1, that is, when the probe reads some start items as 1 and some as 0.
+- A probe that reads every start item as 1 (r = 1) gives 1, 0, 1, 0 for ever; one that reads all as 0 stays 0. Every basis start has a probe with r = 1, because the comparison is nondegenerate. F2's minimal start x, y has one too: x + y. So from these starts not every reading evens out. From the full start every probe has 0 < r < 1, so every reading tends to 1/2.
+- The zero meaning's share tends to 1/N only from starts like the full start. From a basis start it is 0 at every odd n.
 
-**So (my reading).** Under this reading the weight question changes character:
-- **Single readings become fair**, exactly as the finite-law theorem's fair law says for single returns. They no longer depend on the start (given that it spans) or on the family.
-- **The missing zero meaning is gone.** "Nothing" is constructible and takes its share.
-- **What stays start-dependent:** the weights on meanings themselves. From a minimal start they keep alternating between parity classes. That shows in which meanings appear, not in any single reading's fairness.
-
-It is the grammar's own operation, `other` = XOR, that makes readings fair. Whether constructed terms count as items is not decided. It is a fifth reading, beside Billy's four decisions.
-
-**Limits.** Equal weight on terms of one size is a choice of counting. Single readings only. The reading "constructed terms are items" is not adopted.
+**So (my reading).** Counting constructed terms evens readings out only from a start that no probe reads all alike. The same start-dependence as in the process comes back: the minimal start keeps a parity flip. The counting is a fact about the meaning space, not about items (next section).
 
 ## Are constructed terms items? The theory says no (Dec 26)
 
@@ -183,8 +178,9 @@ Billy, on whether to adopt "constructed terms are items": "Idk, search deeply an
 
 **What the material says.**
 - .obl's `line` "rejects 1-end idle collapse `p == q`" (Q361). The idle self-pair is no state.
+- A search of the whole collection agrees. The language reference: "A generated profile need not have an original item representing it." (Q362). The .obl checker: "cannot implicitly cast Profile to Port[{}]: generated profiles are not boundary ports" (Q363). A study of admission: "Granting every nonzero query a port fails immediately in the rank-ten example." (Q364). The implementation edition (Dec 20): "A generated profile is a denotation. An admitted actor is an occurrence with permission." (Q365). No source puts a weight on derivations.
 - The newest Drive synthesis (Dec 23) says of a derived profile: "This derived ninth profile is already algebraically present in the first eight-dimensional space." (Q359) "A derived profile is not self-admitting" (Q322). "A roster supplied by the compiler is not a derivation of enlistment." (Q360).
 
 **So (my reading).** The math and the material agree. A constructed term is *present*, as a meaning in the comparison space, but it is not an *item*: it does not take part until it is performed. Reading C contradicts decision 2 and .obl's no-idle rule. So it should not be adopted.
 
-**What this does to the previous section.** The piling-up result still holds, but as a fact about the meaning space: counting the constructible terms, every reading tends to 1/2. It is not a weight on items. Under the adopted decisions, items come only from the start and from performances. So the weights are still the process's, and they still depend on the start, as `OBELISK-ON-ITSELF.md` found. The open question stays the start.
+**What this does to the previous section.** The piling-up result is a fact about the meaning space, not a weight on items, and even there readings even out only from starts that no probe reads all alike. Under the adopted decisions, items come only from the start and from performances. So the weights are still the process's, and they still depend on the start, as `OBELISK-ON-ITSELF.md` found. The open question stays the start.

@@ -15,3 +15,12 @@ The main kinds this time:
 One more independent checker read versions 51 to 55 (`G.jsonl`, 14 findings: 1 high, 4 medium, 9 low). The fixes are in version 57.
 - **High:** "two anchors make stops less rare" compared different kinds of law. Within the same kind, stops are rarer with two anchors.
 - **Medium:** covariances were called correlations; the one-anchor counts depend on how a selected silent pair is counted; "the usual effect of a priority" was stated beyond what was tested; and the loop theorem needed the hypothesis that the law is a fixed function of the two profiles.
+
+## Audit H (versions 56 to 64), 2026-12-26
+
+`H.jsonl`: 32 findings (9 high, 12 medium, 11 low). All were checked against the files and scripts; all were accepted. How each was handled (version 65):
+- **H-01 to H-07, H-31 (piling-up):** the limit 1/2 needs 0 < r < 1. Every basis start, the minimal start included, has a probe whose reading alternates 1, 0. `construction_check.py` now tests both bounds. MEASURE, WRITE-UP and STATE were corrected. The equal count per term size is marked as supplied.
+- **H-08 to H-13 (algorithm on itself):** the two start bits do not generalise. Three counterexample starts were added (`obelisk_on_itself_check.py`, renamed so the rebuild reruns it). `covers` now returns the dictionary's least pair, and the empty rank-2 line was removed. "One unrecorded thing" became two: the start and the comparison table.
+- **H-14 to H-16 (Born):** the weights are an output of the tie, so the process's 1/3 shows consistency and removes no premise. The second phase of the minimal-start cycle is 0.23, 0.23, 0.54.
+- **H-17 to H-28 (recovery):** the current count is 121 (Q366); 177 was the v10 snapshot. Post-v10 frame work closed 56, and it is only in v11. The v10 frames cover the 62 intervals unregistered at v9. "Preferred" is now quoted in full. Rollout folders are dated by session start. The Mini was asleep at 03:45 CT on Dec 21 (Q367), and the supplement makes no claim that work continued there (Q368). The rollouts "may close some", not every gap. Q354 comes from the oldest layer of the v9 README; later versions agree.
+- **H-29, H-30, H-32 (state and precision):** STATE's counts, quote range and pointers were updated. The rank-6 sampling was stated exactly. `v10_members_check.py` needs arguments (Drive receipts), so the rebuild script does not run it; run it by hand as its docstring says.

@@ -2,7 +2,7 @@
 
 Agent-written, 2026-12-26 (UTC). Billy: "Literally follow the math and logic and geometry of obelisk and do so forcibly using obelisk algorithm". So the results of this pass are put through Obelisk's own test. A question is recoverable from a record exactly when it is constant on the record's fibres (D4, F15), and the force judgment (F16) says what the record forces.
 
-Check: `../tools/obelisk_on_itself.py` (log beside it). It implements the two .obl words as `fundamental-9d56c052/DICTIONARY.md` defines them:
+Check: `../tools/obelisk_on_itself_check.py` (log beside it). It implements the two .obl words as `fundamental-9d56c052/DICTIONARY.md` defines them:
 - `covers(W, q)`: for every i < j, W(i) = W(j) implies q(i) = q(j); it returns "Determined" or the least collision (i₀, j₀);
 - `force(W, w, q)`: it scans the fibre of w in order and returns Infeasible, ForcedFalse, ForcedTrue or Free, with least witnesses.
 
@@ -28,20 +28,18 @@ Check: `../tools/obelisk_on_itself.py` (log beside it). It implements the two .o
 - with the extra bit "does the start hold every meaning?": reach is Determined; equal weight gives a least collision, symplectic basis against the 10-member family;
 - with the extra bit "is the start one item per member of a closed family?": equal weight is Determined; reach gives a least collision, full start against the 10-member family.
 
-So each free question has its own coarsest extra record (F15: the partition by the question itself), and they differ:
-- reach needs "the start holds every meaning";
-- equal weight needs "the start is one item per member of a closed family".
+**These two bits do not generalise (corrected after audit H).** The first version said that reach "needs" the first bit and equal weight "needs" the second. That held only on the five bare starts. Three more bare starts break both (`covers` returns a least collision for each):
+- the full start minus one meaning, and the 10-member family plus one item, reach every meaning without holding every meaning;
+- the closed set x, y, x+y, z, with z silent to the other three, is one item per member of a set closed under positive thirds, but z never grows, so the weight is not equal.
 
-At rank 2, the Born route's sampling weights 1/3 are Free on the bare record and Determined by the start bit.
+In general the coarsest record for each free question is the question itself (F15): "does the start's positive closure hold everything?" and "does the process stay uniform from this start?". Both depend on the start and on the comparison table. `covers` now returns the dictionary's least collision (it returned the least second index before; same results here). The rank-2 line about the Born weights was removed: with two cases and two different bit values, `covers` could not fail.
 
 ## So (my reading)
 
-Run on itself, the algorithm sorts this pass cleanly:
-- **Forced by what is recorded:** that a step happens, and that there is no last step.
-- **Not forced:** everything about weights and reach. Each is fixed by one more recorded bit about the start: whether it holds every meaning, and whether it is one item per member of a closed family.
-
-The register does not record the start; F1 says only "`U` is the collection of available items". So the one thing the frame still needs recorded, to fix its weights, is what the starting collection is.
+Run on itself, the algorithm sorts this pass like this:
+- **Forced by what is recorded:** that a step happens, and that there is no last step. This held on all eight bare starts.
+- **Not forced:** reach and weights. They depend on the start, which the register does not record (F1 says only "`U` is the collection of available items"), and on the comparison table, which these cases held fixed. The families section finds that which family the process lives in is a fact about the supplied comparison table. So there are two unrecorded things, not one.
 
 ## Limits
 
-15 cases at rank 4, and 2 at rank 2. The verdicts are relative to these cases, as the force judgment always is relative to its fibre; more starts could split a bit further.
+15 cases at rank 4, plus eight bare starts for the corrected bits; the rank and the comparison table are fixed. The verdicts are relative to these cases, as the force judgment always is relative to its fibre; more starts could split a bit further.

@@ -15,10 +15,10 @@ def space(k):
         return s
     return list(range(2 ** (2 * k))), B
 def covers(W, q, n):
-    first = {}
+    # the dictionary's least collision: min {(i, j) : i < j, W(i) = W(j), q(i) != q(j)} (corrected after audit H-13)
     for i in range(n):
-        if W[i] in first and q[first[W[i]]] != q[i]: return ('Collision', first[W[i]], i)
-        first.setdefault(W[i], i)
+        for j in range(i + 1, n):
+            if W[i] == W[j] and q[i] != q[j]: return ('Collision', i, j)
     return ('Determined',)
 def force(W, w, q, n):
     fib = [i for i in range(n) if W[i] == w]
@@ -68,21 +68,6 @@ W2 = [(W[i], cases[i][0][0] == 'full start') for i in range(n)]
 print('covers, with the record "bare law" alone and with one more bit, "the start has every meaning":')
 for name, q in Q.items():
     print('  %-34s record alone: %-26s record + start bit: %s' % (name, covers(W, q, n), covers(W2, q, n)))
-# Born weights at rank 2
-P2, B2 = space(1); nz2 = P2[1:]
-born = []
-for st in ([1, 2, 3], [1, 2]):
-    prev = {x: 0 for x in nz2}; cur = {x: st.count(x) for x in nz2}; third = True
-    for r in range(8):
-        nxt = dict(cur)
-        for u in nz2:
-            for v in nz2:
-                if u != v and B2(u, v): nxt[u ^ v] += cur[u] * cur[v] - prev[u] * prev[v]
-        prev, cur = cur, nxt; third &= len(set(cur.values())) == 1
-    born.append(third)
-print()
-print('rank 2, bare law, Born sampling weights 1/3: cases 0 = full start, 1 = minimal; force:', force(['bare', 'bare'], 'bare', born, 2),
-      '; covers with the start bit:', covers([('bare', True), ('bare', False)], born, 2))
 # within the record "bare law" only (cases 0..3): does one more bit, "the start has every meaning", determine the free questions?
 bare_idx = [i for i in range(n) if W[i] == 'bare']
 Wb = [cases[i][0][0] == 'full start' for i in bare_idx]
@@ -100,8 +85,25 @@ print('within the bare record, covers with the bit "the start is one item per me
 for name in ('reaches every meaning', 'equal weight on what it reaches'):
     qb = [Q[name][i] for i in bare_idx]
     print('  %-34s %s' % (name, covers(fam_bit, qb, len(bare_idx))))
-ok = covers(Wb, [Q['reaches every meaning'][i] for i in bare_idx], len(bare_idx)) == ('Determined',) and \
-     covers(fam_bit, [Q['equal weight on what it reaches'][i] for i in bare_idx], len(bare_idx)) == ('Determined',) and \
-     covers(Wb, [Q['equal weight on what it reaches'][i] for i in bare_idx], len(bare_idx))[0] == 'Collision'
-print(('PASS' if ok and force(W, 'bare', Q['no last step'], n)[0] == 'ForcedTrue' and force(W, 'bare', Q['a step happens'], n)[0] == 'ForcedTrue' else 'FAIL')
-      + ' on the bare record, a step and no last step are forced; reach is free and fixed by one bit (does the start hold every meaning?); equal weight is free and fixed by a different bit (is the start one item per member of a closed family?)')
+# audit H-08 to H-10: do the two bits generalise beyond these five starts? Add three more bare starts.
+extra = [('full start minus one meaning', nz[:-1]), ('10-member family plus one item', fam10 + [x for x in nz if x not in fam10][:1]),
+         ('closed set x, y, x+y, z with z silent to them', [1, 2, 3, 4])]
+rows = []
+for sn, st in starts + extra:
+    cur, grew = run(P, B, st, lambda u, v: True)
+    reached = [x for x in nz if cur[x]]
+    closed = len(set(st)) == len(st) and all(u ^ v in st for u in st for v in st if B(u, v))
+    rows.append((sn, set(st) == set(nz), closed, len(reached) == 15, len({cur[x] for x in reached}) == 1, grew[-1] > 0))
+print()
+print('bare law, eight starts: holds every meaning | one item per member of a set closed under positive thirds | reaches every meaning | equal weight | no last step')
+for r in rows: print('  %-46s %-5s %-5s %-5s %-5s %s' % r)
+m = len(rows)
+reach_bit = covers([r[1] for r in rows], [r[3] for r in rows], m)
+fam_bit = covers([r[2] for r in rows], [r[4] for r in rows], m)
+print('over the eight starts: covers(holds every meaning, reach) =', reach_bit, '; covers(family bit, equal weight) =', fam_bit)
+print('no last step on every start:', all(r[5] for r in rows))
+ok = force(W, 'bare', Q['no last step'], n)[0] == 'ForcedTrue' and force(W, 'bare', Q['a step happens'], n)[0] == 'ForcedTrue' \
+     and reach_bit[0] == 'Collision' and fam_bit[0] == 'Collision' and all(r[5] for r in rows)
+print(('PASS' if ok else 'FAIL') + ' on the bare record a step and no last step are forced (on all eight starts); reach and equal weight are free, and the'
+      ' two start bits that settle them on the first five starts do not settle them in general (least collisions above): the coarsest record for'
+      ' each is the question itself (F15)')

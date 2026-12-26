@@ -366,6 +366,13 @@ Q=[
 (359, 'items', 'A derived profile is present but not enlisted.', 'This derived ninth profile is already algebraically present in the first eight-dimensional space.', 'drive:CROSSINGS-CONTINUITY-AND-ADMISSION.md', '2026-12-23 (Drive)'),
 (360, 'items', 'A supplied roster is not enlistment.', 'A roster supplied by the compiler is not a derivation of enlistment.', 'drive:CROSSINGS-CONTINUITY-AND-ADMISSION.md', '2026-12-23 (Drive)'),
 (361, 'items', '.obl rejects the idle line p = q.', 'rejects 1-end idle collapse `p == q`', '1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md', 'date unknown'),
+(362, 'items', 'A generated profile need not be an item.', 'A generated profile need not have an original item representing it.', '3-studies/obl-language/language-reference-01a288cc/Reference.md', 'date unknown'),
+(363, 'items', 'The .obl checker refuses a profile as a port.', 'cannot implicitly cast Profile to Port[{}]: generated profiles are not boundary ports', '1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/rust/src/checker.rs', 'date unknown'),
+(364, 'items', 'Every query as a port fails.', 'Granting every nonzero query a port fails immediately in the rank-ten example.', '3-studies/exchange-and-witnesses/gamma-query-01a2913b/Report.md', 'date unknown'),
+(365, 'items', 'Denotation is not an admitted actor.', 'A generated profile is a denotation. An admitted actor is an occurrence with permission.', '1-obl-language/20261222-repo-obelisk-obl-foundations/obl-implementation-edition/Implementation.md', '2026-12-20 (blueprint)'),
+(366, 'recovery', '177 is the v10 snapshot; 121 is current.', 'Current reconstruction:** 121 remaining boundaries: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0.', 'drive:V11-RECOVERY-SCOPE-AND-VERSIONS.md', '2026-12-23 (Drive)'),
+(367, 'recovery', 'The Mac mini was asleep at 03:45 CT on Dec 21.', 'was asleep/offline at `03:45 CT` on `2026-12-21`', '5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!07-sprint30c/drive-dossiers/obelisk_session_c_0b90a1b2e4db364e_full_dossier.zip!obelisk_session_c_0b90a1b2e4db364e_full_dossier/00_INDEX_AND_MANIFEST/LOCAL_DISK_CROSSWALK.md', '2026-12-21'),
+(368, 'recovery', 'No proof work went on on the Mini.', 'It is not proof that any work continued on the Mini after disconnection.', '5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!02-current/Blueprint-pre-midnight-supplement.md', '2026-12-22 (recovery)'),
 ]
 ws=lambda t: re.sub(r'\s+',' ',t).strip()
 out=open('deep-pass-20261222/claims/WRITE-UP.jsonl','w')

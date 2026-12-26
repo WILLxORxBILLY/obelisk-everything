@@ -43,9 +43,9 @@ Check: `../tools/v10_members_check.py`, log `v10_members_check.log`. Source: `V1
 
 - **18,343 members, 17,157 distinct contents.** All of them are in this repo, byte for byte. That includes the 3,766 frames "reconstructed from original source video" (they are in `5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip`) and their text-recognition files.
 - **300 sampled members re-hashed on disk:** all match.
-- **What v11 adds beyond v10:** the original screen recordings themselves. The v11 receipt: 11,284,035,411 bytes, 49 nested files, "original_native_transcript_gap_count": 121. Those recordings are only on the Drive, in 15 parts of about 805 MB each, which the connector cannot fetch.
+- **What v11 adds beyond v10 (corrected after audit H):** the recovery work done after v10 (a consolidated package, the sprint 30k checkpoint, the sprint 30l to 30n deltas and about 20 full-rate pixel packages), which brought the open count from 177 to 121, and the original screen recordings. All of that is only on the Drive, in 15 parts of about 805 MB each, which the connector cannot fetch. The v11 receipt gives "original_native_transcript_gap_count": 121.
 
-So the frames and text recognition behind the 121 open boundaries are already here to read. Only the raw recordings are not.
+So the v10 frames are here: the 3,766 full-rate frames cover the 62 intervals that were unregistered at v9. The later frame work behind the current count of 121 is only in v11 on the Drive. (Corrected after audit H: this said the frames behind the 121 are all here.)
 
 **Drive folder, 2026-12-26.** All 93 files in the folder were listed. Every file is in this repo or was read in this pass, except four:
 - the 15 v11 parts;
@@ -54,18 +54,14 @@ So the frames and text recognition behind the 121 open boundaries are already he
 
 Nothing was created in the folder after 2026-12-23 21:15 UTC.
 
-## What the open gaps are, and where their text may be (2026-12-26)
+## What the open gaps are, and where their text may be (2026-12-26, corrected after audit H)
 
-The recovery's newest ledger (`14-sprint30j/GAP-LEDGER-891-current.csv` in `new-in-3.26GB-version.zip`) has 177 of 891 gaps still open. For all 891, `original_token_recovery_status` is "not established". Every "verified" bridge is marked "capture continuity only" or "archived text continuity only". The 121 of the receipts count native dialogue boundaries, a different count over the same material.
+**The current count is 121, not 177.** The ledger in this repo (`14-sprint30j/GAP-LEDGER-891-current.csv` in `new-in-3.26GB-version.zip`) is the v10 snapshot, with 177 of 891 open. The recovery's scope note on the Drive gives the current state: "Current reconstruction:** 121 remaining boundaries: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0." (Q366). Every thread went down after v10, through more full-rate frame work (sprints 30l to 30n) that is only in v11. So 121 is the newer count of the same kind of boundary, not a different measure. The first version of this section analysed the superseded 177.
 
-**The recovery already read the frames that are here.** Its last checkpoint says that all 62 unregistered intervals were decoded at full rate (3,766 frames) and reviewed. What it names as left: "Remaining targets: crosswitnesses for horizontally clipped right columns, partial prior mosaics, and ten registration rejects; begin Beal 97 open." (Q355). Its counts give "open_with_archive": 0 (Q356). By its own categories, the 177 open gaps are:
-- 90: horizontal clipping, "horizontal clipping; separate archive or alternate viewport preferred" (Q357);
-- 33: partial, or reviewed only at the source rate;
-- 29: unregistered, with no earlier note;
-- 25: already targeted at full rate.
+**What the v10 snapshot said was left.** "Remaining targets: crosswitnesses for horizontally clipped right columns, partial prior mosaics, and ten registration rejects; begin Beal 97 open." (Q355); "open_with_archive": 0 (Q356). 90 of the 177 were clipped columns, for which the recovery preferred "horizontal clipping; separate archive or alternate viewport preferred" (Q357), that is, other frames showing the clipped column. The 56 boundaries closed after v10 show that frame work does close boundaries. (The first version said re-reading frames would not close them; that was wrong.) For all 891 the original wording is "not established": a verified bridge restores continuity, not the original text.
 
-So re-reading these frames will not close them. Mostly, they need text that the screen never showed.
+**Where more text may be (my reading).** The recovery did not use the Mac mini (Q354). The collection shows Codex rollout files under `/Users/will/.codex/sessions/YYYY/MM/DD/` holding user and assistant records, for example ".codex/sessions/2026/12/11/rollout-2026-12-11T18-45-34" (Q358). Which machine that path is, and whether those files hold the full text, is not shown. Two limits:
+- a rollout's folder is dated by the session's start, so overnight sessions begun on Dec 20 would sit under `2026/12/20`, not only `2026/12/21`;
+- a dossier records that the Mini "was asleep/offline at `03:45 CT` on `2026-12-21`" (Q367), and the recovery says of the Blueprint header: "It is not proof that any work continued on the Mini after disconnection." (Q368). Some work ran as Codex Cloud tasks.
 
-**Where that text may be (my reading).** The overnight sessions ran on the Mac mini, and the recovery says: "It does not equate the unrelated cloud sessions with the original Mac mini sessions. No Mini accessed, no goals interrupted, no repository writes." (Q354). Codex keeps each session's full text as a rollout file under `.codex/sessions/<date>/` on the machine it ran on. The collection's own links show this, for example ".codex/sessions/2026/12/11/rollout-2026-12-11T18-45-34" (Q358). So the overnight sessions' native rollout files may still be on the Mac mini. If so, they would close every open gap exactly. CLAUDE.md says the Mac mini is offline for about 10 days from 2026-12-22.
-
-(Corrected: the previous version of `STATE.md` said the 121 boundaries "can be read from the frames here". The frames are here, but the recovery already read them.)
+So the Mini's rollout files may close some of the 121, not certainly all. CLAUDE.md says the Mac mini is offline for about 10 days from 2026-12-22.
