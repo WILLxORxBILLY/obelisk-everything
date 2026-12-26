@@ -4,8 +4,8 @@ Agent-written, 2026-12-23 to 25, for Billy. One document in four parts, plus tem
 
 **How to read the evidence.** Ids in backticks (`Q35`, `ov-fork-005`, `r3-cost-024`) are checked claims in `deep-pass-20261222/`. Each holds an exact quote, a file, a line and a date. "Q" numbers are `WRITE-UP-Q…` in `deep-pass-20261222/claims/WRITE-UP.jsonl`. `SOURCES.md` in this folder gives the file, line and date for every id used here. Where I quote a file directly, the path is given in place. `zip!member` means a file inside a zip. `drive:` means a file on Billy's Drive that is not in this repo; its quote comes from the deep-pass claims.
 
-**Quote checks.** `checks/quote_check.py` looks up every quotation of 20 or more characters in this document (log `checks/quote_check.log`). It never searches my own folder, `algorithm-20261223/`. Agent-written folders (`deep-pass-20261222`, `inventory-20261222`) count only as a last resort, and the log lists any quote found only there; none is. On Dec 25 all 512 quotes were found:
-- 411 in the cited file, sibling-branch files included (read through git);
+**Quote checks.** `checks/quote_check.py` looks up every quotation of 20 or more characters in this document (log `checks/quote_check.log`). It never searches my own folder, `algorithm-20261223/`. Agent-written folders (`deep-pass-20261222`, `inventory-20261222`) count only as a last resort, and the log lists any quote found only there; none is. On Dec 25 all 513 quotes were found:
+- 412 in the cited file, sibling-branch files included (read through git);
 - 39 in a file the same section cites;
 - 4 in a copy of a cited file under the same name;
 - 49 in a Drive zip, where the cited file is in the master zip. That zip is kept only as git parts that are not checked out;
@@ -775,7 +775,7 @@ These are the checks rooted in Obelisk's theory, not only in a study's model.
 
 Billy asked me to follow the math, the logic and the theorems and proofs that came before. Two things were done.
 
-**1. The spine re-proved, independently.** I installed Lean 4.15.0 (core only, no Mathlib) and wrote my own proofs (`checks/lean/Chain.lean`, output `checks/lean/Chain.log`). The file imports nothing from the collection. `Chain.lean` proves 181 theorems: the 92 named in rows 1 to 42 of the table below, and 89 helper lemmas they use. Two more files, `NoIdle.lean` and `Witness.lean`, need Lean 4.36.0 for its ring tactic `grind`, and prove the eight theorems of rows L1 and L2. Every one compiles with no `sorry` and no warning. The logs list the axioms of all 100. They follow the record's chain from the bottom up:
+**1. The spine re-proved, independently.** I installed Lean 4.15.0 (core only, no Mathlib) and wrote my own proofs (`checks/lean/Chain.lean`, output `checks/lean/Chain.log`). The file imports nothing from the collection. `Chain.lean` proves 186 theorems: the 96 named in rows 1 to 43 of the table below, and 90 helper lemmas they use. Two more files, `NoIdle.lean` and `Witness.lean`, need Lean 4.36.0 for its ring tactic `grind`, and prove the eight theorems of rows L1 and L2. Every one compiles with no `sorry` and no warning. The logs list the axioms of all 104. They follow the record's chain from the bottom up:
 
 | # | My theorem | The record's statement it re-proves | Axioms |
 |---|---|---|---|
@@ -821,6 +821,7 @@ Billy asked me to follow the math, the logic and the theorems and proofs that ca
 | 40 | `conflicting_changes` | the Conflicting Changes Theorem, "A compatible instrument exists **if and only if** no joined histories have opposing observed bits for the same ordered next pair." (`3-studies/otherness/minimality-from-otherness/README.md`, line 43), for any questions and observations. The construction is the source's own: the next answer is the last answer XOR the class's observed bit. My reading of the proof: it never uses the appending rule, so it works for any equivalence on histories; the appending rule only decides which histories count as joined | standard |
 | 41 | `cotransitivity` | the Cotransitivity Theorem, "For any consistent set of change observations, a single instrument can realize every individually possible future merger exactly when" D is cotransitive, "D(u,w) implies D(u,v) or D(v,w), for every u, v, w." (`3-studies/otherness/minimality-from-otherness/README.md`, lines 19 and 21). Built on row 40: possible equality is reflexive, symmetric and closed under appending, so once it is transitive, row 40 builds one instrument that realizes all of it | standard |
 | 42 | `nodup_length_le`, `capacity_lists`, `capacity_lower_bound`, `regroup`, `repeated_erasure`, `cap_mono_menu`, `noninjective_misses`, `no_finite_machine_forever` | the Reversible Capacity Theorem's lower bound, the Repeated Erasure Theorem and its corollary (`3-studies/exchange-and-witnesses/transport-cost/README.md`, lines 35 to 51), for any finite machine and menu. An internally reversible machine that gives the correct visible result for every word of length at most T, from every clean start, has at least Σ_y c_T(y) states, with c₀ = 1 and c_{t+1}(y) = max(1, max over commands of Σ_{x : f(x) = y} c_t(x)). For one command these counts sum to exactly $N_T=n+rT$, r being the labels outside its image. Hence "No fixed finite internally reversible machine reproduces a noninjective visible command forever from every clean start.", for any menu containing it: with T equal to the number of states, the bound would need one more state than there are. The source's matching construction, showing the bound is attained, is not proved here; the corollary needs only the lower bound | standard |
+| 43 | `single_pairing`, `profile_span`, `four_name_raw`, `transport_dichotomy_raw` | the comparison structure is built from otherness, not supplied. For any otherness table D (symmetric, zero diagonal) on finitely many names, the comparison space of row 37 pairs single names exactly as D does, B(x,y) = D(x,y), and their rows span it. So the record's Four-Name Theorem holds on raw names exactly as stated, "$$D(x,y)\oplus D(x,d)D(p,y)\oplus D(x,p)D(d,y)=1.$$" (`witness-composition/REPORT.md`, line 27), and the Transport Dichotomy holds on the comparison space of every otherness table | standard |
 
 **Proofs that need Lean 4.36.0** (its ring tactic `grind`; still core Lean only):
 
@@ -854,7 +855,7 @@ These are general theorems, not finite cases:
 - row 18 for every policy, state space and transcript length, and row 28 for every machine;
 - rows 22, 29, 31, 38 and 39 for every graph, list of columns or number of sites.
 
-**How the proofs hang together.** Lean itself computes this from the proof terms (`checks/lean_deps.py`, log `checks/lean/Deps.log`). There are 188 theorems: the 181 of `Chain.lean` and the 7 axioms of the comparison structure, which act as roots. By what each named theorem finally rests on:
+**How the proofs hang together.** Lean itself computes this from the proof terms (`checks/lean_deps.py`, log `checks/lean/Deps.log`). There are 193 theorems: the 186 of `Chain.lean` and the 7 axioms of the comparison structure, which act as roots. By what each named theorem finally rests on:
 - **pure logic, no algebra:** rows 1 to 7, 10, 12, 13, 15 to 21, 23, 24, 34, 40 and 41.
 - **counting with lists** (pigeonhole, sums regrouped by image): row 42. These are the test and everything shaped like it: repair, force, release, conservation, derive, compile.
 - **the comparison-space axioms** (an exponent-two group with an alternating form): rows 8, 9, 11, 14, 27, 32, 33, 35 and 36. These are the turn algebra, the Four-Name, Shared Sign and Transport Dichotomy theorems, and the symplectic basis.
@@ -871,16 +872,17 @@ My reading of this map: no proof cites `recovery_iff_constant_on_fibres` as a le
 | the comparison structure (an exponent-two group with an alternating form) | 8, 9, 11, 14, 25, 27, 32, 33, 35, 36 |
 | a separating space | 33, 35, 36 |
 | a nonzero element | 32, 33, 36 |
-| a positive pair | 9, 14, 33, 34 |
-| a symmetric table or relation | 22, 25, 37, 39 |
-| a zero diagonal | 25, 34, 37 |
-| a finite listing of the cases | 26, 28 to 31, 37, 38, 42 |
+| a positive pair | 9, 14, 33, 34, 43 |
+| a symmetric table or relation | 22, 25, 37, 39, 43 |
+| a zero diagonal | 25, 34, 37, 43 |
+| a finite listing of the cases | 26, 28 to 31, 37, 38, 42, 43 |
 | a spanning list | 14, 27, 35 |
 | a connected graph | 22 (row 39 removes it) |
 | injective, that is reversible, commands | 42 |
 | consistent evidence | 41 |
 
 My reading:
+- The comparison structure does not have to be supplied. Rows 37 and 43 build it in Lean from any otherness table (a symmetric relation with zero diagonal) on finitely many names, with B(x,y) = D(x,y) on single names. So the rows that assume it rest, in the end, on otherness plus a finite listing.
 - The test and everything shaped like it take nothing but the data. Structure enters only where a result is about comparison (the group with its alternating form), about a raw table (symmetry, zero diagonal), about counting (a finite listing), or about reversibility (injective commands).
 - This is an exact inventory of what these proofs take as given. Lean rejects any use beyond it.
 - It does not settle the record's open question of whether that structure is forced by Obelisk's premises (F12, and NEXT.md section 3). It does say, per result, exactly what would have to be forced.

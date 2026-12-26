@@ -1899,6 +1899,61 @@ theorem profile_even_rank [DecidableEq U] (hs : ∀ a b, D a b = D b a) (h0 : �
         rw [← xs_filter, coef_spec l D v]; rfl⟩)
     (fun w _ hw => profile_separating l D hs h0 hnd hall w (fun s => hw s trivial))
   exact ⟨m, ps, hm, ho, fun v => hsp v trivial, huniq⟩
+/-- The row of a single name x, as an element of the profile space. -/
+def single [DecidableEq U] (x : U) : PV l D := ⟨P l D (fun a => decide (a = x)), ⟨_, rfl⟩⟩
+theorem single_val [DecidableEq U] (hnd : l.Nodup) (hall : ∀ x, x ∈ l) (x y : U) : (single l D x).1 y = D x y :=
+  dot_indicator l hnd x (hall x) (fun a => D a y)
+/-- Comparing two single names gives back the otherness table: B(x, y) = D(x, y). -/
+theorem single_pairing [DecidableEq U] (hs : ∀ a b, D a b = D b a) (h0 : ∀ a, D a a = false)
+    (hnd : l.Nodup) (hall : ∀ x, x ∈ l) (x y : U) :
+    (profileComparison l D hs h0).B (single l D x) (single l D y) = D x y := by
+  show Bform l D (single l D x) (single l D y) = D x y
+  rw [Bform_rep l D hs (single l D x) (single l D y) (fun a => decide (a = x)) rfl]
+  rw [show (fun a => decide (a = x) && (single l D y).1 a) = (fun a => decide (a = x) && D y a) from by
+    funext a; rw [single_val l D hnd hall]]
+  rw [show xs l (fun a => decide (a = x) && D y a) = dot l (fun a => decide (a = x)) (fun a => D y a) from rfl,
+    dot_indicator l hnd x (hall x), hs]
+theorem profile_span [DecidableEq U] (hs : ∀ a b, D a b = D b a) (h0 : ∀ a, D a a = false)
+    (hnd : l.Nodup) (hall : ∀ x, x ∈ l) (v : PV l D) :
+    ∃ L : List (PV l D), (∀ g ∈ L, g ∈ l.map (single l D)) ∧ v = (profileComparison l D hs h0).sumList L := by
+  refine ⟨(l.filter (coef l D v)).map (single l D), fun g hg => ?_, ?_⟩
+  · obtain ⟨y, hy, rfl⟩ := List.mem_map.mp hg
+    exact List.mem_map.mpr ⟨y, (List.mem_filter.mp hy).1, rfl⟩
+  · apply Subtype.ext; funext y
+    rw [profile_sumList_val l D hs h0 y, foldr_map_xs (single l D) (fun g => g.1 y)]
+    simp only [single_val l D hnd hall]
+    rw [← xs_filter, coef_spec l D v]; rfl
+/-- The Four-Name Theorem on raw names, as the source states it (witness-composition/REPORT.md, line 23): for an
+    otherness table D (symmetric, zero diagonal) on finitely many names and D(d,p) = 1, an extra independent pair silent
+    to d and p exists in the comparison space exactly when two names x, y give D(x,y) ⊕ D(x,d)D(p,y) ⊕ D(x,p)D(d,y) = 1.
+    The comparison space is built from D (row 37), not supplied. -/
+theorem four_name_raw [DecidableEq U] (hs : ∀ a b, D a b = D b a) (h0 : ∀ a, D a a = false)
+    (hnd : l.Nodup) (hall : ∀ x, x ∈ l) (d p : U) (hdp : D d p = true) :
+    (∃ a b : PV l D, (profileComparison l D hs h0).B (single l D d) a = false ∧
+      (profileComparison l D hs h0).B (single l D p) a = false ∧
+      (profileComparison l D hs h0).B (single l D d) b = false ∧
+      (profileComparison l D hs h0).B (single l D p) b = false ∧ (profileComparison l D hs h0).B a b = true) ↔
+    ∃ x y : U, xor (D x y) (xor (D x d && D p y) (D x p && D d y)) = true := by
+  have sp := single_pairing l D hs h0 hnd hall
+  rw [Comparison.four_name_theorem (profileComparison l D hs h0) (single l D d) (single l D p) (by rw [sp]; exact hdp)
+    (l.map (single l D)) (profile_span l D hs h0 hnd hall)]
+  constructor
+  · intro ⟨g, hg, g', hg', h⟩
+    obtain ⟨x, _, rfl⟩ := List.mem_map.mp hg
+    obtain ⟨y, _, rfl⟩ := List.mem_map.mp hg'
+    exact ⟨x, y, by rw [sp, sp, sp, sp, sp] at h; exact h⟩
+  · intro ⟨x, y, h⟩
+    exact ⟨single l D x, List.mem_map.mpr ⟨x, hall x, rfl⟩, single l D y, List.mem_map.mpr ⟨y, hall y, rfl⟩,
+      by rw [sp, sp, sp, sp, sp]; exact h⟩
+/-- and the Transport Dichotomy (row 36) on the comparison space of any otherness table. -/
+theorem transport_dichotomy_raw [DecidableEq U] {Y : Type} (hs : ∀ a b, D a b = D b a) (h0 : ∀ a, D a a = false)
+    (hnd : l.Nodup) (hall : ∀ x, x ∈ l) (g : PV l D → Y)
+    (cont : ∀ a x y, x ≠ (profileComparison l D hs h0).zero → y ≠ (profileComparison l D hs h0).zero →
+      g x = g y → g ((profileComparison l D hs h0).T a x) = g ((profileComparison l D hs h0).T a y)) :
+    (∀ x y, x ≠ (profileComparison l D hs h0).zero → y ≠ (profileComparison l D hs h0).zero → g x = g y) ∨
+    (∀ x y, x ≠ (profileComparison l D hs h0).zero → y ≠ (profileComparison l D hs h0).zero → g x = g y → x = y) :=
+  Comparison.transport_dichotomy (profileComparison l D hs h0)
+    (fun v hv => profile_separating l D hs h0 hnd hall v hv) g cont
 end ProfileSpace
 
 /-! ## 27. The Coupled Margin Theorem (relationship-quotient/obelisk-lcs-reduction/eight-rows/Partial.md, line 21):
@@ -2503,6 +2558,10 @@ end ObeliskChain
 #print axioms ObeliskChain.Comparison.transport_dichotomy
 #print axioms ObeliskChain.profile_separating
 #print axioms ObeliskChain.profile_even_rank
+#print axioms ObeliskChain.single_pairing
+#print axioms ObeliskChain.profile_span
+#print axioms ObeliskChain.four_name_raw
+#print axioms ObeliskChain.transport_dichotomy_raw
 #print axioms ObeliskChain.margin_fredholm
 #print axioms ObeliskChain.coupled_margin
 #print axioms ObeliskChain.conflicting_changes

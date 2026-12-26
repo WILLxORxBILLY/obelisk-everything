@@ -112,6 +112,7 @@ filter_length_lt_of_sub :: ∀ (x : I), g' x = true → g x = true ;; g v0 = tru
 fold_inv :: 
 foldr_map_xs :: 
 foldr_max_ge :: a ∈ l
+four_name_raw :: ∀ (a b : U), D a b = D b a ;; ∀ (a : U), D a a = false ;; l.Nodup ;; ∀ (x : U), x ∈ l ;; D d p = true
 four_profiles :: ∀ (a b : U), D a b = D b a ;; ∀ (a : U), D a a = false ;; D a b = true
 fredholm :: l.Nodup
 fredholm_exclusive :: ObeliskChain.InSpan l cs b ;; ∀ (c : I → Bool), c ∈ cs → ObeliskChain.dot l h c = false
@@ -142,6 +143,7 @@ parity_freedom :: ∀ (a b : V), adj a b → δ a b = (r a ^^ r b) ;; ∀ (a b :
 perp_perp_iff_covers :: 
 profile_even_rank :: ∀ (a b : U), D a b = D b a ;; ∀ (a : U), D a a = false ;; l.Nodup ;; ∀ (x : U), x ∈ l
 profile_separating :: ∀ (a b : U), D a b = D b a ;; ∀ (a : U), D a a = false ;; l.Nodup ;; ∀ (x : U), x ∈ l ;; ∀ (w : ObeliskChain.PV l D), (ObeliskChain.profileComparison l D hs h0).B w v = false
+profile_span :: ∀ (a b : U), D a b = D b a ;; ∀ (a : U), D a a = false ;; l.Nodup ;; ∀ (x : U), x ∈ l
 profile_sumList_val :: ∀ (a b : U), D a b = D b a ;; ∀ (a : U), D a a = false
 quarter_turn_unique :: 
 reach_mono :: ObeliskChain.Reach prep π t q
@@ -157,6 +159,8 @@ reversible_quotient_iff ::
 run_prefix :: 
 same_futures_step :: ObeliskChain.future step out s = ObeliskChain.future step out s'
 shared_sign :: ∀ (v : V₁), (∀ (s : V₁), C₁.B s v = false) → v = C₁.zero ;; ∀ (v : V₂), (∀ (s : V₂), C₂.B s v = false) → v = C₂.zero ;; d₁ ≠ C₁.zero ;; d₂ ≠ C₂.zero
+single_pairing :: ∀ (a b : U), D a b = D b a ;; ∀ (a : U), D a a = false ;; l.Nodup ;; ∀ (x : U), x ∈ l
+single_val :: l.Nodup ;; ∀ (x : U), x ∈ l
 sufficient_record_refines_future :: ∀ (s s' : S), r s = r s' → out s = out s' ;; ∀ (s s' : S) (i : I), r s = r s' → r (step s i) = r (step s' i) ;; r s = r s'
 sum_add_map :: 
 sum_const_one :: 
@@ -173,6 +177,7 @@ swap_sym :: ∀ (a b : U), D a b = D b a
 symmetry_is_recovery :: 
 transfer_theorem :: ∀ (a b : V), adj a b → adj b a ;; ∀ (v : V), Nonempty (ObeliskChain.Walk adj root v) ;; ∀ (δ δ' : V → V → Bool), (∀ (a b : V), adj a b → δ a b = δ' a b) → bd δ = bd δ'
 transfer_witness :: l.Nodup ;; u ∈ l ;; v ∈ l
+transport_dichotomy_raw :: ∀ (a b : U), D a b = D b a ;; ∀ (a : U), D a a = false ;; l.Nodup ;; ∀ (x : U), x ∈ l ;; ∀ (a x y : ObeliskChain.PV l D),   x ≠ (ObeliskChain.profileComparison l D hs h0).zero →     y ≠ (ObeliskChain.profileComparison l D hs h0).zero →       g x = g y →         g ((ObeliskChain.profileComparison l D hs h0).T a x) = g ((ObeliskChain.profileComparison l D hs h0).T a y)
 two_cliques :: D A B = true ;; ∀ (x : U), D x x = false
 two_le_length :: x1 ∈ L ;; x2 ∈ L ;; x1 ≠ x2
 walk_cast_sum :: x = y
