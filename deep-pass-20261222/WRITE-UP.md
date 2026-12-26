@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 66, 2026-12-26. **Start with `STATE.md`**: the short, current map of decisions, results, withdrawals and open items, and how to rerun every check. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 67, 2026-12-26. **Start with `STATE.md`**: the short, current map of decisions, results, withdrawals and open items, and how to rerun every check. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
 0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28, 02:52 and 03:49 UTC and ten more from 18:19 to 21:15 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 21, 00:40 to about 13:49 UTC (9:40 PM to 10:49 AM phone time). They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
@@ -276,6 +276,8 @@ Billy: "Idk, forcibly using obelisk algorithm. Find new breakthroughs if they ex
 - **The exception is one qubit.** At ratio 1 a departure neither grows nor decays, so the start is remembered for ever (31 of 36 one-qubit starts never reach equal weight). Reaches that split into silent pieces also keep their start.
 
 My reading: this reverses the Dec 25 conclusion. Beyond one qubit, a measure is produced by running: the process forgets everything about where it began except which family it reaches, and ends at equal weight. One qubit is the single place where the start is never forgotten. Convergence from every start is checked over the fibre (up to 6 items), not proved. Details: `open-questions/MEASURE-FROM-THE-PROCESS.md`, last section.
+
+**One qubit exactly, and larger tables.** At one qubit each meaning comes from the one pair of the other two, so its new share is proportional to the product of the other two shares: each round sends the shares to their reciprocals, normalised, and two rounds give back the start (`tools/one_qubit_check.py`). The two phases multiply to the same number for every meaning, so their geometric mean is exactly 1/3 each, from every start. Random tables of 7 to 9 items (ranks up to 8, `tools/larger_tables_check.py`): all 57 whose reach hangs together end at equal weight, in families of up to 255 meanings. The contraction ratios are 2^(1−k) for full families (1/2, 1/4, 1/8), and fit 2/(2^(k−1) ± 1) for the quadratic sets (2/3, 2/5, 2/9 and 2/7).
 
 ## The Obelisk algorithm run on this pass's own results (Dec 26)
 
@@ -665,6 +667,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
+
+**Version 67.** One qubit exactly: the shares swing between a split and its reciprocal, and the geometric mean of the two phases is exactly 1/3 each. Random tables up to 9 items (rank 8): every connected reach ends at equal weight; contraction ratios fit 2^(1-k) (full) and 2/(2^(k-1) plus or minus 1) (quadratic sets).
 
 **Version 66.** The force judgment over the whole fibre, every starting otherness table up to 6 items (202): beyond one qubit, whenever the reach hangs together, the shares end at exactly equal weight from every start (the equal split contracts, ratio 2^(1-k) for the full family of rank 2k). This reverses the Dec 25 "a measure is not produced by running", which holds only at one qubit and for split reaches. Also corrects version 65: the comparison table is the table of the start itself (F7), so only one thing is unrecorded.
 

@@ -229,3 +229,19 @@ For edges on d marks the three cases computed fit (d − 1)/(2(d − 2)): 1, 2/3
 - **Split reaches** (silent pieces) keep the balance between pieces from the start.
 
 **Limits.** Starting tables up to 6 items (ranks up to 6). One trace per performed pair; two per pair (the earlier scripts' count) is the same as doubling the start, which these limits do not depend on. Convergence from every start is checked, not proved; the contraction ratio for the full families is proved.
+
+## One qubit exactly, and larger tables (Dec 26)
+
+Checks: `../tools/one_qubit_check.py` and `../tools/larger_tables_check.py` (logs beside them).
+
+**One qubit: an exact reciprocal cycle.** At rank 2 each of the three meanings comes from exactly one positive pair, made of the other two. So a meaning's new share is proportional to the product of the other two shares, which is the product of all three divided by its own. Each round therefore sends the shares to their reciprocals, normalised, and two rounds give back the start (exact, checked on 200 points). Two consequences, checked in the exact process from four starts:
+- the shares alternate for ever between a split and its reciprocal; this is the memory the Dec 25 section found;
+- the two phases multiply to the same number for every meaning, so their geometric mean is exactly the equal split 1/3, 1/3, 1/3, from every start.
+
+So at one qubit equal weight is not where the process ends, but it is the exact centre of its two phases.
+
+**Larger tables.** 60 random starting tables of 7 to 9 items (ranks up to 8, fixed seed). All 57 whose reach hangs together end at equal weight, in families of 10, 15, 21, 36, 63, 120, 136 and 255 meanings. The contraction ratios:
+- full families: 1/2, 1/4, 1/8 at ranks 4, 6, 8, which is 2^(1−k), as proved;
+- quadratic sets of 2^(k−1)(2^k ± 1) meanings: 2/3, 2/5, 2/9 (plus type, at ranks 4, 6, 8) and 2/7 (minus type, rank 8). These fit 2/(2^(k−1) ± 1). In a quadratic set the sum of a positive pair stays in the set, so the matrix is the comparison graph on the set, whose eigenvalues these fit. Computed, not separately proved.
+
+**So (my reading).** At every rank above one qubit, equal weight attracts, and more strongly as the rank grows. At one qubit it is the exact geometric centre of a lasting two-phase swing.
