@@ -47,6 +47,8 @@ Why equal weight is a fixed point (`killing_check.py`): the number of family mem
 
 ## Open
 
+- The process as a law of readings (`reading_law_check.py`, exact): each probe's next reading bias is r'(a) = [r(a)^2 - W(a)] / [1 - W(0)], W(a) = sum_b p(b)(-1)^B(a,b) r(a+b); composition multiplies readings, the otherness of the pair corrects. Convergence restated in the frame's own observables; not proved.
+
 
 - The overnight record's open boundaries: 121 now, by the recovery's v11 scope note (Q366); the ledger in this repo is the v10 snapshot (177 of 891). Every v10 member is in this repo, including the 3,766 full-rate frames for the 62 intervals unregistered at v9; the later frame work (sprints 30l to 30n) that closed 56 more is only in v11 on the Drive. The Mac mini's Codex rollout files may close some of the rest, not certainly all: a rollout's folder is dated by session start (look under Dec 20 as well as Dec 21), the Mini was recorded "asleep/offline" at 03:45 CT on Dec 21 (Q367), and some work ran as Codex Cloud tasks (`recovery-check/README.md`, last section, corrected after audit H). Billy's go-ahead (2026-12-26, "Yes"): when the Mac mini is back, read its Codex session files and check them against the open boundaries. Using it from a cloud session needs his trust confirmation in the Claude app.
 

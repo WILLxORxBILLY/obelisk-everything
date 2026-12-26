@@ -337,3 +337,19 @@ For two Paulis the commutator is 2PQ when they anticommute and 0 when they commu
 So the exponentially large algebras mix ever faster as they grow, while the free-fermion algebra mixes ever more slowly, though it still reaches equal weight at every finite size. (The first version said this echoes that free fermions do not thermalize; audit J notes the analogy points the wrong way, since here they do reach equal weight. Withdrawn.)
 
 **Limits.** The matrix checks cover up to 3 qubits and 6 modes. The outside classification is cited from its own statement, not re-proved here.
+
+## The process as a law of readings (Dec 26)
+
+Check: `../tools/reading_law_check.py` (log beside it). Billy: "Follow the math and logic and theory and obelisk foundations, that is how we answer all questions".
+
+Obelisk's own observables are readings: a probe a reads a meaning v as B(a, v). Over the current shares p, write the probe's reading bias as r(a) = Σ_v p(v)·(−1)^B(a,v); it reads 1 with share (1 − r(a))/2. Each generation is the sum of two independent draws given that they are other. Working that through in readings gives an exact law:
+
+r′(a) = [ r(a)² − W(a) ] / [ 1 − W(0) ],  with W(a) = Σ_b p(b)·(−1)^B(a,b)·r(a + b).
+
+- **r(a)²:** for two independent items, the reading of their sum is the product of their readings (`other` is XOR, and comparison is bilinear, F8).
+- **W(a):** the correction for keeping only pairs that are other. It comes from the comparisons of the probe with every meaning, weighted by the shares.
+- **1 − W(0):** twice the chance that two draws are other.
+
+Checked against the share map on the full family at ranks 2, 4 and 6, for 150 random shares (largest error 4 × 10⁻¹⁴). A first derivation dropped the factor (−1)^B(a,b) in W and failed the check.
+
+**So (my reading).** The bare process can be stated entirely in Obelisk's own observables, with no operators: every probe's next reading is fixed by the present readings and shares. Composition multiplies readings, and the otherness of the pair corrects the product. This is a reformulation, not yet a proof of convergence, but it puts the question in the frame's own terms: does every probe's bias tend to the family's equal-weight bias?
