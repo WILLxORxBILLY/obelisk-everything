@@ -2,6 +2,7 @@
 - Its three Lean files are saved in `checks/` and rechecked here: each matches the sha256 the session gave. `Wedge.lean` (Mathlib) and `SmallCodes.lean`, `Cuts.lean` (core) compile with exit 0 and no `sorry`; `Wedge.lean` uses the three standard axioms, the other two only `propext`. Items marked [computed] were not rerun here.
 - Its suggestion that "the division into cells" be added to the supplied list was tested by Force: it is not needed. One named cell forces its complement, and the start plus the order of disclosure name the cells (`CHAIN.md` step 65).
 - The arXiv numbers it gives for 2026 papers (2601–2611) were not checked here.
+- **Update from the session, Dec 26: the (2,1) test.** Pooled counts can make the area of a cut depend on the state; one (2,1) pool is not enough, two are. A pool is p + qJ with J² = −1; step 25's turn is 1 + J and (2,1) is 2 + J. On four cells, with z readable from both sides and J moving one cell on each side, applying 2 + J then 2 + zJ gives (2+i)² = 3 + 4i on the block z = +1 (shares 9 and 16 of 25, area 0.9427 bits) and (2−i)(2+i) = 5 on z = −1 (area 0). Reason: 1 + i = i(1 − i), so a turn differs from its mirror only by a word, and words never change a cut's entropy; 2 + i is the first count that is not its own mirror. One pool is blind for every size and count (Lean, for codewords that differ by a word). Sweeps (Python): one pool 0 of 8,272 cases respond; two turns 0 of 3,360; turn plus (2,1) 0 of 2,270; ordered pairs of words on the four-cell code, 256 of 64,770. Price: in the glued-pentagon code, 78 to 91 of 127 cuts lose exact two-sided recovery. No law for how much the area changes; the second move is chosen by hand; small codes with non-constant area were already known (Cao–Lackey 2010.05960; Pollack–Rall–Rocchetto 2110.14691). Its Lean files `Pool.lean` and `PoolCode.lean` are not yet saved here.
 
 # Juan Maldacena's work and Obelisk: where they touch
 
@@ -183,7 +184,7 @@ So the entropy is the number of independent other pairs that the cut leaves. [Le
 So, from an unentangled start, a cut holding S pairs needs at least S firings by actors that straddle it. HaPPY has the same kind of bound: entropy ≤ legs cut (eq. 4.4).
 
 **Where it fails, bluntly**
-1. **The area cannot respond.** Cao (2306.14996, Theorem 2.1) proved that in *every* stabilizer code the area term is a constant. In gravity, matter bends space, so area must depend on the state. Words alone can never do that.
+1. **The area cannot respond.** Cao (2306.14996, Theorem 2.1) proved that in *every* stabilizer code the area term is a constant. In gravity, matter bends space, so area must depend on the state. Words alone can never do that. **Update from the session (Dec 26):** two (2,1) pools can: see the note at the top.
 2. **The spectrum is flat.** All Rényi entropies of a word-state are equal. In gravity they differ in general (Dong, 1601.06788). Word-states look only like gravity states with the area held fixed (Dong, Harlow, Marolf, 1811.05382).
 3. **Many records have no geometry.** Every Ryu–Takayanagi entropy obeys I(A:BC) ≥ I(A:B) + I(A:C) (Hayden, Headrick, Maloney, 1107.2940). The record {XXXX, ZZII, IZZI, IIZZ} breaks it. [Lean: `ghz4_breaks_monogamy`] On four cells, 162 of the 2,295 maximal silent sets break it. [computed]
 4. **B does not know what a region is.** Turns carry any maximal silent set to any other: 15 of 15 on two cells, 135 of 135 on three. [computed] So an entangled record and a product record look the same to B. The division into cells is a supplied datum. It is not on `CHAIN.md`'s list, and I would add it.
@@ -329,7 +330,7 @@ Steps 56 and 58 say that the start fixes the frame and the weights, and the star
 - a division into cells, and which cells are near each other;
 - weights, for any finite temperature;
 - a generator with a time;
-- non-word ("magic") elements, for an area that responds to matter;
+- a rule for *how much* the area responds to matter (the response itself is already in reach with (2,1) pools; update, Dec 26);
 - approximate recovery, and an observer with limited computing power;
 - the gravity path integral, for anything about islands.
 
@@ -338,7 +339,7 @@ Steps 56 and 58 say that the start fixes the frame and the weights, and the star
 **Obelisk**
 - What supplies the division into cells? This comes before every question in 2.2 and 2.4.
 - Does any admitted interaction disclose a trace (A1)? If yes, the calculation in 2.4 applies.
-- Do the smallest pooled counts beyond words, such as (2,1), give a code whose area is not constant? This is the first place where Obelisk could meet gravity's back-reaction. I did not test it.
+- Do responding areas add along a cut when small codes are glued? (Replaces the (2,1) question, answered Dec 26: see the note at the top.)
 - v6's last step, from the word count to von Neumann entropy for every size.
 
 **Maldacena's side**
