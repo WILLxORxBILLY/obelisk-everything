@@ -325,6 +325,76 @@ theorem leave_balanced (Z w : C) (hs : List Int) (n m : Nat) (hn : hs.length = n
     simp only [group, amt]
     rcases handm with h | h <;> rw [h] <;> simp [epow, mul, conj] <;> grind
   rw [lsum_congr _ _ _ key, J_keeps_weight n m hm]
+
+/-! The shared i. `word` gives every site one i at once: Y = i J, so Y Y = - J J. What counting says about it. -/
+/-- A table on one wire, rows (a b) and (c d) -/
+structure T2 where (a b c d : Int)
+def tm (m n : T2) : T2 := ⟨m.a * n.a + m.b * n.c, m.a * n.b + m.b * n.d, m.c * n.a + m.d * n.c, m.c * n.b + m.d * n.d⟩
+def tX : T2 := ⟨0, 1, 1, 0⟩
+def tZ : T2 := ⟨1, 0, 0, -1⟩
+def tneg (m : T2) : T2 := ⟨-m.a, -m.b, -m.c, -m.d⟩
+def tone : T2 := ⟨1, 0, 0, 1⟩
+theorem sq_nonneg' (b : Int) : 0 ≤ b * b := by
+  rcases Int.le_total 0 b with h | h
+  · exact Int.mul_nonneg h h
+  · have := Int.mul_nonneg (Int.neg_nonneg_of_nonpos h) (Int.neg_nonneg_of_nonpos h); rwa [Int.neg_mul_neg] at this
+/-- **One wire has no local Y**: no table on one wire is a question (its square is the plain table) and other to both X and Z.
+What is other to both is a multiple of J, and J J = -1 -/
+theorem no_local_y (m : T2) (hx : tm m tX = tneg (tm tX m)) (hz : tm m tZ = tneg (tm tZ m)) (q : tm m m = tone) : False := by
+  obtain ⟨a, b, c, d⟩ := m
+  simp only [tm, tX, tZ, tneg, tone, T2.mk.injEq] at hx hz q
+  have ha : a = 0 := by omega
+  have hd : d = 0 := by omega
+  have hc : c = -b := by omega
+  subst ha hd hc
+  have : 0 ≤ b * b := sq_nonneg' b
+  have e : 0 * 0 + b * -b = 1 := q.1
+  have : b * -b = -(b * b) := by rw [Int.mul_neg]
+  omega
+/-- **One wire has no local i**: no table on one wire that keeps X and Z (commutes with both) squares to -1. What keeps both is
+a multiple of the plain table -/
+theorem no_local_i (m : T2) (hx : tm m tX = tm tX m) (hz : tm m tZ = tm tZ m) (q : tm m m = tneg tone) : False := by
+  obtain ⟨a, b, c, d⟩ := m
+  simp only [tm, tX, tZ, tneg, tone, T2.mk.injEq] at hx hz q
+  have hb : b = 0 := by omega
+  have hc : c = 0 := by omega
+  subst hb hc
+  have : 0 ≤ a * a := sq_nonneg' a
+  omega
+theorem J_sq (j : Nat) (f : List Bool → Int) (x : List Bool) (h : j < x.length) : J j (J j f) x = - f x := by
+  simp only [J, getB_flip_same j x h, flip_flip_self]; cases getB j x <;> simp [sg]
+theorem J_congr_len (a : Nat) (g h : List Bool → Int) (x : List Bool) (e : ∀ y, y.length = x.length → g y = h y) :
+    J a g x = J a h x := by simp only [J]; rw [e _ (flipAt_length a x)]
+/-- **A meeting's kept reply is the part where the two quarter turns agree**: there J j J k = -1, so J j = J k -/
+theorem kept_same_hand (j k : Nat) (f : List Bool → Int) (x : List Bool) (hj : j < x.length) (hk : k < x.length) :
+    J j (J k (meet j k f)) x = - meet j k f x := by
+  have e1 : J k (meet j k f) = fun y => J k f y - J k (J j (J k f)) y := J_sub k f _
+  have e2 : J k (J j (J k f)) = J j (J k (J k f)) := J_comm k j (J k f)
+  rw [e1, J_sub j, e2]
+  simp only [meet]
+  rw [J_sq j _ x hj, J_sq k f x hk]; omega
+/-- **The word relation, from counting** (y_relation): each site's Y is the quarter turn of its own i-wire times that of its
+main wire. On the part where the two i-wires a and b met and kept (the same hand), Y Y = - J J on the main wires c and d -/
+theorem y_relation (a b c d : Nat) (F : List Bool → Int) (x : List Bool) (ha : a < x.length) (hb : b < x.length) :
+    J a (J c (J b (J d (meet a b F)))) x = - J c (J d (meet a b F)) x := by
+  rw [J_comm a c, J_comm b d, J_comm a d]
+  have k : ∀ y, y.length = x.length → J a (J b (meet a b F)) y = (fun z => - meet a b F z) y :=
+    fun y hy => kept_same_hand a b F y (hy ▸ ha) (hy ▸ hb)
+  rw [J_congr_len c _ (J d (fun z => - meet a b F z)) x
+    (fun y hy => J_congr_len d _ _ y (fun z hz => k z (hz.trans hy)))]
+  simp only [J]; grind
+/-- **On a group, every member's quarter turn is one and the same, up to the hands** (one_i): J j = h_j h_k J k. All the
+members' i are one i; a member of the other hand reads it as -i -/
+theorem one_i (Z : C) (hs : List Int) (x : List Bool) (j k : Nat) (hj : j < x.length) (hk : k < x.length)
+    (hl : x.length ≤ hs.length) (handj : getI j hs = 1 ∨ getI j hs = -1) (handk : getI k hs = 1 ∨ getI k hs = -1) :
+    J j (group Z hs) x = getI j hs * getI k hs * J k (group Z hs) x := by
+  rw [one_turn Z hs x j hj hl handj, one_turn Z hs x k hk hl handk]
+  rcases handj with h1 | h1 <;> rcases handk with h2 | h2 <;> rw [h1, h2] <;> simp [group, amt, epow, mul] <;> grind
+/-- **Unmet, two sides are an even mix of the same i and the opposite i** (unmet_is_mix): the plain product is the sum of the
+two replies of a meeting, which weigh the same (meeting_balanced). With groups, the kept reply has one i for both, the other
+the opposite i (groups_join) -/
+theorem unmet_is_mix (A B : List Bool → Int) (r : Int) (j k : Nat) (x y : List Bool) :
+    2 * (A x * B y * r) = keepPlus A B r j k x y + keepMinus A B r j k x y := by simp only [keepPlus, keepMinus]; grind
 end GroupsAll
 #print axioms GroupsAll.epow_add
 #print axioms GroupsAll.one_turn
@@ -337,3 +407,9 @@ end GroupsAll
 #print axioms GroupsAll.meeting_balanced
 #print axioms GroupsAll.J_keeps_weight
 #print axioms GroupsAll.leave_balanced
+#print axioms GroupsAll.no_local_y
+#print axioms GroupsAll.no_local_i
+#print axioms GroupsAll.kept_same_hand
+#print axioms GroupsAll.y_relation
+#print axioms GroupsAll.one_i
+#print axioms GroupsAll.unmet_is_mix
