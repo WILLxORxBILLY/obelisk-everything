@@ -42,7 +42,7 @@ if [ -d "$WORK/../v6root" ] || [ -n "${V6ROOT:-}" ]; then bash "$FW/checks/turok
 if [ -x "$WORK/lean-4.36.0-linux/bin/lean" ]; then bash "$FW/checks/firing/build.sh" "$WORK"; rc=$?; report "checks/firing (8 files)" $rc "see build.sh"; fi
 
 # 2. Mathlib files (all-size proofs); each must show only standard axioms
-for f in AllSizes AllSizes2 Classify Symplectic GaugeCount Selection FinsterBridge Wedge CellsForced Pool Glue RealForced MovesGen Crossing Invariants EllisFlow; do
+for f in AllSizes AllSizes2 Classify Symplectic GaugeCount Selection FinsterBridge Wedge CellsForced Pool Glue RealForced MovesGen Crossing Invariants EllisFlow EllisHalves EllisGravity EllisObservers; do
   cp "$FW/checks/$f.lean" "$ML/" && out=$(cd "$ML" && timeout 1800 lake env lean "$f.lean" 2>&1); rc=$?
   echo "$out" | grep -q "error\|sorryAx" && rc=1
   report "checks/$f.lean" $rc "error or sorry"
@@ -70,7 +70,7 @@ fi
 
 # 4. .obl files, decided by obelisk-lang (all judgments must be satisfied)
 # the Turok originals Donut, Push and Search do not parse as one file each; their split copies in turok/obl/split are run instead
-for f in "$FW"/checks/obl/*.obl "$FW"/chain-obl/*.obl "$FW"/checks/ellis/obl/*.obl "$FW"/checks/turok/obl/split/*.obl \
+for f in "$FW"/checks/obl/*.obl "$FW"/chain-obl/*.obl "$FW"/checks/ellis/obl/*.obl "$FW"/checks/ellis/obl/third/*.obl "$FW"/checks/turok/obl/split/*.obl \
          $(ls "$FW"/checks/turok/obl/*.obl | grep -v -e '/Donut.obl$' -e '/Push.obl$' -e '/Search.obl$'); do
   "$OBL" run "$f" > /tmp/obl_out.json 2> /tmp/obl_err.txt; rc=$?
   report "${f#$FW/}" $rc "$(head -c 120 /tmp/obl_err.txt)"
