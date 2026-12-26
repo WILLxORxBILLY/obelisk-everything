@@ -69,7 +69,9 @@ if [ "${FULL:-0}" = 1 ]; then
 fi
 
 # 4. .obl files, decided by obelisk-lang (all judgments must be satisfied)
-for f in "$FW"/checks/obl/*.obl "$FW"/chain-obl/*.obl; do
+# the Turok originals Donut, Push and Search do not parse as one file each; their split copies in turok/obl/split are run instead
+for f in "$FW"/checks/obl/*.obl "$FW"/chain-obl/*.obl "$FW"/checks/ellis/obl/*.obl "$FW"/checks/turok/obl/split/*.obl \
+         $(ls "$FW"/checks/turok/obl/*.obl | grep -v -e '/Donut.obl$' -e '/Push.obl$' -e '/Search.obl$'); do
   "$OBL" run "$f" > /tmp/obl_out.json 2> /tmp/obl_err.txt; rc=$?
   report "${f#$FW/}" $rc "$(head -c 120 /tmp/obl_err.txt)"
 done

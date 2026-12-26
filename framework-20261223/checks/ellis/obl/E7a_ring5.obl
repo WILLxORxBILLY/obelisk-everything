@@ -1,0 +1,46 @@
+# E7a. One view or every view. A ring of five places, two colours, 32 cases. iso_c: the ring looks the same both ways from place c.
+model Ring5 {
+  case [c0]
+}
+read k0 = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read k1 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read k2 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read k3 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read k4 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read one = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read d0_1 = other(k0, k1)
+read e0_1 = other(one, d0_1)
+read d0_2 = other(k0, k2)
+read e0_2 = other(one, d0_2)
+read d0_3 = other(k0, k3)
+read e0_3 = other(one, d0_3)
+read d0_4 = other(k0, k4)
+read e0_4 = other(one, d0_4)
+read d1_2 = other(k1, k2)
+read e1_2 = other(one, d1_2)
+read d1_3 = other(k1, k3)
+read e1_3 = other(one, d1_3)
+read d1_4 = other(k1, k4)
+read e1_4 = other(one, d1_4)
+read d2_3 = other(k2, k3)
+read e2_3 = other(one, d2_3)
+read d2_4 = other(k2, k4)
+read e2_4 = other(one, d2_4)
+read d3_4 = other(k3, k4)
+read e3_4 = other(one, d3_4)
+read iso0 = change(e1_4, e2_3)
+read iso1 = change(e0_2, e3_4)
+read iso2 = change(e1_3, e0_4)
+read iso3 = change(e2_4, e0_1)
+read iso4 = change(e0_3, e1_2)
+read u1 = change(e0_1, e1_2)
+read u2 = change(u1, e2_3)
+read uniform = change(u2, e3_4)
+read all1 = change(iso0, iso1)
+read all2 = change(all1, iso2)
+read all3 = change(all2, iso3)
+read every = change(all3, iso4)
+prove force(iso0, 1, uniform, "free")
+refute covers([iso0], uniform)
+prove force(every, 1, uniform, 1)
+prove force(all1, 1, uniform, 1)

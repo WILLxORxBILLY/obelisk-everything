@@ -1,0 +1,12 @@
+# E5b. A line is a flow with two real ends. Three ports: p shrinks, q stretches. Two flows that share an end leave that end alone.
+model Ends {
+  port [P = [1, 0], Q = [0, 1], R = [1, 1]]
+  compare([[P, Q], [Q, R]])
+}
+line pq = line(P, Q)
+line qr = line(Q, R)
+line pr = line(P, R)
+line rq = line(R, Q)
+prove compose(pq, qr)
+prove witness(rq, pq, qr)
+refute witness(pr, pq, qr)

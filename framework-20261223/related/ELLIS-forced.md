@@ -2,7 +2,7 @@
 
 **Saved by the framework session, Dec 26. Notes before reading:**
 - Its Lean files are saved as `checks/EllisForced.lean` (the session's `Forced.lean`) and `checks/EllisFlow.lean` (its `Flow.lean`). Both match the sha256 the session gave and compile here: core, exit 0, no `sorry`, at most propext, Classical.choice and Quot.sound; Mathlib v4.15.0, exit 0, standard axioms.
-- Its 15 `.obl` files (633 judgments) went to Billy in that session and are not here, so the [.obl] items are not rechecked here.
+- Its 15 `.obl` files and the text generator `gen.sh` were sent later and are saved in `checks/ellis/obl/`. All 16 match the session's sha256. `obelisk-lang run` decides all 633 judgments, every file exits 0, and a planted false judgment (in `E6_past.obl`) is rejected with exit 2. `gen.sh` only writes text; I read it before running it in a scratch folder, and its seven outputs match the stated hashes. The files that use `compare`, `turn` or `produce` ran on the stand-in `obelisk-core`, as the chain's own files do.
 - Run 3 reads decision 2 as what puts the arrow of loss in the trace. That is a reading of the decision, not a new premise. Step 79 (Dec 26) applies: which pairs fire also depends on whether the law is written in the language.
 
 # Ellis, forced
