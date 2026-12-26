@@ -2,9 +2,18 @@
 
 Agent-written, Dec 26, 2026, for Billy, by a nested research session (Opus 5.6, xhigh effort) that the framework session started at Billy's request. Saved here verbatim from the report it sent back. Its Lean file is `checks/Lincoln.lean`, rechecked by the framework session (exit 0, no `sorry`; the finite checks use at most `propext`). Its Python checks, its paper proof and its citations have not been rechecked. No repository file was changed by that session.
 
+**Correction from the same session (Dec 26), applied below.** Billy asked that session to answer the report's "next question" with Force. One claim is withdrawn: that "the number five" and "the 3 + 2 split" are separate inputs and that nothing selects five. What holds instead:
+1. On r other pairs, the largest mutually other set has 2r + 1 members: 3, 5, 7 (exhaustive for r = 1, 2, 3).
+2. An even mutually other set always gains one more member, its own free XOR; an odd set never does. This is step 2 seen from the other side (`checks/Five.lean`, all sizes).
+3. On two pairs, any four mutually other profiles force the fifth (Lean).
+4. Each five-set has exactly 2 members inside one pair and 3 joint members (Lean). So 3 + 2 is forced if the record keeps which two pairs they are.
+5. By Force: the question "is the largest mutually other set five?" is free on the chain as it stands, forced 0 on one pair, and forced 1 on exactly two pairs.
+
+So what is supplied is **a second other pair** (and the charge rule), not "five" and "3 + 2" separately. The open question becomes: does anything in the chain force a second other pair, and no third? Performing comparisons never leaves the first pair (Lean), so the growth process does not supply it. `checks/Five.lean` was rechecked by the framework session (exit 0, `propext` only). That session's `.obl` checks (116 judgments) and Python checks are not saved here.
+
 ## The answer in one paragraph
 
-Lincoln's central question is why matter comes in three copies, called generations. **Obelisk does not answer it, and I found no Obelisk claim that it does.** My brief said the repository has claims that force particle content and the number of generations. I searched the text files, including those inside the zip archives, and found none. There is one exact contact, and it is about a single generation. Take five mutually other items. Obelisk's step 2 gives exactly 16 derivable readings, and the constant is not one of them. Those 16 readings are the 16 particle states of one generation in a well-known 1970s scheme, and the missing constant is the known left–right imbalance of matter. The five, the split into 3 + 2, and the charge rule are supplied, not derived. Beyond that, Obelisk gives no strong force, no masses, no difference between matter and antimatter, and no number with a unit. By Lincoln's own test, it is mathematics so far, not yet physics. The first number it would have to produce is **3**, from premises that do not already contain it.
+Lincoln's central question is why matter comes in three copies, called generations. **Obelisk does not answer it, and I found no Obelisk claim that it does.** My brief said the repository has claims that force particle content and the number of generations. I searched the text files, including those inside the zip archives, and found none. There is one exact contact, and it is about a single generation. Take five mutually other items. Obelisk's step 2 gives exactly 16 derivable readings, and the constant is not one of them. Those 16 readings are the 16 particle states of one generation in a well-known 1970s scheme, and the missing constant is the known left–right imbalance of matter. A second other pair and the charge rule are supplied, not derived (corrected; see the note above). Beyond that, Obelisk gives no strong force, no masses, no difference between matter and antimatter, and no number with a unit. By Lincoln's own test, it is mathematics so far, not yet physics. The first number it would have to produce is **3**, from premises that do not already contain it.
 
 **Labels**
 - **[Source]**: a paper, a page, or a repository file says it.
@@ -206,7 +215,7 @@ Lincoln's published standard, turned into steps [Mine]:
 ## 2.11 What each side could give
 
 **Obelisk could offer:**
-- **A clean ledger.** List what is supplied and what is forced for each generation model. For the 16-word scheme: five, 3 + 2, the charge rule and the number of copies are supplied. The charges, the vanishing sums and the left–right imbalance then follow.
+- **A clean ledger.** List what is supplied and what is forced for each generation model. For the 16-word scheme: a second other pair, the charge rule and the number of copies are supplied (corrected). The charges, the vanishing sums and the left–right imbalance then follow.
 - **Quick no-go checks.** Two are here: words alone give no strong force, and signs alone give no matter–antimatter difference. They save time.
 - **The recovery test for searches.** Lincoln notes that a deviation from point-like scattering "would not resolve" whether quarks have parts. In Obelisk's terms, the record does not recover the question, because several causes share one fibre. Asking which extra measurement splits the fibre is useful, though physicists already do this in their own terms.
 
@@ -232,7 +241,7 @@ Lincoln's published standard, turned into steps [Mine]:
 
 | Point | Lincoln / particle physics | Obelisk | Verdict |
 |---|---|---|---|
-| One generation | 16 states | 16 readings of five other items (step 2) | **Same mathematics**; five, 3 + 2 and charges supplied |
+| One generation | 16 states | 16 readings of five other items (step 2) | **Same mathematics**; a second other pair and charges supplied (corrected) |
 | Left–right imbalance | Matter is chiral | No constant when n is odd | **Same mathematics** |
 | Antiparticle | All charges reversed | Add the constant | **Same**, inside that scheme |
 | Preon table | Three letters, 1-3-3-1 | Three of the five letters | **Same table**; parts against labels |

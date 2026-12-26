@@ -17,7 +17,7 @@ That deeper report and its 15-theorem Lean file went to Billy in that session. T
 3. Turok's free box-squared field sits exactly on the boundary (Lean).
 4. A ghost sector can perform exact transposition, with −1/2 on the singlet (Lean).
 
-It also withdrew the toy model proposed in section 7 of its second report: a turn that is other to κ does not preserve the indefinite inner product (it is not Krein-unitary). Its files went to Billy in that session.
+*Later still:* run with interactions on, that session reports four things. In the exact perfect-square theory the field stays on the boundary at every loop order; this rests on two symmetries and on published loop results. Any nonzero mass split sends the interacting field to the interior, where some process has negative probability; this corrects its earlier claim that a split one way is safe, which holds only for a free field. Loop numbers alone do not decide the side; one fact does: is the mass split zero? And a new Lean theorem shows that in finite systems one complex energy forces a negative probability, so no ghost parity exists. Its files went to Billy in that session. It also withdrew the toy model proposed in section 7 of its second report: a turn that is other to κ does not preserve the indefinite inner product (it is not Krein-unitary). Its files went to Billy in that session.
 
 **How to read the labels.**
 - **[source]**: a paper or an Obelisk file says it.
