@@ -69,4 +69,10 @@ for name in ('NoIdle','Witness'):
         print(f"{'SAME   ' if same else 'CHANGED'} lean/{name}.lean")
         ok&=same
     else: print(f"SKIPPED lean/{name}.lean (needs toolchain leanprover/lean4:v4.36.0)")
+# the dependency map of Chain.lean (needs the same toolchain)
+if os.path.exists(lean):
+    r=subprocess.run([sys.executable,'-I',os.path.join(HERE,'lean_deps.py')],capture_output=True,text=True,timeout=1800)
+    same=norm(r.stdout)==norm(open(os.path.join(HERE,'lean','Deps.log')).read())
+    print(f"{'SAME   ' if same else 'CHANGED'} lean_deps.py (lean/Deps.log)")
+    ok&=same
 print("ALL SAME" if ok else "SOME CHECKS CHANGED: read the differences above")

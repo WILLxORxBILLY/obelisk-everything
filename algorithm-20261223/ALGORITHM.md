@@ -831,6 +831,14 @@ These are general theorems, not finite cases:
 - row 18 for every policy, state space and transcript length, and row 28 for every machine;
 - rows 22, 29, 31 and 38 for every graph, list of columns or number of sites.
 
+**How the proofs hang together.** Lean itself computes this from the proof terms (`checks/lean_deps.py`, log `checks/lean/Deps.log`). There are 151 theorems: the 144 of `Chain.lean` and the 7 axioms of the comparison structure, which act as roots. By what each named theorem finally rests on:
+- **pure logic, no algebra:** rows 1 to 7, 10, 12, 13, 15 to 21, 23, 24 and 34. These are the test and everything shaped like it: repair, force, release, conservation, derive, compile.
+- **the comparison-space axioms** (an exponent-two group with an alternating form): rows 8, 9, 11, 14, 27, 32, 33, 35 and 36. These are the turn algebra, the Four-Name, Shared Sign and Transport Dichotomy theorems, and the symplectic basis.
+- **the Fredholm alternative over GF(2):** rows 29 to 31, and with the axioms or walks also rows 37 and 38.
+- **walks on graphs:** rows 22 and 38. **Counting classes:** row 28. **Finite sums:** rows 25 and 26.
+
+My reading of this map: no proof cites `recovery_iff_constant_on_fibres` as a lemma. Most state or use the test's own condition, equal records give equal answers, directly. So in this chain the test works as the shared definition. The proofs that need a map built out of records each build their own, and none cites row 1. They are row 1 itself (the decoder), row 2 (`repair_alphabet`: an injection per fibre), row 10 (the message as its class), row 16 (the action on records), row 21 (the formula) and row 22 (the potential r).
+
 Together they confirm in Lean what the sibling framework walkthrough (agent-written) calls "the one comparison B and its one test, read at a different level" (`framework-20261223/FRAMEWORK.md` on branch `claude/obelisk-framework-walkthrough`): the crossing law, the witness flip, composition, the repair criterion and the release law all follow from the test and the turn algebra.
 
 **2. The record's own Lean, read for gaps** (`checks/lean_audit.py`, log `checks/lean_audit.log`). This is reading only: nothing in the collection was compiled or run. The task forbids running programs from the collection, and most of its Lean needs Lean 4.36 and Mathlib.
