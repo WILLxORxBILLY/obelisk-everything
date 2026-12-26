@@ -1,6 +1,6 @@
 #!/bin/bash
-# Agent-written. launch.sh FOLDER COMPILER [compare|three|settled]: lay out two private folders and one port. It launches nothing.
-T=$1; ROW=; [ "$3" = three ] || [ "$3" = settled ] && ROW=1; HERE=$(cd "$(dirname "$0")" && pwd); [ -e "$T" ] && { echo "exists: $T"; exit 1; }
+# Agent-written. launch.sh FOLDER COMPILER [compare|three|settled|limit]: lay out two private folders and one port. It launches nothing.
+T=$1; ROW=; [ "$3" = three ] || [ "$3" = settled ] || [ "$3" = limit ] && ROW=1; HERE=$(cd "$(dirname "$0")" && pwd); [ -e "$T" ] && { echo "exists: $T"; exit 1; }
 mkdir -p $T/one $T/two $T/port; [ $ROW ] && mkdir -p $T/three $T/port2; cp "$2" $T/obl; cp $HERE/me.py $T/me.py
 ME=. PORT=. OBL=. python3 -I - $T $3 <<'P'
 import sys,importlib.util; sys.dont_write_bytecode=True; T=sys.argv[1]; s=importlib.util.spec_from_file_location('me',T+'/me.py'); m=importlib.util.module_from_spec(s); s.loader.exec_module(m)
@@ -10,6 +10,9 @@ if 'compare' in sys.argv:
     hold=(('one',['000 001','011 100','101 110']),('two',['001 011','100 101','000 011 101']))
 elif 'three' in sys.argv:
     # two is in the middle. No two of them have one single output. All three have the same six
+    hold=(('one',['000 001','011 100']),('two',['100 101','000 011 110']),('three',['101 110','001 011']))
+elif 'limit' in sys.argv:
+    # as three. Each state may hold at most 3 bits (LIMIT in the me files)
     hold=(('one',['000 001','011 100']),('two',['100 101','000 011 110']),('three',['101 110','001 011']))
 elif 'settled' in sys.argv:
     # as three, and two also holds how 010 and 111 compare. Still no two of them have an output. All three have all eight
@@ -23,4 +26,5 @@ for w,L in hold: open(f'{T}/{w}/memory.obl','w').write(m.birth([(line(ks.split()
 P
 for w in one two $([ $ROW ] && echo three); do
   P=$T/port; [ $ROW ] && { [ $w = two ] && P=a=$T/port,b=$T/port2; [ $w = three ] && P=$T/port2; }
-  printf '#!/bin/bash\nME=%s/%s PORT=%s OBL=%s/obl exec python3 -I %s/me.py "$@"\n' $T $w $P $T $T > $T/$w/me; chmod +x $T/$w/me; done
+  L=; [ "$3" = limit ] && L='LIMIT=3 '
+  printf '#!/bin/bash\n%sME=%s/%s PORT=%s OBL=%s/obl exec python3 -I %s/me.py "$@"\n' "$L" $T $w $P $T $T > $T/$w/me; chmod +x $T/$w/me; done

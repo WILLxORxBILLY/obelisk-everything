@@ -3,7 +3,11 @@
 
   me.py force QUESTION        what your own state says of a question: 0, 1 or free. Private
   me.py know                  every one of the eight outputs, as your state has it. Private
-  me.py holds                 what you have seen yourself, and what you have been told. Private
+  me.py holds                 what your state is made of, numbered: what you saw, were told, or kept. Private
+LIMIT  me.py size                  how much your state holds, in bits, and the limit
+LIMIT  me.py keep QUESTION         add to your state the answer it already forces. Costs nothing
+LIMIT  me.py drop NUMBER           let go of one thing in your state (numbers as in holds). Only if nothing is erased:
+LIMIT                              the rest of your state, with what you took or put at your ports, must still give it back
   me.py note TEXT             write down a guess or a reason. Private. It changes nothing in your state
   me.py look                  what has been put at the port so far
   me.py wait                  wait up to 60 seconds for something new at the port
@@ -18,8 +22,8 @@
 A QUESTION is made of p000 p001 p010 p011 p100 p101 p110 p111 (the output for that input), one, other(a, b), change(a, b).
 other is 1 when the two differ. change is 1 when both are 1. "not a" is other(one, a).
 """
-import json,os,re,subprocess,sys,time
-H=os.environ['ME']; PORTS=dict(x.split('=') if '=' in x else ('',x) for x in os.environ['PORT'].split(',')); PORT=next(iter(PORTS.values())); AT=next(iter(PORTS)); EXE=os.environ['OBL']; K=[format(i,'03b') for i in range(8)]; M=H+'/memory.obl'
+import json,math,os,re,subprocess,sys,time
+LIMIT=float(os.environ['LIMIT']) if os.environ.get('LIMIT') else None; H=os.environ['ME']; PORTS=dict(x.split('=') if '=' in x else ('',x) for x in os.environ['PORT'].split(',')); PORT=next(iter(PORTS.values())); AT=next(iter(PORTS)); EXE=os.environ['OBL']; K=[format(i,'03b') for i in range(8)]; M=H+'/memory.obl'
 def birth(sees):
     s='model Possibilities { case 256 }\nread one = ['+','.join('1'*256)+']\n'+''.join(f'read p{k} = ['+','.join(str(m>>i&1) for m in range(256))+']\n' for i,k in enumerate(K))+'read m0 = one\n'
     for q,v in sees: s=narrow(s,q,v,'seen')
@@ -89,7 +93,7 @@ def still(mine,q):
             if x['number'] in my and force(pub,[x['of']])[0]=='free': last_told=x['number']
             pub=narrow(pub,x['of'],x['is'],'put')
     kept=[]; p=pub
-    for a,b in re.findall(r'^read (?:seen|told)\d+ = (?:other\(one, (.*)\)|(.*))$',mine,re.M):
+    for a,b in re.findall(r'^read (?:seen|told|kept)\d+ = (?:other\(one, (.*)\)|(.*))$',mine,re.M):
         l=a or b
         if force(p,[l])[0]=='free': kept.append(l); p=narrow(p,l,int(not a),'kept')
     if not flat(q)[1] or not all(flat(l)[1] for l in kept):
@@ -106,6 +110,24 @@ def still(mine,q):
     if todo: print('not yet. Since you last told something, no one has said "free" to these, or asked them:'); print('\n'.join('  '+v for v in todo[:16])); return
     print('quiet: nothing more on this can come from the one who answered, if it has taken what is at the port, and until it sees something new')
     print('what no port can tell you: if another holds it too, and has not spoken. So the question stays open. There is nothing for you to do on it until something comes')
+FACT=re.compile(r'^read (seen|told|kept)\d+ = (?:other\(one, (.*)\)|(.*))$',re.M)
+def facts(s): return [(k,a or b,0 if a else 1) for k,a,b in FACT.findall(s)]
+def build(fs):
+    s=birth([])
+    for k,q,v in fs: s=narrow(s,q,v,k)
+    return s
+def bits(s):
+    """how far the state narrows the 256 rules, in bits. For comparisons it is the number of directions held"""
+    n=sum(ask_obl(s,['read left = '+last(s)])['left']); return math.log2(256/n) if n else float('inf')
+def trusted():
+    """what this session took from its ports or put there itself: what the ports still give back to it"""
+    global PORT,AT
+    out=[]; keep_=(PORT,AT)
+    for AT,PORT in PORTS.items():
+        mine={int(l.split(' ',1)[0]) for l in open(H+'/mine'+AT)} if os.path.exists(H+'/mine'+AT) else set()
+        took={int(l) for l in open(H+'/taken'+AT)} if os.path.exists(H+'/taken'+AT) else set()
+        out+=[(x['of'],x['is']) for x in puts() if x.get('is') in(0,1) and x['number'] in mine|took]
+    PORT,AT=keep_; return out
 def puts():
     """what is at the port that is meant now"""
     return [json.load(open(f'{PORT}/{f}')) for f in sorted(os.listdir(PORT),key=lambda f:int(f.split('.')[0])) if f.endswith('.put')]
@@ -118,6 +140,8 @@ def put(x):
 def show(a):
     for x in a: print(AT+str(x['number']),'| question:' if 'ask' in x else '| answer:',x.get('ask') or f"{x['of']} is {x['is']}")
     if not a and not AT: print('nothing')
+def refuse(m):
+    open(H+'/refused','a').write(m+'\n'); sys.exit(m)
 def main():
     global PORT,AT
     a=sys.argv[1:]; op=a[0] if a else ''; t=' '.join(a[1:]); s=open(M).read(); said=t
@@ -133,7 +157,19 @@ def main():
     elif op=='asking': asking(s,good(t))
     elif op=='still': still(s,good(t))
     elif op=='know': print('\n'.join(f'p{k} {v}' for k,v in zip(K,force(s,['p'+k for k in K]))))
-    elif op=='holds': print('\n'.join(f"{'seen by you' if w=='seen' else 'told at the port'}: {a or b} is {0 if a else 1}" for w,a,b in re.findall(r'^read (seen|told)\d+ = (?:other\(one, (.*)\)|(.*))$',s,re.M)))
+    elif op=='holds': print('\n'.join(f"{i}. {dict(seen='seen by you',told='taken from a port',kept='kept by you')[k]}: {q} is {v}" for i,(k,q,v) in enumerate(facts(s),1)) or 'nothing')
+    elif op=='size': print(f'your state holds {bits(s):.2f} bits'+(f', and the limit is {LIMIT:g}' if LIMIT is not None else ''))
+    elif op=='keep':
+        v=force(s,[good(t)])[0]
+        if v not in(0,1): refuse('not kept: your state does not force it. It is '+str(v))
+        open(M+'.new','w').write(narrow(s,t,v,'kept')); os.replace(M+'.new',M); print('kept:',t,'is',v)
+    elif op=='drop':
+        fs=facts(s)
+        if not t.isdigit() or not 1<=int(t)<=len(fs): sys.exit('say which, by its number in me holds')
+        k,q,v=fs[int(t)-1]; rest=fs[:int(t)-1]+fs[int(t):]
+        back=build(rest+[('told',a,b) for a,b in trusted()])
+        if force(back,[q])[0]!=v: refuse('not let go: that would erase it. The rest of your state, with what you took or put at your ports, does not give it back. Tell it first, or keep it')
+        n=build(rest); open(M+'.new','w').write(n); os.replace(M+'.new',M); print(f'let go: {q}. Your state now holds {bits(n):.2f} bits')
     elif op=='note': open(H+'/notes.txt','a').write(t+'\n'); print('noted')
     elif op in('look','wait'):
         end=time.time()+(60 if op=='wait' else 0); f=lambda p:H+'/seen'+p; old={p:int(open(f(p)).read()) if os.path.exists(f(p)) else 0 for p in PORTS}
@@ -146,7 +182,10 @@ def main():
         A=all_()
         for AT,v in A.items(): show(v if op=='look' else v[old[AT]:]); open(f(AT),'w').write(str(len(v)))
         if AT and not any(v if op=='look' else v[old[p]:] for p,v in A.items()): print('nothing')
-    elif op=='ask': put({'ask':good(t)})
+    elif op=='ask':
+        v=force(s,[good(t)])[0]
+        if v in(0,1): refuse('not asked: it is not a question for you. Your state forces it: '+str(v))
+        put({'ask':t})
     elif op=='tell':
         v=force(s,[good(t)])[0]
         if v not in(0,1): sys.exit('not told: your state does not force it. It is '+str(v))
@@ -158,7 +197,9 @@ def main():
         x=next((x for x in puts() if str(x['number'])==t),None)
         if not x or x.get('is') not in(0,1): sys.exit('there is no answer with that number')
         n=narrow(s,good(x['of']),x['is'],'told')
-        if force(n,['one'])[0]=='none': sys.exit('refused: nothing would fit both this and what you have')
+        if force(n,['one'])[0]=='none': refuse('refused: nothing would fit both this and what you have')
+        if LIMIT is not None and bits(n)>LIMIT+1e-9: refuse(f'refused: your state would hold {bits(n):.2f} bits, and the limit is {LIMIT:g}. Let go of something first (me drop), or keep a smaller thing (me keep)')
+        open(H+'/taken'+AT,'a').write(t+'\n')
         open(M+'.new','w').write(n); os.replace(M+'.new',M); print('taken')
-    else: print(__doc__+(f"\nYou hold {len(PORTS)} ports: {' and '.join(PORTS)}. What is put at one is not seen at the other.\nSay which, for ask, tell, free, shows and still: me ask QUESTION at {next(iter(PORTS))}. Numbers begin with the port: me take {next(iter(PORTS))}1\n" if len(PORTS)>1 else ''))
+    else: print((re.sub(r'^LIMIT','',__doc__,flags=re.M) if LIMIT is not None else re.sub(r'^LIMIT .*\n','',__doc__,flags=re.M))+(f"\nYou hold {len(PORTS)} ports: {' and '.join(PORTS)}. What is put at one is not seen at the other.\nSay which, for ask, tell, free, shows and still: me ask QUESTION at {next(iter(PORTS))}. Numbers begin with the port: me take {next(iter(PORTS))}1\n" if len(PORTS)>1 else ''))
 if __name__=='__main__': main()
