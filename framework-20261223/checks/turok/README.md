@@ -8,11 +8,12 @@ Agent-written by the framework session. The nested Turok session sent these file
 
 ## Status
 
-| File | Hash | Recheck |
-|---|---|---|
-| `PushLink.lean` | matches | waits for `GhostParity.lean` |
-| `Matter.lean` | matches | waits for the import chain up to `Space.lean` |
-| `obl/Donut.obl` | matches | `obelisk-lang`: all four model sections satisfied (`obl/split/`, receipts in `obl/receipts/`); a planted false spinor-sign judgment was rejected |
-| `obl/Matter.obl` | matches | `obelisk-lang`: all satisfied |
+All files below match the sha256 the session gave.
 
-The remaining files are still arriving.
+**`.obl`: all 12 files pass on `obelisk-lang`** (receipts in `obl/receipts/`). Two needed a form the record's evaluator accepts, with no judgment changed:
+- `Donut.obl` and `Push.obl` have more than one `model`; `obelisk-lang` allows one per file, so they are also given split in `obl/split/`.
+- `Search.obl` names a column `cancel`, which is one of the 32 reserved `.obl` words; `obl/split/Search_renamed.obl` renames that column to `cancels` and passes.
+- A planted false spinor-sign judgment in `Donut.obl` was rejected.
+- In all files but `Donut.obl` the columns come from the session's Python; the recheck tests the judgments, not the columns.
+
+**Lean: saved, hash-matched, not yet compiled.** `PushLink`, `Constraint`, `Resolved`, `Rigid`, `Space`, `Matter`. They all import `GhostParity.lean` (about 61 KB), which is not here yet, so none can compile until it arrives. `OneWay`, `Vacuum`, `Complement`, `Tower`, `GhostModel` and `GhostParityControl` were also sent and are not yet saved.
