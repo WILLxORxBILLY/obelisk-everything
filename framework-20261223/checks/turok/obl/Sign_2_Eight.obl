@@ -1,0 +1,20 @@
+# 2. Eight fermions: four loop bits x1..x4.  Agent-written, 2026-12-26.  Eight words only.
+# k odd loops give the phase i^(k p(1)), p(1) = 1 + 2h with the direction h free.
+# low bit = other of all four; high bit = every pair by change, plus h times the low bit.
+# spinor rule: x1 and x2 differ, x3 and x4 differ.   the other two rules: x1 = x2 and x3 = x4.
+model Eight { case [c00000, c00001, c00010, c00011, c00100, c00101, c00110, c00111, c01000, c01001, c01010, c01011, c01100, c01101, c01110, c01111, c10000, c10001, c10010, c10011, c10100, c10101, c10110, c10111, c11000, c11001, c11010, c11011, c11100, c11101, c11110, c11111] }
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read x1 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read x2 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read x3 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read x4 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read h = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+# the phase is a sign, never i, for all three rules
+prove force(change(other(x1,x2),other(x3,x4)),1,other(x1,other(x2,other(x3,x4))),0)
+prove force(change(other(one,other(x1,x2)),other(one,other(x3,x4))),1,other(x1,other(x2,other(x3,x4))),0)
+# the spinor rule gets a minus, for either direction h
+prove force(change(other(x1,x2),other(x3,x4)),1,other(other(change(x1,x2),other(change(x1,x3),other(change(x1,x4),other(change(x2,x3),other(change(x2,x4),change(x3,x4)))))),change(h,other(x1,other(x2,other(x3,x4))))),1)
+# the other two are swapped, with nothing extra: the sign is other(x1,x3), which is what tells them apart
+prove force(change(other(one,other(x1,x2)),other(one,other(x3,x4))),1,other(other(other(change(x1,x2),other(change(x1,x3),other(change(x1,x4),other(change(x2,x3),other(change(x2,x4),change(x3,x4)))))),change(h,other(x1,other(x2,other(x3,x4))))),other(x1,x3)),0)
+# control: one pair alone (4 fermions) does not give a sign at all
+prove force(other(x1,x2),1,other(x1,x2),1)
