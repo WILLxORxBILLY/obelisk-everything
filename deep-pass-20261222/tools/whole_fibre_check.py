@@ -47,7 +47,21 @@ def run(n, es, rounds, k=1):
 
 
 def limit(n, es, exact_rounds=11, iters=1500):
-    hist, grew, row, B, rep = run(n, es, exact_rounds)
+    # run exact rounds until every meaning of the positive closure exists (corrected Dec 26: a map started on an
+    # unfinished reach never creates the missing meanings)
+    while True:
+        hist, grew, row, B, rep = run(n, es, exact_rounds)
+        F0 = {m for m in hist[-1] if m}
+        clo = set(F0)
+        while True:
+            new = {u ^ v for u in clo for v in clo if u in rep and v in rep and B(rep[u], rep[v])} - clo
+            for u in list(clo):
+                for v in list(clo):
+                    if u in rep and v in rep and B(rep[u], rep[v]) and (u ^ v) not in rep: rep[u ^ v] = rep[u] ^ rep[v]
+            if not new: break
+            clo |= new
+        if clo == F0 and all(hist[-1][m] > hist[-2].get(m, 0) for m in F0 if any(B(rep[m], rep[x]) for x in F0)): break
+        exact_rounds += 2
     F = sorted(m for m in hist[-1] if m)
     idx = {m: i for i, m in enumerate(F)}
     pairs = [(idx[u], idx[v], idx[u ^ v]) for a, u in enumerate(F) for v in F[a + 1:] if B(rep[u], rep[v]) and (u ^ v) in idx]

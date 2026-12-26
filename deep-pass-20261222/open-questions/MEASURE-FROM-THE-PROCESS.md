@@ -247,3 +247,20 @@ So at one qubit equal weight is not where the process ends, but it is the exact 
 - edges on d marks: max(d − 4, 2)/(d − 2), rising toward 1.
 
 **So (my reading).** In every connected family above one qubit that was checked (up to rank 8), equal weight attracts. For the full and quadratic families it attracts more strongly as the rank grows; for the edges families less so, with the ratio rising toward 1. At one qubit equal weight is the exact geometric centre of a lasting two-phase swing.
+
+## Quantities that move one way (Dec 26)
+
+Check: `../tools/monotone_check.py` (log beside it). Convergence to equal weight is checked, not proved. A standard route to a proof is a quantity that moves one way at every step. Six candidates were tested along the share map: every connected reach with more than 3 meanings up to 6 items (149), and 29 random tables of 7 to 9 items, for 40 steps. A quantity passes if it never moves the wrong way, and moves strictly while the shares are still visibly unequal.
+
+| Quantity | Up to 6 items | Random 7 to 9 items |
+|---|---|---|
+| entropy rises | 149 of 149 | 29 of 29 |
+| largest share / smallest share falls | 149 of 149 | 29 of 29 |
+| sum of log shares rises | 149 of 149 | 29 of 29 |
+| sum of squared shares falls | 149 of 149 | 29 of 29 |
+| smallest share rises | 123 of 149 | 27 of 29 |
+| largest share falls | 118 of 149 | 28 of 29 |
+
+At one qubit the map sends shares to their reciprocals, which leaves the ratio of the largest share to the smallest exactly unchanged (checked). So that ratio is conserved at one qubit, and fell at every step in every larger connected family tested. Any of the first four would prove convergence if it could be shown to move one way in general; that is not done.
+
+**A fix found on the way.** The first run started the map after 4 exact rounds. On one 9-item table the reach was then still filling (246 of its 255 meanings), and the map can never create a missing meaning. That gave a false counterexample. `whole_fibre_check.py` now runs exact rounds until the reach is complete, and the three checks that use it were rerun: all pass.
