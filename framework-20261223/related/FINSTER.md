@@ -2,6 +2,15 @@
 
 Agent-written, Dec 26, 2026, by a nested research session (Opus 5.6, xhigh effort) that the framework session started at Billy's request. Saved here verbatim from the report it sent back. Its Lean file is `checks/FinsterBridge.lean` (Lean 4.15.0, Mathlib v4.15.0). It matches the SHA-256 the session gave, and the framework session rechecked it: exit 0, 14 theorems, no `sorry`, standard axioms only. Its Python checks and citations have not been rechecked. No repository file was changed by that session.
 
+**Second pass from the same session (Dec 26), at Billy's request, not yet rechecked here.** It corrects five points of this report:
+1. "The radius τ is supplied" is superseded. If the record is the causal class and the words must have least action, only τ² = 2 is left. Below 2, other and silent pairs are both timelike; above 2, the words are not least (Lean: `words_lose`).
+2. The two-cell question at τ² = 2 is answered yes, with eigenvalues fixed: action ≥ 8n/(2n + 1) for all points 1 + √2·U with U² = 1 and tr U = 0 on ℂ^{2n} (Lean: `least_action`). 2n + 1 mutually other words reach it, and that many exist only for n = 1, 2. Two steps (the two-projection theorem and a Clifford dimension fact) are on paper.
+3. For one and two cells the minimizers are only such word sets, with opposites and equal weights (paper, key step in Lean).
+4. The boundedness term is now included for 0 ≤ κ ≤ 1 + 1/(2n), eigenvalues fixed (Lean).
+5. "Roles reversed" is resolved at τ² = 2 as a pattern match only: other pairs sit on the light-cone edge, where arXiv:2004.11785 also expects commutators not to vanish.
+
+Still open: three cells; two cells with free eigenvalues. Still supplied: Finster's action, the complex space of dimension 2n, the fixed trace. Its files (FORCED.md, Forced.lean, check_forced.py) went to Billy in that session.
+
 ## The answer in one paragraph
 
 Finster's theory and Obelisk both start from pairs, and they meet at one exact place. Take an Obelisk word P and turn it into one of Finster's spacetime points by writing x = 1 + τP, where τ is a radius. For τ² ≥ 2, two different words are **other** exactly when Finster calls their points **spacelike**, and **silent** exactly when he calls them **timelike**. The one exception is a word and its opposite, which are silent but spacelike. So, up to sign, Obelisk's comparison B is Finster's causal relation on these points. At exactly τ² = 2, the six signed words of one cell (±X, ±Y, ±Z) are also a least-action configuration. Finster and Schiefeneder use that same octahedron as their simplest example. I proved a finite version of this in Lean. The match has three limits. The radius τ is supplied, not derived. The meaning is reversed: in Finster's theory spacelike pairs do not interact, and in Obelisk other pairs are the ones that act. And the action cannot choose what fires, because every Obelisk turn is a symmetry of the action. The large claims of Finster's theory (the Standard Model gauge group, three generations, Einstein's equations) use a specific input vacuum and have no counterpart in Obelisk. I found no claim in this repository that Obelisk derives particles.
