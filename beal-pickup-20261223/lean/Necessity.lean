@@ -121,7 +121,7 @@ structure P where
   lc : Bool
   lx : Bool
 
-def St := Bool × Bool × Bool
+abbrev St := Bool × Bool × Bool
 
 def stepL (d : P) (l : Bool × Bool × Bool) (s : St) : St :=
   let (α, β, γ) := s
@@ -295,7 +295,142 @@ def any10 (f : P → Bool) : Bool :=
 theorem control_connected_passes : any10 (fun d => !(atMostOne d) && law8 d wordABC) = true := by
   decide +kernel
 
+/-! ## Section 14s: the fourth participant -/
+
+def stN0 (d : P) (w : List (Bool × Bool × Bool)) (s0 : St) : Nat → St
+  | 0 => s0
+  | n + 1 => stepW d w (stN0 d w s0 n)
+
+theorem pow_comb0 (a b c base l : V) (w : List (Bool × Bool × Bool)) (s0 : St) (n : Nat) :
+    powA F a b c w n (comb F a b c base s0.1 s0.2.1 s0.2.2) =
+      comb F a b c base (stN0 (data F a b c base l) w s0 n).1 (stN0 (data F a b c base l) w s0 n).2.1
+        (stN0 (data F a b c base l) w s0 n).2.2 := by
+  induction n with
+  | zero => rfl
+  | succ k ih =>
+    show act F a b c w (powA F a b c w k _) = _
+    rw [ih, act_comb F a b c base l]; rfl
+
+theorem reading0 (a b c base l : V) (w : List (Bool × Bool × Bool)) (s0 : St) (n : Nat) :
+    F.B l (powA F a b c w n (comb F a b c base s0.1 s0.2.1 s0.2.2)) =
+      rd (data F a b c base l) (stN0 (data F a b c base l) w s0 n) := by
+  rw [pow_comb0 F a b c base l w s0 n, B_comb]; rfl
+
+theorem lv_comb (a b c : V) (p q r : Bool) : lv F a b c p q r = comb F a b c F.zero p q r := by
+  unfold lv comb; rw [zero_l]
+
+theorem data_zero (a b c l : V) :
+    data F a b c F.zero l = ⟨F.B a b, F.B a c, F.B b c, false, false, false, F.B l a, F.B l b, F.B l c, false⟩ := by
+  simp only [data, F.Bsym a F.zero, F.Bsym b F.zero, F.Bsym c F.zero, F.Bsym l F.zero, B_zero_l]
+
+def law5from (d : P) (w : List (Bool × Bool × Bool)) (s0 : St) : Bool :=
+  (List.range 5).all fun n => rd d (stN0 d w s0 (n + 2)) == !(rd d (stN0 d w s0 n))
+
+/-- the reading lv p' q' r' compared with each actor, from the actors' comparisons -/
+def spanP (gab gac gbc p' q' r' : Bool) : P :=
+  ⟨gab, gac, gbc, false, false, false,
+   (q' && gab) ^^ (r' && gac), (p' && gab) ^^ (r' && gbc), (p' && gac) ^^ (q' && gbc), false⟩
+
+def all9 (f : Bool → Bool → Bool → Bool → Bool → Bool → Bool → Bool → Bool → Bool) : Bool :=
+  bools.all fun g1 => bools.all fun g2 => bools.all fun g3 => bools.all fun p => bools.all fun q =>
+  bools.all fun r => bools.all fun p' => bools.all fun q' => bools.all fun r' => f g1 g2 g3 p q r p' q' r'
+
+theorem check_span :
+    all9 (fun g1 g2 g3 p q r p' q' r' => !(law5from (spanP g1 g2 g3 p' q' r') wordABC (p, q, r))) = true := by
+  decide +kernel
+
+/-- Three actors cannot carry the quarter turn alone: if the start and the reading are both
+combinations of the actors, the reading never obeys the law, in every carrier. -/
+theorem span_never (a b c : V) (p q r p' q' r' : Bool) :
+    ¬ (∀ n, F.B (lv F a b c p' q' r') (powA F a b c wordABC (n + 2) (lv F a b c p q r)) =
+        !(F.B (lv F a b c p' q' r') (powA F a b c wordABC n (lv F a b c p q r)))) := by
+  intro h
+  rw [lv_comb F a b c p q r] at h
+  have hd : data F a b c F.zero (lv F a b c p' q' r') = spanP (F.B a b) (F.B a c) (F.B b c) p' q' r' := by
+    rw [data_zero, B_lv, B_lv, B_lv, F.Bself a, F.Bself b, F.Bself c, F.Bsym b a, F.Bsym c a, F.Bsym c b]
+    simp only [spanP, Bool.and_false, Bool.false_xor, Bool.xor_false]
+  have l5 : law5from (data F a b c F.zero (lv F a b c p' q' r')) wordABC (p, q, r) = true := by
+    unfold law5from
+    apply List.all_eq_true.mpr
+    intro n _
+    have e1 := reading0 F a b c F.zero (lv F a b c p' q' r') wordABC (p, q, r) (n + 2)
+    have e2 := reading0 F a b c F.zero (lv F a b c p' q' r') wordABC (p, q, r) n
+    rw [← e1, ← e2, h n]
+    exact beq_self_eq_true _
+  rw [hd] at l5
+  have h' : (!law5from (spanP (F.B a b) (F.B a c) (F.B b c) p' q' r') wordABC (p, q, r)) = true :=
+    allb (allb (allb (allb (allb (allb (allb (allb (allb check_span (F.B a b)) (F.B a c)) (F.B b c)) p) q) r) p') q') r'
+  rw [l5] at h'
+  exact Bool.noConfusion h'
+
+/-- periodic states give the law at every step from the law at steps 0..3 -/
+theorem law_all (d : P) (w : List (Bool × Bool × Bool)) (s0 : St)
+    (per : stN0 d w s0 4 = s0)
+    (first : ∀ r, r < 4 → rd d (stN0 d w s0 (r + 2)) = !(rd d (stN0 d w s0 r))) :
+    ∀ n, rd d (stN0 d w s0 (n + 2)) = !(rd d (stN0 d w s0 n)) := by
+  have shift : ∀ n, stN0 d w s0 (n + 4) = stN0 d w s0 n := by
+    intro n
+    induction n with
+    | zero => exact per
+    | succ k ih =>
+      rw [show k + 1 + 4 = (k + 4) + 1 by omega]
+      show stepW d w (stN0 d w s0 (k + 4)) = stepW d w (stN0 d w s0 k)
+      rw [ih]
+  have block : ∀ k r, r < 4 → rd d (stN0 d w s0 (r + 4 * k + 2)) = !(rd d (stN0 d w s0 (r + 4 * k))) := by
+    intro k
+    induction k with
+    | zero => intro r hr; simpa using first r hr
+    | succ j ih =>
+      intro r hr
+      rw [show r + 4 * (j + 1) + 2 = (r + 4 * j + 2) + 4 by omega,
+        show r + 4 * (j + 1) = (r + 4 * j) + 4 by omega, shift, shift]
+      exact ih r hr
+  intro n
+  have := block (n / 4) (n % 4) (Nat.mod_lt n (by decide))
+  rwa [show n % 4 + 4 * (n / 4) = n by omega] at this
+
+/-- the four connected patterns, each with an actor as start and a working reading pattern -/
+def goodCases : List (P × St) :=
+  [ (⟨true, true, true, false, false, false, false, false, true, false⟩, (true, false, false)),     -- triangle, start a
+    (⟨false, true, true, false, false, false, false, true, false, false⟩, (true, false, false)),    -- c central, start a
+    (⟨true, false, true, false, false, false, false, false, true, false⟩, (true, false, false)),    -- b central, start a
+    (⟨true, true, false, false, false, false, false, false, true, false⟩, (false, true, false)) ]   -- a central, start b
+
+def good (d : P) (s0 : St) : Bool :=
+  stN0 d wordABC s0 4 == s0 &&
+  (List.range 4).all fun r => rd d (stN0 d wordABC s0 (r + 2)) == !(rd d (stN0 d wordABC s0 r))
+
+theorem check_good : goodCases.all (fun c => good c.1 c.2) = true := by decide +kernel
+
+/-- In every carrier: three actors with a connected comparison pattern, an actor as start, and a
+reading whose comparisons with the actors are as listed (a pattern no combination of the actors
+gives) make a reading that obeys the quarter-turn law at every step. Shown for the triangle;
+the three chains are the other rows of `goodCases`. -/
+theorem quarter_turn_realized_triangle (a b c l : V)
+    (hab : F.B a b = true) (hac : F.B a c = true) (hbc : F.B b c = true)
+    (hla : F.B l a = false) (hlb : F.B l b = false) (hlc : F.B l c = true) :
+    ∀ n, F.B l (powA F a b c wordABC (n + 2) a) = !(F.B l (powA F a b c wordABC n a)) := by
+  have ha : a = comb F a b c F.zero true false false := by
+    rw [← lv_comb]; unfold lv; show a = F.add a (F.add F.zero F.zero); rw [F.zero_r, F.zero_r]
+  have hd : data F a b c F.zero l = ⟨true, true, true, false, false, false, false, false, true, false⟩ := by
+    rw [data_zero, hab, hac, hbc, hla, hlb, hlc]
+  have g := List.all_eq_true.mp check_good _ (List.Mem.head _)
+  simp only [good, Bool.and_eq_true, beq_iff_eq] at g
+  obtain ⟨per, first⟩ := g
+  intro n
+  have k1 := reading0 F a b c F.zero l wordABC (true, false, false) (n + 2)
+  have k2 := reading0 F a b c F.zero l wordABC (true, false, false) n
+  dsimp only at k1 k2
+  rw [← ha] at k1 k2
+  rw [k1, k2, hd]
+  apply law_all _ _ _ per
+  intro r hr
+  have := List.all_eq_true.mp first r (List.mem_range.mpr hr)
+  simpa using this
+
 end Necessity
 #print axioms Necessity.control_connected_passes
 #print axioms Necessity.fewer_than_three_never
 #print axioms Necessity.disconnected_never
+#print axioms Necessity.span_never
+#print axioms Necessity.quarter_turn_realized_triangle

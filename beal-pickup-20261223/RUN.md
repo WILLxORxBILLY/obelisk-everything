@@ -17,7 +17,7 @@ no saved output, now saved (`b16_m13.out`).
     f18_mixture  finite_checks  fork_bridges  fork_occurrence  fork_occurrence_probe  fork_replay
     fork_replay2  least_and_balance  persistence  quarter_turn_actors
     quarter_turn_types  step_adds_distinction  turn_derived  turn_from_grammar
-    update_from_grammar  update_no_erasure  b05_invariant_set  formulation_stops
+    update_from_grammar  update_no_erasure  b05_invariant_set  formulation_stops  existence_search
 
 `quarter_turn_cost.py` takes the dimension: the saved output is `python3 quarter_turn_cost.py 2`.
 `f18_process.py` runs to m = 100 by default. The saved output is `python3 f18_process.py 130`

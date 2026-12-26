@@ -50,7 +50,8 @@ then went down to the primitives of the theory. Three files carry the content:
 - **The quarter turn 0011** (8 to 8d, native in `rooted/`): F16 fibre by fibre plus step 5
   (declared as least turns and least window) force it. For every binary reading the step
   s(i+2) = not s(i) is proved in Lean (14l). In every carrier only three independent,
-  connected actors can produce it (14r, Lean); on GF(2)^6 each such type does (14n). Answer
+  connected actors can produce it (14r, Lean), and they need a fourth participant whose
+  comparisons no combination of them gives (14s, Lean); with one, they do produce it. Answer
   side only (14d).
 - **Not rooted in the primitives** (ROOTS.md):
   - B16, which is number theory on a supplied moment record;

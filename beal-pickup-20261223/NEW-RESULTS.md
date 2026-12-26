@@ -1624,6 +1624,40 @@ Witt's theorem or nondegeneracy would come in.
 Axioms: `propext`, `Classical.choice`, `Quot.sound`; no `sorry`. Run with `lean -j1`; about
 15 seconds.
 
+### 14s. The quarter turn needs a fourth participant (`lean/Necessity.lean`, `existence_search.py`)
+
+14r left open whether every carrier with three independent, connected actors also has a start
+and a reading that make the quarter turn. Searching first, in the same Boolean model, gave a
+sharper answer. The three actors cannot do it alone.
+
+- **`span_never`** (every carrier): if the start and the reading are both combinations of the
+  three actors, the reading never obeys the quarter-turn law.
+  - Either one alone may be a combination. The search finds 16 working cases for each
+    connected pattern with the start in the span, and 16 with the reading in the span.
+  - The two cannot both be.
+- **`quarter_turn_realized_triangle`** (every carrier): actors with all three comparisons
+  positive, start = the actor a, and a reading that is silent to a and b and positive with c
+  make a reading that obeys the law at every step.
+  - The proof checks that the states repeat after four steps and that the law holds on the
+    first four (`law_all`).
+  - The three chain patterns are the other rows of `goodCases`, checked by `check_good`: in
+    each, the start is an actor and there are four working reading patterns. The full
+    statement is written out for the triangle; the other rows follow by the same lemma.
+- **What every working reading has in common** (`existence_search.py`): its comparisons with
+  the three actors are a pattern that no combination of the actors gives.
+
+**What this means.**
+- The quarter turn is carried by three connected actors and one more participant. That
+  participant's comparisons with the actors go beyond what the actors' own span can say.
+- Three independent actors span a space where the comparison has rank 2, so it is
+  degenerate. The fourth participant is what sees past that.
+- The existence of such a reading also forces the actors to be independent. If they summed to
+  zero, the reading's three comparisons would have to sum to zero, and no working pattern does.
+
+In a nondegenerate carrier, independent actors always admit a reading with any pattern. That
+step is standard linear algebra over GF(2) and is not formalized here. On GF(2)^6 it is checked
+(14n).
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
