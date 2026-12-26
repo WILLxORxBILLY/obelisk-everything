@@ -283,6 +283,20 @@ theorem release_theorem :
       have e : Forced S R Q x x = Forced S R Q y x := congrFun hl x
       have hy : Forced S R Q y x := e ▸ hx
       exact h d x y (Forced.symm hy) hr
+/-- Release.md, second claim: "A specified finite alphabet suffices exactly when the graph of classes, with an edge for
+    each conflict, can be colored with that many labels." Here for any alphabet M: a legal message into M is exactly a
+    coloring that is constant on forced classes and gives different colors to the two ends of every conflict. -/
+theorem release_alphabet {M : Type} (L : X → M) :
+    Legal S R Q L ↔ ((∀ x y, Forced S R Q x y → L x = L y) ∧
+      (∀ d x y, R d x = R d y → Q d x ≠ Q d y → L x ≠ L y)) := by
+  constructor
+  · intro hL
+    exact ⟨fun x y h => legal_const_on_forced S R Q L hL h,
+      fun d x y hr hq hl => hq (hL.2.2 d x y hr hl)⟩
+  · intro ⟨hc, hp⟩
+    refine ⟨fun x y e => hc x y (Forced.enc e), fun d x y e1 e2 => hc x y (Forced.view d e1 e2), ?_⟩
+    intro d x y hr hl
+    exact Classical.byContradiction fun hq => hp d x y hr hq hl
 end Release
 
 
@@ -1274,6 +1288,7 @@ end ObeliskChain
 #print axioms ObeliskChain.Comparison.witness_flip
 #print axioms ObeliskChain.Comparison.silent_commute
 #print axioms ObeliskChain.release_theorem
+#print axioms ObeliskChain.release_alphabet
 #print axioms ObeliskChain.Comparison.T_preserves_B
 #print axioms ObeliskChain.symmetry_is_recovery
 #print axioms ObeliskChain.perp_perp_iff_covers

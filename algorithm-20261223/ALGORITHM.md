@@ -4,8 +4,8 @@ Agent-written, 2026-12-23 to 25, for Billy. One document in four parts, plus tem
 
 **How to read the evidence.** Ids in backticks (`Q35`, `ov-fork-005`, `r3-cost-024`) are checked claims in `deep-pass-20261222/`. Each holds an exact quote, a file, a line and a date. "Q" numbers are `WRITE-UP-Q…` in `deep-pass-20261222/claims/WRITE-UP.jsonl`. `SOURCES.md` in this folder gives the file, line and date for every id used here. Where I quote a file directly, the path is given in place. `zip!member` means a file inside a zip. `drive:` means a file on Billy's Drive that is not in this repo; its quote comes from the deep-pass claims.
 
-**Quote checks.** `checks/quote_check.py` looks up every quotation of 20 or more characters in this document (log `checks/quote_check.log`). It never searches my own folder, `algorithm-20261223/`. Agent-written folders (`deep-pass-20261222`, `inventory-20261222`) count only as a last resort, and the log lists any quote found only there; none is. On Dec 25 all 490 quotes were found:
-- 391 in the cited file, sibling-branch files included (read through git);
+**Quote checks.** `checks/quote_check.py` looks up every quotation of 20 or more characters in this document (log `checks/quote_check.log`). It never searches my own folder, `algorithm-20261223/`. Agent-written folders (`deep-pass-20261222`, `inventory-20261222`) count only as a last resort, and the log lists any quote found only there; none is. On Dec 25 all 491 quotes were found:
+- 392 in the cited file, sibling-branch files included (read through git);
 - 37 in a file the same section cites;
 - 4 in a copy of a cited file under the same name;
 - 49 in a Drive zip, where the cited file is in the master zip. That zip is kept only as git parts that are not checked out;
@@ -756,7 +756,7 @@ These are the checks rooted in Obelisk's theory, not only in a study's model.
 
 Billy asked me to follow the math, the logic and the theorems and proofs that came before. Two things were done.
 
-**1. The spine re-proved, independently.** I installed Lean 4.15.0 (core only, no Mathlib) and wrote my own proofs (`checks/lean/Chain.lean`, output `checks/lean/Chain.log`). The file imports nothing from the collection. `Chain.lean` proves 99 theorems: the 59 named in rows 1 to 31 of the table below, and 40 helper lemmas they use. Two more files, `NoIdle.lean` and `Witness.lean`, need Lean 4.36.0 for its ring tactic `grind`, and prove the eight theorems of rows 32 and 33. Every one compiles with no `sorry` and no warning. The logs list the axioms of all 67. They follow the record's chain from the bottom up:
+**1. The spine re-proved, independently.** I installed Lean 4.15.0 (core only, no Mathlib) and wrote my own proofs (`checks/lean/Chain.lean`, output `checks/lean/Chain.log`). The file imports nothing from the collection. `Chain.lean` proves 100 theorems: the 60 named in rows 1 to 31 of the table below, and 40 helper lemmas they use. Two more files, `NoIdle.lean` and `Witness.lean`, need Lean 4.36.0 for its ring tactic `grind`, and prove the eight theorems of rows 32 and 33. Every one compiles with no `sorry` and no warning. The logs list the axioms of all 68. They follow the record's chain from the bottom up:
 
 | # | My theorem | The record's statement it re-proves | Axioms |
 |---|---|---|---|
@@ -769,7 +769,7 @@ Billy asked me to follow the math, the logic and the theorems and proofs that ca
 | 7 | `quarter_turn_unique` | of the 16 rules (a,b) ↦ (b, f(a,b)), only f = ¬a gives one four-cycle (`THE-OPERATIONAL-SPINE §V`) | none |
 | 8 | `Comparison.T_invol`, `Comparison.crossing` | $T_a$ is involutive and $T_aT_x=T_{T_ax}T_a$, for any alternating form on any exponent-two group (Blueprint §03) | `propext` |
 | 9 | `Comparison.witness_flip`, `silent_commute` | $T_v=T_aT_{a+v}T_a$ for a common witness (`witness-scalar/Reduction.md`); silent turns commute (`order_matters_iff`, one direction) | `propext` |
-| 10 | `release_theorem` | "A legal message exists with an unrestricted alphabet if and only if no conflict has its two ends in one forced class." (`obl-reconciliation-20261220/Release.md`, line 15) | standard |
+| 10 | `release_theorem`, `release_alphabet` | "A legal message exists with an unrestricted alphabet if and only if no conflict has its two ends in one forced class." and "A specified finite alphabet suffices exactly when the graph of classes, with an edge for each conflict, can be colored with that many labels." (`obl-reconciliation-20261220/Release.md`, line 15), the second for any alphabet | standard |
 | 11 | `Comparison.T_preserves_B` | "This is a relabeling of profiles that preserves every comparison." (`witness-scalar/Reduction.md`) | `propext` |
 | 12 | `symmetry_is_recovery` | Q is recoverable from R exactly when every bijection preserving R preserves Q (sibling FRAMEWORK step 19; the frame-turn result `Q164` is a special case) | `propext` |
 | 13 | `perp_perp_iff_covers` | the dictionary's display formula $S \vdash q \iff q \in S^{\perp\perp} \iff \operatorname{Covers}(S, q)$ (`1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md`, line 79) | `Quot.sound` |
