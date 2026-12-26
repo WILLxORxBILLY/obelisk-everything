@@ -3539,6 +3539,897 @@ theorem junction_classes (hes : ∀ e ∈ es, e.1 ≠ e.2) (hsens : ∀ σ ∈ S
     subst hx; exact (junction_exact G hes hsens hconn x β₁ β₂).mpr hc
 end JunctionTransport
 
+/-! ## 32. The block structure, built from the graph. A block is a class of edges: two edges are in one block when they
+    are the same edge or lie on a common simple cycle (the standard definition, with every bridge a two-site block). -/
+section JunctionGraph
+theorem nodup_app {Q : Type} : ∀ (A B : List Q), (A ++ B).Nodup ↔ A.Nodup ∧ B.Nodup ∧ ∀ x ∈ A, x ∉ B
+  | [], B => by simp
+  | a :: A, B => by
+    rw [List.cons_append, List.nodup_cons, List.nodup_cons, nodup_app A B]
+    constructor
+    · rintro ⟨h1, h2, h3, h4⟩
+      refine ⟨⟨fun h => h1 (List.mem_append_left B h), h2⟩, h3, fun x hx => ?_⟩
+      cases List.mem_cons.mp hx with
+      | inl e => subst e; exact fun h => h1 (List.mem_append_right A h)
+      | inr e => exact h4 x e
+    · rintro ⟨⟨h1, h2⟩, h3, h4⟩
+      refine ⟨fun h => ?_, h2, h3, fun x hx => h4 x (List.mem_cons_of_mem a hx)⟩
+      rcases List.mem_append.mp h with h | h
+      · exact h1 h
+      · exact h4 a (List.mem_cons_self a A) h
+theorem nodup_rev {Q : Type} : ∀ L : List Q, L.reverse.Nodup ↔ L.Nodup
+  | [] => Iff.rfl
+  | a :: L => by
+    rw [List.nodup_cons, List.reverse_cons, nodup_app, nodup_rev L]
+    constructor
+    · rintro ⟨h1, _, h3⟩
+      exact ⟨fun h => h3 a (List.mem_reverse.mpr h) (List.mem_singleton_self a), h1⟩
+    · rintro ⟨h1, h2⟩
+      exact ⟨h2, nodup_single a, fun x hx hx' => h1 (List.mem_singleton.mp hx' ▸ List.mem_reverse.mp hx)⟩
+theorem nodup_rot {Q : Type} (a : Q) (L : List Q) (h : (a :: L).Nodup) : (L ++ [a]).Nodup := by
+  rw [List.nodup_cons] at h
+  exact (nodup_app L [a]).mpr ⟨h.2, nodup_single a, fun x hx hx' => h.1 (List.mem_singleton.mp hx' ▸ hx)⟩
+theorem concat_inj {Q : Type} (A B : List Q) (x y : Q) (h : A ++ [x] = B ++ [y]) : A = B ∧ x = y := by
+  have h2 : (A ++ [x]).reverse = (B ++ [y]).reverse := by rw [h]
+  rw [List.reverse_append, List.reverse_append] at h2
+  have h3 : x :: A.reverse = y :: B.reverse := h2
+  exact ⟨List.reverse_inj.mp (List.cons.inj h3).2, (List.cons.inj h3).1⟩
+theorem last_of_suffix {Q : Type} (A Y m : List Q) (y b : Q) (h : A ++ y :: Y = m ++ [b]) :
+    ∃ Y0, y :: Y = Y0 ++ [b] := by
+  rcases List.eq_nil_or_concat (y :: Y) with h0 | ⟨L, c, hc⟩
+  · cases h0
+  · rw [List.concat_eq_append] at hc
+    rw [hc, ← List.append_assoc] at h
+    exact ⟨L, by rw [hc, (concat_inj _ _ _ _ h).2]⟩
+theorem first_hit {Q : Type} (T : Q → Prop) : ∀ L : List Q, (∃ x ∈ L, T x) →
+    ∃ A y B, L = A ++ y :: B ∧ T y ∧ ∀ x ∈ A, ¬ T x
+  | [], ⟨x, hx, _⟩ => absurd hx (List.not_mem_nil x)
+  | a :: L, ⟨x, hx, hT⟩ => by
+    by_cases ha : T a
+    · exact ⟨[], a, L, rfl, ha, fun _ h => absurd h (List.not_mem_nil _)⟩
+    · have : ∃ x ∈ L, T x := by
+        cases List.mem_cons.mp hx with
+        | inl e => exact absurd (e ▸ hT) ha
+        | inr e => exact ⟨x, e, hT⟩
+      obtain ⟨A, y, B, h1, h2, h3⟩ := first_hit T L this
+      refine ⟨a :: A, y, B, by rw [h1]; rfl, h2, fun z hz => ?_⟩
+      cases List.mem_cons.mp hz with
+      | inl e => exact e ▸ ha
+      | inr e => exact h3 z e
+variable {V : Type} [DecidableEq V] {es : List (V × V)}
+/-- A walk as a whole list: each site adjacent to the next. -/
+def Chn (es : List (V × V)) : List V → Prop
+  | [] => True
+  | [_] => True
+  | a :: b :: l => JAdj es a b ∧ Chn es (b :: l)
+omit [DecidableEq V] in
+theorem chn_walk : ∀ (a : V) (l : List V), Chn es (a :: l) ↔ JWalk es a l
+  | a, [] => by simp [Chn, JWalk]
+  | a, b :: l => by
+    show (JAdj es a b ∧ Chn es (b :: l)) ↔ (JAdj es a b ∧ JWalk es b l)
+    rw [chn_walk b l]
+omit [DecidableEq V] in
+theorem chn_split : ∀ (A : List V) (x : V) (B : List V), Chn es (A ++ x :: B) ↔ Chn es (A ++ [x]) ∧ Chn es (x :: B)
+  | [], x, B => by simp [Chn]
+  | [a], x, B => by simp [Chn]
+  | a :: a' :: A, x, B => by
+    show (JAdj es a a' ∧ Chn es ((a' :: A) ++ x :: B)) ↔ (JAdj es a a' ∧ Chn es ((a' :: A) ++ [x])) ∧ Chn es (x :: B)
+    rw [chn_split (a' :: A) x B]
+    constructor
+    · rintro ⟨h1, h2, h3⟩; exact ⟨⟨h1, h2⟩, h3⟩
+    · rintro ⟨⟨h1, h2⟩, h3⟩; exact ⟨h1, h2, h3⟩
+omit [DecidableEq V] in
+theorem chn_reverse : ∀ L : List V, Chn es L → Chn es L.reverse
+  | [], _ => trivial
+  | [_], _ => trivial
+  | a :: b :: l, h => by
+    have ih := chn_reverse (b :: l) h.2
+    rw [List.reverse_cons, List.reverse_cons] at *
+    rw [List.append_assoc]
+    exact (chn_split (l.reverse) b [a]).mpr ⟨ih, jadj_symm es a b h.1, trivial⟩
+/-- c is followed by d somewhere in L. -/
+def Cons2 (L : List V) (c d : V) : Prop := ∃ A B, L = A ++ c :: d :: B
+/-- c and d are consecutive in L, in either order. -/
+def ECons (L : List V) (c d : V) : Prop := Cons2 L c d ∨ Cons2 L d c
+omit [DecidableEq V] in
+theorem cons2_cons (x y : V) (L : List V) (c d : V) :
+    Cons2 (x :: y :: L) c d ↔ (x = c ∧ y = d) ∨ Cons2 (y :: L) c d := by
+  constructor
+  · rintro ⟨A, B, h⟩
+    cases A with
+    | nil => simp at h; exact Or.inl ⟨h.1, h.2.1⟩
+    | cons a A' => exact Or.inr ⟨A', B, by simp at h; exact h.2⟩
+  · rintro (⟨rfl, rfl⟩ | ⟨A, B, h⟩)
+    · exact ⟨[], L, rfl⟩
+    · exact ⟨x :: A, B, by rw [h]; rfl⟩
+omit [DecidableEq V] in
+theorem cons2_short (x c d : V) : ¬ Cons2 [x] c d := by
+  rintro ⟨A, B, h⟩
+  cases A with
+  | nil => cases h
+  | cons a A' => simp at h
+omit [DecidableEq V] in
+theorem cons2_mem (L : List V) (c d : V) (h : Cons2 L c d) : c ∈ L ∧ d ∈ L := by
+  obtain ⟨A, B, rfl⟩ := h
+  exact ⟨List.mem_append_right A (List.mem_cons_self c _),
+    List.mem_append_right A (List.mem_cons_of_mem c (List.mem_cons_self d B))⟩
+omit [DecidableEq V] in
+theorem cons2_chn (L : List V) (c d : V) (hc : Chn es L) (h : Cons2 L c d) : JAdj es c d := by
+  obtain ⟨A, B, rfl⟩ := h
+  exact ((chn_split A c (d :: B)).mp hc).2.1
+omit [DecidableEq V] in
+theorem cons2_infix (A B C : List V) (c d : V) (h : Cons2 B c d) : Cons2 (A ++ B ++ C) c d := by
+  obtain ⟨X, Y, rfl⟩ := h
+  exact ⟨A ++ X, Y ++ C, by simp⟩
+omit [DecidableEq V] in
+theorem cons2_append_pair : ∀ (M : List V) (x y c d : V),
+    Cons2 (M ++ [x, y]) c d ↔ Cons2 (M ++ [x]) c d ∨ (x = c ∧ y = d)
+  | [], x, y, c, d => by
+    show Cons2 [x, y] c d ↔ Cons2 [x] c d ∨ (x = c ∧ y = d)
+    rw [cons2_cons]
+    constructor
+    · rintro (h | h)
+      · exact Or.inr h
+      · exact absurd h (cons2_short y c d)
+    · rintro (h | h)
+      · exact absurd h (cons2_short x c d)
+      · exact Or.inl h
+  | [m], x, y, c, d => by
+    show Cons2 (m :: x :: [y]) c d ↔ Cons2 [m, x] c d ∨ (x = c ∧ y = d)
+    rw [cons2_cons m x [y], cons2_cons x y [], cons2_cons m x []]
+    constructor
+    · rintro (h | h | h)
+      · exact Or.inl (Or.inl h)
+      · exact Or.inr h
+      · exact absurd h (cons2_short y c d)
+    · rintro ((h | h) | h)
+      · exact Or.inl h
+      · exact absurd h (cons2_short x c d)
+      · exact Or.inr (Or.inl h)
+  | m :: m' :: M, x, y, c, d => by
+    show Cons2 (m :: m' :: (M ++ [x, y])) c d ↔ Cons2 (m :: m' :: (M ++ [x])) c d ∨ (x = c ∧ y = d)
+    rw [cons2_cons, cons2_cons]
+    have ih := cons2_append_pair (m' :: M) x y c d
+    have e1 : (m' :: M) ++ [x, y] = m' :: (M ++ [x, y]) := rfl
+    have e2 : (m' :: M) ++ [x] = m' :: (M ++ [x]) := rfl
+    rw [e1, e2] at ih
+    rw [ih]
+    constructor
+    · rintro (h | h | h)
+      · exact Or.inl (Or.inl h)
+      · exact Or.inl (Or.inr h)
+      · exact Or.inr h
+    · rintro ((h | h) | h)
+      · exact Or.inl h
+      · exact Or.inr (Or.inl h)
+      · exact Or.inr (Or.inr h)
+omit [DecidableEq V] in
+theorem cons2_reverse (L : List V) (c d : V) (h : Cons2 L c d) : Cons2 L.reverse d c := by
+  obtain ⟨A, B, rfl⟩ := h
+  exact ⟨B.reverse, A.reverse, by simp [List.reverse_append]⟩
+omit [DecidableEq V] in
+theorem cons2_lastV : ∀ (x : V) (A : List V) (z : V) (R : List V), Cons2 (x :: (A ++ z :: R)) (lastV x A) z
+  | x, [], z, R => ⟨[], R, rfl⟩
+  | x, b :: A, z, R => by
+    obtain ⟨X, Y, h⟩ := cons2_lastV b A z R
+    exact ⟨x :: X, Y, by show x :: b :: (A ++ z :: R) = x :: (X ++ lastV b A :: z :: Y); rw [← h]⟩
+omit [DecidableEq V] in
+theorem cons2_of_mem (h0 : V) (L : List V) (x : V) (hx : x ∈ L) : ∃ y, Cons2 (L ++ [h0]) x y := by
+  obtain ⟨A, B, rfl⟩ := List.append_of_mem hx
+  cases B with
+  | nil => exact ⟨h0, A, [], by simp⟩
+  | cons b B => exact ⟨b, A, B ++ [h0], by simp⟩
+/-- A simple cycle, as a closed walk a, M, a: the sites a and M distinct, at least three of them. -/
+def CycW (es : List (V × V)) (a : V) (M : List V) : Prop :=
+  (a :: M).Nodup ∧ 2 ≤ M.length ∧ Chn es (a :: (M ++ [a]))
+omit [DecidableEq V] in
+theorem cyc_rot1 (a t : V) (X : List V) (h : CycW es a (t :: X)) :
+    CycW es t (X ++ [a]) ∧ ∀ c d, Cons2 (a :: ((t :: X) ++ [a])) c d ↔ Cons2 (t :: ((X ++ [a]) ++ [t])) c d := by
+  obtain ⟨hn, hl, hc⟩ := h
+  have h1 : JAdj es a t := hc.1
+  have h2 : Chn es (t :: (X ++ [a])) := hc.2
+  have e1 : t :: ((X ++ [a]) ++ [t]) = (t :: X) ++ [a, t] := by simp
+  refine ⟨⟨nodup_rot a (t :: X) hn, by simp at hl ⊢; omega, ?_⟩, fun c d => ?_⟩
+  · rw [e1]
+    exact (chn_split (t :: X) a [t]).mpr ⟨h2, h1, trivial⟩
+  · have e0 : a :: ((t :: X) ++ [a]) = a :: t :: (X ++ [a]) := rfl
+    rw [e0, cons2_cons, e1, cons2_append_pair]
+    exact ⟨fun h => h.elim Or.inr Or.inl, fun h => h.elim Or.inr Or.inl⟩
+omit [DecidableEq V] in
+/-- Rotating a cycle so that a chosen pair of consecutive sites comes first keeps its edges. -/
+theorem cyc_rot_first (c d : V) : ∀ (A : List V) (a : V) (M B : List V), CycW es a M →
+    a :: (M ++ [a]) = A ++ c :: d :: B →
+    ∃ X, CycW es c (d :: X) ∧ ∀ p q, Cons2 (a :: (M ++ [a])) p q ↔ Cons2 (c :: ((d :: X) ++ [c])) p q
+  | [], a, M, B, h, e => by
+    cases M with
+    | nil => exact absurd h.2.1 (by simp)
+    | cons t X =>
+      have e' : a :: t :: (X ++ [a]) = c :: d :: B := e
+      obtain ⟨rfl, e2⟩ := List.cons.inj e'
+      obtain ⟨rfl, _⟩ := List.cons.inj e2
+      exact ⟨X, h, fun _ _ => Iff.rfl⟩
+  | a0 :: A, a, M, B, h, e => by
+    have e' := (List.cons.inj e).2
+    cases M with
+    | nil => exact absurd h.2.1 (by simp)
+    | cons t X =>
+      obtain ⟨h1, h2⟩ := cyc_rot1 a t X h
+      have e3 : t :: ((X ++ [a]) ++ [t]) = A ++ c :: d :: (B ++ [t]) := by
+        rw [show t :: ((X ++ [a]) ++ [t]) = ((t :: X) ++ [a]) ++ [t] by simp, e']; simp
+      obtain ⟨Y, hY, hp⟩ := cyc_rot_first c d A t (X ++ [a]) (B ++ [t]) h1 e3
+      exact ⟨Y, hY, fun p q => (h2 p q).trans (hp p q)⟩
+omit [DecidableEq V] in
+theorem cyc_rev (a : V) (M : List V) (h : CycW es a M) :
+    CycW es a M.reverse ∧ ∀ p q, Cons2 (a :: (M ++ [a])) p q ↔ Cons2 (a :: (M.reverse ++ [a])) q p := by
+  obtain ⟨hn, hl, hc⟩ := h
+  have er : (a :: (M ++ [a])).reverse = a :: (M.reverse ++ [a]) := by simp [List.reverse_append]
+  refine ⟨⟨?_, by simp; exact hl, ?_⟩, fun p q => ⟨fun h => ?_, fun h => ?_⟩⟩
+  · rw [List.nodup_cons] at hn ⊢
+    exact ⟨fun h => hn.1 (List.mem_reverse.mp h), (nodup_rev M).mpr hn.2⟩
+  · rw [← er]; exact chn_reverse _ hc
+  · have := cons2_reverse _ p q h; rwa [er] at this
+  · rw [← er] at h
+    have := cons2_reverse _ q p h
+    rwa [List.reverse_reverse] at this
+omit [DecidableEq V] in
+/-- A cycle can be started at any of its sites, keeping its edges. -/
+theorem cyc_start (a : V) (M : List V) (h : CycW es a M) (x : V) (hx : x ∈ a :: M) :
+    ∃ y X, CycW es x (y :: X) ∧ ∀ p q, Cons2 (a :: (M ++ [a])) p q ↔ Cons2 (x :: ((y :: X) ++ [x])) p q := by
+  obtain ⟨y, A, B, e⟩ := cons2_of_mem a (a :: M) x hx
+  obtain ⟨X, hX, hp⟩ := cyc_rot_first x y A a M B h e
+  exact ⟨y, X, hX, hp⟩
+omit [DecidableEq V] in
+theorem lastV_concat : ∀ (a : V) (l : List V), l ≠ [] → ∃ m, l = m ++ [lastV a l]
+  | _, [], h => absurd rfl h
+  | _, [_], _ => ⟨[], rfl⟩
+  | _, b :: c :: l, _ => by
+    obtain ⟨m, hm⟩ := lastV_concat b (c :: l) (List.cons_ne_nil c l)
+    exact ⟨b :: m, by show b :: c :: l = b :: (m ++ [lastV b (c :: l)]); rw [← hm]⟩
+omit [DecidableEq V] in
+theorem lastV_mem : ∀ (a : V) (l : List V), lastV a l ∈ a :: l
+  | a, [] => List.mem_cons_self a []
+  | a, b :: l => List.mem_cons_of_mem a (lastV_mem b l)
+omit [DecidableEq V] in
+theorem chn_prefix : ∀ (A B : List V), Chn es (A ++ B) → Chn es A
+  | [], _, _ => trivial
+  | [_], _, _ => trivial
+  | _ :: a' :: A, B, h => ⟨h.1, chn_prefix (a' :: A) B h.2⟩
+omit [DecidableEq V] in
+theorem chn_tail : ∀ (a : V) (L : List V), Chn es (a :: L) → Chn es L
+  | _, [], _ => trivial
+  | _, _ :: _, h => h.2
+omit [DecidableEq V] in
+theorem chn_suffix : ∀ (A B : List V), Chn es (A ++ B) → Chn es B
+  | [], _, h => h
+  | a :: A, B, h => chn_suffix A B (chn_tail a _ h)
+omit [DecidableEq V] in
+theorem lastV_split' (a y : V) : ∀ B C : List V, lastV a (B ++ y :: C) = lastV y C
+  | [], _ => rfl
+  | b :: B, C => lastV_split' b y B C
+omit [DecidableEq V] in
+theorem rev_lastV (x : V) (m : List V) : ∃ R, (x :: m).reverse = lastV x m :: R := by
+  cases m with
+  | nil => exact ⟨[], rfl⟩
+  | cons b m =>
+    obtain ⟨m0, hm⟩ := lastV_concat x (b :: m) (List.cons_ne_nil b m)
+    refine ⟨(x :: m0).reverse, ?_⟩
+    have e : x :: b :: m = (x :: m0) ++ [lastV x (b :: m)] := by
+      show x :: b :: m = x :: (m0 ++ [lastV x (b :: m)]); rw [← hm]
+    rw [e]; simp
+theorem not_nodup_split {Q : Type} [DecidableEq Q] : ∀ L : List Q, ¬ L.Nodup →
+    ∃ A y B C, L = A ++ y :: (B ++ y :: C)
+  | [], h => absurd List.nodup_nil h
+  | a :: L, h => by
+    by_cases ha : a ∈ L
+    · obtain ⟨B, C, rfl⟩ := List.append_of_mem ha
+      exact ⟨[], a, B, C, rfl⟩
+    · have : ¬ L.Nodup := fun hL => h (List.nodup_cons.mpr ⟨ha, hL⟩)
+      obtain ⟨A, y, B, C, rfl⟩ := not_nodup_split L this
+      exact ⟨a :: A, y, B, C, rfl⟩
+/-- Every walk between two distinct sites shortens to a simple path. -/
+theorem walk_to_path (x z : V) (hxz : x ≠ z) (n : Nat) : ∀ (l : List V), l.length ≤ n → JWalk es x l →
+    lastV x l = z → ∃ m, (x :: (m ++ [z])).Nodup ∧ JWalk es x (m ++ [z]) := by
+  induction n with
+  | zero =>
+    intro l hn _ hl
+    have : l = [] := List.eq_nil_of_length_eq_zero (by omega)
+    subst this; exact absurd hl hxz
+  | succ n ih =>
+    intro l hn hw hl
+    by_cases hnd : (x :: l).Nodup
+    · have hne : l ≠ [] := by rintro rfl; exact hxz hl
+      obtain ⟨m, hm⟩ := lastV_concat x l hne
+      rw [hl] at hm
+      exact ⟨m, hm ▸ hnd, hm ▸ hw⟩
+    · obtain ⟨A, y, B, C, e⟩ := not_nodup_split (x :: l) hnd
+      rw [← chn_walk] at hw
+      cases A with
+      | nil =>
+        have e' : x :: l = y :: (B ++ y :: C) := e
+        obtain ⟨rfl, e2⟩ := List.cons.inj e'
+        subst e2
+        have hw2 : Chn es (x :: C) := ((chn_split (x :: B) x C).mp hw).2
+        apply ih C (by simp at hn; omega) ((chn_walk x C).mp hw2)
+        rw [← hl, lastV_split']
+      | cons x' A' =>
+        have e' : x :: l = x' :: (A' ++ y :: (B ++ y :: C)) := e
+        obtain ⟨rfl, e2⟩ := List.cons.inj e'
+        subst e2
+        have hw' := (chn_split (x :: A') y (B ++ y :: C)).mp hw
+        have hw2 : Chn es (y :: C) := ((chn_split (y :: B) y C).mp hw'.2).2
+        have hw3 : Chn es ((x :: A') ++ y :: C) := (chn_split (x :: A') y C).mpr ⟨hw'.1, hw2⟩
+        apply ih (A' ++ y :: C) (by simp at hn ⊢; omega) ((chn_walk x _).mp hw3)
+        rw [← hl, lastV_split', lastV_split', lastV_split']
+omit [DecidableEq V] in
+theorem two_le_of_ne (M : List V) (p q : V) (hp : p ∈ M) (hq : q ∈ M) (hpq : p ≠ q) : 2 ≤ M.length := by
+  match M, hp, hq with
+  | [], hp, _ => exact absurd hp (List.not_mem_nil p)
+  | [a], hp, hq => exact absurd ((List.mem_singleton.mp hp).trans (List.mem_singleton.mp hq).symm) hpq
+  | _ :: _ :: _, _, _ => simp
+/-- Two simple paths from x to z end in edges of one block: the same edge, or two edges of one simple cycle. -/
+theorem two_paths (x z : V) (m1 m2 : List V)
+    (h1 : (x :: (m1 ++ [z])).Nodup) (w1 : JWalk es x (m1 ++ [z]))
+    (h2 : (x :: (m2 ++ [z])).Nodup) (w2 : JWalk es x (m2 ++ [z])) :
+    lastV x m1 = lastV x m2 ∨ ∃ M, CycW es z M ∧ Cons2 (z :: (M ++ [z])) z (lastV x m1) ∧
+      Cons2 (z :: (M ++ [z])) (lastV x m2) z := by
+  by_cases hpq : lastV x m1 = lastV x m2
+  · exact Or.inl hpq
+  right
+  have c1 : Chn es (x :: (m1 ++ [z])) := (chn_walk x _).mpr w1
+  have c2 : Chn es (x :: (m2 ++ [z])) := (chn_walk x _).mpr w2
+  have hpz : JAdj es (lastV x m1) z := cons2_chn _ _ _ c1 (cons2_lastV x m1 z [])
+  have e1 : x :: (m1 ++ [z]) = (x :: m1) ++ [z] := rfl
+  have e2 : x :: (m2 ++ [z]) = (x :: m2) ++ [z] := rfl
+  have hn1 : (x :: m1).Nodup := (List.sublist_append_left (x :: m1) [z]).nodup h1
+  have hn2 : (x :: m2).Nodup := (List.sublist_append_left (x :: m2) [z]).nodup h2
+  have hz1 : z ∉ x :: m1 := fun h => ((nodup_app (x :: m1) [z]).mp h1).2.2 z h (List.mem_singleton_self z)
+  have hz2 : z ∉ x :: m2 := fun h => ((nodup_app (x :: m2) [z]).mp h2).2.2 z h (List.mem_singleton_self z)
+  obtain ⟨R, hR⟩ := rev_lastV x m1
+  have hxR : x ∈ lastV x m1 :: R := by rw [← hR]; exact List.mem_reverse.mpr (List.mem_cons_self x m1)
+  obtain ⟨X, y, Y, hXY, hy, hX⟩ := first_hit (fun w => w ∈ x :: m2) (lastV x m1 :: R) ⟨x, hxR, List.mem_cons_self x m2⟩
+  obtain ⟨U, W, hU⟩ := List.append_of_mem hy
+  have hq : lastV x m2 = lastV y W := by
+    cases U with
+    | nil =>
+      have hU' : x :: m2 = y :: W := hU
+      obtain ⟨rfl, rfl⟩ := List.cons.inj hU'
+      rfl
+    | cons u U' =>
+      have hU' : x :: m2 = u :: (U' ++ y :: W) := hU
+      rw [(List.cons.inj hU').2, lastV_split']
+  have hrevn : (lastV x m1 :: R).Nodup := by rw [← hR]; exact (nodup_rev _).mpr hn1
+  have hXn : X.Nodup := (List.sublist_append_left X (y :: Y)).nodup (hXY ▸ hrevn)
+  have hyW : (y :: W).Nodup := (List.sublist_append_right U (y :: W)).nodup (hU ▸ hn2)
+  have hyWsub : ∀ w ∈ y :: W, w ∈ x :: m2 := fun w hw => by rw [hU]; exact List.mem_append_right U hw
+  have hXsub : ∀ w ∈ X, w ∈ (x :: m1).reverse := fun w hw => by rw [hR, hXY]; exact List.mem_append_left _ hw
+  have hhead : ∃ M', X ++ y :: W = lastV x m1 :: M' := by
+    cases X with
+    | nil => exact ⟨W, by rw [(List.cons.inj hXY).1]; rfl⟩
+    | cons p' X' => exact ⟨X' ++ y :: W, by rw [(List.cons.inj hXY).1]; rfl⟩
+  obtain ⟨M', hM'⟩ := hhead
+  refine ⟨X ++ y :: W, ⟨?_, ?_, ?_⟩, ?_, ?_⟩
+  · rw [List.nodup_cons]
+    refine ⟨fun hz => ?_, (nodup_app X (y :: W)).mpr ⟨hXn, hyW, fun w hw hw' => hX w hw (hyWsub w hw')⟩⟩
+    rcases List.mem_append.mp hz with h | h
+    · exact hz1 (List.mem_reverse.mp (hXsub z h))
+    · exact hz2 (hyWsub z h)
+  · rw [hM']
+    apply two_le_of_ne _ (lastV x m1) (lastV x m2) (List.mem_cons_self _ _) _ hpq
+    rw [← hM', hq]; exact List.mem_append_right X (lastV_mem y W)
+  · have hc1 : Chn es (X ++ [y]) := by
+      have : Chn es (lastV x m1 :: R) := by rw [← hR]; exact chn_reverse _ (chn_prefix (x :: m1) [z] c1)
+      rw [hXY] at this
+      exact chn_prefix (X ++ [y]) Y (by simpa using this)
+    have hc2 : Chn es (y :: (W ++ [z])) := by
+      have : x :: (m2 ++ [z]) = U ++ y :: (W ++ [z]) := by rw [e2, hU]; simp
+      rw [this] at c2
+      exact chn_suffix U _ c2
+    have hc3 : Chn es (X ++ y :: (W ++ [z])) := (chn_split X y (W ++ [z])).mpr ⟨hc1, hc2⟩
+    have eq : (X ++ y :: W) ++ [z] = X ++ y :: (W ++ [z]) := by simp
+    have hM'' : X ++ y :: (W ++ [z]) = lastV x m1 :: (M' ++ [z]) := by rw [← eq, hM']; rfl
+    rw [eq, hM'']
+    rw [hM''] at hc3
+    exact ⟨jadj_symm es _ _ hpz, hc3⟩
+  · rw [hM']; exact ⟨[], M' ++ [z], rfl⟩
+  · rw [hq]
+    have := cons2_infix (z :: X) (y :: (W ++ [z])) [] (lastV y W) z (cons2_lastV y W z [])
+    simpa using this
+theorem nodup_unrot {Q : Type} (a : Q) (L : List Q) (h : (L ++ [a]).Nodup) : (a :: L).Nodup := by
+  obtain ⟨h1, _, h3⟩ := (nodup_app L [a]).mp h
+  exact List.nodup_cons.mpr ⟨fun ha => h3 a ha (List.mem_singleton_self a), h1⟩
+theorem nodup_infix {Q : Type} (A B C : List Q) (h : (A ++ B ++ C).Nodup) : B.Nodup :=
+  ((nodup_app B C).mp ((nodup_app A (B ++ C)).mp (by simpa using h)).2.1).1
+theorem nodup_replace {Q : Type} (A M I C : List Q) (h : (A ++ M ++ C).Nodup) (hI : I.Nodup)
+    (hoff : ∀ w ∈ I, w ∉ A ++ M ++ C) : (A ++ I ++ C).Nodup := by
+  have h' := (nodup_app A (M ++ C)).mp (by simpa using h)
+  have hMC := (nodup_app M C).mp h'.2.1
+  rw [List.append_assoc]
+  refine (nodup_app A (I ++ C)).mpr ⟨h'.1, (nodup_app I C).mpr ⟨hI, hMC.2.1, fun w hw hwC => ?_⟩, fun w hw hw2 => ?_⟩
+  · exact hoff w hw (by simp [hwC])
+  · rcases List.mem_append.mp hw2 with h2 | h2
+    · exact hoff w h2 (by simp [hw])
+    · exact h'.2.2 w hw (List.mem_append_right M h2)
+theorem head_mem_part {Q : Type} (A Y T : List Q) (y h : Q) (e : A ++ y :: Y = h :: T) : h ∈ A ++ [y] := by
+  cases A with
+  | nil => have := (List.cons.inj e).1; subst this; simp
+  | cons a A => have := (List.cons.inj e).1; subst this; simp
+theorem splice_ends {Q : Type} (b a α β : Q) (X L1 Mid L2 I : List Q)
+    (hP : b :: (X ++ [a]) = L1 ++ α :: (Mid ++ β :: L2)) : ∃ X', L1 ++ α :: (I ++ β :: L2) = b :: (X' ++ [a]) := by
+  have hs : (L1 ++ α :: Mid) ++ β :: L2 = (b :: X) ++ [a] := by
+    rw [show (b :: X) ++ [a] = b :: (X ++ [a]) from rfl, hP]; simp
+  obtain ⟨Y0, hY0⟩ := last_of_suffix _ L2 _ β a hs
+  cases L1 with
+  | nil =>
+    have e : b :: (X ++ [a]) = α :: (Mid ++ β :: L2) := hP
+    rw [← (List.cons.inj e).1, hY0]
+    exact ⟨I ++ Y0, by simp⟩
+  | cons l L1 =>
+    have e : b :: (X ++ [a]) = l :: (L1 ++ α :: (Mid ++ β :: L2)) := hP
+    rw [← (List.cons.inj e).1, hY0]
+    exact ⟨L1 ++ α :: (I ++ Y0), by simp⟩
+variable {V : Type} [DecidableEq V] {es : List (V × V)}
+/-- The same edge, in either orientation. -/
+def SameE (e f : V × V) : Prop := e = f ∨ e = (f.2, f.1)
+/-- Two edges lie on a common simple cycle. -/
+def OnCyc (es : List (V × V)) (e f : V × V) : Prop :=
+  ∃ a M, CycW es a M ∧ ECons (a :: (M ++ [a])) e.1 e.2 ∧ ECons (a :: (M ++ [a])) f.1 f.2
+/-- Two edges are in one block: the same edge, or on a common simple cycle. -/
+def BRel (es : List (V × V)) (e f : V × V) : Prop := SameE e f ∨ OnCyc es e f
+omit [DecidableEq V] in
+theorem ecns_symm (L : List V) (c d : V) : ECons L c d ↔ ECons L d c := Or.comm
+omit [DecidableEq V] in
+theorem samee_symm (e f : V × V) (h : SameE e f) : SameE f e := by
+  rcases h with rfl | rfl
+  · exact Or.inl rfl
+  · exact Or.inr rfl
+omit [DecidableEq V] in
+theorem samee_trans (e f g : V × V) (h1 : SameE e f) (h2 : SameE f g) : SameE e g := by
+  rcases h1 with rfl | rfl <;> rcases h2 with rfl | rfl
+  · exact Or.inl rfl
+  · exact Or.inr rfl
+  · exact Or.inr rfl
+  · exact Or.inl rfl
+omit [DecidableEq V] in
+theorem samee_ecns (L : List V) (f f' : V × V) (h : SameE f f') : ECons L f.1 f.2 ↔ ECons L f'.1 f'.2 := by
+  rcases h with rfl | rfl
+  · exact Iff.rfl
+  · exact ecns_symm _ _ _
+omit [DecidableEq V] in
+theorem oncyc_symm (e f : V × V) (h : OnCyc es e f) : OnCyc es f e := by
+  obtain ⟨a, M, h1, h2, h3⟩ := h
+  exact ⟨a, M, h1, h3, h2⟩
+omit [DecidableEq V] in
+theorem oncyc_samee (e f f' : V × V) (h : OnCyc es e f) (hs : SameE f f') : OnCyc es e f' := by
+  obtain ⟨a, M, h1, h2, h3⟩ := h
+  exact ⟨a, M, h1, h2, (samee_ecns _ f f' hs).mp h3⟩
+omit [DecidableEq V] in
+theorem brel_samee (e f f' : V × V) (h : BRel es e f) (hs : SameE f f') : BRel es e f' := by
+  rcases h with h | h
+  · exact Or.inl (samee_trans _ _ _ h hs)
+  · exact Or.inr (oncyc_samee e f f' h hs)
+omit [DecidableEq V] in
+/-- Rotating, and if needed reversing, a cycle so that a chosen edge comes first, in a chosen orientation. -/
+theorem cyc_first_edge (a : V) (M : List V) (h : CycW es a M) (c d : V) (hcd : ECons (a :: (M ++ [a])) c d) :
+    ∃ X, CycW es c (d :: X) ∧ ∀ p q, ECons (a :: (M ++ [a])) p q ↔ ECons (c :: ((d :: X) ++ [c])) p q := by
+  rcases hcd with ⟨A, B, e⟩ | hdc
+  · obtain ⟨X, hX, hp⟩ := cyc_rot_first c d A a M B h e
+    exact ⟨X, hX, fun p q => ⟨fun h => h.elim (fun h => Or.inl ((hp p q).mp h)) (fun h => Or.inr ((hp q p).mp h)),
+      fun h => h.elim (fun h => Or.inl ((hp p q).mpr h)) (fun h => Or.inr ((hp q p).mpr h))⟩⟩
+  · obtain ⟨hr, hrp⟩ := cyc_rev a M h
+    obtain ⟨A, B, e⟩ := (hrp d c).mp hdc
+    obtain ⟨X, hX, hp⟩ := cyc_rot_first c d A a M.reverse B hr e
+    refine ⟨X, hX, fun p q => ?_⟩
+    have h1 : ECons (a :: (M ++ [a])) p q ↔ ECons (a :: (M.reverse ++ [a])) p q :=
+      ⟨fun h => h.elim (fun h => Or.inr ((hrp p q).mp h)) (fun h => Or.inl ((hrp q p).mp h)),
+       fun h => h.elim (fun h => Or.inr ((hrp q p).mpr h)) (fun h => Or.inl ((hrp p q).mpr h))⟩
+    rw [h1]
+    exact ⟨fun h => h.elim (fun h => Or.inl ((hp p q).mp h)) (fun h => Or.inr ((hp q p).mp h)),
+      fun h => h.elim (fun h => Or.inl ((hp p q).mpr h)) (fun h => Or.inr ((hp q p).mpr h))⟩
+omit [DecidableEq V] in
+/-- Splicing: replacing the part of the cycle a, b, X1, a between α and β by a detour through new sites. -/
+theorem splice_cycle (a b : V) (X1 : List V) (h1 : CycW es a (b :: X1)) (L1 Mid L2 I : List V) (α β : V)
+    (hP : b :: (X1 ++ [a]) = L1 ++ α :: (Mid ++ β :: L2))
+    (hIn : (α :: (I ++ [β])).Nodup) (hIc : Chn es (α :: (I ++ [β])))
+    (hIoff : ∀ w ∈ I, w ∉ b :: (X1 ++ [a])) (u v : V) (huv : Cons2 (α :: (I ++ [β])) u v) :
+    BRel es (a, b) (u, v) := by
+  obtain ⟨hn, _, hc⟩ := h1
+  have hab : JAdj es a b := hc.1
+  have hPc : Chn es (b :: (X1 ++ [a])) := hc.2
+  have hPn : (b :: (X1 ++ [a])).Nodup := nodup_rot a (b :: X1) hn
+  obtain ⟨X', hX'⟩ := splice_ends b a α β X1 L1 Mid L2 I hP
+  have eP : b :: (X1 ++ [a]) = (L1 ++ [α]) ++ Mid ++ (β :: L2) := by rw [hP]; simp
+  have eP' : L1 ++ α :: (I ++ β :: L2) = (L1 ++ [α]) ++ I ++ (β :: L2) := by simp
+  have hIn' : I.Nodup := ((nodup_app I [β]).mp (List.nodup_cons.mp hIn).2).1
+  have hn' : (b :: (X' ++ [a])).Nodup := by
+    rw [← hX', eP']
+    exact nodup_replace _ Mid I _ (eP ▸ hPn) hIn' (fun w hw hw' => hIoff w hw (eP ▸ hw'))
+  have hc' : Chn es (b :: (X' ++ [a])) := by
+    rw [← hX']
+    rw [hP] at hPc
+    have s1 := (chn_split L1 α (Mid ++ β :: L2)).mp hPc
+    have s2 := (chn_split (α :: Mid) β L2).mp s1.2
+    have s3 : Chn es ((α :: I) ++ β :: L2) := (chn_split (α :: I) β L2).mpr ⟨hIc, s2.2⟩
+    exact (chn_split L1 α (I ++ β :: L2)).mpr ⟨s1.1, s3⟩
+  have huv' : Cons2 (b :: (X' ++ [a])) u v := by
+    rw [← hX', show L1 ++ α :: (I ++ β :: L2) = L1 ++ (α :: (I ++ [β])) ++ L2 by simp]
+    exact cons2_infix _ _ _ u v huv
+  cases X' with
+  | nil =>
+    left
+    rcases (cons2_cons b a [] u v).mp huv' with ⟨rfl, rfl⟩ | h
+    · exact Or.inr rfl
+    · exact absurd h (cons2_short a u v)
+  | cons x X'' =>
+    right
+    refine ⟨a, b :: x :: X'', ⟨nodup_unrot a _ hn', by simp, ⟨hab, hc'⟩⟩, Or.inl ⟨[], _, rfl⟩, Or.inl ?_⟩
+    obtain ⟨A, B, e⟩ := huv'
+    exact ⟨a :: A, B, by rw [show a :: ((b :: x :: X'') ++ [a]) = a :: (b :: (x :: X'' ++ [a])) by rfl, e]; rfl⟩
+omit [DecidableEq V] in
+/-- Merging two cycles that share an edge: the detour of the second cycle through an edge g, spliced into the first,
+    gives a cycle through e and g. -/
+theorem merge_core (a b : V) (X1 : List V) (h1 : CycW es a (b :: X1)) (R1 R2 : List V) (u v : V)
+    (hRn : (R1 ++ u :: v :: R2).Nodup) (hRc : Chn es (R1 ++ u :: v :: R2))
+    (hfa : ∃ w ∈ R1 ++ [u], w ∈ b :: (X1 ++ [a])) (hfb : ∃ w ∈ v :: R2, w ∈ b :: (X1 ++ [a])) :
+    BRel es (a, b) (u, v) := by
+  obtain ⟨Xb, β, Yb, hb1, hβ, hXb⟩ := first_hit (fun w => w ∈ b :: (X1 ++ [a])) (v :: R2) hfb
+  have hfa' : ∃ w ∈ (R1 ++ [u]).reverse, w ∈ b :: (X1 ++ [a]) := by
+    obtain ⟨w, hw, hw'⟩ := hfa; exact ⟨w, List.mem_reverse.mpr hw, hw'⟩
+  obtain ⟨Xa, α, Ya, ha1, hα, hXa⟩ := first_hit (fun w => w ∈ b :: (X1 ++ [a])) _ hfa'
+  have ha2 : R1 ++ [u] = Ya.reverse ++ α :: Xa.reverse := by
+    have := congrArg List.reverse ha1
+    rw [List.reverse_reverse] at this; rw [this]; simp
+  have hsplit : R1 ++ u :: v :: R2 = Ya.reverse ++ (α :: ((Xa.reverse ++ Xb) ++ [β])) ++ Yb := by
+    rw [show R1 ++ u :: v :: R2 = (R1 ++ [u]) ++ v :: R2 by simp, ha2, hb1]; simp
+  have hSn : (α :: ((Xa.reverse ++ Xb) ++ [β])).Nodup := nodup_infix _ _ _ (hsplit ▸ hRn)
+  have hSc : Chn es (α :: ((Xa.reverse ++ Xb) ++ [β])) := by
+    rw [hsplit] at hRc
+    exact chn_prefix _ Yb (chn_suffix Ya.reverse _ (by simpa using hRc))
+  have hoff : ∀ w ∈ Xa.reverse ++ Xb, w ∉ b :: (X1 ++ [a]) := by
+    intro w hw
+    rcases List.mem_append.mp hw with h | h
+    · exact hXa w (List.mem_reverse.mp h)
+    · exact hXb w h
+  have huv : Cons2 (α :: ((Xa.reverse ++ Xb) ++ [β])) u v := by
+    obtain ⟨Y0, hY0⟩ := last_of_suffix _ _ _ α u ha2.symm
+    have hvb : ∃ B', Xb ++ [β] = v :: B' := by
+      cases Xb with
+      | nil => exact ⟨[], by rw [(List.cons.inj hb1).1]; rfl⟩
+      | cons x Xb' => exact ⟨Xb' ++ [β], by rw [(List.cons.inj hb1).1]; rfl⟩
+    obtain ⟨B', hB'⟩ := hvb
+    refine ⟨Y0, B', ?_⟩
+    rw [show α :: ((Xa.reverse ++ Xb) ++ [β]) = (α :: Xa.reverse) ++ (Xb ++ [β]) by simp, hY0, hB']; simp
+  have hne : α ≠ β := by
+    intro e; rw [List.nodup_cons] at hSn; exact hSn.1 (by rw [e]; simp)
+  obtain ⟨U1, U2, hU⟩ := List.append_of_mem hα
+  have hβU : β ∈ U1 ∨ β ∈ U2 := by
+    rw [hU] at hβ
+    rcases List.mem_append.mp hβ with h | h
+    · exact Or.inl h
+    · rcases List.mem_cons.mp h with h | h
+      · exact absurd h.symm hne
+      · exact Or.inr h
+  rcases hβU with hb | hb
+  · obtain ⟨L1, Mid, hL⟩ := List.append_of_mem hb
+    have hP : b :: (X1 ++ [a]) = L1 ++ β :: (Mid ++ α :: U2) := by rw [hU, hL]; simp
+    have h' := splice_cycle a b X1 h1 L1 Mid U2 (Xa.reverse ++ Xb).reverse β α hP
+      (by have := (nodup_rev _).mpr hSn; simpa [List.reverse_append] using this)
+      (by have := chn_reverse _ hSc; simpa [List.reverse_append] using this)
+      (fun w hw => hoff w (List.mem_reverse.mp hw)) v u
+      (by have := cons2_reverse _ u v huv; simpa [List.reverse_append] using this)
+    exact brel_samee _ _ _ h' (Or.inr rfl)
+  · obtain ⟨Mid, L2, hL⟩ := List.append_of_mem hb
+    have hP : b :: (X1 ++ [a]) = U1 ++ α :: (Mid ++ β :: L2) := by rw [hU, hL]
+    exact splice_cycle a b X1 h1 U1 Mid L2 (Xa.reverse ++ Xb) α β hP hSn hSc hoff u v huv
+omit [DecidableEq V] in
+theorem pair_eq (p q : V × V) (h1 : p.1 = q.1) (h2 : p.2 = q.2) : p = q := by
+  cases p; cases q; simp at h1 h2; subst h1; subst h2; rfl
+omit [DecidableEq V] in
+/-- Transitivity of "on a common cycle", up to the same edge: the cycle-merging lemma. -/
+theorem oncyc_trans (e f g : V × V) (h1 : OnCyc es e f) (h2 : OnCyc es f g) : BRel es e g := by
+  have h1' := h1
+  obtain ⟨a1, M1, c1, he1, hf1⟩ := h1'
+  obtain ⟨X1, hX1, hp1⟩ := cyc_first_edge a1 M1 c1 e.1 e.2 he1
+  have hf : ECons (e.1 :: ((e.2 :: X1) ++ [e.1])) f.1 f.2 := (hp1 f.1 f.2).mp hf1
+  have key : ∀ p q, Cons2 (e.1 :: e.2 :: (X1 ++ [e.1])) p q →
+      (p = e.1 ∧ q = e.2) ∨ (p ∈ e.2 :: (X1 ++ [e.1]) ∧ q ∈ e.2 :: (X1 ++ [e.1])) := by
+    intro p q h
+    rcases (cons2_cons _ _ _ p q).mp h with ⟨h1, h2⟩ | h
+    · exact Or.inl ⟨h1.symm, h2.symm⟩
+    · exact Or.inr (cons2_mem _ _ _ h)
+  have hfP : SameE f e ∨ (f.1 ∈ e.2 :: (X1 ++ [e.1]) ∧ f.2 ∈ e.2 :: (X1 ++ [e.1])) := by
+    rcases hf with h | h
+    · rcases key _ _ h with ⟨h1, h2⟩ | h
+      · exact Or.inl (Or.inl (pair_eq _ _ h1 h2))
+      · exact Or.inr h
+    · rcases key _ _ h with ⟨h1, h2⟩ | h
+      · exact Or.inl (Or.inr (pair_eq _ _ h2 h1))
+      · exact Or.inr ⟨h.2, h.1⟩
+  rcases hfP with hs | ⟨hf1P, hf2P⟩
+  · exact Or.inr (oncyc_symm _ _ (oncyc_samee g f e (oncyc_symm _ _ h2) hs))
+  · obtain ⟨a2, M2, c2, hf2, hg2⟩ := h2
+    obtain ⟨X2, hX2, hp2⟩ := cyc_first_edge a2 M2 c2 f.1 f.2 hf2
+    have hg : ECons (f.1 :: ((f.2 :: X2) ++ [f.1])) g.1 g.2 := (hp2 g.1 g.2).mp hg2
+    have hRn : (f.2 :: (X2 ++ [f.1])).Nodup := nodup_rot f.1 (f.2 :: X2) hX2.1
+    have hRc : Chn es (f.2 :: (X2 ++ [f.1])) := hX2.2.2.2
+    have main : ∀ p q, Cons2 (f.2 :: (X2 ++ [f.1])) p q → BRel es e (p, q) := by
+      intro p q hpq
+      obtain ⟨R1, R2, hR⟩ := hpq
+      have hlast : f.1 ∈ q :: R2 := by
+        have hs : (R1 ++ [p]) ++ q :: R2 = (f.2 :: X2) ++ [f.1] := by
+          rw [show (f.2 :: X2) ++ [f.1] = f.2 :: (X2 ++ [f.1]) from rfl, hR]; simp
+        obtain ⟨Y0, hY0⟩ := last_of_suffix _ R2 _ q f.1 hs
+        rw [hY0]; simp
+      exact merge_core e.1 e.2 X1 hX1 R1 R2 p q (hR ▸ hRn) (hR ▸ hRc)
+        ⟨f.2, head_mem_part R1 (q :: R2) _ p f.2 hR.symm, hf2P⟩ ⟨f.1, hlast, hf1P⟩
+    have hof : OnCyc es e f := h1
+    rcases hg with h | h
+    · rcases (cons2_cons _ _ _ _ _).mp h with ⟨h1, h2⟩ | h
+      · exact brel_samee e f g (Or.inr hof) (Or.inl (pair_eq _ _ h1 h2))
+      · exact brel_samee _ _ _ (main _ _ h) (Or.inl rfl)
+    · rcases (cons2_cons _ _ _ _ _).mp h with ⟨h1, h2⟩ | h
+      · exact brel_samee e f g (Or.inr hof) (Or.inr (pair_eq _ _ h1 h2))
+      · exact brel_samee _ _ _ (main _ _ h) (Or.inr rfl)
+omit [DecidableEq V] in
+theorem brel_refl (e : V × V) : BRel es e e := Or.inl (Or.inl rfl)
+omit [DecidableEq V] in
+theorem brel_symm (e f : V × V) (h : BRel es e f) : BRel es f e :=
+  h.elim (fun h => Or.inl (samee_symm _ _ h)) (fun h => Or.inr (oncyc_symm _ _ h))
+omit [DecidableEq V] in
+/-- "In one block" is an equivalence relation on edges. -/
+theorem brel_trans (e f g : V × V) (h1 : BRel es e f) (h2 : BRel es f g) : BRel es e g := by
+  rcases h1 with h1 | h1 <;> rcases h2 with h2 | h2
+  · exact Or.inl (samee_trans _ _ _ h1 h2)
+  · exact Or.inr (oncyc_symm _ _ (oncyc_samee g f e (oncyc_symm _ _ h2) (samee_symm _ _ h1)))
+  · exact Or.inr (oncyc_samee e f g h1 h2)
+  · exact oncyc_trans e f g h1 h2
+/-- The block of an edge, named by its first edge (in either orientation) in the list of requests. -/
+noncomputable def canon (es : List (V × V)) (e : V × V) : V × V :=
+  match es.find? (fun f => @decide (BRel es e f) (Classical.propDecidable _)) with
+  | some f => f
+  | none => e
+omit [DecidableEq V] in
+theorem canon_spec (e : V × V) (he : JAdj es e.1 e.2) :
+    ∃ f, es.find? (fun f => @decide (BRel es e f) (Classical.propDecidable _)) = some f := by
+  cases h : es.find? (fun f => @decide (BRel es e f) (Classical.propDecidable _)) with
+  | some f => exact ⟨f, rfl⟩
+  | none =>
+    rw [List.find?_eq_none] at h
+    rcases he.2 with he | he
+    · exact absurd (@decide_eq_true _ (Classical.propDecidable _) (show BRel es e (e.1, e.2) from Or.inl (Or.inl rfl))) (h _ he)
+    · exact absurd (@decide_eq_true _ (Classical.propDecidable _) (show BRel es e (e.2, e.1) from Or.inl (Or.inr rfl))) (h _ he)
+omit [DecidableEq V] in
+theorem canon_rel (e : V × V) (he : JAdj es e.1 e.2) : BRel es e (canon es e) := by
+  obtain ⟨f, hf⟩ := canon_spec e he
+  unfold canon; rw [hf]
+  show BRel es e f
+  have := List.find?_some hf
+  exact @of_decide_eq_true _ (Classical.propDecidable _) this
+omit [DecidableEq V] in
+theorem canon_mem (e : V × V) (he : JAdj es e.1 e.2) : canon es e ∈ es := by
+  obtain ⟨f, hf⟩ := canon_spec e he
+  unfold canon; rw [hf]
+  exact List.mem_of_find?_eq_some hf
+omit [DecidableEq V] in
+theorem canon_eq (e e' : V × V) (he : JAdj es e.1 e.2) (h : BRel es e e') : canon es e = canon es e' := by
+  obtain ⟨f, hf⟩ := canon_spec e he
+  have hp : (fun f => @decide (BRel es e f) (Classical.propDecidable _)) =
+      (fun f => @decide (BRel es e' f) (Classical.propDecidable _)) :=
+    funext fun g => decide_eq_decide.mpr ⟨fun h' => brel_trans _ _ _ (brel_symm _ _ h) h', fun h' => brel_trans _ _ _ h h'⟩
+  have hf' : es.find? (fun f => @decide (BRel es e' f) (Classical.propDecidable _)) = some f := hp ▸ hf
+  unfold canon; rw [hf, hf']
+omit [DecidableEq V] in
+theorem jadj_of_mem (hes : ∀ e ∈ es, e.1 ≠ e.2) (e : V × V) (he : e ∈ es) : JAdj es e.1 e.2 :=
+  ⟨hes e he, Or.inl he⟩
+omit [DecidableEq V] in
+theorem canon_adj (hes : ∀ e ∈ es, e.1 ≠ e.2) (e : V × V) (he : JAdj es e.1 e.2) :
+    JAdj es (canon es e).1 (canon es e).2 := jadj_of_mem hes _ (canon_mem e he)
+omit [DecidableEq V] in
+theorem canon_canon (hes : ∀ e ∈ es, e.1 ≠ e.2) (e : V × V) (he : JAdj es e.1 e.2) :
+    canon es (canon es e) = canon es e :=
+  canon_eq _ _ (canon_adj hes e he) (brel_symm _ _ (canon_rel e he))
+/-- A simple path from x to z: the sites x, m, z distinct, each adjacent to the next. -/
+def SPath (es : List (V × V)) (x z : V) (m : List V) : Prop := (x :: (m ++ [z])).Nodup ∧ JWalk es x (m ++ [z])
+open Classical in
+/-- The last edge of a chosen simple path from x to z. -/
+noncomputable def lastEdge (es : List (V × V)) (x z : V) : V × V :=
+  if h : ∃ m, SPath es x z m then (lastV x (Classical.choose h), z) else (x, z)
+/-- For the vacancy x, the block of the token at z: the block of the last edge of a simple path from x to z. -/
+noncomputable def gblk (es : List (V × V)) (x z : V) : V × V := canon es (lastEdge es x z)
+omit [DecidableEq V] in
+theorem spath_adj (x z : V) (m : List V) (h : SPath es x z m) : JAdj es (lastV x m) z :=
+  cons2_chn _ _ _ ((chn_walk x _).mpr h.2) (cons2_lastV x m z [])
+/-- The block of a token does not depend on the path chosen (the two-paths lemma). -/
+theorem gblk_path (x z : V) (m : List V) (hm : SPath es x z m) : gblk es x z = canon es (lastV x m, z) := by
+  have h : ∃ m, SPath es x z m := ⟨m, hm⟩
+  unfold gblk lastEdge; rw [dif_pos h]
+  have hm0 := Classical.choose_spec h
+  rcases two_paths x z (Classical.choose h) m hm0.1 hm0.2 hm.1 hm.2 with e | ⟨M, hc, h1, h2⟩
+  · rw [e]
+  · exact canon_eq _ _ (spath_adj x z _ hm0) (Or.inr ⟨z, M, hc, Or.inr h1, Or.inl h2⟩)
+theorem exists_spath (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y) (x z : V) (hxz : x ≠ z) :
+    ∃ m, SPath es x z m := by
+  obtain ⟨l, hw, hl⟩ := hconn x z
+  exact walk_to_path x z hxz l.length l (Nat.le_refl _) hw hl
+/-- Membership of a site in a block: the block is named canonically and contains an edge at the site. -/
+def GMem (es : List (V × V)) (C : V × V) (v : V) : Prop :=
+  canon es C = C ∧ JAdj es C.1 C.2 ∧ ∃ f : V × V, JAdj es f.1 f.2 ∧ BRel es C f ∧ (f.1 = v ∨ f.2 = v)
+omit [DecidableEq V] in
+theorem gmem_of_edge (hes : ∀ e ∈ es, e.1 ≠ e.2) (f : V × V) (hf : JAdj es f.1 f.2) (v : V) (hv : f.1 = v ∨ f.2 = v) :
+    GMem es (canon es f) v :=
+  ⟨canon_canon hes f hf, canon_adj hes f hf, f, hf, brel_symm _ _ (canon_rel f hf), hv⟩
+omit [DecidableEq V] in
+theorem mem_closed (a v : V) (M : List V) (h : v ∈ a :: (M ++ [a])) : v ∈ a :: M := by
+  rcases List.mem_cons.mp h with h | h
+  · rw [h]; exact List.mem_cons_self a M
+  · rcases List.mem_append.mp h with h | h
+    · exact List.mem_cons_of_mem a h
+    · rw [List.mem_singleton.mp h]; exact List.mem_cons_self a M
+omit [DecidableEq V] in
+/-- Two sites of one block are joined by a simple path whose last edge is in the block. -/
+theorem path_in_class (f1 f2 : V × V) (hf1 : JAdj es f1.1 f1.2) (h12 : BRel es f1 f2) (x z : V)
+    (hx : f1.1 = x ∨ f1.2 = x) (hz : f2.1 = z ∨ f2.2 = z) (hxz : x ≠ z) :
+    ∃ m, SPath es x z m ∧ BRel es f1 (lastV x m, z) := by
+  rcases h12 with hs | ⟨a, M, hc, he1, he2⟩
+  · have hz' : f1.1 = z ∨ f1.2 = z := by
+      rcases hs with rfl | rfl
+      · exact hz
+      · exact hz.symm
+    have hcase : (f1.1 = x ∧ f1.2 = z) ∨ (f1.1 = z ∧ f1.2 = x) := by
+      rcases hx with hx | hx <;> rcases hz' with hz' | hz'
+      · exact absurd (hx.symm.trans hz') hxz
+      · exact Or.inl ⟨hx, hz'⟩
+      · exact Or.inr ⟨hz', hx⟩
+      · exact absurd (hx.symm.trans hz') hxz
+    have hadj : JAdj es x z := by
+      rcases hcase with ⟨h1, h2⟩ | ⟨h1, h2⟩
+      · rw [← h1, ← h2]; exact hf1
+      · rw [← h1, ← h2]; exact jadj_symm es _ _ hf1
+    refine ⟨[], ⟨List.nodup_cons.mpr ⟨by simpa using hxz, nodup_single z⟩, ⟨hadj, trivial⟩⟩, Or.inl ?_⟩
+    rcases hcase with ⟨h1, h2⟩ | ⟨h1, h2⟩
+    · exact Or.inl (pair_eq _ _ h1 h2)
+    · exact Or.inr (pair_eq _ _ h1 h2)
+  · have hx' : x ∈ a :: M := by
+      apply mem_closed a x M
+      rcases he1 with h | h <;> rcases hx with hx | hx
+      all_goals first | exact hx ▸ (cons2_mem _ _ _ h).1 | exact hx ▸ (cons2_mem _ _ _ h).2
+    obtain ⟨y, X, hX, hp⟩ := cyc_start a M hc x hx'
+    have hzr : z ∈ x :: ((y :: X) ++ [x]) := by
+      rcases he2 with h | h <;> rcases hz with hz | hz
+      all_goals first | exact hz ▸ (cons2_mem _ _ _ ((hp _ _).mp h)).1 | exact hz ▸ (cons2_mem _ _ _ ((hp _ _).mp h)).2
+    have hzX : z ∈ y :: X := by
+      rcases List.mem_cons.mp (mem_closed x z (y :: X) hzr) with h | h
+      · exact absurd h hxz.symm
+      · exact h
+    obtain ⟨A, B, hAB⟩ := List.append_of_mem hzX
+    have eW : x :: ((y :: X) ++ [x]) = x :: (A ++ z :: (B ++ [x])) := by rw [hAB]; simp
+    refine ⟨A, ⟨?_, ?_⟩, Or.inr ⟨a, M, hc, he1, Or.inl ((hp _ _).mpr ?_)⟩⟩
+    · have hn := hX.1
+      rw [hAB] at hn
+      exact (List.sublist_append_left (x :: (A ++ [z])) B).nodup (by simpa using hn)
+    · have hch := hX.2.2
+      rw [eW] at hch
+      exact (chn_walk x _).mp (chn_prefix (x :: (A ++ [z])) (B ++ [x]) (by simpa using hch))
+    · rw [eW]; exact cons2_lastV x A z (B ++ [x])
+omit [DecidableEq V] in
+theorem spath_pair (x y : V) (h : JAdj es x y) : SPath es x y [] :=
+  ⟨List.nodup_cons.mpr ⟨by simpa using h.1, nodup_single y⟩, ⟨h, trivial⟩⟩
+theorem gb_tok_mem (hes : ∀ e ∈ es, e.1 ≠ e.2) (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (x z : V) (hzx : z ≠ x) : GMem es (gblk es x z) z := by
+  obtain ⟨m, hm⟩ := exists_spath hconn x z (Ne.symm hzx)
+  rw [gblk_path x z m hm]
+  exact gmem_of_edge hes _ (spath_adj x z m hm) z (Or.inr rfl)
+theorem gb_ent_self (x : V) (C : V × V) (z : V) (hx : GMem es C x) (hz : GMem es C z)
+    (hzx : z ≠ x) : gblk es x z = C := by
+  obtain ⟨hcC, hCadj, f1, hf1, hC1, hx1⟩ := hx
+  obtain ⟨_, _, f2, _, hC2, hz2⟩ := hz
+  obtain ⟨m, hm, hrel⟩ := path_in_class f1 f2 hf1 (brel_trans _ _ _ (brel_symm _ _ hC1) hC2) x z hx1 hz2 (Ne.symm hzx)
+  rw [gblk_path x z m hm, ← canon_eq _ _ hf1 hrel, ← canon_eq _ _ hCadj hC1, hcC]
+theorem gb_ent_keep (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y) (x y : V) (hxy : JAdj es x y) (z : V)
+    (hzx : z ≠ x) (hzy : z ≠ y) : gblk es y z = gblk es x z := by
+  obtain ⟨m, hm⟩ := exists_spath hconn x z (Ne.symm hzx)
+  rw [gblk_path x z m hm]
+  by_cases hy : y ∈ m
+  · obtain ⟨A, B, rfl⟩ := List.append_of_mem hy
+    have hB : SPath es y z B := by
+      refine ⟨?_, ?_⟩
+      · have := hm.1
+        rw [show x :: ((A ++ y :: B) ++ [z]) = (x :: A) ++ (y :: (B ++ [z])) by simp] at this
+        exact (List.sublist_append_right _ _).nodup this
+      · have := (chn_walk x _).mpr hm.2
+        rw [show x :: ((A ++ y :: B) ++ [z]) = (x :: A) ++ (y :: (B ++ [z])) by simp] at this
+        exact (chn_walk y _).mp (chn_suffix _ _ this)
+    rw [gblk_path y z B hB, lastV_split']
+  · have hyx : y ≠ x := fun e => hxy.1 e.symm
+    have hP : SPath es y z (x :: m) := by
+      refine ⟨List.nodup_cons.mpr ⟨fun h => ?_, hm.1⟩, ⟨jadj_symm es x y hxy, hm.2⟩⟩
+      rcases List.mem_cons.mp h with h | h
+      · exact hyx h
+      · rcases List.mem_append.mp h with h | h
+        · exact hy h
+        · exact hzy (List.mem_singleton.mp h).symm
+    rw [gblk_path y z (x :: m) hP]; rfl
+theorem gb_adj_mem (hes : ∀ e ∈ es, e.1 ≠ e.2) (x y : V) (h : JAdj es x y) : GMem es (gblk es x y) x := by
+  rw [gblk_path x y [] (spath_pair x y h)]
+  exact gmem_of_edge hes _ h x (Or.inl rfl)
+theorem gb_meet (C C' : V × V) (hne : C ≠ C') (a b : V)
+    (h1 : GMem es C a) (h2 : GMem es C' a) (h3 : GMem es C b) (h4 : GMem es C' b) : a = b := by
+  apply Classical.byContradiction
+  intro hab
+  exact hne ((gb_ent_self a C b h1 h3 (Ne.symm hab)).symm.trans (gb_ent_self a C' b h2 h4 (Ne.symm hab)))
+omit [DecidableEq V] in
+theorem gb_nbr (C : V × V) (a z : V) (ha : GMem es C a) (_ : GMem es C z) (_ : z ≠ a) :
+    ∃ b, GMem es C b ∧ JAdj es a b := by
+  obtain ⟨hcC, hCadj, f, hf, hCf, hfa⟩ := ha
+  rcases hfa with h | h
+  · exact ⟨f.2, ⟨hcC, hCadj, f, hf, hCf, Or.inr rfl⟩, h ▸ hf⟩
+  · exact ⟨f.1, ⟨hcC, hCadj, f, hf, hCf, Or.inl rfl⟩, h ▸ jadj_symm es _ _ hf⟩
+/-- Whitney's cycle, proved: in a block, an edge and any third site lie on a common simple cycle. -/
+theorem gb_cyc (C : V × V) (a b : V) (ha : GMem es C a) (hb : GMem es C b)
+    (hab : JAdj es a b) (w : V) (hw : GMem es C w) (hwa : w ≠ a) (hwb : w ≠ b) :
+    ∃ m : List V, (a :: (m ++ [b])).Nodup ∧ JWalk es a (m ++ [b]) ∧ w ∈ m ∧ ∀ y ∈ m, GMem es C y := by
+  have hCab : BRel es C (a, b) := by
+    have e1 := gb_ent_self a C b ha hb (Ne.symm hab.1)
+    rw [gblk_path a b [] (spath_pair a b hab)] at e1
+    rw [← e1]; exact brel_symm _ _ (canon_rel (a, b) hab)
+  obtain ⟨hcC, hCadj, fw, hfw, hCw, hwf⟩ := hw
+  rcases brel_trans _ _ _ (brel_symm _ _ hCab) hCw with hs | ⟨c0, M, hc, hab_e, hw_e⟩
+  · exfalso
+    rcases hs with hs | hs
+    · subst hs
+      rcases hwf with h | h
+      · exact hwa h.symm
+      · exact hwb h.symm
+    · have h1 : a = fw.2 := congrArg Prod.fst hs
+      have h2 : b = fw.1 := congrArg Prod.snd hs
+      rcases hwf with h | h
+      · exact hwb (h.symm.trans h2.symm)
+      · exact hwa (h.symm.trans h1.symm)
+  · obtain ⟨X, hX, hp⟩ := cyc_first_edge c0 M hc b a ((ecns_symm _ _ _).mp hab_e)
+    obtain ⟨hX2, hp2⟩ := cyc_rot1 b a X hX
+    refine ⟨X, hX2.1, ?_, ?_, ?_⟩
+    · have hch := hX2.2.2
+      exact (chn_walk a _).mp (chn_prefix (a :: (X ++ [b])) [a] (by simpa using hch))
+    · have hwm : w ∈ b :: ((a :: X) ++ [b]) := by
+        rcases (hp _ _).mp hw_e with h | h <;> rcases hwf with hw' | hw'
+        all_goals first | exact hw' ▸ (cons2_mem _ _ _ h).1 | exact hw' ▸ (cons2_mem _ _ _ h).2
+      have := mem_closed b w (a :: X) hwm
+      rcases List.mem_cons.mp this with h | h
+      · exact absurd h hwb
+      · rcases List.mem_cons.mp h with h | h
+        · exact absurd h hwa
+        · exact h
+    · intro y hy
+      obtain ⟨y', hy'⟩ := cons2_of_mem b (b :: a :: X) y (List.mem_cons_of_mem b (List.mem_cons_of_mem a hy))
+      have hcy : Cons2 (b :: ((a :: X) ++ [b])) y y' := hy'
+      have hadj : JAdj es y y' := cons2_chn _ _ _ hX.2.2 hcy
+      have hon : OnCyc es (a, b) (y, y') := ⟨c0, M, hc, hab_e, (hp y y').mpr (Or.inl hcy)⟩
+      exact ⟨hcC, hCadj, (y, y'), hadj, brel_trans _ _ _ hCab (Or.inr hon), Or.inl rfl⟩
+/-- The block structure of any connected simple network, built from the graph alone. -/
+noncomputable def graphBlocks (es : List (V × V)) (hes : ∀ e ∈ es, e.1 ≠ e.2)
+    (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y) : JBlocks es (V × V) where
+  mem := GMem es
+  blk := gblk es
+  tok_mem := gb_tok_mem hes hconn
+  ent_self := gb_ent_self
+  ent_keep := gb_ent_keep hconn
+  adj_mem := gb_adj_mem hes
+  meet := gb_meet
+  nbr := gb_nbr
+  cyc := gb_cyc
+/-- The Junction Theorem's exact rule of collision for every connected simple network, with its standard blocks built
+    from the graph (nothing supplied). Two starts with the same vacancy x are equivalent exactly when their bit
+    difference is constant on the tokens each sensor can see: the tokens z whose block, for the vacancy x, contains an
+    end of the sensor. -/
+theorem junction_exact_graph (hes : ∀ e ∈ es, e.1 ≠ e.2) {S : List (V × V)} (hsens : ∀ σ ∈ S, JAdj es σ.1 σ.2)
+    (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y) (x : V) (β₁ β₂ : V → Bool) :
+    JEquiv es S (x, β₁) (x, β₂) ↔ ∀ σ ∈ S, ∀ z z', z ≠ x → z' ≠ x →
+      (GMem es (gblk es x z) σ.1 ∨ GMem es (gblk es x z) σ.2) →
+      (GMem es (gblk es x z') σ.1 ∨ GMem es (gblk es x z') σ.2) →
+      xor (β₁ z) (β₂ z) = xor (β₁ z') (β₂ z') := by
+  rw [junction_exact (graphBlocks es hes hconn) hes hsens hconn x β₁ β₂]
+  exact ⟨fun h σ hσ z z' hz hz' h1 h2 => h σ hσ z z' ⟨hz, h1⟩ ⟨hz', h2⟩,
+    fun h σ hσ z z' hz hz' => h σ hσ z z' hz.1 hz'.1 hz.2 hz'.2⟩
+end JunctionGraph
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -3613,6 +4504,18 @@ end ObeliskChain
 #print axioms ObeliskChain.junction_no_cut
 #print axioms ObeliskChain.junction_position
 #print axioms ObeliskChain.junction_classes
+#print axioms ObeliskChain.walk_to_path
+#print axioms ObeliskChain.two_paths
+#print axioms ObeliskChain.cyc_rot_first
+#print axioms ObeliskChain.cyc_first_edge
+#print axioms ObeliskChain.merge_core
+#print axioms ObeliskChain.oncyc_trans
+#print axioms ObeliskChain.brel_trans
+#print axioms ObeliskChain.gblk_path
+#print axioms ObeliskChain.path_in_class
+#print axioms ObeliskChain.gb_ent_keep
+#print axioms ObeliskChain.gb_cyc
+#print axioms ObeliskChain.junction_exact_graph
 #print axioms ObeliskChain.Comparison.compose_gates
 #print axioms ObeliskChain.Comparison.gates_commute_iff
 #print axioms ObeliskChain.Comparison.witness_exists
