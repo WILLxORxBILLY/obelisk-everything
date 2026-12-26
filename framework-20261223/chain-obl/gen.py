@@ -278,6 +278,28 @@ assert sorted(wit) == list(range(1, 16))
 for m in range(1, 16):
     s.append(eq_block(k, f"v{m}", wit[m], True)); k += 1                             # every meaning reached
 files["56_start_fixes_pairs.obl"] = "".join(s)
+# Step 65: one named cell forces the other. On two pairs, for each of the 20 planes {a, b, a + b},
+# exactly three nonzero meanings are silent to it (produce gives nothing), and they form a plane.
+# In step 59's world (u = p1, v = p2, t = v7, W = p4) the complement of the start pair is the ledger.
+s = ["# Step 65: a named cell forces its complement. Silence is produce(x, y) = nothing.\n"
+     "# For each of the 20 planes on two pairs, exactly three meanings are silent to it, and they form a plane.\n", TWO, profiles()]
+k = 0
+planes = sorted({tuple(sorted((a, b, a ^ b))) for a in range(1, 16) for b in range(1, 16) if B2(a, b)})
+assert len(planes) == 20
+for (a, b, c) in planes:
+    comp = [m for m in range(1, 16) if not B2(a, m) and not B2(b, m)]
+    assert len(comp) == 3 and comp[0] ^ comp[1] == comp[2] and B2(comp[0], comp[1])
+    for m in range(1, 16):
+        sil = m in comp
+        s.append(eq_block(k, f"other(produce(v{a}, v{m}), produce(v{b}, v{m}))", "v0", sil)); k += 1
+        if not sil:
+            s.append(eq_block(k, f"produce(v{a}, v{m})", "v0", B2(a, m) == 0)); k += 1
+# the ledger: t + u + v = p3 and W = p4 span the complement of the start pair {p1, p2}
+s.append(eq_block(k, "other(v7, v3)", "v4", True)); k += 1
+for m in (4, 8, 12):
+    s.append(eq_block(k, f"produce(v1, v{m})", "v0", True)); k += 1
+    s.append(eq_block(k, f"produce(v2, v{m})", "v0", True)); k += 1
+files["65_cells_forced.obl"] = "".join(s)
 
 for name, text in files.items():
     open(os.path.join(OUT, name), "w").write(text)

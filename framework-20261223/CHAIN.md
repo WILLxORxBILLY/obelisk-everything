@@ -162,7 +162,7 @@ The Lean files for this rule were written on `charming-lamport` and rechecked he
   - *Once one cell is named, the rest is forced.* A cell is a plane on which B is nondegenerate. It and what is silent to it fill the space (`CellsForced.cells_cover`), and any part that is silent to it and fills the space with it *is* that complement (`CellsForced.other_cell_forced`, every finite dimension). On two cells there are 20 planes, so 10 ways to split (Lincoln's count), and each plane fixes its partner uniquely (`CellsCount.twenty_planes`, `complement_unique`).
   - *The chain already names the first cell:* the start pair (step 56). In step 59's world, what is silent to the start pair {u, v} is exactly {t + u + v, W, t + u + v + W}, the ledger (`CellsCount.ledger_is_forced`; the Maldacena session's `Cuts.second_pair_is_the_ledger`). With more disclosures, each new pair names the next plane, and the remainder is forced again, so the division is the order of disclosure, which reading I's history already records.
 
-  So the division into cells is fixed by the start and the history of disclosures. It is not a separate supplied item. B alone does not fix it, but B alone is never all the chain has. [Lean: `checks/CellsForced.lean` (Mathlib), `checks/CellsCount.lean` (core), both written and checked here]
+  So the division into cells is fixed by the start and the history of disclosures. It is not a separate supplied item. B alone does not fix it, but B alone is never all the chain has. [Lean: `checks/CellsForced.lean` (Mathlib), `checks/CellsCount.lean` (core), both written and checked here; `.obl`: `chain-obl/65_cells_forced.obl`, 547 judgments, all satisfied]
 
   So in the bare frame only two supplied items are ever read: the start (one other pair) and decision 1 (a step has happened). Billy's decisions 2–4 are readings of the register, not supplied data. Every other item on the list enters only with a formulation: a `view` that discloses traces, a selection, a measurement or a physical time.
 
@@ -172,7 +172,7 @@ The Lean files for this rule were written on `charming-lamport` and rechecked he
 
 ## How the chain is rooted in `.obl`
 
-The core steps are written as `.obl` judgments, using only the 32 dictionary words, and decided by `obelisk-lang`. That is **13,385 judgments in 12 files, all satisfied** (`chain-obl/README.md`).
+The core steps are written as `.obl` judgments, using only the 32 dictionary words, and decided by `obelisk-lang`. That is **13,932 judgments in 13 files, all satisfied** (`chain-obl/README.md`).
 - **In the language:** steps 1, 3, 4 (form), 6, 7, 8, 10, 21, 24, 26, 28, 30, 31, 32, 33, 35, 37, 38 (loops), 39, 43, 44, 46 and 47.
 - **Partly in it:** steps 19, 29 and 36.
 - **Outside it:** geometry, entropy, probability, physics matrices, the all-size quantifiers, group classification, and the seven-port receiver. These are mathematics on the record, checked in Lean, not stated by `.obl`.
