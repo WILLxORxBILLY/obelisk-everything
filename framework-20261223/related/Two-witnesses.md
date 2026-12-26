@@ -61,7 +61,7 @@ For 1 to 4 witnesses and up to 2 disclosures, the most facts that can be held to
 - Each pair of witnesses gives two, and those two fix the translation. [Lean: `each_pair_gives_two_facts`]
 - A witness left without a partner gives none.
 
-For every size, this is a known theorem about charges (Witt), which I cite and did not prove here.
+For every size, this is a known theorem about charges (Witt), which I cite and did not prove here. *Added Dec 26:* step 70 now proves it (`What-is-left.md`, section 2).
 
 ## 6. Two witnesses, each with its own i
 
