@@ -26,6 +26,9 @@ out=$(cd "$FW/checks" && lean -R . -o "$WORK/olean/WiringCert.olean" WiringCert.
 echo "$out" | grep -q "error\|sorry" && rc=1
 report "checks/PolicyCert.lean (imports WiringCert)" $rc "see output"
 
+# 1b. the firing rule from Billy's decisions (Lean written on charming-lamport)
+if [ -x "$WORK/lean-4.36.0-linux/bin/lean" ]; then bash "$FW/checks/firing/build.sh" "$WORK"; rc=$?; report "checks/firing (8 files)" $rc "see build.sh"; fi
+
 # 2. Mathlib files (all-size proofs); each must show only standard axioms
 for f in AllSizes AllSizes2 Classify Symplectic GaugeCount Selection; do
   cp "$FW/checks/$f.lean" "$ML/" && out=$(cd "$ML" && timeout 1800 lake env lean "$f.lean" 2>&1); rc=$?

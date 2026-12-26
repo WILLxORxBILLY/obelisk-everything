@@ -1,6 +1,6 @@
 # The Obelisk chain
 
-Agent-written, 2026-12-24. This is the short form of the chain in `FRAMEWORK.md`, steps 1 to 50. It starts from one pair of things that are other to each other. Each step says what is forced and what is supplied, and names the Lean check. All checks are mine. All 32 Lean files of my own, plus two bridges into the existing core compile (exit 0); `tools/run_all.sh` reruns them. Logs are in `checks/`.
+Agent-written, 2026-12-24. This is the short form of the chain in `FRAMEWORK.md`, steps 1 to 50, plus steps 51–55 (Dec 26), the firing rule from Billy's decisions. It starts from one pair of things that are other to each other. Each step says what is forced and what is supplied, and names the Lean check. All checks are mine. All 32 Lean files of my own, plus two bridges into the existing core compile (exit 0); `tools/run_all.sh` reruns them. Logs are in `checks/`.
 
 **Two kinds of check.**
 - **[all sizes]**: a theorem proved for every size, in Lean with Mathlib v4.15.0. It uses only the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and no `sorry`.
@@ -91,15 +91,22 @@ Agent-written, 2026-12-24. This is the short form of the chain in `FRAMEWORK.md`
     - The least wiring extension picks controller 31, using an extension choice. [recomputed: `checks/Extension.lean`; repeating the crossing passes on 0 of 119 first moves] [the candidate table and the F-policy selection are kernel theorems: `checks/PolicyCert.lean`]
     - Repeating the crossing allows no move on the actual wiring.
     - A returning history mark still needs a pulse.
-50. **Verdict: the firing gap is a genuine primitive.** Every selecting candidate adds a datum B lacks, and the three that select disagree (C17).
+50. **Without further premises, the firing gap is a genuine primitive.** Every selecting candidate adds a datum B lacks, and the three that select disagree (C17).
 
-**Update, Dec 26: Billy's decisions close the gap, given their premises.** Two other sessions on this repository (branches `claude/modest-ramanujan-xt1cwm` and `claude/charming-lamport-jwhw0a`) record four decisions by Billy, Dec 24–26. Their summary is in `deep-pass-20261222/STATE.md` on the first branch:
-1. F2 is read as witnessed: at least one comparison with outcome 1 was actually performed (a step has happened).
-2. Reading I: a performed trace is a new item, compared through its profile.
+**The firing rule, from Billy's decisions 1–4 (Dec 24–26).** These decisions are recorded by two other sessions on this repository (branch `claude/modest-ramanujan-xt1cwm`, `deep-pass-20261222/STATE.md`; branch `claude/charming-lamport-jwhw0a`):
+1. A step has happened: at least one comparison with outcome 1 was actually performed (F2 read as witnessed).
+2. A performed trace is a new item, compared through its profile (reading I).
 3. No priority in the bare frame (P2).
-4. Selection reads the present state only (P1): "Present state only".
+4. Selection reads the present state only (P1).
 
-From these, those sessions derive that the only law meeting decision 1 performs every positive comparison, and that no step is the last. They report Lean proofs (`no_last_step`, the grammar step, no priority) on `charming-lamport`. I have read their summary but have not rerun their proofs. So steps 45–50 still stand as stated. What changed is their status: the datum that steps 48–50 show B lacks is now supplied by Billy's decisions 1–4, as a stated choice, not by any one of the record's candidate laws. The firing rule that follows is "every positive comparison fires". It is not one of the candidates in step 49.
+The Lean files for this rule were written on `charming-lamport` and rechecked here [`checks/firing/`, all eight compile, no `sorry`]:
+- **51. A law that reads a pair only through its own anchors is "nothing" or B itself.** Every such law has the form c ⊕ (d ∧ B(u, v)); with no constant, c = 0. Decisions 3 and 4 are what restrict a law to the pair's own anchors. [`PairLaw.law_shape`, `bare_laws`, no axioms]
+- **52. If it fires on one positive pair, it fires on every positive pair.** With decision 1, the firing rule is: every positive comparison fires. [`PairLaw.witnessed_performs_every_positive`, no axioms]
+- **53. What it does is the turn.** An update whose two coefficients are such laws, that merges no two profiles and keeps neither, is the identity or the turn. [`PairLaw.turn_from_grammar`; `UpdateForm.identity_or_turn`]
+- **54. No step is the last.** With decision 2, every performed step forces a later one, and one witnessed comparison starts an endless chain of new steps. [`PairLaw.no_last_step`, `endless_chain_of_new_steps`]
+- **55. Each premise is needed.** With a priority, or with a law that reads history, the steps can stop. [`Formulation.priority_stops`, `history_stops`]
+
+**How this fits steps 46–48.** Those steps show that no rule respecting the comparison can choose one enabled actor. The rule above chooses none: it fires every positive pair. So it is consistent with them. It is in fact the uniform law that step 46 says is the only invariant one. My reading: one question stays open. Turns by actors that are other to each other do not commute (step 24), so firing "every positive pair" still needs an order, or a reading in which they act together. I did not find where the other sessions settle this.
 
 ---
 
@@ -157,10 +164,10 @@ The existing Analysis layer (v6 root, Mathlib v4.36.0, 259 files) also builds in
 
 - the first other pair;
 - the constant, where the comparison graph's parity fails (step 2);
-- whether anything fires: one global bit (step 45). Billy's decision 1 sets it: a step has happened;
+- whether anything fires: one global bit (step 45). Billy's decision 1 sets it: a step has happened (steps 51–54);
 - a record that breaks the symmetry, without which there is only a uniform mixture (step 46);
 - one orientation bit per crossing, which no record of profiles supplies (step 47);
-- the criterion that selects among allowed actions (step 11). With Billy's decisions 3 and 4 (no priority; present state only), the other sessions derive that every positive comparison fires (see step 50);
+- the criterion that selects among allowed actions (step 11). With Billy's decisions 3 and 4 (no priority; present state only) and decision 1, every positive comparison fires (steps 51–52, Lean, rechecked here);
 - the weights between the forced points (step 41);
 - the real completion (step 9);
 - the premise that turns labels into signed words (steps 8, 25–28). B alone does not force the sign. Spekkens' toy theory, in Pusey's 2011 notation, has the same labels, the same B and the same turns, and no sign (`related/PUSEY.md` §2.2). Obelisk's derivations get the sign from more than B: step 8 from comparing a reply with its own input, and `arbitrary_lifts_anticommute` from linear two-dimensional directions. With the sign, no fixed answer table exists for two cells (the Mermin–Peres square, `checks/SignSquare.lean`);

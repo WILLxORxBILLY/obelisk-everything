@@ -6,7 +6,7 @@ Agent-written, Dec 23–25, 2026. This folder walks through every dimension of t
 
 | File | What it is |
 |---|---|
-| `CHAIN.md` | **Read first.** The 50-step chain in a few pages, with one line and one check per step, what is supplied, the contradictions the math settles, and how the chain is rooted in `.obl`. |
+| `CHAIN.md` | **Read first.** The 55-step chain in a few pages (steps 51–55: the firing rule from Billy's decisions), with one line and one check per step, what is supplied, the contradictions the math settles, and how the chain is rooted in `.obl`. |
 | `STATUS.tsv` | Every step: the claim, its check files, the kind of check (all sizes, finite, or one object), and whether `.obl` states it. |
 | `NEXT.md` | The open work, best first. |
 | `FRAMEWORK.md` | The full walkthrough: 22 dimensions with sources and exact quotes, the chain sections (Dec 24–25, newest, superseding older per-dimension notes), what I could not check, and the contradictions C1–C17. |
