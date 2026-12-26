@@ -1,0 +1,21 @@
+pass 1: step 3 collision u ~ v; step 4 required (meanings differ); step 5 least addition: one reading, compare with u (any separating reading is this one or its complement on the pair: Boundary.oneBit)
+pass 2: no collision; step 6, composition adds ['other(u,v)']
+pass 3: step 3 collision v ~ other(u,v); step 4 required (meanings differ); step 5 least addition: one reading, compare with v (any separating reading is this one or its complement on the pair: Boundary.oneBit)
+pass 4: no collision, and composition (other, turn) adds no new profile: fixed point with 3 nonzero profiles and record ['u', 'v']
+
+record over the four profiles (readings: ['u', 'v'] ):
+  other(u,u)   -> (0, 0)
+  u            -> (0, 1)
+  v            -> (1, 0)
+  other(u,v)   -> (1, 1)
+  F5's four distinctions: neither (0,0), is, isn't, both: all four readings pairs distinct: True
+  the turns act on the three nonzero profiles as 3 distinct swaps, generating S3 = Sp(2,2) (F18)
+
+native .obl: [('covers', 'refute', True), ('covers', 'prove', True), ('covers', 'prove', True), ('covers', 'refute', True), ('covers', 'prove', True)]
+
+reading I: performances add trace items (profile of the turned target, 14v)
+ round 1: 6 trace items, each colliding with an item of its profile: True; least record beyond comparisons that separates every item: 6 bits (classes [3, 3, 3]); profiles stay in the charge plane: True
+ round 2: 54 trace items, each colliding with an item of its profile: True; least record beyond comparisons that separates every item: 15 bits (classes [21, 21, 21]); profiles stay in the charge plane: True
+ round 3: 2646 trace items, each colliding with an item of its profile: True; least record beyond comparisons that separates every item: 30 bits (classes [903, 903, 903]); profiles stay in the charge plane: True
+
+native .obl: [('covers', 'refute', True), ('covers', 'prove', True), ('covers', 'prove', True)]

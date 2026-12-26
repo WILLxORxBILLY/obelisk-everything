@@ -73,3 +73,5 @@ import `Obelisk/Recovery.lean`), reruns it, and checks `lean/Distinction.lean` a
 
 `bash lean/build_traceturn.sh SCRATCH_DIR` builds `UpdateForm` and `PairLaw` as modules and checks
 `lean/TraceTurn.lean` against them (saved: `lean/traceturn_check.log`).
+
+`python3 algorithm/run_algorithm.py` runs the six-step algorithm and checks its `.obl` passes (saved: `algorithm/run_algorithm.out`).

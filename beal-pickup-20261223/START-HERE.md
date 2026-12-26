@@ -56,6 +56,10 @@ then went down to the primitives of the theory. Three files carry the content:
   reading cannot both lie in their span (14s, Lean): a fourth participant is needed. With it they
   do produce it. In every nondegenerate carrier this is an if-and-only-if (14t, Lean). Answer
   side only (14d).
+- **The algorithm, run literally** (15): from F2's one witness and erase nothing, its six steps
+  force F5's two-by-two (charge plane, record compare-u and compare-v), then under reading I a
+  record bit for every trace, without end. The meanings stay in one charge plane, so the quarter
+  turn needs a start beyond the minimal witness.
 - **Not rooted in the primitives** (ROOTS.md):
   - B16, which is number theory on a supplied moment record;
   - B05 probabilities, which use a supplied measure (the measure-free form is section 13);

@@ -1793,6 +1793,76 @@ Both are fixed in Lean, building on `UpdateForm` and `PairLaw` by importing them
 - The witness condition is F2 read as witnessed, applied to the trace: when a distinction has
   been witnessed, the trace shows it.
 
+## 15. The Obelisk algorithm, run literally (`algorithm/run_algorithm.py`, `algorithm/*.obl`)
+
+**The six steps**, as the 18 December statement gives them (`Grand150/src/28`, lines 10705 to
+10712, in the folder marked not authoritative; the memory of this repository records it as the
+statement that held after checks):
+1. Specify what is admissible.
+2. Specify what survives observation.
+3. Find two possibilities that collide.
+4. Determine whether they disagree on something required.
+5. Derive the least additional distinction that separates them.
+6. Repeat after composition.
+
+**Run on the frame's own geometry:**
+- profiles over GF(2), the comparison (F2, F8), and composition by `other` and the turn (F4, F18);
+- the start is F2 read as witnessed: one performed positive comparison, items u and v;
+- the requirement is erase nothing (F15, invariant 5): items of different meaning must stay
+  distinguishable;
+- observation is the comparisons with admissible items (F3).
+
+The procedure performs each step mechanically. Each pass is checked by a native `.obl` program
+(`algorithm/Charge.obl`, `algorithm/Witness.obl`, all judgments hold).
+
+**What it forces:**
+- **Pass 1.** u and v collide, since nothing is recorded yet, and their meanings differ. Step 5
+  adds one reading, the comparison with u. The register's `Boundary.rigidity` file also proves
+  `oneBit`: any sufficient single reading is this one or its complement.
+- **Pass 2.** No collision. Step 6: composition adds "both" (u + v).
+- **Pass 3.** v and "both" collide under the one reading. Step 5 adds the comparison with v.
+- **Pass 4.** No collision, and composition adds nothing new. A fixed point.
+
+**The result is F5, forced.** The record (compare with u, compare with v) is exactly the two-by-two:
+neither (0,0), is, isn't, both. The turns act on it as the six symmetries of the charge plane
+(F18). Nothing was chosen: each step had one answer, up to the complement that `oneBit` allows.
+
+**Then reading I** (decision 2, with invariant 13, so distinct items must stay distinct):
+- Each performance adds a trace item with the profile of the turned target (14v).
+- **Step 3** finds a collision every round: each trace item shares its record with the existing
+  items of its profile.
+- **Step 5** finds no comparison that separates them. Comparisons read profiles only, so items of
+  one profile get identical readings (`Witness.obl`: `refute covers` on every comparison). The
+  least additional distinction is therefore not a comparison: it is a record, performed or not.
+  That is the trace (F20), the witness Billy's F2 reading asks for (`Witness.obl`:
+  `prove covers(witness, which)`).
+- **Step 6 repeats forever.** With every positive comparison performed (decisions 3 and 4), the
+  least record beyond comparisons that separates every item grows: 6, 15, 30 bits over the first
+  three rounds (classes of 3, 21 and 903 items per profile). It never closes. So the algorithm's
+  own repetition never terminates. That is "no last step" (14j), reached from the algorithm's
+  steps instead of from a separate argument.
+
+**The geometry from one witness is one charge plane, for ever.** Every trace profile is a sum of
+existing profiles, so all meanings stay in the plane of u and v (checked each round).
+
+The quarter turn needs:
+- three independent, connected actors;
+- a fourth participant that the start and the reading cannot both lack (14s).
+
+That is dimension at least 4: two charge planes. So from the minimal witness the algorithm forces
+F5's plane and an unending record, and never the quarter turn. To reach it, step 1 must admit more
+than the witnessed pair.
+
+This bears on the deep pass's open question of the start (`deep-pass-20261222/STATE.md`, "the
+start"): the minimal start gives one plane and its record; the quarter turn needs a start that
+spans at least two.
+
+**Limits.**
+- The requirement (erase nothing, F15) and reading I are inputs: the first a register invariant,
+  the second Billy's decision.
+- The algorithm's text is from the not-authoritative folder.
+- "Least" in step 5 is counted in readings (passes 1 to 4) and in record bits (reading I).
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
