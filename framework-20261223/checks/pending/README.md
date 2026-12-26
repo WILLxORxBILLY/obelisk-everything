@@ -47,3 +47,12 @@ The original note follows.
 ## F22 (Dec 26; Lincoln session, audited)
 
 `TraceReading.lean` (the auditor's) and `BothLaws.lean` match the session's sha256 and compile here (core, exit 0, no `sorry`, at most propext and Quot.sound). They are saved in `checks/`, and the result is recorded at F22 in `FRAMEWORK.md`. From the audit's section 6, as relayed: (1) necessity from comparison alone fails, since a law may do nothing; (2) as one present thing, with only present things acting by positive turns from an independent start, a query is enacted only if it is odd, and "nothing" is never enacted; (3) as a trace, every query is enacted by a trace of turns by start items, read by "is y other to what the trace made of it?"; (4) which law and which view hold, and whether a query may itself act, stay open. The session corrected my first note: the result does not depend on step 79's fork.
+
+## F9 (`change`) through traces (Dec 26; Lincoln session, two audits; reported, files not yet here)
+
+Setting: one copy of y stays, another is carried through a word of F18 turns; the question is whether y is other to what its copy became. As reported, and only this:
+1. If only start items act, there is a limit: no `other` of such questions equals a product of three independent readings; order gives one layer ("a, then b" asks "a or b" for a, b other). [Lean: `Order.lean`, `three_never`, `change_is_order`]
+2. If y may act too, every query of F4/F9 without the constant is an `other` of finitely many such questions. [Lean: `One.lean`, `step`; the induction from `step` is not in `One.lean`; `Made.lean` proves it for made things]
+3. A rule for one word (the auditor's written proof, not Lean): one word asks every such query on a set Y exactly when no joined part of the start is a single pair whose three things are all in Y. Lean cases: `Line.lean` (`silent_and`, `one_pair_never_and`, `each_product_is_one_journey`).
+
+Limits the session asks to keep: R1 (`FRAMEWORK.md`, "Deriving R1") is not derived, since "y may act" is F9's input-dependent step under another name; it does not answer F22 with F9 (the word has blanks marked y, so it is a program, not one trace); the constant 1 stays an assumption (`never_constant`); F9's price is not kept. Premises: the turn (F18), the view (F21), y may act, y is there twice. sha256 as given: `Order.lean` 775158cb…, `One.lean` 24acee9d…, `Line.lean` 4547aaab…, `ONE.md` 76e21f0b…. Not rechecked here.
