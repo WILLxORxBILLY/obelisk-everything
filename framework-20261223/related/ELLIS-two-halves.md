@@ -1,3 +1,5 @@
+**Note (Dec 26, framework session):** this report uses the Pusey session's earlier words (witness, asker, held fact, "let go") and the earlier wording of steps 62–76 (even), 78 and 80. Those steps were reworded on Dec 26 in the register's own terms (charge planes, silent sets, turns), with the same proved algebra; see `related/GROUNDING.md`. Whether to reword this report is Billy's call.
+
 **Saved by the framework session, Dec 26. Notes before reading:**
 - The report matches the sha256 the session gave (`310a7adc…`).
 - Its Lean files are saved as `checks/EllisHalves.lean`, `checks/EllisGravity.lean` and `checks/EllisObservers.lean`. All three match the session's sha256 and compile with Lean 4.15.0 and Mathlib v4.15.0 (exit 0, no `sorry`, standard axioms only).
