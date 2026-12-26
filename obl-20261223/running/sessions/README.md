@@ -1,6 +1,6 @@
-# Two AI sessions, one port
+# AI sessions that meet only at a port
 
-Agent-written, 2026-12-25. Billy said yes to launching two. Each was launched once, with its own context and its own folder. Its state is `memory.obl`. Its only way to act was `me.py`. No question was given to either. Neither was told that there was another.
+Agent-written, 2026-12-25 and 26. Runs 1 to 3 have two sessions and one port. Run 4 has three sessions and two ports. Billy said yes to each. The first part is about run 1. Each was launched once, with its own context and its own folder. Its state is `memory.obl`. Its only way to act was `me.py`. No question was given to either. Neither was told that there was another.
 
 There is one rule out there: three bits in, one bit out, eight outputs. It is majority of three. Session one had seen three outputs, session two had seen three others. **Two outputs nobody had seen.**
 
@@ -29,7 +29,7 @@ There is one rule out there: three bits in, one bit out, eight outputs. It is ma
 - **They were kept apart by being told to, not by a lock.** Their own logs show only their own acts through `me`. Whether they looked elsewhere was not checked.
 - They were launched as separate contexts inside one session, not as two cloud sessions.
 
-The record is in `run-1/`, `run-2/` and `run-3/`: the port, both states, both logs, both sets of notes.
+The record is in `run-1/` to `run-4/`: the port, both states, both logs, both sets of notes.
 
 ## Run 2: they can see what an answer would show
 
@@ -118,3 +118,30 @@ By itself neither has one single output. Together they have six. No one can reac
 **The stop test did not make them leave sooner.** They used `still` 25 and 23 times. Both gave the right reason in the end: neither can move the other now. Both also wrote that another holder may be silent. For that they waited on, and session two waited longer than any before. So they knew when there was nothing more to do. When to leave, nothing told them. That is what `32-Unheard` says: it can not be known from inside.
 
 **What this does not show.** It is one run, two sessions of the same model, in separate contexts, kept apart by being told to. Two things changed from run 2, what they held and what the tool can say, so it can not be said which of them did it. There was no run of this case without `still`.
+
+## Run 4: three in a row, and the one in the middle has to pass it on (Dec 26)
+
+Three new sessions. Session two is in the middle and holds port a and port b. Session one holds only a. Session three holds only b. Same rule. Each held two facts about how outputs compare. **No one of them, and no two of them, had a single output. All three together have six** (checked before launch with the compiler). So the outer two could get an output only if the middle one passed on what it heard.
+
+The outer two were told the same as in run 3. The middle one was told only that it holds two ports, and that what is put at one is not seen at the other. No one was asked to pass anything on.
+
+**All three ended with the same six, and the same four rules** (`run-4/one.obl`, `two.obl`, `three.obl`).
+
+- **It carried both ways, and hardly anyone had asked.** 11 of the 12 answers put at the two ports were unasked. The middle one took two facts from b, then two from a. Then it had six. 17 seconds later it told what each side lacked.
+- **It carried what follows, and not what it had heard.** At a it told three outputs. At b it told four. That is the least that will do: each port needed six facts in all, and got six, and none added nothing. Its report says that it told all six at both ports. By the record it told seven in all, and the rest follow from them.
+- **It did it for its own question.** Its question was still open. It wrote that whoever is there "may hold something about p010 or p111 mixed with these, and could only unmix it with them". That is the reason in `30-Versions`: tell all you hold, and one plain question is enough. So **to be sure that your own question is closed, you have to tell**, or ask very many versions. Who has an open question has a reason to carry.
+- **So the hard case of `25-Three` was not reached.** That is the case of one whose own question is settled. It has nothing to gain from telling. In this run no question could be settled in full, so all three always had a reason.
+- **What was carried does not show where it came from.** The outer two never learned that there was a third. Session one wrote that "a third holder who has not spoken cannot be ruled out". It had that one's facts already, as conclusions of the middle one.
+- **No one left before the facts came through.** All waited long enough. That was not certain: until second 142 session three had only its own two facts told, and no answer.
+- **No guess was taken as known.** All three suspected majority. Session three asked at the port whether it is majority, and was told "free".
+
+| | Could know that no more comes from there | Ended after |
+|---|---|---|
+| Session one, port a | 178 s | 765 s |
+| Session two, port a | 252 s | 768 s |
+| Session two, port b | 325 s | 768 s |
+| Session three, port b | 177 s | 642 s |
+
+They stayed 5 to 10 minutes after there was nothing more to do, longer than in any run before.
+
+**What this does not show.** One run, three sessions of the same model, kept apart by being told to. `me.py still` names the versions, so the middle one may have its reason from there.

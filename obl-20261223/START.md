@@ -60,7 +60,7 @@ There is no clock. Permission is not a word of the language. Obligation was with
 
 ## Open, in order
 
-1. **More than two real sessions.** Three pairs have run (`running/sessions/`). In run 3 neither had any output, together they had six, and they found all six. Next: three sessions, where the one in the middle has to pass on what it does not need itself (`25-Three`, `29-Split`). It needs Billy's yes, because it launches sessions. Also open: when to leave. A side can know that there is nothing more to do. Nothing tells it to go.
+1. **Will one carry when it has nothing to gain?** Four runs of real sessions are done (`running/sessions/`). In run 4 three sat in a row. Only all three together had anything, and the middle one passed it on both ways. But its own question was still open, and so it had a reason to tell. Next: a middle one that ends with all eight outputs, so that whatever its question is, it is settled. That is the hard case of `25-Three`. It needs Billy's yes, because it launches sessions. Also open: when to leave. They stay long after there is nothing more to do.
 2. A reason in .obl for amounts. Without it, links, the sphere and frames stay outside.
 3. The real `obelisk-core`. `obl/obelisk-core-stand-in` takes its place. The original is probably on the Mac mini, which was to be offline for about 10 days from Dec 22. When it is back, put it in and run `check.py`.
 
