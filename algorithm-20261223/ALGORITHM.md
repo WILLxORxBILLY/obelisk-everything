@@ -4,8 +4,8 @@ Agent-written, 2026-12-23 to 25, for Billy. One document in four parts, plus tem
 
 **How to read the evidence.** Ids in backticks (`Q35`, `ov-fork-005`, `r3-cost-024`) are checked claims in `deep-pass-20261222/`. Each holds an exact quote, a file, a line and a date. "Q" numbers are `WRITE-UP-Q…` in `deep-pass-20261222/claims/WRITE-UP.jsonl`. `SOURCES.md` in this folder gives the file, line and date for every id used here. Where I quote a file directly, the path is given in place. `zip!member` means a file inside a zip. `drive:` means a file on Billy's Drive that is not in this repo; its quote comes from the deep-pass claims.
 
-**Quote checks.** `checks/quote_check.py` looks up every quotation of 20 or more characters in this document (log `checks/quote_check.log`). It never searches my own folder, `algorithm-20261223/`. Agent-written folders (`deep-pass-20261222`, `inventory-20261222`) count only as a last resort, and the log lists any quote found only there; none is. On Dec 25 all 507 quotes were found:
-- 406 in the cited file, sibling-branch files included (read through git);
+**Quote checks.** `checks/quote_check.py` looks up every quotation of 20 or more characters in this document (log `checks/quote_check.log`). It never searches my own folder, `algorithm-20261223/`. Agent-written folders (`deep-pass-20261222`, `inventory-20261222`) count only as a last resort, and the log lists any quote found only there; none is. On Dec 25 all 508 quotes were found:
+- 407 in the cited file, sibling-branch files included (read through git);
 - 39 in a file the same section cites;
 - 4 in a copy of a cited file under the same name;
 - 49 in a Drive zip, where the cited file is in the master zip. That zip is kept only as git parts that are not checked out;
@@ -767,7 +767,7 @@ These are the checks rooted in Obelisk's theory, not only in a study's model.
 
 Billy asked me to follow the math, the logic and the theorems and proofs that came before. Two things were done.
 
-**1. The spine re-proved, independently.** I installed Lean 4.15.0 (core only, no Mathlib) and wrote my own proofs (`checks/lean/Chain.lean`, output `checks/lean/Chain.log`). The file imports nothing from the collection. `Chain.lean` proves 148 theorems: the 82 named in rows 1 to 39 of the table below, and 66 helper lemmas they use. Two more files, `NoIdle.lean` and `Witness.lean`, need Lean 4.36.0 for its ring tactic `grind`, and prove the eight theorems of rows L1 and L2. Every one compiles with no `sorry` and no warning. The logs list the axioms of all 90. They follow the record's chain from the bottom up:
+**1. The spine re-proved, independently.** I installed Lean 4.15.0 (core only, no Mathlib) and wrote my own proofs (`checks/lean/Chain.lean`, output `checks/lean/Chain.log`). The file imports nothing from the collection. `Chain.lean` proves 149 theorems: the 83 named in rows 1 to 40 of the table below, and 66 helper lemmas they use. Two more files, `NoIdle.lean` and `Witness.lean`, need Lean 4.36.0 for its ring tactic `grind`, and prove the eight theorems of rows L1 and L2. Every one compiles with no `sorry` and no warning. The logs list the axioms of all 91. They follow the record's chain from the bottom up:
 
 | # | My theorem | The record's statement it re-proves | Axioms |
 |---|---|---|---|
@@ -810,6 +810,7 @@ Billy asked me to follow the math, the logic and the theorems and proofs that ca
 | 37 | `profile_separating`, `profile_even_rank` | spec F4 and F7 for the spec's own space: for every symmetric table D with zero diagonal on finitely many anchors, the profiles P s = Σ_a s_a D(a,·) form a separating comparison space. Its pairing is defined from one chosen coefficient list, and is independent of the choice because D is symmetric. So the profiles correspond one-to-one to m bit-pairs: rank(D) = 2m is even, and there are 2^(2m) distinct queries | standard |
 | 38 | `margin_fredholm`, `coupled_margin` | the Coupled Margin Theorem, "Then Bx=d is solvable exactly when the sum of d over every connected component is zero." (`3-studies/exchange-and-witnesses/relationship-quotient/obelisk-lcs-reduction/eight-rows/Partial.md`, line 21), for every finite graph. The source checked it "for all simple graphs on at most five vertices" and says its checks "do not formalize the graph proof" (line 29). The proof uses the Fredholm theorem of row 29; the dimension count |E| − |V| + c is not proved here | standard |
 | 39 | `walk_cast_sum`, `cycle_parity_general`, `parity_freedom`, `parity_forced` | the Parity Obstruction Theorem in its graph form: "The requested raw equalities can hold exactly when every closed walk has even parity." and "The only remaining answer freedom is one common flip per component. A difference is forced precisely when a connecting path has that parity." (`3-studies/otherness/minimality-from-otherness/README.md`, line 57). This is row 22 generalized to every graph, connected or not. The source's step that builds the graph from histories and questions is a definition and is not formalized here | standard |
+| 40 | `conflicting_changes` | the Conflicting Changes Theorem, "A compatible instrument exists **if and only if** no joined histories have opposing observed bits for the same ordered next pair." (`3-studies/otherness/minimality-from-otherness/README.md`, line 43), for any questions and observations. The construction is the source's own: the next answer is the last answer XOR the class's observed bit. My reading of the proof: it never uses the appending rule, so it works for any equivalence on histories; the appending rule only decides which histories count as joined | standard |
 
 **Proofs that need Lean 4.36.0** (its ring tactic `grind`; still core Lean only):
 
@@ -843,8 +844,8 @@ These are general theorems, not finite cases:
 - row 18 for every policy, state space and transcript length, and row 28 for every machine;
 - rows 22, 29, 31, 38 and 39 for every graph, list of columns or number of sites.
 
-**How the proofs hang together.** Lean itself computes this from the proof terms (`checks/lean_deps.py`, log `checks/lean/Deps.log`). There are 155 theorems: the 148 of `Chain.lean` and the 7 axioms of the comparison structure, which act as roots. By what each named theorem finally rests on:
-- **pure logic, no algebra:** rows 1 to 7, 10, 12, 13, 15 to 21, 23, 24 and 34. These are the test and everything shaped like it: repair, force, release, conservation, derive, compile.
+**How the proofs hang together.** Lean itself computes this from the proof terms (`checks/lean_deps.py`, log `checks/lean/Deps.log`). There are 156 theorems: the 149 of `Chain.lean` and the 7 axioms of the comparison structure, which act as roots. By what each named theorem finally rests on:
+- **pure logic, no algebra:** rows 1 to 7, 10, 12, 13, 15 to 21, 23, 24, 34 and 40. These are the test and everything shaped like it: repair, force, release, conservation, derive, compile.
 - **the comparison-space axioms** (an exponent-two group with an alternating form): rows 8, 9, 11, 14, 27, 32, 33, 35 and 36. These are the turn algebra, the Four-Name, Shared Sign and Transport Dichotomy theorems, and the symplectic basis.
 - **the Fredholm alternative over GF(2):** rows 29 to 31, and with the axioms or walks also rows 37 and 38.
 - **walks on graphs:** rows 22, 38 and 39. **Counting classes:** row 28. **Finite sums:** rows 25 and 26.

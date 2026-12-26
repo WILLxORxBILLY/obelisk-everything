@@ -2023,6 +2023,58 @@ theorem coupled_margin (hnd : l.Nodup) (hall : ∀ x, x ∈ l) (d : I → Bool) 
     exact fun h hc => key _ h (Nat.le_refl _) hc
 end CoupledMargin
 
+/-! ## 28. The Conflicting Changes Theorem (3-studies/otherness/minimality-from-otherness/README.md, line 43): "A compatible
+    instrument exists **if and only if** no joined histories have opposing observed bits for the same ordered next pair."
+    Histories are lists of questions, latest first; asking i after u gives i :: u. The change bit after u, asking i then
+    j, is R u i XOR R (i :: u) j. Joined is the equivalence closure of the proposed equalities, also appending the same
+    question on both sides. -/
+section ConflictingChanges
+attribute [local instance] Classical.propDecidable
+variable {Qn : Type} (prop : List Qn → List Qn → Prop) (obs : List Qn → Qn → Qn → Option Bool)
+inductive Joined : List Qn → List Qn → Prop
+  | base {u v : List Qn} : prop u v → Joined u v
+  | app {u v : List Qn} (i : Qn) : Joined u v → Joined (i :: u) (i :: v)
+  | refl (u : List Qn) : Joined u u
+  | symm {u v : List Qn} : Joined u v → Joined v u
+  | trans {u v w : List Qn} : Joined u v → Joined v w → Joined u w
+def Compatible (R : List Qn → Qn → Bool) : Prop :=
+  (∀ u i j b, obs u i j = some b → xor (R u i) (R (i :: u) j) = b) ∧
+  (∀ u v, Joined prop u v → ∀ i j, xor (R u i) (R (i :: u) j) = xor (R v i) (R (i :: v) j))
+noncomputable def classBit (u : List Qn) (i j : Qn) : Bool :=
+  if h : ∃ wb : List Qn × Bool, Joined prop u wb.1 ∧ obs wb.1 i j = some wb.2 then (Classical.choose h).2 else false
+noncomputable def answers (prop : List Qn → List Qn → Prop) (obs : List Qn → Qn → Qn → Option Bool) : List Qn → Qn → Bool
+  | [], _ => false
+  | i :: u, j => xor (answers prop obs u i) (classBit prop obs u i j)
+theorem conflicting_changes :
+    (∃ R, Compatible prop obs R) ↔
+    (∀ u v, Joined prop u v → ∀ i j b b', obs u i j = some b → obs v i j = some b' → b = b') := by
+  constructor
+  · intro ⟨R, hobs, hj⟩ u v huv i j b b' hb hb'
+    rw [← hobs u i j b hb, ← hobs v i j b' hb', hj u v huv i j]
+  · intro hno
+    have val : ∀ u w b i j, Joined prop u w → obs w i j = some b → classBit prop obs u i j = b := by
+      intro u w b i j huw hw
+      have h : ∃ wb : List Qn × Bool, Joined prop u wb.1 ∧ obs wb.1 i j = some wb.2 := ⟨(w, b), huw, hw⟩
+      unfold classBit; rw [dif_pos h]
+      have hs := Classical.choose_spec h
+      exact hno _ _ (Joined.trans (Joined.symm hs.1) huw) i j _ _ hs.2 hw
+    have cls : ∀ u v i j, Joined prop u v → classBit prop obs u i j = classBit prop obs v i j := by
+      intro u v i j huv
+      by_cases h : ∃ wb : List Qn × Bool, Joined prop u wb.1 ∧ obs wb.1 i j = some wb.2
+      · obtain ⟨⟨w, b⟩, huw, hw⟩ := h
+        rw [val u w b i j huw hw, val v w b i j (Joined.trans (Joined.symm huv) huw) hw]
+      · have h' : ¬ ∃ wb : List Qn × Bool, Joined prop v wb.1 ∧ obs wb.1 i j = some wb.2 :=
+          fun ⟨wb, hv, hw⟩ => h ⟨wb, Joined.trans huv hv, hw⟩
+        unfold classBit; rw [dif_neg h, dif_neg h']
+    have change : ∀ u i j, xor (answers prop obs u i) (answers prop obs (i :: u) j) = classBit prop obs u i j := by
+      intro u i j
+      show xor (answers prop obs u i) (xor (answers prop obs u i) (classBit prop obs u i j)) = _
+      cases answers prop obs u i <;> simp
+    refine ⟨answers prop obs, fun u i j b hb => ?_, fun u v huv i j => ?_⟩
+    · rw [change]; exact val u u b i j (Joined.refl u) hb
+    · rw [change, change]; exact cls u v i j huv
+end ConflictingChanges
+
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -2056,6 +2108,7 @@ end ObeliskChain
 #print axioms ObeliskChain.profile_even_rank
 #print axioms ObeliskChain.margin_fredholm
 #print axioms ObeliskChain.coupled_margin
+#print axioms ObeliskChain.conflicting_changes
 #print axioms ObeliskChain.Comparison.compose_gates
 #print axioms ObeliskChain.Comparison.gates_commute_iff
 #print axioms ObeliskChain.Comparison.witness_exists
