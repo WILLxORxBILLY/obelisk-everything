@@ -358,6 +358,11 @@ Q=[
 (351, 'born', 'Any sampling weights.', 'for any fixed sampling weights a,b,c ≥ 0 summing to one.', '3-studies/memory-and-records/earlier/minimum-recovery/from-otherness/README.md', 'date unknown (minimum-recovery study)'),
 (352, 'born', 'The tie forces 1/3.', 'Apply it to matched X and Y references to get a = c and b = c. All three weights are 1/3.', '3-studies/memory-and-records/earlier/minimum-recovery/from-otherness/README.md', 'date unknown (minimum-recovery study)'),
 (353, 'born', 'The tie is the Born rule itself.', 'The tie principle is equivalent to the probability rule in these protocols, so it is an empirical assumption, not a logical consequence of difference.', '3-studies/memory-and-records/earlier/minimum-recovery/from-otherness/README.md', 'date unknown (minimum-recovery study)'),
+(354, 'recovery', 'The recovery never accessed the Mac mini.', 'It does not equate the unrelated cloud sessions with the original Mac mini sessions. No Mini accessed, no goals interrupted, no repository writes.', '5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!14-sprint30j/MASTER-v9-README.md', '2026-12-22 (recovery sprint 30j)'),
+(355, 'recovery', 'What remains, per the recovery.', 'Remaining targets: crosswitnesses for horizontally clipped right columns, partial prior mosaics, and ten registration rejects; begin Beal 97 open.', '5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!14-sprint30j/CHECKPOINT.md', '2026-12-22 (recovery sprint 30j)'),
+(356, 'recovery', 'None of the open gaps has an archive match.', '"open_with_archive": 0', '5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!14-sprint30j/COUNTS.json', '2026-12-22 (recovery sprint 30j)'),
+(357, 'recovery', 'Clipped gaps need another source.', 'horizontal clipping; separate archive or alternate viewport preferred', '5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!14-sprint30j/NEXT-TARGETS.csv', '2026-12-22 (recovery sprint 30j)'),
+(358, 'recovery', 'Where Codex keeps a session.', '.codex/sessions/2026/12/11/rollout-2026-12-11T18-45-34', '3-studies/obl-language/rust-lean-review-01a288cc/dec13-18/README.md', 'date unknown (in 3-studies)'),
 ]
 ws=lambda t: re.sub(r'\s+',' ',t).strip()
 out=open('deep-pass-20261222/claims/WRITE-UP.jsonl','w')

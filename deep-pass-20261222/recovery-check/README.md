@@ -53,3 +53,19 @@ So the frames and text recognition behind the 121 open boundaries are already he
 - three receipt files, read today: `V11-SPLIT-README.md`, `V11-MASTER-RECEIPT.json` and `V10-FULL-MEMBER-REBUILD-RESULT.json`, which confirm the counts above.
 
 Nothing was created in the folder after 2026-12-23 21:15 UTC.
+
+## What the open gaps are, and where their text may be (2026-12-26)
+
+The recovery's newest ledger (`14-sprint30j/GAP-LEDGER-891-current.csv` in `new-in-3.26GB-version.zip`) has 177 of 891 gaps still open. For all 891, `original_token_recovery_status` is "not established". Every "verified" bridge is marked "capture continuity only" or "archived text continuity only". The 121 of the receipts count native dialogue boundaries, a different count over the same material.
+
+**The recovery already read the frames that are here.** Its last checkpoint says that all 62 unregistered intervals were decoded at full rate (3,766 frames) and reviewed. What it names as left: "Remaining targets: crosswitnesses for horizontally clipped right columns, partial prior mosaics, and ten registration rejects; begin Beal 97 open." (Q355). Its counts give "open_with_archive": 0 (Q356). By its own categories, the 177 open gaps are:
+- 90: horizontal clipping, "horizontal clipping; separate archive or alternate viewport preferred" (Q357);
+- 33: partial, or reviewed only at the source rate;
+- 29: unregistered, with no earlier note;
+- 25: already targeted at full rate.
+
+So re-reading these frames will not close them. Mostly, they need text that the screen never showed.
+
+**Where that text may be (my reading).** The overnight sessions ran on the Mac mini, and the recovery says: "It does not equate the unrelated cloud sessions with the original Mac mini sessions. No Mini accessed, no goals interrupted, no repository writes." (Q354). Codex keeps each session's full text as a rollout file under `.codex/sessions/<date>/` on the machine it ran on. The collection's own links show this, for example ".codex/sessions/2026/12/11/rollout-2026-12-11T18-45-34" (Q358). So the overnight sessions' native rollout files may still be on the Mac mini. If so, they would close every open gap exactly. CLAUDE.md says the Mac mini is offline for about 10 days from 2026-12-22.
+
+(Corrected: the previous version of `STATE.md` said the 121 boundaries "can be read from the frames here". The frames are here, but the recovery already read them.)
