@@ -2065,11 +2065,21 @@ linear equations with very large numbers.
 - New: m = 48 (class 6, down from 62), with A = 7·(-5,-2,-2,0,2,2,5). Also m = 55 (class 6),
   with A = 7·(-4,-2,-1,0,1,2,4). Both checked exactly. In both, the eighth mean is again the
   first that differs.
-- Exhaustive, for all 37 symmetric short lists with entries up to 35: no symmetric integer partner
+- Exhaustive, for all 37 symmetric short lists with entries up to 35 and no common factor (the
+  factor 7 aside): no symmetric integer partner
   at any of the open lengths 23, 24, 26, 27, 30, 31, 32, 33, 34, 37, 38, 40, 44, 45, 47, 51 and 58.
   This includes 32, the only open length in class 4 below 39.
-- Not decided within the time allowed per case: 41, 52, 54 and 64 (some short lists).
-- Smallest collision now known, by class modulo 7: 78 (class 1), 156 (2), 59 (3), 39 (4), 61 (5),
+- Second pass (`b16_p7_lattice_part2.json`): a collision at m = 71 (class 1, down from 78), with
+  three short lists, among them 7·(-3,-1,-1,0,1,1,3). Joining two copies gives 142 (class 2, down
+  from 156). Again the eighth mean is the first that differs.
+- No symmetric integer partner, for the same 37 short lists, at the class-2 lengths 65, 72, 79,
+  86, 93, 100, 107, 114 and 121. With the first pass, every open class-2 length from 23 to 121
+  is excluded for these short lists. That is a striking gap. It is not a law: 142 has a
+  symmetric collision.
+- Not decided within the time allowed per case: 41, 52, 54, 64, 71 and 128 (some short lists).
+- With the short list 7·(-3,-1,-1,0,1,1,3) and its partners at 59, 61, 71, 75, 78 and 80, **every
+  length of 136 or more** (not a multiple of 7) has a collision. Before this pass it was 150.
+- Smallest collision now known, by class modulo 7: 71 (class 1), 142 (2), 59 (3), 39 (4), 61 (5),
   48 (6).
 
 **Every prime: what to expect (my reading of a known theorem, not proved here).**
@@ -2084,12 +2094,16 @@ linear equations with very large numbers.
   should come later as p grows, because the congruence conditions block more lengths.
 - Not checked here: that the targets meet every local condition.
 
-**p = 11: exhaustive scan, running.**
-- Short lists: the 45 symmetric ones with entries up to 44.
-- Lengths: those the parity test leaves open, from 109 up.
-- So far no symmetric integer partner at any length up to 183 (24 lengths, 1,080 cases, all
-  exact).
-- The scan continues to 700. Its file records each length as it finishes.
+**p = 11: exhaustive scan.**
+- Short lists: the 45 symmetric ones with entries up to 44 and no common factor (the factor 11
+  aside).
+- Every length that the parity test leaves open, from 109 to 214 (39 lengths, 1,755 cases): no
+  symmetric integer partner, all exact (`b16_p11_lattice_upto214.json`).
+- A sample of longer lengths (`b16_p11_lattice_sample.json`):
+  - none at 250 or 350;
+  - none at 300, 400 and 450 except for 4, 11 and 9 short lists that ran out of time;
+  - the sample runs on to 1,000.
+- So far no collision at p = 11. Undecided cases appear only from 300 up.
 
 ## 6. What is still open after this pass
 
