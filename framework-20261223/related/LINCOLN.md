@@ -26,9 +26,13 @@ A further correction from the same session concerns §2.3, Route 3. Obelisk does
 
 **Last open question on Obelisk's side (same session, Dec 26, not yet rechecked here): can copies of one meaning ever differ?** Not to any comparison. Any question built from comparisons, `other`, `change` and constants gives the same answer on two items with one meaning, and they act alike (Lean). Counted with signs and both orders, the number of copies never changes: swapping actor and target flips a trace's sign, so all traces cancel, and each meaning's signed count stays at its start value for ever (1, 3, 19, 723 copies have net 1, 1, 1, 1). So the process cannot make three generations; a net three would have to be in the start. Physicists also count generations as a net number, because mirror pairs cancel, and in string models the number comes from the hidden space's shape. Obelisk has that kind of count, but its value is an input. Files `checks/Copies.lean` and `checks/Net.lean`: both match the hashes the session gave and were rechecked here (exit 0, no `sorry`). `Net.lean` needs signed words with both orders of each pair kept; its signed words are one pair.
 
+**From here down: the session's corrected report (Dec 26), sent at Billy's request; it replaces the first version's body. Its own sha256 for the whole file is b85076100f9490f3874335115cdc76951c3e0c37e6fb87e45f31d834b723bff4. The notes above keep the history of the corrections.**
+
+**One later note from the Pusey session (Dec 26), not yet in the repository or rechecked here:** the firing rule keeps charge. If every start item is charged (step 23's q = 1), every meaning ever made is charged, at any depth (Lean, every size). So firing never makes the sum of two silent charged items. That bears on §2.4: the SU(3) route needs a full silent set a, b, a + b kept. In step 59's two-pair world, firing makes 10 of the 15 meanings and at most two mutually silent ones, so no such set exists to keep. On two pairs, such a set is made exactly when all 15 meanings are made, and exactly when the words contain a central i: at least five start items, or a rule that adds items by fusion.
+
 ## The answer in one paragraph
 
-Lincoln's central question is why matter comes in three copies, called generations. **Obelisk does not answer it, and I found no Obelisk claim that it does.** My brief said the repository has claims that force particle content and the number of generations. I searched the text files, including those inside the zip archives, and found none. There is one exact contact, and it is about a single generation. Take five mutually other items. Obelisk's step 2 gives exactly 16 derivable readings, and the constant is not one of them. Those 16 readings are the 16 particle states of one generation in a well-known 1970s scheme, and the missing constant is the known left–right imbalance of matter. A second other pair and the charge rule are supplied, not derived (corrected; see the note above). Beyond that, Obelisk gives no strong force, no masses, no difference between matter and antimatter, and no number with a unit. By Lincoln's own test, it is mathematics so far, not yet physics. The first number it would have to produce is **3**, from premises that do not already contain it.
+Lincoln's central question is why matter comes in three copies, called generations. **Obelisk does not answer it, and I found no Obelisk claim that it does.** My brief said the repository has claims that force particle content and the number of generations. I searched the text files, including those inside the zip archives, and found none. There is one exact contact, and it is about a single generation. Take five mutually other items. Obelisk's step 2 gives exactly 16 derivable readings, and the constant is not one of them. Those 16 readings are the 16 particle states of one generation in a well-known 1970s scheme, and the missing constant is the known left–right imbalance of matter. **Corrected later the same day:** the five and the 3 + 2 split are not two separate inputs. Both follow from one input, a second other pair (see the correction in 2.1). The second pair and the charge rule are supplied. Beyond that, Obelisk gives no strong force, no masses, no difference between matter and antimatter, and no number with a unit. By Lincoln's own test, it is mathematics so far, not yet physics. The first number it would have to produce is **3**, from premises that do not already contain it.
 
 **Labels**
 - **[Source]**: a paper, a page, or a repository file says it.
@@ -130,9 +134,15 @@ All 16 come out right. [Checked: Lean] The last one, the left-handed anti-neutri
 **What the missing constant means.** Adding the constant flips every charge. [Checked: Lean] So the "opposite" of a word is its antiparticle with the opposite handedness. Point 3 says no opposite is in the set. Physicists call such a set *chiral*. Nature is like this: the weak force treats left and right differently. Obelisk's step 2 at an odd number is the same fact. [Mine; the mathematics is standard]
 
 **What is supplied:**
-- **The number five.** Every odd number has no constant. Step 2 does not pick five.
-- **The split 3 + 2**, and the charge rule.
-- **The reading of a word as a particle.** Obelisk has no fields, no space and no spin law for these words.
+- **A second other pair.** See the correction below.
+- **The charge rule.**
+- **The reading of a word as a particle.** Obelisk's own particle is a pair (see 2.12). Two pairs are two carriers, and the words label their joint states.
+
+**Correction (Dec 26, after a Force check).** The five and the 3 + 2 split are not separate inputs.
+- On r other pairs, the largest mutually other set has 2r + 1 members: 3, 5, 7. Two pairs give exactly five. Any four mutually other profiles force the fifth, by free XOR. [Checked: Lean and `obelisk-lang`; r = 1, 2, 3 by exhaustion]
+- Each five-set has exactly 2 members inside one pair and 3 joint members. So the 3 + 2 split is forced too, if the record keeps which two pairs they are. [Checked: Lean]
+- The 16 words are then the 16 profiles of two pairs, read against the five.
+- The chain supplies only the first other pair. It does not force a second. So on the chain as it stands, Force answers "free".
 
 **Verdict.** Same mathematics, exact, small. It does not derive a generation. It shows that Obelisk's first counting law already has the shape of one, if someone supplies the five.
 
@@ -161,7 +171,12 @@ Both readings share the failure he stresses: the table covers one generation and
 
 Two of the three masses are equal. [Checked: Lean for the table, Python for the values] The real charged leptons are 0.511, 105.66 and 1776.93 MeV. No two are close. So "three equal profiles" is **ruled out** unless a record that breaks the symmetry is supplied. That record would then carry all the content. If only the three-step cycle is kept, and complex numbers are supplied, the masses can differ, but then all three are free inputs. Physicists have tried this symmetry since the 1970s (Harari, Haut and Weyers 1978).
 
-**Route 3: a counting law.** Obelisk's counting laws work by twos and fours (steps 2, 5 and 42). A law that singles out three needs threes. One exists. Dobrescu and Poppitz (*Phys. Rev. Lett.* 87, 031801, 2001) showed that three generations follow if the known particles live in two extra dimensions and all generations have the same charges. Dobrescu is also Lincoln's co-author on dark matter. That is the kind of argument Obelisk would need. It has the form of step 2, but it takes the particles, the forces and six dimensions as input. [Mine]
+**Route 3: a counting law.** **Corrected Dec 26:** Obelisk has a law of threes: if a and b are other, repeating "b, then a" returns everything exactly when 3 divides the number of rounds. Silent turns return after 2. This holds in every frame. [Checked: Lean and `obelisk-lang`] It follows from the crossing law. But it counts rounds, and the three meanings a thing passes through. It cannot count copies:
+- Copies of one meaning move together, so no comparison tells which copy is which.
+- Read by XOR, one copy and three copies look the same.
+- The process does not settle at three copies. Starting with one of each meaning, the copies per meaning run 1, 3, 19, 723 if actor and target are kept apart, and 1, 2, 5, 26 if each pair is counted once. The 3 lasts one round. **Do not claim it.**
+
+So three *copies* need another law (see 2.12). One exists in physics. Dobrescu and Poppitz (*Phys. Rev. Lett.* 87, 031801, 2001) showed that three generations follow if the known particles live in two extra dimensions and all generations have the same charges. Dobrescu is also Lincoln's co-author on dark matter. It takes the particles, the forces and six dimensions as input. [Mine]
 
 ## 2.4 The forces
 
@@ -169,10 +184,16 @@ The known forces use three symmetry groups: SU(3) for the strong force, SU(2) fo
 
 - **SU(2): the algebra is there.** The three signed words of one cell are its three generators. This needs real weights and i, which Obelisk lists as supplied.
 - **SU(3): words alone cannot make it.** Take any set of signed words, on any number of cells. Close it under exchange. The result is never SU(3). [Checked: a short proof, given at the end, and an exhaustive search on two cells] A published classification agrees: words give only so(n), sp(2ⁿ), su(2ⁿ), and copies of these (Aguilar, Cichy, Eisert and Bittel, arXiv:2408.00081, 2024). SU(3) is in none of them.
-- **Why, in plain words.** A word that swaps two colours also turns "neither letter" into "both letters". That changes the electric charge. Only a **sum of two words with equal weights** cancels the bad part. [Checked] Obelisk can hold SU(3) inside a bigger word algebra, but it must supply the sums, the weights, and a reason to stop there.
+- **Why, in plain words.** A word that swaps two colours also turns "neither letter" into "both letters". That changes the electric charge. Only a **sum of two words with equal weights** cancels the bad part. [Checked] 
+
+  **Corrected Dec 26.** The sums and the weights are already in the chain:
+  - *Sums:* step 9 pools counts, and step 41 says rational weights come from counts. Whole-number sums are enough for the algebra.
+  - *Equal weights:* step 46 says the only fair weighting is an equal one.
+
+  On two pairs, take a full set of mutually silent words, such as ZI, IZ and ZZ, and pool them equally. What is silent to that pool is exactly SU(3) with one extra U(1). [Checked: Lean and Python, for all 60 sharp states] Unequal weights break it. One pair gives only U(1), and three pairs give a larger group. So SU(3) needs two things, not sums: **a second pair**, and **one silent set that is kept**. Obelisk's own start has one pair, so SU(3) is not its own. This is the known Pati–Salam scheme of 1974, where the lepton is a fourth colour. [Textbook]
 - **Step 38 is a different gauge theory.** Its labels are 0 or 1. That is the simplest lattice gauge theory (Wegner 1971). The strong and weak forces need continuous labels, plus a rule for how the labels change and how strongly they act. Obelisk has the loops. It has no such rule and no strength.
 
-**Verdict.** Obelisk does not force the known gauge group. Read as "words and turns only", it **conflicts** with having the strong force.
+**Verdict.** Obelisk does not force the known gauge group. Read as "words and turns only", it has no strong force. With pooled counts it can hold the algebra, if a second pair and a kept silent set are put in. It still has no strength and no rule for change.
 
 ## 2.5 Masses and mixings
 
@@ -209,10 +230,10 @@ Obelisk makes no statement that an experiment can check about the Higgs mass, da
 
 ## 2.9 Real tensions
 
-1. **Charge.** Obelisk's charge is one bit, joined by XOR (step 6). Electric charge comes in thirds and adds up. The bit can be at most the odd-or-even shadow of a real charge. The shared word "charge" will mislead a physicist.
+1. **Charge.** Obelisk's charge is one bit, joined by XOR (step 6). Electric charge comes in thirds and adds up. The bit can be at most the odd-or-even shadow of a real charge. (Thirds do appear once counts are pooled: the pool in 2.4 reads 3 on one state and −1 on three. Divided by −3, that is −1 for a lepton and +1/3 for each quark colour, the known "B − L" charge. It needs the second pair.) The shared word "charge" will mislead a physicist.
 2. **Equality.** "No preferred axis" is a strength in step 28. In flavour it is a problem, because the three generations are very unequal.
 3. **Firing.** Billy's decisions lead to "every positive comparison fires". A particle that can decay in several ways takes one of them at random, at a measured rate. Obelisk would have to say what a comparison is in a decay, and supply the weights (step 41). This is a question, not a refutation.
-4. **Signs only.** As in 2.4 and 2.6, words with signs give no strong force and no matter–antimatter difference. Both need complex sums.
+4. **Signs only.** Single words with signs give no strong force and no matter–antimatter difference. Pooled counts give the first one's algebra (2.4). The second still needs a complex loop (2.6).
 
 ## 2.10 What Obelisk needs before an experimentalist could test it
 
@@ -230,13 +251,13 @@ Lincoln's published standard, turned into steps [Mine]:
 ## 2.11 What each side could give
 
 **Obelisk could offer:**
-- **A clean ledger.** List what is supplied and what is forced for each generation model. For the 16-word scheme: a second other pair, the charge rule and the number of copies are supplied (corrected). The charges, the vanishing sums and the left–right imbalance then follow.
-- **Quick no-go checks.** Two are here: words alone give no strong force, and signs alone give no matter–antimatter difference. They save time.
-- **The recovery test for searches.** Lincoln notes that a deviation from point-like scattering "would not resolve" whether quarks have parts. In Obelisk's terms, the record does not recover the question, because several causes share one fibre. Asking which extra measurement splits the fibre is useful, though physicists already do this in their own terms.
+- **A clean ledger.** List what is supplied and what is forced for each generation model. For the 16-word scheme: a second pair, the charge rule and the number of copies are supplied. The charges, the vanishing sums and the left–right imbalance then follow.
+- **Quick no-go checks.** Two are here: single words alone give no strong force, and signs alone give no matter–antimatter difference. They save time.
+- **The recovery test for searches.** Lincoln notes that a deviation from point-like scattering "would not resolve" whether quarks have parts. In Obelisk's terms, the record does not recover the question, because several causes share one fibre. Physicists already ask which measurement would split them.
 
 **Obelisk would have to borrow:**
 - fields on spacetime, with spin and motion;
-- continuous groups, and sums of words with weights;
+- continuous groups;
 - coupling strengths, and how they change with energy;
 - the Higgs or another source of mass;
 - one measured scale;
@@ -247,23 +268,23 @@ Lincoln's published standard, turned into steps [Mine]:
 **On Lincoln's side:** why three; what sets the masses and mixings; whether quarks have parts; what dark matter is; where the antimatter went; why the Higgs is light; and how the two ways to predict g−2 fit together.
 
 **On Obelisk's side:**
-- Does anything in the chain select **five** items, or a 3 + 2 split? The answer must not use the known forces.
-- Does anything in it count by threes?
-- What is the smallest premise that turns single words into weighted sums?
-- What is a particle in Obelisk?
+- *Answered Dec 26:* does anything force a second other pair? No (see "Suggested next step"). Does anything count by threes? Yes, but not copies (see 2.3, Route 3).
+- *Answered Dec 26:* can copies of one meaning differ? Not to any comparison. They can differ by sign (two ways), by history (no fixed number), or on a hidden second pair (four ways: one blank, three alike). None gives a lasting three unless the blank is ruled out by hand. **Counted with signs, the number of copies never changes:** each trace "a then b" cancels "b then a". One in, one for ever. So three generations would have to be put in. [Checked: Lean, Python, `obelisk-lang`]
+- *Answered Dec 26:* what turns single words into weighted sums? Nothing new. The chain already pools counts, and fairness makes the weights equal (see 2.4).
+- *Answered Dec 26:* what is a particle in Obelisk? **One other pair, not one item or meaning.** Test: it holds a distinction, turns keep it one kind, and it has no parts that leave each other alone. Only one pair passes. Its signs need exactly two states, and a full turn gives −1: a spin-½ or qubit label. It has no place, mass, motion, or boson/fermion rule. Two pairs split into two particles in 10 equal ways; Obelisk prefers none. [Checked: Lean, Python, `obelisk-lang`; my test, after Wigner 1939. Von Weizsäcker built physics from such two-state units: *The Structure of Physics*, 2006]
 
 ## 2.13 Points of contact
 
 | Point | Lincoln / particle physics | Obelisk | Verdict |
 |---|---|---|---|
-| One generation | 16 states | 16 readings of five other items (step 2) | **Same mathematics**; a second other pair and charges supplied (corrected) |
+| One generation | 16 states | 16 readings of five other items (step 2) | **Same mathematics**; a second pair and the charge rule supplied |
 | Left–right imbalance | Matter is chiral | No constant when n is odd | **Same mathematics** |
 | Antiparticle | All charges reversed | Add the constant | **Same**, inside that scheme |
 | Preon table | Three letters, 1-3-3-1 | Three of the five letters | **Same table**; parts against labels |
-| Three generations | Open | Nothing | **Does not reach** |
+| Three generations | Open | A law of threes for rounds and meanings. The signed number of copies never changes | **Does not reach** |
 | Three equal profiles as generations | Masses very unequal | Forces two equal masses | **Ruled out** without added data |
 | Weak force algebra | SU(2) | Three words of one cell | Same algebra; weights and i supplied |
-| Strong force | SU(3) | Words alone never give it | **Conflict** if words are all there is |
+| Strong force | SU(3) | Words alone never give it. An equal pool of a kept silent set does, on exactly two pairs | Same algebra; a second pair and a kept set supplied |
 | Mixing numbers | (n − 1)² | Loops, E − V + 1 (step 38) | **Same formula**, no values |
 | Matter–antimatter difference | Needs a complex loop | Loops are ±1 | **Does not reach** |
 | g = 2 | Dirac's result | Sign law | Same algebra; motion and field supplied |
@@ -274,7 +295,17 @@ Lincoln's published standard, turned into steps [Mine]:
 
 ## Suggested next step
 
-Ask one narrow question inside Obelisk: **does anything already in the chain pick out five mutually other items?** If yes, 2.1 becomes interesting. If no, record 2.1 as shared grammar and stop. Do not show a physicist the 16-word match as a result. Most will know it, and they will ask why five and why three.
+Does anything in the chain pick out five mutually other items? Force says: free on the chain, forced once there are exactly two other pairs. Does anything force a second pair, and no third? **No.**
+- The chain's all-size steps hold with one, two, three or more pairs, so they cannot choose.
+- Run from its supplied first pair, the process never makes a second.
+- The chain's own seven-port receiver has a wiring table of rank 8, which is four pairs. So "no third" is not a law of the chain.
+- I tested two candidate premises, A and B. Neither is a choice.
+  - (A) Two different things, neither of them nothing, can be silent to each other. For items this is already true on one pair: a trace is a new item with an old meaning (reading I). It adds no pair. For meanings it is false on one pair, and asking for it is the same as putting a second pair in.
+  - (B) From a mutually other start, performing reaches everything the frame can mean. This is already true on one pair: 3 of 3.
+- **Verdict: from Obelisk's own start, with nothing put in beyond the ledger, there is exactly one other pair, at every depth.** So it has three mutually other meanings, not five, and its cone has three directions. [Checked: Lean and `obelisk-lang`]
+- The one bit kept beyond the profile (whether a positive comparison has acted) cannot bring in a second pair. No comparison, in any frame, can read it. [Checked: Lean]
+
+So the 16-word match in 2.1 is not Obelisk's own. It needs a second starting pair put in by hand. Record it as shared grammar. Obelisk's own forced number is 3, but it counts mutually other meanings, not generations (see 2.3, Route 2). Do not show a physicist the 16-word match as a result.
 
 ---
 
@@ -320,6 +351,7 @@ This proof is on paper, not in Lean.
 **By others**
 - Preons: Harari, *Phys. Lett. B* 86, 83 (1979); Shupe, *Phys. Lett. B* 86, 87 (1979); Żenczykowski, *Acta Phys. Pol. B* 47, 1011 (2016), as cited by Lincoln
 - One generation as words: Georgi, Glashow, *Phys. Rev. Lett.* 32, 438 (1974); Wilczek, Zee, *Phys. Rev. D* 25, 553 (1982); Baez, Huerta, *Bull. Amer. Math. Soc.* 47, 483 (2010)
+- The lepton as a fourth colour: Pati, Salam, *Phys. Rev. D* 10, 275 (1974)
 - 3/8 and its running: Georgi, Quinn, Weinberg, *Phys. Rev. Lett.* 33, 451 (1974)
 - Three generations: Dobrescu, Poppitz, *Phys. Rev. Lett.* 87, 031801 (2001); Harari, Haut, Weyers, *Phys. Lett. B* 78, 459 (1978); Janot, Jadach, *Phys. Lett. B* 803, 135319 (2020)
 - Mixing: Kobayashi, Maskawa, *Prog. Theor. Phys.* 49, 652 (1973); Jarlskog, *Phys. Rev. Lett.* 55, 1039 (1985); Particle Data Group, quark-mixing review (2026)
