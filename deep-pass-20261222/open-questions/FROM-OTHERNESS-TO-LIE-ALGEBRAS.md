@@ -26,6 +26,8 @@ The whole bare frame is traced back here to the one primitive the register start
 
 **Status of the operator form after audit K.** Otherness gives the binary symplectic space (register). The Pauli form is the Core's own construction, from its moves X and Z and an independent complex scalar, and it agrees with the register's proposed reading (F8, F4 OF.3). It is not derived from otherness plus Billy's decisions. Everything from step 4 on holds given that form.
 
+**But the gap costs no mathematics (Dec 26).** For any otherness table, the meaning space has a symplectic basis, and sending it to X's and Z's gives Paulis that anticommute exactly when meanings are other. Checked by building it from scratch for 51 random starting tables, ranks 2 to 8 (`tools/lens_check.py`); standard in general. So the operator form is always available as a proof tool, with nothing adopted. Every result about the bare process is a statement about the meaning space and its comparison alone: reach, the families, the number of positive pairs per meaning, equal weight and its contraction. Proving such a result with operators makes it a theorem about otherness alone. What stays adopted is only the interpretation "items are operators"; the bare process never uses it. *checked + standard*
+
 4. **Every .obl word of the bare frame is an operator fact.** (`tools/foundations_operator_check.py`, 1 to 3 qubits, explicit matrices) *checked*
 
 | .obl | Operator |
