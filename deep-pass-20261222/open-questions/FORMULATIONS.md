@@ -84,3 +84,21 @@ Check: `../tools/loop_theorem_check.py` (log beside it).
 **What it says (my reading).** Under decision 4 and reading I, whether a formulation ever ends is a question about one finite graph: from what it first produces, can it come back? The class-level rule in the previous section is a version of that graph through the anchors' reading classes; it is checked on those laws, not derived from the theorem. The one-anchor parity stop is the case where the first products have no arrows at all.
 
 **Limits.** The full start is used in the first half of the proof (every partner profile has an item). From other starts the same argument needs the partner items to exist, which the start's positive closure decides.
+
+## The loop theorem from any start (Dec 26)
+
+Check: `../tools/loop_theorem_any_start_check.py` (log beside it).
+
+**Statement.** Take a law that reads profiles only, and a start with one item per meaning in a set S₀. Let S\* be the closure of S₀ under the law: keep adding the traces T_u(v) of selected pairs of different meanings until nothing new comes. Draw the arrows x → T_x(y) and x → T_y(x), as before, but only with y in S\*. Then:
+- the process never stops exactly when these arrows, followed from the first round's products, reach a loop;
+- otherwise it stops by round 1 + the longest arrow path.
+
+The full-start theorem is the case S₀ = every nonzero meaning.
+
+**Proof.**
+- **No loop gives a stop.** After round 1, every new item comes from a pair that holds an item new since the round before, because a pair of two older items was already performed when both existed. So each round's new items are arrow-successors of the previous round's new items, with y somewhere in S\*. A new item at round r ends an arrow path of r − 1 steps from a first product. If no loop is reachable, those paths are bounded, so the process stops by round 1 + the longest path.
+- **A loop gives no stop.** Every item stays, and every meaning in S\* comes to exist. So a new item of meaning x on a reachable loop is in time paired with the y that sends it to the next meaning on the loop. That gives a new item there, and the chain goes round forever.
+
+**Checked.** 10,780 law-and-start pairs: the 127 one-anchor laws (silent pairs included) from 16 starts, and the 2,045 two-anchor class laws from 6 starts. The starts include F2's minimal pair, a symplectic basis, a generic basis and 12 random subsets. The theorem holds on all of them. All 1,143 that stop do so exactly at round 1 + the longest arrow path.
+
+**So.** For any present-state law, whether it ever stops is a property of one finite graph on the meanings reachable from the start, and so is when it stops. The start enters only through S\*, which meanings it can reach.
