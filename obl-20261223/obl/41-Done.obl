@@ -1,0 +1,28 @@
+# 41. Can a ring know that it is done? Register: F12, F13, F15, F22. With ../checks/Done.lean and Ring.lean.
+# The algorithm, as its protocol has it. Formulate: X = four networks one holder may be in. S = what it has heard.
+# T = done: nothing more can come. A = the acts of running/sessions. C = no names at the ports, no clock.
+model Done { case [ring_small, ring_large, row_small, row_large] }
+read one   = [1, 1, 1, 1]
+# ring_large agrees with ring_small within all the holder can have heard, and has a holder with more, far away (Done.larger_same).
+# So what it has heard is the same (Done.cannot_tell). In a ring no free ever comes back (Ring.no_first_free)
+read heard = [0, 0, 1, 1]
+# In a row the frees come back from the ends, and only after the question has gone all the way. So done is right there
+read done  = [1, 0, 1, 1]
+# Test: not forced. The least twin is ring_small and ring_large
+refute covers(heard, done)
+prove force(heard, 0, done, "free")
+prove force(heard, 1, done, 1)
+# Repair, one bit, as Boundary.lean says it must be: the question itself, done, on the open cases.
+# Three supplies give that bit. A known bound on how many hold the ring: the large ring is not allowed
+read small = [1, 0, 1, 0]
+prove covers([heard, small], done)
+# One cut, known to be the only one: a holder that answers without passing on. The large ring, built from copies, has many
+read one_cut = [1, 0, 1, 1]
+prove covers([heard, one_cut], done)
+# A name on the question, known to be the only one, so that the one who asked knows its own question when it comes back
+read own_tag = [1, 0, 1, 1]
+prove covers([heard, own_tag], done)
+# The three are the same bit here. Each is one thing that is unique and known to be unique.
+# In a row the shape gives it: the ends hold one port each, and each knows that of itself
+prove force(heard, 1, one_cut, 1)
+# No rule can make the cut: holders that start alike stay alike (Done.all_alike, Done.none_picked; and 24-NoPick)

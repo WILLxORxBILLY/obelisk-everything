@@ -1,8 +1,8 @@
 # The derivation, in .obl
 
-Agent-written, 2026-12-24 to 26. Forty programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
+Agent-written, 2026-12-24 to 26. Forty-one programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
 
-**Result.** 402 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all forty: 453 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 402 of 402.
+**Result.** 409 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all forty-one: 460 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 409 of 409.
 
 **One command checks all of it, from this repo alone:** `python3 -I obl-20261223/obl/check.py`. It builds the compiler too. About two minutes.
 
@@ -48,6 +48,7 @@ Agent-written, 2026-12-24 to 26. Forty programs, in the 32-word language, run th
 | `38-Limit` | A state with a limit, and nothing erased | F15, F18, F20, F22 | |
 | `39-Whole` | The whole keeps every distinction | F18, F20, F22 | |
 | `40-Stuck` | At the limit, to learn one must tell | F15, F20 | |
+| `41-Done` | Can a ring know that it is done | F12, F13, F15, F22 | |
 
 ## What was proved here before, and by whom it should be credited
 
@@ -241,6 +242,22 @@ As mathematics, 1 and 4 are of a known kind (least automata, linear equations ov
 
 So a limit and "erase nothing" together give a reason to tell that does not come from wanting to help: one who wants to go on learning must tell. Run 6 of `../running/sessions` checks conservation on the record of three real AI sessions: the whole held exactly the 6 directions they saw.
 
+## Can a ring know that it is done?
+
+Run 8 was a ring. No "free" was ever put there, as `Ring.no_first_free` says, and yet every question asked was answered. So the question was: can a ring know that it is done at all, with no names at the ports and no clock? `../checks/Done.lean` answers it.
+
+- **No rule can tell** (`Done.cannot_tell`). A ring is the line of all holders, repeating (`Done.ring_is_line`). What one holder has after t rounds depends only on those within t of it (`Done.light_cone`). And for every ring and every t there is a larger ring that is the same within t of that holder, with a holder that has more, far away (`Done.larger_same`, `Done.larger_repeats`). So whatever a holder does with all it has heard, it does the same in both. If it says "done" in the first, it says so in the second too, and is wrong. This holds for every rule, and even with a shared clock. Without a clock it is only harder.
+- **The least repair is one bit, and three things give it** (`41-Done`). The algorithm finds the least twin: the small ring and the large one. On the open cases the repair must be the question itself, done (`Boundary.lean`). Any one of these supplies it:
+  - a known bound on how many hold the ring;
+  - **one cut**, known to be the only one: a holder that answers without passing on;
+  - a name on the question, known to be the only one, so that the one who asked knows its question when it comes back.
+  Each is **one thing that is unique and known to be unique.** In a row the shape gives it: each end knows that it holds one port.
+- **Nothing can make it** (`Done.all_alike`, `Done.none_picked`). Holders that start alike stay alike under one rule. So no rule can make one of them the cut and not the others. This is `24-NoPick` and `no_invariant_choice` again.
+
+**So the end and the choice need the same thing.** A2 says that which act happens next can not be picked by any rule when nothing tells the candidates apart; it must be supplied. Now: that a ring is done can not be known by any rule when nothing tells its holders apart; it too must be supplied. Both need one broken symmetry from outside: a selection. In a row the shape breaks it. "There is no last step" (Billy, Dec 24) and "ports show no names" (`32-Unheard`) are then one fact seen twice: with no names, no ending can be known.
+
+The mathematics is known in part: that holders with no names on a ring can not tell rings apart is Angluin's local view argument (1980). What is new here is the Obelisk reading: the same supplied thing that A2 needs for a choice is what an ending needs.
+
 ## Which port next
 
 This was the last open part of A2. The collection had the pieces, proved. `23-Next` and `24-NoPick` ask them in .obl.
@@ -307,6 +324,6 @@ These have no .obl words. They stay outside until .obl has a reason for them.
 - `checked/` has the receipt and the certificate of each program.
 - The compiler needs a library from obelisk-v8 that is not in the collection. `obelisk-core-stand-in/` is a small one that I wrote in its place: the comparison table and the receipt. Another session (`framework-20261223`) wrote its own, without knowing of this one. The first nineteen programs here give the same claims and the same answers with theirs (one, `7-Pass`, numbers its profiles in another way inside), and all 13,086 of their judgments hold with mine. With it, the compiler gives the same results as the five saved example receipts, the same dictionary receipt byte for byte, and the same certificates byte for byte for examples 01 and 04.
 - `ForceDictionary.lean` and the 19 files under it were built from the collection. `StandardComplexity.lean` needs Mathlib and was not built. Its import line is taken out of the certificates here. None of them uses it.
-- `6-Private` needs `-DmaxRecDepth=100000 -DmaxHeartbeats=4000000`, because it has 16 states. 10 to 40 were run with the same settings.
+- `6-Private` needs `-DmaxRecDepth=100000 -DmaxHeartbeats=4000000`, because it has 16 states. 10 to 41 were run with the same settings.
 - The compiler gives a joint record its numbers in the order its rows first appear, and not as bits. A first form of `18-Repeat` got this wrong, and some of its claims passed without testing anything. It was rewritten. No other program depends on it, except three lines of `3-Order`, where the two orders are the same.
 - No collected file was changed. All building was done in a scratch folder.
