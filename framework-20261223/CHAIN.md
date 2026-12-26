@@ -1,6 +1,6 @@
 # The Obelisk chain
 
-Agent-written, 2026-12-24. This is the short form of the chain in `FRAMEWORK.md`, steps 1 to 50. It starts from one pair of things that are other to each other. Each step says what is forced and what is supplied, and names the Lean check. All checks are mine. All 30 Lean files of my own, plus two bridges into the existing core compile (exit 0); `tools/run_all.sh` reruns them. Logs are in `checks/`.
+Agent-written, 2026-12-24. This is the short form of the chain in `FRAMEWORK.md`, steps 1 to 50. It starts from one pair of things that are other to each other. Each step says what is forced and what is supplied, and names the Lean check. All checks are mine. All 31 Lean files of my own, plus two bridges into the existing core compile (exit 0); `tools/run_all.sh` reruns them. Logs are in `checks/`.
 
 **Two kinds of check.**
 - **[all sizes]**: a theorem proved for every size, in Lean with Mathlib v4.15.0. It uses only the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and no `sorry`.
@@ -88,7 +88,7 @@ Agent-written, 2026-12-24. This is the short form of the chain in `FRAMEWORK.md`
     - Least memory leaves 32 policies and does not select.
     - Preserving a unique source picks I E H H I (policy 23). Recomputed here from the graph [finite: `Candidates.lean`]. It uses the direction of time; its time-reverse selects nothing.
     - Composed obligations pick the F policy, using a probe length. Recomputed here: 77 obligations, 48 compliant policies, and only F reaches both minima [finite: `Fpolicy.lean`].
-    - The least wiring extension picks controller 31, using an extension choice. [recomputed: `checks/Extension.lean`; repeating the crossing passes on 0 of 119 first moves]
+    - The least wiring extension picks controller 31, using an extension choice. [recomputed: `checks/Extension.lean`; repeating the crossing passes on 0 of 119 first moves] [the candidate table and the F-policy selection are kernel theorems: `checks/PolicyCert.lean`]
     - Repeating the crossing allows no move on the actual wiring.
     - A returning history mark still needs a pulse.
 50. **Verdict: the firing gap is a genuine primitive.** Every selecting candidate adds a datum B lacks, and the three that select disagree (C17).

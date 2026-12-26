@@ -56,3 +56,4 @@ palomar	Four Palomar outside-problem packages build	checks/build_palomar.py	18 o
 49x	Candidate rows: repeated crossing 0/119; least wiring extension = policy 31	checks/Extension.lean	Lean #eval, recomputed from the source's definitions; graph reconstruction checked against the legality table	n/a
 11k	97 viable preparations and 29 classes on wiring 0 (gamma-necessity)	checks/WiringCert.lean	kernel theorems by certificate: w0_viable_greatest, classes_greatest, class_counts	n/a
 21k	Cost spectrum of 3-input functions [16, 112, 128]	checks/CostCert.lean	kernel theorem by certificate (128 explicit two-AND circuits)	n/a
+49k	Candidates table and F-policy selection (48 good policies; only F reaches both minima)	checks/PolicyCert.lean	kernel theorems by certificate, importing WiringCert; propext only	n/a

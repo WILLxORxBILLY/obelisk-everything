@@ -19,6 +19,12 @@ for f in Chain Cone Gamma Wiring Cycle Geometry Reduce Dynamics Physics LangId C
   echo "$out" | grep -q "error" && rc=1
   report "checks/$f.lean" $rc "see output"
 done
+# PolicyCert imports WiringCert as a module (its viable set and classes are proved there)
+mkdir -p "$WORK/olean"
+out=$(cd "$FW/checks" && lean -R . -o "$WORK/olean/WiringCert.olean" WiringCert.lean 2>&1 && \
+      LEAN_PATH="$WORK/olean" timeout 2400 lean PolicyCert.lean 2>&1); rc=$?
+echo "$out" | grep -q "error\|sorry" && rc=1
+report "checks/PolicyCert.lean (imports WiringCert)" $rc "see output"
 
 # 2. Mathlib files (all-size proofs); each must show only standard axioms
 for f in AllSizes AllSizes2 Classify Symplectic GaugeCount Selection; do

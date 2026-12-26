@@ -887,6 +887,16 @@ The finite checks use only `propext`; the two "greatest" theorems use the three 
 
 **Step 21 for three inputs, as a kernel theorem** (Dec 25; `checks/CostCert.lean`). The kernel builds the 16 affine functions and the one-AND set as 256-bit masks and counts them: 16 functions of cost 0 and 112 of cost 1. Each of the other 128 functions gets an explicit circuit f = l ⊕ (p ∧ q), with p, q and l affine in the inputs and in g = a ∧ b. The kernel checks every circuit, and checks that none of these functions lies in the one-AND set. So the cost spectrum [16, 112, 128] is proved, with axiom `propext` only. The 720-element group closure in `Dynamics.lean` stays an `#eval`. Its content, that the turns generate the whole symplectic group, is proved for every size in `checks/Symplectic.lean`.
 
+**Fpolicy and Candidates, as kernel theorems** (Dec 26; `checks/PolicyCert.lean`, log beside it). This file imports `WiringCert`, so the viable set, the send (`sc_eq`) and the class map it uses are the ones proved there. The large tables are given as packed literals. The kernel checks each against the one-step equation that defines it: the reach masks, the unique-source masks, the permission-record labels (checked as partitions, so the numbering cannot matter), the free choices and the obligation masks. The theorems are:
+- `candidates_table`: 119 edges; the five tied classes with their members and two sends; which members each send identifies; and the preferred send in each: I, E, H, H, I.
+- `fpolicy_obligations`: composed obligations by length 32, 20, 12, 6, 4 and 3, 77 in all; nine free masks; 768 policies.
+- `fpolicy_good`: exactly 48 policies meet every obligation, and they are listed.
+- `fpolicy_classes`: of these, 2 have 33 operating classes, 16 have 34 and 30 have 35.
+- `record_ok`: the record refines 13 → 27 → 33 and then stays.
+- `fpolicy_minima`: the two 33-class policies choose F and I at preparation 77, with joint counts 34 and 35. The least joint count is 34. Only policies choosing F reach it, and the one with 33 classes reaches both minima.
+
+Every theorem uses axiom `propext` only. One modelling step is mine: a policy acts as the default table, changed at its nine free masks. That is what "a policy chooses at the free masks" means, but I did not prove it equal to the per-mask `pick` for all 768 policies. With this, every finite receiver result in the chain is now a kernel theorem.
+
 50. **The verdict.** Every candidate that selects adds one explicit datum the comparison does not contain: a direction of time with a preservation obligation, a probe length, or a least-extension choice. Reversing time turns the source law into a law that selects nothing, so its selection comes from the direction. The three that select pick three different policies (C17). By step 48 none of them can follow from B alone. *So the firing gap is a genuine primitive.* Whatever selects the next act is supplied, and the record's candidates are three different ways of supplying it.
 
 **Proved for every size** [Lean with Mathlib v4.15.0, mine: `checks/AllSizes.lean`, exit 0; `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`, no `sorry`]. The finite checks above stop at a size. These ten theorems remove the size bound for the steps they cover:
@@ -970,7 +980,7 @@ So steps 12, 13, 15, 16 and 17, which I had checked myself, were already proved 
 
 **The Palomar packages** (`checks/build_palomar.py`, `checks/build_palomar.log`). These are the four outside problems in `2-core-and-proofs/20261222-repo-obelisk-palomar`: `hc4-nine`, `parity-wyner`, `rectangular-harper` and `two-port-visibility`. All 18 of their modules compile under their own pins, Lean 4.36.0 and Mathlib v4.36.0. Every `Solution` theorem uses only the standard axioms. That they build is all I checked. I did not check that each `Solution` states exactly what its `Challenge` asks.
 
-**Where the chain ends.** Every dimension of the framework has now been forced through the one comparison B and its one test (steps 1 to 50, 30 Lean files of my own, plus two bridges into the existing core, all exit 0; every step that has a size parameter is proved for every size). Each is the test read at a different level: algebra, logic, memory, geometry, entropy, orthogonality, symmetry, composition, cost, dynamics, physics, language, identity, communication, conservation, gauge, generation, probability and time. The supplied items, collected:
+**Where the chain ends.** Every dimension of the framework has now been forced through the one comparison B and its one test (steps 1 to 50, 31 Lean files of my own, plus two bridges into the existing core, all exit 0; every step that has a size parameter is proved for every size). Each is the test read at a different level: algebra, logic, memory, geometry, entropy, orthogonality, symmetry, composition, cost, dynamics, physics, language, identity, communication, conservation, gauge, generation, probability and time. The supplied items, collected:
 - the first other pair;
 - the constant, where the parity of the comparison graph fails (step 2);
 - whether anything fires: one global bit (steps 4, 45);
