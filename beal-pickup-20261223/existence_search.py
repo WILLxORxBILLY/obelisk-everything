@@ -101,3 +101,25 @@ for gram in [(0, 1, 1), (1, 0, 1), (1, 1, 0), (1, 1, 1)]:
             if ok: good.append(((la, lb, lc), sts[4] == sts[0]))
         print(f" Gram {gram}, start = actor {'abc'[k]}: readings {[g for g, _ in good]}, "
               f"none a span pattern: {all(g not in span_patterns for g, _ in good)}, orbit period 4: {all(p for _, p in good)}")
+
+print("\nDoes a working reading rule out every linear dependence among the actors?")
+from itertools import product as P_
+allok = True
+for gram in [(0, 1, 1), (1, 0, 1), (1, 1, 0), (1, 1, 1)]:
+    gab, gac, gbc = gram
+    work = [(ax, bx, cx, la, lb, lc, lx) for ax, bx, cx, la, lb, lc, lx in P_((0, 1), repeat=7)
+            if law(gab, gac, gbc, ax, bx, cx, la, lb, lc, lx, W)[0]]
+    # each dependence forces relations on the comparisons (all comparisons are additive)
+    deps = {
+        "a = 0": lambda d: gab == 0 and gac == 0 and d[0] == 0 and d[3] == 0,
+        "b = 0": lambda d: gab == 0 and gbc == 0 and d[1] == 0 and d[4] == 0,
+        "c = 0": lambda d: gac == 0 and gbc == 0 and d[2] == 0 and d[5] == 0,
+        "a = b": lambda d: gab == 0 and gac == gbc and d[0] == d[1] and d[3] == d[4],
+        "a = c": lambda d: gac == 0 and gab == gbc and d[0] == d[2] and d[3] == d[5],
+        "b = c": lambda d: gbc == 0 and gab == gac and d[1] == d[2] and d[4] == d[5],
+        "a + b + c = 0": lambda d: (gac == gab) and (gbc == gab) and (d[0] ^ d[1] ^ d[2]) == 0 and (d[3] ^ d[4] ^ d[5]) == 0,
+    }
+    clash = [name for name, f in deps.items() if any(f(d) for d in work)]
+    allok &= not clash
+    print(f" Gram {gram}: {len(work)} working data; dependences consistent with some of them: {clash or 'none'}")
+print(f" every working reading rules out every dependence: {allok}")

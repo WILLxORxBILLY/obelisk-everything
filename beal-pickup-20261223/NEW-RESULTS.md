@@ -1651,8 +1651,11 @@ sharper answer. The three actors cannot do it alone.
   participant's comparisons with the actors go beyond what the actors' own span can say.
 - Three independent actors span a space where the comparison has rank 2, so it is
   degenerate. The fourth participant is what sees past that.
-- The existence of such a reading also forces the actors to be independent. If they summed to
-  zero, the reading's three comparisons would have to sum to zero, and no working pattern does.
+- The existence of such a reading also forces the actors to be independent. Each linear
+  dependence (an actor is 0, two are equal, or the three sum to 0) forces relations among the
+  comparisons, and no working data meets any of them, for any connected pattern
+  (`existence_search.py`, last block). (Corrected: an earlier wording argued from the sum alone,
+  which does not cover the chain patterns.)
 
 In a nondegenerate carrier, independent actors always admit a reading with any pattern. That
 step is standard linear algebra over GF(2) and is not formalized here. On GF(2)^6 it is checked

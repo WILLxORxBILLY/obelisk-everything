@@ -36,3 +36,10 @@ Start = one of the actors; readings that work (their comparisons with a, b, c):
  Gram (1, 1, 1), start = actor a: readings [(0, 0, 1), (0, 1, 0), (1, 0, 0), (1, 1, 1)], none a span pattern: True, orbit period 4: True
  Gram (1, 1, 1), start = actor b: readings [], none a span pattern: True, orbit period 4: True
  Gram (1, 1, 1), start = actor c: readings [(0, 0, 1), (0, 1, 0), (1, 0, 0), (1, 1, 1)], none a span pattern: True, orbit period 4: True
+
+Does a working reading rule out every linear dependence among the actors?
+ Gram (0, 1, 1): 32 working data; dependences consistent with some of them: none
+ Gram (1, 0, 1): 32 working data; dependences consistent with some of them: none
+ Gram (1, 1, 0): 32 working data; dependences consistent with some of them: none
+ Gram (1, 1, 1): 32 working data; dependences consistent with some of them: none
+ every working reading rules out every dependence: True
