@@ -883,7 +883,7 @@ My reading of this map: no proof cites `recovery_iff_constant_on_fibres` as a le
 
 My reading:
 - The comparison structure does not have to be supplied. Rows 37 and 43 build it in Lean from any otherness table (a symmetric relation with zero diagonal) on finitely many names, with B(x,y) = D(x,y) on single names. So the rows that assume it rest, in the end, on otherness plus a finite listing.
-- The turns are defined from B, so they are not supplied as maps. Using them as available actions is supplied: rows 36 and 43 assume that records continue under every turn. The source says the same of its own proof: "This proof takes the earlier family of turns as input, not as a consequence of bare distinguishability." (`3-studies/exchange-and-witnesses/transport-cost/README.md`, line 17).
+- The turns are defined from B, so they are not supplied as maps. Using them as available actions is supplied: rows 36 and 43 assume that records continue under every turn. The source says the same of its own proof: "This proof takes the earlier family of turns as input, not as a consequence of bare distinguishability." (`3-studies/exchange-and-witnesses/transport-cost/README.md`, line 19).
 - So the supplied structure of this chain comes down to four things: the otherness table (a definition), a finite listing, the turns as available actions, and, for counting machines, reversible commands.
 - The test and everything shaped like it take nothing but the data. Structure enters only where a result is about comparison (the group with its alternating form), about a raw table (symmetry, zero diagonal), about counting (a finite listing), or about reversibility (injective commands).
 - This is an exact inventory of what these proofs take as given. Lean rejects any use beyond it.
