@@ -65,7 +65,7 @@ When files arrive, rerun `checks/run_all.py` and `checks/obl_eval2.py` over the 
 
 1. **Results still to replay.** Rebuild the index results whose statements are exact but not yet rebuilt:
    - `order-rank` (512 maps);
-   - `typing-01a290db` (48 maps, 16 classes);
+   - `typing-01a290db`: the 48 maps and 16 classes (its section 2 is replayed: `ALGORITHM.md` 1.16 item 29);
    - `relationship-quotient` (the Native Rank Theorem);
    - `odd-routing` (Q₈ × C₂);
    - `minimality-from-otherness`;

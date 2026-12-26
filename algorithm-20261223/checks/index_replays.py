@@ -1140,3 +1140,45 @@ arr=[(p,p^a,a) for p in range(1,256) for a in axes if B(a,p)]
 flip=all(b(R(x),R(a))==1-b(x,a) for p,x,a in arr)
 legal_R=all(R(a) in axes for a in axes)
 print("legal arrivals:",len(arr),"| reversal maps axes to axes:",legal_R,"| b(Rx,Ra) = 1 - b(x,a) on every legal arrival:",flip)
+print("== 32. The projector built from crossings, and chain invariants (3-studies/exchange-and-witnesses/typing-01a290db/Report.md, section 2)")
+# digits 0,1,2,3 = is, neither, is not, both; mark p = 1 XOR (d mod 2), sign s = floor(d/2); rails (p+s, s); addition is XOR of rails
+def ps(d): return (1^(d%2), d//2)
+def from_ps(p,s): return next(d for d in range(4) if ps(d)==(p,s))
+def rails(d): p,s=ps(d); return ((p+s)%2, s)
+def from_rails(r): return next(d for d in range(4) if rails(d)==r)
+def dadd(a,b): ra,rb=rails(a),rails(b); return from_rails((ra[0]^rb[0], ra[1]^rb[1]))
+def braid(v,i):            # adjacent crossing at positions i,i+1: (x,y) -> (2x-y, x) mod 4
+    v=list(v); x,y=v[i],v[i+1]; v[i],v[i+1]=(2*x-y)%4,x; return tuple(v)
+def g_of(v):              # crossings 12, 23, ... from left to right
+    for i in range(len(v)-1): v=braid(v,i)
+    return v
+def power(f,v,k):
+    for _ in range(k): v=f(v)
+    return v
+T3=list(itertools.product(range(4),repeat=3))
+P={v:power(g_of,v,3) for v in T3}
+inv_P=all(P[P[v]]==v for v in T3); P_not_I=any(P[v]!=v for v in T3)
+h3=all(power(g_of,v,6)==v for v in T3)
+def Pi(v):
+    a,b,c=v,power(g_of,v,2),power(g_of,v,4)
+    return tuple(dadd(dadd(a[i],b[i]),c[i]) for i in range(3))
+uniform=all(len(set(Pi(v)))==1 for v in T3)
+fixes_uniform=all(Pi((d,d,d))==(d,d,d) for d in range(4))
+def chi(v):
+    p=[ps(d)[0] for d in v]; s=[ps(d)[1] for d in v]
+    return ((p[0]+p[1]+p[2])%2, (s[0]+s[1]+s[2]+p[1])%2)
+chi_inv=all(chi(braid(v,i))==chi(v) for v in T3 for i in range(2))
+Q_ok=all(Pi(v)[0]==from_ps(chi(v)[0],(chi(v)[0]+chi(v)[1])%2) for v in T3)
+print("n=3: g^3 = P is an involution:",inv_P,"and not the identity:",P_not_I,"| h = g^2 has cube identity:",h3)
+print("Pi(v) = v + g^2 v + g^4 v is a uniform triple for all 64 v:",uniform,"| fixes uniform triples:",fixes_uniform,
+      "| chi preserved by both adjacent braids:",chi_inv,"| Q = d1 chi:",Q_ok)
+rows=[]
+for n in range(2,8):
+    Tn=list(itertools.product(range(4),repeat=n))
+    period=all(power(g_of,v,2*n)==v for v in Tn)
+    def inv_n(v):
+        p=[ps(d)[0] for d in v]; s=[ps(d)[1] for d in v]
+        return (sum(p)%2, (sum(s)+sum(p[i] for i in range(1,n,2)))%2)
+    keep=all(inv_n(braid(v,i))==inv_n(v) for v in Tn for i in range(n-1))
+    rows.append((n,period,keep))
+print("n positions: g^(2n) = I, and (sum of marks, sum of signs + marks in even positions) kept by every adjacent braid:",rows)

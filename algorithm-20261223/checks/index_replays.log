@@ -1,5 +1,5 @@
 == 1. Junction Theorem (3-studies/exchange-and-witnesses/descent-3e80-ports/Proof.md, Evidence.md)
-graphs/ranks {3: (4, {0: 4, 1: 16}), 4: (38, {0: 38, 1: 36, 2: 550}), 5: (728, {0: 216, 1: 198, 2: 855, 3: 7467})} cases 9380 formula failures 0 time 25.2
+graphs/ranks {3: (4, {0: 4, 1: 16}), 4: (38, {0: 38, 1: 36, 2: 550}), 5: (728, {0: 216, 1: 198, 2: 855, 3: 7467})} cases 9380 formula failures 0 time 37.6
 == 2. continuation-readout (3-studies/memory-and-records/continuation-readout/README.md)
 named 8 fixed 7 adaptive 5 transcripts 4 preparations 3
 every 16 fixed 6 adaptive 5 transcripts 4 preparations 3
@@ -98,7 +98,10 @@ branches (required repeat, branch, boundary orbits, branch colours, repeat colou
 ordinary anchors preserve w: True | active J changes w by exactly 2: True | reversal preserves w: True | weight layers: [2, 4, 6, 8]
 == 31. Arrival Bit Theorem: the bit flips under reversal on every legal arrival (3-studies/memory-and-records/standing-3e80/Proof.md)
 legal arrivals: 1152 | reversal maps axes to axes: True | b(Rx,Ra) = 1 - b(x,a) on every legal arrival: True
-
+== 32. The projector built from crossings, and chain invariants (3-studies/exchange-and-witnesses/typing-01a290db/Report.md, section 2)
+n=3: g^3 = P is an involution: True and not the identity: True | h = g^2 has cube identity: True
+Pi(v) = v + g^2 v + g^4 v is a uniform triple for all 64 v: True | fixes uniform triples: True | chi preserved by both adjacent braids: True | Q = d1 chi: True
+n positions: g^(2n) = I, and (sum of marks, sum of signs + marks in even positions) kept by every adjacent braid: [(2, True, True), (3, True, True), (4, True, True), (5, True, True), (6, True, True), (7, True, True)]
 == 1 (full run with --full, same code, Dec 24)
 graphs/ranks {3: (4, {0: 4, 1: 16}), 4: (38, {0: 38, 1: 36, 2: 550}), 5: (728, {0: 728, 1: 360, 2: 2195, 3: 51965})} cases 55892 formula failures 0 time 201.9
 

@@ -18,7 +18,7 @@ With `--full` (log `checks/quote_check_full.log`), the script joins the master z
 **Status words.** "Lean-checked" and "proved" mean that the source says so. I re-ran no Lean and no program from the collection. "My check" or "mine" means my own program, written from the source text and run here. There are four sets:
 - `checks/algorithm_check.py`: 15 of 15 pass.
 - `checks/replay_check.py`: 30 of 30 replays of reported results pass.
-- `checks/index_replays.py`: 31 sections on the study index, all as stated.
+- `checks/index_replays.py`: 32 sections on the study index, all as stated.
 - The .obl evaluators `checks/obl_eval2.py` and companions: 38,065 of the record's 38,066 evaluated judgments hold; the one exception is a deliberate negative control.
 
 `checks/lean/Chain.lean` re-proves the spine in Lean (section 1.19). `checks/run_all.py` reruns everything and compares each run with its saved log. "My reading" marks my own interpretation.
@@ -576,6 +576,12 @@ These confirm section 1.14, sense 1: the test must include the questions that th
    - So the second test pins the residual's nonconstant part, as claimed.
    - Not checked: the first (cubic) test on 18 six-sets, because `cover.json` and `certificate.json` are not in the collection.
 
+29. **A projector made of crossings** (`3-studies/exchange-and-witnesses/typing-01a290db/Report.md`, section 2). From the stated digits, rails and braid B(x,y) = (2x−y, x) mod 4:
+   - with g = crossings 12 then 23, g³ = P is an involution and not the identity, and h = g² has cube identity;
+   - Π(v) = v + g²v + g⁴v is a uniform triple for all 64 inputs and fixes uniform triples; χ is kept by both adjacent braids; and Q = d₁χ;
+   - for 2 to 7 positions, g^(2n) = I, and (sum of marks, sum of signs + marks in even positions) is kept by every adjacent braid.
+   - Not replayed: the 48 admissible maps and their common 16 classes, which need the preceding study's `exact.json`.
+
 **Skipped:** `grounding-29199` ("3 of 29 columns"). Its closure circuit is defined in another folder, and the wording is not exact enough to rebuild it without guessing.
 
 **Could not rerun:** `nist-recovery`. Its raw NIST tables are not in the collection; the folder holds only the README and a Lean file.
@@ -591,7 +597,7 @@ Apart from the twenty-eight replays above, none of these was rerun by me. The P 
 
 ## 1.17 What the checks establish, taken together (my reading, Dec 24)
 
-There are 74 checks of my own. There are 15 in `checks/algorithm_check.py`, 30 in `checks/replay_check.py` and 29 in `checks/index_replays.py`. Each was written from the source's stated rules, and none runs code from the collection. Every finite number I rebuilt matches the source. I found three mismatches, and all three were my own errors: a depth offset, a product count, and a switch criterion. Each is recorded where it happened. Grouped by what they say about the algorithm:
+There are 77 checks of my own. There are 15 in `checks/algorithm_check.py`, 30 in `checks/replay_check.py` and 32 in `checks/index_replays.py` (29 when this paragraph was first written). Each was written from the source's stated rules, and none runs code from the collection. Every finite number I rebuilt matches the source. I found three mismatches, and all three were my own errors: a depth offset, a product count, and a switch criterion. Each is recorded where it happened. Grouped by what they say about the algorithm:
 
 1. **One test, many forms.** The test, equal records never need different answers, appears as:
    - a kernel inclusion and the orbits of a symmetry group (replay 30);
