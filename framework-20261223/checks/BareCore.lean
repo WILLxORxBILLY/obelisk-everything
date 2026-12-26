@@ -1,4 +1,4 @@
-/-! # Step 61: what the bare register reads (framework session, Dec 26). Lean 4.15.0 core.
+/-! # Step 63: what the bare register reads (framework session, Dec 26). Lean 4.15.0 core.
 Under Billy's decisions every ordered positive comparison fires (steps 51–54), so both (a, x) and
 (x, a) fire. A record of which fired first could matter only if something read the order.
 * `order_unread_profiles` (every frame): the profiles made by a round are the same list whichever
