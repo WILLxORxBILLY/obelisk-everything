@@ -11,6 +11,14 @@ Agent-written, 2026-12-26, for Billy, by a nested research session (Opus 5.6, hi
 
 That deeper report and its 15-theorem Lean file went to Billy in that session. They are not saved here.
 
+**Later still (Dec 26): a finite ghost model, built in that session at Billy's request, not rechecked here.** As that session reports it:
+1. In finite dimensions there is no negative probability in the process algebra exactly when one ghost parity makes every process weakly ghost-symmetric. Bateman–Turok state the sufficient direction. The converse is proved on paper, not in Lean, and may already be known.
+2. On one cell, Obelisk's exterior and boundary are safe and the interior is not (Lean).
+3. Turok's free box-squared field sits exactly on the boundary (Lean).
+4. A ghost sector can perform exact transposition, with −1/2 on the singlet (Lean).
+
+It also withdrew the toy model proposed in section 7 of its second report: a turn that is other to κ does not preserve the indefinite inner product (it is not Krein-unitary). Its files went to Billy in that session.
+
 **How to read the labels.**
 - **[source]**: a paper or an Obelisk file says it.
 - **[checked]**: I computed it myself in this session with a small script (sympy, mpmath or numpy). It is not a Lean proof.
