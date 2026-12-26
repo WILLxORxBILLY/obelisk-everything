@@ -1,0 +1,38 @@
+# 2. The nine spaces of size 24.  Agent-written, 2026-12-26.  Eight words only.
+# Columns come from codes24.py, entropy24.py and pairs.py; they are not derived here.
+# w0..w3: the count of words of weight 4, divided by 6, in binary.  tri: the table of three words (it differs for the two spaces with 42).
+# n0..n3: the name.  mixed: largest collision entropy.  copies: most labelled copies.  heavy: largest count.
+model Nine { case [d24, d16e8, e8x3, d12x2, d10e7x2, d8x3, d6x4, d4x6, golay] }
+read one = [1,1,1,1,1,1,1,1,1]
+read w0 = [1,1,1,1,0,1,0,1,0]
+read w1 = [1,1,1,0,0,1,1,0,0]
+read w2 = [0,1,1,1,1,0,0,0,0]
+read w3 = [1,0,0,0,0,0,0,0,0]
+read n0 = [0,1,0,1,0,1,0,1,0]
+read n1 = [0,0,1,1,0,0,1,1,0]
+read n2 = [0,0,0,0,1,1,1,1,0]
+read n3 = [0,0,0,0,0,0,0,0,1]
+read tri = [0,0,1,0,0,0,0,0,0]
+read short = [1,1,1,1,1,1,1,1,0]
+read mixed = [0,0,0,0,0,0,0,0,1]
+read copies = [0,0,0,0,0,0,1,0,0]
+read heavy = [1,0,0,0,0,0,0,0,0]
+# turns alone leave the name open: they connect all nine
+refute covers([one], n0)
+# the count of one word names the space, except for one pair
+refute covers([w0,w1,w2,w3], n0)
+prove covers([w0,w1,w2,w3], n2)
+prove covers([w0,w1,w2,w3], n3)
+# three words together settle that pair
+prove covers([w0,w1,w2,w3,tri], n0)
+prove covers([w0,w1,w2,w3,tri], n1)
+prove covers([w0,w1,w2,w3,tri], n2)
+prove covers([w0,w1,w2,w3,tri], n3)
+# collision entropy says: no short word
+prove force(mixed,1,short,0)
+prove force(other(one,short),1,mixed,1)
+# the other two entropies choose other spaces
+prove force(copies,1,mixed,0)
+prove force(heavy,1,mixed,0)
+prove force(copies,1,heavy,0)
+refute covers([copies,heavy], mixed)
