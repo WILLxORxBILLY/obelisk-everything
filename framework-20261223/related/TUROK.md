@@ -1,5 +1,7 @@
 # Neil Turok's physics and Obelisk: where they touch
 
+
+**Merged Dec 26 (commits 065a9ab1, 6e13ea42, 104595f6, 3877947d on `claude/turok-files`, with Billy's yes):** `checks/turok/Maxwell.lean`, `BitMaxwell.lean`, `CarryBound.lean` and four `.obl` files (`Carry_1_Readers`, `Gauss_1_Weights`, `Compare_1_Lift`, `Bound_1_Carry`). All seven match the session's sha256. The Lean files build with `checks/turok/build.sh` (Lean 4.36, Mathlib via the v6 root), and the `.obl` files pass `obelisk-lang`. The session's limits: Maxwell's theorem is classical (the proof is the session's); the `.obl` files take their columns from Python as a marked INPUT, so a pass tests the judgments, not the columns; that the bit reader still differs at three words is an exact count in Python, not Lean.
 Agent-written, 2026-12-26, for Billy, by a nested research session (Opus 5.6, high effort) that the framework session started at Billy's request. It was saved here verbatim from the report that session sent back. Its checks are small scripts, not Lean. It did not rebuild Obelisk's Lean files, and nobody has rechecked its citations.
 
 **Corrections sent later by the same session (Dec 26), not yet rechecked here.** A deeper pass by that session withdrew five points of this report:
