@@ -6,7 +6,9 @@ Agent-written, Dec 26. These three Lean files came from the nested Lincoln sessi
 
 They are not run by `tools/run_all.sh` while pending.
 
-## Audit result (Dec 26, reported by the session; the auditor's `Audit.lean` is not yet here)
+## Audit result (Dec 26)
+
+The auditor's own files are now here: `Audit.lean` (matches its sha256, compiles here, exit 0, no `sorry`; `main` uses `Classical.choice`, the others only `propext` and `Quot.sound`) and `AUDIT.md`, verbatim. Its paths (`SYMMETRY-PREMISE.md`, `FORMULATIONS.md`, `NEW-RESULTS.md`) refer to the Lincoln session's working files, not to files in this folder.
 
 The proofs hold, but the headline does not. **The lift does not replace P1 and P2.**
 - On one pair, once all three meanings occur, the lift and "every positive comparison counts the same" are equivalent (`lift_iff_same`). So the lift restates the conclusion; it is not a weaker premise.
