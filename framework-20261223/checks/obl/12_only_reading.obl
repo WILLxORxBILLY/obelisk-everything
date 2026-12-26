@@ -1,0 +1,236 @@
+# Step 59's world: the pair u, v, its trace t, its reader W. Cases: all 16 meanings m.
+# 'moves' = how many of the actors that leave the kept items alone are other to m. If it is not 0, a double turn sends m to -m,
+# so a reading that no such actor can change is 0 on m. Claim: moves is 0 exactly on what the kept items span.
+model Meanings {
+  case [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15]
+}
+# kept: nothing
+read moves0 = [0, 6, 6, 6, 6, 6, 6, 4, 6, 4, 4, 4, 6, 6, 6, 4]
+read kept0 = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(moves0, 0, kept0, 1)
+prove covers(moves0, kept0)
+# kept: the readable word u+v+t
+read moves1 = [0, 4, 4, 4, 4, 4, 4, 0, 3, 3, 3, 3, 3, 3, 3, 3]
+read kept1 = [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(moves1, 0, kept1, 1)
+prove covers(moves1, kept1)
+# kept: the readable word u+W
+read moves2 = [0, 4, 3, 3, 4, 4, 3, 3, 4, 0, 3, 3, 4, 4, 3, 3]
+read kept2 = [1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0]
+prove force(moves2, 0, kept2, 1)
+prove covers(moves2, kept2)
+# kept: the readable word v+W
+read moves3 = [0, 3, 4, 3, 4, 3, 4, 3, 4, 3, 0, 3, 4, 3, 4, 3]
+read kept3 = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+prove force(moves3, 0, kept3, 1)
+prove covers(moves3, kept3)
+# kept: the readable word u+v+W
+read moves4 = [0, 3, 3, 4, 3, 4, 4, 3, 4, 3, 3, 0, 3, 4, 4, 3]
+read kept4 = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]
+prove force(moves4, 0, kept4, 1)
+prove covers(moves4, kept4)
+# kept: the readable word u+v+t+W
+read moves5 = [0, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 0]
+read kept5 = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+prove force(moves5, 0, kept5, 1)
+prove covers(moves5, kept5)
+# kept: the actor u
+read moves6 = [0, 0, 3, 3, 3, 3, 2, 2, 2, 2, 1, 1, 3, 3, 2, 2]
+read kept6 = [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(moves6, 0, kept6, 1)
+prove covers(moves6, kept6)
+# kept: the actor v
+read moves7 = [0, 3, 0, 3, 3, 2, 3, 2, 2, 1, 2, 1, 3, 2, 3, 2]
+read kept7 = [1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(moves7, 0, kept7, 1)
+prove covers(moves7, kept7)
+# kept: the actor u+v
+read moves8 = [0, 3, 3, 0, 2, 3, 3, 2, 2, 1, 1, 2, 2, 3, 3, 2]
+read kept8 = [1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(moves8, 0, kept8, 1)
+prove covers(moves8, kept8)
+# kept: the actor t
+read moves9 = [0, 3, 3, 2, 0, 3, 3, 2, 3, 2, 2, 1, 3, 2, 2, 1]
+read kept9 = [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(moves9, 0, kept9, 1)
+prove covers(moves9, kept9)
+# kept: the actor u+t
+read moves10 = [0, 3, 2, 3, 3, 0, 3, 2, 3, 2, 1, 2, 2, 3, 2, 1]
+read kept10 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(moves10, 0, kept10, 1)
+prove covers(moves10, kept10)
+# kept: the actor v+t
+read moves11 = [0, 2, 3, 3, 3, 3, 0, 2, 3, 1, 2, 2, 2, 2, 3, 1]
+read kept11 = [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(moves11, 0, kept11, 1)
+prove covers(moves11, kept11)
+# kept: the actor W
+read moves12 = [0, 2, 2, 2, 3, 3, 3, 1, 0, 2, 2, 2, 3, 3, 3, 1]
+read kept12 = [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0]
+prove force(moves12, 0, kept12, 1)
+prove covers(moves12, kept12)
+# kept: the actor t+W
+read moves13 = [0, 3, 3, 2, 3, 2, 2, 1, 3, 2, 2, 1, 0, 3, 3, 2]
+read kept13 = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0]
+prove force(moves13, 0, kept13, 1)
+prove covers(moves13, kept13)
+# kept: the actor u+t+W
+read moves14 = [0, 3, 2, 3, 2, 3, 2, 1, 3, 2, 1, 2, 3, 0, 3, 2]
+read kept14 = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0]
+prove force(moves14, 0, kept14, 1)
+prove covers(moves14, kept14)
+# kept: the actor v+t+W
+read moves15 = [0, 2, 3, 3, 2, 2, 3, 1, 3, 1, 2, 2, 3, 3, 0, 2]
+read kept15 = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+prove force(moves15, 0, kept15, 1)
+prove covers(moves15, kept15)
+# kept: the actor u and the readable word u+v+t
+read moves16 = [0, 0, 2, 2, 2, 2, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read kept16 = [1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(moves16, 0, kept16, 1)
+prove covers(moves16, kept16)
+# kept: the actor u and the readable word u+W
+read moves17 = [0, 0, 1, 1, 2, 2, 1, 1, 0, 0, 1, 1, 2, 2, 1, 1]
+read kept17 = [1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0]
+prove force(moves17, 0, kept17, 1)
+prove covers(moves17, kept17)
+# kept: the actor u and the readable word u+v+t+W
+read moves18 = [0, 0, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 0, 0]
+read kept18 = [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1]
+prove force(moves18, 0, kept18, 1)
+prove covers(moves18, kept18)
+# kept: the actor v and the readable word u+v+t
+read moves19 = [0, 2, 0, 2, 2, 0, 2, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read kept19 = [1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(moves19, 0, kept19, 1)
+prove covers(moves19, kept19)
+# kept: the actor v and the readable word v+W
+read moves20 = [0, 1, 0, 1, 2, 1, 2, 1, 0, 1, 0, 1, 2, 1, 2, 1]
+read kept20 = [1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0]
+prove force(moves20, 0, kept20, 1)
+prove covers(moves20, kept20)
+# kept: the actor v and the readable word u+v+t+W
+read moves21 = [0, 2, 0, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 0, 2, 0]
+read kept21 = [1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1]
+prove force(moves21, 0, kept21, 1)
+prove covers(moves21, kept21)
+# kept: the actor u+v and the readable word u+v+t
+read moves22 = [0, 2, 2, 0, 0, 2, 2, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read kept22 = [1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(moves22, 0, kept22, 1)
+prove covers(moves22, kept22)
+# kept: the actor u+v and the readable word u+v+W
+read moves23 = [0, 1, 1, 0, 1, 2, 2, 1, 0, 1, 1, 0, 1, 2, 2, 1]
+read kept23 = [1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0]
+prove force(moves23, 0, kept23, 1)
+prove covers(moves23, kept23)
+# kept: the actor u+v and the readable word u+v+t+W
+read moves24 = [0, 2, 2, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 2, 2, 0]
+read kept24 = [1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1]
+prove force(moves24, 0, kept24, 1)
+prove covers(moves24, kept24)
+# kept: the actor t and the readable word u+v+t
+read moves25 = [0, 2, 2, 0, 0, 2, 2, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read kept25 = [1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(moves25, 0, kept25, 1)
+prove covers(moves25, kept25)
+# kept: the actor t and the readable word u+W
+read moves26 = [0, 2, 1, 1, 0, 2, 1, 1, 2, 0, 1, 1, 2, 0, 1, 1]
+read kept26 = [1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0]
+prove force(moves26, 0, kept26, 1)
+prove covers(moves26, kept26)
+# kept: the actor t and the readable word v+W
+read moves27 = [0, 1, 2, 1, 0, 1, 2, 1, 2, 1, 0, 1, 2, 1, 0, 1]
+read kept27 = [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0]
+prove force(moves27, 0, kept27, 1)
+prove covers(moves27, kept27)
+# kept: the actor u+t and the readable word u+v+t
+read moves28 = [0, 2, 0, 2, 2, 0, 2, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read kept28 = [1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(moves28, 0, kept28, 1)
+prove covers(moves28, kept28)
+# kept: the actor u+t and the readable word u+W
+read moves29 = [0, 2, 1, 1, 2, 0, 1, 1, 2, 0, 1, 1, 0, 2, 1, 1]
+read kept29 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0]
+prove force(moves29, 0, kept29, 1)
+prove covers(moves29, kept29)
+# kept: the actor u+t and the readable word u+v+W
+read moves30 = [0, 1, 1, 2, 1, 0, 2, 1, 2, 1, 1, 0, 1, 2, 0, 1]
+read kept30 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0]
+prove force(moves30, 0, kept30, 1)
+prove covers(moves30, kept30)
+# kept: the actor v+t and the readable word u+v+t
+read moves31 = [0, 0, 2, 2, 2, 2, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read kept31 = [1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(moves31, 0, kept31, 1)
+prove covers(moves31, kept31)
+# kept: the actor v+t and the readable word v+W
+read moves32 = [0, 1, 2, 1, 2, 1, 0, 1, 2, 1, 0, 1, 0, 1, 2, 1]
+read kept32 = [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0]
+prove force(moves32, 0, kept32, 1)
+prove covers(moves32, kept32)
+# kept: the actor v+t and the readable word u+v+W
+read moves33 = [0, 1, 1, 2, 1, 2, 0, 1, 2, 1, 1, 0, 1, 0, 2, 1]
+read kept33 = [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0]
+prove force(moves33, 0, kept33, 1)
+prove covers(moves33, kept33)
+# kept: the actor W and the readable word u+W
+read moves34 = [0, 0, 1, 1, 2, 2, 1, 1, 0, 0, 1, 1, 2, 2, 1, 1]
+read kept34 = [1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0]
+prove force(moves34, 0, kept34, 1)
+prove covers(moves34, kept34)
+# kept: the actor W and the readable word v+W
+read moves35 = [0, 1, 0, 1, 2, 1, 2, 1, 0, 1, 0, 1, 2, 1, 2, 1]
+read kept35 = [1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0]
+prove force(moves35, 0, kept35, 1)
+prove covers(moves35, kept35)
+# kept: the actor W and the readable word u+v+W
+read moves36 = [0, 1, 1, 0, 1, 2, 2, 1, 0, 1, 1, 0, 1, 2, 2, 1]
+read kept36 = [1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0]
+prove force(moves36, 0, kept36, 1)
+prove covers(moves36, kept36)
+# kept: the actor t+W and the readable word u+W
+read moves37 = [0, 2, 1, 1, 2, 0, 1, 1, 2, 0, 1, 1, 0, 2, 1, 1]
+read kept37 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0]
+prove force(moves37, 0, kept37, 1)
+prove covers(moves37, kept37)
+# kept: the actor t+W and the readable word v+W
+read moves38 = [0, 1, 2, 1, 2, 1, 0, 1, 2, 1, 0, 1, 0, 1, 2, 1]
+read kept38 = [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0]
+prove force(moves38, 0, kept38, 1)
+prove covers(moves38, kept38)
+# kept: the actor t+W and the readable word u+v+t+W
+read moves39 = [0, 2, 2, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 2, 2, 0]
+read kept39 = [1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1]
+prove force(moves39, 0, kept39, 1)
+prove covers(moves39, kept39)
+# kept: the actor u+t+W and the readable word u+W
+read moves40 = [0, 2, 1, 1, 0, 2, 1, 1, 2, 0, 1, 1, 2, 0, 1, 1]
+read kept40 = [1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0]
+prove force(moves40, 0, kept40, 1)
+prove covers(moves40, kept40)
+# kept: the actor u+t+W and the readable word u+v+W
+read moves41 = [0, 1, 1, 2, 1, 2, 0, 1, 2, 1, 1, 0, 1, 0, 2, 1]
+read kept41 = [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0]
+prove force(moves41, 0, kept41, 1)
+prove covers(moves41, kept41)
+# kept: the actor u+t+W and the readable word u+v+t+W
+read moves42 = [0, 2, 0, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 0, 2, 0]
+read kept42 = [1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1]
+prove force(moves42, 0, kept42, 1)
+prove covers(moves42, kept42)
+# kept: the actor v+t+W and the readable word v+W
+read moves43 = [0, 1, 2, 1, 0, 1, 2, 1, 2, 1, 0, 1, 2, 1, 0, 1]
+read kept43 = [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0]
+prove force(moves43, 0, kept43, 1)
+prove covers(moves43, kept43)
+# kept: the actor v+t+W and the readable word u+v+W
+read moves44 = [0, 1, 1, 2, 1, 0, 2, 1, 2, 1, 1, 0, 1, 2, 0, 1]
+read kept44 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0]
+prove force(moves44, 0, kept44, 1)
+prove covers(moves44, kept44)
+# kept: the actor v+t+W and the readable word u+v+t+W
+read moves45 = [0, 0, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 0, 0]
+read kept45 = [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1]
+prove force(moves45, 0, kept45, 1)
+prove covers(moves45, kept45)

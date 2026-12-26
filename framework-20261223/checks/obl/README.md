@@ -16,6 +16,7 @@ Agent-written, 2026-12-23. Each file states one claim from FRAMEWORK.md as `.obl
 | `09_order_is_direction.obl` | Step 26f (added Dec 26): on one pair, one turn (done once or twice) directs no crossing; two different turns direct all three; the other order gives the opposite direction. Uses `compare` and `turn` | 48 |
 | `10a` to `10d` (`firing_keeps_charge`, `charge`) | Step 61 (added Dec 26): a charged pair that fires makes a charged meaning, forced; a charged silent pair would not; the charge costs one paid change for each pair | 15 |
 | `11_one_witness.obl` | Step 62 (added Dec 26): with one made item J kept, exactly one of m and m + J acts, for every m silent to J and every choice of J | 33 |
+| `12_only_reading.obl` | Step 64 (added Dec 26): in step 59's world, the words that no remaining actor touches are exactly those the kept items span, for nothing kept, each readable word, each actor, and each silent pair of the two | 92 |
 
 ## What I could not write in .obl, and why
 
