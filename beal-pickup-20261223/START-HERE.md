@@ -70,6 +70,10 @@ then went down to the primitives of the theory. Three files carry the content:
   from 23 to 58 (including 32), nor at any open class-2 length up to 121. For every prime, the
   Hilbert-Kamke principle (Wooley 2022) suggests the same finiteness. p = 11 has no symmetric
   collision up to 214.
+  16c (derived, not searched): symmetric lists make the difference of power sums an even
+  function, so means 1..p-1 equal force means 1..p equal, and the parity law gains a power of 2.
+  For symmetric pairs the protected class is 2 (2^p - p·t, by Fermat), not 1. At p = 7 this is
+  exactly the class-2 gap up to 121. At p = 11, no symmetric collision below 207.
 - **Not rooted in the primitives** (ROOTS.md):
   - B16, which is number theory on a supplied moment record;
   - B05 probabilities, which use a supplied measure (the measure-free form is section 13);

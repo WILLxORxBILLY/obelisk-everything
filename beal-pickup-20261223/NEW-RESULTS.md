@@ -2074,8 +2074,8 @@ linear equations with very large numbers.
   from 156). Again the eighth mean is the first that differs.
 - No symmetric integer partner, for the same 37 short lists, at the class-2 lengths 65, 72, 79,
   86, 93, 100, 107, 114 and 121. With the first pass, every open class-2 length from 23 to 121
-  is excluded for these short lists. That is a striking gap. It is not a law: 142 has a
-  symmetric collision.
+  is excluded for these short lists. Section 16c proves why: for symmetric pairs, class 2 is a
+  protected class up to 121.
 - Not decided within the time allowed per case: 41, 52, 54, 64, 71 and 128 (some short lists).
 - With the short list 7·(-3,-1,-1,0,1,1,3) and its partners at 59, 61, 71, 75, 78 and 80, **every
   length of 136 or more** (not a multiple of 7) has a collision. Before this pass it was 150.
@@ -2104,6 +2104,80 @@ linear equations with very large numbers.
   - none at 300, 400 and 450 except for 4, 11 and 9 short lists that ran out of time;
   - the sample runs on to 1,000.
 - So far no collision at p = 11. Undecided cases appear only from 300 up.
+
+### 16c. The symmetric law, derived from the one law of 2e (`b16_symmetric_law.py`)
+
+This section derives what 16 and 16b found by search, from the law of 2e and one symmetry.
+
+**The derivation.**
+- Take two lists that are symmetric about one centre. The record of means cannot see the
+  reflection about that centre: every odd mean, taken about the centre, is zero on both lists.
+- Take the difference of the two lists' power sums, as one function of a parameter t. Reflection
+  turns t into -t, and symmetric lists leave the function unchanged, so it is an even function.
+- Near t = 0, its terms are the differences of the means, one for each power. An even function has
+  no odd terms, so its first nonzero term is an even power.
+- So if the means agree up to an even number J, they also agree at J + 1. In the form of 2e: when
+  (X - 1)^(J+1) divides the difference polynomial D, so does (X - 1)^(J+2).
+
+**Consequence 1: step 5, explained for every odd p.**
+- A symmetric collision agrees on the means 1..p, not only 1..p-1.
+- So the least added distinction is the (p+1)-th mean or a later one.
+- At p = 7, all 16 symmetric collisions found have exactly order 8: the eighth mean differs.
+
+**Consequence 2: the parity law gains one power of 2.**
+- Read at X = -1: n·E_b = m·E_a modulo 2^(p+1), not 2^p.
+- The proof of 2a then gives: symmetric lists with coprime lengths and n·m < 2^p are constant.
+- In lengths: m up to 18 at p = 7 (inside the record's triangular range), up to 186 at p = 11, up
+  to 630 at p = 13.
+
+**Consequence 3: the protected class moves from 1 to 2 (Fermat).**
+- For general pairs, 2a's protected lengths are m = 2^(p-1) - p·t. By Fermat's little theorem
+  2^(p-1) leaves remainder 1 on division by p, so this is class 1.
+- For symmetric pairs, the modulus doubles: the protected lengths are m = 2^p - p·t. These are
+  class 2, since 2^p leaves remainder 2.
+- The proof is 2a's with one more power of 2. The congruence becomes E_b + t·E_a = 2^p modulo
+  2^(p+1). The left side is at most m + t·p = 2^p in size, so every entry has one parity. Halving
+  keeps both lists symmetric, so the argument repeats until both lists are constant.
+
+**At p = 7 this is exactly the class-2 gap of 16b.**
+- Symmetric collisions are impossible at every class-2 length up to 121 = 2^7 - 7. The scans found
+  none there, and the first open class-2 length is 128. A collision is known at 142.
+- The full list of lengths the finer congruence excludes for symmetric pairs:
+  - class 1: 22 to 57;
+  - class 2: 23 to 121;
+  - class 3: 24, 31, 38;
+  - class 4: 25;
+  - class 5: 19;
+  - class 6: 20.
+- All 12 collision lengths found lie outside this list, as they must.
+- Still open for symmetric pairs below the smallest collision found:
+  - class 1: 64;
+  - class 2: 128, 135;
+  - class 3: 45, 52;
+  - class 4: 32;
+  - class 5: 26, 33, 40, 47, 54;
+  - class 6: 27, 34, 41.
+  
+  The boxes of 16b already exclude 32, 26, 33, 40, 47, 27, 34 and 45 for small short lists.
+- Pairs that are not symmetric are not bound by this law. For them only 2a applies.
+
+**At p = 11 and 13 it moves symmetric collisions out.**
+- Symmetric collisions cannot occur below 207 (p = 11) or 687 (p = 13).
+- Class 2 is protected up to 2,037 (p = 11) and 8,179 (p = 13).
+- This explains the empty p = 11 scan of 16b.
+- Symmetry halves the number of equations but adds one power of 2 to the parity barrier. At p = 7
+  the barrier lies inside the triangular range and costs nothing. From p = 11 on it grows like
+  2^p/p, so the first collisions at larger primes may be pairs that are not symmetric.
+- A p = 11 search aimed only at the lengths this law leaves open (207, 218, 229, ..) is running
+  (`b16_p11_symopen.json`).
+
+**In the Obelisk form.**
+- The record cannot see the reflection, so on its fixed set the record's odd half is silent.
+- That silence has two forced effects:
+  - step 5 needs two more means, not one;
+  - step 3 can find collisions only past a barrier one power of 2 higher.
+- It is the same move as section 14's bare-frame argument: what a law cannot see, it must treat
+  alike, and the sameness has consequences that can be derived.
 
 ## 6. What is still open after this pass
 

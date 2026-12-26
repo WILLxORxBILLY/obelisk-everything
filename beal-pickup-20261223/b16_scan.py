@@ -15,7 +15,8 @@ for a0 in range(1, p + 1, 2):
             shapes.append((a0, list(half)))
 found, undecided, done = [], [], 0
 MS = [int(t) for t in sys.argv[7].split(',')] if len(sys.argv) > 7 else range(MMIN, MMAX + 1)
-for m in [m for m in MS if m % p and parity_open(p, m, p)]:
+SYM = True   # symmetric pairs obey the stronger congruence mod 2^(p+1) (section 16c)
+for m in [m for m in MS if m % p and parity_open(p, m, p + 1 if SYM else p)]:
     for a0, half in shapes:
         A = sorted([0] * a0 + [s * p * u for u in half for s in (1, -1)])
         V = int((m / p * sum(x ** (p - 1) for x in A)) ** (1 / (p - 1))) + 1

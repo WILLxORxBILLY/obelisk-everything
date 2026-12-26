@@ -78,3 +78,4 @@ import `Obelisk/Recovery.lean`), reruns it, and checks `lean/Distinction.lean` a
 `python3 algorithm/run_algorithm2.py` (saved: `algorithm/run_algorithm2.out`); `lean lean/Grown.lean`.
 `pip install ortools`; `python3 b16_p7_collisions.py` rebuilds and checks the 11 p = 7 collisions (saved: `b16_p7_collisions.out`, `.json`); `lean -j1 lean/Collision7.lean`; searches: `b16_p7_sym.py m V Ku secs [CB]`, `b16_p7_fixedA.py Ku V MMAX secs`.
 `pip install ortools fpylll cysignals`; `python3 b16_lattice.py p m V a0 u1,u2,.. secs` (one case); `python3 b16_scan.py p UMAX MMIN MMAX secs out.json [m-list]` (scans; section 16b).
+`python3 b16_symmetric_law.py` (saved: `b16_symmetric_law.out`): order 8 for every symmetric collision; the stronger parity exclusions for p = 7, 11, 13 (section 16c).
