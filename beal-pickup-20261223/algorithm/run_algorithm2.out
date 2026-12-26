@@ -1,0 +1,11 @@
+before W: comparison rows of u, v, both, t: [[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 0], [1, 1, 0, 0]]
+  t and both have the same row (same meaning): True ; dimension of meanings: 2
+
+after W: comparison rows of u, v, both, t, W: [[0, 1, 1, 1, 0], [1, 0, 1, 1, 0], [1, 1, 0, 0, 0], [1, 1, 0, 0, 1], [0, 0, 0, 1, 0]]
+  symmetric: True ; self-silent: True
+  t and both now differ in meaning (W separates them): True
+  dimension of meanings: 4 (two charge planes: rank 4)
+  Gram matrix on u, v, t, W: [[0, 1, 1, 0], [1, 0, 1, 0], [1, 1, 0, 1], [0, 0, 1, 0]] ; nondegenerate (rank 4): True
+
+quarter turn after W: actors ['u', 'v', 't'] start u reading W readings [0, 1, 1, 0]
+native .obl: [('covers', 'refute', True), ('covers', 'prove', True), ('force', 'prove', True), ('force', 'prove', True), ('force', 'prove', True), ('force', 'prove', True), ('force', 'prove', True)]

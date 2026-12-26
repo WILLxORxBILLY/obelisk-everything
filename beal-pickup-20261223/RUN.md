@@ -75,3 +75,4 @@ import `Obelisk/Recovery.lean`), reruns it, and checks `lean/Distinction.lean` a
 `lean/TraceTurn.lean` against them (saved: `lean/traceturn_check.log`).
 
 `python3 algorithm/run_algorithm.py` runs the six-step algorithm and checks its `.obl` passes (saved: `algorithm/run_algorithm.out`).
+`python3 algorithm/run_algorithm2.py` (saved: `algorithm/run_algorithm2.out`); `lean lean/Grown.lean`.

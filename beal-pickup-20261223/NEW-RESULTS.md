@@ -1851,8 +1851,10 @@ The quarter turn needs:
 - a fourth participant that the start and the reading cannot both lack (14s).
 
 That is dimension at least 4: two charge planes. So from the minimal witness the algorithm forces
-F5's plane and an unending record, and never the quarter turn. To reach it, step 1 must admit more
-than the witnessed pair.
+F5's plane and an unending record, and never the quarter turn, as long as the record bits are
+not comparisons. To reach it, step 1 must admit more than the witnessed pair. (Revised in 15b:
+read through D1 and F3, the forced record bit is a comparison with a new anchor, and then the
+witnessed pair and its own record give the quarter turn.)
 
 This bears on the deep pass's open question of the start (`deep-pass-20261222/STATE.md`, "the
 start"): the minimal start gives one plane and its record; the quarter turn needs a start that
@@ -1863,6 +1865,52 @@ spans at least two.
   the second Billy's decision.
 - The algorithm's text is from the not-authoritative folder.
 - "Least" in step 5 is counted in readings (passes 1 to 4) and in record bits (reading I).
+
+### 15b. The forced record is a comparison, and the witness reads a quarter turn (`algorithm/run_algorithm2.py`, `algorithm/Grown.obl`, `lean/Grown.lean`)
+
+In the reading-I stage, step 5 forced a distinction that no comparison with an existing item
+gives: the record bit, performed or not. Two register items say what kind of thing that bit is:
+- D1: "There is one kind of expression: a query."
+- F3: a query is a comparison with its anchor, q_a(x) = D(a, x).
+
+So the forced bit is a comparison with a new anchor W. W compares positively with the trace items
+and silently with everything else, and by F2 it is symmetric and silent to itself. This join
+(D1 and F3 applied to the record that step 5 forces) is my reading.
+
+**What follows, checked** (`algorithm/run_algorithm2.out`; `algorithm/Grown.obl`, all judgments
+hold; `lean/Grown.lean`, kernel evaluation):
+- **The trace becomes a new meaning.** Before W, the trace t of performing u against v has the same
+  comparison row as "both". After W it does not: W separates them, and no comparison with u or v
+  does.
+- **The geometry grows from one charge plane to two.** The meanings of u, v, t and W span a
+  4-dimensional space with a nondegenerate comparison (`nondegenerate`), which is the minimum the
+  quarter turn needs (14s).
+- **The quarter turn appears, made of the witness and its record**
+  (`quarter_turn_from_witness`):
+  - the three actors are u, v and t, the witnessed pair and its own trace, all positive to each
+    other (a triangle);
+  - the start is u;
+  - the reader is W, the witness anchor, which is the fourth participant of 14s;
+  - the word returns every meaning after four steps, and W reads 0, 1, 1, 0 along the orbit of u,
+    obeying s(n+2) = not s(n).
+
+**So, run literally, the algorithm gives a chain:**
+- the witness (F2) forces F5's two-by-two (passes 1 to 4);
+- the trace (reading I) forces a record bit (pass 5);
+- that bit is a comparison with a new anchor (D1, F3);
+- the meanings then span two charge planes;
+- the quarter turn (B14's T(a, b) = (b, 1 + a)) exists among the witnessed pair, its trace and
+  the witness that reads it.
+
+No start beyond the witnessed pair is needed.
+
+**Limits.**
+- The step "the record bit is a comparison with a new anchor" is my reading of D1 and F3.
+- That the quarter turn is performed, not only available, needs the selection to pick this word.
+- Further rounds add a trace and an anchor for each performance, so the space keeps growing. Its
+  geometry beyond the first anchor is not worked out here.
+- The deep pass's question of the start reads differently in this light: the minimal start plus
+  its forced record already spans two planes.
 
 ## 6. What is still open after this pass
 

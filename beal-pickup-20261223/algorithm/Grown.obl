@@ -1,0 +1,37 @@
+// Section 15b.  The forced record bit read as a comparison with a new anchor W (D1, F3, F2):
+// the trace t now differs in meaning from both, the meanings span two charge planes, and the
+// quarter turn appears: three connected actors, a start and a reading obeying s(n+2) = not s(n).
+model Grown {
+  port [u,v,t,W]
+  compare = [[0,1,1,0],[1,0,1,0],[1,1,0,1],[0,0,1,0]]
+}
+both = other(u,v)
+case pair = [t,both]
+read by_u = compare(u,pair)
+read by_v = compare(v,pair)
+read by_W = compare(W,pair)
+read which = [0,1]
+refute covers([by_u,by_v],which)
+prove covers(by_W,which)
+a1 = u
+a2 = v
+a3 = t
+x0 = u
+l = W
+x1 = turn(a1,turn(a2,turn(a3,x0)))
+x2 = turn(a1,turn(a2,turn(a3,x1)))
+x3 = turn(a1,turn(a2,turn(a3,x2)))
+x4 = turn(a1,turn(a2,turn(a3,x3)))
+case now_c = [x0,x1,x2,x3]
+case next2_c = [x2,x3,x4,x1]
+case back_c = [x4]
+case start_c = [x0]
+read now = compare(l,now_c)
+read next2 = compare(l,next2_c)
+read one = [1,1,1,1]
+prove force(one,1,other(next2,now),1)
+read one1 = [1]
+prove force(one1,1,other(compare(u,back_c),compare(u,start_c)),0)
+prove force(one1,1,other(compare(v,back_c),compare(v,start_c)),0)
+prove force(one1,1,other(compare(t,back_c),compare(t,start_c)),0)
+prove force(one1,1,other(compare(W,back_c),compare(W,start_c)),0)
