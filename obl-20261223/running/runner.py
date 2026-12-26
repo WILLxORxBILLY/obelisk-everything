@@ -4,10 +4,11 @@
 Its whole state is an .obl program, memory.obl, in the form of the Dec 20 room (house-29203/network/sovereign). In that
 room an operator asked for each step. Here nobody does: what it does next is read from memory.obl by the .obl compiler.
 
-    runner.py COMPILER FOLDER own|all PORT [PORT ...]
+    runner.py COMPILER FOLDER own|all|turn PORT [PORT ...]
 
 own: it asks only its own question, the whole first, then the parts it turns on. When that is settled it takes no more.
 all: it also asks on, at its other ports, what is asked of it, with all the parts, and takes every answer to what it asked.
+turn: as all, and it asks each question also turned by each combination of what it has seen (../obl/30-Versions.obl).
 
 A port is a folder that others may hold too. What is put there is only: a question, or an answer that is forced here,
 or that the question is free here. No name is put, and nothing says who else is there.
@@ -26,6 +27,23 @@ def first(sees,need):
 def last(s): return 'm'+str(s.count('\nread m')-1)
 def narrow(s,q,v,how): n=s.count('\nread m'); return s+f'read {how}{n} = '+(q if v else f'other(unit, {q})')+f'\nread m{n} = change({last(s)}, {how}{n})\n'
 
+def form(q):
+    """the readings that other puts together in q, or None if q needs change"""
+    if 'change' in q: return None
+    f=frozenset()
+    for p in re.findall('p[0-3]',q): f^={p}
+    return f
+def write(f):
+    out=''
+    for p in sorted(f): out=f'other({out}, {p})' if out else p
+    return out
+def turned(q,seen):
+    """the versions of q: turned by each combination of what was seen"""
+    v={form(q)}
+    for l in seen:
+        if None in v or form(l) is None: continue
+        v|={x^form(l) for x in v}
+    return [write(f) for f in sorted(v-{None},key=sorted) if f]
 class Obl:
     def __init__(s,exe,folder): s.exe,s.f,s.done=exe,folder,{}
     def ask(s,memory,lines):
@@ -46,7 +64,7 @@ class Obl:
         return [f'p{i}' for i in range(4) if not v[f'c{i}']]
 
 def main():
-    exe,home,way,*ports=sys.argv[1:]; mem=home+'/memory.obl'; o=Obl(exe,home); read=set(); asked=set(); told=set(); open_=set(); heard=[]; there={}; rnd=random.Random(int.from_bytes(os.urandom(8),'big'))
+    exe,home,way,*ports=sys.argv[1:]; mem=home+'/memory.obl'; o=Obl(exe,home); read=set(); asked=set(); told=set(); open_=set(); heard=[]; there={}; saw=re.findall(r'^read seen\d+ = (?:other\(unit, (.*)\)|(.*))$',open(mem).read(),re.M); saw=[a or b for a,b in saw]; rnd=random.Random(int.from_bytes(os.urandom(8),'big'))
     need=re.search(r'read need = (.*)',open(mem).read())[1]
     def keep(s): open(mem+'.new','w').write(s); os.replace(mem+'.new',mem)
     def put(port,x):
@@ -61,6 +79,7 @@ def main():
         # 1. its own question. While it is free, ask it at every port it holds: nothing here prefers one
         if way=='own': mind=[need] if o.force(s,[need])[0]=='free' else []
         else: mind=[need]+heard; mind+=[a for a in P if any(a in q for q in mind) and a not in mind]
+        if way=='turn': mind+=[v for v in dict.fromkeys(v for q in mind for v in turned(q,saw)) if v not in mind]
         for q in mind:
             for p in ports:
                 if (p,q) not in asked: want(p,q); moved=True
@@ -86,7 +105,8 @@ def main():
                 if way=='own' and q==need and mine=='free':                      # not to be had whole at this port: ask for what it turns on
                     for a in o.parts(s,need):
                         if o.force(s,[a])[0]=='free' and (p,a) not in asked: want(p,a)
-            elif here=='free' and (p,q) in asked and (way=='all' or mine=='free'): keep(narrow(s,q,x['is'],'told'))
+            elif here=='free' and (p,q) in asked and (way!='own' or mine=='free'): keep(narrow(s,q,x['is'],'told'))
             elif here!='free' and here!=x['is']: open(home+'/refused','a').write(json.dumps(x)+'\n')   # nothing would fit. Keep what it has
+        if not moved: open(home+'/still.new','w').write(str(len(read))); os.replace(home+'/still.new',home+'/still')   # it has read this many, and has nothing to put
         time.sleep(rnd.random()*.02 if moved else .02)
 if __name__=='__main__': main()

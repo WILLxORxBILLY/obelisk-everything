@@ -1,8 +1,8 @@
 # The derivation, in .obl
 
-Agent-written, 2026-12-24 to 26. Twenty-eight programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
+Agent-written, 2026-12-24 to 26. Thirty-two programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
 
-**Result.** 306 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all twenty-eight: 357 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 306 of 306.
+**Result.** 349 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all thirty-two: 400 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 349 of 349.
 
 **One command checks all of it, from this repo alone:** `python3 -I obl-20261223/obl/check.py`. It builds the compiler too. About two minutes.
 
@@ -36,6 +36,10 @@ Agent-written, 2026-12-24 to 26. Twenty-eight programs, in the 32-word language,
 | `26-Ask` | What a question shows | F15, F16 | |
 | `27-Blind` | Which questions show nothing of the rule | F3, F15 | |
 | `28-Need` | The same question, when the need is known | F12, F16 | |
+| `29-Split` | Each says "free", and together they have it | F15, F16, F22 | |
+| `30-Versions` | How many questions are enough to know that there is no more | F15, F16 | |
+| `31-Hearing` | When "free" is itself an answer | F15, F16 | |
+| `32-Unheard` | What can not be known from inside | F13, F22 | |
 
 ## What was proved here before, and by whom it should be credited
 
@@ -177,6 +181,28 @@ It needs no new rule. A question is a step only when it is not forced (`13-Open`
 
 Before this: `Release.lean` for the measure; `only_xor`, that `other` is the only comparison; `affine_iff` (`minimum-recovery/composition/Contexts.lean`), a like result about what two contexts report. I did not find `blind_iff` itself in the collection. As mathematics it is small, and it may well be known outside.
 
+## When can it stop
+
+`Growth.lean` (`3-studies/computation/odd-routing/local-return`) has the base of this. It calls a board `Quiet` when no offer is left on it. It proves that a quiet board has all that could be settled (`saturated`), and that quiet is always reached (`progress`). But `Quiet` looks at the whole board. A side sees its own ports only. So: what must one side hear to know?
+
+**1. To hear "I do not have it" is not enough.** A holds r. B holds how p and r compare. Ask both for p: both say free, and both are right. Together they have p (`29-Split`).
+
+**2. What is enough: your question, turned by each thing you keep back.** Ask p, and also other(p, r), if you hold r and have not told it. More can come exactly when the other side has one of these versions (`Stop.enough`, in `../checks/Stop.lean`, for any number of things held). This is for questions and holdings that `other` alone can make.
+
+**3. Each thing you keep back doubles the questions** (`Stop.count`). Keep back none: one question. Keep back three: eight. None can be left out: the other side may have that one and no other (`30-Versions`, `Stop.only_this`). Such questions show nothing of the rule (`26-Ask`). So there is a price on each side: tell, and ask once. Or keep it, and ask many times.
+
+There is one more way. One question that needs `change`, "if what I hold is so, is p settled?", is enough by itself, for any question (`Stop.given`). But it says what you hold.
+
+**4. For a question that needs `change`, "free" can be an answer.** A saw p, B saw r, and both know that. Are both 1? A says "free", so p is 1, and now B has it (`31-Hearing`). So after a "free" to such a question, look again. For a question that `other` alone makes, "free" changes nothing, and once is enough.
+
+**5. With more than two sides, each must turn the question again and pass it on.** A holds r, B holds s, C holds how p, r and s compare. No two of them have p (`29-Split`).
+
+**6. What no side can know from inside.** Another may hold the port and not have spoken, or may see something new later. The port looks the same (`32-Unheard`). So there is a point where there is **nothing more to do**. There is no point where it is **over**. That is in line with "there is no last step". To be quiet is a state that a side can know. To end is not in .obl: that comes from outside. What is left then is `memory.obl` and the open question, and it can go on from there.
+
+`../running/stop.py` tries this with real processes, and found that my earlier ones stopped too soon. See `../running/README.md`.
+
+I did not find `enough` in the collection. As mathematics it is a known kind of result (linear equations over two values).
+
 ## Which port next
 
 This was the last open part of A2. The collection had the pieces, proved. `23-Next` and `24-NoPick` ask them in .obl.
@@ -243,6 +269,6 @@ These have no .obl words. They stay outside until .obl has a reason for them.
 - `checked/` has the receipt and the certificate of each program.
 - The compiler needs a library from obelisk-v8 that is not in the collection. `obelisk-core-stand-in/` is a small one that I wrote in its place: the comparison table and the receipt. Another session (`framework-20261223`) wrote its own, without knowing of this one. The first nineteen programs here give the same claims and the same answers with theirs (one, `7-Pass`, numbers its profiles in another way inside), and all 13,086 of their judgments hold with mine. With it, the compiler gives the same results as the five saved example receipts, the same dictionary receipt byte for byte, and the same certificates byte for byte for examples 01 and 04.
 - `ForceDictionary.lean` and the 19 files under it were built from the collection. `StandardComplexity.lean` needs Mathlib and was not built. Its import line is taken out of the certificates here. None of them uses it.
-- `6-Private` needs `-DmaxRecDepth=100000 -DmaxHeartbeats=4000000`, because it has 16 states. 10 to 28 were run with the same settings.
+- `6-Private` needs `-DmaxRecDepth=100000 -DmaxHeartbeats=4000000`, because it has 16 states. 10 to 32 were run with the same settings.
 - The compiler gives a joint record its numbers in the order its rows first appear, and not as bits. A first form of `18-Repeat` got this wrong, and some of its claims passed without testing anything. It was rewritten. No other program depends on it, except three lines of `3-Order`, where the two orders are the same.
 - No collected file was changed. All building was done in a scratch folder.

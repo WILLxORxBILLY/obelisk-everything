@@ -23,6 +23,17 @@ Run it: `python3 -I obl-20261223/running/live.py COMPILER`. `obl/check.py` print
 | Stopped midway | Launched again with `memory.obl` alone, it ends the same. All it needs to go on is in the present state |
 | Two that do not fit | Each keeps what it has. A third takes the answer that comes first. There the order does matter |
 
+## They stopped too soon (found Dec 26)
+
+`stop.py` compares each end with what the group could settle if all were told. The groups hold how things compare, and ask for single things. In 240 groups made at random they could settle 414 questions together (`stop.log`, ten seeds).
+
+- **Before:** each asked its question, its parts, and what was asked of it. 286 of the 414 ended open.
+- **Now** (`turn`): each also asks each question turned by what it has seen, and passes that on. 0 of the 414 ended open.
+
+So the order never mattered, and that was true. But "the same end in every order" is not "all that could be had". The first test did not ask that.
+
+Two more things came out of this. The test itself stopped them by a clock, 0.8 seconds with nothing new. It now waits for quiet, as `Growth.lean` has it. All of `live.py` was run again that way, and holds. And one line of the new way still kept to "take no more than you need". That alone made it miss in 25 of 40 runs of one group. With "take all that you asked for" it missed in 0 of 40. This is `25-Three` again.
+
 ## What running it taught, that the programs did not say
 
 `obl/15-Any` says: in any order, the same end. That is true **if all that can be told is told.** Three things broke that condition here, and each was found by running.

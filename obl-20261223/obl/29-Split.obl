@@ -1,0 +1,25 @@
+# 29. Each says "I do not have it", and together they have it. Register: F15, F16, F22.
+# p is the open question. r and s are other things out there
+model Split { case 8 }
+read one = [1, 1, 1, 1, 1, 1, 1, 1]
+read p = [0, 0, 0, 0, 1, 1, 1, 1]
+read r = [0, 0, 1, 1, 0, 0, 1, 1]
+read s = [0, 1, 0, 1, 0, 1, 0, 1]
+# Two sides. A holds r. B holds how p and r compare. For each, p is free. Together it is forced
+read b_holds = other(p, r)
+refute covers(r, p)
+refute covers(b_holds, p)
+prove covers([r, b_holds], p)
+# So "free" from both to the question p is not a reason to stop
+# A turns its question by what it holds, and asks other(p, r). B has that
+prove covers(b_holds, other(p, r))
+# Three sides: A holds r, B holds s, C holds how all three compare. No two of them have p
+read c_holds = other(other(p, r), s)
+refute covers([r, s], p)
+refute covers([r, c_holds], p)
+refute covers([s, c_holds], p)
+prove covers([r, s, c_holds], p)
+# Now A's turned question is free for C as well
+refute covers(c_holds, other(p, r))
+# C turns it again, by what C holds, and asks on. What comes out is s, and B has s
+prove force(one, 1, other(other(other(p, r), c_holds), s), 0)

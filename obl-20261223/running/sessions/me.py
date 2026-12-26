@@ -11,6 +11,7 @@
   me.py asking QUESTION       before you ask: what the question itself would show of you, and of the rule. Private
   me.py tell QUESTION         put your answer at the port. Only what your state forces can be told
   me.py free QUESTION         put at the port that the question is free for you
+  me.py still QUESTION        can more come on this from those who answer here? What you have yet to ask, or that it is quiet. Private
   me.py take NUMBER           take the answer with that number from the port into your state. Refused if nothing would fit
 
 A QUESTION is made of p000 p001 p010 p011 p100 p101 p110 p111 (the output for that input), one, other(a, b), change(a, b).
@@ -72,13 +73,47 @@ def asking(mine,q):
     g=ask_obl(birth([]),L); fits=[b for i,b in enumerate(lits) if g[f'g{i}']['status']=='free']
     if len(fits)==len(lits): print('it shows of the rule: nothing')
     else: print('it shows of the rule, to one who knows what you have seen: '+', '.join(sat)+' can only be '+' or '.join(''.join(map(str,b)) for b in fits))
+def flat(q):
+    """can other alone make it? And which outputs does it hang on?"""
+    P=['p'+k for k in K]; c=ask_obl(birth([]),[f"c{i} = covers([{', '.join(x for x in P if x!=p)}], {q})" for i,p in enumerate(P)]); on=[p for i,p in enumerate(P) if not c[f'c{i}']]
+    line='one'
+    for p in on: line=f'other({line}, {p})'
+    return on,ask_obl(birth([]),[f'f = force(one, 1, other({line}, {q}))'])['f']['status']=='forced'
+def still(mine,q):
+    """../../obl/30-Versions.obl and Stop.enough in ../../checks/Stop.lean: more can come exactly when some version of q can be had"""
+    v=force(mine,[q])[0]
+    if v!='free': print('settled: your state has it. It is',v); return
+    my=[l.split(' ',1) for l in open(H+'/mine')] if os.path.exists(H+'/mine') else []; my={int(a):json.loads(b) for a,b in my}
+    pub=birth([]); last_told=0
+    for x in puts():
+        if x.get('is') in(0,1):
+            if x['number'] in my and force(pub,[x['of']])[0]=='free': last_told=x['number']
+            pub=narrow(pub,x['of'],x['is'],'put')
+    kept=[]; p=pub
+    for a,b in re.findall(r'^read (?:seen|told)\d+ = (?:other\(one, (.*)\)|(.*))$',mine,re.M):
+        l=a or b
+        if force(p,[l])[0]=='free': kept.append(l); p=narrow(p,l,int(not a),'kept')
+    if not flat(q)[1] or not all(flat(l)[1] for l in kept):
+        if kept: print('this can not be told while you keep something back, because the question needs change. You keep:',', '.join(kept)); return
+        print('note: the question needs change, so a "free" to it can itself show something. See if it settles anything for you')
+    V=[q]
+    for l in kept: V+=[f'other({v}, {l})' for v in V]
+    here=[v for v,w in zip(V,force(pub,V)) if w in(0,1)]
+    if here: print('an answer is at the port and you have not taken it in. It settles:',', '.join(here)); return
+    frees=[x['of'] for x in puts() if x.get('is')=='free' and x['number'] not in my and x['number']>last_told]
+    same=ask_obl(pub,[f's{i}_{j} = force({last(pub)}, 1, other({v}, {f}))' for i,v in enumerate(V) for j,f in enumerate(frees)]) if frees else {}
+    todo=[v for i,v in enumerate(V) if not any(same[f's{i}_{j}']['status']=='forced' for j in range(len(frees)))]
+    if kept: print(f'you keep back {len(kept)}: '+', '.join(kept)+f'. So your question has {len(V)} versions')
+    if todo: print('not yet. No "free" since you last told something, for:'); print('\n'.join('  '+v for v in todo[:16])); return
+    print('quiet: nothing more on this can come from the one who answered, if it has taken what is at the port, and until it sees something new')
+    print('what no port can tell you: if another holds it too, and has not spoken. So the question stays open. There is nothing for you to do on it until something comes')
 def puts(): return [json.load(open(f'{PORT}/{f}')) for f in sorted(os.listdir(PORT),key=lambda f:int(f.split('.')[0])) if f.endswith('.put')]
 def put(x):
     while True:
         n=len(puts())+1
         try: fd=os.open(f'{PORT}/{n}.w',os.O_CREAT|os.O_EXCL|os.O_WRONLY)
         except FileExistsError: time.sleep(.05); continue
-        os.write(fd,json.dumps(dict(number=n,**x)).encode()); os.close(fd); os.link(f'{PORT}/{n}.w',f'{PORT}/{n}.put'); print('put, number',n); return
+        os.write(fd,json.dumps(dict(number=n,**x)).encode()); os.close(fd); os.link(f'{PORT}/{n}.w',f'{PORT}/{n}.put'); open(H+'/mine','a').write(f'{n} {json.dumps(x)}\n'); print('put, number',n); return
 def show(a):
     for x in a: print(x['number'],'| question:' if 'ask' in x else '| answer:',x.get('ask') or f"{x['of']} is {x['is']}")
     if not a: print('nothing')
@@ -88,6 +123,7 @@ def main():
     if op=='force': print(force(s,[good(t)])[0])
     elif op=='shows': shows(s,good(t))
     elif op=='asking': asking(s,good(t))
+    elif op=='still': still(s,good(t))
     elif op=='know': print('\n'.join(f'p{k} {v}' for k,v in zip(K,force(s,['p'+k for k in K]))))
     elif op=='note': open(H+'/notes.txt','a').write(t+'\n'); print('noted')
     elif op in('look','wait'):

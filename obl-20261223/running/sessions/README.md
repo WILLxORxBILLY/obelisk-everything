@@ -70,3 +70,17 @@ Counted on Dec 26 from the same two records, by `asked.py` (output in `asked.log
 - **The questions gave away what each had not seen.** 8 is the least possible for a session that saw three: it asked for all five that it lacked. In run 1, session two did that before it told anything.
 - **They gave away nothing of the rule.** Most were for one output, or made with `other`. All those that needed `change` were about 100 and 111, which nobody had seen, so there was nothing to give away.
 - So the sessions paid no price in the rule. They could have: `me.py asking QUESTION` now says so before the question is put. No session has used it yet.
+
+## When they could have stopped
+
+Counted on Dec 26 by `stopping.py` (output in `stopping.log`), with the condition of `../../obl/README.md`, "When can it stop". It takes the other to have read what is at the port.
+
+| | Ended after | Could know after |
+|---|---|---|
+| Run 1, session one | 399 s | 19 s |
+| Run 1, session two | 396 s | 26 s |
+| Run 2, session one | 380 s | 120 s |
+| Run 2, session two | 379 s | 121 s |
+
+- **All four were right that nothing more could come from the other.** They had told all they had seen. So nothing was kept back, and the plain question was enough.
+- **They had been lucky in what they were given.** Each had seen single outputs only. If they had held how outputs compare, "free" on both sides would not have been enough, and nothing in their tool would have said so. `me.py still QUESTION` now says so. No session has used it yet.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Agent-written, 2026-12-25. Launch some runners, wait until nothing new is put, and look. The looking is the test's, not theirs.
+"""Agent-written, 2026-12-25. Launch some runners, wait until all is quiet, and look. The looking is the test's, not theirs.
 
     python3 -I obl-20261223/running/live.py COMPILER [times]
 """
@@ -14,11 +14,23 @@ def live(who,ports,stop=None,way='own'):
     def go(w): return subprocess.Popen([sys.executable,'-I',H+'/runner.py',EXE,f'{d}/{w}',way]+[f'{d}/{p}' for p in ports if w in ports[p]],stdout=subprocess.DEVNULL,stderr=open(f'{d}/{w}/err','w'))
     for w,(sees,need) in who.items(): os.mkdir(f'{d}/{w}'); open(f'{d}/{w}/memory.obl','w').write(R.first(sees,need)); run[w]=go(w)
     puts=lambda:sorted((os.path.getmtime(f'{d}/{p}/{f}'),p,open(f'{d}/{p}/{f}').read()) for p in ports for f in os.listdir(f'{d}/{p}') if f.endswith('.put'))
-    n,t,again=-1,time.time(),False
-    while time.time()-t<.8:
-        k=len(puts())
-        if k!=n: n,t=k,time.time()
-        if stop and not again and k>=2: run[stop].kill(); run[stop].wait(); run[stop]=go(stop); again=True; t=time.time()
+    # quiet, as in Growth.lean: each has read all that is at its ports and has nothing to put. Not a clock
+    count=lambda:{p:sum(f.endswith('.put') for f in os.listdir(f'{d}/{p}')) for p in ports}
+    def quiet():
+        c=count()
+        for w in who:
+            try: n=int(open(f'{d}/{w}/still').read())
+            except (FileNotFoundError,ValueError): return False
+            if n!=sum(c[p] for p in ports if w in ports[p]): return False
+        return c==count()
+    t,again=time.time(),not stop
+    while not(again and quiet()):
+        if not again and len(puts())>=2:
+            run[stop].kill(); run[stop].wait(); again=True
+            if os.path.exists(f'{d}/{stop}/still'): os.remove(f'{d}/{stop}/still')
+            run[stop]=go(stop)
+        for w,r in run.items(): assert r.poll() is None,open(f'{d}/{w}/err').read()
+        assert time.time()-t<100,'not quiet after 100 s'
         time.sleep(.03)
     for r in run.values(): r.kill(); r.wait()
     out={}
@@ -67,28 +79,29 @@ def named():
     print('  note   ends seen for D:',sorted(map(str,{o['D'][0] for o,_,_ in L})),'. If A hears E first it needs no more, and never learns what D asks')
     L,E=many('   The same, and each also asks on what is asked of it.',max(N,20),way='all',**k)
     ok(len(E)==1 and L[0][0]['D'][0]==1,'D has its answer in every order'); ok(L[0][0]['A'][1][2]==1,'and A has learned p2, which it did not need')
-if not ONLY: named()
-# 9. any groups at all
-import random,itertools
-rnd=random.Random(int(sys.argv[3]) if len(sys.argv)>3 else 1); G=24; K=4
-def group():
-    w=[rnd.randint(0,1) for _ in range(4)]; n=rnd.randint(2,4); names='ABCD'[:n]
-    leaf=lambda:rnd.choice(R.P); q=lambda:rnd.choice([leaf(),f'other({leaf()}, {leaf()})',f'change({leaf()}, {leaf()})',f'change(other(unit, {leaf()}), {leaf()})'])
-    val=lambda e:eval(e,{'other':lambda a,b:a^b,'change':lambda a,b:a&b,'unit':1,**dict(zip(R.P,w))})
-    who={}
-    for x in names: who[x]=([(e,val(e)) for e in (q() for _ in range(rnd.randint(0,2)))],q())
-    ports={f'k{i}':a+b for i,(a,b) in enumerate(itertools.combinations(names,2)) if rnd.random()<.6}
-    return who,ports,val
-S=[group() for _ in range(G)]
-for way in ('own','all'):
-    same=parts=true=got=tot=0
-    with ThreadPoolExecutor(4) as x: Z=list(x.map(lambda a:live(a[0],a[1],way=way)[0],[g for g in S for _ in range(K)]))
-    for i,(who,ports,val) in enumerate(S):
-        z=Z[i*K:i*K+K]; parts+=len({tuple((w,v[0],v[1]) for w,v in o.items()) for o in z})==1; same+=len({tuple((w,v[0]) for w,v in o.items()) for o in z})==1
-        true+=all(v[0] in('free',val(who[w][1])) for o in z for w,v in o.items()); tot+=len(who); got+=sum(v[0]!='free' for v in z[0].values())
-    print(f'\n9. {G} groups at random, {K} runs each. All that was seen fits one case. '+('Each asks for itself only.' if way=='own' else 'Each also asks on what is asked of it.'))
-    ok(true==G,f'nothing false was ever taken: {true} of {G}')
-    if way=='all': ok(parts==G,f'the order made no difference at all, not even to what was learned on the way: {parts} of {G}')
-    else: print(f'  note   every question ended the same in {same} of {G} groups, and all that was learned was the same in {parts}')
-    print(f'  note   {got} of {tot} questions were answered')
-print('\n'+('ALL GOOD' if not bad else f'{len(bad)} PROBLEM(S)')); sys.exit(bool(bad))
+if __name__=='__main__':
+    if not ONLY: named()
+    # 9. any groups at all
+    import random,itertools
+    rnd=random.Random(int(sys.argv[3]) if len(sys.argv)>3 else 1); G=24; K=4
+    def group():
+        w=[rnd.randint(0,1) for _ in range(4)]; n=rnd.randint(2,4); names='ABCD'[:n]
+        leaf=lambda:rnd.choice(R.P); q=lambda:rnd.choice([leaf(),f'other({leaf()}, {leaf()})',f'change({leaf()}, {leaf()})',f'change(other(unit, {leaf()}), {leaf()})'])
+        val=lambda e:eval(e,{'other':lambda a,b:a^b,'change':lambda a,b:a&b,'unit':1,**dict(zip(R.P,w))})
+        who={}
+        for x in names: who[x]=([(e,val(e)) for e in (q() for _ in range(rnd.randint(0,2)))],q())
+        ports={f'k{i}':a+b for i,(a,b) in enumerate(itertools.combinations(names,2)) if rnd.random()<.6}
+        return who,ports,val
+    S=[group() for _ in range(G)]
+    for way in ('own','all'):
+        same=parts=true=got=tot=0
+        with ThreadPoolExecutor(4) as x: Z=list(x.map(lambda a:live(a[0],a[1],way=way)[0],[g for g in S for _ in range(K)]))
+        for i,(who,ports,val) in enumerate(S):
+            z=Z[i*K:i*K+K]; parts+=len({tuple((w,v[0],v[1]) for w,v in o.items()) for o in z})==1; same+=len({tuple((w,v[0]) for w,v in o.items()) for o in z})==1
+            true+=all(v[0] in('free',val(who[w][1])) for o in z for w,v in o.items()); tot+=len(who); got+=sum(v[0]!='free' for v in z[0].values())
+        print(f'\n9. {G} groups at random, {K} runs each. All that was seen fits one case. '+('Each asks for itself only.' if way=='own' else 'Each also asks on what is asked of it.'))
+        ok(true==G,f'nothing false was ever taken: {true} of {G}')
+        if way=='all': ok(parts==G,f'the order made no difference at all, not even to what was learned on the way: {parts} of {G}')
+        else: print(f'  note   every question ended the same in {same} of {G} groups, and all that was learned was the same in {parts}')
+        print(f'  note   {got} of {tot} questions were answered')
+    print('\n'+('ALL GOOD' if not bad else f'{len(bad)} PROBLEM(S)')); sys.exit(bool(bad))

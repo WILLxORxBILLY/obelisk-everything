@@ -1,6 +1,6 @@
 
 1. Two, one port. A has seen p0, p1 and asks: are p2 and p3 different? B has seen p2, p3 and asks p0.
-  runs 6, different orders of what was put 4, different ends 1
+  runs 6, different orders of what was put 5, different ends 1
   ok    each ends with its own question answered, whatever the order
   ok    A knows that p2 and p3 differ, and not what they are: it was told its answer and no more
   ok    all that was put at the port shows p0, and that p2 and p3 differ. p1, p2 and p3 themselves are free to anyone who reads it
@@ -23,12 +23,12 @@
   ok    the same end. What it is to go on is all in the present state
 
 5. Two that do not fit: B has p1 = 1 and C has p1 = 0. A asks p1 of both.
-  runs 12, different orders of what was put 4, different ends 2
+  runs 12, different orders of what was put 5, different ends 2
   ok    A takes the one that comes first, and B and C keep what they have
   note   ends seen for A: [0, 1] . Here the order does matter: "any order, same end" needs one case that fits all
 
 6. A row: C has p0. B asks p0, and A asks p0. A and C hold no port together.
-  runs 16, different orders of what was put 2, different ends 1
+  runs 16, different orders of what was put 1, different ends 1
   ok    what B is told, B can tell. A has its answer in every order
 
 8. A asks: are p0 and p2 different? E has just that. B has p0 and C has p2. D holds a port with A only, and asks p2. Each asks for itself only.

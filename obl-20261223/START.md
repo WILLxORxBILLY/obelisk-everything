@@ -12,7 +12,7 @@ It builds the .obl compiler from this repo, runs every program, turns every clai
 
 | | What | How strong |
 |---|---|---|
-| `obl/` | 28 programs in .obl itself, 306 claims. `obl/README.md` explains them | Strongest. The language decides |
+| `obl/` | 32 programs in .obl itself, 349 claims. `obl/README.md` explains them | Strongest. The language decides |
 | `running/` | Things that run: one process each, the state is an .obl program, no operator and no clock. They follow the rules below, and show where those need care | Seen by running, not proved |
 | `DERIVATION.md` | A long chain of mathematics, 33 steps. Its step 0 says which steps have a root in .obl | Proved in Lean, but in my own definitions. Steps 19 to 28 are mostly outside .obl |
 | `OBL.md`, `WORDS.md` | What the record says, with 317 exact quotes, and where it disagrees with itself | The record. Its own claims are not all checked |
@@ -31,6 +31,7 @@ It builds the .obl compiler from this repo, runs every program, turns every clai
 8. What is still needed picks the next port. When nothing is needed, no rule can prefer one, and every pair that is other acts.
 9. Tell what you can, take no more than you need, end the same in every order: any two, and not all three.
 10. A question shows that you do not have it. It shows nothing of the rule, whatever you have seen, exactly when `other` alone can make it. If it needs `change`, it can give some of the rule away before any answer is told.
+11. You can know that nothing more will come from those who answer, when your question has come back "free" in every version: turned by each thing you keep back. Each thing kept back doubles them. "I do not have it" from everyone, to the plain question, is not enough. That it is over can never be known from inside.
 
 Many of these were proved in the collection before. `obl/README.md` says which, and where.
 
@@ -54,11 +55,12 @@ There is no clock. Permission is not a word of the language. Obligation was with
 - **The constant 1 is not free.** `bit(1)` can not be mixed with a reading. Declare a reading of ones.
 - **Two folders are named `fundamental-9d56c052`.** The one with `rust/` is the compiler.
 - **"What can be told is told" is a condition, not a fact.** `15-Any` needs it. Two flaws in `running/` broke it without a sound: saying "free" once and never again, and not looking at what was already at the port.
+- **A test that waits "until nothing happens for a while" stops things too soon.** `live.py` did that until Dec 26, and hid a flaw. It now waits for quiet: each has read all that is at its ports, and has nothing to put.
 - **"Port".** In the record it is a point on the boundary. In step 29 of `DERIVATION.md` it is the end of a line. They are not the same.
 
 ## Open, in order
 
-1. **When does an expression stop?** Two pairs of real AI sessions ran on Dec 25 with `memory.obl` as their state (`running/sessions/`). They formed their own questions, ended in the same state, and never took a guess as known. All four stopped by a clock. What an answer shows and what a question shows can both be measured now (`me.py shows`, `me.py asking`). No session has had `asking` yet. One run of each kind is not proof.
+1. **Real sessions with the whole of this.** `me.py` can now say what an answer shows (`shows`), what a question shows (`asking`), and if more can come (`still`). No session has had `asking` or `still`. The hard test: give two sessions things so that each says "free" and together they have it. Will they find it, or stop too soon? It needs Billy's yes, because it launches sessions.
 2. A reason in .obl for amounts. Without it, links, the sphere and frames stay outside.
 3. The real `obelisk-core`. `obl/obelisk-core-stand-in` takes its place. The original is probably on the Mac mini, which was to be offline for about 10 days from Dec 22. When it is back, put it in and run `check.py`.
 
