@@ -279,3 +279,23 @@ Check: `../tools/two_step_log_check.py` (log beside it).
 - At one qubit two steps return the same shares, so the two-step sum of logs is exactly conserved there, as the largest/smallest ratio is for one step.
 
 **So (my reading).** Equal weight looks like the global attractor of every connected family above one qubit. A proof needs a quantity that also works for extremely lopsided shares, or an argument that every path soon leaves that region; neither is done.
+
+## Half a proof: a region that is never left (Dec 26)
+
+Check: `../tools/two_step_region_check.py` (log beside it).
+
+**The gap.** Let the gap be the sum of log shares at equal weight minus the sum of log shares now. It is zero exactly at equal weight, and grows the more lopsided the shares are. Gap per meaning below G means the geometric mean of the shares is at least e^(−G) times the equal share.
+
+**What was tested, and what failed.**
+- The largest/smallest ratio as the region: paths do leave it. Lopsidedness can grow for a while (up to 57% in log terms over two steps), though every path tested got below ratio 1,000 within 32 double steps.
+- Gap per meaning below 2: random sampling found no failure there, but a hill-climbing search that actively tries to make the gap grow found double steps that do, at the region's edge. Likewise below 1.2.
+- **Gap per meaning below 0.6: the search found none.** On 7 families (full rank 4; edges on 5, 7, 9 marks; quadratic sets of 10, 28, 36), every double step it found removed at least about 4/N of the remaining gap (N = number of meanings).
+
+**What follows from that.** In the region "geometric mean at least about 55% of the equal share" (gap per meaning below 0.6), each double step shrinks the gap by a fixed fraction. Since the gap only shrinks there, a path inside never leaves, and it converges to equal weight geometrically fast. Every path tested, from the process and from arbitrary shares, entered this region.
+
+**What a full proof still needs.**
+1. The region inequality proved, not searched for. It is a statement about a bounded set of shares, so it could be checked rigorously by interval arithmetic; that is not done.
+2. That every path enters the region. This is checked on every start tested, not proved.
+3. The larger families (full ranks 6 and 8, quadratic sets of 120 and 136) were covered by random sampling only, with no failures.
+
+My reading: the difficulty is only far from equal weight. Near it, a simple quantity, the geometric mean of the shares, rises by a fixed fraction every two steps.
