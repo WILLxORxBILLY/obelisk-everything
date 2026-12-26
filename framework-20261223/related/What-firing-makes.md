@@ -2,7 +2,7 @@
 
 Agent-written, Dec 26, 2026. Billy asked for new results, forced with the Obelisk algorithm. Step 6 of the algorithm is "Repeat after composition." So I took the firing rule of steps 51 to 53 and let it repeat for ever.
 
-*Note on saving, Dec 26:* Billy said to push this result. It is step 61 of `CHAIN.md`, and steps 23, 28 and 58 are updated. The checks are `checks/WhatFiringMakes.lean`, `checks/MadeScan.py` and `checks/obl/10a` to `10d`. *Corrected by step 62* (`From-one-witness.md`): section 4 speaks about two pairs. On three pairs, with one made item kept, both an i and a full silent set do appear.
+*Note on saving, Dec 26:* Billy said to push this result. It is step 61 of `CHAIN.md`, and steps 23, 28 and 58 are updated. The checks are `checks/WhatFiringMakes.lean`, `checks/MadeScan.py` and `checks/obl/10a` to `10d`. *Corrected by step 62*: section 4 speaks about two pairs. On three pairs, with one made item kept, both an i and a full silent set do appear.
 
 **The result: firing obeys a conservation law, and the law shuts some doors for good.**
 1. The firing rule is a known operation of physics, the **bracket**.

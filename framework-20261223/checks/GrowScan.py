@@ -1,5 +1,5 @@
-"""Growing a world from one witness by disclosing traces (step 59, repeated). Plain Python.
-Step 62; see related/From-one-witness.md.
+"""Growing a frame from one plane by disclosing traces (step 59, repeated). Plain Python.
+Step 62.
 World: independent start items; Gram rows G; charge 1 on each. A disclosure adds a trace t, with the row of a made meaning m, and a
 reader W that tells t from every old item with the same meaning: W is other to t and silent to m. W may read anything else as well."""
 import random,itertools
@@ -99,7 +99,7 @@ def alg(w):
     return mul
 w=World();w.disclose(3,0);mul=alg(w);N=2**len(w.G);made=w.reach();read=[u for u in range(1,N) if not w.q(u)]
 assert all(mul({u:1},{u:1})=={0:-1} for u in made) and all(mul({u:1},{u:1})=={0:1} for u in read)
-print('4. step 59 world: words that square to -1 (made):',len(made),'; words that square to +1 (readable):',len(read),', all other to each other:',all(w.B(a,b) for a in read for b in read if a!=b))
+print('4. step 59 frame: words that square to -1 (made):',len(made),'; words that square to +1 (uncharged):',len(read),', all other to each other:',all(w.B(a,b) for a in read for b in read if a!=b))
 for J in made:
     keep=[u for u in read if not w.B(u,J)];turned=[u for u in read if w.B(u,J)]
     assert len(keep)==3 and len(turned)==2 and turned[0]^turned[1]==J
@@ -108,7 +108,7 @@ for J in made:
         P={u:v for u,v in((0,t),(x,a),(y,b),(z,c)) if v};M={u:v for u,v in((0,t),(x,-a),(y,-b),(z,-c)) if v}
         d=t*t-a*a-b*b-c*c
         assert mul(P,M)==({0:d} if d else {})
-print('   keep any one made item J: exactly three of the five stay readable, and (t+xX+yY+zZ)(t-xX-yY-zZ) = t^2-x^2-y^2-z^2 on all 2,401 points, for all',len(made),'choices of J')
+print('   keep any one made item J: exactly three of the five stay uncharged, and (t+xX+yY+zZ)(t-xX-yY-zZ) = t^2-x^2-y^2-z^2 on all 2,401 points, for all',len(made),'choices of J')
 print('   the product X*Y*Z of the three is J (up to sign): J is the i of the complex numbers')
-w0=World();print('   before any disclosure: readable words other than neither:',sum(1 for u in range(1,4) if not w0.q(u)))
+w0=World();print('   before any disclosure: uncharged profiles other than neither:',sum(1 for u in range(1,4) if not w0.q(u)))
 print('ALL PASS')
