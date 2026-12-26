@@ -77,7 +77,6 @@ When files arrive, rerun `checks/run_all.py` and `checks/obl_eval2.py` over the 
    - the Junction Theorem (`descent-3e80-ports`, N = n·2^{r(S)}) in general. It needs blocks and cut vertices of an arbitrary graph. (The No Idle State Theorem, which this list once mislabeled as the Junction Theorem, is proved: row L1.)
    - the One Bit Witness Theorem (`transport-cost`): m marks suffice and m − 1 do not. Its lower bound needs a dimension count for isotropic subspaces.
    - the Single Orbit Theorem (`clock-free/Grid.md`): |S ∪ (S+1)| ≥ 32. This is cyclic ternary digit combinatorics.
-   - the Reversible Capacity Theorem's construction, showing the bound is attained (`transport-cost`). The lower bound, the Repeated Erasure formula and the forever corollary are proved: row 42.
    - the dimension count |E| − |V| + c in the Coupled Margin Theorem (row 38 proves the solvability criterion), and the Three-Block Radical Completion Theorem, which is three copies of row 38.
    - the encode budget J_w.
 

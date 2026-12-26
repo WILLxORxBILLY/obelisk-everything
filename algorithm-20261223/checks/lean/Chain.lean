@@ -2527,6 +2527,474 @@ theorem no_finite_machine_forever (hX : lX.Nodup) (hcov : ∀ x, x ∈ lX) (a : 
   omega
 end Capacity
 
+/-! ## 30. The Reversible Capacity Theorem, construction (same README: "**Construction.** ... This attains the bound").
+    General list tools first: positions in a list, numbering by horizon, and extending a partial injection. -/
+section CapacityConstruction
+attribute [local instance] Classical.propDecidable
+def pos {E : Type} [DecidableEq E] : List E → E → Nat
+  | [], _ => 0
+  | a :: l, q => if a = q then 0 else pos l q + 1
+theorem pos_lt {E : Type} [DecidableEq E] (q : E) : ∀ l : List E, q ∈ l → pos l q < l.length
+  | [], h => absurd h (List.not_mem_nil q)
+  | a :: l, h => by
+    simp only [pos, List.length_cons]
+    by_cases ha : a = q
+    · rw [if_pos ha]; omega
+    · rw [if_neg ha]
+      have : q ∈ l := by
+        cases List.mem_cons.mp h with
+        | inl e => exact absurd e.symm ha
+        | inr e => exact e
+      have := pos_lt q l this; omega
+theorem getD_pos {E : Type} [DecidableEq E] (q d : E) : ∀ l : List E, q ∈ l → l.getD (pos l q) d = q
+  | [], h => absurd h (List.not_mem_nil q)
+  | a :: l, h => by
+    simp only [pos]
+    by_cases ha : a = q
+    · rw [if_pos ha, List.getD_cons_zero]; exact ha
+    · rw [if_neg ha, List.getD_cons_succ]
+      exact getD_pos q d l (by
+        cases List.mem_cons.mp h with
+        | inl e => exact absurd e.symm ha
+        | inr e => exact e)
+theorem pos_inj {E : Type} [DecidableEq E] (l : List E) (q q' : E) (hq : q ∈ l) (hq' : q' ∈ l)
+    (h : pos l q = pos l q') : q = q' := by
+  have e1 := getD_pos q q l hq
+  have e2 := getD_pos q' q l hq'
+  rw [h] at e1; exact e1.symm.trans e2
+theorem getD_mem {E : Type} (d : E) : ∀ (l : List E) (i : Nat), i < l.length → l.getD i d ∈ l
+  | [], _, h => absurd h (Nat.not_lt_zero _)
+  | a :: l, 0, _ => by rw [List.getD_cons_zero]; exact List.mem_cons_self a l
+  | a :: l, i + 1, h => by
+    rw [List.getD_cons_succ]
+    exact List.mem_cons_of_mem a (getD_mem d l i (by simp at h; omega))
+theorem getD_inj {E : Type} (d : E) : ∀ (l : List E), l.Nodup → ∀ i j, i < l.length → j < l.length →
+    l.getD i d = l.getD j d → i = j
+  | [], _, _, _, h, _, _ => absurd h (Nat.not_lt_zero _)
+  | a :: l, hn, i, j, hi, hj, e => by
+    rw [List.nodup_cons] at hn
+    cases i with
+    | zero =>
+      cases j with
+      | zero => rfl
+      | succ j =>
+        rw [List.getD_cons_zero, List.getD_cons_succ] at e
+        exact absurd (e ▸ getD_mem d l j (by simp at hj; omega)) hn.1
+    | succ i =>
+      cases j with
+      | zero =>
+        rw [List.getD_cons_zero, List.getD_cons_succ] at e
+        exact absurd (e.symm ▸ getD_mem d l i (by simp at hi; omega)) hn.1
+      | succ j =>
+        rw [List.getD_cons_succ, List.getD_cons_succ] at e
+        have := getD_inj d l hn.2 i j (by simp at hi; omega) (by simp at hj; omega) e
+        omega
+theorem filter_len_mono {E : Type} (p q : E → Bool) (h : ∀ e, p e = true → q e = true) :
+    ∀ l : List E, (l.filter p).length ≤ (l.filter q).length
+  | [] => Nat.le_refl _
+  | a :: l => by
+    have ih := filter_len_mono p q h l
+    cases hp : p a
+    · rw [List.filter_cons_of_neg (by simp [hp])]
+      cases hq : q a
+      · rw [List.filter_cons_of_neg (by simp [hq])]; exact ih
+      · rw [List.filter_cons_of_pos hq]; simp only [List.length_cons]; omega
+    · rw [List.filter_cons_of_pos hp, List.filter_cons_of_pos (h a hp)]; simp only [List.length_cons]; omega
+theorem filter_split {E : Type} (h : E → Nat) (H : Nat) : ∀ l : List E,
+    (l.filter (fun e => decide (h e ≤ H))).length =
+      (l.filter (fun e => decide (h e < H))).length + (l.filter (fun e => decide (h e = H))).length
+  | [] => rfl
+  | a :: l => by
+    have ih := filter_split h H l
+    by_cases h1 : h a < H
+    · rw [List.filter_cons_of_pos (by simp; omega), List.filter_cons_of_pos (by simp; omega),
+        List.filter_cons_of_neg (by simp; omega)]
+      simp only [List.length_cons]; omega
+    · by_cases h2 : h a = H
+      · rw [List.filter_cons_of_pos (by simp; omega), List.filter_cons_of_neg (by simp; omega),
+          List.filter_cons_of_pos (by simp; omega)]
+        simp only [List.length_cons]; omega
+      · rw [List.filter_cons_of_neg (by simp; omega), List.filter_cons_of_neg (by simp; omega),
+          List.filter_cons_of_neg (by simp; omega)]
+        exact ih
+/-- Numbering by horizon: on a list without repeats, with h the horizon of each element, number each element by the
+    elements of smaller horizon plus its place among equal horizons. The numbering is injective, and an element of
+    horizon at most t gets a number below the count of elements of horizon at most t. -/
+def horNum {E : Type} [DecidableEq E] (L : List E) (h : E → Nat) (e : E) : Nat :=
+  (L.filter (fun e' => decide (h e' < h e))).length + pos (L.filter (fun e' => decide (h e' = h e))) e
+theorem horNum_lt {E : Type} [DecidableEq E] (L : List E) (h : E → Nat) (e : E) (he : e ∈ L) (t : Nat) (ht : h e ≤ t) :
+    horNum L h e < (L.filter (fun e' => decide (h e' ≤ t))).length := by
+  unfold horNum
+  have hp := pos_lt e (L.filter (fun e' => decide (h e' = h e))) (List.mem_filter.mpr ⟨he, by simp⟩)
+  have hs := filter_split h (h e) L
+  have hm := filter_len_mono (fun e' => decide (h e' ≤ h e)) (fun e' => decide (h e' ≤ t))
+    (fun e' h1 => by simp at h1 ⊢; omega) L
+  omega
+theorem horNum_inj {E : Type} [DecidableEq E] (L : List E) (h : E → Nat) (e e' : E) (he : e ∈ L) (he' : e' ∈ L)
+    (heq : horNum L h e = horNum L h e') : e = e' := by
+  by_cases hh : h e = h e'
+  · unfold horNum at heq
+    rw [hh] at heq
+    have : pos (L.filter (fun x => decide (h x = h e'))) e = pos (L.filter (fun x => decide (h x = h e'))) e' := by omega
+    exact pos_inj _ e e' (List.mem_filter.mpr ⟨he, by simp [hh]⟩) (List.mem_filter.mpr ⟨he', by simp⟩) this
+  · exfalso
+    rcases Nat.lt_or_gt_of_ne hh with hl | hl
+    · have a1 := horNum_lt L h e he (h e) (Nat.le_refl _)
+      have a2 := filter_len_mono (fun x => decide (h x ≤ h e)) (fun x => decide (h x < h e')) (fun x h1 => by simp at h1 ⊢; omega) L
+      unfold horNum at heq a1; omega
+    · have a1 := horNum_lt L h e' he' (h e') (Nat.le_refl _)
+      have a2 := filter_len_mono (fun x => decide (h x ≤ h e')) (fun x => decide (h x < h e)) (fun x h1 => by simp at h1 ⊢; omega) L
+      unfold horNum at heq a1; omega
+theorem getD_irrel {E : Type} (d d' : E) : ∀ (l : List E) (i : Nat), i < l.length → l.getD i d = l.getD i d'
+  | [], _, h => absurd h (Nat.not_lt_zero _)
+  | a :: l, 0, _ => by rw [List.getD_cons_zero, List.getD_cons_zero]
+  | a :: l, i + 1, h => by
+    rw [List.getD_cons_succ, List.getD_cons_succ]; exact getD_irrel d d' l i (by simp at h; omega)
+theorem filter_compl_len {E : Type} (p : E → Bool) : ∀ l : List E,
+    (l.filter p).length + (l.filter (fun e => !p e)).length = l.length
+  | [] => rfl
+  | a :: l => by
+    have ih := filter_compl_len p l
+    cases hp : p a
+    · rw [List.filter_cons_of_neg (by simp [hp]), List.filter_cons_of_pos (by simp [hp])]; simp only [List.length_cons]; omega
+    · rw [List.filter_cons_of_pos hp, List.filter_cons_of_neg (by simp [hp])]; simp only [List.length_cons]; omega
+theorem nodup_map_on {E F : Type} (g : E → F) : ∀ l : List E, (∀ q ∈ l, ∀ q' ∈ l, g q = g q' → q = q') →
+    l.Nodup → (l.map g).Nodup
+  | [], _, _ => List.nodup_nil
+  | a :: l, hg, hn => by
+    rw [List.nodup_cons] at hn
+    show (g a :: l.map g).Nodup
+    rw [List.nodup_cons]
+    refine ⟨fun hm => ?_, nodup_map_on g l (fun q hq q' hq' => hg q (List.mem_cons_of_mem a hq) q' (List.mem_cons_of_mem a hq')) hn.2⟩
+    obtain ⟨b, hb, e⟩ := List.mem_map.mp hm
+    exact hn.1 (hg b (List.mem_cons_of_mem a hb) a (List.mem_cons_self a l) e ▸ hb)
+/-- On a finite type, an injective partial map extends to an injective total map (pair the unused sources with the
+    unused targets in order). -/
+theorem extend_injection {Q : Type} [DecidableEq Q] (lQ : List Q) (hn : lQ.Nodup) (hall : ∀ q, q ∈ lQ)
+    (D : Q → Prop) (σ : Q → Q) (hσ : ∀ q q', D q → D q' → σ q = σ q' → q = q') :
+    ∃ π : Q → Q, (∀ q q', π q = π q' → q = q') ∧ ∀ q, D q → π q = σ q := by
+  let dom := lQ.filter (fun q => decide (D q))
+  let U := lQ.filter (fun q => !decide (D q))
+  let img := lQ.filter (fun q => decide (∃ q', D q' ∧ σ q' = q))
+  let V := lQ.filter (fun q => !decide (∃ q', D q' ∧ σ q' = q))
+  have hdomU : dom.length + U.length = lQ.length := filter_compl_len _ lQ
+  have himgV : img.length + V.length = lQ.length := filter_compl_len _ lQ
+  have hdm : (dom.map σ).Nodup := nodup_map_on σ dom
+    (fun q hq q' hq' e => hσ q q' (by simpa using (List.mem_filter.mp hq).2) (by simpa using (List.mem_filter.mp hq').2) e)
+    (hn.sublist (List.filter_sublist lQ))
+  have h1 : (dom.map σ).length ≤ img.length := nodup_length_le _ _ hdm (fun q hq => by
+    obtain ⟨q0, hq0, rfl⟩ := List.mem_map.mp hq
+    exact List.mem_filter.mpr ⟨hall _, by simpa using ⟨q0, by simpa using (List.mem_filter.mp hq0).2, rfl⟩⟩)
+  have h2 : img.length ≤ (dom.map σ).length := nodup_length_le _ _ (hn.sublist (List.filter_sublist lQ)) (fun q hq => by
+    have := (List.mem_filter.mp hq).2
+    simp only [decide_eq_true_eq] at this
+    obtain ⟨q0, hd, rfl⟩ := this
+    exact List.mem_map.mpr ⟨q0, List.mem_filter.mpr ⟨hall q0, by simpa using hd⟩, rfl⟩)
+  rw [List.length_map] at h1 h2
+  have hUV : U.length = V.length := by omega
+  have hVn : V.Nodup := hn.sublist (List.filter_sublist lQ)
+  refine ⟨fun q => if D q then σ q else V.getD (pos U q) q, ?_, fun q hq => by simp [hq]⟩
+  have inV : ∀ q, ¬ D q → V.getD (pos U q) q ∈ V := fun q hq =>
+    getD_mem q V (pos U q) (hUV ▸ pos_lt q U (List.mem_filter.mpr ⟨hall q, by simpa using hq⟩))
+  intro q q' e
+  by_cases hq : D q <;> by_cases hq' : D q' <;> simp only [hq, hq', if_true, if_false] at e
+  · exact hσ q q' hq hq' e
+  · exfalso
+    have := (List.mem_filter.mp (inV q' hq')).2
+    simp only [Bool.not_eq_true', decide_eq_false_iff_not] at this
+    exact this ⟨q, hq, e⟩
+  · exfalso
+    have := (List.mem_filter.mp (inV q hq)).2
+    simp only [Bool.not_eq_true', decide_eq_false_iff_not] at this
+    exact this ⟨q', hq', e.symm⟩
+  · have hU : ∀ x, ¬ D x → x ∈ U := fun x hx => List.mem_filter.mpr ⟨hall x, by simpa using hx⟩
+    have hi := getD_inj q V hVn (pos U q) (pos U q') (hUV ▸ pos_lt q U (hU q hq)) (hUV ▸ pos_lt q' U (hU q' hq'))
+      (by rw [e]; exact getD_irrel q' q V (pos U q') (hUV ▸ pos_lt q' U (hU q' hq')))
+    exact pos_inj U q q' (hU q hq) (hU q' hq') hi
+theorem foldr_max_mono {A : Type} (G G' : A → Nat) (h : ∀ a, G a ≤ G' a) : ∀ l : List A,
+    l.foldr (fun a m => max (G a) m) 0 ≤ l.foldr (fun a m => max (G' a) m) 0
+  | [] => Nat.le_refl _
+  | a :: l => by
+    simp only [List.foldr]
+    have := foldr_max_mono G G' h l
+    have := h a
+    omega
+variable {X A : Type} (lX : List X) (lA : List A) (f : A → X → X)
+/-- "The counts are nondecreasing by monotonicity." -/
+theorem cap_step_mono : ∀ t (y : X), cap lX lA f t y ≤ cap lX lA f (t + 1) y
+  | 0, y => by simp only [cap]; exact Nat.le_max_left _ _
+  | t + 1, y => by
+    have hm : ∀ a, predSum lX f (cap lX lA f t) a y ≤ predSum lX f (cap lX lA f (t + 1)) a y :=
+      fun a => sum_le_sum _ _ (fun x => cap_step_mono t x) _
+    have := foldr_max_mono _ _ hm lA
+    show max 1 _ ≤ max 1 _
+    omega
+theorem cap_mono_le (s t : Nat) (hst : s ≤ t) (y : X) : cap lX lA f s y ≤ cap lX lA f t y := by
+  induction t with
+  | zero => have : s = 0 := by omega
+            subst this; exact Nat.le_refl _
+  | succ t ih =>
+    by_cases h : s = t + 1
+    · subst h; exact Nat.le_refl _
+    · exact Nat.le_trans (ih (by omega)) (cap_step_mono lX lA f t y)
+theorem pred_le_cap (a : A) (ha : a ∈ lA) (t : Nat) (y : X) :
+    predSum lX f (cap lX lA f t) a y ≤ cap lX lA f (t + 1) y := by
+  have := foldr_max_ge (fun b => predSum lX f (cap lX lA f t) b y) a lA ha
+  show _ ≤ max 1 _
+  simp only at this
+  omega
+/-- For a predicate that stays true once true, the number of failures below T is the first success. -/
+theorem count_fail_iff (P : Nat → Prop) (hP : ∀ s t, s ≤ t → P s → P t) (T : Nat) :
+    ∀ t, t < T → (P t ↔ ((List.range T).filter (fun s => !decide (P s))).length ≤ t) := by
+  intro t ht
+  constructor
+  · intro hpt
+    rw [show t = (List.range t).length from (List.length_range t).symm]
+    apply nodup_length_le _ (List.range t) ((List.nodup_range T).sublist (List.filter_sublist _))
+    intro s hs
+    have hs2 := (List.mem_filter.mp hs).2
+    simp only [Bool.not_eq_true', decide_eq_false_iff_not] at hs2
+    rw [List.mem_range]
+    exact Classical.byContradiction fun hn => hs2 (hP t s (by omega) hpt)
+  · intro hc
+    apply Classical.byContradiction
+    intro hnp
+    have := nodup_length_le (List.range (t + 1)) ((List.range T).filter (fun s => !decide (P s))) (List.nodup_range _)
+      (fun s hs => by
+        rw [List.mem_range] at hs
+        exact List.mem_filter.mpr ⟨List.mem_range.mpr (by omega), by
+          simp only [Bool.not_eq_true', decide_eq_false_iff_not]; exact fun hps => hnp (hP s t (by omega) hps)⟩)
+    simp only [List.length_range] at this
+    omega
+theorem filter_range_lt (n : Nat) : ∀ m : Nat, ((List.range m).filter (fun k => decide (k < n))).length = min m n
+  | 0 => by simp
+  | m + 1 => by
+    rw [List.range_succ, List.filter_append, List.length_append, filter_range_lt n m]
+    by_cases h : m < n
+    · rw [List.filter_cons_of_pos (by simp [h])]; simp only [List.filter_nil, List.length_cons, List.length_nil]; omega
+    · rw [List.filter_cons_of_neg (by simp [h])]; simp only [List.filter_nil, List.length_nil]; omega
+theorem length_filter_catMap {I E : Type} (g : I → List E) (p : E → Bool) : ∀ l : List I,
+    ((catMap g l).filter p).length = (l.map (fun x => ((g x).filter p).length)).sum
+  | [] => rfl
+  | x :: l => by
+    simp only [catMap, List.filter_append, List.length_append, List.map, List.sum_cons, length_filter_catMap g p l]
+/-- The predecessor slots of target y under command a, block by block. -/
+noncomputable def srcList (T : Nat) (a : A) (y : X) : List (X × Nat) :=
+  catMap (fun x => (List.range (cap lX lA f (T - 1) x)).map (fun k => (x, k))) (lX.filter (fun x => decide (f a x = y)))
+/-- The horizon of a slot: the number of steps below T at which it is not yet needed. -/
+noncomputable def hor (T : Nat) (e : X × Nat) : Nat :=
+  ((List.range T).filter (fun s => !decide (e.2 < cap lX lA f s e.1))).length
+theorem mem_srcList (T : Nat) (a : A) (y : X) (e : X × Nat) :
+    e ∈ srcList lX lA f T a y ↔ e.1 ∈ lX ∧ f a e.1 = y ∧ e.2 < cap lX lA f (T - 1) e.1 := by
+  unfold srcList
+  rw [mem_catMap]
+  constructor
+  · intro ⟨x, hx, he⟩
+    obtain ⟨k, hk, rfl⟩ := List.mem_map.mp he
+    have := List.mem_filter.mp hx
+    exact ⟨this.1, by simpa using this.2, List.mem_range.mp hk⟩
+  · intro ⟨h1, h2, h3⟩
+    exact ⟨e.1, List.mem_filter.mpr ⟨h1, by simp [h2]⟩, List.mem_map.mpr ⟨e.2, List.mem_range.mpr h3, rfl⟩⟩
+theorem nodup_srcList (hX : lX.Nodup) (T : Nat) (a : A) (y : X) : (srcList lX lA f T a y).Nodup := by
+  unfold srcList
+  apply nodup_catMap _ _ (hX.sublist (List.filter_sublist lX))
+  · intro x _
+    exact nodup_map_on (fun k => (x, k)) _ (fun k _ k' _ e => by simpa using e) (List.nodup_range _)
+  · intro x _ x' _ hne q hq hq'
+    obtain ⟨k, _, rfl⟩ := List.mem_map.mp hq
+    obtain ⟨k', _, e⟩ := List.mem_map.mp hq'
+    exact hne (congrArg Prod.fst e).symm
+theorem hor_iff (T : Nat) (e : X × Nat) (t : Nat) (ht : t < T) :
+    e.2 < cap lX lA f t e.1 ↔ hor lX lA f T e ≤ t := by
+  have h := count_fail_iff (fun s => e.2 < cap lX lA f s e.1)
+    (fun s t' hst h => Nat.lt_of_lt_of_le h (cap_mono_le lX lA f s t' hst e.1)) T t ht
+  unfold hor
+  have e2 : (List.range T).filter (fun s => !decide (e.2 < cap lX lA f s e.1)) =
+      (List.range T).filter (fun s => !@decide (e.2 < cap lX lA f s e.1) (Classical.propDecidable _)) :=
+    List.filter_congr (fun s _ => by congr 1; exact decide_eq_decide.mpr Iff.rfl)
+  rw [e2]; exact h
+/-- The slots of y's predecessors needed by step t number exactly Σ_{x : f a x = y} c_t(x). -/
+theorem count_needed (T : Nat) (a : A) (y : X) (t : Nat) (ht : t < T) :
+    ((srcList lX lA f T a y).filter (fun e => decide (hor lX lA f T e ≤ t))).length =
+      predSum lX f (cap lX lA f t) a y := by
+  unfold srcList predSum
+  rw [length_filter_catMap]
+  congr 1
+  apply List.map_congr_left
+  intro x _
+  rw [List.filter_map, List.length_map]
+  have : (List.range (cap lX lA f (T - 1) x)).filter ((fun e => decide (hor lX lA f T e ≤ t)) ∘ fun k => (x, k)) =
+      (List.range (cap lX lA f (T - 1) x)).filter (fun k => decide (k < cap lX lA f t x)) := by
+    apply List.filter_congr
+    intro k _
+    simp only [Function.comp]
+    exact decide_eq_decide.mpr (hor_iff lX lA f T (x, k) t ht).symm
+  rw [this, filter_range_lt]
+  have := cap_mono_le lX lA f t (T - 1) (by omega) x
+  omega
+theorem nodup_filterMap_inj {E F : Type} (g : E → Option F) (hg : ∀ a a' b, g a = some b → g a' = some b → a = a') :
+    ∀ l : List E, l.Nodup → (l.filterMap g).Nodup
+  | [], _ => List.nodup_nil
+  | a :: l, hn => by
+    rw [List.nodup_cons] at hn
+    have ih := nodup_filterMap_inj g hg l hn.2
+    cases ha : g a with
+    | none => rw [List.filterMap_cons_none ha]; exact ih
+    | some b =>
+      rw [List.filterMap_cons_some ha, List.nodup_cons]
+      refine ⟨fun hb => ?_, ih⟩
+      obtain ⟨a', ha', e⟩ := List.mem_filterMap.mp hb
+      exact hn.1 (hg a' a b e ha ▸ ha')
+theorem length_filterMap_all {E F : Type} (g : E → Option F) : ∀ l : List E, (∀ a ∈ l, (g a).isSome) →
+    (l.filterMap g).length = l.length
+  | [], _ => rfl
+  | a :: l, h => by
+    have ih := length_filterMap_all g l (fun x hx => h x (List.mem_cons_of_mem a hx))
+    have ha := h a (List.mem_cons_self a l)
+    cases e : g a with
+    | none => rw [e] at ha; cases ha
+    | some b => rw [List.filterMap_cons_some e]; simp only [List.length_cons, ih]
+/-- The construction's states: one slot (y, k) for each k below c_T(y). -/
+def Slot (T : Nat) := {p : X × Nat // p.2 < cap lX lA f T p.1}
+noncomputable def slotPairs (T : Nat) : List (X × Nat) :=
+  catMap (fun y => (List.range (cap lX lA f T y)).map (fun k => (y, k))) lX
+noncomputable def toSlot (T : Nat) (p : X × Nat) : Option (Slot lX lA f T) :=
+  if h : p.2 < cap lX lA f T p.1 then some ⟨p, h⟩ else none
+noncomputable def slotList (T : Nat) : List (Slot lX lA f T) := (slotPairs lX lA f T).filterMap (toSlot lX lA f T)
+def isSource (T : Nat) (q : Slot lX lA f T) : Prop := 1 ≤ T ∧ q.1.2 < cap lX lA f (T - 1) q.1.1
+theorem sigma_bound (hcov : ∀ x, x ∈ lX) (hA : ∀ a, a ∈ lA) (T : Nat) (a : A) (q : Slot lX lA f T) (s : Nat)
+    (hs : s < T) (hq : q.1.2 < cap lX lA f s q.1.1) :
+    horNum (srcList lX lA f T a (f a q.1.1)) (hor lX lA f T) q.1 < cap lX lA f (s + 1) (f a q.1.1) := by
+  have hqT : q.1.2 < cap lX lA f (T - 1) q.1.1 := Nat.lt_of_lt_of_le hq (cap_mono_le lX lA f s (T - 1) (by omega) _)
+  have hm : q.1 ∈ srcList lX lA f T a (f a q.1.1) := (mem_srcList lX lA f T a _ q.1).mpr ⟨hcov _, rfl, hqT⟩
+  have hh : hor lX lA f T q.1 ≤ s := (hor_iff lX lA f T q.1 s hs).mp hq
+  have h1 := horNum_lt _ (hor lX lA f T) q.1 hm s hh
+  rw [count_needed lX lA f T a (f a q.1.1) s hs] at h1
+  exact Nat.lt_of_lt_of_le h1 (pred_le_cap lX lA f a (hA a) s _)
+noncomputable def sigma (hcov : ∀ x, x ∈ lX) (hA : ∀ a, a ∈ lA) (T : Nat) (a : A) (q : Slot lX lA f T) : Slot lX lA f T :=
+  if hD : isSource lX lA f T q then
+    ⟨(f a q.1.1, horNum (srcList lX lA f T a (f a q.1.1)) (hor lX lA f T) q.1), by
+      have := sigma_bound lX lA f hcov hA T a q (T - 1) (by have := hD.1; omega) hD.2
+      rwa [show T - 1 + 1 = T by have := hD.1; omega] at this⟩
+  else q
+theorem sigma_inj (hcov : ∀ x, x ∈ lX) (hA : ∀ a, a ∈ lA) (T : Nat) (a : A)
+    (q q' : Slot lX lA f T) (hq : isSource lX lA f T q) (hq' : isSource lX lA f T q')
+    (e : sigma lX lA f hcov hA T a q = sigma lX lA f hcov hA T a q') : q = q' := by
+  unfold sigma at e
+  rw [dif_pos hq, dif_pos hq'] at e
+  have e1 := congrArg (fun z : Slot lX lA f T => z.1.1) e
+  have e2 := congrArg (fun z : Slot lX lA f T => z.1.2) e
+  simp only at e1 e2
+  rw [← e1] at e2
+  apply Subtype.ext
+  exact horNum_inj _ _ q.1 q'.1 ((mem_srcList lX lA f T a _ q.1).mpr ⟨hcov _, rfl, hq.2⟩)
+    ((mem_srcList lX lA f T a _ q'.1).mpr ⟨hcov _, e1.symm, hq'.2⟩) e2
+/-- The Reversible Capacity Theorem, construction: Σ_y c_T(y) states suffice. There is a machine with exactly that
+    many states, one injective map per command, a readout and clean preparations, correct for every word of length at
+    most T from every clean start. -/
+theorem capacity_attained (hX : lX.Nodup) (hcov : ∀ x, x ∈ lX) (hA : ∀ a, a ∈ lA) (T : Nat) :
+    ∃ (Q : Type) (lQ : List Q) (ρ : Q → X) (prep : X → Q) (π : A → Q → Q),
+      lQ.Nodup ∧ (∀ q, q ∈ lQ) ∧ lQ.length = (lX.map (cap lX lA f T)).sum ∧
+      (∀ a q q', π a q = π a q' → q = q') ∧ (∀ x, ρ (prep x) = x) ∧
+      (∀ (w : List A) (x : X), w.length ≤ T → ρ (runQ π w (prep x)) = runX f w x) := by
+  have hpairs : (slotPairs lX lA f T).Nodup := by
+    unfold slotPairs
+    apply nodup_catMap _ _ hX
+    · intro y _; exact nodup_map_on (fun k => (y, k)) _ (fun k _ k' _ e => by simpa using e) (List.nodup_range _)
+    · intro y _ y' _ hne q hq hq'
+      obtain ⟨k, _, rfl⟩ := List.mem_map.mp hq
+      obtain ⟨k', _, e⟩ := List.mem_map.mp hq'
+      exact hne (congrArg Prod.fst e).symm
+  have hn : (slotList lX lA f T).Nodup := by
+    unfold slotList
+    apply nodup_filterMap_inj _ _ _ hpairs
+    intro p p' b h1 h2
+    unfold toSlot at h1 h2
+    split at h1 <;> split at h2 <;> simp_all
+    rw [← h1] at h2; exact (congrArg Subtype.val h2).symm
+  have hall : ∀ q, q ∈ slotList lX lA f T := by
+    intro q
+    unfold slotList
+    rw [List.mem_filterMap]
+    refine ⟨q.1, ?_, by unfold toSlot; rw [dif_pos q.2]; rfl⟩
+    unfold slotPairs
+    rw [mem_catMap]
+    exact ⟨q.1.1, hcov _, List.mem_map.mpr ⟨q.1.2, List.mem_range.mpr q.2, rfl⟩⟩
+  have hlen : (slotList lX lA f T).length = (lX.map (cap lX lA f T)).sum := by
+    unfold slotList
+    rw [length_filterMap_all]
+    · unfold slotPairs; rw [length_catMap]
+      congr 1; apply List.map_congr_left; intro y _; simp
+    · intro p hp
+      unfold slotPairs at hp
+      obtain ⟨y, _, hpy⟩ := (mem_catMap _ p lX).mp hp
+      obtain ⟨k, hk, rfl⟩ := List.mem_map.mp hpy
+      unfold toSlot; rw [dif_pos (List.mem_range.mp hk)]; rfl
+  have hext : ∀ a, ∃ π : Slot lX lA f T → Slot lX lA f T, (∀ q q', π q = π q' → q = q') ∧
+      ∀ q, isSource lX lA f T q → π q = sigma lX lA f hcov hA T a q :=
+    fun a => extend_injection _ hn hall (isSource lX lA f T) (sigma lX lA f hcov hA T a)
+      (fun q q' hq hq' e => sigma_inj lX lA f hcov hA T a q q' hq hq' e)
+  let π : A → Slot lX lA f T → Slot lX lA f T := fun a => Classical.choose (hext a)
+  have hπ : ∀ a, (∀ q q', π a q = π a q' → q = q') ∧ ∀ q, isSource lX lA f T q → π a q = sigma lX lA f hcov hA T a q :=
+    fun a => Classical.choose_spec (hext a)
+  let prep : X → Slot lX lA f T := fun x => ⟨(x, 0), Nat.lt_of_lt_of_le Nat.zero_lt_one (cap_pos lX lA f T x)⟩
+  have run_inv : ∀ (w : List A) (q : Slot lX lA f T) (s : Nat), q.1.2 < cap lX lA f s q.1.1 → s + w.length ≤ T →
+      (runQ π w q).1.1 = runX f w q.1.1 ∧ (runQ π w q).1.2 < cap lX lA f (s + w.length) (runX f w q.1.1) := by
+    intro w
+    induction w with
+    | nil => intro q s hq _; exact ⟨rfl, by simpa using hq⟩
+    | cons a w ih =>
+      intro q s hq hs
+      simp only [List.length_cons] at hs
+      have hsT : s < T := by omega
+      have hD : isSource lX lA f T q :=
+        ⟨by omega, Nat.lt_of_lt_of_le hq (cap_mono_le lX lA f s (T - 1) (by omega) _)⟩
+      have hpa := (hπ a).2 q hD
+      have h1 : (π a q).1.1 = f a q.1.1 := by rw [hpa]; unfold sigma; rw [dif_pos hD]
+      have h2 : (π a q).1.2 < cap lX lA f (s + 1) (f a q.1.1) := by
+        rw [hpa]; unfold sigma; rw [dif_pos hD]
+        exact sigma_bound lX lA f hcov hA T a q s hsT hq
+      have := ih (π a q) (s + 1) (by rw [h1]; exact h2) (by omega)
+      rw [h1] at this
+      show (runQ π w (π a q)).1.1 = runX f w (f a q.1.1) ∧
+        (runQ π w (π a q)).1.2 < cap lX lA f (s + (w.length + 1)) (runX f w (f a q.1.1))
+      rw [show s + (w.length + 1) = s + 1 + w.length by omega]
+      exact this
+  refine ⟨Slot lX lA f T, slotList lX lA f T, fun q => q.1.1, prep, π, hn, hall, hlen,
+    fun a => (hπ a).1, fun x => rfl, fun w x hw => ?_⟩
+  have := run_inv w (prep x) 0 (by show 0 < cap lX lA f 0 x; exact Nat.lt_of_lt_of_le Nat.zero_lt_one (cap_pos lX lA f 0 x))
+    (by omega)
+  exact this.1
+/-- The Reversible Capacity Theorem, both halves: "The exact minimum total number of machine states is
+    N_T = Σ_y c_T(y)". Every machine correct up to T has at least that many states, and one has exactly that many. -/
+theorem capacity_exact (hX : lX.Nodup) (hcov : ∀ x, x ∈ lX) (hA : ∀ a, a ∈ lA) (T : Nat) :
+    (∀ (Q : Type) (lQ : List Q) (ρ : Q → X) (prep : X → Q) (π : A → Q → Q), (∀ q, q ∈ lQ) →
+      (∀ a q q', π a q = π a q' → q = q') → (∀ x, ρ (prep x) = x) →
+      (∀ (w : List A) (x : X), w.length ≤ T → ρ (runQ π w (prep x)) = runX f w x) →
+      (lX.map (cap lX lA f T)).sum ≤ lQ.length) ∧
+    (∃ (Q : Type) (lQ : List Q) (ρ : Q → X) (prep : X → Q) (π : A → Q → Q),
+      lQ.Nodup ∧ (∀ q, q ∈ lQ) ∧ lQ.length = (lX.map (cap lX lA f T)).sum ∧
+      (∀ a q q', π a q = π a q' → q = q') ∧ (∀ x, ρ (prep x) = x) ∧
+      (∀ (w : List A) (x : X), w.length ≤ T → ρ (runQ π w (prep x)) = runX f w x)) :=
+  ⟨fun _ lQ ρ prep π hQ hπ hprep correct => capacity_lower_bound lX lA f ρ prep π hX lQ hQ T hπ hprep correct,
+   capacity_attained lX lA f hX hcov hA T⟩
+/-- The Repeated Erasure Theorem as an exact minimum: with a single command a, the least machine correct up to T has
+    exactly n + r·T states, where r is the number of labels outside the image of a ("N_T = n + rT"). -/
+theorem repeated_erasure_exact (a : A) (hA : ∀ b, b ∈ [a]) (hX : lX.Nodup) (hcov : ∀ x, x ∈ lX) (T : Nat) :
+    (∀ (Q : Type) (lQ : List Q) (ρ : Q → X) (prep : X → Q) (π : A → Q → Q), (∀ q, q ∈ lQ) →
+      (∀ b q q', π b q = π b q' → q = q') → (∀ x, ρ (prep x) = x) →
+      (∀ (w : List A) (x : X), w.length ≤ T → ρ (runQ π w (prep x)) = runX f w x) →
+      lX.length + (lX.filter (fun y => decide (¬ ∃ x, f a x = y))).length * T ≤ lQ.length) ∧
+    (∃ (Q : Type) (lQ : List Q) (ρ : Q → X) (prep : X → Q) (π : A → Q → Q),
+      lQ.Nodup ∧ (∀ q, q ∈ lQ) ∧ lQ.length = lX.length + (lX.filter (fun y => decide (¬ ∃ x, f a x = y))).length * T ∧
+      (∀ b q q', π b q = π b q' → q = q') ∧ (∀ x, ρ (prep x) = x) ∧
+      (∀ (w : List A) (x : X), w.length ≤ T → ρ (runQ π w (prep x)) = runX f w x)) := by
+  have e := repeated_erasure lX f a hX hcov T
+  have h := capacity_exact lX [a] f hX hcov hA T
+  rw [e] at h
+  exact h
+end CapacityConstruction
+
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -2574,6 +3042,17 @@ end ObeliskChain
 #print axioms ObeliskChain.cap_mono_menu
 #print axioms ObeliskChain.noninjective_misses
 #print axioms ObeliskChain.no_finite_machine_forever
+#print axioms ObeliskChain.horNum_lt
+#print axioms ObeliskChain.horNum_inj
+#print axioms ObeliskChain.extend_injection
+#print axioms ObeliskChain.cap_step_mono
+#print axioms ObeliskChain.count_fail_iff
+#print axioms ObeliskChain.count_needed
+#print axioms ObeliskChain.sigma_bound
+#print axioms ObeliskChain.sigma_inj
+#print axioms ObeliskChain.capacity_attained
+#print axioms ObeliskChain.capacity_exact
+#print axioms ObeliskChain.repeated_erasure_exact
 #print axioms ObeliskChain.Comparison.compose_gates
 #print axioms ObeliskChain.Comparison.gates_commute_iff
 #print axioms ObeliskChain.Comparison.witness_exists

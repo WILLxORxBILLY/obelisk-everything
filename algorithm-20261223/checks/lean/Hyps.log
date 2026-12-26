@@ -69,8 +69,12 @@ bounded_futures :: ∀ (s : S), s ∈ l ;; ObeliskChain.Eqk δ out (l.length - 1
 bounded_futures_words :: ∀ (s : S), s ∈ l ;; ∀ (w : List A), w.length ≤ l.length - 1 → out (ObeliskChain.runW δ s w) = out (ObeliskChain.runW δ t w)
 cancel_complete :: l.Nodup
 cancel_pair :: l.Nodup ;; i ∈ l ;; j ∈ l
+cap_mono_le :: s ≤ t
 cap_mono_menu :: a ∈ lA
 cap_pos :: 
+cap_step_mono :: 
+capacity_attained :: lX.Nodup ;; ∀ (x : X), x ∈ lX ;; ∀ (a : A), a ∈ lA
+capacity_exact :: lX.Nodup ;; ∀ (x : X), x ∈ lX ;; ∀ (a : A), a ∈ lA
 capacity_lists :: lX.Nodup ;; ∀ (a : A) (q q' : Q), π a q = π a q' → q = q' ;; ∀ (x : X), ρ (prep x) = x ;; ∀ (w : List A) (x : X), w.length ≤ T → ρ (ObeliskChain.runQ π w (prep x)) = ObeliskChain.runX f w x ;; t ≤ T
 capacity_lower_bound :: lX.Nodup ;; ∀ (q : Q), q ∈ lQ ;; ∀ (a : A) (q q' : Q), π a q = π a q' → q = q' ;; ∀ (x : X), ρ (prep x) = x ;; ∀ (w : List A) (x : X), w.length ≤ T → ρ (ObeliskChain.runQ π w (prep x)) = ObeliskChain.runX f w x
 cf_complete :: 
@@ -88,6 +92,8 @@ conflicting_changes ::
 conservation :: ∀ (p : P) (r : Rq), inv r (act p r) = p ;; ObeliskChain.run π ans act n h p = ObeliskChain.run π ans act n h q
 convex_is_difference :: ∀ (x : P), le x x ;; ∀ (x y z : P), le x y → le y z → le x z ;; ObeliskChain.Convex le C
 cotransitivity :: ∃ R, ObeliskChain.Fits obs R
+count_fail_iff :: ∀ (s t : Nat), s ≤ t → P s → P t ;; t < T
+count_needed :: t < T
 coupled_margin :: l.Nodup ;; ∀ (x : I), x ∈ l
 covers_iff_no_free_fibre :: 
 cycle_parity :: ∀ (a b : V), adj a b → adj b a ;; ∀ (a b : V), δ a b = δ b a ;; ∀ (v : V), Nonempty (ObeliskChain.Walk adj root v)
@@ -108,39 +114,61 @@ eqk_trans :: ObeliskChain.Eqk δ out k s t ;; ObeliskChain.Eqk δ out k t u
 eqk_words :: 
 ext_restrict :: 
 ext_zero :: 
+extend_injection :: lQ.Nodup ;; ∀ (q : Q), q ∈ lQ ;; ∀ (q q' : Q), D q → D q' → σ q = σ q' → q = q'
+filter_compl_len :: 
+filter_len_mono :: ∀ (e : E), p e = true → q e = true
 filter_length_lt_of_sub :: ∀ (x : I), g' x = true → g x = true ;; g v0 = true ;; g' v0 = false ;; v0 ∈ m
+filter_range_lt :: 
+filter_split :: 
 fold_inv :: 
 foldr_map_xs :: 
 foldr_max_ge :: a ∈ l
+foldr_max_mono :: ∀ (a : A), G a ≤ G' a
 four_name_raw :: ∀ (a b : U), D a b = D b a ;; ∀ (a : U), D a a = false ;; l.Nodup ;; ∀ (x : U), x ∈ l ;; D d p = true
 four_profiles :: ∀ (a b : U), D a b = D b a ;; ∀ (a : U), D a a = false ;; D a b = true
 fredholm :: l.Nodup
 fredholm_exclusive :: ObeliskChain.InSpan l cs b ;; ∀ (c : I → Bool), c ∈ cs → ObeliskChain.dot l h c = false
+getD_inj :: l.Nodup ;; i < l.length ;; j < l.length ;; l.getD i d = l.getD j d
+getD_irrel :: i < l.length
+getD_mem :: i < l.length
+getD_pos :: q ∈ l
 hd_midpoint :: ys.length = xs.length ;; ObeliskChain.hd xs ys ≤ i + j
 hd_symm :: 
 hd_triangle :: ys.length = xs.length ;; zs.length = xs.length
+horNum_inj :: e ∈ L ;; e' ∈ L ;; ObeliskChain.horNum L h e = ObeliskChain.horNum L h e'
+horNum_lt :: e ∈ L ;; h e ≤ t
+hor_iff :: t < T
 ideal_difference_convex :: ∀ (x y z : P), le x y → le y z → le x z ;; ObeliskChain.Ideal le A ;; ObeliskChain.Ideal le B
 inspan_of_combination :: ∀ (i : I), i ∈ l → b i = ObeliskChain.xs ws fun w => r w && col w i
 joint_outcomes_coarsest :: 
 le_sum_of_mem' :: x ∈ l
 legal_const_on_forced :: ObeliskChain.Legal S R Q L ;; ObeliskChain.Forced S R Q x y
 length_catMap :: 
+length_filterMap_all :: ∀ (a : E), a ∈ l → (g a).isSome = true
+length_filter_catMap :: 
 lex_least_is_0_3 :: 
 margin_fredholm :: l.Nodup ;; ∀ (x : I), x ∈ l
 max_candidates :: ∃ L, P L ∧ 1 ≤ L.length ;; ∀ (a : A), ∃ L, P L ∧ G a ≤ L.length
 mem_catMap :: 
+mem_srcList :: 
 no_finite_machine_forever :: lX.Nodup ;; ∀ (x : X), x ∈ lX ;; a ∈ lA ;; x1 ≠ x2 ;; f a x1 = f a x2 ;; ∀ (q : Q), q ∈ lQ ;; ∀ (b : A) (q q' : Q), π b q = π b q' → q = q' ;; ∀ (x : X), ρ (prep x) = x
 no_square_on_two :: x ≠ y ;; o x = o y
 nodup_append_of :: l1.Nodup ;; l2.Nodup ;; ∀ (q : Q), q ∈ l1 → ¬q ∈ l2
 nodup_catMap :: l.Nodup ;; ∀ (x : I), x ∈ l → (g x).Nodup ;; ∀ (x : I), x ∈ l → ∀ (y : I), y ∈ l → x ≠ y → ∀ (q : Q), q ∈ g x → ¬q ∈ g y
+nodup_filterMap_inj :: ∀ (a a' : E) (b : F), g a = some b → g a' = some b → a = a' ;; l.Nodup
 nodup_length_le :: L.Nodup ;; ∀ (q : Q), q ∈ L → q ∈ lQ
 nodup_map_inj :: ∀ (q q' : Q), g q = g q' → q = q' ;; l.Nodup
+nodup_map_on :: ∀ (q : E), q ∈ l → ∀ (q' : E), q' ∈ l → g q = g q' → q = q' ;; l.Nodup
 nodup_single :: 
+nodup_srcList :: lX.Nodup
 noninjective_misses :: lX.Nodup ;; ∀ (x : X), x ∈ lX ;; x1 ≠ x2 ;; g x1 = g x2
 only_the_diagonals :: ∀ (x y : Bool), D x y = D (!x) !y
 parity_forced :: ∀ (a b : V), adj a b → δ a b = (r a ^^ r b)
 parity_freedom :: ∀ (a b : V), adj a b → δ a b = (r a ^^ r b) ;; ∀ (a b : V), adj a b → δ a b = (r' a ^^ r' b)
 perp_perp_iff_covers :: 
+pos_inj :: q ∈ l ;; q' ∈ l ;; ObeliskChain.pos l q = ObeliskChain.pos l q'
+pos_lt :: q ∈ l
+pred_le_cap :: a ∈ lA
 profile_even_rank :: ∀ (a b : U), D a b = D b a ;; ∀ (a : U), D a a = false ;; l.Nodup ;; ∀ (x : U), x ∈ l
 profile_separating :: ∀ (a b : U), D a b = D b a ;; ∀ (a : U), D a a = false ;; l.Nodup ;; ∀ (x : U), x ∈ l ;; ∀ (w : ObeliskChain.PV l D), (ObeliskChain.profileComparison l D hs h0).B w v = false
 profile_span :: ∀ (a b : U), D a b = D b a ;; ∀ (a : U), D a a = false ;; l.Nodup ;; ∀ (x : U), x ∈ l
@@ -155,10 +183,13 @@ release_theorem ::
 repair_alphabet :: 
 repair_criterion :: 
 repeated_erasure :: lX.Nodup ;; ∀ (x : X), x ∈ lX
+repeated_erasure_exact :: ∀ (b : A), b ∈ [a] ;; lX.Nodup ;; ∀ (x : X), x ∈ lX
 reversible_quotient_iff :: 
 run_prefix :: 
 same_futures_step :: ObeliskChain.future step out s = ObeliskChain.future step out s'
 shared_sign :: ∀ (v : V₁), (∀ (s : V₁), C₁.B s v = false) → v = C₁.zero ;; ∀ (v : V₂), (∀ (s : V₂), C₂.B s v = false) → v = C₂.zero ;; d₁ ≠ C₁.zero ;; d₂ ≠ C₂.zero
+sigma_bound :: ∀ (x : X), x ∈ lX ;; ∀ (a : A), a ∈ lA ;; s < T ;; q.val.snd < ObeliskChain.cap lX lA f s q.val.fst
+sigma_inj :: ∀ (x : X), x ∈ lX ;; ∀ (a : A), a ∈ lA ;; ObeliskChain.isSource lX lA f T q ;; ObeliskChain.isSource lX lA f T q' ;; ObeliskChain.sigma lX lA f hcov hA T a q = ObeliskChain.sigma lX lA f hcov hA T a q'
 single_pairing :: ∀ (a b : U), D a b = D b a ;; ∀ (a : U), D a a = false ;; l.Nodup ;; ∀ (x : U), x ∈ l
 single_val :: l.Nodup ;; ∀ (x : U), x ∈ l
 sufficient_record_refines_future :: ∀ (s s' : S), r s = r s' → out s = out s' ;; ∀ (s s' : S) (i : I), r s = r s' → r (step s i) = r (step s' i) ;; r s = r s'
