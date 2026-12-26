@@ -40,4 +40,4 @@ Setup downloads Lean, Mathlib's prebuilt cache (about 5 GB) and Rust crates. It 
 
 ## Related work
 
-`related/` holds reports from nested research sessions, saved verbatim. Each report says what it checked and what is its own reading. `TUROK.md` covers Neil Turok's work; its exact match 2.1 is proved in `checks/TurokBridge.lean`. A report on Matthew Pusey's work is in progress.
+`related/` holds reports from nested research sessions, saved verbatim. Each report says what it checked and what is its own reading. `TUROK.md` covers Neil Turok's work; its exact match 2.1 is proved in `checks/TurokBridge.lean`. `PUSEY.md` covers Matthew Pusey's work. Its main finding is that B without the sign is Spekkens' classical toy theory, and the sign law gives the Mermin–Peres square, which is proved in `checks/SignSquare.lean`.

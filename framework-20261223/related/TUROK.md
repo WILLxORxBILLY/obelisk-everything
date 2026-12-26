@@ -2,6 +2,15 @@
 
 Agent-written, 2026-12-26, for Billy, by a nested research session (Opus 5.6, high effort) that the framework session started at Billy's request. It was saved here verbatim from the report that session sent back. Its checks are small scripts, not Lean. It did not rebuild Obelisk's Lean files, and nobody has rechecked its citations.
 
+**Corrections sent later by the same session (Dec 26), not yet rechecked here.** A deeper pass by that session withdrew five points of this report:
+1. "Obelisk's B cannot see negative norm" (§2.3) is wrong. Once a ghost parity κ is chosen, Prob(A) = 2ⁿ Σ_w (−1)^{B(w,κ)} |A_w|², so B is the sign in the Bateman–Turok probability rule (arXiv:2607.00096). That session reports Lean for one cell and a numeric check for one to three cells.
+2. "The form of the interaction picks the ghost parity" (§2.3) is wrong. The action allows a whole family, and its members combine by Obelisk's crossing rule 2x − y (Lean, per that session).
+3. "Obelisk's two exchanges have no such difference between them" (§2.1) is wrong. `FourStates.lean` shows only one of them respects fusion. On Turok's side, only the mirror keeps the action; the bang–future swap keeps only the equation.
+4. The firing-gap framing (§2.4, §2.9) is out of date. Billy's decisions of Dec 24–26, recorded on branches `claude/modest-ramanujan-xt1cwm` and `claude/charming-lamport-jwhw0a`, lead to "every positive comparison is performed" (see `CHAIN.md`, step 50).
+5. arXiv:2201.07279 is published: Phys. Lett. B 849, 138443 (2024).
+
+That deeper report and its 15-theorem Lean file went to Billy in that session. They are not saved here.
+
 **How to read the labels.**
 - **[source]**: a paper or an Obelisk file says it.
 - **[checked]**: I computed it myself in this session with a small script (sympy, mpmath or numpy). It is not a Lean proof.

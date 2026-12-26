@@ -93,6 +93,14 @@ Agent-written, 2026-12-24. This is the short form of the chain in `FRAMEWORK.md`
     - A returning history mark still needs a pulse.
 50. **Verdict: the firing gap is a genuine primitive.** Every selecting candidate adds a datum B lacks, and the three that select disagree (C17).
 
+**Update, Dec 26: Billy's decisions close the gap, given their premises.** Two other sessions on this repository (branches `claude/modest-ramanujan-xt1cwm` and `claude/charming-lamport-jwhw0a`) record four decisions by Billy, Dec 24–26. Their summary is in `deep-pass-20261222/STATE.md` on the first branch:
+1. F2 is read as witnessed: at least one comparison with outcome 1 was actually performed (a step has happened).
+2. Reading I: a performed trace is a new item, compared through its profile.
+3. No priority in the bare frame (P2).
+4. Selection reads the present state only (P1): "Present state only".
+
+From these, those sessions derive that the only law meeting decision 1 performs every positive comparison, and that no step is the last. They report Lean proofs (`no_last_step`, the grammar step, no priority) on `charming-lamport`. I have read their summary but have not rerun their proofs. So steps 45–50 still stand as stated. What changed is their status: the datum that steps 48–50 show B lacks is now supplied by Billy's decisions 1–4, as a stated choice, not by any one of the record's candidate laws. The firing rule that follows is "every positive comparison fires". It is not one of the candidates in step 49.
+
 ---
 
 ## How the chain is rooted in `.obl`
@@ -149,12 +157,13 @@ The existing Analysis layer (v6 root, Mathlib v4.36.0, 259 files) also builds in
 
 - the first other pair;
 - the constant, where the comparison graph's parity fails (step 2);
-- whether anything fires: one global bit (step 45);
+- whether anything fires: one global bit (step 45). Billy's decision 1 sets it: a step has happened;
 - a record that breaks the symmetry, without which there is only a uniform mixture (step 46);
 - one orientation bit per crossing, which no record of profiles supplies (step 47);
-- the criterion that selects among allowed actions (step 11);
+- the criterion that selects among allowed actions (step 11). With Billy's decisions 3 and 4 (no priority; present state only), the other sessions derive that every positive comparison fires (see step 50);
 - the weights between the forced points (step 41);
 - the real completion (step 9);
+- the premise that turns labels into signed words (steps 8, 25–28). B alone does not force the sign. Spekkens' toy theory, in Pusey's 2011 notation, has the same labels, the same B and the same turns, and no sign (`related/PUSEY.md` §2.2). Obelisk's derivations get the sign from more than B: step 8 from comparing a reply with its own input, and `arbitrary_lifts_anticommute` from linear two-dimensional directions. With the sign, no fixed answer table exists for two cells (the Mermin–Peres square, `checks/SignSquare.lean`);
 - for physics: a complex scalar, the trace rule, a generator with a time, and a shared sign reference (step 28).
 
 Everything else is forced.
