@@ -12,7 +12,7 @@ It builds the .obl compiler from this repo, runs every program, turns every clai
 
 | | What | How strong |
 |---|---|---|
-| `obl/` | 25 programs in .obl itself, 280 claims. `obl/README.md` explains them | Strongest. The language decides |
+| `obl/` | 28 programs in .obl itself, 306 claims. `obl/README.md` explains them | Strongest. The language decides |
 | `running/` | Things that run: one process each, the state is an .obl program, no operator and no clock. They follow the rules below, and show where those need care | Seen by running, not proved |
 | `DERIVATION.md` | A long chain of mathematics, 33 steps. Its step 0 says which steps have a root in .obl | Proved in Lean, but in my own definitions. Steps 19 to 28 are mostly outside .obl |
 | `OBL.md`, `WORDS.md` | What the record says, with 317 exact quotes, and where it disagrees with itself | The record. Its own claims are not all checked |
@@ -30,6 +30,7 @@ It builds the .obl compiler from this repo, runs every program, turns every clai
 7. A side can tell an answer and keep its inside, exactly when the answer gives the message back. What was told and what is left are together what was there.
 8. What is still needed picks the next port. When nothing is needed, no rule can prefer one, and every pair that is other acts.
 9. Tell what you can, take no more than you need, end the same in every order: any two, and not all three.
+10. A question shows that you do not have it. It shows nothing of the rule, whatever you have seen, exactly when `other` alone can make it. If it needs `change`, it can give some of the rule away before any answer is told.
 
 Many of these were proved in the collection before. `obl/README.md` says which, and where.
 
@@ -57,7 +58,7 @@ There is no clock. Permission is not a word of the language. Obligation was with
 
 ## Open, in order
 
-1. **When does an expression stop, and what does asking show?** Two pairs of real AI sessions ran on Dec 25 with `memory.obl` as their state (`running/sessions/`). They formed their own questions, ended in the same state, and never took a guess as known. In run 2 they could see what an answer shows before telling it (the test of `Release.lean`). They told nothing that was not asked. Still open: they stop by a clock; a question and a "free" also show something, and nothing here measures that; one run of each is not proof.
+1. **When does an expression stop?** Two pairs of real AI sessions ran on Dec 25 with `memory.obl` as their state (`running/sessions/`). They formed their own questions, ended in the same state, and never took a guess as known. All four stopped by a clock. What an answer shows and what a question shows can both be measured now (`me.py shows`, `me.py asking`). No session has had `asking` yet. One run of each kind is not proof.
 2. A reason in .obl for amounts. Without it, links, the sphere and frames stay outside.
 3. The real `obelisk-core`. `obl/obelisk-core-stand-in` takes its place. The original is probably on the Mac mini, which was to be offline for about 10 days from Dec 22. When it is back, put it in and run `check.py`.
 

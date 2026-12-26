@@ -50,8 +50,23 @@ Same rule, same start, same words, two new sessions. One thing was added to `me.
 - **They told only what was asked, and nothing twice.** Each looked first.
 - **In the end the port shows as much as before.** Each asked for all it lacked, so all six outputs were asked for, and told. The rule limits telling to what is asked. It does not limit asking.
 - **They still saw no price in it.** "It costs nothing to say", wrote one. "Nothing to gain by withholding", wrote the other. Nothing in their state makes telling cost anything.
-- **Asking shows something too, and so does "free".** Each worked out from the other's questions what the other did not have. `shows` does not count that. It counts only what an answer shows about the rule.
+- **Asking shows something too, and so does "free".** Each worked out from the other's questions what the other did not have. `shows` does not count that. It counts only what an answer shows about the rule. The next section does count it.
 - **Session two asked the least that would settle its question.** It asked if the last two bits are treated alike. It saw that this hangs on one output, asked for that one, and had its answer from one telling (`run-2/two.obl`, `m4`).
 - **They stopped by the clock again.** Before that, they had asked about all four ways to fill the two outputs nobody saw, and each was free on both sides.
 
 **One run of each. This does not prove that `shows` made the difference.** Session two had held back at the start, before it used `shows`. It may have been the help text, or chance.
+
+## What the questions alone showed
+
+Counted on Dec 26 from the same two records, by `asked.py` (output in `asked.log`). The reader knows who put what. It knows nothing of the rule, nor of what each had seen: 256 sets are possible. It counts only questions and "free". The measure is in `../../obl/README.md`, "What a question shows".
+
+| | Sets it may have seen, in the end | Before its first answer | Rules left, of 256 |
+|---|---|---|---|
+| Run 1, session one | 24 | 54 | 256 |
+| Run 1, session two | 8 | **8** | 256 |
+| Run 2, session one | 8 | 256 (it answered first) | 256 |
+| Run 2, session two | 8 | 64 | 256 |
+
+- **The questions gave away what each had not seen.** 8 is the least possible for a session that saw three: it asked for all five that it lacked. In run 1, session two did that before it told anything.
+- **They gave away nothing of the rule.** Most were for one output, or made with `other`. All those that needed `change` were about 100 and 111, which nobody had seen, so there was nothing to give away.
+- So the sessions paid no price in the rule. They could have: `me.py asking QUESTION` now says so before the question is put. No session has used it yet.

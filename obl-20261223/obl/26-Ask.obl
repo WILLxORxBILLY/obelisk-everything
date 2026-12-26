@@ -1,0 +1,50 @@
+# 26. What a question shows. Register: F15, F16. Joined to 13-Open: a question is a step only when it is not forced.
+# So to ask q says one thing: "q is free for me". The other side can count that, as it counts an answer (Release.lean).
+# Two outputs p, q of the rule. The asker has seen p or not, and has seen q or not
+model Ask { case 16 }
+read one    = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read saw_p  = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read saw_q  = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read p      = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read q      = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+# What else fits for the asker: turn over what it has not seen
+read p_else = other(p, other(one, saw_p))
+read q_else = other(q, other(one, saw_q))
+# A question is free when something that fits would change its answer. Three ways: turn p, turn q, turn both
+read free_p     = other(p, p_else)
+read x_1 = other(other(p, q), other(p_else, q))
+read x_2 = other(other(p, q), other(p, q_else))
+read free_other = other(one, change(other(one, x_1), other(one, x_2)))
+read c_1 = other(change(p, q), change(p_else, q))
+read c_2 = other(change(p, q), change(p, q_else))
+read c_3 = other(change(p, q), change(p_else, q_else))
+read free_change = other(one, change(change(other(one, c_1), other(one, c_2)), other(one, c_3)))
+
+# To ask p shows that p was not seen, and no more
+prove force(free_p, 1, saw_p, 0)
+prove force(free_p, 1, saw_q, "free")
+prove force(free_p, 1, p, "free")
+prove covers([saw_p, saw_q], free_p)
+# To ask other(p, q) shows that not both were seen, and no more. It hangs only on what was seen, never on what it was
+prove force(free_other, 1, change(saw_p, saw_q), 0)
+prove force(free_other, 1, saw_p, "free")
+prove covers([saw_p, saw_q], free_other)
+# To ask change(p, q) hangs on what was seen AND on what it was
+refute covers([saw_p, saw_q], free_change)
+prove covers([saw_p, saw_q, p, q], free_change)
+# To one who knows that the asker saw p, it gives p away. No answer was told
+prove force(change(free_change, saw_p), 1, p, 1)
+prove force(change(free_change, saw_q), 1, q, 1)
+# other gives nothing away to the same one
+prove force(change(free_other, saw_p), 1, p, "free")
+prove force(change(free_other, saw_q), 1, q, "free")
+# To one who does not know what the asker saw, p stays free, but one thing is ruled out: it saw p, and p was 0
+prove force(free_change, 1, p, "free")
+prove force(free_change, 1, change(saw_p, other(one, p)), 0)
+
+# In the language's own count: other(p, q) is built with no change at all. change(p, q) is not
+read by_other = other(p, q)
+read by_change = change(p, q)
+prove build([p, q], [by_other], 0)
+refute build([p, q], [by_change], 0)
+prove build([p, q], [by_change], 1)

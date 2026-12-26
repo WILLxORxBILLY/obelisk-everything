@@ -8,6 +8,7 @@
   me.py wait                  wait up to 60 seconds for something new at the port
   me.py ask QUESTION          put a question at the port
   me.py shows QUESTION        before you tell: what your answer would show to anyone who reads the port. Private
+  me.py asking QUESTION       before you ask: what the question itself would show of you, and of the rule. Private
   me.py tell QUESTION         put your answer at the port. Only what your state forces can be told
   me.py free QUESTION         put at the port that the question is free for you
   me.py take NUMBER           take the answer with that number from the port into your state. Refused if nothing would fit
@@ -50,6 +51,27 @@ def shows(mine,q):
     print('rules that fit what is at the port:',n(pub),'now,',n(after),'after')
     print('outputs it would settle for anyone who reads the port:',', '.join(p for p,x,y in zip(P,was,now) if x=='free' and y!='free') or 'none')
     print('it shows',"no more than what has been asked" if same['back'] else 'more than what has been asked')
+def asking(mine,q):
+    """To ask says 'this is free for me'. See ../../obl/26-Ask.obl and Ask.blind_iff in ../../checks/Ask.lean"""
+    v=force(mine,[q])[0]
+    if v!='free': print('it is not a question for you: your state forces it. It is',v); return
+    P=['p'+k for k in K]; c=ask_obl(birth([]),[f"c{i} = covers([{', '.join(x for x in P if x!=p)}], {q})" for i,p in enumerate(P)]); on=[p for i,p in enumerate(P) if not c[f'c{i}']]
+    print('it shows of you: that you do not have it. What you hold does not settle',', '.join(on))
+    line='one'
+    for p in on: line=f'other({line}, {p})'
+    flat=ask_obl(birth([]),[f'f = force(one, 1, other({line}, {q}))'])['f']['status']=='forced'
+    if flat: print('it shows of the rule: nothing, whatever you have seen. other alone makes this question'); return
+    seen=re.findall(r'^read seen\d+ = (?:other\(one, )?(p\d+)',mine,re.M); sat=[p for p in on if p in seen]
+    if not sat: print('it shows of the rule: nothing. You have seen none of what it hangs on'); return
+    import itertools
+    lits=list(itertools.product((0,1),repeat=len(sat))); L=[]
+    for i,b in enumerate(lits):
+        m='one'
+        for p,x in zip(sat,b): m=f"change({m}, {p if x else f'other(one, {p})'})"
+        L.append(f'g{i} = force({m}, 1, {q})')
+    g=ask_obl(birth([]),L); fits=[b for i,b in enumerate(lits) if g[f'g{i}']['status']=='free']
+    if len(fits)==len(lits): print('it shows of the rule: nothing')
+    else: print('it shows of the rule, to one who knows what you have seen: '+', '.join(sat)+' can only be '+' or '.join(''.join(map(str,b)) for b in fits))
 def puts(): return [json.load(open(f'{PORT}/{f}')) for f in sorted(os.listdir(PORT),key=lambda f:int(f.split('.')[0])) if f.endswith('.put')]
 def put(x):
     while True:
@@ -65,6 +87,7 @@ def main():
     open(H+'/log','a').write(f'{time.time():.0f} {op} {t}\n')
     if op=='force': print(force(s,[good(t)])[0])
     elif op=='shows': shows(s,good(t))
+    elif op=='asking': asking(s,good(t))
     elif op=='know': print('\n'.join(f'p{k} {v}' for k,v in zip(K,force(s,['p'+k for k in K]))))
     elif op=='note': open(H+'/notes.txt','a').write(t+'\n'); print('noted')
     elif op in('look','wait'):

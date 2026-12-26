@@ -1,8 +1,8 @@
 # The derivation, in .obl
 
-Agent-written, 2026-12-24 and 25. Twenty-five programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
+Agent-written, 2026-12-24 to 26. Twenty-eight programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
 
-**Result.** 280 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all twenty-five: 331 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 280 of 280.
+**Result.** 306 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all twenty-eight: 357 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 306 of 306.
 
 **One command checks all of it, from this repo alone:** `python3 -I obl-20261223/obl/check.py`. It builds the compiler too. About two minutes.
 
@@ -33,6 +33,9 @@ Agent-written, 2026-12-24 and 25. Twenty-five programs, in the 32-word language,
 | `23-Next` | Which port next, when something is still needed | F12, F15, F16 | 12, 27 |
 | `24-NoPick` | Which port next, when nothing is needed | F2, F8, F18 | 27 |
 | `25-Three` | Tell what you can, take no more than you need, end the same in every order: not all three | F15, F16 | |
+| `26-Ask` | What a question shows | F15, F16 | |
+| `27-Blind` | Which questions show nothing of the rule | F3, F15 | |
+| `28-Need` | The same question, when the need is known | F12, F16 | |
 
 ## What was proved here before, and by whom it should be credited
 
@@ -160,6 +163,20 @@ I had this listed as open. It was answered on Dec 20, in two theorems. I ran bot
 
 So whether a side tells is now a matter with exact terms: what it may show, to whom, and what they already have. That a side *does* tell is still its own act.
 
+## What a question shows
+
+This was open: `Release` measures an answer. A question had no measure.
+
+It needs no new rule. A question is a step only when it is not forced (`13-Open`). So to ask q **says** one thing: "q is free for me". That can be counted as an answer is counted.
+
+- **Every question shows that the asker does not have it.** This can not be avoided. One who has seen everything has no question (`Ask.always_shows`).
+- **What it shows of the rule hangs on how it is made.** A question that `other` alone can make shows nothing of the rule, whatever the asker has seen. A question that needs `change` can show some of it, before any answer is told. Example: someone is known to have seen p, and asks `change(p, q)`. Then p is 1. If p were 0, the answer would be 0 whatever q is, and it would not be a question.
+- **This is exact, for any number of outputs:** a question shows nothing of the rule, whatever was seen, exactly when `other` alone can make it (`Ask.blind_iff`, in `../checks/Ask.lean`, checked by Lean). In the language's own count: when `build` needs no `change`.
+- **If the need is known, a question shows more.** Session two in run 2 asked for one output, because its need then hung on that one alone. To one who knew the need, that question gives a relation between two outputs it had seen (`28-Need`). It wrote its need only in its own notes, so it did not show.
+- **"It is free for me", put as an answer, shows the same as asking.** It is the same reading.
+
+Before this: `Release.lean` for the measure; `only_xor`, that `other` is the only comparison; `affine_iff` (`minimum-recovery/composition/Contexts.lean`), a like result about what two contexts report. I did not find `blind_iff` itself in the collection. As mathematics it is small, and it may well be known outside.
+
 ## Which port next
 
 This was the last open part of A2. The collection had the pieces, proved. `23-Next` and `24-NoPick` ask them in .obl.
@@ -226,6 +243,6 @@ These have no .obl words. They stay outside until .obl has a reason for them.
 - `checked/` has the receipt and the certificate of each program.
 - The compiler needs a library from obelisk-v8 that is not in the collection. `obelisk-core-stand-in/` is a small one that I wrote in its place: the comparison table and the receipt. Another session (`framework-20261223`) wrote its own, without knowing of this one. The first nineteen programs here give the same claims and the same answers with theirs (one, `7-Pass`, numbers its profiles in another way inside), and all 13,086 of their judgments hold with mine. With it, the compiler gives the same results as the five saved example receipts, the same dictionary receipt byte for byte, and the same certificates byte for byte for examples 01 and 04.
 - `ForceDictionary.lean` and the 19 files under it were built from the collection. `StandardComplexity.lean` needs Mathlib and was not built. Its import line is taken out of the certificates here. None of them uses it.
-- `6-Private` needs `-DmaxRecDepth=100000 -DmaxHeartbeats=4000000`, because it has 16 states. 10 to 25 were run with the same settings.
+- `6-Private` needs `-DmaxRecDepth=100000 -DmaxHeartbeats=4000000`, because it has 16 states. 10 to 28 were run with the same settings.
 - The compiler gives a joint record its numbers in the order its rows first appear, and not as bits. A first form of `18-Repeat` got this wrong, and some of its claims passed without testing anything. It was rewritten. No other program depends on it, except three lines of `3-Order`, where the two orders are the same.
 - No collected file was changed. All building was done in a scratch folder.
