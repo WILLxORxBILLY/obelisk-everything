@@ -694,6 +694,87 @@ theorem number_of_facts_exact {W : Wd} {p : Bool} {m : Nat} (h : BuiltN W p m) (
     rw [e, S.add, S.add, S.add, T_neg, T_neg, T_neg, S.shift, S.shift, S.shift, size, total] at left
     simp only [if_true] at left ⊢
     apply inj; rw [Int.pow_succ]; omega
+
+/-! ### Step 72: the least number of acts. -/
+/-- The turn by a. -/
+def turnBy (W : Wd) (a x : W.V) : W.V := if W.B x a then W.add x a else x
+def Closed (W : Wd) (L : W.V → Prop) : Prop := ∀ x y, L x → L y → L (W.add x y)
+def after1 (W : Wd) (a : W.V) (L : W.V → Prop) : W.V → Prop := fun x => ∃ y, L y ∧ x = turnBy W a y
+
+theorem turn_keeps_sums (W : Wd) (a x y : W.V) : turnBy W a (W.add x y) = W.add (turnBy W a x) (turnBy W a y) := by
+  have mv : ∀ p r s : W.V, W.add (W.add p r) s = W.add (W.add p s) r := fun p r s => by rw [W.assoc, W.comm r s, ← W.assoc]
+  unfold turnBy; rw [W.Badd]
+  cases W.B x a <;> cases W.B y a <;> simp
+  · rw [W.assoc]
+  · rw [mv]
+  · rw [mv x a, W.assoc x, W.assoc y, W.self, W.comm y, W.zadd]
+theorem turn_keeps_silence (W : Wd) (a y : W.V) : W.B (turnBy W a y) a = W.B y a := by
+  unfold turnBy; cases h : W.B y a
+  · simp [h]
+  · simp [W.Badd, h, W.Bself]
+theorem after1_closed (W : Wd) (a : W.V) {L : W.V → Prop} (hL : Closed W L) : Closed W (after1 W a L) := by
+  rintro _ _ ⟨x, hx, rfl⟩ ⟨y, hy, rfl⟩; exact ⟨W.add x y, hL x y hx hy, (turn_keeps_sums W a x y).symm⟩
+
+/-- **One act at most doubles what two sets of facts have in common.** -/
+theorem one_act_at_most_doubles {W : Wd} (S : Sum W) (a : W.V) (L M : W.V → Prop) (hL : Closed W L) (hM : Closed W M) :
+    S.T (ind fun x => after1 W a L x ∧ M x) ≤ 2 * S.T (ind fun x => L x ∧ M x) := by
+  have quiet : ∀ x, after1 W a L x → W.B x a = false → L x := by
+    rintro _ ⟨y, hy, rfl⟩ h
+    rw [turn_keeps_silence] at h; unfold turnBy; rw [h]; exact hy
+  have pos : ∀ (P : W.V → Prop) x, 0 ≤ ind P x := fun P x => by unfold ind; split <;> omega
+  have bound : ∀ f g : W.V → Int, (∀ x, f x ≤ g x) → S.T f ≤ S.T g := by
+    intro f g h
+    have p := S.nonneg (fun x => g x + - f x) (fun x => by have := h x; show 0 ≤ g x + - f x; omega)
+    rw [S.add, T_neg] at p; omega
+  by_cases ex : ∃ h, (after1 W a L h ∧ M h) ∧ W.B h a = true
+  · obtain ⟨h, ⟨hh, mh⟩, ho⟩ := ex
+    have := bound (ind fun x => after1 W a L x ∧ M x) (fun x => ind (fun x => L x ∧ M x) x + ind (fun x => L x ∧ M x) (W.add x h)) (by
+      intro x
+      show _ ≤ ind (fun x => L x ∧ M x) x + ind (fun x => L x ∧ M x) (W.add x h)
+      by_cases hx : after1 W a L x ∧ M x
+      · rw [ind_yes (P := fun x => after1 W a L x ∧ M x) hx]
+        cases b : W.B x a
+        · rw [ind_yes (P := fun x => L x ∧ M x) ⟨quiet x hx.1 b, hx.2⟩]; have := pos (fun x => L x ∧ M x) (W.add x h); omega
+        · have c : W.B (W.add x h) a = false := by rw [W.Badd, b, ho]; rfl
+          rw [ind_yes (P := fun x => L x ∧ M x) (x := W.add x h) ⟨quiet _ (after1_closed W a hL _ _ hx.1 hh) c, hM _ _ hx.2 mh⟩]
+          have := pos (fun x => L x ∧ M x) x; omega
+      · rw [ind_no (P := fun x => after1 W a L x ∧ M x) hx]
+        have := pos (fun x => L x ∧ M x) x; have := pos (fun x => L x ∧ M x) (W.add x h); omega)
+    rw [S.add, S.shift] at this; omega
+  · have := bound (ind fun x => after1 W a L x ∧ M x) (ind fun x => L x ∧ M x) (by
+      intro x
+      by_cases hx : after1 W a L x ∧ M x
+      · have b : W.B x a = false := by cases b : W.B x a; rfl; exact absurd ⟨x, hx, b⟩ ex
+        rw [ind_yes (P := fun x => after1 W a L x ∧ M x) hx, ind_yes (P := fun x => L x ∧ M x) ⟨quiet x hx.1 b, hx.2⟩]; omega
+      · rw [ind_no (P := fun x => after1 W a L x ∧ M x) hx]; exact pos _ x)
+    have p := S.nonneg (ind fun x => L x ∧ M x) (pos _)
+    omega
+
+def afterAll (W : Wd) (L : W.V → Prop) : List W.V → W.V → Prop
+  | [] => L
+  | a :: l => after1 W a (afterAll W L l)
+/-- **The least number of acts.** If k acts turn L into M, where M has 2^s words and L and M have 2^c in common, then s ≤ c + k. So
+k is at least the number of facts in which the two differ, and by `an_act_settles_one_difference` that many are enough. -/
+theorem least_number_of_acts {W : Wd} (S : Sum W) (L M : W.V → Prop) (hL : Closed W L) (hM : Closed W M) (acts : List W.V)
+    (reach : ∀ x, afterAll W L acts x ↔ M x) (s c : Nat) (size : S.T (ind M) = 2 ^ s) (common : S.T (ind fun x => L x ∧ M x) = 2 ^ c) :
+    s ≤ c + acts.length := by
+  have grow : ∀ l : List W.V, Closed W (afterAll W L l) ∧ S.T (ind fun x => afterAll W L l x ∧ M x) ≤ 2 ^ (c + l.length) := by
+    intro l; induction l with
+    | nil => exact ⟨hL, by simp only [afterAll, List.length_nil, Nat.add_zero]; rw [common]; exact Int.le_refl _⟩
+    | cons a l ih =>
+        refine ⟨after1_closed W a ih.1, ?_⟩
+        have h := one_act_at_most_doubles S a (afterAll W L l) M ih.1 hM
+        have p : (2 : Int) ^ (c + (a :: l).length) = 2 * 2 ^ (c + l.length) := by
+          rw [List.length_cons, ← Nat.add_assoc, Int.pow_succ, Int.mul_comm]
+        rw [p]; have := ih.2; simp only [afterAll]; omega
+  have e : (ind fun x => afterAll W L acts x ∧ M x) = ind M := by
+    funext x; by_cases hx : M x
+    · rw [ind_yes hx, ind_yes (P := fun x => afterAll W L acts x ∧ M x) ⟨(reach x).mpr hx, hx⟩]
+    · rw [ind_no hx, ind_no (P := fun x => afterAll W L acts x ∧ M x) (fun h => hx h.2)]
+  have h := (grow acts).2
+  rw [e, size] at h
+  have h' : (2 : Nat) ^ s ≤ 2 ^ (c + acts.length) := by exact_mod_cast h
+  exact (Nat.pow_le_pow_iff_right (by decide)).mp h'
 end NeverKnownAway
 #print axioms NeverKnownAway.sum_exists
 #print axioms NeverKnownAway.sum_over_what_is_left
@@ -710,3 +791,5 @@ end NeverKnownAway
 #print axioms NeverKnownAway.size_of_span
 #print axioms NeverKnownAway.number_of_facts_exact
 #print axioms NeverKnownAway.open_gap_has_no_fifth
+#print axioms NeverKnownAway.one_act_at_most_doubles
+#print axioms NeverKnownAway.least_number_of_acts
