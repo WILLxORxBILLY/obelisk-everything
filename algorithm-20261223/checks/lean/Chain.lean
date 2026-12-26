@@ -1743,6 +1743,119 @@ theorem two_cliques {U : Type} (D : U → U → Bool) (A B : U) (hAB : D A B = t
       have := off i j hi hj hij
       revert this; cases D A i <;> cases D A j <;> cases D i j <;> simp
 
+/-! ## 26. The spec's profile space as a comparison space (joining rows 25 and 35). For a symmetric table D with zero
+    diagonal on anchors listed by l without repeats, the profiles P s = Σ_a s_a D(a,·) form a separating comparison
+    space. So by the symplectic basis, they correspond one-to-one to m bit-pairs: spec F4's "rank(D) is always even" and
+    "their number is exactly 2^rank(D)", for every such D. -/
+section ProfileSpace
+attribute [local instance] Classical.propDecidable
+variable {U : Type} (l : List U) (D : U → U → Bool)
+def P (s : U → Bool) (x : U) : Bool := xs l (fun a => s a && D a x)
+def PV := {v : U → Bool // ∃ s, v = P l D s}
+noncomputable def coef (v : PV l D) : U → Bool := Classical.choose v.2
+theorem coef_spec (v : PV l D) : v.1 = P l D (coef l D v) := Classical.choose_spec v.2
+theorem and_xs (c : Bool) (f : U → Bool) : ∀ l : List U, (c && xs l f) = xs l (fun x => c && f x)
+  | [] => by cases c <;> rfl
+  | a :: l => by
+    have e : ∀ g : U → Bool, xs (a :: l) g = xor (g a) (xs l g) := fun g => rfl
+    rw [e, e, ← and_xs c f l]; cases c <;> simp
+theorem xs_filter (t f : U → Bool) : ∀ l : List U, xs l (fun a => t a && f a) = xs (l.filter t) f
+  | [] => rfl
+  | a :: l => by
+    have e : ∀ (m : List U) (g : U → Bool) (b : U), xs (b :: m) g = xor (g b) (xs m g) := fun _ _ _ => rfl
+    cases ht : t a
+    · rw [List.filter_cons_of_neg (by simp [ht]), e, ht, xs_filter t f l]; simp
+    · rw [List.filter_cons_of_pos ht, e, e, ht, xs_filter t f l]; simp
+theorem P_xor (s t : U → Bool) (x : U) : P l D (fun a => xor (s a) (t a)) x = xor (P l D s x) (P l D t x) := by
+  unfold P
+  rw [show (fun a => xor (s a) (t a) && D a x) = (fun a => xor (s a && D a x) (t a && D a x)) from by
+    funext a; cases s a <;> cases t a <;> cases D a x <;> rfl, xs_xor]
+theorem P_zero (x : U) : P l D (fun _ => false) x = false := by
+  unfold P; exact xs_zero _ l (fun _ _ => rfl)
+theorem swap_sym (hs : ∀ a b, D a b = D b a) (s t : U → Bool) :
+    xs l (fun b => t b && P l D s b) = xs l (fun a => s a && P l D t a) := by
+  unfold P
+  simp only [and_xs]
+  rw [xs_swap]
+  congr 1; funext a; congr 1; funext b
+  rw [hs b a]; cases s a <;> cases t b <;> rfl
+noncomputable def Bform (u v : PV l D) : Bool := xs l (fun b => coef l D v b && u.1 b)
+theorem Bform_rep (hs : ∀ a b, D a b = D b a) (u v : PV l D) (s : U → Bool) (hu : u.1 = P l D s) :
+    Bform l D u v = xs l (fun a => s a && v.1 a) := by
+  unfold Bform
+  rw [hu, swap_sym l D hs s (coef l D v), ← coef_spec]
+noncomputable def profileComparison (hs : ∀ a b, D a b = D b a) (h0 : ∀ a, D a a = false) : Comparison (PV l D) where
+  add u v := ⟨fun x => xor (u.1 x) (v.1 x), ⟨fun a => xor (coef l D u a) (coef l D v a), by
+    funext x; rw [P_xor, ← coef_spec, ← coef_spec]⟩⟩
+  zero := ⟨fun _ => false, ⟨fun _ => false, by funext x; rw [P_zero]⟩⟩
+  add_comm u v := Subtype.ext (funext fun x => Bool.xor_comm _ _)
+  add_assoc u v w := Subtype.ext (funext fun x => Bool.xor_assoc _ _ _)
+  add_zero u := Subtype.ext (funext fun x => Bool.xor_false _)
+  add_self u := Subtype.ext (funext fun x => Bool.xor_self _)
+  B := Bform l D
+  B_add_left u v w := by
+    unfold Bform
+    rw [show (fun b => coef l D w b && xor (u.1 b) (v.1 b)) =
+      (fun b => xor (coef l D w b && u.1 b) (coef l D w b && v.1 b)) from by
+        funext b; cases coef l D w b <;> cases u.1 b <;> cases v.1 b <;> rfl, xs_xor]
+  B_symm u v := by
+    rw [Bform_rep l D hs u v (coef l D u) (coef_spec l D u)]; rfl
+  B_self u := by
+    rw [Bform_rep l D hs u u (coef l D u) (coef_spec l D u), xs_filter, coef_spec l D u]
+    unfold P
+    rw [show (fun a => xs l (fun b => coef l D u b && D b a)) = (fun a => xs (l.filter (coef l D u)) (fun b => D b a)) from by
+      funext a; exact xs_filter _ _ l]
+    have := Bd_alternating D hs h0 (l.filter (coef l D u))
+    unfold Bd at this
+    rw [← this]; congr 1; funext a; congr 1; funext b; exact hs b a
+theorem profile_separating [DecidableEq U] (hs : ∀ a b, D a b = D b a) (h0 : ∀ a, D a a = false)
+    (hnd : l.Nodup) (hall : ∀ x, x ∈ l) (v : PV l D)
+    (h : ∀ w, (profileComparison l D hs h0).B w v = false) : v = (profileComparison l D hs h0).zero := by
+  apply Subtype.ext; funext x
+  let w : PV l D := ⟨P l D (fun a => decide (a = x)), ⟨_, rfl⟩⟩
+  have hw := h w
+  show v.1 x = false
+  rw [← hw]
+  show v.1 x = Bform l D w v
+  rw [Bform_rep l D hs w v (fun a => decide (a = x)) rfl]
+  exact (dot_indicator l hnd x (hall x) v.1).symm
+theorem profile_sumList_val (hs : ∀ a b, D a b = D b a) (h0 : ∀ a, D a a = false) (y : U) :
+    ∀ L : List (PV l D), ((profileComparison l D hs h0).sumList L).1 y = L.foldr (fun g acc => xor (g.1 y) acc) false
+  | [] => rfl
+  | g :: L => by
+    show xor (g.1 y) (((profileComparison l D hs h0).sumList L).1 y) = _
+    rw [profile_sumList_val hs h0 y L]; rfl
+theorem foldr_map_xs {W : Type} (f : U → W) (r : W → Bool) : ∀ M : List U,
+    (M.map f).foldr (fun g acc => xor (r g) acc) false = xs M (fun x => r (f x))
+  | [] => rfl
+  | a :: M => by simp only [List.map, List.foldr]; rw [foldr_map_xs f r M]; rfl
+/-- spec F4/F7 for the profile space itself: for every symmetric D with zero diagonal on finitely many anchors, the
+    profiles correspond one-to-one to lists of m bit-pairs, for some m. So rank(D) = 2m is even and there are 2^(2m)
+    distinct profiles (queries). -/
+theorem profile_even_rank [DecidableEq U] (hs : ∀ a b, D a b = D b a) (h0 : ∀ a, D a a = false)
+    (hnd : l.Nodup) (hall : ∀ x, x ∈ l) :
+    ∃ (m : Nat) (ps : List (PV l D × PV l D)), ps.length = m ∧ (profileComparison l D hs h0).Ortho ps ∧
+      (∀ v : PV l D, ∃ cs : List (Bool × Bool), cs.length = m ∧ v = (profileComparison l D hs h0).sumPairs ps cs) ∧
+      (∀ cs cs' : List (Bool × Bool), cs.length = m → cs'.length = m →
+        (profileComparison l D hs h0).sumPairs ps cs = (profileComparison l D hs h0).sumPairs ps cs' → cs = cs') := by
+  let C := profileComparison l D hs h0
+  let single : U → PV l D := fun x => ⟨P l D (fun a => decide (a = x)), ⟨_, rfl⟩⟩
+  have hsingle : ∀ x y, (single x).1 y = D x y := fun x y =>
+    dot_indicator l hnd x (hall x) (fun a => D a y)
+  obtain ⟨m, ps, hm, ho, _, hsp, huniq⟩ := Comparison.even_rank C (fun _ => True) (l.map single) trivial
+    (fun _ _ _ _ => trivial) (fun _ _ => trivial)
+    (fun v _ => ⟨(l.filter (coef l D v)).map single, fun x hx => by
+        obtain ⟨y, hy, rfl⟩ := List.mem_map.mp hx
+        exact List.mem_map.mpr ⟨y, (List.mem_filter.mp hy).1, rfl⟩, by
+        apply Subtype.ext; funext y
+        rw [profile_sumList_val l D hs h0 y, foldr_map_xs single (fun g => g.1 y)]
+        have key : ∀ a, P l D (fun a_1 => decide (a_1 = a)) y = D a y := fun a => hsingle a y
+        simp only [key]
+        rw [← xs_filter, coef_spec l D v]; rfl⟩)
+    (fun w _ hw => profile_separating l D hs h0 hnd hall w (fun s => hw s trivial))
+  exact ⟨m, ps, hm, ho, fun v => hsp v trivial, huniq⟩
+end ProfileSpace
+
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -1772,6 +1885,8 @@ end ObeliskChain
 #print axioms ObeliskChain.Comparison.even_rank
 #print axioms ObeliskChain.Comparison.common_partner
 #print axioms ObeliskChain.Comparison.transport_dichotomy
+#print axioms ObeliskChain.profile_separating
+#print axioms ObeliskChain.profile_even_rank
 #print axioms ObeliskChain.Comparison.compose_gates
 #print axioms ObeliskChain.Comparison.gates_commute_iff
 #print axioms ObeliskChain.Comparison.witness_exists
