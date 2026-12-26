@@ -9,7 +9,7 @@ A law gets the record and an ordered pair of meanings (u, v), and says whether t
 * *Unnamed*: reordering the record gives the same answer (no names for items, D3).
 Result: such a law, on an other pair (u, v), is a function of the four counts (items meaning 0, u, v, u + v), and every
 function of those four counts is such a law. P2 ("no anchor beyond the pair") is the case that reads none of them.
-The least premise that closes the fork: adding an item never changes whether a pair fires. -/
+A premise that closes the fork on other pairs: adding an item never changes whether a pair fires (a weaker one is in Break81.lean). -/
 namespace LawCounts
 
 def B (x y : Fin 4) : Bool := x != 0 && y != 0 && x != y
@@ -102,7 +102,8 @@ theorem noCopy_is_counts : ∀ R u v, ofCounts (fun _ _ _ c => c == 0) R u v = (
     simp [ofCounts, hm, this]
 
 /-- **4. The least premise that closes the fork.** If adding an item never changes whether a pair fires, a choice-free
-unnamed law that fires at F2's start (decision 1) fires every other pair in every record: it is the chain's law. -/
+unnamed law that fires at F2's start (decision 1) fires every other pair in every record. (It says nothing about silent pairs;
+see `Break81.lean` for the weaker premise and for why this restates the fork rather than closing it.) -/
 theorem blind_is_every (L : Law) (hc : ChoiceFree L) (hu : Unnamed L) (start : L [1, 2] 1 2 = true)
     (blind : ∀ z R u v, L (z :: R) u v = L R u v) : ∀ R u v, B u v = true → L R u v = true := by
   have base : ∀ R, L R 1 2 = L [] 1 2 := by
