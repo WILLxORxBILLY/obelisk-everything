@@ -1480,7 +1480,8 @@ makes a trace a query.
   only by an added duty (the deep pass cites `q6-008`) or by restricting selection to the present
   state.
 - **Decision 3** stands with that scope, as the deep pass records it. The choice between
-  present-state and history-reading selection is open, and it is Billy's.
+  present-state and history-reading selection was Billy's: present state only (14o,
+  2026-12-26).
 
 The Lean statements are unchanged and correct. What changes is how they are described: their
 hypotheses include P1 and P2.
@@ -1504,6 +1505,27 @@ proved on GF(2)^6.
 
 Still in prose: that the 21 types stand for every word of at most three turns in every dimension
 (Witt's theorem and section 8's span argument).
+
+### 14o. Decision (Billy, 2026-12-26): selection reads the present state only
+
+Asked whether selection reads only the present state or may also read history, Billy answered
+"Present state only". This adopts P1 (14m): the law of what is performed reads the meanings
+(profiles) of the present state, not derivations. A policy that reads history belongs to a
+formulation, like a priority or a stop. The register files in the collection are unchanged.
+
+**What follows, with the earlier decisions:**
+- decision 1, F2 read as witnessed;
+- decision 2, reading I;
+- decision 3, no priority in the bare frame, which is P2;
+- this decision, P1.
+
+All four Lean results then hold with every hypothesis met:
+- every positive comparison is performed (`witnessed_performs_every_positive`);
+- each performance is a turn (`Boundary.rigidity`, and `turn_from_grammar`);
+- there is no last step, and every step is new (`no_last_step`, `endless_chain_of_new_steps`).
+
+Each holds for every carrier. The continuation question of sections 10, 11 and 11b is settled by
+these four decisions and the theorems.
 
 ## 6. What is still open after this pass
 
@@ -1529,7 +1551,8 @@ Still in prose: that the 21 types stand for every word of at most three turns in
     step happens: forced under reading I (11, adopted by Billy on 2026-12-24) with no priority
     in the bare frame (11b, adopted 2026-12-24); proved for every carrier in Lean (14j), given
     P1 (the law reads profiles only) and P2 (no anchor beyond the pair), see 14m. Under
-    history-reading selection a stop is consistent. Which selection holds is open. The turn itself: derived from F2 (witnessed),
+    history-reading selection a stop is consistent. Billy decided on 2026-12-26: present state
+    only (14o). So no last step holds. The turn itself: derived from F2 (witnessed),
     the closed grammar, erase nothing and F6 (14e to 14i; the whole chain proved in Lean, 14i).
 10. Lean: none of the written proofs of the record or of this folder was machine-checked here.
    The Lean sources of the Beal session are not in this collection. The parity argument

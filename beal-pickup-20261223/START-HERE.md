@@ -14,7 +14,7 @@ then went down to the primitives of the theory. Three files carry the content:
   and what it supplies.
 - `LEDGER.md`, `FORK-LEDGER.md`: every result of the two records, and its status here.
 
-## Decisions Billy adopted (24 December)
+## Decisions Billy adopted (24 to 26 December)
 
 1. F2's "witnessed positivity" means a distinction has been witnessed: a comparison with outcome
    1 was actually performed.
@@ -24,6 +24,8 @@ then went down to the primitives of the theory. Three files carry the content:
    framework and .obl. The argument needs two premises: P1, the law reads profiles only; P2,
    no anchor beyond the pair (deep-pass audit E-01; `deep-pass-20261222/open-questions/SYMMETRY-PREMISE.md`
    on branch `claude/modest-ramanujan-xt1cwm`; NEW-RESULTS 14m). It stands with that scope.
+4. (26 December) Selection reads the present state only: P1. A policy that reads history
+   belongs to a formulation (NEW-RESULTS 14o).
 
 ## The spine: what follows from what
 
@@ -38,9 +40,9 @@ then went down to the primitives of the theory. Three files carry the content:
 - **What is performed is every positive comparison** (11b): decision 1, with P1 and P2; proved
   in Lean for pair-anchored, profile-reading laws (14i, 14m).
 - **The turn and "perform every positive comparison" are one law** (14e).
-- **Steps never stop** (11, 11b): decision 2 with P1 and P2; proved in Lean for every carrier,
-  with every step new (14j). Under history-reading selection, which earlier theorems also use,
-  a stop is consistent (14m). Which selection holds is open.
+- **Steps never stop** (11, 11b): decisions 1 to 4 (P1, P2, reading I); proved in Lean for
+  every carrier, with every step new (14j, 14o). Under history-reading selection a stop would be
+  consistent (14m); Billy chose present-state selection.
 - **A step adds a distinction** (10): F22, self-silence, identity of indiscernibles; narrowed to
   the F22 state class (14c).
 - **The quarter turn 0011** (8 to 8d, native in `rooted/`): F16 fibre by fibre plus step 5
@@ -79,9 +81,9 @@ then went down to the primitives of the theory. Three files carry the content:
    The readings theorem of 8d in Lean for every binary reading (14l), and which word types
    realize it (14n). Corrected the same day: no priority and no last step rest on P1 and P2
    (14m).
-3. **The open choice (Billy's):** selection that reads the present state (no last step follows)
-   or selection that reads history (a stop is consistent). Earlier theorems use both. My
-   assessment: the frame does not decide it. Until he decides, the work keeps both apart.
+3. Decided on 2026-12-26: selection reads the present state only (14o). Next: what a
+   formulation adds (priorities, stops, history-reading policies) and what that does to
+   continuation, in Lean.
 4. **Write sections 10 (claim 1) and 11 (the stopped-world test) as native .obl.** They are
    the two spine pieces still checked only in Python.
 5. **Join with the deep pass on `claude/modest-ramanujan-xt1cwm`.** It holds WHY-A-STEP and
