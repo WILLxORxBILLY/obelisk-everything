@@ -43,7 +43,8 @@ It builds the .obl compiler from this repo, runs every program, turns every clai
 20. Two sides at once, by counting: probes made on each side alone see 9 of the 10 numbers of the joint table. The missing one is both quarter turns at once. `word`'s one shared i makes it from a probe on each side (Y = iJ). So counting gives real amounts, and one shared i is the thing supplied to make two sides knowable from each side alone (local tomography).
 21. The meeting, from counting: a joint batch f(a,b). Each side's gap is the link squared, the same for both. The sphere x x + y y + z z = t t holds, with y = 2 link, and y is both quarter turns at once: the number probes on each side alone can miss. Neither side alone finds its sign. Side by side exactly when there is no link.
 22. Three sides, from counting: T, the three-way number, is the same from every side, and it is the discriminant of the link the third side leaves (Cayley's hyperdeterminant). It is never below minus a pair lean squared, so the shares are settled, and the gaps make a triangle. A right angle means the other two are left unlinked whatever the third asks.
-23. A port, links and groups, from counting: a port of any size ends when one wire asks Z and lives when it asks X; a free answer can not be copied; links compose with charge u + v + w and no two of the three give it; a free question crosses whole and the sender learns nothing; groups join by multiplying their numbers, in any order, and a member leaves by dividing (proved for two and three sides).
+23. A port, links and groups, from counting: a port of any size ends when one wire asks Z and lives when it asks X; a free answer can not be copied; links compose with charge u + v + w and no two of the three give it; a free question crosses whole and the sender learns nothing; groups join by multiplying their numbers, in any order, and a member leaves by dividing.
+24. The group law holds for any number of sides (`checks/GroupsAll.lean`). One member's quarter turn multiplies its whole group's number by E. So groups of any size join by multiplying, a member leaves by dividing, all meetings commute, and every meeting and every leaving is one whole bit. The whole state is one number for each group and one hand for each side.
 
 Many of these were proved in the collection before. `obl/README.md` says which, and where.
 
@@ -73,7 +74,7 @@ There is no clock. Permission is not a word of the language. Obligation was with
 ## Open, in order
 
 1. **Eight runs of real sessions are done** (`running/sessions/`). Run 7: in a row, with a 3-bit limit and "free" only after passing it on, every question was settled; in run 6, without that rule, none was. Run 8, a ring: as predicted before launch (`checks/Ring.lean`), no "free" could ever be put, and yet every question asked was answered. A ring loses the ending, not the answers. A ring can not know that it is done without one supplied thing that is unique (18).
-2. What is left of steps 19 to 28: the group law of step 28 for four sides or more (checked by number), the axis counts of step 25 (checked by number), and the mixed half of step 26 (Hurwitz's theorem, on paper). Everything else in those steps is now a theorem about counts (21, 22, 23).
+2. What is left of steps 19 to 28: the axis counts of step 25 (checked by number), and the mixed half of step 26 (Hurwitz's theorem, on paper). Everything else in those steps is now a theorem about counts (21 to 24).
 3. The real `obelisk-core`. `obl/obelisk-core-stand-in` takes its place. The original is probably on the Mac mini, which was to be offline for about 10 days from Dec 22. When it is back, put it in and run `check.py`.
 
 ## The other branches
