@@ -1,0 +1,16 @@
+TurnLift.lean:38:60: warning: This simp argument is unused:
+  Matrix.vecMul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [phaseTurn, readW, flipW, bothW, Matrix.mul_apply, dotProduct, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TurnLift.lean:38:75: warning: This simp argument is unused:
+  dotProduct
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [phaseTurn, readW, flipW, bothW, Matrix.mul_apply, Matrix.vecMul, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'GhostParity.lift_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GhostParity.lift_eight_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
