@@ -58,9 +58,10 @@ then went down to the primitives of the theory. Three files carry the content:
   side only (14d).
 - **The algorithm, run literally** (15): from F2's one witness and erase nothing, its six steps
   force F5's two-by-two (charge plane, record compare-u and compare-v), then under reading I a
-  record bit for every trace, without end. Read through D1 and F3, that bit is a comparison with a
-  new anchor W (my reading). The meanings then span two charge planes, and the quarter turn exists
-  among the witnessed pair and its trace, read by W (15b, `.obl` and Lean).
+  record for every trace, without end, kept beside the comparison space (F20, F21). The meanings stay
+  in one charge plane (15c: the sources treat the record as a port or trace, not a comparison; 15b's
+  contrary reading is withdrawn). A second plane, and with it the quarter turn, needs a formulation:
+  a richer admissible set (step 1 is a formulation component, F12) or an adjoined partner (15c).
 - **Not rooted in the primitives** (ROOTS.md):
   - B16, which is number theory on a supplied moment record;
   - B05 probabilities, which use a supplied measure (the measure-free form is section 13);

@@ -1852,9 +1852,9 @@ The quarter turn needs:
 
 That is dimension at least 4: two charge planes. So from the minimal witness the algorithm forces
 F5's plane and an unending record, and never the quarter turn, as long as the record bits are
-not comparisons. To reach it, step 1 must admit more than the witnessed pair. (Revised in 15b:
-read through D1 and F3, the forced record bit is a comparison with a new anchor, and then the
-witnessed pair and its own record give the quarter turn.)
+not comparisons. To reach it, step 1 must admit more than the witnessed pair. (15b proposed that
+the forced record bit is a comparison with a new anchor; that reading is withdrawn in 15c. The
+sources keep the record beside the comparison space, so this conclusion stands.)
 
 This bears on the deep pass's open question of the start (`deep-pass-20261222/STATE.md`, "the
 start"): the minimal start gives one plane and its record; the quarter turn needs a start that
@@ -1866,7 +1866,7 @@ spans at least two.
 - The algorithm's text is from the not-authoritative folder.
 - "Least" in step 5 is counted in readings (passes 1 to 4) and in record bits (reading I).
 
-### 15b. The forced record is a comparison, and the witness reads a quarter turn (`algorithm/run_algorithm2.py`, `algorithm/Grown.obl`, `lean/Grown.lean`)
+### 15b. (Withdrawn reading, see 15c.) The forced record as a comparison, and a quarter turn read by the witness (`algorithm/run_algorithm2.py`, `algorithm/Grown.obl`, `lean/Grown.lean`)
 
 In the reading-I stage, step 5 forced a distinction that no comparison with an existing item
 gives: the record bit, performed or not. Two register items say what kind of thing that bit is:
@@ -1911,6 +1911,63 @@ No start beyond the witnessed pair is needed.
   geometry beyond the first anchor is not worked out here.
 - The deep pass's question of the start reads differently in this light: the minimal start plus
   its forced record already spans two planes.
+
+### 15c. What the theory says the forced record is: beside the comparison space (15b withdrawn)
+
+Billy asked for a deep search of the theory instead of a decision. A sweep of the whole
+collection, with the decisive quotes checked in their files, answers it.
+
+**The sources keep a record beside the comparison space; they do not make it a comparison.**
+- **F21:** "The trace now defines a query. Its probes are possible continuations". The record is a
+  query whose arguments are futures, not items.
+- **Blueprint, "Contact, independence and feedback"** keeps four structures apart:
+  - "Comparison | Items and induced profiles";
+  - "Contact | Live occurrences and boundary ports";
+  - causation;
+  - evidence.
+- **The port study** (`port-holonomy-3e80/Proof.md`): the fired bit m "is itself an admissible
+  port", and m is a function of existing comparisons (an OR of them).
+- **`GAMMA-FROM-RETENTION-TO-SELECTION.md`, section 6:** "A probe that reports one bit about
+  readiness is not itself an extra actor".
+- **The Otherness-Actuality study:** "Any fixed extra static record can also be copied unless a
+  rule ties its presence to realization."
+- **The deep pass's own test** (`HOW-A-WITNESS-HAPPENS.md`): a kept witness, taken as an item
+  defined by what it shows each probe, "is a copy of a, or zero". It adds no new meaning.
+
+**Making the record a comparison is possible only as an added, non-invariant choice.**
+- The boundary study (`boundary-29078/Read.md`): making a hidden difference visible to comparison
+  needs "at least k new independent comparison directions".
+- But: "The dual space of responses is intrinsic. A specific new participant need not be." And:
+  "No choice is invariant".
+- The register leaves the record's form open: D7, O7.2 asks "Is a record a tuple of queries ... or
+  an external partition/function (a second supplied input)?"
+
+**So 15b's step was mine, not the theory's, and it conflicts with the adopted decisions.**
+- Reading I is "a derivation with an old meaning". 15b made the trace a new meaning.
+- Section 11 and 14j rest on a trace and its same-profile item having equal rows, so that swapping
+  them is a symmetry. An anchor W that separates them lets comparisons see derivation, and then a
+  stop is consistent (`SYMMETRY-PREMISE.md`, part 3).
+- Choosing W is the kind of singling out that no priority excludes in the bare frame.
+
+**What stands.**
+- **Section 15, unchanged.** From F2's one witness, the algorithm forces F5's two-by-two. Then, under
+  reading I, it forces a record per trace that is kept beside the comparison space (F20, F21), and
+  this never closes. All meanings stay in one charge plane.
+- **15b's checks are true as a statement about a formulation.** If a formulation adjoins one
+  partner W that is positive with the trace and silent otherwise, the meanings span two charge
+  planes. The quarter turn then exists with actors u, v and the trace, start u, read by W
+  (`lean/Grown.lean`, `algorithm/Grown.obl`). That fits 14p: a priority, a stop, and now the
+  quarter turn from one witness all need something a formulation supplies.
+- **Step 1 is itself a formulation component.** F12 lists the admissible cases X among a
+  formulation's elements: "Changing any element can change the problem." So the quarter turn needs
+  a formulation whose admissible set spans at least two charge planes, or an adjoined partner.
+
+**The structural picture this gives (my reading).**
+- The bare frame, with the four decisions, gives:
+  - one charge plane (F5's two-by-two);
+  - continuation without end;
+  - a growing record kept beside it.
+- Every further structure needs a formulation: a second plane, the quarter turn, a priority, a stop.
 
 ## 6. What is still open after this pass
 
