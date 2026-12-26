@@ -1,0 +1,5 @@
+@exch_anticommute : ∀ {α : Type} [inst : Lean.Grind.CommRing α] (p : Port α),
+  exchIs (exchBoth p) = opp (exchBoth (exchIs p))
+'exchBoth_is_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'exchIs_is_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'duality_solution' depends on axioms: [propext, Classical.choice, Quot.sound]

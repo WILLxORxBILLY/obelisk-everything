@@ -58,3 +58,4 @@ palomar	Four Palomar outside-problem packages build	checks/build_palomar.py	18 o
 21k	Cost spectrum of 3-input functions [16, 112, 128]	checks/CostCert.lean	kernel theorem by certificate (128 explicit two-AND circuits)	n/a
 49k	Candidates table and F-policy selection (48 good policies; only F reaches both minima)	checks/PolicyCert.lean	kernel theorems by certificate, importing WiringCert; propext only	n/a
 20k	Sensor count: 56 sensors need 6 states, 6 need 3, 2 need 1	checks/SensorCert.lean	kernel theorem by certificate (stable partitions + separating words; lemma coarsest)	n/a
+turok	Obelisk's two exchanges = Boyle–Turok mirror and duality (radiation + vacuum + curvature)	checks/TurokBridge.lean	Lean 4.36 + Mathlib against the v6 core; standard axioms	n/a

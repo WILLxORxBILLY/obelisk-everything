@@ -42,3 +42,4 @@ lake build                    # about 1.5 hours here, most of it in one certific
 # that one import fails; every guard module itself builds. Build the core root too (studies import it):
 lake build Obelisk || true
 cp "$HERE/AnalysisBridge.lean" . && lake env lean AnalysisBridge.lean
+cp "$HERE/TurokBridge.lean" . && lake env lean TurokBridge.lean
