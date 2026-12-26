@@ -4,8 +4,8 @@ Agent-written, 2026-12-23 to 25, for Billy. One document in four parts, plus tem
 
 **How to read the evidence.** Ids in backticks (`Q35`, `ov-fork-005`, `r3-cost-024`) are checked claims in `deep-pass-20261222/`. Each holds an exact quote, a file, a line and a date. "Q" numbers are `WRITE-UP-Q…` in `deep-pass-20261222/claims/WRITE-UP.jsonl`. `SOURCES.md` in this folder gives the file, line and date for every id used here. Where I quote a file directly, the path is given in place. `zip!member` means a file inside a zip. `drive:` means a file on Billy's Drive that is not in this repo; its quote comes from the deep-pass claims.
 
-**Quote checks.** `checks/quote_check.py` looks up every quotation of 20 or more characters in this document (log `checks/quote_check.log`). It never searches my own folder, `algorithm-20261223/`. Agent-written folders (`deep-pass-20261222`, `inventory-20261222`) count only as a last resort, and the log lists any quote found only there; none is. On Dec 25 all 498 quotes were found:
-- 398 in the cited file, sibling-branch files included (read through git);
+**Quote checks.** `checks/quote_check.py` looks up every quotation of 20 or more characters in this document (log `checks/quote_check.log`). It never searches my own folder, `algorithm-20261223/`. Agent-written folders (`deep-pass-20261222`, `inventory-20261222`) count only as a last resort, and the log lists any quote found only there; none is. On Dec 25 all 499 quotes were found:
+- 399 in the cited file, sibling-branch files included (read through git);
 - 38 in a file the same section cites;
 - 4 in a copy of a cited file under the same name;
 - 49 in a Drive zip, where the cited file is in the master zip. That zip is kept only as git parts that are not checked out;
@@ -756,7 +756,7 @@ These are the checks rooted in Obelisk's theory, not only in a study's model.
 
 Billy asked me to follow the math, the logic and the theorems and proofs that came before. Two things were done.
 
-**1. The spine re-proved, independently.** I installed Lean 4.15.0 (core only, no Mathlib) and wrote my own proofs (`checks/lean/Chain.lean`, output `checks/lean/Chain.log`). The file imports nothing from the collection. `Chain.lean` proves 115 theorems: the 69 named in rows 1 to 34 of the table below, and 46 helper lemmas they use. Two more files, `NoIdle.lean` and `Witness.lean`, need Lean 4.36.0 for its ring tactic `grind`, and prove the eight theorems of rows L1 and L2. Every one compiles with no `sorry` and no warning. The logs list the axioms of all 77. They follow the record's chain from the bottom up:
+**1. The spine re-proved, independently.** I installed Lean 4.15.0 (core only, no Mathlib) and wrote my own proofs (`checks/lean/Chain.lean`, output `checks/lean/Chain.log`). The file imports nothing from the collection. `Chain.lean` proves 124 theorems: the 72 named in rows 1 to 35 of the table below, and 52 helper lemmas they use. Two more files, `NoIdle.lean` and `Witness.lean`, need Lean 4.36.0 for its ring tactic `grind`, and prove the eight theorems of rows L1 and L2. Every one compiles with no `sorry` and no warning. The logs list the axioms of all 80. They follow the record's chain from the bottom up:
 
 | # | My theorem | The record's statement it re-proves | Axioms |
 |---|---|---|---|
@@ -794,6 +794,7 @@ Billy asked me to follow the math, the logic and the theorems and proofs that ca
 | 32 | `Comparison.compose_gates`, `Comparison.gates_commute_iff` | the Composition Without Axes Theorem, "$$W(a,b)W(c,e)=J^{B(c,b)}W(a+c,b+e).$$" and "two gates commute precisely when $B(c,b)=B(a,e)$" (`3-studies/exchange-and-witnesses/witness-composition/REPORT.md`, lines 119 and 121), for every comparison space, as the source says: "The proof is independent of finite dimension." | `propext` |
 | 33 | `Comparison.witness_exists`, `Comparison.witnesses_separate`, `Comparison.partner_characterization`, `shared_sign` | the Shared Sign Theorem, "If two inputs can be probed independently and their joint answer is disagreement, the full joint profile identifies precisely simultaneous partner reversal." (same file, line 129), for any two separating comparison spaces, with the partner characterization it uses: a change that is constant on all witnesses means equal (0) or partners (1) | standard |
 | 34 | `two_cliques` | the Two Cliques Theorem, "its cross matrix is the identity exactly when each remaining name compares equally to the two anchors and two distinct remaining names compare positively exactly when their answers to the first anchor agree." (`3-studies/exchange-and-witnesses/witness-composition/REPORT.md`, line 89), for any table with zero diagonal. The Two Anchors duality ⟨a_i, b_j⟩ = δ_ij on inequality (line 69) is a case of it | standard |
+| 35 | `Comparison.symplectic_basis`, `Comparison.sumPairs_unique`, `Comparison.even_rank` | spec F4, "their number is exactly `2^rank(D)`, and `rank(D)` is always **even**" (`sources/spec/F4/text.md`, line 13), and F7: every separating comparison space spanned by a finite list has a symplectic basis, and each element has exactly one coordinate list in it. So the space corresponds one-to-one to lists of m bit-pairs: rank 2m, and 2^(2m) elements. The proof builds the basis by projecting the generators with the Four-Name residual map, so the list shortens at each step. The spec's own space, the profiles of D, is such a space by row 25; I did not build that instance in Lean | standard |
 
 **Proofs that need Lean 4.36.0** (its ring tactic `grind`; still core Lean only):
 
@@ -809,7 +810,7 @@ Billy asked me to follow the math, the logic and the theorems and proofs that ca
 | D4 closure, D4 unique minimum | "Verified over 2000 random R."; "Verified exhaustively on 21 trials only; it is also a short standard argument." | proved, row 24 |
 | D5 reach without 1 | "(300/300 trials)" | proved, row 21 |
 | F4 constant 1 on Kₙ | 3,000 random D, K₂ to K₇ | proved, row 26 |
-| F4 rank even; F7: the size of V is 2 to the power rank(D) | 3,000 random D | **not proved here**: needs linear algebra (rank) not in core Lean |
+| F4 rank even; F7: the size of V is 2 to the power rank(D) | 3,000 random D | proved, row 35, for every finitely spanned separating space (the link to the profile space goes through row 25 and is not built in Lean) |
 | F5 four profiles | 1,809 random D | proved, row 25 |
 | F8 pairing well defined, alternating, non-degenerate | 1,323 random D | proved, row 25 |
 | F15 three forms of recovery agree | 3,000 random R | proved, row 1 (and the record's own `Recovery.lean`) |

@@ -74,7 +74,7 @@ When files arrive, rerun `checks/run_all.py` and `checks/obl_eval2.py` over the 
 2. **A semantics document.** Write the evaluator's rules as a plain semantics of the 15 words, with each choice marked against `DICTIONARY.md`, for Billy to rule on.
 3. **More general proofs in Lean** (`checks/lean/Chain.lean`, Lean 4.15 core, no Mathlib). Still open:
    - the Junction Theorem (`descent-3e80-ports`, N = n·2^{r(S)}) in general (the No Idle State Theorem, which this list once mislabeled as the Junction Theorem, is now proved: 1.19 row L1);
-   - the two spec claims still backed only by random trials (`ALGORITHM.md` 1.19, last table): F4/F7 rank (even rank; 2^rank queries); F21 "bounded futures suffice" is now proved (1.19 row 28);
+   - the F4/F7 rank claims and F21 are now proved (1.19 rows 35 and 28); left is building the profile space of D as a Lean instance of the comparison structure, to join row 25 to row 35 formally;
    - the encode budget J_w.
    Each new theorem goes into the table in `ALGORITHM.md` 1.19, and `Chain.log` is refreshed.
 4. **Fold in new material** as it arrives. Index new folders the way `STUDY-INDEX.md` was built, and extend the replays.

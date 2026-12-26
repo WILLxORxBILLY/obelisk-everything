@@ -373,6 +373,177 @@ theorem partner_characterization (sep : ∀ v, (∀ s, C.B s v = false) → v = 
     rw [C.add_assoc, C.add_self, C.add_zero, C.add_comm C.zero d, C.add_zero] at this
     have := congrArg (C.add t) this
     rw [add_cancel_left] at this; exact this
+/-! ### Symplectic basis (spec/F4: "rank(D) is always even"; spec/F7: "`|V| = 2^rank(D)`", both checked there on 3,000
+    random D). Every separating comparison space spanned by a finite list has a symplectic basis (e₁,f₁),…,(e_m,f_m),
+    and every element has exactly one coordinate list in it. So the space corresponds one-to-one to m pairs of bits:
+    the rank is 2m, even, and the number of elements (distinct queries) is 2^(2m). The space is any S ⊆ V closed
+    under addition. -/
+def sumPairs : List (V × V) → List (Bool × Bool) → V
+  | q :: ps, c :: cs => C.add (C.add (C.sm c.1 q.1) (C.sm c.2 q.2)) (sumPairs ps cs)
+  | _, _ => C.zero
+def Ortho : List (V × V) → Prop
+  | [] => True
+  | q :: ps => C.B q.1 q.2 = true ∧
+      (∀ r ∈ ps, C.B q.1 r.1 = false ∧ C.B q.1 r.2 = false ∧ C.B q.2 r.1 = false ∧ C.B q.2 r.2 = false) ∧ Ortho ps
+theorem B_sumPairs_perp (x : V) : ∀ (ps : List (V × V)) (cs : List (Bool × Bool)),
+    (∀ r ∈ ps, C.B r.1 x = false ∧ C.B r.2 x = false) → C.B (C.sumPairs ps cs) x = false
+  | [], _, _ => B_zero_left C x
+  | _ :: _, [], _ => B_zero_left C x
+  | q :: ps, c :: cs, h => by
+    simp only [sumPairs, C.B_add_left, B_sm_left, (h q (List.mem_cons_self q ps)).1, (h q (List.mem_cons_self q ps)).2,
+      B_sumPairs_perp x ps cs (fun r hr => h r (List.mem_cons_of_mem q hr))]
+    simp
+theorem sumPairs_unique : ∀ (ps : List (V × V)), C.Ortho ps → ∀ (cs cs' : List (Bool × Bool)),
+    cs.length = ps.length → cs'.length = ps.length → C.sumPairs ps cs = C.sumPairs ps cs' → cs = cs'
+  | [], _, [], [], _, _, _ => rfl
+  | q :: ps, ⟨hq, hperp, hps⟩, c :: cs, c' :: cs', hl, hl', he => by
+    simp only [List.length_cons, Nat.add_right_cancel_iff] at hl hl'
+    have p2 : ∀ r ∈ ps, C.B r.1 q.2 = false ∧ C.B r.2 q.2 = false := fun r hr =>
+      ⟨by rw [C.B_symm]; exact (hperp r hr).2.2.1, by rw [C.B_symm]; exact (hperp r hr).2.2.2⟩
+    have p1 : ∀ r ∈ ps, C.B r.1 q.1 = false ∧ C.B r.2 q.1 = false := fun r hr =>
+      ⟨by rw [C.B_symm]; exact (hperp r hr).1, by rw [C.B_symm]; exact (hperp r hr).2.1⟩
+    have hqs : C.B q.2 q.1 = true := by rw [C.B_symm]; exact hq
+    have ea := congrArg (fun z => C.B z q.2) he
+    have eb := congrArg (fun z => C.B z q.1) he
+    simp only [sumPairs, C.B_add_left, B_sm_left, C.B_self, hq, hqs, B_sumPairs_perp C _ ps _ p2,
+      B_sumPairs_perp C _ ps _ p1] at ea eb
+    have h1 : c.1 = c'.1 := by revert ea; cases c.1 <;> cases c'.1 <;> simp
+    have h2 : c.2 = c'.2 := by revert eb; cases c.2 <;> cases c'.2 <;> simp
+    have hc : c = c' := Prod.ext h1 h2
+    subst hc
+    have hrest : C.sumPairs ps cs = C.sumPairs ps cs' := by
+      simp only [sumPairs] at he
+      have := congrArg (C.add (C.add (C.sm c.1 q.1) (C.sm c.2 q.2))) he
+      rwa [add_cancel_left, add_cancel_left] at this
+    rw [sumPairs_unique ps hps cs cs' hl hl' hrest]
+  | [], _, _ :: _, _, hl, _, _ => by simp at hl
+  | [], _, [], _ :: _, _, hl', _ => by simp at hl'
+  | _ :: _, _, [], _, hl, _, _ => by simp at hl
+  | _ :: _, _, _ :: _, [], _, hl', _ => by simp at hl'
+theorem sumList_zeros : ∀ l : List V, (∀ x ∈ l, x = C.zero) → C.sumList l = C.zero
+  | [], _ => rfl
+  | a :: l, h => by
+    simp only [sumList, h a (List.mem_cons_self a l), sumList_zeros l (fun x hx => h x (List.mem_cons_of_mem a hx))]
+    exact C.add_zero _
+theorem sumList_drop (r : V → V) (keep : V → Bool) (hk : ∀ x, keep x = false → r x = C.zero) : ∀ l : List V,
+    C.sumList (l.map r) = C.sumList ((l.filter keep).map r)
+  | [] => rfl
+  | a :: l => by
+    cases ha : keep a
+    · rw [List.filter_cons_of_neg (by simp [ha])]
+      simp only [List.map, sumList, hk a ha]
+      rw [C.add_comm, C.add_zero]; exact sumList_drop r keep hk l
+    · rw [List.filter_cons_of_pos ha]
+      simp only [List.map, sumList]; rw [sumList_drop r keep hk l]
+theorem length_filter_lt (keep : V → Bool) (g0 : V) (h0 : keep g0 = false) : ∀ l : List V, g0 ∈ l →
+    (l.filter keep).length < l.length
+  | [], h => absurd h (List.not_mem_nil _)
+  | a :: l, h => by
+    have hle := List.length_filter_le keep l
+    cases ha : keep a
+    · rw [List.filter_cons_of_neg (by simp [ha])]; simp only [List.length_cons]; omega
+    · have hl : g0 ∈ l := by
+        cases List.mem_cons.mp h with
+        | inl e => subst e; rw [h0] at ha; cases ha
+        | inr e => exact e
+      have := length_filter_lt keep g0 h0 l hl
+      rw [List.filter_cons_of_pos ha]; simp only [List.length_cons]; omega
+theorem B_resid_left (d p s w : V) : C.B (C.resid d p s) w = xor (C.B s w) (xor (C.B s p && C.B d w) (C.B s d && C.B p w)) := by
+  unfold resid; rw [C.B_add_left, C.B_add_left, B_sm_left, B_sm_left]
+theorem symplectic_basis : ∀ (n : Nat) (S : V → Prop) (gens : List V), gens.length ≤ n →
+    S C.zero → (∀ x y, S x → S y → S (C.add x y)) → (∀ g ∈ gens, S g) →
+    (∀ v, S v → ∃ l : List V, (∀ x ∈ l, x ∈ gens) ∧ v = C.sumList l) →
+    (∀ w, S w → (∀ s, S s → C.B s w = false) → w = C.zero) →
+    ∃ ps : List (V × V), C.Ortho ps ∧ (∀ r ∈ ps, S r.1 ∧ S r.2) ∧
+      ∀ v, S v → ∃ cs : List (Bool × Bool), cs.length = ps.length ∧ v = C.sumPairs ps cs := by
+  intro n
+  induction n with
+  | zero =>
+    intro S gens hlen _ _ _ hspan _
+    have : gens = [] := List.eq_nil_of_length_eq_zero (by omega)
+    subst this
+    refine ⟨[], trivial, fun r hr => absurd hr (List.not_mem_nil r), fun v hv => ⟨[], rfl, ?_⟩⟩
+    obtain ⟨l, hl, rfl⟩ := hspan v hv
+    cases l with
+    | nil => rfl
+    | cons a _ => exact absurd (hl a (List.mem_cons_self a _)) (List.not_mem_nil a)
+  | succ n ih =>
+    intro S gens hlen hz hadd hgS hspan hsep
+    haveI := Classical.propDecidable
+    by_cases hall : ∀ g ∈ gens, g = C.zero
+    · refine ⟨[], trivial, fun r hr => absurd hr (List.not_mem_nil r), fun v hv => ⟨[], rfl, ?_⟩⟩
+      obtain ⟨l, hl, rfl⟩ := hspan v hv
+      exact sumList_zeros C l (fun x hx => hall x (hl x hx))
+    · have : ∃ g ∈ gens, g ≠ C.zero := Classical.byContradiction fun hn =>
+        hall (fun g hg => Classical.byContradiction fun hne => hn ⟨g, hg, hne⟩)
+      obtain ⟨e, he, hne⟩ := this
+      have : ∃ f, S f ∧ C.B f e = true := Classical.byContradiction fun hn =>
+        hne (hsep e (hgS e he) (fun s hs => by cases h : C.B s e; rfl; exact absurd ⟨s, hs, h⟩ hn))
+      obtain ⟨f, hfS, hfe⟩ := this
+      have hef : C.B e f = true := by rw [C.B_symm]; exact hfe
+      have hsm : ∀ b x, S x → S (C.sm b x) := fun b x hx => by unfold sm; cases b; exact hz; exact hx
+      have hrS : ∀ x, S x → S (C.resid e f x) := fun x hx => by
+        unfold resid; exact hadd _ _ hx (hadd _ _ (hsm _ _ (hgS e he)) (hsm _ _ hfS))
+      have hre : C.resid e f e = C.zero := by
+        unfold resid sm; rw [hef, C.B_self]; simp [C.add_self, C.add_zero]
+      have hlen' : ((gens.filter (fun x => decide (x ≠ e))).map (C.resid e f)).length ≤ n := by
+        rw [List.length_map]
+        have := length_filter_lt (fun x => decide (x ≠ e)) e (by simp) gens he
+        exact Nat.le_of_lt_succ (Nat.lt_of_lt_of_le this hlen)
+      obtain ⟨ps, hortho, hpsS, hpspan⟩ := ih (fun v => S v ∧ C.B e v = false ∧ C.B f v = false)
+        ((gens.filter (fun x => decide (x ≠ e))).map (C.resid e f)) hlen'
+        ⟨hz, B_zero_right C e, B_zero_right C f⟩
+        (fun x y hx hy => ⟨hadd x y hx.1 hy.1, by rw [B_add_right, hx.2.1, hy.2.1]; rfl,
+          by rw [B_add_right, hx.2.2, hy.2.2]; rfl⟩)
+        (fun g hg => by
+          obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hg
+          have hs := resid_silent C e f x hef
+          exact ⟨hrS x (hgS x (List.mem_filter.mp hx).1), hs.1, hs.2⟩)
+        (fun v hv => by
+          obtain ⟨l, hl, hvl⟩ := hspan v hv.1
+          refine ⟨(l.filter (fun x => x ≠ e)).map (C.resid e f), fun x hx => ?_, ?_⟩
+          · obtain ⟨y, hy, rfl⟩ := List.mem_map.mp hx
+            have := List.mem_filter.mp hy
+            exact List.mem_map.mpr ⟨y, List.mem_filter.mpr ⟨hl y this.1, this.2⟩, rfl⟩
+          · rw [← sumList_drop C (C.resid e f) (fun x => decide (x ≠ e))
+              (fun x hx => by have : x = e := by simpa using hx
+                              rw [this]; exact hre) l, ← resid_sumList, ← hvl]
+            exact (resid_fix C e f v (by rw [C.B_symm]; exact hv.2.2) (by rw [C.B_symm]; exact hv.2.1)).symm)
+        (fun w hw hperp => hsep w hw.1 (fun s hs => by
+          have := hperp (C.resid e f s) ⟨hrS s hs, (resid_silent C e f s hef).1, (resid_silent C e f s hef).2⟩
+          rw [B_resid_left, hw.2.1, hw.2.2] at this
+          simpa using this))
+      refine ⟨(e, f) :: ps, ⟨hef, fun r hr => ⟨(hpsS r hr).1.2.1, (hpsS r hr).2.2.1, (hpsS r hr).1.2.2,
+        (hpsS r hr).2.2.2⟩, hortho⟩, fun r hr => ?_, fun v hv => ?_⟩
+      · rcases List.mem_cons.mp hr with rfl | hr'
+        · exact ⟨hgS e he, hfS⟩
+        · exact ⟨(hpsS r hr').1.1, (hpsS r hr').2.1⟩
+      · obtain ⟨cs, hcs, hrv⟩ := hpspan (C.resid e f v)
+          ⟨hrS v hv, (resid_silent C e f v hef).1, (resid_silent C e f v hef).2⟩
+        refine ⟨(C.B v f, C.B v e) :: cs, by simp [hcs], ?_⟩
+        simp only [sumPairs]
+        rw [← hrv]; unfold resid
+        rw [add_left_comm, C.add_self, C.add_zero]
+theorem sumPairs_mem (S : V → Prop) (hz : S C.zero) (hadd : ∀ x y, S x → S y → S (C.add x y)) :
+    ∀ (ps : List (V × V)) (cs : List (Bool × Bool)), (∀ r ∈ ps, S r.1 ∧ S r.2) → S (C.sumPairs ps cs)
+  | [], _, _ => hz
+  | _ :: _, [], _ => hz
+  | q :: ps, c :: cs, h => by
+    have hq := h q (List.mem_cons_self q ps)
+    have hsm : ∀ (b : Bool) x, S x → S (C.sm b x) := fun b x hx => by unfold sm; cases b; exact hz; exact hx
+    exact hadd _ _ (hadd _ _ (hsm _ _ hq.1) (hsm _ _ hq.2)) (sumPairs_mem S hz hadd ps cs (fun r hr => h r (List.mem_cons_of_mem q hr)))
+/-- F4 and F7 together: a separating space spanned by a finite list corresponds one-to-one to lists of m bit-pairs
+    (2m bits), for some m. So its rank 2m is even, and it has 2^(2m) elements. -/
+theorem even_rank (S : V → Prop) (gens : List V) (hz : S C.zero) (hadd : ∀ x y, S x → S y → S (C.add x y))
+    (hgS : ∀ g ∈ gens, S g) (hspan : ∀ v, S v → ∃ l : List V, (∀ x ∈ l, x ∈ gens) ∧ v = C.sumList l)
+    (hsep : ∀ w, S w → (∀ s, S s → C.B s w = false) → w = C.zero) :
+    ∃ (m : Nat) (ps : List (V × V)), ps.length = m ∧ C.Ortho ps ∧
+      (∀ cs : List (Bool × Bool), cs.length = m → S (C.sumPairs ps cs)) ∧
+      (∀ v, S v → ∃ cs : List (Bool × Bool), cs.length = m ∧ v = C.sumPairs ps cs) ∧
+      (∀ cs cs' : List (Bool × Bool), cs.length = m → cs'.length = m → C.sumPairs ps cs = C.sumPairs ps cs' → cs = cs') := by
+  obtain ⟨ps, ho, hpsS, hsp⟩ := symplectic_basis C gens.length S gens (Nat.le_refl _) hz hadd hgS hspan hsep
+  exact ⟨ps.length, ps, rfl, ho, fun cs _ => sumPairs_mem C S hz hadd ps cs hpsS, hsp,
+    fun cs cs' h1 h2 he => sumPairs_unique C ps ho cs cs' h1 h2 he⟩
 end Comparison
 
 /-- The Shared Sign Theorem (witness-composition/REPORT.md, line 129): "If two inputs can be probed independently and
@@ -1515,6 +1686,9 @@ end ObeliskChain
 #print axioms ObeliskChain.Comparison.resid_silent
 #print axioms ObeliskChain.Comparison.four_name_identity
 #print axioms ObeliskChain.Comparison.four_name_theorem
+#print axioms ObeliskChain.Comparison.symplectic_basis
+#print axioms ObeliskChain.Comparison.sumPairs_unique
+#print axioms ObeliskChain.Comparison.even_rank
 #print axioms ObeliskChain.Comparison.compose_gates
 #print axioms ObeliskChain.Comparison.gates_commute_iff
 #print axioms ObeliskChain.Comparison.witness_exists
