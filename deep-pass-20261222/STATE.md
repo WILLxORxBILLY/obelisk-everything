@@ -37,6 +37,10 @@ Earlier results that stand: the 29-class counts (`twentynine_check.py`); in Beal
 - Version 42's "the symmetry premise is a theorem of the grammar". It is two premises, P1 and P2.
 - Version 43's "with the constant 1, nothing takes over". It needed silent comparisons to leave zero-meaning items, which conflicts with the turned-target definition of a trace.
 
+## The chain at its foundation
+
+`open-questions/FROM-OTHERNESS-TO-LIE-ALGEBRAS.md`: otherness gives a binary symplectic space (F7, F8); its one operator form is the Paulis (standard); every .obl word of the bare frame is an operator fact, with turn = quarter-rotation conjugation and produce = commutator (`foundations_operator_check.py`); the process is repeated commutation; reach is the Lie algebra the start generates (checked); the five families are the Pauli Lie algebras (arXiv 2408.00081); above one qubit the process ends at each algebra's one symmetric weighting (checked, not proved).
+
 ## Open
 
 
