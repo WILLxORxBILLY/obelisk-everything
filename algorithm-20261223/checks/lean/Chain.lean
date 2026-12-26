@@ -2995,6 +2995,550 @@ theorem repeated_erasure_exact (a : A) (hA : ∀ b, b ∈ [a]) (hX : lX.Nodup) (
   exact h
 end CapacityConstruction
 
+/-! ## 31. The Junction Theorem, transport layer (3-studies/exchange-and-witnesses/descent-3e80-ports/Proof.md,
+    "Proof · Transport"). In the frame where the minority reads 1 and the majority reads 0 or 2, a state is the minority
+    position x and a bit per site (0 or 2). A request on edge (p, o), pivot first, acts exactly when x is an endpoint:
+    B(a,b) = (2a−b, a) mod 4 then moves the minority across the edge, and the token crossing it changes its bit exactly
+    when it came from the non-pivot end. A sensor (u, v) reads equality of the two values: false when either end holds
+    the minority. Two starts are equivalent when every request word gives the same legality and sensor readings. -/
+section JunctionTransport
+variable {V : Type} [DecidableEq V]
+/-- One request, from the crossing (2a−b, a) mod 4 in the normalized frame. -/
+def jmove (e : V × V) (s : V × (V → Bool)) : V × (V → Bool) :=
+  if s.1 = e.1 then (e.2, fun z => if z = e.1 then !s.2 e.2 else s.2 z)
+  else if s.1 = e.2 then (e.1, fun z => if z = e.2 then s.2 e.1 else s.2 z)
+  else s
+/-- The same request carrying a difference pattern: nothing flips, since a flip changes both starts alike. -/
+def dmove (e : V × V) (s : V × (V → Bool)) : V × (V → Bool) :=
+  if s.1 = e.1 then (e.2, fun z => if z = e.1 then s.2 e.2 else s.2 z)
+  else if s.1 = e.2 then (e.1, fun z => if z = e.2 then s.2 e.1 else s.2 z)
+  else s
+def jrun (w : List (V × V)) (s : V × (V → Bool)) : V × (V → Bool) := w.foldl (fun s e => jmove e s) s
+def drun (w : List (V × V)) (s : V × (V → Bool)) : V × (V → Bool) := w.foldl (fun s e => dmove e s) s
+def legalAt (x : V) (e : V × V) : Bool := decide (x = e.1 ∨ x = e.2)
+def reading (s : V × (V → Bool)) (σ : V × V) : Bool :=
+  if s.1 = σ.1 ∨ s.1 = σ.2 then false else decide (s.2 σ.1 = s.2 σ.2)
+/-- Two starts are equivalent: every word of requests gives the same legality of every request and the same reading of
+    every sensor. -/
+def JEquiv (es sensors : List (V × V)) (s s' : V × (V → Bool)) : Prop :=
+  ∀ w : List (V × V), (∀ e ∈ w, e ∈ es) →
+    (∀ e ∈ es, legalAt (jrun w s).1 e = legalAt (jrun w s').1 e) ∧
+    (∀ σ ∈ sensors, reading (jrun w s) σ = reading (jrun w s') σ)
+/-- Transport: two starts with the same minority position keep the same position, and their bit difference is
+    carried exactly by the flip-free moves. -/
+theorem transport_difference : ∀ (w : List (V × V)) (x : V) (β₁ β₂ : V → Bool),
+    (jrun w (x, β₁)).1 = (drun w (x, fun z => xor (β₁ z) (β₂ z))).1 ∧
+    (jrun w (x, β₂)).1 = (drun w (x, fun z => xor (β₁ z) (β₂ z))).1 ∧
+    ∀ z, xor ((jrun w (x, β₁)).2 z) ((jrun w (x, β₂)).2 z) = (drun w (x, fun z => xor (β₁ z) (β₂ z))).2 z := by
+  intro w
+  induction w with
+  | nil => intro x β₁ β₂; exact ⟨rfl, rfl, fun z => rfl⟩
+  | cons e w ih =>
+    intro x β₁ β₂
+    show (jrun w (jmove e (x, β₁))).1 = (drun w (dmove e (x, _))).1 ∧
+      (jrun w (jmove e (x, β₂))).1 = (drun w (dmove e (x, _))).1 ∧
+      ∀ z, xor ((jrun w (jmove e (x, β₁))).2 z) ((jrun w (jmove e (x, β₂))).2 z) = (drun w (dmove e (x, _))).2 z
+    unfold jmove dmove
+    simp only
+    by_cases h1 : x = e.1
+    · simp only [h1, if_true]
+      have := ih e.2 (fun z => if z = e.1 then !β₁ e.2 else β₁ z) (fun z => if z = e.1 then !β₂ e.2 else β₂ z)
+      have hfun : (fun z => xor (if z = e.1 then !β₁ e.2 else β₁ z) (if z = e.1 then !β₂ e.2 else β₂ z)) =
+          (fun z => if z = e.1 then xor (β₁ e.2) (β₂ e.2) else xor (β₁ z) (β₂ z)) := by
+        funext z; by_cases hz : z = e.1 <;> simp [hz]
+      rw [hfun] at this; exact this
+    · simp only [h1, if_false]
+      by_cases h2 : x = e.2
+      · simp only [h2, if_true]
+        have := ih e.1 (fun z => if z = e.2 then β₁ e.1 else β₁ z) (fun z => if z = e.2 then β₂ e.1 else β₂ z)
+        have hfun : (fun z => xor (if z = e.2 then β₁ e.1 else β₁ z) (if z = e.2 then β₂ e.1 else β₂ z)) =
+            (fun z => if z = e.2 then xor (β₁ e.1) (β₂ e.1) else xor (β₁ z) (β₂ z)) := by
+          funext z; by_cases hz : z = e.2 <;> simp [hz]
+        rw [hfun] at this; exact this
+      · simp only [h2, if_false]
+        exact ih x β₁ β₂
+/-- The Junction Theorem's reduction: two starts with the same minority position are equivalent exactly when their bit
+    difference, carried along any request word, agrees at the two ends of every sensor not touching the minority. -/
+theorem junction_reduction (es sensors : List (V × V)) (x : V) (β₁ β₂ : V → Bool) :
+    JEquiv es sensors (x, β₁) (x, β₂) ↔
+    ∀ w : List (V × V), (∀ e ∈ w, e ∈ es) → ∀ σ ∈ sensors,
+      (drun w (x, fun z => xor (β₁ z) (β₂ z))).1 ≠ σ.1 → (drun w (x, fun z => xor (β₁ z) (β₂ z))).1 ≠ σ.2 →
+      (drun w (x, fun z => xor (β₁ z) (β₂ z))).2 σ.1 = (drun w (x, fun z => xor (β₁ z) (β₂ z))).2 σ.2 := by
+  constructor
+  · intro h w hw σ hσ hu hv
+    have hr := (h w hw).2 σ hσ
+    obtain ⟨e1, e2, e3⟩ := transport_difference w x β₁ β₂
+    unfold reading at hr
+    rw [e1, e2] at hr
+    simp only [hu, hv, or_self, if_false] at hr
+    rw [← e3, ← e3]
+    revert hr
+    cases (jrun w (x, β₁)).2 σ.1 <;> cases (jrun w (x, β₁)).2 σ.2 <;>
+      cases (jrun w (x, β₂)).2 σ.1 <;> cases (jrun w (x, β₂)).2 σ.2 <;> simp
+  · intro h w hw
+    obtain ⟨e1, e2, e3⟩ := transport_difference w x β₁ β₂
+    refine ⟨fun e _ => by rw [e1, e2], fun σ hσ => ?_⟩
+    unfold reading
+    rw [e1, e2]
+    by_cases hu : (drun w (x, fun z => xor (β₁ z) (β₂ z))).1 = σ.1
+    · simp [hu]
+    · by_cases hv : (drun w (x, fun z => xor (β₁ z) (β₂ z))).1 = σ.2
+      · simp [hv]
+      · simp only [hu, hv, or_self, if_false]
+        have := h w hw σ hσ hu hv
+        rw [← e3, ← e3] at this
+        revert this
+        cases (jrun w (x, β₁)).2 σ.1 <;> cases (jrun w (x, β₁)).2 σ.2 <;>
+          cases (jrun w (x, β₂)).2 σ.1 <;> cases (jrun w (x, β₂)).2 σ.2 <;> simp
+theorem drun_append (w1 w2 : List (V × V)) (s : V × (V → Bool)) : drun (w1 ++ w2) s = drun w2 (drun w1 s) :=
+  List.foldl_append _ _ _ _
+def jupd (δ : V → Bool) (a : V) (c : Bool) : V → Bool := fun z => if z = a then c else δ z
+/-- Adjacent sites: distinct, and joined by a named request in either orientation. -/
+def JAdj (es : List (V × V)) (a b : V) : Prop := a ≠ b ∧ ((a, b) ∈ es ∨ (b, a) ∈ es)
+omit [DecidableEq V] in
+theorem jadj_symm (es : List (V × V)) (a b : V) (h : JAdj es a b) : JAdj es b a :=
+  ⟨fun e => h.1 e.symm, h.2.symm⟩
+/-- One step of the vacancy from a to an adjacent b: the token at b moves to a. The pivot does not matter. -/
+theorem dstep (es : List (V × V)) (a b : V) (h : JAdj es a b) :
+    ∃ e ∈ es, ∀ δ : V → Bool, dmove e (a, δ) = (b, jupd δ a (δ b)) := by
+  obtain ⟨hne, h | h⟩ := h
+  · exact ⟨(a, b), h, fun δ => by simp [dmove]; rfl⟩
+  · exact ⟨(b, a), h, fun δ => by simp [dmove, hne]; rfl⟩
+/-- A walk of the vacancy: a list of sites, each adjacent to the one before. -/
+def JWalk (es : List (V × V)) : V → List V → Prop
+  | _, [] => True
+  | a, b :: l => JAdj es a b ∧ JWalk es b l
+def lastV : V → List V → V
+  | a, [] => a
+  | _, b :: l => lastV b l
+def walkPat : (V → Bool) → V → List V → (V → Bool)
+  | δ, _, [] => δ
+  | δ, a, b :: l => walkPat (jupd δ a (δ b)) b l
+theorem walk_word (es : List (V × V)) : ∀ (l : List V) (a : V), JWalk es a l →
+    ∃ w : List (V × V), (∀ e ∈ w, e ∈ es) ∧ ∀ δ, drun w (a, δ) = (lastV a l, walkPat δ a l)
+  | [], a, _ => ⟨[], fun _ h => absurd h (List.not_mem_nil _), fun _ => rfl⟩
+  | b :: l, a, hc => by
+    obtain ⟨e, he, hstep⟩ := dstep es a b hc.1
+    obtain ⟨w, hw, hrun⟩ := walk_word es l b hc.2
+    refine ⟨e :: w, fun x hx => ?_, fun δ => ?_⟩
+    · cases List.mem_cons.mp hx with
+      | inl h => exact h ▸ he
+      | inr h => exact hw x h
+    · show drun w (dmove e (a, δ)) = _
+      rw [hstep δ]; exact hrun _
+omit [DecidableEq V] in
+theorem walk_append (es : List (V × V)) : ∀ (m : List V) (a b : V), JWalk es a m → JAdj es (lastV a m) b →
+    JWalk es a (m ++ [b])
+  | [], _, _, _, h => ⟨h, trivial⟩
+  | c :: m, _, b, hw, h => ⟨hw.1, walk_append es m c b hw.2 h⟩
+omit [DecidableEq V] in
+theorem lastV_append : ∀ (m : List V) (a b : V), lastV a (m ++ [b]) = b
+  | [], _, _ => rfl
+  | c :: m, _, b => lastV_append m c b
+theorem walkPat_off : ∀ (l : List V) (a : V) (δ : V → Bool) (z : V), z ∉ a :: l → walkPat δ a l z = δ z
+  | [], _, _, _, _ => rfl
+  | b :: l, a, δ, z, hz => by
+    show walkPat (jupd δ a (δ b)) b l z = δ z
+    have h1 : z ≠ a := fun e => hz (e ▸ List.mem_cons_self z _)
+    have h2 : z ∉ b :: l := fun h => hz (List.mem_cons_of_mem a h)
+    rw [walkPat_off l b _ z h2]; simp [jupd, h1]
+/-- Walking the vacancy along a simple path a, m, b shifts each token one place back along it. -/
+theorem walk_shift : ∀ (m : List V) (a b : V) (δ : V → Bool), (a :: (m ++ [b])).Nodup →
+    (a :: m).map (walkPat δ a (m ++ [b])) = (m ++ [b]).map δ
+  | [], a, b, δ, _ => by simp [walkPat, jupd]
+  | c :: m, a, b, δ, hn => by
+    have hn' := List.nodup_cons.mp hn
+    have hW : walkPat δ a ((c :: m) ++ [b]) = walkPat (jupd δ a (δ c)) c (m ++ [b]) := rfl
+    rw [hW]
+    show walkPat (jupd δ a (δ c)) c (m ++ [b]) a :: (c :: m).map (walkPat (jupd δ a (δ c)) c (m ++ [b])) =
+      δ c :: (m ++ [b]).map δ
+    rw [walkPat_off (m ++ [b]) c _ a hn'.1, walk_shift m c b _ hn'.2]
+    have ha : a ∉ m ++ [b] := fun h => hn'.1 (List.mem_cons_of_mem c h)
+    have e1 : jupd δ a (δ c) a = δ c := by simp [jupd]
+    rw [e1]
+    congr 1
+    apply List.map_congr_left
+    intro z hz
+    have : z ≠ a := fun e => ha (e ▸ hz)
+    simp [jupd, this]
+omit [DecidableEq V] in
+theorem nodup_last_not_mem : ∀ (m : List V) (b : V), (m ++ [b]).Nodup → b ∉ m
+  | [], _, _ => List.not_mem_nil _
+  | c :: m, b, hn => by
+    have hn' := List.nodup_cons.mp hn
+    intro hb
+    cases List.mem_cons.mp hb with
+    | inl e => exact hn'.1 (e ▸ List.mem_append_right m (List.mem_singleton_self b))
+    | inr h => exact nodup_last_not_mem m b hn'.2 h
+/-- One lap: walk a, m, b and close the cycle back to a. -/
+def lapPat (δ : V → Bool) (a : V) (m : List V) (b : V) : V → Bool :=
+  jupd (walkPat δ a (m ++ [b])) b (walkPat δ a (m ++ [b]) a)
+theorem lap_word (es : List (V × V)) (a b : V) (m : List V) (hw : JWalk es a (m ++ [b])) (hba : JAdj es b a) :
+    ∃ w : List (V × V), (∀ e ∈ w, e ∈ es) ∧ ∀ δ, drun w (a, δ) = (a, lapPat δ a m b) := by
+  obtain ⟨w1, hw1, hr1⟩ := walk_word es (m ++ [b]) a hw
+  obtain ⟨e, he, hstep⟩ := dstep es b a hba
+  refine ⟨w1 ++ [e], fun x hx => ?_, fun δ => ?_⟩
+  · rcases List.mem_append.mp hx with h | h
+    · exact hw1 x h
+    · rw [List.mem_singleton.mp h]; exact he
+  · rw [drun_append, hr1, lastV_append]
+    show dmove e (b, _) = _
+    rw [hstep]; rfl
+theorem lap_off (δ : V → Bool) (a b : V) (m : List V) (z : V) (hz : z ∉ a :: (m ++ [b])) :
+    lapPat δ a m b z = δ z := by
+  have hb : z ≠ b := fun e => hz (List.mem_cons_of_mem a (List.mem_append_right m (List.mem_singleton.mpr e)))
+  simp only [lapPat, jupd, hb, if_false]
+  exact walkPat_off _ a δ z hz
+/-- After a lap the tokens on the cycle are rotated by one place. -/
+theorem lap_shift (δ : V → Bool) (a b h : V) (m t : List V) (hn : (a :: (m ++ [b])).Nodup) (hht : m ++ [b] = h :: t) :
+    (m ++ [b]).map (lapPat δ a m b) = t.map δ ++ [δ h] ∧ lapPat δ a m b b = δ h := by
+  have hs := walk_shift m a b δ hn
+  rw [show (m ++ [b]).map δ = (h :: t).map δ by rw [hht]] at hs
+  simp only [List.map_cons] at hs
+  have hbm : b ∉ m := nodup_last_not_mem m b (List.nodup_cons.mp hn).2
+  have e1 : lapPat δ a m b b = δ h := by simp only [lapPat, jupd, if_true]; exact (List.cons.inj hs).1
+  refine ⟨?_, e1⟩
+  rw [List.map_append, ← (List.cons.inj hs).2]
+  simp only [List.map_cons, List.map_nil, e1]
+  congr 1
+  apply List.map_congr_left
+  intro z hz
+  have : z ≠ b := fun e => hbm (e ▸ hz)
+  simp [lapPat, jupd, this]
+/-- A difference pattern is invisible: along every word, every sensor clear of the vacancy reads the same on both starts. -/
+def JInv (es S : List (V × V)) (x : V) (δ : V → Bool) : Prop :=
+  ∀ w : List (V × V), (∀ e ∈ w, e ∈ es) → ∀ σ ∈ S,
+    (drun w (x, δ)).1 ≠ σ.1 → (drun w (x, δ)).1 ≠ σ.2 → (drun w (x, δ)).2 σ.1 = (drun w (x, δ)).2 σ.2
+theorem jinv_run (es S : List (V × V)) (x y : V) (δ δ' : V → Bool) (h : JInv es S x δ) (w : List (V × V))
+    (hw : ∀ e ∈ w, e ∈ es) (hr : drun w (x, δ) = (y, δ')) : JInv es S y δ' := by
+  intro w2 hw2 σ hσ
+  have e : drun (w ++ w2) (x, δ) = drun w2 (y, δ') := by rw [drun_append, hr]
+  have := h (w ++ w2) (fun e he => by
+    rcases List.mem_append.mp he with h1 | h1
+    · exact hw e h1
+    · exact hw2 e h1) σ hσ
+  rw [e] at this; exact this
+/-- The sensor σ joins a and s, in either order. -/
+def SPair (σ : V × V) (a s : V) : Prop := (σ.1 = a ∧ σ.2 = s) ∨ (σ.1 = s ∧ σ.2 = a)
+theorem read_now (es S : List (V × V)) (y : V) (δ : V → Bool) (h : JInv es S y δ) (σ : V × V) (hσ : σ ∈ S)
+    (a s : V) (hp : SPair σ a s) (hya : y ≠ a) (hys : y ≠ s) : δ a = δ s := by
+  have := h [] (fun _ h => absurd h (List.not_mem_nil _)) σ hσ
+  simp only [drun, List.foldl] at this
+  rcases hp with ⟨h1, h2⟩ | ⟨h1, h2⟩
+  · rw [h1, h2] at this; exact this hya hys
+  · rw [h1, h2] at this; exact (this hys hya).symm
+/-- The first comparison: with the vacancy at a and a sensor from a to s, one step to h brings h's token to a. -/
+theorem first_step (es S : List (V × V)) (a s h : V) (δ : V → Bool) (hinv : JInv es S a δ) (σ : V × V) (hσ : σ ∈ S)
+    (hp : SPair σ a s) (has : a ≠ s) (hah : JAdj es a h) (hhs : h ≠ s) : δ h = δ s := by
+  obtain ⟨e, he, hstep⟩ := dstep es a h hah
+  have hi := jinv_run es S a h δ _ hinv [e] (fun x hx => by rw [List.mem_singleton.mp hx]; exact he) (hstep δ)
+  have := read_now es S h _ hi σ hσ a s hp (fun e => hah.1 e.symm) hhs
+  simp only [jupd, if_true, has.symm, if_false] at this
+  simpa using this
+/-- The lap argument: repeating "one lap, then one step" compares, in turn, every token of the cycle with the
+    sensor's other end. -/
+theorem lap_core (es S : List (V × V)) (a b s h : V) (m t : List V)
+    (hn : (a :: (m ++ [b])).Nodup) (hw : JWalk es a (m ++ [b])) (hba : JAdj es b a) (hht : m ++ [b] = h :: t)
+    (σ : V × V) (hσ : σ ∈ S) (hp : SPair σ a s) (has : a ≠ s) (hF : h ≠ s)
+    (hG : ∀ δ, JInv es S a δ → lapPat δ a m b s = δ s) :
+    ∀ δ, JInv es S a δ → ∀ z ∈ m ++ [b], δ z = δ s := by
+  have hah : JAdj es a h := by rw [hht] at hw; exact hw.1
+  have F : ∀ δ, JInv es S a δ → δ h = δ s := fun δ hi => first_step es S a s h δ hi σ hσ hp has hah hF
+  obtain ⟨w, hwes, hrun⟩ := lap_word es a b m hw hba
+  have hlen : (m ++ [b]).length = t.length + 1 := by rw [hht]; rfl
+  have Q : ∀ j, j ≤ (m ++ [b]).length → ∀ δ, JInv es S a δ → ∀ z ∈ (m ++ [b]).take j, δ z = δ s := by
+    intro j
+    induction j with
+    | zero => intro _ δ _ z hz; simp at hz
+    | succ j ih =>
+      intro hj δ hi z hz
+      have hi2 := jinv_run es S a a δ _ hi w hwes (hrun δ)
+      have ih2 := ih (by omega) _ hi2
+      rw [hht, List.take_succ_cons] at hz
+      cases List.mem_cons.mp hz with
+      | inl e => rw [e]; exact F δ hi
+      | inr hz2 =>
+        have hm : δ z ∈ (List.take j (m ++ [b])).map (lapPat δ a m b) := by
+          rw [List.map_take, (lap_shift δ a b h m t hn hht).1, List.take_append_of_le_length (by simp; omega),
+            ← List.map_take]
+          exact List.mem_map.mpr ⟨z, hz2, rfl⟩
+        obtain ⟨z', hz', e⟩ := List.mem_map.mp hm
+        rw [← e, ih2 z' hz', hG δ hi]
+  intro δ hi z hz
+  exact Q _ (Nat.le_refl _) δ hi z (by rw [List.take_length]; exact hz)
+/-- The block structure of a connected graph, as the source's proof uses it. For a vacancy x, blk x z names the block
+    whose non-entrance sites include z ("each block B has a unique entrance e_B ... The sites B minus e_B partition all
+    sites except x"). These are standard facts of block decompositions; cyc is Whitney's theorem (in a block with three
+    or more sites, an edge and any third site lie on a common cycle). They are supplied, not proved here. -/
+structure JBlocks (es : List (V × V)) (K : Type) where
+  mem : K → V → Prop
+  blk : V → V → K
+  tok_mem : ∀ x z, z ≠ x → mem (blk x z) z
+  ent_self : ∀ x C z, mem C x → mem C z → z ≠ x → blk x z = C
+  ent_keep : ∀ x y, JAdj es x y → ∀ z, z ≠ x → z ≠ y → blk y z = blk x z
+  adj_mem : ∀ x y, JAdj es x y → mem (blk x y) x
+  meet : ∀ C C', C ≠ C' → ∀ a b, mem C a → mem C' a → mem C b → mem C' b → a = b
+  nbr : ∀ C a z, mem C a → mem C z → z ≠ a → ∃ b, mem C b ∧ JAdj es a b
+  cyc : ∀ C a b, mem C a → mem C b → JAdj es a b → ∀ w, mem C w → w ≠ a → w ≠ b →
+    ∃ m : List V, (a :: (m ++ [b])).Nodup ∧ JWalk es a (m ++ [b]) ∧ w ∈ m ∧ ∀ y ∈ m, mem C y
+variable {es S : List (V × V)} {K : Type} (G : JBlocks es K)
+omit [DecidableEq V] in
+/-- "A step in B changes only its own entrance and moves one of its tokens from the new entrance to the old one." -/
+theorem blk_swap (x y : V) (h : JAdj es x y) : G.blk y x = G.blk x y :=
+  G.ent_self y _ x (G.tok_mem x y (fun e => h.1 e.symm)) (G.adj_mem x y h) h.1
+/-- The tokens a sensor can ever see, for vacancy x: those whose block contains an end of the sensor. -/
+def TokP (x : V) (σ : V × V) (z : V) : Prop := z ≠ x ∧ (G.mem (G.blk x z) σ.1 ∨ G.mem (G.blk x z) σ.2)
+def JConst (x : V) (σ : V × V) (δ : V → Bool) : Prop :=
+  ∀ z z', TokP G x σ z → TokP G x σ z' → δ z = δ z'
+theorem tok_fw (x y : V) (h : JAdj es x y) (σ : V × V) (δ : V → Bool) (z : V) (hz : TokP G y σ z) :
+    ∃ z₀, TokP G x σ z₀ ∧ jupd δ x (δ y) z = δ z₀ := by
+  by_cases hzx : z = x
+  · subst hzx
+    refine ⟨y, ⟨fun e => h.1 e.symm, ?_⟩, by simp [jupd]⟩
+    rw [← blk_swap G z y h]; exact hz.2
+  · have hzy : z ≠ y := hz.1
+    refine ⟨z, ⟨hzx, ?_⟩, by simp [jupd, hzx]⟩
+    rw [← G.ent_keep x y h z hzx hzy]; exact hz.2
+theorem tok_pb (x y : V) (h : JAdj es x y) (σ : V × V) (δ : V → Bool) (z : V) (hz : TokP G x σ z) :
+    ∃ z₁, TokP G y σ z₁ ∧ δ z = jupd δ x (δ y) z₁ := by
+  by_cases hzy : z = y
+  · subst hzy
+    refine ⟨x, ⟨h.1, ?_⟩, by simp [jupd]⟩
+    rw [blk_swap G x z h]; exact hz.2
+  · have hzx : z ≠ x := hz.1
+    refine ⟨z, ⟨hzy, ?_⟩, by simp [jupd, hzx]⟩
+    rw [G.ent_keep x y h z hzx hzy]; exact hz.2
+theorem const_fw (x y : V) (h : JAdj es x y) (σ : V × V) (δ : V → Bool) (hc : JConst G x σ δ) :
+    JConst G y σ (jupd δ x (δ y)) := by
+  intro z z' hz hz'
+  obtain ⟨a, ha, ea⟩ := tok_fw G x y h σ δ z hz
+  obtain ⟨b, hb, eb⟩ := tok_fw G x y h σ δ z' hz'
+  rw [ea, eb]; exact hc a b ha hb
+theorem const_pb (x y : V) (h : JAdj es x y) (σ : V × V) (δ : V → Bool) (hc : JConst G y σ (jupd δ x (δ y))) :
+    JConst G x σ δ := by
+  intro z z' hz hz'
+  obtain ⟨a, ha, ea⟩ := tok_pb G x y h σ δ z hz
+  obtain ⟨b, hb, eb⟩ := tok_pb G x y h σ δ z' hz'
+  rw [ea, eb]; exact hc a b ha hb
+theorem const_walk_pb (σ : V × V) : ∀ (l : List V) (x : V) (δ : V → Bool), JWalk es x l →
+    JConst G (lastV x l) σ (walkPat δ x l) → JConst G x σ δ
+  | [], _, _, _, h => h
+  | b :: l, x, δ, hw, h => const_pb G x b hw.1 σ δ (const_walk_pb σ l b _ hw.2 h)
+/-- Token confinement and the collisions: a pattern constant on each sensor's tokens stays so along every word, so
+    no sensor ever tells the two starts apart. -/
+theorem junction_collision (hes : ∀ e ∈ es, e.1 ≠ e.2) (x : V) (δ : V → Bool)
+    (hc : ∀ σ ∈ S, JConst G x σ δ) : JInv es S x δ := by
+  have step : ∀ (e : V × V), e ∈ es → ∀ (y : V) (d : V → Bool), (∀ σ ∈ S, JConst G y σ d) →
+      ∀ σ ∈ S, JConst G (dmove e (y, d)).1 σ (dmove e (y, d)).2 := by
+    intro e he y d hd σ hσ
+    have hne := hes e he
+    by_cases h1 : y = e.1
+    · have hA : JAdj es y e.2 := ⟨by rw [h1]; exact hne, Or.inl (by rw [h1]; exact he)⟩
+      have : dmove e (y, d) = (e.2, jupd d y (d e.2)) := by simp [dmove, h1]; rfl
+      rw [this]; exact const_fw G y e.2 hA σ d (hd σ hσ)
+    · by_cases h2 : y = e.2
+      · have hA : JAdj es y e.1 := ⟨by rw [h2]; exact fun e' => hne e'.symm, Or.inr (by rw [h2]; exact he)⟩
+        have : dmove e (y, d) = (e.1, jupd d y (d e.1)) := by
+          simp only [dmove]; rw [if_neg h1, if_pos h2]; subst h2; rfl
+        rw [this]; exact const_fw G y e.1 hA σ d (hd σ hσ)
+      · have : dmove e (y, d) = (y, d) := by simp [dmove, h1, h2]
+        rw [this]; exact hd σ hσ
+  have run : ∀ (w : List (V × V)), (∀ e ∈ w, e ∈ es) → ∀ (y : V) (d : V → Bool), (∀ σ ∈ S, JConst G y σ d) →
+      ∀ σ ∈ S, JConst G (drun w (y, d)).1 σ (drun w (y, d)).2 := by
+    intro w
+    induction w with
+    | nil => intro _ y d hd; exact hd
+    | cons e w ih =>
+      intro hw y d hd
+      show ∀ σ ∈ S, JConst G (drun w (dmove e (y, d))).1 σ (drun w (dmove e (y, d))).2
+      have := step e (hw e (List.mem_cons_self e w)) y d hd
+      exact ih (fun x hx => hw x (List.mem_cons_of_mem e hx)) _ _ this
+  intro w hw σ hσ h1 h2
+  have hc2 := run w hw x δ hc σ hσ
+  exact hc2 σ.1 σ.2 ⟨fun e => h1 e.symm, Or.inl (G.tok_mem _ σ.1 (fun e => h1 e.symm))⟩
+    ⟨fun e => h2 e.symm, Or.inr (G.tok_mem _ σ.2 (fun e => h2 e.symm))⟩
+omit [DecidableEq V] in
+theorem split_last (m : List V) (b : V) : ∃ h t, m ++ [b] = h :: t := by
+  cases m with
+  | nil => exact ⟨b, [], rfl⟩
+  | cons c m' => exact ⟨c, m' ++ [b], rfl⟩
+/-- A block at the vacancy a that does not contain the sensor's other end s: every token of the block is compared
+    with s ("Each token in C can be brought to u, while v is unchanged"). -/
+theorem out_block (a s : V) (σ : V × V) (hσ : σ ∈ S) (hp : SPair σ a s) (has : a ≠ s) (C : K)
+    (hCa : G.mem C a) (hCs : ¬ G.mem C s) (z : V) (hCz : G.mem C z) (hza : z ≠ a)
+    (δ : V → Bool) (hi : JInv es S a δ) : δ z = δ s := by
+  obtain ⟨b, hCb, hab⟩ := G.nbr C a z hCa hCz hza
+  have hbs : b ≠ s := fun e => hCs (e ▸ hCb)
+  by_cases hzb : z = b
+  · rw [hzb]; exact first_step es S a s b δ hi σ hσ hp has hab hbs
+  · obtain ⟨m, hn, hw, hzm, hmC⟩ := G.cyc C a b hCa hCb hab z hCz hza hzb
+    obtain ⟨h, t, hht⟩ := split_last m b
+    have hmemC : ∀ y ∈ m ++ [b], G.mem C y := by
+      intro y hy
+      rcases List.mem_append.mp hy with h1 | h1
+      · exact hmC y h1
+      · rw [List.mem_singleton.mp h1]; exact hCb
+    have hsout : s ∉ a :: (m ++ [b]) := by
+      intro hm
+      cases List.mem_cons.mp hm with
+      | inl e => exact has e.symm
+      | inr e => exact hCs (hmemC s e)
+    have hF : h ≠ s := fun e => hCs (e ▸ hmemC h (by rw [hht]; exact List.mem_cons_self h t))
+    exact lap_core es S a b s h m t hn hw (jadj_symm es a b hab) hht σ hσ hp has hF
+      (fun δ' _ => lap_off δ' a b m s hsout) δ hi z (List.mem_append_left _ hzm)
+/-- The sensor's own block: a cycle through the sensor edge and any third site of the block compares all its tokens
+    ("A full lap cyclically permutes the other tokens of the cycle. Repeating the lap and first step gives a connected
+    cycle of comparisons on those tokens."). -/
+theorem same_block (a s : V) (σ : V × V) (hσ : σ ∈ S) (hp : SPair σ a s) (has : JAdj es a s) (C : K)
+    (hCa : G.mem C a) (hCs : G.mem C s) (z : V) (hCz : G.mem C z) (hza : z ≠ a) (hzs : z ≠ s)
+    (δ : V → Bool) (hi : JInv es S a δ) : δ z = δ s := by
+  obtain ⟨m, hn, hw, hzm, _⟩ := G.cyc C a s hCa hCs has z hCz hza hzs
+  obtain ⟨h, t, hht⟩ := split_last m s
+  have hsm : s ∉ m := nodup_last_not_mem m s (List.nodup_cons.mp hn).2
+  have hhm : h ∈ m := by
+    cases m with
+    | nil => exact absurd hzm (List.not_mem_nil z)
+    | cons c m' => cases hht; exact List.mem_cons_self _ _
+  have hF : h ≠ s := fun e => hsm (e ▸ hhm)
+  have hah : JAdj es a h := by rw [hht] at hw; exact hw.1
+  exact lap_core es S a s s h m t hn hw (jadj_symm es a s has) hht σ hσ hp has.1 hF
+    (fun δ' hi' => by
+      rw [(lap_shift δ' a s h m t hn hht).2]
+      exact first_step es S a s h δ' hi' σ hσ hp has.1 hah hF) δ hi z (List.mem_append_left _ hzm)
+/-- With the vacancy at one end of a sensor, every token it can ever see is compared with its other end. -/
+theorem pos_core (σ : V × V) (hσ : σ ∈ S) (hsens : JAdj es σ.1 σ.2) (δ : V → Bool) (hi : JInv es S σ.1 δ)
+    (z : V) (hz : TokP G σ.1 σ z) : δ z = δ σ.2 := by
+  have hp : SPair σ σ.1 σ.2 := Or.inl ⟨rfl, rfl⟩
+  have hzu : z ≠ σ.1 := hz.1
+  have hCz := G.tok_mem σ.1 z hzu
+  by_cases hCu : G.mem (G.blk σ.1 z) σ.1
+  · by_cases hCv : G.mem (G.blk σ.1 z) σ.2
+    · by_cases hzv : z = σ.2
+      · rw [hzv]
+      · exact same_block G σ.1 σ.2 σ hσ hp hsens _ hCu hCv z hCz hzu hzv δ hi
+    · exact out_block G σ.1 σ.2 σ hσ hp hsens.1 _ hCu hCv z hCz hzu δ hi
+  · have hCv : G.mem (G.blk σ.1 z) σ.2 := by
+      rcases hz.2 with h | h
+      · exact absurd h hCu
+      · exact h
+    by_cases hzv : z = σ.2
+    · rw [hzv]
+    · obtain ⟨e, he, hstep⟩ := dstep es σ.1 σ.2 hsens
+      have hi2 := jinv_run es S σ.1 σ.2 δ _ hi [e] (fun x hx => by rw [List.mem_singleton.mp hx]; exact he) (hstep δ)
+      have := out_block G σ.2 σ.1 σ hσ (Or.inr ⟨rfl, rfl⟩) (fun e => hsens.1 e.symm) _ hCv hCu z hCz hzv _ hi2
+      simpa [jupd, hzu] using this
+/-- Every sensor sees all the tokens of its blocks: an invisible pattern is constant on them. -/
+theorem junction_seen (hsens : ∀ σ ∈ S, JAdj es σ.1 σ.2)
+    (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y) (x : V) (δ : V → Bool) (hi : JInv es S x δ) :
+    ∀ σ ∈ S, JConst G x σ δ := by
+  intro σ hσ
+  obtain ⟨l, hw, hl⟩ := hconn x σ.1
+  obtain ⟨w, hwes, hrun⟩ := walk_word es l x hw
+  have hi2 := jinv_run es S x _ δ _ hi w hwes (hrun δ)
+  rw [hl] at hi2
+  apply const_walk_pb G σ l x δ hw
+  rw [hl]
+  intro z z' hz hz'
+  rw [pos_core G σ hσ (hsens σ hσ) _ hi2 z hz, pos_core G σ hσ (hsens σ hσ) _ hi2 z' hz']
+/-- The Junction Theorem, exact form. Two starts with the same vacancy give the same answer to every request word
+    exactly when their bit difference is constant on the tokens each sensor can see: the tokens whose block contains
+    an end of that sensor. -/
+theorem junction_exact (hes : ∀ e ∈ es, e.1 ≠ e.2) (hsens : ∀ σ ∈ S, JAdj es σ.1 σ.2)
+    (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y) (x : V) (β₁ β₂ : V → Bool) :
+    JEquiv es S (x, β₁) (x, β₂) ↔ ∀ σ ∈ S, JConst G x σ (fun z => xor (β₁ z) (β₂ z)) := by
+  rw [junction_reduction]
+  exact ⟨fun h => junction_seen G hsens hconn x _ h, fun h => junction_collision G hes x _ h⟩
+omit [DecidableEq V] in
+theorem walk_first_nbr (a z : V) (hza : z ≠ a) (l : List V) (hw : JWalk es a l) (hl : lastV a l = z) :
+    ∃ b, JAdj es a b := by
+  cases l with
+  | nil => exact absurd hl.symm hza
+  | cons b l' => exact ⟨b, hw.1⟩
+/-- "If there are no cut vertices, any one edge suffices." When every edge and every third site lie on a common cycle
+    (2-connectivity in Whitney's form), one sensor on any edge recovers every relative state: two starts with the same
+    vacancy are equivalent exactly when their bits agree up to common complement. -/
+theorem junction_no_cut (hes : ∀ e ∈ es, e.1 ≠ e.2) (hsens : ∀ σ ∈ S, JAdj es σ.1 σ.2) (hS : S ≠ [])
+    (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (hcyc : ∀ a b, JAdj es a b → ∀ w, w ≠ a → w ≠ b →
+      ∃ m : List V, (a :: (m ++ [b])).Nodup ∧ JWalk es a (m ++ [b]) ∧ w ∈ m)
+    (x : V) (β₁ β₂ : V → Bool) :
+    JEquiv es S (x, β₁) (x, β₂) ↔ ∀ z z', z ≠ x → z' ≠ x → xor (β₁ z) (β₂ z) = xor (β₁ z') (β₂ z') := by
+  let G1 : JBlocks es Unit :=
+    { mem := fun _ _ => True, blk := fun _ _ => (), tok_mem := fun _ _ _ => trivial,
+      ent_self := fun _ _ _ _ _ _ => rfl, ent_keep := fun _ _ _ _ _ _ => rfl, adj_mem := fun _ _ _ => trivial,
+      meet := fun C C' h => absurd rfl h,
+      nbr := fun _ a z _ _ hza => by
+        obtain ⟨l, hw, hl⟩ := hconn a z
+        obtain ⟨b, hb⟩ := walk_first_nbr a z hza l hw hl
+        exact ⟨b, trivial, hb⟩,
+      cyc := fun _ a b _ _ hab w _ hwa hwb => by
+        obtain ⟨m, h1, h2, h3⟩ := hcyc a b hab w hwa hwb
+        exact ⟨m, h1, h2, h3, fun _ _ => trivial⟩ }
+  rw [junction_exact G1 hes hsens hconn]
+  constructor
+  · intro h z z' hz hz'
+    obtain ⟨σ, hσ⟩ : ∃ σ, σ ∈ S := by
+      cases S with
+      | nil => exact absurd rfl hS
+      | cons σ _ => exact ⟨σ, List.mem_cons_self σ _⟩
+    exact h σ hσ z z' ⟨hz, Or.inl trivial⟩ ⟨hz', Or.inl trivial⟩
+  · intro h σ _ z z' hz hz'
+    exact h z z' hz.1 hz'.1
+omit [DecidableEq V] in
+theorem walk_enter (T : V → Prop) : ∀ (l : List V) (c : V), JWalk es c l → ¬ T c → T (lastV c l) →
+    ∃ p q, JAdj es p q ∧ ¬ T p ∧ T q
+  | [], _, _, hc, hl => absurd hl hc
+  | b :: l, c, hw, hc, hl => by
+    by_cases hb : T b
+    · exact ⟨c, b, hw.1, hc, hb⟩
+    · exact walk_enter T l b hw.2 hb hl
+/-- "The position is determined by the set of legal edges, its star. Distinct stars cannot coincide on a connected
+    simple graph with at least three sites." -/
+theorem junction_position (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (h3 : ∀ a b : V, ∃ z, z ≠ a ∧ z ≠ b) (x x' : V) (hxx : x ≠ x') (β β' : V → Bool) :
+    ¬ JEquiv es S (x, β) (x', β') := by
+  intro h
+  have legal := fun e (he : e ∈ es) => (h [] (fun _ h => absurd h (List.not_mem_nil _))).1 e he
+  have key : ∀ p q, JAdj es p q → (q = x ∧ p ≠ x') ∨ (q = x' ∧ p ≠ x) → False := by
+    intro p q hpq hcase
+    rcases hpq.2 with he | he
+    · have := legal (p, q) he
+      simp only [jrun, List.foldl, legalAt] at this
+      rcases hcase with ⟨h1, h2⟩ | ⟨h1, h2⟩
+      · subst h1; simp [h2, Ne.symm hxx, Ne.symm hpq.1] at this <;> first | exact h2 this.symm | exact h2 this
+      · subst h1; simp [h2, hxx, Ne.symm hpq.1] at this <;> first | exact h2 this.symm | exact h2 this
+    · have := legal (q, p) he
+      simp only [jrun, List.foldl, legalAt] at this
+      rcases hcase with ⟨h1, h2⟩ | ⟨h1, h2⟩
+      · subst h1; simp [h2, Ne.symm hxx, Ne.symm hpq.1] at this <;> first | exact h2 this.symm | exact h2 this
+      · subst h1; simp [h2, hxx, Ne.symm hpq.1] at this <;> first | exact h2 this.symm | exact h2 this
+  obtain ⟨l, hw, hl⟩ := hconn x x'
+  obtain ⟨y, hxy⟩ := walk_first_nbr x x' (Ne.symm hxx) l hw hl
+  by_cases hyx : y = x'
+  · subst hyx
+    obtain ⟨z, hz1, hz2⟩ := h3 x y
+    obtain ⟨l2, hw2, hl2⟩ := hconn z x
+    obtain ⟨p, q, hpq, hp, hq⟩ := walk_enter (fun v => v = x ∨ v = y) l2 z hw2 (by simp [hz1, hz2]) (Or.inl hl2)
+    simp only [not_or] at hp
+    rcases hq with hq | hq
+    · exact key p q hpq (Or.inl ⟨hq, hp.2⟩)
+    · exact key p q hpq (Or.inr ⟨hq, hp.1⟩)
+  · exact key y x (jadj_symm es x y hxy) (Or.inl ⟨rfl, hyx⟩)
+/-- The Junction Theorem's classification of all starts: two starts are equivalent exactly when the vacancy is the same
+    and the bit difference is constant on the tokens each sensor can see. -/
+theorem junction_classes (hes : ∀ e ∈ es, e.1 ≠ e.2) (hsens : ∀ σ ∈ S, JAdj es σ.1 σ.2)
+    (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y) (h3 : ∀ a b : V, ∃ z, z ≠ a ∧ z ≠ b)
+    (x x' : V) (β₁ β₂ : V → Bool) :
+    JEquiv es S (x, β₁) (x', β₂) ↔ x = x' ∧ ∀ σ ∈ S, JConst G x σ (fun z => xor (β₁ z) (β₂ z)) := by
+  constructor
+  · intro h
+    by_cases hx : x = x'
+    · subst hx; exact ⟨rfl, (junction_exact G hes hsens hconn x β₁ β₂).mp h⟩
+    · exact absurd h (junction_position hconn h3 x x' hx β₁ β₂)
+  · intro ⟨hx, hc⟩
+    subst hx; exact (junction_exact G hes hsens hconn x β₁ β₂).mpr hc
+end JunctionTransport
+
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -3053,6 +3597,22 @@ end ObeliskChain
 #print axioms ObeliskChain.capacity_attained
 #print axioms ObeliskChain.capacity_exact
 #print axioms ObeliskChain.repeated_erasure_exact
+#print axioms ObeliskChain.transport_difference
+#print axioms ObeliskChain.junction_reduction
+#print axioms ObeliskChain.dstep
+#print axioms ObeliskChain.walk_shift
+#print axioms ObeliskChain.lap_shift
+#print axioms ObeliskChain.lap_core
+#print axioms ObeliskChain.blk_swap
+#print axioms ObeliskChain.junction_collision
+#print axioms ObeliskChain.out_block
+#print axioms ObeliskChain.same_block
+#print axioms ObeliskChain.pos_core
+#print axioms ObeliskChain.junction_seen
+#print axioms ObeliskChain.junction_exact
+#print axioms ObeliskChain.junction_no_cut
+#print axioms ObeliskChain.junction_position
+#print axioms ObeliskChain.junction_classes
 #print axioms ObeliskChain.Comparison.compose_gates
 #print axioms ObeliskChain.Comparison.gates_commute_iff
 #print axioms ObeliskChain.Comparison.witness_exists
