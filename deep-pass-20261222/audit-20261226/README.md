@@ -9,3 +9,9 @@ The main kinds this time:
 4. "Not conjugate for any record" when one record (the trivial one) is conjugate.
 5. Claims from one start stated for all starts (bases, uniform starts, the classification's span condition).
 6. A decision of Billy's (2026-12-26) taken in another session and not yet recorded here.
+
+## Fourth audit: versions 51 to 55 (Dec 26)
+
+One more independent checker read versions 51 to 55 (`G.jsonl`, 14 findings: 1 high, 4 medium, 9 low). The fixes are in version 57.
+- **High:** "two anchors make stops less rare" compared different kinds of law. Within the same kind, stops are rarer with two anchors.
+- **Medium:** covariances were called correlations; the one-anchor counts depend on how a selected silent pair is counted; "the usual effect of a priority" was stated beyond what was tested; and the loop theorem needed the hypothesis that the law is a fixed function of the two profiles.

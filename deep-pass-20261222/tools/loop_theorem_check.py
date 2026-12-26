@@ -46,12 +46,12 @@ def predict(L):
     # longest path among reachable (acyclic)
     memo = {}
     def lp(x):
-        if x not in memo: memo[x] = 1 + max([lp(y) for y in arrows[x]] or [0])
+        if x not in memo: memo[x] = max([1 + lp(y) for y in arrows[x]] or [0])   # longest path in arrows
         return memo[x]
     return 'stops', 1 + max([lp(x) for x in first] or [0])
-ok = True; tested = 0
+ok = True; tested = 0; exact = 0; stopped = 0
 def test(L):
-    global ok, tested
+    global ok, tested, stopped, exact
     if not any(L(u, v) for u in nz for v in nz if u != v): return
     tested += 1
     grew = run(L)
@@ -60,6 +60,7 @@ def test(L):
     else:
         last = max([i + 1 for i, g in enumerate(grew) if g] or [0])
         ok &= grew[-1] == 0 and last <= bound
+        stopped += 1; exact += (last == bound)
 # one-anchor laws: all Boolean functions of (B(u,v), B(w,u), B(w,v)) vanishing at 000, plus their versions
 w = 1
 from itertools import product
@@ -75,4 +76,5 @@ for w1, w2 in ((1, 4), (1, 2)):
     for mask in range(1, 1 << len(cps)):
         A = {frozenset(cp) for i, cp in enumerate(cps) if mask >> i & 1}
         test(lambda u, v, A=A, cls=cls: B(u, v) and frozenset({cls(u), cls(v)}) in A)
+print('laws that stop: %d; stopping round equal to the bound 1 + longest arrow path: %d' % (stopped, exact))
 print(('PASS' if ok else 'FAIL') + ' the loop theorem holds on all %d laws tested (%d one-anchor laws, silent pairs included; %d two-anchor class laws): never stops exactly when a loop is reachable from the first products, and otherwise stops by round 1 + longest arrow path' % (tested, n1, tested - n1))

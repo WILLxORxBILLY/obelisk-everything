@@ -23,7 +23,7 @@ ok = True
 def check(name, c):
     global ok
     ok &= c; print(('PASS ' if c else 'FAIL ') + name)
-for k in (1, 2, 3):
+for k, silent_mode in ((1, 'copy'), (2, 'copy'), (3, 'copy'), (2, 'nothing')):
     P, B = space(k); nz = [v for v in P if v]; w = 1
     pairs = [(u, v) for u in P for v in P]
     tt = lambda f: sum(f(u, v) << i for i, (u, v) in enumerate(pairs))
@@ -46,6 +46,7 @@ for k in (1, 2, 3):
                     now = cur[u] * cur[v] - (cur[u] if u == v else 0)
                     before = prev[u] * prev[v] - (prev[u] if u == v else 0)
                     if now - before:
+                        if silent_mode == 'nothing' and not B(u, v): continue   # a silent pair produces nothing
                         nxt[T(u, v)] += now - before; new_total += now - before
             prev, cur = cur, nxt; grew.append(new_total)
         if grew[-1] == 0:
@@ -59,8 +60,10 @@ for k in (1, 2, 3):
             out['never stops'] += 1
             grow_set = frozenset(x for x in nz if cur[x] > prev[x])
             reach_sizes[len(grow_set)] = reach_sizes.get(len(grow_set), 0) + 1
+    print('[silent pairs: %s] ' % ('leave a copy T_u(v) = v' if silent_mode == 'copy' else 'produce nothing'), end='')
     print('N = %d: %d laws with one anchor; %s; the ones that stop do so after rounds %s; the ones that never stop keep growing in %s meanings'
           % (len(P), len(laws), out, dict(sorted(stop_rounds.items())), dict(sorted(reach_sizes.items()))))
-    check(' N = %d: some anchored laws meet decision 1 and stop, and some never stop' % len(P), out['stops'] > 0 and out['never stops'] > 0)
-    check(' N = %d: every law that stops performs, among positive pairs, exactly those with both items other to the anchor (what they produce is silent to the anchor)' % len(P), stopper_ok)
+    check(' N = %d (%s): some anchored laws meet decision 1 and stop, and some never stop' % (len(P), silent_mode), out['stops'] > 0 and out['never stops'] > 0)
+    if silent_mode == 'copy':
+        check(' N = %d: every law that stops performs, among positive pairs, exactly those with both items other to the anchor (what they produce is silent to the anchor)' % len(P), stopper_ok)
 print('ALL PASS' if ok else 'SOME FAIL')

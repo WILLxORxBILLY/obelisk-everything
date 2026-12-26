@@ -26,9 +26,11 @@ Agent-written, 2026-12-26 (UTC). STATE.md says a priority or a stop belongs to a
 
 ## So (my reading)
 
-A single priority almost never stops the process. What it does is shape the weights: it confines or tilts the growth toward the meanings that are other to the anchor, silent to it, or not it. The one way a priority can make a stop is to admit only items other to the anchor. Those items, compared with each other, produce only items silent to it.
+In the laws tested (one anchor, full start, six rounds), a single priority almost never stops the process. It shapes the weights instead, confining or tilting the growth toward the meanings that are other to the anchor, silent to it, or not it. A separate check found 117 of the 119 laws that never stop give non-uniform weights. The one way such a priority makes a stop is to admit, among positive pairs, only pairs of items other to the anchor. Those items, compared with each other, produce only items silent to it.
 
-So "a stop is a fact about a formulation" is true, but such a stop is narrow. In the formulations tested here, the usual effect of a priority is a different weight, not an end.
+**This depends on how a selected silent pair is counted** (corrected after the fourth audit). The counts above let a selected silent pair leave a new item, the turned target T_u(v) = v, as on the other branch. If a silent pair produces nothing (the .obl word `produce` gives 0, as `ROOTS.md` says), then at N = 16, 8 of the 120 laws meeting decision 1 stop, all after one round, and 112 never stop (checked).
+
+So "a stop is a fact about a formulation" is true. In the formulations tested here (one anchor, full start, six rounds), stops are narrow, and the usual effect of a priority is a different weight.
 
 ## Limits
 
@@ -51,7 +53,7 @@ Under decision 4, a law with anchors w1 and w2 reads each item through its two c
 - **Stops after one round, exactly when no class it produces is a class it admits.** A product's class is the sum of its parents' classes, because readings add: B(w, u + v) = B(w, u) + B(w, v).
 - **Never stops, exactly when a loop can be reached.** Draw an arrow from each class p to p + c, for each admitted class pair {p, c}. The law never stops exactly when these arrows, followed from the classes it produces, reach a loop. Without a loop every chain of products ends, so the law stops; the longest chain here is two rounds.
 
-**So (my reading).** Two anchors make stops less rare (about 6% of these laws against 1 in 120 for one anchor), and they allow stops after more than one round. But the rule stays one line: a priority stops exactly when what it produces cannot lead back, through classes it admits, to where it started.
+**So (my reading).** Compared within the same kind of law (positive pairs admitted by class pair), two anchors make stops rarer, not more common: 1 of 7 laws stop with one anchor (14%), against 6.1% with two silent anchors and 3.0% with two positive anchors. (Corrected after the fourth audit: version 54 compared this with the one-anchor grammar laws and called stops less rare.) Two anchors do allow stops after more than one round. The rule stays one line: a priority never stops exactly when what it produces reaches a loop.
 
 The one-anchor parity law is the simplest such case. Its admitted classes ("other to w") never contain a product. With several anchors, the readings against any combination of them add the same way, since B(w1 + w2, x) = B(w1, x) + B(w2, x). So admitting the class "odd against some combination of anchors" is the one-anchor parity law for that combined anchor.
 
@@ -65,7 +67,7 @@ The one-anchor parity law is the simplest such case. Its admitted classes ("othe
 Check: `../tools/loop_theorem_check.py` (log beside it).
 
 **Setting.**
-- A law L(u, v) that reads profiles only (decision 4). It may use any anchors, and may select silent pairs too.
+- A law L(u, v) that is a fixed function of the two profiles of the pair (decision 4). It may use any anchors, and may select silent pairs too. (Added after the fourth audit: decision 4 also allows laws that read item counts, and those are outside this theorem.)
 - The run is under reading I, from one item for every nonzero meaning.
 - Each round performs every selected ordered pair of distinct existing items not yet performed, and leaves a trace with profile T_u(v).
 
@@ -79,6 +81,6 @@ Check: `../tools/loop_theorem_check.py` (log beside it).
 
 **Checked:** on all 127 one-anchor laws (silent pairs included) and all 2,045 two-anchor class laws at N = 16. For each, "never stops" matches "loop reachable", and the stopping round is within the bound.
 
-**What it says (my reading).** Under decision 4 and reading I, whether a formulation ever ends is a question about one finite graph: from what it first produces, can it come back? The class-level rule in the previous section is that graph seen through the anchors' reading classes. The one-anchor parity stop is the case where the first products have no arrows at all.
+**What it says (my reading).** Under decision 4 and reading I, whether a formulation ever ends is a question about one finite graph: from what it first produces, can it come back? The class-level rule in the previous section is a version of that graph through the anchors' reading classes; it is checked on those laws, not derived from the theorem. The one-anchor parity stop is the case where the first products have no arrows at all.
 
 **Limits.** The full start is used in the first half of the proof (every partner profile has an item). From other starts the same argument needs the partner items to exist, which the start's positive closure decides.

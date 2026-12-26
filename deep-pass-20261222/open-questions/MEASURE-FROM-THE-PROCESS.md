@@ -84,9 +84,9 @@ So "which weights" comes down to "which family", and that is a fact about the gi
 
 Check: `../tools/joint_check.py` (log beside it), exact. Each family carries its own uniform weight. So take two distinct probes p and q in a family, and read a member w with that weight. Does the correlation of their ±1 readings depend on how p and q compare with each other?
 
-**In the full family, no.** The correlation is the same for probes that compare positively and for probes that compare silently: −16/225 at rank 4 and −64/3,969 at rank 6, which is −N/(N − 1)² (checked). Over the whole space, zero included, every two distinct probes read exactly uncorrelated. That is the standard fact that the ±1 readings are characters of the space, and distinct characters are orthogonal (checked). The small negative correlation is the missing zero meaning again. At rank 4, the edges on 6 marks are the full family and behave the same (checked), as the classification says.
+**In the full family, no.** The covariance of the two ±1 readings is the same for probes that compare positively and for probes that compare silently: −16/225 at rank 4 and −64/3,969 at rank 6, which is −N/(N − 1)²; the correlation is −1/(N − 2) (checked). (Corrected after the fourth audit: these numbers are covariances; version 51 called them correlations.) Over the whole space, zero included, every two distinct probes read exactly uncorrelated. That is the standard fact that the ±1 readings are characters of the space, and distinct characters are orthogonal (checked). The small negative correlation is the missing zero meaning again. At rank 4, the edges on 6 marks are the full family and behave the same (checked), as the classification says.
 
-**In every other family, yes.** The correlation is one number for positive pairs and another for silent pairs. Checked:
+**In every other family tested (ranks 4 and 6, one item per member), yes.** The covariance is one number for positive pairs and another for silent pairs. Checked:
 
 | Rank | Family | Positive pairs | Silent pairs |
 |---|---|---:|---:|
@@ -114,3 +114,17 @@ Check: `../tools/many_readings_check.py` (log beside it): every independent set 
 - the readings hide how the probes compare.
 
 **Limits.** The full family only. For the other families, joint readings already show how the probes compare (previous section); more than two readings are not worked out there.
+
+## What fixes the joint law of several readings (Dec 26)
+
+Check: `../tools/probe_relations_check.py` (log beside it). Exhaustive at rank 4; at rank 6, all pairs and 6,000 random triples per family (fixed seed).
+
+**The result.** In every family, with its own weight (one item per member), the joint law of two or three readings is fixed by two things:
+- how the probes compare with each other;
+- whether one probe is the sum of the others.
+
+In the full family only the sums matter: probes that compare differently but have the same sums read alike. In every other connected family the comparisons matter too (checked). The six-point set at rank 4, which is not connected, is fixed by comparisons and sums as well, but is not counted among the connected families.
+
+**So (my reading).** What the probes are to each other fixes what they read together. A smaller family turns the comparisons among the probes into reading statistics, so it can measure them. The full family cannot: its readings depend only on which probes are sums of which, and that is the "nothing is one short" fact of the previous section.
+
+**Limits.** Two and three probes; ranks 4 and 6; sampled triples at rank 6.

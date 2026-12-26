@@ -1,10 +1,12 @@
-N = 4: 64 laws with one anchor; {'no positive': 8, 'stops': 8, 'never stops': 48}; the ones that stop do so after rounds {1: 8}; the ones that never stop keep growing in {2: 24, 3: 24} meanings
-PASS  N = 4: some anchored laws meet decision 1 and stop, and some never stop
+[silent pairs: leave a copy T_u(v) = v] N = 4: 64 laws with one anchor; {'no positive': 8, 'stops': 8, 'never stops': 48}; the ones that stop do so after rounds {1: 8}; the ones that never stop keep growing in {2: 24, 3: 24} meanings
+PASS  N = 4 (copy): some anchored laws meet decision 1 and stop, and some never stop
 PASS  N = 4: every law that stops performs, among positive pairs, exactly those with both items other to the anchor (what they produce is silent to the anchor)
-N = 16: 128 laws with one anchor; {'no positive': 8, 'stops': 1, 'never stops': 119}; the ones that stop do so after rounds {1: 1}; the ones that never stop keep growing in {6: 5, 8: 12, 14: 42, 15: 60} meanings
-PASS  N = 16: some anchored laws meet decision 1 and stop, and some never stop
+[silent pairs: leave a copy T_u(v) = v] N = 16: 128 laws with one anchor; {'no positive': 8, 'stops': 1, 'never stops': 119}; the ones that stop do so after rounds {1: 1}; the ones that never stop keep growing in {6: 5, 8: 12, 14: 42, 15: 60} meanings
+PASS  N = 16 (copy): some anchored laws meet decision 1 and stop, and some never stop
 PASS  N = 16: every law that stops performs, among positive pairs, exactly those with both items other to the anchor (what they produce is silent to the anchor)
-N = 64: 128 laws with one anchor; {'no positive': 8, 'stops': 1, 'never stops': 119}; the ones that stop do so after rounds {1: 1}; the ones that never stop keep growing in {30: 5, 32: 12, 62: 42, 63: 60} meanings
-PASS  N = 64: some anchored laws meet decision 1 and stop, and some never stop
+[silent pairs: leave a copy T_u(v) = v] N = 64: 128 laws with one anchor; {'no positive': 8, 'stops': 1, 'never stops': 119}; the ones that stop do so after rounds {1: 1}; the ones that never stop keep growing in {30: 5, 32: 12, 62: 42, 63: 60} meanings
+PASS  N = 64 (copy): some anchored laws meet decision 1 and stop, and some never stop
 PASS  N = 64: every law that stops performs, among positive pairs, exactly those with both items other to the anchor (what they produce is silent to the anchor)
+[silent pairs: produce nothing] N = 16: 128 laws with one anchor; {'no positive': 8, 'stops': 8, 'never stops': 112}; the ones that stop do so after rounds {1: 8}; the ones that never stop keep growing in {6: 16, 8: 24, 14: 24, 15: 48} meanings
+PASS  N = 16 (nothing): some anchored laws meet decision 1 and stop, and some never stop
 ALL PASS
