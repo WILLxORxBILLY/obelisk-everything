@@ -16,7 +16,7 @@ Not all of this text has the same root. This table says which part has what.
 | 7, 9, 13 to 18 | The signed records of Dec 12 and the balanced turn of Dec 21; the cone, the cell and the point A of `Primitives.lean` | Entropy as a state with its copy, and distance |
 | 10, 11 | F21 and F22; sovereignty as in the Dec 8 Lean core | |
 | 12 | F16 | That the state fixes the next act. The register calls this A2 and leaves it out |
-| 19 to 28 | Only `word`, on more than one site | **Most of it.** One table of amounts for two sides, the meeting question, the sphere, the frames, the groups. This is known mathematics of quantum states, worked out again here. The names are mine |
+| 19 to 28 | Only `word`, on more than one site. Since Dec 26: the amounts of one pair of inputs, and the cone, are counts (`obl/43-Amounts`, `checks/Amounts.lean`) | **Most of it.** The table of amounts for two sides at once, the meeting question, the sphere, the frames, the groups. This is known mathematics of quantum states, worked out again here. The names are mine |
 | 29 | "Two meet through a shared port"; `line`, `compose` | That the state is a pairing of ends |
 | 30 | `port`, `line`, `witness`, `compose`; `SharedPorts.lean`. A `line` in the dictionary is just the question of step 30: two different ports, a square above zero, and two opposite signs | |
 | 31 | | The law is the known rule for asking a set of charges that are silent to each other. It is not in the register. Its "full state" is not shown to be the state of F22 |

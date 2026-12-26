@@ -1,8 +1,8 @@
 # The derivation, in .obl
 
-Agent-written, 2026-12-24 to 26. Forty-two programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
+Agent-written, 2026-12-24 to 26. Forty-three programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
 
-**Result.** 416 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all forty-two: 467 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 416 of 416.
+**Result.** 421 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all forty-three: 472 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 421 of 421.
 
 **One command checks all of it, from this repo alone:** `python3 -I obl-20261223/obl/check.py`. It builds the compiler too. About two minutes.
 
@@ -50,6 +50,7 @@ Agent-written, 2026-12-24 to 26. Forty-two programs, in the 32-word language, ru
 | `40-Stuck` | At the limit, to learn one must tell | F15, F20 | |
 | `41-Done` | Can a ring know that it is done | F12, F13, F15, F22 | |
 | `42-KeepLaw` | What to keep can be how things compare | F15, F22 | |
+| `43-Amounts` | Amounts are counts, and their table is the least record | F15, F22 | |
 
 ## What was proved here before, and by whom it should be credited
 
@@ -259,6 +260,20 @@ Run 8 was a ring. No "free" was ever put there, as `Ring.no_first_free` says, an
 
 The mathematics is known in part: that holders with no names on a ring can not tell rings apart is Angluin's local view argument (1980). What is new here is the Obelisk reading: the same supplied thing that A2 needs for a choice is what an ending needs.
 
+## Where amounts come from
+
+Until now amounts entered .obl from outside: `port(u, v)` is handed its two numbers, as in `10-When`. The record had a way to get them: `3-studies/otherness/axiom-return-1220` (Dec 20) starts from one two-answer question and recovers the signed law, every rational direction and the cone. Its proofs need Mathlib, so here they were read, not run. `../checks/Amounts.lean` proves the chain again in Lean core, and `43-Amounts` asks the last step in .obl.
+
+1. **The net count is forced.** Among readings of batches that add when batches are put together and cancel opposite answers, there is one: matches less mismatches (`Amounts.only_net`).
+2. **The square comes from `other`.** Count `other` over every ordered pair of answers in a batch, the pair of an answer with itself included: it is the square of the net count. Over two batches it is the product (`Amounts.square`, `Amounts.cross_eq`).
+3. **Pooled, it is never negative, and that is the cone.** For pooled batches, A D − B B is a sum of squares, one for each two batches. With t = A + D, x = 2B, z = A − D: t t − x x − z z = 4 (A D − B B) ≥ 0 (`Amounts.table_nonneg`, `Amounts.cone`). This is the cone of steps 13 and 18.
+4. **The table is exactly what must be kept.** For any later probe (read u times one input and v times the other, then compare), the answer is u u A + 2 u v B + v v D (`Amounts.probe_eq`), and three probes give A, B, D back (`Amounts.three_probes`). So the table is the least record for these futures: F22 again, now with numbers. `43-Amounts` checks it with the compiler.
+5. **The directions handed to `port` are built by counting.** With a swap and a sign only, two histories at a time give just the axes and diagonals. With three at a time, or with the first input put in both places, every direction comes (`../checks/amounts_checks.py`, the table of axiom-return section 4 again). The five that `10-When` was handed, (1,0), (0,1), (1,1), (1,−1), (2,1), are all built: (2,1) is (1,0) with the first count put in both places, added to (1,0).
+
+**What is supplied** (the algorithm's step 2). Counting with repeats. That a reading adds and cancels: given that, the net count is forced. That every ordered pair is compared, the diagonal included: given that, the square is forced. That batches are pooled. That the futures are "probe, then compare": given that, the table is the least record. Numbers that are not fractions: no finite count gives them. Which direction is seen, and any time or energy: not given by any of this.
+
+**What is still outside.** This roots the amounts of one pair of inputs. Two sides at once, with their joint tables (steps 19 to 28), are not done in this way.
+
 ## Which port next
 
 This was the last open part of A2. The collection had the pieces, proved. `23-Next` and `24-NoPick` ask them in .obl.
@@ -325,6 +340,6 @@ These have no .obl words. They stay outside until .obl has a reason for them.
 - `checked/` has the receipt and the certificate of each program.
 - The compiler needs a library from obelisk-v8 that is not in the collection. `obelisk-core-stand-in/` is a small one that I wrote in its place: the comparison table and the receipt. Another session (`framework-20261223`) wrote its own, without knowing of this one. The first nineteen programs here give the same claims and the same answers with theirs (one, `7-Pass`, numbers its profiles in another way inside), and all 13,086 of their judgments hold with mine. With it, the compiler gives the same results as the five saved example receipts, the same dictionary receipt byte for byte, and the same certificates byte for byte for examples 01 and 04.
 - `ForceDictionary.lean` and the 19 files under it were built from the collection. `StandardComplexity.lean` needs Mathlib and was not built. Its import line is taken out of the certificates here. None of them uses it.
-- `6-Private` needs `-DmaxRecDepth=100000 -DmaxHeartbeats=4000000`, because it has 16 states. 10 to 42 were run with the same settings.
+- `6-Private` needs `-DmaxRecDepth=100000 -DmaxHeartbeats=4000000`, because it has 16 states. 10 to 43 were run with the same settings.
 - The compiler gives a joint record its numbers in the order its rows first appear, and not as bits. A first form of `18-Repeat` got this wrong, and some of its claims passed without testing anything. It was rewritten. No other program depends on it, except three lines of `3-Order`, where the two orders are the same.
 - No collected file was changed. All building was done in a scratch folder.
