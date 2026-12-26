@@ -241,6 +241,69 @@ theorem span_plus_radical_recovers (S : V → Prop) (l : List V) (hl : ∀ s ∈
   | cons a l ih =>
     simp only [List.foldr]
     rw [this a (List.mem_cons_self a l), ih (fun b hb => this b (List.mem_cons_of_mem a hb))]
+/-- The residual map is additive, and it fixes every element silent to d and p. -/
+theorem resid_add (d p u v : V) : C.resid d p (C.add u v) = C.add (C.resid d p u) (C.resid d p v) := by
+  unfold resid sm
+  rw [C.B_add_left, C.B_add_left]
+  cases C.B u p <;> cases C.B v p <;> cases C.B u d <;> cases C.B v d <;>
+    simp [C.add_assoc, C.add_comm, add_left_comm, add_cancel_left, C.add_zero, C.add_self]
+theorem resid_zero (d p : V) : C.resid d p C.zero = C.zero := by
+  unfold resid sm; simp [B_zero_left, C.add_zero]
+theorem resid_sumList (d p : V) : ∀ l : List V, C.resid d p (C.sumList l) = C.sumList (l.map (C.resid d p))
+  | [] => resid_zero C d p
+  | a :: l => by simp only [sumList, List.map, resid_add, resid_sumList d p l]
+theorem resid_fix (d p a : V) (ha : C.B a p = false) (hb : C.B a d = false) : C.resid d p a = a := by
+  unfold resid sm; rw [ha, hb]; simp [C.add_zero]
+theorem B_sumList_zero (l1 l2 : List V) (h : ∀ x ∈ l1, ∀ y ∈ l2, C.B x y = false) :
+    C.B (C.sumList l1) (C.sumList l2) = false := by
+  rw [B_sumList]
+  have hx : ∀ x ∈ l1, C.B x (C.sumList l2) = false := by
+    intro x hx
+    rw [C.B_symm, B_sumList]
+    have : ∀ y ∈ l2, C.B y x = false := fun y hy => by rw [C.B_symm]; exact h x hx y hy
+    clear h hx
+    induction l2 with
+    | nil => rfl
+    | cons b l ih =>
+      simp only [List.foldr]
+      rw [this b (List.mem_cons_self b l), ih (fun y hy => this y (List.mem_cons_of_mem b hy))]; rfl
+  clear h
+  induction l1 with
+  | nil => rfl
+  | cons a l ih =>
+    simp only [List.foldr]
+    rw [hx a (List.mem_cons_self a l), ih (fun y hy => hx y (List.mem_cons_of_mem a hy))]; rfl
+/-- The Four-Name Theorem (witness-composition/REPORT.md, checked there on 251,085 cases), for every comparison
+    space spanned by a list of original names: given D(d,p) = 1, an extra independent pair silent to d and p exists
+    exactly when two original names x, y give an odd number of positive perfect matchings on {d, p, x, y}. -/
+theorem four_name_theorem (d p : V) (hdp : C.B d p = true) (gens : List V)
+    (span : ∀ v, ∃ l : List V, (∀ x ∈ l, x ∈ gens) ∧ v = C.sumList l) :
+    (∃ a b, C.B d a = false ∧ C.B p a = false ∧ C.B d b = false ∧ C.B p b = false ∧ C.B a b = true) ↔
+    (∃ x ∈ gens, ∃ y ∈ gens, xor (C.B x y) (xor (C.B x d && C.B p y) (C.B x p && C.B d y)) = true) := by
+  constructor
+  · intro ⟨a, b, hda, hpa, hdb, hpb, hab⟩
+    apply Classical.byContradiction
+    intro hno
+    have none : ∀ x ∈ gens, ∀ y ∈ gens, C.B (C.resid d p x) (C.resid d p y) = false := by
+      intro x hx y hy
+      rw [four_name_identity C d p x y hdp]
+      cases e : xor (C.B x y) (xor (C.B x d && C.B p y) (C.B x p && C.B d y))
+      · rfl
+      · exact absurd ⟨x, hx, y, hy, e⟩ hno
+    obtain ⟨la, hla, rfl⟩ := span a
+    obtain ⟨lb, hlb, rfl⟩ := span b
+    have fa := resid_fix C d p (C.sumList la) (by rw [C.B_symm]; exact hpa) (by rw [C.B_symm]; exact hda)
+    have fb := resid_fix C d p (C.sumList lb) (by rw [C.B_symm]; exact hpb) (by rw [C.B_symm]; exact hdb)
+    rw [← fa, ← fb, resid_sumList, resid_sumList] at hab
+    rw [B_sumList_zero C _ _ (fun x hx y hy => by
+      obtain ⟨x0, hx0, rfl⟩ := List.mem_map.mp hx
+      obtain ⟨y0, hy0, rfl⟩ := List.mem_map.mp hy
+      exact none x0 (hla x0 hx0) y0 (hlb y0 hy0))] at hab
+    exact absurd hab (by decide)
+  · intro ⟨x, _, y, _, hxy⟩
+    have sx := resid_silent C d p x hdp
+    have sy := resid_silent C d p y hdp
+    exact ⟨C.resid d p x, C.resid d p y, sx.1, sx.2, sy.1, sy.2, by rw [four_name_identity C d p x y hdp]; exact hxy⟩
 end Comparison
 
 
@@ -1322,6 +1385,7 @@ end ObeliskChain
 #print axioms ObeliskChain.perp_perp_iff_covers
 #print axioms ObeliskChain.Comparison.resid_silent
 #print axioms ObeliskChain.Comparison.four_name_identity
+#print axioms ObeliskChain.Comparison.four_name_theorem
 #print axioms ObeliskChain.ideal_difference_convex
 #print axioms ObeliskChain.convex_is_difference
 #print axioms ObeliskChain.reversible_quotient_iff

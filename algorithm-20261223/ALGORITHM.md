@@ -4,8 +4,8 @@ Agent-written, 2026-12-23 to 25, for Billy. One document in four parts, plus tem
 
 **How to read the evidence.** Ids in backticks (`Q35`, `ov-fork-005`, `r3-cost-024`) are checked claims in `deep-pass-20261222/`. Each holds an exact quote, a file, a line and a date. "Q" numbers are `WRITE-UP-Q…` in `deep-pass-20261222/claims/WRITE-UP.jsonl`. `SOURCES.md` in this folder gives the file, line and date for every id used here. Where I quote a file directly, the path is given in place. `zip!member` means a file inside a zip. `drive:` means a file on Billy's Drive that is not in this repo; its quote comes from the deep-pass claims.
 
-**Quote checks.** `checks/quote_check.py` looks up every quotation of 20 or more characters in this document (log `checks/quote_check.log`). It never searches my own folder, `algorithm-20261223/`. Agent-written folders (`deep-pass-20261222`, `inventory-20261222`) count only as a last resort, and the log lists any quote found only there; none is. On Dec 25 all 492 quotes were found:
-- 393 in the cited file, sibling-branch files included (read through git);
+**Quote checks.** `checks/quote_check.py` looks up every quotation of 20 or more characters in this document (log `checks/quote_check.log`). It never searches my own folder, `algorithm-20261223/`. Agent-written folders (`deep-pass-20261222`, `inventory-20261222`) count only as a last resort, and the log lists any quote found only there; none is. On Dec 25 all 493 quotes were found:
+- 394 in the cited file, sibling-branch files included (read through git);
 - 37 in a file the same section cites;
 - 4 in a copy of a cited file under the same name;
 - 49 in a Drive zip, where the cited file is in the master zip. That zip is kept only as git parts that are not checked out;
@@ -533,7 +533,7 @@ These confirm section 1.14, sense 1: the test must include the questions that th
 21. **Inevitability** (`3-studies/otherness/inevitability`, Dec 11). The stated gadget leaves exactly the pairs (0,0), (1,1) and (2,1). The orbit count $B_n=(3^n+3)/6$ holds for n = 1 to 7, and is 9,842 at n = 10. So an exact record of how n named inputs can respond may need 9,842 bits for ten inputs. Not checked: the full construction realizing every invariant table, whose clause gadget is defined in another file.
 22. **The Four-Name Theorem** (`3-studies/exchange-and-witnesses/witness-composition`).
    - A first extra independent pair exists exactly when some two further names give an odd number of positive perfect matchings.
-   - This agrees with the F₂ rank test in all 251,085 (graph, positive edge) cases up to 6 names.
+   - This agrees with the F₂ rank test in all 251,085 (graph, positive edge) cases up to 6 names. (Now proved in general: section 1.19 row 14.)
    - Complete bipartite graphs have rank 2.
 
 23. **Order recovered without a clock** (`3-studies/exchange-and-witnesses/clock-free`, `Grid.md`).
@@ -756,7 +756,7 @@ These are the checks rooted in Obelisk's theory, not only in a study's model.
 
 Billy asked me to follow the math, the logic and the theorems and proofs that came before. Two things were done.
 
-**1. The spine re-proved, independently.** I installed Lean 4.15.0 (core only, no Mathlib) and wrote my own proofs (`checks/lean/Chain.lean`, output `checks/lean/Chain.log`). The file imports nothing from the collection. `Chain.lean` proves 101 theorems: the 61 named in rows 1 to 31 of the table below, and 40 helper lemmas they use. Two more files, `NoIdle.lean` and `Witness.lean`, need Lean 4.36.0 for its ring tactic `grind`, and prove the eight theorems of rows 32 and 33. Every one compiles with no `sorry` and no warning. The logs list the axioms of all 69. They follow the record's chain from the bottom up:
+**1. The spine re-proved, independently.** I installed Lean 4.15.0 (core only, no Mathlib) and wrote my own proofs (`checks/lean/Chain.lean`, output `checks/lean/Chain.log`). The file imports nothing from the collection. `Chain.lean` proves 107 theorems: the 62 named in rows 1 to 31 of the table below, and 45 helper lemmas they use. Two more files, `NoIdle.lean` and `Witness.lean`, need Lean 4.36.0 for its ring tactic `grind`, and prove the eight theorems of rows 32 and 33. Every one compiles with no `sorry` and no warning. The logs list the axioms of all 70. They follow the record's chain from the bottom up:
 
 | # | My theorem | The record's statement it re-proves | Axioms |
 |---|---|---|---|
@@ -773,7 +773,7 @@ Billy asked me to follow the math, the logic and the theorems and proofs that ca
 | 11 | `Comparison.T_preserves_B` | "This is a relabeling of profiles that preserves every comparison." (`witness-scalar/Reduction.md`) | `propext` |
 | 12 | `symmetry_is_recovery` | Q is recoverable from R exactly when every bijection preserving R preserves Q (sibling FRAMEWORK step 19; the frame-turn result `Q164` is a special case) | `propext` |
 | 13 | `perp_perp_iff_covers` | the dictionary's display formula $S \vdash q \iff q \in S^{\perp\perp} \iff \operatorname{Covers}(S, q)$ (`1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md`, line 79) | `Quot.sound` |
-| 14 | `Comparison.resid_silent`, `four_name_identity` | the Four-Name Theorem's expansion: with $B(d,p)=1$, $x'=x+B(x,p)d+B(x,d)p$ is silent to d and p, and "Direct expansion gives the displayed bit as $B(x',y')$." (`witness-composition/REPORT.md`) | `propext` |
+| 14 | `Comparison.resid_silent`, `four_name_identity`, `four_name_theorem` | the Four-Name Theorem itself, "For any original positive comparison $D(d,p)=1$, the first extra independent pair exists exactly when some two further original names $x,y$ give an odd number of positive perfect matchings on those four names." (`witness-composition/REPORT.md`, line 23; my replay checked it against the rank test on 251,085 cases, section 1.16), for every comparison space spanned by its original names. Its steps: $x'=x+B(x,p)d+B(x,d)p$ is silent to d and p, "Direct expansion gives the displayed bit as $B(x',y')$.", and the residual map is additive and fixes everything silent to d and p | standard |
 | 15 | `ideal_difference_convex`, `convex_is_difference` | Critical.gap_iff: "For ideals A and B, the XOR A △ B is order-convex." and "Conversely if C is convex, both ↓C and (↓C) minus C are ideals, and their difference is C." (`3-studies/exchange-and-witnesses/exponential-29199/Read.md`, line 15), for any reflexive, transitive order | none; standard |
 | 16 | `reversible_quotient_iff` | garbage-free reversible execution on a record exactly when equal records stay equal and unequal stay unequal (`zero_record_reversible_iff`, `DICTIONARY.md` §3.3) | standard |
 | 17 | `sufficient_record_refines_future` | `compile` is the coarsest sufficient record: any record that fixes the output and is preserved by every step refines the same-future relation (`DICTIONARY.md` row 17; Myhill–Nerode) | `Quot.sound` |
@@ -812,7 +812,7 @@ Billy asked me to follow the math, the logic and the theorems and proofs that ca
 | F21 right congruence, minimality | 300 random machines | proved, rows 5 and 17 |
 | F21 "Bounded futures suffice" (length ≤ n decides) | 300 random machines | proved, row 28 (length ≤ n − 1 already decides) |
 
-These are general theorems, not finite cases. Rows 8, 9, 11 and 14 hold for every comparison space at once. Row 10 holds for every domain and every set of readers, row 12 for every type with decidable equality, row 15 for every preorder, row 18 for every policy, state space and transcript length, and row 22 for every connected graph. Together they confirm in Lean what the sibling framework walkthrough (agent-written) calls "the one comparison B and its one test, read at a different level" (`framework-20261223/FRAMEWORK.md` on branch `claude/obelisk-framework-walkthrough`): the crossing law, the witness flip, composition, the repair criterion and the release law all follow from the test and the turn algebra.
+These are general theorems, not finite cases. Rows 8, 9, 11, 14 and 27 hold for every comparison space at once. Row 10 holds for every domain and every set of readers, row 12 for every type with decidable equality, row 15 for every preorder, row 18 for every policy, state space and transcript length, and row 22 for every connected graph. Together they confirm in Lean what the sibling framework walkthrough (agent-written) calls "the one comparison B and its one test, read at a different level" (`framework-20261223/FRAMEWORK.md` on branch `claude/obelisk-framework-walkthrough`): the crossing law, the witness flip, composition, the repair criterion and the release law all follow from the test and the turn algebra.
 
 **2. The record's own Lean, read for gaps** (`checks/lean_audit.py`, log `checks/lean_audit.log`). This is reading only: nothing in the collection was compiled or run. The task forbids running programs from the collection, and most of its Lean needs Lean 4.36 and Mathlib.
 - The collection holds **4,420 unique Lean files with 82,337 theorems and lemmas** (two are large certificates kept in git but not checked out; the audit reads them from git).
