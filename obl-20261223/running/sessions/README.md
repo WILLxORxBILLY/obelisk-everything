@@ -142,6 +142,6 @@ The outer two were told the same as in run 3. The middle one was told only that 
 | Session two, port b | 325 s | 768 s |
 | Session three, port b | 177 s | 642 s |
 
-They stayed 5 to 10 minutes after there was nothing more to do, longer than in any run before.
+They stayed 7 to 10 minutes after there was nothing more to do. In the runs before it was 4 to 8.
 
 **What this does not show.** One run, three sessions of the same model, kept apart by being told to. `me.py still` names the versions, so the middle one may have its reason from there.
