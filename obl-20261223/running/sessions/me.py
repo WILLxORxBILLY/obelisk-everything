@@ -3,6 +3,7 @@
 
   me.py force QUESTION        what your own state says of a question: 0, 1 or free. Private
   me.py know                  every one of the eight outputs, as your state has it. Private
+  me.py holds                 what you have seen yourself, and what you have been told. Private
   me.py note TEXT             write down a guess or a reason. Private. It changes nothing in your state
   me.py look                  what has been put at the port so far
   me.py wait                  wait up to 60 seconds for something new at the port
@@ -62,17 +63,15 @@ def asking(mine,q):
     for p in on: line=f'other({line}, {p})'
     flat=ask_obl(birth([]),[f'f = force(one, 1, other({line}, {q}))'])['f']['status']=='forced'
     if flat: print('it shows of the rule: nothing, whatever you have seen. other alone makes this question'); return
-    seen=re.findall(r'^read seen\d+ = (?:other\(one, )?(p\d+)',mine,re.M); sat=[p for p in on if p in seen]
-    if not sat: print('it shows of the rule: nothing. You have seen none of what it hangs on'); return
     import itertools
-    lits=list(itertools.product((0,1),repeat=len(sat))); L=[]
-    for i,b in enumerate(lits):
+    seen=[a or b for a,b in re.findall(r'^read seen\d+ = (?:other\(one, (.*)\)|(.*))$',mine,re.M)]; L=[]; ways=list(itertools.product((0,1),repeat=len(seen)))
+    for i,b in enumerate(ways):
         m='one'
-        for p,x in zip(sat,b): m=f"change({m}, {p if x else f'other(one, {p})'})"
+        for l,x in zip(seen,b): m=f"change({m}, {l if x else f'other(one, {l})'})"
         L.append(f'g{i} = force({m}, 1, {q})')
-    g=ask_obl(birth([]),L); fits=[b for i,b in enumerate(lits) if g[f'g{i}']['status']=='free']
-    if len(fits)==len(lits): print('it shows of the rule: nothing')
-    else: print('it shows of the rule, to one who knows what you have seen: '+', '.join(sat)+' can only be '+' or '.join(''.join(map(str,b)) for b in fits))
+    g=ask_obl(birth([]),L); can=[b for i,b in enumerate(ways) if g[f'g{i}']['status']!='infeasible']; fits=[b for i,b in enumerate(ways) if g[f'g{i}']['status']=='free']
+    if len(fits)==len(can): print('it shows of the rule: nothing')
+    else: print(f'it shows of the rule, to one who knows what you have looked at: of the {len(can)} ways that '+', '.join(seen)+f' could be, only {len(fits)}: '+' or '.join(''.join(map(str,b)) for b in fits))
 def flat(q):
     """can other alone make it? And which outputs does it hang on?"""
     P=['p'+k for k in K]; c=ask_obl(birth([]),[f"c{i} = covers([{', '.join(x for x in P if x!=p)}], {q})" for i,p in enumerate(P)]); on=[p for i,p in enumerate(P) if not c[f'c{i}']]
@@ -100,11 +99,11 @@ def still(mine,q):
     for l in kept: V+=[f'other({v}, {l})' for v in V]
     here=[v for v,w in zip(V,force(pub,V)) if w in(0,1)]
     if here: print('an answer is at the port and you have not taken it in. It settles:',', '.join(here)); return
-    frees=[x['of'] for x in puts() if x.get('is')=='free' and x['number'] not in my and x['number']>last_told]
+    frees=[x.get('ask') or x['of'] for x in puts() if x.get('is') not in(0,1) and x['number'] not in my and x['number']>last_told]   # to ask says the same: ../../obl/26-Ask.obl
     same=ask_obl(pub,[f's{i}_{j} = force({last(pub)}, 1, other({v}, {f}))' for i,v in enumerate(V) for j,f in enumerate(frees)]) if frees else {}
     todo=[v for i,v in enumerate(V) if not any(same[f's{i}_{j}']['status']=='forced' for j in range(len(frees)))]
     if kept: print(f'you keep back {len(kept)}: '+', '.join(kept)+f'. So your question has {len(V)} versions')
-    if todo: print('not yet. No "free" since you last told something, for:'); print('\n'.join('  '+v for v in todo[:16])); return
+    if todo: print('not yet. Since you last told something, no one has said "free" to these, or asked them:'); print('\n'.join('  '+v for v in todo[:16])); return
     print('quiet: nothing more on this can come from the one who answered, if it has taken what is at the port, and until it sees something new')
     print('what no port can tell you: if another holds it too, and has not spoken. So the question stays open. There is nothing for you to do on it until something comes')
 def puts(): return [json.load(open(f'{PORT}/{f}')) for f in sorted(os.listdir(PORT),key=lambda f:int(f.split('.')[0])) if f.endswith('.put')]
@@ -125,6 +124,7 @@ def main():
     elif op=='asking': asking(s,good(t))
     elif op=='still': still(s,good(t))
     elif op=='know': print('\n'.join(f'p{k} {v}' for k,v in zip(K,force(s,['p'+k for k in K]))))
+    elif op=='holds': print('\n'.join(f"{'seen by you' if w=='seen' else 'told at the port'}: {a or b} is {0 if a else 1}" for w,a,b in re.findall(r'^read (seen|told)\d+ = (?:other\(one, (.*)\)|(.*))$',s,re.M)))
     elif op=='note': open(H+'/notes.txt','a').write(t+'\n'); print('noted')
     elif op in('look','wait'):
         end=time.time()+(60 if op=='wait' else 0)
