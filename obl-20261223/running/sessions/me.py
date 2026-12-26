@@ -108,7 +108,7 @@ def still(mine,q):
     todo=[v for i,v in enumerate(V) if not any(same[f's{i}_{j}']['status']=='forced' for j in range(len(frees)))]
     if kept: print(f'you keep back {len(kept)}: '+', '.join(kept)+f'. So your question has {len(V)} versions')
     if todo: print('not yet. Since you last told something, no one has said "free" to these, or asked them:'); print('\n'.join('  '+v for v in todo[:16])); return
-    print('quiet: nothing more on this can come from the one who answered, if it has taken what is at the port, and until it sees something new')
+    print('quiet: nothing more on this can come through this port, if the one who answers has taken what is there, and until something new is seen. One who holds other ports may say free only after passing the question on')
     print('what no port can tell you: if another holds it too, and has not spoken. So the question stays open. There is nothing for you to do on it until something comes')
 FACT=re.compile(r'^read (seen|told|kept)\d+ = (?:other\(one, (.*)\)|(.*))$',re.M)
 def facts(s): return [(k,a or b,0 if a else 1) for k,a,b in FACT.findall(s)]
@@ -192,6 +192,17 @@ def main():
         put({'of':t,'is':v})
     elif op=='free':
         if force(s,[good(t)])[0]!='free': sys.exit('not put: it is not free for you')
+        if len(PORTS)>1:
+            # Stop.carry: in a row, "free" says "nothing through here" only after the question was passed on
+            here=(PORT,AT)
+            for AT,PORT in PORTS.items():
+                if AT==here[1]: continue
+                es=[x for x in puts() if 'of' in x]
+                v=force(s,[f"other({t}, {x['of']})" for x in es]) if es else []
+                got=[x for x,w in zip(es,v) if w in(0,1)]
+                if any(x['is'] in(0,1) for x in got): PORT,AT=here; refuse(f'not put: an answer to it, or to it turned by what you hold, is at port {[a for a,p in PORTS.items() if p!=here[0]][0]}. Take it first')
+                if not got: missing=AT; PORT,AT=here; refuse(f'not put yet: first pass it on. Ask it at port {missing}, and wait for the answer there. Say free here only when it is free there too')
+            PORT,AT=here
         put({'of':t,'is':'free'})
     elif op=='take':
         x=next((x for x in puts() if str(x['number'])==t),None)

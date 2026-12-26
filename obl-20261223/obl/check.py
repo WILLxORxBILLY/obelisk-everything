@@ -113,7 +113,7 @@ else:
         t=re.sub(r'^import StandardComplexity\n','',open(f).read(),flags=re.M); open(f,'w').write(t); r=lean(big+[f],W,O); k=f'{HERE}/checked/{n}.cert.lean'
         if WRITE: open(k,'w').write(t)
         return n,r.returncode==0 and 'sorryAx' not in r.stdout,len(re.findall('axioms',r.stdout)),os.path.exists(k) and open(k).read()==t
-    with ThreadPoolExecutor(4) as x: own_=x.submit(lean,[BASE+'/checks/Obl.lean'],BASE+'/checks'); ask_=[(n,x.submit(lean,[BASE+f'/checks/{n}.lean'],BASE+'/checks')) for n in('Ask','Stop')]; K=list(x.map(cert,progs)); o=own_.result()
+    with ThreadPoolExecutor(4) as x: own_=x.submit(lean,[BASE+'/checks/Obl.lean'],BASE+'/checks'); ask_=[(n,x.submit(lean,[BASE+f'/checks/{n}.lean'],BASE+'/checks')) for n in('Ask','Stop','Network')]; K=list(x.map(cert,progs)); o=own_.result()
     for n,g,c,k in K:
         if not(g and k): say(False,f'{n}: '+('Lean refuses the certificate' if not g else 'the saved certificate is old. Run with --write'))
     say(all(g and k for _,g,_,k in K),f'Lean accepts {sum(g for _,g,_,_ in K)} of {len(K)} certificates, {sum(c for _,_,c,_ in K)} theorems, no gaps')
