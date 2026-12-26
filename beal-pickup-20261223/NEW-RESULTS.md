@@ -2179,6 +2179,80 @@ This section derives what 16 and 16b found by search, from the law of 2e and one
 - It is the same move as section 14's bare-frame argument: what a law cannot see, it must treat
   alike, and the sameness has consequences that can be derived.
 
+## 17. Entropy and the critical binary exponential in B16 (`b16_exponential.py`, `lean/Collision146.lean`)
+
+Sources joined:
+- section 7 of this file (the entropy frame, d^2 + V + U = 1; a collision pair carries one bit);
+- the obelisk-v6 notes in the Drive copy, `minimum-recovery/critical-cover/README.md`, line 3:
+  "The phrase *binary critical exponential* is read here as the alphabet size 2^d at the first
+  feasible bit width d";
+- `consciousness/critical/README.md`, line 52: records needed M_h = 2^(dim L_h), and "Each
+  additional independent direction doubles it."
+
+**17a. The parity theorem is the recovery theorem with a binary alphabet.**
+- The recovery theorem: a record answers a question exactly when it never merges two cases with
+  different answers.
+- Read at X = -1, the record of J means fixes the parity imbalance n·E_b - m·E_a only modulo
+  2^(J+1). The imbalance itself is a whole number between -2nm and 2nm.
+- If 2nm is below 2^(J+1), the only allowed value is 0, and 2a's argument then forces the length.
+  So the record's binary alphabet, 2^(J+1), must outgrow the range of the quantity it must fix.
+- So J means force every length below about 2^J/n, and each further mean doubles that reach.
+  It is the same counting as obelisk-v6's "each additional independent direction doubles it".
+- For symmetric pairs, the reflection gives one binary digit free (16c): 2k equal means act like
+  2k + 1. So each further symmetric equation (two means) multiplies the reach by 4.
+
+**17b. Fermat decides the protected class.**
+- The protected lengths are those where the lengths exactly fill the binary alphabet: m + t·n = 2^J
+  for general pairs, and 2^(J+1) for symmetric pairs. There the congruence leaves no slack, so
+  every entry has one parity.
+- With J = p - 1, Fermat's little theorem says that 2^(p-1) leaves remainder 1 and 2^p leaves
+  remainder 2 on division by p.
+- So the critical binary exponential, taken modulo the prime, names the protected class:
+  - class 1 for general pairs;
+  - class 2 for symmetric pairs (the class-2 gap of 16b).
+
+**17c. Entropy.**
+- In section 7's frame, a length the record forces carries 0 bits of "which length". A collision
+  pair carries 1 full bit (U = 1).
+- At p = 7, six means leave 0 bits at a finite set of lengths, all below 136. They leave 1 bit at
+  every length from 136 on.
+- The least added distinction removes that bit:
+  - for symmetric collisions, the eighth mean;
+  - for the reciprocal pattern of 2c, the seventh.
+- In the binary form: the means fix the bias of the parity bit of an entry (7d) to J + 1 binary
+  digits. The length question needs about log2(4nm) digits. The entropy left is zero while the
+  record has more binary digits than the range. That digit count is what lies behind the
+  exponential.
+
+**17d. Test: two more means, about four times the length.**
+
+Symmetric pairs at p = 7, with k equations (means 1..2k equal, so 1..2k+1):
+
+| k | barrier (no collision while 7m < 2^(2k+1)) | first length the finer congruence leaves open | first collision found |
+|---|---|---|---|
+| 3 | m <= 18 | 26 | 39 |
+| 4 | m <= 73 | 90 | 146 |
+| 5 | m <= 292 | 346 | not searched |
+| 6 | m <= 1170 | 1370 | not searched |
+
+- The new collision, with k = 4:
+  - A = (-35, -21, -21, 0, 21, 21, 35), against a list B of length 146 with entries up to 37.
+  - Power means 1..9 are equal, and the tenth differs. Means 11 and 13 are equal too, as odd means.
+  - Checked with exact fractions and in Lean (`lean/Collision146.lean`, kernel evaluation).
+- Searched without a hit, for 52 short lists with entries up to 42: every open length from 90 to
+  143. This is exhaustive at 90, 115 and 128. At the others a few short lists ran out of time
+  (`b16_exponential_k4.out`).
+- So two more equal means moved the first collision found from 39 to 146, a factor of 3.7. The
+  barrier and the first open length grow by a factor near 4 for each equation. Data and law agree.
+
+**17e. In the Obelisk form.**
+- The record's means are binary digits of the parity reading.
+- Recovery fails only when the admissible range outgrows the record's binary alphabet. So the reach
+  of J means is exponential in J, and the entropy the record leaves is zero below that reach.
+- The critical binary exponential of obelisk-v6 (records needed = 2^dimension) and the B16 barrier
+  (lengths forced below about 2^J/n) are the recovery theorem counted in binary digits. That join
+  is my reading. Each half is proved where it stands.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?

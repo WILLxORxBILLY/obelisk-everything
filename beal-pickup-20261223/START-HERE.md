@@ -74,6 +74,10 @@ then went down to the primitives of the theory. Three files carry the content:
   function, so means 1..p-1 equal force means 1..p equal, and the parity law gains a power of 2.
   For symmetric pairs the protected class is 2 (2^p - p·t, by Fermat), not 1. At p = 7 this is
   exactly the class-2 gap up to 121. At p = 11, no symmetric collision below 207.
+- **Entropy and the critical binary exponential** (17): the parity theorem is the recovery
+  theorem with a binary alphabet. J means force lengths below about 2^J/n, each mean doubles the
+  reach, and Fermat names the protected class (1 general, 2 symmetric). Test: two more equal means
+  moved the first symmetric collision from 39 to 146 (Lean-checked), about the predicted factor 4.
 - **Not rooted in the primitives** (ROOTS.md):
   - B16, which is number theory on a supplied moment record;
   - B05 probabilities, which use a supplied measure (the measure-free form is section 13);

@@ -19,6 +19,7 @@ with supplements in `05-`, `08-`, `09-`, `10-sprint30*` of the same zip and `11-
 - `b16_p7_sym.py`, `b16_p7_fixedA.py`, `b16_p7_collisions.py`, `b16_p7_collisions.json`, `lean/Collision7.lean`: B16 at p = 7, the first collisions (section 16).
 - `b16_lattice.py`, `b16_scan.py`, `b16_general_sym.py`, `b16_p7_lattice_part1.json`, `b16_p11_lattice.json`: the exhaustive lattice method and its scans (section 16b).
 - `b16_symmetric_law.py`: the symmetric law, its exclusions and checks (section 16c).
+- `b16_exponential.py`, `b16_exponential_k4.out`, `b16_exponential_k4.json`, `lean/Collision146.lean`: the critical binary exponential tested (section 17).
 - `lean/TraceTurn.lean`, `lean/build_traceturn.sh`, `lean/traceturn_check.log`: the trace's profile derived from the turn theorems (section 14v).
 - `lean/Necessity.lean`: section 8's necessity in every carrier (14r), the fourth participant (14s), existence in every nondegenerate carrier (14t).
 - `existence_search.py`: which starts and readings make the quarter turn (section 14s).

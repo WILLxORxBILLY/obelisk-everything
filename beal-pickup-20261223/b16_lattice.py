@@ -10,8 +10,8 @@ from fractions import Fraction as Fr
 from fpylll import IntegerMatrix, LLL
 from ortools.sat.python import cp_model
 
-def solve(p, m, V, a0, half, secs, lam=60):
-    k = (p - 1) // 2
+def solve(p, m, V, a0, half, secs, lam=60, keq=None):
+    k = (p - 1) // 2 if keq is None else keq          # keq w-equations = means 1..2*keq equal
     n = V + 1
     rows = [[1] + [2] * V]                                              # count
     rhs = [m]
