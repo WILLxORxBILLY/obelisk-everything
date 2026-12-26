@@ -128,3 +128,19 @@ In the full family only the sums matter: probes that compare differently but hav
 **So (my reading).** What the probes are to each other fixes what they read together. A smaller family turns the comparisons among the probes into reading statistics, so it can measure them. The full family cannot: its readings depend only on which probes are sums of which, and that is the "nothing is one short" fact of the previous section.
 
 **Limits.** Two and three probes; ranks 4 and 6; sampled triples at rank 6.
+
+## One input of a Born-rule route, supplied by the process (Dec 26)
+
+Check: `../tools/born_weights_check.py` (log beside it), exact. Quotes Q350 to Q353.
+
+**The route.** The minimum-recovery study derives the qubit Born rule from a tie requirement. Two preparations are compared "with the same randomly chosen charge i, then forget i." (Q350). Its counting holds "for any fixed sampling weights a,b,c ≥ 0 summing to one." (Q351). The tie requirement then forces "a = c and b = c. All three weights are 1/3." (Q352), and gives p = (1 + s·n)/2. The study states the catch itself: "The tie principle is equivalent to the probability rule in these protocols, so it is an empirical assumption, not a logical consequence of difference." (Q353).
+
+**What the process gives.**
+- At rank 2 the full family is exactly the three charges X, Y, Z. The bare process (decisions 1 to 4, reading I), started with one item per charge, keeps their weights at 1/3 each after every round (checked).
+- So the sampling weights 1/3 come out of the process's own weight, without the tie requirement. Using the process's weight to choose which charge does the comparing is my reading.
+- From F2's minimal start (two charges only) the weights are never 1/3; they flip between about 0.41, 0.41, 0.17 and the reverse (checked).
+- With weights 1/3, the study's counting gives d = (s·n)/3, and the Born rule p = (1 + s·n)/2 is the same statement as the study's p = 2 − 3q (checked on 200 random cases).
+
+**So (my reading).** Of the route's two inputs, the equal sampling weights now come from the frame, given a start with every charge present. The link between pooled comparison and direct yes rate does not: that is still the tie requirement, and the study shows it is equivalent to the probability rule. So the Born rule is not derived here. What is derived is that the weights it needs are the process's own.
+
+**Limits.** Rank 2 (one qubit) only. The weights need the full start. The study's Lean proofs were not rerun.

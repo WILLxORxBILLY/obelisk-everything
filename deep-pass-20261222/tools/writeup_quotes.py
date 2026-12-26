@@ -354,6 +354,10 @@ Q=[
 (347, 'families', 'Its status.', 'The argument below is not a Lean formalization or a priority claim.', '3-studies/otherness/Otherness-Actuality/Zoom/Classification.md', 'date unknown (Otherness-Actuality study)'),
 (348, 'families', 'Population study: positive thirds.', 'A positive pair has its whole-profile sum as its third.', '3-studies/otherness/Otherness-Actuality/Population/README.md', 'date unknown (Otherness-Actuality study)'),
 (349, 'existing', 'A1: the carrier-wide premise needs justifying.', 'If only participating pairs are transformed, justify the extension to a carrier-wide map before invoking the result.', '1-obl-language/20261222-repo-obelisk-obl-foundations/obl-a1-a2-derivation/Findings.md', '2026-12-20 (folder obl-a1-a2-derivation)'),
+(350, 'born', 'The tie route: a randomly chosen charge.', 'Compare the two preparations independently with the same randomly chosen charge i, then forget i.', '3-studies/memory-and-records/earlier/minimum-recovery/from-otherness/README.md', 'date unknown (minimum-recovery study)'),
+(351, 'born', 'Any sampling weights.', 'for any fixed sampling weights a,b,c ≥ 0 summing to one.', '3-studies/memory-and-records/earlier/minimum-recovery/from-otherness/README.md', 'date unknown (minimum-recovery study)'),
+(352, 'born', 'The tie forces 1/3.', 'Apply it to matched X and Y references to get a = c and b = c. All three weights are 1/3.', '3-studies/memory-and-records/earlier/minimum-recovery/from-otherness/README.md', 'date unknown (minimum-recovery study)'),
+(353, 'born', 'The tie is the Born rule itself.', 'The tie principle is equivalent to the probability rule in these protocols, so it is an empirical assumption, not a logical consequence of difference.', '3-studies/memory-and-records/earlier/minimum-recovery/from-otherness/README.md', 'date unknown (minimum-recovery study)'),
 ]
 ws=lambda t: re.sub(r'\s+',' ',t).strip()
 out=open('deep-pass-20261222/claims/WRITE-UP.jsonl','w')

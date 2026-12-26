@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 57, 2026-12-26. **Start with `STATE.md`**: the short, current map of decisions, results, withdrawals and open items, and how to rerun every check. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 58, 2026-12-26. **Start with `STATE.md`**: the short, current map of decisions, results, withdrawals and open items, and how to rerun every check. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
 0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28, 02:52 and 03:49 UTC and ten more from 18:19 to 21:15 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 21, 00:40 to about 13:49 UTC (9:40 PM to 10:49 AM phone time). They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
@@ -255,6 +255,8 @@ The synthesis left the bridge open: "They are compatible, but the bridge identif
 **Many readings at once.** In the full family, with its own weight, k probes none of which is a sum of the others give each of the 2^k reading patterns N/2^k times, except the all-silent pattern, which is one short. With a full set of probes the readings name the member, and "silent to all" never occurs (checked at N = 16 exhaustively and N = 64, `tools/many_readings_check.py`). My reading: every pattern of readings is equally likely except "nothing"; the single-reading lean, the pair covariance and the hiding of how probes compare are this one fact.
 
 **What fixes the joint law of several readings.** In every family (one item per member, ranks 4 and 6), the joint law of two or three readings is fixed by how the probes compare with each other and whether one is the sum of the others. In the full family only the sums matter; in every other connected family the comparisons matter too (`tools/probe_relations_check.py`, exhaustive at rank 4, sampled triples at rank 6). My reading: a smaller family turns the comparisons among probes into reading statistics, so it can measure them; the full family cannot.
+
+**One input of a Born-rule route, supplied by the process.** The tie route compares two preparations "with the same randomly chosen charge i, then forget i." (Q350), with "any fixed sampling weights" (Q351), and its tie requirement forces "All three weights are 1/3." (Q352). But "The tie principle is equivalent to the probability rule in these protocols" (Q353). At rank 2 the full family is exactly the three charges, and the bare process from one item per charge keeps their weights at 1/3 each (checked, `tools/born_weights_check.py`); from the minimal start it does not. So the equal weights come from the frame (using the process's weight to pick the comparing charge is my reading), while the link from pooled comparison to direct rate is still the tie requirement. The Born rule is not derived; its sampling weights are the process's own.
 
 ## What one priority can do (Dec 26)
 
@@ -644,6 +646,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
+
+**Version 58.** Adds: the sampling weights 1/3 of the tie route are the own weight of the process at rank 2 (from a full start); the tie requirement itself is still needed (Q350 to Q353).
 
 **Version 57.** Adds what fixes the joint law of several readings: comparisons and sums. Fourth audit (`audit-20261226/G.jsonl`, 14 findings) and fixes: two anchors make stops rarer within the same kind of law, not less rare; the one-anchor counts depend on how a selected silent pair is counted; covariances, not correlations; the loop theorem needs laws that are fixed functions of the two profiles; its bound is exact on all 94 stopping laws.
 
@@ -1312,6 +1316,10 @@ The full quotes are in `claims/WRITE-UP.jsonl`. Files that start with `drive:` a
 | Q347 | date unknown (Otherness-Actuality study) | `3-studies/otherness/Otherness-Actuality/Zoom/Classification.md` | 3 |
 | Q348 | date unknown (Otherness-Actuality study) | `3-studies/otherness/Otherness-Actuality/Population/README.md` | 7 |
 | Q349 | 2026-12-20 (folder obl-a1-a2-derivation) | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-a1-a2-derivation/Findings.md` | 15 |
+| Q350 | date unknown (minimum-recovery study) | `3-studies/memory-and-records/earlier/minimum-recovery/from-otherness/README.md` | 42 |
+| Q351 | date unknown (minimum-recovery study) | `3-studies/memory-and-records/earlier/minimum-recovery/from-otherness/README.md` | 47 |
+| Q352 | date unknown (minimum-recovery study) | `3-studies/memory-and-records/earlier/minimum-recovery/from-otherness/README.md` | 57 |
+| Q353 | date unknown (minimum-recovery study) | `3-studies/memory-and-records/earlier/minimum-recovery/from-otherness/README.md` | 63 |
 
 ### Findings used above
 
