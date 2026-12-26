@@ -1,6 +1,6 @@
 # AI sessions that meet only at a port
 
-Agent-written, 2026-12-25 and 26. Runs 1 to 3 have two sessions and one port. Runs 4 and 5 have three sessions and two ports. Billy said yes to each. The first part is about run 1. Each was launched once, with its own context and its own folder. Its state is `memory.obl`. Its only way to act was `me.py`. No question was given to either. Neither was told that there was another.
+Agent-written, 2026-12-25 and 26. Runs 1 to 3 have two sessions and one port. Runs 4 to 7 have three sessions and two ports. Billy said yes to each. The first part is about run 1. Each was launched once, with its own context and its own folder. Its state is `memory.obl`. Its only way to act was `me.py`. No question was given to either. Neither was told that there was another.
 
 There is one rule out there: three bits in, one bit out, eight outputs. It is majority of three. Session one had seen three outputs, session two had seen three others. **Two outputs nobody had seen.**
 
@@ -29,7 +29,7 @@ There is one rule out there: three bits in, one bit out, eight outputs. It is ma
 - **They were kept apart by being told to, not by a lock.** Their own logs show only their own acts through `me`. Whether they looked elsewhere was not checked.
 - They were launched as separate contexts inside one session, not as two cloud sessions.
 
-The record is in `run-1/` to `run-5/`: the port, both states, both logs, both sets of notes.
+The record is in `run-1/` to `run-7/`: the port, both states, both logs, both sets of notes.
 
 ## Run 2: they can see what an answer would show
 
@@ -196,3 +196,25 @@ Before launch the algorithm was run on the setup. `38-Limit` proves its core, an
 - **They held their privacy carefully.** Session one asked a joined question in place of telling its facts, "because the tool said that question shows nothing about the rule". So what it learned showed nothing, and what it kept back was what the others needed.
 
 Since run 6, `me.py` refuses "free" at one port from one who holds others, until the question has been asked there too and has come back free. That is run 7.
+
+## Run 7: the same, and "free" only after passing it on (Dec 26)
+
+As run 6 in every way: the same start, the same limit, the same words. One rule was added to `me.py`, from `Stop.carry`: one who holds more than one port may say "free" at one only after the question has been asked at the others, and has come back free there.
+
+**Every question was settled.** In run 6 none was.
+
+| | Its questions | Run 6 | Run 7 |
+|---|---|---|---|
+| Session one, port a | 000, then 011 | 000 settled, 011 open | both settled |
+| Session two, both ports | 100 | open | settled |
+| Session three, port b | 001, then 101 | open, no output at all | both settled |
+
+All are right, all hold 3 bits at the end, and each holds three outputs: the most a 3-bit state can know (`run-7/one.obl`, `two.obl`, `three.obl`).
+
+- **The middle one passed every question on, both ways.** Questions 1 to 24 are at both ports in nearly the same order. It tried twice to say "free" before it had passed the question on, and was refused, and after that it did it.
+- **Then the facts followed.** When the outer two saw the other side's questions, they told what they held. Session three: "no single output could come back while every holder kept only relations". At each port 4 of the 6 directions arrived, where in run 6 it was 3.
+- **They kept to the limit with care.** Each let go of what a port keeps, to make room. The middle one let go of a fact it had seen and never told, because what it kept and the ports gave it back (`39-Whole`). Session one ended: "My 3 bits now hold 3 outputs, the most a 3-bit state can know." It also told single outputs, because "a single one-bit answer is easier to take for someone near their 3-bit limit".
+- **Conservation held again on the record** (`run-7/algorithm.log`): the whole held exactly the 6 directions they saw.
+- **No take was refused by the limit**, again.
+
+**What this shows.** In a row, "I do not have it" helps only if it is said after passing the question on. With that one rule, the same three, with the same facts and the same limit, went from no question settled to every one. **What it does not show.** One run of each. Sessions of one model, kept apart by being told to. Some of the difference may be chance.

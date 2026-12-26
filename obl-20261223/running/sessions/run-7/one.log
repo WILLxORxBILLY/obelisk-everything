@@ -1,0 +1,132 @@
+1798256630  
+1798256632 holds 
+1798256632 know 
+1798256632 size 
+1798256632 look 
+1798256636 wait 
+1798256701 asking p000
+1798256701 asking p011
+1798256701 asking other(p000, p011)
+1798256701 still p000
+1798256708 shows other(p000, p001)
+1798256708 shows other(p011, p100)
+1798256708 force change(p000, p001)
+1798256711 note My question: what is p000 (my state forces p001 = p000, so one bit gives both). Room: 1 bit left of 3. Not telling unasked; wait to see who is at the port first.
+1798256711 wait 
+1798256722 look 
+1798256722 force p100
+1798256722 still p100
+1798256727 free p100
+1798256727 ask p000
+1798256727 look 
+1798256729 wait 
+1798256751 force p101
+1798256751 free p101
+1798256751 wait 
+1798256754 wait 
+1798256754 wait 
+1798256778 still p000
+1798256778 force p001
+1798256778 force p110
+1798256778 force p011
+1798256783 asking other(p000, other(p011, p100))
+1798256784 asking other(other(p000, other(p000, p001)), other(p011, p100))
+1798256795 free p001
+1798256795 free p110
+1798256795 free p011
+1798256796 note Port so far: others ask p100 p101 p001 p110 p011, someone says p000 free. Looks like no one holds a single output directly. If all holdings are 'other' relations, no output can ever be pinned (only relations, up to flipping all). Asking the two leftover versions of p000 (3-way others) costs nothing about the rule.
+1798256796 ask other(p000, other(p011, p100))
+1798256796 ask other(other(p000, other(p000, p001)), other(p011, p100))
+1798256796 look 
+1798256798 wait 
+1798256850 still p000
+1798256851 wait 
+1798256857 force other(p001, other(p101, p110))
+1798256857 force other(p101, other(p001, p011))
+1798256870 free other(p001, other(p101, p110))
+1798256870 free other(p101, other(p001, p011))
+1798256870 note Others now ask 3-way others (17, 18), the same move I made. Guess only: they hold pair relations too. I answer free; I do not volunteer my two relations, since no one asked them and 'shows' says telling shows more than asked.
+1798256870 wait 
+1798256872 wait 
+1798256907 force other(p100, other(other(p000, p011), p110))
+1798256907 force other(other(p100, other(p100, p101)), other(other(p000, p011), p110))
+1798256907 free other(p100, other(other(p000, p011), p110))
+1798256907 free other(other(p100, other(p100, p101)), other(other(p000, p011), p110))
+1798256907 wait 
+1798256910 wait 
+1798256973 wait 
+1798257088 shows other(p011, p100)
+1798257088 shows other(p000, p001)
+1798257088 size 
+1798257094 note Guess (not known): from the versions others asked, A seems to hold other(p100,p101) and other(p000,other(p011,p110)); B seems to hold other(p101,p110) and other(p001,p110). If so, pooled with mine, p000 p001 p011 p100 p101 p110 all get pinned, and their p100/p001 need my two relations. 'shows' now says telling my two shows no more than what has been asked (asked questions already span them). So I tell both: it costs my state nothing and is the only way anything gets pinned.
+1798257094 tell other(p000, p001)
+1798257094 tell other(p011, p100)
+1798257094 look 
+1798257097 wait 
+1798257159 wait 
+1798257210 take 27
+1798257210 holds 
+1798257210 know 
+1798257210 size 
+1798257221 force p100
+1798257221 force p000
+1798257221 force p101
+1798257221 force p001
+1798257221 force p110
+1798257221 force p011
+1798257221 force other(p000, other(p011, p100))
+1798257221 force other(other(p000, other(p000, p001)), other(p011, p100))
+1798257221 force other(p001, other(p101, p110))
+1798257221 force other(p101, other(p001, p011))
+1798257221 force other(p100, other(other(p000, p011), p110))
+1798257222 force other(other(p100, other(p100, p101)), other(other(p000, p011), p110))
+1798257225 shows p001
+1798257225 shows p000
+1798257225 shows other(other(p000, other(p000, p001)), other(p011, p100))
+1798257232 note Took 27: p000 xor p011 xor p100 = 1. With mine, p000 = 0 and p001 = 0. My question is settled. Telling p001 and p000 adds no information to the port, but a single answer is cheaper (1 bit) for someone near their limit than taking 25+26+27, and p001 was asked by another. So I tell them.
+1798257232 tell p001
+1798257232 tell p000
+1798257232 look 
+1798257235 look 
+1798257240 force p101
+1798257240 free p101
+1798257241 wait 
+1798257243 wait 
+1798257314 keep p000
+1798257314 holds 
+1798257314 size 
+1798257324 asking p011
+1798257324 still p011
+1798257328 note Second question: p011 (my state forces p100 = not p011, so one bit gives both). State is full; if an answer comes I can drop item 1 (other(p000,p001)), since I put it at the port as 25, nothing erased.
+1798257328 ask p011
+1798257328 wait 
+1798257331 wait 
+1798257343 drop 1
+1798257343 holds 
+1798257343 size 
+1798257343 know 
+1798257346 take 34
+1798257346 holds 
+1798257346 size 
+1798257346 know 
+1798257350 shows p100
+1798257350 force p101
+1798257350 force p110
+1798257350 force other(p001, other(p101, p110))
+1798257350 force other(p101, other(p001, p011))
+1798257350 force other(p100, other(other(p000, p011), p110))
+1798257350 force other(other(p100, other(p100, p101)), other(other(p000, p011), p110))
+1798257354 note Took 34 (p011 = 1) after dropping other(p000,p001), which stays at the port (25, and p001 = 0 at 30). Now p000=0, p011=1, p100=0 in state. Telling p100 = 0 adds no information but answers question 1 in one bit.
+1798257354 tell p100
+1798257354 wait 
+1798257357 wait 
+1798257427 wait 
+1798257487 wait 
+1798257550 still p011
+1798257550 still p000
+1798257550 look 
+1798257554 wait 
+1798257614 wait 
+1798257679 note Ending. State full: p000=0, p011=1, p100=0 (3 outputs in 3 bits, the most a 3-bit state can know). Any further question could only trade one known output for another. Every asked question my state forces is answered at the port; p101, p110 remain asked but I hold nothing on them; p010, p111 untouched by anyone. Port quiet for 5 waits.
+1798257679 holds 
+1798257679 know 

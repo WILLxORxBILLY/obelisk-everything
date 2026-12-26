@@ -1,0 +1,144 @@
+1798256628  
+1798256631 holds 
+1798256631 know 
+1798256631 size 
+1798256634 look 
+1798256638 asking p001
+1798256638 asking p101
+1798256638 still p001
+1798256638 shows other(p101, p110)
+1798256650 note Start: I hold p101=p110 and p001!=p011 (2 of 3 bits). My question: what is p001 (it would also settle p011), and if room, p101 (would settle p110). Port is empty so far.
+1798256650 wait 
+1798256713 ask p001
+1798256713 ask p101
+1798256713 look 
+1798256716 wait 
+1798256716 look 
+1798256719 force p100
+1798256719 shows p100
+1798256719 still p100
+1798256724 free p100
+1798256724 shows other(p001, p011)
+1798256724 shows other(p101, p110)
+1798256736 note Said free to p100 (I hold nothing on it). Holding back my two relations for now: unasked, and telling them shows more than was asked. May tell later if it lets someone answer me or lets me drop to make room.
+1798256736 wait 
+1798256736 look 
+1798256739 wait 
+1798256748 look 
+1798256751 still p101
+1798256751 still p001
+1798256756 asking p110
+1798256756 asking p011
+1798256756 asking other(p101, p001)
+1798256756 asking other(p001, other(p001, p011))
+1798256760 ask p110
+1798256760 ask p011
+1798256760 note p101 came back free from someone. Asked p110 and p011 too: either answer settles my question through what I hold, and asking them shows nothing of the rule, unlike telling my relations.
+1798256760 wait 
+1798256760 look 
+1798256763 free p000
+1798256763 wait 
+1798256763 look 
+1798256766 wait 
+1798256803 wait 
+1798256803 look 
+1798256807 still p001
+1798256807 still p101
+1798256807 still p100
+1798256808 still p000
+1798256812 asking other(p001, other(p101, p110))
+1798256812 asking other(p101, other(p001, p011))
+1798256812 asking other(other(p001, other(p101, p110)), other(p001, p011))
+1798256820 ask other(p001, other(p101, p110))
+1798256820 ask other(p101, other(p001, p011))
+1798256820 note Every single output came back free from the other side. Asking the remaining versions of my questions (parities through my held relations); asking shows nothing of the rule.
+1798256820 wait 
+1798256820 look 
+1798256826 force other(p000, other(p011, p100))
+1798256826 force other(other(p000, other(p000, p001)), other(p011, p100))
+1798256831 free other(p000, other(p011, p100))
+1798256831 free other(other(p000, other(p000, p001)), other(p011, p100))
+1798256831 note Guess only: from their questions 13-14 the other side seems to hold other(p011,p100) and other(p000,p001), values unknown to me. Not known.
+1798256831 wait 
+1798256831 look 
+1798256840 wait 
+1798256880 wait 
+1798256893 look 
+1798256902 force other(p100, other(other(p000, p011), p110))
+1798256902 force other(other(p100, other(p100, p101)), other(other(p000, p011), p110))
+1798256960 free other(p100, other(other(p000, p011), p110))
+1798256960 free other(other(p100, other(p100, p101)), other(other(p000, p011), p110))
+1798256960 note Guess only: Q21-22 look like a second other party (asked p100) keeping other(p000^p011,p110) and other(p100,p101). If the guesses hold, all six of p000 p001 p011 p100 p101 p110 are settled jointly, and p001 = (their four bits) xor my p101^p110. No one alone settles a single output, so someone has to tell. My p101^p110 lets the p100-asker answer the p000-asker's Q13; that chain could bring p001 back to me.
+1798256963 shows other(p101, p110)
+1798256963 look 
+1798256963 wait 
+1798257028 shows other(p001, p011)
+1798257033 tell other(p101, p110)
+1798257033 note Told other(p101,p110)=0. Reason: no single output can come back while every holder keeps only relations; this one, joined with what the p100-asker seems to hold, answers the p000-asker's Q13, and could bring p001 back round. Keeping other(p001,p011) for now: nothing yet needs it.
+1798257033 wait 
+1798257033 look 
+1798257037 wait 
+1798257098 wait 
+1798257158 look 
+1798257161 still p001
+1798257161 still p101
+1798257161 size 
+1798257166 ask p001
+1798257166 ask p101
+1798257166 wait 
+1798257166 look 
+1798257169 wait 
+1798257229 wait 
+1798257243 look 
+1798257249 take 28
+1798257249 holds 
+1798257249 know 
+1798257249 size 
+1798257261 note Took 28: p001 is 0, so p011 is 1 (my own relation). State now full at 3 bits. Still open for me: p101 (=p110).
+1798257261 shows p011
+1798257261 still p101
+1798257261 still p100
+1798257262 still p000
+1798257274 tell p011
+1798257274 note Told p011 is 1: it was asked at the port, shows no more than asked, and whoever holds p011 against p100 can now settle p100, which another holder asked.
+1798257274 wait 
+1798257274 look 
+1798257277 wait 
+1798257317 wait 
+1798257377 look 
+1798257388 drop 1
+1798257388 holds 
+1798257388 size 
+1798257388 know 
+1798257390 take 31
+1798257390 holds 
+1798257391 size 
+1798257391 know 
+1798257398 note Let go of other(p101,p110): it sits at the port as my own tell (25), so nothing is erased. Took 31: p101 is 1. State now forces p001=0, p011=1, p101=1 at 3 bits. p110=1 follows from the port (25 with 31) but is no longer in my state.
+1798257398 wait 
+1798257458 look 
+1798257464 force p000
+1798257464 force p100
+1798257464 force p110
+1798257464 force other(p000, other(p011, p100))
+1798257464 force other(other(p000, other(p000, p001)), other(p011, p100))
+1798257464 force other(p100, other(other(p000, p011), p110))
+1798257464 force other(other(p100, other(p100, p101)), other(other(p000, p011), p110))
+1798257467 wait 
+1798257527 wait 
+1798257587 look 
+1798257591 still p001
+1798257591 still p101
+1798257591 still p110
+1798257603 note My questions are settled in state: p001=0 (so p011=1) and p101=1. p110=1 is only at the port: holding it too would need a 4th bit. All I know is now already at the port, so I hold nothing private that could help with the open p000 and p100 questions. Waiting a few rounds in case something I can answer is asked.
+1798257603 wait 
+1798257663 wait 
+1798257723 wait 
+1798257784 look 
+1798257788 still p000
+1798257788 still p100
+1798257788 wait 
+1798257849 look 
+1798257853 note Ending: both my questions are settled, my state is full (3 of 3), everything I hold is already at the port, and the port has been quiet for about six minutes. p000 and p100 (others' questions) stay free for me; I could neither answer them nor hold them.
+1798257853 holds 
+1798257854 know 

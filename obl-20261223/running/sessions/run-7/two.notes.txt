@@ -1,0 +1,16 @@
+My question: what is p100? With what I saw (p100 differs from p101), one bit settles two outputs, p100 and p101. Room left: 1 bit.
+Asked p101 at a too: any answer to p101 gives me p100 through what I saw. Said free to p000, p001, p101: it shows only that I lack them, which my asking already shows.
+Passing on: p000 from a to b, p001 from b to a, as the port asks before I may say free.
+Someone at a asks p000+p011+p100 and p001+p011+p100 (as parity). The two differ by other(p000,p001), so I guess they hold that, not known. Relayed both to b.
+Someone at b asks p001+p101+p110 and p001+p011+p101. They differ by other(p011,p110); guess they hold that. Relayed to a.
+Asked the last two versions of my question at both ports. Asking shows nothing of the rule and nothing of my values, so cheaper than telling.
+My question p100 is quiet at both ports: all 4 versions came back free. By the version check, telling my two facts would not settle p100 for a neighbor either, so I keep them unless asked. Waiting to see if anything new is asked.
+New tells: a25 p000=p001, a26 p011 differs from p100, b25 p101=p110. With my two facts these give p000=0 and p001=0, and p011=p101=p110 = not p100. p100 itself stays free. I am the only one who sees both a and b, so I can bridge: A asked p000 (and a13 = p000+p011+p100), B asked p001 (and b15, b16).
+Took b25 (p101=p110). Now my state forces a13 = p000+p011+p100 = 1, which A asked. Telling it at a settles p000 and p001 for A's side and shows no more than was asked. I tell it.
+B re-asked p001 and p101 at b. I cannot force either. Passing both on to a: A, with what I told, should now be able to force p001.
+A told p001=0 and p000=0 at a. Dropped b25 (taken, so nothing is erased), took a30 p001=0, and tell it at b where B asked it. Shows no more than asked.
+b30: someone at b told p011=1. With a26 (p011 differs from p100) that gives p100=0, my question. Plan: drop p001 (taken), take b30, drop my parity if nothing is erased (it comes back from a13 I told, b25 I took, and fact 1), then take a26.
+My state now forces p100=0, p101=1, p011=1. My question is settled.
+Telling p101=1 at b, where B asked it twice. Not telling p100 anywhere or p101 at a: only I asked those there.
+Someone at a asks p011. I tell p011=1 there. It also settles p100 for readers at a through a26; that is fine, it shows no more than was asked.
+Ending. p100=0 settled (also p101=1, p011=1). Every question asked at a or b was answered or passed on; nothing open that my state can force; ports quiet for four waits. Kept: my two seen facts as such, p100 (only I asked it), p101 at a (only my relay asked it there).
