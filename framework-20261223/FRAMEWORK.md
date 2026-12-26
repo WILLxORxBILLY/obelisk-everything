@@ -895,7 +895,7 @@ The finite checks use only `propext`; the two "greatest" theorems use the three 
 - `record_ok`: the record refines 13 → 27 → 33 and then stays.
 - `fpolicy_minima`: the two 33-class policies choose F and I at preparation 77, with joint counts 34 and 35. The least joint count is 34. Only policies choosing F reach it, and the one with 33 classes reaches both minima.
 
-Every theorem uses axiom `propext` only. One modelling step is mine: a policy acts as the default table, changed at its nine free masks. That is what "a policy chooses at the free masks" means, but I did not prove it equal to the per-mask `pick` for all 768 policies. With this, every finite receiver result in the chain is now a kernel theorem.
+Every theorem uses axiom `propext` only. One modelling step is mine: a policy acts as the default table, changed at its nine free masks. That is what *a policy chooses at the free masks* means, but I did not prove it equal to the per-mask `pick` for all 768 policies. With this, every finite receiver result in the chain is now a kernel theorem.
 
 50. **The verdict.** Every candidate that selects adds one explicit datum the comparison does not contain: a direction of time with a preservation obligation, a probe length, or a least-extension choice. Reversing time turns the source law into a law that selects nothing, so its selection comes from the direction. The three that select pick three different policies (C17). By step 48 none of them can follow from B alone. *So the firing gap is a genuine primitive.* Whatever selects the next act is supplied, and the record's candidates are three different ways of supplying it.
 
