@@ -1,0 +1,16 @@
+2 starts, connected: (size of silent part, meanings ever made, odd meanings) of 3 : {(1, 3, 3): 1}
+3 starts, connected: (size of silent part, meanings ever made, odd meanings) of 7 : {(2, 6, 6): 4}
+4 starts, connected: (size of silent part, meanings ever made, odd meanings) of 15 : {(1, 10, 10): 25, (4, 12, 12): 13}
+5 starts, connected: (size of silent part, meanings ever made, odd meanings) of 31 : {(2, 15, 16): 216, (2, 20, 20): 472, (8, 24, 24): 40}
+6 starts, connected: (size of silent part, meanings ever made, odd meanings) of 63 : {(1, 21, 28): 346, (1, 36, 36): 1588, (4, 30, 32): 987, (4, 40, 40): 889, (16, 48, 48): 16}
+1. 4597 connected starts: every meaning ever made is odd, and "neither" is never made
+uv : made 3 of 3 ; never made: none but "neither"
+uvtW : made 10 of 15 ; never made: ['u+v+t', 'u+W', 'v+W', 'u+v+W', 'u+v+t+W']
+   the five never made are all other to each other
+   firing a made meaning on one of the five gives one of the five
+   largest set of mutually silent made meanings: 2
+3. pairs=1, connected starts: (items in the start, an i exists, meanings made): number {(2, False, 3): 3, (3, False, 3): 1}
+   4 starts: an i exists exactly when three words a, b, a+b, all silent to each other, are made; here never
+3. pairs=2, connected starts: (items in the start, an i exists, meanings made): number {(2, False, 3): 60, (3, False, 3): 20, (3, False, 6): 240, (4, False, 6): 225, (4, False, 10): 750, (5, False, 6): 90, (5, False, 10): 1332, (5, True, 15): 1296, (6, False, 6): 15, (6, False, 10): 1230, (6, True, 15): 3660, (7, False, 10): 720, (7, True, 15): 5700}
+   15338 starts: an i exists exactly when three words a, b, a+b, all silent to each other, are made, and exactly when all 15 meanings are made
+ALL PASS

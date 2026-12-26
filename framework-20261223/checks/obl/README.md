@@ -14,6 +14,8 @@ Agent-written, 2026-12-23. Each file states one claim from FRAMEWORK.md as `.obl
 | `06_critical_cover_five_cycle.obl` | Critical cover on an odd cycle: no one-bit cover (all 16 cuts listed); a two-bit cover uses all three nonzero reports | 20 |
 | `07_direction.obl`, `08_twice.obl` | Step 26e (added Dec 26): the order sign is free given the comparison; one `change` on an ordered frame builds it; the present state cannot show that a turn fired until one bit is kept | 16 |
 | `09_order_is_direction.obl` | Step 26f (added Dec 26): on one pair, one turn (done once or twice) directs no crossing; two different turns direct all three; the other order gives the opposite direction. Uses `compare` and `turn` | 48 |
+| `10a` to `10d` (`firing_keeps_charge`, `charge`) | Step 61 (added Dec 26): a charged pair that fires makes a charged meaning, forced; a charged silent pair would not; the charge costs one paid change for each pair | 15 |
+| `11_one_witness.obl` | Step 62 (added Dec 26): with one made item J kept, exactly one of m and m + J acts, for every m silent to J and every choice of J | 33 |
 
 ## What I could not write in .obl, and why
 
