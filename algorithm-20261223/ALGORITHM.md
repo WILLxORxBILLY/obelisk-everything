@@ -4,8 +4,8 @@ Agent-written, 2026-12-23 to 25, for Billy. One document in four parts, plus tem
 
 **How to read the evidence.** Ids in backticks (`Q35`, `ov-fork-005`, `r3-cost-024`) are checked claims in `deep-pass-20261222/`. Each holds an exact quote, a file, a line and a date. "Q" numbers are `WRITE-UP-Q…` in `deep-pass-20261222/claims/WRITE-UP.jsonl`. `SOURCES.md` in this folder gives the file, line and date for every id used here. Where I quote a file directly, the path is given in place. `zip!member` means a file inside a zip. `drive:` means a file on Billy's Drive that is not in this repo; its quote comes from the deep-pass claims.
 
-**Quote checks.** `checks/quote_check.py` looks up every quotation of 20 or more characters in this document (log `checks/quote_check.log`). It never searches my own folder, `algorithm-20261223/`. Agent-written folders (`deep-pass-20261222`, `inventory-20261222`) count only as a last resort, and the log lists any quote found only there; none is. On Dec 25 all 491 quotes were found:
-- 392 in the cited file, sibling-branch files included (read through git);
+**Quote checks.** `checks/quote_check.py` looks up every quotation of 20 or more characters in this document (log `checks/quote_check.log`). It never searches my own folder, `algorithm-20261223/`. Agent-written folders (`deep-pass-20261222`, `inventory-20261222`) count only as a last resort, and the log lists any quote found only there; none is. On Dec 25 all 492 quotes were found:
+- 393 in the cited file, sibling-branch files included (read through git);
 - 37 in a file the same section cites;
 - 4 in a copy of a cited file under the same name;
 - 49 in a Drive zip, where the cited file is in the master zip. That zip is kept only as git parts that are not checked out;
@@ -267,7 +267,7 @@ The built word `derive`: "Constructive `proof_or_collision`: synthesizes folded 
 
 The working method asks for more than a collision. Dec 18: "5. Derive the least additional distinction that separates them." (`Q35`). Dec 21, 00:11 UTC: "The Obelisk algorithm is supposed to do more than exhibit a collision. It should determine exactly what must survive to resolve it." (`Q3`). Overnight: "We then investigate the smallest additional distinction that would force the answer." (`ov-beal-002`).
 
-**The register does not keep this item.** It keeps only the coarsest sufficient record (`Q114`). Its least-supplement item, F24, was taken out on Dec 18 at Billy's request: "Rolled back from SPEC.md (2026-12-18, author request: "roll it back to f22")" (`Q117`). F24 read: "For an existing record R that must also recover a target q, the minimum supplementary alphabet size is" `K = max_r |q(R⁻¹(r))|`, and "the necessary additional binary memory is `⌈log₂ K⌉`" (`spec/archive/F23-F24-rolled-back.md`).
+**The register does not keep this item.** It keeps only the coarsest sufficient record (`Q114`). Its least-supplement item, F24, was taken out on Dec 18 at Billy's request: "Rolled back from SPEC.md (2026-12-18, author request: "roll it back to f22")" (`Q117`). F24 read: "For an existing record R that must also recover a target q, the minimum supplementary alphabet size is" `K = max_r |q(R⁻¹(r))|`, and "the necessary additional binary memory is `⌈log₂ K⌉`" (`spec/archive/F23-F24-rolled-back.md`). (Mine, Dec 26: the alphabet part is proved in Lean for any alphabet, section 1.19 row 2. An extra label into M works exactly when every fibre's attained answers inject into M.)
 
 **The built `covers` still returns it.** On a collision the Rust kernel counts the most distinct answers behind one record value (`supplement_labels`), and the dictionary states "supplement repair width `⌈log₂ m⌉` bits (`0` iff `Determined`)" (`gap-providers-001`, `gap-providers-002`). That is the F24 quantity with the old record kept fixed.
 
@@ -756,12 +756,12 @@ These are the checks rooted in Obelisk's theory, not only in a study's model.
 
 Billy asked me to follow the math, the logic and the theorems and proofs that came before. Two things were done.
 
-**1. The spine re-proved, independently.** I installed Lean 4.15.0 (core only, no Mathlib) and wrote my own proofs (`checks/lean/Chain.lean`, output `checks/lean/Chain.log`). The file imports nothing from the collection. `Chain.lean` proves 100 theorems: the 60 named in rows 1 to 31 of the table below, and 40 helper lemmas they use. Two more files, `NoIdle.lean` and `Witness.lean`, need Lean 4.36.0 for its ring tactic `grind`, and prove the eight theorems of rows 32 and 33. Every one compiles with no `sorry` and no warning. The logs list the axioms of all 68. They follow the record's chain from the bottom up:
+**1. The spine re-proved, independently.** I installed Lean 4.15.0 (core only, no Mathlib) and wrote my own proofs (`checks/lean/Chain.lean`, output `checks/lean/Chain.log`). The file imports nothing from the collection. `Chain.lean` proves 101 theorems: the 61 named in rows 1 to 31 of the table below, and 40 helper lemmas they use. Two more files, `NoIdle.lean` and `Witness.lean`, need Lean 4.36.0 for its ring tactic `grind`, and prove the eight theorems of rows 32 and 33. Every one compiles with no `sorry` and no warning. The logs list the axioms of all 69. They follow the record's chain from the bottom up:
 
 | # | My theorem | The record's statement it re-proves | Axioms |
 |---|---|---|---|
 | 1 | `recovery_iff_constant_on_fibres` | the test, in the record's exact form (`Recovery.lean`) | `Classical.choice`, to build the decoder, as in the record (contradiction 12) |
-| 2 | `repair_criterion` | "A repair f works iff this same implication holds with record (r,f)." (`whole-session-01a267b6/SYNTHESIS.md`, line 9) | standard |
+| 2 | `repair_criterion`, `repair_alphabet` | "A repair f works iff this same implication holds with record (r,f)." (`whole-session-01a267b6/SYNTHESIS.md`, line 9); and the size of the least repair: an extra label into an alphabet M works exactly when, in every record fibre, the attained answers inject into M. So the least alphabet is F24's "minimum supplementary alphabet size", K = max_r |q(R⁻¹(r))| (`spec/archive/F23-F24-rolled-back.md`) | standard |
 | 3 | `covers_iff_no_free_fibre` | `covers` holds exactly when no attained fibre is free (F16; `DICTIONARY.md` rows 19, 20) | standard |
 | 4 | `witness_square`, `no_square_on_two` | the Two-by-Two Witness and Three-Record Minimum theorems (`memory-from-composition/core.md`) | none; `propext` |
 | 5 | `same_futures_step` | "Same future" is itself a state (sibling `DERIVATION.md`, step 10) | `Quot.sound` |

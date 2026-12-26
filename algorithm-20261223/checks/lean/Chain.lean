@@ -1272,6 +1272,33 @@ theorem complete_graph_even [DecidableEq I] (hnd : l.Nodup) (heven : l.length % 
   · simp [huv, hwu, hwv, Ne.symm huv, Ne.symm hwv, Ne.symm hwu]
 end Fredholm
 
+/-! ## 24. The minimum repair's alphabet (spec/archive/F23-F24-rolled-back.md, F24: "the minimum supplementary alphabet
+    size is" K = max_r |q(R⁻¹(r))|). Alphabet-free form, for any alphabet M: an extra label into M repairs the record
+    exactly when, for every record value r, the answers attained in r's fibre inject into M. So the least alphabet is the
+    largest number of distinct answers in one fibre, which is K. -/
+theorem repair_alphabet {X Rv Z M : Type} (R : X → Rv) (q : X → Z) :
+    (∃ w : X → M, ∀ x y, R x = R y → w x = w y → q x = q y) ↔
+    (∀ r : Rv, ∃ f : {z : Z // ∃ x, R x = r ∧ q x = z} → M, ∀ a b, f a = f b → a = b) := by
+  constructor
+  · intro ⟨w, hw⟩ r
+    refine ⟨fun a => w (Classical.choose a.2), fun a b hab => ?_⟩
+    have ha := Classical.choose_spec a.2
+    have hb := Classical.choose_spec b.2
+    apply Subtype.ext
+    rw [← ha.2, ← hb.2]
+    exact hw _ _ (ha.1.trans hb.1.symm) hab
+  · intro h
+    have h' : ∀ r, Nonempty {f : {z : Z // ∃ x, R x = r ∧ q x = z} → M // ∀ a b, f a = f b → a = b} :=
+      fun r => let ⟨f, hf⟩ := h r; ⟨⟨f, hf⟩⟩
+    let F := fun r => Classical.choice (h' r)
+    have move : ∀ (r r' : Rv) (e : r = r') (z : Z) (p : ∃ x, R x = r ∧ q x = z),
+        (F r).1 ⟨z, p⟩ = (F r').1 ⟨z, e ▸ p⟩ := by
+      intro r r' e; subst e; intros; rfl
+    refine ⟨fun x => (F (R x)).1 ⟨q x, x, rfl, rfl⟩, fun x y hr hw => ?_⟩
+    simp only at hw
+    rw [move (R x) (R y) hr] at hw
+    exact congrArg Subtype.val ((F (R y)).2 _ _ hw)
+
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -1289,6 +1316,7 @@ end ObeliskChain
 #print axioms ObeliskChain.Comparison.silent_commute
 #print axioms ObeliskChain.release_theorem
 #print axioms ObeliskChain.release_alphabet
+#print axioms ObeliskChain.repair_alphabet
 #print axioms ObeliskChain.Comparison.T_preserves_B
 #print axioms ObeliskChain.symmetry_is_recovery
 #print axioms ObeliskChain.perp_perp_iff_covers
