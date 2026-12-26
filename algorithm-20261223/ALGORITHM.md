@@ -4,8 +4,8 @@ Agent-written, 2026-12-23 to 25, for Billy. One document in four parts, plus tem
 
 **How to read the evidence.** Ids in backticks (`Q35`, `ov-fork-005`, `r3-cost-024`) are checked claims in `deep-pass-20261222/`. Each holds an exact quote, a file, a line and a date. "Q" numbers are `WRITE-UP-Q…` in `deep-pass-20261222/claims/WRITE-UP.jsonl`. `SOURCES.md` in this folder gives the file, line and date for every id used here. Where I quote a file directly, the path is given in place. `zip!member` means a file inside a zip. `drive:` means a file on Billy's Drive that is not in this repo; its quote comes from the deep-pass claims.
 
-**Quote checks.** `checks/quote_check.py` looks up every quotation of 20 or more characters in this document (log `checks/quote_check.log`). It never searches my own folder, `algorithm-20261223/`. Agent-written folders (`deep-pass-20261222`, `inventory-20261222`) count only as a last resort, and the log lists any quote found only there; none is. On Dec 25 all 513 quotes were found:
-- 412 in the cited file, sibling-branch files included (read through git);
+**Quote checks.** `checks/quote_check.py` looks up every quotation of 20 or more characters in this document (log `checks/quote_check.log`). It never searches my own folder, `algorithm-20261223/`. Agent-written folders (`deep-pass-20261222`, `inventory-20261222`) count only as a last resort, and the log lists any quote found only there; none is. On Dec 25 all 514 quotes were found:
+- 413 in the cited file, sibling-branch files included (read through git);
 - 39 in a file the same section cites;
 - 4 in a copy of a cited file under the same name;
 - 49 in a Drive zip, where the cited file is in the master zip. That zip is kept only as git parts that are not checked out;
@@ -883,6 +883,8 @@ My reading of this map: no proof cites `recovery_iff_constant_on_fibres` as a le
 
 My reading:
 - The comparison structure does not have to be supplied. Rows 37 and 43 build it in Lean from any otherness table (a symmetric relation with zero diagonal) on finitely many names, with B(x,y) = D(x,y) on single names. So the rows that assume it rest, in the end, on otherness plus a finite listing.
+- The turns are defined from B, so they are not supplied as maps. Using them as available actions is supplied: rows 36 and 43 assume that records continue under every turn. The source says the same of its own proof: "This proof takes the earlier family of turns as input, not as a consequence of bare distinguishability." (`3-studies/exchange-and-witnesses/transport-cost/README.md`, line 17).
+- So the supplied structure of this chain comes down to four things: the otherness table (a definition), a finite listing, the turns as available actions, and, for counting machines, reversible commands.
 - The test and everything shaped like it take nothing but the data. Structure enters only where a result is about comparison (the group with its alternating form), about a raw table (symmetry, zero diagonal), about counting (a finite listing), or about reversibility (injective commands).
 - This is an exact inventory of what these proofs take as given. Lean rejects any use beyond it.
 - It does not settle the record's open question of whether that structure is forced by Obelisk's premises (F12, and NEXT.md section 3). It does say, per result, exactly what would have to be forced.
