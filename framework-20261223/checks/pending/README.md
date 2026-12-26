@@ -23,7 +23,7 @@ The proofs hold, but the headline does not. **The lift does not replace P1 and P
 
 **What the audit lets stand (bookkeeping, no physics by itself):** take any finite list of signed words where other words anticommute and silent words commute. Perform every positive pair once ever, in both orders, and let the target keep the trace. Then the signed total S never changes, and what is new in any part is half the commutator of S with what was new the round before. On one pair with all meanings squaring to −1, every part that moves turns by a right angle each round and never stops.
 
-**Premises it needs:** each pair performed once ever (if every pair repeats each round, the turn is 54.74 degrees, not 90); and the target keeps the trace. No source found says the target keeps it; a trace with two parents gives no motion at all. The core already has the mechanism with the motion assumed (`2-core-and-proofs/20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/Games/Commutator.lean`, lines 52–54).
+**Premises it needs** (the keeper premise is now step 69: it is 26f's order record, not a new datum): each pair performed once ever (if every pair repeats each round, the turn is 54.74 degrees, not 90); and the target keeps the trace. No source found says the target keeps it; a trace with two parents gives no motion at all. The core already has the mechanism with the motion assumed (`2-core-and-proofs/20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/Games/Commutator.lean`, lines 52–54).
 
 **Withdrawn:** that the ledger's "generator with a time" splits (it does not: the generator is the signed start, and the time law is in the weights), and that this is the usual quantum evolution (only when all meanings square to −1).
 
