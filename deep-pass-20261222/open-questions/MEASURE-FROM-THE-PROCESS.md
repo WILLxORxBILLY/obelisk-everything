@@ -79,3 +79,23 @@ The coincidences at rank 4 and 6 are the ones the classification states.
 **So (my reading).** The process's own weights are uniform on the family that the given items complete to. A single reading is then fixed by the family, not by the process. Otherness leads in some families (8/15, 3/5, 32/63, 5/9) and sameness in others (1/3, 3/7, 10/21). For edges on N marks the share is 4(N − 2)/(N(N − 1)), which falls toward 0 as N grows.
 
 So "which weights" comes down to "which family", and that is a fact about the given otherness table (F2), which the register leaves supplied.
+
+## Two readings at once (Dec 26)
+
+Check: `../tools/joint_check.py` (log beside it), exact. Each family carries its own uniform weight. So take two distinct probes p and q in a family, and read a member w with that weight. Does the correlation of their ±1 readings depend on how p and q compare with each other?
+
+**In the full family, no.** The correlation is the same for probes that compare positively and for probes that compare silently: −16/225 at rank 4 and −64/3,969 at rank 6, which is −N/(N − 1)² (checked). Over the whole space, zero included, every two distinct probes read exactly uncorrelated. That is the standard fact that the ±1 readings are characters of the space, and distinct characters are orthogonal (checked). The small negative correlation is the missing zero meaning again. At rank 4, the edges on 6 marks are the full family and behave the same (checked), as the classification says.
+
+**In every other family, yes.** The correlation is one number for positive pairs and another for silent pairs. Checked:
+
+| Rank | Family | Positive pairs | Silent pairs |
+|---|---|---:|---:|
+| 4 | edges on 5 marks (= the larger quadratic set) | −6/25 | 4/25 |
+| 4 | the smaller quadratic set (two triangles) | 2/9 | −4/9 |
+| 6 | the larger quadratic set | −10/81 | 8/81 |
+| 6 | the smaller quadratic set (= edges on 8 marks) | 6/49 | −8/49 |
+| 6 | edges on 7 marks | 20/441 | −64/441 |
+
+**So (my reading).** The full space hides from its readings how its probes compare. Whether two probes are other to each other, and so whether their order matters, cannot be seen in the joint statistics of what they read. Every smaller family shows it. In plain words: the full space is the one where readings are as independent as they can be (orthogonal, up to the missing nothing), and that independence is exactly what hides the otherness between the probes themselves.
+
+**Limits.** Pairs of readings only; single-member draws with the family's own weight; ranks 4 and 6.
