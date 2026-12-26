@@ -299,3 +299,17 @@ Check: `../tools/two_step_region_check.py` (log beside it).
 3. The larger families (full ranks 6 and 8, quadratic sets of 120 and 136) were covered by random sampling only, with no failures.
 
 My reading: the difficulty is only far from equal weight. Near it, a simple quantity, the geometric mean of the shares, rises by a fixed fraction every two steps.
+
+## Far from equal weight: what pulls (Dec 26)
+
+Check: `../tools/far_region_check.py` (log beside it).
+
+**The skeleton.** When shares are extremely lopsided, each sum of products is dominated by its largest term. So in log terms the map becomes max-plus: a meaning's new log-share is the largest, over positive pairs adding up to it, of the sum of their log-shares. This skeleton is scale-free.
+
+**The skeleton does not pull shares together.** Generic arrangements settle within about 40 steps into a lasting cycle that keeps a fixed fraction of their starting spread of log-shares: a median of 4% to 13% depending on the family, unchanged from step 200 to step 400 (exact integer arithmetic agrees). Arrangements with log-shares on a grid (values 0, 1, 2) keep twice their starting spread for ever. So the largest-term part of the map alone never brings a lopsided start in.
+
+**The real map does.** Computed in log space (so astronomically lopsided starts do not underflow), it reached log-spread 0.5 from every start tested: log-spreads 10, 100, 1,000 and 10,000, and the grid arrangements scaled up. The number of steps grows roughly in proportion to the starting log-spread, so lopsidedness falls by a roughly constant amount per step, not a constant fraction.
+
+**So (my reading).** What the skeleton drops is how many pairs contribute to each meaning. That count adds at most about log(2m) to a log-share in one step, and it is exactly what breaks the skeleton's cycles and pulls the shares in, steadily, from however far out. Near equal weight the geometric-mean contraction (previous section) takes over. A proof would need to show that the count always wins against the skeleton's cycles; that is not done.
+
+(Two artifacts were caught on the way. A run that did not re-centre the values let them grow to about 2^400, where rounding made the spread look like 0. And 40-step snapshots at first looked like transients; they are the lasting cycles.)
