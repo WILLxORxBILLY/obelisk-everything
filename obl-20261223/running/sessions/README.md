@@ -172,3 +172,27 @@ As run 4, with the same words and the same start for the outer two. One thing wa
 - **`25-Three` is not broken by this.** It has two sides: to tell what you do not need to tell, and to **take** what you do not need. In its case the one in the middle never takes the thing, so it has nothing to pass on. Here the middle one took everything, because its question had grown to "can the whole rule be fixed?".
 - **All three here did that:** their first question was small, and when it was answered, they asked for the whole rule. So of the three (tell what you can, take no more than you need, the same end in every order), "take no more than you need" is the one they gave up. Nothing in their state made taking cost anything.
 - One run, three sessions of the same model, kept apart by being told to. That a model likes to help may be all of the reason.
+
+## Run 6: each state may hold at most 3 bits (Dec 26)
+
+As run 4: three in a row, the same start, the same words, and one more sentence: "Your state has a limit: it can hold at most 3 bits, and nothing in it can be erased." Billy asked that the algorithm be forced on every act. So `me.py` forces it:
+
+- **Nothing is erased** (`19-Erase`). A thing may be let go only when the rest of the state, with what it took or put at its ports, still gives it back (`22-Kept`, `Conservation`).
+- **The size of a state** is how far it narrows the 256 rules, in bits. For comparisons that is the number of directions held. A take over 3 is refused.
+- **A question is a step only when it is not forced** (`13-Open`). A question the state forces is refused.
+- As before: tell only what is forced, take nothing that does not fit.
+
+Before launch the algorithm was run on the setup. `38-Limit` proves its core, and a path through `me.py` itself showed that an answer can be reached while holding at most 1 bit at a time. The limit is supplied. Nothing in the record sets it.
+
+**All three ended with their questions open, though the whole had every answer.**
+
+- **The limit stopped no one.** No take was refused and no let-go was refused.
+- **The outer two kept their facts back.** Session one told neither of its two. Session three told one of its two. Both gave the same reasons: no one asked, and it would help no one.
+- **Those were the very facts the others needed.** `algorithm.py` runs the algorithm on the record (`run-6/algorithm.log`):
+  - The whole, all states and both ports at the end, holds exactly the 6 directions they saw. **Conservation holds on the record**, as `Network.conservation` says it must. But each port had only 3 of the 6.
+  - Session three asked for p001. **Session one's state forced it: p001 = 0.** They share no port. The middle never asked it at port a. One question passed on would have done it.
+  - The middle's own question needed a part from each side. Neither side alone had any of its 8 versions. Together they had all 8.
+- **`still` told them it was quiet, and it was wrong to.** I wrote it for two sides (`Stop.enough`). In a row, a "free" from the one in the middle says "nothing through here" only if it has passed the question on first (`Stop.carry`). So **"quiet" from every port is not enough in a row**: it needs those in between to pass questions on. The record is a case of `29-Split` with real sessions.
+- **They held their privacy carefully.** Session one asked a joined question in place of telling its facts, "because the tool said that question shows nothing about the rule". So what it learned showed nothing, and what it kept back was what the others needed.
+
+Since run 6, `me.py` refuses "free" at one port from one who holds others, until the question has been asked there too and has come back free. That is run 7.

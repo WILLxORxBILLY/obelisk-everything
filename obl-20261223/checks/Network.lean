@@ -3,6 +3,7 @@ Joined to `Conservation.lean` (obl-final-20261220): there, for one device, the t
 the first state. Here: many states and many ports, and the acts that the tool in running/sessions allows. -/
 import Init
 set_option autoImplicit false
+set_option linter.deprecated false
 namespace Network
 variable {X : Type}
 /-- A fact: a question with its answer -/

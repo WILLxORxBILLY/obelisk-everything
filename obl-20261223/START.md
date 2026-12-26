@@ -12,7 +12,7 @@ It builds the .obl compiler from this repo, runs every program, turns every clai
 
 | | What | How strong |
 |---|---|---|
-| `obl/` | 37 programs in .obl itself, 382 claims. `obl/README.md` explains them | Strongest. The language decides |
+| `obl/` | 40 programs in .obl itself, 402 claims. `obl/README.md` explains them | Strongest. The language decides |
 | `running/` | Things that run: one process each, the state is an .obl program, no operator and no clock. They follow the rules below, and show where those need care | Seen by running, not proved |
 | `DERIVATION.md` | A long chain of mathematics, 33 steps. Its step 0 says which steps have a root in .obl | Proved in Lean, but in my own definitions. Steps 19 to 28 are mostly outside .obl |
 | `OBL.md`, `WORDS.md` | What the record says, with 317 exact quotes, and where it disagrees with itself | The record. Its own claims are not all checked |
@@ -34,6 +34,9 @@ It builds the .obl compiler from this repo, runs every program, turns every clai
 11. You can know that nothing more will come from those who answer, when your question has come back "free" in every version: turned by each thing you keep back. Each thing kept back doubles them. "I do not have it" from everyone, to the plain question, is not enough. That it is over can never be known from inside.
 12. Keep what `other` can make from your question and what can still come. The rest can go. So: while your question is open and anything can come, nothing can go. When it is settled, all but the answer can go, unless you want to be able to refuse what is false. What is put at a port is not lost when you let it go.
 13. To pass on, nothing has to be kept. Turn the question by what you saw, ask on, and turn the answer back. The question carries.
+14. A whole network of states and ports never gains or loses a distinction, in any order of acts. All learning is moving distinctions between states and ports.
+15. A state at its limit, of which nothing is given back by a port, can change what it holds only by telling first. With a limit, to learn one must tell.
+16. In a row, "I do not have it" says "nothing through here" only if the one who says it has passed the question on first (`Stop.carry`). Run 6 stopped without that, though the whole had every answer.
 
 Many of these were proved in the collection before. `obl/README.md` says which, and where.
 
@@ -62,7 +65,7 @@ There is no clock. Permission is not a word of the language. Obligation was with
 
 ## Open, in order
 
-1. **Real sessions with a limit.** The logic of what can be let go stands now (12, 13). Five runs of real sessions are done (`running/sessions/`), and none had a limit: they took all they could. Next: sessions that can hold only so many facts. Do they keep the right ones, put at the port what they let go, and pass on without keeping? It needs Billy's yes, because it launches sessions. Also open: the law in 12 is proved at its two ends and checked in between. And: when to leave.
+1. **Run 7 is running** (`running/sessions/`): as run 6, and the one in the middle may say "free" only after passing the question on. Also open: the law in 12 is proved at its two ends and checked in between. And when to leave.
 2. A reason in .obl for amounts. Without it, links, the sphere and frames stay outside.
 3. The real `obelisk-core`. `obl/obelisk-core-stand-in` takes its place. The original is probably on the Mac mini, which was to be offline for about 10 days from Dec 22. When it is back, put it in and run `check.py`.
 

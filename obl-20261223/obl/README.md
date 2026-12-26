@@ -1,8 +1,8 @@
 # The derivation, in .obl
 
-Agent-written, 2026-12-24 to 26. Thirty-seven programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
+Agent-written, 2026-12-24 to 26. Forty programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
 
-**Result.** 382 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all thirty-seven: 433 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 382 of 382.
+**Result.** 402 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all forty: 453 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 402 of 402.
 
 **One command checks all of it, from this repo alone:** `python3 -I obl-20261223/obl/check.py`. It builds the compiler too. About two minutes.
 
@@ -45,6 +45,9 @@ Agent-written, 2026-12-24 to 26. Thirty-seven programs, in the 32-word language,
 | `35-Put` | What is put at the port can be let go | F18, F20 | |
 | `36-PassOn` | To pass on without keeping | F15, F16, F20 | |
 | `37-ThreeAgain` | The three things of 25, when to pass on is not to keep | F15, F16 | |
+| `38-Limit` | A state with a limit, and nothing erased | F15, F18, F20, F22 | |
+| `39-Whole` | The whole keeps every distinction | F18, F20, F22 | |
+| `40-Stuck` | At the limit, to learn one must tell | F15, F20 | |
 
 ## What was proved here before, and by whom it should be credited
 
@@ -229,6 +232,15 @@ It has a price. The ports keep what no one else does, and more questions are ask
 
 As mathematics, 1 and 4 are of a known kind (least automata, linear equations over two values). I did not find them in the collection in this form.
 
+## The whole network, and a limit
+
+`../checks/Network.lean` takes `Conservation.lean` from one device to a whole network of states and ports. The acts are those the tool in `../running/sessions` allows: tell only what is forced; take only from a port you hold; keep only what is forced; let go only of what the rest of your state, with the ports you hold, gives back. Each state may have a limit.
+
+- **Conservation for the whole** (`Network.conservation`). After any acts, in any order, the states and the ports together hold exactly what was there at the start: what each saw. No act adds a distinction to the whole, and none takes one away. So all learning is moving distinctions, from a state to a port and from a port to a state. `39-Whole` is a small case.
+- **At the limit, to learn one must tell** (`Network.frozen`, `Network.stuck`). A state at its limit, of which nothing is given back by the rest of it with the ports it holds, can not change what it holds by any act at all. A take is allowed only of what it already forces, and a let-go is not allowed. Only telling changes that: what is told is then given back by a port, and may go (`Network.told_may_go`). `40-Stuck`, `38-Limit`.
+
+So a limit and "erase nothing" together give a reason to tell that does not come from wanting to help: one who wants to go on learning must tell. Run 6 of `../running/sessions` checks conservation on the record of three real AI sessions: the whole held exactly the 6 directions they saw.
+
 ## Which port next
 
 This was the last open part of A2. The collection had the pieces, proved. `23-Next` and `24-NoPick` ask them in .obl.
@@ -295,6 +307,6 @@ These have no .obl words. They stay outside until .obl has a reason for them.
 - `checked/` has the receipt and the certificate of each program.
 - The compiler needs a library from obelisk-v8 that is not in the collection. `obelisk-core-stand-in/` is a small one that I wrote in its place: the comparison table and the receipt. Another session (`framework-20261223`) wrote its own, without knowing of this one. The first nineteen programs here give the same claims and the same answers with theirs (one, `7-Pass`, numbers its profiles in another way inside), and all 13,086 of their judgments hold with mine. With it, the compiler gives the same results as the five saved example receipts, the same dictionary receipt byte for byte, and the same certificates byte for byte for examples 01 and 04.
 - `ForceDictionary.lean` and the 19 files under it were built from the collection. `StandardComplexity.lean` needs Mathlib and was not built. Its import line is taken out of the certificates here. None of them uses it.
-- `6-Private` needs `-DmaxRecDepth=100000 -DmaxHeartbeats=4000000`, because it has 16 states. 10 to 37 were run with the same settings.
+- `6-Private` needs `-DmaxRecDepth=100000 -DmaxHeartbeats=4000000`, because it has 16 states. 10 to 40 were run with the same settings.
 - The compiler gives a joint record its numbers in the order its rows first appear, and not as bits. A first form of `18-Repeat` got this wrong, and some of its claims passed without testing anything. It was rewritten. No other program depends on it, except three lines of `3-Order`, where the two orders are the same.
 - No collected file was changed. All building was done in a scratch folder.
