@@ -1795,8 +1795,8 @@ Both are fixed in Lean, building on `UpdateForm` and `PairLaw` by importing them
 
 ## 15. The Obelisk algorithm, run literally (`algorithm/run_algorithm.py`, `algorithm/*.obl`)
 
-**The six steps**, as the 18 December statement gives them (`Grand150/src/28`, lines 10705 to
-10712, in the folder marked not authoritative; the memory of this repository records it as the
+**The six steps**, as the 18 December statement gives them (`Grand150/src/28`, lines 10706 to
+10711, in the folder marked not authoritative; the memory of this repository records it as the
 statement that held after checks):
 1. Specify what is admissible.
 2. Specify what survives observation.
@@ -1817,8 +1817,9 @@ The procedure performs each step mechanically. Each pass is checked by a native 
 
 **What it forces:**
 - **Pass 1.** u and v collide, since nothing is recorded yet, and their meanings differ. Step 5
-  adds one reading, the comparison with u. The register's `Boundary.rigidity` file also proves
-  `oneBit`: any sufficient single reading is this one or its complement.
+  adds one reading, the comparison with u. The register's `obl-a1-a2-derivation/Boundary.lean`
+  proves `oneBit` (Lean, rerun here): any sufficient single reading is this one or its
+  complement.
 - **Pass 2.** No collision. Step 6: composition adds "both" (u + v).
 - **Pass 3.** v and "both" collide under the one reading. Step 5 adds the comparison with v.
 - **Pass 4.** No collision, and composition adds nothing new. A fixed point.

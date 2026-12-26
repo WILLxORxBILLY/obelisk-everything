@@ -1,5 +1,5 @@
 """The Obelisk algorithm, run literally (section 15).  The six steps, from the 18 December statement
-(Grand150/src/28, lines 10702 to 10712):
+(Grand150/src/28, lines 10706 to 10711):
   1. Specify what is admissible.  2. Specify what survives observation.  3. Find two possibilities
   that collide.  4. Determine whether they disagree on something required.  5. Derive the least
   additional distinction that separates them.  6. Repeat after composition.
