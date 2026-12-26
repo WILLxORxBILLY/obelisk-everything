@@ -99,3 +99,18 @@ Check: `../tools/joint_check.py` (log beside it), exact. Each family carries its
 **So (my reading).** The full space hides from its readings how its probes compare. Whether two probes are other to each other, and so whether their order matters, cannot be seen in the joint statistics of what they read. Every smaller family shows it. In plain words: the full space is the one where readings are as independent as they can be (orthogonal, up to the missing nothing), and that independence is exactly what hides the otherness between the probes themselves.
 
 **Limits.** Pairs of readings only; single-member draws with the family's own weight; ranks 4 and 6.
+
+## Many readings at once, in the full family (Dec 26)
+
+Check: `../tools/many_readings_check.py` (log beside it): every independent set of probes at N = 16, and 40 random independent sets for each k at N = 64.
+
+**The result.** Take k probes, none of which is a sum of the others. Read a member w of the full family with its own weight (uniform on the nonzero meanings). Then each of the 2^k reading patterns occurs N/2^k times, except the all-silent pattern, which occurs once fewer (checked). With a full set of d probes (k = d), each pattern occurs once and the all-silent pattern never: the readings name w, and w is never nothing.
+- For probes that are sums of others, the readings add the same way (checked).
+- The single-reading share (N/2)/(N − 1) and the pair correlation −N/(N − 1)² of the earlier sections are the cases k = 1 and k = 2.
+
+**So (my reading).** Under its own weight, the full family's readings are as uniform as possible, with one exception: the pattern "silent to every probe", which would mean "nothing", is one short. Every pattern of readings is equally likely except "nothing". The full family's weight knows only that what is read is not nothing. This joins the three earlier findings into one fact:
+- a single reading leans toward "other";
+- two readings carry a small negative correlation;
+- the readings hide how the probes compare.
+
+**Limits.** The full family only. For the other families, joint readings already show how the probes compare (previous section); more than two readings are not worked out there.
