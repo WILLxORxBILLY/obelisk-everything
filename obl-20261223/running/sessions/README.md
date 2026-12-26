@@ -226,3 +226,22 @@ Three sessions, three ports, in a ring: one and two share a port, two and three 
 **Prediction, from `../../checks/Ring.lean`.** In a row the two ends hold one port each, so they may say "free" first, and the chain of frees can end. In a ring everyone holds two ports. So every "free" needs an earlier "free", and no "free" can ever be put to a question that no one can answer (`Ring.no_first_free`). A dry run through `me.py` showed this for p010. Answers are not held back by the rule: only "free" is.
 
 So in the ring: questions that someone can answer should be settled. For 010 and 111, which no one has, no "free" will ever come, and so `still` will never say quiet. Each will have to end by its own judgment, as in runs 1 to 5. That is `32-Unheard` again: that it is over can not be known from inside. In a ring not even "nothing more through here" can be known.
+
+### Run 8: what happened
+
+**The prediction held, and more widely than I wrote it.** Not one "free" was put at any port in the whole ring: 0 at each of the three. Every try was refused, five in all. I had written that no "free" could come to a question no one can answer. In fact none came to any question: in a ring everyone holds two ports, so `Ring.no_first_free` holds for every question, not only those.
+
+**Answers were not held back, as predicted.** 22 answers were put, none false. Every question that was asked was answered. All three settled their own questions, and are right (`run-8/one.obl`, `two.obl`, `three.obl`):
+
+| | Its questions | Settled |
+|---|---|---|
+| Session one | 000, 011 | 000 = 0, 001 = 0, 011 = 1 |
+| Session two | 100 | 100 = 0, 101 = 1 |
+| Session three | 001, 101 | 001 = 0, 011 = 1, 101 = 1 |
+
+- **Conservation held on the record**, and all 6 directions reached every port (in run 7 it was 4 of 6). The ring joins each to each, so nothing has to go through one in the middle.
+- **No one asked about 010 or 111.** One session looked at both with `still` and `asking`, and wrote: "I cannot hold them without dropping my answers." So the limit kept them from asking what no one could answer, and the place where the ring could not end was never reached.
+- **They ended by their own judgment, as predicted.** `still` can not say quiet in a ring, since no "free" ever comes. Each ended when every question asked had an answer at its port, and the ports had been quiet for some minutes. That is a clock, as in runs 1 to 5.
+- **Session two worked through it a step at a time.** It took, kept what followed, and let go, 19 times, and ended holding only its answer, 2 bits. That is `38-Limit`, done by a session with no instruction to.
+
+**So in a ring, "nothing more can come" can not be known by any session, but everything that could be answered was.** What a ring loses is the ending, not the answers.

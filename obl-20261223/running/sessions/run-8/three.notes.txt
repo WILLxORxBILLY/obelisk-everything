@@ -1,0 +1,14 @@
+Start: I hold p101=p110 and p001!=p011 (2 bits, limit 3). My question: what is p001 (then p011 follows)? or p101 (then p110 follows)? One more bit buys two outputs either way. Ports empty at start; waiting first to see what comes before asking or telling.
+Someone asked p000 at a; my state leaves it free, so I said free. That shows only that I lack it.
+Took a6 (p000=p001). Now p000,p001,p011 are one block: any one of them settles all three. State full at 3 bits. p101=p110 still separate.
+a7 (p011!=p100) answers B's p100 question, which I relayed. To pass it on I must hold it. Plan: drop holding 3 (taken from a6, still at port a, so nothing erased), take a7, then tell B the links it asked about (p011, p100 both asked at b, so it shows no more than asked).
+Told at b: p011!=p100 (relayed from a7) and p001!=p011 (my own). Both are links between outputs B or I asked at b; they settle no output alone. Keeping p101=p110 back: p110 was never asked, so it would show more than asked.
+Told p001!=p011 at a too: A asked p011 (a9) and p000 (a1); with A's own p000=p001 this links them. Shows no more than asked.
+Re-asked p001 and p101 at both ports: still says they count only if asked since my last tell.
+B asked other(p101,p110) at b14; I hold it (0), so I told it: asked, settles no output. Relayed B's p000 and other(p000,p110) to a, since both are free for me.
+A asked other(p101,p110) at a15; told 0 there too.
+b16: p101 is 1. Dropped a7 (taken, still at port), took b16. Now p101=1 and p110=1 forced. Half of my question settled.
+Relayed p101=1 to a: A asked p101 (a8), and the relay rule expects answers passed back.
+b17: p001 is 0, b18: p000 is 0, a20: p011 is 1. My question p001 is answered at b. Dropping holding 1 (p101=p110, already told at both ports) to make room.
+Ports already show p011 at b and p001 at a, so telling adds nothing. State now settles p001=0, p011=1, p101=1. p110=1 is at both ports but not in my state (3-bit limit).
+Ending. My questions p001 and p101 are settled in my state (p001=0, p101=1, and p011=1 with them). Every question others asked at a or b is now settled by what is at that same port. Quiet for 5+ minutes. Did not ask p010 or p111: not my question, and my 3-bit state could not hold them without giving up what I asked for. Kept nothing back that was asked; p101=p110 I held back until it was asked (b14, a15).

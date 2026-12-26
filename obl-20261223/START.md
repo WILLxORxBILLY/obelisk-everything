@@ -37,6 +37,7 @@ It builds the .obl compiler from this repo, runs every program, turns every clai
 14. A whole network of states and ports never gains or loses a distinction, in any order of acts. All learning is moving distinctions between states and ports.
 15. A state at its limit, of which nothing is given back by a port, can change what it holds only by telling first. With a limit, to learn one must tell.
 16. In a row, "I do not have it" says "nothing through here" only if the one who says it has passed the question on first (`Stop.carry`). Run 6 stopped without that, though the whole had every answer. Run 7, with it, settled every question.
+17. In a ring no "free" can ever be put, because each one would need an earlier one (`Ring.no_first_free`). Answers still flow. So in a ring "nothing more can come" can never be known from inside.
 
 Many of these were proved in the collection before. `obl/README.md` says which, and where.
 
@@ -65,7 +66,7 @@ There is no clock. Permission is not a word of the language. Obligation was with
 
 ## Open, in order
 
-1. **Seven runs of real sessions are done** (`running/sessions/`). Run 7: with a 3-bit limit, and "free" only after passing it on, all five questions of the three were settled. In run 6, without that rule, none was. Open next: a row longer than three, or a ring, where "free after passing on" can go round. The law in 12 is proved at its two ends and checked in between. And when to leave.
+1. **Eight runs of real sessions are done** (`running/sessions/`). Run 7: in a row, with a 3-bit limit and "free" only after passing it on, every question was settled; in run 6, without that rule, none was. Run 8, a ring: as predicted before launch (`checks/Ring.lean`), no "free" could ever be put, and yet every question asked was answered. A ring loses the ending, not the answers. Open: how a ring can know that it is done, if it can at all without names or a clock. The law in 12 is proved at its two ends and checked in between.
 2. A reason in .obl for amounts. Without it, links, the sphere and frames stay outside.
 3. The real `obelisk-core`. `obl/obelisk-core-stand-in` takes its place. The original is probably on the Mac mini, which was to be offline for about 10 days from Dec 22. When it is back, put it in and run `check.py`.
 

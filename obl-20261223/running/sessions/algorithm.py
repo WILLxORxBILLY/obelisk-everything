@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Agent-written, 2026-12-26. The Obelisk algorithm run on the record of run 6. Plain code; facts there are all made by other.
 
-    python3 -I obl-20261223/running/sessions/algorithm.py [run-6|run-7]
+    python3 -I obl-20261223/running/sessions/algorithm.py [run-6|run-7|run-8]
 
 Formulate: X = the 256 rules, S = each state, T = each one's question. Test: does S force T? Does the whole? Where is the
 least repair: which state forced which version of T, and through which ports would the question have had to pass?
@@ -24,14 +24,15 @@ def held(text,kinds=('seen','told','kept')): return [vec(a or b) for k,a,b in FA
 seen={'one':[vec('other(p000, p001)'),vec('other(p011, p100)')],'two':[vec('other(p100, p101)'),vec('other(other(p000, p011), p110)')],'three':[vec('other(p101, p110)'),vec('other(p001, p011)')]}
 assert all(set(held(open(f'{d}/{w}.obl').read(),('seen',)))<=set(seen[w]) for w in seen)
 end={w:held(open(f'{d}/{w}.obl').read()) for w in ('one','two','three')}
-port={p:[(vec(x['of']),x['is']) for x in map(json.loads,open(f'{d}/port-{p}.jsonl')) if x.get('is') in(0,1)] for p in 'ab'}
+import glob
+port={os.path.basename(f)[5:-6]:[(vec(x['of']),x['is']) for x in map(json.loads,open(f)) if x.get('is') in(0,1)] for f in sorted(glob.glob(d+'/port-*.jsonl'))}
 name=lambda v:' + '.join(k for i,k in enumerate(K) if v>>i&1) or '0'
 allseen=span(v for w in seen for v in seen[w])
 whole=span([v for w in end for v in end[w]]+[v for p in port for v,_ in port[p]])
 print('1. Conservation on the record: the whole at the end holds exactly what the three saw:',whole==allseen,f'({len(allseen).bit_length()-1} directions)')
 print('   What reached the ports:',{p:len(span(v for v,_ in port[p])).bit_length()-1 for p in port},'directions, of',len(allseen).bit_length()-1)
-Q={'run-6':{'one':'p011','two':'p100','three':'p001'},'run-7':{'one':'p011','two':'p100','three':'p001'}}[os.path.basename(d)]
-ports_of={'one':'a','two':'ab','three':'b'}
+Q={'run-6':{'one':'p011','two':'p100','three':'p001'},'run-7':{'one':'p011','two':'p100','three':'p001'},'run-8':{'one':'p011','two':'p100','three':'p001'}}[os.path.basename(d)]
+ports_of={'one':'a','two':'ab','three':'b'} if not d.endswith('run-8') else {'one':'xz','two':'xy','three':'yz'}
 for w,q in Q.items():
     t=vec(q); mine=span(end[w]); V={x^t for x in mine}
     print(f'\n2. {w}: its question {q}. Its state forces it: {t in mine}. The whole forces it: {t in allseen}. It has {len(V)} versions')

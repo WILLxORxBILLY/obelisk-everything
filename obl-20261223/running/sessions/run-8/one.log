@@ -1,0 +1,156 @@
+1798261362  
+1798261365 holds 
+1798261365 know 
+1798261365 size 
+1798261368 look 
+1798261374 wait 
+1798261435 look 
+1798261439 asking p011
+1798261440 asking p000
+1798261440 asking other(p000, p011)
+1798261443 note Start: I hold p000=p001 and p011!=p100, 2 of 3 bits. Ports empty after one wait. My question: what is p011 (and so p100)? One more bit there would settle two outputs at once. Same for p000 (and so p001).
+1798261450 ask p011 at a
+1798261450 ask p000 at b
+1798261450 look 
+1798261454 wait 
+1798261455 look 
+1798261460 shows other(p000, p001) at b
+1798261460 still p000 at b
+1798261461 still p011 at a
+1798261461 force p001
+1798261487 wait 
+1798261487 look 
+1798261492 shows other(p011, p100) at a
+1798261492 shows other(p011, p100) at b
+1798261492 shows other(p000, p001) at a
+1798261510 note Others ask p100 at a, and p001, p101, p100 at b. No answers yet. I will tell other(p000,p001) at b and other(p011,p100) at a: each shows no more than was asked at that port, and links their question to mine. I will not tell other(p011,p100) at b or other(p000,p001) at a for now: that shows more than was asked there.
+1798261510 tell other(p000, p001) at b
+1798261510 tell other(p011, p100) at a
+1798261510 look 
+1798261514 shows other(p000, p001) at a
+1798261514 shows other(p011, p100) at b
+1798261518 note Now p000,p001 have been asked at a, and p011,p100 at b, so both relations fall within what was asked at both ports. Telling them there too.
+1798261518 tell other(p000, p001) at a
+1798261518 tell other(p011, p100) at b
+1798261518 free p101 at a
+1798261521 ask p101 at b
+1798261521 ask p101 at a
+1798261521 look 
+1798261526 ask p000 at a
+1798261526 ask p011 at b
+1798261526 wait 
+1798261526 look 
+1798261529 wait 
+1798261589 look 
+1798261592 still p011 at a
+1798261592 still p011 at b
+1798261593 still p000 at a
+1798261593 still p000 at b
+1798261593 still p101 at a
+1798261593 still p101 at b
+1798261596 wait 
+1798261603 wait 
+1798261664 look 
+1798261681 note b10 says p001!=p011. With mine: p000=p001=p100 and p011 is the opposite. One bit x would settle all four. Taking b10 fills my third bit; my told items 1 and 2 are now at both ports, so I can drop them later if a direct value comes and I need room.
+1798261681 take b10
+1798261681 holds 
+1798261682 size 
+1798261682 know 
+1798261685 shows other(p001, p011) at a
+1798261685 force other(p000, p100)
+1798261685 force other(p000, p011)
+1798261685 force other(p001, p100)
+1798261689 note Relaying b10 to port a: it falls within what was asked there, and a cannot see b.
+1798261689 tell other(p001, p011) at a
+1798261689 wait 
+1798261689 look 
+1798261692 wait 
+1798261752 wait 
+1798261789 look 
+1798261793 still p000 at a
+1798261794 still p000 at b
+1798261794 still p101 at a
+1798261794 still p101 at b
+1798261800 free p101 at a
+1798261800 free p001 at a
+1798261805 wait 
+1798261805 wait 
+1798261815 look 
+1798261822 asking other(p101, p110)
+1798261822 asking other(p000, p110)
+1798261827 note New questions link p110 to p000 and to p101. I hold nothing on p110. Relaying other(p101,p110) from a to b, and asking other(p000,p110) at both, since an answer to that plus a value of p110 could settle my four.
+1798261827 ask other(p101, p110) at b
+1798261827 ask other(p000, p110) at a
+1798261827 ask other(p000, p110) at b
+1798261827 wait 
+1798261827 look 
+1798261830 wait 
+1798261832 wait 
+1798261892 look 
+1798261908 note b17 answers the p101/p110 question that a asked and I passed on. To relay it I need room: drop item 3 (it is at b10 and a10, so nothing is erased), take b17, tell it at a, then drop b17 and take b10 back.
+1798261908 drop 3
+1798261908 take b17
+1798261908 shows other(p101, p110) at a
+1798261911 tell other(p101, p110) at a
+1798261911 holds 
+1798261915 drop 3
+1798261915 take b10
+1798261915 holds 
+1798261915 size 
+1798261919 wait 
+1798261919 wait 
+1798261924 look 
+1798261934 note a15 says p101 is 1, a direct value. With b17 that makes p110 = 1 too. p101 was asked at b (b3, b12, and my b8), so I will relay it: drop item 3 again, take a15, tell at b.
+1798261934 drop 3
+1798261934 take a15
+1798261934 shows p101 at b
+1798261937 tell p101 at b
+1798261937 holds 
+1798261937 know 
+1798261948 drop 3
+1798261948 take b10
+1798261948 holds 
+1798261948 wait 
+1798261948 look 
+1798261952 still p000 at a
+1798261952 still p000 at b
+1798261952 still p011 at a
+1798261952 still p011 at b
+1798261952 still other(p000, p110) at a
+1798261952 still other(p000, p110) at b
+1798261956 wait 
+1798261960 wait 
+1798261997 look 
+1798262011 note a16: p011 is 1. a17: p000 is 0. Both fit my relations, so p000=0, p001=0, p100=0, p011=1. Four outputs need 4 bits; I can hold 3. Plan: take p011 and p000 in place of relations, relay both to b (asked there), end holding three direct outputs; the fourth stays recoverable from the ports.
+1798262011 drop 3
+1798262011 take a16
+1798262011 know 
+1798262011 shows p011 at b
+1798262014 tell p011 at b
+1798262014 holds 
+1798262014 drop 2
+1798262014 take a17
+1798262014 know 
+1798262014 shows p000 at b
+1798262025 keep p001
+1798262025 holds 
+1798262025 size 
+1798262029 wait 
+1798262029 wait 
+1798262089 look 
+1798262092 still p000 at a
+1798262092 still p000 at b
+1798262092 still p101 at a
+1798262093 still p101 at b
+1798262093 still other(p000, p110) at a
+1798262093 still other(p000, p110) at b
+1798262093 still other(p101, p110) at a
+1798262093 still other(p101, p110) at b
+1798262099 note My question is settled: p000=0, p001=0, p011=1 in my state; p100=0 follows with a6/b7 at the ports. Every question I asked has an answer at the port. p010 and p111 no one has asked; I cannot hold them without dropping my answers. Waiting a few more rounds in case something is asked that I can relay.
+1798262100 wait 
+1798262160 wait 
+1798262220 wait 
+1798262280 look 
+1798262290 note Ending. Three quiet waits. Every question asked at either port has an answer there or follows from what is there; nothing from one side is missing on the other. Final state forces p000=0, p001=0, p011=1 (3 bits, the limit). Not in state: p100=0, p101=1, p110=1 (from ports). p010 and p111 free; no one asked them.
+1798262290 know 
+1798262290 size 

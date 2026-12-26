@@ -1,0 +1,140 @@
+1798261362  
+1798261365 holds 
+1798261365 know 
+1798261365 size 
+1798261369 look 
+1798261377 still p001 at a
+1798261377 still p001 at b
+1798261377 asking p001
+1798261377 asking p101
+1798261383 note Start: I hold p101=p110 and p001!=p011 (2 bits, limit 3). My question: what is p001 (then p011 follows)? or p101 (then p110 follows)? One more bit buys two outputs either way. Ports empty at start; waiting first to see what comes before asking or telling.
+1798261383 wait 
+1798261447 shows other(p101, p110) at a
+1798261447 shows other(p001, p011) at a
+1798261455 ask p001 at a
+1798261455 ask p001 at b
+1798261455 ask p101 at a
+1798261455 ask p101 at b
+1798261458 look 
+1798261461 force p000
+1798261461 free p000 at a
+1798261461 note Someone asked p000 at a; my state leaves it free, so I said free. That shows only that I lack it.
+1798261465 ask p000 at b
+1798261465 wait 
+1798261467 wait 
+1798261473 force p100
+1798261473 ask p100 at a
+1798261473 wait 
+1798261476 wait 
+1798261498 look 
+1798261502 ask p011 at a
+1798261502 shows other(p001, p011) at b
+1798261502 still p011 at b
+1798261506 wait 
+1798261506 wait 
+1798261534 take a6
+1798261534 holds 
+1798261534 size 
+1798261534 know 
+1798261538 note Took a6 (p000=p001). Now p000,p001,p011 are one block: any one of them settles all three. State full at 3 bits. p101=p110 still separate.
+1798261538 still p000 at b
+1798261538 still p001 at b
+1798261538 still p011 at a
+1798261553 shows other(p001, p011) at b
+1798261553 shows other(p000, p001) at b
+1798261553 shows other(p001, p011) at a
+1798261553 shows other(p101, p110) at b
+1798261556 look 
+1798261591 note a7 (p011!=p100) answers B's p100 question, which I relayed. To pass it on I must hold it. Plan: drop holding 3 (taken from a6, still at port a, so nothing erased), take a7, then tell B the links it asked about (p011, p100 both asked at b, so it shows no more than asked).
+1798261591 drop 3
+1798261592 take a7
+1798261592 holds 
+1798261592 size 
+1798261595 shows other(p011, p100) at b
+1798261595 shows other(p001, p100) at b
+1798261595 look 
+1798261599 tell other(p011, p100) at b
+1798261599 tell other(p001, p011) at b
+1798261599 note Told at b: p011!=p100 (relayed from a7) and p001!=p011 (my own). Both are links between outputs B or I asked at b; they settle no output alone. Keeping p101=p110 back: p110 was never asked, so it would show more than asked.
+1798261603 shows other(p001, p011) at a
+1798261603 tell other(p001, p011) at a
+1798261603 note Told p001!=p011 at a too: A asked p011 (a9) and p000 (a1); with A's own p000=p001 this links them. Shows no more than asked.
+1798261606 wait 
+1798261606 wait 
+1798261669 wait 
+1798261713 wait 
+1798261774 look 
+1798261782 still p001 at a
+1798261782 still p001 at b
+1798261782 still p101 at a
+1798261782 still p101 at b
+1798261789 asking p110
+1798261789 ask p001 at a
+1798261789 ask p001 at b
+1798261789 ask p101 at a
+1798261789 ask p101 at b
+1798261789 note Re-asked p001 and p101 at both ports: still says they count only if asked since my last tell.
+1798261792 wait 
+1798261792 wait 
+1798261811 shows other(p101, p110) at b
+1798261811 force other(p000, p110)
+1798261811 force p000
+1798261815 tell other(p101, p110) at b
+1798261815 ask p000 at a
+1798261815 ask other(p000, p110) at a
+1798261815 note B asked other(p101,p110) at b14; I hold it (0), so I told it: asked, settles no output. Relayed B's p000 and other(p000,p110) to a, since both are free for me.
+1798261821 wait 
+1798261821 wait 
+1798261832 shows other(p101, p110) at a
+1798261832 tell other(p101, p110) at a
+1798261832 note A asked other(p101,p110) at a15; told 0 there too.
+1798261835 wait 
+1798261835 wait 
+1798261895 wait 
+1798261929 drop 3
+1798261929 take b16
+1798261929 holds 
+1798261929 know 
+1798261933 note b16: p101 is 1. Dropped a7 (taken, still at port), took b16. Now p101=1 and p110=1 forced. Half of my question settled.
+1798261933 shows p101 at a
+1798261933 shows p110 at a
+1798261933 look 
+1798261938 tell p101 at a
+1798261938 note Relayed p101=1 to a: A asked p101 (a8), and the relay rule expects answers passed back.
+1798261941 wait 
+1798261941 look 
+1798261946 wait 
+1798261986 wait 
+1798261997 wait 
+1798262025 note b17: p001 is 0, b18: p000 is 0, a20: p011 is 1. My question p001 is answered at b. Dropping holding 1 (p101=p110, already told at both ports) to make room.
+1798262025 drop 1
+1798262025 take b17
+1798262025 holds 
+1798262026 know 
+1798262030 shows p011 at b
+1798262030 shows p001 at a
+1798262030 look 
+1798262041 note Ports already show p011 at b and p001 at a, so telling adds nothing. State now settles p001=0, p011=1, p101=1. p110=1 is at both ports but not in my state (3-bit limit).
+1798262041 still p000 at a
+1798262041 still p000 at b
+1798262041 still p100 at a
+1798262041 still p100 at b
+1798262041 still other(p000, p110) at a
+1798262041 still other(p000, p110) at b
+1798262041 still p011 at a
+1798262041 still p011 at b
+1798262050 still p001 at a
+1798262050 still p001 at b
+1798262050 still p101 at a
+1798262050 still p101 at b
+1798262050 still p010 at a
+1798262050 still p111 at b
+1798262050 wait 
+1798262116 wait 
+1798262176 wait 
+1798262237 wait 
+1798262300 look 
+1798262300 size 
+1798262306 wait 
+1798262367 wait 
+1798262427 note Ending. My questions p001 and p101 are settled in my state (p001=0, p101=1, and p011=1 with them). Every question others asked at a or b is now settled by what is at that same port. Quiet for 5+ minutes. Did not ask p010 or p111: not my question, and my 3-bit state could not hold them without giving up what I asked for. Kept nothing back that was asked; p101=p110 I held back until it was asked (b14, a15).
