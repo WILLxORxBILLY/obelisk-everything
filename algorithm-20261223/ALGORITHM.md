@@ -587,6 +587,8 @@ These confirm section 1.14, sense 1: the test must include the questions that th
    - The source says "Two borrowed registers are necessary for this operation in this instruction set." I checked it: with only r, from x = B, r = 0, y = A, the reachable (x,r) are exactly (B,0), (0,C) and (B,C).
    - Not replayed: the 32 and 64 witness counts, which need the routed-history task.
 
+31. **The smallest repair panel, 3 of 29 columns** (`3-studies/otherness/grounding-29199`, `Minimal.obl`). My evaluator (`checks/obl_eval2.py`), run on this folder alone, finds all 557 judgments as stated. They include `Minimal.obl`'s 406 refuted pairs, every pair of the 29 columns with `base`, and its one proved triple, `covers([base,p0,p21,p27],target)`. Together these make the minimum exactly three. Not replayed: the 41,006-pair run of the regrowth circuit (`wave.py`), whose circuit my evaluator does not execute.
+
 **Skipped:** `grounding-29199` ("3 of 29 columns"). Its closure circuit is defined in another folder, and the wording is not exact enough to rebuild it without guessing.
 
 **Could not rerun:** `nist-recovery`. Its raw NIST tables are not in the collection; the folder holds only the README and a Lean file.
@@ -1256,7 +1258,8 @@ The two sibling documents were pushed while this one was being written: `framewo
   - `house-29203/network/Latest.md`;
   - the BACKREACTION self-check files;
   - `standing-3e80/selected.json`, although `Mirror.obl` carries the same walk;
-  - the 12 MB multi-cut zip and the 11 GB v11 master on the Drive.
+  - the 12 MB multi-cut zip and the 11 GB v11 master on the Drive;
+  - `relationship-quotient`'s data files (`lines.json`, `final.json`, `upgrade.json` and its logs), which its README links but which are not in the collection.
 
   `NEXT.md` lists where they may be.
 - **General proofs not checked**, beyond their finite cases:

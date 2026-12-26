@@ -42,6 +42,7 @@ These are cited by later files but are missing from the collection. The Mac mini
 | `cover.json`, `certificate.json`, `triangular.json` | `3-studies/computation/hc4-residual-audit/README.md` | The cubic HC₄ test (index replay 29) |
 | `house-29203/network/Latest.md` | `Blueprint.md` (backreaction row) | The observer network counts 15, 30, 120 and 136 (section 1.14) |
 | `exchange-visibility/self-check/Results.md`, `verdict/Feedback.lean` | `invariant-crosscheck/*` | The BACKREACTION self-check (section 1.14) |
+| `lines.json`, `final.json`, `upgrade.json` and the logs it links | `3-studies/exchange-and-witnesses/relationship-quotient/README.md` | The 26 triples, the ten-dimensional active space and the 289 price jumps |
 | `standing-3e80/selected.json` | `standing-3e80/Proof.md`, line 42 | Superseded: `Mirror.obl` carries the 296 walk |
 | The 12 MB multi-cut zip; the 11 GB v11 master | Drive | The archived sources behind the Dec 23 syntheses |
 | Whatever is on the Mac mini | `CLAUDE.md` | The more recent work |
@@ -66,11 +67,11 @@ When files arrive, rerun `checks/run_all.py` and `checks/obl_eval2.py` over the 
 1. **Results still to replay.** Rebuild the index results whose statements are exact but not yet rebuilt:
    - `order-rank` (512 maps);
    - `typing-01a290db`: the 48 maps and 16 classes (its section 2 is replayed: `ALGORITHM.md` 1.16 item 29);
-   - `relationship-quotient` (the Native Rank Theorem);
+   - `relationship-quotient`: cannot be replayed until its data files (`lines.json`, `final.json`, `upgrade.json`) are recovered; they are not in the collection;
    - `odd-routing`: the 32 and 64 witness counts and the Q₈ × C₂ history (the 414-write word and the two-register necessity are replayed: 1.16 item 30);
    - `minimality-from-otherness`;
    - `gravity-signed-queries`;
-   - `grounding-29199`, once its circuit (`generate-29199/Regrow.obl`) is read.
+   - `grounding-29199`: the 41,006-pair regrowth run (its `.obl` judgments, including the 3-of-29 panel, all hold: `ALGORITHM.md` 1.16 item 31).
 2. **A semantics document.** Write the evaluator's rules as a plain semantics of the 15 words, with each choice marked against `DICTIONARY.md`, for Billy to rule on.
 3. **More general proofs in Lean.** `checks/lean/Chain.lean` uses Lean 4.15 core; `NoIdle.lean` and `Witness.lean` use Lean 4.36 core for `grind`; none uses Mathlib. Done so far: `ALGORITHM.md` 1.19 rows 1 to 38, L1 and L2. Still open, each checked only on finite cases so far:
    - the Junction Theorem (`descent-3e80-ports`, N = n·2^{r(S)}) in general. It needs blocks and cut vertices of an arbitrary graph. (The No Idle State Theorem, which this list once mislabeled as the Junction Theorem, is proved: row L1.)
