@@ -1582,6 +1582,48 @@ The kernel itself was first rebuilt and rerun here (`lean/build_kernel.sh`, log
 Claim 1 of section 10 (a step that changes nothing is no F22 step) is F22's definition. So
 section 10 is now machine-checked, on the register's own kernel.
 
+### 14r. Section 8's necessity in every carrier, without Witt's theorem (`lean/Necessity.lean`)
+
+14n proved the word-type theorem on GF(2)^6 and left one step in prose: that the 21 types stand
+for every word in every dimension (Witt's theorem). For the necessity direction that step is no
+longer needed.
+
+**The setting.** A carrier is any type with:
+- an addition in which every element is its own inverse;
+- a comparison that is alternating, symmetric and additive (F2, F7, F8).
+
+The carrier need not be finite or nondegenerate. The turn is F18.
+
+**The method.** An orbit stays in x plus the span of the actors. So every iterate is x plus a
+combination of the actors, and a reading of the orbit is a Boolean function of three things:
+- the actors' comparisons with each other;
+- the start's comparisons with the actors;
+- the reading's comparisons with the actors and the start.
+
+Checking that function for every value of those bits proves the statement in every carrier.
+
+**The theorems:**
+- **`fewer_than_three_never`:** a word of one to three turns whose actors are among 0, a, b and
+  a + b, for any a and b, never makes a reading that obeys the quarter-turn law.
+  - That covers every word of one or two turns.
+  - It also covers every three-turn word with dependent actors: some actor is 0, two are equal,
+    or the three sum to 0, and in each case the three lie in the span of two vectors.
+- **`disconnected_never`:** three turns whose actors have at most one positive comparison among
+  them never obey it.
+- **`control_connected_passes`:** in the same Boolean model, some connected data does pass the
+  check. So the test is not vacuous.
+
+**Joined with 14l and 14n.** In every carrier, a word of at most three turns makes a reading
+that meets the two force conditions only if its three actors are independent and connected.
+On GF(2)^6, each such type does make one (14n, `law_made`).
+
+Still open in general: that every carrier containing three independent, connected actors also
+has a start and a reading that realize it. That needs prescribed comparisons, which is where
+Witt's theorem or nondegeneracy would come in.
+
+Axioms: `propext`, `Classical.choice`, `Quot.sound`; no `sorry`. Run with `lean -j1`; about
+15 seconds.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?

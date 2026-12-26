@@ -23,6 +23,10 @@ Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda
 -- lean/Formulation.lean
 'Formulation.priority_stops' depends on axioms: [propext, Classical.choice]
 'Formulation.history_stops' depends on axioms: [propext]
+-- lean/Necessity.lean
+'Necessity.control_connected_passes' does not depend on any axioms
+'Necessity.fewer_than_three_never' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Necessity.disconnected_never' depends on axioms: [propext, Classical.choice, Quot.sound]
 -- rerun of obl-a1-a2-derivation/Boundary.lean:
 'Boundary.rigidity' depends on axioms: [propext]
 'Boundary.oneBit' depends on axioms: [propext]
