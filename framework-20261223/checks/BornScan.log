@@ -1,0 +1,11 @@
+PASS one cell: all 6 sharp answers have share >= 0, and each of the 3 menus adds to the whole
+PASS one cell: 2 - X - Y - Z is an answer (4 >= 3), its complement too, they add to 4 wholes, and its share is -1
+PASS two cells: the pool 4|u><u| has whole-number weights [22, -8, -8, -8, -8, -4, 14, 12, -8, 14, 12, -4, -8, 12, -4, 14]
+PASS two cells: it and its complement are answers (sampled), their shares add to 176, and its share is -28
+PASS a quantum table gives every pooled answer a share >= 0, and shares add (120 random menus of four answers, one and two cells)
+PASS offer only the word answers and their pools: the table 1, 1, 1, 1 is never refused (729 pools), and 2 - X - Y - Z is not such a pool
+PASS   it is the pool of two written records, u = (1, -1-i) and (0, 1)
+PASS drop "same record, same share": "the first answer listed gets the whole" adds up in every menu, but gives one record two shares
+PASS drop "shares add to the whole": "every answer gets 1" belongs to the record alone, but a menu of 2 and a menu of 3 for the same total differ
+PASS X kept, every other word 0: the answers 5+3X+4Z and 5-3X-4Z get 8 and 2 of 10
+ALL PASS

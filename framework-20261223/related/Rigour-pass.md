@@ -41,6 +41,8 @@ I also reran everything of mine as it stands in the repository: 13 Lean files, 1
 
 ## 4. Still not proved here
 
+*Later on Dec 26:* the second round, `Rigour-second-round.md`, settles all five, and also the two short proofs by hand in section 1.
+
 - **Born's rule at other angles** (step 64): it rests on Gleason's theorem, which is cited, and on the premises that step 67 makes exact.
 - **"Always quaternionic"** (step 62): the sign of the count is proved. That this sign decides the number system is a known criterion, cited.
 - **The exact number of facts in a full set** (steps 64, 66 and 70): it follows from the sum above by a short count, done by hand.
