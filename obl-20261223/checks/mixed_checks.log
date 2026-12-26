@@ -1,0 +1,6 @@
+1. for symmetric matrices of size 1 to 8, 160 at random: 2 (tr M tr M + 2 tr M M) is the fixed sum of leans squared: True
+wires 1: 2 axes; each is a question with trace 0: True; every two other: True; the sum of leans squared, as in 1, gives 2 D k = D D + 2 D: True (8 and 8); the 2 products are at right angles: True; 2^(k-1) = 2 <= D D = 4
+wires 2: 3 axes; each is a question with trace 0: True; every two other: True; the sum of leans squared, as in 1, gives 2 D k = D D + 2 D: True (24 and 24); the 4 products are at right angles: True; 2^(k-1) = 4 <= D D = 16
+wires 3: 5 axes; each is a question with trace 0: True; every two other: True; the sum of leans squared, as in 1, gives 2 D k = D D + 2 D: True (80 and 80); the 16 products are at right angles: True; 2^(k-1) = 16 <= D D = 64
+wires 4: 9 axes; each is a question with trace 0: True; every two other: True; the sum of leans squared, as in 1, gives 2 D k = D D + 2 D: True (288 and 288); the 256 products are at right angles: True (24 rows of the table, at random); 2^(k-1) = 256 <= D D = 256
+3. A full frame on n wires has 2^(n-1)+1 axes (1). Then 2^(2^(n-1)) <= 4^n (2). For n = 1 to 8: 1: fits, 2: fits, 3: fits, 4: fits, 5: does not fit, 6: does not fit, 7: does not fit, 8: does not fit

@@ -46,6 +46,7 @@ It builds the .obl compiler from this repo, runs every program, turns every clai
 23. A port, links and groups, from counting: a port of any size ends when one wire asks Z and lives when it asks X; a free answer can not be copied; links compose with charge u + v + w and no two of the three give it; a free question crosses whole and the sender learns nothing; groups join by multiplying their numbers, in any order, and a member leaves by dividing.
 24. The group law holds for any number of sides (`checks/GroupsAll.lean`). One member's quarter turn multiplies its whole group's number by E. So groups of any size join by multiplying, a member leaves by dividing, all meetings commute, and every meeting and every leaving is one whole bit. The whole state is one number for each group and one hand for each side.
 25. How many mutually other questions there can be on n wires, for every n: 2, 3, 5, 9, 10, 11, 13, 17, then 8 more every 4 wires. From `change` alone (its own change is a quadratic form) and the Arf invariant. Up to 4 wires a largest set is full (the Hopf maps); from 5 on none is.
+26. No full frame from five wires on, even with axes mixed from charges with amounts. Fullness forces exactly 2ⁿ⁻¹ + 1 axes; k mutually other axes need 2ᵏ⁻¹ ≤ 4ⁿ. Only n ≤ 4 allows both. No appeal to Hurwitz's theorem.
 
 Many of these were proved in the collection before. `obl/README.md` says which, and where.
 
@@ -75,7 +76,7 @@ There is no clock. Permission is not a word of the language. Obligation was with
 ## Open, in order
 
 1. **Eight runs of real sessions are done** (`running/sessions/`). Run 7: in a row, with a 3-bit limit and "free" only after passing it on, every question was settled; in run 6, without that rule, none was. Run 8, a ring: as predicted before launch (`checks/Ring.lean`), no "free" could ever be put, and yet every question asked was answered. A ring loses the ending, not the answers. A ring can not know that it is done without one supplied thing that is unique (18).
-2. What is left of steps 19 to 28: the mixed half of step 26 (Hurwitz's theorem, on paper). Everything else in those steps is now a theorem about counts or charges (21 to 25).
+2. Steps 19 to 28 are done (21 to 26). Each claim is a theorem in Lean, except the mixed half of step 26, which is an elementary proof written out and checked on the tables (`checks/mixed_checks.py`). Still supplied there: that one i is shared by every site (in `word`).
 3. The real `obelisk-core`. `obl/obelisk-core-stand-in` takes its place. The original is probably on the Mac mini, which was to be offline for about 10 days from Dec 22. When it is back, put it in and run `check.py`.
 
 ## The other branches
