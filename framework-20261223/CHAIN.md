@@ -1,6 +1,6 @@
 # The Obelisk chain
 
-Agent-written, 2026-12-24. This is the short form of the chain in `FRAMEWORK.md`, steps 1 to 50, plus steps 51–63 (Dec 26): the firing rule from Billy's decisions, and what it can and cannot add. It starts from one pair of things that are other to each other. Each step says what is forced and what is supplied, and names the Lean check. All checks are mine. All 32 Lean files of my own, plus two bridges into the existing core compile (exit 0); `tools/run_all.sh` reruns them. Logs are in `checks/`.
+Agent-written, 2026-12-24. This is the short form of the chain in `FRAMEWORK.md`, steps 1 to 50, plus steps 51–65 (Dec 26): the firing rule from Billy's decisions, and what it can and cannot add. It starts from one pair of things that are other to each other. Each step says what is forced and what is supplied, and names the Lean check. All checks are mine. All 32 Lean files of my own, plus two bridges into the existing core compile (exit 0); `tools/run_all.sh` reruns them. Logs are in `checks/`.
 
 **Two kinds of check.**
 - **[all sizes]**: a theorem proved for every size, in Lean with Mathlib v4.15.0. It uses only the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and no `sorry`.
@@ -156,6 +156,13 @@ The Lean files for this rule were written on `charming-lamport` and rechecked he
   - *The criterion (11):* derived (steps 51–52). *The weights (41):* the start's counts (step 58).
   - *The real completion (9):* the bare process makes only whole-number counts, and from the minimal start the shares never converge (step 58). Nothing it makes needs a real number. Unread.
   - *The physics items (28):* they concern two or more pairs, a time generator or a trace rule, so they need a formulation (steps 59–60).
+
+- **65. The division into cells is not a new datum.** The Maldacena session proposed adding it to the supplied list, because B alone cannot tell an entangled record from a product one (`related/MALDACENA.md` §2.2). Force it.
+  - *Bare frame:* one pair (step 60), so one cell and no division. Nothing to supply.
+  - *Once one cell is named, the rest is forced.* A cell is a plane on which B is nondegenerate. It and what is silent to it fill the space (`CellsForced.cells_cover`), and any part that is silent to it and fills the space with it *is* that complement (`CellsForced.other_cell_forced`, every finite dimension). On two cells there are 20 planes, so 10 ways to split (Lincoln's count), and each plane fixes its partner uniquely (`CellsCount.twenty_planes`, `complement_unique`).
+  - *The chain already names the first cell:* the start pair (step 56). In step 59's world, what is silent to the start pair {u, v} is exactly {t + u + v, W, t + u + v + W}, the ledger (`CellsCount.ledger_is_forced`; the Maldacena session's `Cuts.second_pair_is_the_ledger`). With more disclosures, each new pair names the next plane, and the remainder is forced again, so the division is the order of disclosure, which reading I's history already records.
+
+  So the division into cells is fixed by the start and the history of disclosures. It is not a separate supplied item. B alone does not fix it, but B alone is never all the chain has. [Lean: `checks/CellsForced.lean` (Mathlib), `checks/CellsCount.lean` (core), both written and checked here]
 
   So in the bare frame only two supplied items are ever read: the start (one other pair) and decision 1 (a step has happened). Billy's decisions 2–4 are readings of the register, not supplied data. Every other item on the list enters only with a formulation: a `view` that discloses traces, a selection, a measurement or a physical time.
 
