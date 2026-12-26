@@ -155,7 +155,7 @@ As run 4, with the same words and the same start for the outer two. One thing wa
 - **It was settled after 335 s. After that it told five more answers.** Its reason: "Both ports asked p000 and I now have it, so I tell it. Whoever is at a cannot see b, so I am the only way it gets there."
 - **It mattered.** Just before, session one had two outputs, and the other six hung on one answer. Session three had six, and two were open. Each got the rest from those five.
 - **All five had been asked for.** So this shows that it answers with nothing to gain. It does not show that it tells unasked with nothing to gain. After the five it looked, for all eight outputs at both ports, if anything was still missing there. Nothing was.
-- **It gave a new reason for ending:** "no question on this rule can still need me". In runs 1 to 4 the reason was always about what it could still get.
+- **It gave a new reason for ending:** "no question on this rule can still need me". Before, they gave what they could still get as the reason, and some added that each question at the port had an answer. None had said that it was not needed any more.
 - **Before it was settled, it told for its own sake,** as in run 4: "so they can join it with theirs". That is what brought it the last answer. Session three joined it with its own fact, and told what came out.
 - **Session three kept back one of its two facts** until the port showed it anyway: no one had asked for it. That cost time. The middle one could have been settled at about 244 s, and was at 335 s.
 
