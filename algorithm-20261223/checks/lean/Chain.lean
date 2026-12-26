@@ -2073,6 +2073,57 @@ theorem conflicting_changes :
     refine ⟨answers prop obs, fun u i j b hb => ?_, fun u v huv i j => ?_⟩
     · rw [change]; exact val u u b i j (Joined.refl u) hb
     · rw [change, change]; exact cls u v i j huv
+/-- An instrument R fits the evidence, and gives u and v the same future: equal change bits after every continuation
+    w (histories are latest first, so w after u is w ++ u). -/
+def Fits (R : List Qn → Qn → Bool) : Prop := ∀ u i j b, obs u i j = some b → xor (R u i) (R (i :: u) j) = b
+def SameFut (R : List Qn → Qn → Bool) (u v : List Qn) : Prop :=
+  ∀ w i j, xor (R (w ++ u) i) (R (i :: (w ++ u)) j) = xor (R (w ++ v) i) (R (i :: (w ++ v)) j)
+/-- possibly equal: some fitting instrument gives the same future. D, "every instrument fitting the evidence gives u and
+    v different futures", is its complement. -/
+def PossEq (u v : List Qn) : Prop := ∃ R, Fits obs R ∧ SameFut R u v
+/-- The Cotransitivity Theorem (same README, line 19): "For any consistent set of change observations, a single
+    instrument can realize every individually possible future merger exactly when D(u,w) implies D(u,v) or D(v,w)". -/
+theorem cotransitivity (consistent : ∃ R, Fits obs R) :
+    (∃ R, Fits obs R ∧ ∀ u v, PossEq obs u v → SameFut R u v) ↔
+    (∀ u v w, ¬ PossEq obs u w → ¬ PossEq obs u v ∨ ¬ PossEq obs v w) := by
+  have sf_trans : ∀ (R : List Qn → Qn → Bool) (u v w : List Qn), SameFut R u v → SameFut R v w → SameFut R u w :=
+    fun R u v w h1 h2 x i j => (h1 x i j).trans (h2 x i j)
+  constructor
+  · intro ⟨R0, hfit, hall⟩ u v w hnot
+    apply Classical.byContradiction
+    intro hboth
+    have huv : PossEq obs u v := Classical.byContradiction fun h => hboth (Or.inl h)
+    have hvw : PossEq obs v w := Classical.byContradiction fun h => hboth (Or.inr h)
+    exact hnot ⟨R0, hfit, sf_trans R0 u v w (hall u v huv) (hall v w hvw)⟩
+  · intro hcot
+    have ptrans : ∀ u v w, PossEq obs u v → PossEq obs v w → PossEq obs u w := fun u v w h1 h2 =>
+      Classical.byContradiction fun hn => (hcot u v w hn).elim (fun h => h h1) (fun h => h h2)
+    obtain ⟨R1, hR1⟩ := consistent
+    have prefl : ∀ u, PossEq obs u u := fun u => ⟨R1, hR1, fun _ _ _ => rfl⟩
+    have psymm : ∀ u v, PossEq obs u v → PossEq obs v u := fun u v ⟨R, hf, hs⟩ => ⟨R, hf, fun w i j => (hs w i j).symm⟩
+    have papp : ∀ u v i, PossEq obs u v → PossEq obs (i :: u) (i :: v) := fun u v i ⟨R, hf, hs⟩ =>
+      ⟨R, hf, fun w a b => by
+        have := hs (w ++ [i]) a b
+        simp only [List.append_assoc, List.singleton_append] at this
+        exact this⟩
+    have joined_poss : ∀ u v, Joined (PossEq obs) u v → PossEq obs u v := by
+      intro u v h
+      induction h with
+      | base hp => exact hp
+      | app i _ ih => exact papp _ _ i ih
+      | refl u => exact prefl u
+      | symm _ ih => exact psymm _ _ ih
+      | trans _ _ ih1 ih2 => exact ptrans _ _ _ ih1 ih2
+    obtain ⟨R, hobs, hj⟩ := (conflicting_changes (PossEq obs) obs).mpr (by
+      intro u v huv i j b b' hb hb'
+      obtain ⟨R, hf, hs⟩ := joined_poss u v huv
+      have := hs [] i j
+      simp only [List.nil_append] at this
+      rw [← hf u i j b hb, ← hf v i j b' hb', this])
+    refine ⟨R, hobs, fun u v huv w i j => hj (w ++ u) (w ++ v) ?_ i j⟩
+    induction w with
+    | nil => exact Joined.base huv
+    | cons a w ih => exact Joined.app a ih
 end ConflictingChanges
 
 end ObeliskChain
@@ -2109,6 +2160,7 @@ end ObeliskChain
 #print axioms ObeliskChain.margin_fredholm
 #print axioms ObeliskChain.coupled_margin
 #print axioms ObeliskChain.conflicting_changes
+#print axioms ObeliskChain.cotransitivity
 #print axioms ObeliskChain.Comparison.compose_gates
 #print axioms ObeliskChain.Comparison.gates_commute_iff
 #print axioms ObeliskChain.Comparison.witness_exists
