@@ -4,8 +4,8 @@ Agent-written, 2026-12-23 to 25, for Billy. One document in four parts, plus tem
 
 **How to read the evidence.** Ids in backticks (`Q35`, `ov-fork-005`, `r3-cost-024`) are checked claims in `deep-pass-20261222/`. Each holds an exact quote, a file, a line and a date. "Q" numbers are `WRITE-UP-Q…` in `deep-pass-20261222/claims/WRITE-UP.jsonl`. `SOURCES.md` in this folder gives the file, line and date for every id used here. Where I quote a file directly, the path is given in place. `zip!member` means a file inside a zip. `drive:` means a file on Billy's Drive that is not in this repo; its quote comes from the deep-pass claims.
 
-**Quote checks.** `checks/quote_check.py` looks up every quotation of 20 or more characters in this document (log `checks/quote_check.log`). It never searches my own folder, `algorithm-20261223/`. Agent-written folders (`deep-pass-20261222`, `inventory-20261222`) count only as a last resort, and the log lists any quote found only there; none is. On Dec 25 all 508 quotes were found:
-- 407 in the cited file, sibling-branch files included (read through git);
+**Quote checks.** `checks/quote_check.py` looks up every quotation of 20 or more characters in this document (log `checks/quote_check.log`). It never searches my own folder, `algorithm-20261223/`. Agent-written folders (`deep-pass-20261222`, `inventory-20261222`) count only as a last resort, and the log lists any quote found only there; none is. On Dec 25 all 509 quotes were found:
+- 408 in the cited file, sibling-branch files included (read through git);
 - 39 in a file the same section cites;
 - 4 in a copy of a cited file under the same name;
 - 49 in a Drive zip, where the cited file is in the master zip. That zip is kept only as git parts that are not checked out;
@@ -18,7 +18,7 @@ With `--full` (log `checks/quote_check_full.log`), the script joins the master z
 **Status words.** "Lean-checked" and "proved" mean that the source says so. I re-ran no Lean and no program from the collection. "My check" or "mine" means my own program, written from the source text and run here. There are four sets:
 - `checks/algorithm_check.py`: 15 of 15 pass.
 - `checks/replay_check.py`: 30 of 30 replays of reported results pass.
-- `checks/index_replays.py`: 33 sections on the study index, all as stated.
+- `checks/index_replays.py`: 34 sections on the study index, all as stated.
 - The .obl evaluators `checks/obl_eval2.py` and companions: 38,065 of the record's 38,066 evaluated judgments hold; the one exception is a deliberate negative control.
 
 `checks/lean/Chain.lean` re-proves the spine in Lean (section 1.19). `checks/run_all.py` reruns everything and compares each run with its saved log. "My reading" marks my own interpretation.
@@ -589,6 +589,12 @@ These confirm section 1.14, sense 1: the test must include the questions that th
 
 31. **The smallest repair panel, 3 of 29 columns** (`3-studies/otherness/grounding-29199`, `Minimal.obl`). My evaluator (`checks/obl_eval2.py`), run on this folder alone, finds all 557 judgments as stated. They include `Minimal.obl`'s 406 refuted pairs, every pair of the 29 columns with `base`, and its one proved triple, `covers([base,p0,p21,p27],target)`. Together these make the minimum exactly three. Not replayed: the 41,006-pair run of the regrowth circuit (`wave.py`), whose circuit my evaluator does not execute.
 
+32. **The Unbounded Irreducibility Theorem** (`3-studies/otherness/minimality-from-otherness/README.md`): "**Every integer size from four upward admits a repeatable solution in which no further pair can be identified.**" I built the source's ladder of n + 3 states for n = 3 to 12 (sizes 6 to 15). For every n:
+   - it fits the nine trials, repeats immediately everywhere, reaches every state, and gives every state a different future;
+   - no pair of states can be merged. I tested each merger by the Conflicting Changes criterion proved in Lean (section 1.19 row 40): merge the pair, close under every question, and look for opposite observed bits in one class.
+   - Control: with only the three ii trials as evidence, all 28 pairs at n = 5 become mergeable. So the conflicts come from the evidence, not from the test.
+   - Sizes 4 and 5 use other instruments in the source and are not replayed.
+
 **Skipped:** `grounding-29199` ("3 of 29 columns"). Its closure circuit is defined in another folder, and the wording is not exact enough to rebuild it without guessing.
 
 **Could not rerun:** `nist-recovery`. Its raw NIST tables are not in the collection; the folder holds only the README and a Lean file.
@@ -604,7 +610,7 @@ Apart from the twenty-eight replays above, none of these was rerun by me. The P 
 
 ## 1.17 What the checks establish, taken together (my reading, Dec 24)
 
-There are 78 checks of my own. There are 15 in `checks/algorithm_check.py`, 30 in `checks/replay_check.py` and 33 in `checks/index_replays.py` (29 when this paragraph was first written). Each was written from the source's stated rules, and none runs code from the collection. Every finite number I rebuilt matches the source. I found three mismatches, and all three were my own errors: a depth offset, a product count, and a switch criterion. Each is recorded where it happened. Grouped by what they say about the algorithm:
+There are 79 checks of my own. There are 15 in `checks/algorithm_check.py`, 30 in `checks/replay_check.py` and 34 in `checks/index_replays.py` (29 when this paragraph was first written). Each was written from the source's stated rules, and none runs code from the collection. Every finite number I rebuilt matches the source. I found three mismatches, and all three were my own errors: a depth offset, a product count, and a switch criterion. Each is recorded where it happened. Grouped by what they say about the algorithm:
 
 1. **One test, many forms.** The test, equal records never need different answers, appears as:
    - a kernel inclusion and the orbits of a symmetry group (replay 30);

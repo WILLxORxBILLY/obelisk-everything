@@ -1,5 +1,5 @@
 == 1. Junction Theorem (3-studies/exchange-and-witnesses/descent-3e80-ports/Proof.md, Evidence.md)
-graphs/ranks {3: (4, {0: 4, 1: 16}), 4: (38, {0: 38, 1: 36, 2: 550}), 5: (728, {0: 216, 1: 198, 2: 855, 3: 7467})} cases 9380 formula failures 0 time 36.6
+graphs/ranks {3: (4, {0: 4, 1: 16}), 4: (38, {0: 38, 1: 36, 2: 550}), 5: (728, {0: 216, 1: 198, 2: 855, 3: 7467})} cases 9380 formula failures 0 time 32.5
 == 2. continuation-readout (3-studies/memory-and-records/continuation-readout/README.md)
 named 8 fixed 7 adaptive 5 transcripts 4 preparations 3
 every 16 fixed 6 adaptive 5 transcripts 4 preparations 3
@@ -105,6 +105,19 @@ n positions: g^(2n) = I, and (sum of marks, sum of signs + marks in even positio
 == 33. An odd exchange with all borrowed registers restored: the 414-write word (3-studies/computation/odd-routing/README.md; the word is read as data from Proof.lean)
 word length: 414 (414) | (x,r,d,y) -> (S_y(x),r,d,y) on all 256 inputs: True | S_0 = identity, active S_y fixes 0 and y and swaps the other two: True
 only r borrowed, start x=B, r=0, y=A: reachable (x,r) = [(0, 3), (2, 0), (2, 3)] (source: (B,0),(0,C),(B,C) = (2,0),(0,3),(2,3))
+== 34. The Unbounded Irreducibility Theorem: the ladder of n+3 states (3-studies/otherness/minimality-from-otherness/README.md); mergers tested by the Conflicting Changes criterion (Lean, section 1.19 row 40)
+(n, states, fits the nine trials, immediate repetition, all reachable, all futures distinct, no pair can be merged):
+   (3, 6, True, True, True, True, True)
+   (4, 7, True, True, True, True, True)
+   (5, 8, True, True, True, True, True)
+   (6, 9, True, True, True, True, True)
+   (7, 10, True, True, True, True, True)
+   (8, 11, True, True, True, True, True)
+   (9, 12, True, True, True, True, True)
+   (10, 13, True, True, True, True, True)
+   (11, 14, True, True, True, True, True)
+   (12, 15, True, True, True, True, True)
+control (n=5, only the ii trials): mergeable pairs: 28 of 28
 == 1 (full run with --full, same code, Dec 24)
 graphs/ranks {3: (4, {0: 4, 1: 16}), 4: (38, {0: 38, 1: 36, 2: 550}), 5: (728, {0: 728, 1: 360, 2: 2195, 3: 51965})} cases 55892 formula failures 0 time 201.9
 

@@ -1207,3 +1207,88 @@ while frontier:
         if (nx,nr) not in seen: seen.add((nx,nr)); frontier.append((nx,nr))
 print("word length:",len(word),"(414) | (x,r,d,y) -> (S_y(x),r,d,y) on all 256 inputs:",restored,"| S_0 = identity, active S_y fixes 0 and y and swaps the other two:",swap_ok)
 print("only r borrowed, start x=B, r=0, y=A: reachable (x,r) =",sorted(seen),"(source: (B,0),(0,C),(B,C) = (2,0),(0,3),(2,3))")
+print("== 34. The Unbounded Irreducibility Theorem: the ladder of n+3 states (3-studies/otherness/minimality-from-otherness/README.md); mergers tested by the Conflicting Changes criterion (Lean, section 1.19 row 40)")
+def ladder(n):
+    Q='XZY'; S=list(range(n+1))+['Z','Y']; ans={}; dl={}
+    def setrow(s,a,tx,tz,ty):
+        for q,b in zip(Q,a): ans[(s,q)]=int(b)
+        dl[(s,'X')],dl[(s,'Z')],dl[(s,'Y')]=tx,tz,ty
+    setrow(0,'000',1,'Z','Y'); setrow(1,'011',2,'Y','Z')
+    for p in range(2,n): setrow(p,'000',p+1,0,0)
+    setrow(n,'000',n,'Z',0); setrow('Z','101','Y',0,1); setrow('Y','110','Z',1,0)
+    return S,Q,ans,dl
+def run_hist(dl,h,s=0):
+    for q in h: s=dl[(s,q)]
+    return s
+def trials_ok(S,Q,ans,dl):
+    def changes(word):
+        s=0; a=[]
+        for q in word: a.append(ans[(s,q)]); s=dl[(s,q)]
+        return [a[k]^a[k+1] for k in range(len(a)-1)]
+    ok=all(changes(i+i)==[0] for i in Q)
+    for i,j,k in itertools.permutations(Q): ok&=changes(i+j+k+i)==[1,1,0]
+    return ok
+def observations(Q):
+    obs=[((),i,i,0) for i in Q]
+    for i,j,k in itertools.permutations(Q): obs+=[((),i,j,1),((i,),j,k,1),((i,j),k,i,0)]
+    return obs
+rows=[]
+for n in range(3,13):
+    S,Q,ans,dl=ladder(n)
+    fits=trials_ok(S,Q,ans,dl)
+    repeat=all(ans[(s,q)]==ans[(dl[(s,q)],q)] for s in S for q in Q)
+    reach={0}; fr=[0]
+    while fr:
+        s=fr.pop()
+        for q in Q:
+            t=dl[(s,q)]
+            if t not in reach: reach.add(t); fr.append(t)
+    # different futures: refine by the change table D_s(i,j) = ans(s,i) XOR ans(delta(s,i), j)
+    cls={s:tuple(ans[(s,i)]^ans[(dl[(s,i)],j)] for i in Q for j in Q) for s in S}
+    while True:
+        new={s:(cls[s],tuple(cls[dl[(s,q)]] for q in Q)) for s in S}
+        if len(set(new.values()))==len(set(cls.values())): break
+        cls=new
+    distinct=len(set(cls.values()))==len(S)
+    obs=[(run_hist(dl,h),i,j,b) for h,i,j,b in observations(Q)]
+    def merge_conflicts(a,b):
+        par={s:s for s in S}
+        def f(x):
+            while par[x]!=x: x=par[x]
+            return x
+        todo=[(a,b)]
+        while todo:
+            x,y=todo.pop(); fx,fy=f(x),f(y)
+            if fx==fy: continue
+            par[fx]=fy
+            todo+=[(dl[(x,q)],dl[(y,q)]) for q in Q]
+        seen={}
+        for s,i,j,bit in obs:
+            key=(f(s),i,j)
+            if key in seen and seen[key]!=bit: return True
+            seen[key]=bit
+        return False
+    no_merger=all(merge_conflicts(a,b) for a,b in itertools.combinations(S,2))
+    rows.append((n,len(S),fits,repeat,len(reach)==len(S),distinct,no_merger))
+print("(n, states, fits the nine trials, immediate repetition, all reachable, all futures distinct, no pair can be merged):")
+for r in rows: print("  ",r)
+# control: with only the three ii trials as evidence, mergers become possible, so the test above is not vacuous
+S,Q,ans,dl=ladder(5)
+obs_ii=[(run_hist(dl,h),i,j,b) for h,i,j,b in observations(Q) if len(h)==0 and i==j]
+def conflicts_with(obsl,a,b):
+    par={s:s for s in S}
+    def f(x):
+        while par[x]!=x: x=par[x]
+        return x
+    todo=[(a,b)]
+    while todo:
+        x,y=todo.pop(); fx,fy=f(x),f(y)
+        if fx==fy: continue
+        par[fx]=fy; todo+=[(dl[(x,q)],dl[(y,q)]) for q in Q]
+    seen={}
+    for s,i,j,bit in obsl:
+        key=(f(s),i,j)
+        if key in seen and seen[key]!=bit: return True
+        seen[key]=bit
+    return False
+print("control (n=5, only the ii trials): mergeable pairs:",sum(1 for a,b in itertools.combinations(S,2) if not conflicts_with(obs_ii,a,b)),"of",len(S)*(len(S)-1)//2)

@@ -21,7 +21,7 @@ Every check is my own code, written from the source's stated rules. None runs co
 |---|---|---|
 | `algorithm_check.py` | `algorithm_check.log` | 15 checks behind Parts 1 and 4: the engines' collision disagreement, the repair measures, the radical index, the worked example and others. |
 | `replay_check.py` | `replay_check.log` | 30 replays of results the record reports, such as the all-length memory classes, the 29-class actuator, the frame-query census, entropy, the cone and the transfer theorem. |
-| `index_replays.py` | `index_replays.log` | 33 sections rebuilding key results from `STUDY-INDEX.md`, such as the Junction Theorem on 55,892 cases, SignArrow, the walks and HC₄. Run with `--full` for the slow parts. |
+| `index_replays.py` | `index_replays.log` | 34 sections rebuilding key results from `STUDY-INDEX.md`, such as the Junction Theorem on 55,892 cases, SignArrow, the walks and HC₄. Run with `--full` for the slow parts. |
 | `obl_core.py`, `obl_judgments.py` | `obl_judgments.log` | A minimal evaluator of the core words, and key results re-run as `covers` and `force` judgments. |
 | `obl_walks.py` | `obl_walks.log` | The study's own walk certificates `Mirror.obl` (296 steps) and `Oriented.obl` (270 steps), evaluated as .obl. |
 | `obl_eval.py`, `obl_eval_control.py` | `.log` | The first evaluator, for core words only: 941 programs, 25,292 judgments. |
