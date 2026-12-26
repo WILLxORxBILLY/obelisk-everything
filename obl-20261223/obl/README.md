@@ -1,8 +1,8 @@
 # The derivation, in .obl
 
-Agent-written, 2026-12-24 to 26. Forty-five programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
+Agent-written, 2026-12-24 to 26. Forty-six programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
 
-**Result.** 432 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all forty-five: 486 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 432 of 432.
+**Result.** 438 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all forty-six: 492 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 438 of 438.
 
 **One command checks all of it, from this repo alone:** `python3 -I obl-20261223/obl/check.py`. It builds the compiler too. About two minutes.
 
@@ -53,6 +53,7 @@ Agent-written, 2026-12-24 to 26. Forty-five programs, in the 32-word language, r
 | `43-Amounts` | Amounts are counts, and their table is the least record | F15, F22 | |
 | `44-TwoSides` | Two sides at once: what each side alone can see, and the shared i | F8, F15, F18, F22 | |
 | `45-Meeting` | The meeting, the link and the sphere, from counting | F15, F18, F21, F22 | |
+| `46-Three` | Three sides, and the three-way number | F15, F21, F22 | |
 
 ## What was proved here before, and by whom it should be credited
 
@@ -295,7 +296,19 @@ Until now amounts entered .obl from outside: `port(u, v)` is handed its two numb
 - **Step 21, any number of partners:** a side's gap is the sum of its squared links with every two partner cases (`gap_is_links`). If the gap is 0, every link is 0: to be forced is to stand alone (`closed_is_unlinked`).
 - **Only for one batch.** For a pool, the two sides' gaps can differ (`pooled_differ`). Step 20 says "when the two together are one table"; that is where it holds.
 
-**Still not rebuilt from counting:** in step 21, the three-way number T and the triangle; steps 22 to 24; in step 25, the agreed unit and the counts of axes for more wires; the frames of step 26 (the stop at four wires is Hurwitz's theorem, on paper); step 28. And that one i is shared by every site is in `word` as given; nothing here derives it.
+**Three sides, rebuilt from counting** (`../checks/Three.lean`, 14 theorems, and `46-Three`). One joint batch of three sides: net counts f(a, b, c). p12 is the lean of sides 1 and 2 on both quarter turns, added over side 3's two answers. T is side 1's gap with the pair parts taken out: T = gap1 − p12 p12 − p13 p13.
+
+- **T is the same from every side** (`three_way`). Each side's gap and its two pair leans give it, and the pair leans alone do not (`46-Three`).
+- **T is the discriminant of the link side 3 leaves.** Side 3 asks along (u, v); the link left between 1 and 2 is l0 u u + m u v + l1 v v (`link_after_asking`), and T = m m − 4 l0 l1 (`T_is_discriminant`, and the same from side 2, `T_is_discriminant'`). This is Cayley's hyperdeterminant of the batch.
+- **T below zero: no direction of side 3 unlinks the other two** (`cannot_unlink`), along X and Z.
+- **Side 3 asks along its third axis**, with the shared i: the link left has squared size p12 p12 + T (`after_third_question`). So **T is never below −p12 p12, nor below −p13 p13** (`three_floor`, `three_floor'`), and **the shares are settled**: true pair shares and a three-way share, none below zero, adding up to the gap (`shares_settled`).
+- **The triangle:** gap3 ≤ gap1 + gap2 (`triangle`). It follows from the floor: gap1 + gap2 − gap3 = 2 p12 p12 + T. **A right angle at side 3 exactly when sides 1 and 2 are left unlinked, whatever side 3 asks** (`right_angle_iff`).
+- **No side changes T by its own steps** (`alone_keeps_three`). **When two sides meet, the third keeps its gap** (`others_meet`).
+- **The two ends**, one free answer on all three (p² = 0, T = 1, gap 1) and exactly one of three is yes (p² = 1, T = 0, gap 2), and **the state made of `change`**, with T = −16, gap 16 and true pair share 0 (`ends`). In it **both quarter turns are forced to −1 on every two sides: the agreed unit** (`agreed_unit`).
+
+**Step 26, the frames.** Its first half is about charges, and is in .obl's own terms: `change` of a charge with itself, and its parity. Six mutually other charges whose swaps cancel can not be (`six_cannot`, in `../checks/Obl.lean`); `stop_checks.py` agrees for 1 to 8 wires. Its second half, for axes mixed from charges with amounts, rests on Hurwitz's theorem. That is still an argument on paper, not in Lean.
+
+**Still not rebuilt from counting:** steps 22 to 24 (a port with many wires, links composing, what a side must keep), the counts of axes for more wires in step 25 (checked by number, `third_axis_checks.py`), the mixed half of step 26, and step 28. And that one i is shared by every site is in `word` as given; nothing here derives it.
 
 ## Which port next
 
@@ -363,6 +376,6 @@ These have no .obl words. They stay outside until .obl has a reason for them.
 - `checked/` has the receipt and the certificate of each program.
 - The compiler needs a library from obelisk-v8 that is not in the collection. `obelisk-core-stand-in/` is a small one that I wrote in its place: the comparison table and the receipt. Another session (`framework-20261223`) wrote its own, without knowing of this one. The first nineteen programs here give the same claims and the same answers with theirs (one, `7-Pass`, numbers its profiles in another way inside), and all 13,086 of their judgments hold with mine. With it, the compiler gives the same results as the five saved example receipts, the same dictionary receipt byte for byte, and the same certificates byte for byte for examples 01 and 04.
 - `ForceDictionary.lean` and the 19 files under it were built from the collection. `StandardComplexity.lean` needs Mathlib and was not built. Its import line is taken out of the certificates here. None of them uses it.
-- `6-Private` needs `-DmaxRecDepth=100000 -DmaxHeartbeats=4000000`, because it has 16 states. 10 to 45 were run with the same settings.
+- `6-Private` needs `-DmaxRecDepth=100000 -DmaxHeartbeats=4000000`, because it has 16 states. 10 to 46 were run with the same settings.
 - The compiler gives a joint record its numbers in the order its rows first appear, and not as bits. A first form of `18-Repeat` got this wrong, and some of its claims passed without testing anything. It was rewritten. No other program depends on it, except three lines of `3-Order`, where the two orders are the same.
 - No collected file was changed. All building was done in a scratch folder.

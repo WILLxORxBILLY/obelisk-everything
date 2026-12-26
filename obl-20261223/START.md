@@ -12,7 +12,7 @@ It builds the .obl compiler from this repo, runs every program, turns every clai
 
 | | What | How strong |
 |---|---|---|
-| `obl/` | 45 programs in .obl itself, 432 claims. `obl/README.md` explains them | Strongest. The language decides |
+| `obl/` | 46 programs in .obl itself, 438 claims. `obl/README.md` explains them | Strongest. The language decides |
 | `running/` | Things that run: one process each, the state is an .obl program, no operator and no clock. They follow the rules below, and show where those need care | Seen by running, not proved |
 | `DERIVATION.md` | A long chain of mathematics, 33 steps. Its step 0 says which steps have a root in .obl | Proved in Lean, but in my own definitions. Steps 19 to 28 are mostly outside .obl |
 | `OBL.md`, `WORDS.md` | What the record says, with 317 exact quotes, and where it disagrees with itself | The record. Its own claims are not all checked |
@@ -42,6 +42,7 @@ It builds the .obl compiler from this repo, runs every program, turns every clai
 19. Amounts are counts. Matches less mismatches is the only count that adds and cancels. `other`, counted over every ordered pair, gives its square. The pooled table is never negative (the cone), and it is exactly what must be kept for "probe, then compare". Supplied: repeats, pairing, pooling.
 20. Two sides at once, by counting: probes made on each side alone see 9 of the 10 numbers of the joint table. The missing one is both quarter turns at once. `word`'s one shared i makes it from a probe on each side (Y = iJ). So counting gives real amounts, and one shared i is the thing supplied to make two sides knowable from each side alone (local tomography).
 21. The meeting, from counting: a joint batch f(a,b). Each side's gap is the link squared, the same for both. The sphere x x + y y + z z = t t holds, with y = 2 link, and y is both quarter turns at once: the number probes on each side alone can miss. Neither side alone finds its sign. Side by side exactly when there is no link.
+22. Three sides, from counting: T, the three-way number, is the same from every side, and it is the discriminant of the link the third side leaves (Cayley's hyperdeterminant). It is never below minus a pair lean squared, so the shares are settled, and the gaps make a triangle. A right angle means the other two are left unlinked whatever the third asks.
 
 Many of these were proved in the collection before. `obl/README.md` says which, and where.
 
@@ -71,7 +72,7 @@ There is no clock. Permission is not a word of the language. Obligation was with
 ## Open, in order
 
 1. **Eight runs of real sessions are done** (`running/sessions/`). Run 7: in a row, with a 3-bit limit and "free" only after passing it on, every question was settled; in run 6, without that rule, none was. Run 8, a ring: as predicted before launch (`checks/Ring.lean`), no "free" could ever be put, and yet every question asked was answered. A ring loses the ending, not the answers. A ring can not know that it is done without one supplied thing that is unique (18).
-2. The rest of steps 21 to 28 from counting: the three-way number T, the agreed unit, the frames. The meeting, the link, both gaps, the sphere and the third axis are now theorems about counts (21).
+2. Steps 22 to 24 and 28 from counting, and the mixed half of step 26 (Hurwitz's theorem, still on paper). Steps 19, 20, 21 and 25 are now theorems about counts (21, 22).
 3. The real `obelisk-core`. `obl/obelisk-core-stand-in` takes its place. The original is probably on the Mac mini, which was to be offline for about 10 days from Dec 22. When it is back, put it in and run `check.py`.
 
 ## The other branches
@@ -93,4 +94,4 @@ Several sessions worked on this at once. None of it is on `main` yet, as of 2026
 1. Write `obl/NN-Name.obl`. Say in its first lines which register items it uses.
 2. Run `check.py --write`. It saves the receipt and the certificate.
 3. Add one row to `obl/README.md`, and change this page if what stands or what is open has changed.
-4. `OBL.md` is edited by hand from now on. `checks/verify_quotes.py` checks its quotes.
+4. `OBL.md` is edited by hand from now on. The full check takes about four minutes since `46-Three` (256 cases); a smaller domain changes its verdicts, so it stays. `checks/verify_quotes.py` checks its quotes.
