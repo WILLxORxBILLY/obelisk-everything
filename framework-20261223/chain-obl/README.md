@@ -4,7 +4,7 @@ Agent-written, 2026-12-24. Billy asked how the chain is rooted in `.obl` and the
 
 ## Result
 
-**13,006 judgments in 11 files. `obelisk-lang` satisfies all of them** (`all_satisfied: true` in every receipt in `receipts/`).
+**13,385 judgments in 12 files. `obelisk-lang` satisfies all of them** (`all_satisfied: true` in every receipt in `receipts/`).
 
 | File | Steps | Judgments | What it states |
 |---|---|---:|---|

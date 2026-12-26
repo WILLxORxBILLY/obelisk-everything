@@ -132,7 +132,7 @@ The Lean files for this rule were written on `charming-lamport` and rechecked he
 
 ## How the chain is rooted in `.obl`
 
-The core steps are written as `.obl` judgments, using only the 32 dictionary words, and decided by `obelisk-lang`. That is **13,006 judgments in 11 files, all satisfied** (`chain-obl/README.md`).
+The core steps are written as `.obl` judgments, using only the 32 dictionary words, and decided by `obelisk-lang`. That is **13,385 judgments in 12 files, all satisfied** (`chain-obl/README.md`).
 - **In the language:** steps 1, 3, 4 (form), 6, 7, 8, 10, 21, 24, 26, 28, 30, 31, 32, 33, 35, 37, 38 (loops), 39, 43, 44, 46 and 47.
 - **Partly in it:** steps 19, 29 and 36.
 - **Outside it:** geometry, entropy, probability, physics matrices, the all-size quantifiers, group classification, and the seven-port receiver. These are mathematics on the record, checked in Lean, not stated by `.obl`.
@@ -187,7 +187,7 @@ The existing Analysis layer (v6 root, Mathlib v4.36.0, 259 files) also builds in
 - whether anything fires: one global bit (step 45). Billy's decision 1 sets it: a step has happened (steps 51–54);
 - whether order leaves a trace: one global bit, or one per connected piece if only some actors are admitted (step 26a). It is the question whether a turn done twice is the same as nothing (step 26c). B alone does not set it. Spekkens' toy theory, in Pusey's 2011 notation, has the same labels, the same B and the same turns, and no sign (`related/PUSEY.md` §2.2). Obelisk's derivations set the bit from more than B: step 8 by comparing a reply with its own input, and `arbitrary_lifts_anticommute` by taking the distinctions as linear two-dimensional directions. With the bit on, no fixed answer table exists for two cells (the Mermin–Peres square, `checks/SignSquare.lean`);
 - a record that breaks the symmetry, without which there is only a uniform mixture (step 46);
-- one orientation bit per crossing, which no record of profiles supplies (step 47);
+- one orientation bit per crossing, which no record of profiles supplies (step 47). Step 26e shows it is the same kind of bit as the order sign: a direction between two items. A supplied sign also fixes one actor of step 47's pair {a, a + x};
 - the criterion that selects among allowed actions (step 11). With Billy's decisions 3 and 4 (no priority; present state only) and decision 1, every positive comparison fires (steps 51–52, Lean, rechecked here);
 - the weights between the forced points (step 41). In the process they are the start's counts (step 58);
 - the real completion (step 9);

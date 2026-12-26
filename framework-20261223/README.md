@@ -10,7 +10,7 @@ Agent-written, Dec 23–25, 2026. This folder walks through every dimension of t
 | `STATUS.tsv` | Every step: the claim, its check files, the kind of check (all sizes, finite, or one object), and whether `.obl` states it. |
 | `NEXT.md` | The open work, best first. |
 | `FRAMEWORK.md` | The full walkthrough: 22 dimensions with sources and exact quotes, the chain sections (Dec 24–25, newest, superseding older per-dimension notes), what I could not check, and the contradictions C1–C17. |
-| `chain-obl/` | The chain written as `.obl` judgments: 13,006 judgments, all satisfied by `obelisk-lang`. Its README maps each step to "in the language", "partly" or "outside". |
+| `chain-obl/` | The chain written as `.obl` judgments: 13,385 judgments, all satisfied by `obelisk-lang`. Its README maps each step to "in the language", "partly" or "outside". |
 | `checks/` | Every Lean check with its log, the earlier `.obl` checks (`checks/obl/`), the bridge to the language's own Lean dictionary (`OblBridge.lean`, `build_obl_bridge.sh`), and the bridge to the existing Obelisk core (`ExistingBridge.lean`, `build_v6core.sh`). |
 | `tools/` | `setup.sh` (one-time toolchain setup outside the repo), `run_all.sh` (reruns every check), `quote_check.py`, and the stand-in `obelisk-core` crate. |
 
@@ -33,7 +33,7 @@ Setup downloads Lean, Mathlib's prebuilt cache (about 5 GB) and Rust crates. It 
 ## Main results
 
 - Every dimension reduces to one comparison B and its one recovery test.
-- **What is supplied, and only this:** the first other pair; the constant, where parity fails; whether anything fires; whether order leaves a trace (one bit, step 26a); a symmetry-breaking record; one orientation bit per crossing; the selection criterion; the weights between the forced points; the real completion; and, for physics, the trace rule, a generator with a time, a complex scalar for the light cone and continuous phases only, and, for one cell, either a shared sign reference or the condition that no axis is preferred.
+- **What is supplied, and only this:** the start, the first other pair (from it there is exactly one pair at every depth, step 56; the number of pairs and the weights are facts of the start, steps 56 and 58); the constant, where parity fails (after the first step it always fails, so it is primitive, step 57); whether anything fires; whether order leaves a trace (one bit, step 26a); a symmetry-breaking record; one orientation bit per crossing; the selection criterion; the weights between the forced points; the real completion; and, for physics, the trace rule, a generator with a time, a complex scalar for the light cone and continuous phases only, and, for one cell, either a shared sign reference or the condition that no axis is preferred.
 - **The firing gap is a genuine primitive.** No law built from the comparison alone can choose what fires (proved for every size). In `.obl` it is the program text itself.
 - The core of the chain is proved about the `.obl` kernel dictionary's own definitions, for every size.
 - **The existing Obelisk core builds in full** under its own toolchain (v6 `core/`, Lean 4.36.0: 1,914 jobs, 7,464 guarded declarations, no `sorry`). The chain's objects are proved equal to its objects, and it already proves many chain steps (`checks/ExistingBridge.lean`). It also corrects step 28: with no preferred axis, the quaternion sign of one cell is forced. From two cells on, i is forced instead, once every turn acts on the signed words (`checks/SignBit.lean`).

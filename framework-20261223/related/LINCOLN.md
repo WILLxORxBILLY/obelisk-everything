@@ -11,16 +11,14 @@ Agent-written, Dec 26, 2026, for Billy, by a nested research session (Opus 5.6, 
 
 So what is supplied is **a second other pair** (and the charge rule), not "five" and "3 + 2" separately. The open question becomes: does anything in the chain force a second other pair, and no third? Performing comparisons never leaves the first pair (Lean), so the growth process does not supply it. `checks/Five.lean` was rechecked by the framework session (exit 0, `propext` only). That session's `.obl` checks (116 judgments) and Python checks are not saved here.
 
-**Follow-up from the same session (Dec 26), not yet rechecked here.** Billy asked it whether anything in the chain forces a second other pair, and no third. By Force, the answer is no:
-- On the chain as it stands, "second pair" and "third pair" are both free. The all-size steps hold in every frame, so they cannot choose.
-- Run from the supplied first pair, "second pair" is forced to no: positive comparisons never leave the pair (`first_pair_is_closed`).
-- The chain's own seven-port receiver has an 8 × 8 wiring table that is symmetric, zero on the diagonal and of rank 8. Read as a comparison table, that is four pairs. So "no third pair" is not a law of the chain.
+**Final verdict from the same session (Dec 26), replacing its follow-up.** Billy asked it to follow the math, so it put its own candidate premises through Force. From Obelisk's own start (F2: one witnessed positive pair), with reading I and nothing put in beyond the ledger in `CHAIN.md`, there is exactly **one** other pair, at every depth. So there are three mutually other meanings, not five. Its earlier premises A and B are withdrawn as choices:
+- **A** (two different things, neither of them nothing, silent to each other) is already true on one pair for items: a and trace(b, trace(a, b)) are different items with one meaning, and no comparison tells them apart. For meanings, A is the same as putting in a second pair.
+- **B** (a mutually other start reaches everything) is already true on one pair: 3 of 3.
+- **The loophole is closed.** Reading I keeps one bit beyond the profile (whether a comparison has acted). No comparison can read that bit in any frame: two acted things would cancel, but their trace has acted. And whatever reads 0 on the first pair reads 0 on everything made from it.
 
-It names two candidate premises, which Billy has not adopted:
-- **A.** Two different things, neither of them nothing, can be silent to each other. On one pair, silent means same, so A gives at least two pairs.
-- **B.** From a mutually other start, performing every positive comparison reaches everything the frame can mean. Such a start reaches only its members and their pair sums: on r pairs at most (r+1)(2r+1) of 4^r − 1, which falls short for r ≥ 3. So B gives at most two pairs.
+The register's axioms alone leave the size open (F7: |V| ∈ {4, 16, 64, …}). The verdict rests on the ledger's words "What is supplied, and only this". A second starting pair, or the receiver's wiring (rank 8, four pairs), is something put in. So the 16-word match in §2.1 needs a second starting pair put in by hand; it is not Obelisk's own. This agrees with `CHAIN.md` step 56, found independently. Files: `checks/Ledger.lean` and `checks/Pairs.lean`. Both match the hashes the session gave and were rechecked here (exit 0, no `sorry`).
 
-A and B together force exactly two pairs; neither alone decides. On two pairs, one round from the five makes each of the 15 meanings exactly once. That ties to the open "one item for every nonzero meaning" start on branch `claude/modest-ramanujan-xt1cwm`. Its file `Pairs.lean` has been requested.
+A further correction from the same session concerns §2.3, Route 3. Obelisk does have a law of threes: if a and b are other, "turn by b, then turn by a" returns everything exactly when 3 divides the number of rounds, and silent turns return after 2. It counts rounds and the three meanings a, b and a + b, not copies. So three generations are still not reached. Its file `Threes.lean` has been requested.
 
 ## The answer in one paragraph
 
