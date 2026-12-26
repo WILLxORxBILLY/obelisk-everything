@@ -5257,6 +5257,259 @@ theorem junction_count (hes : ∀ e ∈ es, e.1 ≠ e.2) (hesn : es.Nodup) {S : 
         rw [allAssign_off _ a ha z hf, ht]; cases β z <;> rfl
     intro z z' hz hz' hr
     rw [key z hz, key z' hz', hr]
+/-- A walk from a to b that never visits v. -/
+def AvoidWalk (es : List (V × V)) (v a b : V) : Prop := ∃ l, JWalk es a l ∧ lastV a l = b ∧ ∀ y ∈ a :: l, y ≠ v
+/-- v is a cut vertex: removing it disconnects two other sites. -/
+def CutV (es : List (V × V)) (v : V) : Prop := ∃ a b, a ≠ v ∧ b ≠ v ∧ ¬ AvoidWalk es v a b
+omit [DecidableEq V] in
+theorem walk_concat : ∀ (a : V) (l1 l2 : List V), JWalk es a l1 → JWalk es (lastV a l1) l2 →
+    JWalk es a (l1 ++ l2) ∧ lastV a (l1 ++ l2) = lastV (lastV a l1) l2
+  | _, [], _, _, h2 => ⟨h2, rfl⟩
+  | _, b :: l1, l2, h1, h2 => ⟨⟨h1.1, (walk_concat b l1 l2 h1.2 h2).1⟩, (walk_concat b l1 l2 h1.2 h2).2⟩
+/-- Shortening a walk keeps it inside the sites it visited. -/
+theorem walk_to_path_sub (x z : V) (hxz : x ≠ z) (n : Nat) : ∀ (l : List V), l.length ≤ n → JWalk es x l →
+    lastV x l = z → ∃ m, (x :: (m ++ [z])).Nodup ∧ JWalk es x (m ++ [z]) ∧ ∀ y ∈ m, y ∈ l := by
+  induction n with
+  | zero =>
+    intro l hn _ hl
+    have : l = [] := List.eq_nil_of_length_eq_zero (by omega)
+    subst this; exact absurd hl hxz
+  | succ n ih =>
+    intro l hn hw hl
+    by_cases hnd : (x :: l).Nodup
+    · have hne : l ≠ [] := by rintro rfl; exact hxz hl
+      obtain ⟨m, hm⟩ := lastV_concat x l hne
+      rw [hl] at hm
+      exact ⟨m, hm ▸ hnd, hm ▸ hw, fun y hy => by rw [hm]; exact List.mem_append_left _ hy⟩
+    · obtain ⟨A, y, B, C, e⟩ := not_nodup_split (x :: l) hnd
+      rw [← chn_walk] at hw
+      cases A with
+      | nil =>
+        have e' : x :: l = y :: (B ++ y :: C) := e
+        obtain ⟨rfl, e2⟩ := List.cons.inj e'
+        subst e2
+        have hw2 : Chn es (x :: C) := ((chn_split (x :: B) x C).mp hw).2
+        obtain ⟨m, h1, h2, h3⟩ := ih C (by simp at hn; omega) ((chn_walk x C).mp hw2) (by rw [← hl, lastV_split'])
+        exact ⟨m, h1, h2, fun w hw' => by have := h3 w hw'; simp [this]⟩
+      | cons x' A' =>
+        have e' : x :: l = x' :: (A' ++ y :: (B ++ y :: C)) := e
+        obtain ⟨rfl, e2⟩ := List.cons.inj e'
+        subst e2
+        have hw' := (chn_split (x :: A') y (B ++ y :: C)).mp hw
+        have hw2 : Chn es (y :: C) := ((chn_split (y :: B) y C).mp hw'.2).2
+        have hw3 : Chn es ((x :: A') ++ y :: C) := (chn_split (x :: A') y C).mpr ⟨hw'.1, hw2⟩
+        obtain ⟨m, h1, h2, h3⟩ := ih (A' ++ y :: C) (by simp at hn ⊢; omega) ((chn_walk x _).mp hw3)
+          (by rw [← hl, lastV_split', lastV_split', lastV_split'])
+        refine ⟨m, h1, h2, fun w hw' => ?_⟩
+        have := h3 w hw'
+        simp at this ⊢
+        rcases this with h | h | h <;> simp [h]
+omit [DecidableEq V] in
+/-- In a cycle written from v, the only edges at v are the first and the last. -/
+theorem cyc_edges_at (v : V) (M : List V) (hc : CycW es v M) (c : V) :
+    (Cons2 (v :: (M ++ [v])) c v → c = lastV v M) ∧ (Cons2 (v :: (M ++ [v])) v c → ∃ M', M = c :: M') := by
+  obtain ⟨hn, hl, _⟩ := hc
+  have hvM : v ∉ M := (List.nodup_cons.mp hn).1
+  constructor
+  · rintro ⟨A, B, e⟩
+    cases A with
+    | nil =>
+      have e' : v :: (M ++ [v]) = c :: v :: B := e
+      cases M with
+      | nil => simp at hl
+      | cons m M => exact absurd ((List.cons.inj (List.cons.inj e').2).1 ▸ List.mem_cons_self m M) hvM
+    | cons a A =>
+      have e' : M ++ [v] = (A ++ [c]) ++ v :: B := by rw [(List.cons.inj e).2]; simp
+      cases B with
+      | nil =>
+        have := concat_inj M (A ++ [c]) v v e'
+        rw [this.1, show lastV v (A ++ [c]) = c from lastV_append A v c]
+      | cons b B =>
+        exfalso
+        obtain ⟨Y0, hY0⟩ := last_of_suffix (A ++ [c]) (b :: B) M v v e'.symm
+        have : v ∈ M := by
+          have h2 : M ++ [v] = (A ++ [c]) ++ (Y0 ++ [v]) := by rw [e', hY0]
+          rw [← List.append_assoc] at h2
+          have := (concat_inj _ _ _ _ h2).1
+          rw [this]
+          cases Y0 with
+          | nil => simp at hY0
+          | cons y Y0 => rw [(List.cons.inj hY0).1]; simp
+        exact hvM this
+  · rintro ⟨A, B, e⟩
+    cases A with
+    | nil =>
+      have e' : v :: (M ++ [v]) = v :: c :: B := e
+      cases M with
+      | nil => simp at hl
+      | cons m M => exact ⟨M, by rw [(List.cons.inj (List.cons.inj e').2).1]⟩
+    | cons a A =>
+      exfalso
+      have e' : M ++ [v] = A ++ v :: c :: B := (List.cons.inj e).2
+      obtain ⟨Y0, hY0⟩ := last_of_suffix (A ++ [v]) B M c v (by rw [e']; simp)
+      have h2 : M ++ [v] = (A ++ v :: Y0) ++ [v] := by rw [e', show c :: B = Y0 ++ [v] from hY0]; simp
+      have := (concat_inj _ _ _ _ h2).1
+      exact hvM (by rw [this]; simp)
+omit [DecidableEq V] in
+theorem lastV_cons_eq (c y : V) (R L : List V) (h : c :: R = L ++ [y]) : lastV c R = y := by
+  cases L with
+  | nil => obtain ⟨rfl, rfl⟩ := List.cons.inj h; rfl
+  | cons l L => rw [(List.cons.inj h).2]; exact lastV_append L c y
+/-- A site in two or more blocks is a cut vertex. -/
+theorem cut_of_two_blocks (hesn : es.Nodup) (v : V) (h2 : 2 ≤ bdeg es v) : CutV es v := by
+  unfold bdeg at h2
+  obtain ⟨C1, C2, hC1, hC2, hne⟩ : ∃ C1 C2, C1 ∈ (blocksL es).filter (fun C => decide (GMem es C v)) ∧
+      C2 ∈ (blocksL es).filter (fun C => decide (GMem es C v)) ∧ C1 ≠ C2 := by
+    have hn : ((blocksL es).filter (fun C => decide (GMem es C v))).Nodup :=
+      (List.filter_sublist _).nodup (nodup_blocksL hesn)
+    match hL : (blocksL es).filter (fun C => decide (GMem es C v)), hn with
+    | c1 :: c2 :: _, hn =>
+      exact ⟨c1, c2, List.mem_cons_self _ _, List.mem_cons_of_mem _ (List.mem_cons_self _ _),
+        fun e => (List.nodup_cons.mp hn).1 (e ▸ List.mem_cons_self _ _)⟩
+    | [], _ => rw [hL] at h2; simp at h2
+    | [_], _ => rw [hL] at h2; simp at h2
+  have other : ∀ C, GMem es C v → ∃ a, JAdj es v a ∧ C = canon es (v, a) := by
+    intro C ⟨hc, hadj, f, hf, hr, hv⟩
+    have key : ∀ a, SameE f (v, a) → JAdj es v a → ∃ a, JAdj es v a ∧ C = canon es (v, a) := fun a hs ha =>
+      ⟨a, ha, by rw [← hc]; exact canon_eq _ _ hadj (brel_samee _ _ _ hr hs)⟩
+    rcases hv with h | h
+    · exact key f.2 (Or.inl (pair_eq _ _ h rfl)) (by rw [← h]; exact hf)
+    · exact key f.1 (Or.inr (pair_eq _ _ rfl h)) (by rw [← h]; exact jadj_symm es _ _ hf)
+  obtain ⟨a, hva, ea⟩ := other C1 (of_decide_eq_true (List.mem_filter.mp hC1).2)
+  obtain ⟨b, hvb, eb⟩ := other C2 (of_decide_eq_true (List.mem_filter.mp hC2).2)
+  refine ⟨a, b, fun e => hva.1 e.symm, fun e => hvb.1 e.symm, ?_⟩
+  rintro ⟨l, hw, hl, hav⟩
+  by_cases hab : a = b
+  · subst hab; exact hne (ea.trans eb.symm)
+  obtain ⟨m, hmn, hmw, hms⟩ := walk_to_path_sub a b hab l.length l (Nat.le_refl _) hw hl
+  have hvout : v ∉ a :: (m ++ [b]) := by
+    intro h
+    rcases List.mem_cons.mp h with h | h
+    · exact hav a (List.mem_cons_self a l) h.symm
+    · rcases List.mem_append.mp h with h | h
+      · exact hav v (List.mem_cons_of_mem a (hms v h)) rfl
+      · exact hvb.1 (List.mem_singleton.mp h)
+  have hcyc : CycW es v (a :: (m ++ [b])) := by
+    refine ⟨List.nodup_cons.mpr ⟨hvout, hmn⟩, by simp, ?_⟩
+    have hc := (chn_walk a _).mpr hmw
+    have hc2 : Chn es ((a :: m) ++ b :: [v]) := (chn_split (a :: m) b [v]).mpr ⟨hc, jadj_symm es v b hvb, trivial⟩
+    have e : v :: ((a :: (m ++ [b])) ++ [v]) = v :: ((a :: m) ++ b :: [v]) := by simp
+    rw [e]
+    exact ⟨hva, hc2⟩
+  have hon : OnCyc es (v, a) (v, b) :=
+    ⟨v, a :: (m ++ [b]), hcyc, Or.inl ⟨[], m ++ [b] ++ [v], rfl⟩, Or.inr ⟨v :: a :: m, [], by simp⟩⟩
+  exact hne (ea.trans ((canon_eq _ _ hva (Or.inr hon)).trans eb.symm))
+/-- A cut vertex lies in two or more blocks. -/
+theorem two_blocks_of_cut (hes : ∀ e ∈ es, e.1 ≠ e.2) (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (v : V) (hcut : CutV es v) : 2 ≤ bdeg es v := by
+  obtain ⟨a, b, hav, hbv, hno⟩ := hcut
+  have hab : a ≠ b := by
+    rintro rfl
+    exact hno ⟨[], trivial, rfl, fun y hy => by rw [List.mem_singleton.mp hy]; exact hav⟩
+  obtain ⟨m, hm⟩ := exists_spath hconn a b hab
+  have hvm : v ∈ m := by
+    apply Classical.byContradiction; intro hvm
+    refine hno ⟨m ++ [b], hm.2, lastV_append m a b, fun y hy => ?_⟩
+    rcases List.mem_cons.mp hy with h | h
+    · rw [h]; exact hav
+    · rcases List.mem_append.mp h with h | h
+      · exact fun e => hvm (e ▸ h)
+      · rw [List.mem_singleton.mp h]; exact hbv
+  obtain ⟨A, B, rfl⟩ := List.append_of_mem hvm
+  obtain ⟨q, B', hqB⟩ := split_last B b
+  have hP : a :: ((A ++ v :: B) ++ [b]) = (a :: A) ++ v :: q :: B' := by rw [← hqB]; simp
+  have hPn : ((a :: A) ++ v :: q :: B').Nodup := hP ▸ hm.1
+  have hPc : Chn es ((a :: A) ++ v :: q :: B') := hP ▸ (chn_walk a _).mpr hm.2
+  have hpv : JAdj es (lastV a A) v := cons2_chn _ _ _ hPc (cons2_lastV a A v (q :: B'))
+  have hs := (chn_split (a :: A) v (q :: B')).mp hPc
+  have hvq : JAdj es v q := hs.2.1
+  obtain ⟨hn1, hn2, hn3⟩ := (nodup_app _ _).mp hPn
+  have hpout := hn3 _ (lastV_mem a A)
+  have hpv' : lastV a A ≠ v := fun e => hpout (by rw [e]; exact List.mem_cons_self v _)
+  have hpq : lastV a A ≠ q := fun e => hpout (by rw [e]; exact List.mem_cons_of_mem v (List.mem_cons_self q _))
+  have hAv : ∀ y ∈ a :: A, y ≠ v := fun y hy e => hn3 y hy (e ▸ List.mem_cons_self v _)
+  have hBv : ∀ y ∈ q :: B', y ≠ v := fun y hy e => (List.nodup_cons.mp hn2).1 (e ▸ hy)
+  have hwA : JWalk es a A := (chn_walk a A).mp (chn_prefix (a :: A) [v] hs.1)
+  have hwB : JWalk es q B' := (chn_walk q B').mp (chn_tail v _ hs.2)
+  have hlB : lastV q B' = b := lastV_cons_eq q b B' B hqB.symm
+  -- an avoiding walk from p to q would give one from a to b
+  have finish : ∀ l, JWalk es (lastV a A) l → lastV (lastV a A) l = q → (∀ y ∈ l, y ≠ v) → False := by
+    intro l hw hl hlv
+    have c1 := walk_concat a A l hwA hw
+    have c2 := walk_concat a (A ++ l) B' c1.1 (by rw [c1.2, hl]; exact hwB)
+    refine hno ⟨(A ++ l) ++ B', c2.1, by rw [c2.2, c1.2, hl, hlB], fun y hy => ?_⟩
+    simp only [List.mem_cons, List.mem_append] at hy
+    rcases hy with h | (h | h) | h
+    · exact hAv y (by rw [h]; exact List.mem_cons_self a A)
+    · exact hAv y (List.mem_cons_of_mem a h)
+    · exact hlv y h
+    · exact hBv y (List.mem_cons_of_mem q h)
+  have hne : canon es (lastV a A, v) ≠ canon es (v, q) := by
+    intro e
+    have hrel : BRel es (lastV a A, v) (v, q) := by
+      have r1 := canon_rel (lastV a A, v) hpv
+      have r2 := brel_symm _ _ (canon_rel (v, q) hvq)
+      rw [← e] at r2
+      exact brel_trans _ _ _ r1 r2
+    rcases hrel with hsm | ⟨c0, M, hc, h1, h2⟩
+    · rcases hsm with hsm | hsm
+      · exact hpv' (congrArg Prod.fst hsm)
+      · exact hpq (congrArg Prod.fst hsm)
+    · have hvZ : v ∈ c0 :: M := by
+        apply mem_closed c0 v M
+        rcases h1 with h | h
+        · exact (cons2_mem _ _ _ h).2
+        · exact (cons2_mem _ _ _ h).1
+      obtain ⟨y, X, hX, hpe⟩ := cyc_start c0 M hc v hvZ
+      have E := cyc_edges_at v (y :: X) hX
+      have side : ∀ c, ECons (c0 :: (M ++ [c0])) c v → c = y ∨ c = lastV y X := by
+        intro c h
+        rcases h with h | h
+        · exact Or.inr ((E c).1 ((hpe _ _).mp h))
+        · obtain ⟨M', hM'⟩ := (E c).2 ((hpe _ _).mp h)
+          exact Or.inl (List.cons.inj hM').1.symm
+      have hpS := side (lastV a A) h1
+      have hqS := side q ((ecns_symm _ _ _).mp h2)
+      have hyX : (v :: y :: X).Nodup := hX.1
+      have hXv : ∀ w ∈ y :: X, w ≠ v := fun w hw e => (List.nodup_cons.mp hyX).1 (e ▸ hw)
+      have hcy : Chn es (y :: X) := chn_prefix (y :: X) [v] (chn_tail v _ hX.2.2)
+      obtain ⟨R, hR⟩ := rev_lastV y X
+      have hRc : Chn es (lastV y X :: R) := by rw [← hR]; exact chn_reverse _ hcy
+      have hRl : lastV (lastV y X) R = y := by
+        apply lastV_cons_eq _ y R X.reverse
+        rw [← hR]; simp
+      have hRv : ∀ w ∈ R, w ≠ v := fun w hw => hXv w (by
+        have : w ∈ (y :: X).reverse := by rw [hR]; exact List.mem_cons_of_mem _ hw
+        exact List.mem_reverse.mp this)
+      rcases hpS with hp | hp <;> rcases hqS with hq | hq
+      · exact hpq (hp.trans hq.symm)
+      · apply finish X (by rw [hp]; exact (chn_walk y X).mp hcy) (by rw [hp, hq])
+        exact fun w hw => hXv w (List.mem_cons_of_mem y hw)
+      · apply finish R (by rw [hp]; exact (chn_walk _ R).mp hRc) (by rw [hp, hRl, hq])
+        exact hRv
+      · exact hpq (hp.trans hq.symm)
+  unfold bdeg
+  have m1 : canon es (lastV a A, v) ∈ (blocksL es).filter (fun C => decide (GMem es C v)) :=
+    List.mem_filter.mpr ⟨(mem_blocksL hes _).mpr ⟨v, gmem_of_edge hes (lastV a A, v) hpv v (Or.inr rfl)⟩,
+      decide_eq_true (gmem_of_edge hes (lastV a A, v) hpv v (Or.inr rfl))⟩
+  have m2 : canon es (v, q) ∈ (blocksL es).filter (fun C => decide (GMem es C v)) :=
+    List.mem_filter.mpr ⟨(mem_blocksL hes _).mpr ⟨v, gmem_of_edge hes (v, q) hvq v (Or.inl rfl)⟩,
+      decide_eq_true (gmem_of_edge hes (v, q) hvq v (Or.inl rfl))⟩
+  exact two_le_of_ne _ _ _ m1 m2 hne
+/-- The cut vertices are exactly the sites in two or more blocks, so r(S) is the source's quantity. -/
+theorem cut_iff (hes : ∀ e ∈ es, e.1 ≠ e.2) (hesn : es.Nodup) (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (v : V) : 2 ≤ bdeg es v ↔ CutV es v :=
+  ⟨cut_of_two_blocks hesn v, two_blocks_of_cut hes hconn v⟩
+/-- r(S) with A read literally as the cut vertices: the same number. -/
+theorem rS_cut (hes : ∀ e ∈ es, e.1 ≠ e.2) (hesn : es.Nodup) (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (S : List (V × V)) (lV : List V) :
+    rS es S lV = ((BD es S).map (fun C => bsize es lV C - 2)).sum +
+      (((Dl S lV).filter (fun v => decide (CutV es v))).map (fun v => bdeg es v - 1)).sum := by
+  unfold rS
+  congr 3
+  apply List.filter_congr
+  intro v _
+  exact decide_eq_decide.mpr (cut_iff hes hesn hconn v)
 end JunctionCount
 end ObeliskChain
 
@@ -5356,6 +5609,12 @@ end ObeliskChain
 #print axioms ObeliskChain.free_count
 #print axioms ObeliskChain.allAssign_cover
 #print axioms ObeliskChain.junction_count
+#print axioms ObeliskChain.walk_to_path_sub
+#print axioms ObeliskChain.cyc_edges_at
+#print axioms ObeliskChain.cut_of_two_blocks
+#print axioms ObeliskChain.two_blocks_of_cut
+#print axioms ObeliskChain.cut_iff
+#print axioms ObeliskChain.rS_cut
 #print axioms ObeliskChain.Comparison.compose_gates
 #print axioms ObeliskChain.Comparison.gates_commute_iff
 #print axioms ObeliskChain.Comparison.witness_exists
