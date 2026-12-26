@@ -67,7 +67,7 @@ When files arrive, rerun `checks/run_all.py` and `checks/obl_eval2.py` over the 
    - `order-rank` (512 maps);
    - `typing-01a290db`: the 48 maps and 16 classes (its section 2 is replayed: `ALGORITHM.md` 1.16 item 29);
    - `relationship-quotient` (the Native Rank Theorem);
-   - `odd-routing` (Q₈ × C₂);
+   - `odd-routing`: the 32 and 64 witness counts and the Q₈ × C₂ history (the 414-write word and the two-register necessity are replayed: 1.16 item 30);
    - `minimality-from-otherness`;
    - `gravity-signed-queries`;
    - `grounding-29199`, once its circuit (`generate-29199/Regrow.obl`) is read.

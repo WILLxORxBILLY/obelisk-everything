@@ -1182,3 +1182,28 @@ for n in range(2,8):
     keep=all(inv_n(braid(v,i))==inv_n(v) for v in Tn for i in range(n-1))
     rows.append((n,period,keep))
 print("n positions: g^(2n) = I, and (sum of marks, sum of signs + marks in even positions) kept by every adjacent braid:",rows)
+print("== 33. An odd exchange with all borrowed registers restored: the 414-write word (3-studies/computation/odd-routing/README.md; the word is read as data from Proof.lean)")
+import re as _re, os as _os
+_root=_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+_src=open(_os.path.join(_root,'3-studies/computation/odd-routing/Proof.lean')).read()
+_w=_src[_src.index('def word : List Op :='):]; _w=_w[_w.index('[')+1:_w.index(']')]
+word=[t.strip() for t in _w.replace('\n',' ').split(',') if t.strip()]
+def F4(p,q): return 0 if p==0 or q==0 else (p if p==q else p^q)
+def step4(s,op):
+    x,r,d,y=s
+    return {'xrd':(x^F4(r,d),r,d,y),'xry':(x^F4(r,y),r,d,y),'rxd':(x,r^F4(x,d),d,y),
+            'rxy':(x,r^F4(x,y),d,y),'dxy':(x,r,d^F4(x,y),y),'dry':(x,r,d^F4(r,y),y)}[op]
+def S(y,x): return x if y==0 else (x if x in (0,y) else x^y)
+def runw(s):
+    for op in word: s=step4(s,op)
+    return s
+restored=all(runw((x,r,d,y))==(S(y,x),r,d,y) for x in range(4) for r in range(4) for d in range(4) for y in range(4))
+swap_ok=all((S(0,x)==x) for x in range(4)) and all(S(y,0)==0 and S(y,y)==y and S(y,S(y,x))==x and (x in (0,y) or S(y,x)!=x) for y in (1,2,3) for x in range(4))
+# with only r borrowed: registers x, r, read-only y; the legal writes are x ^= F(r,y) and r ^= F(x,y)
+seen={(2,0)}; frontier=[(2,0)]
+while frontier:
+    x,r=frontier.pop()
+    for nx,nr in ((x^F4(r,1),r),(x,r^F4(x,1))):
+        if (nx,nr) not in seen: seen.add((nx,nr)); frontier.append((nx,nr))
+print("word length:",len(word),"(414) | (x,r,d,y) -> (S_y(x),r,d,y) on all 256 inputs:",restored,"| S_0 = identity, active S_y fixes 0 and y and swaps the other two:",swap_ok)
+print("only r borrowed, start x=B, r=0, y=A: reachable (x,r) =",sorted(seen),"(source: (B,0),(0,C),(B,C) = (2,0),(0,3),(2,3))")
