@@ -544,6 +544,87 @@ theorem even_rank (S : V → Prop) (gens : List V) (hz : S C.zero) (hadd : ∀ x
   obtain ⟨ps, ho, hpsS, hsp⟩ := symplectic_basis C gens.length S gens (Nat.le_refl _) hz hadd hgS hspan hsep
   exact ⟨ps.length, ps, rfl, ho, fun cs _ => sumPairs_mem C S hz hadd ps cs hpsS, hsp,
     fun cs cs' h1 h2 he => sumPairs_unique C ps ho cs cs' h1 h2 he⟩
+/-! ### The Transport Dichotomy Theorem (3-studies/exchange-and-witnesses/transport-cost/README.md, line 17): on the
+    nonzero states of a separating comparison space, "If every turn can continue on its records, g is constant or
+    injective." Following the source's proof; where it says "Choose a state pairing positively with all three and use
+    two such turns", the element u + w is such a state. -/
+theorem T_zero (a : V) : C.T a C.zero = C.zero := by unfold T; rw [B_zero_right]; rfl
+theorem T_ne_zero (a x : V) (hx : x ≠ C.zero) : C.T a x ≠ C.zero := fun h =>
+  hx (by have := congrArg (C.T a) h; rwa [T_invol, T_zero] at this)
+theorem common_partner (sep : ∀ v, (∀ s, C.B s v = false) → v = C.zero) (u s : V) (hu : u ≠ C.zero) (hs : s ≠ C.zero) :
+    ∃ c, C.B c u = true ∧ C.B c s = true := by
+  obtain ⟨r1, h1⟩ := witness_exists C sep u hu
+  obtain ⟨r2, h2⟩ := witness_exists C sep s hs
+  rw [C.B_symm] at h1 h2
+  cases e1 : C.B r1 s
+  · cases e2 : C.B r2 u
+    · exact ⟨C.add r1 r2, by rw [C.B_add_left, h1, e2]; rfl, by rw [C.B_add_left, e1, h2]; rfl⟩
+    · exact ⟨r2, e2, h2⟩
+  · exact ⟨r1, h1, e1⟩
+theorem transport_dichotomy {Y : Type} (sep : ∀ v, (∀ s, C.B s v = false) → v = C.zero) (g : V → Y)
+    (cont : ∀ a x y, x ≠ C.zero → y ≠ C.zero → g x = g y → g (C.T a x) = g (C.T a y)) :
+    (∀ x y, x ≠ C.zero → y ≠ C.zero → g x = g y) ∨ (∀ x y, x ≠ C.zero → y ≠ C.zero → g x = g y → x = y) := by
+  have nz_of_pos : ∀ x y, C.B x y = true → y ≠ C.zero := fun x y h e => by rw [e, B_zero_right] at h; cases h
+  -- a merged positive pair moves to any common partner of its two ends
+  have step2a : ∀ u v w, u ≠ C.zero → v ≠ C.zero → g u = g v → C.B u v = true → C.B u w = true → C.B v w = true →
+      g u = g w := by
+    intro u v w hu hv he huv huw hvw
+    have h := cont (C.add v w) u v hu hv he
+    have tu : C.T (C.add v w) u = u := by
+      unfold T; rw [C.B_add_left, C.B_symm v u, C.B_symm w u, huv, huw]; rfl
+    have tv : C.T (C.add v w) v = w := by
+      unfold T; rw [C.B_add_left, C.B_self, C.B_symm w v, hvw]
+      simp only [Bool.false_xor, ite_true]
+      rw [← C.add_assoc, C.add_self, C.add_comm, C.add_zero]
+    rwa [tu, tv] at h
+  have step2 : ∀ u v, u ≠ C.zero → v ≠ C.zero → C.B u v = true → g u = g v →
+      ∀ w, C.B u w = true → g u = g w := by
+    intro u v hu hv huv he w huw
+    cases hvw : C.B v w
+    · have hz1 : C.B u (C.add u w) = true := by rw [B_add_right, C.B_self, huw]; rfl
+      have hz2 : C.B v (C.add u w) = true := by rw [B_add_right, C.B_symm v u, huv, hvw]; rfl
+      have hz3 : C.B (C.add u w) w = true := by rw [C.B_add_left, huw, C.B_self]; rfl
+      have e1 := step2a u v (C.add u w) hu hv he huv hz1 hz2
+      exact step2a u (C.add u w) w hu (nz_of_pos u _ hz1) e1 hz1 huw hz3
+    · exact step2a u v w hu hv he huv huw hvw
+  by_cases hm : ∃ x y, x ≠ C.zero ∧ y ≠ C.zero ∧ x ≠ y ∧ g x = g y
+  · left
+    obtain ⟨x, y, hx, hy, hxy, he⟩ := hm
+    have hsum : C.add x y ≠ C.zero := fun h => hxy (by
+      have := congrArg (C.add x) h; rwa [add_cancel_left, C.add_zero, eq_comm] at this)
+    obtain ⟨w, hw⟩ := witness_exists C sep (C.add x y) hsum
+    rw [C.B_symm, C.B_add_right] at hw
+    obtain ⟨u1, hu1⟩ := witness_exists C sep y hy
+    rw [C.B_symm] at hu1
+    -- an a with B(a,x) = 0 and B(a,y) = 1
+    have ha : ∃ a, C.B a x = false ∧ C.B a y = true := by
+      cases e1 : C.B w x
+      · rw [e1] at hw; exact ⟨w, e1, by simpa using hw⟩
+      · cases e2 : C.B u1 x
+        · exact ⟨u1, e2, hu1⟩
+        · have hwy : C.B w y = false := by rw [e1] at hw; simpa using hw
+          exact ⟨C.add u1 w, by rw [C.B_add_left, e2, e1]; rfl, by rw [C.B_add_left, hu1, hwy]; rfl⟩
+    obtain ⟨a, hax, hay⟩ := ha
+    have h1 := cont a x y hx hy he
+    have tx : C.T a x = x := by unfold T; rw [hax]; rfl
+    have ty : C.T a y = C.add y a := by unfold T; rw [hay]; rfl
+    rw [tx, ty] at h1
+    have hpos : C.B y (C.add y a) = true := by rw [B_add_right, C.B_self, C.B_symm, hay]; rfl
+    have hm2 : g y = g (C.add y a) := he.symm.trans h1
+    have hya := nz_of_pos y _ hpos
+    have all : ∀ s, s ≠ C.zero → g y = g s := by
+      intro s hs
+      cases hys : C.B y s
+      · obtain ⟨c, hcy, hcs⟩ := common_partner C sep y s hy hs
+        have e1 := step2 y (C.add y a) hy hya hpos hm2 c (by rw [C.B_symm]; exact hcy)
+        have e2 := step2 c y (nz_of_pos y c (by rw [C.B_symm]; exact hcy)) hy hcy e1.symm s hcs
+        exact e1.trans e2
+      · exact step2 y (C.add y a) hy hya hpos hm2 s hys
+    intro p q hp hq
+    exact (all p hp).symm.trans (all q hq)
+  · right
+    intro x y hx hy he
+    exact Classical.byContradiction fun hne => hm ⟨x, y, hx, hy, hne, he⟩
 end Comparison
 
 /-- The Shared Sign Theorem (witness-composition/REPORT.md, line 129): "If two inputs can be probed independently and
@@ -1689,6 +1770,8 @@ end ObeliskChain
 #print axioms ObeliskChain.Comparison.symplectic_basis
 #print axioms ObeliskChain.Comparison.sumPairs_unique
 #print axioms ObeliskChain.Comparison.even_rank
+#print axioms ObeliskChain.Comparison.common_partner
+#print axioms ObeliskChain.Comparison.transport_dichotomy
 #print axioms ObeliskChain.Comparison.compose_gates
 #print axioms ObeliskChain.Comparison.gates_commute_iff
 #print axioms ObeliskChain.Comparison.witness_exists
