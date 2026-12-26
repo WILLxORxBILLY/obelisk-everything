@@ -177,7 +177,37 @@ theorem q_free : FreeEach q0011 := by
   · exact ⟨⟨3, by decide, by decide⟩, ⟨0, by decide, by decide⟩⟩
   · exact ⟨⟨2, by decide, by decide⟩, ⟨1, by decide, by decide⟩⟩
 
+/-- The converse: every sequence obeying the law meets both conditions.  So for any binary
+reading, (Covered and FreeEach) iff s (i+2) = not s i for every i. -/
+theorem conditions_of_law {s : Nat → Bool} (law : ∀ i, s (i+2) = !(s i)) : Covered s ∧ FreeEach s := by
+  have p4 : ∀ i, s (i+4) = s i := by
+    intro i; rw [show i + 4 = (i + 2) + 2 by omega, law (i+2), law i]; cases s i <;> rfl
+  constructor
+  · intro i j h _
+    rw [law i, law j, h]
+  · intro v ⟨i, hi⟩
+    cases hv : (s i == v)
+    · -- s i ≠ v, so s (i+2) = v: after v at i+1 comes s (i+2) = v; after v at i+2 comes not v
+      have h2 : s (i+2) = v := by
+        rw [law i]; revert hv; cases s i <;> cases v <;> simp
+      have nexts : (s (i+2) = false ∧ s (i+3) = true) ∨ (s (i+2) = true ∧ s (i+3) = false) := by
+        rw [show i + 3 = (i + 1) + 2 by omega, law (i+1), hi, h2]; cases v <;> simp
+      rcases nexts with ⟨a, b⟩ | ⟨a, b⟩
+      · exact ⟨⟨i, hi, a⟩, ⟨i+1, h2, b⟩⟩
+      · exact ⟨⟨i+1, h2, b⟩, ⟨i, hi, a⟩⟩
+    · -- s i = v: after v at i+1 comes s (i+2) = not v; v also sits at i+4 and i+5
+      have h0 : s i = v := by simpa using hv
+      have h4 : s (i+4) = v := by rw [p4, h0]
+      have h5 : s (i+5) = v := by rw [show i + 5 = (i + 1) + 4 by omega, p4, hi]
+      have n2 : s (i+2) = !v := by rw [law i, h0]
+      cases v
+      · exact ⟨⟨i+3, by rw [show i + 3 + 1 = i + 4 by omega]; exact h4,
+                       by rw [show i + 3 + 2 = i + 5 by omega]; exact h5⟩, ⟨i, hi, n2⟩⟩
+      · exact ⟨⟨i, hi, n2⟩, ⟨i+3, by rw [show i + 3 + 1 = i + 4 by omega]; exact h4,
+                       by rw [show i + 3 + 2 = i + 5 by omega]; exact h5⟩⟩
+
 end QuarterTurn
 #print axioms QuarterTurn.quarter_turn_law
 #print axioms QuarterTurn.q_covered
 #print axioms QuarterTurn.q_free
+#print axioms QuarterTurn.conditions_of_law

@@ -7,7 +7,7 @@ What this folder is, what holds, what rests on what, and how to continue.
 
 It began as a pick-up of the Beal and Fork Codex sessions (records in the recovery zips). It
 then went down to the primitives of the theory. Three files carry the content:
-- `NEW-RESULTS.md`: the results, sections 1 to 14g, with the open list (section 6) at the end.
+- `NEW-RESULTS.md`: the results, sections 1 to 14u, with the open list (section 6) at the end.
   Later sections correct earlier ones, and each correction is flagged where the earlier claim
   stands.
 - `ROOTS.md`: for every section, what it rests on (primitives, the invariant, Billy's decisions)
@@ -35,8 +35,10 @@ then went down to the primitives of the theory. Three files carry the content:
   - the closed grammar with leaves anchored at the pair (D3, F3, F8; the pair-only part is P2);
   - erase nothing (F15, invariant 5);
   - neither stays neither (F6).
-  Kept comparisons then follow. Proved for every carrier in Lean (14h, 14i), agreeing with
-  three earlier proofs in the register.
+  Kept comparisons then follow. Proved for every carrier in Lean given the two-leaf update form
+  (14h, 14i; the form is checked to N = 64, 14f, 14u), agreeing with three earlier proofs in the
+  register. Under reading I the process adds the turned target as a new item; that this is the
+  turn the theorems classify is a reading (deep-pass F-01, 14u).
 - **What is performed is every positive comparison** (11b): decision 1, with P1 and P2; proved
   in Lean for pair-anchored, profile-reading laws (14i, 14m).
 - **The turn and "perform every positive comparison" are one law** (14e).
@@ -49,10 +51,10 @@ then went down to the primitives of the theory. Three files carry the content:
   the F22 state class (14c).
 - **The quarter turn 0011** (8 to 8d, native in `rooted/`): F16 fibre by fibre plus step 5
   (declared as least turns and least window) force it. For every binary reading the step
-  s(i+2) = not s(i) is proved in Lean (14l). In every carrier only three independent,
-  connected actors can produce it (14r, Lean), and they need a fourth participant whose
-  comparisons no combination of them gives (14s, Lean); with one, they do produce it. In every
-  nondegenerate carrier this is an if-and-only-if (14t, Lean). Answer
+  s(i+2) = not s(i) is proved in Lean, both ways (14l, `conditions_of_law`). In every carrier
+  only three independent, connected actors can produce it (14r, Lean), and the start and the
+  reading cannot both lie in their span (14s, Lean): a fourth participant is needed. With it they
+  do produce it. In every nondegenerate carrier this is an if-and-only-if (14t, Lean). Answer
   side only (14d).
 - **Not rooted in the primitives** (ROOTS.md):
   - B16, which is number theory on a supplied moment record;

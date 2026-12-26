@@ -1308,7 +1308,8 @@ premises:
 - the closed grammar with erase nothing and F6 (here).
 
 The last uses only register items and Billy's F2 reading. So F18 is a theorem of the frame,
-not a primitive, with a machine-checked proof for every space.
+not a primitive, with a machine-checked proof for every space, given the two-leaf update form
+(audit, 14u: in Lean the form is assumed; 14f checks it only up to N = 64).
 
 ### 14i. The grammar step and no priority, in Lean; the whole turn assembled (`lean/PairLaw.lean`)
 
@@ -1329,7 +1330,8 @@ anchored leaves, `other` and `change`, plus the constant 1 when it is supplied.
   law uses only the pair's anchors is itself the no-priority premise (P2, 14m).
 - **`turn_from_grammar`:** an update whose two coefficients are such laws, which merges no two
   profiles and keeps neither, is the identity or the turn. This joins `law_shape` with 14h, so
-  the turn is derived in one checked chain from:
+  the turn follows in one checked chain, given the two-leaf update form (assumed in Lean,
+  checked to N = 64 in 14f; 14u), from:
   - F2 (symmetry, self-silence, a visible actor);
   - D3 and F3 (the closed grammar with anchored leaves);
   - erase nothing (F15);
@@ -1377,15 +1379,19 @@ trace of the zero profile with itself would be deeper than itself. The chain the
 old comparisons, which F22 does not count as new steps. So the depth hypothesis is exactly where
 reading I does its work.
 
-Axioms: `propext`, `Classical.choice`, and `Quot.sound` (from the arithmetic tactic); no `sorry`.
+Axioms: `no_last_step` and `endless_chain` use `propext` and `Classical.choice`;
+`endless_chain_of_new_steps` also `Quot.sound` (from the arithmetic tactic); no `sorry`.
 
-**What is now machine-checked from the start.** From F2 read as witnessed, the closed grammar,
+**What is now machine-checked from the start** (hypotheses listed in 14u). From F2 read as witnessed, the closed grammar,
 reading I, erase nothing and F6:
 - every positive comparison is performed (given P1 and P2, 14m);
-- each performance is a turn;
-- there is no last step, and every step is new.
+- each performance produces the turned target as a new item (its profile is assumed in Lean as
+  `htrace`; 14u);
+- there is no last step, and every step is new (a new trace item; for bare laws each step also
+  changes a profile; 14u).
 
-Each is a theorem for every carrier. The register files are unchanged.
+Each is a theorem for every carrier, under the hypotheses listed in 14u. The register files are
+unchanged.
 
 ### 14k. The readings theorem of 8d, in Lean (`lean/Readings.lean`)
 
@@ -1501,7 +1507,7 @@ GF(2)^6 and all 64 readings. The 21 representative words are the same as in
 **Joined with 14l** (any reading that meets the two force conditions obeys the law): a word of at
 most three turns can produce such a reading exactly when its three actors are independent and
 connected. One or two turns never can. This is section 8's "three turns, connected actors", now
-proved on GF(2)^6.
+proved for the 21 representative words on GF(2)^6.
 
 Still in prose: that the 21 types stand for every word of at most three turns in every dimension
 (Witt's theorem and section 8's span argument).
@@ -1519,9 +1525,13 @@ formulation, like a priority or a stop. The register files in the collection are
 - decision 3, no priority in the bare frame, which is P2;
 - this decision, P1.
 
-All four Lean results then hold with every hypothesis met:
+The Lean results then hold, with these further hypotheses (14u): the two-leaf update form,
+every profile has an item (`base`), the trace's profile (`htrace`), reading I as derivation
+depth, and nondegeneracy (F8):
 - every positive comparison is performed (`witnessed_performs_every_positive`);
-- each performance is a turn (`Boundary.rigidity`, and `turn_from_grammar`);
+- each performance produces the turned target (identity or turn by `turn_from_grammar`; F2's
+  witness excludes the identity, in prose; applying the rewriting theorems to the adding
+  process is a reading, deep-pass audit F-01, 14u);
 - there is no last step, and every step is new (`no_last_step`, `endless_chain_of_new_steps`).
 
 Each holds for every carrier. The continuation question of sections 10, 11 and 11b is settled by
@@ -1530,16 +1540,22 @@ these four decisions and the theorems.
 ### 14p. What a formulation adds: each premise is needed (`lean/Formulation.lean`, `formulation_stops.py`)
 
 With decisions 1 to 4, there is no last step (14o). Each of P1 and P2 is needed: dropping either
-one allows a stop that still meets F2 read as witnessed.
+one allows a stop that still meets F2 read as witnessed (for `history_stops`, given a positive
+pair of underived items; added after the audit, 14u).
 
 - **A priority stops it** (P2 dropped, P1 kept): `priority_stops`, on one charge plane.
   - The law performs (u, v) iff u and v compare positively and both compare positively with
-    one fixed anchor w. It is built in the grammar from leaves at u, v and w with `change`, and
-    reads profiles only.
+    one fixed anchor w. It is a Boolean function of B(u,v), B(w,u) and B(w,v), the shape a
+    grammar law with leaves at u, v and w takes (that shape is not formalized here), and reads
+    profiles only.
   - It performs the positive pair (isn't, both), so F2 read as witnessed holds.
   - That pair's trace has the profile of w, and w is silent to itself, so no item is ever
     performed with the trace, on either side.
-  - On this model, 24 laws with one third anchor stop this way (`formulation_stops.py`).
+  - On this model, 24 laws with one third anchor stop this way (`formulation_stops.py`). The deep
+    pass (`deep-pass-20261222/open-questions/FORMULATIONS.md`, branch
+    `claude/modest-ramanujan-xt1cwm`) counts the grammar laws with one anchor: 8 of 64 stop at
+    N = 4, and only this parity law, 1 of 128, at N = 16 and 64. Its loop theorem says when any
+    profile-reading law stops: exactly when the arrows from its first products reach no loop.
 - **A history-reading policy stops it** (P1 dropped, P2 kept): `history_stops`, for any carrier.
   - The law performs positive pairs of underived items only. It reads derivation depth, and no
     trace item (depth above 0) is ever performed.
@@ -1548,8 +1564,8 @@ one allows a stop that still meets F2 read as witnessed.
 **So the four decisions are what keep the steps going.**
 - In the bare frame there is no third anchor and selection reads the present state. There, no
   last step is a theorem (14j).
-- A stop needs a formulation that supplies either one more anchor (a priority) or a policy that
-  reads history.
+- Given the other hypotheses of 14j, a stop needs a formulation that supplies either one more
+  anchor (a priority) or a policy that reads history.
 - This is F12's division made exact: selection and the execution law are "components of a
   formulation". The frame itself gives continuation; a formulation can give a stop.
 
@@ -1640,18 +1656,22 @@ sharper answer. The three actors cannot do it alone.
   make a reading that obeys the law at every step.
   - The proof checks that the states repeat after four steps and that the law holds on the
     first four (`law_all`).
-  - The three chain patterns are the other rows of `goodCases`, checked by `check_good`: in
-    each, the start is an actor and there are four working reading patterns. The full
-    statement is written out for the triangle; the other rows follow by the same lemma.
-- **What every working reading has in common** (`existence_search.py`): its comparisons with
-  the three actors are a pattern that no combination of the actors gives.
+  - The three chain patterns are the other rows of `goodCases`, one (start, reading) row each,
+    checked by `check_good`; `realized_of_good` (14t) gives the every-step statement for all
+    rows. The count of four working reading patterns per start comes from
+    `existence_search.py`.
+- **With the start an actor** (`existence_search.py`): every working reading's comparisons with
+  the three actors form a pattern that no combination of the actors gives. With the start free,
+  working readings can have such patterns (corrected after the audit, 14u). What Lean proves
+  is `span_never`: the start and the reading cannot both lie in the actors' span.
 
 **What this means.**
 - The quarter turn is carried by three connected actors and one more participant. That
   participant's comparisons with the actors go beyond what the actors' own span can say.
 - Three independent actors span a space where the comparison has rank 2, so it is
   degenerate. The fourth participant is what sees past that.
-- The existence of such a reading also forces the actors to be independent. Each linear
+- The existence of such a reading also forces the actors to be independent: in Lean, in every
+  carrier, by `fewer_than_three_never` (dependent actors never obey the law). In Python: each linear
   dependence (an actor is 0, two are equal, or the three sum to 0) forces relations among the
   comparisons, and no working data meets any of them, for any connected pattern
   (`existence_search.py`, last block). (Corrected: an earlier wording argued from the sum alone,
@@ -1676,17 +1696,66 @@ any pattern of comparisons. It is now proved, and with it the existence directio
 - **`realized_of_good`:** every row of `goodCases` gives the law at every step, in every carrier
   whose data match it. This covers the three chain patterns as well as the triangle.
 - **`quarter_turn_exists`** (every nondegenerate carrier): three independent actors with
-  connected comparisons have a start (one of the actors) and a reading that obey the
-  quarter-turn law at every step.
+  connected comparisons have a start and a reading that obey the quarter-turn law at every step
+  (the proof takes the start to be one of the actors; the statement says only that one exists).
 
 **Section 8, complete, in every nondegenerate carrier.** A word of at most three turns makes a
 reading that meets the two force conditions exactly when its three actors are independent and
 connected:
 - only if: 14r and 14l;
-- if: 14t.
+- if: 14t, with `conditions_of_law` (`QuarterTurn.lean`, added after the audit): every sequence
+  that obeys the law meets both force conditions, so the law and the two conditions are
+  equivalent for every binary reading. The join to `Necessity.lean`'s inline law is by
+  instantiation, not by an import (14u).
 
 It needs a fourth participant beyond the actors (14s). No appeal to Witt's theorem, and no
 restriction to GF(2)^6.
+
+### 14u. Audit of 14h to 14t, and fixes
+
+An independent audit compared every Lean statement with the prose describing it. All files
+compile as committed, the axiom reports match the logs, and no theorem is vacuous. The deep
+pass's third audit (F-01, `deep-pass-20261222/STATE.md`) adds one more item. Where the prose
+claimed more than the Lean proves, it is corrected in place. The corrections:
+
+1. **The update form is assumed in Lean, not derived.** `identity_or_turn` and
+   `turn_from_grammar` take the form "coefficient on x, plus coefficient on the actor" as a
+   definition, with coefficients that see only B(a, x). 14f's derivation of that form is an
+   enumeration up to N = 64. So "the whole chain is proved in Lean" now reads "proved in Lean
+   given the two-leaf update form". The step from "identity or turn" to "turn" (F2's witness)
+   is prose.
+2. **Rewriting versus adding (deep-pass F-01).** `Boundary.rigidity` and the turn theorems are
+   about one map that rewrites every target. Under reading I the process adds trace items
+   instead, and `no_last_step` assumes the trace's profile (`htrace`) rather than deriving it
+   from the turn theorems. Applying the rewriting theorems to the adding process is a reading.
+3. **The fourth participant.** Lean proves `span_never`: the start and the reading are not
+   both in the actors' span. The claim "every working reading has a pattern no combination
+   gives" holds only with the start an actor (Python). With the start free it is false
+   (`existence_search.out`).
+4. **The if-and-only-if.** The "if" direction needed "a reading obeying the law meets both force
+   conditions". It was proved only for 0011. It is now proved for every sequence
+   (`conditions_of_law`, `lean/QuarterTurn.lean`, added). The join to `Necessity.lean`'s inline
+   law is by instantiation.
+5. **"Performed" and "new".** In `no_last_step` and the chain theorems, "performed" means the law
+   evaluates to true. "New" means a new trace item, not a new profile. With the constant 1 a
+   law could make an endless chain of null self-comparisons. Under the decisions this cannot
+   happen: bare laws plus the witness force the law to be D, and every step then changes a
+   profile. `htrace` also asks the trace of a silent pair to have the sum profile. That is not
+   what the turn does on a silent target, though it is harmless in the bare frame.
+6. **Hypotheses beyond decisions 1 to 4** (14o): the two-leaf update form, `base` (every profile
+   has an item), `htrace`, reading I as derivation depth, and nondegeneracy (F8).
+7. **Formulation.** `history_stops` now has the witnessed hypothesis (a positive pair of
+   underived items), proved with `propext` only. `priority_stops` uses a Boolean function of
+   the three comparisons; that grammar laws with a third anchor take this shape is not
+   formalized. "A stop needs a formulation" holds given the other hypotheses of 14j.
+8. **Smaller items.**
+   - `check_good` checks one row per pattern.
+   - 14n is proved for the 21 representative words on GF(2)^6.
+   - 14j's axiom line was split by theorem.
+   - Section 6 item 10 and START-HERE line 10 were stale.
+
+None of these changes a Lean statement except the two additions in item 4 and item 7. All were
+rechecked (`lean/check.log`).
 
 ## 6. What is still open after this pass
 
@@ -1714,7 +1783,9 @@ restriction to GF(2)^6.
     P1 (the law reads profiles only) and P2 (no anchor beyond the pair), see 14m. Under
     history-reading selection a stop is consistent. Billy decided on 2026-12-26: present state
     only (14o). So no last step holds. The turn itself: derived from F2 (witnessed),
-    the closed grammar, erase nothing and F6 (14e to 14i; the whole chain proved in Lean, 14i).
-10. Lean: none of the written proofs of the record or of this folder was machine-checked here.
+    the closed grammar, erase nothing and F6 (14e to 14i; proved in Lean given the two-leaf
+    update form, which is checked to N = 64; 14u).
+10. Lean: the record's written proofs were not machine-checked here; this folder's spine and
+   section 8 are (14h to 14u, `lean/`).
    The Lean sources of the Beal session are not in this collection. The parity argument
    is a classical kind of argument; I did not check the literature for the statement.
