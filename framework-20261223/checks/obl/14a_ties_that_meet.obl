@@ -1,0 +1,9 @@
+# Two ties that meet at one witness: one uses its meaning y, the other its meaning z. Cases: the 9 pairs (y, z), 1 = u, 2 = v, 3 = u+v.
+model Meet {
+  case [c0, c1, c2, c3, c4, c5, c6, c7, c8]
+}
+read other_ties = [0, 1, 1, 1, 0, 1, 1, 1, 0]
+read same = [1, 0, 0, 0, 1, 0, 0, 0, 1]
+# they can be held together (silent) exactly when they use the same meaning
+prove force(other_ties, 0, same, 1)
+prove force(other_ties, 1, same, 0)

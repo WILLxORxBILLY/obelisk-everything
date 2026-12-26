@@ -18,6 +18,7 @@ Agent-written, 2026-12-23. Each file states one claim from FRAMEWORK.md as `.obl
 | `11_one_witness.obl` | Step 62 (added Dec 26): with one made item J kept, exactly one of m and m + J acts, for every m silent to J and every choice of J | 33 |
 | `12_only_reading.obl` | Step 64 (added Dec 26): in step 59's world, the words that no remaining actor touches are exactly those the kept items span, for nothing kept, each readable word, each actor, and each silent pair of the two | 92 |
 | `13a_acting_is_odd.obl`, `13b_nine_words_no_table.obl`, `13c_facts_are_relations.obl` | Step 66 (added Dec 26): a word acts exactly when it touches an odd number of started pairs; the nine readable words between two pairs have no table of fixed answers (infeasible), and one fewer rule leaves it free; every readable word is about both | 15 |
+| `14a_ties_that_meet.obl`, `14b_three_witnesses.obl` | Step 68 (added Dec 26): two ties that meet at a witness are silent exactly when they use the same meaning there; a joint word of two witnesses never acts, of three it does; a held fact can be divided out | 6 |
 
 ## What I could not write in .obl, and why
 
