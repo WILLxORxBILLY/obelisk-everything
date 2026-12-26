@@ -14,7 +14,7 @@ report() { if [ "$2" = 0 ]; then echo "PASS  $1"; else echo "FAIL  $1 ($3)"; fai
 
 # 1. Lean 4.15.0 core files (finite checks and core proofs)
 for f in Chain Cone Gamma Wiring Cycle Geometry Reduce Dynamics Physics LangId CommGauge GenProbTime \
-         Firing Candidates Fpolicy Core Extension DynamicsKernel GenProbTimeKernel ReduceKernel WiringCert CostCert SensorCert SignSquare Lincoln Five StartFixesPairs ConstantAfterStep StartFixesWeights Pairs Ledger Threes Sums Particle WitnessIsRecord Copies Net BareCore SmallCodes Cuts CellsCount MenuWords PoolCode Joint Keeper69 SignBit TwiceTurn OrderIsTheSign WhatFiringMakes OneWitness OnlyReading TwoWitnesses Ties WhatIsLeft OneActOneFact QuestionAndAnswer; do
+         Firing Candidates Fpolicy Core Extension DynamicsKernel GenProbTimeKernel ReduceKernel WiringCert CostCert SensorCert SignSquare Lincoln Five StartFixesPairs ConstantAfterStep StartFixesWeights Pairs Ledger Threes Sums Particle WitnessIsRecord Copies Net BareCore SmallCodes Cuts CellsCount MenuWords PoolCode Joint Keeper69 Drift73 SignBit TwiceTurn OrderIsTheSign WhatFiringMakes OneWitness OnlyReading TwoWitnesses Ties WhatIsLeft OneActOneFact QuestionAndAnswer; do
   out=$(cd "$FW/checks" && timeout 1200 lean "$f.lean" 2>&1); rc=$?
   echo "$out" | grep -q "error" && rc=1
   report "checks/$f.lean" $rc "see output"
@@ -36,7 +36,7 @@ echo "$out" | grep -q "error\|sorry" && rc=1
 report "checks/NoDirection.lean (imports firing/PairLaw)" $rc "see output"
 
 # 1c. the Turok session files (Lean 4.36 + Mathlib, via the v6 core build)
-if [ -d "$WORK/../v6root" ] || [ -n "${V6ROOT:-}" ]; then bash "$FW/checks/turok/build.sh" "${V6ROOT:-$WORK/../v6root}"; rc=$?; report "checks/turok (13 files)" $rc "see build.sh"; fi
+if [ -d "$WORK/../v6root" ] || [ -n "${V6ROOT:-}" ]; then bash "$FW/checks/turok/build.sh" "${V6ROOT:-$WORK/../v6root}" "$WORK/lean-4.36.0-linux/bin/lean"; rc=$?; report "checks/turok (13 files)" $rc "see build.sh"; fi
 
 # 1b. the firing rule from Billy's decisions (Lean written on charming-lamport)
 if [ -x "$WORK/lean-4.36.0-linux/bin/lean" ]; then bash "$FW/checks/firing/build.sh" "$WORK"; rc=$?; report "checks/firing (8 files)" $rc "see build.sh"; fi
