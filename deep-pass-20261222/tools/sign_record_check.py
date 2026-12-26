@@ -4,11 +4,13 @@ the Core rule (Q156), n = 1, 2, 3 places. Checked:
     "conjugate, read the sign" is "compare"; the commutator a b a^-1 b^-1 is the central sign (-1)^B(a,b);
  2. the signs form the centre, and dividing it out leaves exactly the meaning space: the centre is {i^k}, and words
     with the same bits differ only by it (G / centre has 4^n elements, the profiles);
- 3. the swap sign is forced (it must be (-1)^B), but the square sign is a quadratic form Q with
+ 3. the swap sign (-1)^B holds by definition once the sign is to record the comparison (not an independent result);
+    the square sign is a quadratic form Q with
     Q(u + v) = Q(u) + Q(v) + B(u, v), and there are 4^n such forms in exactly two classes by their number of zeros
     (the Arf invariant): 2^(n-1)(2^n + 1) zeros (Arf 0) or 2^(n-1)(2^n - 1) (Arf 1). The Core's AND crossing gives
     Q(u) = z . x, of Arf 0, whose ones are the hyperbolic set (so family); the elliptic set (sp family) is the ones of
-    an Arf 1 form. So the two quadratic families are the two possible choices of square sign.
+    an Arf 1 form. So the two quadratic families are the two possible choices of square sign for real words. The sign is
+    fixed by the two meanings, so it encodes the comparison's value, not whether a comparison was performed (audit K).
 Own code, Python 3."""
 import itertools
 def mul(a, b):
@@ -51,5 +53,5 @@ for n in (1, 2, 3):
     ok &= good
     print('n = %d: conjugation sign = (-1)^B %s; commutator = central sign %s; centre = {i^k}, quotient = profiles %s; %d square-sign forms refining B %s,'
           ' in two classes by zeros %s; Core square sign = z.x (Arf 0) %s; elliptic form Arf 1 %s' % (n, conj, comm, cen_ok, len(forms), refine, zeros, core_arf0 and sq, ell_arf1))
-print(('PASS' if ok else 'FAIL') + ' the comparison is the sign picked up by moving one word past another; signs are the centre, beside the meanings;'
-      ' the swap sign is forced, the square sign is one of two classes of choice, giving the so and sp families')
+print(('PASS' if ok else 'FAIL') + ' the comparison value is the sign picked up by moving one word past another; signs are the centre, beside the meanings;'
+      ' the square sign of real words is one of two classes of choice, giving the so and sp families')

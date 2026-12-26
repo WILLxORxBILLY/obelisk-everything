@@ -52,3 +52,13 @@ One more independent checker read versions 51 to 55 (`G.jsonl`, 14 findings: 1 h
 - **J-18, J-20:** grid starts keep at least (not twice) their spread, or collapse. The skeleton does not reliably pull shares in. Proportional growth is not shown.
 - **J-21:** the free-fermion "do not thermalize" echo is withdrawn.
 - **J-22:** "ends at the symmetric weighting" now requires that the reach hangs together.
+
+## Audit K (versions 75 to 80), 2026-12-26
+
+`K.jsonl`: 20 findings (3 high, 11 medium, 6 low), all accepted. The scripts reproduce, and `signed_words_check.py` follows the Core rule exactly as written. Handled in version 83:
+- **K-01, K-02, K-03, K-20 (high):** withdrawn are the claims that decision 1 requires a record (WHY-A-STEP says it adds no record size), that the Pauli group is the least group keeping a witnessed comparison (a one-bit record gives the order-8 extraspecial groups; the Pauli group adds the independent scalar i), and that the chain rests on decisions 1, 2, 4 plus one reading.
+- **K-08, K-09, K-10:** the Core builds the operator form from its own moves X and Z and states the Pauli group and J² = −I itself. The check is a reproduction. Q158 agreeing with the Core is consistency, not a source-check.
+- **K-04, K-05, K-06, K-07:** the grouping ground was false (the groupings compare different pairs). Swap = comparison is a reading, not decision 1. Decision 4 concerns selection. Grouping = bilinearity holds only at one place.
+- **K-11, K-12, K-13, K-14, K-16:** the square-sign statements are limited to real words. "Both" as a quarter turn depends on the lift (F8's Y squares to +1). The premise a² = b² = +1 is restated. A frame swap reverses the rotation.
+- **K-15, K-17:** "forced" is by definition. The sign encodes the comparison's value, not its occurrence, so the link to the record-beside-comparison finding is withdrawn.
+- **K-18, K-19:** the enumeration is of bilinear rules, with the standard classification for general n. Associativity is now checked on every triple for one and two places.
