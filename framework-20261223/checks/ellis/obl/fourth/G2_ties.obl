@@ -1,0 +1,47 @@
+# G2. Two places, four witnesses: i, j here and k, l there. A fact inside a place and a fact across it at the same witness
+# can be held together exactly when they use the same meaning there. So a whole tie inside shuts out every tie across.
+model Places {
+  port [i1, i2, j1, j2, k1, k2, l1, l2]
+  compare = [[0, 1, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 1, 0]]
+}
+i3 = other(i1, i2)
+j3 = other(j1, j2)
+k3 = other(k1, k2)
+l3 = other(l1, l2)
+in1 = other(i1, j1)
+in2 = other(i2, j2)
+in3 = other(i3, j3)
+ac1 = other(i1, k1)
+ac2 = other(i2, k2)
+ac3 = other(i3, k3)
+case across = [ac1, ac2, ac3]
+read c1 = compare(in1, across)
+read c2 = compare(in2, across)
+read c3 = compare(in3, across)
+read w1 = [1, 0, 0]
+read w2 = [0, 1, 0]
+read w3 = [0, 0, 1]
+prove force(w1, 1, c1, 0)
+prove force(w1, 0, c1, 1)
+prove force(w2, 1, c2, 0)
+prove force(w2, 0, c2, 1)
+prove force(w3, 1, c3, 0)
+prove force(w3, 0, c3, 1)
+# ask across at the second witnesses: with both places known, the tie across at the first witnesses is forced, word by word
+th1 = other(k1, l1)
+th2 = other(k2, l2)
+th3 = other(k3, l3)
+as1 = other(j1, l1)
+as2 = other(j2, l2)
+as3 = other(j3, l3)
+d1 = other(other(in1, other(as1, th1)), ac1)
+d2 = other(other(in2, other(as2, th2)), ac2)
+d3 = other(other(in3, other(as3, th3)), ac3)
+n0 = other(i1, i1)
+read zero = n0
+read r1 = d1
+read r2 = d2
+read r3 = d3
+prove force(zero, 0, r1, 0)
+prove force(zero, 0, r2, 0)
+prove force(zero, 0, r3, 0)
