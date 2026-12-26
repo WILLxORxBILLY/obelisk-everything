@@ -26,12 +26,12 @@ lean=open(os.path.join(HERE,'lean','Chain.lean'),encoding='utf-8').read()
 decl=len(re.findall(r'^\s*theorem\s+',lean,re.M))
 printed={x.split('.')[-1] for x in re.findall(r'#print axioms ObeliskChain\.([\w.]+)',lean)}
 sec=d[d.index('## 1.19'):d.index('# Part 2.')]
-rows=[l for l in sec.splitlines() if re.match(r'^\| \d+ \|',l)]
-chain_rows=[l for l in rows if 'Lean 4.36.0' not in l]
+rows=[l for l in sec.splitlines() if re.match(r'^\| L?\d+ \|',l)]
+chain_rows=[l for l in rows if re.match(r'^\| \d+ \|',l)]
 named=[n for l in chain_rows for n in re.findall(r'`([\w.]+)`',l.split('|')[2])]
 missing=[n for n in named if n.split('.')[-1] not in printed]
 if missing: raise SystemExit(f"named in the table but not in the axiom log: {missing}")
-other=sum(len(re.findall(r'`([\w.]+)`',l.split('|')[2])) for l in rows if 'Lean 4.36.0' in l)
+other=sum(len(re.findall(r'`([\w.]+)`',l.split('|')[2])) for l in rows if re.match(r'^\| L\d+ \|',l))
 last=max(int(re.match(r'^\| (\d+) \|',l).group(1)) for l in chain_rows)
 d=re.sub(r"`Chain\.lean` proves \d+ theorems: the \d+ named in rows 1 to \d+ of the table below, and \d+ helper lemmas they use\.",
          f"`Chain.lean` proves {decl} theorems: the {len(named)} named in rows 1 to {last} of the table below, and {decl-len(named)} helper lemmas they use.",d)

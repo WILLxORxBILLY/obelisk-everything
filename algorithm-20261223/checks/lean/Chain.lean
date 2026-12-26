@@ -1461,6 +1461,36 @@ theorem repair_alphabet {X Rv Z M : Type} (R : X → Rv) (q : X → Z) :
     rw [move (R x) (R y) hr] at hw
     exact congrArg Subtype.val ((F (R y)).2 _ _ hw)
 
+/-! ## 25. The Two Cliques Theorem (witness-composition/REPORT.md, line 89): with D(A,B) = 1, the two-anchor cross
+    matrix ⟨A+i, B+j⟩ = 1 ⊕ D(A,j) ⊕ D(i,B) ⊕ D(i,j) is the identity exactly when each remaining name compares equally to
+    the two anchors, and two distinct remaining names compare positively exactly when they answer A alike.
+    For any table with zero diagonal; the Two Anchors duality ⟨a_i, b_j⟩ = δ_ij on inequality is a case. -/
+theorem two_cliques {U : Type} (D : U → U → Bool) (A B : U) (hAB : D A B = true)
+    (h0 : ∀ x, D x x = false) (rest : U → Prop) :
+    (∀ i j, rest i → rest j → (xor (xor (D A B) (D A j)) (xor (D i B) (D i j)) = true ↔ i = j)) ↔
+    ((∀ i, rest i → D A i = D i B) ∧ (∀ i j, rest i → rest j → i ≠ j → (D i j = true ↔ D A i = D A j))) := by
+  rw [hAB]
+  constructor
+  · intro h
+    have diag : ∀ i, rest i → D A i = D i B := by
+      intro i hi
+      have := (h i i hi hi).mpr rfl
+      rw [h0] at this
+      revert this; cases D A i <;> cases D i B <;> simp
+    refine ⟨diag, fun i j hi hj hij => ?_⟩
+    have := h i j hi hj
+    rw [← diag i hi] at this
+    have hf : xor (xor true (D A j)) (xor (D A i) (D i j)) = false := by
+      cases e : xor (xor true (D A j)) (xor (D A i) (D i j)); rfl; exact absurd (this.mp e) hij
+    revert hf; cases D A i <;> cases D A j <;> cases D i j <;> simp
+  · intro ⟨diag, off⟩ i j hi hj
+    rw [← diag i hi]
+    by_cases hij : i = j
+    · subst hij; rw [h0]; simp
+    · simp only [hij, iff_false]
+      have := off i j hi hj hij
+      revert this; cases D A i <;> cases D A j <;> cases D i j <;> simp
+
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -1491,6 +1521,7 @@ end ObeliskChain
 #print axioms ObeliskChain.Comparison.witnesses_separate
 #print axioms ObeliskChain.Comparison.partner_characterization
 #print axioms ObeliskChain.shared_sign
+#print axioms ObeliskChain.two_cliques
 #print axioms ObeliskChain.ideal_difference_convex
 #print axioms ObeliskChain.convex_is_difference
 #print axioms ObeliskChain.reversible_quotient_iff
