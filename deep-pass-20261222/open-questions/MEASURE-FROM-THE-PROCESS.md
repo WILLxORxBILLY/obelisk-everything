@@ -10,7 +10,7 @@ Earlier sections had to supply a measure: equal weight per case, or fair switche
 
 - **Every meaning gets the same number of items, after every round, if every nonzero meaning starts with one item.** That start is a modelling choice: F1 and F7 do not say every nonzero profile is held by an item. From the minimal start of F2 (two items x and y at N = 4), the counts stay unequal: 1, 1, 0, then 1, 1, 2, then 5, 5, 2, then 21, 21, 50, then 2,101, 2,101, 882 (checked). At N = 16: 1, 9, 649, 3,369,609, 90,834,118,503,049 items per nonzero meaning. Checked by recurrence at N = 4 and 16, and by listing every item for three rounds at N = 4.
 - **The number follows one rule:** c(r+1) = c(r) + (N/2)·(c(r)² − c(r−1)²). Each nonzero meaning w is the sum u + v for exactly N/2 positive ordered pairs, so every meaning gains alike. Checked.
-- Rounds are ordered by need: each round's comparisons need the traces of the round before. There is no clock here, and none is missing.
+- Rounds are ordered by need: each round's comparisons need the traces of the round before. There is no clock here, and none is missing. (Corrected Dec 26, adherence audit: grouping the comparisons into rounds is a session's chosen schedule, not forced. The register's traces are ordered sequences of single enacted interactions (F20), and the Blueprint allows merging orders "only under a proved interchange law", which turns do not satisfy (F19). Every share and weight result depends on this choice; see `../PREMISE-LEDGER.md`.)
 
 ## The only weights the bare frame allows
 
