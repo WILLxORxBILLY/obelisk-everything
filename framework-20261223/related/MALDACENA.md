@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 26. Notes before reading:**
-- Rechecking of its three Lean files (`Wedge.lean`, `SmallCodes.lean`, `Cuts.lean`) is recorded in `STATUS.tsv` once they arrive. Items marked [computed] were not rerun here.
+- Its three Lean files are saved in `checks/` and rechecked here: each matches the sha256 the session gave. `Wedge.lean` (Mathlib) and `SmallCodes.lean`, `Cuts.lean` (core) compile with exit 0 and no `sorry`; `Wedge.lean` uses the three standard axioms, the other two only `propext`. Items marked [computed] were not rerun here.
 - Its suggestion that "the division into cells" be added to the supplied list is a proposal; it is not yet on `CHAIN.md`'s list.
 - The arXiv numbers it gives for 2026 papers (2601–2611) were not checked here.
 
