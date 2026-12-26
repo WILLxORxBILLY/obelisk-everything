@@ -1,0 +1,41 @@
+cases (canonical order):
+   0  full start         bare law
+   1  symplectic basis   bare law
+   2  generic basis      bare law
+   3  minimal two items  bare law
+   4  10-member family   bare law
+   5  full start         priority: both other to w
+   6  symplectic basis   priority: both other to w
+   7  generic basis      priority: both other to w
+   8  minimal two items  priority: both other to w
+   9  10-member family   priority: both other to w
+  10  full start         priority: u other to w
+  11  symplectic basis   priority: u other to w
+  12  generic basis      priority: u other to w
+  13  minimal two items  priority: u other to w
+  14  10-member family   priority: u other to w
+
+force on the record "bare law" (decisions 1 to 4), and on "priority":
+  a step happens                     bare: ('ForcedTrue', 0)        priority: ('Free', 6, 5)
+  no last step                       bare: ('ForcedTrue', 0)        priority: ('Free', 5, 10)
+  reaches every meaning              bare: ('Free', 1, 0)           priority: ('Free', 6, 5)
+  equal weight on what it reaches    bare: ('Free', 1, 0)           priority: ('Free', 5, 6)
+
+covers, with the record "bare law" alone and with one more bit, "the start has every meaning":
+  a step happens                     record alone: ('Collision', 5, 6)        record + start bit: ('Collision', 6, 9)
+  no last step                       record alone: ('Collision', 5, 10)       record + start bit: ('Collision', 5, 10)
+  reaches every meaning              record alone: ('Collision', 0, 1)        record + start bit: ('Determined',)
+  equal weight on what it reaches    record alone: ('Collision', 0, 1)        record + start bit: ('Collision', 1, 4)
+
+rank 2, bare law, Born sampling weights 1/3: cases 0 = full start, 1 = minimal; force: ('Free', 1, 0) ; covers with the start bit: ('Determined',)
+
+within the bare record, covers with the start bit alone:
+  a step happens                     ('Determined',)
+  no last step                       ('Determined',)
+  reaches every meaning              ('Determined',)
+  equal weight on what it reaches    ('Collision', 1, 4)
+
+within the bare record, covers with the bit "the start is one item per member of a closed family":
+  reaches every meaning              ('Collision', 0, 4)
+  equal weight on what it reaches    ('Determined',)
+PASS on the bare record, a step and no last step are forced; reach is free and fixed by one bit (does the start hold every meaning?); equal weight is free and fixed by a different bit (is the start one item per member of a closed family?)

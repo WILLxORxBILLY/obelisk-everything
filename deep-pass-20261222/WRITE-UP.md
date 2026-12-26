@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 60, 2026-12-26. **Start with `STATE.md`**: the short, current map of decisions, results, withdrawals and open items, and how to rerun every check. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 61, 2026-12-26. **Start with `STATE.md`**: the short, current map of decisions, results, withdrawals and open items, and how to rerun every check. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
 0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28, 02:52 and 03:49 UTC and ten more from 18:19 to 21:15 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 21, 00:40 to about 13:49 UTC (9:40 PM to 10:49 AM phone time). They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
@@ -265,6 +265,10 @@ A formulation can add a priority. The simplest is a law that still reads profile
 **Two anchors.** With two anchors each item has one of four reading classes, and a product's class is the sum of its parents' classes. Of the 2^10 laws that admit positive pairs by class pair (N = 16, `tools/two_anchor_check.py`), 62 stop when the anchors are silent to each other, and 31 when they are positive, some after two rounds. On every law, a law stops after one round exactly when no class it produces is a class it admits, and it never stops exactly when the arrows from each admitted class to class + partner class, followed from what it produces, reach a loop (checked, not proved in general). Within this kind of law, one anchor stops in 1 of 7 laws, so two anchors make stops rarer, not more common (corrected after the fourth audit). My reading: a priority never stops exactly when what it produces reaches a loop.
 
 **The loop theorem, proved.** Take any law that reads profiles only, run under reading I from a full start. Draw arrows x → T_x(y) whenever the law selects (x, y), and x → T_y(x) whenever it selects (y, x). Then the process never stops exactly when these arrows, followed from the first round's products, reach a loop; otherwise it stops by round 1 + the longest arrow path. Proof in two lines: a new item always meets every start item, so a reachable loop is run round for ever; and every item made in round r has a parent new in round r − 1, so it ends an arrow path of r − 1 steps. Checked on all 2,172 one- and two-anchor laws (`tools/loop_theorem_check.py`). My reading: whether a formulation ever ends is a question about one finite graph.
+
+## The Obelisk algorithm run on this pass's own results (Dec 26)
+
+Billy: "Literally follow the math and logic and geometry of obelisk and do so forcibly using obelisk algorithm". The .obl words `covers` and `force` were implemented as the dictionary defines them. The pass's results were run through them over 15 cases at rank 4 (five starts, the bare law and two priorities), with the record being what the four decisions fix (`tools/obelisk_on_itself.py`). On the bare record, "a step happens" and "no last step" are ForcedTrue, while "every meaning reached" and "equal weight" are Free. With a priority, all four are Free. Within the bare record, `covers` shows that reach is Determined by one extra bit (the start holds every meaning), and equal weight by a different bit (the start is one item per member of a closed family); each bit alone gives a least collision for the other question. My reading: run on itself, the algorithm says the frame forces the step and its continuation, and leaves exactly one thing unrecorded, the starting collection, which fixes reach and weights. Details: `open-questions/OBELISK-ON-ITSELF.md`.
 
 ## The "supplied" items, searched (Dec 24)
 
@@ -646,6 +650,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
+
+**Version 61.** Adds the Obelisk algorithm (.obl `covers` and `force`) run on the results of this pass: a step and no last step are forced by the four decisions; reach and weights are free, each fixed by one more bit about the start.
 
 **Version 60.** What the open gaps are: 177 of 891 in the recovery ledger. The recovery already read the full-rate frames here; 90 are text clipped off the screen, and none has an archive match (Q355 to Q357). The recovery never accessed the Mac mini (Q354), where the overnight sessions ran, and Codex keeps full session text as rollout files there (Q358). Corrects version 59: the frames here will not close the gaps.
 
