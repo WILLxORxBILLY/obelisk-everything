@@ -20,3 +20,5 @@ Agent-written, Dec 25, 2026. Each item says what to do, why, and what "done" loo
 - Write each new check as a file under `checks/` or `chain-obl/` with its log, add a row to `STATUS.tsv`, and make sure `tools/run_all.sh` runs it.
 - Never edit collected files. Scratch work goes outside the repo.
 - Prefer stating a step in `.obl` and having `obelisk-lang` decide it. Use Lean for what the language cannot state, and say so.
+
+- **For Billy (Dec 26): two results that touch the chain, not yet in it.** (a) The Maldacena session's sixth update (`checks/Invariants.lean`, rechecked): every question that is unchanged by every turn is read from the comparison table (Witt's theorem for turns), and an item made without choosing is a sum of the given items. Its reading that a firing can only add the item x + y, never rewrite, assumes that rewriting and adding are the only options; that is your call. (b) The Lincoln session withdrew its claim that the definitions stop a firing law from reading what else is present (D7 gives the law the whole record). So "every positive comparison is performed" needs one more premise, which stays open. See `checks/pending/README.md`.
