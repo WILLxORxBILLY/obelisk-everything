@@ -1,0 +1,23 @@
+# 47. Links compose by other. Register: F15, F16, F18. With ../checks/Port.lean (links_compose, crosses_whole).
+# X = the 64 ways the three charges can be: A-B linked with charge u, B-C with charge v, and w, what B finds when it asks
+# its two wires together. Each charge is one of four, named 0 to 3. The charge of what is left between A and C is u + v + w
+# (Port.links_compose, for all 64, up to one sign).
+model Compose { case 64 }
+read u = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+read v = [0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3]
+read w = [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]
+read ac = [0, 1, 2, 3, 1, 0, 3, 2, 2, 3, 0, 1, 3, 2, 1, 0, 1, 0, 3, 2, 0, 1, 2, 3, 3, 2, 1, 0, 2, 3, 0, 1, 2, 3, 0, 1, 3, 2, 1, 0, 0, 1, 2, 3, 1, 0, 3, 2, 3, 2, 1, 0, 2, 3, 0, 1, 1, 0, 3, 2, 0, 1, 2, 3]
+# The three charges force the link between A and C, which never met
+prove covers([u, v, w], ac)
+# No two of them do. In particular, until w crosses, A and C can not know their link
+refute covers([u, v], ac)
+refute covers([u, w], ac)
+refute covers([v, w], ac)
+# What B found, alone, says nothing of it: every link between A and C goes with every finding
+refute covers(w, ac)
+# Nor of any one bit of it: whether A and C agree or differ
+read ac_x = [0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1]
+prove force(w, 0, ac_x, "free")
+prove force(w, 1, ac_x, "free")
+prove force(w, 2, ac_x, "free")
+prove force(w, 3, ac_x, "free")

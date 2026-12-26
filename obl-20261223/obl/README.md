@@ -1,8 +1,8 @@
 # The derivation, in .obl
 
-Agent-written, 2026-12-24 to 26. Forty-six programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
+Agent-written, 2026-12-24 to 26. Forty-seven programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
 
-**Result.** 438 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all forty-six: 492 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 438 of 438.
+**Result.** 447 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all forty-seven: 501 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 447 of 447.
 
 **One command checks all of it, from this repo alone:** `python3 -I obl-20261223/obl/check.py`. It builds the compiler too. About two minutes.
 
@@ -54,6 +54,7 @@ Agent-written, 2026-12-24 to 26. Forty-six programs, in the 32-word language, ru
 | `44-TwoSides` | Two sides at once: what each side alone can see, and the shared i | F8, F15, F18, F22 | |
 | `45-Meeting` | The meeting, the link and the sphere, from counting | F15, F18, F21, F22 | |
 | `46-Three` | Three sides, and the three-way number | F15, F21, F22 | |
+| `47-Compose` | Links compose by other | F15, F16, F18 | |
 
 ## What was proved here before, and by whom it should be credited
 
@@ -308,7 +309,14 @@ Until now amounts entered .obl from outside: `port(u, v)` is handed its two numb
 
 **Step 26, the frames.** Its first half is about charges, and is in .obl's own terms: `change` of a charge with itself, and its parity. Six mutually other charges whose swaps cancel can not be (`six_cannot`, in `../checks/Obl.lean`); `stop_checks.py` agrees for 1 to 8 wires. Its second half, for axes mixed from charges with amounts, rests on Hurwitz's theorem. That is still an argument on paper, not in Lean.
 
-**Still not rebuilt from counting:** steps 22 to 24 (a port with many wires, links composing, what a side must keep), the counts of axes for more wires in step 25 (checked by number, `third_axis_checks.py`), the mixed half of step 26, and step 28. And that one i is shared by every site is in `word` as given; nothing here derives it.
+**Steps 22, 23 and 28, rebuilt from counting** (`../checks/Port.lean`, 11 theorems; `../checks/Groups.lean`, 10; `47-Compose`). The acts, as counts: `other` from one wire onto another relabels the joint inputs; a wire that asks Z keeps the part of the batch where it gave its reply; a wire that asks X adds its two parts, or takes their difference; two wires asked together weigh the batch along one of the four linked pairs.
+
+- **Step 22, for any number of wires** (it was counted for 3 to 8). A port is one free answer on every wire. One wire asks Z: the rest are forced to its reply (`ask_Z_ends_port`). One wire asks X: the rest are still a port, or a port with a mark (`ask_X_keeps_port`, `ask_X_other_reply`). One more wire joins by one more `other` (`wire_joins`). With three wires or more, any two agree and hold no link (`two_agree`). A free answer can not be copied: `other` onto a blank wire gives the link p q, so two copies side by side only when the answer is forced (`no_copy`).
+- **Step 23.** A-B linked with charge u and B-C with charge v; B asks its two wires together and finds w: A and C are linked with charge u + v + w, up to one sign, for all 64 cases (`links_compose`). The three force it, and no two of them do (`47-Compose`). Until w crosses, what A and C hold together is even (`no_link_without_the_message`). A free question crosses whole: side 2 holds it turned by u + w (`crosses_whole`), side 1 learns nothing, since each finding has the same weight (`finding_tells_nothing`), and side 2 turns back by the same charge (`carry_back`).
+- **Step 24** is read from steps 20 to 23, as it says itself. With `Keep.lean` it has a law behind it now: keep what `other` can make from your question and from the meetings that can still come.
+- **Step 28, for groups of two and three sides.** A group's number is p + qE. Two groups meet, reply +: one group with number z w (`groups_join`); reply −: z times w turned over, with the second's hands turned over (`groups_join_over`). Both replies have the same weight: every real step is one whole bit (`always_balanced`). Inside a group the meeting question is forced (`forced_inside`). A member that asks itself along w leaves with w, and the rest have Z times w turned over (`member_leaves`); what stayed times what left is Z again, up to size (`number_kept`). The turn of any one member is the turn of the whole (`one_turn`). The order of joining does not matter, though the two meetings share a side (`joining_order`), and three sides joined are one group with number z w v (`three_join`). A side's own question and its own meeting do not commute (`order_is_local`). **For any number of sides the law is checked by number only** (`group_checks.py`, 840 random steps), not proved.
+
+**Still not rebuilt from counting:** the counts of axes for more wires in step 25 (checked by number, `third_axis_checks.py`), the mixed half of step 26 (Hurwitz's theorem, on paper), and step 28 for groups of four sides or more (checked by number). And that one i is shared by every site is in `word` as given; nothing here derives it.
 
 ## Which port next
 
@@ -376,6 +384,6 @@ These have no .obl words. They stay outside until .obl has a reason for them.
 - `checked/` has the receipt and the certificate of each program.
 - The compiler needs a library from obelisk-v8 that is not in the collection. `obelisk-core-stand-in/` is a small one that I wrote in its place: the comparison table and the receipt. Another session (`framework-20261223`) wrote its own, without knowing of this one. The first nineteen programs here give the same claims and the same answers with theirs (one, `7-Pass`, numbers its profiles in another way inside), and all 13,086 of their judgments hold with mine. With it, the compiler gives the same results as the five saved example receipts, the same dictionary receipt byte for byte, and the same certificates byte for byte for examples 01 and 04.
 - `ForceDictionary.lean` and the 19 files under it were built from the collection. `StandardComplexity.lean` needs Mathlib and was not built. Its import line is taken out of the certificates here. None of them uses it.
-- `6-Private` needs `-DmaxRecDepth=100000 -DmaxHeartbeats=4000000`, because it has 16 states. 10 to 46 were run with the same settings.
+- `6-Private` needs `-DmaxRecDepth=100000 -DmaxHeartbeats=4000000`, because it has 16 states. 10 to 47 were run with the same settings.
 - The compiler gives a joint record its numbers in the order its rows first appear, and not as bits. A first form of `18-Repeat` got this wrong, and some of its claims passed without testing anything. It was rewritten. No other program depends on it, except three lines of `3-Order`, where the two orders are the same.
 - No collected file was changed. All building was done in a scratch folder.
