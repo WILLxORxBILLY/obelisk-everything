@@ -1,13 +1,16 @@
 #!/bin/bash
-# Agent-written. launch.sh FOLDER COMPILER [compare]: lay out two private folders and one port. It launches nothing.
+# Agent-written. launch.sh FOLDER COMPILER [compare|three]: lay out two private folders and one port. It launches nothing.
 T=$1; HERE=$(cd "$(dirname "$0")" && pwd); [ -e "$T" ] && { echo "exists: $T"; exit 1; }
-mkdir -p $T/one $T/two $T/port; cp "$2" $T/obl; cp $HERE/me.py $T/me.py
+mkdir -p $T/one $T/two $T/port; [ "$3" = three ] && mkdir -p $T/three $T/port2; cp "$2" $T/obl; cp $HERE/me.py $T/me.py
 ME=. PORT=. OBL=. python3 -I - $T $3 <<'P'
 import sys,importlib.util; sys.dont_write_bytecode=True; T=sys.argv[1]; s=importlib.util.spec_from_file_location('me',T+'/me.py'); m=importlib.util.module_from_spec(s); s.loader.exec_module(m)
 maj=lambda k:int(k.count('1')>=2)
 if 'compare' in sys.argv:
     # they hold how outputs compare, and no output. Together they have 000 001 011 100 101 110. No one has 010 and 111
     hold=(('one',['000 001','011 100','101 110']),('two',['001 011','100 101','000 011 101']))
+elif 'three' in sys.argv:
+    # two is in the middle. No two of them have one single output. All three have the same six
+    hold=(('one',['000 001','011 100']),('two',['100 101','000 011 110']),('three',['101 110','001 011']))
 else: hold=(('one',['000','001','011']),('two',['101','110','010']))
 def line(ks):
     out='p'+ks[0]
@@ -15,4 +18,6 @@ def line(ks):
     return out
 for w,L in hold: open(f'{T}/{w}/memory.obl','w').write(m.birth([(line(ks.split()),sum(map(maj,ks.split()))%2) for ks in L]))
 P
-for w in one two; do printf '#!/bin/bash\nME=%s/%s PORT=%s/port OBL=%s/obl exec python3 -I %s/me.py "$@"\n' $T $w $T $T $T > $T/$w/me; chmod +x $T/$w/me; done
+for w in one two $([ "$3" = three ] && echo three); do
+  P=$T/port; [ "$3" = three ] && { [ $w = two ] && P=a=$T/port,b=$T/port2; [ $w = three ] && P=$T/port2; }
+  printf '#!/bin/bash\nME=%s/%s PORT=%s OBL=%s/obl exec python3 -I %s/me.py "$@"\n' $T $w $P $T $T > $T/$w/me; chmod +x $T/$w/me; done

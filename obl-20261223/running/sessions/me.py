@@ -19,7 +19,7 @@ A QUESTION is made of p000 p001 p010 p011 p100 p101 p110 p111 (the output for th
 other is 1 when the two differ. change is 1 when both are 1. "not a" is other(one, a).
 """
 import json,os,re,subprocess,sys,time
-H=os.environ['ME']; PORT=os.environ['PORT']; EXE=os.environ['OBL']; K=[format(i,'03b') for i in range(8)]; M=H+'/memory.obl'
+H=os.environ['ME']; PORTS=dict(x.split('=') if '=' in x else ('',x) for x in os.environ['PORT'].split(',')); PORT=next(iter(PORTS.values())); AT=next(iter(PORTS)); EXE=os.environ['OBL']; K=[format(i,'03b') for i in range(8)]; M=H+'/memory.obl'
 def birth(sees):
     s='model Possibilities { case 256 }\nread one = ['+','.join('1'*256)+']\n'+''.join(f'read p{k} = ['+','.join(str(m>>i&1) for m in range(256))+']\n' for i,k in enumerate(K))+'read m0 = one\n'
     for q,v in sees: s=narrow(s,q,v,'seen')
@@ -82,7 +82,7 @@ def still(mine,q):
     """../../obl/30-Versions.obl and Stop.enough in ../../checks/Stop.lean: more can come exactly when some version of q can be had"""
     v=force(mine,[q])[0]
     if v!='free': print('settled: your state has it. It is',v); return
-    my=[l.split(' ',1) for l in open(H+'/mine')] if os.path.exists(H+'/mine') else []; my={int(a):json.loads(b) for a,b in my}
+    my=[l.split(' ',1) for l in open(H+'/mine'+AT)] if os.path.exists(H+'/mine'+AT) else []; my={int(a):json.loads(b) for a,b in my}
     pub=birth([]); last_told=0
     for x in puts():
         if x.get('is') in(0,1):
@@ -106,19 +106,28 @@ def still(mine,q):
     if todo: print('not yet. Since you last told something, no one has said "free" to these, or asked them:'); print('\n'.join('  '+v for v in todo[:16])); return
     print('quiet: nothing more on this can come from the one who answered, if it has taken what is at the port, and until it sees something new')
     print('what no port can tell you: if another holds it too, and has not spoken. So the question stays open. There is nothing for you to do on it until something comes')
-def puts(): return [json.load(open(f'{PORT}/{f}')) for f in sorted(os.listdir(PORT),key=lambda f:int(f.split('.')[0])) if f.endswith('.put')]
+def puts():
+    """what is at the port that is meant now"""
+    return [json.load(open(f'{PORT}/{f}')) for f in sorted(os.listdir(PORT),key=lambda f:int(f.split('.')[0])) if f.endswith('.put')]
 def put(x):
     while True:
         n=len(puts())+1
         try: fd=os.open(f'{PORT}/{n}.w',os.O_CREAT|os.O_EXCL|os.O_WRONLY)
         except FileExistsError: time.sleep(.05); continue
-        os.write(fd,json.dumps(dict(number=n,**x)).encode()); os.close(fd); os.link(f'{PORT}/{n}.w',f'{PORT}/{n}.put'); open(H+'/mine','a').write(f'{n} {json.dumps(x)}\n'); print('put, number',n); return
+        os.write(fd,json.dumps(dict(number=n,**x)).encode()); os.close(fd); os.link(f'{PORT}/{n}.w',f'{PORT}/{n}.put'); open(H+'/mine'+AT,'a').write(f'{n} {json.dumps(x)}\n'); print('put, number',AT+str(n)); return
 def show(a):
-    for x in a: print(x['number'],'| question:' if 'ask' in x else '| answer:',x.get('ask') or f"{x['of']} is {x['is']}")
-    if not a: print('nothing')
+    for x in a: print(AT+str(x['number']),'| question:' if 'ask' in x else '| answer:',x.get('ask') or f"{x['of']} is {x['is']}")
+    if not a and not AT: print('nothing')
 def main():
-    a=sys.argv[1:]; op=a[0] if a else ''; t=' '.join(a[1:]); s=open(M).read(); seen=H+'/seen'; old=int(open(seen).read()) if os.path.exists(seen) else 0
-    open(H+'/log','a').write(f'{time.time():.0f} {op} {t}\n')
+    global PORT,AT
+    a=sys.argv[1:]; op=a[0] if a else ''; t=' '.join(a[1:]); s=open(M).read(); said=t
+    if len(PORTS)>1:
+        m=re.fullmatch(r'(.*\S)\s+at\s+(\w+)',t) if op in('shows','ask','tell','free','still') else re.fullmatch(r'(())?([a-z])(\d+)',t) if op=='take' else None
+        if op in('shows','ask','tell','free','still','take'):
+            AT=(m[2] if op!='take' else m[3]) if m else None
+            if AT not in PORTS: sys.exit('say at which port: '+(' or '.join(f'me {op} QUESTION at {p}' if op!='take' else f'me take {p}NUMBER' for p in PORTS)))
+            PORT=PORTS[AT]; t=m[1] if op!='take' else m[4]
+    open(H+'/log','a').write(f'{time.time():.0f} {op} {said}\n')
     if op=='force': print(force(s,[good(t)])[0])
     elif op=='shows': shows(s,good(t))
     elif op=='asking': asking(s,good(t))
@@ -127,9 +136,16 @@ def main():
     elif op=='holds': print('\n'.join(f"{'seen by you' if w=='seen' else 'told at the port'}: {a or b} is {0 if a else 1}" for w,a,b in re.findall(r'^read (seen|told)\d+ = (?:other\(one, (.*)\)|(.*))$',s,re.M)))
     elif op=='note': open(H+'/notes.txt','a').write(t+'\n'); print('noted')
     elif op in('look','wait'):
-        end=time.time()+(60 if op=='wait' else 0)
-        while len(puts())<=old and time.time()<end: time.sleep(.3)
-        p=puts(); show(p if op=='look' else p[old:]); open(seen,'w').write(str(len(p)))
+        end=time.time()+(60 if op=='wait' else 0); f=lambda p:H+'/seen'+p; old={p:int(open(f(p)).read()) if os.path.exists(f(p)) else 0 for p in PORTS}
+        def all_():
+            global PORT,AT
+            out={}
+            for AT,PORT in PORTS.items(): out[AT]=puts()
+            return out
+        while all(len(v)<=old[p] for p,v in all_().items()) and time.time()<end: time.sleep(.3)
+        A=all_()
+        for AT,v in A.items(): show(v if op=='look' else v[old[AT]:]); open(f(AT),'w').write(str(len(v)))
+        if AT and not any(v if op=='look' else v[old[p]:] for p,v in A.items()): print('nothing')
     elif op=='ask': put({'ask':good(t)})
     elif op=='tell':
         v=force(s,[good(t)])[0]
@@ -144,5 +160,5 @@ def main():
         n=narrow(s,good(x['of']),x['is'],'told')
         if force(n,['one'])[0]=='none': sys.exit('refused: nothing would fit both this and what you have')
         open(M+'.new','w').write(n); os.replace(M+'.new',M); print('taken')
-    else: print(__doc__)
+    else: print(__doc__+(f"\nYou hold {len(PORTS)} ports: {' and '.join(PORTS)}. What is put at one is not seen at the other.\nSay which, for ask, tell, free, shows and still: me ask QUESTION at {next(iter(PORTS))}. Numbers begin with the port: me take {next(iter(PORTS))}1\n" if len(PORTS)>1 else ''))
 if __name__=='__main__': main()
