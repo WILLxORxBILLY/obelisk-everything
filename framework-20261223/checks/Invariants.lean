@@ -277,6 +277,37 @@ theorem pair_leaves_its_sum (f : (Fin 2 → M) → M) (h : NoChoice B f)
   · rw [e] at huv; rw [alt] at huv; exact absurd huv (by decide)
   · exact Or.inr hc.symm
 
+/-! ## Earlier steps as cases -/
+/-- Step 22: two turns carry any nonzero item to any other. -/
+theorem case_22 (x y : M) (hx : x ≠ 0) (hy : y ≠ 0) : ∃ l : List M, l.length ≤ 2 ∧ word B l x = y := by
+  obtain ⟨l, hl, h⟩ := carry B symm alt nd (fun _ : Fin 1 => x) (fun _ => y)
+    ⟨fun i j => by rw [alt, alt], fun c => by
+      rcases two_cases (c 0) with k | k <;> simp [k, hx, hy]⟩
+  exact ⟨l, hl, h 0⟩
+/-- Steps 46 and 48: an actor made from the target alone is always silent to it. -/
+theorem case_46 (f : (Fin 1 → M) → M) (h : NoChoice B f) (t : M) : B (f fun _ => t) t = 0 :=
+  no_actor_from_silence B symm alt nd f h _ t fun _ => alt t
+/-- Step 47: an actor made from a record `a` and the target `t` is `a` or `a + t`. -/
+theorem case_47 (f : (Fin 2 → M) → M) (h : NoChoice B f) (a t : M) (hf : B (f ![a, t]) t = 1) :
+    f ![a, t] = a ∨ f ![a, t] = a + t := by
+  obtain ⟨c, hc⟩ := (mem_span_range_iff_exists_fun (ZMod 2)).1 (made_is_a_sum B symm alt nd f h ![a, t])
+  simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at hc
+  rw [← hc] at hf ⊢
+  rcases two_cases (c 0) with k0 | k0 <;> rcases two_cases (c 1) with k1 | k1 <;> rw [k0, k1] at hf ⊢ <;>
+    simp only [zero_smul, one_smul, zero_add, add_zero, map_zero, LinearMap.zero_apply, alt] at hf ⊢
+  · exact absurd hf (by decide)
+  · exact absurd hf (by decide)
+  · exact Or.inl trivial
+  · exact Or.inr trivial
+/-- Step 51: a question about two different nonzero items is read from their one comparison. -/
+theorem case_51 {A : Type*} (Q : (Fin 2 → M) → A) (hQ : ∀ l x, Q (fun i => word B l (x i)) = Q x)
+    (u v u' v' : M) (hu : u ≠ 0) (hv : v ≠ 0) (huv : u + v ≠ 0) (hu' : u' ≠ 0) (hv' : v' ≠ 0)
+    (huv' : u' + v' ≠ 0) (h : B u v = B u' v') : Q ![u, v] = Q ![u', v'] := by
+  refine (question_reads_table B symm alt nd Q).1 hQ _ _ ⟨fun i j => ?_, fun c => ?_⟩
+  · fin_cases i <;> fin_cases j <;> simp [alt, h, symm v u, symm v' u']
+  · rcases two_cases (c 0) with k0 | k0 <;> rcases two_cases (c 1) with k1 | k1 <;>
+      simp [Fin.sum_univ_two, k0, k1, hu, hv, huv, hu', hv', huv']
+
 /-! ## All together, with no order -/
 /-- what all the actors `x j` add to `u` when they act at once: each one other to `u` adds itself -/
 def S {n : ℕ} (x : Fin n → M) : M →ₗ[ZMod 2] M := ∑ j, (B.flip (x j)).smulRight (x j)
@@ -354,3 +385,7 @@ end Invariants
 #print axioms Invariants.together_keeps_iff
 #print axioms Invariants.silent_together
 #print axioms Invariants.crossing_is_the_other_pairs
+#print axioms Invariants.case_22
+#print axioms Invariants.case_46
+#print axioms Invariants.case_47
+#print axioms Invariants.case_51
