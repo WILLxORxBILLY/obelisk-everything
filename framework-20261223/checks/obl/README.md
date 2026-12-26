@@ -21,6 +21,7 @@ Agent-written, 2026-12-23. Each file states one claim from FRAMEWORK.md as `.obl
 | `14a_ties_that_meet.obl`, `14b_three_witnesses.obl` | Step 68 (added Dec 26): two ties that meet at a witness are silent exactly when they use the same meaning there; a joint word of two witnesses never acts, of three it does; a held fact can be divided out | 6 |
 | `15a_two_witnesses_nothing_left.obl`, `15b_three_witnesses_one_left.obl` | Step 70 (added Dec 26): for each of the 6 full sets of facts about two witnesses no word is left over (infeasible); for each of the 45 about three, every word left over acts (forced) | 51 |
 | `16a_closed_is_forced.obl`, `16b_open_is_free.obl` | Step 72 (added Dec 26): let go of one fact from a full set. With two witnesses the act that changes it is forced, apart from the facts that stay (18); with three it is free (45) | 63 |
+| `17a_question_decides.obl`, `17b_leftover_moves_questions.obl` | Step 74 (added Dec 26): for two witnesses, a full set of facts and an open question force which held facts stay and which go (72); for three, an act of the left-over witness leaves every question's comparisons with the held facts alone, and moves some questions (60) | 132 |
 
 ## What I could not write in .obl, and why
 
