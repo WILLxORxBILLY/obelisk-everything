@@ -1,0 +1,18 @@
+# The donut is the four-charge plane.  Agent-written, 2026-12-26.  Eight words: case, read, other, change, covers, force, prove, refute.
+# A donut has two loops, so a closed path on it is a profile (x1,x2) of two bits.  Two paths cross an odd number of times when B(x,y)=1:
+# B is the comparison of built questions (F8), other(change(x1,y2),change(x2,y1)).  Cutting the donut along a, turning once and gluing again
+# sends x to other(x, change(B(a,x),a)): that is the turn (F18).  A sign rule for fermions round the loops is a refinement q of B.
+model Rules { case [c00, c01, c10, c11] }
+read one = [1,1,1,1]
+read r1 = [0,0,1,1]
+read r2 = [0,1,0,1]
+# odd before = odd after, for both turns
+prove force(one,1,other(change(r1,r2),change(other(r1,other(r2,one)),r2)),0)
+prove force(one,1,other(change(r1,r2),change(r1,other(r1,other(r2,one)))),0)
+# the odd rule is fixed by the first turn
+prove force(change(r1,r2),1,other(r1,other(r2,other(one,r1))),0)
+# so is one of the even ones; the other two are swapped, so no single record of one turn fixes them all
+prove force(change(other(one,r2),one),1,other(r1,other(r2,other(one,r1))),1)
+
+# 4. the sign of matter.  One bit per even rule: s3 (both loops flip), s4, s2.  s=1 means it is counted with a minus.
+# INPUT (menu2.py): for 8 fermions a turn swaps rules 3 and 4 WITH a minus, and the other turn swaps 4 and 2 without one.  For 16 fermions there is no minus.
