@@ -2045,6 +2045,52 @@ does not divide m.
 - The open lengths below 150 are not decided.
 - The box results cover integer partners only. A partner with fractions is not excluded by them.
 
+### 16b. Deeper: an exhaustive method, shorter collisions, and the question for every prime
+
+Files: `b16_lattice.py` (method), `b16_scan.py` (scans), outputs `b16_p7_lattice_part1.json`,
+`b16_p11_lattice.json` and their `.out` files, `b16_general_sym.py`.
+
+**The method.** For a fixed symmetric short list A and length m, the counts of B satisfy a few
+linear equations with very large numbers.
+- Lattice reduction (LLL, the Aardal-Hurkens-Lenstra reformulation) rewrites the counts as one
+  particular solution plus small combinations of a reduced basis.
+- The exact solver then works only with small numbers.
+- Two bounds make a "no" exhaustive:
+  - the largest moment bounds every entry of B;
+  - the combination coefficients are bounded exactly from the counts.
+- So INFEASIBLE means: A has no symmetric integer partner of length m.
+- The known p = 7 collision at m = 39 is found in 0.4 s.
+
+**p = 7: a shorter collision in class 6, and exclusions.**
+- New: m = 48 (class 6, down from 62), with A = 7·(-5,-2,-2,0,2,2,5). Also m = 55 (class 6),
+  with A = 7·(-4,-2,-1,0,1,2,4). Both checked exactly. In both, the eighth mean is again the
+  first that differs.
+- Exhaustive, for all 37 symmetric short lists with entries up to 35: no symmetric integer partner
+  at any of the open lengths 23, 24, 26, 27, 30, 31, 32, 33, 34, 37, 38, 40, 44, 45, 47, 51 and 58.
+  This includes 32, the only open length in class 4 below 39.
+- Not decided within the time allowed per case: 41, 52, 54 and 64 (some short lists).
+- Smallest collision now known, by class modulo 7: 78 (class 1), 156 (2), 59 (3), 39 (4), 61 (5),
+  48 (6).
+
+**Every prime: what to expect (my reading of a known theorem, not proved here).**
+- A collision at a length m is a solution of the Hilbert-Kamke problem: m integers whose power sums
+  1..p-1 take given values.
+- Wooley (arXiv:2201.02699, 2022) proves the local-global principle for this problem once the
+  number of unknowns is at least k(k+1), here p(p-1). Past that length, only size and congruence
+  conditions can block a partner.
+- The parity theorem (2a) is the first congruence condition. It blocks all lengths up to 93 at
+  p = 11, and up to 315 at p = 13.
+- So I expect collisions at every prime, and with them a finite forced set. The first collisions
+  should come later as p grows, because the congruence conditions block more lengths.
+- Not checked here: that the targets meet every local condition.
+
+**p = 11: exhaustive scan, running.**
+- Short lists: the 45 symmetric ones with entries up to 44.
+- Lengths: those the parity test leaves open, from 109 up.
+- So far no symmetric integer partner at any length up to 183 (24 lengths, 1,080 cases, all
+  exact).
+- The scan continues to 700. Its file records each length as it finishes.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?

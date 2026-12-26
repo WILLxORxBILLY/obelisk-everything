@@ -65,6 +65,9 @@ then went down to the primitives of the theory. Three files carry the content:
 - **B16 at p = 7** (16): the first collisions, found by looking where the record is blind
   (symmetric pairs). The first is at m = 39. The eighth mean is the least added distinction.
   Every m of 150 or more has a collision, so only finitely many lengths are forced.
+  16b: an exhaustive lattice method; a shorter collision (48, class 6); no symmetric collision at
+  17 open lengths from 23 to 58 (including 32). For every prime, the Hilbert-Kamke principle
+  (Wooley 2022) suggests the same finiteness; p = 11 shows no symmetric collision up to 183.
 - **Not rooted in the primitives** (ROOTS.md):
   - B16, which is number theory on a supplied moment record;
   - B05 probabilities, which use a supplied measure (the measure-free form is section 13);
