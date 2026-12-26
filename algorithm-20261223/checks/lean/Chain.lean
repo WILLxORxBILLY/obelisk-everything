@@ -2126,6 +2126,352 @@ theorem cotransitivity (consistent : ∃ R, Fits obs R) :
     | cons a w ih => exact Joined.app a ih
 end ConflictingChanges
 
+/-! ## 29. The Reversible Capacity Theorem, lower bound (3-studies/exchange-and-witnesses/transport-cost/README.md,
+    "The Reversible Capacity Theorem"), and the Repeated Erasure Theorem. A machine has internal states Q, a readout ρ,
+    one clean preparation per visible state, and one injective map per command. It must give the correct visible result
+    for every word of length at most T from every clean preparation. Then it has at least Σ_y c_T(y) states, with
+    c₀(y) = 1 and c_{t+1}(y) = max(1, max over commands f of Σ_{x : f(x) = y} c_t(x)). -/
+section Capacity
+attribute [local instance] Classical.propDecidable
+/-- a nodup list of elements of lQ is no longer than lQ (pigeonhole). -/
+theorem nodup_length_le {Q : Type} : ∀ (L lQ : List Q), L.Nodup → (∀ q ∈ L, q ∈ lQ) → L.length ≤ lQ.length
+  | [], _, _, _ => Nat.zero_le _
+  | a :: L, lQ, hn, hs => by
+    rw [List.nodup_cons] at hn
+    have ha : a ∈ lQ := hs a (List.mem_cons_self a L)
+    have hsub : ∀ q ∈ L, q ∈ lQ.erase a := fun q hq => by
+      have hne : q ≠ a := fun e => hn.1 (e ▸ hq)
+      exact (List.mem_erase_of_ne hne).mpr (hs q (List.mem_cons_of_mem a hq))
+    have := nodup_length_le L (lQ.erase a) hn.2 hsub
+    rw [List.length_erase_of_mem ha] at this
+    have hpos : 0 < lQ.length := List.length_pos_of_mem ha
+    simp only [List.length_cons]; omega
+theorem nodup_append_of {Q : Type} : ∀ (l1 l2 : List Q), l1.Nodup → l2.Nodup → (∀ q ∈ l1, q ∉ l2) → (l1 ++ l2).Nodup
+  | [], _, _, h2, _ => h2
+  | a :: l1, l2, h1, h2, hd => by
+    rw [List.nodup_cons] at h1
+    show (a :: (l1 ++ l2)).Nodup
+    rw [List.nodup_cons]
+    refine ⟨fun h => ?_, nodup_append_of l1 l2 h1.2 h2 (fun q hq => hd q (List.mem_cons_of_mem a hq))⟩
+    rcases List.mem_append.mp h with h | h
+    · exact h1.1 h
+    · exact hd a (List.mem_cons_self a l1) h
+def catMap {I Q : Type} (g : I → List Q) : List I → List Q
+  | [] => []
+  | x :: l => g x ++ catMap g l
+theorem mem_catMap {I Q : Type} (g : I → List Q) (q : Q) : ∀ l : List I, q ∈ catMap g l ↔ ∃ x ∈ l, q ∈ g x
+  | [] => by simp [catMap]
+  | x :: l => by
+    simp only [catMap, List.mem_append, mem_catMap g q l, List.mem_cons]
+    constructor
+    · rintro (h | ⟨y, hy, hq⟩); exact ⟨x, Or.inl rfl, h⟩; exact ⟨y, Or.inr hy, hq⟩
+    · rintro ⟨y, rfl | hy, hq⟩; exact Or.inl hq; exact Or.inr ⟨y, hy, hq⟩
+theorem length_catMap {I Q : Type} (g : I → List Q) : ∀ l : List I, (catMap g l).length = (l.map (fun x => (g x).length)).sum
+  | [] => rfl
+  | x :: l => by simp only [catMap, List.length_append, length_catMap g l, List.map, List.sum_cons]
+theorem nodup_catMap {I Q : Type} (g : I → List Q) : ∀ l : List I, l.Nodup → (∀ x ∈ l, (g x).Nodup) →
+    (∀ x ∈ l, ∀ y ∈ l, x ≠ y → ∀ q ∈ g x, q ∉ g y) → (catMap g l).Nodup
+  | [], _, _, _ => List.nodup_nil
+  | x :: l, hn, hg, hd => by
+    rw [List.nodup_cons] at hn
+    simp only [catMap]
+    refine nodup_append_of _ _ (hg x (List.mem_cons_self x l)) (nodup_catMap g l hn.2 (fun y hy => hg y (List.mem_cons_of_mem x hy))
+      (fun a ha b hb hab => hd a (List.mem_cons_of_mem x ha) b (List.mem_cons_of_mem x hb) hab)) ?_
+    intro q hq hq'
+    obtain ⟨y, hy, hqy⟩ := (mem_catMap g q l).mp hq'
+    have hxy : x ≠ y := fun e => hn.1 (e ▸ hy)
+    exact hd x (List.mem_cons_self x l) y (List.mem_cons_of_mem x hy) hxy q hq hqy
+theorem sum_le_sum {I : Type} (a b : I → Nat) (h : ∀ x, a x ≤ b x) : ∀ l : List I, (l.map a).sum ≤ (l.map b).sum
+  | [] => Nat.le_refl _
+  | x :: l => by simp only [List.map, List.sum_cons]; exact Nat.add_le_add (h x) (sum_le_sum a b h l)
+variable {X A Q : Type} (lX : List X) (lA : List A) (f : A → X → X)
+/-- Σ over the predecessors of y under command a of the counts c. -/
+noncomputable def predSum (c : X → Nat) (a : A) (y : X) : Nat := ((lX.filter (fun x => decide (f a x = y))).map c).sum
+noncomputable def cap : Nat → X → Nat
+  | 0, _ => 1
+  | t + 1, y => max 1 (lA.foldr (fun a m => max (predSum lX f (cap t) a y) m) 0)
+variable (ρ : Q → X) (prep : X → Q) (π : A → Q → Q)
+def runQ (w : List A) (q : Q) : Q := w.foldl (fun q a => π a q) q
+def runX (w : List A) (x : X) : X := w.foldl (fun x a => f a x) x
+def Reach (t : Nat) (q : Q) : Prop := ∃ (w : List A) (x : X), w.length ≤ t ∧ runQ π w (prep x) = q
+theorem reach_mono (t : Nat) (q : Q) (h : Reach prep π t q) : Reach prep π (t + 1) q :=
+  let ⟨w, x, hw, hq⟩ := h; ⟨w, x, Nat.le_succ_of_le hw, hq⟩
+theorem reach_step (T t : Nat) (ht : t < T)
+    (correct : ∀ (w : List A) (x : X), w.length ≤ T → ρ (runQ π w (prep x)) = runX f w x)
+    (q : Q) (hq : Reach prep π t q) (a : A) :
+    Reach prep π (t + 1) (π a q) ∧ ρ (π a q) = f a (ρ q) := by
+  obtain ⟨w, x, hw, rfl⟩ := hq
+  have e1 : runQ π (w ++ [a]) (prep x) = π a (runQ π w (prep x)) := by unfold runQ; rw [List.foldl_append]; rfl
+  refine ⟨⟨w ++ [a], x, by simp; omega, e1⟩, ?_⟩
+  rw [← e1, correct (w ++ [a]) x (by simp; omega), correct w x (by omega)]
+  unfold runX; rw [List.foldl_append]; rfl
+theorem nodup_single {Q : Type} (q : Q) : [q].Nodup := List.nodup_cons.mpr ⟨List.not_mem_nil q, List.nodup_nil⟩
+theorem nodup_map_inj {Q : Type} (g : Q → Q) (hg : ∀ q q', g q = g q' → q = q') : ∀ l : List Q, l.Nodup → (l.map g).Nodup
+  | [], _ => List.nodup_nil
+  | a :: l, h => by
+    rw [List.nodup_cons] at h
+    show (g a :: l.map g).Nodup
+    rw [List.nodup_cons]
+    refine ⟨fun hm => ?_, nodup_map_inj g hg l h.2⟩
+    obtain ⟨b, hb, e⟩ := List.mem_map.mp hm
+    exact h.1 (hg b a e ▸ hb)
+theorem max_candidates (G : A → Nat) (P : List Q → Prop) (hbase : ∃ L, P L ∧ 1 ≤ L.length)
+    (hA : ∀ a, ∃ L, P L ∧ G a ≤ L.length) :
+    ∀ l : List A, ∃ L, P L ∧ max 1 (l.foldr (fun a m => max (G a) m) 0) ≤ L.length
+  | [] => by obtain ⟨L, hL, h1⟩ := hbase; exact ⟨L, hL, by simpa using h1⟩
+  | a :: l => by
+    obtain ⟨L1, hL1, h1⟩ := max_candidates G P hbase hA l
+    obtain ⟨L2, hL2, h2⟩ := hA a
+    simp only [List.foldr]
+    by_cases hc : L2.length ≤ L1.length
+    · exact ⟨L1, hL1, by omega⟩
+    · exact ⟨L2, hL2, by omega⟩
+theorem capacity_lists (hX : lX.Nodup) (T : Nat) (hπ : ∀ a q q', π a q = π a q' → q = q') (hprep : ∀ x, ρ (prep x) = x)
+    (correct : ∀ (w : List A) (x : X), w.length ≤ T → ρ (runQ π w (prep x)) = runX f w x) :
+    ∀ t, t ≤ T → ∀ y, ∃ L : List Q, L.Nodup ∧ (∀ q ∈ L, Reach prep π t q ∧ ρ q = y) ∧ cap lX lA f t y ≤ L.length := by
+  intro t
+  induction t with
+  | zero =>
+    intro _ y
+    refine ⟨[prep y], nodup_single _, fun q hq => ?_, by simp [cap]⟩
+    rw [List.mem_singleton] at hq; subst hq
+    exact ⟨⟨[], y, Nat.le_refl _, rfl⟩, hprep y⟩
+  | succ t ih =>
+    intro ht y
+    have good : ∀ x, ∃ L : List Q, L.Nodup ∧ (∀ q ∈ L, Reach prep π t q ∧ ρ q = x) ∧ cap lX lA f t x ≤ L.length :=
+      ih (by omega)
+    let pick : X → List Q := fun x => Classical.choose (good x)
+    have hpick : ∀ x, (pick x).Nodup ∧ (∀ q ∈ pick x, Reach prep π t q ∧ ρ q = x) ∧ cap lX lA f t x ≤ (pick x).length :=
+      fun x => Classical.choose_spec (good x)
+    let P : List Q → Prop := fun L => L.Nodup ∧ ∀ q ∈ L, Reach prep π (t + 1) q ∧ ρ q = y
+    have key : ∃ L, P L ∧ max 1 (lA.foldr (fun a m => max (predSum lX f (cap lX lA f t) a y) m) 0) ≤ L.length := by
+      apply max_candidates (predSum lX f (cap lX lA f t) · y) P
+      · refine ⟨[prep y], ⟨nodup_single _, fun q hq => ?_⟩, by simp⟩
+        rw [List.mem_singleton] at hq; subst hq
+        exact ⟨⟨[], y, Nat.zero_le _, rfl⟩, hprep y⟩
+      · intro a
+        let src := lX.filter (fun x => decide (f a x = y))
+        have hsrc : src.Nodup := hX.sublist (List.filter_sublist lX)
+        refine ⟨(catMap pick src).map (π a), ⟨?_, fun q hq => ?_⟩, ?_⟩
+        · apply nodup_map_inj (π a) (hπ a)
+          apply nodup_catMap pick src hsrc (fun x _ => (hpick x).1)
+          intro x _ x' _ hne q hq hq'
+          exact hne (((hpick x).2.1 q hq).2.symm.trans ((hpick x').2.1 q hq').2)
+        · obtain ⟨q0, hq0, rfl⟩ := List.mem_map.mp hq
+          obtain ⟨x, hx, hq0x⟩ := (mem_catMap pick q0 src).mp hq0
+          have hfx : f a x = y := by simpa using (List.mem_filter.mp hx).2
+          obtain ⟨hr, hρ⟩ := (hpick x).2.1 q0 hq0x
+          have st := reach_step f ρ prep π T t (by omega) correct q0 hr a
+          exact ⟨st.1, by rw [st.2, hρ, hfx]⟩
+        · rw [List.length_map, length_catMap]
+          exact sum_le_sum _ _ (fun x => (hpick x).2.2) src
+    obtain ⟨L, hP, hlen⟩ := key
+    exact ⟨L, hP.1, hP.2, by simp only [cap]; exact hlen⟩
+/-- The lower bound: any machine correct for every word of length at most T has at least Σ_y c_T(y) states. -/
+theorem capacity_lower_bound (hX : lX.Nodup) (lQ : List Q) (hQ : ∀ q, q ∈ lQ) (T : Nat)
+    (hπ : ∀ a q q', π a q = π a q' → q = q') (hprep : ∀ x, ρ (prep x) = x)
+    (correct : ∀ (w : List A) (x : X), w.length ≤ T → ρ (runQ π w (prep x)) = runX f w x) :
+    (lX.map (cap lX lA f T)).sum ≤ lQ.length := by
+  have good := capacity_lists lX lA f ρ prep π hX T hπ hprep correct T (Nat.le_refl T)
+  let pick : X → List Q := fun y => Classical.choose (good y)
+  have hpick := fun y => Classical.choose_spec (good y)
+  have hn : (catMap pick lX).Nodup := nodup_catMap pick lX hX (fun y _ => (hpick y).1)
+    (fun y _ y' _ hne q hq hq' => hne (((hpick y).2.1 q hq).2.symm.trans ((hpick y').2.1 q hq').2))
+  have hlen := nodup_length_le (catMap pick lX) lQ hn (fun q _ => hQ q)
+  rw [length_catMap] at hlen
+  exact Nat.le_trans (sum_le_sum _ _ (fun y => (hpick y).2.2) lX) hlen
+theorem cap_pos : ∀ t (y : X), 1 ≤ cap lX lA f t y
+  | 0, _ => Nat.le_refl 1
+  | t + 1, y => by simp only [cap]; exact Nat.le_max_left _ _
+theorem sum_filter_ite {I : Type} (p : I → Bool) (c : I → Nat) : ∀ l : List I,
+    ((l.filter p).map c).sum = (l.map (fun x => if p x = true then c x else 0)).sum
+  | [] => rfl
+  | x :: l => by
+    cases hp : p x
+    · rw [List.filter_cons_of_neg (by simp [hp])]; simp only [List.map, List.sum_cons, hp, sum_filter_ite p c l]; simp
+    · rw [List.filter_cons_of_pos hp]; simp only [List.map, List.sum_cons, hp, sum_filter_ite p c l]; simp
+theorem sum_map_zero {I : Type} (F : I → Nat) : ∀ l : List I, (∀ y ∈ l, F y = 0) → (l.map F).sum = 0
+  | [], _ => rfl
+  | a :: l, h => by
+    simp only [List.map, List.sum_cons, h a (List.mem_cons_self a l),
+      sum_map_zero F l (fun y hy => h y (List.mem_cons_of_mem a hy))]
+theorem sum_add_map {I : Type} (g h : I → Nat) : ∀ l : List I, (l.map (fun y => g y + h y)).sum = (l.map g).sum + (l.map h).sum
+  | [] => rfl
+  | a :: l => by simp only [List.map, List.sum_cons, sum_add_map g h l]; omega
+theorem sum_const_one {I : Type} : ∀ l : List I, (l.map (fun _ => 1)).sum = l.length
+  | [] => rfl
+  | a :: l => by simp only [List.map, List.sum_cons, List.length_cons, sum_const_one l]; omega
+theorem sum_ite_one {I : Type} (p : I → Bool) : ∀ l : List I, (l.map (fun y => if p y = true then 1 else 0)).sum = (l.filter p).length
+  | [] => rfl
+  | a :: l => by
+    cases hp : p a
+    · rw [List.filter_cons_of_neg (by simp [hp])]; simp only [List.map, List.sum_cons, hp]; rw [sum_ite_one p l]; simp
+    · rw [List.filter_cons_of_pos hp]; simp only [List.map, List.sum_cons, List.length_cons, hp]; rw [sum_ite_one p l]; simp; omega
+theorem le_sum_of_mem' {I : Type} (c : I → Nat) (x : I) : ∀ l : List I, x ∈ l → c x ≤ (l.map c).sum
+  | [], h => absurd h (List.not_mem_nil x)
+  | a :: l, h => by
+    simp only [List.map, List.sum_cons]
+    cases List.mem_cons.mp h with
+    | inl e => subst e; omega
+    | inr e => have := le_sum_of_mem' c x l e; omega
+theorem sum_swap {I J : Type} (F : I → J → Nat) : ∀ (L1 : List I) (L2 : List J),
+    (L1.map (fun y => (L2.map (fun x => F y x)).sum)).sum = (L2.map (fun x => (L1.map (fun y => F y x)).sum)).sum
+  | [], L2 => by
+    simp only [List.map, List.sum_nil]
+    exact (sum_map_zero (fun _ => 0) L2 (fun _ _ => rfl)).symm
+  | a :: L1, L2 => by
+    simp only [List.map, List.sum_cons]
+    rw [sum_swap F L1 L2, ← sum_add_map]
+theorem sum_point {I : Type} (k : Nat) (v : I) : ∀ l : List I, l.Nodup → v ∈ l →
+    (l.map (fun y => if v = y then k else 0)).sum = k
+  | [], _, h => absurd h (List.not_mem_nil v)
+  | a :: l, hn, h => by
+    rw [List.nodup_cons] at hn
+    simp only [List.map, List.sum_cons]
+    by_cases hva : v = a
+    · subst hva
+      rw [if_pos rfl, sum_map_zero _ l (fun y hy => if_neg (fun (e : v = y) => hn.1 (e ▸ hy)))]
+      exact Nat.add_zero k
+    · have hl : v ∈ l := by
+        cases List.mem_cons.mp h with
+        | inl e => exact absurd e hva
+        | inr e => exact e
+      rw [if_neg hva, sum_point k v l hn.2 hl, Nat.zero_add]
+/-- Regrouping by image: Σ_y Σ_{x : g x = y} c x = Σ_x c x, when every image lies in the list. -/
+theorem regroup (g : X → X) (c : X → Nat) (hX : lX.Nodup) (hcov : ∀ x, g x ∈ lX) :
+    (lX.map (fun y => ((lX.filter (fun x => decide (g x = y))).map c).sum)).sum = (lX.map c).sum := by
+  have e1 : (fun y => ((lX.filter (fun x => decide (g x = y))).map c).sum) =
+      (fun y => (lX.map (fun x => if g x = y then c x else 0)).sum) := by
+    funext y; rw [sum_filter_ite]; congr 1; apply List.map_congr_left; intro x _; simp
+  rw [e1, sum_swap (fun y x => if g x = y then c x else 0)]
+  congr 1
+  apply List.map_congr_left
+  intro x _
+  exact sum_point (c x) (g x) lX hX (hcov x)
+/-- The Repeated Erasure Theorem: for a single command a, the counts sum to n + r·t, where r is the number of labels
+    outside the image of a. -/
+theorem repeated_erasure (a : A) (hX : lX.Nodup) (hcov : ∀ x, x ∈ lX) : ∀ t,
+    (lX.map (cap lX [a] f t)).sum = lX.length + (lX.filter (fun y => decide (¬ ∃ x, f a x = y))).length * t := by
+  intro t
+  induction t with
+  | zero =>
+    simp only [Nat.mul_zero, Nat.add_zero]
+    exact sum_const_one lX
+  | succ t ih =>
+    have step : ∀ y, cap lX [a] f (t + 1) y =
+        predSum lX f (cap lX [a] f t) a y + (if decide (¬ ∃ x, f a x = y) = true then 1 else 0) := by
+      intro y
+      simp only [cap, List.foldr]
+      by_cases hy : ∃ x, f a x = y
+      · obtain ⟨x, hx⟩ := hy
+        have hpos : 1 ≤ predSum lX f (cap lX [a] f t) a y := by
+          unfold predSum
+          have hmem : x ∈ lX.filter (fun x => decide (f a x = y)) := List.mem_filter.mpr ⟨hcov x, by simp [hx]⟩
+          have := cap_pos lX [a] f t x
+          have hle : cap lX [a] f t x ≤ ((lX.filter (fun x => decide (f a x = y))).map (cap lX [a] f t)).sum :=
+            le_sum_of_mem' _ x _ hmem
+          omega
+        simp [show ∃ x, f a x = y from ⟨x, hx⟩]; omega
+      · have hz : predSum lX f (cap lX [a] f t) a y = 0 := by
+          unfold predSum
+          have : lX.filter (fun x => decide (f a x = y)) = [] := List.filter_eq_nil_iff.mpr (fun x _ => by simp; exact fun h => hy ⟨x, h⟩)
+          rw [this]; rfl
+        simp [hz, hy]
+    have sum_split : (lX.map (cap lX [a] f (t + 1))).sum =
+        (lX.map (fun y => predSum lX f (cap lX [a] f t) a y)).sum +
+        (lX.map (fun y => if decide (¬ ∃ x, f a x = y) = true then 1 else 0)).sum := by
+      rw [show cap lX [a] f (t + 1) = fun y => _ from funext step]
+      exact sum_add_map _ _ lX
+    have hr : (lX.map (fun y => if decide (¬ ∃ x, f a x = y) = true then 1 else 0)).sum =
+        (lX.filter (fun y => decide (¬ ∃ x, f a x = y))).length := by
+      exact sum_ite_one _ lX
+    rw [sum_split, hr]
+    unfold predSum
+    rw [regroup lX (f a) (cap lX [a] f t) hX (fun x => hcov (f a x)), ih, Nat.mul_succ]
+    omega
+theorem foldr_max_ge (G : A → Nat) (a : A) : ∀ l : List A, a ∈ l → G a ≤ l.foldr (fun b m => max (G b) m) 0
+  | [], h => absurd h (List.not_mem_nil a)
+  | b :: l, h => by
+    simp only [List.foldr]
+    cases List.mem_cons.mp h with
+    | inl e => subst e; exact Nat.le_max_left _ _
+    | inr e => exact Nat.le_trans (foldr_max_ge G a l e) (Nat.le_max_right _ _)
+/-- A larger menu never needs fewer states: the one-command counts are below the menu's counts. -/
+theorem cap_mono_menu (a : A) (ha : a ∈ lA) : ∀ t (y : X), cap lX [a] f t y ≤ cap lX lA f t y
+  | 0, _ => Nat.le_refl 1
+  | t + 1, y => by
+    simp only [cap, List.foldr]
+    have h1 : predSum lX f (cap lX [a] f t) a y ≤ predSum lX f (cap lX lA f t) a y :=
+      sum_le_sum _ _ (fun x => cap_mono_menu a ha t x) _
+    have h2 := foldr_max_ge (fun b => predSum lX f (cap lX lA f t) b y) a lA ha
+    simp only at h2
+    have : max (predSum lX f (cap lX [a] f t) a y) 0 ≤ lA.foldr (fun b m => max (predSum lX f (cap lX lA f t) b y) m) 0 := by
+      rw [Nat.max_le]; exact ⟨Nat.le_trans h1 h2, Nat.zero_le _⟩
+    omega
+theorem two_le_length {Q : Type} (L : List Q) (x1 x2 : Q) (h1 : x1 ∈ L) (h2 : x2 ∈ L) (hne : x1 ≠ x2) :
+    2 ≤ L.length := by
+  have hm : x2 ∈ L.erase x1 := (List.mem_erase_of_ne (Ne.symm hne)).mpr h2
+  have := List.length_pos_of_mem hm
+  rw [List.length_erase_of_mem h1] at this
+  omega
+theorem sum_le_sum_mem {I : Type} (a b : I → Nat) : ∀ l : List I, (∀ y ∈ l, a y ≤ b y) → (l.map a).sum ≤ (l.map b).sum
+  | [], _ => Nat.le_refl _
+  | x :: l, h => by
+    simp only [List.map, List.sum_cons]
+    exact Nat.add_le_add (h x (List.mem_cons_self x l)) (sum_le_sum_mem a b l (fun y hy => h y (List.mem_cons_of_mem x hy)))
+theorem sum_ge_succ {I : Type} (F : I → Nat) (ys : I) : ∀ l : List I, (∀ y ∈ l, 1 ≤ F y) → ys ∈ l → 2 ≤ F ys →
+    (l.map (fun _ => 1)).sum + 1 ≤ (l.map F).sum
+  | [], _, h, _ => absurd h (List.not_mem_nil ys)
+  | a :: l, hall, h, h2 => by
+    simp only [List.map, List.sum_cons]
+    have hl : ∀ y ∈ l, 1 ≤ F y := fun y hy => hall y (List.mem_cons_of_mem a hy)
+    have ha := hall a (List.mem_cons_self a l)
+    cases List.mem_cons.mp h with
+    | inl e =>
+      subst e
+      have := sum_le_sum_mem (fun _ => 1) F l hl
+      omega
+    | inr e =>
+      have := sum_ge_succ F ys l hl e h2
+      omega
+/-- A command that is not injective on the listed states misses some label (pigeonhole, by regrouping). -/
+theorem noninjective_misses (g : X → X) (hX : lX.Nodup) (hcov : ∀ x, x ∈ lX) (x1 x2 : X) (hne : x1 ≠ x2)
+    (heq : g x1 = g x2) : ∃ y, ¬ ∃ x, g x = y := by
+  apply Classical.byContradiction
+  intro hno
+  have surj : ∀ y, ∃ x, g x = y := fun y => Classical.byContradiction fun h => hno ⟨y, h⟩
+  let F : X → Nat := fun y => ((lX.filter (fun x => decide (g x = y))).map (fun _ => 1)).sum
+  have hsum : (lX.map F).sum = (lX.map (fun _ => 1)).sum := regroup lX g (fun _ => 1) hX (fun x => hcov (g x))
+  have hF : ∀ y, F y = (lX.filter (fun x => decide (g x = y))).length := fun y => sum_const_one _
+  have h1 : ∀ y ∈ lX, 1 ≤ F y := fun y _ => by
+    obtain ⟨x, hx⟩ := surj y
+    rw [hF]; exact List.length_pos_of_mem (List.mem_filter.mpr ⟨hcov x, by simp [hx]⟩)
+  have h2 : 2 ≤ F (g x1) := by
+    rw [hF]
+    exact two_le_length _ x1 x2
+      (List.mem_filter.mpr ⟨hcov x1, by simp⟩) (List.mem_filter.mpr ⟨hcov x2, by simp [heq]⟩) hne
+  have := sum_ge_succ F (g x1) lX h1 (hcov _) h2
+  omega
+/-- The Repeated Erasure corollary (transport-cost/README.md): "No fixed finite internally reversible machine reproduces
+    a noninjective visible command forever from every clean start." This holds for any menu containing that command. -/
+theorem no_finite_machine_forever (hX : lX.Nodup) (hcov : ∀ x, x ∈ lX) (a : A) (ha : a ∈ lA) (x1 x2 : X)
+    (hne : x1 ≠ x2) (heq : f a x1 = f a x2) (lQ : List Q) (hQ : ∀ q, q ∈ lQ)
+    (hπ : ∀ b q q', π b q = π b q' → q = q') (hprep : ∀ x, ρ (prep x) = x) :
+    ¬ ∀ T (w : List A) (x : X), w.length ≤ T → ρ (runQ π w (prep x)) = runX f w x := by
+  intro hall
+  let T := lQ.length
+  have lower := capacity_lower_bound lX lA f ρ prep π hX lQ hQ T hπ hprep (hall T)
+  have mono : (lX.map (cap lX [a] f T)).sum ≤ (lX.map (cap lX lA f T)).sum :=
+    sum_le_sum _ _ (fun y => cap_mono_menu lX lA f a ha T y) lX
+  rw [repeated_erasure lX f a hX hcov T] at mono
+  obtain ⟨y0, hy0⟩ := noninjective_misses lX (f a) hX hcov x1 x2 hne heq
+  have hr : 1 ≤ (lX.filter (fun y => decide (¬ ∃ x, f a x = y))).length :=
+    List.length_pos_of_mem (List.mem_filter.mpr ⟨hcov y0, by simp only [decide_eq_true_eq]; exact hy0⟩)
+  have hrT : T ≤ (lX.filter (fun y => decide (¬ ∃ x, f a x = y))).length * T := Nat.le_mul_of_pos_left T hr
+  have hn : 1 ≤ lX.length := List.length_pos_of_mem (hcov x1)
+  omega
+end Capacity
+
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -2161,6 +2507,14 @@ end ObeliskChain
 #print axioms ObeliskChain.coupled_margin
 #print axioms ObeliskChain.conflicting_changes
 #print axioms ObeliskChain.cotransitivity
+#print axioms ObeliskChain.nodup_length_le
+#print axioms ObeliskChain.capacity_lists
+#print axioms ObeliskChain.capacity_lower_bound
+#print axioms ObeliskChain.regroup
+#print axioms ObeliskChain.repeated_erasure
+#print axioms ObeliskChain.cap_mono_menu
+#print axioms ObeliskChain.noninjective_misses
+#print axioms ObeliskChain.no_finite_machine_forever
 #print axioms ObeliskChain.Comparison.compose_gates
 #print axioms ObeliskChain.Comparison.gates_commute_iff
 #print axioms ObeliskChain.Comparison.witness_exists
