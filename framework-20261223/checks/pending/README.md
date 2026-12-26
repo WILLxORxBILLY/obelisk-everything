@@ -16,3 +16,15 @@ The proofs hold, but the headline does not. **The lift does not replace P1 and P
 - What stands, as the session gives it: on one pair, with signed items, traces as items, and a count per ordered pair that does not read what else is present, "the lift holds and the signed total never changes" is equivalent to "for one n, every positive comparison leaves n traces and every silent one none". That is a characterization of the firing rule. P1 and P2 stay Billy's choices.
 - `Whole.lean` stands (the total is kept exactly when silence leaves nothing and actor and target are alike, under the conditions it states).
 - The comments "One law, two choices gone" and the header lines of `OneLaw.lean` and `Lift.lean` overstate the result. The files are kept exactly as sent, so their hashes still match; read this note in their place.
+
+## Motion (Dec 26, audited)
+
+`Motion.lean` came from the same session after a second audit (the auditor's `AUDIT2.md` and three Lean files are not here yet). It matches its sha256 and compiles here (exit 0, no `sorry`). It is kept as sent; four of its comments claim too much: "drives" means only that the total and the last news fix the next news; "the clock" should read *rhythm*, since the project has no clock here; theorem 4 proves only that S² is negative when S is not nothing; and "Obelisk's own start" is not settled (the start is listed as open in the session's working files).
+
+**What the audit lets stand (bookkeeping, no physics by itself):** take any finite list of signed words where other words anticommute and silent words commute. Perform every positive pair once ever, in both orders, and let the target keep the trace. Then the signed total S never changes, and what is new in any part is half the commutator of S with what was new the round before. On one pair with all meanings squaring to −1, every part that moves turns by a right angle each round and never stops.
+
+**Premises it needs:** each pair performed once ever (if every pair repeats each round, the turn is 54.74 degrees, not 90); and the target keeps the trace. No source found says the target keeps it; a trace with two parents gives no motion at all. The core already has the mechanism with the motion assumed (`2-core-and-proofs/20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/Games/Commutator.lean`, lines 52–54).
+
+**Withdrawn:** that the ledger's "generator with a time" splits (it does not: the generator is the signed start, and the time law is in the weights), and that this is the usual quantum evolution (only when all meanings square to −1).
+
+**One gain from the auditor, not yet checked here:** if all words have the same square s and the trace of two other words is a word, then s = (PQ)(PQ) = −s·s, so s = −1, for any number of pairs. So treating all words alike gives "every word squares to −1".
