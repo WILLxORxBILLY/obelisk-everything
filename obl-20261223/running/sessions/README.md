@@ -218,3 +218,11 @@ All are right, all hold 3 bits at the end, and each holds three outputs: the mos
 - **No take was refused by the limit**, again.
 
 **What this shows.** In a row, "I do not have it" helps only if it is said after passing the question on. With that one rule, the same three, with the same facts and the same limit, went from no question settled to every one. **What it does not show.** One run of each. Sessions of one model, kept apart by being told to. Some of the difference may be chance.
+
+## Run 8: a ring. The prediction, written before launch (Dec 26)
+
+Three sessions, three ports, in a ring: one and two share a port, two and three share one, three and one share one. Each holds two ports and calls them a and b. The same facts as runs 4, 6 and 7, so no one and no two have an output, and all three have six. The same limit of 3 bits, the same words as the middle one in run 7, and the same `me.py`, with "free only after passing it on".
+
+**Prediction, from `../../checks/Ring.lean`.** In a row the two ends hold one port each, so they may say "free" first, and the chain of frees can end. In a ring everyone holds two ports. So every "free" needs an earlier "free", and no "free" can ever be put to a question that no one can answer (`Ring.no_first_free`). A dry run through `me.py` showed this for p010. Answers are not held back by the rule: only "free" is.
+
+So in the ring: questions that someone can answer should be settled. For 010 and 111, which no one has, no "free" will ever come, and so `still` will never say quiet. Each will have to end by its own judgment, as in runs 1 to 5. That is `32-Unheard` again: that it is over can not be known from inside. In a ring not even "nothing more through here" can be known.
