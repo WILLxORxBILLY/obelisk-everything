@@ -1188,6 +1188,29 @@ theorem transfer_witness [DecidableEq I] (hnd : l.Nodup) (col : I → I → Bool
     have := fredholm_exclusive l h hs (fun c hc => by
       obtain ⟨w, hw, rfl⟩ := List.mem_map.mp hc; exact hp w hw)
     rw [pair, hh] at this; exact absurd this (by decide)
+/-- The dictionary's `cancel` word (DICTIONARY.md row 23: even-weight subsets on which every record column cancels;
+    "|S|=2 collisions, |S|=4 χ"), as the complete obstruction to XOR-only derivation: a target is an XOR of record
+    columns, plus optionally the constant 1, exactly when it sums to 0 on every even set S that cancels all columns. -/
+theorem cancel_complete [DecidableEq I] (hnd : l.Nodup) (cs : List (I → Bool)) (q : I → Bool) :
+    InSpan l ((fun _ => true) :: cs) q ↔
+    ∀ h : I → Bool, dot l h (fun _ => true) = false → (∀ c ∈ cs, dot l h c = false) → dot l h q = false := by
+  constructor
+  · intro hs h heven hcan
+    exact fredholm_exclusive l h hs (fun c hc => by
+      rcases List.mem_cons.mp hc with rfl | h2; exact heven; exact hcan c h2)
+  · intro hall
+    rcases fredholm l hnd ((fun _ => true) :: cs) q with hs | ⟨h, hp, hq⟩
+    · exact hs
+    · have := hall h (hp _ (List.mem_cons_self _ _)) (fun c hc => hp c (List.mem_cons_of_mem _ hc))
+      rw [hq] at this; exact absurd this (by decide)
+/-- A cancelling set of size two is exactly an ordinary collision: two cases with equal records. -/
+theorem cancel_pair [DecidableEq I] (hnd : l.Nodup) (cs : List (I → Bool)) (i j : I) (hi : i ∈ l) (hj : j ∈ l) :
+    (∀ c ∈ cs, dot l (fun x => xor (decide (x = i)) (decide (x = j))) c = false) ↔ ∀ c ∈ cs, c i = c j := by
+  have e : ∀ c : I → Bool, dot l (fun x => xor (decide (x = i)) (decide (x = j))) c = xor (c i) (c j) := by
+    intro c; rw [dot_xor_left, dot_indicator l hnd i hi, dot_indicator l hnd j hj]
+  constructor
+  · intro h c hc; have := h c hc; rw [e] at this; revert this; cases c i <;> cases c j <;> simp
+  · intro h c hc; rw [e, h c hc]; cases c j <;> rfl
 end Fredholm
 
 end ObeliskChain
@@ -1246,3 +1269,5 @@ end ObeliskChain
 #print axioms ObeliskChain.fredholm_exclusive
 #print axioms ObeliskChain.fredholm
 #print axioms ObeliskChain.transfer_witness
+#print axioms ObeliskChain.cancel_complete
+#print axioms ObeliskChain.cancel_pair
