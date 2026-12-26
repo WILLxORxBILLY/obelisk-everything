@@ -2,6 +2,16 @@
 
 Agent-written, Dec 26, 2026, by a nested research session (Opus 5.6, xhigh effort) that the framework session started at Billy's request. Saved here verbatim from the report it sent back. Its Lean file is `checks/SignSquare.lean`, rechecked by the framework session (exit 0; `one_identity` uses no axioms; `no_values` uses `propext` and `Quot.sound`). Its Python checks and citations have not been rechecked. No repository file was changed by that session.
 
+**Second pass (Dec 26), sent later by the same session at Billy's request, not rechecked here except as noted.**
+- *Correction.* `FRAMEWORK.md` section 2 lists "that bare comparison forces the signed lift" as open, but a later section closes it with `arbitrary_lifts_anticommute`, given the frame. The toy theory shows the frame is needed: without it the answer is no.
+- *The sign is one global bit.* If the trace that order leaves is additive and looks the same after every turn, it is either nothing (Spekkens' toy theory) or exactly B (qubit words). Lean, every size, per that session.
+- *Two cells force i.* From two cells on, if every turn acts on the signed words, the centre must contain i with i² = −1 (Lean, no axioms, per that session). `noPreferred_forces_q8` (step 28) is a one-cell fact. On two cells all 16 central-sign choices pass "no preferred axis", and none is kept by all turns.
+- *Which menus are classical.* With the sign on, B alone decides which menus of words have a classical table: silence must be transitive, after setting aside words silent to the whole menu (Kirby–Love's criterion). Lean for the "no table" direction, every size; both directions checked on all 32,767 two-cell menus.
+- *Real or knowledge.* Obelisk's cover law fits the question (that session's reading): real = partition, knowledge = overlapping cover. PBR says independent cells break every overlap.
+- *Memory.* The count of futures is the same with the sign on or off. Hidden memory is not: at most 2n bits with it off, at least about n²/2 with it on.
+
+Its deeper report, `Deeper.lean` and scripts went to Billy in that session. They are not saved here.
+
 **Short answer.** The two meet at one exact place: the sign. Obelisk's comparison B, without signs, is the same structure as Spekkens' toy theory in the notation Pusey wrote for it in 2011. That theory is fully classical underneath. Obelisk's signed words are the qubit stabilizer theory, and Pusey and coauthors showed in 2022 that no classical model of a certain kind ("noncontextual") exists for it. What separates the two is step 26, the sign law. From the sign law alone I derived one line, (A₁A₂)(B₁B₂) = −(A₁B₂)(B₁A₂). It gives the Mermin–Peres square, the two-copy case of the Pusey–Barrett–Rudolph (PBR) theorem, and an anomalous weak value of the kind Pusey studied. So the main contact is the same mathematics, not an analogy. Two constraints on Obelisk matter most. First, no fixed hidden table can answer all two-cell signed words. Second, B alone does not force the sign, because the toy theory has the same B and no sign. The second answers a question that `FRAMEWORK.md` lists as open. Nothing I found contradicts a checked step. Obelisk treats the state as neither real nor mere knowledge: it is a class of histories with the same future answers.
 
 **Labels.**
