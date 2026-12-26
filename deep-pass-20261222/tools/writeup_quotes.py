@@ -373,6 +373,7 @@ Q=[
 (366, 'recovery', '177 is the v10 snapshot; 121 is current.', 'Current reconstruction:** 121 remaining boundaries: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0.', 'drive:V11-RECOVERY-SCOPE-AND-VERSIONS.md', '2026-12-23 (Drive)'),
 (367, 'recovery', 'The Mac mini was asleep at 03:45 CT on Dec 21.', 'was asleep/offline at `03:45 CT` on `2026-12-21`', '5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!07-sprint30c/drive-dossiers/obelisk_session_c_0b90a1b2e4db364e_full_dossier.zip!obelisk_session_c_0b90a1b2e4db364e_full_dossier/00_INDEX_AND_MANIFEST/LOCAL_DISK_CROSSWALK.md', '2026-12-21'),
 (368, 'recovery', 'No proof work went on on the Mini.', 'It is not proof that any work continued on the Mini after disconnection.', '5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!02-current/Blueprint-pre-midnight-supplement.md', '2026-12-22 (recovery)'),
+(369, 'foundation', 'Both and neither do not depend on the frame.', "Swapping a and b swaps _is_ and _isn't_; _both_ and _neither_ are invariant.", '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F5/text.md', '2026-12-19 (register split checked)'),
 ]
 ws=lambda t: re.sub(r'\s+',' ',t).strip()
 out=open('deep-pass-20261222/claims/WRITE-UP.jsonl','w')

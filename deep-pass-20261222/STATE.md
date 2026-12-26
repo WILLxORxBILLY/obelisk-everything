@@ -40,6 +40,7 @@ Earlier results that stand: the 29-class counts (`twentynine_check.py`); in Beal
 ## The chain at its foundation
 
 `open-questions/FROM-OTHERNESS-TO-LIE-ALGEBRAS.md`: otherness gives a binary symplectic space (F7, F8); its one operator form is the Paulis (standard); every .obl word of the bare frame is an operator fact, with turn = quarter-rotation conjugation and produce = commutator (`foundations_operator_check.py`); the process is repeated commutation; reach is the Lie algebra the start generates (checked); the five families are the Pauli Lie algebras (arXiv 2408.00081); above one qubit the process ends at each algebra's one symmetric weighting (checked, not proved).
+The operator form is the collection's own: the Dec 13 Core's signed words (phase rule Q156, AND crossing Q45) are the Pauli group, with other = anticommute and the words squaring to -1 = the so family (`signed_words_check.py`); this settles Q158. The F5 "both" of an other pair squares to -1: it is a quarter turn, and the four distinctions are the basis 1, e1, e2, e1e2 of the plane's Clifford algebra.
 
 ## Open
 

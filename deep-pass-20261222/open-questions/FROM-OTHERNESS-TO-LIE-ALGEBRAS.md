@@ -15,6 +15,12 @@ The whole bare frame is traced back here to the one primitive the register start
 1. **Otherness.** A symmetric yes/no table with no self-otherness, on the starting items (F2, D2: "Nothing is other than itself"). *register*
 2. **Meanings form a binary space with an alternating comparison.** The meanings are the items' rows, `other` is XOR, and comparison extends bilinearly. It is alternating and nondegenerate, of even rank (F7, F8). *register*
 3. **That space has one operator form.** Realize meanings as invertible operators so that `other` becomes the product (up to a scalar), and "other" becomes "anticommute". Up to equivalence, the irreducible realization is the Pauli operators on half the rank in qubits: the finite Stone–von Neumann theorem. *standard* A one-line reason for the size: if X and Z anticommute, then Z = −XZX⁻¹, so the trace of Z is 0 and its eigenvalues ±1 come in equal numbers. So each charge plane needs two dimensions. The register already calls this "the Pauli reading" (F8). *register*
+3a. **The operator form is the collection's own, not an outside reading.** The Dec 13 Core multiplies signed words, with phase rule "phase: (phase + right.phase + (z.dot(right.x) ? 2 : 0)) % 4" (Q156), where the sign comes from an AND crossing (Q45). Implemented exactly as written (`tools/signed_words_check.py`, 1 to 3 places), it is a group, and it is the Pauli group: the map to i^phase XˣZᶻ is faithful onto it. *checked*
+   - Swapping two words flips the sign exactly when their profiles are other: w_u w_v = (−1)^B w_v w_u. So "other" is "anticommute" by the Core's own rule. This settles the register's Q158 ("exactly the commutation table of single-qubit Paulis"), which Q159 marked "not yet source-checked". *checked*
+   - The comparison is the parity of crossings counted both ways round, and a word's square sign is the parity of its crossings with itself. The words that square to −1 are exactly the hyperbolic quadratic set, the so(2^n) family. *checked*
+3b. **"Both" is a quarter turn.** For any two words that each square to +1, (ab)² = abab = (−1)^B·aabb = (−1)^B. So the F5 "both" of a positively related pair, realised as the product, squares to −1: it is a quarter turn. *checked, and one line of algebra*
+   - The four distinctions are then 1, e₁, e₂ and e₁e₂ (neither, is, isn't, both). Two anticommuting involutions behave like perpendicular unit vectors, and their product is the plane's unit bivector, the imaginary unit of geometric (Clifford) algebra. *standard*
+   - F5 notes that "both" and "neither" do not depend on the frame: "Swapping a and b swaps _is_ and _isn't_; _both_ and _neither_ are invariant." (Q369). In these terms, the frame-free pair is the plane's scalar and its rotation. *reading*
 4. **Every .obl word of the bare frame is an operator fact.** (`tools/foundations_operator_check.py`, 1 to 3 qubits, explicit matrices) *checked*
 
 | .obl | Operator |
@@ -33,10 +39,10 @@ The whole bare frame is traced back here to the one primitive the register start
 
 ## In one sentence (my reading)
 
-From one primitive, otherness, the register forces a binary symplectic space. That space has exactly one operator form, the Paulis, in which "other" means "anticommute" and every .obl word is an operator fact. The bare process is then repeated commutation: it reaches the Lie algebra the start generates, which is one of the classified Pauli Lie algebras, and above one qubit it ends at that algebra's one symmetric weighting. *reading*
+From one primitive, otherness (with the Core's sign kept as an AND crossing), the register forces a binary symplectic space. That space has exactly one operator form, the Paulis, in which "other" means "anticommute" and every .obl word is an operator fact. The bare process is then repeated commutation: it reaches the Lie algebra the start generates, which is one of the classified Pauli Lie algebras, and above one qubit it ends at that algebra's one symmetric weighting. *reading*
 
 ## What is not settled
 
 - Convergence to equal weight from every start: checked, not proved.
-- Why the register's otherness should be read as operators at all: step 3 shows the operator form is unique once one asks for it. Whether the register asks for it, through the Pauli reading of F8, is the register's own choice, not derived here.
+- Why otherness should be read as operators: step 3a answers it from the collection itself. The Core's signed words, built on Dec 13 from XOR and an AND crossing, are the Pauli group. What is not derived here is why the sign is kept at all; the record-beside-comparison finding (memory and STATE) treats kept signs as records beside the comparison space.
 - The Born rule: the tie requirement remains its premise (`MEASURE-FROM-THE-PROCESS.md`).
