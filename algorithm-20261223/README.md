@@ -28,6 +28,7 @@ Every check is my own code, written from the source's stated rules. None runs co
 | `obl_eval2.py`, `obl_eval2_control.py` | `.log` | The full evaluator: 15 words from `DICTIONARY.md`, 38,066 judgments, 38,065 hold. The one exception is a deliberate negative control. The control flips every judgment to show the evaluator can fail. |
 | `lean/Chain.lean` | `lean/Chain.log` | My own Lean proofs (Lean 4.15.0, core only) of the spine: the test, the repair criterion, force, memory from composition, fusion forcing XOR, the quarter turn, the turn algebra, the witness flip and the release theorem (section 1.19). |
 | `lean/NoIdle.lean` | `lean/NoIdle.log` | My Lean 4.36.0 proof (core only, with `grind`) of the record's No Idle State Theorem (section 1.19 row 30). |
+| `lean/Witness.lean` | `lean/Witness.log` | My Lean 4.36.0 proofs of the `witness` word: ω = tr(C[A,B]) at a shared port, and sq[C,N] = ω² (section 1.19 row 31). |
 | `lean_audit.py` | `lean_audit.log` | A read-only scan of the collection's 4,420 Lean files for `sorry`, `admit`, axioms and `native_decide`. |
 | `study_index_check.py` | `study_index_check.log` | Checks all 464 quotes in `STUDY-INDEX.md` against their named file and line, PDFs and Word files included. |
 | `quote_check.py` | `quote_check.log`, `quote_check_full.log` (with `--full`) | Looks up every quotation in `ALGORITHM.md` in the collection. |
@@ -38,7 +39,7 @@ Every check is my own code, written from the source's stated rules. None runs co
 
 **To rerun everything:** from the repo root, `python3 -I algorithm-20261223/checks/run_all.py`. It takes about 10 minutes; add `--full` for about 10 more. Run `checks/quote_check.py` after any edit to `ALGORITHM.md`; with `--full` it also reads the zips kept only as git parts.
 
-**Files not checked out.** 72 collection files are in git but marked skip-worktree (large CSVs, certificates, sqlite files, zip parts). The checks read them from git where needed (`git ls-files -v | grep '^S'` lists them); nothing is written to the working tree. If a Lean toolchain is installed (`elan`, `leanprover/lean4:v4.15.0`), it also recompiles `lean/Chain.lean`, and with `leanprover/lean4:v4.36.0` also `lean/NoIdle.lean`. It runs each script in a temporary folder outside the repo, and reports `ALL SAME` or the lines that changed. On Dec 25 it reported `ALL SAME`.
+**Files not checked out.** 72 collection files are in git but marked skip-worktree (large CSVs, certificates, sqlite files, zip parts). The checks read them from git where needed (`git ls-files -v | grep '^S'` lists them); nothing is written to the working tree. If a Lean toolchain is installed (`elan`, `leanprover/lean4:v4.15.0`), it also recompiles `lean/Chain.lean`, and with `leanprover/lean4:v4.36.0` also `lean/NoIdle.lean` and `lean/Witness.lean`. It runs each script in a temporary folder outside the repo, and reports `ALL SAME` or the lines that changed. On Dec 25 it reported `ALL SAME`.
 
 **To check a new .obl program** against the dictionary's semantics: `python3 -I algorithm-20261223/checks/obl_eval2.py path/to/folder`.
 

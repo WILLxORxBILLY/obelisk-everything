@@ -27,14 +27,14 @@ decl=len(re.findall(r'^\s*theorem\s+',lean,re.M))
 printed={x.split('.')[-1] for x in re.findall(r'#print axioms ObeliskChain\.([\w.]+)',lean)}
 sec=d[d.index('## 1.19'):d.index('# Part 2.')]
 rows=[l for l in sec.splitlines() if re.match(r'^\| \d+ \|',l)]
-chain_rows=[l for l in rows if 'NoIdle.lean' not in l]
+chain_rows=[l for l in rows if 'Lean 4.36.0' not in l]
 named=[n for l in chain_rows for n in re.findall(r'`([\w.]+)`',l.split('|')[2])]
 missing=[n for n in named if n.split('.')[-1] not in printed]
 if missing: raise SystemExit(f"named in the table but not in the axiom log: {missing}")
-other=sum(len(re.findall(r'`([\w.]+)`',l.split('|')[2])) for l in rows if 'NoIdle.lean' in l)
+other=sum(len(re.findall(r'`([\w.]+)`',l.split('|')[2])) for l in rows if 'Lean 4.36.0' in l)
 last=max(int(re.match(r'^\| (\d+) \|',l).group(1)) for l in chain_rows)
 d=re.sub(r"`Chain\.lean` proves \d+ theorems: the \d+ named in rows 1 to \d+ of the table below, and \d+ helper lemmas they use\.",
          f"`Chain.lean` proves {decl} theorems: the {len(named)} named in rows 1 to {last} of the table below, and {decl-len(named)} helper lemmas they use.",d)
 d=re.sub(r"The logs list the axioms of all \d+\.",f"The logs list the axioms of all {len(named)+other}.",d)
 open(DOC,'w',encoding='utf-8').write(d)
-print(f"quotes {st['quotes']}; Chain.lean {decl} theorems, {len(named)} named (rows 1 to {last}); {other} in NoIdle.lean")
+print(f"quotes {st['quotes']}; Chain.lean {decl} theorems, {len(named)} named (rows 1 to {last}); {other} in the Lean 4.36 files")
