@@ -21,6 +21,14 @@ The whole bare frame is traced back here to the one primitive the register start
 3b. **"Both" is a quarter turn.** For any two words that each square to +1, (ab)² = abab = (−1)^B·aabb = (−1)^B. So the F5 "both" of a positively related pair, realised as the product, squares to −1: it is a quarter turn. *checked, and one line of algebra*
    - The four distinctions are then 1, e₁, e₂ and e₁e₂ (neither, is, isn't, both). Two anticommuting involutions behave like perpendicular unit vectors, and their product is the plane's unit bivector, the imaginary unit of geometric (Clifford) algebra. *standard*
    - F5 notes that "both" and "neither" do not depend on the frame: "Swapping a and b swaps _is_ and _isn't_; _both_ and _neither_ are invariant." (Q369). In these terms, the frame-free pair is the plane's scalar and its rotation. *reading*
+3c. **What the sign is: the comparison's own record, kept beside the meanings.** (`tools/sign_record_check.py`, 1 to 3 places) *checked*
+   - Moving one word past another flips its sign exactly when the two are other: a·x·a⁻¹ = (−1)^B(a,x)·x. So "conjugate and read the sign" is "compare", and the commutator of two words is the central sign (−1)^B.
+   - The signs form the group's centre, and dividing them out leaves exactly the meaning space. So the sign does not live among the meanings; it lives beside them.
+   - My reading: this is the pass's earlier finding that a kept record (a witness, a trace) sits beside the comparison space, not inside it (memory note "record is beside comparison"; NEW-RESULTS 15c on the other branch). In the signed words, "beside" is the centre. *reading*
+3d. **What is forced and what is chosen.** *checked + standard*
+   - **Forced:** once a sign is kept compatibly with `other` (a group whose quotient by the signs is the meaning space) and it records comparison at all, the swap sign must be (−1)^B. Keeping nothing (a commutative group) is the other option. It records no comparison, so it cannot hold a witness.
+   - **Chosen:** the square sign. It is a quadratic form Q with Q(u + v) = Q(u) + Q(v) + B(u, v). There are 4^n such forms, in exactly two classes by their number of zeros (the Arf invariant), checked for n = 1 to 3. The Core's AND crossing picks Q = z·x, of Arf 0, whose ones (the words squaring to −1) are the hyperbolic set, the so(2^n) family. A form of Arf 1 gives the elliptic set, the sp(2^n) family.
+   - So the two quadratic families are the two possible choices of square sign. The full family, and the comparison itself, do not depend on the choice. *checked*
 4. **Every .obl word of the bare frame is an operator fact.** (`tools/foundations_operator_check.py`, 1 to 3 qubits, explicit matrices) *checked*
 
 | .obl | Operator |
@@ -44,5 +52,5 @@ From one primitive, otherness (with the Core's sign kept as an AND crossing), th
 ## What is not settled
 
 - Convergence to equal weight from every start: checked, not proved.
-- Why otherness should be read as operators: step 3a answers it from the collection itself. The Core's signed words, built on Dec 13 from XOR and an AND crossing, are the Pauli group. What is not derived here is why the sign is kept at all; the record-beside-comparison finding (memory and STATE) treats kept signs as records beside the comparison space.
+- Why otherness should be read as operators: step 3a answers it from the collection itself. The Core's signed words, built on Dec 13 from XOR and an AND crossing, are the Pauli group. Why keep a sign at all: steps 3c and 3d say what it is (the comparison's record, kept in the centre, beside the meanings) and what keeping it forces. That a record must be kept is not derived; it is the same question as why a witness is kept (`HOW-A-WITNESS-HAPPENS.md`).
 - The Born rule: the tie requirement remains its premise (`MEASURE-FROM-THE-PROCESS.md`).
