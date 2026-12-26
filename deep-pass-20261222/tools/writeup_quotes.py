@@ -353,6 +353,7 @@ Q=[
 (346, 'families', 'What it classifies.', 'This classifies finite separated populations closed on positive disagreement, with the zero row adjoined for the total count.', '3-studies/otherness/Otherness-Actuality/Zoom/Classification.md', 'date unknown (Otherness-Actuality study)'),
 (347, 'families', 'Its status.', 'The argument below is not a Lean formalization or a priority claim.', '3-studies/otherness/Otherness-Actuality/Zoom/Classification.md', 'date unknown (Otherness-Actuality study)'),
 (348, 'families', 'Population study: positive thirds.', 'A positive pair has its whole-profile sum as its third.', '3-studies/otherness/Otherness-Actuality/Population/README.md', 'date unknown (Otherness-Actuality study)'),
+(349, 'existing', 'A1: the carrier-wide premise needs justifying.', 'If only participating pairs are transformed, justify the extension to a carrier-wide map before invoking the result.', '1-obl-language/20261222-repo-obelisk-obl-foundations/obl-a1-a2-derivation/Findings.md', '2026-12-20 (folder obl-a1-a2-derivation)'),
 ]
 ws=lambda t: re.sub(r'\s+',' ',t).strip()
 out=open('deep-pass-20261222/claims/WRITE-UP.jsonl','w')

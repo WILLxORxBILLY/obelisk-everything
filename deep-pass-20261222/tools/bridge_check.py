@@ -49,7 +49,7 @@ check(' 6 Beal\'s step turns the plane (record, answer): r -> a, a -> -r; it fix
       app(Um, r) == a and app(Um, a) == [-x for x in r] and app(Um, one) == one and app(Um, ra) == [-x for x in ra])
 check(' 7 JT turns two other planes: (1, answer) and (record, record*answer)',
       app(JT, one) == [-x for x in a] and app(JT, a) == one and app(JT, r) == [-x for x in ra] and app(JT, ra) == r)
-check(' 8 no change of basis makes them equal: (JT)^2 = -I but U^2 != -I, and conjugation keeps squares', mul(JT, JT) == neg(I) and mul(Um, Um) != neg(I))
+check(' 8 for this record they are not conjugate: (JT)^2 = -I but U^2 != -I, and conjugation keeps squares', mul(JT, JT) == neg(I) and mul(Um, Um) != neg(I))
 # 9. (added Dec 25) every possible record: all 15 ways to split the four states into record classes. Wherever the
 #    operator route applies (PTP = 0 for the next reading), JT moves the constant (JT 1 = -answer), while Beal's step
 #    fixes it, so no record choice makes them one operator.
@@ -68,5 +68,17 @@ for part in partitions(list(range(n))):
     Jp = [[2 * Pp[i][j] - I[i][j] for j in range(n)] for i in range(n)]
     JTp = mul(Jp, Tm)
     joined += (JTp == Um) or (mul(JTp, JTp) == mul(Um, Um))
-check(' 9 of the 15 possible records, %d meet PTP = 0; for none of them is JT equal to Beal\'s step, or even of the same square' % applies, applies > 0 and joined == 0)
+check(' 9 of the 15 possible records, %d meet PTP = 0; for none of them is JT equal to Beal\'s step, or of the same square' % applies, applies > 0 and joined == 0)
+# 10. (added after the third audit) the trivial record: JT and U have equal traces of all powers (both order 4 with
+#     four distinct eigenvalues 1, -1, i, -i), so they are conjugate
+Pt = mat(lambda v: [sum(v) / n] * n)
+Jt = [[2 * Pt[i][j] - I[i][j] for j in range(n)] for i in range(n)]
+JTt = mul(Jt, Tm)
+def pw(A, k):
+    R = I
+    for _ in range(k): R = mul(R, A)
+    return R
+tr = lambda A: sum(A[i][i] for i in range(n))
+same = [tr(pw(JTt, k)) for k in range(1, 5)] == [tr(pw(Um, k)) for k in range(1, 5)] and pw(JTt, 4) == I
+check(' 10 the trivial record: JT and Beal\'s step have equal traces of all powers and both have order 4, so they are conjugate', same)
 print('ALL PASS' if ok else 'SOME FAIL')

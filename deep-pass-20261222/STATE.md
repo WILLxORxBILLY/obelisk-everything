@@ -1,12 +1,13 @@
 # Deep pass: where things stand (start here)
 
-Agent-written, 2026-12-25 (UTC). Keep this page current: update it whenever a decision is adopted, a result is added or withdrawn, or an open item closes. `WRITE-UP.md` is the full record (over 40 versions, quotes Q1 to Q330). This page is the short map.
+Agent-written, 2026-12-25 (UTC). Keep this page current: update it whenever a decision is adopted, a result is added or withdrawn, or an open item closes. `WRITE-UP.md` is the full record (over 50 versions, quotes Q1 to Q349). This page is the short map.
 
-## Billy's decisions (all 2026-12-24, in chat)
+## Billy's decisions (2026-12-24 to 26)
 
 1. **F2 read as witnessed.** "Adopt that reading": at least one comparison with outcome 1 was actually performed. Source: `open-questions/WHY-A-STEP.md`, section 7.
 2. **Reading I.** "Adopt reading I": a performed trace is a new item, a derivation with an old meaning, compared through its profile. Source: branch `claude/charming-lamport-jwhw0a`, `beal-pickup-20261223/NEW-RESULTS.md`, section 11.
-3. **No priority in the bare frame**, adopted on his condition: "As long as it's grounded in obelisk framework and .obl. Like follow the math and logic". **The condition is not met by the argument given.** The second audit (`audit-20261225/E.jsonl`) showed that limiting a law to the pair's own anchors is the premise itself, not a theorem of the grammar. Billy then said (2026-12-25): "Idk, just follow the math and logic and all the theorems and proofs that have existed before you". Following them: inside one action the premise is a theorem (A1 rigidity, Lean); which item acts is anonymous in every earlier policy theorem; what the policy reads differs: the Echo and Seventh Participant theorems read the present state, while the fork study and Lean `memorylessReturn` read history. Under history-reading selection the stopped world stands. So decision 3 holds with that scope: no last step only for present-state anonymous selection. Source: `open-questions/SYMMETRY-PREMISE.md`, last section.
+3. **No priority in the bare frame (P2)**, adopted on his condition: "As long as it's grounded in obelisk framework and .obl. Like follow the math and logic". The second audit showed the argument given does not meet that condition: limiting a law to the pair's own anchors is the premise itself (`audit-20261225/E.jsonl`). Billy then said (2026-12-25): "Idk, just follow the math and logic and all the theorems and proofs that have existed before you". Every earlier policy theorem assumes anonymity, so P2 stands as their working premise. Source: `open-questions/SYMMETRY-PREMISE.md`, last section.
+4. **Selection reads the present state only (P1)** (2026-12-26, in the other session): "Present state only". Earlier work uses both kinds (Echo and Seventh Participant: present state; the fork study: history), and does not pick between them; Billy did. Source: `beal-pickup-20261223/NEW-RESULTS.md` 14o, branch `claude/charming-lamport-jwhw0a`; memory note.
 
 His standing guidance on this work (memory notes): follow logic, maths and elegance, not authorship; there is no clock in Obelisk (order is the order of what each step needs); the collection files are not changed.
 
@@ -22,9 +23,9 @@ Each line says whether it is derived, decided, or my reading, and where it is ch
 | The comparison space is non-degenerate because of F7 and F8, not by assumption | derived | `open-questions/ROOTS.md` | `roots_check.py` |
 | Traces are items | decision 2 | other branch, section 11 | `continuation.py` (other branch) |
 | Given P1 and P2, the only law meeting decision 1 performs every positive comparison | derived given P1 and P2 (the grammar classifies laws with no third anchor; it does not exclude a third anchor) | `open-questions/SYMMETRY-PREMISE.md` | `bare_law_check.py` |
-| No last step: every step forces a later one | derived only for selection that is anonymous and reads the present state (P1, P2). Earlier work also selects with history, and then a stop is consistent; the newest synthesis says derived profiles do not admit themselves | same | `symmetry_premise_check.py` |
-| Weights: the process reaches one of the five classified families (full space, edges on d+1 or d+2 marks, two quadratic sets); from one item per member it stays uniform on that family, and a single reading is a property of the family (rank 6: 32/63, 5/9, 3/7, 10/21). From fewer items the start is remembered for ever | derived given P1, P2 and that start, plus my reading of Q316 for weights | `open-questions/MEASURE-FROM-THE-PROCESS.md` | `measure_check.py`, `start_memory_check.py`, `families_check.py` |
-| Inside one action: the targets an acting item changes are none or every positive partner, for any selector, if the action preserves every comparison | theorem (A1 rigidity, Lean; checked over all selectors) | `open-questions/SYMMETRY-PREMISE.md` | `rigidity_check.py` |
+| No last step: every step forces a later one | derived from decisions 1 to 4, with the register's first option (perform the whole invariant set, Q317). Under history-reading selection a stop would be consistent, but decision 4 excludes it. The other session states it in Lean (`no_last_step`, not rerun here) | `open-questions/SYMMETRY-PREMISE.md` | `symmetry_premise_check.py` |
+| Weights: from a connected start whose span is nondegenerate, the process reaches one of the five classified families (full space, edges on d+1 or d+2 marks, two quadratic sets). From one item per member it stays uniform on that family, and a single reading by a member is a property of the family (rank 6: 32/63, 5/9, 3/7, 10/21). From other starts the start's imbalance is kept for ever | derived, plus my reading of Q316 for weights; classification written, not Lean | `open-questions/MEASURE-FROM-THE-PROCESS.md` | `measure_check.py`, `start_memory_check.py`, `families_check.py` |
+| Inside one action: if the action adds the actor to some targets and leaves the rest, as one map on all targets that keeps every comparison, the targets changed are none or every positive partner, for any selector | theorem under those premises (A1 rigidity, Lean; checked over all selectors). Applying it to the bare process, which adds items instead of rewriting, is my reading | `open-questions/SYMMETRY-PREMISE.md` | `rigidity_check.py` |
 | A priority or a stop needs a third anchor or a derivation-reading law; F12 places anchors and the execution law in a formulation | derived (third anchor) plus F12; the .obl `model`/`case` link is my reading | `open-questions/SYMMETRY-PREMISE.md` | `bare_law_check.py` |
 
 Earlier results that stand: the 29-class counts (`twentynine_check.py`); in Beal's model with a two-reading record, the quarter turn is the one rule with both readings recurring in runs of at least two (`one_premise_check.py`); the fair law reproduces itself under the supplied pair reader (`weights_check.py`); the quarter turn read several ways, with what each reading supplies (`quarter_turn_check.py`).
@@ -38,13 +39,13 @@ Earlier results that stand: the 29-class counts (`twentynine_check.py`); in Beal
 
 ## Open
 
-- Whether selection reads the present state or history. Earlier work does both (Echo and Seventh Participant: present state; the fork study and `memorylessReturn`: history). Only the first gives no last step. Otherwise a next step needs an added duty (`q6-008`).
+- (Closed by decision 4.) Selection reads the present state. A history-reading policy would belong to a formulation.
 - The start: does the bare frame begin with one item for every nonzero meaning, or with fewer (the minimal two items)? The weights depend on it, for ever: the process never forgets its start (`open-questions/MEASURE-FROM-THE-PROCESS.md`, last section; `start_memory_check.py`). From the minimal start the shares flip between two values each round; only the meanings in the start's positive closure are ever reached.
 
 - Joint readings: worked out for pairs (`MEASURE-FROM-THE-PROCESS.md`, last section; `joint_check.py`). In the full family the correlation of two probes' readings does not depend on how the probes compare (the readings are orthogonal characters, up to the missing zero); in every other family it does. Open: three or more readings, and what this means for the Born-rule routes.
 - How a formulation (a `model` or `case` scope, F12's 𝒜) adds priorities and stops, and what that does to continuation and weights.
 - Whether the process weights meet the finite-law fair law (2^−length) as the rank grows, and what the missing zero meaning means there.
-- The Beal route and the operator route to a quarter turn (Q258). Tested in `open-questions/BRIDGE.md`: under Beal's own stationary law the operator route's condition PTP = 0 holds, and both give a right angle, but they are different operators on different planes (no change of basis identifies them). No record choice joins them: of the 15 possible records, 3 meet the condition, and for none is the operator route's turn Beal's step (it moves the constant, Beal's step fixes it).
+- The Beal route and the operator route to a quarter turn (Q258). Tested in `open-questions/BRIDGE.md`: with the current reading as record, the operator route's condition holds under Beal's stationary law and both give a right angle, but they are different, non-conjugate operators on different planes. Of the 15 records, 3 meet the condition; with the trivial record (nothing recorded) the two are conjugate.
 - The Born-rule routes rest on their own premises; the tie requirement is equivalent to the rule (q3-008).
 
 ## How to check everything
@@ -55,7 +56,7 @@ Earlier results that stand: the 29-class counts (`twentynine_check.py`); in Beal
 - re-verifies every quote word for word;
 - reruns every check script and compares its output with its log.
 
-Last run, 2026-12-25, after the second audit's fixes: all 12 checks reproduce their logs (logs regenerated where checks were corrected). Quotes: 438 exact, plus 2 "loose", which match once the JavaScript escapes in their source files are undone.
+Last run, 2026-12-26, after the third audit's fixes: all 17 checks reproduce their logs. Quotes: 457 exact, plus 2 "loose", which match once the JavaScript escapes in their source files are undone.
 
 Quotes from Billy's Drive files need copies of them. `DRIVE-SOURCES-FOR-QUOTES.tsv` lists every one with its Drive file id and checksum, and the local folder name for archives. Copies are now in the collection on branch `claude/charming-lamport-jwhw0a`, folder `5-conversations/20261223-drive-recovery-syntheses/` with a checksum file (added by the other session, 2026-12-25), not yet on this branch. `tools/build_labels.py` expects the archives unzipped under the local names in the manifest.
 
@@ -68,6 +69,7 @@ Quotes from Billy's Drive files need copies of them. `DRIVE-SOURCES-FOR-QUOTES.t
 
 ## Notes on the other branch
 
+- Its claim that "each performance is a turn (`Boundary.rigidity`)" has the premise the third audit flagged here (F-01): the rigidity theorem is about one map that rewrites every target, while the process adds new items.
 - Its Lean theorem `witnessed_performs_every_positive` (`beal-pickup-20261223/lean/PairLaw.lean`) is proved for laws that "use only the four anchored leaves". That restriction is the no-priority premise (audit E-01), so it proves the classification, not that there is no priority.
 
 ## Branches

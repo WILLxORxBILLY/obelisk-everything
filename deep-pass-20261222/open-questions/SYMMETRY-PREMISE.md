@@ -67,55 +67,26 @@ Given P1 and P2, decision 1 (F2 read as witnessed) and decision 2 (reading I), t
 
 Billy adopted "no priority in the bare frame" on the condition that it be grounded in the framework and .obl. I told him the grounding was shown. After audit, that is not right: the grammar classifies the laws that use no third anchor, but it does not exclude a third anchor. The register places anchors and the execution law in a formulation. So the condition is not met by the argument given. The decision stands only as the two premises P1 and P2 above, until Billy decides. The register files in the collection are not changed.
 
-## What the existing theorems say about P1 and P2 (Dec 25)
+## What the earlier theorems say about P1 and P2, and Billy's decision (Dec 25 to 26; corrected after the third audit)
 
-Billy, asked whether to accept P1 and P2: "Idk, just follow the math and logic and all the theorems and proofs that have existed before you". So this section sets out what the earlier proofs in the collection settle and what they assume. Check: `../tools/rigidity_check.py`. Quotes Q332 to Q338.
+Billy, asked whether to accept P1 and P2: "Idk, just follow the math and logic and all the theorems and proofs that have existed before you". Then, on 2026-12-26 in the other session, asked whether selection reads only the present state: "Present state only" (`beal-pickup-20261223/NEW-RESULTS.md` 14o, branch `claude/charming-lamport-jwhw0a`). A third independent audit (`../audit-20261226/F.jsonl`) corrected the first version of this section. Quotes Q332 to Q344.
 
-**1. Inside one action no premise is needed: it is a theorem.** The A1 study proves, in Lean (`obl-a1-a2-derivation/Boundary.lean`, `rigidity`, axioms: propext only):
-- The condition: "Require the same transformation on the whole target carrier to preserve pairwise B." (Q332).
-- The result: the selector is zero or B(a, −). "This derives the F18 turn as the unique nonidentity map within these constraints, even allowing arbitrary nonlinear selectors." (Q333).
-- Checked independently here: of all 65,536 selectors at N = 16, anchored and nonlinear ones included, exactly two preserve every comparison: "none" and "every positive partner".
+**1. Inside one action: a theorem, under its own premises.** The A1 study proves in Lean (`obl-a1-a2-derivation/Boundary.lean`, `rigidity`, axioms: propext only):
+- **Premises:** the action leaves each target alone or adds the actor to it; it is one map applied to every target at once; the actor has a positive partner; and every comparison is kept. "Require the same transformation on the whole target carrier to preserve pairwise B." (Q332).
+- **Result:** the selector is none or every positive partner. "This derives the F18 turn as the unique nonidentity map within these constraints, even allowing arbitrary nonlinear selectors." (Q333).
+- **Checked independently:** at N = 16, for two actors, exactly 2 of all 65,536 selectors keep every comparison; at N = 4, the same for every actor.
+- **The source itself warns:** "If only participating pairs are transformed, justify the extension to a carrier-wide map before invoking the result." (Q349)
+- **Applying it to the bare process is my reading.** The process adds new trace items instead of rewriting targets. What fits the theorem's form is this: for each actor, the produced items are exactly its turned targets.
 
-So which targets an acting item changes cannot carry a priority, as long as the action is one comparison-preserving map on all targets. That part of P2 is proved.
+**2. Which item acts.** Every earlier policy theorem assumes anonymity: "Uniformity under relabeling adds the further requirement that a selected named action be fixed by every symmetry of the visible situation." (Q334). The Echo study's lemma: "Every ordered send selectable by a deterministic anonymous policy has two fixed endpoints." (Q336). Its theorem: a sole fixed opener under an anonymous present-graph policy stops or repeats the same send. The Seventh Participant theorem is "**Seven is the minimum size of a connected fixed graph supporting an endless fresh handoff under any deterministic anonymous present-graph policy**" (Q337). These policies pick at most one send and leave ties open, so they can stop. Forcing a next step after every step needs the register's first option, retaining the whole invariant set (Q317), on top of anonymity.
 
-**2. Which item acts: every existing theorem adds anonymity as a premise.**
-- "Uniformity under relabeling adds the further requirement that a selected named action be fixed by every symmetry of the visible situation." (Q334).
-- The Echo theorem (Lean): "Every ordered send selectable by a deterministic anonymous policy has two fixed endpoints." (Q336).
-- The Seventh Participant theorem: "**Seven is the minimum size of a connected fixed graph supporting an endless fresh handoff under any deterministic anonymous present-graph policy**" (Q337).
+**3. What the policy reads.** Both kinds occur in earlier work.
+- **The present state:** the Echo and Seventh Participant policies, "The only state available to a policy is the current graph." (Q335).
+- **History:** the eight-participant fork study, "The second uses history that the current graph has forgotten." (Q339). An anonymous selector on the present state "must give them the same answer" (Q340); one bit of history per candidate breaks the tie (Q341), with no name (Q342). There the history is kept by a supplied host, and it chooses which of two acts to take, with a supplied pulse.
+- **A limit, not a history selector:** the refinements study (Lean `memorylessReturn`), "**A finite tree need not be executable on the current state alone.**" (Q343). Under a supplied stopping convention, a present-state rule can realize one stopping cut only.
 
-None of them derives anonymity.
+Under reading I, a trace item and its same-profile base item differ in history only. This is like the fork study (my reading): a swap of the present state is broken by history, without a name. So, under history-reading selection, a stop is consistent. A Dec 23 synthesis is consistent with this: "A derived profile is not self-admitting" (Q322; enlistment of a derived participant is supplied there), and "The crossing law itself produces a future distinction, but does not select a new act" (Q344).
 
-**3. What the policy reads: the policy theorems take the present state (corrected below: other earlier results read history).**
-- "The only state available to a policy is the current graph." (Q335). Q337 says "present-graph policy". The 29-class study asks the "current record" to enact (Q247, Q249).
-- None derives this. The register leaves room for the opposite: derivations differ in "cost and trace" (Q303), and the execution law is "presumably `𝒜` as a function of h" (Q302).
+**4. The earlier work does not pick between them; Billy did.** On 2026-12-26: "Present state only". That is P1. With P2 (decision 3, taken as the working premise of the earlier theorems) and the register's first option (perform the whole invariant set), decisions 1 and 2 give a next step after every step. The other session states this as Lean theorems (`no_last_step`, `endless_chain_of_new_steps`, 14o). I have not rerun those.
 
-**4. The logic (my reading).** A law built only from what is given is fixed by every symmetry of what is given. Anything definable without extra information is invariant. So anonymity is not a free extra: it is what "nothing supplied" means. But which structure counts as given matters:
-- Under reading I, the derivation links of traces are given (F20).
-- The symmetries that keep those links leave the stopped world fixed (`../tools/symmetry_premise_check.py`, check 2).
-- So anonymity alone does not force continuation. Anonymity on the present state does, and that is P1 together with P2.
-
-**5. Following the existing theorems, as Billy asked.**
-- They work with selection that is anonymous and reads the present state.
-- With that, decisions 1 and 2 give no last step.
-- A selection that reads the whole trace is outside every existing theorem; under it, stopping is consistent.
-- The existing endless result is in a different setting: single sends on a contact graph, from seven participants (Q337). It still states: "A comparison must be supplied, and an enabled interaction must occur for the graph to advance." (Q338).
-
-**Status of decision 3 (as written first; corrected in the next section).** It is taken as the working premise of the existing policy theorems, per Billy's instruction: selection is anonymous and reads the present state. Its part inside one action is a theorem (point 1). Its part about which item acts, and what the policy reads, are the premises that every earlier theorem also uses.
-
-## Earlier results that read history, and what they change (Dec 25)
-
-Billy repeated: "Idk, just follow the math and logic and all the theorems and proofs that have existed before you". Following that further corrects the last section. Not every earlier theorem takes the present state. Quotes Q339 to Q344.
-
-**Earlier results that read history.**
-- The eight-participant fork study: "The second uses history that the current graph has forgotten." (Q339). At a fork where a symmetry swaps two candidates, "An equivariant deterministic selector supplied only swap-invariant inputs must give them the same answer." (Q340). The snapshot three sends back breaks the swap: "One distinguishing bit per candidate at the fork suffices and zero cannot work." (Q341). And "Neither an external name nor an arbitrary tie-break appears in the local rule." (Q342). So a selection that reads history can stay anonymous and still separate what the present state cannot.
-- The refinements study, in Lean (`memorylessReturn`): "**A finite tree need not be executable on the current state alone.**" (Q343). A rule that sees only the current shape and last bit can realize one stopping cut only.
-
-**What this means for the stopped world.** Under reading I, a trace item and the base item with its profile have the same comparison row but different histories: one was derived, the other was not. That is the fork study's situation exactly. A selection that reads history can tell them apart without any name, and then performing the base item's comparisons and not the trace item's is consistent: the stopped world stands. The newest synthesis says the same about derived items: "A derived profile is not self-admitting" (Q322), and "The crossing law itself produces a future distinction, but does not select a new act" (Q344).
-
-**So, following the earlier math, the result is:**
-- **A first step:** forced, by decision 1 (F2 read as witnessed).
-- **Inside an action:** which targets change is a theorem (A1 rigidity: none or every positive partner).
-- **A next step after every step:** forced only for selection that is anonymous and reads the present state, the class of the Echo and Seventh Participant theorems. Earlier results also use anonymous selection that reads history (Q339 to Q343), and under that a stop is consistent.
-- **Nothing in the earlier work picks between the two.** The newest synthesis leans against automatic participation of derived items (Q322, Q344).
-
-**My position.** "No last step" is not established by the framework; it is a consequence of one modelling class. The earlier answer for the bare primitives (`q6-001` to `q6-005`) stands for continuation as it did for the first step. A next step is forced by an added duty, such as enacting one continuing interaction (`q6-008`), or by restricting selection to the present state. Decision 3 is recorded with that scope.
+**5. The logic (my reading).** A law built only from what is given is fixed by every symmetry of what is given. Under reading I the trace's derivation links are given, and anonymity on them allows a stop. P1 is what makes the law read meanings only, and that is now Billy's decision.

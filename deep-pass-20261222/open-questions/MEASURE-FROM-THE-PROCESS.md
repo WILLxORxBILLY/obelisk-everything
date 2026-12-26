@@ -47,10 +47,10 @@ With the turned target, the share stays 2/3 every round at N = 4 and no zero-mea
 
 Check: `../tools/start_memory_check.py` (log beside it), exact integers. Still under P1, P2 and reading I.
 
-- **From F2's minimal start (x and y only, N = 4), the shares never settle.** The newest traces dominate the count. The new x-items come from (y, x + y), the new y-items from (x, x + y), and the new (x + y)-items from (x, y). So the ratio of the x + y share to the x share turns into its reciprocal every round: 2.382, then 0.420, then 2.382, for ever. The even split is a fixed point, but a departure from it never decays. Checked: the product of successive ratios tends to 1 while each ratio stays far from 1.
-- **The meanings ever reached are exactly the positive closure of the start.** Close the start under "add u + v for every positive pair". From a full basis at N = 16, that is only 6 of the 15 meanings: the two planes compare silently, so they never mix. Checked for four starts.
+- **From F2's minimal start (x and y only, N = 4), the shares never settle.** The newest traces dominate the count. The new x-items come from (y, x + y), the new y-items from (x, x + y), and the new (x + y)-items from (x, y). To leading order, the new x-items number 2ac and the new (x + y)-items 2a², where a and c are the current x and x + y counts. So the ratio c/a tends to flip to its reciprocal each round (2, 0.4, 2.381, 0.420, 2.382, …), and it does so for ever. Checked for 12 rounds from this start. The even split is a fixed point, but a departure from it never decays. Checked: the product of successive ratios tends to 1 while each ratio stays far from 1.
+- **The meanings ever reached are exactly the positive closure of the start.** Close the start under "add u + v for every positive pair". From the basis e1, f1, e2, f2 (two planes that compare silently) only 6 of the 15 meanings are reached, because the planes never mix. From any basis at N = 16 the reach is 6 or 10 (90 and 750 of the 840 bases), never all 15 (corrected after the third audit). Checked for four starts and all bases.
 - **An item silent to every other item never takes part.** Its share falls to 0 (6.7 × 10⁻⁵⁷ after 8 rounds). Checked.
-- **Only a start that every symmetry fixes stays uniform:** one item for every nonzero meaning. A basis start keeps unequal shares for ever. Checked.
+- **A start with one item for every member of a closed family stays uniform on that family**, and the full start is one case of this. The basis start of two silent planes does not stay uniform. Checked. (Corrected after the third audit: version 49 said only a start fixed by every symmetry stays uniform.)
 
 So the process's own weights carry its start for ever: which meanings exist at all, and in what ratio. Equal weight per meaning comes out only if the start already has it. My reading: in this frame, a measure is not produced by running. It is a fact about where the running began.
 
@@ -60,7 +60,7 @@ Check: `../tools/families_check.py` (log beside it), exact. Quotes Q345 to Q348.
 
 **What the process reaches is a classified object.** The bare process adds u + v for every positive pair, so what it reaches is closed under positive thirds. The population study works with the same closure: "A positive pair has its whole-profile sum as its third." (Q348). The Zoom classification takes exactly that hypothesis: "A positive pair includes its sum in S. Each transvection with axis in S permutes S." (Q345). And: "This classifies finite separated populations closed on positive disagreement, with the zero row adjoined for the total count." (Q346). Its status: "The argument below is not a Lean formalization or a priority claim." (Q347).
 
-The connected families are: the full nonzero space, the edges on d + 1 or d + 2 marks, and the two quadratic value-one sets. So, from a connected start, the bare process reaches one of these families, and which one is fixed by the given comparison table.
+The connected families are: the full nonzero space, the edges on d + 1 or d + 2 marks, and the two quadratic value-one sets. The classification's hypotheses are that the population is separated, connected, closed under positive thirds, and spans a nondegenerate space. So, from a connected start whose span is nondegenerate, the bare process reaches one of these families in that span, and which one is fixed by the given comparison table. (Corrected after the third audit. A start such as e1, f1, e1 + e2 spans a degenerate space, with e2 in the radical, and falls outside the classification. The six-point set at rank 4 is reached only from a disconnected start.)
 
 **From one item per member, every family stays uniform, and the single reading is a property of the family.** Checked at ranks 4 and 6:
 
@@ -76,7 +76,7 @@ The connected families are: the full nonzero space, the edges on d + 1 or d + 2 
 
 The coincidences at rank 4 and 6 are the ones the classification states.
 
-**So (my reading).** The process's own weights are uniform on the family that the given items complete to. A single reading is then fixed by the family, not by the process. Otherness leads in some families (8/15, 3/5, 32/63, 5/9) and sameness in others (1/3, 3/7, 10/21). For edges on N marks the share is 4(N − 2)/(N(N − 1)), which falls toward 0 as N grows.
+**So (my reading).** From one item per member, the process's own weights stay uniform on the family; from other starts they keep the start's imbalance. So the weights depend on the family and on the start. A single reading by a member of the family is then fixed by the family. Otherness leads in some families (8/15, 3/5, 32/63, 5/9) and sameness in others (3/7, 10/21; and 1/3 for the six-point set, which is not connected). For edges on N marks the share is 4(N − 2)/(N(N − 1)), which falls toward 0 as N grows.
 
 So "which weights" comes down to "which family", and that is a fact about the given otherness table (F2), which the register leaves supplied.
 

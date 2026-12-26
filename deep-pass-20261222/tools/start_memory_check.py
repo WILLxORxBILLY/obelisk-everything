@@ -49,10 +49,24 @@ for name, st in starts.items():
 h = run(P, B, [1, 2, 4], 8)
 tot = sum(h[-1].values())
 check(' 3 N = 16, start e1 f1 e2: e2 is silent to the rest and never takes part (share %.2e after 8 rounds)' % (h[-1][4] / tot), h[-1][4] == 1)
-# 4. only a start that every symmetry fixes stays uniform: the full start does, the basis start does not
+# 4. (corrected after the third audit) a start with one item per member of a closed family stays uniform on it;
+#    the full start is one case, and a single triangle is another; the basis start of two silent planes is not
 h = run(P, B, [v for v in P if v], 6)
 check(' 4 N = 16, one item per nonzero meaning: uniform after every round', all(len(set(c.values())) == 1 for c in h))
+h = run(P, B, [1, 2, 3], 6)
+check(' 4b N = 16, one item per member of the triangle e1, f1, e1+f1: uniform on it after every round', all(len({c[w] for w in (1, 2, 3)}) == 1 for c in h))
 h = run(P, B, [1, 2, 4, 8], 8)
 sh = sorted({Fr(c, sum(h[-1].values())) for c in h[-1].values() if c})
 check(' 5 N = 16, basis start: never uniform; the reached meanings keep %d different shares' % len(sh), len(sh) > 1)
+# 6. (added after the third audit) every basis at N = 16 reaches 6 or 10 meanings, never all 15
+from itertools import combinations
+def rank(vs):
+    sp = {0}
+    for x in vs: sp |= {y ^ x for y in sp}
+    return len(sp)
+cnt = {}
+for b in combinations([v for v in P if v], 4):
+    if rank(b) == 16:
+        k = len(closure(B, list(b))); cnt[k] = cnt.get(k, 0) + 1
+check(' 6 N = 16, all %d bases: reach sizes %s, never all 15' % (sum(cnt.values()), dict(sorted(cnt.items()))), set(cnt) == {6, 10})
 print('ALL PASS' if ok else 'SOME FAIL')

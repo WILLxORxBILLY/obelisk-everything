@@ -5,6 +5,7 @@ PASS  4 Beal's step U is a quarter turn too, but not on everything: U^4 = I and 
 PASS  5 the two are different operators: U != JT and U != (JT)^-1
 PASS  6 Beal's step turns the plane (record, answer): r -> a, a -> -r; it fixes 1 and negates r*a
 PASS  7 JT turns two other planes: (1, answer) and (record, record*answer)
-PASS  8 no change of basis makes them equal: (JT)^2 = -I but U^2 != -I, and conjugation keeps squares
-PASS  9 of the 15 possible records, 3 meet PTP = 0; for none of them is JT equal to Beal's step, or even of the same square
+PASS  8 for this record they are not conjugate: (JT)^2 = -I but U^2 != -I, and conjugation keeps squares
+PASS  9 of the 15 possible records, 3 meet PTP = 0; for none of them is JT equal to Beal's step, or of the same square
+PASS  10 the trivial record: JT and Beal's step have equal traces of all powers and both have order 4, so they are conjugate
 ALL PASS

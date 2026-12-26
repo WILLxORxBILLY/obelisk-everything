@@ -1,7 +1,8 @@
 """The bare process's reach is a population closed under positive thirds; Zoom/Classification.md
 (3-studies/otherness/Otherness-Actuality/Zoom/) lists the connected ones: full nonzero, edges on d+1 or d+2 marks,
-and the two quadratic value-one sets. For each family at ranks 4 and 6, check: closed and connected; one item per
-member stays uniform under the bare process; and the single-reading share a member sees. Own code, Python 3, exact."""
+and the two quadratic value-one sets. For each family at ranks 4 and 6, check: closed (connectedness is printed,
+not required: the six-point set at rank 4 is not connected); one item per member stays uniform for three rounds; and
+the single-reading share a member sees. The coincidences between families are taken from the classification. Own code, Python 3, exact."""
 from fractions import Fraction as Fr
 from itertools import combinations
 ok = True
