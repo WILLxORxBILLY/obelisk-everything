@@ -17,7 +17,7 @@ no saved output, now saved (`b16_m13.out`).
     f18_mixture  finite_checks  fork_bridges  fork_occurrence  fork_occurrence_probe  fork_replay
     fork_replay2  least_and_balance  persistence  quarter_turn_actors
     quarter_turn_types  step_adds_distinction  turn_derived  turn_from_grammar
-    update_from_grammar  update_no_erasure
+    update_from_grammar  update_no_erasure  b05_invariant_set  formulation_stops
 
 `quarter_turn_cost.py` takes the dimension: the saved output is `python3 quarter_turn_cost.py 2`.
 `f18_process.py` runs to m = 100 by default. The saved output is `python3 f18_process.py 130`
@@ -59,7 +59,7 @@ has no saved output; it was a search tool whose finds are reported in section 2b
 ## Lean
 
 Install Lean 4 with elan (`curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | bash -s -- -y`),
-then `lean lean/UpdateForm.lean`, `lean lean/PairLaw.lean`, `lean lean/Readings.lean`, `lean lean/QuarterTurn.lean` and `lean lean/Orders.lean` (about a
+then `lean lean/UpdateForm.lean`, `lean lean/PairLaw.lean`, `lean lean/Readings.lean`, `lean lean/QuarterTurn.lean`, `lean lean/Orders.lean` and `lean lean/Formulation.lean` (about a
 minute; saved: `lean/check.log`, which also holds the rerun of
 `20261222-repo-obelisk-obl-foundations/obl-a1-a2-derivation/Boundary.lean`).
 

@@ -1527,6 +1527,35 @@ All four Lean results then hold with every hypothesis met:
 Each holds for every carrier. The continuation question of sections 10, 11 and 11b is settled by
 these four decisions and the theorems.
 
+### 14p. What a formulation adds: each premise is needed (`lean/Formulation.lean`, `formulation_stops.py`)
+
+With decisions 1 to 4, there is no last step (14o). Each of P1 and P2 is needed: dropping either
+one allows a stop that still meets F2 read as witnessed.
+
+- **A priority stops it** (P2 dropped, P1 kept): `priority_stops`, on one charge plane.
+  - The law performs (u, v) iff u and v compare positively and both compare positively with
+    one fixed anchor w. It is built in the grammar from leaves at u, v and w with `change`, and
+    reads profiles only.
+  - It performs the positive pair (isn't, both), so F2 read as witnessed holds.
+  - That pair's trace has the profile of w, and w is silent to itself, so no item is ever
+    performed with the trace, on either side.
+  - On this model, 24 laws with one third anchor stop this way (`formulation_stops.py`).
+- **A history-reading policy stops it** (P1 dropped, P2 kept): `history_stops`, for any carrier.
+  - The law performs positive pairs of underived items only. It reads derivation depth, and no
+    trace item (depth above 0) is ever performed.
+  - On the charge plane that is 6 steps, then none.
+
+**So the four decisions are what keep the steps going.**
+- In the bare frame there is no third anchor and selection reads the present state. There, no
+  last step is a theorem (14j).
+- A stop needs a formulation that supplies either one more anchor (a priority) or a policy that
+  reads history.
+- This is F12's division made exact: selection and the execution law are "components of a
+  formulation". The frame itself gives continuation; a formulation can give a stop.
+
+Both theorems check with Lean 4.37.1 (`history_stops`: `propext` only; `priority_stops`:
+`propext`, `Classical.choice`).
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?

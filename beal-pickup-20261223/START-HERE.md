@@ -81,9 +81,10 @@ then went down to the primitives of the theory. Three files carry the content:
    The readings theorem of 8d in Lean for every binary reading (14l), and which word types
    realize it (14n). Corrected the same day: no priority and no last step rest on P1 and P2
    (14m).
-3. Decided on 2026-12-26: selection reads the present state only (14o). Next: what a
-   formulation adds (priorities, stops, history-reading policies) and what that does to
-   continuation, in Lean.
+3. Decided on 2026-12-26: selection reads the present state only (14o). What a formulation
+   adds is proved (14p): a priority or a history-reading policy can stop the steps; the bare
+   frame cannot. Next: the four-anchor generality of 14p (every law with a third anchor, every
+   dimension), and the B16 and B05 sections rooted further.
 4. **Write sections 10 (claim 1) and 11 (the stopped-world test) as native .obl.** They are
    the two spine pieces still checked only in Python.
 5. **Join with the deep pass on `claude/modest-ramanujan-xt1cwm`.** It holds WHY-A-STEP and
