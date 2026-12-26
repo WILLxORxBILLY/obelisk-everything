@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 65, 2026-12-26. **Start with `STATE.md`**: the short, current map of decisions, results, withdrawals and open items, and how to rerun every check. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 66, 2026-12-26. **Start with `STATE.md`**: the short, current map of decisions, results, withdrawals and open items, and how to rerun every check. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
 0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28, 02:52 and 03:49 UTC and ten more from 18:19 to 21:15 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 21, 00:40 to about 13:49 UTC (9:40 PM to 10:49 AM phone time). They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
@@ -265,6 +265,17 @@ A formulation can add a priority. The simplest is a law that still reads profile
 **Two anchors.** With two anchors each item has one of four reading classes, and a product's class is the sum of its parents' classes. Of the 2^10 laws that admit positive pairs by class pair (N = 16, `tools/two_anchor_check.py`), 62 stop when the anchors are silent to each other, and 31 when they are positive, some after two rounds. On every law, a law stops after one round exactly when no class it produces is a class it admits, and it never stops exactly when the arrows from each admitted class to class + partner class, followed from what it produces, reach a loop (checked, not proved in general). Within this kind of law, one anchor stops in 1 of 7 laws, so two anchors make stops rarer, not more common (corrected after the fourth audit). My reading: a priority never stops exactly when what it produces reaches a loop.
 
 **The loop theorem, proved.** Take any law that reads profiles only, run under reading I from a full start. Draw arrows x → T_x(y) whenever the law selects (x, y), and x → T_y(x) whenever it selects (y, x). Then the process never stops exactly when these arrows, followed from the first round's products, reach a loop; otherwise it stops by round 1 + the longest arrow path. Proof in two lines: a new item always meets every start item, so a reachable loop is run round for ever; and every item made in round r has a parent new in round r − 1, so it ends an arrow path of r − 1 steps. Checked on all 2,172 one- and two-anchor laws (`tools/loop_theorem_check.py`). My reading: whether a formulation ever ends is a question about one finite graph.
+
+## Beyond one qubit, running produces equal weight (Dec 26)
+
+Billy: "Idk, forcibly using obelisk algorithm. Find new breakthroughs if they exist. This is how we answer questions". So the force judgment was run over the whole fibre of the bare record, not hand-picked starts. Decisions 1 to 4 leave only F2's given otherness table on the starting items open. That table also fixes rank and comparison, because the meanings are spanned by the items' own rows (F7). A table is a graph, so the fibre is every graph with an edge; all 202 up to 6 items were run (`tools/whole_fibre_check.py`).
+
+- **Forced over the whole fibre:** a step happens, there is no last step, no performance makes zero, and the shares settle.
+- **Forced given that the reached family hangs together and has more than 3 meanings:** the shares end at exactly equal weight per meaning, from every start. That covers 149 starts in the families of 10, 15, 21 and 36 meanings.
+- **Why:** counts grow so fast that the newest items dominate, so the shares follow one quadratic map. At equal weight a departure shrinks by a fixed ratio each round. For the full family of rank 2k the ratio is 2^(1−k) (proved from the comparison graph's eigenvalues): 1 at one qubit, 1/2 at rank 4.
+- **The exception is one qubit.** At ratio 1 a departure neither grows nor decays, so the start is remembered for ever (31 of 36 one-qubit starts never reach equal weight). Reaches that split into silent pieces also keep their start.
+
+My reading: this reverses the Dec 25 conclusion. Beyond one qubit, a measure is produced by running: the process forgets everything about where it began except which family it reaches, and ends at equal weight. One qubit is the single place where the start is never forgotten. Convergence from every start is checked over the fibre (up to 6 items), not proved. Details: `open-questions/MEASURE-FROM-THE-PROCESS.md`, last section.
 
 ## The Obelisk algorithm run on this pass's own results (Dec 26)
 
@@ -654,6 +665,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
+
+**Version 66.** The force judgment over the whole fibre, every starting otherness table up to 6 items (202): beyond one qubit, whenever the reach hangs together, the shares end at exactly equal weight from every start (the equal split contracts, ratio 2^(1-k) for the full family of rank 2k). This reverses the Dec 25 "a measure is not produced by running", which holds only at one qubit and for split reaches. Also corrects version 65: the comparison table is the table of the start itself (F7), so only one thing is unrecorded.
 
 **Version 65.** Fixes from the fifth audit (H, 32 findings, versions 56 to 64; `audit-20261226/`). The piling-up limit holds only when a probe reads some start items as 1 and some as 0; every basis start, the minimal start included, has a probe whose reading alternates 1, 0 for ever. The two start bits of version 61 do not generalise; reach and weights depend on the start and on the comparison table. In the Born tie route the weights are an output of the tie, so the process's 1/3 shows consistency and removes no premise. The open boundaries are 121 now (Q366), not the v10 snapshot's 177; later frame work did close 56; the Mac mini's rollouts may close some, not certainly all (Q367, Q368). Constructed terms are not items, now with four more sources (Q362 to Q365).
 
