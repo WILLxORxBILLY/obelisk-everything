@@ -18,7 +18,7 @@ So what is supplied is **a second other pair** (and the charge rule), not "five"
 
 The register's axioms alone leave the size open (F7: |V| ∈ {4, 16, 64, …}). The verdict rests on the ledger's words "What is supplied, and only this". A second starting pair, or the receiver's wiring (rank 8, four pairs), is something put in. So the 16-word match in §2.1 needs a second starting pair put in by hand; it is not Obelisk's own. This agrees with `CHAIN.md` step 56, found independently. Files: `checks/Ledger.lean` and `checks/Pairs.lean`. Both match the hashes the session gave and were rechecked here (exit 0, no `sorry`).
 
-A further correction from the same session concerns §2.3, Route 3. Obelisk does have a law of threes: if a and b are other, "turn by b, then turn by a" returns everything exactly when 3 divides the number of rounds, and silent turns return after 2. It counts rounds and the three meanings a, b and a + b, not copies. So three generations are still not reached. Its file `Threes.lean` has been requested.
+A further correction from the same session concerns §2.3, Route 3. Obelisk does have a law of threes: if a and b are other, "turn by b, then turn by a" returns everything exactly when 3 divides the number of rounds, and silent turns return after 2. It counts rounds and the three meanings a, b and a + b, not copies. So three generations are still not reached. Its file is `checks/Threes.lean`, which matches the hash it gave and was rechecked here (exit 0, no `sorry`).
 
 ## The answer in one paragraph
 
