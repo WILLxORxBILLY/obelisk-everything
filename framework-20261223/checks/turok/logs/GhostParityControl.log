@@ -1,0 +1,7 @@
+@no_negative_probability_iff_ghost_parity : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  {G : Matrix n n ℂ},
+  G.IsHermitian →
+    IsUnit G →
+      ∀ (S : Subalgebra ℂ (Matrix n n ℂ)),
+        (∀ A ∈ S, dag G A ∈ S) →
+          ((∀ A ∈ S, 0 ≤ Prob G A) ↔ ∃ κ, IsGhostParity G κ ∧ ∀ A ∈ S, WeaklyGhostSymmetric G κ A)
