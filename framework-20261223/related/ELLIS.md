@@ -1,6 +1,6 @@
 **Saved by the framework session, Dec 26. Notes before reading:**
 - Its two Lean files are saved in `checks/` and rechecked here: `Levels.lean` and `Growth.lean` match the sha256 the session gave and compile with Lean 4.15.0 core (exit 0, no `sorry`). Items marked [computed] (its `levels.py`, `ask.py`) were not rerun here.
-- §2.3 says step 67 "needs pools with real weights". Step 67 was corrected the same day: Born's rule needs pooled answers, either real-weighted on two cells (Gleason) or whole-number from one cell (Busch).
+- §2.3 says step 67 "needs pools with real weights". Step 67 was corrected the same day: Born's rule needs pooled answers, either real-weighted on two cells (Gleason) or whole-number from one cell (Busch; step 78).
 - Its point that step 73's "direction" is the signed direction within a pair, not the direction of time, is adopted in `CHAIN.md` step 73.
 
 # George Ellis's work and Obelisk: where they touch
