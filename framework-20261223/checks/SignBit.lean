@@ -1,4 +1,4 @@
-/-! # One bit, then i, then which menus are classical (steps 26a, 26b, 28). Lean 4.15.0 core, no Mathlib.
+/-! # One bit, then i, then which sets are classical (steps 26a, 26b, 28). Lean 4.15.0 core, no Mathlib.
 From the second pass of the Pusey session, Dec 26, 2026; see `related/PUSEY.md`. -/
 
 /-! ## 1. The sign is one global bit -/
@@ -136,8 +136,8 @@ theorem no_real_only (one_mul : ∀ a, mul one a = a) (mm : mul m m = one) (ne :
   · rw [h, mm] at e; exact ne e
 end ForcedI
 
-/-! ## 3. A menu of words is quantum as soon as silence fails to be transitive on it -/
-section Menus
+/-! ## 3. A set of words is quantum as soon as silence fails to be transitive on it -/
+section Sets
 variable {E : Type} (mul : E → E → E) (neg : E → E)
 
 theorem square_on_menu
@@ -183,7 +183,7 @@ theorem square_on_menu
   omega
 
 /-- a is silent to b and to c, b and c are other, and a is not silent to everything (d). Then no table. -/
-theorem menu_has_no_table
+theorem set_has_no_table
     (assoc : ∀ a b c, mul (mul a b) c = mul a (mul b c))
     (neg_mul : ∀ a b, mul (neg a) b = neg (mul a b)) (mul_neg : ∀ a b, mul a (neg b) = neg (mul a b))
     (nn : ∀ a, neg (neg a) = a)
@@ -228,10 +228,10 @@ theorem menu_has_no_table
     · rw [← assoc a d, ad, neg_mul, assoc d a, assoc d (mul a b) a, wa]
     · rw [assoc d (mul a b) b, wb, ← assoc d b, hb, neg_mul, assoc b d]
     · rw [assoc d (mul a b) c, wc, mul_neg, ← assoc d c, hc, neg_mul, nn, assoc c d]
-end Menus
+end Sets
 
 #print axioms sign_is_one_bit
 #print axioms i_is_forced
 #print axioms no_real_only
 #print axioms square_on_menu
-#print axioms menu_has_no_table
+#print axioms set_has_no_table

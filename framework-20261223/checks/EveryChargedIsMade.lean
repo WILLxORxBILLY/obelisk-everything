@@ -1,6 +1,5 @@
-/-! # Step 62 for every size: in a world grown from one witness, firing makes every charged meaning.
-Lean 4.15.0 core, no Mathlib. This replaces the scan (up to four disclosures) and the cited classification.
-A world is a set of meanings with fusion `add`, comparison `B` and charge `q` (F7, F8, step 23). -/
+/-! # Step 62 for every size: firing makes every charged meaning, after any number of disclosures.
+Lean 4.15.0 core, no Mathlib. A frame is a set of meanings with fusion `add`, comparison `B` and charge `q` (F7, F8, step 23). -/
 set_option autoImplicit false
 set_option linter.unusedVariables false
 namespace EveryChargedIsMade
@@ -35,8 +34,8 @@ theorem same {a b : W.V} (h : W.add a b = W.z) : a = b := by
   have k := W.cancel a b; rw [h, W.addz] at k; exact k
 end Wd
 
-/-- One disclosure (steps 59, 62). The new meanings are v + a·r + b·ρ: r is the difference between the trace and its meaning,
-uncharged and silent to the old world; ρ is silent to the old world, other to r, with any charge c. -/
+/-- One disclosure (steps 59, 62). The new meanings are v + a·r + b·ρ: r is the difference between the trace and its meaning, uncharged and silent
+to the old frame; ρ is silent to the old frame, other to r, with any charge c. -/
 def ext (W : Wd) (c : Bool) : Wd where
   V := W.V × Bool × Bool
   add x y := (W.add x.1 y.1, xor x.2.1 y.2.1, xor x.2.2 y.2.2)
@@ -63,7 +62,7 @@ inductive Made (W : Wd) (start : W.V → Prop) : W.V → Prop
   | base {v} : start v → Made W start v
   | fire {a x} : Made W start a → Made W start x → W.B a x = true → Made W start (W.add a x)
 
-/-- The first witness: u, v, u + v, all charged. -/
+/-- The first charge plane: u, v, u + v, all charged. -/
 def pair : Wd where
   V := Bool × Bool
   add x y := (xor x.1 y.1, xor x.2 y.2)
@@ -80,15 +79,13 @@ def pair : Wd where
   charge := by rintro ⟨a, b⟩ ⟨c, d⟩; cases a <;> cases b <;> cases c <;> cases d <;> rfl
 def pairStart (x : pair.V) : Prop := x = (true, false) ∨ x = (false, true)
 
-/-- **Worlds grown from one witness.** Each step picks any charged meaning m to disclose and any old meaning w for what else the
-reader reads, with w silent to m (so that the reader tells the trace from its twin). The new start items are the trace t = m + r and
-the reader w + ρ, and ρ's charge is the one that makes the reader charged. -/
+/-- **Frames grown from one plane.** Each step picks any charged meaning m to disclose and any old meaning w for what else the reader reads. -/
 inductive Grown : (W : Wd) → (W.V → Prop) → Prop
   | one : Grown pair pairStart
   | disclose {W : Wd} {start : W.V → Prop} (h : Grown W start) (m w : W.V) (hm : W.q m = true) (hw : W.B m w = false) :
       Grown (ext W (!(W.q w))) (fun x => (start x.1 ∧ x.2 = (false, false)) ∨ x = (m, true, false) ∨ x = (w, false, true))
 
-/-- The three facts that carry the induction. -/
+/-- The three statements that carry the induction. -/
 structure Good (W : Wd) : Prop where
   some : ∃ v, W.q v = true
   hasOther : ∀ v, W.q v = true → ∃ y, W.q y = true ∧ W.B v y = true
@@ -181,7 +178,7 @@ theorem every_charged_is_made {W : Wd} {start : W.V → Prop} (h : Grown W start
   | @disclose W start hG m w hm hw ih =>
       have G := grown_is_good hG
       let S : (ext W (!(W.q w))).V → Prop := fun x => (start x.1 ∧ x.2 = (false, false)) ∨ x = (m, true, false) ∨ x = (w, false, true)
-      -- the old world stays made
+      -- 
       have old : ∀ v, Made W start v → Made (ext W (!(W.q w))) S (v, false, false) := by
         intro v hv
         induction hv with

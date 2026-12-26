@@ -1,0 +1,14 @@
+# Ports beyond the words (step 82). Cases: all ports (a, b) with entries from -3 to 3 and no common factor.
+# is_word = one of the four ports of the lines Z and X. The line U goes through (1, 1), a port of X, and (0, 1), a port of Z.
+model Ports {
+  case [p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18, p19, p20, p21, p22, p23, p24, p25, p26, p27, p28, p29, p30, p31]
+}
+read is_word = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read after_Z = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read after_X = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read after_U = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+# the word lines keep the words
+prove force(is_word, 1, after_Z, 1)
+prove force(is_word, 1, after_X, 1)
+# a line that joins a port of X to a port of Z does not
+prove force(is_word, 1, after_U, "free")
