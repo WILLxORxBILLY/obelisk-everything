@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 85, 2026-12-26. **Start with `STATE.md`**: the short, current map of decisions, results, withdrawals and open items, and how to rerun every check. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 86, 2026-12-26. **Start with `STATE.md`**: the short, current map of decisions, results, withdrawals and open items, and how to rerun every check. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
 0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28, 02:52 and 03:49 UTC and ten more from 18:19 to 21:15 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 21, 00:40 to about 13:49 UTC (9:40 PM to 10:49 AM phone time). They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
@@ -671,6 +671,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
+
+**Version 86.** Premise ledger (`PREMISE-LEDGER.md`): every premise marked as register, Billy or session-supplied. The forced bare-frame results rest on the register and his decisions alone; the weights results also rest on five session choices (rounds, counting items per meaning, one trace per pair, each pair once, finite start), which no decision of his fixes. Two memory notes carry session-written rules (order as "what each step needs"; records "beside" the comparison space), flagged.
 
 **Version 85.** The process as an exact law of readings: the next reading bias of each probe is r(a)^2 minus an otherness correction W(a), over 1 - W(0); composition multiplies readings. Convergence restated in the own observables of the frame.
 

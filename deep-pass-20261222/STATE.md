@@ -45,6 +45,10 @@ The gap costs no mathematics (`lens_check.py`): for any otherness table a symple
 Why equal weight (`casimir_check.py`): the weightings invariant under the group a family generates have one dimension per simple piece of its algebra (Schur); on the connected families that is equal weight alone, the Casimir; the split 6-set, so(4) = su(2)+su(2), leaves the balance between pieces free, which is where the process lets the leading piece take all.
 Why equal weight is a fixed point (`killing_check.py`): the number of family members other to P is the Killing form K(P,P) over -4 (anti-Hermitian basis), so on a simple family it is the same for every P (Schur); hence the same number of positive pairs per meaning, proved rather than only checked.
 
+## Premises: who supplied what
+
+`PREMISE-LEDGER.md` lists every premise the results use, as register (R), Billy (B) or session-supplied (S). The forced bare-frame results rest on R and B alone. The weights results also rest on S1 to S5 (rounds, counting items per meaning, one trace per pair, each pair once, finite start), which no decision of Billy's fixes.
+
 ## Open
 
 - The process as a law of readings (`reading_law_check.py`, exact): each probe's next reading bias is r'(a) = [r(a)^2 - W(a)] / [1 - W(0)], W(a) = sum_b p(b)(-1)^B(a,b) r(a+b); composition multiplies readings, the otherness of the pair corrects. Convergence restated in the frame's own observables; not proved.
