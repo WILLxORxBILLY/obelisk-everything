@@ -29,7 +29,7 @@ Every check is my own code, written from the source's stated rules. None runs co
 | `lean/Chain.lean` | `lean/Chain.log` | My own Lean proofs (Lean 4.15.0, core only), general rather than finite: the spine (the test, repair, force, the turn algebra, release) and the record's larger theorems that core Lean can reach. Among them: Four-Name, Cycle Parity and transfer, Complete Graph, Transport Dichotomy, symplectic basis (F4/F7), bounded futures (F21), and D5's constant 1. Section 1.19, rows 1 to 36. |
 | `lean/NoIdle.lean` | `lean/NoIdle.log` | My Lean 4.36.0 proof (core only, with `grind`) of the record's No Idle State Theorem (section 1.19 row L1). |
 | `lean/Witness.lean` | `lean/Witness.log` | My Lean 4.36.0 proofs of the `witness` word: ω = tr(C[A,B]) at a shared port, and sq[C,N] = ω² (section 1.19 row L2). |
-| `lean_deps.py` | `lean/Deps.log` | The dependency map of my Lean proofs, read by Lean from the proof terms (`lean/Deps.lean`): for each theorem, the theorems of mine it uses directly. |
+| `lean_deps.py` | `lean/Deps.log`, `lean/Hyps.log` | The dependency map of my Lean proofs, read by Lean from the proof terms (`lean/Deps.lean`): for each theorem, the theorems of mine it uses directly. And the hypotheses in each statement (`lean/Hyps.lean`): what each result takes as given. |
 | `lean_audit.py` | `lean_audit.log` | A read-only scan of the collection's 4,420 Lean files for `sorry`, `admit`, axioms and `native_decide`. |
 | `study_index_check.py` | `study_index_check.log` | Checks all 464 quotes in `STUDY-INDEX.md` against their named file and line, PDFs and Word files included. |
 | `quote_check.py` | `quote_check.log`, `quote_check_full.log` (with `--full`) | Looks up every quotation in `ALGORITHM.md` in the collection. |

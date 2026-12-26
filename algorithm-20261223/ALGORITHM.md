@@ -863,6 +863,28 @@ These are general theorems, not finite cases:
 
 My reading of this map: no proof cites `recovery_iff_constant_on_fibres` as a lemma. Most state or use the test's own condition, equal records give equal answers, directly. So in this chain the test works as the shared definition. The proofs that need a map built out of records each build their own, and none cites row 1. They are row 1 itself (the decoder), row 2 (`repair_alphabet`: an injection per fibre), row 10 (the message as its class), row 16 (the action on records), row 21 (the formula) and row 22 (the potential r).
 
+**What each proof takes as given.** Lean also lists the hypotheses in every statement (`checks/lean/Hyps.lean`, log `checks/lean/Hyps.log`). Sorted by kind, for the named theorems:
+
+| Supplied structure | Rows that assume it |
+|---|---|
+| nothing beyond the data (types and maps) | 1 to 7, 10, 12, 13, 15 to 21, 23, 24, 40 |
+| the comparison structure (an exponent-two group with an alternating form) | 8, 9, 11, 14, 25, 27, 32, 33, 35, 36 |
+| a separating space | 33, 35, 36 |
+| a nonzero element | 32, 33, 36 |
+| a positive pair | 9, 14, 33, 34 |
+| a symmetric table or relation | 22, 25, 37, 39 |
+| a zero diagonal | 25, 34, 37 |
+| a finite listing of the cases | 26, 28 to 31, 37, 38, 42 |
+| a spanning list | 14, 27, 35 |
+| a connected graph | 22 (row 39 removes it) |
+| injective, that is reversible, commands | 42 |
+| consistent evidence | 41 |
+
+My reading:
+- The test and everything shaped like it take nothing but the data. Structure enters only where a result is about comparison (the group with its alternating form), about a raw table (symmetry, zero diagonal), about counting (a finite listing), or about reversibility (injective commands).
+- This is an exact inventory of what these proofs take as given. Lean rejects any use beyond it.
+- It does not settle the record's open question of whether that structure is forced by Obelisk's premises (F12, and NEXT.md section 3). It does say, per result, exactly what would have to be forced.
+
 Together they confirm in Lean what the sibling framework walkthrough (agent-written) calls "the one comparison B and its one test, read at a different level" (`framework-20261223/FRAMEWORK.md` on branch `claude/obelisk-framework-walkthrough`): the crossing law, the witness flip, composition, the repair criterion and the release law all follow from the test and the turn algebra.
 
 **2. The record's own Lean, read for gaps** (`checks/lean_audit.py`, log `checks/lean_audit.log`). This is reading only: nothing in the collection was compiled or run. The task forbids running programs from the collection, and most of its Lean needs Lean 4.36 and Mathlib.
