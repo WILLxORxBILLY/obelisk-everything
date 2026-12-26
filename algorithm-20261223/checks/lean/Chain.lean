@@ -4429,7 +4429,835 @@ theorem junction_exact_graph (hes : ∀ e ∈ es, e.1 ≠ e.2) {S : List (V × V
   rw [junction_exact (graphBlocks es hes hconn) hes hsens hconn x β₁ β₂]
   exact ⟨fun h σ hσ z z' hz hz' h1 h2 => h σ hσ z z' ⟨hz, h1⟩ ⟨hz', h2⟩,
     fun h σ hσ z z' hz hz' => h σ hσ z z' hz.1 hz'.1 hz.2 hz'.2⟩
+omit [DecidableEq V] in
+theorem lastV_of_split (x w : V) (mp A R0 : List V) (h : x :: mp = A ++ w :: R0) : lastV x mp = lastV w R0 := by
+  cases A with
+  | nil => obtain ⟨rfl, rfl⟩ := List.cons.inj h; rfl
+  | cons a A =>
+    have h' : x :: mp = a :: (A ++ w :: R0) := h
+    rw [(List.cons.inj h').2, lastV_split']
+omit [DecidableEq V] in
+theorem split_last_eq (A R L : List V) (w v : V) (hwv : w ≠ v) (h : A ++ w :: R = L ++ [v]) :
+    ∃ R0, R = R0 ++ [v] ∧ L = A ++ w :: R0 := by
+  rcases List.eq_nil_or_concat R with rfl | ⟨R0, r, hr⟩
+  · exact absurd (concat_inj _ _ _ _ h).2 hwv
+  · rw [List.concat_eq_append] at hr
+    subst hr
+    have h2 := concat_inj (A ++ w :: R0) L r v (by rw [← h]; simp)
+    exact ⟨R0, by rw [h2.2], h2.1.symm⟩
+theorem block_entrance (hes : ∀ e ∈ es, e.1 ≠ e.2) (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (x : V) (B : V × V) (v0 : V) (hv0 : GMem es B v0) :
+    ∃ e, GMem es B e ∧ ¬ (e ≠ x ∧ gblk es x e = B) ∧ ∀ v, GMem es B v → v ≠ e → v ≠ x ∧ gblk es x v = B := by
+  by_cases hxB : GMem es B x
+  · exact ⟨x, hxB, fun h => h.1 rfl, fun v hv hvx => ⟨hvx, gb_ent_self x B v hxB hv hvx⟩⟩
+  -- a non-token: the first site of B on a path from x
+  have hv0x : v0 ≠ x := fun e => hxB (e ▸ hv0)
+  obtain ⟨m, hm⟩ := exists_spath hconn x v0 (Ne.symm hv0x)
+  obtain ⟨A, w, R, hAR, hw, hA⟩ := first_hit (fun y => GMem es B y) (x :: (m ++ [v0]))
+    ⟨v0, by simp, hv0⟩
+  have hAne : A ≠ [] := by
+    rintro rfl
+    exact hxB ((List.cons.inj hAR).1 ▸ hw)
+  obtain ⟨A', hA'⟩ : ∃ A', A = x :: A' := by
+    cases A with
+    | nil => exact absurd rfl hAne
+    | cons a A' => exact ⟨A', by rw [(List.cons.inj hAR).1]⟩
+  subst hA'
+  have hwpath : SPath es x w A' := by
+    have e0 : x :: (m ++ [v0]) = (x :: (A' ++ [w])) ++ R := by rw [hAR]; simp
+    refine ⟨?_, ?_⟩
+    · exact (List.sublist_append_left _ R).nodup (e0 ▸ hm.1)
+    · have := (chn_walk x _).mpr hm.2
+      rw [e0] at this
+      exact (chn_walk x _).mp (chn_prefix _ R this)
+  have hwx : w ≠ x := fun e => hxB (e ▸ hw)
+  have hwnt : ¬ (w ≠ x ∧ gblk es x w = B) := by
+    rintro ⟨_, hg⟩
+    rw [gblk_path x w A' hwpath] at hg
+    have hp : GMem es (canon es (lastV x A', w)) (lastV x A') :=
+      gmem_of_edge hes _ (spath_adj x w A' hwpath) _ (Or.inl rfl)
+    rw [hg] at hp
+    exact hA (lastV x A') (lastV_mem x A') hp
+  refine ⟨w, hw, hwnt, fun v hv hvw => ⟨fun e => hxB (e ▸ hv), ?_⟩⟩
+  apply Classical.byContradiction
+  intro hgv
+  have hvx : v ≠ x := fun e => hxB (e ▸ hv)
+  obtain ⟨hcB, hBadj, fv, hfv, hBv, hvf⟩ := hv
+  obtain ⟨_, _, fw, hfw, hBw, hwf⟩ := hw
+  -- a path P from x to v, and Q from v to w with last edge in B
+  obtain ⟨mp, hmp⟩ := exists_spath hconn x v (Ne.symm hvx)
+  have hPv : canon es (lastV x mp, v) ≠ B := by rw [← gblk_path x v mp hmp]; exact hgv
+  obtain ⟨mq, hmq, hrq⟩ := path_in_class fv fw hfv (brel_trans _ _ _ (brel_symm _ _ hBv) hBw) v w hvf hwf hvw
+  have hQB : canon es (lastV v mq, w) = B := by
+    rw [← canon_eq _ _ hfv hrq, ← canon_eq _ _ hBadj hBv]
+    exact hcB
+  have hgw : gblk es x w ≠ B := fun h => hwnt ⟨hwx, h⟩
+  obtain ⟨A, y, R, hPAR, hyQ, hAQ⟩ := first_hit (fun y => y ∈ v :: (mq ++ [w])) (x :: (mp ++ [v]))
+    ⟨v, by simp, List.mem_cons_self v _⟩
+  obtain ⟨U, W, hUW⟩ := List.append_of_mem hyQ
+  have hPn := hmp.1
+  have hPc := (chn_walk x _).mpr hmp.2
+  have hQn := hmq.1
+  have hQc := (chn_walk v _).mpr hmq.2
+  by_cases hyw : y = w
+  · subst hyw
+    obtain ⟨R0, hR0, hxm⟩ := split_last_eq A R (x :: mp) y v hvw.symm (by rw [← hPAR]; rfl)
+    have hsuf : x :: (mp ++ [v]) = A ++ (y :: (R0 ++ [v])) := by rw [hPAR, hR0]
+    have hR : SPath es y v R0 := ⟨(List.sublist_append_right A _).nodup (hsuf ▸ hPn),
+      (chn_walk y _).mp (chn_suffix A _ (hsuf ▸ hPc))⟩
+    obtain ⟨mq', hmq', hrq'⟩ := path_in_class fw fv hfw (brel_trans _ _ _ (brel_symm _ _ hBw) hBv) y v hwf hvf hvw.symm
+    have hQ'B : canon es (lastV y mq', v) = B := by
+      rw [← canon_eq _ _ hfw hrq', ← canon_eq _ _ hBadj hBw]; exact hcB
+    apply hPv
+    rw [lastV_of_split x y mp A R0 hxm, ← hQ'B]
+    rcases two_paths y v R0 mq' hR.1 hR.2 hmq'.1 hmq'.2 with e | ⟨M, hc, h1, h2⟩
+    · rw [e]
+    · exact canon_eq _ _ (spath_adj y v R0 hR) (Or.inr ⟨v, M, hc, Or.inr h1, Or.inl h2⟩)
+  · obtain ⟨W0, hW0, hvm⟩ := split_last_eq U W (v :: mq) y w hyw (by rw [← hUW]; rfl)
+    have hlast : lastV v mq = lastV y W0 := lastV_of_split v y mq U W0 hvm
+    have hyW : (y :: (W0 ++ [w])).Nodup := by
+      have : v :: (mq ++ [w]) = U ++ (y :: (W0 ++ [w])) := by rw [hUW, hW0]
+      exact (List.sublist_append_right U _).nodup (this ▸ hQn)
+    have hyWc : Chn es (y :: (W0 ++ [w])) := by
+      have : v :: (mq ++ [w]) = U ++ (y :: (W0 ++ [w])) := by rw [hUW, hW0]
+      exact chn_suffix U _ (this ▸ hQc)
+    have hyWsub : ∀ z ∈ y :: (W0 ++ [w]), z ∈ v :: (mq ++ [w]) := by
+      intro z hz; rw [hUW, hW0]; exact List.mem_append_right U hz
+    apply hgw
+    cases A with
+    | nil =>
+      have hyx : y = x := (List.cons.inj hPAR).1.symm
+      subst hyx
+      rw [gblk_path y w W0 ⟨hyW, (chn_walk y _).mp hyWc⟩, ← hlast, hQB]
+    | cons a A' =>
+      have hax : a = x := (List.cons.inj hPAR).1.symm
+      subst hax
+      have hpre : Chn es ((a :: A') ++ [y]) := by
+        have : a :: (mp ++ [v]) = ((a :: A') ++ [y]) ++ R := by rw [hPAR]; simp
+        exact chn_prefix _ R (this ▸ hPc)
+      have hAn : (a :: A').Nodup := by
+        have : a :: (mp ++ [v]) = (a :: A') ++ (y :: R) := hPAR
+        exact (List.sublist_append_left _ _).nodup (this ▸ hPn)
+      have hnew : SPath es a w (A' ++ y :: W0) := by
+        refine ⟨?_, ?_⟩
+        · have e : a :: ((A' ++ y :: W0) ++ [w]) = (a :: A') ++ (y :: (W0 ++ [w])) := by simp
+          rw [e]
+          exact (nodup_app _ _).mpr ⟨hAn, hyW, fun z hz hz' => hAQ z hz (hyWsub z hz')⟩
+        · have e : a :: ((A' ++ y :: W0) ++ [w]) = (a :: A') ++ y :: (W0 ++ [w]) := by simp
+          apply (chn_walk a _).mp
+          rw [e]
+          exact (chn_split (a :: A') y (W0 ++ [w])).mpr ⟨hpre, hyWc⟩
+      rw [gblk_path a w _ hnew, lastV_split', ← hlast, hQB]
+open Classical in
+/-- The entrance of block B for the vacancy x: its one site that is not its token (x itself if B contains x). -/
+noncomputable def bent (es : List (V × V)) (x : V) (B : V × V) : V :=
+  if h : ∃ e, GMem es B e ∧ ¬ (e ≠ x ∧ gblk es x e = B) then Classical.choose h else x
+theorem bent_spec (hes : ∀ e ∈ es, e.1 ≠ e.2) (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (x : V) (B : V × V) (v0 : V) (hv0 : GMem es B v0) :
+    GMem es B (bent es x B) ∧ ¬ (bent es x B ≠ x ∧ gblk es x (bent es x B) = B) ∧
+    ∀ v, GMem es B v → v ≠ bent es x B → v ≠ x ∧ gblk es x v = B := by
+  obtain ⟨e, he, hnt, htok⟩ := block_entrance hes hconn x B v0 hv0
+  have h : ∃ e, GMem es B e ∧ ¬ (e ≠ x ∧ gblk es x e = B) := ⟨e, he, hnt⟩
+  have hb : bent es x B = Classical.choose h := by unfold bent; rw [dif_pos h]
+  have hc := Classical.choose_spec h
+  have heq : Classical.choose h = e := by
+    apply Classical.byContradiction; intro hne
+    exact hc.2 (htok _ hc.1 hne)
+  rw [hb, heq]
+  exact ⟨he, hnt, htok⟩
+theorem bent_uniq (hes : ∀ e ∈ es, e.1 ≠ e.2) (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (x : V) (B : V × V) (v : V) (hv : GMem es B v) (hnt : ¬ (v ≠ x ∧ gblk es x v = B)) : v = bent es x B := by
+  apply Classical.byContradiction; intro hne
+  exact hnt ((bent_spec hes hconn x B v hv).2.2 v hv hne)
+theorem bent_self (hes : ∀ e ∈ es, e.1 ≠ e.2) (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (x : V) (B : V × V) (hx : GMem es B x) : bent es x B = x :=
+  (bent_uniq hes hconn x B x hx (fun h => h.1 rfl)).symm
+open Classical in
+/-- The block through which a site v is reached from the vacancy x (for v = x: a fixed block at x). -/
+noncomputable def pblk (es : List (V × V)) (x v : V) : V × V :=
+  if v = x then (match es.find? (fun f => decide (f.1 = x ∨ f.2 = x)) with
+    | some f => canon es f | none => (x, x)) else gblk es x v
+theorem pblk_mem (hes : ∀ e ∈ es, e.1 ≠ e.2) (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (h3 : ∀ a : V, ∃ z, z ≠ a) (x v : V) : GMem es (pblk es x v) v := by
+  unfold pblk
+  by_cases hv : v = x
+  · rw [if_pos hv]; subst hv
+    obtain ⟨z, hz⟩ := h3 v
+    obtain ⟨l, hw, hl⟩ := hconn v z
+    obtain ⟨b, hb⟩ := walk_first_nbr v z hz l hw hl
+    have hex : ∃ f ∈ es, (f.1 = v ∨ f.2 = v) := by
+      rcases hb.2 with h | h
+      · exact ⟨(v, b), h, Or.inl rfl⟩
+      · exact ⟨(b, v), h, Or.inr rfl⟩
+    cases hf : es.find? (fun f => decide (f.1 = v ∨ f.2 = v)) with
+    | none =>
+      rw [List.find?_eq_none] at hf
+      obtain ⟨f, hfe, hfv⟩ := hex
+      exact absurd (decide_eq_true hfv) (hf f hfe)
+    | some f =>
+      have hfe := List.mem_of_find?_eq_some hf
+      have hfv : f.1 = v ∨ f.2 = v := by have := List.find?_some hf; simpa using this
+      exact gmem_of_edge hes f (jadj_of_mem hes f hfe) v hfv
+  · rw [if_neg hv]; exact gb_tok_mem hes hconn x v hv
+/-- A block that does not start the record: its entrance is a sensor end and it is not the block through which that
+    end is reached. Its parent is that block. -/
+def NonRoot (es : List (V × V)) (D : V → Prop) (x : V) (C : V × V) : Prop :=
+  D (bent es x C) ∧ C ≠ pblk es x (bent es x C)
+noncomputable def parB (es : List (V × V)) (x : V) (C : V × V) : V × V := pblk es x (bent es x C)
+inductive Anc (es : List (V × V)) (D : V → Prop) (x : V) : V × V → V × V → Prop
+  | refl (C : V × V) : Anc es D x C C
+  | step (C R : V × V) : NonRoot es D x C → Anc es D x (parB es x C) R → Anc es D x C R
+theorem anc_unique (D : V → Prop) (x : V) (C R1 R2 : V × V) (h1 : Anc es D x C R1) (h2 : Anc es D x C R2)
+    (r1 : ¬ NonRoot es D x R1) (r2 : ¬ NonRoot es D x R2) : R1 = R2 := by
+  induction h1 with
+  | refl C =>
+    cases h2 with
+    | refl => rfl
+    | step _ _ hn _ => exact absurd hn r1
+  | step C R hn _ ih =>
+    cases h2 with
+    | refl => exact absurd hn r2
+    | step _ _ _ h' => exact ih h' r1
+/-- Every site of a sensor's block set links to the block through which that site is reached: either it is that
+    block, or it is a non-root whose parent is that block. -/
+theorem link_pblk (hes : ∀ e ∈ es, e.1 ≠ e.2) (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (D : V → Prop) (x v : V) (hD : D v) (C : V × V) (hC : GMem es C v) :
+    C = pblk es x v ∨ (NonRoot es D x C ∧ parB es x C = pblk es x v ∧ bent es x C = v) := by
+  by_cases hv : v = x
+  · subst hv
+    have hb := bent_self hes hconn v C hC
+    by_cases hc : C = pblk es v v
+    · exact Or.inl hc
+    · exact Or.inr ⟨⟨by rw [hb]; exact hD, by rw [hb]; exact hc⟩, by unfold parB; rw [hb], hb⟩
+  · have hp : pblk es x v = gblk es x v := by unfold pblk; rw [if_neg hv]
+    by_cases hc : C = gblk es x v
+    · exact Or.inl (hc.trans hp.symm)
+    · have hb := bent_uniq hes hconn x C v hC (fun h => hc h.2.symm)
+      exact Or.inr ⟨⟨by rw [← hb]; exact hD, by rw [← hb, hp]; exact hc⟩, by unfold parB; rw [← hb], hb.symm⟩
+/-- The first site of a block reached along a simple path from x is its entrance, and lies strictly before any of its
+    tokens. -/
+theorem path_through_entrance (hes : ∀ e ∈ es, e.1 ≠ e.2) (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (x v : V) (m : List V) (hm : SPath es x v m) (hvx : v ≠ x) (hxG : ¬ GMem es (gblk es x v) x) :
+    ∃ m', SPath es x (bent es x (gblk es x v)) m' ∧ m'.length < m.length := by
+  have hvG := gb_tok_mem hes hconn x v hvx
+  obtain ⟨A, w, R, hAR, hw, hA⟩ := first_hit (fun y => GMem es (gblk es x v) y) (x :: (m ++ [v]))
+    ⟨v, by simp, hvG⟩
+  obtain ⟨A', hA'⟩ : ∃ A', A = x :: A' := by
+    cases A with
+    | nil => exact absurd ((List.cons.inj hAR).1 ▸ hw) hxG
+    | cons a A' => exact ⟨A', by rw [(List.cons.inj hAR).1]⟩
+  subst hA'
+  have e0 : x :: (m ++ [v]) = (x :: (A' ++ [w])) ++ R := by rw [hAR]; simp
+  have hwpath : SPath es x w A' := by
+    refine ⟨(List.sublist_append_left _ R).nodup (e0 ▸ hm.1), ?_⟩
+    have := (chn_walk x _).mpr hm.2
+    rw [e0] at this
+    exact (chn_walk x _).mp (chn_prefix _ R this)
+  have hwnt : ¬ (w ≠ x ∧ gblk es x w = gblk es x v) := by
+    rintro ⟨_, hg⟩
+    rw [gblk_path x w A' hwpath] at hg
+    have hp : GMem es (canon es (lastV x A', w)) (lastV x A') :=
+      gmem_of_edge hes _ (spath_adj x w A' hwpath) _ (Or.inl rfl)
+    rw [hg] at hp
+    exact hA (lastV x A') (lastV_mem x A') hp
+  have hwb := bent_uniq hes hconn x _ w hw hwnt
+  refine ⟨A', hwb ▸ hwpath, ?_⟩
+  have hl := congrArg List.length hAR
+  simp at hl
+  rcases List.eq_nil_or_concat R with rfl | ⟨R0, r, hr⟩
+  · exfalso
+    have := concat_inj (x :: m) (x :: A') v w (by rw [show (x :: m) ++ [v] = x :: (m ++ [v]) from rfl, hAR])
+    have hvb : v = bent es x (gblk es x v) := this.2.trans hwb
+    exact (bent_spec hes hconn x _ v hvG).2.1 (by rw [← hvb]; exact ⟨hvx, rfl⟩)
+  · rw [List.concat_eq_append] at hr; subst hr; simp at hl; omega
+theorem pblk_root (hes : ∀ e ∈ es, e.1 ≠ e.2) (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (h3 : ∀ a : V, ∃ z, z ≠ a) (D : V → Prop) (x : V) : ¬ NonRoot es D x (pblk es x x) := by
+  intro ⟨_, hne⟩
+  rw [bent_self hes hconn x _ (pblk_mem hes hconn h3 x x)] at hne
+  exact hne rfl
+/-- Following parents always ends at a root (strong induction on the length of a path to the entrance). -/
+theorem anc_exists (hes : ∀ e ∈ es, e.1 ≠ e.2) (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (h3 : ∀ a : V, ∃ z, z ≠ a) (D : V → Prop) (x : V) (C : V × V) (hC : ∃ v, GMem es C v) :
+    ∃ R, Anc es D x C R ∧ ¬ NonRoot es D x R ∧ ∃ v, GMem es R v := by
+  have base : ∀ C, (∃ v, GMem es C v) → bent es x C = x →
+      ∃ R, Anc es D x C R ∧ ¬ NonRoot es D x R ∧ ∃ v, GMem es R v := by
+    intro C hC hb
+    by_cases hn : NonRoot es D x C
+    · exact ⟨pblk es x x, Anc.step C _ hn (by unfold parB; rw [hb]; exact Anc.refl _),
+        pblk_root hes hconn h3 D x, x, pblk_mem hes hconn h3 x x⟩
+    · exact ⟨C, Anc.refl C, hn, hC⟩
+  have main : ∀ k : Nat, ∀ C : V × V, (∃ v, GMem es C v) →
+      (bent es x C = x ∨ ∃ m, SPath es x (bent es x C) m ∧ m.length < k) →
+      ∃ R, Anc es D x C R ∧ ¬ NonRoot es D x R ∧ ∃ v, GMem es R v := by
+    intro k
+    induction k with
+    | zero =>
+      intro C hC h
+      rcases h with hb | ⟨m, _, hlt⟩
+      · exact base C hC hb
+      · exact absurd hlt (Nat.not_lt_zero _)
+    | succ k ih =>
+      intro C hC h
+      rcases h with hb | ⟨m, hm, hlt⟩
+      · exact base C hC hb
+      · by_cases hn : NonRoot es D x C
+        · by_cases hbx : bent es x C = x
+          · exact base C hC hbx
+          · have hG : parB es x C = gblk es x (bent es x C) := by unfold parB pblk; rw [if_neg hbx]
+            have hbG : GMem es (parB es x C) (bent es x C) := by rw [hG]; exact gb_tok_mem hes hconn x _ hbx
+            have hgood : bent es x (parB es x C) = x ∨
+                ∃ m', SPath es x (bent es x (parB es x C)) m' ∧ m'.length < k := by
+              rw [hG]
+              by_cases hxG : GMem es (gblk es x (bent es x C)) x
+              · exact Or.inl (bent_self hes hconn x _ hxG)
+              · obtain ⟨m', hm', hlt'⟩ := path_through_entrance hes hconn x _ m hm hbx hxG
+                exact Or.inr ⟨m', hm', by omega⟩
+            obtain ⟨R, hR, hr, hRb⟩ := ih (parB es x C) ⟨_, hbG⟩ hgood
+            exact ⟨R, Anc.step C R hn hR, hr, hRb⟩
+        · exact ⟨C, Anc.refl C, hn, hC⟩
+  by_cases hb : bent es x C = x
+  · exact main 0 C hC (Or.inl hb)
+  · obtain ⟨m, hm⟩ := exists_spath hconn x (bent es x C) (Ne.symm hb)
+    exact main (m.length + 1) C hC (Or.inr ⟨m, hm, Nat.lt_succ_self _⟩)
+theorem anc_par_inv (D : V → Prop) (x : V) (C R : V × V) (hn : NonRoot es D x C) (h : Anc es D x C R)
+    (hr : ¬ NonRoot es D x R) : Anc es D x (parB es x C) R := by
+  cases h with
+  | refl => exact absurd hn hr
+  | step _ _ _ h' => exact h'
+/-- Blocks that share a sensor end have the same root. -/
+theorem link_same_root (hes : ∀ e ∈ es, e.1 ≠ e.2) (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (D : V → Prop) (x v : V) (hD : D v) (C C' R R' : V × V) (hC : GMem es C v) (hC' : GMem es C' v)
+    (hR : Anc es D x C R) (hr : ¬ NonRoot es D x R) (hR' : Anc es D x C' R') (hr' : ¬ NonRoot es D x R') : R = R' := by
+  have toP : ∀ B Q, GMem es B v → Anc es D x B Q → ¬ NonRoot es D x Q → Anc es D x (pblk es x v) Q := by
+    intro B Q hB hQ hq
+    rcases link_pblk hes hconn D x v hD B hB with e | ⟨hn, hp, _⟩
+    · exact e ▸ hQ
+    · exact hp ▸ anc_par_inv D x B Q hn hQ hq
+  exact anc_unique D x _ R R' (toP C R hC hR hr) (toP C' R' hC' hR' hr') hr hr'
+theorem block_token (hes : ∀ e ∈ es, e.1 ≠ e.2) (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (x : V) (C : V × V) (v : V) (hv : GMem es C v) : ∃ t, t ≠ x ∧ gblk es x t = C := by
+  obtain ⟨hcC, hCadj, f, hf, hCf, _⟩ := hv
+  have m1 : GMem es C f.1 := ⟨hcC, hCadj, f, hf, hCf, Or.inl rfl⟩
+  have m2 : GMem es C f.2 := ⟨hcC, hCadj, f, hf, hCf, Or.inr rfl⟩
+  have tok := (bent_spec hes hconn x C f.1 m1).2.2
+  by_cases h1 : f.1 = bent es x C
+  · have h2 : f.2 ≠ bent es x C := fun e => hf.1 (h1.trans e.symm)
+    exact ⟨f.2, (tok f.2 m2 h2).1, (tok f.2 m2 h2).2⟩
+  · exact ⟨f.1, (tok f.1 m1 h1).1, (tok f.1 m1 h1).2⟩
+/-- The sensor ends. -/
+def DS (S : List (V × V)) (v : V) : Prop := ∃ σ ∈ S, σ.1 = v ∨ σ.2 = v
+open Classical in
+/-- The root of a block's group. -/
+noncomputable def rootOf (es S : List (V × V)) (x : V) (C : V × V) : V × V :=
+  if h : ∃ R, Anc es (DS S) x C R ∧ ¬ NonRoot es (DS S) x R then Classical.choose h else C
+theorem rootOf_spec (hes : ∀ e ∈ es, e.1 ≠ e.2) (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (h3 : ∀ a : V, ∃ z, z ≠ a) (S : List (V × V)) (x : V) (C : V × V) (hC : ∃ v, GMem es C v) :
+    Anc es (DS S) x C (rootOf es S x C) ∧ ¬ NonRoot es (DS S) x (rootOf es S x C) ∧
+      ∃ v, GMem es (rootOf es S x C) v := by
+  obtain ⟨R, hR, hr, hRv⟩ := anc_exists hes hconn h3 (DS S) x C hC
+  have h : ∃ R, Anc es (DS S) x C R ∧ ¬ NonRoot es (DS S) x R := ⟨R, hR, hr⟩
+  have e : rootOf es S x C = Classical.choose h := by unfold rootOf; rw [dif_pos h]
+  have hc := Classical.choose_spec h
+  have hu : Classical.choose h = R := anc_unique _ x C _ R hc.1 hR hc.2 hr
+  rw [e]
+  exact ⟨hc.1, hc.2, hu ▸ hRv⟩
+theorem same_root_link (hes : ∀ e ∈ es, e.1 ≠ e.2) (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (h3 : ∀ a : V, ∃ z, z ≠ a) (S : List (V × V)) (x v : V) (hD : DS S v) (C C' : V × V)
+    (hC : GMem es C v) (hC' : GMem es C' v) : rootOf es S x C = rootOf es S x C' := by
+  have s1 := rootOf_spec hes hconn h3 S x C ⟨v, hC⟩
+  have s2 := rootOf_spec hes hconn h3 S x C' ⟨v, hC'⟩
+  exact link_same_root hes hconn (DS S) x v hD C C' _ _ hC hC' s1.1 s1.2.1 s2.1 s2.2.1
+/-- A token is seen when its block contains a sensor end. -/
+def Seen (es S : List (V × V)) (x z : V) : Prop := z ≠ x ∧ ∃ v, DS S v ∧ GMem es (gblk es x z) v
+theorem anc_const (hes : ∀ e ∈ es, e.1 ≠ e.2) (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (h3 : ∀ a : V, ∃ z, z ≠ a) (S : List (V × V)) (x : V) (δ : V → Bool)
+    (hc : ∀ σ ∈ S, JConst (graphBlocks es hes hconn) x σ δ) (C R : V × V) (h : Anc es (DS S) x C R) :
+    (∃ v, DS S v ∧ GMem es C v) → ∀ t t', t ≠ x → gblk es x t = C → t' ≠ x → gblk es x t' = R → δ t = δ t' := by
+  induction h with
+  | refl C =>
+    rintro ⟨v, ⟨σ, hσ, hv⟩, hCv⟩ t t' ht htC ht' ht'C
+    have tok : ∀ u, u ≠ x → gblk es x u = C → TokP (graphBlocks es hes hconn) x σ u := by
+      intro u hu huC
+      refine ⟨hu, ?_⟩
+      show GMem es (gblk es x u) σ.1 ∨ GMem es (gblk es x u) σ.2
+      rw [huC]
+      rcases hv with e | e
+      · exact Or.inl (e ▸ hCv)
+      · exact Or.inr (e ▸ hCv)
+    exact hc σ hσ t t' (tok t ht htC) (tok t' ht' ht'C)
+  | step C R hn _ ih =>
+    rintro ⟨v, _, hCv⟩ t t' ht htC ht' ht'C
+    obtain ⟨σ, hσ, hw⟩ := hn.1
+    have hCw : GMem es C (bent es x C) := (bent_spec hes hconn x C v hCv).1
+    have hPw : GMem es (parB es x C) (bent es x C) := pblk_mem hes hconn h3 x _
+    obtain ⟨t'', ht'', ht''P⟩ := block_token hes hconn x _ _ hPw
+    have tokw : ∀ u B, u ≠ x → gblk es x u = B → GMem es B (bent es x C) →
+        TokP (graphBlocks es hes hconn) x σ u := by
+      intro u B hu huB hB
+      refine ⟨hu, ?_⟩
+      show GMem es (gblk es x u) σ.1 ∨ GMem es (gblk es x u) σ.2
+      rw [huB]
+      rcases hw with e | e
+      · exact Or.inl (e ▸ hB)
+      · exact Or.inr (e ▸ hB)
+    have e1 := hc σ hσ t t'' (tokw t C ht htC hCw) (tokw t'' _ ht'' ht''P hPw)
+    rw [e1]
+    exact ih ⟨bent es x C, ⟨σ, hσ, hw⟩, hPw⟩ t'' t' ht'' ht''P ht' ht'C
+/-- The exact rule in group form: two starts with the same vacancy are equivalent exactly when their bit difference
+    is constant on each group of seen tokens (tokens whose blocks have the same root). -/
+theorem junction_groups (hes : ∀ e ∈ es, e.1 ≠ e.2) {S : List (V × V)} (hsens : ∀ σ ∈ S, JAdj es σ.1 σ.2)
+    (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y) (h3 : ∀ a : V, ∃ z, z ≠ a) (x : V) (β₁ β₂ : V → Bool) :
+    JEquiv es S (x, β₁) (x, β₂) ↔ ∀ z z', Seen es S x z → Seen es S x z' →
+      rootOf es S x (gblk es x z) = rootOf es S x (gblk es x z') → xor (β₁ z) (β₂ z) = xor (β₁ z') (β₂ z') := by
+  rw [junction_exact (graphBlocks es hes hconn) hes hsens hconn x β₁ β₂]
+  constructor
+  · intro hc z z' ⟨hz, v, hDv, hv⟩ ⟨hz', v', hDv', hv'⟩ hroot
+    have s1 := rootOf_spec hes hconn h3 S x _ ⟨v, hv⟩
+    have s2 := rootOf_spec hes hconn h3 S x _ ⟨v', hv'⟩
+    obtain ⟨w, hw⟩ := s1.2.2
+    obtain ⟨tR, htR, htRR⟩ := block_token hes hconn x _ _ hw
+    have e1 := anc_const hes hconn h3 S x _ hc _ _ s1.1 ⟨v, hDv, hv⟩ z tR hz rfl htR htRR
+    have e2 := anc_const hes hconn h3 S x _ hc _ _ s2.1 ⟨v', hDv', hv'⟩ z' tR hz' rfl htR (htRR.trans hroot)
+    rw [e1, e2]
+  · intro hg σ hσ z z' hz hz'
+    have hE1 : GMem es (gblk es σ.1 σ.2) σ.1 := gb_adj_mem hes σ.1 σ.2 (hsens σ hσ)
+    have hE2 : GMem es (gblk es σ.1 σ.2) σ.2 := gb_tok_mem hes hconn σ.1 σ.2 (fun e => (hsens σ hσ).1 e.symm)
+    have toE : ∀ u, TokP (graphBlocks es hes hconn) x σ u →
+        Seen es S x u ∧ rootOf es S x (gblk es x u) = rootOf es S x (gblk es σ.1 σ.2) := by
+      intro u ⟨hu, hm⟩
+      rcases hm with hm | hm
+      · exact ⟨⟨hu, σ.1, ⟨σ, hσ, Or.inl rfl⟩, hm⟩,
+          same_root_link hes hconn h3 S x σ.1 ⟨σ, hσ, Or.inl rfl⟩ _ _ hm hE1⟩
+      · exact ⟨⟨hu, σ.2, ⟨σ, hσ, Or.inr rfl⟩, hm⟩,
+          same_root_link hes hconn h3 S x σ.2 ⟨σ, hσ, Or.inr rfl⟩ _ _ hm hE2⟩
+    obtain ⟨h1, r1⟩ := toE z hz
+    obtain ⟨h2, r2⟩ := toE z' hz'
+    exact hg z z' h1 h2 (r1.trans r2.symm)
 end JunctionGraph
+
+/-! ## 33. The Junction Theorem's count: N = n·2^{r(S)}. -/
+section JunctionCount
+open Classical
+theorem sum_ind {J : Type} [DecidableEq J] (j : J) : ∀ Ks : List J, Ks.Nodup → j ∈ Ks →
+    (Ks.map (fun k => if j = k then 1 else 0)).sum = 1
+  | [], _, h => absurd h (List.not_mem_nil j)
+  | k :: Ks, hn, h => by
+    rw [List.nodup_cons] at hn
+    simp only [List.map, List.sum_cons]
+    by_cases hjk : j = k
+    · subst hjk
+      rw [if_pos rfl, sum_map_zero _ Ks (fun y hy => if_neg (fun (e : j = y) => hn.1 (e ▸ hy)))]
+    · rw [if_neg hjk, sum_ind j Ks hn.2 (by rcases List.mem_cons.mp h with e | e; exact absurd e hjk; exact e)]
+/-- Counting by keys: the elements of a list, sorted by a key into a list of distinct keys. -/
+theorem count_by_key {I J : Type} [DecidableEq J] (g : I → J) (Ks : List J) (hK : Ks.Nodup) :
+    ∀ L : List I, (∀ i ∈ L, g i ∈ Ks) → (Ks.map (fun k => (L.filter (fun i => decide (g i = k))).length)).sum = L.length
+  | [], _ => sum_map_zero _ Ks (fun _ _ => rfl)
+  | i :: L, h => by
+    have ih := count_by_key g Ks hK L (fun j hj => h j (List.mem_cons_of_mem i hj))
+    have e : (fun k => ((i :: L).filter (fun i => decide (g i = k))).length) =
+        (fun k => (if g i = k then 1 else 0) + (L.filter (fun i => decide (g i = k))).length) := by
+      funext k
+      by_cases hk : g i = k
+      · rw [List.filter_cons_of_pos (by simp [hk]), if_pos hk]; simp only [List.length_cons]; omega
+      · rw [List.filter_cons_of_neg (by simp [hk]), if_neg hk]; simp
+    rw [e, sum_add_map, ih, sum_ind (g i) Ks hK (h i (List.mem_cons_self i L))]
+    simp only [List.length_cons]; omega
+/-- A filter missing exactly one element of another. -/
+theorem filter_succ {I : Type} (p q : I → Bool) (e : I) : ∀ L : List I, L.Nodup → e ∈ L → p e = true → q e = false →
+    (∀ y ∈ L, q y = true → p y = true) → (∀ y ∈ L, p y = true → q y = true ∨ y = e) →
+    (L.filter q).length + 1 = (L.filter p).length
+  | [], _, h, _, _, _, _ => absurd h (List.not_mem_nil e)
+  | a :: L, hn, he, hpe, hqe, hqp, hpq => by
+    rw [List.nodup_cons] at hn
+    have hiff : ∀ y ∈ L, y ≠ e → (p y = true ↔ q y = true) := fun y hy hye =>
+      ⟨fun h => (hpq y (List.mem_cons_of_mem a hy) h).resolve_right hye, hqp y (List.mem_cons_of_mem a hy)⟩
+    by_cases hae : a = e
+    · subst hae
+      rw [List.filter_cons_of_neg (by simp [hqe]), List.filter_cons_of_pos hpe, List.length_cons]
+      have : L.filter q = L.filter p := List.filter_congr (fun y hy => by
+        have := hiff y hy (fun e => hn.1 (e ▸ hy))
+        cases hp : p y <;> cases hq : q y <;> simp_all)
+      rw [this]
+    · have he' : e ∈ L := by rcases List.mem_cons.mp he with h | h; exact absurd h.symm hae; exact h
+      have ih := filter_succ p q e L hn.2 he' hpe hqe (fun y hy => hqp y (List.mem_cons_of_mem a hy))
+        (fun y hy => hpq y (List.mem_cons_of_mem a hy))
+      have ha := (hpq a (List.mem_cons_self a L))
+      cases hpa : p a
+      · have hqa : q a = false := by
+          cases hq : q a
+          · rfl
+          · rw [hqp a (List.mem_cons_self a L) hq] at hpa; cases hpa
+        rw [List.filter_cons_of_neg (by simp [hqa]), List.filter_cons_of_neg (by simp [hpa])]; exact ih
+      · have hqa : q a = true := ((hpq a (List.mem_cons_self a L) hpa).resolve_right hae)
+        rw [List.filter_cons_of_pos hqa, List.filter_cons_of_pos hpa]; simp only [List.length_cons]; omega
+variable {V : Type} [DecidableEq V] {es : List (V × V)}
+/-- The blocks: their canonical names (first edge of the block in the list of requests). -/
+noncomputable def blocksL (es : List (V × V)) : List (V × V) := es.filter (fun e => decide (canon es e = e))
+noncomputable def bsize (es : List (V × V)) (lV : List V) (C : V × V) : Nat :=
+  (lV.filter (fun v => decide (GMem es C v))).length
+noncomputable def bdeg (es : List (V × V)) (v : V) : Nat := ((blocksL es).filter (fun C => decide (GMem es C v))).length
+theorem mem_blocksL (hes : ∀ e ∈ es, e.1 ≠ e.2) (C : V × V) : C ∈ blocksL es ↔ ∃ v, GMem es C v := by
+  unfold blocksL
+  rw [List.mem_filter]
+  constructor
+  · rintro ⟨hC, hc⟩
+    have hc' : canon es C = C := of_decide_eq_true hc
+    have := gmem_of_edge hes C (jadj_of_mem hes C hC) C.1 (Or.inl rfl)
+    rw [hc'] at this
+    exact ⟨C.1, this⟩
+  · rintro ⟨v, hcC, hCadj, _⟩
+    exact ⟨hcC ▸ canon_mem C hCadj, decide_eq_true hcC⟩
+theorem nodup_blocksL (hesn : es.Nodup) : (blocksL es).Nodup := (List.filter_sublist es).nodup hesn
+/-- From any vacancy, a block B has exactly |B| − 1 tokens. -/
+theorem token_count (hes : ∀ e ∈ es, e.1 ≠ e.2) (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (lV : List V) (hVn : lV.Nodup) (hVall : ∀ v, v ∈ lV) (x : V) (C : V × V) (v0 : V) (hv0 : GMem es C v0) :
+    (lV.filter (fun z => decide (z ≠ x ∧ gblk es x z = C))).length + 1 = bsize es lV C := by
+  obtain ⟨hbm, hbnt, htok⟩ := bent_spec hes hconn x C v0 hv0
+  unfold bsize
+  apply filter_succ _ _ (bent es x C) lV hVn (hVall _) (decide_eq_true hbm) (by simpa using hbnt)
+  · intro y _ hy
+    have hy' : y ≠ x ∧ gblk es x y = C := of_decide_eq_true hy
+    exact decide_eq_true (hy'.2 ▸ gb_tok_mem hes hconn x y hy'.1)
+  · intro y _ hy
+    by_cases hyb : y = bent es x C
+    · exact Or.inr hyb
+    · exact Or.inl (decide_eq_true (htok y (of_decide_eq_true hy) hyb))
+/-- The sensor ends, the blocks meeting them, and the source's r(S). -/
+noncomputable def Dl (S : List (V × V)) (lV : List V) : List V := lV.filter (fun v => decide (DS S v))
+noncomputable def BD (es S : List (V × V)) : List (V × V) :=
+  (blocksL es).filter (fun C => decide (∃ v, DS S v ∧ GMem es C v))
+/-- "r(S) = Σ over blocks B meeting D of (|B|−2) + Σ over vertices v in A ∩ D of (d(v)−1)", with A the sites in two or
+    more blocks (the cut vertices). -/
+noncomputable def rS (es S : List (V × V)) (lV : List V) : Nat :=
+  ((BD es S).map (fun C => bsize es lV C - 2)).sum +
+    (((Dl S lV).filter (fun v => decide (2 ≤ bdeg es v))).map (fun v => bdeg es v - 1)).sum
+theorem seen_count (hes : ∀ e ∈ es, e.1 ≠ e.2) (hesn : es.Nodup) (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (S : List (V × V)) (lV : List V) (hVn : lV.Nodup) (hVall : ∀ v, v ∈ lV) (x : V) :
+    (lV.filter (fun z => decide (Seen es S x z))).length = ((BD es S).map (fun C => bsize es lV C - 1)).sum := by
+  have hBDn : (BD es S).Nodup := (List.filter_sublist _).nodup (nodup_blocksL hesn)
+  rw [← count_by_key (gblk es x) (BD es S) hBDn (lV.filter (fun z => decide (Seen es S x z))) (fun z hz => by
+    have hs : Seen es S x z := of_decide_eq_true (List.mem_filter.mp hz).2
+    obtain ⟨hzx, v, hDv, hv⟩ := hs
+    exact List.mem_filter.mpr ⟨(mem_blocksL hes _).mpr ⟨z, gb_tok_mem hes hconn x z hzx⟩, decide_eq_true ⟨v, hDv, hv⟩⟩)]
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intro C hC
+  obtain ⟨hCb, hCD⟩ := List.mem_filter.mp hC
+  obtain ⟨v, hDv, hv⟩ := of_decide_eq_true hCD
+  have e : (lV.filter (fun z => decide (Seen es S x z))).filter (fun z => decide (gblk es x z = C)) =
+      lV.filter (fun z => decide (z ≠ x ∧ gblk es x z = C)) := by
+    rw [List.filter_filter]
+    apply List.filter_congr
+    intro z _
+    by_cases h : z ≠ x ∧ gblk es x z = C
+    · have : Seen es S x z := ⟨h.1, v, hDv, h.2 ▸ hv⟩
+      simp [h.2, this, h]
+    · by_cases h2 : gblk es x z = C
+      · have h1 : z = x := Classical.byContradiction fun h1 => h ⟨h1, h2⟩
+        have : ¬ Seen es S x z := fun hs => hs.1 h1
+        subst h1
+        simp [h2, this]
+      · simp [h2, h]
+  rw [e]
+  have := token_count hes hconn lV hVn hVall x C v hv
+  omega
+theorem nonroot_count (hes : ∀ e ∈ es, e.1 ≠ e.2) (hesn : es.Nodup) (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (h3 : ∀ a : V, ∃ z, z ≠ a) (S : List (V × V)) (lV : List V) (hVn : lV.Nodup) (hVall : ∀ v, v ∈ lV) (x : V) :
+    ((BD es S).filter (fun C => decide (NonRoot es (DS S) x C))).length = ((Dl S lV).map (fun v => bdeg es v - 1)).sum := by
+  have hDn : (Dl S lV).Nodup := (List.filter_sublist _).nodup hVn
+  have hblk : ∀ C ∈ BD es S, ∃ v, GMem es C v := fun C hC => (mem_blocksL hes C).mp (List.mem_filter.mp hC).1
+  rw [← count_by_key (bent es x) (Dl S lV) hDn _ (fun C hC => by
+    have hn : NonRoot es (DS S) x C := of_decide_eq_true (List.mem_filter.mp hC).2
+    exact List.mem_filter.mpr ⟨hVall _, decide_eq_true hn.1⟩)]
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intro v hv
+  have hDv : DS S v := of_decide_eq_true (List.mem_filter.mp hv).2
+  have hpm := pblk_mem hes hconn h3 x v
+  have key := filter_succ (fun C => decide (GMem es C v)) (fun C => decide (NonRoot es (DS S) x C ∧ bent es x C = v))
+    (pblk es x v) (blocksL es) (nodup_blocksL hesn) ((mem_blocksL hes _).mpr ⟨v, hpm⟩) (decide_eq_true hpm)
+    (by
+      simp only [decide_eq_false_iff_not]
+      rintro ⟨⟨_, hne⟩, hb⟩
+      rw [hb] at hne; exact hne rfl)
+    (fun y hy hq => by
+      have hq' := of_decide_eq_true hq
+      obtain ⟨w, hw⟩ := (mem_blocksL hes y).mp hy
+      exact decide_eq_true (hq'.2 ▸ (bent_spec hes hconn x y w hw).1))
+    (fun y _ hp => by
+      rcases link_pblk hes hconn (DS S) x v hDv y (of_decide_eq_true hp) with e | ⟨hn, _, hb⟩
+      · exact Or.inr e
+      · exact Or.inl (decide_eq_true ⟨hn, hb⟩))
+  have e : ((BD es S).filter (fun C => decide (NonRoot es (DS S) x C))).filter (fun C => decide (bent es x C = v)) =
+      (blocksL es).filter (fun C => decide (NonRoot es (DS S) x C ∧ bent es x C = v)) := by
+    unfold BD
+    rw [List.filter_filter, List.filter_filter]
+    apply List.filter_congr
+    intro C hC
+    by_cases h : NonRoot es (DS S) x C ∧ bent es x C = v
+    · obtain ⟨w, hw⟩ := (mem_blocksL hes C).mp hC
+      have hm : ∃ v, DS S v ∧ GMem es C v := ⟨bent es x C, h.1.1, (bent_spec hes hconn x C w hw).1⟩
+      simp [h.1, h.2, hm]
+    · by_cases h1 : NonRoot es (DS S) x C
+      · have h2 : bent es x C ≠ v := fun e => h ⟨h1, e⟩
+        simp [h1, h2]
+      · simp [h1]
+  rw [e]
+  unfold bdeg
+  omega
+/-- The reference token of a block: a chosen token of it. -/
+noncomputable def tokR (es : List (V × V)) (x : V) (C : V × V) : V :=
+  if h : ∃ t, t ≠ x ∧ gblk es x t = C then Classical.choose h else x
+theorem tokR_spec (hes : ∀ e ∈ es, e.1 ≠ e.2) (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (x : V) (C : V × V) (v : V) (hv : GMem es C v) : tokR es x C ≠ x ∧ gblk es x (tokR es x C) = C := by
+  have h := block_token hes hconn x C v hv
+  unfold tokR; rw [dif_pos h]; exact Classical.choose_spec h
+theorem anc_meets (S : List (V × V)) (hes : ∀ e ∈ es, e.1 ≠ e.2) (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (h3 : ∀ a : V, ∃ z, z ≠ a) (x : V) (C R : V × V) (h : Anc es (DS S) x C R) :
+    (∃ v, DS S v ∧ GMem es C v) → ∃ v, DS S v ∧ GMem es R v := by
+  induction h with
+  | refl => exact id
+  | step C R hn _ ih => exact fun _ => ih ⟨bent es x C, hn.1, pblk_mem hes hconn h3 x _⟩
+theorem rootOf_self (hes : ∀ e ∈ es, e.1 ≠ e.2) (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (h3 : ∀ a : V, ∃ z, z ≠ a) (S : List (V × V)) (x : V) (R : V × V) (v : V) (hv : GMem es R v)
+    (hr : ¬ NonRoot es (DS S) x R) : rootOf es S x R = R := by
+  have s := rootOf_spec hes hconn h3 S x R ⟨v, hv⟩
+  exact anc_unique _ x R _ R s.1 (Anc.refl R) s.2.1 hr
+/-- A free token: seen, and not the reference token of its group. -/
+def FreeT (es S : List (V × V)) (x z : V) : Prop := Seen es S x z ∧ tokR es x (rootOf es S x (gblk es x z)) ≠ z
+omit [DecidableEq V] in
+theorem two_le_bsize (lV : List V) (hVall : ∀ v, v ∈ lV) (C : V × V) (v : V) (hv : GMem es C v) : 2 ≤ bsize es lV C := by
+  obtain ⟨hcC, hCadj, f, hf, hCf, _⟩ := hv
+  unfold bsize
+  exact two_le_of_ne _ f.1 f.2 (List.mem_filter.mpr ⟨hVall _, decide_eq_true ⟨hcC, hCadj, f, hf, hCf, Or.inl rfl⟩⟩)
+    (List.mem_filter.mpr ⟨hVall _, decide_eq_true ⟨hcC, hCadj, f, hf, hCf, Or.inr rfl⟩⟩) hf.1
+theorem sum_sub_one {I : Type} (c : I → Nat) : ∀ l : List I, (∀ y ∈ l, 1 ≤ c y) →
+    (l.map c).sum = (l.map (fun y => c y - 1)).sum + l.length
+  | [], _ => rfl
+  | a :: l, h => by
+    have := sum_sub_one c l (fun y hy => h y (List.mem_cons_of_mem a hy))
+    have ha := h a (List.mem_cons_self a l)
+    simp only [List.map, List.sum_cons, List.length_cons]; omega
+/-- For every vacancy, the free tokens number exactly r(S). -/
+theorem free_count (hes : ∀ e ∈ es, e.1 ≠ e.2) (hesn : es.Nodup) (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (h3 : ∀ a : V, ∃ z, z ≠ a) (S : List (V × V)) (lV : List V) (hVn : lV.Nodup) (hVall : ∀ v, v ∈ lV) (x : V) :
+    (lV.filter (fun z => decide (FreeT es S x z))).length = rS es S lV := by
+  let lS := lV.filter (fun z => decide (Seen es S x z))
+  let q : V → Bool := fun z => decide (tokR es x (rootOf es S x (gblk es x z)) = z)
+  have hsplit := filter_compl_len q lS
+  have hfree : lS.filter (fun z => !q z) = lV.filter (fun z => decide (FreeT es S x z)) := by
+    show (lV.filter _).filter _ = _
+    rw [List.filter_filter]
+    apply List.filter_congr
+    intro z _
+    by_cases h1 : Seen es S x z <;> by_cases h2 : tokR es x (rootOf es S x (gblk es x z)) = z <;> simp [q, FreeT, h1, h2]
+  -- references correspond to roots
+  let roots := (BD es S).filter (fun C => !decide (NonRoot es (DS S) x C))
+  have hBDn : (BD es S).Nodup := (List.filter_sublist _).nodup (nodup_blocksL hesn)
+  have hrefs : (lS.filter q).length = roots.length := by
+    have hblkz : ∀ z ∈ lS.filter q, Seen es S x z ∧ tokR es x (rootOf es S x (gblk es x z)) = z := by
+      intro z hz
+      obtain ⟨hz1, hz2⟩ := List.mem_filter.mp hz
+      exact ⟨of_decide_eq_true (List.mem_filter.mp hz1).2, of_decide_eq_true hz2⟩
+    have hg : ∀ z ∈ lS.filter q, gblk es x z = rootOf es S x (gblk es x z) ∧
+        rootOf es S x (gblk es x z) ∈ roots := by
+      intro z hz
+      obtain ⟨⟨hzx, v, hDv, hv⟩, hr⟩ := hblkz z hz
+      have s := rootOf_spec hes hconn h3 S x _ ⟨v, hv⟩
+      obtain ⟨w, hw⟩ := s.2.2
+      have e : gblk es x z = rootOf es S x (gblk es x z) := by
+        conv => lhs; rw [← hr]
+        exact (tokR_spec hes hconn x _ w hw).2
+      refine ⟨e, List.mem_filter.mpr ⟨List.mem_filter.mpr ⟨(mem_blocksL hes _).mpr ⟨w, hw⟩,
+        decide_eq_true (anc_meets S hes hconn h3 x _ _ s.1 ⟨v, hDv, hv⟩)⟩, by simp [s.2.1]⟩⟩
+    apply Nat.le_antisymm
+    · have hn := nodup_map_on (gblk es x) (lS.filter q) (fun z hz z' hz' e => by
+        rw [← (hblkz z hz).2, ← (hblkz z' hz').2, e]) ((List.filter_sublist _).nodup ((List.filter_sublist _).nodup hVn))
+      have := nodup_length_le _ roots hn (fun C hC => by
+        obtain ⟨z, hz, rfl⟩ := List.mem_map.mp hC
+        rw [(hg z hz).1]; exact (hg z hz).2)
+      rwa [List.length_map] at this
+    · have hrb : ∀ C ∈ roots, (∃ v, GMem es C v) ∧ (∃ v, DS S v ∧ GMem es C v) ∧ ¬ NonRoot es (DS S) x C := by
+        intro C hC
+        obtain ⟨hC1, hC2⟩ := List.mem_filter.mp hC
+        obtain ⟨hC3, hC4⟩ := List.mem_filter.mp hC1
+        exact ⟨(mem_blocksL hes C).mp hC3, of_decide_eq_true hC4, by simpa using hC2⟩
+      have hn := nodup_map_on (tokR es x) roots (fun C hC C' hC' e => by
+        obtain ⟨⟨v, hv⟩, _, _⟩ := hrb C hC
+        obtain ⟨⟨v', hv'⟩, _, _⟩ := hrb C' hC'
+        rw [← (tokR_spec hes hconn x C v hv).2, ← (tokR_spec hes hconn x C' v' hv').2, e])
+        ((List.filter_sublist _).nodup hBDn)
+      have := nodup_length_le _ (lS.filter q) hn (fun t ht => by
+        obtain ⟨C, hC, rfl⟩ := List.mem_map.mp ht
+        obtain ⟨⟨v, hv⟩, ⟨w, hDw, hw⟩, hr⟩ := hrb C hC
+        have ts := tokR_spec hes hconn x C v hv
+        refine List.mem_filter.mpr ⟨List.mem_filter.mpr ⟨hVall _, decide_eq_true ⟨ts.1, w, hDw, by rw [ts.2]; exact hw⟩⟩, ?_⟩
+        show decide (tokR es x (rootOf es S x (gblk es x (tokR es x C))) = tokR es x C) = true
+        rw [ts.2, rootOf_self hes hconn h3 S x C v hv hr]; simp)
+      rwa [List.length_map] at this
+  have hroots := filter_compl_len (fun C => decide (NonRoot es (DS S) x C)) (BD es S)
+  have hnr := nonroot_count hes hesn hconn h3 S lV hVn hVall x
+  have hseen := seen_count hes hesn hconn S lV hVn hVall x
+  have hb2 : ∀ C ∈ BD es S, 1 ≤ bsize es lV C - 1 := by
+    intro C hC
+    obtain ⟨v, hv⟩ := (mem_blocksL hes C).mp (List.mem_filter.mp hC).1
+    have := two_le_bsize lV hVall C v hv; omega
+  have hs1 := sum_sub_one (fun C => bsize es lV C - 1) (BD es S) hb2
+  have hfilt : (((Dl S lV).filter (fun v => decide (2 ≤ bdeg es v))).map (fun v => bdeg es v - 1)).sum =
+      ((Dl S lV).map (fun v => bdeg es v - 1)).sum := by
+    rw [sum_filter_ite]
+    apply congrArg List.sum
+    apply List.map_congr_left
+    intro v _
+    by_cases h : 2 ≤ bdeg es v
+    · simp [h]
+    · simp [h]; omega
+  have hA : (lS.filter (fun z => !q z)).length = (lV.filter (fun z => decide (FreeT es S x z))).length := by
+    rw [hfree]
+  have hR : ((BD es S).filter (fun C => decide (NonRoot es (DS S) x C))).length + roots.length = (BD es S).length :=
+    filter_compl_len _ _
+  have hsum2 : ((BD es S).map (fun C => bsize es lV C - 2)).sum =
+      ((BD es S).map (fun C => bsize es lV C - 1 - 1)).sum := by
+    apply congrArg List.sum; apply List.map_congr_left; intro C _; omega
+  have hs1' : ((BD es S).map (fun C => bsize es lV C - 1)).sum =
+      ((BD es S).map (fun C => bsize es lV C - 1 - 1)).sum + (BD es S).length := hs1
+  have hlS : lS.length = ((BD es S).map (fun C => bsize es lV C - 1)).sum := hseen
+  unfold rS
+  rw [hsum2, hfilt]
+  omega
+/-- All assignments of bits to the sites of a list, false elsewhere. -/
+def allAssign : List V → List (V → Bool)
+  | [] => [fun _ => false]
+  | f :: F => (allAssign F).map (fun a => jupd a f false) ++ (allAssign F).map (fun a => jupd a f true)
+theorem allAssign_len : ∀ F : List V, (allAssign F).length = 2 ^ F.length
+  | [] => rfl
+  | f :: F => by
+    simp only [allAssign, List.length_append, List.length_map, allAssign_len F, List.length_cons, Nat.pow_succ]
+    omega
+theorem allAssign_off : ∀ (F : List V) (a : V → Bool), a ∈ allAssign F → ∀ z, z ∉ F → a z = false
+  | [], a, ha, z, _ => by simp [allAssign] at ha; rw [ha]
+  | f :: F, a, ha, z, hz => by
+    have hzf : z ≠ f := fun e => hz (e ▸ List.mem_cons_self f F)
+    have hzF : z ∉ F := fun h => hz (List.mem_cons_of_mem f h)
+    rcases List.mem_append.mp ha with h | h <;> obtain ⟨a0, ha0, rfl⟩ := List.mem_map.mp h <;>
+      simp [jupd, hzf, allAssign_off F a0 ha0 z hzF]
+theorem allAssign_cover : ∀ (F : List V) (β : V → Bool), ∃ a ∈ allAssign F, ∀ z ∈ F, a z = β z
+  | [], _ => ⟨fun _ => false, List.mem_singleton_self _, fun _ h => absurd h (List.not_mem_nil _)⟩
+  | f :: F, β => by
+    obtain ⟨a0, ha0, h0⟩ := allAssign_cover F β
+    refine ⟨jupd a0 f (β f), ?_, fun z hz => ?_⟩
+    · cases hb : β f
+      · exact List.mem_append_left _ (List.mem_map.mpr ⟨a0, ha0, rfl⟩)
+      · exact List.mem_append_right _ (List.mem_map.mpr ⟨a0, ha0, rfl⟩)
+    · by_cases hzf : z = f
+      · subst hzf; simp [jupd]
+      · simp only [jupd, hzf, if_false]
+        exact h0 z (by rcases List.mem_cons.mp hz with e | e; exact absurd e hzf; exact e)
+theorem allAssign_ext (F : List V) (a a' : V → Bool) (ha : a ∈ allAssign F) (ha' : a' ∈ allAssign F)
+    (h : ∀ z ∈ F, a z = a' z) : a = a' := by
+  funext z
+  by_cases hz : z ∈ F
+  · exact h z hz
+  · rw [allAssign_off F a ha z hz, allAssign_off F a' ha' z hz]
+theorem allAssign_nodup : ∀ F : List V, F.Nodup → (allAssign F).Nodup
+  | [], _ => nodup_single _
+  | f :: F, hn => by
+    rw [List.nodup_cons] at hn
+    have hih := allAssign_nodup F hn.2
+    have inj : ∀ c : Bool, ∀ a ∈ allAssign F, ∀ a' ∈ allAssign F, jupd a f c = jupd a' f c → a = a' := by
+      intro c a ha a' ha' e
+      funext z
+      by_cases hzf : z = f
+      · subst hzf; rw [allAssign_off F a ha z hn.1, allAssign_off F a' ha' z hn.1]
+      · have := congrFun e z; simpa [jupd, hzf] using this
+    refine (nodup_app _ _).mpr ⟨nodup_map_on _ _ (inj false) hih, nodup_map_on _ _ (inj true) hih, ?_⟩
+    intro b hb hb'
+    obtain ⟨a, _, rfl⟩ := List.mem_map.mp hb
+    obtain ⟨a', _, e⟩ := List.mem_map.mp hb'
+    have := congrFun e f; simp [jupd] at this
+theorem sum_const_mul {I : Type} (c : Nat) : ∀ l : List I, (l.map (fun _ => c)).sum = l.length * c
+  | [] => by simp
+  | _ :: l => by simp only [List.map, List.sum_cons, sum_const_mul c l, List.length_cons, Nat.succ_mul]; omega
+/-- The Junction Theorem's count, for every connected simple network, every pivot choice and every sensor set:
+    "Exact number of live predictive states N = n · 2^r(S)". There is a list of n·2^r(S) distinct starts, no two of
+    them equivalent, and every start is equivalent to one of them. -/
+theorem junction_count (hes : ∀ e ∈ es, e.1 ≠ e.2) (hesn : es.Nodup) {S : List (V × V)}
+    (hsens : ∀ σ ∈ S, JAdj es σ.1 σ.2) (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (h3 : ∀ a b : V, ∃ z, z ≠ a ∧ z ≠ b) (lV : List V) (hVn : lV.Nodup) (hVall : ∀ v, v ∈ lV) :
+    ∃ reps : List (V × (V → Bool)), reps.Nodup ∧ reps.length = lV.length * 2 ^ rS es S lV ∧
+      (∀ s ∈ reps, ∀ s' ∈ reps, JEquiv es S s s' → s = s') ∧
+      ∀ s : V × (V → Bool), ∃ s' ∈ reps, JEquiv es S s s' := by
+  have h1 : ∀ a : V, ∃ z, z ≠ a := fun a => by obtain ⟨z, hz, _⟩ := h3 a a; exact ⟨z, hz⟩
+  let Fx : V → List V := fun x => lV.filter (fun z => decide (FreeT es S x z))
+  have hFn : ∀ x, (Fx x).Nodup := fun x => (List.filter_sublist _).nodup hVn
+  let g : V → List (V × (V → Bool)) := fun x => (allAssign (Fx x)).map (fun a => (x, a))
+  have hmem : ∀ s, s ∈ catMap g lV ↔ s.2 ∈ allAssign (Fx s.1) := by
+    intro s
+    rw [mem_catMap]
+    constructor
+    · rintro ⟨x, _, hs⟩
+      obtain ⟨a, ha, rfl⟩ := List.mem_map.mp hs
+      exact ha
+    · intro hs
+      exact ⟨s.1, hVall _, List.mem_map.mpr ⟨s.2, hs, rfl⟩⟩
+  -- the reference token of a free token's group is seen, in the same group, and not free
+  have href : ∀ x z, Seen es S x z → Seen es S x (tokR es x (rootOf es S x (gblk es x z))) ∧
+      rootOf es S x (gblk es x (tokR es x (rootOf es S x (gblk es x z)))) = rootOf es S x (gblk es x z) ∧
+      tokR es x (rootOf es S x (gblk es x (tokR es x (rootOf es S x (gblk es x z))))) =
+        tokR es x (rootOf es S x (gblk es x z)) := by
+    intro x z ⟨hzx, v, hDv, hv⟩
+    have s := rootOf_spec hes hconn h1 S x _ ⟨v, hv⟩
+    obtain ⟨w, hw⟩ := s.2.2
+    have ts := tokR_spec hes hconn x _ w hw
+    have hr := rootOf_self hes hconn h1 S x _ w hw s.2.1
+    obtain ⟨u, hDu, hu⟩ := anc_meets S hes hconn h1 x _ _ s.1 ⟨v, hDv, hv⟩
+    refine ⟨⟨ts.1, u, hDu, by rw [ts.2]; exact hu⟩, by rw [ts.2, hr], by rw [ts.2, hr]⟩
+  refine ⟨catMap g lV, ?_, ?_, ?_, ?_⟩
+  · apply nodup_catMap g lV hVn
+    · intro x _
+      exact nodup_map_on _ _ (fun a _ a' _ e => (Prod.mk.inj e).2) (allAssign_nodup _ (hFn x))
+    · intro x _ y _ hxy q hq hq'
+      obtain ⟨a, _, rfl⟩ := List.mem_map.mp hq
+      obtain ⟨a', _, e⟩ := List.mem_map.mp hq'
+      exact hxy (Prod.mk.inj e).1.symm
+  · rw [length_catMap]
+    have : (lV.map (fun x => (g x).length)) = lV.map (fun _ => 2 ^ rS es S lV) := by
+      apply List.map_congr_left; intro x _
+      show ((allAssign (Fx x)).map _).length = _
+      rw [List.length_map, allAssign_len, free_count hes hesn hconn h1 S lV hVn hVall x]
+    rw [this, sum_const_mul]
+  · rintro ⟨x, a⟩ hs ⟨x', a'⟩ hs' he
+    have ha := (hmem _).mp hs
+    have ha' := (hmem _).mp hs'
+    have hxx : x = x' := Classical.byContradiction fun h => junction_position hconn h3 x x' h a a' he
+    subst hxx
+    have hg := (junction_groups hes hsens hconn h1 x a a').mp he
+    congr 1
+    apply allAssign_ext _ a a' ha ha'
+    intro z hz
+    have hfz : FreeT es S x z := of_decide_eq_true (List.mem_filter.mp hz).2
+    obtain ⟨hst, hrt, htt⟩ := href x z hfz.1
+    have e := hg z _ hfz.1 hst hrt.symm
+    have hnf : tokR es x (rootOf es S x (gblk es x z)) ∉ Fx x := by
+      intro h
+      exact (of_decide_eq_true (List.mem_filter.mp h).2 : FreeT es S x _).2 htt
+    rw [allAssign_off _ a ha _ hnf, allAssign_off _ a' ha' _ hnf] at e
+    cases h1 : a z <;> cases h2 : a' z <;> simp_all
+  · rintro ⟨x, β⟩
+    obtain ⟨a, ha, hagree⟩ := allAssign_cover (Fx x) (fun z => xor (β z) (β (tokR es x (rootOf es S x (gblk es x z)))))
+    refine ⟨(x, a), (hmem _).mpr ha, ?_⟩
+    apply (junction_groups hes hsens hconn h1 x β a).mpr
+    have key : ∀ z, Seen es S x z → xor (β z) (a z) = β (tokR es x (rootOf es S x (gblk es x z))) := by
+      intro z hz
+      by_cases hf : z ∈ Fx x
+      · rw [hagree z hf]; cases β z <;> cases β (tokR es x (rootOf es S x (gblk es x z))) <;> rfl
+      · have hnot : ¬ FreeT es S x z := fun h => hf (List.mem_filter.mpr ⟨hVall _, decide_eq_true h⟩)
+        have ht : tokR es x (rootOf es S x (gblk es x z)) = z :=
+          Classical.byContradiction fun h => hnot ⟨hz, h⟩
+        rw [allAssign_off _ a ha z hf, ht]; cases β z <;> rfl
+    intro z z' hz hz' hr
+    rw [key z hz, key z' hz', hr]
+end JunctionCount
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -4516,6 +5344,18 @@ end ObeliskChain
 #print axioms ObeliskChain.gb_ent_keep
 #print axioms ObeliskChain.gb_cyc
 #print axioms ObeliskChain.junction_exact_graph
+#print axioms ObeliskChain.block_entrance
+#print axioms ObeliskChain.path_through_entrance
+#print axioms ObeliskChain.anc_exists
+#print axioms ObeliskChain.link_same_root
+#print axioms ObeliskChain.anc_const
+#print axioms ObeliskChain.junction_groups
+#print axioms ObeliskChain.token_count
+#print axioms ObeliskChain.seen_count
+#print axioms ObeliskChain.nonroot_count
+#print axioms ObeliskChain.free_count
+#print axioms ObeliskChain.allAssign_cover
+#print axioms ObeliskChain.junction_count
 #print axioms ObeliskChain.Comparison.compose_gates
 #print axioms ObeliskChain.Comparison.gates_commute_iff
 #print axioms ObeliskChain.Comparison.witness_exists
