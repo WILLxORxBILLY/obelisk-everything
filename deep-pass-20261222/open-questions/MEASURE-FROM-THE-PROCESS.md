@@ -264,3 +264,18 @@ Check: `../tools/monotone_check.py` (log beside it). Convergence to equal weight
 At one qubit the map sends shares to their reciprocals, which leaves the ratio of the largest share to the smallest exactly unchanged (checked). So that ratio is conserved at one qubit, and fell at every step in every larger connected family tested. Any of the first four would prove convergence if it could be shown to move one way in general; that is not done.
 
 **A fix found on the way.** The first run started the map after 4 exact rounds. On one 9-item table the reach was then still filling (246 of its 255 meanings), and the map can never create a missing meaning. That gave a false counterexample. `whole_fibre_check.py` now runs exact rounds until the reach is complete, and the three checks that use it were rerun: all pass.
+
+## Deeper: the map as a draw, a global attractor, and why no simple proof (Dec 26)
+
+Check: `../tools/two_step_log_check.py` (log beside it).
+
+**The map, read as a draw.** A meaning's new share is proportional to the sum, over positive pairs adding up to it, of their shares multiplied. That is exactly this: draw two items independently by their current shares; keep the pair only if the two compare positive (are other to each other); the new item is their sum. So each generation is the sum of two independent draws from the last, given that the two are other.
+
+**Equal weight attracts from everywhere, not only from the process's starts.** On 11 families (full at ranks 4, 6, 8; edges on 5, 7, 9 marks; quadratic sets of 10, 28, 36, 120, 136), the map was run from arbitrary shares with every meaning present: 400 starts per family (60 for the largest), some extremely lopsided (largest/smallest share ratios up to about 10^14), some near equal weight. Every start ended at equal weight, to within 10^-11.
+
+**Why no simple proof yet.**
+- In the readings: the largest departure across the probes' readings can grow for a step (by up to 5% at rank 4), so it is no contraction there.
+- The quantities that move one way along the process's own paths (previous section) each move the wrong way from some arbitrary shares. Taken two steps at a time, the sum of log shares does best: it rose over every double step except from shares with a largest/smallest ratio of about 10,000 or more (the lowest seen was about 9,000); those falls were confirmed in exact rational arithmetic.
+- At one qubit two steps return the same shares, so the two-step sum of logs is exactly conserved there, as the largest/smallest ratio is for one step.
+
+**So (my reading).** Equal weight looks like the global attractor of every connected family above one qubit. A proof needs a quantity that also works for extremely lopsided shares, or an argument that every path soon leaves that region; neither is done.
