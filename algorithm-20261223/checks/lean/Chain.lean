@@ -1076,6 +1076,120 @@ theorem bounded_futures_words (l : List S) (hall : ∀ s, s ∈ l) (s t : S)
   exact (eqk_words δ out _ s t).mp hk w (Nat.le_refl _)
 end BoundedFutures
 
+/-! ## 23. The Fredholm alternative over GF(2), and the transfer theorem's witness direction
+    (two_histories/Synthesis.md: "A transfer from u to v must appear exactly when some binary vertex marking h satisfies
+    Lh = 0 and hᵤ ≠ hᵥ."). Coordinates are listed by l without repeats; columns are any list of vectors. -/
+section Fredholm
+attribute [local instance] Classical.propDecidable
+variable {I : Type} (l : List I)
+def dot (h b : I → Bool) : Bool := xs l (fun i => h i && b i)
+inductive InSpan : List (I → Bool) → (I → Bool) → Prop
+  | nil (b : I → Bool) : (∀ i ∈ l, b i = false) → InSpan [] b
+  | skip (c : I → Bool) (cs : List (I → Bool)) (b : I → Bool) : InSpan cs b → InSpan (c :: cs) b
+  | take (c : I → Bool) (cs : List (I → Bool)) (b : I → Bool) : InSpan cs (fun i => xor (b i) (c i)) → InSpan (c :: cs) b
+theorem xs_zero (f : I → Bool) : ∀ l : List I, (∀ i ∈ l, f i = false) → xs l f = false
+  | [], _ => rfl
+  | a :: l, h => by
+    have e : xs (a :: l) f = xor (f a) (xs l f) := rfl
+    rw [e, h a (List.mem_cons_self a l), xs_zero f l (fun i hi => h i (List.mem_cons_of_mem a hi))]; rfl
+theorem dot_xor_right (h b c : I → Bool) : dot l h (fun i => xor (b i) (c i)) = xor (dot l h b) (dot l h c) := by
+  unfold dot
+  have : (fun i => h i && xor (b i) (c i)) = fun i => xor (h i && b i) (h i && c i) := by
+    funext i; cases h i <;> cases b i <;> cases c i <;> rfl
+  rw [this, xs_xor]
+theorem dot_xor_left (h h' b : I → Bool) : dot l (fun i => xor (h i) (h' i)) b = xor (dot l h b) (dot l h' b) := by
+  unfold dot
+  have : (fun i => xor (h i) (h' i) && b i) = fun i => xor (h i && b i) (h' i && b i) := by
+    funext i; cases h i <;> cases h' i <;> cases b i <;> rfl
+  rw [this, xs_xor]
+theorem dot_comm (h b : I → Bool) : dot l h b = dot l b h := by
+  unfold dot; simp only [Bool.and_comm]
+theorem dot_indicator [DecidableEq I] (hnd : l.Nodup) (i : I) (hi : i ∈ l) (b : I → Bool) :
+    dot l (fun j => decide (j = i)) b = b i := by
+  induction l with
+  | nil => exact absurd hi (List.not_mem_nil i)
+  | cons a l ih =>
+    rw [List.nodup_cons] at hnd
+    unfold dot at ih ⊢
+    have e : xs (a :: l) (fun j => decide (j = i) && b j) = xor (decide (a = i) && b a) (xs l (fun j => decide (j = i) && b j)) := rfl
+    rw [e]
+    by_cases hai : a = i
+    · subst hai
+      rw [xs_zero _ l (fun j hj => by have : j ≠ a := fun e => hnd.1 (e ▸ hj); simp [this])]
+      simp
+    · have hil : i ∈ l := by
+        cases List.mem_cons.mp hi with
+        | inl h => exact absurd h.symm hai
+        | inr h => exact h
+      rw [ih hnd.2 hil]; simp [hai]
+theorem fredholm_exclusive (h : I → Bool) : ∀ {cs : List (I → Bool)} {b : I → Bool}, InSpan l cs b →
+    (∀ c ∈ cs, dot l h c = false) → dot l h b = false := by
+  intro cs b hs
+  induction hs with
+  | nil b hb => intro _; exact xs_zero _ l (fun i hi => by rw [hb i hi]; cases h i <;> rfl)
+  | skip c cs b _ ih => intro hp; exact ih (fun c' hc' => hp c' (List.mem_cons_of_mem c hc'))
+  | take c cs b _ ih =>
+    intro hp
+    have h1 := ih (fun c' hc' => hp c' (List.mem_cons_of_mem c hc'))
+    rw [dot_xor_right, hp c (List.mem_cons_self c cs)] at h1
+    simpa using h1
+theorem fredholm [DecidableEq I] (hnd : l.Nodup) : ∀ (cs : List (I → Bool)) (b : I → Bool),
+    InSpan l cs b ∨ ∃ h : I → Bool, (∀ c ∈ cs, dot l h c = false) ∧ dot l h b = true := by
+  intro cs
+  induction cs with
+  | nil =>
+    intro b
+    by_cases hb : ∀ i ∈ l, b i = false
+    · exact Or.inl (InSpan.nil b hb)
+    · right
+      have : ∃ i ∈ l, b i = true := Classical.byContradiction fun hn =>
+        hb (fun i hi => by cases hbi : b i; rfl; exact absurd ⟨i, hi, hbi⟩ hn)
+      obtain ⟨i, hi, hbi⟩ := this
+      exact ⟨fun j => decide (j = i), fun c hc => absurd hc (List.not_mem_nil c), by rw [dot_indicator l hnd i hi, hbi]⟩
+  | cons c cs ih =>
+    intro b
+    rcases ih b with hs | ⟨h, hp, hb⟩
+    · exact Or.inl (InSpan.skip c cs b hs)
+    · by_cases hc : dot l h c = false
+      · right; refine ⟨h, fun c' hc' => ?_, hb⟩
+        rcases List.mem_cons.mp hc' with rfl | hc'' ; exact hc; exact hp c' hc''
+      · have hc1 : dot l h c = true := by cases e : dot l h c; exact absurd e hc; rfl
+        rcases ih (fun i => xor (b i) (c i)) with hs' | ⟨h', hp', hb'⟩
+        · exact Or.inl (InSpan.take c cs b hs')
+        · rw [dot_xor_right] at hb'
+          by_cases hc' : dot l h' c = false
+          · right; refine ⟨h', fun c' hc'' => ?_, ?_⟩
+            · rcases List.mem_cons.mp hc'' with rfl | h3; exact hc'; exact hp' c' h3
+            · rw [hc'] at hb'; simpa using hb'
+          · have hc'1 : dot l h' c = true := by cases e : dot l h' c; exact absurd e hc'; rfl
+            right; refine ⟨fun i => xor (h i) (h' i), fun c' hc'' => ?_, ?_⟩
+            · rw [dot_xor_left]
+              rcases List.mem_cons.mp hc'' with rfl | h3
+              · rw [hc1, hc'1]; rfl
+              · rw [hp c' h3, hp' c' h3]; rfl
+            · rw [dot_xor_left, hb]; rw [hc'1] at hb'
+              revert hb'; cases dot l h' b <;> simp
+/-- The record's witness form. With the columns col w of L, the condition "h is orthogonal to every column" is Lᵀh = 0,
+    which is Lh = 0 for the symmetric Laplacian. The pair boundary e_u + e_v is outside the image of L exactly when such
+    an h has h u ≠ h v. No symmetry is needed for the proof. -/
+theorem transfer_witness [DecidableEq I] (hnd : l.Nodup) (col : I → I → Bool) (u v : I) (hu : u ∈ l) (hv : v ∈ l) :
+    ¬ InSpan l (l.map col) (fun i => xor (decide (i = u)) (decide (i = v))) ↔
+    ∃ h : I → Bool, (∀ w ∈ l, dot l h (col w) = false) ∧ xor (h u) (h v) = true := by
+  have pair : ∀ h : I → Bool, dot l h (fun i => xor (decide (i = u)) (decide (i = v))) = xor (h u) (h v) := by
+    intro h
+    rw [dot_comm, dot_xor_left, dot_indicator l hnd u hu, dot_indicator l hnd v hv]
+  constructor
+  · intro hn
+    rcases fredholm l hnd (l.map col) _ with hs | ⟨h, hp, hb⟩
+    · exact absurd hs hn
+    · refine ⟨h, fun w hw => hp (col w) (List.mem_map_of_mem col hw), ?_⟩
+      rw [← pair]; exact hb
+  · intro ⟨h, hp, hh⟩ hs
+    have := fredholm_exclusive l h hs (fun c hc => by
+      obtain ⟨w, hw, rfl⟩ := List.mem_map.mp hc; exact hp w hw)
+    rw [pair, hh] at this; exact absurd this (by decide)
+end Fredholm
+
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -1129,3 +1243,6 @@ end ObeliskChain
 #print axioms ObeliskChain.cls_strict
 #print axioms ObeliskChain.bounded_futures
 #print axioms ObeliskChain.bounded_futures_words
+#print axioms ObeliskChain.fredholm_exclusive
+#print axioms ObeliskChain.fredholm
+#print axioms ObeliskChain.transfer_witness

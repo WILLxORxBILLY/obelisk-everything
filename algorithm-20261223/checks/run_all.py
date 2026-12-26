@@ -60,4 +60,12 @@ if os.path.exists(lean):
     print(f"{'SAME   ' if same else 'CHANGED'} lean/Chain.lean")
     ok&=same
 else: print("SKIPPED lean/Chain.lean (no Lean toolchain; install with elan, toolchain leanprover/lean4:v4.15.0)")
+# my second Lean file needs core Lean 4.36.0 (for grind); elan installs it as toolchain leanprover/lean4:v4.36.0
+lean436=os.path.expanduser('~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean')
+if os.path.exists(lean436):
+    r=subprocess.run([lean436,os.path.join(HERE,'lean','NoIdle.lean')],capture_output=True,text=True,timeout=1200)
+    same=norm(r.stdout+r.stderr)==norm(open(os.path.join(HERE,'lean','NoIdle.log')).read())
+    print(f"{'SAME   ' if same else 'CHANGED'} lean/NoIdle.lean")
+    ok&=same
+else: print("SKIPPED lean/NoIdle.lean (needs toolchain leanprover/lean4:v4.36.0)")
 print("ALL SAME" if ok else "SOME CHECKS CHANGED: read the differences above")
