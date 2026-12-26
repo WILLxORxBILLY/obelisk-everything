@@ -43,7 +43,7 @@ Step 41 says that at other angles "nothing forces the weight". Here is the least
 
 **For pools of words**, such as 3r + 4w, there are two ways:
 - Assume that a pool reads as the pool of its readings. Then only the kept word counts, and this is Born's rule. For 3r + 4w against a kept r, the answer +5 comes up 4 times in 5. [Lean: `pool_reads_only_the_kept_word`, `three_four_five`]
-- From two disclosures on, that assumption is not needed. The menu condition above, asked of every pool with two values, gives Born's rule by a known theorem (Gleason, 1957). I cite it. I did not prove it here.
+- From two disclosures on, that assumption is not needed. The menu condition above, asked of every pool with two values, gives Born's rule by a known theorem (Gleason, 1957). I cite it. I did not prove it here. *Corrected later on Dec 26:* if pooled records can be answers, whole-number counts and one pair are enough, and it is proved here (`CHAIN.md` step 78).
 
 An earlier study in the collection called its own condition "an empirical assumption". What is left of it here is smaller: an answer has the same share whichever menu it is in. My reading is that this is step 31: the same comparisons, the same item.
 
@@ -95,7 +95,7 @@ New here, as far as I found: that Obelisk's own steps give all four items withou
 ## Limits
 
 - Disclosure and keeping are still supplied. Step 60 stands: the bare frame discloses nothing.
-- The real weights are still supplied. The example 3r + 4w needs only whole numbers.
+- The real weights are still supplied. The example 3r + 4w needs only whole numbers. *Later on Dec 26:* so does Born's rule (`CHAIN.md` step 78).
 - "Energy" and "Noether" are readings of exact statements about words. Nothing here gives a clock rate, a unit or a law for which actor is picked.
 - The menu count was run for two pairs of ordinary words, that is, two disclosures and one kept item.
 - `obelisk-lang` ran in the same scratch build. These 92 judgments do not use the words that the stand-in supplies.

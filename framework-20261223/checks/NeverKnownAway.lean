@@ -344,6 +344,356 @@ theorem closed_gap_has_one_new_fact {W : Wd} (hW : Built W false) (f : W.V) (fs 
       rw [W.Badd, silent2 x hx, hs f (List.mem_cons_self _ _) x hx]; rfl)
     have B0 : W.B (W.add g h) f = false := silent2 f (List.mem_cons_self _ _)
     rw [W.charge, W.charge, qg, qh, gh, qf, B0] at act; cases act
+
+/-! ## No hand counts left: gaps, pickers and the number of facts. -/
+/-- In a built world nothing but "nothing" is silent to everything. -/
+theorem built_nothing_hidden {W : Wd} {p : Bool} (h : Built W p) : ∀ x, (∀ y, W.B x y = false) → x = W.z := by
+  induction h with
+  | one => rintro ⟨a, b⟩ h; have h1 := h (true, false); have h2 := h (false, true); cases a <;> cases b <;> simp_all [pair]
+  | @disclose W p _ c ih =>
+      rintro ⟨v, a, b⟩ h
+      have hv : v = W.z := ih v (fun y => by have := h (y, false, false); simpa [ext] using this)
+      have ha := h (W.z, false, true); have hb := h (W.z, true, false)
+      subst hv; cases a <;> cases b <;> simp_all [ext, W.Bself]
+  | @witness W p _ ih =>
+      rintro ⟨v, a, b⟩ h
+      have hv : v = W.z := ih v (fun y => by have := h (y, false, false); simpa [fresh] using this)
+      have ha := h (W.z, false, true); have hb := h (W.z, true, false)
+      subst hv; cases a <;> cases b <;> simp_all [fresh, W.Bself]
+
+theorem BaddR (W : Wd) (x y w : W.V) : W.B w (W.add x y) = xor (W.B w x) (W.B w y) := by
+  rw [W.Bsymm, W.Badd, W.Bsymm x, W.Bsymm y]
+
+/-- **Double silence.** If every word that is silent to all the facts is silent to x as well, then x follows from the facts. -/
+theorem double_silence (W : Wd) (hid : ∀ x, (∀ y, W.B x y = false) → x = W.z) : ∀ (fs : List W.V) (x : W.V),
+    (∀ y, (∀ f ∈ fs, W.B f y = false) → W.B x y = false) → Span W fs x
+  | [], x, h => by rw [hid x (fun y => h y (fun _ hf => absurd hf (List.not_mem_nil _)))]; exact .nothing
+  | f :: fs, x, h => by
+      have weaken : ∀ {u}, Span W fs u → Span W (f :: fs) u := by
+        intro u hu; induction hu with
+        | nothing => exact .nothing
+        | fact hf _ ih => exact .fact (List.mem_cons_of_mem _ hf) ih
+      by_cases all : ∀ y, (∀ g ∈ fs, W.B g y = false) → W.B x y = false
+      · exact weaken (double_silence W hid fs x all)
+      · have ⟨y0, hy0⟩ := Classical.not_forall.mp all
+        have ⟨s0, b0⟩ := Classical.not_imp.mp hy0
+        have xy0 : W.B x y0 = true := by simpa using b0
+        have fy0 : W.B f y0 = true := by
+          cases hf : W.B f y0
+          · have := h y0 (fun g hg => by
+              rcases List.mem_cons.mp hg with e | e
+              · rw [e]; exact hf
+              · exact s0 g e)
+            rw [xy0] at this; cases this
+          · rfl
+        have r := double_silence W hid fs (W.add f x) (fun y hy => by
+          rw [W.Badd]
+          cases hfy : W.B f y
+          · have := h y (fun g hg => by
+              rcases List.mem_cons.mp hg with e | e
+              · rw [e]; exact hfy
+              · exact hy g e)
+            rw [this]; rfl
+          · have := h (W.add y y0) (fun g hg => by
+              rcases List.mem_cons.mp hg with e | e
+              · rw [e, BaddR, hfy, fy0]; rfl
+              · rw [BaddR, hy g e, s0 g e]; rfl)
+            rw [BaddR, xy0] at this; cases hxy : W.B x y <;> simp_all)
+        have := Span.fact (W := W) (fs := f :: fs) (List.mem_cons_self _ _) (weaken r)
+        rwa [← W.assoc, W.self, W.zadd] at this
+
+/-- **Every independent fact has a word that picks it out** (used in step 76): other to it, silent to the rest. It can be chosen
+readable. So letting that fact go always leaves something new to put in the gap (step 72). -/
+theorem gap_always_has_a_new_fact {W : Wd} {p : Bool} (hW : Built W p) (f : W.V) (fs : List W.V) (qf : W.q f = false)
+    (sf : ∀ x ∈ fs, W.B f x = false) (ind : ¬ Span W fs f) :
+    ∃ g, W.q g = false ∧ (∀ x ∈ fs, W.B g x = false) ∧ W.B g f = true := by
+  have : ∃ h, (∀ x ∈ fs, W.B x h = false) ∧ W.B f h = true := by
+    apply Classical.byContradiction; intro no
+    apply ind; apply double_silence W (built_nothing_hidden hW)
+    intro y hy; cases hB : W.B f y
+    · rfl
+    · exact absurd ⟨y, hy, hB⟩ no
+  obtain ⟨h, hs, hf⟩ := this
+  cases qh : W.q h
+  · exact ⟨h, qh, fun x hx => by rw [W.Bsymm]; exact hs x hx, by rw [W.Bsymm]; exact hf⟩
+  · refine ⟨W.add h f, by rw [W.charge, qh, qf, W.Bsymm, hf]; rfl, fun x hx => ?_, ?_⟩
+    · rw [W.Badd, W.Bsymm h, hs x hx, sf x hx]; rfl
+    · rw [W.Badd, W.Bsymm h, hf, W.Bself]; rfl
+
+/-- **Step 72, open: there are four new facts.** Let g be one new filler for the gap left by f, and let a and b be the witness that is
+left, with representatives chosen other to g. Then g, g + a, g + b and g + a + b + f all fill the gap, and they are other to each other. -/
+theorem open_gap_has_four (W : Wd) (f g a b : W.V) (K : W.V → Prop) (qf : W.q f = false) (qg : W.q g = false) (qa : W.q a = true) (qb : W.q b = true)
+    (gf : W.B g f = true) (ab : W.B a b = true) (af : W.B a f = false) (bf : W.B b f = false) (ag : W.B a g = true) (bg : W.B b g = true)
+    (sg : ∀ x, K x → W.B g x = false) (sa : ∀ x, K x → W.B a x = false) (sb : ∀ x, K x → W.B b x = false) (sf : ∀ x, K x → W.B f x = false) :
+    let c := W.add (W.add a b) f
+    (W.q (W.add g a) = false ∧ W.q (W.add g b) = false ∧ W.q (W.add g c) = false) ∧
+    (∀ x, K x → W.B (W.add g a) x = false ∧ W.B (W.add g b) x = false ∧ W.B (W.add g c) x = false) ∧
+    (W.B (W.add g a) f = true ∧ W.B (W.add g b) f = true ∧ W.B (W.add g c) f = true) ∧
+    (W.B g (W.add g a) = true ∧ W.B g (W.add g b) = true ∧ W.B g (W.add g c) = true ∧ W.B (W.add g a) (W.add g b) = true ∧
+      W.B (W.add g a) (W.add g c) = true ∧ W.B (W.add g b) (W.add g c) = true) := by
+  intro c
+  have ga : W.B g a = true := by rw [W.Bsymm]; exact ag
+  have gb : W.B g b = true := by rw [W.Bsymm]; exact bg
+  have fa : W.B f a = false := by rw [W.Bsymm]; exact af
+  have fb : W.B f b = false := by rw [W.Bsymm]; exact bf
+  have fg : W.B f g = true := by rw [W.Bsymm]; exact gf
+  have ba : W.B b a = true := by rw [W.Bsymm]; exact ab
+  refine ⟨⟨?_, ?_, ?_⟩, fun x hx => ⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    simp [c, W.charge, W.Badd, BaddR, W.Bself, qf, qg, qa, qb, gf, ab, af, bf, ag, bg, ga, gb, fa, fb, fg, ba] <;>
+    simp [sg x hx, sa x hx, sb x hx, sf x hx]
+/-- Such representatives always exist: if a is silent to g, then a + f is other to g, and it is the same meaning of the witness left. -/
+theorem representative (W : Wd) (f g a : W.V) (gf : W.B g f = true) (qf : W.q f = false) (qa : W.q a = true) (af : W.B a f = false)
+    (ag : W.B a g = false) : W.q (W.add a f) = true ∧ W.B (W.add a f) g = true := by
+  refine ⟨by rw [W.charge, qa, qf, af]; rfl, by rw [W.Badd, ag, W.Bsymm, gf]; rfl⟩
+
+/-- **Step 72, open: there are no others.** Let f and the facts fs be a full set of an odd world, let a, b be the witness that is left, and
+let g fill the gap left by f. Then every filler h is g, g + a, g + b or g + a + b, up to what follows from the facts. -/
+theorem open_gap_has_no_fifth {W : Wd} (hW : Built W true) (f : W.V) (fs : List W.V) (hr : ∀ x ∈ f :: fs, W.q x = false)
+    (hs : ∀ x ∈ f :: fs, ∀ y ∈ f :: fs, W.B x y = false) (full : Full W (f :: fs)) :
+    ∃ a b, W.q a = true ∧ W.q b = true ∧ W.q (W.add a b) = true ∧ W.B a b = true ∧ (∀ x ∈ f :: fs, W.B a x = false) ∧ (∀ x ∈ f :: fs, W.B b x = false) ∧
+      ∀ g h, (∀ x ∈ fs, W.B g x = false) → (∀ x ∈ fs, W.B h x = false) → W.B g f = true → W.B h f = true →
+        Span W (f :: fs) (W.add g h) ∨ Span W (f :: fs) (W.add (W.add g h) a) ∨ Span W (f :: fs) (W.add (W.add g h) b) ∨
+          Span W (f :: fs) (W.add (W.add g h) (W.add a b)) := by
+  obtain ⟨a, b, qa, qb, qab, ab, sa, sb, cover⟩ := odd_world_leaves_one_witness hW (f :: fs) hr hs full
+  refine ⟨a, b, qa, qb, qab, ab, sa, sb, fun g h sg sh gf hf => cover _ ?_⟩
+  intro x hx
+  rcases List.mem_cons.mp hx with e | e
+  · rw [e, W.Badd, gf, hf]; rfl
+  · rw [W.Badd, sg x e, sh x e]; rfl
+
+/-! ### The exact number of facts. -/
+/-- As `Built`, and counting: m = witnesses + disclosures. -/
+inductive BuiltN : Wd → Bool → Nat → Prop
+  | one : BuiltN pair true 1
+  | disclose {W p m} (h : BuiltN W p m) (c : Bool) : BuiltN (ext W c) p (m + 1)
+  | witness {W p m} (h : BuiltN W p m) : BuiltN (fresh W) (!p) (m + 1)
+theorem BuiltN.built {W p m} (h : BuiltN W p m) : Built W p := by
+  induction h with
+  | one => exact .one
+  | disclose _ c ih => exact .disclose ih c
+  | witness _ ih => exact .witness ih
+
+noncomputable def ind {V : Type} (P : V → Prop) (x : V) : Int := @ite Int (P x) (Classical.propDecidable _) 1 0
+theorem ind_yes {V : Type} {P : V → Prop} {x : V} (h : P x) : ind P x = 1 := by unfold ind; exact if_pos h
+theorem ind_no {V : Type} {P : V → Prop} {x : V} (h : ¬ P x) : ind P x = 0 := by unfold ind; exact if_neg h
+
+theorem pt_yes {V : Type} {z y : V} (h : y = z) : ind (fun x => x = z) y = 1 := ind_yes (P := fun x => x = z) h
+theorem pt_no {V : Type} {z y : V} (h : ¬ y = z) : ind (fun x => x = z) y = 0 := ind_no (P := fun x => x = z) h
+
+/-- The sum over any world, exactly: −2^m for an odd number of witnesses, 2^m for an even number. And one word counts as one. -/
+theorem sum_exact {W : Wd} {p : Bool} {m : Nat} (h : BuiltN W p m) :
+    ∃ S : Sum W, S.T (sgn W) = (if p then -(2 ^ m : Int) else 2 ^ m) ∧ S.T (ind fun x => x = W.z) = 1 := by
+  have pw : ∀ k : Nat, (2 : Int) ^ (k + 1) = 2 * 2 ^ k := fun k => by rw [Int.pow_succ, Int.mul_comm]
+  induction h with
+  | one =>
+      refine ⟨⟨fun f => f (false, false) + f (true, false) + f (false, true) + f (true, true), fun f g => by simp only []; omega, ?_, ?_⟩, ?_, ?_⟩
+      · rintro f ⟨a, b⟩; cases a <;> cases b <;> simp [pair] <;> omega
+      · intro f h; have := h (false, false); have := h (true, false); have := h (false, true); have := h (true, true); simp only []; omega
+      · decide
+      · show ind _ (false, false) + ind _ (true, false) + ind _ (false, true) + ind _ (true, true) = (1 : Int)
+        rw [pt_yes (V := pair.V) (z := pair.z) (y := (false, false)) rfl, pt_no (V := pair.V) (z := pair.z) (y := (true, false)) (by simp [pair]),
+          pt_no (V := pair.V) (z := pair.z) (y := (false, true)) (by simp [pair]), pt_no (V := pair.V) (z := pair.z) (y := (true, true)) (by simp [pair])]; rfl
+  | @disclose W p m h c ih =>
+      obtain ⟨S, h1, h2⟩ := ih
+      have key : sum4 S.T (sgn (ext W c)) = 2 * S.T (sgn W) := by
+        unfold sum4
+        have e0 : (fun v => sgn (ext W c) (v, false, false)) = sgn W := by funext v; simp [sgn, ext]
+        have e1 : (fun v => sgn (ext W c) (v, true, false)) = sgn W := by funext v; simp [sgn, ext]
+        cases c
+        · have e2 : (fun v => sgn (ext W false) (v, false, true)) = sgn W := by funext v; simp [sgn, ext]
+          have e3 : (fun v => sgn (ext W false) (v, true, true)) = fun v => - sgn W v := by
+            funext v; cases k : W.q v <;> simp [sgn, ext, k]
+          rw [e0, e1, e2, e3, T_neg]; omega
+        · have e2 : (fun v => sgn (ext W true) (v, false, true)) = fun v => - sgn W v := by
+            funext v; cases k : W.q v <;> simp [sgn, ext, k]
+          have e3 : (fun v => sgn (ext W true) (v, true, true)) = sgn W := by funext v; simp [sgn, ext]
+          rw [e0, e1, e2, e3, T_neg]; omega
+      refine ⟨⟨sum4 S.T, ?_, ?_, ?_⟩, ?_, ?_⟩
+      · intro f g; simp only [sum4, S.add]; omega
+      · rintro f ⟨t, a, b⟩
+        cases a <;> cases b <;> simp only [sum4, ext, Bool.false_xor, Bool.true_xor, Bool.not_false, Bool.not_true, Bool.xor_false, Bool.xor_true] <;>
+          rw [S.shift (fun v => f (v, _, _)), S.shift (fun v => f (v, _, _)), S.shift (fun v => f (v, _, _)), S.shift (fun v => f (v, _, _))] <;> omega
+      · intro f h
+        have := S.nonneg _ (fun v => h (v, false, false)); have := S.nonneg _ (fun v => h (v, true, false))
+        have := S.nonneg _ (fun v => h (v, false, true)); have := S.nonneg _ (fun v => h (v, true, true))
+        simp only [sum4]; omega
+      · show sum4 S.T (sgn (ext W c)) = _; rw [key, h1, pw]; cases p <;> simp <;> omega
+      · show sum4 S.T _ = 1
+        unfold sum4
+        have e0 : (fun v => ind (fun x => x = (ext W c).z) (v, false, false)) = ind fun x => x = W.z := by
+          funext v; by_cases hv : v = W.z
+          · rw [pt_yes hv, pt_yes (by rw [hv]; rfl)]
+          · rw [pt_no hv, pt_no (fun h => hv (congrArg (fun t => t.1) h))]
+        have e1 : ∀ a b, (a, b) ≠ (false, false) → (fun v => ind (fun x => x = (ext W c).z) (v, a, b)) = fun _ => 0 := by
+          intro a b hab; funext v; exact pt_no (fun h => hab (congrArg (fun t => t.2) h))
+        rw [e0, e1 true false (by decide), e1 false true (by decide), e1 true true (by decide), T_zero, h2]; rfl
+  | @witness W p m h ih =>
+      obtain ⟨S, h1, h2⟩ := ih
+      have key : sum4 S.T (sgn (fresh W)) = -2 * S.T (sgn W) := by
+        unfold sum4
+        have e0 : (fun v => sgn (fresh W) (v, false, false)) = sgn W := by funext v; simp [sgn, fresh]
+        have e1 : (fun v => sgn (fresh W) (v, true, false)) = fun v => - sgn W v := by funext v; cases k : W.q v <;> simp [sgn, fresh, k]
+        have e2 : (fun v => sgn (fresh W) (v, false, true)) = fun v => - sgn W v := by funext v; cases k : W.q v <;> simp [sgn, fresh, k]
+        have e3 : (fun v => sgn (fresh W) (v, true, true)) = fun v => - sgn W v := by funext v; cases k : W.q v <;> simp [sgn, fresh, k]
+        rw [e0, e1, e2, e3, T_neg]; omega
+      refine ⟨⟨sum4 S.T, ?_, ?_, ?_⟩, ?_, ?_⟩
+      · intro f g; simp only [sum4, S.add]; omega
+      · rintro f ⟨t, a, b⟩
+        cases a <;> cases b <;> simp only [sum4, fresh, Bool.false_xor, Bool.true_xor, Bool.not_false, Bool.not_true, Bool.xor_false, Bool.xor_true] <;>
+          rw [S.shift (fun v => f (v, _, _)), S.shift (fun v => f (v, _, _)), S.shift (fun v => f (v, _, _)), S.shift (fun v => f (v, _, _))] <;> omega
+      · intro f h
+        have := S.nonneg _ (fun v => h (v, false, false)); have := S.nonneg _ (fun v => h (v, true, false))
+        have := S.nonneg _ (fun v => h (v, false, true)); have := S.nonneg _ (fun v => h (v, true, true))
+        simp only [sum4]; omega
+      · show sum4 S.T (sgn (fresh W)) = _; rw [key, h1, pw]; cases p <;> simp <;> omega
+      · show sum4 S.T _ = 1
+        unfold sum4
+        have e0 : (fun v => ind (fun x => x = (fresh W).z) (v, false, false)) = ind fun x => x = W.z := by
+          funext v; by_cases hv : v = W.z
+          · rw [pt_yes hv, pt_yes (by rw [hv]; rfl)]
+          · rw [pt_no hv, pt_no (fun h => hv (congrArg (fun t => t.1) h))]
+        have e1 : ∀ a b, (a, b) ≠ (false, false) → (fun v => ind (fun x => x = (fresh W).z) (v, a, b)) = fun _ => 0 := by
+          intro a b hab; funext v; exact pt_no (fun h => hab (congrArg (fun t => t.2) h))
+        rw [e0, e1 true false (by decide), e1 false true (by decide), e1 true true (by decide), T_zero, h2]; rfl
+
+/-- Independent facts: none follows from the ones after it. -/
+inductive Indep (W : Wd) : List W.V → Prop
+  | nil : Indep W []
+  | cons {f fs} : ¬ Span W fs f → Indep W fs → Indep W (f :: fs)
+
+theorem span_cons (W : Wd) (f : W.V) (fs : List W.V) (x : W.V) : Span W (f :: fs) x ↔ Span W fs x ∨ Span W fs (W.add x f) := by
+  have weaken : ∀ {u}, Span W fs u → Span W (f :: fs) u := by
+    intro u hu; induction hu with
+    | nothing => exact .nothing
+    | fact hf _ ih => exact .fact (List.mem_cons_of_mem _ hf) ih
+  constructor
+  · intro h; induction h with
+    | nothing => exact Or.inl .nothing
+    | @fact g x hg _ ih =>
+        rcases List.mem_cons.mp hg with e | e
+        · subst e; rcases ih with h | h
+          · right; rwa [W.comm g x, W.assoc, W.self, W.comm, W.zadd]
+          · left; rwa [W.comm]
+        · rcases ih with h | h
+          · left; exact .fact e h
+          · right; rw [W.assoc]; exact .fact e h
+  · rintro (h | h)
+    · exact weaken h
+    · have := Span.fact (W := W) (fs := f :: fs) (List.mem_cons_self _ _) (weaken h)
+      rwa [W.comm x f, ← W.assoc, W.self, W.zadd] at this
+
+theorem span_add (W : Wd) (fs : List W.V) {x y : W.V} (hx : Span W fs x) (hy : Span W fs y) : Span W fs (W.add x y) := by
+  induction hx with
+  | nothing => rwa [W.zadd]
+  | fact hf _ ih => rw [W.assoc]; exact .fact hf ih
+
+theorem span_can_be_read (W : Wd) (fs : List W.V) (hr : ∀ f ∈ fs, W.q f = false) (hs : ∀ f ∈ fs, ∀ g ∈ fs, W.B f g = false) {x : W.V}
+    (h : Span W fs x) : W.q x = false := by
+  induction h with
+  | nothing =>
+      have h := W.charge W.z W.z; rw [W.self, W.Bself] at h; cases k : W.q W.z <;> rw [k] at h <;> simp at h ⊢
+  | @fact f x hf hx ih =>
+      have : W.B x f = false := span_is_silent W fs f (hs f hf) hx
+      rw [W.charge, hr f hf, ih, W.Bsymm, this]; rfl
+
+/-- s independent facts give 2^s words that follow from them. -/
+theorem size_of_span {W : Wd} (S : Sum W) (one : S.T (ind fun x => x = W.z) = 1) : ∀ {fs : List W.V}, Indep W fs →
+    S.T (ind (Span W fs)) = 2 ^ fs.length := by
+  intro fs h; induction h with
+  | nil =>
+      have : ind (Span W []) = ind fun x => x = W.z := by
+        funext x; by_cases hx : x = W.z
+        · rw [pt_yes hx, ind_yes (by rw [hx]; exact .nothing)]
+        · rw [pt_no hx, ind_no]; intro h; cases h with
+          | nothing => exact hx rfl
+          | fact hf _ => cases hf
+      rw [this, one]; rfl
+  | @cons f fs hf _ ih =>
+      have : ind (Span W (f :: fs)) = fun x => ind (Span W fs) x + ind (Span W fs) (W.add x f) := by
+        funext x
+        by_cases h1 : Span W fs x <;> by_cases h2 : Span W fs (W.add x f)
+        · exfalso; apply hf; have := span_add W fs h1 h2; rwa [← W.assoc, W.self, W.zadd] at this
+        · rw [ind_yes h1, ind_no h2, ind_yes ((span_cons W f fs x).mpr (Or.inl h1))]; rfl
+        · rw [ind_no h1, ind_yes h2, ind_yes ((span_cons W f fs x).mpr (Or.inr h2))]; rfl
+        · rw [ind_no h1, ind_no h2, ind_no (fun h => by rcases (span_cons W f fs x).mp h with h | h; exact h1 h; exact h2 h)]; rfl
+      rw [this, S.add, S.shift, ih, List.length_cons, Int.pow_succ]; omega
+
+/-- **The number of facts, exactly.** In a world with m witnesses and disclosures in all, every full set of independent facts has m
+facts when the number of witnesses is even, and m − 1 when it is odd. -/
+theorem number_of_facts_exact {W : Wd} {p : Bool} {m : Nat} (h : BuiltN W p m) (fs : List W.V) (ind' : Indep W fs)
+    (hr : ∀ f ∈ fs, W.q f = false) (hs : ∀ f ∈ fs, ∀ g ∈ fs, W.B f g = false) (full : Full W fs) :
+    fs.length + (if p then 1 else 0) = m := by
+  obtain ⟨S, total, one⟩ := sum_exact h
+  have left := sum_over_what_is_left S fs hr hs
+  have size := size_of_span S one ind'
+  have spanSilent : ∀ {x}, Span W fs x → ∀ f ∈ fs, W.B x f = false := fun hx f hf => span_is_silent W fs f (hs f hf) hx
+  have inj : ∀ a b : Nat, (2 : Int) ^ a = 2 ^ b → a = b := by
+    intro a b hab
+    have : (2 : Nat) ^ a = 2 ^ b := by exact_mod_cast hab
+    rcases Nat.lt_trichotomy a b with g | g | g
+    · have := (Nat.pow_lt_pow_iff_right (a := 2) (by decide)).2 g; omega
+    · exact g
+    · have := (Nat.pow_lt_pow_iff_right (a := 2) (by decide)).2 g; omega
+  cases p
+  · have e : (fun x => if silentTo W fs x then sgn W x else 0) = ind (Span W fs) := by
+      funext x; by_cases hx : Span W fs x
+      · rw [ind_yes hx, if_pos (silent_iff.mpr (spanSilent hx))]; simp [sgn, span_can_be_read W fs hr hs hx]
+      · rw [ind_no hx]; split
+        · rename_i hsil; exact absurd (full x (even_world_leaves_nothing h.built fs hr hs full x (silent_iff.mp hsil)) (silent_iff.mp hsil)) hx
+        · rfl
+    rw [e, size, total] at left
+    simpa using inj _ _ (by simpa using left)
+  · obtain ⟨a, b, qa, qb, qab, ab, sa, sb, cover⟩ := odd_world_leaves_one_witness h.built fs hr hs full
+    have rd : ∀ {x}, Span W fs x → W.q x = false := fun hx => span_can_be_read W fs hr hs hx
+    have nospan : ∀ {u v}, W.q (W.add u v) = true → Span W fs u → Span W fs v → False := fun hq hu hv => by
+      have := rd (span_add W fs hu hv); rw [hq] at this; cases this
+    have cab : ∀ x y, W.add (W.add x a) (W.add x y) = W.add a y := fun x y => by
+      rw [W.comm x a, W.assoc, ← W.assoc x x, W.self, W.zadd]
+    have cb : ∀ x y, W.add (W.add x b) (W.add x y) = W.add b y := fun x y => by
+      rw [W.comm x b, W.assoc, ← W.assoc x x, W.self, W.zadd]
+    have x0 : ∀ x y, W.add x (W.add x y) = y := fun x y => by rw [← W.assoc, W.self, W.zadd]
+    have e : (fun x => if silentTo W fs x then sgn W x else 0) = fun x =>
+        ((ind (Span W fs) x + - ind (Span W fs) (W.add x a)) + (- ind (Span W fs) (W.add x b) + - ind (Span W fs) (W.add x (W.add a b)))) := by
+      funext x
+      have n1 : Span W fs x → ¬ Span W fs (W.add x a) := fun h k => nospan (by rw [x0]; exact qa) h k
+      have n2 : Span W fs x → ¬ Span W fs (W.add x b) := fun h k => nospan (by rw [x0]; exact qb) h k
+      have n3 : Span W fs x → ¬ Span W fs (W.add x (W.add a b)) := fun h k => nospan (by rw [x0]; exact qab) h k
+      have n4 : Span W fs (W.add x a) → ¬ Span W fs (W.add x b) := fun h k => nospan (by rw [cab]; exact qab) h k
+      have n5 : Span W fs (W.add x a) → ¬ Span W fs (W.add x (W.add a b)) := fun h k =>
+        nospan (by rw [cab, x0]; exact qb) h k
+      have n6 : Span W fs (W.add x b) → ¬ Span W fs (W.add x (W.add a b)) := fun h k =>
+        nospan (by rw [cb, W.comm a b, x0]; exact qa) h k
+      have back : ∀ y, (∀ f ∈ fs, W.B y f = false) → Span W fs (W.add x y) → silentTo W fs x = true := by
+        intro y hy hxy; apply silent_iff.mpr; intro f hf
+        have := spanSilent hxy f hf; rw [W.Badd, hy f hf, Bool.xor_false] at this; exact this
+      have qof : ∀ y, W.q y = true → (∀ f ∈ fs, W.B y f = false) → Span W fs (W.add x y) → W.q x = true := by
+        intro y qy sy hxy
+        have r := rd hxy
+        have b0 : W.B (W.add x y) y = false := span_is_silent W fs y sy hxy
+        rw [W.Badd, W.Bself, Bool.xor_false] at b0
+        rw [W.charge, qy, b0] at r; cases hq : W.q x
+        · rw [hq] at r; cases r
+        · rfl
+      have sab : ∀ f ∈ fs, W.B (W.add a b) f = false := fun f hf => by rw [W.Badd, sa f hf, sb f hf]; rfl
+      by_cases h0 : Span W fs x
+      · rw [if_pos (silent_iff.mpr (spanSilent h0)), ind_yes h0, ind_no (n1 h0), ind_no (n2 h0), ind_no (n3 h0)]
+        simp [sgn, rd h0]
+      · by_cases h1 : Span W fs (W.add x a)
+        · rw [if_pos (back a sa h1), ind_no h0, ind_yes h1, ind_no (n4 h1), ind_no (n5 h1)]; simp [sgn, qof a qa sa h1]
+        · by_cases h2 : Span W fs (W.add x b)
+          · rw [if_pos (back b sb h2), ind_no h0, ind_no h1, ind_yes h2, ind_no (n6 h2)]; simp [sgn, qof b qb sb h2]
+          · by_cases h3 : Span W fs (W.add x (W.add a b))
+            · rw [if_pos (back _ sab h3), ind_no h0, ind_no h1, ind_no h2, ind_yes h3]; simp [sgn, qof _ qab sab h3]
+            · rw [ind_no h0, ind_no h1, ind_no h2, ind_no h3]; split
+              · rename_i hsil; rcases cover x (silent_iff.mp hsil) with h | h | h | h
+                · exact absurd h h0
+                · exact absurd h h1
+                · exact absurd h h2
+                · exact absurd h h3
+              · rfl
+    rw [e, S.add, S.add, S.add, T_neg, T_neg, T_neg, S.shift, S.shift, S.shift, size, total] at left
+    simp only [if_true] at left ⊢
+    apply inj; rw [Int.pow_succ]; omega
 end NeverKnownAway
 #print axioms NeverKnownAway.sum_exists
 #print axioms NeverKnownAway.sum_over_what_is_left
@@ -351,3 +701,12 @@ end NeverKnownAway
 #print axioms NeverKnownAway.even_world_leaves_nothing
 #print axioms NeverKnownAway.odd_world_leaves_one_witness
 #print axioms NeverKnownAway.closed_gap_has_one_new_fact
+#print axioms NeverKnownAway.built_nothing_hidden
+#print axioms NeverKnownAway.double_silence
+#print axioms NeverKnownAway.gap_always_has_a_new_fact
+#print axioms NeverKnownAway.open_gap_has_four
+#print axioms NeverKnownAway.representative
+#print axioms NeverKnownAway.sum_exact
+#print axioms NeverKnownAway.size_of_span
+#print axioms NeverKnownAway.number_of_facts_exact
+#print axioms NeverKnownAway.open_gap_has_no_fifth
