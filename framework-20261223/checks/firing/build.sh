@@ -3,7 +3,7 @@
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; REPO="$(cd "$HERE/../../.." && pwd)"; W="$1"
 L15="$W/lean-4.15.0-linux/bin/lean"; L36="$W/lean-4.36.0-linux/bin/lean"; fail=0
-for f in PairLaw QuarterTurn Orders Formulation Necessity UpdateForm; do
+for f in PairLaw QuarterTurn Orders Formulation Necessity UpdateForm Grown; do
   out=$(cd "$HERE" && timeout 1200 "$L15" "$f.lean" 2>&1); echo "$out" | grep -q "error\|sorryAx" && { echo "FAIL $f"; fail=1; } || echo "PASS $f"
 done
 out=$(cd "$HERE" && timeout 1500 "$L36" -j1 Readings.lean 2>&1); echo "$out" | grep -q "error\|sorryAx" && { echo "FAIL Readings"; fail=1; } || echo "PASS Readings"

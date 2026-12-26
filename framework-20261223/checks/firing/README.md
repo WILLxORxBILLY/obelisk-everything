@@ -8,6 +8,8 @@ Main theorems (`PairLaw.lean`):
 - `turn_from_grammar`: an update whose coefficients are such laws, that merges no two profiles and keeps neither, is the identity or the turn.
 - `no_last_step`, `endless_chain_of_new_steps`: with decision 2 (a trace is a new item), every performed step forces a later one, and one witnessed comparison starts an endless chain of new steps.
 
+`Grown.lean` (added Dec 26, from the same branch's section 15b, commit 24fe3a3): once the trace is read by a new anchor W, the meanings of u, v, the trace t and W span two pairs (`nondegenerate`), and the witness gives a quarter turn (`quarter_turn_from_witness`). See `CHAIN.md` step 59.
+
 Each premise is needed (`Formulation.lean`): with a priority, or with a law that reads history, the steps can stop (`priority_stops`, `history_stops`).
 
 Rerun: `bash build.sh WORK` (Lean 4.15.0 in `WORK/lean-4.15.0-linux`, Lean 4.36.0 in `WORK/lean-4.36.0-linux`).
