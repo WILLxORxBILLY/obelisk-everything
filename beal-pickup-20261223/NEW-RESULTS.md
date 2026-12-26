@@ -1661,6 +1661,33 @@ In a nondegenerate carrier, independent actors always admit a reading with any p
 step is standard linear algebra over GF(2) and is not formalized here. On GF(2)^6 it is checked
 (14n).
 
+### 14t. Section 8 complete: an if-and-only-if in every nondegenerate carrier (`lean/Necessity.lean`)
+
+14s left one step out of Lean: in a nondegenerate carrier, independent actors admit a reading with
+any pattern of comparisons. It is now proved, and with it the existence direction.
+
+- **`any_pattern`** (every nondegenerate carrier): for three independent vectors and any pattern
+  of three bits, some reading has exactly those comparisons with them.
+  - The reachable patterns are closed under XOR.
+  - By a finite fact about such sets of 3-bit patterns (`finite_dual`, checked over all 256
+    tables), if some pattern were missed, a nonzero combination of the vectors would be silent
+    to every reading.
+  - Nondegeneracy would make it zero, against independence.
+- **`realized_of_good`:** every row of `goodCases` gives the law at every step, in every carrier
+  whose data match it. This covers the three chain patterns as well as the triangle.
+- **`quarter_turn_exists`** (every nondegenerate carrier): three independent actors with
+  connected comparisons have a start (one of the actors) and a reading that obey the
+  quarter-turn law at every step.
+
+**Section 8, complete, in every nondegenerate carrier.** A word of at most three turns makes a
+reading that meets the two force conditions exactly when its three actors are independent and
+connected:
+- only if: 14r and 14l;
+- if: 14t.
+
+It needs a fourth participant beyond the actors (14s). No appeal to Witt's theorem, and no
+restriction to GF(2)^6.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?

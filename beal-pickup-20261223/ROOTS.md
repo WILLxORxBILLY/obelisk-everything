@@ -64,7 +64,7 @@ All of them hold under `rooted/obl_native.py` (`rooted/native.out`).
 | Section 11: the trace `turn(a,b)` has the profile of c, and no comparison tells the two apart, before or after a later turn | `rooted/Trace.obl` (6/6) | F2, F8, F13, F18 |
 | The central invariant: `T_a T_x = T_{T_a x} T_a` on every probe for a positive pair; the other order fails | `rooted/Crossing.obl` (14/14) | F18, F19 |
 | 8d: of the non-constant readings of period at most 4, only 0011 leaves the next reading free at each value and is covered by one added reading | `rooted/Reading_*.obl` (6 programs, 18/18) | F15, F16 |
-| The order of every word of one to three turns (21 types): only the four with independent, connected actors have order 4; all others have order 1, 2, 3 or 6 | `rooted/Orders.obl` (149/149); in Lean `lean/Orders.lean` (14n) and, in every carrier, `lean/Necessity.lean` (14r) | F8, F18, F20 |
+| The order of every word of one to three turns (21 types): only the four with independent, connected actors have order 4; all others have order 1, 2, 3 or 6 | `rooted/Orders.obl` (149/149); in Lean `lean/Orders.lean` (14n) and, in every carrier, `lean/Necessity.lean` (14r; the full if-and-only-if in every nondegenerate carrier, 14t) | F8, F18, F20 |
 | Each of those four types makes 0011 and meets the 8d judgments | `rooted/Witness_*.obl` (4 programs, 16/16) | F8, F15, F16, F18 |
 
 What these show beyond the earlier Python checks:

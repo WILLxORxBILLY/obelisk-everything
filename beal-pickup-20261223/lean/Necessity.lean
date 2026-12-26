@@ -428,9 +428,159 @@ theorem quarter_turn_realized_triangle (a b c l : V)
   have := List.all_eq_true.mp first r (List.mem_range.mpr hr)
   simpa using this
 
+/-! ## Section 14t: existence in every nondegenerate carrier -/
+
+/-- every row of `goodCases`, for every carrier whose data match it -/
+theorem realized_of_good (d0 : P) (s0 : St) (hg : good d0 s0 = true) (a b c l : V)
+    (hd : data F a b c F.zero l = d0) :
+    ∀ n, F.B l (powA F a b c wordABC (n + 2) (comb F a b c F.zero s0.1 s0.2.1 s0.2.2)) =
+      !(F.B l (powA F a b c wordABC n (comb F a b c F.zero s0.1 s0.2.1 s0.2.2))) := by
+  simp only [good, Bool.and_eq_true, beq_iff_eq] at hg
+  obtain ⟨per, first⟩ := hg
+  intro n
+  rw [reading0 F a b c F.zero l wordABC s0 (n + 2), reading0 F a b c F.zero l wordABC s0 n, hd]
+  apply law_all _ _ _ per
+  intro r hr
+  have := List.all_eq_true.mp first r (List.mem_range.mpr hr)
+  simpa using this
+
+/-- reachable reading patterns are closed under XOR; a finite fact about such sets of 3-bit
+patterns: either every pattern is reached, or a nonzero combination is orthogonal to all of them -/
+def dot (l1 l2 l3 p1 p2 p3 : Bool) : Bool := (l1 && p1) ^^ ((l2 && p2) ^^ (l3 && p3))
+
+def tab (v : Fin 8 → Bool) (x y z : Bool) : Bool :=
+  v ⟨(if x then 4 else 0) + (if y then 2 else 0) + (if z then 1 else 0), by
+    cases x <;> cases y <;> cases z <;> decide⟩
+
+def closedB (v : Fin 8 → Bool) : Bool :=
+  tab v false false false &&
+  (bools.all fun x => bools.all fun y => bools.all fun z => bools.all fun x' => bools.all fun y' =>
+    bools.all fun z' => !(tab v x y z && tab v x' y' z') || tab v (x ^^ x') (y ^^ y') (z ^^ z'))
+
+def fullB (v : Fin 8 → Bool) : Bool :=
+  bools.all fun x => bools.all fun y => bools.all fun z => tab v x y z
+
+def annB (v : Fin 8 → Bool) : Bool :=
+  bools.any fun l1 => bools.any fun l2 => bools.any fun l3 =>
+    (l1 || l2 || l3) && (bools.all fun x => bools.all fun y => bools.all fun z =>
+      !(tab v x y z) || !(dot l1 l2 l3 x y z))
+
+def mkV (b0 b1 b2 b3 b4 b5 b6 b7 : Bool) : Fin 8 → Bool := fun i =>
+  match i with
+  | ⟨0, _⟩ => b0 | ⟨1, _⟩ => b1 | ⟨2, _⟩ => b2 | ⟨3, _⟩ => b3
+  | ⟨4, _⟩ => b4 | ⟨5, _⟩ => b5 | ⟨6, _⟩ => b6 | _ => b7
+
+theorem finite_dual : (bools.all fun b0 => bools.all fun b1 => bools.all fun b2 => bools.all fun b3 =>
+    bools.all fun b4 => bools.all fun b5 => bools.all fun b6 => bools.all fun b7 =>
+      let v := mkV b0 b1 b2 b3 b4 b5 b6 b7
+      !(closedB v) || fullB v || annB v) = true := by decide +kernel
+
+theorem v_eq (v : Fin 8 → Bool) :
+    v = mkV (v 0) (v 1) (v 2) (v 3) (v 4) (v 5) (v 6) (v 7) := by
+  funext i
+  obtain ⟨k, hk⟩ := i
+  match k, hk with
+  | 0, _ => rfl | 1, _ => rfl | 2, _ => rfl | 3, _ => rfl
+  | 4, _ => rfl | 5, _ => rfl | 6, _ => rfl | 7, _ => rfl
+
+theorem dual_for (v : Fin 8 → Bool) (h : closedB v = true) : fullB v = true ∨ annB v = true := by
+  have := allb (allb (allb (allb (allb (allb (allb (allb finite_dual (v 0)) (v 1)) (v 2)) (v 3)) (v 4)) (v 5)) (v 6)) (v 7)
+  rw [← v_eq v] at this
+  simp only [h, Bool.not_true, Bool.false_or, Bool.or_eq_true] at this
+  exact this
+
+theorem B_lv_r (a b c y : V) (l1 l2 l3 : Bool) :
+    F.B y (lv F a b c l1 l2 l3) = dot l1 l2 l3 (F.B y a) (F.B y b) (F.B y c) := by
+  unfold lv dot; rw [B_add_r, B_add_r, B_sc_r, B_sc_r, B_sc_r]
+
+/-- In a nondegenerate carrier, three independent vectors admit a reading with any pattern of
+comparisons. -/
+theorem any_pattern (a b c : V)
+    (nondeg : ∀ x, (∀ y, F.B x y = false) → x = F.zero)
+    (indep : ∀ p q r, lv F a b c p q r = F.zero → p = false ∧ q = false ∧ r = false)
+    (pa pb pc : Bool) : ∃ l, F.B l a = pa ∧ F.B l b = pb ∧ F.B l c = pc := by
+  classical
+  let att : Bool → Bool → Bool → Prop := fun x y z => ∃ l, F.B l a = x ∧ F.B l b = y ∧ F.B l c = z
+  let v : Fin 8 → Bool := fun i =>
+    decide (att (decide (i.val / 4 % 2 = 1)) (decide (i.val / 2 % 2 = 1)) (decide (i.val % 2 = 1)))
+  have tv : ∀ x y z, tab v x y z = decide (att x y z) := by
+    intro x y z; cases x <;> cases y <;> cases z <;> rfl
+  have att0 : att false false false := ⟨F.zero, B_zero_l F a, B_zero_l F b, B_zero_l F c⟩
+  have attx : ∀ x y z x' y' z', att x y z → att x' y' z' → att (x ^^ x') (y ^^ y') (z ^^ z') := by
+    rintro x y z x' y' z' ⟨l, h1, h2, h3⟩ ⟨l', h1', h2', h3'⟩
+    exact ⟨F.add l l', by rw [F.Badd, h1, h1'], by rw [F.Badd, h2, h2'], by rw [F.Badd, h3, h3']⟩
+  have hc : closedB v = true := by
+    unfold closedB
+    simp only [Bool.and_eq_true]
+    refine ⟨by rw [tv]; exact decide_eq_true att0, ?_⟩
+    apply List.all_eq_true.mpr; intro x _; apply List.all_eq_true.mpr; intro y _
+    apply List.all_eq_true.mpr; intro z _; apply List.all_eq_true.mpr; intro x' _
+    apply List.all_eq_true.mpr; intro y' _; apply List.all_eq_true.mpr; intro z' _
+    by_cases h1 : att x y z
+    · by_cases h2 : att x' y' z'
+      · have := attx x y z x' y' z' h1 h2; simp [tv, this]
+      · simp [tv, h2]
+    · simp [tv, h1]
+  rcases dual_for v hc with hf | ha
+  · have := allb (allb (allb hf pa) pb) pc
+    rw [tv] at this
+    exact of_decide_eq_true this
+  · exfalso
+    unfold annB at ha
+    obtain ⟨l1, _, h1⟩ := List.any_eq_true.mp ha
+    obtain ⟨l2, _, h2⟩ := List.any_eq_true.mp h1
+    obtain ⟨l3, _, h3⟩ := List.any_eq_true.mp h2
+    simp only [Bool.and_eq_true] at h3
+    obtain ⟨nz, orth⟩ := h3
+    have silent : ∀ y, F.B (lv F a b c l1 l2 l3) y = false := by
+      intro y
+      rw [F.Bsym, B_lv_r]
+      have := allb (allb (allb orth (F.B y a)) (F.B y b)) (F.B y c)
+      rw [tv] at this
+      have hy : att (F.B y a) (F.B y b) (F.B y c) := ⟨y, rfl, rfl, rfl⟩
+      simp only [decide_eq_true hy, Bool.not_true, Bool.false_or, Bool.not_eq_true'] at this
+      exact this
+    have z := indep l1 l2 l3 (nondeg _ silent)
+    rw [z.1, z.2.1, z.2.2] at nz
+    exact Bool.noConfusion nz
+
+/-- Existence of the quarter turn in every nondegenerate carrier: three independent actors whose
+comparisons are connected (at least two positive) have an actor as start and a reading that obey
+the quarter-turn law at every step. -/
+theorem quarter_turn_exists (a b c : V)
+    (nondeg : ∀ x, (∀ y, F.B x y = false) → x = F.zero)
+    (indep : ∀ p q r, lv F a b c p q r = F.zero → p = false ∧ q = false ∧ r = false)
+    (conn : atMostOne ⟨F.B a b, F.B a c, F.B b c, false, false, false, false, false, false, false⟩ = false) :
+    ∃ x l, ∀ n, F.B l (powA F a b c wordABC (n + 2) x) = !(F.B l (powA F a b c wordABC n x)) := by
+  have g := List.all_eq_true.mp check_good
+  have row : ∀ (d0 : P) (s0 : St), (d0, s0) ∈ goodCases →
+      d0.gab = F.B a b → d0.gac = F.B a c → d0.gbc = F.B b c →
+      ∃ x l, ∀ n, F.B l (powA F a b c wordABC (n + 2) x) = !(F.B l (powA F a b c wordABC n x)) := by
+    intro d0 s0 hm e1 e2 e3
+    obtain ⟨l, hla, hlb, hlc⟩ := any_pattern F a b c nondeg indep d0.la d0.lb d0.lc
+    have hgood := g (d0, s0) hm
+    refine ⟨comb F a b c F.zero s0.1 s0.2.1 s0.2.2, l, realized_of_good F d0 s0 hgood a b c l ?_⟩
+    rw [data_zero, hla, hlb, hlc, ← e1, ← e2, ← e3]
+    revert hm
+    simp only [goodCases, List.mem_cons, List.mem_nil_iff, or_false]
+    rintro (h | h | h | h) <;> (obtain ⟨rfl, rfl⟩ := Prod.mk.inj h; rfl)
+  simp only [atMostOne] at conn
+  cases hab : F.B a b <;> cases hac : F.B a c <;> cases hbc : F.B b c <;>
+    simp only [hab, hac, hbc] at conn <;> (try exact absurd conn (by decide))
+  · exact row ⟨false, true, true, false, false, false, false, true, false, false⟩ (true, false, false)
+      (by simp [goodCases]) hab.symm hac.symm hbc.symm
+  · exact row ⟨true, false, true, false, false, false, false, false, true, false⟩ (true, false, false)
+      (by simp [goodCases]) hab.symm hac.symm hbc.symm
+  · exact row ⟨true, true, false, false, false, false, false, false, true, false⟩ (false, true, false)
+      (by simp [goodCases]) hab.symm hac.symm hbc.symm
+  · exact row ⟨true, true, true, false, false, false, false, false, true, false⟩ (true, false, false)
+      (by simp [goodCases]) hab.symm hac.symm hbc.symm
+
 end Necessity
 #print axioms Necessity.control_connected_passes
 #print axioms Necessity.fewer_than_three_never
 #print axioms Necessity.disconnected_never
 #print axioms Necessity.span_never
 #print axioms Necessity.quarter_turn_realized_triangle
+#print axioms Necessity.any_pattern
+#print axioms Necessity.quarter_turn_exists
