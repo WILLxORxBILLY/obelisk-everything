@@ -1,4 +1,4 @@
-/-! # Step 66: "one share per menu" does not give Born's rule for words (framework session, Dec 26)
+/-! # Step 67: "one share per menu" does not give Born's rule for words (framework session, Dec 26)
 Lean 4.15.0 core, kernel checked. Exact Gaussian integers.
 A sharp answer is a stabilizer projector; a menu is a basis of them. A share table obeying the premise
 is p(s) = tr(ρ P_s) with tr ρ = 1; the premise asks only p(s) ≥ 0 (menus then add to 1 by themselves).
