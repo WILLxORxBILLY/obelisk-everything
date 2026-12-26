@@ -6,7 +6,7 @@ set -u
 V6="$1"; LEAN="${2:-lean}"; HERE="$(cd "$(dirname "$0")" && pwd)"; OUT="$(mktemp -d)"
 LP=$(cd "$V6" && PATH="$(dirname "$LEAN"):$PATH" lake env printenv LEAN_PATH)
 rc=0
-for f in GhostParity PushLink OneWay Constraint Resolved Vacuum Complement Tower Rigid Space Matter SignLaw TurnLift Size24 GhostParityControl; do
+for f in GhostParity PushLink OneWay Constraint Resolved Vacuum Complement Tower Rigid Space Matter SignLaw TurnLift Size24 Size16 GhostParityControl; do
   out=$(cd "$HERE" && LEAN_PATH="$OUT:$LP" "$LEAN" -o "$OUT/$f.olean" "$f.lean" 2>&1) || rc=1
   echo "$out" | grep -q "error\|sorryAx" && { echo "FAIL $f"; rc=1; } || echo "ok $f"
 done
