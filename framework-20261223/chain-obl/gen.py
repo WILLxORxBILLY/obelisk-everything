@@ -256,6 +256,29 @@ for lab in range(8):
     orbit_of[lab] = reps.index(o)
 files["35_38_communication_conservation_gauge.obl"] = files["35_38_communication_conservation_gauge.obl"].replace(
     "GAUGE", "[" + ", ".join(str(orbit_of[l]) for l in range(8)) + "]")
+# Step 56: a firing (produce) adds only a sum, so the start fixes the frame; the first pair stays
+# three meanings; a mutually other five fills all fifteen meanings of two pairs in one round
+s = ["# Step 56: produce(x, y) = B(x, y)(x + y) adds only sums of what exists, on two other pairs.\n"
+     "# From the first pair the world stays {a, b, a + b}; a mutually other five fills all fifteen meanings\n", TWO, profiles()]
+k = 0
+for x in range(16):
+    for y in range(16):
+        s.append(eq_block(k, f"produce(v{x}, v{y})", f"v{x ^ y if B2(x, y) else 0}", True)); k += 1
+for x in (1, 2, 3):
+    for y in (1, 2, 3):
+        for m in range(4, 16):
+            s.append(eq_block(k, f"produce(v{x}, v{y})", f"v{m}", False)); k += 1   # never leaves the pair
+FIVE = [1, 2, 7, 11, 15]
+assert all(B2(a, b) for a in FIVE for b in FIVE if a != b)
+wit = {m: f"v{m}" for m in FIVE}
+for i, a in enumerate(FIVE):
+    for b in FIVE[i + 1:]:
+        wit.setdefault(a ^ b, f"produce(v{a}, v{b})")
+assert sorted(wit) == list(range(1, 16))
+for m in range(1, 16):
+    s.append(eq_block(k, f"v{m}", wit[m], True)); k += 1                             # every meaning reached
+files["56_start_fixes_pairs.obl"] = "".join(s)
+
 for name, text in files.items():
     open(os.path.join(OUT, name), "w").write(text)
 print({n: t.count("prove ") + t.count("refute ") for n, t in files.items()})

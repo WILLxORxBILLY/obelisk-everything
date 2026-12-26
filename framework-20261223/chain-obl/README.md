@@ -18,6 +18,7 @@ Agent-written, 2026-12-24. Billy asked how the chain is rooted in `.obl` and the
 | `24_order.obl` | 24, 43 | 3,600 | Turns by other actors do not commute; turns by silent actors do. |
 | `31_identity.obl` | 31 | 3 | Two ports with the same comparison row get the same profile, and no comparison can tell them apart. |
 | `35_38_communication_conservation_gauge.obl` | 35, 37, 38 | 9 | Joint records force XOR. A transcript restores a lost distinction. The Wilson loop recovers the gauge class. |
+| `56_start_fixes_pairs.obl` | 56 | 379 | A firing (`produce`) adds only sums, on every pair of two-pair profiles. From the first pair, nothing outside {a, b, a + b} appears. A mutually other five reaches all 15 meanings in one round. |
 
 `gen.py` writes the `.obl` text and nothing else. Where a judgment's mode (`prove` or `refute`) depends on a value, the script states its own expected value, and `obelisk-lang` then decides. A disagreement fails the run. No step relies on the script's answer alone.
 
