@@ -46,4 +46,4 @@ Run on itself, the algorithm sorts this pass like this:
 
 ## Update: the whole fibre (Dec 26)
 
-`whole_fibre_check.py` runs the same judgment over every starting otherness table up to 6 items, not hand-picked starts. It also corrects two things here. The "equal weight" question above compared shares after a fixed number of rounds; in the limit, equal weight is forced whenever the reach hangs together and has more than 3 meanings. And the comparison table is not a second unrecorded thing: by F7 it is the start's own table. See `MEASURE-FROM-THE-PROCESS.md`, last section.
+`whole_fibre_check.py` runs the same judgment over every starting otherness table up to 6 items, not hand-picked starts. It also corrects two things here. The "equal weight" question above compared shares after a fixed number of rounds; in the limit, equal weight is forced whenever the reach hangs together and has more than 3 meanings. And the comparison table is not a second unrecorded thing: by F7 and F8 it is the start's own table. See `MEASURE-FROM-THE-PROCESS.md`, last section.

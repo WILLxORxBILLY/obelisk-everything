@@ -96,7 +96,6 @@ W = ['bare'] * len(cases)
 ver = {
  'a step happens': force(W, 'bare', [r['grew'][0] > 0 for r in R]),
  'no last step (still growing at round 11)': force(W, 'bare', [r['grew'][-1] > 0 for r in R]),
- 'no performance ever makes the zero meaning': force(W, 'bare', [not r['zero_made'] for r in R]),
  'shares settle (period at most 2)': force(W, 'bare', settled),
  'shares end at equal weight on what is reached': force(W, 'bare', uni),
 }
@@ -105,7 +104,30 @@ ver['equal weight, given reach hangs together and has more than 3 meanings'] = f
 ver['every connected family has the same number of positive pairs per meaning'] = force(['c' if r['conn'] else 'd' for r in R], 'c', [r['mconst'] for r in R])
 ver['contraction ratio < 1, given reach hangs together and has more than 3 meanings'] = force(Wb, 'hangs together, more than 3 meanings', [r['rho'] is not None and r['rho'] < 1 - 1e-9 for r in R])
 for k, v in ver.items(): print('  %-82s %s' % (k, v[0] + ('' if len(v) == 1 else ' ' + str(v[1:]))))
-print('covers(record = (hangs together, meanings reached), question = ends at equal weight):', covers([(r['conn'], len(r['F'])) for r in R], uni))
+grp = {}
+for i, r in enumerate(R): grp.setdefault((r['conn'], len(r['F'])), []).append(i)
+coll = [k for k, ix in grp.items() if len({uni[i] for i in ix}) > 1]
+print('record = (hangs together, meanings reached): groups where it does not settle "ends at equal weight" (corrected after audit I: every group checked):', sorted(coll))
+# split reaches: does the balance between silent pieces survive? (audit I-01: the leading piece takes everything)
+def pieces(r):
+    F = r['F']; p = r['traj'][-1]; idx = {x: i for i, x in enumerate(F)}
+    return p
+split_ok = True
+for i, r in enumerate(R):
+    if r['conn']: continue
+    n, es = cases[i]; hist, grew, row, B, rep = run(n, es, 3)
+    F = r['F']; comp = {}; lab = 0
+    for x in F:
+        if x in comp: continue
+        st = [x]; comp[x] = lab
+        while st:
+            y = st.pop()
+            for z in F:
+                if z not in comp and B(rep.get(y, 0), rep.get(z, 0)): comp[z] = lab; st.append(z)
+        lab += 1
+    tot = [sum(r['traj'][-1][F.index(x)] for x in F if comp[x] == c) for c in range(lab)]
+    split_ok &= max(tot) > 1 - 1e-6 or len(set(round(v, 6) for v in tot)) == 1
+print('split reaches: in every one, one silent piece ends with all the weight, unless the pieces are exactly tied:', split_ok)
 # exact cross-check: the real process, 20 rounds, on chosen starts
 exact_ok = True
 for n, es, target in ((4, [(0, 1), (0, 3), (1, 2)], 0.1), (4, [(0, 1), (1, 2), (2, 3), (0, 3), (0, 2)], None)):
@@ -114,10 +136,10 @@ for n, es, target in ((4, [(0, 1), (0, 3), (1, 2)], 0.1), (4, [(0, 1), (1, 2), (
     sh = [float(__import__('fractions').Fraction(hist[-1][m], tot)) for m in F]
     lim = limit(n, es); exact_ok &= (abs(max(sh) - min(sh)) < 1e-3) == (abs(lim["traj"][-1] - 1.0 / len(lim["F"])).max() < 1e-9)
     print('  exact process, 20 rounds, start %s: %d meanings, shares from %.5f to %.5f' % (es, len(F), min(sh), max(sh)))
-ok = ver['a step happens'][0] == ver['no last step (still growing at round 11)'][0] == ver['no performance ever makes the zero meaning'][0] == 'ForcedTrue' \
+ok = ver['a step happens'][0] == ver['no last step (still growing at round 11)'][0] == 'ForcedTrue' \
      and ver['equal weight, given reach hangs together and has more than 3 meanings'][0] == 'ForcedTrue' \
      and ver['contraction ratio < 1, given reach hangs together and has more than 3 meanings'][0] == 'ForcedTrue' \
-     and ver['shares end at equal weight on what is reached'][0] == 'Free' and exact_ok
-print(('PASS' if ok else 'FAIL') + ' over every starting table up to %d items: a step, no last step and no zero are forced; whenever the reached family hangs'
-      ' together and has more than 3 meanings, the shares end at exactly equal weight from every start (the equal split contracts);'
-      ' only the one-qubit family (3 meanings) and split reaches keep their start' % nmax)
+     and ver['shares end at equal weight on what is reached'][0] == 'Free' and exact_ok and sorted(coll) == [(False, 6), (True, 3)] and split_ok
+print(('PASS' if ok else 'FAIL') + ' over every starting table up to %d items: a step and no last step are forced; whenever the reached family hangs'
+      ' together and has more than 3 meanings, the shares end at exactly equal weight from every start checked (the equal split contracts);'
+      ' the one-qubit family swings for ever; in split reaches the leading piece takes all the weight' % nmax)

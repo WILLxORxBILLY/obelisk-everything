@@ -24,3 +24,16 @@ One more independent checker read versions 51 to 55 (`G.jsonl`, 14 findings: 1 h
 - **H-14 to H-16 (Born):** the weights are an output of the tie, so the process's 1/3 shows consistency and removes no premise. The second phase of the minimal-start cycle is 0.23, 0.23, 0.54.
 - **H-17 to H-28 (recovery):** the current count is 121 (Q366); 177 was the v10 snapshot. Post-v10 frame work closed 56, and it is only in v11. The v10 frames cover the 62 intervals unregistered at v9. "Preferred" is now quoted in full. Rollout folders are dated by session start. The Mini was asleep at 03:45 CT on Dec 21 (Q367), and the supplement makes no claim that work continued there (Q368). The rollouts "may close some", not every gap. Q354 comes from the oldest layer of the v9 README; later versions agree.
 - **H-29, H-30, H-32 (state and precision):** STATE's counts, quote range and pointers were updated. The rank-6 sampling was stated exactly. `v10_members_check.py` needs arguments (Drive receipts), so the rebuild script does not run it; run it by hand as its docstring says.
+
+## Audit I (versions 66 and 67), 2026-12-26
+
+`I.jsonl`: 17 findings (8 medium, 9 low). All were checked and accepted. The audit confirmed the method: the newest-items map is a valid account of the limit, the counts (202, 149, 36/5) are right, tables with repeated rows are covered, the full-family ratio proof holds, and two traces per pair equals a doubled start. Handled in version 68:
+- **I-01, I-09, I-10 (split reaches):** between silent pieces the leading piece takes all, unless the pieces are exactly tied. Checked in `whole_fibre_check.py`.
+- **I-02:** every group of the record is now checked; two groups fail to settle the limit (3 meanings, and split 6).
+- **I-03, I-04:** the edges ratio is max(d−4, 2)/(d−2), proved from the triangular graph and checked in `contraction_ratio_check.py`; it rises toward 1. "More strongly with rank" now holds only for full and quadratic families.
+- **I-05:** quadratic sets are named by the form (elliptic: 10, 36, 136; hyperbolic: 28, 120).
+- **I-06, I-07, I-17:** the process choices are stated (one trace per pair, counts by round, each pair once, finite start), and the one-qubit swing depends on the trace count. "A measure" is defined as the limiting share of item counts.
+- **I-08:** the comparison comes from F8.
+- **I-11, I-12, I-13, I-16:** "any table" and "settled" are limited to the starts checked. "Period at most 2" is restored. "No zero" is marked as true by the alternating form, not tested. The one-qubit involution is stated for the map, not the start. The cross-check is described as two starts.
+- **I-14:** the one-qubit check now prints the exact size of the differences (about 10^−10000), not a float that underflows.
+- **I-15:** STATE now has one "The start" item, and the table row is corrected.

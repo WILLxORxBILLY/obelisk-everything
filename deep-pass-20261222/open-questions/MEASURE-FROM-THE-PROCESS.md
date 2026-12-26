@@ -54,7 +54,7 @@ Check: `../tools/start_memory_check.py` (log beside it), exact integers. Still u
 
 So the process's own weights carry its start for ever: which meanings exist at all, and in what ratio. Equal weight per meaning comes out only if the start already has it. My reading: in this frame, a measure is not produced by running. It is a fact about where the running began.
 
-(Corrected Dec 26, `whole_fibre_check.py`, last section: this holds for the one-qubit family and for reaches that split into silent pieces. Whenever the reach hangs together and has more than 3 meanings, the shares end at exactly equal weight from every start tested, and the start is remembered only through which family it reaches.)
+(Corrected Dec 26, `whole_fibre_check.py`, last section: the ratio is carried for ever only in the one-qubit family and between exactly tied silent pieces; in other split reaches the leading piece takes all. Whenever the reach hangs together and has more than 3 meanings, the shares end at exactly equal weight from every start tested, and the start is remembered only through which family it reaches. The Dec 25 runs counted two traces per pair.)
 
 ## Which family the process lives in (Dec 25)
 
@@ -191,7 +191,7 @@ Billy, on whether to adopt "constructed terms are items": "Idk, search deeply an
 
 Billy: "Idk, forcibly using obelisk algorithm. Find new breakthroughs if they exist. This is how we answer questions". Check: `../tools/whole_fibre_check.py` (log beside it).
 
-**The fibre.** Decisions 1 to 4 leave one thing open: F2's given otherness table on the starting items. It also fixes the rank and the comparison, because the meanings are spanned by the items' own rows (F7). (This corrects version 65's "two unrecorded things": the comparison table is the start's own.) A symmetric yes/no table with no self-otherness is a graph, so the fibre is every finite graph with at least one edge. All of them up to 6 items were run, up to relabelling: 202 starting tables.
+**The fibre.** Of what the register fixes, decisions 1 to 4 leave the start open: F2's given otherness table on the starting items. That table also fixes the meanings (spanned by the items' own rows, F7) and the comparison (extended bilinearly, F8). (This corrects version 65's "two unrecorded things": the comparison table is the start's own.) The runs also make choices the decisions do not fix: one trace per performed pair, weights as item counts per meaning round by round, each pair performed once, and a finite start (F7 notes finite rank is not implied by F1 and F2). A symmetric yes/no table with no self-otherness is a graph, so the fibre is every finite graph with at least one edge. All of them up to 6 items were run, up to relabelling: 202 starting tables.
 
 **Why the limit is simple.** Counts grow so fast that each round's newest items swamp all older ones. So the shares follow one map: a meaning's new share is the sum, over positive pairs adding up to it, of the products of their shares. Iterated from the exact state after 11 rounds; cross-checked against the exact process for 20 rounds.
 
@@ -199,8 +199,9 @@ Billy: "Idk, forcibly using obelisk algorithm. Find new breakthroughs if they ex
 
 | Question | Verdict |
 |---|---|
-| a step happens; no last step; no performance ever makes zero | ForcedTrue |
-| the shares settle (period at most 2) | ForcedTrue |
+| a step happens; no last step | ForcedTrue |
+| no performance makes zero | true by the alternating form (the run pairs only distinct meanings, so this is not a test) |
+| the shares settle into a limit of period at most 2 | ForcedTrue |
 | the shares end at equal weight on what is reached | Free |
 | ... given that the reached family hangs together (positive pairs connect it) and has more than 3 meanings | **ForcedTrue** |
 | every connected reached family has the same number of positive pairs per meaning | ForcedTrue |
@@ -214,27 +215,27 @@ Billy: "Idk, forcibly using obelisk algorithm. Find new breakthroughs if they ex
 | hangs together | 36 | 2/5 | 32 | 32 |
 | splits into silent pieces | 6, 9, 13 | – | 17 | 1 |
 
-`covers` with the record "does the reach hang together, and how many meanings" gives a least collision only inside the 3-meaning family. Everywhere else that record settles the limit.
+With the record "does the reach hang together, and how many meanings", every group was checked (corrected after audit I: the first version reported only the least collision). It fails to settle the limit in two groups: the 3-meaning family, and the split 6-meaning reaches (1 of 13 ends at equal weight). Everywhere else it settles it.
 
 **Why (the contraction).** At equal weight on a family where every meaning has m positive pairs, a small departure ε moves to (1/m)·Aε, where A counts, for each meaning w, the members u with B(u, w) = 1 and u + w in the family. For the full family of rank 2k:
 - A is the comparison graph on the nonzero meanings, whose other eigenvalues are ±2^(k−1);
 - m = 2^(2k−2);
 - so the ratio is 2^(1−k): 1 at rank 2, 1/2 at rank 4, 1/4 at rank 6.
 
-For edges on d marks the three cases computed fit (d − 1)/(2(d − 2)): 1, 2/3 and 3/5 at d = 3, 5, 7. That is a pattern, not a proof. A ratio below 1 makes equal weight attracting near itself. That every start in the family reaches it is checked over the fibre, not proved.
+For edges on d marks, A is the triangular graph (pairs sharing one mark), with eigenvalues 2(d − 2), d − 4 and −2, and m = d − 2. So the ratio is max(d − 4, 2)/(d − 2) for d ≥ 5: 2/3, 1/2, 3/5, 2/3, 5/7, 3/4 at d = 5 to 10 (`contraction_ratio_check.py`). It stays below 1 but rises toward 1. (Corrected after audit I: the first version fitted a wrong pattern to d = 3, 5, 7.) A ratio below 1 makes equal weight attracting near itself. That every start in the family reaches it is checked over the fibre and on random larger tables, not proved.
 
 **So (my reading).** This reverses the Dec 25 conclusion that "a measure is not produced by running":
-- **Beyond one qubit, it is produced by running.** From any starting table whose reach hangs together and has more than 3 meanings, the process forgets everything about its start except which family it reaches. It ends at exactly equal weight per meaning. The start's only lasting trace is the family, the positive closure of the start, one of a short list per rank.
-- **One qubit is the single exception.** Its ratio is exactly 1, so a departure from equal weight neither grows nor decays, and the start is remembered for ever. That is the case the Dec 25 section measured. So equal weights 1/3 at one qubit are not forced by running; at every higher rank, connected, equal weight is forced.
-- **Split reaches** (silent pieces) keep the balance between pieces from the start.
+- **Beyond one qubit, equal weight is produced by running** (here "a measure" means the limiting share of item counts per meaning). From every starting table checked whose reach hangs together and has more than 3 meanings, the process forgets everything about its start except which family it reaches, and ends at exactly equal weight per meaning. The start's lasting trace is the family, the positive closure of the start.
+- **One qubit is the one connected exception.** Its ratio is exactly 1, so a departure from equal weight neither grows nor decays, and the start is remembered for ever. That is the case the Dec 25 section measured. So equal weights 1/3 at one qubit are not produced by running; at higher ranks, connected, equal weight was produced from every start checked.
+- **Split reaches** (silent pieces) do not keep their balance: between pieces a share goes roughly as its square, so the leading piece takes all the weight, unless the pieces are exactly tied (checked; corrected after audit I). The start decides which piece wins.
 
-**Limits.** Starting tables up to 6 items (ranks up to 6). One trace per performed pair; two per pair (the earlier scripts' count) is the same as doubling the start, which these limits do not depend on. Convergence from every start is checked, not proved; the contraction ratio for the full families is proved.
+**Limits.** Starting tables up to 6 items (ranks up to 6). One trace per performed pair; two per pair (the earlier scripts' count) is the same as doubling the start. Equal-weight limits do not depend on it; the one-qubit swing does (its phase values change). Convergence from every start is checked, not proved; the contraction ratios for the full and edges families are proved from the graph spectra. The cross-check against the exact process covers two 4-item starts; the newest-items map is valid because cross terms with older items are smaller by about the square root of the count.
 
 ## One qubit exactly, and larger tables (Dec 26)
 
 Checks: `../tools/one_qubit_check.py` and `../tools/larger_tables_check.py` (logs beside them).
 
-**One qubit: an exact reciprocal cycle.** At rank 2 each of the three meanings comes from exactly one positive pair, made of the other two. So a meaning's new share is proportional to the product of the other two shares, which is the product of all three divided by its own. Each round therefore sends the shares to their reciprocals, normalised, and two rounds give back the start (exact, checked on 200 points). Two consequences, checked in the exact process from four starts:
+**One qubit: an exact reciprocal cycle.** At rank 2 each of the three meanings comes from exactly one positive pair, made of the other two. So a meaning's new share is proportional to the product of the other two shares, which is the product of all three divided by its own. Each step of the map therefore sends the shares to their reciprocals, normalised, and two steps give back the same shares (exact for shares all positive, checked on 200 points; the process's own start, with a zero share, is not returned to: the swing is set by the early rounds). Two consequences, checked in the exact process from four starts:
 - the shares alternate for ever between a split and its reciprocal; this is the memory the Dec 25 section found;
 - the two phases multiply to the same number for every meaning, so their geometric mean is exactly the equal split 1/3, 1/3, 1/3, from every start.
 
@@ -242,6 +243,7 @@ So at one qubit equal weight is not where the process ends, but it is the exact 
 
 **Larger tables.** 60 random starting tables of 7 to 9 items (ranks up to 8, fixed seed). All 57 whose reach hangs together end at equal weight, in families of 10, 15, 21, 36, 63, 120, 136 and 255 meanings. The contraction ratios:
 - full families: 1/2, 1/4, 1/8 at ranks 4, 6, 8, which is 2^(1−k), as proved;
-- quadratic sets of 2^(k−1)(2^k ± 1) meanings: 2/3, 2/5, 2/9 (plus type, at ranks 4, 6, 8) and 2/7 (minus type, rank 8). These fit 2/(2^(k−1) ± 1). In a quadratic set the sum of a positive pair stays in the set, so the matrix is the comparison graph on the set, whose eigenvalues these fit. Computed, not separately proved.
+- quadratic sets (nonsingular vectors of a quadratic form): 2/3, 2/5, 2/9 for the elliptic sets of 10, 36, 136 meanings at ranks 4, 6, 8, and 2/3, 2/7 for the hyperbolic sets of 28 and 120 at ranks 6, 8 (the hyperbolic set of 6 at rank 4 splits into silent pieces). These fit 2/(2^(k−1) ± 1). In a quadratic set the sum of a positive pair stays in the set, so the matrix is the comparison graph on the set. Computed, not separately proved (`contraction_ratio_check.py`).
+- edges on d marks: max(d − 4, 2)/(d − 2), rising toward 1.
 
-**So (my reading).** At every rank above one qubit, equal weight attracts, and more strongly as the rank grows. At one qubit it is the exact geometric centre of a lasting two-phase swing.
+**So (my reading).** In every connected family above one qubit that was checked (up to rank 8), equal weight attracts. For the full and quadratic families it attracts more strongly as the rank grows; for the edges families less so, with the ratio rising toward 1. At one qubit equal weight is the exact geometric centre of a lasting two-phase swing.
