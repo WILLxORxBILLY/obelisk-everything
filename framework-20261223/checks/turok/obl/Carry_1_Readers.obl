@@ -1,0 +1,31 @@
+# The carry: what gives real space its extra tie?  Agent-written, 2026-12-26.  Eight words only.
+# A case is a way to read the size-16 twins (e8 e8, d16) and a number g of words read together.
+# bits: the plain table.  carry: 1 to 3 carry bits with finite phases.  gauss: real space, Gaussian weight.  weight: real space, other weights (g up to 3 only).
+# Columns come from carry.py, blind.py and converge.py; they are not derived here.
+# tie: the twins give the same table.  sees1: this way of reading tells d24 from golay with one word.
+model Readers { case [bits1, bits2, bits3, bits4, carry1, carry2, carry3, carry4, gauss1, gauss2, gauss3, gauss4, weight1, weight2, weight3] }
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read bits = [1,1,1,1,0,0,0,0,0,0,0,0,0,0,0]
+read carry = [0,0,0,0,1,1,1,1,0,0,0,0,0,0,0]
+read gauss = [0,0,0,0,0,0,0,0,1,1,1,1,0,0,0]
+read g2 = [0,1,1,1,0,1,1,1,0,1,1,1,0,1,1]
+read g3 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1]
+read g4 = [0,0,0,1,0,0,0,1,0,0,0,1,0,0,0]
+read tie = [1,1,0,0,1,1,1,1,1,1,1,0,1,1,0]
+read sees1 = [1,1,1,1,0,0,0,0,1,1,1,1,1,1,1]
+# finite carry ties everywhere, and is blind even to a one-word difference
+prove force(carry,1,tie,1)
+prove force(carry,1,sees1,0)
+# bits first differ at three words, the Gaussian at four
+prove force(change(bits,other(one,g3)),1,tie,1)
+prove force(change(bits,g3),1,tie,0)
+prove force(change(gauss,other(one,g4)),1,tie,1)
+prove force(change(gauss,g4),1,tie,0)
+# every other weight differs already at three
+prove force(change(change(other(one,bits),change(other(one,carry),other(one,gauss))),g3),1,tie,0)
+# a way of reading that sees a one-word difference but ties at three words is the Gaussian
+prove force(change(g3,change(tie,sees1)),1,gauss,1)
+# the number of words alone does not decide; with the way of reading it does
+refute covers([g2,g3,g4], tie)
+prove covers([bits,carry,gauss,g2,g3,g4], tie)
+refute covers([carry,g2,g3,g4], tie)

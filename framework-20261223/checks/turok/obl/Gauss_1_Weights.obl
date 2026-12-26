@@ -1,0 +1,25 @@
+# Does an entropy supply the Gaussian?  Agent-written, 2026-12-26.  Eight words only.
+# A case is a weight on whole numbers.  gauss: the Gaussian.  rNN: greatest Renyi entropy of order N/10 at spread 1.5.  w_: the three weights of section 7j.
+# INPUT.  tie3, from renyi.py and blind.py: the twins tie for three vectors with this weight.
+# length, from Maxwell.lean: the weight reads each coordinate on its own and depends only on length.  Only the Gaussian does.
+# renyi: the weight has the greatest Renyi entropy of some order at its spread (Shannon is order 1).  shannon / collision: the weight has the greatest Shannon / collision entropy at its spread.
+model Weights { case [gauss, r08, r09, r097, r103, r11, r15, r2, r3, w_exp3t2, w_exp4sqrt, w_inv8] }
+read one = [1,1,1,1,1,1,1,1,1,1,1,1]
+read tie3 = [1,0,0,0,0,0,0,0,0,0,0,0]
+read length = [1,0,0,0,0,0,0,0,0,0,0,0]
+read shannon = [1,0,0,0,0,0,0,0,0,0,0,0]
+read collision = [0,0,0,0,0,0,0,1,0,0,0,0]
+read renyi = [1,1,1,1,1,1,1,1,1,0,0,0]
+# Shannon gives a weight that ties; collision does not
+prove force(shannon,1,tie3,1)
+prove force(collision,1,tie3,0)
+# among the greatest-entropy weights, only order one ties
+prove force(change(renyi,tie3),1,shannon,1)
+prove force(change(renyi,other(one,shannon)),1,tie3,0)
+# every weight that ties reads coordinates on their own and sees only length
+prove force(tie3,1,length,1)
+# the two routes pick the same weight
+prove force(length,1,shannon,1)
+prove force(shannon,1,length,1)
+# not every weight ties
+refute covers([one], tie3)
