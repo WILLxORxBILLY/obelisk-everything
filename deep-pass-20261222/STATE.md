@@ -39,6 +39,8 @@ Earlier results that stand: the 29-class counts (`twentynine_check.py`); in Beal
 
 ## Open
 
+- The 121 open boundaries in the overnight record. Every v10 member, including the 3,766 full-rate frames and their text recognition, is already in this repo (checked 2026-12-26, `recovery-check/`). Only the v11 raw recordings are on the Drive alone. The boundaries can be read from the frames here.
+
 - (Closed by decision 4.) Selection reads the present state. A history-reading policy would belong to a formulation.
 - The start: does the bare frame begin with one item for every nonzero meaning, or with fewer (the minimal two items)? The weights depend on it, for ever: the process never forgets its start (`open-questions/MEASURE-FROM-THE-PROCESS.md`, last section; `start_memory_check.py`). From the minimal start the shares flip between two values each round; only the meanings in the start's positive closure are ever reached.
 

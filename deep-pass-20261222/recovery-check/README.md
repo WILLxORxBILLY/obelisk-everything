@@ -22,7 +22,7 @@ Each hash was looked up in an index of every file in this repo, members of zips 
 
 ## What it means
 
-At the level of source files, every file the recovery lists as unmatched is in this repo. The overnight screen recordings and full-rate frames are on the Drive, in the v11 master; whether they hold the text at the 121 open boundaries is not known. An earlier version of this note said that the session text was most likely only on a Mac and called the 121 "missing messages". The first was wrong, and "missing messages" was loose; Billy said "It's all there". Whether the v11 recordings hold the text at these 121 places is not checked here (the recovery already reviewed them).
+At the level of source files, every file the recovery lists as unmatched is in this repo. (Corrected 2026-12-26: the full-rate frames are in this repo too; see the last section.) The overnight screen recordings and full-rate frames are on the Drive, in the v11 master; whether they hold the text at the 121 open boundaries is not known. An earlier version of this note said that the session text was most likely only on a Mac and called the 121 "missing messages". The first was wrong, and "missing messages" was loose; Billy said "It's all there". Whether the v11 recordings hold the text at these 121 places is not checked here (the recovery already reviewed them).
 
 ## Checked again with the 21:15 UTC crosswalk
 
@@ -35,3 +35,21 @@ The whole Drive was searched, not only the `obelisk` folder. No file has a title
 ## The twelve priority boundaries, searched in the repo (Dec 24, 01:20 UTC)
 
 `UNRESOLVED-RECAPTURE.md` in the recovery gives twelve places where text is missing, each with the visible text on both sides. Those landmark phrases were searched in the whole repo, inside zips, and in the text taken from PDFs. They occur only in the recovery's own OCR files, frame maps, ledgers and thread files, and in a few earlier documents where a phrase is general (for example "The complete foundational architecture"). No document in the repo carries the text between the two sides of any of the twelve. The recovery says it had already reviewed the frames at the full frame rate. So the next source for these places is the original recordings in the v11 master on the Drive.
+
+
+## Every v10 member is in this repo (2026-12-26)
+
+Check: `../tools/v10_members_check.py`, log `v10_members_check.log`. Source: `V10-FULL-MEMBER-REBUILD-RECEIPTS.csv` from Billy's Drive (file id `1Xph7lrrIakJ_983ylOdxBDj9YLL68gbK`, sha256 `6b8c43cd6626e7fd208da0470652faa66fdee176f346e3dbd420aa00f4b1a868`), read on 2026-12-26. It lists every member of the recovery's v10 member-complete reconstruction with its sha256.
+
+- **18,343 members, 17,157 distinct contents.** All of them are in this repo, byte for byte. That includes the 3,766 frames "reconstructed from original source video" (they are in `5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip`) and their text-recognition files.
+- **300 sampled members re-hashed on disk:** all match.
+- **What v11 adds beyond v10:** the original screen recordings themselves. The v11 receipt: 11,284,035,411 bytes, 49 nested files, "original_native_transcript_gap_count": 121. Those recordings are only on the Drive, in 15 parts of about 805 MB each, which the connector cannot fetch.
+
+So the frames and text recognition behind the 121 open boundaries are already here to read. Only the raw recordings are not.
+
+**Drive folder, 2026-12-26.** All 93 files in the folder were listed. Every file is in this repo or was read in this pass, except four:
+- the 15 v11 parts;
+- the multi-cut archive (11.9 MB, over the connector's 10 MB limit; its note was read on Dec 23);
+- three receipt files, read today: `V11-SPLIT-README.md`, `V11-MASTER-RECEIPT.json` and `V10-FULL-MEMBER-REBUILD-RESULT.json`, which confirm the counts above.
+
+Nothing was created in the folder after 2026-12-23 21:15 UTC.
