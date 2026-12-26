@@ -6,7 +6,7 @@ Agent-written, Dec 23–25, 2026. This folder walks through every dimension of t
 
 | File | What it is |
 |---|---|
-| `CHAIN.md` | **Read first.** The 60-step chain in a few pages (steps 51–60: in the bare register the witness is a record, so one pair is forced; a second pair needs the formulation's `view` (A1); the firing rule from Billy's decisions; the start fixes how many pairs there are and the weights; after the first step the constant is primitive), with one line and one check per step, what is supplied, the contradictions the math settles, and how the chain is rooted in `.obl`. |
+| `CHAIN.md` | **Read first.** The 61-step chain in a few pages (steps 51–61: the bare register reads only the start and decision 1; in the bare register the witness is a record, so one pair is forced; a second pair needs the formulation's `view` (A1); the firing rule from Billy's decisions; the start fixes how many pairs there are and the weights; after the first step the constant is primitive), with one line and one check per step, what is supplied, the contradictions the math settles, and how the chain is rooted in `.obl`. |
 | `STATUS.tsv` | Every step: the claim, its check files, the kind of check (all sizes, finite, or one object), and whether `.obl` states it. |
 | `NEXT.md` | The open work, best first. |
 | `FRAMEWORK.md` | The full walkthrough: 22 dimensions with sources and exact quotes, the chain sections (Dec 24–25, newest, superseding older per-dimension notes), what I could not check, and the contradictions C1–C17. |
