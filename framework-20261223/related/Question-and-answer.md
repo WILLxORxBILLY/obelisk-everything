@@ -72,7 +72,7 @@ So the witness that can never be known, and that changes nothing that is known, 
 ## What it changes in the chain
 
 - **The criterion (step 11).** For held facts it is one thing: which question is asked.
-- **The record of order (step 26f)** and the answers to questions are the same kind of thing: one bit that says which came first. Another session's step 69, found at the same time, shows that who keeps a trace is that same record.
+- **The answer is the sign that order leaves (step 26a),** for the question and the old fact. *Corrected Dec 26:* this line first called it the same kind of record as step 26f, and leaned on step 69. Step 26f is about which actor fired first, and these two words do not act, so that link is only my reading. Step 69 has since been corrected and does not support it.
 - **Your D1.** "There is one kind of expression: a query. A query is something that can cause a computation relative to an argument." Its reading adds that a query "yields exactly one bit". (`sources/spec/D1/text.md`) Here, every change of what is known is caused by a query, and it yields exactly one bit.
 
 ## What is known and what is new

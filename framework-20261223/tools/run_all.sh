@@ -14,7 +14,7 @@ report() { if [ "$2" = 0 ]; then echo "PASS  $1"; else echo "FAIL  $1 ($3)"; fai
 
 # 1. Lean 4.15.0 core files (finite checks and core proofs)
 for f in Chain Cone Gamma Wiring Cycle Geometry Reduce Dynamics Physics LangId CommGauge GenProbTime \
-         Firing Candidates Fpolicy Core Extension DynamicsKernel GenProbTimeKernel ReduceKernel WiringCert CostCert SensorCert SignSquare Lincoln Five StartFixesPairs ConstantAfterStep StartFixesWeights Pairs Ledger Threes Sums Particle WitnessIsRecord Copies Net BareCore SmallCodes Cuts CellsCount MenuWords PoolCode Joint Keeper69 Drift73 Moves SignBit TwiceTurn OrderIsTheSign WhatFiringMakes OneWitness OnlyReading TwoWitnesses Ties WhatIsLeft OneActOneFact QuestionAndAnswer WhoAsks; do
+         Firing Candidates Fpolicy Core Extension DynamicsKernel GenProbTimeKernel ReduceKernel WiringCert CostCert SensorCert SignSquare Lincoln Five StartFixesPairs ConstantAfterStep StartFixesWeights Pairs Ledger Threes Sums Particle WitnessIsRecord Copies Net BareCore SmallCodes Cuts CellsCount MenuWords PoolCode Joint Keeper69 Drift73 Moves SignBit TwiceTurn OrderIsTheSign WhatFiringMakes OneWitness OnlyReading TwoWitnesses Ties WhatIsLeft OneActOneFact QuestionAndAnswer WhoAsks EveryChargedIsMade NeverKnownAway SameWorld AnyQuestion; do
   out=$(cd "$FW/checks" && timeout 1200 lean "$f.lean" 2>&1); rc=$?
   echo "$out" | grep -q "error" && rc=1
   report "checks/$f.lean" $rc "see output"
