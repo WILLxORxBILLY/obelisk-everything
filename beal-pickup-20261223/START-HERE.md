@@ -42,7 +42,8 @@ then went down to the primitives of the theory. Three files carry the content:
 - **The turn and "perform every positive comparison" are one law** (14e).
 - **Steps never stop** (11, 11b): decisions 1 to 4 (P1, P2, reading I); proved in Lean for
   every carrier, with every step new (14j, 14o). Under history-reading selection a stop would be
-  consistent (14m); Billy chose present-state selection.
+  consistent (14m); Billy chose present-state selection. A formulation that supplies a priority
+  or a history-reading policy can stop them (14p, Lean).
 - **A step adds a distinction** (10): F22, self-silence, identity of indiscernibles; narrowed to
   the F22 state class (14c).
 - **The quarter turn 0011** (8 to 8d, native in `rooted/`): F16 fibre by fibre plus step 5
