@@ -261,7 +261,7 @@ Check: `../tools/monotone_check.py` (log beside it). Convergence to equal weight
 | smallest share rises | 123 of 149 | 27 of 29 |
 | largest share falls | 118 of 149 | 28 of 29 |
 
-At one qubit the map sends shares to their reciprocals, which leaves the ratio of the largest share to the smallest exactly unchanged (checked). So that ratio is conserved at one qubit, and fell at every step in every larger connected family tested. Any of the first four would prove convergence if it could be shown to move one way in general; that is not done.
+At one qubit the map sends shares to their reciprocals, which leaves the ratio of the largest share to the smallest exactly unchanged (checked). So that ratio is conserved at one qubit, and fell at every step in every larger connected family tested. None of the first four can serve as a general proof: from some arbitrary shares each moves the wrong way (next sections; audit J checked this for all four). A proof along the process's own paths would also need to show the paths avoid those shares, and that the quantity moves strictly except at equal weight.
 
 **A fix found on the way.** The first run started the map after 4 exact rounds. On one 9-item table the reach was then still filling (246 of its 255 meanings), and the map can never create a missing meaning. That gave a false counterexample. `whole_fibre_check.py` now runs exact rounds until the reach is complete, and the three checks that use it were rerun: all pass.
 
@@ -274,31 +274,28 @@ Check: `../tools/two_step_log_check.py` (log beside it).
 **Equal weight attracts from everywhere, not only from the process's starts.** On 11 families (full at ranks 4, 6, 8; edges on 5, 7, 9 marks; quadratic sets of 10, 28, 36, 120, 136), the map was run from arbitrary shares with every meaning present: 400 starts per family (60 for the largest), some extremely lopsided (largest/smallest share ratios up to about 10^14), some near equal weight. Every start ended at equal weight, to within 10^-11.
 
 **Why no simple proof yet.**
-- In the readings: the largest departure across the probes' readings can grow for a step (by up to 5% at rank 4), so it is no contraction there.
-- The quantities that move one way along the process's own paths (previous section) each move the wrong way from some arbitrary shares. Taken two steps at a time, the sum of log shares does best: it rose over every double step except from shares with a largest/smallest ratio of about 10,000 or more (the lowest seen was about 9,000); those falls were confirmed in exact rational arithmetic.
+- In the readings: in exploratory runs (not in a check script), the largest departure across the probes' readings could grow for a step at rank 4, so it is no contraction there.
+- The quantities that move one way along the process's own paths (previous section) each move the wrong way from some arbitrary shares (the check tests the sum of logs; audit J checked the other three). Taken two steps at a time, the sum of log shares does best in random sampling, where it fell only from very lopsided shares. But that was sampling: a targeted search finds falls from shares with a largest/smallest ratio of only 44 (edges on 9 marks, exact; `../tools/region_counterexample_check.py`). (Corrected after audit J: the first version gave a threshold of about 10,000 and cited exact arithmetic that the check does not do.)
 - At one qubit two steps return the same shares, so the two-step sum of logs is exactly conserved there, as the largest/smallest ratio is for one step.
 
-**So (my reading).** Equal weight looks like the global attractor of every connected family above one qubit. A proof needs a quantity that also works for extremely lopsided shares, or an argument that every path soon leaves that region; neither is done.
+**So (my reading).** Equal weight looks like the global attractor of every connected family above one qubit. A proof needs a quantity that works for all shares, or an argument about the paths themselves; neither is done.
 
-## Half a proof: a region that is never left (Dec 26)
+## A region near equal weight, and where it fails (Dec 26, corrected after audit J)
 
 Check: `../tools/two_step_region_check.py` (log beside it).
 
 **The gap.** Let the gap be the sum of log shares at equal weight minus the sum of log shares now. It is zero exactly at equal weight, and grows the more lopsided the shares are. Gap per meaning below G means the geometric mean of the shares is at least e^(−G) times the equal share.
 
 **What was tested, and what failed.**
-- The largest/smallest ratio as the region: paths do leave it. Lopsidedness can grow for a while (up to 57% in log terms over two steps), though every path tested got below ratio 1,000 within 32 double steps.
-- Gap per meaning below 2: random sampling found no failure there, but a hill-climbing search that actively tries to make the gap grow found double steps that do, at the region's edge. Likewise below 1.2.
-- **Gap per meaning below 0.6: the search found none.** On 7 families (full rank 4; edges on 5, 7, 9 marks; quadratic sets of 10, 28, 36), every double step it found removed at least about 4/N of the remaining gap (N = number of meanings).
+- The largest/smallest ratio as the region: paths do leave it; in exploratory runs (not in a check script) lopsidedness grew for a while before shrinking.
+- Gap per meaning below 2 and below 1.2: a search that actively tries to make the gap grow found double steps that do (the check covers 1.2).
+- **Gap per meaning below 0.6: the search found none.** On 7 families (full rank 4; edges on 5, 7, 9 marks; quadratic sets of 10, 28, 36), every double step it found removed some of the remaining gap. (The first version gave "at least about 4/N"; a stronger search by audit J found removals as small as 0.57/N on edges with 9 marks, so the figure was an artifact of a weak search.)
 
-**What follows from that.** In the region "geometric mean at least about 55% of the equal share" (gap per meaning below 0.6), each double step shrinks the gap by a fixed fraction. Since the gap only shrinks there, a path inside never leaves, and it converges to equal weight geometrically fast. Every path tested, from the process and from arbitrary shares, entered this region.
+**But the region is not safe in general (audit J, exact).** On edges with 11 marks, shares with gap per meaning 0.600 move to 0.734 in two steps, so the region is left (`../tools/region_counterexample_check.py`, exact rational arithmetic). And on edges with 9 marks, the two-step sum of logs falls from shares with a largest/smallest ratio of only 44. So the "never left" region holds, by search, only on the 7 families searched; on the edges families the safe region shrinks as they grow, consistent with their contraction ratio tending to 1. (The first version claimed the region for every family, and a fall threshold of about 10,000; both were wrong.)
 
-**What a full proof still needs.**
-1. The region inequality proved, not searched for. It is a statement about a bounded set of shares, so it could be checked rigorously by interval arithmetic; that is not done.
-2. That every path enters the region. This is checked on every start tested, not proved.
-3. The larger families (full ranks 6 and 8, quadratic sets of 120 and 136) were covered by random sampling only, with no failures.
+**What a full proof still needs.** A family-by-family safe region (or a quantity that works everywhere), proved rather than searched for, and an argument that every path enters it. Neither is done.
 
-My reading: the difficulty is only far from equal weight. Near it, a simple quantity, the geometric mean of the shares, rises by a fixed fraction every two steps.
+My reading: near equal weight the full family and the quadratic sets behave simply, but the edges (free-fermion) families get harder to control as they grow.
 
 ## Far from equal weight: what pulls (Dec 26)
 
@@ -306,27 +303,27 @@ Check: `../tools/far_region_check.py` (log beside it).
 
 **The skeleton.** When shares are extremely lopsided, each sum of products is dominated by its largest term. So in log terms the map becomes max-plus: a meaning's new log-share is the largest, over positive pairs adding up to it, of the sum of their log-shares. This skeleton is scale-free.
 
-**The skeleton does not pull shares together.** Generic arrangements settle within about 40 steps into a lasting cycle that keeps a fixed fraction of their starting spread of log-shares: a median of 4% to 13% depending on the family, unchanged from step 200 to step 400 (exact integer arithmetic agrees). Arrangements with log-shares on a grid (values 0, 1, 2) keep twice their starting spread for ever. So the largest-term part of the map alone never brings a lopsided start in.
+**The skeleton does not reliably pull shares together.** Generic arrangements keep part of their starting spread of log-shares: a median of 4% to 17% depending on the family at step 400, the same as at step 200 in 95% to 100% of starts (the check compares steps 200 and 400; it does not prove a cycle). Some grid arrangements (log-shares 0, 1, 2) keep at least their starting spread; others collapse to spread 0. So the largest-term part alone does not reliably bring a lopsided start in. (Corrected after audit J: the first version said grid starts keep twice their spread and that the skeleton never brings a start in, and cited exact integer arithmetic that no check script does.)
 
-**The real map does.** Computed in log space (so astronomically lopsided starts do not underflow), it reached log-spread 0.5 from every start tested: log-spreads 10, 100, 1,000 and 10,000, and the grid arrangements scaled up. The number of steps grows roughly in proportion to the starting log-spread, so lopsidedness falls by a roughly constant amount per step, not a constant fraction.
+**The real map does.** Computed in log space (so astronomically lopsided starts do not underflow), it reached log-spread 0.5 from every start tested: log-spreads 10, 100, 1,000 and 10,000, and the grid arrangements scaled up. The number of steps grows with the starting log-spread (from 10,000 it took hundreds to tens of thousands of steps). Whether the growth is proportional is not shown: the counts are uneven, and the check only requires that steps from 10,000 exceed three times steps from 100.
 
 **So (my reading).** What the skeleton drops is how many pairs contribute to each meaning. That count adds at most about log(2m) to a log-share in one step, and it is exactly what breaks the skeleton's cycles and pulls the shares in, steadily, from however far out. Near equal weight the geometric-mean contraction (previous section) takes over. A proof would need to show that the count always wins against the skeleton's cycles; that is not done.
 
-(Two artifacts were caught on the way. A run that did not re-centre the values let them grow to about 2^400, where rounding made the spread look like 0. And 40-step snapshots at first looked like transients; they are the lasting cycles.)
+(An artifact was caught on the way: a run that did not re-centre the values let them grow to about 2^400, where rounding made the spread look like 0.)
 
 ## The families are the Pauli Lie algebras (Dec 26)
 
 Check: `../tools/operator_reading_check.py` (log beside it), explicit matrices.
 
-**The operator reading.** The register already reads the comparison space as Pauli operators (F8 "the Pauli reading"; F18 identifies the turn as a symplectic transvection). Checked here with explicit matrices:
+**The operator reading.** The register proposes reading the comparison space as Pauli operators: F8 gives the table as "background knowledge, not yet source-checked", F4 lists it as the proposal OF.3, and F18 speaks of "the Pauli reading". The Core's signed words supply it from the collection's side (`FROM-OTHERNESS-TO-LIE-ALGEBRAS.md`, step 3a). Checked here with explicit matrices:
 - **Full family of rank 2n:** exactly the nonidentity n-qubit Paulis (n = 1, 2, 3). Two of them anticommute exactly when B = 1, and their product is, up to a phase, the Pauli of the sum.
-- **Edges on d marks:** exactly the Majorana pair operators iγ_aγ_b (Jordan–Wigner, d = 4, 6). Two anticommute exactly when they share one mark, and their product is the pair on the two unshared marks.
+- **Edges on d marks:** they have exactly the combinatorics of the Majorana pair operators iγ_aγ_b (Jordan–Wigner, d = 4, 6): two anticommute exactly when they share one mark, and their product is the pair on the two unshared marks. As sets the Jordan–Wigner pairs span a space with a radical (the parity commutes with every pair), so they are not themselves reaches; odd d is not checked.
 - **Hyperbolic quadratic sets (6, 28, ...):** exactly the antisymmetric Paulis, a basis of so(2^n).
-- **Elliptic quadratic sets (10, 36, ...):** the Paulis W with JWᵀJ⁻¹ = −W, a basis of sp(2^n).
+- **Elliptic quadratic sets (10, 36, ...):** the Paulis W with JWᵀJ⁻¹ = −W, a basis of sp(2^n) (with real Paulis this is the real form sp(2^n, R); the sets are the same under any phase convention).
 
 For two Paulis the commutator is 2PQ when they anticommute and 0 when they commute. So a family closed under positive pairs is a set of Paulis closed under commutators: a Lie algebra.
 
-**This matches a published classification.** "Full classification of Pauli Lie algebras" (Aguilar, Cichy, Eisert, Bittel, arXiv 2408.00081, 2024), Theorem 2: a set of Paulis with connected anticommutation graph generates, up to "controlled" direct sums, exactly so(n+1) (free fermions), sp(2^n), so(2^n) or su(2^n). Those are the collection's five connected families: edges on d+1 or d+2 marks, the two quadratic sets, and the full space (`Zoom/Classification.md`, which uses Seven's graph-mutation theorem; the paper uses the same kind of move, contracting one generator onto another). The 6-set splitting into two silent triangles is so(4) = su(2) ⊕ su(2). A later paper, "Dynamical Lie algebras generated by Pauli strings and quadratic spaces over F₂" (arXiv 2603.08373), works in quadratic-form terms like the collection's; only its title and abstract were seen here.
+**This matches a published classification.** "Full classification of Pauli Lie algebras" (Aguilar, Cichy, Eisert, Bittel, arXiv 2408.00081, 2024), Theorem 2: a set of Paulis with connected anticommutation graph generates, up to "controlled" direct sums, exactly so(n+1) (free fermions), sp(2^n), so(2^n) or su(2^n). Theorem 2 is stated for minimal (Lie-algebraically independent) generating sets. The collection's five connected families (edges on d+1 or d+2 marks, the two quadratic sets, the full space; `Zoom/Classification.md`, via Seven's graph-mutation theorem) are of these same types, so the two agree on the types; they are not the same classification, since their objects and scope differ (corrected after audit J). The 6-set splitting into two silent triangles is so(4) = su(2) ⊕ su(2). A later paper, "Dynamical Lie algebras generated by Pauli strings and quadratic spaces over F₂" (arXiv 2603.08373), works in quadratic-form terms like the collection's; only its title and abstract were seen here.
 
 **What the process is, in these terms (my reading).** Draw two operators of the algebra by their shares, keep them if they anticommute, and take their product. Each step is a commutator of two random basis elements. The limits found above become statements about these algebras:
 
@@ -337,6 +334,6 @@ For two Paulis the commutator is 2PQ when they anticommute and 0 when they commu
 | so(2^n), sp(2^n) | about 2/(2^(n−1) ± 1): fast |
 | so(d), free fermions (Majorana pairs) | max(d−4, 2)/(d−2): slower and slower as modes grow |
 
-So the exponentially large algebras mix ever faster as they grow, while the free-fermion algebra mixes ever more slowly. This echoes the familiar fact that free fermions do not thermalize. That echo is my reading, not a derived link.
+So the exponentially large algebras mix ever faster as they grow, while the free-fermion algebra mixes ever more slowly, though it still reaches equal weight at every finite size. (The first version said this echoes that free fermions do not thermalize; audit J notes the analogy points the wrong way, since here they do reach equal weight. Withdrawn.)
 
 **Limits.** The matrix checks cover up to 3 qubits and 6 modes. The outside classification is cited from its own statement, not re-proved here.

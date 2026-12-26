@@ -37,3 +37,18 @@ One more independent checker read versions 51 to 55 (`G.jsonl`, 14 findings: 1 h
 - **I-11, I-12, I-13, I-16:** "any table" and "settled" are limited to the starts checked. "Period at most 2" is restored. "No zero" is marked as true by the alternating form, not tested. The one-qubit involution is stated for the map, not the start. The cross-check is described as two starts.
 - **I-14:** the one-qubit check now prints the exact size of the differences (about 10^−10000), not a float that underflows.
 - **I-15:** STATE now has one "The start" item, and the table row is corrected.
+
+## Audit J (versions 69 to 74), 2026-12-26
+
+`J.jsonl`: 25 findings (5 high, 12 medium, 8 low), all accepted. The two exact counterexamples were rerun here, and they now live in `../tools/region_counterexample_check.py`, with the audit's saved shares in `../tools/data/`. Handled in version 76:
+- **J-01, J-02 (Pauli reading):** relabelled *register proposal* (F8 "not yet source-checked", F4 OF.3, the phrase is F18's). The Core's signed words supply it from the collection's side.
+- **J-03, J-24:** the uniqueness of the operator form needs irreducibility and other = anticommute, now stated. The trace argument gives evenness and doubling, not 2n.
+- **J-04:** a step happens because a positive comparison is performed (decision 1), not because the start holds one.
+- **J-05, J-06, J-25:** produce's 0 is the zero operator. The claim is limited to the bare-frame words in the table. F2, not D2, gives self-silence.
+- **J-07, J-08, J-09, J-10:** the classifications agree on types, not as the same classification. The edges are matched only in combinatorics (the Jordan–Wigner pairs have a radical). The real form of sp is noted.
+- **J-11, J-12, J-13, J-23:** the two-step sum of logs falls from ratio 44 (exact). The "about 10,000" and "exact" claims are withdrawn, and none of the four quantities can serve as a general proof.
+- **J-14, J-17, J-19:** numbers with no check behind them are removed or marked as exploratory. The medians are corrected to 4% to 17%.
+- **J-15, J-16:** the region near equal weight holds only on the families searched; edges with 11 marks leave it (exact). The 4/N figure was an artifact of a weak search.
+- **J-18, J-20:** grid starts keep at least (not twice) their spread, or collapse. The skeleton does not reliably pull shares in. Proportional growth is not shown.
+- **J-21:** the free-fermion "do not thermalize" echo is withdrawn.
+- **J-22:** "ends at the symmetric weighting" now requires that the reach hangs together.

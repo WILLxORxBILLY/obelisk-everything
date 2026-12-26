@@ -10,4 +10,4 @@ quadratic 36 (rank 6)     4800 double steps: two-step sum of logs fell 0 times (
 quadratic 120 (rank 8)     720 double steps: two-step sum of logs fell 0 times (one step at a time: 0); worst final departure from equal weight 2.2e-16
 quadratic 136 (rank 8)     720 double steps: two-step sum of logs fell 0 times (one step at a time: 0); worst final departure from equal weight 2.2e-16
 one qubit: two steps return the same shares, so the sum of logs is exactly conserved (200 random points): True
-PASS every start, however lopsided, ended at equal weight on every family tested; the two-step sum of log shares rose except from shares whose largest/smallest ratio was about 10,000 or more, so it is not a universal proof quantity
+PASS every start, however lopsided, ended at equal weight on every family tested; the two-step sum of log shares fell, in random sampling, only from very lopsided shares (a targeted search finds falls from ratio 44: region_counterexample_check.py)

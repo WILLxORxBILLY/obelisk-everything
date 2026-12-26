@@ -1,7 +1,8 @@
 """Candidate for a convergence proof: the sum of log shares (N times the log of their geometric mean, largest exactly at
-equal weight) over two steps of the share map, from arbitrary shares with every meaning present. Result: it rises over
-every two steps except from extremely lopsided shares (largest/smallest ratio of about 10,000 or more; the lowest seen was about 9,000), where it can fall;
-those falls were confirmed in exact rational arithmetic. So it is not a universal quantity for a proof. Tested on
+equal weight) over two steps of the share map, from arbitrary shares with every meaning present. Result in random
+sampling: it rose over every two steps except from very lopsided shares. That threshold is an artifact of sampling: a
+targeted search (audit J) finds falls from shares with a largest/smallest ratio of only 44 (edges on 9 marks), checked
+exactly in region_counterexample_check.py. So it is not a universal quantity for a proof. This script uses floats only. Tested on
 full families (ranks 4, 6, 8), edges on 5, 7, 9 marks, and the quadratic sets of 10, 28, 36, 120 and 136 meanings:
 many random starts, some very lopsided, some near equal weight. Also: one step at a time it does not always rise; at
 one qubit two steps are the identity, so it is exactly conserved there. And from every such start the map ends at
@@ -55,4 +56,4 @@ for a, b, c in p:
     cons &= abs(np.log(r).sum() - np.log([a, b, c]).sum()) < 1e-9
 print('one qubit: two steps return the same shares, so the sum of logs is exactly conserved (200 random points):', cons)
 print(('PASS' if ok and cons else 'FAIL') + ' every start, however lopsided, ended at equal weight on every family tested; the two-step sum of log shares'
-      ' rose except from shares whose largest/smallest ratio was about 10,000 or more, so it is not a universal proof quantity')
+      ' fell, in random sampling, only from very lopsided shares (a targeted search finds falls from ratio 44: region_counterexample_check.py)')

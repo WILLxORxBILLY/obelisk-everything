@@ -5,7 +5,10 @@ shrink the gap? A hill-climbing search inside the region tries to make it grow. 
 smallest (gap removed)/(gap per meaning) found stays well above 0, so each double step removes a fixed fraction of the
 gap, the region is never left (the gap only shrinks), and every path inside converges to equal weight geometrically.
 For G = 1.2 the search finds double steps that make the gap grow, so the threshold lies between. Families: full rank 4;
-edges on 5, 7, 9 marks; quadratic sets of 10, 28, 36. Own code, Python 3, numpy, fixed seed."""
+edges on 5, 7, 9 marks; quadratic sets of 10, 28, 36. LIMIT (audit J): this is a weak random search, and the region is
+not safe for every family: on edges with 11 marks shares at gap per meaning 0.6 leave it in two steps, and a stronger
+search finds much smaller removals than this one reports (see region_counterexample_check.py). Own code, Python 3,
+numpy, fixed seed."""
 import numpy as np
 exec(open(__file__.replace('two_step_region_check.py', 'two_step_log_check.py')).read().split('ok = True')[0])
 def search(F, B, G, restarts=25, iters=300):
@@ -36,5 +39,5 @@ for G in (0.6, 1.2):
         res[(G, name)] = search(F, B, G)
         print('gap per meaning < %.1f  %-24s smallest (gap removed in two steps)/(gap per meaning) found: %.3f' % (G, name, res[(G, name)]))
 ok = all(res[(0.6, n)] > 1 for n, _ in small) and any(res[(1.2, n)] < 0 for n, _ in small)
-print(('PASS' if ok else 'FAIL') + ' inside gap per meaning < 0.6 no double step was found that fails to shrink the gap (each removes a fixed fraction);'
-      ' at 1.2 some make it grow, so the threshold lies between')
+print(('PASS' if ok else 'FAIL') + ' on these 7 families, inside gap per meaning < 0.6 this search found no double step that fails to shrink the gap;'
+      ' at 1.2 it finds some (the region is not safe for every family: region_counterexample_check.py)')
