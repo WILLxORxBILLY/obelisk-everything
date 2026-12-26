@@ -27,8 +27,8 @@ Every check is my own code, written from the source's stated rules. None runs co
 | `obl_eval.py`, `obl_eval_control.py` | `.log` | The first evaluator, for core words only: 941 programs, 25,292 judgments. |
 | `obl_eval2.py`, `obl_eval2_control.py` | `.log` | The full evaluator: 15 words from `DICTIONARY.md`, 38,066 judgments, 38,065 hold. The one exception is a deliberate negative control. The control flips every judgment to show the evaluator can fail. |
 | `lean/Chain.lean` | `lean/Chain.log` | My own Lean proofs (Lean 4.15.0, core only) of the spine: the test, the repair criterion, force, memory from composition, fusion forcing XOR, the quarter turn, the turn algebra, the witness flip and the release theorem (section 1.19). |
-| `lean/NoIdle.lean` | `lean/NoIdle.log` | My Lean 4.36.0 proof (core only, with `grind`) of the record's No Idle State Theorem (section 1.19 row 32). |
-| `lean/Witness.lean` | `lean/Witness.log` | My Lean 4.36.0 proofs of the `witness` word: ω = tr(C[A,B]) at a shared port, and sq[C,N] = ω² (section 1.19 row 33). |
+| `lean/NoIdle.lean` | `lean/NoIdle.log` | My Lean 4.36.0 proof (core only, with `grind`) of the record's No Idle State Theorem (section 1.19 row 34). |
+| `lean/Witness.lean` | `lean/Witness.log` | My Lean 4.36.0 proofs of the `witness` word: ω = tr(C[A,B]) at a shared port, and sq[C,N] = ω² (section 1.19 row 35). |
 | `lean_audit.py` | `lean_audit.log` | A read-only scan of the collection's 4,420 Lean files for `sorry`, `admit`, axioms and `native_decide`. |
 | `study_index_check.py` | `study_index_check.log` | Checks all 464 quotes in `STUDY-INDEX.md` against their named file and line, PDFs and Word files included. |
 | `quote_check.py` | `quote_check.log`, `quote_check_full.log` (with `--full`) | Looks up every quotation in `ALGORITHM.md` in the collection. |

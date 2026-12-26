@@ -304,7 +304,106 @@ theorem four_name_theorem (d p : V) (hdp : C.B d p = true) (gens : List V)
     have sx := resid_silent C d p x hdp
     have sy := resid_silent C d p y hdp
     exact ⟨C.resid d p x, C.resid d p y, sx.1, sx.2, sy.1, sy.2, by rw [four_name_identity C d p x y hdp]; exact hxy⟩
+/-- The Composition Without Axes Theorem (witness-composition/REPORT.md, line 113): for gates
+    W(a,b)t = t + a + B(t,b)d with b silent to d, "W(a,b)W(c,e) = J^{B(c,b)} W(a+c, b+e)", J being t ↦ t + d. -/
+def gate (d a b t : V) : V := C.add (C.add t a) (C.sm (C.B t b) d)
+theorem B_sm_left (x : Bool) (d b : V) : C.B (C.sm x d) b = (x && C.B d b) := by
+  unfold sm; cases x <;> simp [B_zero_left]
+theorem compose_gates (d a b c e t : V) (hb : C.B d b = false) :
+    C.gate d a b (C.gate d c e t) =
+      (if C.B c b then C.add (C.gate d (C.add a c) (C.add b e) t) d else C.gate d (C.add a c) (C.add b e) t) := by
+  unfold gate
+  rw [C.B_add_left, C.B_add_left, B_sm_left, hb, B_add_right]
+  unfold sm
+  cases C.B t e <;> cases C.B t b <;> cases C.B c b <;>
+    simp [C.add_assoc, C.add_comm, add_left_comm, add_cancel_left, C.add_zero, C.add_self]
+/-- "two gates commute precisely when B(c,b) = B(a,e)" (same file), for d ≠ 0. -/
+theorem gates_commute_iff (d a b c e : V) (hd : d ≠ C.zero) (hb : C.B d b = false) (he : C.B d e = false) :
+    (∀ t, C.gate d a b (C.gate d c e t) = C.gate d c e (C.gate d a b t)) ↔ C.B c b = C.B a e := by
+  have sw : ∀ t, C.gate d (C.add c a) (C.add e b) t = C.gate d (C.add a c) (C.add b e) t := by
+    intro t; rw [C.add_comm c a, C.add_comm e b]
+  constructor
+  · intro h
+    have h0 := h C.zero
+    rw [compose_gates C d a b c e _ hb, compose_gates C d c e a b _ he, sw] at h0
+    cases h1 : C.B c b <;> cases h2 : C.B a e <;> rw [h1, h2] at h0 <;> simp at h0
+    · exact absurd (by
+        have := congrArg (fun z => C.add z (C.gate d (C.add a c) (C.add b e) C.zero)) h0
+        simp only at this
+        rw [C.add_comm (C.gate d _ _ _) d, C.add_assoc, C.add_self, C.add_zero] at this
+        exact this.symm) hd
+    · exact absurd (by
+        have := congrArg (fun z => C.add z (C.gate d (C.add a c) (C.add b e) C.zero)) h0.symm
+        simp only at this
+        rw [C.add_comm (C.gate d _ _ _) d, C.add_assoc, C.add_self, C.add_zero] at this
+        exact this.symm) hd
+  · intro h t
+    rw [compose_gates C d a b c e t hb, compose_gates C d c e a b t he, sw, h]
+/-- Witnesses of d (elements comparing positively with d) separate a separating space, when d ≠ 0. -/
+theorem witness_exists (sep : ∀ v, (∀ s, C.B s v = false) → v = C.zero) (d : V) (hd : d ≠ C.zero) :
+    ∃ w, C.B d w = true :=
+  Classical.byContradiction fun hn => hd (sep d (fun s => by
+    rw [C.B_symm]; cases h : C.B d s; rfl; exact absurd ⟨s, h⟩ hn))
+theorem witnesses_separate (sep : ∀ v, (∀ s, C.B s v = false) → v = C.zero) (d : V) (hd : d ≠ C.zero) (v : V)
+    (h : ∀ p, C.B d p = true → C.B v p = false) : v = C.zero := by
+  obtain ⟨w, hw⟩ := witness_exists C sep d hd
+  apply sep v
+  intro s
+  rw [C.B_symm]
+  cases hs : C.B d s
+  · have h1 := h (C.add s w) (by rw [B_add_right, hs, hw]; rfl)
+    have h2 := h w hw
+    rw [B_add_right, h2] at h1; simpa using h1
+  · exact h s hs
+/-- The partner characterization: if the change between two profiles is constant on all witnesses, the two elements
+    are equal (constant 0) or partners, t' = t + d (constant 1). -/
+theorem partner_characterization (sep : ∀ v, (∀ s, C.B s v = false) → v = C.zero) (d : V) (hd : d ≠ C.zero)
+    (t t' : V) (c : Bool) (h : ∀ p, C.B d p = true → xor (C.B t p) (C.B t' p) = c) :
+    (c = false → t' = t) ∧ (c = true → t' = C.add t d) := by
+  constructor
+  · intro hc
+    have z := witnesses_separate C sep d hd (C.add t t') (fun p hp => by rw [C.B_add_left, h p hp, hc])
+    have := congrArg (C.add t) z
+    rw [add_cancel_left, C.add_zero] at this; exact this
+  · intro hc
+    have z := witnesses_separate C sep d hd (C.add (C.add t t') d)
+      (fun p hp => by rw [C.B_add_left, C.B_add_left, h p hp, hc, hp]; rfl)
+    have := congrArg (fun x => C.add x d) z
+    simp only at this
+    rw [C.add_assoc, C.add_self, C.add_zero, C.add_comm C.zero d, C.add_zero] at this
+    have := congrArg (C.add t) this
+    rw [add_cancel_left] at this; exact this
 end Comparison
+
+/-- The Shared Sign Theorem (witness-composition/REPORT.md, line 129): "If two inputs can be probed independently and
+    their joint answer is disagreement, the full joint profile identifies precisely simultaneous partner reversal."
+    Two separating comparison spaces with d₁, d₂ ≠ 0; probes range over the witnesses of each. -/
+theorem shared_sign {V₁ V₂ : Type} (C₁ : Comparison V₁) (C₂ : Comparison V₂)
+    (sep₁ : ∀ v, (∀ s, C₁.B s v = false) → v = C₁.zero) (sep₂ : ∀ v, (∀ s, C₂.B s v = false) → v = C₂.zero)
+    (d₁ : V₁) (d₂ : V₂) (hd₁ : d₁ ≠ C₁.zero) (hd₂ : d₂ ≠ C₂.zero) (t t' : V₁) (s s' : V₂) :
+    (∀ p q, C₁.B d₁ p = true → C₂.B d₂ q = true → xor (C₁.B t p) (C₂.B s q) = xor (C₁.B t' p) (C₂.B s' q)) ↔
+    ((t' = t ∧ s' = s) ∨ (t' = C₁.add t d₁ ∧ s' = C₂.add s d₂)) := by
+  constructor
+  · intro h
+    obtain ⟨q₀, hq₀⟩ := Comparison.witness_exists C₂ sep₂ d₂ hd₂
+    obtain ⟨p₀, hp₀⟩ := Comparison.witness_exists C₁ sep₁ d₁ hd₁
+    let c := xor (C₂.B s q₀) (C₂.B s' q₀)
+    have h1 : ∀ p, C₁.B d₁ p = true → xor (C₁.B t p) (C₁.B t' p) = c := by
+      intro p hp; have := h p q₀ hp hq₀; show _ = xor (C₂.B s q₀) (C₂.B s' q₀)
+      revert this; cases C₁.B t p <;> cases C₁.B t' p <;> cases C₂.B s q₀ <;> cases C₂.B s' q₀ <;> simp
+    have h2 : ∀ q, C₂.B d₂ q = true → xor (C₂.B s q) (C₂.B s' q) = c := by
+      intro q hq; have := h p₀ q hp₀ hq; rw [← h1 p₀ hp₀]
+      revert this; cases C₁.B t p₀ <;> cases C₁.B t' p₀ <;> cases C₂.B s q <;> cases C₂.B s' q <;> simp
+    have k1 := Comparison.partner_characterization C₁ sep₁ d₁ hd₁ t t' c h1
+    have k2 := Comparison.partner_characterization C₂ sep₂ d₂ hd₂ s s' c h2
+    cases hc : c
+    · exact Or.inl ⟨k1.1 hc, k2.1 hc⟩
+    · exact Or.inr ⟨k1.2 hc, k2.2 hc⟩
+  · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) p q hp hq
+    · rfl
+    · rw [C₁.B_add_left, C₂.B_add_left, hp, hq]
+      cases C₁.B t p <;> cases C₂.B s q <;> rfl
+
 
 
 /-! ## 9. One message for several readers (obl-reconciliation-20261220/Release.md, "Exact theorem").
@@ -1386,6 +1485,12 @@ end ObeliskChain
 #print axioms ObeliskChain.Comparison.resid_silent
 #print axioms ObeliskChain.Comparison.four_name_identity
 #print axioms ObeliskChain.Comparison.four_name_theorem
+#print axioms ObeliskChain.Comparison.compose_gates
+#print axioms ObeliskChain.Comparison.gates_commute_iff
+#print axioms ObeliskChain.Comparison.witness_exists
+#print axioms ObeliskChain.Comparison.witnesses_separate
+#print axioms ObeliskChain.Comparison.partner_characterization
+#print axioms ObeliskChain.shared_sign
 #print axioms ObeliskChain.ideal_difference_convex
 #print axioms ObeliskChain.convex_is_difference
 #print axioms ObeliskChain.reversible_quotient_iff
