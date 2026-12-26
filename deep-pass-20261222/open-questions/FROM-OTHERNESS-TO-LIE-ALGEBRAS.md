@@ -29,6 +29,12 @@ The whole bare frame is traced back here to the one primitive the register start
    - **Forced:** once a sign is kept compatibly with `other` (a group whose quotient by the signs is the meaning space) and it records comparison at all, the swap sign must be (−1)^B. Keeping nothing (a commutative group) is the other option. It records no comparison, so it cannot hold a witness.
    - **Chosen:** the square sign. It is a quadratic form Q with Q(u + v) = Q(u) + Q(v) + B(u, v). There are 4^n such forms, in exactly two classes by their number of zeros (the Arf invariant), checked for n = 1 to 3. The Core's AND crossing picks Q = z·x, of Arf 0, whose ones (the words squaring to −1) are the hyperbolic set, the so(2^n) family. A form of Arf 1 gives the elliptic set, the sp(2^n) family.
    - So the two quadratic families are the two possible choices of square sign. The full family, and the comparison itself, do not depend on the choice. *checked*
+3e. **Why a record is kept: decision 1 needs one, and keeping it fixes the group up to one bit.** *decision + reading + checked*
+   - Decision 1 reads F2's positivity as witnessed: a comparison with outcome 1 was performed. A witnessed outcome is one that exists somewhere, so the frame already keeps a record. *decision*
+   - Reading I says a performed trace is a derivation with an old meaning, so the record is not a meaning: it sits beside the meanings. *decision* (my reading that this places the record beside)
+   - Suppose the record composes along with `other`: one bit per comparison, in a group whose quotient by the record is the meaning space and whose commutator is the comparison. *reading* Then every possible one-bit rule (8 at one place, 1,024 at two, `tools/record_group_check.py`) gives a group of this kind, and they fall into exactly two types, the two extraspecial types. *checked* At one place these are the dihedral group of the square (real X and Z) and the quaternion group (i, j, k all square to −1, with i·j = k as "both"). *checked*
+   - The two types are the two square-sign choices of step 3d. The Core counts its phase in quarter turns (mod 4), and its one-place group holds both types, so with quarter turns the choice is absorbed into one group, the Pauli group. *checked*
+   - So, given decisions 1 and 2 and that records compose with `other`, the operator form is not chosen. It is the least group that keeps a witnessed comparison beside the meanings. *reading*
 4. **Every .obl word of the bare frame is an operator fact.** (`tools/foundations_operator_check.py`, 1 to 3 qubits, explicit matrices) *checked*
 
 | .obl | Operator |
@@ -52,5 +58,5 @@ From one primitive, otherness (with the Core's sign kept as an AND crossing), th
 ## What is not settled
 
 - Convergence to equal weight from every start: checked, not proved.
-- Why otherness should be read as operators: step 3a answers it from the collection itself. The Core's signed words, built on Dec 13 from XOR and an AND crossing, are the Pauli group. Why keep a sign at all: steps 3c and 3d say what it is (the comparison's record, kept in the centre, beside the meanings) and what keeping it forces. That a record must be kept is not derived; it is the same question as why a witness is kept (`HOW-A-WITNESS-HAPPENS.md`).
+- Why otherness should be read as operators: step 3a answers it from the collection itself. The Core's signed words, built on Dec 13 from XOR and an AND crossing, are the Pauli group. Why keep a sign at all: steps 3c and 3d say what it is (the comparison's record, kept in the centre, beside the meanings) and what keeping it forces. That a record must be kept follows from decision 1 (witnessed positivity), and step 3e shows what keeping it fixes. What remains a premise is that the record composes along with `other`.
 - The Born rule: the tie requirement remains its premise (`MEASURE-FROM-THE-PROCESS.md`).
