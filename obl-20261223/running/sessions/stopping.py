@@ -19,7 +19,7 @@ def settled(rec):
     left=[m for m in range(256) if all(ev(q,m)==v for q,v in rec)]
     return all(len({m>>K.index(k)&1 for m in left})==1 for k in K if k not in OPEN)
 ev=lambda q,m:eval(q,{'__builtins__':{},'other':lambda a,b:a^b,'change':lambda a,b:a&b,'one':1,**{'p'+k:m>>i&1 for i,k in enumerate(K)}})
-for d,f in sorted((os.path.dirname(f),f) for f in glob.glob(H+'/run-*/port*.jsonl')):
+for d,f in sorted((os.path.dirname(f),f) for f in glob.glob(H+'/run-[1-4]/port*.jsonl')):
     OPEN=('100','111') if d[-1] in '12' else ('010','111'); THREE=('p'+OPEN[0],'p'+OPEN[1],f'other(p{OPEN[0]}, p{OPEN[1]})')
     at=os.path.basename(f)[5:-6]; SEEN={'':('one','two'),'a':('one','two'),'b':('two','three')}[at]
     P=[json.loads(l) for l in open(f)]; log={w:[(int(a[0]),a[1].strip(),(a[2] if len(a)>2 else '').strip()) for a in (l.split(' ',2) for l in open(f'{d}/{w}.log')) if len(a)>1] for w in SEEN}
@@ -50,3 +50,14 @@ for d,f in sorted((os.path.dirname(f),f) for f in glob.glob(H+'/run-*/port*.json
             if quiet is None and six and all(open_in(q,F) for q in THREE for F in left): quiet=t; k=len(left)
         waits=sum(1 for t,o,_ in log[w] if o=='wait' and quiet and t>=quiet)
         print(os.path.basename(d),w+(' at port '+at if at else ''),'| ended after',end-t0,'s |',f'could know after {quiet-t0} s, then waited {waits} more times' if quiet else f'could not know: {len(left)} states of the other still fit')
+# Run 5: there nothing stays open. When did each have all eight?
+d=H+'/run-5'
+for w in ('one','two','three'):
+    log=[l.split() for l in open(f'{d}/{w}.log')]; t0=int(log[0][0]); end=int(log[-1][0])
+    rec=[(a or b,0 if a else 1) for a,b in re.findall(r'^read seen\d+ = (?:other\(one, (.*)\)|(.*))$',open(f'{d}/{w}.obl').read(),re.M)]; done=None; after=0
+    for l in log:
+        if l[1:2]==['take']:
+            m=re.fullmatch(r'([ab]?)(\d+)',l[2]); x=json.loads(open(f"{d}/port-{m[1] or ('a' if w=='one' else 'b')}.jsonl").read().split('\n')[int(m[2])-1]); assert x['number']==int(m[2]); rec.append((x['of'],x['is']))
+            if not done and len([m_ for m_ in range(256) if all(ev(q,m_)==v for q,v in rec)])==1: done=int(l[0])
+        after+=bool(done and l[1:2]==['tell'])
+    print('run-5',w,'| had all eight after',done-t0,'s, then told',after,'more | ended after',end-t0,'s')

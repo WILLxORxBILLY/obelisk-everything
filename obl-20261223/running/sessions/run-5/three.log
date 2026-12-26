@@ -1,0 +1,90 @@
+1798252686  
+1798252688 holds 
+1798252688 know 
+1798252688 look 
+1798252694 asking p001
+1798252694 asking other(p001, p101)
+1798252694 asking other(p011, p110)
+1798252694 shows other(p101, p110)
+1798252695 shows other(p001, p011)
+1798252695 still p001
+1798252695 force other(other(p001,p011),other(p101,p110))
+1798252695 wait 
+1798252762 note My question: is the rule symmetric, i.e. does it only count how many inputs are 1? I already hold p101 = p110. What remains is p011 = p110, p001 = p010, p001 = p100. A single 1 among those settles it as no. All must be 0 for yes.
+1798252762 asking other(p011, p110)
+1798252762 ask other(p011, p110)
+1798252762 ask other(p001, p010)
+1798252762 ask other(p001, p100)
+1798252762 look 
+1798252762 wait 
+1798252769 shows other(p001, p011)
+1798252769 shows other(p101, p110)
+1798252769 force other(p001, p011)
+1798252769 look 
+1798252772 note Telling other(p001, p011): it was asked, I hold it from my own seeing, it settles no single output for a reader, and whoever asked may need it to answer mine.
+1798252772 tell other(p001, p011)
+1798252772 look 
+1798252772 wait 
+1798252793 still other(p011, p110)
+1798252793 still other(p001, p010)
+1798252793 still other(p001, p100)
+1798252794 wait 
+1798252800 force p000
+1798252800 free p000
+1798252800 force p011
+1798252800 free p011
+1798252800 force p100
+1798252800 free p100
+1798252800 asking other(p011, p101)
+1798252800 ask other(p011, p101)
+1798252800 asking other(other(p001, p010), other(p101, p110))
+1798252800 ask other(other(p001, p010), other(p101, p110))
+1798252800 asking other(other(p001, p100), other(p101, p110))
+1798252800 ask other(other(p001, p100), other(p101, p110))
+1798252800 wait 
+1798252800 look 
+1798252803 wait 
+1798252863 still other(p011, p110)
+1798252863 still other(p001, p010)
+1798252863 still other(p001, p100)
+1798252867 wait 
+1798252928 wait 
+1798252945 take 18
+1798252945 take 19
+1798252945 take 20
+1798252945 take 21
+1798252945 know 
+1798252945 force other(p011, p110)
+1798252945 look 
+1798252949 note My question is settled: yes, symmetric. One 1 gives 0, two 1s give 1. Four symmetric rules remain, over p000 and p111. My earlier 'free' on p011 and p100 is now out of date and someone asked for them, so I look at telling them.
+1798252949 shows p011
+1798252950 shows p100
+1798252950 shows other(p011, p110)
+1798252950 shows other(p101, p110)
+1798252950 asking p111
+1798252950 still p111
+1798252950 still p000
+1798252950 still other(p000, p111)
+1798252955 note Telling p011 and p100: both were asked, my state now forces both, and one of them leaves nothing kept back. Next question of mine: which of the four symmetric rules, so p000 and p111, or only whether they differ.
+1798252955 tell p011
+1798252955 tell p100
+1798252955 ask p111
+1798252955 ask other(p000, p111)
+1798252955 ask p000
+1798252955 wait 
+1798252955 wait 
+1798253018 wait 
+1798253022 wait 
+1798253082 still p111
+1798253082 still p000
+1798253082 still other(p000, p111)
+1798253086 take 30
+1798253086 take 31
+1798253086 force other(p000, p111)
+1798253086 take 32
+1798253086 know 
+1798253086 note The rule is settled: majority. p000 0 and p111 1 came from the port, and answer 32 agrees with them. The port holds every output, so I keep back nothing. I wait a little in case something is still asked.
+1798253086 shows other(p101, p110)
+1798253086 look 
+1798253086 wait 
+1798253147 wait 

@@ -60,7 +60,7 @@ There is no clock. Permission is not a word of the language. Obligation was with
 
 ## Open, in order
 
-1. **Will one carry when it has nothing to gain?** Four runs of real sessions are done (`running/sessions/`). In run 4 three sat in a row. Only all three together had anything, and the middle one passed it on both ways. But its own question was still open, and so it had a reason to tell. Next: a middle one that ends with all eight outputs, so that whatever its question is, it is settled. That is the hard case of `25-Three`. It needs Billy's yes, because it launches sessions. Also open: when to leave. They stay long after there is nothing more to do.
+1. **What can be let go.** Five runs of real sessions are done (`running/sessions/`). They pass on what others ask for, also with nothing to gain (run 5). But they take all they can, because holding costs nothing. So "take no more than you need" (`25-Three`) has not been tried. It gets its meaning when a state is limited, and to take one thing means to let another go. The collection has work on this: checked forgetting (Dec 8 to 10, see `OBL.md`) and minimum recovery (`3-studies/memory-and-records`). Start there. No new launch is needed for it. Also open: when to leave.
 2. A reason in .obl for amounts. Without it, links, the sphere and frames stay outside.
 3. The real `obelisk-core`. `obl/obelisk-core-stand-in` takes its place. The original is probably on the Mac mini, which was to be offline for about 10 days from Dec 22. When it is back, put it in and run `check.py`.
 

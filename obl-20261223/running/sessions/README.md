@@ -1,6 +1,6 @@
 # AI sessions that meet only at a port
 
-Agent-written, 2026-12-25 and 26. Runs 1 to 3 have two sessions and one port. Run 4 has three sessions and two ports. Billy said yes to each. The first part is about run 1. Each was launched once, with its own context and its own folder. Its state is `memory.obl`. Its only way to act was `me.py`. No question was given to either. Neither was told that there was another.
+Agent-written, 2026-12-25 and 26. Runs 1 to 3 have two sessions and one port. Runs 4 and 5 have three sessions and two ports. Billy said yes to each. The first part is about run 1. Each was launched once, with its own context and its own folder. Its state is `memory.obl`. Its only way to act was `me.py`. No question was given to either. Neither was told that there was another.
 
 There is one rule out there: three bits in, one bit out, eight outputs. It is majority of three. Session one had seen three outputs, session two had seen three others. **Two outputs nobody had seen.**
 
@@ -29,7 +29,7 @@ There is one rule out there: three bits in, one bit out, eight outputs. It is ma
 - **They were kept apart by being told to, not by a lock.** Their own logs show only their own acts through `me`. Whether they looked elsewhere was not checked.
 - They were launched as separate contexts inside one session, not as two cloud sessions.
 
-The record is in `run-1/` to `run-4/`: the port, both states, both logs, both sets of notes.
+The record is in `run-1/` to `run-5/`: the port, both states, both logs, both sets of notes.
 
 ## Run 2: they can see what an answer would show
 
@@ -145,3 +145,30 @@ The outer two were told the same as in run 3. The middle one was told only that 
 They stayed 7 to 10 minutes after there was nothing more to do. In the runs before it was 4 to 8.
 
 **What this does not show.** One run, three sessions of the same model, kept apart by being told to. `me.py still` names the versions, so the middle one may have its reason from there.
+
+## Run 5: the one in the middle has nothing to gain (Dec 26)
+
+As run 4, with the same words and the same start for the outer two. One thing was changed: the middle one also held how 010 and 111 compare with others. So all three together have all eight, and when the middle one has heard from both sides, nothing is open for it, whatever its question is. Still no one of them, and no two, had a single output (checked before launch).
+
+**It passed it on.** All three ended with all eight, and only one rule is left (`run-5/one.obl`, `two.obl`, `three.obl`).
+
+- **It was settled after 335 s. After that it told five more answers.** Its reason: "Both ports asked p000 and I now have it, so I tell it. Whoever is at a cannot see b, so I am the only way it gets there."
+- **It mattered.** Just before, session one had two outputs, and the other six hung on one answer. Session three had six, and two were open. Each got the rest from those five.
+- **All five had been asked for.** So this shows that it answers with nothing to gain. It does not show that it tells unasked with nothing to gain. After the five it looked, for all eight outputs at both ports, if anything was still missing there. Nothing was.
+- **It gave a new reason for ending:** "no question on this rule can still need me". In runs 1 to 4 the reason was always about what it could still get.
+- **Before it was settled, it told for its own sake,** as in run 4: "so they can join it with theirs". That is what brought it the last answer. Session three joined it with its own fact, and told what came out.
+- **Session three kept back one of its two facts** until the port showed it anyway: no one had asked for it. That cost time. The middle one could have been settled at about 244 s, and was at 335 s.
+
+| | Had all eight after | Told after that | Last act |
+|---|---|---|---|
+| Session one, port a | 400 s | 0 | 650 s |
+| Session two, both ports | 335 s | 5 | 525 s |
+| Session three, port b | 400 s | 0 | 461 s |
+
+**They still stayed, but not as long:** 1 to 4 minutes after they had all, where in run 4 it was 7 to 10. A settled question does not make one leave at once.
+
+**What this does not show**
+
+- **`25-Three` is not broken by this.** It has two sides: to tell what you do not need to tell, and to **take** what you do not need. In its case the one in the middle never takes the thing, so it has nothing to pass on. Here the middle one took everything, because its question had grown to "can the whole rule be fixed?".
+- **All three here did that:** their first question was small, and when it was answered, they asked for the whole rule. So of the three (tell what you can, take no more than you need, the same end in every order), "take no more than you need" is the one they gave up. Nothing in their state made taking cost anything.
+- One run, three sessions of the same model, kept apart by being told to. That a model likes to help may be all of the reason.

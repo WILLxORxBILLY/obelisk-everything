@@ -1,0 +1,98 @@
+1798252686  
+1798252688 holds 
+1798252688 know 
+1798252688 look 
+1798252695 note My question: does the third input bit ever matter? That is, is f(a,b,0)=f(a,b,1) for all a,b. I already have p000=p001, so three differences are left: p010/p011, p100/p101, p110/p111. If any one is 1 the answer is yes, it matters.
+1798252695 force other(p010, p011)
+1798252695 asking other(p010, p011)
+1798252696 still other(p010, p011)
+1798252696 force other(p100, p101)
+1798252696 asking other(p100, p101)
+1798252696 still other(p100, p101)
+1798252696 force other(p110, p111)
+1798252696 asking other(p110, p111)
+1798252696 still other(p110, p111)
+1798252696 force change(other(one, other(p010, p011)), change(other(one, other(p100, p101)), other(one, other(p110, p111))))
+1798252696 asking change(other(one, other(p010, p011)), change(other(one, other(p100, p101)), other(one, other(p110, p111))))
+1798252696 still change(other(one, other(p010, p011)), change(other(one, other(p100, p101)), other(one, other(p110, p111))))
+1798252697 shows other(p000, p001)
+1798252697 shows other(p011, p100)
+1798252697 wait 
+1798252762 ask other(p010, p011)
+1798252763 ask other(p100, p101)
+1798252763 ask other(p110, p111)
+1798252763 wait 
+1798252763 look 
+1798252765 wait 
+1798252765 wait 
+1798252794 take 5
+1798252794 take 6
+1798252794 know 
+1798252794 holds 
+1798252794 force other(p001, p011)
+1798252794 shows other(p001, p011)
+1798252794 still other(p001, p011)
+1798252794 still other(p010, p011)
+1798252795 force change(other(one, other(p010, p011)), change(other(one, other(p100, p101)), other(one, other(p110, p111))))
+1798252795 look 
+1798252800 note Settled: the third bit does matter (it flips the output at a=1,b=0). Told by the port, not seen by me. Still free: whether it also matters at a=0,b=1 (p010/p011). Someone here is asking for p001/p011, p000, p011, p100. My two seen facts bear on those, and I have no reason to hold them back, so I tell both, and say free to the rest.
+1798252800 tell other(p000, p001)
+1798252800 tell other(p011, p100)
+1798252800 free other(p001, p011)
+1798252800 free p000
+1798252800 free p011
+1798252800 free p100
+1798252800 look 
+1798252800 wait 
+1798252865 wait 
+1798252925 still other(p010, p011)
+1798252925 still p000
+1798252925 still p010
+1798252925 still p011
+1798252925 still p110
+1798252925 still other(p010, p000)
+1798252926 still other(p010, p110)
+1798252926 still other(p110, p011)
+1798252926 still other(p110, p000)
+1798252930 ask other(p010, p011)
+1798252930 wait 
+1798252930 wait 
+1798252946 take 18
+1798252946 take 19
+1798252946 note My question is now fully answered: third bit flips the output at a!=b... precisely at (0,1) and (1,0), and not at (0,0) and (1,1). Six outputs are tied to one unknown x (p000=p001=p010=p100=x, p011=p101=not x) and p110=p111=y. Second question: what are x and y? i.e. which of the four remaining rules is it.
+1798252946 force other(p000,p100)
+1798252946 force other(p110, p000)
+1798252946 asking p000
+1798252946 asking other(p110, p000)
+1798252946 look 
+1798252946 ask other(p110, p000)
+1798252946 ask p000
+1798252946 wait 
+1798252946 wait 
+1798253010 take 20
+1798253010 know 
+1798253010 still p000
+1798253010 wait 
+1798253022 wait 
+1798253082 look 
+1798253082 still p000
+1798253086 take 23
+1798253086 know 
+1798253086 take 24
+1798253086 force other(p000, p001)
+1798253086 force other(p011, p100)
+1798253086 force other(p100,p101)
+1798253086 force other(p010,p011)
+1798253086 force other(p001,p011)
+1798253086 note All eight settled: 000,001,010,100 give 0; 011,101,110,111 give 1. That is majority of three. Both things I saw myself fit; the rest rests on what the port told. Before ending: others may still want p011, p100, which I earlier called free. I can force them now, but check if anyone still needs them.
+1798253086 shows p011
+1798253086 shows p100
+1798253086 shows p000
+1798253087 wait 
+1798253152 wait 
+1798253212 wait 
+1798253272 wait 
+1798253333 look 
+1798253333 still p011
+1798253336 note Ending: my state forces all eight outputs, everything asked at the port is already forced by what is on the port (so my early 'free' lines on p000, p011, p100 are out of date but harm no one who takes the answers), and four waits in a row brought nothing. Kept nothing back.
+1798253336 look 
