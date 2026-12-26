@@ -1,8 +1,8 @@
 # The derivation, in .obl
 
-Agent-written, 2026-12-24 to 26. Forty-three programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
+Agent-written, 2026-12-24 to 26. Forty-four programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
 
-**Result.** 421 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all forty-three: 472 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 421 of 421.
+**Result.** 428 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all forty-four: 482 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 428 of 428.
 
 **One command checks all of it, from this repo alone:** `python3 -I obl-20261223/obl/check.py`. It builds the compiler too. About two minutes.
 
@@ -51,6 +51,7 @@ Agent-written, 2026-12-24 to 26. Forty-three programs, in the 32-word language, 
 | `41-Done` | Can a ring know that it is done | F12, F13, F15, F22 | |
 | `42-KeepLaw` | What to keep can be how things compare | F15, F22 | |
 | `43-Amounts` | Amounts are counts, and their table is the least record | F15, F22 | |
+| `44-TwoSides` | Two sides at once: what each side alone can see, and the shared i | F8, F15, F18, F22 | |
 
 ## What was proved here before, and by whom it should be credited
 
@@ -272,7 +273,16 @@ Until now amounts entered .obl from outside: `port(u, v)` is handed its two numb
 
 **What is supplied** (the algorithm's step 2). Counting with repeats. That a reading adds and cancels: given that, the net count is forced. That every ordered pair is compared, the diagonal included: given that, the square is forced. That batches are pooled. That the futures are "probe, then compare": given that, the table is the least record. Numbers that are not fractions: no finite count gives them. Which direction is seen, and any time or energy: not given by any of this.
 
-**What is still outside.** This roots the amounts of one pair of inputs. Two sides at once, with their joint tables (steps 19 to 28), are not done in this way.
+**Two sides at once** (`../checks/TwoSides.lean`, `44-TwoSides`). A joint history gives net counts at four joint inputs: the first side's input, then the second's. Pooled, the table has 10 numbers. The algorithm's step 7: test again after putting things together.
+
+- **Probes made on each side alone see only 9 of the 10** (`TwoSides.loc_eq`). Weigh one side by u and the other by v, then compare: two entries of the table, 11 with 22 and 12 with 21, come only as their sum.
+- **The least twin** (`TwoSides.twin_local`, `twin_joint`): pool 11+22 with 12−21, and pool 11−22 with 12+21. Every probe on each side alone gives the same for both. The joint probe 11+22 gives 4 and 0.
+- **The repair is one number: both quarter turns at once**, J on each side (`TwoSides.nine_and_jj`). With nine probes on each side alone and that one, every joint probe is fixed.
+- **Where it can come from, in .obl's own words.** On one side the quarter turn J squares to −1: it is a turn, and not a reading. `word` has one phase, i, for the whole word. With it, Y = i J squares to +1: it is a reading. And Y on each side is J on both turned by −1, because the two i of one word make one −1 (`44-TwoSides`, checked by the compiler). So with one shared i, the missing number is made from probes on each side.
+
+**So counting alone gives amounts in which two sides can not be known from each side's own probes. One shared i is what makes them knowable, and `word` already has it.** In physics this is known as local tomography: quantum theory with real numbers lacks it, with complex numbers it has it (Wootters 1990; Hardy 2001). What is new here is where it sits in Obelisk: counting gives the real part, and the one phase of `word` is the one thing supplied to make two sides knowable from each side alone.
+
+**What is still outside.** The meeting question, the sphere and the frames of steps 19 to 28 are not yet rebuilt from counting. And that one i is shared by every site is in `word` as given; nothing here derives it.
 
 ## Which port next
 
@@ -340,6 +350,6 @@ These have no .obl words. They stay outside until .obl has a reason for them.
 - `checked/` has the receipt and the certificate of each program.
 - The compiler needs a library from obelisk-v8 that is not in the collection. `obelisk-core-stand-in/` is a small one that I wrote in its place: the comparison table and the receipt. Another session (`framework-20261223`) wrote its own, without knowing of this one. The first nineteen programs here give the same claims and the same answers with theirs (one, `7-Pass`, numbers its profiles in another way inside), and all 13,086 of their judgments hold with mine. With it, the compiler gives the same results as the five saved example receipts, the same dictionary receipt byte for byte, and the same certificates byte for byte for examples 01 and 04.
 - `ForceDictionary.lean` and the 19 files under it were built from the collection. `StandardComplexity.lean` needs Mathlib and was not built. Its import line is taken out of the certificates here. None of them uses it.
-- `6-Private` needs `-DmaxRecDepth=100000 -DmaxHeartbeats=4000000`, because it has 16 states. 10 to 43 were run with the same settings.
+- `6-Private` needs `-DmaxRecDepth=100000 -DmaxHeartbeats=4000000`, because it has 16 states. 10 to 44 were run with the same settings.
 - The compiler gives a joint record its numbers in the order its rows first appear, and not as bits. A first form of `18-Repeat` got this wrong, and some of its claims passed without testing anything. It was rewritten. No other program depends on it, except three lines of `3-Order`, where the two orders are the same.
 - No collected file was changed. All building was done in a scratch folder.

@@ -12,7 +12,7 @@ It builds the .obl compiler from this repo, runs every program, turns every clai
 
 | | What | How strong |
 |---|---|---|
-| `obl/` | 43 programs in .obl itself, 421 claims. `obl/README.md` explains them | Strongest. The language decides |
+| `obl/` | 44 programs in .obl itself, 428 claims. `obl/README.md` explains them | Strongest. The language decides |
 | `running/` | Things that run: one process each, the state is an .obl program, no operator and no clock. They follow the rules below, and show where those need care | Seen by running, not proved |
 | `DERIVATION.md` | A long chain of mathematics, 33 steps. Its step 0 says which steps have a root in .obl | Proved in Lean, but in my own definitions. Steps 19 to 28 are mostly outside .obl |
 | `OBL.md`, `WORDS.md` | What the record says, with 317 exact quotes, and where it disagrees with itself | The record. Its own claims are not all checked |
@@ -40,6 +40,7 @@ It builds the .obl compiler from this repo, runs every program, turns every clai
 17. In a ring no "free" can ever be put, because each one would need an earlier one (`Ring.no_first_free`). Answers still flow. So in a ring "nothing more can come" can never be known from inside.
 18. No rule at all can let a ring know that it is done, with no names and no clock (`checks/Done.lean`). The least repair is one bit: one thing unique and known to be unique (a cut, a bound, a name on the question). No rule can make it. So an ending needs the same supplied thing as a choice (A2): one broken symmetry.
 19. Amounts are counts. Matches less mismatches is the only count that adds and cancels. `other`, counted over every ordered pair, gives its square. The pooled table is never negative (the cone), and it is exactly what must be kept for "probe, then compare". Supplied: repeats, pairing, pooling.
+20. Two sides at once, by counting: probes made on each side alone see 9 of the 10 numbers of the joint table. The missing one is both quarter turns at once. `word`'s one shared i makes it from a probe on each side (Y = iJ). So counting gives real amounts, and one shared i is the thing supplied to make two sides knowable from each side alone (local tomography).
 
 Many of these were proved in the collection before. `obl/README.md` says which, and where.
 
@@ -69,7 +70,7 @@ There is no clock. Permission is not a word of the language. Obligation was with
 ## Open, in order
 
 1. **Eight runs of real sessions are done** (`running/sessions/`). Run 7: in a row, with a 3-bit limit and "free" only after passing it on, every question was settled; in run 6, without that rule, none was. Run 8, a ring: as predicted before launch (`checks/Ring.lean`), no "free" could ever be put, and yet every question asked was answered. A ring loses the ending, not the answers. A ring can not know that it is done without one supplied thing that is unique (18).
-2. Amounts for two sides at once. Those of one pair of inputs are now counts: the net count is forced, `other` over every pair gives the square, and the pooled table is the least record for "probe, then compare" (`obl/43-Amounts`, `checks/Amounts.lean`). Links, the sphere and frames for two sides still stay outside.
+2. The meeting question, the sphere and the frames for two sides, from counting. Amounts are counts (19), and for two sides one shared i is what lets each side's own probes fix the joint table (20). Not yet rebuilt: steps 19 to 28 beyond that.
 3. The real `obelisk-core`. `obl/obelisk-core-stand-in` takes its place. The original is probably on the Mac mini, which was to be offline for about 10 days from Dec 22. When it is back, put it in and run `check.py`.
 
 ## The other branches
