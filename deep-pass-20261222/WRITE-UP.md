@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 52, 2026-12-26. **Start with `STATE.md`**: the short, current map of decisions, results, withdrawals and open items, and how to rerun every check. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
+Agent-written. Version 53, 2026-12-26. **Start with `STATE.md`**: the short, current map of decisions, results, withdrawals and open items, and how to rerun every check. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
 0. **The newest syntheses**, Dec 22, 23:06 UTC, and Dec 23, 00:50, 01:28, 02:52 and 03:49 UTC and ten more from 18:19 to 21:15 UTC, on Billy's Drive and not yet in this repo. They are readings of the overnight work and of what led to it, not new work.
 1. **The overnight sessions**, Dec 21, 00:40 to about 13:49 UTC (9:40 PM to 10:49 AM phone time). They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. Newer files were added to Billy's Google Drive on Dec 22 from about 22:53 UTC on, and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
@@ -251,6 +251,10 @@ The synthesis left the bridge open: "They are compatible, but the bridge identif
 **Which family.** What the process reaches is closed under positive thirds, the hypothesis of the five-family classification (Q345, Q346; written, not Lean, Q347; the population study uses the same closure, Q348). So from a connected start whose span is nondegenerate (the classification's hypotheses; corrected after the third audit) it reaches the full space, the edges on d + 1 or d + 2 marks, or one of two quadratic value-one sets. From one item per member each family stays uniform, and a single reading by a member is a family invariant: at rank 6, 32/63 (full), 5/9, 3/7 and 10/21 (checked, `tools/families_check.py`). So otherness leads in some families and sameness in others; version 43's "otherness is slightly more common" held for the full family only. Which family is set by the given comparison table, which the register leaves supplied.
 
 **Two readings at once.** With a family's own uniform weight, two distinct probes' ±1 readings correlate the same in the full family whether the probes compare positively or silently: −N/(N − 1)², and exactly 0 over the whole space with zero included, because the readings are orthogonal characters (standard). In every other family the correlation differs between positive and silent probe pairs: for edges on 5 marks, −6/25 against 4/25 (checked, `tools/joint_check.py`). My reading: the full space is where readings are as independent as they can be, and that independence hides whether the probes themselves are other to each other; every smaller family shows it.
+
+## What one priority can do (Dec 26)
+
+A formulation can add a priority. The simplest is a law that still reads profiles only (decision 4) but singles out one anchor item w. All 128 such laws at N = 16 and 64 (64 at N = 4) were run through the process under reading I from one item per meaning (`tools/anchored_laws_check.py`). Of those that meet decision 1, all but one never stop at N = 16 and 64. The one that stops admits, among positive pairs, only items that are both other to the anchor, and it stops after one round. What such a pair produces is silent to the anchor, since B(w, u + v) = 1 + 1 = 0, so the law never selects it again. The others mostly shape where the growth goes: at N = 64, into all 63 meanings, the 62 other than w, the 32 other to w, or 30 of those silent to it. My reading: a priority's usual effect is a different weight, not an end. Details: `open-questions/FORMULATIONS.md`.
 
 ## The "supplied" items, searched (Dec 24)
 
@@ -632,6 +636,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
+
+**Version 53.** Adds what one priority can do: among one-anchor laws, all but one never stop, and the one that stops uses itself up by parity.
 
 **Version 52.** Third audit (`audit-20261226/`, 25 findings) and fixes. Billy's decision of 2026-12-26 is recorded: selection reads the present state only (P1). The rigidity theorem is stated with its premises. The Echo and Seventh Participant policies can stop, and forcing also needs the invariant set. `memorylessReturn` is a limit, not a history selector. With the trivial record, the two quarter turns are conjugate. Any basis reaches 6 or 10 meanings. Family starts stay uniform. The classification needs a nondegenerate span.
 
