@@ -5881,6 +5881,237 @@ theorem placement_minimum (hes : ∀ e ∈ es, e.1 ≠ e.2) (hesn : es.Nodup)
   obtain ⟨M, hM, hle⟩ := placement_lower hes hesn hconn h3 x0 lV hVn F hF hrec
   have := hmax _ ⟨M, hM, rfl⟩
   omega
+/-- The reference token of a seen token's group is seen, has the same root, and is its own reference. -/
+theorem ref_spec (hes : ∀ e ∈ es, e.1 ≠ e.2) (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (h1 : ∀ a : V, ∃ z, z ≠ a) (S : List (V × V)) (x z : V) (hz : Seen es S x z) :
+    Seen es S x (tokR es x (rootOf es S x (gblk es x z))) ∧
+      rootOf es S x (gblk es x (tokR es x (rootOf es S x (gblk es x z)))) = rootOf es S x (gblk es x z) ∧
+      tokR es x (rootOf es S x (gblk es x (tokR es x (rootOf es S x (gblk es x z))))) =
+        tokR es x (rootOf es S x (gblk es x z)) := by
+  obtain ⟨hzx, v, hDv, hv⟩ := hz
+  have s := rootOf_spec hes hconn h1 S x _ ⟨v, hv⟩
+  obtain ⟨w, hw⟩ := s.2.2
+  have ts := tokR_spec hes hconn x _ w hw
+  have hr := rootOf_self hes hconn h1 S x _ w hw s.2.1
+  obtain ⟨u, hDu, hu⟩ := anc_meets S hes hconn h1 x _ _ s.1 ⟨v, hDv, hv⟩
+  exact ⟨⟨ts.1, u, hDu, by rw [ts.2]; exact hu⟩, by rw [ts.2, hr], by rw [ts.2, hr]⟩
+theorem filter_ne_len (lV : List V) (hVn : lV.Nodup) (x : V) (hx : x ∈ lV) :
+    (lV.filter (fun z => decide (z ≠ x))).length + 1 = lV.length := by
+  have := filter_succ (fun _ => true) (fun z => decide (z ≠ x)) x lV hVn hx rfl (by simp) (fun _ _ _ => rfl)
+    (fun y _ _ => by by_cases h : y = x; exact Or.inr h; exact Or.inl (by simp [h]))
+  have e : ∀ l : List V, l.filter (fun _ => true) = l := fun l => by
+    induction l with
+    | nil => rfl
+    | cons a l ih => rw [List.filter_cons_of_pos rfl, ih]
+  rw [e] at this; exact this
+theorem allAssign_mem_of (F : List V) (a : V → Bool) (h : ∀ z, z ∉ F → a z = false) : a ∈ allAssign F := by
+  obtain ⟨a', ha', hag⟩ := allAssign_cover F a
+  have : a' = a := by
+    funext z
+    by_cases hz : z ∈ F
+    · exact hag z hz
+    · rw [allAssign_off F a' ha' z hz, h z hz]
+  exact this ▸ ha'
+/-- The residual fibres: from any start, the bit patterns (bit false at the vacancy) giving the same answers as it
+    number exactly 2^(n−1−r(S)). -/
+theorem junction_fibre (hes : ∀ e ∈ es, e.1 ≠ e.2) (hesn : es.Nodup) {S : List (V × V)}
+    (hsens : ∀ σ ∈ S, JAdj es σ.1 σ.2) (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (h1 : ∀ a : V, ∃ z, z ≠ a) (lV : List V) (hVn : lV.Nodup) (hVall : ∀ v, v ∈ lV) (x : V) (β : V → Bool) :
+    ((allAssign (lV.filter (fun z => decide (z ≠ x)))).filter (fun a => decide (JEquiv es S (x, β) (x, a)))).length =
+      2 ^ (lV.length - 1 - rS es S lV) := by
+  let T := lV.filter (fun z => decide (z ≠ x))
+  let Q := T.filter (fun z => !decide (FreeT es S x z))
+  let ref : V → V := fun z => tokR es x (rootOf es S x (gblk es x z))
+  have hTn : T.Nodup := (List.filter_sublist _).nodup hVn
+  have hQn : Q.Nodup := (List.filter_sublist _).nodup hTn
+  have memT : ∀ z, z ∈ T ↔ z ≠ x := fun z => by
+    simp only [T, List.mem_filter, decide_eq_true_eq]; exact ⟨fun h => h.2, fun h => ⟨hVall z, h⟩⟩
+  have memQ : ∀ z, z ∈ Q ↔ z ≠ x ∧ ¬ FreeT es S x z := fun z => by
+    simp only [Q, List.mem_filter, memT]; simp
+  -- the size of Q
+  have hQl : Q.length = lV.length - 1 - rS es S lV := by
+    have hc : (T.filter (fun z => decide (FreeT es S x z))).length + Q.length = T.length := filter_compl_len _ _
+    have hTF : T.filter (fun z => decide (FreeT es S x z)) = lV.filter (fun z => decide (FreeT es S x z)) := by
+      show (lV.filter _).filter _ = _
+      rw [List.filter_filter]
+      apply List.filter_congr
+      intro z _
+      by_cases hf : FreeT es S x z
+      · have : z ≠ x := hf.1.1
+        simp [hf, this]
+      · simp [hf]
+    rw [hTF, free_count hes hesn hconn h1 S lV hVn hVall x] at hc
+    have := filter_ne_len lV hVn x (hVall x)
+    show Q.length = _
+    have hTl : T.length + 1 = lV.length := this
+    omega
+  let inFib : (V → Bool) → Bool := fun a => decide (JEquiv es S (x, β) (x, a))
+  let Fib := (allAssign T).filter inFib
+  have hFibn : Fib.Nodup := (List.filter_sublist _).nodup (allAssign_nodup T hTn)
+  have hgroups := junction_groups hes hsens hconn h1 x β
+  -- restriction to Q, and its inverse
+  let Φ : (V → Bool) → (V → Bool) := fun a z => if z ∈ Q then a z else false
+  let Ψ : (V → Bool) → (V → Bool) := fun b z =>
+    if z = x then false else if FreeT es S x z then xor (xor (β z) (β (ref z))) (b (ref z)) else b z
+  have refQ : ∀ z, Seen es S x z → ref z ∈ Q := by
+    intro z hz
+    obtain ⟨hs, _, htt⟩ := ref_spec hes hconn h1 S x z hz
+    exact (memQ _).mpr ⟨hs.1, fun hf => hf.2 htt⟩
+  have Ψin : ∀ b, Ψ b ∈ Fib := by
+    intro b
+    refine List.mem_filter.mpr ⟨allAssign_mem_of T _ (fun z hz => ?_), decide_eq_true ?_⟩
+    · have : z = x := Classical.byContradiction fun h => hz ((memT z).mpr h)
+      simp [Ψ, this]
+    · apply (hgroups (Ψ b)).mpr
+      have key : ∀ z, Seen es S x z → xor (β z) (Ψ b z) = xor (β (ref z)) (b (ref z)) := by
+        intro z hz
+        have hzx : z ≠ x := hz.1
+        by_cases hf : FreeT es S x z
+        · simp only [Ψ, hzx, hf, if_false, if_true]
+          cases β z <;> cases β (ref z) <;> cases b (ref z) <;> rfl
+        · have hr : ref z = z := Classical.byContradiction fun h => hf ⟨hz, h⟩
+          simp only [Ψ, hzx, hf, if_false]; rw [hr]
+      intro z z' hz hz' hr
+      rw [key z hz, key z' hz']
+      show xor (β (tokR es x (rootOf es S x (gblk es x z)))) (b (tokR es x (rootOf es S x (gblk es x z)))) =
+        xor (β (tokR es x (rootOf es S x (gblk es x z')))) (b (tokR es x (rootOf es S x (gblk es x z'))))
+      rw [hr]
+  have ΦΨ : ∀ b ∈ allAssign Q, Φ (Ψ b) = b := by
+    intro b hb
+    funext z
+    by_cases hzQ : z ∈ Q
+    · obtain ⟨hzx, hf⟩ := (memQ z).mp hzQ
+      simp [Φ, Ψ, hzQ, hzx, hf]
+    · simp only [Φ, hzQ, if_false]; exact (allAssign_off Q b hb z hzQ).symm
+  have ΨΦ : ∀ a ∈ Fib, Ψ (Φ a) = a := by
+    intro a ha
+    obtain ⟨haT, haE⟩ := List.mem_filter.mp ha
+    have he : JEquiv es S (x, β) (x, a) := of_decide_eq_true haE
+    have hg := (hgroups a).mp he
+    funext z
+    by_cases hzx : z = x
+    · subst hzx; simp only [Ψ, if_true]
+      exact (allAssign_off T a haT z (fun h => ((memT z).mp h) rfl)).symm
+    · by_cases hf : FreeT es S x z
+      · obtain ⟨hs, hrr, _⟩ := ref_spec hes hconn h1 S x z hf.1
+        have e := hg z (ref z) hf.1 hs hrr.symm
+        have hrQ : ref z ∈ Q := refQ z hf.1
+        simp only [Ψ, Φ, hzx, hf, hrQ, if_false, if_true]
+        revert e; cases β z <;> cases a z <;> cases β (ref z) <;> cases a (ref z) <;> simp
+      · have hzQ : z ∈ Q := (memQ z).mpr ⟨hzx, hf⟩
+        simp [Ψ, Φ, hzx, hf, hzQ]
+  have Φin : ∀ a, Φ a ∈ allAssign Q := fun a =>
+    allAssign_mem_of Q _ (fun z hz => by simp [Φ, hz])
+  rw [← hQl, ← allAssign_len Q]
+  apply Nat.le_antisymm
+  · have hn := nodup_map_on Φ Fib (fun a ha a' ha' e => by rw [← ΨΦ a ha, ← ΨΦ a' ha', e]) hFibn
+    have := nodup_length_le _ (allAssign Q) hn (fun c hc => by
+      obtain ⟨a, _, rfl⟩ := List.mem_map.mp hc; exact Φin a)
+    rwa [List.length_map] at this
+  · have hn := nodup_map_on Ψ (allAssign Q) (fun b hb b' hb' e => by rw [← ΦΨ b hb, ← ΦΨ b' hb', e])
+      (allAssign_nodup Q hQn)
+    have := nodup_length_le _ Fib hn (fun c hc => by obtain ⟨b, _, rfl⟩ := List.mem_map.mp hc; exact Ψin b)
+    rwa [List.length_map] at this
+/-- "Exact labels in each residual fibre 2^k", with k = n−2−r(S). A relative state is a bit pattern up to common
+    complement (bit false at the vacancy); R lists one pattern per relative state of the fibre of (x, β): every pattern
+    of the fibre is in R or has its complement in R, no two members of R are complementary, and R has 2^(n−2−r(S))
+    members. -/
+theorem junction_fibre_states (hes : ∀ e ∈ es, e.1 ≠ e.2) (hesn : es.Nodup) {S : List (V × V)}
+    (hsens : ∀ σ ∈ S, JAdj es σ.1 σ.2) (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (h1 : ∀ a : V, ∃ z, z ≠ a) (lV : List V) (hVn : lV.Nodup) (hVall : ∀ v, v ∈ lV) (x : V) (β : V → Bool) :
+    let T := lV.filter (fun z => decide (z ≠ x))
+    let comp : (V → Bool) → (V → Bool) := fun a z => if z = x then false else !a z
+    ∃ R : List (V → Bool), R.Nodup ∧ R.length = 2 ^ (lV.length - 2 - rS es S lV) ∧
+      (∀ a ∈ R, a ∈ allAssign T ∧ JEquiv es S (x, β) (x, a)) ∧
+      (∀ a ∈ allAssign T, JEquiv es S (x, β) (x, a) → a ∈ R ∨ comp a ∈ R) ∧
+      (∀ a ∈ R, comp a ∉ R) := by
+  intro T comp
+  let Fib := (allAssign T).filter (fun a => decide (JEquiv es S (x, β) (x, a)))
+  have hTn : T.Nodup := (List.filter_sublist _).nodup hVn
+  have hFibn : Fib.Nodup := (List.filter_sublist _).nodup (allAssign_nodup T hTn)
+  have hlen : Fib.length = 2 ^ (lV.length - 1 - rS es S lV) := junction_fibre hes hesn hsens hconn h1 lV hVn hVall x β
+  have hgroups := junction_groups hes hsens hconn h1 x β
+  obtain ⟨t0, ht0⟩ := h1 x
+  have ht0T : t0 ∈ T := List.mem_filter.mpr ⟨hVall t0, decide_eq_true ht0⟩
+  have compF : ∀ a ∈ Fib, comp a ∈ Fib := by
+    intro a ha
+    obtain ⟨haT, haE⟩ := List.mem_filter.mp ha
+    have hg := (hgroups a).mp (of_decide_eq_true haE)
+    refine List.mem_filter.mpr ⟨allAssign_mem_of T _ (fun z hz => ?_), decide_eq_true ((hgroups (comp a)).mpr ?_)⟩
+    · have : z = x := Classical.byContradiction fun h => hz (List.mem_filter.mpr ⟨hVall z, decide_eq_true h⟩)
+      simp [comp, this]
+    · intro z z' hz hz' hr
+      have e := hg z z' hz hz' hr
+      simp only [comp, hz.1, hz'.1, if_false]
+      revert e; cases β z <;> cases a z <;> cases β z' <;> cases a z' <;> simp
+  have compc : ∀ a, comp (comp a) t0 = a t0 ∧ comp a t0 = !a t0 := fun a => by simp [comp, ht0]
+  have compinv : ∀ a ∈ Fib, comp (comp a) = a := by
+    intro a ha
+    funext z
+    by_cases hz : z = x
+    · subst hz; simp only [comp, if_true]
+      exact (allAssign_off T a (List.mem_filter.mp ha).1 z (fun h => (of_decide_eq_true (List.mem_filter.mp h).2) rfl)).symm
+    · simp [comp, hz]
+  let R := Fib.filter (fun a => !a t0)
+  let R1 := Fib.filter (fun a => a t0)
+  have hsplit : R1.length + R.length = Fib.length := filter_compl_len _ _
+  have hR1R : R1.length = R.length := by
+    apply Nat.le_antisymm
+    · have hn := nodup_map_on comp R1 (fun a ha a' ha' e => by
+        rw [← compinv a (List.mem_filter.mp ha).1, ← compinv a' (List.mem_filter.mp ha').1, e])
+        ((List.filter_sublist _).nodup hFibn)
+      have := nodup_length_le _ R hn (fun c hc => by
+        obtain ⟨a, ha, rfl⟩ := List.mem_map.mp hc
+        obtain ⟨haF, hat⟩ := List.mem_filter.mp ha
+        exact List.mem_filter.mpr ⟨compF a haF, by simp [(compc a).2, hat]⟩)
+      rwa [List.length_map] at this
+    · have hn := nodup_map_on comp R (fun a ha a' ha' e => by
+        rw [← compinv a (List.mem_filter.mp ha).1, ← compinv a' (List.mem_filter.mp ha').1, e])
+        ((List.filter_sublist _).nodup hFibn)
+      have := nodup_length_le _ R1 hn (fun c hc => by
+        obtain ⟨a, ha, rfl⟩ := List.mem_map.mp hc
+        obtain ⟨haF, hat⟩ := List.mem_filter.mp ha
+        exact List.mem_filter.mpr ⟨compF a haF, by simpa [(compc a).2] using hat⟩)
+      rwa [List.length_map] at this
+  -- the exponent n − 1 − r(S) is at least 1
+  have hpos : 1 ≤ lV.length - 1 - rS es S lV := by
+    apply Classical.byContradiction; intro h
+    have h0 : lV.length - 1 - rS es S lV = 0 := by omega
+    rw [h0] at hlen
+    -- a fibre with one pattern: but a pattern and its complement are both in it, and differ at t0
+    have hβ : ∃ a ∈ Fib, True := by
+      obtain ⟨a, ha, hag⟩ := allAssign_cover T β
+      refine ⟨a, List.mem_filter.mpr ⟨ha, decide_eq_true ((hgroups a).mpr (fun z z' hz hz' _ => ?_))⟩, trivial⟩
+      have e1 := hag z (List.mem_filter.mpr ⟨hVall z, decide_eq_true hz.1⟩)
+      have e2 := hag z' (List.mem_filter.mpr ⟨hVall z', decide_eq_true hz'.1⟩)
+      rw [e1, e2]; cases β z <;> cases β z' <;> rfl
+    obtain ⟨a, ha, _⟩ := hβ
+    have hca := compF a ha
+    have hne : a ≠ comp a := fun e => by
+      have := congrFun e t0
+      rw [(compc a).2] at this
+      cases h : a t0 <;> simp [h] at this
+    have := two_le_of_ne Fib a (comp a) ha hca hne
+    simp at hlen
+    omega
+  refine ⟨R, (List.filter_sublist _).nodup hFibn, ?_, ?_, ?_, ?_⟩
+  · have h2 : 2 ^ (lV.length - 1 - rS es S lV) = 2 * 2 ^ (lV.length - 2 - rS es S lV) := by
+      rw [show lV.length - 1 - rS es S lV = (lV.length - 2 - rS es S lV) + 1 by omega, Nat.pow_succ]; omega
+    omega
+  · intro a ha
+    obtain ⟨haF, _⟩ := List.mem_filter.mp ha
+    obtain ⟨haT, haE⟩ := List.mem_filter.mp haF
+    exact ⟨haT, of_decide_eq_true haE⟩
+  · intro a ha he
+    have haF : a ∈ Fib := List.mem_filter.mpr ⟨ha, decide_eq_true he⟩
+    cases hat : a t0
+    · exact Or.inl (List.mem_filter.mpr ⟨haF, by simp [hat]⟩)
+    · exact Or.inr (List.mem_filter.mpr ⟨compF a haF, by simp [(compc a).2, hat]⟩)
+  · intro a ha hca
+    have h1' := (List.mem_filter.mp ha).2
+    have h2' := (List.mem_filter.mp hca).2
+    rw [(compc a).2] at h2'
+    cases hat : a t0 <;> simp [hat] at h1' h2'
 end JunctionCount
 end ObeliskChain
 
@@ -5996,6 +6227,10 @@ end ObeliskChain
 #print axioms ObeliskChain.placement_lower
 #print axioms ObeliskChain.placement_upper
 #print axioms ObeliskChain.placement_minimum
+#print axioms ObeliskChain.ref_spec
+#print axioms ObeliskChain.filter_ne_len
+#print axioms ObeliskChain.junction_fibre
+#print axioms ObeliskChain.junction_fibre_states
 #print axioms ObeliskChain.Comparison.compose_gates
 #print axioms ObeliskChain.Comparison.gates_commute_iff
 #print axioms ObeliskChain.Comparison.witness_exists
