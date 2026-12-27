@@ -6286,6 +6286,315 @@ theorem rS_submodular (S S' T : List (V × V)) (lV : List V) (h : ∀ v, DS S v 
           simp [ha, ha', e1, e2]
   omega
 end JunctionCount
+/-! ## 34. The Coupled Margin Theorem's dimension count (eight-rows/Partial.md: "When it is solvable, the solutions form
+    an affine space of dimension |E|-|V|+c, where c is the number of connected components, including isolated
+    vertices."). -/
+section MarginCount
+open Classical
+variable {I : Type} [DecidableEq I] (l : List I) (es : List (I × I))
+/-- u and v lie in one connected component. -/
+def Conn (u v : I) : Prop := Nonempty (Walk (eadj es) u v)
+omit [DecidableEq I] in
+theorem conn_symm (u v : I) (h : Conn es u v) : Conn es v u := by
+  obtain ⟨p⟩ := h; exact ⟨p.reverse (fun _ _ hab => Or.symm hab)⟩
+omit [DecidableEq I] in
+theorem conn_trans (u v w : I) (h1 : Conn es u v) (h2 : Conn es v w) : Conn es u w := by
+  obtain ⟨p⟩ := h1; obtain ⟨q⟩ := h2; exact ⟨p.append q⟩
+/-- The representative of a component: its first listed vertex. -/
+noncomputable def crep (v : I) : I := (l.find? (fun u => decide (Conn es u v))).getD v
+omit [DecidableEq I] in
+theorem crep_spec (hall : ∀ x, x ∈ l) (v : I) : Conn es (crep l es v) v := by
+  unfold crep
+  cases h : l.find? (fun u => decide (Conn es u v)) with
+  | none =>
+    rw [List.find?_eq_none] at h
+    exact absurd (decide_eq_true (⟨Walk.nil v⟩ : Conn es v v)) (h v (hall v))
+  | some u =>
+    show Conn es u v
+    have := List.find?_some h
+    simpa using this
+omit [DecidableEq I] in
+theorem crep_eq (hall : ∀ x, x ∈ l) (v w : I) (h : Conn es v w) : crep l es v = crep l es w := by
+  unfold crep
+  have : (fun u => decide (Conn es u v)) = (fun u => decide (Conn es u w)) :=
+    funext fun u => decide_eq_decide.mpr ⟨fun h' => conn_trans es u v w h' h,
+      fun h' => conn_trans es u w v h' (conn_symm es v w h)⟩
+  rw [this]
+  cases h' : l.find? (fun u => decide (Conn es u w)) with
+  | none =>
+    exfalso; rw [List.find?_eq_none] at h'
+    exact h' w (hall w) (decide_eq_true ⟨Walk.nil w⟩)
+  | some u => rfl
+/-- The number of connected components, isolated vertices included. -/
+noncomputable def ncomp : Nat := (l.filter (fun v => decide (crep l es v = v))).length
+omit [DecidableEq I] in
+theorem dot_congr' (h b b' : I → Bool) (hb : ∀ i, h i = true → b i = b' i) : dot l h b = dot l h b' := by
+  unfold dot
+  apply xs_congr
+  intro i
+  cases hi : h i
+  · rfl
+  · rw [hb i hi]
+theorem dot_split (hnd : l.Nodup) (hall : ∀ x, x ∈ l) (h : I → Bool) (r : I) (hr : h r = true) (b : I → Bool) :
+    dot l h b = xor (b r) (dot l (fun w => h w && decide (w ≠ r)) b) := by
+  have e : h = fun w => xor (decide (w = r)) (h w && decide (w ≠ r)) := by
+    funext w; by_cases hw : w = r
+    · subst hw; simp [hr]
+    · simp [hw]
+  conv => lhs; rw [e]
+  rw [dot_xor_left, dot_indicator l hnd r (hall r)]
+/-- The solvable demands number 2^(|V| − c): free off one representative per component. -/
+theorem solvable_count (hnd : l.Nodup) (hall : ∀ x, x ∈ l) :
+    ((allAssign l).filter (fun d => decide (∀ v0 : I, dot l (fun v => decide (Nonempty (Walk (eadj es) v0 v))) d = false))).length =
+      2 ^ (l.length - ncomp l es) := by
+  let cind : I → I → Bool := fun v0 v => decide (Nonempty (Walk (eadj es) v0 v))
+  let NR := l.filter (fun v => !decide (crep l es v = v))
+  have hNRn : NR.Nodup := (List.filter_sublist _).nodup hnd
+  have memNR : ∀ v, v ∈ NR ↔ crep l es v ≠ v := fun v => by simp [NR, hall v]
+  have hNRl : NR.length = l.length - ncomp l es := by
+    have : (l.filter (fun v => decide (crep l es v = v))).length + NR.length = l.length := filter_compl_len _ _
+    unfold ncomp; omega
+  let Ψ : (I → Bool) → (I → Bool) := fun a v =>
+    if crep l es v = v then dot l (fun w => cind v w && decide (w ≠ v)) a else a v
+  let Φ : (I → Bool) → (I → Bool) := fun d v => if crep l es v = v then false else d v
+  have cind_rep : ∀ v0 w, cind v0 w = cind (crep l es v0) w := fun v0 w =>
+    decide_eq_decide.mpr ⟨fun h => conn_trans es _ _ _ (crep_spec l es hall v0) h,
+      fun h => conn_trans es _ _ _ (conn_symm es _ _ (crep_spec l es hall v0)) h⟩
+  have rep_unique : ∀ r w, crep l es r = r → cind r w = true → w ≠ r → crep l es w ≠ w := by
+    intro r w hr hw hne hw'
+    have : crep l es r = crep l es w := crep_eq l es hall r w (of_decide_eq_true hw)
+    exact hne (by rw [← hw', ← this, hr])
+  have hcond : ∀ d, (∀ v0, dot l (cind v0) d = false) ↔
+      ∀ v0 : I, dot l (fun v => decide (Nonempty (Walk (eadj es) v0 v))) d = false := fun _ => Iff.rfl
+  have Ψin : ∀ a, Ψ a ∈ (allAssign l).filter (fun d => decide (∀ v0 : I,
+      dot l (fun v => decide (Nonempty (Walk (eadj es) v0 v))) d = false)) := by
+    intro a
+    refine List.mem_filter.mpr ⟨allAssign_mem_of l _ (fun z hz => absurd (hall z) hz), decide_eq_true ?_⟩
+    intro v0
+    show dot l (cind v0) (Ψ a) = false
+    let r := crep l es v0
+    have hr : crep l es r = r := (crep_eq l es hall _ _ (crep_spec l es hall v0)).trans rfl
+    have e1 : dot l (cind v0) (Ψ a) = dot l (cind r) (Ψ a) := by
+      unfold dot; apply xs_congr; intro w; rw [cind_rep v0 w]
+    rw [e1, dot_split l hnd hall (cind r) r (decide_eq_true ⟨Walk.nil r⟩) (Ψ a)]
+    have e2 : Ψ a r = dot l (fun w => cind r w && decide (w ≠ r)) a := by simp only [Ψ, hr, if_true]
+    have e3 : dot l (fun w => cind r w && decide (w ≠ r)) (Ψ a) = dot l (fun w => cind r w && decide (w ≠ r)) a := by
+      apply dot_congr'
+      intro w hw
+      simp only [Bool.and_eq_true, decide_eq_true_eq] at hw
+      have := rep_unique r w hr (by simpa using hw.1) hw.2
+      simp only [Ψ, this, if_false]
+    rw [e2, e3]; cases dot l (fun w => cind r w && decide (w ≠ r)) a <;> rfl
+  have Φin : ∀ d, Φ d ∈ allAssign NR := fun d => allAssign_mem_of NR _ (fun z hz => by
+    have : crep l es z = z := Classical.byContradiction fun h => hz ((memNR z).mpr h)
+    simp [Φ, this])
+  have ΦΨ : ∀ a ∈ allAssign NR, Φ (Ψ a) = a := by
+    intro a ha
+    funext v
+    by_cases hv : crep l es v = v
+    · simp only [Φ, hv, if_true]
+      exact (allAssign_off NR a ha v (fun h => (memNR v).mp h hv)).symm
+    · simp [Φ, Ψ, hv]
+  have ΨΦ : ∀ d ∈ (allAssign l).filter (fun d => decide (∀ v0 : I,
+      dot l (fun v => decide (Nonempty (Walk (eadj es) v0 v))) d = false)), Ψ (Φ d) = d := by
+    intro d hd
+    have hc : ∀ v0, dot l (cind v0) d = false := of_decide_eq_true (List.mem_filter.mp hd).2
+    funext v
+    by_cases hv : crep l es v = v
+    · simp only [Ψ, hv, if_true]
+      have e1 : dot l (fun w => cind v w && decide (w ≠ v)) (Φ d) = dot l (fun w => cind v w && decide (w ≠ v)) d := by
+        apply dot_congr'
+        intro w hw
+        simp only [Bool.and_eq_true, decide_eq_true_eq] at hw
+        have := rep_unique v w hv (by simpa using hw.1) hw.2
+        simp only [Φ, this, if_false]
+      rw [e1]
+      have := hc v
+      rw [dot_split l hnd hall (cind v) v (decide_eq_true ⟨Walk.nil v⟩) d] at this
+      revert this; cases d v <;> cases dot l (fun w => cind v w && decide (w ≠ v)) d <;> simp
+    · simp [Ψ, Φ, hv]
+  rw [← hNRl, ← allAssign_len NR]
+  apply Nat.le_antisymm
+  · have hn := nodup_map_on Φ _ (fun a ha a' ha' e => by rw [← ΨΦ a ha, ← ΨΦ a' ha', e])
+      ((List.filter_sublist _).nodup (allAssign_nodup l hnd))
+    have := nodup_length_le _ (allAssign NR) hn (fun c hc => by obtain ⟨a, _, rfl⟩ := List.mem_map.mp hc; exact Φin a)
+    rwa [List.length_map] at this
+  · have hn := nodup_map_on Ψ (allAssign NR) (fun b hb b' hb' e => by rw [← ΦΨ b hb, ← ΦΨ b' hb', e])
+      (allAssign_nodup NR hNRn)
+    have := nodup_length_le _ _ hn (fun c hc => by obtain ⟨b, _, rfl⟩ := List.mem_map.mp hc; exact Ψin b)
+    rwa [List.length_map] at this
+/-- B x at v: the parity of the chosen edges at v. -/
+def bmul (x : I × I → Bool) (v : I) : Bool := xs es (fun e => x e && edgeCol e v)
+theorem xs_congr_mem {U : Type} (f g : U → Bool) : ∀ l : List U, (∀ b ∈ l, f b = g b) → xs l f = xs l g
+  | [], _ => rfl
+  | a :: l, h => by
+    show xor (f a) (xs l f) = xor (g a) (xs l g)
+    rw [h a (List.mem_cons_self a l), xs_congr_mem f g l (fun b hb => h b (List.mem_cons_of_mem a hb))]
+/-- Bx = d has a solution exactly when d is in the span of the edge columns. -/
+theorem inspan_iff : ∀ (es : List (I × I)), es.Nodup → ∀ d : I → Bool,
+    InSpan l (es.map edgeCol) d ↔ ∃ x : I × I → Bool, ∀ v ∈ l, bmul es x v = d v
+  | [], _, d => by
+    constructor
+    · intro h
+      cases h with
+      | nil _ h0 => exact ⟨fun _ => false, fun v hv => (h0 v hv).symm⟩
+    · rintro ⟨x, hx⟩
+      exact InSpan.nil d (fun i hi => (hx i hi).symm)
+  | e :: es, hn, d => by
+    rw [List.nodup_cons] at hn
+    have upd : ∀ (x' : I × I → Bool) (c : Bool) (v : I),
+        bmul (e :: es) (fun f => if f = e then c else x' f) v = xor (c && edgeCol e v) (bmul es x' v) := by
+      intro x' c v
+      show xor ((if e = e then c else x' e) && edgeCol e v) (xs es _) = _
+      rw [if_pos rfl]
+      congr 1
+      apply xs_congr_mem
+      intro f hf
+      have : f ≠ e := fun h => hn.1 (h ▸ hf)
+      simp [this]
+    constructor
+    · intro h
+      cases h with
+      | skip _ _ _ h' =>
+        obtain ⟨x', hx'⟩ := (inspan_iff es hn.2 d).mp h'
+        exact ⟨fun f => if f = e then false else x' f, fun v hv => by rw [upd, hx' v hv]; simp⟩
+      | take _ _ _ h' =>
+        obtain ⟨x', hx'⟩ := (inspan_iff es hn.2 _).mp h'
+        refine ⟨fun f => if f = e then true else x' f, fun v hv => ?_⟩
+        rw [upd, hx' v hv]
+        show xor (true && edgeCol e v) (xor (d v) (edgeCol e v)) = d v
+        cases d v <;> cases edgeCol e v <;> rfl
+    · rintro ⟨x, hx⟩
+      have hsplit : ∀ v, bmul (e :: es) x v = xor (x e && edgeCol e v) (bmul es x v) := fun v => rfl
+      cases hxe : x e
+      · apply InSpan.skip
+        exact (inspan_iff es hn.2 d).mpr ⟨x, fun v hv => by have := hx v hv; rw [hsplit, hxe] at this; simpa using this⟩
+      · apply InSpan.take
+        refine (inspan_iff es hn.2 _).mpr ⟨x, fun v hv => ?_⟩
+        have := hx v hv
+        rw [hsplit, hxe] at this
+        rw [← this]
+        show bmul es x v = xor (xor (true && edgeCol e v) (bmul es x v)) (edgeCol e v)
+        cases edgeCol e v <;> cases bmul es x v <;> rfl
+theorem pow2_eq (a b K : Nat) (h : 2 ^ a = 2 ^ b * K) : K = 2 ^ (a - b) := by
+  have hK : 1 ≤ K := by
+    rcases Nat.eq_zero_or_pos K with h0 | h0
+    · rw [h0, Nat.mul_zero] at h; exact absurd h (Nat.pos_iff_ne_zero.mp (Nat.two_pow_pos a))
+    · exact h0
+  have hba : b ≤ a := (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp (by
+    calc 2 ^ b = 2 ^ b * 1 := (Nat.mul_one _).symm
+      _ ≤ 2 ^ b * K := Nat.mul_le_mul_left _ hK
+      _ = 2 ^ a := h.symm)
+  apply Nat.eq_of_mul_eq_mul_left (Nat.two_pow_pos b)
+  rw [← h, ← Nat.pow_add, Nat.add_sub_cancel' hba]
+/-- The solutions of Bx = d, as edge assignments. -/
+noncomputable def solsL (d : I → Bool) : List (I × I → Bool) :=
+  (allAssign es).filter (fun x => decide (∀ v ∈ l, bmul es x v = d v))
+theorem bmul_xor (x y : I × I → Bool) (v : I) :
+    bmul es (fun e => xor (x e) (y e)) v = xor (bmul es x v) (bmul es y v) := by
+  unfold bmul; rw [← xs_xor]; apply xs_congr; intro e
+  show (xor (x e) (y e) && edgeCol e v) = xor (x e && edgeCol e v) (y e && edgeCol e v)
+  cases x e <;> cases y e <;> cases edgeCol e v <;> rfl
+/-- Every solvable demand has as many solutions as the homogeneous system (translate by one solution). -/
+theorem sols_translate (hesn : es.Nodup) (d : I → Bool) (x0 : I × I → Bool) (hx0 : x0 ∈ solsL l es d) :
+    (solsL l es d).length = (solsL l es (fun _ => false)).length := by
+  obtain ⟨hx0A, hx0d⟩ := List.mem_filter.mp hx0
+  have hx0d' : ∀ v ∈ l, bmul es x0 v = d v := of_decide_eq_true hx0d
+  let τ : (I × I → Bool) → (I × I → Bool) := fun x e => xor (x e) (x0 e)
+  have ττ : ∀ x, τ (τ x) = x := fun x => funext fun e => by simp only [τ]; cases x e <;> cases x0 e <;> rfl
+  have τA : ∀ x ∈ allAssign es, τ x ∈ allAssign es := fun x hx => allAssign_mem_of es _ (fun z hz => by
+    simp only [τ]; rw [allAssign_off es x hx z hz, allAssign_off es x0 hx0A z hz]; rfl)
+  have hAn := allAssign_nodup es hesn
+  apply Nat.le_antisymm
+  · have hn := nodup_map_on τ (solsL l es d) (fun a _ a' _ e => by rw [← ττ a, ← ττ a', e])
+      ((List.filter_sublist _).nodup hAn)
+    have := nodup_length_le _ (solsL l es (fun _ => false)) hn (fun c hc => by
+      obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hc
+      obtain ⟨hxA, hxd⟩ := List.mem_filter.mp hx
+      have hxd' : ∀ v ∈ l, bmul es x v = d v := of_decide_eq_true hxd
+      refine List.mem_filter.mpr ⟨τA x hxA, decide_eq_true fun v hv => ?_⟩
+      show bmul es (fun e => xor (x e) (x0 e)) v = false
+      rw [bmul_xor, hxd' v hv, hx0d' v hv]; cases d v <;> rfl)
+    rwa [List.length_map] at this
+  · have hn := nodup_map_on τ (solsL l es (fun _ => false)) (fun a _ a' _ e => by rw [← ττ a, ← ττ a', e])
+      ((List.filter_sublist _).nodup hAn)
+    have := nodup_length_le _ (solsL l es d) hn (fun c hc => by
+      obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hc
+      obtain ⟨hxA, hxd⟩ := List.mem_filter.mp hx
+      have hxd' : ∀ v ∈ l, bmul es x v = false := of_decide_eq_true hxd
+      refine List.mem_filter.mpr ⟨τA x hxA, decide_eq_true fun v hv => ?_⟩
+      show bmul es (fun e => xor (x e) (x0 e)) v = d v
+      rw [bmul_xor, hxd' v hv, hx0d' v hv]; cases d v <;> rfl)
+    rwa [List.length_map] at this
+/-- The Coupled Margin Theorem's dimension count: when Bx = d is solvable, it has exactly 2^(|E| − |V| + c)
+    solutions, an affine space of dimension |E| − |V| + c. -/
+theorem margin_dimension (hnd : l.Nodup) (hall : ∀ x, x ∈ l) (hesn : es.Nodup) (d : I → Bool)
+    (hs : ∃ x : I × I → Bool, ∀ v ∈ l, bmul es x v = d v) :
+    (solsL l es d).length = 2 ^ (es.length + ncomp l es - l.length) := by
+  -- a solution among the edge assignments
+  have norm : ∀ (d' : I → Bool), (∃ x : I × I → Bool, ∀ v ∈ l, bmul es x v = d' v) →
+      ∃ x0, x0 ∈ solsL l es d' := by
+    rintro d' ⟨x, hx⟩
+    refine ⟨fun e => if e ∈ es then x e else false, List.mem_filter.mpr ⟨allAssign_mem_of es _ (fun z hz => by
+      simp [hz]), decide_eq_true fun v hv => ?_⟩⟩
+    rw [← hx v hv]
+    apply xs_congr_mem
+    intro e he; simp [he]
+  let K := (solsL l es (fun _ => false)).length
+  let cond : (I → Bool) → Bool := fun d' => decide (∀ v0 : I,
+    dot l (fun v => decide (Nonempty (Walk (eadj es) v0 v))) d' = false)
+  have hsize : ∀ d' : I → Bool, (solsL l es d').length = if cond d' = true then K else 0 := by
+    intro d'
+    by_cases hc : cond d' = true
+    · rw [if_pos hc]
+      have hc' : ∀ v0 : I, dot l (fun v => decide (Nonempty (Walk (eadj es) v0 v))) d' = false := of_decide_eq_true hc
+      have hspan := (coupled_margin l es hnd hall d').mpr hc'
+      obtain ⟨x0, hx0⟩ := norm d' ((inspan_iff l es hesn d').mp hspan)
+      exact sols_translate l es hesn d' x0 hx0
+    · rw [if_neg hc]
+      cases h : solsL l es d' with
+      | nil => rfl
+      | cons x rest =>
+        exfalso
+        have hx : x ∈ solsL l es d' := by rw [h]; exact List.mem_cons_self x rest
+        have hxd : ∀ v ∈ l, bmul es x v = d' v := of_decide_eq_true (List.mem_filter.mp hx).2
+        have hspan := (inspan_iff l es hesn d').mpr ⟨x, hxd⟩
+        exact hc (decide_eq_true ((coupled_margin l es hnd hall d').mp hspan))
+  -- all edge assignments, sorted by their demand
+  have htotal : ((allAssign l).map (fun d' => (solsL l es d').length)).sum = 2 ^ es.length := by
+    rw [← allAssign_len es]
+    rw [← count_by_key (fun x v => bmul es x v) (allAssign l) (allAssign_nodup l hnd) (allAssign es)
+      (fun x _ => allAssign_mem_of l _ (fun z hz => absurd (hall z) hz))]
+    apply congrArg List.sum
+    apply List.map_congr_left
+    intro d' _
+    unfold solsL
+    congr 1
+    apply List.filter_congr
+    intro x _
+    apply decide_eq_decide.mpr
+    exact ⟨fun h => funext fun v => h v (hall v), fun h v _ => congrFun h v⟩
+  have hsum : ((allAssign l).map (fun d' => (solsL l es d').length)).sum =
+      ((allAssign l).filter cond).length * K := by
+    rw [List.map_congr_left (fun d' _ => hsize d'), ← sum_filter_ite, sum_const_mul]
+  have hcount : ((allAssign l).filter cond).length = 2 ^ (l.length - ncomp l es) := solvable_count l es hnd hall
+  rw [htotal, hcount] at hsum
+  have hK := pow2_eq _ _ _ hsum
+  obtain ⟨x0, hx0⟩ := norm d hs
+  rw [sols_translate l es hesn d x0 hx0]
+  show K = _
+  rw [hK]
+  have hc : ncomp l es ≤ l.length := by unfold ncomp; exact List.length_filter_le _ _
+  have hle : l.length - ncomp l es ≤ es.length := by
+    have := (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp (show 2 ^ (l.length - ncomp l es) ≤ 2 ^ es.length by
+      have hKpos : 1 ≤ K := by
+        have := List.length_pos.mpr (List.ne_nil_of_mem hx0)
+        rw [sols_translate l es hesn d x0 hx0] at this; exact this
+      rw [hsum]; exact Nat.le_mul_of_pos_right _ hKpos)
+    exact this
+  congr 1
+  omega
+end MarginCount
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -6411,6 +6720,13 @@ end ObeliskChain
 #print axioms ObeliskChain.ds_append
 #print axioms ObeliskChain.rS_ind
 #print axioms ObeliskChain.rS_submodular
+#print axioms ObeliskChain.crep_spec
+#print axioms ObeliskChain.crep_eq
+#print axioms ObeliskChain.solvable_count
+#print axioms ObeliskChain.inspan_iff
+#print axioms ObeliskChain.pow2_eq
+#print axioms ObeliskChain.sols_translate
+#print axioms ObeliskChain.margin_dimension
 #print axioms ObeliskChain.Comparison.compose_gates
 #print axioms ObeliskChain.Comparison.gates_commute_iff
 #print axioms ObeliskChain.Comparison.witness_exists

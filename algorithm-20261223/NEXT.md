@@ -73,11 +73,11 @@ When files arrive, rerun `checks/run_all.py` and `checks/obl_eval2.py` over the 
    - `gravity-signed-queries`;
    - `grounding-29199`: the 41,006-pair regrowth run (its `.obl` judgments, including the 3-of-29 panel, all hold: `ALGORITHM.md` 1.16 item 31).
 2. **A semantics document.** Write the evaluator's rules as a plain semantics of the 15 words, with each choice marked against `DICTIONARY.md`, for Billy to rule on.
-3. **More general proofs in Lean.** `checks/lean/Chain.lean` uses Lean 4.15 core; `NoIdle.lean` and `Witness.lean` use Lean 4.36 core for `grind`; none uses Mathlib. Done so far: `ALGORITHM.md` 1.19 rows 1 to 38, L1 and L2. Still open, each checked only on finite cases so far:
+3. **More general proofs in Lean.** `checks/lean/Chain.lean` uses Lean 4.15 core; `NoIdle.lean` and `Witness.lean` use Lean 4.36 core for `grind`; none uses Mathlib. Done so far: `ALGORITHM.md` 1.19 rows 1 to 54, L1 and L2. Still open, each checked only on finite cases so far:
    - the rest of `descent-3e80-ports`: the class count of the common record (2^|F(S) ∩ F(T)| per position) and the inclusion–exclusion identity of section 3 (its commuting-records core is row 52, its marginal-gain identity row 53); the Invisible Loop and Sharp Coherent Envelope Theorems (sections 4 and 5). The Junction Theorem in full (rows 45 to 48 and 51) is proved. The Minimum Placement Theorem's characterization (row 49) and exact minimum max(1, |A| − ν(G[A])) (row 50) are proved; its further count |U|−ν(G[U]) for an installed bank is not. (The No Idle State Theorem, which this list once mislabeled as the Junction Theorem, is proved: row L1.)
    - the One Bit Witness Theorem (`transport-cost`): m marks suffice and m − 1 do not. Its lower bound needs a dimension count for isotropic subspaces.
-   - the Single Orbit Theorem (`clock-free/Grid.md`): |S ∪ (S+1)| ≥ 32. This is cyclic ternary digit combinatorics.
-   - the dimension count |E| − |V| + c in the Coupled Margin Theorem (row 38 proves the solvability criterion), and the Three-Block Radical Completion Theorem, which is three copies of row 38.
+   - the Single Orbit Theorem (`clock-free/Grid.md`): |S ∪ (S+1)| ≥ 32. The record's own Lean (with Mathlib) checks the coded criterion; the bridge from grid positions to the ternary code is a written proof.
+   - the Three-Block Radical Completion Theorem, which is three copies of row 38 (the Coupled Margin Theorem's criterion and dimension count are rows 38 and 54).
    - the encode budget J_w.
 
    Each new theorem goes into the table in `ALGORITHM.md` 1.19. Then refresh `Chain.log` and run `checks/refresh_counts.py`, which refuses a named theorem that is missing from the axiom log.
