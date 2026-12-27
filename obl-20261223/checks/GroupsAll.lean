@@ -464,6 +464,51 @@ meeting of the i-wires a and b -/
 theorem yy_is_meeting (a b c d : Nat) (F : List Bool → Int) (linked : J c (J d F) = fun x => - F x) :
     (fun x => F x + J a (J c (J b (J d F))) x) = meet a b F := by
   rw [J_comm c b, linked, J_neg, J_neg]; funext x; simp only [meet]; grind
+
+/-! Two launches meet. Each has its own i-group. Hands are written as signs: J p J q G = s G, with s = -1 for the same hand
+(the kept reply) and s = 1 for the opposite hand. All statements are for any amounts G on the cases of n wires. -/
+theorem J_smul (a : Nat) (s : Int) (g : List Bool → Int) : J a (fun z => s * g z) = fun z => s * J a g z := by
+  funext x; simp only [J]; grind
+/-- **Within a hand, two turns are one turn** (turn_swap): where J p J q = s, J q = - s J p. This is one_i for any amounts -/
+theorem turn_swap (n p q : Nat) (s : Int) (G : List Bool → Int) (hp : p < n)
+    (h : ∀ y, y.length = n → J p (J q G) y = s * G y) : ∀ y, y.length = n → J q G y = - s * J p G y := by
+  intro y hy
+  have e1 := J_sq p (J q G) y (hy ▸ hp)
+  have e2 : J p (J p (J q G)) y = J p (fun z => s * G z) y := J_congr_len p _ _ y (fun z hz => h z (hz.trans hy))
+  rw [J_smul] at e2; grind
+/-- **A meeting keeps every hand already there** (hand_kept_by_meet), whatever is met and whichever reply is kept -/
+theorem hand_kept_by_meet (n p q a b : Nat) (s r : Int) (F : List Bool → Int)
+    (h : ∀ y, y.length = n → J p (J q F) y = s * F y) :
+    ∀ y, y.length = n → J p (J q (fun z => F z + r * J a (J b F) z)) y = s * (F y + r * J a (J b F) y) := by
+  intro y hy
+  have c : J p (J q (J a (J b F))) = J a (J b (J p (J q F))) := by
+    rw [J_comm q a, J_comm p a, J_comm q b, J_comm p b]
+  have e : J a (J b (J p (J q F))) y = J a (J b (fun z => s * F z)) y :=
+    J_congr_len a _ _ y (fun z hz => J_congr_len b _ _ z (fun w hw => h w (hw.trans (hz.trans hy))))
+  rw [J_add, J_add, J_smul, J_smul]; simp only []; rw [h y hy, c, e, J_smul, J_smul]; grind
+/-- **Two launches meet: their i-groups become one** (launches_join). Launch A has i-wires a, a' of hand sA; launch B has b, b'
+of hand sB. One meeting of a with b, with reply s, gives every member of A and every member of B the hand sA sB s. With one
+i in each launch (sA = sB = -1) and the kept reply (s = -1): the same hand, one i for both launches -/
+theorem launches_join (n a a' b b' : Nat) (sA sB s : Int) (G : List Bool → Int) (ha : a < n) (hb : b < n)
+    (hA : ∀ y, y.length = n → J a (J a' G) y = sA * G y) (hB : ∀ y, y.length = n → J b (J b' G) y = sB * G y)
+    (hM : ∀ y, y.length = n → J a (J b G) y = s * G y) :
+    ∀ x, x.length = n → J a' (J b' G) x = sA * sB * s * G x := by
+  intro x hx
+  have tA := turn_swap n a a' sA G ha hA
+  have tB := turn_swap n b b' sB G hb hB
+  have e1 : J a' (J b' G) x = J a' (fun z => - sB * J b G z) x := J_congr_len a' _ _ x (fun z hz => tB z (hz.trans hx))
+  rw [e1, J_smul]; dsimp only; rw [J_comm a' b]
+  have e2 : J b (J a' G) x = J b (fun z => - sA * J a G z) x := J_congr_len b _ _ x (fun z hz => tA z (hz.trans hx))
+  rw [e2, J_smul]; dsimp only; rw [← J_comm a b, hM x hx]; grind
+/-- **Hands compose around meetings** (hands_compose): after A meets B with s and B meets C with t, the hand of A and C is
+already - s t. So the meeting that closes a cycle is forced: one of its replies is empty -/
+theorem hands_compose (n a b c : Nat) (s t : Int) (G : List Bool → Int) (hb : b < n)
+    (hab : ∀ y, y.length = n → J a (J b G) y = s * G y) (hbc : ∀ y, y.length = n → J b (J c G) y = t * G y) :
+    ∀ x, x.length = n → J a (J c G) x = - s * t * G x := by
+  intro x hx
+  have tc := turn_swap n b c t G hb hbc
+  have e : J a (J c G) x = J a (fun z => - t * J b G z) x := J_congr_len a _ _ x (fun z hz => tc z (hz.trans hx))
+  rw [e, J_smul]; dsimp only; rw [hab x hx]; grind
 end GroupsAll
 #print axioms GroupsAll.epow_add
 #print axioms GroupsAll.one_turn
@@ -486,3 +531,7 @@ end GroupsAll
 #print axioms GroupsAll.hand_weight_kept
 #print axioms GroupsAll.plain_no_hand
 #print axioms GroupsAll.yy_is_meeting
+#print axioms GroupsAll.turn_swap
+#print axioms GroupsAll.hand_kept_by_meet
+#print axioms GroupsAll.launches_join
+#print axioms GroupsAll.hands_compose
