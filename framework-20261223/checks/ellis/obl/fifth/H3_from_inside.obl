@@ -1,0 +1,42 @@
+# H3. Can a place know from inside that it is one? Witnesses i, j are the place's pair on a line, k is on the same line at the next place.
+# All three share the meaning a. A word on i and j alone that leaves the ties alone can use a only: it is a step or a fact, never the question.
+model Line {
+  port [ia, ib, ja, jb, ka, kb]
+  compare = [[0, 1, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 1, 0]]
+}
+inside = other(ia, ja)
+out = other(ja, ka)
+n0 = other(ia, ia)
+v0 = n0
+v1 = other(v0, ia)
+v2 = other(v0, ib)
+v3 = other(v1, ib)
+v4 = other(v0, ja)
+v5 = other(v1, ja)
+v6 = other(v2, ja)
+v7 = other(v3, ja)
+v8 = other(v0, jb)
+v9 = other(v1, jb)
+v10 = other(v2, jb)
+v11 = other(v3, jb)
+v12 = other(v4, jb)
+v13 = other(v5, jb)
+v14 = other(v6, jb)
+v15 = other(v7, jb)
+case words = [v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15]
+read t1 = compare(inside, words)
+read t2 = compare(out, words)
+read breaks = other(other(t1, t2), change(t1, t2))
+# 1 = the word uses only a and nothing (v0, v1 = ia, v4 = ja, v5 = ia with ja)
+read onlya = [1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(onlya, 1, breaks, 0)
+prove force(onlya, 0, breaks, 1)
+# the question "time or axis?" of the whole line touches all three witnesses, and leaves the ties alone
+whole = other(other(ib, jb), kb)
+part = other(ib, jb)
+case ties = [inside, out]
+read w = compare(whole, ties)
+read p = compare(part, ties)
+read none = [0, 0]
+prove force(none, 0, w, 0)
+refute force(none, 0, p, 0)

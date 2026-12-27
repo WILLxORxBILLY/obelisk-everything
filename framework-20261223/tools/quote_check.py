@@ -11,6 +11,7 @@ for r in roots:
     if os.path.isfile(r): files.append(r); continue
     for p in glob.glob(r+'/**/*',recursive=True):
         if p.endswith(('.md','.lean','.jsonl','.tex','.log','.yaml','.txt','.swift')) and os.path.isfile(p) and os.path.getsize(p)<8e6: files.append(p)
+files+=['4-outside-problems/20261222-repo-obelisk-research-20261220/obelisk-paper-discovery-20261220/works.csv']  # cited by name in FRAMEWORK.md (F22, O22.1)
 files+=glob.glob(S+'/z/**/*.md',recursive=True)+[f for f in [S+'/wf.txt'] if os.path.isfile(f)]
 def norm(s): return re.sub(r'\s+',' ',s.replace('**','').replace('`','').replace('’',"'").replace('‘',"'").replace('\\',' ').replace('_','')).strip()
 corpus=' '.join(norm(open(f,errors='ignore').read()) for f in files)

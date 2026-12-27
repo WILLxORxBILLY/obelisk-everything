@@ -1,3 +1,5 @@
+**Note (Dec 26, framework session):** this report uses the Pusey session's earlier words (witness, asker, held fact, "let go") and the earlier wording of steps 62–76 (even), 78 and 80. Those steps were reworded on Dec 26 in the register's own terms (charge planes, silent sets, turns), with the same proved algebra; see `related/GROUNDING.md`. Whether to reword this report is Billy's call.
+
 **Saved by the framework session, Dec 26. Notes before reading:**
 - Its two Lean files are saved in `checks/` and rechecked here: `Levels.lean` and `Growth.lean` match the sha256 the session gave and compile with Lean 4.15.0 core (exit 0, no `sorry`). Items marked [computed] (its `levels.py`, `ask.py`) were not rerun here.
 - §2.3 says step 67 "needs pools with real weights". Step 67 was corrected the same day: Born's rule needs pooled answers, either real-weighted on two cells (Gleason) or whole-number from one cell (Busch; step 78).
