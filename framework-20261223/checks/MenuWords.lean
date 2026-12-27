@@ -53,6 +53,10 @@ theorem two_cells :
     qf R8 [(-2, -1), (-1, 1), (-1, 1), (3, -2)] = (-28, 0) := by decide +kernel
 /-- each one-cell part has expectations (½, ½, ½): length² = ¾ ≤ 1, a quantum state -/
 theorem parts_are_quantum : (1 : Int) * 1 + 1 * 1 + 1 * 1 ≤ 2 * 2 := by decide
+
+/-- the two tables, entry by entry, as used in `TablesNotPools.lean` (Gaussian integers as (re, im)) -/
+theorem R1_entries : R1 = [[(2,0),(1,-1)],[(1,1),(0,0)]] := by decide +kernel
+theorem R8_entries : R8 = [[(4,0),(1,-3),(1,-3),(2,0)],[(1,3),(2,0),(2,0),(1,1)],[(1,3),(2,0),(2,0),(1,1)],[(2,0),(1,-1),(1,-1),(0,0)]] := by decide +kernel
 end MenuWords
 #print axioms MenuWords.one_cell
 #print axioms MenuWords.sixty
