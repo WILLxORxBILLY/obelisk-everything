@@ -230,6 +230,11 @@ ideal_difference_convex :: ∀ (x y z : P), le x y → le y z → le x z ;; Obel
 inspan_of_combination :: ∀ (i : I), i ∈ l → b i = ObeliskChain.xs ws fun w => r w && col w i
 jadj_of_mem :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; e ∈ es
 jadj_symm :: ObeliskChain.JAdj es a b
+jequiv_append :: 
+jequiv_refl :: 
+jequiv_step :: ObeliskChain.JEquiv es S s t ;; e ∈ es
+jequiv_symm :: ObeliskChain.JEquiv es S s t
+jequiv_trans :: ObeliskChain.JEquiv es S s t ;; ObeliskChain.JEquiv es S t r
 jinv_run :: ObeliskChain.JInv es S x δ ;; ∀ (e : V × V), e ∈ w → e ∈ es ;; ObeliskChain.drun w (x, δ) = (y, δ')
 joint_outcomes_coarsest :: 
 junction_classes :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (σ : V × V), σ ∈ S → ObeliskChain.JAdj es σ.fst σ.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a b : V), ∃ z, z ≠ a ∧ z ≠ b
@@ -323,6 +328,7 @@ rS_cut :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (x y
 reach_mono :: ObeliskChain.Reach prep π t q
 reach_step :: t < T ;; ∀ (w : List A) (x : X), w.length ≤ T → ρ (ObeliskChain.runQ π w (prep x)) = ObeliskChain.runX f w x ;; ObeliskChain.Reach prep π t q
 read_now :: ObeliskChain.JInv es S y δ ;; σ ∈ S ;; ObeliskChain.SPair σ a s ;; y ≠ a ;; y ≠ s
+records_commute :: ∃ u, ObeliskChain.JEquiv es S (x, β) (x, u) ∧ ObeliskChain.JEquiv es T (x, u) (x, β')
 recovery_iff_constant_on_fibres :: 
 ref_spec :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a : V), ∃ z, z ≠ a ;; ObeliskChain.Seen es S x z
 regroup :: lX.Nodup ;; ∀ (x : X), g x ∈ lX
@@ -347,6 +353,7 @@ seen_count :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ 
 shared_sign :: ∀ (v : V₁), (∀ (s : V₁), C₁.B s v = false) → v = C₁.zero ;; ∀ (v : V₂), (∀ (s : V₂), C₂.B s v = false) → v = C₂.zero ;; d₁ ≠ C₁.zero ;; d₂ ≠ C₂.zero
 sigma_bound :: ∀ (x : X), x ∈ lX ;; ∀ (a : A), a ∈ lA ;; s < T ;; q.val.snd < ObeliskChain.cap lX lA f s q.val.fst
 sigma_inj :: ∀ (x : X), x ∈ lX ;; ∀ (a : A), a ∈ lA ;; ObeliskChain.isSource lX lA f T q ;; ObeliskChain.isSource lX lA f T q' ;; ObeliskChain.sigma lX lA f hcov hA T a q = ObeliskChain.sigma lX lA f hcov hA T a q'
+simultaneous_descent :: ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a b : V), ∃ z, z ≠ a ∧ z ≠ b
 single_pairing :: ∀ (a b : U), D a b = D b a ;; ∀ (a : U), D a a = false ;; l.Nodup ;; ∀ (x : U), x ∈ l
 single_val :: l.Nodup ;; ∀ (x : U), x ∈ l
 spath_adj :: ObeliskChain.SPath es x z m

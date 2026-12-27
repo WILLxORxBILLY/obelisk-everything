@@ -6112,6 +6112,95 @@ theorem junction_fibre_states (hes : ∀ e ∈ es, e.1 ≠ e.2) (hesn : es.Nodup
     have h2' := (List.mem_filter.mp hca).2
     rw [(compc a).2] at h2'
     cases hat : a t0 <;> simp [hat] at h1' h2'
+theorem jequiv_refl (S : List (V × V)) (s : V × (V → Bool)) : JEquiv es S s s := fun _ _ => ⟨fun _ _ => rfl, fun _ _ => rfl⟩
+theorem jequiv_symm (S : List (V × V)) (s t : V × (V → Bool)) (h : JEquiv es S s t) : JEquiv es S t s :=
+  fun w hw => ⟨fun e he => ((h w hw).1 e he).symm, fun σ hσ => ((h w hw).2 σ hσ).symm⟩
+theorem jequiv_trans (S : List (V × V)) (s t r : V × (V → Bool)) (h1 : JEquiv es S s t) (h2 : JEquiv es S t r) :
+    JEquiv es S s r :=
+  fun w hw => ⟨fun e he => ((h1 w hw).1 e he).trans ((h2 w hw).1 e he),
+    fun σ hσ => ((h1 w hw).2 σ hσ).trans ((h2 w hw).2 σ hσ)⟩
+/-- The record of two banks together is the pair of their records. -/
+theorem jequiv_append (S T : List (V × V)) (s t : V × (V → Bool)) :
+    JEquiv es (S ++ T) s t ↔ JEquiv es S s t ∧ JEquiv es T s t := by
+  constructor
+  · intro h
+    exact ⟨fun w hw => ⟨(h w hw).1, fun σ hσ => (h w hw).2 σ (List.mem_append_left T hσ)⟩,
+      fun w hw => ⟨(h w hw).1, fun σ hσ => (h w hw).2 σ (List.mem_append_right S hσ)⟩⟩
+  · intro ⟨h1, h2⟩ w hw
+    refine ⟨(h1 w hw).1, fun σ hσ => ?_⟩
+    rcases List.mem_append.mp hσ with h | h
+    · exact (h1 w hw).2 σ h
+    · exact (h2 w hw).2 σ h
+/-- Dynamic descent: equal records stay equal under a common request. -/
+theorem jequiv_step (S : List (V × V)) (s t : V × (V → Bool)) (h : JEquiv es S s t) (e : V × V) (he : e ∈ es) :
+    JEquiv es S (jmove e s) (jmove e t) := fun w hw => by
+  have := h (e :: w) (fun f hf => by
+    rcases List.mem_cons.mp hf with h | h
+    · exact h ▸ he
+    · exact hw f h)
+  exact this
+/-- The two records commute: a common start for an S-report and a T-report exists in either order. Two starts with
+    the same vacancy are joined S-then-T exactly when they are joined T-then-S. -/
+theorem records_commute (S T : List (V × V)) (x : V) (β β' : V → Bool) :
+    (∃ u, JEquiv es S (x, β) (x, u) ∧ JEquiv es T (x, u) (x, β')) →
+      ∃ u, JEquiv es T (x, β) (x, u) ∧ JEquiv es S (x, u) (x, β') := by
+  rintro ⟨u, h1, h2⟩
+  let u' : V → Bool := fun z => xor (β z) (xor (u z) (β' z))
+  refine ⟨u', ?_, ?_⟩
+  · rw [junction_reduction] at h2 ⊢
+    have e : (fun z => xor (β z) (u' z)) = (fun z => xor (u z) (β' z)) := by
+      funext z; show xor (β z) (xor (β z) (xor (u z) (β' z))) = _; cases β z <;> cases u z <;> cases β' z <;> rfl
+    rw [e]; exact h2
+  · rw [junction_reduction] at h1 ⊢
+    have e : (fun z => xor (u' z) (β' z)) = (fun z => xor (β z) (u z)) := by
+      funext z; show xor (xor (β z) (xor (u z) (β' z))) (β' z) = _; cases β z <;> cases u z <;> cases β' z <;> rfl
+    rw [e]; exact h1
+/-- The common record C of two banks: starts joined through a common start. -/
+def JoinRec (es S T : List (V × V)) (s t : V × (V → Bool)) : Prop :=
+  ∃ u, JEquiv es S s u ∧ JEquiv es T u t
+/-- The Simultaneous Descent Theorem, in the form of commuting records: for any two banks on a connected network with
+    at least three sites, the common record is an equivalence; two reports have a common start exactly when they are
+    joined in it; any target that both records recover is recovered by it; and it is stable under common requests. -/
+theorem simultaneous_descent (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (h3 : ∀ a b : V, ∃ z, z ≠ a ∧ z ≠ b) (S T : List (V × V)) :
+    (∀ s, JoinRec es S T s s) ∧ (∀ s t, JoinRec es S T s t → JoinRec es S T t s) ∧
+      (∀ s t r, JoinRec es S T s t → JoinRec es S T t r → JoinRec es S T s r) ∧
+      (∀ s t, JoinRec es S T s t ↔ ∃ u, JEquiv es S u s ∧ JEquiv es T u t) ∧
+      (∀ (α : Type) (f : V × (V → Bool) → α), (∀ s t, JEquiv es S s t → f s = f t) →
+        (∀ s t, JEquiv es T s t → f s = f t) → ∀ s t, JoinRec es S T s t → f s = f t) ∧
+      (∀ s t e, e ∈ es → JoinRec es S T s t → JoinRec es S T (jmove e s) (jmove e t)) := by
+  have pos : ∀ (B : List (V × V)) (s t : V × (V → Bool)), JEquiv es B s t → s.1 = t.1 := fun B s t h =>
+    Classical.byContradiction fun hne => junction_position hconn h3 s.1 t.1 hne s.2 t.2 h
+  have comm : ∀ s t, JoinRec es S T s t → JoinRec es T S s t := by
+    rintro ⟨x, β⟩ ⟨x', β'⟩ ⟨⟨y, u⟩, h1, h2⟩
+    have e1 := pos S _ _ h1
+    have e2 := pos T _ _ h2
+    simp only at e1 e2
+    subst e1; subst e2
+    obtain ⟨u', h3', h4⟩ := records_commute S T x β β' ⟨u, h1, h2⟩
+    exact ⟨(x, u'), h3', h4⟩
+  have comm' : ∀ s t, JoinRec es T S s t → JoinRec es S T s t := by
+    rintro ⟨x, β⟩ ⟨x', β'⟩ ⟨⟨y, u⟩, h1, h2⟩
+    have e1 := pos T _ _ h1
+    have e2 := pos S _ _ h2
+    simp only at e1 e2
+    subst e1; subst e2
+    obtain ⟨u', h3', h4⟩ := records_commute T S x β β' ⟨u, h1, h2⟩
+    exact ⟨(x, u'), h3', h4⟩
+  have paste : ∀ s t, JoinRec es S T s t ↔ ∃ u, JEquiv es S u s ∧ JEquiv es T u t := by
+    intro s t
+    constructor
+    · rintro ⟨u, h1, h2⟩; exact ⟨u, jequiv_symm S s u h1, h2⟩
+    · rintro ⟨u, h1, h2⟩; exact ⟨u, jequiv_symm S u s h1, h2⟩
+  refine ⟨fun s => ⟨s, jequiv_refl S s, jequiv_refl T s⟩, fun s t h => ?_, fun s t r h1 h2 => ?_, paste,
+    fun α f hS hT s t ⟨u, h1, h2⟩ => (hS s u h1).trans (hT u t h2),
+    fun s t e he ⟨u, h1, h2⟩ => ⟨jmove e u, jequiv_step S s u h1 e he, jequiv_step T u t h2 e he⟩⟩
+  · obtain ⟨u, h1, h2⟩ := comm s t h
+    exact ⟨u, jequiv_symm S u t h2, jequiv_symm T s u h1⟩
+  · obtain ⟨u, hsu, hut⟩ := h1
+    obtain ⟨v, htv, hvr⟩ := h2
+    obtain ⟨w, huw, hwv⟩ := comm' u v ⟨t, hut, htv⟩
+    exact ⟨w, jequiv_trans S s u w hsu huw, jequiv_trans T w v r hwv hvr⟩
 end JunctionCount
 end ObeliskChain
 
@@ -6231,6 +6320,10 @@ end ObeliskChain
 #print axioms ObeliskChain.filter_ne_len
 #print axioms ObeliskChain.junction_fibre
 #print axioms ObeliskChain.junction_fibre_states
+#print axioms ObeliskChain.jequiv_append
+#print axioms ObeliskChain.jequiv_step
+#print axioms ObeliskChain.records_commute
+#print axioms ObeliskChain.simultaneous_descent
 #print axioms ObeliskChain.Comparison.compose_gates
 #print axioms ObeliskChain.Comparison.gates_commute_iff
 #print axioms ObeliskChain.Comparison.witness_exists
