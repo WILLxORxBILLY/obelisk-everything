@@ -2118,6 +2118,14 @@ This section derives what 16 and 16b found by search, from the law of 2e and one
   no odd terms, so its first nonzero term is an even power.
 - So if the means agree up to an even number J, they also agree at J + 1. In the form of 2e: when
   (X - 1)^(J+1) divides the difference polynomial D, so does (X - 1)^(J+2).
+- An elementary proof of the same step:
+  - Equal first means give one common centre. Measured from that centre, the entries of each list
+    come in pairs x and -x (plus entries at the centre), so every odd power sum is zero on both
+    lists.
+  - If the means agree up to an even J, the next order J + 1 is odd, so both of those sums are
+    zero and agree.
+  - Moving the origin back does not change which means agree. A mean of order j about one point is
+    a fixed combination of the means of orders up to j about any other point (binomial expansion).
 
 **Consequence 1: step 5, explained for every odd p.**
 - A symmetric collision agrees on the means 1..p, not only 1..p-1.
@@ -2252,6 +2260,48 @@ Symmetric pairs at p = 7, with k equations (means 1..2k equal, so 1..2k+1):
 - The critical binary exponential of obelisk-v6 (records needed = 2^dimension) and the B16 barrier
   (lengths forced below about 2^J/n) are the recovery theorem counted in binary digits. That join
   is my reading. Each half is proved where it stands.
+
+## 18. Rigor pass on sections 16 and 17
+
+**18a. "Every length from 136 up has a collision" is now a Lean theorem** (`lean/B16Seven.lean`).
+- Statement: for every m of 136 or more that 7 does not divide, there is an integer list B of length
+  m whose six power means equal those of A = (-21, -7, -7, 0, 7, 7, 21). Means are compared without
+  division: 7·(sum of b^j) = m·(sum of a^j), for j = 1..6.
+- Proof:
+  - the kernel checks three partner lists, of lengths 59, 61 and 71, and A itself;
+  - a join lemma, proved for all lists, says two partners joined make a partner of the summed
+    length;
+  - every m from 136 up is a sum of those lengths and copies of 7.
+- No search enters the proof. Axioms: propext, Classical.choice, Quot.sound (the standard ones,
+  from core library lemmas); no sorry.
+
+**18b. The lattice method, checked two independent ways.**
+- Plain enumeration (`b16_bruteforce.py`, no solver): every multiset of pairs that the bounds
+  allow, in 8 cases. All 8 agree with the lattice method.
+  - The enumeration also counts partners. The length-39 partner of (-14, -7, -7, 0, 7, 7, 14) is
+    the only symmetric integer partner at that length. (-21, -7, -7, 0, 7, 7, 21) has exactly five
+    at length 59.
+  - No partner at 26, 32, 33, 40 and 45 in the cases tried, as the lattice method says.
+- The direct exact model on the counts (`b16_crosscheck.py`), 120 random cases:
+  - 46 decided by both, all agree;
+  - 74 not decided by the direct model within 20 s, which is why the lattice method is needed.
+
+**18c. The symmetric step has an elementary proof** (added to 16c): from the common centre the
+entries pair off as x and -x, so every odd power sum vanishes on both lists.
+
+**18d. What is proved, what is computed, and what is a reading.**
+- Proved in Lean:
+  - the collisions at 39 and 146 (`Collision7.lean`, `Collision146.lean`);
+  - collisions at every length from 136 up (`B16Seven.lean`).
+- Proved in prose, from the law of 2e:
+  - the symmetric law (16c), with the stronger parity bound and the protected class 2;
+  - the results of 2a.
+- Computed exhaustively within stated boxes (lattice method, cross-checked above): every "no
+  symmetric partner" statement in 16b, 16c and 17d. These cover integer partners of the listed
+  short lists only.
+- Readings, not proved here:
+  - that collisions exist at every prime (Hilbert-Kamke, 16b);
+  - that the obelisk-v6 critical exponential and the B16 barrier are one counting (17e).
 
 ## 6. What is still open after this pass
 

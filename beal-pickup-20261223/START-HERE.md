@@ -78,6 +78,9 @@ then went down to the primitives of the theory. Three files carry the content:
   theorem with a binary alphabet. J means force lengths below about 2^J/n, each mean doubles the
   reach, and Fermat names the protected class (1 general, 2 symmetric). Test: two more equal means
   moved the first symmetric collision from 39 to 146 (Lean-checked), about the predicted factor 4.
+- **Rigor pass** (18): "every length from 136 up has a collision" is a Lean theorem
+  (`B16Seven.lean`). The lattice method agrees with plain enumeration (8 of 8) and with a direct
+  model (46 of 46 decided). The length-39 partner is unique.
 - **Not rooted in the primitives** (ROOTS.md):
   - B16, which is number theory on a supplied moment record;
   - B05 probabilities, which use a supplied measure (the measure-free form is section 13);

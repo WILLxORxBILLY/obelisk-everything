@@ -80,3 +80,4 @@ import `Obelisk/Recovery.lean`), reruns it, and checks `lean/Distinction.lean` a
 `pip install ortools fpylll cysignals`; `python3 b16_lattice.py p m V a0 u1,u2,.. secs` (one case); `python3 b16_scan.py p UMAX MMIN MMAX secs out.json [m-list]` (scans; section 16b).
 `python3 b16_symmetric_law.py` (saved: `b16_symmetric_law.out`): order 8 for every symmetric collision; the stronger parity exclusions for p = 7, 11, 13 (section 16c).
 `python3 b16_exponential.py 4 6 19 200 20` (saved: `b16_exponential_k4.out`, `.json`); `lean -j1 lean/Collision146.lean` (section 17).
+`lean -j1 lean/B16Seven.lean` (every length from 136); `python3 b16_bruteforce.py`, `python3 b16_crosscheck.py` (saved `.out`; section 18).
