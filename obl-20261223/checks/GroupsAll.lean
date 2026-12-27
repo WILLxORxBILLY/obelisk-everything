@@ -395,6 +395,75 @@ two replies of a meeting, which weigh the same (meeting_balanced). With groups, 
 the opposite i (groups_join) -/
 theorem unmet_is_mix (A B : List Bool → Int) (r : Int) (j k : Nat) (x y : List Bool) :
     2 * (A x * B y * r) = keepPlus A B r j k x y + keepMinus A B r j k x y := by simp only [keepPlus, keepMinus]; grind
+
+/-! One launch. An expression is one launch, and its present state gives what follows. Does one launch give one i-group? -/
+/-- X and Z on wire c, on any function of the cases -/
+def Xw (c : Nat) (f : List Bool → Int) (x : List Bool) : Int := f (flipAt c x)
+def Zw (c : Nat) (f : List Bool → Int) (x : List Bool) : Int := sg (getB c x) * f x
+/-- The kept reply of the meeting of i-wires a and b: the part where their quarter turns agree, one i for both -/
+def inPart (a b : Nat) (F : List Bool → Int) : Prop := J a (J b F) = fun x => - F x
+theorem J_X_comm (a c : Nat) (h : a ≠ c) (f : List Bool → Int) : J a (Xw c f) = Xw c (J a f) := by
+  funext x; simp only [J, Xw, getB_flip_other c a x (Ne.symm h), flip_flip_comm a c x]
+theorem J_Z_comm (a c : Nat) (h : a ≠ c) (f : List Bool → Int) : J a (Zw c f) = Zw c (J a f) := by
+  funext x; simp only [J, Zw, getB_flip_other a c x h]; grind
+theorem J_neg (a : Nat) (g : List Bool → Int) : J a (fun x => - g x) = fun x => - J a g x := by funext x; simp only [J]; grind
+theorem J_add (a : Nat) (f g : List Bool → Int) : J a (fun x => f x + g x) = fun x => J a f x + J a g x := by
+  funext x; simp only [J]; grind
+/-- **Once one i-group, always one** (i_group_kept): every step of `word`, applied or asked, keeps the kept reply of the
+i-wires' meeting. J on any wire (so every Y, which is J on an i-wire times J on a main wire), X and Z on every other wire,
+and asking a question and keeping a reply (a sum or a difference) -/
+theorem i_group_kept (a b : Nat) (F G : List Bool → Int) (hF : inPart a b F) (hG : inPart a b G) :
+    (∀ c, inPart a b (J c F)) ∧
+    (∀ c, a ≠ c → b ≠ c → inPart a b (Xw c F) ∧ inPart a b (Zw c F)) ∧
+    inPart a b (fun x => F x + G x) ∧ inPart a b (fun x => F x - G x) := by
+  unfold inPart at *
+  refine ⟨fun c => ?_, fun c ha hb => ⟨?_, ?_⟩, ?_, ?_⟩
+  · rw [J_comm b c, J_comm a c, hF, J_neg]
+  · rw [J_X_comm b c hb, J_X_comm a c ha, hF]; funext x; rfl
+  · rw [J_Z_comm b c hb, J_Z_comm a c ha, hF]; funext x; simp only [Zw]; grind
+  · rw [J_add, J_add, hF, hG]; funext x; grind
+  · rw [J_sub, J_sub, hF, hG]; funext x; grind
+theorem X_keeps_weight (n c : Nat) (hc : c < n) (f : List Bool → Int) :
+    lsum (allL n) (fun x => Xw c f x * Xw c f x) = lsum (allL n) (fun x => f x * f x) :=
+  sum_flip n c hc (fun x => f x * f x)
+theorem Z_keeps_weight (n c : Nat) (f : List Bool → Int) :
+    lsum (allL n) (fun x => Zw c f x * Zw c f x) = lsum (allL n) (fun x => f x * f x) := by
+  apply lsum_congr; intro x _; simp only [Zw]; cases getB c x <;> simp [sg, Int.neg_mul_neg]
+/-- **A step that is applied keeps the weight of each hand** (hand_weight_kept): for J on any wire and X, Z on every other wire,
+the weight of the same-hand part (F - J a J b F) and of the opposite-hand part (F + J a J b F) do not change -/
+theorem hand_weight_kept (n a b c : Nat) (hc : c < n) (ha : a ≠ c) (hb : b ≠ c) (F : List Bool → Int) (s : Int) :
+    lsum (allL n) (fun x => (J c F x + s * J a (J b (J c F)) x) * (J c F x + s * J a (J b (J c F)) x)) =
+      lsum (allL n) (fun x => (F x + s * J a (J b F) x) * (F x + s * J a (J b F) x)) ∧
+    lsum (allL n) (fun x => (Xw c F x + s * J a (J b (Xw c F)) x) * (Xw c F x + s * J a (J b (Xw c F)) x)) =
+      lsum (allL n) (fun x => (F x + s * J a (J b F) x) * (F x + s * J a (J b F) x)) ∧
+    lsum (allL n) (fun x => (Zw c F x + s * J a (J b (Zw c F)) x) * (Zw c F x + s * J a (J b (Zw c F)) x)) =
+      lsum (allL n) (fun x => (F x + s * J a (J b F) x) * (F x + s * J a (J b F) x)) := by
+  let P : List Bool → Int := fun x => F x + s * J a (J b F) x
+  refine ⟨?_, ?_, ?_⟩
+  · have e : ∀ x, J c F x + s * J a (J b (J c F)) x = J c P x := by
+      intro x; rw [J_comm b c, J_comm a c]; simp only [P, J]; grind
+    simp only [e]; exact J_keeps_weight n c hc P
+  · have e : ∀ x, Xw c F x + s * J a (J b (Xw c F)) x = Xw c P x := by
+      intro x; rw [J_X_comm b c hb, J_X_comm a c ha]; rfl
+    simp only [e]; exact X_keeps_weight n c hc P
+  · have e : ∀ x, Zw c F x + s * J a (J b (Zw c F)) x = Zw c P x := by
+      intro x; rw [J_Z_comm b c hb, J_Z_comm a c ha]; simp only [P, Zw]; grind
+    simp only [e]; exact Z_keeps_weight n c P
+/-- The plain launch of one wire: its first answer -/
+def plain1 (x : List Bool) : Int := if x = [false] then 1 else 0
+/-- **The plain launch has no hand** (plain_no_hand): two i-wires, each at its first answer, are both replies of their meeting
+at once, with the same weight, and neither is empty -/
+theorem plain_no_hand :
+    lsum (allL 1) (fun x => lsum (allL 1) (fun y => keepPlus plain1 plain1 1 0 0 x y * keepPlus plain1 plain1 1 0 0 x y)) =
+      lsum (allL 1) (fun x => lsum (allL 1) (fun y => keepMinus plain1 plain1 1 0 0 x y * keepMinus plain1 plain1 1 0 0 x y)) ∧
+    keepPlus plain1 plain1 1 0 0 [false] [false] = 1 ∧ keepMinus plain1 plain1 1 0 0 [false] [false] = 1 := by
+  refine ⟨meeting_balanced 1 1 0 0 (by omega) (by omega) plain1 plain1, ?_, ?_⟩ <;> decide
+/-- **Asking Y Y is a meeting of the i-wires** (yy_is_meeting): where the main wires c, d are linked with the same hand
+(J c J d = -1), keeping the reply +1 of Y Y (Y = J on the i-wire times J on the main wire) is exactly the kept reply of the
+meeting of the i-wires a and b -/
+theorem yy_is_meeting (a b c d : Nat) (F : List Bool → Int) (linked : J c (J d F) = fun x => - F x) :
+    (fun x => F x + J a (J c (J b (J d F))) x) = meet a b F := by
+  rw [J_comm c b, linked, J_neg, J_neg]; funext x; simp only [meet]; grind
 end GroupsAll
 #print axioms GroupsAll.epow_add
 #print axioms GroupsAll.one_turn
@@ -413,3 +482,7 @@ end GroupsAll
 #print axioms GroupsAll.y_relation
 #print axioms GroupsAll.one_i
 #print axioms GroupsAll.unmet_is_mix
+#print axioms GroupsAll.i_group_kept
+#print axioms GroupsAll.hand_weight_kept
+#print axioms GroupsAll.plain_no_hand
+#print axioms GroupsAll.yy_is_meeting
