@@ -162,6 +162,9 @@ cyc_rot_first :: ObeliskChain.CycW es a M ;; a :: (M ++ [a]) = A ++ c :: d :: B
 cyc_start :: ObeliskChain.CycW es a M ;; x ∈ a :: M
 cycle_parity :: ∀ (a b : V), adj a b → adj b a ;; ∀ (a b : V), δ a b = δ b a ;; ∀ (v : V), Nonempty (ObeliskChain.Walk adj root v)
 cycle_parity_general :: ∀ (a b : V), adj a b → adj b a ;; ∀ (a b : V), δ a b = δ b a
+dedupL_len :: 
+dedupL_mem :: 
+dedupL_nodup :: 
 derive_with_one :: 
 derive_without_one :: 
 determinable_closed :: ∀ (x x' : X), r x = r x' → p x = p x' ;; ∀ (x x' : X), r x = r x' → q x = q x'
@@ -179,6 +182,7 @@ eqk_stable :: ∀ (s t : S), ObeliskChain.Eqk δ out k s t → ObeliskChain.Eqk 
 eqk_symm :: ObeliskChain.Eqk δ out k s t
 eqk_trans :: ObeliskChain.Eqk δ out k s t ;; ObeliskChain.Eqk δ out k t u
 eqk_words :: 
+exists_max_nat :: P 0 ;; ∀ (k : Nat), P k → k ≤ B
 exists_spath :: ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; x ≠ z
 ext_restrict :: 
 ext_zero :: 
@@ -256,6 +260,8 @@ lex_least_is_0_3 ::
 link_pblk :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; D v ;; ObeliskChain.GMem es C v
 link_same_root :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; D v ;; ObeliskChain.GMem es C v ;; ObeliskChain.GMem es C' v ;; ObeliskChain.Anc es D x C R ;; ¬ObeliskChain.NonRoot es D x R ;; ObeliskChain.Anc es D x C' R' ;; ¬ObeliskChain.NonRoot es D x R'
 margin_fredholm :: l.Nodup ;; ∀ (x : I), x ∈ l
+matching_ends :: ObeliskChain.CutMatching es M
+matching_le :: ∀ (v : V), v ∈ lV ;; ObeliskChain.CutMatching es M
 max_candidates :: ∃ L, P L ∧ 1 ≤ L.length ;; ∀ (a : A), ∃ L, P L ∧ G a ≤ L.length
 mem_blocksL :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd
 mem_catMap :: 
@@ -297,6 +303,9 @@ path_through_entrance :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (
 pblk_mem :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a : V), ∃ z, z ≠ a
 pblk_root :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a : V), ∃ z, z ≠ a
 perp_perp_iff_covers :: 
+placement_lower :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a b : V), ∃ z, z ≠ a ∧ z ≠ b ;; lV.Nodup ;; ∀ (σ : V × V), σ ∈ F → ObeliskChain.JAdj es σ.fst σ.snd ;; ObeliskChain.Recovers es F
+placement_minimum :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a b : V), ∃ z, z ≠ a ∧ z ≠ b ;; lV.Nodup ;; ∀ (v : V), v ∈ lV
+placement_upper :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a b : V), ∃ z, z ≠ a ∧ z ≠ b ;; lV.Nodup ;; ∀ (v : V), v ∈ lV ;; ObeliskChain.CutMatching es M
 pos_core :: σ ∈ S ;; ObeliskChain.JAdj es σ.fst σ.snd ;; ObeliskChain.JInv es S σ.fst δ ;; ObeliskChain.TokP G σ.fst σ z
 pos_inj :: q ∈ l ;; q' ∈ l ;; ObeliskChain.pos l q = ObeliskChain.pos l q'
 pos_lt :: q ∈ l
