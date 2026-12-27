@@ -175,6 +175,7 @@ dot_indicator :: l.Nodup ;; i ∈ l
 dot_xor_left :: 
 dot_xor_right :: 
 drun_append :: 
+ds_append :: 
 dstep :: ObeliskChain.JAdj es a b
 ecns_symm :: 
 eqk_mono_le :: ObeliskChain.Eqk δ out (k + d) s t
@@ -325,6 +326,8 @@ profile_span :: ∀ (a b : U), D a b = D b a ;; ∀ (a : U), D a a = false ;; l.
 profile_sumList_val :: ∀ (a b : U), D a b = D b a ;; ∀ (a : U), D a a = false
 quarter_turn_unique :: 
 rS_cut :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y
+rS_ind :: 
+rS_submodular :: ∀ (v : V), ObeliskChain.DS S v → ObeliskChain.DS S' v
 reach_mono :: ObeliskChain.Reach prep π t q
 reach_step :: t < T ;; ∀ (w : List A) (x : X), w.length ≤ T → ρ (ObeliskChain.runQ π w (prep x)) = ObeliskChain.runX f w x ;; ObeliskChain.Reach prep π t q
 read_now :: ObeliskChain.JInv es S y δ ;; σ ∈ S ;; ObeliskChain.SPair σ a s ;; y ≠ a ;; y ≠ s

@@ -1,4 +1,4 @@
-416 theorems
+419 theorems
 Bd_alternating <- [xs_xor]
 Bd_eval <- []
 Bd_nondegenerate <- [Bd_eval]
@@ -176,6 +176,7 @@ dot_indicator <- [xs_zero]
 dot_xor_left <- [xs_xor]
 dot_xor_right <- [xs_xor]
 drun_append <- []
+ds_append <- []
 dstep <- []
 ecns_symm <- []
 eqk_mono_le <- []
@@ -326,6 +327,8 @@ profile_span <- [coef_spec, foldr_map_xs, profile_sumList_val, single_val, xs_fi
 profile_sumList_val <- []
 quarter_turn_unique <- []
 rS_cut <- [cut_iff]
+rS_ind <- [sum_filter_ite]
+rS_submodular <- [ds_append, rS_ind, sum_add_map, sum_le_sum]
 reach_mono <- []
 reach_step <- []
 read_now <- []
