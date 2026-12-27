@@ -24,6 +24,11 @@ Agent-written, 2026-12-23. Each file states one claim from FRAMEWORK.md as `.obl
 | `17a_which_member_goes.obl`, `17b_left_over_plane.obl` | Step 74 (rewritten Dec 26): an uncharged g that comes in says which member goes (forced); turns by the plane left over change no comparison with a member and move some g | 132 |
 | `18_two_sets_one_turn.obl` | Step 76 (rewritten Dec 26): one turn across two silent sets on four planes, 12 cases | 48 |
 | `19a_pool_of_replies.obl`, `19b_ports_beyond_words.obl` | Steps 80 and 82 (added Dec 26): for all 576 pools of two replies, the cone of step 9 is the squared bracket and is 0 exactly at one port, and by twos ports cannot be told apart; the word lines keep the word ports, and a line from a port of X to a port of Z does not | 8 |
+| `20a_five_cells_three_kept.obl`, `20b_five_cells_two_kept.obl`, `20c_four_cells_two_kept.obl` | Maldacena session (added Dec 26): recovery from part of a code is `covers`. Five-cell code: every three cells recover both questions, no two cells recover either. Four-cell code: two cells recover half | 44 |
+| `21a_lines_cross_evenly.obl`, `21b_least_area_is_a_change.obl` | Maldacena session (added Dec 26): with an even number of line ends at each vertex, every cut is crossed evenly; the least area is one `change` of two private readings, neither side reads it, and the ring's parity bit repairs that. Uses the older word `build` twice | 24 |
+| `22_crossing_is_the_other_pairs.obl` | Maldacena session (added Dec 26): the two orders of aa on cells 1, 2 and bb on cells 1, 3 differ by a sign exactly when a and b are other. Uses the older words `word` and `enact` | 2 |
+| `23_refusing_comes_after_performing.obl` | Step 79 (added Dec 26): on one pair, the law that refuses a pair because u + v is already present can know that only when the comparison of u and v has been performed and was positive | 7 |
+| `24a_the_run_that_stops.obl`, `24b_the_run_that_goes_on.obl`, `24c_the_first_step_shows.obl` | Steps 79 and 81 (added Dec 26): the same 80 judgments, with the same verdicts, in a run that stopped at four items and in one with twelve. Before the first step one judgment differs | 161 |
 
 ## What I could not write in .obl, and why
 

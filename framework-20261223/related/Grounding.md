@@ -1,0 +1,187 @@
+# Grounding: what the comparison can say, what it can make, and where the area results stand
+
+Agent-written, Dec 26, 2026, for Billy, by the Maldacena session. He asked to "rigorously ground everything in .obl and obelisk algorithm and theory". Four runs of the algorithm come first. Then each earlier result from this thread is traced to the register, or marked as outside it.
+
+**[.obl]** = decided by `obelisk-lang`, with the stand-in core. **[Lean]** = every size, unless I say otherwise. **[scan]** = all cases of the size named. **[mine]** = my reading.
+
+## In short
+
+1. **Forced.** The comparison table is everything the comparison can say, and sums are everything it can make (steps 75 and 77). A bare start is F2's table D and nothing more.
+2. **Corrected.** I had read decision 2 as forced by decision 3. It is not. From one x and one y, a step could rewrite instead of add, and no comparison would show it.
+3. **Found by stripping a premise.** If only charged items act, the table is not enough. The least repair is the charge.
+4. **Dissolved for questions, not for counts.** Which comparisons get made (steps 79 and 81) is open in the register. But in the bare frame the answer changes nothing that any question can read. Every rule leaves the same things present, comparing the same way. It does change how many copies there are, so it matters where copies are counted (Run D).
+5. **The area results are partly grounded.** Recovery, even crossings and "the least area is an AND" are `.obl`. The amounts (entropy, log₂ 3, the triangle law) are not. They need pooled counts, which `.obl` has no judgment for.
+
+The new `.obl` files hold 267 judgments in 18 files. All hold. A second evaluator (`algorithm-20261223/checks/obl_eval2.py`) agrees on all 267. Turned round, none of the 267 is accepted. Two files use older words (`build`; `word`, `enact`). The rest use the eight words, plus `model`, which the reader still needs.
+
+---
+
+## Run A. What can the comparison say, and what can it make?
+
+**Formulation (F12).**
+
+| Field | Content |
+|---|---|
+| X | lists of n items in the frame V of F7 |
+| S | the comparisons B(xᵢ, xⱼ) of F8, and which sums are neither (F6) |
+| T | any question that shared turns (F18) leave alone |
+| 𝒜 | every item may act |
+| C | number of turns |
+| Constant 1 | declared as a reading in the files; not used by the theorems |
+
+**Test and force.** Determined. Same table, same answer. [Lean: `question_reads_table`; `.obl`: 75a, 75b]
+
+**Certificate.** If two lists have the same table, at most 2n turns carry one to the other. [Lean: `carry`] The bound is reached for 1, 2 and 3 items on three pairs. [scan]
+
+**Premises stripped.**
+
+| Premise | Does it survive without it? |
+|---|---|
+| Vanishing sums as a separate reading | **Yes.** If the list makes up the frame, the comparisons give them. [Lean: `comparisons_alone`] |
+| Nothing nonzero is silent to everything | Not needed. F8 proves it for V: "every nonzero profile pairs to 1 with some profile". |
+| Every item may act | **No.** With charged actors only, two items with the same table can differ in charge. [`.obl`: 75c; scan] |
+| More than one pair | Not needed. On one pair the result holds with no change. |
+
+`obelisk-lang` found the first row. I had claimed that the sums were needed on one pair, and it refused the claim.
+
+**Minimum repair** for the third row: the charge of each item, one bit each. It is enough when the actors form one connected piece, for two pairs and up to three items. With two separate pieces one also needs which piece an item is in. [scan: `ActorScan.py`] In general this should be the known theorem for groups that keep a quadratic form; I did not check a source.
+
+**After composition.** Make new items without choosing, and test again. The new list has the same table whenever the old lists did. [Lean: `made_has_same_table`] So nothing made at any depth can show more than the start's table. [Lean: `start_is_its_comparisons`]
+
+**Report.**
+1. *Forced:* steps 75 and 77.
+2. *Supplied:* the start's table D, and who may act.
+3. *Minimum repair:* one bit for each item, only if actors are restricted.
+4. *Next:* a proof of the charged case for every size.
+
+**Outcome.** Prove; and unify, since steps 22, 46–48, 51, 53 and 56 are cases.
+
+---
+
+## Run B. Is decision 2 forced by the others?
+
+Decision 2 says that a performed trace is a new item. I had written that decision 3 (no priority) and "no two things merge" (the premise of step 53) leave no other option.
+
+**Formulation.** X: what a step may do, given one x and one y that are other. S: the start's table, decisions 1, 3 and 4, and no merging. T: does a step leave an item?
+
+**Test.** Three candidates:
+
+| A step… | Merges? | Is the order read? | Allowed by S? |
+|---|---|---|---|
+| rewrites both at the same moment | yes, x and y become one | – | no |
+| rewrites one, then the other | no | no: both orders leave the same table | **yes** |
+| adds an item | no | no | **yes** |
+
+[Lean: `always_merges`; `.obl`: 77d, 77e; scan: `RewriteScan.py`]
+
+**Collision.** The last two rows have the same record and give different answers. So T is **free**, and my reading is refuted.
+
+**Minimum repair.** One bit, and it is the question itself: does a step leave an item? That is decision 2.
+
+**Report.**
+1. *Forced:* if a step leaves an item without choosing, that item is x + y (step 77).
+2. *Supplied:* that it leaves one. This is also the choice that step 69 leaves open.
+3. *Where the bit could come from:* the count does not say. If steps only rewrote, this start would stay one pair of two items for ever. "A step has happened" would then be a record, as step 60 says, and no comparison would show it.
+4. *Next:* from three mutually other items the order of rewriting does change the table. So for larger starts rewriting would also need an order. [scan]
+
+**Outcome.** Refute, with a witness.
+
+---
+
+## Run C. Which comparisons get made? (steps 79 and 81)
+
+The chain says that a pair "fires". That is not an `.obl` word. It means that the comparison between two things that are other is actually made.
+
+Step 79 found a law, `noCopy`, that singles nobody out and still stops. It refuses a pair when an item meaning u + v is already present. The question was left open.
+
+**Formulation.** X: every world of items, every pair in it. S: what has been read so far. T: does the law compare this pair next? 𝒜: comparisons only (D1, F3); no names (decision 3, weaker reading); nothing kept from before (decision 4).
+
+**Test.** Before the first comparison, S is the same in every world: nothing. So F15 applies to the law itself. Equal records, equal answers. The law says one thing about every pair in every world. [Lean: `blind_start`]
+
+**Force.** Decision 1 says that something was compared. So the one answer is yes, everywhere. Every pair is compared, and every positive comparison is performed. [Lean: `every_positive_is_performed`]
+
+**What becomes of `noCopy`.** It is a lawful law here. But it can refuse (u, v) only after performing (u, v). [Lean: `refusing_comes_after`; `.obl`: 23] So it fires what it refuses.
+
+**Premises stripped.**
+
+| Remove | What then stops the run |
+|---|---|
+| no names | a law that compares one named pair [`name_picks_one`] |
+| no look except comparing | `noCopy` as step 79 states it [`view_refuses_unread`], or a law that counts the items [`count_starts_and_stops`] |
+| nothing kept from before | a law that compares only once [`memory_stops`] |
+| a step has happened | the law that never compares |
+
+**Report.**
+1. *Forced, if reading a comparison is making it:* every positive comparison is made. The premise "no anchor beyond the pair" (P2) is then not needed.
+2. *Supplied:* decisions 1, 3 and 4, that comparing is the only way to look, and that reading a comparison is making it.
+3. *Where a different law could come from:* a `view`. F21 says that it "belongs to the formulation (F12)". O7.2 calls such a record "a second supplied input".
+4. *Next:* O6.1, which the register leaves open: "Is an interaction = applying a query to an argument and recording the outcome?" If yes, the firing law is settled for the bare register. The answer to F22 found the same day (`checks/TraceReading.lean`, `BothLaws.lean`) is a different point. It writes every query as a trace through a supplied view, and it holds for both laws.
+
+**Attack, and what is left** (the framework session's two limits, recorded in step 81).
+
+1. *The theorem covers the first round only.* Right, as proved. A law that remembers earlier readings can stop (`memory_stops`). Decision 4 as recorded excludes that: "A policy that reads history belongs to a formulation" (`NEW-RESULTS.md`, 14o). So each round starts with nothing read, and the theorem applies again.
+2. *Decision 4 gives the law the meanings of what is present, and that is a look beyond comparing.* This depends on what a meaning is. F3 says that the profile is "the outcomes over all probes". So to have the meanings is to have read every comparison among the things present. If reading is making, they have all been made, and refusing afterwards changes nothing. If reading is free, the limit holds, and step 81's four counts can be read.
+
+So both limits lead to one question, O6.1, and I did not settle it. My first version said "forced in the bare register" without that condition. That was too strong.
+
+**Outcome.** Reduce. The reading of decision 3 (step 79) and "adding an item never changes the answer" (step 81) are not needed if O6.1 is yes.
+
+---
+
+## Run D. Does it matter which comparisons get made?
+
+Run C ended on one question, O6.1: is reading a comparison the same as making it? The register says that this "cannot be derived from the core" (D6). So I asked the next question the method allows: could anything ever show the difference?
+
+**Formulation.** X: two runs from one x and one y, each under any rule at all. The rule may use names, memory, the round number or a count. One premise: only a comparison that comes out "other" leaves a new thing (decisions 1 and 2). S: every judgment of F15 and F16, over every question that D7's grammar can build, with or without the constant. T: which rule was followed?
+
+**Test.**
+1. A judgment depends only on which meanings are present, not on how many copies there are. [Lean: `same_recovery`, `same_force`]
+2. Once the comparison of x and y has been made, the meanings present are x, y and x + y. That holds after every round and under every rule. [Lean: `same_three`]
+
+So every judgment has the same verdict under any two rules, at any two rounds. [Lean: `no_judgment_tells`] In `.obl`, a run that stopped at four things and a run with twelve give the same 80 verdicts. [24a, 24b]
+
+**Force.** T is free, and no question can narrow it.
+
+**What that means.** By F21 and F22, two histories are the same state when no view of them ever differs. F21 leaves the view to the formulation. So: for every view built from questions (D1, D7), the rules lead to one state. For a view that counts copies, they do not.
+
+**What does differ:** the number of copies. The chain does count copies, as weights (steps 58, 78 and 80), so there the rule matters and must be stated. A count is not a question in D7's grammar, and copies answer every such question alike (`Copies.lean`). So counting is something a formulation adds. The framework session raised this point; my first wording, "one state", left the condition out.
+
+**Checked against a question that does matter.** The first step can be told. Before it, "x and y disagree here" is true of everything present; after it, it is not. [Lean: `first_step_shows`; `.obl`: 24c] So decision 2, that a step leaves a new thing, is a real choice. This one is not.
+
+**Limit.** This is for one pair, which is what the bare frame has (step 60). If more pairs are supplied, a rule that leaves a pair out can leave a meaning out, and then a question can tell.
+
+**Outcome.** Unify, with a condition: for every view built from questions, the open branches of steps 79 and 81 are one state.
+
+---
+
+## Where each earlier result stands
+
+| Result | Register | In `.obl` | Supplied or outside |
+|---|---|---|---|
+| Part of a code recovers a question | F15, F17: equal records force equal answers | yes: `checks/obl/20a` to `20c` | the code, that is, which words are held |
+| Lines cross every cut evenly | F4, step 38 | yes: `21a` | the graph |
+| The least area is an AND | F9, D5: `change` costs 1 | yes: `21b` | the graph and the hub |
+| …and one parity bit repairs it | F15, least repair | yes: `21b` | the parity check |
+| Entropy of a cut, and areas that add | steps 9, 14, 58: weights are counts | no judgment over amounts | equal weights |
+| Pools (2, 1), and lines with equal counts | step 9, pooled counts | outside | the counts |
+| Turns take one loop state to another | F18, F19 | not written; Lean only | the graph |
+| Superposing loops | F9's R1 | outside | R1 |
+| Crossing readings are other | F8 | yes: `22` | – |
+| Their areas, 0 or log₂ 3 | F18 as a shared rule, and pooled words | outside | pooled counts |
+| The triangle law | same | outside | pooled counts |
+
+**Three points came out of this.** [mine]
+
+- **The "controlled turn" was not a new power.** Superposing loops needed a turn that fires only when a question says yes. F9 already names it: scaling an axis by a bit that depends on the input "is a controlled operation, not a consequence of F1–F8. Listed as assumption **R1 (controlled placement)**." It is what every `change` already uses.
+- **"Choosing the least area costs an AND" is one paid `change`.** Neither side can read the least area. One parity bit repairs it for both. The language decides all of this.
+- **What holds the areas outside `.obl` is one thing: amounts.** The chain already lists it, as counts and pools (steps 9, 58 and 78). None of the area results needs a further kind of premise, apart from the graph and the code.
+
+## Limits
+
+- Run C treats "the law reads a comparison" and "the comparison is performed" as one act. That is decision 1's wording and O6.1's question. A formulation may separate them; then the law is not forced.
+- Run C says that every positive pair fires. It does not say that a firing leaves an item. That is still decision 2 (Run B).
+
+- `.obl` decides finite cases. The files cover one pair, or two pairs with one item. Every size is Lean.
+- The charged case is a scan, not a proof.
+- `obelisk-lang` ran with the stand-in `obelisk-core`. These files do not use `compare` or `turn`, so they do not depend on its comparison code.
+- That F9's R1 is the same thing as my controlled turn is a match of descriptions. I did not prove an equivalence.

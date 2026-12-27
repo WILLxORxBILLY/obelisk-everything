@@ -4,7 +4,7 @@ Agent-written, 2026-12-24. Billy asked how the chain is rooted in `.obl` and the
 
 ## Result
 
-**13,932 judgments in 13 files. `obelisk-lang` satisfies all of them** (`all_satisfied: true` in every receipt in `receipts/`).
+**13,967 judgments in 22 files. `obelisk-lang` satisfies all of them** (`all_satisfied: true` in every receipt in `receipts/`).
 
 | File | Steps | Judgments | What it states |
 |---|---|---:|---|
@@ -19,9 +19,17 @@ Agent-written, 2026-12-24. Billy asked how the chain is rooted in `.obl` and the
 | `31_identity.obl` | 31 | 3 | Two ports with the same comparison row get the same profile, and no comparison can tell them apart. |
 | `35_38_communication_conservation_gauge.obl` | 35, 37, 38 | 9 | Joint records force XOR. A transcript restores a lost distinction. The Wilson loop recovers the gauge class. |
 | `65_cells_forced.obl` | 65 | 547 | For each of the 20 planes on two pairs, exactly three meanings are silent to it, and they form a plane: one named cell forces the other. The ledger t + u + v and W lie in the complement of the start pair. A planted false judgment was rejected. |
+| `75a_same_table_same_turns.obl` | 75 | 5 | On one pair, for all 256 pairs of two-item lists: same table exactly when some shared turns carry one list to the other. On one pair each half of the table gives the other. |
+| `75b_two_turns_are_enough.obl` | 22, 75 | 3 | On two pairs, any nonzero item goes to any other in at most two turns, and one turn is not always enough. |
+| `75c_only_charged_items_act.obl` | 75, 23, 61 | 5 | On two pairs, if only charged items act, the table is not enough; the table and the charge are. |
+| `77a_made_is_a_sum.obl` | 77 | 2 | On one pair, an item is left alone by every turn that leaves x and y alone exactly when it is a sum of them. |
+| `77b_one_given_item.obl` | 46, 48, 77 | 3 | On two pairs, nothing made from one item alone is other to it. |
+| `77c_pair_leaves_its_sum.obl` | 53, 77 | 4 | Two other items, neither first, leave nothing or their sum. |
+| `77d_all_at_once.obl` | 46–48, 77 | 3 | If all rewrite at once, two items become one exactly when at least two of the three counts are odd. |
+| `77e_one_after_the_other.obl` | 46–48, 69, 77 | 4 | From one a and one b, rewriting in either order leaves one other pair, and the comparisons cannot tell which went first. |
 | `56_start_fixes_pairs.obl` | 56 | 379 | A firing (`produce`) adds only sums, on every pair of two-pair profiles. From the first pair, nothing outside {a, b, a + b} appears. A mutually other five reaches all 15 meanings in one round. |
 
-`gen.py` writes the `.obl` text and nothing else. Where a judgment's mode (`prove` or `refute`) depends on a value, the script states its own expected value, and `obelisk-lang` then decides. A disagreement fails the run. No step relies on the script's answer alone.
+`gen.py` (and `gen_75_77.py` for steps 75 and 77) writes the `.obl` text and nothing else. Where a judgment's mode (`prove` or `refute`) depends on a value, the script states its own expected value, and `obelisk-lang` then decides. A disagreement fails the run. No step relies on the script's answer alone.
 
 ## The one caveat: the stand-in `obelisk-core`
 

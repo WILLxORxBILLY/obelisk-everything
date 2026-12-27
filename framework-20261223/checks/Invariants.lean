@@ -308,6 +308,66 @@ theorem case_51 {A : Type*} (Q : (Fin 2 → M) → A) (hQ : ∀ l x, Q (fun i =>
   · rcases two_cases (c 0) with k0 | k0 <;> rcases two_cases (c 1) with k1 | k1 <;>
       simp [Fin.sum_univ_two, k0, k1, hu, hv, huv, hu', hv', huv']
 
+/-! ## The start is its comparisons -/
+/-- the sum of the items picked by `c` -/
+def pick {n : ℕ} (x : Fin n → M) : (Fin n → ZMod 2) →ₗ[ZMod 2] M := Fintype.linearCombination (ZMod 2) (ZMod 2) x
+omit symm alt nd [FiniteDimensional (ZMod 2) M] in
+lemma pick_apply {n : ℕ} (x : Fin n → M) (c : Fin n → ZMod 2) : pick x c = ∑ i, c i • x i := by
+  simp [pick, Fintype.linearCombination_apply]
+
+/-- **Comparisons alone.** If the items make up the whole frame (F7), the comparisons say by themselves which
+sums vanish. So the second half of the table is not a second thing. -/
+theorem comparisons_alone {n : ℕ} (x y : Fin n → M) (hx : Submodule.span (ZMod 2) (Set.range x) = ⊤)
+    (hB : ∀ i j, B (x i) (x j) = B (y i) (y j)) : SameTable B x y := by
+  have cmp : ∀ (z : Fin n → M) (c : Fin n → ZMod 2) (j : Fin n), B (pick z c) (z j) = ∑ i, c i * B (z i) (z j) := by
+    intro z c j; simp [pick_apply, map_sum, LinearMap.sum_apply]
+  have silent : ∀ v, (∀ j, B v (x j) = 0) → v = 0 := by
+    intro v hv
+    by_contra hne
+    obtain ⟨z, hz⟩ := nd v hne
+    have hzx : z ∈ Submodule.span (ZMod 2) (Set.range x) := by rw [hx]; trivial
+    obtain ⟨c, rfl⟩ := (mem_span_range_iff_exists_fun (ZMod 2)).1 hzx
+    exact hz (by simp [map_sum, hv])
+  have le : LinearMap.ker (pick y) ≤ LinearMap.ker (pick x) := by
+    intro c hc
+    rw [LinearMap.mem_ker] at hc ⊢
+    apply silent
+    intro j
+    rw [cmp x c j]
+    have := cmp y c j
+    rw [hc, map_zero, LinearMap.zero_apply] at this
+    rw [this]; exact sum_congr rfl fun i _ => by rw [hB]
+  have sx : LinearMap.range (pick x) = ⊤ := by
+    rw [eq_top_iff, ← hx, Submodule.span_le]
+    rintro _ ⟨i, rfl⟩
+    exact ⟨Pi.single i 1, by simp [pick_apply, Pi.single_apply]⟩
+  have eq : LinearMap.ker (pick y) = LinearMap.ker (pick x) := by
+    apply Submodule.eq_of_le_of_finrank_le le
+    have h1 := LinearMap.finrank_range_add_finrank_ker (pick x)
+    have h2 := LinearMap.finrank_range_add_finrank_ker (pick y)
+    have h3 := Submodule.finrank_le (LinearMap.range (pick y))
+    rw [sx, finrank_top] at h1
+    omega
+  refine ⟨hB, fun c => ?_⟩
+  have := SetLike.ext_iff.1 eq c
+  rw [LinearMap.mem_ker, LinearMap.mem_ker, pick_apply, pick_apply] at this
+  exact this.symm
+
+/-- **After composition.** Whatever is made without choosing from two lists with the same table again has the
+same table. -/
+theorem made_has_same_table {n k : ℕ} (F : Fin k → (Fin n → M) → M) (hF : ∀ i, NoChoice B (F i))
+    (x y : Fin n → M) (h : SameTable B x y) : SameTable B (fun i => F i x) (fun i => F i y) := by
+  obtain ⟨l, -, hl⟩ := carry B symm alt nd x y h
+  refine (complete_invariants B symm alt nd _ _).1 ⟨l, fun i => ?_⟩
+  rw [← no_choice_word B (F i) (hF i) l x]; congr 1; funext j; exact hl j
+
+/-- **The start is its comparisons, and so is everything made from it.** Two starts with the same comparisons
+make, at every depth, items with the same comparisons and the same vanishing sums. -/
+theorem start_is_its_comparisons {n k : ℕ} (F : Fin k → (Fin n → M) → M) (hF : ∀ i, NoChoice B (F i))
+    (x y : Fin n → M) (hx : Submodule.span (ZMod 2) (Set.range x) = ⊤)
+    (hB : ∀ i j, B (x i) (x j) = B (y i) (y j)) : SameTable B (fun i => F i x) (fun i => F i y) :=
+  made_has_same_table B symm alt nd F hF x y (comparisons_alone B symm alt nd x y hx hB)
+
 /-! ## All together, with no order -/
 /-- what all the actors `x j` add to `u` when they act at once: each one other to `u` adds itself -/
 def S {n : ℕ} (x : Fin n → M) : M →ₗ[ZMod 2] M := ∑ j, (B.flip (x j)).smulRight (x j)
@@ -389,3 +449,6 @@ end Invariants
 #print axioms Invariants.case_46
 #print axioms Invariants.case_47
 #print axioms Invariants.case_51
+#print axioms Invariants.comparisons_alone
+#print axioms Invariants.made_has_same_table
+#print axioms Invariants.start_is_its_comparisons

@@ -1,0 +1,25 @@
+# Under steps 46 to 48 and 69. One a and one b. Each acts on the other once, one after the other, and rewrites it.
+# Case 0: a goes first. Case 1: b goes first.
+# Claim: both orders leave one other pair of two items, and nothing merges. So the comparisons can not tell which went first,
+# and they can not tell that anything happened. Rewriting is not excluded from this start. That a step leaves an item (decision 2) is supplied.
+model OneAfterTheOther { case 2 }
+read one = [1, 1]
+read a_first = [1, 0]
+read b_first = other(one, a_first)
+# a = (1,0), b = (0,1). First act: b gains a, or a gains b
+read a1_1 = one
+read a1_2 = b_first
+read b1_1 = a_first
+read b1_2 = one
+read still_other = other(change(a1_1, b1_2), change(a1_2, b1_1))
+prove force(one, 1, still_other, 1)
+# second act: the other one acts back
+read a2_1 = other(a1_1, change(a_first, b1_1))
+read a2_2 = other(a1_2, change(a_first, b1_2))
+read b2_1 = other(b1_1, change(b_first, a1_1))
+read b2_2 = other(b1_2, change(b_first, a1_2))
+read pair_after = other(change(a2_1, b2_2), change(a2_2, b2_1))
+prove force(one, 1, pair_after, 1)
+refute covers(pair_after, a_first)
+# the items did change, and a record of which went first tells the two worlds apart
+prove covers([a2_1, a2_2, b2_1, b2_2], a_first)
