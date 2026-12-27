@@ -5510,6 +5510,140 @@ theorem rS_cut (hes : ∀ e ∈ es, e.1 ≠ e.2) (hesn : es.Nodup) (hconn : ∀ 
   apply List.filter_congr
   intro v _
   exact decide_eq_decide.mpr (cut_iff hes hesn hconn v)
+theorem bdeg_two (hes : ∀ e ∈ es, e.1 ≠ e.2) (v : V) (C C' : V × V) (h : GMem es C v) (h' : GMem es C' v)
+    (hne : C ≠ C') : 2 ≤ bdeg es v := by
+  unfold bdeg
+  exact two_le_of_ne _ C C' (List.mem_filter.mpr ⟨(mem_blocksL hes C).mpr ⟨v, h⟩, decide_eq_true h⟩)
+    (List.mem_filter.mpr ⟨(mem_blocksL hes C').mpr ⟨v, h'⟩, decide_eq_true h'⟩) hne
+theorem two_blocks_at (hesn : es.Nodup) (v : V) (h2 : 2 ≤ bdeg es v) :
+    ∃ C1 C2, GMem es C1 v ∧ GMem es C2 v ∧ C1 ≠ C2 := by
+  unfold bdeg at h2
+  have hn : ((blocksL es).filter (fun C => decide (GMem es C v))).Nodup :=
+    (List.filter_sublist _).nodup (nodup_blocksL hesn)
+  match hL : (blocksL es).filter (fun C => decide (GMem es C v)), hn with
+  | c1 :: c2 :: _, hn =>
+    have m1 : c1 ∈ (blocksL es).filter (fun C => decide (GMem es C v)) := by rw [hL]; exact List.mem_cons_self _ _
+    have m2 : c2 ∈ (blocksL es).filter (fun C => decide (GMem es C v)) := by
+      rw [hL]; exact List.mem_cons_of_mem _ (List.mem_cons_self _ _)
+    exact ⟨c1, c2, of_decide_eq_true (List.mem_filter.mp m1).2, of_decide_eq_true (List.mem_filter.mp m2).2,
+      fun e => (List.nodup_cons.mp hn).1 (e ▸ List.mem_cons_self _ _)⟩
+  | [], _ => rw [hL] at h2; simp at h2
+  | [_], _ => rw [hL] at h2; simp at h2
+omit [DecidableEq V] in
+/-- A walk that starts in a block and leaves it passes through a site of the block that lies in another block. -/
+theorem block_leaves (hes : ∀ e ∈ es, e.1 ≠ e.2) (C : V × V) :
+    ∀ (l : List V) (a : V), JWalk es a l → GMem es C a → (∃ y ∈ l, ¬ GMem es C y) →
+      ∃ v C', GMem es C v ∧ GMem es C' v ∧ C' ≠ C
+  | [], _, _, _, ⟨y, hy, _⟩ => absurd hy (List.not_mem_nil y)
+  | b :: l, a, hw, ha, ⟨y, hy, hyC⟩ => by
+    by_cases hb : GMem es C b
+    · have hy' : y ∈ l := by
+        rcases List.mem_cons.mp hy with e | e
+        · exact absurd (e ▸ hb) hyC
+        · exact e
+      exact block_leaves hes C l b hw.2 hb ⟨y, hy', hyC⟩
+    · refine ⟨a, canon es (a, b), ha, gmem_of_edge hes (a, b) hw.1 a (Or.inl rfl), fun e => hb ?_⟩
+      rw [← e]; exact gmem_of_edge hes (a, b) hw.1 b (Or.inr rfl)
+/-- Every block contains a cut vertex, unless it is the whole network. -/
+theorem block_cut_or_all (hes : ∀ e ∈ es, e.1 ≠ e.2) (hesn : es.Nodup)
+    (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y) (C : V × V) (a : V) (ha : GMem es C a) :
+    (∃ v, GMem es C v ∧ CutV es v) ∨ ∀ y, GMem es C y := by
+  by_cases h : ∀ y, GMem es C y
+  · exact Or.inr h
+  · left
+    obtain ⟨y, hy⟩ : ∃ y, ¬ GMem es C y := Classical.byContradiction fun h' => h fun y =>
+      Classical.byContradiction fun hy => h' ⟨y, hy⟩
+    obtain ⟨l, hw, hl⟩ := hconn a y
+    obtain ⟨v, C', hv, hv', hne⟩ := block_leaves hes C l a hw ha ⟨y, by
+      have := lastV_mem a l
+      rw [hl] at this
+      rcases List.mem_cons.mp this with e | e
+      · exact absurd (e ▸ ha) hy
+      · exact e, hy⟩
+    exact ⟨v, hv, (cut_iff hes hesn hconn v).mp (bdeg_two hes v C C' hv hv' hne.symm)⟩
+/-- The sensors recover the relative state: equivalent starts have the same vacancy, and bits equal up to common
+    complement off it. -/
+def Recovers (es S : List (V × V)) : Prop :=
+  ∀ x x' β₁ β₂, JEquiv es S (x, β₁) (x', β₂) →
+    x = x' ∧ ∀ z z', z ≠ x → z' ≠ x → xor (β₁ z) (β₂ z) = xor (β₁ z') (β₂ z')
+/-- The Minimum Placement Theorem: "For connected G, a sensor set recovers X iff it is nonempty and its endpoints
+    include every cut vertex." -/
+theorem minimum_placement (hes : ∀ e ∈ es, e.1 ≠ e.2) (hesn : es.Nodup) {S : List (V × V)}
+    (hsens : ∀ σ ∈ S, JAdj es σ.1 σ.2) (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y)
+    (h3 : ∀ a b : V, ∃ z, z ≠ a ∧ z ≠ b) (x0 : V) :
+    Recovers es S ↔ S ≠ [] ∧ ∀ v, CutV es v → DS S v := by
+  have h1 : ∀ a : V, ∃ z, z ≠ a := fun a => by obtain ⟨z, hz, _⟩ := h3 a a; exact ⟨z, hz⟩
+  constructor
+  · intro hrec
+    refine ⟨fun hS => ?_, fun v hcut => ?_⟩
+    · -- no sensor: nothing is seen, so any two bit patterns collide
+      obtain ⟨z0, hz0⟩ := h1 x0
+      obtain ⟨z1, hz1, hz10⟩ := h3 x0 z0
+      have he : JEquiv es S (x0, fun _ => false) (x0, fun z => decide (z = z0)) := by
+        apply (junction_groups hes hsens hconn h1 x0 _ _).mpr
+        intro z _ hz _ _
+        obtain ⟨_, v, ⟨σ, hσ, _⟩, _⟩ := hz
+        rw [hS] at hσ; exact absurd hσ (List.not_mem_nil σ)
+      have := (hrec x0 x0 _ _ he).2 z0 z1 hz0 hz1
+      simp [hz10] at this
+    · -- an uncovered cut vertex: two of its blocks are separate roots
+      apply Classical.byContradiction; intro hD
+      obtain ⟨C1, C2, hC1, hC2, hne⟩ := two_blocks_at hesn v ((cut_iff hes hesn hconn v).mpr hcut)
+      have root : ∀ C, GMem es C v → rootOf es S v C = C := fun C hC =>
+        rootOf_self hes hconn h1 S v C v hC (fun hn => hD (by have := hn.1; rwa [bent_self hes hconn v C hC] at this))
+      let δ : V → Bool := fun z => decide (rootOf es S v (gblk es v z) = C1)
+      have he : JEquiv es S (v, fun _ => false) (v, δ) := by
+        apply (junction_groups hes hsens hconn h1 v _ _).mpr
+        intro z z' _ _ hr
+        show xor false (decide (rootOf es S v (gblk es v z) = C1)) = xor false (decide (rootOf es S v (gblk es v z') = C1))
+        rw [hr]
+      obtain ⟨t1, ht1, ht1C⟩ := block_token hes hconn v C1 v hC1
+      obtain ⟨t2, ht2, ht2C⟩ := block_token hes hconn v C2 v hC2
+      have := (hrec v v _ _ he).2 t1 t2 ht1 ht2
+      have d1 : δ t1 = true := by show decide (rootOf es S v (gblk es v t1) = C1) = true; rw [ht1C, root C1 hC1]; simp
+      have d2 : δ t2 = false := by
+        show decide (rootOf es S v (gblk es v t2) = C1) = false; rw [ht2C, root C2 hC2]; simp [Ne.symm hne]
+      rw [d1, d2] at this
+      simp at this
+  · rintro ⟨hS, hcov⟩
+    -- every block meets the sensor ends
+    have hmeet : ∀ C, (∃ a, GMem es C a) → ∃ v, DS S v ∧ GMem es C v := by
+      intro C ⟨a, ha⟩
+      rcases block_cut_or_all hes hesn hconn C a ha with ⟨v, hv, hc⟩ | hall
+      · exact ⟨v, hcov v hc, hv⟩
+      · obtain ⟨σ, hσ⟩ : ∃ σ, σ ∈ S := by
+          cases S with
+          | nil => exact absurd rfl hS
+          | cons σ _ => exact ⟨σ, List.mem_cons_self σ _⟩
+        exact ⟨σ.1, ⟨σ, hσ, Or.inl rfl⟩, hall σ.1⟩
+    -- every block other than the fixed block at the vacancy is a non-root
+    have hnr : ∀ x C, (∃ a, GMem es C a) → C ≠ pblk es x x → NonRoot es (DS S) x C := by
+      intro x C ⟨a, ha⟩ hC
+      by_cases hx : GMem es C x
+      · have hb := bent_self hes hconn x C hx
+        refine ⟨?_, by rw [hb]; exact hC⟩
+        rw [hb]
+        exact hcov x ((cut_iff hes hesn hconn x).mp (bdeg_two hes x C _ hx (pblk_mem hes hconn h1 x x) hC))
+      · have hbs := bent_spec hes hconn x C a ha
+        have hbx : bent es x C ≠ x := fun e => hx (e ▸ hbs.1)
+        have hg : gblk es x (bent es x C) ≠ C := fun e => hbs.2.1 ⟨hbx, e⟩
+        have hp : pblk es x (bent es x C) = gblk es x (bent es x C) := by unfold pblk; rw [if_neg hbx]
+        refine ⟨hcov _ ((cut_iff hes hesn hconn _).mp (bdeg_two hes _ C _ hbs.1
+          (gb_tok_mem hes hconn x _ hbx) (Ne.symm hg))), by rw [hp]; exact Ne.symm hg⟩
+    have hroot : ∀ x C, (∃ a, GMem es C a) → rootOf es S x C = pblk es x x := by
+      intro x C hC
+      have s := rootOf_spec hes hconn h1 S x C hC
+      apply Classical.byContradiction; intro hne
+      exact s.2.1 (hnr x _ s.2.2 hne)
+    intro x x' β₁ β₂ he
+    have hxx : x = x' := Classical.byContradiction fun h => junction_position hconn h3 x x' h β₁ β₂ he
+    subst hxx
+    refine ⟨rfl, fun z z' hz hz' => ?_⟩
+    have hg := (junction_groups hes hsens hconn h1 x β₁ β₂).mp he
+    have seen : ∀ u, u ≠ x → Seen es S x u := fun u hu =>
+      ⟨hu, hmeet _ ⟨u, gb_tok_mem hes hconn x u hu⟩⟩
+    exact hg z z' (seen z hz) (seen z' hz')
+      ((hroot x _ ⟨z, gb_tok_mem hes hconn x z hz⟩).trans (hroot x _ ⟨z', gb_tok_mem hes hconn x z' hz'⟩).symm)
 end JunctionCount
 end ObeliskChain
 
@@ -5615,6 +5749,11 @@ end ObeliskChain
 #print axioms ObeliskChain.two_blocks_of_cut
 #print axioms ObeliskChain.cut_iff
 #print axioms ObeliskChain.rS_cut
+#print axioms ObeliskChain.bdeg_two
+#print axioms ObeliskChain.two_blocks_at
+#print axioms ObeliskChain.block_leaves
+#print axioms ObeliskChain.block_cut_or_all
+#print axioms ObeliskChain.minimum_placement
 #print axioms ObeliskChain.Comparison.compose_gates
 #print axioms ObeliskChain.Comparison.gates_commute_iff
 #print axioms ObeliskChain.Comparison.witness_exists

@@ -82,11 +82,14 @@ anc_unique :: ObeliskChain.Anc es D x C R1 ;; ObeliskChain.Anc es D x C R2 ;; ¬
 anchor_move_threshold :: ∀ (x z : List α), z.length = x.length → ObeliskChain.hd x z ≤ t → dec z = anchor x ;; y.length = x.length ;; anchor x ≠ anchor y
 and_xs :: 
 arrival_least_is_1_2 :: 
+bdeg_two :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ObeliskChain.GMem es C v ;; ObeliskChain.GMem es C' v ;; C ≠ C'
 bent_self :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ObeliskChain.GMem es B x
 bent_spec :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ObeliskChain.GMem es B v0
 bent_uniq :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ObeliskChain.GMem es B v ;; ¬(v ≠ x ∧ ObeliskChain.gblk es x v = B)
 blk_swap :: ObeliskChain.JAdj es x y
+block_cut_or_all :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ObeliskChain.GMem es C a
 block_entrance :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ObeliskChain.GMem es B v0
+block_leaves :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ObeliskChain.JWalk es a l ;; ObeliskChain.GMem es C a ;; ∃ y, y ∈ l ∧ ¬ObeliskChain.GMem es C y
 block_token :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ObeliskChain.GMem es C v
 bounded_futures :: ∀ (s : S), s ∈ l ;; ObeliskChain.Eqk δ out (l.length - 1) s t
 bounded_futures_words :: ∀ (s : S), s ∈ l ;; ∀ (w : List A), w.length ≤ l.length - 1 → out (ObeliskChain.runW δ s w) = out (ObeliskChain.runW δ t w)
@@ -259,6 +262,7 @@ mem_catMap ::
 mem_closed :: v ∈ a :: (M ++ [a])
 mem_srcList :: 
 merge_core :: ObeliskChain.CycW es a (b :: X1) ;; (R1 ++ u :: v :: R2).Nodup ;; ObeliskChain.Chn es (R1 ++ u :: v :: R2) ;; ∃ w, w ∈ R1 ++ [u] ∧ w ∈ b :: (X1 ++ [a]) ;; ∃ w, w ∈ v :: R2 ∧ w ∈ b :: (X1 ++ [a])
+minimum_placement :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (σ : V × V), σ ∈ S → ObeliskChain.JAdj es σ.fst σ.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a b : V), ∃ z, z ≠ a ∧ z ≠ b
 no_finite_machine_forever :: lX.Nodup ;; ∀ (x : X), x ∈ lX ;; a ∈ lA ;; x1 ≠ x2 ;; f a x1 = f a x2 ;; ∀ (q : Q), q ∈ lQ ;; ∀ (b : A) (q q' : Q), π b q = π b q' → q = q' ;; ∀ (x : X), ρ (prep x) = x
 no_square_on_two :: x ≠ y ;; o x = o y
 nodup_app :: 
@@ -362,6 +366,7 @@ transfer_theorem :: ∀ (a b : V), adj a b → adj b a ;; ∀ (v : V), Nonempty 
 transfer_witness :: l.Nodup ;; u ∈ l ;; v ∈ l
 transport_dichotomy_raw :: ∀ (a b : U), D a b = D b a ;; ∀ (a : U), D a a = false ;; l.Nodup ;; ∀ (x : U), x ∈ l ;; ∀ (a x y : ObeliskChain.PV l D),   x ≠ (ObeliskChain.profileComparison l D hs h0).zero →     y ≠ (ObeliskChain.profileComparison l D hs h0).zero →       g x = g y →         g ((ObeliskChain.profileComparison l D hs h0).T a x) = g ((ObeliskChain.profileComparison l D hs h0).T a y)
 transport_difference :: 
+two_blocks_at :: es.Nodup ;; 2 ≤ ObeliskChain.bdeg es v
 two_blocks_of_cut :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ObeliskChain.CutV es v
 two_cliques :: D A B = true ;; ∀ (x : U), D x x = false
 two_le_bsize :: ∀ (v : V), v ∈ lV ;; ObeliskChain.GMem es C v
