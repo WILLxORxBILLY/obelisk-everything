@@ -10,7 +10,7 @@ Agent-written, Dec 23–25, 2026. This folder walks through every dimension of t
 | `STATUS.tsv` | Every step: the claim, its check files, the kind of check (all sizes, finite, or one object), and whether `.obl` states it. |
 | `NEXT.md` | The open work, best first. |
 | `FRAMEWORK.md` | The full walkthrough: 22 dimensions with sources and exact quotes, the chain sections (Dec 24–25, newest, superseding older per-dimension notes), what I could not check, and the contradictions C1–C17. |
-| `chain-obl/` | The chain written as `.obl` judgments: 13,932 judgments, all satisfied by `obelisk-lang`. Its README maps each step to "in the language", "partly" or "outside". |
+| `chain-obl/` | The chain written as `.obl` judgments: 13,967 judgments, all satisfied by `obelisk-lang`. Its README maps each step to "in the language", "partly" or "outside". |
 | `checks/` | Every Lean check with its log, the earlier `.obl` checks (`checks/obl/`), the bridge to the language's own Lean dictionary (`OblBridge.lean`, `build_obl_bridge.sh`), and the bridge to the existing Obelisk core (`ExistingBridge.lean`, `build_v6core.sh`). |
 | `tools/` | `setup.sh` (one-time toolchain setup outside the repo), `run_all.sh` (reruns every check), `quote_check.py`, and the stand-in `obelisk-core` crate. |
 

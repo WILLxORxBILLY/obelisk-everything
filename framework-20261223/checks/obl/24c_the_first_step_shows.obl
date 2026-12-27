@@ -1,0 +1,7 @@
+# Step 57. Before the first step: one x and one y. "x and y disagree here" is then true of everything present.
+# In 24a and 24b, after the first step, it is not. So the first step can be told by a question; later ones can not.
+model TheFirstStepShows { case 2 }
+read one = [1, 1]
+read vs_x = [0, 1]
+read vs_y = [1, 0]
+prove force(one, 1, other(vs_x, vs_y), 1)
