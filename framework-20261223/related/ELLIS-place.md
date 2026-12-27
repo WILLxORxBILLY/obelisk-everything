@@ -1,3 +1,5 @@
+**Grounded (Dec 27):** `related/ELLIS-grounded.md` restates this report in the register's own words and removes the premises it had brought in; where they differ, that page is right.
+
 **Note (Dec 26, framework session):** this report uses the Pusey session's earlier words (witness, held fact) and refers to the earlier wording of step 68; those steps were reworded on Dec 26 (`related/GROUNDING.md`).
 
 **Saved by the framework session, Dec 26. Notes before reading:**
