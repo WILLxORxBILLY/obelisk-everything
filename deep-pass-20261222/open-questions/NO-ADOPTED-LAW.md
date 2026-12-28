@@ -10,7 +10,8 @@ Nothing below is adopted. What is fixed is the register (`sources/spec`, F1 to F
 - .obl word 14: "Jacobi-unique positive production $F(x,y) = B(x,y)\cdot(x \oplus y)$ (`128 → 56 → 1`)". The collection's theorem catalog gives the larger count: "Of 128 comparison-equivariant binary rules on 256 profiles, 56 produce a new nonzero output". The Blueprint README (l.165) says: "The extra cyclic cancellation condition selects positive-only production."
 - Independent check: there are 16 rules that output 0, x, y or x + y depending on whether x and y compare positively. Of these, 4 are symmetric (F2: "Otherness is reciprocal"), all 4 are alternating, 2 satisfy Jacobi, and 1 is not zero: produce. Tested on every comparison table of 2 to 4 items.
 - So a silent pair produces nothing. .obl word 08 calls an outcome "`0` silent, `1` active". Invariant 2 says a state exists only if "an active differential calculation ... runs across **at least two distinct boundary ends**", and a "zero differential ... evaluates deterministically to `Err(NoIdleState)`".
-- Before Dec 28 this was called decision 1. It is forced.
+- Something is performed at all. The first invariant in .obl's README is "There Is Only State", and invariant 2 says a state exists only while an active comparison runs. F2 says a distinction exists ("At least one distinction exists"). Under "There Is Only State" that distinction exists as a state, so an active comparison is running.
+- Before Dec 28 this was called decision 1 (F2 read as witnessed). It is forced.
 
 **The turn adds nothing new.** A turn T_a(x) = x + B(a,x)a (F18, .obl word 12) that is kept as a new derivation (F13) makes the same item as produce(a, x) when a and x compare positively. When they are silent it gives x back: a zero differential, which is idle. So there is one act form, not two. Checked on every table of 2 to 4 items.
 
