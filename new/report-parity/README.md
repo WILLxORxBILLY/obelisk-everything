@@ -52,3 +52,5 @@ python3 -u verify.py /path/to/mathlib4
 [emit.rs](emit.rs) calls the archived compiler API. The only postprocessing is removal of the unused `import StandardComplexity` following [check.py](../../obl-20261223/obl/check.py). The general proofs and checked certificates use warnings as errors. The archive's dictionary dependencies permit warnings. Printed axiom reports for the new mathematical results use only `propext`, `Classical.choice` and `Quot.sound`. No `sorryAx` occurs there. The finite cases do not establish compiler correctness. No negative `encode` certificate is relied on. The [first session's exception](https://github.com/WILLxORxBILLY/obelisk-everything/blob/a633699f71fa0ee615bd8b0d62ae6daad56552aa/new/first-principles/README.md) concerns that distinct export path.
 
 The Walsh transform is ordinary finite mathematics. This is a new formalization for this study, without a historical priority claim or a change to the Obelisk register.
+
+See also the [five-study replay and exact limitations](FIRST-SESSION.md).

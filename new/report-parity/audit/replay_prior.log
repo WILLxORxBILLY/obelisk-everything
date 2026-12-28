@@ -1,0 +1,17 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Python 3.12.14 | obelisk-lang SHA256 b22ccb27b1bec7737ba31a36884b184b3ae9c62c18ac21b091aa79e704750606
+Lean flags -j1 -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000
+a633699f71fa0ee615bd8b0d62ae6daad56552aa | 310 manifest matches | SHA256 d7a0855f8bb2fc6f680d37138b48aeb32b54758a501f222866f27d0cbc543aef
+Five archive digests and package input lists match. Reused 20 prebuilt modules with matching source hashes.
+Dictionary matches. Five original example payloads match after excluding archived lean_kernel metadata.
+first-principles PASS | 20 package inputs | OnePair 18, ZeroBudget 1 | 19 judgments and controls | 1 certificates (24 reports) | 1 companion modules (3 reports)
+execution-selection PASS | 48 package inputs | AfterWitness 27, FirstIndex 8, WhichTurns 20 | 55 judgments and controls | 3 certificates (65 reports) | 6 companion modules (29 reports)
+preservation PASS | 46 package inputs | MoreRoom 17, Original 20, Survival 22, Transfer 26 | 85 judgments and controls | 4 certificates (101 reports) | 4 companion modules (31 reports)
+two-ends PASS | 45 package inputs | Contact 10, Continuing 24, Incidence 25, Junction 25, Paired 13, PortRead 12, Roles 17 | 126 judgments and controls | 7 certificates (126 reports) | 4 companion modules (50 reports)
+shared-boundary PASS | 47 package inputs | OnePort 26, Scores 7, Star 30, Stuck 8, Window 29 | 100 judgments and controls | 5 certificates (130 reports) | 11 companion modules (91 reports)
+21 exact receipts. 385 passing judgments. 385 single reversals refused at exactly the changed index.
+21 exact raw exports. Raw certify exited 2 on missing StandardComplexity. Removed just that unused import.
+ZeroBudget export rejected as expected by Lean (exit 1). It claims one gate impossible. Handwritten ZeroBudget.lean accepted.
+20 certificates and 26 companion modules passed Lean with exact log matches (446+204=650 axiom reports).
+Counts include repeated and inherited declarations, including 5 Boundary and Rigidity reports.
+Accepted reports use only propext, Classical.choice, Quot.sound or no axioms. PASS

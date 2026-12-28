@@ -27,3 +27,7 @@ Base [5d1b7f059cfdf9a834c082bda4a2f759b63b3e6d](https://github.com/WILLxORxBILLY
 * Charming and Turok advanced in their separate search and code studies. Great Clarke and Vibrant McCarthy were unchanged.
 
 Checked added lines of changed Lean, Markdown and native files at the first snapshot for terms including `Walsh`, `binEntropy`, `ReportParity`, `oddProb`, critical cover, parity bias and saturation of reports. No direct duplicate surfaced there. The search does not establish priority across the archive or literature.
+
+## First-session verification
+
+[Study-by-study audit of a633699](FIRST-SESSION.md) · [Independent replay log](audit/replay_prior.log)
