@@ -23,7 +23,8 @@ meaning it made is at least as common as the product of two others, and more, si
 The idea of 5: call the most common meanings at the start the top ones. The law `keepTop` never begins with a top meaning and ends with one that
 is not, and it never lets another meaning catch up. It knows the top ones by their counts alone, for ever (`top_iff`). Any other act is only put
 off, because the top ones can be raised past any number while the rest waits (`raise_all`).
-Not settled here: a start with one thing of each meaning it has, that is not closed. -/
+6. `star_withholds`: from one x and one of each of two or more y's, silent to each other, a fair law withholds [x, y] for ever and goes on.
+Not settled here: other starts with one thing of each meaning they have, that are not closed. `TwoPairsStarts.py` settles them on two pairs. -/
 namespace BalancedStart
 set_option linter.unusedSectionVars false
 variable {M : Type*} [AddCommGroup M] [DecidableEq M] [Fintype M]
@@ -752,6 +753,468 @@ theorem withholds_iff {k : ℕ} (H : High F s k) (one : ∃ m, s m = k)
       · exact acts_of (act_at_start b1 a1 (by rw [F.symm]; exact ab) (allow0 F H.le (fun _ => ta) (Or.inl (by rw [add_comm, e1]; exact ht))))
       · exact acts_of (act_at_start a1 b1 ab (allow0 F H.le (fun h => absurd h ta) (Or.inl (by rw [e1]; exact ht))))
     · exact acts_of (act_at_start a1 (by omega) at' (allow0 F H.le (fun _ => ht) (Or.inr (by omega))))
+
+/-! ## One thing of each meaning: x, and two or more others of x that are silent to each other -/
+/-- the start has one x, and one of each y in Y; x is other to every y, and the y's are silent to each other; there are two y's or more -/
+structure Star (F : Frame M) (s : M → ℕ) (x : M) (Y : Finset M) : Prop where
+  two : 2 ≤ Y.card
+  xy : ∀ y ∈ Y, F.B x y = 1
+  yy : ∀ y ∈ Y, ∀ y' ∈ Y, F.B y y' = 0
+  hs : ∀ m, s m = if m = x ∨ m ∈ Y then 1 else 0
+section star
+variable {x : M} {Y : Finset M} {R : Finset (Item M)}
+/-- like a y: a sum of y's that is other to x -/
+def YL (F : Frame M) (x : M) (Y : Finset M) (m : M) : Prop := m ∈ AddSubgroup.closure (Y : Set M) ∧ F.B x m = 1
+/-- like x: x and a sum of y's -/
+def XL (x : M) (Y : Finset M) (m : M) : Prop := m + x ∈ AddSubgroup.closure (Y : Set M)
+theorem B_zero (a : M) : F.B a 0 = 0 := by
+  have := F.add a 0 0; rw [add_zero] at this; have g : ∀ x : ZMod 2, x = x + x → x = 0 := by decide
+  exact g _ this
+theorem B_neg (a m : M) : F.B a (-m) = F.B a m := by rw [neg_eq_of_add_eq_zero_left (F.two m)]
+theorem Star.flat (H : Star F s x Y) {v w : M} (hv : v ∈ AddSubgroup.closure (Y : Set M)) (hw : w ∈ AddSubgroup.closure (Y : Set M)) : F.B v w = 0 := by
+  have one : ∀ y ∈ Y, ∀ w ∈ AddSubgroup.closure (Y : Set M), F.B y w = 0 := by
+    intro y hy w hw
+    induction hw using AddSubgroup.closure_induction with
+    | mem w h => exact H.yy y hy w h
+    | one => exact B_zero y
+    | mul a b _ _ ha hb => rw [F.add, ha, hb, add_zero]
+    | inv a _ ha => rw [B_neg, ha]
+  induction hv using AddSubgroup.closure_induction with
+  | mem v h => exact one v h w hw
+  | one => rw [F.symm]; exact B_zero w
+  | mul a b _ _ ha hb => rw [F.add', ha, hb, add_zero]
+  | inv a _ ha => rw [F.symm, B_neg, F.symm, ha]
+theorem back (F : Frame M) (m x : M) : m + x + x = m := by rw [add_assoc, F.two, add_zero]
+theorem Star.xy' (H : Star F s x Y) {p q : M} (hp : XL x Y p) (hq : YL F x Y q) : F.B p q = 1 := by
+  have := H.flat hp hq.1; rw [F.add', hq.2] at this
+  have g : ∀ z : ZMod 2, z + 1 = 0 → z = 1 := by decide
+  exact g _ this
+theorem Star.apart (H : Star F s x Y) {p : M} (hp : XL x Y p) (hq : YL F x Y p) : False := by
+  have := H.xy' hp hq; rw [F.self] at this; exact absurd this (by decide)
+theorem Star.to_x {p q : M} (hp : XL x Y p) (hq : YL F x Y q) : XL x Y (q + p) := by
+  have : q + p + x = q + (p + x) := by abel
+  unfold XL; rw [this]; exact AddSubgroup.add_mem _ hq.1 hp
+theorem Star.to_y (H : Star F s x Y) {p q : M} (hp : XL x Y p) (hq : XL x Y q) (h : F.B p q = 1) : YL F x Y (p + q) := by
+  have e : p + q = (p + x) + (q + x) := by
+    have : p + x + (q + x) = p + q + (x + x) := by abel
+    rw [this, F.two, add_zero]
+  refine ⟨by rw [e]; exact AddSubgroup.add_mem _ hp hq, ?_⟩
+  have f := H.flat hp hq
+  rw [F.add, F.add', F.add', F.self, h, F.symm p x] at f; rw [F.add]
+  have g : ∀ a b : ZMod 2, 1 + b + (a + 0) = 0 → a + b = 1 := by decide
+  exact g _ _ f
+theorem Star.x_x (_ : Star F s x Y) : XL x Y x := by unfold XL; rw [F.two]; exact AddSubgroup.zero_mem _
+theorem Star.y_y (H : Star F s x Y) {y : M} (h : y ∈ Y) : YL F x Y y := ⟨AddSubgroup.subset_closure h, H.xy y h⟩
+theorem Star.sx (H : Star F s x Y) : s x = 1 := by rw [H.hs, if_pos (Or.inl rfl)]
+theorem Star.sy (H : Star F s x Y) {y : M} (h : y ∈ Y) : s y = 1 := by rw [H.hs, if_pos (Or.inr h)]
+theorem Star.start_kind (H : Star F s x Y) {m : M} (h : 1 ≤ s m) : m = x ∨ m ∈ Y := by
+  by_contra no; rw [H.hs, if_neg no] at h; omega
+/-- everything made is like x or like a y -/
+theorem Star.kinds (H : Star F s x Y) (r : Reach F s L R) : ∀ i ∈ R, XL x Y (mean i) ∨ YL F x Y (mean i) := by
+  induction r with
+  | start =>
+    intro i h; obtain ⟨m, j, h, rfl⟩ := mem_S.1 h
+    rcases H.start_kind (m := m) (by omega) with rfl | h
+    · exact Or.inl H.x_x
+    · exact Or.inr (H.y_y h)
+  | @act R m n p _ a hp ih =>
+    intro i h; rcases Finset.mem_insert.1 h with rfl | h
+    · have q := mem_und.1 hp
+      have b : F.B (mean p.1) (mean p.2) = 1 := by rw [q.1.1.2, q.1.2.2]; exact a.1
+      show XL x Y (mean p.1 + mean p.2) ∨ YL F x Y (mean p.1 + mean p.2)
+      rcases ih _ q.1.1.1 with h1 | h1 <;> rcases ih _ q.1.2.1 with h2 | h2
+      · exact Or.inr (H.to_y h1 h2 b)
+      · exact Or.inl (by rw [add_comm]; exact Star.to_x h1 h2)
+      · exact Or.inl (Star.to_x h2 h1)
+      · exact absurd (H.flat h1.1 h2.1) (by rw [b]; decide)
+    · exact ih i h
+
+/-- how many present meanings are other to m -/
+def deg (F : Frame M) (c : M → ℕ) (m : M) : ℕ := (Finset.univ.filter fun n => 1 ≤ c n ∧ F.B m n = 1).card
+def Most (c : M → ℕ) (t : M) : Prop := ∀ m, c m ≤ c t
+def Low (c : M → ℕ) : Prop := ∀ m, c m ≤ 1
+def Line (F : Frame M) (c : M → ℕ) : Prop := ∃ p q, 1 ≤ c p ∧ 1 ≤ c q ∧ F.B p q = 1 ∧ 1 ≤ c (p + q)
+/-- the law. While nothing is there twice: begin with the meaning that has fewer others; then compare two with as many others, if their sum is
+there. After that the most common meanings are like y: never begin with one that is other to them and end with one that is not, and never let a
+meaning that is other to them catch up. -/
+def starLaw (F : Frame M) : (M → ℕ) → M → M → Prop := fun c u v =>
+  (Low c ∧ ((c (u + v) = 0 ∧ ¬ Line F c ∧ deg F c u < deg F c v) ∨ (1 ≤ c (u + v) ∧ deg F c u = deg F c v))) ∨
+  (¬ Low c ∧ ∀ t, Most c t → ¬ (F.B u t = 1 ∧ F.B v t = 0) ∧ (F.B (u + v) t = 0 ∨ c (u + v) + 1 < c t))
+theorem deg_turn (c : M → ℕ) (a m : M) : deg F (fun m => c (turn F a m)) (turn F a m) = deg F c m := by
+  unfold deg
+  refine Finset.card_nbij' (turn F a) (turn F a) ?_ ?_ ?_ ?_
+  · intro n hn; have := (Finset.mem_filter.1 hn).2; refine Finset.mem_filter.2 ⟨Finset.mem_univ _, this.1, ?_⟩
+    have h := turn_B F a m (turn F a n); rw [turn_turn] at h; rw [← h]; exact this.2
+  · intro n hn; have := (Finset.mem_filter.1 hn).2; exact Finset.mem_filter.2 ⟨Finset.mem_univ _, by show 1 ≤ c (turn F a (turn F a n)); rw [turn_turn]; exact this.1, by rw [turn_B]; exact this.2⟩
+  · intro n _; exact turn_turn F a n
+  · intro n _; exact turn_turn F a n
+theorem fair_starLaw : Fair F (starLaw F) := by
+  intro a c u v h
+  have low : Low (fun m => c (turn F a m)) ↔ Low c := ⟨fun h m => by have := h (turn F a m); simpa only [turn_turn] using this, fun h m => h _⟩
+  have line : Line F (fun m => c (turn F a m)) → Line F c := by
+    rintro ⟨p, q, h1, h2, h3, h4⟩; exact ⟨turn F a p, turn F a q, h1, h2, by rw [turn_B]; exact h3, by rw [← turn_add]; exact h4⟩
+  unfold starLaw; rw [low, deg_turn, deg_turn, ← turn_add]; simp only [turn_turn]
+  rcases h with ⟨l, h⟩ | ⟨l, h⟩
+  · exact Or.inl ⟨l, h.imp (fun g => ⟨g.1, fun k => g.2.1 (line k), g.2.2⟩) id⟩
+  · refine Or.inr ⟨l, fun t ht => ?_⟩
+    have ht' : Most c (turn F a t) := fun m => by have := ht (turn F a m); simpa only [turn_turn] using this
+    have := h _ ht'
+    have e : ∀ u, F.B (turn F a u) t = F.B u (turn F a t) := fun u => by have := turn_B F a u (turn F a t); rwa [turn_turn] at this
+    rw [e, e, e]; exact this
+
+/-! ### The two first acts -/
+theorem Star.new (H : Star F s x Y) {y : M} (hy : y ∈ Y) : s (y + x) = 0 := by
+  have h : XL x Y (y + x) := Star.to_x H.x_x (H.y_y hy)
+  rw [H.hs, if_neg]; rintro (e | e)
+  · have : y = 0 := by have e' : y + x + x = x + x := by rw [e]
+                       rwa [back F, F.two] at e'
+    have b := H.xy y hy; rw [this, B_zero] at b; exact absurd b (by decide)
+  · exact H.apart h (H.y_y e)
+theorem Star.deg_y (H : Star F s x Y) {y : M} (hy : y ∈ Y) : deg F s y = 1 := by
+  have : (Finset.univ.filter fun n => 1 ≤ s n ∧ F.B y n = 1) = {x} := by
+    ext n; rw [Finset.mem_filter, Finset.mem_singleton]; constructor
+    · rintro ⟨_, h1, h2⟩; rcases H.start_kind h1 with h | h
+      · exact h
+      · rw [H.yy y hy n h] at h2; exact absurd h2 (by decide)
+    · rintro rfl; exact ⟨Finset.mem_univ _, by rw [H.sx], by rw [F.symm]; exact H.xy y hy⟩
+  unfold deg; rw [this, Finset.card_singleton]
+theorem Star.deg_x (H : Star F s x Y) : 2 ≤ deg F s x := by
+  refine le_trans H.two (Finset.card_le_card fun y hy => Finset.mem_filter.2 ⟨Finset.mem_univ _, by rw [H.sy hy], H.xy y hy⟩)
+theorem Star.low (H : Star F s x Y) : Low s := fun m => by rw [H.hs]; split_ifs <;> omega
+theorem Star.no_line (H : Star F s x Y) : ¬ Line F s := by
+  rintro ⟨p, q, h1, h2, h3, h4⟩
+  rcases H.start_kind h1 with rfl | h1 <;> rcases H.start_kind h2 with rfl | h2
+  · rw [F.self] at h3; exact absurd h3 (by decide)
+  · rw [add_comm, H.new h2] at h4; omega
+  · rw [H.new h1] at h4; omega
+  · rw [H.yy p h1 q h2] at h3; exact absurd h3 (by decide)
+/-- the counts after the first act -/
+def after (s : M → ℕ) (w : M) : M → ℕ := fun m => s m + if m = w then 1 else 0
+theorem Star.after_kind (H : Star F s x Y) {y m : M} (h : 1 ≤ after s (y + x) m) : (m = x ∨ m = y + x) ∨ m ∈ Y := by
+  unfold after at h; by_cases e : m = y + x
+  · exact Or.inl (Or.inr e)
+  · rw [if_neg e] at h; rcases H.start_kind (m := m) (by omega) with h | h
+    · exact Or.inl (Or.inl h)
+    · exact Or.inr h
+theorem Star.after_low (H : Star F s x Y) {y : M} (hy : y ∈ Y) : Low (after s (y + x)) := fun m => by
+  unfold after; split_ifs with e
+  · rw [e, H.new hy]
+  · exact H.low m
+theorem Star.xw (H : Star F s x Y) {y : M} (hy : y ∈ Y) : F.B x (y + x) = 1 := by rw [F.add, F.self, add_zero]; exact H.xy y hy
+theorem Star.wy (H : Star F s x Y) {y y' : M} (hy : y ∈ Y) (hy' : y' ∈ Y) : F.B (y + x) y' = 1 := H.xy' (Star.to_x H.x_x (H.y_y hy)) (H.y_y hy')
+theorem Star.after_deg (H : Star F s x Y) {y : M} (hy : y ∈ Y) :
+    deg F (after s (y + x)) x = Y.card + 1 ∧ deg F (after s (y + x)) (y + x) = Y.card + 1 ∧ ∀ y' ∈ Y, deg F (after s (y + x)) y' = 2 := by
+  have ax : 1 ≤ after s (y + x) x := by unfold after; rw [H.sx]; omega
+  have aw : 1 ≤ after s (y + x) (y + x) := by unfold after; rw [if_pos rfl]; omega
+  have ay : ∀ y' ∈ Y, 1 ≤ after s (y + x) y' := fun y' h => by unfold after; rw [H.sy h]; omega
+  have nw : y + x ∉ Y := fun h => H.apart (Star.to_x H.x_x (H.y_y hy)) (H.y_y h)
+  have nx : x ∉ Y := fun h => H.apart H.x_x (H.y_y h)
+  have ne : x ≠ y + x := fun e => by have := H.new hy; rw [← e, H.sx] at this; omega
+  refine ⟨?_, ?_, ?_⟩
+  · have : (Finset.univ.filter fun n => 1 ≤ after s (y + x) n ∧ F.B x n = 1) = insert (y + x) Y := by
+      ext n; rw [Finset.mem_filter, Finset.mem_insert]; constructor
+      · rintro ⟨_, h1, h2⟩; rcases H.after_kind h1 with (rfl | h) | h
+        · rw [F.self] at h2; exact absurd h2 (by decide)
+        · exact Or.inl h
+        · exact Or.inr h
+      · rintro (rfl | h)
+        · exact ⟨Finset.mem_univ _, aw, H.xw hy⟩
+        · exact ⟨Finset.mem_univ _, ay n h, H.xy n h⟩
+    unfold deg; rw [this, Finset.card_insert_of_not_mem nw]
+  · have : (Finset.univ.filter fun n => 1 ≤ after s (y + x) n ∧ F.B (y + x) n = 1) = insert x Y := by
+      ext n; rw [Finset.mem_filter, Finset.mem_insert]; constructor
+      · rintro ⟨_, h1, h2⟩; rcases H.after_kind h1 with (h | rfl) | h
+        · exact Or.inl h
+        · rw [F.self] at h2; exact absurd h2 (by decide)
+        · exact Or.inr h
+      · rintro (rfl | h)
+        · exact ⟨Finset.mem_univ _, ax, by rw [F.symm]; exact H.xw hy⟩
+        · exact ⟨Finset.mem_univ _, ay n h, H.wy hy h⟩
+    unfold deg; rw [this, Finset.card_insert_of_not_mem nx]
+  · intro y' hy'
+    have : (Finset.univ.filter fun n => 1 ≤ after s (y + x) n ∧ F.B y' n = 1) = {x, y + x} := by
+      ext n; rw [Finset.mem_filter, Finset.mem_insert, Finset.mem_singleton]; constructor
+      · rintro ⟨_, h1, h2⟩; rcases H.after_kind h1 with h | h
+        · exact h
+        · rw [H.yy y' hy' n h] at h2; exact absurd h2 (by decide)
+      · rintro (rfl | rfl)
+        · exact ⟨Finset.mem_univ _, ax, by rw [F.symm]; exact H.xy y' hy'⟩
+        · exact ⟨Finset.mem_univ _, aw, by rw [F.symm]; exact H.wy hy hy'⟩
+    unfold deg; rw [this, Finset.card_pair ne]
+/-- after two acts: some meaning like y is there twice or more, and it is ahead of every meaning like x -/
+def Ahead (F : Frame M) (x : M) (Y : Finset M) (R : Finset (Item M)) : Prop := ∃ t, YL F x Y t ∧ 2 ≤ cnt R t ∧ ∀ m, XL x Y m → cnt R m < cnt R t
+theorem Ahead.most (H : Star F s x Y) (r : Reach F s L R) (h : Ahead F x Y R) {t : M} (ht : Most (cnt R) t) :
+    YL F x Y t ∧ 2 ≤ cnt R t ∧ ∀ m, XL x Y m → cnt R m < cnt R t := by
+  obtain ⟨t0, _, h2, h3⟩ := h
+  have := ht t0
+  obtain ⟨i, hi, e⟩ := pick (R := R) (m := t) (by omega)
+  refine ⟨?_, by omega, fun m hm => by have := h3 m hm; omega⟩
+  rcases H.kinds r i hi with k | k
+  · rw [e] at k; have := h3 t k; omega
+  · rw [e] at k; exact k
+theorem Ahead.not_low (h : Ahead F x Y R) : ¬ Low (cnt R) := by obtain ⟨t, _, h2, _⟩ := h; intro l; have := l t; omega
+theorem most_exists (c : M → ℕ) : ∃ t, Most c t := by
+  obtain ⟨t, _, h⟩ := Finset.exists_max_image Finset.univ c ⟨0, Finset.mem_univ _⟩; exact ⟨t, fun m => h m (Finset.mem_univ _)⟩
+variable (F s x Y) in
+/-- the record after the first act -/
+def One (R : Finset (Item M)) : Prop := ∃ y ∈ Y, Reach F s (starLaw F) R ∧ cnt R = after s (y + x)
+theorem Star.x_first_no (H : Star F s x Y) (r : Reach F s (starLaw F) R) (ph : R = S s ∨ One F s x Y R ∨ Ahead F x Y R) {m n : M} {p : Item M × Item M}
+    (a : Allows F (starLaw F) R m n) (hp : p ∈ und R m n) (hm : XL x Y m) (hn : YL F x Y n) : False := by
+  have q := mem_und.1 hp
+  have pm : 1 ≤ cnt R m := by have := cnt_pos q.1.1.1; rwa [q.1.1.2] at this
+  have pn : 1 ≤ cnt R n := by have := cnt_pos q.1.2.1; rwa [q.1.2.2] at this
+  rcases ph with rfl | ⟨y, hy, _, e⟩ | g
+  · have e : cnt (S s) = s := funext cnt_S
+    have al := a.2; rw [e] at al pm pn
+    have mx : m = x := (H.start_kind pm).resolve_right fun h => H.apart hm (H.y_y h)
+    have ny : n ∈ Y := (H.start_kind pn).resolve_left fun h => H.apart (h ▸ H.x_x) hn
+    subst mx
+    rcases al with ⟨_, ⟨_, _, h⟩ | ⟨h, _⟩⟩ | ⟨h, _⟩
+    · have := H.deg_x; rw [H.deg_y ny] at h; omega
+    · rw [add_comm, H.new ny] at h; omega
+    · exact h H.low
+  · have al := a.2; rw [e] at al pm pn
+    have ny : n ∈ Y := (H.after_kind pn).resolve_left (by
+      rintro (h | h)
+      · exact H.apart (h ▸ H.x_x) hn
+      · exact H.apart (h ▸ Star.to_x H.x_x (H.y_y hy)) hn)
+    have dm : deg F (after s (y + x)) m = Y.card + 1 := by
+      rcases H.after_kind pm with (h | h) | h
+      · rw [h]; exact (H.after_deg hy).1
+      · rw [h]; exact (H.after_deg hy).2.1
+      · exact absurd (H.y_y h) fun h => H.apart hm h
+    have dn := (H.after_deg hy).2.2 n ny
+    have two := H.two
+    rcases al with ⟨_, ⟨_, h, _⟩ | ⟨_, h⟩⟩ | ⟨h, _⟩
+    · refine h ⟨y, x, ?_, ?_, by rw [F.symm]; exact H.xy y hy, ?_⟩
+      · unfold after; rw [H.sy hy]; omega
+      · unfold after; rw [H.sx]; omega
+      · unfold after; rw [if_pos rfl]; omega
+    · rw [dm, dn] at h; omega
+    · exact h (H.after_low hy)
+  · obtain ⟨t, ht⟩ := most_exists (cnt R)
+    have k := g.most H r ht
+    rcases a.2 with ⟨h, _⟩ | ⟨_, h⟩
+    · exact g.not_low h
+    · exact (h t ht).1 ⟨H.xy' hm k.1, H.flat hn.1 k.1.1⟩
+theorem Star.phase (H : Star F s x Y) (r : Reach F s (starLaw F) R) : R = S s ∨ One F s x Y R ∨ Ahead F x Y R := by
+  induction r with
+  | start => exact Or.inl rfl
+  | @act R m n p r a hp ih =>
+    have q := mem_und.1 hp
+    have pm : 1 ≤ cnt R m := by have := cnt_pos q.1.1.1; rwa [q.1.1.2] at this
+    have pn : 1 ≤ cnt R n := by have := cnt_pos q.1.2.1; rwa [q.1.2.2] at this
+    have km : XL x Y m ∨ YL F x Y m := by have := H.kinds r _ q.1.1.1; rwa [q.1.1.2] at this
+    have kn : XL x Y n ∨ YL F x Y n := by have := H.kinds r _ q.1.2.1; rwa [q.1.2.2] at this
+    have no := H.x_first_no r ih a hp
+    have r' := Reach.act r a hp
+    have ci := cnt_insert hp
+    rcases ih with rfl | ⟨y, hy, _, e⟩ | g
+    · have e : cnt (S s) = s := funext cnt_S
+      have b := a.1; rw [e] at pm pn ci
+      -- the first act is some y with x
+      have : m ∈ Y ∧ n = x := by
+        rcases H.start_kind pm with h1 | h1 <;> rcases H.start_kind pn with h2 | h2
+        · rw [h1, h2, F.self] at b; exact absurd b (by decide)
+        · exact (no (h1 ▸ H.x_x) (H.y_y h2)).elim
+        · exact ⟨h1, h2⟩
+        · rw [H.yy m h1 n h2] at b; exact absurd b (by decide)
+      obtain ⟨hm, rfl⟩ := this
+      exact Or.inr (Or.inl ⟨m, hm, r', funext ci⟩)
+    · right; right
+      have b := a.1; have al := a.2; rw [e] at pm pn al ci
+      have two := H.two; have d := H.after_deg hy
+      have eq : 1 ≤ after s (y + x) (m + n) ∧ deg F (after s (y + x)) m = deg F (after s (y + x)) n := by
+        rcases al with ⟨_, ⟨_, h, _⟩ | h⟩ | ⟨h, _⟩
+        · refine absurd ⟨y, x, ?_, ?_, by rw [F.symm]; exact H.xy y hy, ?_⟩ h
+          · unfold after; rw [H.sy hy]; omega
+          · unfold after; rw [H.sx]; omega
+          · unfold after; rw [if_pos rfl]; omega
+        · exact h
+        · exact absurd (H.after_low hy) h
+      -- the second act is x with y + x, or y + x with x
+      have sum : m + n = y := by
+        rcases H.after_kind pm with (h1 | h1) | h1 <;> rcases H.after_kind pn with (h2 | h2) | h2
+        · rw [h1, h2, F.self] at b; exact absurd b (by decide)
+        · rw [h1, h2, add_comm]; exact back F y x
+        · have := eq.2; rw [h1, d.1, d.2.2 n h2] at this; omega
+        · rw [h1, h2]; exact back F y x
+        · rw [h1, h2, F.self] at b; exact absurd b (by decide)
+        · have := eq.2; rw [h1, d.2.1, d.2.2 n h2] at this; omega
+        · have := eq.2; rw [h2, d.1, d.2.2 m h1] at this; omega
+        · have := eq.2; rw [h2, d.2.1, d.2.2 m h1] at this; omega
+        · rw [H.yy m h1 n h2] at b; exact absurd b (by decide)
+      refine ⟨y, H.y_y hy, ?_, fun k hk => ?_⟩
+      · rw [ci, if_pos sum.symm]; unfold after; rw [H.sy hy]; omega
+      · have ne : k ≠ m + n := fun h => H.apart hk (by rw [h, sum]; exact H.y_y hy)
+        rw [ci, ci, if_neg ne, if_pos sum.symm]
+        have := H.after_low hy k; unfold after at this ⊢; rw [H.sy hy]; omega
+    · right; right
+      obtain ⟨t, ht⟩ := most_exists (cnt R)
+      obtain ⟨t1, t2, t3⟩ := g.most H r ht
+      have al := (a.2.resolve_left fun h => g.not_low h.1).2 t ht
+      refine ⟨t, t1, by rw [ci]; omega, fun k hk => ?_⟩
+      rw [ci, ci]; have := t3 k hk
+      by_cases h : k = m + n
+      · have b1 : F.B (m + n) t = 1 := H.xy' (h ▸ hk) t1
+        have := al.2.resolve_left (by rw [b1]; decide)
+        rw [if_pos h, h]; omega
+      · rw [if_neg h]; omega
+theorem Star.ahead_later (H : Star F s x Y) (r : Reach F s (starLaw F) R) (g : Ahead F x Y R) {T : Finset (Item M)} (l : Later F (starLaw F) R T) : Ahead F x Y T := by
+  rcases H.phase (reach_later r l) with rfl | ⟨y, hy, _, e⟩ | h
+  · obtain ⟨t, _, h2, _⟩ := g; have := le_later l t; rw [cnt_S] at this; have := H.low t; omega
+  · obtain ⟨t, _, h2, _⟩ := g; have := le_later l t; rw [e] at this; have := H.after_low hy t; omega
+  · exact h
+/-- from any record, the law can get some meaning like y ahead -/
+theorem Star.to_ahead (H : Star F s x Y) (r : Reach F s (starLaw F) R) : ∃ T, Later F (starLaw F) R T ∧ Ahead F x Y T := by
+  obtain ⟨y0, h0⟩ : ∃ y, y ∈ Y := Finset.card_pos.1 (by have := H.two; omega)
+  have second : ∀ {R}, Reach F s (starLaw F) R → One F s x Y R → ∃ T, Later F (starLaw F) R T ∧ Ahead F x Y T := by
+    rintro R r ⟨y, hy, _, e⟩
+    have d := H.after_deg hy
+    have ax : 1 ≤ cnt R x := by rw [e]; unfold after; rw [H.sx]; omega
+    have aw : 1 ≤ cnt R (y + x) := by rw [e]; unfold after; rw [if_pos rfl]; omega
+    obtain ⟨u, hu, eu⟩ := pick ax; obtain ⟨v, hv, ev⟩ := pick aw
+    have sum : x + (y + x) = y := by rw [add_comm]; exact back F y x
+    have al : Allows F (starLaw F) R x (y + x) := ⟨H.xw hy, by
+      rw [e]; exact Or.inl ⟨H.after_low hy, Or.inr ⟨by rw [sum]; unfold after; rw [H.sy hy]; omega, by rw [d.1, d.2.1]⟩⟩⟩
+    -- the pair is not done yet: a thing made from v would be there with v before it, but only one act was done
+    have no : made u v ∉ R := by
+      intro h
+      have c1 : cnt R y = 1 := by
+        have : y ≠ y + x := fun h => by have := H.new hy; rw [← h, H.sy hy] at this; omega
+        rw [e]; unfold after; rw [H.sy hy, if_neg this]
+      have st : start y 0 ∈ R := S_sub r (mem_S.2 ⟨y, 0, by rw [H.sy hy]; omega, rfl⟩)
+      have mk : mean (made u v) = y := by show mean u + mean v = y; rw [eu, ev, sum]
+      have two : ({start y 0, made u v} : Finset (Item M)).card ≤ cnt R y := Finset.card_le_card (by
+        intro i hi; rcases Finset.mem_insert.1 hi with rfl | hi
+        · exact Finset.mem_filter.2 ⟨st, rfl⟩
+        · rw [Finset.mem_singleton.1 hi]; exact Finset.mem_filter.2 ⟨h, mk⟩)
+      rw [Finset.card_pair (by intro h; cases h), c1] at two; omega
+    have hp : (u, v) ∈ und R x (y + x) := mem_und.2 ⟨⟨⟨hu, eu⟩, hv, ev⟩, no⟩
+    refine ⟨_, Later.act Later.refl al hp, y, H.y_y hy, ?_, fun k hk => ?_⟩
+    · rw [cnt_insert hp, sum, if_pos rfl, e]; unfold after; rw [H.sy hy]; omega
+    · have ne : k ≠ y := fun h => H.apart hk (h ▸ H.y_y hy)
+      rw [cnt_insert hp, cnt_insert hp, sum, if_neg ne, if_pos rfl, e]
+      have := H.after_low hy k; unfold after at this ⊢; rw [H.sy hy]; omega
+  rcases H.phase r with rfl | o | g
+  · have e : cnt (S s) = s := funext cnt_S
+    have al : Allows F (starLaw F) (S s) y0 x := ⟨by rw [F.symm]; exact H.xy y0 h0, by
+      rw [e]; exact Or.inl ⟨H.low, Or.inl ⟨H.new h0, H.no_line, by rw [H.deg_y h0]; have := H.deg_x; omega⟩⟩⟩
+    have hp : (start y0 0, start x 0) ∈ und (S s) y0 x := mem_und.2 ⟨⟨⟨mem_S.2 ⟨y0, 0, by rw [H.sy h0]; omega, rfl⟩, rfl⟩, mem_S.2 ⟨x, 0, by rw [H.sx]; omega, rfl⟩, rfl⟩, no_made _ _⟩
+    have r' := Reach.act r al hp
+    obtain ⟨T, l, g⟩ := second r' ⟨y0, h0, r', funext fun k => by rw [cnt_insert hp, e]; rfl⟩
+    exact ⟨T, later_trans (Later.act Later.refl al hp) l, g⟩
+  · exact second r o
+  · exact ⟨R, Later.refl, g⟩
+
+/-! ### The y's can be raised past any number -/
+theorem Star.ok (H : Star F s x Y) (r : Reach F s (starLaw F) R) (g : Ahead F x Y R) {u v : M} (h1 : XL x Y v)
+    (h2 : YL F x Y (u + v) ∨ ∀ t, Most (cnt R) t → cnt R (u + v) + 1 < cnt R t) : starLaw F (cnt R) u v :=
+  Or.inr ⟨g.not_low, fun t ht => by
+    have k := g.most H r ht
+    exact ⟨fun h => by have := H.xy' h1 k.1; rw [h.2] at this; exact absurd this (by decide), h2.imp (fun h => H.flat h.1 k.1.1) fun h => h t ht⟩⟩
+theorem Star.lift (H : Star F s x Y) (r : Reach F s (starLaw F) R) (g : Ahead F x Y R) {y w : M} (hy : y ∈ Y) (hw : XL x Y w) (w1 : 1 ≤ cnt R w) :
+    ∃ T, Later F (starLaw F) R T ∧ cnt R y + 1 ≤ cnt T y ∧ cnt T w = cnt R w := by
+  have ky := H.y_y hy
+  have kq : XL x Y (y + x) := Star.to_x H.x_x ky
+  have yx : F.B y x = 1 := by rw [F.symm]; exact H.xy y hy
+  have wy : w ≠ y := fun h => H.apart hw (h ▸ ky)
+  -- y + x is there, or can be made
+  have ready : ∃ R', Reach F s (starLaw F) R' ∧ Later F (starLaw F) R R' ∧ Ahead F x Y R' ∧ 1 ≤ cnt R' (y + x) ∧ cnt R' w = cnt R w ∧ cnt R' y = cnt R y := by
+    by_cases b1 : 1 ≤ cnt R (y + x)
+    · exact ⟨R, r, Later.refl, g, b1, rfl, rfl⟩
+    · obtain ⟨u, hu, eu⟩ := pick (R := R) (m := y) (by have := s_le r y; rw [H.sy hy] at this; exact this)
+      obtain ⟨v, hv, ev⟩ := pick (R := R) (m := x) (by have := s_le r x; rw [H.sx] at this; exact this)
+      have hp : (u, v) ∈ und R y x := mem_und.2 ⟨⟨⟨hu, eu⟩, hv, ev⟩, fun h => b1 (by have := cnt_pos h; rwa [show mean (made u v) = y + x by show mean u + mean v = _; rw [eu, ev]] at this)⟩
+      obtain ⟨l, c1, c2⟩ := act_one yx (H.ok r g H.x_x (Or.inr fun t ht => by have := (g.most H r ht).2.1; omega)) hp
+      exact ⟨_, reach_later r l, l, H.ahead_later r g l, by omega, c2 w fun h => b1 (h ▸ w1), c2 y (sum_ne yx).1.symm⟩
+  obtain ⟨R', r', l, g', b1, ew, ey⟩ := ready
+  have fin : (∃ T, Later F (starLaw F) R' T ∧ cnt R' y + 1 ≤ cnt T y ∧ cnt T w = cnt R' w) → ∃ T, Later F (starLaw F) R T ∧ cnt R y + 1 ≤ cnt T y ∧ cnt T w = cnt R w :=
+    fun ⟨T, l', h1, h2⟩ => ⟨T, later_trans l l', by rw [← ey]; exact h1, by rw [h2, ew]⟩
+  -- a and b are x and y + x, with a not w
+  have core : ∀ a b, XL x Y a → XL x Y b → F.B a b = 1 → a + b = y → a ≠ w → 1 ≤ cnt R' a → 1 ≤ cnt R' b → ∃ T, Later F (starLaw F) R' T ∧ cnt R' y + 1 ≤ cnt T y ∧ cnt T w = cnt R' w := by
+    intro a b ka kb ab e aw a1 b1
+    have ba : F.B b a = 1 := by rw [F.symm]; exact ab
+    have e1 : b + a = y := by rw [add_comm]; exact e
+    have yb : F.B y b = 1 := by rw [F.symm]; exact H.xy' kb ky
+    have e2 : y + b = a := by rw [← e]; exact back F a b
+    rcases und_or (R := R') a b with ⟨p, hp⟩ | f1
+    · obtain ⟨l, c1, c2⟩ := act_one ab (H.ok r' g' kb (Or.inl (by rw [e]; exact ky))) hp
+      rw [e] at c1 c2; exact ⟨_, l, c1.ge, c2 w wy⟩
+    rcases und_or (R := R') b a with ⟨p, hp⟩ | f2
+    · obtain ⟨l, c1, c2⟩ := act_one ba (H.ok r' g' ka (Or.inl (by rw [e1]; exact ky))) hp
+      rw [e1] at c1 c2; exact ⟨_, l, c1.ge, c2 w wy⟩
+    have dis : Disjoint (all R' a b) (all R' b a) := by
+      rw [Finset.disjoint_left]; intro p h h'
+      have e := (mem_all.1 h).1.2.symm.trans (mem_all.1 h').1.2
+      rw [e, F.self] at ab; exact absurd ab (by decide)
+    have big := enough (m := a) (n := b) r' (all R' a b ∪ all R' b a) (by
+      intro p h; rcases Finset.mem_union.1 h with h | h
+      · exact full_of f1 p h
+      · have := full_of f2 p h; exact ⟨this.1, by rw [this.2, add_comm]⟩)
+    rw [Finset.card_union_of_disjoint dis, card_all, card_all, e, H.sy hy] at big
+    have m1 := Nat.le_mul_of_pos_right (cnt R' a) b1; have m2 := Nat.le_mul_of_pos_left (cnt R' a) b1
+    have some : ∃ p, p ∈ und R' y b := by
+      rcases und_or (R := R') y b with h | f3
+      · exact h
+      · exfalso; have h := enough r' _ (full_of f3); rw [card_all, e2] at h
+        have := Nat.le_mul_of_pos_right (cnt R' y) b1; omega
+    obtain ⟨p, hp⟩ := some
+    obtain ⟨l, c1, c2⟩ := act_one yb (H.ok r' g' kb (Or.inr fun t ht => by rw [e2]; have := ht y; omega)) hp
+    rw [e2] at c1 c2
+    have q := mem_und.1 hp
+    have r2 := reach_later r' l
+    have hz := (fresh r' (z := made p.1 p.2) (v := p.2) q.2).2
+    have ez : mean (made p.1 p.2) = a := by show mean p.1 + mean p.2 = a; rw [q.1.1.2, q.1.2.2, e2]
+    obtain ⟨l', d1, d2⟩ := act_one (p := (p.2, made p.1 p.2)) ba (H.ok r2 (H.ahead_later r' g' l) ka (Or.inl (by rw [e1]; exact ky)))
+      (mem_und.2 ⟨⟨⟨Finset.mem_insert_of_mem q.1.2.1, q.1.2.2⟩, Finset.mem_insert_self _ _, ez⟩, hz⟩)
+    rw [e1] at d1 d2
+    have ya : y ≠ a := fun h => H.apart ka (h ▸ ky)
+    exact ⟨_, later_trans l l', by rw [d1, c2 y ya], by rw [d2 w wy, c2 w aw.symm]⟩
+  have x1 : 1 ≤ cnt R' x := by have := s_le r' x; rwa [H.sx] at this
+  have sum : x + (y + x) = y := by rw [add_comm]; exact back F y x
+  by_cases h : x = w
+  · exact fin (core (y + x) x kq H.x_x (by rw [F.symm]; exact H.xw hy) (back F y x) (fun e => by
+      have := H.new hy; rw [e, ← h, H.sx] at this; omega) b1 x1)
+  · exact fin (core x (y + x) H.x_x kq (H.xw hy) sum h x1 b1)
+theorem Star.raise (H : Star F s x Y) {y w : M} (hy : y ∈ Y) (hw : XL x Y w) : ∀ (d : ℕ) (R : Finset (Item M)), Reach F s (starLaw F) R → Ahead F x Y R → 1 ≤ cnt R w →
+    ∃ T, Later F (starLaw F) R T ∧ d ≤ cnt T y ∧ cnt T w = cnt R w := by
+  intro d; induction d with
+  | zero => intro R _ _ _; exact ⟨R, Later.refl, Nat.zero_le _, rfl⟩
+  | succ d ih =>
+    intro R r g w1
+    obtain ⟨T, l, h1, h2⟩ := ih R r g w1
+    obtain ⟨U, l', k1, k2⟩ := H.lift (reach_later r l) (H.ahead_later r g l) hy hw (by rw [h2]; exact w1)
+    exact ⟨U, later_trans l l', by omega, by rw [k2, h2]⟩
+/-- **From such a start a fair law can withhold for ever and go on.** It never makes [x, y]. -/
+theorem star_withholds (H : Star F s x Y) : Fair F (starLaw F) ∧ Acts F s (starLaw F) ∧ NoneShutOut F s (starLaw F) ∧ Withholds F s (starLaw F) := by
+  obtain ⟨y, hy⟩ : ∃ y, y ∈ Y := Finset.card_pos.1 (by have := H.two; omega)
+  have refused : ∀ {u v}, XL x Y (mean u) → YL F x Y (mean v) → ¬ Makeable F s (starLaw F) (made u v) := by
+    rintro u v hu hv ⟨R, r, h⟩
+    induction r with
+    | start => exact no_made u v h
+    | @act R m n p r a hp ih =>
+      rcases Finset.mem_insert.1 h with h | h
+      · injection h with h1 h2
+        have q := mem_und.1 hp; rw [← h1, ← h2] at q
+        exact H.x_first_no r (H.phase r) a hp (by rw [← q.1.1.2]; exact hu) (by rw [← q.1.2.2]; exact hv)
+      · exact ih h
+  have mk : Makeable F s (starLaw F) (made (start y 0) (start x 0)) := act_at_start (by rw [H.sy hy]) (by rw [H.sx]) (by rw [F.symm]; exact H.xy y hy)
+    (Or.inl ⟨H.low, Or.inl ⟨H.new hy, H.no_line, by rw [H.deg_y hy]; have := H.deg_x; omega⟩⟩)
+  refine ⟨fair_starLaw, acts_of mk, demand_of fun R r u v hu hv b mk => ?_, start x 0, start y 0, ⟨_, Reach.start, mem_S.2 ⟨x, 0, by rw [H.sx]; omega, rfl⟩⟩,
+    ⟨_, Reach.start, mem_S.2 ⟨y, 0, by rw [H.sy hy]; omega, rfl⟩⟩, H.xy y hy, refused H.x_x (H.y_y hy)⟩
+  obtain ⟨T, l, g⟩ := H.to_ahead r
+  have rT := reach_later r l
+  rcases H.kinds r u hu with ku | ku <;> rcases H.kinds r v hv with kv | kv
+  · exact ⟨T, l, H.ok rT g kv (Or.inl (H.to_y ku kv b))⟩
+  · exact absurd mk (refused ku kv)
+  · have kw : XL x Y (mean u + mean v) := Star.to_x kv ku
+    by_cases w1 : 1 ≤ cnt T (mean u + mean v)
+    · obtain ⟨U, l', h1, h2⟩ := H.raise hy kw (cnt T (mean u + mean v) + 2) T rT g w1
+      exact ⟨U, later_trans l l', H.ok (reach_later rT l') (H.ahead_later rT g l') kv (Or.inr fun t ht => by rw [h2]; have := ht y; omega)⟩
+    · exact ⟨T, l, H.ok rT g kv (Or.inr fun t ht => by have := (g.most H rT ht).2.1; omega)⟩
+  · exact absurd (H.flat ku.1 kv.1) (by rw [b]; decide)
+end star
 end BalancedStart
 #print axioms BalancedStart.no_law_stops
 #print axioms BalancedStart.never_stops
@@ -760,3 +1223,4 @@ end BalancedStart
 #print axioms BalancedStart.even_of_equal
 #print axioms BalancedStart.chains_law_qualifies
 #print axioms BalancedStart.withholds_iff
+#print axioms BalancedStart.star_withholds
