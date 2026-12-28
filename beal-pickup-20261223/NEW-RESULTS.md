@@ -2470,10 +2470,12 @@ list of 7 rationals.
   - 2,048 is not excluded, as predicted;
   - 1,024 = 2^10, the boundary case, is not excluded at this precision: 14 of its 22 parity
     splits survive (`b16_p11_1024_K5_survivors.out`). At p = 7's boundary 64, none survived.
-    A rerun of the survivors at K = 6 is going (`b16_p11_1024_K6.out`).
+    At K = 6, 12 of those 14 still survive (`b16_p11_1024_K6.out`). So 1,024 shows no 2-adic
+    obstruction at the precision this machine reaches.
   - My reading: at p = 11 the short list can have 8 odd entries. Its moments then vanish modulo
-    8, and the contradiction the p = 7 proofs use disappears. So the endpoint may lie below 2^J
-    at p = 11.
+    8, and the contradiction the p = 7 proofs use disappears. So the endpoint probably lies below
+    2^J at p = 11. The clean form "k <= p - 1" may hold only while the short list has fewer than 8
+    entries (p = 5 and 7).
 - So at p = 11 the forced side of the conjecture holds up to 2^9, and 2^11 is not excluded (no
   collision is known there yet). 2^10 is undecided.
 
