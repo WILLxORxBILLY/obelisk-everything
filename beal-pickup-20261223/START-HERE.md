@@ -85,6 +85,8 @@ then went down to the primitives of the theory. Three files carry the content:
   found collisions at 37 (class 2). Lean theorem: every length from 65 up has a collision
   (`B16SevenAll.lean`). Forced, proved: below 21, and 22, 25, 29, 36, 43, 50, 57. Open: 23, 24,
   26, 27, 30, 31, 32, 33, 34, 38, 40, 41, 45, 47, 52, 54, 64.
+- **Pruning and the search for the 17** (20): root-of-unity tests on the short list alone (all 13
+  known collisions pass). A scan of larger short lists is running; no collision yet at 23, 24, 26.
 - **Not rooted in the primitives** (ROOTS.md):
   - B16, which is number theory on a supplied moment record;
   - B05 probabilities, which use a supplied measure (the measure-free form is section 13);

@@ -2351,6 +2351,39 @@ distinct values and no common factor, and one list of each mirror pair is taken.
 - So excluding more lengths needs the structure of section 1's two tests, carried one digit
   further, not a bigger enumeration. That is the next step for the 17.
 
+## 20. Pruning by the law of 2e, and the search for the 17 (`b16_filters.py`, `b16_scan_filtered.py`)
+
+**20a. Necessary conditions on the short list alone.**
+- The law of 2e says (X - 1)^7 divides D(X) = 7·f_B(X) - m·f_A(X). At a root of unity z, (1 - z)^7
+  must divide D(z).
+- B is free, but it has only m entries, so its value f_B(z) ranges over a finite set. A's value is
+  fixed. If no allowed value of B makes D(z) divisible, then A has no partner of length m.
+- Three exact tests:
+  - z = -1: the even/odd balance;
+  - z = i: residue counts modulo 4;
+  - z = a cube root of 1: residue counts modulo 3.
+- Check: all 13 collisions found so far pass all three, as they must.
+- Effect: at lengths 26, 33, 40 and 47 only 6 of the 93 short lists with largest entry 35 pass. At
+  23 and 30, 20 of 93 pass. The filters prune; they do not search.
+
+**20b. Why these tests cannot prove the 17 forced (my assessment).**
+- In lowest form, what is the same for every short list at once is the stronger exact 2-adic and
+  3-adic test of 2b, and it excludes nothing beyond the parity lengths.
+- 7-adically, the record's two tests leave the length-m list many free entries in each residue
+  class at the depths that matter. For example, at m = 23 the reciprocal branch needs counts 1..6
+  in six classes and 2 in the seventh. So no 7-adic obstruction is in sight either.
+- So the 17 will be settled by collisions, or by a new argument that uses size and integers
+  together, as the parity theorem does.
+
+**20c. Scan of the short lists that pass the filters, largest entry 35 or 42 (running).**
+- Lengths are taken in order, smallest open length of each class first. A collision there closes
+  that class's larger open lengths.
+- So far, no collision:
+  - 23: 66 short lists tested, 3 undecided;
+  - 24: 73 tested, 9 undecided;
+  - 26: 55 tested, 4 undecided.
+- Output: `b16_p7_filtered_K56.out` and `.json`, written after each length.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?

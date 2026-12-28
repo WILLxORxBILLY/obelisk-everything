@@ -20,6 +20,7 @@ with supplements in `05-`, `08-`, `09-`, `10-sprint30*` of the same zip and `11-
 - `b16_lattice.py`, `b16_scan.py`, `b16_general_sym.py`, `b16_p7_lattice_part1.json`, `b16_p11_lattice.json`: the exhaustive lattice method and its scans (section 16b).
 - `b16_symmetric_law.py`: the symmetric law, its exclusions and checks (section 16c).
 - `b16_lattice_general.py`, `b16_scan_general.py`, `b16_p7_general.json`, `b16_p7_state.json`, `b16_local7.py`, `lean/Collision37.lean`, `lean/B16SevenAll.lean`: pairs that are not symmetric; p = 7 down to 17 open lengths (section 19).
+- `b16_filters.py` (and `.out`), `b16_scan_filtered.py`, `b16_p7_filtered_K56.out`: pruning by the law of 2e and the search for the open lengths (section 20).
 - `lean/B16Seven.lean`, `b16_bruteforce.py`, `b16_crosscheck.py` (and `.out`): the rigor pass (section 18).
 - `b16_exponential.py`, `b16_exponential_k4.out`, `b16_exponential_k4.json`, `lean/Collision146.lean`: the critical binary exponential tested (section 17).
 - `lean/TraceTurn.lean`, `lean/build_traceturn.sh`, `lean/traceturn_check.log`: the trace's profile derived from the turn theorems (section 14v).
