@@ -1,5 +1,5 @@
 # E2. Two pairs, all 16 meanings. With every actor admitted, any one question forces the whole. Keep one item and it is a level.
-# A pair is a level exactly while no joint act is admitted; and while it is one, the other pair never shows in it.
+# A pair is a level exactly while no turn by a profile on both pairs is admitted; and while it is one, the other pair never shows in it.
 model TwoPairs {
   port [p1, p2, p3, p4]
   compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
@@ -68,7 +68,7 @@ refute reuse(meanings, r14, [turn(v1), turn(v2), turn(v3), turn(v4), turn(v5), t
 prove compile(meanings, r14, [turn(v1), turn(v2), turn(v3), turn(v4), turn(v5), turn(v6), turn(v7), turn(v8), turn(v9), turn(v10), turn(v11), turn(v12), turn(v13), turn(v14), turn(v15)], 16)
 refute reuse(meanings, r15, [turn(v1), turn(v2), turn(v3), turn(v4), turn(v5), turn(v6), turn(v7), turn(v8), turn(v9), turn(v10), turn(v11), turn(v12), turn(v13), turn(v14), turn(v15)])
 prove compile(meanings, r15, [turn(v1), turn(v2), turn(v3), turn(v4), turn(v5), turn(v6), turn(v7), turn(v8), turn(v9), turn(v10), turn(v11), turn(v12), turn(v13), turn(v14), turn(v15)], 16)
-# keep the item v_j: only the actors silent to it act. Its question is a level; and it is the only one-question level.
+# keep the item v_j: only the actors silent to it turn. Its question is a level; and it is the only one-question level.
 prove reuse(meanings, r1, [turn(v1), turn(v4), turn(v5), turn(v8), turn(v9), turn(v12), turn(v13)])
 prove compile(meanings, r1, [turn(v1), turn(v4), turn(v5), turn(v8), turn(v9), turn(v12), turn(v13)], 2)
 refute reuse(meanings, r2, [turn(v1), turn(v4), turn(v5), turn(v8), turn(v9), turn(v12), turn(v13)])
@@ -318,7 +318,7 @@ prove compile(meanings, here, [turn(v1), turn(v2), turn(v3), turn(v4), turn(v8),
 refute covers([r1, r2], r4)
 refute covers([r1, r2], r8)
 prove force(here, 0, r4, "free")
-# any one joint act ends both levels, and then the other pair shows: the least level is everything
+# any one turn by a profile on both pairs ends both levels, and then the other pair shows: the least level is everything
 refute reuse(meanings, here, [turn(v1), turn(v2), turn(v3), turn(v4), turn(v8), turn(v12), turn(v5)])
 refute reuse(meanings, there, [turn(v1), turn(v2), turn(v3), turn(v4), turn(v8), turn(v12), turn(v5)])
 prove compile(meanings, here, [turn(v1), turn(v2), turn(v3), turn(v4), turn(v8), turn(v12), turn(v5)], 16)

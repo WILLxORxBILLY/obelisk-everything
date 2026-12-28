@@ -1,4 +1,4 @@
-# E5b. A line is a flow with two real ends. Three ports: p shrinks, q stretches. Two flows that share an end leave that end alone.
+# E5b. A line is a flow with two real ends. Three ports: p shrinks, q stretches. Two lines that meet at a port leave that port alone.
 model Ends {
   port [P = [1, 0], Q = [0, 1], R = [1, 1]]
   compare([[P, Q], [Q, R]])

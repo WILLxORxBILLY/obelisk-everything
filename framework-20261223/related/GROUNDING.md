@@ -51,4 +51,6 @@ The algebra of steps 62 to 76 did not change. Every theorem is about fusion, com
 
 ## 6. Where the old material is
 
-`not-obelisk/` holds my old reports and the checks for the old steps 78 and 80, with a note at the top. Nothing in the chain rests on them. Step 67 belongs to another session and still uses the physics premises. Its text says so, and I did not change it, apart from one file path.
+`not-obelisk/` holds my old reports and the checks for the old steps 78 and 80, with a note at the top. Nothing in the chain rests on them. Step 67 belongs to another session. That session restated it in the register's terms on Dec 27.
+
+The Ellis reports, proofs and `.obl` files were reworded the same way on Dec 27. `ELLIS-grounded.md` says what changed, and the first versions are in `not-obelisk/ellis/`.

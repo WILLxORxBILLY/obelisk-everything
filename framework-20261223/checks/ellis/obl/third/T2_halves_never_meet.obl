@@ -1,5 +1,5 @@
-# T2. Two witnesses: no act is other to an act of the first half and to an act of the second at once. So the halves never meet.
-model World {
+# T2. Two charge planes: no charged profile is other to one of the first half and to one of the second at once. So the halves never meet.
+model Frame {
   port [p1, p2, p3, p4]
   compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
 }
@@ -19,14 +19,14 @@ v12 = other(v4, p4)
 v13 = other(v5, p4)
 v14 = other(v6, p4)
 v15 = other(v7, p4)
-case acts = [v1, v2, v3, v4, v8, v12]
+case charged = [v1, v2, v3, v4, v8, v12]
 read zero = [0, 0, 0, 0, 0, 0]
-read c1 = compare(v1, acts)
-read c2 = compare(v2, acts)
-read c3 = compare(v3, acts)
-read c4 = compare(v4, acts)
-read c8 = compare(v8, acts)
-read c12 = compare(v12, acts)
+read c1 = compare(v1, charged)
+read c2 = compare(v2, charged)
+read c3 = compare(v3, charged)
+read c4 = compare(v4, charged)
+read c8 = compare(v8, charged)
+read c12 = compare(v12, charged)
 read j1_4 = change(c1, c4)
 prove force(zero, 0, j1_4, 0)
 read j1_8 = change(c1, c8)

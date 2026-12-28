@@ -1,5 +1,5 @@
-# H3. Can a place know from inside that it is one? Witnesses i, j are the place's pair on a line, k is on the same line at the next place.
-# All three share the meaning a. A word on i and j alone that leaves the ties alone can use a only: it is a step or a fact, never the question.
+# H3. Profiles on one end of an edge. Planes i and j are on this end of an edge, k is on the same edge further on.
+# All three are joined by the meaning a. A profile on i and j alone that is silent to those members can use a only: it is J or a member, never X.
 model Line {
   port [ia, ib, ja, jb, ka, kb]
   compare = [[0, 1, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 1, 0]]
@@ -31,12 +31,12 @@ read breaks = other(other(t1, t2), change(t1, t2))
 read onlya = [1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 prove force(onlya, 1, breaks, 0)
 prove force(onlya, 0, breaks, 1)
-# the question "time or axis?" of the whole line touches all three witnesses, and leaves the ties alone
+# X of the whole edge is on all three planes, and is silent to the members
 whole = other(other(ib, jb), kb)
 part = other(ib, jb)
-case ties = [inside, out]
-read w = compare(whole, ties)
-read p = compare(part, ties)
+case members = [inside, out]
+read w = compare(whole, members)
+read p = compare(part, members)
 read none = [0, 0]
 prove force(none, 0, w, 0)
 refute force(none, 0, p, 0)

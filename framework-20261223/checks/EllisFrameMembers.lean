@@ -1,8 +1,8 @@
 import Mathlib
-/-! # The frame between two places. Lean 4.15.0, Mathlib v4.15.0. Agent-written, Dec 26, 2026.
-One place = one pair of witnesses. L k acts for its first witness, R k for its second (as in Gravity.lean).
-A record held by two places is read as a map F from the four directions here to the four directions there:
-"word P here and word Q there have joint value s" is the equation Q · F · Pᵀ = s · F. For an act Pᵀ = -P, for a readable word Pᵀ = P. -/
+/-! # Four charge planes in two pairs: which maps their full silent sets give. Lean 4.15.0, Mathlib v4.15.0. Agent-written, Dec 26, 2026;
+explanations rewritten Dec 27. L k is a charged word of the first plane, R k of the second (as in EllisGravity.lean).
+A silent set on two pairs of planes is read as a map F from the four directions of one pair to the four of the other: "word P here and word Q
+there are matched with sign s" is the equation Q · F · Pᵀ = s · F. For a charged word Pᵀ = -P, for an uncharged one Pᵀ = P. -/
 open Matrix
 namespace Frame
 abbrev M := Matrix (Fin 4) (Fin 4) ℝ
@@ -13,18 +13,18 @@ def L2 : M := !![0,0,0,-1; 0,0,-1,0; 0,1,0,0; 1,0,0,0]
 def R0 : M := !![0,-1,0,0; 1,0,0,0; 0,0,0,1; 0,0,-1,0]
 def R1 : M := !![0,0,-1,0; 0,0,0,-1; 1,0,0,0; 0,1,0,0]
 def R2 : M := !![0,0,0,-1; 0,0,1,0; 0,-1,0,0; 1,0,0,0]
-/-- the joint quarter turns of the two witnesses that leave the held translation alone; T k = (1 + L k)(1 - R k)/2 -/
+/-- the joint quarter turns of the two planes that leave the full silent set alone; T k = (1 + L k)(1 - R k)/2 -/
 def T0 : M := !![1,0,0,0; 0,1,0,0; 0,0,0,-1; 0,0,1,0]
 def T1 : M := !![1,0,0,0; 0,0,0,1; 0,0,1,0; 0,-1,0,0]
 def T2 : M := !![1,0,0,0; 0,0,-1,0; 0,1,0,0; 0,0,0,1]
-/-- the two readable words used below: L0·R0 and L1·R1 -/
+/-- the two uncharged words used below: L0·R0 and L1·R1 -/
 def P0 : M := !![-1,0,0,0; 0,-1,0,0; 0,0,1,0; 0,0,0,1]
 def P1 : M := !![-1,0,0,0; 0,1,0,0; 0,0,-1,0; 0,0,0,1]
-/-- the held translation, as a direction: L k u = R k u for every k -/
+/-- the direction that the full silent set leaves alone: L k u = R k u for every k -/
 def u : V := ![1,0,0,0]
 
-/-- a map that commutes with every act here is a number -/
-theorem kept_by_acts (F : M) (h0 : F * L0 = L0 * F) (h1 : F * L1 = L1 * F) (g0 : F * R0 = R0 * F) (g1 : F * R1 = R1 * F) :
+/-- a map that commutes with every charged word here is a number -/
+theorem kept_by_charged (F : M) (h0 : F * L0 = L0 * F) (h1 : F * L1 = L1 * F) (g0 : F * R0 = R0 * F) (g1 : F * R1 = R1 * F) :
     F = !![F 0 0,0,0,0; 0,F 0 0,0,0; 0,0,F 0 0,0; 0,0,0,F 0 0] := by
   have p := fun x y => congrFun (congrFun h0 x) y
   have q := fun x y => congrFun (congrFun h1 x) y
@@ -42,19 +42,19 @@ theorem kept_by_acts (F : M) (h0 : F * L0 = L0 * F) (h1 : F * L1 = L1 * F) (g0 :
   simp [R1] at s00 s01 s02 s03 s10 s11 s12 s13
   ext i j
   fin_cases i <;> fin_cases j <;> simp <;> linarith
-/-! ## B. Between two places. Four ways to spend the four facts that four witnesses can hold. -/
+/-! ## B. Between the two pairs. Four kinds of full silent set (four independent members, step 66). -/
 theorem unit0 : L0ᵀ * L0 = 1 ∧ L1ᵀ * L1 = 1 := by
   constructor <;> ext i j <;> fin_cases i <;> fin_cases j <;> (simp only [Matrix.mul_apply, Fin.sum_univ_four, Matrix.transpose_apply]; simp [L0, L1, Matrix.one_apply])
 theorem unit1 : R0ᵀ * R0 = 1 ∧ R1ᵀ * R1 = 1 := by
   constructor <;> ext i j <;> fin_cases i <;> fin_cases j <;> (simp only [Matrix.mul_apply, Fin.sum_univ_four, Matrix.transpose_apply]; simp [R0, R1, Matrix.one_apply])
-theorem held_is_commuting (A F : M) (h : A * F * Aᵀ = F) (a : Aᵀ * A = 1) : F * A = A * F := by
+theorem member_is_commuting (A F : M) (h : A * F * Aᵀ = F) (a : Aᵀ * A = 1) : F * A = A * F := by
   calc F * A = A * F * Aᵀ * A := by rw [h]
     _ = A * F := by rw [Matrix.mul_assoc, a, Matrix.mul_one]
-/-- **4. All ties across: the whole frame, up to one number.** First with first, second with second. -/
-theorem ties_across (F : M) (a0 : L0 * F * L0ᵀ = F) (a1 : L1 * F * L1ᵀ = F) (b0 : R0 * F * R0ᵀ = F) (b1 : R1 * F * R1ᵀ = F) :
+/-- **4. All members across, first plane with first, second with second: the whole map, up to one number.** -/
+theorem members_across (F : M) (a0 : L0 * F * L0ᵀ = F) (a1 : L1 * F * L1ᵀ = F) (b0 : R0 * F * R0ᵀ = F) (b1 : R1 * F * R1ᵀ = F) :
     F = !![F 0 0,0,0,0; 0,F 0 0,0,0; 0,0,F 0 0,0; 0,0,0,F 0 0] :=
-  kept_by_acts F (held_is_commuting _ _ a0 unit0.1) (held_is_commuting _ _ a1 unit0.2) (held_is_commuting _ _ b0 unit1.1) (held_is_commuting _ _ b1 unit1.2)
-/-- **the frame for any translations:** if one frame G exists for the ties, every other is a multiple of it -/
+  kept_by_charged F (member_is_commuting _ _ a0 unit0.1) (member_is_commuting _ _ a1 unit0.2) (member_is_commuting _ _ b0 unit1.1) (member_is_commuting _ _ b1 unit1.2)
+/-- **for any matchings:** if one map G fits the members across, every other is a multiple of it -/
 theorem frame_is_unique (F G H : M) (gh : G * H = 1) (hg : H * G = 1) (L0' L1' R0' R1' : M)
     (g0 : G * L0 = L0' * G) (g1 : G * L1 = L1' * G) (g2 : G * R0 = R0' * G) (g3 : G * R1 = R1' * G)
     (f0 : F * L0 = L0' * F) (f1 : F * L1 = L1' * F) (f2 : F * R0 = R0' * F) (f3 : F * R1 = R1' * F) : ∃ c : ℝ, F = c • G := by
@@ -65,7 +65,7 @@ theorem frame_is_unique (F G H : M) (gh : G * H = 1) (hg : H * G = 1) (L0' L1' R
       _ = H * (P' * G) * (H * F) := by simp only [Matrix.mul_assoc]
       _ = (H * G) * P * (H * F) := by rw [← g]; simp only [Matrix.mul_assoc]
       _ = P * (H * F) := by rw [hg, Matrix.one_mul]
-  have e := kept_by_acts (H * F) (key _ _ g0 f0) (key _ _ g1 f1) (key _ _ g2 f2) (key _ _ g3 f3)
+  have e := kept_by_charged (H * F) (key _ _ g0 f0) (key _ _ g1 f1) (key _ _ g2 f2) (key _ _ g3 f3)
   refine ⟨(H * F) 0 0, ?_⟩
   have e' : H * F = (H * F) 0 0 • (1 : M) := by
     conv_lhs => rw [e]
@@ -73,14 +73,14 @@ theorem frame_is_unique (F G H : M) (gh : G * H = 1) (hg : H * G = 1) (L0' L1' R
   calc F = (G * H) * F := by rw [gh, Matrix.one_mul]
     _ = G * (H * F) := Matrix.mul_assoc _ _ _
     _ = _ := by rw [e']; simp
-/-- **a frame carries the held translation to the held translation:** time here goes to time there -/
-theorem frame_carries_time (F : M) (LL RR : Fin 3 → M) (LL' RR' : Fin 3 → M) (v v' : V)
+/-- **a map that fits members across carries u here to u there** -/
+theorem frame_carries_full_set (F : M) (LL RR : Fin 3 → M) (LL' RR' : Fin 3 → M) (v v' : V)
     (hv : ∀ k, LL k *ᵥ v = RR k *ᵥ v) (line : ∀ w, (∀ k, LL' k *ᵥ w = RR' k *ᵥ w) → ∃ c : ℝ, w = c • v')
     (fl : ∀ k, F * LL k = LL' k * F) (fr : ∀ k, F * RR k = RR' k * F) : ∃ c : ℝ, F *ᵥ v = c • v' := by
   refine line _ fun k => ?_
   rw [Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, ← fl, ← fr, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, hv]
-/-- **5. All ties inside the places: only time goes over.** Each place holds its own translation, and nothing is shared. -/
-theorem ties_inside (F : M) (a0 : P0 * F = -F) (a1 : P1 * F = -F) (b0 : F * P0ᵀ = -F) (b1 : F * P1ᵀ = -F) :
+/-- **5. All members inside the two pairs: only u goes over.** Each pair has a full silent set, and nothing is matched across. -/
+theorem members_inside (F : M) (a0 : P0 * F = -F) (a1 : P1 * F = -F) (b0 : F * P0ᵀ = -F) (b1 : F * P1ᵀ = -F) :
     F = !![F 0 0,0,0,0; 0,0,0,0; 0,0,0,0; 0,0,0,0] := by
   have p := fun x y => congrFun (congrFun a0 x) y
   have q := fun x y => congrFun (congrFun a1 x) y
@@ -98,7 +98,7 @@ theorem ties_inside (F : M) (a0 : P0 * F = -F) (a1 : P1 * F = -F) (b0 : F * P0�
   have q10 := q1 0; have q11 := q1 1; have q12 := q1 2; have q13 := q1 3
   ext i j
   fin_cases i <;> fin_cases j <;> simp <;> linarith
-/-- **6. One meaning shared by all four: time and one axis go over.** Each place holds one fact, one is held across, and one by all four. -/
+/-- **6. One meaning on all four planes: u and one more direction go over.** One member inside each pair, one across, and one on all four. -/
 theorem one_shared_meaning (F : M) (a : P0 * F = -F) (b : F * P0ᵀ = -F) (c : L0 * F * L0ᵀ = F) (d : P1 * F * P1ᵀ = F) :
     F = !![F 0 0,0,0,0; 0,F 0 0,0,0; 0,0,0,0; 0,0,0,0] := by
   have p := fun x y => congrFun (congrFun a x) y
@@ -116,8 +116,9 @@ theorem one_shared_meaning (F : M) (a : P0 * F = -F) (b : F * P0ᵀ = -F) (c : L
   simp [P1] at t01 t10
   ext i j
   fin_cases i <;> fin_cases j <;> simp <;> linarith
-/-- **6b. Leave out the fact of all four, and the frame in that plane is open by one turn.** That turn is made by the shared meaning, the kept item (step 68). -/
-theorem ties_alone_leave_a_turn (F : M) (a : P0 * F = -F) (b : F * P0ᵀ = -F) (c : L0 * F * L0ᵀ = F) :
+/-- **6b. Leave out the member on all four, and the map between those two directions is open by one turn.** That turn is made by the shared meaning,
+the kept item (step 68). -/
+theorem three_members_leave_a_turn (F : M) (a : P0 * F = -F) (b : F * P0ᵀ = -F) (c : L0 * F * L0ᵀ = F) :
     F = !![F 0 0,F 0 1,0,0; -F 0 1,F 0 0,0,0; 0,0,0,0; 0,0,0,0] := by
   have p := fun x y => congrFun (congrFun a x) y
   have r := fun x y => congrFun (congrFun b x) y
@@ -132,8 +133,8 @@ theorem ties_alone_leave_a_turn (F : M) (a : P0 * F = -F) (b : F * P0ᵀ = -F) (
   simp [L0] at s11 s10
   ext i j
   fin_cases i <;> fin_cases j <;> simp <;> linarith
-/-- **7. Ties crossed: the frame is a mirror.** First with second, second with first. A translation keeps products, so the values are -1. -/
-theorem ties_crossed (F : M) (a0 : R0 * F * L0ᵀ = -F) (a1 : R1 * F * L1ᵀ = -F) (b0 : L0 * F * R0ᵀ = -F) (b1 : L1 * F * R1ᵀ = -F) :
+/-- **7. Members crossed, first with second and second with first: the map is a mirror.** A matching keeps products, so the values are -1. -/
+theorem members_crossed (F : M) (a0 : R0 * F * L0ᵀ = -F) (a1 : R1 * F * L1ᵀ = -F) (b0 : L0 * F * R0ᵀ = -F) (b1 : L1 * F * R1ᵀ = -F) :
     F = !![F 0 0,0,0,0; 0,-F 0 0,0,0; 0,0,-F 0 0,0; 0,0,0,-F 0 0] := by
   have p := fun x y => congrFun (congrFun a0 x) y
   have q := fun x y => congrFun (congrFun a1 x) y
@@ -157,15 +158,15 @@ theorem crossed_is_a_mirror (c : ℝ) (h : c ≠ 0) : (!![c,0,0,0; 0,-c,0,0; 0,0
   rw [e, Matrix.det_diagonal, Fin.prod_univ_four]
   simp
   nlinarith
-/-- **a place that holds its whole tie cannot hold a frame:** both together leave nothing -/
-theorem tie_or_frame (F : M) (h : F = !![F 0 0,0,0,0; 0,0,0,0; 0,0,0,0; 0,0,0,0]) (c : L0 * F * L0ᵀ = F) : F = 0 := by
+/-- **a pair with a full silent set inside has no member across** (step 68)**:** both together leave no map -/
+theorem inside_or_across (F : M) (h : F = !![F 0 0,0,0,0; 0,0,0,0; 0,0,0,0; 0,0,0,0]) (c : L0 * F * L0ᵀ = F) : F = 0 := by
   have s := congrFun (congrFun c 0) 0
   have f11 : F 1 1 = 0 := by rw [h]; rfl
   simp only [Matrix.mul_apply, Fin.sum_univ_four, Matrix.transpose_apply] at s
   simp [L0, f11] at s
   rw [h, ← s]; ext i j; fin_cases i <;> fin_cases j <;> rfl
-/-! ## E. The 24 translations are made of quarter turns (so each has a frame, by `a_turn_is_a_frame`) -/
-/-- a translation as a list: where each of the three meanings goes, and whether its sign flips -/
+/-! ## E. The 24 matchings of step 66 are made of quarter turns (so each has a map, by `a_turn_is_a_frame`) -/
+/-- a matching as a list: where each of the three meanings goes, and whether its sign flips -/
 abbrev Tr := List (Fin 3 × Bool)
 /-- the quarter turn by k: k stays, the other two trade places, one with a flip -/
 def q : Fin 3 → Tr := ![[(0,false),(2,false),(1,true)], [(2,true),(1,false),(0,false)], [(1,false),(0,true),(2,false)]]
@@ -175,13 +176,13 @@ def start : List Tr := [[(0,false),(1,false),(2,false)]]
 theorem turns_make_twenty_four : (grow (grow (grow (grow start)))).length = 24 ∧ (grow (grow (grow (grow (grow start))))).length = 24 := by
   constructor <;> decide +kernel
 end Frame
-#print axioms Frame.ties_across
+#print axioms Frame.members_across
 #print axioms Frame.frame_is_unique
-#print axioms Frame.frame_carries_time
-#print axioms Frame.ties_inside
+#print axioms Frame.frame_carries_full_set
+#print axioms Frame.members_inside
 #print axioms Frame.one_shared_meaning
-#print axioms Frame.ties_alone_leave_a_turn
-#print axioms Frame.ties_crossed
+#print axioms Frame.three_members_leave_a_turn
+#print axioms Frame.members_crossed
 #print axioms Frame.crossed_is_a_mirror
-#print axioms Frame.tie_or_frame
+#print axioms Frame.inside_or_across
 #print axioms Frame.turns_make_twenty_four

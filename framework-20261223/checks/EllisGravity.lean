@@ -1,6 +1,7 @@
 import Mathlib
-/-! # Two witnesses and Einstein's equation at one point. Lean 4.15.0, Mathlib v4.15.0. Agent-written, Dec 26, 2026.
-The words of two witnesses, nothing disclosed, as real 4 by 4 matrices: L k acts for the first witness, R k for the second. -/
+/-! # The words of two charge planes as real matrices, and a comparison with Einstein's equation at one point. Lean 4.15.0, Mathlib v4.15.0.
+Agent-written, Dec 26, 2026; explanations rewritten Dec 27. L k is a charged word of the first plane, R k of the second (F8, step 28).
+Sections 3, 4 and the fluid compare with physics. Nothing in the chain rests on them. -/
 open Matrix
 namespace Gravity
 section words
@@ -40,14 +41,14 @@ theorem L2 : L K 2 = !![0,0,0,-1; 0,0,-1,0; 0,1,0,0; 1,0,0,0] := rfl
 theorem R0 : R K 0 = !![0,-1,0,0; 1,0,0,0; 0,0,0,1; 0,0,-1,0] := rfl
 theorem R1 : R K 1 = !![0,0,-1,0; 0,0,0,-1; 1,0,0,0; 0,1,0,0] := rfl
 theorem R2 : R K 2 = !![0,0,0,-1; 0,0,1,0; 0,-1,0,0; 1,0,0,0] := rfl
-/-- each act squares to -1 (step 23); two acts of one witness are other; acts of different witnesses are silent -/
-theorem act_sq (i : Fin 3) : L K i * L K i = -1 ∧ R K i * R K i = -1 := by
+/-- each charged word squares to -1 (step 23); two of one plane are other; words of different planes are silent -/
+theorem charged_sq (i : Fin 3) : L K i * L K i = -1 ∧ R K i * R K i = -1 := by
   fin_cases i <;> constructor <;> simp [L0, L1, L2, R0, R1, R2, mul4, one4, neg4]
 theorem other_inside (i j : Fin 3) (h : i ≠ j) : L K i * L K j = -(L K j * L K i) ∧ R K i * R K j = -(R K j * R K i) := by
   fin_cases i <;> fin_cases j <;> first | exact absurd rfl h | (constructor <;> simp [L0, L1, L2, R0, R1, R2, mul4, neg4])
 theorem silent_across (i j : Fin 3) : L K i * R K j = R K j * L K i := by
   fin_cases i <;> fin_cases j <;> simp [L0, L1, L2, R0, R1, R2, mul4]
-/-- a table: t on the empty word, c i j on the readable word "act i of the first with act j of the second" -/
+/-- a table: t on the empty word, c i j on the uncharged word "charge i of the first plane with charge j of the second" -/
 def table (t : K) (c : Fin 3 → Fin 3 → K) : M K := t • (1 : M K) + ∑ i, ∑ j, c i j • (L K i * R K j)
 theorem table_entries (t : K) (c : Fin 3 → Fin 3 → K) : table K t c =
     !![t - c 0 0 - c 1 1 - c 2 2, c 1 2 - c 2 1, c 2 0 - c 0 2, c 0 1 - c 1 0;
@@ -59,8 +60,8 @@ theorem table_entries (t : K) (c : Fin 3 → Fin 3 → K) : table K t c =
 end words
 
 variable {K : Type*} [Field K] [CharZero K]
-/-- **1. The six acts are the turns of four-dimensional space:** every antisymmetric matrix is one sum of them. -/
-theorem acts_are_turns (A : M K) (h : Aᵀ = -A) : ∃ a b : Fin 3 → K, A = ∑ i, (a i • L K i + b i • R K i) := by
+/-- **1. The six charged words span the antisymmetric matrices** (the directions of turning in four dimensions): each one is a sum of them. -/
+theorem charged_words_are_turns (A : M K) (h : Aᵀ = -A) : ∃ a b : Fin 3 → K, A = ∑ i, (a i • L K i + b i • R K i) := by
   have e : ∀ i j, A j i = -A i j := fun i j => by have := congrFun (congrFun h i) j; simpa using this
   have d : ∀ i, A i i = 0 := fun i => by have := e i i; have : (2 : K) * A i i = 0 := by linear_combination this
                                          simpa using this
@@ -68,8 +69,8 @@ theorem acts_are_turns (A : M K) (h : Aᵀ = -A) : ∃ a b : Fin 3 → K, A = �
   simp only [Fin.sum_univ_three, L0, L1, L2, R0, R1, R2, smul4, add4]
   ext a b
   fin_cases a <;> fin_cases b <;> simp [d, e 1 0, e 2 0, e 3 0, e 2 1, e 3 1, e 3 2] <;> ring
-/-- **2. The empty word and the nine readable words are the symmetric tensors,** each in one way; the nine alone are the trace-free ones. -/
-theorem reads_are_symmetric (S : M K) (h : Sᵀ = S) : ∃ t c, S = table K t c := by
+/-- **2. The empty word and the nine uncharged words span the symmetric matrices,** each in one way; the nine alone, those with trace 0. -/
+theorem uncharged_words_are_symmetric (S : M K) (h : Sᵀ = S) : ∃ t c, S = table K t c := by
   have e : ∀ i j, S j i = S i j := fun i j => congrFun (congrFun h i) j
   refine ⟨(S 0 0 + S 1 1 + S 2 2 + S 3 3) / 4,
     ![![(S 2 2 + S 3 3 - S 0 0 - S 1 1) / 4, (S 0 3 - S 1 2) / 2, (-S 0 2 - S 1 3) / 2],
@@ -105,10 +106,10 @@ theorem table_unique (t t' : K) (c c') (h : table K t c = table K t' c') : t = t
   · exact mul_left_cancel₀ two (by linear_combination -h01 - h23)
   · exact mul_left_cancel₀ four (by linear_combination h11 + h22 - h00 - h33)
 
-/-! ## 3. Curvature. It takes a pair of acts to a number. Its contraction is the fusion of the two acts. Any size, any metric g. -/
+/-! ## 3. A table of pairs of charged words, fused. In physics such a table is curvature and its contraction is Ricci. Any size, any metric g. -/
 section contraction
 variable {n ι : Type*} [Fintype n] [DecidableEq n] [Fintype ι]
-/-- curvature with lower indices, built from acts w and a table k -/
+/-- a table of pairs of charged words (in physics: curvature with lower indices), built from words w and a table k -/
 def riem (g : Matrix n n K) (w : ι → Matrix n n K) (k : ι → ι → K) (a b p q : n) : K :=
   ∑ A, ∑ B, k A B * (g * w A) a b * (g * w B) p q
 /-- Ricci: contract the first and third index with the inverse metric h -/
@@ -143,10 +144,10 @@ theorem ricci_is_fusion (g h : Matrix n n K) (hg : h * g = 1) (w : ι → Matrix
     _ = _ := by simp only [Finset.sum_neg_distrib]
 end contraction
 
-/-- the fusion of a curvature with own tables a, b and cross table c (the pair symmetry of curvature: a, b symmetric, c read both ways) -/
+/-- the fusion of a table with own parts a, b and cross part c (a, b symmetric, c counted both ways) -/
 def fused (a b c : Fin 3 → Fin 3 → K) : M K :=
   ∑ i, ∑ j, (a i j • (L K i * L K j) + b i j • (R K i * R K j) + c i j • (L K i * R K j) + c i j • (R K j * L K i))
-/-- **4. What fusion keeps.** Each witness's own table leaves only its trace. The cross table comes through whole. -/
+/-- **4. What fusion keeps.** The part inside each plane leaves only its trace. The part across the planes comes through whole. -/
 theorem fused_is_table (a b c : Fin 3 → Fin 3 → K) (ha : ∀ i j, a i j = a j i) (hb : ∀ i j, b i j = b j i) :
     fused a b c = table K (-(∑ i, a i i) - ∑ i, b i i) (fun i j => 2 * c i j) := by
   have own : ∀ (w : Fin 3 → M K) (a : Fin 3 → Fin 3 → K), (∀ i, w i * w i = -1) → (∀ i j, i ≠ j → w i * w j = -(w j * w i)) →
@@ -154,13 +155,14 @@ theorem fused_is_table (a b c : Fin 3 → Fin 3 → K) (ha : ∀ i j, a i j = a 
     intro w a sq an sy
     simp only [Fin.sum_univ_three, sq, an 1 0 (by decide), an 2 0 (by decide), an 2 1 (by decide), sy 1 0, sy 2 0, sy 2 1]
     module
-  have e1 := own (L K) a (fun i => (act_sq K i).1) (fun i j h => (other_inside K i j h).1) ha
-  have e2 := own (R K) b (fun i => (act_sq K i).2) (fun i j h => (other_inside K i j h).2) hb
+  have e1 := own (L K) a (fun i => (charged_sq K i).1) (fun i j h => (other_inside K i j h).1) ha
+  have e2 := own (R K) b (fun i => (charged_sq K i).2) (fun i j h => (other_inside K i j h).2) hb
   have e3 : ∑ i, ∑ j, (2 * c i j) • (L K i * R K j) = (2 : K) • ∑ i, ∑ j, c i j • (L K i * R K j) := by
     simp only [Finset.smul_sum, smul_smul]
   simp only [fused, Finset.sum_add_distrib, e1, e2, table, ← silent_across, e3]
   module
-/-- **5. Einstein is silence.** Ricci is a multiple of the metric (empty space, any Λ) exactly when the two witnesses' acts do not mix. -/
+/-- **5.** The fused table is a multiple of the metric exactly when no entry joins the two planes. (In physics: Einstein's equation for empty
+space, any Λ.) -/
 theorem einstein_iff_silent (a b c : Fin 3 → Fin 3 → K) (ha : ∀ i j, a i j = a j i) (hb : ∀ i j, b i j = b j i) :
     (∃ l : K, fused a b c = l • (1 : M K)) ↔ ∀ i j, c i j = 0 := by
   have z : ∀ l : K, l • (1 : M K) = table K l (fun _ _ => 0) := fun l => by simp [table]
@@ -173,44 +175,44 @@ theorem einstein_iff_silent (a b c : Fin 3 → Fin 3 → K) (ha : ∀ i j, a i j
   · intro h
     refine ⟨-(∑ i, a i i) - ∑ i, b i i, ?_⟩
     rw [z]; exact congrArg (table K _) (by funext i j; rw [h, mul_zero])
-/-- **6. What fusion hides:** the trace-free own tables (the Weyl part, 5 + 5 numbers). Two curvatures that differ only there collide. -/
+/-- **6. What fusion hides:** the trace-free parts inside each plane (5 + 5 numbers; in physics, the Weyl part). -/
 theorem weyl_is_hidden (a b c a' b' : Fin 3 → Fin 3 → K) (ha : ∀ i j, a i j = a j i) (hb : ∀ i j, b i j = b j i)
     (ha' : ∀ i j, a' i j = a' j i) (hb' : ∀ i j, b' i j = b' j i) (ta : ∑ i, a i i = ∑ i, a' i i) (tb : ∑ i, b i i = ∑ i, b' i i) :
     fused a b c = fused a' b' c := by
   rw [fused_is_table a b c ha hb, fused_is_table a' b' c ha' hb', ta, tb]
 
-/-! ## 7. The observer. Two witnesses know all they can when three matched readings are held (step 66: a translation).
-Hold L k · R k = -1 for k = 0, 1, 2. That leaves one line of the four: the first axis. -/
-/-- the reading that all three facts hold -/
-def held : M K := (1 / 4 : K) • (1 - ∑ k, L K k * R K k)
-/-- **complete knowledge is one direction out of four** -/
-theorem held_is_one_line : (held : M K) = !![1,0,0,0; 0,0,0,0; 0,0,0,0; 0,0,0,0] := by
-  have : (held : M K) = table K (1 / 4) (fun i j => if i = j then -(1 / 4) else 0) := by
-    simp only [held, table, Fin.sum_univ_three]; simp; module
+/-! ## 7. A full silent set of two planes (step 66): all three meanings matched, L k · R k = -1 for k = 0, 1, 2. It leaves one direction of the
+four alone: the first. -/
+/-- the direction that a full silent set leaves alone, as a projection -/
+def fullSet : M K := (1 / 4 : K) • (1 - ∑ k, L K k * R K k)
+/-- **a full silent set of two planes leaves one direction out of four alone** -/
+theorem full_set_is_one_direction : (fullSet : M K) = !![1,0,0,0; 0,0,0,0; 0,0,0,0; 0,0,0,0] := by
+  have : (fullSet : M K) = table K (1 / 4) (fun i j => if i = j then -(1 / 4) else 0) := by
+    simp only [fullSet, table, Fin.sum_univ_three]; simp; module
   rw [this, table_entries]
   apply ext4 <;> simp <;> norm_num
-/-- **8. The light-cone metric is that knowledge, reflected:** 1 - 2·held = diag(-1, 1, 1, 1) = half of (the empty word + the three held words). -/
-theorem metric_is_held_facts : (1 : M K) - (2 : K) • held = !![-1,0,0,0; 0,1,0,0; 0,0,1,0; 0,0,0,1] ∧
-    (1 : M K) - (2 : K) • held = (1 / 2 : K) • (1 + ∑ k, L K k * R K k) := by
+/-- **8.** 1 - 2·fullSet = diag(-1, 1, 1, 1) = half of (the empty word + its three matched members). -/
+theorem metric_is_full_set : (1 : M K) - (2 : K) • fullSet = !![-1,0,0,0; 0,1,0,0; 0,0,1,0; 0,0,0,1] ∧
+    (1 : M K) - (2 : K) • fullSet = (1 / 2 : K) • (1 + ∑ k, L K k * R K k) := by
   constructor
-  · rw [held_is_one_line, one4, smul4, sub_eq_add_neg, neg4, add4]; norm_num
-  · simp only [held]; module
-/-- one held fact alone cannot do it: any readable word squares to 1 with trace 0, so its two answers split four directions 2 and 2 -/
-theorem one_fact_splits_two_two (i j : Fin 3) : (L K i * R K j) * (L K i * R K j) = 1 ∧ (L K i * R K j).trace = 0 := by
+  · rw [full_set_is_one_direction, one4, smul4, sub_eq_add_neg, neg4, add4]; norm_num
+  · simp only [fullSet]; module
+/-- one member alone cannot do it: any uncharged word squares to 1 with trace 0, so it splits four directions 2 and 2 -/
+theorem one_member_splits_two_two (i j : Fin 3) : (L K i * R K j) * (L K i * R K j) = 1 ∧ (L K i * R K j).trace = 0 := by
   constructor
-  · rw [Matrix.mul_assoc, ← Matrix.mul_assoc (R K j), ← silent_across, Matrix.mul_assoc (L K i), (act_sq K j).2, ← Matrix.mul_assoc, (act_sq K i).1]; simp
+  · rw [Matrix.mul_assoc, ← Matrix.mul_assoc (R K j), ← silent_across, Matrix.mul_assoc (L K i), (charged_sq K j).2, ← Matrix.mul_assoc, (charged_sq K i).1]; simp
   · have : L K i * R K j = table K 0 (fun a b => if a = i ∧ b = j then 1 else 0) := by
       fin_cases i <;> fin_cases j <;> simp [table, Fin.sum_univ_three]
     rw [this, table_trace, mul_zero]
-/-- **9. Ellis's perfect fluid** (density r, pressure p, seen at rest) is the empty word and the held translation, and nothing else.
-The strength of the translation is r + p. Vacuum energy (r + p = 0) leaves only the empty word. -/
-theorem fluid_is_translation (r p : K) : !![-r,0,0,0; 0,p,0,0; 0,0,p,0; 0,0,0,p] =
+/-- **9.** A comparison with physics: Ellis's perfect fluid (density r, pressure p, at rest) is the empty word plus the three matched members,
+with strength r + p. With r + p = 0 only the empty word is left. -/
+theorem fluid_is_full_set (r p : K) : !![-r,0,0,0; 0,p,0,0; 0,0,p,0; 0,0,0,p] =
     table K ((3 * p - r) / 4) (fun i j => if i = j then (r + p) / 4 else 0) := by
   rw [table_entries]; simp only [Fin.isValue]
   apply ext4 <;> simp <;> ring
 end Gravity
 
-/-! ## 10. Real signature. Over ℂ turn the first axis by i. The same words now turn the light-cone metric. -/
+/-! ## 10. Over ℂ turn the first direction by i. The same words are then antisymmetric for diag(-1,1,1,1). -/
 namespace Real31
 open Gravity
 noncomputable def D : M ℂ := !![Complex.I,0,0,0; 0,1,0,0; 0,0,1,0; 0,0,0,1]
@@ -237,7 +239,7 @@ theorem W1 : W 1 = !![0,0,Complex.I,0; 0,0,0,-1; Complex.I,0,0,0; 0,1,0,0] := by
   simp only [W, D, D', R1, mul4]; apply ext4 <;> simp
 theorem W2 : W 2 = !![0,0,0,Complex.I; 0,0,1,0; 0,-1,0,0; Complex.I,0,0,0] := by
   simp only [W, D, D', R2, mul4]; apply ext4 <;> simp
-/-- they are turns of the light-cone metric -/
+/-- they are antisymmetric for diag(-1,1,1,1) -/
 theorem turns_of_eta (k : Fin 3) : (eta * U k)ᵀ = -(eta * U k) ∧ (eta * W k)ᵀ = -(eta * W k) := by
   fin_cases k
   · show (eta * U 0)ᵀ = -(eta * U 0) ∧ (eta * W 0)ᵀ = -(eta * W 0)
@@ -246,7 +248,7 @@ theorem turns_of_eta (k : Fin 3) : (eta * U k)ᵀ = -(eta * U k) ∧ (eta * W k)
     rw [U1, W1, eta, mul4, mul4, t4, t4, neg4, neg4]; constructor <;> apply ext4 <;> simp
   · show (eta * U 2)ᵀ = -(eta * U 2) ∧ (eta * W 2)ᵀ = -(eta * W 2)
     rw [U2, W2, eta, mul4, mul4, t4, t4, neg4, neg4]; constructor <;> apply ext4 <;> simp
-/-- **the two witnesses are each other's mirror image:** conjugation carries one to minus the other -/
+/-- **the two planes are each other's mirror image:** conjugation carries one to minus the other -/
 theorem mirror (k : Fin 3) : (U k).map (starRingEnd ℂ) = -(W k) := by
   fin_cases k
   · show (U 0).map _ = -(W 0); rw [U0, W0, c4, neg4]; apply ext4 <;> simp
@@ -261,7 +263,7 @@ theorem fused31_eq (a b c) : fused31 a b c = D' * fused a b c * D := by
     calc (D' * X * D) * (D' * Y * D) = D' * X * (D * D') * Y * D := by simp only [Matrix.mul_assoc]
       _ = _ := by rw [inv.1, Matrix.mul_one]; simp only [Matrix.mul_assoc]
   simp only [fused31, fused, U, W, k, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_add, Matrix.add_mul, Matrix.mul_smul, Matrix.smul_mul]
-/-- **Einstein is silence, in the real signature too.** -/
+/-- **5 again, for diag(-1,1,1,1).** -/
 theorem einstein_iff_silent31 (a b c : Fin 3 → Fin 3 → ℂ) (ha : ∀ i j, a i j = a j i) (hb : ∀ i j, b i j = b j i) :
     (∃ l : ℂ, fused31 a b c = l • (1 : M ℂ)) ↔ ∀ i j, c i j = 0 := by
   rw [← einstein_iff_silent a b c ha hb, fused31_eq]
@@ -276,8 +278,8 @@ theorem einstein_iff_silent31 (a b c : Fin 3 → Fin 3 → ℂ) (ha : ∀ i j, a
 end Real31
 #print axioms Gravity.ricci_is_fusion
 #print axioms Gravity.einstein_iff_silent
-#print axioms Gravity.acts_are_turns
-#print axioms Gravity.metric_is_held_facts
-#print axioms Gravity.fluid_is_translation
+#print axioms Gravity.charged_words_are_turns
+#print axioms Gravity.metric_is_full_set
+#print axioms Gravity.fluid_is_full_set
 #print axioms Real31.einstein_iff_silent31
 #print axioms Real31.mirror

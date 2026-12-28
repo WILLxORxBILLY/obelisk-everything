@@ -1,7 +1,7 @@
 import Mathlib
-/-! # The time of the joined place. Lean 4.15.0, Mathlib v4.15.0. Agent-written, Dec 26, 2026.
-Each line has two directions: 0 = its time, 1 = its axis. Three lines: eight. J, X, Y act on one line: J is the step (time to axis, axis to minus time),
-X keeps time and flips the sign of the axis, Y = J after X trades the two. L k, R k are the acts of one pair, exactly as in the earlier files. -/
+/-! # The first direction of three joined edges. Lean 4.15.0, Mathlib v4.15.0. Agent-written, Dec 26, 2026; explanations rewritten Dec 27.
+Each edge has two directions, 0 and 1. Three edges: eight. J, X, Y act on one edge: J takes 0 to 1 and 1 to minus 0, X keeps 0 and flips
+the sign of 1, Y = J after X trades the two. L k, R k are the charged words of two planes, exactly as in the earlier files. -/
 open Matrix
 namespace Directions
 abbrev V8 := Fin 2 → Fin 2 → Fin 2 → ℝ
@@ -22,11 +22,11 @@ def L2 : Matrix (Fin 4) (Fin 4) ℝ := !![0,0,0,-1; 0,0,-1,0; 0,1,0,0; 1,0,0,0]
 def R0 : Matrix (Fin 4) (Fin 4) ℝ := !![0,-1,0,0; 1,0,0,0; 0,0,0,1; 0,0,-1,0]
 def R1 : Matrix (Fin 4) (Fin 4) ℝ := !![0,0,-1,0; 0,0,0,-1; 1,0,0,0; 0,1,0,0]
 def R2 : Matrix (Fin 4) (Fin 4) ℝ := !![0,0,0,-1; 0,0,1,0; 0,-1,0,0; 1,0,0,0]
-/-- the four directions of the joined place: nobody moves (0); all but line 1 move (1); all but line 2 (2); all but line 3 (3) -/
+/-- the four directions that the joint member leaves alone: 0 on every edge (0); 1 on all but edge 1 (1); all but edge 2 (2); all but edge 3 (3) -/
 def place (v : V) : V8 := fun p q r =>
   ![![![v 0, 0], ![0, v 1]], ![![0, v 2], ![v 3, 0]]] p q r
-/-- **4. The place is at its time exactly when every line is at its time,** and any two lines are enough -/
-theorem one_time (v : V) : (X1 (place v) = place v ∧ X2 (place v) = place v) ↔ v = ![v 0, 0, 0, 0] := by
+/-- **4. X on two edges leaves exactly the first direction alone,** and then so does X on the third -/
+theorem two_fix_the_first_direction (v : V) : (X1 (place v) = place v ∧ X2 (place v) = place v) ↔ v = ![v 0, 0, 0, 0] := by
   constructor
   · rintro ⟨h1, h2⟩
     have a := congrFun (congrFun (congrFun h1 1) 0) 1
@@ -37,15 +37,15 @@ theorem one_time (v : V) : (X1 (place v) = place v ∧ X2 (place v) = place v) �
   · intro h
     rw [h]
     constructor <;> funext p q r <;> fin_cases p <;> fin_cases q <;> fin_cases r <;> simp [X1, X2, place]
-/-- **5. Trade two axes with a quarter turn:** lines 2 and 3 change places and one of them turns over -/
+/-- **5. Trade two edges:** edges 2 and 3 change places and one of them turns over -/
 def quarter (f : V8) : V8 := fun p q r => if q = 0 then f p r q else -f p r q
-/-- the joint fact on X stays; the one on Y changes sign. So only X on all three is left alone by every shared turn. -/
+/-- the joint member on X stays; the profile Y on all three changes sign. So only X on all three is left alone by every shared turn. -/
 theorem only_X_is_left_alone (f : V8) : quarter (g f) = g (quarter f) ∧ quarter (Y1 (Y2 (Y3 f))) = fun p q r => -(Y1 (Y2 (Y3 (quarter f)))) p q r := by
   constructor <;> funext p q r <;> fin_cases p <;> fin_cases q <;> fin_cases r <;> simp [quarter, g, X1, X2, X3, Y1, Y2, Y3, J1, J2, J3]
-/-- and it trades the two witnesses: one way round becomes the other -/
+/-- and it trades the two planes: one way round becomes the other -/
 theorem quarter_trades_the_ways (f : V8) : quarter (J2 (Y3 f)) = fun p q r => -(Y2 (J3 (quarter f))) p q r := by
   funext p q r; fin_cases p <;> fin_cases q <;> fin_cases r <;> simp [quarter, X1, X2, X3, Y1, Y2, Y3, J1, J2, J3]
 end Directions
-#print axioms Directions.one_time
+#print axioms Directions.two_fix_the_first_direction
 #print axioms Directions.only_X_is_left_alone
 #print axioms Directions.quarter_trades_the_ways

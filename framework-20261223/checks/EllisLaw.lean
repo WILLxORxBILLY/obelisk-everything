@@ -1,8 +1,8 @@
 import Mathlib
 /-! # Places and loops under firing. Lean 4.15.0, Mathlib v4.15.0. Agent-written, Dec 27, 2026.
-E = the lines, each a charge plane. P = the places. C = the loops. A profile has two bits on each line: j and x.
-A place is the profile with x on each of its lines. A loop is the profile with j on each of its lines.
-at' v e = 1 when line e is at place v. c e = 1 when line e is in the loop. Charge (step 23): the number of lines with a charge, by twos. -/
+E = the edges, each a charge plane. P = the places. C = the loops. A profile has two bits on each edge: j and x.
+A place is the profile with x on each of its edges. A loop is the profile with j on each of its edges.
+at' v e = 1 when edge e is at place v. c e = 1 when edge e is in the loop. Charge (step 23): the number of edges with a charge, by twos. -/
 open Finset
 namespace Law
 variable {E P C : Type*} [Fintype E] [Fintype P] [Fintype C]
@@ -11,7 +11,7 @@ def B (j x j' x' : E → ZMod 2) : ZMod 2 := ∑ e, (j e * x' e + x e * j' e)
 def q (j x : E → ZMod 2) : ZMod 2 := ∑ e, (j e + x e + j e * x e)
 /-- the sum of the places in a set A (A v = 1 when v is in it) -/
 def sumPlaces (at' : P → E → ZMod 2) (A : P → ZMod 2) : E → ZMod 2 := fun e => ∑ v, A v * at' v e
-/-- **1. The charge of any sum of places and one loop is the number of places, by twos.** Each place has an odd number of lines;
+/-- **1. The charge of any sum of places and one loop is the number of places, by twos.** Each place has an odd number of edges;
 the loop has an even number, and meets every place an even number of times. -/
 theorem charge_counts_places (at' : P → E → ZMod 2) (c : E → ZMod 2) (A : P → ZMod 2)
     (odd : ∀ v, ∑ e, at' v e = 1) (even : ∑ e, c e = 0) (closed : ∀ v, ∑ e, at' v e * c e = 0) :

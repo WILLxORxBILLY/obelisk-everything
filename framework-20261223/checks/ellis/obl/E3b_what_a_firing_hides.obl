@@ -27,7 +27,7 @@ refute covers([ta, tb, tc], fb)
 refute covers([ta, tb, tc], sa)
 prove covers([ta, tb, fa, fb], sa)
 prove covers([ta, tb, fa, fb], sb)
-# the trace is the act that turns one maker into the other
+# the turn by the trace sends one maker to the other
 x1 = other(turn(t1, a), b)
 x2 = other(turn(t3, a), c)
 x3 = other(turn(t5, b), c)

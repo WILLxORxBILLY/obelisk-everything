@@ -1,6 +1,6 @@
-# T1. Two witnesses: the six acts are two halves. Across the halves all are silent, inside a half all are other.
-# Fuse one act of each half: the result reads. Fuse two of one half: the result acts.
-model World {
+# T1. Two charge planes: the six charged profiles are two halves. Across the halves all are silent, inside a half all are other.
+# Fuse one of each half: the result is uncharged. Fuse two of one half: the result is charged.
+model Frame {
   port [p1, p2, p3, p4]
   compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
 }
@@ -20,10 +20,10 @@ v12 = other(v4, p4)
 v13 = other(v5, p4)
 v14 = other(v6, p4)
 v15 = other(v7, p4)
-case acts = [v1, v2, v3, v4, v8, v12]
+case charged = [v1, v2, v3, v4, v8, v12]
 read half = [0, 0, 0, 1, 1, 1]
 read who1 = [2, 0, 0, 1, 1, 1]
-read c1 = compare(v1, acts)
+read c1 = compare(v1, charged)
 prove force(who1, 1, c1, 0)
 prove force(who1, 0, c1, 1)
 f1_1 = other(v1, v1)
@@ -47,7 +47,7 @@ read charge1 = other(xs1, xt1)
 prove force(who1, 1, charge1, 0)
 prove force(who1, 0, charge1, 1)
 read who2 = [0, 2, 0, 1, 1, 1]
-read c2 = compare(v2, acts)
+read c2 = compare(v2, charged)
 prove force(who2, 1, c2, 0)
 prove force(who2, 0, c2, 1)
 f2_1 = other(v2, v1)
@@ -71,7 +71,7 @@ read charge2 = other(xs2, xt2)
 prove force(who2, 1, charge2, 0)
 prove force(who2, 0, charge2, 1)
 read who3 = [0, 0, 2, 1, 1, 1]
-read c3 = compare(v3, acts)
+read c3 = compare(v3, charged)
 prove force(who3, 1, c3, 0)
 prove force(who3, 0, c3, 1)
 f3_1 = other(v3, v1)
@@ -95,7 +95,7 @@ read charge3 = other(xs3, xt3)
 prove force(who3, 1, charge3, 0)
 prove force(who3, 0, charge3, 1)
 read who4 = [0, 0, 0, 2, 1, 1]
-read c4 = compare(v4, acts)
+read c4 = compare(v4, charged)
 prove force(who4, 0, c4, 0)
 prove force(who4, 1, c4, 1)
 f4_1 = other(v4, v1)
@@ -119,7 +119,7 @@ read charge4 = other(xs4, xt4)
 prove force(who4, 0, charge4, 0)
 prove force(who4, 1, charge4, 1)
 read who8 = [0, 0, 0, 1, 2, 1]
-read c8 = compare(v8, acts)
+read c8 = compare(v8, charged)
 prove force(who8, 0, c8, 0)
 prove force(who8, 1, c8, 1)
 f8_1 = other(v8, v1)
@@ -143,7 +143,7 @@ read charge8 = other(xs8, xt8)
 prove force(who8, 0, charge8, 0)
 prove force(who8, 1, charge8, 1)
 read who12 = [0, 0, 0, 1, 1, 2]
-read c12 = compare(v12, acts)
+read c12 = compare(v12, charged)
 prove force(who12, 0, c12, 0)
 prove force(who12, 1, c12, 1)
 f12_1 = other(v12, v1)

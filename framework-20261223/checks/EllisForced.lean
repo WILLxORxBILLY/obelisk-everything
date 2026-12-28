@@ -1,6 +1,6 @@
-/-! # Ellis, forced. Lean 4.15.0 core, no Mathlib. Agent-written, Dec 26, 2026.
-All sizes: `V` is any set of meanings with fusion `add`, neither `z`, and the comparison `B` of the register (F2, F7, F8):
-symmetric, zero on the diagonal, additive, and nothing but `z` is silent to everything. V may be infinite. -/
+/-! # Levels, turns and firings. Lean 4.15.0 core, no Mathlib. Agent-written, Dec 26, 2026; explanations rewritten Dec 27.
+All sizes: `V` is any set of meanings with fusion `add`, neither `z`, and the comparison `B` of the register (F2, F7, F8): symmetric,
+zero on the diagonal, additive, and nothing but `z` is silent to everything. V may be infinite. -/
 set_option autoImplicit false
 set_option linter.unusedVariables false
 set_option linter.unusedSectionVars false
@@ -19,7 +19,7 @@ structure Frame : Prop where
 /-- the turn (step 3) and the firing (steps 51-54) -/
 def turn (a x : V) : V := if B a x then add x a else x
 def produce (x y : V) : V := if B x y then add x y else z
-/-- a level: what it says next depends only on what it says now (Ellis's coherence; the word `reuse`) -/
+/-- a level: what it says next depends only on what it says now (Ellis's coherence; `.obl` word `reuse`) -/
 def Level {Y : Type v} (L : V → Y) (t : V → V) : Prop := ∀ x y, L x = L y → L (t x) = L (t y)
 variable {add z B}
 
@@ -44,7 +44,7 @@ theorem Frame.turn_twice (a x : V) : turn add B a (turn add B a x) = x := by
   · have : B a (add x a) = true := by rw [F.linR, h, F.diag]; rfl
     simp [this, F.back]
 
-/-! ## 1. With no priority there is nothing between the parts and the whole. -/
+/-! ## 1. If every meaning may turn, there is nothing between the parts and the whole. -/
 variable {Y : Type v} (L : V → Y) (all : ∀ a, Level L (turn add B a))
 include all
 /-- one actor moves x and leaves y alone -/
@@ -130,8 +130,8 @@ theorem merge_two_merge_all (x y : V) (hx : x ≠ z) (hy : y ≠ z) (ne : x ≠ 
     have o : B x (add x k) = true := by rw [F.linR, F.diag, h1]; rfl
     exact others_merge_all F L all x (add x k) m.symm o
   · exact absurd rfl hk
-/-- **1. Exactly three levels survive when every actor may act, at every size:** each meaning by itself, "something or neither",
-and everything as one. -/
+/-- **1. If every meaning may turn, exactly three levels survive, at every size:** each meaning by itself, "neither or not", and everything
+as one. -/
 theorem three_levels_only :
     (∀ x y, L x = L y → x = y) ∨
     ((∀ x y, x ≠ z → y ≠ z → L x = L y) ∧ (∀ x, x ≠ z → L x ≠ L z)) ∨ (∀ x y, L x = L y) := by
@@ -162,8 +162,8 @@ theorem three_levels_only :
         · left; exact ⟨fun a b ha hb => by rw [g a ha, g b hb], fun w hw ew => h0 ⟨w, hw, ew⟩⟩
 end
 
-/-! ## 2. One actor. A set of questions is a level for an actor exactly when the actor is silent to all of it, or the
-actor's own question is recoverable from it. So coherence is recovery, a second time. -/
+/-! ## 2. One actor. A set of questions (F3) is a level for an actor exactly when the actor is silent to all of it, or the actor's own question
+is recoverable from it (D4). -/
 section
 variable (F : Frame add z B)
 include F
@@ -196,13 +196,13 @@ theorem questions_level_iff (S : V → Prop) (a : V) :
     | inr r => rw [F.sym a x, F.sym a y, r x y e]
 end
 
-/-! ## 3. A level with its own law cannot be acted on from outside, and nothing outside it ever shows in it. -/
+/-! ## 3. A level with its own law never shows what is outside it. -/
 section
 variable {A : Type u} {X : Type u} {Y : Type v} (act : A → X → X)
 def doAll : List A → X → X
   | [], x => x
   | a :: as, x => doAll as (act a x)
-/-- **3a.** Two states that read the same now read the same after every sequence of admitted acts. -/
+/-- **3a.** Two states that look the same now look the same after every sequence of admitted actions. -/
 theorem outside_never_shows (L : X → Y) (co : ∀ a x y, L x = L y → L (act a x) = L (act a y)) :
     ∀ h x y, L x = L y → L (doAll act h x) = L (doAll act h y)
   | [], _, _, e => e
@@ -234,7 +234,7 @@ theorem a_firing_merges (a x y : V) (hx : B a x = false) (hy : B a y = false) : 
   unfold produce; rw [hx, hy]; rfl
 theorem a_firing_has_an_arrow (a : V) (ha : a ≠ z) : ∃ x y, x ≠ y ∧ produce add z B a x = produce add z B a y :=
   ⟨a, z, ha, a_firing_merges F a a z (F.diag a) (F.Bz' a)⟩
-/-- when it fires, the trace and either maker give the other maker: nothing is lost if a maker is kept -/
+/-- when it fires, the trace and either item give the other item: nothing is lost if one is kept -/
 theorem maker_repairs (x y : V) (h : B x y = true) : add x (produce add z B x y) = y := by
   unfold produce; rw [if_pos h, ← F.assoc, F.self, F.zadd]
 /-- on two others the turn and the firing leave the same thing; they differ only on a silent pair, where the turn keeps x and the
@@ -292,56 +292,55 @@ theorem turn_commutes_with_fusion (a x y : V) : turn add B a (add x y) = add (tu
   · rw [← F.assoc, sw x a y, F.back]
 end
 
-/-! ## 6. The past. Facts are mutually silent words; an act is a turn by a word that acts. -/
+/-! ## 6. Turns on a silent set (steps 72, 74 and 76). -/
 section
 variable (F : Frame add z B)
 include F
-/-- **6a.** An act keeps every fact it is silent to and changes every fact it is other to. -/
-theorem act_keeps_iff_silent (a f : V) : turn add B a f = f ↔ B a f = false := by
+/-- **6a.** A turn keeps every profile it is silent to and changes every profile it is other to (F18). -/
+theorem turn_keeps_iff_silent (a f : V) : turn add B a f = f ↔ B a f = false := by
   unfold turn; cases h : B a f
   · simp
   · simp; intro e; have : a = z := by
       have := congrArg (fun t => add f t) e; simp only at this; rwa [← F.assoc, F.self, F.zadd] at this
     rw [this, F.Bz] at h; exact absurd h (by decide)
-/-- **6b.** The asker's own word is never disturbed by its act, nor by any later act that names it only through itself:
-the act is f + (g + α), with α silent to f and g. -/
-theorem memory_word_stays (f g al : V) (h1 : B f al = false) (h2 : B g al = false) :
+/-- **6b.** The turn by f + (g + α), with α silent to f and g, leaves α alone (step 76). -/
+theorem second_set_profile_stays (f g al : V) (h1 : B f al = false) (h2 : B g al = false) :
     turn add B (add f (add g al)) al = al := by
-  rw [act_keeps_iff_silent F, F.lin, F.lin, h1, h2, F.diag]; rfl
-/-- **6c.** With a fresh asker for the next question (old memory `m`, new fact to let go `f'`, new question `g'`, new word `al'`,
-all silent to m), the old memory word stays too. -/
-theorem old_memory_stays (m f' g' al' : V) (h1 : B f' m = false) (h2 : B g' m = false) (h3 : B al' m = false) :
+  rw [turn_keeps_iff_silent F, F.lin, F.lin, h1, h2, F.diag]; rfl
+/-- **6c.** A later turn by f' + (g' + α') leaves alone every member m that is silent to f', g' and α'. -/
+theorem silent_member_stays (m f' g' al' : V) (h1 : B f' m = false) (h2 : B g' m = false) (h3 : B al' m = false) :
     turn add B (add f' (add g' al')) m = m := by
-  rw [act_keeps_iff_silent F, F.lin, F.lin, h1, h2, h3]; rfl
-/-- **6d.** With no fresh asker the old fact cannot be kept: the act that settles g lets f go. -/
-theorem closed_world_lets_go (f g : V) (h : B f g = true) : turn add B (add f g) f = g := by
+  rw [turn_keeps_iff_silent F, F.lin, F.lin, h1, h2, h3]; rfl
+/-- **6d.** Without a second set, the turn by f + g sends f to g (step 72), so f is no longer a member. -/
+theorem turn_sends_f_to_g (f g : V) (h : B f g = true) : turn add B (add f g) f = g := by
   unfold turn; have : B (add f g) f = true := by rw [F.lin, F.diag, F.sym g f, h]; rfl
   rw [if_pos this, ← F.assoc, F.self, F.zadd]
 end
 
-/-! ## 7. The chain's worlds: only a word that acts is an actor. `q` is the charge: q = 1 acts, q = 0 can be read (steps 23, 26c, 66). -/
+/-! ## 7. Only charged profiles as actors. `q` is the charge (step 23). -/
 section
 variable (F : Frame add z B) (q : V → Bool) (ch : ∀ x y, q (add x y) = xor (xor (q x) (q y)) (B x y))
 include F ch
-/-- **7a.** Whether a word acts or reads is a level for every actor that acts, at every size, and nothing need be kept for it. -/
-theorem acts_or_reads_is_a_level (a : V) (ha : q a = true) (x : V) : q (turn add B a x) = q x := by
+/-- **7a.** The charge of a profile is a level for every charged actor, at every size (step 23). -/
+theorem charge_is_a_level (a : V) (ha : q a = true) (x : V) : q (turn add B a x) = q x := by
   unfold turn; cases h : B a x
   · simp
   · rw [if_pos rfl, ch, ha, F.sym x a, h]; cases q x <;> rfl
-/-- **7b.** Two facts in conflict make an act: the firing of f with g is a word that acts, and its turn carries f to g and g to f. -/
-theorem conflict_makes_the_act (f g : V) (hf : q f = false) (hg : q g = false) (h : B f g = true) :
+/-- **7b.** Let f and g be uncharged and other. Firing them leaves f + g, which is charged, and its turn sends f to g and g to f (step 74). -/
+theorem two_others_make_the_turn (f g : V) (hf : q f = false) (hg : q g = false) (h : B f g = true) :
     q (produce add z B f g) = true ∧ turn add B (produce add z B f g) f = g ∧ turn add B (produce add z B f g) g = f := by
   have p : produce add z B f g = add f g := by unfold produce; rw [if_pos h]
-  rw [p]; refine ⟨by rw [ch, hf, hg, h]; rfl, closed_world_lets_go F f g h, ?_⟩
-  rw [F.comm f g]; exact closed_world_lets_go F g f (by rw [F.sym]; exact h)
-/-- **7c.** The act hides which question was asked: every fact other to an act is the old fact of some question with that same act. -/
-theorem act_hides_the_question (a f : V) (ha : q a = true) (hf : q f = false) (h : B a f = true) :
+  rw [p]; refine ⟨by rw [ch, hf, hg, h]; rfl, turn_sends_f_to_g F f g h, ?_⟩
+  rw [F.comm f g]; exact turn_sends_f_to_g F g f (by rw [F.sym]; exact h)
+/-- **7c.** The turn does not say which pair it came from: for every uncharged f other to a charged a, f + a is uncharged and other to f, and
+firing the two leaves a. -/
+theorem turn_hides_g (a f : V) (ha : q a = true) (hf : q f = false) (h : B a f = true) :
     q (add f a) = false ∧ B f (add f a) = true ∧ produce add z B f (add f a) = a := by
   have b : B f (add f a) = true := by rw [F.linR, F.diag, F.sym f a, h]; rfl
   refine ⟨by rw [ch, hf, ha, F.sym f a, h]; rfl, b, ?_⟩
   unfold produce; rw [if_pos b, ← F.assoc, F.self, F.zadd]
 omit ch in
-/-- **7d.** The same trace has two different first makers, and both are still in the world: no reading of the trace finds the maker. -/
+/-- **7d.** The trace of x and y does not say which of them turned the other: no reading of the trace finds out. -/
 theorem no_reading_finds_the_maker {Y : Type v} (read : V → Y) (x y : V) (h : B x y = true) :
     read (produce add z B x y) = read (produce add z B y x) ∧ x ≠ y :=
   ⟨by rw [trace_hides_order F x y], fun e => by rw [e, F.diag] at h; exact absurd h (by decide)⟩
@@ -362,11 +361,11 @@ end Forced
 #print axioms Forced.averaging_commutes_iff_silent
 #print axioms Forced.gap_is_other_pairs
 #print axioms Forced.turn_commutes_with_fusion
-#print axioms Forced.act_keeps_iff_silent
-#print axioms Forced.memory_word_stays
-#print axioms Forced.old_memory_stays
-#print axioms Forced.closed_world_lets_go
-#print axioms Forced.acts_or_reads_is_a_level
-#print axioms Forced.conflict_makes_the_act
-#print axioms Forced.act_hides_the_question
+#print axioms Forced.turn_keeps_iff_silent
+#print axioms Forced.second_set_profile_stays
+#print axioms Forced.silent_member_stays
+#print axioms Forced.turn_sends_f_to_g
+#print axioms Forced.charge_is_a_level
+#print axioms Forced.two_others_make_the_turn
+#print axioms Forced.turn_hides_g
 #print axioms Forced.no_reading_finds_the_maker

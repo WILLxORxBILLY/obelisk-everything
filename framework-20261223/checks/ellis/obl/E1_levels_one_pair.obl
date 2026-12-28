@@ -12,11 +12,11 @@ read rc = compare(c, meanings)
 read whole = [ra, rb]
 read something = [0, 1, 1, 1]
 read nothing = [0, 0, 0, 0]
-# no question about meaning is a level when all three may act
+# no question about meaning is a level when all three may turn
 refute reuse(meanings, ra, [turn(a), turn(b), turn(c)])
 refute reuse(meanings, rb, [turn(a), turn(b), turn(c)])
 refute reuse(meanings, rc, [turn(a), turn(b), turn(c)])
-# the three levels that survive: everything as one, something or neither, each meaning by itself
+# the three levels that survive: everything as one, neither or not, each meaning by itself
 prove reuse(meanings, nothing, [turn(a), turn(b), turn(c)])
 prove reuse(meanings, something, [turn(a), turn(b), turn(c)])
 prove reuse(meanings, whole, [turn(a), turn(b), turn(c)])
