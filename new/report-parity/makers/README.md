@@ -77,3 +77,7 @@ The register gives a binary comparison and a turn on meanings. The hypotheses th
 ## Recognizing group realizability
 
 [The path test](COLOURS.md) drops cyclic return. The two possible bracketings of already defined products agree exactly for tables admitting faithful group realizations. The six sites then split into two colour classes, possibly with one empty. The parity of the class size determines whether 32 elements suffice or 64 are necessary.
+
+## What six turns already decide
+
+[Four cases and one path](SIXTURNS.md) starts with the original six internal turns on the thirty readings. The cases have identical actions for those actors. The [native path comparison](native/FOUR.md) detects precisely when the two planes can be exchanged by a symmetry of the readings. This is also exactly when a faithful group realization exists.

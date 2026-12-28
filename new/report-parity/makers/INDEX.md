@@ -79,3 +79,15 @@ The clean build includes 19 study modules and two dependencies from [the six-sta
 [Proof and qualifications](COLOURS.md) · [Paths](Paths.lean) · [8 reports](logs/Paths.log) · [clean build](logs/paths-lean.txt) · [independent enumeration](paths.py) · [run](logs/paths.txt).
 
 `python3 -IB paths.py` verifies the binary ranks, representatives, orbits, group models and transport tests. The affine rows use zero input bits. Both sides have identical coefficients of the input bits. For transport the actor bit cancels too, since comparison with the output is the sum of the two input comparisons. The last four-case check uses only the six internal turns as hypotheses. The [word calculation](native/VOLUME.md) realizes the monochromatic case.
+
+## The six internal tests
+
+[Four cases and exact assumptions](SIXTURNS.md) · [clean build](logs/witness.txt) · [independent census](logs/paths.txt)
+
+| Scope | Source and reports |
+|---|---|
+| Relative transport equation, invariant square bits | [Axial](Axial.lean) [6](logs/Axial.log) |
+| Four representatives and reduction by renaming | [FourCases](FourCases.lean) [9](logs/FourCases.log) |
+| Defect on every path, one comparison and exchange criterion | [Witness](Witness.lean) [6](logs/Witness.log) |
+
+[Native test](native/FOUR.md) · [source](native/Four.obl) · [receipt](native/Four.json) · [certificate](native/Four.cert.lean) · [60 reports](native/Four.lean.log) · [runner](native/replay_four.py) · [run log](native/replay_four.log). Use the same command as for Makers with `replay_four.py`. The 12 native judgments passed and their 12 single reversals failed. The same unused import is omitted after raw certify exits 2. The switches in the native example are inputs. The reduction to two switches is a theorem about the abstract tables.

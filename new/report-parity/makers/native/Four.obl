@@ -1,0 +1,79 @@
+# Blocks A=012, B=345. Path 0 -> 3 -> 1 -> 4.
+# The input words and choice of switches are supplied. The signs are computed.
+model Four { case 4 }
+read test = [0]
+word e01 = word("JXI")
+word e02 = word("JZI")
+word e03 = word("XIJ")
+word e04 = word("ZIJ")
+word e05 = word("JJJ")
+word e31 = enact(enact(e03,"inv"),e01)
+word e14 = enact(enact(e01,"inv"),e04)
+
+# Reverse the first product when the two cross edges yield a switched block.
+# e03 and e31 give an edge in A. e31 and e14 give an edge in B.
+word a0 = enact(e03,e31)
+word a1 = enact(e31,e03)
+word b0 = enact(e31,e14)
+word b1 = enact(e14,e31)
+# The outer products each use an internal edge, so no second switch applies.
+word left0 = enact(a0,e14)
+word left1 = enact(a1,e14)
+word right0 = enact(e03,b0)
+word right1 = enact(e03,b1)
+
+# Compare both answers with the fixed e04, including the common flip at 11.
+word l0 = enact(left0,enact(e04,"inv"))
+word l1 = enact(left1,enact(e04,"inv"))
+word r0 = enact(right0,enact(e04,"inv"))
+word r1 = enact(right1,enact(e04,"inv"))
+sl0 = enact(l0,"sign")
+sl1 = enact(l1,"sign")
+sr0 = enact(r0,"sign")
+sr1 = enact(r1,"sign")
+prove force(test,0,[sl0],0)
+prove force(test,0,[sl1],1)
+prove force(test,0,[sr0],0)
+prove force(test,0,[sr1],1)
+
+# Left times inverse right, in the four settings (a,b).
+word ratio00 = enact(left0,enact(right0,"inv"))
+word ratio01 = enact(left0,enact(right1,"inv"))
+word ratio10 = enact(left1,enact(right0,"inv"))
+word ratio11 = enact(left1,enact(right1,"inv"))
+s00 = enact(ratio00,"sign")
+s01 = enact(ratio01,"sign")
+s10 = enact(ratio10,"sign")
+s11 = enact(ratio11,"sign")
+prove force(test,0,[s00],0)
+prove force(test,0,[s01],1)
+prove force(test,0,[s10],1)
+prove force(test,0,[s11],0)
+read switchA = [0,0,1,1]
+read switchB = [0,1,0,1]
+read actual = [s00,s01,s10,s11]
+read parity = other(switchA,switchB)
+prove force([0,0,0,0],0,other(actual,parity),0)
+
+# Drop the final I or J, keeping the signed representative. Reversing an
+# edge always negates its representative, even if its square is now positive.
+word f01 = word("JX")
+word f02 = word("JZ")
+word f03 = word("XI")
+word f04 = word("ZI")
+word f05 = word("JJ")
+word minus = enact(f01,f01)
+word f13 = enact(enact(f01,"inv"),f03)
+word f31 = enact(minus,f13)
+word f14 = enact(enact(f01,"inv"),f04)
+word fLeft = enact(enact(f03,f31),f14)
+word fRight = enact(f03,enact(f31,f14))
+word fL = enact(fLeft,enact(f04,"inv"))
+word fR = enact(fRight,enact(f04,"inv"))
+word fRatio = enact(fLeft,enact(fRight,"inv"))
+sfL = enact(fL,"sign")
+sfR = enact(fR,"sign")
+sfRatio = enact(fRatio,"sign")
+prove force(test,0,[sfL],1)
+prove force(test,0,[sfR],1)
+prove force(test,0,[sfRatio],0)
