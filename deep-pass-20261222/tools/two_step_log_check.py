@@ -6,7 +6,8 @@ exactly in region_counterexample_check.py. So it is not a universal quantity for
 full families (ranks 4, 6, 8), edges on 5, 7, 9 marks, and the quadratic sets of 10, 28, 36, 120 and 136 meanings:
 many random starts, some very lopsided, some near equal weight. Also: one step at a time it does not always rise; at
 one qubit two steps are the identity, so it is exactly conserved there. And from every such start the map ends at
-equal weight. Own code, Python 3, numpy."""
+equal weight. Own code, Python 3, numpy. The map is the newest-items share map of the session-built round process (PREMISE-LEDGER.md
+S0 to S6), not the register's traces (SEQUENTIAL-TRACES.md)."""
 import itertools, numpy as np
 rng = np.random.default_rng(20261226)
 def Bk(k): return lambda u, v: sum(((u >> 2*i) & 1) * ((v >> 2*i+1) & 1) + ((u >> 2*i+1) & 1) * ((v >> 2*i) & 1) for i in range(k)) & 1
@@ -47,7 +48,10 @@ for name, (F, B) in fams:
             p = q2
         for s in range(150): p = step(p)
         worst = max(worst, abs(p * N - 1).max())
-    ok &= worst < 1e-8 and low >= 5e3
+    # (corrected Dec 28, audit L2-34) the PASS condition used to require also low >= 5e3, i.e. that falls occur only from
+    # largest/smallest ratios of at least 5,000. That certified a threshold that a targeted search breaks at 44
+    # (region_counterexample_check.py). The ratio is now only reported, not tested.
+    ok &= worst < 1e-8
     print('%-24s %5d double steps: two-step sum of logs fell %d times%s (one step at a time: %d); worst final departure from equal weight %.1e'
           % (name, tot, wrong2, '' if not wrong2 else ', only from largest/smallest >= %.0e' % low, wrong1, worst))
 p = rng.dirichlet(np.ones(3), 200); cons = True
@@ -55,5 +59,6 @@ for a, b, c in p:
     q = np.array([b * c, a * c, a * b]); q /= q.sum(); r = np.array([q[1] * q[2], q[0] * q[2], q[0] * q[1]]); r /= r.sum()
     cons &= abs(np.log(r).sum() - np.log([a, b, c]).sum()) < 1e-9
 print('one qubit: two steps return the same shares, so the sum of logs is exactly conserved (200 random points):', cons)
-print(('PASS' if ok and cons else 'FAIL') + ' every start, however lopsided, ended at equal weight on every family tested; the two-step sum of log shares'
-      ' fell, in random sampling, only from very lopsided shares (a targeted search finds falls from ratio 44: region_counterexample_check.py)')
+print(('PASS' if ok and cons else 'FAIL') + ' every start tested, however lopsided, ended at equal weight on every family tested (the PASS tests only this'
+      ' and the one-qubit conservation). Not tested: where the two-step sum of log shares falls; random sampling found falls only from'
+      ' lopsided shares, but this is no threshold: a targeted search finds falls from ratio 44 (region_counterexample_check.py)')

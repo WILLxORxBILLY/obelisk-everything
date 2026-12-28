@@ -1,6 +1,8 @@
 """Priorities with two anchors. A law reads items through their comparisons with anchors w1, w2 (decision 4): each item
 has a reading class (B(w1,x), B(w2,x)). Laws here admit positive pairs by their unordered pair of classes (all 2^10).
-Run each under reading I from one item per nonzero meaning, N = 16, for 8 rounds. Test the criterion: a law stops
+Run each under reading I from one item per nonzero meaning, N = 16, for 8 rounds, in the session-built round process
+(PREMISE-LEDGER.md S1, S4, S5; not the register's traces, SEQUENTIAL-TRACES.md). "Never stops" means "still growing in
+round 8". Test the criterion: a law stops
 after one round exactly when no class produced by an admitted positive pair is a class of an admitted pair (a
 product's class is the sum of its parents' classes). Count laws that stop later. Own code, Python 3, exact integers."""
 from itertools import combinations_with_replacement
@@ -57,16 +59,18 @@ for w1, w2, label in ((1, 4, 'anchors silent to each other'), (1, 2, 'anchors po
             return False
         loops = reaches_loop(produced0)
         loop_ok &= (loops == bool(grew[-1]))
-        if grew[-1]:
-            stats['never stops'] = stats.get('never stops', 0) + 1; continue
-        last = max(i for i, g in enumerate(grew) if g) + 1
-        stats['stops after %d' % last] = stats.get('stops after %d' % last, 0) + 1
+        # (corrected Dec 28, audit L2-39) the one-round criterion is now tested on every law, including the laws that
+        # never stop; before, the `continue` below skipped them, so the criterion was tested only on laws that stop.
         admitted_classes = {c for u, v in start_pairs for c in (cls(u), cls(v))}
         produced = {cls(u ^ v) for u, v in start_pairs}
         one_round = not (produced & admitted_classes)
+        last = max(i for i, g in enumerate(grew) if g) + 1 if not grew[-1] else None
         crit_ok &= (one_round == (last == 1))
+        if grew[-1]:
+            stats['never stops'] = stats.get('never stops', 0) + 1; continue
+        stats['stops after %d' % last] = stats.get('stops after %d' % last, 0) + 1
         later += (last > 1)
     print('N = 16, %s: %s' % (label, dict(sorted(stats.items()))))
-    check(' %s: a law stops after one round exactly when no class it produces is a class it admits' % label, crit_ok)
+    check(' %s: a law stops after one round exactly when no class it produces is a class it admits (tested on every law, stopping or not)' % label, crit_ok)
     check(' %s: a law never stops exactly when, from the classes it produces, the arrows (class -> class + admitted partner class) reach a loop' % label, loop_ok)
 print('ALL PASS' if ok else 'SOME FAIL')

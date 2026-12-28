@@ -1,28 +1,30 @@
 # The weights the bare process gives itself (Dec 25; corrected after audit)
 
-Agent-written, 2026-12-25 (UTC). It builds on the adopted decisions: F2 read as witnessed, reading I, and no priority in the bare frame (`SYMMETRY-PREMISE.md`). Check: `../tools/measure_check.py` (log beside it). No new quotes; the sources are those already cited (Q313 `produce`, Q316 the symmetry rule, Q325 F6). Where a sentence is my reading, it says so.
+Agent-written, 2026-12-25 (UTC). It builds on Billy's decisions 1, 2 and 4 (F2 read as witnessed, reading I, present state only), on premise P2 (no priority; `SYMMETRY-PREMISE.md`; a premise sessions use, not a decision of his), and on the session-built round process S0 to S5 of `../PREMISE-LEDGER.md`. Every result below holds only for that process (corrected Dec 28, audit L2-01). Check: `../tools/measure_check.py` (log beside it). No new quotes; the sources are those already cited (Q313 `produce`, Q316 the symmetry rule, Q325 F6). Q316 is from the Blueprint, collection guidance, not the register (corrected Dec 28, audit L2-08). Where a sentence is my reading, it says so.
+
+> **Status (Dec 28).** Every result in this file rests on Billy's decisions 1, 2 and 4, on premise P2, and on the session-built round process S0 to S5 of `../PREMISE-LEDGER.md`: every positive comparison is performed, in rounds, each pair once, item counts per meaning are the weights, one trace per pair from v66 on (the earlier sections, up to the Born section, count two), and the start is finite. That process is an execution law, and the register leaves the execution law open (A1; F12, F18, F20). The register's own traces are ordered single acts (F20). There, nothing is selected until a selection is admitted, and D7 requires any admitted selection to have a fixed tie-break, which is a priority. So the results here are not theorems of the register (`SEQUENTIAL-TRACES.md`).
 
 ## The question
 
-Earlier sections had to supply a measure: equal weight per case, or fair switches. The audit flagged that (`../audit-20261224/A.jsonl`, A-04, A-20). The bare process performs every positive comparison, and each performed comparison leaves a new item with profile `produce(u, v)` = u + v. Does it fix its own weights?
+Earlier sections had to supply a measure: equal weight per case, or fair switches. The audit flagged that (`../audit-20261224/A.jsonl`, A-04, A-20). Take the session-built round process (`../PREMISE-LEDGER.md` S0 to S5): every positive comparison is performed, in rounds, each pair once, and each performed comparison leaves a new item with profile `produce(u, v)` = u + v. Does that process fix its own weights? (corrected Dec 28, audit L2-03)
 
 ## What the counts show
 
-- **Every meaning gets the same number of items, after every round, if every nonzero meaning starts with one item.** That start is a modelling choice: F1 and F7 do not say every nonzero profile is held by an item. From the minimal start of F2 (two items x and y at N = 4), the counts stay unequal: 1, 1, 0, then 1, 1, 2, then 5, 5, 2, then 21, 21, 50, then 2,101, 2,101, 882 (checked). At N = 16: 1, 9, 649, 3,369,609, 90,834,118,503,049 items per nonzero meaning. Checked by recurrence at N = 4 and 16, and by listing every item for three rounds at N = 4.
-- **The number follows one rule:** c(r+1) = c(r) + (N/2)·(c(r)² − c(r−1)²). Each nonzero meaning w is the sum u + v for exactly N/2 positive ordered pairs, so every meaning gains alike. Checked.
-- Rounds are ordered by need: each round's comparisons need the traces of the round before. There is no clock here, and none is missing. (Corrected Dec 26, adherence audit: grouping the comparisons into rounds is a session's chosen schedule, not forced. The register's traces are ordered sequences of single enacted interactions (F20), and the Blueprint allows merging orders "only under a proved interchange law", which turns do not satisfy (F19). Every share and weight result depends on this choice; see `../PREMISE-LEDGER.md`.)
+- **Every meaning gets the same number of items, after every round, if every nonzero meaning starts with one item.** That start is a modelling choice: F1 and F7 do not say every nonzero profile is held by an item. From that start there are 1, 3, 19, 723, 1,045,459 items per nonzero meaning at N = 4, and 1, 9, 649, 3,369,609, 90,834,118,503,049 at N = 16 (corrected Dec 28, audit L2-07: the N = 16 counts were placed as if they were the minimal start's). From the minimal start of F2 (two items x and y at N = 4), the counts stay unequal: 1, 1, 0, then 1, 1, 2, then 5, 5, 2, then 21, 21, 50, then 2,101, 2,101, 882 (checked). Checked by recurrence at N = 4 and 16, and by listing every item for three rounds at N = 4. All these counts take two traces per pair (each ordered pair performed). Under S3, one trace per pair, the numbers differ: from the full start at N = 4 they are 1, 2, 5, 26, 677 (corrected Dec 28, audit L2-06).
+- **The number follows one rule:** c(r+1) = c(r) + (N/2)·(c(r)² − c(r−1)²). Each nonzero meaning w is the sum u + v for exactly N/2 positive ordered pairs, so every meaning gains alike. Checked. (With one trace per pair the factor is N/4 (corrected Dec 28, audit L2-06).)
+- Grouping the comparisons into rounds is a session's chosen schedule (S1), not forced by the frame (corrected Dec 28, audit L2-04: the first sentence here said "Rounds are ordered by need", a session reading, ledger S8; withdrawn). The register's traces are ordered sequences of single enacted interactions (F20), and the register defines no execution law or selection (F12, F20). Produce acts within a round only add items and change none, so they commute: their order inside a round does not change the result. So for produce the rounds do not merge orders that matter; the Blueprint's "Merge orders only under a proved interchange law" (`1-obl-language/20261222-repo-obelisk-obl-foundations/obl-implementation-edition/Blueprint.md`) is met there. Turns rewrite targets and do not commute (F19), but the rounds here perform produce. What the rounds supply is a schedule (new items wait for the next round) that the register does not give (corrected Dec 28, audit L2-05: the Dec 26 note said the rounds fail the interchange law because turns do not commute; that misapplied F19). Every share and weight result depends on this schedule; see `../PREMISE-LEDGER.md`.
 
-## The only weights the bare frame allows
+## The only weights the round process allows (corrected Dec 28, audit L2-03; the heading said "the bare frame")
 
 - Items with the same meaning can be swapped freely (same comparison row), and the turns carry any nonzero meaning to any other (one orbit). Checked.
 - Every meaning has the same number of items. So the symmetries carry any item to any other: checked by brute force at N = 4 after round 1 (9 of 9).
-- Applied to a choice of weights, the register's rule (Q316) then leaves one answer: **equal weight on every item.** Seen through meanings, that is equal weight on the N − 1 nonzero meanings.
+- Applied to a choice of weights, the Blueprint's symmetry rule (Q316; collection guidance, not the register) then leaves one answer: **equal weight on every item** (corrected Dec 28, audit L2-08, applying ADH-26). Seen through meanings, that is equal weight on the N − 1 nonzero meanings.
 
-So, from that start, the measure is not supplied: it is what the no-priority rule leaves (my reading: Q316 applied to weights, as to any deterministic choice). From the minimal start the symmetries do not carry every item to every other, and equal weight per item is not forced.
+So, from that start and under S1 to S5, equal weight is what the Blueprint's symmetry rule (Q316) leaves when applied to weights (my reading), given premise P2 (corrected Dec 28, audit L2-09: it said "the measure is not supplied: it is what the no-priority rule leaves"; the start, rounds and counts as weights are supplied, and P2 is a premise, not a rule). From the minimal start the symmetries do not carry every item to every other, and equal weight per item is not forced.
 
 ## What a single reading then gives
 
-A probe reads 1 on a share (N/2)/(N − 1) of the items: 2/3 at N = 4 and 8/15 at N = 16, entropy 0.9968 bit. Checked. It is not exactly 1/2. Over all N meanings a probe is evenly split, but the zero meaning is never produced: a positive comparison of u and v always gives u + v ≠ 0. So the reading leans toward "other" by 1/(2(N − 1)) more than an even split. The cause is that the zero meaning, which every probe reads as 0, is never produced. (Corrected: version 43 called this lean "the share nothing would have taken"; that share would be 1/N.) (Corrected Dec 25: version 43 read this as "otherness is slightly more common than sameness". That holds for the full family only. In other families of the next section sameness leads.) As the rank grows, the full family's share tends to 1/2.
+A probe reads 1 on a share (N/2)/(N − 1) of the items: 2/3 at N = 4 and 8/15 at N = 16, entropy 0.9968 bit. Checked. It is not exactly 1/2. Over all N meanings a probe is evenly split, but the zero meaning is never produced: a positive comparison of u and v always gives u + v ≠ 0. So the reading leans toward "other" by 1/(2(N − 1)) more than an even split. The cause is that the zero meaning, which every probe reads as 0, is never produced. (Corrected: version 43 called this lean "the share nothing would have taken"; that share would be 1/N.) (Corrected Dec 25: version 43 read this as "otherness is slightly more common than sameness". That holds for the full family only. In some other families of the next section sameness leads; in others otherness does (corrected Dec 28, audit L2-10).) As the rank grows, the full family's share tends to 1/2.
 
 ## The constant-1 case: withdrawn (corrected Dec 25 after audit)
 
@@ -35,24 +37,24 @@ With the turned target, the share stays 2/3 every round at N = 4 and no zero-mea
 
 ## How this meets earlier results (my reading)
 
-- The finite-law theorem's fair law 2^(−length) needed full support, a supplied pair reader and finite rank. The bare process gives near-fair single readings with none of those, off by the missing zero meaning.
+- The finite-law theorem's fair law 2^(−length) needed full support, a supplied pair reader and finite rank. The session's round process (S0 to S5) gives near-fair single readings, off by the missing zero meaning. It needs no supplied pair reader, but it does use finite rank and a start with every nonzero meaning present once. Its single-reading share is not the 2^(−length) law on sequences (corrected Dec 28, audit L2-11, applying E-09).
 - The equal weights here are on items and their meanings. They are not the "equal weight per case" used in the evenly-split check of "Following the math", which is about cases in a record class. Whether the two coincide is not shown.
 
 ## Limits
 
-- Single readings only. Joint readings by two probes are not independent under this measure; not worked out here.
+- Single readings only in this part. Joint readings: see the Dec 26 sections below (corrected Dec 28, audit L2-12).
 - Exhaustive at N = 4 for three rounds; recurrence at N = 4 and 16.
 
-## The process never forgets its start (Dec 25)
+## The process never forgets its start (Dec 25; true at one qubit only, reversed Dec 26 beyond one qubit; corrected Dec 28, audit L2-13)
 
 Check: `../tools/start_memory_check.py` (log beside it), exact integers. Still under P1, P2 and reading I.
 
-- **From F2's minimal start (x and y only, N = 4), the shares never settle.** The newest traces dominate the count. The new x-items come from (y, x + y), the new y-items from (x, x + y), and the new (x + y)-items from (x, y). To leading order, the new x-items number 2ac and the new (x + y)-items 2a², where a and c are the current x and x + y counts. So the ratio c/a tends to flip to its reciprocal each round (2, 0.4, 2.381, 0.420, 2.382, …), and it does so for ever. Checked for 12 rounds from this start. The even split is a fixed point, but a departure from it never decays. Checked: the product of successive ratios tends to 1 while each ratio stays far from 1.
+- **From F2's minimal start (x and y only, N = 4), the shares never settle.** The newest traces dominate the count. The new x-items come from (y, x + y), the new y-items from (x, x + y), and the new (x + y)-items from (x, y). To leading order, the new x-items number 2ac and the new (x + y)-items 2a², where a and c are the current x and x + y counts. So the ratio c/a tends to flip to its reciprocal each round (2, 0.4, 2.381, 0.420, 2.382, …; two traces per pair, so under S3 the values differ, corrected Dec 28, audit L2-06), and it does so for ever. Checked for 12 rounds from this start. The even split is a fixed point, but a departure from it never decays. Checked: the product of successive ratios tends to 1 while each ratio stays far from 1.
 - **The meanings ever reached are exactly the positive closure of the start.** Close the start under "add u + v for every positive pair". From the basis e1, f1, e2, f2 (two planes that compare silently) only 6 of the 15 meanings are reached, because the planes never mix. From any basis at N = 16 the reach is 6 or 10 (90 and 750 of the 840 bases), never all 15 (corrected after the third audit). Checked for four starts and all bases.
 - **An item silent to every other item never takes part.** Its share falls to 0 (6.7 × 10⁻⁵⁷ after 8 rounds). Checked.
-- **A start with one item for every member of a closed family stays uniform on that family**, and the full start is one case of this. The basis start of two silent planes does not stay uniform. Checked. (Corrected after the third audit: version 49 said only a start fixed by every symmetry stays uniform.)
+- **A start with one item for every member of a connected closed family stays uniform on it** (checked for the full start, a triangle, and every family at ranks 4 and 6 in `families_check.py`). A closed family made of silent pieces of different types does not: at rank 6, the triangle e1, f1, e1 + f1 with the 15 meanings of the silent rank-4 rest has 677 items per triangle meaning and 6,660,192,101 per other meaning after 4 rounds (one trace per pair). The basis start of two silent planes does not stay uniform. Checked. (Corrected Dec 28, audit L2-14: this said every closed family stays uniform. Corrected after the third audit: version 49 said only a start fixed by every symmetry stays uniform.)
 
-So the process's own weights carry its start for ever: which meanings exist at all, and in what ratio. Equal weight per meaning comes out only if the start already has it. My reading: in this frame, a measure is not produced by running. It is a fact about where the running began.
+(Withdrawn Dec 28, audit L2-13. This paragraph said the weights carry the start for ever, which meanings and in what ratio, and that "a measure is not produced by running". The Dec 26 section below reverses that beyond one qubit. What stands: the start decides which family is reached; at one qubit, and between exactly tied silent pieces, it also decides the ratio for ever.)
 
 (Corrected Dec 26, `whole_fibre_check.py`, last section: the ratio is carried for ever only in the one-qubit family and between exactly tied silent pieces; in other split reaches the leading piece takes all. Whenever the reach hangs together and has more than 3 meanings, the shares end at exactly equal weight from every start tested, and the start is remembered only through which family it reaches. The Dec 25 runs counted two traces per pair.)
 
@@ -60,9 +62,9 @@ So the process's own weights carry its start for ever: which meanings exist at a
 
 Check: `../tools/families_check.py` (log beside it), exact. Quotes Q345 to Q348.
 
-**What the process reaches is a classified object.** The bare process adds u + v for every positive pair, so what it reaches is closed under positive thirds. The population study works with the same closure: "A positive pair has its whole-profile sum as its third." (Q348). The Zoom classification takes exactly that hypothesis: "A positive pair includes its sum in S. Each transvection with axis in S permutes S." (Q345). And: "This classifies finite separated populations closed on positive disagreement, with the zero row adjoined for the total count." (Q346). Its status: "The argument below is not a Lean formalization or a priority claim." (Q347).
+**What the process reaches is a classified object.** The session's round process adds u + v for every positive pair, so what it reaches is closed under positive thirds (corrected Dec 28, audit L2-15: "the bare process"). The population study works with the same closure: "A positive pair has its whole-profile sum as its third." (Q348). The Zoom classification takes exactly that hypothesis: "A positive pair includes its sum in S. Each transvection with axis in S permutes S." (Q345). And: "This classifies finite separated populations closed on positive disagreement, with the zero row adjoined for the total count." (Q346). Its status: "The argument below is not a Lean formalization or a priority claim." (Q347).
 
-The connected families are: the full nonzero space, the edges on d + 1 or d + 2 marks, and the two quadratic value-one sets. The classification's hypotheses are that the population is separated, connected, closed under positive thirds, and spans a nondegenerate space. So, from a connected start whose span is nondegenerate, the bare process reaches one of these families in that span, and which one is fixed by the given comparison table. (Corrected after the third audit. A start such as e1, f1, e1 + e2 spans a degenerate space, with e2 in the radical, and falls outside the classification. The six-point set at rank 4 is reached only from a disconnected start.)
+The connected families are: the full nonzero space, the edges on d + 1 or d + 2 marks, and the two quadratic value-one sets. The classification's hypotheses are that the population is separated, connected, closed under positive thirds, and spans a nondegenerate space. So, from a connected start whose span is nondegenerate, the positive closure of the start (what the session's round process reaches) is one of these families in that span, and which one is fixed by the given comparison table (corrected Dec 28, audit L2-15: with the register's ordered single acts no start forces more than two new meanings, `SEQUENTIAL-TRACES.md`). (Corrected after the third audit. A start such as e1, f1, e1 + e2 spans a degenerate space, with e2 in the radical, and falls outside the classification. The six-point set at rank 4 is reached only from a disconnected start.)
 
 **From one item per member, every family stays uniform, and the single reading is a property of the family.** Checked at ranks 4 and 6:
 
@@ -78,15 +80,15 @@ The connected families are: the full nonzero space, the edges on d + 1 or d + 2 
 
 The coincidences at rank 4 and 6 are the ones the classification states.
 
-**So (my reading).** From one item per member, the process's own weights stay uniform on the family; from other starts they keep the start's imbalance. So the weights depend on the family and on the start. A single reading by a member of the family is then fixed by the family. Otherness leads in some families (8/15, 3/5, 32/63, 5/9) and sameness in others (3/7, 10/21; and 1/3 for the six-point set, which is not connected). For edges on N marks the share is 4(N − 2)/(N(N − 1)), which falls toward 0 as N grows.
+**So (my reading).** All under the round process S0 to S5: from one item per member the weights stay uniform; from other starts they end at equal weight if the reach hangs together and has more than 3 meanings (Dec 26), keep a lasting swing at one qubit, and go to one piece in split reaches. So the weights depend on the family, and on the start only at one qubit and in split reaches (corrected Dec 28, audit L2-16). A single reading by a member of the family is then fixed by the family. Otherness leads in some families (8/15, 3/5, 32/63, 5/9) and sameness in others (3/7, 10/21; and 1/3 for the six-point set, which is not connected). For edges on N marks the share is 4(N − 2)/(N(N − 1)), which falls toward 0 as N grows.
 
-So "which weights" comes down to "which family", and that is a fact about the given otherness table (F2), which the register leaves supplied.
+So, in the round process, "which weights" comes down mostly to "which family", and the family is a fact about the given otherness table (F2), which the register leaves supplied (corrected Dec 28, audit L2-16).
 
 ## Two readings at once (Dec 26)
 
-Check: `../tools/joint_check.py` (log beside it), exact. Each family carries its own uniform weight. So take two distinct probes p and q in a family, and read a member w with that weight. Does the correlation of their ±1 readings depend on how p and q compare with each other?
+Check: `../tools/joint_check.py` (log beside it), exact. Take a family with uniform weight under the round process: one item per member, or a connected family of more than 3 meanings in the limit (corrected Dec 28, audit L2-17, applying G-10). Take two distinct probes p and q in a family, and read a member w with that weight. Does the correlation of their ±1 readings depend on how p and q compare with each other?
 
-**In the full family, no.** The covariance of the two ±1 readings is the same for probes that compare positively and for probes that compare silently: −16/225 at rank 4 and −64/3,969 at rank 6, which is −N/(N − 1)²; the correlation is −1/(N − 2) (checked). (Corrected after the fourth audit: these numbers are covariances; version 51 called them correlations.) Over the whole space, zero included, every two distinct probes read exactly uncorrelated. That is the standard fact that the ±1 readings are characters of the space, and distinct characters are orthogonal (checked). The small negative correlation is the missing zero meaning again. At rank 4, the edges on 6 marks are the full family and behave the same (checked), as the classification says.
+**In the full family, no.** The covariance of the two ±1 readings is the same for probes that compare positively and for probes that compare silently: −16/225 at rank 4 and −64/3,969 at rank 6, which is −N/(N − 1)²; the correlation is −1/(N − 2) (checked: −1/14 at rank 4, −1/62 at rank 6; corrected Dec 28, audit L2-19: the script used to compute only covariances and call them correlations; it now computes both). (Corrected after the fourth audit: these numbers are covariances; version 51 called them correlations.) Over the whole space, zero included, every two distinct probes read exactly uncorrelated. That is the standard fact that the ±1 readings are characters of the space, and distinct characters are orthogonal (checked). The small negative correlation is the missing zero meaning again. At rank 4, the edges on 6 marks are the full family and behave the same (checked), as the classification says.
 
 **In every other family tested (ranks 4 and 6, one item per member), yes.** The covariance is one number for positive pairs and another for silent pairs. Checked:
 
@@ -98,7 +100,7 @@ Check: `../tools/joint_check.py` (log beside it), exact. Each family carries its
 | 6 | the smaller quadratic set (= edges on 8 marks) | 6/49 | −8/49 |
 | 6 | edges on 7 marks | 20/441 | −64/441 |
 
-**So (my reading).** The full space hides from its readings how its probes compare. Whether two probes are other to each other, and so whether their order matters, cannot be seen in the joint statistics of what they read. Every smaller family shows it. In plain words: the full space is the one where readings are as independent as they can be (orthogonal, up to the missing nothing), and that independence is exactly what hides the otherness between the probes themselves.
+**So (my reading).** The full space hides from its readings how its probes compare. Whether two probes are other to each other, and so whether their order matters, cannot be seen in the joint statistics of what they read. Every smaller family tested (ranks 4 and 6) shows it. In plain words: among the families tested, the full space is the one where readings are as independent as they can be (corrected Dec 28, audit L2-18, applying G-09) (orthogonal, up to the missing nothing), and that independence is exactly what hides the otherness between the probes themselves.
 
 **Limits.** Pairs of readings only; single-member draws with the family's own weight; ranks 4 and 6.
 
@@ -108,7 +110,7 @@ Check: `../tools/many_readings_check.py` (log beside it): every independent set 
 
 **The result.** Take k probes, none of which is a sum of the others. Read a member w of the full family with its own weight (uniform on the nonzero meanings). Then each of the 2^k reading patterns occurs N/2^k times, except the all-silent pattern, which occurs once fewer (checked). With a full set of d probes (k = d), each pattern occurs once and the all-silent pattern never: the readings name w, and w is never nothing.
 - For probes that are sums of others, the readings add the same way (checked).
-- The single-reading share (N/2)/(N − 1) and the pair correlation −N/(N − 1)² of the earlier sections are the cases k = 1 and k = 2.
+- The single-reading share (N/2)/(N − 1) and the pair covariance −N/(N − 1)² (corrected Dec 28, audit L2-20) of the earlier sections are the cases k = 1 and k = 2.
 
 **So (my reading).** Under its own weight, the full family's readings are as uniform as possible, with one exception: the pattern "silent to every probe", which would mean "nothing", is one short. Every pattern of readings is equally likely except "nothing". The full family's weight knows only that what is read is not nothing. This joins the three earlier findings into one fact:
 - a single reading leans toward "other";
@@ -138,9 +140,9 @@ Check: `../tools/born_weights_check.py` (log beside it), exact. Quotes Q350 to Q
 **The route.** The minimum-recovery study derives the qubit Born rule from a tie requirement. Two preparations are compared "with the same randomly chosen charge i, then forget i." (Q350). Its counting holds "for any fixed sampling weights a,b,c ≥ 0 summing to one." (Q351). The tie requirement then forces "a = c and b = c. All three weights are 1/3." (Q352), and gives p = (1 + s·n)/2. The study states the catch itself: "The tie principle is equivalent to the probability rule in these protocols, so it is an empirical assumption, not a logical consequence of difference." (Q353).
 
 **What the process gives.**
-- At rank 2 the full family is exactly the three charges X, Y, Z. The bare process (decisions 1 to 4, reading I), started with one item per charge, keeps their weights at 1/3 each after every round (checked).
+- At rank 2 the full family is exactly the three charges X, Y, Z. The session-built round process (decisions 1, 2 and 4, premise P2, S0 to S5; corrected Dec 28, audit L2-02), started with one item per charge, keeps their weights at 1/3 each after every round (checked).
 - So, from that start, the process's own weights are the same 1/3 that the tie requirement forces. Identifying the study's classical random choice of which test to run with item counts in the process is my reading.
-- From F2's minimal start (two charges only) the weights are never 1/3; they settle into a two-step cycle, about 0.41, 0.41, 0.17 and then 0.23, 0.23, 0.54 (checked).
+- From F2's minimal start (two charges only) the weights are never 1/3; they settle into a two-step cycle, about 0.41, 0.41, 0.17 and then 0.23, 0.23, 0.54 (checked; two traces per pair). Under S3, one trace per pair, the phases are about 0.37, 0.37, 0.26 and 0.29, 0.29, 0.42 (corrected Dec 28, audit L2-06).
 - With weights 1/3, the study's counting gives d = (s·n)/3, and the Born rule p = (1 + s·n)/2 is the same statement as the study's p = 2 − 3q (checked on 200 random cases).
 
 **So (my reading).** In the study the weights are not a second input: its counting holds for any weights, and the tie requirement forces them to 1/3 (Q351, Q352). So the process's 1/3 removes no premise of the route. What it shows is consistency: from a full start, the frame's own weights agree with what the tie requirement forces, and from the minimal start they do not. The Born rule is not derived here; the tie requirement, equivalent to the rule (Q353), is still its one premise. (Corrected after audit H: the first version called the weights one of "two inputs" and said the process supplied it.)
@@ -166,32 +168,34 @@ Check: `../tools/construction_check.py` (log beside it), exact fractions.
 ## Are constructed terms items? The theory says no (Dec 26)
 
 Billy, on whether to adopt "constructed terms are items": "Idk, search deeply and follow the obelisk math and logic and theory". Check: `../tools/constructed_items_check.py` (log beside it). It runs the .obl force judgment over two readings and four starts at rank 4:
-- reading A: the items are the start plus the performed traces (decisions 1 to 4);
+- reading A: the items are the start plus the performed traces (decisions 1, 2 and 4, premise P2, in the round process S0 to S5; corrected Dec 28, audit L2-02);
 - reading C: every term built with `other` is an item.
 
 | Question | Reading A | Reading C |
 |---|---|---|
 | the zero meaning is an item | ForcedFalse | ForcedTrue |
-| every performed trace is a new item (decision 2) | ForcedTrue | ForcedFalse |
+| every performed trace is a new item (decision 2) | ForcedTrue (true by construction of reading A) | ForcedFalse |
+
+(Corrected Dec 28, audit L2-21: the A value of the second row was hard-coded True in the script. It is now computed, but it holds by construction: a trace is the tree of its pair, and U grows only by performed pairs. The C value of that row also follows from construction, since the term set is built to the same depth bound as the traces. So the second row is a consistency check, not evidence.)
 
 **Why.**
 - Under A, zero never appears. Comparison is alternating (F7), so no pair u, u is positive. A positive pair has u ≠ v, so its trace u + v is never zero.
 - Under C, every trace that can be performed is already in U, because it is a term built with `other`. So no performance makes a new item, against decision 2 ("a performed trace is a new item"). Under C, zero is always an item, since `[p,p]` is constructible (F6).
 
 **What the material says.**
-- .obl's `line` "rejects 1-end idle collapse `p == q`" (Q361). The idle self-pair is no state.
+- .obl's `line` "rejects 1-end idle collapse `p == q`" (Q361). It refuses a line whose two ends are equal. Whether that bears on zero being an item is my reading (corrected Dec 28, audit L2-22).
 - A search of the whole collection agrees. The language reference: "A generated profile need not have an original item representing it." (Q362). The .obl checker: "cannot implicitly cast Profile to Port[{}]: generated profiles are not boundary ports" (Q363). A study of admission: "Granting every nonzero query a port fails immediately in the rank-ten example." (Q364). The implementation edition (Dec 20): "A generated profile is a denotation. An admitted actor is an occurrence with permission." (Q365). No source puts a weight on derivations.
 - The newest Drive synthesis (Dec 23) says of a derived profile: "This derived ninth profile is already algebraically present in the first eight-dimensional space." (Q359) "A derived profile is not self-admitting" (Q322). "A roster supplied by the compiler is not a derivation of enlistment." (Q360).
 
-**So (my reading).** The math and the material agree. A constructed term is *present*, as a meaning in the comparison space, but it is not an *item*: it does not take part until it is performed. Reading C contradicts decision 2 and .obl's no-idle rule. So it should not be adopted.
+**So (my reading).** The math and the material agree. A constructed term is *present*, as a meaning in the comparison space, but it is not an *item*: it does not take part until it is performed. Reading C contradicts decision 2. (.obl's `line` refuses a line with equal ends; whether that bears on zero being an item is my reading.) So it should not be adopted (corrected Dec 28, audit L2-22).
 
-**What this does to the previous section.** The piling-up result is a fact about the meaning space, not a weight on items, and even there readings even out only from starts that no probe reads all alike. Under the adopted decisions, items come only from the start and from performances. So the weights are still the process's, and they still depend on the start, as `OBELISK-ON-ITSELF.md` found. The open question stays the start.
+**What this does to the previous section.** The piling-up result is a fact about the meaning space, not a weight on items, and even there readings even out only from starts that no probe reads all alike. Under decisions 1, 2 and 4, items come only from the start and from performances. So the weights are still the round process's (S0 to S5). Beyond one qubit, for a reach that hangs together, the start matters only through which family it reaches (next section) (corrected Dec 28, audit L2-23: it said the weights "still depend on the start" and "the open question stays the start").
 
 ## The process forgets its start beyond one qubit (Dec 26)
 
 Billy: "Idk, forcibly using obelisk algorithm. Find new breakthroughs if they exist. This is how we answer questions". Check: `../tools/whole_fibre_check.py` (log beside it).
 
-**The fibre.** Of what the register fixes, decisions 1 to 4 leave the start open: F2's given otherness table on the starting items. That table also fixes the meanings (spanned by the items' own rows, F7) and the comparison (extended bilinearly, F8). (This corrects version 65's "two unrecorded things": the comparison table is the start's own.) The runs also make choices the decisions do not fix: one trace per performed pair, weights as item counts per meaning round by round, each pair performed once, and a finite start (F7 notes finite rank is not implied by F1 and F2). A symmetric yes/no table with no self-otherness is a graph, so the fibre is every finite graph with at least one edge. All of them up to 6 items were run, up to relabelling: 202 starting tables.
+**The fibre.** The register fixes no process. The runs use a session-built one (S0: every positive comparison performed; S1: in rounds; S2 to S5). Within it, decisions 1, 2 and 4 and premise P2 leave the start open: F2's given otherness table on the starting items (corrected Dec 28, audits L2-02 and L2-24). That table also fixes the meanings (spanned by the items' own rows, F7) and the comparison (extended bilinearly, F8). (This corrects version 65's "two unrecorded things": the comparison table is the start's own.) The runs also make choices the decisions do not fix: one trace per performed pair, weights as item counts per meaning round by round, each pair performed once, and a finite start (F7 notes finite rank is not implied by F1 and F2). A symmetric yes/no table with no self-otherness is a graph, so the fibre is every finite graph with at least one edge. All of them up to 6 items were run, up to relabelling: 202 starting tables.
 
 **Why the limit is simple.** Counts grow so fast that each round's newest items swamp all older ones. So the shares follow one map: a meaning's new share is the sum, over positive pairs adding up to it, of the products of their shares. Iterated from the exact state after 11 rounds; cross-checked against the exact process for 20 rounds.
 
@@ -199,12 +203,14 @@ Billy: "Idk, forcibly using obelisk algorithm. Find new breakthroughs if they ex
 
 | Question | Verdict |
 |---|---|
-| a step happens; no last step | ForcedTrue |
+| under the session's round process (S0 to S5): a step happens (by construction of the fibre: every table has an edge); no last step | ForcedTrue |
 | no performance makes zero | true by the alternating form (the run pairs only distinct meanings, so this is not a test) |
 | the shares settle into a limit of period at most 2 | ForcedTrue |
 | the shares end at equal weight on what is reached | Free |
 | ... given that the reached family hangs together (positive pairs connect it) and has more than 3 meanings | **ForcedTrue** |
 | every connected reached family has the same number of positive pairs per meaning | ForcedTrue |
+
+Every verdict above is over this fibre only: starting tables up to 6 items, run in the session's round process (S0 to S5) and, for the limits, the newest-items map (S6). Convergence is checked, not proved. With the register's own traces (ordered single acts, F20), "no last step" does not hold as a theorem: see `SEQUENTIAL-TRACES.md` (corrected Dec 28, audits L2-25 and L2-26, applying ADH-25).
 
 | Reached family | Meanings | Contraction ratio | Starts | Ending at equal weight |
 |---|---|---|---|---|
@@ -225,7 +231,7 @@ With the record "does the reach hang together, and how many meanings", every gro
 For edges on d marks, A is the triangular graph (pairs sharing one mark), with eigenvalues 2(d − 2), d − 4 and −2, and m = d − 2. So the ratio is max(d − 4, 2)/(d − 2) for d ≥ 5: 2/3, 1/2, 3/5, 2/3, 5/7, 3/4 at d = 5 to 10 (`contraction_ratio_check.py`). It stays below 1 but rises toward 1. (Corrected after audit I: the first version fitted a wrong pattern to d = 3, 5, 7.) A ratio below 1 makes equal weight attracting near itself. That every start in the family reaches it is checked over the fibre and on random larger tables, not proved.
 
 **So (my reading).** This reverses the Dec 25 conclusion that "a measure is not produced by running":
-- **Beyond one qubit, equal weight is produced by running** (here "a measure" means the limiting share of item counts per meaning). From every starting table checked whose reach hangs together and has more than 3 meanings, the process forgets everything about its start except which family it reaches, and ends at exactly equal weight per meaning. The start's lasting trace is the family, the positive closure of the start.
+- **Beyond one qubit, under the session's round process (S0 to S5) and in its newest-items limit, equal weight is reached from every start checked** (here "a measure" means the limiting share of item counts per meaning; corrected Dec 28, audit L2-26: it said "equal weight is produced by running"). From every starting table checked whose reach hangs together and has more than 3 meanings, the process forgets everything about its start except which family it reaches, and ends at exactly equal weight per meaning. The start's lasting trace is the family, the positive closure of the start.
 - **One qubit is the one connected exception.** Its ratio is exactly 1, so a departure from equal weight neither grows nor decays, and the start is remembered for ever. That is the case the Dec 25 section measured. So equal weights 1/3 at one qubit are not produced by running; at higher ranks, connected, equal weight was produced from every start checked.
 - **Split reaches** (silent pieces) do not keep their balance: between pieces a share goes roughly as its square, so the leading piece takes all the weight, unless the pieces are exactly tied (checked; corrected after audit I). The start decides which piece wins.
 
@@ -237,7 +243,7 @@ Checks: `../tools/one_qubit_check.py` and `../tools/larger_tables_check.py` (log
 
 **One qubit: an exact reciprocal cycle.** At rank 2 each of the three meanings comes from exactly one positive pair, made of the other two. So a meaning's new share is proportional to the product of the other two shares, which is the product of all three divided by its own. Each step of the map therefore sends the shares to their reciprocals, normalised, and two steps give back the same shares (exact for shares all positive, checked on 200 points; the process's own start, with a zero share, is not returned to: the swing is set by the early rounds). Two consequences, checked in the exact process from four starts:
 - the shares alternate for ever between a split and its reciprocal; this is the memory the Dec 25 section found;
-- the two phases multiply to the same number for every meaning, so their geometric mean is exactly the equal split 1/3, 1/3, 1/3, from every start.
+- the two phases multiply to the same number for every meaning, so in the limit their geometric mean is the equal split 1/3, 1/3, 1/3 (exact for the newest-items map; approached in the exact process from the four starts checked; corrected Dec 28, audit L2-32).
 
 So at one qubit equal weight is not where the process ends, but it is the exact centre of its two phases.
 
@@ -303,15 +309,15 @@ Check: `../tools/far_region_check.py` (log beside it).
 
 **The skeleton.** When shares are extremely lopsided, each sum of products is dominated by its largest term. So in log terms the map becomes max-plus: a meaning's new log-share is the largest, over positive pairs adding up to it, of the sum of their log-shares. This skeleton is scale-free.
 
-**The skeleton does not reliably pull shares together.** Generic arrangements keep part of their starting spread of log-shares: a median of 4% to 17% depending on the family at step 400, the same as at step 200 in 95% to 100% of starts (the check compares steps 200 and 400; it does not prove a cycle). Some grid arrangements (log-shares 0, 1, 2) keep at least their starting spread; others collapse to spread 0. So the largest-term part alone does not reliably bring a lopsided start in. (Corrected after audit J: the first version said grid starts keep twice their spread and that the skeleton never brings a start in, and cited exact integer arithmetic that no check script does.)
+**The skeleton does not reliably pull shares together.** Generic arrangements keep part of their starting spread of log-shares: a median of 4% to 17% depending on the family at step 400, the same as at step 200 in 95% to 100% of starts (the check compares steps 200 and 400; it does not prove a cycle). Some grid arrangements (log-shares 0, 1, 2) keep at least their starting spread; others shrink it, some to 0 and some to half (a rerun on Dec 28; the script counts only those that keep their spread; corrected Dec 28, audit L2-29). So the largest-term part alone does not reliably bring a lopsided start in. (Corrected after audit J: the first version said grid starts keep twice their spread and that the skeleton never brings a start in, and cited exact integer arithmetic that no check script does.)
 
-**The real map does.** Computed in log space (so astronomically lopsided starts do not underflow), it reached log-spread 0.5 from every start tested: log-spreads 10, 100, 1,000 and 10,000, and the grid arrangements scaled up. The number of steps grows with the starting log-spread (from 10,000 it took hundreds to tens of thousands of steps). Whether the growth is proportional is not shown: the counts are uneven, and the check only requires that steps from 10,000 exceed three times steps from 100.
+**The real map does.** Computed in log space (so astronomically lopsided starts do not underflow), it reached log-spread 0.5 from every start tested: log-spreads 10, 100, 1,000 and 10,000, and the grid arrangements scaled up. The number of steps grows with the starting log-spread (from 10,000 the slowest start in each family took from about 470 to about 13,400 steps; corrected Dec 28, audit L2-31). Whether the growth is proportional is not shown: the counts are uneven, and the check only requires that steps from 10,000 exceed three times steps from 100.
 
-**So (my reading).** What the skeleton drops is how many pairs contribute to each meaning. That count adds at most about log(2m) to a log-share in one step, and it is exactly what breaks the skeleton's cycles and pulls the shares in, steadily, from however far out. Near equal weight the geometric-mean contraction (previous section) takes over. A proof would need to show that the count always wins against the skeleton's cycles; that is not done.
+**So (my reading).** What the skeleton drops is how many pairs contribute to each meaning. That count adds at most about log(2m) to a log-share in one step. In every start tested (log-spread up to 10,000) the real map came in, in uneven numbers of steps. Whether the count always beats the skeleton is not shown (corrected Dec 28, audit L2-30: it said the count "breaks the skeleton's cycles and pulls the shares in, steadily, from however far out"). Near equal weight the geometric-mean contraction (previous section) takes over. A proof would need to show that the count always wins against the skeleton; that is not done.
 
 (An artifact was caught on the way: a run that did not re-centre the values let them grow to about 2^400, where rounding made the spread look like 0.)
 
-## The families are the Pauli Lie algebras (Dec 26)
+## The families read as Pauli Lie algebras: a proposed reading, not adopted (Dec 26; heading corrected Dec 28, audit L2-28)
 
 Check: `../tools/operator_reading_check.py` (log beside it), explicit matrices.
 
@@ -334,7 +340,7 @@ For two Paulis the commutator is 2PQ when they anticommute and 0 when they commu
 | so(2^n), sp(2^n) | about 2/(2^(n−1) ± 1): fast |
 | so(d), free fermions (Majorana pairs) | max(d−4, 2)/(d−2): slower and slower as modes grow |
 
-So the exponentially large algebras mix ever faster as they grow, while the free-fermion algebra mixes ever more slowly, though it still reaches equal weight at every finite size. (The first version said this echoes that free fermions do not thermalize; audit J notes the analogy points the wrong way, since here they do reach equal weight. Withdrawn.)
+So the exponentially large algebras mix ever faster as they grow, while the free-fermion algebra mixes ever more slowly. Equal weight stays a local attractor at every finite size (ratio below 1); that every start reaches it is checked only on the families and starts tested, edges up to 9 marks (corrected Dec 28, audit L2-27: it said "it still reaches equal weight at every finite size"). (The first version said this echoes that free fermions do not thermalize; audit J notes the analogy points the wrong way, since here they do reach equal weight. Withdrawn.)
 
 **Limits.** The matrix checks cover up to 3 qubits and 6 modes. The outside classification is cited from its own statement, not re-proved here.
 
@@ -342,7 +348,7 @@ So the exponentially large algebras mix ever faster as they grow, while the free
 
 Check: `../tools/reading_law_check.py` (log beside it). Billy: "Follow the math and logic and theory and obelisk foundations, that is how we answer all questions".
 
-Obelisk's own observables are readings: a probe a reads a meaning v as B(a, v). Over the current shares p, write the probe's reading bias as r(a) = Σ_v p(v)·(−1)^B(a,v); it reads 1 with share (1 − r(a))/2. Each generation is the sum of two independent draws given that they are other. Working that through in readings gives an exact law:
+Obelisk's own observables are readings: a probe a reads a meaning v as B(a, v). Over the current shares p, write the probe's reading bias as r(a) = Σ_v p(v)·(−1)^B(a,v); it reads 1 with share (1 − r(a))/2. Read as a draw (my reading), each generation is the sum of two independent draws given that they are other (corrected Dec 28, audit L2-33, applying ADH-27). Working that through in readings gives an exact law:
 
 r′(a) = [ r(a)² − W(a) ] / [ 1 − W(0) ],  with W(a) = Σ_b p(b)·(−1)^B(a,b)·r(a + b).
 
@@ -352,4 +358,4 @@ r′(a) = [ r(a)² − W(a) ] / [ 1 − W(0) ],  with W(a) = Σ_b p(b)·(−1)^B
 
 Checked against the share map on the full family at ranks 2, 4 and 6, for 150 random shares (largest error 4 × 10⁻¹⁴). A first derivation dropped the factor (−1)^B(a,b) in W and failed the check.
 
-**So (my reading).** The bare process can be stated entirely in Obelisk's own observables, with no operators: every probe's next reading is fixed by the present readings and shares. Composition multiplies readings, and the otherness of the pair corrects the product. This is a reformulation, not yet a proof of convergence, but it puts the question in the frame's own terms: does every probe's bias tend to the family's equal-weight bias?
+**So (my reading).** The newest-items share map of the session's round process (S6, given S0 to S5) can be stated in readings, with no operators (corrected Dec 28, audit L2-33: it said "the bare process can be stated entirely in Obelisk's own observables"): every probe's next reading is fixed by the present readings and shares. Composition multiplies readings, and the otherness of the pair corrects the product. This is a reformulation, not yet a proof of convergence, but it puts the question in the frame's own terms: does every probe's bias tend to the family's equal-weight bias?

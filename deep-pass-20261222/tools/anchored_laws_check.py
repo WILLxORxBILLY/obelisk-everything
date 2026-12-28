@@ -3,7 +3,13 @@ which belongs to a formulation): every law built from the leaves anchored at u, 
 (as in bare_law_check.py). Run each through the process under reading I, from one item per nonzero meaning:
 every selected pair of distinct existing items is performed once and leaves a trace with profile T_u(v).
 Sort the laws: which perform no positive comparison (excluded by decision 1), which stop, which never stop, and what
-the ones that never stop reach. Own code, Python 3, exact integers."""
+the ones that never stop reach. Own code, Python 3, exact integers.
+The run is the session-built round process (PREMISE-LEDGER.md S1, S4, S5), with a selected silent pair leaving a copy
+T_u(v) = v (the copy convention) unless stated; it is not the register's trace (SEQUENTIAL-TRACES.md). "Never stops" means
+"still growing in round 6".
+(Added Dec 28, audit L2-42: the script now also computes, for the laws that never stop, which set of meanings is still
+growing (all, all but w, the meanings other to w, or meanings silent to w other than w itself) and whether the counts per
+meaning after round 6 are equal. Before, FORMULATIONS.md stated these without a check script.)"""
 def space(k):
     def B(u, v):
         s = 0
@@ -33,7 +39,7 @@ for k, silent_mode in ((1, 'copy'), (2, 'copy'), (3, 'copy'), (2, 'nothing')):
     T = lambda a, x: x ^ (a if B(a, x) else 0)
     sel = lambda L, u, v: (L >> pairs.index((u, v))) & 1
     out = {'no positive': 0, 'stops': 0, 'never stops': 0}
-    reach_sizes = {}; stop_rounds = {}; stopper_ok = True
+    reach_sizes = {}; stop_rounds = {}; stopper_ok = True; kinds = {}; unequal = 0
     for L in laws:
         if not any(sel(L, u, v) and B(u, v) for u in nz for v in nz):
             out['no positive'] += 1; continue
@@ -60,10 +66,21 @@ for k, silent_mode in ((1, 'copy'), (2, 'copy'), (3, 'copy'), (2, 'nothing')):
             out['never stops'] += 1
             grow_set = frozenset(x for x in nz if cur[x] > prev[x])
             reach_sizes[len(grow_set)] = reach_sizes.get(len(grow_set), 0) + 1
+            if grow_set == set(nz): kind = 'all'
+            elif grow_set == set(nz) - {w}: kind = 'all but w'
+            elif grow_set == {x for x in nz if B(w, x)}: kind = 'other to w'
+            elif grow_set <= {x for x in nz if not B(w, x) and x != w}: kind = 'silent to w, not w'
+            else: kind = 'unnamed'
+            kinds[(kind, len(grow_set))] = kinds.get((kind, len(grow_set)), 0) + 1
+            unequal += len({cur[x] for x in nz}) > 1
     print('[silent pairs: %s] ' % ('leave a copy T_u(v) = v' if silent_mode == 'copy' else 'produce nothing'), end='')
     print('N = %d: %d laws with one anchor; %s; the ones that stop do so after rounds %s; the ones that never stop keep growing in %s meanings'
           % (len(P), len(laws), out, dict(sorted(stop_rounds.items())), dict(sorted(reach_sizes.items()))))
     check(' N = %d (%s): some anchored laws meet decision 1 and stop, and some never stop' % (len(P), silent_mode), out['stops'] > 0 and out['never stops'] > 0)
+    check(' N = %d (%s): the set still growing in round 6 is, for every law that never stops, one of the named sets: %s'
+          % (len(P), silent_mode, dict(sorted(kinds.items()))), not any(kd == 'unnamed' for kd, _ in kinds))
+    print('      N = %d (%s): %d of the %d laws that never stop have unequal counts over the %d nonzero meanings after round 6'
+          % (len(P), silent_mode, unequal, out['never stops'], len(nz)))
     if silent_mode == 'copy':
         check(' N = %d: every law that stops performs, among positive pairs, exactly those with both items other to the anchor (what they produce is silent to the anchor)' % len(P), stopper_ok)
 print('ALL PASS' if ok else 'SOME FAIL')
