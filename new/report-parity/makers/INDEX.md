@@ -28,3 +28,30 @@ python3 -IB native/replay_makers.py /workspace/scratch/leancheck/objs \
 [Native explanation](native/MAKERS.md) · [source](native/Makers.obl) · [receipt](native/Makers.json) · [certificate](native/Makers.cert.lean) · [Lean log](native/Makers.lean.log) · [replay](native/replay_makers.py) · [run log](native/replay_makers.log).
 
 All 19 native judgments passed and all 19 single reversals were rejected. There are 24 printed certificate reports. The Python check also compares all 25 columns with an independent enumeration and replays two concrete word realizations. The locked Rust build and dictionary stand-in are the [same as before](../six/INDEX.md). Raw certify exits 2 due to its missing StandardComplexity module. The separately checked certificate omits only that unused import. These checks validate concrete computations. The general necessity arguments are separate.
+
+## Completing the partial table
+
+[Derivation](COMPLETION.md) · [Universal and countermodel replay](logs/universal.txt) · [Turn history and coordinate replay](logs/orbit.txt)
+
+| Scope | Source and reports |
+|---|---|
+| Signed completion, centre, quaternionic and dihedral presentations | [Completion](Completion.lean) [30](logs/Completion.log) |
+| Sign, exchange and squares in an arbitrary group | [ForcedSquares](ForcedSquares.lean) [6](logs/ForcedSquares.log) |
+| Exact generated subgroup and size | [ForcedOrder](ForcedOrder.lean) [4](logs/ForcedOrder.log) |
+| Universal mapping property | [Universal](Universal.lean) [5](logs/Universal.log) |
+| Arbitrary turn words, exact permutation counts, shortest global flip | [Orbit](Orbit.lean) [16](logs/Orbit.log) |
+
+The actual products of the two control tables have the [native word check](native/MAKERS.md). The permutation group names in the exposition are identified by hand.
+
+## Arbitrary fibres
+
+[Proof, hypotheses and counterexamples](FIBRES.md)
+
+| Scope | Source and reports |
+|---|---|
+| Deriving addition and all six products in arbitrary types | [Fibres](Fibres.lean) [16](logs/Fibres.log) |
+| Derived coordinate operation, transport and square of each turn | [Reconstruction](Reconstruction.lean) [7](logs/Reconstruction.log) |
+| Right involutions with order distinction and general two-sided obstruction | [SharpNine](SharpNine.lean) [8](logs/SharpNine.log) |
+| Cyclic symmetry and return without transport | [CyclicNine](CyclicNine.lean) [9](logs/CyclicNine.log) |
+
+[Coordinate build](logs/orbit.txt) · [Countermodel build](logs/universal.txt). The equivalence in the text uses the historical round theorem in one direction. The formal converse derives and verifies the normalized table. Passing from the disjoint union to the historical reading, the vector space terminology and the generated-pair discussion are hand arguments.

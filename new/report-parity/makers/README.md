@@ -61,3 +61,11 @@ The last condition leaves the quaternionic partial table, up to renaming. The ot
 ## Scope
 
 The register gives a binary comparison and a turn on meanings. The hypotheses that a record is composable, that the makers are separately recoverable and that a fixed reversal is distinguished are tests on a finer reading. The bare profile cannot read this extra distinction. No selection of a reading, clock, direction, group law on silent pairs or physical interpretation follows here.
+
+## Two group questions
+
+[Completions and turn histories](COMPLETION.md) distinguishes the universal group of the active partial products (order eight) from the actual group of right turns (order 24 or 48). A common word that flips all six readings while fixing their meanings exists precisely in the dihedral cases. The shortest such word has four actors.
+
+## Beyond the minimum
+
+[Arbitrary state sets](FIBRES.md) gives a converse to the framework's return lemma. Cyclic return and three families of exchanges force addition with $a+a=0$ and one common displacement recording the difference between orders. Two explicit nine-state examples isolate what fails without the hypotheses.
