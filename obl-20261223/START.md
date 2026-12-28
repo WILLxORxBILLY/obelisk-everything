@@ -52,6 +52,7 @@ It builds the .obl compiler from this repo, runs every program, turns every clai
 29. Two launches that meet join their i-groups into one. One meeting of one i-wire from each fixes the hand of every member of both, and a meeting that closes a cycle is forced. Which way the second launch reads the shared i is the reply: a relabel no count of that launch alone can see.
 30. Checked against the record's meeting of independently continuing expressions (Dec 20): two meet, two change, two remain two; no private state leaks; the meeting is symmetric. All hold. The hand between launches is junction state, not private state: N − 1 bits for N launches.
 31. The record's Markov claim for wiring holds in every part: the star and triangle, the update law (proved for any number of ports), and its table of counts, number for number. G and K fix the wiring up to 6 expressions (29,388 classes). Pairwise bits fail Markov every time they are ambiguous. The star and triangle are Whitney's exception (1932).
+32. G and K fix the wiring for any number of expressions (proof in `obl/README.md`; lemmas in `checks/Wiring.lean`). Rebuild each port's star: two expressions sharing one port, plus every expression that meets both and is not a triangle with them; the rest are parallel classes. Only pairs and triples of K are needed, and one turn does the same.
 
 Many of these were proved in the collection before. `obl/README.md` says which, and where.
 
