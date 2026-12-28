@@ -1,6 +1,6 @@
 # Grounding: what the comparison can say, what it can make, and where the area results stand
 
-Agent-written, Dec 26 to 28, 2026, for Billy, by the Maldacena session. He asked to "rigorously ground everything in .obl and obelisk algorithm and theory". Nine runs of the algorithm come first. Then each earlier result from this thread is traced to the register, or marked as outside it.
+Agent-written, Dec 26 to 28, 2026, for Billy, by the Maldacena session. He asked to "rigorously ground everything in .obl and obelisk algorithm and theory". Eleven runs of the algorithm come first. Then each earlier result from this thread is traced to the register, or marked as outside it.
 
 **[.obl]** = decided by `obelisk-lang`, with the stand-in core. **[Lean]** = every size, unless I say otherwise. **[scan]** = all cases of the size named. **[mine]** = my reading.
 
@@ -12,7 +12,7 @@ Agent-written, Dec 26 to 28, 2026, for Billy, by the Maldacena session. He asked
 4. **Dissolved for questions, not for counts.** Which comparisons get made (steps 79 and 81) is open in the register. But in the bare frame the answer changes nothing that any question can read. Every rule leaves the same things present, comparing the same way. It does change how many copies there are, so it matters where copies are counted (Run D). With more pairs, a question sees one thing only: whether a sum is left out (Run E).
 5. **A repeat is an event, not a thing.** Making the same comparison again adds to the history and to nothing else. This follows from the primitives alone (Runs F and G).
 6. **What counts as a step depends on what may be read of a thing.** By comparisons alone, one x and one y have exactly one step. "Every new comparison is a step" is the same statement as decision 2 (Run H).
-7. **A rule that counts cannot stop and cannot withhold.** If who went first does not decide what there is, it makes everything that can be built, as "make every comparison" does (Run I).
+7. **From one x and one y, a rule that counts cannot stop and cannot withhold.** If who went first does not decide what there is, it makes everything that can be built, as "make every comparison" does (Run I). The start matters. It is the same from a start with as many of each meaning. From every other start with two meanings or more, some rule that counts withholds a comparison for ever (Run J). With more than one pair it is the same question: is the start already closed and equal? If it is, nothing can be withheld. If it is not, something can, except from one x and one y. That is proved when some meaning is there twice or more, and it is settled case by case on two pairs (Run K).
 8. **The area results are partly grounded.** Recovery, even crossings and "the least area is an AND" are `.obl`. The amounts (entropy, log₂ 3, the triangle law) are not. They need pooled counts, which `.obl` has no judgment for.
 
 The new `.obl` files hold 1,054 judgments in 30 files. All hold. A second evaluator (`algorithm-20261223/checks/obl_eval2.py`, on branch `claude/obelisk-algorithm-walkthrough`) agrees on all 1,054. Turned round, none of the 1,054 is accepted. Seven files use words outside the eight (`build`; `word`, `enact`; `perp`). The rest use the eight words, plus `model`, which the reader still needs.
@@ -320,7 +320,7 @@ No finite list of yes-or-no readings gives that. [Lean: `finite_views_miss_steps
 
 ---
 
-## Run I. Can a rule that counts hold a comparison back?
+## Run I. From one x and one y, can a rule that counts hold a comparison back?
 
 Steps 79, 81, 93 and 97 ask which comparisons get made. A rule of the present state reads meanings only (decision 4), and with the least view not even how many there are (step 97). Step 97 adds that a view which shows counts brings the question back. This run settles that case.
 
@@ -353,9 +353,105 @@ The scan also ran every rule that counts, up to 7 things (15,438 cases at that s
 1. *Forced:* a rule that counts, under the two premises, makes the same things as "make every comparison". The premise "no anchor beyond the pair" (P2) is not used.
 2. *What a rule can read, and what is settled:* which meanings are present (step 97); how many (this run); how a thing was built (step 95: such a rule reads one thing more, so it is supplied).
 3. *Limits.* One pair, from one x and one y. The second premise is adopted, not derived: without it, step 93 ranks rules and does not forbid any. `.obl` has no word that counts, so this run has no `.obl` file.
-4. *Next:* starts with more than one pair.
+4. *Next:* other starts on one pair (Run J), then more than one pair.
 
 **Outcome.** Force, for rules that count.
+
+---
+
+## Run J. From which starts can a rule that counts stop, or withhold?
+
+Run I begins with one x and one y. Is its result special to that start?
+
+**Formulation.** X: rules that count, as in Run I. S: one pair, and a start with any number of things of each of its three meanings. "Stops" means: the rule acts, and every run ends with the same things. T: which starts let some rule stop?
+
+**Force.** Some rule stops exactly when two things are true of the start. [Lean: `stops_iff`]
+1. All three meanings are there.
+2. One of them is strictly the most common.
+
+**Why.**
+- *If both are true,* this rule stops: "compare u with v only when what they make is strictly the most common". It only ever makes more of the most common meaning, and it ends when the two rarer kinds are used up. [Lean: `rarer_stops`]
+- *If not,* two meanings are tied somewhere, or one is missing. A rule that counts cannot tell tied meanings apart. So a run can be steered so that the one that began behind never gets ahead. [Lean: `keeps_order`] But the last comparison used up its kind of pair, so what it made is about as common as the product of the two others. It had to be ahead from the start.
+
+| Start: x, y, x + y | Can a rule stop? |
+|---|---|
+| 1, 1, 0 (one x and one y) | no |
+| 1, 1, 1 | no |
+| 2, 2, 2 | no |
+| 0, 2, 3 | no |
+| 1, 1, 2 | yes, at 6 things |
+| 1, 2, 3 | yes, at 10 things |
+
+**Withholding without stopping.** Take rules that act and meet Run I's second premise (who went first does not decide). Some such rule withholds a comparison for ever exactly when the three counts at the start are not all equal. [Lean: `withholds_iff`] One start is left out of that statement: one thing each of two meanings and none of the third. That is the start of Run I, which settles it: nothing is withheld.
+- *A rule that does it, if one meaning is strictly the most common:* never begin a pair with that meaning, and refuse any comparison that would let another meaning catch up. [Lean: `top_withholds`]
+- *A rule that does it, if one meaning is strictly the rarest and there are two or more of each other:* the same, with the rarest. [Lean: `rare_withholds`]
+- *Why not from a balanced start.* Every renaming of the meanings keeps the start. So if one pair is withheld, so is its twin of each of the six kinds, and then nothing is left to do. But from a balanced start no rule stops. [Lean: `balanced_withholds_nothing`]
+
+| Start: x, y, x + y | Can a rule withhold for ever? |
+|---|---|
+| 1, 1, 0 (one x and one y) | no |
+| 1, 1, 1 or 2, 2, 2 | no |
+| 2, 1, 0 | yes |
+| 2, 2, 0 | yes |
+| 0, 2, 3 | yes |
+
+**Second road.** Every rule that counts was run from twelve starts, up to 6 to 9 things: which starts let a rule stop agrees each time. So do nine starts with the stopping rule, in every order. The two withholding rules were run at random from ten starts, 45 comparisons each time: they go on, and never begin a pair with that meaning. [scan: `WhichStartsScan.py`]
+
+**Report.**
+1. *Forced:* a rule that counts can stop only if the start already points out one meaning. It can withhold only if the start holds unequal numbers. The rule adds nothing of its own. The difference was in the start.
+2. *This narrows Run I.* Its result does not hold from every start. It holds from one x and one y, and from balanced starts.
+3. *Beside step 97.* From x and y only, with more than one of either, a rule that counts can withhold. On one pair, a rule that reads only which meanings are present cannot, under Run I's two premises: once all three are present it allows all or none (step 97), and with none it would stop, which no rule does from such a start (`acts_then_never_stops`). So this is one more thing that a view which shows counts would bring in.
+4. *Limits.* One pair. As in Run I, rules that count are outside the bare register, and there is no `.obl` file.
+5. *Next:* more than one pair (Run K).
+
+**Outcome.** Force, for rules that count.
+
+---
+
+## Run K. With more than one pair, from which starts can a rule that counts withhold?
+
+**Formulation.** X: rules that name no meaning. Such a rule may read how many things there are of every meaning. It must give the same answer when the whole record and the pair are turned together (step 81). S: any number of pairs. T: from which starts can such a rule stop, or withhold?
+
+Call a start *balanced* when the meanings that can act there are:
+- closed: if u and v are there and are other, u + v is there too;
+- equal: as many things of each;
+- joined: each can be reached from each other one through pairs of others.
+
+Examples: as many of each meaning but the blank one; as many of each of the ten meanings that a path of four makes.
+
+**Force, from a balanced start.**
+- No such rule acts and always stops at the same things. [Lean: `no_law_stops`]
+- If who went first does not decide what there is (Run I's second premise), a rule that acts never stops. [Lean: `never_stops`]
+- Then nothing is withheld, and everything that can be built is made, as under "make every comparison". [Lean: `nothing_is_withheld`, `everything_is_made`, `chains_law_qualifies`]
+
+**Force, from other starts.** Let some meaning be there twice or more. Let every start thing be other to some start thing, and let the start be joined. Then some such rule withholds a comparison for ever exactly when the start is not both closed and equal. [Lean: `withholds_iff`]
+
+*The rule that does it.* Call the most common meanings at the start the top ones.
+1. Never begin a pair with a top meaning and end it with another one.
+2. Refuse any comparison that would let another meaning catch up with a top one.
+
+It knows the top ones by their counts alone, for ever. [Lean: `top_iff`] Part 2 only puts things off, because the top ones can be raised past any number while the rest waits. [Lean: `raise_all`] Part 1 is what is withheld.
+
+**Why a balanced start leaves no room.** Suppose every run ends at the same things. The start is balanced and the rule names nothing, so the end is balanced too. But the last comparison used up its kind of pair. So the meaning it made is as common as the product of two others, and more, because it was there at the start. In a balanced end all three are as common. Both cannot be true. For withholding: turns carry any ordered pair of others to any other such pair. [Lean: `Round.spread`] So if one pair is withheld, so is its twin of every kind, and then nothing is left to do.
+
+**Second road.** 17,800 rules were drawn at random and run from balanced starts, on one, two and three pairs. Every rule that stopped ended differently in another order. The withholding rule was run at random from six uneven starts, 300 comparisons each time. It went on each time, and the top meanings stayed on top. [scan: `BalancedScan.py`]
+
+**Report.**
+1. *Forced:* a rule that counts can withhold only by a difference that the start already holds. If the start is closed and equal there is none.
+2. *This is wider than Run J:* any number of pairs, and the rule may read every count, not three.
+3. *One thing of each meaning, not closed.* On two pairs this is settled, start by start (next paragraph). On three pairs or more it is open.
+4. *Limits.* The rule reads counts of meanings, not how a thing was built. Rules that count are outside the bare register (decision 4, step 97). The second premise is adopted. `.obl` has no word that counts, so there is no `.obl` file.
+
+**The small starts on two pairs.** On two pairs the 15 meanings are the lines between six points. Two lines are other when they share one end. Comparing ij with jk makes a new thing on the line ik. A turn by ij swaps the points i and j. So a start with one thing of each meaning it has, that is joined, is a connected graph on at most six points. If it is not closed, it is one of 137, up to a renaming of the points. [scan: `TwoPairsStarts.py`]
+- *135 of them:* some rule stops at the same things whatever went first. So it withholds. [one rule for each in `TwoPairsLaws.txt`, replayed in every order by a program that does not trust the search; not in Lean]
+- *One x and one y:* nothing is withheld (Run I).
+- *One x, and two y's silent to each other:* no stopping rule was found, up to 13 things. But a rule that never makes [x, y] goes on for ever. [Lean: `star_withholds`, for any number of such y's from two up, on any number of pairs]
+
+So on two pairs, from a joined start where every thing is other to some start thing, nothing can be withheld exactly when the start is balanced, or is one x and one y.
+
+*It can happen with the least view too.* From one thing each of a path of four, a – b – c – d, take the rule "compare u with v when each is other to all but two of the meanings present". It names nothing, and it reads only which meanings are present. It does b with c and c with b, and stops at the same six things in every order. So it withholds a with b. [scan, every order: `BalancedScan.py`; not in Lean]
+
+**Outcome.** Force, for starts where some meaning is there twice or more, and for balanced starts. Complete on one and two pairs, with the 135 small starts by replay and not by Lean.
 
 ---
 
