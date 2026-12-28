@@ -2,7 +2,7 @@
 
 Agent-written, Dec 25, 2026. Each item says what to do, why, and what "done" looks like.
 
-**Last full rerun: Dec 27, on the tree as merged that day (through the sixth Ellis run): `tools/run_all.sh` gave 257 PASS, 0 FAIL, ALL CHECKS PASS; quote check 460 quotes, 91 not found (all Drive quotes, as expected).** Not in that run: the files in `checks/pending/` (rechecked one by one) and the held seventh Ellis run.
+**Last full rerun: Dec 28, on the tree as of the seventh and eighth Ellis runs (the frozen list then): `tools/run_all.sh` gave 279 PASS, 0 FAIL, ALL CHECKS PASS; quote check 462 quotes, 93 not found (91 Drive quotes, plus Billy's Dec 28 message and one withdrawn phrase in step 83, as expected).** Files added after it started (steps 85 and 87, the ninth Ellis run, `OnceOrAgain.lean`, three Turok `.obl` files) were each checked when they came in; the Maldacena session also ran every item of the list on its merged tree. Not in the list: `checks/pending/`.
 
 1. **Rerun against the real `obelisk-core` when the Mac mini is back (about Jan 1).** Replace `tools/obelisk-core-standin` with `obelisk-v8/rust/crates/obelisk-core`. Then run `tools/run_all.sh`. Done when every `.obl` file passes on the real crate, or each difference is explained.
 2. **Fold in the Mac mini's newer work.** That machine holds material newer than the collection. Read it newest first and update `FRAMEWORK.md`, `CHAIN.md` and `STATUS.tsv` wherever it moves a step. Done when every newer file has been read and either cited or marked as not bearing on the chain.
