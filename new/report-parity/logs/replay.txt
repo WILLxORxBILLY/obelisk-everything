@@ -6,6 +6,10 @@ rustc 1.101.0 (4fe83d837 2026-12-22)
 exit 0 lean -j2 -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -DwarningAsError=true -o Saturation.olean Saturation.lean
 exit 0 lean -j2 -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -DwarningAsError=true -o ReportParity.olean ReportParity.lean
 exit 0 lean -j2 -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -DwarningAsError=true -o Sharp.olean Sharp.lean
+exit 0 lean -j2 -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -DwarningAsError=true -o Attainment.olean Attainment.lean
+exit 0 lean -j2 -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -DwarningAsError=true -o AttainmentEntropy.olean AttainmentEntropy.lean
+exit 0 lean -j2 -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -DwarningAsError=true -o TwoDraws.olean TwoDraws.lean
+exit 0 lean -j2 -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -DwarningAsError=true -o Uniform.olean Uniform.lean
 exit 0 lean -j2 -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o Obelisk/Primitives.olean Obelisk/Primitives.lean
 exit 0 lean -j2 -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o Obelisk/Recovery.olean Obelisk/Recovery.lean
 exit 0 lean -j2 -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o Obelisk/ExteriorField.olean Obelisk/ExteriorField.lean
@@ -29,6 +33,11 @@ exit 0 lean -j2 -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o ForceDictionary.
 exit 0 cargo build --quiet --locked --bins (stand-in)
 exit 0 obelisk-lang run Four.obl 10 judgments
 exit 0 lean -j2 -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -DwarningAsError=true -o Four.cert.olean Four.cert.lean
+exit 0 obelisk-lang run Ideals.obl 6 judgments
+exit 0 lean -j2 -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -DwarningAsError=true -o Ideals.cert.olean Ideals.cert.lean
 exit 0 obelisk-lang run Reports.obl 7 judgments
 exit 0 lean -j2 -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -DwarningAsError=true -o Reports.cert.olean Reports.cert.lean
+exit 0 obelisk-lang run SevenIdeal.obl 4 judgments
+exit 0 lean -j2 -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -DwarningAsError=true -o SevenIdeal.cert.olean SevenIdeal.cert.lean
+exit 0 python3 -I check_ideal_entropy.py
 PASS

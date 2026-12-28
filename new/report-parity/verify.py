@@ -74,7 +74,7 @@ def replay(work, math, save):
 
     copy_source(SAT, "Saturation.lean")
     check_lean("Saturation.lean", "Saturation")
-    for target in ["ReportParity", "Sharp"]:
+    for target in ["ReportParity", "Sharp", "Attainment", "AttainmentEntropy", "TwoDraws", "Uniform"]:
         file = target + ".lean"
         shutil.copyfile(HERE / file, work / file)
         check_lean(file, target)
@@ -122,6 +122,8 @@ def replay(work, math, save):
         receipt("certs/" + name, cert)
         (work / name).write_bytes(cert)
         check_lean(name, src.stem + ".cert")
+    receipt("logs/order-enumeration.txt", output("python3", "-I", "check_ideal_entropy.py"))
+    print("exit 0 python3 -I check_ideal_entropy.py")
     print("PASS")
 
 

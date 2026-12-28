@@ -1,0 +1,14 @@
+# Reconstruction from exponential-29199/Read.md, distinct from any archived Seven.obl.
+# The seven ideals are listed once each. They have no probability weights here.
+model SevenIdeal { case [empty,l,r,lr,lrb,lrc,lrbc] }
+read lowL = [0,1,0,1,1,1,1]
+read lowR = [0,0,1,1,1,1,1]
+read upperB = [0,0,0,0,1,0,1]
+read upperC = [0,0,0,0,0,1,1]
+read first = other(lowL,upperB)
+read second = other(lowR,upperC)
+read third = other(other(upperB,upperC),change(upperB,upperC))
+prove perp([lowL,lowR,upperB,upperC])
+refute covers([first,second],[lowL,lowR,upperB,upperC])
+prove covers([first,second,third],[lowL,lowR,upperB,upperC])
+prove perp([first,second,third])

@@ -31,3 +31,9 @@ Checked added lines of changed Lean, Markdown and native files at the first snap
 ## First-session verification
 
 [Study-by-study audit of a633699](FIRST-SESSION.md) · [Independent replay log](audit/replay_prior.log)
+
+## Sharp entropy and independent preparations
+
+* [Existence of a common law](Attainment.lean) · [entropy bound](AttainmentEntropy.lean) · [fixed-law equivalence and minimum cover corollary](Uniform.lean)
+* [Independent draws and flat nonzero gap mass](TwoDraws.lean) · [derivation and historical sources](IDEALS.md)
+* [Seven ideals](SevenIdeal.obl) and [sixteen preparations](Ideals.obl) give 4 + 6 more finite verdicts. [Order enumeration](check_ideal_entropy.py) checks all naturally labelled orders through six elements. [Output](logs/order-enumeration.txt).

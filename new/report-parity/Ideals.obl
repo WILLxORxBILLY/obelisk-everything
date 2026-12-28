@@ -1,0 +1,22 @@
+# Two lower switches a,b, two upper switches c,d. Either upper switch activates both lower points.
+# The closure rule and case order are inputs to this example. No probabilities enter these judgments.
+model Ideals { case 16 }
+read a = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read b = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read c = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read d = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read upper = other(other(c,d),change(c,d))
+read lowerA = other(other(a,upper),change(a,upper))
+read lowerB = other(other(b,upper),change(b,upper))
+read ideal = [lowerA,lowerB,c,d]
+# A 3-bit code from the four observed coordinates uses one additional product c*d.
+read x = other(lowerA,c)
+read y = other(lowerB,d)
+read compressed = [x,y,upper]
+prove covers(compressed,ideal)
+prove covers(ideal,compressed)
+refute covers([x,y],ideal)
+# The closure forgets some original switches.
+refute covers(ideal,[a,b,c,d])
+prove force(upper,1,lowerA,1)
+prove force(upper,1,a,"free")
