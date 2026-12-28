@@ -63,6 +63,7 @@ It builds the .obl compiler from this repo, runs every program, turns every clai
 40. Distance is a theorem of the cone's form (`checks/Distance.lean`): every two states have one, turns and evidence keep it, and it obeys the triangle inequality. Step 15's three lines on distance and step 18's region of a record, for records of any size, are proved. `obl/54-Copy`: a state is other to its own copy exactly when it is not forced.
 41. Step 9 through a record is proved for any record (`checks/RecordTurn.lean`): the defect of asking twice through it is Lᵀ L, zero exactly when every record value forces the answer; the signed return done twice is −1 exactly when every record value leaves it balanced.
 42. Step 16's count of arrangements is proved for every count (`checks/Arrangements.lean`): one exactly when forced, most when balanced, like the gap. With items 40 and 41, rows 7, 9 and 13 to 18 of the table have nothing left that is checked by number only.
+43. Step 31's law is derived (`checks/Law.lean`): it is what asking does to a table of amounts, from the sign rules of `word` alone, and .obl's words over n wires obey those rules. Row 31 of the table has nothing left that is not from .obl.
 
 Many of these were proved in the collection before. `obl/README.md` says which, and where.
 

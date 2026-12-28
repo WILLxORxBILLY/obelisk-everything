@@ -549,6 +549,15 @@ Steps 15 and 18 had claims checked only by number (`geometry_checks.py`). Now th
 
 - **Step 16's count of arrangements, for every count** (`../checks/Arrangements.lean`, 6 theorems). A(m, n), the ways to arrange m yes and n no, is (m + n)!/(m! n!) (`A_fact`). It is 1 exactly when the answer is forced (`A_one_iff`), and most when balanced (`A_max`). Moving one case toward balance never lowers it, because (m + 1) A(m + 1, n) = (n + 1) A(m, n + 1) (`A_ratio`). The gap 4mn agrees at both ends (`gap_ends`). Before, checked up to 199 cases.
 
+## Step 31's law is what asking does
+
+The table said step 31's law is the known rule for asking charges silent to each other, and is not in the register. It is now derived from what asking does (`../checks/Law.lean`, 8 theorems).
+
+- **What asking is.** A table of amounts. Each charge acts on it by its word. To ask c and hear r is to keep the part of the table that gives r: f + (±1)·W(c) f. That is F15 and F16: what the reply leaves, and what it forces.
+- **The sign rules of `word` are enough.** A question squares to +1; silent charges commute and other charges anticommute; the word of a b is the word of a after b, with the sign `left`. From these alone: after asking, c is forced with the reply (`c_forced`); every forced charge silent to c stays forced, with its reply (`kept`); fused forced charges are forced (`fused`); charges forced together in a table that is not zero are silent to each other (`forced_silent`).
+- **So the law follows** (`law_from_asking`): take a full set of charges forced in a table, ask a question, keep a reply. If anything is left, what is forced is exactly what step 31's law gives. A reply against a forced one leaves nothing (`wrong_reply_empties`).
+- **For .obl's own words** (`Charges.words`, `charges_law`): the words of Obl.lean's charges, acting on tables over n wires (flip where the charge swaps, change the sign where it marks), obey the sign rules, for any n. So the law holds for them.
+
 ## What could not be written in .obl
 
 - Amounts, weights and distance: steps 9, 13 to 16, 18, and most of 7.

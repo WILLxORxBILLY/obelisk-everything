@@ -1,0 +1,338 @@
+/- Agent-written, 2026-12-28. Step 31's law is what asking does (DERIVATION step 31; obl/README.md, "Step 31's law is what
+asking does"). The table's row 31 said the law is the known rule for asking charges silent to each other, and not in the
+register. Here it is derived. A table of amounts; each charge acts by its word; to ask c and get r is to keep the part of the
+table that gives r: f + (±1) W(c) f (F15, F16: what the reply leaves). From the sign rules of `word` alone (a question
+squares to +1; silent charges commute, other charges anticommute; a product carries the sign `left`):
+- after asking, c is forced with the reply (c_forced); every forced charge silent to c stays forced with its reply (kept);
+  fused forced charges are forced (fused); and two charges forced in a table that is not zero are silent (forced_silent);
+- so the charges forced after asking are exactly those step 31's law gives (law_from_asking), and a reply that contradicts a
+  forced one leaves nothing (wrong_reply_empties);
+- .obl's words on tables over n wires obey those sign rules (Charges.words), so the law holds for .obl's charges
+  (Charges.charges_law). Part 1 copies step 31's law from Pairing.lean; the charges are Obl.lean's. -/
+set_option autoImplicit false
+set_option linter.unusedSimpArgs false
+set_option linter.deprecated false
+namespace Law
+structure Bil (V : Type) where
+  add : V → V → V
+  zero : V
+  B : V → V → Bool
+  assoc : ∀ a b c, add (add a b) c = add a (add b c)
+  comm : ∀ a b, add a b = add b a
+  zero_add : ∀ a, add zero a = a
+  add_self : ∀ a, add a a = zero
+  B_add : ∀ a b c, B (add a b) c = xor (B a c) (B b c)
+  B_symm : ∀ a b, B a b = B b a
+variable {V : Type} (W : Bil V) (Cr : V → Prop)
+/-- **Full** (step 31): the charges it forces are exactly the charges silent to all the charges it forces -/
+def full (F : V → Prop) : Prop := (∀ x, F x → Cr x) ∧ ∀ x, Cr x → (F x ↔ ∀ y, F y → W.B x y = false)
+/-- **The law** (step 31): ask c; keep every forced charge silent to c; add c -/
+def ask (F : V → Prop) (c : V) : V → Prop :=
+  fun x => (F x ∧ W.B x c = false) ∨ (F (W.add x c) ∧ W.B (W.add x c) c = false)
+def askL : List V → (V → Prop) → (V → Prop)
+  | [], F => F
+  | c :: M, F => askL M (ask W F c)
+theorem B_zero (y : V) : W.B W.zero y = false := by
+  have h := W.B_add W.zero W.zero y; rw [W.zero_add] at h; revert h; cases W.B W.zero y <;> simp
+theorem add_cancel (x c : V) : W.add (W.add x c) c = x := by rw [W.assoc, W.add_self, W.comm, W.zero_add]
+theorem silent {F : V → Prop} (hF : full W Cr F) {x y : V} (hx : F x) (hy : F y) : W.B x y = false :=
+  ((hF.2 x (hF.1 x hx)).1 hx) y hy
+theorem full_zero (h0 : Cr W.zero) {F : V → Prop} (hF : full W Cr F) : F W.zero :=
+  (hF.2 _ h0).2 (fun y _ => B_zero W y)
+theorem B_add_r (a b c : V) : W.B a (W.add b c) = xor (W.B a b) (W.B a c) := by
+  rw [W.B_symm, W.B_add, W.B_symm b, W.B_symm c]
+/-- What the law gives: every answer is a kept charge a, or a with c -/
+theorem ask_char {F : V → Prop} {c x : V} (hx : ask W F c x) : ∃ a, F a ∧ W.B a c = false ∧ (x = a ∨ x = W.add a c) := by
+  rcases hx with ⟨h1, h2⟩ | ⟨h1, h2⟩
+  · exact ⟨x, h1, h2, Or.inl rfl⟩
+  · exact ⟨W.add x c, h1, h2, Or.inr (add_cancel W x c).symm⟩
+/-- **The law keeps a state full** (ask_full) -/
+theorem ask_full (hadd : ∀ a b, Cr a → Cr b → Cr (W.add a b)) {F : V → Prop} (hF : full W Cr F) (c : V) (hc : Cr c)
+    (hcc : W.B c c = false) : full W Cr (ask W F c) := by
+  refine ⟨fun x hx => ?_, fun x hxC => ⟨fun hx y hy => ?_, fun hx => ?_⟩⟩
+  · rcases hx with ⟨h, _⟩ | ⟨h, _⟩
+    · exact hF.1 x h
+    · have := hadd _ _ (hF.1 _ h) hc; rw [add_cancel] at this; exact this
+  · obtain ⟨a, ha, hac, ex⟩ := ask_char W hx
+    obtain ⟨b, hb, hbc, ey⟩ := ask_char W hy
+    have hcb : W.B c b = false := by rw [W.B_symm]; exact hbc
+    have hab := silent W Cr hF ha hb
+    rcases ex with ex | ex <;> rcases ey with ey | ey <;> rw [ex, ey] <;>
+      simp [W.B_add, B_add_r W, hab, hac, hbc, hcc, hcb]
+  · -- x is silent to all of ask F c: then it is in it
+    have hcin : ask W F c c := Or.inr ⟨by rw [W.add_self]; exact full_zero W Cr (by have := hadd _ _ hc hc; rwa [W.add_self] at this) hF,
+      by rw [W.add_self]; exact B_zero W c⟩
+    have hxc : W.B x c = false := hx c hcin
+    have hxFc : ∀ f, F f → W.B f c = false → W.B x f = false := fun f hf hfc => hx f (Or.inl ⟨hf, hfc⟩)
+    by_cases hall : ∀ f, F f → W.B f c = false
+    · exact Or.inl ⟨(hF.2 x hxC).2 (fun f hf => hxFc f hf (hall f hf)), hxc⟩
+    · have : ∃ f0, F f0 ∧ W.B f0 c = true := by
+        apply Classical.byContradiction; intro hn; apply hall; intro f hf
+        cases e : W.B f c
+        · rfl
+        · exact absurd ⟨f, hf, e⟩ hn
+      obtain ⟨f0, hf0, hf0c⟩ := this
+      have shift : ∀ f, F f → W.B f c = true → F (W.add f f0) ∧ W.B (W.add f f0) c = false := fun f hf hfc =>
+        ⟨(hF.2 _ (hadd _ _ (hF.1 _ hf) (hF.1 _ hf0))).2 (fun y hy => by rw [W.B_add, silent W Cr hF hf hy, silent W Cr hF hf0 hy]; rfl),
+         by rw [W.B_add, hfc, hf0c]; rfl⟩
+      cases hx0 : W.B x f0
+      · refine Or.inl ⟨(hF.2 x hxC).2 (fun f hf => ?_), hxc⟩
+        cases hfc : W.B f c
+        · exact hxFc f hf hfc
+        · have ⟨a, b⟩ := shift f hf hfc
+          have := hxFc _ a b; rw [W.B_symm, W.B_add, W.B_symm f0 x, hx0, W.B_symm] at this; simpa using this
+      · refine Or.inr ⟨(hF.2 _ (hadd _ _ hxC hc)).2 (fun f hf => ?_), by rw [W.B_add, hxc, hcc]; rfl⟩
+        rw [W.B_add]
+        cases hfc : W.B f c
+        · rw [hxFc f hf hfc, W.B_symm, hfc]; rfl
+        · have ⟨a, b⟩ := shift f hf hfc
+          have h1 := hxFc _ a b; rw [W.B_symm, W.B_add, W.B_symm f0 x, hx0, W.B_symm] at h1
+          rw [W.B_symm c f, hfc]; revert h1; cases W.B x f <;> simp
+theorem ask_c (h0 : Cr W.zero) {F : V → Prop} (hF : full W Cr F) (c : V) : ask W F c c :=
+  Or.inr ⟨by rw [W.add_self]; exact full_zero W Cr h0 hF, by rw [W.add_self]; exact B_zero W c⟩
+theorem ask_keep {F : V → Prop} (c m : V) (hm : F m) (hmc : W.B m c = false) : ask W F c m := Or.inl ⟨hm, hmc⟩
+structure SBil (V : Type) where
+  add : V → V → V
+  zero : V
+  β : V → V → Bool
+  assoc : ∀ a b c, add (add a b) c = add a (add b c)
+  comm : ∀ a b, add a b = add b a
+  zero_add : ∀ a, add zero a = a
+  add_self : ∀ a, add a a = zero
+  βl : ∀ a b c, β (add a b) c = xor (β a c) (β b c)
+  βr : ∀ a b c, β a (add b c) = xor (β a b) (β a c)
+def SBil.bil {V : Type} (W : SBil V) : Bil V where
+  add := W.add
+  zero := W.zero
+  B := fun a b => xor (W.β a b) (W.β b a)
+  assoc := W.assoc
+  comm := W.comm
+  zero_add := W.zero_add
+  add_self := W.add_self
+  B_add := fun a b c => by
+    simp only [W.βl, W.βr]; generalize W.β a c = p; generalize W.β c a = q; generalize W.β b c = r
+    generalize W.β c b = s; revert p q r s; decide
+  B_symm := fun a b => Bool.xor_comm _ _
+def SBil.own {V : Type} (W : SBil V) (a : V) : Bool := W.β a a
+/-! Tables of whole-number amounts, indexed by any cases K. Each charge acts on tables by its word. The sign rules of
+`word`: a question squares to +1; two charges commute when silent and anticommute when other; the word of a b is the
+word of a after the word of b, with the sign `left` (β) -/
+def sgn (b : Bool) : Int := if b then -1 else 1
+theorem sgn_sq (b : Bool) : sgn b * sgn b = 1 := by cases b <;> rfl
+theorem sgn_xor (a b : Bool) : sgn (xor a b) = sgn a * sgn b := by cases a <;> cases b <;> rfl
+structure Words (V K : Type) (W : SBil V) where
+  act : V → (K → Int) → (K → Int)
+  lin : ∀ c (f g : K → Int) (a b : Int) k, act c (fun i => a * f i + b * g i) k = a * act c f k + b * act c g k
+  sq : ∀ c f, W.own c = false → act c (act c f) = f
+  cm : ∀ s c f k, act s (act c f) k = sgn (W.bil.B s c) * act c (act s f) k
+  pr : ∀ s c f k, act (W.add s c) f k = sgn (W.β s c) * act s (act c f) k
+variable {V K : Type} {W : SBil V} (X : Words V K W)
+/-- s is forced in the table f, with reply σ -/
+def forced (f : K → Int) (s : V) (σ : Bool) : Prop := ∀ k, X.act s f k = sgn σ * f k
+/-- Ask c and keep the part of the table that gives the reply r -/
+def keep (c : V) (r : Bool) (f : K → Int) : K → Int := fun k => f k + sgn r * X.act c f k
+theorem act_smul (c : V) (f : K → Int) (a : Int) (k : K) : X.act c (fun i => a * f i) k = a * X.act c f k := by
+  have := X.lin c f f a 0 k; simp only [Int.zero_mul, Int.add_zero] at this; exact this
+/-- **After asking, c is forced with the reply** (c_forced) -/
+theorem c_forced (c : V) (r : Bool) (f : K → Int) (hq : W.own c = false) : forced X (keep X c r f) c r := by
+  intro k
+  have e : keep X c r f = fun i => 1 * f i + sgn r * X.act c f i := by funext i; simp [keep]
+  rw [e, X.lin, X.sq c f hq]; simp only [keep]
+  have := sgn_sq r; grind
+/-- **Asking keeps every forced charge silent to it, with its reply** (kept) -/
+theorem kept (c s : V) (r σ : Bool) (f : K → Int) (hs : forced X f s σ) (hsc : W.bil.B s c = false) :
+    forced X (keep X c r f) s σ := by
+  intro k
+  have e : keep X c r f = fun i => 1 * f i + sgn r * X.act c f i := by funext i; simp [keep]
+  rw [e, X.lin, X.cm s c f k, hsc]
+  have h1 : X.act s f = fun i => sgn σ * f i := funext (hs)
+  rw [h1, act_smul]; simp only [sgn]; grind
+/-- **Fused forced charges are forced, with the sign of `left`** (fused) -/
+theorem fused (g : K → Int) (a b : V) (α β' : Bool) (ha : forced X g a α) (hb : forced X g b β') :
+    forced X g (W.add a b) (xor (xor α β') (W.β a b)) := by
+  intro k
+  rw [X.pr]
+  have h1 : X.act b g = fun i => sgn β' * g i := funext hb
+  rw [h1, act_smul, ha, sgn_xor, sgn_xor]; grind
+/-- **Two charges forced in a table that is not zero are silent to each other** (forced_silent) -/
+theorem forced_silent (g : K → Int) (hg : ∃ k, g k ≠ 0) (a b : V) (α β' : Bool) (ha : forced X g a α)
+    (hb : forced X g b β') : W.bil.B a b = false := by
+  obtain ⟨k, hk⟩ := hg
+  have c := X.cm a b g k
+  have h1 : X.act b g = fun i => sgn β' * g i := funext hb
+  have h2 : X.act a g = fun i => sgn α * g i := funext ha
+  rw [h1, act_smul, ha, h2, act_smul, hb] at c
+  cases e : W.bil.B a b
+  · rfl
+  · rw [e] at c; simp only [sgn] at c
+    have := sgn_sq α; have := sgn_sq β'
+    exfalso; apply hk
+    cases α <;> cases β' <;> simp [sgn] at c <;> omega
+/-- **Step 31's law is what asking does** (law_from_asking). Let F be a full set of charges, each forced in the table f.
+Ask a question c and keep the part with reply r. If anything is left, the charges forced in what is left are exactly those
+step 31's law gives: every charge of F silent to c, c itself, and their fusions. The law is not put in: it is the table -/
+theorem law_from_asking (Cr : V → Prop) (hadd : ∀ a b, Cr a → Cr b → Cr (W.add a b)) (F : V → Prop) (f : K → Int)
+    (hF : full W.bil Cr F) (hFf : ∀ s, F s → ∃ σ, forced X f s σ) (c : V) (hc : Cr c) (hq : W.own c = false) (r : Bool)
+    (hg : ∃ k, keep X c r f k ≠ 0) : ∀ x, Cr x → ((∃ σ, forced X (keep X c r f) x σ) ↔ ask W.bil F c x) := by
+  have hcc : W.bil.B c c = false := by show xor (W.β c c) (W.β c c) = false; simp
+  have sup : ∀ y, ask W.bil F c y → ∃ σ, forced X (keep X c r f) y σ := by
+    intro y hy
+    obtain ⟨a, ha, hac, e⟩ := ask_char W.bil hy
+    obtain ⟨σ, hσ⟩ := hFf a ha
+    have ka := kept X c a r σ f hσ hac
+    rcases e with e | e <;> rw [e]
+    · exact ⟨σ, ka⟩
+    · exact ⟨_, fused X _ a c σ r ka (c_forced X c r f hq)⟩
+  have AF := ask_full W.bil Cr hadd hF c hc hcc
+  intro x hx
+  refine ⟨fun ⟨σ, hσ⟩ => ?_, sup x⟩
+  exact (AF.2 x hx).2 (fun y hy => by
+    obtain ⟨τ, hτ⟩ := sup y hy
+    exact forced_silent X _ hg x y σ τ hσ hτ)
+/-- **And only an allowed reply leaves anything** (wrong_reply_empties): if c was forced with reply σ, keeping the other
+reply leaves nothing -/
+theorem wrong_reply_empties (c : V) (σ : Bool) (f : K → Int) (hc : forced X f c σ) (k : K) : keep X c (!σ) f k = 0 := by
+  simp only [keep, hc k]; cases σ <;> simp [sgn] <;> omega
+end Law
+
+namespace Charges
+open Law
+abbrev C := Bool × Bool
+def Bc (u v : C) : Bool := (u.1 && v.2) ^^ (u.2 && v.1)
+def plus (u v : C) : C := (u.1 ^^ v.1, u.2 ^^ v.2)
+def left (u v : C) : Bool := u.2 && v.1
+abbrev Many := Nat → C
+def padd (u v : Many) : Many := fun i => plus (u i) (v i)
+def own : Nat → Many → Bool
+  | 0, _ => false
+  | n+1, u => own n u ^^ left (u n) (u n)
+def BB : Nat → Many → Many → Bool
+  | 0, _, _ => false
+  | n+1, u, v => BB n u v ^^ Bc (u n) (v n)
+def zeroC : Many := fun _ => (false, false)
+/-- `left`, added over the wires -/
+def lf : Nat → Many → Many → Bool
+  | 0, _, _ => false
+  | n+1, u, v => lf n u v ^^ left (u n) (v n)
+theorem lf_addl : ∀ n a b c, lf n (padd a b) c = (lf n a c ^^ lf n b c)
+  | 0, _, _, _ => rfl
+  | n+1, a, b, c => by
+    simp only [lf, lf_addl n a b c, padd]; generalize lf n a c = x; generalize lf n b c = y
+    obtain ⟨p, q⟩ := a n; obtain ⟨r, t⟩ := b n; obtain ⟨u, w⟩ := c n; revert x y p q r t u w; decide
+theorem lf_addr : ∀ n a b c, lf n a (padd b c) = (lf n a b ^^ lf n a c)
+  | 0, _, _, _ => rfl
+  | n+1, a, b, c => by
+    simp only [lf, lf_addr n a b c, padd]; generalize lf n a b = x; generalize lf n a c = y
+    obtain ⟨p, q⟩ := a n; obtain ⟨r, t⟩ := b n; obtain ⟨u, w⟩ := c n; revert x y p q r t u w; decide
+/-- The own change is `left` of a charge with itself -/
+theorem lf_own : ∀ n u, lf n u u = own n u
+  | 0, _ => rfl
+  | n+1, u => by simp only [lf, own, lf_own n u]
+/-- `other` is `left` both ways -/
+theorem lf_BB : ∀ n u v, (lf n u v ^^ lf n v u) = BB n u v
+  | 0, _, _ => rfl
+  | n+1, u, v => by
+    simp only [lf, BB, ← lf_BB n u v]; generalize lf n u v = x; generalize lf n v u = y
+    obtain ⟨p, q⟩ := u n; obtain ⟨r, t⟩ := v n; revert x y p q r t; decide
+def charges (n : Nat) : SBil Many where
+  add := padd
+  zero := zeroC
+  β := lf n
+  assoc := fun a b c => funext fun i => by simp only [padd, plus, Bool.xor_assoc]
+  comm := fun a b => funext fun i => by simp only [padd, plus, Bool.xor_comm]
+  zero_add := fun a => funext fun i => by simp [padd, plus, zeroC]
+  add_self := fun a => funext fun i => by simp [padd, plus, zeroC]
+  βl := lf_addl n
+  βr := lf_addr n
+theorem charges_B (n : Nat) (u v : Many) : (charges n).bil.B u v = BB n u v := lf_BB n u v
+theorem charges_own (n : Nat) (u : Many) : (charges n).own u = own n u := lf_own n u
+def supp (n : Nat) (u : Many) : Prop := ∀ i, n ≤ i → u i = (false, false)
+theorem supp_add (n : Nat) (a b : Many) (ha : supp n a) (hb : supp n b) : supp n ((charges n).add a b) := by
+  intro i hi; show plus (a i) (b i) = _; rw [ha i hi, hb i hi]; rfl
+/-! Words acting on tables over n wires: a table gives an amount to each list of n bits. The word of u flips the bits
+where u swaps, and changes the sign by the bits where u marks: mark first, then swap -/
+def par : Nat → (Nat → Bool) → Bool
+  | 0, _ => false
+  | k + 1, g => xor (par k g) (g k)
+theorem par_xor (n : Nat) (f g : Nat → Bool) : par n (fun i => xor (f i) (g i)) = xor (par n f) (par n g) := by
+  induction n with
+  | zero => rfl
+  | succ k ih =>
+    simp only [par, ih]; generalize par k f = a; generalize par k g = b; generalize f k = c; generalize g k = d
+    revert a b c d; decide
+theorem par_congr (n : Nat) (f g : Nat → Bool) (h : ∀ i, i < n → f i = g i) : par n f = par n g := by
+  induction n with
+  | zero => rfl
+  | succ k ih => simp only [par]; rw [ih (fun i hi => h i (by omega)), h k (by omega)]
+theorem lf_par : ∀ n (u v : Many), lf n u v = par n (fun i => left (u i) (v i))
+  | 0, _, _ => rfl
+  | n + 1, u, v => by simp only [lf, par, lf_par n u v]
+abbrev Bits := Nat → Bool
+/-- Flip the bits where u swaps, on the n wires -/
+def fl (n : Nat) (u : Many) (k : Bits) : Bits := fun i => if i < n then xor (k i) (u i).1 else k i
+/-- The sign: the bits, after the flip, where u marks -/
+def ex (n : Nat) (u : Many) (k : Bits) : Bool := par n (fun i => fl n u k i && (u i).2)
+def act (n : Nat) (u : Many) (f : Bits → Int) (k : Bits) : Int := sgn (ex n u k) * f (fl n u k)
+theorem fl_fl (n : Nat) (u v : Many) (k : Bits) : fl n u (fl n v k) = fl n (padd v u) k := by
+  funext i; simp only [fl, padd, plus]; split <;> simp [Bool.xor_assoc]
+theorem fl_self (n : Nat) (u : Many) (k : Bits) : fl n u (fl n u k) = k := by
+  funext i; simp only [fl]; split <;> simp
+theorem fl_comm (n : Nat) (u v : Many) (k : Bits) : fl n u (fl n v k) = fl n v (fl n u k) := by
+  funext i; simp only [fl]; split
+  · generalize (u i).1 = a; generalize (v i).1 = b; generalize k i = p; revert a b p; decide
+  · rfl
+/-- **.obl's words obey the sign rules on tables** (words) -/
+def words (n : Nat) : Words Many Bits (charges n) where
+  act := act n
+  lin := fun c f g a b k => by simp only [act]; grind
+  sq := fun c f hq => by
+    funext k
+    simp only [act, fl_self]
+    have e : xor (ex n c k) (ex n c (fl n c k)) = (charges n).own c := by
+      show _ = lf n c c
+      rw [lf_par]; simp only [ex]; rw [← par_xor]; apply par_congr; intro i hi
+      simp only [fl, if_pos hi, left]; generalize k i = p; generalize (c i).1 = q; generalize (c i).2 = r; revert p q r; decide
+    rw [hq] at e
+    have : ex n c (fl n c k) = ex n c k := by revert e; cases ex n c k <;> cases ex n c (fl n c k) <;> simp
+    rw [this, ← Int.mul_assoc, sgn_sq, Int.one_mul]
+  cm := fun s c f k => by
+    simp only [act]
+    rw [fl_comm n c s k]
+    have e : xor (xor (ex n s k) (ex n c (fl n s k))) (xor (ex n c k) (ex n s (fl n c k))) = (charges n).bil.B s c := by
+      show _ = xor (lf n s c) (lf n c s)
+      rw [lf_par, lf_par]; simp only [ex]; simp only [← par_xor]; apply par_congr
+      intro i hi; simp only [fl, if_pos hi, left]
+      generalize k i = p; generalize (s i).1 = a; generalize (s i).2 = b; generalize (c i).1 = a'; generalize (c i).2 = b'
+      revert p a b a' b'; decide
+    rw [← e]
+    generalize ex n s k = A at *; generalize ex n c (fl n s k) = B' at *; generalize ex n c k = C' at *
+    generalize ex n s (fl n c k) = D at *
+    cases A <;> cases B' <;> cases C' <;> cases D <;> simp [sgn] <;> grind
+  pr := fun s c f k => by
+    show sgn (ex n (padd s c) k) * f (fl n (padd s c) k) =
+      sgn (lf n s c) * (sgn (ex n s k) * (sgn (ex n c (fl n s k)) * f (fl n c (fl n s k))))
+    have e : ex n (padd s c) k = xor (xor (ex n s k) (ex n c (fl n s k))) (lf n s c) := by
+      rw [lf_par]; simp only [ex]; simp only [← par_xor]; apply par_congr
+      intro i hi; simp only [fl, padd, plus, if_pos hi, left]
+      generalize k i = p; generalize (s i).1 = a; generalize (s i).2 = b; generalize (c i).1 = a'; generalize (c i).2 = b'
+      revert p a b a' b'; decide
+    rw [fl_fl n c s k, e, sgn_xor, sgn_xor]
+    generalize sgn (ex n s k) = A; generalize sgn (ex n c (fl n s k)) = B'; generalize sgn (lf n s c) = C'
+    generalize f (fl n (padd s c) k) = D
+    grind
+/-- **On n wires: step 31's law is what asking does** (charges_law). With .obl's words acting on tables, for any full set
+F of charges forced in a table, asking a question and keeping a reply leaves forced exactly what the law gives -/
+theorem charges_law (n : Nat) (F : Many → Prop) (f : Bits → Int) (hF : full (charges n).bil (supp n) F)
+    (hFf : ∀ s, F s → ∃ σ, forced (words n) f s σ) (c : Many) (hc : supp n c) (hq : own n c = false) (r : Bool)
+    (hg : ∃ k, keep (words n) c r f k ≠ 0) :
+    ∀ x, supp n x → ((∃ σ, forced (words n) (keep (words n) c r f) x σ) ↔ ask (charges n).bil F c x) :=
+  law_from_asking (words n) (supp n) (supp_add n) F f hF hFf c hc (by rw [charges_own]; exact hq) r hg
+end Charges
+#print axioms Law.c_forced
+#print axioms Law.kept
+#print axioms Law.fused
+#print axioms Law.forced_silent
+#print axioms Law.law_from_asking
+#print axioms Law.wrong_reply_empties
+#print axioms Charges.words
+#print axioms Charges.charges_law
