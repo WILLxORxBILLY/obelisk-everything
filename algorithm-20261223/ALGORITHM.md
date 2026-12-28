@@ -781,7 +781,7 @@ The language says plainly why this layer cannot be derived from the algebra: "Th
 - the quarter turn as the one single-cycle shift (replay 21, with reachability supplied);
 - the triangle law $F(x,y)=(2x-y,x)$ selected from six by one observed triangle (index 18);
 - the 4,096 sign tables cut to 8 by reusing a parent (index 26);
-- symmetry as recovery (replay 30).
+- symmetry as recovery (replay 30); for every domain in Lean, section 1.19 row 12.
 
 These are the checks rooted in Obelisk's theory, not only in a study's model.
 
