@@ -210,9 +210,9 @@ Step 85 left this as one open choice. Billy, Dec 28: "Idk, follow the math and l
 
 **Formulation.** X: runs of the law "a comparison that comes out other may be made", with any order and any repeats. S: which comparisons were made. T: how many things are present, and how many events have happened.
 
-**What a thing is.** Decision 2 already says it. The option that Billy adopted on Dec 24 reads "an item is a derivation", and its limits say "two items with one profile differ only by derivation." The second time, the profile and the derivation are the same. So it is the same thing.
+**What a thing is.** The wording of decision 2 implies an answer. The option that Billy adopted on Dec 24 reads "an item is a derivation", and its limits say "two items with one profile differ only by derivation." The second time, the profile and the derivation are the same. So by that wording it is the same thing. Repeats were not the question that day, and a session wrote the wording. So this is a reading of it, not a separate choice that Billy made. (My first version said that decision 2 "already says it". The framework session corrected that.)
 
-**What an event is.** The language's blueprint keeps the two apart: "The semantic identity binds the declared profile, typed input and required equality. The event identity binds a distinct occurrence and causal parents." And: "An independent repetition receives a new occurrence even if the source bytes match." So the second time is a new event.
+**What an event is.** The language's blueprint keeps the two apart: "The semantic identity binds the declared profile, typed input and required equality. The event identity binds a distinct occurrence and causal parents." And: "An independent repetition receives a new occurrence even if the source bytes match." So the second time is a new event. (These two are meaning and occurrence. "Same construction" is neither, so the blueprint supports the event and does not settle the thing.)
 
 **Test.** Does S settle T?
 
@@ -226,8 +226,8 @@ Step 85 left this as one open choice. Billy, Dec 28: "Idk, follow the math and l
 **Premise stripped: "rounds".** With one x and one y, the ten comparisons two deep give (5, 5, 2) things in any order and with any repeats. [Lean: `two_deep`] So step 58's numbers need no rounds. The (5, 5, 4) needs rounds, and that each round makes every comparison again. Without that, the number of events that mean x + y can be anything. [Lean: `any_number`]
 
 **Report.**
-1. *Forced by decision 2:* a repeat makes no new thing.
-2. *Not lost:* the trace keeps it (F20). Things and events are both read from the one trace.
+1. *Implied by the wording of decision 2:* a repeat makes no new thing. The place to push against it is invariant 14, "A correction creates a new accountable occurrence." (step 85)
+2. *Not lost:* the trace keeps it (F20). Things and events are both read from the one trace. So no collision can decide between them (step 85).
 3. *Supplied, by a formulation that uses counts as weights:* which of the two it weighs. If it weighs events, it must also say how often each comparison is made.
 4. *Limits.* In step 58's sense the count of things is read by depth. Along a run in some other order, shares still depend on the order (Lincoln session, `checks/pending/README.md`). The match of the quotes to this question is mine. The framework session checked decision 2 at its source, tried to break the argument ("derivation" could mean the whole history up to an act) and accepted it: F13 says that "the same DAG admits several orders", so order is no part of what a thing is. Step 85 now says the same.
 
