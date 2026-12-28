@@ -1,7 +1,7 @@
-/-! # Performing a pair again makes nothing new. Lean 4.15.0, core only. Agent-written (framework session), Dec 28, 2026.
-An item is its derivation (F13): a start item, or [u, v] made from two items. Two performances of the same ordered pair
-build the same derivation, so by F14 ("Syntactic: Same construction", which implies every other equality) they are one item.
-What a repeat adds is one more entry in the trace (F20), not an item. -/
+/-! # The hash-consing reading: performing a pair again makes nothing new. Lean 4.15.0, core only. Agent-written (framework session), Dec 28, 2026.
+CORRECTED Dec 28: this file does NOT show that the reading is forced. `act` is defined as "add [u, v] unless it is already
+there" (F11's hash-consing, line 31), so `again_same_record` and `no_copies` follow from that definition. Which reading holds
+is one supplied bit (CHAIN step 85). `two_rounds` compares the two readings' counts. -/
 namespace Once
 inductive Item where
   | start (i : Nat) : Item

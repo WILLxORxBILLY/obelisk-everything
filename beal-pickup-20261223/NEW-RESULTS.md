@@ -2303,6 +2303,54 @@ entries pair off as x and -x, so every odd power sum vanishes on both lists.
   - that collisions exist at every prime (Hilbert-Kamke, 16b);
   - that the obelisk-v6 critical exponential and the B16 barrier are one counting (17e).
 
+## 19. B16 at p = 7: pairs that are not symmetric, and the classification down to 17 open lengths
+
+Files: `b16_lattice_general.py` (method), `b16_scan_general.py` (scan, output `b16_p7_general.out`
+and `.json`), `lean/Collision37.lean`, `lean/B16SevenAll.lean`, `b16_local7.py`, state in
+`b16_p7_state.json`.
+
+**19a. The exhaustive method for any short list.**
+- The lattice method of 16b, without symmetry. The unknowns are the counts of every value of B in
+  the window the sixth central moment allows, with seven equations (the count and six moments).
+- INFEASIBLE again means: no integer partner of this short list at this length, of any shape.
+- First result: (-14, -7, -7, 0, 7, 7, 14) has no partner at all at length 32, symmetric or not.
+
+**19b. Scan of all 49 short lists 7·u with u from 0 to K, K up to 4.** Each has at least 4
+distinct values and no common factor, and one list of each mirror pair is taken.
+- No partner of any shape, exhaustively, at 23, 24, 26, 27, 30, 31, 32, 33 and 34.
+- Found at 37 (class 2), two collisions that are not symmetric:
+  - A = (0, 0, 7, 7, 14, 21, 28);
+  - A = (0, 7, 7, 14, 21, 21, 28).
+  
+  In both, power means 1..6 are equal and the seventh differs. Checked exactly and in Lean
+  (`lean/Collision37.lean`).
+- Class 2 is barred for symmetric pairs up to 121 (16c), but not for the others. The smallest class-2
+  collision drops from 142 to 37.
+- Not decided within 20 s for some short lists: 38 (3 lists), 40 (4), 41 (6) and 64 (28).
+
+**19c. Every length from 65 up has a collision (Lean theorem, `lean/B16SevenAll.lean`).**
+- Four explicit short lists, six kernel-checked partner lists (lengths 37, 39, 48, 59, 61, 71),
+  the join lemma, and copies of each short list. No search enters the proof.
+
+**19d. Where p = 7 stands.**
+- Forced, proved: every length below 21 (section 1), and 22, 25, 29, 36, 43, 50 and 57 (2a).
+- Collision, proved: every other length that 7 does not divide, except the 17 below.
+- Open, 17 lengths: 23, 24, 26, 27, 30, 31, 32, 33, 34, 38, 40, 41, 45, 47, 52, 54 and 64.
+  - The first nine have no partner among the 49 short lists of 19b.
+  - Smallest collision by class: 71 (class 1), 37 (2), 59 (3), 39 (4), 61 (5), 48 (6).
+- For comparison, at p = 5 the forced set is complete: 1, 2, 3, 4, 6, 7, 8, 9, 11, 16 (2b). The
+  p = 5 collision at 13 needed short-list entries up to 40, so larger short lists may still close
+  some of the 17.
+
+**19e. The 7-adic route to proofs, and why the simple form fails.**
+- A collision in lowest form has A inside 7Z and B not. The six equations must then hold modulo
+  every power of 7, as linear congruences on the counts of residues (`b16_local7.py`).
+- At precision 49 the test is too weak: it passes length 8, which section 1 proves forced.
+- The record's own proof (section 1, Tests 1 and 2) uses 7-adic precision up to the fifth power. A
+  count over all residue classes at that precision is too large.
+- So excluding more lengths needs the structure of section 1's two tests, carried one digit
+  further, not a bigger enumeration. That is the next step for the 17.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?

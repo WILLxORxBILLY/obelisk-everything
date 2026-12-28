@@ -1,5 +1,5 @@
 # Provenance of consolidated checkout
-Snapshot of nine repo heads at approximately 2026-12-28 15:09 UTC. The original main and eight Claude branches are commit parents; no ref was moved or deleted. This is a curated union of source trees, not a claim that all premises or proofs have been reconciled.
+Initial snapshot of nine repo heads at approximately 2026-12-28 15:09 UTC. [Forward refresh at 15:21 UTC](REFRESH-20261228-1521.md) gives subsequent pins and changes; BRANCH-PINS.json is now current. The original main and eight Claude branches are direct parents of the initial consolidation commit; no ref was moved or deleted. This is a curated union of source trees, not a claim that all premises or proofs have been reconciled.
 
 | Branch | Commit | Treatment |
 |---|---|---|

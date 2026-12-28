@@ -3,6 +3,8 @@ An elementary expression is a list of answers, one per port, true at its two por
 T_a(x) = x + beta(a, x) a. The update of the comparison table under a turn, for any number of ports, and the record's star and
 triangle. Exhaustive counts are in wiring_checks.py. -/
 set_option autoImplicit false
+set_option linter.unusedVariables false
+set_option linter.unusedSimpArgs false
 namespace Wiring
 def dot : List Bool → List Bool → Bool
   | a :: u, b :: v => xor (a && b) (dot u v)
@@ -74,6 +76,57 @@ theorem not_markov : dot (turn A B) Cstar = dot (turn A B) Ctri ∧ meet (turn A
 /-- **K tells them apart** (kernel_differs): in the triangle A + B + C cancels at every port; in the star it does not -/
 theorem kernel_differs : vx (vx A B) Ctri = [false, false, false, false] ∧ vx (vx A B) Cstar ≠ [false, false, false, false] := by
   decide
+
+/-! For any number of expressions: the lemmas of the reconstruction (README, "G and K fix the wiring, for any number").
+Ports are any natural numbers. An expression is a pair of distinct ports. -/
+/-- How many ports {x, y} and {p, q} share -/
+def ov (x y p q : Nat) : Nat := (if x = p ∨ x = q then 1 else 0) + (if y = p ∨ y = q then 1 else 0)
+/-- {a, b}, {b, c}, {p, q} cancel: every port is used an even number of times -/
+def cancels3 (a b c p q : Nat) : Prop :=
+  ∀ x, ((if x = a ∨ x = b then 1 else 0) + (if x = b ∨ x = c then 1 else 0) + (if x = p ∨ x = q then 1 else 0)) % 2 = 0
+/-- {a, b} and {p, q} cancel -/
+def cancels2 (a b p q : Nat) : Prop := ∀ x, ((if x = a ∨ x = b then 1 else 0) + (if x = p ∨ x = q then 1 else 0)) % 2 = 0
+/-- **Step 1: a pair is in K exactly when it shares both ports** (pair_in_K) -/
+theorem pair_in_K (a b p q : Nat) (hab : a ≠ b) (hpq : p ≠ q) : cancels2 a b p q ↔ ov a b p q = 2 := by
+  unfold cancels2 ov
+  constructor
+  · intro h; have ha := h a; have hb := h b
+    by_cases c1 : a = p ∨ a = q <;> by_cases c2 : b = p ∨ b = q <;>
+      simp only [c1, c2, ite_true, ite_false, true_or, or_true] at ha hb ⊢ <;> omega
+  · intro h x
+    by_cases c1 : a = p ∨ a = q <;> by_cases c2 : b = p ∨ b = q <;> by_cases g1 : x = a ∨ x = b <;>
+      by_cases g2 : x = p ∨ x = q <;> simp only [c1, c2, g1, g2, ite_true, ite_false] at h ⊢ <;> omega
+/-- **Step 2: the star test** (star_test). {a, b} and {b, c} share exactly the port b. An expression {p, q} that meets both holds
+b exactly when the three do not cancel. When they cancel, {p, q} is {a, c}: Whitney's triangle -/
+theorem star_test (a b c p q : Nat) (hab : a ≠ b) (hbc : b ≠ c) (hac : a ≠ c) (hpq : p ≠ q)
+    (hi : 1 ≤ ov a b p q) (hj : 1 ≤ ov b c p q) : (b = p ∨ b = q) ↔ ¬ cancels3 a b c p q := by
+  unfold cancels3
+  constructor
+  · intro hb hc; have h := hc b; simp only [hb, ite_true, true_or, or_true] at h; omega
+  · intro hn
+    by_cases hb : b = p ∨ b = q
+    · exact hb
+    exfalso; apply hn; intro x; unfold ov at hi hj
+    by_cases c1 : a = p ∨ a = q <;> by_cases c3 : c = p ∨ c = q <;> by_cases g1 : x = a ∨ x = b <;>
+      by_cases g2 : x = b ∨ x = c <;> by_cases g3 : x = p ∨ x = q <;>
+      simp only [c1, c3, hb, g1, g2, g3, ite_true, ite_false] at hi hj ⊢ <;> omega
+/-- An expression parallel to {a, b} holds b (parallel_in_star) -/
+theorem parallel_in_star (a b p q : Nat) (hab : a ≠ b) (hpq : p ≠ q) (h : ov a b p q = 2) : b = p ∨ b = q := by
+  unfold ov at h
+  by_cases c1 : a = p ∨ a = q <;> by_cases c2 : b = p ∨ b = q <;> simp only [c1, c2, ite_true, ite_false] at h <;> omega
+/-- **The same test by one turn** (turn_test): after T_{a,b}({b, c}) = {a, c}, an expression that met each once meets the new
+one 0 times if it holds b, and 2 times if not -/
+theorem turn_test (a b c p q : Nat) (hab : a ≠ b) (hbc : b ≠ c) (hac : a ≠ c) (hpq : p ≠ q)
+    (hi : ov a b p q = 1) (hj : ov b c p q = 1) :
+    ((b = p ∨ b = q) → ov a c p q = 0) ∧ (¬ (b = p ∨ b = q) → ov a c p q = 2) := by
+  unfold ov at *
+  constructor
+  · intro h
+    by_cases c1 : a = p ∨ a = q <;> by_cases c3 : c = p ∨ c = q <;>
+      simp only [c1, h, c3, ite_true, ite_false] at hi hj ⊢ <;> omega
+  · intro h
+    by_cases c1 : a = p ∨ a = q <;> by_cases c3 : c = p ∨ c = q <;>
+      simp only [c1, h, c3, ite_true, ite_false] at hi hj ⊢ <;> omega
 end Wiring
 #print axioms Wiring.dot_vx
 #print axioms Wiring.turn_updates_G
@@ -81,3 +134,7 @@ end Wiring
 #print axioms Wiring.same_pairwise
 #print axioms Wiring.not_markov
 #print axioms Wiring.kernel_differs
+#print axioms Wiring.pair_in_K
+#print axioms Wiring.star_test
+#print axioms Wiring.parallel_in_star
+#print axioms Wiring.turn_test

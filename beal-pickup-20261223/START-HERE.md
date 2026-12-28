@@ -81,6 +81,10 @@ then went down to the primitives of the theory. Three files carry the content:
 - **Rigor pass** (18): "every length from 136 up has a collision" is a Lean theorem
   (`B16Seven.lean`). The lattice method agrees with plain enumeration (8 of 8) and with a direct
   model (46 of 46 decided). The length-39 partner is unique.
+- **p = 7 down to 17 open lengths** (19): an exhaustive method for pairs that are not symmetric
+  found collisions at 37 (class 2). Lean theorem: every length from 65 up has a collision
+  (`B16SevenAll.lean`). Forced, proved: below 21, and 22, 25, 29, 36, 43, 50, 57. Open: 23, 24,
+  26, 27, 30, 31, 32, 33, 34, 38, 40, 41, 45, 47, 52, 54, 64.
 - **Not rooted in the primitives** (ROOTS.md):
   - B16, which is number theory on a supplied moment record;
   - B05 probabilities, which use a supplied measure (the measure-free form is section 13);
