@@ -1,0 +1,59 @@
+# A and E are local. The remote alternative is C or D. Q is the sole
+# common direction in each of the four tested cross-boundary meetings.
+model OnePort {
+  port [A = [1,0], Q = [0,1], C = [1,1], D = [-1,1], E = [2,1]]
+}
+line aq = line(A,Q)
+line eq = line(E,Q)
+line qc = line(Q,C)
+line qd = line(Q,D)
+line ae = line(A,E)
+line ac = compose(aq,qc)
+line ad = compose(aq,qd)
+line ec = compose(eq,qc)
+line ed = compose(eq,qd)
+
+# A local witness off Q and a local witness on Q for each contact.
+# Inspect the scores separately in the receipt. The verdict is Boolean.
+refute witness(ae,aq,qc)
+refute witness(ae,aq,qd)
+refute witness(ae,eq,qc)
+refute witness(ae,eq,qd)
+prove witness(eq,aq,qc)
+prove witness(eq,aq,qd)
+prove witness(aq,eq,qc)
+prove witness(aq,eq,qd)
+prove compose(aq,qc)
+prove compose(aq,qd)
+prove compose(eq,qc)
+prove compose(eq,qd)
+
+# Question about the offered attachment. It is never an input to the local observation.
+case offered = [qc,qd]
+read need = compare(C,offered)
+case first = [ac,ad]
+case second = [ec,ed]
+read atQ = compare(Q,offered)
+read localA = [compare(A,first),compare(Q,first),compare(E,first)]
+read localE = [compare(A,second),compare(Q,second),compare(E,second)]
+refute covers(atQ,need)
+prove force(atQ,1,need,"free")
+refute covers(localA,need)
+refute covers(localE,need)
+refute covers([atQ,localA,localE],need)
+refute derive([atQ,localA,localE],need)
+# Controls granting access to identities on the complete returned line.
+prove covers(compare(C,first),need)
+prove covers(compare(C,second),need)
+prove perp([compare(C,first)])
+prove perp([compare(C,second)])
+
+# A later menu explicitly using C. The two earlier results now disagree
+# on permission. This check is outside the initial Q-only interface.
+line cq = line(C,Q)
+prove compose(ac,cq)
+refute compose(ad,cq)
+case closed = [ac,ad,aq]
+read old = [compare(A,closed),compare(Q,closed),compare(E,closed)]
+refute reuse(closed,old,[compose(cq)])
+prove reuse(closed,[old,compare(C,closed)],[compose(cq)])

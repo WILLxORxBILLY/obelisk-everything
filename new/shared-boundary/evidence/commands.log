@@ -1,0 +1,162 @@
+Source 5d1b7f059cfdf9a834c082bda4a2f759b63b3e6d
+LEAN_PATH=/workspace/scratch/obelisk/boundary/replay/olean CARGO_TARGET_DIR=/workspace/scratch/obelisk/boundary/replay/target
+[/workspace/scratch/obelisk/boundary/replay/source] lean --version -> 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+[/workspace/scratch/obelisk/boundary/replay/source] rustc --version -> 0
+rustc 1.90.0 (1159e78c4 2025-09-14)
+[/workspace/scratch/obelisk/boundary/replay/source] cargo --version -> 0
+cargo 1.90.0 (840b83a10 2025-07-30)
+3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+[/workspace/scratch/obelisk/boundary/replay/build/w/fundamental/rust] cargo build --locked -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang dict -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/inputs/1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/examples/01_otherness_and_charges.obl -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/inputs/1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/examples/02_three_slot_quaternion_sign.obl -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/inputs/1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/examples/03_participation_and_wiring.obl -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/inputs/1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/examples/04_operational_memory_and_permissions.obl -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/inputs/1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/examples/05_shared_cost_and_cancellation.obl -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -o /workspace/scratch/obelisk/boundary/replay/olean/Obelisk/Primitives.olean Obelisk/Primitives.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -o /workspace/scratch/obelisk/boundary/replay/olean/Obelisk/Recovery.olean Obelisk/Recovery.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -o /workspace/scratch/obelisk/boundary/replay/olean/Obelisk/ExteriorField.olean Obelisk/ExteriorField.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -o /workspace/scratch/obelisk/boundary/replay/olean/Obelisk/Distinctions.olean Obelisk/Distinctions.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -o /workspace/scratch/obelisk/boundary/replay/olean/Obelisk/SharedPorts.olean Obelisk/SharedPorts.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -o /workspace/scratch/obelisk/boundary/replay/olean/Obelisk/Geometry.olean Obelisk/Geometry.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -o /workspace/scratch/obelisk/boundary/replay/olean/Obelisk/Readings/Games/TwoPort.olean Obelisk/Readings/Games/TwoPort.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -o /workspace/scratch/obelisk/boundary/replay/olean/Obelisk/Readings/Games/PortGraph.olean Obelisk/Readings/Games/PortGraph.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -o /workspace/scratch/obelisk/boundary/replay/olean/Obelisk/Pairs.olean Obelisk/Pairs.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -o /workspace/scratch/obelisk/boundary/replay/olean/Obelisk/EndpointKernel.olean Obelisk/EndpointKernel.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -o /workspace/scratch/obelisk/boundary/replay/olean/Obelisk/Readings/Games/Tables.olean Obelisk/Readings/Games/Tables.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -o /workspace/scratch/obelisk/boundary/replay/olean/Obelisk/Readings/Games/Split.olean Obelisk/Readings/Games/Split.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -o /workspace/scratch/obelisk/boundary/replay/olean/Obelisk/Readings/Games/Triangle.olean Obelisk/Readings/Games/Triangle.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -o /workspace/scratch/obelisk/boundary/replay/olean/ObeliskV6/Forms/HarmonicQuadruple.olean ObeliskV6/Forms/HarmonicQuadruple.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -o /workspace/scratch/obelisk/boundary/replay/olean/ObeliskV6/Forms/BinaryForm.olean ObeliskV6/Forms/BinaryForm.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -o /workspace/scratch/obelisk/boundary/replay/olean/ObeliskV6/Forms/Traceless.olean ObeliskV6/Forms/Traceless.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -o /workspace/scratch/obelisk/boundary/replay/olean/ObeliskV6/Forms/SharedPort.olean ObeliskV6/Forms/SharedPort.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -o /workspace/scratch/obelisk/boundary/replay/olean/Fundamental.olean Fundamental.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -o /workspace/scratch/obelisk/boundary/replay/olean/UnifiedDots.olean UnifiedDots.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -o /workspace/scratch/obelisk/boundary/replay/olean/ForceDictionary.olean ForceDictionary.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/boundary/replay/olean/PairBridge.olean PairBridge.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/boundary/replay/olean/PortSource.olean PortSource.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/obelisk-everything/new/shared-boundary/OnePort.obl -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/OnePort-flipped-0.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/OnePort-flipped-1.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/OnePort-flipped-2.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/OnePort-flipped-3.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/OnePort-flipped-4.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/OnePort-flipped-5.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/OnePort-flipped-6.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/OnePort-flipped-7.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/OnePort-flipped-8.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/OnePort-flipped-9.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/OnePort-flipped-10.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/OnePort-flipped-11.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/OnePort-flipped-12.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/OnePort-flipped-13.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/OnePort-flipped-14.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/OnePort-flipped-15.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/OnePort-flipped-16.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/OnePort-flipped-17.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/OnePort-flipped-18.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/OnePort-flipped-19.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/OnePort-flipped-20.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/OnePort-flipped-21.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/OnePort-flipped-22.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/OnePort-flipped-23.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/OnePort-flipped-24.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/OnePort-flipped-25.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang certify /workspace/obelisk-everything/new/shared-boundary/OnePort.obl /workspace/scratch/obelisk/boundary/replay/OnePort.raw.lean -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/boundary/replay/olean/OnePort.olean OnePort.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/obelisk-everything/new/shared-boundary/Scores.obl -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Scores-flipped-0.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Scores-flipped-1.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Scores-flipped-2.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Scores-flipped-3.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Scores-flipped-4.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Scores-flipped-5.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Scores-flipped-6.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang certify /workspace/obelisk-everything/new/shared-boundary/Scores.obl /workspace/scratch/obelisk/boundary/replay/Scores.raw.lean -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/boundary/replay/olean/Scores.olean Scores.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/obelisk-everything/new/shared-boundary/Window.obl -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Window-flipped-0.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Window-flipped-1.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Window-flipped-2.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Window-flipped-3.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Window-flipped-4.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Window-flipped-5.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Window-flipped-6.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Window-flipped-7.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Window-flipped-8.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Window-flipped-9.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Window-flipped-10.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Window-flipped-11.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Window-flipped-12.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Window-flipped-13.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Window-flipped-14.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Window-flipped-15.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Window-flipped-16.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Window-flipped-17.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Window-flipped-18.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Window-flipped-19.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Window-flipped-20.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Window-flipped-21.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Window-flipped-22.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Window-flipped-23.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Window-flipped-24.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Window-flipped-25.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Window-flipped-26.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Window-flipped-27.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Window-flipped-28.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang certify /workspace/obelisk-everything/new/shared-boundary/Window.obl /workspace/scratch/obelisk/boundary/replay/Window.raw.lean -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/boundary/replay/olean/Window.olean Window.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/obelisk-everything/new/shared-boundary/Stuck.obl -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Stuck-flipped-0.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Stuck-flipped-1.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Stuck-flipped-2.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Stuck-flipped-3.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Stuck-flipped-4.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Stuck-flipped-5.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Stuck-flipped-6.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Stuck-flipped-7.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang certify /workspace/obelisk-everything/new/shared-boundary/Stuck.obl /workspace/scratch/obelisk/boundary/replay/Stuck.raw.lean -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/boundary/replay/olean/Stuck.olean Stuck.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/obelisk-everything/new/shared-boundary/Star.obl -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Star-flipped-0.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Star-flipped-1.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Star-flipped-2.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Star-flipped-3.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Star-flipped-4.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Star-flipped-5.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Star-flipped-6.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Star-flipped-7.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Star-flipped-8.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Star-flipped-9.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Star-flipped-10.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Star-flipped-11.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Star-flipped-12.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Star-flipped-13.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Star-flipped-14.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Star-flipped-15.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Star-flipped-16.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Star-flipped-17.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Star-flipped-18.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Star-flipped-19.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Star-flipped-20.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Star-flipped-21.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Star-flipped-22.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Star-flipped-23.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Star-flipped-24.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Star-flipped-25.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Star-flipped-26.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Star-flipped-27.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Star-flipped-28.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/boundary/replay/Star-flipped-29.obl -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] /workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang certify /workspace/obelisk-everything/new/shared-boundary/Star.obl /workspace/scratch/obelisk/boundary/replay/Star.raw.lean -> 2
+[/workspace/scratch/obelisk/boundary/replay/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/boundary/replay/olean/Star.olean Star.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/boundary/replay/olean/Principles.olean Principles.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/boundary/replay/olean/Ends.olean Ends.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/boundary/replay/olean/Interface.olean Interface.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/boundary/replay/olean/Sight.olean Sight.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/boundary/replay/olean/Routing.olean Routing.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/boundary/replay/olean/Recall.olean Recall.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/boundary/replay/olean/SingleStar.olean SingleStar.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/boundary/replay/olean/Bank.olean Bank.lean -> 0
+[/workspace/scratch/obelisk/boundary/replay/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/boundary/replay/olean/Channels.olean Channels.lean -> 0

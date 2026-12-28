@@ -1,0 +1,16 @@
+# Separate F15 audit of the first four numerical scores in OnePort.json.
+# The local program is never silently given receipt data. verify.py checks
+# every literal here and Sight.lean rederives the values from the native forms.
+model Scores { case 2 }
+read need = [1,0]
+read scoreA = [256,256]
+read scoreE = [256,2304]
+read flagA = [0,0]
+read flagE = [0,0]
+refute covers(scoreA,need)
+prove covers(scoreE,need)
+prove covers([scoreA,scoreE],need)
+refute covers([flagA,flagE],need)
+prove force(scoreA,256,need,"free")
+prove force(scoreE,256,need,1)
+prove force(scoreE,2304,need,0)

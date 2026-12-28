@@ -1,0 +1,24 @@
+# A nonzero pair with distinct hidden answers under the same a-reading.
+# Once bd has been offered at 0, a selector seeing only that 0 must reuse bd.
+model Stuck {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+ac = other(a,c)
+s = other(b,d)
+t = other(s,ac)
+case starts = [ac,d]
+read u = compare(a,starts)
+read q = compare(c,starts)
+read zero = other(u,u)
+prove force(zero,0,u,0)
+prove force(u,0,q,"free")
+prove force(zero,0,compare(s,starts),0)
+prove compile(starts,u,[turn(s)],1)
+refute covers(compile(starts,u,[turn(s)]),q)
+case once = [turn(s,ac),turn(s,d)]
+case twice = [turn(s,turn(s,ac)),turn(s,turn(s,d))]
+case changed = [turn(t,turn(s,ac)),turn(t,turn(s,d))]
+refute covers([u,compare(a,once),compare(a,twice)],q)
+prove covers(compare(a,changed),q)
+prove force(zero,0,other(compare(a,changed),q),0)

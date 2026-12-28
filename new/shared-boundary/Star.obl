@@ -1,0 +1,155 @@
+# Five endpoint names Q,A,X,Y,Z. The four profile names below stand for
+# the lines AQ,QX,QY,QZ. Their shared-end comparison is one off diagonal.
+# Q is the only common end of the two sides {A,Q} and {Q,X,Y,Z}.
+model Star {
+  port [a,x,y,z]
+  compare = [[0,1,1,1],[1,0,1,1],[1,1,0,1],[1,1,1,0]]
+}
+o = other(a,a)
+ax = other(a,x)
+ay = other(a,y)
+az = other(a,z)
+xy = other(x,y)
+xz = other(x,z)
+yz = other(y,z)
+axy = other(ax,y)
+axz = other(ax,z)
+ayz = other(ay,z)
+xyz = other(xy,z)
+all4 = other(ax,yz)
+case start = [o,a,x,ax,y,ay,xy,axy,z,az,xz,axz,yz,ayz,xyz,all4]
+read initial = compare(a,start)
+read need = compare(xy,start)
+read zero = other(initial,initial)
+refute covers(initial,need)
+prove force(initial,0,need,"free")
+prove force(initial,1,need,"free")
+onlyX = compile(start,initial,[turn(x)])
+both = compile(start,initial,[turn(x),turn(y)])
+all3 = compile(start,initial,[turn(x),turn(y),turn(z)])
+prove compile(start,initial,[turn(x)],4)
+prove compile(start,initial,[turn(x),turn(y)],8)
+prove compile(start,initial,[turn(x),turn(y),turn(z)],16)
+refute covers(onlyX,need)
+prove covers(both,need)
+refute covers(both,compare(z,start))
+prove covers(all3,need)
+prove covers(all3,compare(z,start))
+refute reuse(start,initial,[turn(x),turn(y)])
+
+case afterx = [
+  turn(x,o), turn(x,a), turn(x,x), turn(x,ax),
+  turn(x,y), turn(x,ay), turn(x,xy), turn(x,axy),
+  turn(x,z), turn(x,az), turn(x,xz), turn(x,axz),
+  turn(x,yz), turn(x,ayz), turn(x,xyz), turn(x,all4)
+]
+read ux = compare(a,afterx)
+
+case aftery = [
+  turn(y,o), turn(y,a), turn(y,x), turn(y,ax),
+  turn(y,y), turn(y,ay), turn(y,xy), turn(y,axy),
+  turn(y,z), turn(y,az), turn(y,xz), turn(y,axz),
+  turn(y,yz), turn(y,ayz), turn(y,xyz), turn(y,all4)
+]
+read uy = compare(a,aftery)
+
+case afterz = [
+  turn(z,o), turn(z,a), turn(z,x), turn(z,ax),
+  turn(z,y), turn(z,ay), turn(z,xy), turn(z,axy),
+  turn(z,z), turn(z,az), turn(z,xz), turn(z,axz),
+  turn(z,yz), turn(z,ayz), turn(z,xyz), turn(z,all4)
+]
+read uz = compare(a,afterz)
+
+case afterxx = [
+  turn(x,turn(x,o)), turn(x,turn(x,a)), turn(x,turn(x,x)), turn(x,turn(x,ax)),
+  turn(x,turn(x,y)), turn(x,turn(x,ay)), turn(x,turn(x,xy)), turn(x,turn(x,axy)),
+  turn(x,turn(x,z)), turn(x,turn(x,az)), turn(x,turn(x,xz)), turn(x,turn(x,axz)),
+  turn(x,turn(x,yz)), turn(x,turn(x,ayz)), turn(x,turn(x,xyz)), turn(x,turn(x,all4))
+]
+read uxx = compare(a,afterxx)
+
+case afterxy = [
+  turn(y,turn(x,o)), turn(y,turn(x,a)), turn(y,turn(x,x)), turn(y,turn(x,ax)),
+  turn(y,turn(x,y)), turn(y,turn(x,ay)), turn(y,turn(x,xy)), turn(y,turn(x,axy)),
+  turn(y,turn(x,z)), turn(y,turn(x,az)), turn(y,turn(x,xz)), turn(y,turn(x,axz)),
+  turn(y,turn(x,yz)), turn(y,turn(x,ayz)), turn(y,turn(x,xyz)), turn(y,turn(x,all4))
+]
+read uxy = compare(a,afterxy)
+
+case afterxz = [
+  turn(z,turn(x,o)), turn(z,turn(x,a)), turn(z,turn(x,x)), turn(z,turn(x,ax)),
+  turn(z,turn(x,y)), turn(z,turn(x,ay)), turn(z,turn(x,xy)), turn(z,turn(x,axy)),
+  turn(z,turn(x,z)), turn(z,turn(x,az)), turn(z,turn(x,xz)), turn(z,turn(x,axz)),
+  turn(z,turn(x,yz)), turn(z,turn(x,ayz)), turn(z,turn(x,xyz)), turn(z,turn(x,all4))
+]
+read uxz = compare(a,afterxz)
+
+case afteryx = [
+  turn(x,turn(y,o)), turn(x,turn(y,a)), turn(x,turn(y,x)), turn(x,turn(y,ax)),
+  turn(x,turn(y,y)), turn(x,turn(y,ay)), turn(x,turn(y,xy)), turn(x,turn(y,axy)),
+  turn(x,turn(y,z)), turn(x,turn(y,az)), turn(x,turn(y,xz)), turn(x,turn(y,axz)),
+  turn(x,turn(y,yz)), turn(x,turn(y,ayz)), turn(x,turn(y,xyz)), turn(x,turn(y,all4))
+]
+read uyx = compare(a,afteryx)
+
+case afteryz = [
+  turn(z,turn(y,o)), turn(z,turn(y,a)), turn(z,turn(y,x)), turn(z,turn(y,ax)),
+  turn(z,turn(y,y)), turn(z,turn(y,ay)), turn(z,turn(y,xy)), turn(z,turn(y,axy)),
+  turn(z,turn(y,z)), turn(z,turn(y,az)), turn(z,turn(y,xz)), turn(z,turn(y,axz)),
+  turn(z,turn(y,yz)), turn(z,turn(y,ayz)), turn(z,turn(y,xyz)), turn(z,turn(y,all4))
+]
+read uyz = compare(a,afteryz)
+
+case afterzx = [
+  turn(x,turn(z,o)), turn(x,turn(z,a)), turn(x,turn(z,x)), turn(x,turn(z,ax)),
+  turn(x,turn(z,y)), turn(x,turn(z,ay)), turn(x,turn(z,xy)), turn(x,turn(z,axy)),
+  turn(x,turn(z,z)), turn(x,turn(z,az)), turn(x,turn(z,xz)), turn(x,turn(z,axz)),
+  turn(x,turn(z,yz)), turn(x,turn(z,ayz)), turn(x,turn(z,xyz)), turn(x,turn(z,all4))
+]
+read uzx = compare(a,afterzx)
+
+case afterzy = [
+  turn(y,turn(z,o)), turn(y,turn(z,a)), turn(y,turn(z,x)), turn(y,turn(z,ax)),
+  turn(y,turn(z,y)), turn(y,turn(z,ay)), turn(y,turn(z,xy)), turn(y,turn(z,axy)),
+  turn(y,turn(z,z)), turn(y,turn(z,az)), turn(y,turn(z,xz)), turn(y,turn(z,axz)),
+  turn(y,turn(z,yz)), turn(y,turn(z,ayz)), turn(y,turn(z,xyz)), turn(y,turn(z,all4))
+]
+read uzy = compare(a,afterzy)
+
+case afterxay = [
+  turn(y,turn(a,turn(x,o))), turn(y,turn(a,turn(x,a))), turn(y,turn(a,turn(x,x))), turn(y,turn(a,turn(x,ax))),
+  turn(y,turn(a,turn(x,y))), turn(y,turn(a,turn(x,ay))), turn(y,turn(a,turn(x,xy))), turn(y,turn(a,turn(x,axy))),
+  turn(y,turn(a,turn(x,z))), turn(y,turn(a,turn(x,az))), turn(y,turn(a,turn(x,xz))), turn(y,turn(a,turn(x,axz))),
+  turn(y,turn(a,turn(x,yz))), turn(y,turn(a,turn(x,ayz))), turn(y,turn(a,turn(x,xyz))), turn(y,turn(a,turn(x,all4)))
+]
+read uxay = compare(a,afterxay)
+
+case afteryax = [
+  turn(x,turn(a,turn(y,o))), turn(x,turn(a,turn(y,a))), turn(x,turn(a,turn(y,x))), turn(x,turn(a,turn(y,ax))),
+  turn(x,turn(a,turn(y,y))), turn(x,turn(a,turn(y,ay))), turn(x,turn(a,turn(y,xy))), turn(x,turn(a,turn(y,axy))),
+  turn(x,turn(a,turn(y,z))), turn(x,turn(a,turn(y,az))), turn(x,turn(a,turn(y,xz))), turn(x,turn(a,turn(y,axz))),
+  turn(x,turn(a,turn(y,yz))), turn(x,turn(a,turn(y,ayz))), turn(x,turn(a,turn(y,xyz))), turn(x,turn(a,turn(y,all4)))
+]
+read uyax = compare(a,afteryax)
+
+# The only outgoing reading throughout is a. The other expressions are audits.
+refute covers([initial,ux],need)
+refute covers([initial,uy],need)
+refute covers([initial,uz],need)
+refute covers([initial,ux,uxx],need)
+refute covers(uxy,need)
+refute covers(uyx,need)
+prove covers([ux,uxy],need)
+prove covers([uy,uyx],need)
+prove force(zero,0,other(other(ux,uxy),need),0)
+prove force(zero,0,other(other(uy,uyx),need),0)
+refute covers([initial,ux,uxz],need)
+refute covers([initial,uy,uyz],need)
+refute covers([initial,uz,uzx],need)
+refute covers([initial,uz,uzy],need)
+# One local action by a is a different experiment.
+prove covers(uxay,need)
+prove covers(uyax,need)
+prove force(zero,0,other(uxay,need),0)
+prove force(zero,0,other(uyax,need),0)

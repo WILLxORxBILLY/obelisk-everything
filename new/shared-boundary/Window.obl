@@ -1,0 +1,119 @@
+# One fixed bit a is exposed. c labels the original question for the auditor.
+# The second independent positive pair (c,d) supplies a nonzero silent probe.
+model Window {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+z = other(a,a)
+ab = other(a,b)
+ac = other(a,c)
+bc = other(b,c)
+abc = other(ab,c)
+ad = other(a,d)
+bd = other(b,d)
+abd = other(ab,d)
+cd = other(c,d)
+acd = other(ac,d)
+bcd = other(bc,d)
+abcd = other(ab,cd)
+case start = [
+  z, a, b, ab,
+  c, ac, bc, abc,
+  d, ad, bd, abd,
+  cd, acd, bcd, abcd
+]
+
+read out = compare(a,start)
+read need = compare(c,start)
+read zero = other(out,out)
+refute covers(out,need)
+prove force(out,0,need,"free")
+prove force(out,1,need,"free")
+# Same observer and same starting bank. Vary the allowed turns.
+plain = compile(start,out,[turn(a),turn(c),turn(d)])
+one = compile(start,out,[turn(bd)])
+pair = compile(start,out,[turn(bd),turn(abcd)])
+prove compile(start,out,[turn(a),turn(c),turn(d)],2)
+prove compile(start,out,[turn(bd)],4)
+prove compile(start,out,[turn(bd),turn(abcd)],8)
+prove reuse(start,out,[turn(a),turn(c),turn(d)])
+refute reuse(start,out,[turn(bd)])
+refute covers(plain,need)
+refute covers(one,need)
+prove covers(pair,need)
+refute covers(pair,compare(b,start))
+prove reuse(start,pair,[turn(bd),turn(abcd)])
+
+# Two orders of each pair. Only the final a-reading enters covers.
+case firstS = [
+  turn(bd,z), turn(bd,a), turn(bd,b), turn(bd,ab),
+  turn(bd,c), turn(bd,ac), turn(bd,bc), turn(bd,abc),
+  turn(bd,d), turn(bd,ad), turn(bd,bd), turn(bd,abd),
+  turn(bd,cd), turn(bd,acd), turn(bd,bcd), turn(bd,abcd)
+]
+case firstT = [
+  turn(abcd,z), turn(abcd,a), turn(abcd,b), turn(abcd,ab),
+  turn(abcd,c), turn(abcd,ac), turn(abcd,bc), turn(abcd,abc),
+  turn(abcd,d), turn(abcd,ad), turn(abcd,bd), turn(abcd,abd),
+  turn(abcd,cd), turn(abcd,acd), turn(abcd,bcd), turn(abcd,abcd)
+]
+case repeatS = [
+  turn(bd,turn(bd,z)), turn(bd,turn(bd,a)), turn(bd,turn(bd,b)), turn(bd,turn(bd,ab)),
+  turn(bd,turn(bd,c)), turn(bd,turn(bd,ac)), turn(bd,turn(bd,bc)), turn(bd,turn(bd,abc)),
+  turn(bd,turn(bd,d)), turn(bd,turn(bd,ad)), turn(bd,turn(bd,bd)), turn(bd,turn(bd,abd)),
+  turn(bd,turn(bd,cd)), turn(bd,turn(bd,acd)), turn(bd,turn(bd,bcd)), turn(bd,turn(bd,abcd))
+]
+case forward = [
+  turn(abcd,turn(bd,z)), turn(abcd,turn(bd,a)), turn(abcd,turn(bd,b)), turn(abcd,turn(bd,ab)),
+  turn(abcd,turn(bd,c)), turn(abcd,turn(bd,ac)), turn(abcd,turn(bd,bc)), turn(abcd,turn(bd,abc)),
+  turn(abcd,turn(bd,d)), turn(abcd,turn(bd,ad)), turn(abcd,turn(bd,bd)), turn(abcd,turn(bd,abd)),
+  turn(abcd,turn(bd,cd)), turn(abcd,turn(bd,acd)), turn(abcd,turn(bd,bcd)), turn(abcd,turn(bd,abcd))
+]
+case reverse = [
+  turn(bd,turn(abcd,z)), turn(bd,turn(abcd,a)), turn(bd,turn(abcd,b)), turn(bd,turn(abcd,ab)),
+  turn(bd,turn(abcd,c)), turn(bd,turn(abcd,ac)), turn(bd,turn(abcd,bc)), turn(bd,turn(abcd,abc)),
+  turn(bd,turn(abcd,d)), turn(bd,turn(abcd,ad)), turn(bd,turn(abcd,bd)), turn(bd,turn(abcd,abd)),
+  turn(bd,turn(abcd,cd)), turn(bd,turn(abcd,acd)), turn(bd,turn(abcd,bcd)), turn(bd,turn(abcd,abcd))
+]
+case alternate = [
+  turn(bcd,turn(abd,z)), turn(bcd,turn(abd,a)), turn(bcd,turn(abd,b)), turn(bcd,turn(abd,ab)),
+  turn(bcd,turn(abd,c)), turn(bcd,turn(abd,ac)), turn(bcd,turn(abd,bc)), turn(bcd,turn(abd,abc)),
+  turn(bcd,turn(abd,d)), turn(bcd,turn(abd,ad)), turn(bcd,turn(abd,bd)), turn(bcd,turn(abd,abd)),
+  turn(bcd,turn(abd,cd)), turn(bcd,turn(abd,acd)), turn(bcd,turn(abd,bcd)), turn(bcd,turn(abd,abcd))
+]
+case backwards = [
+  turn(abd,turn(bcd,z)), turn(abd,turn(bcd,a)), turn(abd,turn(bcd,b)), turn(abd,turn(bcd,ab)),
+  turn(abd,turn(bcd,c)), turn(abd,turn(bcd,ac)), turn(abd,turn(bcd,bc)), turn(abd,turn(bcd,abc)),
+  turn(abd,turn(bcd,d)), turn(abd,turn(bcd,ad)), turn(abd,turn(bcd,bd)), turn(abd,turn(bcd,abd)),
+  turn(abd,turn(bcd,cd)), turn(abd,turn(bcd,acd)), turn(abd,turn(bcd,bcd)), turn(abd,turn(bcd,abcd))
+]
+case miss = [
+  turn(abd,turn(bd,z)), turn(abd,turn(bd,a)), turn(abd,turn(bd,b)), turn(abd,turn(bd,ab)),
+  turn(abd,turn(bd,c)), turn(abd,turn(bd,ac)), turn(abd,turn(bd,bc)), turn(abd,turn(bd,abc)),
+  turn(abd,turn(bd,d)), turn(abd,turn(bd,ad)), turn(abd,turn(bd,bd)), turn(abd,turn(bd,abd)),
+  turn(abd,turn(bd,cd)), turn(abd,turn(bd,acd)), turn(abd,turn(bd,bcd)), turn(abd,turn(bd,abcd))
+]
+
+read s1 = compare(a,firstS)
+read t1 = compare(a,firstT)
+refute covers([out,s1],need)
+refute covers([out,t1],need)
+refute covers([out,s1,compare(a,repeatS)],need)
+refute covers(compare(a,miss),need)
+prove covers(compare(a,forward),need)
+prove covers(compare(a,reverse),need)
+prove covers(compare(a,alternate),need)
+prove covers(compare(a,backwards),need)
+prove force(zero,0,other(compare(a,forward),need),0)
+prove force(zero,0,other(compare(a,reverse),need),0)
+prove force(zero,0,other(compare(a,alternate),need),0)
+prove force(zero,0,other(compare(a,backwards),need),0)
+# The two first choices make different, visible changes on some inputs.
+prove force(zero,0,other(s1,t1),"free")
+prove force(zero,0,other(other(s1,t1),other(out,need)),0)
+# The target a meets both actors positively. Each order has two genuine changes.
+case pathS = [a,turn(bd,a)]
+case pathT = [a,turn(abcd,a)]
+read quiet = other(compare(a,pathS),compare(a,pathS))
+prove force(quiet,0,[compare(bd,a),compare(abcd,turn(bd,a))],1)
+prove force(quiet,0,[compare(abcd,a),compare(bd,turn(abcd,a))],1)
