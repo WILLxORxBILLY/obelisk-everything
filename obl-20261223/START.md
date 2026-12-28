@@ -50,6 +50,7 @@ It builds the .obl compiler from this repo, runs every program, turns every clai
 27. The shared i. One wire has no local i, so each site's i is on a wire of its own. The kept reply of a meeting of two i-wires gives Y Y = − J J, the relation of `word`; inside a group all the i are one. Real amounts with the i-wires in one group give every count of complex amounts. For sites whose i-wires never met, it is supplied: one group, one wire's worth.
 28. One launch keeps one i-group for good once it has one, but does not make one. The plain launch has none: its first Y Y across linked sites is an even bit where `word` says it is forced. So a launch of `word` must start with its i-wires in one group: one wire's worth, supplied at the instantiation.
 29. Two launches that meet join their i-groups into one. One meeting of one i-wire from each fixes the hand of every member of both, and a meeting that closes a cycle is forced. Which way the second launch reads the shared i is the reply: a relabel no count of that launch alone can see.
+30. Checked against the record's meeting of independently continuing expressions (Dec 20): two meet, two change, two remain two; no private state leaks; the meeting is symmetric. All hold. The hand between launches is junction state, not private state: N − 1 bits for N launches.
 
 Many of these were proved in the collection before. `obl/README.md` says which, and where.
 

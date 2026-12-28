@@ -509,6 +509,28 @@ theorem hands_compose (n a b c : Nat) (s t : Int) (G : List Bool → Int) (hb : 
   have tc := turn_swap n b c t G hb hbc
   have e : J a (J c G) x = J a (fun z => - t * J b G z) x := J_congr_len a _ _ x (fun z hz => tc z (hz.trans hx))
   rw [e, J_smul]; dsimp only; rw [hab x hx]; grind
+
+/-! The record's meeting of two independently continuing expressions (Dec 20): "Two meet. Two change. Two remain two."
+"Sharing an answer does not merge those histories." What each launch holds alone, after its i-wire meets another's. -/
+/-- **Two remain two** (alone_after_meeting): launch A (amounts A, its i-wire j) and launch B (amounts B, its i-wire k), not
+linked, meet at their i-wires. Whichever reply is kept, what A holds alone (its table, summed over B's cases) is its own
+table plus that table turned by its own i, times B's weight. Every question of A keeps its own i, so no count of A changes
+(two_launches_checks.py, record_meeting_checks.py) -/
+theorem alone_after_meeting (n m j k : Nat) (hk : k < m) (A B : List Bool → Int) (x x' : List Bool) (r : Int) (hr : r * r = 1) :
+    lsum (allL m) (fun y => (A x * B y - r * (J j A x * J k B y)) * (A x' * B y - r * (J j A x' * J k B y))) =
+      lsum (allL m) (fun y => B y * B y) * (A x * A x' + J j A x * J j A x') := by
+  have e : ∀ y, (A x * B y - r * (J j A x * J k B y)) * (A x' * B y - r * (J j A x' * J k B y)) =
+      (A x * A x') * (B y * B y) + (- r * (A x * J j A x' + J j A x * A x')) * (B y * J k B y)
+        + (r * r * (J j A x * J j A x')) * (J k B y * J k B y) := by intro y; grind
+  simp only [e]
+  have l3 : ∀ (a b c : Int) (f g h : List Bool → Int), lsum (allL m) (fun y => a * f y + b * g y + c * h y)
+      = a * lsum (allL m) f + b * lsum (allL m) g + c * lsum (allL m) h := by
+    intro a b c f g h
+    rw [lsum_congr (allL m) (fun y => a * f y + b * g y + c * h y) (fun y => 1 * (a * f y + b * g y) + c * h y)
+      (fun y _ => by grind), lsum_lin, lsum_lin]; grind
+  have h3 := l3 (A x * A x') (-r * (A x * J j A x' + J j A x * A x')) (r * r * (J j A x * J j A x'))
+    (fun y => B y * B y) (fun y => B y * J k B y) (fun y => J k B y * J k B y)
+  rw [h3, inner_turn m k hk B, J_keeps_weight m k hk B, hr]; grind
 end GroupsAll
 #print axioms GroupsAll.epow_add
 #print axioms GroupsAll.one_turn
@@ -535,3 +557,4 @@ end GroupsAll
 #print axioms GroupsAll.hand_kept_by_meet
 #print axioms GroupsAll.launches_join
 #print axioms GroupsAll.hands_compose
+#print axioms GroupsAll.alone_after_meeting
