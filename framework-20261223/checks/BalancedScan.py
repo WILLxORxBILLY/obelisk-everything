@@ -144,7 +144,26 @@ def pieces():
         P = set(rng.sample(range(1, size), rng.randint(2, 14))); a = rng.randrange(1, size); t = lambda m: m ^ a if B(a, m, 3) else m; Q = {t(m) for m in P}
         named += any(law(P, u) != law(Q, t(u)) for u in P)
     return good == 10 and named == 0, 0, f"{good} of 10 runs go on past 200 acts and never touch the small piece; turns that change the law's answer: {named} of 3000"
+def copies(pairs):
+    """copies of one x and one y, silent to each other; random laws that name nothing: the three counts, and how many meanings are as common as u, so
+    that a law may read one copy while it acts in another. Lean says: none that acts always stops at the same things. Also: three turns swap two copies."""
+    size = 4 ** pairs; start = {1 << i: 1 for i in range(2 * pairs)}; kinds = [(m, x) for m in range(1, size) for x in range(1, size) if B(m, x, pairs)]
+    rng = random.Random(40 + pairs); on = differ = bad = 0
+    for _ in range(400):
+        table = {(1, 1, 0, 2 * pairs): True}; p = rng.choice([0.15, 0.3, 0.5])
+        def law(a, b, c, r):
+            if (a, b, c, r) not in table: table[(a, b, c, r)] = rng.random() < p
+            return table[(a, b, c, r)]
+        first = run(kinds, size, start, law, rng, 80)
+        if first is None: on += 1; continue
+        for _ in range(300):
+            if run(kinds, size, start, law, rng, 80) != first: differ += 1; break
+        else: bad += 1
+    t = lambda a, m: m ^ a if B(a, m, pairs) else m
+    swap = [t(15, t(10, t(5, m))) for m in (1, 2, 4, 8)] == [4, 8, 1, 2]
+    return bad == 0 and swap, 400, f"{pairs} copies, 400 laws: first run goes past 80 acts {on}, stop and the order decides {differ}, stop at one set {bad}; three turns swap two copies: {swap}"
 def do(job):
+    if job[0] == "c": return copies(job[1])
     if job[0] == "q": return pieces()
     if job[0] == "s": return staged(job[1:])
     if job[0] == "p": return path_of_four()
@@ -161,7 +180,7 @@ if __name__ == "__main__":
     jobs.append(("p",)); octa = [m for m in range(1, 16) if m not in (3, 12, 15)]
     for name, pairs, start, runs, limit in [("a triangle with a tail", 2, [1, 2, 3, 5], 10, 200), ("fifteen but three that are silent to each other", 2, octa, 10, 200), ("a cycle of four", 2, [1, 2, 5, 6], 10, 200),
             ("three pairs, a triangle", 3, [1, 2, 3, 18, 33, 5], 5, 200), ("three pairs, no triangle, two pairs with one sum", 3, [1, 2, 5, 6, 17, 18], 5, 200)]: jobs.append(("s", name, pairs, start, runs, limit))
-    jobs.append(("q",)); ok = True; n = 0
+    jobs += [("q",), ("c", 2), ("c", 3)]; ok = True; n = 0
     with Pool(4) as pool:
         for i, (good, laws, line) in enumerate(pool.imap(do, jobs, 1)):
             if i == 0: print("balanced starts, laws drawn at random")
@@ -169,5 +188,6 @@ if __name__ == "__main__":
             if i == 19: print("one thing of each of a path of four, a law that reads only which meanings are present")
             if i == 20: print("one thing of each, the laws that raise a set of meanings first and keep it on top")
             if i == 25: print("two pieces of different size, a law that reads only which meanings are present")
+            if i == 26: print("several copies of one x and one y")
             ok &= good; n += laws; print("  " + line)
     print(f"{n} random laws; all as Lean says" if ok else "MISMATCH"); sys.exit(0 if ok else 1)

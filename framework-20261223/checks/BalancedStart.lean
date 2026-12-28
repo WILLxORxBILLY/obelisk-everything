@@ -39,7 +39,10 @@ off, because the top ones can be raised past any number while the rest waits (`r
 13. Several acting pieces, silent to each other. `piece_ignored`: if two of them differ in size, a fair law can leave the smaller one alone for ever. Size
    may be the number of meanings that are there, and then the law reads only which meanings are present. `alike_nothing`: if they are all alike, each
    closed and equal, and shared turns can swap them, nothing is withheld.
-Not settled: pieces of one size that are not alike; several copies of one x and one y; copies of a piece that allows withholding.
+   `Pairs.nothing`: if every piece is one x and one y, and shared turns can swap the pieces, nothing is withheld, though a law may read one piece while
+   it acts in another. The proof is one long run and three mirrors of it (`Pairs.go_on`): each piece starts with x with y, then y with x, and two
+   kinds of pair are never used up. In some mirror every kind becomes a withheld one, so the run would be bounded; but it always goes on.
+Not settled: pieces of one size that are not alike; copies of a piece that allows withholding.
 Throughout, `Reach`, `Makeable` and `NoneShutOut` are about the runs of the law itself: a record is reached when acts that the law allows lead to it. -/
 namespace BalancedStart
 set_option linter.unusedSectionVars false
@@ -3951,6 +3954,719 @@ theorem alike_nothing (al : Alike F s) (fair : Fair F L) (NS : NoneShutOut F s L
   exact hno m n g ⟨_, Reach.act (p := (U m n, V m n)) r a (mem_und.2 ⟨⟨⟨uR, eU m n g⟩, vR, eV m n g⟩, fun h => hno m n g ⟨R, r, h⟩⟩), Finset.mem_insert_self _ _⟩
 end copies
 end BalancedStart
+
+/-! ## Several copies of one x and one y -/
+namespace BalancedStart
+set_option linter.unusedSectionVars false
+open Item
+section manypairs
+variable {M : Type*} [AddCommGroup M] [DecidableEq M] [Fintype M] {F : Frame M} {s : M → ℕ} {L : (M → ℕ) → M → M → Prop}
+variable {ι : Type*} [Fintype ι] [DecidableEq ι] {X Y : ι → M}
+/-- the start is one x and one y in each of some pieces; the pieces are silent to each other; some shared turns keep the start and take any piece to any
+other one -/
+structure Pairs (F : Frame M) (s : M → ℕ) (X Y : ι → M) : Prop where
+  xy : ∀ i, F.B (X i) (Y i) = 1
+  xx : ∀ i j, i ≠ j → F.B (X i) (X j) = 0
+  xy' : ∀ i j, i ≠ j → F.B (X i) (Y j) = 0
+  yy : ∀ i j, i ≠ j → F.B (Y i) (Y j) = 0
+  sx : ∀ i, s (X i) = 1
+  sy : ∀ i, s (Y i) = 1
+  s0 : ∀ m, (∀ i, m ≠ X i ∧ m ≠ Y i) → s m = 0
+  same : ∀ i j, ∃ l, (∀ m, s (go F l m) = s m) ∧ go F l (X i) = X j ∧ go F l (Y i) = Y j
+/-- the three meanings of piece i -/
+abbrev nu (X Y : ι → M) (i : ι) (k : Fin 3) : M := mu (X i) (Y i) k
+variable (H : Pairs F s X Y)
+include H
+theorem Pairs.cross {i j : ι} (h : i ≠ j) (m n : Fin 3) : F.B (nu X Y i m) (nu X Y j n) = 0 := by
+  have a := H.xx i j h; have b := H.xy' i j h; have c := H.yy i j h; have d : F.B (Y i) (X j) = 0 := by rw [F.symm]; exact H.xy' j i (Ne.symm h)
+  have key : ∀ m : Fin 3, F.B (nu X Y i m) (X j) = 0 ∧ F.B (nu X Y i m) (Y j) = 0 := by
+    intro m; rcases three_k m with rfl | rfl | rfl
+    · exact ⟨a, b⟩
+    · exact ⟨d, c⟩
+    · constructor
+      · show F.B (X i + Y i) (X j) = 0; rw [F.add', a, d, add_zero]
+      · show F.B (X i + Y i) (Y j) = 0; rw [F.add', b, c, add_zero]
+  rcases three_k n with rfl | rfl | rfl
+  · exact (key m).1
+  · exact (key m).2
+  · show F.B (nu X Y i m) (X j + Y j) = 0; rw [F.add, (key m).1, (key m).2, add_zero]
+theorem Pairs.inj {i j : ι} {k l : Fin 3} (h : nu X Y i k = nu X Y j l) : i = j ∧ k = l := by
+  have o : ∀ k : Fin 3, k ≠ k + 1 := by decide
+  have e : i = j := by
+    by_contra ne; have a := mu_B (H.xy i) k (k + 1) (o k); have b := H.cross (Ne.symm ne) l (k + 1)
+    rw [show mu (X i) (Y i) k = nu X Y j l from h] at a; rw [a] at b; exact absurd b (by decide)
+  subst e; exact ⟨rfl, mu_inj (H.xy i) h⟩
+theorem Pairs.turn_nu (j i : ι) (e k : Fin 3) : turn F (nu X Y j e) (nu X Y i k) = nu X Y i (if j = i then rho e k else k) := by
+  by_cases h : j = i
+  · subst h; rw [if_pos rfl]; exact turn_mu (H.xy j) e k
+  · rw [if_neg h, turn_zero F (H.cross h e k)]
+/-- a start meaning is an x or a y -/
+theorem Pairs.start_nu {m : M} (h : 1 ≤ s m) : ∃ i, m = nu X Y i 0 ∨ m = nu X Y i 1 := by
+  by_contra no; push_neg at no; rw [H.s0 m no] at h; omega
+theorem Pairs.s_nu (i : ι) (k : Fin 3) : s (nu X Y i k) = if k = 2 then 0 else 1 := by
+  rcases three_k k with rfl | rfl | rfl
+  · exact H.sx i
+  · exact H.sy i
+  · rw [if_pos rfl]; refine H.s0 _ fun j => ⟨fun e => ?_, fun e => ?_⟩
+    · exact absurd (H.inj (show nu X Y i 2 = nu X Y j 0 from e)).2 (by decide)
+    · exact absurd (H.inj (show nu X Y i 2 = nu X Y j 1 from e)).2 (by decide)
+/-- everything made means one of the three of some piece -/
+theorem Pairs.is_nu {R : Finset (Item M)} (r : Reach F s L R) : ∀ i ∈ R, ∃ j k, mean i = nu X Y j k := by
+  induction r with
+  | start => intro i h; obtain ⟨m, j, h, rfl⟩ := mem_S.1 h
+             obtain ⟨i, h | h⟩ := H.start_nu (m := m) (by omega)
+             · exact ⟨i, 0, h⟩
+             · exact ⟨i, 1, h⟩
+  | @act R m n p _ a hp ih =>
+    intro i h; rcases Finset.mem_insert.1 h with rfl | h
+    · have q := mem_und.1 hp
+      obtain ⟨j, k, e⟩ := ih _ q.1.1.1; obtain ⟨j', k', e'⟩ := ih _ q.1.2.1
+      have b := a.1; rw [← q.1.1.2, ← q.1.2.2, e, e'] at b
+      have jj : j = j' := by by_contra ne; rw [H.cross ne] at b; exact absurd b (by decide)
+      subst jj
+      have kk : k ≠ k' := by rintro rfl; rw [F.self] at b; exact absurd b (by decide)
+      exact ⟨j, _, by show mean p.1 + mean p.2 = _; rw [e, e']; exact mu_add F k k' kk⟩
+    · exact ih i h
+/-- an allowed act is in one piece -/
+theorem Pairs.kind {R : Finset (Item M)} (r : Reach F s L R) {m n : M} {p : Item M × Item M} (b : F.B m n = 1) (hp : p ∈ und R m n) :
+    ∃ i a c, a ≠ c ∧ m = nu X Y i a ∧ n = nu X Y i c := by
+  have q := mem_und.1 hp
+  obtain ⟨j, k, e⟩ := H.is_nu r _ q.1.1.1; obtain ⟨j', k', e'⟩ := H.is_nu r _ q.1.2.1
+  rw [q.1.1.2] at e; rw [q.1.2.2] at e'; rw [e, e'] at b
+  have jj : j = j' := by by_contra ne; rw [H.cross ne] at b; exact absurd b (by decide)
+  subst jj
+  exact ⟨j, k, k', by rintro rfl; rw [F.self] at b; exact absurd b (by decide), e, e'⟩
+omit H
+
+/-! ### Counting done and undone pairs -/
+def Cn (X Y : ι → M) (R : Finset (Item M)) (i : ι) (k : Fin 3) : ℕ := cnt R (nu X Y i k)
+def Un (X Y : ι → M) (R : Finset (Item M)) (i : ι) (a b : Fin 3) : ℕ := (und R (nu X Y i a) (nu X Y i b)).card
+def dp (R : Finset (Item M)) (m n : M) : Finset (Item M × Item M) := (BalancedStart.all R m n).filter fun p => made p.1 p.2 ∈ R
+def Dn (X Y : ι → M) (R : Finset (Item M)) (i : ι) (a b : Fin 3) : ℕ := (dp R (nu X Y i a) (nu X Y i b)).card
+theorem mem_dp {R : Finset (Item M)} {m n : M} {p : Item M × Item M} : p ∈ dp R m n ↔ ((p.1 ∈ R ∧ mean p.1 = m) ∧ p.2 ∈ R ∧ mean p.2 = n) ∧ made p.1 p.2 ∈ R := by
+  unfold dp; rw [Finset.mem_filter, mem_all]
+theorem und_dp (R : Finset (Item M)) (i : ι) (a b : Fin 3) : Un X Y R i a b + Dn X Y R i a b = Cn X Y R i a * Cn X Y R i b := by
+  unfold Un Dn Cn und dp; rw [← card_all, add_comm]; exact Finset.filter_card_add_filter_neg_card_eq_card _
+include H
+theorem Pairs.Cn_act {R : Finset (Item M)} {i : ι} {a b : Fin 3} (ab : a ≠ b) {p : Item M × Item M} (hp : p ∈ und R (nu X Y i a) (nu X Y i b)) (j : ι) (k : Fin 3) :
+    Cn X Y (insert (made p.1 p.2) R) j k = Cn X Y R j k + if j = i ∧ k = -(a + b) then 1 else 0 := by
+  unfold Cn; rw [cnt_insert hp, show nu X Y i a + nu X Y i b = nu X Y i (-(a + b)) from mu_add F a b ab]
+  congr 1; exact if_congr ⟨fun h => H.inj h, fun h => by rw [h.1, h.2]⟩ rfl rfl
+theorem Pairs.Dn_act {R : Finset (Item M)} (r : Reach F s L R) {i : ι} {a b : Fin 3} {p : Item M × Item M} (hp : p ∈ und R (nu X Y i a) (nu X Y i b))
+    (j : ι) (c d : Fin 3) : Dn X Y (insert (made p.1 p.2) R) j c d = Dn X Y R j c d + if j = i ∧ c = a ∧ d = b then 1 else 0 := by
+  have q := mem_und.1 hp
+  have np : p ∉ dp R (nu X Y i a) (nu X Y i b) := fun h => q.2 (mem_dp.1 h).2
+  have old : ∀ m n (t : Item M × Item M), t ∈ dp (insert (made p.1 p.2) R) m n → t = p ∨ t ∈ dp R m n := by
+    intro m n t h; have k := mem_dp.1 h
+    rcases Finset.mem_insert.1 k.2 with e | e
+    · injection e with e1 e2; exact Or.inl (Prod.ext e1 e2)
+    · obtain ⟨h1, h2, _⟩ := (closed r).2 _ _ e; exact Or.inr (mem_dp.2 ⟨⟨⟨h1, k.1.1.2⟩, h2, k.1.2.2⟩, e⟩)
+  have up : ∀ m n (t : Item M × Item M), t ∈ dp R m n → t ∈ dp (insert (made p.1 p.2) R) m n := by
+    intro m n t h; have k := mem_dp.1 h
+    exact mem_dp.2 ⟨⟨⟨Finset.mem_insert_of_mem k.1.1.1, k.1.1.2⟩, Finset.mem_insert_of_mem k.1.2.1, k.1.2.2⟩, Finset.mem_insert_of_mem k.2⟩
+  unfold Dn; by_cases h : j = i ∧ c = a ∧ d = b
+  · obtain ⟨rfl, rfl, rfl⟩ := h; rw [if_pos ⟨rfl, rfl, rfl⟩, ← Finset.card_insert_of_not_mem np]; congr 1; ext t; rw [Finset.mem_insert]; constructor
+    · exact old _ _ t
+    · rintro (rfl | h)
+      · exact mem_dp.2 ⟨⟨⟨Finset.mem_insert_of_mem q.1.1.1, q.1.1.2⟩, Finset.mem_insert_of_mem q.1.2.1, q.1.2.2⟩, Finset.mem_insert_self _ _⟩
+      · exact up _ _ t h
+  · rw [if_neg h, add_zero]; congr 1; ext t; constructor
+    · intro k; rcases old _ _ t k with rfl | k
+      · exfalso; have k := (mem_dp.1 k).1; rw [q.1.1.2, q.1.2.2] at k
+        have e1 := H.inj k.1.2; have e2 := H.inj k.2.2; exact h ⟨e1.1.symm, e1.2.symm, e2.2.symm⟩
+      · exact k
+    · exact up _ _ t
+/-- a line: start thing and done pairs, both ways round, are different things of the third meaning -/
+theorem Pairs.line {R : Finset (Item M)} (r : Reach F s L R) (i : ι) {a b : Fin 3} (ab : a ≠ b) :
+    (if -(a + b) = 2 then 0 else 1) + Dn X Y R i a b + Dn X Y R i b a ≤ Cn X Y R i (-(a + b)) := by
+  have dis : Disjoint (dp R (nu X Y i a) (nu X Y i b)) (dp R (nu X Y i b) (nu X Y i a)) := by
+    rw [Finset.disjoint_left]; intro p h h'; exact ab (H.inj ((mem_dp.1 h).1.1.2.symm.trans (mem_dp.1 h').1.1.2)).2
+  have e : nu X Y i a + nu X Y i b = nu X Y i (-(a + b)) := mu_add F a b ab
+  have big := enough (m := nu X Y i a) (n := nu X Y i b) r (dp R (nu X Y i a) (nu X Y i b) ∪ dp R (nu X Y i b) (nu X Y i a)) (by
+    intro p h; rcases Finset.mem_union.1 h with h | h
+    · have k := mem_dp.1 h; exact ⟨k.2, by rw [k.1.1.2, k.1.2.2]⟩
+    · have k := mem_dp.1 h; exact ⟨k.2, by rw [k.1.1.2, k.1.2.2, add_comm]⟩)
+  rw [Finset.card_union_of_disjoint dis, e, H.s_nu] at big; unfold Dn Cn; omega
+omit H
+
+/-! ### Mirrors: one for each piece -/
+/-- code 2 changes nothing; code 0 swaps y and x + y; code 1 swaps x and x + y -/
+def ga (e k : Fin 3) : Fin 3 := if e = 2 then k else rho e k
+/-- the mirror works in a piece once its first act is done -/
+def gR (X Y : ι → M) (R : Finset (Item M)) (e : ι → Fin 3) (i : ι) (k : Fin 3) : Fin 3 := if Cn X Y R i 2 = 0 then k else ga (e i) k
+def off (a b : Fin 3) : ℕ := if a = 0 ∧ b = 1 then 1 else 0
+/-- R' is R seen in the mirrors e. The one difference: x with y was done first in each piece, so in the mirror the pair that x with y goes to is one behind -/
+structure Mir (F : Frame M) (s : M → ℕ) (L : (M → ℕ) → M → M → Prop) (X Y : ι → M) (e : ι → Fin 3) (R R' : Finset (Item M)) : Prop where
+  reach : Reach F s L R'
+  size : R'.card = R.card
+  cn : ∀ i k, Cn X Y R' i (gR X Y R e i k) = Cn X Y R i k
+  dn : ∀ i a b, a ≠ b → Dn X Y R' i (gR X Y R e i a) (gR X Y R e i b) + (if Cn X Y R i 2 = 0 then 0 else off a b) =
+    Dn X Y R i a b + if Cn X Y R i 2 = 0 then 0 else off (ga (e i) a) (ga (e i) b)
+theorem ga_ga : ∀ e k : Fin 3, ga e (ga e k) = k := by decide
+theorem gR_gR (R : Finset (Item M)) (e : ι → Fin 3) (i : ι) (k : Fin 3) : gR X Y R e i (gR X Y R e i k) = k := by
+  unfold gR; split_ifs
+  · rfl
+  · exact ga_ga _ _
+theorem gR_ne (R : Finset (Item M)) (e : ι → Fin 3) (i : ι) {a b : Fin 3} (h : a ≠ b) : gR X Y R e i a ≠ gR X Y R e i b := fun k => h (by rw [← gR_gR (X := X) (Y := Y) R e i a, k, gR_gR])
+theorem gR_third (R : Finset (Item M)) (e : ι → Fin 3) (i : ι) {a b : Fin 3} (h : a ≠ b) : gR X Y R e i (-(a + b)) = -(gR X Y R e i a + gR X Y R e i b) := by
+  have g : ∀ e a b : Fin 3, a ≠ b → ga e (-(a + b)) = -(ga e a + ga e b) := by decide
+  unfold gR; split_ifs
+  · rfl
+  · exact g _ _ _ h
+/-- how many undone pairs the mirror shows -/
+theorem Mir.un {e : ι → Fin 3} {R R' : Finset (Item M)} (m : Mir F s L X Y e R R') (i : ι) {a b : Fin 3} (ab : a ≠ b) :
+    Un X Y R' i (gR X Y R e i a) (gR X Y R e i b) + (if Cn X Y R i 2 = 0 then 0 else off (ga (e i) a) (ga (e i) b)) =
+      Un X Y R i a b + if Cn X Y R i 2 = 0 then 0 else off a b := by
+  have h1 := und_dp (X := X) (Y := Y) R i a b; have h2 := und_dp (X := X) (Y := Y) R' i (gR X Y R e i a) (gR X Y R e i b)
+  rw [m.cn, m.cn] at h2; have := m.dn i a b ab; omega
+/-- the turns that make the mirror -/
+noncomputable def wd (X Y : ι → M) (R : Finset (Item M)) (e : ι → Fin 3) : List M :=
+  ((Finset.univ : Finset ι).toList.filter fun i => Cn X Y R i 2 ≠ 0 ∧ e i ≠ 2).map fun i => nu X Y i (e i)
+include H
+theorem Pairs.go_wd (R : Finset (Item M)) (e : ι → Fin 3) (i : ι) (k : Fin 3) : go F (wd X Y R e) (nu X Y i k) = nu X Y i (gR X Y R e i k) := by
+  have g : ∀ l : List ι, l.Nodup → go F (l.map fun i => nu X Y i (e i)) (nu X Y i k) = nu X Y i (if i ∈ l then rho (e i) k else k) := by
+    intro l; induction l with
+    | nil => intro _; simp only [List.not_mem_nil, if_false]; rfl
+    | cons j l ih =>
+      intro nd; obtain ⟨n1, n2⟩ := List.nodup_cons.1 nd
+      show turn F (nu X Y j (e j)) (go F (l.map fun i => nu X Y i (e i)) (nu X Y i k)) = _
+      rw [ih n2, H.turn_nu]; congr 1
+      by_cases h : j = i
+      · subst h; rw [if_pos rfl, if_neg n1, if_pos (List.mem_cons_self _ _)]
+      · rw [if_neg h]; exact if_congr ⟨fun k => List.mem_cons_of_mem _ k, fun k => (List.mem_cons.1 k).resolve_left (Ne.symm h)⟩ rfl rfl
+  unfold wd; rw [g _ ((Finset.nodup_toList _).filter _)]; congr 1; unfold gR ga
+  simp only [List.mem_filter, Finset.mem_toList, Finset.mem_univ, true_and, decide_eq_true_eq]
+  by_cases h : Cn X Y R i 2 = 0
+  · simp [h]
+  · by_cases h' : e i = 2 <;> simp [h, h']
+/-- the counts of the mirror are the counts, turned -/
+theorem Pairs.mir_cnt {e : ι → Fin 3} {R R' : Finset (Item M)} (r : Reach F s L R) (m : Mir F s L X Y e R R') :
+    (fun m => cnt R (og F (wd X Y R e) m)) = cnt R' := by
+  funext x
+  by_cases h : ∃ j k, x = nu X Y j k
+  · obtain ⟨j, k, rfl⟩ := h
+    have e1 : nu X Y j k = go F (wd X Y R e) (nu X Y j (gR X Y R e j k)) := by rw [H.go_wd, gR_gR]
+    have := m.cn j (gR X Y R e j k); rw [gR_gR] at this
+    show cnt R (og F _ (nu X Y j k)) = _; conv_lhs => rw [e1, og_go]
+    exact this.symm
+  · have z : ∀ {T : Finset (Item M)}, Reach F s L T → ∀ x, (¬ ∃ j k, x = nu X Y j k) → cnt T x = 0 := by
+      intro T t x h; by_contra k; obtain ⟨i, hi, rfl⟩ := pick (R := T) (m := x) (by omega); exact h (H.is_nu t i hi)
+    show cnt R (og F _ x) = _; rw [z m.reach x h, z r]; rintro ⟨j, k, e1⟩
+    exact h ⟨j, _, by rw [← go_og (F := F) (wd X Y R e) x, e1, H.go_wd]⟩
+/-- what the law allows, it allows in the mirror -/
+theorem Pairs.mir_law (fair : Fair F L) {e : ι → Fin 3} {R R' : Finset (Item M)} (r : Reach F s L R) (m : Mir F s L X Y e R R') {i : ι} {a b : Fin 3}
+    (l : L (cnt R) (nu X Y i a) (nu X Y i b)) : L (cnt R') (nu X Y i (gR X Y R e i a)) (nu X Y i (gR X Y R e i b)) := by
+  have := fair_go fair (wd X Y R e) l
+  rw [H.go_wd, H.go_wd] at this
+  rwa [H.mir_cnt r m] at this
+/-- a turn inside a piece whose two other counts are the same changes nothing for the law -/
+theorem Pairs.even_law (fair : Fair F L) {R : Finset (Item M)} (r : Reach F s L R) (i : ι) (k : Fin 3) (ev : ∀ c, Cn X Y R i (rho k c) = Cn X Y R i c) {a b : Fin 3}
+    (l : L (cnt R) (nu X Y i a) (nu X Y i b)) : L (cnt R) (nu X Y i (rho k a)) (nu X Y i (rho k b)) := by
+  have := fair (nu X Y i k) _ _ _ l
+  rw [H.turn_nu, H.turn_nu, if_pos rfl, if_pos rfl] at this
+  have c : (fun m => cnt R (turn F (nu X Y i k) m)) = cnt R := by
+    funext x
+    by_cases h : ∃ j c, x = nu X Y j c
+    · obtain ⟨j, c, rfl⟩ := h; show cnt R (turn F _ _) = _; rw [H.turn_nu]; split_ifs with e
+      · subst e; exact ev c
+      · rfl
+    · have z : ∀ x, (¬ ∃ j c, x = nu X Y j c) → cnt R x = 0 := by
+        intro x h; by_contra k; obtain ⟨i, hi, rfl⟩ := pick (R := R) (m := x) (by omega); exact h (H.is_nu r i hi)
+      show cnt R (turn F _ x) = _; rw [z x h, z]; rintro ⟨j, c, e⟩
+      exact h ⟨j, _, by rw [← turn_turn F (nu X Y i k) x, e, H.turn_nu]⟩
+  rwa [c] at this
+/-- one act on both sides of the mirrors -/
+theorem Pairs.mir_act (fair : Fair F L) {e : ι → Fin 3} {R R' : Finset (Item M)} (r : Reach F s L R) (m : Mir F s L X Y e R R') {i : ι} {a b : Fin 3} (ab : a ≠ b)
+    {p : Item M × Item M} (hp : p ∈ und R (nu X Y i a) (nu X Y i b)) (l : L (cnt R) (nu X Y i a) (nu X Y i b))
+    (first : Cn X Y R i 2 = 0 → a = 0 ∧ b = 1 ∧ (∀ c d, c ≠ d → Dn X Y R i c d = 0) ∧ Cn X Y R i 0 = 1 ∧ Cn X Y R i 1 = 1)
+    (keep : Cn X Y R i 2 ≠ 0 → off (ga (e i) a) (ga (e i) b) + 1 ≤ Un X Y R i a b + off a b) : ∃ R'', Mir F s L X Y e (insert (made p.1 p.2) R) R'' := by
+  have u := m.un i ab
+  have pos : 0 < Un X Y R i a b := Finset.card_pos.2 ⟨p, hp⟩
+  have some : 0 < Un X Y R' i (gR X Y R e i a) (gR X Y R e i b) := by
+    by_cases z : Cn X Y R i 2 = 0
+    · rw [if_pos z, if_pos z] at u; omega
+    · rw [if_neg z, if_neg z] at u; have := keep z; omega
+  obtain ⟨p', hp'⟩ := Finset.card_pos.1 some
+  have ab' := gR_ne (X := X) (Y := Y) R e i ab
+  have r' := Reach.act m.reach ⟨mu_B (H.xy i) _ _ ab', H.mir_law fair r m l⟩ hp'
+  have t2 : (-(0 + 1) : Fin 3) = 2 := by decide
+  -- the piece where the act is done has begun after it; the other pieces are as they were
+  have new2 : Cn X Y (insert (made p.1 p.2) R) i 2 ≠ 0 := by
+    rw [H.Cn_act ab hp]; by_cases z : Cn X Y R i 2 = 0
+    · obtain ⟨rfl, rfl, _⟩ := first z; rw [if_pos ⟨rfl, t2.symm⟩]; omega
+    · omega
+  have other : ∀ j, j ≠ i → ∀ k, Cn X Y (insert (made p.1 p.2) R) j k = Cn X Y R j k := fun j h k => by rw [H.Cn_act ab hp, if_neg fun q => h q.1, add_zero]
+  have gi : ∀ k, gR X Y (insert (made p.1 p.2) R) e i k = ga (e i) k := fun k => if_neg new2
+  have go' : ∀ j, j ≠ i → ∀ k, gR X Y (insert (made p.1 p.2) R) e j k = gR X Y R e j k := fun j h k => by unfold gR; rw [other j h]
+  refine ⟨insert (made p'.1 p'.2) R', r', ?_, ?_, ?_⟩
+  · rw [Finset.card_insert_of_not_mem (mem_und.1 hp').2, Finset.card_insert_of_not_mem (mem_und.1 hp).2, m.size]
+  · intro j k
+    by_cases ji : j = i
+    · subst ji
+      rw [gi, H.Cn_act ab' hp', H.Cn_act ab hp]
+      by_cases z : Cn X Y R j 2 = 0
+      · -- the first act of the piece: all three counts are one after it
+        obtain ⟨rfl, rfl, _, c0, c1⟩ := first z
+        have g1 : ∀ k, gR X Y R e j k = k := fun k => if_pos z
+        have cn' := fun k => m.cn j k
+        simp only [g1] at cn'
+        have one : ∀ k, Cn X Y R j k + (if j = j ∧ k = -(0 + 1) then 1 else 0) = 1 := by
+          intro k; rcases three_k k with rfl | rfl | rfl <;> rw [t2]
+          · rw [c0, if_neg fun h => absurd h.2 (by decide)]
+          · rw [c1, if_neg fun h => absurd h.2 (by decide)]
+          · rw [z, if_pos ⟨rfl, rfl⟩]
+        rw [cn', g1, g1, one, one]
+      · have g3 : ∀ k, gR X Y R e j k = ga (e j) k := fun k => if_neg z
+        rw [← g3, m.cn, ← gR_third R e j ab]; congr 1
+        exact if_congr ⟨fun h => ⟨rfl, by rw [← gR_gR (X := X) (Y := Y) R e j k, h.2, gR_gR]⟩, fun h => ⟨rfl, by rw [h.2]⟩⟩ rfl rfl
+    · rw [go' j ji, other j ji, H.Cn_act ab' hp', m.cn, if_neg fun h => ji h.1, add_zero]
+  · intro j c d cd
+    by_cases ji : j = i
+    · subst ji
+      rw [if_neg new2, if_neg new2, gi, gi, H.Dn_act m.reach hp', H.Dn_act r hp]
+      by_cases z : Cn X Y R j 2 = 0
+      · obtain ⟨rfl, rfl, d0, _, _⟩ := first z
+        have g1 : ∀ k, gR X Y R e j k = k := fun k => if_pos z
+        have dn' : ∀ c d, c ≠ d → Dn X Y R' j c d = 0 := by
+          intro c d cd; have := m.dn j c d cd; rw [if_pos z, if_pos z, g1, g1, d0 c d cd] at this; exact this
+        have ne : ga (e j) c ≠ ga (e j) d := fun h => cd (by rw [← ga_ga (e j) c, h, ga_ga])
+        rw [dn' _ _ ne, d0 _ _ cd, g1, g1]
+        unfold off; simp only [true_and]; omega
+      · have g3 : ∀ k, gR X Y R e j k = ga (e j) k := fun k => if_neg z
+        have h := m.dn j c d cd; rw [if_neg z, if_neg z, g3, g3] at h
+        have c1 : (j = j ∧ ga (e j) c = gR X Y R e j a ∧ ga (e j) d = gR X Y R e j b) ↔ (j = j ∧ c = a ∧ d = b) := by
+          rw [g3, g3]
+          have back : ∀ {k l}, ga (e j) k = ga (e j) l → k = l := fun h => by have := congrArg (ga (e j)) h; rwa [ga_ga, ga_ga] at this
+          exact ⟨fun h => ⟨rfl, back h.2.1, back h.2.2⟩, fun h => ⟨rfl, by rw [h.2.1], by rw [h.2.2]⟩⟩
+        rw [if_congr c1 rfl rfl]; omega
+    · have h := m.dn j c d cd
+      have d1 := H.Dn_act m.reach hp' j (gR X Y R e j c) (gR X Y R e j d); have d2 := H.Dn_act r hp j c d
+      rw [if_neg fun h => ji h.1, add_zero] at d1 d2
+      rw [go' j ji, go' j ji, other j ji, d1, d2]; exact h
+omit H
+end manypairs
+section manypairs2
+variable {M : Type*} [AddCommGroup M] [DecidableEq M] [Fintype M] {F : Frame M} {s : M → ℕ} {L : (M → ℕ) → M → M → Prop}
+variable {ι : Type*} [Fintype ι] [DecidableEq ι] {X Y : ι → M}
+theorem go_rev (l : List M) : ∀ x, go F l.reverse x = og F l x := by
+  induction l with
+  | nil => intro x; rfl
+  | cons a l ih => intro x; show go F (a :: l).reverse x = og F l (turn F a x); rw [← ih]; unfold go; rw [List.reverse_cons, List.foldr_append]; rfl
+theorem og_rev (l : List M) (x : M) : og F l.reverse x = go F l x := by rw [← go_rev, List.reverse_reverse]
+theorem rn_rev (l : List M) : ∀ i : Item M, rn F l.reverse (rn F l i) = i
+  | start m j => by simp only [rn, go_rev, og_go]
+  | made a b => by simp only [rn, rn_rev l a, rn_rev l b]
+theorem makeable_back (fair : Fair F L) (l : List M) (keep : ∀ m, s (go F l m) = s m) {c : Item M} (h : Makeable F s L (rn F l c)) : Makeable F s L c := by
+  have := makeable_rn fair l.reverse (fun x => by rw [go_rev, ← keep (og F l x), go_og]) h
+  rwa [rn_rev] at this
+/-- once a withheld pair is there, all of its kind that any run makes is there -/
+theorem shut_in (NS : NoneShutOut F s L) {R : Finset (Item M)} (r : Reach F s L R) {u v : Item M} (hu : u ∈ R) (hv : v ∈ R) (o : F.B (mean u) (mean v) = 1)
+    (no : ¬ Makeable F s L (made u v)) : ∀ a b, mean a = mean u → mean b = mean v → Makeable F s L (made a b) → made a b ∈ R := by
+  intro a b ea eb mk
+  obtain ⟨T, l, h⟩ := NS R r _ mk
+  induction l with
+  | refl => exact h
+  | @act T m n p l al hp ih =>
+    rcases Finset.mem_insert.1 h with h | h
+    · exfalso; injection h with h1 h2
+      have q := mem_und.1 hp; rw [← h1, ← h2] at q
+      have rT := reach_later r l
+      have a2 := al.2; rw [← q.1.1.2, ← q.1.2.2, ea, eb] at a2
+      exact no ⟨_, Reach.act (p := (u, v)) rT ⟨o, a2⟩ (mem_und.2 ⟨⟨⟨sub_later l hu, rfl⟩, sub_later l hv, rfl⟩, fun k => no ⟨T, rT, k⟩⟩), Finset.mem_insert_self _ _⟩
+    · exact ih h
+variable (H : Pairs F s X Y)
+include H
+/-- and what the mirror allows, the law allows -/
+theorem Pairs.mir_back (fair : Fair F L) {e : ι → Fin 3} {R R' : Finset (Item M)} (r : Reach F s L R) (m : Mir F s L X Y e R R') {i : ι} {a b : Fin 3}
+    (l : L (cnt R') (nu X Y i (gR X Y R e i a)) (nu X Y i (gR X Y R e i b))) : L (cnt R) (nu X Y i a) (nu X Y i b) := by
+  have := fair_go fair (wd X Y R e).reverse l
+  rw [go_rev, go_rev, ← H.go_wd, ← H.go_wd, og_go, og_go] at this
+  have c : (fun m => cnt R' (og F (wd X Y R e).reverse m)) = cnt R := by
+    funext x; rw [og_rev, ← H.mir_cnt r m]; show cnt R (og F _ (go F _ x)) = _; rw [og_go]
+  rwa [c] at this
+omit H
+/-- the stages of a piece: not begun; one act done, x with y; later: both orders of the start pair are done, and two kinds are never used up -/
+def P0 (X Y : ι → M) (R : Finset (Item M)) (i : ι) : Prop := Cn X Y R i 0 = 1 ∧ Cn X Y R i 1 = 1 ∧ Cn X Y R i 2 = 0 ∧ ∀ c d, c ≠ d → Dn X Y R i c d = 0
+def P1 (X Y : ι → M) (R : Finset (Item M)) (i : ι) : Prop := (∀ k, Cn X Y R i k = 1) ∧ Dn X Y R i 0 1 = 1 ∧ ∀ c d, c ≠ d → ¬ (c = 0 ∧ d = 1) → Dn X Y R i c d = 0
+def P2 (X Y : ι → M) (R : Finset (Item M)) (i : ι) : Prop := 1 ≤ Dn X Y R i 0 1 ∧ 1 ≤ Dn X Y R i 1 0 ∧ 1 ≤ Un X Y R i 0 2 ∧ 1 ≤ Un X Y R i 2 1
+structure Fam (F : Frame M) (s : M → ℕ) (L : (M → ℕ) → M → M → Prop) (X Y : ι → M) (R : Finset (Item M)) : Prop where
+  reach : Reach F s L R
+  stage : ∀ i, P0 X Y R i ∨ P1 X Y R i ∨ P2 X Y R i
+  mir : ∀ e, ∃ R', Mir F s L X Y e R R'
+include H
+theorem Pairs.fam_start : Fam F s L X Y (S s) := by
+  have c : ∀ i k, Cn X Y (S s) i k = if k = 2 then 0 else 1 := fun i k => by unfold Cn; rw [cnt_S, H.s_nu]
+  have d : ∀ i a b, Dn X Y (S s) i a b = 0 := by
+    intro i a b; unfold Dn; rw [Finset.card_eq_zero, Finset.eq_empty_iff_forall_not_mem]; intro p hp; exact no_made _ _ (mem_dp.1 hp).2
+  have z : ∀ i, Cn X Y (S s) i 2 = 0 := fun i => by rw [c, if_pos rfl]
+  refine ⟨Reach.start, fun i => Or.inl ⟨by rw [c]; rfl, by rw [c]; rfl, z i, fun _ _ _ => d _ _ _⟩, fun e => ⟨S s, Reach.start, rfl, fun i k => ?_, fun i a b _ => ?_⟩⟩
+  · unfold gR; rw [if_pos (z i)]
+  · rw [if_pos (z i), if_pos (z i), d, d]
+theorem Pairs.C_pos {R : Finset (Item M)} (r : Reach F s L R) (i : ι) : 1 ≤ Cn X Y R i 0 ∧ 1 ≤ Cn X Y R i 1 := by
+  have h0 := s_le r (nu X Y i 0); have h1 := s_le r (nu X Y i 1); rw [H.s_nu] at h0 h1
+  exact ⟨h0, h1⟩
+theorem Pairs.P2_two {R : Finset (Item M)} (r : Reach F s L R) {i : ι} (h : P2 X Y R i) : 2 ≤ Cn X Y R i 2 := by
+  have l := H.line r i (show (0 : Fin 3) ≠ 1 by decide); have t : (-(0 + 1) : Fin 3) = 2 := by decide
+  rw [t] at l; have := h.1; have := h.2.1; omega
+/-- **The run can always go on, or some mirror of it has stopped.** -/
+theorem Pairs.go_on (fair : Fair F L) {R : Finset (Item M)} (f : Fam F s L X Y R) (ns : ∀ R', Reach F s L R' → R'.card = R.card → ¬ Stuck F L R') :
+    ∃ R1, Fam F s L X Y R1 ∧ R1.card = R.card + 1 := by
+  classical
+  have r := f.reach
+  have cp := H.C_pos r
+  have ud := und_dp (X := X) (Y := Y) R
+  -- one act, on both sides of all mirrors
+  have act : ∀ i a b, a ≠ b → 1 ≤ Un X Y R i a b → L (cnt R) (nu X Y i a) (nu X Y i b) →
+      (Cn X Y R i 2 = 0 → a = 0 ∧ b = 1 ∧ (∀ c d, c ≠ d → Dn X Y R i c d = 0) ∧ Cn X Y R i 0 = 1 ∧ Cn X Y R i 1 = 1) →
+      (Cn X Y R i 2 ≠ 0 → ∀ e, off (ga e a) (ga e b) + 1 ≤ Un X Y R i a b + off a b) →
+      (∀ R1, Reach F s L R1 → (∀ j k, Cn X Y R1 j k = Cn X Y R j k + if j = i ∧ k = -(a + b) then 1 else 0) →
+        (∀ j c d, Dn X Y R1 j c d = Dn X Y R j c d + if j = i ∧ c = a ∧ d = b then 1 else 0) → P0 X Y R1 i ∨ P1 X Y R1 i ∨ P2 X Y R1 i) →
+      ∃ R1, Fam F s L X Y R1 ∧ R1.card = R.card + 1 := by
+    intro i a b ab u l first keep new
+    obtain ⟨p, hp⟩ := Finset.card_pos.1 (show 0 < (und R (nu X Y i a) (nu X Y i b)).card from u)
+    have r1 := Reach.act r ⟨mu_B (H.xy i) a b ab, l⟩ hp
+    have c1 := H.Cn_act ab hp; have d1 := H.Dn_act r hp
+    refine ⟨_, ⟨r1, fun j => ?_, fun e => ?_⟩, Finset.card_insert_of_not_mem (mem_und.1 hp).2⟩
+    · by_cases ji : j = i
+      · rw [ji]; exact new _ r1 c1 d1
+      · have c2 : ∀ k, Cn X Y (insert (made p.1 p.2) R) j k = Cn X Y R j k := fun k => by rw [c1, if_neg fun h => ji h.1, add_zero]
+        have d2 : ∀ c d, Dn X Y (insert (made p.1 p.2) R) j c d = Dn X Y R j c d := fun c d => by rw [d1, if_neg fun h => ji h.1, add_zero]
+        have u2 : ∀ c d, Un X Y (insert (made p.1 p.2) R) j c d = Un X Y R j c d := fun c d => by
+          have h1 := und_dp (X := X) (Y := Y) (insert (made p.1 p.2) R) j c d; have h2 := ud j c d; rw [c2, c2, d2] at h1; omega
+        unfold P0 P1 P2; simp only [c2, d2, u2]; exact f.stage j
+    · obtain ⟨R', m⟩ := f.mir e; exact H.mir_act fair r m ab hp l first fun h => keep h (e i)
+  have t01 : (-(0 + 1) : Fin 3) = 2 := by decide
+  have t10 : (-(1 + 0) : Fin 3) = 2 := by decide
+  by_cases ha : ∃ i, P0 X Y R i ∧ L (cnt R) (nu X Y i 0) (nu X Y i 1)
+  · obtain ⟨i, ⟨c0, c1, c2, d0⟩, l⟩ := ha
+    refine act i 0 1 (by decide) (by have := ud i 0 1; rw [c0, c1, d0 0 1 (by decide)] at this; omega) l (fun _ => ⟨rfl, rfl, d0, c0, c1⟩) (fun h => absurd c2 h) fun R1 _ c d => Or.inr (Or.inl ⟨fun k => ?_, ?_, fun x y xy n => ?_⟩)
+    · rw [c, t01]; rcases three_k k with rfl | rfl | rfl
+      · rw [c0, if_neg fun h => absurd h.2 (by decide)]
+      · rw [c1, if_neg fun h => absurd h.2 (by decide)]
+      · rw [c2, if_pos ⟨rfl, rfl⟩]
+    · rw [d, d0 0 1 (by decide), if_pos ⟨rfl, rfl, rfl⟩]
+    · rw [d, d0 x y xy, if_neg fun h => n h.2]
+  by_cases hb : ∃ i, P1 X Y R i ∧ L (cnt R) (nu X Y i 1) (nu X Y i 0)
+  · obtain ⟨i, ⟨c1, d1, d0⟩, l⟩ := hb
+    have z : Dn X Y R i 1 0 = 0 := d0 1 0 (by decide) (by decide)
+    have u1 : Un X Y R i 1 0 = 1 := by have := ud i 1 0; rw [c1, c1, z] at this; omega
+    refine act i 1 0 (by decide) (by omega) l (fun h => by rw [c1] at h; omega) (fun _ e => ?_) fun R1 _ c d => Or.inr (Or.inr ?_)
+    · have : ∀ e : Fin 3, off (ga e 1) (ga e 0) = 0 := by decide
+      rw [this, u1]; omega
+    · have c' : ∀ k, Cn X Y R1 i k = if k = 2 then 2 else 1 := by
+        intro k; rw [c, c1, t10]; rcases three_k k with rfl | rfl | rfl
+        · rw [if_neg fun h => absurd h.2 (by decide)]; rfl
+        · rw [if_neg fun h => absurd h.2 (by decide)]; rfl
+        · rw [if_pos ⟨rfl, rfl⟩]; rfl
+      have h02 := und_dp (X := X) (Y := Y) R1 i 0 2; have h21 := und_dp (X := X) (Y := Y) R1 i 2 1
+      rw [c', c', d, d0 0 2 (by decide) (by decide), if_neg fun h => absurd h.2.1 (by decide)] at h02
+      rw [c', c', d, d0 2 1 (by decide) (by decide), if_neg fun h => absurd h.2.1 (by decide)] at h21
+      have e02 : (if (0 : Fin 3) = 2 then 2 else 1) * (if (2 : Fin 3) = 2 then 2 else 1) = 2 := by decide
+      have e21 : (if (2 : Fin 3) = 2 then 2 else 1) * (if (1 : Fin 3) = 2 then 2 else 1) = 2 := by decide
+      rw [e02] at h02; rw [e21] at h21
+      refine ⟨by rw [d, d1]; omega, by rw [d, z, if_pos ⟨rfl, rfl, rfl⟩], by omega, by omega⟩
+  by_cases hc : ∃ i a b, a ≠ b ∧ P2 X Y R i ∧ L (cnt R) (nu X Y i a) (nu X Y i b) ∧ 1 ≤ Un X Y R i a b ∧ ¬ (a = 0 ∧ b = 2 ∧ Un X Y R i 0 2 = 1) ∧ ¬ (a = 2 ∧ b = 1 ∧ Un X Y R i 2 1 = 1)
+  · obtain ⟨i, a, b, ab, st, l, u, n1, n2⟩ := hc
+    have two := H.P2_two r st
+    refine act i a b ab u l (fun h => by omega) (fun _ e => ?_) fun R1 _ c d => Or.inr (Or.inr ?_)
+    · have : ∀ e a b : Fin 3, a ≠ b → off (ga e a) (ga e b) = 0 ∨ (off (ga e a) (ga e b) = 1 ∧ (off a b = 1 ∨ (a = 0 ∧ b = 2) ∨ (a = 2 ∧ b = 1))) := by decide
+      rcases this e a b ab with h | ⟨h, k | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩⟩
+      · omega
+      · omega
+      · have := st.2.2.1; have : Un X Y R i 0 2 ≠ 1 := fun k => n1 ⟨rfl, rfl, k⟩; omega
+      · have := st.2.2.2; have : Un X Y R i 2 1 ≠ 1 := fun k => n2 ⟨rfl, rfl, k⟩; omega
+    · have mono : ∀ k, Cn X Y R i k ≤ Cn X Y R1 i k := fun k => by rw [c]; omega
+      have h1 := und_dp (X := X) (Y := Y) R1 i 0 2; have h2 := und_dp (X := X) (Y := Y) R1 i 2 1
+      have m1 := Nat.mul_le_mul (mono 0) (mono 2); have m2 := Nat.mul_le_mul (mono 2) (mono 1)
+      have k1 := ud i 0 2; have k2 := ud i 2 1
+      obtain ⟨s1, s2, s3, s4⟩ := st
+      rw [d] at h1 h2
+      refine ⟨by rw [d]; omega, by rw [d]; omega, ?_, ?_⟩
+      · by_cases h : i = i ∧ (0 : Fin 3) = a ∧ (2 : Fin 3) = b
+        · obtain ⟨_, rfl, rfl⟩ := h; have : Un X Y R i 0 2 ≠ 1 := fun k => n1 ⟨rfl, rfl, k⟩; rw [if_pos ⟨rfl, rfl, rfl⟩] at h1; omega
+        · rw [if_neg h] at h1; omega
+      · by_cases h : i = i ∧ (2 : Fin 3) = a ∧ (1 : Fin 3) = b
+        · obtain ⟨_, rfl, rfl⟩ := h; have : Un X Y R i 2 1 ≠ 1 := fun k => n2 ⟨rfl, rfl, k⟩; rw [if_pos ⟨rfl, rfl, rfl⟩] at h2; omega
+        · rw [if_neg h] at h2; omega
+  -- nothing is left but last pairs of the two kinds: in each piece one mirror has no act
+  exfalso
+  let e : ι → Fin 3 := fun i => if L (cnt R) (nu X Y i 0) (nu X Y i 2) ∧ Un X Y R i 0 2 = 1 then 0 else if L (cnt R) (nu X Y i 2) (nu X Y i 1) ∧ Un X Y R i 2 1 = 1 then 1 else 2
+  obtain ⟨R', m⟩ := f.mir e
+  refine ns R' m.reach m.size fun m' n' al => ?_
+  rw [Finset.eq_empty_iff_forall_not_mem]; intro p' hp'
+  obtain ⟨i, a', b', ab', rfl, rfl⟩ := H.kind m.reach al.1 hp'
+  obtain ⟨a, rfl⟩ : ∃ a, a' = gR X Y R e i a := ⟨_, (gR_gR R e i a').symm⟩
+  obtain ⟨b, rfl⟩ : ∃ b, b' = gR X Y R e i b := ⟨_, (gR_gR R e i b').symm⟩
+  have ab : a ≠ b := fun h => ab' (by rw [h])
+  have l := H.mir_back fair r m al.2
+  have u := m.un i ab
+  have pos : 0 < Un X Y R' i (gR X Y R e i a) (gR X Y R e i b) := Finset.card_pos.2 ⟨p', hp'⟩
+  rcases f.stage i with st | st | st
+  · obtain ⟨c0, c1, c2, d0⟩ := st
+    rw [if_pos c2, if_pos c2] at u
+    have h := ud i a b; rw [d0 a b ab] at h
+    have ev : ∀ c, Cn X Y R i (rho 2 c) = Cn X Y R i c := by
+      intro c; rcases three_k c with rfl | rfl | rfl
+      · exact c1.trans c0.symm
+      · exact c0.trans c1.symm
+      · rfl
+    rcases three_k a with rfl | rfl | rfl <;> rcases three_k b with rfl | rfl | rfl
+    · exact ab rfl
+    · exact ha ⟨i, ⟨c0, c1, c2, d0⟩, l⟩
+    · rw [c2, Nat.mul_zero] at h; omega
+    · exact ha ⟨i, ⟨c0, c1, c2, d0⟩, H.even_law fair r i 2 ev l⟩
+    · exact ab rfl
+    · rw [c2, Nat.mul_zero] at h; omega
+    · rw [c2, Nat.zero_mul] at h; omega
+    · rw [c2, Nat.zero_mul] at h; omega
+    · exact ab rfl
+  · have ev : ∀ k c, Cn X Y R i (rho k c) = Cn X Y R i c := fun k c => by rw [st.1, st.1]
+    have g : ∀ a b : Fin 3, a ≠ b → (∃ k, rho k a = 1 ∧ rho k b = 0) ∨ ∃ k k', rho k' (rho k a) = 1 ∧ rho k' (rho k b) = 0 := by decide
+    rcases g a b ab with ⟨k, h1, h2⟩ | ⟨k, k', h1, h2⟩
+    · have := H.even_law fair r i k (ev k) l; rw [h1, h2] at this; exact hb ⟨i, st, this⟩
+    · have := H.even_law fair r i k' (ev k') (H.even_law fair r i k (ev k) l); rw [h1, h2] at this; exact hb ⟨i, st, this⟩
+  · have two := H.P2_two r st
+    rw [if_neg (by omega), if_neg (by omega)] at u
+    have t02 : (-(0 + 2) : Fin 3) = 1 := by decide
+    have t21 : (-(2 + 1) : Fin 3) = 0 := by decide
+    have l1 := H.line r i (show (0 : Fin 3) ≠ 2 by decide); have l2 := H.line r i (show (2 : Fin 3) ≠ 1 by decide); have l3 := H.line r i (show (0 : Fin 3) ≠ 1 by decide)
+    rw [t02, if_neg (by decide)] at l1; rw [t21, if_neg (by decide)] at l2; rw [t01, if_pos rfl] at l3
+    have k1 := ud i 0 2; have k2 := ud i 2 1; have k3 := ud i 0 1
+    obtain ⟨p0, p1⟩ := cp i
+    obtain ⟨s1, s2, s3, s4⟩ := st
+    have a1 := Nat.le_mul_of_pos_left (Cn X Y R i 2) p0; have a2 := Nat.le_mul_of_pos_right (Cn X Y R i 2) p1
+    have a3 := Nat.le_mul_of_pos_left (Cn X Y R i 1) p0; have a4 := Nat.le_mul_of_pos_right (Cn X Y R i 0) p1
+    have a5 := Nat.mul_le_mul_left (Cn X Y R i 0) two; have a6 := Nat.mul_le_mul_right (Cn X Y R i 1) two
+    by_cases h02 : L (cnt R) (nu X Y i 0) (nu X Y i 2) ∧ Un X Y R i 0 2 = 1
+    · have ei : e i = 0 := if_pos h02
+      rw [ei] at u
+      by_cases z : 1 ≤ Un X Y R i a b
+      · by_cases c1 : a = 0 ∧ b = 2 ∧ Un X Y R i 0 2 = 1
+        · obtain ⟨rfl, rfl, k⟩ := c1; have o1 : off (ga 0 0) (ga 0 2) = 1 := by decide
+          have o2 : off 0 2 = 0 := by decide
+          rw [o1, o2, k] at u; omega
+        · by_cases c2 : a = 2 ∧ b = 1 ∧ Un X Y R i 2 1 = 1
+          · have := h02.2; have := c2.2.2; omega
+          · exact hc ⟨i, a, b, ab, ⟨s1, s2, s3, s4⟩, l, z, c1, c2⟩
+      · have o : off a b = 1 := by unfold off at u ⊢; split_ifs at u ⊢ <;> omega
+        have : a = 0 ∧ b = 1 := by unfold off at o; split_ifs at o with h; exact h
+        obtain ⟨rfl, rfl⟩ := this; have := h02.2; omega
+    · by_cases h21 : L (cnt R) (nu X Y i 2) (nu X Y i 1) ∧ Un X Y R i 2 1 = 1
+      · have ei : e i = 1 := by show (if _ then _ else _) = _; rw [if_neg h02, if_pos h21]
+        rw [ei] at u
+        by_cases z : 1 ≤ Un X Y R i a b
+        · by_cases c1 : a = 0 ∧ b = 2 ∧ Un X Y R i 0 2 = 1
+          · obtain ⟨rfl, rfl, k⟩ := c1; exact h02 ⟨l, k⟩
+          · by_cases c2 : a = 2 ∧ b = 1 ∧ Un X Y R i 2 1 = 1
+            · obtain ⟨rfl, rfl, k⟩ := c2; have o1 : off (ga 1 2) (ga 1 1) = 1 := by decide
+              have o2 : off 2 1 = 0 := by decide
+              rw [o1, o2, k] at u; omega
+            · exact hc ⟨i, a, b, ab, ⟨s1, s2, s3, s4⟩, l, z, c1, c2⟩
+        · have o : off a b = 1 := by unfold off at u ⊢; split_ifs at u ⊢ <;> omega
+          have : a = 0 ∧ b = 1 := by unfold off at o; split_ifs at o with h; exact h
+          obtain ⟨rfl, rfl⟩ := this; have := h21.2; omega
+      · have ei : e i = 2 := by show (if _ then _ else _) = _; rw [if_neg h02, if_neg h21]
+        have g2 : ∀ k, ga 2 k = k := fun k => if_pos rfl
+        rw [ei, g2, g2] at u
+        refine hc ⟨i, a, b, ab, ⟨s1, s2, s3, s4⟩, l, by omega, ?_, ?_⟩
+        · rintro ⟨rfl, rfl, k⟩; exact h02 ⟨l, k⟩
+        · rintro ⟨rfl, rfl, k⟩; exact h21 ⟨l, k⟩
+omit H
+end manypairs2
+section manypairs3
+variable {M : Type*} [AddCommGroup M] [DecidableEq M] [Fintype M] {F : Frame M} {s : M → ℕ} {L : (M → ℕ) → M → M → Prop}
+variable {ι : Type*} [Fintype ι] [DecidableEq ι] {X Y : ι → M}
+theorem ga_le (e a b : Fin 3) : off (ga e a) (ga e b) ≤ 1 := by unfold off; split_ifs <;> omega
+variable (H : Pairs F s X Y)
+include H
+/-- a piece with no x + y has not begun -/
+theorem Pairs.not_begun {R : Finset (Item M)} (f : Fam F s L X Y R) {i : ι} (z : Cn X Y R i 2 = 0) : P0 X Y R i := by
+  rcases f.stage i with h | h | h
+  · exact h
+  · have := h.1 2; omega
+  · have := H.P2_two f.reach h; omega
+/-- **No fair law that acts and shuts nothing out stops.** -/
+theorem Pairs.goes_on (fair : Fair F L) (NS : NoneShutOut F s L) (act : Acts F s L) : ∀ E, Reach F s L E → ¬ Stuck F L E := by
+  intro E e st
+  have all : ∀ T, Reach F s L T → T ⊆ E := fun T t c hc => holds_all NS e st ⟨T, t, hc⟩
+  have ne : E ≠ S s := by
+    obtain ⟨R0, r0, k⟩ := act; intro h; exact k (Finset.Subset.antisymm (h ▸ all R0 r0) (S_sub r0))
+  have grow : ∀ k, (S s).card + k ≤ E.card → ∃ R, Fam F s L X Y R ∧ R.card = (S s).card + k := by
+    intro k; induction k with
+    | zero => intro _; exact ⟨_, H.fam_start, rfl⟩
+    | succ k ih =>
+      intro h; obtain ⟨R, f, c⟩ := ih (by omega)
+      obtain ⟨R1, f1, c1⟩ := H.go_on fair f fun R' r' c' st' => by
+        have := Finset.card_le_card (show E ⊆ R' from fun i hi => holds_all NS r' st' ⟨E, e, hi⟩); omega
+      exact ⟨R1, f1, by omega⟩
+  have le := Finset.card_le_card (S_sub e)
+  obtain ⟨R, f, c⟩ := grow (E.card - (S s).card) (by omega)
+  obtain rfl : R = E := Finset.eq_of_subset_of_card_le (all R f.reach) (by omega)
+  -- the end is its own mirror, in every mirror
+  have mirr : ∀ (e : ι → Fin 3) i k, Cn X Y R i (gR X Y R e i k) = Cn X Y R i k := by
+    intro e i k; obtain ⟨R', m⟩ := f.mir e
+    obtain rfl : R' = R := Finset.eq_of_subset_of_card_le (all R' m.reach) (by rw [m.size])
+    exact m.cn i k
+  have split : ∃ R0 m n p, Reach F s L R0 ∧ Allows F L R0 m n ∧ p ∈ und R0 m n ∧ R = insert (made p.1 p.2) R0 := by
+    cases e with
+    | start => exact absurd rfl ne
+    | @act R0 m n p r a hp => exact ⟨R0, m, n, p, r, a, hp, rfl⟩
+  obtain ⟨R0, m, n, p, r, a, hp, eR⟩ := split
+  obtain ⟨i, x, y, xy, rfl, rfl⟩ := H.kind r a.1 hp
+  have q := mem_und.1 hp
+  have cA := H.Cn_act xy hp; have dA := H.Dn_act r hp; rw [← eR] at cA dA
+  have sub : R0 ⊆ R := by rw [eR]; exact Finset.subset_insert _ _
+  have ud := und_dp (X := X) (Y := Y) R
+  have t3 : ∀ x y : Fin 3, x ≠ y → x ≠ -(x + y) ∧ y ≠ -(x + y) := by decide
+  -- every pair of the last kind is done in the end
+  have full : Un X Y R i x y = 0 := by
+    unfold Un; rw [Finset.card_eq_zero, Finset.eq_empty_iff_forall_not_mem]; intro u hu
+    have k := mem_und.1 hu
+    have old : ∀ t ∈ R, ∀ c, mean t = nu X Y i c → c ≠ -(x + y) → t ∈ R0 := by
+      intro t ht c et hc; rw [eR] at ht; rcases Finset.mem_insert.1 ht with rfl | ht
+      · exfalso; have : mean (made p.1 p.2) = nu X Y i (-(x + y)) := by show mean p.1 + mean p.2 = _; rw [q.1.1.2, q.1.2.2]; exact mu_add F x y xy
+        exact hc (H.inj (et.symm.trans this)).2
+      · exact ht
+    have u1 := old _ k.1.1.1 x k.1.1.2 (t3 x y xy).1; have u2 := old _ k.1.2.1 y k.1.2.2 (t3 x y xy).2
+    refine k.2 (all _ (Reach.act (p := u) r a (mem_und.2 ⟨⟨⟨u1, k.1.1.2⟩, u2, k.1.2.2⟩, fun h => k.2 (sub h)⟩)) (Finset.mem_insert_self _ _))
+  have px : 1 ≤ Cn X Y R i x := by have := cnt_pos (sub q.1.1.1); rwa [q.1.1.2] at this
+  have py : 1 ≤ Cn X Y R i y := by have := cnt_pos (sub q.1.2.1); rwa [q.1.2.2] at this
+  have u1 := ud i x y; rw [full, Nat.zero_add] at u1
+  have begun : Cn X Y R i 2 ≠ 0 := fun z => by
+    have := (H.not_begun f z).2.2.2 x y xy; rw [this] at u1; have := Nat.mul_le_mul px py; omega
+  -- all three counts are one number
+  have e1 : Cn X Y R i 2 = Cn X Y R i 1 := by have := mirr (fun _ => 0) i 1; unfold gR at this; rw [if_neg begun] at this; exact this
+  have e0 : Cn X Y R i 2 = Cn X Y R i 0 := by have := mirr (fun _ => 1) i 0; unfold gR at this; rw [if_neg begun] at this; exact this
+  have eq : ∀ k, Cn X Y R i k = Cn X Y R i 2 := by intro k; rcases three_k k with rfl | rfl | rfl <;> [exact e0.symm; exact e1.symm; rfl]
+  have ln := H.line f.reach i xy
+  rw [eq x, eq y] at u1; rw [u1, eq (-(x + y))] at ln
+  have big := Nat.le_mul_of_pos_left (Cn X Y R i 2) (Nat.pos_of_ne_zero begun)
+  have third : -(x + y) = 2 := by by_contra h; rw [if_neg h] at ln; omega
+  have z : Dn X Y R i y x = 0 := by omega
+  have one : Cn X Y R i 2 = 1 := by
+    by_contra h; have : 2 ≤ Cn X Y R i 2 := by omega
+    have := Nat.mul_le_mul_right (Cn X Y R i 2) this; omega
+  -- so the last act was the first act of the piece, and its other order was allowed too
+  have c0 : ∀ k, k ≠ 2 → Cn X Y R0 i k = 1 := fun k hk => by have := cA i k; rw [eq k, one, third, if_neg fun h => hk h.2] at this; omega
+  have ev : ∀ c, Cn X Y R0 i (rho 2 c) = Cn X Y R0 i c := by
+    intro c; rcases three_k c with rfl | rfl | rfl
+    · exact (c0 1 (by decide)).trans (c0 0 (by decide)).symm
+    · exact (c0 0 (by decide)).trans (c0 1 (by decide)).symm
+    · rfl
+  have l := H.even_law fair r i 2 ev a.2
+  have sw : ∀ x y : Fin 3, x ≠ y → -(x + y) = 2 → rho 2 x = y ∧ rho 2 y = x ∧ x ≠ 2 ∧ y ≠ 2 := by decide
+  obtain ⟨s1, s2, s3, s4⟩ := sw x y xy third
+  rw [s1, s2] at l
+  have d0 := dA i y x; have u0 := und_dp (X := X) (Y := Y) R0 i y x; rw [c0 y s4, c0 x s3] at u0
+  obtain ⟨p2, hp2⟩ := Finset.card_pos.1 (show 0 < (und R0 (nu X Y i y) (nu X Y i x)).card by unfold Un at u0; omega)
+  have inR := all _ (Reach.act r ⟨mu_B (H.xy i) y x (Ne.symm xy), l⟩ hp2) (Finset.mem_insert_self _ _)
+  have k := mem_und.1 hp2
+  have : 0 < Dn X Y R i y x := Finset.card_pos.2 ⟨p2, mem_dp.2 ⟨⟨⟨sub k.1.1.1, k.1.1.2⟩, sub k.1.2.1, k.1.2.2⟩, inR⟩⟩
+  omega
+/-- the size of a record, by kinds -/
+theorem Pairs.size_le {R : Finset (Item M)} (r : Reach F s L R) (B : ℕ) (h : ∀ i a b, a ≠ b → Dn X Y R i a b ≤ B) :
+    R.card ≤ (S s).card + Fintype.card (ι × Fin 3 × Fin 3) * B := by
+  classical
+  have sub : R ⊆ S s ∪ ((Finset.univ : Finset (ι × Fin 3 × Fin 3)).filter fun t => t.2.1 ≠ t.2.2).biUnion fun t => (dp R (nu X Y t.1 t.2.1) (nu X Y t.1 t.2.2)).image fun p => made p.1 p.2 := by
+    intro c hc; cases c with
+    | start m j => exact Finset.mem_union_left _ (mem_S.2 ⟨m, j, (closed r).1 m j hc, rfl⟩)
+    | made u v =>
+      obtain ⟨hu, hv, b⟩ := (closed r).2 u v hc
+      obtain ⟨i, a, eu⟩ := H.is_nu r u hu; obtain ⟨j, c, ev⟩ := H.is_nu r v hv
+      rw [eu, ev] at b
+      have ij : i = j := by by_contra k; rw [H.cross k] at b; exact absurd b (by decide)
+      subst ij
+      have ac : a ≠ c := by rintro rfl; rw [F.self] at b; exact absurd b (by decide)
+      exact Finset.mem_union_right _ (Finset.mem_biUnion.2 ⟨(i, a, c), Finset.mem_filter.2 ⟨Finset.mem_univ _, ac⟩, Finset.mem_image.2 ⟨(u, v), mem_dp.2 ⟨⟨⟨hu, eu⟩, hv, ev⟩, hc⟩, rfl⟩⟩)
+  refine le_trans (Finset.card_le_card sub) (le_trans (Finset.card_union_le _ _) (Nat.add_le_add_left (le_trans Finset.card_biUnion_le ?_) _))
+  refine le_trans (Finset.sum_le_card_nsmul _ _ B fun t ht => le_trans Finset.card_image_le (h t.1 t.2.1 t.2.2 (Finset.mem_filter.1 ht).2)) ?_
+  rw [smul_eq_mul]; exact Nat.mul_le_mul_right _ (Finset.card_filter_le _ _)
+/-- the turn by x + y swaps x and y of a piece, and keeps the start -/
+theorem Pairs.swap_keep (i : ι) (m : M) : s (turn F (nu X Y i 2) m) = s m := by
+  by_cases h : ∃ j k, m = nu X Y j k
+  · obtain ⟨j, k, rfl⟩ := h; rw [H.turn_nu, H.s_nu, H.s_nu]; split_ifs with e h1 h2 h2
+    · rfl
+    · exact absurd h1 (by revert h2; revert k; decide)
+    · exact absurd h2 (by revert h1; revert k; decide)
+    · rfl
+    · rfl
+    · rfl
+  · have z : ∀ m, (¬ ∃ j k, m = nu X Y j k) → s m = 0 := fun m h => H.s0 m fun j => ⟨fun e => h ⟨j, 0, e⟩, fun e => h ⟨j, 1, e⟩⟩
+    rw [z m h, z]; rintro ⟨j, k, e⟩; exact h ⟨j, _, by rw [← turn_turn F (nu X Y i 2) m, e, H.turn_nu]⟩
+/-- **Several copies of one x and one y: nothing is withheld,** though a law may read one copy while it acts in another. -/
+theorem Pairs.nothing (fair : Fair F L) (NS : NoneShutOut F s L) (act : Acts F s L) : ¬ Withholds F s L := by
+  classical
+  rintro ⟨u0, v0, hu0, hv0, o, no⟩
+  have mk_nu : ∀ {c}, Makeable F s L c → ∃ j k, mean c = nu X Y j k := fun ⟨R, r, h⟩ => H.is_nu r _ h
+  obtain ⟨i0, m0, em⟩ := mk_nu hu0; obtain ⟨j0, n0, en⟩ := mk_nu hv0
+  rw [em, en] at o
+  have ij : i0 = j0 := by by_contra k; rw [H.cross k] at o; exact absurd o (by decide)
+  subst ij
+  have mn : m0 ≠ n0 := by rintro rfl; rw [F.self] at o; exact absurd o (by decide)
+  -- a withheld pair has a withheld twin in every piece, and one with x and y swapped
+  have twin1 : ∀ i, ∃ u v, Makeable F s L u ∧ Makeable F s L v ∧ mean u = nu X Y i m0 ∧ mean v = nu X Y i n0 ∧ ¬ Makeable F s L (made u v) := by
+    intro i; obtain ⟨l, keep, h1, h2⟩ := H.same i0 i
+    have h3 : ∀ k, go F l (nu X Y i0 k) = nu X Y i k := by
+      intro k; rcases three_k k with rfl | rfl | rfl
+      · exact h1
+      · exact h2
+      · show go F l (X i0 + Y i0) = X i + Y i; rw [go_add, h1, h2]
+    exact ⟨rn F l u0, rn F l v0, makeable_rn fair l keep hu0, makeable_rn fair l keep hv0, by rw [mean_rn, em, h3], by rw [mean_rn, en, h3], fun k => no (makeable_back fair l keep k)⟩
+  let sw : Bool → Fin 3 → Fin 3 := fun t k => if t then rho 2 k else k
+  have twin : ∀ t : ι × Bool, ∃ u v, Makeable F s L u ∧ Makeable F s L v ∧ mean u = nu X Y t.1 (sw t.2 m0) ∧ mean v = nu X Y t.1 (sw t.2 n0) ∧ ¬ Makeable F s L (made u v) := by
+    rintro ⟨i, t⟩; obtain ⟨u, v, hu, hv, eu, ev, k⟩ := twin1 i
+    cases t with
+    | false => exact ⟨u, v, hu, hv, eu, ev, k⟩
+    | true =>
+      have keep : ∀ m, s (go F [nu X Y i 2] m) = s m := fun m => H.swap_keep i m
+      have g : ∀ k, go F [nu X Y i 2] (nu X Y i k) = nu X Y i (rho 2 k) := fun k => by show turn F (nu X Y i 2) (nu X Y i k) = _; rw [H.turn_nu, if_pos rfl]
+      exact ⟨rn F [nu X Y i 2] u, rn F [nu X Y i 2] v, makeable_rn fair _ keep hu, makeable_rn fair _ keep hv, by rw [mean_rn, eu, g]; rfl, by rw [mean_rn, ev, g]; rfl, fun h => k (makeable_back fair _ keep h)⟩
+  choose U V hU hV eU eV hno using twin
+  obtain ⟨Rg, rg, hg⟩ := gather NS ((Finset.univ : Finset (ι × Bool)).toList.map U ++ (Finset.univ : Finset (ι × Bool)).toList.map V) (by
+    intro c hc; rcases List.mem_append.1 hc with h | h
+    · obtain ⟨t, _, rfl⟩ := List.mem_map.1 h; exact hU t
+    · obtain ⟨t, _, rfl⟩ := List.mem_map.1 h; exact hV t)
+  have inU : ∀ t, U t ∈ Rg := fun t => hg _ (List.mem_append.2 (Or.inl (List.mem_map.2 ⟨t, Finset.mem_toList.2 (Finset.mem_univ _), rfl⟩)))
+  have inV : ∀ t, V t ∈ Rg := fun t => hg _ (List.mem_append.2 (Or.inr (List.mem_map.2 ⟨t, Finset.mem_toList.2 (Finset.mem_univ _), rfl⟩)))
+  have sne : ∀ t, sw t m0 ≠ sw t n0 := by
+    intro t; cases t with
+    | false => exact mn
+    | true => intro h; have := congrArg (rho 2) h; simp only [sw, if_true, rho_rho] at this; exact mn this
+  -- so no run has more than so many things of these kinds
+  have few : ∀ R', Reach F s L R' → ∀ i t, Dn X Y R' i (sw t m0) (sw t n0) ≤ Rg.card := by
+    intro R' r' i t
+    have mi : Function.Injective fun p : Item M × Item M => made p.1 p.2 := by rintro ⟨a, b⟩ ⟨c, d⟩ h; simp at h; simp [h]
+    unfold Dn; rw [← Finset.card_image_of_injective _ mi]; apply Finset.card_le_card
+    intro c hc; obtain ⟨p, hp, rfl⟩ := Finset.mem_image.1 hc
+    have k := mem_dp.1 hp
+    exact shut_in NS rg (inU (i, t)) (inV (i, t)) (by rw [eU, eV]; exact mu_B (H.xy i) _ _ (sne t)) (hno (i, t)) p.1 p.2 (k.1.1.2.trans (eU (i, t)).symm) (k.1.2.2.trans (eV (i, t)).symm) ⟨R', r', k.2⟩
+  -- three mirrors take every kind to one of these
+  have three : ∀ m0 n0 a b : Fin 3, m0 ≠ n0 → a ≠ b → ∃ e : Fin 3, ∃ t : Bool, ga e a = (if t then rho 2 m0 else m0) ∧ ga e b = (if t then rho 2 n0 else n0) := by decide
+  have bound : ∀ R, Fam F s L X Y R → R.card ≤ (S s).card + Fintype.card (ι × Fin 3 × Fin 3) * (Rg.card + 1) := by
+    intro R f; refine H.size_le f.reach _ fun i a b ab => ?_
+    by_cases z : Cn X Y R i 2 = 0
+    · rw [(H.not_begun f z).2.2.2 a b ab]; exact Nat.zero_le _
+    · obtain ⟨e, t, h1, h2⟩ := three m0 n0 a b mn ab
+      obtain ⟨R', m⟩ := f.mir fun _ => e
+      have d := m.dn i a b ab; rw [if_neg z, if_neg z] at d
+      have g : ∀ k, gR X Y R (fun _ => e) i k = ga e k := fun k => if_neg z
+      rw [g, g, h1, h2] at d
+      have k := few R' m.reach i t
+      have : off a b ≤ 1 := by unfold off; split_ifs <;> omega
+      have k' : Dn X Y R' i (if t then rho 2 m0 else m0) (if t then rho 2 n0 else n0) ≤ Rg.card := k
+      omega
+  have grow : ∀ k, ∃ R, Fam F s L X Y R ∧ R.card = (S s).card + k := by
+    intro k; induction k with
+    | zero => exact ⟨_, H.fam_start, rfl⟩
+    | succ k ih =>
+      obtain ⟨R, f, c⟩ := ih
+      obtain ⟨R1, f1, c1⟩ := H.go_on fair f fun R' r' _ => H.goes_on fair NS act R' r'
+      exact ⟨R1, f1, by omega⟩
+  obtain ⟨R, f, c⟩ := grow (Fintype.card (ι × Fin 3 × Fin 3) * (Rg.card + 1) + 1)
+  have := bound R f; omega
+omit H
+end manypairs3
+end BalancedStart
 #print axioms BalancedStart.no_law_stops
 #print axioms BalancedStart.never_stops
 #print axioms BalancedStart.everything_is_made
@@ -3972,3 +4688,4 @@ end BalancedStart
 #print axioms BalancedStart.whole_answer_idle
 #print axioms BalancedStart.piece_ignored
 #print axioms BalancedStart.alike_nothing
+#print axioms BalancedStart.Pairs.nothing
