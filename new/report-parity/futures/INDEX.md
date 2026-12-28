@@ -87,3 +87,16 @@ The driver also checks the original [Paths](../makers/Paths.lean) and [Axial](..
 | Bound and equality for the decomposed counts | [Distance](Distance.lean) [5](logs/Distance.log) |
 
 [Native witness](native/DISTANCE.md) · [source](native/Distance.obl) · [receipt](native/Distance.json) · [certificate](native/Distance.cert.lean) · [61 reports](native/Distance.lean.log) · [signed count and word bridge](native/DistanceRows.lean) · [5 reports](native/DistanceRows.lean.log) · [runner](native/distance.py) · [log](native/distance.log). Substitute `native/distance.py` in the native command. Ten judgments pass and all ten reversal controls fail. The same raw export exception applies.
+
+## A minimum list of actual tests
+
+[Use and lower bounds](SUITE.md) · [50 triples](suite.tsv) · [independent search and deletion checks](suite.py) · [output](logs/suite.txt) · [clean replay](logs/suite-lean.txt) with `Suite`. Run `python3 -IB suite.py` to compare the checked-in list and its Lean encoding. The optional `--record` regenerates both.
+
+| Scope | Source and reports |
+|---|---|
+| Linear interpretation of the row masks | [Mask](Mask.lean) [4](logs/Mask.log) |
+| Encoding the test list | [SuiteData](SuiteData.lean) [1](logs/SuiteData.log) |
+| Reduction of all crossing rows | [Eliminate](Eliminate.lean) [6](logs/Eliminate.log) |
+| Sufficiency of both protocols, including the endpoint view | [Suite](Suite.lean) [4](logs/Suite.log) |
+
+[Four sensor routes](native/SENSOR.md) · [source](native/Sensor.obl) · [receipt](native/Sensor.json) · [certificate](native/Sensor.cert.lean) · [43 reports](native/Sensor.lean.log) · [runner](native/sensor.py) · [log](native/sensor.log). Substitute `native/sensor.py` in the native command. The five judgments pass and all five reversals fail. The same unused StandardComplexity import is omitted from the checked certificate.

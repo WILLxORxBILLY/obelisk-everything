@@ -80,3 +80,7 @@ Thus even achieving the information bound with this sign observation rules out f
 ## Smallest failure
 
 [The exact minimum](DISTANCE.md) is 608 failed signed crossings out of 27,000 whenever there is any failure. The [sharp example](native/DISTANCE.md) changes just one unordered pair in the interchangeable table. The two affected orders still separate, all future distinctions survive, yet squared turn counts forbid exchanging 01 and 02. All minimizers are of this form after renaming.
+
+## Testing an unknown table
+
+[These 50 crossing comparisons](SUITE.md) decide symmetry with the sign at just one gap. [The list](suite.tsv) works for every minimum order-separating table. Fifty is necessary even for adaptive tests returning one equality bit each. Lean checks the full sufficiency implication for the list.

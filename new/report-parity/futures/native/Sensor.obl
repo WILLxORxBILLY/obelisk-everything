@@ -1,0 +1,53 @@
+# The four routes to the sign observation at 01. Volume orientations.
+model Sensor { case 4 }
+word e01 = word("JXI")
+word e02 = word("JZI")
+word e03 = word("XIJ")
+word e04 = word("ZIJ")
+word e12 = enact(enact(e01,"inv"),e02)
+word e13 = enact(enact(e01,"inv"),e03)
+word e14 = enact(enact(e01,"inv"),e04)
+word minus = enact(e01,e01)
+word n01 = enact(minus,e01)
+word n12 = enact(minus,e12)
+word n13 = enact(minus,e13)
+word n14 = enact(minus,e14)
+
+# Order quotients for every encountered pair. A silent turn holds
+# the word fixed. Both signs have the same commutation test.
+word q132 = enact(enact(e13,e02),enact(enact(e02,e13),"inv"))
+word q142 = enact(enact(e14,e02),enact(enact(e02,e14),"inv"))
+word q143 = enact(enact(e14,e03),enact(enact(e03,e14),"inv"))
+word q122 = enact(enact(e12,e02),enact(enact(e02,e12),"inv"))
+word q133 = enact(enact(e13,e03),enact(enact(e03,e13),"inv"))
+word q144 = enact(enact(e14,e04),enact(enact(e04,e14),"inv"))
+s132 = enact(q132,"sign")
+s142 = enact(q142,"sign")
+s143 = enact(q143,"sign")
+s122 = enact(q122,"sign")
+s133 = enact(q133,"sign")
+s144 = enact(q144,"sign")
+prove force([0,0,0],0,[s132,s142,s143],0)
+prove force([0,0,0],0,[s122,s133,s144],1)
+
+# Empty route for 01. Only the last actor acts on each other input.
+# The generated word checks retain the two masks and the phase.
+word p1 = enact(e12,e02)
+word p2 = enact(e13,e03)
+word p3 = enact(e14,e04)
+word m1 = enact(n12,e02)
+word m2 = enact(n13,e03)
+word m3 = enact(n14,e04)
+up0 = enact(e01,"sign")
+up1 = enact(p1,"sign")
+up2 = enact(p2,"sign")
+up3 = enact(p3,"sign")
+down0 = enact(n01,"sign")
+down1 = enact(m1,"sign")
+down2 = enact(m2,"sign")
+down3 = enact(m3,"sign")
+read plusRead = [up0,up1,up2,up3]
+read minusRead = [down0,down1,down2,down3]
+prove force([0,0,0,0],0,plusRead,0)
+prove force([0,0,0,0],0,minusRead,1)
+prove force([0,0,0,0],0,other(plusRead,minusRead),1)
