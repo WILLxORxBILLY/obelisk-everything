@@ -1,0 +1,24 @@
+# F16 on the question itself. The cases are the four nameless laws on one pair: never; only at x, y, x+y; only at x, y (noCopy); always. (Listed by missing.py.)
+model Pair {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+read at_two        = [bit(0), bit(0), bit(1), bit(1)]
+read at_three      = [bit(0), bit(1), bit(0), bit(1)]
+read every_start   = [bit(0), bit(0), bit(0), bit(1)]
+read never_stopped = [bit(1), bit(1), bit(0), bit(1)]
+read pair_only     = [bit(1), bit(0), bit(0), bit(1)]
+read all           = [bit(0), bit(0), bit(0), bit(1)]
+# What we have: the law acts at x, y. Is "all" forced? No: it is free.
+prove force(at_two, 1, all, "free")
+refute covers(at_two, all)
+# Add any one of the routes, and it is forced.
+prove force(change(at_two, at_three), 1, all, 1)
+prove force(change(at_two, every_start), 1, all, 1)
+prove force(change(at_two, never_stopped), 1, all, 1)
+prove force(change(at_two, pair_only), 1, all, 1)
+# And they are one thing: where the law acts at x, y, each has the same answer as each other.
+prove covers([at_two, at_three], all)
+prove force(change(at_two, other(at_three, never_stopped)), 1, all, "infeasible")
+prove force(change(at_two, other(at_three, pair_only)), 1, all, "infeasible")
+prove force(change(at_two, other(at_three, every_start)), 1, all, "infeasible")
