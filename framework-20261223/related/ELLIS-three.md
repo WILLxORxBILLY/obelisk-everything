@@ -1,8 +1,8 @@
 **Saved by the framework session, Dec 28. Notes before reading:**
-- The report matches the sha256 the session gave (`b11117f2…`). It was written at Billy's "Force the three planes".
+- The report matches the sha256 the session gave (`c7b16708…`). It was written at Billy's "Force the three planes", and corrected the same day after the framework session's attack: built here from the first version (`b11117f2…`) by `checks/ellis/computed/fix_three.pl` (read first; text substitutions only), and matched.
 - Lean: `checks/EllisLoops.lean` (Mathlib v4.15.0) and `checks/EllisThree.lean` (core, 8 s). Both match the session's sha256 and compile (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/twelfth/` holds T1 and its generator. `gen.sh` (read before running, text only) rewrites T1 byte for byte. `obelisk-lang run` decides all 25 judgments, and a planted false judgment is rejected (exit 2). It ran on the stand-in core.
-- Limits, as the report states them and as the framework session's attack found: the four conditions of section 1 are readings, and two of them carry the result. If edges may be uncharged, two planes suffice (an uncharged jj on two planes is other to both places x· and ·x); if a set of places may leave some out, more planes allow edges with two ends. The number of places on r planes is by hand. The Einstein comparison is by shape only. Whether any of it enters the chain is Billy's decision.
+- Limits, as the report states them and as the framework session's attack found: the four conditions of section 1 are readings, and two of them carry the result. If edges may be uncharged, two planes suffice (an uncharged jj on two planes is other to both places x· and ·x); if a set of places may leave some out, more planes allow edges with two ends. The number of places on r planes is by hand. The Einstein comparison is by shape only. CHAIN step 91 finds that "exactly three" needs the places read as all charged members of a full silent set: with the places the start gives, charged edges with two ends exist on every number of planes from three. Whether any of it enters the chain is Billy's decision.
 
 # Why three
 
@@ -33,7 +33,10 @@ Four conditions. Each says that nothing is added or left out.
 - **No place is left out.** The places are charged items, silent to each other, and no further charged item is silent to them all.
 - **An edge joins exactly two places,** and edges that meet at a place are silent to each other, so no order is needed there.
 
-These are readings. [Mine]
+These are readings. [Mine] The framework session attacked two of them:
+
+- *Every item is charged.* On two planes the uncharged item jj is other to both places, so it would be an edge with two ends. Firing never makes jj. But firing never makes the joint item xxx either, so that does not decide it. What decides is the kind: xxx is charged, like the items of the bare pair, and jj is not. Also, two planes have only two places, so no loop is possible there, with any kind of edge. The first loop needs three planes in any case.
+- *No place is left out.* On four planes, one can call two of the eight places "the places", and then find an edge that joins just these two. But the eight are alike, so to name two of them adds a mark. I have no stronger reason than this. It is the reading that adds least.
 
 ## 2. Why not one, or two, or four
 
@@ -78,7 +81,7 @@ What follows:
 ## 5. What this changes
 
 - **`ELLIS-net.md` found one supplied bit:** law or no law. Here there is no bit. The law is an identity.
-- **`ELLIS-four.md` found that nobody sees loops.** That was for six edges that are all silent to each other. On three planes such edges cannot all be charged. When they are charged, the loops are the places, and everybody sees them.
+- **`ELLIS-four.md` found that nobody sees loops.** That was for six edges that are all silent to each other. On three planes such edges cannot all be charged. When they are charged, the loops are the places, and other items see them. Both pages have the same 63 meanings on three planes, but they count charge in different ways: there on the six edges, here on the three planes. There a triangle is charged and still "neither", so that charge cannot be read from the meaning.
 - **`ELLIS-route.md` lost the comparison with Einstein's three planes. It is back.** The energy density at a point is the sum of the curvatures of the three planes of space. [Lean: `Law.density_is_three_planes`; the formula is standard] At a corner of a tetrahedron three faces meet, in three different planes. Here the place is the sum of its three faces.
 
 | Einstein | Three charge planes |
@@ -97,7 +100,7 @@ What follows:
 
 Three itself is no longer on the list. Neither are the four places, the six edges, or the law.
 
-**The next reduction: how do two cells meet?** Everything here is one tetrahedron. By section 2, more planes give more places, but then no edge has two ends. So space cannot grow by adding planes to one frame. The question to force is: how can two cells of three planes share a triangle, and does the law still hold where they meet?
+**The next reduction: how do two cells meet?** Everything here is one tetrahedron. By section 2, more planes give more places, but then no edge has two ends. So space cannot grow by adding planes to one frame. The question to force is: how can two cells of three planes share a triangle, and does the law still hold where they meet? `MEET.md` takes it up.
 
 ## 7. How it was checked
 
