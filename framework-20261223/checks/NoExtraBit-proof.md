@@ -12,6 +12,8 @@ A frame: items that add, a comparison B, a charge q (steps 23, 61). A **plane** 
 
 Two remarks. Every such "names" function is zero on every loop, since a loop has six members and each is on two of its planes. And it is enough to prove the claim for finitely many independent items: the claim is a set of equations over two values, and if every finite part can be solved, the whole can.
 
+A third remark. f is a function on all charge planes of the frame. Firing does not always make every charged member (a row of six makes 21 of 28). For the made ones only, see `EveryStart.py` and step 108.
+
 ## The proof adds items step by step
 
 Take a frame in which something fires, and suppose that the claim holds for all smaller ones. There are three cases.
