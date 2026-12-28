@@ -58,6 +58,7 @@ Agent-written, 2026-12-24 to 26. Forty-nine programs, in the 32-word language, r
 | `48-Axes` | The largest sets of mutually other questions on three and four wires | F8, F15 | |
 | `49-SharedI` | Each site's Y from its own i-wire; Y Y is the i-wires' meeting times J J | F8, F15 | |
 | `50-Pairing` | Eight ends as words on four wires. Four questions on four ends each, one the Y on the four exterior ends: silent to each other, and every line is other to one of them. With them forced, no end has a partner | F8, F15 | |
+| `51-Futures` | F22: over the 24 states two wires can reach, the state with its replies and the table fix each other; single questions tell any two apart; the forced charges alone do not fix the table | F15, F16, F22 | |
 
 ## What was proved here before, and by whom it should be credited
 
@@ -493,6 +494,20 @@ Step 29 put in that the state is a pairing of ends: each end has one partner. St
 - **Counted** (`pairing_checks.py`). Full states of questions on N + N ends: 1, 2 and 6 for N = 1, 2 and 3, all of them pairings. For N = 4: 30, of which 24 are pairings and 6 have no line. None is in between. A state has no line exactly when it forces the Y on the four exterior ends, and exactly when it forces the Y on the four interior ends.
 
 **So the state is a pairing when lines made it.** Answering a question on four ends of one kind, such as Y, takes the partners of those ends away. Asking lines gives them back. This takes the place of what step 29 put in.
+
+## The full state is F22's state
+
+Step 31 left this open: is its "full state" the state of F22? F22 says a state is what all futures tell apart (`../checks/Futures.lean`, 8 theorems; `../checks/futures_checks.py`; `51-Futures`).
+
+- **The state carries replies.** A state is the forced charges, each with the reply it gives. The replies agree with fusion: the reply of a b is the replies of a and of b, and the sign of putting a left of b. That sign is `left`, from Obl.lean: `other` is `left` both ways (`lf_BB`), and the own change is `left` of a charge with itself (`lf_own`).
+- **The law with replies** (`next_good`). Ask a question c, and take a reply r it can give: its forced reply if it is forced, either if not. Keep every forced charge silent to c, with its reply; add c with r. The state is good again: full, all questions, replies that agree with fusion.
+- **The same state, the same futures** (`fut_same`). For any list of questions, the lists of replies that can come depend on the state alone.
+- **Two different states are told apart by one question** (`tell_apart`). It is a forced charge of one of them. Either it is free in the other, or it is forced there with the other reply.
+- **So the full state is F22's state** (`full_is_F22`; on .obl's charges on n wires, `charges_F22`). Two good states give the same replies to every list of questions exactly when they are the same state. A good state exists: the plain start (`start_good`).
+- **On real amounts** (`futures_checks.py`). On 1 to 4 wires, 1,500 random steps: every forced charge is forced in the table with its reply, and every free one is exactly balanced. From the start, every state was reached, with both replies when free: 4, 24 and 240 on 1, 2 and 3 wires. Same state, same table; different states, different tables. These are the counts of real states, 2ⁿ (1+1)(2+1)(4+1)…(2ⁿ⁻¹+1): J is a turn and not a question, so no state needs an i.
+- **In .obl** (`51-Futures`, 14 claims): over the 24 states on two wires, the state and the table fix each other; the state fixes what each of the 9 questions answers; and those answers fix the state. The forced charges alone do not fix the table.
+
+**So the replies are part of the state.** Without them the full state is not F22's state. With them it is, exactly: nothing more is kept than the futures need, and nothing they need is lost.
 
 ## What could not be written in .obl
 

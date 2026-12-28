@@ -1,0 +1,37 @@
+# 51. The full state is the state of F22. Register: F15, F16, F22. With ../checks/Futures.lean (full_is_F22, charges_F22,
+# tell_apart, fut_same, next_good) and ../checks/futures_checks.py.
+# F22: a state is what all futures tell apart. Here: the 24 states two wires can reach from the start, by step 31's law with
+# its replies. `full`: the state with its replies. `table`: the table of four amounts it leaves (up to scale). `forced`: which
+# charges are forced, without the replies. One read for each of the 9 questions on two wires: 0 or 1 if its reply is forced,
+# 2 if it is free (exactly balanced). Read from the tables. Letters: i nothing, z mark, x swap, j both.
+model Futures { case 24 }
+read full = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+read table = [16, 2, 18, 14, 6, 0, 7, 5, 21, 11, 3, 1, 17, 15, 8, 4, 23, 19, 12, 10, 22, 20, 13, 9]
+read forced = [0, 0, 1, 1, 0, 0, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5]
+read q_zi = [0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+read q_iz = [0, 1, 2, 2, 0, 1, 2, 2, 0, 0, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+read q_zz = [0, 1, 2, 2, 1, 0, 2, 2, 2, 2, 2, 2, 0, 0, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2]
+read q_xi = [2, 2, 2, 2, 2, 2, 2, 2, 0, 1, 0, 1, 2, 2, 2, 2, 0, 0, 1, 1, 2, 2, 2, 2]
+read q_xz = [2, 2, 2, 2, 2, 2, 2, 2, 0, 1, 1, 0, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 1, 1]
+read q_ix = [2, 2, 0, 1, 2, 2, 0, 1, 2, 2, 2, 2, 2, 2, 2, 2, 0, 1, 0, 1, 2, 2, 2, 2]
+read q_zx = [2, 2, 0, 1, 2, 2, 1, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 1, 0, 1]
+read q_xx = [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 1, 0, 1, 0, 1, 1, 0, 2, 2, 2, 2]
+read q_jj = [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 1, 1, 0, 2, 2, 2, 2, 1, 0, 0, 1]
+# The state with its replies and the table fix each other
+prove covers(full, table)
+prove covers(table, full)
+# The state fixes what every question answers
+prove covers(full, q_zi)
+prove covers(full, q_iz)
+prove covers(full, q_zz)
+prove covers(full, q_xi)
+prove covers(full, q_xz)
+prove covers(full, q_ix)
+prove covers(full, q_zx)
+prove covers(full, q_xx)
+prove covers(full, q_jj)
+# And what single questions answer fixes the state: two different states are told apart by one question
+prove covers([q_zi, q_iz, q_zz, q_xi, q_xz, q_ix, q_zx, q_xx, q_jj], full)
+# Without the replies it is not the state: the same forced charges can leave different tables
+refute covers(forced, table)
+prove covers(full, forced)

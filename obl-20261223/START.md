@@ -57,6 +57,7 @@ It builds the .obl compiler from this repo, runs every program, turns every clai
 34. No full frame from five wires on, even with mixed axes, is now proved in Lean, for tables of any size over any ordered ring (`checks/MixedFrames.lean`): fullness gives 2 k = D + 2, and the products of the axes, at right angles, with Bessel's inequality give 2^(k−1) ≤ D D.
 35. The axis count for every number of wires, both ways, is proved in Lean (`checks/AxisCount.lean`): no more than 2, 3, 5, 9, then 8 more every 4 wires, and that many is reached. No classical theorem is assumed: the Arf invariant is computed as a count of signs.
 36. When the state is a pairing (step 29 put it in): when lines made it. From any full state, asking the N lines of a pairing gives that pairing (`checks/Pairing.lean`, any N). On 4 + 4 ends, four questions on four ends each, one of them the Y, force a full state with no line at all, reached from any full state (`obl/50-Pairing`). Counted: for 1 to 3 ends of each kind every full state is a pairing; for 4, 24 of 30.
+37. The full state of step 31, with the reply of each forced charge, is F22's state: two states give the same replies to every list of questions exactly when they are the same, and one question tells two different ones apart (`checks/Futures.lean`, on .obl's charges; `obl/51-Futures`). Without the replies it is not. On 1, 2, 3 wires the states reached are 4, 24, 240: the real states, since J is a turn.
 
 Many of these were proved in the collection before. `obl/README.md` says which, and where.
 
