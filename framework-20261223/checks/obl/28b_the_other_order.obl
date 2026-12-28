@@ -1,0 +1,23 @@
+# Step 85. Is [y,x] a new thing beside [x,y]? Not by comparisons. By the order sign it is, and by construction.
+model TheOtherOrder { case 4 }
+# the entries, in the order they were made: x, y, [x,y], [y,x]
+# comparisons with x and with y (F3)
+read vs_x = [0, 1, 1, 1]
+read vs_y = [1, 0, 1, 1]
+# the order sign (step 26)
+read sign = [0, 0, 0, 1]
+# how it was built: a start or made, its left part (two bits), its right part
+read made = [0, 0, 1, 1]
+read left0 = [0, 1, 0, 1]
+read left1 = [0, 0, 0, 0]
+read right = [0, 0, 1, 0]
+# when it was made
+read when0 = [0, 1, 0, 1]
+read when1 = [0, 0, 1, 1]
+read when2 = [0, 0, 0, 0]
+# comparisons: two entries are hidden twins
+refute perp([vs_x, vs_y])
+# sign too: every entry is told apart
+prove perp([vs_x, vs_y, sign])
+# construction too: every entry is told apart
+prove perp([vs_x, vs_y, sign, made, left0, left1, right])

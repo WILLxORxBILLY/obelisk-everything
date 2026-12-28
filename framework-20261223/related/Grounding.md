@@ -1,6 +1,6 @@
 # Grounding: what the comparison can say, what it can make, and where the area results stand
 
-Agent-written, Dec 26 to 28, 2026, for Billy, by the Maldacena session. He asked to "rigorously ground everything in .obl and obelisk algorithm and theory". Six runs of the algorithm come first. Then each earlier result from this thread is traced to the register, or marked as outside it.
+Agent-written, Dec 26 to 28, 2026, for Billy, by the Maldacena session. He asked to "rigorously ground everything in .obl and obelisk algorithm and theory". Seven runs of the algorithm come first. Then each earlier result from this thread is traced to the register, or marked as outside it.
 
 **[.obl]** = decided by `obelisk-lang`, with the stand-in core. **[Lean]** = every size, unless I say otherwise. **[scan]** = all cases of the size named. **[mine]** = my reading.
 
@@ -10,10 +10,10 @@ Agent-written, Dec 26 to 28, 2026, for Billy, by the Maldacena session. He asked
 2. **Corrected.** I had read decision 2 as forced by decision 3. It is not forced by that. From one x and one y, a step could rewrite instead of add, and no comparison would show it. Step 83 (Dec 28) has since given what does settle it for the bare register: adding is a construction the register already has, and taking a thing away is an extra assumption.
 3. **Found by stripping a premise.** If only charged items act, the table is not enough. The least repair is the charge.
 4. **Dissolved for questions, not for counts.** Which comparisons get made (steps 79 and 81) is open in the register. But in the bare frame the answer changes nothing that any question can read. Every rule leaves the same things present, comparing the same way. It does change how many copies there are, so it matters where copies are counted (Run D). With more pairs, a question sees one thing only: whether a sum is left out (Run E).
-5. **A repeat is an event, not a thing.** Making the same comparison again adds to the history and to nothing else (Run F).
+5. **A repeat is an event, not a thing.** Making the same comparison again adds to the history and to nothing else. This follows from the primitives alone (Runs F and G).
 6. **The area results are partly grounded.** Recovery, even crossings and "the least area is an AND" are `.obl`. The amounts (entropy, log₂ 3, the triangle law) are not. They need pooled counts, which `.obl` has no judgment for.
 
-The new `.obl` files hold 975 judgments in 22 files. All hold. A second evaluator (`algorithm-20261223/checks/obl_eval2.py`, on branch `claude/obelisk-algorithm-walkthrough`) agrees on all 975. Turned round, none of the 975 is accepted. Two files use older words (`build`; `word`, `enact`). The rest use the eight words, plus `model`, which the reader still needs.
+The new `.obl` files hold 1,001 judgments in 27 files. All hold. A second evaluator (`algorithm-20261223/checks/obl_eval2.py`, on branch `claude/obelisk-algorithm-walkthrough`) agrees on all 1,001. Turned round, none of the 1,001 is accepted. Six files use words outside the eight (`build`; `word`, `enact`; `perp`). The rest use the eight words, plus `model`, which the reader still needs.
 
 ---
 
@@ -232,6 +232,43 @@ Step 85 left this as one open choice. Billy, Dec 28: "Idk, follow the math and l
 4. *Limits.* In step 58's sense the count of things is read by depth. Along a run in some other order, shares still depend on the order (Lincoln session, `checks/pending/README.md`). The match of the quotes to this question is mine. The framework session checked decision 2 at its source, tried to break the argument ("derivation" could mean the whole history up to an act) and accepted it: F13 says that "the same DAG admits several orders", so order is no part of what a thing is. Step 85 now says the same.
 
 **Outcome.** Reduce: the open choice of step 85 is not about what exists. It is about what gets weighed.
+
+---
+
+## Run G. The same question from the primitives alone
+
+Run F leaned on the wording of decision 2. Billy: "figure it out mathematically and forcibly using obelisk algorithm and grounded in .obl and primitives". So this run assumes no decision. The framework session worked on the same question at the same time and reached the same answer by another road (step 89, `checks/CopyUnseen.lean`): the two judgments are defined over sets of cases, so a copy is not seen. This run adds the exact test, the levels, and corrections. The framework session then attacked this run, accepted it, and rewrote step 89 with the exact test.
+
+**Formulation.** X: entries in a list, each made from what came before. S: any readings of an entry that are kept. T: is the entry new, that is, does it change any judgment?
+
+**The test.** An entry changes no judgment exactly when something already there gives the same answer to every kept reading. [Lean: `adds_nothing_iff_twin`] `.obl` has a word for it. `perp` proves that no two entries are "hidden twins".
+
+**Every level the register offers:**
+
+| What is kept about a thing | first [x, y] | [y, x] after it | x changed by y and back | [x, y] again |
+|---|---|---|---|---|
+| comparisons (F3) | new | twin | twin | **twin** |
+| the order sign too (step 26) | new | new | twin (with this file's signs) | **twin** |
+| how it was built too (F13) | new | new | new | **twin** |
+| when it was made too | new | new | new | new |
+
+[`.obl`: 28a to 28d]
+
+**Force.** Whatever is kept about what a thing *is*, the repeat is not new. [Lean: `again_is_not_new`] If it counts as new, then something reads *when*. [Lean: `new_needs_when`]
+
+**Is "when" kept?** F21 gives the rule: the state is the coarsest record that still answers every future question. No future tells a history with a repeat from the same history without it. [Lean: `repeat_never_changes_the_state`; `.obl`: 29] So the least record drops it. No collision is needed for that.
+
+**The best argument against, answered.** Invariant 14: "A correction creates a new accountable occurrence." A correction is not a repeat. It is built in another way, so it is new by the same test, with no reading of when. [Lean: `correction_is_another_construction`; `.obl`: 28d] And the blueprint says where a repeat goes: "The **history** records which events occurred, including re-observation, dissent and corrections." It keeps that record separate from the working state.
+
+**Report.**
+1. *Forced:* a repeat makes no new thing, at every level above "when". Decision 2 is not used.
+2. *What decision 2 does decide:* whether [y, x], and a thing changed and changed back, count as new.
+3. *Minimum repair, if someone wants repeats to count:* one reading of when, or one judgment that counts. The register has neither. D7 asks whoever adds one to say so.
+4. *How many things there are* depends on the level. After two rounds from one x and one y: 3 by comparisons, 6 by sign, 12 by construction. No level counts repeats.
+5. *Limits.* `perp` does see an entry that is listed twice, and it reports it as a hidden twin. `covers` and `force` do not see it. I listed five cases twice in each of the 22 files that use only those two: all 988 verdicts stayed the same. That was a one-off and is not saved as a check. In 29, "3" stands for "3 or more".
+6. *One more limit (Lincoln session, step 89).* "No future tells them apart" compares the same acts after both histories. A law that counts entries, or that chooses an act by symmetry, could act differently when a repeat is listed as a second entry. Such a law is supplied (step 79). What is there must be fixed before it runs, and that is what this run fixes.
+
+**Outcome.** Force. In the bare register the answer is no.
 
 ---
 

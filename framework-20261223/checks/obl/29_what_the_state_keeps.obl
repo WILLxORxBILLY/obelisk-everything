@@ -1,0 +1,40 @@
+# Step 85 and F21: "State = the coarsest record R on traces with R |- Q_h for all futures". One x and one y.
+# Each case is a history: x with y was compared n times and y with x was compared m times (0 to 3; 3 stands for 3 or more).
+# What is seen: which constructions are present. The futures: do nothing more, compare x with y, compare y with x, or both.
+model WhatTheStateKeeps { case 16 }
+# how often, in binary
+read n0 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read n1 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read m0 = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read m1 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+# how often after one more
+read n0_next = [1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read n1_next = [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read m0_next = [1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1]
+read m1_next = [0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1]
+# what is seen now: is [x,y] there, is [y,x] there; and what is seen after one more of each
+read see_xy = other(other(n0, n1), change(n0, n1))
+read see_yx = other(other(m0, m1), change(m0, m1))
+read see_xy_next = other(other(n0_next, n1_next), change(n0_next, n1_next))
+read see_yx_next = other(other(m0_next, m1_next), change(m0_next, m1_next))
+# which constructions are present settles what every future shows
+prove covers([see_xy, see_yx], see_xy)
+prove covers([see_xy, see_yx], see_yx)
+prove covers([see_xy, see_yx], see_xy_next)
+prove covers([see_xy, see_yx], see_yx_next)
+# and it is no more than the futures show, so it is the state
+prove covers([see_xy, see_yx, see_xy_next, see_yx_next], see_xy)
+prove covers([see_xy, see_yx, see_xy_next, see_yx_next], see_yx)
+# how often is not in the state: no future shows it
+refute covers([see_xy, see_yx, see_xy_next, see_yx_next], n0)
+refute covers([see_xy, see_yx, see_xy_next, see_yx_next], n1)
+refute covers([see_xy, see_yx, see_xy_next, see_yx_next], m0)
+refute covers([see_xy, see_yx, see_xy_next, see_yx_next], m1)
+# where both are present, how often is open
+read both = change(see_xy, see_yx)
+prove force(both, 1, n0, "free")
+prove force(both, 1, n1, "free")
+prove force(both, 1, m0, "free")
+prove force(both, 1, m1, "free")
+# nor whether it was made more than once
+prove force(see_xy, 1, n1, "free")

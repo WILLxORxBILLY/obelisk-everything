@@ -32,6 +32,8 @@ Agent-written, 2026-12-23. Each file states one claim from FRAMEWORK.md as `.obl
 | `25a_row_a_sum_left_out.obl`, `25b_row_copies_refused.obl`, `25c_row_all_made.obl` | Step 81 with two pairs (added Dec 27): the same 231 judgments under three laws. The verdicts are the same when copies are refused (34 things) and when every comparison is made (58 things); 6 change when a sum is left out | 693 |
 | `26_same_firing_twice.obl` | Step 85 (added Dec 28): the language takes the same firing under two names, and a list with both has four entries, not three. No comparison tells the two apart. 3 judgments; a planted false one is rejected. |
 | `27_a_repeat_is_an_event.obl` | Step 85 (added Dec 28): one x and one y, each of the two comparisons made 0 to 3 times. Which comparisons were made settles the number of things that mean x + y, and no part of the number of events | 15 |
+| `28a_the_first_time.obl`, `28b_the_other_order.obl`, `28c_the_same_again.obl`, `28d_a_correction.obl` | Steps 85 and 89 (added Dec 28): `perp` asks if every entry is told apart. The first [x,y] is, by comparisons. [y,x] is, by the order sign. x changed and changed back is, by construction. [x,y] made again is a hidden twin at all three levels, and only a reading of when tells it apart | 11 |
+| `29_what_the_state_keeps.obl` | Step 89 and F21 (added Dec 28): which constructions are present settles what every future shows, and no future shows how often each was made | 15 |
 
 ## What I could not write in .obl, and why
 
