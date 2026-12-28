@@ -1,6 +1,6 @@
 # Grounding: what the comparison can say, what it can make, and where the area results stand
 
-Agent-written, Dec 26 to 28, 2026, for Billy, by the Maldacena session. He asked to "rigorously ground everything in .obl and obelisk algorithm and theory". Eight runs of the algorithm come first. Then each earlier result from this thread is traced to the register, or marked as outside it.
+Agent-written, Dec 26 to 28, 2026, for Billy, by the Maldacena session. He asked to "rigorously ground everything in .obl and obelisk algorithm and theory". Nine runs of the algorithm come first. Then each earlier result from this thread is traced to the register, or marked as outside it.
 
 **[.obl]** = decided by `obelisk-lang`, with the stand-in core. **[Lean]** = every size, unless I say otherwise. **[scan]** = all cases of the size named. **[mine]** = my reading.
 
@@ -12,7 +12,8 @@ Agent-written, Dec 26 to 28, 2026, for Billy, by the Maldacena session. He asked
 4. **Dissolved for questions, not for counts.** Which comparisons get made (steps 79 and 81) is open in the register. But in the bare frame the answer changes nothing that any question can read. Every rule leaves the same things present, comparing the same way. It does change how many copies there are, so it matters where copies are counted (Run D). With more pairs, a question sees one thing only: whether a sum is left out (Run E).
 5. **A repeat is an event, not a thing.** Making the same comparison again adds to the history and to nothing else. This follows from the primitives alone (Runs F and G).
 6. **What counts as a step depends on what may be read of a thing.** By comparisons alone, one x and one y have exactly one step. "Every new comparison is a step" is the same statement as decision 2 (Run H).
-7. **The area results are partly grounded.** Recovery, even crossings and "the least area is an AND" are `.obl`. The amounts (entropy, log₂ 3, the triangle law) are not. They need pooled counts, which `.obl` has no judgment for.
+7. **A rule that counts cannot stop and cannot withhold.** If who went first does not decide what there is, it makes everything that can be built, as "make every comparison" does (Run I).
+8. **The area results are partly grounded.** Recovery, even crossings and "the least area is an AND" are `.obl`. The amounts (entropy, log₂ 3, the triangle law) are not. They need pooled counts, which `.obl` has no judgment for.
 
 The new `.obl` files hold 1,054 judgments in 30 files. All hold. A second evaluator (`algorithm-20261223/checks/obl_eval2.py`, on branch `claude/obelisk-algorithm-walkthrough`) agrees on all 1,054. Turned round, none of the 1,054 is accepted. Seven files use words outside the eight (`build`; `word`, `enact`; `perp`). The rest use the eight words, plus `model`, which the reader still needs.
 
@@ -313,8 +314,48 @@ No finite list of yes-or-no readings gives that. [Lean: `finite_views_miss_steps
 
 "Yes" means that `covers` holds: what is read settles the item. Each "no" is a collision, so it holds for longer runs too. Each "yes" under "how it was built" holds for every run, because the item is a function of the construction.
 4. *Not of this kind:* the start, decision 1, the law, and the real completion.
+5. *The framework session's review, taken in.* 26e is right as "the same as nothing to every comparison". And the list gains no item: decision 2 already makes the choice for construction. What it adds is that the state of decision 2 is finer than anything the pure fragment can observe.
 
 **Outcome.** Unify: 26e and 89 are one theorem with two views.
+
+---
+
+## Run I. Can a rule that counts hold a comparison back?
+
+Steps 79, 81, 93 and 97 ask which comparisons get made. A rule of the present state reads meanings only (decision 4), and with the least view not even how many there are (step 97). Step 97 adds that a view which shows counts brings the question back. This run settles that case.
+
+**Formulation.** X: rules that count. The answer for u with v reads how many things mean u, how many mean v, and how many mean u + v. The rule may refuse for a while and allow again. It may treat "u with v" and "v with u" differently. S: two premises.
+1. The first comparison is allowed (decision 1).
+2. Who went first does not decide what there is: nothing that some run makes is ever shut out. This one is adopted. It is step 90's demand that what there is should not depend on a choice nobody supplied.
+
+T: which comparisons get made?
+
+**Force.** From one x and one y:
+- No run ever stops. [Lean: `ceiling_never_stops`]
+- Things of all three meanings are made without end. [Lean: `no_meaning_left_behind`]
+- Nothing is withheld: if u and v are made in some run and are other, so is [u, v]. [Lean: `nothing_is_withheld`]
+- So everything that can be built is made. That is what the chain's rule makes, and it was not assumed. [Lean: `everything_is_made`, `chains_law_qualifies`]
+
+**Why.** A rule that counts cannot tell y from x + y. So every run has a mirror in which y and x + y trade places, and the rule answers the same in both. Both runs begin with the same start and the same first comparison, x with y. After it there is one thing of each meaning. But the two records are not the same: x with y was compared, and x with x + y was not. To stop, or to withhold, the rule would have to know which is which.
+
+**Premises stripped.** Each one is needed. [scan: `StoppingLawScan.py`]
+
+| Remove | A rule that then stops |
+|---|---|
+| who went first does not decide | `noCopy`: after [x, y] it never makes [y, x] |
+| only counts are read, so no meaning is named | "only x with y" stops at x, y, [x, y] |
+| only counts are read, not how a thing was built | "only start things" stops at x, y, [x, y], [y, x] |
+| the first comparison is allowed | "never" |
+
+The scan also ran every rule that counts, up to 7 things (15,438 cases at that size). None stops at one set.
+
+**Report.**
+1. *Forced:* a rule that counts, under the two premises, makes the same things as "make every comparison". The premise "no anchor beyond the pair" (P2) is not used.
+2. *What a rule can read, and what is settled:* which meanings are present (step 97); how many (this run); how a thing was built (step 95: such a rule reads one thing more, so it is supplied).
+3. *Limits.* One pair, from one x and one y. The second premise is adopted, not derived: without it, step 93 ranks rules and does not forbid any. `.obl` has no word that counts, so this run has no `.obl` file.
+4. *Next:* starts with more than one pair.
+
+**Outcome.** Force, for rules that count.
 
 ---
 
