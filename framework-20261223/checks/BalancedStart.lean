@@ -34,6 +34,8 @@ off, because the top ones can be raised past any number while the rest waits (`r
 10. `pair_nothing`: from one x and one y, on any number of pairs, nothing is withheld. The proof is `NeverStops.lean`, copied below word for word,
    and a bridge: on one pair a law that names nothing reads the counts of u, v and u + v only (`law_cut`), and the runs match step for step.
 11. `whole_answer`: 9 and 10 in one statement.
+12. `whole_answer_idle`: the same for any start whose acting part hangs together. Things that are silent to all the rest may be there in any number.
+   A law may read how many there are, and still nothing changes (`idle_same`).
 Throughout, `Reach`, `Makeable` and `NoneShutOut` are about the runs of the law itself: a record is reached when acts that the law allows lead to it. -/
 namespace BalancedStart
 set_option linter.unusedSectionVars false
@@ -3079,6 +3081,9 @@ def ph (x y : M) : NeverStops.Item → Item M | .x0 => start x 0 | .y0 => start 
 def good : NeverStops.Item → Prop | .x0 => True | .y0 => True | .made u v => good u ∧ good v ∧ NeverStops.mean u ≠ NeverStops.mean v
 /-- the counts q of the three meanings, as counts of all meanings -/
 def cv (x y : M) (q : Fin 3 → ℕ) (m : M) : ℕ := if m = x then q 0 else if m = y then q 1 else if m = x + y then q 2 else 0
+/-- the law keeps the turns by the three meanings of the pair; no other turn is used -/
+def FairP (F : Frame M) (x y : M) (L : (M → ℕ) → M → M → Prop) : Prop :=
+  ∀ (k : Fin 3) c u v, L c u v → L (fun m => c (turn F (mu x y k) m)) (turn F (mu x y k) u) (turn F (mu x y k) v)
 theorem three_k : ∀ k : Fin 3, k = 0 ∨ k = 1 ∨ k = 2 := by decide
 theorem mu_add (F : Frame M) : ∀ m n : Fin 3, m ≠ n → mu x y m + mu x y n = mu x y (-(m + n)) := by
   have a1 : x + (x + y) = y := by rw [← add_assoc, F.two, zero_add]
@@ -3139,11 +3144,11 @@ theorem turn_mu (h : F.B x y = 1) (k j : Fin 3) : turn F (mu x y k) (mu x y j) =
   unfold rho; by_cases e : j = k
   · rw [if_pos e, e, turn_zero F (F.self _)]
   · rw [if_neg e, turn_one F (mu_B h k j (Ne.symm e)), mu_add F j k e, add_comm]
-theorem law_turn (h : F.B x y = 1) (fair : Fair F L) (k : Fin 3) (q : Fin 3 → ℕ) (m n : Fin 3) :
+theorem law_turn (h : F.B x y = 1) (fair : FairP F x y L) (k : Fin 3) (q : Fin 3 → ℕ) (m n : Fin 3) :
     L (cv x y q) (mu x y m) (mu x y n) ↔ L (cv x y fun j => q (rho k j)) (mu x y (rho k m)) (mu x y (rho k n)) := by
   have go : ∀ q m n, L (cv x y q) (mu x y m) (mu x y n) → L (cv x y fun j => q (rho k j)) (mu x y (rho k m)) (mu x y (rho k n)) := by
     intro q m n l
-    have := fair (mu x y k) _ _ _ l
+    have := fair k _ _ _ l
     rw [turn_mu h, turn_mu h] at this
     have e : (fun m => cv x y q (turn F (mu x y k) m)) = cv x y fun j => q (rho k j) := by
       refine cv_ext h (fun j => by rw [turn_mu h, cv_mu h]) fun m hm => cv_out q fun j e => hm (rho k j) ?_
@@ -3153,7 +3158,7 @@ theorem law_turn (h : F.B x y = 1) (fair : Fair F L) (k : Fin 3) (q : Fin 3 → 
   have := go _ _ _ l; simpa only [rho_rho] using this
 /-- on one pair, a law that names nothing reads the counts of u, v and u + v only -/
 def cut (L : (M → ℕ) → M → M → Prop) (x y : M) : ℕ → ℕ → ℕ → Prop := fun a b c => L (cv x y fun j => if j = 0 then a else if j = 1 then b else c) x y
-theorem law_cut (h : F.B x y = 1) (fair : Fair F L) (q : Fin 3 → ℕ) (m n : Fin 3) (ne : m ≠ n) :
+theorem law_cut (h : F.B x y = 1) (fair : FairP F x y L) (q : Fin 3 → ℕ) (m n : Fin 3) (ne : m ≠ n) :
     L (cv x y q) (mu x y m) (mu x y n) ↔ cut L x y (q m) (q n) (q (-(m + n))) := by
   have end_ : ∀ q' : Fin 3 → ℕ, L (cv x y q') (mu x y 0) (mu x y 1) ↔ cut L x y (q' 0) (q' 1) (q' 2) := by
     intro q'; unfold cut
@@ -3207,12 +3212,12 @@ theorem good_reach {f : ℕ → ℕ → ℕ → Prop} {R : Finset NeverStops.Ite
     rcases Finset.mem_insert.1 h with rfl | h
     · exact ⟨ih _ q.1.1.1, ih _ q.1.2.1, by rw [q.1.1.2, q.1.2.2]; exact a.1⟩
     · exact ih i h
-theorem allows_ph (h : F.B x y = 1) (fair : Fair F L) {R : Finset NeverStops.Item} (g : ∀ i ∈ R, good i) (m n : Fin 3) (ne : m ≠ n) :
+theorem allows_ph (h : F.B x y = 1) (fair : FairP F x y L) {R : Finset NeverStops.Item} (g : ∀ i ∈ R, good i) (m n : Fin 3) (ne : m ≠ n) :
     Allows F L (R.image (ph x y)) (mu x y m) (mu x y n) ↔ NeverStops.Allows (cut L x y) R m n := by
   unfold Allows NeverStops.Allows; rw [cnt_ph h g, law_cut h fair _ _ _ ne]
   exact ⟨fun k => ⟨ne, k.2⟩, fun k => ⟨mu_B h m n ne, k.2⟩⟩
 /-- a step in the frame is a step there -/
-theorem back_step (h : F.B x y = 1) (fair : Fair F L) {R : Finset NeverStops.Item} (g : ∀ i ∈ R, good i) {m' n' : M} {p' : Item M × Item M}
+theorem back_step (h : F.B x y = 1) (fair : FairP F x y L) {R : Finset NeverStops.Item} (g : ∀ i ∈ R, good i) {m' n' : M} {p' : Item M × Item M}
     (a : Allows F L (R.image (ph x y)) m' n') (hp : p' ∈ und (R.image (ph x y)) m' n') :
     ∃ m n p, NeverStops.Allows (cut L x y) R m n ∧ p ∈ NeverStops.und R m n ∧ p' = (ph x y p.1, ph x y p.2) := by
   have q := mem_und.1 hp
@@ -3230,7 +3235,7 @@ theorem forth_step (h : F.B x y = 1) {R : Finset NeverStops.Item} (g : ∀ i ∈
   obtain ⟨i, hi, e⟩ := Finset.mem_image.1 k
   have : i = p.1.made p.2 := ph_inj h (e.trans rfl)
   exact this ▸ hi
-theorem forth (h : F.B x y = 1) (fair : Fair F L) (hs : ∀ m, s m = if m = x ∨ m = y then 1 else 0) {R : Finset NeverStops.Item} (r : NeverStops.Reach (cut L x y) R) :
+theorem forth (h : F.B x y = 1) (fair : FairP F x y L) (hs : ∀ m, s m = if m = x ∨ m = y then 1 else 0) {R : Finset NeverStops.Item} (r : NeverStops.Reach (cut L x y) R) :
     Reach F s L (R.image (ph x y)) := by
   induction r with
   | start =>
@@ -3249,7 +3254,7 @@ theorem forth (h : F.B x y = 1) (fair : Fair F L) (hs : ∀ m, s m = if m = x �
   | @act R m n p r a hp ih =>
     rw [Finset.image_insert]
     exact Reach.act (p := (ph x y p.1, ph x y p.2)) ih ((allows_ph h fair (good_reach r) m n a.1).2 a) (forth_step h (good_reach r) hp)
-theorem back_reach (h : F.B x y = 1) (fair : Fair F L) (hs : ∀ m, s m = if m = x ∨ m = y then 1 else 0) {R' : Finset (Item M)} (r : Reach F s L R') :
+theorem back_reach (h : F.B x y = 1) (fair : FairP F x y L) (hs : ∀ m, s m = if m = x ∨ m = y then 1 else 0) {R' : Finset (Item M)} (r : Reach F s L R') :
     ∃ R, NeverStops.Reach (cut L x y) R ∧ R' = R.image (ph x y) := by
   induction r with
   | start =>
@@ -3268,7 +3273,7 @@ theorem back_reach (h : F.B x y = 1) (fair : Fair F L) (hs : ∀ m, s m = if m =
     obtain ⟨R, r, rfl⟩ := ih
     obtain ⟨m, n, p, a', hp', rfl⟩ := back_step h fair (good_reach r) a hp
     exact ⟨_, NeverStops.Reach.act r a' hp', by rw [Finset.image_insert]; rfl⟩
-theorem back_later (h : F.B x y = 1) (fair : Fair F L) {R : Finset NeverStops.Item} (r : NeverStops.Reach (cut L x y) R) {T' : Finset (Item M)}
+theorem back_later (h : F.B x y = 1) (fair : FairP F x y L) {R : Finset NeverStops.Item} (r : NeverStops.Reach (cut L x y) R) {T' : Finset (Item M)}
     (l : Later F L (R.image (ph x y)) T') : ∃ T, NeverStops.Later (cut L x y) R T ∧ T' = T.image (ph x y) := by
   induction l with
   | refl => exact ⟨R, NeverStops.Later.refl, rfl⟩
@@ -3277,7 +3282,7 @@ theorem back_later (h : F.B x y = 1) (fair : Fair F L) {R : Finset NeverStops.It
     obtain ⟨m, n, p, a', hp', rfl⟩ := back_step h fair (good_reach (NeverStops.reach_later r l)) a hp
     exact ⟨_, NeverStops.Later.act l a' hp', by rw [Finset.image_insert]; rfl⟩
 /-- **One x and one y, on any number of pairs: nothing is withheld.** -/
-theorem pair_nothing (h : F.B x y = 1) (hs : ∀ m, s m = if m = x ∨ m = y then 1 else 0) (fair : Fair F L) (act : Acts F s L) (N : NoneShutOut F s L) :
+theorem pair_nothing (h : F.B x y = 1) (hs : ∀ m, s m = if m = x ∨ m = y then 1 else 0) (fair : FairP F x y L) (act : Acts F s L) (N : NoneShutOut F s L) :
     ¬ Withholds F s L := by
   have first : ∀ {R}, NeverStops.Reach (cut L x y) R → R = {NeverStops.Item.x0, NeverStops.Item.y0} ∨ cut L x y 1 1 0 := by
     intro R r; induction r with
@@ -3336,9 +3341,261 @@ theorem whole_answer (some : ∃ m, 1 ≤ s m) (idle : ∀ m, 1 ≤ s m → ∃ 
       ¬ ∃ x y, F.B x y = 1 ∧ ∀ m, s m = if m = x ∨ m = y then 1 else 0 := by
   by_cases pair : ∃ x y, F.B x y = 1 ∧ ∀ m, s m = if m = x ∨ m = y then 1 else 0
   · refine ⟨?_, fun k => absurd pair k.2⟩
-    rintro ⟨L, fair, act, N, w⟩; obtain ⟨x, y, h, hs⟩ := pair; exact absurd w (pair_nothing h hs fair act N)
+    rintro ⟨L, fair, act, N, w⟩; obtain ⟨x, y, h, hs⟩ := pair; exact absurd w (pair_nothing h hs (fun k => fair _) act N)
   · rw [the_answer some idle join pair]; exact ⟨fun k => ⟨k, pair⟩, fun k => k.1⟩
 end bridge
+end BalancedStart
+
+/-! # Things that are silent to all the rest change nothing -/
+namespace BalancedStart
+set_option linter.unusedSectionVars false
+open Item
+section idle
+variable {M : Type*} [AddCommGroup M] [DecidableEq M] [Fintype M] {F : Frame M} {s : M → ℕ} {L L0 : (M → ℕ) → M → M → Prop}
+variable (F s) in
+/-- there at the start, and silent to all that is there -/
+def Idle (m : M) : Prop := 1 ≤ s m ∧ ¬ Live F s m
+open Classical in
+variable (F s) in
+/-- the start without the idle things, and the idle things -/
+noncomputable def s0 : M → ℕ := fun m => if Live F s m then s m else 0
+open Classical in
+variable (F s) in
+noncomputable def ec : M → ℕ := fun m => if Idle F s m then s m else 0
+open Classical in
+variable (F s) in
+noncomputable def Em : Finset (Item M) := (S s).filter fun i => Idle F s (mean i)
+variable (F s) in
+def Quiet (m : M) : Prop := ∀ a, Idle F s a → F.B a m = 0
+theorem s0_pos {m : M} : 1 ≤ s0 F s m ↔ Live F s m := by
+  unfold s0; split_ifs with h
+  · exact ⟨fun _ => h, fun _ => h.1⟩
+  · exact ⟨fun k => by omega, fun k => absurd k h⟩
+theorem quiet_of {m : M} (h : 1 ≤ s m) : Quiet F s m := fun _ ha => (bit _).resolve_right fun b => ha.2 ⟨ha.1, m, h, b⟩
+theorem quiet_add {m n : M} (h : Quiet F s m) (k : Quiet F s n) : Quiet F s (m + n) := fun a ha => by rw [F.add, h a ha, k a ha, add_zero]
+/-- a sum of two quiet others is not idle -/
+theorem not_idle {m n : M} (b : F.B m n = 1) (h : Quiet F s m) : ¬ Idle F s (m + n) := by
+  intro k; have := h _ k; rw [F.add', F.self, zero_add, F.symm, b] at this; exact absurd this (by decide)
+open Classical in
+theorem mem_Em {i : Item M} : i ∈ Em F s ↔ i ∈ S s ∧ Idle F s (mean i) := by unfold Em; exact Finset.mem_filter
+theorem S_split : S s = S (s0 F s) ∪ Em F s := by
+  ext i; rw [Finset.mem_union, mem_Em, mem_S, mem_S]; constructor
+  · rintro ⟨m, j, h, rfl⟩
+    by_cases l : Live F s m
+    · exact Or.inl ⟨m, j, by unfold s0; rw [if_pos l]; exact h, rfl⟩
+    · exact Or.inr ⟨⟨m, j, h, rfl⟩, by show 1 ≤ s m; omega, l⟩
+  · rintro (⟨m, j, h, rfl⟩ | h)
+    · unfold s0 at h; split_ifs at h
+      · exact ⟨m, j, h, rfl⟩
+      · omega
+    · exact h.1
+/-- what is made without the idle things is quiet and not idle -/
+theorem inv0 {R : Finset (Item M)} (r : Reach F (s0 F s) L0 R) : ∀ i ∈ R, Quiet F s (mean i) ∧ ¬ Idle F s (mean i) := by
+  induction r with
+  | start => intro i h; obtain ⟨m, j, h, rfl⟩ := mem_S.1 h
+             have l : Live F s m := s0_pos.1 (by omega)
+             exact ⟨quiet_of l.1, fun k => k.2 l⟩
+  | @act R m n p _ a hp ih =>
+    intro i h; rcases Finset.mem_insert.1 h with rfl | h
+    · have q := mem_und.1 hp
+      exact ⟨quiet_add (ih _ q.1.1.1).1 (ih _ q.1.2.1).1, not_idle (by rw [q.1.1.2, q.1.2.2]; exact a.1) (ih _ q.1.1.1).1⟩
+    · exact ih i h
+theorem cnt_join {R : Finset (Item M)} (g : ∀ i ∈ R, ¬ Idle F s (mean i)) : cnt (R ∪ Em F s) = fun m => cnt R m + ec F s m := by
+  funext m; unfold cnt; rw [Finset.filter_union, Finset.card_union_of_disjoint]
+  · congr 1; unfold ec; split_ifs with h
+    · have : ((Em F s).filter fun i => mean i = m) = (S s).filter fun i => mean i = m := by
+        ext i; rw [Finset.mem_filter, Finset.mem_filter, mem_Em]; constructor
+        · rintro ⟨h1, h2⟩; exact ⟨h1.1, h2⟩
+        · rintro ⟨h1, h2⟩; exact ⟨⟨h1, h2 ▸ h⟩, h2⟩
+      rw [this]; exact cnt_S m
+    · rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]; intro i hi e; exact h (e ▸ (mem_Em.1 hi).2)
+  · rw [Finset.disjoint_left]; intro i h h'; exact g i (Finset.mem_filter.1 h).1 (mem_Em.1 (Finset.mem_filter.1 h').1).2
+variable (F s L L0) in
+/-- the two laws agree, with and without the idle things -/
+def Match : Prop := ∀ R, Reach F (s0 F s) L0 R → ∀ m n p, F.B m n = 1 → p ∈ und R m n → (L0 (cnt R) m n ↔ L (fun m => cnt R m + ec F s m) m n)
+theorem und_join {R : Finset (Item M)} (g : ∀ i ∈ R, Quiet F s (mean i) ∧ ¬ Idle F s (mean i)) {m n : M} (b : F.B m n = 1) {p : Item M × Item M} :
+    p ∈ und (R ∪ Em F s) m n ↔ p ∈ und R m n := by
+  have qt : ∀ i ∈ R ∪ Em F s, Quiet F s (mean i) := by
+    intro i hi; rcases Finset.mem_union.1 hi with h | h
+    · exact (g i h).1
+    · exact quiet_of (mem_Em.1 h).2.1
+  rw [mem_und, mem_und]; constructor
+  · rintro ⟨⟨⟨h1, e1⟩, h2, e2⟩, no⟩
+    have n1 : p.1 ∉ Em F s := fun k => by
+      have := qt _ h2 _ (mem_Em.1 k).2; rw [e1, e2, b] at this; exact absurd this (by decide)
+    have n2 : p.2 ∉ Em F s := fun k => by
+      have := qt _ h1 _ (mem_Em.1 k).2; rw [e1, e2, F.symm, b] at this; exact absurd this (by decide)
+    exact ⟨⟨⟨(Finset.mem_union.1 h1).resolve_right n1, e1⟩, (Finset.mem_union.1 h2).resolve_right n2, e2⟩, fun k => no (Finset.mem_union_left _ k)⟩
+  · rintro ⟨⟨⟨h1, e1⟩, h2, e2⟩, no⟩
+    exact ⟨⟨⟨Finset.mem_union_left _ h1, e1⟩, Finset.mem_union_left _ h2, e2⟩, fun k => (Finset.mem_union.1 k).elim no fun k => no_made _ _ (mem_Em.1 k).1⟩
+theorem idle_forth (mt : Match F s L L0) {R : Finset (Item M)} (r : Reach F (s0 F s) L0 R) : Reach F s L (R ∪ Em F s) := by
+  induction r with
+  | start => rw [← S_split]; exact Reach.start
+  | @act R m n p r a hp ih =>
+    rw [Finset.insert_union]
+    have g := inv0 r
+    exact Reach.act ih ⟨a.1, by rw [cnt_join fun i h => (g i h).2]; exact (mt R r m n p a.1 hp).1 a.2⟩ ((und_join g a.1).2 hp)
+theorem idle_back (mt : Match F s L L0) {R' : Finset (Item M)} (r : Reach F s L R') : ∃ R, Reach F (s0 F s) L0 R ∧ R' = R ∪ Em F s := by
+  induction r with
+  | start => exact ⟨_, Reach.start, S_split⟩
+  | @act R' m n p _ a hp ih =>
+    obtain ⟨R, r, rfl⟩ := ih
+    have g := inv0 r
+    have hp' := (und_join g a.1).1 hp
+    have a2 := a.2; rw [cnt_join fun i h => (g i h).2] at a2
+    exact ⟨_, Reach.act r ⟨a.1, (mt R r m n p a.1 hp').2 a2⟩ hp', by rw [Finset.insert_union]⟩
+theorem idle_later (mt : Match F s L L0) {R T' : Finset (Item M)} (r : Reach F (s0 F s) L0 R) (l : Later F L (R ∪ Em F s) T') :
+    ∃ T, Later F L0 R T ∧ T' = T ∪ Em F s := by
+  induction l with
+  | refl => exact ⟨R, Later.refl, rfl⟩
+  | @act T' m n p _ a hp ih =>
+    obtain ⟨T, l, rfl⟩ := ih
+    have rT := reach_later r l; have g := inv0 rT
+    have hp' := (und_join g a.1).1 hp
+    have a2 := a.2; rw [cnt_join fun i h => (g i h).2] at a2
+    exact ⟨_, Later.act l ⟨a.1, (mt T rT m n p a.1 hp').2 a2⟩ hp', by rw [Finset.insert_union]⟩
+theorem idle_later' (mt : Match F s L L0) {R T : Finset (Item M)} (r : Reach F (s0 F s) L0 R) (l : Later F L0 R T) :
+    Later F L (R ∪ Em F s) (T ∪ Em F s) := by
+  induction l with
+  | refl => exact Later.refl
+  | @act T m n p l a hp ih =>
+    rw [Finset.insert_union]
+    have rT := reach_later r l; have g := inv0 rT
+    exact Later.act ih ⟨a.1, by rw [cnt_join fun i h => (g i h).2]; exact (mt T rT m n p a.1 hp).1 a.2⟩ ((und_join g a.1).2 hp)
+/-- **The idle things change nothing:** acting, shutting nothing out and withholding are the same with them and without them. -/
+theorem idle_same (mt : Match F s L L0) : (Acts F s L ↔ Acts F (s0 F s) L0) ∧ (NoneShutOut F s L ↔ NoneShutOut F (s0 F s) L0) ∧ (Withholds F s L ↔ Withholds F (s0 F s) L0) := by
+  have up : ∀ {c}, Makeable F (s0 F s) L0 c → Makeable F s L c := fun ⟨R, r, h⟩ => ⟨_, idle_forth mt r, Finset.mem_union_left _ h⟩
+  have down : ∀ {c}, Makeable F s L c → Makeable F (s0 F s) L0 c ∨ c ∈ Em F s := by
+    rintro c ⟨R', r', h⟩; obtain ⟨R, r, rfl⟩ := idle_back mt r'
+    exact (Finset.mem_union.1 h).imp (fun h => ⟨R, r, h⟩) id
+  have not_in : ∀ {c}, Makeable F (s0 F s) L0 c → c ∉ Em F s := fun ⟨R, r, h⟩ k => (inv0 r _ h).2 (mem_Em.1 k).2
+  have qt : ∀ {c}, Makeable F s L c → Quiet F s (mean c) := fun h => (down h).elim (fun ⟨R, r, h⟩ => (inv0 r _ h).1) fun h => quiet_of (mem_Em.1 h).2.1
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
+  · rintro ⟨R', r', ne⟩; obtain ⟨R, r, rfl⟩ := idle_back mt r'
+    exact ⟨R, r, fun e => ne (by rw [e, ← S_split])⟩
+  · rintro ⟨R, r, ne⟩; refine ⟨_, idle_forth mt r, fun e => ne (Finset.Subset.antisymm (fun i hi => ?_) (S_sub r))⟩
+    have : i ∈ S (s0 F s) ∪ Em F s := by rw [← S_split, ← e]; exact Finset.mem_union_left _ hi
+    exact (Finset.mem_union.1 this).resolve_right fun k => (inv0 r i hi).2 (mem_Em.1 k).2
+  · intro N R r c hc
+    obtain ⟨T', l, h⟩ := N _ (idle_forth mt r) c (up hc)
+    obtain ⟨T, l', rfl⟩ := idle_later mt r l
+    exact ⟨T, l', (Finset.mem_union.1 h).resolve_right (not_in hc)⟩
+  · intro N R' r' c hc
+    obtain ⟨R, r, rfl⟩ := idle_back mt r'
+    rcases down hc with h | h
+    · obtain ⟨T, l, k⟩ := N R r c h; exact ⟨_, idle_later' mt r l, Finset.mem_union_left _ k⟩
+    · exact ⟨_, Later.refl, Finset.mem_union_right _ h⟩
+  · rintro ⟨u, v, hu, hv, o, no⟩
+    have nu : u ∉ Em F s := fun k => by have := qt hv _ (mem_Em.1 k).2; rw [o] at this; exact absurd this (by decide)
+    have nv : v ∉ Em F s := fun k => by have := qt hu _ (mem_Em.1 k).2; rw [F.symm, o] at this; exact absurd this (by decide)
+    exact ⟨u, v, (down hu).resolve_right nu, (down hv).resolve_right nv, o, fun k => no (up k)⟩
+  · rintro ⟨u, v, hu, hv, o, no⟩
+    exact ⟨u, v, up hu, up hv, o, fun k => (down k).elim no fun k => no_made _ _ (mem_Em.1 k).1⟩
+open Classical in
+/-- a law that does not look at the idle things -/
+noncomputable def lv (F : Frame M) (c : M → ℕ) : M → ℕ := fun m => if 1 ≤ c m ∧ ∃ n, 1 ≤ c n ∧ F.B m n = 1 then c m else 0
+theorem lv_turn (c : M → ℕ) (a : M) : lv F (fun m => c (turn F a m)) = fun m => lv F c (turn F a m) := by
+  funext m; unfold lv
+  have : (∃ n, 1 ≤ c (turn F a n) ∧ F.B m n = 1) ↔ ∃ n, 1 ≤ c n ∧ F.B (turn F a m) n = 1 := by
+    constructor
+    · rintro ⟨n, h1, h2⟩; exact ⟨turn F a n, h1, by rw [turn_B]; exact h2⟩
+    · rintro ⟨n, h1, h2⟩; exact ⟨turn F a n, by rw [turn_turn]; exact h1, by have := turn_B F a (turn F a m) n; rw [turn_turn] at this; rw [this]; exact h2⟩
+  simp only [this]
+theorem fair_lv (h : Fair F L0) : Fair F fun c u v => L0 (lv F c) u v := fun a c u v k => by
+  show L0 (lv F fun m => c (turn F a m)) _ _; rw [lv_turn]; exact h a _ _ _ k
+theorem match_lv : Match F s (fun c u v => L0 (lv F c) u v) L0 := by
+  intro R r m n p _ _
+  have e : lv F (fun m => cnt R m + ec F s m) = cnt R := by
+    have g := inv0 r
+    have there : ∀ n, 1 ≤ cnt R n + ec F s n → Quiet F s n := by
+      intro n h; by_cases k : 1 ≤ cnt R n
+      · obtain ⟨i, hi, e⟩ := pick k; rw [← e]; exact (g i hi).1
+      · unfold ec at h; split_ifs at h with j
+        · exact quiet_of j.1
+        · omega
+    funext x; unfold lv
+    by_cases id : Idle F s x
+    · have z : cnt R x = 0 := by
+        by_contra k; obtain ⟨i, hi, e⟩ := pick (R := R) (m := x) (by omega); exact (g i hi).2 (e ▸ id)
+      rw [if_neg, z]; rintro ⟨_, n, h1, h2⟩
+      rw [there n h1 x id] at h2; exact absurd h2 (by decide)
+    · have z : ec F s x = 0 := if_neg id
+      by_cases k : 1 ≤ cnt R x
+      · suffices hx : 1 ≤ cnt R x + ec F s x ∧ ∃ n, 1 ≤ cnt R n + ec F s n ∧ F.B x n = 1 by
+          rw [if_pos hx]; show cnt R x + ec F s x = cnt R x; omega
+        refine ⟨by omega, ?_⟩
+        obtain ⟨i, hi, e⟩ := pick k
+        cases i with
+        | start m j =>
+          have h := (closed r).1 m j hi
+          have l : Live F s m := s0_pos.1 (by omega)
+          obtain ⟨n, h1, h2⟩ := l.2
+          have ln := s0_pos.2 (live_pair l.1 h1 h2).2
+          have := s_le r n
+          exact ⟨n, by omega, by rw [← e]; exact h2⟩
+        | made u v =>
+          obtain ⟨hu, _, b⟩ := (closed r).2 u v hi
+          refine ⟨mean u, by have := cnt_pos hu; omega, ?_⟩
+          rw [← e]; show F.B (mean u + mean v) (mean u) = 1; rw [F.add', F.self, zero_add, F.symm]; exact b
+      · rw [if_neg fun h => by have h1 : 1 ≤ cnt R x + ec F s x := h.1; omega]; omega
+  show L0 (cnt R) m n ↔ L0 (lv F fun m => cnt R m + ec F s m) m n
+  rw [e]
+/-- **The whole answer, for any start whose acting part hangs together.** Things that are silent to all the rest may be there, in any number: a law may
+read how many there are, and still nothing changes. -/
+theorem whole_answer_idle (some : ∃ m, Live F s m)
+    (join : ∀ u v, Live F s u → Live F s v → Relation.ReflTransGen (fun a b => Live F s a ∧ Live F s b ∧ F.B a b = 1) u v) :
+    (∃ L, Fair F L ∧ Acts F s L ∧ NoneShutOut F s L ∧ Withholds F s L) ↔
+      ¬ ((∀ u v, Live F s u → Live F s v → F.B u v = 1 → Live F s (u + v)) ∧ ∀ u v, Live F s u → Live F s v → s u = s v) ∧
+      ¬ ∃ x y, F.B x y = 1 ∧ s x = 1 ∧ s y = 1 ∧ ∀ m, Live F s m → m = x ∨ m = y := by
+  constructor
+  · rintro ⟨L, fair, act, N, w⟩
+    refine ⟨fun k => ?_, ?_⟩
+    · obtain ⟨u, v, hu, hv, o, no⟩ := w
+      exact no (nothing_is_withheld fair ⟨k.1, k.2, join⟩ N act u v hu hv o)
+    · rintro ⟨x, y, h, sx, sy, only⟩
+      have lxy := live_pair (F := F) (s := s) (by omega) (by omega) h
+      have mt : Match F s L fun c u v => L (fun m => c m + ec F s m) u v := fun _ _ _ _ _ _ _ => Iff.rfl
+      obtain ⟨e1, e2, e3⟩ := idle_same mt
+      refine pair_nothing (F := F) (s := s0 F s) h (fun m => ?_) (fun k c u v l => ?_) (e1.1 act) (e2.1 N) (e3.1 w)
+      · unfold s0; by_cases l : Live F s m
+        · rw [if_pos l, if_pos (only m l)]; rcases only m l with rfl | rfl
+          · exact sx
+          · exact sy
+        · rw [if_neg l, if_neg]; rintro (rfl | rfl)
+          · exact l lxy.1
+          · exact l lxy.2
+      · -- the turns of the pair leave the idle things alone
+        have sil : ∀ m, Idle F s m → F.B (mu x y k) m = 0 := by
+          intro m hm
+          have qx := quiet_of (F := F) (s := s) lxy.1.1; have qy := quiet_of (F := F) (s := s) lxy.2.1
+          rw [F.symm]; rcases three_k k with rfl | rfl | rfl
+          · exact qx m hm
+          · exact qy m hm
+          · exact quiet_add qx qy m hm
+        have fix : ∀ m, ec F s (turn F (mu x y k) m) = ec F s m := by
+          intro m; by_cases i : Idle F s m
+          · rw [turn_zero F (sil m i)]
+          · have i' : ¬ Idle F s (turn F (mu x y k) m) := fun j => i (by have := turn_turn F (mu x y k) m; rw [turn_zero F (sil _ j)] at this; rwa [this] at j)
+            unfold ec; rw [if_neg i, if_neg i']
+        have := fair (mu x y k) _ _ _ l
+        simpa only [fix] using this
+  · rintro ⟨nc, np⟩
+    have pos := fun {m} => s0_pos (F := F) (s := s) (m := m)
+    obtain ⟨m0, h0⟩ := some
+    have eqs : ∀ {m}, Live F s m → s0 F s m = s m := fun h => if_pos h
+    have np' : ¬ ∃ x y, F.B x y = 1 ∧ ∀ m, s0 F s m = if m = x ∨ m = y then 1 else 0 := by
+      rintro ⟨x, y, h, hs⟩
+      have lx : Live F s x := pos.1 (by rw [hs, if_pos (Or.inl rfl)])
+      have ly : Live F s y := pos.1 (by rw [hs, if_pos (Or.inr rfl)])
+      refine np ⟨x, y, h, by rw [← eqs lx, hs, if_pos (Or.inl rfl)], by rw [← eqs ly, hs, if_pos (Or.inr rfl)], fun m hm => ?_⟩
+      by_contra k; have := pos.2 hm; rw [hs, if_neg k] at this; omega
+    obtain ⟨L0, fair, act, N, w⟩ := (whole_answer (F := F) (s := s0 F s) ⟨m0, pos.2 h0⟩
+      (fun m h => by obtain ⟨n, h1, h2⟩ := (pos.1 h).2; exact ⟨n, pos.2 (live_pair (pos.1 h).1 h1 h2).2, h2⟩)
+      (fun u v hu hv => Relation.ReflTransGen.mono (fun a b h => ⟨pos.2 h.1, pos.2 h.2.1, h.2.2⟩) (join u v (pos.1 hu) (pos.1 hv)))).2
+      ⟨fun k => nc ⟨fun u v hu hv h => pos.1 (k.1 u v (pos.2 hu) (pos.2 hv) h), fun u v hu hv => by have := k.2 u v (pos.2 hu) (pos.2 hv); rwa [eqs hu, eqs hv] at this⟩, np'⟩
+    obtain ⟨e1, e2, e3⟩ := idle_same (F := F) (s := s) (match_lv (L0 := L0))
+    exact ⟨_, fair_lv fair, e1.2 act, e2.2 N, e3.2 w⟩
+end idle
 end BalancedStart
 #print axioms BalancedStart.no_law_stops
 #print axioms BalancedStart.never_stops
@@ -3357,3 +3614,5 @@ end BalancedStart
 #print axioms BalancedStart.the_answer
 #print axioms BalancedStart.pair_nothing
 #print axioms BalancedStart.whole_answer
+#print axioms BalancedStart.idle_same
+#print axioms BalancedStart.whole_answer_idle
