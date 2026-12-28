@@ -37,7 +37,7 @@ off, because the top ones can be raised past any number while the rest waits (`r
 12. `whole_answer_idle`: the same for any start whose acting part hangs together. Things that are silent to all the rest may be there in any number.
    A law may read how many there are, and still nothing changes (`idle_same`).
 13. Several acting pieces, silent to each other. `piece_ignored`: if two of them differ in size, a fair law can leave the smaller one alone for ever. Size
-   may be the number of meanings that are there, and then the law reads only which meanings are present. `alike_nothing`: if they are all alike, each
+   may be the number of meanings that are there, and then the law reads only which meanings are present. Its runs never end (`piece_goes_on`). `alike_nothing`: if they are all alike, each
    closed and equal, and shared turns can swap them, nothing is withheld.
    `Pairs.nothing`: if every piece is one x and one y, and shared turns can swap the pieces, nothing is withheld, though a law may read one piece while
    it acts in another. The proof is one long run and three mirrors of it (`Pairs.go_on`): each piece starts with x with y, then y with x, and two
@@ -4667,6 +4667,30 @@ theorem Pairs.nothing (fair : Fair F L) (NS : NoneShutOut F s L) (act : Acts F s
 omit H
 end manypairs3
 end BalancedStart
+
+/-! ## The law that leaves a small piece alone always has a next act -/
+namespace BalancedStart
+section always
+variable {M : Type*} [AddCommGroup M] [DecidableEq M] [Fintype M] {F : Frame M} {s : M → ℕ} {w : ℕ → ℕ} {N : ℕ}
+/-- **At every reached record it allows some pair that is not yet done,** if some acting piece of the start is large enough. -/
+theorem piece_goes_on (mono : Monotone w) {d : M} (hd : Live F s d) (big : N ≤ sz F w s d) {R : Finset (Item M)} (r : Reach F s (bigLaw F w N) R) :
+    ∃ m n p, Allows F (bigLaw F w N) R m n ∧ p ∈ und R m n := by
+  classical
+  -- the things that are in a large piece and have an other there; take a longest one
+  let Q := R.filter fun i => N ≤ sz F w (cnt R) (mean i) ∧ ∃ v ∈ R, F.B (mean i) (mean v) = 1
+  have ne : Q.Nonempty := by
+    obtain ⟨n, hn, b⟩ := hd.2
+    have st : ∀ {m}, 1 ≤ s m → Item.start m 0 ∈ R := fun h => S_sub r (mem_S.2 ⟨_, 0, by omega, rfl⟩)
+    exact ⟨Item.start d 0, Finset.mem_filter.2 ⟨st hd.1, le_trans big (sz_mono mono (s_le r) d), Item.start n 0, st hn, b⟩⟩
+  obtain ⟨z, hz, top⟩ := Finset.exists_max_image Q sizeOf ne
+  obtain ⟨zR, zN, v, vR, b⟩ := Finset.mem_filter.1 hz
+  refine ⟨mean z, mean v, (z, v), ⟨b, zN⟩, mem_und.2 ⟨⟨⟨zR, rfl⟩, vR, rfl⟩, fun h => ?_⟩⟩
+  have b' : F.B (mean z) (mean z + mean v) = 1 := by rw [F.add, F.self, zero_add]; exact b
+  have e : sz F w (cnt R) (mean (Item.made z v)) = sz F w (cnt R) (mean z) := (sz_conn (Relation.ReflTransGen.single ⟨cnt_pos zR, cnt_pos h, b'⟩)).symm
+  have := top _ (Finset.mem_filter.2 ⟨h, by rw [e]; exact zN, z, zR, by rw [F.symm]; exact b'⟩)
+  simp at this; omega
+end always
+end BalancedStart
 #print axioms BalancedStart.no_law_stops
 #print axioms BalancedStart.never_stops
 #print axioms BalancedStart.everything_is_made
@@ -4689,3 +4713,4 @@ end BalancedStart
 #print axioms BalancedStart.piece_ignored
 #print axioms BalancedStart.alike_nothing
 #print axioms BalancedStart.Pairs.nothing
+#print axioms BalancedStart.piece_goes_on
