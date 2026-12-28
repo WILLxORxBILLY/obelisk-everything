@@ -31,3 +31,17 @@ python3 -IB native/replay_futures.py /workspace/scratch/leancheck/objs \
 ~~~
 
 The native runner uses the [same dictionary and archived stand-in](../FIRST-SESSION.md) as the earlier replays. The native run exits 0, and all 14 individually reversed judgments fail at their changed index. Raw certify exits 2 because the stand-in lacks StandardComplexity. The verified copy omits only that unused import. Both certificate and dictionary bridge compile successfully with warnings as errors. This verifies the example within that workflow, without asserting general compiler correctness.
+
+## Partitions and named actions
+
+[Theorems and proof guide](PROFILES.md) · [depth replay](logs/depth.txt) · [same-test and crossing replay](logs/cross.txt)
+
+| Scope | Source and reports |
+|---|---|
+| Unsigned local geometry and two adjacent clusters | [Reach](Reach.lean) [2](logs/Reach.log) |
+| Exact partition trichotomy, two-turn bound and sharpness | [Depth](Depth.lean) [11](logs/Depth.log) |
+| Keeping the identical distinguishing test | [Single](Single.lean) [2](logs/Single.log) |
+| Separately renamed readings and actors, equality of answer rows | [Conjugacy](Conjugacy.lean) [12](logs/Conjugacy.log) |
+| Unsigned crossing, sign error, agreement of all continuations | [Cross](Cross.lean) [4](logs/Cross.log) |
+
+[Anonymous continuations](ANONYMOUS.md) · [independent script](Anonymous.py) · [run](logs/anonymous.txt). Run `python3 -IB Anonymous.py`. The arguments for general trees, word substitutions and the full word-group order are by hand with the finite checks indicated there. The earlier [compact native control](native/FUTURES.md) realizes the separating sign view. No experimental access to all future rows in a single run is presumed.

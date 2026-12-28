@@ -57,3 +57,7 @@ There are two distinct quantifiers. For every fixed prefix all originally distin
 Even one undisclosed actor with known step count, no intervening outputs and all actors available leaves only constant questions recoverable from the final class. Each state has an actor fixing it. Comparing that possibility with arrival from a neighbour forces the old question to agree across the step. Two steps connect every pair. [Undo.hidden](Undo.lean) proves this without needing the empty word among the possible prefixes.
 
 Thus requiring a prefix-blind decoder for all old distinctions would exclude the interchangeable model too whenever any nonconstant distinction is observable. There is no inference here that an actor must occur, that an observer is supplied, or that the signed reading is physically chosen.
+
+## What a stronger future test can recover
+
+[The complete classification](PROFILES.md) shows why every partition-based test misses the choice of products. Any fixed observation has exactly 1, 15 or 30 future classes, independent of the table. Depth two always suffices. Requiring a single renaming of individual actors across all actual answer rows recovers the product symmetry up to one global sign. [Forgetting actor names](ANONYMOUS.md) loses that conclusion even with cyclic return everywhere.
