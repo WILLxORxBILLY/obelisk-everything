@@ -1,0 +1,37 @@
+1. every law on counts, up to a size
+  start (0, 1, 1), up to 7 things: stop at one set 0, never act or the order decides 1370, go past the size 14069  as Lean says
+  start (0, 1, 2), up to 7 things: stop at one set 0, never act or the order decides 6113, go past the size 97227  as Lean says
+  start (0, 1, 3), up to 7 things: stop at one set 0, never act or the order decides 1012, go past the size 24021  as Lean says
+  start (0, 2, 2), up to 7 things: stop at one set 0, never act or the order decides 202, go past the size 3287  as Lean says
+  start (0, 2, 3), up to 8 things: stop at one set 0, never act or the order decides 4540, go past the size 77541  as Lean says
+  start (0, 3, 3), up to 9 things: stop at one set 0, never act or the order decides 226, go past the size 11839  as Lean says
+  start (1, 1, 1), up to 6 things: stop at one set 0, never act or the order decides 50, go past the size 1761  as Lean says
+  start (1, 2, 2), up to 8 things: stop at one set 0, never act or the order decides 11680, go past the size 454187  as Lean says
+  start (2, 2, 2), up to 9 things: stop at one set 0, never act or the order decides 58, go past the size 2453  as Lean says
+  start (1, 1, 2), up to 6 things: stop at one set 1, never act or the order decides 56, go past the size 2421  as Lean says
+  start (1, 1, 3), up to 7 things: stop at one set 1, never act or the order decides 224, go past the size 9327  as Lean says
+  start (1, 1, 4), up to 8 things: stop at one set 1, never act or the order decides 224, go past the size 12295  as Lean says
+2. the law 'only when what they make is strictly the most common'
+  start (1, 1, 2): every order stops at the same 6 things
+  start (1, 1, 5): every order stops at the same 9 things
+  start (1, 2, 3): every order stops at the same 10 things
+  start (2, 1, 3): every order stops at the same 10 things
+  start (1, 2, 4): every order stops at the same 11 things
+  start (2, 2, 3): every order stops at the same 15 things
+  start (1, 3, 4): every order stops at the same 14 things
+  start (1, 4, 5): every order stops at the same 18 things
+  start (3, 1, 4): every order stops at the same 14 things
+3. two laws that withhold one kind for ever and never stop (random runs, 45 acts, 20 runs each)
+  never begin with the strictly most common, and keep it so
+    start (1, 1, 2): goes on, and that meaning never comes first; 4 kinds are done
+    start (0, 1, 2): goes on, and that meaning never comes first; 4 kinds are done
+    start (0, 2, 3): goes on, and that meaning never comes first; 4 kinds are done
+    start (2, 1, 0): goes on, and that meaning never comes first; 4 kinds are done
+    start (1, 2, 3): goes on, and that meaning never comes first; 4 kinds are done
+  never begin with the strictly rarest, and keep it so
+    start (0, 2, 2): goes on, and that meaning never comes first; 4 kinds are done
+    start (2, 2, 0): goes on, and that meaning never comes first; 4 kinds are done
+    start (1, 2, 2): goes on, and that meaning never comes first; 4 kinds are done
+    start (0, 2, 3): goes on, and that meaning never comes first; 4 kinds are done
+    start (1, 2, 3): goes on, and that meaning never comes first; 4 kinds are done
+all as Lean says

@@ -1,0 +1,14 @@
+# Step 100. The sign between two things needs no reference. One x and one y, both charged. All 12 things at most two deep, and all 21 pairs of them that mean the same.
+# Signs are worked out twice: with x first in the normal form, and with y first.
+model Signs {
+  case [p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18, p19, p20]
+}
+read x_first = [0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1]
+read y_first = [0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1]
+read zero = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+off = other(x_first, y_first)
+# the sign between the two is the same by both
+prove force(zero, 0, off, 0)
+prove covers([x_first], y_first)
+# and it is no constant: some are opposite, some are not
+prove force(zero, 0, x_first, "free")

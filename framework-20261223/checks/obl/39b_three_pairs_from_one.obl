@@ -1,0 +1,54 @@
+# Step 102. One pair x, y; its two traces t = [x, y] and s = [y, x], which x and y read as x + y; W reads t and V reads s. Six items.
+# In this frame there are three pairs, each other inside and silent to the rest: x, y; W, j2; x3, V.
+model Three {
+  port [x, y, t, s, W, V]
+  compare = [[0, 1, 1, 1, 0, 0], [1, 0, 1, 1, 0, 0], [1, 1, 0, 0, 1, 0], [1, 1, 0, 0, 0, 1], [0, 0, 1, 0, 0, 0], [0, 0, 0, 1, 0, 0]]
+}
+xy = other(x, y)
+j2 = other(other(xy, t), V)
+x3 = other(other(xy, s), W)
+case six = [x, y, W, j2, x3, V]
+read zero = [0, 0, 0, 0, 0, 0]
+read c0 = compare(x, six)
+read w0 = [0, 1, 0, 0, 0, 0]
+d0 = other(c0, w0)
+prove force(zero, 0, d0, 0)
+read c1 = compare(y, six)
+read w1 = [1, 0, 0, 0, 0, 0]
+d1 = other(c1, w1)
+prove force(zero, 0, d1, 0)
+read c2 = compare(W, six)
+read w2 = [0, 0, 0, 1, 0, 0]
+d2 = other(c2, w2)
+prove force(zero, 0, d2, 0)
+read c3 = compare(j2, six)
+read w3 = [0, 0, 1, 0, 0, 0]
+d3 = other(c3, w3)
+prove force(zero, 0, d3, 0)
+read c4 = compare(x3, six)
+read w4 = [0, 0, 0, 0, 0, 1]
+d4 = other(c4, w4)
+prove force(zero, 0, d4, 0)
+read c5 = compare(V, six)
+read w5 = [0, 0, 0, 0, 1, 0]
+d5 = other(c5, w5)
+prove force(zero, 0, d5, 0)
+# x and y read t and s alike, and as their fusion
+case both = [t, s, xy]
+read of_x = compare(x, both)
+read of_y = compare(y, both)
+read one = [1, 1, 1]
+read none = [0, 0, 0]
+ex = other(of_x, one)
+ey = other(of_y, one)
+prove force(none, 0, ex, 0)
+prove force(none, 0, ey, 0)
+# W tells t from the other two, V tells s
+read bw = compare(W, both)
+read bv = compare(V, both)
+read only_t = [1, 0, 0]
+read only_s = [0, 1, 0]
+ew = other(bw, only_t)
+ev = other(bv, only_s)
+prove force(none, 0, ew, 0)
+prove force(none, 0, ev, 0)
