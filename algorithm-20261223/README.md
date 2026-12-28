@@ -9,6 +9,7 @@ Agent-written, 2026-12-25, for Billy. This folder is the walkthrough of the Obel
 | `ALGORITHM.md` | The main document, in four parts. Part 1 covers every dimension of the algorithm, and sections 1.13 to 1.18 hold the checks of Dec 24 to 25. Part 2 covers how it is invoked, Part 3 what it achieved, and Part 4 how to run it. It ends with what could not be checked, missed dimensions and contradictions. |
 | `SOURCES.md` | The file, line and date for every evidence id (`Q35`, `ov-fork-005`, …) used in `ALGORITHM.md`. |
 | `STUDY-INDEX.md` | One checked record per study folder that `ALGORITHM.md` did not cite before Dec 24: 464 folders. Each record has the claim, an exact quote with file and line, and any limits. Rows marked **Replayed (mine)** were rebuilt by me. |
+| `SEMANTICS.md` | The .obl words as my evaluator runs them, each marked against `DICTIONARY.md`, with the choices for Billy to rule on. |
 | `NEXT.md` | What to do next: decisions only Billy can make, files to recover, open questions and concrete work. |
 | `WORKED-EXAMPLE.md`, `TEMPLATE-internal.md`, `TEMPLATE.obl` | The protocol of Part 4, worked on one example and as blank templates. |
 | `checks/` | My own programs and their saved outputs (below). |
