@@ -1,4 +1,5 @@
 **Saved by the framework session, Dec 28. Notes before reading:**
+- **Corrected by the ninth run (`related/ELLIS-route.md`) and by `CHAIN.md` step 87:** in the bare register a route keeps only how often each edge was used, by twos, so the tetrahedron unrolls into a closed net of 32 places, not an endless one. The boxed sentence in section 4 needs "if uses are counted without end", and three directions are supplied, not forced. Every theorem here stands.
 - The report matches the sha256 the session gave (`360dcb92…`).
 - Words, as in `ELLIS-grounded.md` section 1: this page's *line* is an **edge** (a charge plane that places share); a *place* is a charged profile on three edges; *charged* is step 23's. The Lean and `.obl` files keep their own names.
 - Lean: `checks/EllisLoopHalves.lean` (the session's `Halves.lean`; renamed because `checks/EllisHalves.lean` is an earlier run's file) and `checks/EllisSlide.lean` (Mathlib v4.15.0), and `checks/EllisUnrolled.lean` (core, 37 s). All match the session's sha256 and compile (exit 0, no `sorry`, standard axioms only). `checks/ellis/computed/Empty.lean` is a program, not a proof, and was not rerun here.
