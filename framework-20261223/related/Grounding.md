@@ -441,6 +441,13 @@ Examples: as many of each meaning but the blank one; as many of each of the ten 
 - When two pairs have one sum, that sum is the one meaning on two lines.
 - Else, call a pair clear when its sum cannot be mistaken for a or for b, as far as the numbers of others tell. There is a clear pair unless the start is a star. [Lean: `leaf_end`, `star_of_same`] The proof counts odd and even: if no pair is clear, every pair has an end with one other only.
 
+**Several acting pieces, silent to each other.** Then a rule can leave a whole piece alone.
+- *If two pieces differ in size,* some rule never compares two others of the smaller one. It goes on in the larger one. The rule: "compare two others when their piece has N meanings or more". It names nothing, and it reads only which meanings are present. [Lean: `piece_ignored`]
+- *If the pieces are all alike,* each closed and equal, and shared turns can swap them, nothing is withheld. [Lean: `alike_nothing`]
+- *Not settled:* pieces of one size that are not alike, and several copies of one x and one y.
+
+So there are two ways to leave something out: refuse a kind inside a piece, or ignore a piece. The second needs no counting, and it works in a closed world. Along its runs something can always act, so a premise like D7's total selection does not exclude it. The premise "something acts in every world where two are other" does: in a world that is the smaller piece alone, this rule does nothing.
+
 **Why a balanced start leaves no room.** Suppose every run ends at the same things. The start is balanced and the rule names nothing, so the end is balanced too. But the last comparison used up its kind of pair. So the meaning it made is as common as the product of two others, and more, because it was there at the start. In a balanced end all three are as common. Both cannot be true. For withholding: turns carry any ordered pair of others to any other such pair. [Lean: `Round.spread`] So if one pair is withheld, so is its twin of every kind, and then nothing is left to do.
 
 **Second road.**
@@ -452,9 +459,9 @@ Examples: as many of each meaning but the blank one; as many of each of the ten 
 1. *Forced:* a rule that counts can withhold unless the start is already complete and even, or is the smallest one.
 2. *So with counts in view, "make every comparison" does not come out by itself,* from almost every start. It does from one x and one y.
 3. *It can happen with the least view too.* From one thing each of a path of four, a – b – c – d, take the rule "compare u with v when each is other to all but two of the meanings present". It names nothing, and it reads only which meanings are present. It does b with c and c with b, and stops at the same six things in every order. So it withholds a with b. [Lean, core: `PathLaw.lean`] No selection can always give an allowed pair there, so a premise like D7's total selection excludes this rule. [Lean: `no_total_selection`]
-4. *Limits.* The rule reads counts of meanings, not how a thing was built. Rules that count are outside the bare register (decision 4, step 97). The second premise is adopted. A start with several acting pieces that are silent to each other is not treated. `.obl` has no word that counts, so there is no `.obl` file.
+4. *Limits.* The rule reads counts of meanings, not how a thing was built. Rules that count are outside the bare register (decision 4, step 97). The second premise is adopted. For several acting pieces only the two cases above are settled. `.obl` has no word that counts, so there is no `.obl` file.
 
-**Outcome.** Force. Complete, for joined starts, on any number of pairs.
+**Outcome.** Force. Complete on any number of pairs when the acting part is joined. In part for several pieces.
 
 ---
 

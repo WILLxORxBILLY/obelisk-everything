@@ -114,7 +114,38 @@ def staged(job):
             d.add(q); c[m ^ x] += 1
         good += ok
     return good == runs, 0, f"{name}: {'triangle' if tri else 'two pairs, one sum'}, {len(T)} meanings raised; {good} of {runs} runs go on past {limit} acts and never begin with a raised one and end with another"
+def pieces():
+    """two pieces silent to each other, on three pairs: one pair (3 meanings) and two pairs (15 meanings), one thing of each. The law reads only which
+    meanings are present: compare two others when their piece has four meanings or more. The small piece must be left alone, and the runs must go on."""
+    size = 64; pr = [(m, x) for m in range(1, size) for x in range(1, size) if B(m, x, 3)]; small = [1, 2, 3]; large = [4 * m for m in range(1, 16)]
+    def piece(P, u):
+        seen = {u}; todo = [u]
+        while todo:
+            m = todo.pop()
+            for x in P:
+                if x not in seen and B(m, x, 3): seen.add(x); todo.append(x)
+        return seen
+    law = lambda P, u: len(piece(P, u)) >= 4
+    rng = random.Random(4); good = 0; named = 0
+    for _ in range(10):
+        c = {m: 1 for m in small + large}; done = {}; ok = True
+        for _ in range(200):
+            P = set(c); yes = {m for m in P if law(P, m)}
+            o = [(m, x) for m, x in pr if m in yes and x in P and len(done.get((m, x), ())) < c[m] * c[x]]
+            ok &= bool(o) and not any(m in small or x in small for m, x in o)
+            if not ok: break
+            m, x = rng.choice(o); d = done.setdefault((m, x), set())
+            while True:
+                q = (rng.randrange(c[m]), rng.randrange(c[x]))
+                if q not in d: break
+            d.add(q); c[m ^ x] = c.get(m ^ x, 0) + 1
+        good += ok
+    for _ in range(3000):
+        P = set(rng.sample(range(1, size), rng.randint(2, 14))); a = rng.randrange(1, size); t = lambda m: m ^ a if B(a, m, 3) else m; Q = {t(m) for m in P}
+        named += any(law(P, u) != law(Q, t(u)) for u in P)
+    return good == 10 and named == 0, 0, f"{good} of 10 runs go on past 200 acts and never touch the small piece; turns that change the law's answer: {named} of 3000"
 def do(job):
+    if job[0] == "q": return pieces()
     if job[0] == "s": return staged(job[1:])
     if job[0] == "p": return path_of_four()
     return balanced(job[1:]) if job[0] == "b" else uneven(job[1:])
@@ -130,12 +161,13 @@ if __name__ == "__main__":
     jobs.append(("p",)); octa = [m for m in range(1, 16) if m not in (3, 12, 15)]
     for name, pairs, start, runs, limit in [("a triangle with a tail", 2, [1, 2, 3, 5], 10, 200), ("fifteen but three that are silent to each other", 2, octa, 10, 200), ("a cycle of four", 2, [1, 2, 5, 6], 10, 200),
             ("three pairs, a triangle", 3, [1, 2, 3, 18, 33, 5], 5, 200), ("three pairs, no triangle, two pairs with one sum", 3, [1, 2, 5, 6, 17, 18], 5, 200)]: jobs.append(("s", name, pairs, start, runs, limit))
-    ok = True; n = 0
+    jobs.append(("q",)); ok = True; n = 0
     with Pool(4) as pool:
         for i, (good, laws, line) in enumerate(pool.imap(do, jobs, 1)):
             if i == 0: print("balanced starts, laws drawn at random")
             if i == 13: print("uneven starts, the law keepTop")
             if i == 19: print("one thing of each of a path of four, a law that reads only which meanings are present")
             if i == 20: print("one thing of each, the laws that raise a set of meanings first and keep it on top")
+            if i == 25: print("two pieces of different size, a law that reads only which meanings are present")
             ok &= good; n += laws; print("  " + line)
     print(f"{n} random laws; all as Lean says" if ok else "MISMATCH"); sys.exit(0 if ok else 1)

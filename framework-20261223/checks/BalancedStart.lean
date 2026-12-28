@@ -36,6 +36,10 @@ off, because the top ones can be raised past any number while the rest waits (`r
 11. `whole_answer`: 9 and 10 in one statement.
 12. `whole_answer_idle`: the same for any start whose acting part hangs together. Things that are silent to all the rest may be there in any number.
    A law may read how many there are, and still nothing changes (`idle_same`).
+13. Several acting pieces, silent to each other. `piece_ignored`: if two of them differ in size, a fair law can leave the smaller one alone for ever. Size
+   may be the number of meanings that are there, and then the law reads only which meanings are present. `alike_nothing`: if they are all alike, each
+   closed and equal, and shared turns can swap them, nothing is withheld.
+Not settled: pieces of one size that are not alike; several copies of one x and one y; copies of a piece that allows withholding.
 Throughout, `Reach`, `Makeable` and `NoneShutOut` are about the runs of the law itself: a record is reached when acts that the law allows lead to it. -/
 namespace BalancedStart
 set_option linter.unusedSectionVars false
@@ -3597,6 +3601,356 @@ theorem whole_answer_idle (some : ∃ m, Live F s m)
     exact ⟨_, fair_lv fair, e1.2 act, e2.2 N, e3.2 w⟩
 end idle
 end BalancedStart
+
+/-! # Several pieces that are silent to each other -/
+namespace BalancedStart
+set_option linter.unusedSectionVars false
+open Item
+section pieces
+variable {M : Type*} [AddCommGroup M] [DecidableEq M] [Fintype M] {F : Frame M} {s : M → ℕ} {w : ℕ → ℕ} {N : ℕ}
+/-- joined through pairs of others that are there -/
+def Conn (F : Frame M) (c : M → ℕ) : M → M → Prop := Relation.ReflTransGen fun a b => 1 ≤ c a ∧ 1 ≤ c b ∧ F.B a b = 1
+open Classical in
+/-- the size of the piece of u: with `w = id` the number of things in it, with `w = min 1` the number of meanings that are there -/
+noncomputable def sz (F : Frame M) (w : ℕ → ℕ) (c : M → ℕ) (u : M) : ℕ := (Finset.univ.filter fun m => Conn F c u m).sum fun m => w (c m)
+/-- the law: compare two others only in a piece of size N or more -/
+def bigLaw (F : Frame M) (w : ℕ → ℕ) (N : ℕ) : (M → ℕ) → M → M → Prop := fun c u _ => N ≤ sz F w c u
+theorem conn_symm {c : M → ℕ} {u v : M} (h : Conn F c u v) : Conn F c v u := by
+  induction h with
+  | refl => exact Relation.ReflTransGen.refl
+  | tail _ e ih => exact Relation.ReflTransGen.head ⟨e.2.1, e.1, by rw [F.symm]; exact e.2.2⟩ ih
+theorem conn_turn {c : M → ℕ} (a : M) {u v : M} (h : Conn F c u v) : Conn F (fun m => c (turn F a m)) (turn F a u) (turn F a v) := by
+  induction h with
+  | refl => exact Relation.ReflTransGen.refl
+  | tail _ e ih => exact ih.tail ⟨by simp only [turn_turn]; exact e.1, by simp only [turn_turn]; exact e.2.1, by rw [turn_B]; exact e.2.2⟩
+theorem conn_turn' {c : M → ℕ} (a : M) {u v : M} : Conn F (fun m => c (turn F a m)) (turn F a u) v ↔ Conn F c u (turn F a v) := by
+  constructor
+  · intro h; have := conn_turn a h; simpa only [turn_turn] using this
+  · intro h; have := conn_turn a h; rwa [turn_turn] at this
+open Classical in
+theorem fair_bigLaw : Fair F (bigLaw F w N) := by
+  intro a c u v h; unfold bigLaw at *
+  have : sz F w (fun m => c (turn F a m)) (turn F a u) = sz F w c u := by
+    unfold sz
+    refine Finset.sum_nbij' (turn F a) (turn F a) ?_ ?_ (fun m _ => turn_turn F a m) (fun m _ => turn_turn F a m) fun _ _ => rfl
+    · intro m hm; exact Finset.mem_filter.2 ⟨Finset.mem_univ _, (conn_turn' a).1 (Finset.mem_filter.1 hm).2⟩
+    · intro m hm; exact Finset.mem_filter.2 ⟨Finset.mem_univ _, (conn_turn' a).2 (by rw [turn_turn]; exact (Finset.mem_filter.1 hm).2)⟩
+  rw [this]; exact h
+open Classical in
+theorem sz_conn {c : M → ℕ} {u v : M} (h : Conn F c u v) : sz F w c u = sz F w c v := by
+  unfold sz; congr 1; ext m; rw [Finset.mem_filter, Finset.mem_filter]
+  exact and_congr_right fun _ => ⟨fun k => (conn_symm h).trans k, fun k => h.trans k⟩
+open Classical in
+theorem sz_mono (mono : Monotone w) {c c' : M → ℕ} (le : ∀ m, c m ≤ c' m) (u : M) : sz F w c u ≤ sz F w c' u := by
+  unfold sz; refine le_trans (Finset.sum_le_sum fun m _ => mono (le m)) (Finset.sum_le_sum_of_subset fun m hm => ?_)
+  refine Finset.mem_filter.2 ⟨Finset.mem_univ _, Relation.ReflTransGen.mono (fun a b h => ⟨le_trans h.1 (le a), le_trans h.2.1 (le b), h.2.2⟩) (Finset.mem_filter.1 hm).2⟩
+/-- an idle start thing is silent to everything that is there -/
+theorem idle_quiet {L : (M → ℕ) → M → M → Prop} {R : Finset (Item M)} (r : Reach F s L R) {m : M} (hm : 1 ≤ s m) (nl : ¬ Live F s m) : ∀ i ∈ R, F.B m (mean i) = 0 := by
+  induction r with
+  | start => intro i h; obtain ⟨n, j, h, rfl⟩ := mem_S.1 h; exact quiet_of (F := F) (s := s) (m := n) (by omega) m ⟨hm, nl⟩
+  | @act R m' n p _ a hp ih =>
+    intro i h; have q := mem_und.1 hp
+    rcases Finset.mem_insert.1 h with rfl | h
+    · show F.B m (mean p.1 + mean p.2) = 0; rw [F.add, ih _ q.1.1.1, ih _ q.1.2.1, add_zero]
+    · exact ih i h
+/-- there at the start, in a piece that is too small -/
+def Small (F : Frame M) (s : M → ℕ) (w : ℕ → ℕ) (N : ℕ) (m : M) : Prop := Live F s m ∧ sz F w s m < N
+theorem small_step {m n : M} (h : Small F s w N m) (k : 1 ≤ s n) (b : F.B m n = 1) : Small F s w N n :=
+  ⟨(live_pair h.1.1 k b).2, by rw [← sz_conn (Relation.ReflTransGen.single ⟨h.1.1, k, b⟩)]; exact h.2⟩
+/-- what is not a start thing of a small piece is silent to all small pieces -/
+def Off (F : Frame M) (s : M → ℕ) (w : ℕ → ℕ) (N : ℕ) (m : M) : Prop := ∀ e, Small F s w N e → F.B m e = 0
+theorem off_or {m : M} (h : 1 ≤ s m) : Small F s w N m ∨ Off F s w N m := by
+  by_cases k : ∃ e, Small F s w N e ∧ F.B m e = 1
+  · obtain ⟨e, he, b⟩ := k; exact Or.inl (small_step he h (by rw [F.symm]; exact b))
+  · push_neg at k; exact Or.inr fun e he => (bit _).resolve_right (k e he)
+open Classical in
+/-- nothing is ever made in a small piece, so the law always sees it as it was -/
+theorem small_still {R : Finset (Item M)} (r : Reach F s (bigLaw F w N) R) :
+    (∀ i ∈ R, (∃ m j, i = start m j ∧ Small F s w N m) ∨ Off F s w N (mean i)) ∧ ∀ e, Small F s w N e → sz F w (cnt R) e < N := by
+  have second : ∀ {R : Finset (Item M)}, Reach F s (bigLaw F w N) R → (∀ i ∈ R, (∃ m j, i = start m j ∧ Small F s w N m) ∨ Off F s w N (mean i)) →
+      ∀ e, Small F s w N e → sz F w (cnt R) e < N := by
+    intro R r h e he
+    have there : ∀ {m n}, Small F s w N m → 1 ≤ cnt R n → F.B m n = 1 → Small F s w N n := by
+      intro m n hm hn b; obtain ⟨i, hi, rfl⟩ := pick hn
+      rcases h i hi with ⟨n, j, rfl, k⟩ | k
+      · exact k
+      · have := k m hm; rw [F.symm, b] at this; exact absurd this (by decide)
+    have all : ∀ m, Conn F (cnt R) e m → Small F s w N m ∧ Conn F s e m := by
+      intro m c; induction c with
+      | refl => exact ⟨he, Relation.ReflTransGen.refl⟩
+      | @tail a b _ k ih => have := there ih.1 k.2.1 k.2.2; exact ⟨this, ih.2.tail ⟨ih.1.1.1, this.1.1, k.2.2⟩⟩
+    have same : ∀ m, Small F s w N m → cnt R m = s m := by
+      intro m hm; apply le_antisymm _ (s_le r m); rw [← cnt_S (s := s) m]
+      refine Finset.card_le_card fun i hi => ?_
+      obtain ⟨hi, em⟩ := Finset.mem_filter.1 hi
+      refine Finset.mem_filter.2 ⟨?_, em⟩
+      rcases h i hi with ⟨n, j, rfl, _⟩ | k
+      · exact mem_S.2 ⟨n, j, (closed r).1 n j hi, rfl⟩
+      · obtain ⟨n, hn, b⟩ := hm.1.2
+        have := k n (small_step hm hn b); rw [em, b] at this; exact absurd this (by decide)
+    refine lt_of_le_of_lt ?_ he.2
+    unfold sz
+    rw [Finset.sum_congr rfl fun m hm => by rw [same m (all m (Finset.mem_filter.1 hm).2).1]]
+    exact Finset.sum_le_sum_of_subset fun m hm => Finset.mem_filter.2 ⟨Finset.mem_univ _, (all m (Finset.mem_filter.1 hm).2).2⟩
+  suffices h : ∀ i ∈ R, (∃ m j, i = start m j ∧ Small F s w N m) ∨ Off F s w N (mean i) from ⟨h, second r h⟩
+  induction r with
+  | start =>
+    intro i h; obtain ⟨m, j, h, rfl⟩ := mem_S.1 h
+    exact (off_or (w := w) (N := N) (F := F) (s := s) (m := m) (by omega)).imp (fun k => ⟨m, j, rfl, k⟩) id
+  | @act R m n p r a hp ih =>
+    have q := mem_und.1 hp
+    have o1 : Off F s w N m := by
+      rcases ih _ q.1.1.1 with ⟨m', j, e, k⟩ | k
+      · have : mean p.1 = m' := by rw [e]; rfl
+        rw [q.1.1.2] at this; subst this
+        have := second r ih _ k; have a2 : N ≤ sz F w (cnt R) m := a.2; omega
+      · rwa [q.1.1.2] at k
+    have o2 : Off F s w N n := by
+      rcases ih _ q.1.2.1 with ⟨n', j, e, k⟩ | k
+      · have : mean p.2 = n' := by rw [e]; rfl
+        rw [q.1.2.2] at this; subst this
+        have := o1 _ k; rw [a.1] at this; exact absurd this (by decide)
+      · rwa [q.1.2.2] at k
+    intro i h; rcases Finset.mem_insert.1 h with rfl | h
+    · right; intro e he; show F.B (mean p.1 + mean p.2) e = 0; rw [q.1.1.2, q.1.2.2, F.add', o1 e he, o2 e he, add_zero]
+    · exact ih i h
+/-- everything else is always in a piece that is large enough -/
+theorem big_piece (mono : Monotone w) (top : ∀ m, Live F s m → ¬ Small F s w N m → N ≤ sz F w s m) {R : Finset (Item M)} (r : Reach F s (bigLaw F w N) R) :
+    ∀ i ∈ R, (∀ m j, i = start m j → Live F s m ∧ ¬ Small F s w N m) → (∀ u v, i = made u v → Off F s w N (mean i)) → N ≤ sz F w (cnt R) (mean i) := by
+  intro i; induction i with
+  | start m j => intro _ h _; have := h m j rfl; exact le_trans (top m this.1 this.2) (sz_mono mono (s_le r) m)
+  | made u v ihu _ =>
+    intro hi _ h2
+    obtain ⟨hu, hv, b⟩ := (closed r).2 u v hi
+    have b' : F.B (mean u) (mean u + mean v) = 1 := by rw [F.add, F.self, zero_add]; exact b
+    have e : sz F w (cnt R) (mean (made u v)) = sz F w (cnt R) (mean u) :=
+      (sz_conn (Relation.ReflTransGen.single ⟨cnt_pos hu, cnt_pos hi, b'⟩)).symm
+    rw [e]
+    refine ihu hu (fun m j e => ?_) fun a c e => ?_
+    · subst e
+      have hm : 1 ≤ s m := by have := (closed r).1 m j hu; omega
+      have small : ¬ Small F s w N m := fun k => by have := h2 _ _ rfl m k; rw [F.symm] at this; exact absurd (this.symm.trans b') (by decide)
+      have lv : Live F s m := by
+        rcases (small_still r).1 v hv with ⟨n, j', rfl, k⟩ | _
+        · exact (live_pair hm k.1.1 b).1
+        · by_contra nl
+          exact absurd (((idle_quiet r hm nl) v hv).symm.trans b) (by decide)
+      exact ⟨lv, small⟩
+    · rcases (small_still r).1 u hu with ⟨m, j, e', _⟩ | k
+      · rw [e] at e'; cases e'
+      · exact k
+/-- **A whole piece can be left alone.** If two acting pieces of the start differ in size, some fair law acts, shuts nothing out by order, and never
+compares two others of the smaller piece. Size may be the number of things, or the number of meanings that are there: then the law reads only which
+meanings are present. -/
+theorem piece_ignored (mono : Monotone w) {d e : M} (hd : Live F s d) (he : Live F s e) (lt : sz F w s e < sz F w s d) :
+    Fair F (bigLaw F w (sz F w s d)) ∧ Acts F s (bigLaw F w (sz F w s d)) ∧ NoneShutOut F s (bigLaw F w (sz F w s d)) ∧ Withholds F s (bigLaw F w (sz F w s d)) := by
+  have hs : Small F s w (sz F w s d) e := ⟨he, lt⟩
+  have st : ∀ {m}, 1 ≤ s m → Makeable F s (bigLaw F w (sz F w s d)) (start m 0) := fun h => ⟨_, Reach.start, mem_S.2 ⟨_, 0, by omega, rfl⟩⟩
+  refine ⟨fair_bigLaw, ?_, demand_of fun R r u v hu hv b mk => ⟨R, Later.refl, ?_⟩, ?_⟩
+  · obtain ⟨n, hn, b⟩ := hd.2; exact acts_of (act_at_start hd.1 hn b (le_refl (sz F w s d)))
+  · -- [u, v] was made in some run, so u is not in a small piece
+    obtain ⟨Q, q, hc⟩ := mk
+    have off : Off F s w (sz F w s d) (mean (made u v)) := by
+      rcases (small_still q).1 _ hc with ⟨m, j, e, _⟩ | k
+      · cases e
+      · exact k
+    have b' : F.B (mean u + mean v) (mean u) = 1 := by rw [F.add', F.self, zero_add, F.symm]; exact b
+    refine big_piece mono (fun m _ h => ?_) r u hu (fun m j e => ?_) fun a c e => ?_
+    · by_contra k; exact h ⟨‹_›, by omega⟩
+    · subst e
+      have hm : 1 ≤ s m := by have := (closed r).1 m j hu; omega
+      have small : ¬ Small F s w (sz F w s d) m := fun k => absurd ((off m k).symm.trans b') (by decide)
+      refine ⟨?_, small⟩
+      by_contra nl
+      have qt := (idle_quiet r hm nl) v hv
+      exact absurd (qt.symm.trans b) (by decide)
+    · rcases (small_still r).1 u hu with ⟨m, j, e', _⟩ | k
+      · rw [e] at e'; cases e'
+      · exact k
+  · obtain ⟨n, hn, b⟩ := he.2
+    refine ⟨start e 0, start n 0, st he.1, st hn, b, fun ⟨R, r, h⟩ => ?_⟩
+    rcases (small_still r).1 _ h with ⟨m, j, e', _⟩ | k
+    · cases e'
+    · have := k e hs; have b' : F.B (e + n) e = 1 := by rw [F.add', F.self, zero_add, F.symm]; exact b
+      exact absurd (this.symm.trans b') (by decide)
+end pieces
+end BalancedStart
+
+/-! ## Pieces that are all alike, each closed and equal -/
+namespace BalancedStart
+set_option linter.unusedSectionVars false
+open Item
+section copies
+variable {M : Type*} [AddCommGroup M] [DecidableEq M] [Fintype M] {F : Frame M} {s : M → ℕ} {L : (M → ℕ) → M → M → Prop}
+/-- several turns, one after another, and back -/
+def go (F : Frame M) (l : List M) (m : M) : M := l.foldr (turn F) m
+def og (F : Frame M) : List M → M → M | [], m => m | a :: l, m => og F l (turn F a m)
+theorem og_go : ∀ (l : List M) (m : M), og F l (go F l m) = m
+  | [], _ => rfl
+  | a :: l, m => by show og F l (turn F a (turn F a (go F l m))) = m; rw [turn_turn, og_go l]
+theorem go_og : ∀ (l : List M) (m : M), go F l (og F l m) = m
+  | [], _ => rfl
+  | a :: l, m => by show turn F a (go F l (og F l (turn F a m))) = m; rw [go_og l, turn_turn]
+theorem go_add : ∀ (l : List M) (m n : M), go F l (m + n) = go F l m + go F l n
+  | [], _, _ => rfl
+  | a :: l, m, n => by show turn F a (go F l (m + n)) = _; rw [go_add l, turn_add]; rfl
+theorem go_B : ∀ (l : List M) (m n : M), F.B (go F l m) (go F l n) = F.B m n
+  | [], _, _ => rfl
+  | a :: l, m, n => by show F.B (turn F a (go F l m)) (turn F a (go F l n)) = _; rw [turn_B, go_B l]
+theorem fair_go (fair : Fair F L) : ∀ (l : List M) {c : M → ℕ} {u v : M}, L c u v → L (fun m => c (og F l m)) (go F l u) (go F l v)
+  | [], _, _, _, h => h
+  | a :: l, _, _, _, h => fair a _ _ _ (fair_go fair l h)
+def rn (F : Frame M) (l : List M) : Item M → Item M | start m i => start (go F l m) i | made u v => made (rn F l u) (rn F l v)
+def nr (F : Frame M) (l : List M) : Item M → Item M | start m i => start (og F l m) i | made u v => made (nr F l u) (nr F l v)
+theorem nr_rn (l : List M) : ∀ i : Item M, nr F l (rn F l i) = i
+  | start m i => by simp only [rn, nr, og_go]
+  | made u v => by simp only [rn, nr, nr_rn l u, nr_rn l v]
+theorem rn_nr (l : List M) : ∀ i : Item M, rn F l (nr F l i) = i
+  | start m i => by simp only [rn, nr, go_og]
+  | made u v => by simp only [rn, nr, rn_nr l u, rn_nr l v]
+theorem rn_inj (l : List M) : Function.Injective (rn F l) := fun u v h => by rw [← nr_rn (F := F) l u, h, nr_rn]
+theorem mean_rn (l : List M) : ∀ i : Item M, mean (rn F l i) = go F l (mean i)
+  | start _ _ => rfl
+  | made u v => by show mean (rn F l u) + mean (rn F l v) = go F l (mean u + mean v); rw [mean_rn l u, mean_rn l v, go_add]
+theorem mem_rn {l : List M} {R : Finset (Item M)} {i : Item M} : i ∈ R.image (rn F l) ↔ nr F l i ∈ R := by
+  constructor
+  · intro h; obtain ⟨j, hj, rfl⟩ := Finset.mem_image.1 h; rwa [nr_rn]
+  · intro h; exact Finset.mem_image.2 ⟨_, h, rn_nr l i⟩
+theorem cnt_rn (l : List M) (R : Finset (Item M)) : cnt (R.image (rn F l)) = fun m => cnt R (og F l m) := by
+  funext m; unfold cnt; rw [← Finset.card_image_of_injective (R.filter fun i => mean i = og F l m) (rn_inj (F := F) l)]; congr 1; ext i
+  simp only [Finset.mem_filter, Finset.mem_image]; constructor
+  · rintro ⟨⟨j, hj, rfl⟩, e⟩; refine ⟨j, ⟨hj, ?_⟩, rfl⟩; rw [mean_rn] at e; rw [← e, og_go]
+  · rintro ⟨j, ⟨hj, e⟩, rfl⟩; exact ⟨⟨j, hj, rfl⟩, by rw [mean_rn, e, go_og]⟩
+theorem allows_rn (fair : Fair F L) (l : List M) {R : Finset (Item M)} {m n : M} (h : Allows F L R m n) :
+    Allows F L (R.image (rn F l)) (go F l m) (go F l n) := ⟨by rw [go_B]; exact h.1, by rw [cnt_rn]; exact fair_go fair l h.2⟩
+theorem und_rn (l : List M) {R : Finset (Item M)} {m n : M} {p : Item M × Item M} (h : p ∈ und R m n) :
+    (rn F l p.1, rn F l p.2) ∈ und (R.image (rn F l)) (go F l m) (go F l n) := by
+  have q := mem_und.1 h
+  refine mem_und.2 ⟨⟨⟨Finset.mem_image_of_mem _ q.1.1.1, by rw [mean_rn, q.1.1.2]⟩, Finset.mem_image_of_mem _ q.1.2.1, by rw [mean_rn, q.1.2.2]⟩, fun k => q.2 ?_⟩
+  obtain ⟨j, hj, e⟩ := Finset.mem_image.1 k
+  have : j = made p.1 p.2 := rn_inj l (e.trans rfl)
+  exact this ▸ hj
+theorem reach_rn (fair : Fair F L) (l : List M) (keep : ∀ m, s (go F l m) = s m) {R : Finset (Item M)} (h : Reach F s L R) : Reach F s L (R.image (rn F l)) := by
+  induction h with
+  | start =>
+    have : (S s).image (rn F l) = S s := by
+      ext i; rw [Finset.mem_image]; constructor
+      · rintro ⟨j, hj, rfl⟩; obtain ⟨m, k, h, rfl⟩ := mem_S.1 hj; exact mem_S.2 ⟨_, k, by rw [keep]; exact h, rfl⟩
+      · intro h; obtain ⟨m, k, h', rfl⟩ := mem_S.1 h
+        exact ⟨start (og F l m) k, mem_S.2 ⟨_, k, by rw [← keep, go_og]; exact h', rfl⟩, by simp only [rn, go_og]⟩
+    rw [this]; exact Reach.start
+  | @act R m n p _ al hp ih => rw [Finset.image_insert]; exact Reach.act (p := (rn F l p.1, rn F l p.2)) ih (allows_rn fair l al) (und_rn l hp)
+theorem makeable_rn (fair : Fair F L) (l : List M) (keep : ∀ m, s (go F l m) = s m) {c : Item M} (h : Makeable F s L c) : Makeable F s L (rn F l c) := by
+  obtain ⟨R, r, hc⟩ := h; exact ⟨_, reach_rn fair l keep r, Finset.mem_image_of_mem _ hc⟩
+variable (F s) in
+/-- `shut`: the sum of two live others is live. `carry`: some shared turns keep the start and take any live ordered other pair to any other one. One closed
+and equal piece is of this kind, and so are several, when shared turns can swap them. -/
+structure Alike : Prop where
+  shut : ∀ u v, Live F s u → Live F s v → F.B u v = 1 → Live F s (u + v)
+  carry : ∀ m n m' n', Live F s m → Live F s n → Live F s m' → Live F s n' → F.B m n = 1 → F.B m' n' = 1 →
+    ∃ l, (∀ x, s (go F l x) = s x) ∧ go F l m = m' ∧ go F l n = n'
+theorem Alike.there (al : Alike F s) {R : Finset (Item M)} (r : Reach F s L R) : ∀ i ∈ R, 1 ≤ s (mean i) := by
+  induction r with
+  | start => intro i h; obtain ⟨m, j, h, rfl⟩ := mem_S.1 h; show 1 ≤ s m; omega
+  | @act R m n p _ a hp ih =>
+    intro i h; rcases Finset.mem_insert.1 h with rfl | h
+    · have q := mem_und.1 hp
+      have b : F.B (mean p.1) (mean p.2) = 1 := by rw [q.1.1.2, q.1.2.2]; exact a.1
+      have l := live_pair (ih _ q.1.1.1) (ih _ q.1.2.1) b
+      exact (al.shut _ _ l.1 l.2 b).1
+    · exact ih i h
+theorem Alike.live_of_und (al : Alike F s) {R : Finset (Item M)} (r : Reach F s L R) {m n : M} {p : Item M × Item M} (h : F.B m n = 1) (hp : p ∈ und R m n) :
+    Live F s m ∧ Live F s n := by
+  have q := mem_und.1 hp
+  have a := al.there r _ q.1.1.1; have b := al.there r _ q.1.2.1; rw [q.1.1.2] at a; rw [q.1.2.2] at b
+  exact live_pair a b h
+/-- no fair law that shuts nothing out stops, once it acts -/
+theorem Alike.goes_on (al : Alike F s) (fair : Fair F L) (NS : NoneShutOut F s L) (act : Acts F s L) : ∀ E, Reach F s L E → ¬ Stuck F L E := by
+  intro E e st
+  have all : ∀ T, Reach F s L T → T ⊆ E := fun T t c hc => holds_all NS e st ⟨T, t, hc⟩
+  have ne : E ≠ S s := by
+    obtain ⟨R0, r0, k⟩ := act; intro h; exact k (Finset.Subset.antisymm (h ▸ all R0 r0) (S_sub r0))
+  -- the end is kept by every renaming that keeps the start
+  have bal : ∀ l, (∀ x, s (go F l x) = s x) → ∀ m, cnt E (go F l m) = cnt E m := by
+    intro l keep m
+    have im : E.image (rn F l) = E := Finset.eq_of_subset_of_card_le (all _ (reach_rn fair l keep e)) (by rw [Finset.card_image_of_injective _ (rn_inj l)])
+    have c := congrFun (cnt_rn (F := F) l E) (go F l m); rw [im, og_go] at c; exact c
+  have split : ∃ R m n p, Reach F s L R ∧ Allows F L R m n ∧ p ∈ und R m n ∧ E = insert (made p.1 p.2) R := by
+    cases e with
+    | start => exact absurd rfl ne
+    | @act R m n p r a hp => exact ⟨R, m, n, p, r, a, hp, rfl⟩
+  obtain ⟨R, m, n, p, r, a, hp, eE⟩ := split
+  have q := mem_und.1 hp
+  obtain ⟨lm, ln⟩ := al.live_of_und r a.1 hp
+  have lk := al.shut _ _ lm ln a.1
+  have nm : F.B n m = 1 := by rw [F.symm]; exact a.1
+  have km : F.B (m + n) m = 1 := by rw [F.add', F.self, nm, zero_add]
+  have eq1 : cnt E n = cnt E m := by obtain ⟨l, k, h, _⟩ := al.carry m n n m lm ln ln lm a.1 nm; rw [← h]; exact bal l k m
+  have eq2 : cnt E (m + n) = cnt E m := by obtain ⟨l, k, h, _⟩ := al.carry m n (m + n) m lm ln lk lm a.1 km; rw [← h]; exact bal l k m
+  have pm : mean (made p.1 p.2) = m + n := by show mean p.1 + mean p.2 = _; rw [q.1.1.2, q.1.2.2]
+  have full : ∀ p ∈ BalancedStart.all E m n, made p.1 p.2 ∈ E ∧ mean p.1 + mean p.2 = m + n := by
+    rintro ⟨u, v⟩ h; obtain ⟨⟨hu, eu⟩, hv, ev⟩ := mem_all.1 h
+    refine ⟨?_, by rw [eu, ev]⟩
+    have old : ∀ x, x ∈ E → mean x ≠ m + n → x ∈ R := by
+      intro x hx ne; rw [eE] at hx; rcases Finset.mem_insert.1 hx with rfl | hx
+      · exact absurd pm ne
+      · exact hx
+    have uR := old u hu (by rw [eu]; exact (sum_ne a.1).1.symm); have vR := old v hv (by rw [ev]; exact (sum_ne a.1).2.symm)
+    by_cases h : made u v ∈ R
+    · rw [eE]; exact Finset.mem_insert_of_mem h
+    · exact all _ (Reach.act (p := (u, v)) r a (mem_und.2 ⟨⟨⟨uR, eu⟩, vR, ev⟩, h⟩)) (Finset.mem_insert_self _ _)
+  have big := enough e _ full
+  rw [card_all, eq1, eq2] at big
+  have pos : 1 ≤ cnt E m := by have := cnt_pos (R := E) (i := p.1) (by rw [eE]; exact Finset.mem_insert_of_mem q.1.1.1); rwa [q.1.1.2] at this
+  have := Nat.le_mul_of_pos_left (cnt E m) pos; have := lk.1
+  omega
+/-- **Pieces that are all alike, each closed and equal: nothing is withheld,** though a law may read one piece while it acts in another. -/
+theorem alike_nothing (al : Alike F s) (fair : Fair F L) (NS : NoneShutOut F s L) (act : Acts F s L) : ¬ Withholds F s L := by
+  classical
+  rintro ⟨u, v, hu, hv, o, no⟩
+  have there : ∀ {c}, Makeable F s L c → 1 ≤ s (mean c) := fun ⟨R, r, h⟩ => al.there r _ h
+  obtain ⟨lu, lv⟩ := live_pair (there hu) (there hv) o
+  have twin : ∀ m n, (Live F s m ∧ Live F s n ∧ F.B m n = 1) → ∃ u v, Makeable F s L u ∧ Makeable F s L v ∧ mean u = m ∧ mean v = n ∧ ¬ Makeable F s L (made u v) := by
+    rintro m n ⟨lm, ln, h⟩
+    obtain ⟨l, keep, e1, e2⟩ := al.carry _ _ m n lu lv lm ln o h
+    refine ⟨rn F l u, rn F l v, makeable_rn fair l keep hu, makeable_rn fair l keep hv, by rw [mean_rn, e1], by rw [mean_rn, e2], fun k => no ?_⟩
+    have keep' : ∀ x, s (go F l.reverse x) = s x := by
+      intro x; have : go F l.reverse x = og F l x := by
+        have g : ∀ (l : List M) x, og F l x = go F l.reverse x := by
+          intro l; induction l with
+          | nil => intro x; rfl
+          | cons a l ih => intro x; show og F l (turn F a x) = _; rw [ih]; unfold go; rw [List.reverse_cons, List.foldr_append]; rfl
+        exact (g l x).symm
+      rw [this, ← keep (og F l x), go_og]
+    have := makeable_rn fair l.reverse keep' k
+    have back : ∀ i : Item M, rn F l.reverse (rn F l i) = i := by
+      have g : ∀ (l : List M) x, go F l.reverse x = og F l x := by
+        intro l; induction l with
+        | nil => intro x; rfl
+        | cons a l ih => intro x; show go F (a :: l).reverse x = og F l (turn F a x); rw [← ih]; unfold go; rw [List.reverse_cons, List.foldr_append]; rfl
+      intro i; induction i with
+      | start m j => simp only [rn, g, og_go]
+      | made a b ia ib => simp only [rn, ia, ib]
+    have e : rn F l.reverse (made (rn F l u) (rn F l v)) = made u v := by simp only [rn, back]
+    rwa [e] at this
+  haveI : Nonempty (Item M) := ⟨u⟩
+  choose! U V hU hV eU eV hno using twin
+  let l : List (M × M) := ((Finset.univ : Finset (M × M)).filter fun p => Live F s p.1 ∧ Live F s p.2 ∧ F.B p.1 p.2 = 1).toList
+  have inl : ∀ m n, (Live F s m ∧ Live F s n ∧ F.B m n = 1) → (m, n) ∈ l := fun m n h => Finset.mem_toList.2 (Finset.mem_filter.2 ⟨Finset.mem_univ _, h⟩)
+  have isl : ∀ p ∈ l, Live F s p.1 ∧ Live F s p.2 ∧ F.B p.1 p.2 = 1 := fun p h => (Finset.mem_filter.1 (Finset.mem_toList.1 h)).2
+  obtain ⟨R, r, all⟩ := gather NS (l.map (fun p => U p.1 p.2) ++ l.map fun p => V p.1 p.2) (by
+    intro c hc; rcases List.mem_append.1 hc with h | h
+    · obtain ⟨p, hp, rfl⟩ := List.mem_map.1 h; exact hU _ _ (isl p hp)
+    · obtain ⟨p, hp, rfl⟩ := List.mem_map.1 h; exact hV _ _ (isl p hp))
+  refine al.goes_on fair NS act R r fun m n a => ?_
+  rw [Finset.eq_empty_iff_forall_not_mem]; intro p hp
+  obtain ⟨lm, ln⟩ := al.live_of_und r a.1 hp
+  have g : Live F s m ∧ Live F s n ∧ F.B m n = 1 := ⟨lm, ln, a.1⟩
+  have uR := all (U m n) (List.mem_append.2 (Or.inl (List.mem_map.2 ⟨(m, n), inl m n g, rfl⟩)))
+  have vR := all (V m n) (List.mem_append.2 (Or.inr (List.mem_map.2 ⟨(m, n), inl m n g, rfl⟩)))
+  exact hno m n g ⟨_, Reach.act (p := (U m n, V m n)) r a (mem_und.2 ⟨⟨⟨uR, eU m n g⟩, vR, eV m n g⟩, fun h => hno m n g ⟨R, r, h⟩⟩), Finset.mem_insert_self _ _⟩
+end copies
+end BalancedStart
 #print axioms BalancedStart.no_law_stops
 #print axioms BalancedStart.never_stops
 #print axioms BalancedStart.everything_is_made
@@ -3616,3 +3970,5 @@ end BalancedStart
 #print axioms BalancedStart.whole_answer
 #print axioms BalancedStart.idle_same
 #print axioms BalancedStart.whole_answer_idle
+#print axioms BalancedStart.piece_ignored
+#print axioms BalancedStart.alike_nothing
