@@ -2382,7 +2382,25 @@ distinct values and no common factor, and one list of each mirror pair is taken.
   - 23: 66 short lists tested, 3 undecided;
   - 24: 73 tested, 9 undecided;
   - 26: 55 tested, 4 undecided.
+- 27: 154 tested, 22 undecided.
 - Output: `b16_p7_filtered_K56.out` and `.json`, written after each length.
+
+**20d. Length 32 is the p = 7 analogue of p = 5's length 16 (proved structure, proof of
+forcing still open).**
+- 32 = 2^5, as 16 = 2^4. The parity congruence of 2a, 7·E_b = 32·E_a modulo 128, leaves only
+  E_b = 32 or -32 for a list of 32 entries. So in every collision of length 32, all of B has one
+  parity:
+  - all odd when E_a leaves remainder 1 on division by 4;
+  - all even when it leaves remainder 3.
+- After a shift by 7, which flips every parity, B is all even, and A has 1, 3 or 5 even entries.
+  A cannot have all 7 even, because that is not lowest form.
+- At p = 5 the same pattern (all of B even, A mixed) was the last one standing at length 16, and
+  the exact 2-adic test at level 7 then excluded it (2b).
+- At p = 7 that test at level 7 with all six equations has about 10^9 states, beyond this
+  machine's memory at once.
+- With B even, B = 2·B' and the equations become 7·S_j(B') = 2^(5-j)·S_j(A) (j up to 5) and
+  14·S_6(B') = S_6(A). The short list's side needs less 2-adic precision in this form. A test
+  built on it is the next step for 32.
 
 ## 6. What is still open after this pass
 
