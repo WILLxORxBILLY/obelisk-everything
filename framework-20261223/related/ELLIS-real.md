@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 28. Notes before reading:**
-- The report matches the sha256 of its latest version as the Ellis session gave it (`6f462d29…`). Built here from the first version (`f0289c66…`) by `checks/ellis/computed/fix_real.pl` (each read first; text substitutions only); the result matches.
+- The report matches the sha256 of its latest version as the Ellis session gave it (`f8d2cfd3…`), after `checks/ellis/computed/fix_real_2.pl` (read first) was run here on `6f462d29…`; the result matches. Built here from the first version (`f0289c66…`) by `checks/ellis/computed/fix_real.pl` (each read first; text substitutions only); the result matches.
 - Lean: `checks/EllisReal.lean` (Mathlib). All match the session's sha256 and compile here (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/twentyeighth/` holds `X1_two_sources.obl` and the generator(s). Each generator (read before running, text only) rewrites its file byte for byte. `obelisk-lang run` decides every judgment, and a planted false judgment in each file was rejected as unsatisfied (not as a parse error; the output was read). It ran on the stand-in core.
 - Limits found by the framework session, taken into the report: The 7.66 bound is Renou and others'; it applies because a separate i per source is the real simulation without the shared rebit; own_i_fails covers one strategy only. Whether any of it enters the chain is Billy's decision.
@@ -60,7 +60,7 @@ This is the mirror of `READER.md` again. Each start can say "plus i". No two sep
 
 **What is lost.** Half of the time all three products are turned round. Let the middle read J₁ J₂ as well. Then it sees when this happens, but it has only four words to answer with, and these put right two letters of the three. [Lean: `two_of_three`] The best score in this way is 4 + 2√2 = 6.83. [Lean, all directions: `own_i_fails`]
 
-*Is there a better way?* Perhaps. But none gets above 7.66. Without a common i, the words of separate starts are real matrices, put side by side in the usual way, and the bound of Renou and others covers all of those. [Mine: that the bound applies. The bound is theirs, and I did not recompute it]
+*Is there a better way?* Perhaps. But none gets above 7.66. An i of its own for each source is the usual way to imitate complex numbers with real ones, but without the one part that all sides must share. Renou and others show just this: separate sources cannot share that part. So their bound covers this version. I did not recompute the bound.
 
 ## 4. With one i
 

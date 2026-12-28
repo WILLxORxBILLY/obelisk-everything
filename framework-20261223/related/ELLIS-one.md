@@ -1,12 +1,12 @@
 **Saved by the framework session, Dec 28. Notes before reading:**
-- The report matches the sha256 of its latest version as the Ellis session gave it (`bbac84fd…`).
+- The report matches the sha256 of its latest version as the Ellis session gave it (`6d7d8e78…`), after `checks/ellis/computed/fix_one.pl` (read first) was run here on `bbac84fd…`; the result matches.
 - Lean: `checks/EllisOne.lean` (Mathlib). All match the session's sha256 and compile here (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/twentyninth/` holds `Y1_one_i.obl` and the generator(s). Each generator (read before running, text only) rewrites its file byte for byte. `obelisk-lang run` decides every judgment, and a planted false judgment in each file was rejected as unsatisfied (not as a parse error; the output was read). It ran on the stand-in core.
 - Limits found by the framework session, taken into the report: Each link reading is an outside reading of J_k J_(k+1), so the agreement costs one per link; in the bare register nothing slips, since firing adds and replaces nothing (step 83); slipping belongs to a formulation that replaces. Whether any of it enters the chain is Billy's decision.
 
 # Is the one i the one direction of time?
 
-Agent-written, Dec 28, 2026. Twenty-ninth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed.
+Agent-written, Dec 28, 2026. Twenty-ninth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. Corrected the same day after the framework session's review: sections 4, 6 and 7. The answer in section 7 is that session's.
 
 The question left by `REAL.md`: an experiment asks for one i that all laboratories share. The register has one thing that is the same for all and has a direction: its record grows. Is that where the one i comes from? Then it is not supplied.
 
@@ -60,7 +60,7 @@ So `REAL.md` gave the wrong choice, "one item, the same one for every laboratory
 
 | | What is supplied | Step 92, "no i from outside" |
 |---|---|---|
-| **Many i's in agreement** | Nothing new. One net that hangs together, and a reading at each link | Holds, so "never on just two sides" keeps its support |
+| **Many i's in agreement** | No new kind of thing. One net that hangs together, and one reading from outside for each link | Holds, so "never on just two sides" keeps its support |
 | **An i from outside** | One more thing | Does not hold |
 
 The algorithm takes the one that adds least: the first. [Mine]
@@ -80,16 +80,16 @@ This is a likeness between two problems. It does not show that the i *is* his di
 ## 6. What it costs
 
 - **The start must hang together.** All laboratories must be in one linked net. What is not linked is never joined (sixteenth run).
-- **Every i must be kept.** It is an ordinary item. If something other to it turns it, the agreement is gone, and the third letter comes out wrong.
-- **Nobody has ever seen an i slip.** Quantum theory cannot even say what that would be. This speaks for an i from outside, and against the choice in section 4. [Mine]
+- **Every i must be kept.** In the bare register it is: a firing adds an item and changes none (step 83). In a formulation where a turn replaces its target, something other to an i can turn it. Then the agreement is gone, and the answers for the letters come out wrong.
+- **Nobody has ever seen an i slip.** Quantum theory cannot even say what that would be. This fits the bare register, and it speaks against a formulation in which an i can be turned. [Mine]
 
 **Where the two theories differ.** Take two laboratories with no link in their whole past. Obelisk gives them at most 7.66, and quantum theory 8.49. [Mine, with the bound of Renou and others] All laboratories on Earth have a common past. So this is a difference in principle, and not yet a test.
 
 ## 7. The next reduction
 
-Section 6 has the weak point: an i that is an item can be turned. In the bare register every other pair fires (steps 51 and 52), so the item that is other to an i does fire on it.
+**Can an i slip?** That was my next question, and the chain has the answer. In the bare register the item that is other to an i does fire on it (steps 51 and 52). But firing makes a new item and leaves the i as it was (step 83). So nothing slips. An i slips only in a formulation that replaces the target of a turn, and such a formulation is supplied.
 
-**So the question to force is: can an i slip?** If the register says yes, there is an effect that quantum theory does not have, and somebody could look for it. If it says no, the reason why will show what protects an i.
+**So the next question is about what Bell's number still needs:** that each reply has one weight (`SQUARE.md`). It is the last premise there that I only read into the register. Is it forced?
 
 ## 8. How it was checked
 
