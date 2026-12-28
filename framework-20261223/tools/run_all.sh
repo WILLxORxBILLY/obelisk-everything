@@ -14,7 +14,7 @@ report() { if [ "$2" = 0 ]; then echo "PASS  $1"; else echo "FAIL  $1 ($3)"; fai
 
 # 1. Lean 4.15.0 core files (finite checks and core proofs)
 for f in Chain Cone Gamma Wiring Cycle Geometry Reduce Dynamics Physics LangId CommGauge GenProbTime \
-         Firing Candidates Fpolicy Core Extension DynamicsKernel GenProbTimeKernel ReduceKernel WiringCert CostCert SensorCert SignSquare Lincoln Five StartFixesPairs ConstantAfterStep StartFixesWeights Pairs Ledger Threes Sums Particle WitnessIsRecord Copies Net BareCore SmallCodes Cuts CellsCount MenuWords PoolCode Joint Keeper69 Drift73 Moves FourCells Levels Growth Together LawReads LawFork EllisForced TraceReading BothLaws LookIsFire Break81 NoQueryTells WhatIsLeftOut RepeatIsAnEvent EllisJoin EllisCube EllisOwnI EllisCubeLaw EllisCubeSwitch EllisCubeStarts EllisUnrolled FiringAdds KeepOrReplace Once CopyUnseenOrAgain Once TwoCover EllisTwos EllisFours EllisStep EllisSheet EllisKept SignBit TwiceTurn OrderIsTheSign WhatFiringMakes Disclosures UnchangedReading SeveralPlanes TwoPlaneProfiles LeftOverPlane OneTurnOneMember BringingOneIn NoRulePicksIt EveryChargedIsMade FullSilentSets SameFrame AnyPattern Ports; do
+         Firing Candidates Fpolicy Core Extension DynamicsKernel GenProbTimeKernel ReduceKernel WiringCert CostCert SensorCert SignSquare Lincoln Five StartFixesPairs ConstantAfterStep StartFixesWeights Pairs Ledger Threes Sums Particle WitnessIsRecord Copies Net BareCore SmallCodes Cuts CellsCount MenuWords PoolCode Joint Keeper69 Drift73 Moves FourCells Levels Growth Together LawReads LawFork EllisForced TraceReading BothLaws LookIsFire Break81 NoQueryTells WhatIsLeftOut RepeatIsAnEvent EllisJoin EllisCube EllisOwnI EllisCubeLaw EllisCubeSwitch EllisCubeStarts EllisUnrolled FiringAdds KeepOrReplace Once CopyUnseenOrAgain Once TwoCover EllisTwos EllisFours EllisStep EllisSheet EllisKept EllisFour EllisWorld SignBit TwiceTurn OrderIsTheSign WhatFiringMakes Disclosures UnchangedReading SeveralPlanes TwoPlaneProfiles LeftOverPlane OneTurnOneMember BringingOneIn NoRulePicksIt EveryChargedIsMade FullSilentSets SameFrame AnyPattern Ports; do
   out=$(cd "$FW/checks" && timeout 1200 lean "$f.lean" 2>&1); rc=$?
   echo "$out" | grep -q "error" && rc=1
   report "checks/$f.lean" $rc "see output"
@@ -44,7 +44,7 @@ if [ -d "$WORK/../v6root" ] || [ -n "${V6ROOT:-}" ]; then bash "$FW/checks/turok
 if [ -x "$WORK/lean-4.36.0-linux/bin/lean" ]; then bash "$FW/checks/firing/build.sh" "$WORK"; rc=$?; report "checks/firing (8 files)" $rc "see build.sh"; fi
 
 # 2. Mathlib files (all-size proofs); each must show only standard axioms
-for f in AllSizes AllSizes2 Classify Symplectic GaugeCount Selection FinsterBridge Wedge CellsForced Pool Glue RealForced MovesGen Crossing Invariants EllisFlow EllisHalves EllisGravity LawCounts EllisFramePlace EllisFrameSign EllisFrameMembers EllisNet EllisPlaceWays EllisPlaceTime TablesNotPools EllisFire EllisLaw EllisSwitch EllisCrossing EllisLoopHalves EllisSlide RouteByTwos EllisRoute EllisCarry EllisEnds; do
+for f in AllSizes AllSizes2 Classify Symplectic GaugeCount Selection FinsterBridge Wedge CellsForced Pool Glue RealForced MovesGen Crossing Invariants EllisFlow EllisHalves EllisGravity LawCounts EllisFramePlace EllisFrameSign EllisFrameMembers EllisNet EllisPlaceWays EllisPlaceTime TablesNotPools EllisFire EllisLaw EllisSwitch EllisCrossing EllisLoopHalves EllisSlide RouteByTwos EllisRoute EllisCarry EllisEnds EllisPlanes; do
   cp "$FW/checks/$f.lean" "$ML/" && out=$(cd "$ML" && timeout 1800 lake env lean "$f.lean" 2>&1); rc=$?
   echo "$out" | grep -q "error\|sorryAx" && rc=1
   report "checks/$f.lean" $rc "error or sorry"
@@ -72,7 +72,7 @@ fi
 
 # 4. .obl files, decided by obelisk-lang (all judgments must be satisfied)
 # the Turok originals Donut, Push and Search do not parse as one file each; their split copies in turok/obl/split are run instead
-for f in "$FW"/checks/obl/*.obl "$FW"/chain-obl/*.obl "$FW"/checks/ellis/obl/*.obl "$FW"/checks/ellis/obl/third/*.obl "$FW"/checks/ellis/obl/fourth/*.obl "$FW"/checks/ellis/obl/fifth/*.obl "$FW"/checks/ellis/obl/sixth/*.obl "$FW"/checks/ellis/obl/seventh/*.obl "$FW"/checks/ellis/obl/eighth/*.obl "$FW"/checks/ellis/obl/ninth/*.obl "$FW"/checks/ellis/obl/tenth/*.obl "$FW"/checks/turok/obl/split/*.obl \
+for f in "$FW"/checks/obl/*.obl "$FW"/chain-obl/*.obl "$FW"/checks/ellis/obl/*.obl "$FW"/checks/ellis/obl/third/*.obl "$FW"/checks/ellis/obl/fourth/*.obl "$FW"/checks/ellis/obl/fifth/*.obl "$FW"/checks/ellis/obl/sixth/*.obl "$FW"/checks/ellis/obl/seventh/*.obl "$FW"/checks/ellis/obl/eighth/*.obl "$FW"/checks/ellis/obl/ninth/*.obl "$FW"/checks/ellis/obl/tenth/*.obl "$FW"/checks/ellis/obl/eleventh/*.obl "$FW"/checks/turok/obl/split/*.obl \
          $(ls "$FW"/checks/turok/obl/*.obl | grep -v -e '/Donut.obl$' -e '/Push.obl$' -e '/Search.obl$'); do
   "$OBL" run "$f" > /tmp/obl_out.json 2> /tmp/obl_err.txt; rc=$?
   report "${f#$FW/}" $rc "$(head -c 120 /tmp/obl_err.txt)"
