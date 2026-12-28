@@ -1,0 +1,43 @@
+# F2,F8,F12,F15-F18,F20. Compare with a. Targets range over 0,a,b,a+b.
+# Four distinct actors a,b,c,d are used in this order for each group of cases.
+model Actors {
+ port [a,b,c,d]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+o = other(a,a)
+ab = other(a,b)
+case actors = [a,a,a,a, b,b,b,b, c,c,c,c, d,d,d,d]
+case targets = [o,a,b,ab, o,a,b,ab, o,a,b,ab, o,a,b,ab]
+case turned = [turn(a,o),turn(a,a),turn(a,b),turn(a,ab),
+               turn(b,o),turn(b,a),turn(b,b),turn(b,ab),
+               turn(c,o),turn(c,a),turn(c,b),turn(c,ab),
+               turn(d,o),turn(d,a),turn(d,b),turn(d,ab)]
+read before = compare(a,targets)
+read after = compare(a,turned)
+read active = compare(a,actors)
+read extra = compare(b,targets)
+read latent = change(active,extra)
+read zero = other(before,before)
+read expected = [0,0,1,1, 0,1,1,0, 0,0,1,1, 0,0,1,1]
+prove force(zero,0,other(expected,after),0)
+prove force(zero,0,other(other(before,latent),after),0)
+prove force(before,0,after,"free")
+prove force(before,1,after,"free")
+refute covers([before,active],after)
+prove derive([before,latent],after)
+refute derive([before,active],after)
+# After an a turn, 0 and a still agree on a. A subsequent b distinguishes them.
+case old = [o,a]
+case once = [turn(a,o),turn(a,a)]
+case next = [turn(b,turn(a,o)),turn(b,turn(a,a))]
+refute covers([compare(a,old),compare(a,once)],compare(a,next))
+prove covers([compare(a,old),compare(b,old)],compare(a,next))
+
+# Fixed actor b on all four targets. Later behavior requires a supplement to q.
+case domain = [o,a,b,ab]
+read q = compare(a,domain)
+read z = compare(b,domain)
+refute reuse(domain,q,[turn(b)])
+prove compile(domain,q,[turn(b)],4)
+prove reuse(domain,[q,z],[turn(a),turn(b)])
+prove reversible(domain,[q,z],q,[turn(a),turn(b)])

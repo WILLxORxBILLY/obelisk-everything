@@ -1,0 +1,37 @@
+# Four starting distinctions split into two positive pairs.
+model Third {
+ port [a,b,c,d]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+o = other(a,a)
+ab = other(a,b)
+bc = other(b,c)
+ac = other(a,c)
+ad = other(a,d)
+bd = other(b,d)
+cd = other(c,d)
+abc = other(ab,c)
+abd = other(ab,d)
+acd = other(ac,d)
+bcd = other(bc,d)
+abcd = other(ab,cd)
+case s0 = [o,a,b,ab,c,ac,bc,abc,d,ad,bd,abd,cd,acd,bcd,abcd]
+read q0 = compare(a,s0)
+case s1 = [turn(b,o),turn(b,a),turn(b,b),turn(b,ab),turn(b,c),turn(b,ac),turn(b,bc),turn(b,abc),turn(b,d),turn(b,ad),turn(b,bd),turn(b,abd),turn(b,cd),turn(b,acd),turn(b,bcd),turn(b,abcd)]
+read q1 = compare(a,s1)
+case s2 = [turn(a,turn(b,o)),turn(a,turn(b,a)),turn(a,turn(b,b)),turn(a,turn(b,ab)),turn(a,turn(b,c)),turn(a,turn(b,ac)),turn(a,turn(b,bc)),turn(a,turn(b,abc)),turn(a,turn(b,d)),turn(a,turn(b,ad)),turn(a,turn(b,bd)),turn(a,turn(b,abd)),turn(a,turn(b,cd)),turn(a,turn(b,acd)),turn(a,turn(b,bcd)),turn(a,turn(b,abcd))]
+read q2 = compare(a,s2)
+case s3 = [turn(bc,turn(a,turn(b,o))),turn(bc,turn(a,turn(b,a))),turn(bc,turn(a,turn(b,b))),turn(bc,turn(a,turn(b,ab))),turn(bc,turn(a,turn(b,c))),turn(bc,turn(a,turn(b,ac))),turn(bc,turn(a,turn(b,bc))),turn(bc,turn(a,turn(b,abc))),turn(bc,turn(a,turn(b,d))),turn(bc,turn(a,turn(b,ad))),turn(bc,turn(a,turn(b,bd))),turn(bc,turn(a,turn(b,abd))),turn(bc,turn(a,turn(b,cd))),turn(bc,turn(a,turn(b,acd))),turn(bc,turn(a,turn(b,bcd))),turn(bc,turn(a,turn(b,abcd)))]
+read q3 = compare(a,s3)
+read v = compare(b,s0)
+read w = compare(c,s0)
+read z = other(q0,q0)
+prove force(z,0,other(q1,other(q0,v)),0)
+prove force(z,0,other(q1,q2),0)
+prove force(z,0,other(q3,other(v,w)),0)
+refute covers(q0,q1)
+prove covers([q0,q1],q2)
+refute covers([q0,q1,q2],q3)
+prove derive([q0,q1,w],q3)
+prove covers([q0,v,w],[q1,q2,q3])
+refute perp([q0,q1,q2,q3])

@@ -1,0 +1,31 @@
+Base 5d1b7f059cfdf9a834c082bda4a2f759b63b3e6d Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Direct entries in the full pinned tree 62439
+PanelEntropy.lean []
+PanelEntropy.olean []
+UnaryOther.lean []
+3-studies/apps-and-tools/obelisk-core/replay/original-complexity/OneOther.lean c5f50b44241d4292cb783a3eda2dfaa874f4f30c1f68494c8f31161bb03058bd
+lean -j1 -o Obelisk/Readings/OneOther.olean Obelisk/Readings/OneOther.lean exit 0
+4-outside-problems/20261222-repo-obelisk-research-20261220/sources/local/Developer/obelisk-v7/ObeliskV6/Analysis/Record/PanelCost.lean 37c17fafe0d8f14e6963315f356f0cca99962454ea16f1a088b248f4524aae6c
+lean -j1 -o ObeliskV6/Analysis/Record/PanelCost.olean ObeliskV6/Analysis/Record/PanelCost.lean exit 1
+ObeliskV6/Analysis/Record/PanelCost.lean:1:0: error: object file '/workspace/scratch/nat/raw2/ObeliskV6/Analysis/Record/PanelEntropy.olean' of module ObeliskV6.Analysis.Record.PanelEntropy does not exist
+1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/lean/StandardComplexity.lean 7b1b7806a58b39cd222d7d33cf8dc3445041cdd996af3e6da463e075636e87f4
+lean -j1 -o StandardComplexity.olean StandardComplexity.lean exit 1
+StandardComplexity.lean:1:0: error: object file '/workspace/scratch/nat/raw2/ObeliskV6/Analysis/Record/PanelCost.olean' of module ObeliskV6.Analysis.Record.PanelCost does not exist
+ActorsRaw.lean 5b12fc11ef1e79f67d295fa969e67b3176251abe8324e1bb916484fa92102199
+lean -j1 -DwarningAsError=true ActorsRaw.lean exit 1
+ActorsRaw.lean:1:0: error: unknown module prefix 'StandardComplexity'
+ReentryRaw.lean 91710204f48310df122931074f9b2e6fda0aa70f99b861e6affd9cfb2e3f1adf
+lean -j1 -DwarningAsError=true ReentryRaw.lean exit 1
+ReentryRaw.lean:1:0: error: unknown module prefix 'StandardComplexity'
+ReturnRaw.lean bd96cd3c8dc39fd819ab19bdf302b032425ba73fae236a3103a64b609a5f11b1
+lean -j1 -DwarningAsError=true ReturnRaw.lean exit 1
+ReturnRaw.lean:1:0: error: unknown module prefix 'StandardComplexity'
+TwinsRaw.lean d1397fc870a23235b3ab91388e6657dda02c8759e7eca5b2cc70367287a6cfc1
+lean -j1 -DwarningAsError=true TwinsRaw.lean exit 1
+TwinsRaw.lean:1:0: error: unknown module prefix 'StandardComplexity'
+3-studies/memory-and-records/earlier/Obelisk-minimum-recovery.zip dde0e7e17f35623c11e99d4f5b8a4adf49e3889f947e3bc48b5491d217e10372 54 direct matches []
+3-studies/apps-and-tools/earlier/Obelisk-Core-Original-Complexity-Replay-arm64.zip b710cd7937185cf4a3961232db048ce2aa256d7d8d56f136ea3f4e063b843a90 307 direct matches []
+2-core-and-proofs/obelisk-v7-wave8-dossier/obelisk-v7-wave8-part1-core-monograph-dossiers-index.zip c07598b1d96fd2e8686fe70fc275d52856df2ae2e08e23f9e9ad7d236ac3b6bb 25 direct matches []
+2-core-and-proofs/obelisk-v7-wave8-dossier/obelisk-v7-wave8-part4-rendered-sources-diffs-staged.zip 937f9f62ce8644afe5f201e41231e665719909b14f399a971fafbf46dbd1b813 109 direct matches []
+Raw import probe status 1

@@ -1,0 +1,133 @@
+/workspace/scratch/nat/verified lean --version -> 0
+/workspace/scratch/nat/verified cargo --version -> 0
+/workspace/scratch/nat/verified rustc --version -> 0
+34911dec02692a1e06ee53d949bb0e96dcbaccfae5a74919af3c8d76ce36753c 1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/rust/Cargo.lock
+01f6b7f5d0051982c7808d9555da56ed05efb5b7d4f55741ebe09e0556c171d0 1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/rust/Cargo.toml
+53683e3bd1f34b8cea9000b26271c6269dc8784702478d0014cadcf2f0a20161 1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/rust/src/ast.rs
+5005309741d42fb8b5c143276f0d109e883284270c5d6c63490dce27f6bf3976 1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/rust/src/checker.rs
+9fbbcf51c6c1603bc41d7b548b5c6a4daa6011ed981aefd1729f499fc98c5934 1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/rust/src/codegen.rs
+951cb6fcc5315ef8b95e80de085e64c4e13324199f9268f4a3e054f9f1f28165 1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/rust/src/dictionary.rs
+11328da14321db77901f39f51b3f7da8534894f73083539199b04ac9b8f251f8 1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/rust/src/engine.rs
+50d7c2d12626e571a1709725b56d47c2dd46d822bd9584f14b51f8db08bceee5 1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/rust/src/lean_cert.rs
+542570accbbdfeef52d7ada0b99aefcb099aa18164a2ea58ab3072e03e343266 1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/rust/src/lib.rs
+16f2437fc6c53c1839564f1e0dc91785844e33a2943aded8c9fdcf6cc80e9193 1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/rust/src/main.rs
+230b773022339d16f92f6177847cd6774a69644a6940e8a51b941bc81663a513 1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/rust/src/parser.rs
+7eb750a60d670e9be2e1b8cc2a1e18be3340465eb4fa7cabe5e9e23df7c4bc34 1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/rust/tests/conformance.rs
+5d18d51165b2e69ad640b1f81c3523767e4df181e4f61f050f3c52f8f09a18e9 obl-20261223/obl/obelisk-core-stand-in/Cargo.toml
+f0ae330a72ac202a3018e423772ac2f38a8e9f5b459508f2ea4d50f325a9fe8e obl-20261223/obl/obelisk-core-stand-in/src/lib.rs
+/workspace/scratch/nat/verified/w/fundamental/rust cargo build --locked -> 0
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang dict -> 0
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/obelisk/1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/examples/01_otherness_and_charges.obl -> 0
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/obelisk/1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/examples/02_three_slot_quaternion_sign.obl -> 0
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/obelisk/1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/examples/03_participation_and_wiring.obl -> 0
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/obelisk/1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/examples/04_operational_memory_and_permissions.obl -> 0
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/obelisk/1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/examples/05_shared_cost_and_cancellation.obl -> 0
+/workspace/scratch/nat/verified/tree lean -j1 -o /workspace/scratch/nat/verified/tree/Obelisk/Primitives.olean /workspace/scratch/nat/verified/tree/Obelisk/Primitives.lean -> 0
+/workspace/scratch/nat/verified/tree lean -j1 -o /workspace/scratch/nat/verified/tree/Obelisk/Recovery.olean /workspace/scratch/nat/verified/tree/Obelisk/Recovery.lean -> 0
+/workspace/scratch/nat/verified/tree lean -j1 -o /workspace/scratch/nat/verified/tree/Obelisk/ExteriorField.olean /workspace/scratch/nat/verified/tree/Obelisk/ExteriorField.lean -> 0
+/workspace/scratch/nat/verified/tree lean -j1 -o /workspace/scratch/nat/verified/tree/Obelisk/Distinctions.olean /workspace/scratch/nat/verified/tree/Obelisk/Distinctions.lean -> 0
+/workspace/scratch/nat/verified/tree lean -j1 -o /workspace/scratch/nat/verified/tree/Obelisk/SharedPorts.olean /workspace/scratch/nat/verified/tree/Obelisk/SharedPorts.lean -> 0
+/workspace/scratch/nat/verified/tree lean -j1 -o /workspace/scratch/nat/verified/tree/Obelisk/Geometry.olean /workspace/scratch/nat/verified/tree/Obelisk/Geometry.lean -> 0
+/workspace/scratch/nat/verified/tree lean -j1 -o /workspace/scratch/nat/verified/tree/Obelisk/Readings/Games/TwoPort.olean /workspace/scratch/nat/verified/tree/Obelisk/Readings/Games/TwoPort.lean -> 0
+/workspace/scratch/nat/verified/tree lean -j1 -o /workspace/scratch/nat/verified/tree/Obelisk/Readings/Games/PortGraph.olean /workspace/scratch/nat/verified/tree/Obelisk/Readings/Games/PortGraph.lean -> 0
+/workspace/scratch/nat/verified/tree lean -j1 -o /workspace/scratch/nat/verified/tree/Obelisk/Pairs.olean /workspace/scratch/nat/verified/tree/Obelisk/Pairs.lean -> 0
+/workspace/scratch/nat/verified/tree lean -j1 -o /workspace/scratch/nat/verified/tree/Obelisk/EndpointKernel.olean /workspace/scratch/nat/verified/tree/Obelisk/EndpointKernel.lean -> 0
+/workspace/scratch/nat/verified/tree lean -j1 -o /workspace/scratch/nat/verified/tree/Obelisk/Readings/Games/Tables.olean /workspace/scratch/nat/verified/tree/Obelisk/Readings/Games/Tables.lean -> 0
+/workspace/scratch/nat/verified/tree lean -j1 -o /workspace/scratch/nat/verified/tree/Obelisk/Readings/Games/Split.olean /workspace/scratch/nat/verified/tree/Obelisk/Readings/Games/Split.lean -> 0
+/workspace/scratch/nat/verified/tree lean -j1 -o /workspace/scratch/nat/verified/tree/Obelisk/Readings/Games/Triangle.olean /workspace/scratch/nat/verified/tree/Obelisk/Readings/Games/Triangle.lean -> 0
+/workspace/scratch/nat/verified/tree lean -j1 -o /workspace/scratch/nat/verified/tree/ObeliskV6/Forms/HarmonicQuadruple.olean /workspace/scratch/nat/verified/tree/ObeliskV6/Forms/HarmonicQuadruple.lean -> 0
+/workspace/scratch/nat/verified/tree lean -j1 -o /workspace/scratch/nat/verified/tree/ObeliskV6/Forms/BinaryForm.olean /workspace/scratch/nat/verified/tree/ObeliskV6/Forms/BinaryForm.lean -> 0
+/workspace/scratch/nat/verified/tree lean -j1 -o /workspace/scratch/nat/verified/tree/ObeliskV6/Forms/Traceless.olean /workspace/scratch/nat/verified/tree/ObeliskV6/Forms/Traceless.lean -> 0
+/workspace/scratch/nat/verified/tree lean -j1 -o /workspace/scratch/nat/verified/tree/ObeliskV6/Forms/SharedPort.olean /workspace/scratch/nat/verified/tree/ObeliskV6/Forms/SharedPort.lean -> 0
+/workspace/scratch/nat/verified/tree lean -j1 -o /workspace/scratch/nat/verified/tree/Fundamental.olean /workspace/scratch/nat/verified/tree/Fundamental.lean -> 0
+/workspace/scratch/nat/verified/tree lean -j1 -o /workspace/scratch/nat/verified/tree/UnifiedDots.olean /workspace/scratch/nat/verified/tree/UnifiedDots.lean -> 0
+/workspace/scratch/nat/verified/tree lean -j1 -o /workspace/scratch/nat/verified/tree/ForceDictionary.olean /workspace/scratch/nat/verified/tree/ForceDictionary.lean -> 0
+/workspace/scratch/nat/verified /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -I /workspace/obelisk/new/entropy-geometric-frontier-20261228/native/make_cases.py -> 0
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/obelisk/new/entropy-geometric-frontier-20261228/native/Actors.obl -> 0
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Actors-negative-0.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Actors-negative-1.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Actors-negative-2.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Actors-negative-3.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Actors-negative-4.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Actors-negative-5.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Actors-negative-6.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Actors-negative-7.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Actors-negative-8.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Actors-negative-9.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Actors-negative-10.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Actors-negative-11.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Actors-negative-12.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/obelisk/new/entropy-geometric-frontier-20261228/native/Crossing294.obl -> 0
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Crossing294-negative-0.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Crossing294-negative-1.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Crossing294-negative-2.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Crossing294-negative-3.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Crossing294-negative-4.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Crossing294-negative-5.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Crossing294-negative-6.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Crossing294-negative-7.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Crossing294-negative-8.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Crossing294-negative-9.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Crossing294-negative-10.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Crossing294-negative-11.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/obelisk/new/entropy-geometric-frontier-20261228/native/Reentry.obl -> 0
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Reentry-negative-0.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Reentry-negative-1.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Reentry-negative-2.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Reentry-negative-3.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Reentry-negative-4.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Reentry-negative-5.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Reentry-negative-6.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Reentry-negative-7.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Reentry-negative-8.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Reentry-negative-9.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Reentry-negative-10.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Reentry-negative-11.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Reentry-negative-12.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Reentry-negative-13.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/obelisk/new/entropy-geometric-frontier-20261228/native/Return.obl -> 0
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Return-negative-0.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Return-negative-1.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Return-negative-2.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Return-negative-3.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Return-negative-4.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Return-negative-5.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Return-negative-6.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/obelisk/new/entropy-geometric-frontier-20261228/native/Twins.obl -> 0
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Twins-negative-0.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Twins-negative-1.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Twins-negative-2.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Twins-negative-3.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Twins-negative-4.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Twins-negative-5.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Twins-negative-6.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Twins-negative-7.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Twins-negative-8.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Twins-negative-9.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Twins-negative-10.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Twins-negative-11.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Twins-negative-12.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Twins-negative-13.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Twins-negative-14.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Twins-negative-15.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Twins-negative-16.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Twins-negative-17.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Twins-negative-18.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Twins-negative-19.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Twins-negative-20.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Twins-negative-21.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Twins-negative-22.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Twins-negative-23.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Twins-negative-24.obl -> 2
+/workspace/scratch/nat/verified /workspace/scratch/nat/verified/target/debug/obelisk-lang run /workspace/scratch/nat/verified/Twins-negative-25.obl -> 2
+/workspace/scratch/nat/verified /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -I /workspace/obelisk/new/entropy-geometric-frontier-20261228/native/controls.py /workspace/scratch/nat/verified -> 0
+/workspace/scratch/nat/verified/target/debug/obelisk-lang certify /workspace/obelisk/new/entropy-geometric-frontier-20261228/native/Actors.obl /workspace/scratch/nat/verified/ActorsRaw.lean -> 2
+/workspace/scratch/nat/verified lean -j1 -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 /workspace/scratch/nat/verified/ActorsChecked.lean -> 0
+/workspace/scratch/nat/verified/target/debug/obelisk-lang certify /workspace/obelisk/new/entropy-geometric-frontier-20261228/native/Reentry.obl /workspace/scratch/nat/verified/ReentryRaw.lean -> 2
+/workspace/scratch/nat/verified lean -j1 -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 /workspace/scratch/nat/verified/ReentryChecked.lean -> 0
+/workspace/scratch/nat/verified/target/debug/obelisk-lang certify /workspace/obelisk/new/entropy-geometric-frontier-20261228/native/Return.obl /workspace/scratch/nat/verified/ReturnRaw.lean -> 2
+/workspace/scratch/nat/verified lean -j1 -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 /workspace/scratch/nat/verified/ReturnChecked.lean -> 0
+/workspace/scratch/nat/verified/target/debug/obelisk-lang certify /workspace/obelisk/new/entropy-geometric-frontier-20261228/native/Twins.obl /workspace/scratch/nat/verified/TwinsRaw.lean -> 2
+/workspace/scratch/nat/verified lean -j1 -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 /workspace/scratch/nat/verified/TwinsChecked.lean -> 0
+/workspace/scratch/nat/verified/target/debug/obelisk-lang certify /workspace/obelisk/new/entropy-geometric-frontier-20261228/native/Crossing294.obl /workspace/scratch/nat/verified/Crossing294Raw.lean -> 2
+/workspace/scratch/nat/verified lean -j1 -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 /workspace/scratch/nat/verified/Crossing294Checked.lean -> 0

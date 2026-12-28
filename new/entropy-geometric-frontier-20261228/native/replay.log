@@ -1,0 +1,37 @@
+Python 3.12.14
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+cargo 1.88.0 (873a06493 2025-05-10)
+rustc 1.88.0 (6b00bc388 2025-06-23)
+Dictionary identical. All five reference payloads match after excluding historical lean_kernel.
+Built 20 pinned Lean modules to ForceDictionary
+Actors.obl: accepted 13, isolated reversals rejected 13, receipt SHA256 4b5f10477257dbf139acfc415eeecf66f09e43341d3e97e918ca9d0f1e6a0e57
+Crossing294.obl: accepted 12, isolated reversals rejected 12, receipt SHA256 eaf2fa38106a5b7ae0e267199cef70ffd7e55dd6945908160ac1fa05d5ca56b2
+Reentry.obl: accepted 14, isolated reversals rejected 14, receipt SHA256 ebc907dc795212b755d61abb42e4c7ca006e55ae544b558c268f917ce7b81e7a
+Return.obl: accepted 7, isolated reversals rejected 7, receipt SHA256 f6b2165c78cf6a32eb99cb92048767a3dfbf45f9af7a856dc7613fe5052e08ec
+Twins.obl: accepted 26, isolated reversals rejected 26, receipt SHA256 bf595ea7d705ea21dddeddc4fe19dfc0fafa3bc2f6b76d88d9f780b7e1c11f23
+Twins f  d=1/8 U=7/8 H=0.875000000000 free=7 absolute Walsh coefficients=8 throughout
+Twins near  d=1/8 U=7/8 H=0.905639062230 free=8 absolute Walsh coefficients=8 throughout
+Twins g  d=1/8 U=7/8 H=0.903075307959 free=8 absolute Walsh coefficients=8 throughout
+Actors  d=0 U=7/16 H=0.543564443200 biases=+3/4,-3/4
+Crossing294  counts=269/17/8  d=6/7 U=4/147 t=16/21 t/2=8/21
+Return  all 16 conditional means and 256 exact rational preparations matched
+Seed probe A (d,t)=(6/7,16/21) (d,t)=(-16/7,256/21) (d,t)=(10/7,400/21) admissible [1, 0, 0]
+Seed probe B (d,t)=(10/7,400/21) (d,t)=(6/7,16/21) (d,t)=(-16/7,256/21) admissible [0, 1, 0]
+Seed probe C (d,t)=(-16/7,256/21) (d,t)=(10/7,400/21) (d,t)=(6/7,16/21) admissible [0, 0, 1]
+Disk n=0,1,2,4   parity [0, 1, 0, 0] admissible [0, 1, 1, 0]
+Actors: raw exit 2 (StandardComplexity), adapted Lean exit 0 (16 axiom reports, 13 judgments)
+  raw SHA256 5b12fc11ef1e79f67d295fa969e67b3176251abe8324e1bb916484fa92102199
+  adapted SHA256 b6d21211d152ddc42c2f278d5a1fdb3a9ef305b698560f714d3eb3e572bf83c9
+Reentry: raw exit 2 (StandardComplexity), adapted Lean exit 0 (20 axiom reports, 14 judgments)
+  raw SHA256 91710204f48310df122931074f9b2e6fda0aa70f99b861e6affd9cfb2e3f1adf
+  adapted SHA256 7b762ac51696c9c47c466fd53727fe27af6455e2f1fd7568690c3a5aedae211c
+Return: raw exit 2 (StandardComplexity), adapted Lean exit 0 (7 axiom reports, 7 judgments)
+  raw SHA256 bd96cd3c8dc39fd819ab19bdf302b032425ba73fae236a3103a64b609a5f11b1
+  adapted SHA256 6ecb6ac880246d96f8bfea0acf7fa2201ed9275b97f73d0c6f49ebae8072b5f8
+Twins: raw exit 2 (StandardComplexity), adapted Lean exit 0 (26 axiom reports, 26 judgments)
+  raw SHA256 d1397fc870a23235b3ab91388e6657dda02c8759e7eca5b2cc70367287a6cfc1
+  adapted SHA256 7f89ebce284db1bfc64e1431f0a407e1bc0d7448964daae4099250ebdfa35e31
+Crossing294: raw exit 2 (StandardComplexity), adapted Lean exit 0 (13 axiom reports, 12 judgments)
+  raw SHA256 108f5d7b4f05fc7f85400608109d085d9dc0bdf38315852f730e732bedaa515f
+  adapted SHA256 36a8cc0c0e896fc31f0a9c89fd24efe2d4c7070c9e7fd32f4b04012143dc04df
+All checks passed. 72 judgments.

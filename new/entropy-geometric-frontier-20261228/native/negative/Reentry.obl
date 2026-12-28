@@ -1,0 +1,44 @@
+# F2, F8, F10-F12, F15-F17. Only the following finite cases are claimed.
+# Host arithmetic in controls.py computes the cap decisions independently.
+model Reentry {
+ port [a,b]
+ compare = [[0,1],[1,0]]
+}
+ab = other(a,b)
+o = other(a,a)
+case seed = [a,b,ab]
+read pa = compare(a,seed)
+read pb = compare(b,seed)
+read pc = compare(ab,seed)
+read fold = [0,0,0]
+read ones = [1,1,1]
+read okA = other(ones,pa)
+read okB = other(ones,pb)
+read okC = other(ones,pc)
+prove force(fold,0,okA,"free")
+prove covers(fold,okA)
+refute covers([fold,pa],okB)
+prove covers([fold,pa],okA)
+prove perp([pa,pb])
+prove covers([pa,pb],[okA,okB,okC])
+prove derive([pa,pb],okC)
+
+# n copies of the signed pair b,-ab at common denominator eight.
+# Domain n = 0,1,2,4. Comparison only sees multiplicity mod two.
+u = other(b,ab)
+twice = other(u,u)
+four = other(twice,twice)
+case disks = [o,u,twice,four]
+read parity = compare(b,disks)
+read depth = [0,0,0,0]
+read singleCount = [0,1,0,0]
+read doubleCount = [0,0,1,0]
+read expected = [0,1,1,0]
+read fits = other(parity,doubleCount)
+prove force(depth,0,other(parity,singleCount),0)
+prove force(depth,0,other(fits,expected),0)
+prove force(parity,0,expected,"free")
+refute derive([depth,parity],expected)
+prove derive([parity,doubleCount],expected)
+refute perp([parity,doubleCount])
+prove covers([parity,doubleCount],expected)

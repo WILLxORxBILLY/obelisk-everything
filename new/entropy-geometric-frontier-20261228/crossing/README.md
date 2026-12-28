@@ -33,6 +33,14 @@ Thus **even the mean** still agrees iff $R$ determines the signed trit $m_i\in\{
 
 **Minimal failures.** One context with $c=1$ and constant $Y$ already breaks the proposed implication. For the two histories of [example.json](../../../3-studies/gravity-and-charge/earlier/gravity-complexity/example.json), set $Y=(1-c)h$ and count equally. The two means agree, yet both local equalities fail. Two positive contexts are minimal for this cancellation. Equivalently equality of the weighted sums for *every* reweighting, or against all singleton indicators for one full-support law, forces the local identity. For restricted test banks one gets exactly orthogonality of the difference to their span. No change of probability silently identifies the wires.
 
+## Can a second private comparison erase the switch?
+
+The [algorithm branch, row 63](https://github.com/WILLxORxBILLY/obelisk-everything/blob/ca84c7a305831edce740ad092ec9f3fb04b9c5b4/algorithm-20261223/ALGORITHM.md) derives a common hidden XOR field for informative fusion over a full product. This has a sharp consequence for the proposed calibration. Here is a direct proof for the binary switch, and a test of which product restriction repairs the obstruction.
+
+Let $f(i,h)=Y(i,h)$ have a passive context $p$ and a pivotal one $a$. Let $g(j,h)$ be a second reading responding to the same switch at some $b$. Suppose **every** $(i,j,h)$ occurs. Any Boolean decoder of the two readings alone, independent of $h$ at every $(i,j)$, is constant on attained outputs. Indeed, stability at $(p,b)$ makes the decoder row at $x=f(p,0)$ constant. Every pivotal $i$ reaches that row for one switch value and hence gives its value for both. For any passive $i$ choose $k$ with $f(a,k)=f(i,0)$. At that setting the output agrees with $(a,j,k)$ for every $j$, and stability handles the other setting. Thus a private second comparison cannot cancel the switch informatively in the 294-context experiment under full independent variation. If the second comparison is insensitive everywhere, simply reading it violates the conclusion.
+
+For a restricted graph of admitted pairs, retain both switch settings per edge. XOR cancels exactly when the two switch derivatives agree on every edge, so the derivative must be constant on each connected component with edges. Given the original $f$, a partner can be designed iff no $j$ touches both statuses. In particular, if every original context occurs, the partner must distinguish at least two classes. Two suffice here. Take $j=c_i$ and $g(j,h)=j h$. Then XOR recovers the nonconstant flat-sign designation $B(i)$ exactly. This is an operational need to share the curvature bit, distinct from the trit needed for preserving the mean on a coarsening. With a constant $B$ this particular decoder would be uninformative. [Fusion.lean](Fusion.lean) verifies the full-product obstruction for arbitrary index types and the restricted XOR iff. [Lean log](fusion.log).
+
 ## The admissible subarc
 
 Put $t=r^2$, $u=U$. The positive counted shell is
@@ -53,7 +61,7 @@ $$
 d+u\le1\quad\Longleftrightarrow\quad t+u-u^2\le1.
 $$
 
-This left side in $t$ is strictly increasing since $u\le3/64$. The endpoint is $t_*=0.9587675262\ldots$ with $u_*=0.0430891486\ldots$. It is attainable with real weights. The polynomial $3(1-u+u^2)^2-64u=0$ has no rational root in $(0,3/64]$ by the rational root test. So this is a supremum for finite counts. For example the rational slope $(a,b)=(47,6)$ below has $t=2304/2317<1$ but $P_1=-107495/10736978$. It is a valid geometric crossing. No fair pivotal mixture exists. An arbitrary conditional-bias law still exists and at the geometric wall has ceiling $g(\sqrt{61}/8)=0.0928819774\ldots$ bits. The two maxima answer different questions.
+This left side in $t$ is strictly increasing since $u\le3/64$. The endpoint is $t_*\approx 0.9587675262\ldots$ with $u_*\approx 0.0430891486\ldots$. It is attainable with real weights. The polynomial $3(1-u+u^2)^2-64u=0$ has no rational root in $(0,3/64]$ by the rational root test. So this is a supremum for finite counts. For example the rational slope $(a,b)=(47,6)$ below has $t=2304/2317<1$ but $P_1=-107495/10736978$. It is a valid geometric crossing. No fair pivotal mixture exists. An arbitrary conditional-bias law still exists and at the geometric wall has ceiling $g(\sqrt{61}/8)=0.0928819774\ldots$ bits. The two maxima answer different questions.
 
 The simultaneous optimum requires $u=1-t$, giving $t=8(\sqrt{19}-4)/3$. This is irrational. Even with real weights the mixture here has forced **and** free contexts, violating the constant absolute bias equality test. Coincidence of radii cannot make this a simultaneous entropy optimizer.
 
