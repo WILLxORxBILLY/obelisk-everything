@@ -547,7 +547,7 @@ Steps 15 and 18 had claims checked only by number (`geometry_checks.py`). Now th
 
 - **Step 9 through a record, for any record** (`../checks/RecordTurn.lean`, 6 theorems). Keeping only the record, P, averages over the cases with the same record value; T is the signed answer. Keeping the record is symmetric, and keeping it twice is keeping it once (`P_symm`, `P_idem`). The defect of asking twice through the record, P − (PTP)², is Lᵀ L with L = (1 − P) T P (`defect_is_LL`). It is zero exactly when every record value forces the answer (`defect_zero_iff_forced`). With J = 2P − 1, the signed return done twice, (JT)², is −1 on what the record keeps exactly when every record value leaves the answer balanced (`quarter_iff_balanced`). Then it is −1 on its image by T too (`quarter_on_image`). Before, checked on 1,500 random records.
 
-Still checked by number only: step 16's count of arrangements.
+- **Step 16's count of arrangements, for every count** (`../checks/Arrangements.lean`, 6 theorems). A(m, n), the ways to arrange m yes and n no, is (m + n)!/(m! n!) (`A_fact`). It is 1 exactly when the answer is forced (`A_one_iff`), and most when balanced (`A_max`). Moving one case toward balance never lowers it, because (m + 1) A(m + 1, n) = (n + 1) A(m, n + 1) (`A_ratio`). The gap 4mn agrees at both ends (`gap_ends`). Before, checked up to 199 cases.
 
 ## What could not be written in .obl
 
