@@ -1,0 +1,57 @@
+# Is [a, b], made a second time, a second thing? The six steps, in the language. Primitives only: other, change, compare, produce, turn.
+model Pair {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+# 1. Admissible: the act on (a, b) is performed once (p) and again (r). Both are kept in the bank, as two names (F11).
+p = produce(a, b)
+r = produce(a, b)
+case world = [a, b, p, r]
+
+# 2. What the primitives keep of each item: how it compares with a and with b. Every other query is made from these by other and change.
+read ra = compare(a, world)
+read rb = compare(b, world)
+read rab = other(ra, rb)
+read rch = change(ra, rb)
+read kept = [ra, rb, rab, rch]
+
+# 3. Collision: p and r give the same answers. So "is this the repeat?" is not answered by anything kept.
+read is_repeat = [bit(0), bit(0), bit(0), bit(1)]
+refute covers(kept, is_repeat)
+prove force(rch, 1, is_repeat, "free")
+
+# They are silent to each other, and their difference reads nothing anywhere. By F2 nothing is other to itself, and here too nothing shows.
+d = other(p, r)
+read rd = compare(d, world)
+read zero = compare(other(a, a), world)
+prove covers(zero, rd)
+prove force(zero, 0, rd, 0)
+
+# 4. Requirement: does anything later need them apart? F22's state is the smallest record that answers every kept comparison after every later act.
+# Turns stay inside the bank. Three classes: a, b, and one class for p and r together.
+needed = compile(world, kept, [turn(a), turn(b), turn(p), turn(r)])
+prove compile(world, kept, [turn(a), turn(b), turn(p), turn(r)], 3)
+prove reuse(world, kept, [turn(a), turn(b), turn(p), turn(r)])
+refute covers(needed, is_repeat)
+# The same for making new items. The bank then also holds the empty reading, because produce of a silent pair gives it. Four classes: nothing, a, b, and p with r.
+nothing = other(a, a)
+case wide = [nothing, a, b, p, r]
+read wa = compare(a, wide)
+read wb = compare(b, wide)
+read wkept = [wa, wb]
+read wrepeat = [bit(0), bit(0), bit(0), bit(0), bit(1)]
+wneeded = compile(wide, wkept, [turn(a), turn(b), turn(p), turn(r), produce(a), produce(b), produce(p), produce(r)])
+prove compile(wide, wkept, [turn(a), turn(b), turn(p), turn(r), produce(a), produce(b), produce(p), produce(r)], 4)
+refute covers(wneeded, wrepeat)
+
+# 5. Least added distinction: none is needed. A question that asks for the repeat itself splits them, and that question has to be supplied.
+read with_repeat = [kept, is_repeat]
+prove covers(with_repeat, is_repeat)
+
+# 6. After composition: the new item with one of its makers gives the other maker back (F13: [[a,b],b] is a).
+back = produce(p, b)
+read rback = compare(other(back, a), world)
+prove force(zero, 0, rback, 0)
+back2 = produce(p, a)
+read rback2 = compare(other(back2, b), world)
+prove force(zero, 0, rback2, 0)
