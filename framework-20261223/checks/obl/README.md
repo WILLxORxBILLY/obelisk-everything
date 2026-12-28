@@ -30,6 +30,7 @@ Agent-written, 2026-12-23. Each file states one claim from FRAMEWORK.md as `.obl
 | `23_refusing_comes_after_performing.obl` | Step 79 (added Dec 26): on one pair, the law that refuses a pair because u + v is already present can know that only when the comparison of u and v has been performed and was positive | 7 |
 | `24a_the_run_that_stops.obl`, `24b_the_run_that_goes_on.obl`, `24c_the_first_step_shows.obl` | Steps 79 and 81 (added Dec 26): the same 80 judgments, with the same verdicts, in a run that stopped at four items and in one with twelve. Before the first step one judgment differs | 161 |
 | `25a_row_a_sum_left_out.obl`, `25b_row_copies_refused.obl`, `25c_row_all_made.obl` | Step 81 with two pairs (added Dec 27): the same 231 judgments under three laws. The verdicts are the same when copies are refused (34 things) and when every comparison is made (58 things); 6 change when a sum is left out | 693 |
+| `26_same_firing_twice.obl` | Step 85 (added Dec 28): the language takes the same firing under two names, and a list with both has four entries, not three. No comparison tells the two apart. 3 judgments; a planted false one is rejected. |
 
 ## What I could not write in .obl, and why
 
