@@ -33,3 +33,25 @@ n=3: D=13, 12 rows | report and cell determine each other at every test: True | 
 n=5: D=121, 120 rows | report and cell determine each other at every test: True | covers(reports at S, row) exactly when |S u (S+1)| >= n-1: 32 of 32 subsets
 n=7: D=1093, 1092 rows | report and cell determine each other at every test: True | covers(reports at S, row) exactly when |S u (S+1)| >= n-1: 128 of 128 subsets
 n=33, D=2779530283277761: on 3,000 sampled rows, report and cell determine each other at all 33 tests: True
+== 5. descent-3e80-ports, sections 4 and 5: the coherent algebra of the named moves, computed directly (3-studies/exchange-and-witnesses/descent-3e80-ports/Proof.md)
+n=5 1-2-3-4-5, sensor 1-2: |X|=40, classical predictive states 10, coherent block orders [10, 10, 10, 10], commutant dimension 4, multiplicity one: True
+n=5 same plus 3-5, sensor 1-2: |X|=40, classical predictive states 10, coherent block orders [10, 10, 20], commutant dimension 3, multiplicity one: True
+n=5 same plus 3-5, sensor moved to 2-3: |X|=40, classical predictive states 40, coherent block orders [40], commutant dimension 1, multiplicity one: True
+source table: 1-2-3-4-5 gives 10 states and orders 10,10,10,10; plus 3-5 gives 10 states and orders 10,10,20; the sensor on 2-3 gives one order-40 block
+all 21 connected 5-site graphs up to isomorphism, every sensor set, both pivot orders: 6176 cases | multiplicity one, block orders summing to |X|, each a multiple of N, and N <= D <= N*C(k,floor(k/2)) (rank 0: n*max even C(n-1,j)) in all: True
+n=5 r=1: path N=10, D=10 (= N: True, 4 blocks = 2^k: True) | stem+clique N=10, D=20 (= N*C(k,floor(k/2)) = 20: True), orders N*C(k,j) for j = 0..k: True | multiplicity one: True
+n=5 r=2: path N=20, D=20 (= N: True, 2 blocks = 2^k: True) | stem+clique N=20, D=20 (= N*C(k,floor(k/2)) = 20: True), orders N*C(k,j) for j = 0..k: True | multiplicity one: True
+n=5 r=3: path N=40, D=40 (= N: True, 1 blocks = 2^k: True) | stem+clique N=40, D=40 (= N*C(k,floor(k/2)) = 40: True), orders N*C(k,j) for j = 0..k: True | multiplicity one: True
+n=6 r=1: path N=12, D=12 (= N: True, 8 blocks = 2^k: True) | stem+clique N=12, D=36 (= N*C(k,floor(k/2)) = 36: True), orders N*C(k,j) for j = 0..k: True | multiplicity one: True
+n=6 r=2: path N=24, D=24 (= N: True, 4 blocks = 2^k: True) | stem+clique N=24, D=48 (= N*C(k,floor(k/2)) = 48: True), orders N*C(k,j) for j = 0..k: True | multiplicity one: True
+n=6 r=3: path N=48, D=48 (= N: True, 2 blocks = 2^k: True) | stem+clique N=48, D=48 (= N*C(k,floor(k/2)) = 48: True), orders N*C(k,j) for j = 0..k: True | multiplicity one: True
+n=6 r=4: path N=96, D=96 (= N: True, 1 blocks = 2^k: True) | stem+clique N=96, D=96 (= N*C(k,floor(k/2)) = 96: True), orders N*C(k,j) for j = 0..k: True | multiplicity one: True
+n=7 r=1: path N=14, D=14 (= N: True, 16 blocks = 2^k: True) | stem+clique N=14, D=84 (= N*C(k,floor(k/2)) = 84: True), orders N*C(k,j) for j = 0..k: True | multiplicity one: True
+n=7 r=2: path N=28, D=28 (= N: True, 8 blocks = 2^k: True) | stem+clique N=28, D=84 (= N*C(k,floor(k/2)) = 84: True), orders N*C(k,j) for j = 0..k: True | multiplicity one: True
+n=7 r=3: path N=56, D=56 (= N: True, 4 blocks = 2^k: True) | stem+clique N=56, D=112 (= N*C(k,floor(k/2)) = 112: True), orders N*C(k,j) for j = 0..k: True | multiplicity one: True
+n=7 r=4: path N=112, D=112 (= N: True, 2 blocks = 2^k: True) | stem+clique N=112, D=112 (= N*C(k,floor(k/2)) = 112: True), orders N*C(k,j) for j = 0..k: True | multiplicity one: True
+n=7 r=5: path N=224, D=224 (= N: True, 1 blocks = 2^k: True) | stem+clique N=224, D=224 (= N*C(k,floor(k/2)) = 224: True), orders N*C(k,j) for j = 0..k: True | multiplicity one: True
+n=5 rank 0: tree N=5, D=5 (= n: True) | complete graph N=5, D=30 (= n * max over even j of C(n-1,j) = 30: True)
+n=6 rank 0: tree N=6, D=6 (= n: True) | complete graph N=6, D=60 (= n * max over even j of C(n-1,j) = 60: True)
+n=7 rank 0: tree N=7, D=7 (= n: True) | complete graph N=7, D=105 (= n * max over even j of C(n-1,j) = 105: True)
+n=12, rank 1 (not computed here: |X| = 12,288): the formula gives N = 24 and N*C(9,4) = 3024 (source: 24 and 3,024)

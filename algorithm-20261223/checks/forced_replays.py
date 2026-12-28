@@ -285,3 +285,123 @@ for _ in range(3000):
 ok33=all(covers([report(pow(3,t,D)*j%D,D) for j in sample],[cellv(pow(3,t,D)*j%D,D) for j in sample])[0] and
          covers([cellv(pow(3,t,D)*j%D,D) for j in sample],[report(pow(3,t,D)*j%D,D) for j in sample])[0] for t in range(n))
 print(f"n=33, D={D}: on 3,000 sampled rows, report and cell determine each other at all 33 tests: {ok33}")
+
+print("== 5. descent-3e80-ports, sections 4 and 5: the coherent algebra of the named moves, computed directly (3-studies/exchange-and-witnesses/descent-3e80-ports/Proof.md)")
+# Model: n sites in Z/4, exactly one site of the other parity; frame t -> +-t + c factored out. A named edge (pivot p, q)
+# acts when the parities differ: (a, b) -> (2a - b, a) mod 4. Sensors report equality of their endpoints.
+import numpy as np
+from math import comb
+def frame_rep(s): return min(tuple((sg*v+c)%4 for v in s) for sg in (1,-1) for c in range(4))
+def descent_model(n,E,piv,S):
+    X=sorted({frame_rep(s) for s in itertools.product(range(4),repeat=n) if sum(v%2 for v in s) in (1,n-1)})
+    idx={x:i for i,x in enumerate(X)}
+    def step(s,e):
+        p,q=piv[e]
+        if s[p]%2==s[q]%2: return None
+        t=list(s); t[p]=(2*s[p]-s[q])%4; t[q]=s[p]; return idx[frame_rep(tuple(t))]
+    mv=[[step(x,e) for x in X] for e in E]
+    view=[tuple(int(x[a]==x[b]) for a,b in S)+tuple(int(m[i] is None) for m in mv) for i,x in enumerate(X)]
+    return X,mv,view
+def classical_classes(X,mv,view):
+    first={}; cls=[first.setdefault(v,len(first)) for v in view]
+    while True:
+        sig=[(cls[i],)+tuple(None if m[i] is None else cls[m[i]] for m in mv) for i in range(len(X))]
+        first={}; new=[first.setdefault(s_,len(first)) for s_ in sig]
+        if len(set(new))==len(set(cls)): return new
+        cls=new
+def coherent_blocks(X,mv,view,rng):
+    """Commutant of {P_e, P_e*, sensor projectors}: matrices constant on components of the pair graph
+    (u,v) ~ (P_e u, P_e v) (both legal), and zero on components that contain a pair with different answers."""
+    M=len(X); parent=list(range(M*M))
+    def find(a):
+        while parent[a]!=a: parent[a]=parent[parent[a]]; a=parent[a]
+        return a
+    for m in mv:
+        for u in range(M):
+            if m[u] is None: continue
+            for v in range(M):
+                if m[v] is None: continue
+                a,b=find(u*M+v),find(m[u]*M+m[v])
+                if a!=b: parent[a]=b
+    bad=set(); comps={}
+    for u in range(M):
+        for v in range(M):
+            r_=find(u*M+v); comps.setdefault(r_,[]).append((u,v))
+            if view[u]!=view[v]: bad.add(r_)
+    basis=[]
+    for r_,pairs in comps.items():
+        if r_ in bad: continue
+        Y=np.zeros((M,M))
+        for u,v in pairs: Y[u,v]=1
+        basis.append(Y)
+    commutative=all(np.array_equal(A@B,B@A) for A in basis for B in basis)
+    Y=sum(rng.random()*(A+A.T) for A in basis)
+    ev=np.sort(np.linalg.eigvalsh(Y))
+    blocks_=[]; run=1
+    for a_,b_ in zip(ev,ev[1:]):
+        if abs(b_-a_)<1e-7: run+=1
+        else: blocks_.append(run); run=1
+    blocks_.append(run)
+    return sorted(blocks_),len(basis),commutative
+rng=np.random.default_rng(7)
+def case(n,E,S,piv=None):
+    piv=piv or {e:e for e in E}
+    X,mv,view=descent_model(n,E,piv,S)
+    N=len(set(classical_classes(X,mv,view)))
+    bl,dimc,comm=coherent_blocks(X,mv,view,rng)
+    return len(X),N,bl,dimc,comm
+path5=[(0,1),(1,2),(2,3),(3,4)]
+for name,E,S in [("1-2-3-4-5, sensor 1-2",path5,[(0,1)]),("same plus 3-5, sensor 1-2",path5+[(2,4)],[(0,1)]),
+                 ("same plus 3-5, sensor moved to 2-3",path5+[(2,4)],[(1,2)])]:
+    nX,N,bl,dimc,comm=case(5,E,S)
+    print(f"n=5 {name}: |X|={nX}, classical predictive states {N}, coherent block orders {bl}, commutant dimension {dimc}, multiplicity one: {comm}")
+print("source table: 1-2-3-4-5 gives 10 states and orders 10,10,10,10; plus 3-5 gives 10 states and orders 10,10,20; the sensor on 2-3 gives one order-40 block")
+# all connected graphs on 5 sites up to isomorphism, every sensor set, pivots in both orders
+allE=list(itertools.combinations(range(5),2)); seen=set(); graphs=[]
+for mask in range(1,1<<10):
+    E=[allE[i] for i in range(10) if mask>>i&1]
+    adj={i:set() for i in range(5)}
+    for a,b in E: adj[a].add(b); adj[b].add(a)
+    st=[0]; vis={0}
+    while st:
+        x=st.pop()
+        for y in adj[x]-vis: vis.add(y); st.append(y)
+    if len(vis)<5: continue
+    canon=min(tuple(sorted(tuple(sorted((p[a],p[b]))) for a,b in E)) for p in itertools.permutations(range(5)))
+    if canon in seen: continue
+    seen.add(canon); graphs.append(list(canon))
+cases=0; okall=True; worst=[]
+for E in graphs:
+    for flip in (False,True):
+        piv={e:((e[1],e[0]) if flip else e) for e in E}
+        for k in range(len(E)+1):
+            for S in itertools.combinations(E,k):
+                nX,N,bl,dimc,comm=case(5,E,list(S),piv)
+                r=(N//5).bit_length()-1; kk=5-2-r
+                upper=N*comb(kk,kk//2) if r>=1 else 5*max(comb(4,j) for j in range(0,5,2))
+                ok=comm and sum(bl)==nX and all(b%N==0 for b in bl) and N==5*2**r and N<=max(bl)<=upper
+                okall&=ok; cases+=1
+                if not ok: worst.append((E,S,flip,N,bl))
+print(f"all {len(graphs)} connected 5-site graphs up to isomorphism, every sensor set, both pivot orders: {cases} cases | "
+      f"multiplicity one, block orders summing to |X|, each a multiple of N, and N <= D <= N*C(k,floor(k/2)) (rank 0: n*max even C(n-1,j)) in all: {okall}")
+def stem_clique(n,r):
+    k=n-2-r; E=[(i,i+1) for i in range(r+1)]
+    rest=list(range(r+2,n)); clique=[r+1]+rest
+    E+= [tuple(sorted(p)) for p in itertools.combinations(clique,2)] if k>0 else []
+    return E
+for n in (5,6,7):
+    for r in range(1,n-1):
+        k=n-2-r; S=[(i,i+1) for i in range(r)]
+        Ep=[(i,i+1) for i in range(n-1)]
+        _,Np,blp,_,cp=case(n,Ep,S)
+        _,Nc,blc,_,cc=case(n,stem_clique(n,r),S)
+        want_c=sorted(n*2**r*comb(k,j) for j in range(k+1))
+        print(f"n={n} r={r}: path N={Np}, D={max(blp)} (= N: {max(blp)==Np}, {len(blp)} blocks = 2^k: {len(blp)==2**k}) | "
+              f"stem+clique N={Nc}, D={max(blc)} (= N*C(k,floor(k/2)) = {Nc*comb(k,k//2)}: {max(blc)==Nc*comb(k,k//2)}), "
+              f"orders N*C(k,j) for j = 0..k: {blc==want_c} | multiplicity one: {cp and cc}")
+for n in (5,6,7):
+    _,Nt,blt,_,_=case(n,[(i,i+1) for i in range(n-1)],[])
+    _,Nk,blk,_,_=case(n,list(itertools.combinations(range(n),2)),[])
+    best=n*max(comb(n-1,j) for j in range(0,n,2))
+    print(f"n={n} rank 0: tree N={Nt}, D={max(blt)} (= n: {max(blt)==n}) | complete graph N={Nk}, D={max(blk)} (= n * max over even j of C(n-1,j) = {best}: {max(blk)==best})")
+print("n=12, rank 1 (not computed here: |X| = 12,288): the formula gives N = 24 and N*C(9,4) =",24*comb(9,4),"(source: 24 and 3,024)")
