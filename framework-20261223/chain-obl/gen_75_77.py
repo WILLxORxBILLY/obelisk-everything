@@ -262,7 +262,7 @@ f.data("one",[1,1]); f.data("vs_x",[0,1]); f.data("vs_y",[1,0]); f.prove("force(
 def row_run(rule,rounds):
     b=lambda n,i:(n>>i)&1
     Bf=lambda x,y:(b(x,0)&b(y,1))^(b(x,1)&b(y,0))^(b(x,2)&b(y,3))^(b(x,3)&b(y,2))
-    R=[(m,m) for m in (1,2,5,8)]  # a thing is its meaning and what it was made from, so no pair makes a second one (step 85)
+    R=[(m,m) for m in (1,2,5,8)]  # each ordered pair once, as in step 58: a supplied bit (F11, step 85); with repeats 25c has 64 things
     for _ in range(rounds):
         have={d for _,d in R}; R=R+[(u[0]^v[0],(u[1],v[1])) for u in R for v in R if Bf(u[0],v[0]) and rule([m for m,_ in R],u[0],v[0]) and (u[1],v[1]) not in have]
     return [m for m,_ in R],Bf
@@ -287,5 +287,5 @@ row_file("25b_row_copies_refused",lambda R,u,v:(u^v) not in R,"""# Step 81 with 
 # Rule: refuse a comparison whose sum is already there (noCopy). After two rounds, 34 things. No sum is left out.
 # All 231 verdicts are the same as in 25c, where every comparison is made.""")
 row_file("25c_row_all_made",lambda R,u,v:True,"""# Step 81 with two pairs. Start: four things a, b, c, d in a row, each other to the next one only.
-# Rule: make every comparison, once for each ordered pair (step 85). After two rounds, 58 things.
+# Rule: make every comparison, once for each ordered pair (a supplied bit, step 85). After two rounds, 58 things; 64 with repeats.
 # All 231 verdicts are the same as in 25b, where copies are refused.""")
