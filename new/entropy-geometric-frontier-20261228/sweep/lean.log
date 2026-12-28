@@ -39,3 +39,15 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o F
 'PacketFrequency.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PacketFrequency.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
+0e414961d1d395dbfea3e89319cca0bccc13223fb774c88f9d5e07e3287a0c74  Clock.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Clock.olean Clock.lean
+'SweepClock.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepClock.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepClock.first' depends on axioms: [propext, Quot.sound]
+exit 0
+1a36fcc6a14b43d9b3bc9c521b50d5e3c537d8605fc5e2893663988502207967  Terminal.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Terminal.olean Terminal.lean
+'Terminal.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminal.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminal.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

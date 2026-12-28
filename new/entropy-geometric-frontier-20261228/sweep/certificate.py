@@ -62,6 +62,7 @@ print(subprocess.check_output(['lean','--version'],text=True).strip())
 with tempfile.TemporaryDirectory(dir=work) as tmp:
     ripple=check('Carry',Path(tmp))
     half=check('Half',Path(tmp))
+    probe=check('Probe',Path(tmp))
 def step(r,mixed):
     accum=0
     c=mixed
@@ -81,3 +82,9 @@ freq=Counter(bits(r) for r in range(512))
 assert list(freq)==list(zip(*(half[x] for x in ('h','quarter','half','near'))))
 print('Complete image (current, quarter, half, near) with multiplicities',list(freq.items()))
 print('The carry table was composed on every 9-bit input with both controls. PASS')
+def reads(i,a):
+    return (int(i>=286),int(i==286),int(i==287),int(i==0),
+            int((i,a)==(286,0)),int((i,a)==(286,1)),int((i,a)==(0,0)))
+freq=Counter(reads(i,a) for i in range(294) for a in range(512))
+assert list(freq)==list(zip(*(probe[x] for x in ('early','vzero','vone','f','exc','second','pad'))))
+print("Terminal probe image of 150528 states",list(freq.values()),'PASS')

@@ -1,0 +1,27 @@
+# Complete image of (early, exceptional profile, other profile, chosen flat,
+# all plus, second sign word on exceptional profile, one chosen flat pad).
+# First two rows report the same empty flat word. q asks for any minus.
+model Probe { case 8 }
+read early =  [0,0,0,1,1,1,1,1]
+read vzero =  [0,0,0,1,1,1,0,0]
+read vone =   [0,0,0,0,0,0,1,0]
+read f =      [1,1,0,0,0,0,0,0]
+read exc =    [0,0,0,1,0,0,0,0]
+read second = [0,0,0,0,1,0,0,0]
+read pad =    [1,0,0,0,0,0,0,0]
+read q = other(early,exc)
+read moved = other(early,second)
+read crossed = other(q,other(f,vone))
+read unguarded = other(other(early,vzero),other(f,pad))
+read zero = other(q,q)
+prove covers([early,second],moved)
+prove covers([q,f,vone],crossed)
+refute covers([early,vzero,vone,f,exc,second],unguarded)
+prove force(f,1,unguarded,"free")
+prove force(f,1,crossed,1)
+prove force(vone,1,crossed,0)
+prove force(exc,1,moved,1)
+prove force(second,1,moved,0)
+prove force(zero,0,other(other(q,moved),other(exc,second)),0)
+refute covers(q,moved)
+refute covers(q,crossed)

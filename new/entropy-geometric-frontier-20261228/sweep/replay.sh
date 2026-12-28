@@ -9,7 +9,7 @@ lean --version
 build=$(mktemp -d "${WORKDIR:-${TMPDIR:-/tmp}}/sweep.XXXXXXXX")
 export LEAN_PATH="$build:$(lake env printenv LEAN_PATH)"
 cd "$build"
-for file in tree/Tree Return Combined Cost Frequency; do
+for file in tree/Tree Return Combined Cost Frequency Clock Terminal; do
   cp "$here/$file.lean" .
   file=${file##*/}
   sha256sum "$file.lean"
