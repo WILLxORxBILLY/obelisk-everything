@@ -40,6 +40,9 @@ report "checks/NoDirection.lean (imports firing/PairLaw)" $rc "see output"
 # 1c. the Turok session files (Lean 4.36 + Mathlib, via the v6 core build)
 if [ -d "$WORK/../v6root" ] || [ -n "${V6ROOT:-}" ]; then bash "$FW/checks/turok/build.sh" "${V6ROOT:-$WORK/../v6root}" "$WORK/lean-4.36.0-linux/bin/lean"; rc=$?; report "checks/turok (13 files)" $rc "see build.sh"; fi
 
+# 1d. the Lincoln session's Bit, Start, State (Lean 4.15.0 core, built in order)
+bash "$FW/checks/lincoln/state/build.sh" "$(command -v lean)"; rc=$?; report "checks/lincoln/state (3 files)" $rc "see build.sh"
+
 # 1b. the firing rule from Billy's decisions (Lean written on charming-lamport)
 if [ -x "$WORK/lean-4.36.0-linux/bin/lean" ]; then bash "$FW/checks/firing/build.sh" "$WORK"; rc=$?; report "checks/firing (8 files)" $rc "see build.sh"; fi
 
