@@ -1,0 +1,50 @@
+# Step 96. Is [x, y] the same thing as [y, x]? One pair, signed words X, Z and J = XZ. Six products, two for each pair of words that are other.
+model Order {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+word I = word("I")
+word X = word("X")
+word Z = word("Z")
+word J = word("X", "Z")
+s0 = enact(enact(X, Z), "sign")
+s1 = enact(enact(Z, X), "sign")
+s2 = enact(enact(X, J), "sign")
+s3 = enact(enact(J, X), "sign")
+s4 = enact(enact(Z, J), "sign")
+s5 = enact(enact(J, Z), "sign")
+read sign = [s0, s1, s2, s3, s4, s5]
+# what the product means, without its sign: J, Z or X (two bits)
+read m1 = [1, 1, 0, 0, 1, 1]
+read m2 = [1, 1, 1, 1, 0, 0]
+# which of the two was first
+read first = [0, 1, 0, 1, 0, 1]
+# the meaning does not say the sign: [x, y] and [y, x] mean the same and are opposite words
+refute covers([m1, m2], sign)
+prove force([m1, m2], 0, sign, "free")
+prove force([m1, m2], 1, sign, "free")
+prove force([m1, m2], 2, sign, "free")
+# who was first repairs it, and nothing less than one bit does
+prove covers([m1, m2, first], sign)
+# swapping the makers flips the sign for every other pair: the same bit everywhere
+d0 = other(s0, s1)
+d1 = other(s2, s3)
+d2 = other(s4, s5)
+read flips = [d0, d1, d2]
+read none = [0, 0, 0]
+prove force(none, 0, flips, 1)
+# two silent words swap freely: I with X, Z and J, and each word with itself
+e0 = other(enact(enact(I, X), "sign"), enact(enact(X, I), "sign"))
+e1 = other(enact(enact(I, Z), "sign"), enact(enact(Z, I), "sign"))
+e2 = other(enact(enact(I, J), "sign"), enact(enact(J, I), "sign"))
+read free = [e0, e1, e2]
+prove force(none, 0, free, 0)
+# on meanings alone the two firings are one profile
+p = produce(a, b)
+q = produce(b, a)
+case all = [a, b, p]
+d = other(p, q)
+z = other(a, a)
+read rd = compare(d, all)
+read zero = compare(z, all)
+prove force(zero, 0, rd, 0)

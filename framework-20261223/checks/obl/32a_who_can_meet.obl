@@ -1,0 +1,22 @@
+# Step 92. Two pairs that are silent to each other, all 16 profiles (a on the first, b on the second). Charge adds over silent pairs.
+# A bare pair: neither, and three charged meanings (F5, step 23). The pair that a disclosure adds (step 59): one charged meaning, two uncharged.
+model TwoPairs {
+  case [nn, nx, nj, ny, xn, xx, xj, xy, jn, jx, jj, jy, yn, yx, yj, yy]
+}
+read first  = [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read second = [0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1]
+read added  = [0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0]
+read on_first  = [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read on_second = [0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1]
+on_both = change(on_first, on_second)
+bare = other(first, second)
+disclosed = other(first, added)
+# two bare pairs: a charged profile is never on both, so nothing charged joins them
+prove force(bare, 1, on_both, 0)
+# a profile on both is always uncharged
+prove force(on_both, 1, bare, 0)
+# a bare pair and a disclosed one: a charged profile can be on both
+prove force(disclosed, 1, on_both, "free")
+# on a bare pair the charge is the question "neither or not" itself; on the added pair it is not
+prove covers([on_second], second)
+refute covers([on_second], added)
