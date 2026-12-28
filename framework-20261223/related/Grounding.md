@@ -178,9 +178,11 @@ Run D covers one pair. It ended with a limit: with more pairs, a rule might leav
 
 | Rule | After two rounds | The 231 questions |
 |---|---|---|
-| make every comparison | 64 things | – |
+| make every comparison, once for each pair (step 85) | 58 things | – |
 | refuse copies (`noCopy`, step 79) | 34 things | all the same [`.obl`: 25b, 25c] |
 | compare only while fewer than five things are present | 10 things, three sums left out | 6 come out different [`.obl`: 25a] |
+
+(I first wrote 64. That counted six comparisons twice. By step 85 a comparison made again makes nothing new, because a thing is what it was made from. The 231 answers are the same.)
 
 The third rule names nothing and favors nothing. So "nobody is singled out" does not exclude it.
 
