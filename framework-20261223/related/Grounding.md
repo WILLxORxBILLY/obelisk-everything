@@ -1,6 +1,6 @@
 # Grounding: what the comparison can say, what it can make, and where the area results stand
 
-Agent-written, Dec 26, 2026, for Billy, by the Maldacena session. He asked to "rigorously ground everything in .obl and obelisk algorithm and theory". Four runs of the algorithm come first. Then each earlier result from this thread is traced to the register, or marked as outside it.
+Agent-written, Dec 26 and 27, 2026, for Billy, by the Maldacena session. He asked to "rigorously ground everything in .obl and obelisk algorithm and theory". Five runs of the algorithm come first. Then each earlier result from this thread is traced to the register, or marked as outside it.
 
 **[.obl]** = decided by `obelisk-lang`, with the stand-in core. **[Lean]** = every size, unless I say otherwise. **[scan]** = all cases of the size named. **[mine]** = my reading.
 
@@ -9,10 +9,10 @@ Agent-written, Dec 26, 2026, for Billy, by the Maldacena session. He asked to "r
 1. **Forced.** The comparison table is everything the comparison can say, and sums are everything it can make (steps 75 and 77). A bare start is F2's table D and nothing more.
 2. **Corrected.** I had read decision 2 as forced by decision 3. It is not. From one x and one y, a step could rewrite instead of add, and no comparison would show it.
 3. **Found by stripping a premise.** If only charged items act, the table is not enough. The least repair is the charge.
-4. **Dissolved for questions, not for counts.** Which comparisons get made (steps 79 and 81) is open in the register. But in the bare frame the answer changes nothing that any question can read. Every rule leaves the same things present, comparing the same way. It does change how many copies there are, so it matters where copies are counted (Run D).
+4. **Dissolved for questions, not for counts.** Which comparisons get made (steps 79 and 81) is open in the register. But in the bare frame the answer changes nothing that any question can read. Every rule leaves the same things present, comparing the same way. It does change how many copies there are, so it matters where copies are counted (Run D). With more pairs, a question sees one thing only: whether a sum is left out (Run E).
 5. **The area results are partly grounded.** Recovery, even crossings and "the least area is an AND" are `.obl`. The amounts (entropy, log₂ 3, the triangle law) are not. They need pooled counts, which `.obl` has no judgment for.
 
-The new `.obl` files hold 267 judgments in 18 files. All hold. A second evaluator (`algorithm-20261223/checks/obl_eval2.py`) agrees on all 267. Turned round, none of the 267 is accepted. Two files use older words (`build`; `word`, `enact`). The rest use the eight words, plus `model`, which the reader still needs.
+The new `.obl` files hold 960 judgments in 21 files. All hold. A second evaluator (`algorithm-20261223/checks/obl_eval2.py`) agrees on all 960. Turned round, none of the 960 is accepted. Two files use older words (`build`; `word`, `enact`). The rest use the eight words, plus `model`, which the reader still needs.
 
 ---
 
@@ -148,9 +148,50 @@ So every judgment has the same verdict under any two rules, at any two rounds. [
 
 **Checked against a question that does matter.** The first step can be told. Before it, "x and y disagree here" is true of everything present; after it, it is not. [Lean: `first_step_shows`; `.obl`: 24c] So decision 2, that a step leaves a new thing, is a real choice. This one is not.
 
-**Limit.** This is for one pair, which is what the bare frame has (step 60). If more pairs are supplied, a rule that leaves a pair out can leave a meaning out, and then a question can tell.
+**Limit.** This is for one pair, which is what the bare frame has (step 60). If more pairs are supplied, a rule that leaves a pair out can leave a meaning out, and then a question can tell (Run E).
 
 **Outcome.** Unify, with a condition: for every view built from questions, the open branches of steps 79 and 81 are one state.
+
+---
+
+## Run E. The same question with any number of pairs
+
+Run D covers one pair. It ended with a limit: with more pairs, a rule might leave a meaning out, and then a question could tell. This run settles when.
+
+**Formulation.** X: two runs from the same start, any start. One makes every comparison. The other follows any rule at all. S: every judgment of F15 and F16. T: which rule was followed?
+
+**Test.** Two steps. The second needs no premise on the comparison itself.
+1. Premise: some anchors tell the meanings apart (F7: things that no comparison separates have one meaning). Then judgments see exactly which meanings are present. [Lean: `answers_are_meanings`]
+2. The two runs have the same meanings at every round exactly when the rule *leaves nothing out*: the sum of any two present things that are other is there by the next round. [Lean: `same_iff_nothing_left_out`]
+
+**Force.** There are two answers, because there are two times to ask.
+- *At every round:* no question ever tells the rule from "make them all" exactly when no sum is ever late. [Lean: `no_question_tells_iff`]
+- *In the end:* the same things are present exactly when no sum is left out for good. [Lean: `same_in_the_end_iff`] A late sum shows until it comes.
+
+**The two sides, on four things in a row** (a other to b, b to c, c to d):
+
+| Rule | After two rounds | The 231 questions |
+|---|---|---|
+| make every comparison | 64 things | – |
+| refuse copies (`noCopy`, step 79) | 34 things | all the same [`.obl`: 25b, 25c] |
+| compare only while fewer than five things are present | 10 things, three sums left out | 6 come out different [`.obl`: 25a] |
+
+The third rule names nothing and favors nothing. So "nobody is singled out" does not exclude it.
+
+**What counting can show.**
+- *A count with signs: nothing.* If a comparison is made in both orders or not at all, the two new things cancel. So the signed total is that of the start, under every such rule. [Lean, any size: `signed_count_shows_no_rule`]
+- *A plain count: the rule.* One rule keeps making copies and the other stops.
+- *Shares, on one pair:* only from an uneven start. From equal counts, every rule that singles out nobody keeps them equal. [Lean: `even_stays_even`]
+
+**Where the rule belongs.** F12 says: 𝒜 is the "home of A1 (execution law) and A2 (selection)", and "the execution law and selection are _components of a formulation_". So the bare register does not owe this answer. [mine; the framework session checked the quotes and accepts the reading as mine]
+
+**Report.**
+1. *Forced:* refusing copies makes no difference to any question, from any start.
+2. *Supplied, by a formulation with several pairs:* one bit. If it asks at every round: may a sum be missing at some round? If it asks only in the end: may a sum be left out for good?
+3. *Supplied, by a formulation that counts copies:* the rule itself.
+4. *Next:* what the shares do in the long run. Notes in `checks/pending/README.md` (Lincoln session) say that with more than one pair they even out when every comparison is made. I did not check that.
+
+**Outcome.** Reduce. For questions, the fork of steps 79 and 81 is one bit, and on one pair it is no bit.
 
 ---
 
@@ -181,7 +222,7 @@ So every judgment has the same verdict under any two rules, at any two rounds. [
 - Run C treats "the law reads a comparison" and "the comparison is performed" as one act. That is decision 1's wording and O6.1's question. A formulation may separate them; then the law is not forced.
 - Run C says that every positive pair fires. It does not say that a firing leaves an item. That is still decision 2 (Run B).
 
-- `.obl` decides finite cases. The files cover one pair, or two pairs with one item. Every size is Lean.
+- `.obl` decides finite cases. The files cover one pair, two pairs with one item, or two pairs with four things in a row. Every size is Lean.
 - The charged case is a scan, not a proof.
 - `obelisk-lang` ran with the stand-in `obelisk-core`. These files do not use `compare` or `turn`, so they do not depend on its comparison code.
 - That F9's R1 is the same thing as my controlled turn is a match of descriptions. I did not prove an equivalence.
