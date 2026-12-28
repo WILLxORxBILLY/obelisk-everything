@@ -78,3 +78,7 @@ Open question. Can the minimum number of output values needed to force a particu
 ## 13 · Replace perpetual alternation by complete coverage
 
 [Tour and reversibility](progress/README.md). Coverage of every single question in minimum time still permits permanent delay. The signed family can even return after eight rounds with alternating replies. The adjacent swap was a stronger failure than expected. I checked connectedness of the agreement graph to rule out every nonconstant report, independently of the tree solver. This suggests studying which ordered blocks can force dimension growth. Background includes the previous transport and common-path results, Futures.lean at b8e969c9557e1bc8e88e1162436ba6d407d86ddd and the distinction between an admitted and a selected trace in F20.
+
+## 14 · A backward calculation for every fixed schedule
+
+[Signed requirements](progress/Backward.md). I first considered deleting blind transports with a separate sign change on every branch. Carrying requirements back through Futures.next gives an exact test on the original source, even on invalid reply strings. It also compresses every fixed program to simultaneous witnesses. On these seven labels a single bit may already require feedback. This differs from the four-output threshold for forcing the particular first question in section 8.

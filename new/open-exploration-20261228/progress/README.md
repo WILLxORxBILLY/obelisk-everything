@@ -1,5 +1,7 @@
 # What makes progress unavoidable?
 
+**[The exact power of any fixed schedule](Backward.md)** Only ten of the 31 attainable binary reports on the seven sources can be guaranteed without feedback. [Lean](Backward.lean) · [Replay](replay.sh)
+
 ## A complete tour that learns nothing
 
 Use the [seven original labels and full signed menu](../Unique.md). The question law is the archived Futures.next. One question is applied to every surviving candidate for a given transcript. A report always means a guaranteed function of the original label. The finest starting answer is A, B, C, D, E, F, C on A through G.
