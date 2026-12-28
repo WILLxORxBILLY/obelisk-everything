@@ -1,0 +1,13 @@
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+13f6a007475c20dc52b96f6a7958a402097f47e2928b7cec77a680ff8cb2446c  Twins.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Twins.olean Twins.lean
+'PacketTwins.Frame.twins_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketTwins.Frame.twin_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketTwins.Frame.swaps_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketTwins.Frame.actor' depends on axioms: [propext]
+'PacketTwins.Frame.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketTwins.Frame.walk_twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketTwins.Frame.complete_of_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketTwins.Frame.connected_of_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
