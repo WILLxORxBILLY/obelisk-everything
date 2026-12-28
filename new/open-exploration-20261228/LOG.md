@@ -62,3 +62,7 @@ Open question. Can the minimum number of output values needed to force a particu
 ## 9 · Can the expression compel an event?
 
 [Boundary and experiments](occurrence/README.md). I tried to use the dictionary's prohibition of idle states. The rebuilt theorem talks about a single operator. Native line composition even realizes a return. The exact test for positive history depends on which evidence is supplied. Next test the formulation that keeps every product, in the pending framework check F22Enacted. Does its per-query enactment survive a requirement of one continuing history?
+
+## 10 · The price of keeping the products
+
+[Exact reachability](occurrence/Majority.md). Testing a stronger quantifier than the pending F22 theorem led to an unexpected converse to the batch construction. Interchanging the roles of product and probe makes the count of each product visible in a sum of vote margins. That supplies a permanent obstruction. Filling out the batches proves it is the only obstruction. The verified singleton counterexample does not depend on allowing an expression to stop.

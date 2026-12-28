@@ -1,5 +1,7 @@
 # When does an expression imply an event?
 
+**[The majority theorem](Majority.md)** Every query can be realized separately. Two different singleton queries cannot appear on one continuing history. [Lean](Majority.lean)
+
 **No general implication to a next event.** Fix the expression, all its legal actions, even every result of every hypothetical continuation. Pick a possible first act. Designate the empty prefix as actual in one model, the one-act prefix in another. All the fixed data agree. This needs no idle action. It works again at any reachable node, counting events from there. A terminal node gives no possible next act at all. This is a countermodel to deriving occurrence from static and possibility data alone. If the semantics also restrict which runs count as complete, one must check those restrictions separately.
 
 **Exactly what can force a positive answer?** Fix an attained observation r across the admitted histories. It forces occurrence iff every admitted zero-event history is excluded by r. For a fixed start admitting the empty prefix this reduces to one test, r differs from the starting observation. Apply this to the specified evidence, including an instantiated construction if one is supplied. Evidence of a birth can settle a past event without settling a next event. An eventuality on *all complete runs* instead needs the zero-event completion to be excluded. Requiring maximal paths from a nonterminal node does this by definition. Prefix legality alone says nothing about which prefixes are complete.
