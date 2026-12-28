@@ -1,0 +1,72 @@
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+7596cfaa27edf380c6372fd710030b8bda5627ea85ca3b1c3e47ca382ac57d41  Obelisk/Recovery.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Obelisk/Recovery.olean Obelisk/Recovery.lean
+exit 0
+a03c408e3114f698e4b2669d7b388ee9458b69bf9b454e32fb384ae91c6015f6  Sharp.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Sharp.olean Sharp.lean
+'EntropyFrontier.baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.floorFlat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.attainFlat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.floorTilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.attainTilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.attainCeiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+e8c815673d1c7b74884528bc3ffab484d6e080dc5c0f8d0428ca965cc3d1e86b  Refinement.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Refinement.olean Refinement.lean
+'Obelisk.recovery_iff_constant_on_fibres' depends on axioms: [Classical.choice]
+'EntropyFrontier.momentFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.momentTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.realizeChildren' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.refinementRecovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.thresholdExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.refinementCeiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+12bb04a2e3f96ff9e61e038a9cd2fcf564f9816276bfec76e3260b9c4f80f9a4  Lower.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Lower.olean Lower.lean
+'EntropyFrontier.attainClipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.flatAllocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.lowerDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.lowerClipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.lowerThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.refinementFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.refinementFlat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.refinementInitial' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+f05db7e3fdb41037f85afeffb973a2e84f21cf3eea1c8dd7e99c4a9f2466f230  Counts.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Counts.olean Counts.lean
+'EntropyFrontier.polarBias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.integerSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.uniqueCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+eb47c5f24f1177e58cb037de863040cde7cabfd9b82bb16feee664546c7262d6  Reach.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Reach.olean Reach.lean
+'CountedReach.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountedReach.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountedReach.inverse_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountedReach.exact_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountedReach.cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountedReach.wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountedReach.inverse_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+7bcdaf759718b27d5813f75bc4fb4ccb9b5c6be0a9db620fd20ebb91d3c2959c  Obelisk/Primitives.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Obelisk/Primitives.olean Obelisk/Primitives.lean
+exit 0
+acb2257941769052af2bec8b4e085df5c6619c1af4ca0ad2af9345fed8a0b497  ObeliskV6/Analysis/Information/FormEntropy.lean
+lean -DwarningAsError=false -DautoImplicit=false -DrelaxedAutoImplicit=false -o ObeliskV6/Analysis/Information/FormEntropy.olean ObeliskV6/Analysis/Information/FormEntropy.lean
+ObeliskV6/Analysis/Information/FormEntropy.lean:198:13: warning: This simp argument is unused:
+  Pi.neg_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [neg_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+exit 0
+9f089f44a706239a06287a2024fbcec854501d63f84e7201df91ea6c29902bc5  Atlas.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Atlas.olean Atlas.lean
+'EntropyFrontier.shannon_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.recordChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

@@ -1,0 +1,121 @@
+import Obelisk.Readings.ArchimedesChart
+import Obelisk.Readings.BlochHalfBall
+import Obelisk.Recovery
+import ObeliskV6.Bridges.Information.FoldDefect
+import ObeliskV6.Bridges.Information.FoldedWall
+import ObeliskV6.Analysis.Information.FormEntropy
+import ObeliskV6.Analysis.Information.BoundaryEntropy
+import ObeliskV6.Analysis.Information.BlochBall
+import ObeliskV6.Analysis.Information.UnreadEntropy
+import ObeliskV6.Analysis.Information.FoldChannel
+
+#print axioms Obelisk.ArchimedesChart.chart_distance
+#print axioms Obelisk.ArchimedesChart.chart_setpoints
+#print axioms Obelisk.ArchimedesChart.chart_in_half_ball
+#print axioms Obelisk.ArchimedesChart.shell_slice_hatbox
+#print axioms Obelisk.ArchimedesChart.slice_ball_unique
+#print axioms Obelisk.ArchimedesChart.slope_slices_round
+#print axioms Obelisk.ArchimedesChart.euclidean_round_iff
+#print axioms Obelisk.ArchimedesChart.metric_equal_arms_iff
+#print axioms Obelisk.ArchimedesChart.block_det_mirror_odd
+#print axioms Obelisk.ArchimedesChart.coherence_eq_partner_det
+#print axioms Obelisk.ArchimedesChart.offdiag_eq_gap_product
+#print axioms Obelisk.ArchimedesChart.partner_eigenvalues_are_gaps
+#print axioms Obelisk.ArchimedesChart.cell_iff_upper_gt
+#print axioms Obelisk.ArchimedesChart.cellBox_additive_in_m
+#print axioms Obelisk.ArchimedesChart.cellBox_translation_invariant_in_m
+#print axioms Obelisk.ArchimedesChart.flat_is_quadrant
+#print axioms Obelisk.ArchimedesChart.interval_isometry
+#print axioms Obelisk.BlochHalfBall.transverseSq_eq_departure_mul
+#print axioms Obelisk.BlochHalfBall.setpoints_carry_diagonal_states
+#print axioms Obelisk.BlochHalfBall.contract_scales_bloch
+#print axioms Obelisk.BlochHalfBall.coherence_zero_iff_interface
+#print axioms Obelisk.BlochHalfBall.cell_iff_in_ball_off_equator
+#print axioms Obelisk.BlochHalfBall.blochFor_sampleCell
+#print axioms Obelisk.recovery_iff_constant_on_fibres
+#print axioms ObeliskV6.Bridges.Information.FoldDefect.cond_sq_three
+#print axioms ObeliskV6.Bridges.Information.FoldDefect.cond_sq_four
+#print axioms ObeliskV6.Bridges.Information.FoldDefect.local_action_three
+#print axioms ObeliskV6.Bridges.Information.FoldDefect.local_action_four
+#print axioms ObeliskV6.Bridges.Information.FoldDefect.erases_Z_three
+#print axioms ObeliskV6.Bridges.Information.FoldDefect.erases_Z_four
+#print axioms ObeliskV6.Bridges.Information.FoldDefect.eta_same_three
+#print axioms ObeliskV6.Bridges.Information.FoldDefect.eta_same_four
+#print axioms ObeliskV6.Bridges.Information.FoldedWall.auts_are_automorphisms
+#print axioms ObeliskV6.Bridges.Information.FoldedWall.graphOf_id
+#print axioms ObeliskV6.Bridges.Information.FoldedWall.graphOf_swap
+#print axioms ObeliskV6.Bridges.Information.FoldedWall.graphs_lagrangian
+#print axioms ObeliskV6.Bridges.Information.FoldedWall.entangled_are_graphs
+#print axioms ObeliskV6.Bridges.Information.FoldedWall.bosonic_count
+#print axioms ObeliskV6.Bridges.Information.FoldedWall.bosonic_products
+#print axioms ObeliskV6.Bridges.Information.FoldedWall.isometries
+#print axioms ObeliskV6.Bridges.Information.FoldedWall.graph_bosonic_iff
+#print axioms ObeliskV6.Bridges.Information.FoldedWall.bosonic_entangled
+#print axioms ObeliskV6.Bridges.Information.FoldedWall.vacua_are_graphs
+#print axioms ObeliskV6.Bridges.Information.FoldedWall.exchange_invariant_bosonic
+#print axioms ObeliskV6.Bridges.Information.FoldedWall.product_vacuum_fermionic
+#print axioms ObeliskV6.Bridges.Information.FoldedWall.cell_swap_invariant_bosonic
+#print axioms ObeliskV6.Analysis.Information.FormEntropy.det_state
+#print axioms ObeliskV6.Analysis.Information.FormEntropy.eigen_roots
+#print axioms ObeliskV6.Analysis.Information.FormEntropy.magnitude_of_det
+#print axioms ObeliskV6.Analysis.Information.FormEntropy.spectral_function_of_det
+#print axioms ObeliskV6.Analysis.Information.FormEntropy.purity_det
+#print axioms ObeliskV6.Analysis.Information.FormEntropy.shannon_strictAnti
+#print axioms ObeliskV6.Analysis.Information.FormEntropy.collision_strictAnti
+#print axioms ObeliskV6.Analysis.Information.FormEntropy.tsallis_strictAnti
+#print axioms ObeliskV6.Analysis.Information.FormEntropy.boundary_iff_equal
+#print axioms ObeliskV6.Analysis.Information.FormEntropy.exterior_iff_lower
+#print axioms ObeliskV6.Analysis.Information.FormEntropy.interior_iff_higher
+#print axioms ObeliskV6.Analysis.Information.FormEntropy.point_on_boundary_iff_entropy
+#print axioms ObeliskV6.Analysis.Information.FormEntropy.point_exterior_iff_entropy
+#print axioms ObeliskV6.Analysis.Information.FormEntropy.entropies_mark_boundary
+#print axioms ObeliskV6.Analysis.Information.FormEntropy.fisher_binary
+#print axioms ObeliskV6.Analysis.Information.FormEntropy.arcsin_normalises
+#print axioms ObeliskV6.Analysis.Information.FormEntropy.weighted_angle
+#print axioms ObeliskV6.Analysis.Information.FormEntropy.fortyfive_iff_equal_weights
+#print axioms ObeliskV6.Analysis.Information.FormEntropy.sqrt_two_sq
+#print axioms ObeliskV6.Analysis.Information.FormEntropy.boundary_profile_deriv
+#print axioms ObeliskV6.Analysis.Information.FormEntropy.boundary_curvature
+#print axioms ObeliskV6.Analysis.Information.FormEntropy.base_curvature
+#print axioms ObeliskV6.Analysis.Information.FormEntropy.curvature_ratio
+#print axioms ObeliskV6.Analysis.Information.BoundaryEntropy.shannon_eq_ent
+#print axioms ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost_eq_shannon
+#print axioms ObeliskV6.Analysis.Information.BoundaryEntropy.fold_cost_eq
+#print axioms ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost_strictAnti
+#print axioms ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost_zero
+#print axioms ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost_one
+#print axioms ObeliskV6.Analysis.Information.BoundaryEntropy.pure_cost_is_order_parameter
+#print axioms ObeliskV6.Analysis.Information.BoundaryEntropy.qubit_fold_cost
+#print axioms ObeliskV6.Analysis.Information.BoundaryEntropy.boundary_iff_cost_eq
+#print axioms ObeliskV6.Analysis.Information.BoundaryEntropy.exterior_iff_cost_gt
+#print axioms ObeliskV6.Analysis.Information.BlochBall.hilbert_eq_hilb
+#print axioms ObeliskV6.Analysis.Information.BlochBall.det4_state
+#print axioms ObeliskV6.Analysis.Information.BlochBall.lor4_omega
+#print axioms ObeliskV6.Analysis.Information.BlochBall.factor_through_r
+#print axioms ObeliskV6.Analysis.Information.BlochBall.hilbert4_omega
+#print axioms ObeliskV6.Analysis.Information.BlochBall.hilb_ratio
+#print axioms ObeliskV6.Analysis.Information.BlochBall.ratio_states
+#print axioms ObeliskV6.Analysis.Information.BlochBall.shannon_neg
+#print axioms ObeliskV6.Analysis.Information.BlochBall.dot_sq_le
+#print axioms ObeliskV6.Analysis.Information.BlochBall.readEnt_ge
+#print axioms ObeliskV6.Analysis.Information.BlochBall.readEnt_eq_iff
+#print axioms ObeliskV6.Analysis.Information.UnreadEntropy.hasDerivAt_F
+#print axioms ObeliskV6.Analysis.Information.UnreadEntropy.hasDerivAt_G
+#print axioms ObeliskV6.Analysis.Information.UnreadEntropy.G_zero
+#print axioms ObeliskV6.Analysis.Information.UnreadEntropy.G_concave
+#print axioms ObeliskV6.Analysis.Information.UnreadEntropy.G_chord
+#print axioms ObeliskV6.Analysis.Information.UnreadEntropy.F_zero
+#print axioms ObeliskV6.Analysis.Information.UnreadEntropy.F_one
+#print axioms ObeliskV6.Analysis.Information.UnreadEntropy.F_continuous
+#print axioms ObeliskV6.Analysis.Information.UnreadEntropy.F_nonneg
+#print axioms ObeliskV6.Analysis.Information.UnreadEntropy.vn_deficit_le
+#print axioms ObeliskV6.Analysis.Information.UnreadEntropy.min_deficit_eq
+#print axioms ObeliskV6.Analysis.Information.UnreadEntropy.collision_deficit_eq
+#print axioms ObeliskV6.Analysis.Information.FoldChannel.cond_sq
+#print axioms ObeliskV6.Analysis.Information.FoldChannel.fold_comm
+#print axioms ObeliskV6.Analysis.Information.FoldChannel.fold_idem
+#print axioms ObeliskV6.Analysis.Information.FoldChannel.fold_eq_self_iff
+#print axioms ObeliskV6.Analysis.Information.FoldChannel.fold_mul_left
+#print axioms ObeliskV6.Analysis.Information.FoldChannel.fold_mul_right
+#print axioms ObeliskV6.Analysis.Information.FoldChannel.defect_factors_through_fold
+#print axioms ObeliskV6.Analysis.Information.FoldChannel.foldBit_is_fold
