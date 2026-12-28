@@ -57,6 +57,7 @@ Agent-written, 2026-12-24 to 26. Forty-nine programs, in the 32-word language, r
 | `47-Compose` | Links compose by other | F15, F16, F18 | |
 | `48-Axes` | The largest sets of mutually other questions on three and four wires | F8, F15 | |
 | `49-SharedI` | Each site's Y from its own i-wire; Y Y is the i-wires' meeting times J J | F8, F15 | |
+| `50-Pairing` | Eight ends as words on four wires. Four questions on four ends each, one the Y on the four exterior ends: silent to each other, and every line is other to one of them. With them forced, no end has a partner | F8, F15 | |
 
 ## What was proved here before, and by whom it should be credited
 
@@ -479,6 +480,19 @@ With more lines the number is larger, and still has an end: 96 for three lines, 
 So a port to the inside is an act that is other to both. What must be kept depends on which acts are possible. My guess for the first number was 3. The compiler refused it.
 
 **In `5-Port`, the difference is in the receipt, not in a claim.** Lines through one port with their other ends at 1 and 3, and at 5 and 7, leave lines of the same size (4). 1 and 5 leave 16. That is the difference, squared.
+
+## Which states are pairings
+
+Step 29 put in that the state is a pairing of ends: each end has one partner. Step 31's law decides when it is one (`../checks/Pairing.lean`, 12 theorems; `../checks/pairing_checks.py`; `50-Pairing`). The law is: ask c; keep every forced charge silent to c; add c.
+
+- **Lines make a pairing, from anywhere** (`pairing_from_lines`). From any full state, ask the N lines of a pairing, one by one. The state is then that pairing. The law gives this for any full set of questions that are silent to each other (`reached`), and the law keeps a state full (`ask_full`). Proved for any number of ends.
+- **Lines keep it.** In a pairing, ask a line between unlike ends. The state is a pairing again, with partners changed (step 29). Checked on every pairing of 4 + 4 ends and every such line.
+- **A forced line lies inside or outside every forced charge** (`line_inside`). A partner is always of the other kind. So a forced question that is on exterior ends only leaves each of those ends with no partner (`no_partner`). Proved for any number of ends.
+- **Fullness alone does not make a pairing** (`S8_full`, `S8_no_line`, `comb_questions`). On 4 + 4 ends, four questions, each on four ends, are silent to each other and leave no room. The first is a Y of step 29: the four exterior ends. Every line is other to one of the four. So the state they force has no line at all, and every line is exactly one whole bit. It is reached by asking the four, from any full state (`S8_reached`). On real amounts too: after the four, all 16 charges of the state are forced and all 28 lines are exactly balanced (20 random starts).
+- **In .obl** (`50-Pairing`, 112 claims, by the compiler): the eight ends as words on four wires and their two kinds; the four questions; that every two of them are silent; and each of the 28 lines, a question between unlike ends and a turn between like ends, with one of the four it is other to.
+- **Counted** (`pairing_checks.py`). Full states of questions on N + N ends: 1, 2 and 6 for N = 1, 2 and 3, all of them pairings. For N = 4: 30, of which 24 are pairings and 6 have no line. None is in between. A state has no line exactly when it forces the Y on the four exterior ends, and exactly when it forces the Y on the four interior ends.
+
+**So the state is a pairing when lines made it.** Answering a question on four ends of one kind, such as Y, takes the partners of those ends away. Asking lines gives them back. This takes the place of what step 29 put in.
 
 ## What could not be written in .obl
 
