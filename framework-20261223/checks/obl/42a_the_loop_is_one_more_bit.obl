@@ -1,0 +1,46 @@
+# Step 108. Three start items x, y, z, each other to the other two: six charged meanings on four charge planes, and x + y + z is silent and uncharged.
+# All 16 rules that are the same for [u, v] and [v, u]: one bit for each plane. f_last is the plane of x + y, x + z, y + z.
+model Rules {
+  case [r0000, r0001, r0010, r0011, r0100, r0101, r0110, r0111, r1000, r1001, r1010, r1011, r1100, r1101, r1110, r1111]
+}
+read f_xy = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read f_xz = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read f_yz = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read f_last = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read zero = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+loop = other(other(f_xy, f_xz), other(f_yz, f_last))
+# the loop of the four planes: [[y, x], [z, x]] against [y, z]. It is free
+prove force(zero, 0, loop, "free")
+# after a turn by any of the six, the bits move, and the loop does not
+l_x = other(other(f_xy, f_xz), other(f_last, f_yz))
+e_x = other(l_x, loop)
+prove force(zero, 0, e_x, 0)
+m_x = other(f_yz, f_last)
+prove force(zero, 0, m_x, "free")
+l_y = other(other(f_xy, f_last), other(f_yz, f_xz))
+e_y = other(l_y, loop)
+prove force(zero, 0, e_y, 0)
+m_y = other(f_xz, f_last)
+prove force(zero, 0, m_y, "free")
+l_z = other(other(f_last, f_xz), other(f_yz, f_xy))
+e_z = other(l_z, loop)
+prove force(zero, 0, e_z, 0)
+m_z = other(f_xy, f_last)
+prove force(zero, 0, m_z, "free")
+l_xy = other(other(f_xy, f_yz), other(f_xz, f_last))
+e_xy = other(l_xy, loop)
+prove force(zero, 0, e_xy, 0)
+m_xy = other(f_xz, f_yz)
+prove force(zero, 0, m_xy, "free")
+l_xz = other(other(f_yz, f_xz), other(f_xy, f_last))
+e_xz = other(l_xz, loop)
+prove force(zero, 0, e_xz, 0)
+m_xz = other(f_xy, f_yz)
+prove force(zero, 0, m_xz, "free")
+l_yz = other(other(f_xz, f_xy), other(f_yz, f_last))
+e_yz = other(l_yz, loop)
+prove force(zero, 0, e_yz, 0)
+m_yz = other(f_xy, f_xz)
+prove force(zero, 0, m_yz, "free")
+# the loop is not told by three planes
+refute covers([f_xy, f_xz, f_yz], loop)
