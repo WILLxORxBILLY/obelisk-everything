@@ -67,3 +67,8 @@ projections of h, k, l, d: [12, 14, 15, 8] (source 12, 14, 15, 8) | k^2 = h^2 = 
 boundary of the chain = H cycle + J cycle: True | H cycle inside H: True J cycle inside J: True | b u r pairs to 1 on the H cycle (source 1)
 order-64 extension: a group: True | binary kernel central: True | onto E: True | eta = t is a lift: True | requirement 2 with w = 0, alpha = v on H, beta = 0 on J (d v = b u r on H): True
 so: no lift on E (order 16); order 32 forces the extension above (the source's divisibility argument), which fails requirement 2; order 64 meets both. The least order is 64: True
+== 8. record-optimum: the last three-qubit crossing t3 (3-studies/exchange-and-witnesses/01a2820c-untracked-v7/record-optimum/Crossing.md)
+Q - S at t = 0.01, 0.1, 1/5: ['0.71341594', '3.69996641', '1.97180095'] all positive: True | at 1/4: -0.2655235 negative: True
+crossing t3 = 0.2448655773068702 | inside the stated bracket (0.2448655773068, 0.2448655773069): True
+below 1/5: the coefficients 76, 56 and -C(8,j) f_j; all Bernstein coefficients on r in [0, 1/4] positive: True | the simple row is below the optimum on a grid: True
+S' on [1/5, 1/4]: least Bernstein coefficient 43.151872 > 43: True | S(1/4) = 917/128 > 7: True | |dQ/dt| < 38 on a grid of [1/5, 1/4]: True

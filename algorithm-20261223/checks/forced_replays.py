@@ -532,3 +532,56 @@ print("order-64 extension: a group:",E64.is_group(),"| binary kernel central:",c
       "| requirement 2 with w = 0, alpha = v on H, beta = 0 on J (d v = b u r on H):",req2_64)
 print("so: no lift on E (order 16); order 32 forces the extension above (the source's divisibility argument), which fails requirement 2;",
       "order 64 meets both. The least order is 64:", (not lift_exists(E16)) and (not r2_32) and E64.is_group() and lift64 and req2_64)
+
+print("== 8. record-optimum: the last three-qubit crossing t3 (3-studies/exchange-and-witnesses/01a2820c-untracked-v7/record-optimum/Crossing.md)")
+from decimal import Decimal as Dm, getcontext
+from fractions import Fraction as Fr
+getcontext().prec=50
+fS=(0,1,4,11,24,45,60,55,112)
+def Tj(t): return [comb(8,j)*t**j*(1-t)**(8-j) for j in range(9)]
+def Q3(t):                       # the stated exact three-qubit law, pair units (README, "The exact law")
+    T=Tj(t); r=t/(1-t)
+    D=lambda s:7*(T[0]+T[8])/(1-7*s)**2-(T[2]+T[6])/s**2+15*T[4]/(1-3*s)**2
+    s=Dm(1)/18
+    if D(s)<0:
+        lo,hi=Dm(1)/18,Dm(1)/8
+        for _ in range(170):
+            mid=(lo+hi)/2
+            if D(mid)<0: lo=mid
+            else: hi=mid
+        s=(lo+hi)/2
+    b=min(s,2*r/(1+14*r))
+    z=[1-7*b,Dm(1)/8,b,Dm(1)/8,(1-3*s)/5,Dm(1)/8,s,Dm(1)/8,1-7*s]
+    return sum(T[j]/z[j] for j in range(9))-1
+def Sst(t): return sum(f*T for f,T in zip(fS,Tj(t)))
+gap=lambda t:Q3(t)-Sst(t)
+lo,hi=Dm(1)/5,Dm(1)/4
+print("Q - S at t = 0.01, 0.1, 1/5:",[str(gap(Dm(x)))[:10] for x in ("0.01","0.1","0.2")],"all positive:",all(gap(Dm(x))>0 for x in ("0.01","0.1","0.2")),
+      "| at 1/4:",str(gap(Dm("0.25")))[:10],"negative:",gap(Dm("0.25"))<0)
+for _ in range(170):
+    mid=(lo+hi)/2
+    if gap(mid)>0: lo=mid
+    else: hi=mid
+print("crossing t3 =",str((lo+hi)/2)[:18],"| inside the stated bracket (0.2448655773068, 0.2448655773069):",Dm("0.2448655773068")<lo and hi<Dm("0.2448655773069"))
+def bernstein(coeffs,a,b_):      # coefficients c_k of p(x) = sum c_k x^k; Bernstein coefficients on [a, b_]
+    n=len(coeffs)-1
+    # substitute x = a + (b_-a) u, then convert the power basis in u to Bernstein
+    pu=[Fr(0)]*(n+1)
+    for k,c in enumerate(coeffs):
+        for i in range(k+1): pu[i]+=c*comb(k,i)*a**(k-i)*(b_-a)**i
+    return [sum(Fr(comb(j,i),comb(n,i))*pu[i] for i in range(j+1)) for j in range(n+1)]
+# below 1/5: (7T1 + 6T2 + 2 sqrt(7 T0 T2) - S) (1+r)^8 / r = 76 + 56 r - sum_{j>=3} C(8,j) f_j r^(j-1), for r in (0, 1/4]
+poly=[Fr(76),Fr(56)]+[Fr(-comb(8,j)*fS[j]) for j in range(3,9)]
+bz=bernstein(poly,Fr(0),Fr(1,4))
+print("below 1/5: the coefficients 76, 56 and -C(8,j) f_j; all Bernstein coefficients on r in [0, 1/4] positive:",all(c>0 for c in bz),
+      "| the simple row is below the optimum on a grid:",all(Q3(Dm(k)/200)>=7*Tj(Dm(k)/200)[1]+6*Tj(Dm(k)/200)[2]+2*(7*Tj(Dm(k)/200)[0]*Tj(Dm(k)/200)[2]).sqrt()-Dm("1e-30") for k in range(1,41)))
+# between 1/5 and 1/4: S' > 43 by exact Bernstein coefficients; S(1/4) = 917/128 > 7
+Spoly=[Fr(0)]*9
+for j,f in enumerate(fS):
+    for i in range(9-j):         # C(8,j) t^j (1-t)^(8-j)
+        Spoly[j+i]+=f*comb(8,j)*comb(8-j,i)*(-1)**i
+dS=[k*Spoly[k] for k in range(1,9)]
+bd=bernstein(dS,Fr(1,5),Fr(1,4))
+S14=sum(c*Fr(1,4)**k for k,c in enumerate(Spoly))
+print("S' on [1/5, 1/4]: least Bernstein coefficient",float(min(bd)),"> 43:",min(bd)>43,"| S(1/4) =",S14,"> 7:",S14>7,
+      "| |dQ/dt| < 38 on a grid of [1/5, 1/4]:",all(abs((Q3(Dm(k)/400+Dm("1e-12"))-Q3(Dm(k)/400))/Dm("1e-12"))<38 for k in range(80,101)))

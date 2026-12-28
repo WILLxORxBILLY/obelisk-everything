@@ -58,7 +58,7 @@ When files arrive, rerun `checks/run_all.py` and `checks/obl_eval2.py` over the 
   - the quantum lower bounds;
   - the minimum of 17 under full symmetry;
   - β;
-  - the stabilizer crossing;
+  - the stabilizer polynomial's validity through 1/4 (`record-optimum`; the crossing itself is checked);
   - every "for all n" claim.
 
 ## 4. Concrete next work (an agent can do these)
