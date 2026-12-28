@@ -6,7 +6,10 @@ One-premise check: "an expression continues as itself", read as two conditions o
   continuation:  some change never stops -> both readings keep coming back (on every recurring path).
 Model (the overnight Beal model): the record is the last k readings; a deterministic rule g gives the next
 reading from the record; the record shifts. Conditions are put only on the recurring paths (cycles), so
-neither reachability, nor reversibility, nor minimum memory is assumed. Plain Python 3; prints PASS/FAIL."""
+neither reachability, nor reversibility, nor minimum memory is assumed. Plain Python 3; prints PASS/FAIL.
+Corrected Dec 28 (audit M4a-32, M4a-15): check 7 used a hard-coded word 0011, so it could not test the rule; it now
+takes the futures from the rule found in check 2. Check 8 now separates one cycle through all eight states (mutual
+reachability) from reaching every state from some start."""
 from itertools import product
 from fractions import Fraction as Fr
 
@@ -101,18 +104,33 @@ law = {s: M[piv.index(idx[s])][4] for s in st2} if unique else {}
 uniform = unique and all(v == Fr(1, 4) for v in law.values())
 p_same = (sum(p for s, p in law.items() if step(s)[-1] == s[-1]) / sum(law.values())) if unique else None
 print(('PASS' if uniform and p_same == Fr(1, 2) else 'FAIL') + ' 6 solved exactly: the step has one stationary law, it is uniform, and given one reading the next is the same with chance %s (evenly split); given two it is forced by construction' % p_same)
-# 7. state as future-equivalence (F22): the four phases of 0011... have four different futures, so the state is the pair
-w = [0, 0, 1, 1]
-futures = {tuple(w[(i + j) % 4] for j in range(8)) for i in range(4)}
-print(('PASS' if len(futures) == 4 else 'FAIL') + ' 7 the shown word 0011... has exactly four future classes (F22 state, which F22 itself calls the minimal machine)')
+# 7. state as future-equivalence (F22). (Corrected Dec 28, audit M4a-32: the word was hard-coded as 0011, so the
+#    check could not fail and did not test the rule.) Now the rule found in check 2 generates the futures: from each
+#    state of its cycle, the next 8 readings. Four different futures mean the state is the pair.
+def future(s, n=8):
+    out = []
+    for _ in range(n):
+        s = step(s); out.append(s[-1])
+    return tuple(out)
+futures = {future(s) for s in cs[0]} if single else set()
+w = ''.join(str(s[-1]) for s in cs[0]) if single else ''
+print(('PASS' if single and len(futures) == 4 else 'FAIL') + ' 7 the rule of check 2 shows the word %s, repeated; its four states have four different futures (F22 state, which F22 itself calls the minimal machine)' % w)
 
-# 8. (added after audit) with three readings, no surviving rule is reversible or reaches every state:
-#    reachability and reversibility in check 3 come from the record size, not the conditions.
-st3 = list(product((0, 1), repeat=3)); rev3 = reach3 = 0
+# 8. (added after audit; corrected Dec 28, audit M4a-15) with three readings, no surviving rule is reversible or has
+#    one cycle through all eight states (mutual reachability). Two of the 12 still reach every state from some start,
+#    through a path that runs into a shorter cycle. Mutual reachability and reversibility in check 3 come from the
+#    record size, not the conditions.
+st3 = list(product((0, 1), repeat=3)); rev3 = cyc3 = reach3 = 0
+def orbit(s, stp):
+    seen = set()
+    while s not in seen:
+        seen.add(s); s = stp(s)
+    return seen
 for g3, cs3, step3 in res[3]:
     rev3 += len({step3(s) for s in st3}) == 8
-    reach3 += any(len(c) == 8 for c in cs3)
-print(('PASS' if rev3 == 0 and reach3 == 0 and len(res[3]) == 12 else 'FAIL') + ' 8 three readings: 12 rules survive, %d reversible, %d reach every state' % (rev3, reach3))
+    cyc3 += any(len(c) == 8 for c in cs3)
+    reach3 += any(len(orbit(s, step3)) == 8 for s in st3)
+print(('PASS' if rev3 == 0 and cyc3 == 0 and reach3 == 2 and len(res[3]) == 12 else 'FAIL') + ' 8 three readings: 12 rules survive, %d reversible, %d with one cycle through all eight states; %d reach every state from some start, through a path into a shorter cycle' % (rev3, cyc3, reach3))
 # 9. (added after audit) the 0011 law fails the weight theorem's window test
 from fractions import Fraction as Fr2
 w4 = [0, 0, 1, 1]

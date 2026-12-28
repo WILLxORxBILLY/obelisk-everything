@@ -1,11 +1,17 @@
 """Do kept witnesses count as new items? Exhaustive on the V6 binary alternating space, N = 4 and 16.
 Own code, plain Python 3. A witness is a turn T_a on x plus the kept fired bit m = B(a,x) (if the turn was applied).
-As an item (F1: specified by its relationships; F13: meaning = profile), the witness is what it shows each probe p:
+As an item (read as fixed by its relationships, reading E; F1 says items "may be specified" so; F13: meaning = profile), the
+witness is what it shows each probe p:
 the change in p's reading, B(p, x) + B(p, T_a x).
-Corrected Dec 28 (audit L1-16, L1-17): checks 2 and 3 used to start from every element of V, so they could not fail.
-They now start from smaller item sets, where a new profile could appear, and a contrast run (closing under produce,
-x + y) shows the same test does find new profiles. Check 6 is a bound by construction and is now printed as NOTE, not
-PASS. Check 7 used to test a ^ a == 0; it now tests the parity rule on witness profiles for every actor and two targets."""
+Corrected Dec 28 (audit L1-16, L1-17): checks 2 and 3 used to start from every element of V. Check 6 is a bound by
+construction and is now printed as NOTE, not PASS. Check 7 used to test a ^ a == 0; it now tests the parity rule on
+witness profiles for every actor and two targets.
+Corrected again Dec 28 (audit M4a-11, M5-10, M4a-24): a witness item is its actor or zero (check 1), so closing any
+start set under witnesses adds at most zero, whatever the start set. Checks 2 and 3 follow from check 1 and cannot
+fail, so they are printed as NOTE, not PASS. The contrasts 2b and 3b are computed and can fail: they show only that the
+closure routine finds new profiles and new positive comparisons when there are some (closing under produce, x + y).
+Part 5 counts turn sequences ((N - 1)^L words over the nonzero actors); that every witness profile lies in V is true by
+definition and is not computed."""
 from itertools import product, combinations
 def space(k):
     def B(u, v):
@@ -28,8 +34,9 @@ for k in (1, 2):
     # 1. the witness's profile is the profile of the actor (fired) or of zero (not fired)
     c1 = all(tuple(B(p, x) ^ B(p, T(a, x)) for p in P) == prof(a if B(a, x) else 0) for a in P for x in P)
     check(' 1 a kept witness shows each probe exactly what its actor shows (or nothing, if the turn did not fire)', c1)
-    # 2. start from smaller item sets S (not closed under XOR), close under witnesses three rounds,
-    #    and test that no profile outside S and zero appears. Contrast: closing under produce does add profiles.
+    # 2. start from item sets S (at N = 4 every nonempty subset, one of them all of V), close under witnesses three
+    #    rounds, and see that no profile outside S and zero appears. This follows from check 1 (a witness item is its
+    #    actor or zero), so it is a NOTE. Contrast 2b, which can fail: closing under produce does add profiles.
     if N == 4:
         starts = [set(c) for r in range(1, N + 1) for c in combinations(P, r)]
     else:
@@ -41,26 +48,36 @@ for k in (1, 2):
         return cur
     wit = lambda a, x: x ^ T(a, x)                                 # the witness item, as a vector
     prod_ = lambda x, y: (x ^ y) if B(x, y) else 0                 # .obl produce, F(x,y) = B(x,y)(x + y)
-    ok2 = all({prof(v) for v in close(S, wit)} <= {prof(v) for v in S | {0}} for S in starts)
+    held2 = sum(1 for S in starts if {prof(v) for v in close(S, wit)} <= {prof(v) for v in S | {0}})
     grew = sum(1 for S in starts if not {prof(v) for v in close(S, prod_)} <= {prof(v) for v in S | {0}})
-    check(' 2 from %d smaller start sets, closing under witnesses three rounds adds no profile outside the start set and zero'
-          ' (contrast: closing under produce adds new profiles from %d of them)' % (len(starts), grew), ok2 and grew > 0)
-    # 3. so the positive comparisons among items stay the same; under produce they grow
+    smaller = sum(1 for S in starts if S != set(P))
+    print('NOTE  2 (not a test: it follows from check 1, a witness item is its actor or zero, so it cannot fail for any start'
+          ' set) from %d start sets (%d smaller than V), closing under witnesses three rounds adds no profile outside the start'
+          ' set and zero: holds for %d of them' % (len(starts), smaller, held2))
+    check(' 2b contrast, a test of the closure routine: closing the same start sets under produce adds new profiles'
+          ' from %d of them' % grew, grew > 0)
+    # 3. so the positive comparisons among items stay the same (adding zero adds no positive pair): a NOTE.
+    #    Contrast 3b, which can fail: under produce they grow.
     npos = lambda C: sum(B(u, v) for u, v in combinations(sorted(C), 2))
-    ok3 = all(npos(close(S, wit)) == npos(S) for S in starts)
+    held3 = sum(1 for S in starts if npos(close(S, wit)) == npos(S))
     grew3 = sum(1 for S in starts if npos(close(S, prod_)) > npos(S))
-    check(' 3 from the same start sets, the positive comparisons among items do not change after witnesses are added'
-          ' (contrast: under produce they grow from %d of them)' % grew3, ok3 and grew3 > 0)
+    print('NOTE  3 (not a test: it follows from check 1, since adding zero adds no positive pair) from the same start sets,'
+          ' the positive comparisons among items do not change after witnesses are added: holds for %d of %d'
+          % (held3, len(starts)))
+    check(' 3b contrast, a test of the closure routine: under produce the positive comparisons grow from %d of them' % grew3,
+          grew3 > 0)
     pos = npos(P)
     print('    (with every element of V as an item, as in the earlier version: %d positive comparisons; nothing can be added inside V)' % pos)
     # 4. the fired bit is new relative to the final state, not relative to actor and before-state
     c4 = all(B(a, x) == (1 if T(a, x) != x else 0) for a in P for x in P)
     check(' 4 the fired bit is fixed by actor and before-state (it is B(a,x)); it is new only against the final state', c4)
-    # 5. traces do grow: distinct sequences of turns (actors), while their witnesses' profiles stay inside the N profiles
+    # 5. traces do grow: distinct sequences of turns (actors). That every witness profile lies in V (N elements) is
+    #    true by definition; it is not computed here.
     seqs = {()}
     for L in range(1, 4):
         seqs = {s + (a,) for s in seqs for a in P if a}
-        print('    turn sequences of length %d: %d distinct traces; profiles of their witnesses: at most %d' % (L, len(seqs), N))
+        print('    turn sequences of length %d: %d distinct traces (%d^%d words over the nonzero actors); every witness profile'
+              ' lies in V, which has %d elements (by definition, not computed)' % (L, len(seqs), N - 1, L, N))
     # 6. F22: traces merged by identical futures. State = current point; actions = turns by nonzero actors;
     #    view = reading of one fixed nonzero probe. Count classes of traces up to length 3, futures up to length 3.
     p0 = 1; start = 0b10 if N > 1 else 0

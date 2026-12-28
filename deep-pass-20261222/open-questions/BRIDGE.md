@@ -10,7 +10,7 @@ Agent-written, 2026-12-25 (UTC). The Dec 22 synthesis: "The later Beal predictiv
 
 ## What comes out (corrected after the third audit)
 
-- **The operator route's condition holds.** With the current reading as record, the next reading as signed answer, and Beal's uniform law, PTP = 0: given the current reading, the next reading is evenly split. So the operator route applies to Beal's system with the step's stationary law (uniform) as the measure. (corrected Dec 28, audit L1-49) That is the "compatible" of Q258, made exact for this record.
+- **The operator route's condition holds.** With the current reading as record, the next reading as signed answer, and the step's stationary law (uniform) as the measure, PTP = 0: given the current reading, the next reading is evenly split. (corrected Dec 28, audit M4a-34) So the operator route applies to Beal's system with the step's stationary law (uniform) as the measure. (corrected Dec 28, audit L1-49) That is the "compatible" of Q258, made exact for this record.
 - **The operator route's turn:** (JT)² = −I on all four functions; the minimal carrier is everything here. JT turns two planes: (constant, answer) and (record, record × answer).
 - **Beal's step, acting on functions:** U⁴ = I, but U² ≠ −I. U turns one plane, (record, answer), sending the record to the answer and the answer to minus the record. It leaves the constant fixed and negates record × answer.
 - **For this record they are not conjugate.** (JT)² = −I and U² ≠ −I, and conjugation keeps squares. Each is a quarter turn on its own plane, and the planes differ.

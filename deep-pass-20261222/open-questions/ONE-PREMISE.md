@@ -12,7 +12,7 @@ Agent-written, 2026-12-24. The first version of this file (rounds 1 to 3, in git
 ## Round 1 (Beal's model): a restatement, with the record size put in by hand
 
 - With a record of exactly the last two readings, one rule of 16 meets my conditions: (a, b) → (b, not a). Beal derived this twice: from reachability with two readings (`ov-beal-011`) and from minimum predictive memory (`q5-001`). (corrected Dec 28, audit L1-46)
-- Reachability and reversibility come from the record size, not the conditions. Checked (`../tools/one_premise_check.py`): with three readings 12 rules survive, and none is reversible or reaches every state.
+- Mutual reachability (one cycle through all states) and reversibility come from the record size, not the conditions. Checked (`../tools/one_premise_check.py`, check 8): with three readings 12 rules survive, and none is reversible or has one cycle through all eight states. Two of the 12 still reach every state from some start, through a path that runs into a cycle of six. (corrected Dec 28, audit M4a-15)
 - Minimality of the record is still assumed (a selection principle, `q5-004`). F22's "the minimal one" is a theorem about the quotient, not this premise. (corrected Dec 28, audit L1-45)
 - The open premises Beal named were "two consecutive distinctions" and reachability (`q6-017`). Round 1 assumes the first and gets the second only through it.
 
@@ -30,4 +30,4 @@ Agent-written, 2026-12-24. The first version of this file (rounds 1 to 3, in git
 
 ## What stays open
 
-Which step occurs, and why, from the primitives alone. Every route found so far adds a duty, a record size, a reader or a measure.
+With nothing adopted, whether a step occurs, and which, is Free. The register fits both the static model, where nothing is enacted, and any model that executes (D6; the Settlement, `obl-settlement-20261220/Settlement.md`, l.113: "Static comparison admits a model with a supplied menu and no occurrence."). That is a result, not a gap. What stays open is whether the frame forces its own law of enactment. The register itself splits that question in F22 (O22.1: "Realizability (weak)" against "Necessity (strong, as stated)"). Every route found so far adds a duty, a record size, a reader or a measure. (corrected Dec 28, audit M4a-33)
