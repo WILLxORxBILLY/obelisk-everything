@@ -56,7 +56,6 @@ When files arrive, rerun `checks/run_all.py` and `checks/obl_eval2.py` over the 
 - **Supplied against forced.** Which tables, dynamics, menus and weights can be derived instead of supplied (section 1.18). The forcing results listed there are the starting points.
 - **General proofs behind finite checks.** These are not checked:
   - the quantum lower bounds;
-  - "least order 64";
   - the minimum of 17 under full symmetry;
   - β;
   - the stabilizer crossing;

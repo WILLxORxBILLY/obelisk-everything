@@ -59,3 +59,11 @@ n=12, rank 1 (not computed here: |X| = 12,288): the formula gives N = 24 and N*C
 k = D/2: two-sign threshold 2*atan(2^(-1/4)) = 1.398370329, arccos(3 - 2*sqrt 2) = 1.398370329 (source 1.398370329), one sign pi/4, ratio 1.78046 (source 1.78046)
 1 - k/D <= tan^4(L/2) agrees with cos L <= (1 - p)/(1 + p), p = sqrt(1 - k/D), on a 49 x 199 grid: True
 the construction: Psi_0 = p b0 + sqrt(1-p^2) g0, unit states, bad amplitude A^2 cos(my) - B^2 cos(dy), and zero at y_* for both signs (p in 0.3, 0.71, 0.9; m = 2..5): True
+== 7. loops-01a2915b: the least possible order is 64 (3-studies/exchange-and-witnesses/loops-01a2915b/Report.md)
+E (order 16) is a group: True | a lift eta exists on E: False (source: none, the kernel theorem a_no_lift)
+order-32 extension: a group: True | projection is a homomorphism onto E: True | eta = t is a lift: True | a lift exists (solved): True
+requirement 2 on the order-32 extension, solved over F2 (1,056 unknowns, 33,280 equations): False (source: order 32 fails) | control, the same system without the b u r term: True
+projections of h, k, l, d: [12, 14, 15, 8] (source 12, 14, 15, 8) | k^2 = h^2 = d: True | k l = l h: True = 11 (source 11) | d l = l d: True
+boundary of the chain = H cycle + J cycle: True | H cycle inside H: True J cycle inside J: True | b u r pairs to 1 on the H cycle (source 1)
+order-64 extension: a group: True | binary kernel central: True | onto E: True | eta = t is a lift: True | requirement 2 with w = 0, alpha = v on H, beta = 0 on J (d v = b u r on H): True
+so: no lift on E (order 16); order 32 forces the extension above (the source's divisibility argument), which fails requirement 2; order 64 meets both. The least order is 64: True

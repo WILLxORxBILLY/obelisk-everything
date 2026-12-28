@@ -438,3 +438,97 @@ for pp in (0.3,math.sqrt(0.5),0.9):
         ok_c&=all(abs(ps[0])<1e-9 and abs(np.linalg.norm(ps)-1)<1e-12 for ps in psis)
         ok_c&=all(abs(ps[0]-(A*A*math.cos(m*y)-B*B*math.cos(d*y)))<1e-12 for y in (0.1,0.2) for ps in construction(pp,m,y)[1])
 print("the construction: Psi_0 = p b0 + sqrt(1-p^2) g0, unit states, bad amplitude A^2 cos(my) - B^2 cos(dy), and zero at y_* for both signs (p in 0.3, 0.71, 0.9; m = 2..5):",ok_c)
+
+print("== 7. loops-01a2915b: the least possible order is 64 (3-studies/exchange-and-witnesses/loops-01a2915b/Report.md)")
+# E = F^I C^j, I, j mod 4, C F C^-1 = F^-1:  (I,j)(I',j') = (I + (-1)^j I', j + j').  a = I mod 2, b = j mod 2, r = floor(I/2).
+def solve_f2(rows,nvar):
+    """rows: list of (mask, rhs) over F2. Returns True if the affine system is consistent."""
+    piv={}
+    for m,c in rows:
+        while m:
+            hb=m.bit_length()-1
+            if hb in piv: pm,pc=piv[hb]; m^=pm; c^=pc
+            else: piv[hb]=(m,c); break
+        if not m and c: return False
+    return True
+class Grp:
+    def __init__(s,els,mul,proj):
+        s.els=els; s.n=len(els); s.ix={g:i for i,g in enumerate(els)}
+        s.T=[[s.ix[mul(g,h)] for h in els] for g in els]; s.proj=proj
+    def is_group(s):
+        assoc=all(s.T[s.T[x][y]][z]==s.T[x][s.T[y][z]] for x in range(s.n) for y in range(s.n) for z in range(s.n))
+        e=[x for x in range(s.n) if all(s.T[x][y]==y and s.T[y][x]==y for y in range(s.n))]
+        inv=bool(e) and all(any(s.T[x][y]==e[0] for y in range(s.n)) for x in range(s.n))
+        return assoc and inv
+Eels=[(I,j) for j in range(4) for I in range(4)]
+Emul=lambda g,h:((g[0]+(-1)**g[1]*h[0])%4,(g[1]+h[1])%4)
+E16=Grp(Eels,Emul,lambda g:g)
+aE=lambda e:e[0]%2; bE=lambda e:e[1]%2; rE=lambda e:e[0]//2
+def lift_exists(G):
+    # eta: G -> F2 with eta(gh) = eta(g) + eta(h) + b(g) a(h), all on the projection to E
+    rows=[((1<<G.T[x][y])^(1<<x)^(1<<y), bE(G.proj(G.els[x]))&aE(G.proj(G.els[y]))) for x in range(G.n) for y in range(G.n)]
+    return solve_f2(rows,G.n)
+def requirement2(G,obstruction=True):
+    """A common binary 2-cocycle w on G with w = b u r + d(alpha) on the preimage of H = ker a, and w = d(beta) on the
+    preimage of J = ker(a+b)."""
+    n=G.n; W=lambda x,y:x*n+y; Hs=[x for x in range(n) if aE(G.proj(G.els[x]))==0]; Js=[x for x in range(n) if (aE(G.proj(G.els[x]))+bE(G.proj(G.els[x])))%2==0]
+    A={x:n*n+i for i,x in enumerate(Hs)}; Bv={x:n*n+len(Hs)+i for i,x in enumerate(Js)}
+    rows=[]
+    for x in range(n):
+        for y in range(n):
+            xy=G.T[x][y]
+            for z in range(n):
+                rows.append(((1<<W(y,z))^(1<<W(xy,z))^(1<<W(x,G.T[y][z]))^(1<<W(x,y)),0))
+    for x in Hs:
+        for y in Hs:
+            m=(1<<W(x,y))^(1<<A[x])^(1<<A[y])^(1<<A[G.T[x][y]])
+            rows.append((m,(bE(G.proj(G.els[x]))&rE(G.proj(G.els[y]))) if obstruction else 0))
+    for x in Js:
+        for y in Js:
+            rows.append(((1<<W(x,y))^(1<<Bv[x])^(1<<Bv[y])^(1<<Bv[G.T[x][y]]),0))
+    return solve_f2(rows,n*n+len(Hs)+len(Js))
+print("E (order 16) is a group:",E16.is_group(),"| a lift eta exists on E:",lift_exists(E16),"(source: none, the kernel theorem a_no_lift)")
+# the order-32 extension: (i, j, t), product adds i and j and adds b(g)a(h) to the t bits; projection I = i + 2t
+E32els=[(i,j,t) for t in range(2) for j in range(4) for i in range(4)]
+E32mul=lambda g,h:((g[0]+h[0])%4,(g[1]+h[1])%4,(g[2]+h[2]+(g[1]%2)*(h[0]%2))%2)
+E32p=lambda g:((g[0]+2*g[2])%4,g[1])
+E32=Grp(E32els,E32mul,E32p)
+hom=all(E32p(E32mul(g,h))==Emul(E32p(g),E32p(h)) for g in E32els for h in E32els)
+print("order-32 extension: a group:",E32.is_group(),"| projection is a homomorphism onto E:",hom and {E32p(g) for g in E32els}==set(Eels),
+      "| eta = t is a lift:",all(E32mul(g,h)[2]==(g[2]+h[2]+bE(E32p(g))*aE(E32p(h)))%2 for g in E32els for h in E32els),
+      "| a lift exists (solved):",lift_exists(E32))
+r2_32=requirement2(E32)
+print("requirement 2 on the order-32 extension, solved over F2 (1,056 unknowns, 33,280 equations):",r2_32,"(source: order 32 fails)",
+      "| control, the same system without the b u r term:",requirement2(E32,obstruction=False))
+# the source's certificate: c = [k|k|l] + [k|l|h] + [l|h|h] with h=12, k=28, l=15, d=8 in the encoding i + 4j + 16t
+enc=lambda g:g[0]+4*g[1]+16*g[2]; dec={enc(g):g for g in E32els}
+h_,k_,l_,d_=dec[12],dec[28],dec[15],dec[8]
+m32=E32mul
+def bd3(x,y,z):
+    out={}
+    for c_ in ((y,z),(m32(x,y),z),(x,m32(y,z)),(x,y)): out[c_]=out.get(c_,0)^1
+    return {c_ for c_,v in out.items() if v}
+chain=[(k_,k_,l_),(k_,l_,h_),(l_,h_,h_)]
+bdry=set()
+for c_ in chain: bdry^=bd3(*c_)
+Hcyc={(k_,k_),(h_,h_)}; Jcyc={(d_,l_),(l_,d_)}
+inH=lambda g:aE(E32p(g))==0; inJ=lambda g:(aE(E32p(g))+bE(E32p(g)))%2==0
+print("projections of h, k, l, d:",[E32p(x)[0]+4*E32p(x)[1] for x in (h_,k_,l_,d_)],"(source 12, 14, 15, 8)",
+      "| k^2 = h^2 = d:",m32(k_,k_)==m32(h_,h_)==d_,"| k l = l h:",m32(k_,l_)==m32(l_,h_),"=",enc(m32(k_,l_)),"(source 11) | d l = l d:",m32(d_,l_)==m32(l_,d_))
+print("boundary of the chain = H cycle + J cycle:",bdry==Hcyc|Jcyc,"| H cycle inside H:",all(inH(x) and inH(y) for x,y in Hcyc),
+      "J cycle inside J:",all(inJ(x) and inJ(y) for x,y in Jcyc),"| b u r pairs to",sum(bE(E32p(x))*rE(E32p(y)) for x,y in Hcyc)%2,"on the H cycle (source 1)")
+# the order-64 extension: (g, v), K(g,h) = b(g)(s(h)+t(h)) + (t(g)+u(g)) a(h), s = floor(i/2), u = floor(j/2)
+def K(g,h): return ((g[1]%2)*(h[0]//2+h[2])+(g[2]+g[1]//2)*(h[0]%2))%2
+E64els=[(g,v) for v in range(2) for g in E32els]
+E64mul=lambda x,y:(m32(x[0],y[0]),(x[1]+y[1]+K(x[0],y[0]))%2)
+E64p=lambda x:E32p(x[0])
+E64=Grp(E64els,E64mul,E64p)
+central=all(E64mul(x,((0,0,0),1))==E64mul(((0,0,0),1),x) for x in E64els)
+onto=hom and {E64p(x) for x in E64els}==set(Eels)
+lift64=all(E64mul(x,y)[0][2]==(x[0][2]+y[0][2]+bE(E64p(x))*aE(E64p(y)))%2 for x in E64els for y in E64els)
+Hs64=[x for x in E64els if aE(E64p(x))==0]
+req2_64=all((x[1]+y[1]+E64mul(x,y)[1])%2==bE(E64p(x))*rE(E64p(y)) for x in Hs64 for y in Hs64)
+print("order-64 extension: a group:",E64.is_group(),"| binary kernel central:",central,"| onto E:",onto,"| eta = t is a lift:",lift64,
+      "| requirement 2 with w = 0, alpha = v on H, beta = 0 on J (d v = b u r on H):",req2_64)
+print("so: no lift on E (order 16); order 32 forces the extension above (the source's divisibility argument), which fails requirement 2;",
+      "order 64 meets both. The least order is 64:", (not lift_exists(E16)) and (not r2_32) and E64.is_group() and lift64 and req2_64)
