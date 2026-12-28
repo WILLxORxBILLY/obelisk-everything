@@ -55,3 +55,21 @@ The actual products of the two control tables have the [native word check](nativ
 | Cyclic symmetry and return without transport | [CyclicNine](CyclicNine.lean) [9](logs/CyclicNine.log) |
 
 [Coordinate build](logs/orbit.txt) · [Countermodel build](logs/universal.txt). The equivalence in the text uses the historical round theorem in one direction. The formal converse derives and verifies the normalized table. Passing from the disjoint union to the historical reading, the vector space terminology and the generated-pair discussion are hand arguments.
+
+## All fifteen gaps
+
+[Derivation, sources and limits](EDGES.md) · [Clean build through Hub](logs/makerFull.txt)
+
+| Scope | Source and reports |
+|---|---|
+| Thirty signed readings over the actual gaps | [Oriented](Oriented.lean) [28](logs/Oriented.log) |
+| Rooted path criterion and renaming | [Faces](Faces.lean) [10](logs/Faces.log) |
+| Ordered words and squares | [Volume](Volume.lean) [6](logs/Volume.log) |
+| Normal forms and injectivity | [VolumeCount](VolumeCount.lean) [5](logs/VolumeCount.log) |
+| Generated order and central volume | [VolumeOrder](VolumeOrder.lean) [4](logs/VolumeOrder.log) |
+| Centre and quotient | [VolumeCenter](VolumeCenter.lean) [5](logs/VolumeCenter.log) |
+| From any faithful realization to the group theorem | [Hub](Hub.lean) [5](logs/Hub.log) |
+
+The clean build includes 19 study modules and two dependencies from [the six-state commit](https://github.com/WILLxORxBILLY/obelisk-everything/commit/e8262d06e74bb46f4cb543e4614e8700e7a109e7). Replay needs that commit in local history. The shared compiler driver now accepts these two pinned inputs from this study. Its default pins are unchanged.
+
+[Native derivation and limits](native/VOLUME.md) · [program](native/Volume.obl) · [receipt](native/Volume.json) · [Lean certificate](native/Volume.cert.lean) · [177 reports](native/Volume.lean.log) · [replay](native/replay_volume.py) · [run log](native/replay_volume.log). Use the same command as for Makers with `replay_volume.py`. All 48 judgments passed, all 48 independent reversals failed. The same unused import is omitted after raw certify exits 2.

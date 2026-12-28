@@ -13,6 +13,7 @@ SAT = "3-studies/memory-and-records/earlier/minimum-recovery/critical-cover/Satu
 ML = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 PARENT = "c7be1276defdb83744ab370e699346eb21ec9e56"
 FLAGS = ["lean", "-j2", "-DwarningAsError=true"]
+PINNED = {}  # Additional immutable source dependencies for sibling studies.
 
 
 def require(test, detail):
@@ -43,6 +44,8 @@ def run(args, temp):
         local = (HERE / name).exists()
         if local:
             source = (HERE / name).read_bytes()
+        elif module in PINNED:
+            source = cmd("git", "show", PINNED[module])
         elif module == "Saturation":
             source = cmd("git", "show", BASE + ":" + SAT)
         else:
