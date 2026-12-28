@@ -8247,6 +8247,689 @@ theorem fifteen_fail : ¬ GridIdentifies 2779530283277761 [0,2,4,6,8,10,12,14,16
   · rintro ⟨t, ht, h | h⟩ <;> simp at ht <;> omega
 end SingleOrbit
 
+/-! ## 38. The width-w panel cost J_w (`encode`), with the dictionary's Build recursion
+    (1-obl-language/.../fundamental-9d56c052/DICTIONARY.md, section 3.4). `other` is free; each `change` a ∧ b costs 1. -/
+section PanelCost
+open Classical
+/-- An affine combination of wires: a constant plus the sum of the listed wires. -/
+def affv {X : Type} (c : Bool) (U : List (X → Bool)) (x : X) : Bool := xor c (xs U (fun v => v x))
+def Aff {X : Type} (V : List (X → Bool)) (t : X → Bool) : Prop := ∃ c U, (∀ v ∈ U, v ∈ V) ∧ ∀ x, t x = affv c U x
+/-- Build(0, V, T) iff T ⊆ Aff(V); Build(k + 1, V, T) iff some a, b ∈ Aff(V) give Build(k, V ∪ {a ∧ b}, T). -/
+def Build {X : Type} : Nat → List (X → Bool) → List (X → Bool) → Prop
+  | 0, V, T => ∀ t ∈ T, Aff V t
+  | k + 1, V, T => ∃ a b, Aff V a ∧ Aff V b ∧ Build k (V ++ [fun x => a x && b x]) T
+/-- Covers(Q, f): equal panel readings force equal answers; the decoder is free. -/
+def PCovers {X : Type} (Q : List (X → Bool)) (f : X → Bool) : Prop :=
+  ∀ x y, Q.map (fun q => q x) = Q.map (fun q => q y) → f x = f y
+theorem xs_map {U W : Type} (h : U → W) (f : W → Bool) : ∀ L : List U, xs (L.map h) f = xs L (fun u => f (h u))
+  | [] => rfl
+  | a :: L => by show xor (f (h a)) (xs (L.map h) f) = xor (f (h a)) (xs L _); rw [xs_map h f L]
+theorem xs_append {U : Type} (f : U → Bool) : ∀ A B : List U, xs (A ++ B) f = xor (xs A f) (xs B f)
+  | [], B => by simp [xs]
+  | a :: A, B => by
+    show xor (f a) (xs (A ++ B) f) = xor (xor (f a) (xs A f)) (xs B f)
+    rw [xs_append f A B, Bool.xor_assoc]
+theorem aff_comp {X Y : Type} (φ : Y → X) (V : List (X → Bool)) (t : X → Bool) (h : Aff V t) :
+    Aff (V.map (fun v => fun y => v (φ y))) (fun y => t (φ y)) := by
+  obtain ⟨c, U, hU, ht⟩ := h
+  refine ⟨c, U.map (fun v => fun y => v (φ y)), fun v hv => ?_, fun y => ?_⟩
+  · obtain ⟨v', hv', rfl⟩ := List.mem_map.mp hv; exact List.mem_map.mpr ⟨v', hU v' hv', rfl⟩
+  · show t (φ y) = _; rw [ht]; unfold affv; rw [xs_map]
+theorem build_comp {X Y : Type} (φ : Y → X) : ∀ k (V T : List (X → Bool)), Build k V T →
+    Build k (V.map (fun v => fun y => v (φ y))) (T.map (fun t => fun y => t (φ y)))
+  | 0, V, T, h => fun t ht => by
+    obtain ⟨t', ht', rfl⟩ := List.mem_map.mp ht; exact aff_comp φ V t' (h t' ht')
+  | k + 1, V, T, ⟨a, b, ha, hb, h⟩ => by
+    refine ⟨fun y => a (φ y), fun y => b (φ y), aff_comp φ V a ha, aff_comp φ V b hb, ?_⟩
+    have := build_comp φ k _ T h
+    rwa [List.map_append] at this
+/-- On the cube of the coordinates l, t is affine: a constant plus a parity of coordinates. -/
+def IsAffOn {I : Type} [DecidableEq I] (l : List I) (t : (I → Bool) → Bool) : Prop :=
+  ∃ (c : Bool) (α : I → Bool), ∀ u ∈ allAssign l, t u = xor c (xs l (fun j => α j && u j))
+theorem isaff_const {I : Type} [DecidableEq I] (l : List I) (c : Bool) : IsAffOn l (fun _ => c) :=
+  ⟨c, fun _ => false, fun u _ => by
+    show c = xor c (xs l (fun j => false && u j)); rw [xs_zero (fun j => false && u j) l (fun _ _ => rfl)]; simp⟩
+theorem isaff_xor {I : Type} [DecidableEq I] (l : List I) (t1 t2 : (I → Bool) → Bool) (h1 : IsAffOn l t1)
+    (h2 : IsAffOn l t2) : IsAffOn l (fun u => xor (t1 u) (t2 u)) := by
+  obtain ⟨c1, α1, e1⟩ := h1; obtain ⟨c2, α2, e2⟩ := h2
+  refine ⟨xor c1 c2, fun j => xor (α1 j) (α2 j), fun u hu => ?_⟩
+  show xor (t1 u) (t2 u) = xor (xor c1 c2) (xs l (fun j => xor (α1 j) (α2 j) && u j))
+  rw [e1 u hu, e2 u hu]
+  have : xs l (fun j => xor (α1 j) (α2 j) && u j) = xor (xs l (fun j => α1 j && u j)) (xs l (fun j => α2 j && u j)) := by
+    rw [← xs_xor]; apply xs_congr; intro j; cases α1 j <;> cases α2 j <;> cases u j <;> rfl
+  rw [this]; cases c1 <;> cases c2 <;> cases xs l (fun j => α1 j && u j) <;> cases xs l (fun j => α2 j && u j) <;> rfl
+theorem isaff_of_aff {I : Type} [DecidableEq I] (l : List I) (V : List ((I → Bool) → Bool))
+    (hV : ∀ v ∈ V, IsAffOn l v) (t : (I → Bool) → Bool) (ht : Aff V t) : IsAffOn l t := by
+  obtain ⟨c, U, hU, e⟩ := ht
+  have key : ∀ U : List ((I → Bool) → Bool), (∀ v ∈ U, v ∈ V) → ∀ c, IsAffOn l (fun u => affv c U u) := by
+    intro U; induction U with
+    | nil => intro _ c; exact ⟨c, fun _ => false, fun u _ => by
+        show xor c (xs [] (fun (v : (I → Bool) → Bool) => v u)) = xor c (xs l (fun j => false && u j))
+        rw [xs_zero (fun j => false && u j) l (fun _ _ => rfl)]; rfl⟩
+    | cons v U ih =>
+      intro hU c
+      have h1 := ih (fun w hw => hU w (List.mem_cons_of_mem v hw)) c
+      have h2 := hV v (hU v (List.mem_cons_self v U))
+      obtain ⟨c3, α3, e3⟩ := isaff_xor l _ _ h1 h2
+      refine ⟨c3, α3, fun u hu => ?_⟩
+      rw [← e3 u hu]
+      show xor c (xor (v u) (xs U (fun w => w u))) = xor (xor c (xs U (fun w => w u))) (v u)
+      cases c <;> cases v u <;> cases xs U (fun w => w u) <;> rfl
+  obtain ⟨c', α', e'⟩ := key U hU c
+  exact ⟨c', α', fun u hu => by rw [e u]; exact e' u hu⟩
+/-- Involution counting: a σ that is an involution on a nodup list and swaps p with q equalizes their counts. -/
+theorem filter_invol {Y : Type} (L : List Y) (hnd : L.Nodup) (σ : Y → Y) (hσ : ∀ y ∈ L, σ y ∈ L)
+    (hinv : ∀ y ∈ L, σ (σ y) = y) (p q : Y → Bool) (hpq : ∀ y ∈ L, p y = true → q (σ y) = true)
+    (hqp : ∀ y ∈ L, q y = true → p (σ y) = true) : (L.filter p).length = (L.filter q).length := by
+  have inj : ∀ (r : Y → Bool), ∀ y ∈ L.filter r, ∀ y' ∈ L.filter r, σ y = σ y' → y = y' := fun r y hy y' hy' e => by
+    rw [← hinv y (List.mem_filter.mp hy).1, ← hinv y' (List.mem_filter.mp hy').1, e]
+  apply Nat.le_antisymm
+  · have := nodup_length_le ((L.filter p).map σ) (L.filter q) (nodup_map_on σ _ (inj p) ((List.filter_sublist _).nodup hnd))
+      (fun z hz => by
+        obtain ⟨y, hy, rfl⟩ := List.mem_map.mp hz
+        obtain ⟨hyL, hyp⟩ := List.mem_filter.mp hy
+        exact List.mem_filter.mpr ⟨hσ y hyL, hpq y hyL hyp⟩)
+    rwa [List.length_map] at this
+  · have := nodup_length_le ((L.filter q).map σ) (L.filter p) (nodup_map_on σ _ (inj q) ((List.filter_sublist _).nodup hnd))
+      (fun z hz => by
+        obtain ⟨y, hy, rfl⟩ := List.mem_map.mp hz
+        obtain ⟨hyL, hyq⟩ := List.mem_filter.mp hy
+        exact List.mem_filter.mpr ⟨hσ y hyL, hqp y hyL hyq⟩)
+    rwa [List.length_map] at this
+/-- A parity sum is unchanged by an involution of the list. -/
+theorem xs_invol {Y : Type} (L : List Y) (hnd : L.Nodup) (σ : Y → Y) (hσ : ∀ y ∈ L, σ y ∈ L)
+    (hinv : ∀ y ∈ L, σ (σ y) = y) (G : Y → Bool) : xs L (fun y => G (σ y)) = xs L G := by
+  rw [xs_count, xs_count, filter_invol L hnd σ hσ hinv (fun y => G (σ y)) G (fun y _ h => h)
+    (fun y hy h => by show G (σ (σ y)) = true; rw [hinv y hy]; exact h)]
+/-- A parity sum vanishes when a fixed-point-free involution keeps G and flips a side bit s. -/
+theorem xs_pair_zero {Y : Type} (L : List Y) (hnd : L.Nodup) (σ : Y → Y) (hσ : ∀ y ∈ L, σ y ∈ L)
+    (hinv : ∀ y ∈ L, σ (σ y) = y) (G s : Y → Bool) (hG : ∀ y ∈ L, G (σ y) = G y) (hs : ∀ y ∈ L, s (σ y) = !s y) :
+    xs L G = false := by
+  have e := filter_invol L hnd σ hσ hinv (fun y => G y && s y) (fun y => G y && !s y)
+    (fun y hy h => by simp only [Bool.and_eq_true] at h ⊢; rw [hG y hy, hs y hy]; simp [h.1, h.2])
+    (fun y hy h => by simp only [Bool.and_eq_true, Bool.not_eq_true'] at h ⊢; rw [hG y hy, hs y hy]; simp [h.1, h.2])
+  have sp := filter_compl_len s (L.filter G)
+  rw [List.filter_filter, List.filter_filter] at sp
+  have e1 : (L.filter (fun y => s y && G y)) = L.filter (fun y => G y && s y) := by
+    congr 1; funext y; exact Bool.and_comm _ _
+  have e2 : (L.filter (fun y => !s y && G y)) = L.filter (fun y => G y && !s y) := by
+    congr 1; funext y; exact Bool.and_comm _ _
+  rw [e1, e2] at sp
+  rw [xs_count]; simp; omega
+/-- Parity sums over two nodup lists with the same members agree. -/
+theorem xs_same_members {Y : Type} (L1 L2 : List Y) (h1 : L1.Nodup) (h2 : L2.Nodup) (hm : ∀ y, y ∈ L1 ↔ y ∈ L2)
+    (G : Y → Bool) : xs L1 G = xs L2 G := by
+  rw [xs_count, xs_count]
+  have : (L1.filter G).length = (L2.filter G).length := Nat.le_antisymm
+    (nodup_length_le _ _ ((List.filter_sublist _).nodup h1) (fun y hy => by
+      obtain ⟨a, b⟩ := List.mem_filter.mp hy; exact List.mem_filter.mpr ⟨(hm y).mp a, b⟩))
+    (nodup_length_le _ _ ((List.filter_sublist _).nodup h2) (fun y hy => by
+      obtain ⟨a, b⟩ := List.mem_filter.mp hy; exact List.mem_filter.mpr ⟨(hm y).mpr a, b⟩))
+  rw [this]
+end PanelCost
+section PanelCost2
+open Classical
+variable {I : Type} [DecidableEq I]
+/-- Splitting off one coordinate of a parity sum. -/
+theorem xs_split_at (l : List I) (hnd : l.Nodup) (i : I) (hi : i ∈ l) (F : I → Bool) :
+    xs l F = xor (F i) (xs (l.filter (fun j => decide (j ≠ i))) F) := by
+  have e : xs l F = xor (xs l (fun j => decide (j = i) && F j)) (xs l (fun j => decide (j ≠ i) && F j)) := by
+    rw [← xs_xor]; apply xs_congr; intro j; by_cases h : j = i <;> simp [h]
+  rw [e, show xs l (fun j => decide (j = i) && F j) = F i from dot_indicator l hnd i hi F, xs_filter]
+theorem mem_allAssign_iff (l : List I) (u : I → Bool) : u ∈ allAssign l ↔ ∀ z, z ∉ l → u z = false :=
+  ⟨fun h z hz => allAssign_off l u h z hz, fun h => allAssign_mem_of l u h⟩
+theorem filter_ne_length (l : List I) (hnd : l.Nodup) (i : I) (hi : i ∈ l) :
+    (l.filter (fun j => decide (j ≠ i))).length + 1 = l.length := by
+  have h := filter_compl_len (fun j => decide (j ≠ i)) l
+  have h1 : (l.filter (fun j => !decide (j ≠ i))).length = 1 := by
+    apply Nat.le_antisymm
+    · exact nodup_length_le _ [i] ((List.filter_sublist _).nodup hnd) (fun z hz => by
+        have := (List.mem_filter.mp hz).2; simp at this; simp [this])
+    · exact nodup_length_le [i] _ (nodup_single i) (fun z hz => by
+        rw [List.mem_singleton] at hz; subst hz; exact List.mem_filter.mpr ⟨hi, by simp⟩)
+  omega
+/-- Substituting an affine function of the other coordinates for coordinate i keeps a wire affine. -/
+theorem subst_aff (l : List I) (hnd : l.Nodup) (i : I) (hi : i ∈ l) (v h : (I → Bool) → Bool)
+    (hv : IsAffOn l v) (hh : IsAffOn (l.filter (fun j => decide (j ≠ i))) h) :
+    IsAffOn (l.filter (fun j => decide (j ≠ i))) (fun u => v (jupd u i (h u))) := by
+  obtain ⟨cv, αv, ev⟩ := hv
+  obtain ⟨ch, αh, eh⟩ := hh
+  let l' := l.filter (fun j => decide (j ≠ i))
+  refine ⟨xor cv (αv i && ch), fun j => xor (αv j) (αv i && αh j), fun u hu => ?_⟩
+  have hz : jupd u i (h u) ∈ allAssign l := by
+    rw [mem_allAssign_iff] at hu ⊢
+    intro z hz
+    have hzi : z ≠ i := fun e => hz (e ▸ hi)
+    simp only [jupd, hzi, if_false]
+    exact hu z (fun hm => hz (List.mem_filter.mp hm).1)
+  show v (jupd u i (h u)) = _
+  rw [ev _ hz, xs_split_at l hnd i hi]
+  have e1 : jupd u i (h u) i = h u := by simp [jupd]
+  have e2 : xs (l.filter (fun j => decide (j ≠ i))) (fun j => αv j && jupd u i (h u) j) =
+      xs (l.filter (fun j => decide (j ≠ i))) (fun j => αv j && u j) := by
+    apply xs_congr_mem; intro j hj
+    have : j ≠ i := by have := (List.mem_filter.mp hj).2; simpa using this
+    simp only [jupd, this, if_false]
+  rw [e1, e2, eh u hu]
+  have e3 : xs (l.filter (fun j => decide (j ≠ i))) (fun j => xor (αv j) (αv i && αh j) && u j) =
+      xor (xs (l.filter (fun j => decide (j ≠ i))) (fun j => αv j && u j))
+        (αv i && xs (l.filter (fun j => decide (j ≠ i))) (fun j => αh j && u j)) := by
+    rw [← xs_and_const, ← xs_xor]; apply xs_congr; intro j
+    cases αv j <;> cases αv i <;> cases αh j <;> cases u j <;> rfl
+  show _ = xor (xor cv (αv i && ch)) (xs (l.filter (fun j => decide (j ≠ i))) (fun j => xor (αv j) (αv i && αh j) && u j))
+  rw [e3]
+  generalize xs (l.filter (fun j => decide (j ≠ i))) (fun j => αh j && u j) = A
+  generalize xs (l.filter (fun j => decide (j ≠ i))) (fun j => αv j && u j) = B
+  cases cv <;> cases αv i <;> cases ch <;> cases A <;> cases B <;> rfl
+/-- All Bool lists of length w. -/
+def allBL : Nat → List (List Bool)
+  | 0 => [[]]
+  | w + 1 => (allBL w).map (fun z => false :: z) ++ (allBL w).map (fun z => true :: z)
+theorem allBL_len : ∀ w, (allBL w).length = 2 ^ w
+  | 0 => rfl
+  | w + 1 => by simp only [allBL, List.length_append, List.length_map, allBL_len w, Nat.pow_succ]; omega
+theorem mem_allBL : ∀ (z : List Bool), z ∈ allBL z.length
+  | [] => List.mem_singleton_self _
+  | b :: z => by
+    cases b
+    · exact List.mem_append_left _ (List.mem_map.mpr ⟨z, mem_allBL z, rfl⟩)
+    · exact List.mem_append_right _ (List.mem_map.mpr ⟨z, mem_allBL z, rfl⟩)
+/-- Pigeonhole: fewer readings than coordinates repeat on two different cube points. -/
+theorem cube_collision (l : List I) (hnd : l.Nodup) (T : List ((I → Bool) → Bool)) (hT : T.length < l.length) :
+    ∃ u ∈ allAssign l, ∃ u' ∈ allAssign l, u ≠ u' ∧ T.map (fun t => t u) = T.map (fun t => t u') := by
+  apply Classical.byContradiction; intro hno
+  have inj : ∀ u ∈ allAssign l, ∀ u' ∈ allAssign l, T.map (fun t => t u) = T.map (fun t => t u') → u = u' :=
+    fun u hu u' hu' e => Classical.byContradiction fun hne => hno ⟨u, hu, u', hu', hne, e⟩
+  have hle := nodup_length_le _ (allBL T.length) (nodup_map_on (fun u => T.map (fun t => t u)) _ inj (allAssign_nodup l hnd))
+    (fun z hz => by obtain ⟨u, _, rfl⟩ := List.mem_map.mp hz; have := mem_allBL (T.map (fun t => t u)); rwa [List.length_map] at this)
+  rw [List.length_map, allAssign_len, allBL_len] at hle
+  have := (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp hle
+  omega
+/-- With no products, w affine readings on a cube of more than w dimensions sum to zero under any decoder. -/
+theorem cube_even_zero (l : List I) (hnd : l.Nodup) (T : List ((I → Bool) → Bool)) (hT : ∀ t ∈ T, IsAffOn l t)
+    (hlen : T.length < l.length) (g : List Bool → Bool) :
+    xs (allAssign l) (fun u => g (T.map (fun t => t u))) = false := by
+  obtain ⟨u, hu, u', hu', hne, he⟩ := cube_collision l hnd T hlen
+  obtain ⟨i, hi⟩ : ∃ i, u i ≠ u' i := Classical.byContradiction fun h => hne (funext fun i =>
+    Classical.byContradiction fun h' => h ⟨i, h'⟩)
+  let δ := fun z => xor (u z) (u' z)
+  let σ := fun (v : I → Bool) => fun z => xor (v z) (δ z)
+  have hσ : ∀ v ∈ allAssign l, σ v ∈ allAssign l := fun v hv => by
+    rw [mem_allAssign_iff] at hv hu hu' ⊢
+    intro z hz; simp only [σ, δ, hv z hz, hu z hz, hu' z hz]; rfl
+  have hinv : ∀ v ∈ allAssign l, σ (σ v) = v := fun v _ => funext fun z => by
+    simp only [σ]; cases v z <;> cases δ z <;> rfl
+  have keep : ∀ v ∈ allAssign l, T.map (fun t => t (σ v)) = T.map (fun t => t v) := by
+    intro v hv
+    apply List.map_congr_left; intro t ht
+    obtain ⟨c, α, e⟩ := hT t ht
+    have tu := e u hu; have tu' := e u' hu'
+    have same : t u = t u' := (List.map_inj_left.mp he) t ht
+    rw [e _ (hσ v hv), e v hv]
+    have : xs l (fun j => α j && σ v j) = xor (xs l (fun j => α j && v j)) (xor (xs l (fun j => α j && u j)) (xs l (fun j => α j && u' j))) := by
+      rw [← xs_xor, ← xs_xor]; apply xs_congr; intro j; simp only [σ, δ]
+      cases α j <;> cases v j <;> cases u j <;> cases u' j <;> rfl
+    rw [this]
+    rw [tu, tu'] at same
+    revert same
+    generalize xs l (fun j => α j && u j) = A
+    generalize xs l (fun j => α j && u' j) = B
+    generalize xs l (fun j => α j && v j) = C
+    cases c <;> cases A <;> cases B <;> cases C <;> decide
+  apply xs_pair_zero (allAssign l) (allAssign_nodup l hnd) σ hσ hinv _ (fun v => v i)
+  · intro v hv; show g (T.map (fun t => t (σ v))) = g (T.map (fun t => t v)); rw [keep v hv]
+  · intro v _; show xor (v i) (xor (u i) (u' i)) = !v i
+    cases hui : u i <;> cases hu'i : u' i <;> simp_all
+end PanelCost2
+section PanelCost3
+open Classical
+variable {I : Type} [DecidableEq I]
+theorem isaff_congr (l : List I) (t1 t2 : (I → Bool) → Bool) (h : ∀ u ∈ allAssign l, t1 u = t2 u)
+    (h1 : IsAffOn l t1) : IsAffOn l t2 := by
+  obtain ⟨c, α, e⟩ := h1; exact ⟨c, α, fun u hu => by rw [← h u hu, e u hu]⟩
+theorem jupd_mem (l : List I) (i : I) (hi : i ∈ l) (u : I → Bool) (b : Bool)
+    (hu : ∀ z, z ∉ l → z ≠ i → u z = false) : jupd u i b ∈ allAssign l := by
+  rw [mem_allAssign_iff]; intro z hz
+  have hzi : z ≠ i := fun e => hz (e ▸ hi)
+  simp only [jupd, hzi, if_false]; exact hu z hz hzi
+/-- The Odd Cube Lemma: on a cube of d coordinates, wires built from affine inputs with k paid products and read by
+    w outputs, k + w < d, give an even sum under every decoder. -/
+theorem cube_even : ∀ (k : Nat) (l : List I) (V T : List ((I → Bool) → Bool)), l.Nodup → (∀ v ∈ V, IsAffOn l v) →
+    Build k V T → T.length + k < l.length → ∀ g : List Bool → Bool,
+    xs (allAssign l) (fun u => g (T.map (fun t => t u))) = false
+  | 0, l, V, T, hnd, hV, hB, hlen, g =>
+    cube_even_zero l hnd T (fun t ht => isaff_of_aff l V hV t (hB t ht)) (by omega) g
+  | k + 1, l, V, T, hnd, hV, ⟨a, b, ha, hb, hB⟩, hlen, g => by
+    have hbf := isaff_of_aff l V hV b hb
+    obtain ⟨c, α, ea⟩ := isaff_of_aff l V hV a ha
+    by_cases hα : ∃ i ∈ l, α i = true
+    · obtain ⟨i, hi, hαi⟩ := hα
+      have hl' := filter_ne_length l hnd i hi
+      have hnd' : (l.filter (fun j => decide (j ≠ i))).Nodup := (List.filter_sublist _).nodup hnd
+      let τ := fun (u : I → Bool) => jupd u i (a u)
+      have offl : ∀ u ∈ allAssign l, ∀ z, z ∉ l → z ≠ i → u z = false := fun u hu z hz _ =>
+        (mem_allAssign_iff l u).mp hu z hz
+      have hτ : ∀ u ∈ allAssign l, τ u ∈ allAssign l := fun u hu => jupd_mem l i hi u _ (offl u hu)
+      have ha_tau : ∀ u ∈ allAssign l, a (τ u) = u i := by
+        intro u hu
+        have s1 := ea u hu
+        rw [ea _ (hτ u hu), xs_split_at l hnd i hi]
+        rw [xs_split_at l hnd i hi] at s1
+        have e2 : xs (l.filter (fun j => decide (j ≠ i))) (fun j => α j && τ u j) =
+            xs (l.filter (fun j => decide (j ≠ i))) (fun j => α j && u j) := by
+          apply xs_congr_mem; intro j hj
+          have : j ≠ i := by have := (List.mem_filter.mp hj).2; simpa using this
+          simp only [τ, jupd, this, if_false]
+        have e1 : τ u i = a u := by simp [τ, jupd]
+        rw [e2, e1, hαi, s1, hαi]
+        generalize xs (l.filter (fun j => decide (j ≠ i))) (fun j => α j && u j) = S
+        cases c <;> cases u i <;> cases S <;> rfl
+      have hinv : ∀ u ∈ allAssign l, τ (τ u) = u := by
+        intro u hu
+        have := ha_tau u hu
+        funext z
+        show jupd (τ u) i (a (τ u)) z = u z
+        rw [this]
+        by_cases hz : z = i
+        · subst hz; simp [jupd]
+        · simp only [jupd, hz, if_false, τ]
+      rw [← xs_invol (allAssign l) (allAssign_nodup l hnd) τ hτ hinv]
+      have hmem : ∀ u, u ∈ allAssign l ↔ u ∈ allAssign (i :: l.filter (fun j => decide (j ≠ i))) := by
+        intro u; rw [mem_allAssign_iff, mem_allAssign_iff]
+        constructor
+        · intro h z hz; apply h z; intro hzl
+          by_cases e : z = i
+          · exact hz (e ▸ List.mem_cons_self i _)
+          · exact hz (List.mem_cons_of_mem i (List.mem_filter.mpr ⟨hzl, by simpa using e⟩))
+        · intro h z hz; apply h z; intro hzl
+          rcases List.mem_cons.mp hzl with e | e
+          · exact hz (e ▸ hi)
+          · exact hz (List.mem_filter.mp e).1
+      have hnd2 : (i :: l.filter (fun j => decide (j ≠ i))).Nodup :=
+        List.nodup_cons.mpr ⟨fun h => by have := (List.mem_filter.mp h).2; simp at this, hnd'⟩
+      rw [xs_same_members (allAssign l) _ (allAssign_nodup l hnd) (allAssign_nodup _ hnd2) hmem]
+      show xs ((allAssign (l.filter (fun j => decide (j ≠ i)))).map (fun a' => jupd a' i false) ++
+        (allAssign (l.filter (fun j => decide (j ≠ i)))).map (fun a' => jupd a' i true)) _ = false
+      rw [xs_append, xs_map, xs_map]
+      have half : ∀ bb : Bool, xs (allAssign (l.filter (fun j => decide (j ≠ i))))
+          (fun u' => g (T.map (fun t => t (τ (jupd u' i bb))))) = false := by
+        intro bb
+        let l' := l.filter (fun j => decide (j ≠ i))
+        have hl2 : l'.length + 1 = l.length := hl'
+        let ψ := fun (u' : I → Bool) => τ (jupd u' i bb)
+        have cube' : ∀ u' ∈ allAssign l', jupd u' i bb ∈ allAssign l := fun u' hu' => jupd_mem l i hi u' bb
+          (fun z hz hzi => (mem_allAssign_iff l' u').mp hu' z (fun hm => hz (List.mem_filter.mp hm).1))
+        have hψ : ∀ u', ψ u' = jupd u' i (a (jupd u' i bb)) := fun u' => by
+          funext z; simp only [ψ, τ, jupd]; split <;> rfl
+        have hh : IsAffOn l' (fun u' => a (jupd u' i bb)) :=
+          subst_aff l hnd i hi a (fun _ => bb) ⟨c, α, ea⟩ (isaff_const l' bb)
+        have wire : ∀ v, IsAffOn l v → IsAffOn l' (fun u' => v (ψ u')) := fun v hv =>
+          isaff_congr l' _ _ (fun u' _ => by rw [hψ u']) (subst_aff l hnd i hi v _ hv hh)
+        have hV' : ∀ v ∈ (V ++ [fun x => a x && b x]).map (fun v => fun y => v (ψ y)), IsAffOn l' v := by
+          intro v hv
+          obtain ⟨w, hw, rfl⟩ := List.mem_map.mp hv
+          rcases List.mem_append.mp hw with hw | hw
+          · exact wire w (hV w hw)
+          · rw [List.mem_singleton] at hw; subst hw
+            have e : ∀ u' ∈ allAssign l', (bb && b (ψ u')) = (a (ψ u') && b (ψ u')) := fun u' hu' => by
+              rw [show a (ψ u') = bb from by
+                show a (τ (jupd u' i bb)) = bb
+                rw [ha_tau _ (cube' u' hu')]; simp [jupd]]
+            apply isaff_congr l' _ _ e
+            cases bb
+            · exact isaff_congr l' (fun _ => false) _ (fun _ _ => rfl) (isaff_const l' false)
+            · exact isaff_congr l' (fun u' => b (ψ u')) _ (fun _ _ => rfl) (wire b hbf)
+        have := cube_even k l' _ _ hnd' hV' (build_comp ψ k _ T hB) (by rw [List.length_map]; omega) g
+        rw [← this]; apply xs_congr; intro u'; simp only [List.map_map]; rfl
+      rw [half false, half true]; rfl
+    · have hconst : ∀ u ∈ allAssign l, a u = c := fun u hu => by
+        rw [ea u hu, xs_zero (fun j => α j && u j) l (fun j hj => by
+          have : α j ≠ true := fun h => hα ⟨j, hj, h⟩
+          simp at this; simp [this])]; simp
+      apply cube_even k l (V ++ [fun x => a x && b x]) T hnd _ hB (by omega) g
+      intro v hv
+      rcases List.mem_append.mp hv with hv | hv
+      · exact hV v hv
+      · rw [List.mem_singleton] at hv; subst hv
+        cases c
+        · exact isaff_congr l (fun _ => false) _ (fun u hu => by simp [hconst u hu]) (isaff_const l false)
+        · exact isaff_congr l b _ (fun u hu => by simp [hconst u hu]) hbf
+end PanelCost3
+section PanelCost4
+open Classical
+/-- The Odd Cube Bound: if f has an odd sum on a cube on which the inputs read affinely, every panel that covers f
+    satisfies d ≤ k + w (k paid products, w readings). -/
+theorem odd_cube_bound {X I : Type} [DecidableEq I] (V Q : List (X → Bool)) (f : X → Bool) (φ : (I → Bool) → X)
+    (l : List I) (hnd : l.Nodup) (hV : ∀ v ∈ V, IsAffOn l (fun u => v (φ u)))
+    (hodd : xs (allAssign l) (fun u => f (φ u)) = true) (k : Nat) (hB : Build k V Q) (hc : PCovers Q f) :
+    l.length ≤ k + Q.length := by
+  apply Classical.byContradiction; intro hlt
+  let g : List Bool → Bool := fun z => if h : ∃ x, Q.map (fun q => q x) = z then f h.choose else false
+  have hg : ∀ x, f x = g (Q.map (fun q => q x)) := fun x => by
+    have h : ∃ x', Q.map (fun q => q x') = Q.map (fun q => q x) := ⟨x, rfl⟩
+    simp only [g, dif_pos h]
+    exact hc x _ h.choose_spec.symm
+  have hV' : ∀ v ∈ V.map (fun v => fun u => v (φ u)), IsAffOn l v := fun v hv => by
+    obtain ⟨w, hw, rfl⟩ := List.mem_map.mp hv; exact hV w hw
+  have z := cube_even k l _ _ hnd hV' (build_comp φ k V Q hB) (by rw [List.length_map]; omega) g
+  have e : xs (allAssign l) (fun u => f (φ u)) =
+      xs (allAssign l) (fun u => g (List.map (fun t => t u) (List.map (fun t y => t (φ y)) Q))) := by
+    apply xs_congr; intro u; rw [hg (φ u), List.map_map]; rfl
+  rw [e, z] at hodd; cases hodd
+theorem aff_mono {X : Type} (V W : List (X → Bool)) (h : ∀ v ∈ V, v ∈ W) (t : X → Bool) (ht : Aff V t) : Aff W t := by
+  obtain ⟨c, U, hU, e⟩ := ht; exact ⟨c, U, fun v hv => h v (hU v hv), e⟩
+theorem build_mono {X : Type} : ∀ (k : Nat) (V W T : List (X → Bool)), (∀ v ∈ V, v ∈ W) → Build k V T → Build k W T
+  | 0, V, W, T, h, hB => fun t ht => aff_mono V W h t (hB t ht)
+  | k + 1, V, W, T, h, hB0 => by
+    obtain ⟨a, b, ha, hb, hB⟩ := hB0
+    exact ⟨a, b, aff_mono V W h a ha, aff_mono V W h b hb, build_mono k _ _ T (fun v hv => by
+      rcases List.mem_append.mp hv with hv | hv
+      · exact List.mem_append_left _ (h v hv)
+      · exact List.mem_append_right _ hv) hB⟩
+theorem aff_xor {X : Type} (V : List (X → Bool)) (t1 t2 : X → Bool) (h1 : Aff V t1) (h2 : Aff V t2) :
+    Aff V (fun x => xor (t1 x) (t2 x)) := by
+  obtain ⟨c1, U1, hU1, e1⟩ := h1; obtain ⟨c2, U2, hU2, e2⟩ := h2
+  refine ⟨xor c1 c2, U1 ++ U2, fun v hv => ?_, fun x => ?_⟩
+  · rcases List.mem_append.mp hv with hv | hv
+    · exact hU1 v hv
+    · exact hU2 v hv
+  · show xor (t1 x) (t2 x) = xor (xor c1 c2) (xs (U1 ++ U2) (fun v => v x))
+    rw [e1, e2, xs_append]; unfold affv
+    cases c1 <;> cases c2 <;> cases xs U1 (fun v => v x) <;> cases xs U2 (fun v => v x) <;> rfl
+theorem aff_trans {X : Type} (V T1 : List (X → Bool)) (h1 : ∀ t ∈ T1, Aff V t) (t : X → Bool) (ht : Aff (V ++ T1) t) :
+    Aff V t := by
+  obtain ⟨c, U, hU, e⟩ := ht
+  have key : ∀ U : List (X → Bool), (∀ v ∈ U, v ∈ V ++ T1) → ∀ c, Aff V (fun x => affv c U x) := by
+    intro U; induction U with
+    | nil => intro _ c; exact ⟨c, [], fun _ h => absurd h (List.not_mem_nil _), fun _ => rfl⟩
+    | cons v U ih =>
+      intro hU c
+      have hv : Aff V v := by
+        rcases List.mem_append.mp (hU v (List.mem_cons_self v U)) with h | h
+        · exact ⟨false, [v], fun w hw => by rw [List.mem_singleton] at hw; rw [hw]; exact h,
+            fun x => by show v x = xor false (xor (v x) false); cases v x <;> rfl⟩
+        · exact h1 v h
+      obtain ⟨c', U', hU', e'⟩ := aff_xor V _ _ (ih (fun w hw => hU w (List.mem_cons_of_mem v hw)) c) hv
+      refine ⟨c', U', hU', fun x => ?_⟩
+      rw [← e' x]
+      show xor c (xor (v x) (xs U (fun w => w x))) = xor (xor c (xs U (fun w => w x))) (v x)
+      cases c <;> cases v x <;> cases xs U (fun w => w x) <;> rfl
+  obtain ⟨c', U', hU', e'⟩ := key U hU c
+  exact ⟨c', U', hU', fun x => by rw [e x]; exact e' x⟩
+/-- Retargeting: once T is built, anything affine in V ∪ T is built at the same cost. -/
+theorem build_retarget {X : Type} : ∀ (k : Nat) (V T T' : List (X → Bool)), Build k V T →
+    (∀ t ∈ T', Aff (V ++ T) t) → Build k V T'
+  | 0, V, T, T', hB, h => fun t ht => aff_trans V T hB t (h t ht)
+  | k + 1, V, T, T', hB0, h => by
+    obtain ⟨a, b, ha, hb, hB⟩ := hB0
+    exact ⟨a, b, ha, hb, build_retarget k _ T T' hB (fun t ht =>
+      aff_mono _ _ (fun v hv => by
+        rcases List.mem_append.mp hv with hv | hv
+        · exact List.mem_append_left _ (List.mem_append_left _ hv)
+        · exact List.mem_append_right _ hv) t (h t ht))⟩
+theorem build_then {X : Type} : ∀ (k1 k2 : Nat) (V T1 T2 : List (X → Bool)), Build k1 V T1 →
+    Build k2 (V ++ T1) T2 → Build (k1 + k2) V T2
+  | 0, k2, V, T1, T2, h1, h2 => by
+    rw [Nat.zero_add]
+    -- every wire of T1 is affine in V, so the bank V already serves
+    have key : ∀ (k : Nat) (W : List (X → Bool)), (∀ t ∈ T1, Aff W t) → Build k (W ++ T1) T2 → Build k W T2 := by
+      intro k; induction k with
+      | zero => exact fun W hW hb t ht => aff_trans W T1 hW t (hb t ht)
+      | succ k ih =>
+        intro W hW ⟨a, b, ha, hb, hB⟩
+        refine ⟨a, b, aff_trans W T1 hW a ha, aff_trans W T1 hW b hb, ih _ (fun t ht => aff_mono W _
+          (fun v hv => List.mem_append_left _ hv) t (hW t ht)) (build_mono k _ _ T2 (fun v hv => by
+            rcases List.mem_append.mp hv with hv | hv
+            · rcases List.mem_append.mp hv with hv | hv
+              · exact List.mem_append_left _ (List.mem_append_left _ hv)
+              · exact List.mem_append_right _ hv
+            · exact List.mem_append_left _ (List.mem_append_right _ hv)) hB)⟩
+    exact key k2 V h1 h2
+  | k1 + 1, k2, V, T1, T2, h10, h2 => by
+    obtain ⟨a, b, ha, hb, h1⟩ := h10
+    rw [show k1 + 1 + k2 = (k1 + k2) + 1 by omega]
+    exact ⟨a, b, ha, hb, build_then k1 k2 _ T1 T2 h1 (build_mono k2 _ _ T2 (fun v hv => by
+      rcases List.mem_append.mp hv with hv | hv
+      · exact List.mem_append_left _ (List.mem_append_left _ hv)
+      · exact List.mem_append_right _ hv) h2)⟩
+theorem build_join {X : Type} (k1 k2 : Nat) (V T1 T2 : List (X → Bool)) (h1 : Build k1 V T1) (h2 : Build k2 V T2) :
+    Build (k1 + k2) V (T1 ++ T2) := by
+  apply build_then k1 k2 V T1 _ h1
+  apply build_retarget k2 _ T2 _ (build_mono k2 V _ T2 (fun v hv => List.mem_append_left _ hv) h2)
+  intro t ht
+  rcases List.mem_append.mp ht with ht | ht
+  · exact ⟨false, [t], fun w hw => by rw [List.mem_singleton] at hw; rw [hw]; exact List.mem_append_left _ (List.mem_append_right _ ht),
+      fun x => by show t x = xor false (xor (t x) false); cases t x <;> rfl⟩
+  · exact ⟨false, [t], fun w hw => by rw [List.mem_singleton] at hw; rw [hw]; exact List.mem_append_right _ ht,
+      fun x => by show t x = xor false (xor (t x) false); cases t x <;> rfl⟩
+theorem build_succ {X : Type} (k : Nat) (V T : List (X → Bool)) (h : Build k V T) : Build (k + 1) V T :=
+  ⟨fun _ => false, fun _ => false, ⟨false, [], fun _ h => absurd h (List.not_mem_nil _), fun _ => rfl⟩,
+    ⟨false, [], fun _ h => absurd h (List.not_mem_nil _), fun _ => rfl⟩,
+    build_mono k V _ T (fun _ hv => List.mem_append_left _ hv) h⟩
+theorem build_le {X : Type} (k k' : Nat) (hk : k ≤ k') (V T : List (X → Bool)) (h : Build k V T) : Build k' V T := by
+  induction hk with
+  | refl => exact h
+  | step _ ih => exact build_succ _ V T ih
+/-- J_1 is the multiplicative complexity: one reading covering f costs exactly what computing f costs. -/
+theorem panel_one {X : Type} (V : List (X → Bool)) (f : X → Bool) (k : Nat) :
+    (∃ Q, Q.length ≤ 1 ∧ Build k V Q ∧ PCovers Q f) ↔ Build k V [f] := by
+  constructor
+  · rintro ⟨Q, hl, hB, hc⟩
+    apply build_retarget k V Q [f] hB
+    intro t ht; rw [List.mem_singleton] at ht; subst ht
+    match Q, hl, hc with
+    | [], _, hc =>
+      refine ⟨if ex : ∃ _ : X, True then t ex.choose else false, [], fun _ h => absurd h (List.not_mem_nil _), fun x => ?_⟩
+      have ex : ∃ _ : X, True := ⟨x, trivial⟩
+      show t x = xor (if ex : ∃ _ : X, True then t ex.choose else false) false
+      rw [dif_pos ex, hc x ex.choose rfl]; cases t ex.choose <;> rfl
+    | [q], _, hc =>
+      -- t is a function of q, and every function of one bit is affine in it
+      have hq : ∀ x y, q x = q y → t x = t y := fun x y e => hc x y (by simp [e])
+      let h : Bool → Bool := fun b => if ex : ∃ y, q y = b then t ex.choose else false
+      have ht : ∀ x, t x = h (q x) := fun x => by
+        have ex : ∃ y, q y = q x := ⟨x, rfl⟩
+        simp only [h, dif_pos ex]; exact hq x _ ex.choose_spec.symm
+      refine ⟨h false, if xor (h false) (h true) then [q] else [], fun w hw => ?_, fun x => ?_⟩
+      · split at hw
+        · rw [List.mem_singleton] at hw; rw [hw]; exact List.mem_append_right _ (List.mem_singleton_self _)
+        · exact absurd hw (List.not_mem_nil _)
+      · rw [ht x]
+        cases hx : q x <;> cases h0 : h false <;> cases h1 : h true <;> simp [affv, xs, hx, h0, h1]
+  · intro h; exact ⟨[f], Nat.le_refl 1, h, fun x y e => by simpa using e⟩
+end PanelCost4
+section PanelCost5
+open Classical
+/-- J_w(f) = J: some panel of width at most w built with J products covers f, and none with fewer. -/
+def JwIs {X : Type} (V : List (X → Bool)) (w : Nat) (f : X → Bool) (J : Nat) : Prop :=
+  (∃ Q, Q.length ≤ w ∧ Build J V Q ∧ PCovers Q f) ∧ ∀ k < J, ¬ ∃ Q, Q.length ≤ w ∧ Build k V Q ∧ PCovers Q f
+/-- The threshold: every width-w panel with budget s fails exactly when s < J_w(f). -/
+theorem panel_threshold {X : Type} (V : List (X → Bool)) (w : Nat) (f : X → Bool) (J : Nat) (hJ : JwIs V w f J)
+    (s : Nat) : (¬ ∃ Q, Q.length ≤ w ∧ Build s V Q ∧ PCovers Q f) ↔ s < J := by
+  constructor
+  · intro h; apply Classical.byContradiction; intro hs
+    obtain ⟨Q, hl, hB, hc⟩ := hJ.1
+    exact h ⟨Q, hl, build_le J s (by omega) V Q hB, hc⟩
+  · intro hs; exact hJ.2 s hs
+/-- Subset incidence on 2D inputs: u_(2i) ≤ u_(2i+1) for every i < D. -/
+def sinc (D : Nat) (u : Nat → Bool) : Bool := (List.range D).all (fun i => !u (2 * i) || u (2 * i + 1))
+def cubeL : Nat → List Nat
+  | 0 => []
+  | D + 1 => (2 * D + 1) :: (2 * D) :: cubeL D
+def rawV (D : Nat) : List ((Nat → Bool) → Bool) := (cubeL D).map (fun j => fun u => u j)
+theorem cubeL_mem : ∀ D j, j ∈ cubeL D ↔ j < 2 * D
+  | 0, j => by simp [cubeL]
+  | D + 1, j => by simp only [cubeL, List.mem_cons, cubeL_mem D j]; omega
+theorem cubeL_nodup : ∀ D, (cubeL D).Nodup
+  | 0 => List.nodup_nil
+  | D + 1 => by
+    simp only [cubeL]
+    refine List.nodup_cons.mpr ⟨?_, List.nodup_cons.mpr ⟨?_, cubeL_nodup D⟩⟩
+    · rw [List.mem_cons, cubeL_mem]; omega
+    · rw [cubeL_mem]; omega
+theorem cubeL_len : ∀ D, (cubeL D).length = 2 * D
+  | 0 => rfl
+  | D + 1 => by simp only [cubeL, List.length_cons, cubeL_len D]; omega
+theorem sinc_succ (D : Nat) (u : Nat → Bool) : sinc (D + 1) u = (sinc D u && (!u (2 * D) || u (2 * D + 1))) := by
+  simp [sinc, List.range_succ, List.all_append]
+theorem sinc_local : ∀ D (u u' : Nat → Bool), (∀ j, j < 2 * D → u j = u' j) → sinc D u = sinc D u'
+  | 0, _, _, _ => rfl
+  | D + 1, u, u', h => by
+    rw [sinc_succ, sinc_succ, sinc_local D u u' (fun j hj => h j (by omega)), h (2 * D) (by omega), h (2 * D + 1) (by omega)]
+theorem raw_aff (D : Nat) : ∀ v ∈ rawV D, IsAffOn (cubeL D) v := by
+  intro v hv
+  obtain ⟨j, hj, rfl⟩ := List.mem_map.mp hv
+  exact ⟨false, fun z => decide (z = j), fun u _ => by
+    show u j = xor false (xs (cubeL D) (fun z => decide (z = j) && u z))
+    rw [show xs (cubeL D) (fun z => decide (z = j) && u z) = u j from dot_indicator (cubeL D) (cubeL_nodup D) j hj u]
+    cases u j <;> rfl⟩
+/-- 3^D pairs (x, y) with x ⊆ y: an odd number, so the full cube sum is odd. -/
+theorem sinc_odd : ∀ D, xs (allAssign (cubeL D)) (sinc D) = true
+  | 0 => rfl
+  | D + 1 => by
+    have ih := sinc_odd D
+    show xs ((allAssign ((2 * D) :: cubeL D)).map (fun a => jupd a (2 * D + 1) false) ++
+      (allAssign ((2 * D) :: cubeL D)).map (fun a => jupd a (2 * D + 1) true)) (sinc (D + 1)) = true
+    rw [xs_append, xs_map, xs_map]
+    have quarter : ∀ a b : Bool, xs (allAssign (cubeL D)) (fun u => sinc (D + 1) (jupd (jupd u (2 * D) a) (2 * D + 1) b)) =
+        ((!a || b) && xs (allAssign (cubeL D)) (sinc D)) := by
+      intro a b
+      rw [← xs_and_const]; apply xs_congr; intro u
+      rw [sinc_succ, sinc_local D _ u (fun j hj => by simp only [jupd]; rw [if_neg (by omega), if_neg (by omega)])]
+      simp only [jupd, if_pos rfl, if_neg (show 2 * D ≠ 2 * D + 1 by omega), if_true]
+      cases sinc D u <;> cases a <;> cases b <;> rfl
+    show xor (xs ((allAssign (cubeL D)).map (fun a => jupd a (2 * D) false) ++ (allAssign (cubeL D)).map (fun a => jupd a (2 * D) true)) _)
+      (xs ((allAssign (cubeL D)).map (fun a => jupd a (2 * D) false) ++ (allAssign (cubeL D)).map (fun a => jupd a (2 * D) true)) _) = true
+    rw [xs_append, xs_append, xs_map, xs_map, xs_map, xs_map, quarter, quarter, quarter, quarter, ih]
+    rfl
+/-- Lower bound: every panel covering subset incidence has 2D ≤ (paid products) + (width). -/
+theorem sinc_lower (D k : Nat) (Q : List ((Nat → Bool) → Bool)) (hB : Build k (rawV D) Q) (hc : PCovers Q (sinc D)) :
+    2 * D ≤ k + Q.length := by
+  have := odd_cube_bound (rawV D) Q (sinc D) id (cubeL D) (cubeL_nodup D) (raw_aff D) (sinc_odd D) k hB hc
+  rwa [cubeL_len] at this
+theorem readings_split {X : Type} (A B : List (X → Bool)) (x y : X)
+    (h : (A ++ B).map (fun q => q x) = (A ++ B).map (fun q => q y)) :
+    A.map (fun q => q x) = A.map (fun q => q y) ∧ B.map (fun q => q x) = B.map (fun q => q y) := by
+  rw [List.map_append, List.map_append] at h
+  exact List.append_inj h (by simp)
+theorem mem_aff {X : Type} (V : List (X → Bool)) (v : X → Bool) (h : v ∈ V) : Aff V v :=
+  ⟨false, [v], fun w hw => by rw [List.mem_singleton] at hw; rw [hw]; exact h,
+    fun x => by show v x = xor false (xor (v x) false); cases v x <;> rfl⟩
+theorem raw_mono (D : Nat) : ∀ v ∈ rawV D, v ∈ rawV (D + 1) := by
+  intro v hv; obtain ⟨j, hj, rfl⟩ := List.mem_map.mp hv
+  exact List.mem_map.mpr ⟨j, by rw [cubeL_mem] at hj ⊢; omega, rfl⟩
+theorem raw_x (D : Nat) : (fun u : Nat → Bool => u (2 * D)) ∈ rawV (D + 1) :=
+  List.mem_map.mpr ⟨2 * D, by rw [cubeL_mem]; omega, rfl⟩
+theorem raw_y (D : Nat) : (fun u : Nat → Bool => u (2 * D + 1)) ∈ rawV (D + 1) :=
+  List.mem_map.mpr ⟨2 * D + 1, by rw [cubeL_mem]; omega, rfl⟩
+/-- One paid product gives the factor g_D = ¬x_D ∨ y_D = 1 ⊕ x_D ⊕ x_D y_D. -/
+theorem build_factor (D : Nat) : Build 1 (rawV (D + 1)) [fun u => !u (2 * D) || u (2 * D + 1)] := by
+  refine ⟨fun u => u (2 * D), fun u => u (2 * D + 1), mem_aff _ _ (raw_x D), mem_aff _ _ (raw_y D), ?_⟩
+  intro t ht; rw [List.mem_singleton] at ht; subst ht
+  refine ⟨true, [fun u => u (2 * D), fun u => u (2 * D) && u (2 * D + 1)], fun w hw => ?_, fun u => ?_⟩
+  · rcases List.mem_cons.mp hw with h | h
+    · rw [h]; exact List.mem_append_left _ (raw_x D)
+    · rw [List.mem_singleton] at h; rw [h]; exact List.mem_append_right _ (List.mem_singleton_self _)
+  · show (!u (2 * D) || u (2 * D + 1)) = xor true (xor (u (2 * D)) (xor (u (2 * D) && u (2 * D + 1)) false))
+    cases u (2 * D) <;> cases u (2 * D + 1) <;> rfl
+/-- The product chain: 2D + 1 products compute subset incidence on D + 1 pairs (multiplicative complexity bound). -/
+theorem build_sinc : ∀ D, Build (2 * D + 1) (rawV (D + 1)) [sinc (D + 1)]
+  | 0 => by
+    apply build_retarget 1 _ _ _ (build_factor 0)
+    intro t ht; rw [List.mem_singleton] at ht; subst ht
+    refine ⟨false, [fun u => !u (2 * 0) || u (2 * 0 + 1)], fun w hw => ?_, fun u => ?_⟩
+    · rw [List.mem_singleton] at hw; rw [hw]; exact List.mem_append_right _ (List.mem_singleton_self _)
+    · show sinc 1 u = xor false (xor (!u (2 * 0) || u (2 * 0 + 1)) false)
+      rw [sinc_succ]; simp [sinc]
+  | D + 1 => by
+    have h1 := build_mono _ _ _ _ (raw_mono (D + 1)) (build_sinc D)
+    apply build_then (2 * D + 1) 2 _ _ _ h1
+    -- m = x ∧ y, then sinc (D+1) ∧ (1 ⊕ x ⊕ m)
+    let x := fun u : Nat → Bool => u (2 * (D + 1))
+    let y := fun u : Nat → Bool => u (2 * (D + 1) + 1)
+    let m := fun u : Nat → Bool => x u && y u
+    let g := fun u : Nat → Bool => xor true (xor (x u) (xor (m u) false))
+    refine ⟨x, y, mem_aff _ _ (List.mem_append_left _ (raw_x (D + 1))), mem_aff _ _ (List.mem_append_left _ (raw_y (D + 1))), ?_⟩
+    refine ⟨sinc (D + 1), g, mem_aff _ _ (List.mem_append_left _ (List.mem_append_right _ (List.mem_singleton_self _))),
+      ⟨true, [x, m], fun w hw => ?_, fun u => rfl⟩, ?_⟩
+    · rcases List.mem_cons.mp hw with h | h
+      · rw [h]; exact List.mem_append_left _ (List.mem_append_left _ (raw_x (D + 1)))
+      · rw [List.mem_singleton] at h; rw [h]; exact List.mem_append_right _ (List.mem_singleton_self _)
+    · intro t ht; rw [List.mem_singleton] at ht; subst ht
+      refine ⟨false, [fun u => sinc (D + 1) u && g u], fun w hw => ?_, fun u => ?_⟩
+      · rw [List.mem_singleton] at hw; rw [hw]; exact List.mem_append_right _ (List.mem_singleton_self _)
+      · show sinc (D + 1 + 1) u = xor false (xor (sinc (D + 1) u && g u) false)
+        rw [sinc_succ]; simp only [g, m, x, y]
+        cases sinc (D + 1) u <;> cases u (2 * (D + 1)) <;> cases u (2 * (D + 1) + 1) <;> rfl
+/-- Upper bound: for every width w ≥ 1 a panel of width at most w covers subset incidence with 2D - w products. -/
+theorem sinc_upper : ∀ D w, 1 ≤ w → ∃ Q : List ((Nat → Bool) → Bool), Q.length ≤ w ∧ Build (2 * D - w) (rawV D) Q ∧
+    PCovers Q (sinc D)
+  | 0, w, _ => ⟨[], Nat.zero_le _, by rw [show 2 * 0 - w = 0 by omega]; exact fun _ h => absurd h (List.not_mem_nil _),
+      fun _ _ _ => rfl⟩
+  | D + 1, w, hw => by
+    by_cases w1 : w = 1
+    · subst w1
+      refine ⟨[sinc (D + 1)], Nat.le_refl 1, by rw [show 2 * (D + 1) - 1 = 2 * D + 1 by omega]; exact build_sinc D,
+        fun x y e => by simpa using e⟩
+    by_cases w2 : w = 2 ∧ 1 ≤ D
+    · obtain ⟨Q, hl, hB, hc⟩ := sinc_upper D 1 (Nat.le_refl 1)
+      refine ⟨[fun u => !u (2 * D) || u (2 * D + 1)] ++ Q, by simp; omega, ?_, ?_⟩
+      · have := build_join 1 (2 * D - 1) _ _ _ (build_factor D) (build_mono _ _ _ _ (raw_mono D) hB)
+        rwa [show 1 + (2 * D - 1) = 2 * (D + 1) - w by omega] at this
+      · intro x y e
+        obtain ⟨e1, e2⟩ := readings_split _ _ x y e
+        have eg : (!x (2 * D) || x (2 * D + 1)) = (!y (2 * D) || y (2 * D + 1)) := by simpa using e1
+        rw [sinc_succ, sinc_succ, hc x y e2, eg]
+    · -- forward x_D and y_D raw; the rest by the smaller case
+      have raw2 : Build 0 (rawV (D + 1)) [fun u => u (2 * D), fun u => u (2 * D + 1)] := by
+        intro t ht
+        rcases List.mem_cons.mp ht with h | h
+        · rw [h]; exact mem_aff _ _ (raw_x D)
+        · rw [List.mem_singleton] at h; rw [h]; exact mem_aff _ _ (raw_y D)
+      have cov2 : ∀ (Q : List ((Nat → Bool) → Bool)), PCovers Q (sinc D) →
+          PCovers ([fun u => u (2 * D), fun u => u (2 * D + 1)] ++ Q) (sinc (D + 1)) := by
+        intro Q hc x y e
+        obtain ⟨e1, e2⟩ := readings_split _ _ x y e
+        simp only [List.map_cons, List.map_nil, List.cons.injEq] at e1
+        rw [sinc_succ, sinc_succ, hc x y e2, e1.1, e1.2.1]
+      by_cases w3 : 3 ≤ w
+      · obtain ⟨Q, hl, hB, hc⟩ := sinc_upper D (w - 2) (by omega)
+        refine ⟨[fun u => u (2 * D), fun u => u (2 * D + 1)] ++ Q, by simp; omega, ?_, cov2 Q hc⟩
+        have := build_join 0 (2 * D - (w - 2)) _ _ _ raw2 (build_mono _ _ _ _ (raw_mono D) hB)
+        rwa [show 0 + (2 * D - (w - 2)) = 2 * (D + 1) - w by omega] at this
+      · have hD : D = 0 := by omega
+        have hw2 : w = 2 := by omega
+        subst hD; subst hw2
+        refine ⟨[fun u => u (2 * 0), fun u => u (2 * 0 + 1)] ++ [], by simp, by simpa using raw2,
+          cov2 [] (fun _ _ _ => rfl)⟩
+/-- The exact width curve for subset incidence: J_w = 2D - min(w, 2D) for every w ≥ 1. -/
+theorem sinc_curve (D w : Nat) (hw : 1 ≤ w) : JwIs (rawV D) w (sinc D) (2 * D - w) := by
+  refine ⟨sinc_upper D w hw, fun k hk => ?_⟩
+  rintro ⟨Q, hl, hB, hc⟩
+  have := sinc_lower D k Q hB hc
+  omega
+end PanelCost5
+section PanelCost6
+/-- The dictionary's example: for f(x, y) = x ∧ y, J_1(f) = 1 while J_2(f) = 0. -/
+theorem and_curve : JwIs (rawV 1) 1 (fun u => u 0 && u 1) 1 ∧ JwIs (rawV 1) 2 (fun u => u 0 && u 1) 0 := by
+  have h0 : (fun u : Nat → Bool => u 0) ∈ rawV 1 := raw_x 0
+  have h1 : (fun u : Nat → Bool => u 1) ∈ rawV 1 := raw_y 0
+  have low : ∀ k Q, Build k (rawV 1) Q → PCovers Q (fun u => u 0 && u 1) → 2 ≤ k + Q.length := fun k Q hB hc => by
+    have := odd_cube_bound (rawV 1) Q (fun u => u 0 && u 1) id (cubeL 1) (cubeL_nodup 1) (raw_aff 1) rfl k hB hc
+    rwa [cubeL_len] at this
+  refine ⟨⟨⟨[fun u => u 0 && u 1], Nat.le_refl 1, ?_, fun x y e => by simpa using e⟩, fun k hk => ?_⟩,
+    ⟨⟨[fun u => u 0, fun u => u 1], Nat.le_refl 2, ?_, fun x y e => ?_⟩, fun k hk => absurd hk (Nat.not_lt_zero _)⟩⟩
+  · refine ⟨fun u => u 0, fun u => u 1, mem_aff _ _ h0, mem_aff _ _ h1, fun t ht => ?_⟩
+    rw [List.mem_singleton] at ht; subst ht
+    exact mem_aff _ _ (List.mem_append_right _ (List.mem_singleton_self _))
+  · rintro ⟨Q, hl, hB, hc⟩; have := low k Q hB hc; omega
+  · intro t ht
+    rcases List.mem_cons.mp ht with h | h
+    · rw [h]; exact mem_aff _ _ h0
+    · rw [List.mem_singleton] at h; rw [h]; exact mem_aff _ _ h1
+  · simp only [List.map_cons, List.map_nil, List.cons.injEq] at e; show (x 0 && x 1) = (y 0 && y 1); rw [e.1, e.2.1]
+end PanelCost6
+
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -8423,6 +9106,23 @@ end ObeliskChain
 #print axioms ObeliskChain.missed_count
 #print axioms ObeliskChain.thirty_three
 #print axioms ObeliskChain.fifteen_fail
+#print axioms ObeliskChain.xs_pair_zero
+#print axioms ObeliskChain.subst_aff
+#print axioms ObeliskChain.cube_collision
+#print axioms ObeliskChain.cube_even_zero
+#print axioms ObeliskChain.cube_even
+#print axioms ObeliskChain.odd_cube_bound
+#print axioms ObeliskChain.build_retarget
+#print axioms ObeliskChain.build_then
+#print axioms ObeliskChain.build_join
+#print axioms ObeliskChain.panel_one
+#print axioms ObeliskChain.panel_threshold
+#print axioms ObeliskChain.sinc_odd
+#print axioms ObeliskChain.sinc_lower
+#print axioms ObeliskChain.build_sinc
+#print axioms ObeliskChain.sinc_upper
+#print axioms ObeliskChain.sinc_curve
+#print axioms ObeliskChain.and_curve
 #print axioms ObeliskChain.Comparison.compose_gates
 #print axioms ObeliskChain.Comparison.gates_commute_iff
 #print axioms ObeliskChain.Comparison.witness_exists

@@ -70,9 +70,8 @@ When files arrive, rerun `checks/run_all.py` and `checks/obl_eval2.py` over the 
    - `gravity-signed-queries`;
    - `grounding-29199`: the 41,006-pair regrowth run (its `.obl` judgments, including the 3-of-29 panel, all hold: `ALGORITHM.md` 1.16 item 31).
 2. **A semantics document.** Write the evaluator's rules as a plain semantics of the 15 words, with each choice marked against `DICTIONARY.md`, for Billy to rule on.
-3. **More general proofs in Lean.** `checks/lean/Chain.lean` uses Lean 4.15 core; `NoIdle.lean` and `Witness.lean` use Lean 4.36 core for `grind`; none uses Mathlib. Done so far: `ALGORITHM.md` 1.19 rows 1 to 60, L1 and L2. Still open, each checked only on finite cases so far:
+3. **More general proofs in Lean.** `checks/lean/Chain.lean` uses Lean 4.15 core; `NoIdle.lean` and `Witness.lean` use Lean 4.36 core for `grind`; none uses Mathlib. Done so far: `ALGORITHM.md` 1.19 rows 1 to 61, L1 and L2. Still open, each checked only on finite cases so far:
    - the rest of `descent-3e80-ports`: the Invisible Loop and Sharp Coherent Envelope Theorems (sections 4 and 5), which are operator-algebra results. Section 3 is proved (rows 52, 53, 56, 58). The Junction Theorem in full (rows 45 to 48 and 51) is proved. The Minimum Placement Theorem is proved in full (rows 49, 50, 57). (The No Idle State Theorem, which this list once mislabeled as the Junction Theorem, is proved: row L1.)
-   - the encode budget J_w.
 
    Each new theorem goes into the table in `ALGORITHM.md` 1.19. Then refresh `Chain.log` and run `checks/refresh_counts.py`, which refuses a named theorem that is missing from the axiom log.
 4. **Fold in new material** as it arrives. Index new folders the way `STUDY-INDEX.md` was built, and extend the replays.
