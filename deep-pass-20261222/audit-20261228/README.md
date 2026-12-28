@@ -40,3 +40,11 @@ Agent-written, 2026-12-28 (UTC). Billy asked for "another insanely deep pass to 
 - All 37 Drive checksums match, and every recovery count matches its files.
 - Privacy is clean, and no collected file was changed by the deep pass.
 - The machine-table, SEQUENTIAL-TRACES and MEASURE counts were reproduced with independent code.
+
+## Audit N1: the enlistment work (version 93)
+`N1.jsonl` holds 26 findings: 7 high, 12 medium, 7 low. All were applied in `open-questions/ENLISTMENT.md`, `tools/enlistment_check.py`, STATE, the ledger and the version 93 note. The main corrections:
+- **The step from the theorem.** It was called "P2 carried over". It is P1 and P2 with W, given the new-item half of reading I, which stays a reading.
+- **The Palomar study.** It is in the collection after all, and its refusing law reads the original frame, not origin.
+- **Repeat rounds.** These need more ingredients than were named: deterministic seedless selection, a whole-block step and global rounds.
+- **The 3-meaning swing.** It is exact only in the limit, and version 67 already had it. 6 of 16 three-meaning starts reach exactly 1/3.
+- **Two checks.** Two checks that could not fail are now NOTE lines.
