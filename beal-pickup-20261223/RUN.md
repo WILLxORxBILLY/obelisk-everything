@@ -81,3 +81,4 @@ import `Obelisk/Recovery.lean`), reruns it, and checks `lean/Distinction.lean` a
 `python3 b16_symmetric_law.py` (saved: `b16_symmetric_law.out`): order 8 for every symmetric collision; the stronger parity exclusions for p = 7, 11, 13 (section 16c).
 `python3 b16_exponential.py 4 6 19 200 20` (saved: `b16_exponential_k4.out`, `.json`); `lean -j1 lean/Collision146.lean` (section 17).
 `lean -j1 lean/B16Seven.lean` (every length from 136); `python3 b16_bruteforce.py`, `python3 b16_crosscheck.py` (saved `.out`; section 18).
+`python3 b16_scan_general.py 4 20 b16_p7_general.json 32,27,24,26,23,34,31,33,30,41,38,40,37,64`; `lean -j1 lean/Collision37.lean`; `lean -j1 lean/B16SevenAll.lean` (section 19).
