@@ -41,6 +41,7 @@ Agent-written, 2026-12-23. Each file states one claim from FRAMEWORK.md as `.obl
 | `34_what_each_reading_settles.obl` | The supplied list (added Dec 28): in every run of up to three comparisons, which of four levels of reading settles the order sign, whether a thing is a trace, which maker is named first, how many comparisons are behind it, when, and how often | 36 |
 | `32a_who_can_meet.obl`, `32b_three_pairs.obl` | Step 92 (added Dec 28): on two bare pairs no charged profile is on both; with the pair that a disclosure adds, one can be; on three bare pairs a charged profile is on one or on all three. The two readings of a place give each other for free. 13 judgments; each one flipped is rejected. |
 | `36_who_was_first.obl` | Step 96 (added Dec 28): on the signed words X, Z and J, the meaning of a product leaves its sign free, one bit for who was first repairs it, and swapping the makers flips the sign for all three other pairs. 8 judgments; each one flipped is rejected. |
+| `37a_two_pairs_two_disclosures.obl`, `37b_same_comparison.obl` | Step 98 (added Dec 28): on 64 profiles the charge of three bare pairs is the charge of one bare pair with two disclosures, and on 256 pairs of profiles the comparison is the same. One pair for one disclosure is refuted. 7 judgments; each one flipped is rejected. |
 
 ## What I could not write in .obl, and why
 

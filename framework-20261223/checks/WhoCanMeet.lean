@@ -223,6 +223,36 @@ theorem three_can {G : Type} (mul : G → G → G) (one e : G) (assoc : ∀ a b 
   have k : mul c (mul a b) = mul (mul a b) c := by rw [← assoc, ← ac, assoc, ← bc, ← assoc]
   rw [assoc (mul a b) c, ← assoc c (mul a b) c, k, assoc (mul a b) c c, hc, ← assoc, h, left]
 
+/-- **It can act together with an i,** a word that swaps freely with it and squares to the sign: then the two together square to the sign. -/
+theorem with_an_i {G : Type} (mul : G → G → G) (one e : G) (assoc : ∀ a b c, mul (mul a b) c = mul a (mul b c)) (right : ∀ a, mul a one = a)
+    (i w : G) (hi : mul i i = e) (hw : mul w w = one) (free : mul i w = mul w i) : mul (mul i w) (mul i w) = e := by
+  rw [assoc i w, ← assoc w i w, ← free, assoc i w w, hw, right, hi]
+/-- what is silent to a whole bare pair is neither there -/
+theorem silent_to_a_pair (a : M) (h : ∀ b, ot a b = false) : a = .n := by
+  have hx := h .x; have hj := h .j
+  cases a
+  · rfl
+  · cases hj
+  · cases hx
+  · cases hx
+/-- **But an i that is an item of the frame is on a third pair:** it is charged, and it is silent to all of the first two. -/
+theorem an_i_is_on_a_third_pair (r : Nat) (c : Item) (h : q r c = true) (k l : Nat) (ck : c k = .n) (cl : c l = .n) :
+    ∃ m, m < r ∧ m ≠ k ∧ m ≠ l ∧ c m ≠ .n := by
+  by_cases g : ∃ m, m < r ∧ c m ≠ .n
+  · obtain ⟨m, lm, hm⟩ := g
+    exact ⟨m, lm, fun e => hm (e ▸ ck), fun e => hm (e ▸ cl), hm⟩
+  · have zero : ∀ n, n ≤ r → q n c = false := by
+      intro n; induction n with
+      | zero => intro _; rfl
+      | succ n ih =>
+        intro ln
+        have : c n = .n := by
+          by_cases e : c n = .n
+          · exact e
+          · exact absurd ⟨n, by omega, e⟩ g
+        simp [q, ih (by omega), this]
+    rw [zero r (Nat.le_refl r)] at h; cases h
+
 /-! ## Places: the two readings of step 91 hold the same record -/
 /-- **7. A comparison with a fused place is the fused comparison.** So the row over the start's places gives the row over all of them, for free. -/
 theorem fused_place (r : Nat) (e u v : Item) : B r e (add u v) = xor (B r e u) (B r e v) := by
@@ -240,4 +270,7 @@ end WhoCanMeet
 #print axioms WhoCanMeet.edges_at_a_place
 #print axioms WhoCanMeet.two_charged_words_cannot_act
 #print axioms WhoCanMeet.three_can
+#print axioms WhoCanMeet.with_an_i
+#print axioms WhoCanMeet.silent_to_a_pair
+#print axioms WhoCanMeet.an_i_is_on_a_third_pair
 #print axioms WhoCanMeet.fused_place

@@ -1,0 +1,39 @@
+# Step 98. Three bare pairs, all 64 profiles: (p, q) on the first, (a, b) on the second, (c, d) on the third. The same frame, written as one bare pair
+# with two disclosures: the first adds r1 = x2 + x3 and R1 = j2, the second r2 = j2 + j3 and R2 = x3. A profile then has bits a, b + d, d, c + a.
+model Trade {
+  case [u000000, u000001, u000010, u000011, u000100, u000101, u000110, u000111, u001000, u001001, u001010, u001011, u001100, u001101, u001110, u001111, u010000, u010001, u010010, u010011, u010100, u010101, u010110, u010111, u011000, u011001, u011010, u011011, u011100, u011101, u011110, u011111, u100000, u100001, u100010, u100011, u100100, u100101, u100110, u100111, u101000, u101001, u101010, u101011, u101100, u101101, u101110, u101111, u110000, u110001, u110010, u110011, u110100, u110101, u110110, u110111, u111000, u111001, u111010, u111011, u111100, u111101, u111110, u111111]
+}
+read p = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read q = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read a = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read b = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read c = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read d = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+# charge on three bare pairs: on how many of them, by twos. "x or y" is x + y + xy
+on1 = other(other(p, q), change(p, q))
+on2 = other(other(a, b), change(a, b))
+on3 = other(other(c, d), change(c, d))
+bare = other(other(on1, on2), on3)
+# charge on one bare pair with two disclosures: a disclosed pair has r and r + R uncharged and R charged: rR + R
+b1 = other(b, d)
+d1 = other(c, a)
+dis1 = other(change(a, b1), b1)
+dis2 = other(change(d, d1), d1)
+twice = other(other(on1, dis1), dis2)
+# the two charges are the same on all 64
+off = other(bare, twice)
+read zero = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(zero, 0, off, 0)
+prove covers([bare], twice)
+# and the four new bits give back the four old ones, for free
+old_c = other(d1, a)
+old_b = other(b1, d)
+offc = other(old_c, c)
+offb = other(old_b, b)
+prove force(zero, 0, offc, 0)
+prove force(zero, 0, offb, 0)
+# one pair cannot be traded for one disclosure: with the third pair empty, the charge of the second is not the disclosed one
+one = other(on1, on2)
+oned = other(on1, other(change(a, b), b))
+off1 = other(one, oned)
+refute force(zero, 0, off1, 0)
