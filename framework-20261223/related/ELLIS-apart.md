@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 28. Notes before reading:**
-- The report matches the sha256 the session gave (`a1bc0695…`). It was written at Billy's "Force what keeps apart", and corrected the same day after the framework session's attack, by `checks/ellis/computed/fix_apart.pl` (read first; text substitutions only) run here from the first version (`450847c7…`); the result matches.
+- The report matches the sha256 the session gave (`854a565d…`). It was written at Billy's "Force what keeps apart", and corrected twice the same day after the framework session's attack, by `checks/ellis/computed/fix_apart.pl` and `fix_apart_2.pl` (read first; text substitutions only) run here from the first version (`450847c7…`); the result matches.
 - Lean: `checks/EllisApart.lean` (Mathlib v4.15.0, every start) and `checks/EllisPoints.lean` (core, 11 s). Both match the session's sha256 and compile (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/sixteenth/` holds K1 and its generator. `gen.sh` (read before running, text only) rewrites K1 byte for byte. `obelisk-lang run` decides all 9 judgments, and a planted false judgment is rejected (exit 2). It ran on the stand-in core.
 - Limits found by the framework session: the size limit L is a supplied number, so it passes "no unspecified choice" only as an input; the corrected report measures size by the number of firings inside the item (`Speed.by_acts`), which reads no third item, so P2's words ("no anchor beyond the pair") do not exclude it; step 51's form (a law reads its pair only by comparing it) does, and which of the two decision 3 means is Billy's; the row "the actor turns everything" is not a firing law (a turn makes no item); "the cell as the limit" would pick one of the 15 cells each charged item belongs to on three planes, a singling out, and there nothing is far anyway (`Near.nothing_is_far`); the corrected report now asks whether a number or a list of cells adds less. Whether any of it enters the chain is Billy's decision.
@@ -28,7 +28,7 @@ Two items are **linked** when they are other to each other. Two items are **near
 
 ## 1. Near or never
 
-**Near.** Let a chain lead from u by w and x to v, and let no shorter way exist. So u is silent to x, and w is silent to v. Then fire w and x. What comes out is other to u and other to v. So a way of three links becomes a way of two, and every longer way shrinks in the same manner. [Lean, every start: `linked_is_near`; .obl: K1]
+**Near.** Let a chain lead from u by w and x to v. If u is other to x, or w is other to v, then one item already joins u and v. If not, fire w and x. What comes out is other to u and other to v. So a way of three links becomes a way of two, and every longer way shrinks in the same manner. [Lean, every start: `linked_is_near`; .obl: K1]
 
 **Never.** Let the start be two pieces with no link between them. Then each item that is ever made is made in one of the pieces, and items of different pieces are silent for ever. [Lean, every start: `never`; .obl: K1]
 
