@@ -1,13 +1,13 @@
 **Saved by the framework session, Dec 28. Notes before reading:**
-- The report matches the sha256 the session gave (`9ad56fe4…`). It was written after Billy's "all questions are answered from the math and logic and theoretical primitives and derivations from all of this."
+- The report matches the sha256 the session gave (`274abd6d…`), built here from the first version (`9ad56fe4…`) by `checks/ellis/computed/fix_least.pl` (read first; text substitutions only) after the framework session's attack. It was written after Billy's "all questions are answered from the math and logic and theoretical primitives and derivations from all of this."
 - Lean: `checks/EllisScale.lean` (Mathlib v4.15.0, every start). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/seventeenth/` holds H1 and its generator. `gen.sh` (read before running, text only) rewrites H1 byte for byte. `obelisk-lang run` decides all 14 judgments, and a planted false judgment is rejected (exit 2). It ran on the stand-in core.
 - Section 1's reading of decision 4 was checked here at its source (`beal-pickup-20261223/NEW-RESULTS.md`, 14m line 1457 and 14o lines 1518–1520, branch `claude/charming-lamport-jwhw0a`); CHAIN step 95 now rests on it.
-- Limits found by the framework session: "the shape stays" is by hand from two bounds, and the bounds are about start items; with them the depth-n net, seen on start items, is the start net scaled by 2ⁿ up to a bounded error, which is what keeps the number of dimensions. `not_farther` is for rows of exactly K · 2ⁿ items. An endless start is admissible (F7: finite rank is "not implied by F1–F2") but it is a start, and so supplied like any start. The cosmology rows are by shape only. Whether any of it enters the chain is Billy's decision.
+- Limits found by the framework session, now answered in the report: "the shape stays" is by hand (a quasi-isometry: the start net scaled by 2ⁿ up to a bounded error), with made items at most n links from their start items, and rows of other lengths one link longer at most. An endless start is admissible (F7: finite rank is "not implied by F1–F2") but it is a start, and so supplied like any start. The cosmology rows are by shape only. Whether any of it enters the chain is Billy's decision.
 
 # The least that a lasting space needs
 
-Agent-written, Dec 28, 2026. Seventeenth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed.
+Agent-written, Dec 28, 2026. Seventeenth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. Some lines were added or changed the same day after the framework session's review.
 
 Two questions were left by `ELLIS-apart.md`. May a law of the bare register put a limit on size? And what is the least that one must supply for a lasting space? Billy, Dec 28: "idk, all questions are answered from the math and logic and theoretical primitives and derivations from all of this."
 
@@ -32,6 +32,7 @@ Two items are **linked** when they are other to each other. The **distance** at 
 - **The record.** Decision 4 (Billy, Dec 26): "Present state only". Its source says what that means: "the law of what is performed reads the meanings (profiles) of the present state, not derivations." And: "A policy that reads history belongs to a formulation, like a priority or a stop." (`beal-pickup-20261223/NEW-RESULTS.md`, 14o, branch `claude/charming-lamport-jwhw0a`)
 - **A meaning does not show a size.** Fire x with y, and what comes out with y again. The result means the same as x. One has no firing in it, and the other has two. [Lean, every start: `same_meaning`; .obl: H1]
 - So a law that reads meanings only cannot limit size. To count firings is to read a derivation.
+- *Both decisions together.* Decision 4 shuts out a law that reads derivations. Decision 3 shuts out a law that looks at a third item, such as `noCopy` of step 79. What is left reads the meanings of the two items and nothing else. That is the form of step 51.
 - **Without the decisions, the primitives say the same.** What goes beyond the core must be justified "through construction, a specific operational requirement, or an additional model assumption" (D7). A size is not built from comparisons, and nothing that is required asks for a limit. So a limit is an added assumption. The law as a whole is an admitted assumption too (A1 in D7). So this second route is a ranking and not a proof: with a limit, one assumes one thing more. Decision 4 is what settles it. [Mine; the framework session came to the same ranking in step 95]
 
 **So the bare law is: every pair that is other may fire.** That is the law of steps 51 and 52.
@@ -45,12 +46,15 @@ Let two start items be d links apart.
 
 **So a row that was K · 2ⁿ long is between K − 1 and K + 1 long at depth n.** Eight items: about 4 links at depth 1, about 2 at depth 2, about 1 at depth 3.
 
-A shortest way between any two start items is a row. So this holds for all distances of the whole net at once: each is divided by 2ⁿ, give or take one link or two. [Mine]
+A shortest way between any two start items is a row. So this holds for all distances of the whole net at once: each is divided by 2ⁿ, up to an error that does not grow with the distance. [Mine] Two points complete this by hand:
+
+- *Rows of other lengths.* The last stretch is then shorter. It is made at depth n too (`Speed.reached`), so the way is at most one link longer.
+- *Made items.* An item is other to both of its makers. So an item of depth n is at most n links from any start item that it was made from. No made item lies far away from the start net.
 
 What follows, for a start without an end:
 
 - **At every depth there are things as far apart as you like.** `ELLIS-apart.md` says that the register does not know *far*. That is so in the end, for each pair by itself. But with an endless start the end never comes for all of them.
-- **The shape stays.** To halve all distances of an endless plane gives an endless plane. The number of dimensions does not change. [Mine]
+- **The shape stays.** All distances are scaled by one factor, up to a bounded error. Such a change keeps the number of dimensions, counted as the growth of the number of start items within a distance. (Mathematicians call it a quasi-isometry.) [Mine; the last step is standard]
 - **There is always something new.** At each depth come stretches that are twice as long as before.
 
 A start that is N links across lasts as a space for about log₂ N depths. The register does not say that the start is finite: "Finite rank" is "not implied by F1–F2" (F7).
@@ -65,7 +69,7 @@ A start that is N links across lasts as a space for about log₂ N depths. The r
 | A list of cells: things fire only inside their own cell | they count the walls between cells [Lean, every start: `walls`] | none after a while, inside each cell |
 
 - The last three need a formulation. The second and third read derivations (section 1). The fourth needs names for the cells.
-- **By least added distinction, nothing is supplied.** Only the first row keeps both space and something new. [Mine]
+- **By least added distinction, nothing is supplied beside the start.** An endless start is still a start, and so it is supplied. Only the first row keeps both space and something new. [Mine]
 
 ## 4. Dimensions
 
@@ -93,13 +97,13 @@ This is the first of these runs that has something like a scale factor, which is
 
 The start: which items there are, and which are linked. For a lasting space it must have no end. The names are mine: size, distance, cell, scale factor.
 
-**The next reduction: does anything pick the start net?** Halving gives a test that was not there before. After each step the net is seen at half the scale. Most nets look different then. A few look the same at every depth. If the register singles out no depth, then only those are left. The question to force is: which nets look the same after every halving, and is the number of dimensions among the things that this fixes?
+**The next reduction: does anything pick the start net?** Halving gives a test that was not there before. After each step the net is seen at half the scale. Most nets look different then. A few look the same at every depth. To keep only those needs a reason, and I do not have one yet: the start itself marks a depth, the first one (step 90). The question to force is: which nets look the same after every halving, and is the number of dimensions among the things that this fixes? And does anything in the register ask for such a net?
 
 ## 7. How it was checked
 
 - Lean 4.15.0, Mathlib v4.15.0. One file, `Scale.lean`, 10 theorems, no gaps, only standard axioms where printed. It holds for every start and lists no cases.
 - One `.obl` file, 14 judgments, all satisfied. A planted false judgment was rejected. It ran on the stand-in core.
-- `not_farther` is for rows of exactly K · 2ⁿ items. For other lengths the last stretch is shorter. [Mine]
+- `not_farther` is for rows of exactly K · 2ⁿ items. For the rest see section 2.
 - Decision 4 was read at its source, lines 1447 to 1520. D7, F7 and steps 51, 52 and 75 were read, and not rerun.
 - The record of Bény's paper was checked on OpenAlex. The quote is from the abstract, and I did not read the paper. The two rows on Friedmann and de Sitter are general knowledge.
 
