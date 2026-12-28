@@ -15,6 +15,11 @@ Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246c
 'Agreement.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Agreement.sharedOutcome' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Agreement.iff_all_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActionLaw.maximal' does not depend on any axioms
+'ActionLaw.alternative' depends on axioms: [propext, Quot.sound]
+'ActionLaw.can_stop' does not depend on any axioms
+'ActionLaw.controller' depends on axioms: [Classical.choice]
+'ActionLaw.no_fixed_choice' does not depend on any axioms
 Python 3.12.14
 permutation comparisons 13588
 1 fixed 1 adaptive 1 common answer checks 16
@@ -30,8 +35,18 @@ permutation comparisons 13588
 four wires: 36 obstructed extensions x 135 possible first questions
 five wires: reply 0 commuting charge IDs 40 769 both continuations pass
 five wires: reply 1 commuting charge IDs 8 1 both continuations pass
+pair losses 517
+charge [8, 12, 16, 24, 72, 76, 144, 256, 512, 768]
+reply0 [0, 0, 0, 1, 0, 0, 0, 0, 0, 0]
+reply1 [0, 0, 0, 1, 0, 0, 0, 1, 1, 1]
+after 24 0 productive continuations [40, 48]
+after 24 1 productive continuations [8, 16]
+same tree on seven inputs ABCDEFC
+56 fails on D,G after either answer
+targets reached by 0,1,2 transvections [1, 256, 270]
 Tail.obl 6 passed and individually reversed
 Fibre.obl 7 passed and individually reversed
 Quartet.obl 8 passed and individually reversed
 Roots.obl 3 passed and individually reversed
 Steering.obl 5 passed and individually reversed
+Necessary.obl 7 passed and individually reversed

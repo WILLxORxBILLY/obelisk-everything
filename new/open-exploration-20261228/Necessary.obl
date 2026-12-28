@@ -1,0 +1,17 @@
+# Ten pair-preserving questions. Can each reply branch still
+# report all six distinguishable classes? Unique.py verifies the rows.
+model Necessary { case 10 }
+read chargeid = [8, 12, 16, 24, 72, 76, 144, 256, 512, 768]
+read leftok = [0, 0, 0, 1, 0, 0, 0, 0, 0, 0]
+read rightok = [0, 0, 0, 1, 0, 0, 0, 1, 1, 1]
+read xa = [1, 1, 0, 1, 1, 1, 0, 0, 0, 0]
+read xb = [0, 0, 1, 1, 0, 0, 1, 0, 0, 0]
+read guaranteed = change(leftok,rightok)
+read ischosen = [0, 0, 0, 1, 0, 0, 0, 0, 0, 0]
+prove force(guaranteed,1,ischosen,1)
+prove force(ischosen,1,guaranteed,1)
+prove force(guaranteed,1,xa,1)
+prove force(guaranteed,1,xb,1)
+prove covers(guaranteed,change(xa,xb))
+prove force(rightok,1,xa,"free")
+refute covers(guaranteed,chargeid)
