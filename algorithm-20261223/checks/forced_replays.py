@@ -711,6 +711,50 @@ S14=sum(c*Fr(1,4)**k for k,c in enumerate(Spoly))
 print("S' on [1/5, 1/4]: least Bernstein coefficient",float(min(bd)),"> 43:",min(bd)>43,"| S(1/4) =",S14,"> 7:",S14>7,
       "| |dQ/dt| < 38 on a grid of [1/5, 1/4]:",all(abs((Q3(Dm(k)/400+Dm("1e-12"))-Q3(Dm(k)/400))/Dm("1e-12"))<38 for k in range(80,101)))
 
+# The bracket, in exact rational arithmetic. Crossing.md: Q(t) is the minimum over 1/18 <= s <= 1/8 of
+# H_t(s) = sum_j T_j / z_j(s) - 1. Every term is convex in s there (z_j linear and positive; b = min(s, c) enters only
+# through max(T0/(1-7s), T0/(1-7c)) and max(T2/s, T2/c)), so H_t is convex. Upper bound: Q(t) <= H_t(s0) for any s0.
+# Lower bound: Q(t) >= H_t(s0) - |g| * 5/72 for a subgradient g at s0 (on the branch s0 < c, g = D(s0)).
+def H_exact(t,s):
+    T=[comb(8,j)*t**j*(1-t)**(8-j) for j in range(9)]; r=t/(1-t); c=2*r/(1+14*r); b=min(s,c)
+    z=[1-7*b,Fr(1,8),b,Fr(1,8),(1-3*s)/5,Fr(1,8),s,Fr(1,8),1-7*s]
+    return sum(T[j]/z[j] for j in range(9))-1, c, T
+def D_exact(T,s): return 7*(T[0]+T[8])/(1-7*s)**2-(T[2]+T[6])/s**2+15*T[4]/(1-3*s)**2
+def S_exact(t): return sum(f*comb(8,j)*t**j*(1-t)**(8-j) for j,f in enumerate(fS))
+def s_root(t):                   # the D-root by Decimal bisection, then made an exact rational point
+    tD=Dm(t.numerator)/Dm(t.denominator); T=Tj(tD)
+    D=lambda s:7*(T[0]+T[8])/(1-7*s)**2-(T[2]+T[6])/s**2+15*T[4]/(1-3*s)**2
+    lo,hi=Dm(1)/18,Dm(1)/8
+    for _ in range(170):
+        mid=(lo+hi)/2
+        if D(mid)<0: lo=mid
+        else: hi=mid
+    return Fr(str(lo))
+t_lo,t_hi=Fr("0.2448655773068"),Fr("0.2448655773069")
+s1=s_root(t_hi); Hhi,c_hi,_=H_exact(t_hi,s1)
+upper_ok=(Fr(1,18)<=s1<=Fr(1,8)) and Hhi<S_exact(t_hi)
+s0=s_root(t_lo); Hlo,c_lo,Tlo=H_exact(t_lo,s0); g=D_exact(Tlo,s0)
+lower_ok=(Fr(1,18)<=s0<c_lo) and Hlo-abs(g)*Fr(5,72)>S_exact(t_lo)
+# Uniqueness on [1/5, 1/4], exactly: (a) D(0.11)/((1-t)^8 r^4) = 7(u^2-2)/(1-7s)^2 - 28u/s^2 + 1050/(1-3s)^2 with
+# u = r^2 + r^-2 is a convex quadratic in u, negative at both ends of u's range, so the minimizer lies above 0.11;
+# (b) c = 2r/(1+14r) >= 1/9 > 0.11, so b >= 0.11 there; (c) then every z_j lies in [0.11, 0.23], and since c is the
+# unconstrained minimizer of T0/(1-7b) + T2/b, the envelope argument gives |dQ/dt| <= 8(1/0.11 - 1/0.23) < 38 < 43 < S'.
+s11=Fr(11,100)
+quad=lambda u:7*(u*u-2)/(1-7*s11)**2-28*u/s11**2+1050/(1-3*s11)**2
+u_ends=[Fr(1,4)**2+Fr(4)**2,Fr(1,3)**2+Fr(3)**2]
+a_ok=all(quad(u)<0 for u in u_ends) and 7/(1-7*s11)**2>0
+b_ok=Fr(2*Fr(1,4),1+14*Fr(1,4))==Fr(1,9) and Fr(1,9)>s11
+z_lo,z_hi=s11,Fr(23,100)
+zs_ok=all(z_lo<=z<=z_hi for z in [1-7*Fr(1,8),1-7*s11,(1-3*Fr(1,8))/5,(1-3*s11)/5,Fr(1,8),s11])
+c_ok=8*(1/z_lo-1/z_hi)<38
+envelope=all(abs(7*comb(8,0)/(1-7*Fr(2*r_,1+14*r_))**2-comb(8,2)*r_**2/Fr(2*r_,1+14*r_)**2)==0 for r_ in (Fr(1,4),Fr(3,10),Fr(1,3)))
+print("uniqueness on [1/5, 1/4]: D(0.11) < 0 throughout (convex quadratic in u, negative at u =",[str(u) for u in u_ends],"):",a_ok,
+      "| c >= 1/9 > 0.11:",b_ok,"| all z_j in [0.11, 0.23]:",zs_ok,"| 8(1/0.11 - 1/0.23) < 38:",c_ok,
+      "| c is the stationary point of T0/(1-7b) + T2/b (envelope):",envelope)
+print("exact bracket: at t = 0.2448655773069, Q <= H(s1) < S:",upper_ok,
+      "| at t = 0.2448655773068, s0 < c (branch b = s):",s0<c_lo,"and Q >= H(s0) - |D(s0)| * 5/72 > S:",lower_ok,
+      f"(margin {float(Hlo-abs(g)*Fr(5,72)-S_exact(t_lo)):.3e}, |D(s0)| = {float(abs(g)):.1e})")
+
 print("== 9. minimality-from-otherness at sizes 4 and 5: the four-state rule and the absorbing five-state rule (3-studies/otherness/minimality-from-otherness/README.md)")
 # Four-state rule: question i exchanges 0 with i and swaps the other two names; answer 1 only at an active name other than i.
 # Absorbing rule: a repeated active name goes to E instead of 0; E is absorbing with answers 000.
