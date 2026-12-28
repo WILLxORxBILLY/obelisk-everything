@@ -1,12 +1,12 @@
 **Saved by the framework session, Dec 28. Notes before reading:**
-- The report matches the sha256 the session gave (`c7b16708…`). It was written at Billy's "Force the three planes", and corrected the same day after the framework session's attack: built here from the first version (`b11117f2…`) by `checks/ellis/computed/fix_three.pl` (read first; text substitutions only), and matched.
+- The report matches the sha256 the session gave (`8f1dc24b…`). It was written at Billy's "Force the three planes", and corrected twice the same day: after the framework session's attack (`fix_three.pl`, giving `c7b16708…`) and after CHAIN step 91's correction by the Pusey session (`fix_three_2.pl`). Both scripts are in `checks/ellis/computed/`, were read first (text substitutions only), and were run here from the first version (`b11117f2…`); the result matches.
 - Lean: `checks/EllisLoops.lean` (Mathlib v4.15.0) and `checks/EllisThree.lean` (core, 8 s). Both match the session's sha256 and compile (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/twelfth/` holds T1 and its generator. `gen.sh` (read before running, text only) rewrites T1 byte for byte. `obelisk-lang run` decides all 25 judgments, and a planted false judgment is rejected (exit 2). It ran on the stand-in core.
 - Limits, as the report states them and as the framework session's attack found: the four conditions of section 1 are readings, and two of them carry the result. If edges may be uncharged, two planes suffice (an uncharged jj on two planes is other to both places x· and ·x); if a set of places may leave some out, more planes allow edges with two ends. The number of places on r planes is by hand. The Einstein comparison is by shape only. CHAIN step 91 finds that "exactly three" needs the places read as all charged members of a full silent set: with the places the start gives, charged edges with two ends exist on every number of planes from three. Whether any of it enters the chain is Billy's decision.
 
 # Why three
 
-Agent-written, Dec 28, 2026. Twelfth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed.
+Agent-written, Dec 28, 2026. Twelfth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. **Corrected the same day:** "three" is exact only on one reading of what a place is (found by the Pusey session).
 
 The question left by `ELLIS-four.md`: does anything pick three charge planes? I expected the answer to be no.
 
@@ -16,7 +16,7 @@ The question left by `ELLIS-four.md`: does anything pick three charge planes? I 
 
 ## The answer
 
-1. **An edge picks three.** An edge is an item that joins exactly two places. On one plane and on two, no charged item does that. On three planes, every pair of places is joined. On four or more, no item joins exactly two.
+1. **An edge needs at least three.** An edge is an item that joins exactly two places. On one plane and on two, no charged item does that. On three planes, every pair of places is joined. This is forced. **It picks exactly three on one reading:** the places are *all* charged members of a full silent set. Then, on four planes or more, no item joins exactly two. That reading is supplied (section 1).
 2. **With three planes the rest follows.** There are four places. Firing joins each pair of them.
 3. **Each triangle of edges adds up to the place opposite it.** This is forced: all 16 ways to choose the edges do it, and it is proved for every frame.
 4. **So the law is no longer a supplied bit.** Each place *is* the sum of its three loops. Curvature and matter are one thing here, seen twice.
@@ -36,7 +36,7 @@ Four conditions. Each says that nothing is added or left out.
 These are readings. [Mine] The framework session attacked two of them:
 
 - *Every item is charged.* On two planes the uncharged item jj is other to both places, so it would be an edge with two ends. Firing never makes jj. But firing never makes the joint item xxx either, so that does not decide it. What decides is the kind: xxx is charged, like the items of the bare pair, and jj is not. Also, two planes have only two places, so no loop is possible there, with any kind of edge. The first loop needs three planes in any case.
-- *No place is left out.* On four planes, one can call two of the eight places "the places", and then find an edge that joins just these two. But the eight are alike, so to name two of them adds a mark. I have no stronger reason than this. It is the reading that adds least.
+- *No place is left out.* This is a supplied reading, and "exactly three" needs it. Take as places only those that the start gives, x on one plane each. Then jjx is a charged edge that joins exactly two of them, on every number of planes from three up. [found by the Pusey session; checked here by the kernel for 3 to 8 planes, not kept] The start tells its own items apart, so this adds no mark. My earlier reason, that the eight places on four planes are alike, does not hold.
 
 ## 2. Why not one, or two, or four
 
@@ -52,7 +52,7 @@ On r planes there are 2^(r−1) places. [Mine: a full silent set has r independe
 | 4 | 8 | 4 | no: it joins four at once |
 | 5 | 16 | 8 | no |
 
-**So "an edge has two ends" picks three planes, and nothing else does.**
+**So "an edge has two ends" needs at least three planes. If all places are counted, as in this table, it picks exactly three.**
 
 It also means that a step from one place to another, by way of a charged item, needs three planes at least.
 
@@ -98,7 +98,7 @@ What follows:
 2. The four conditions of section 1.
 3. The names.
 
-Three itself is no longer on the list. Neither are the four places, the six edges, or the law.
+Given these, three is no longer on the list. Neither are the four places, the six edges, or the law. Without "no place is left out", what is left is "at least three".
 
 **The next reduction: how do two cells meet?** Everything here is one tetrahedron. By section 2, more planes give more places, but then no edge has two ends. So space cannot grow by adding planes to one frame. The question to force is: how can two cells of three planes share a triangle, and does the law still hold where they meet? `MEET.md` takes it up.
 

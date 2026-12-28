@@ -1,12 +1,12 @@
 **Saved by the framework session, Dec 28. Notes before reading:**
-- The report matches the sha256 the session gave (`1a4e88b6…`). It was written at Billy's "Force the time step". It builds on the thirteenth run, `related/ELLIS-meet.md`.
+- The report matches the sha256 the session gave (`1ded34d3…`). It was written at Billy's "Force the time step", and corrected the same day after the framework session's attack, by `checks/ellis/computed/fix_time.pl` (read first; text substitutions only) run here from the first version (`1a4e88b6…`); the result matches. It builds on the thirteenth run, `related/ELLIS-meet.md`.
 - Lean: `checks/EllisTimeStep.lean` (the session's `Step.lean`, renamed because `checks/EllisStep.lean` is the tenth run's; Mathlib v4.15.0) and `checks/EllisMoments.lean` (core, 13 s). Both match the session's sha256 and compile (exit 0, no `sorry`, standard axioms only). `EllisTimeStep.lean` takes two facts about a cell from the thirteenth run's `Meet.loop` as fields of its `Cell`.
 - `.obl`: `checks/ellis/obl/fourteenth/` holds N1 and its generator. `gen.sh` (read before running, text only) rewrites N1 byte for byte. `obelisk-lang run` decides all 29 judgments, and a planted false judgment is rejected (exit 2). It ran on the stand-in core.
 - Limits, as the report states them and as the framework session's attack found: "each set is one meaning" holds in the frame of the twelve items, not in the frame of all 36; the order of section 5 is the order by depth that the start fixes (CHAIN step 90), not an order of events; `one_edge_per_step` shows each way to a corner also uses the edge opposite, so it does not by itself bear a fastest speed. Whether any of it enters the chain is Billy's decision.
 
 # Is it a step of time?
 
-Agent-written, Dec 28, 2026. Fourteenth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed.
+Agent-written, Dec 28, 2026. Fourteenth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. **Corrected the same day** after the framework session's review: the frame of point 4, the source for the order in section 5, and the hint in section 7.
 
 The question left by `ELLIS-meet.md`: in every cell, opposite edges are other to each other. Fired, they make an item, and the turn by it takes all four places to four new ones. Is that a step of time? Does it have an order, and does it come back?
 
@@ -21,7 +21,7 @@ A **cell** is one tetrahedron: four places, and one charged edge for each pair o
 1. **It is a step, and it is forced.** It happens in every cell, nothing new is supplied, and the next four places are the same whichever pair of edges fires.
 2. **The next space is made of the same six edges.** A place now is the three edges *round a face*. A place next is the three edges that *meet at a corner*.
 3. **By itself it is not time.** The same step leads back at once, and no comparison tells before from after.
-4. **It is the step of one bare pair.** The whole space, seen as one thing, behaves as x, j and y do.
+4. **It is the step of one bare pair.** Among the twelve items that the six edges make, a whole space is one meaning, and it behaves as x, j and y do.
 5. **The direction is in the record.** Items are kept, so the record only grows. Which space comes first is told by the start, and by nothing else.
 
 ---
@@ -60,7 +60,7 @@ The six edges hold three sets of four items:
 
 That is the bare pair with its three charges, one level up. The reason is simple. The three pairs of opposite edges *are* three bare pairs, silent to each other. A place takes one edge from each of them. When one pair takes its step, every place changes. [Mine, from `same_six_edges` and `edges_alone`]
 
-So there is no new kind of step here. What the chain found for one bare pair holds for a whole space.
+This is about the frame of these twelve. Among all 36 items, the four places of one space have different rows, because the edges tell them apart. But the step is the same step in either frame, so there is no new kind of step here.
 
 ## 4. Does it come back later, if walls come between?
 
@@ -82,7 +82,7 @@ In the bare register a firing adds an item and removes none (step 83). So nothin
 
 [Lean: `rounds`]
 
-- **This has an order.** The corners come after the faces, and a later round holds all of the earlier ones.
+- **This has an order.** A round here is a depth of making. The start fixes what is there at each depth, and no schedule has to be supplied (step 90). The corners come after the faces, and a later round holds all of the earlier ones.
 - **The start gives it.** Begin with the corners as places, and the same table runs in the mirror: the faces come in round 2. [Lean: `mirror_start`] The six edges alone make neither. [Lean: `edges_alone`]
 - **After round 3 no meaning is new.** Only the record goes on. [Mine, from step 83]
 
@@ -103,7 +103,7 @@ Nothing new for the step. The list is the one of `ELLIS-three.md`. Added only if
 2. *Which way round* the clock of section 4 goes.
 3. The names.
 
-**The next reduction: is there a fastest speed?** Look at how a corner is first made. Each way starts from **one** place, never from the place at that corner itself, and it uses the edge that joins the two. All three other places occur. [Lean: `one_edge_per_step`] So news goes from place to place along an edge, one edge for one step. In one cell all places are one edge apart, so nothing can be tested. The question to force is: when cells meet only at an edge or at a place, so that some places are farther apart, does news still take one step for each edge?
+**The next reduction: is there a fastest speed?** Look at how a corner is first made. Each way starts from **one** place, never from the place at that corner itself, and it uses the edge that joins the two. All three other places occur. [Lean: `one_edge_per_step`] That looks like news that goes along one edge in one step. **It is only a hint.** Each way also uses the edge opposite, which touches neither of the two places. And in one cell all places are one edge apart, so nothing can be tested. The question to force is: when cells meet only at an edge or at a place, so that some places are farther apart, does news go edge by edge, or can it jump?
 
 ## 8. How it was checked
 
@@ -111,7 +111,7 @@ Nothing new for the step. The list is the one of `ELLIS-three.md`. Added only if
 - One `.obl` file, 29 judgments, all satisfied. A planted false judgment was rejected. It ran on the stand-in core.
 - `Step` takes two facts about a cell from `Meet.loop`: opposite edges are other, and a loop is the opposite place.
 - `Moments` works with one cell. All 16 cells are turns of it, and turns keep every comparison, so the same holds for each. [Mine]
-- Steps 60, 63 and 83 were read in `CHAIN.md`, and not rerun. The Ellis passages are from my first report. I read no new paper.
+- Steps 60, 63, 83 and 90 were read in `CHAIN.md`, and not rerun. The Ellis passages are from my first report. I read no new paper.
 
 | File | Holds |
 |---|---|
