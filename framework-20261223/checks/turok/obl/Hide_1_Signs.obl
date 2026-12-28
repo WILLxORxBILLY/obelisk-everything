@@ -1,0 +1,19 @@
+# Why signs hide the three-word difference.  Agent-written, 2026-12-28.  Eight words only; nothing is read from outside.
+# One place that lies in three signed words.  b1, b2, b3: the signs there (1 = minus).  s: the sign of a fourth vector at that place.
+# The pair readings are other(b1,b2), other(b1,b3), other(b2,b3).  The fourth vector reads other(s,b1), other(s,b2), other(s,b3).
+model Place { case [c0000, c0001, c0010, c0011, c0100, c0101, c0110, c0111, c1000, c1001, c1010, c1011, c1100, c1101, c1110, c1111] }
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read b1 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read b2 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read b3 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read s = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+# the three pair readings always have an even number of minus signs: only four of their eight patterns occur
+prove force(one,1,other(other(b1,b2),other(other(b1,b3),other(b2,b3))),0)
+# the pair readings do not tell the signs themselves, nor what the fourth vector reads
+refute covers([other(b1,b2), other(b1,b3), other(b2,b3)], b1)
+refute covers([other(b1,b2), other(b1,b3), other(b2,b3)], other(s,b1))
+# the fourth vector reads the pair readings, and more
+prove covers([other(s,b1), other(s,b2), other(s,b3)], other(b1,b2))
+prove covers([other(s,b1), other(s,b2), other(s,b3)], other(b2,b3))
+# with the sign of the fourth vector, it reads every sign at the place
+prove covers([s, other(s,b1)], b1)
