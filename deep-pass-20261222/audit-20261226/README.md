@@ -72,14 +72,15 @@ Billy: "big deep insanely thorough pass over everything make sure all is up to p
 - **L4** (`L4.jsonl`, 53): the write-up and STATE, for coherence;
 - **L5** (`L5.jsonl`, 18): claims about the collection, plus privacy.
 
-Every finding was checked against its source before it was applied. All were applied except two: L2-37 (checked and found wrong, with 67,016 tests) and L5-15/L5-18 (handled by the main session, or needing no change).
+Every finding was checked against its source before it was applied. All were applied except three: L2-37 (its reason was checked and rejected, with 67,016 tests), L5-15 and L5-18 (handled by the main session, or needing no change) (corrected Dec 28, audit M3-57). A later audit confirmed the rejection of L2-37 in general: starts with the same closure give the same verdict and stopping round. But the any-start loop theorem fails for some lopsided laws that select a pair of items with the same meaning. At N = 4, the law that selects only (1, 2) and (3, 3) stops after one round from {1, 2} and never stops from {1, 2, 3}, and both starts have closure {1, 2, 3} (corrected Dec 28, audit M4b-20).
 
 Main corrections:
 - **The register defines no process.** Results about the session-built round process are scoped to it everywhere.
-- **D7, line 39, requires any admitted selection to have "a fixed, specified tie-break".** That is a priority, so "no priority" and "no last step" are not theorems of the register.
+- **D7, line 39, requires any admitted selection to have "a fixed, specified tie-break".** That is a priority, so "no priority" and "no last step" (in the sense "never stops") are not theorems of the register (corrected Dec 28, audit M3-56).
 - **The Blueprint's rule needs "an accepted obligation".** Read literally, nothing is forced in the bare frame.
 - **Rounds of produce acts commute.** The "rounds merge orders" objection holds only for turns.
 - **Decision 3 is not standing, and P2 is a premise.** The operator reading is not adopted.
-- **Stale statements were corrected where they first appear.** Vacuous checks were made real. The Drive table got its checksums. The quote file was brought back in step.
+- **Later (versions 90 and 91) the pass claimed otherwise:** "no last step" (in the sense "never stops") proved with .obl's tie-break, and the act, a step, new items and present-state selection forced by the sources (`open-questions/OBL-TIEBREAK.md`, `open-questions/NO-ADOPTED-LAW.md`). Audit M withdrew those claims (version 92). They rest on readings of .obl, on an obligation to act that was not marked, and on Jacobi, an added law. With nothing adopted, every question about what happens is Free (the register's D6 amendment; the Settlement). Since Dec 28 nothing rests on adoption: decisions 1, 2 and 4 are reading W, reading I and premise P1. (corrected Dec 28, audit M3-56)
+- **Stale statements were corrected where they first appear.** Vacuous checks were made real, except the interchange check in `sequential_forcing_check.py`, which could not fail (corrected Dec 28, audit M5-09). The Drive table got its checksums. The quote file was brought back in step.
 
 Privacy: no credential or sign-in code anywhere in the pass, and no collected file changed.
