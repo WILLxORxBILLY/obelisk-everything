@@ -42,13 +42,14 @@ Agent-written, 2026-12-28 (UTC). Billy: "yeah go ahead and figure it out mathema
 
 **Why any fair order reaches the same items (short proof).** Call an order fair if every pair that becomes available is performed eventually. Produce acts only add items, so they commute. In a fair ONCE execution every pair that is ever available is eventually performed, whatever the order. So every fair execution reaches the same meanings: the positive closure. The order changes only when each item appears. That changes the counts per meaning at any finite cut, and so the shares, but not which meanings are reached. The lexicographic order is not fair (result 2), which is why its reach is Free.
 
-## What is still open, and my position
+## What this file shows, and what it does not (corrected Dec 28)
 
-Two things decide everything beyond "a step happens, and there is no last step". Neither the register nor Billy's decisions fix them:
-- **A1, REPEAT or ONCE.** Under REPEAT the frame repeats one act for ever and makes at most one new meaning. Under ONCE it grows without end.
-- **Fairness of the tie-break.** Under ONCE, a fair order reaches the whole positive closure. .obl's stated lexicographic order is not fair and lets the first item act for ever.
+Nothing here is to be adopted. Billy: "force everything with math and logic there are no adopted laws". The rows above describe single runs that a supplied selection would pick. Over the machine (every run, no selection), see `NO-ADOPTED-LAW.md`:
+- "No last step" is forced for the machine itself: there is always an admitted act (the proof in result 1 needs no tie-break).
+- Repeat or once, which order, and whether a run is fair are Free. They are facts about particular runs, not laws. A repeat makes no new meaning and changes no comparison outcome.
+- Decisions 1, 2 and 4, named above, are now forced by the register and .obl (`NO-ADOPTED-LAW.md`, section 1).
 
-My position: ONCE with a fair order is the reading that keeps every positive comparison the frame contains in play. That is the round process, which the earlier weight results studied. But it is a choice the register leaves to a formulation. It is not forced, and it is Billy's to make.
+(The earlier text of this section, withdrawn: it called repeat-or-once and fairness "a choice the register leaves to a formulation" and "Billy's to make". With nothing adopted, they are Free verdicts.)
 
 ## Limits
 

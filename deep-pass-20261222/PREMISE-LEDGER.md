@@ -26,6 +26,8 @@ Billy's own rule: "my rule for you is that no rules unless i say there is a rule
 
 ## From Billy (B)
 
+> **Dec 28:** rows 1, 2 and 4 are now forced by the register and .obl (`open-questions/NO-ADOPTED-LAW.md`, section 1). None of them rests on adoption. Billy: "force everything with math and logic there are no adopted laws".
+
 | Decision or guidance | His words |
 |---|---|
 | 1. F2's positivity is witnessed: a comparison with outcome 1 was performed | "Adopt that reading" |
@@ -126,3 +128,10 @@ D7 requires a fixed, specified tie-break, and .obl supplies one (core invariant 
 - **A step happens, and there is no last step** (proved; `force` gives ForcedTrue over 1,094 labelled starts). This holds under both readings of the execution law A1, REPEAT and ONCE.
 - **The round process is exactly** the ONCE execution with the colexicographic tie-break ("older pairs first"), item by item (728 of 728 cases). So S0 and S1 are not outside the register: they are one D7-compliant choice of A1 and tie-break.
 - **What stays open:** A1 (REPEAT or ONCE) and the fairness of the tie-break. .obl's stated lexicographic order is not fair: under ONCE the lowest item with a positive partner leads every step, and positive pairs present from the start go unperformed in 1,052 of 1,094 starts. Any fair ONCE order makes the same items as the rounds.
+
+## With no adopted law (Dec 28, `open-questions/NO-ADOPTED-LAW.md`)
+
+- **Forced:** the act is `produce` (.obl word 14), and only an active comparison acts (.obl word 08, invariant 2). An active turn kept as a derivation makes the same item. A performed act leaves a new item (F13). Only the present state can be read (.obl: no stored record; F22).
+- **The S rows that build a process (S0, S1, S3 and the selection rows) are not needed.** No law picks a run, so the object is the machine: every run (F20, F21; .obl `compile`). There is always an admitted act (proved).
+- **Free over the machine:** repeat or once, order, fairness, and which act comes first. A repeat changes no meaning and no comparison outcome.
+- **The weight rows (S4 to S6) describe the round run.** Counting every run once gives exactly 1/3 on one qubit (no swing). Larger families are open.
