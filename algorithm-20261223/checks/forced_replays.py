@@ -343,13 +343,137 @@ def coherent_blocks(X,mv,view,rng):
         else: blocks_.append(run); run=1
     blocks_.append(run)
     return sorted(blocks_),len(basis),commutative
+import random
+def exact_blocks(X,mv,view,seed=1):
+    """Exact block orders: the commutant's orbit basis has integer structure constants. If a generic symmetric element
+    has r distinct integer eigenvalues (proposed by floating point, each verified as an exact root of the exact minimal
+    polynomial), its Lagrange idempotents are the primitive idempotents of the commutant, and their traces are the
+    block orders, in exact rational arithmetic."""
+    M=len(X); parent=list(range(M*M))
+    def find(x):
+        while parent[x]!=x: parent[x]=parent[parent[x]]; x=parent[x]
+        return x
+    for m in mv:
+        for u in range(M):
+            if m[u] is None: continue
+            for v in range(M):
+                if m[v] is None: continue
+                p,q=find(u*M+v),find(m[u]*M+m[v])
+                if p!=q: parent[p]=q
+    comps={}; bad=set()
+    for u in range(M):
+        for v in range(M):
+            r_=find(u*M+v); comps.setdefault(r_,[]).append((u,v))
+            if view[u]!=view[v]: bad.add(r_)
+    keys=[k for k in comps if k not in bad]; idx={k:i for i,k in enumerate(keys)}; r=len(keys)
+    B=[np.zeros((M,M),dtype=np.int64) for _ in keys]
+    for k in keys:
+        for u,v in comps[k]: B[idx[k]][u,v]=1
+    orbit_of=np.full((M,M),-1)
+    for k in keys:
+        for u,v in comps[k]: orbit_of[u,v]=idx[k]
+    rep=[comps[k][0] for k in keys]
+    # (i) every move maps its legal set onto itself, so its range projection equals its domain projection; then a
+    # matrix commutes with all moves, adjoints and sensor tests exactly when it is constant on pair components and zero
+    # on components that pair different answers. (ii) Check directly that each orbit matrix commutes with all of them.
+    for m in mv:
+        dom={u for u in range(M) if m[u] is not None}
+        if {m[u] for u in dom}!=dom: return None,'a move does not map its legal set onto itself'
+    for m in mv:
+        inv={m[u]:u for u in range(M) if m[u] is not None}
+        legal=[u for u in range(M) if m[u] is not None]; rng_=list(inv)
+        for Bi in B:
+            BP=np.zeros_like(Bi); PB=np.zeros_like(Bi); BPt=np.zeros_like(Bi); PtB=np.zeros_like(Bi)
+            BP[:,legal]=Bi[:,[m[v] for v in legal]]; PB[rng_,:]=Bi[[inv[u] for u in rng_],:]
+            BPt[:,rng_]=Bi[:,[inv[v] for v in rng_]]; PtB[legal,:]=Bi[[m[u] for u in legal],:]
+            if not (np.array_equal(BP,PB) and np.array_equal(BPt,PtB)): return None,'an orbit matrix fails to commute'
+    ans=np.array([view[u] for u in range(M)],dtype=object)
+    for t in range(len(view[0])):
+        d=np.array([view[u][t] for u in range(M)])
+        for Bi in B:
+            if not np.array_equal(Bi*d[:,None],Bi*d[None,:]): return None,'an orbit matrix fails to commute with a test'
+    STATS['commutant verified']+=1
+    def coords(A):            # express a matrix in the orbit basis, exactly; None if it is not in the span
+        c=[int(A[rep[i]]) for i in range(r)]
+        R=sum(ci*Bi for ci,Bi in zip(c,B)) if r else np.zeros((M,M),dtype=np.int64)
+        return c if np.array_equal(R,A) else None
+    # structure constants and commutativity, exactly
+    struct={}
+    for i in range(r):
+        for j in range(r):
+            P=B[i]@B[j]; c=coords(P)
+            if c is None: return None,'not closed'
+            struct[(i,j)]=c
+    comm=all(struct[(i,j)]==struct[(j,i)] for i in range(r) for j in range(r))
+    trace=[int(np.trace(Bi)) for Bi in B]
+    rng=random.Random(seed)
+    for attempt in range(6):
+        cY=[0]*r
+        for i in range(r):
+            t=rng.randint(1,10**6); cY[i]+=t
+            j=keys.index(find(rep[i][1]*M+rep[i][0])) if find(rep[i][1]*M+rep[i][0]) in idx else None
+            if j is not None: cY[j]+=t          # symmetric: add the transpose orbit
+        mul=lambda x,y:[sum(Fr(x[i])*y[j]*struct[(i,j)][k] for i in range(r) if x[i] for j in range(r) if y[j]) for k in range(r)]
+        one=coords(np.eye(M,dtype=np.int64))
+        # minimal polynomial of Y by Krylov in the r-dimensional algebra
+        powers=[[Fr(v) for v in one]]
+        while True:
+            nxt=mul(powers[-1],cY); powers.append(nxt)
+            A=[list(p) for p in powers]
+            # rank test by elimination
+            rows=[row[:] for row in A]; rank=0; cols=r
+            piv_rows=[]
+            mat=[row[:] for row in rows]
+            # solve: is the last power a combination of the earlier ones?
+            m_=len(mat)-1
+            # Gaussian elimination on columns of the system sum a_i powers_i = powers_m
+            aug=[[mat[i][k] for i in range(m_)]+[mat[m_][k]] for k in range(r)]
+            pr=0; pivc=[]
+            for c in range(m_):
+                p=next((i for i in range(pr,r) if aug[i][c]!=0),None)
+                if p is None: continue
+                aug[pr],aug[p]=aug[p],aug[pr]
+                for i in range(r):
+                    if i!=pr and aug[i][c]!=0:
+                        f=aug[i][c]/aug[pr][c]; aug[i]=[x-f*y for x,y in zip(aug[i],aug[pr])]
+                pivc.append(c); pr+=1
+            consistent=all(aug[i][m_]==0 for i in range(pr,r))
+            if consistent:
+                coef=[Fr(0)]*m_
+                for i,c in enumerate(pivc): coef[c]=aug[i][m_]/aug[i][c]
+                deg=m_; break
+        if deg!=r: continue                     # not generic: eigenvalues collide
+        poly=[-c for c in coef]+[Fr(1)]          # t^deg - sum coef_i t^i
+        # candidate eigenvalues from floating point, then each verified as an exact root of the exact minimal polynomial
+        Yfull=sum(int(c)*Bi for c,Bi in zip(cY,B))
+        cand=sorted({int(round(x)) for x in np.linalg.eigvalsh(Yfull.astype(float))})
+        roots=[t for t in cand if sum(c*t**i for i,c in enumerate(poly))==0]
+        if len(roots)!=r: return None,'does not split over the integers'
+        blocks=[]
+        for lam in roots:
+            E=[Fr(v) for v in one]
+            for mu in roots:
+                if mu==lam: continue
+                YmI=[cY[k]-mu*one[k] for k in range(r)]
+                E=[x/(lam-mu) for x in mul(E,YmI)]
+            d=sum(e*tr for e,tr in zip(E,trace))
+            blocks.append(d)
+        return sorted(blocks),('commutative' if comm else 'NOT commutative')
+    return None,'no generic element found'
+from fractions import Fraction as Fr
+import collections as _col
+STATS=_col.Counter()
+EXACT=[0,0]
 rng=np.random.default_rng(7)
 def case(n,E,S,piv=None):
     piv=piv or {e:e for e in E}
     X,mv,view=descent_model(n,E,piv,S)
     N=len(set(classical_classes(X,mv,view)))
     bl,dimc,comm=coherent_blocks(X,mv,view,rng)
-    return len(X),N,bl,dimc,comm
+    xb,status=exact_blocks(X,mv,view)
+    exact_ok=(xb is not None and status=='commutative' and [int(d) for d in xb]==bl and all(d.denominator==1 for d in xb))
+    EXACT[0]+=1; EXACT[1]+=exact_ok
+    return len(X),N,bl,dimc,comm and exact_ok
 path5=[(0,1),(1,2),(2,3),(3,4)]
 for name,E,S in [("1-2-3-4-5, sensor 1-2",path5,[(0,1)]),("same plus 3-5, sensor 1-2",path5+[(2,4)],[(0,1)]),
                  ("same plus 3-5, sensor moved to 2-3",path5+[(2,4)],[(1,2)])]:
@@ -404,6 +528,7 @@ for n in (5,6,7):
     _,Nk,blk,_,_=case(n,list(itertools.combinations(range(n),2)),[])
     best=n*max(comb(n-1,j) for j in range(0,n,2))
     print(f"n={n} rank 0: tree N={Nt}, D={max(blt)} (= n: {max(blt)==n}) | complete graph N={Nk}, D={max(blk)} (= n * max over even j of C(n-1,j) = {best}: {max(blk)==best})")
+print(f"exact check: in {EXACT[1]} of {EXACT[0]} computed cases the orbit matrices are verified to commute with every move, adjoint and test ({STATS['commutant verified']} cases), the commutant is commutative, a generic element has distinct integer eigenvalues, and the traces of its exact idempotents equal the block orders above")
 print("n=12, rank 1 (not computed here: |X| = 12,288): the formula gives N = 24 and N*C(9,4) =",24*comb(9,4),"(source: 24 and 3,024)")
 
 print("== 6. gravity-signed-queries: the headline numbers and the sharp construction (3-studies/gravity-and-charge/gravity-signed-queries/signed.tex); the necessity proof is not checked")
