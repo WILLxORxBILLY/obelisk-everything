@@ -7206,6 +7206,170 @@ theorem installed_minimum (hes : ∀ e ∈ es, e.1 ≠ e.2) (hesn : es.Nodup)
     omega
   · obtain ⟨F, hF, hcov, hlen⟩ := cover_upper P U hUn hUP hnb M₀ hM₀
     exact ⟨F, hF, (rec_iff F hF).mpr hcov, hlen⟩
+/-- All sub-families of a list. -/
+def subsL {α : Type} : List α → List (List α)
+  | [] => [[]]
+  | a :: l => subsL l ++ (subsL l).map (fun J => a :: J)
+theorem isum_zero {α : Type} : ∀ l : List α, (l.map (fun _ => (0 : Int))).sum = 0
+  | [] => rfl
+  | _ :: l => by simp only [List.map, List.sum_cons, isum_zero l]; rfl
+theorem isum_append : ∀ (l1 l2 : List Int), (l1 ++ l2).sum = l1.sum + l2.sum
+  | [], l2 => by simp
+  | x :: l1, l2 => by simp only [List.cons_append, List.sum_cons, isum_append l1 l2]; omega
+theorem isum_add {α : Type} (f g : α → Int) : ∀ l : List α, (l.map (fun x => f x + g x)).sum = (l.map f).sum + (l.map g).sum
+  | [] => by simp
+  | x :: l => by simp only [List.map, List.sum_cons, isum_add f g l]; omega
+theorem isum_mul {α : Type} (c : Int) (f : α → Int) : ∀ l : List α, (l.map (fun x => c * f x)).sum = c * (l.map f).sum
+  | [] => by simp
+  | x :: l => by simp only [List.map, List.sum_cons, isum_mul c f l, Int.mul_add]
+theorem isum_swap {α β : Type} (F : α → β → Int) : ∀ (A : List α) (B : List β),
+    (A.map (fun a => (B.map (fun b => F a b)).sum)).sum = (B.map (fun b => (A.map (fun a => F a b)).sum)).sum
+  | [], B => by simp only [List.map, List.sum_nil]; exact (isum_zero B).symm
+  | a :: A, B => by
+    simp only [List.map, List.sum_cons, isum_swap F A B]
+    rw [← isum_add]
+theorem isum_congr {α : Type} (f g : α → Int) (h : ∀ x, f x = g x) (l : List α) : (l.map f).sum = (l.map g).sum := by
+  rw [List.map_congr_left (fun x _ => h x)]
+/-- Σ over sub-families J of (−1)^|J| · [no member of J has a] = [every member of L has a]. -/
+theorem alt_prod {α : Type} (a : α → Bool) : ∀ L : List α,
+    ((subsL L).map (fun J => (-1 : Int) ^ J.length * (if J.all (fun j => !a j) then 1 else 0))).sum =
+      (if L.all a then 1 else 0)
+  | [] => by simp [subsL]
+  | x :: L => by
+    have ih := alt_prod a L
+    have e : ∀ J : List α, ((fun J => (-1 : Int) ^ J.length * (if J.all (fun j => !a j) then 1 else 0)) ∘
+        (fun J => x :: J)) J =
+        (if a x then (0 : Int) else -1) * ((-1 : Int) ^ J.length * (if J.all (fun j => !a j) then 1 else 0)) := by
+      intro J
+      simp only [Function.comp, List.all_cons, List.length_cons, Int.pow_succ]
+      by_cases h : a x = true
+      · simp [h]
+      · have h' : a x = false := by cases hh : a x <;> simp_all
+        by_cases hj : J.all (fun j => !a j) = true <;> simp [h', hj, Int.mul_comm]
+    rw [show subsL (x :: L) = subsL L ++ (subsL L).map (fun J => x :: J) from rfl, List.map_append, isum_append,
+      List.map_map]
+    rw [isum_congr _ _ e (subsL L), isum_mul, ih]
+    simp only [List.all_cons]
+    by_cases h1 : a x = true <;> by_cases h2 : L.all a = true <;> simp [h1, h2]
+/-- Inclusion–exclusion for coverage: over the nonempty sub-families J, the alternating sum of [some member of J
+    covers] is [every member covers]. -/
+theorem incl_excl_bool {α : Type} (a : α → Bool) (L : List α) (hL : L ≠ []) :
+    ((subsL L).map (fun J => (-1 : Int) ^ (J.length + 1) * (if J.any a then 1 else 0))).sum =
+      (if L.all a then 1 else 0) := by
+  have h1 := alt_prod a L
+  have hall0 : L.all (fun _ => false) = false := by
+    cases L with
+    | nil => exact absurd rfl hL
+    | cons _ _ => rfl
+  have h0' : ((subsL L).map (fun J => (-1 : Int) ^ J.length)).sum = 0 := by
+    have h0 := alt_prod (fun _ => false) L
+    rw [hall0] at h0
+    have t : ∀ J : List α, (-1 : Int) ^ J.length * (if J.all (fun j => !(fun (_ : α) => false) j) then 1 else 0) =
+        (-1 : Int) ^ J.length := by
+      intro J
+      have : J.all (fun j => !(fun (_ : α) => false) j) = true := by simp
+      rw [this]; simp
+    rw [isum_congr _ _ t] at h0
+    simpa using h0
+  have e : ∀ J : List α, (-1 : Int) ^ (J.length + 1) * (if J.any a then 1 else 0) =
+      (-1 : Int) ^ J.length * (if J.all (fun j => !a j) then 1 else 0) - (-1 : Int) ^ J.length := by
+    intro J
+    have hc : J.any a = !J.all (fun j => !a j) := by
+      induction J with
+      | nil => rfl
+      | cons y J ih => simp only [List.any_cons, List.all_cons, ih]; cases a y <;> simp
+    rw [hc, Int.pow_succ]
+    cases hj : J.all (fun j => !a j) <;> simp [Int.mul_comm]
+  rw [isum_congr _ _ e]
+  have hsub : ∀ l : List (List α), (l.map (fun J => (-1 : Int) ^ J.length * (if J.all (fun j => !a j) then 1 else 0) -
+      (-1 : Int) ^ J.length)).sum = (l.map (fun J => (-1 : Int) ^ J.length * (if J.all (fun j => !a j) then 1 else 0))).sum -
+      (l.map (fun J => (-1 : Int) ^ J.length)).sum := by
+    intro l; induction l with
+    | nil => simp
+    | cons J l ih => simp only [List.map, List.sum_cons, ih]; omega
+  rw [hsub, h1, h0']; simp
+theorem cast_sum_map {α : Type} (f : α → Nat) : ∀ l : List α,
+    (((l.map f).sum : Nat) : Int) = (l.map (fun x => ((f x : Nat) : Int))).sum
+  | [] => rfl
+  | x :: l => by
+    have ih := cast_sum_map f l
+    simp only [List.map, List.sum_cons]
+    omega
+/-- The weight activated by every bank of a family: blocks met by all, and cut-vertex ends shared by all. -/
+noncomputable def rInter (es : List (V × V)) (L : List (List (V × V))) (lV : List V) : Nat :=
+  ((blocksL es).map (fun C => if decide (∀ S ∈ L, ∃ v, DS S v ∧ GMem es C v) = true then bsize es lV C - 2 else 0)).sum +
+    (lV.map (fun v => if decide (∀ S ∈ L, DS S v) = true then
+      (if decide (2 ≤ bdeg es v) = true then bdeg es v - 1 else 0) else 0)).sum
+theorem ite_cast (p : Prop) [Decidable p] (n : Nat) : (((if p then n else 0 : Nat)) : Int) = if p then (n : Int) else 0 := by
+  by_cases h : p <;> simp [h]
+/-- "For any nonempty list of sensors the alternating inclusion–exclusion intersection weight counts coordinates
+    activated by all of them": over the nonempty sub-families J of a family L of banks, the alternating sum of the
+    ranks of their unions is the weight activated by every bank of L. -/
+theorem rS_family (L : List (List (V × V))) (hL : L ≠ []) (lV : List V) :
+    ((subsL L).map (fun J => (-1 : Int) ^ (J.length + 1) * (rS es J.flatten lV : Int))).sum = (rInter es L lV : Int) := by
+  let wB : V × V → Int := fun C => ((bsize es lV C - 2 : Nat) : Int)
+  let wV : V → Int := fun v => (((if decide (2 ≤ bdeg es v) = true then bdeg es v - 1 else 0) : Nat) : Int)
+  let mB : List (V × V) → V × V → Bool := fun S C => decide (∃ v, DS S v ∧ GMem es C v)
+  let mV : List (V × V) → V → Bool := fun S v => decide (DS S v)
+  have flatB : ∀ (J : List (List (V × V))) C, decide (∃ v, DS J.flatten v ∧ GMem es C v) = J.any (fun S => mB S C) := by
+    intro J C
+    apply Bool.eq_iff_iff.mpr
+    simp only [decide_eq_true_eq, List.any_eq_true, mB]
+    constructor
+    · rintro ⟨v, ⟨σ, hσ, hv⟩, hC⟩
+      obtain ⟨S, hS, hσS⟩ := List.mem_flatten.mp hσ
+      exact ⟨S, hS, ⟨v, ⟨σ, hσS, hv⟩, hC⟩⟩
+    · rintro ⟨S, hS, ⟨v, ⟨σ, hσ, hv⟩, hC⟩⟩
+      exact ⟨v, ⟨σ, List.mem_flatten.mpr ⟨S, hS, hσ⟩, hv⟩, hC⟩
+  have flatV : ∀ (J : List (List (V × V))) v, decide (DS J.flatten v) = J.any (fun S => mV S v) := by
+    intro J v
+    apply Bool.eq_iff_iff.mpr
+    simp only [decide_eq_true_eq, List.any_eq_true, mV]
+    constructor
+    · rintro ⟨σ, hσ, hv⟩
+      obtain ⟨S, hS, hσS⟩ := List.mem_flatten.mp hσ
+      exact ⟨S, hS, ⟨σ, hσS, hv⟩⟩
+    · rintro ⟨S, hS, ⟨σ, hσ, hv⟩⟩
+      exact ⟨σ, List.mem_flatten.mpr ⟨S, hS, hσ⟩, hv⟩
+  have hr : ∀ J : List (List (V × V)), (rS es J.flatten lV : Int) =
+      ((blocksL es).map (fun C => wB C * (if J.any (fun S => mB S C) then 1 else 0))).sum +
+      (lV.map (fun v => wV v * (if J.any (fun S => mV S v) then 1 else 0))).sum := by
+    intro J
+    rw [rS_ind]
+    rw [Int.ofNat_add, cast_sum_map, cast_sum_map]
+    congr 1
+    · apply isum_congr; intro C; rw [ite_cast, flatB]; cases J.any (fun S => mB S C) <;> simp [wB]
+    · apply isum_congr; intro v; rw [ite_cast, flatV]; cases J.any (fun S => mV S v) <;> simp [wV]
+  have hi : (rInter es L lV : Int) =
+      ((blocksL es).map (fun C => wB C * (if L.all (fun S => mB S C) then 1 else 0))).sum +
+      (lV.map (fun v => wV v * (if L.all (fun S => mV S v) then 1 else 0))).sum := by
+    unfold rInter
+    rw [Int.ofNat_add, cast_sum_map, cast_sum_map]
+    have allB : ∀ C, decide (∀ S ∈ L, ∃ v, DS S v ∧ GMem es C v) = L.all (fun S => mB S C) := fun C => by
+      apply Bool.eq_iff_iff.mpr; simp [mB, List.all_eq_true]
+    have allV : ∀ v, decide (∀ S ∈ L, DS S v) = L.all (fun S => mV S v) := fun v => by
+      apply Bool.eq_iff_iff.mpr; simp [mV, List.all_eq_true]
+    congr 1
+    · apply isum_congr; intro C; rw [ite_cast, allB]; cases L.all (fun S => mB S C) <;> simp [wB]
+    · apply isum_congr; intro v; rw [ite_cast, allV]; cases L.all (fun S => mV S v) <;> simp [wV]
+  rw [hi, isum_congr _ _ (fun J => by rw [hr J, Int.mul_add]), isum_add]
+  have pB : ((subsL L).map (fun J => (-1 : Int) ^ (J.length + 1) *
+      ((blocksL es).map (fun C => wB C * (if J.any (fun S => mB S C) then 1 else 0))).sum)).sum =
+      ((blocksL es).map (fun C => wB C * (if L.all (fun S => mB S C) then 1 else 0))).sum := by
+    rw [isum_congr _ _ (fun J => (isum_mul _ _ _).symm), isum_swap]
+    apply isum_congr; intro C
+    rw [← incl_excl_bool (fun S => mB S C) L hL, ← isum_mul]
+    apply isum_congr; intro J
+    rw [Int.mul_left_comm]
+  have pV : ((subsL L).map (fun J => (-1 : Int) ^ (J.length + 1) *
+      (lV.map (fun v => wV v * (if J.any (fun S => mV S v) then 1 else 0))).sum)).sum =
+      (lV.map (fun v => wV v * (if L.all (fun S => mV S v) then 1 else 0))).sum := by
+    rw [isum_congr _ _ (fun J => (isum_mul _ _ _).symm), isum_swap]
+    apply isum_congr; intro v
+    rw [← incl_excl_bool (fun S => mV S v) L hL, ← isum_mul]
+    apply isum_congr; intro J
+    rw [Int.mul_left_comm]
+  rw [pB, pV]
 end DescentCount
 end ObeliskChain
 
@@ -7354,6 +7518,9 @@ end ObeliskChain
 #print axioms ObeliskChain.cover_lower
 #print axioms ObeliskChain.cover_upper
 #print axioms ObeliskChain.installed_minimum
+#print axioms ObeliskChain.alt_prod
+#print axioms ObeliskChain.incl_excl_bool
+#print axioms ObeliskChain.rS_family
 #print axioms ObeliskChain.Comparison.compose_gates
 #print axioms ObeliskChain.Comparison.gates_commute_iff
 #print axioms ObeliskChain.Comparison.witness_exists

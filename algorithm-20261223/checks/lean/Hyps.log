@@ -75,6 +75,7 @@ allAssign_len ::
 allAssign_mem_of :: ∀ (z : V), ¬z ∈ F → a z = false
 allAssign_nodup :: F.Nodup
 allAssign_off :: a ∈ ObeliskChain.allAssign F ;; ¬z ∈ F
+alt_prod :: 
 anc_const :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a : V), ∃ z, z ≠ a ;; ∀ (σ : V × V), σ ∈ S → ObeliskChain.JConst (ObeliskChain.graphBlocks es hes hconn) x σ δ ;; ObeliskChain.Anc es (ObeliskChain.DS S) x C R ;; ∃ v, ObeliskChain.DS S v ∧ ObeliskChain.GMem es C v ;; t ≠ x ;; ObeliskChain.gblk es x t = C ;; t' ≠ x ;; ObeliskChain.gblk es x t' = R
 anc_exists :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a : V), ∃ z, z ≠ a ;; ∃ v, ObeliskChain.GMem es C v
 anc_meets :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a : V), ∃ z, z ≠ a ;; ObeliskChain.Anc es (ObeliskChain.DS S) x C R ;; ∃ v, ObeliskChain.DS S v ∧ ObeliskChain.GMem es C v
@@ -117,6 +118,7 @@ capacity_attained :: lX.Nodup ;; ∀ (x : X), x ∈ lX ;; ∀ (a : A), a ∈ lA
 capacity_exact :: lX.Nodup ;; ∀ (x : X), x ∈ lX ;; ∀ (a : A), a ∈ lA
 capacity_lists :: lX.Nodup ;; ∀ (a : A) (q q' : Q), π a q = π a q' → q = q' ;; ∀ (x : X), ρ (prep x) = x ;; ∀ (w : List A) (x : X), w.length ≤ T → ρ (ObeliskChain.runQ π w (prep x)) = ObeliskChain.runX f w x ;; t ≤ T
 capacity_lower_bound :: lX.Nodup ;; ∀ (q : Q), q ∈ lQ ;; ∀ (a : A) (q q' : Q), π a q = π a q' → q = q' ;; ∀ (x : X), ρ (prep x) = x ;; ∀ (w : List A) (x : X), w.length ≤ T → ρ (ObeliskChain.runQ π w (prep x)) = ObeliskChain.runX f w x
+cast_sum_map :: 
 cf_complete :: 
 chn_prefix :: ObeliskChain.Chn es (A ++ B)
 chn_reverse :: ObeliskChain.Chn es L
@@ -242,9 +244,17 @@ horNum_inj :: e ∈ L ;; e' ∈ L ;; ObeliskChain.horNum L h e = ObeliskChain.ho
 horNum_lt :: e ∈ L ;; h e ≤ t
 hor_iff :: t < T
 ideal_difference_convex :: ∀ (x y z : P), le x y → le y z → le x z ;; ObeliskChain.Ideal le A ;; ObeliskChain.Ideal le B
+incl_excl_bool :: L ≠ []
 inspan_iff :: es.Nodup
 inspan_of_combination :: ∀ (i : I), i ∈ l → b i = ObeliskChain.xs ws fun w => r w && col w i
 installed_minimum :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a b : V), ∃ z, z ≠ a ∧ z ≠ b ;; lV.Nodup ;; ∀ (v : V), v ∈ lV ;; S₀ ≠ [] ;; ∀ (σ : V × V), σ ∈ S₀ → ObeliskChain.JAdj es σ.fst σ.snd
+isum_add :: 
+isum_append :: 
+isum_congr :: ∀ (x : α), f x = g x
+isum_mul :: 
+isum_swap :: 
+isum_zero :: 
+ite_cast :: 
 jadj_of_mem :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; e ∈ es
 jadj_symm :: ObeliskChain.JAdj es a b
 jequiv_append :: 
@@ -348,6 +358,7 @@ profile_span :: ∀ (a b : U), D a b = D b a ;; ∀ (a : U), D a a = false ;; l.
 profile_sumList_val :: ∀ (a b : U), D a b = D b a ;; ∀ (a : U), D a a = false
 quarter_turn_unique :: 
 rS_cut :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y
+rS_family :: L ≠ []
 rS_incl_excl :: 
 rS_ind :: 
 rS_submodular :: ∀ (v : V), ObeliskChain.DS S v → ObeliskChain.DS S' v
