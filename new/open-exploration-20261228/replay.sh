@@ -20,6 +20,7 @@ python3 -I signed.py > "$work/signed.log"
 diff -u signed.log "$work/signed.log"
 python3 -B verify.py
 python3 -B Families.py
+python3 -B Extra.py
 python3 -I - "$B" "$work" <<'PY'
 import json, subprocess, sys
 from pathlib import Path
