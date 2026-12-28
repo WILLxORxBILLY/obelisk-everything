@@ -20,7 +20,7 @@ Not all of this text has the same root. This table says which part has what.
 | 29 | "Two meet through a shared port"; `line`, `compose`. Since Dec 28, when the state is a pairing, from step 31's law (`obl/50-Pairing`, `checks/Pairing.lean`) | |
 | 30 | `port`, `line`, `witness`, `compose`; `SharedPorts.lean`. A `line` in the dictionary is just the question of step 30: two different ports, a square above zero, and two opposite signs | |
 | 31 | F22. Since Dec 28 the full state, with the reply of each forced charge, is F22's state: two states give the same replies to every list of questions exactly when they are the same (`obl/51-Futures`, `checks/Futures.lean`) | The law is the known rule for asking a set of charges that are silent to each other. It is not in the register |
-| 32, 33 | `turn` on one target. Ends from pairs: `ends_grow`; `obl/50-Pairing` writes the ends it gives on four wires as words. Since Dec 28 the number of ports two sides share, and what is private, are theorems for any sides (`obl/52-Ports`, `checks/Ports.lean`) | Step 33's counts of inner pairs and bare ports, checked by number only |
+| 32, 33 | `turn` on one target. Ends from pairs: `ends_grow`; `obl/50-Pairing` writes the ends it gives on four wires as words. Since Dec 28 the number of ports two sides share, and what is private, are theorems for any sides (`obl/52-Ports`, `checks/Ports.lean`); so are step 33's counts: what a full state holds, and what a meeting changes (`obl/53-Counts`, `checks/Counts.lean`) | |
 
 **A side is not an expression.** In Obelisk an expression is a running session: one launch, sovereign, with its own private context. It acts from inside. In steps 19 to 33 a "side" is only a set of charges. What is proved there about sides is not proved about expressions. In the record two expressions that meet remain two. In step 28 two sides that join act as one. So step 28 is not a description of expressions that meet.
 
@@ -835,13 +835,13 @@ Its own steps never move a bare port, and never make anything it has other to it
 
 **In one side, by a meeting: yes.** Let a and c be two bare ports of one side. Let b, outside, be other to both. When b acts on a and not on c, a and c become other. [`port_passes`, `on_all_or_on_one`] **Two bare ports have become one inner pair.** The side has something new that it can ask itself, and that can be open.
 
-- The count is exact. A meeting changes (inner pairs, bare ports) by (+1, -2), by (-1, +2), or not at all. (`pair_checks.py`)
+- The count is exact. A meeting changes (inner pairs, bare ports) by (+1, -2), by (-1, +2), or not at all. (`pair_checks.py`; since Dec 28 proved for any side [`meeting_count`]: the number of inner pairs does not depend on how it is found [`pairs_unique`], one more charge gives at most one more pair [`pairs_one_more`], and what a side holds is its pairs and what is left [`size_split`].)
 - So nothing is made. What was open to the outside is now open inside, or the reverse. In the whole, the number stands still.
 - If one acts on everything at once, no comparison changes at all. Only a meeting that touches one thing and not the other can do this.
 
 **So a side cannot grow by itself.** It grows inward by meeting, and it pays with two places where it could be met.
 
-**What a state can hold.** Ask something free. It is now forced. Of the answers that were forced, the ones other to it go, but any two of those, fused, stay. [`one_in_one_out`] **So each new answer costs exactly one old one.** The number of independent answers a full state holds is the number of pairs, and it never changes. To hold one more, there must be one more pair.
+**What a state can hold.** Ask something free. It is now forced. Of the answers that were forced, the ones other to it go, but any two of those, fused, stay. [`one_in_one_out`] **So each new answer costs exactly one old one.** The number of independent answers a full state holds is the number of pairs, and it never changes. (Since Dec 28 proved for every full state on n wires, however it was reached: exactly n independent answers, and 2ⁿ charges [`full_count`, `full_size`].) To hold one more, there must be one more pair.
 
 A count is different. The amounts of step 30 can grow without end in one pair. So a port can count its meetings for ever, in a fixed number of pairs. What is bounded is how many answers can be forced at one time.
 

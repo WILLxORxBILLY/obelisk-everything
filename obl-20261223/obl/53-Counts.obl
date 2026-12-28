@@ -1,0 +1,36 @@
+# 53. What a side holds, and what a meeting changes. Register: F15, F16. Words: word, enact. With ../checks/Counts.lean
+# (full_count, full_size, pairs_unique, pairs_one_more, size_split, meeting_count) and pair_checks.py.
+# Three wires. Part 1: the start forces Z on each wire, three answers. Ask X X on the first two, which is free: it is other to
+# two of the three. Those two go, but their fusion Z Z stays, silent to X X. So the new answer costs exactly one old one,
+# and the state still holds three (full_count: every full state on n wires holds exactly n).
+model Counts { case 1 }
+read zero = [0]
+word z0 = word("ZII")
+word z1 = word("IZI")
+word z2 = word("IIZ")
+word xx = word("XXI")
+word zz = enact(z0, z1)
+prove force(zero, 0, [enact(enact(enact(xx, z0), enact(enact(z0, xx), "inv")), "sign")], 1)
+prove force(zero, 0, [enact(enact(enact(xx, z1), enact(enact(z1, xx), "inv")), "sign")], 1)
+prove force(zero, 0, [enact(enact(enact(xx, z2), enact(enact(z2, xx), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(xx, zz), enact(enact(zz, xx), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(zz, z2), enact(enact(z2, zz), "inv")), "sign")], 0)
+# the new state: X X, Z Z, Z on the third wire. All questions, every two silent
+prove force(zero, 0, [enact(enact(xx, xx), "sign")], 0)
+prove force(zero, 0, [enact(enact(zz, zz), "sign")], 0)
+# Part 2: a side holds a and c, two bare ports: silent to each other. b, outside, is other to both
+word a = word("XII")
+word c = word("IXI")
+word b = word("ZZI")
+prove force(zero, 0, [enact(enact(enact(a, c), enact(enact(c, a), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(b, a), enact(enact(a, b), "inv")), "sign")], 1)
+prove force(zero, 0, [enact(enact(enact(b, c), enact(enact(c, b), "inv")), "sign")], 1)
+# b acts on a and not on c: a and c become other. Two bare ports have become one inner pair: (+1, -2)
+word a1 = enact(a, b)
+prove force(zero, 0, [enact(enact(enact(a1, c), enact(enact(c, a1), "inv")), "sign")], 1)
+# b acts on both: they stay silent. Nothing changes
+word c1 = enact(c, b)
+prove force(zero, 0, [enact(enact(enact(a1, c1), enact(enact(c1, a1), "inv")), "sign")], 0)
+# and b acting on a again undoes it: the inner pair is two bare ports again, (-1, +2)
+word a2 = enact(a1, b)
+prove force(zero, 0, [enact(enact(enact(a2, c), enact(enact(c, a2), "inv")), "sign")], 0)

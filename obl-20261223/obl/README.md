@@ -60,6 +60,7 @@ Agent-written, 2026-12-24 to 26. Forty-nine programs, in the 32-word language, r
 | `50-Pairing` | Eight ends as words on four wires. Four questions on four ends each, one the Y on the four exterior ends: silent to each other, and every line is other to one of them. With them forced, no end has a partner | F8, F15 | |
 | `51-Futures` | F22: over the 24 states two wires can reach, the state with its replies and the table fix each other; single questions tell any two apart; the forced charges alone do not fix the table | F15, F16, F22 | |
 | `52-Ports` | Two runs of step 32's procedure in words on three wires, in different orders and with one side written two ways: two ports each time, and the same private charges | F15, F16 | |
+| `53-Counts` | Three wires: asking a free X X costs exactly one old answer of the start; two bare ports met by one outside charge become an inner pair, and become bare again | F15, F16 | |
 
 ## What was proved here before, and by whom it should be credited
 
@@ -520,6 +521,17 @@ Step 32 found the ports two sides share by taking them off one at a time: find a
 - **What is left is what is private** (`private_is`): exactly the charges of A that are silent to all of B. That does not depend on the run either.
 - On .obl's charges (Obl.lean's `BB`), with a worked run: X and Z of one wire share one port (`one_port`).
 - **In .obl** (`52-Ports`, 30 claims): two runs on three wires, with every change made by `enact`. The second is in another order, with side B written another way. Both take off two ports, and the compiler checks each step: the pair taken off is other, and what is left is silent to it. The private charges the two runs leave are the same, up to sign.
+
+## What a side holds, and what a meeting changes
+
+Step 33 made two counts, checked by number only (`pair_checks.py`). Both are now proved for any size (`../checks/Counts.lean`, 9 theorems; `53-Counts`).
+
+- **A full state holds exactly as many independent answers as there are pairs** (`full_count`, `full_size`). Every full state of charges on n wires is the span of exactly n independent charges, and has exactly 2ⁿ charges, however it was reached. The start is one (`start_full`). Proof: run step 32's procedure between the state and all charges. Nothing is private to the state, because only nothing is silent to every charge (`nondeg`). And what all charges keep private from the state is the state itself, because it is full. So the charges are the state's n and n partners, all independent.
+- **The inner pairs of one side are a number** (`pairs_unique`). Take two charges of the side that are other, make every other one silent to both, and repeat (`srun_exists`: this always ends). However it is done, and however the side is written, the same number of pairs comes out.
+- **One more charge gives at most one more pair** (`pairs_one_more`).
+- **What a side holds is its pairs and what is left** (`size_split`): the two charges of each pair, with what is left, are independent and span the side. So its independent charges are twice its pairs plus its bare ports.
+- **So a meeting changes (inner pairs, bare ports) by (+1, −2), (−1, +2), or not at all** (`meeting_count`). A meeting changes one charge of the side. When the side holds as many independent charges after as before, nothing else can happen. On .obl's charges: every charge is silent to itself (`BB_self`), and every side has an independent list of what it holds (`side_basis`).
+- **In .obl** (`53-Counts`, 13 claims): on three wires, asking a free X X costs the start exactly one old answer, Z Z stays, and three are held. Then a side holds two bare ports; one outside charge, other to both, acts on one of them: they become an inner pair. Acting on both changes nothing. Acting on the same one again makes them bare again.
 
 ## What could not be written in .obl
 
