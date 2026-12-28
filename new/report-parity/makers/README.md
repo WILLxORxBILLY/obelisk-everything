@@ -81,3 +81,7 @@ The register gives a binary comparison and a turn on meanings. The hypotheses th
 ## What six turns already decide
 
 [Four cases and one path](SIXTURNS.md) starts with the original six internal turns on the thirty readings. The cases have identical actions for those actors. The [native path comparison](native/FOUR.md) detects precisely when the two planes can be exchanged by a symmetry of the readings. This is also exactly when a faithful group realization exists.
+
+## A criterion without transport
+
+[When symmetry forces the table](SYMMETRY.md) assumes only that a symmetry of the minimum reading can move any gap to any other. Counting around one vertex and then around five sites forces the entire quaternionic solution. Keeping the distinguished origin changes the answer. Even all 72 bank symmetries allow a reading with cyclic return and no successful transport. The [complete count](logs/census.txt) covers all 203 possible partitions into components of successful edges.
