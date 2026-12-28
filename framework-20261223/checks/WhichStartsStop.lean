@@ -345,6 +345,11 @@ theorem start_points {E : Finset Item} (H : StopsAt s f E) : (∀ j, 1 ≤ s j) 
       · exact w1
       · exact w2
 
+/-- The side condition of `keeps_order` leaves out one case: Y was missing at the start and there are fewer than two things of the third meaning,
+so the twin act may have no pair left. If some law stops, no meaning was missing, so that case does not arise. -/
+theorem keeps_order_any {E R : Finset Item} (H : StopsAt s f E) (r : Reach s f R) {X Y : Fin 3} (xy : X ≠ Y) (le : cnt R X ≤ cnt R Y) :
+    cnt E X ≤ cnt E Y := keeps_order H xy rfl _ R r le (Or.inl ((start_points H).1 Y)) rfl
+
 /-! ## If the start points out one meaning, a law can stop -/
 /-- the law: u with v is allowed when what they make is strictly the most common -/
 def rarer : ℕ → ℕ → ℕ → Prop := fun a b c => a < c ∧ b < c
@@ -827,5 +832,6 @@ theorem withholds_iff (s : Fin 3 → ℕ) (two : ∃ i j, i ≠ j ∧ 1 ≤ s i 
       exact ⟨_, rare_withholds (g c).1 (g c).2 h1 h2 h3 h4⟩
 end WhichStartsStop
 #print axioms WhichStartsStop.stops_iff
+#print axioms WhichStartsStop.keeps_order_any
 #print axioms WhichStartsStop.acts_then_never_stops
 #print axioms WhichStartsStop.withholds_iff

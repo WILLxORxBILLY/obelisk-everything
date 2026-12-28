@@ -1,6 +1,6 @@
 # Grounding: what the comparison can say, what it can make, and where the area results stand
 
-Agent-written, Dec 26 to 28, 2026, for Billy, by the Maldacena session. He asked to "rigorously ground everything in .obl and obelisk algorithm and theory". Ten runs of the algorithm come first. Then each earlier result from this thread is traced to the register, or marked as outside it.
+Agent-written, Dec 26 to 28, 2026, for Billy, by the Maldacena session. He asked to "rigorously ground everything in .obl and obelisk algorithm and theory". Eleven runs of the algorithm come first. Then each earlier result from this thread is traced to the register, or marked as outside it.
 
 **[.obl]** = decided by `obelisk-lang`, with the stand-in core. **[Lean]** = every size, unless I say otherwise. **[scan]** = all cases of the size named. **[mine]** = my reading.
 
@@ -12,7 +12,7 @@ Agent-written, Dec 26 to 28, 2026, for Billy, by the Maldacena session. He asked
 4. **Dissolved for questions, not for counts.** Which comparisons get made (steps 79 and 81) is open in the register. But in the bare frame the answer changes nothing that any question can read. Every rule leaves the same things present, comparing the same way. It does change how many copies there are, so it matters where copies are counted (Run D). With more pairs, a question sees one thing only: whether a sum is left out (Run E).
 5. **A repeat is an event, not a thing.** Making the same comparison again adds to the history and to nothing else. This follows from the primitives alone (Runs F and G).
 6. **What counts as a step depends on what may be read of a thing.** By comparisons alone, one x and one y have exactly one step. "Every new comparison is a step" is the same statement as decision 2 (Run H).
-7. **From one x and one y, a rule that counts cannot stop and cannot withhold.** If who went first does not decide what there is, it makes everything that can be built, as "make every comparison" does (Run I). The start matters. It is the same from a start with as many of each meaning. From every other start with two meanings or more, some rule that counts withholds a comparison for ever (Run J).
+7. **From one x and one y, a rule that counts cannot stop and cannot withhold.** If who went first does not decide what there is, it makes everything that can be built, as "make every comparison" does (Run I). The start matters. It is the same from a start with as many of each meaning. From every other start with two meanings or more, some rule that counts withholds a comparison for ever (Run J). With more than one pair, balanced starts are settled the same way (Run K).
 8. **The area results are partly grounded.** Recovery, even crossings and "the least area is an AND" are `.obl`. The amounts (entropy, log₂ 3, the triangle law) are not. They need pooled counts, which `.obl` has no judgment for.
 
 The new `.obl` files hold 1,054 judgments in 30 files. All hold. A second evaluator (`algorithm-20261223/checks/obl_eval2.py`, on branch `claude/obelisk-algorithm-walkthrough`) agrees on all 1,054. Turned round, none of the 1,054 is accepted. Seven files use words outside the eight (`build`; `word`, `enact`; `perp`). The rest use the eight words, plus `model`, which the reader still needs.
@@ -402,9 +402,34 @@ Run I begins with one x and one y. Is its result special to that start?
 2. *This narrows Run I.* Its result does not hold from every start. It holds from one x and one y, and from balanced starts.
 3. *Beside step 97.* From x and y only, with more than one of either, a rule that counts can withhold. A rule that reads only which meanings are present cannot (step 97). So this is one more thing that a view which shows counts would bring in.
 4. *Limits.* One pair. As in Run I, rules that count are outside the bare register, and there is no `.obl` file.
-5. *Next:* more than one pair.
+5. *Next:* more than one pair (Run K).
 
 **Outcome.** Force, for rules that count.
+
+---
+
+## Run K. With more than one pair, does a balanced start still leave no room?
+
+**Formulation.** X: rules that name no meaning. Such a rule may read how many things there are of every meaning. It must give the same answer when the whole record and the pair are turned together (step 81). S: any number of pairs, and a balanced start: no turn changes how many there are of each meaning. For example, as many of each meaning but the blank one. T: can such a rule stop, or withhold?
+
+**Force.**
+- No such rule acts and always stops at the same things. [Lean: `no_law_stops`]
+- If who went first does not decide what there is (Run I's second premise), a rule that acts never stops. [Lean: `never_stops`]
+- Then nothing is withheld, and everything that can be built is made, as under "make every comparison". [Lean: `nothing_is_withheld`, `everything_is_made`, `chains_law_qualifies`]
+
+**Why.** Suppose every run ends at the same things. The start is balanced and the rule names nothing, so the end is balanced too. But the last comparison used up its kind of pair. So the meaning it made is as common as the product of two others, and more, because it was there at the start. In a balanced end all three are as common. Both cannot be true.
+
+For withholding: turns carry any ordered pair of others to any other such pair. [Lean: `spread`] So if one pair is withheld, so is its twin of every kind, and then nothing is left to do.
+
+**Second road.** 17,300 rules were drawn at random, on one, two and three pairs, with 1 to 3 things of each meaning. Every rule that stopped ended differently in another order. [scan: `BalancedScan.py`]
+
+**Report.**
+1. *Forced:* from a balanced start, on any number of pairs, a rule that names no meaning leaves nothing out, if order does not decide.
+2. *This is wider than Runs I and J in one way:* the rule may read every count, not three. *It is narrower in another:* balanced starts only.
+3. *Not settled:* uneven starts on more than one pair.
+4. *Limits.* The rule reads counts of meanings, not how a thing was built (decision 4 at its source). The second premise is adopted. `.obl` has no word that counts, so there is no `.obl` file.
+
+**Outcome.** Force, for balanced starts.
 
 ---
 
