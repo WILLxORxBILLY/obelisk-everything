@@ -82,3 +82,7 @@ Open question. Can the minimum number of output values needed to force a particu
 ## 14 · A backward calculation for every fixed schedule
 
 [Signed requirements](progress/Backward.md). I first considered deleting blind transports with a separate sign change on every branch. Carrying requirements back through Futures.next gives an exact test on the original source, even on invalid reply strings. It also compresses every fixed program to simultaneous witnesses. On these seven labels a single bit may already require feedback. This differs from the four-output threshold for forcing the particular first question in section 8.
+
+## 15 · Every local experiment can recur
+
+[Blocks](progress/Blocks.md). The backward scan has exactly the same dimension as the forward scan. Moving one charge across a dimension formula proves it. A tempting shortcut comparing both sums to the entire span including c fails when both sides pair with c. Intersect the two updated sums separately with c-perp instead. The resulting equivalence gives an exact threshold. Even the recurrence of all feasible short signed blocks together can coexist with permanent failure to settle.
