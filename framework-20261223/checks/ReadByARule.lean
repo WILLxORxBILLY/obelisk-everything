@@ -36,7 +36,7 @@ def only (d : Th) : Th → Bool
   | .y => false
   | .made u v => xor (xor (only d u) (only d v)) (decide (Th.made u v = d))
 /-- **2.** W reads t, V reads s. There is a made thing u that means x and that W and V answer as they answer x. Fire each with y: the two results mean the
-same, and W answers them otherwise. So the answers do not say what the next answers are. -/
+same, and W answers them otherwise. So the meaning and the answers at hand are not the state of F21: this reader also has to know that x is x itself. -/
 theorem does_not_last : ∃ u, Made u ∧ mean u = mean .x ∧ only t u = only t .x ∧ only s u = only s .x ∧
     mean (.made u .y) = mean (.made .x .y) ∧ only t (.made u .y) ≠ only t (.made .x .y) := by
   refine ⟨.made s (.made s .x), ?_, by decide, by decide, by decide, by decide, by decide⟩
@@ -48,7 +48,7 @@ def rd (b : M → M → Bool) : Th → Bool
   | .x => false
   | .y => false
   | .made u v => xor (xor (rd b u) (rd b v)) (b (mean u) (mean v))
-/-- **3.** What means the same and is answered alike goes on so, whatever fires next (F21's right congruence). -/
+/-- **3.** What means the same and is answered alike goes on so, whatever fires next. So the meaning and the answer are a state (F21). -/
 theorem a_rule_lasts (b : M → M → Bool) (u u' v v' : Th) (h : mean u = mean u') (a : rd b u = rd b u') (h' : mean v = mean v') (a' : rd b v = rd b v') :
     mean (.made u v) = mean (.made u' v') ∧ rd b (.made u v) = rd b (.made u' v') := by
   simp only [mean, rd, h, a, h', a', and_self]
