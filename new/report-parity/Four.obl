@@ -1,0 +1,15 @@
+model Four { case [ff, ft, tf, tt] }
+read p = [0, 0, 1, 1]
+read q = [0, 1, 0, 1]
+read differ = other(p, q)
+read joint = change(p, q)
+refute perp([differ])
+prove force(differ, 0, joint, "free")
+prove force(differ, 1, joint, 0)
+refute covers(p, joint)
+refute covers(q, joint)
+refute covers(differ, joint)
+prove covers([p, q], joint)
+refute build([p, q], [joint], 0)
+prove encode([p, q], joint, 2, 0)
+prove encode([p, q], joint, 1, 1)

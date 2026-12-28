@@ -1,0 +1,29 @@
+# Report parity study index
+
+Base [5d1b7f059cfdf9a834c082bda4a2f759b63b3e6d](https://github.com/WILLxORxBILLY/obelisk-everything/commit/5d1b7f059cfdf9a834c082bda4a2f759b63b3e6d). This branch develops a separate study under `new/report-parity`. [Derivation, restrictions and replay instructions](README.md).
+
+| Question | Evidence | Scope |
+|---|---|---|
+| What do the four cases and their three opposite-answer pairs hide? | [Four](Four.obl) · [Reports](Reports.obl) · [generated proofs](certs/) | Finite controls, 10 + 7 judgments |
+| What happens to all parity expectations under a common law? | [ReportParity](ReportParity.lean) · [axioms](logs/ReportParity.txt) | Every finite covered table. No minimum assumption |
+| When does the lower tail reach its arithmetic mean? | [Sharp](Sharp.lean) · [axioms](logs/Sharp.txt) | Character orthogonality, inversion and necessity of equal report masses |
+| Which artifacts were checked? | [Replay](verify.py) · [versions and commands](logs/replay.txt) · [pinned sources](logs/sources.sha256) | Local Rust and Lean verification. No CI reliance |
+
+## Earlier sources
+
+* [D and F sources](../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/) D4, F15–F17 for recovery, fibre answers and blindness. [Dictionary](../../1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md) for the implementation. [Perp](../../3-studies/memory-and-records/earlier/minimum-recovery/perp/Perp.lean#L37) proves the polarity test. [Entropy](../../3-studies/memory-and-records/earlier/minimum-recovery/entropy/Entropy.lean#L58) recovers binary entropy from the supplied independent disagreement rate.
+* [Saturation](../../3-studies/memory-and-records/earlier/minimum-recovery/critical-cover/Saturation.lean) supplies the report types, `pivot` and the existing XOR reduction theorem. [Rechecked declarations](logs/Saturation.txt). [Earlier necessity discussion](../../3-studies/otherness/earlier/inevitability/critical.md).
+* [Recovered conversation, G00579 and preceding passage](../../recovery-20261228/reports/Codex-verbatim-load-bearing-excerpts.md#L293) uses the covariance of simultaneous parity answers. Its rank statement is about positive support. Our proof uses the missing zero column and the sum of expectations.
+* The [first session at a633699](https://github.com/WILLxORxBILLY/obelisk-everything/blob/a633699f71fa0ee615bd8b0d62ae6daad56552aa/OBELISK-RESEARCH.md) already treats the four-case example, choice, preservation, two ends and a shared port. Its examples concern what survives a specified record. The present study treats a common measure on the columns after forming the required pairs.
+
+## Comparison with Claude
+
+[Full snapshot](BRANCHES.tsv) compares `git ls-remote --heads origin 'claude/*'` with [consolidated pins](../../provenance/BRANCH-PINS.json). The counts use `git rev-list --left-right --count pin...tip` and `git diff --name-only --no-renames pin tip`. All eight pins are ancestors or equal. At the first scan six advanced. The following are checkpoints within those deltas.
+
+* `d14b882`, deep pass v93. Anonymous positive pair-local permission with a grant extends across occurrences. The origin-sensitive alternative and the repeat-round hypothesis are explicit. See `deep-pass-20261222/open-questions/ENLISTMENT.md`.
+* `e864a38`, algorithm. `algorithm-20261223/checks/lean/Chain.lean` already gives the AND budget curve and the repair criterion. The later budget audit at `a96e92a` reports 83 of 84 build claims and 13 of 13 encode claims tight in its sample. Its exception is Seam. A positive budget verdict alone is insufficient for a lower bound.
+* `c1eba01`, framework through step 102. `TheRecordHoldsTheSign.lean` distinguishes records under a signed convention. `WhyTwice.lean` requires a separating reader and closure under reversal to derive both disclosures. The no-priority assumption on the view is visible.
+* `50f4bb6`, language through 52. `Futures.lean` considers a specified signed question and reply interface. `Ports.lean` proves a maximum independent pairing count and a private orthogonal subspace under a supplied pairing. These are different from the Walsh statement.
+* Charming and Turok advanced in their separate search and code studies. Great Clarke and Vibrant McCarthy were unchanged.
+
+Checked added lines of changed Lean, Markdown and native files at the first snapshot for terms including `Walsh`, `binEntropy`, `ReportParity`, `oddProb`, critical cover, parity bias and saturation of reports. No direct duplicate surfaced there. The search does not establish priority across the archive or literature.

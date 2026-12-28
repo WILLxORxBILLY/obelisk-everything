@@ -1,0 +1,14 @@
+# Three opposite-AND pairs in Four, in the order (10,11), (01,11), (00,11).
+# Values are comparisons of the two endpoints, not probabilities.
+model Reports { case [gap01, gap10, gap11] }
+read pGap = [0,1,1]
+read qGap = [1,0,1]
+read parity = other(pGap,qGap)
+read detected = other(parity,change(pGap,qGap))
+prove force([0,0,0],0,detected,1)
+prove perp([pGap,qGap])
+refute perp([pGap])
+refute perp([qGap])
+refute perp([parity])
+prove covers([pGap,parity],qGap)
+prove covers([qGap,parity],pGap)
