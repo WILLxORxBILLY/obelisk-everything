@@ -379,6 +379,26 @@ Together: 2^(2ⁿ⁻¹) ≤ 4ⁿ. That holds for n = 1 to 4 (for 4 wires exactly
 
 **Result: consistent, and one gap filled.** The two-launch result breaks none of the record's statements about the meeting of independently continuing expressions. It adds a measure of what the record had left open: the coherent phase between launches is junction state, and exactly N − 1 bits for N launches.
 
+**The Markov claim for wiring** (`../checks/Wiring.lean`, 6 theorems; `../checks/wiring_checks.py`). The record, Dec 20 (turn 7204, sections VIII and IX), on expressions as pairs of ports: (1) the star A = {a, b}, B = {b, c}, C = {b, d} and the triangle, with C = {a, c} instead, have the same pairwise comparisons and meetings, but after the same turn T_A(B), B and C meet in the triangle and not in the star, so pairwise bits are not Markov; (2) a turn is a column addition, so G' = Eᵀ G E and K' = E⁻¹ K, where G is the table of odd overlaps and K the sets of expressions that cancel at every port; (3) G and K together fix the wiring up to renaming of ports, and one turn with another reading recovers it too; (4) a table of counts for 2, 3 and 4 expressions. Each tested:
+
+- **The witness** (`same_pairwise`, `not_markov`, `kernel_differs`). Exactly as the record says. In the triangle A + B + C cancels at every port; in the star it does not.
+- **The update law** (`turn_updates_G`, for any number of ports; `turn_twice`). β(T_a x, z) = β(x, z) + β(a, x) β(a, z): that is G' = Eᵀ G E, entry by entry. With K' = E⁻¹ K, also checked on all 36,770 (wiring, turn) cases of 2 to 5 expressions.
+- **The counts, reproduced and extended** (`wiring_checks.py`; 6 expressions in `wiring_checks_6.log`):
+
+| Expressions | Parity alone | Meeting and parity | One turn and another reading | G and K | Wiring classes |
+|---:|---:|---:|---:|---:|---:|
+| 2 | 2 | 3 | 3 | 3 | 3 |
+| 3 | 8 | 15 | 16 | 16 | 16 |
+| 4 | 64 | 123 | 139 | 139 | 139 |
+| 5 | 1,024 | 1,560 | 1,750 | 1,750 | 1,750 |
+| 6 | 21,671 | 27,218 | 29,388 | 29,388 | 29,388 |
+
+  The first three rows are the record's, number for number. The count of classes is exact: the canonical form only renames ports, so it never joins two wirings, and G with K takes as many values as there are classes, so it never splits one.
+- **Stronger than the record's witness.** For 3, 4 and 5 expressions, every pairwise state shared by two or more wirings (1, 16 and 190 of them) is told apart by one same turn and a reading. So pairwise bits fail Markov every time they are ambiguous.
+- **What it is in known terms.** Expressions are edges of a graph whose points are ports. Meeting and parity of every pair is its line graph, with parallel edges marked; K is its cycle space. The star and the triangle are exactly the exception in Whitney's theorem (1932): a connected graph is fixed by its line graph, except that the triangle and the three-pointed star have the same one. K tells them apart, because a triangle is a cycle and a star is not.
+
+**Result: the record's Markov claim holds, every part.** It also holds further than the record checked: G and K fix the wiring for up to 6 expressions (29,388 classes), and so do the readings after one turn. A proof for any number of expressions is not done here; it would go through Whitney's theorem and the cycle space. Compare the shared i: there a cycle of meetings is forced (`hands_compose`), so pairwise hands are complete, N − 1 bits. In wiring, a cycle (the triangle) is exactly what pairwise bits cannot see.
+
 ## Which port next
 
 This was the last open part of A2. The collection had the pieces, proved. `23-Next` and `24-NoPick` ask them in .obl.

@@ -51,6 +51,7 @@ It builds the .obl compiler from this repo, runs every program, turns every clai
 28. One launch keeps one i-group for good once it has one, but does not make one. The plain launch has none: its first Y Y across linked sites is an even bit where `word` says it is forced. So a launch of `word` must start with its i-wires in one group: one wire's worth, supplied at the instantiation.
 29. Two launches that meet join their i-groups into one. One meeting of one i-wire from each fixes the hand of every member of both, and a meeting that closes a cycle is forced. Which way the second launch reads the shared i is the reply: a relabel no count of that launch alone can see.
 30. Checked against the record's meeting of independently continuing expressions (Dec 20): two meet, two change, two remain two; no private state leaks; the meeting is symmetric. All hold. The hand between launches is junction state, not private state: N − 1 bits for N launches.
+31. The record's Markov claim for wiring holds in every part: the star and triangle, the update law (proved for any number of ports), and its table of counts, number for number. G and K fix the wiring up to 6 expressions (29,388 classes). Pairwise bits fail Markov every time they are ambiguous. The star and triangle are Whitney's exception (1932).
 
 Many of these were proved in the collection before. `obl/README.md` says which, and where.
 
@@ -102,4 +103,4 @@ Several sessions worked on this at once. None of it is on `main` yet, as of 2026
 1. Write `obl/NN-Name.obl`. Say in its first lines which register items it uses.
 2. Run `check.py --write`. It saves the receipt and the certificate.
 3. Add one row to `obl/README.md`, and change this page if what stands or what is open has changed.
-4. `OBL.md` is edited by hand from now on. The full check takes about four minutes since `46-Three` (256 cases); a smaller domain changes its verdicts, so it stays. `checks/verify_quotes.py` checks its quotes.
+4. `OBL.md` is edited by hand from now on. The full check takes about five minutes (`46-Three`, 256 cases, and the Lean files); give it a time limit of ten; a smaller domain changes its verdicts, so it stays. `checks/verify_quotes.py` checks its quotes.
