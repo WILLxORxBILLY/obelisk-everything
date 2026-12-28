@@ -1,0 +1,20 @@
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+ebfb58a2013627d60ca8b1bc94200f60f0f5f725c5d0f1e9f08fa085a186921b  Tree.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Tree.olean Tree.lean
+'PacketSweep.code_injective' depends on axioms: [propext, Quot.sound]
+'PacketSweep.length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketSweep.allPatterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketSweep.fixed_each' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketSweep.tree_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketSweep.phase_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketSweep.connected_of_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketSweep.shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+6cadbe82775f480079efc0729a9c3919812622c52735d98813964297e9c9d51c  Quarter.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Quarter.olean Quarter.lean
+'PacketQuarter.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketQuarter.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketQuarter.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketQuarter.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

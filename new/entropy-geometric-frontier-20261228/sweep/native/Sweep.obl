@@ -1,0 +1,75 @@
+# Legal retained items in order f0,f1,c0,c1. One-hot membership coordinates.
+model Sweep { case 4 }
+read f = [1,0,0,0]
+read g = [0,1,0,0]
+read u = [0,0,1,0]
+read v = [0,0,0,1]
+read zero = other(f,f)
+
+# In the off-diagonal-ones pairing, the swap actor for i,j has
+# activation x_i XOR x_j. Add activation to those two coordinates.
+# A exchanges f,u. B exchanges g,v. D exchanges f,v.
+read ahit = other(f,u)
+read bhit = other(g,v)
+read af = other(f,ahit)
+read au = other(u,ahit)
+read bg = other(g,bhit)
+read bv = other(v,bhit)
+read abh = other(g,v)
+read bah = other(f,u)
+read abg = other(g,abh)
+read abv = other(v,abh)
+read baf = other(f,bah)
+read bau = other(u,bah)
+
+# AB and BA agree at the end but the intermediate record differs.
+prove force(zero,0,other(af,baf),0)
+prove force(zero,0,other(au,bau),0)
+prove force(zero,0,other(abg,bg),0)
+prove force(zero,0,other(abv,bv),0)
+prove force(zero,0,other(ahit,bhit),1)
+prove force(ahit,1,other(f,af),1)
+prove force(bhit,1,other(g,bg),1)
+prove force(zero,0,other(ahit,bah),0)
+prove force(zero,0,other(bhit,abh),0)
+
+# W=A B D covers a spanning tree. Compute W^2 and W reverse(W).
+read dhit = other(af,abv)
+read wf = other(af,dhit)
+read wv = other(abv,dhit)
+read wg = other(abg,zero)
+read wu = other(au,zero)
+read a2 = other(wf,wu)
+read b2 = other(wg,wv)
+read af2 = other(wf,a2)
+read v2 = other(wv,b2)
+read d2 = other(af2,v2)
+read wwf = other(af2,d2)
+read wwg = other(wg,b2)
+read wwu = other(wu,a2)
+read wwv = other(v2,d2)
+read rd = other(wf,wv)
+read rf = other(wf,rd)
+read rv = other(wv,rd)
+read rb = other(wg,rv)
+read ra = other(rf,wu)
+read wrf = other(rf,ra)
+read wrg = other(wg,rb)
+read wru = other(wu,ra)
+read wrv = other(rv,rb)
+prove force(f,1,wu,1)
+prove force(u,1,wv,1)
+prove force(v,1,wg,1)
+prove force(g,1,wf,1)
+prove force(f,1,wwv,1)
+prove force(v,1,wwf,1)
+prove force(g,1,wwu,1)
+prove force(u,1,wwg,1)
+prove force(zero,0,other(wrf,f),0)
+prove force(zero,0,other(wrg,g),0)
+prove force(zero,0,other(wru,u),0)
+prove force(zero,0,other(wrv,v),0)
+refute force(f,1,wwf,1)
+refute force(f,1,wrv,1)
+prove covers([wf,wg,wu,wv],[f,g,u,v])
+refute covers([wf,wg],u)

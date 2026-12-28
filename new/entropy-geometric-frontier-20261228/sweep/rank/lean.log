@@ -1,0 +1,26 @@
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+bff4edd6ba73bef58f2b81964e39c8b901202c2675809f031ed43438ed685aac  Routes.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Routes.olean Routes.lean
+'PacketRoutes.Tree.keep' depends on axioms: [propext, Quot.sound]
+'PacketRoutes.root_path' depends on axioms: [propext, Quot.sound]
+'PacketRoutes.root_loop' depends on axioms: [propext, Quot.sound]
+'PacketRoutes.reach_iff' depends on axioms: [propext, Quot.sound]
+'PacketRoutes.tree_iff' depends on axioms: [propext, Quot.sound]
+exit 0
+47262887aace8d23b7b1526c55ce597c1cdb40d292444047af1ff4ba5fbc0bdc  Lift.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Lift.olean Lift.lean
+'PacketLift.Menu.commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketLift.Menu.braids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketLift.Menu.active' depends on axioms: [propext]
+'PacketLift.Menu.at_idle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketLift.Menu.signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketLift.Menu.idle_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketLift.Menu.over_end' depends on axioms: [propext]
+'PacketLift.Menu.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketLift.Menu.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketLift.Menu.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketLift.Menu.radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketLift.Menu.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketLift.Menu.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
