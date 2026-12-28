@@ -62,3 +62,5 @@ See also the [five-study replay and exact limitations](FIRST-SESSION.md).
 [An execution limit](continuation/README.md) separates reachability of each item from the stronger demand that every allowed path eventually produce it.
 
 [The six-state theorem](six/README.md) solves the independent preparation question for the seven-state experiment.
+
+[Recovering a maker](makers/README.md) asks when the existing operation can itself do the decoding.

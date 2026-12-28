@@ -1,0 +1,16 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lean flags -j1 -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000
+0b48af021d499896d2924bbab5f6484137e8b80541d83290db2a4d9eec9ef218  Makers.obl
+6cde7ee1554d52b12fec92ba6a3d05e0bc42bf51606a8a05b837533afff4628c  Makers.json
+Makers exit 0. 19 judgments. All 19 single reversals returned 2 at the changed index.
+6654d0dd0d6f525123feedb3d54550c9ac31a194290c7fd8e130f1f47be0b023  raw export, certify exit 2. Omitted only the unused StandardComplexity import.
+651f974a7c14b4120faaf178cadd1b86a785706e1a0424e537824926f8ce0292  Makers.cert.lean
+bf186150f2cb2e17be65c0a5afdac21d502f90f7681b5e01a5a35a37e9610183  Makers.lean.log
+Lean exit 0 for MakersCert. 24 axiom reports, all standard or empty.
+Of 256 ordered pairs of local truth tables, two allow both recoveries and separate reversal.
+25 native reading columns match the independent 24-row table generator.
+Counts of y*(x*y)=x among 24 inputs: {'000': 24, '001': 8, '010': 8, '011': 8, '100': 8, '101': 8, '110': 8, '111': 24}
+001 succeeds exactly for right meaning Y. Example Y0*Z0=X0 but Z0*X0=Y1.
+000 matches all 24 products and returns in TwoLifts with X,Y,Z = qL qR qLR
+001 matches all 24 products and returns in TwoLifts with X,Y,Z = dL dLR dR
+PASS

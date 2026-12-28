@@ -1,0 +1,70 @@
+# Six inputs: the three meanings X=10, Y=01, Z=11 with one supplied bit each.
+# The second probe pair stores and reads that bit. No signed word law is assumed.
+# The domain has only unequal meanings. Rows XY,YZ,ZX,YX,ZY,XZ, each with
+# bits 00,01,10,11. No operation on equal meanings is specified here.
+model Makers {
+  port [x,y,tag,tagRead]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+z = other(x,y)
+nx = other(x,tag)
+ny = other(y,tag)
+nz = other(z,tag)
+case lefts = [x,x,nx,nx, y,y,ny,ny, z,z,nz,nz, y,y,ny,ny, z,z,nz,nz, x,x,nx,nx]
+case rights = [y,ny,y,ny, z,nz,z,nz, x,nx,x,nx, x,nx,x,nx, y,ny,y,ny, z,nz,z,nz]
+read a = compare(y,lefts)
+read b = compare(x,lefts)
+read e = compare(tagRead,lefts)
+read c = compare(y,rights)
+read d = compare(x,rights)
+read f = compare(tagRead,rights)
+read zero = other(a,a)
+read active = other(change(a,d),change(b,c))
+prove force(zero,0,active,1)
+prove perp([a,b,e,c,d,f])
+
+# Only the label of the third meaning uses the coordinatewise XOR.
+read u = other(a,c)
+read v = other(b,d)
+read ef = other(e,f)
+# Forward constants for XY,YZ,ZX are 000 for q, 001 for t.
+# The extra ac term toggles exactly the ZX and XZ rows.
+read tBias = other(change(b,c),change(b,d))
+read qBias = other(tBias,change(a,c))
+read qOut = other(ef,qBias)
+read tOut = other(ef,tBias)
+read tReverse = other(ef,other(change(d,a),change(d,b)))
+read qReverse = other(tReverse,change(c,a))
+prove force(zero,0,other(qOut,qReverse),1)
+prove force(zero,0,other(tOut,tReverse),1)
+
+# Given the product and one complete maker, recover the other.
+prove covers([u,v,qOut,c,d,f],[a,b,e])
+prove covers([u,v,qOut,a,b,e],[c,d,f])
+prove covers([u,v,tOut,c,d,f],[a,b,e])
+prove covers([u,v,tOut,a,b,e],[c,d,f])
+# The product by itself does not identify the first maker or the order.
+refute covers([u,v,qOut],[a,b,e])
+refute covers([u,v,tOut],[a,b,e])
+refute covers([u,v,qOut],qBias)
+refute covers([u,v,tOut],qBias)
+
+# Feed the product back through the SAME formulas, right maker first.
+# The new ordered inputs are (c,d,f) and (u,v,output).
+read backA = other(c,u)
+read backB = other(d,v)
+read tSecond = other(change(d,u),change(d,v))
+read qSecond = other(tSecond,change(c,u))
+read qBack = other(other(f,qOut),qSecond)
+read tBack = other(other(f,tOut),tSecond)
+read qError = other(qBack,e)
+read tError = other(tBack,e)
+prove force(zero,0,other(backA,a),0)
+prove force(zero,0,other(backB,b),0)
+prove force(zero,0,qError,0)
+prove force(zero,0,tError,"free")
+# Exactly the rows with right maker Y (c=0) return in the control.
+prove force(c,0,tError,0)
+prove force(c,1,tError,1)
+# An additional XOR decodes the first bit. This is a separate decoder.
+prove force(zero,0,other(other(tBack,c),e),0)

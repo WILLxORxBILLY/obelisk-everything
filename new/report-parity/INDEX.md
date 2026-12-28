@@ -68,3 +68,7 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 ## Six-state continuation
 
 [Six states, fifteen gaps](six/README.md) · [Proof and native replay index](six/INDEX.md)
+
+## Recovery by the same firing
+
+[Maker recovery without a supplied group](makers/README.md) · [Evidence and replay](makers/INDEX.md)
