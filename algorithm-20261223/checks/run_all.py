@@ -20,7 +20,8 @@ CHECKS=[('algorithm_check.py','algorithm_check.log',[]),
         ('obl_eval2_control.py','obl_eval2_control.log',[]),
         ('lean_audit.py','lean_audit.log',[]),
         ('study_index_check.py','study_index_check.log',[]),
-        ('forced_replays.py','forced_replays.log',[])]
+        ('forced_replays.py','forced_replays.log',[]),
+        ('obl_tightness.py','obl_tightness.log',[])]
 def norm(text):
     out=[]
     for line in text.splitlines():
