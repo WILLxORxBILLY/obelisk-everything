@@ -1,5 +1,7 @@
 # How much memory must survive the last question?
 
+**[Signed questions](Signed.md)** · [Direct enumeration](signed.py) · [Results](signed.log) · [Five-way collision](Fibre.obl)
+
 [Investigation log](LOG.md) · [Source pins](pins.tsv) · [Three-state experiment](Tail.obl)
 
 Research on `codex/open-exploration-20261228-0df33de0` from `d92abba426b55635cc47e15e88d22c280556e9bf`. Each commit identifies its own snapshot. Written theorem below, with the small static judgements checked separately. No choice of execution or selection is inferred.

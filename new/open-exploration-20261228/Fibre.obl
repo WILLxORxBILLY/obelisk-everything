@@ -1,0 +1,18 @@
+# All predecessors of (+Z1,+Z2) for the supplied letter (Z1,0).
+# Rows from signed.py, in order 0,1,2,5,6. A 2 means both replies possible.
+model Fibre { case 5 }
+read source = [0,1,2,5,6]
+read zfirst = [0,2,2,2,2]
+read zsecond = [0,0,0,2,2]
+read xfirst = [2,0,1,2,2]
+read xxpair = [2,2,2,0,1]
+read after = [0,0,0,0,0]
+read wasfree = [0,1,1,1,1]
+read waspair = [0,0,0,1,1]
+prove force(wasfree,0,waspair,0)
+prove force(wasfree,1,waspair,"free")
+refute covers(after,source)
+refute covers([after,zfirst,zsecond],source)
+refute covers([after,xfirst],source)
+refute covers([after,xxpair],source)
+prove covers([xfirst,xxpair],source)
