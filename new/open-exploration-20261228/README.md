@@ -1,5 +1,7 @@
 # How much memory must survive the last question?
 
+**[Can recoverability dictate the next question?](Action.md)** Six candidates, 527 possible first questions, two successful representatives related by an exact symmetry. The reply rules out nobody yet determines the next useful distinction. [Trace](action.log) · [Native feedback test](Steering.obl)
+
 **[When a free question helps](Extra.md)** · [Checks](Extra.py). Two extra candidate-dependent wires can make the quartet solvable. One cannot defeat the opposite-edge criterion.
 
 **[From pairs to families](Families.md)** · [35 first questions](Quartet.obl) · [Direct check](Families.py). Four candidates on three wires are the first obstruction to joint identification despite pairwise success. Every solvable family has a strategy of depth at most the wire count.

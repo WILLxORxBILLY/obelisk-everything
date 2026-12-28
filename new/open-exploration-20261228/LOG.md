@@ -42,3 +42,9 @@ Question at this checkpoint. On more than three wires, when all opposite witness
 ## 5 · A free question can make a strategy possible
 
 [Extra.md](Extra.md) resolves the preceding question. A single auxiliary plane is insufficient. Two candidate-dependent wires suffice. This also explains why the bounded search in Families.md must keep some questions which initially rule out no candidates. A remaining problem is a necessary and sufficient static witness criterion on general quartets beyond four wires, avoiding recursive strategy search. The opposite-edge test remains sufficient but fails to be necessary there.
+
+## 6 · Which question preserves the power to act?
+
+The [execution-selection study](https://github.com/WILLxORxBILLY/obelisk-everything/tree/a633699f71fa0ee615bd8b0d62ae6daad56552aa/new/execution-selection) characterizes permitted selectors given constraints. The later [N2 withdrawal](https://github.com/WILLxORxBILLY/obelisk-everything/blob/0d069440effef9e851bd8f715b5cf6761f18f7fb/deep-pass-20261222/open-questions/NOTHING-SUPPLIED.md) invalidates the earlier claim of dynamics forced up to one bit. Its distinction between symmetry and pair-locality matters here. Also fetched framework cd0ae0e255e2fde48b6041ed42652afbfc437fc8 and checked that language remained at 762ea5d7028fc27bcff43f1c880caac456e218ba.
+
+[Action.md](Action.md) asks to preserve every currently reportable function, a conditional requirement. I searched extensions of the five-wire example for a first question free everywhere that could eliminate alternative strategies. Two extra candidates suffice to leave just two first questions. The apparent tie has an exact symmetry. At the following decision the free answer is equivalent to the required action class. A global selector and actual occurrence remain separate. No minimality of this six-state construction claimed.

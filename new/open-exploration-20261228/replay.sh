@@ -21,11 +21,13 @@ diff -u signed.log "$work/signed.log"
 python3 -B verify.py
 python3 -B Families.py
 python3 -B Extra.py
+python3 -B Action.py > "$work/action.log"
+diff -u action.log "$work/action.log"
 python3 -I - "$B" "$work" <<'PY'
 import json, subprocess, sys
 from pathlib import Path
 binary, directory = sys.argv[1:]
-for name in ('Tail.obl','Fibre.obl','Quartet.obl'):
+for name in ('Tail.obl','Fibre.obl','Quartet.obl','Roots.obl','Steering.obl'):
     def run(path):
         r = subprocess.run([binary, 'run', str(path)], capture_output=True, text=True)
         return r.returncode, json.loads(r.stdout)['payload']['result']

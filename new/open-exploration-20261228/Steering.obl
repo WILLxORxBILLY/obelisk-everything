@@ -1,0 +1,16 @@
+# All successful productive continuations. Questions differing by
+# the known first charge give the same distinction up to reply coding.
+model Steering { case 8 }
+read firstbit = [0, 0, 0, 0, 1, 1, 1, 1]
+read replybit = [0, 0, 1, 1, 0, 0, 1, 1]
+read secondid = [40, 48, 8, 16, 8, 48, 16, 40]
+read side = [0, 1, 0, 1, 0, 1, 1, 0]
+read zbit = [1, 1, 0, 0, 0, 1, 0, 1]
+read ones = [1, 1, 1, 1, 1, 1, 1, 1]
+read actionclass = other(zbit,change(firstbit,side))
+read expected = other(ones,other(firstbit,replybit))
+prove force(ones,1,other(actionclass,expected),0)
+refute covers(firstbit,actionclass)
+prove covers([firstbit,replybit],actionclass)
+prove covers([firstbit,actionclass],replybit)
+refute covers([firstbit,replybit],secondid)

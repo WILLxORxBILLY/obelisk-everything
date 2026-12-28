@@ -1,0 +1,11 @@
+# The 21 pair-preserving roots from Action.py. A root is successful
+# when every possible reply still permits identification.
+model Roots { case 21 }
+read rootid = [8, 12, 16, 18, 24, 40, 44, 48, 50, 56, 72, 76, 104, 108, 144, 146, 176, 178, 256, 512, 768]
+read success = [0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read bothfree = [0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read shown = [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read zeroes = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(success,1,bothfree,1)
+prove force(success,1,shown,"free")
+refute covers(zeroes,success)
