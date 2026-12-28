@@ -400,7 +400,7 @@ Run I begins with one x and one y. Is its result special to that start?
 **Report.**
 1. *Forced:* a rule that counts can stop only if the start already points out one meaning. It can withhold only if the start holds unequal numbers. The rule adds nothing of its own. The difference was in the start.
 2. *This narrows Run I.* Its result does not hold from every start. It holds from one x and one y, and from balanced starts.
-3. *Beside step 97.* From x and y only, with more than one of either, a rule that counts can withhold. A rule that reads only which meanings are present cannot (step 97). So this is one more thing that a view which shows counts would bring in.
+3. *Beside step 97.* From x and y only, with more than one of either, a rule that counts can withhold. On one pair, a rule that reads only which meanings are present cannot, under Run I's two premises: once all three are present it allows all or none (step 97), and with none it would stop, which no rule does from such a start (`acts_then_never_stops`). So this is one more thing that a view which shows counts would bring in.
 4. *Limits.* One pair. As in Run I, rules that count are outside the bare register, and there is no `.obl` file.
 5. *Next:* more than one pair (Run K).
 
@@ -439,7 +439,7 @@ It knows the top ones by their counts alone, for ever. [Lean: `top_iff`] Part 2 
 **Report.**
 1. *Forced:* a rule that counts can withhold only by a difference that the start already holds. If the start is closed and equal there is none.
 2. *This is wider than Run J:* any number of pairs, and the rule may read every count, not three.
-3. *Not settled:* starts with one thing of each meaning they have, that are not closed, on more than one pair. On one pair that is one x and one y, where nothing is withheld (Run I). A path of four probably lets a rule withhold. I have not proved it.
+3. *Not settled:* starts with one thing of each meaning they have, that are not closed, on more than one pair. On one pair that is one x and one y, where nothing is withheld (Run I). On more pairs it can differ. From one thing each of a path of four, a – b – c – d, take the rule "compare u with v when each is other to all but two of the meanings present". It names nothing, and it reads only which meanings are present. It does b with c and c with b, and stops at the same six things in every order. So it withholds a with b. [scan, every order: `BalancedScan.py`; not in Lean] Which of these starts allow it is open.
 4. *Limits.* The rule reads counts of meanings, not how a thing was built. Rules that count are outside the bare register (decision 4, step 97). The second premise is adopted. `.obl` has no word that counts, so there is no `.obl` file.
 
 **Outcome.** Force, for starts where some meaning is there twice or more, and for balanced starts.

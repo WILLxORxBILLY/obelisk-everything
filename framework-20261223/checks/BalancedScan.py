@@ -58,7 +58,33 @@ def closure(P, pairs):
         Q = P | {u ^ v for u in P for v in P if B(u, v, pairs)}
         if Q == P: return P
         P = Q
-def do(job): return balanced(job[1:]) if job[0] == "b" else uneven(job[1:])
+def path_of_four():
+    """one thing of each of a, b, c, d in a path; the law reads only which meanings are present: u with v when each is other to exactly
+    (number present - 2) of them. Every order is run. Then the law is tested for names: no turn may change its answer."""
+    deg = lambda P, u: sum(B(u, x, 2) for x in P)
+    law = lambda P, u, v: deg(P, u) == deg(P, v) == len(P) - 2
+    start = [1, 2, 5, 8]; mean = {(m,): m for m in start}; S0 = frozenset(mean); seen = {S0}; todo = [S0]; ends = set(); made = set()
+    while todo:
+        R = todo.pop(); P = frozenset(mean[i] for i in R); made |= R; acts = []
+        if len(R) > 12: return False, 0, "path of four: goes on"
+        for u in R:
+            for v in R:
+                if B(mean[u], mean[v], 2) and (u, v) not in R and law(P, mean[u], mean[v]): mean[(u, v)] = mean[u] ^ mean[v]; acts.append((u, v))
+        if not acts: ends.add(R)
+        for z in acts:
+            if R | {z} not in seen: seen.add(R | {z}); todo.append(R | {z})
+    turn = lambda a, m: m ^ a if B(a, m, 2) else m; named = 0
+    for bits in range(1 << 15):
+        P = frozenset(m for m in range(1, 16) if bits >> (m - 1) & 1)
+        if len(P) > 6: continue
+        for a in (1, 2, 4, 8, 5):
+            Q = frozenset(turn(a, m) for m in P)
+            named += sum(law(P, u, v) != law(Q, turn(a, u), turn(a, v)) for u in P for v in P if B(u, v, 2))
+    good = len(ends) == 1 and made == next(iter(ends)) and len(made) == 6 and named == 0
+    return good, 0, f"every order stops at the same {len(made)} things: {len(ends) == 1}; turns that change the law's answer: {named}"
+def do(job):
+    if job[0] == "p": return path_of_four()
+    return balanced(job[1:]) if job[0] == "b" else uneven(job[1:])
 if __name__ == "__main__":
     whole = lambda pairs, k: dict.fromkeys(range(1, 4 ** pairs), k); jobs = []
     for pairs, k, laws, limit in [(1, 1, 3000, 40), (1, 2, 3000, 40), (1, 3, 1500, 60), (2, 1, 750, 90), (2, 2, 300, 120), (3, 1, 100, 200)]:
@@ -68,10 +94,11 @@ if __name__ == "__main__":
     for name, pairs, start, runs, limit in [("path of four, one end twice", 2, {1: 2, 2: 1, 5: 1, 8: 1}, 10, 300), ("path of four, two of each", 2, {1: 2, 2: 2, 5: 2, 8: 2}, 10, 300),
             ("star, middle twice", 2, {1: 2, 2: 1, 6: 1, 10: 1}, 10, 300), ("all fifteen, one of them twice", 2, {m: 1 + (m == 9) for m in range(1, 16)}, 10, 300),
             ("path of six, one end twice", 3, {1: 2, 2: 1, 5: 1, 8: 1, 20: 1, 32: 1}, 4, 200), ("one pair, two of each", 1, {1: 2, 2: 2}, 10, 300)]: jobs.append(("u", name, pairs, start, runs, limit))
-    ok = True; n = 0
+    jobs.append(("p",)); ok = True; n = 0
     with Pool(4) as pool:
         for i, (good, laws, line) in enumerate(pool.imap(do, jobs, 1)):
             if i == 0: print("balanced starts, laws drawn at random")
             if i == 13: print("uneven starts, the law keepTop")
+            if i == 19: print("one thing of each of a path of four, a law that reads only which meanings are present")
             ok &= good; n += laws; print("  " + line)
     print(f"{n} random laws; all as Lean says" if ok else "MISMATCH"); sys.exit(0 if ok else 1)
