@@ -64,11 +64,8 @@ When files arrive, rerun `checks/run_all.py` and `checks/obl_eval2.py` over the 
 
 ## 4. Concrete next work (an agent can do these)
 
-1. **Results still to replay.** Rebuild the index results whose statements are exact but not yet rebuilt:
-   - `order-rank` (512 maps);
-   - `typing-01a290db`: the 48 maps and 16 classes (its section 2 is replayed: `ALGORITHM.md` 1.16 item 29);
+1. **Results still to replay.** Rebuild the index results whose statements are exact but not yet rebuilt. (Done Dec 28, as .obl judgments in `checks/forced_replays.py`: `order-rank`'s 512 maps, `typing-01a290db`'s 48 maps and 16 classes, and `odd-routing`'s witness counts and Q₈ × C₂ history; `ALGORITHM.md` 1.16 items 29, 30 and 33.)
    - `relationship-quotient`: cannot be replayed until its data files (`lines.json`, `final.json`, `upgrade.json`) are recovered; they are not in the collection;
-   - `odd-routing`: the 32 and 64 witness counts and the Q₈ × C₂ history (the 414-write word and the two-register necessity are replayed: 1.16 item 30);
    - `minimality-from-otherness`;
    - `gravity-signed-queries`;
    - `grounding-29199`: the 41,006-pair regrowth run (its `.obl` judgments, including the 3-of-29 panel, all hold: `ALGORITHM.md` 1.16 item 31).

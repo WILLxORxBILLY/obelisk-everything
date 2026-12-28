@@ -1,0 +1,261 @@
+"""The record's open replays, settled as .obl judgments (Dec 28, mine). Run from a scratch folder:
+python3 -I forced_replays.py. Every object is built from the core words: other (XOR), change (AND), the comparison
+form B and the turn T_a(x) = x + B(a,x)a. Each result is a covers, force or compile judgment on an explicit bank of
+cases. Nothing from the collection is run; the constructions are rebuilt from the sources' text."""
+import itertools, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from obl_core import Bank, other, change, record, covers, force
+
+def bits(x,n): return [(x>>i)&1 for i in range(n)]
+def num(b): return sum(v<<i for i,v in enumerate(b))
+def matvec(M,v): return [sum(change([M[i][j]],[v[j]])[0] for j in range(len(v)))%2 for i in range(len(M))]
+def matmul(A,B): return [[sum(A[i][k]&B[k][j] for k in range(len(B)))%2 for j in range(len(B[0]))] for i in range(len(A))]
+def madd(A,B): return [[a^b for a,b in zip(r,s)] for r,s in zip(A,B)]
+def tr(A): return [list(r) for r in zip(*A)]
+def mkey(A): return tuple(tuple(r) for r in A)
+def compile_classes(N,view,T):
+    """compile: first-appearance partition refinement of range(N) from view under the transforms T."""
+    cls=view[:]
+    while True:
+        sig=[(cls[x],)+tuple(cls[t[x]] for t in T) for x in range(N)]
+        first={}; new=[first.setdefault(s,len(first)) for s in sig]
+        if len(set(new))==len(set(cls)): return new
+        cls=new
+
+print("== 1. order-rank: 512 register maps for 256 address actions (3-studies/exchange-and-witnesses/earlier/order-rank/space.md)")
+# d=4, k=2: W = R + R^mates, B pairs a_i with b_i. m = 2^(d-k) = 4 fibres, indexed by b. Compact register E = R + R* + Y,
+# dim 8 = m/2 + k = 4 cells. Y has basis e_b (b in F2^2), L e_b = b, J a symplectic form on Y with L J L^T = 0.
+k,m=2,4
+fib=[(0,0),(1,0),(0,1),(1,1)]
+L=[[fib[c][r] for c in range(m)] for r in range(k)]
+cands=[]
+for J in itertools.product([0,1],repeat=6):
+    Jm=[[0]*m for _ in range(m)]; it=iter(J)
+    for i in range(m):
+        for j in range(i+1,m): Jm[i][j]=Jm[j][i]=next(it)
+    det_ok=len({mkey([matvec(Jm,bits(v,m))]) for v in range(16)})==16
+    if det_ok and matmul(matmul(L,Jm),tr(L))==[[0]*k for _ in range(k)]: cands.append(Jm)
+J=cands[0]
+print("symplectic forms J on Y with L J L^T = 0:",len(cands),"| using the first")
+def q(row): return sum(J[p][r]&row[p]&row[r] for p in range(m) for r in range(p+1,m))%2   # quadratic refinement of J
+def chosen_C(F):               # strict upper part of F J F^T, diagonal q(F_i): the chosen lift of F
+    G=matmul(matmul(F,J),tr(F)); C=[[0]*k for _ in range(k)]
+    for i in range(k):
+        C[i][i]=q(F[i])
+        for j in range(i+1,k): C[i][j]=G[i][j]
+    return C
+def T_apply(F,C,v):            # T_{F,C}(a,t,y) = (a + F y + C t, t, y + J F^T t)
+    a,t,y=v[:k],v[k:2*k],v[2*k:]
+    a2=other(other(a,matvec(F,y)),matvec(C,t)); y2=other(y,matvec(J,matvec(tr(F),t)))
+    return a2+t+y2
+def compose(g,h):              # (F,C)(G,D) = (F+G, C+D+F J G^T)
+    (F,C),(G,D)=g,h; return (madd(F,G),madd(madd(C,D),matmul(matmul(F,J),tr(G))))
+Fs=[[list(r) for r in zip(*[bits(f,2) for f in col])] for col in itertools.product(range(4),repeat=m)]
+gens=[(F,chosen_C(F)) for F in Fs]
+seen={(mkey(F),mkey(C)):(F,C) for F,C in gens}; frontier=list(seen.values())
+while frontier:
+    nxt=[]
+    for g in frontier:
+        for h in gens:
+            for x in (compose(g,h),compose(h,g)):
+                key=(mkey(x[0]),mkey(x[1]))
+                if key not in seen: seen[key]=x; nxt.append(x)
+    frontier=nxt
+group=list(seen.values())
+labels=[x+[0]*k+[1 if fib.index(tuple(b))==c else 0 for c in range(m)] for x in [bits(i,2) for i in range(4)] for b in fib]
+def addr(v): return v[:k]+matvec(L,v[2*k:])           # pi on labels: (a, t + L y), here t = 0
+bank=Bank(group)
+action=[tuple(tuple(addr(T_apply(F,C,l))) for l in labels) for F,C in bank.cases]
+fullmap=[tuple(tuple(T_apply(F,C,bits(v,8))) for v in range(256)) for F,C in bank.cases]
+bound=all(C[i][i]==q(F[i]) for F,C in group for i in range(k)) and all(madd(C,tr(C))==matmul(matmul(F,J),tr(F)) for F,C in group)
+print("every product keeps C_ii = q(F_i) and C + C^T = F J F^T, a set of 256 x 2 = 512 pairs:",bound)
+print("closure of the chosen lifts:",len(group),"maps | distinct address actions:",len(set(action)),
+      "| all 256 functions W/R -> R reached:",len(set(action))==4**m)
+ok,info=covers(action,fullmap)
+print(("prove" if ok else "refute"),"covers(address action, full register map)",
+      "" if ok else f"  least collision {info}")
+fib_sizes={}
+for w in set(action): fib_sizes.setdefault(sum(1 for a in action if a==w),0); fib_sizes[sum(1 for a in action if a==w)]+=1
+print("fibre sizes over the 256 actions:",fib_sizes,"(2 lifts each: the Residual Register Theorem, 2^C(k,2) = 2 for k = 2)")
+hidden=[F_C[1][0][1] for F_C in bank.cases]
+print("force(address action, hidden shear bit C_12) is free on every fibre:",
+      all(force(action,w,hidden)[0]=="free" for w in set(action)))
+ok2,_=covers(record(action,hidden),fullmap)
+print(("prove" if ok2 else "refute"),"covers((address action, C_12), full register map): one added bit repairs it")
+# which single probe vector exposes the hidden bit? the central shear moves a by (t2, t1)
+reveal=[v for v in range(256) if covers(record(action,[tuple(T_apply(F,C,bits(v,8))) for F,C in bank.cases]),fullmap)[0]]
+print("probe vectors v whose reading T(v) repairs the record:",len(reveal),"of 256; all have t != 0:",
+      all(bits(v,8)[k:2*k]!=[0,0] for v in reveal),"| every v with t != 0 works:",
+      len(reveal)==sum(1 for v in range(256) if bits(v,8)[k:2*k]!=[0,0]))
+print("-- the residual group in general: cocycle span of the chosen lifts, 2^C(k,2) by k")
+def residual_bits(k,m):
+    # cocycle c(F,G) = C(F)+C(G)+C(F+G)+F J G^T for elementary F,G (one row, one column); its span is the residual group
+    import random
+    Jm=[[0]*m for _ in range(m)]
+    for i in range(0,m,2): Jm[i][i+1]=Jm[i+1][i]=1
+    def qq(row): return sum(Jm[p][r]&row[p]&row[r] for p in range(m) for r in range(p+1,m))%2
+    def CC(F):
+        G=matmul(matmul(F,Jm),tr(F)); C=[[0]*k for _ in range(k)]
+        for i in range(k):
+            C[i][i]=qq(F[i])
+            for j in range(i+1,k): C[i][j]=G[i][j]
+        return C
+    els=[]
+    for i in range(k):
+        for c in range(m):
+            F=[[0]*m for _ in range(k)]; F[i][c]=1; els.append(F)
+    span={mkey([[0]*k for _ in range(k)])}
+    for F in els:
+        for G in els:
+            c=madd(madd(madd(CC(F),CC(G)),CC(madd(F,G))),matmul(matmul(F,Jm),tr(G)))
+            span|={mkey(madd([list(r) for r in s],c)) for s in span}
+    return len(span)
+print([(k_,m_,residual_bits(k_,m_)) for k_,m_ in [(1,8),(2,4),(2,16),(3,8),(4,16)]],"(k, fibres, residual maps): 1, 2, 2, 8, 64")
+
+print("== 2. typing-01a290db: the 48 admissible maps and their common 16 classes (3-studies/exchange-and-witnesses/typing-01a290db/Report.md, sections 1 and 6; Verify.md)")
+# digits 0,1,2,3 = is, neither, is not, both; p = 1 XOR (d mod 2), s = floor(d/2); rails (p+s, s); digit 1 is zero
+def ps(d): return (1^(d%2), d//2)
+def rails(d): p,s_=ps(d); return [(p+s_)%2, s_]
+def from_rails(r): return next(d for d in range(4) if rails(d)==list(r))
+def to_vec(v): return sum((rails(d) for d in v),[])
+def to_dig(x): return tuple(from_rails(x[2*i:2*i+2]) for i in range(len(x)//2))
+def braid(v,i):            # adjacent crossing (x,y) -> (2x-y, x) mod 4
+    v=list(v); x,y=v[i],v[i+1]; v[i],v[i+1]=(2*x-y)%4,x; return tuple(v)
+def B6(x,y): return sum(x[2*i]&y[2*i+1] ^ x[2*i+1]&y[2*i] for i in range(3))%2
+T3=list(itertools.product(range(4),repeat=3)); V=[bits(i,6) for i in range(64)]
+def as_matrix(f):          # f on digit triples; check it is linear in rails and return its matrix
+    cols=[to_vec(f(to_dig(bits(1<<j,6)))) for j in range(6)]
+    M=[[cols[j][i] for j in range(6)] for i in range(6)]
+    lin=all(to_vec(f(to_dig(x)))==matvec(M,x) for x in V)
+    return M,lin
+s12,l12=as_matrix(lambda v:braid(v,0)); s23,l23=as_matrix(lambda v:braid(v,1))
+g=matmul(s23,s12); P=matmul(g,matmul(g,g))
+I6=[[int(i==j) for j in range(6)] for i in range(6)]
+N=madd(I6,P)
+pres=lambda M:all(B6(matvec(M,x),matvec(M,y))==B6(x,y) for x in V for y in V)
+print("both crossings are linear in the rails:",l12 and l23,"| P = g^3 is an involution, not I:",matmul(P,P)==I6 and P!=I6,
+      "| P preserves B:",pres(P),"| (the crossings themselves do not preserve this B:",not pres(s12) and not pres(s23),")")
+kerN=[x for x in V if matvec(N,x)==[0]*6]
+print("dim ker N:",len(kerN).bit_length()-1)
+# all self-adjoint maps with image in ker N: sums of the rank-one maps v -> B(a,v) a for a in ker N
+def rank1(a): return [[a[i]&B6(bits(1<<j,6),a) for j in range(6)] for i in range(6)]
+span={mkey([[0]*6 for _ in range(6)])}
+for a in kerN:
+    R1=rank1(a); span|={mkey(madd([list(r) for r in X],R1)) for X in span}
+span=[[list(r) for r in X] for X in span]
+print("self-adjoint maps with image in ker N:",len(span),"(source: 1,024)")
+adm=[X for X in span if matmul(X,X)==N and matmul(X,P)==X]
+print("admissible maps (X^2 = N = I + P and X P = X):",len(adm),"(source: 48) | each is self-adjoint for B:",
+      all(B6(matvec(X,x),y)==B6(x,matvec(X,y)) for X in adm for x in V for y in V),"| image = ker N:",all(len({tuple(matvec(X,x)) for x in V})==16 and all(matvec(N,matvec(X,x))==[0]*6 for x in V) for X in adm))
+def Pi(x): return other(other(x,matvec(matmul(g,g),x)),matvec(matmul(matmul(g,g),matmul(g,g)),x))
+Qv=[tuple(Pi(x)[:2]) for x in V]
+print("Pi(v) is a uniform triple on all 64 states:",all(Pi(x)[0:2]==Pi(x)[2:4]==Pi(x)[4:6] for x in V))
+lam=[((ps(to_dig(x)[0])[0]+ps(to_dig(x)[1])[0])%2,(ps(to_dig(x)[1])[0]+ps(to_dig(x)[2])[0])%2) for x in V]
+def perm(M): return [num(matvec(M,x)) for x in V]
+# inverses of the crossings, as permutations of the 64 states
+p12,p23=perm(s12),perm(s23); p12i=[p12.index(i) for i in range(64)]; p23i=[p23.index(i) for i in range(64)]
+qcls=[{q:i for i,q in enumerate(sorted(set(Qv)))}[q] for q in Qv]
+parts=set(); results=[]
+for X in adm:
+    T=[p12,p23,p12i,p23i,perm(X)]
+    cls=compile_classes(64,qcls,T)
+    rec_Ql=record(Qv,lam); rec_X=[tuple(matvec(X,x)) for x in V]
+    a,_=covers(rec_Ql,cls); b,_=covers(cls,rec_Ql); c,_=covers(rec_X,rec_Ql); d,_=covers(rec_Ql,rec_X)
+    parts.add(tuple(sorted(tuple(x for x in range(64) if cls[x]==c_) for c_ in set(cls))))
+    results.append((len(set(cls)),a and b,c and d))
+print("compile(states, view Q, transforms {s12, s23, their inverses, X}): class counts over the 48 maps:",sorted({r[0] for r in results}),
+      "| one common partition for all 48:",len(parts)==1)
+print("prove covers((Q, lambda), classes) and covers(classes, (Q, lambda)) for all 48:",all(r[1] for r in results),
+      "| prove covers(Xv, (Q, lambda)) and covers((Q, lambda), Xv) for all 48:",all(r[2] for r in results))
+one=[compile_classes(64,[{q:i for i,q in enumerate(sorted(set(record(Qv,[l[j] for l in lam]))))}[q] for q in record(Qv,[l[j] for l in lam])],[p12,p23,p12i,p23i]) for j in (0,1)]
+print("refute: (Q, one link) is stable under the braids, for each link: it has",[len(set(record(Qv,[l[j] for l in lam]))) for j in (0,1)],
+      "classes, and refinement under the braids alone splits them to",[len(set(c)) for c in one])
+
+print("== 3. odd-routing: the 32 and 64 witness counts and the quaternion history (3-studies/computation/odd-routing/README.md; definitions read from Proof.lean)")
+# labels 0,A,B,C = 0,1,2,3 with XOR. F is zero on idle input, the common name on a match, the third name on active disagreement.
+def F4(p,q): return 0 if p==0 or q==0 else (p if p==q else p^q)
+def route(y,x): return x if y==0 else F4(y,x)
+def Rr(x): return route(1,route(2,x))
+def chi(x,y): return int(x!=0 and y!=0 and x!=y)
+def total(w):                          # head is the latest letter
+    t=0
+    for a in reversed(w): t^=a
+    return t
+def h(g,w):
+    acc=0; t=0
+    for a in reversed(w): acc^=chi(t,g(a)); t^=a
+    return acc
+ID=lambda x:x
+def even(w): return (total(w),h(ID,w),h(Rr,w),h(lambda x:Rr(Rr(x)),w))
+def one(w): return (even(w),h(lambda x:route(1,x),w))
+def allSix(w): return (even(w),h(lambda x:route(1,x),w),h(lambda x:route(2,x),w),h(lambda x:route(3,x),w))
+def compact(w): return (total(w),h(ID,w),h(Rr,w))
+words=[list(w) for n in range(0,8) for w in itertools.product(range(4),repeat=n)]
+bank=Bank(words)
+E_,O_,A_,C_=[bank.read(f) for f in (even,one,allSix,compact)]
+ok,info=covers(E_,O_)
+print("words through length 7:",bank.N,"|",("prove" if ok else "refute"),"covers(even, one)",
+      "" if ok else f"least collision {words[info[0]]} vs {words[info[1]]}", "| even[1,1] = even[2,2]:",even([1,1])==even([2,2]),"and one differs:",one([1,1])!=one([2,2]))
+for name,rec,tgt in [("compact, even",C_,E_),("(compact, h_A), one",record(C_,bank.read(lambda w:h(lambda x:route(1,x),w))),O_),
+                     ("(compact, h_A, h_B), allSix",record(C_,bank.read(lambda w:h(lambda x:route(1,x),w)),bank.read(lambda w:h(lambda x:route(2,x),w))),A_)]:
+    ok,_=covers(rec,tgt); print(("prove" if ok else "refute"),f"covers({name})")
+print("distinct values on these words: even",len(set(E_)),"| one",len(set(O_)),"| allSix",len(set(A_)),"(so exact records need 4, 5 and 6 bits)")
+# the witness family, read as data from Proof.lean
+WIT={(0,0,0,0):[],(1,0,0,0):[3,2,1],(0,1,0,0):[3,3,2,2,1,1],(1,1,0,0):[2,3,1],(0,0,1,0):[3,3,1,1],(1,0,1,0):[2,3,2,2,1],
+     (0,1,1,0):[2,2],(1,1,1,0):[3,2,2,2,1],(0,0,0,1):[3,3,2,2],(1,0,0,1):[2,3,1,1,1],(0,1,0,1):[1,1],(1,1,0,1):[3,2,1,1,1],
+     (0,0,1,1):[2,2,1,1],(1,0,1,1):[3,3,2,3,1],(0,1,1,1):[3,3],(1,1,1,1):[3,3,3,2,1]}
+def witness(v,i,j,a,b): return [v]+WIT[(i,j,a,b)]
+reach=all(compact(witness(v,i,j,a,b))==(v,i,j) and h(lambda x:route(1,x),witness(v,i,j,a,b))==a and h(lambda x:route(2,x),witness(v,i,j,a,b))==b
+          for v in range(4) for i in (0,1) for j in (0,1) for a in (0,1) for b in (0,1))
+fam32=[witness(v,i,j,a,0) for v in range(4) for i in (0,1) for j in (0,1) for a in (0,1)]
+fam64=[witness(v,i,j,a,b) for v in range(4) for i in (0,1) for j in (0,1) for a in (0,1) for b in (0,1)]
+print("each witness reaches its (v,i,j) record and its two odd answers:",reach,
+      "| targets pairwise distinct: 32 under one:",len({one(w) for w in fam32})==32,"64 under allSix:",len({allSix(w) for w in fam64})==64)
+print("third parity = XOR of the first two on every word:",all(h(lambda x:route(3,x),w)==h(lambda x:route(1,x),w)^h(lambda x:route(2,x),w)
+      and h(lambda x:Rr(Rr(x)),w)==h(ID,w)^h(Rr,w) for w in words))
+# the history group: letters act on the 16 compact records; the group they generate, and its type
+recs=sorted(set(C_))
+def act(a,r):
+    t,h1,h2=r; return (t^a,h1^chi(t,a),h2^chi(t,Rr(a)))
+gens=[tuple(recs.index(act(a,r)) for r in recs) for a in (1,2,3)]
+welldef=all(compact([a]+w)==act(a,compact(w)) for w in words[:2000] for a in range(4))
+grp={tuple(range(16))}; fr=[tuple(range(16))]
+while fr:
+    nx=[]
+    for p_ in fr:
+        for g_ in gens:
+            c_=tuple(g_[p_[i]] for i in range(16))
+            if c_ not in grp: grp.add(c_); nx.append(c_)
+    fr=nx
+grp=sorted(grp)
+regular=all(len({p_[i] for p_ in grp})==16 for i in range(16)) and len(grp)==16
+def mul(p_,q_): return tuple(p_[q_[i]] for i in range(16))
+e=tuple(range(16)); order=lambda p_:next(n for n in range(1,17) if (lambda r:r)(__import__('functools').reduce(lambda acc,_:mul(acc,p_),range(n),e))==e)
+orders=sorted(order(p_) for p_ in grp)
+centre=[z for z in grp if all(mul(z,x)==mul(x,z) for x in grp)]
+squares={mul(x,x) for x in grp}
+# explicit Q8 x C2 as pairs (quaternion unit, bit); quaternion units as (sign, letter) with letters 1,i,j,k
+QM={('1','1'):(1,'1'),('1','i'):(1,'i'),('1','j'):(1,'j'),('1','k'):(1,'k'),('i','1'):(1,'i'),('i','i'):(-1,'1'),('i','j'):(1,'k'),('i','k'):(-1,'j'),
+    ('j','1'):(1,'j'),('j','i'):(-1,'k'),('j','j'):(-1,'1'),('j','k'):(1,'i'),('k','1'):(1,'k'),('k','i'):(1,'j'),('k','j'):(-1,'i'),('k','k'):(-1,'1')}
+QC=[(s_,l_,b_) for s_ in (1,-1) for l_ in '1ijk' for b_ in (0,1)]
+def qmul(x,y): s_,l_=QM[(x[1],y[1])]; return (x[0]*y[0]*s_,l_,x[2]^y[2])
+iso=False
+for ims in itertools.product(grp,repeat=3):          # images of i, j and the central bit
+    imap={(1,'1',0):e}; fr=[(1,'1',0)]
+    gq=[((1,'i',0),ims[0]),((1,'j',0),ims[1]),((1,'1',1),ims[2])]
+    good=True
+    while fr and good:
+        nx=[]
+        for x in fr:
+            for gx,gi in gq:
+                y=qmul(x,gx); im=mul(imap[x],gi)
+                if y in imap:
+                    if imap[y]!=im: good=False; break
+                else: imap[y]=im; nx.append(y)
+            if not good: break
+        fr=nx
+    if good and len(imap)==16 and len(set(imap.values()))==16 and all(imap[qmul(x,y)]==mul(imap[x],imap[y]) for x in QC for y in QC):
+        iso=True; break
+print("record update is a function of (record, letter):",welldef,"| the letters generate",len(grp),"permutations of the 16 records, acting regularly:",regular)
+print("element orders:",{o:orders.count(o) for o in sorted(set(orders))},"| centre size:",len(centre),"| distinct squares:",len(squares),
+      "| an explicit isomorphism with Q8 x C2 found:",iso)

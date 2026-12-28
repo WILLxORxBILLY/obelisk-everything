@@ -1,0 +1,30 @@
+== 1. order-rank: 512 register maps for 256 address actions (3-studies/exchange-and-witnesses/earlier/order-rank/space.md)
+symplectic forms J on Y with L J L^T = 0: 12 | using the first
+every product keeps C_ii = q(F_i) and C + C^T = F J F^T, a set of 256 x 2 = 512 pairs: True
+closure of the chosen lifts: 512 maps | distinct address actions: 256 | all 256 functions W/R -> R reached: True
+refute covers(address action, full register map)   least collision (9, 256)
+fibre sizes over the 256 actions: {2: 256} (2 lifts each: the Residual Register Theorem, 2^C(k,2) = 2 for k = 2)
+force(address action, hidden shear bit C_12) is free on every fibre: True
+prove covers((address action, C_12), full register map): one added bit repairs it
+probe vectors v whose reading T(v) repairs the record: 192 of 256; all have t != 0: True | every v with t != 0 works: True
+-- the residual group in general: cocycle span of the chosen lifts, 2^C(k,2) by k
+[(1, 8, 1), (2, 4, 2), (2, 16, 2), (3, 8, 8), (4, 16, 64)] (k, fibres, residual maps): 1, 2, 2, 8, 64
+== 2. typing-01a290db: the 48 admissible maps and their common 16 classes (3-studies/exchange-and-witnesses/typing-01a290db/Report.md, sections 1 and 6; Verify.md)
+both crossings are linear in the rails: True | P = g^3 is an involution, not I: True | P preserves B: True | (the crossings themselves do not preserve this B: True )
+dim ker N: 4
+self-adjoint maps with image in ker N: 1024 (source: 1,024)
+admissible maps (X^2 = N = I + P and X P = X): 48 (source: 48) | each is self-adjoint for B: True | image = ker N: True
+Pi(v) is a uniform triple on all 64 states: True
+compile(states, view Q, transforms {s12, s23, their inverses, X}): class counts over the 48 maps: [16] | one common partition for all 48: True
+prove covers((Q, lambda), classes) and covers(classes, (Q, lambda)) for all 48: True | prove covers(Xv, (Q, lambda)) and covers((Q, lambda), Xv) for all 48: True
+refute: (Q, one link) is stable under the braids, for each link: it has [8, 8] classes, and refinement under the braids alone splits them to [16, 16]
+== 3. odd-routing: the 32 and 64 witness counts and the quaternion history (3-studies/computation/odd-routing/README.md; definitions read from Proof.lean)
+words through length 7: 21845 | refute covers(even, one) least collision [1, 1] vs [2, 2] | even[1,1] = even[2,2]: True and one differs: True
+prove covers(compact, even)
+prove covers((compact, h_A), one)
+prove covers((compact, h_A, h_B), allSix)
+distinct values on these words: even 16 | one 32 | allSix 64 (so exact records need 4, 5 and 6 bits)
+each witness reaches its (v,i,j) record and its two odd answers: True | targets pairwise distinct: 32 under one: True 64 under allSix: True
+third parity = XOR of the first two on every word: True
+record update is a function of (record, letter): True | the letters generate 16 permutations of the 16 records, acting regularly: True
+element orders: {1: 1, 2: 3, 4: 12} | centre size: 4 | distinct squares: 2 | an explicit isomorphism with Q8 x C2 found: True
