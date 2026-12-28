@@ -1,5 +1,7 @@
 # How much memory must survive the last question?
 
+**[From pairs to families](Families.md)** · [35 first questions](Quartet.obl) · [Direct check](Families.py). Four candidates on three wires are the first obstruction to joint identification despite pairwise success. Every solvable family has a strategy of depth at most the wire count.
+
 A signed state can have a different set of possible futures from another and still share a path with it under every adaptive strategy. The [pair criterion and precursor costs](Recovery.md) separate three tasks. For a known update with 2ⁿ+1 possible sources, a fixed list needs 2^(n−1) pre-move status probes. Adaptive access to the same table needs n. Actual replies on one changing source cannot guarantee recovery. [Lean proof of the pair criterion](Agreement.lean) · [Recurrence lemmas](Capacity.lean) · [Replay](REPLAY.md).
 
 **[Signed questions](Signed.md)** · [Direct enumeration](signed.py) · [Results](signed.log) · [Five-way collision](Fibre.obl)

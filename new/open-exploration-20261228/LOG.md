@@ -22,7 +22,7 @@ Next test the signed law at the pinned language head. A free reply and a forced 
 
 The seven successful tests suggested a guess that enough questions always identify the predecessor. [Recovery.md](Recovery.md) pinpoints when that fails. In `Futures.tell_apart` the conclusion is an r for which the two allowed predicates differ. That is weaker than disjointness. [Agreement.lean](Agreement.lean) proves the precise obstruction for adaptive experiments, including in the presence of state changes. No need for probabilities or a physical reading of the projector identity. [Replay commands and scope](REPLAY.md).
 
-The original adaptive lower-bound idea of following the destination itself fails when c is queried. Keeping the larger surviving set of pairs works. A remaining question is which families of more than two pairwise orthogonal states can be distinguished by one strategy of these questions. Pairwise tests may need incompatible first moves.
+The original adaptive lower-bound idea of following the destination itself fails when c is queried. Keeping the larger surviving set of pairs works. At that checkpoint the next question was which families of more than two pairwise orthogonal states can be distinguished by one strategy of these questions. Pairwise tests may need incompatible first moves.
 
 ## Branch evidence
 
@@ -32,3 +32,9 @@ The original adaptive lower-bound idea of following the destination itself fails
 * modest-ramanujan's SEQUENTIAL-TRACES separates repetition from a forced selection. Its later NOTHING-SUPPLIED explicitly introduces reading N. Framework CHAIN steps 83, corrected 85 and 87 distinguish added items, repeat bookkeeping and parity from ordered history. Later 112 asks about carrying turns from both sides. None supplies a scheduler here.
 * Algorithm Chain.lean bounded_futures_words uses a finite covering list and agreement through length minus one to obtain all-word agreement. The truncation construction keeps pricing the hardware after that partition stabilizes. The language lane supplies the exact signed law. The later Law.lean derives it from a specified table update. The pinned Futures file remains the dependency for the new proof.
 * Shared-boundary OBELISK-RESEARCH and preservation/Principles.lean distinguish pooled histories and what one final record tells. Report parity moved beyond the prompt's d70cc5a to the six-state study, including Different.md on independent preparations. Geometry native/README distinguishes all-word acceptance from bounded separation on a real carrier, and intrinsic/README distinguishes observations from their weights. A finite signed carrier with adversarially possible replies poses a separate question.
+
+## 4 · From pairs to families
+
+[Families.md](Families.md) resolves the existence question by a bounded decision procedure, and the minimal counterexample by a witness argument. The key reduction was to remove a free question that breaks a commonly forced charge by explicitly transporting the whole family. This is stronger than simply discarding any question free on every candidate, which the proof does not justify. All results here are written proofs with a finite Shifts check. Compare the supplied charge turn F18 with the auxiliary transvection by a nonsingular sum used in the transport. The latter is an algebraic change of coordinates, with no enactment assumed.
+
+Open structural question. On more than three wires, when all opposite witnesses conflict, can extra, differently prepared degrees of freedom make an otherwise obstructed quartet distinguishable? The dimension argument alone only makes the six witnesses independent. The n-step procedure decides any fixed instance. The three-wire necessity proof uses spanning.

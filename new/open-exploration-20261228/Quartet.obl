@@ -1,0 +1,25 @@
+# Rows are the 35 nonzero singular charges in ascending (z << 3) | x order.
+# Each lost column reports a previously distinguishable pair with a
+# common reply that leaves compatible signs. Source order 01+,1+0,+01,---.
+model Quartet { case 35 }
+read chargeid = [1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16, 17, 20, 21, 24, 27, 28, 31, 32, 33, 34, 35, 40, 42, 45, 47, 48, 49, 54, 55, 56, 59, 61, 62]
+read zeroes = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read lost01 = [1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 0]
+read lost02 = [0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1]
+read lost03 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read lost12 = [0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read lost13 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read lost23 = [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+prove covers([lost01, lost02, lost03, lost12, lost13, lost23],chargeid)
+refute covers([lost02, lost03, lost12, lost13, lost23],chargeid)
+refute covers([lost01, lost03, lost12, lost13, lost23],chargeid)
+refute covers([lost01, lost02, lost12, lost13, lost23],chargeid)
+refute covers([lost01, lost02, lost03, lost13, lost23],chargeid)
+refute covers([lost01, lost02, lost03, lost12, lost23],chargeid)
+refute covers([lost01, lost02, lost03, lost12, lost13],chargeid)
+read union0 = other(other(lost01,lost02),change(lost01,lost02))
+read union1 = other(other(union0,lost03),change(union0,lost03))
+read union2 = other(other(union1,lost12),change(union1,lost12))
+read union3 = other(other(union2,lost13),change(union2,lost13))
+read union4 = other(other(union3,lost23),change(union3,lost23))
+prove force(zeroes,0,union4,1)
