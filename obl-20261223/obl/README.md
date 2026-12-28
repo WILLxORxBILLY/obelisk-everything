@@ -545,7 +545,9 @@ Steps 15 and 18 had claims checked only by number (`geometry_checks.py`). Now th
 - **What a record tells is the spread of its leans** (`told_is_spread`), for a record of any size: V · N is the sum of each value's weight times the square of how far its lean is from the whole lean. So d² ≤ r² ≤ 1. The cone r = 1 − h holds exactly when the answer is forced at every value. The cylinder r = 1 holds exactly when every value leans as the whole: the record tells nothing (`record_region`).
 - **A state and its copy, in .obl** (`54-Copy`, 4 claims). One draw is never other to itself (F2). A forced state is never other to its copy. A state that is not forced can be, and the first answer does not settle it. The amount is step 16's entropy, 2 m n.
 
-Still checked by number only: step 9's defect and quarter turn through a record (1,500 random records), and step 16's count of arrangements.
+- **Step 9 through a record, for any record** (`../checks/RecordTurn.lean`, 6 theorems). Keeping only the record, P, averages over the cases with the same record value; T is the signed answer. Keeping the record is symmetric, and keeping it twice is keeping it once (`P_symm`, `P_idem`). The defect of asking twice through the record, P − (PTP)², is Lᵀ L with L = (1 − P) T P (`defect_is_LL`). It is zero exactly when every record value forces the answer (`defect_zero_iff_forced`). With J = 2P − 1, the signed return done twice, (JT)², is −1 on what the record keeps exactly when every record value leaves the answer balanced (`quarter_iff_balanced`). Then it is −1 on its image by T too (`quarter_on_image`). Before, checked on 1,500 random records.
+
+Still checked by number only: step 16's count of arrangements.
 
 ## What could not be written in .obl
 
