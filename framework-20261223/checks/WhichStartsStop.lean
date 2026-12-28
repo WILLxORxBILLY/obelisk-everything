@@ -7,6 +7,9 @@ numbers for (u, v): how many things mean u, v and u + v. It may refuse for a whi
 
 `stops_iff`: some law acts, stops, and always stops at the same things whatever went first, exactly when all three meanings are there at the
 start and one of them is strictly the most common. That is when the counts alone point out one meaning.
+`withholds_iff`: some law acts, never shuts out by order anything that some run makes, and still withholds a comparison for ever, exactly
+when the three counts at the start are not all equal. This is for starts with at least two meanings, other than one thing each of two
+meanings and none of the third. That one is `NeverStops.lean`: there nothing is withheld.
 
 The idea (`keeps_order`): when two meanings are tied, the law can not tell them apart. So a run can always be steered so that the one that
 began behind never gets ahead. If all runs end the same, the end keeps the order of the start. But the last act used up its kind of pair, so
@@ -471,6 +474,358 @@ theorem acts_then_never_stops (N : NoneShutOut s f) (no : ¬ ((∀ j, 1 ≤ s j)
   refine no (start_points (f := f) (E := R) ⟨?_, r, st, all, ?_⟩)
   · intro e; exact ne (Finset.Subset.antisymm (e ▸ all R0 r0) (S_sub r0))
   · intro T t st'; exact Finset.Subset.antisymm (all T t) fun c hc => holds_all N t st' ⟨R, r, hc⟩
+
+/-! ## Withholding without stopping -/
+theorem reach_later {R T : Finset Item} (r : Reach s f R) (h : Later f R T) : Reach s f T := by
+  induction h with
+  | refl => exact r
+  | act _ a hp ih => exact Reach.act ih a hp
+theorem sub_later {R T : Finset Item} (h : Later f R T) : R ⊆ T := by
+  induction h with
+  | refl => exact Finset.Subset.refl _
+  | act _ _ _ ih => exact ih.trans (Finset.subset_insert _ _)
+theorem later_trans {R T U : Finset Item} (h : Later f R T) (k : Later f T U) : Later f R U := by
+  induction k with
+  | refl => exact h
+  | act _ a hp ih => exact Later.act ih a hp
+def Acts (s : Fin 3 → ℕ) (f : ℕ → ℕ → ℕ → Prop) : Prop := ∃ R, Reach s f R ∧ R ≠ S s
+/-- u and v are made in some run and are other, and [u, v] is made in no run -/
+def Withholds (s : Fin 3 → ℕ) (f : ℕ → ℕ → ℕ → Prop) : Prop :=
+  ∃ u v, Makeable s f u ∧ Makeable s f v ∧ mean u ≠ mean v ∧ ¬ Makeable s f (made u v)
+theorem no_made (u v : Item) : made u v ∉ S s := by intro h; obtain ⟨_, _, _, e⟩ := mem_S.1 h; cases e
+theorem act_at_start {m n : Fin 3} (hm : 1 ≤ s m) (hn : 1 ≤ s n) (a : Allows f (S s) m n) : Makeable s f (made (start m 0) (start n 0)) :=
+  ⟨_, Reach.act (p := (start m 0, start n 0)) Reach.start a (mem_und.2 ⟨⟨⟨mem_S.2 ⟨m, 0, hm, rfl⟩, rfl⟩, mem_S.2 ⟨n, 0, hn, rfl⟩, rfl⟩, no_made _ _⟩), Finset.mem_insert_self _ _⟩
+theorem acts_of {u v : Item} (h : Makeable s f (made u v)) : Acts s f := by
+  obtain ⟨R, r, hc⟩ := h; exact ⟨R, r, fun e => no_made u v (e ▸ hc)⟩
+theorem start_makeable {m : Fin 3} (hm : 1 ≤ s m) : Makeable s f (start m 0) := ⟨_, Reach.start, mem_S.2 ⟨m, 0, hm, rfl⟩⟩
+/-- a kind that is never allowed first is never made -/
+theorem refused {k : Fin 3} (no : ∀ R, Reach s f R → ∀ n, ¬ Allows f R k n) {u v : Item} (hu : mean u = k) : ¬ Makeable s f (made u v) := by
+  rintro ⟨R, r, h⟩
+  induction r with
+  | start => exact no_made u v h
+  | @act R m n p r a hp ih =>
+    rcases Finset.mem_insert.1 h with h | h
+    · injection h with h1 _
+      have q := mem_und.1 hp
+      rw [← q.1.1.2, ← h1, hu] at a; exact no R r n a
+    · exact ih h
+/-- to meet the demand, it is enough that a makeable pair can always be allowed again -/
+theorem demand_of (again : ∀ R, Reach s f R → ∀ u v, u ∈ R → v ∈ R → Makeable s f (made u v) → ∃ T, Later f R T ∧ Allows f T (mean u) (mean v)) :
+    NoneShutOut s f := by
+  have key : ∀ c, Makeable s f c → ∀ R, Reach s f R → ∃ T, Later f R T ∧ c ∈ T := by
+    intro c; induction c with
+    | start m i =>
+      rintro ⟨Q, q, h⟩ R r
+      exact ⟨R, Later.refl, ((closed_of_reach r).1 m i).2 (((closed_of_reach q).1 m i).1 h)⟩
+    | made u v ihu ihv =>
+      rintro ⟨Q, q, h⟩ R r
+      obtain ⟨c1, c2, _⟩ := (closed_of_reach q).2 u v h
+      obtain ⟨T1, l1, h1⟩ := ihu ⟨Q, q, c1⟩ R r
+      obtain ⟨T2, l2, h2⟩ := ihv ⟨Q, q, c2⟩ T1 (reach_later r l1)
+      obtain ⟨T, l3, a⟩ := again T2 (reach_later (reach_later r l1) l2) u v (sub_later l2 h1) h2 ⟨Q, q, h⟩
+      have l := later_trans (later_trans l1 l2) l3
+      by_cases no : made u v ∈ T
+      · exact ⟨T, l, no⟩
+      · exact ⟨_, Later.act (p := (u, v)) l a (mem_und.2 ⟨⟨⟨sub_later l3 (sub_later l2 h1), rfl⟩, sub_later l3 h2, rfl⟩, no⟩), Finset.mem_insert_self _ _⟩
+  exact fun R r c h => key c h R r
+theorem ins {R : Finset Item} {m n k : Fin 3} {p : Item × Item} (hp : p ∈ und R m n) (e : -(m + n) = k) :
+    cnt (insert (made p.1 p.2) R) k = cnt R k + 1 ∧ ∀ i, i ≠ k → cnt (insert (made p.1 p.2) R) i = cnt R i := by
+  subst e; exact ⟨by rw [cnt_insert hp, if_pos rfl], fun i h => by rw [cnt_insert hp, if_neg h, add_zero]⟩
+theorem kinds : ∀ a b c m n : Fin 3, a ≠ b → c = -(a + b) → m ≠ n → (m = a ∧ n = b ∧ -(m + n) = c) ∨ (m = b ∧ n = a ∧ -(m + n) = c) ∨
+    (m = a ∧ n = c ∧ -(m + n) = b) ∨ (m = b ∧ n = c ∧ -(m + n) = a) ∨ (m = c ∧ n = a ∧ -(m + n) = b) ∨ (m = c ∧ n = b ∧ -(m + n) = a) := by decide
+
+/-- first law: never begin with the strictly most common, and keep it the most common -/
+def topLast : ℕ → ℕ → ℕ → Prop := fun p q r => (p < r ∧ q < r) ∨ (p < q ∧ r + 1 < q)
+theorem stays_top {a b c : Fin 3} (ab : a ≠ b) (hc : c = -(a + b)) (ac : s a < s c) (bc : s b < s c) {R : Finset Item} (r : Reach s topLast R) :
+    cnt R a < cnt R c ∧ cnt R b < cnt R c := by
+  obtain ⟨ca, cb, _⟩ := apart c a b ab hc
+  induction r with
+  | start => rw [cnt_S, cnt_S, cnt_S]; exact ⟨ac, bc⟩
+  | @act R m n p _ al hp ih =>
+    have h := al.2; unfold topLast at h
+    rcases kinds a b c m n ab hc al.1 with ⟨e1, e2, e⟩ | ⟨e1, e2, e⟩ | ⟨e1, e2, e⟩ | ⟨e1, e2, e⟩ | ⟨e1, e2, e⟩ | ⟨e1, e2, e⟩ <;> rw [e, e1, e2] at h <;> obtain ⟨i1, i2⟩ := ins hp e
+    · rw [i1, i2 a ca.symm, i2 b cb.symm]; omega
+    · rw [i1, i2 a ca.symm, i2 b cb.symm]; omega
+    · rw [i1, i2 a ab, i2 c cb]; omega
+    · rw [i1, i2 b ab.symm, i2 c ca]; omega
+    · omega
+    · omega
+theorem raise_top {a b c : Fin 3} (ab : a ≠ b) (hc : c = -(a + b)) (ac : s a < s c) (bc : s b < s c) (c2 : 2 ≤ s c) :
+    ∀ (k : ℕ) (R : Finset Item), Reach s topLast R → 1 ≤ cnt R a → cnt R b + 2 - cnt R c = k → ∃ T, Later topLast R T ∧ cnt T b + 1 < cnt T c := by
+  obtain ⟨ca, cb, hc', _⟩ := apart c a b ab hc
+  intro k; induction k with
+  | zero => intro R _ _ h; exact ⟨R, Later.refl, by omega⟩
+  | succ k ih =>
+    intro R r one h
+    have t := stays_top ab hc ac bc r
+    have step : ∀ {m n : Fin 3} {p : Item × Item}, Allows topLast R m n → p ∈ und R m n → -(m + n) = c → ∃ T, Later topLast R T ∧ cnt T b + 1 < cnt T c := by
+      intro m n p al hp e
+      obtain ⟨i1, i2⟩ := ins hp e
+      obtain ⟨T, l, h'⟩ := ih _ (Reach.act r al hp) (by rw [i2 a ca.symm]; exact one) (by rw [i1, i2 b cb.symm]; omega)
+      exact ⟨T, later_trans (Later.act Later.refl al hp) l, h'⟩
+    by_cases h1 : (und R a b).Nonempty
+    · obtain ⟨p, hp⟩ := h1
+      exact step ⟨ab, by rw [← hc]; exact Or.inl t⟩ hp hc.symm
+    by_cases h2 : (und R b a).Nonempty
+    · obtain ⟨p, hp⟩ := h2
+      exact step ⟨ab.symm, by rw [← hc']; exact Or.inl ⟨t.2, t.1⟩⟩ hp hc'.symm
+    exfalso
+    rw [Finset.not_nonempty_iff_eq_empty] at h1 h2
+    have u1 := und_add_don R a b; have u2 := und_add_don R b a; rw [h1, Finset.card_empty] at u1; rw [h2, Finset.card_empty, Nat.mul_comm] at u2
+    have sp := cnt_split (closed_of_reach r) a b ab; rw [← hc] at sp
+    have := Nat.le_mul_of_pos_left (cnt R b) one
+    omega
+theorem top_demand {a b c : Fin 3} (ab : a ≠ b) (hc : c = -(a + b)) (ac : s a < s c) (bc : s b < s c) (c2 : 2 ≤ s c) : NoneShutOut s topLast := by
+  obtain ⟨ca, cb, hc', hb, ha, _⟩ := apart c a b ab hc
+  have g : ∀ a b c : Fin 3, a ≠ b → c = -(a + b) → -(a + c) = b ∧ -(b + c) = a ∧ -(c + a) = b ∧ -(c + b) = a := by decide
+  obtain ⟨g1, g2, g3, g4⟩ := g a b c ab hc
+  have t := fun {R} (r : Reach s topLast R) => stays_top ab hc ac bc r
+  refine demand_of fun R r u v hu hv mk => ?_
+  have o : mean u ≠ mean v := by obtain ⟨Q, q, h⟩ := mk; exact ((closed_of_reach q).2 u v h).2.2
+  have there : ∀ {i : Item}, i ∈ R → 1 ≤ cnt R (mean i) := fun h => Finset.card_pos.2 ⟨_, Finset.mem_filter.2 ⟨h, rfl⟩⟩
+  have pu := there hu
+  have no : mean u ≠ c := fun e => refused (k := c) (fun R r n al => by
+    have h := al.2; have t := t r; unfold topLast at h
+    rcases three c a b n ab hc with rfl | rfl | rfl
+    · exact al.1 rfl
+    · rw [g3] at h; omega
+    · rw [g4] at h; omega) e mk
+  rcases kinds a b c _ _ ab hc o with ⟨e1, e2, e⟩ | ⟨e1, e2, e⟩ | ⟨e1, e2, e⟩ | ⟨e1, e2, e⟩ | ⟨e1, e2, e⟩ | ⟨e1, e2, e⟩
+  · exact ⟨R, Later.refl, o, by rw [e, e1, e2]; exact Or.inl (t r)⟩
+  · exact ⟨R, Later.refl, o, by rw [e, e1, e2]; exact Or.inl ⟨(t r).2, (t r).1⟩⟩
+  · rw [e1] at pu
+    obtain ⟨T, l, h⟩ := raise_top ab hc ac bc c2 _ R r pu rfl
+    exact ⟨T, l, o, by rw [e, e1, e2]; exact Or.inr ⟨(t (reach_later r l)).1, h⟩⟩
+  · rw [e1] at pu
+    obtain ⟨T, l, h⟩ := raise_top ab.symm hc' bc ac c2 _ R r pu rfl
+    exact ⟨T, l, o, by rw [e, e1, e2]; exact Or.inr ⟨(t (reach_later r l)).2, h⟩⟩
+  · exact absurd e1 no
+  · exact absurd e1 no
+/-- with one meaning strictly the most common, a law can withhold for ever and never stop -/
+theorem top_withholds {a b c : Fin 3} (ab : a ≠ b) (hc : c = -(a + b)) (ac : s a < s c) (bc : s b < s c) (a1 : 1 ≤ s a) :
+    Acts s topLast ∧ NoneShutOut s topLast ∧ Withholds s topLast := by
+  obtain ⟨ca, cb, _⟩ := apart c a b ab hc
+  have g : ∀ a b c : Fin 3, a ≠ b → c = -(a + b) → -(a + c) = b ∧ -(c + a) = b ∧ -(c + b) = a := by decide
+  obtain ⟨g1, g3, g4⟩ := g a b c ab hc
+  refine ⟨?_, top_demand ab hc ac bc (by omega), start c 0, start a 0, start_makeable (by omega), start_makeable a1, ca, refused (k := c) (fun R r n al => ?_) rfl⟩
+  · by_cases h : s b + 1 < s c
+    · exact acts_of (act_at_start a1 (show 1 ≤ s c by omega) ⟨ca.symm, by rw [cnt_S, cnt_S, cnt_S, g1]; exact Or.inr ⟨ac, h⟩⟩)
+    · exact acts_of (act_at_start a1 (show 1 ≤ s b by omega) ⟨ab, by rw [cnt_S, cnt_S, cnt_S, ← hc]; exact Or.inl ⟨ac, bc⟩⟩)
+  · have h := al.2; have t := stays_top ab hc ac bc r; unfold topLast at h
+    rcases three c a b n ab hc with rfl | rfl | rfl
+    · exact al.1 rfl
+    · rw [g3] at h; omega
+    · rw [g4] at h; omega
+
+/-- second law: never begin with the strictly rarest, and keep it the rarest -/
+def rareLast : ℕ → ℕ → ℕ → Prop := fun p q r => (q < p ∧ q < r) ∨ (r + 1 < p ∧ r + 1 < q)
+theorem stays_rare {a b c : Fin 3} (ab : a ≠ b) (hc : c = -(a + b)) (ac : s c < s a) (bc : s c < s b) {R : Finset Item} (r : Reach s rareLast R) :
+    cnt R c < cnt R a ∧ cnt R c < cnt R b := by
+  obtain ⟨ca, cb, _⟩ := apart c a b ab hc
+  induction r with
+  | start => rw [cnt_S, cnt_S, cnt_S]; exact ⟨ac, bc⟩
+  | @act R m n p _ al hp ih =>
+    have h := al.2; unfold rareLast at h
+    rcases kinds a b c m n ab hc al.1 with ⟨e1, e2, e⟩ | ⟨e1, e2, e⟩ | ⟨e1, e2, e⟩ | ⟨e1, e2, e⟩ | ⟨e1, e2, e⟩ | ⟨e1, e2, e⟩ <;> rw [e, e1, e2] at h <;> obtain ⟨i1, i2⟩ := ins hp e
+    · rw [i1, i2 a ca.symm, i2 b cb.symm]; omega
+    · rw [i1, i2 a ca.symm, i2 b cb.symm]; omega
+    · rw [i1, i2 a ab, i2 c cb]; omega
+    · rw [i1, i2 b ab.symm, i2 c ca]; omega
+    · omega
+    · omega
+theorem raise_rare {a b c : Fin 3} (ab : a ≠ b) (hc : c = -(a + b)) (ac : s c < s a) (bc : s c < s b) (a2 : 2 ≤ s a) {R : Finset Item}
+    (r : Reach s rareLast R) : ∃ T, Later rareLast R T ∧ cnt T c + 1 < cnt T a ∧ cnt T c = cnt R c ∧ cnt R b ≤ cnt T b := by
+  obtain ⟨ca, cb, _⟩ := apart c a b ab hc
+  have g : ∀ a b c : Fin 3, a ≠ b → c = -(a + b) → -(b + c) = a := by decide
+  have e := g a b c ab hc
+  have t := stays_rare ab hc ac bc r
+  by_cases h : cnt R c + 1 < cnt R a
+  · exact ⟨R, Later.refl, h, rfl, le_rfl⟩
+  · have := s_le r a
+    have al : Allows rareLast R b c := ⟨cb.symm, by rw [e]; exact Or.inl ⟨t.2, t.1⟩⟩
+    have u := und_add_don R b c
+    have sp := cnt_split (closed_of_reach r) b c cb.symm; rw [e] at sp
+    have := Nat.le_mul_of_pos_left (cnt R c) (show 0 < cnt R b by omega)
+    obtain ⟨p, hp⟩ := Finset.card_pos.1 (show 0 < (und R b c).card by omega)
+    obtain ⟨i1, i2⟩ := ins hp e
+    exact ⟨_, Later.act Later.refl al hp, by rw [i1, i2 c ca]; omega, i2 c ca, by rw [i2 b ab.symm]⟩
+theorem rare_demand {a b c : Fin 3} (ab : a ≠ b) (hc : c = -(a + b)) (ac : s c < s a) (bc : s c < s b) (a2 : 2 ≤ s a) (b2 : 2 ≤ s b) : NoneShutOut s rareLast := by
+  obtain ⟨ca, cb, hc', _⟩ := apart c a b ab hc
+  have g : ∀ a b c : Fin 3, a ≠ b → c = -(a + b) → -(c + a) = b ∧ -(c + b) = a := by decide
+  obtain ⟨g3, g4⟩ := g a b c ab hc
+  have t := fun {R} (r : Reach s rareLast R) => stays_rare ab hc ac bc r
+  refine demand_of fun R r u v hu hv mk => ?_
+  have o : mean u ≠ mean v := by obtain ⟨Q, q, h⟩ := mk; exact ((closed_of_reach q).2 u v h).2.2
+  have no : mean u ≠ c := fun e => refused (k := c) (fun R r n al => by
+    have h := al.2; have t := t r; unfold rareLast at h
+    rcases three c a b n ab hc with rfl | rfl | rfl
+    · exact al.1 rfl
+    · rw [g3] at h; omega
+    · rw [g4] at h; omega) e mk
+  have both : ∃ T, Later rareLast R T ∧ cnt T c + 1 < cnt T a ∧ cnt T c + 1 < cnt T b := by
+    obtain ⟨T, l, h1, h2, h3⟩ := raise_rare ab hc ac bc a2 r
+    obtain ⟨T', l', k1, k2, k3⟩ := raise_rare ab.symm hc' bc ac b2 (reach_later r l)
+    exact ⟨T', later_trans l l', by omega, k1⟩
+  rcases kinds a b c _ _ ab hc o with ⟨e1, e2, e⟩ | ⟨e1, e2, e⟩ | ⟨e1, e2, e⟩ | ⟨e1, e2, e⟩ | ⟨e1, e2, e⟩ | ⟨e1, e2, e⟩
+  · obtain ⟨T, l, h⟩ := both; exact ⟨T, l, o, by rw [e, e1, e2]; exact Or.inr h⟩
+  · obtain ⟨T, l, h⟩ := both; exact ⟨T, l, o, by rw [e, e1, e2]; exact Or.inr ⟨h.2, h.1⟩⟩
+  · exact ⟨R, Later.refl, o, by rw [e, e1, e2]; exact Or.inl (t r)⟩
+  · exact ⟨R, Later.refl, o, by rw [e, e1, e2]; exact Or.inl ⟨(t r).2, (t r).1⟩⟩
+  · exact absurd e1 no
+  · exact absurd e1 no
+/-- with one meaning strictly the rarest, and two or more of each other, a law can withhold for ever and never stop -/
+theorem rare_withholds {a b c : Fin 3} (ab : a ≠ b) (hc : c = -(a + b)) (ac : s c < s a) (bc : s c < s b) (a2 : 2 ≤ s a) (b2 : 2 ≤ s b) :
+    Acts s rareLast ∧ NoneShutOut s rareLast ∧ Withholds s rareLast := by
+  obtain ⟨ca, cb, _⟩ := apart c a b ab hc
+  have g : ∀ a b c : Fin 3, a ≠ b → c = -(a + b) → -(a + c) = b ∧ -(c + a) = b ∧ -(c + b) = a := by decide
+  obtain ⟨g1, g3, g4⟩ := g a b c ab hc
+  have no : ∀ R, Reach s rareLast R → ∀ n, ¬ Allows rareLast R c n := by
+    intro R r n al
+    have h := al.2; have t := stays_rare ab hc ac bc r; unfold rareLast at h
+    rcases three c a b n ab hc with rfl | rfl | rfl
+    · exact al.1 rfl
+    · rw [g3] at h; omega
+    · rw [g4] at h; omega
+  have d := rare_demand ab hc ac bc a2 b2
+  by_cases z : 1 ≤ s c
+  · exact ⟨acts_of (act_at_start (show 1 ≤ s a by omega) z ⟨ca.symm, by rw [cnt_S, cnt_S, cnt_S, g1]; exact Or.inl ⟨ac, bc⟩⟩), d,
+      start c 0, start a 0, start_makeable z, start_makeable (by omega), ca, refused no rfl⟩
+  · have mk : Makeable s rareLast (made (start a 0) (start b 0)) :=
+      act_at_start (by omega) (by omega) ⟨ab, by rw [cnt_S, cnt_S, cnt_S, ← hc]; exact Or.inr ⟨by omega, by omega⟩⟩
+    exact ⟨acts_of mk, d, _, start a 0, mk, start_makeable (by omega), by rw [show mean (made (start a 0) (start b 0)) = c from hc.symm]; exact ca, refused no hc.symm⟩
+
+/-! ## The balanced start: as many of each. Every renaming of the three meanings keeps it -/
+def ren (g : Equiv.Perm (Fin 3)) : Item → Item | start m i => start (g m) i | made u v => made (ren g u) (ren g v)
+theorem ren_ren (g h : Equiv.Perm (Fin 3)) (k : ∀ m, h (g m) = m) : ∀ i, ren h (ren g i) = i
+  | start m i => by simp only [ren, k]
+  | made u v => by simp only [ren, ren_ren g h k u, ren_ren g h k v]
+theorem ren_inj (g : Equiv.Perm (Fin 3)) : Function.Injective (ren g) := fun a b h => by
+  rw [← ren_ren g g.symm (fun m => g.symm_apply_apply m) a, h, ren_ren g g.symm (fun m => g.symm_apply_apply m)]
+theorem perm_add : ∀ (g : Equiv.Perm (Fin 3)) (a b : Fin 3), g (-(a + b)) = -(g a + g b) := by decide
+theorem mean_ren (g : Equiv.Perm (Fin 3)) : ∀ i, mean (ren g i) = g (mean i)
+  | start _ _ => rfl
+  | made u v => by show -(mean (ren g u) + mean (ren g v)) = g (-(mean u + mean v)); rw [mean_ren g u, mean_ren g v, perm_add]
+theorem cnt_ren (g : Equiv.Perm (Fin 3)) (R : Finset Item) (m : Fin 3) : cnt (R.image (ren g)) (g m) = cnt R m := by
+  unfold cnt; rw [← Finset.card_image_of_injective (R.filter fun i => mean i = m) (ren_inj g)]; congr 1; ext i
+  simp only [Finset.mem_filter, Finset.mem_image]; constructor
+  · rintro ⟨⟨j, hj, rfl⟩, e⟩; rw [mean_ren] at e; exact ⟨j, ⟨hj, g.injective e⟩, rfl⟩
+  · rintro ⟨j, ⟨hj, e⟩, rfl⟩; exact ⟨⟨j, hj, rfl⟩, by rw [mean_ren, e]⟩
+theorem reach_ren (even : ∀ i j, s i = s j) (g : Equiv.Perm (Fin 3)) {R : Finset Item} (h : Reach s f R) : Reach s f (R.image (ren g)) := by
+  induction h with
+  | start =>
+    have : (S s).image (ren g) = S s := by
+      ext i; rw [Finset.mem_image]; constructor
+      · rintro ⟨j, hj, rfl⟩; obtain ⟨m, k, h, rfl⟩ := mem_S.1 hj; exact mem_S.2 ⟨g m, k, by rw [even (g m) m]; exact h, rfl⟩
+      · intro h; obtain ⟨m, k, h', rfl⟩ := mem_S.1 h
+        exact ⟨start (g.symm m) k, mem_S.2 ⟨_, k, by rw [even _ m]; exact h', rfl⟩, by simp only [ren, g.apply_symm_apply]⟩
+    rw [this]; exact Reach.start
+  | @act R m n p _ a hp ih =>
+    have q := mem_und.1 hp
+    rw [Finset.image_insert]
+    refine Reach.act (m := g m) (n := g n) (p := (ren g p.1, ren g p.2)) ih ⟨fun e => a.1 (g.injective e), ?_⟩ (mem_und.2 ⟨⟨⟨Finset.mem_image_of_mem _ q.1.1.1, ?_⟩, Finset.mem_image_of_mem _ q.1.2.1, ?_⟩, ?_⟩)
+    · rw [← perm_add, cnt_ren, cnt_ren, cnt_ren]; exact a.2
+    · rw [mean_ren, q.1.1.2]
+    · rw [mean_ren, q.1.2.2]
+    · intro h; obtain ⟨j, hj, e⟩ := Finset.mem_image.1 h
+      have : j = made p.1 p.2 := ren_inj g (e.trans rfl)
+      exact q.2 (this ▸ hj)
+theorem makeable_ren (even : ∀ i j, s i = s j) (g : Equiv.Perm (Fin 3)) {c : Item} (h : Makeable s f c) : Makeable s f (ren g c) := by
+  obtain ⟨R, r, hc⟩ := h; exact ⟨_, reach_ren even g r, Finset.mem_image_of_mem _ hc⟩
+theorem gather (N : NoneShutOut s f) : ∀ l : List Item, (∀ c ∈ l, Makeable s f c) → ∃ R, Reach s f R ∧ ∀ c ∈ l, c ∈ R
+  | [], _ => ⟨_, Reach.start, by simp⟩
+  | c :: l, h => by
+    obtain ⟨R, r, hl⟩ := gather N l fun c hc => h c (List.mem_cons_of_mem _ hc)
+    obtain ⟨T, t, hc⟩ := N R r c (h c (List.mem_cons_self _ _))
+    refine ⟨T, reach_later r t, fun d hd => ?_⟩
+    rcases List.mem_cons.1 hd with rfl | hd
+    · exact hc
+    · exact sub_later t (hl d hd)
+/-- **From a balanced start nothing is withheld.** If one pair were withheld, so would its twin of each of the six kinds. A record that holds
+them all allows nothing, so it has stopped; and from a balanced start no law stops. -/
+theorem balanced_withholds_nothing (even : ∀ i j, s i = s j) (N : NoneShutOut s f) (act : Acts s f) : ¬ Withholds s f := by
+  rintro ⟨u, v, hu, hv, o, no⟩
+  obtain ⟨R0, r0, ne⟩ := act
+  let l : List (Equiv.Perm (Fin 3)) := (Finset.univ : Finset (Equiv.Perm (Fin 3))).toList
+  obtain ⟨R, r, all⟩ := gather N (l.map (fun g => ren g u) ++ l.map fun g => ren g v) (by
+    intro c hc; rcases List.mem_append.1 hc with h | h
+    · obtain ⟨g, _, rfl⟩ := List.mem_map.1 h; exact makeable_ren even g hu
+    · obtain ⟨g, _, rfl⟩ := List.mem_map.1 h; exact makeable_ren even g hv)
+  have inl : ∀ g, g ∈ l := fun g => Finset.mem_toList.2 (Finset.mem_univ g)
+  refine acts_then_never_stops N ?_ r0 ne R r ?_
+  · rintro ⟨_, k, top⟩
+    have g : ∀ k : Fin 3, k + 1 ≠ k := by decide
+    have := top _ (g k); rw [even (k + 1) k] at this; exact lt_irrefl _ this
+  · intro m n a
+    have pick : ∀ a b m n : Fin 3, a ≠ b → m ≠ n → ∃ g : Equiv.Perm (Fin 3), g a = m ∧ g b = n := by decide
+    obtain ⟨g, g1, g2⟩ := pick _ _ m n o a.1
+    exfalso
+    have back : ¬ Makeable s f (made (ren g u) (ren g v)) := by
+      intro h; have h := makeable_ren even g.symm h
+      simp only [ren, ren_ren g g.symm (fun m => g.symm_apply_apply m)] at h; exact no h
+    have uR := all (ren g u) (List.mem_append.2 (Or.inl (List.mem_map.2 ⟨g, inl g, rfl⟩)))
+    have vR := all (ren g v) (List.mem_append.2 (Or.inr (List.mem_map.2 ⟨g, inl g, rfl⟩)))
+    exact back ⟨_, Reach.act (p := (ren g u, ren g v)) r a (mem_und.2 ⟨⟨⟨uR, by rw [mean_ren, g1]⟩, vR, by rw [mean_ren, g2]⟩, fun h => back ⟨R, r, h⟩⟩), Finset.mem_insert_self _ _⟩
+theorem three_counts (a b c : ℕ) (t0 : ¬ (b < a ∧ c < a)) (t1 : ¬ (a < b ∧ c < b)) (t2 : ¬ (a < c ∧ b < c)) (u : ¬ (a = b ∧ b = c))
+    (l0 : ¬ (b = 1 ∧ c = 1 ∧ a = 0)) (l1 : ¬ (a = 1 ∧ c = 1 ∧ b = 0)) (l2 : ¬ (a = 1 ∧ b = 1 ∧ c = 0)) :
+    (a < b ∧ a < c ∧ 2 ≤ b ∧ 2 ≤ c) ∨ (b < c ∧ b < a ∧ 2 ≤ c ∧ 2 ≤ a) ∨ (c < a ∧ c < b ∧ 2 ≤ a ∧ 2 ≤ b) := by
+  have h : (a < b ∧ b = c) ∨ (b < c ∧ c = a) ∨ (c < a ∧ a = b) := by clear l0 l1 l2; omega
+  rcases h with ⟨h, rfl⟩ | ⟨h, rfl⟩ | ⟨h, rfl⟩
+  · have : 2 ≤ b := by clear t0 t1 t2 u l1 l2; omega
+    exact Or.inl ⟨h, h, this, this⟩
+  · have : 2 ≤ c := by clear t0 t1 t2 u l0 l2; omega
+    exact Or.inr (Or.inl ⟨h, h, this, this⟩)
+  · have : 2 ≤ a := by clear t0 t1 t2 u l0 l1; omega
+    exact Or.inr (Or.inr ⟨h, h, this, this⟩)
+/-- **Which starts let a law on counts withhold.** The start has at least two meanings, and it is not one thing each of two meanings and none
+of the third (`NeverStops.lean` has that one: there nothing is withheld). Then some law acts, meets the demand and withholds a comparison,
+exactly when the three counts are not all equal. -/
+theorem withholds_iff (s : Fin 3 → ℕ) (two : ∃ i j, i ≠ j ∧ 1 ≤ s i ∧ 1 ≤ s j) (least : ¬ ∃ i j, i ≠ j ∧ s i = 1 ∧ s j = 1 ∧ s (-(i + j)) = 0) :
+    (∃ f, Acts s f ∧ NoneShutOut s f ∧ Withholds s f) ↔ ¬ ∀ i j, s i = s j := by
+  constructor
+  · rintro ⟨f, a, N, w⟩ even; exact balanced_withholds_nothing even N a w
+  · intro uneven
+    by_cases top : ∃ c, ∀ j, j ≠ c → s j < s c
+    · obtain ⟨c, top⟩ := top
+      obtain ⟨i, j, ij, hi, hj⟩ := two
+      have ⟨a, ac, a1⟩ : ∃ a, a ≠ c ∧ 1 ≤ s a := by
+        by_cases h : i = c
+        · exact ⟨j, fun e => ij (h.trans e.symm), hj⟩
+        · exact ⟨i, h, hi⟩
+      have g : ∀ a c : Fin 3, a ≠ c → a ≠ -(a + c) ∧ c = -(a + -(a + c)) ∧ -(a + c) ≠ c := by decide
+      obtain ⟨g1, g2, g3⟩ := g a c ac
+      exact ⟨_, top_withholds g1 g2 (top a ac) (top _ g3) a1⟩
+    · -- no strict top and not all equal: one is strictly the rarest, and the two others are tied
+      have rare : ∃ c : Fin 3, s c < s (c + 1) ∧ s c < s (c + 2) ∧ 2 ≤ s (c + 1) ∧ 2 ≤ s (c + 2) := by
+        have w : ∀ j : Fin 3, j = 0 ∨ j = 1 ∨ j = 2 := by decide
+        have t0 : ¬ (s 1 < s 0 ∧ s 2 < s 0) := fun h => top ⟨0, fun j hj => by
+          rcases w j with rfl | rfl | rfl
+          · exact absurd rfl hj
+          · exact h.1
+          · exact h.2⟩
+        have t1 : ¬ (s 0 < s 1 ∧ s 2 < s 1) := fun h => top ⟨1, fun j hj => by
+          rcases w j with rfl | rfl | rfl
+          · exact h.1
+          · exact absurd rfl hj
+          · exact h.2⟩
+        have t2 : ¬ (s 0 < s 2 ∧ s 1 < s 2) := fun h => top ⟨2, fun j hj => by
+          rcases w j with rfl | rfl | rfl
+          · exact h.1
+          · exact h.2
+          · exact absurd rfl hj⟩
+        have u : ¬ (s 0 = s 1 ∧ s 1 = s 2) := fun h => uneven fun i j => by
+          rcases w i with rfl | rfl | rfl <;> rcases w j with rfl | rfl | rfl <;> omega
+        have l0 : ¬ (s 1 = 1 ∧ s 2 = 1 ∧ s 0 = 0) := fun h => least ⟨1, 2, by decide, h.1, h.2.1, h.2.2⟩
+        have l1 : ¬ (s 0 = 1 ∧ s 2 = 1 ∧ s 1 = 0) := fun h => least ⟨0, 2, by decide, h.1, h.2.1, h.2.2⟩
+        have l2 : ¬ (s 0 = 1 ∧ s 1 = 1 ∧ s 2 = 0) := fun h => least ⟨0, 1, by decide, h.1, h.2.1, h.2.2⟩
+        have := three_counts _ _ _ t0 t1 t2 u l0 l1 l2
+        rcases this with h | h | h
+        · exact ⟨0, h⟩
+        · exact ⟨1, h⟩
+        · exact ⟨2, h⟩
+      obtain ⟨c, h1, h2, h3, h4⟩ := rare
+      have g : ∀ k : Fin 3, k + 1 ≠ k + 2 ∧ k = -((k + 1) + (k + 2)) := by decide
+      exact ⟨_, rare_withholds (g c).1 (g c).2 h1 h2 h3 h4⟩
 end WhichStartsStop
 #print axioms WhichStartsStop.stops_iff
 #print axioms WhichStartsStop.acts_then_never_stops
+#print axioms WhichStartsStop.withholds_iff

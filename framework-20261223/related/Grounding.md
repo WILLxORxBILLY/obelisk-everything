@@ -12,7 +12,7 @@ Agent-written, Dec 26 to 28, 2026, for Billy, by the Maldacena session. He asked
 4. **Dissolved for questions, not for counts.** Which comparisons get made (steps 79 and 81) is open in the register. But in the bare frame the answer changes nothing that any question can read. Every rule leaves the same things present, comparing the same way. It does change how many copies there are, so it matters where copies are counted (Run D). With more pairs, a question sees one thing only: whether a sum is left out (Run E).
 5. **A repeat is an event, not a thing.** Making the same comparison again adds to the history and to nothing else. This follows from the primitives alone (Runs F and G).
 6. **What counts as a step depends on what may be read of a thing.** By comparisons alone, one x and one y have exactly one step. "Every new comparison is a step" is the same statement as decision 2 (Run H).
-7. **A rule that counts cannot stop and cannot withhold.** If who went first does not decide what there is, it makes everything that can be built, as "make every comparison" does (Run I). That is from one x and one y. From other starts it can stop only if the start already points out one meaning (Run J).
+7. **From one x and one y, a rule that counts cannot stop and cannot withhold.** If who went first does not decide what there is, it makes everything that can be built, as "make every comparison" does (Run I). The start matters. It is the same from a start with as many of each meaning. From every other start with two meanings or more, some rule that counts withholds a comparison for ever (Run J).
 8. **The area results are partly grounded.** Recovery, even crossings and "the least area is an AND" are `.obl`. The amounts (entropy, log₂ 3, the triangle law) are not. They need pooled counts, which `.obl` has no judgment for.
 
 The new `.obl` files hold 1,054 judgments in 30 files. All hold. A second evaluator (`algorithm-20261223/checks/obl_eval2.py`, on branch `claude/obelisk-algorithm-walkthrough`) agrees on all 1,054. Turned round, none of the 1,054 is accepted. Seven files use words outside the eight (`build`; `word`, `enact`; `perp`). The rest use the eight words, plus `model`, which the reader still needs.
@@ -320,7 +320,7 @@ No finite list of yes-or-no readings gives that. [Lean: `finite_views_miss_steps
 
 ---
 
-## Run I. Can a rule that counts hold a comparison back?
+## Run I. From one x and one y, can a rule that counts hold a comparison back?
 
 Steps 79, 81, 93 and 97 ask which comparisons get made. A rule of the present state reads meanings only (decision 4), and with the least view not even how many there are (step 97). Step 97 adds that a view which shows counts brings the question back. This run settles that case.
 
@@ -359,7 +359,7 @@ The scan also ran every rule that counts, up to 7 things (15,438 cases at that s
 
 ---
 
-## Run J. From which starts can a rule that counts stop?
+## Run J. From which starts can a rule that counts stop, or withhold?
 
 Run I begins with one x and one y. Is its result special to that start?
 
@@ -375,20 +375,34 @@ Run I begins with one x and one y. Is its result special to that start?
 
 | Start: x, y, x + y | Can a rule stop? |
 |---|---|
-| 1, 1, 0 (the least start of F2) | no |
+| 1, 1, 0 (one x and one y) | no |
 | 1, 1, 1 | no |
 | 2, 2, 2 | no |
 | 0, 2, 3 | no |
 | 1, 1, 2 | yes, at 6 things |
 | 1, 2, 3 | yes, at 10 things |
 
-**Second road.** Every rule that counts was run from twelve starts, up to 6 to 9 things. It agrees each time. So do nine starts with the rule above, in every order. [scan: `WhichStartsScan.py`]
+**Withholding without stopping.** Take rules that act and meet Run I's second premise (who went first does not decide). Some such rule withholds a comparison for ever exactly when the three counts at the start are not all equal. [Lean: `withholds_iff`] One start is left out of that statement: one thing each of two meanings and none of the third. That is the start of Run I, which settles it: nothing is withheld.
+- *A rule that does it, if one meaning is strictly the most common:* never begin a pair with that meaning, and refuse any comparison that would let another meaning catch up. [Lean: `top_withholds`]
+- *A rule that does it, if one meaning is strictly the rarest and there are two or more of each other:* the same, with the rarest. [Lean: `rare_withholds`]
+- *Why not from a balanced start.* Every renaming of the meanings keeps the start. So if one pair is withheld, so is its twin of each of the six kinds, and then nothing is left to do. But from a balanced start no rule stops. [Lean: `balanced_withholds_nothing`]
+
+| Start: x, y, x + y | Can a rule withhold for ever? |
+|---|---|
+| 1, 1, 0 (one x and one y) | no |
+| 1, 1, 1 or 2, 2, 2 | no |
+| 2, 1, 0 | yes |
+| 2, 2, 0 | yes |
+| 0, 2, 3 | yes |
+
+**Second road.** Every rule that counts was run from twelve starts, up to 6 to 9 things: which starts let a rule stop agrees each time. So do nine starts with the stopping rule, in every order. The two withholding rules were run at random from ten starts, 45 comparisons each time: they go on, and never begin a pair with that meaning. [scan: `WhichStartsScan.py`]
 
 **Report.**
-1. *Forced:* a rule that counts can stop only if the start already points out one meaning. The rule adds nothing of its own. The difference was in the start.
-2. *With Run I's second premise* (who went first does not decide), a rule that acts never stops from any other start. [Lean: `acts_then_never_stops`]
-3. *Not settled:* from other starts, whether a rule can withhold a comparison without stopping. Run I settles that from one x and one y only.
+1. *Forced:* a rule that counts can stop only if the start already points out one meaning. It can withhold only if the start holds unequal numbers. The rule adds nothing of its own. The difference was in the start.
+2. *This narrows Run I.* Its result does not hold from every start. It holds from one x and one y, and from balanced starts.
+3. *Beside step 97.* From x and y only, with more than one of either, a rule that counts can withhold. A rule that reads only which meanings are present cannot (step 97). So this is one more thing that a view which shows counts would bring in.
 4. *Limits.* One pair. As in Run I, rules that count are outside the bare register, and there is no `.obl` file.
+5. *Next:* more than one pair.
 
 **Outcome.** Force, for rules that count.
 
