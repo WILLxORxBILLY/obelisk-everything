@@ -1,0 +1,42 @@
+# Volume, case 00. The 15 input rows are unordered edges in lexical order.
+# Consecutive flips are sign independent. Test the 15 labels after reading
+# the initial sign. The Lean bridge reconstructs the columns from these words.
+model Schedule { case 15 }
+word g1 = word("JXI")
+word g2 = word("JZI")
+word g3 = word("XIJ")
+word g4 = word("ZIJ")
+word g5 = word("JJJ")
+word h7 = word("XXJ")
+word h10 = word("XZJ")
+word h13 = word("ZJI")
+z = enact(g1,"sign")
+o = enact(enact(g1,g1),"sign")
+# Supplied columns for fixed turns 0,0,1,0,7,13.
+read f1 = [z,z,z,o,z,o,o,z,o,z,z,z,z,z,z]
+read f2 = [z,o,o,z,o,z,z,o,z,z,z,z,z,z,z]
+read f3 = [o,z,z,o,o,z,z,z,z,o,z,z,z,z,z]
+read f4 = [o,z,z,z,z,z,o,z,o,z,o,z,z,z,z]
+read f5 = [z,o,z,z,z,o,z,z,z,z,z,z,o,z,o]
+read f6 = [z,z,o,z,z,z,z,z,o,z,z,o,z,z,o]
+refute perp([f1,f2,f3,f4,f5])
+prove perp([f1,f2,f3,f4,f5,f6])
+
+# First three adaptive turns 0,0,2. For each possible fourth actor,
+# supply its next two flips if followed by actor 10.
+read a3 = [o,o,z,z,z,z,z,z,z,z,z,z,o,o,z]
+read p0 = [o,z,z,z,z,o,z,z,o,z,z,z,o,z,z]
+read q0 = [z,z,z,o,z,o,z,z,z,z,z,o,o,z,z]
+read p2 = [z,z,z,o,o,z,o,z,z,o,z,z,z,z,z]
+read q2 = [z,o,z,z,z,z,z,o,z,z,z,o,o,z,z]
+read p4 = [z,z,o,z,z,z,o,z,z,z,z,o,z,z,o]
+read q4 = [z,z,z,o,z,z,z,o,z,o,z,o,z,z,z]
+# Fourth actor 4 if 000, 2 if 010, 0 otherwise.
+read ones = [o,o,o,o,o,o,o,o,o,o,o,o,o,o,o]
+read outerZero = change(other(ones,f1),other(ones,a3))
+read useFour = change(outerZero,other(ones,f2))
+read useTwo = change(outerZero,f2)
+read a4 = other(p0,other(change(useFour,other(p4,p0)),change(useTwo,other(p2,p0))))
+read a5 = other(q0,other(change(useFour,other(q4,q0)),change(useTwo,other(q2,q0))))
+refute perp([f1,f2,a3,a4])
+prove perp([f1,f2,a3,a4,a5])

@@ -45,3 +45,9 @@ The native runner uses the [same dictionary and archived stand-in](../FIRST-SESS
 | Unsigned crossing, sign error, agreement of all continuations | [Cross](Cross.lean) [4](logs/Cross.log) |
 
 [Anonymous continuations](ANONYMOUS.md) · [independent script](Anonymous.py) · [run](logs/anonymous.txt). Run `python3 -IB Anonymous.py`. The arguments for general trees, word substitutions and the full word-group order are by hand with the finite checks indicated there. The earlier [compact native control](native/FUTURES.md) realizes the separating sign view. No experimental access to all future rows in a single run is presumed.
+
+## Optimal sign schedules
+
+[Derivation and assumptions](native/SCHEDULE.md) · [source](native/Schedule.obl) · [receipt](native/Schedule.json) · [certificate](native/Schedule.cert.lean) · [14 reports](native/Schedule.lean.log) · [bridge](native/ScheduleRows.lean) · [3 reports](native/ScheduleRows.lean.log) · [search and replay](native/schedule.py) · [log](native/schedule.log).
+
+Use the native replay command above with `native/schedule.py`. The four judgments pass, each reversal fails, and the same raw export exception applies. The bridge proves the two explicit schedules separate the 30 signed words. The lower bounds are counting arguments, and existence for all sign namings uses an independent enumeration of six orbits.

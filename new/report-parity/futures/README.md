@@ -61,3 +61,14 @@ Thus requiring a prefix-blind decoder for all old distinctions would exclude the
 ## What a stronger future test can recover
 
 [The complete classification](PROFILES.md) shows why every partition-based test misses the choice of products. Any fixed observation has exactly 1, 15 or 30 future classes, independent of the table. Depth two always suffices. Requiring a single renaming of individual actors across all actual answer rows recovers the product symmetry up to one global sign. [Forgetting actor names](ANONYMOUS.md) loses that conclusion even with cyclic return everywhere.
+
+## What a single evolving reading costs
+
+[Optimal schedules](native/SCHEDULE.md) expose a difference that the partition misses. Reading the initial sign and then one sign after each turn gives these exact worst-case costs.
+
+| Table and sign convention | Fixed turns | Adaptive turns |
+|---|---:|---:|
+| Interchangeable 00, any assignment of opposite bits over each gap | 6 | 5 |
+| Compact 11, X-before-Z dictionary sign | 4 | 4 |
+
+Thus even achieving the information bound with this sign observation rules out full interchangeability. The statement concerns these experiments and their observation budgets. It does not posit a preference for shorter experiments.
