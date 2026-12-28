@@ -66,3 +66,7 @@ Open question. Can the minimum number of output values needed to force a particu
 ## 10 · The price of keeping the products
 
 [Exact reachability](occurrence/Majority.md). Testing a stronger quantifier than the pending F22 theorem led to an unexpected converse to the batch construction. Interchanging the roles of product and probe makes the count of each product visible in a sum of vote margins. That supplies a permanent obstruction. Filling out the batches proves it is the only obstruction. The verified singleton counterexample does not depend on allowing an expression to stop.
+
+## 11 · Remove even the right to wait
+
+[Progress](occurrence/Progress.md). In the original seven-source problem I excluded unchanged steps and required infinite play. The unique first question still leads directly into an eight-bank closed set under alternation. Every reply is legal for every source. The transport lemma gives the general reason and a necessary and sufficient progress condition. It does not derive a new law of nature.
