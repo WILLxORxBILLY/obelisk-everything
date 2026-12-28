@@ -86,3 +86,9 @@ Open question. Can the minimum number of output values needed to force a particu
 ## 15 · Every local experiment can recur
 
 [Blocks](progress/Blocks.md). The backward scan has exactly the same dimension as the forward scan. Moving one charge across a dimension formula proves it. A tempting shortcut comparing both sums to the entire span including c fails when both sides pair with c. Intersect the two updated sums separately with c-perp instead. The resulting equivalence gives an exact threshold. Even the recurrence of all feasible short signed blocks together can coexist with permanent failure to settle.
+
+## 16 · Remove the known-support assumption
+
+[Learning from present answers](progress/Learning.md). A singleton set of safe products can persist forever while the actual count grows unboundedly. At the opposite extreme an experiment can discover further certified actions. The translate test decides the initial question and a finite linear feasibility test decides guaranteed counting. I enumerated every nonempty display on 16 meanings by linear orbits. Two classes required new certified actions to count. The explicit two-probe argument verifies both. Integer witnesses and an independent checker remove reliance on the solver for the classification. The result concerns one controlled population and makes no autonomous schedule assumption.
+
+Open questions. Can the linear feasibility criterion be replaced by a closed description in the geometry of Y for arbitrary dimension? For the signed law, can the distinction between merely visiting every local block and visiting each block from a specified current family be characterized without listing every family?

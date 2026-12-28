@@ -1,0 +1,16 @@
+# One-pair products under Enacted.B1. Rows from repeat.py, hidden counts.
+model Repeat { case 5 }
+read display = [6,6,6,6,6]
+read afterone = [6,6,6,6,6]
+read aftertwo = [6,6,6,6,6]
+read safe1 = [1,1,1,1,1]
+read safe2 = [0,0,1,0,1]
+read safe3 = [0,0,0,1,1]
+read elapsed = [1,2,4,4,4]
+read afterother = [4,6,6,6,7]
+prove force(display,6,safe1,1)
+prove force(display,6,safe2,"free")
+prove force(display,6,safe3,"free")
+refute covers([display,afterone,aftertwo],elapsed)
+refute covers([display,afterone,aftertwo],afterother)
+refute covers([display,afterone,aftertwo],safe2)

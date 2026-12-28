@@ -1,5 +1,7 @@
 # What makes progress unavoidable?
 
+**[Safe learning from the current answers alone](Learning.md)** In the majority model one product can be forced at every step forever. A complete classification for 16 meanings has a [solver-independent check](verify_log.py).
+
 **[Exact threshold for progress](Blocks.md)** Every feasible four-step block can recur with bounded gaps on one unsettled run. One rank-five block suffices if the report survives. [Construction](blocks.py)
 
 **[The exact power of any fixed schedule](Backward.md)** Only ten of the 31 attainable binary reports on the seven sources can be guaranteed without feedback. [Lean](Backward.lean) · [Replay](replay.sh)

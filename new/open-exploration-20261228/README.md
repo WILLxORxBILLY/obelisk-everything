@@ -1,6 +1,6 @@
 # What recoverability can force
 
-**[A complete tour that learns nothing](progress/README.md)** Every group of 527 consecutive questions covers the menu. A single adjacent swap can destroy all guaranteed distinctions.
+**[What forces progress?](progress/README.md)** [Every four-step block can recur](progress/Blocks.md) · [What a fixed schedule can learn](progress/Backward.md) · [When the observer can count safely](progress/Learning.md)
 
 **[Can activity force an event?](occurrence/README.md)** [An endless sequence of genuine changes](occurrence/Progress.md) · [Exact reachability in the majority model](occurrence/Majority.md) · [Counting the past while preserving future options](occurrence/Memory.md)
 
