@@ -1,0 +1,36 @@
+# What a second crossing can still distinguish
+
+**December 21 Obelisk entropy–geometry continuation** · [Unified report](Report.pdf) · [Four-plate atlas](atlas/Obelisk-atlas.pdf) · [Proof and replay ledger](Verification.md)
+
+## Recovery before interpretation
+
+The [source reconstruction and dependency diagram](history/README.md) start with the midnight principle. A reading preserves a question exactly when every pair it merges agrees on the answer. For a reusable record, *all admitted continuations*, including their availability, become questions. The [early geometry](Geometry.md) supplies a sharp counterexample to careless reuse. Several rim directions fold to one pole, but their next accepted probes can differ.
+
+At [6:48, G00580–573](../../recovery-20261228/reports/Codex-verbatim-load-bearing-excerpts.md#L245-L542), the same comparison can be applied twice. In the signed reading it returns exactly. Compressing between applications loses $L=(I-P)TP$. The discrepancy $L^*L$ reveals which records still have two possible answers. With the recovered scalar correspondence $r^2=d^2+U$, its mean $U$ is the squared transverse radius. At [7:29 and afterward](history/README.md#the-signed-reading-and-the-counted-return), maximal hidden entropy becomes a quarter turn on the smallest comparison carrier. Beal's retained-actor calculation changes the available information while leaving the turn unchanged. The later two-snapshot and predictive-state arguments state when an actual observable sequence has that recurrence.
+
+The remaining implication was specific. A counted rim crossing gives $16U/3=(r^2/2)^2$. A calibrated packet history gives $\mathcal J=16c_j/3$. Does this **same** $c_j$ mark the hidden-input flips of the comparison on the **same** contexts? The records do not establish such a wire. The cross-cited entropy session is `01a29754-1262-7461-9a01-6fe4569fbb0f`. Its exact identity with the recorded T04 view is unverified.
+
+## Three results of this continuation
+
+1. **The direct packet identification fails under uniform history counting.** For any finite uniform context table with one fair hidden bit, the positive first crossing forces the number of free contexts to be divisible by eight. In a single archived packet instance there is only **one** curved history. Over a full product of private contexts, even an informative two-input decoder that cancels a shared active switch is impossible for this mixed packet. The [proof and sharp extension](crossing/README.md) show exactly how to achieve the historical $269+17+8$ counts with a three-bit label restriction, and prove 294 is minimal. Even real weights fail above $r^2\approx 0.9587675262\ldots$ in this fair pivotal model. A coarser record preserves the equality of means exactly when it retains the signed forced/free status.
+2. **The old record changes both sharp entropy bounds.** For a required new second moment, the maximizing refinement raises low absolute biases to a common threshold. The minimizing refinement splits high biases toward one and a common lower value until the $C=U$ region is reached. There an exact subset-sum test decides whether one extra bit suffices. The [realization theorem](Realization.md) also gives the exact one-, two- and three-record ranges from scratch. [Lean](formal/README.md) proves the logarithmic bounds and their equality conditions.
+3. **A complete continuation record can recover what the fold loses.** Under a specified sufficient menu of incident probes, two nonzero representatives admit exactly the same finite crossing words iff they are equal. For every fixed horizon, distinct positive-depth representatives still agree through that horizon. [The separation proof](native/README.md#a-sharp-test-for-persistence-under-re-entry) uses only acceptance and the existing ordered product. A dense rational menu suffices by a strict-inequality argument. These results impose no scheduling rule.
+
+Together they give a concrete test for a proposed reusable compression. Form its future classes. Inside each count the surviving comparison signs. Test the desired entropy against the refinement interval and, for equal occurrences, the integer splits. For a packet interpretation additionally test the Boolean derivative and the shared weights. A single equality of averages cannot replace any of these checks.
+
+## How the pieces fit
+
+| Part | Main question |
+|---|---|
+| [Source chain](history/README.md) | Which claims are directly visible, archived, later or missing? |
+| [Coordinate ledger](Geometry.md) | Where do state, comparison and conditional entropy live? |
+| [Operational theorem](Realization.md) | Which record, additional labels and linear carrier suffice? |
+| [Counted shell](crossing/README.md) | Which real and rational crossings admit the proposed packet calibration? |
+| [Native results](native/README.md) | Which directions, returns and depths survive repeated participation? |
+| [Transfer and controls](Transfer.md) | What survives the second and third operations? |
+| [Late-morning derivations](history/proofs.md) | What do persistence, the actor experiment and paid selectors actually force? |
+| [Formal scope](formal/README.md) | What is checked by the kernel and what remains a written proof? |
+
+## Remaining frontier
+
+To claim the packet and crossing are *the same interaction*, exhibit an intrinsic occurrence construction of the contexts and the paired hidden interventions, prove the event identity, and show why their weights and retained distinctions coincide. The explicit tag restriction here is a witness within a declared formulation. The original single packet under uniform counting cannot supply it. Likewise a full real probe menu or an arbitrarily rich rational bank must be justified for the system under study. Determine the reachable menu and quotient again when its controls are restricted. No probability law, physical identification, firing, selection rule or minimization principle has been adopted.

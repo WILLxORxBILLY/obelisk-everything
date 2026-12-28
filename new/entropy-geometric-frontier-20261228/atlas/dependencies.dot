@@ -1,0 +1,37 @@
+digraph arc {
+  graph [rankdir=TB, bgcolor="white", nodesep=.25, ranksep=.45, pad=.12, splines=polyline]
+  node [shape=box, style="rounded,filled", penwidth=1, color="#bcd4d8", fillcolor="#eef4f5", margin=".15,.12", fontname="DejaVu Sans", fontcolor="#112942", fontsize=13]
+  edge [color="#54788e", arrowsize=.7, fontname="DejaVu Sans", fontsize=10, fontcolor="#355569"]
+  A [label="Midnight\nIncidence, hidden pairs, force", fontcolor=white, fillcolor="#112942"]
+  B [label="Admitted continuations\nand future responses"]
+  C [label="F05–07\nIncidence, ports and rim populations"]
+  D [label="F08\nArchimedes chart and fold"]
+  E [label="F09   /   06:48\nSigned compression defect", fontcolor=white, fillcolor="#112942"]
+  F [label="Counted first crossing"]
+  G [label="F10   /   07:29\nEntropy, quarter turn, Walsh rank"]
+  H [label="F11\nFull cube and selector cost"]
+  I [label="B06\nRetained actor"]
+  J [label="B14\nForce every future"]
+  K [label="Observable reversal\nand return"]
+  L [label="Sharp entropy bounds\nwith a retained record", fontcolor=white, fillcolor="#007a72"]
+  M [label="Packet obstruction\nand 294-context construction", fontcolor=white, fillcolor="#007a72"]
+  P [label="December 13 packet", fillcolor="#f7efe2",color="#dbc09c"]
+  A -> B
+  A -> C -> D -> F
+  B -> E -> F
+  E -> G -> H
+  G -> I [label="  Session reference"]
+  B -> J
+  I -> J
+  J -> K [style=dashed, label="  Entered runs and\n  minimal memory"]
+  E -> L
+  I -> L
+  F -> M
+  P -> M [style=dashed, label="  Same indicator\n  and weights"]
+  B -> M
+  {rank=same; C; B}
+  {rank=same; D; E}
+  {rank=same; G; F}
+  {rank=same; H; I; P}
+  {rank=same; L; J; M}
+}

@@ -42,18 +42,11 @@ theorem mixed {f : I → Bool → Bool} {g : J → Bool → Bool} {D : Bool → 
   by_cases hi : f i false ≠ f i true
   · obtain ⟨k, hk⟩ := full _ hi (f p false)
     rw [stableAt s i j h k, hk, row]
-  · have fi (k : Bool) : f i k = f i false := by
-      cases k <;> simp_all
-    by_cases hj : g j false ≠ g j true
-    · obtain ⟨k, hk⟩ := full _ ha (f i h)
-      obtain ⟨l, hl⟩ := full _ hj (g j k)
-      obtain ⟨t, ht⟩ := full _ ha (f p false)
-      rw [stableAt s i j h l, hl, fi l, ← fi h, ← hk, stableAt s a j k t, ht, row]
-    · have gj (k : Bool) : g j k = g j false := by
-        cases k <;> simp_all
-      obtain ⟨k, hk⟩ := full _ ha (f i h)
-      obtain ⟨t, ht⟩ := full _ ha (f p false)
-      rw [gj h, ← gj k, ← hk, stableAt s a j k t, ht, row]
+  · have fi (k : Bool) : f i k = f i h := by
+      cases h <;> cases k <;> simp_all
+    obtain ⟨k, hk⟩ := full _ ha (f i h)
+    obtain ⟨t, ht⟩ := full _ ha (f p false)
+    rw [stableAt s i j h k, fi k, ← hk, stableAt s a j k t, ht, row]
 
 /-- On restricted pairs the same cancellation test is local. -/
 theorem restricted (f : I → Bool → Bool) (g : J → Bool → Bool) (R : I → J → Prop) :

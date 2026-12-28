@@ -64,6 +64,14 @@ for (x,s),(y,v) in product(children(5,5),children(9,1)):
     assert low-1e-12 <= (s+v)/2 <= high+1e-12
     n+=1
 print('Distinct unordered child-table pairs for fixed parent experiment:',n)
+for left,right,expected_C,expected_Q in [
+    ([(4,1),(1,4)],[(9,1)],(g(Q(3,5))+g(Q(4,5)))/2,Q(1,2)),
+    ([(5,5)],[(9,0),(0,1)],Q(1,2),Q(1,2)),
+    ([(2,0),(0,2),(3,3)],[(8,0),(1,1)],Q(2,5),Q(3,5))]:
+    assert [tuple(map(sum,zip(*rows))) for rows in (left,right)]==[(5,5),(9,1)]
+    d,q,c=table(left+right)
+    assert d==Q(2,5) and q==expected_Q and abs(c-expected_C)<1e-12
+    print('Plate 4',left,right,'q',q,'C',c,'signed dimensions',sum((a>0)+(b>0) for a,b in left+right))
 # Orthogonal projections on each attained fibre and their parities.
 def rank(rows):
     mat=[list(map(Q,row)) for row in rows]
