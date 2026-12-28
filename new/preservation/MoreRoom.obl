@@ -1,0 +1,73 @@
+# Stress test on the direct sum of two positive pairs.
+# The same old (a,b) pair and the same bit u are present.
+model MoreRoom {
+  port [a, b, c, d]
+  compare = [[0,1,0,0], [1,0,0,0], [0,0,0,1], [0,0,1,0]]
+}
+z = other(a, a)
+p = other(a, b)
+e = other(a, c)
+f = other(a, d)
+g = other(e, d)
+cd = other(c, d)
+case all = [z, a, b, p, c, e, other(b,c), other(p,c),
+            d, f, other(b,d), other(p,d), cd, g, other(b,cd), other(p,cd)]
+read u = compare(a, all)
+read v = compare(b, all)
+read w = compare(c, all)
+read t = compare(d, all)
+read none = other(u,u)
+# Two selectors use only present readings. 0 chooses a, 1 chooses e.
+# gbit = v AND NOT w, without a literal 1.
+read gbit = other(v,change(v,w))
+read hit = branch(gbit, compare(e,all), u)
+case bya = [turn(a,z), turn(a,a), turn(a,b), turn(a,p),
+            turn(a,c), turn(a,e), turn(a,other(b,c)), turn(a,other(p,c)),
+            turn(a,d), turn(a,f), turn(a,other(b,d)), turn(a,other(p,d)),
+            turn(a,cd), turn(a,g), turn(a,other(b,cd)), turn(a,other(p,cd))]
+case bye = [turn(e,z), turn(e,a), turn(e,b), turn(e,p),
+            turn(e,c), turn(e,e), turn(e,other(b,c)), turn(e,other(p,c)),
+            turn(e,d), turn(e,f), turn(e,other(b,d)), turn(e,other(p,d)),
+            turn(e,cd), turn(e,g), turn(e,other(b,cd)), turn(e,other(p,cd))]
+read gu = branch(gbit,compare(a,bye),compare(a,bya))
+read gv = branch(gbit,compare(b,bye),compare(b,bya))
+read gw = branch(gbit,compare(c,bye),compare(c,bya))
+read gt = branch(gbit,compare(d,bye),compare(d,bya))
+prove force(none, 0, other(compare(a,bya),u), 0)
+prove covers([compare(a,bya),compare(b,bya),compare(c,bya),compare(d,bya)], [u,v,w,t])
+prove force(none, 0, other(gu,u), 0)
+prove force(none, 0, other(hit,u), 0)
+prove covers([gu,gv,gw,gt],[u,v,w,t])
+prove covers([u,v,w,t],[gu,gv,gw,gt])
+prove force(u, 1, hit, 1)
+prove force(u, 0, hit, 0)
+
+# All sixteen possible actors at p, in the same order.
+case out = [turn(z,p), turn(a,p), turn(b,p), turn(p,p),
+            turn(c,p), turn(e,p), turn(other(b,c),p), turn(other(p,c),p),
+            turn(d,p), turn(f,p), turn(other(b,d),p), turn(other(p,d),p),
+            turn(cd,p), turn(g,p), turn(other(b,cd),p), turn(other(p,cd),p)]
+read positive = compare(p,all)
+read safe = change(positive,compare(a,out))
+prove force(safe, 1, u, 0)
+prove force(safe, 1, v, 1)
+prove force(safe, 1, w, "free")
+prove force(safe, 1, t, "free")
+prove force(none, 0, other(safe, change(positive,other(positive,u))), 0)
+
+# Along two actual positive cycles, the first edge agrees.
+# The first two rows are the short cycle and the last four are the long one.
+bc = other(b,c)
+pc = other(p,c)
+case before = [b,p, b,p,bc,pc]
+case after = [turn(a,b),turn(a,p), turn(a,b),turn(e,p),turn(a,bc),turn(e,pc)]
+read now = compare(a,before)
+read oldV = compare(b,before)
+read oldT = compare(d,before)
+read newU = compare(a,after)
+read newV = compare(b,after)
+read newT = compare(d,after)
+prove force(now, 1, newU, 1)
+prove force(now, 1, other(oldV,newV), 1)
+refute covers([now,oldV,oldT],newT)
+prove force(oldV, 1, newT, "free")

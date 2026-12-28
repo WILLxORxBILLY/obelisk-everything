@@ -1,0 +1,194 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisk · One positive pair</title>
+<style>
+:root{--ink:#172e32;--muted:#456368;--bg:#faf8f1;--paper:#fffef9;--line:#d4dcd5;--sea:#08665f;--brick:#a53818;--tint:#e1f3ec;--sand:#f9e5ce;font:17px/1.52 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0}main{width:min(1040px,92%);margin:auto;padding:48px 0}header{border-bottom:2px solid var(--ink);padding-bottom:22px}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.05;letter-spacing:-.033em;margin:.3em 0}
+h1{font-size:clamp(46px,7vw,88px)}h2{font-size:clamp(30px,4.6vw,50px)}h3{font-size:1.05rem;margin:0 0 .5em}
+p{max-width:75ch;margin:.55em 0 1em}header p{max-width:60ch;font-size:1.14rem}
+.tag,small{font:bold .74rem/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--sea)}
+nav,.controls{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}a{color:var(--sea);text-underline-offset:4px}nav a{font-size:.9rem;margin-right:12px}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:1rem;align-items:start}
+.card{padding:clamp(13px,2vw,22px);background:var(--paper);border:1px solid var(--line);border-radius:12px;min-width:0}
+.controls{margin:1rem 0}label{font-size:.9rem;font-weight:600}input{accent-color:var(--sea);vertical-align:middle;margin:0 .4em 0 0;min-width:18px;min-height:18px}
+button,select{background:white;font:inherit;font-size:.93rem;border:1px solid #91a6a2;border-radius:6px;padding:8px 12px;color:var(--ink);cursor:pointer;max-width:100%}button:hover,select:hover{background:var(--tint)}button.primary{background:var(--sea);color:white}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e38c20;outline-offset:2px}
+table{font:1rem/1.4 ui-monospace,monospace;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:center;padding:.62rem .2rem;border-bottom:1px solid var(--line)}th{font-size:.86rem;color:var(--muted)}.hot{background:var(--sand)}.good{background:var(--tint)}.note{margin:1em 0 .5em;padding:.8em;border-radius:6px}.big{font:normal 1.55rem Georgia,serif;display:block;margin-bottom:.2em}
+code,.eq,pre{font-family:ui-monospace,monospace;font-size:.94em}.eq{padding:12px 14px;background:#f1f2ec;border-radius:6px}.wide{margin-top:1rem}
+pre{overflow:auto;padding:15px;color:#ecfff1;background:var(--ink);line-height:1.6;border-radius:8px}summary{cursor:pointer;color:var(--sea);font-weight:600}details{margin-top:20px}
+.muted,footer{font-size:.88rem;color:var(--muted)}footer{margin-top:24px}.trace{font:1.25rem/1.6 ui-monospace,monospace;overflow-wrap:anywhere}
+svg{display:block;width:100%;max-width:450px;margin:auto}svg text{font:15px system-ui,sans-serif;fill:var(--ink)}.sliders{display:grid;grid-template-columns:5em 1fr 4em;gap:.8em;align-items:center;margin-bottom:1rem}.sliders input{width:100%}output{font-family:monospace}
+@media(max-width:745px){.grid{grid-template-columns:1fr}main{padding:26px 0}td,th{padding:.54rem .12rem}nav a{margin-right:4px}section{padding:25px 0}table{font-size:.91rem}th{font-size:.8rem}}
+</style>
+<main>
+<header><div class=tag>Obelisk &nbsp; / &nbsp; First principles</div>
+<h1>One positive pair</h1>
+<p>What can a record tell you? Start with two items that distinguish each other. Keep or drop a reading, admit a turn, then see what changes when the same pair is given a geometric interpretation.</p>
+<nav><a href="#logic">01 · Recovery</a><a href="#turns">02 · Memory</a><a href="#order">03 · Order</a><a href="#shape">04 · Geometry</a></nav>
+</header>
+<section id=logic><div class=tag>01 &nbsp; / &nbsp; Comparison and force</div>
+<h2>Which answers survive?</h2>
+<p>Let B(a,b) = 1. Write p = a ⊕ b and 0 = a ⊕ a. On a target w the readings are u = B(a,w) and v = B(b,w). Here d = u ⊕ v measures disagreement and j = uv asks whether both readings are positive.</p>
+<div class=controls><label>Keep <select id=rec><option value=d>d</option><option value=u>u</option><option value=v>v</option><option value=du>d and u</option><option value=uv>u and v</option><option value=empty>nothing</option></select></label>
+<label>Ask for <select id=ask><option value=j>j · both positive</option><option value=d>d · disagreement</option><option value=u>u · read a</option><option value=v>v · read b</option></select></label>
+<label><input type=checkbox id=zero checked>Include 0</label>
+<button id=reset>Reset</button></div>
+<div class=grid><div class=card>
+<table aria-label="Profiles and retained readings"><thead><tr><th>w</th><th>u</th><th>v</th><th>d</th><th>j</th><th>Kept</th><th>Asked</th></tr></thead><tbody id=rows></tbody></table>
+<p class=muted>Rows in amber share the retained record with a row giving a different answer. A profile is a list of answers to probes. Its label is a separate choice.</p></div>
+<div class=card aria-live=polite><h3>One group per attained record</h3>
+<table aria-label="Local force judgments"><thead><tr><th>Kept</th><th>Cases</th><th>Force</th></tr></thead><tbody id=fibres></tbody></table><div id=status class=note></div>
+<div id=cost></div></div></div>
+<p><strong>Try it.</strong> Keep d and ask for j. Add u to the record, then go back to d alone and exclude 0. Both changes remove a collision. Only the second changes which cases are admissible.</p>
+<details><summary>Read the checked .obl example</summary><pre id=source># One positive pair gives four different profiles.
+model OnePair {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+zero = other(a, a)
+p = other(a, b)
+case plane = [zero, a, b, p]
+read u = compare(a, plane)
+read v = compare(b, plane)
+read d = other(u, v)
+read j = change(u, v)
+
+# The profile p reads like d. Its reading differs from j.
+prove force(compare(zero, plane), 0, other(d, compare(p, plane)), 0)
+refute covers(d, j)
+prove force(d, 1, j, 0)
+prove force(d, 0, j, &quot;free&quot;)
+prove covers([u, v], j)
+prove covers([d, u], j)
+prove derive([u, v], j)
+refute build([u, v], [j], 0)
+prove build([u, v], [j], 1)
+# See ZeroBudget.obl and ZeroBudget.lean for the width-one lower bound.
+prove encode([u, v], j, 1, 1)
+prove encode([u, v], j, 2, 0)
+
+# The available turns are inputs to these tests.
+prove compile(plane, u, [turn(a)], 2)
+prove reuse(plane, u, [turn(a)])
+prove compile(plane, u, [turn(a), turn(b)], 4)
+refute reuse(plane, u, [turn(a), turn(b)])
+prove reuse(plane, [u, v], [turn(a), turn(b)])
+
+# Now exclude the zero case. The same truth column restricted to
+# a,b,p can be built for free in the affine bank with a constant.
+case live = [a, b, p]
+read r = compare(a, live)
+read s = compare(b, live)
+prove build([r, s], [change(r, s)], 0)
+prove compile(live, r, [turn(a), turn(b)], 3)
+</pre><p class=muted>These are fixed checks from OnePair.obl. The interactive tables use the same formulas in JavaScript. No compiler runs inside this page.</p></details>
+</section>
+<section id=turns><div class=tag>02 &nbsp; / &nbsp; Conditional actions</div>
+<h2>How much must the future remember?</h2>
+<p>Watch only u. A turn by c takes w to w ⊕ B(c,w)c. The table groups targets that give the same reading after every word made of the admitted turns, including the empty word. This example uses total turns, including silent calls.</p>
+<div class=grid><div class=card>
+<h3>Admitted continuations</h3><div class=controls>
+<label><input type=checkbox id=ta checked>Turn by a</label><label><input type=checkbox id=tb>Turn by b</label><label><input type=checkbox id=tz checked>Include 0</label></div>
+<table aria-label="Future classes"><thead id=thead></thead><tbody id=future></tbody></table>
+<div id=classes aria-live=polite class=note></div></div>
+<div class=card><h3>Make a call yourself</h3>
+<p>Start at b. After the first turn by a, both actors compare positively with p. Choose either one and watch the returned profile and the bit B(p,w).</p>
+<div class=controls><button class=primary id=doa>Apply a</button><button class=primary id=dob>Apply b</button><button id=start>Restart at b</button></div>
+<div aria-live=polite><small>Targets</small><div class=trace id=trail></div><small>B(p,w)</small><div class=trace id=bits></div><p id=last></p></div>
+<p class=muted>The two buttons test total turns independently of the menu at left. Only positive calls toggle the bit. Nothing in this model schedules a call.</p></div></div>
+</section>
+<section id=order><div class=tag>03 &nbsp; / &nbsp; Signed words</div><h2>What does order leave behind?</h2>
+<p>Choose a signed realization with a ↦ X and b ↦ Z. X swaps the two entries of a column and Z negates the second. A product acts from right to left. Labels combine by XOR, while moving Z past X multiplies by −1.</p>
+<div class=controls><label>First factor <select id=left><option>X</option><option>Z</option><option>XZ</option><option>I</option></select></label><label>Second factor <select id=right><option>Z</option><option>X</option><option>XZ</option><option>I</option></select></label></div>
+<div class=grid><div class=card><h3>Canonical products</h3><div id=prod class=eq></div></div><div class=card id=orderMsg aria-live=polite></div></div>
+<p class=muted>The labels keep enough information to predict the relative sign under this law. They alone cannot say which order was used.</p>
+</section>
+<section id=shape><div class=tag>04 &nbsp; / &nbsp; A meridian of the cone</div><h2>Where do two ends meet?</h2>
+<p>In the geometric model the interface is r + h = 1. A point below the apex with 1 − h ≤ r ≤ 1 defines a cell. Project it horizontally and vertically onto the interface. The setpoint depths are 1 − h and r.</p>
+<div class=grid><div class=card>
+<svg viewBox="0 0 390 340" role="img" aria-label="Meridian showing the interface and setpoints">
+<path d="M44 22 V292 H314 Z" fill="#e1f3ec"/><path d="M44 22 H314 V292 Z" fill="#f9e5ce"/>
+<path d="M44 22 V292 H382 M314 22 V292" stroke="#6b7774" fill="none"/>
+<path d="M44 22 L314 292" stroke="#08665f" stroke-width="2.8"/>
+<text x="24" y="24">A</text><text x="7" y="64">h</text><text x="361" y="313">r</text>
+<text x="31" y="312">0</text><text x="310" y="313">1</text><text x="68" y="251">Interior</text><text x="193" y="53">Exterior</text>
+<text x="109" y="115" transform="rotate(45 109 115)">r + h = 1</text>
+<path id=arms stroke="#963516" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+<g fill="#fff" stroke="#08665f" stroke-width="3"><circle id=rad cx="0" cy="0" r="6"/><circle id=vert cx="0" cy="0" r="6"/></g>
+<circle id=point r="5" fill="#962c0b" stroke="white" stroke-width="1.5"/>
+</svg>
+<p class=muted>The filled point is (r,h). Open circles are the setpoints. When r exceeds 1, the vertical setpoint lies outside the allowed segment.</p>
+</div>
+<div class=card>
+<div class=sliders><label for=r>Radius r</label><input id=r type=range min=0 max=19 value=12><output id=rv></output>
+<label for=h>Height h</label><input id=h type=range min=0 max=16 value=8><output id=hv></output></div>
+<div class=controls><button id=boundary>On interface</button><button id=outside>Sample cell</button><button id=apex>Apex</button></div>
+<div aria-live=polite id=region class=note></div><div id=det class=eq></div>
+<p class=muted>In the normalized symmetric form model x² + z² = r². The remainder M = ½((1 − h)I + xX + zZ) has 4 det M = (1 − h)² − r². The slider uses exact sixteenths. With r &gt; 1 the form has passed the positivity bound for a normalized state.</p></div></div>
+<p>Try h = ½ and r = ¾. The two arms each have coordinate difference ¼. The cell is admissible and strictly exterior. Moving to r = ½ makes the two setpoints coincide. The boundary still counts as a cell, while an active two-ended line requires distinct ends.</p>
+</section>
+<footer><p>Based on the Obelisk register F1–F22, the signed word product in ForceDictionary.lean, and the v6 projective chart. Sections 3 and 4 specify additional structures. The browser uses a finite illustration, with independent .obl and Lean checks for the computational example in the companion files.</p></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), set=(id,html)=>el(id).innerHTML=html;
+const names=['0','a','b','p'], all=[0,1,2,3], B=(a,w)=>((a>>1)&w&1)^((w>>1)&a&1), T=(a,w)=>w^(B(a,w)*a);
+const rows=all.map(w=>({w,u:B(1,w),v:B(2,w),d:B(3,w),j:B(1,w)*B(2,w)}));
+const tr=(cells,cls='')=>'<tr class="'+cls+'">'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+function logic(){
+ const R=el('rec').value,q=el('ask').value,z=el('zero').checked;
+ const cases=rows.slice(z?0:1), key=r=>R=='empty'?'∅':[...R].map(k=>r[k]).join('');
+ const g=new Map(); for(const r of cases){let k=key(r); if(!g.has(k))g.set(k,[]);g.get(k).push(r)}
+ const mixed=grp=>grp.some(r=>r[q]!=grp[0][q]);
+ set('rows',cases.map(r=>tr([names[r.w],r.u,r.v,r.d,r.j,key(r),r[q]],mixed(g.get(key(r)))?'hot':'')).join(''));
+ set('fibres',[...g].map(([k,a])=>tr([k,a.map(r=>names[r.w]).join(', '),mixed(a)?'Free':'Forced '+a[0][q]],mixed(a)?'hot':'good')).join(''));
+ const bad=[...g.values()].find(mixed);el('status').className='note '+(bad?'hot':'good');
+ if(bad){const a=bad[0],b=bad.find(r=>r[q]!=a[q]);set('status','<span class=big>Collision</span>'+names[a.w]+' and '+names[b.w]+' both retain '+key(a)+' but give '+a[q]+' and '+b[q]+'.')}
+ else set('status','<span class=big>Recoverable</span>Every attained record has a unique answer. The last column gives the decoder.');
+ const cost=q!='j'?'Only linear operations are needed.':z?'One product is necessary. Every affine column has even parity on these four rows. The j column has odd parity.':'Zero products suffice. On a, b, p the formula j = 1 ⊕ u ⊕ v holds.';
+ set('cost','<p class=muted><b>Building '+q+' directly from u, v and 1</b><br>'+cost+'</p>');
+}
+for(let k of ['zero','ask','rec'])el(k).onchange=logic;
+el('reset').onclick=()=>{el('zero').checked=true;el('ask').value='j';el('rec').value='d';logic()};logic();
+function futures(){
+ const domain=all.slice(el('tz').checked?0:1),acts=[1,2].filter(a=>el('t'+names[a]).checked);
+ let c=all.map(w=>B(1,w)),next;
+ for(let i=0;i<4;i++){let m=new Map();next=[];for(const w of domain){const k=[c[w],...acts.map(a=>c[T(a,w)])].join(',');if(!m.has(k))m.set(k,m.size);next[w]=m.get(k)}c=next}
+ const n=new Set(domain.map(w=>c[w])).size;
+ set('thead','<tr>'+['w','u now',...acts.map(a=>'u after '+names[a]),'Class'].map(x=>'<th>'+x+'</th>').join('')+'</tr>');
+ set('future',domain.map(w=>tr([names[w],B(1,w),...acts.map(a=>B(1,T(a,w))),c[w]])).join(''));
+ el('classes').className='note '+(n>2?'hot':'good');
+ set('classes','<span class=big>'+n+' future classes</span>'+(n>2?'b and p both read 1. A turn by b makes them read 1 and 0. The present bit loses a future distinction.':'Every admitted turn preserves u. Its two values suffice for all authorized futures.'));
+}
+for(let k of ['tz','ta','tb'])el(k).onchange=futures;futures();
+let path=[2];
+function show(a){const w=path.at(-1);if(a)path.push(T(a,w));
+ const visible=path.slice(-9),prefix=path.length>9?'… → ':'';
+ set('trail',prefix+visible.map(i=>names[i]).join(' → '));set('bits',prefix+visible.map(i=>B(3,i)).join(' → '));
+ set('last',a?'Turn by '+names[a]+' on '+names[w]+' was '+(B(a,w)?'positive.':'silent.'):'No turn yet.');}
+el('doa').onclick=()=>show(1);el('dob').onclick=()=>show(2);el('start').onclick=()=>{path=[2];show()};show();
+function product(){const L=['I','X','Z','XZ'],i=L.indexOf(el('left').value),j=L.indexOf(el('right').value);
+const mult=(u,v)=>L[u]+' · '+L[v]+' = '+(((u>>1)&v)?'−':'')+L[u^v];
+set('prod',mult(i,j)+'<br>'+mult(j,i));
+set('orderMsg','<span class=big>B = '+B(i,j)+'</span>'+ (B(i,j)?'The two orders give opposite signs.':'The two orders agree.')+' Both have label '+names[i^j]+'.')}
+el('left').onchange=el('right').onchange=product;product();
+function frac(n,d=16){while(!(n%2)&&d>1){n/=2;d/=2}return d==1?String(n):n+'/'+d}
+function geometry(){
+ const r=+el('r').value,h=+el('h').value,x=16-h,k=270/16,dx=44+r*k,dy=22+x*k,d=x*x-r*r;
+ const circle=(id,x,y)=>{el(id).setAttribute('cx',x);el(id).setAttribute('cy',y)};
+ circle('point',dx,dy);circle('rad',44+x*k,dy);circle('vert',dx,22+r*k);
+ el('vert').style.display=r>16?'none':'';
+ el('arms').setAttribute('d','M'+(44+x*k)+' '+dy+'H'+dx+(r<=16?'V'+(22+r*k):''));
+ set('rv',frac(r));set('hv',frac(h));
+ const cell=x>0&&x<=r&&r<=16;
+ const title=r>16?'Beyond the cell range':x==0?(r==0?'Apex A':'Above the allowed field'):d>0?'Interior':d==0?'Interface':'Strict exterior';
+ const desc=cell?(d==0?'One setpoint counted twice.':'Two distinct ends with depths '+frac(x)+' and '+frac(r)+'.'):(x==0&&r==0?'The remainder vanishes.':'This point is outside the set of cells.');
+ el('region').className='note '+(cell?'good':'hot');
+ set('region','<span class=big>'+title+'</span>'+desc);
+ set('det','r + h − 1 = '+frac(r+h-16)+'<br>4 det M = '+frac(d,256));
+}
+el('r').oninput=el('h').oninput=geometry;
+el('outside').onclick=()=>{el('r').value=12;el('h').value=8;geometry()};
+el('boundary').onclick=()=>{if(+el('h').value===16)el('h').value=8;el('r').value=16-el('h').value;geometry()};
+el('apex').onclick=()=>{el('r').value=0;el('h').value=16;geometry()};geometry();
+</script></html>

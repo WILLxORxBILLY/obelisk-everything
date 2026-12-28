@@ -1,0 +1,137 @@
+Source 5d1b7f059cfdf9a834c082bda4a2f759b63b3e6d
+LEAN_PATH=/workspace/scratch/obelisk/preservation/final/olean CARGO_TARGET_DIR=/workspace/scratch/obelisk/preservation/final/target
+[/workspace/scratch/obelisk/preservation/final/source] lean --version -> 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+[/workspace/scratch/obelisk/preservation/final/source] rustc --version -> 0
+rustc 1.90.0 (1159e78c4 2025-09-14)
+[/workspace/scratch/obelisk/preservation/final/source] cargo --version -> 0
+cargo 1.90.0 (840b83a10 2025-07-30)
+3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+[/workspace/scratch/obelisk/preservation/final/build/w/fundamental/rust] cargo build --locked -> 0
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang dict -> 0
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/inputs/1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/examples/01_otherness_and_charges.obl -> 0
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/inputs/1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/examples/02_three_slot_quaternion_sign.obl -> 0
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/inputs/1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/examples/03_participation_and_wiring.obl -> 0
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/inputs/1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/examples/04_operational_memory_and_permissions.obl -> 0
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/inputs/1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/examples/05_shared_cost_and_cancellation.obl -> 0
+[/workspace/scratch/obelisk/preservation/final/source] lean -o /workspace/scratch/obelisk/preservation/final/olean/Obelisk/Primitives.olean Obelisk/Primitives.lean -> 0
+[/workspace/scratch/obelisk/preservation/final/source] lean -o /workspace/scratch/obelisk/preservation/final/olean/Obelisk/Recovery.olean Obelisk/Recovery.lean -> 0
+[/workspace/scratch/obelisk/preservation/final/source] lean -o /workspace/scratch/obelisk/preservation/final/olean/Obelisk/ExteriorField.olean Obelisk/ExteriorField.lean -> 0
+[/workspace/scratch/obelisk/preservation/final/source] lean -o /workspace/scratch/obelisk/preservation/final/olean/Obelisk/Distinctions.olean Obelisk/Distinctions.lean -> 0
+[/workspace/scratch/obelisk/preservation/final/source] lean -o /workspace/scratch/obelisk/preservation/final/olean/Obelisk/SharedPorts.olean Obelisk/SharedPorts.lean -> 0
+[/workspace/scratch/obelisk/preservation/final/source] lean -o /workspace/scratch/obelisk/preservation/final/olean/Obelisk/Geometry.olean Obelisk/Geometry.lean -> 0
+[/workspace/scratch/obelisk/preservation/final/source] lean -o /workspace/scratch/obelisk/preservation/final/olean/Obelisk/Readings/Games/TwoPort.olean Obelisk/Readings/Games/TwoPort.lean -> 0
+[/workspace/scratch/obelisk/preservation/final/source] lean -o /workspace/scratch/obelisk/preservation/final/olean/Obelisk/Readings/Games/PortGraph.olean Obelisk/Readings/Games/PortGraph.lean -> 0
+[/workspace/scratch/obelisk/preservation/final/source] lean -o /workspace/scratch/obelisk/preservation/final/olean/Obelisk/Pairs.olean Obelisk/Pairs.lean -> 0
+[/workspace/scratch/obelisk/preservation/final/source] lean -o /workspace/scratch/obelisk/preservation/final/olean/Obelisk/EndpointKernel.olean Obelisk/EndpointKernel.lean -> 0
+[/workspace/scratch/obelisk/preservation/final/source] lean -o /workspace/scratch/obelisk/preservation/final/olean/Obelisk/Readings/Games/Tables.olean Obelisk/Readings/Games/Tables.lean -> 0
+[/workspace/scratch/obelisk/preservation/final/source] lean -o /workspace/scratch/obelisk/preservation/final/olean/Obelisk/Readings/Games/Split.olean Obelisk/Readings/Games/Split.lean -> 0
+[/workspace/scratch/obelisk/preservation/final/source] lean -o /workspace/scratch/obelisk/preservation/final/olean/Obelisk/Readings/Games/Triangle.olean Obelisk/Readings/Games/Triangle.lean -> 0
+[/workspace/scratch/obelisk/preservation/final/source] lean -o /workspace/scratch/obelisk/preservation/final/olean/ObeliskV6/Forms/HarmonicQuadruple.olean ObeliskV6/Forms/HarmonicQuadruple.lean -> 0
+[/workspace/scratch/obelisk/preservation/final/source] lean -o /workspace/scratch/obelisk/preservation/final/olean/ObeliskV6/Forms/BinaryForm.olean ObeliskV6/Forms/BinaryForm.lean -> 0
+[/workspace/scratch/obelisk/preservation/final/source] lean -o /workspace/scratch/obelisk/preservation/final/olean/ObeliskV6/Forms/Traceless.olean ObeliskV6/Forms/Traceless.lean -> 0
+[/workspace/scratch/obelisk/preservation/final/source] lean -o /workspace/scratch/obelisk/preservation/final/olean/ObeliskV6/Forms/SharedPort.olean ObeliskV6/Forms/SharedPort.lean -> 0
+[/workspace/scratch/obelisk/preservation/final/source] lean -o /workspace/scratch/obelisk/preservation/final/olean/Fundamental.olean Fundamental.lean -> 0
+[/workspace/scratch/obelisk/preservation/final/source] lean -o /workspace/scratch/obelisk/preservation/final/olean/UnifiedDots.olean UnifiedDots.lean -> 0
+[/workspace/scratch/obelisk/preservation/final/source] lean -o /workspace/scratch/obelisk/preservation/final/olean/ForceDictionary.olean ForceDictionary.lean -> 0
+[/workspace/scratch/obelisk/preservation/final/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/preservation/final/olean/PairBridge.olean PairBridge.lean -> 0
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/obelisk-everything/new/preservation/Survival.obl -> 0
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Survival-flipped-0.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Survival-flipped-1.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Survival-flipped-2.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Survival-flipped-3.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Survival-flipped-4.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Survival-flipped-5.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Survival-flipped-6.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Survival-flipped-7.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Survival-flipped-8.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Survival-flipped-9.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Survival-flipped-10.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Survival-flipped-11.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Survival-flipped-12.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Survival-flipped-13.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Survival-flipped-14.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Survival-flipped-15.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Survival-flipped-16.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Survival-flipped-17.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Survival-flipped-18.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Survival-flipped-19.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Survival-flipped-20.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Survival-flipped-21.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang certify /workspace/obelisk-everything/new/preservation/Survival.obl /workspace/scratch/obelisk/preservation/final/Survival.raw.lean -> 2
+[/workspace/scratch/obelisk/preservation/final/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/preservation/final/olean/Survival.olean Survival.lean -> 0
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/obelisk-everything/new/preservation/Transfer.obl -> 0
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Transfer-flipped-0.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Transfer-flipped-1.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Transfer-flipped-2.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Transfer-flipped-3.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Transfer-flipped-4.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Transfer-flipped-5.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Transfer-flipped-6.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Transfer-flipped-7.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Transfer-flipped-8.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Transfer-flipped-9.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Transfer-flipped-10.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Transfer-flipped-11.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Transfer-flipped-12.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Transfer-flipped-13.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Transfer-flipped-14.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Transfer-flipped-15.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Transfer-flipped-16.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Transfer-flipped-17.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Transfer-flipped-18.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Transfer-flipped-19.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Transfer-flipped-20.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Transfer-flipped-21.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Transfer-flipped-22.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Transfer-flipped-23.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Transfer-flipped-24.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Transfer-flipped-25.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang certify /workspace/obelisk-everything/new/preservation/Transfer.obl /workspace/scratch/obelisk/preservation/final/Transfer.raw.lean -> 2
+[/workspace/scratch/obelisk/preservation/final/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/preservation/final/olean/Transfer.olean Transfer.lean -> 0
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/obelisk-everything/new/preservation/MoreRoom.obl -> 0
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/MoreRoom-flipped-0.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/MoreRoom-flipped-1.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/MoreRoom-flipped-2.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/MoreRoom-flipped-3.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/MoreRoom-flipped-4.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/MoreRoom-flipped-5.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/MoreRoom-flipped-6.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/MoreRoom-flipped-7.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/MoreRoom-flipped-8.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/MoreRoom-flipped-9.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/MoreRoom-flipped-10.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/MoreRoom-flipped-11.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/MoreRoom-flipped-12.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/MoreRoom-flipped-13.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/MoreRoom-flipped-14.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/MoreRoom-flipped-15.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/MoreRoom-flipped-16.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang certify /workspace/obelisk-everything/new/preservation/MoreRoom.obl /workspace/scratch/obelisk/preservation/final/MoreRoom.raw.lean -> 2
+[/workspace/scratch/obelisk/preservation/final/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/preservation/final/olean/MoreRoom.olean MoreRoom.lean -> 0
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/obelisk-everything/new/preservation/Original.obl -> 0
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Original-flipped-0.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Original-flipped-1.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Original-flipped-2.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Original-flipped-3.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Original-flipped-4.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Original-flipped-5.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Original-flipped-6.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Original-flipped-7.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Original-flipped-8.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Original-flipped-9.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Original-flipped-10.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Original-flipped-11.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Original-flipped-12.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Original-flipped-13.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Original-flipped-14.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Original-flipped-15.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Original-flipped-16.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Original-flipped-17.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Original-flipped-18.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/preservation/final/Original-flipped-19.obl -> 2
+[/workspace/scratch/obelisk/preservation/final/source] /workspace/scratch/obelisk/preservation/final/target/debug/obelisk-lang certify /workspace/obelisk-everything/new/preservation/Original.obl /workspace/scratch/obelisk/preservation/final/Original.raw.lean -> 2
+[/workspace/scratch/obelisk/preservation/final/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/preservation/final/olean/Original.olean Original.lean -> 0
+[/workspace/scratch/obelisk/preservation/final/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/preservation/final/olean/Principles.olean Principles.lean -> 0
+[/workspace/scratch/obelisk/preservation/final/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/preservation/final/olean/Plane.olean Plane.lean -> 0
+[/workspace/scratch/obelisk/preservation/final/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/preservation/final/olean/Checks.olean Checks.lean -> 0

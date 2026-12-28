@@ -1,0 +1,44 @@
+# Fixed three-profile carrier. Transform lists are arguments to a test.
+model WhichTurns {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+p = produce(a, b)
+case live = [a, b, p]
+read ra = compare(a, live)
+read rb = compare(b, live)
+read rp = compare(p, live)
+prove compile(live, ra, [turn(a)], 2)
+prove reuse(live, ra, [turn(a)])
+prove compile(live, ra, [turn(a), turn(b)], 3)
+refute reuse(live, ra, [turn(a), turn(b)])
+prove compile(live, ra, [turn(b), turn(a)], 3)
+prove reuse(live, [ra, rb], [turn(a), turn(b)])
+prove reuse(live, [ra, rb], [turn(b), turn(a)])
+refute reuse(live, rp, [turn(a), turn(b)])
+prove compile(live, rp, [turn(a), turn(b)], 3)
+# Silent a against a. The total expressions return different profiles.
+case two = [turn(a, a), produce(a, a)]
+read same = compare(a, two)
+prove force(same, 0, compare(b, two), "free")
+
+# Test both possible completions, never designate one. A bit denotes the
+# transform index in [turn(a), turn(b)]. rb tests b, ra tests a.
+# At a only b is positive, at b only a, at p either.
+read both = change(ra, rb)
+read left = other(rb, both)
+read right = rb
+read none = other(ra, ra)
+# For a selector s, the chosen comparison is ra XOR s*(ra XOR rb).
+read hitLeft = other(ra, change(left, other(ra, rb)))
+read hitRight = other(ra, change(right, other(ra, rb)))
+prove force(none, 0, hitLeft, 1)
+prove force(none, 0, hitRight, 1)
+prove force(ra, 0, left, 1)
+prove force(ra, 0, right, 1)
+prove force(rb, 0, left, 0)
+prove force(rb, 0, right, 0)
+prove force(both, 1, left, 0)
+prove force(both, 1, right, 1)
+prove covers([ra, rb], left)
+prove covers([ra, rb], right)

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · What survives the next contact?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ed;color:#172d31;font:16px/1.5 system-ui,sans-serif}main{max-width:990px;margin:auto;padding:clamp(18px,5vw,52px) 18px 42px}header{border-top:4px solid;padding-top:14px}h1,h2,p{margin:0 0 12px}h1{font:500 clamp(32px,5vw,54px)/1.05 Georgia,serif;letter-spacing:-.035em;margin-top:18px}h2{font-size:19px;line-height:1.25}header p{max-width:760px}.tag,small{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#38615f}.choice,.grid,.counts{display:flex;flex-wrap:wrap;gap:10px}button,select{color:#14373b;border:1px solid #8caaa3;background:#fffefa;border-radius:6px;padding:9px 12px;font:600 15px system-ui}button,select,input{cursor:pointer}button:hover,button[aria-pressed=true]{background:#144b47;color:#fff}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d57032;outline-offset:3px}.counts{gap:0;margin:24px 0;border-block:1px solid #adbdb7}.counts>div{flex:1;padding:14px 4px 15px}.counts b{display:block;font:34px/1.2 Georgia,serif;color:#195448}.counts span{font-size:14px;display:block;padding-right:5px}.grid{gap:16px;margin:16px 0}.box{flex:1 1 335px;min-width:0;border:1px solid #c3cec7;background:#fffefa;padding:20px;border-radius:10px}.box p{font-size:15px}table{border-collapse:collapse;table-layout:fixed;width:100%;text-align:left;font-size:14px}td,th{padding:8px 2px;border-bottom:1px solid #e2e6df}th{font-size:12px;color:#48605c}td{font:600 16px ui-monospace,monospace}.route{color:#9c471b}select{width:92%;padding:5px}input{vertical-align:middle;width:55%;accent-color:#156456}label{font-weight:600}.hidden{color:#923912}.ok{color:#11624b}#groups{font:600 21px/1.5 ui-monospace,monospace;letter-spacing:-.04em}#future{margin-top:14px}#known{margin:14px 0 0}footer{font-size:14px;color:#455854;max-width:800px}a{color:#175851}code{font-size:.95em}summary{cursor:pointer;color:#134f4a;font-weight:600}details{margin:10px 0 20px}#list{max-height:300px;overflow:auto}#list button{font:15px ui-monospace,monospace;padding:5px}#list td{font-size:14px}#elapse{font-size:15px}@media(max-width:480px){.box{padding:14px}.counts span{font-size:12px}.choice{gap:6px}button{padding:8px}}
+</style>
+<main>
+<header><div class="tag">Obelisk &nbsp; / &nbsp; Two ends &nbsp; / &nbsp; Paired.obl</div>
+<h1>What survives the next contact?</h1>
+<p>The first end is always A. We have seen AB become AC. Each time a line appears, use the same successful right composition for that line. Change the next contacts to see what can still be known about the origin.</p></header>
+<div class="counts">
+<div><b id="total"></b><span>Choices after the observed move</span></div>
+<div><b id="perms"></b><span>Preserve all origins at every known count</span></div>
+<div><b id="survive"></b><span>Keep any distinction without a count</span></div>
+</div>
+<div class="choice">
+<button id="pair">Two pairs</button><button id="cycle">One cycle</button><button id="merge">A collision</button>
+</div>
+<div class="grid">
+<section class="box"><h2>Choose the next line</h2>
+<p>A move from AB to AC uses BC. A return to the same second end would require a one-end operand.</p>
+<table><thead><tr><th>Present</th><th>Operand</th><th>Result</th></tr></thead><tbody id="rows"></tbody></table>
+</section>
+<section class="box" aria-live="polite"><h2>With a known count</h2>
+<label id="elapse">Steps &nbsp;<input type="range" id="n" min="0" max="12" value="2"><output id="num" for="n">2</output></label>
+<table id="future"><thead><tr><th>Origin</th><th>After one</th><th id="after">At step 2</th></tr></thead><tbody id="paths"></tbody></table>
+<p id="known"></p></section>
+</div>
+<section class="box" aria-live="polite">
+<h2>With only the present line</h2><p>Pool every possible origin and every step count, including zero. An origin and its successor can show exactly the same line at different counts. Link them, then follow those links in either direction.</p>
+<div id="groups"></div><p id="why"></p>
+</section>
+<details><summary>Inspect all 27 choices</summary>
+<p>Each entry gives the new second ends in B, C, D, E order. Select any row to try it above.</p>
+<div id="list"><table><thead><tr><th>New ends</th><th>All origins at each count</th><th>Groups without count</th></tr></thead><tbody id="bank"></tbody></table></div>
+</details>
+<footer>This is a finite illustration of <a href="Paired.obl">Paired.obl</a>. Every row describes a candidate policy conditional on moving. The test never initiates a contact. <a href="README.md">Read the derivation</a> · <a href="Policies.lean">See the proof</a></footer>
+</main>
+<script id="model">
+const letters = [..."BCDE"], indexes = [0,1,2,3];
+const options = i => i===0 ? [1] : indexes.filter(j=>j!==i);
+const all = indexes.reduce((bank,i)=>bank.flatMap(prefix=>options(i).map(j=>[...prefix,j])),[[]]);
+function groups(f){
+  let labels = [...indexes];
+  f.forEach((y,x)=>{
+    const old = labels[y], next = labels[x];
+    labels = labels.map(k => k===old ? next : k)
+  });
+  return [...new Set(labels)].map(k=>indexes.filter(j=>labels[j]===k));
+}
+const injective = f=>new Set(f).size===4;
+function power(f,n){
+  let y = [...indexes];
+  for(let k=0;k<n;k++) y = y.map(x=>f[x]);
+  return y;
+}
+const examples = {pair:[1,0,3,2],cycle:[1,2,3,0],merge:[1,0,0,0]};
+const summary = [all.length,all.filter(injective).length,all.filter(f=>groups(f).length>1).length];
+</script>
+<script>
+const el = id=>document.getElementById(id);
+const line = i=>'A'+letters[i];
+const fmt = f=>f.map(x=>letters[x]).join(' ');
+let f = examples.pair.slice();
+['total','perms','survive'].forEach((id,i)=>el(id).textContent=summary[i]);
+el('rows').innerHTML=indexes.map(i=>'<tr><td>'+line(i)+'</td><td class="route" id="op'+i+'"></td><td>'+(i===0?'AC ✓':'<select id="to'+i+'" aria-label="Result from '+line(i)+'">'+options(i).map(j=>'<option value="'+j+'">'+line(j)+'</option>').join('')+'</select>')+'</td></tr>').join('');
+function render(){
+  const n = Number(el('n').value), next=power(f,n), k = new Set(next).size;
+  el('num').textContent=n;
+  el('after').textContent='At step '+n;
+  for (const i of indexes){
+    el('op'+i).textContent=letters[i]+letters[f[i]];
+    if(i) el('to'+i).value=f[i];
+  }
+  for (const [id,v] of Object.entries(examples)) el(id).setAttribute('aria-pressed',String(fmt(v)===fmt(f)));
+  el('paths').innerHTML=indexes.map(i=>'<tr><td>'+line(i)+'</td><td>'+line(f[i])+'</td><td class="'+(next.indexOf(next[i])!==next.lastIndexOf(next[i])?'hidden':'ok')+'">'+line(next[i])+'</td></tr>').join('');
+  el('known').textContent=k+' distinct results at this count. '+(injective(f)?'All four origins are recoverable at every known count.':'At least two origins merge at step one.');
+  const g=groups(f);
+  el('groups').textContent=g.map(s=>'{'+s.map(line).join(', ')+'}').join('   |   ');
+  el('groups').className=g.length===1?'hidden':'ok';
+  el('why').textContent=g.length===1?'All four states are linked. Every answer that survives without a step count must be constant.':'The two groups stay separate. The bit “B or C” survives every step. The original member of each pair is ambiguous without a step count.';
+}
+function loadChoice(v){ f=v.slice();render() }
+for(const i of [1,2,3]) el('to'+i).onchange=e=>{f[i]=Number(e.target.value);render()};
+for(const [id,v] of Object.entries(examples)) el(id).onclick=()=>loadChoice(v);
+el('n').oninput=render;
+el('bank').innerHTML=all.map((v,i)=>'<tr><td><button id="r'+i+'">'+fmt(v)+'</button></td><td>'+(injective(v)?'Yes':'No')+'</td><td>'+groups(v).length+'</td></tr>').join('');
+all.forEach((v,i)=>el('r'+i).onclick=()=>{loadChoice(v);el('rows').scrollIntoView({block:'center'})});
+render();
+</script>
+</html>

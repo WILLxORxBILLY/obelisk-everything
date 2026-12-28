@@ -1,0 +1,57 @@
+# Every outgoing right composition on this four-port model with first end A.
+# Keep three distinct second ends. Two positive choices at every state.
+model Continuing {
+  port [A = [1,0], B = [0,1], C = [1,1], D = [1,-1]]
+}
+line ab = line(A,B)
+line ac = line(A,C)
+line ad = line(A,D)
+line bc = line(B,C)
+line bd = line(B,D)
+line cb = line(C,B)
+line cd = line(C,D)
+line db = line(D,B)
+line dc = line(D,C)
+prove compose(ab,bc)
+prove compose(ab,bd)
+prove compose(ac,cb)
+prove compose(ac,cd)
+prove compose(ad,db)
+prove compose(ad,dc)
+case start = [ab,ac,ad]
+read u = compare(B,start)
+read v = compare(C,start)
+read w = compare(D,start)
+prove perp([u,v])
+prove reuse(start,[u,v],[compose(bc),compose(bd),compose(cb),compose(cd),compose(db),compose(dc)])
+# Two present-only choices. Each goes to a different second end, every time.
+case forward = [compose(ab,bc),compose(ac,cd),compose(ad,db)]
+case reverse = [compose(ab,bd),compose(ac,cb),compose(ad,dc)]
+read fb = compare(B,forward)
+read fc = compare(C,forward)
+read rb = compare(B,reverse)
+read rc = compare(C,reverse)
+prove perp([fb,fc])
+prove perp([rb,rc])
+prove covers([fb,fc],u)
+prove covers([fb,fc],v)
+prove covers([rb,rc],u)
+prove covers([rb,rc],v)
+read zero = other(u,u)
+prove force(zero,0,other(fb,w),0)
+prove force(zero,0,other(fc,u),0)
+prove force(zero,0,other(rb,v),0)
+prove force(zero,0,other(rc,w),0)
+# Include the six other policies. Letter at each position is the actual new end.
+case cbb = [compose(ab,bc),compose(ac,cb),compose(ad,db)]
+case cbc = [compose(ab,bc),compose(ac,cb),compose(ad,dc)]
+case cdc = [compose(ab,bc),compose(ac,cd),compose(ad,dc)]
+case dbb = [compose(ab,bd),compose(ac,cb),compose(ad,db)]
+case ddb = [compose(ab,bd),compose(ac,cd),compose(ad,db)]
+case ddc = [compose(ab,bd),compose(ac,cd),compose(ad,dc)]
+refute perp([compare(B,cbb),compare(C,cbb)])
+refute perp([compare(B,cbc),compare(C,cbc)])
+refute perp([compare(B,cdc),compare(C,cdc)])
+refute perp([compare(B,dbb),compare(C,dbb)])
+refute perp([compare(B,ddb),compare(C,ddb)])
+refute perp([compare(B,ddc),compare(C,ddc)])

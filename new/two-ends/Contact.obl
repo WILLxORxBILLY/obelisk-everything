@@ -1,0 +1,27 @@
+# A is the common direction (1,0). The other coordinate is t in (t,1).
+# The pairs (B,C) and (C,D) have t = (0,1) and (1,2).
+model Contact {
+  port [A = [1,0], B = [0,1], C = [1,1], D = [2,1]]
+}
+line ba = line(B,A)
+line ac = line(A,C)
+line ca = line(C,A)
+line ad = line(A,D)
+line bc = compose(ba,ac)
+line cd = compose(ca,ad)
+prove compose(ba,ac)
+prove compose(ca,ad)
+prove witness(ba,ba,ac)
+prove witness(ba,ca,ad)
+refute witness(bc,ba,ac)
+refute witness(bc,ca,ad)
+case before = [ba,ca]
+case after = [bc,cd]
+read wasB = compare(B,before)
+refute covers(compare(A,before),wasB)
+prove covers(compare(B,after),wasB)
+prove perp([compare(B,after)])
+# Swapping bridge order or reading the same two-port form twice can
+# degenerate. Here [BA,AB] = 0. A zero witness test alone then says nothing.
+line ab = line(A,B)
+prove witness(cd,ba,ab)

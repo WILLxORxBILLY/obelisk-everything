@@ -1,0 +1,69 @@
+# Cases are candidate expressions, not events. No chooser or guard is supplied.
+model AfterWitness {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+p = produce(a, b)
+zero = other(a, a)
+
+# One pair. Direction differs but the returned profile agrees.
+case who = [a, b]
+case first = [turn(a, b), turn(b, a)]
+read same = compare(zero, who)
+read side = compare(a, who)
+prove force(same, 0, side, "free")
+prove force(same, 0, compare(a, first), 1)
+prove force(same, 0, compare(b, first), 1)
+prove covers(same, [compare(a, first), compare(b, first)])
+
+# Suppose p is retained alongside a and b. Hold the target p fixed.
+# Row 0 tests a on p, row 1 tests b on p. Both comparisons are positive.
+case now = [p, p]
+case after = [turn(a, p), turn(b, p)]
+case made = [produce(a, p), produce(b, p)]
+read before = [compare(a, now), compare(b, now), compare(p, now)]
+read pos = compare(p, who)
+read ra = compare(a, after)
+read rb = compare(b, after)
+read rp = compare(p, after)
+prove force(same, 0, pos, 1)
+prove covers(same, before)
+refute covers([before, pos], side)
+refute covers([before, pos], ra)
+refute covers([before, pos], rb)
+prove force(pos, 1, ra, "free")
+prove force(pos, 1, rb, "free")
+prove force(pos, 1, rp, 1)
+prove force(same, 0, other(ra, compare(a, made)), 0)
+prove force(same, 0, other(rb, compare(b, made)), 0)
+prove covers([before, side], [ra, rb, rp])
+prove covers(ra, side)
+
+# A common next observation need not survive even one further common turn.
+case later = [turn(a, turn(a, p)), turn(a, turn(b, p))]
+refute covers(rp, compare(p, later))
+prove force(rp, 1, compare(p, later), "free")
+# Reindex the same alternatives. The witnesses exchange indices.
+case backwards = [turn(b, p), turn(a, p)]
+prove force(same, 0, compare(a, backwards), "free")
+
+# If any of the three positive pairs can be used, each probe is free.
+case outputs = [produce(a, b), produce(a, p), produce(b, p)]
+read unmarked = compare(zero, outputs)
+prove force(unmarked, 0, compare(a, outputs), "free")
+prove force(unmarked, 0, compare(b, outputs), "free")
+prove force(unmarked, 0, compare(p, outputs), "free")
+prove perp([compare(a, outputs), compare(b, outputs)])
+
+# Exactly the four positive applications of the two named turns on a,b,p.
+# Read B(p,-) before and after. Both permitted and silent cases are tested
+# as expressions. No action is required to occur.
+case inputPos = [b, p, a, p]
+case outputPos = [turn(a, b), turn(a, p), turn(b, a), turn(b, p)]
+read was = compare(p, inputPos)
+read nowP = compare(p, outputPos)
+prove force(was, 0, nowP, 1)
+prove force(was, 1, nowP, 0)
+prove covers(was, nowP)
+case silent = [turn(a, a), turn(b, b)]
+prove force(same, 0, compare(p, silent), 1)

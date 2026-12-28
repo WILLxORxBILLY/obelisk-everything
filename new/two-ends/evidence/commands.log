@@ -1,0 +1,187 @@
+Source 5d1b7f059cfdf9a834c082bda4a2f759b63b3e6d
+LEAN_PATH=/workspace/scratch/obelisk/ends/final/olean CARGO_TARGET_DIR=/workspace/scratch/obelisk/ends/final/target
+[/workspace/scratch/obelisk/ends/final/source] lean --version -> 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+[/workspace/scratch/obelisk/ends/final/source] rustc --version -> 0
+rustc 1.90.0 (1159e78c4 2025-09-14)
+[/workspace/scratch/obelisk/ends/final/source] cargo --version -> 0
+cargo 1.90.0 (840b83a10 2025-07-30)
+3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+[/workspace/scratch/obelisk/ends/final/build/w/fundamental/rust] cargo build --locked -> 0
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang dict -> 0
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/inputs/1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/examples/01_otherness_and_charges.obl -> 0
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/inputs/1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/examples/02_three_slot_quaternion_sign.obl -> 0
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/inputs/1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/examples/03_participation_and_wiring.obl -> 0
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/inputs/1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/examples/04_operational_memory_and_permissions.obl -> 0
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/inputs/1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/examples/05_shared_cost_and_cancellation.obl -> 0
+[/workspace/scratch/obelisk/ends/final/source] lean -o /workspace/scratch/obelisk/ends/final/olean/Obelisk/Primitives.olean Obelisk/Primitives.lean -> 0
+[/workspace/scratch/obelisk/ends/final/source] lean -o /workspace/scratch/obelisk/ends/final/olean/Obelisk/Recovery.olean Obelisk/Recovery.lean -> 0
+[/workspace/scratch/obelisk/ends/final/source] lean -o /workspace/scratch/obelisk/ends/final/olean/Obelisk/ExteriorField.olean Obelisk/ExteriorField.lean -> 0
+[/workspace/scratch/obelisk/ends/final/source] lean -o /workspace/scratch/obelisk/ends/final/olean/Obelisk/Distinctions.olean Obelisk/Distinctions.lean -> 0
+[/workspace/scratch/obelisk/ends/final/source] lean -o /workspace/scratch/obelisk/ends/final/olean/Obelisk/SharedPorts.olean Obelisk/SharedPorts.lean -> 0
+[/workspace/scratch/obelisk/ends/final/source] lean -o /workspace/scratch/obelisk/ends/final/olean/Obelisk/Geometry.olean Obelisk/Geometry.lean -> 0
+[/workspace/scratch/obelisk/ends/final/source] lean -o /workspace/scratch/obelisk/ends/final/olean/Obelisk/Readings/Games/TwoPort.olean Obelisk/Readings/Games/TwoPort.lean -> 0
+[/workspace/scratch/obelisk/ends/final/source] lean -o /workspace/scratch/obelisk/ends/final/olean/Obelisk/Readings/Games/PortGraph.olean Obelisk/Readings/Games/PortGraph.lean -> 0
+[/workspace/scratch/obelisk/ends/final/source] lean -o /workspace/scratch/obelisk/ends/final/olean/Obelisk/Pairs.olean Obelisk/Pairs.lean -> 0
+[/workspace/scratch/obelisk/ends/final/source] lean -o /workspace/scratch/obelisk/ends/final/olean/Obelisk/EndpointKernel.olean Obelisk/EndpointKernel.lean -> 0
+[/workspace/scratch/obelisk/ends/final/source] lean -o /workspace/scratch/obelisk/ends/final/olean/Obelisk/Readings/Games/Tables.olean Obelisk/Readings/Games/Tables.lean -> 0
+[/workspace/scratch/obelisk/ends/final/source] lean -o /workspace/scratch/obelisk/ends/final/olean/Obelisk/Readings/Games/Split.olean Obelisk/Readings/Games/Split.lean -> 0
+[/workspace/scratch/obelisk/ends/final/source] lean -o /workspace/scratch/obelisk/ends/final/olean/Obelisk/Readings/Games/Triangle.olean Obelisk/Readings/Games/Triangle.lean -> 0
+[/workspace/scratch/obelisk/ends/final/source] lean -o /workspace/scratch/obelisk/ends/final/olean/ObeliskV6/Forms/HarmonicQuadruple.olean ObeliskV6/Forms/HarmonicQuadruple.lean -> 0
+[/workspace/scratch/obelisk/ends/final/source] lean -o /workspace/scratch/obelisk/ends/final/olean/ObeliskV6/Forms/BinaryForm.olean ObeliskV6/Forms/BinaryForm.lean -> 0
+[/workspace/scratch/obelisk/ends/final/source] lean -o /workspace/scratch/obelisk/ends/final/olean/ObeliskV6/Forms/Traceless.olean ObeliskV6/Forms/Traceless.lean -> 0
+[/workspace/scratch/obelisk/ends/final/source] lean -o /workspace/scratch/obelisk/ends/final/olean/ObeliskV6/Forms/SharedPort.olean ObeliskV6/Forms/SharedPort.lean -> 0
+[/workspace/scratch/obelisk/ends/final/source] lean -o /workspace/scratch/obelisk/ends/final/olean/Fundamental.olean Fundamental.lean -> 0
+[/workspace/scratch/obelisk/ends/final/source] lean -o /workspace/scratch/obelisk/ends/final/olean/UnifiedDots.olean UnifiedDots.lean -> 0
+[/workspace/scratch/obelisk/ends/final/source] lean -o /workspace/scratch/obelisk/ends/final/olean/ForceDictionary.olean ForceDictionary.lean -> 0
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/obelisk-everything/new/two-ends/Junction.obl -> 0
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Junction-flipped-0.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Junction-flipped-1.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Junction-flipped-2.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Junction-flipped-3.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Junction-flipped-4.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Junction-flipped-5.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Junction-flipped-6.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Junction-flipped-7.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Junction-flipped-8.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Junction-flipped-9.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Junction-flipped-10.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Junction-flipped-11.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Junction-flipped-12.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Junction-flipped-13.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Junction-flipped-14.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Junction-flipped-15.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Junction-flipped-16.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Junction-flipped-17.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Junction-flipped-18.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Junction-flipped-19.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Junction-flipped-20.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Junction-flipped-21.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Junction-flipped-22.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Junction-flipped-23.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Junction-flipped-24.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang certify /workspace/obelisk-everything/new/two-ends/Junction.obl /workspace/scratch/obelisk/ends/final/Junction.raw.lean -> 2
+[/workspace/scratch/obelisk/ends/final/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/ends/final/olean/Junction.olean Junction.lean -> 0
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/obelisk-everything/new/two-ends/Roles.obl -> 0
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Roles-flipped-0.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Roles-flipped-1.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Roles-flipped-2.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Roles-flipped-3.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Roles-flipped-4.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Roles-flipped-5.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Roles-flipped-6.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Roles-flipped-7.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Roles-flipped-8.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Roles-flipped-9.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Roles-flipped-10.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Roles-flipped-11.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Roles-flipped-12.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Roles-flipped-13.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Roles-flipped-14.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Roles-flipped-15.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Roles-flipped-16.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang certify /workspace/obelisk-everything/new/two-ends/Roles.obl /workspace/scratch/obelisk/ends/final/Roles.raw.lean -> 2
+[/workspace/scratch/obelisk/ends/final/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/ends/final/olean/Roles.olean Roles.lean -> 0
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/obelisk-everything/new/two-ends/Incidence.obl -> 0
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Incidence-flipped-0.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Incidence-flipped-1.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Incidence-flipped-2.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Incidence-flipped-3.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Incidence-flipped-4.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Incidence-flipped-5.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Incidence-flipped-6.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Incidence-flipped-7.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Incidence-flipped-8.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Incidence-flipped-9.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Incidence-flipped-10.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Incidence-flipped-11.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Incidence-flipped-12.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Incidence-flipped-13.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Incidence-flipped-14.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Incidence-flipped-15.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Incidence-flipped-16.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Incidence-flipped-17.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Incidence-flipped-18.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Incidence-flipped-19.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Incidence-flipped-20.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Incidence-flipped-21.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Incidence-flipped-22.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Incidence-flipped-23.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Incidence-flipped-24.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang certify /workspace/obelisk-everything/new/two-ends/Incidence.obl /workspace/scratch/obelisk/ends/final/Incidence.raw.lean -> 2
+[/workspace/scratch/obelisk/ends/final/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/ends/final/olean/Incidence.olean Incidence.lean -> 0
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/obelisk-everything/new/two-ends/Continuing.obl -> 0
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Continuing-flipped-0.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Continuing-flipped-1.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Continuing-flipped-2.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Continuing-flipped-3.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Continuing-flipped-4.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Continuing-flipped-5.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Continuing-flipped-6.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Continuing-flipped-7.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Continuing-flipped-8.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Continuing-flipped-9.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Continuing-flipped-10.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Continuing-flipped-11.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Continuing-flipped-12.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Continuing-flipped-13.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Continuing-flipped-14.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Continuing-flipped-15.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Continuing-flipped-16.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Continuing-flipped-17.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Continuing-flipped-18.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Continuing-flipped-19.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Continuing-flipped-20.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Continuing-flipped-21.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Continuing-flipped-22.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Continuing-flipped-23.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang certify /workspace/obelisk-everything/new/two-ends/Continuing.obl /workspace/scratch/obelisk/ends/final/Continuing.raw.lean -> 2
+[/workspace/scratch/obelisk/ends/final/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/ends/final/olean/Continuing.olean Continuing.lean -> 0
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/obelisk-everything/new/two-ends/Paired.obl -> 0
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Paired-flipped-0.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Paired-flipped-1.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Paired-flipped-2.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Paired-flipped-3.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Paired-flipped-4.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Paired-flipped-5.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Paired-flipped-6.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Paired-flipped-7.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Paired-flipped-8.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Paired-flipped-9.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Paired-flipped-10.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Paired-flipped-11.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Paired-flipped-12.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang certify /workspace/obelisk-everything/new/two-ends/Paired.obl /workspace/scratch/obelisk/ends/final/Paired.raw.lean -> 2
+[/workspace/scratch/obelisk/ends/final/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/ends/final/olean/Paired.olean Paired.lean -> 0
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/obelisk-everything/new/two-ends/Contact.obl -> 0
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Contact-flipped-0.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Contact-flipped-1.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Contact-flipped-2.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Contact-flipped-3.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Contact-flipped-4.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Contact-flipped-5.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Contact-flipped-6.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Contact-flipped-7.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Contact-flipped-8.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/Contact-flipped-9.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang certify /workspace/obelisk-everything/new/two-ends/Contact.obl /workspace/scratch/obelisk/ends/final/Contact.raw.lean -> 2
+[/workspace/scratch/obelisk/ends/final/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/ends/final/olean/Contact.olean Contact.lean -> 0
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/obelisk-everything/new/two-ends/PortRead.obl -> 0
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/PortRead-flipped-0.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/PortRead-flipped-1.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/PortRead-flipped-2.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/PortRead-flipped-3.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/PortRead-flipped-4.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/PortRead-flipped-5.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/PortRead-flipped-6.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/PortRead-flipped-7.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/PortRead-flipped-8.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/PortRead-flipped-9.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/PortRead-flipped-10.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang run /workspace/scratch/obelisk/ends/final/PortRead-flipped-11.obl -> 2
+[/workspace/scratch/obelisk/ends/final/source] /workspace/scratch/obelisk/ends/final/target/debug/obelisk-lang certify /workspace/obelisk-everything/new/two-ends/PortRead.obl /workspace/scratch/obelisk/ends/final/PortRead.raw.lean -> 2
+[/workspace/scratch/obelisk/ends/final/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/ends/final/olean/PortRead.olean PortRead.lean -> 0
+[/workspace/scratch/obelisk/ends/final/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/ends/final/olean/Paths.olean Paths.lean -> 0
+[/workspace/scratch/obelisk/ends/final/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/ends/final/olean/Ends.olean Ends.lean -> 0
+[/workspace/scratch/obelisk/ends/final/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/ends/final/olean/Lines.olean Lines.lean -> 0
+[/workspace/scratch/obelisk/ends/final/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/ends/final/olean/Policies.olean Policies.lean -> 0

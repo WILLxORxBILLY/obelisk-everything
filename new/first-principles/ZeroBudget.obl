@@ -1,0 +1,13 @@
+# One positive pair gives four different profiles.
+model OnePair {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+zero = other(a, a)
+p = other(a, b)
+case plane = [zero, a, b, p]
+read u = compare(a, plane)
+read v = compare(b, plane)
+read d = other(u, v)
+read j = change(u, v)
+refute encode([u, v], j, 1, 0)

@@ -1,0 +1,50 @@
+# Same ordered outer line. Only the shared port varies.
+model Junction {
+  port [A = [1,0], B = [0,1], C = [1,1], D = [1,-1]]
+}
+line ab = line(A,B)
+line bc = line(B,C)
+line ad = line(A,D)
+line dc = line(D,C)
+line cb = line(C,B)
+line cd = line(C,D)
+line viaB = compose(ab,bc)
+line viaD = compose(ad,dc)
+prove compose(ab,bc)
+prove compose(ad,dc)
+refute compose(ab,dc)
+refute compose(ad,bc)
+refute compose(bc,cb)
+# Nonzero commutator in each row. The test line touches B but misses D.
+prove witness(ab,ab,bc)
+refute witness(ab,ad,dc)
+refute witness(cd,ab,bc)
+prove witness(cd,ad,dc)
+case leftLegs = [ab,ad]
+case rightLegs = [bc,dc]
+case outside = [viaB,viaD]
+read jointB = change(compare(B,leftLegs),compare(B,rightLegs))
+read allEnds = [compare(A,outside),compare(B,outside),compare(C,outside),compare(D,outside)]
+refute covers(allEnds,jointB)
+refute derive(allEnds,jointB)
+prove force(compare(A,outside),1,jointB,"free")
+prove covers(compare(B,leftLegs),jointB)
+prove covers(compare(D,rightLegs),jointB)
+prove perp([jointB])
+
+# From AC either return is legal. Which one restores the original first leg?
+prove compose(viaB,cb)
+prove compose(viaB,cd)
+prove compose(viaD,cb)
+prove compose(viaD,cd)
+case alwaysB = [compose(viaB,cb),compose(viaD,cb)]
+case alwaysD = [compose(viaB,cd),compose(viaD,cd)]
+case restore = [compose(viaB,cb),compose(viaD,cd)]
+case exchange = [compose(viaB,cd),compose(viaD,cb)]
+refute covers(compare(B,alwaysB),jointB)
+refute covers(compare(B,alwaysD),jointB)
+prove covers(compare(B,restore),jointB)
+prove covers(compare(B,exchange),jointB)
+read zero = other(jointB,jointB)
+prove force(zero,0,other(compare(B,restore),jointB),0)
+prove force(zero,0,other(compare(B,exchange),jointB),1)

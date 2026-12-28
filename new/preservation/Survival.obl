@@ -1,0 +1,81 @@
+# The same carrier and same two named total turns as WhichTurns.obl.
+# One record per profile. The candidate relation is an argument, never run by default.
+model Survival {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+p = produce(a, b)
+case live = [a, b, p]
+read u = compare(a, live)
+read v = compare(b, live)
+read d = compare(p, live)
+prove reuse(live, [u, v], [turn(a), turn(b)])
+prove covers([u, v], d)
+refute covers(u, d)
+refute covers(v, d)
+
+# Four total present-only selectors. The first witnessed turn is a on b.
+# 0 names a and 1 names b. Table order is a, b, p.
+read s000 = other(u, u)
+read s001 = change(u, v)
+read s100 = other(v, s001)
+read s101 = v
+
+# Pool the original cases and one possible extension. There is no row tag in
+# the retained record. compare(a, origin) is the required OLD reading.
+case origin = [a, b, p, a, b, p]
+case extA = [a, b, p, turn(a, a), turn(a, b), turn(a, p)]
+case extB = [a, b, p, turn(a, a), turn(a, b), turn(b, p)]
+case extC = [a, b, p, turn(b, a), turn(a, b), turn(a, p)]
+case extD = [a, b, p, turn(b, a), turn(a, b), turn(b, p)]
+read need = compare(a, origin)
+read fullA = [compare(a, extA), compare(b, extA)]
+read fullB = [compare(a, extB), compare(b, extB)]
+read fullC = [compare(a, extC), compare(b, extC)]
+read fullD = [compare(a, extD), compare(b, extD)]
+prove covers(fullA, need)
+prove covers(compare(a, extA), need)
+refute covers(fullB, need)
+refute covers(fullC, need)
+refute covers(fullD, need)
+refute covers(fullA, compare(b, origin))
+refute covers(fullA, compare(p, origin))
+
+# At the witnessed p there are two genuinely positive calls. Test a
+# projected bit across each call. Either actor keeps the old bank if
+# the old b and a readings are both still available.
+case actor = [a, b]
+case here = [turn(a, b), turn(a, b)]
+case next = [turn(a, p), turn(b, p)]
+read same = other(compare(a, here), compare(a, here))
+read label = compare(a, actor)
+read lostU = other(compare(a, here), compare(a, next))
+read lostV = other(compare(b, here), compare(b, next))
+read lostD = other(compare(p, here), compare(p, next))
+prove force(same, 0, compare(p, actor), 1)
+prove force(same, 0, label, "free")
+prove force(lostU, 0, label, 0)
+prove force(lostV, 0, label, 1)
+prove force(same, 0, lostD, 1)
+
+# Retaining the existing readings is a control on assuming a loss.
+case prior = [a, b, p, a, b, p, a, b, p]
+case append = [a, b, p, turn(a, a), turn(a, b), turn(a, p), turn(b, a), turn(b, b), turn(b, p)]
+read bank = [compare(a, prior), compare(b, prior)]
+read extended = [compare(a, prior), compare(b, prior), compare(a, append), compare(b, append)]
+prove covers(extended, bank)
+prove covers(extended, compare(p, prior))
+refute covers([compare(a, append), compare(b, append)], compare(p, prior))
+
+# The protected object matters. Both positive policies preserve the
+# p-partition after exactly one call, with reversed polarity.
+case before = [a,b,p,a,b,p]
+case either = [turn(b,a),turn(a,b),turn(a,p),turn(b,a),turn(a,b),turn(b,p)]
+read was = compare(p,before)
+read now = compare(p,either)
+prove covers(now,was)
+prove force(other(was,was),0,other(was,now),1)
+# A newly admitted p as an actor can leave the target p unchanged.
+# That is a silent turn, still a total expression.
+case extP = [a,b,p, turn(a,a),turn(a,b),turn(p,p)]
+prove covers(compare(a, extP), need)

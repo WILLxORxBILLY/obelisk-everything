@@ -1,0 +1,41 @@
+# Incidence is unordered. Permission uses the ordered roles.
+model Roles {
+  port [A = [1,0], B = [0,1], C = [1,1], D = [1,-1]]
+}
+line ab = line(A,B)
+line ba = line(B,A)
+line bc = line(B,C)
+line cb = line(C,B)
+line ac = compose(ab,bc)
+line db = line(D,B)
+line dc = compose(db,bc)
+
+case orientations = [ab,ba,ac]
+read endpoints = [compare(A,orientations),compare(B,orientations),compare(C,orientations),compare(D,orientations)]
+prove compose(ab,bc)
+refute compose(ba,bc)
+refute reuse(orientations,endpoints,[compose(bc)])
+refute perp(endpoints)
+
+# Keep the right factor fixed. Recover either input using its reverse.
+prove compose(db,bc)
+prove compose(ac,cb)
+prove compose(dc,cb)
+case original = [ab,db]
+case result = [ac,dc]
+case back = [compose(ac,cb),compose(dc,cb)]
+read inputA = compare(A,original)
+read zero = other(inputA,inputA)
+prove perp([compare(A,result)])
+prove covers(compare(A,result),inputA)
+prove force(zero,0,other(compare(A,result),inputA),0)
+prove force(zero,0,other(compare(A,back),inputA),0)
+prove force(zero,0,other(compare(B,back),compare(B,original)),0)
+prove force(zero,0,other(compare(C,back),compare(C,original)),0)
+prove force(zero,0,other(compare(D,back),compare(D,original)),0)
+# A single permitted transition family on a closed domain.
+case states = [ab,db,ac,dc]
+read sufficient = [compare(A,states),compare(B,states)]
+prove reuse(states,sufficient,[compose(bc),compose(cb)])
+prove perp(sufficient)
+refute reuse(states,compare(A,states),[compose(bc),compose(cb)])

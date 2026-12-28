@@ -1,0 +1,51 @@
+# Fix first end A, present second end B,C,D or E.
+# Action list is every right composition that succeeds somewhere in this bank.
+model Paired {
+  port [A = [1,0], B = [0,1], C = [1,1], D = [1,-1], E = [1,2]]
+}
+line ab = line(A,B)
+line ac = line(A,C)
+line ad = line(A,D)
+line ae = line(A,E)
+line bc = line(B,C)
+line bd = line(B,D)
+line be = line(B,E)
+line cb = line(C,B)
+line cd = line(C,D)
+line ce = line(C,E)
+line db = line(D,B)
+line dc = line(D,C)
+line de = line(D,E)
+line eb = line(E,B)
+line ec = line(E,C)
+line ed = line(E,D)
+case start = [ab,ac,ad,ae]
+read b = compare(B,start)
+read c = compare(C,start)
+read d = compare(D,start)
+read e = compare(E,start)
+read full = [b,c,d,e]
+read q = other(b,c)
+prove reuse(start,full,[compose(bc),compose(bd),compose(be),compose(cb),compose(cd),compose(ce),compose(db),compose(dc),compose(de),compose(eb),compose(ec),compose(ed)])
+prove perp(full)
+refute reuse(start,q,[compose(bc),compose(bd),compose(be),compose(cb),compose(cd),compose(ce),compose(db),compose(dc),compose(de),compose(eb),compose(ec),compose(ed)])
+prove compose(ab,bc)
+prove compose(ac,cb)
+prove compose(ad,de)
+prove compose(ae,ed)
+case paired = [compose(ab,bc),compose(ac,cb),compose(ad,de),compose(ae,ed)]
+read zero = other(q,q)
+read sameGroup = other(compare(B,paired),compare(C,paired))
+prove force(zero,0,other(q,sameGroup),0)
+prove perp([compare(B,paired),compare(C,paired),compare(D,paired),compare(E,paired)])
+# A different path keeps all four states distinct at a common step count.
+case cycle = [compose(ab,bc),compose(ac,cd),compose(ad,de),compose(ae,eb)]
+prove perp([compare(B,cycle),compare(C,cycle),compare(D,cycle),compare(E,cycle)])
+refute covers(other(compare(B,cycle),compare(C,cycle)),q)
+# Current line alone, no step count. Pool the start and the first step.
+case twice = [ab,ac,ad,ae,ab,ac,ad,ae]
+case firstPair = [ab,ac,ad,ae,compose(ab,bc),compose(ac,cb),compose(ad,de),compose(ae,ed)]
+case firstCycle = [ab,ac,ad,ae,compose(ab,bc),compose(ac,cd),compose(ad,de),compose(ae,eb)]
+read required = other(compare(B,twice),compare(C,twice))
+prove covers(other(compare(B,firstPair),compare(C,firstPair)),required)
+refute covers([compare(B,firstCycle),compare(C,firstCycle),compare(D,firstCycle),compare(E,firstCycle)],required)

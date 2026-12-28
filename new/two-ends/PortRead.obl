@@ -1,0 +1,30 @@
+# Preserve B versus D through a final C-incidence reading alone.
+# Complete one-step possibilities among the four declared ports.
+model PortRead {
+  port [A = [1,0], B = [0,1], C = [1,1], D = [1,-1]]
+}
+line ab = line(A,B)
+line ad = line(A,D)
+line bc = line(B,C)
+line bd = line(B,D)
+line db = line(D,B)
+line dc = line(D,C)
+case start = [ab,ad]
+read question = compare(B,start)
+read zero = other(question,question)
+refute covers(compare(C,start),question)
+prove compose(ab,bc)
+prove compose(ab,bd)
+prove compose(ad,db)
+prove compose(ad,dc)
+case cc = [compose(ab,bc),compose(ad,dc)]
+case cb = [compose(ab,bc),compose(ad,db)]
+case dcOut = [compose(ab,bd),compose(ad,dc)]
+case dbOut = [compose(ab,bd),compose(ad,db)]
+refute covers(compare(C,cc),question)
+prove covers(compare(C,cb),question)
+prove covers(compare(C,dcOut),question)
+refute covers(compare(C,dbOut),question)
+prove force(zero,0,other(compare(C,cb),question),0)
+prove force(zero,0,other(compare(C,dcOut),question),1)
+prove covers(compare(B,start),question)

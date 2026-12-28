@@ -1,0 +1,41 @@
+# One positive pair gives four different profiles.
+model OnePair {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+zero = other(a, a)
+p = other(a, b)
+case plane = [zero, a, b, p]
+read u = compare(a, plane)
+read v = compare(b, plane)
+read d = other(u, v)
+read j = change(u, v)
+
+# The profile p reads like d. Its reading differs from j.
+prove force(compare(zero, plane), 0, other(d, compare(p, plane)), 0)
+refute covers(d, j)
+prove force(d, 1, j, 0)
+prove force(d, 0, j, "free")
+prove covers([u, v], j)
+prove covers([d, u], j)
+prove derive([u, v], j)
+refute build([u, v], [j], 0)
+prove build([u, v], [j], 1)
+# See ZeroBudget.obl and ZeroBudget.lean for the width-one lower bound.
+prove encode([u, v], j, 1, 1)
+prove encode([u, v], j, 2, 0)
+
+# The available turns are inputs to these tests.
+prove compile(plane, u, [turn(a)], 2)
+prove reuse(plane, u, [turn(a)])
+prove compile(plane, u, [turn(a), turn(b)], 4)
+refute reuse(plane, u, [turn(a), turn(b)])
+prove reuse(plane, [u, v], [turn(a), turn(b)])
+
+# Now exclude the zero case. The same truth column restricted to
+# a,b,p can be built for free in the affine bank with a constant.
+case live = [a, b, p]
+read r = compare(a, live)
+read s = compare(b, live)
+prove build([r, s], [change(r, s)], 0)
+prove compile(live, r, [turn(a), turn(b)], 3)

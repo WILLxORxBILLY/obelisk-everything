@@ -1,0 +1,65 @@
+# Keep only the original distinction a versus b. No target for p is
+# specified. Compare the two images at the SAME depth before pooling.
+model Original {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+p = turn(a,b)
+case initial = [a,b]
+read question = compare(a,initial)
+case out000 = [turn(a,a),turn(a,b)]
+case out001 = [turn(a,a),turn(a,b)]
+case out100 = [turn(b,a),turn(a,b)]
+case out101 = [turn(b,a),turn(a,b)]
+prove covers([compare(a,out000),compare(b,out000)],question)
+prove covers([compare(a,out001),compare(b,out001)],question)
+refute covers([compare(a,out100),compare(b,out100)],question)
+refute covers([compare(a,out101),compare(b,out101)],question)
+case later000 = [turn(a,turn(a,a)),turn(a,turn(a,b))]
+case later001 = [turn(a,turn(a,a)),turn(b,turn(a,b))]
+prove covers([compare(a,later000),compare(b,later000)],question)
+refute covers([compare(a,later001),compare(b,later001)],question)
+# Both surviving selectors at depth one act by a on b. At p, preserving
+# the old a versus b distinction at depth two eliminates actor b.
+case choices = [a, b]
+case returned = [turn(a, p), turn(b, p)]
+read label = compare(a,choices)
+read positive = compare(p,choices)
+read kept = compare(a,returned)
+prove force(other(label,label),0,positive,1)
+prove force(positive,1,label,"free")
+prove force(kept,1,label,0)
+prove force(kept,0,label,1)
+# No depth label. Starting at a stays at a. Starting at b alternates b,p.
+case old = [a,b,a,b,a,b]
+case pooled = [a,b, turn(a,a),turn(a,b), turn(a,turn(a,a)),turn(a,turn(a,b))]
+prove covers(compare(a,pooled),compare(a,old))
+
+# Additional test. Let the constructed p also be an actor. Compare two
+# all-positive selectors on a,b,p. Both separate origins a and b at
+# every common depth. Their first call b -> p agrees and their next
+# calls at p disagree. Representative phases are pooled at the end.
+case starts = [a,b,p]
+case actors1 = [p,a,a]
+case actors2 = [p,a,b]
+case cycle1 = [turn(p,a),turn(a,b),turn(a,p)]
+case cycle2 = [turn(p,a),turn(a,b),turn(b,p)]
+read empty = other(compare(a,starts),compare(a,starts))
+prove force(empty,0,[compare(p,a),compare(a,b),compare(a,p)],1)
+prove force(empty,0,[compare(p,a),compare(a,b),compare(b,p)],1)
+# Here are explicit actor expressions on the two present readings.
+# Use a as 10, b as 01 and p as 11 in coefficient coordinates.
+read u = compare(a,starts)
+read v = compare(b,starts)
+read joint = change(u,v)
+read onlyA = other(v,joint)
+read one = other(u,onlyA)
+prove force(empty,0,other(compare(a,actors1),onlyA),0)
+prove force(empty,0,other(compare(b,actors1),one),0)
+prove force(empty,0,other(compare(a,actors2),v),0)
+prove force(empty,0,other(compare(b,actors2),other(one,joint)),0)
+refute covers([compare(a,cycle1),compare(b,cycle1)],compare(a,starts))
+prove covers([compare(a,cycle2),compare(b,cycle2)],[u,v])
+case bothPhases = [a,b,turn(p,a),turn(a,b)]
+case bothOrigins = [a,b,a,b]
+refute covers([compare(a,bothPhases),compare(b,bothPhases)],compare(a,bothOrigins))

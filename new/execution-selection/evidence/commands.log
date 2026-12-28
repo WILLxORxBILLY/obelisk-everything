@@ -1,0 +1,106 @@
+Source 5d1b7f059cfdf9a834c082bda4a2f759b63b3e6d
+LEAN_PATH=/workspace/scratch/obelisk/exec/replay2/olean CARGO_TARGET_DIR=/workspace/scratch/obelisk/exec/replay2/target
+[/workspace/scratch/obelisk/exec/replay2/source] lean --version -> 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+[/workspace/scratch/obelisk/exec/replay2/source] rustc --version -> 0
+rustc 1.90.0 (1159e78c4 2025-09-14)
+[/workspace/scratch/obelisk/exec/replay2/source] cargo --version -> 0
+cargo 1.90.0 (840b83a10 2025-07-30)
+3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+[/workspace/scratch/obelisk/exec/replay2/build/w/fundamental/rust] cargo build --locked -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang dict -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/inputs/1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/examples/01_otherness_and_charges.obl -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/inputs/1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/examples/02_three_slot_quaternion_sign.obl -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/inputs/1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/examples/03_participation_and_wiring.obl -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/inputs/1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/examples/04_operational_memory_and_permissions.obl -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/inputs/1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/examples/05_shared_cost_and_cancellation.obl -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] lean -o /workspace/scratch/obelisk/exec/replay2/olean/Obelisk/Primitives.olean Obelisk/Primitives.lean -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] lean -o /workspace/scratch/obelisk/exec/replay2/olean/Obelisk/Recovery.olean Obelisk/Recovery.lean -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] lean -o /workspace/scratch/obelisk/exec/replay2/olean/Obelisk/ExteriorField.olean Obelisk/ExteriorField.lean -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] lean -o /workspace/scratch/obelisk/exec/replay2/olean/Obelisk/Distinctions.olean Obelisk/Distinctions.lean -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] lean -o /workspace/scratch/obelisk/exec/replay2/olean/Obelisk/SharedPorts.olean Obelisk/SharedPorts.lean -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] lean -o /workspace/scratch/obelisk/exec/replay2/olean/Obelisk/Geometry.olean Obelisk/Geometry.lean -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] lean -o /workspace/scratch/obelisk/exec/replay2/olean/Obelisk/Readings/Games/TwoPort.olean Obelisk/Readings/Games/TwoPort.lean -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] lean -o /workspace/scratch/obelisk/exec/replay2/olean/Obelisk/Readings/Games/PortGraph.olean Obelisk/Readings/Games/PortGraph.lean -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] lean -o /workspace/scratch/obelisk/exec/replay2/olean/Obelisk/Pairs.olean Obelisk/Pairs.lean -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] lean -o /workspace/scratch/obelisk/exec/replay2/olean/Obelisk/EndpointKernel.olean Obelisk/EndpointKernel.lean -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] lean -o /workspace/scratch/obelisk/exec/replay2/olean/Obelisk/Readings/Games/Tables.olean Obelisk/Readings/Games/Tables.lean -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] lean -o /workspace/scratch/obelisk/exec/replay2/olean/Obelisk/Readings/Games/Split.olean Obelisk/Readings/Games/Split.lean -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] lean -o /workspace/scratch/obelisk/exec/replay2/olean/Obelisk/Readings/Games/Triangle.olean Obelisk/Readings/Games/Triangle.lean -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] lean -o /workspace/scratch/obelisk/exec/replay2/olean/ObeliskV6/Forms/HarmonicQuadruple.olean ObeliskV6/Forms/HarmonicQuadruple.lean -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] lean -o /workspace/scratch/obelisk/exec/replay2/olean/ObeliskV6/Forms/BinaryForm.olean ObeliskV6/Forms/BinaryForm.lean -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] lean -o /workspace/scratch/obelisk/exec/replay2/olean/ObeliskV6/Forms/Traceless.olean ObeliskV6/Forms/Traceless.lean -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] lean -o /workspace/scratch/obelisk/exec/replay2/olean/ObeliskV6/Forms/SharedPort.olean ObeliskV6/Forms/SharedPort.lean -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] lean -o /workspace/scratch/obelisk/exec/replay2/olean/Fundamental.olean Fundamental.lean -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] lean -o /workspace/scratch/obelisk/exec/replay2/olean/UnifiedDots.olean UnifiedDots.lean -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] lean -o /workspace/scratch/obelisk/exec/replay2/olean/ForceDictionary.olean ForceDictionary.lean -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/exec/replay2/olean/Boundary.olean Boundary.lean -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/exec/replay2/olean/Rigidity.olean Rigidity.lean -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/exec/replay2/olean/PairBridge.olean PairBridge.lean -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/obelisk-everything/new/execution-selection/AfterWitness.obl -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/AfterWitness-flipped-0.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/AfterWitness-flipped-1.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/AfterWitness-flipped-2.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/AfterWitness-flipped-3.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/AfterWitness-flipped-4.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/AfterWitness-flipped-5.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/AfterWitness-flipped-6.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/AfterWitness-flipped-7.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/AfterWitness-flipped-8.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/AfterWitness-flipped-9.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/AfterWitness-flipped-10.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/AfterWitness-flipped-11.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/AfterWitness-flipped-12.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/AfterWitness-flipped-13.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/AfterWitness-flipped-14.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/AfterWitness-flipped-15.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/AfterWitness-flipped-16.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/AfterWitness-flipped-17.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/AfterWitness-flipped-18.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/AfterWitness-flipped-19.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/AfterWitness-flipped-20.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/AfterWitness-flipped-21.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/AfterWitness-flipped-22.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/AfterWitness-flipped-23.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/AfterWitness-flipped-24.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/AfterWitness-flipped-25.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/AfterWitness-flipped-26.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang certify /workspace/obelisk-everything/new/execution-selection/AfterWitness.obl /workspace/scratch/obelisk/exec/replay2/AfterWitness.raw.lean -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/exec/replay2/olean/AfterWitness.olean AfterWitness.lean -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/obelisk-everything/new/execution-selection/WhichTurns.obl -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/WhichTurns-flipped-0.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/WhichTurns-flipped-1.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/WhichTurns-flipped-2.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/WhichTurns-flipped-3.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/WhichTurns-flipped-4.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/WhichTurns-flipped-5.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/WhichTurns-flipped-6.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/WhichTurns-flipped-7.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/WhichTurns-flipped-8.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/WhichTurns-flipped-9.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/WhichTurns-flipped-10.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/WhichTurns-flipped-11.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/WhichTurns-flipped-12.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/WhichTurns-flipped-13.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/WhichTurns-flipped-14.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/WhichTurns-flipped-15.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/WhichTurns-flipped-16.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/WhichTurns-flipped-17.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/WhichTurns-flipped-18.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/WhichTurns-flipped-19.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang certify /workspace/obelisk-everything/new/execution-selection/WhichTurns.obl /workspace/scratch/obelisk/exec/replay2/WhichTurns.raw.lean -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/exec/replay2/olean/WhichTurns.olean WhichTurns.lean -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/obelisk-everything/new/execution-selection/FirstIndex.obl -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/FirstIndex-flipped-0.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/FirstIndex-flipped-1.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/FirstIndex-flipped-2.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/FirstIndex-flipped-3.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/FirstIndex-flipped-4.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/FirstIndex-flipped-5.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/FirstIndex-flipped-6.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang run /workspace/scratch/obelisk/exec/replay2/FirstIndex-flipped-7.obl -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] /workspace/scratch/obelisk/exec/replay2/target/debug/obelisk-lang certify /workspace/obelisk-everything/new/execution-selection/FirstIndex.obl /workspace/scratch/obelisk/exec/replay2/FirstIndex.raw.lean -> 2
+[/workspace/scratch/obelisk/exec/replay2/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/exec/replay2/olean/FirstIndex.olean FirstIndex.lean -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/exec/replay2/olean/Execution.olean Execution.lean -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/exec/replay2/olean/Pair.olean Pair.lean -> 0
+[/workspace/scratch/obelisk/exec/replay2/source] lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o /workspace/scratch/obelisk/exec/replay2/olean/Witness.olean Witness.lean -> 0

@@ -1,0 +1,82 @@
+# What if ONLY the final a-reading survives? Same full input bank.
+# No length, original bit, or actor label goes into that output.
+model Transfer {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+zero = other(a, a)
+p = other(a, b)
+case input = [zero, a, b, p]
+read u = compare(a, input)
+read v = compare(b, input)
+read need = compare(p, input)
+read empty = other(u, u)
+prove covers([u, v], need)
+refute covers(u, need)
+prove force(u, 1, need, "free")
+
+# Exhaust all four uniform one-turn actors in the plane, including 0.
+case zOut = [turn(zero, zero), turn(zero, a), turn(zero, b), turn(zero, p)]
+case aOut = [turn(a, zero), turn(a, a), turn(a, b), turn(a, p)]
+case bOut = [turn(b, zero), turn(b, a), turn(b, b), turn(b, p)]
+case pOut = [turn(p, zero), turn(p, a), turn(p, b), turn(p, p)]
+refute covers(compare(a, zOut), need)
+refute covers(compare(a, aOut), need)
+prove covers(compare(a, bOut), need)
+refute covers(compare(a, pOut), need)
+prove force(empty, 0, other(compare(a, bOut), need), 0)
+
+# Turn by a then p is another transport when a derived actor is usable.
+# It revisits b from p. This is a word, not a policy on a,b,p respecting
+# the earlier b -> p. The two steps are both positive at starting target p.
+case two = [turn(p, turn(a, zero)), turn(p, turn(a, a)), turn(p, turn(a, b)), turn(p, turn(a, p))]
+prove covers(compare(a, two), need)
+prove force(empty, 0, other(compare(a, two), need), 0)
+refute covers(compare(a, two), compare(b, two))
+case pathStart = [p, turn(a, p)]
+read n = other(compare(a, pathStart), compare(a, pathStart))
+prove force(n, 0, compare(a, pathStart), 1)
+prove force(n, 0, [compare(a, p), compare(p, turn(a, p))], 1)
+
+# Two state-dependent, positive-everywhere choices on the three live cases.
+# Both agree on the prior b -> p. 100 returns b from p. 101 returns a.
+case origin = [a, b, p]
+case r100 = [turn(b, a), turn(a, b), turn(a, p)]
+case r101 = [turn(b, a), turn(a, b), turn(b, p)]
+read old = compare(p, origin)
+refute covers(compare(a, r100), old)
+prove covers(compare(a, r101), old)
+prove covers(compare(p, r100), old)
+prove covers(compare(p, r101), old)
+refute covers([compare(a, r101), compare(b, r101)], compare(a, origin))
+
+# A single common decoder for different successful transports.
+case initial = [a, b, p, a, b, p, a, b, p]
+case success = [turn(b, a), turn(b, b), turn(b, p),
+                turn(p, turn(a, a)), turn(p, turn(a, b)), turn(p, turn(a, p)),
+                turn(b, a), turn(a, b), turn(b, p)]
+prove covers(compare(a, success), compare(p, initial))
+
+# The same necessity can already be seen on the two live cases b,p.
+# Compare zero or one occurrence with just the final a-reading.
+# The first witnessed b -> p is held fixed in both one-step tables.
+case twins = [b, p]
+case firstA = [turn(a,b), turn(a,p)]
+case firstB = [turn(a,b), turn(b,p)]
+read key = compare(p, twins)
+refute covers(compare(a,twins), key)
+refute covers(compare(a,firstA), key)
+prove covers(compare(a,firstB), key)
+prove covers(other(compare(a,twins),compare(b,twins)), key)
+
+# If the only constraint is one arbitrary returned bit, a direct query
+# already works. Nothing mandates a change of target in that case.
+prove covers(other(u, v), need)
+
+# With no successful stopping point specified, a common one-bit
+# decoder cannot decode through both the first and second calls.
+case twice = [turn(b,turn(a,b)), turn(b,turn(b,p))]
+prove covers(compare(a,twice), key)
+case pair0 = [b,p,b,p]
+case pool = [turn(a,b),turn(b,p),turn(b,turn(a,b)),turn(b,turn(b,p))]
+refute covers(compare(a,pool),compare(p,pair0))

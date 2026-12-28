@@ -1,0 +1,25 @@
+# Keep the order of the cases and the record fixed. Only the question changes.
+model FirstIndex {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+p = produce(a, b)
+zero = other(a, a)
+case live = [a, b, p]
+read same = compare(zero, live)
+refute covers(same, compare(a, live))
+refute covers(same, compare(p, live))
+# Here the least collision is (zero,a), a silent pair, even though a,b are positive.
+case full = [zero, a, b, p]
+refute covers(compare(zero, full), compare(b, full))
+case silent = [zero, a]
+prove force(compare(zero, silent), 0, compare(a, silent), 0)
+# Fresh construction by a with p. It reads like b. The next one reads like p.
+next = other(a, p)
+again = other(a, next)
+case returned = [b, next]
+case repeated = [p, again]
+prove covers(compare(zero, returned), [compare(a, returned), compare(b, returned)])
+prove covers(compare(zero, repeated), [compare(a, repeated), compare(b, repeated)])
+prove force(compare(zero, returned), 0, compare(a, returned), 1)
+prove force(compare(zero, repeated), 0, compare(a, repeated), 1)
