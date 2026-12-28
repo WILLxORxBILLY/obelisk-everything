@@ -1,0 +1,20 @@
+Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)
+9837ca9d65d9de6fad1ef4381750ca688774e608
+5820230640b2b703884e0c6b6a3b319eea1b75ae23fae02e1ba6a0f4dbb1cc8f  NeverStops.lean
+cd5111e3d309ab44cb2b227b910baa6a66e7fb230f6020f58a8957ed7407d5da  Counterexample.lean
+f23edfb3c235557249cab7c3876af0986ea02217abdde094942e9a661e0ff6b3  Count.lean
+lean -j2 -o NeverStops.olean NeverStops.lean
+'NeverStops.never_stops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeverStops.no_meaning_left_behind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeverStops.ceiling_never_stops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeverStops.nothing_is_withheld' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeverStops.everything_is_made' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeverStops.chains_law_qualifies' depends on axioms: [propext, Quot.sound]
+exit 0
+lean -j2 -o Counterexample.olean Counterexample.lean
+'NeverStops.PathExample.allowed_path_omits_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+lean -j2 -o Count.olean Count.lean
+'NeverStops.PathExample.one_x_along_path' depends on axioms: [propext, Quot.sound]
+'NeverStops.PathExample.some_records_arbitrary_many_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

@@ -34,3 +34,9 @@ python3 -I native.py /workspace/scratch/leancheck/objs \
 [replay.py](replay.py) checks the original and adapted SHA256 digests and writes an exact patch alongside the temporary copy. The original source targeted Lean 4.15.0. This proof imports a **Lean 4.36.0 compatibility copy**. The edits rename four Finset lemmas, convert a nonempty result and make a double flip explicit. They leave the statements intact. No archival file was modified. See [commands](replay.log), [dependency](NeverStops.log), [path](Counterexample.log) and [counts](Count.log). The older file emits deprecation warnings. The new results use only `propext`, `Classical.choice` and `Quot.sound`.
 
 [native.py](native.py) checks [the exact receipt](Prefix.json), seven individually reversed controls and [the certificate](Prefix.cert.lean). The raw export has the same unused `StandardComplexity` import as the dictionary examples. See [control and Lean results](native.log). `--record` explicitly regenerates the receipt and certificate.
+
+### Additional check with Lean 4.15
+
+[Historical toolchain script](replay415.sh) · [Second replay](replay415.log)
+
+From this directory use `bash replay415.sh /path/to/mathlib4-v4.15.0` with Lean and Lake 4.15.0 on PATH and Mathlib at `9837ca9d65d9de6fad1ef4381750ca688774e608`. Build the six imports named in the script first. This run replaces the blanket Mathlib import in NeverStops with those imports, leaving its proof bodies intact. The full legacy binary cache was unavailable, so these dependencies were built from source. The counterexample is byte-identical across both runs. In our separate Count proof the rewrite `ite_eq_right h` uses its earlier name `if_neg h` for this replay. All six dependency reports and the three new reports are present.

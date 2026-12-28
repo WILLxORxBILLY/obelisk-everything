@@ -43,3 +43,24 @@ Checked added lines of changed Lean, Markdown and native files at the first snap
 [The path that misses an enabled construction](continuation/README.md) gives a Lean counterexample to replacing existential continuation by eventual performance on every path. [Finite prefix](continuation/Prefix.obl) · [native replay](continuation/native.log) · [Lean verification](continuation/replay.log).
 
 The later Claude comparison includes the framework's corrected step 102 and step 104 at `592a00a`. Disclosing two ordered results, distinguishing them and respecting renaming are separate conditions. The rule in `ReadByARule.lean` is an accumulated bit computed by a fixed correction on two meanings. On one pair, under cyclic relabelling invariance up to a common bit, the correction is constant or the sign up to a common bit on positive inputs. This restricts readers in that family. It does not prescribe such a reader. The nine printed dependency reports replayed in Lean 4.15.0. The two 40a/40b native examples matched all ten judgments and the archived request and result fields, allowing for different JSON envelopes.
+
+## Reading the collection
+
+[Integrated map](MAP.md) · [Pinned language replay manifest](audit/language.json) · [Manifest checker](audit/check_language.py)
+
+The language manifest records the 49 consolidated examples plus 50–53 at their original commits. Across these examples 703 judgments passed and 703 single reversals were refused. The generated certificates contributed 852 axiom reports. This count excludes both the first-session audit and our own examples. Run `python3 -I audit/check_language.py` with those commits present to compare all 159 source, receipt and certificate hashes. It checks identity and recorded counts only. For a rebuild use the matching walkthrough's `obl-20261223/obl/check.py` procedure in isolation. These judgments do not establish the correctness of other export paths.
+
+### Later Claude results checked against the initial snapshot
+
+The current [comparison table](BRANCHES.tsv) records its own UTC cutoff. The [first table](https://github.com/WILLxORxBILLY/obelisk-everything/blob/170de05a7015025dbf78d5d2af9e21b39515fbf9/new/report-parity/BRANCHES.tsv) is retained in history. Branches keep moving independently.
+
+* Algorithm row 62 at `4f1c336` includes `ObeliskChain.wire_forms` from `e3f8c68`. On even vectors over at least three positions, bilinearity, self-silence and invariance under the indicated swaps fixing 0 give silence or shared-incidence parity. This restricts the allowed comparison once those symmetries and domain are supplied.
+* Framework at `54f1a17`. `BalancedStart.lean` generalizes the existential makeability statement under balanced initial counts, turn-equivariance of the count law, an initial act and no permanent shutout by order. Its `Fair` names invariance under turning the meanings. That is different from requiring every path to take every persistently available step. `OrderEverywhere.lean` shows Boolean recovery of either input given the other forces XOR up to a bit. With its additional charged-frame and symmetry hypotheses, the ability to tell maker order is constant on the linked portion. This does not select a unique reader.
+* Language at `861198e`. The separate proof `Counts.lean` establishes full-state rank and size in its charge model. In `Ports.meeting_count`, replacing one generator **at fixed dimension** changes the inner pair count by at most one, with compensating change in the remaining dimension. The nine printed reports matched under Lean 4.36.0. Dimension of a span, distinct gap reports and entropy of a law are separate quantities.
+* Charming and Turok progressed to `beb0fd6` and `1886b71` in independent code searches. The deep pass, Great Clarke and Vibrant tips matched their first-snapshot values.
+
+These are overlap checks on selected relevant changes. No claim to a complete re-verification of all eight branches is made.
+
+The table's last three columns also compare the tips against the first remote heads observed during this session, separately from the consolidation pins. The intermediate snapshot in the first published commit falls between these two observations. The first-observation and consolidation histories both have zero left-only commits for all eight branches.
+
+Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at row 62 and `OrderEverywhere.lean` at step 106. The six native 41a checks passed. These framework examples are separate from the 53 language walkthrough programs. The [additional continuation replay](continuation/README.md#additional-check-with-lean-415) records exactly how the historical toolchain was checked.

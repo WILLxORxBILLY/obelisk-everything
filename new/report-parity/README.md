@@ -2,7 +2,7 @@
 
 The three possible opposite-answer gaps for AND are 01, 10 and 11. Each of the two coordinates and their XOR can be balanced **separately**. Balancing all three with the **same** distribution is impossible. Each gap makes exactly two parities odd, so their three probabilities of being odd add to two. Equal mass makes each probability 2/3.
 
-[Study index and source map](INDEX.md) · [Branch comparison](BRANCHES.tsv) · [Run log](logs/replay.txt)
+[Integrated research map](MAP.md) · [Study index and sources](INDEX.md) · [Branch comparison](BRANCHES.tsv) · [Run log](logs/replay.txt)
 
 ## From the question to the reports
 
