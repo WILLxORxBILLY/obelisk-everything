@@ -1,5 +1,5 @@
-"""The families as operators, checked with explicit matrices (my reading; the Pauli reading itself is the register's,
-F8 and F18). 1. Full family of rank 2n = the nonidentity n-qubit Pauli operators: for profiles u, v (bits x then z per
+"""The families as operators, checked with explicit matrices (my reading; the Pauli reading is proposed by the
+register, F8 "background knowledge, not yet source-checked" and F4 OF.3, not adopted; corrected Dec 28, audit L3-31). 1. Full family of rank 2n = the nonidentity n-qubit Pauli operators: for profiles u, v (bits x then z per
 qubit, matching the pass's B), W_u W_v = -W_v W_u exactly when B(u, v) = 1, and W_u W_v is the Pauli of u + v up to a
 phase. 2. Edges on d marks = Majorana pair operators i g_a g_b (Jordan-Wigner, d = 2n modes on n qubits): two pairs
 anticommute exactly when they share one mark, and their product is, up to a phase, the pair on the two unshared marks.

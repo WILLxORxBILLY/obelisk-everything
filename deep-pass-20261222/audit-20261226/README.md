@@ -62,3 +62,24 @@ One more independent checker read versions 51 to 55 (`G.jsonl`, 14 findings: 1 h
 - **K-11, K-12, K-13, K-14, K-16:** the square-sign statements are limited to real words. "Both" as a quarter turn depends on the lift (F8's Y squares to +1). The premise a² = b² = +1 is restated. A frame swap reverses the rotation.
 - **K-15, K-17:** "forced" is by definition. The sign encodes the comparison's value, not its occurrence, so the link to the record-beside-comparison finding is withdrawn.
 - **K-18, K-19:** the enumeration is of bilinear rules, with the standard classification for general n. Associativity is now checked on every triple for one and two places.
+
+## The Dec 28 thorough pass (audits L1 to L5)
+
+Billy: "big deep insanely thorough pass over everything make sure all is up to par". Five independent auditors covered the whole record, followed by four fixers working on separate files, from one shared facts sheet (`FACTS-20261228.md`):
+- **L1** (`L1.jsonl`, 54): the foundations documents;
+- **L2** (`L2.jsonl`, 45): measure and formulations;
+- **L3** (`L3.jsonl`, 31): the newest work, meaning the chain, the sequential traces, the premise ledger and the self-test;
+- **L4** (`L4.jsonl`, 53): the write-up and STATE, for coherence;
+- **L5** (`L5.jsonl`, 18): claims about the collection, plus privacy.
+
+Every finding was checked against its source before it was applied. All were applied except two: L2-37 (checked and found wrong, with 67,016 tests) and L5-15/L5-18 (handled by the main session, or needing no change).
+
+Main corrections:
+- **The register defines no process.** Results about the session-built round process are scoped to it everywhere.
+- **D7, line 39, requires any admitted selection to have "a fixed, specified tie-break".** That is a priority, so "no priority" and "no last step" are not theorems of the register.
+- **The Blueprint's rule needs "an accepted obligation".** Read literally, nothing is forced in the bare frame.
+- **Rounds of produce acts commute.** The "rounds merge orders" objection holds only for turns.
+- **Decision 3 is not standing, and P2 is a premise.** The operator reading is not adopted.
+- **Stale statements were corrected where they first appear.** Vacuous checks were made real. The Drive table got its checksums. The quote file was brought back in step.
+
+Privacy: no credential or sign-in code anywhere in the pass, and no collected file changed.

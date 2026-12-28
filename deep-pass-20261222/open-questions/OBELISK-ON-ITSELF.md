@@ -8,8 +8,8 @@ Check: `../tools/obelisk_on_itself_check.py` (log beside it). It implements the 
 
 ## The cases, the record, the questions
 
-- **Cases (a `case` domain at rank 4, in canonical order).** Five starts: the full start; a symplectic basis; a generic basis (corrected Dec 26: the first version used a start that was not a basis; with the true basis 1, 2, 4, 9 every verdict is unchanged); F2's minimal two items; one item per member of the 10-member closed family. Three laws: the bare law of decisions 1 to 4, and two one-anchor priorities. That gives 15 cases.
-- **The record.** What the four decisions fix: whether the law is bare.
+- **Cases (a `case` domain at rank 4, in canonical order).** Five starts: the full start; a symplectic basis; a generic basis (corrected Dec 26: the first version used a start that was not a basis; with the true basis 1, 2, 4, 9 every verdict is unchanged); F2's minimal two items; one item per member of the 10-member closed family. Three laws: the "bare law", and two one-anchor priorities. That gives 15 cases. The "bare law" is the session-built round law: every positive pair not yet performed is performed, all in one round (S0, S1, S4 in `../PREMISE-LEDGER.md`), with decisions 1, 2 and 4 and the premise P2. It is not the register's law; the register has none (F12, F20). (corrected Dec 28, audit L3-20) The script lets each performed pair of items leave two traces; the ledger's S3 uses one. Rerun with one trace per pair, every verdict below is the same (corrected Dec 28, audit L3-23).
+- **The record.** Whether the law is the session round law. (corrected Dec 28, audit L3-20: this said "what the four decisions fix")
 - **The questions.** Each is computed by running the process in each case: does a step happen; is there no last step; is every meaning reached; is the weight equal on what is reached.
 
 ## What the algorithm returns
@@ -21,7 +21,7 @@ Check: `../tools/obelisk_on_itself_check.py` (log beside it). It implements the 
 | every meaning reached | Free (least witnesses: symplectic basis no, full start yes) | Free |
 | equal weight on what is reached | Free (symplectic basis no, full start yes) | Free |
 
-- **On the bare record, a step and no last step are forced.** That is decisions 1 to 4 at work.
+- **On the record "session round law", a step and no last step are forced on these cases.** That is because the round law is built into every such case, not because of Billy's decisions. Under the register's ordered traces "no last step" is not forced (`SEQUENTIAL-TRACES.md`). (corrected Dec 28, audit L3-20)
 - **With a priority, even a step is free.** A priority can admit nothing from some starts (a basis start with the priority "both other to w"). This is how a formulation can break decision 1.
 
 **What would settle the free questions?** `covers`, within the bare record:
@@ -37,8 +37,8 @@ In general the coarsest record for each free question is the question itself (F1
 ## So (my reading)
 
 Run on itself, the algorithm sorts this pass like this:
-- **Forced by what is recorded:** that a step happens, and that there is no last step. This held on all eight bare starts.
-- **Not forced:** reach and weights. They depend on the start, which the register does not record (F1 says only "`U` is the collection of available items"), and on the comparison table, which these cases held fixed. The families section finds that which family the process lives in is a fact about the supplied comparison table. So there are two unrecorded things, not one.
+- **Forced by what is recorded:** that a step happens, and that there is no last step, on all eight starts under the session round law. Both are built into that law; under the register's ordered traces "no last step" is not forced (`SEQUENTIAL-TRACES.md`). (corrected Dec 28, audit L3-20)
+- **Not forced:** reach and weights. They depend on the start, which the register does not record (F1 says only "`U` is the collection of available items"), and on the comparison table, which these cases held fixed. The families section finds that which family the process lives in is a fact about the supplied comparison table. So there is one unrecorded thing, the start, its comparison table included (see the update below). (corrected Dec 28, audit L3-21: this said "two unrecorded things, not one")
 
 ## Limits
 
@@ -46,4 +46,4 @@ Run on itself, the algorithm sorts this pass like this:
 
 ## Update: the whole fibre (Dec 26)
 
-`whole_fibre_check.py` runs the same judgment over every starting otherness table up to 6 items, not hand-picked starts. It also corrects two things here. The "equal weight" question above compared shares after a fixed number of rounds; in the limit, equal weight is forced whenever the reach hangs together and has more than 3 meanings. And the comparison table is not a second unrecorded thing: by F7 and F8 it is the start's own table. See `MEASURE-FROM-THE-PROCESS.md`, last section.
+`whole_fibre_check.py` runs the same judgment over every starting otherness table up to 6 items, not hand-picked starts. It also corrects two things here. The "equal weight" question above compared shares after a fixed number of rounds; over every starting table up to 6 items, under the session's round process and share map (S1 to S6), equal weight is ForcedTrue in the limit whenever the reach hangs together and has more than 3 meanings (checked, not proved). (corrected Dec 28, audit L3-22) And the comparison table is not a second unrecorded thing: by F7 and F8 it is the start's own table. See `MEASURE-FROM-THE-PROCESS.md`, last section.

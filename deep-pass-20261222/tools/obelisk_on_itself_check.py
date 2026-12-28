@@ -2,9 +2,14 @@
   covers(W, q): for all i < j, W(i) = W(j) implies q(i) = q(j); returns Determined, or the least collision (i0, j0).
   force(W, w, q): scans the fibre W^-1(w) in order 0..N-1: Infeasible | ForcedFalse(i0) | ForcedTrue(j0) | Free(i0, j0),
   with least witness indices.
-Cases (a `case` domain, canonical order) are the worlds the record leaves open: a start, and a law (the bare law of
-decisions 1 to 4, or a one-anchor priority). The record W is what the four decisions fix: whether the law is bare.
-Questions q are computed by running the process (reading I) in each world. Own code, Python 3, exact integers."""
+Cases (a `case` domain, canonical order) are the worlds the record leaves open: a start, and a law (the session round
+law, or a one-anchor priority). The "bare law" here is the session-built round law: every positive pair not yet
+performed is performed, all in one round (S0, S1, S4 in PREMISE-LEDGER.md), under decisions 1, 2 and 4 and the premise
+P2. It is not the register's law; the register has none (F12, F20). So "no last step" is forced here because the round
+law is built into every "bare" case (corrected Dec 28, audit L3-20). The record W says whether the law is that round
+law. Questions q are computed by running the process (reading I) in each world. run() loops over ordered pairs, so each
+performed pair of items leaves two traces; the ledger's S3 uses one. The verdicts are rerun with one trace per pair at
+the end (corrected Dec 28, audit L3-23). Own code, Python 3, exact integers."""
 def space(k):
     def B(u, v):
         s = 0
@@ -27,7 +32,10 @@ def force(W, w, q, n):
     if not t: return ('ForcedFalse', f[0])
     if not f: return ('ForcedTrue', t[0])
     return ('Free', f[0], t[0])
-def run(P, B, start, law, rounds=8):
+def run(P, B, start, law, rounds=8, one=False):
+    # one=False: two traces per performed pair (ordered pairs); one=True: one trace per pair (S3), a pair admitted
+    # when the law admits it in either order
+    if one: law0 = law; law = lambda u, v: u < v and (law0(u, v) or law0(v, u))
     nz = [v for v in P if v]
     prev = {x: 0 for x in nz}; cur = {x: start.count(x) for x in nz}; grew = []
     for r in range(rounds):
@@ -60,7 +68,7 @@ for i, ((sn, st), (ln, law)) in enumerate(cases):
 print('cases (canonical order):')
 for i, ((sn, _), (ln, _)) in enumerate(cases): print('  %2d  %-18s %s' % (i, sn, ln))
 print()
-print('force on the record "bare law" (decisions 1 to 4), and on "priority":')
+print('force on the record "bare law" (the session round law), and on "priority":')
 for name, q in Q.items():
     print('  %-34s bare: %-24s priority: %s' % (name, force(W, 'bare', q, n), force(W, 'priority', q, n)))
 print()
@@ -102,8 +110,32 @@ reach_bit = covers([r[1] for r in rows], [r[3] for r in rows], m)
 fam_bit = covers([r[2] for r in rows], [r[4] for r in rows], m)
 print('over the eight starts: covers(holds every meaning, reach) =', reach_bit, '; covers(family bit, equal weight) =', fam_bit)
 print('no last step on every start:', all(r[5] for r in rows))
+# audit L3-23: the same verdicts with one trace per performed pair (S3)
+Q1 = {}
+for i, ((sn, st), (ln, law)) in enumerate(cases):
+    cur, grew = run(P, B, st, law, one=True)
+    reached = [x for x in nz if cur[x]]
+    Q1.setdefault('a step happens', []).append(grew[0] > 0)
+    Q1.setdefault('no last step', []).append(grew[-1] > 0)
+    Q1.setdefault('reaches every meaning', []).append(len(reached) == 15)
+    Q1.setdefault('equal weight on what it reaches', []).append(len({cur[x] for x in reached}) == 1)
+print()
+print('one trace per pair (S3): force on "bare law" and on "priority":')
+same = True
+for name, q in Q1.items():
+    fb, fp = force(W, 'bare', q, n), force(W, 'priority', q, n)
+    same &= fb[0] == force(W, 'bare', Q[name], n)[0] and fp[0] == force(W, 'priority', Q[name], n)[0]
+    print('  %-34s bare: %-24s priority: %s' % (name, fb, fp))
+rows1 = []
+for sn, st in starts + extra:
+    cur, grew = run(P, B, st, lambda u, v: True, one=True)
+    reached = [x for x in nz if cur[x]]
+    rows1.append((len(reached) == 15, len({cur[x] for x in reached}) == 1, grew[-1] > 0))
+same &= rows1 == [(r[3], r[4], r[5]) for r in rows]
+print('every verdict kind (ForcedTrue / Free) and every bare-start row the same as with two traces per pair:', same)
 ok = force(W, 'bare', Q['no last step'], n)[0] == 'ForcedTrue' and force(W, 'bare', Q['a step happens'], n)[0] == 'ForcedTrue' \
-     and reach_bit[0] == 'Collision' and fam_bit[0] == 'Collision' and all(r[5] for r in rows)
-print(('PASS' if ok else 'FAIL') + ' on the bare record a step and no last step are forced (on all eight starts); reach and equal weight are free, and the'
-      ' two start bits that settle them on the first five starts do not settle them in general (least collisions above): the coarsest record for'
-      ' each is the question itself (F15)')
+     and reach_bit[0] == 'Collision' and fam_bit[0] == 'Collision' and all(r[5] for r in rows) and same
+print(('PASS' if ok else 'FAIL') + ' on the record "session round law" a step and no last step are forced (on all eight starts), because that'
+      ' law is built into every such case; reach and equal weight are free, and the two start bits that settle them on the first'
+      ' five starts do not settle them in general (least collisions above): the coarsest record for each is the question itself'
+      ' (F15); the verdicts are the same with one or two traces per pair')

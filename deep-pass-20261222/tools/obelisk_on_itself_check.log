@@ -15,7 +15,7 @@ cases (canonical order):
   13  minimal two items  priority: u other to w
   14  10-member family   priority: u other to w
 
-force on the record "bare law" (decisions 1 to 4), and on "priority":
+force on the record "bare law" (the session round law), and on "priority":
   a step happens                     bare: ('ForcedTrue', 0)        priority: ('Free', 6, 5)
   no last step                       bare: ('ForcedTrue', 0)        priority: ('Free', 5, 10)
   reaches every meaning              bare: ('Free', 1, 0)           priority: ('Free', 6, 5)
@@ -48,4 +48,11 @@ bare law, eight starts: holds every meaning | one item per member of a set close
   closed set x, y, x+y, z with z silent to them  False True  False False True
 over the eight starts: covers(holds every meaning, reach) = ('Collision', 1, 5) ; covers(family bit, equal weight) = ('Collision', 0, 7)
 no last step on every start: True
-PASS on the bare record a step and no last step are forced (on all eight starts); reach and equal weight are free, and the two start bits that settle them on the first five starts do not settle them in general (least collisions above): the coarsest record for each is the question itself (F15)
+
+one trace per pair (S3): force on "bare law" and on "priority":
+  a step happens                     bare: ('ForcedTrue', 0)        priority: ('Free', 6, 5)
+  no last step                       bare: ('ForcedTrue', 0)        priority: ('Free', 5, 10)
+  reaches every meaning              bare: ('Free', 1, 0)           priority: ('Free', 6, 5)
+  equal weight on what it reaches    bare: ('Free', 1, 0)           priority: ('Free', 5, 6)
+every verdict kind (ForcedTrue / Free) and every bare-start row the same as with two traces per pair: True
+PASS on the record "session round law" a step and no last step are forced (on all eight starts), because that law is built into every such case; reach and equal weight are free, and the two start bits that settle them on the first five starts do not settle them in general (least collisions above): the coarsest record for each is the question itself (F15); the verdicts are the same with one or two traces per pair

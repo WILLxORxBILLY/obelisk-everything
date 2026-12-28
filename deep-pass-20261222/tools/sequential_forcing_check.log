@@ -1,8 +1,19 @@
-produce  forced steps before symmetry defeats choice, over 202 starts: {0: 136, 1: 14, 'never stops (30 checked)': 52}
+Reading 1, literal, no obligation: no step is forced from any of the 202 starts ("Progress needs a further commitment").
+Reading 2, literal, with an obligation added (forced only when exactly one viable act exists): forced steps {0: 197, 1: 5}
+          the one-step starts are the one-edge starts (F2's minimal pair on 2 to 6 items); after x, y, x + y there are 3 viable acts
+Reading 3, the session rule (forced when exactly one viable act is fixed by every symmetry, even among several viable acts):
+  produce  forced steps, over 202 starts: {0: 136, 1: 14, 'never stops (30 checked)': 52}
           e.g. 0: start [(0, 1), (0, 2)] (then 2 viable acts, 0 fixed by every symmetry)
           e.g. 1: start [(0, 1)] (then 3 viable acts, 0 fixed by every symmetry)
           e.g. never stops (30 checked): start [(0, 1), (0, 3), (1, 2)]
-          of the 52 that never stop, 52 settle within one step into repeating one and the same act, adding only copies of one meaning
-turn     forced steps before symmetry defeats choice, over 202 starts: {0: 202}
+          where it stops: {(0, 'no act fixed'): 63, (0, 'several acts fixed'): 73, (1, 'no act fixed'): 14} ('several acts fixed': symmetry does not defeat choice there; only a priority could pick)
+          new meanings (not in the start) created by forced steps: {0: 150, 1: 52}
+          starts where this rule forces a step although several acts are viable at the start: 61
+          of the 52 that never stop, 52 repeat one and the same act from their second step (first act already that act: 39); in 52 the repeated sum's count exceeds every other count by step 30, so nothing changes after that
+  turn     forced steps, over 202 starts: {0: 202}
           e.g. 0: start [(0, 1)] (then 2 viable acts, 0 fixed by every symmetry)
-PASS with ordered single acts and choice only by symmetry: a directed turn is never forced; produce is forced from a minority of starts, and where it never stops it settles within one step into repeating one act for ever, adding no new meaning
+          where it stops: {(0, 'no act fixed'): 132, (0, 'several acts fixed'): 70} ('several acts fixed': symmetry does not defeat choice there; only a priority could pick)
+          new meanings (not in the start) created by forced steps: {0: 202}
+          starts with an odd number of fixed directed acts: 0 (an act (a, b) and its reverse (b, a) are always fixed together)
+Interchange: one round of produce acts in 6 orders, 201 starts of 3 to 6 items: order-dependent 0 (the round meets the Blueprint's interchange condition); rewriting turns on the path 0-1-2: T_a T_c (x) = 3, T_c T_a (x) = 7
+PASS: read literally nothing is forced; with an obligation only the one-edge starts force one step; under the session rule no turn start forces a step (fixed directed acts come in pairs), every produce start that never stops repeats one act from its second step and stays so, and no start forces more than one new meaning; a round of produce acts commutes, turns do not

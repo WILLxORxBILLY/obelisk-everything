@@ -2,9 +2,13 @@
 table (a graph on 2 to 8 items), the meanings are the rows (F7) with comparison B = c^T D c' (F8). A symplectic basis
 e1, f1, ..., ek, fk of the meaning space is built by the standard Gram-Schmidt procedure over GF(2) (B(e_i, f_i) = 1,
 all other pairs 0). Sending e_i -> X on qubit i and f_i -> Z on qubit i, and each meaning to the product of its basis
-words, gives operators that anticommute exactly when the meanings are other, for every pair of meanings. So any
-theorem about the bare process proved with operators is a theorem about otherness alone; the operator form is
-adopted only as an interpretation ("items are operators"), never needed as a premise. Own code, Python 3, numpy."""
+words, gives operators that anticommute exactly when the meanings are other, for every pair of meanings. So a
+statement about the meaning space and its comparison alone (positive closure, the families as sets, partners per
+meaning) proved with operators is a theorem about otherness; weight results still rest on the session's process
+premises S0 to S6 (PREMISE-LEDGER.md). The operator form is an interpretation ("items are operators"), never needed as
+a premise. Not new: the collection's obelisk-local notes (3-studies/apps-and-tools/obelisk-local/docs/logic.md) already
+lift any comparison table this way, by symplectic elimination, checking every comparison against the commutator; this
+script re-checks it (corrected Dec 28, audit L3-12, L3-13). Own code, Python 3, numpy."""
 import random, itertools, numpy as np
 X = np.array([[0, 1], [1, 0]], dtype=complex); Z = np.array([[1, 0], [0, -1]], dtype=complex); I2 = np.eye(2)
 def kron(ms):

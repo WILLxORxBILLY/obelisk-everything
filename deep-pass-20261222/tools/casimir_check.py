@@ -3,7 +3,7 @@ products, i.e. the Pauli basis of a Lie algebra g), weight each basis operator P
 C commutes with every Q (x) 1 + 1 (x) Q, Q in the family (invariance under the group g generates), exactly for the
 weightings in a linear space. Checked: its dimension equals the number of simple pieces of g. For the connected
 families (full rank 4 and 6 = su(4), su(8); quadratic sets = so(8), sp(4), sp(8); edges on 5 marks = so(5)) it is 1,
-spanned by equal weight: the Casimir element. For the split 6-set at rank 4 (so(4) = su(2) + su(2), two silent
+spanned by equal weight: the invariant (split Casimir) tensor of the algebra. For the split 6-set at rank 4 (so(4) = su(2) + su(2), two silent
 triangles) it is 2: one free weight per piece, so the symmetry does not fix the balance between the pieces, which is
 where the process lets the leading piece take all. Own code, Python 3, numpy."""
 import itertools, numpy as np

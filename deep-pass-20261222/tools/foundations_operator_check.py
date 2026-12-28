@@ -1,5 +1,6 @@
-"""From otherness to operators: every .obl word of the bare frame has an exact operator counterpart in the register's
-Pauli reading, and reach is the Lie algebra the start generates. Checked with explicit matrices (n = 1, 2, 3 qubits).
+"""From otherness to operators: every .obl word of the bare frame has an exact operator counterpart in the Pauli
+reading (proposed by the register, F8 and F4 OF.3, not adopted by Billy; used here as a tool), and reach under the
+session's round process is the Lie algebra the start generates. Checked with explicit matrices (n = 1, 2, 3 qubits).
   D2  nothing is other than itself          W_u commutes with itself (trivial) and W_u^2 = I (other(p, p) = 0)
   D2/D3  other = XOR on profiles             W_u W_v = c W_(u+v), |c| = 1
   F7/F8  compare B(u, v)                     W_u W_v = (-1)^B(u,v) W_v W_u (anticommute exactly when other)
