@@ -70,3 +70,7 @@ Open question. Can the minimum number of output values needed to force a particu
 ## 11 · Remove even the right to wait
 
 [Progress](occurrence/Progress.md). In the original seven-source problem I excluded unchanged steps and required infinite play. The unique first question still leads directly into an eight-bank closed set under alternation. Every reply is legal for every source. The transport lemma gives the general reason and a necessary and sufficient progress condition. It does not derive a new law of nature.
+
+## 12 · Exact time from future behavior
+
+[Memory](occurrence/Memory.md). The current majority answer and the family of attainable displays forget different facts. The F21 response to each continuation recovers all counts. Restricting to actions preserving attainable displays leaves a possible error of one common offset, exactly on affine supports. One new product type suffices to remove that error. I checked the rank independently for every support on one and two pairs. The general proof uses ordinary character orthogonality. Open beyond this result is the cost in total acts of one adaptive reconstruction, as distinct from the optimal distinguishing suffix for two known alternatives.

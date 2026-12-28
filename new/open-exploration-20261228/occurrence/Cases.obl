@@ -1,0 +1,23 @@
+# Enacted.B1. The three possible nonzero products are 1,2,3.
+# Histories [], [1], [1,1], [1,2], [1,2,3], [2], [3] (products, not actors).
+model Occurrence { case 7 }
+read history = [0,1,2,3,4,5,6]
+read occurred = [0,1,1,1,1,1,1]
+read present_meanings = [15,15,15,15,15,15,15]
+read yes1 = [0,0,0,0,1,1,1]
+read yes2 = [0,1,1,0,1,0,1]
+read yes3 = [0,1,1,1,1,1,0]
+read current = [yes1,yes2,yes3]
+read after2_yes2 = [0,0,1,0,0,0,0]
+read can_show_only1 = [1,0,0,0,0,1,1]
+read can_show_only2 = [1,1,1,0,0,0,1]
+read can_show_only3 = [1,1,1,1,0,1,0]
+read options = [can_show_only1,can_show_only2,can_show_only3]
+refute covers(present_meanings,occurred)
+prove force(present_meanings,15,occurred,"free")
+prove covers(current,occurred)
+prove covers(options,occurred)
+refute covers(options,history)
+refute covers(current,after2_yes2)
+refute covers(options,after2_yes2)
+prove force(yes3,1,occurred,1)

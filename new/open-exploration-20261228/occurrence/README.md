@@ -1,5 +1,7 @@
 # When does an expression imply an event?
 
+**[When can the expression count?](Memory.md)** Full future behavior remembers every product count. Preserving every option while recovering those counts has an exact exception. [Checks](verify.py)
+
 **[Endless changes without a decision](Progress.md)** Even if the seven-candidate experiment must keep acting and changing, its first forced question need never lead to an answer. [Closed transition check](loop.py)
 
 **[The majority theorem](Majority.md)** Every query can be realized separately. Two different singleton queries cannot appear on one continuing history. [Lean](Majority.lean)
@@ -21,7 +23,7 @@ Precedents at d92abba426b55635cc47e15e88d22c280556e9bf include obl-settlement-20
 
 ## Replay
 
-Run here. Use the exported B built as in [REPLAY](../REPLAY.md) with the consolidated stand-in for the unavailable v8 dependency. Python 3.12.14, Lean 4.36.0. All commands exited 0. No proof holes or added axioms in Boundary. Imported theorem reports propext, Classical.choice, Quot.sound. The isolated builder lists the exact archived v7 and fallback v6 imports. The evaluator accepted five judgments per file, and rejected each when reversed alone.
+Run here. Use the exported B built as in [REPLAY](../REPLAY.md) with the consolidated stand-in for the unavailable v8 dependency. Python 3.12.14, Lean 4.36.0. All commands exited 0. No proof holes or added axioms in Boundary. Imported theorem reports propext, Classical.choice, Quot.sound. The isolated builder lists the exact archived v7 and fallback v6 imports. The evaluator accepted five judgments each in Lines and Stops, plus eight in Cases, and rejected each when reversed alone.
 
 ```sh
 work=$(mktemp -d)

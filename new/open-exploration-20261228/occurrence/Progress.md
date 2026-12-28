@@ -4,7 +4,7 @@ Use exactly the [signed questions and seven labeled inputs](../Unique.md). The f
 
     24, 256, 24, 256, ...
 
-**Every** answer sequence is legal for **every** source. Each step changes the forced charges of every surviving candidate. The record never excludes anyone. At every finite prefix the original six-way report is still guaranteed obtainable in at most four further questions after the first. Even an infinite reply string is compatible with all seven sources. No waiting, no repeated identical consecutive question, no fortuitous choice of replies.
+**Every** answer sequence is legal for **every** source. Each step changes the forced charges of every surviving candidate. The record never excludes anyone. At every finite prefix the original six-way report is still guaranteed obtainable in at most four further questions once the first reply is in hand. Even an infinite reply string is compatible with all seven sources. No waiting, no repeated identical consecutive question, no fortuitous choice of replies.
 
 [loop.py](loop.py) computes the entire closed set after the first reply, including signs. From here `PYTHONPATH=.. python3 -B loop.py`, Python 3.12.14, exit 0. Eight banks, 16 transitions between them, two incoming from the start. The script rechecks solvability and both replies per bank with signed updates. From each of the eight there are exactly two questions increasing the common dimension and preserving m for both replies. Across banks the pairs are (8,16), (40,48), (16,272), (48,304). Either would allow the decision to proceed. Nothing in preservation obliges a switch.
 
