@@ -405,3 +405,36 @@ for n in (5,6,7):
     best=n*max(comb(n-1,j) for j in range(0,n,2))
     print(f"n={n} rank 0: tree N={Nt}, D={max(blt)} (= n: {max(blt)==n}) | complete graph N={Nk}, D={max(blk)} (= n * max over even j of C(n-1,j) = {best}: {max(blk)==best})")
 print("n=12, rank 1 (not computed here: |X| = 12,288): the formula gives N = 24 and N*C(9,4) =",24*comb(9,4),"(source: 24 and 3,024)")
+
+print("== 6. gravity-signed-queries: the headline numbers and the sharp construction (3-studies/gravity-and-charge/gravity-signed-queries/signed.tex); the necessity proof is not checked")
+import math
+p=math.sqrt(0.5)
+Lstar=2*math.atan(p**0.5)                      # 1 - k/D = tan^4(L/2) at k = D/2
+print(f"k = D/2: two-sign threshold 2*atan(2^(-1/4)) = {Lstar:.9f}, arccos(3 - 2*sqrt 2) = {math.acos(3-2*math.sqrt(2)):.9f} (source 1.398370329), "
+      f"one sign pi/4, ratio {Lstar/(math.pi/4):.5f} (source 1.78046)")
+# the two forms of the criterion agree: p <= tan^2(L/2)  <=>  cos L <= (1-p)/(1+p), on a grid of p and L
+agree=all((pp<=math.tan(L/2)**2+1e-12)==(math.cos(L)<=(1-pp)/(1+pp)+1e-12) for pp in [i/50 for i in range(1,50)] for L in [j*math.pi/400 for j in range(1,200)])
+print("1 - k/D <= tan^4(L/2) agrees with cos L <= (1 - p)/(1 + p), p = sqrt(1 - k/D), on a 49 x 199 grid:",agree)
+# the construction: orthonormal b0 (outside the k-space), g0, g1, g2 (inside); Psi_+- as on page 2
+def construction(pp,m,y):
+    A,B=math.sqrt((1+pp)/2),math.sqrt((1-pp)/2); d=m%2
+    b0,g0,g1,g2=np.eye(4)
+    f=A*b0+B*g0; u=-B*b0+A*g0
+    psi0=A*f+B*u
+    psis=[A*(math.cos(m*y)*f+sg*math.sin(m*y)*g1)+B*(math.cos(d*y)*u+sg*math.sin(d*y)*g2) for sg in (1,-1)]
+    return psi0,psis,A,B,d
+ok_c=True
+for pp in (0.3,math.sqrt(0.5),0.9):
+    for m in (2,3,4,5):
+        A,B=math.sqrt((1+pp)/2),math.sqrt((1-pp)/2); d=m%2
+        # smallest root of cos(m y) = (1-p)/(1+p) cos(d y) on [0, pi/(2m)] by bisection
+        g=lambda y:math.cos(m*y)-(1-pp)/(1+pp)*math.cos(d*y); lo,hi=0.0,math.pi/(2*m)
+        for _ in range(200):
+            mid=(lo+hi)/2
+            if g(mid)>0: lo=mid
+            else: hi=mid
+        psi0,psis,_,_,_=construction(pp,m,lo)
+        ok_c&=abs(psi0[0]-pp)<1e-12 and abs(np.linalg.norm(psi0)-1)<1e-12
+        ok_c&=all(abs(ps[0])<1e-9 and abs(np.linalg.norm(ps)-1)<1e-12 for ps in psis)
+        ok_c&=all(abs(ps[0]-(A*A*math.cos(m*y)-B*B*math.cos(d*y)))<1e-12 for y in (0.1,0.2) for ps in construction(pp,m,y)[1])
+print("the construction: Psi_0 = p b0 + sqrt(1-p^2) g0, unit states, bad amplitude A^2 cos(my) - B^2 cos(dy), and zero at y_* for both signs (p in 0.3, 0.71, 0.9; m = 2..5):",ok_c)

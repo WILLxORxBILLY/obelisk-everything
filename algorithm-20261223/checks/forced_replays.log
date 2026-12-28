@@ -55,3 +55,7 @@ n=5 rank 0: tree N=5, D=5 (= n: True) | complete graph N=5, D=30 (= n * max over
 n=6 rank 0: tree N=6, D=6 (= n: True) | complete graph N=6, D=60 (= n * max over even j of C(n-1,j) = 60: True)
 n=7 rank 0: tree N=7, D=7 (= n: True) | complete graph N=7, D=105 (= n * max over even j of C(n-1,j) = 105: True)
 n=12, rank 1 (not computed here: |X| = 12,288): the formula gives N = 24 and N*C(9,4) = 3024 (source: 24 and 3,024)
+== 6. gravity-signed-queries: the headline numbers and the sharp construction (3-studies/gravity-and-charge/gravity-signed-queries/signed.tex); the necessity proof is not checked
+k = D/2: two-sign threshold 2*atan(2^(-1/4)) = 1.398370329, arccos(3 - 2*sqrt 2) = 1.398370329 (source 1.398370329), one sign pi/4, ratio 1.78046 (source 1.78046)
+1 - k/D <= tan^4(L/2) agrees with cos L <= (1 - p)/(1 + p), p = sqrt(1 - k/D), on a 49 x 199 grid: True
+the construction: Psi_0 = p b0 + sqrt(1-p^2) g0, unit states, bad amplitude A^2 cos(my) - B^2 cos(dy), and zero at y_* for both signs (p in 0.3, 0.71, 0.9; m = 2..5): True

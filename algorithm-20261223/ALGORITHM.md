@@ -4,9 +4,9 @@ Agent-written, 2026-12-23 to 25, for Billy. One document in four parts, plus tem
 
 **How to read the evidence.** Ids in backticks (`Q35`, `ov-fork-005`, `r3-cost-024`) are checked claims in `deep-pass-20261222/`. Each holds an exact quote, a file, a line and a date. "Q" numbers are `WRITE-UP-Q…` in `deep-pass-20261222/claims/WRITE-UP.jsonl`. `SOURCES.md` in this folder gives the file, line and date for every id used here. Where I quote a file directly, the path is given in place. `zip!member` means a file inside a zip. `drive:` means a file on Billy's Drive that is not in this repo; its quote comes from the deep-pass claims.
 
-**Quote checks.** `checks/quote_check.py` looks up every quotation of 20 or more characters in this document (log `checks/quote_check.log`). It never searches my own folder, `algorithm-20261223/`. Agent-written folders (`deep-pass-20261222`, `inventory-20261222`) count only as a last resort, and the log lists any quote found only there; none is. On Dec 25 all 564 quotes were found:
+**Quote checks.** `checks/quote_check.py` looks up every quotation of 20 or more characters in this document (log `checks/quote_check.log`). It never searches my own folder, `algorithm-20261223/`. Agent-written folders (`deep-pass-20261222`, `inventory-20261222`) count only as a last resort, and the log lists any quote found only there; none is. On Dec 25 all 566 quotes were found:
 - 458 in the cited file, sibling-branch files included (read through git);
-- 44 in a file the same section cites;
+- 46 in a file the same section cites;
 - 4 in a copy of a cited file under the same name;
 - 49 in a Drive zip, where the cited file is in the master zip. That zip is kept only as git parts that are not checked out;
 - 9 checked by hand, because their source is a PDF, an escaped transcript, or the master zip.
@@ -605,6 +605,12 @@ These confirm section 1.14, sense 1: the test must include the questions that th
    - all 21 connected 5-site graphs up to isomorphism, every sensor set, both pivot orders (6,176 cases): multiplicity one everywhere ("Every summand occurs with multiplicity one on the specified basis space."), block orders summing to \|X\| = 40, each a multiple of N, N = 5·2^r, and N ≤ D ≤ N·C(k, ⌊k/2⌋) (at rank 0, D ≤ n times the largest C(n − 1, j) over even j);
    - "Both bounds are attained for every admissible n,r." (line 126): for n = 5, 6, 7 and every rank, the path gives D = N with 2^k blocks, and the stem with a clique gives exactly the orders N·C(k, j), j = 0..k; at rank 0 a tree gives D = n and the complete graph gives n times the largest even-j C(n − 1, j).
    - Not computed: n = 12, where \|X\| = 12,288. The formula gives "At n=12 these are 24 states, yet the largest orders are 24 and 3,024." (line 136) as N = 24 and N·C(9, 4) = 3,024. The decomposition itself is checked here only through n = 7; the general proof is the source's written argument, not proved in Lean.
+
+35. **What an unknown sign costs: the headline numbers and the sharp construction** (`3-studies/gravity-and-charge/gravity-signed-queries/signed.tex`; Dec 28, `checks/forced_replays.py` part 6). The source's criterion for an even number of calls is 1 − k/D ≤ tan⁴(L/2) (line 43). Checked:
+   - at k = D/2 the two-sign threshold 2·arctan(2^(−1/4)) equals arccos(3 − 2√2) = 1.398370329, against π/4 for one sign, a ratio of 1.78046, as stated;
+   - the criterion agrees with its other form, cos L ≤ (1 − p)/(1 + p) with p = √(1 − k/D), on a 49 × 199 grid;
+   - the page-2 construction: Ψ₀ = p·b₀ + √(1 − p²)·g₀, the two signed states are unit vectors, the bad amplitude is A²cos(my) − B²cos(dy), and it vanishes for both signs at the smallest root y_*, for three values of p and m = 2 to 5. This is the sufficiency direction: "A common exact code exists if and only if" a ≥ y_* (line 154).
+   - **Not checked:** necessity. "For even $m$ the page 2 bound proves necessity." (line 155) is an operator-inequality proof, and the odd case is a further argument. This stays in the closing section on what I could not check.
 
 **Skipped:** `grounding-29199` ("3 of 29 columns"). Its closure circuit is defined in another folder, and the wording is not exact enough to rebuild it without guessing.
 
@@ -1329,7 +1335,8 @@ The two sibling documents were pushed while this one was being written: `framewo
 
   `NEXT.md` lists where they may be.
 - **General proofs not checked**, beyond their finite cases:
-  - the quantum lower bounds (`memory-invariant`, `gravity-signed-queries`);
+  - the quantum lower bounds (`memory-invariant`, `gravity-signed-queries`; the latter's numbers and sharp construction are checked, 1.16 item 35);
+  - the Invisible Loop and Sharp Coherent Envelope Theorems in general (`descent-3e80-ports`, sections 4 and 5); they are checked by direct computation on every 5-site graph and on both constructions through 7 sites (1.16 item 34);
   - "The least possible order is 64" (`loops-01a2915b`);
   - the minimum of 17 under full symmetry (`anonymous-continuation`);
   - β itself (`beta-relations`);
