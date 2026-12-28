@@ -259,3 +259,29 @@ for ims in itertools.product(grp,repeat=3):          # images of i, j and the ce
 print("record update is a function of (record, letter):",welldef,"| the letters generate",len(grp),"permutations of the 16 records, acting regularly:",regular)
 print("element orders:",{o:orders.count(o) for o in sorted(set(orders))},"| centre size:",len(centre),"| distinct squares:",len(squares),
       "| an explicit isomorphism with Q8 x C2 found:",iso)
+
+print("== 4. clock-free Single Orbit Theorem: the four-wire report against the cell, and the criterion on the reports (3-studies/exchange-and-witnesses/clock-free/Grid.md)")
+# rows y = j/D, D = (3^n - 1)/2; test t reads y_t = {3^t y}; wires y, y+1/2, -y, 1/2-y mod 1, each binned by floor(9 {.})
+def report(a,D):            # y_t = a/D exactly, with 0 < a < D
+    return (9*a//D, 9*((2*a+D)%(2*D))//(2*D), 9*((-a)%D)//D, 9*((D-2*a)%(2*D))//(2*D))
+def cellv(a,D): return 18*a//D
+for n in (3,5,7):
+    D=(3**n-1)//2; rows=list(range(1,D))
+    rep=[[report(pow(3,t,D)*j%D,D) for t in range(n)] for j in rows]
+    cel=[[cellv(pow(3,t,D)*j%D,D) for t in range(n)] for j in rows]
+    equiv=all(covers([r[t] for r in rep],[c[t] for c in cel])[0] and covers([c[t] for c in cel],[r[t] for r in rep])[0] for t in range(n))
+    agree=0; total_=0
+    for mask in range(1<<n):
+        S=[t for t in range(n) if mask>>t&1]
+        cov={t for t in S}|{(t+1)%n for t in S}
+        ident,_=covers([tuple(r[t] for t in S) for r in rep],rows)
+        agree+=(ident==(len(cov)>=n-1)); total_+=1
+    print(f"n={n}: D={D}, {D-1} rows | report and cell determine each other at every test: {equiv} | "
+          f"covers(reports at S, row) exactly when |S u (S+1)| >= n-1: {agree} of {total_} subsets")
+n=33; D=(3**n-1)//2
+seed=12345; sample=[]
+for _ in range(3000):
+    seed=(seed*6364136223846793005+1442695040888963407)%(1<<64); sample.append(1+seed%(D-1))
+ok33=all(covers([report(pow(3,t,D)*j%D,D) for j in sample],[cellv(pow(3,t,D)*j%D,D) for j in sample])[0] and
+         covers([cellv(pow(3,t,D)*j%D,D) for j in sample],[report(pow(3,t,D)*j%D,D) for j in sample])[0] for t in range(n))
+print(f"n=33, D={D}: on 3,000 sampled rows, report and cell determine each other at all 33 tests: {ok33}")

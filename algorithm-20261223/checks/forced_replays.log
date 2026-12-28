@@ -28,3 +28,8 @@ each witness reaches its (v,i,j) record and its two odd answers: True | targets 
 third parity = XOR of the first two on every word: True
 record update is a function of (record, letter): True | the letters generate 16 permutations of the 16 records, acting regularly: True
 element orders: {1: 1, 2: 3, 4: 12} | centre size: 4 | distinct squares: 2 | an explicit isomorphism with Q8 x C2 found: True
+== 4. clock-free Single Orbit Theorem: the four-wire report against the cell, and the criterion on the reports (3-studies/exchange-and-witnesses/clock-free/Grid.md)
+n=3: D=13, 12 rows | report and cell determine each other at every test: True | covers(reports at S, row) exactly when |S u (S+1)| >= n-1: 8 of 8 subsets
+n=5: D=121, 120 rows | report and cell determine each other at every test: True | covers(reports at S, row) exactly when |S u (S+1)| >= n-1: 32 of 32 subsets
+n=7: D=1093, 1092 rows | report and cell determine each other at every test: True | covers(reports at S, row) exactly when |S u (S+1)| >= n-1: 128 of 128 subsets
+n=33, D=2779530283277761: on 3,000 sampled rows, report and cell determine each other at all 33 tests: True
