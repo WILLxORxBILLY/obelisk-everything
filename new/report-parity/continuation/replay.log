@@ -1,0 +1,38 @@
+/workspace/obelisk-report-parity $ git show 97a7186740fd5c3fb0c5d483a4a80698a154cc56:framework-20261223/checks/NeverStops.lean
+NeverStops.original.txt sha256 f031f2839de49983586d7c9d297dd4be986623444b6d1015345ad9902d1f36fe
+exit 0
+Count.lean sha256 3b979dcc9a9c7ba4383c7adf099eace1c202fd26a6a1e48f3b254e1faafdd3ff
+NeverStops.lean sha256 31a83120d724686d28ed133a0816913b4b72bfecc879439e6dc644aabab1d7ee
+Counterexample.lean sha256 cd5111e3d309ab44cb2b227b910baa6a66e7fb230f6020f58a8957ed7407d5da
+/workspace/scratch/leancheck/mathlib4 $ git rev-parse HEAD
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+exit 0
+/workspace/scratch/leancheck/mathlib4 $ lake env lean --print-prefix
+/workspace/scratch/leancheck/lean-4.36.0-linux
+exit 0
+/workspace/scratch/leancheck/mathlib4 $ /workspace/scratch/leancheck/lean-4.36.0-linux/bin/lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+exit 0
+/workspace/scratch/leancheck/mathlib4 $ lake env printenv LEAN_PATH
+/workspace/scratch/leancheck/mathlib4/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/leancheck/mathlib4/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/leancheck/mathlib4/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/leancheck/mathlib4/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/leancheck/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/leancheck/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/leancheck/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/leancheck/mathlib4/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/leancheck/mathlib4/.lake/build/lib/lean:/workspace/scratch/leancheck/lean-4.36.0-linux/lib/lean
+exit 0
+LEAN_PATH=/workspace/scratch/quant-final:/workspace/scratch/leancheck/mathlib4/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/leancheck/mathlib4/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/leancheck/mathlib4/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/leancheck/mathlib4/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/leancheck/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/leancheck/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/leancheck/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/leancheck/mathlib4/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/leancheck/mathlib4/.lake/build/lib/lean:/workspace/scratch/leancheck/lean-4.36.0-linux/lib/lean
+/workspace/scratch/quant-final $ /workspace/scratch/leancheck/lean-4.36.0-linux/bin/lean -j2 -o NeverStops.olean NeverStops.lean
+NeverStops.log sha256 479aa7aab4bd2273ff3398736aeb0772681bc3376c034dbe407911208b231221
+exit 0
+'NeverStops.never_stops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeverStops.no_meaning_left_behind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeverStops.ceiling_never_stops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeverStops.nothing_is_withheld' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeverStops.everything_is_made' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeverStops.chains_law_qualifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+/workspace/scratch/quant-final $ /workspace/scratch/leancheck/lean-4.36.0-linux/bin/lean -j2 -o Counterexample.olean Counterexample.lean
+Counterexample.log sha256 92ce5283b4d705a9f78ce4befc9e8129d803c5d159d3b1958e33d7a93ac1ca67
+exit 0
+'NeverStops.PathExample.allowed_path_omits_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+/workspace/scratch/quant-final $ /workspace/scratch/leancheck/lean-4.36.0-linux/bin/lean -j2 -o Count.olean Count.lean
+Count.log sha256 f553ec8b02d3b3b356909aa41556abf79828734d935fac220e3962450b2064ab
+exit 0
+'NeverStops.PathExample.one_x_along_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeverStops.PathExample.some_records_arbitrary_many_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS

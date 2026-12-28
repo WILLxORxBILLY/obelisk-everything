@@ -58,3 +58,5 @@ See also the [five-study replay and exact limitations](FIRST-SESSION.md).
 ## Follow the law back to the cases
 
 [Which law is being tested?](IDEALS.md) gives the sharp entropy theorem, the exact equality criterion, the independent two-draw test and the seven-ideal calculation. The general Lean proofs and the additional native programs run in the same replay. The Python enumeration is a finite check. A common law on distinctions and a law produced by independent preparations can give different answers even on exactly the same support.
+
+[An execution limit](continuation/README.md) separates reachability of each item from the stronger demand that every allowed path eventually produce it.

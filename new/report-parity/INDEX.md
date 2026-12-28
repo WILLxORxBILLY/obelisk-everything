@@ -37,3 +37,9 @@ Checked added lines of changed Lean, Markdown and native files at the first snap
 * [Existence of a common law](Attainment.lean) · [entropy bound](AttainmentEntropy.lean) · [fixed-law equivalence and minimum cover corollary](Uniform.lean)
 * [Independent draws and flat nonzero gap mass](TwoDraws.lean) · [derivation and historical sources](IDEALS.md)
 * [Seven ideals](SevenIdeal.obl) and [sixteen preparations](Ideals.obl) give 4 + 6 more finite verdicts. [Order enumeration](check_ideal_entropy.py) checks all naturally labelled orders through six elements. [Output](logs/order-enumeration.txt).
+
+## Continuation and the limits of a record
+
+[The path that misses an enabled construction](continuation/README.md) gives a Lean counterexample to replacing existential continuation by eventual performance on every path. [Finite prefix](continuation/Prefix.obl) · [native replay](continuation/native.log) · [Lean verification](continuation/replay.log).
+
+The later Claude comparison includes the framework's corrected step 102 and step 104 at `592a00a`. Disclosing two ordered results, distinguishing them and respecting renaming are separate conditions. The rule in `ReadByARule.lean` is an accumulated bit computed by a fixed correction on two meanings. On one pair, under cyclic relabelling invariance up to a common bit, the correction is constant or the sign up to a common bit on positive inputs. This restricts readers in that family. It does not prescribe such a reader. The nine printed dependency reports replayed in Lean 4.15.0. The two 40a/40b native examples matched all ten judgments and the archived request and result fields, allowing for different JSON envelopes.

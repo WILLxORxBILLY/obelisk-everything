@@ -1,0 +1,20 @@
+# Four successive u terms on the chosen path and one unchosen alternative.
+# u0=y, u1=[x,y], u2=[x,u1], u3=[x,u2], yx=[y,x].
+# Encode a meaning by its two comparisons with x and y. Here x=(0,1).
+# Prefix data only. Counterexample.lean checks the infinite path separately.
+model Prefix { case [u0,u1,u2,u3,yx] }
+read againstX = [1,1,1,1,1]
+read againstY = [0,1,0,1,1]
+read isYX = [0,0,0,0,1]
+read zero = other(againstX,againstX)
+# Applying [x,-] to each candidate leaves the first bit and toggles the second.
+read nextX = other(zero,againstX)
+read nextY = other(againstX,againstY)
+prove force(zero,0,nextX,1)
+prove force(zero,0,other(nextY,againstY),1)
+prove covers([nextX,nextY],againstY)
+# The meaning does not identify the branch occupying it.
+refute covers([againstX,againstY],isYX)
+refute covers([nextX,nextY],isYX)
+prove force(againstY,0,isYX,0)
+prove force(againstY,1,isYX,"free")
