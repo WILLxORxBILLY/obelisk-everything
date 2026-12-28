@@ -55,3 +55,5 @@ $$B(g,h)=1\quad\Longleftrightarrow\quad
 This requires no probability. With three independent uniform preparations the joint probability of these two gaps from one common source is $1/216$ if the edges meet, and zero if they are disjoint. In contrast, a single gap histogram after discarding the centre is constant away from zero. A second comparison sharing an expression reveals structure that the single histogram omits.
 
 The F18 transvection $T_g(h)=h+B(g,h)g$ on gaps simply swaps the two vertex names of the edge $g$. On the six actual points it may also take a translation to perform that swap. The translation is zero precisely for the six directions with $Q(g)=1$. These are proved identities of the given tables. No contact has been scheduled, no sign has been made observable, and no group-valued dynamics has been assumed.
+
+[What selects the quaternionic squares?](SIGNS.md) gives the turn criterion, all 16 choices of origin, an explicit dihedral control and a classification up to changes of representatives.

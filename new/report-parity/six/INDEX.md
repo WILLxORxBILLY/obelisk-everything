@@ -25,3 +25,15 @@ python3 -I native/replay.py /workspace/scratch/leancheck/objs \
 The successes concern the indicated propositions. Native programs receive a concrete comparison table and profile data. They do not quantify over real probability vectors or prove general soundness of the compiler. Lean reports here are axiom-free or use subsets of `propext`, `Classical.choice` and `Quot.sound`.
 
 [Initial clean replay](logs/first.txt) ran `verify.py` with module arguments `Incidence SixLaw`. Native Rust used Cargo and rustc 1.101.0.
+
+## Selection of the signed lift
+
+[Derivation and countermodels](SIGNS.md) · [Native sign conventions](native/WORDS.md)
+
+| Result | Lean | Reports |
+|---|---|---:|
+| The two sign extensions, named factors, symmetries and global isometry | [SixLift](SixLift.lean) | [66](logs/SixLift.log) |
+| Selecting the refinement by the seven-case turns and changing the origin | [Centres](Centres.lean) | [11](logs/Centres.log) |
+| Equivalence of extensions over fixed labels, classified by squares | [Gauge](Gauge.lean) | [15](logs/Gauge.log) |
+
+[Clean Lean replay](logs/lift.txt) used `verify.py` with module arguments `Centres Gauge`. [TwoLifts](native/TwoLifts.obl) gives 15 additional judgments and 15 single reversals, 123 generated and 4 companion reports. [Signed replay log](native/replay_signed.log) · [certificate](native/TwoLifts.cert.lean) · [row bridge](native/WordRows.lean). Run `python3 -IB native/replay_signed.py "$KERNEL" "$BINARY"` with the same kernel and binary as above. The two concrete bases are supplied realizations. They check how much of their multiplication table the unsigned comparison sees.

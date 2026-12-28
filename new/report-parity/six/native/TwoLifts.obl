@@ -1,0 +1,162 @@
+# Two supplied identifications of the four labels with real words on two wires.
+# Q realization and split control. Squares and order quotients
+# are central, with phase 0 or 2. No Y tokens.
+model TwoLifts { case 16 }
+
+# L, R, B, C basis. Multiplication in that order fixes representatives.
+word qI = word("II")
+word qL = word("JX")
+word qR = word("JZ")
+word qLR = enact(qL,qR)
+word qB = word("XJ")
+word qLB = enact(qL,qB)
+word qRB = enact(qR,qB)
+word qLRB = enact(qLR,qB)
+word qC = word("ZJ")
+word qLC = enact(qL,qC)
+word qRC = enact(qR,qC)
+word qLRC = enact(qLR,qC)
+word qBC = enact(qB,qC)
+word qLBC = enact(qLB,qC)
+word qRBC = enact(qRB,qC)
+word qLRBC = enact(qLRB,qC)
+
+# All sixteen square signs, in the cube order of SixGaps.
+qsqI = enact(enact(qI,qI),"sign")
+qsqL = enact(enact(qL,qL),"sign")
+qsqR = enact(enact(qR,qR),"sign")
+qsqLR = enact(enact(qLR,qLR),"sign")
+qsqB = enact(enact(qB,qB),"sign")
+qsqLB = enact(enact(qLB,qLB),"sign")
+qsqRB = enact(enact(qRB,qRB),"sign")
+qsqLRB = enact(enact(qLRB,qLRB),"sign")
+qsqC = enact(enact(qC,qC),"sign")
+qsqLC = enact(enact(qLC,qLC),"sign")
+qsqRC = enact(enact(qRC,qRC),"sign")
+qsqLRC = enact(enact(qLRC,qLRC),"sign")
+qsqBC = enact(enact(qBC,qBC),"sign")
+qsqLBC = enact(enact(qLBC,qLBC),"sign")
+qsqRBC = enact(enact(qRBC,qRBC),"sign")
+qsqLRBC = enact(enact(qLRBC,qLRBC),"sign")
+read qSquares = [qsqI,qsqL,qsqR,qsqLR,qsqB,qsqLB,qsqRB,qsqLRB,qsqC,qsqLC,qsqRC,qsqLRC,qsqBC,qsqLBC,qsqRBC,qsqLRBC]
+read qOnSix = [qsqL,qsqR,qsqLR,qsqB,qsqC,qsqBC]
+
+# Sign of (uv)(vu)^(-1), for the fifteen unordered pairs in SixGaps.
+qLwithR = enact(enact(enact(qL,qR),enact(enact(qR,qL),"inv")),"sign")
+qLwithLR = enact(enact(enact(qL,qLR),enact(enact(qLR,qL),"inv")),"sign")
+qLwithB = enact(enact(enact(qL,qB),enact(enact(qB,qL),"inv")),"sign")
+qLwithC = enact(enact(enact(qL,qC),enact(enact(qC,qL),"inv")),"sign")
+qLwithBC = enact(enact(enact(qL,qBC),enact(enact(qBC,qL),"inv")),"sign")
+qRwithLR = enact(enact(enact(qR,qLR),enact(enact(qLR,qR),"inv")),"sign")
+qRwithB = enact(enact(enact(qR,qB),enact(enact(qB,qR),"inv")),"sign")
+qRwithC = enact(enact(enact(qR,qC),enact(enact(qC,qR),"inv")),"sign")
+qRwithBC = enact(enact(enact(qR,qBC),enact(enact(qBC,qR),"inv")),"sign")
+qLRwithB = enact(enact(enact(qLR,qB),enact(enact(qB,qLR),"inv")),"sign")
+qLRwithC = enact(enact(enact(qLR,qC),enact(enact(qC,qLR),"inv")),"sign")
+qLRwithBC = enact(enact(enact(qLR,qBC),enact(enact(qBC,qLR),"inv")),"sign")
+qBwithC = enact(enact(enact(qB,qC),enact(enact(qC,qB),"inv")),"sign")
+qBwithBC = enact(enact(enact(qB,qBC),enact(enact(qBC,qB),"inv")),"sign")
+qCwithBC = enact(enact(enact(qC,qBC),enact(enact(qBC,qC),"inv")),"sign")
+read qOrders = [qLwithR,qLwithLR,qLwithB,qLwithC,qLwithBC,qRwithLR,qRwithB,qRwithC,qRwithBC,qLRwithB,qLRwithC,qLRwithBC,qBwithC,qBwithBC,qCwithBC]
+
+# L, R, B, C basis. Multiplication in that order fixes representatives.
+word dI = word("II")
+word dL = word("XI")
+word dR = word("ZI")
+word dLR = enact(dL,dR)
+word dB = word("IX")
+word dLB = enact(dL,dB)
+word dRB = enact(dR,dB)
+word dLRB = enact(dLR,dB)
+word dC = word("IZ")
+word dLC = enact(dL,dC)
+word dRC = enact(dR,dC)
+word dLRC = enact(dLR,dC)
+word dBC = enact(dB,dC)
+word dLBC = enact(dLB,dC)
+word dRBC = enact(dRB,dC)
+word dLRBC = enact(dLRB,dC)
+
+# All sixteen square signs, in the cube order of SixGaps.
+dsqI = enact(enact(dI,dI),"sign")
+dsqL = enact(enact(dL,dL),"sign")
+dsqR = enact(enact(dR,dR),"sign")
+dsqLR = enact(enact(dLR,dLR),"sign")
+dsqB = enact(enact(dB,dB),"sign")
+dsqLB = enact(enact(dLB,dLB),"sign")
+dsqRB = enact(enact(dRB,dRB),"sign")
+dsqLRB = enact(enact(dLRB,dLRB),"sign")
+dsqC = enact(enact(dC,dC),"sign")
+dsqLC = enact(enact(dLC,dLC),"sign")
+dsqRC = enact(enact(dRC,dRC),"sign")
+dsqLRC = enact(enact(dLRC,dLRC),"sign")
+dsqBC = enact(enact(dBC,dBC),"sign")
+dsqLBC = enact(enact(dLBC,dLBC),"sign")
+dsqRBC = enact(enact(dRBC,dRBC),"sign")
+dsqLRBC = enact(enact(dLRBC,dLRBC),"sign")
+read dSquares = [dsqI,dsqL,dsqR,dsqLR,dsqB,dsqLB,dsqRB,dsqLRB,dsqC,dsqLC,dsqRC,dsqLRC,dsqBC,dsqLBC,dsqRBC,dsqLRBC]
+read dOnSix = [dsqL,dsqR,dsqLR,dsqB,dsqC,dsqBC]
+
+# Sign of (uv)(vu)^(-1), for the fifteen unordered pairs in SixGaps.
+dLwithR = enact(enact(enact(dL,dR),enact(enact(dR,dL),"inv")),"sign")
+dLwithLR = enact(enact(enact(dL,dLR),enact(enact(dLR,dL),"inv")),"sign")
+dLwithB = enact(enact(enact(dL,dB),enact(enact(dB,dL),"inv")),"sign")
+dLwithC = enact(enact(enact(dL,dC),enact(enact(dC,dL),"inv")),"sign")
+dLwithBC = enact(enact(enact(dL,dBC),enact(enact(dBC,dL),"inv")),"sign")
+dRwithLR = enact(enact(enact(dR,dLR),enact(enact(dLR,dR),"inv")),"sign")
+dRwithB = enact(enact(enact(dR,dB),enact(enact(dB,dR),"inv")),"sign")
+dRwithC = enact(enact(enact(dR,dC),enact(enact(dC,dR),"inv")),"sign")
+dRwithBC = enact(enact(enact(dR,dBC),enact(enact(dBC,dR),"inv")),"sign")
+dLRwithB = enact(enact(enact(dLR,dB),enact(enact(dB,dLR),"inv")),"sign")
+dLRwithC = enact(enact(enact(dLR,dC),enact(enact(dC,dLR),"inv")),"sign")
+dLRwithBC = enact(enact(enact(dLR,dBC),enact(enact(dBC,dLR),"inv")),"sign")
+dBwithC = enact(enact(enact(dB,dC),enact(enact(dC,dB),"inv")),"sign")
+dBwithBC = enact(enact(enact(dB,dBC),enact(enact(dBC,dB),"inv")),"sign")
+dCwithBC = enact(enact(enact(dC,dBC),enact(enact(dBC,dC),"inv")),"sign")
+read dOrders = [dLwithR,dLwithLR,dLwithB,dLwithC,dLwithBC,dRwithLR,dRwithB,dRwithC,dRwithBC,dLRwithB,dLRwithC,dLRwithBC,dBwithC,dBwithBC,dCwithBC]
+
+# Both choices have the same commutator table on the six labels.
+read ordersDiffer = other(qOrders,dOrders)
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,ordersDiffer,0)
+prove force([0,0,0,0,0,0],0,qOnSix,1)
+prove force([0,0,0,0,0,0],0,dOnSix,"free")
+refute covers(qOnSix,dOnSix)
+refute covers(qSquares,dSquares)
+refute covers(dSquares,qSquares)
+# Order indices 0,1,5,12,13,14 are the edges within a plane.
+read within = [1,1,0,0,0,1,0,0,0,0,0,0,1,1,1]
+prove force(within,0,qOrders,0)
+prove force(within,1,qOrders,1)
+
+# Raw signs in the fixed X-before-Z normal form. Within-plane L,R and
+# cross-plane L,B. Naming -qL in place of qL reverses both product signs.
+word qNegL = enact(qL,enact(qR,qR))
+qLRsign = enact(qLR,"sign")
+qRLsign = enact(enact(qR,qL),"sign")
+qLBsign = enact(qLB,"sign")
+qBLsign = enact(enact(qB,qL),"sign")
+dLRsign = enact(dLR,"sign")
+dRLsign = enact(enact(dR,dL),"sign")
+dLBsign = enact(dLB,"sign")
+dBLsign = enact(enact(dB,dL),"sign")
+negLRsign = enact(enact(qNegL,qR),"sign")
+negRLsign = enact(enact(qR,qNegL),"sign")
+negLBsign = enact(enact(qNegL,qB),"sign")
+negBLsign = enact(enact(qB,qNegL),"sign")
+negSquare = enact(enact(qNegL,qNegL),"sign")
+read qForward = [qLRsign,qLBsign]
+read qReverse = [qRLsign,qBLsign]
+read dForward = [dLRsign,dLBsign]
+read dReverse = [dRLsign,dBLsign]
+read nForward = [negLRsign,negLBsign]
+read nReverse = [negRLsign,negBLsign]
+read qRelative = other(qForward,qReverse)
+read dRelative = other(dForward,dReverse)
+read nRelative = other(nForward,nReverse)
+prove force([0,1],0,qRelative,1)
+prove force([0,1],1,qRelative,0)
+prove force([0,0],0,other(qRelative,dRelative),0)
+prove force([0,0],0,other(qRelative,nRelative),0)
+prove force([0,0],0,other(qForward,nForward),1)
+prove force([0,0],0,other(qReverse,nReverse),1)
+prove force([0],0,[negSquare],1)
