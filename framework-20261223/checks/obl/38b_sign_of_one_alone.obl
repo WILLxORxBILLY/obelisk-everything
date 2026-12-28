@@ -1,0 +1,20 @@
+# Step 100. The sign of one thing alone does need a reference. The same 12 things, each with its sign by the two normal forms.
+model Alone {
+  case [t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11]
+}
+read x_first = [0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0]
+read y_first = [0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0]
+read m1 = [1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1]
+read m2 = [0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 1, 0]
+read zero = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+off = other(x_first, y_first)
+# the two do not agree on every thing
+refute force(zero, 0, off, 0)
+# where they differ is told by the meaning alone: exactly on the things that mean x + y
+both = change(m1, m2)
+offm = other(off, both)
+prove force(zero, 0, offm, 0)
+prove covers([m1, m2], off)
+# the meaning does not give the sign by either
+refute covers([m1, m2], x_first)
+refute covers([m1, m2], y_first)
