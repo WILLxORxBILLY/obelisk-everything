@@ -424,7 +424,7 @@ Examples: as many of each meaning but the blank one; as many of each of the ten 
 - If who went first does not decide what there is (Run I's second premise), a rule that acts never stops. [Lean: `never_stops`]
 - Then nothing is withheld, and everything that can be built is made, as under "make every comparison". [Lean: `nothing_is_withheld`, `everything_is_made`, `chains_law_qualifies`]
 
-**Force, from every other start.** Let every start thing be other to some start thing, and let the start be joined. Then some such rule withholds a comparison for ever exactly when the start is not both closed and equal, and is not one x and one y. [Lean: `the_answer`] One x and one y is Run I: there nothing is withheld.
+**Force, from every other start.** Let every start thing be other to some start thing, and let the start be joined. Then some such rule withholds a comparison for ever exactly when the start is not both closed and equal, and is not one x and one y. [Lean: `whole_answer`] From one x and one y nothing is withheld, on any number of pairs. [Lean: `pair_nothing`, built on Run I] "Withheld" is about the runs of the rule itself: no run that the rule allows ever makes it.
 
 *The rules that do it.* In the first three, some meanings are the top ones. The rule never begins a pair with a top meaning and ends it with another one, and it refuses any comparison that would let another meaning catch up. It knows the top ones by their counts alone. What it puts off can always be done later.
 
