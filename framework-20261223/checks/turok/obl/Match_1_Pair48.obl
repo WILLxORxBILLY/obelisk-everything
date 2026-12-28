@@ -1,0 +1,18 @@
+# A new pair, length 48: d4^4 d8^2 d10 against d6^4 e7^2, with 886 weight-8 words and t = 63120.  Agent-written, 2026-12-28.  Eight words only.
+# A case is one comparison of the two codes, or of the spaces built from them (roots).
+# INPUT, from match48.py and roots48.py: tie = the same in both.  n3, n4: three or four read together.  signed: signs are summed (always so for roots).
+model Match48 { case [one_word, pairs_to_weight12, three_words, three_signed_weight4, root_pairs, root_triples, root_quadruples] }
+read one = [1,1,1,1,1,1,1]
+read roots = [0,0,0,0,1,1,1]
+read n3 = [0,0,1,1,0,1,1]
+read n4 = [0,0,0,0,0,0,1]
+read signed = [0,0,0,1,1,1,1]
+read tie = [1,1,0,1,1,1,0]
+# the roots agree up to three and differ at four, as for the twins
+prove force(change(roots,other(one,n4)),1,tie,1)
+prove force(change(roots,n4),1,tie,0)
+# three code words differ, but signs hide it
+prove force(change(n3,other(one,signed)),1,tie,0)
+prove force(change(n3,change(signed,other(one,n4))),1,tie,1)
+prove covers([n3,n4,signed], tie)
+refute covers([roots], tie)

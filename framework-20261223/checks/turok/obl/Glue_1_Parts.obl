@@ -1,0 +1,13 @@
+# Glue search, length 48: which part of the two-word data differs?  Agent-written, 2026-12-28.  Eight words only.
+# A case is a part of the counts of pairs of words of weight 4 and 8, compared over the 65 code pairs (one of each pattern) with equal A8.
+# INPUT, from glue.py and parts.py: tie = the part is the same in all 65 pairs.  w8w8 = the part counts pairs of two weight-8 words.
+model Glue { case [pairs_4_4, pairs_4_8, pairs_8_8] }
+read one = [1,1,1]
+read w8w8 = [0,0,1]
+read tie = [1,1,0]
+# every part that involves a weight-4 word is the same
+prove force(other(one,w8w8),1,tie,1)
+# the pairs of two weight-8 words differ, in all 65 pairs
+prove force(w8w8,1,tie,0)
+prove covers([w8w8], tie)
+refute covers([one], tie)
