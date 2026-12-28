@@ -120,11 +120,13 @@ for name, n, edges in fams:
     else:
         cyc = max(abs(a - b) for a, b in zip(sh[-1], sh[-3])); amp = max(abs(a - b) for a, b in zip(sh[-1], sh[-2]))
         exact = dev[-1] < 1e-12 and dev[0] < 1e-12
-        ok_c &= (cyc < 1e-9) and (exact or amp > 0.01)
+        recip = [1 / x for x in sh[-2]]; sr = sum(recip); recip = [x / sr for x in recip]
+        rec_ok = max(abs(a - b) for a, b in zip(recip, sh[-1])) < 1e-9
+        ok_c &= (cyc < 1e-9) and (exact or amp > 0.01) and rec_ok
         print('   %-11s %3d meanings, %s positive pairs per meaning, spectral ratio %s; %s'
               % (name, K, mper[0] if len(set(mper)) == 1 else mper, '%.4f' % ratio if ratio is not None else '-',
-                 'exactly 1/%d from round 1' % K if exact else 'a permanent two-round swing: rounds 21 and 22 %s / %s'
-                 % (' '.join('%.4f' % x for x in sh[-2]), ' '.join('%.4f' % x for x in sh[-1]))))
+                 'exactly 1/%d from round 1' % K if exact else 'a permanent two-round swing: rounds 21 and 22 %s / %s; round 22 is the reciprocal of round 21, renormalized: %s'
+                 % (' '.join('%.4f' % x for x in sh[-2]), ' '.join('%.4f' % x for x in sh[-1]), rec_ok)))
 print(('PASS' if ok_a and ok_b and ok_c else 'FAIL') + ' anonymous across origins, with a positive prerequisite and a grant, every rule admits a derived end, and without that anonymity the child is Free;'
       ' "each pair once" is not a function of the present profiles, while "every positive pair" is; under repeat rounds the families with spectral ratio below 1 reach equal weight at about that ratio per round,'
-      ' and the 3-meaning families (ratio 1) sit at exactly 1/3 or swing for ever between two states')
+      ' and the 3-meaning families (ratio 1) sit at exactly 1/3 or swing for ever between shares and their reciprocals')
