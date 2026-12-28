@@ -49,6 +49,28 @@ theorem no_order_reads_both (W : View) (even : ∀ a, W.has a → W.has (turned 
   have pp := W.adds _ _ pt both.2
   revert o pt ps pp; simp only [add]
   cases x <;> cases y <;> cases t <;> cases s <;> simp <;> intros <;> assumption
+/-- the same reader with the names x and y swapped: it answers y as it answered x, and [y, x] as it answered [x, y] -/
+def swapped (a : R) : R := ⟨a.y, a.x, a.s, a.t⟩
+/-- **2b. The same from the names alone.** A view that tells the two things apart, and that does not depend on which start item is called x, has every reading. -/
+theorem no_name_reads_both (W : View) (even : ∀ a, W.has a → W.has (swapped a)) (a : R) (ha : W.has a) (h : tells a) : ∀ b, W.has b := by
+  have k := even a ha
+  have u := W.adds _ _ ha (W.olds ⟨a.x, a.y, xor a.x a.y, xor a.x a.y⟩ ⟨rfl, rfl⟩)
+  have v := W.adds _ _ k (W.olds ⟨a.y, a.x, xor a.y a.x, xor a.y a.x⟩ ⟨rfl, rfl⟩)
+  have w : ∀ c, W.has c → W.has (turned c) := by
+    -- both one-thing readers are in the view, so turning any reader round stays in it
+    have both : W.has ⟨false, false, true, false⟩ ∧ W.has ⟨false, false, false, true⟩ := by
+      obtain ⟨x, y, t, s⟩ := a
+      revert u v h; simp only [add, swapped, tells]
+      cases x <;> cases y <;> cases t <;> cases s <;> simp <;> intro u v <;> first | exact ⟨u, v⟩ | exact ⟨v, u⟩
+    intro c hc
+    by_cases e : c.t = c.s
+    · have : turned c = c := by obtain ⟨x, y, t, s⟩ := c; simp only [turned]; simp only at e; rw [e]
+      rw [this]; exact hc
+    · have p := W.adds _ _ (W.adds _ _ hc both.1) both.2
+      have : add (add c ⟨false, false, true, false⟩) ⟨false, false, false, true⟩ = turned c := by
+        obtain ⟨x, y, t, s⟩ := c; revert e; cases x <;> cases y <;> cases t <;> cases s <;> simp [add, turned]
+      rw [← this]; exact p
+  exact no_order_reads_both W w a ha h
 /-- **3. Two, and not fewer.** With the old readers alone, or with the one reader "is it made?" beside them, which is the same turned round, the two things are not
 told apart. With one reader that tells them apart, there is a reading missing: the same one turned round. -/
 theorem fewer_do_not (a : R) (h : tells a) : (∀ b, old b → ¬ tells b) ∧ (∀ b, old b → ¬ tells (add b ⟨false, false, true, true⟩)) ∧
@@ -74,6 +96,7 @@ theorem how_many : [1 + made 0, 1 + made 1, 1 + made 2, 1 + made 3, 1 + made 4] 
 end WhyTwice
 #print axioms WhyTwice.tells_one
 #print axioms WhyTwice.no_order_reads_both
+#print axioms WhyTwice.no_name_reads_both
 #print axioms WhyTwice.fewer_do_not
 #print axioms WhyTwice.made_is_all_but_two
 #print axioms WhyTwice.always_even

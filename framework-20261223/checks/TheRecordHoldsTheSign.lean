@@ -145,9 +145,135 @@ theorem alone_it_needs_one : ∃ β β' : Nat → Nat → Bool, (∀ i j, xor (�
   refine ⟨fun i j => decide (i = 0 ∧ j = 1), fun i j => decide (i = 1 ∧ j = 0), fun i j => ?_, fun i => ?_, by decide⟩
   · simp only [Bool.xor_comm (decide (i = 0 ∧ j = 1))]; congr 1 <;> exact decide_eq_decide.mpr And.comm
   · by_cases h : i = 0 <;> simp [h]
+/-! ## Turning the order of the makers round, everywhere (used by CHAIN step 102) -/
+/-- every firing with its two makers in the other order -/
+def turned : Item → Item
+  | .start i => .start i
+  | .made u v => .made (turned v) (turned u)
+theorem turned_twice (d : Item) : turned (turned d) = d := by
+  induction d with
+  | start i => rfl
+  | made u v iu iv => simp only [turned, iu, iv]
+/-- it is made from the same start items, so it means the same -/
+theorem turned_par (d : Item) : par (turned d) = par d := by
+  induction d with
+  | start i => rfl
+  | made u v iu iv => simp only [turned, par, iu, iv]; funext i; exact Bool.xor_comm _ _
+def depth : Item → Nat
+  | .start _ => 0
+  | .made u v => max (depth u) (depth v) + 1
+theorem turned_depth (d : Item) : depth (turned d) = depth d := by
+  induction d with
+  | start i => rfl
+  | made u v iu iv => simp only [turned, depth, iu, iv, Nat.max_comm]
+/-- what every other pair firing makes from the start items below n -/
+inductive Made (β : Nat → Nat → Bool) (n : Nat) : Item → Prop
+  | start (i : Nat) : i < n → Made β n (.start i)
+  | fire (u v : Item) : Made β n u → Made β n v → cmp β n u v = true → Made β n (.made u v)
+theorem cmp_sym (β : Nat → Nat → Bool) (n : Nat) (u v : Item) : cmp β n u v = cmp β n v u := by
+  unfold cmp; rw [bil_turned]
+  exact congrArg (fun g => bil g n (par v) (par u)) (funext fun i => funext fun j => Bool.xor_comm _ _)
+theorem turned_made (β : Nat → Nat → Bool) (n : Nat) (d : Item) (m : Made β n d) : Made β n (turned d) := by
+  induction m with
+  | start i l => exact .start i l
+  | fire u v _ _ o iu iv =>
+    refine .fire _ _ iv iu ?_
+    rw [← o]; unfold cmp; rw [turned_par, turned_par]; exact cmp_sym β n v u
+theorem turned_sign (β : Nat → Nat → Bool) (n : Nat) (d : Item) : sgn β n (turned d) = sgn (fun i j => β j i) n d := by
+  induction d with
+  | start i => rfl
+  | made u v iu iv =>
+    simp only [turned, sgn, iu, iv, turned_par]; rw [bil_turned β n (par u) (par v)]
+    cases sgn (fun i j => β j i) n u <;> cases sgn (fun i j => β j i) n v <;> rfl
+/-- **6. Turned round, nothing that the record shows changes.** The same things are there, at the same depth, with the same meaning, the start items stay, and
+any two things made from the same start items keep their sign to each other. But [u, v] and [v, u] change places (start items u, v). -/
+theorem turned_round_nothing_changes (β : Nat → Nat → Bool) (n : Nat) :
+    (∀ d, Made β n d ↔ Made β n (turned d)) ∧ (∀ d, par (turned d) = par d ∧ depth (turned d) = depth d) ∧ (∀ i, turned (.start i) = .start i) ∧
+    (∀ d e, par d = par e → xor (sgn β n (turned d)) (sgn β n (turned e)) = xor (sgn β n d) (sgn β n e)) ∧
+    ∀ i j, turned (.made (.start i) (.start j)) = .made (.start j) (.start i) := by
+  refine ⟨fun d => ⟨turned_made β n d, fun m => by have := turned_made β n _ m; rwa [turned_twice] at this⟩, fun d => ⟨turned_par d, turned_depth d⟩, fun _ => rfl, fun d e h => ?_, fun _ _ => rfl⟩
+  rw [turned_sign, turned_sign]
+  exact no_choice_needed (fun i j => β j i) β n (fun i j => Bool.xor_comm _ _) (fun _ => rfl) d e h
+/-- **7. So no choice that respects this picks one of [u, v] and [v, u].** The set of the two is kept. -/
+theorem no_choice_of_one (pick : Item) (i j : Nat) (ne : i ≠ j) (one : pick = .made (.start i) (.start j) ∨ pick = .made (.start j) (.start i)) : turned pick ≠ pick := by
+  rcases one with rfl | rfl <;> simp [turned] <;> omega
+/-! ## Swapping the names of the two start items (used by CHAIN step 102) -/
+def sw (i : Nat) : Nat := if i = 0 then 1 else if i = 1 then 0 else i
+/-- x and y change names, everywhere. Who is first in each firing stays. -/
+def renamed : Item → Item
+  | .start i => .start (sw i)
+  | .made u v => .made (renamed u) (renamed v)
+theorem renamed_twice (d : Item) : renamed (renamed d) = d := by
+  induction d with
+  | start i =>
+    simp only [renamed]; congr 1; unfold sw
+    by_cases a : i = 0
+    · simp [a]
+    · by_cases b : i = 1 <;> simp [a, b]
+  | made u v iu iv => simp only [renamed, iu, iv]
+theorem renamed_par (d : Item) : par (renamed d) 0 = par d 1 ∧ par (renamed d) 1 = par d 0 := by
+  induction d with
+  | start i =>
+    match i with
+    | 0 => exact ⟨rfl, rfl⟩
+    | 1 => exact ⟨rfl, rfl⟩
+    | i + 2 => simp [renamed, par, sw]
+  | made u v iu iv => simp only [renamed, par, plus, iu, iv, and_self]
+theorem renamed_cmp (β : Nat → Nat → Bool) (u v : Item) : cmp β 2 (renamed u) (renamed v) = cmp β 2 u v := by
+  simp only [cmp, bil, sum, renamed_par]
+  cases par u 0 <;> cases par u 1 <;> cases par v 0 <;> cases par v 1 <;> cases β 0 0 <;> cases β 0 1 <;> cases β 1 0 <;> cases β 1 1 <;> rfl
+theorem renamed_made (β : Nat → Nat → Bool) (d : Item) (m : Made β 2 d) : Made β 2 (renamed d) := by
+  induction m with
+  | start i l =>
+    refine .start _ ?_
+    unfold sw; by_cases a : i = 0
+    · simp [a]
+    · by_cases b : i = 1
+      · simp [b]
+      · omega
+  | fire u v _ _ o iu iv => exact .fire _ _ iu iv (by rw [renamed_cmp]; exact o)
+/-- the same rule with the names swapped -/
+def swr (β : Nat → Nat → Bool) : Nat → Nat → Bool := fun i j => β (sw i) (sw j)
+theorem renamed_sign (β : Nat → Nat → Bool) (d : Item) : sgn β 2 (renamed d) = sgn (swr β) 2 d := by
+  induction d with
+  | start i => rfl
+  | made u v iu iv =>
+    simp only [renamed, sgn, iu, iv]; congr 1
+    simp only [bil, sum, renamed_par, swr, show sw 0 = 1 from rfl, show sw 1 = 0 from rfl]
+    cases par u 0 <;> cases par u 1 <;> cases par v 0 <;> cases par v 1 <;> cases β 0 0 <;> cases β 0 1 <;> cases β 1 0 <;> cases β 1 1 <;> rfl
+/-- **8. x and y may change names.** Start: x and y with one square, as on the bare pair, where no meaning is singled out. After the swap the same things are
+there, two things are other when they were, any two things made from the same start items keep their sign to each other, and who is first in a firing stays. And [x, y] becomes [y, x]. -/
+theorem names_may_change (β : Nat → Nat → Bool) (alike : β 0 0 = β 1 1) (rest : ∀ i j, 2 ≤ i ∨ 2 ≤ j → β i j = false) :
+    (∀ d, Made β 2 d ↔ Made β 2 (renamed d)) ∧ (∀ u v, cmp β 2 (renamed u) (renamed v) = cmp β 2 u v) ∧
+    (∀ u v, renamed (.made u v) = .made (renamed u) (renamed v)) ∧
+    (∀ d e, par d = par e → xor (sgn β 2 (renamed d)) (sgn β 2 (renamed e)) = xor (sgn β 2 d) (sgn β 2 e)) ∧
+    renamed (.made (.start 0) (.start 1)) = .made (.start 1) (.start 0) := by
+  refine ⟨fun d => ⟨renamed_made β d, fun m => by have := renamed_made β _ m; rwa [renamed_twice] at this⟩, renamed_cmp β, fun _ _ => rfl, fun d e h => ?_, rfl⟩
+  rw [renamed_sign, renamed_sign]
+  have far : ∀ i, 2 ≤ i → sw i = i := fun i h => by unfold sw; rw [if_neg (by omega), if_neg (by omega)]
+  have two : ∀ i : Nat, i = 0 ∨ i = 1 ∨ 2 ≤ i := fun i => by omega
+  have near : ∀ i, i < 2 → sw i < 2 := fun i h => by unfold sw; split <;> first | omega | (split <;> omega)
+  refine no_choice_needed (swr β) β 2 (fun i j => ?_) (fun i => ?_) d e h
+  · rcases two i with rfl | rfl | hi
+    · rcases two j with rfl | rfl | hj
+      · simp [swr]
+      · exact Bool.xor_comm _ _
+      · simp only [swr]; rw [far j hj, rest _ j (.inr hj), rest j _ (.inl hj), rest _ j (.inr hj), rest j _ (.inl hj)]
+    · rcases two j with rfl | rfl | hj
+      · exact Bool.xor_comm _ _
+      · simp [swr]
+      · simp only [swr]; rw [far j hj, rest _ j (.inr hj), rest j _ (.inl hj), rest _ j (.inr hj), rest j _ (.inl hj)]
+    · simp only [swr]; rw [far i hi, rest i _ (.inl hi), rest _ i (.inr hi), rest i _ (.inl hi), rest _ i (.inr hi)]
+  · rcases two i with rfl | rfl | hi
+    · exact alike.symm
+    · exact alike
+    · simp only [swr]; rw [far i hi]
 end TheRecordHoldsTheSign
 #print axioms TheRecordHoldsTheSign.no_choice_needed
 #print axioms TheRecordHoldsTheSign.swap_is_opposite
 #print axioms TheRecordHoldsTheSign.twice
 #print axioms TheRecordHoldsTheSign.there_is_a_rule
 #print axioms TheRecordHoldsTheSign.alone_it_needs_one
+#print axioms TheRecordHoldsTheSign.turned_round_nothing_changes
+#print axioms TheRecordHoldsTheSign.no_choice_of_one
+#print axioms TheRecordHoldsTheSign.names_may_change
