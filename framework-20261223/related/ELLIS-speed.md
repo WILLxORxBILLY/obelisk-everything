@@ -1,16 +1,16 @@
 **Saved by the framework session, Dec 28. Notes before reading:**
-- The report matches the sha256 the session gave (`35037d5c…`). It was written at Billy's "Force the fastest speed".
+- The report matches the sha256 the session gave (`e90e88a4…`). It was written at Billy's "Force the fastest speed", and corrected the same day after the framework session's attack, by `checks/ellis/computed/fix_speed.pl` (read first; text substitutions only) run here from the first version (`35037d5c…`); the result matches.
 - Lean: `checks/EllisSpeed.lean` (Mathlib v4.15.0, every start) and `checks/EllisNear.lean` (core, 9 s). Both match the session's sha256 and compile (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/fifteenth/` holds P1 and its generator. `gen.sh` (read before running, text only) rewrites P1 byte for byte. `obelisk-lang run` decides all 7 judgments, and a planted false judgment is rejected (exit 2). It ran on the stand-in core.
 - Limits found by the framework session: "no message" is about comparisons only; under reading I the record keeps that the joining item was made from the near end, so anyone who reads constructions, not meanings, sees it. Depth as the measure assumes every allowed pair fires (CHAIN steps 90 and 93). Distance is counted among start items; made items make shortcuts (section 4). The physics rows are by shape only. Whether any of it enters the chain is Billy's decision.
 
 # Is there a fastest speed?
 
-Agent-written, Dec 28, 2026. Fifteenth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed.
+Agent-written, Dec 28, 2026. Fifteenth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. Some lines were added or changed the same day after the framework session's review.
 
 The question left by `ELLIS-time.md`: when cells meet only at an edge or at a place, so that some places are farther apart, does news go edge by edge, or can it jump?
 
-Two items are **linked** when they are other to each other. The **distance** of two items is the least number of links from one to the other. (From a place to the next place, by way of an edge, is two links.) An item brings **news** of a start item if it was made from it.
+Two items are **linked** when they are other to each other. The **distance** of two items is the least number of links from one to the other, by way of start items. Items that are made later can be shortcuts (section 4), and they are not counted. (From a place to the next place, by way of an edge, is two links.) An item brings **news** of a start item if it was made from it.
 
 **[Lean]** = proved by the kernel. **[.obl]** = decided by `obelisk-lang`. **[Mine]** = my reading, or a proof by hand.
 
@@ -51,7 +51,7 @@ A firing needs two that are other. If two made items are other, some start item 
 
 *How.* In halves. First each item fires with its neighbour. Then the pairs fire with the pairs next to them, then the fours. Each firing happens in the middle, where the two halves touch.
 
-*Which measure counts?* Depth. It is the longest chain of "made before", and the start fixes what is there at each depth, without any schedule (step 90). By depth there is no fixed speed. [Mine]
+*Which measure counts?* Depth. It is the longest chain of "made before", and the start fixes what is there at each depth, without any schedule (step 90). This takes for granted that every pair that may fire does fire in the end. Steps 79 and 93 say how far that is forced. By depth there is no fixed speed. [Mine]
 
 ## 4. A direct edge between far ends
 
@@ -68,6 +68,7 @@ So it does what an edge does: it joins exactly two items of the row. Before, the
 - **The far end reads nothing of the near end.** An item that is silent to every start item of the near half sees the joint item exactly as it sees the far half alone. [Lean, every start: `far_end_reads_nothing`; .obl: P1]
 - Only the neighbours of a start item can tell whether it is in there. [.obl: P1]
 - And no comparison tells that a firing has happened at all (step 60).
+- *The record is another matter.* It keeps what each item was made from (step 83, decision 2). Whoever reads the record sees the near end at once. So this is about comparisons only.
 
 So what jumps ahead is a link and not a message. To read what is at the near end, one must compare with something there.
 
@@ -85,9 +86,9 @@ The bare register does not have this rule. There, every pair that is other may f
 | Lieb and Robinson (1972): if only neighbours act on each other, there is a fastest speed | The same, if only start items act |
 | Entanglement swapping (1993): two pairs are joined by an act in the middle, and the far ends are linked, although they never met | Section 4 |
 | Quantum repeaters (1998): a string of pairs is joined step by step, "thereby creating a single distant pair" | Section 3: in halves, and the reach doubles |
-| Such a link sends no message by itself | Section 5 |
+| Such a link sends no message by itself: the outcome in the middle must first be sent on | Section 5, but for another reason. Here there is no outcome to send. No comparison at the far end shows the near end |
 
-This is the closest match of these runs to quantum physics. It is not a surprise. The comparison is the table of which words commute (the joining theorem, `FRAMEWORK.md`), and swapping is a fact about such tables. [Mine]
+This is the closest match of these runs to quantum physics. It is not a surprise. The comparison is the table of which words commute ("The joining theorem, checked", in `FRAMEWORK.md` below F19), and swapping is a fact about such tables. [Mine]
 
 *Where it fails.*
 
@@ -98,7 +99,7 @@ This is the closest match of these runs to quantum physics. It is not a surprise
 
 Nothing for sections 1 to 5, beyond the start. For a fixed speed: the rule that only start items act. The names are mine: news, link, distance, speed.
 
-**The next reduction: what keeps things apart?** Space needs places that stay far from each other. On three planes nothing is far, and in larger starts firing makes shortcuts. The question to force is: is there anything in the register that keeps two linked things apart for ever? I expect the answer to be no, and that a rule on who may act is what makes a lasting space.
+**The next reduction: what keeps things apart?** Space needs places that stay far from each other. On three planes nothing is far, and in larger starts firing makes shortcuts. The question to force is: is there anything in the register that keeps two linked things apart for ever? `APART.md` takes it up.
 
 ## 9. How it was checked
 
