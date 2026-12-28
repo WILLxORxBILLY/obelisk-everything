@@ -1,5 +1,7 @@
 # What recoverability can force
 
+**[A complete tour that learns nothing](progress/README.md)** Every group of 527 consecutive questions covers the menu. A single adjacent swap can destroy all guaranteed distinctions.
+
 **[Can activity force an event?](occurrence/README.md)** [An endless sequence of genuine changes](occurrence/Progress.md) · [Exact reachability in the majority model](occurrence/Majority.md) · [Counting the past while preserving future options](occurrence/Memory.md)
 
 **[Two answers together force the move](Joint.md)** Five other moves retain every separate report with up to three outputs. One four-output request rules them all out. Includes a general four-candidate proof and a [complete finite classification](Reports.py).

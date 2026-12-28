@@ -1,0 +1,14 @@
+# Same 527 questions, same zero replies. From tour.py, swap the second
+# question with the one at zero-based index 1, 2, 14 or 25.
+model Scheduling { case 4 }
+read secondid = [256,1007,31,16]
+read lengthq = [527,527,527,527]
+read positives = [0,0,0,0]
+read survivors = [7,7,6,5]
+read commoncount = [2,4,4,4]
+read solvable = [1,0,0,0]
+refute covers([lengthq,positives,survivors],solvable)
+prove force(survivors,7,solvable,"free")
+prove force(secondid,256,solvable,1)
+prove force(secondid,1007,solvable,0)
+refute covers(commoncount,survivors)

@@ -74,3 +74,7 @@ Open question. Can the minimum number of output values needed to force a particu
 ## 12 · Exact time from future behavior
 
 [Memory](occurrence/Memory.md). The current majority answer and the family of attainable displays forget different facts. The F21 response to each continuation recovers all counts. Restricting to actions preserving attainable displays leaves a possible error of one common offset, exactly on affine supports. One new product type suffices to remove that error. I checked the rank independently for every support on one and two pairs. The general proof uses ordinary character orthogonality. Open beyond this result is the cost in total acts of one adaptive reconstruction, as distinct from the optimal distinguishing suffix for two known alternatives.
+
+## 13 · Replace perpetual alternation by complete coverage
+
+[Tour and reversibility](progress/README.md). Coverage of every single question in minimum time still permits permanent delay. The signed family can even return after eight rounds with alternating replies. The adjacent swap was a stronger failure than expected. I checked connectedness of the agreement graph to rule out every nonconstant report, independently of the tree solver. This suggests studying which ordered blocks can force dimension growth. Background includes the previous transport and common-path results, Futures.lean at b8e969c9557e1bc8e88e1162436ba6d407d86ddd and the distinction between an admitted and a selected trace in F20.
