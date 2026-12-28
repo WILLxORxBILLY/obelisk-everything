@@ -2402,6 +2402,77 @@ forcing still open).**
   14·S_6(B') = S_6(A). The short list's side needs less 2-adic precision in this form. A test
   built on it is the next step for 32.
 
+## 21. Lengths 32 and 64 are forced at p = 7 (proofs), and powers of two (`b16_m32.py`, `b16_m64.py`, `b16_local2c.py`)
+
+**21a. Length 32 is forced.** No list of 32 rationals has the same six power means as a nonconstant
+list of 7 rationals.
+- Lowest form for 2: if every entry of both lists has one parity, shift and halve. This keeps
+  the means equal and stops, because the lists are not constant.
+- Step 1, parity (2a): 7·E_b = 32·E_a modulo 128 leaves only E_b = 32 or -32. So all of B has one
+  parity. A shift by 1 makes B even, and then A has 2, 4 or 6 odd entries.
+- Step 2, central form: the common mean is a 2-adic integer, and it is even. Its parity is that of
+  A's number of odd entries.
+  - Measure A's entries from the mean (deviations d), and B's in half-steps (e = deviation / 2).
+  - Equal moments then read: the sum over B of e^j equals 2^(5-j) times A's j-th central moment,
+    for j = 1..6.
+- Step 3, A with 2 or 6 odd entries:
+  - The j = 6 relation makes the number N of odd half-steps odd. The sixth central moment of A has
+    exactly one factor 2.
+  - The j = 1 relation (the half-steps sum to 0) makes N even.
+  - Contradiction.
+- Step 4, A with 4 odd entries:
+  - The j = 4 relation (fourth powers of odd numbers are 1 modulo 16) gives N = 8 modulo 16.
+  - The j = 6 relation then needs the sum of sixth powers of the half-steps to be 0 modulo 8. A's
+    side gives 2 or 6 modulo 8.
+  - Contradiction.
+- Check: `b16_m32.py` runs every pattern of A's deviations modulo 16 (10,230) against every N.
+  None survives.
+
+**21b. Length 64 is forced** (`b16_m64.py`).
+- Parity again forces all of B to one parity (E_b = +-64); shift so B is even.
+- If the mean is even (A has 2, 4 or 6 odd entries): the half-step relations for j = 4 and 6 give
+  N = 0 modulo 8 against 6, 4 or 2 modulo 8. Contradiction.
+- If the mean is odd, every deviation of B is odd. Write its square as 1 + 8t.
+  - The j = 2 and j = 4 relations give: the sum of t equals 8(mu_2 - 1), and the sum of t^2 equals
+    mu_4 - 2mu_2 + 1.
+  - A number and its square have one parity, so mu_4 must be odd.
+  - But A has an even number of odd deviations, so mu_4 is even.
+  - Contradiction.
+- Checked exhaustively over all residue patterns (10,230), and both identities on random lists.
+
+**21c. Where p = 7 stands now.**
+- Classes 1 and 4 are complete:
+  - class 1: forced at 1, 8, 15, 22, 29, 36, 43, 50, 57, 64; collisions from 71;
+  - class 4: forced at 4, 11, 18, 25, 32; collisions from 39.
+- Open, 15 lengths: 23, 24, 26, 27, 30, 31, 33, 34, 38, 40, 41, 45, 47, 52, 54.
+
+**21d. The automated test (`b16_local2c.py`).**
+- It runs the same argument for every parity split that 2a allows. It counts residues of the
+  deviations modulo 2^K, and reads each power sum to the precision its parts carry: odd x fixes
+  x^j to 2^(K+v2(j)), and x = 2y fixes it to 2^(K+j).
+- Validation:
+  - it proves 32 and 64;
+  - it proves p = 5's length 16 (the old test needed level 7);
+  - it excludes no length with a known collision (37, 39, 44, 46, 48).
+- On the 15 open lengths at K = 5: none excluded. Those lengths have few factors of 2 and let B
+  mix parities.
+
+**21e. A conjecture from the critical binary exponential: powers of two.**
+- Both new forced lengths are powers of two, and so is p = 5's 16. The pattern so far:
+  - p = 5: 8 and 16 are forced (the test proves both); 32 and 64 have collisions.
+  - p = 7: 32 and 64 are forced; 128 has a collision (Lean, 19c).
+- Conjecture: at a prime p, a length 2^k is forced exactly when k is at most p - 1, the number of
+  means. J means protect every power-of-two length up to 2^J.
+- Why it is plausible: for m = 2^k with k <= J, the parity step always forces B to one parity. The
+  half-step relations then compare A's moments with B's at a 2-adic precision that grows with k.
+- p = 11 (`b16_powers2_p11.out`, K = 5):
+  - 128, 256 and 512 are forced;
+  - 2,048 is not excluded, as predicted;
+  - 1,024 = 2^10, the boundary case, is not excluded at this precision. A run at K = 7 is going
+    (`b16_p11_1024_K7.out`).
+- So the conjecture holds at p = 11 up to 2^9 and above 2^10. Its endpoint at 2^J is still
+  undecided there.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?

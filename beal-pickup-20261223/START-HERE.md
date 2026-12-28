@@ -87,6 +87,10 @@ then went down to the primitives of the theory. Three files carry the content:
   26, 27, 30, 31, 32, 33, 34, 38, 40, 41, 45, 47, 52, 54, 64.
 - **Pruning and the search for the 17** (20): root-of-unity tests on the short list alone (all 13
   known collisions pass). A scan of larger short lists is running; no collision yet at 23, 24, 26.
+- **32 and 64 proved forced at p = 7** (21), by a 2-adic argument in central form, each checked
+  over all residue patterns. Classes 1 and 4 are complete; 15 lengths open. Conjecture: a power of
+  two 2^k is forced exactly when k <= p - 1. It holds at p = 5 and 7, and at p = 11 up to 2^9 and
+  above 2^10; 2^10 itself is undecided.
 - **Not rooted in the primitives** (ROOTS.md):
   - B16, which is number theory on a supplied moment record;
   - B05 probabilities, which use a supplied measure (the measure-free form is section 13);

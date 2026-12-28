@@ -16,6 +16,7 @@ def window(A, m):
     return math.ceil(float(mu) - R - 1e-9), math.floor(float(mu) + R + 1e-9)
 
 def solve(A, m, secs, workers=4):
+    """Exhaustive search for an integer partner of A at length m (see module text)."""
     lo, hi = window(A, m)
     xs = list(range(lo, hi + 1)); n = len(xs)
     rows = [[7 * comb(x - lo, j) for x in xs] for j in range(7)]
