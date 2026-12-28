@@ -157,6 +157,8 @@ count_by_key :: Ks.Nodup ;; ∀ (i : I), i ∈ L → g i ∈ Ks
 count_fail_iff :: ∀ (s t : Nat), s ≤ t → P s → P t ;; t < T
 count_needed :: t < T
 coupled_margin :: l.Nodup ;; ∀ (x : I), x ∈ l
+cover_lower :: W.Nodup ;; ∀ (v : V), v ∈ W ↔ P v ;; ∀ (σ : V × V), σ ∈ F → ObeliskChain.JAdj es σ.fst σ.snd ;; ∀ (v : V), P v → ObeliskChain.DS F v
+cover_upper :: W.Nodup ;; ∀ (v : V), v ∈ W ↔ P v ;; ∀ (v : V), ∃ b, ObeliskChain.JAdj es v b ;; ObeliskChain.PMatching es P M
 covers_iff_no_free_fibre :: 
 crep_eq :: ∀ (x : I), x ∈ l ;; ObeliskChain.Conn es v w
 crep_spec :: ∀ (x : I), x ∈ l
@@ -242,6 +244,7 @@ hor_iff :: t < T
 ideal_difference_convex :: ∀ (x y z : P), le x y → le y z → le x z ;; ObeliskChain.Ideal le A ;; ObeliskChain.Ideal le B
 inspan_iff :: es.Nodup
 inspan_of_combination :: ∀ (i : I), i ∈ l → b i = ObeliskChain.xs ws fun w => r w && col w i
+installed_minimum :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a b : V), ∃ z, z ≠ a ∧ z ≠ b ;; lV.Nodup ;; ∀ (v : V), v ∈ lV ;; S₀ ≠ [] ;; ∀ (σ : V × V), σ ∈ S₀ → ObeliskChain.JAdj es σ.fst σ.snd
 jadj_of_mem :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; e ∈ es
 jadj_symm :: ObeliskChain.JAdj es a b
 jequiv_append :: 
@@ -333,6 +336,7 @@ perp_perp_iff_covers ::
 placement_lower :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a b : V), ∃ z, z ≠ a ∧ z ≠ b ;; lV.Nodup ;; ∀ (σ : V × V), σ ∈ F → ObeliskChain.JAdj es σ.fst σ.snd ;; ObeliskChain.Recovers es F
 placement_minimum :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a b : V), ∃ z, z ≠ a ∧ z ≠ b ;; lV.Nodup ;; ∀ (v : V), v ∈ lV
 placement_upper :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a b : V), ∃ z, z ≠ a ∧ z ≠ b ;; lV.Nodup ;; ∀ (v : V), v ∈ lV ;; ObeliskChain.CutMatching es M
+pmatching_ends :: ObeliskChain.PMatching es P M
 pos_core :: σ ∈ S ;; ObeliskChain.JAdj es σ.fst σ.snd ;; ObeliskChain.JInv es S σ.fst δ ;; ObeliskChain.TokP G σ.fst σ z
 pos_inj :: q ∈ l ;; q' ∈ l ;; ObeliskChain.pos l q = ObeliskChain.pos l q'
 pos_lt :: q ∈ l

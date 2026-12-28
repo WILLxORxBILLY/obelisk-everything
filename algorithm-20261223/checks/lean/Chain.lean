@@ -7027,6 +7027,185 @@ theorem descent_count_any (hes : ∀ e ∈ es, e.1 ≠ e.2) (hesn : es.Nodup) {S
         rw [e1] at this
         exact List.mem_filter.mpr ⟨τA a haA, decide_eq_true this⟩)
     rwa [List.length_map] at this
+/-- A matching inside a set P of sites: edges joining two sites of P, no two sharing a site. -/
+def PMatching (es : List (V × V)) (P : V → Prop) (M : List (V × V)) : Prop :=
+  (∀ m ∈ M, JAdj es m.1 m.2 ∧ P m.1 ∧ P m.2) ∧ M.Nodup ∧
+    ∀ m ∈ M, ∀ m' ∈ M, m ≠ m' → m.1 ≠ m'.1 ∧ m.1 ≠ m'.2 ∧ m.2 ≠ m'.1 ∧ m.2 ≠ m'.2
+omit [DecidableEq V] in
+theorem pmatching_ends (P : V → Prop) (M : List (V × V)) (hM : PMatching es P M) :
+    (M.map Prod.fst ++ M.map Prod.snd).Nodup := by
+  obtain ⟨h1, h2, h3⟩ := hM
+  refine (nodup_app _ _).mpr ⟨nodup_map_on _ _ (fun m hm m' hm' e => Classical.byContradiction fun hne =>
+      (h3 m hm m' hm' hne).1 e) h2, nodup_map_on _ _ (fun m hm m' hm' e => Classical.byContradiction fun hne =>
+      (h3 m hm m' hm' hne).2.2.2 e) h2, fun a ha ha' => ?_⟩
+  obtain ⟨m, hm, rfl⟩ := List.mem_map.mp ha
+  obtain ⟨m', hm', e⟩ := List.mem_map.mp ha'
+  by_cases hmm : m = m'
+  · subst hmm; exact (h1 m hm).1.1 e.symm
+  · exact (h3 m hm m' hm' hmm).2.1 e.symm
+/-- Covering a set of required sites: any covering bank of edges is at least (number of sites) − (size of a matching
+    built from it). -/
+theorem cover_lower (P : V → Prop) (W : List V) (hWn : W.Nodup) (hWP : ∀ v, v ∈ W ↔ P v)
+    (F : List (V × V)) (hF : ∀ σ ∈ F, JAdj es σ.1 σ.2) (hcov : ∀ v, P v → DS F v) :
+    ∃ M, PMatching es P M ∧ W.length - M.length ≤ F.length := by
+  let G := dedupL F
+  have hGn : G.Nodup := dedupL_nodup F
+  have hGF : ∀ f, f ∈ G ↔ f ∈ F := fun f => dedupL_mem f F
+  have hasg : ∀ v, P v → asgF G v ∈ G ∧ ((asgF G v).1 = v ∨ (asgF G v).2 = v) := by
+    intro v hv
+    obtain ⟨σ, hσ, hσv⟩ := hcov v hv
+    cases h : G.find? (fun f => decide (f.1 = v ∨ f.2 = v)) with
+    | none =>
+      rw [List.find?_eq_none] at h
+      exact absurd (decide_eq_true hσv) (h σ ((hGF σ).mpr hσ))
+    | some f =>
+      have e : asgF G v = f := by unfold asgF; rw [h]
+      rw [e]
+      exact ⟨List.mem_of_find?_eq_some h, by have := List.find?_some h; simpa using this⟩
+  let c : V × V → Nat := fun f => (W.filter (fun (v : V) => decide (asgF G v = f))).length
+  have hsum : (G.map c).sum = W.length :=
+    count_by_key (asgF G) G hGn W (fun v hv => (hasg v ((hWP v).mp hv)).1)
+  have hsub : ∀ f : V × V, ∀ v ∈ W.filter (fun (v : V) => decide (asgF G v = f)), v ∈ [f.1, f.2] := by
+    intro f v hv
+    obtain ⟨hvW, hvf⟩ := List.mem_filter.mp hv
+    have e : asgF G v = f := of_decide_eq_true hvf
+    rcases (hasg v ((hWP v).mp hvW)).2 with h | h
+    · rw [e] at h; rw [← h]; simp
+    · rw [e] at h; rw [← h]; simp
+  have hc2 : ∀ f : V × V, c f ≤ 2 := fun f =>
+    nodup_length_le _ [f.1, f.2] ((List.filter_sublist _).nodup hWn) (hsub f)
+  let M := G.filter (fun f => decide (c f = 2))
+  have both : ∀ f ∈ M, asgF G f.1 = f ∧ asgF G f.2 = f ∧ f.1 ∈ W ∧ f.2 ∈ W := by
+    intro f hf
+    have h2 : c f = 2 := of_decide_eq_true (List.mem_filter.mp hf).2
+    have hn : (W.filter (fun (v : V) => decide (asgF G v = f))).Nodup := (List.filter_sublist _).nodup hWn
+    have mem : ∀ w, w ∉ W.filter (fun (v : V) => decide (asgF G v = f)) → w = f.1 ∨ w = f.2 → False := by
+      intro w hw hw'
+      have : (W.filter (fun (v : V) => decide (asgF G v = f))).length ≤ 1 := by
+        rcases hw' with rfl | rfl
+        · exact nodup_length_le _ [f.2] hn (fun v hv => by
+            rcases List.mem_cons.mp (hsub f v hv) with e | e
+            · exact absurd (e ▸ hv) hw
+            · exact e)
+        · exact nodup_length_le _ [f.1] hn (fun v hv => by
+            rcases List.mem_cons.mp (hsub f v hv) with e | e
+            · exact List.mem_singleton.mpr e
+            · exact absurd ((List.mem_singleton.mp e) ▸ hv) hw)
+      have : c f ≤ 1 := this
+      omega
+    have m1 : f.1 ∈ W.filter (fun (v : V) => decide (asgF G v = f)) :=
+      Classical.byContradiction fun h => mem f.1 h (Or.inl rfl)
+    have m2 : f.2 ∈ W.filter (fun (v : V) => decide (asgF G v = f)) :=
+      Classical.byContradiction fun h => mem f.2 h (Or.inr rfl)
+    exact ⟨of_decide_eq_true (List.mem_filter.mp m1).2, of_decide_eq_true (List.mem_filter.mp m2).2,
+      (List.mem_filter.mp m1).1, (List.mem_filter.mp m2).1⟩
+  refine ⟨M, ⟨fun m hm => ⟨hF m ((hGF m).mp (List.mem_filter.mp hm).1), (hWP _).mp (both m hm).2.2.1,
+    (hWP _).mp (both m hm).2.2.2⟩, (List.filter_sublist _).nodup hGn, fun m hm m' hm' hne => ?_⟩, ?_⟩
+  · obtain ⟨a1, a2, _, _⟩ := both m hm
+    obtain ⟨b1, b2, _, _⟩ := both m' hm'
+    refine ⟨fun e => hne ?_, fun e => hne ?_, fun e => hne ?_, fun e => hne ?_⟩
+    · rw [← a1, ← b1, e]
+    · rw [← a1, ← b2, e]
+    · rw [← a2, ← b1, e]
+    · rw [← a2, ← b2, e]
+  · have hle : (G.map c).sum ≤ (G.map (fun f => 1 + (if decide (c f = 2) = true then 1 else 0))).sum :=
+      sum_le_sum _ _ (fun f => by
+        have := hc2 f
+        by_cases h : c f = 2
+        · simp [h]
+        · simp [h]; omega) G
+    rw [sum_add_map, sum_const_mul, sum_ite_one] at hle
+    have hGl : G.length ≤ F.length := dedupL_len F
+    have hM : M.length = (G.filter (fun f => decide (c f = 2))).length := rfl
+    omega
+/-- Covering a set of required sites with a matching inside it plus one edge per unmatched site. -/
+theorem cover_upper (P : V → Prop) (W : List V) (hWn : W.Nodup) (hWP : ∀ v, v ∈ W ↔ P v)
+    (hnb : ∀ v, ∃ b, JAdj es v b) (M : List (V × V)) (hM : PMatching es P M) :
+    ∃ F : List (V × V), (∀ σ ∈ F, JAdj es σ.1 σ.2) ∧ (∀ v, P v → DS F v) ∧ F.length = W.length - M.length := by
+  let inc : V → V × V := fun v => (v, Classical.choose (hnb v))
+  have hinc : ∀ v, JAdj es (inc v).1 (inc v).2 := fun v => Classical.choose_spec (hnb v)
+  let Ep := M.map Prod.fst ++ M.map Prod.snd
+  have hEn := pmatching_ends P M hM
+  have hEl : Ep.length = 2 * M.length := by simp [Ep]; omega
+  have hEsub : ∀ a ∈ Ep, a ∈ W := by
+    intro a ha
+    rcases List.mem_append.mp ha with h | h <;> obtain ⟨m, hm, rfl⟩ := List.mem_map.mp h
+    · exact (hWP _).mpr (hM.1 m hm).2.1
+    · exact (hWP _).mpr (hM.1 m hm).2.2
+  let U := W.filter (fun v => !decide (v ∈ Ep))
+  have hEcount : (W.filter (fun v => decide (v ∈ Ep))).length = Ep.length := by
+    apply Nat.le_antisymm
+    · exact nodup_length_le _ Ep ((List.filter_sublist _).nodup hWn)
+        (fun a ha => of_decide_eq_true (List.mem_filter.mp ha).2)
+    · exact nodup_length_le Ep _ hEn (fun a ha => List.mem_filter.mpr ⟨hEsub a ha, decide_eq_true ha⟩)
+  have hU : U.length + 2 * M.length = W.length := by
+    have hc : (W.filter (fun v => decide (v ∈ Ep))).length + U.length = W.length := filter_compl_len _ _
+    omega
+  refine ⟨M ++ U.map inc, fun σ hσ => ?_, fun v hv => ?_, by simp only [List.length_append, List.length_map]; omega⟩
+  · rcases List.mem_append.mp hσ with h | h
+    · exact (hM.1 σ h).1
+    · obtain ⟨v, _, rfl⟩ := List.mem_map.mp h; exact hinc v
+  · by_cases hvE : v ∈ Ep
+    · rcases List.mem_append.mp hvE with h | h <;> obtain ⟨m, hm, rfl⟩ := List.mem_map.mp h
+      · exact ⟨m, List.mem_append_left _ hm, Or.inl rfl⟩
+      · exact ⟨m, List.mem_append_left _ hm, Or.inr rfl⟩
+    · exact ⟨inc v, List.mem_append_right _ (List.mem_map.mpr ⟨v, List.mem_filter.mpr
+        ⟨(hWP v).mpr hv, by simp [hvE]⟩, rfl⟩), Or.inl rfl⟩
+/-- "For a nonempty installed bank the exact further count is |U|−ν(G[U]) for the uncovered cut vertices U." A
+    largest matching M₀ among the uncovered cut vertices exists; every bank F completing the installed bank S₀ to a
+    recovering one has at least |U| − |M₀| edges; and some completion has exactly that many. -/
+theorem installed_minimum (hes : ∀ e ∈ es, e.1 ≠ e.2) (hesn : es.Nodup)
+    (hconn : ∀ x y : V, ∃ l, JWalk es x l ∧ lastV x l = y) (h3 : ∀ a b : V, ∃ z, z ≠ a ∧ z ≠ b) (x0 : V)
+    (lV : List V) (hVn : lV.Nodup) (hVall : ∀ v, v ∈ lV) (S₀ : List (V × V)) (hS₀ : S₀ ≠ [])
+    (hs₀ : ∀ σ ∈ S₀, JAdj es σ.1 σ.2) :
+    let P : V → Prop := fun v => CutV es v ∧ ¬ DS S₀ v
+    let U := lV.filter (fun v => decide (P v))
+    ∃ M₀, PMatching es P M₀ ∧ (∀ M, PMatching es P M → M.length ≤ M₀.length) ∧
+      (∀ F : List (V × V), (∀ σ ∈ F, JAdj es σ.1 σ.2) → Recovers es (S₀ ++ F) → U.length - M₀.length ≤ F.length) ∧
+      ∃ F : List (V × V), (∀ σ ∈ F, JAdj es σ.1 σ.2) ∧ Recovers es (S₀ ++ F) ∧ F.length = U.length - M₀.length := by
+  intro P U
+  have h1 : ∀ a : V, ∃ z, z ≠ a := fun a => by obtain ⟨z, hz, _⟩ := h3 a a; exact ⟨z, hz⟩
+  have hnb : ∀ v, ∃ b, JAdj es v b := fun v => by
+    obtain ⟨z, hz⟩ := h1 v
+    obtain ⟨l, hw, hl⟩ := hconn v z
+    exact walk_first_nbr v z hz l hw hl
+  have hUn : U.Nodup := (List.filter_sublist _).nodup hVn
+  have hUP : ∀ v, v ∈ U ↔ P v := fun v => by simp [U, hVall v]
+  have hsens : ∀ F : List (V × V), (∀ σ ∈ F, JAdj es σ.1 σ.2) → ∀ σ ∈ S₀ ++ F, JAdj es σ.1 σ.2 :=
+    fun F hF σ hσ => by
+      rcases List.mem_append.mp hσ with h | h
+      · exact hs₀ σ h
+      · exact hF σ h
+  -- recovery of S₀ ++ F means F covers the uncovered cut vertices
+  have rec_iff : ∀ F : List (V × V), (∀ σ ∈ F, JAdj es σ.1 σ.2) → (Recovers es (S₀ ++ F) ↔ ∀ v, P v → DS F v) := by
+    intro F hF
+    rw [minimum_placement hes hesn (hsens F hF) hconn h3 x0]
+    constructor
+    · rintro ⟨_, h⟩ v ⟨hc, hn⟩
+      rcases (ds_append S₀ F v).mp (h v hc) with h' | h'
+      · exact absurd h' hn
+      · exact h'
+    · intro h
+      refine ⟨fun e => hS₀ (List.append_eq_nil.mp e).1, fun v hc => ?_⟩
+      by_cases hd : DS S₀ v
+      · exact (ds_append S₀ F v).mpr (Or.inl hd)
+      · exact (ds_append S₀ F v).mpr (Or.inr (h v ⟨hc, hd⟩))
+  have hbound : ∀ M, PMatching es P M → 2 * M.length ≤ U.length := fun M hM => by
+    have := nodup_length_le _ U (pmatching_ends P M hM) (fun a ha => by
+      rcases List.mem_append.mp ha with h | h <;> obtain ⟨m, hm, rfl⟩ := List.mem_map.mp h
+      · exact (hUP _).mpr (hM.1 m hm).2.1
+      · exact (hUP _).mpr (hM.1 m hm).2.2)
+    simp at this; omega
+  obtain ⟨k, ⟨M₀, hM₀, hk⟩, hmax⟩ := exists_max_nat (fun k => ∃ M, PMatching es P M ∧ M.length = k)
+    ⟨[], ⟨fun _ h => absurd h (List.not_mem_nil _), List.nodup_nil, fun _ h => absurd h (List.not_mem_nil _)⟩, rfl⟩
+    U.length (fun k ⟨M, hM, hl⟩ => by have := hbound M hM; omega)
+  subst hk
+  refine ⟨M₀, hM₀, fun M hM => hmax _ ⟨M, hM, rfl⟩, fun F hF hrec => ?_, ?_⟩
+  · obtain ⟨M, hM, hle⟩ := cover_lower P U hUn hUP F hF ((rec_iff F hF).mp hrec)
+    have := hmax _ ⟨M, hM, rfl⟩
+    omega
+  · obtain ⟨F, hF, hcov, hlen⟩ := cover_upper P U hUn hUP hnb M₀ hM₀
+    exact ⟨F, hF, (rec_iff F hF).mpr hcov, hlen⟩
 end DescentCount
 end ObeliskChain
 
@@ -7171,6 +7350,10 @@ end ObeliskChain
 #print axioms ObeliskChain.descent_count
 #print axioms ObeliskChain.joinrec_shift
 #print axioms ObeliskChain.descent_count_any
+#print axioms ObeliskChain.pmatching_ends
+#print axioms ObeliskChain.cover_lower
+#print axioms ObeliskChain.cover_upper
+#print axioms ObeliskChain.installed_minimum
 #print axioms ObeliskChain.Comparison.compose_gates
 #print axioms ObeliskChain.Comparison.gates_commute_iff
 #print axioms ObeliskChain.Comparison.witness_exists
