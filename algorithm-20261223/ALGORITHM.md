@@ -4,9 +4,9 @@ Agent-written, 2026-12-23 to 25, for Billy. One document in four parts, plus tem
 
 **How to read the evidence.** Ids in backticks (`Q35`, `ov-fork-005`, `r3-cost-024`) are checked claims in `deep-pass-20261222/`. Each holds an exact quote, a file, a line and a date. "Q" numbers are `WRITE-UP-Q…` in `deep-pass-20261222/claims/WRITE-UP.jsonl`. `SOURCES.md` in this folder gives the file, line and date for every id used here. Where I quote a file directly, the path is given in place. `zip!member` means a file inside a zip. `drive:` means a file on Billy's Drive that is not in this repo; its quote comes from the deep-pass claims.
 
-**Quote checks.** `checks/quote_check.py` looks up every quotation of 20 or more characters in this document (log `checks/quote_check.log`). It never searches my own folder, `algorithm-20261223/`. Agent-written folders (`deep-pass-20261222`, `inventory-20261222`) count only as a last resort, and the log lists any quote found only there; none is. On Dec 25 all 567 quotes were found:
+**Quote checks.** `checks/quote_check.py` looks up every quotation of 20 or more characters in this document (log `checks/quote_check.log`). It never searches my own folder, `algorithm-20261223/`. Agent-written folders (`deep-pass-20261222`, `inventory-20261222`) count only as a last resort, and the log lists any quote found only there; none is. On Dec 25 all 568 quotes were found:
 - 459 in the cited file, sibling-branch files included (read through git);
-- 46 in a file the same section cites;
+- 47 in a file the same section cites;
 - 4 in a copy of a cited file under the same name;
 - 49 in a Drive zip, where the cited file is in the master zip. That zip is kept only as git parts that are not checked out;
 - 9 checked by hand, because their source is a PDF, an escaped transcript, or the master zip.
@@ -593,7 +593,7 @@ These confirm section 1.14, sense 1: the test must include the questions that th
    - it fits the nine trials, repeats immediately everywhere, reaches every state, and gives every state a different future;
    - no pair of states can be merged. I tested each merger by the Conflicting Changes criterion proved in Lean (section 1.19 row 40): merge the pair, close under every question, and look for opposite observed bits in one class.
    - Control: with only the three ii trials as evidence, all 28 pairs at n = 5 become mergeable. So the conflicts come from the evidence, not from the test.
-   - Sizes 4 and 5 use other instruments in the source and are not replayed.
+   - Sizes 4 and 5 (Dec 28, `checks/forced_replays.py` part 9). The source: "Four and five were just proved." They use the four-state rule (question i exchanges 0 with i and swaps the other two names; answer 1 only at an active name other than i) and the absorbing five-state rule (a repeated active name goes to an absorbing E with answers 000). Each fits the nine trials, repeats immediately, reaches every state and gives every state a different future, and no pair of its states can be merged by the Conflicting Changes test. The Incompatible Mergers identifications hold too: the four-state rule equates ε with XX and XXX with X, and the absorbing rule equates XX with XXX. Combining them equates ε with X, and D(ε, X) holds for every instrument: at the level of histories, equating ε with X equates XY with Y, and the trials give the change on (Z, X) as 0 after XY but 1 after Y.
 
 33. **The price of erasing order: 512 maps for 256 actions** (`3-studies/exchange-and-witnesses/earlier/order-rank/README.md`, line 5: "On sixteen addresses, the best four-cell implementation gives 512 distinct register maps for 256 address actions. There are two maps for every visible action."). Dec 28, `checks/forced_replays.py` part 1, rebuilt from `space.md`'s construction (d = 4, k = 2, four fibres, a register of 4 cells): the lifts T_{F,C}(a,t,y) = (a + Fy + Ct, t, y + JF^T t), with C chosen as the strict upper part of FJF^T and a quadratic refinement on the diagonal.
    - The chosen lifts generate 512 maps. All 256 functions from the fibres to R occur as address actions, and each has exactly 2 lifts.

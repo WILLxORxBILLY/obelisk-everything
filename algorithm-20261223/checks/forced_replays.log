@@ -72,3 +72,8 @@ Q - S at t = 0.01, 0.1, 1/5: ['0.71341594', '3.69996641', '1.97180095'] all posi
 crossing t3 = 0.2448655773068702 | inside the stated bracket (0.2448655773068, 0.2448655773069): True
 below 1/5: the coefficients 76, 56 and -C(8,j) f_j; all Bernstein coefficients on r in [0, 1/4] positive: True | the simple row is below the optimum on a grid: True
 S' on [1/5, 1/4]: least Bernstein coefficient 43.151872 > 43: True | S(1/4) = 917/128 > 7: True | |dQ/dt| < 38 on a grid of [1/5, 1/4]: True
+== 9. minimality-from-otherness at sizes 4 and 5: the four-state rule and the absorbing five-state rule (3-studies/otherness/minimality-from-otherness/README.md)
+four-state rule: 4 states | fits the nine trials: True | repeats immediately: True | all reachable: True | all futures different: True | no pair can be merged: True
+absorbing five-state rule: 5 states | fits the nine trials: True | repeats immediately: True | all reachable: True | all futures different: True | no pair can be merged: True
+four-state rule: epsilon ~ XX: True and XXX ~ X: True | absorbing rule: XX ~ XXX: True | combining them identifies epsilon with X, and that merger conflicts in the four-state rule: True
+D(epsilon, X) for every instrument fitting the nine trials (history-level closure): True | conflicting observations: (('X', 'Y'), ('Y',), 'Z', 'X')

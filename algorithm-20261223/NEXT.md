@@ -65,7 +65,6 @@ When files arrive, rerun `checks/run_all.py` and `checks/obl_eval2.py` over the 
 
 1. **Results still to replay.** Rebuild the index results whose statements are exact but not yet rebuilt. (Done Dec 28, as .obl judgments in `checks/forced_replays.py`: `order-rank`'s 512 maps, `typing-01a290db`'s 48 maps and 16 classes, and `odd-routing`'s witness counts and Q₈ × C₂ history; `ALGORITHM.md` 1.16 items 29, 30 and 33.)
    - `relationship-quotient`: cannot be replayed until its data files (`lines.json`, `final.json`, `upgrade.json`) are recovered; they are not in the collection;
-   - `minimality-from-otherness`;
    - `gravity-signed-queries`: the headline numbers and the sharp construction are checked (`ALGORITHM.md` 1.16 item 35); the necessity proof is not;
    - `grounding-29199`: the 41,006-pair regrowth run (its `.obl` judgments, including the 3-of-29 panel, all hold: `ALGORITHM.md` 1.16 item 31).
 2. **A semantics document.** Done Dec 28: `SEMANTICS.md` states the evaluator's rule for each word, marks each as same, narrower, my reading or the files' other form, and lists eight choices for Billy to rule on.

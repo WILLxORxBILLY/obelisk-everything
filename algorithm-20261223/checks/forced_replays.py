@@ -585,3 +585,77 @@ bd=bernstein(dS,Fr(1,5),Fr(1,4))
 S14=sum(c*Fr(1,4)**k for k,c in enumerate(Spoly))
 print("S' on [1/5, 1/4]: least Bernstein coefficient",float(min(bd)),"> 43:",min(bd)>43,"| S(1/4) =",S14,"> 7:",S14>7,
       "| |dQ/dt| < 38 on a grid of [1/5, 1/4]:",all(abs((Q3(Dm(k)/400+Dm("1e-12"))-Q3(Dm(k)/400))/Dm("1e-12"))<38 for k in range(80,101)))
+
+print("== 9. minimality-from-otherness at sizes 4 and 5: the four-state rule and the absorbing five-state rule (3-studies/otherness/minimality-from-otherness/README.md)")
+# Four-state rule: question i exchanges 0 with i and swaps the other two names; answer 1 only at an active name other than i.
+# Absorbing rule: a repeated active name goes to E instead of 0; E is absorbing with answers 000.
+Qn='XZY'
+def four_state(absorbing):
+    S=['0','X','Z','Y']+(['E'] if absorbing else []); ans={}; dl={}
+    for s in S:
+        for i in Qn:
+            ans[(s,i)]=int(s not in ('0','E') and s!=i)
+            if s=='E': dl[(s,i)]='E'
+            elif s=='0': dl[(s,i)]=i
+            elif s==i: dl[(s,i)]='E' if absorbing else '0'
+            else: dl[(s,i)]=next(x for x in Qn if x not in (s,i))
+    return S,ans,dl
+def changes_of(ans,dl,word,s='0'):
+    a=[]
+    for q in word: a.append(ans[(s,q)]); s=dl[(s,q)]
+    return [a[k]^a[k+1] for k in range(len(a)-1)]
+def end_state(dl,word,s='0'):
+    for q in word: s=dl[(s,q)]
+    return s
+def nine_ok(ans,dl): return all(changes_of(ans,dl,i+i)==[0] for i in Qn) and all(changes_of(ans,dl,i+j+k+i)==[1,1,0] for i,j,k in itertools.permutations(Qn))
+obs9=[((),i,i,0) for i in Qn]
+for i,j,k in itertools.permutations(Qn): obs9+=[((),i,j,1),((i,),j,k,1),((i,j),k,i,0)]
+def merge_conflicts(S,dl,a,b):
+    par={s:s for s in S}
+    def f(x):
+        while par[x]!=x: x=par[x]
+        return x
+    todo=[(a,b)]
+    while todo:
+        x,y=todo.pop(); fx,fy=f(x),f(y)
+        if fx==fy: continue
+        par[fx]=fy; todo+=[(dl[(x,q)],dl[(y,q)]) for q in Qn]
+    seen={}
+    for h,i,j,bit in obs9:
+        key=(f(end_state(dl,h)),i,j)
+        if key in seen and seen[key]!=bit: return True
+        seen[key]=bit
+    return False
+for name,absorbing in (("four-state rule",False),("absorbing five-state rule",True)):
+    S,ans,dl=four_state(absorbing)
+    reach={'0'}; fr=['0']
+    while fr:
+        s=fr.pop()
+        for q in Qn:
+            t=dl[(s,q)]
+            if t not in reach: reach.add(t); fr.append(t)
+    cls={s:tuple(ans[(s,i)]^ans[(dl[(s,i)],j)] for i in Qn for j in Qn) for s in S}
+    while True:
+        new={s:(cls[s],tuple(cls[dl[(s,q)]] for q in Qn)) for s in S}
+        if len(set(new.values()))==len(set(cls.values())): break
+        cls=new
+    nomerge=all(merge_conflicts(S,dl,a,b) for a,b in itertools.combinations(S,2))
+    print(f"{name}: {len(S)} states | fits the nine trials: {nine_ok(ans,dl)} | repeats immediately: {all(ans[(s,q)]==ans[(dl[(s,q)],q)] for s in S for q in Qn)}"
+          f" | all reachable: {reach==set(S)} | all futures different: {len(set(cls.values()))==len(S)} | no pair can be merged: {nomerge}")
+S4,a4,d4=four_state(False); S5,a5,d5=four_state(True)
+print("four-state rule: epsilon ~ XX:",end_state(d4,'XX')==end_state(d4,''),"and XXX ~ X:",end_state(d4,'XXX')==end_state(d4,'X'),
+      "| absorbing rule: XX ~ XXX:",end_state(d5,'XX')==end_state(d5,'XXX'),
+      "| combining them identifies epsilon with X, and that merger conflicts in the four-state rule:",merge_conflicts(S4,d4,'0','X'))
+# D(epsilon, X) in every instrument: equating epsilon with X and appending any w equates w with Xw, so a history equals
+# itself with its leading X's removed. A conflict is one class with opposite observed bits on the same ordered pair.
+def strip_X(h):
+    h=list(h)
+    while h and h[0]=='X': h.pop(0)
+    return tuple(h)
+seen={}; conflict=None
+for h,i,j,bit in obs9:
+    key=(strip_X(h),i,j)
+    if key in seen and seen[key][0]!=bit: conflict=(seen[key][1],h,i,j)
+    seen.setdefault(key,(bit,h))
+print("D(epsilon, X) for every instrument fitting the nine trials (history-level closure):",conflict is not None,
+      "| conflicting observations:",conflict)
