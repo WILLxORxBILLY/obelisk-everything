@@ -1,0 +1,42 @@
+# Audit M: the second thorough pass of Dec 28
+
+Agent-written, 2026-12-28 (UTC). Billy asked for "another insanely deep pass to make sure nothing else is fucked up". The day before, he had said: "what fucking law. what?? force everything with math and logic there are no adopted laws".
+
+## What was done
+- Six independent auditors checked the whole record against its sources. Each recomputed the numbers with its own code. The brief is `BRIEF.md`; it lists the errors found again and again in this work, plus two new kinds: something presented as adopted or decided, and its reverse, something presented as forced that rests on a reading or a chosen family.
+- Findings, with severity counts:
+
+| File | Scope | Findings | High | Medium | Low |
+|---|---|---|---|---|---|
+| `M1.jsonl` | logic and sources of versions 90 and 91 | 31 | 10 | 16 | 5 |
+| `M2.jsonl` | math and code of versions 90 and 91 | 30 | 9 | 14 | 7 |
+| `M3.jsonl` | STATE, PREMISE-LEDGER, WRITE-UP | 57 | 18 | 18 | 21 |
+| `M4a.jsonl` | the foundations documents, after the L-pass fixers | 37 | 3 | 12 | 22 |
+| `M4b.jsonl` | the chain, measure, formulations, self-test and sequential documents, after the L-pass fixers | 26 | 2 | 11 | 13 |
+| `M5.jsonl` | scripts, collection claims, privacy | 22 | 1 | 5 | 16 |
+| **Total** | | **203** | **43** | **76** | **84** |
+
+- The settled facts that the fixers worked from are in `FACTS.md` (before) and `FACTS2.md` (after the audit). Five fixers worked on separate files. The main session checked every fixer's work, reran every check script, and reran the quote check.
+
+## The main outcome
+- **Forcing over everything, with nothing adopted, gives two things:**
+  - The static algebra is forced.
+  - Execution is Free. The register's author amendment, D6, says: "Execution still requires an actual law specifying what can happen. Autonomous execution additionally requires a selection mechanism. Neither is a consequence of static comparison alone." The Settlement adds: "Static comparison admits a model with a supplied menu and no occurrence."
+- **Version 91's "forced" claims are withdrawn.**
+  - `produce` rests on Jacobi, which the collection calls "an added law"; F18's laws pick the turn instead.
+  - Reading W, the enlistment in reading I, and P1 are readings.
+  - ".obl supplies D7's tie-break" is a reading. The collection says: "This is why ID order is never a hidden universal tie-break."
+  - The counting results depend on a counting convention.
+- Every dynamic result is now stated with the ingredients it needs (`open-questions/NO-ADOPTED-LAW.md`, section 3).
+- "No last step" is split into two senses: "never stuck" (some act is always admitted) and "never stops" (an act happens at every step).
+- **One joined result holds.** On one qubit, every tested reading in which derived items act gives shares at or approaching 1/3. Without enlistment the shares go to 0, 0, 1.
+- **The Dec 28 L-pass fixers added errors, now corrected.** Four examples: a false "nothing endless is forced" line in four files; "more than two new meanings" (it is one); checks that still could not fail; a dropped "connected".
+- **The any-start loop theorem is restricted.** It fails for lopsided laws that select a pair of same-meaning items. Counterexample at N = 4: start {1,2} stops after one round, start {1,2,3} never stops, and both have closure {1,2,3}.
+- Every check that could not fail was made able to fail, or relabelled as a NOTE line that says what it shows.
+
+## Confirmed by the audit
+- All check scripts reproduce their logs.
+- The quote check gives 369 of 369 exact.
+- All 37 Drive checksums match, and every recovery count matches its files.
+- Privacy is clean, and no collected file was changed by the deep pass.
+- The machine-table, SEQUENTIAL-TRACES and MEASURE counts were reproduced with independent code.

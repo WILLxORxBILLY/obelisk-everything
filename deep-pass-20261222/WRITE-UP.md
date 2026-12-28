@@ -689,6 +689,13 @@ In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open
 
 ## Corrections
 
+**Version 92.** The second Dec 28 pass: six independent audits, M1 to M5 (203 findings, 43 high), five fixers, and a review by the main session (`audit-20261228/README.md`). Billy: "force everything with math and logic there are no adopted laws".
+- Forcing over everything, with nothing adopted, gives two things. The static algebra is forced. Execution is Free: the register's author amendment D6 says "Neither is a consequence of static comparison alone", and the Settlement's static model, where nothing occurs, is one witness.
+- Version 91's "forced" claims are withdrawn. `produce` rests on Jacobi, "an added law", and F18's laws pick the turn instead. W, the enlistment in I, and P1 are readings. ".obl supplies the tie-break" is a reading: the Settlement says "This is why ID order is never a hidden universal tie-break." Counting depends on a convention.
+- Every dynamic result now names its ingredients (`open-questions/NO-ADOPTED-LAW.md`, section 3). "No last step" is split into "never stuck" and "never stops".
+- The L-pass fixers' edits were rechecked, and the errors they added are corrected. The any-start loop theorem is restricted (counterexample at N = 4).
+- Checks that could not fail now can, or are relabelled as NOTE lines.
+
 **Version 91.** No adopted law (`open-questions/NO-ADOPTED-LAW.md`). Billy: "force everything with math and logic there are no adopted laws".
 - Forced by the sources: the act is `produce` (.obl word 14, Jacobi-unique: of 16 comparison-dependent rules, 1 is symmetric, alternating, Jacobi and not zero). Only an active comparison acts. A performed act leaves a new item (F13). Only the present state can be read (.obl, F22). So decisions 1, 2 and 4 rest on no adoption. (superseded: see version 92; none of these is forced. `produce` rests on Jacobi, an added law, and F18's laws give the turn; .obl's "Jacobi-unique" is its own 128 → 56 → 1 count, a separate result from the 16-rule check. The others are reading W, reading I and a definition of state that restricts nothing, with P1 a premise; audits M1-29, M3-37)
 - No law picks a run, so the object is the machine (every run). There is always an admitted act (proved; all 1,094 starts). (superseded in part: see version 92; the machine is a framing that uses produce, W and I, and "always an admitted act" is the sense "never stuck"; audit M3-37)

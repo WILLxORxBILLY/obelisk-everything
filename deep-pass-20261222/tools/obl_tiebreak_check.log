@@ -1,28 +1,59 @@
 fibre: every labelled starting table with an edge, 2 to 5 items: 1094 cases; 80 steps each
-A1 = repeat pair order = lex  
-   a step happens                                   ForcedTrue
-   no last step (still running at step K)           ForcedTrue
-   one act repeated from the second step on         ForcedTrue
-   every meaning of the positive closure reached    Free
-   more than one new meaning                        ForcedFalse
-A1 = repeat pair order = colex
-   a step happens                                   ForcedTrue
-   no last step (still running at step K)           ForcedTrue
-   one act repeated from the second step on         ForcedTrue
-   every meaning of the positive closure reached    Free
-   more than one new meaning                        ForcedFalse
-A1 = once   pair order = lex  
-   a step happens                                   ForcedTrue
-   no last step (still running at step K)           ForcedTrue
-   one act repeated from the second step on         ForcedFalse
-   every meaning of the positive closure reached    Free
-   more than one new meaning                        Free
-A1 = once   pair order = colex
-   a step happens                                   ForcedTrue
-   no last step (still running at step K)           ForcedTrue
-   one act repeated from the second step on         ForcedFalse
-   every meaning of the positive closure reached    ForcedTrue
-   more than one new meaning                        Free
-the round process (three rounds) equals the A1 = once, colexicographic execution, item by item, in 728 of 728 tested cases: True
-PASS with the tie-break .obl supplies, a step happens and there is no last step for both execution laws and both pair orders; growth needs A1 = once, and reaching every meaning needs an order that does older pairs first; the round process is exactly that execution
-A1 = once, lexicographic: every step led by the lowest item with a positive partner: True; a starting positive pair never performed in 80 steps: 1052 of 1094 starts
+A1 = REPEAT pair order = lexicographic  
+   no last step (still running at step K)                   ForcedTrue
+   one act repeated from the second step on                 ForcedTrue
+   every meaning of the positive closure reached by step K  Free
+   more than one new meaning by step K                      ForcedFalse
+   starts with more than one new meaning by step K          0 of 1094
+A1 = REPEAT pair order = colexicographic
+   no last step (still running at step K)                   ForcedTrue
+   one act repeated from the second step on                 ForcedTrue
+   every meaning of the positive closure reached by step K  Free
+   more than one new meaning by step K                      ForcedFalse
+   starts with more than one new meaning by step K          0 of 1094
+A1 = REPEAT pair order = least index sum
+   no last step (still running at step K)                   ForcedTrue
+   one act repeated from the second step on                 ForcedTrue
+   every meaning of the positive closure reached by step K  Free
+   more than one new meaning by step K                      ForcedFalse
+   starts with more than one new meaning by step K          0 of 1094
+A1 = REPEAT pair order = newest first   
+   no last step (still running at step K)                   ForcedTrue
+   one act repeated from the second step on                 ForcedFalse
+   every meaning of the positive closure reached by step K  Free
+   more than one new meaning by step K                      Free
+   starts with more than one new meaning by step K          204 of 1094
+A1 = ONCE   pair order = lexicographic  
+   no last step (still running at step K)                   ForcedTrue
+   one act repeated from the second step on                 ForcedFalse
+   every meaning of the positive closure reached by step K  Free
+   more than one new meaning by step K                      Free
+   starts with more than one new meaning by step K          552 of 1094
+A1 = ONCE   pair order = colexicographic
+   no last step (still running at step K)                   ForcedTrue
+   one act repeated from the second step on                 ForcedFalse
+   every meaning of the positive closure reached by step K  ForcedTrue
+   more than one new meaning by step K                      Free
+   starts with more than one new meaning by step K          886 of 1094
+A1 = ONCE   pair order = least index sum
+   no last step (still running at step K)                   ForcedTrue
+   one act repeated from the second step on                 ForcedFalse
+   every meaning of the positive closure reached by step K  Free
+   more than one new meaning by step K                      Free
+   starts with more than one new meaning by step K          886 of 1094
+A1 = ONCE   pair order = newest first   
+   no last step (still running at step K)                   ForcedTrue
+   one act repeated from the second step on                 ForcedFalse
+   every meaning of the positive closure reached by step K  Free
+   more than one new meaning by step K                      Free
+   starts with more than one new meaning by step K          204 of 1094
+starts whose positive closure has no new meaning: 76
+ONCE, lexicographic: starts whose closure has two or more new meanings but the run makes at most one by step K: 334
+ONCE, lexicographic, reaching the closure by step K: unlabelled tables 47; always 20; never 26; depends on the case order 1
+ONCE, least index sum: whole positive closure reached in 1094 of 1094 starts within 400 steps; latest first step 112; starts needing more than K = 80 steps: 22; its acts differ from the colexicographic order's within K steps in 1094 starts
+ONCE, lexicographic: every step led by the lowest item a0 with a positive partner: True; a starting positive pair not performed in 80 steps: 1052 of 1094 starts; starts with an edge not touching a0: 1052; the same starts: True
+round process (three rounds) against the ONCE, colexicographic execution: 728 starts tested, 366 skipped (more than 400 items)
+   order inside a round colexicographic:         same items per round as multisets: 728 of 728; item by item: 728 of 728
+   order inside a round lexicographic:           same items per round as multisets: 728 of 728; item by item: 0 of 728
+   order inside a round reverse colexicographic: same items per round as multisets: 728 of 728; item by item: 0 of 728
+PASS with a supplied order, an obligation to act and derived items acting, no run stopped within 80 steps, under REPEAT and ONCE and all four orders; ONCE with the least index sum, whose acts differ from the colexicographic order's in 1094 starts, reaches every meaning of the positive closure in all 1094 starts, by step 112 at the latest; REPEAT with newest pairs first makes more than one new meaning in 204 starts; under ONCE with the lexicographic order one item leads every step, and a starting positive pair goes unperformed in exactly the 1052 starts with an edge not touching that item; the round process equals the ONCE, colexicographic execution as multisets of items per round for three orders inside a round, and item by item when each round takes its pairs in colexicographic order (728 starts tested, 366 skipped as over 400 items)
