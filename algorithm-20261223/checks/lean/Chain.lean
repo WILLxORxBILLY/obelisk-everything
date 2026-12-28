@@ -7371,6 +7371,387 @@ theorem rS_family (L : List (List (V × V))) (hL : L ≠ []) (lV : List V) :
     rw [Int.mul_left_comm]
   rw [pB, pV]
 end DescentCount
+/-! ## 36. The One Bit Witness Theorem (transport-cost/README.md), in the standard binary symplectic space: coordinates
+    l paired by a fixed-point-free involution J, with B(x, y) = Σ x_i y_(J i), and L one coordinate from each pair. -/
+section OneBit
+open Classical
+variable {I : Type} [DecidableEq I] (l : List I) (J : I → I) (L : List I)
+omit [DecidableEq I] in
+theorem xs_count (f : I → Bool) : ∀ l : List I, xs l f = decide ((l.filter f).length % 2 = 1)
+  | [] => rfl
+  | a :: l => by
+    have ih := xs_count f l
+    show xor (f a) (xs l f) = _
+    rw [ih]
+    cases h : f a
+    · rw [List.filter_cons_of_neg (by simp [h])]; simp
+    · rw [List.filter_cons_of_pos h, List.length_cons]
+      by_cases hp : (l.filter f).length % 2 = 1
+      · have : (l.filter f).length + 1 = (l.filter f).length - 1 + 2 := by omega
+        simp [hp]; omega
+      · simp [hp]; omega
+omit [DecidableEq I] in
+/-- Counting through the involution J. -/
+theorem count_inv (hnd : l.Nodup) (hall : ∀ i, i ∈ l) (hJ : ∀ i, J (J i) = i) (p q : I → Bool)
+    (hpq : ∀ i, p i = true → q (J i) = true) (hqp : ∀ i, q i = true → p (J i) = true) :
+    (l.filter p).length = (l.filter q).length := by
+  have inj : ∀ (L' : List I), ∀ x ∈ L', ∀ y ∈ L', J x = J y → x = y := fun _ x _ y _ e => by rw [← hJ x, ← hJ y, e]
+  apply Nat.le_antisymm
+  · have := nodup_length_le ((l.filter p).map J) (l.filter q) (nodup_map_on J _ (inj _) ((List.filter_sublist _).nodup hnd))
+      (fun c hc => by
+        obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hc
+        exact List.mem_filter.mpr ⟨hall _, hpq x (List.mem_filter.mp hx).2⟩)
+    rwa [List.length_map] at this
+  · have := nodup_length_le ((l.filter q).map J) (l.filter p) (nodup_map_on J _ (inj _) ((List.filter_sublist _).nodup hnd))
+      (fun c hc => by
+        obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hc
+        exact List.mem_filter.mpr ⟨hall _, hqp x (List.mem_filter.mp hx).2⟩)
+    rwa [List.length_map] at this
+omit [DecidableEq I] in
+theorem xs_reindex (hnd : l.Nodup) (hall : ∀ i, i ∈ l) (hJ : ∀ i, J (J i) = i) (f : I → Bool) :
+    xs l (fun i => f (J i)) = xs l f := by
+  rw [xs_count, xs_count, count_inv l J hnd hall hJ (fun i => f (J i)) f (fun i h => h) (fun i h => by simpa [hJ] using h)]
+/-- The standard pairing B(x, y) = Σ x_i y_(J i). -/
+def sB (x y : I → Bool) : Bool := xs l (fun i => x i && y (J i))
+theorem two_L (hnd : l.Nodup) (hall : ∀ i, i ∈ l) (hJ : ∀ i, J (J i) = i) (hLn : L.Nodup)
+    (hL : ∀ i, i ∈ L ↔ J i ∉ L) : l.length = 2 * L.length := by
+  have h1 : (l.filter (fun i => decide (i ∈ L))).length = L.length := by
+    apply Nat.le_antisymm
+    · exact nodup_length_le _ L ((List.filter_sublist _).nodup hnd) (fun i hi => of_decide_eq_true (List.mem_filter.mp hi).2)
+    · exact nodup_length_le L _ hLn (fun i hi => List.mem_filter.mpr ⟨hall i, decide_eq_true hi⟩)
+  have h2 : (l.filter (fun i => !decide (i ∈ L))).length = (l.filter (fun i => decide (i ∈ L))).length :=
+    count_inv l J hnd hall hJ _ _ (fun i h => by
+        have : i ∉ L := by simpa using h
+        have : J i ∈ L := Classical.byContradiction fun h' => this ((hL i).mpr h')
+        simpa using this)
+      (fun i h => by
+        have : i ∈ L := by simpa using h
+        have : J i ∉ L := (hL i).mp this
+        simpa using this)
+  have := filter_compl_len (fun i => decide (i ∈ L)) l
+  omega
+theorem sB_self (hnd : l.Nodup) (hall : ∀ i, i ∈ l) (hJ : ∀ i, J (J i) = i) (hL : ∀ i, i ∈ L ↔ J i ∉ L)
+    (x : I → Bool) : sB l J x x = false := by
+  unfold sB
+  rw [xs_count]
+  let g : I → Bool := fun i => x i && x (J i)
+  have hg : ∀ i, g (J i) = g i := fun i => by simp only [g, hJ]; cases x i <;> cases x (J i) <;> rfl
+  have hsplit : (l.filter g).length = ((l.filter g).filter (fun i => decide (i ∈ L))).length +
+      ((l.filter g).filter (fun i => !decide (i ∈ L))).length := (filter_compl_len _ _).symm
+  rw [List.filter_filter, List.filter_filter] at hsplit
+  have heq : (l.filter (fun i => !decide (i ∈ L) && g i)).length = (l.filter (fun i => decide (i ∈ L) && g i)).length :=
+    count_inv l J hnd hall hJ _ _ (fun i h => by
+        simp only [Bool.and_eq_true, Bool.not_eq_true', decide_eq_false_iff_not] at h
+        have : J i ∈ L := Classical.byContradiction fun h' => h.1 ((hL i).mpr h')
+        simp [this, hg, h.2])
+      (fun i h => by
+        simp only [Bool.and_eq_true, decide_eq_true_eq] at h
+        have : J i ∉ L := (hL i).mp h.1
+        simp [this, hg, h.2])
+  show decide ((l.filter g).length % 2 = 1) = false
+  rw [hsplit, heq]
+  simp; omega
+def vadd (x y : I → Bool) : I → Bool := fun i => xor (x i) (y i)
+/-- The turn about a: T_a(x) = x + B(a, x) a. -/
+def tT (a x : I → Bool) : I → Bool := if sB l J a x then vadd x a else x
+omit [DecidableEq I] in
+theorem sB_add_left (x y z : I → Bool) : sB l J (vadd x y) z = xor (sB l J x z) (sB l J y z) := by
+  unfold sB vadd; rw [← xs_xor]; apply xs_congr; intro i
+  show (xor (x i) (y i) && z (J i)) = xor (x i && z (J i)) (y i && z (J i))
+  cases x i <;> cases y i <;> cases z (J i) <;> rfl
+omit [DecidableEq I] in
+theorem sB_symm (hnd : l.Nodup) (hall : ∀ i, i ∈ l) (hJ : ∀ i, J (J i) = i) (x y : I → Bool) :
+    sB l J x y = sB l J y x := by
+  unfold sB
+  rw [← xs_reindex l J hnd hall hJ (fun i => y i && x (J i))]
+  apply xs_congr; intro i
+  show (x i && y (J i)) = (y (J i) && x (J (J i)))
+  rw [hJ]; cases x i <;> cases y (J i) <;> rfl
+omit [DecidableEq I] in
+theorem sB_add_right (hnd : l.Nodup) (hall : ∀ i, i ∈ l) (hJ : ∀ i, J (J i) = i) (x y z : I → Bool) :
+    sB l J z (vadd x y) = xor (sB l J z x) (sB l J z y) := by
+  rw [sB_symm l J hnd hall hJ, sB_add_left, sB_symm l J hnd hall hJ x, sB_symm l J hnd hall hJ y]
+/-- The translated triple: if c is perpendicular to a positive pair a, b and one of c + a, c + b, c + a + b is
+    marked, while the marks are mutually perpendicular, some start reads differently after the two orders. -/
+theorem triple_witness (hnd : l.Nodup) (hall : ∀ i, i ∈ l) (hJ : ∀ i, J (J i) = i) (hL : ∀ i, i ∈ L ↔ J i ∉ L)
+    (a b c : I → Bool) (hab : sB l J a b = true) (hca : sB l J c a = false) (hcb : sB l J c b = false)
+    (M : List (I → Bool)) (hM : ∀ m ∈ M, ∀ m' ∈ M, sB l J m m' = false)
+    (hmark : vadd c a ∈ M ∨ vadd c b ∈ M ∨ vadd c (vadd a b) ∈ M) :
+    ∃ x : I → Bool, (∃ i, x i = true) ∧
+      decide (tT l J a (tT l J b x) ∈ M) ≠ decide (tT l J b (tT l J a x) ∈ M) := by
+  have symm := sB_symm l J hnd hall hJ
+  have self := sB_self l J L hnd hall hJ hL
+  have addR := sB_add_right l J hnd hall hJ
+  have hba : sB l J b a = true := by rw [symm]; exact hab
+  let x1 := vadd c a
+  let x2 := vadd c b
+  let x3 := vadd c (vadd a b)
+  have v1 : sB l J a x1 = false := by rw [addR, symm, hca, self]; rfl
+  have v2 : sB l J a x2 = true := by rw [addR, symm, hca, hab]; rfl
+  have v3 : sB l J a x3 = true := by rw [addR, addR, symm a c, hca, self, hab]; rfl
+  have w1 : sB l J b x1 = true := by rw [addR, symm, hcb, hba]; rfl
+  have w2 : sB l J b x2 = false := by rw [addR, symm, hcb, self]; rfl
+  have w3 : sB l J b x3 = true := by rw [addR, addR, symm b c, hcb, hba, self]; rfl
+  have e23 : vadd x2 a = x3 := funext fun i => by simp only [vadd, x2, x3]; cases a i <;> cases b i <;> cases c i <;> rfl
+  have e32 : vadd x3 a = x2 := funext fun i => by simp only [vadd, x2, x3]; cases a i <;> cases b i <;> cases c i <;> rfl
+  have e13 : vadd x1 b = x3 := funext fun i => by simp only [vadd, x1, x3]; cases a i <;> cases b i <;> cases c i <;> rfl
+  have e31 : vadd x3 b = x1 := funext fun i => by simp only [vadd, x1, x3]; cases a i <;> cases b i <;> cases c i <;> rfl
+  have ta1 : tT l J a x1 = x1 := by simp only [tT, v1]; rfl
+  have ta2 : tT l J a x2 = x3 := by simp only [tT, v2, if_true]; exact e23
+  have ta3 : tT l J a x3 = x2 := by simp only [tT, v3, if_true]; exact e32
+  have tb1 : tT l J b x1 = x3 := by simp only [tT, w1, if_true]; exact e13
+  have tb2 : tT l J b x2 = x2 := by simp only [tT, w2]; rfl
+  have tb3 : tT l J b x3 = x1 := by simp only [tT, w3, if_true]; exact e31
+  have nz : ∀ (y : I → Bool) (p : I → Bool), y = vadd c p → (sB l J p a = true ∨ sB l J p b = true) → ∃ i, y i = true := by
+    intro y p hy hp
+    apply Classical.byContradiction; intro hno
+    have hcp : c = p := funext fun i => by
+      have : y i = false := by cases h : y i; rfl; exact absurd ⟨i, h⟩ hno
+      rw [hy] at this; simp only [vadd] at this; revert this; cases c i <;> cases p i <;> simp
+    rw [← hcp] at hp; rcases hp with hp | hp
+    · rw [hca] at hp; cases hp
+    · rw [hcb] at hp; cases hp
+  apply Classical.byContradiction
+  intro hall3
+  have d1 : decide (x2 ∈ M) = decide (x3 ∈ M) := by
+    have := Classical.byContradiction fun h => hall3 ⟨x1, nz x1 a rfl (Or.inr hab), by rw [tb1, ta3, ta1, tb1]; exact h⟩
+    exact this
+  have d2 : decide (x3 ∈ M) = decide (x1 ∈ M) := by
+    have := Classical.byContradiction fun h => hall3 ⟨x2, nz x2 b rfl (Or.inl hba), by rw [tb2, ta2, tb3]; exact h⟩
+    exact this
+  have hall' : x1 ∈ M ∧ x2 ∈ M ∧ x3 ∈ M := by
+    rcases hmark with h | h | h
+    · have h3 : x3 ∈ M := of_decide_eq_true (d2.trans (decide_eq_true h))
+      exact ⟨h, of_decide_eq_true (d1.trans (decide_eq_true h3)), h3⟩
+    · have h3 : x3 ∈ M := of_decide_eq_true (d1.symm.trans (decide_eq_true h))
+      exact ⟨of_decide_eq_true (d2.symm.trans (decide_eq_true h3)), h, h3⟩
+    · exact ⟨of_decide_eq_true (d2.symm.trans (decide_eq_true h)), of_decide_eq_true (d1.trans (decide_eq_true h)), h⟩
+  obtain ⟨m1, m2, m3⟩ := hall'
+  have ea : a = vadd x3 x2 := funext fun i => by simp only [vadd, x2, x3]; cases a i <;> cases b i <;> cases c i <;> rfl
+  have eb : b = vadd x3 x1 := funext fun i => by simp only [vadd, x1, x3]; cases a i <;> cases b i <;> cases c i <;> rfl
+  have gen : ∀ p q r : I → Bool, p ∈ M → q ∈ M → r ∈ M → sB l J (vadd p q) (vadd p r) = false := by
+    intro p q r hp hq hr
+    rw [sB_add_left, addR, addR, hM p hp p hp, hM p hp r hr, hM q hq p hp, hM q hq r hr]; rfl
+  have key : sB l J (vadd x3 x2) (vadd x3 x1) = false := gen x3 x2 x1 m3 m2 m1
+  have : sB l J a b = sB l J (vadd x3 x2) (vadd x3 x1) := by rw [← ea, ← eb]
+  rw [this, key] at hab; cases hab
+def unitV (i : I) : I → Bool := fun j => decide (j = i)
+theorem sB_unit (hnd : l.Nodup) (hall : ∀ i, i ∈ l) (i : I) (y : I → Bool) : sB l J (unitV i) y = y (J i) := by
+  show dot l (fun j => decide (j = i)) (fun j => y (J j)) = y (J i)
+  rw [dot_indicator l hnd i (hall i)]
+/-- One final detector, reading 1 on the marked states, recovers the order comparison: for every positive pair
+    some preparation gives different readings after the two orders. -/
+def Witness (M : List (I → Bool)) : Prop :=
+  ∀ a b : I → Bool, sB l J a b = true → ∃ x : I → Bool, (∃ i, x i = true) ∧
+    decide (tT l J a (tT l J b x) ∈ M) ≠ decide (tT l J b (tT l J a x) ∈ M)
+/-- m marks suffice: one unit vector from each coordinate pair. -/
+theorem witness_upper (hnd : l.Nodup) (hall : ∀ i, i ∈ l) (hJ : ∀ i, J (J i) = i) (hL : ∀ i, i ∈ L ↔ J i ∉ L) :
+    Witness l J (L.map unitV) := by
+  intro a b hab
+  have symm := sB_symm l J hnd hall hJ
+  have self := sB_self l J L hnd hall hJ hL
+  have addR := sB_add_right l J hnd hall hJ
+  have hba : sB l J b a = true := by rw [symm]; exact hab
+  have hM : ∀ m ∈ L.map unitV, ∀ m' ∈ L.map unitV, sB l J m m' = false := by
+    intro m hm m' hm'
+    obtain ⟨i, hi, rfl⟩ := List.mem_map.mp hm
+    obtain ⟨j, hj, rfl⟩ := List.mem_map.mp hm'
+    rw [sB_unit l J hnd hall]
+    have : J i ≠ j := fun e => (hL i).mp hi (e ▸ hj)
+    simp [unitV, this]
+  have step1 : ∃ i ∈ L, a (J i) = true ∨ b (J i) = true := by
+    apply Classical.byContradiction; intro h
+    have h' : ∀ i ∈ L, a (J i) = false ∧ b (J i) = false := fun i hi => by
+      constructor
+      · cases hh : a (J i); rfl; exact absurd ⟨i, hi, Or.inl hh⟩ h
+      · cases hh : b (J i); rfl; exact absurd ⟨i, hi, Or.inr hh⟩ h
+    have : sB l J a b = false := by
+      apply xs_zero; intro j _
+      by_cases hj : j ∈ L
+      · simp [(h' j hj).2]
+      · have hJj : J j ∈ L := Classical.byContradiction fun h2 => hj ((hL j).mpr h2)
+        have := (h' (J j) hJj).1
+        rw [hJ] at this; simp [this]
+    rw [hab] at this; cases this
+  obtain ⟨i, hi, hab'⟩ := step1
+  have hmem : unitV i ∈ L.map unitV := List.mem_map.mpr ⟨i, hi, rfl⟩
+  have u1 : sB l J (unitV i) a = a (J i) := sB_unit l J hnd hall i a
+  have u2 : sB l J (unitV i) b = b (J i) := sB_unit l J hnd hall i b
+  have cancel : ∀ p : I → Bool, vadd (vadd (unitV i) p) p = unitV i := fun p => funext fun j => by
+    simp only [vadd]; cases unitV i j <;> cases p j <;> rfl
+  cases h1 : a (J i) <;> cases h2 : b (J i)
+  · rw [h1, h2] at hab'; simp at hab'
+  · apply triple_witness l J L hnd hall hJ hL a b (vadd (unitV i) a) hab
+      (by rw [sB_add_left, u1, h1, self]; rfl) (by rw [sB_add_left, u2, h2, hab]; rfl) _ hM
+    exact Or.inl (by rw [cancel]; exact hmem)
+  · apply triple_witness l J L hnd hall hJ hL a b (vadd (unitV i) b) hab
+      (by rw [sB_add_left, u1, h1, hba]; rfl) (by rw [sB_add_left, u2, h2, self]; rfl) _ hM
+    exact Or.inr (Or.inl (by rw [cancel]; exact hmem))
+  · apply triple_witness l J L hnd hall hJ hL a b (vadd (unitV i) (vadd a b)) hab
+      (by rw [sB_add_left, u1, h1, sB_add_left, self, hba]; rfl)
+      (by rw [sB_add_left, u2, h2, sB_add_left, hab, self]; rfl) _ hM
+    exact Or.inr (Or.inr (by rw [cancel]; exact hmem))
+/-- The states perpendicular to every mark. -/
+noncomputable def Perp (M : List (I → Bool)) : List (I → Bool) :=
+  (allAssign l).filter (fun y => decide (∀ w ∈ M, sB l J y w = false))
+/-- All sums of sub-lists. -/
+def combos : List (I → Bool) → List (I → Bool)
+  | [] => [fun _ => false]
+  | c :: cs => combos cs ++ (combos cs).map (fun y => vadd y c)
+omit [DecidableEq I] in
+theorem combos_len : ∀ cs : List (I → Bool), (combos cs).length = 2 ^ cs.length
+  | [] => rfl
+  | c :: cs => by simp only [combos, List.length_append, List.length_map, combos_len cs, List.length_cons, Nat.pow_succ]; omega
+omit [DecidableEq I] in
+theorem inspan_combos (hall : ∀ i, i ∈ l) : ∀ {cs : List (I → Bool)} {b : I → Bool}, InSpan l cs b → b ∈ combos cs := by
+  intro cs b h
+  induction h with
+  | nil b h0 =>
+    have : b = fun _ => false := funext fun i => h0 i (hall i)
+    rw [this]; exact List.mem_singleton_self _
+  | skip c cs b _ ih => exact List.mem_append_left _ ih
+  | take c cs b _ ih =>
+    refine List.mem_append_right _ (List.mem_map.mpr ⟨_, ih, funext fun i => ?_⟩)
+    simp only [vadd]; cases b i <;> cases c i <;> rfl
+theorem perp_half (hnd : l.Nodup) (hall : ∀ i, i ∈ l) (w : I → Bool) (M : List (I → Bool)) :
+    (Perp l J M).length ≤ 2 * (Perp l J (w :: M)).length := by
+  let A := (Perp l J M).filter (fun y => decide (sB l J y w = false))
+  let Bt := (Perp l J M).filter (fun y => !decide (sB l J y w = false))
+  have hsplit : A.length + Bt.length = (Perp l J M).length := filter_compl_len _ _
+  have hA : A.length = (Perp l J (w :: M)).length := by
+    apply Nat.le_antisymm
+    · apply nodup_length_le _ _ ((List.filter_sublist _).nodup ((List.filter_sublist _).nodup (allAssign_nodup l hnd)))
+      intro y hy
+      obtain ⟨hyP, hyw⟩ := List.mem_filter.mp hy
+      obtain ⟨hyA, hyM⟩ := List.mem_filter.mp hyP
+      have hyM' : ∀ w' ∈ M, sB l J y w' = false := of_decide_eq_true hyM
+      refine List.mem_filter.mpr ⟨hyA, decide_eq_true fun w' hw' => ?_⟩
+      rcases List.mem_cons.mp hw' with e | e
+      · rw [e]; exact of_decide_eq_true hyw
+      · exact hyM' w' e
+    · apply nodup_length_le _ _ ((List.filter_sublist _).nodup (allAssign_nodup l hnd))
+      intro y hy
+      obtain ⟨hyA, hyM⟩ := List.mem_filter.mp hy
+      have hyM' : ∀ w' ∈ w :: M, sB l J y w' = false := of_decide_eq_true hyM
+      exact List.mem_filter.mpr ⟨List.mem_filter.mpr ⟨hyA, decide_eq_true fun w' hw' => hyM' w' (List.mem_cons_of_mem w hw')⟩,
+        decide_eq_true (hyM' w (List.mem_cons_self w M))⟩
+  have hB : Bt.length ≤ A.length := by
+    cases hBt : Bt with
+    | nil => simp
+    | cons y0 rest =>
+      have hy0 : y0 ∈ Bt := by rw [hBt]; exact List.mem_cons_self y0 rest
+      obtain ⟨hy0P, hy0w⟩ := List.mem_filter.mp hy0
+      obtain ⟨hy0A, hy0M⟩ := List.mem_filter.mp hy0P
+      have hy0w' : sB l J y0 w = true := by simpa using hy0w
+      rw [← hBt]
+      have hn := nodup_map_on (fun y => vadd y y0) Bt (fun a _ a' _ e => funext fun i => by
+          have := congrFun e i; simp only [vadd] at this; revert this; cases a i <;> cases a' i <;> cases y0 i <;> simp)
+        ((List.filter_sublist _).nodup ((List.filter_sublist _).nodup (allAssign_nodup l hnd)))
+      have := nodup_length_le _ A hn (fun z hz => by
+        obtain ⟨y, hy, rfl⟩ := List.mem_map.mp hz
+        obtain ⟨hyP, hyw⟩ := List.mem_filter.mp hy
+        obtain ⟨hyA, hyM⟩ := List.mem_filter.mp hyP
+        have hyw' : sB l J y w = true := by simpa using hyw
+        have hyM' : ∀ w' ∈ M, sB l J y w' = false := of_decide_eq_true hyM
+        have hy0M' : ∀ w' ∈ M, sB l J y0 w' = false := of_decide_eq_true hy0M
+        refine List.mem_filter.mpr ⟨List.mem_filter.mpr ⟨allAssign_mem_of l _ (fun z hz => absurd (hall z) hz),
+          decide_eq_true fun w' hw' => ?_⟩, decide_eq_true ?_⟩
+        · rw [sB_add_left, hyM' w' hw', hy0M' w' hw']; rfl
+        · rw [sB_add_left, hyw', hy0w']; rfl)
+      rwa [List.length_map] at this
+  omega
+theorem perp_size (hnd : l.Nodup) (hall : ∀ i, i ∈ l) : ∀ M : List (I → Bool),
+    2 ^ l.length ≤ 2 ^ M.length * (Perp l J M).length
+  | [] => by
+    have : Perp l J [] = allAssign l := by
+      unfold Perp
+      have : ∀ L' : List (I → Bool), L'.filter (fun y => decide (∀ w ∈ ([] : List (I → Bool)), sB l J y w = false)) = L' := by
+        intro L'; induction L' with
+        | nil => rfl
+        | cons y L' ih => rw [List.filter_cons_of_pos (by simp), ih]
+      exact this _
+    rw [this, allAssign_len]; simp
+  | w :: M => by
+    have ih := perp_size hnd hall M
+    have := perp_half l J hnd hall w M
+    simp only [List.length_cons, Nat.pow_succ]
+    calc 2 ^ l.length ≤ 2 ^ M.length * (Perp l J M).length := ih
+      _ ≤ 2 ^ M.length * (2 * (Perp l J (w :: M)).length) := Nat.mul_le_mul_left _ this
+      _ = 2 ^ M.length * 2 * (Perp l J (w :: M)).length := by rw [Nat.mul_assoc]
+/-- Fewer than m marks miss some positive pair: the states perpendicular to every mark contain a positive pair, and
+    both orders of its turns fix every mark. -/
+theorem witness_lower (hnd : l.Nodup) (hall : ∀ i, i ∈ l) (hJ : ∀ i, J (J i) = i) (hLn : L.Nodup)
+    (hL : ∀ i, i ∈ L ↔ J i ∉ L) (M : List (I → Bool)) (hM : M.length < L.length) : ¬ Witness l J M := by
+  intro hw
+  have self := sB_self l J L hnd hall hJ hL
+  -- a positive pair perpendicular to every mark
+  have hpair : ∃ a ∈ Perp l J M, ∃ b ∈ Perp l J M, sB l J a b = true := by
+    apply Classical.byContradiction; intro hno
+    have iso : ∀ a ∈ Perp l J M, ∀ b ∈ Perp l J M, sB l J a b = false := fun a ha b hb => by
+      cases h : sB l J a b; rfl; exact absurd ⟨a, ha, b, hb, h⟩ hno
+    have sub : ∀ y ∈ Perp l J M, y ∈ combos M := by
+      intro y hy
+      rcases fredholm l hnd M y with hs | ⟨h, hh, hhy⟩
+      · exact inspan_combos l hall hs
+      · exfalso
+        let Jh : I → Bool := fun i => h (J i)
+        have hJh : ∀ z, sB l J Jh z = dot l h z := fun z => by
+          show xs l (fun i => h (J i) && z (J i)) = xs l (fun i => h i && z i)
+          exact xs_reindex l J hnd hall hJ (fun i => h i && z i)
+        have hJhP : Jh ∈ Perp l J M := List.mem_filter.mpr ⟨allAssign_mem_of l _ (fun z hz => absurd (hall z) hz),
+          decide_eq_true fun w hw' => by rw [hJh]; exact hh w hw'⟩
+        have := iso Jh hJhP y hy
+        rw [hJh, hhy] at this; cases this
+    have hle : (Perp l J M).length ≤ 2 ^ M.length := by
+      rw [← combos_len M]
+      exact nodup_length_le _ _ ((List.filter_sublist _).nodup (allAssign_nodup l hnd)) sub
+    have hs := perp_size l J hnd hall M
+    have h2 : 2 ^ l.length ≤ 2 ^ (2 * M.length) := by
+      calc 2 ^ l.length ≤ 2 ^ M.length * (Perp l J M).length := hs
+        _ ≤ 2 ^ M.length * 2 ^ M.length := Nat.mul_le_mul_left _ hle
+        _ = 2 ^ (2 * M.length) := by rw [← Nat.pow_add]; congr 1; omega
+    have := (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp h2
+    have := two_L l J L hnd hall hJ hLn hL
+    omega
+  obtain ⟨a, ha, b, hb, hab⟩ := hpair
+  have haM : ∀ m ∈ M, sB l J a m = false := of_decide_eq_true (List.mem_filter.mp ha).2
+  have hbM : ∀ m ∈ M, sB l J b m = false := of_decide_eq_true (List.mem_filter.mp hb).2
+  -- turns perpendicular to every mark fix every mark, so they keep the marked set
+  have keep : ∀ c : I → Bool, (∀ m ∈ M, sB l J c m = false) → ∀ z, (tT l J c z ∈ M ↔ z ∈ M) := by
+    intro c hc z
+    have inv : tT l J c (tT l J c z) = z := by
+      unfold tT
+      by_cases h : sB l J c z = true
+      · rw [if_pos h]
+        have : sB l J c (vadd z c) = true := by
+          rw [sB_add_right l J hnd hall hJ, h, self]; rfl
+        rw [if_pos this]
+        funext i; simp only [vadd]; cases z i <;> cases c i <;> rfl
+      · have h' : sB l J c z = false := by cases hh : sB l J c z; rfl; exact absurd hh h
+        simp only [h', Bool.false_eq_true, if_false]
+    have fix : ∀ m ∈ M, tT l J c m = m := fun m hm => by simp [tT, hc m hm]
+    constructor
+    · intro h
+      have := fix _ h
+      rw [inv] at this
+      rw [this]; exact h
+    · intro h; rw [fix z h]; exact h
+  obtain ⟨x, _, hx⟩ := hw a b hab
+  apply hx
+  apply decide_eq_decide.mpr
+  rw [keep a haM, keep b hbM, keep b hbM, keep a haM]
+/-- The One Bit Witness Theorem: in dimension 2m, the smallest number of marked states for which one final detector
+    recovers the order comparison of the turns is m. -/
+theorem one_bit_witness (hnd : l.Nodup) (hall : ∀ i, i ∈ l) (hJ : ∀ i, J (J i) = i) (hLn : L.Nodup)
+    (hL : ∀ i, i ∈ L ↔ J i ∉ L) :
+    l.length = 2 * L.length ∧
+      (Witness l J (L.map unitV) ∧ (L.map unitV).length = L.length ∧ ∀ m ∈ L.map unitV, ∃ i, m i = true) ∧
+      ∀ M : List (I → Bool), M.length < L.length → ¬ Witness l J M :=
+  ⟨two_L l J L hnd hall hJ hLn hL,
+    ⟨witness_upper l J L hnd hall hJ hL, List.length_map _ _, fun m hm => by
+      obtain ⟨i, _, rfl⟩ := List.mem_map.mp hm; exact ⟨i, by simp [unitV]⟩⟩,
+    fun M hM => witness_lower l J L hnd hall hJ hLn hL M hM⟩
+end OneBit
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -7521,6 +7902,16 @@ end ObeliskChain
 #print axioms ObeliskChain.alt_prod
 #print axioms ObeliskChain.incl_excl_bool
 #print axioms ObeliskChain.rS_family
+#print axioms ObeliskChain.xs_reindex
+#print axioms ObeliskChain.sB_self
+#print axioms ObeliskChain.sB_symm
+#print axioms ObeliskChain.two_L
+#print axioms ObeliskChain.triple_witness
+#print axioms ObeliskChain.witness_upper
+#print axioms ObeliskChain.perp_half
+#print axioms ObeliskChain.perp_size
+#print axioms ObeliskChain.witness_lower
+#print axioms ObeliskChain.one_bit_witness
 #print axioms ObeliskChain.Comparison.compose_gates
 #print axioms ObeliskChain.Comparison.gates_commute_iff
 #print axioms ObeliskChain.Comparison.witness_exists
