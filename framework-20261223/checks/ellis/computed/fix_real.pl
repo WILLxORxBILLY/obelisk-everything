@@ -1,0 +1,4 @@
+# Turns the first REAL.md (f0289c66) into the second one: perl -0pi fix_real.pl REAL.md
+s{Nothing in the repository was changed\.\n}{Nothing in the repository was changed. Corrected the same day by the twenty-ninth run (`ONE.md`): point 3 of the answer, and section 5.\n};
+s{(Nothing in two separate starts gives it\. \[Lean: `the_other_record`, `nothing_tells_the_two_i`; \.obl: X1\])}{$1 **Corrected:** in one net that hangs together it need not be supplied. Laboratories can pass the agreement on from one to the next (`ONE.md`).};
+s{Either way one line is added\. The experiment does not say which of the two it is\.}{~~Either way one line is added.~~ `ONE.md` finds a third way, which adds none: many i's in agreement. It also shows that the first way cannot work, since no item is silent to everything.};

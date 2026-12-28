@@ -1,0 +1,33 @@
+# V2. The minus. J = X Z and its opposite K = Z X. Every word that is compared with J and with K answers the same: it swaps with both freely, or with both with a minus.
+model Pair {
+  port [x, j]
+  compare = [[0, 1], [1, 0]]
+}
+word I = word("I")
+word X = word("X")
+word Z = word("Z")
+J = enact(X, Z)
+K = enact(Z, X)
+# J and K are opposite
+s0 = enact(J, "sign")
+s1 = enact(K, "sign")
+read two = [s0, s1]
+read both = [0, 1]
+read none2 = [0, 0]
+read d0 = other(two, both)
+prove force(none2, 0, d0, 0)
+# compare = do the two orders differ in sign?
+jx = other(enact(enact(J, X), "sign"), enact(enact(X, J), "sign"))
+kx = other(enact(enact(K, X), "sign"), enact(enact(X, K), "sign"))
+jz = other(enact(enact(J, Z), "sign"), enact(enact(Z, J), "sign"))
+kz = other(enact(enact(K, Z), "sign"), enact(enact(Z, K), "sign"))
+jj = other(enact(enact(J, J), "sign"), enact(enact(J, J), "sign"))
+kj = other(enact(enact(K, J), "sign"), enact(enact(J, K), "sign"))
+read withj = [jx, jz, jj]
+read withk = [kx, kz, kj]
+read none3 = [0, 0, 0]
+read d1 = other(withj, withk)
+prove force(none3, 0, d1, 0)
+# and these answers are not all silent
+read d2 = other(withj, none3)
+refute force(none3, 0, d2, 0)

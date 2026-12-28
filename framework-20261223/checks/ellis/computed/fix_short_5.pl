@@ -1,0 +1,3 @@
+# Turns SHORT.md (f397c9c1) into the next one: perl -0pi fix_short_5.pl SHORT.md
+s{Laboratories in one net compare their i's from neighbour to neighbour \(29\)\.}{Laboratories in one net compare their i's from neighbour to neighbour, with one reading from outside for each link (29).};
+s{\*\*The question to force now is: can an i slip\?\*\* Here an i is an ordinary item, so something could turn it\. Quantum theory has no such effect\.}{Such an i does not slip in the bare register, since a firing adds an item and changes none (step 83).\n\n**The question to force now is: must each reply have one weight?** Bell's number on two sides still needs that (22), and so far I only read it into the register.};
