@@ -37,3 +37,15 @@ The successes concern the indicated propositions. Native programs receive a conc
 | Equivalence of extensions over fixed labels, classified by squares | [Gauge](Gauge.lean) | [15](logs/Gauge.log) |
 
 [Clean Lean replay](logs/lift.txt) used `verify.py` with module arguments `Centres Gauge`. [TwoLifts](native/TwoLifts.obl) gives 15 additional judgments and 15 single reversals, 123 generated and 4 companion reports. [Signed replay log](native/replay_signed.log) · [certificate](native/TwoLifts.cert.lean) · [row bridge](native/WordRows.lean). Run `python3 -IB native/replay_signed.py "$KERNEL" "$BINARY"` with the same kernel and binary as above. The two concrete bases are supplied realizations. They check how much of their multiplication table the unsigned comparison sees.
+
+## Dimensions and the role of preparation
+
+[Derivations](DIMENSION.md) · [Unequal real laws, hand classification](Different.md) · [Clean replay](logs/general.txt) with arguments `MixedFamily AxesXor PerfectCube`
+
+| Scope | Sources and dependency reports |
+|---|---|
+| Scalar equations, ordered sums, binary specialization | [Axes](Axes.lean) [5](logs/Axes.log) · [AxesCounts](AxesCounts.lean) [8](logs/AxesCounts.log) · [AxesXor](AxesXor.lean) [8](logs/AxesXor.log) |
+| Full support controls and a family with the two triples exchanged | [Mixed](Mixed.lean) [7](logs/Mixed.log) · [MixedFamily](MixedFamily.lean) [4](logs/MixedFamily.log) |
+| One unordered pair per gap in arbitrary positive dimension, necessary sizes | [Perfect](Perfect.lean) [7](logs/Perfect.log) · [PerfectCube](PerfectCube.lean) [4](logs/PerfectCube.log) |
+
+The dimension and real-law arguments extend the original native table by mathematics. They add no new language operation. The unequal-law example and family use exact integer weights before normalization.

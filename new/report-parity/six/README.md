@@ -57,3 +57,8 @@ This requires no probability. With three independent uniform preparations the jo
 The F18 transvection $T_g(h)=h+B(g,h)g$ on gaps simply swaps the two vertex names of the edge $g$. On the six actual points it may also take a translation to perform that swap. The translation is zero precisely for the six directions with $Q(g)=1$. These are proved identities of the given tables. No contact has been scheduled, no sign has been made observable, and no group-valued dynamics has been assumed.
 
 [What selects the quaternionic squares?](SIGNS.md) gives the turn criterion, all 16 choices of origin, an explicit dihedral control and a classification up to changes of representatives.
+
+## How exceptional is six?
+
+* [Dimensions](DIMENSION.md) proves that the centre disappears only at axis dimensions $(2,2)$. Without any axes assumed, the only sets with exactly one unordered pair for every nonzero gap in a positive-dimensional binary cube have sizes 2, 3 and 6 in dimensions 1, 2 and 4.
+* [Unequal preparations](Different.md) classifies independent draws from two possibly different seven-site laws by hand. The collision probability then fills $[1/16,1/6]$. Only the upper endpoint forces both preparations to be the uniform six. A checked example gives all 49 ordered pairs positive mass, including after symmetrizing to equal dependent marginals.
