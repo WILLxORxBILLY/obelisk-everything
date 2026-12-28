@@ -1,6 +1,6 @@
 # Grounding: what the comparison can say, what it can make, and where the area results stand
 
-Agent-written, Dec 26 to 28, 2026, for Billy, by the Maldacena session. He asked to "rigorously ground everything in .obl and obelisk algorithm and theory". Seven runs of the algorithm come first. Then each earlier result from this thread is traced to the register, or marked as outside it.
+Agent-written, Dec 26 to 28, 2026, for Billy, by the Maldacena session. He asked to "rigorously ground everything in .obl and obelisk algorithm and theory". Eight runs of the algorithm come first. Then each earlier result from this thread is traced to the register, or marked as outside it.
 
 **[.obl]** = decided by `obelisk-lang`, with the stand-in core. **[Lean]** = every size, unless I say otherwise. **[scan]** = all cases of the size named. **[mine]** = my reading.
 
@@ -11,9 +11,10 @@ Agent-written, Dec 26 to 28, 2026, for Billy, by the Maldacena session. He asked
 3. **Found by stripping a premise.** If only charged items act, the table is not enough. The least repair is the charge.
 4. **Dissolved for questions, not for counts.** Which comparisons get made (steps 79 and 81) is open in the register. But in the bare frame the answer changes nothing that any question can read. Every rule leaves the same things present, comparing the same way. It does change how many copies there are, so it matters where copies are counted (Run D). With more pairs, a question sees one thing only: whether a sum is left out (Run E).
 5. **A repeat is an event, not a thing.** Making the same comparison again adds to the history and to nothing else. This follows from the primitives alone (Runs F and G).
-6. **The area results are partly grounded.** Recovery, even crossings and "the least area is an AND" are `.obl`. The amounts (entropy, log₂ 3, the triangle law) are not. They need pooled counts, which `.obl` has no judgment for.
+6. **What counts as a step depends on what may be read of a thing.** By comparisons alone, one x and one y have exactly one step. "Every new comparison is a step" is the same statement as decision 2 (Run H).
+7. **The area results are partly grounded.** Recovery, even crossings and "the least area is an AND" are `.obl`. The amounts (entropy, log₂ 3, the triangle law) are not. They need pooled counts, which `.obl` has no judgment for.
 
-The new `.obl` files hold 1,001 judgments in 27 files. All hold. A second evaluator (`algorithm-20261223/checks/obl_eval2.py`, on branch `claude/obelisk-algorithm-walkthrough`) agrees on all 1,001. Turned round, none of the 1,001 is accepted. Six files use words outside the eight (`build`; `word`, `enact`; `perp`). The rest use the eight words, plus `model`, which the reader still needs.
+The new `.obl` files hold 1,054 judgments in 30 files. All hold. A second evaluator (`algorithm-20261223/checks/obl_eval2.py`, on branch `claude/obelisk-algorithm-walkthrough`) agrees on all 1,054. Turned round, none of the 1,054 is accepted. Seven files use words outside the eight (`build`; `word`, `enact`; `perp`). The rest use the eight words, plus `model`, which the reader still needs.
 
 ---
 
@@ -258,7 +259,7 @@ Run F leaned on the wording of decision 2. Billy: "figure it out mathematically 
 
 **Is "when" kept?** F21 gives the rule: the state is the coarsest record that still answers every future question. No future tells a history with a repeat from the same history without it. [Lean: `repeat_never_changes_the_state`; `.obl`: 29] So the least record drops it. No collision is needed for that.
 
-**The best argument against, answered.** Invariant 14: "A correction creates a new accountable occurrence." A correction is not a repeat. It is built in another way, so it is new by the same test, with no reading of when. [Lean: `correction_is_another_construction`; `.obl`: 28d] And the blueprint says where a repeat goes: "The **history** records which events occurred, including re-observation, dissent and corrections." It keeps that record separate from the working state.
+**The best argument against, answered.** (Run H adds a condition: this needs construction to be read.) Invariant 14: "A correction creates a new accountable occurrence." A correction is not a repeat. It is built in another way, so it is new by the same test, with no reading of when. [Lean: `correction_is_another_construction`; `.obl`: 28d] And the blueprint says where a repeat goes: "The **history** records which events occurred, including re-observation, dissent and corrections." It keeps that record separate from the working state.
 
 **Report.**
 1. *Forced:* a repeat makes no new thing, at every level above "when". Decision 2 is not used.
@@ -269,6 +270,51 @@ Run F leaned on the wording of decision 2. Billy: "figure it out mathematically 
 6. *One more limit (Lincoln session, step 89).* "No future tells them apart" compares the same acts after both histories. A law that counts entries, or that chooses an act by symmetry, could act differently when a repeat is listed as a second entry. Such a law is supplied (step 79). What is there must be fixed before it runs, and that is what this run fixes.
 
 **Outcome.** Force. In the bare register the answer is no.
+
+---
+
+## Run H. What counts as a step?
+
+The chain said two opposite things. Step 26e: a turn done twice "is the same as nothing", and that is forced. Step 89, with Run G: x changed and changed back is a new thing. Both use F21, and both cite decision 2.
+
+**Formulation.** X: histories of comparisons, from any start. S: a *view*, that is, any set of yes-or-no readings of a thing. T: is this comparison a step? It is a step when it changes the state: some question comes out different, now or later (F21, F22).
+
+**Test.** A comparison is no step exactly when what it makes has a twin among what is there. This holds for any view, finite or not. [Lean: `no_step_iff_twin`]
+
+**Collision.** So the two steps of the chain answer for two different views.
+
+| What may be read of a thing | Steps, from one x and one y | Is "there and back" the same as nothing? |
+|---|---|---|
+| comparisons only | exactly one, ever [Lean: `one_step_only`] | yes (26e) [`.obl`: 32] |
+| any k readings | at most 2^k [Lean: `few_steps`; `.obl`: 33] | depends on the readings |
+| how it was built | every new comparison [Lean: `every_first_time_is_a_step_iff`] | no (89) |
+| when it was made too | every comparison, repeats included (Run G) | no |
+
+**What the foundations read.** F13, O13.1: "In the pure fragment no observable distinguishes `a` from `[[a,b],b]` except cost and trace." So in the bare setting the first row holds. Run G said that a correction is a new thing without this condition. That was too strong. It is new in the trace, and in the state only if construction can be read.
+
+**The exact line.** Every comparison made for the first time is a step *exactly when* the view tells every two constructions apart. [Lean: `every_first_time_is_a_step_iff`, any frame, any start] So these two sentences say the same:
+- "An item is a derivation" (decision 2).
+- "Each new comparison is a step."
+
+No finite list of yes-or-no readings gives that. [Lean: `finite_views_miss_steps`] So the endless run of step 54 is real as constructions, and no finite set of questions can see it.
+
+**Report.**
+1. *Forced:* the number of steps, once the view is given.
+2. *Supplied:* the view. The bare setting has comparisons. Decision 2 adds construction to the record, and O13.1 says what makes it readable: interactions that "consume, disclose or alter permissions (A1)".
+3. *The supplied list gets shorter.* Several items on it are one choice: how far down a thing may be read. Tested on all 127 runs of up to three comparisons. [`.obl`: 34]
+
+| Item | comparisons | the sign too | how it was built too | when and how often too |
+|---|---|---|---|---|
+| the order sign (26) | no | **yes** | yes | yes |
+| is it a trace: what a second pair needs (59) | no | no | **yes** | yes |
+| which of its makers is named first (26f, 47) | no | no | **yes** | yes |
+| how many comparisons are behind it | only odd or even | only odd or even | **yes** | yes |
+| when, and how often (89, 90) | no | no | no | **yes** |
+
+"Yes" means that `covers` holds: what is read settles the item. Each "no" is a collision, so it holds for longer runs too. Each "yes" under "how it was built" holds for every run, because the item is a function of the construction.
+4. *Not of this kind:* the start, decision 1, the law, and the real completion.
+
+**Outcome.** Unify: 26e and 89 are one theorem with two views.
 
 ---
 
