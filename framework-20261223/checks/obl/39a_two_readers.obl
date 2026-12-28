@@ -1,0 +1,23 @@
+# Step 102. The first firing makes two things, t = [x, y] and s = [y, x], with one meaning. All 16 fusions of x, y, t and s; a, b, c, d say which are in.
+# A reader is an item, so its answers add up over fusion. W answers only t, V only s: V is W with the two makers turned round.
+model Read {
+  case [f0000, f0001, f0010, f0011, f0100, f0101, f0110, f0111, f1000, f1001, f1010, f1011, f1100, f1101, f1110, f1111]
+}
+read a = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read b = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read c = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read d = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+vs_x = other(other(b, c), d)
+vs_y = other(other(a, c), d)
+made = other(c, d)
+# x and y read neither
+refute covers([vs_x, vs_y], c)
+refute covers([vs_x, vs_y], made)
+# one reader does not give the other: reading with W alone singles out the order x, y
+refute covers([vs_x, vs_y, c], d)
+refute covers([vs_x, vs_y, c], made)
+# "is it made?" is the same turned round, and does not tell the two apart
+refute covers([vs_x, vs_y, made], c)
+# with both, everything is read, for free
+prove covers([vs_x, vs_y, c, d], a)
+prove build([vs_x, vs_y, c, d], [a, b, made], 0)
