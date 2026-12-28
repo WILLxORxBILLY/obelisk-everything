@@ -1,0 +1,82 @@
+# The only switched unordered pair is {02,12}. Use both reverse
+# products there. Keep every other active product and every silent step.
+model Distance { case 15 }
+word e01 = word("JXI")
+word e02 = word("JZI")
+word e03 = word("XIJ")
+word e04 = word("ZIJ")
+word e05 = word("JJJ")
+word e12 = enact(enact(e01,"inv"),e02)
+word e13 = enact(enact(e01,"inv"),e03)
+word e14 = enact(enact(e01,"inv"),e04)
+word e15 = enact(enact(e01,"inv"),e05)
+word e23 = enact(enact(e02,"inv"),e03)
+word e24 = enact(enact(e02,"inv"),e04)
+word e25 = enact(enact(e02,"inv"),e05)
+z = enact(e01,"sign")
+o = enact(enact(e01,e01),"sign")
+
+# Two ordered answers, before and after switching.
+word original = enact(e02,e12)
+word switched = enact(e12,e02)
+word switchRatio = enact(switched,enact(original,"inv"))
+switchBit = enact(switchRatio,"sign")
+prove force([z],0,[switchBit],1)
+
+# Four vertices. x=02, y=03, a=12. Only the x*a step is switched.
+# The y,a pair commutes, so y stays put.
+word silentOrder = enact(enact(e03,e12),enact(enact(e12,e03),"inv"))
+word left4 = enact(enact(e02,e03),e12)
+word control4 = enact(original,e03)
+word right4 = enact(switched,e03)
+word ratio4 = enact(left4,enact(right4,"inv"))
+word unmodified4 = enact(left4,enact(control4,"inv"))
+quietBit = enact(silentOrder,"sign")
+bad4 = enact(ratio4,"sign")
+good4 = enact(unmodified4,"sign")
+prove force([z,z],0,[quietBit,good4],0)
+prove force([z],0,[bad4],1)
+
+# Three vertices. x=01, y=02, a=12. The first product has label
+# 12 and the next step is silent. On the right switch y*a only.
+word left3 = enact(e01,e02)
+word first3 = enact(e01,e12)
+word control3 = enact(first3,original)
+word right3 = enact(first3,switched)
+word ratio3 = enact(left3,enact(right3,"inv"))
+word unmodified3 = enact(left3,enact(control3,"inv"))
+bad3 = enact(ratio3,"sign")
+good3 = enact(unmodified3,"sign")
+prove force([z],0,[good3],0)
+prove force([z],0,[bad3],1)
+
+# Square of the 01 turn. The eight active pairs use unmodified products.
+# The sign of ((xc)c)x^(-1) distinguishes a flip from a return.
+a02 = enact(enact(enact(enact(e02,e01),e01),enact(e02,"inv")),"sign")
+a03 = enact(enact(enact(enact(e03,e01),e01),enact(e03,"inv")),"sign")
+a04 = enact(enact(enact(enact(e04,e01),e01),enact(e04,"inv")),"sign")
+a05 = enact(enact(enact(enact(e05,e01),e01),enact(e05,"inv")),"sign")
+a12 = enact(enact(enact(enact(e12,e01),e01),enact(e12,"inv")),"sign")
+a13 = enact(enact(enact(enact(e13,e01),e01),enact(e13,"inv")),"sign")
+a14 = enact(enact(enact(enact(e14,e01),e01),enact(e14,"inv")),"sign")
+a15 = enact(enact(enact(enact(e15,e01),e01),enact(e15,"inv")),"sign")
+prove force([z,z,z,z,z,z,z,z],0,[a02,a03,a04,a05,a12,a13,a14,a15],1)
+
+# Square of the 02 turn. Reverse the second step from 01 and the first
+# step from 12. The other six active cases are unmodified.
+b01 = enact(enact(enact(e02,enact(e01,e02)),enact(e01,"inv")),"sign")
+b12 = enact(enact(enact(enact(e02,e12),e02),enact(e12,"inv")),"sign")
+b03 = enact(enact(enact(enact(e03,e02),e02),enact(e03,"inv")),"sign")
+b04 = enact(enact(enact(enact(e04,e02),e02),enact(e04,"inv")),"sign")
+b05 = enact(enact(enact(enact(e05,e02),e02),enact(e05,"inv")),"sign")
+b23 = enact(enact(enact(enact(e23,e02),e02),enact(e23,"inv")),"sign")
+b24 = enact(enact(enact(enact(e24,e02),e02),enact(e24,"inv")),"sign")
+b25 = enact(enact(enact(enact(e25,e02),e02),enact(e25,"inv")),"sign")
+prove force([z,z],0,[b01,b12],0)
+prove force([z,z,z,z,z,z],0,[b03,b04,b05,b23,b24,b25],1)
+
+# Lexicographic edge order 01,...,45. Silent rows contribute zero.
+read square01 = [z,a02,a03,a04,a05,a12,a13,a14,a15,z,z,z,z,z,z]
+read square02 = [b01,z,b03,b04,b05,b12,z,z,z,b23,b24,b25,z,z,z]
+refute covers(square01,square02)
+refute covers(square02,square01)

@@ -76,3 +76,7 @@ Thus even achieving the information bound with this sign observation rules out f
 ## Actual equality on the two histories of F19
 
 [The exact threshold](THRESHOLD.md) separates a stronger question from survival. If the two crossed histories agree under the supplied view on every triple, interchangeability is guaranteed precisely when the sign-sensitive gaps span the four-bit space. Four independent gaps suffice. A [seven-gap observer](native/THRESHOLD.md) can miss every discrepancy in a table where all symmetries fix a particular gap. With one additional turn tried in all ways, sensitivity at any one gap suffices. These are implications about observable equalities, with no extra rule of execution.
+
+## Smallest failure
+
+[The exact minimum](DISTANCE.md) is 608 failed signed crossings out of 27,000 whenever there is any failure. The [sharp example](native/DISTANCE.md) changes just one unordered pair in the interchangeable table. The two affected orders still separate, all future distinctions survive, yet squared turn counts forbid exchanging 01 and 02. All minimizers are of this form after renaming.

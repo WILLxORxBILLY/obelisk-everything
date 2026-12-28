@@ -80,3 +80,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [Counterexample and exact disclosure criterion](futures/README.md) · [Sources and replay](futures/INDEX.md) · [Five sign readings](futures/native/FUTURES.md)
 
 [Exact crossing threshold and the seven-gap obstruction](futures/THRESHOLD.md) · [Eight-branch update](futures/BRANCHES.tsv)
+
+[Smallest possible failure and classification](futures/DISTANCE.md) · [608 signed discrepancies](futures/native/DISTANCE.md)

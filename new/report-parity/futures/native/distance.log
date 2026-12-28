@@ -1,0 +1,21 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lean flags -j1 -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000
+c4f5489b63e69053dd3a74b39e15a16d6a6b026a6fe78131f9eb34e90809fea7  Distance.obl
+f945be4bc835e341ef6b25ffd23da8cb2c3ce0d28782f6ed1fe5dfb9a559f412  Distance.json
+Distance exit 0. 10 judgments. All 10 single reversals returned 2 at the changed index.
+815fbbcb7cf0696b56acc85337d7fc5477db65dbeeed988d49420b0e661664c5  raw export, certify exit 2. Omitted only the unused StandardComplexity import.
+08e56bbb3f515c437c588983a581d9e2fa9236f59ccbdab967ff554979ff4600  Distance.cert.lean
+8a825fff589f6fc6d8f381ac919a5e8d2e4a102a670b85c36af71c61908d7e68  Distance.lean.log
+Lean exit 0 for DistanceCert. 61 axiom reports, all standard or empty.
+One unordered active pair switched, 8 signed products changed.
+All right turns permute 30 states. Opposite active orders differ.
+27,000 signed crossings. Original 0 failures. Modified 608 failures.
+Signed failures by vertex set: {'012': 32, '0123': 192, '0124': 192, '0125': 192}
+Signed failures by output: {'01': 288, '02': 16, '03': 48, '04': 48, '05': 48, '12': 16, '13': 48, '14': 48, '15': 48}
+76 failing label triples, each failing on all eight sign choices.
+Squared turn by either sign of 01 moves 16 of 30 states.
+Squared turn by either sign of 02 moves 12 of 30 states.
+8806c286883708a45d2522cc0bded17462c14fd928b86e3cb97b5b9e5cd7575f  DistanceRows.lean
+6eec33f602652a8695b0026c43fe8bff3387ad6336e1e517495c34b018c16381  DistanceRows.lean.log
+Lean exit 0 for DistanceRows. 5 axiom reports, all standard or empty.
+PASS

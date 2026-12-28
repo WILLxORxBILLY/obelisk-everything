@@ -22,7 +22,7 @@
 
 ## Reproduction
 
-Run from this directory with Python 3.12, Lean 4.36.0 and Lake on PATH. [verify.py](verify.py) uses the [earlier driver](../six/verify.py) with Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The study modules import Std and one another. The driver compiles from source in a new temporary directory, using `lean -j2 -DwarningAsError=true`, rejects placeholders and compares printed reports byte for byte. The reports are empty or use only standard Lean axioms.
+Run from this directory with Python 3.12, Lean 4.36.0 and Lake on PATH. [verify.py](verify.py) uses the [earlier driver](../six/verify.py) with Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. Most study modules import Std and one another. The minimum count also uses Mathlib for finite sums, subsets and parity. The driver compiles from source in a new temporary directory, using `lean -j2 -DwarningAsError=true`, rejects placeholders and compares printed reports byte for byte. The reports are empty or use only standard Lean axioms.
 
 ~~~sh
 python3 -IB -u verify.py /workspace/scratch/leancheck/mathlib4
@@ -73,3 +73,17 @@ The driver also checks the original [Paths](../makers/Paths.lean) and [Axial](..
 [Eight branch comparison](BRANCHES.tsv) gives full pins, the [prior snapshot](../makers/BRANCHES.tsv), remote tips and left/right commit counts for each comparison. Two moved since that snapshot. Algorithm added the signed dictionary and actual four-wire reports through `9ea0203c`. Framework added balanced starts and scope distinctions about totality through `9e2ebc5e`. These are relevant precedents for the words and the choice of menu. In the changes checked I found no proof of the present crossing threshold or counterexample.
 
 [Fixed menus and sharp four comparisons](Probes.lean) · [8 reports](logs/Probes.log). Replay with the module argument `Probes`.
+
+## Minimum number of failed crossings
+
+[Proof, classification and limitations](DISTANCE.md) · [symbolic check and raw histogram](incidence.py) via `python3 -IB incidence.py` · [output](logs/incidence.txt) · [clean replay](logs/distance.txt) with `Distance Probes Compact Single` · [mask replay](logs/signature.txt) with `Signature`
+
+| Scope | Source and reports |
+|---|---|
+| Symbolic multiset of all nonzero error forms | [Signature](Signature.lean) [3](logs/Signature.log) |
+| Reduced local truth tables | [LocalCount](LocalCount.lean) [3](logs/LocalCount.log) |
+| Incidence of mixed faces | [DoubleCount](DoubleCount.lean) [7](logs/DoubleCount.log) |
+| Odd tetrahedra in five-sets | [ParityCount](ParityCount.lean) [3](logs/ParityCount.log) |
+| Bound and equality for the decomposed counts | [Distance](Distance.lean) [5](logs/Distance.log) |
+
+[Native witness](native/DISTANCE.md) · [source](native/Distance.obl) · [receipt](native/Distance.json) · [certificate](native/Distance.cert.lean) · [61 reports](native/Distance.lean.log) · [signed count and word bridge](native/DistanceRows.lean) · [5 reports](native/DistanceRows.lean.log) · [runner](native/distance.py) · [log](native/distance.log). Substitute `native/distance.py` in the native command. Ten judgments pass and all ten reversal controls fail. The same raw export exception applies.
