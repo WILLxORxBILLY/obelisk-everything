@@ -1,10 +1,8 @@
-**Grounded (Dec 27):** `related/ELLIS-grounded.md` restates this report in the register's own words and removes the premises it had brought in; where they differ, that page is right.
-
-**Note (Dec 26, framework session):** this report uses the Pusey session's earlier words (witness, asker, held fact, "let go") and the earlier wording of steps 62–76 (even), 78 and 80. Those steps were reworded on Dec 26 in the register's own terms (charge planes, silent sets, turns), with the same proved algebra; see `related/GROUNDING.md`. Whether to reword this report is Billy's call.
+**Reworded on Dec 27** by the Pusey session, at Billy's request. Part 1 (Ellis's work) is unchanged. In Part 2, whatever rested on premises that Obelisk does not have is removed: that asking a question removes a kept reading, and that an asker can be counted in. So the verdict on measurement changed, from "conflict" to "nothing to compare yet". The first version is in `not-obelisk/ellis/ELLIS.md`, and `ELLIS-grounded.md` says why.
 
 **Saved by the framework session, Dec 26. Notes before reading:**
 - Its two Lean files are saved in `checks/` and rechecked here: `Levels.lean` and `Growth.lean` match the sha256 the session gave and compile with Lean 4.15.0 core (exit 0, no `sorry`). Items marked [computed] (its `levels.py`, `ask.py`) were not rerun here.
-- §2.3 says step 67 "needs pools with real weights". Step 67 was corrected the same day: Born's rule needs pooled answers, either real-weighted on two cells (Gleason) or whole-number from one cell (Busch; step 78).
+- The first version of §2.3 said that step 67 "needs pools with real weights". Step 67 has been restated since, and step 78 now gets the weights for one pair as counts. §2.3 is rewritten.
 - Its point that step 73's "direction" is the signed direction within a pair, not the direction of time, is adopted in `CHAIN.md` step 73.
 
 # George Ellis's work and Obelisk: where they touch
@@ -20,7 +18,7 @@ Obelisk steps are taken from `CHAIN.md` on its word. I did not rebuild them.
 
 ## The answer in one paragraph
 
-One match is exact and central. Ellis says a higher level has its own law when all the lower states that make up one higher state lead to the same next higher state. That is exactly Obelisk's one test, applied to one question: is the next level-state recoverable from the present one? The coarsest such level that still answers a question is Obelisk's memory. From this I proved a limit that matters for Ellis: if the lower law can be undone and there are finitely many states, no such level can have an arrow of time. So his arrow needs a step below that cannot be undone, and he says it is quantum collapse. On causal power, Obelisk gives his weak sense (change the level, and the result changes reliably). It does not give his strong sense (the lower level is incomplete without the higher one). In the bare frame there is no room for it, because every positive comparison fires and there is one future. Room appears only at Obelisk's supplied items, and Obelisk does not say that a higher level fills them. On time, the bare run grows by inclusion, as his evolving block universe does, but its future is not open, which is his main reason for it. On measurement the two conflict: step 76 makes asking undoable once the asker is counted in, and Ellis and Drossel deny that this holds for a real detector. On cosmology the logic of recovery is the same, but Obelisk has no spacetime, no "almost" and no numbers. Obelisk predicts nothing that Ellis's own test of science could check today.
+One match is exact and central. Ellis says a higher level has its own law when all the lower states that make up one higher state lead to the same next higher state. That is exactly Obelisk's one test, applied to one question: is the next level-state recoverable from the present one? The coarsest such level that still answers a question is Obelisk's memory. From this I proved a limit that matters for Ellis: if the lower law can be undone and there are finitely many states, no such level can have an arrow of time. So his arrow needs a step below that cannot be undone, and he says it is quantum collapse. On causal power, Obelisk gives his weak sense (change the level, and the result changes reliably). It does not give his strong sense (the lower level is incomplete without the higher one). In the bare frame there is no room for it, because every positive comparison fires (with decision 3 read as P2, step 79) and there is one future. Room appears only at Obelisk's supplied items, and Obelisk does not say that a higher level fills them. On time, the bare run grows by inclusion, as his evolving block universe does, but its future is not open, which is his main reason for it. On measurement there is nothing to compare yet: Obelisk has no premise about what a measurement does. On cosmology the logic of recovery is the same, but Obelisk has no spacetime, no "almost" and no numbers. Obelisk predicts nothing that Ellis's own test of science could check today.
 
 ---
 
@@ -194,8 +192,7 @@ Both proofs are one line. They say that the dispute with Ellis is not about leve
 
 Obelisk's place in this:
 - *Bare frame.* Every positive comparison fires (steps 51–52). The run has one future. [Lean: `one_future`] There is no room at the bottom.
-- *With held facts.* Which question is asked is not fixed by what is known (step 76). Here there is exactly Ellis's kind of room. But Obelisk only says "supplied". It could be chance, the start, or a higher level.
-- *When the asker is counted in* (step 76), it becomes more witnesses in a larger world. It is not a higher level. That is the reductionist's move, not Ellis's.
+- *With a full silent set.* Which profile comes in next is not fixed by the comparison or by the set (step 76). Here there is exactly Ellis's kind of room. But Obelisk only says "supplied" (D7, A2). It could be chance, the start, or a higher level.
 
 Steps 46–48 support half of his case: a symmetric description cannot choose among its enabled actors. They do not support the other half, that a higher level is what chooses.
 
@@ -221,47 +218,28 @@ Ellis's selection keeps some states and deletes the rest. That is a merging map.
 2. **The present cannot be read from inside.** For Ellis the present is a physical surface. In the bare frame no comparison tells a new trace from an old item with the same meaning (`Ledger.no_comparison_reads_the_bit`; step 60).
 3. **Rounds are not durations.** His t is proper time from a metric. A round is a depth of derivation. Step 43 says that order is counted, not timed. Nothing in the chain turns a count into a length.
 
-### The crystallizing version and held facts
+### The crystallizing version
 
-With several witnesses there is something like crystallization. A question g that is not yet settled has both answers open. Asking it fixes one of them, and the answer is an order record (step 74).
+In Ellis's picture a collapse decides a patch, and decided facts pile up. Obelisk has no premise that a comparison decides anything, so there is no counterpart of this.
 
-| Crystallizing block universe | Held facts |
-|---|---|
-| Undecided patches near the present | Words other to some held fact |
-| Collapse decides one | The act decides g |
-| The past stays decided | **The old fact f is let go**, and is open again |
+What it has is step 74. Take a full silent set, and an uncharged g that is not in it. One turn takes the set to another full set of the same size, with g where one member f was. That is about profiles. Whether the item f is still present afterwards is decision 2 (a trace is a new item). The trace, the list of what has fired, only grows (F20).
 
-The last row breaks the match. In Ellis's picture decided facts pile up for ever. In Obelisk, once knowledge is full, learning is one for one. A fixed number of facts is held, and there is no growing past. A growing past would need a record that is never let go.
+**Verdict.** Inclusion order: **same object**. Open future and a readable present: **conflict**. Crystallization: **no counterpart**.
 
-**Verdict.** Inclusion order: **same object**. Open future and a readable present: **conflict**. Crystallization: **analogy**, which fails at the past.
+## 2.3 Contextual collapse: nothing to compare yet
 
-## 2.3 Contextual collapse and held facts
+Drossel and Ellis make a claim about what a measurement does. **Obelisk has no premise about that.** `obl-unified/Read.md` says: "State preparation, compatible access and disturbance each require evidence." The first version of this section read step 76 as an act of asking and found a conflict with collapse. It rested on a premise that the register does not have, so that verdict is withdrawn.
 
-**What is shared.**
-- *The apparatus chooses the question.* For Drossel and Ellis the detector fixes the possible outcomes. In Obelisk the question g is supplied (steps 74 and 76). It is the same slot, and neither side derives what fills it.
-- *Some answers are not there beforehand.* The nine readable words between two witnesses form the Mermin–Peres square, so no table of fixed answers fits them (step 66). This is contextuality in the technical sense. Ellis's word means "depends on the setting". They are different claims with one name.
+What can still be set side by side:
 
-**The conflict, worked out.** I wrote step 76 as two qubits. The world holds f. The asker holds β. The act is f + g + α. [computed]
+- *What comes next is supplied on both sides.* For Drossel and Ellis the detector fixes the possible outcomes. In Obelisk the comparison and a silent set cannot pick the next profile (step 76).
+- *Some signs are not fixed beforehand.* With the sign bit on, no table of fixed signs fits the nine uncharged profiles of two planes (step 66). In quantum foundations this is called contextuality. Ellis's word means "depends on the setting". They are different claims with one name.
+- *Chance.* With no priority, a reading that no turn changes is 0: as many +1 as −1 (step 64). Drossel and Ellis take chance from the bath.
+- *Weights.* For a pool of replies against a port, the weights are counts (step 78), for one pair. Drossel and Ellis put in the rule that a chance is a trace. (Part 1.5)
 
-| | f | g | g agrees with α | f agrees with β | Three more firings |
-|---|---|---|---|---|---|
-| Before | held | open | open | held | |
-| After Obelisk's act | open | open | held | **held** | everything returns |
-| After a collapse on g, answer unread | open | open | held | **open** | does not return |
-| After a collapse on g, answer read | open | **held** | held | open | does not return |
+If Obelisk is to say anything about real measurement, it needs one more stated assumption: what a comparison does to a kept reading. That is open.
 
-So in step 76 *no single answer ever happens*. World and asker end up correlated, and that is all. This is the ordinary entangling step of quantum theory. It is where the measurement problem begins, not where it ends. Drossel says this directly: it gives a logical AND, and we observe a logical OR.
-
-- *Ellis and Drossel:* a real detector cannot be counted in, because its heat bath has no joint state that evolves reversibly.
-- *Obelisk:* any asker made of witnesses can be counted in, at any size. No step gives a limit.
-
-If Obelisk is to describe real measurement, it needs one more thing: a kind of record that cannot be undone, or a size at which counting in stops. The two pictures differ in a reading, "f agrees with β". So this is an experiment, not a matter of algebra. But that experiment tests collapse theories against ordinary quantum theory. It does not test Obelisk by itself.
-
-**Chance.** In Obelisk an open question is a fair coin, from "no priority" (steps 64 and 74). Drossel and Ellis take chance from the bath. For one word asked of a full set of held facts, both give 0, ½ or 1.
-
-**Born's rule and step 67.** Step 67 shows that "one share per menu" on words alone allows non-quantum tables. It needs pools with real weights. Drossel and Ellis's detectors have those weights, in the amplitude A(x). But they also put in the rule that a chance is a trace. So neither side derives Born's rule from less. Step 67 says exactly what is missing. [mine]
-
-**Verdict.** The choice of question: **same slot**. Step 76 against collapse: **conflict**. "Contextual": **a name clash**.
+**Verdict.** Collapse: **nothing to compare yet**. "Contextual": **a name clash**.
 
 ## 2.4 Cosmology: recovery, with much missing
 
@@ -321,7 +299,7 @@ One slot does match. In the trace-free theory Λ is an integration constant: a f
 
 **Infinity.** Ellis says infinities do not occur in nature. Obelisk reduces the question to one bit, whether limits are taken (step 71), and the bare frame never reads it (step 63). **Agreement in the bare frame.** Outside it, Obelisk leaves open what Ellis denies. Note that 2.1(d) uses this: with infinitely many states the argument against an arrow fails.
 
-**Obelisk under Ellis and Silk's test.** What evidence would show that Obelisk is wrong? For the theorems, none. They are mathematics. For Obelisk as a claim about nature, nothing in the chain names such evidence yet. By their rule it is mathematics, not physics, today. Its supplied list is still useful here, because it shows where a physical claim would have to be made: how many disclosures there are, which item is kept, which question is asked. One sharp claim is near. "Any asker can be counted in, at any size" is a statement about nature, and collapse theories deny it. But ordinary quantum theory already makes it.
+**Obelisk under Ellis and Silk's test.** What evidence would show that Obelisk is wrong? For the theorems, none. They are mathematics. For Obelisk as a claim about nature, nothing in the chain names such evidence yet. By their rule it is mathematics, not physics, today. Its supplied list is still useful here, because it shows where a physical claim would have to be made: how many charge planes the start has, how many disclosures there are, which item is kept, and which profile comes in next. The chain makes none of these claims about nature yet.
 
 **Verdict.** Logic of testability: **same**. Multiverse content: **no counterpart**.
 
@@ -342,10 +320,10 @@ One slot does match. In the trace-free theory Λ is an integration constant: a f
 | Direction of time | Inclusion of growing spacetimes | Inclusion of rounds | **Same order structure** [Lean] |
 | Open future | Essential | One future in the bare frame | **Conflict** [Lean] |
 | The present | A physical surface | Not readable in the bare frame | **Conflict** |
-| Crystallization | Decided facts pile up | One fact in, one fact out | Analogy, breaks at the past |
-| Apparatus / question | Context picks the outcomes | Question supplied (steps 74, 76) | Same slot |
-| Asking | Irreversible | Undoable, no single answer | **Conflict** [computed] |
-| "Contextual" | Depends on setting | Mermin–Peres square | Name clash |
+| Crystallization | Decided facts pile up | A turn takes one full set to another (step 74); nothing decides | No counterpart |
+| What comes next | Context picks the outcomes | Supplied (step 76) | Both leave it to something else |
+| Measurement | Irreversible | No premise about it | Nothing to compare yet |
+| "Contextual" | Depends on setting | No table of fixed signs (step 66) | Name clash |
 | Light-cone data, EGS | Theorems about spacetime | Recovery form | Same logic, borrowed content |
 | Almost-EGS | Near in, near out | No "almost" | Missing in Obelisk |
 | Unknowable global shape | Manchak's theorem | Step 34 | Close analogy |
@@ -368,7 +346,7 @@ One slot does match. In the trace-free theory Λ is an integration constant: a f
 - spacetime: a metric, light cones, matter, proper time;
 - a distance on records, for "almost";
 - real chance, or an open future, if it wants Ellis's time;
-- a limit on counting the asker in, or a record that cannot be undone, if it wants single outcomes;
+- a premise about measurement: what a comparison does to a kept reading;
 - a goal or fitness, for selection.
 
 ## What is open
@@ -381,8 +359,8 @@ One slot does match. In the trace-free theory Λ is an integration constant: a f
 - How large is back-reaction, and on which slices?
 
 **Obelisk's side**
-- What sets the question asked (step 76)? Ellis's answer would be a higher level.
-- Is there any size at which an asker cannot be counted in?
+- What sets the profile that comes in next (step 76)? Ellis's answer would be a higher level.
+- What does a comparison do to a kept reading? The register does not say.
 - What does "present state" in decision 4 contain? 2.4(c) shows that counts are not enough.
 - Is there an "almost" version of recovery, with bounds?
 - Which coherent levels exist for each admitted set of actors, beyond two cells?
@@ -394,7 +372,7 @@ One slot does match. In the trace-free theory Λ is an integration constant: a f
 - **`Levels.lean`** (Lean 4.15.0 core, no Mathlib): 20 theorems. Exit 0, no `sorry`. At most the three standard axioms; the first theorem uses choice, and several use none. sha256 `339f617d41873e1e354b7b839d39838d238e0b475858c5c76586a116bba32eb9`.
 - **`Growth.lean`** (same): growth by inclusion for any trace rule, then for step 73's run. That run's definitions are copied from `checks/Drift73.lean`, and I compared the text. sha256 `f586636cd73af0e8792d7055174182b9cd3ad379b897776cc6431b59b5d32a55`.
 - **`levels.py`**: all coherent partitions for one, two and three cells; question sets on two cells; the rounds; the rings; the average rule in exact fractions. About 5 seconds.
-- **`ask.py`**: step 76 against a collapse, as two qubits (floating point).
+- **`ask.py`**: used only for the first version of §2.3, which is withdrawn.
 - **Not rechecked:** any step of the chain or any v6 file. None of this is stated in `.obl`.
 - **Novelty:** I claim none. 2.1(a) to (d) are elementary, and (a) is in Butterfield.
 

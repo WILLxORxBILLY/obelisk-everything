@@ -1,18 +1,18 @@
 # Grounding: what the comparison can say, what it can make, and where the area results stand
 
-Agent-written, Dec 26 and 27, 2026, for Billy, by the Maldacena session. He asked to "rigorously ground everything in .obl and obelisk algorithm and theory". Five runs of the algorithm come first. Then each earlier result from this thread is traced to the register, or marked as outside it.
+Agent-written, Dec 26 to 28, 2026, for Billy, by the Maldacena session. He asked to "rigorously ground everything in .obl and obelisk algorithm and theory". Five runs of the algorithm come first. Then each earlier result from this thread is traced to the register, or marked as outside it.
 
 **[.obl]** = decided by `obelisk-lang`, with the stand-in core. **[Lean]** = every size, unless I say otherwise. **[scan]** = all cases of the size named. **[mine]** = my reading.
 
 ## In short
 
 1. **Forced.** The comparison table is everything the comparison can say, and sums are everything it can make (steps 75 and 77). A bare start is F2's table D and nothing more.
-2. **Corrected.** I had read decision 2 as forced by decision 3. It is not. From one x and one y, a step could rewrite instead of add, and no comparison would show it.
+2. **Corrected.** I had read decision 2 as forced by decision 3. It is not forced by that. From one x and one y, a step could rewrite instead of add, and no comparison would show it. Step 83 (Dec 28) has since given what does settle it for the bare register: adding is a construction the register already has, and taking a thing away is an extra assumption.
 3. **Found by stripping a premise.** If only charged items act, the table is not enough. The least repair is the charge.
 4. **Dissolved for questions, not for counts.** Which comparisons get made (steps 79 and 81) is open in the register. But in the bare frame the answer changes nothing that any question can read. Every rule leaves the same things present, comparing the same way. It does change how many copies there are, so it matters where copies are counted (Run D). With more pairs, a question sees one thing only: whether a sum is left out (Run E).
 5. **The area results are partly grounded.** Recovery, even crossings and "the least area is an AND" are `.obl`. The amounts (entropy, log₂ 3, the triangle law) are not. They need pooled counts, which `.obl` has no judgment for.
 
-The new `.obl` files hold 960 judgments in 21 files. All hold. A second evaluator (`algorithm-20261223/checks/obl_eval2.py`) agrees on all 960. Turned round, none of the 960 is accepted. Two files use older words (`build`; `word`, `enact`). The rest use the eight words, plus `model`, which the reader still needs.
+The new `.obl` files hold 960 judgments in 21 files. All hold. A second evaluator (`algorithm-20261223/checks/obl_eval2.py`, on branch `claude/obelisk-algorithm-walkthrough`) agrees on all 960. Turned round, none of the 960 is accepted. Two files use older words (`build`; `word`, `enact`). The rest use the eight words, plus `model`, which the reader still needs.
 
 ---
 
@@ -86,6 +86,12 @@ Decision 2 says that a performed trace is a new item. I had written that decisio
 
 **Outcome.** Refute, with a witness.
 
+**Later (Dec 28), step 83.** The framework session ran the next two steps of the algorithm. This run stopped at the collision.
+- *Least added distinction:* a new item is a construction (`[a,b]`, D7). Removing an item is not, so it would be an added assumption (F13, F18). So the bare register adds.
+- *Collision from a larger start:* once three mutually other items are present, rewriting needs an order or merges. Adding needs neither.
+
+So point 2 above is out of date for the bare register: decision 2 is what the algorithm gives there. A formulation may still supply taking away. What this run refuted still stands: decision 3 and "no two things merge" do not force it by themselves.
+
 ---
 
 ## Run C. Which comparisons get made? (steps 79 and 81)
@@ -146,7 +152,7 @@ So every judgment has the same verdict under any two rules, at any two rounds. [
 
 **What does differ:** the number of copies. The chain does count copies, as weights (steps 58, 78 and 80), so there the rule matters and must be stated. A count is not a question in D7's grammar, and copies answer every such question alike (`Copies.lean`). So counting is something a formulation adds. The framework session raised this point; my first wording, "one state", left the condition out.
 
-**Checked against a question that does matter.** The first step can be told. Before it, "x and y disagree here" is true of everything present; after it, it is not. [Lean: `first_step_shows`; `.obl`: 24c] So decision 2, that a step leaves a new thing, is a real choice. This one is not.
+**Checked against a question that does matter.** The first step can be told. Before it, "x and y disagree here" is true of everything present; after it, it is not. [Lean: `first_step_shows`; `.obl`: 24c] So whether a step leaves a new thing (decision 2) is a question that comparisons can see, and step 83 answers it for the bare register. Which later comparisons get made is not such a question.
 
 **Limit.** This is for one pair, which is what the bare frame has (step 60). If more pairs are supplied, a rule that leaves a pair out can leave a meaning out, and then a question can tell (Run E).
 
@@ -220,7 +226,7 @@ The third rule names nothing and favors nothing. So "nobody is singled out" does
 ## Limits
 
 - Run C treats "the law reads a comparison" and "the comparison is performed" as one act. That is decision 1's wording and O6.1's question. A formulation may separate them; then the law is not forced.
-- Run C says that every positive pair fires. It does not say that a firing leaves an item. That is still decision 2 (Run B).
+- Run C says that every positive pair fires. It does not say that a firing leaves an item. That is decision 2 (Run B, and step 83).
 
 - `.obl` decides finite cases. The files cover one pair, two pairs with one item, or two pairs with four things in a row. Every size is Lean.
 - The charged case is a scan, not a proof.

@@ -1,6 +1,6 @@
-# E8b. Step 59's world: the pair u = p1, v = p2, its disclosed trace t = p3, the reader W = p4. 10 words act.
+# E8b. Step 59's frame: the pair u = p1, v = p2, its disclosed trace t = p3, the reader W = p4. 10 charged profiles.
 # The start pair is no longer a level: any one question forces the whole. The charge is still a level.
-model World {
+model Frame {
   port [p1, p2, p3, p4]
   compare = [[0, 1, 1, 0], [1, 0, 1, 0], [1, 1, 0, 1], [0, 0, 1, 0]]
 }
@@ -36,14 +36,14 @@ read r12 = compare(v12, meanings)
 read r13 = compare(v13, meanings)
 read r14 = compare(v14, meanings)
 read r15 = compare(v15, meanings)
-read acts = [0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 1, 1, 0]
+read charged = [0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 1, 1, 0]
 read start = [r1, r2]
-# this is the charge row of checks/obl/11_one_witness.obl
+# this is the charge row of checks/obl/11_one_plane.obl
 read row11 = [0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 1, 1, 0]
-read bad = other(acts, row11)
+read bad = other(charged, row11)
 read zero = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 prove force(zero, 0, bad, 0)
-prove reuse(meanings, acts, [turn(v1), turn(v2), turn(v3), turn(v4), turn(v5), turn(v6), turn(v8), turn(v12), turn(v13), turn(v14)])
+prove reuse(meanings, charged, [turn(v1), turn(v2), turn(v3), turn(v4), turn(v5), turn(v6), turn(v8), turn(v12), turn(v13), turn(v14)])
 refute reuse(meanings, start, [turn(v1), turn(v2), turn(v3), turn(v4), turn(v5), turn(v6), turn(v8), turn(v12), turn(v13), turn(v14)])
 refute reuse(meanings, r1, [turn(v1), turn(v2), turn(v3), turn(v4), turn(v5), turn(v6), turn(v8), turn(v12), turn(v13), turn(v14)])
 prove compile(meanings, r1, [turn(v1), turn(v2), turn(v3), turn(v4), turn(v5), turn(v6), turn(v8), turn(v12), turn(v13), turn(v14)], 16)

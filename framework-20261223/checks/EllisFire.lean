@@ -1,6 +1,6 @@
 import Mathlib
 /-! # Firing on a net. Lean 4.15.0, Mathlib v4.15.0. Agent-written, Dec 27, 2026.
-E = the lines. Each line is a charge plane (F8). A profile gives each line one of neither (0,0), or a charge (1,0), (0,1), (1,1).
+E = the edges. Each edge is a charge plane (F8). A profile gives each edge one of neither (0,0), or a charge (1,0), (0,1), (1,1).
 B = the comparison (F8). q = the charge of step 23: the number of planes on which the profile is not neither, by twos.
 `Made S w`: firing makes w from the start S. The rule is `.obl` word 14, `produce`: two profiles that are other leave their sum. -/
 open Finset
@@ -55,7 +55,7 @@ theorem B_one (w : E → W) (p : E) (z : W) : B w (one p z) = b1 (w p) z := by
   · simp
 variable (S : Set (E → W)) (ones : ∀ p z, z ≠ 0 → one p z ∈ S)
 include ones
-/-- on a line where the profile has a charge, firing with the line's own items gives any other charge -/
+/-- on an edge where the profile has a charge, firing with the edge's own items gives any other charge -/
 theorem change_one (w : E → W) (m : Made S w) (p : E) (z : W) (hw : w p ≠ 0) (hz : z ≠ 0) : Made S (Function.update w p z) := by
   by_cases h : w p = z
   · rw [← h, Function.update_eq_self]; exact m
@@ -87,13 +87,13 @@ theorem same_support (w w' : E → W) (m : Made S w) (h : supp w = supp w') : Ma
         · subst he; simp
         · simp [he]
   simpa using key univ
-/-- F U: firing makes every profile that has a charge exactly on the lines of U -/
+/-- F U: firing makes every profile that has a charge exactly on the edges of U -/
 def F (S : Set (E → W)) (U : Finset E) : Prop := ∀ w, supp w = U → Made S w
 theorem F_of (U : Finset E) (w : E → W) (m : Made S w) (h : supp w = U) : F S U := fun w' h' => same_support S ones w w' m (h.trans h'.symm)
 theorem F_single (p : E) : F S {p} := by
   refine F_of S ones _ (one p (1, 0)) (Made.start (ones p _ (by decide))) ?_
   ext e; by_cases h : e = p <;> simp [supp, one, h]
-/-- fuse two of them that share the lines of T ∩ U and are other on an odd number D of these -/
+/-- fuse two of them that share the edges of T ∩ U and are other on an odd number D of these -/
 theorem combine (A T D U : Finset E) (fa : F S A) (ft : F S T) (hd : ∀ e ∈ D, e ∈ A ∧ e ∈ T) (od : (D.card : ZMod 2) = 1)
     (hu : ∀ e, e ∈ U ↔ ((e ∈ A ∧ e ∉ T) ∨ (e ∈ T ∧ e ∉ A) ∨ e ∈ D)) : F S U := by
   let x : E → W := fun e => if e ∈ A then (0, 1) else 0
@@ -123,7 +123,7 @@ theorem share_two (a b c d : E) (h1 : a ≠ b) (h2 : a ≠ c) (h3 : a ≠ d) (h4
   simp only [mem_insert, mem_singleton]
   rcases eq_or_ne e a with rfl | n1 <;> rcases eq_or_ne e b with rfl | n2 <;> rcases eq_or_ne e c with rfl | n3 <;>
     rcases eq_or_ne e d with rfl | n4 <;> simp_all
-/-- Full A: firing makes every profile with an odd number of charged lines, all inside A -/
+/-- Full A: firing makes every profile with an odd number of charged edges, all inside A -/
 def Full (S : Set (E → W)) (A : Finset E) : Prop := ∀ U ⊆ A, (U.card : ZMod 2) = 1 → F S U
 omit ones in
 theorem triple_odd (a b c : E) (h1 : a ≠ b) (h2 : a ≠ c) (h3 : b ≠ c) : ((({a, b, c} : Finset E).card : ℕ) : ZMod 2) = 1 := by
@@ -192,7 +192,7 @@ theorem two_in (A : Finset E) (full : Full S A) (p t s : E) (hp : p ∈ A) (ht :
     · exact perm _ _ _ _ _ _ (by ext e; simp only [mem_insert, mem_singleton]; tauto) (one' z hz zp)
     · have := share_two S ones s y p z (ns y hy) (ns p hp) (ns z hz) yp zy.symm zp.symm (one' y hy yp) (tri y p z hy hp hz yp zy.symm zp.symm)
       exact perm _ _ _ _ _ _ (by ext e; simp only [mem_insert, mem_singleton]; tauto) this
-/-- **a place with three lines, one of them already in, brings in the other two** -/
+/-- **a place with three edges, one of them already in, brings in the other two** -/
 theorem absorb (A : Finset E) (full : Full S A) (c3 : 3 ≤ A.card) (p r s : E) (pr : p ≠ r) (ps : p ≠ s) (rs : r ≠ s) (hp : p ∈ A)
     (f : F S {p, r, s}) : Full S (insert s (insert r A)) := by
   have perm : ∀ a b c d e' g : E, ({a, b, c} : Finset E) = {d, e', g} → F S {a, b, c} → F S {d, e', g} := fun _ _ _ _ _ _ h k => h ▸ k
@@ -302,7 +302,7 @@ omit ones [DecidableEq E] in
 theorem q_is_support (w : E → W) [DecidableEq E] : q w = ((supp w).card : ZMod 2) := by
   have k : ∀ a : W, q1 a = if a ≠ 0 then 1 else 0 := by decide +kernel
   simp only [q, k, supp, card_filter]; push_cast; rfl
-/-- **4. On a connected net with three lines at each place, firing makes every charged profile, and nothing else.** -/
+/-- **4. On a connected net with three edges at each place, firing makes every charged profile, and nothing else.** -/
 theorem makes_exactly_the_charged (T : Set (Finset E)) (three : ∀ t ∈ T, t.card = 3) (places : ∀ t ∈ T, F S t) (g : Grown T univ)
     (charged : ∀ u ∈ S, q u = 1) (w : E → W) : Made S w ↔ q w = 1 :=
   ⟨made_is_charged S charged w, fun h => (grown_is_full S ones T three places univ g).1 (supp w) (subset_univ _) (by rw [← q_is_support]; exact h) w rfl⟩

@@ -2,6 +2,8 @@
 
 Agent-written, Dec 25, 2026. Each item says what to do, why, and what "done" looks like.
 
+**Last full rerun: Dec 27, on the tree as merged that day (through the sixth Ellis run): `tools/run_all.sh` gave 257 PASS, 0 FAIL, ALL CHECKS PASS; quote check 460 quotes, 91 not found (all Drive quotes, as expected).** Not in that run: the files in `checks/pending/` (rechecked one by one) and the held seventh Ellis run.
+
 1. **Rerun against the real `obelisk-core` when the Mac mini is back (about Jan 1).** Replace `tools/obelisk-core-standin` with `obelisk-v8/rust/crates/obelisk-core`. Then run `tools/run_all.sh`. Done when every `.obl` file passes on the real crate, or each difference is explained.
 2. **Fold in the Mac mini's newer work.** That machine holds material newer than the collection. Read it newest first and update `FRAMEWORK.md`, `CHAIN.md` and `STATUS.tsv` wherever it moves a step. Done when every newer file has been read and either cited or marked as not bearing on the chain.
 3. **Build the rest of the existing Lean corpus and map it to the chain.** Done Dec 25: the v6 core and Analysis layer build in full, and 94 of the 331 cited study proof files compile against them (95 with one added import). Next: get the v7 core from the Mac mini (most remaining study files need it), then rerun `checks/study_sweep/sweep.py`; also sweep the remaining (uncited) study folders. Palomar done Dec 25 (18 of 18 modules). For each, record whether it builds and which chain steps its theorems prove. Done when every Lean package in the collection has a build result and a row in `STATUS.tsv`, or a stated reason it cannot build.

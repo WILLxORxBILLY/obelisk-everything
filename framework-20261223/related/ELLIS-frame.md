@@ -1,162 +1,99 @@
-**Grounded (Dec 27):** `related/ELLIS-grounded.md` restates this report in the register's own words and removes the premises it had brought in; where they differ, that page is right.
+# Full silent sets of two and four planes, read as maps
 
-**Note (Dec 26, framework session):** this report uses the Pusey session's earlier words (witness, asker, held fact, "let go") and the earlier wording of steps 62–76 (even), 78 and 80. Those steps were reworded on Dec 26 in the register's own terms (charge planes, silent sets, turns), with the same proved algebra; see `related/GROUNDING.md`. Whether to reword this report is Billy's call.
+Agent-written, Dec 26, 2026, by the Ellis session (fourth run). Rewritten Dec 27 by the Pusey session, in Obelisk's own words and premises, at Billy's request. The first version is in `not-obelisk/ellis/ELLIS-frame.md`.
 
-**Saved by the framework session, Dec 26. Notes before reading:**
-- The report matches the sha256 the session gave (`a558233f…`).
-- Its Lean files are saved as `checks/EllisFramePlace.lean`, `checks/EllisFrameSign.lean` and `checks/EllisFrameTies.lean`. All three match the session's sha256 and compile one by one with Lean 4.15.0 and Mathlib v4.15.0 (exit 0, no `sorry`, standard axioms only). They share the namespace `Frame`, so they are not imported together.
-- Its four `.obl` files are in `checks/ellis/obl/fourth/`. All match their sha256. `obelisk-lang run` decides all 42 judgments with exit 0, and a planted false judgment in G1 is rejected (exit 2). They use `compare`, so they ran on the stand-in core.
-- "The frame, forced" means: given which facts are held, the frame is forced (up to scales). Which facts are held, the scales, how three pairs join into one place, the law and its constant, and the several-witness start stay supplied, as the report's section 7 says. Whether any of it enters the chain is Billy's decision.
-
-# The frame, forced
-
-Agent-written, Dec 26, 2026. Fourth run on Ellis, by the Obelisk algorithm. No Python. Nothing in the repository was changed.
-
-The last report (`TWO-HALVES.md`) left one big thing supplied: **a frame**. Something had to say that the four joint answers of two witnesses are directions of space and time, and how one place lines up with the next. This run forces it.
-
-**[Lean]** = proved by the kernel. **[.obl]** = decided by `obelisk-lang`. **[Scan]** = every case counted. **[Mine]** = my reading. "Place" = one pair of witnesses.
+**[Lean]** = `checks/EllisFramePlace.lean`, `checks/EllisFrameSign.lean`, `checks/EllisFrameMembers.lean` (Mathlib). **[.obl]** = `checks/ellis/obl/fourth/G1` to `G4`. **[Scan]** = every case counted once. **[Mine]** = a reading. Words are signed and written as real matrices, as in `ELLIS-two-halves.md`, section 3.
 
 ---
 
-## The answer
+## What is shown
 
-**The frame is not a separate thing. It is the held facts, read as a map from the directions here to the directions there.**
-
-1. **Inside a place**, the four directions are the four distinctions of step 1. *Neither* is time. *Is*, *isnot* and *both* are the three directions of space. The frame is forced up to two numbers.
-2. **The sign of time is not a choice.** Acts measure four squares added. Readings measure the light cone.
-3. **Between two places**, four facts can be held, and there are four ways to spend them. Each forces a different frame.
-4. **You cannot hold both.** A place that fully knows its own time is cut off from every other place.
-
-What is left to supply is which facts are held, and some scales. Section 7 has the list.
+1. Two planes with a full silent set have four directions, and these are the four meanings of F5: neither, is, isn't and both.
+2. Charged words give the form t² + x² + y² + z². Uncharged ones give step 27's form, t² − x² − y² − z².
+3. Four planes in two pairs have four kinds of full silent set. Each fixes a different map from one pair to the other.
+4. A pair that has a full silent set inside has no member across. That is step 68.
 
 ---
 
-## 1. Inside a place
+## 1. One pair of planes
 
-Take two witnesses with their translation held (step 66). Call the held state u. Do each meaning of the first witness to it:
+Take two planes with a full silent set (step 66), and let u be the direction that it leaves alone. Apply each meaning of the first plane to u:
 
-| Done to u | Result |
-|---|---|
-| neither | u itself |
-| is, isnot, both | three new directions, all at right angles |
+| Applied | Result | Matched members that change |
+|---|---|---|
+| neither | u | none |
+| is, isn't, both | three new directions, at right angles | two of the three |
 
-These four are the whole space. [Lean: `directions_are_meanings`; .obl: G1] Neither changes nothing that is held. Each of the other three breaks two of the three matched facts.
+These four directions are the whole space. [Lean: `directions_are_meanings`; .obl: G1]
 
-**So the 1 + 3 split of Ellis is the split "neither or something".** That split has its own law under every turn. No single axis does. [.obl: G1] My second report proved that it is the only split of that kind (`three_levels_only`).
+- "Neither or not" is a level under every turn. No single charge is. [.obl: G1] That is `three_levels_only` in `ELLIS-forced.md`.
+- Let the two planes turn together, so that the set stays. Any symmetric form that those turns leave alone has two numbers: one for neither, and one shared by the three charges. [Lean: `two_numbers`] If the turns of one plane alone keep it too, the two numbers are equal. [Lean: `charged_make_them_equal`]
 
-**How much is forced?** Let the two witnesses turn together, so that u stays held. Any frame, and any way to measure lengths, that those turns leave alone has two numbers: one for time, and one shared by the three axes. [Lean: `two_numbers`] The three axes cannot be told apart. Time can.
+## 2. The sign is the charge
 
-*My reading:* time is what goes by when nothing is done here. A step in space is an act.
+Take a number t of neither, and numbers x, y, z of three words that are other to each other.
 
-## 2. The sign of time
+- If the words square to −1, the product of (t + word) with (t − word) is t² + x² + y² + z².
+- If they square to +1, it is t² − x² − y² − z². [Lean: `sign_is_the_square`]
 
-The last report chose the minus sign for time and said so. **The choice was not needed.** Take a number t of "neither" and numbers x, y, z of the three meanings:
+Both live on one pair of planes. The three charges of the first plane square to −1. Keep one charge J of the second plane, and each charge of the first plane with J is uncharged and squares to +1. [Lean: `second_plane_supplies_the_i`, `two_measures`; .obl: G4] So J does the work of step 62's kept item. Which charge is kept is supplied.
 
-- The three meanings **act**. Their squares are −1. They measure t² + x² + y² + z².
-- To **read** them, keep one act of the second witness. Call it J. Each meaning done with J has square +1. These measure t² − x² − y² − z².
+**J and the full silent set do not go together.** J is silent to one matched member and other to the other two. [Lean: `i_or_full_set`; .obl: G4] This is step 68: two planes joined by all three meanings have no kept item.
 
-[Lean: `sign_is_the_square`, `place_supplies_the_i`, `two_measures`; .obl: G4]
+*The cone.* t + n·x is at least 0 for every unit direction n exactly when t ≥ 0 and x² + y² + z² ≤ t². [Lean: `never_negative_is_the_cone`] For a pool of replies against ports, step 78 shows that the count is never below 0. That is done for one pair only.
 
-And the cone is what shares need: every sharp question gets a share of at least zero exactly when t ≥ 0 and x² + y² + z² ≤ t². [Lean: `shares_make_the_cone`]
+## 3. Two pairs of planes
 
-**So the sign of time is the charge of step 23.** What acts has no light cone. What is read has one. This joins step 27 to step 62: J is the i, and the place supplies it. Which act is kept is still a datum.
+Four planes have full silent sets with four independent members (step 66). Read a set as a map F from the directions of one pair to those of the other: "P here is matched with Q there, with sign s" is one equation on F. This reading is a construction.
 
-**But the i costs the time.** J leaves one matched fact alone and undoes the other two. [Lean: `i_or_time`; .obl: G4] A place can hold its whole translation, or keep an i, but not both. Step 68 already says this in other words: a couple that shares everything has no kept item.
+There are 270 full silent sets, signs apart. [Scan] They come in four kinds:
 
-## 3. Between two places
-
-Two places are four witnesses, and four witnesses can hold four facts. Read a held record as a map F: "word P here and word Q there have joint value s" is one equation on F. Then solve.
-
-There are 270 full sets of four facts. [Scan] They come in exactly four kinds:
-
-| How the facts are spent | Sets | The frame F that is forced | Directions carried |
+| Where the members are | Sets | The map that is fixed | Directions carried |
 |---|---|---|---|
-| Each witness tied to its partner there | 36 | the whole frame, up to one number | 4 |
-| Tied crosswise, first to second | 36 | the whole frame, as a **mirror image** | 4 |
-| Each place tied inside | 36 | time goes to time, and nothing else | 1 |
-| All four share one meaning | 162 | time and one axis | 2 |
+| Each plane joined to one plane of the other pair, first to first | 36 | the whole map, up to one number | 4 |
+| The same, first to second | 36 | the whole map, as a mirror image | 4 |
+| Each pair joined inside | 36 | u goes to u, and nothing else | 1 |
+| All four planes use one meaning | 162 | u and one more direction | 2 |
 
-[Lean: `ties_across`, `ties_crossed`, `crossed_is_a_mirror`, `ties_inside`, `one_shared_meaning`]
+[Lean: `members_across`, `members_crossed`, `crossed_is_a_mirror`, `members_inside`, `one_shared_meaning`]
 
-**The frame is what the two places share.** Nothing shared carries one direction. Everything shared carries four.
+- For any matchings across, if one map fits, every other is a multiple of it. [Lean: `frame_is_unique`] One always fits, because the 24 matchings are made of quarter turns. [Lean: `turns_make_twenty_four`, `a_turn_is_a_frame`]
+- With both pairs matched inside, a match across at one plane gives the match across at the other: three members multiply to a fourth. [Lean: `three_make_the_fourth`; .obl: G2]
 
-- *It is unique.* For any translations across, if one frame fits, every other is a multiple of it. [Lean: `frame_is_unique`] One always fits: all 24 translations are made of quarter turns, and each quarter turn gives a frame. [Lean: `turns_make_twenty_four`, `a_turn_is_a_frame`]
-- *It carries time to time.* If both places hold their own translation and a question is asked across, the rest of the tie is forced, word by word. [Lean: `asking_across`; .obl: G2] A frame that fits both ties takes u here to u there. [Lean: `frame_carries_time`]
+## 4. Inside or across
 
-## 4. What collides
+A member inside a pair and a member across it at the same plane are silent only when they use the same meaning there (step 68). [.obl: G2] So a pair that is joined inside by all three meanings has no member across. As maps, the two together leave nothing. [Lean: `inside_or_across`]
 
-**Your own time and the frame to a neighbour cannot both be held.** A fact inside a place and a fact across it go together only when they use the same meaning at the witness they share. [.obl: G2; this is the sharing law of step 68] Demand the whole of both, and no map is left. [Lean: `tie_or_frame`]
+## 5. Which direction can be pointed to?
 
-So:
-- A place that holds all of its time has no tie to anywhere else.
-- A place with a whole frame to its neighbour does not know which way its own time points.
+By step 77, a thing is fixed by a set if the turns that keep the set also keep it.
 
-*My reading:* this has the shape of quantum gravity. There, the frame at a point and the rule for carrying it to the next point are partners like position and momentum, and cannot both be sharp (Ashtekar, 1986). Here it follows from "is" and "isnot" being other. It is the same shape, not the same theorem.
+- With no member inside a pair, no direction is fixed. [Lean: `no_direction_without_a_member`]
+- With a full silent set inside, exactly one is: u. [Lean: `only_neither_is_pointed`]
+- One member fixes two directions together. [Lean: `one_member_names_two`]
 
-## 5. Which way is the neighbour?
+**When all four planes use one meaning,** three of the four members are on two planes each, and the fourth is on all four. The shared meaning is silent to the first three, so it is a kept item (step 68). It is other to the fourth. Without the fourth, the map is open by one turn, and the shared meaning makes that turn. [Lean: `three_members_leave_a_turn`; .obl: G3]
 
-Step 77's test: a thing is forced if the turns that keep the record also keep it.
+## 6. What is supplied
 
-- **With no tie inside, no direction can be pointed to,** not even up to a number. So a whole frame between two places does not say which way the neighbour lies. [Lean: `no_direction_without_a_tie`]
-- **With the place's own tie, exactly one direction can be: time.** [Lean: `only_time_is_pointed`]
-- **One held fact names a plane:** time and one axis. [Lean: `one_fact_names_a_plane`]
+1. Four planes in the start, and which of them are called a pair.
+2. Which silent set is taken, the signs of its members, and which charge is kept.
+3. The numbers that scale the maps.
 
-**The least record that gives both a frame and an axis is the shared meaning.** All four witnesses use one meaning, and that meaning is the axis. The price is the other two axes.
+## 7. Next to physics (a comparison only)
 
-It has one more turn. Three of the four facts are ties. Hold only those, and the shared meaning is a kept item, an i. The frame is then open by exactly one turn, in the plane of time and the axis, and the i makes that turn. Hold the fourth fact as well, and the frame closes but the i is lost. [Lean: `ties_alone_leave_a_turn`, `one_shared_meaning`; .obl: G3]
+- That a shared state can be read as a map is standard (Jamiołkowski 1972, Choi 1975).
+- That a full match shuts out all others is called monogamy of entanglement (Coffman, Kundu and Wootters 2000).
+- Joining pieces of space by shared states is known in loop quantum gravity (Baytaş, Bianchi and Yokomizo 2018; Van Raamsdonk 2010).
+- The first version called u "time", the three charges "space" and the map "the frame". The algebra has one direction that differs from three alike. The rest is a name.
 
-*I first wrote in G3 that the shared meaning leaves all four facts alone. `obelisk-lang` refuted it. The correction is the paragraph above.*
-
-*My reading:* a group of places that share one meaning lie on one line, because step 68 lets a witness use only one meaning for all its ties. So one pair of witnesses gives one axis. **Three axes at one place need at least three pairs.**
-
-## 6. What this corrects
-
-In `TWO-HALVES.md`:
-- **Section 8, item 1** ("Nothing here forces it"). The held facts force it, as above.
-- **Section 4** ("The sign choice is mine"). It is not a choice. It is acting or reading.
-- **Section 8, item 5** (a sign and an i). They are one item: which act is kept.
-- **Section 3** says that the i is not among the real words. That is true for an i silent to both witnesses. For one witness, the partner supplies it.
-
-## 7. What is still supplied
-
-1. **Which facts are held,** including which act is kept. That is the record of what happened.
-2. **Scales.** One number for each frame between places, and the two numbers inside a place. If acts must keep lengths, the two become equal. [Lean: `acts_make_them_equal`]
-3. **How three pairs join into one place.** Section 5 needs three axes, and this run joins none.
-4. **The law:** that curvature follows matter, and its number κ.
-5. **A start with several witnesses** (steps 56 and 60).
-6. **The name.** The algebra has one direction that differs from three alike. That it is the time on a clock is a reading.
-
-Also open: ties carry quarter turns only, so the frames here come in steps. A frame that changes speed smoothly (a boost) is not made by any tie. v6 has such transports (`PortTransport`), and they are not joined to this.
-
-**The next reduction is item 3.** Three pairs, three axes, one time. The question to force: when three pairs make one place, do they have to share a time?
-
-## 8. What is known
-
-- That a shared state is a map is standard (Jamiołkowski 1972, Choi 1975).
-- That a full tie shuts out all others is the "monogamy" of entanglement (Coffman, Kundu, Wootters 2000).
-- **That entanglement glues neighbouring pieces of space is known in loop quantum gravity:** Baytaş, Bianchi and Yokomizo, "Gluing polyhedra with entanglement in loop quantum gravity" (2018). Van Raamsdonk (2010) argues the same on a larger scale.
-- I found nothing on the four distinctions as the four directions, or on the sign of time as acting against reading. My search was short, so that is weak evidence. The proofs are short too.
-
-## 9. How it was checked
-
-- Lean 4.15.0 with Mathlib v4.15.0. Three files, 44 theorems, no gaps. The 23 main results were printed with their axioms: only the standard ones.
-- Four `.obl` files, 42 judgments, all satisfied. Two false judgments were planted, and both were rejected. G1 to G4 use `compare`, so they ran on the stand-in core.
-- The 270 sets were counted once, with a short shell count. 270 is also the known number for this case.
-- Not rechecked: chain steps 23, 27, 56, 60, 62, 66, 68 and 77, taken on `CHAIN.md`'s word.
-
-| File | Holds |
-|---|---|
-| `FramePlace.lean` | Sections 1 and 5 |
-| `FrameSign.lean` | Section 2 |
-| `FrameTies.lean` | Sections 3, 4 and 5 |
-| `G1` to `G4` `.obl` | Sections 1 to 5 |
+**Checked again on Dec 27, after the rewording:** G1 to G4 pass, 42 judgments. They use `compare`, so they ran on the stand-in core. The three Mathlib files compile. The 270 sets and their four kinds were counted again here, with separate code: 36, 36, 36 and 162.
 
 ## Sources
 
-Records checked on OpenAlex. I read the abstract of the second and none of the others here.
+Records checked by the Ellis session on OpenAlex; not read, except one abstract.
 
-- A. Ashtekar, "New variables for classical and quantum gravity", *Phys. Rev. Lett.* 57, 2244 (1986).
-- B. Baytaş, E. Bianchi, N. Yokomizo, "Gluing polyhedra with entanglement in loop quantum gravity", *Phys. Rev. D* 98, 026001 (2018), arXiv:1805.05856.
+- B. Baytaş, E. Bianchi, N. Yokomizo, *Phys. Rev. D* 98, 026001 (2018), arXiv:1805.05856.
 - M. Van Raamsdonk, "Building up spacetime with quantum entanglement", *Gen. Relativ. Gravit.* (2010).
 - V. Coffman, J. Kundu, W. K. Wootters, "Distributed entanglement", *Phys. Rev. A* 61, 052306 (2000).
 - A. Jamiołkowski, *Rep. Math. Phys.* (1972); M.-D. Choi, *Linear Algebra Appl.* (1975).

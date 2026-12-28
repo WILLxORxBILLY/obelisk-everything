@@ -1,6 +1,6 @@
 import Mathlib
-/-! # Only two witnesses give two halves. Lean 4.15.0, Mathlib v4.15.0. Agent-written, Dec 26, 2026.
-V = meanings (GF(2)), B = comparison, q = charge (step 23): q x = 1 means "acts". n witnesses, nothing disclosed: dim V = 2n. -/
+/-! # Only two charge planes give two halves. Lean 4.15.0, Mathlib v4.15.0. Agent-written, Dec 26, 2026; explanations rewritten Dec 27.
+V = meanings (GF(2)), B = comparison, q = charge (step 23). n charge planes (F8), nothing disclosed: dim V = 2n. -/
 namespace Halves
 variable {V : Type*} [AddCommGroup V] [Module (ZMod 2) V] [FiniteDimensional (ZMod 2) V]
 theorem bit (a : ZMod 2) (h : a ≠ 0) : a = 1 := by revert a; decide
@@ -20,8 +20,8 @@ theorem common_other (B : LinearMap.BilinForm (ZMod 2) V) (hn : B.Nondegenerate)
   · exact ⟨b, h2, hb⟩
   exact ⟨a + b, by rw [map_add, ha, bit' _ h2, add_zero], by rw [map_add, hb, bit' _ h1, zero_add]⟩
 
-/-- **1. Past four dimensions (three witnesses or more) any two acts are joined by one act that is other to both.** -/
-theorem one_act_between (B : LinearMap.BilinForm (ZMod 2) V) (hn : B.Nondegenerate) (ha : B.IsAlt)
+/-- **1. Past four dimensions (three charge planes or more) any two charged profiles are joined by one charged profile that is other to both.** -/
+theorem one_charged_between (B : LinearMap.BilinForm (ZMod 2) V) (hn : B.Nondegenerate) (ha : B.IsAlt)
     (q : V → ZMod 2) (hq : ∀ x y, q (x + y) = q x + q y + B x y) (hd : 4 < Module.finrank (ZMod 2) V)
     (x y : V) (hx : q x = 1) (hy : q y = 1) : ∃ z, q z = 1 ∧ B x z = 1 ∧ B y z = 1 := by
   have q0 : q 0 = 0 := by have := hq 0 0; simpa using this
@@ -61,26 +61,26 @@ theorem one_act_between (B : LinearMap.BilinForm (ZMod 2) V) (hn : B.Nondegenera
   have h4 : Module.finrank (ZMod 2) W = Module.finrank (ZMod 2) (LinearMap.ker f) := rfl
   omega
 
-/-- **2. No halves.** With three witnesses or more, a part of the acts that no outside act conflicts with is all of them. -/
+/-- **2. No halves.** With three planes or more, a part of the charged profiles to which no charged profile outside it is other is all of them. -/
 theorem no_halves (B : LinearMap.BilinForm (ZMod 2) V) (hn : B.Nondegenerate) (ha : B.IsAlt)
     (q : V → ZMod 2) (hq : ∀ x y, q (x + y) = q x + q y + B x y) (hd : 4 < Module.finrank (ZMod 2) V)
     (S : Set V) (hS : ∀ x ∈ S, q x = 1) (ne : S.Nonempty) (cl : ∀ x ∈ S, ∀ y, q y = 1 → B x y = 1 → y ∈ S) :
     ∀ y, q y = 1 → y ∈ S := by
   intro y hy
   obtain ⟨x, hx⟩ := ne
-  obtain ⟨z, h1, h2, h3⟩ := one_act_between B hn ha q hq hd x y (hS x hx) hy
+  obtain ⟨z, h1, h2, h3⟩ := one_charged_between B hn ha q hq hd x y (hS x hx) hy
   have sym : B z y = 1 := by
     have := ha.neg_eq z y
     have k : ∀ a b : ZMod 2, -a = b → b = 1 → a = 1 := by decide
     exact k _ _ this h3
   exact cl z (cl x hx z h1 h2) y hy sym
 
-/-- every something is answered by some act (any size) -/
-theorem some_act_answers (B : LinearMap.BilinForm (ZMod 2) V) (hn : B.Nondegenerate) (ha : B.IsAlt)
+/-- every profile that is not neither has a charged profile other to it (any size) -/
+theorem some_charged_is_other (B : LinearMap.BilinForm (ZMod 2) V) (hn : B.Nondegenerate) (ha : B.IsAlt)
     (q : V → ZMod 2) (hq : ∀ x y, q (x + y) = q x + q y + B x y) (hd : 4 < Module.finrank (ZMod 2) V)
     (u : V) (hu : u ≠ 0) : ∃ a, q a = 1 ∧ B u a = 1 := by
   by_cases h : q u = 1
-  · obtain ⟨z, h1, h2, _⟩ := one_act_between B hn ha q hq hd u u h h
+  · obtain ⟨z, h1, h2, _⟩ := one_charged_between B hn ha q hq hd u u h h
     exact ⟨z, h1, h2⟩
   · obtain ⟨z, hz, _⟩ := common_other B hn u u hu hu
     by_cases h' : q z = 1
@@ -93,8 +93,8 @@ theorem some_act_answers (B : LinearMap.BilinForm (ZMod 2) V) (hn : B.Nondegener
         rw [hq, bit' _ h, bit' _ h', sym]; decide
       · rw [map_add, hz, ha u, add_zero]
 
-/-- **3. No level made of questions.** With three witnesses or more, questions that keep a law under all the acts are none or all.
-So no witness, and no group of witnesses, is a level by itself. (Left open in the last report for more than three.) -/
+/-- **3.** With three planes or more, a set of questions, closed under fusion, that keeps a law under all charged turns is none or all. So no
+plane, and no group of planes, is a level by itself. -/
 theorem no_level_between (B : LinearMap.BilinForm (ZMod 2) V) (hn : B.Nondegenerate) (ha : B.IsAlt)
     (q : V → ZMod 2) (hq : ∀ x y, q (x + y) = q x + q y + B x y) (hd : 4 < Module.finrank (ZMod 2) V)
     (U : Submodule (ZMod 2) V) (law : ∀ u ∈ U, ∀ a, q a = 1 → u + B u a • a ∈ U) : U = ⊥ ∨ U = ⊤ := by
@@ -107,7 +107,7 @@ theorem no_level_between (B : LinearMap.BilinForm (ZMod 2) V) (hn : B.Nondegener
     rw [h2, one_smul] at this
     simpa using U.sub_mem this hu
   obtain ⟨u, hu, nu⟩ := U.ne_bot_iff.1 h0
-  obtain ⟨a, a1, a2⟩ := some_act_answers B hn ha q hq hd u nu
+  obtain ⟨a, a1, a2⟩ := some_charged_is_other B hn ha q hq hd u nu
   have all : ∀ y, q y = 1 → y ∈ U := by
     have := no_halves B hn ha q hq hd {v | v ∈ U ∧ q v = 1} (fun x h => h.2) ⟨a, step u hu a a1 a2, a1⟩
       (fun x h y hy hB => ⟨step x h.1 y hy hB, hy⟩)
@@ -116,7 +116,7 @@ theorem no_level_between (B : LinearMap.BilinForm (ZMod 2) V) (hn : B.Nondegener
     rw [Submodule.eq_bot_iff]
     intro w hw
     by_contra nw
-    obtain ⟨a, a1, a2⟩ := some_act_answers B hn ha q hq hd w nw
+    obtain ⟨a, a1, a2⟩ := some_charged_is_other B hn ha q hq hd w nw
     have h1 : B a w = 0 := hw a (all a a1)
     have := ha.neg_eq a w
     rw [h1, neg_zero, a2] at this
@@ -125,31 +125,31 @@ theorem no_level_between (B : LinearMap.BilinForm (ZMod 2) V) (hn : B.Nondegener
   rw [hperp, finrank_bot] at e
   exact Submodule.eq_top_of_finrank_eq (le_antisymm (Submodule.finrank_le U) (by omega))
 
-/-! ## 4. One and two witnesses, by going through every case -/
+/-! ## 4. One and two charge planes, by going through every case -/
 abbrev W1 := Bool × Bool
 def B1 (x y : W1) : Bool := xor (x.1 && y.2) (x.2 && y.1)
 def q1 (x : W1) : Bool := x.1 || x.2
 abbrev W2 := W1 × W1
 def B2 (x y : W2) : Bool := xor (B1 x.1 y.1) (B1 x.2 y.2)
 def q2 (x : W2) : Bool := xor (q1 x.1) (q1 x.2)
-/-- one witness: its three acts are all other to each other, so there is one part -/
-theorem one_witness_one_part : ∀ x y : W1, q1 x = true → q1 y = true → x ≠ y → B1 x y = true := by decide
-/-- **two witnesses: six acts in two halves of three.** Inside a half all are other; across the halves all are silent. -/
-theorem two_witnesses_two_halves :
+/-- one plane: its three charges are all other to each other, so there is one part -/
+theorem one_plane_one_part : ∀ x y : W1, q1 x = true → q1 y = true → x ≠ y → B1 x y = true := by decide
+/-- **two planes: six charged profiles in two halves of three.** Inside a half all are other; across the halves all are silent. -/
+theorem two_planes_two_halves :
     (Finset.univ.filter fun x : W2 => q2 x = true).card = 6 ∧
     (Finset.univ.filter fun x : W2 => q2 x = true ∧ q1 x.1 = true).card = 3 ∧
     (∀ x y : W2, q2 x = true → q2 y = true → q1 x.1 = true → q1 y.1 = false → B2 x y = false) ∧
     (∀ x y : W2, q2 x = true → q2 y = true → q1 x.1 = q1 y.1 → x ≠ y → B2 x y = true) :=
   ⟨by decide, by decide, by decide, by decide⟩
-/-- fuse two acts: across the halves the result reads; inside a half it acts, or it is nothing -/
-theorem across_reads_inside_acts : ∀ x y : W2, q2 x = true → q2 y = true →
+/-- fuse two charged profiles: across the halves the result is uncharged; inside a half it is charged, or neither -/
+theorem across_uncharged_inside_charged : ∀ x y : W2, q2 x = true → q2 y = true →
     let z : W2 := ((xor x.1.1 y.1.1, xor x.1.2 y.1.2), (xor x.2.1 y.2.1, xor x.2.2 y.2.2))
     (q1 x.1 ≠ q1 y.1 → q2 z = false ∧ z ≠ ((false, false), (false, false))) ∧
     (q1 x.1 = q1 y.1 → x ≠ y → q2 z = true) := by decide
-/-- **every readable word is one act of each half, fused, in one way** -/
-theorem nine_reads_are_pairs : (Finset.univ.filter fun x : W2 => q2 x = false ∧ x ≠ ((false, false), (false, false))).card = 9 ∧
+/-- **every uncharged profile that is not neither is one charge of each plane, fused, in one way** (step 66) -/
+theorem nine_uncharged_are_pairs : (Finset.univ.filter fun x : W2 => q2 x = false ∧ x ≠ ((false, false), (false, false))).card = 9 ∧
     ∀ z : W2, q2 z = false → z ≠ ((false, false), (false, false)) → q1 z.1 = true ∧ q1 z.2 = true := ⟨by decide, by decide⟩
 end Halves
 #print axioms Halves.no_level_between
 #print axioms Halves.no_halves
-#print axioms Halves.two_witnesses_two_halves
+#print axioms Halves.two_planes_two_halves

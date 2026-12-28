@@ -1,5 +1,5 @@
-# H2. A small net: four places, each joined to the other three by a line. J = the step along a line, X = "time or axis?" of that line.
-# Places can be known together, loops leave them alone. A loop of four lines reads. A loop of three acts, so it can never be held.
+# H2. A small net: four corners, each joined to the other three by an edge. J and X are the profiles of an edge (H1).
+# The joint members of the corners are silent to each other and to the loops. A loop of four edges is uncharged. A loop of three is charged, so it is no member.
 model Net {
   port [J01, X01, J02, X02, J03, X03, J12, X12, J13, X13, J23, X23]
   compare = [[0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]]
@@ -33,7 +33,7 @@ read c_t0 = compare(t0, facts)
 prove force(none, 0, c_t0, 0)
 read c_t3 = compare(t3, facts)
 prove force(none, 0, c_t3, 0)
-# the four places together are nothing, so the odd ones come in twos. Two squares give the third. Two triangles give a square.
+# the four joint members add up to neither, so the odd ones come in twos. Two squares give the third. Two triangles give a square.
 all = other(other(p0, p1), other(p2, p3))
 sq = other(other(s1, s2), s3)
 tt = other(other(t0, t3), other(other(J01, J02), other(J13, J23)))
@@ -45,13 +45,13 @@ read rt = tt
 prove force(zero, 0, ra, 0)
 prove force(zero, 0, rs, 0)
 prove force(zero, 0, rt, 0)
-# one step along one line undoes the places at its two ends, and no other
+# J on one edge is other to the joint members at its two ends, and to no other
 case places = [p0, p1, p2, p3]
 read step = compare(J01, places)
 read ends = [1, 1, 0, 0]
 prove force(ends, 1, step, 1)
 prove force(ends, 0, step, 0)
-# charge: J counts 1, X counts 0, and silent words add. Three steps act, four read. (count of steps, as bits on each word)
+# charge: J counts 1, X counts 0, and silent profiles add. Three J are charged, four are not. (count of J, as bits)
 case loops = [s1, s2, s3, t0, t3]
 read n01 = compare(X01, loops)
 read n02 = compare(X02, loops)

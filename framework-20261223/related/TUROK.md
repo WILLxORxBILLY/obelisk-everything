@@ -1,6 +1,8 @@
 # Neil Turok's physics and Obelisk: where they touch
 
 
+**Merged Dec 27 (commit 4bc8df8c, with Billy's yes):** `checks/turok/obl/Signs_1_Stages.obl`, matching the session's sha256; it passes `obelisk-lang run`. Its columns are a marked INPUT from exact counts (checked against direct counting four ways; the first differing table recounted by a separate program).
+
 **Merged Dec 27 (commit 146c800f, with Billy's yes):** `checks/turok/obl/Stages_1_Finite.obl`, matching the session's sha256; it passes `obelisk-lang run`. Its columns are a marked INPUT from exact counts in Python; one vector is fixed per symmetry class, and each class is checked on six random members, not proved.
 
 **Merged Dec 26 (commit 2ef0cf8f, with Billy's yes):** `checks/turok/SizeInput.lean` and `obl/Size_1_Places.obl`, both matching the session's sha256; the Lean file builds with `build.sh` and the `.obl` file passes `obelisk-lang run`. The session's limits: that four places are needed (two and three are not enough) beyond the odd example is computed in Python, not proved; the `.obl` columns are a marked INPUT.

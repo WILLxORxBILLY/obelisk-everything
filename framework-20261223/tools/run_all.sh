@@ -14,7 +14,7 @@ report() { if [ "$2" = 0 ]; then echo "PASS  $1"; else echo "FAIL  $1 ($3)"; fai
 
 # 1. Lean 4.15.0 core files (finite checks and core proofs)
 for f in Chain Cone Gamma Wiring Cycle Geometry Reduce Dynamics Physics LangId CommGauge GenProbTime \
-         Firing Candidates Fpolicy Core Extension DynamicsKernel GenProbTimeKernel ReduceKernel WiringCert CostCert SensorCert SignSquare Lincoln Five StartFixesPairs ConstantAfterStep StartFixesWeights Pairs Ledger Threes Sums Particle WitnessIsRecord Copies Net BareCore SmallCodes Cuts CellsCount MenuWords PoolCode Joint Keeper69 Drift73 Moves FourCells Levels Growth Together LawReads LawFork EllisForced TraceReading BothLaws LookIsFire Break81 NoQueryTells WhatIsLeftOut EllisJoin EllisCube EllisOwnI EllisCubeLaw SignBit TwiceTurn OrderIsTheSign WhatFiringMakes Disclosures UnchangedReading SeveralPlanes TwoPlaneProfiles LeftOverPlane OneTurnOneMember BringingOneIn NoRulePicksIt EveryChargedIsMade FullSilentSets SameFrame AnyPattern Ports; do
+         Firing Candidates Fpolicy Core Extension DynamicsKernel GenProbTimeKernel ReduceKernel WiringCert CostCert SensorCert SignSquare Lincoln Five StartFixesPairs ConstantAfterStep StartFixesWeights Pairs Ledger Threes Sums Particle WitnessIsRecord Copies Net BareCore SmallCodes Cuts CellsCount MenuWords PoolCode Joint Keeper69 Drift73 Moves FourCells Levels Growth Together LawReads LawFork EllisForced TraceReading BothLaws LookIsFire Break81 NoQueryTells WhatIsLeftOut EllisJoin EllisCube EllisOwnI EllisCubeLaw FiringAdds KeepOrReplace SignBit TwiceTurn OrderIsTheSign WhatFiringMakes Disclosures UnchangedReading SeveralPlanes TwoPlaneProfiles LeftOverPlane OneTurnOneMember BringingOneIn NoRulePicksIt EveryChargedIsMade FullSilentSets SameFrame AnyPattern Ports; do
   out=$(cd "$FW/checks" && timeout 1200 lean "$f.lean" 2>&1); rc=$?
   echo "$out" | grep -q "error" && rc=1
   report "checks/$f.lean" $rc "see output"
@@ -44,7 +44,7 @@ if [ -d "$WORK/../v6root" ] || [ -n "${V6ROOT:-}" ]; then bash "$FW/checks/turok
 if [ -x "$WORK/lean-4.36.0-linux/bin/lean" ]; then bash "$FW/checks/firing/build.sh" "$WORK"; rc=$?; report "checks/firing (8 files)" $rc "see build.sh"; fi
 
 # 2. Mathlib files (all-size proofs); each must show only standard axioms
-for f in AllSizes AllSizes2 Classify Symplectic GaugeCount Selection FinsterBridge Wedge CellsForced Pool Glue RealForced MovesGen Crossing Invariants EllisFlow EllisHalves EllisGravity EllisObservers LawCounts EllisFramePlace EllisFrameSign EllisFrameTies EllisNet EllisPlaceWays EllisPlaceTime TablesNotPools EllisFire EllisLaw; do
+for f in AllSizes AllSizes2 Classify Symplectic GaugeCount Selection FinsterBridge Wedge CellsForced Pool Glue RealForced MovesGen Crossing Invariants EllisFlow EllisHalves EllisGravity LawCounts EllisFramePlace EllisFrameSign EllisFrameMembers EllisNet EllisPlaceWays EllisPlaceTime TablesNotPools EllisFire EllisLaw; do
   cp "$FW/checks/$f.lean" "$ML/" && out=$(cd "$ML" && timeout 1800 lake env lean "$f.lean" 2>&1); rc=$?
   echo "$out" | grep -q "error\|sorryAx" && rc=1
   report "checks/$f.lean" $rc "error or sorry"
@@ -80,7 +80,7 @@ done
 
 # 5. every quote from a local source must match word for word (Drive quotes have no local copy)
 (cd "$REPO" && python3 -I "$HERE/quote_check.py" "$WORK/extras" | head -1)
-echo "      (expected: every miss is a Drive quote; 91 misses as of Dec 25)"
+echo "      (expected: 93 misses as of Dec 28: 91 Drive quotes, one message of Billy's and one withdrawn phrase, both in step 83)"
 
 [ $fail = 0 ] && echo "ALL CHECKS PASS" || echo "SOME CHECKS FAILED"
 exit $fail

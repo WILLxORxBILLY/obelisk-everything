@@ -1,14 +1,15 @@
 import Mathlib
-/-! # The flow of matter in Obelisk's words. Lean 4.15.0, Mathlib v4.15.0. Agent-written, Dec 26, 2026.
-Ellis's 1+3 split of the gradient of a flow: expansion t, shear (x, zz), rotation w. In the plane the gradient is a real
-2 by 2 matrix, and the split is the split into the real words I, X, Z and J = XZ (step 8). -/
+/-! # The four real words of one plane, read as the gradient of a flow. Lean 4.15.0, Mathlib v4.15.0. Agent-written, Dec 26, 2026; explanations
+rewritten Dec 27. This is a comparison with physics: that the words are a flow, and that there is time, is supplied. Ellis's 1+3 split of a
+flow: expansion t, shear (x, zz), rotation w. In the plane the gradient is a real 2 by 2 matrix, and the split is the split into the real
+words I, X, Z and J = XZ (step 8). -/
 open Matrix
 namespace Flow
 abbrev M2 := Matrix (Fin 2) (Fin 2) ℝ
 def X : M2 := !![0, 1; 1, 0]
 def Z : M2 := !![1, 0; 0, -1]
 def J : M2 := !![0, -1; 1, 0]
-/-- the words: X and Z read (square +1), J acts (square -1), and all three are other to each other -/
+/-- the words: X and Z square to +1, J squares to -1, and all three are other to each other -/
 theorem words : X * X = 1 ∧ Z * Z = 1 ∧ J * J = -1 ∧ X * Z = J ∧ Z * X = -J ∧ X * J = -(J * X) ∧ Z * J = -(J * Z) := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> ext i j <;> fin_cases i <;> fin_cases j <;> simp [X, Z, J, Matrix.mul_apply, Fin.sum_univ_two]
 /-- the gradient of a flow with expansion t, shear (x, zz) and rotation w -/
@@ -36,7 +37,7 @@ theorem cone (t x zz w : ℝ) : 4 * (flow t x zz w).det = t ^ 2 + w ^ 2 - x ^ 2 
 theorem piles (t x zz w s : ℝ) :
     (1 + s • flow t x zz w).det = (1 + s * t / 2) ^ 2 - s ^ 2 * ((x ^ 2 + zz ^ 2 - w ^ 2) / 4) := by
   rw [flow_entries, Matrix.det_fin_two]; simp [Matrix.add_apply, Matrix.smul_apply]; ring
-/-- **4a. If reading beats acting (the language's `sq > 0`: two real ends) the paths meet, before or after now.** -/
+/-- **4a. If the words with square +1 outweigh J (the language's `sq > 0`: two real ends) the paths meet, before or after now.** -/
 theorem two_ends_pile_up (t x zz w : ℝ) (h : 0 < x ^ 2 + zz ^ 2 - w ^ 2) : ∃ s : ℝ, (1 + s • flow t x zz w).det = 0 := by
   set r := Real.sqrt ((x ^ 2 + zz ^ 2 - w ^ 2) / 4) with hr
   have rpos : 0 < r := Real.sqrt_pos.2 (by linarith)
@@ -57,7 +58,7 @@ theorem line_breaks_both_ways (x zz w : ℝ) (h : 0 < x ^ 2 + zz ^ 2 - w ^ 2) :
   have rpos : 0 < r := Real.sqrt_pos.2 (by linarith)
   have rr : r ^ 2 = (x ^ 2 + zz ^ 2 - w ^ 2) / 4 := Real.sq_sqrt (by linarith)
   refine ⟨1 / r, by positivity, ?_, ?_⟩ <;> rw [piles, ← rr] <;> field_simp
-/-- **4c. If acting beats reading (no real ends) the paths never meet, before or after.** -/
+/-- **4c. If J outweighs them (no real ends) the paths never meet, before or after.** -/
 theorem rotation_never_piles_up (t x zz w : ℝ) (h : x ^ 2 + zz ^ 2 - w ^ 2 < 0) (s : ℝ) : 0 < (1 + s • flow t x zz w).det := by
   rw [piles]
   by_cases hs : s = 0
@@ -65,7 +66,7 @@ theorem rotation_never_piles_up (t x zz w : ℝ) (h : x ^ 2 + zz ^ 2 - w ^ 2 < 0
   · have : 0 < s ^ 2 := by positivity
     nlinarith [sq_nonneg (1 + s * t / 2), mul_pos this (show (0:ℝ) < -((x ^ 2 + zz ^ 2 - w ^ 2) / 4) by linarith)]
 
-/-! ## 5. Any number of dimensions: what a mirror keeps focuses, what a mirror flips resists. -/
+/-! ## 5. Any number of dimensions: the part that the transpose keeps focuses, the part that it flips resists. -/
 variable {n : Type} [Fintype n]
 theorem kept_part_focuses (S : Matrix n n ℝ) (h : Sᵀ = S) : 0 ≤ (S * S).trace := by
   have : (S * S).trace = ∑ i, ∑ j, S i j ^ 2 := by
@@ -104,7 +105,7 @@ theorem back_reaction_two (Q : QuadraticForm ℝ E) (x y : E) :
     have : Q (x + -y) = Q x + Q (-y) + QuadraticMap.polar Q x (-y) := by simp [QuadraticMap.polar]
     rw [this, QuadraticMap.map_neg, QuadraticMap.polar_neg_right]; ring
   rw [QuadraticMap.map_smul, h1, h2]; simp; ring
-/-- **6c. On the plane flow the back-reaction of 4·det is step 9's cone on the difference of the patches.** -/
+/-- **6c. On the plane flow the law on the difference is step 9's cone.** -/
 theorem back_reaction_is_the_cone (t x zz t' x' zz' : ℝ) :
     ((flow t x zz 0).det + (flow t' x' zz' 0).det) / 2 - (flow ((t + t') / 2) ((x + x') / 2) ((zz + zz') / 2) 0).det
       = ((t - t') ^ 2 - (x - x') ^ 2 - (zz - zz') ^ 2) / 16 := by
@@ -133,8 +134,8 @@ theorem back_reaction_all {ι : Type} [Fintype ι] (Q : QuadraticForm ℝ E) (x 
     rw [← Finset.mul_sum]; ring
   rw [e, ← d, s]; ring
 
-/-! ## 7. Who lasts for ever? -/
-/-- **7a. A free plane flow never piles up, before or after, exactly when acting beats reading, or ties it with no expansion.** -/
+/-! ## 7. Which flows never pile up? -/
+/-- **7a. A free plane flow never piles up, before or after, exactly when J outweighs X and Z, or ties them with no expansion.** -/
 theorem lasts_iff (t x zz w : ℝ) :
     (∀ s : ℝ, (1 + s • flow t x zz w).det ≠ 0) ↔ (x ^ 2 + zz ^ 2 < w ^ 2 ∨ (x ^ 2 + zz ^ 2 = w ^ 2 ∧ t = 0)) := by
   constructor
@@ -147,7 +148,7 @@ theorem lasts_iff (t x zz w : ℝ) :
   · rintro (a | ⟨a, rfl⟩) s
     · exact (rotation_never_piles_up t x zz w (by linarith) s).ne'
     · rw [piles, a]; norm_num
-/-- **7b. An expanding flow in which reading is at least as strong as acting piled up in the past: it has a start.** -/
+/-- **7b. An expanding flow in which X and Z are at least as strong as J piled up in the past.** -/
 theorem expanding_has_a_start (t x zz w : ℝ) (ht : 0 < t) (h : w ^ 2 ≤ x ^ 2 + zz ^ 2) :
     ∃ s : ℝ, s < 0 ∧ (1 + s • flow t x zz w).det = 0 := by
   set r := Real.sqrt ((x ^ 2 + zz ^ 2 - w ^ 2) / 4) with hr
@@ -192,9 +193,9 @@ theorem trace_sq_le [Nonempty n] (S : Matrix n n ℝ) (h : Sᵀ = S) : S.trace ^
     Finset.sum_le_sum fun i _ => Finset.single_le_sum (f := fun j => S i j ^ 2) (fun j _ => sq_nonneg _) (Finset.mem_univ i)
   have c : (0 : ℝ) < Fintype.card n := by exact_mod_cast Fintype.card_pos
   rw [e, div_le_iff₀ c]; nlinarith
-/-- **9. No acting part and attractive gravity: an incoming flow cannot last longer than (dimension) / |expansion|.**
-`M s` is the gradient after time s, kept by the mirror (no rotation); `ρ s ≥ 0` is the pull of matter (the energy condition). -/
-theorem reading_alone_ends [Nonempty n] (M : ℝ → Matrix n n ℝ) (ρ : ℝ → ℝ) (T : ℝ) (hT : 0 ≤ T)
+/-- **9. With no antisymmetric part and attractive gravity, an incoming flow cannot last longer than (dimension) / |expansion|.** `M s` is the
+gradient after time s, symmetric (no rotation); `ρ s ≥ 0` is the pull of matter (the energy condition). -/
+theorem uncharged_alone_ends [Nonempty n] (M : ℝ → Matrix n n ℝ) (ρ : ℝ → ℝ) (T : ℝ) (hT : 0 ≤ T)
     (mirror : ∀ s, (M s)ᵀ = M s) (pull : ∀ s, 0 ≤ ρ s)
     (law : ∀ s ∈ Set.Icc 0 T, HasDerivAt (fun s => (M s).trace) (-(M s * M s).trace - ρ s) s)
     (inward : (M 0).trace < 0) : T < Fintype.card n / -(M 0).trace := by
@@ -237,21 +238,21 @@ theorem reading_alone_ends [Nonempty n] (M : ℝ → Matrix n n ℝ) (ρ : ℝ �
   calc T < -(θ 0)⁻¹ * k := h2
     _ = k / -θ 0 := by rw [div_eq_mul_inv, inv_neg]; ring
 
-/-! ## 10. Reading and acting in any real form of the words. A word is a real matrix W that keeps lengths (WᵀW = 1). -/
+/-! ## 10. Any real form of the words. A word is a real matrix W that keeps lengths (WᵀW = 1). -/
 section
 variable [DecidableEq n]
-/-- **10a.** A word that squares to +1 (it can be read) is kept by the mirror: it is on the focusing side. -/
-theorem reads_is_kept (W : Matrix n n ℝ) (len : Wᵀ * W = 1) (sq : W * W = 1) : Wᵀ = W := by
+/-- **10a.** A word that squares to +1 is kept by the transpose. -/
+theorem square_one_is_kept (W : Matrix n n ℝ) (len : Wᵀ * W = 1) (sq : W * W = 1) : Wᵀ = W := by
   calc Wᵀ = Wᵀ * (W * W) := by rw [sq, Matrix.mul_one]
     _ = W := by rw [← Matrix.mul_assoc, len, Matrix.one_mul]
-/-- **10b.** A word that squares to -1 (it acts) is flipped by the mirror: it is on the resisting side. -/
-theorem acts_is_flipped (W : Matrix n n ℝ) (len : Wᵀ * W = 1) (sq : W * W = -1) : Wᵀ = -W := by
+/-- **10b.** A word that squares to -1 is flipped by the transpose. -/
+theorem square_minus_one_is_flipped (W : Matrix n n ℝ) (len : Wᵀ * W = 1) (sq : W * W = -1) : Wᵀ = -W := by
   have : Wᵀ * (W * W) = W := by rw [← Matrix.mul_assoc, len, Matrix.one_mul]
   rw [sq, Matrix.mul_neg, Matrix.mul_one] at this; exact neg_eq_iff_eq_neg.1 this
 end
-/-- **10c. The forced one-witness case (step 28: no preferred axis, all three words act).** A flow t + v with v made of acting words
-only never piles up, before or after, exactly when some acting part is there, or nothing moves. -/
-theorem one_witness_lasts_iff (q : Quaternion ℝ) : (∀ s : ℝ, 1 + s • q ≠ 0) ↔ (q.im ≠ 0 ∨ q = 0) := by
+/-- **10c.** One charge plane with no preferred axis: all three words square to -1 (step 28). A flow t + v, with v made of them only, never piles
+up exactly when v is not 0, or nothing moves. -/
+theorem one_plane_lasts_iff (q : Quaternion ℝ) : (∀ s : ℝ, 1 + s • q ≠ 0) ↔ (q.im ≠ 0 ∨ q = 0) := by
   constructor
   · intro h; by_contra c; push_neg at c; obtain ⟨im, ne⟩ := c
     have re : q = (q.re : Quaternion ℝ) := by conv_lhs => rw [← Quaternion.re_add_im q, im, add_zero]
@@ -287,7 +288,7 @@ end Flow
 #print axioms Flow.expanding_has_a_start
 #print axioms Flow.line_is_two_ends
 #print axioms Flow.every_line_breaks_both_ways
-#print axioms Flow.reading_alone_ends
-#print axioms Flow.reads_is_kept
-#print axioms Flow.acts_is_flipped
-#print axioms Flow.one_witness_lasts_iff
+#print axioms Flow.uncharged_alone_ends
+#print axioms Flow.square_one_is_kept
+#print axioms Flow.square_minus_one_is_flipped
+#print axioms Flow.one_plane_lasts_iff

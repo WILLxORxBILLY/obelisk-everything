@@ -1,5 +1,5 @@
-# T3. Three witnesses: 36 acts. For every act x and every act y the list zs names one act that is other to both. No halves.
-model World {
+# T3. Three charge planes: 36 charged profiles. For every two of them, x and y, the list zs names one that is other to both. No halves.
+model Frame {
   port [p1, p2, p3, p4, p5, p6]
   compare = [[0, 1, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 1, 0]]
 }

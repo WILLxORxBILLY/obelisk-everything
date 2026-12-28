@@ -1,7 +1,7 @@
 import Mathlib
-/-! # The joined place, as directions. Lean 4.15.0, Mathlib v4.15.0. Agent-written, Dec 26, 2026.
-Each line has two directions: 0 = its time, 1 = its axis. Three lines: eight. J, X, Y act on one line: J is the step (time to axis, axis to minus time),
-X keeps time and flips the sign of the axis, Y = J after X trades the two. L k, R k are the acts of one pair, exactly as in the earlier files. -/
+/-! # Three joined edges as directions. Lean 4.15.0, Mathlib v4.15.0. Agent-written, Dec 26, 2026; explanations rewritten Dec 27.
+Each edge has two directions, 0 and 1. Three edges: eight. J, X, Y act on one edge: J takes 0 to 1 and 1 to minus 0, X keeps 0 and flips
+the sign of 1, Y = J after X trades the two. L k, R k are the charged words of two planes, exactly as in the earlier files. -/
 open Matrix
 namespace Directions
 abbrev V8 := Fin 2 → Fin 2 → Fin 2 → ℝ
@@ -22,11 +22,11 @@ def L2 : Matrix (Fin 4) (Fin 4) ℝ := !![0,0,0,-1; 0,0,-1,0; 0,1,0,0; 1,0,0,0]
 def R0 : Matrix (Fin 4) (Fin 4) ℝ := !![0,-1,0,0; 1,0,0,0; 0,0,0,1; 0,0,-1,0]
 def R1 : Matrix (Fin 4) (Fin 4) ℝ := !![0,0,-1,0; 0,0,0,-1; 1,0,0,0; 0,1,0,0]
 def R2 : Matrix (Fin 4) (Fin 4) ℝ := !![0,0,0,-1; 0,0,1,0; 0,-1,0,0; 1,0,0,0]
-/-- the four directions of the joined place: nobody moves (0); all but line 1 move (1); all but line 2 (2); all but line 3 (3) -/
+/-- the four directions that the joint member leaves alone: 0 on every edge (0); 1 on all but edge 1 (1); all but edge 2 (2); all but edge 3 (3) -/
 def place (v : V) : V8 := fun p q r =>
   ![![![v 0, 0], ![0, v 1]], ![![0, v 2], ![v 3, 0]]] p q r
-/-- **1. The joint fact picks out exactly these four of the eight** -/
-theorem joint_fact_is_the_place (f : V8) : g f = f ↔ ∃ v, f = place v := by
+/-- **1. The joint member leaves exactly these four of the eight alone** -/
+theorem joint_member_is_the_place (f : V8) : g f = f ↔ ∃ v, f = place v := by
   constructor
   · intro h
     refine ⟨![f 0 0 0, f 0 1 1, f 1 0 1, f 1 1 0], ?_⟩
@@ -38,15 +38,15 @@ theorem joint_fact_is_the_place (f : V8) : g f = f ↔ ∃ v, f = place v := by
   · rintro ⟨v, rfl⟩
     funext p q r
     fin_cases p <;> fin_cases q <;> fin_cases r <;> simp [g, X1, X2, X3, place]
-/-- **2. One way round is the first witness, matrix for matrix.** -/
+/-- **2. One way round is the first charge plane, matrix for matrix.** -/
 theorem round_is_L (v : V) : J2 (Y3 (place v)) = place (L0 *ᵥ v) ∧ J3 (Y1 (place v)) = place (L1 *ᵥ v) ∧ J1 (Y2 (place v)) = place (L2 *ᵥ v) := by
   refine ⟨?_, ?_, ?_⟩ <;> funext p q r <;> fin_cases p <;> fin_cases q <;> fin_cases r <;>
     simp [J1, J2, J3, Y1, Y2, Y3, X1, X2, X3, place, L0, L1, L2, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
-/-- **3. The other way round is the second witness, matrix for matrix.** -/
+/-- **3. The other way round is the second charge plane, matrix for matrix.** -/
 theorem back_is_R (v : V) : Y2 (J3 (place v)) = place (R0 *ᵥ v) ∧ Y3 (J1 (place v)) = place (R1 *ᵥ v) ∧ Y1 (J2 (place v)) = place (R2 *ᵥ v) := by
   refine ⟨?_, ?_, ?_⟩ <;> funext p q r <;> fin_cases p <;> fin_cases q <;> fin_cases r <;>
     simp [J1, J2, J3, Y1, Y2, Y3, X1, X2, X3, place, R0, R1, R2, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
 end Directions
-#print axioms Directions.joint_fact_is_the_place
+#print axioms Directions.joint_member_is_the_place
 #print axioms Directions.round_is_L
 #print axioms Directions.back_is_R

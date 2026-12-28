@@ -1,5 +1,5 @@
 # E4. The averaging problem is the comparison. Two patches x, y, every ordered pair of meanings of one pair (16 cases).
-# The free law (a turn) commutes with fusing the patches. The paid law (the charge: does it act?) misses by exactly B(x, y).
+# The free law (a turn) commutes with fusing the patches. The paid law (the charge of step 23) misses by exactly B(x, y).
 model OnePair {
   port [a, b]
   compare = [[0, 1], [1, 0]]
@@ -49,7 +49,7 @@ read sa = compare(a, ss)
 read sb = compare(b, ss)
 read B = [b00, b01, b02, b03, b10, b11, b12, b13, b20, b21, b22, b23, b30, b31, b32, b33]
 read zero = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-# the charge, read off the answers: something, that is xa or xb
+# the charge of one pair: not neither, that is xa or xb
 read xab = change(xa, xb)
 read yab = change(ya, yb)
 read sab = change(sa, sb)
@@ -66,7 +66,7 @@ read miss = other(gap, B)
 prove force(zero, 0, miss, 0)
 prove force(B, 0, gap, 0)
 prove force(B, 1, gap, 1)
-# the fused patch does not know its own gap, and does not recover the fused law
+# the fused patch does not recover its own gap, nor the fused law
 read fused = [sa, sb]
 refute covers([sa, sb], gap)
 refute covers([sa, sb], lawfirst)

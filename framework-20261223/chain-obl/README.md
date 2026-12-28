@@ -4,7 +4,7 @@ Agent-written, 2026-12-24. Billy asked how the chain is rooted in `.obl` and the
 
 ## Result
 
-**13,967 judgments in 22 files. `obelisk-lang` satisfies all of them** (`all_satisfied: true` in every receipt in `receipts/`).
+**13,970 judgments in 23 files. `obelisk-lang` satisfies all of them** (`all_satisfied: true` in every receipt in `receipts/`).
 
 | File | Steps | Judgments | What it states |
 |---|---|---:|---|
@@ -27,6 +27,8 @@ Agent-written, 2026-12-24. Billy asked how the chain is rooted in `.obl` and the
 | `77c_pair_leaves_its_sum.obl` | 53, 77 | 4 | Two other items, neither first, leave nothing or their sum. |
 | `77d_all_at_once.obl` | 46–48, 77 | 3 | If all rewrite at once, two items become one exactly when at least two of the three counts are odd. |
 | `77e_one_after_the_other.obl` | 46–48, 69, 77 | 4 | From one a and one b, rewriting in either order leaves one other pair, and the comparisons cannot tell which went first. |
+| `81_law_counts.obl` | 81 | 6 | On one pair, over 36 records: the pair alone recovers the law that makes every comparison, and does not recover one that refuses copies or counts the company. One added count, of u + v, recovers the one that refuses copies. |
+| `83_firing_adds.obl` | 83 | 3 | One a and one b: the turn of a by b is a new item. a and that item are both present, their sum is b, and the turn means what `produce` makes. |
 | `56_start_fixes_pairs.obl` | 56 | 379 | A firing (`produce`) adds only sums, on every pair of two-pair profiles. From the first pair, nothing outside {a, b, a + b} appears. A mutually other five reaches all 15 meanings in one round. |
 
 `gen.py` (and `gen_75_77.py` for steps 75 and 77) writes the `.obl` text and nothing else. Where a judgment's mode (`prove` or `refute`) depends on a value, the script states its own expected value, and `obelisk-lang` then decides. A disagreement fails the run. No step relies on the script's answer alone.

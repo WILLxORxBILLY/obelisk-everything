@@ -1,5 +1,5 @@
-# G2. Two places, four witnesses: i, j here and k, l there. A fact inside a place and a fact across it at the same witness
-# can be held together exactly when they use the same meaning there. So a whole tie inside shuts out every tie across.
+# G2. Four planes in two pairs: i, j here and k, l there. A profile inside a pair and one across it at the same plane
+# are silent exactly when they use the same meaning there (step 68). So a full silent set inside a pair leaves no member across.
 model Places {
   port [i1, i2, j1, j2, k1, k2, l1, l2]
   compare = [[0, 1, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 1, 0]]
@@ -27,7 +27,7 @@ prove force(w2, 1, c2, 0)
 prove force(w2, 0, c2, 1)
 prove force(w3, 1, c3, 0)
 prove force(w3, 0, c3, 1)
-# ask across at the second witnesses: with both places known, the tie across at the first witnesses is forced, word by word
+# match across at the second planes: with both pairs matched inside, the match across at the first planes is the product
 th1 = other(k1, l1)
 th2 = other(k2, l2)
 th3 = other(k3, l3)
