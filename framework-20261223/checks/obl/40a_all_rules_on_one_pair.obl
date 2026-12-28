@@ -1,0 +1,38 @@
+# Step 104. All 64 rules on one pair: a rule gives one bit for each two meanings that fire, first maker first. Each case is a rule, named by its bits on xy, yz, zx, yx, zy, xz.
+# Changing names by the round x to y to z to x must give the same rule, up to one constant bit: c1 to c5 are then 0.
+model Rules {
+  case [r000000, r000001, r000010, r000011, r000100, r000101, r000110, r000111, r001000, r001001, r001010, r001011, r001100, r001101, r001110, r001111, r010000, r010001, r010010, r010011, r010100, r010101, r010110, r010111, r011000, r011001, r011010, r011011, r011100, r011101, r011110, r011111, r100000, r100001, r100010, r100011, r100100, r100101, r100110, r100111, r101000, r101001, r101010, r101011, r101100, r101101, r101110, r101111, r110000, r110001, r110010, r110011, r110100, r110101, r110110, r110111, r111000, r111001, r111010, r111011, r111100, r111101, r111110, r111111]
+}
+read b_xy = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read b_yz = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read b_zx = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read b_yx = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read b_zy = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read b_xz = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+d_xy = other(b_xy, b_yz)
+d_yz = other(b_yz, b_zx)
+d_zx = other(b_zx, b_xy)
+d_yx = other(b_yx, b_zy)
+d_zy = other(b_zy, b_xz)
+d_xz = other(b_xz, b_yx)
+c1 = other(d_xy, d_yz)
+c2 = other(d_xy, d_zx)
+c3 = other(d_xy, d_yx)
+c4 = other(d_xy, d_zy)
+c5 = other(d_xy, d_xz)
+tells = other(b_xy, b_yx)
+f2 = other(b_xy, b_yz)
+f3 = other(b_xy, b_zx)
+g2 = other(b_yx, b_zy)
+g3 = other(b_yx, b_xz)
+# such a rule is one bit along the round and one bit against it
+prove force([c1, c2, c3, c4, c5], 0, f2, 0)
+prove force([c1, c2, c3, c4, c5], 0, f3, 0)
+prove force([c1, c2, c3, c4, c5], 0, g2, 0)
+prove force([c1, c2, c3, c4, c5], 0, g3, 0)
+# so what is left is whether it tells, and a constant
+prove force([c1, c2, c3, c4, c5], 0, tells, "free")
+prove force([c1, c2, c3, c4, c5], 0, b_xy, "free")
+# without that demand a rule may tell xy from yx and not yz from zy
+t2 = other(b_yz, b_zy)
+refute covers([tells], t2)
