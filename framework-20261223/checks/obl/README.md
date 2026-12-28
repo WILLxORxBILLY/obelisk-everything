@@ -39,6 +39,8 @@ Agent-written, 2026-12-23. Each file states one claim from FRAMEWORK.md as `.obl
 | `32_there_and_back.obl` | Steps 26e and 89 (added Dec 28): x changed by y and changed back is told from x by no comparison, now or after later turns, and is told by how it was built | 13 |
 | `33_two_readings_five_things.obl` | Step 54 (added Dec 28): however two yes-or-no questions are answered about five things, two of the five get the same answers; for four things this is not forced | 4 |
 | `34_what_each_reading_settles.obl` | The supplied list (added Dec 28): in every run of up to three comparisons, which of four levels of reading settles the order sign, whether a thing is a trace, which maker is named first, how many comparisons are behind it, when, and how often | 36 |
+| `32a_who_can_meet.obl`, `32b_three_pairs.obl` | Step 92 (added Dec 28): on two bare pairs no charged profile is on both; with the pair that a disclosure adds, one can be; on three bare pairs a charged profile is on one or on all three. The two readings of a place give each other for free. 13 judgments; each one flipped is rejected. |
+| `36_who_was_first.obl` | Step 96 (added Dec 28): on the signed words X, Z and J, the meaning of a product leaves its sign free, one bit for who was first repairs it, and swapping the makers flips the sign for all three other pairs. 8 judgments; each one flipped is rejected. |
 
 ## What I could not write in .obl, and why
 
