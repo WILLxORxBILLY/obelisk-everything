@@ -88,6 +88,7 @@ anc_meets :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), �
 anc_par_inv :: ObeliskChain.NonRoot es D x C ;; ObeliskChain.Anc es D x C R ;; ¬ObeliskChain.NonRoot es D x R
 anc_unique :: ObeliskChain.Anc es D x C R1 ;; ObeliskChain.Anc es D x C R2 ;; ¬ObeliskChain.NonRoot es D x R1 ;; ¬ObeliskChain.NonRoot es D x R2
 anchor_move_threshold :: ∀ (x z : List α), z.length = x.length → ObeliskChain.hd x z ≤ t → dec z = anchor x ;; y.length = x.length ;; anchor x ≠ anchor y
+and_collapses :: ObeliskChain.Essential f ;; ObeliskChain.Essential g ;; ∀ (a : A) (b : B) (h h' : H), (f a h && g b h) = (f a h' && g b h')
 and_curve :: 
 and_xs :: 
 arrival_least_is_1_2 :: 
@@ -103,6 +104,7 @@ block_token :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), 
 bmul_E00_off :: t v = true
 bmul_E11_off :: t v = false
 bmul_xor :: 
+bool_ne :: x ≠ y
 bounded_futures :: ∀ (s : S), s ∈ l ;; ObeliskChain.Eqk δ out (l.length - 1) s t
 bounded_futures_words :: ∀ (s : S), s ∈ l ;; ∀ (w : List A), w.length ≤ l.length - 1 → out (ObeliskChain.runW δ s w) = out (ObeliskChain.runW δ t w)
 brel_refl :: 
@@ -264,6 +266,8 @@ four_profiles :: ∀ (a b : U), D a b = D b a ;; ∀ (a : U), D a a = false ;; D
 fredholm :: l.Nodup
 fredholm_exclusive :: ObeliskChain.InSpan l cs b ;; ∀ (c : I → Bool), c ∈ cs → ObeliskChain.dot l h c = false
 free_count :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a : V), ∃ z, z ≠ a ;; lV.Nodup ;; ∀ (v : V), v ∈ lV
+fusion_forced :: ObeliskChain.Essential f ;; ObeliskChain.Essential g ;; ∀ (a : A) (b : B) (h h' : H), D (f a h) (g b h) = D (f a h') (g b h') ;; ∃ a b h a' b' h', D (f a h) (g b h) ≠ D (f a' h') (g b' h')
+fusion_xor_works :: 
 gb_adj_mem :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ObeliskChain.JAdj es x y
 gb_cyc :: ObeliskChain.GMem es C a ;; ObeliskChain.GMem es C b ;; ObeliskChain.JAdj es a b ;; ObeliskChain.GMem es C w ;; w ≠ a ;; w ≠ b
 gb_ent_keep :: ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ObeliskChain.JAdj es x y ;; z ≠ x ;; z ≠ y
