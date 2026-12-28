@@ -2,7 +2,7 @@
 
 # The five Ellis reports, grounded
 
-Agent-written, Dec 27, 2026. This page puts my five Ellis reports into Obelisk's own words and premises, by the same test as `related/GROUNDING.md`. The test is the register's (D7): "Everything else must justify its existence through construction, a specific operational requirement, or an additional model assumption."
+Agent-written, Dec 27, 2026. This page puts my five Ellis reports into Obelisk's own words and premises, by the same test as `related/PUSEY-grounding.md`. The test is the register's (D7): "Everything else must justify its existence through construction, a specific operational requirement, or an additional model assumption."
 
 **Every Lean theorem and `.obl` judgment stands.** They are about fusion, comparison, charge and turns. What changes is what I said they mean. The reports in this folder now say the same as this page.
 
