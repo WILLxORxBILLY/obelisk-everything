@@ -9,7 +9,8 @@ rest are silent. The law reads which meanings are present, and nothing else: "u 
 3. `every_order_ends_there`: from each of them the same six things can still be made (so who went first does not decide), and `stops`: there the
    law allows nothing.
 4. `never_made`: [a, b] is made in no run, though a and b are other and there from the start.
-5. `no_total_selection`: so no selection can give an allowed pair at every reached record. D7 asks for that once a selection is admitted.
+5. `no_total_selection`: so no selection can give an allowed pair at every reached record. (D7 does not supply that
+   by itself: step 97.)
 Step 97's all-or-none is for closed worlds. This start is not closed. -/
 namespace PathLaw
 abbrev M := Fin 16
