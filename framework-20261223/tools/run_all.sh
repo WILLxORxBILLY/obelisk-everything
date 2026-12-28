@@ -14,7 +14,7 @@ report() { if [ "$2" = 0 ]; then echo "PASS  $1"; else echo "FAIL  $1 ($3)"; fai
 
 # 1. Lean 4.15.0 core files (finite checks and core proofs)
 for f in Chain Cone Gamma Wiring Cycle Geometry Reduce Dynamics Physics LangId CommGauge GenProbTime \
-         Firing Candidates Fpolicy Core Extension DynamicsKernel GenProbTimeKernel ReduceKernel WiringCert CostCert SensorCert SignSquare Lincoln Five StartFixesPairs ConstantAfterStep StartFixesWeights Pairs Ledger Threes Sums Particle WitnessIsRecord Copies Net BareCore SmallCodes Cuts CellsCount MenuWords PoolCode Joint Keeper69 Drift73 Moves FourCells Levels Growth Together LawReads LawFork EllisForced TraceReading BothLaws LookIsFire Break81 NoQueryTells WhatIsLeftOut RepeatIsAnEvent WhatMakesItNew EllisJoin EllisCube EllisOwnI EllisCubeLaw EllisCubeSwitch EllisCubeStarts EllisUnrolled FiringAdds KeepOrReplace OnceOrAgain Once CopyUnseen lincoln/Forced ThreeFinite TwoCover EllisTwos EllisFours EllisStep EllisSheet EllisKept EllisFour EllisWorld EllisStates EllisThree SignBit TwiceTurn OrderIsTheSign WhatFiringMakes Disclosures UnchangedReading SeveralPlanes TwoPlaneProfiles LeftOverPlane OneTurnOneMember BringingOneIn NoRulePicksIt EveryChargedIsMade FullSilentSets SameFrame AnyPattern Ports; do
+         Firing Candidates Fpolicy Core Extension DynamicsKernel GenProbTimeKernel ReduceKernel WiringCert CostCert SensorCert SignSquare Lincoln Five StartFixesPairs ConstantAfterStep StartFixesWeights Pairs Ledger Threes Sums Particle WitnessIsRecord Copies Net BareCore SmallCodes Cuts CellsCount MenuWords PoolCode Joint Keeper69 Drift73 Moves FourCells Levels Growth Together LawReads LawFork EllisForced TraceReading BothLaws LookIsFire Break81 NoQueryTells WhatIsLeftOut RepeatIsAnEvent WhatMakesItNew EllisJoin EllisCube EllisOwnI EllisCubeLaw EllisCubeSwitch EllisCubeStarts EllisUnrolled FiringAdds KeepOrReplace OnceOrAgain Once CopyUnseen WhatIsCounted lincoln/Forced ThreeFinite TwoCover EllisTwos EllisFours EllisStep EllisSheet EllisKept EllisFour EllisWorld EllisStates EllisThree SignBit TwiceTurn OrderIsTheSign WhatFiringMakes Disclosures UnchangedReading SeveralPlanes TwoPlaneProfiles LeftOverPlane OneTurnOneMember BringingOneIn NoRulePicksIt EveryChargedIsMade FullSilentSets SameFrame AnyPattern Ports; do
   out=$(cd "$FW/checks" && timeout 1200 lean "$f.lean" 2>&1); rc=$?
   echo "$out" | grep -q "error" && rc=1
   report "checks/$f.lean" $rc "see output"
@@ -77,6 +77,10 @@ for f in "$FW"/checks/obl/*.obl "$FW"/chain-obl/*.obl "$FW"/checks/ellis/obl/*.o
   "$OBL" run "$f" > /tmp/obl_out.json 2> /tmp/obl_err.txt; rc=$?
   report "${f#$FW/}" $rc "$(head -c 120 /tmp/obl_err.txt)"
 done
+
+# 4b. copies added to the cases of every .obl file must change no verdict (step 90), except that perp must report them; a case that is not a copy must change some
+out=$(python3 -I "$FW/checks/CopyTest.py" "$OBL" 2>&1); rc=$?
+report "checks/CopyTest.py" $rc "$(echo "$out" | tail -2 | head -1)"
 
 # 5. every quote from a local source must match word for word (Drive quotes have no local copy)
 (cd "$REPO" && python3 -I "$HERE/quote_check.py" "$WORK/extras" | head -1)

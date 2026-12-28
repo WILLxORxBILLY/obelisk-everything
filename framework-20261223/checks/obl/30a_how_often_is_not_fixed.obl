@@ -1,0 +1,36 @@
+# Step 90. One x and one y, both kept. Two acts: p = (x, y) and q = (y, x). Cases: the runs with up to three acts, written in order.
+# Things: is [x, y] there, is [y, x] there. Events: how many acts, by twos (n1, n2). Order: which act came first.
+model Runs {
+  case [none, p, q, pp, pq, qp, qq, ppp, ppq, pqp, pqq, qpp, qpq, qqp, qqq]
+}
+read has_p   = [0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0]
+read has_q   = [0, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1]
+read n1      = [0, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read n2      = [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read p_first = [0, 1, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]
+# the things present do not say how many events there were, nor which came first
+refute covers([has_p, has_q], n1)
+refute covers([has_p, has_q], n2)
+refute covers([has_p, has_q], p_first)
+# already with one thing there, one act and two acts look the same
+prove force([has_p, has_q], 1, n1, "free")
+# only when nothing has happened are events fixed: no thing, no event
+prove force([has_p, has_q], 0, n1, 0)
+prove force([has_p, has_q], 0, n2, 0)
+# how many things there are is fixed: both there, by one paid change; one of them, for free
+two_things = change(has_p, has_q)
+one_thing = other(has_p, has_q)
+prove covers([has_p, has_q], two_things)
+prove build([has_p, has_q], [two_things], 1)
+refute build([has_p, has_q], [two_things], 0)
+prove build([has_p, has_q], [one_thing], 0)
+# if a pair may never act twice, the count of events is the count of things. once = the five runs with no repeat.
+read once = [1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read zero = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+off1 = change(once, other(n1, one_thing))
+off2 = change(once, other(n2, two_things))
+prove force(zero, 0, off1, 0)
+prove force(zero, 0, off2, 0)
+# and with repeats it is not
+all1 = other(n1, one_thing)
+refute force(zero, 0, all1, 0)
