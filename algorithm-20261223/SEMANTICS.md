@@ -32,7 +32,7 @@ The evaluator reads the collection's .obl files as text. It runs nothing from th
 - **`turn`** (row 12): "Endogenous transvection", T_a(x) = x + B(a,x)·a. **Other form:** the dictionary row has two arguments, turn(a, x). The files use `turn(X)` as a transform on a case list; I apply T_X to each case. If the result is not in the case list, I look for a case with the same observed profile. If there is none, the move is a refusal.
 - **`produce`** (row 14): "Jacobi-unique positive production", F(x,y) = B(x,y)·(x + y). **Other form**, as for `turn`: `produce(X)` sends each case x to B(x,X)·(x + X).
 - **`braid`** (row 13): "Effect-preserving passage", R(a,x) = (T_a(x), a). **Other form:** the files apply it to a register at a named position. I replace the pair at positions (k, k+1) by (T_a(x), a). This reproduces the file's own example, [a,a,b] ↦ [c,c,b].
-- **`word`, `enact`** (rows 05, 18): the word parser "confluently into" (x, z, p), with product phase p + q + 2⟨z,u⟩ mod 4; the inverse, the dual (z, x, p + 2⟨x,z⟩) and the sign. **Same.** A word like `XZZI` is four cells. I first read it as one cell; the files showed the error.
+- **`word`, `enact`** (rows 05, 18): the word parser "confluently into" (x, z, p), with product phase p + q + 2⟨z,u⟩ mod 4; the inverse, the dual (z, x, p + 2⟨x,z⟩) and the sign. **Same.** Lean proves these rules form a group on any number of cells, with the inverse and the dual as used here (`ALGORITHM.md` 1.19 row 65). A word like `XZZI` is four cells. I first read it as one cell; the files showed the error.
 - **`line`** (row 03): it "rejects 1-end idle collapse". **Same:** `line(p, q)` with coinciding ports is refused.
 
 ## The judgment words

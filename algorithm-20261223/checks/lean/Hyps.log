@@ -488,6 +488,9 @@ same_root_link :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V
 samee_ecns :: ObeliskChain.SameE f f'
 samee_symm :: ObeliskChain.SameE e f
 samee_trans :: ObeliskChain.SameE e f ;; ObeliskChain.SameE f g
+sdot_comm :: 
+sdot_xor_left :: 
+sdot_xor_right :: 
 seen_count :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; lV.Nodup ;; ∀ (v : V), v ∈ lV
 shared_sign :: ∀ (v : V₁), (∀ (s : V₁), C₁.B s v = false) → v = C₁.zero ;; ∀ (v : V₂), (∀ (s : V₂), C₂.B s v = false) → v = C₂.zero ;; d₁ ≠ C₁.zero ;; d₂ ≠ C₂.zero
 sigma_bound :: ∀ (x : X), x ∈ lX ;; ∀ (a : A), a ∈ lA ;; s < T ;; q.val.snd < ObeliskChain.cap lX lA f s q.val.fst
@@ -531,10 +534,16 @@ sum_map_zero :: ∀ (y : I), y ∈ l → F y = 0
 sum_point :: l.Nodup ;; v ∈ l
 sum_sub_one :: ∀ (y : I), y ∈ l → 1 ≤ c y
 sum_swap :: 
+survives_flip :: a.p < 4
+sw_ext :: ∀ (i : Nat), a.x i = b.x i ;; ∀ (i : Nat), a.z i = b.z i ;; a.p = b.p
 swap_swap :: 
 swap_sym :: ∀ (a b : U), D a b = D b a
 swap_wire_fix :: a ≠ 0 ;; b ≠ 0 ;; i ≠ a ;; i ≠ b
 swap_wire_move :: a ≠ 0 ;; b ≠ 0 ;; a ≠ b
+swdual_dual :: a.p < 4
+swmul_assoc :: 
+swmul_inv :: 
+swmul_one :: a.p < 4
 symmetry_is_recovery :: 
 thirty_three :: 
 three_block :: l.Nodup ;; ∀ (x : I), x ∈ l ;; es.Nodup
