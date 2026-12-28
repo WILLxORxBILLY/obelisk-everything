@@ -356,3 +356,86 @@ f.c("where both are present, how often is open"); f.r("both","change(see_xy, see
 for t in ("n0","n1","m0","m1"): f.prove(f'force(both, 1, {t}, "free")')
 f.c("nor whether it was made more than once"); f.prove('force(see_xy, 1, n1, "free")')
 f.save()
+# ---- steps 26e, 54 and 89: what counts as a step (checks/obl)
+f=F("32_there_and_back",5,"""# Steps 26e and 89. x is changed by y, and then changed back by y. Is the result the same as x?
+# By comparisons: yes, now and after every later turn (26e). By how it was built: no (89). F13, O13.1: "In the pure fragment no
+# observable distinguishes a from [[a,b],b] except cost and trace." The entries: x, y, [x,y], [y,x], [[x,y],y].""")
+M=[1,2,3,3,1]; Bq=lambda a,b:int(a!=0 and b!=0 and a!=b); Tq=lambda a,v:v^a if Bq(a,v) else v
+f.c("comparisons with x and with y, now"); f.data("vs_x",[Bq(1,v) for v in M]); f.data("vs_y",[Bq(2,v) for v in M])
+f.c("the same two comparisons after a turn by x, by y, by x then y, and by y then x")
+seqs=(("x",(1,)),("y",(2,)),("xy",(1,2)),("yx",(2,1)))
+for nm,s in seqs:
+    N=M
+    for a in s: N=[Tq(a,v) for v in N]
+    for k,an in ((1,"x"),(2,"y")): f.data(f"vs_{an}_after_{nm}",[Bq(k,v) for v in N])
+f.c("how it was built: a start or made, left part (two bits), right part"); 
+for nm,v in zip(("made","left0","left1","right"),([0,0,1,1,1],[0,1,0,1,0],[0,0,0,0,1],[0,0,1,0,1])): f.data(nm,v)
+f.data("is_back",[0,0,0,0,1])
+f.c("what the comparisons say now settles what they say after every turn")
+allc=["vs_x","vs_y"]+[f"vs_{an}_after_{nm}" for nm,_ in seqs for an in "xy"]
+for c in allc[2:]: f.prove(f"covers([vs_x, vs_y], {c})")
+f.c("so no comparison, now or later, tells the thing that came back from x"); f.refute(f"covers([{', '.join(allc)}], is_back)"); f.data("one",[1]*5); f.r("like_x","change(other(one, vs_x), vs_y)"); f.prove('force(like_x, 1, is_back, "free")'); f.refute("perp([vs_x, vs_y])")
+f.c("how it was built does"); f.prove("covers([made, left0, left1, right], is_back)"); f.prove("perp([made, left0, left1, right])")
+f.save()
+cs=list(itertools.product((0,1),repeat=10)); f=F("33_two_readings_five_things",1024,"""# Step 54 and the state. Each case is a way to answer two yes-or-no questions about five things: p1 and q1 are the answers for the first, and so on.
+# Whatever the answers are, two of the five things are twins: this is forced. For four things it is not. So by two readings at most
+# four things are ever told apart, and a run by two readings has few steps. WhatIsAStep.lean has every number of readings.""")
+f.data("one",[1]*1024)
+for i in range(5): f.data(f"p{i+1}",[c[2*i] for c in cs]); f.data(f"q{i+1}",[c[2*i+1] for c in cs])
+f.c("things i and j get the same two answers")
+def tw(i,j): return f.r(f"same{i}{j}",f"change(other(one, other(p{i}, p{j})), other(one, other(q{i}, q{j})))")
+P=[tw(i,j) for i,j in itertools.combinations(range(1,6),2)]
+f.r("twins_among_five",f.OR(P)); f.r("twins_among_four",f.OR([p for p in P if "5" not in p]))
+f.prove("force(one, 1, twins_among_five, 1)"); f.prove('force(one, 1, twins_among_four, "free")'); f.refute("covers(one, twins_among_four)"); f.prove("covers(one, twins_among_five)")
+f.save()
+# ---- the supplied list: which reading settles which item (checks/obl)
+def ladder():
+    mulw=lambda p,q:(p[0]^q[0],p[1]^q[1],p[2]^q[2]^(p[1]&q[0])); com=lambda p,q:(p[0]&q[1])^(p[1]&q[0])
+    st=[("x",(1,0,0)),("y",(0,1,0))]; runs=[((),st)]; out=[]
+    def nm(c): return c if isinstance(c,str) else "["+nm(c[0])+","+nm(c[1])+"]"
+    allr=[runs[0]]; layer=runs
+    for _ in range(3):
+        nxt=[]
+        for acts,items in layer:
+            uniq={c:w for c,w in items}
+            for a,u in uniq.items():
+                for b,v in uniq.items():
+                    if com(u,v): nxt.append((acts+((a,b),),items+[((a,b),mulw(u,v))]))
+        allr+=nxt; layer=nxt
+    E=[]
+    for acts,items in allr:
+        for t,(c,w) in enumerate(items): E.append(dict(c=c,w=w,t=t,often=sum(1 for d,_ in items if d==c)))
+    seen={}; U=[]
+    for e in E:
+        k=(e["c"],e["t"],e["often"])
+        if k not in seen: seen[k]=1; U.append(e)
+    ids={c:i for i,c in enumerate(dict.fromkeys(e["c"] for e in U))}; bits=lambda n:max(1,(n-1).bit_length()); kb=bits(len(ids))
+    acts_n=lambda c:0 if isinstance(c,str) else 1+acts_n(c[0])+acts_n(c[1])
+    f=F("34_what_each_reading_settles",len(U),f"""# The supplied list and the view (F21). Every run of up to three comparisons from one x and one y ({len(allr)} runs).
+# Each case is a thing in such a run, with when it was made and how often it was made by then ({len(U)} different cases).
+# Four levels of reading: comparisons (F3); the order sign too (step 26); how it was built too (F13); when it was made and how often too (F20).
+# For each item that a step calls supplied, which level is the first that settles it?""")
+    f.c("level 1: comparisons with x and with y"); f.data("vs_x",[e["w"][1] for e in U]); f.data("vs_y",[e["w"][0] for e in U])
+    f.c("level 2: the order sign"); f.data("sign",[e["w"][2] for e in U])
+    f.c("level 3: how it was built, as a number in binary (one number for each construction)")
+    for k in range(kb): f.data(f"built{k}",[ids[e["c"]]>>k&1 for e in U])
+    f.c("level 4: when it was made (its place in the run), and how often it was made")
+    for k in range(3): f.data(f"when{k}",[e["t"]>>k&1 for e in U])
+    f.data("made_again",[int(e["often"]>1) for e in U])
+    f.c("the items: is it a trace (step 59: what a second pair needs)"); f.data("is_a_trace",[int(not isinstance(e["c"],str)) for e in U])
+    f.c("which of its two makers came first in the pair (26f, 47): does its first maker compare as x does?")
+    f.data("first_maker_is_like_x",[0 if isinstance(e["c"],str) else int(dict((c["c"],c["w"]) for c in U)[e["c"][0]][:2]==(1,0)) for e in U])
+    f.c("how many comparisons are behind it: is the number odd, is it more than one"); f.data("odd_behind",[acts_n(e["c"])%2 for e in U]); f.data("more_than_one_behind",[int(acts_n(e["c"])>1) for e in U])
+    L=[["vs_x","vs_y"]]; L.append(L[0]+["sign"]); L.append(L[1]+[f"built{k}" for k in range(kb)]); L.append(L[2]+["when0","when1","when2","made_again"])
+    names=("comparisons","the sign too","how it was built too","when and how often too")
+    T=["sign","is_a_trace","first_maker_is_like_x","odd_behind","more_than_one_behind","when0","when1","when2","made_again"]
+    val=lambda r,i:next(l for l in f.L if l.startswith(f"read {r} = ")).split("[")[1].rstrip("]").split(", ")[i]
+    cols={r:next(l for l in f.L if l.startswith(f"read {r} = ")).split("[")[1].rstrip("]").split(", ") for r in set(sum(L,[])+T)}
+    tab={}
+    for n,lv in zip(names,L):
+        f.c("kept: "+n)
+        for t in T:
+            s={}; ok=all(s.setdefault(tuple(cols[r][i] for r in lv),cols[t][i])==cols[t][i] for i in range(len(U))); tab[(n,t)]=ok
+            (f.prove if ok else f.refute)(f"covers([{', '.join(lv)}], {t})")
+    f.save(); return tab,len(allr),len(U),names,T
+LAD=ladder()

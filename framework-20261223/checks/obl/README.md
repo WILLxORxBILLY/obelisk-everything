@@ -36,6 +36,9 @@ Agent-written, 2026-12-23. Each file states one claim from FRAMEWORK.md as `.obl
 | `29_what_the_state_keeps.obl` | Step 89 and F21 (added Dec 28): which constructions are present settles what every future shows, and no future shows how often each was made | 15 |
 | `30a_how_often_is_not_fixed.obl`, `30b_two_parts_and_a_port.obl` | Step 90 (added Dec 28): the things present do not say how many acts there were or which came first; two parts joined at a port say what is present in the whole but not how many events there were, and one bit repairs it. 20 judgments; each one flipped is rejected. |
 | `31_two_ends_on_five_planes.obl` | An attack on step 91 (added Dec 28): on five planes with a charged joint item, firing makes j1 j2 x3, which joins exactly two of the five places the start gives, and eight of all sixteen. 7 judgments; each one flipped is rejected. |
+| `32_there_and_back.obl` | Steps 26e and 89 (added Dec 28): x changed by y and changed back is told from x by no comparison, now or after later turns, and is told by how it was built | 13 |
+| `33_two_readings_five_things.obl` | Step 54 (added Dec 28): however two yes-or-no questions are answered about five things, two of the five get the same answers; for four things this is not forced | 4 |
+| `34_what_each_reading_settles.obl` | The supplied list (added Dec 28): in every run of up to three comparisons, which of four levels of reading settles the order sign, whether a thing is a trace, which maker is named first, how many comparisons are behind it, when, and how often | 36 |
 
 ## What I could not write in .obl, and why
 
