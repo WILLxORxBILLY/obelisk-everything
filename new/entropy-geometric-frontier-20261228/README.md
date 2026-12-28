@@ -2,6 +2,8 @@
 
 **December 21 Obelisk entropy–geometry continuation** · [Unified report](Report.pdf) · [Four-plate atlas](atlas/Obelisk-atlas.pdf) · [Proof and replay ledger](Verification.md)
 
+**Follow-up on the 294 contexts** · [The packet signs, pivotality and the weight obstruction](intrinsic/README.md) · [Eight-page proof](intrinsic/Packet.pdf)
+
 ## Recovery before interpretation
 
 The [source reconstruction and dependency diagram](history/README.md) start with the midnight principle. A reading preserves a question exactly when every pair it merges agrees on the answer. For a reusable record, *all admitted continuations*, including their availability, become questions. The [early geometry](Geometry.md) supplies a sharp counterexample to careless reuse. Several rim directions fold to one pole, but their next accepted probes can differ.
