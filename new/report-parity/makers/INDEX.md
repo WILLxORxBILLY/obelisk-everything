@@ -73,3 +73,9 @@ The actual products of the two control tables have the [native word check](nativ
 The clean build includes 19 study modules and two dependencies from [the six-state commit](https://github.com/WILLxORxBILLY/obelisk-everything/commit/e8262d06e74bb46f4cb543e4614e8700e7a109e7). Replay needs that commit in local history. The shared compiler driver now accepts these two pinned inputs from this study. Its default pins are unchanged.
 
 [Native derivation and limits](native/VOLUME.md) · [program](native/Volume.obl) · [receipt](native/Volume.json) · [Lean certificate](native/Volume.cert.lean) · [177 reports](native/Volume.lean.log) · [replay](native/replay_volume.py) · [run log](native/replay_volume.log). Use the same command as for Makers with `replay_volume.py`. All 48 judgments passed, all 48 independent reversals failed. The same unused import is omitted after raw certify exits 2.
+
+## Partial associativity and group realizations
+
+[Proof and qualifications](COLOURS.md) · [Paths](Paths.lean) · [8 reports](logs/Paths.log) · [clean build](logs/paths-lean.txt) · [independent enumeration](paths.py) · [run](logs/paths.txt).
+
+`python3 -IB paths.py` verifies the binary ranks, representatives, orbits, group models and transport tests. The affine rows use zero input bits. Both sides have identical coefficients of the input bits. For transport the actor bit cancels too, since comparison with the output is the sum of the two input comparisons. The last four-case check uses only the six internal turns as hypotheses. The [word calculation](native/VOLUME.md) realizes the monochromatic case.

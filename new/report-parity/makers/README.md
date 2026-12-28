@@ -73,3 +73,7 @@ The register gives a binary comparison and a turn on meanings. The hypotheses th
 ## All fifteen gaps
 
 [Thirty readings](EDGES.md) connects the minimum on one triangle to the actual six sites. Ten path equalities suffice to glue the twenty triangles with cyclic return. A faithful group realization then generates exactly 64 elements, and a central square root of the common sign is unavoidable. The [native example](native/VOLUME.md) exhibits the other two lifts of each gap and their opposite squares.
+
+## Recognizing group realizability
+
+[The path test](COLOURS.md) drops cyclic return. The two possible bracketings of already defined products agree exactly for tables admitting faithful group realizations. The six sites then split into two colour classes, possibly with one empty. The parity of the class size determines whether 32 elements suffice or 64 are necessary.
