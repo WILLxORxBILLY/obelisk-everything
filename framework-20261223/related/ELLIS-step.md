@@ -1,12 +1,12 @@
 **Saved by the framework session, Dec 28. Notes before reading:**
-- The report matches the sha256 the session gave (`85a4b835…`). It was written at Billy's yes to "force what a step is".
-- Lean: `checks/EllisCarry.lean` (Mathlib v4.15.0), `checks/EllisStep.lean` (core, 14 s) and `checks/EllisSheet.lean` (core, 69 s). All match the session's sha256 and compile (exit 0, no `sorry`, standard axioms only). `checks/ellis/computed/StepComputed.lean` (the session's `Computed.lean`) is a program, not a proof, and was not rerun here; the table of section 5 and the 1,536 rest on it.
-- `.obl`: `checks/ellis/obl/tenth/` holds S1 and its generator. `gen.sh` (read before running, text only) rewrites S1 byte for byte. `obelisk-lang run` decides all 35 judgments, and a planted false judgment is rejected (exit 2). It ran on the stand-in core.
-- Limits, as the report states them: "a step must carry" rests on the least added distinction (section 3, the session's reading, and its weakest link); "who is asked" is F21's `view`, a formulation's; the Nauru graph is by citation; the 24 acts were listed on one edge. Whether any of it enters the chain is Billy's decision.
+- The report matches the sha256 the session gave (`9937aed2…`). It replaces the first version (`85a4b835…`, saved here for an hour) after the framework session's attack: "a step must carry" and "1,536 with nothing left out" are taken back.
+- Lean: `checks/EllisCarry.lean` and `checks/EllisEnds.lean` (Mathlib v4.15.0); `checks/EllisStep.lean`, `checks/EllisSheet.lean` and `checks/EllisKept.lean` (core; `EllisKept.lean` is the session's `Kept.lean`, written by `checks/ellis/computed/gen_kept.sh`, which was read first and rerun here, and rewrites it byte for byte). All match the session's sha256 and compile (exit 0, no `sorry`, standard axioms only). `checks/ellis/computed/StepComputed.lean` and `Ninety.lean` (built from it as the session described, and matched) are programs, not proofs, and were not rerun here.
+- `.obl`: `checks/ellis/obl/tenth/` holds S1 and S2 and their generators. `gen.sh` and `gen2.sh` (read before running, text only) rewrite them byte for byte. `obelisk-lang run` decides all 39 judgments, and a planted false judgment in each file is rejected (exit 2). They ran on the stand-in core.
+- Limits, as the report states them: whether a step carries is one supplied bit, and the least choice is that it does not; that a step of `Kept.lean` does not depend on the example route is argued in its comment; the loop counts on the 96 are computed; the Nauru graph is by citation. Whether any of it enters the chain is Billy's decision.
 
 # What is a step?
 
-Agent-written, Dec 28, 2026. Tenth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed.
+Agent-written, Dec 28, 2026. Tenth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. **Corrected the same day** after the framework session attacked it. This page replaces the first version. No Python. Nothing in the repository was changed.
 
 The question left by `ELLIS-route.md`: a route passes places as well as edges. What does one step do?
 
@@ -14,112 +14,115 @@ The question left by `ELLIS-route.md`: a route passes places as well as edges. W
 
 ---
 
+## What is taken back
+
+- **"A step must carry" is not forced.** The first version said that the turn by the edge alone does not say where a route ends, so that the end must be written beside it. That is wrong. If you know where the route began, the edges it used an odd number of times tell you where it ended. [Lean, every net: `uses_tell_the_ends`]
+- **"1,536 with nothing left out" is wrong.** It counted differences that no item present can see. The right number is **96**.
+
 ## The answer
 
-1. **A step that really takes you from one place to the next is two firings:** the place you leave with the edge, then the edge with the place you reach. Each firing leaves an item, and you turn by that item. No other single turn carries the one to the other.
-2. **The step of `ELLIS-route.md` does not do this.** The turn by the edge alone makes the place u into u + e. It never reaches w. I had written the end of the route beside it by hand.
-3. **With a step that carries, the order matters again.** On the places, a step exchanges two of them. So `ELLIS-route.md` is right only for the turn by the edge alone.
-4. **How big the net is then depends on who is asked.** The traveller alone sees 4 places. The four places together see 24. If nothing is left out, there are 1,536.
-5. **No reading gives three directions.** What the places see is again a closed flat sheet. What everything sees is not flat, and near each place it looks like a tree.
+1. **Two steps are left, and the register does not choose between them.** One is the turn by the edge. The other takes the place you leave to the place you reach. It is two firings: the place with the edge, then the edge with the next place.
+2. **They give different nets.** The turn by the edge gives 32 places, and the order of a route is forgotten. The step that carries gives 96, and the order matters.
+3. **Both nets are closed, and neither has three directions.** The 32 places are a flat sheet. The 96 are not a sheet.
+4. **So one bit is supplied:** does a step turn the place you leave into the place you reach?
 
 ---
 
 ## 1. Admissible
 
-A step goes from a place u to a place w along their shared edge e. By decision 3 (P2), it may use only these three. So it is made of three turns: by u, by w, and by e.
+By decision 3 (P2), a firing uses no anchor beyond the pair it decides. Two places are silent to each other, so the pair of places decides nothing. A step is therefore a chain of acts, and each act stays inside one pair: a place and an edge.
 
-**They make 24 different acts, and no more.** [Lean: `all_acts`]
+- **On one pair there are six acts.** Four are undone by the act back. Two of these take x to y, and one of the two is a single turn: the turn by x + y. [Lean: `one_pair`]
+- More widely, take everything that can be made of the turns by u, by w and by their edge e. That is 24 acts, and no more. [Lean: `all_acts`]
 
 ## 2. What survives
 
-An edge has no direction in the bare register (step 26d). So the step back, which is the same act with u and w exchanged, must undo the step. **Ten acts are left.** [Lean: `ten_and_four`, `the_other_six`]
+An edge has no direction in the bare register (step 26d). So the step back must undo the step. **Of the 24, ten are left.** [Lean: `ten_and_four`, `the_other_six`]
 
 | Acts | How many | Does it take u to w? |
 |---|---|---|
 | The edge is never used | 2 | no |
-| The turn by the edge, with or without turns by the places round it | 4 | no |
-| **Acts that carry** | **4** | **yes: they exchange u and w** |
+| The turn by the edge, with or without turns by the places round it | 4 | no: u becomes u + e, or stays apart from w |
+| Acts that carry | 4 | yes: they exchange u and w |
 
-All four that carry do the same to the places. [Lean: `same_on_places`]
+The four in the middle give nets of the same size, and so do the four that carry. [Computed]
 
-## 3. The least one
+## 3. The two steps, side by side
 
-- **Only one turn carries x to y: the turn by x + y.** That is the item which the firing of x and y leaves. [Lean, every net: `only_one_turn`, `exchanges`]
-- **Two places are silent to each other, so nothing fires between them.** No single turn takes u to w. [Lean, every net: `places_need_the_edge`] The way goes by the edge, which is other to both.
-- **So the step is u, then e, then w:** turn by u + e, then by e + w. It takes u to w and w to u. The step back undoes it. Every other place stays. [Lean, every net: `carries`, `back`, `others_stay`; .obl: S1]
-
-Why must a step carry? With the edge's turn alone, the act does not say where the route ends. That has to be written beside it. With a step that carries, the act says it: the end is where the first place has gone. So one thing less is supplied. [Mine]
-
-## 4. What this does to a route
-
-- **Once round a triangle** brings you back and exchanges the two places you passed. [Lean: `triangle`; .obl: S1]
-- **Twice** is nothing for the places, but not for the edges. **Four times** is nothing for everything. [Lean: `triangle`; .obl: S1]
-- **Order matters.** Round 0120 and then 0230 is not the same as the other way about, even for the places. With the edge's turn alone it is the same. [Lean: `order_matters`; .obl: S1]
-
-## 5. The net, and who is asked
-
-Tell a place by the route to it, as in `ELLIS-route.md`. Two routes are the same when they do the same to what is asked. [Computed; the 24 also in Lean]
-
-| Asked | Turn by the edge alone | A step that carries |
+| | Turn by the edge | The step that carries |
 |---|---|---|
-| The place you started from | 16 | **4** |
-| All four places | 32 | **24** |
-| Places and edges: nothing left out | 32 | **1,536** |
+| Turns | one | two: by u + e, then by e + w |
+| By what | an item of the start | two items that firing leaves |
+| Is an order needed? | no | no: the two items are silent to each other [Lean: `no_order`; .obl: S2] |
+| Does it say where the route ends? | yes, if the beginning is known | yes, if the beginning is known |
+| Does u become w? | no | yes |
 
-All four steps that carry give the same numbers.
+- **Only one turn carries x to y: the turn by x + y.** [Lean, every net: `only_one_turn`, `exchanges`] So no single turn takes a place to another place. [Lean, every net: `places_need_the_edge`]
+- The step u, e, w takes u to w and w to u. The step back undoes it, and every other place stays. [Lean, every net: `carries`, `back`, `others_stay`; .obl: S1]
 
-**The places see 24.** They tell who is where: four places for the traveller, times six arrangements of the other three. [Lean: `twenty_four`]
+**By the least added distinction, the turn by the edge wins:** one turn, by an item already there. **If a step must turn the place you leave into the place you reach, the other wins.** I find nothing in the register that asks for this. [Mine]
 
-- No loop is shorter than six edges, and each place has three loops of six, one for each pair of edges. [Lean: `one_for_each_pair`] So a half of a loop has three edges. It is charged, and firing makes it, as in the eighth run.
-- 24 places, 36 edges and 12 loops of six make a closed sheet. [Lean: `closed_sheet`] The net is known as the Nauru graph. It lies on a torus as 12 hexagons.
-- **Here empty does not mean flat.** With every place even, 4 patterns are left, and 3 of them are not flat, as on the cube. [Lean: `empty_patterns`] On the 32 places of `ELLIS-route.md`, empty did mean flat. So that result depends on what a step is.
+## 4. What carrying does to a route
 
-**Everything sees 1,536.** That is 24 times 64. The 64 are the closed routes that put every place back. They are again by twos: each is nothing when done twice, and their order does not matter. [Computed]
+- **Once round a triangle** brings you back and exchanges the two places you passed. **Twice** is nothing for the places, but the edges still show it. **Four times** is nothing. [Lean: `triangle`; .obl: S1, S2]
+- **Order matters.** Round 0120 and then 0230 is not the same as the other way about, even for the places. With the turn by the edge it is the same. [Lean: `order_matters`; .obl: S1]
 
-- The first loops have 12 edges, six of them at each place: a triangle four times, or a square three times. [Computed]
-- A half then has six edges. It is **not** charged, so firing does not make it. The two halves still give the law (`ELLIS-endless.md`, section 2), but not by charged turns that firing supplies.
-- Up to five steps away, the net is a tree. It is closed, but it is not a sheet, and not space.
+## 5. The nets
 
-## 6. Which one is forced?
+Tell a place by the route to it, as in `ELLIS-route.md`. What can tell two routes apart? By step 83 the start items are kept. So each turned item can be compared with each kept one, and that is all the comparison can say (F21, F22).
 
-- *That a step carries:* by the least added distinction, in section 3. [Mine]
-- *Who is asked:* F21 calls this `view`, and says that it "belongs to the formulation". If nothing may be left out without a reason (D7), the answer is **1,536**. To get the flat sheet, one must leave out the edges, and that is an added choice. [Mine]
+| Asked | Turn by the edge | The step that carries |
+|---|---|---|
+| The place you started from | 16 | 4 |
+| The four places | 32 | 24 |
+| **All ten start items** | **32** | **96** |
 
-**So the flat sheet is not forced, and neither is space.** What the register gives, with nothing added and nothing left out, is a closed net of 1,536 places with no clear number of directions.
+[Lean: the 96 (`different`, `closed`, `reached`), the 24 (`twenty_four`), and the 32 (`EllisTwos`). Computed: the rest]
 
-## 7. What this changes, and what is supplied
+**Why not 1,536.** That is the number of different transformations. But 16 of them at a time differ only by loops of edge charges. A loop is silent to every start item, and so to everything made from them. [Lean, every net: `unseen`; `loops_unseen`; .obl: S2] Only an item with x alone on an edge would see it, and the start has none.
 
-- `ELLIS-route.md`: every theorem stands, for the turn by the edge. Its first answer, "the order is forgotten, and this is forced", needs "if a step is the turn by the edge alone". Its 32 places need the same. So does step 87 of `CHAIN.md`.
-- `ELLIS-route.md`, section 4: "empty means flat" holds on the 32 places, and not on the 24.
-- `ELLIS-endless.md`: its endless net counts uses of edges, forward less back. A step that carries does not count that way at all.
+**The 96 places.** [Computed, except the number]
+
+- The shortest loops have 8 edges. There are six at each place, two for each pair of edges.
+- Half of such a loop has 4 edges. It is **not** charged, so firing does not make it. The two halves still give the law (`ELLIS-endless.md`, section 2), but not by charged turns that firing supplies.
+- Each edge is in four of these loops, so the net is not a sheet. Of its 49 independent loops, these give 48. One is left.
+- With every place even, 9 free bits are left. So it can be empty and not flat.
+
+**The 24 places,** if only places are asked. They tell who is where. They make a closed flat sheet with three loops of six at each place, one for each pair of edges. [Lean: `one_for_each_pair`, `closed_sheet`] The net is known as the Nauru graph. With every place even, 4 patterns are left, and 3 are not flat. [Lean: `empty_patterns`] To get this net, one must leave the edges out, and that is an added choice.
+
+## 6. What this changes, and what is supplied
+
+- `ELLIS-route.md`: every theorem stands. Its answer needs "if a step is the turn by the edge". That step is the least one, so its 32 places keep their standing as the least net.
+- `ELLIS-route.md`, section 4: "empty means flat" holds on the 32 places, and not on the 24 or the 96.
 
 **Supplied now:**
 
 1. The tetrahedron: the least net, with no edge singled out.
 2. That a place is told by the route to it.
-3. That a step carries, on the argument of section 3.
-4. Who is asked.
-5. The names.
+3. Whether a step carries. The least choice is that it does not.
+4. The names.
 
 **The next reduction is item 2.** Every net since the eighth run comes from telling a place by the route to it. By its profile alone there are four places. The question to force is: does anything in the register ask for more than four?
 
-## 8. How it was checked
+## 7. How it was checked
 
-- Lean 4.15.0. Three files, 22 theorems, no gaps, only standard axioms where printed. `Carry` uses Mathlib v4.15.0. `Step` and `Sheet` are core only.
-- One `.obl` file, 35 judgments, all satisfied. A planted false judgment was rejected. It ran on the stand-in core.
-- The table in section 5 and the 1,536 are from `Computed.lean`. They are counts, not proofs.
+- Lean 4.15.0. Five files, 32 theorems, no gaps, only standard axioms where printed. `Carry` and `Ends` use Mathlib v4.15.0. `Step`, `Sheet` and `Kept` are core only.
+- Two `.obl` files, 39 judgments, all satisfied. A false judgment was planted in each, and both were rejected. They ran on the stand-in core.
+- `Kept.lean` lists the 96 classes with one example route's result for each. That a step does not depend on the example is argued in its comment.
+- `Computed.lean` counts transformations of all 12 bits, so its "everything" includes x alone on an edge, which is not in the start. `Ninety.lean` counts what the start items see.
 - The 24 acts were listed on one edge of the tetrahedron. They depend only on how u, e and w compare, so they are the same on every net. [Mine]
-- F21 was read at the source. Steps 26d and 87 were read in `CHAIN.md`. Decision 3 as P2 is taken from step 79.
+- F21 and F22 were read at the source. Steps 26d, 79, 83 and 87 were read in `CHAIN.md`.
 - That the 24-place net is the Nauru graph: that graph is defined as the exchanges of the first entry with each of three others, which is what `next` does. I read this in the source below, and did not check it further.
 
 | File | Holds |
 |---|---|
-| `Carry.lean` | Section 3, every net |
-| `Step.lean` | Sections 2 and 4, the tetrahedron |
-| `Sheet.lean` | Section 5, the 24 places |
-| `Computed.lean` | Section 5, the table |
-| `S1_a_step_that_carries.obl` | Sections 3 and 4 |
-| `gen.sh` | Writes it |
+| `Carry.lean`, `Ends.lean` | Section 3, every net |
+| `Step.lean` | Sections 1, 2 and 4, the tetrahedron |
+| `Kept.lean` | Section 5, the 96; section 1, one pair |
+| `Sheet.lean` | Section 5, the 24 |
+| `Computed.lean`, `Ninety.lean` | Section 5, the counts |
+| `S1`, `S2` `.obl` | Sections 3 to 5 |
+| `gen.sh`, `gen2.sh` | Write S1; S2 |
 
 ## Source
 
