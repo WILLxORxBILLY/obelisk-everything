@@ -1,0 +1,28 @@
+fibre: every labelled starting table with an edge, 2 to 5 items: 1094 cases; 80 steps each
+A1 = repeat pair order = lex  
+   a step happens                                   ForcedTrue
+   no last step (still running at step K)           ForcedTrue
+   one act repeated from the second step on         ForcedTrue
+   every meaning of the positive closure reached    Free
+   more than one new meaning                        ForcedFalse
+A1 = repeat pair order = colex
+   a step happens                                   ForcedTrue
+   no last step (still running at step K)           ForcedTrue
+   one act repeated from the second step on         ForcedTrue
+   every meaning of the positive closure reached    Free
+   more than one new meaning                        ForcedFalse
+A1 = once   pair order = lex  
+   a step happens                                   ForcedTrue
+   no last step (still running at step K)           ForcedTrue
+   one act repeated from the second step on         ForcedFalse
+   every meaning of the positive closure reached    Free
+   more than one new meaning                        Free
+A1 = once   pair order = colex
+   a step happens                                   ForcedTrue
+   no last step (still running at step K)           ForcedTrue
+   one act repeated from the second step on         ForcedFalse
+   every meaning of the positive closure reached    ForcedTrue
+   more than one new meaning                        Free
+the round process (three rounds) equals the A1 = once, colexicographic execution, item by item, in 728 of 728 tested cases: True
+PASS with the tie-break .obl supplies, a step happens and there is no last step for both execution laws and both pair orders; growth needs A1 = once, and reaching every meaning needs an order that does older pairs first; the round process is exactly that execution
+A1 = once, lexicographic: every step led by the lowest item with a positive partner: True; a starting positive pair never performed in 80 steps: 1052 of 1094 starts

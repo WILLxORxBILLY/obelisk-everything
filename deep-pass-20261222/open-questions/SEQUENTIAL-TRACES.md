@@ -1,5 +1,7 @@
 # The bare frame with the register's own traces: ordered single acts (Dec 26, corrected Dec 28)
 
+> **Superseded in part (Dec 28):** this file models selection with no tie-break. D7 requires one, and .obl supplies it (core invariant 5). With it, a step happens and there is no last step; see `OBL-TIEBREAK.md`.
+
 Agent-written, 2026-12-26 (UTC); corrected 2026-12-28 after audit L3. Billy: "Follow the math and logic and theory and obelisk foundations, that is how we answer all questions". Check: `../tools/sequential_forcing_check.py` (run with argument 6; log beside it).
 
 ## Why this question

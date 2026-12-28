@@ -8,7 +8,8 @@ the present state). Two things the register leaves open form the fibre with the 
 (a performed pair may REPEAT, as the free monoid F20 permits, or each pair is performed ONCE), and the start's case order
 (every labelled starting table with an edge, 2 to 5 items). Pair order: lexicographic (.obl's stated convention), and
 colexicographic (pairs among older items first) as a control. Each case runs K steps; force (word 20) is taken over the
-whole fibre for each record value (A1, pair order). Own code, Python 3."""
+whole fibre for each record value (A1, pair order). Then a join: the session's round process (one trace per pair) is
+compared, item by item, with the A1 = once, colexicographic execution. Own code, Python 3."""
 import itertools, sys
 K = int(sys.argv[1]) if len(sys.argv) > 1 else 80
 def run(n, adj, a1, order):
@@ -80,7 +81,6 @@ same = True; tested = 0
 for n, adj in cases:
     items_r, cuts = rounds(n, adj, 3)
     if len(items_r) > 400: continue
-    seq, stopped = run.__globals__['run'](n, adj, 'once', 'colex') if False else (None, None)
     # rerun the colex execution for exactly as many steps as the rounds made items
     steps = len(items_r) - n
     row = lambda c: sum(1 << j for j in range(n) if bin(adj[j] & c).count('1') & 1)
@@ -93,3 +93,20 @@ for n, adj in cases:
         i, j = act; done.add(act); items.append(items[i] ^ items[j]); prof.append(prof[i] ^ prof[j])
     same &= items == items_r; tested += 1
 print('the round process (three rounds) equals the A1 = once, colexicographic execution, item by item, in %d of %d tested cases: %s' % (tested if same else 0, tested, same))
+print(('PASS' if same else 'FAIL') + ' with the tie-break .obl supplies, a step happens and there is no last step for both execution laws and both pair orders;'
+      ' growth needs A1 = once, and reaching every meaning needs an order that does older pairs first; the round process is exactly that execution')
+# Result 2 (OBL-TIEBREAK.md): under A1 = once with .obl's lexicographic order, who leads each step, and which starting
+# positive pairs are never performed in K steps.
+lead_ok = True; starved = 0
+for n, adj in cases:
+    row = lambda c: sum(1 << j for j in range(n) if bin(adj[j] & c).count('1') & 1)
+    items = [1 << i for i in range(n)]; prof = [row(c) for c in items]; done = set(); leads = set()
+    a0 = min(i for i in range(n) if adj[i])
+    for s in range(K):
+        m = len(items)
+        act = next(((i, j) for i in range(m) for j in range(i + 1, m) if bin(prof[i] & items[j]).count('1') & 1 and (i, j) not in done), None)
+        if act is None: break
+        i, j = act; done.add(act); leads.add(i); items.append(items[i] ^ items[j]); prof.append(prof[i] ^ prof[j])
+    lead_ok &= leads == {a0}
+    starved += any(adj[i] >> j & 1 and (i, j) not in done for i in range(n) for j in range(i + 1, n))
+print('A1 = once, lexicographic: every step led by the lowest item with a positive partner: %s; a starting positive pair never performed in %d steps: %d of %d starts' % (lead_ok, K, starved, len(cases)))

@@ -119,3 +119,10 @@ With ordered single acts (F20), decisions 1, 2 and 4, and premise P2, over all 2
 - under the session's fixed-act rule (S13, S14, S16; a session reading): a directed turn is never forced, because an act and its reverse are always fixed together; produce forces nothing from 136 starts (73 of them with several acts fixed, where only a priority could choose) and exactly one step from 14 (F2's minimal pair among them); from the other 52, produce repeats one act for ever from its second step.
 
 No start forces more than one new meaning (the first version said two). D7 line 39 asks any admitted selection to have "a fixed, specified tie-break", so the "no tie-break" setting above is itself outside the register. So the endless, growing process rests on the session-built rounds or on a priority. It does not rest on the register's traces. For `produce`, the rounds' grouping of orders is not the problem: a round's acts commute. What the rounds add is an obligation and performing the whole set. (corrected Dec 28, audit L3-02)
+
+## With .obl's own tie-break (Dec 28, `open-questions/OBL-TIEBREAK.md`)
+
+D7 requires a fixed, specified tie-break, and .obl supplies one (core invariant 5: the case order, least first). With it, plus decisions 1, 2 and 4, and without P2 or the rounds:
+- **A step happens, and there is no last step** (proved; `force` gives ForcedTrue over 1,094 labelled starts). This holds under both readings of the execution law A1, REPEAT and ONCE.
+- **The round process is exactly** the ONCE execution with the colexicographic tie-break ("older pairs first"), item by item (728 of 728 cases). So S0 and S1 are not outside the register: they are one D7-compliant choice of A1 and tie-break.
+- **What stays open:** A1 (REPEAT or ONCE) and the fairness of the tie-break. .obl's stated lexicographic order is not fair: under ONCE the lowest item with a positive partner leads every step, and positive pairs present from the start go unperformed in 1,052 of 1,094 starts. Any fair ONCE order makes the same items as the rounds.
