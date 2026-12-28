@@ -1,16 +1,16 @@
 # The symmetry premise, followed through (Dec 24)
 
-Agent-written, 2026-12-24. Check: `../tools/symmetry_premise_check.py` (log beside it), exhaustive at N = 4 over all 362,880 relabelings of the nine items left by the stopped world under reading I. Quotes Q316 to Q322, all exact. Where a sentence is my reading, it says so.
+Agent-written, 2026-12-24. Check: `../tools/symmetry_premise_check.py` (log beside it), exhaustive at N = 4 over all 362,880 relabelings of the nine items left by the stopped world under reading I (3 base items and 6 traces: two traces per positive pair, one for each order, a session choice; the counts 1,296 and 27 below depend on it (corrected Dec 28, audit L1-42)). Quotes Q316 to Q322, all exact. Where a sentence is my reading, it says so.
 
-## The rule in the register
+## A rule in the Blueprint (collection guidance, not the register) (corrected Dec 28, audit L1-26)
 
-"A deterministic choice respecting relabeling must be fixed by every symmetry of the visible situation." (Q316). And when that leaves several acts: "If symmetry defeats individual choice, retain the invariant set, use an authorized priority or record an unresolved conflict." (Q317). The other session's correction (`beal-pickup-20261223/NEW-RESULTS.md`, 11b, branch `claude/charming-lamport-jwhw0a`) notes that continuation is forced only on the first option.
+"A deterministic choice respecting relabeling must be fixed by every symmetry of the visible situation." (Q316). And when that leaves several acts: "If symmetry defeats individual choice, retain the invariant set, use an authorized priority or record an unresolved conflict." (Q317). The other session's correction (`beal-pickup-20261223/NEW-RESULTS.md`, 11b, branch `claude/charming-lamport-jwhw0a`) notes that continuation is forced only on the first option. That holds only if "retain the invariant set" is read as performing every act in it, a session stretch; read as keeping the set unresolved, nothing is forced. (corrected Dec 28, audit L1-28)
 
-Followed through, the premise splits into three parts. One is derived. One is a choice that the register places in a formulation. One fails without the first.
+Followed through, the premise splits into three parts. One rests on P1 (Billy's decision 4, "Present state only", read as P1). (corrected Dec 28, audit L1-29) One is a choice that the register places in a formulation. One fails without the first.
 
 ## Part 1, derived given P1 (see the corrected section below): a trace is treated exactly as the item with its profile
 
-- D1: "Everything else must be built from queries." (Q318). So a law of what is performed is built from queries.
+- D1: "Everything else must be built from queries." (Q318). If the law of what is performed is built from queries (a premise; D7 lists A1 as a model assumption), then the steps below follow. (corrected Dec 28, audit L1-30)
 - F3: "`q_a(x) = D(a, x)`. `x` is the probe, `q_a(x)` the outcome" (Q319). A query reads its argument only through comparison.
 - Reading I: a trace item is compared through its profile.
 - So any such law treats each trace item exactly as the base item with the same profile. Checked (3).
@@ -18,26 +18,26 @@ Followed through, the premise splits into three parts. One is derived. One is a 
 
 ## Part 2, a choice: no priority among items of different profile
 
-The law may still single out particular profiles. Example: perform x against y only. That law reads only profiles, so it meets part 1, and F2 read as witnessed holds. Run under reading I, it makes one comparison and one trace (profile x + y), and then nothing more is selected. Checked (4). This is the register's second option, an authorized priority.
+The law may still single out particular profiles. Example: perform x against y only. That law reads only profiles, so it meets part 1, and F2 read as witnessed holds. Run under reading I, it makes one comparison and one trace (profile x + y), and then nothing more is selected. Checked (4). This is the Blueprint's second option, an authorized priority. (corrected Dec 28, audit L1-27)
 
-Without a priority, the law is fixed by every symmetry of the comparisons, and the run never stops: 6, 48, 2,112, 3,134,208 comparisons in the first four rounds at N = 4. Checked (5).
+In a session-built round process (every unperformed positive ordered pair performed together, each round), the rounds grow: 6, 48, 2,112, 3,134,208 comparisons in the first four rounds at N = 4. Checked (5). With the register's ordered single acts nothing endless is forced (`SEQUENTIAL-TRACES.md`). (corrected Dec 28, audit L1-31)
 
 **Where a priority could come from.** F12 puts selection in a formulation: 𝒜 is the "**home of A1 (execution law) and A2 (selection)**" (Q320), and "Assumptions are no longer global: constant availability, R1, finiteness, the execution law and selection are _components of a formulation_." (Q321).
 
-My reading: in the bare frame, with no formulation, nothing authorizes a priority and there is no obligation to record a conflict against. So only the first option is open there, and every step forces a later one. Within a formulation, 𝒜 can supply a priority, and then nothing here forces a next step. A stop is then a fact about a formulation, not about otherness.
+Withdrawn (corrected Dec 28, audit L1-32). This paragraph claimed that in the bare frame only the first option is open, so every step forces a later one. In the bare frame there is no execution law (F12, F18, F20), so nothing is forced. In the Blueprint the rule follows "An accepted obligation plus a unique viable first act forces that choice"; with no obligation, nothing is forced. When A2 is admitted, D7 requires "a fixed, specified tie-break", which is a priority.
 
 ## Part 3: if the law could see derivation, stopping is consistent
 
-Let the law also see which trace came from which items. Then only 6 symmetries remain at N = 4, and the stopped world is fixed by all of them. Checked (2). So part 1 is doing real work: continuation needs a law that cannot see derivations. D1 and F3 give exactly that.
+Let the law also see which trace came from which items. Then only 6 symmetries remain at N = 4, and the stopped world is fixed by all of them. Checked (2). So part 1 is doing real work: continuation needs a law that cannot see derivations. Billy's decision 4 (present state only), read as P1, gives that; D1 and F3 do not force it. (corrected Dec 28, audit L1-33)
 
 ## How the pieces fit (my reading)
 
-Items are many: under reading I, derivations exist as distinct items (F13: no silent rewriting). The law is blind to how an item was made: it is built from queries, and queries see only comparisons. Existence counts derivations, and action counts meanings. That is F13's own split: "a query's _profile_ is its meaning; its _derivation_ is its trace." (Q276).
+Items are many: under reading I, derivations exist as distinct items (F13: no silent rewriting). Under P1 (Billy's decision 4, read as P1), the law is blind to how an item was made. (corrected Dec 28, audit L1-34) Existence counts derivations, and action counts meanings. That is F13's own split: "a query's _profile_ is its meaning; its _derivation_ is its trace." (Q276).
 
 ## Limits
 
 - The Dec 23 synthesis warns that algebraic presence is not participation: "A derived profile is not self-admitting" (Q322), and "A roster supplied by the compiler is not a derivation of enlistment." So a trace item taking part is Billy's reading-I decision, not something derived.
-- "Bare frame means no priority" is my reading of F12, not a register statement.
+- "Bare frame means no priority" is my reading of F12, not a register statement. D7 requires any admitted selection to be "a total function of the agent's record with a fixed, specified tie-break." A fixed tie-break is a priority, so this reading is in tension with D7 wherever selection exists. (corrected Dec 28, audit L1-32)
 - Exhaustive at N = 4 only. The other session's swap result covers N = 16.
 
 ## What the grammar gives, and what it does not (Dec 24; corrected Dec 25 after audit)
@@ -45,7 +45,7 @@ Items are many: under reading I, derivations exist as distinct items (F13: no si
 Billy's condition for adopting "no priority in the bare frame": "As long as it's grounded in obelisk framework and .obl. Like follow the math and logic". Version 42 said the condition was met and called the premise "a theorem of the grammar". An independent audit (`../audit-20261225/E.jsonl`, E-01 to E-04, E-22) showed that this overstated it. I checked the main points again. What holds:
 
 **The classification holds** (`../tools/bare_law_check.py`, exhaustive at N = 4 and 16):
-- A law about whether the pair (u, v) is performed, whose leaves are anchored only at u and v, has four leaves. Self-silence and symmetry reduce them to 0 and the comparison itself, and `other` and `change` give back only those two. So the only such laws are "nothing" and "every positive comparison". With the constant 1, add "every silent pair" and "everything".
+- For laws of the session's form "perform (u, v) iff f(u, v)" (not the register's; F20 has ordered single acts) (corrected Dec 28, audit L1-35): a law about whether the pair (u, v) is performed, whose leaves are anchored only at u and v, has four leaves. Self-silence and symmetry reduce them to 0 and the comparison itself, and `other` and `change` give back only those two. So the only such laws are "nothing" and "every positive comparison". With the constant 1, add "every silent pair" and "everything".
 - Every one of these that performs some positive comparison performs all of them.
 - The audit also checked that adding leaves anchored at the pair's produced item u + v, at turned items, or the zero query [p,p] (F6) leaves the list unchanged.
 
@@ -54,18 +54,18 @@ Billy's condition for adopting "no priority in the bare frame": "As long as it's
 - A third anchor allows 64 laws at N = 4 and 128 at N = 16, most of them singling the anchor out (checked). Limiting a law to anchors at u and v is exactly "single out nothing". That is the no-priority premise restated.
 - Part 1 above ("derived") rests on a premise too. It assumes the law of what is performed reads items only through their profiles. The register leaves room for the opposite. F13: "The distinction becomes operational only once 𝒜 includes interactions that consume, disclose or alter permissions (A1)." (Q288). F20: the law is "presumably `𝒜` as a function of h" (Q302), and the trace h records derivations.
 - The "bare frame" still uses parts that F12 assigns to a formulation (Q321): an execution law, R1 (which `change` needs), and finiteness. A law over all pairs (u, v) is also a two-place schema, close to the binders D3 excludes (Q323).
-- The register rule used throughout, "A deterministic choice respecting relabeling must be fixed by every symmetry of the visible situation." (Q316), is from the Blueprint, not Billy's register (D1 to D7, F1 to F22). In context it follows an accepted obligation.
+- The rule used throughout, "A deterministic choice respecting relabeling must be fixed by every symmetry of the visible situation." (Q316), is from the Blueprint, not the register (D1 to D7, F1 to F22). (corrected Dec 28, audit L1-38) In context it follows an accepted obligation.
 - In .obl, `bit` is a built-in word (Q328), so the constant 1 is not only "supplied" there. Linking .obl `case` and `model` to F12's formulation is my reading.
 
 **So the symmetry premise is two choices, not a theorem.**
 - P1: the law of what is performed reads meanings (profiles) only, not derivations.
 - P2: the law uses no anchor beyond the pair it decides, so no priority.
 
-Given P1 and P2, decision 1 (F2 read as witnessed) and decision 2 (reading I), the only law performs every positive comparison, and every step forces a later one.
+Given P1 and P2, decision 1 (F2 read as witnessed) and decision 2 (reading I): without the constant 1, the only two-anchor law meeting decision 1 performs every positive comparison (with 1, "everything" also qualifies). Endless continuation follows only in the session-built round process with the Blueprint line read as "perform". (corrected Dec 28, audit L1-36) D7 requires a fixed tie-break for any admitted selection, which is a priority; so P2 is in tension with D7 wherever selection exists.
 
-## Decision (Billy, Dec 24, in chat), and its condition
+## Billy's conditional answer (Dec 24, in chat); not a decision (corrected Dec 28, audit L1-37)
 
-Billy adopted "no priority in the bare frame" on the condition that it be grounded in the framework and .obl. I told him the grounding was shown. After audit, that is not right: the grammar classifies the laws that use no third anchor, but it does not exclude a third anchor. The register places anchors and the execution law in a formulation. So the condition is not met by the argument given. The decision stands only as the two premises P1 and P2 above, until Billy decides. The register files in the collection are not changed.
+Billy answered conditionally: "As long as it's grounded in obelisk framework and .obl. Like follow the math and logic". (corrected Dec 28, audit L1-37) I told him the grounding was shown. After audit, that is not right: the grammar classifies the laws that use no third anchor, but it does not exclude a third anchor. The register places anchors and the execution law in a formulation. So the condition is not met by the argument given. So there is no decision: P2 is a premise sessions use. P1 is now read from Billy's decision 4 (below). (corrected Dec 28, audit L1-37) The register files in the collection are not changed.
 
 ## What the earlier theorems say about P1 and P2, and Billy's decision (Dec 25 to 26; corrected after the third audit)
 
@@ -78,7 +78,7 @@ Billy, asked whether to accept P1 and P2: "Idk, just follow the math and logic a
 - **The source itself warns:** "If only participating pairs are transformed, justify the extension to a carrier-wide map before invoking the result." (Q349)
 - **Applying it to the bare process is my reading.** The process adds new trace items instead of rewriting targets. What fits the theorem's form is this: for each actor, the produced items are exactly its turned targets.
 
-**2. Which item acts.** Every earlier policy theorem assumes anonymity: "Uniformity under relabeling adds the further requirement that a selected named action be fixed by every symmetry of the visible situation." (Q334). The Echo study's lemma: "Every ordered send selectable by a deterministic anonymous policy has two fixed endpoints." (Q336). Its theorem: a sole fixed opener under an anonymous present-graph policy stops or repeats the same send. The Seventh Participant theorem is "**Seven is the minimum size of a connected fixed graph supporting an endless fresh handoff under any deterministic anonymous present-graph policy**" (Q337). These policies pick at most one send and leave ties open, so they can stop. Forcing a next step after every step needs, on top of anonymity, the Blueprint's first option read as performing the whole invariant set (Q317). (Corrected Dec 26: the line is the Blueprint's, not the register's; it says "retain the invariant set", which keeps the set unresolved, and its neighbour allows merging orders only under a proved interchange law. Reading it as "perform the whole set" is a session's stretch, and no decision of Billy's picks it.)
+**2. Which item acts.** Every earlier policy theorem assumes anonymity: "Uniformity under relabeling adds the further requirement that a selected named action be fixed by every symmetry of the visible situation." (Q334). The Echo study's lemma: "Every ordered send selectable by a deterministic anonymous policy has two fixed endpoints." (Q336). Its theorem: a sole fixed opener under an anonymous present-graph policy stops or repeats the same send. The Seventh Participant theorem is "**Seven is the minimum size of a connected fixed graph supporting an endless fresh handoff under any deterministic anonymous present-graph policy**" (Q337). These policies pick at most one send and leave ties open, so they can stop. Forcing a next step after every step needs, on top of anonymity, the Blueprint's first option read as performing the whole invariant set (Q317), and a session-built round law (corrected Dec 28, audit L1-39). (Corrected Dec 26: the line is the Blueprint's, not the register's; it says "retain the invariant set", which keeps the set unresolved, and its neighbour allows merging orders only under a proved interchange law. Reading it as "perform the whole set" is a session's stretch, and no decision of Billy's picks it.)
 
 **3. What the policy reads.** Both kinds occur in earlier work.
 - **The present state:** the Echo and Seventh Participant policies, "The only state available to a policy is the current graph." (Q335).
@@ -87,6 +87,6 @@ Billy, asked whether to accept P1 and P2: "Idk, just follow the math and logic a
 
 Under reading I, a trace item and its same-profile base item differ in history only. This is like the fork study (my reading): a swap of the present state is broken by history, without a name. So, under history-reading selection, a stop is consistent. A Dec 23 synthesis is consistent with this: "A derived profile is not self-admitting" (Q322; enlistment of a derived participant is supplied there), and "The crossing law itself produces a future distinction, but does not select a new act" (Q344).
 
-**4. The earlier work does not pick between them; Billy did.** On 2026-12-26: "Present state only". That is P1. With P2 (a premise, not a standing decision of Billy's, corrected Dec 26) and the Blueprint's first option read as performing the whole invariant set (a session's stretch of "retain the invariant set", corrected Dec 26), decisions 1 and 2 give a next step after every step. The other session states this as Lean theorems (`no_last_step`, `endless_chain_of_new_steps`, 14o). I have not rerun those.
+**4. The earlier work does not pick between them; Billy did.** On 2026-12-26: "Present state only". Billy chose present state only (decision 4); we read that as P1 (meanings, with multiplicities, not derivations). (corrected Dec 28, audit L1-41) With P2 (a premise, not a standing decision of Billy's, corrected Dec 26) and the Blueprint's first option read as performing the whole invariant set (a session's stretch of "retain the invariant set", corrected Dec 26), decisions 1 and 2 give a next step after every step in the session-built round process; with the register's ordered single acts they do not (`SEQUENTIAL-TRACES.md`). D7's fixed tie-break, required for any admitted selection, is also left out of this chain. (corrected Dec 28, audit L1-39) The other session states this as Lean theorems (`no_last_step`, `endless_chain_of_new_steps`, 14o). I have not rerun those. Their "settled" status depends on the other branch's "decision 3" (no priority, that is P2) as standing, and it is not a decision and on applying rewriting theorems to an adding process (audit F-01); neither holds as stated (`../PREMISE-LEDGER.md`). (corrected Dec 28, audit L1-40)
 
-**5. The logic (my reading).** A law built only from what is given is fixed by every symmetry of what is given. Under reading I the trace's derivation links are given, and anonymity on them allows a stop. P1 is what makes the law read meanings only, and that is now Billy's decision.
+**5. The logic (my reading).** A law built only from what is given is fixed by every symmetry of what is given. Under reading I the trace's derivation links are given, and anonymity on them allows a stop. P1 is what makes the law read meanings only; it is our reading of Billy's decision 4 (present state only). (corrected Dec 28, audit L1-41)

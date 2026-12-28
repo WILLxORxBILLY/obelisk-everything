@@ -4,13 +4,13 @@ Agent-written, 2026-12-25 (UTC). The Dec 22 synthesis: "The later Beal predictiv
 
 ## The test
 
-- **Beal's model:** states (a, b), one step (a, b) → (b, not a). The step is one cycle through all four states, so its only stationary law is uniform. That measure is derived here, not supplied.
+- **Beal's model:** states (a, b), one step (a, b) → (b, not a). The step is one cycle through all four states, so its only stationary law is uniform (derived; `../tools/one_premise_check.py` check 6 now solves for it). Using that law as the comparison's measure is a choice: Q234's source says "Both the invariant carrier and the comparison's physical/classical measure must be specified." (Q259). (corrected Dec 28, audit L1-47)
 - **The operator route (Q234):** record P, signed answer T, J = 2P − I. When PTP = 0, (JT)² = −I on the minimal carrier.
-- **Applied to Beal's model:** take the record as the current reading and the answer as the next reading, as a sign. The sign reading is supplied (`ROOTS.md`).
+- **Applied to Beal's model:** take the record as the current reading and the answer as the next reading, as a sign. The sign reading is supplied here. (corrected Dec 28, audit L1-48)
 
 ## What comes out (corrected after the third audit)
 
-- **The operator route's condition holds.** With the current reading as record, the next reading as signed answer, and Beal's uniform law, PTP = 0: given the current reading, the next reading is evenly split. So the operator route applies to Beal's system with Beal's own measure. That is the "compatible" of Q258, made exact for this record.
+- **The operator route's condition holds.** With the current reading as record, the next reading as signed answer, and Beal's uniform law, PTP = 0: given the current reading, the next reading is evenly split. So the operator route applies to Beal's system with the step's stationary law (uniform) as the measure. (corrected Dec 28, audit L1-49) That is the "compatible" of Q258, made exact for this record.
 - **The operator route's turn:** (JT)² = −I on all four functions; the minimal carrier is everything here. JT turns two planes: (constant, answer) and (record, record × answer).
 - **Beal's step, acting on functions:** U⁴ = I, but U² ≠ −I. U turns one plane, (record, answer), sending the record to the answer and the answer to minus the record. It leaves the constant fixed and negates record × answer.
 - **For this record they are not conjugate.** (JT)² = −I and U² ≠ −I, and conjugation keeps squares. Each is a quarter turn on its own plane, and the planes differ.

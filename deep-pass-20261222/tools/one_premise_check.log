@@ -7,7 +7,7 @@ PASS 3 its state map is one cycle through all four pairs (with a record of exact
 PASS 4 the cycle is 00 -> 01 -> 11 -> 10 -> 00, the quarter turn
 PASS 5 each condition alone leaves more rules (continuation only: 4, identity only: 8)
   record of 3 readings, recurring words that survive: ['01100', '011100', '1100', '11100']
-PASS 6 stationary law uniform; given one reading the next is the same with chance 1/2 (evenly split), given two it is forced
+PASS 6 solved exactly: the step has one stationary law, it is uniform, and given one reading the next is the same with chance 1/2 (evenly split); given two it is forced by construction
 PASS 7 the shown word 0011... has exactly four future classes (F22 state, which F22 itself calls the minimal machine)
 PASS 8 three readings: 12 rules survive, 0 reversible, 0 reach every state
 PASS 9 the 0011 law is not reproduced by the pair reader: at three pairs it emits ['010', '101'], which it gives weight 0

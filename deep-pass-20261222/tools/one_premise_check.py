@@ -72,11 +72,35 @@ print(('PASS' if only_cont > 1 and only_id > 1 else 'FAIL') +
 # three readings: more than one rule survives, so the size of the record matters
 words = sorted({''.join(str(s[-1]) for s in c) for g3, cs3, _ in res[3] for c in cs3})
 print('  record of 3 readings, recurring words that survive:', words[:12])
-# 6. weights: on the single cycle the only law that does not change from step to step is uniform (1/4 each).
-#    Then one reading leaves the next reading evenly split (1 bit), and two readings force it (0 bits).
-law = {s: Fr(1, 4) for s in cs[0]}
-p_same = sum(p for s, p in law.items() if step(s)[-1] == s[-1]) / sum(law.values())
-print(('PASS' if p_same == Fr(1, 2) else 'FAIL') + ' 6 stationary law uniform; given one reading the next is the same with chance 1/2 (evenly split), given two it is forced')
+# 6. weights. (Corrected Dec 28, audit L1 script note: the earlier version set the law to 1/4 each and then read it
+#    back, which could not fail.) Now the stationary laws of the step are solved exactly over all four states:
+#    the test passes only if there is exactly one, it is uniform, and under it one reading leaves the next evenly split.
+#    "Given two readings the next is forced" holds by construction (the rule is a function of the pair); not a test.
+st2 = list(product((0, 1), repeat=2))
+idx = {s: i for i, s in enumerate(st2)}
+A = [[Fr(0)] * 4 for _ in range(5)]                  # rows: (P^T - I) pi = 0, then sum(pi) = 1
+for s in st2:
+    A[idx[step(s)]][idx[s]] += 1
+    A[idx[s]][idx[s]] -= 1
+A[4] = [Fr(1)] * 4
+rhs = [Fr(0)] * 4 + [Fr(1)]
+M = [row[:] + [r] for row, r in zip(A, rhs)]
+piv, r = [], 0
+for c in range(4):
+    k = next((i for i in range(r, 5) if M[i][c] != 0), None)
+    if k is None:
+        continue
+    M[r], M[k] = M[k], M[r]
+    M[r] = [v / M[r][c] for v in M[r]]
+    for i in range(5):
+        if i != r and M[i][c] != 0:
+            M[i] = [a - M[i][c] * b for a, b in zip(M[i], M[r])]
+    piv.append(c); r += 1
+unique = len(piv) == 4 and all(M[i][4] == 0 for i in range(r, 5))
+law = {s: M[piv.index(idx[s])][4] for s in st2} if unique else {}
+uniform = unique and all(v == Fr(1, 4) for v in law.values())
+p_same = (sum(p for s, p in law.items() if step(s)[-1] == s[-1]) / sum(law.values())) if unique else None
+print(('PASS' if uniform and p_same == Fr(1, 2) else 'FAIL') + ' 6 solved exactly: the step has one stationary law, it is uniform, and given one reading the next is the same with chance %s (evenly split); given two it is forced by construction' % p_same)
 # 7. state as future-equivalence (F22): the four phases of 0011... have four different futures, so the state is the pair
 w = [0, 0, 1, 1]
 futures = {tuple(w[(i + j) % 4] for j in range(8)) for i in range(4)}
