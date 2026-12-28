@@ -26,6 +26,7 @@ python3 -B Action.py > "$work/action.log"
 diff -u action.log "$work/action.log"
 python3 -B Unique.py
 python3 -B Selection.py
+python3 -B Reports.py
 python3 -I - "$B" "$work" <<'PY'
 import json, subprocess, sys
 from pathlib import Path

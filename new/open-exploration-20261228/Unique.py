@@ -3,7 +3,11 @@ from itertools import combinations
 from pathlib import Path
 
 labels = 'ABCDEFC'  # Test the partition proved maximal in Unique.md.
-pairs = [(i,j) for i,j in combinations(range(7),2) if labels[i]!=labels[j]]
+def targets(report):
+    return [(i,j) for i,j in combinations(range(7),2) if report[i]!=report[j]]
+
+
+pairs = targets(labels)
 
 
 def vector(word):
@@ -48,25 +52,25 @@ def project(V,q,r):
     return [tuple(x+(-1)**r*y for x,y in zip(v,word(v,q))) for v in V]
 
 
-def separates(V,q):
+def separates(V,q,required=pairs):
     # With orthogonal inputs of different labels, both projections must
     # keep them orthogonal. The zero vector represents a dropped source.
-    return all(dot(V[i],word(V[j],q))==0 for i,j in pairs)
+    return all(dot(V[i],word(V[j],q))==0 for i,j in required)
 
 
-def continuations(V,K):
+def continuations(V,K,required=pairs):
     for q in questions:
-        if q in K or not all(silent(q,d) for d in K) or not separates(V,q):
+        if q in K or not all(silent(q,d) for d in K) or not separates(V,q,required):
             continue
         extended = K | {d^q for d in K}
-        if all(wins(project(V,q,r),extended) for r in (0,1)):
+        if all(wins(project(V,q,r),extended,required) for r in (0,1)):
             yield q
 
 
-def wins(V,K):
-    if len({labels[i] for i,v in enumerate(V) if any(v)})<=1:
+def wins(V,K,required=pairs):
+    if not any(any(V[i]) and any(V[j]) for i,j in required):
         return True
-    return next(continuations(V,K),None) is not None
+    return next(continuations(V,K,required),None) is not None
 
 
 def check():

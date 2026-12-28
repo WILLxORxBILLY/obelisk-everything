@@ -52,3 +52,9 @@ The [execution-selection study](https://github.com/WILLxORxBILLY/obelisk-everyth
 ## 7 · A unique action, and the countermodel to compulsory motion
 
 [Unique.md](Unique.md) answers the selection question for a specific bank. I tried to add a seventh individually identifiable source. The successful route instead adds a source inseparable from C. The six-state reporting tree survives intact and 56 loses its last witness between D and the new source. No natural symmetry can exchange 24 with 56 on this enlarged bank. [Unique.py](Unique.py) is an independent integer-vector replay. [Selection.py](Selection.py) verifies the connection to the six-state signed proof and transports the unique action across the full menu. [ActionLaw.lean](ActionLaw.lean) isolates the general implications. No universal derivation of occurrence follows. The distinction between one bank containing everything and quantifying over all restricted banks matters even for a fixed menu.
+
+## 8 · The sharp reporting threshold
+
+I tested whether the unique move was already forced by preserving every binary distinction separately. That conjecture fails. Even all ternary reports leave six common roots. [Joint.md](Joint.md) records the exact threshold, the 14 four-valued witnesses, and a general reason every proper coarsening of a pairwise separable quartet succeeds. The quantifier over strategies matters. A single fixed record remains closed under joint decoding as required by F15.
+
+Open question. Can the minimum number of output values needed to force a particular question grow without bound as wire count increases? The seven-state witness establishes four, with no claim of a universal maximum or of minimal wire count for that phenomenon.

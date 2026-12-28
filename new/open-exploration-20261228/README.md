@@ -1,5 +1,7 @@
 # What recoverability can force
 
+**[Two answers together force the move](Joint.md)** Five other moves retain every separate report with up to three outputs. One four-output request rules them all out. Includes a general four-candidate proof and a [complete finite classification](Reports.py).
+
 **[The unique first question](Unique.md)** A seven-state bank forces one of 527 questions if a question must be asked and all guaranteed reports must stay available. Neither reply rules out a candidate. The same reportable functions can require any of the 527 different first questions under changes of preparation. [Independent calculation](Unique.py) · [Signed check](Selection.py) · [Lean lemmas](ActionLaw.lean) · [Force test](Necessary.obl)
 
 **[Can recoverability dictate the next question?](Action.md)** Six candidates, 527 possible first questions, two successful representatives related by an exact symmetry. The reply rules out nobody yet determines the next useful distinction. [Trace](action.log) · [Native feedback test](Steering.obl)
