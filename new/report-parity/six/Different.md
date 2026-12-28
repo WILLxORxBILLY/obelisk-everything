@@ -83,3 +83,5 @@ Thus **independence alone** and **equal marginals with exchangeability** each pe
 ## Formal coverage of the reduction
 
 [Different](Different.lean) proves constancy of the opposite triple when a pair varies, the determinant consequence, and constancy of all four triples under full support, starting at the fifteen equations displayed above. [DifferentScalar](DifferentScalar.lean) verifies the constant-triple reduction, the closed formula for $k$ and the strict bounds for full support. In particular $(1-4z)k=2(1+2w)ab$ follows from the equations. The exhaustive boundary case split, parametrization and attainment of the interval are hand proofs.
+
+[DifferentAttain](DifferentAttain.lean) also proves the existence of positive normalized solutions of the scalar equations for **each** independently chosen pair of centre weights in $(0,1/4)$.

@@ -61,3 +61,16 @@ The dimension and real-law arguments extend the original native table by mathema
 | Unequal laws from the fifteen equations, scalar reduction and strict bounds | [Different](Different.lean) [4](logs/Different.log) · [DifferentScalar](DifferentScalar.lean) [5](logs/DifferentScalar.log) |
 
 Run `python3 -IB classify.py` to reproduce [the raw census](logs/classify.txt) including the affine classes of Walsh endpoints. This is a separate finite check. The hand proofs spell out the reductions and the partial coverage of the Lean modules.
+
+## Signs of counts and symmetries
+
+[Hypotheses, proof and limits](SYMMETRY.md) · [Phase and existence replay](logs/phase.txt) · [Symmetry replay](logs/natural.txt)
+
+| Scope | Lean and reports |
+|---|---|
+| Single-state character sums, all origins and shared-source triple bias | [Phase](Phase.lean) [12](logs/Phase.log) |
+| Invariant diagonal without a supplied commutator and obstruction to a fixed table | [Natural](Natural.lean) [9](logs/Natural.log) |
+| Two automorphisms and normalization of one pair for any central kernel | [Arbitrary](Arbitrary.lean) [5](logs/Arbitrary.log) |
+| Positive independent preparations for arbitrary interior centre parameters | [DifferentAttain](DifferentAttain.lean) [1](logs/DifferentAttain.log) |
+
+The general three-draw uniqueness argument and the passage from a pair to the arbitrary-kernel extension are hand proofs. The existing [native examples](native/WORDS.md) concern the named signed models.
