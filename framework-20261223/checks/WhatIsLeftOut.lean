@@ -48,8 +48,8 @@ theorem answers_are_meanings (B : V → V → Bool) (A : List V) (apart : ∀ m 
 /-! ## Runs -/
 /-- any rule: it may read the round, the whole record and the pair -/
 abbrev Law (V : Type) := Nat → List V → V → V → Bool
-/-- One entry for every comparison made, and the same pair may be made again in a later round. Whether a
-repeat is a new item is one supplied bit (F11's hash-consing, step 85). The meanings present are the same either way. -/
+/-- One entry for every comparison made, and the same pair may be made again in a later round. A repeat
+is one more event and no new item (step 85). The meanings present are the same, listed either way. -/
 def round (B : V → V → Bool) (add : V → V → V) (L : Law V) (n : Nat) (R : List V) : List V :=
   R ++ R.flatMap fun u => R.filterMap fun v => if B u v && L n R u v then some (add u v) else none
 def run (B : V → V → Bool) (add : V → V → V) (L : Law V) (start : List V) : Nat → List V

@@ -262,7 +262,7 @@ f.data("one",[1,1]); f.data("vs_x",[0,1]); f.data("vs_y",[1,0]); f.prove("force(
 def row_run(rule,rounds):
     b=lambda n,i:(n>>i)&1
     Bf=lambda x,y:(b(x,0)&b(y,1))^(b(x,1)&b(y,0))^(b(x,2)&b(y,3))^(b(x,3)&b(y,2))
-    R=[(m,m) for m in (1,2,5,8)]  # each ordered pair once, as in step 58: a supplied bit (F11, step 85); with repeats 25c has 64 things
+    R=[(m,m) for m in (1,2,5,8)]  # a thing is its construction, so a repeat adds none (step 85); listing repeats too, 25c has 64 entries
     for _ in range(rounds):
         have={d for _,d in R}; R=R+[(u[0]^v[0],(u[1],v[1])) for u in R for v in R if Bf(u[0],v[0]) and rule([m for m,_ in R],u[0],v[0]) and (u[1],v[1]) not in have]
     return [m for m,_ in R],Bf
@@ -287,5 +287,26 @@ row_file("25b_row_copies_refused",lambda R,u,v:(u^v) not in R,"""# Step 81 with 
 # Rule: refuse a comparison whose sum is already there (noCopy). After two rounds, 34 things. No sum is left out.
 # All 231 verdicts are the same as in 25c, where every comparison is made.""")
 row_file("25c_row_all_made",lambda R,u,v:True,"""# Step 81 with two pairs. Start: four things a, b, c, d in a row, each other to the next one only.
-# Rule: make every comparison, once for each ordered pair (a supplied bit, step 85). After two rounds, 58 things; 64 with repeats.
+# Rule: make every comparison. After two rounds, 58 things. A repeat is one more event and no new thing (step 85); with repeats listed, 64 entries.
 # All 231 verdicts are the same as in 25b, where copies are refused.""")
+# ---- step 85: a repeat is one more event and no new thing (checks/obl)
+cs=list(itertools.product(range(4),repeat=2)); f=F("27_a_repeat_is_an_event",16,"""# Step 85. One x and one y. Each case is a run: x with y was compared n times and y with x was compared m times, n and m from 0 to 3.
+# Things: what has been made, each construction once ("an item is a derivation"). Events: one for every time a comparison was made.
+# Which comparisons were made settles how many things mean x + y. It does not settle how many events do. How often settles both.""")
+for k in (0,1): f.data(f"n{k}",[n>>k&1 for n,m in cs])
+for k in (0,1): f.data(f"m{k}",[m>>k&1 for n,m in cs])
+f.c("was it made at all: n is not 0, m is not 0")
+f.r("made_xy",f.OR(["n0","n1"])); f.r("made_yx",f.OR(["m0","m1"]))
+f.c("the number of things that mean x + y, in binary: 0, 1 or 2")
+f.r("things0","other(made_xy, made_yx)"); f.r("things1","change(made_xy, made_yx)")
+f.c("the number of events that mean x + y, n + m, in binary: 0 to 6")
+f.r("events0","other(n0, m0)"); f.r("c0","change(n0, m0)"); f.r("events1","other(other(n1, m1), c0)"); f.r("events2",f.OR(["change(n1, m1)","change(c0, other(n1, m1))"]))
+f.c("which comparisons were made settles the things, and none of the event count")
+for t in ("things0","things1"): f.prove(f"covers([made_xy, made_yx], {t})")
+for t in ("events0","events1","events2"): f.refute(f"covers([made_xy, made_yx], {t})")
+f.c("when both were made, the number of things is 2 and the event count is open in every place")
+f.r("both","change(made_xy, made_yx)"); f.prove("force(both, 1, things1, 1)"); f.prove("force(both, 1, things0, 0)")
+for t in ("events0","events1","events2"): f.prove(f'force(both, 1, {t}, "free")')
+f.c("how often, which the trace keeps (F20), settles everything")
+for t in ("things0","things1","events0","events1","events2"): f.prove(f"covers([n0, n1, m0, m1], {t})")
+f.save()

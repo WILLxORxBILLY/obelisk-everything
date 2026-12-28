@@ -1,6 +1,6 @@
 # Grounding: what the comparison can say, what it can make, and where the area results stand
 
-Agent-written, Dec 26 to 28, 2026, for Billy, by the Maldacena session. He asked to "rigorously ground everything in .obl and obelisk algorithm and theory". Five runs of the algorithm come first. Then each earlier result from this thread is traced to the register, or marked as outside it.
+Agent-written, Dec 26 to 28, 2026, for Billy, by the Maldacena session. He asked to "rigorously ground everything in .obl and obelisk algorithm and theory". Six runs of the algorithm come first. Then each earlier result from this thread is traced to the register, or marked as outside it.
 
 **[.obl]** = decided by `obelisk-lang`, with the stand-in core. **[Lean]** = every size, unless I say otherwise. **[scan]** = all cases of the size named. **[mine]** = my reading.
 
@@ -10,9 +10,10 @@ Agent-written, Dec 26 to 28, 2026, for Billy, by the Maldacena session. He asked
 2. **Corrected.** I had read decision 2 as forced by decision 3. It is not forced by that. From one x and one y, a step could rewrite instead of add, and no comparison would show it. Step 83 (Dec 28) has since given what does settle it for the bare register: adding is a construction the register already has, and taking a thing away is an extra assumption.
 3. **Found by stripping a premise.** If only charged items act, the table is not enough. The least repair is the charge.
 4. **Dissolved for questions, not for counts.** Which comparisons get made (steps 79 and 81) is open in the register. But in the bare frame the answer changes nothing that any question can read. Every rule leaves the same things present, comparing the same way. It does change how many copies there are, so it matters where copies are counted (Run D). With more pairs, a question sees one thing only: whether a sum is left out (Run E).
-5. **The area results are partly grounded.** Recovery, even crossings and "the least area is an AND" are `.obl`. The amounts (entropy, log₂ 3, the triangle law) are not. They need pooled counts, which `.obl` has no judgment for.
+5. **A repeat is an event, not a thing.** Making the same comparison again adds to the history and to nothing else (Run F).
+6. **The area results are partly grounded.** Recovery, even crossings and "the least area is an AND" are `.obl`. The amounts (entropy, log₂ 3, the triangle law) are not. They need pooled counts, which `.obl` has no judgment for.
 
-The new `.obl` files hold 960 judgments in 21 files. All hold. A second evaluator (`algorithm-20261223/checks/obl_eval2.py`, on branch `claude/obelisk-algorithm-walkthrough`) agrees on all 960. Turned round, none of the 960 is accepted. Two files use older words (`build`; `word`, `enact`). The rest use the eight words, plus `model`, which the reader still needs.
+The new `.obl` files hold 975 judgments in 22 files. All hold. A second evaluator (`algorithm-20261223/checks/obl_eval2.py`, on branch `claude/obelisk-algorithm-walkthrough`) agrees on all 975. Turned round, none of the 975 is accepted. Two files use older words (`build`; `word`, `enact`). The rest use the eight words, plus `model`, which the reader still needs.
 
 ---
 
@@ -182,7 +183,7 @@ Run D covers one pair. It ended with a limit: with more pairs, a rule might leav
 | refuse copies (`noCopy`, step 79) | 34 things | all the same [`.obl`: 25b, 25c] |
 | compare only while fewer than five things are present | 10 things, three sums left out | 6 come out different [`.obl`: 25a] |
 
-(58 is with each ordered pair compared once, as in step 58. If a repeat counts as a new thing, it is 64: six comparisons are made twice. Which holds is one supplied bit, F11's hash-consing choice (step 85). The 231 answers are the same either way.)
+(58 is with each ordered pair compared once, as in step 58. If a repeat counts as a new thing, it is 64: six comparisons are made twice. Run F says which is which. The 231 answers are the same either way.)
 
 The third rule names nothing and favors nothing. So "nobody is singled out" does not exclude it.
 
@@ -200,6 +201,37 @@ The third rule names nothing and favors nothing. So "nobody is singled out" does
 4. *Next:* what the shares do in the long run. Notes in `checks/pending/README.md` (Lincoln session) say that with more than one pair they even out when every comparison is made. I did not check that.
 
 **Outcome.** Reduce. For questions, the fork of steps 79 and 81 is one bit, and on one pair it is no bit.
+
+---
+
+## Run F. Does making the same comparison twice make a second new thing?
+
+Step 85 left this as one open choice. Billy, Dec 28: "Idk, follow the math and logic and theory".
+
+**Formulation.** X: runs of the law "a comparison that comes out other may be made", with any order and any repeats. S: which comparisons were made. T: how many things are present, and how many events have happened.
+
+**What a thing is.** Decision 2 already says it. The option that Billy adopted on Dec 24 reads "an item is a derivation", and its limits say "two items with one profile differ only by derivation." The second time, the profile and the derivation are the same. So it is the same thing.
+
+**What an event is.** The language's blueprint keeps the two apart: "The semantic identity binds the declared profile, typed input and required equality. The event identity binds a distinct occurrence and causal parents." And: "An independent repetition receives a new occurrence even if the source bytes match." So the second time is a new event.
+
+**Test.** Does S settle T?
+
+| | Settled by which comparisons were made? | Why |
+|---|---|---|
+| number of things | yes | order and repeats do not change it [Lean: `order_and_repeats_do_not_matter`] |
+| number of events | no | the law never forbids a repeat and never says how many [Lean: `law_leaves_how_often_open`] |
+
+[`.obl`: 27, all 16 runs with each of two comparisons made 0 to 3 times]
+
+**Premise stripped: "rounds".** With one x and one y, the ten comparisons two deep give (5, 5, 2) things in any order and with any repeats. [Lean: `two_deep`] So step 58's numbers need no rounds. The (5, 5, 4) needs rounds, and that each round makes every comparison again. Without that, the number of events that mean x + y can be anything. [Lean: `any_number`]
+
+**Report.**
+1. *Forced by decision 2:* a repeat makes no new thing.
+2. *Not lost:* the trace keeps it (F20). Things and events are both read from the one trace.
+3. *Supplied, by a formulation that uses counts as weights:* which of the two it weighs. If it weighs events, it must also say how often each comparison is made.
+4. *Limits.* In step 58's sense the count of things is read by depth. Along a run in some other order, shares still depend on the order (Lincoln session, `checks/pending/README.md`). The match of the quotes to this question is mine. The framework session checked decision 2 at its source, tried to break the argument ("derivation" could mean the whole history up to an act) and accepted it: F13 says that "the same DAG admits several orders", so order is no part of what a thing is. Step 85 now says the same.
+
+**Outcome.** Reduce: the open choice of step 85 is not about what exists. It is about what gets weighed.
 
 ---
 

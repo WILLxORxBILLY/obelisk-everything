@@ -1,0 +1,41 @@
+# Step 85. One x and one y. Each case is a run: x with y was compared n times and y with x was compared m times, n and m from 0 to 3.
+# Things: what has been made, each construction once ("an item is a derivation"). Events: one for every time a comparison was made.
+# Which comparisons were made settles how many things mean x + y. It does not settle how many events do. How often settles both.
+model ARepeatIsAnEvent { case 16 }
+read n0 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read n1 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read m0 = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read m1 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+# was it made at all: n is not 0, m is not 0
+read t1 = other(other(n0, n1), change(n0, n1))
+read made_xy = t1
+read t2 = other(other(m0, m1), change(m0, m1))
+read made_yx = t2
+# the number of things that mean x + y, in binary: 0, 1 or 2
+read things0 = other(made_xy, made_yx)
+read things1 = change(made_xy, made_yx)
+# the number of events that mean x + y, n + m, in binary: 0 to 6
+read events0 = other(n0, m0)
+read c0 = change(n0, m0)
+read events1 = other(other(n1, m1), c0)
+read t3 = other(other(change(n1, m1), change(c0, other(n1, m1))), change(change(n1, m1), change(c0, other(n1, m1))))
+read events2 = t3
+# which comparisons were made settles the things, and none of the event count
+prove covers([made_xy, made_yx], things0)
+prove covers([made_xy, made_yx], things1)
+refute covers([made_xy, made_yx], events0)
+refute covers([made_xy, made_yx], events1)
+refute covers([made_xy, made_yx], events2)
+# when both were made, the number of things is 2 and the event count is open in every place
+read both = change(made_xy, made_yx)
+prove force(both, 1, things1, 1)
+prove force(both, 1, things0, 0)
+prove force(both, 1, events0, "free")
+prove force(both, 1, events1, "free")
+prove force(both, 1, events2, "free")
+# how often, which the trace keeps (F20), settles everything
+prove covers([n0, n1, m0, m1], things0)
+prove covers([n0, n1, m0, m1], things1)
+prove covers([n0, n1, m0, m1], events0)
+prove covers([n0, n1, m0, m1], events1)
+prove covers([n0, n1, m0, m1], events2)
