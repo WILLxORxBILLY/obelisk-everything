@@ -17,3 +17,18 @@ Next test the signed law at the pinned language head. A free reply and a forced 
 `python3 -I signed.py` exit 0. [Output](signed.log). Directly constructed legal successors by signed support update from the all-mark start, then took every incoming letter separately. Checked fibre size, shell multiplicities, reach time and exact individual demands at t=0…12 for n=1…4. A tempting monotonicity assertion on successive distances failed. Comparing distances two apart instead is enough and yields a positive recurrence.
 
 `obelisk-lang run Fibre.obl` exit 0 with the same stand-in, seven satisfied. The signed.py fibre of (Z1,0) over the start has source IDs 0,1,2,5,6. After alone collides on rows 0,1 and needs five labels. Adding both Z statuses still merges 1,2. X1 and X1X2 together decode all five. The 2 in these input columns is a supplied code for free. Force requires Boolean answers, so the last two indicator columns are explicitly supplied Boolean tests. Can the two-probe observation be generalized without silently charging one bit for a ternary status?
+
+## 3 · Possibility versus certain recovery
+
+The seven successful tests suggested a guess that enough questions always identify the predecessor. [Recovery.md](Recovery.md) pinpoints when that fails. In `Futures.tell_apart` the conclusion is an r for which the two allowed predicates differ. That is weaker than disjointness. [Agreement.lean](Agreement.lean) proves the precise obstruction for adaptive experiments, including in the presence of state changes. No need for probabilities or a physical reading of the projector identity. [Replay commands and scope](REPLAY.md).
+
+The original adaptive lower-bound idea of following the destination itself fails when c is queried. Keeping the larger surviving set of pairs works. A remaining question is which families of more than two pairwise orthogonal states can be distinguished by one strategy of these questions. Pairwise tests may need incompatible first moves.
+
+## Branch evidence
+
+[First comparison](pins.tsv) and [second fetch](refresh.tsv) name exact revisions. Selected inspections, no archive-wide replay or claim of global priority.
+
+* great-clarke is the topic sort (START-HERE). vibrant-mccarthy's READER-BRIEF separates historical instructions and evidence. charming-lamport continues moment collisions (NEW-RESULTS §19), and Turok's Hide.lean restricts sign triples via the product of the pair products. These have different tests for equality.
+* modest-ramanujan's SEQUENTIAL-TRACES separates repetition from a forced selection. Its later NOTHING-SUPPLIED explicitly introduces reading N. Framework CHAIN steps 83, corrected 85 and 87 distinguish added items, repeat bookkeeping and parity from ordered history. Later 112 asks about carrying turns from both sides. None supplies a scheduler here.
+* Algorithm Chain.lean bounded_futures_words uses a finite covering list and agreement through length minus one to obtain all-word agreement. The truncation construction keeps pricing the hardware after that partition stabilizes. The language lane supplies the exact signed law. The later Law.lean derives it from a specified table update. The pinned Futures file remains the dependency for the new proof.
+* Shared-boundary OBELISK-RESEARCH and preservation/Principles.lean distinguish pooled histories and what one final record tells. Report parity moved beyond the prompt's d70cc5a to the six-state study, including Different.md on independent preparations. Geometry native/README distinguishes all-word acceptance from bounded separation on a real carrier, and intrinsic/README distinguishes observations from their weights. A finite signed carrier with adversarially possible replies poses a separate question.
