@@ -61,6 +61,7 @@ Agent-written, 2026-12-24 to 26. Forty-nine programs, in the 32-word language, r
 | `51-Futures` | F22: over the 24 states two wires can reach, the state with its replies and the table fix each other; single questions tell any two apart; the forced charges alone do not fix the table | F15, F16, F22 | |
 | `52-Ports` | Two runs of step 32's procedure in words on three wires, in different orders and with one side written two ways: two ports each time, and the same private charges | F15, F16 | |
 | `53-Counts` | Three wires: asking a free X X costs exactly one old answer of the start; two bare ports met by one outside charge become an inner pair, and become bare again | F15, F16 | |
+| `54-Copy` | A state and its copy: one draw is never other to itself; a forced state is never other to its copy; one that is not forced can be, and the first answer does not settle it | F1, F2, F15, F16 | |
 
 ## What was proved here before, and by whom it should be credited
 
@@ -532,6 +533,19 @@ Step 33 made two counts, checked by number only (`pair_checks.py`). Both are now
 - **What a side holds is its pairs and what is left** (`size_split`): the two charges of each pair, with what is left, are independent and span the side. So its independent charges are twice its pairs plus its bare ports.
 - **So a meeting changes (inner pairs, bare ports) by (+1, −2), (−1, +2), or not at all** (`meeting_count`). A meeting changes one charge of the side. When the side holds as many independent charges after as before, nothing else can happen. On .obl's charges: every charge is silent to itself (`BB_self`), and every side has an independent list of what it holds (`side_basis`).
 - **In .obl** (`53-Counts`, 13 claims): on three wires, asking a free X X costs the start exactly one old answer, Z Z stays, and three are held. Then a side holds two bare ports; one outside charge, other to both, acts on one of them: they become an inner pair. Acting on both changes nothing. Acting on the same one again makes them bare again.
+
+## Distance, and what a record tells
+
+Steps 15 and 18 had claims checked only by number (`geometry_checks.py`). Now they are theorems (`../checks/Distance.lean`, 12 theorems; `54-Copy`).
+
+- **The cone's form gives every two states a distance.** Between two states of the cone, the form t t′ − x x′ − z z′ is never below zero (`ip_nonneg`), and its square is at least the product of their gaps (`rev_cs`). So cosh d = form / √(gap · gap′) is at least 1.
+- **Turns and evidence keep it** (`turned_ip`, `pushed_ip`): they scale the form between any two states by one factor, the same as the gaps.
+- **It is a distance** (`triangle`): from A to B is never longer than through C. The reason is that the Gram determinant of three states is the square of the determinant of their amounts (`gram_square`).
+- **The three lines of step 15**: leans at right angles give cosh c = cosh a · cosh b (`right_angles`). Evidence adds distance from the centre, by the addition law of cosh and sinh, and the gaps multiply (`evidence_adds`). That distance is half the log of the odds (`half_log_odds`). The surface is endlessly far: no bound holds (`surface_far`).
+- **What a record tells is the spread of its leans** (`told_is_spread`), for a record of any size: V · N is the sum of each value's weight times the square of how far its lean is from the whole lean. So d² ≤ r² ≤ 1. The cone r = 1 − h holds exactly when the answer is forced at every value. The cylinder r = 1 holds exactly when every value leans as the whole: the record tells nothing (`record_region`).
+- **A state and its copy, in .obl** (`54-Copy`, 4 claims). One draw is never other to itself (F2). A forced state is never other to its copy. A state that is not forced can be, and the first answer does not settle it. The amount is step 16's entropy, 2 m n.
+
+Still checked by number only: step 9's defect and quarter turn through a record (1,500 random records), and step 16's count of arrangements.
 
 ## What could not be written in .obl
 

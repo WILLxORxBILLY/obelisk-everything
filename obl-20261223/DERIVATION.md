@@ -13,7 +13,7 @@ Not all of this text has the same root. This table says which part has what.
 | 1 to 5 | F1 to F9; the words `other`, `change`, `word` | That a price of order is read as `change`. The rule of `word` has the same product in its sign |
 | 6 | F18 and F19; `turn`, `braid` | |
 | 8 | F15 and F16; `covers`, `force` | |
-| 7, 9, 13 to 18 | The signed records of Dec 12 and the balanced turn of Dec 21; the cone, the cell and the point A of `Primitives.lean` | Entropy as a state with its copy, and distance |
+| 7, 9, 13 to 18 | The signed records of Dec 12 and the balanced turn of Dec 21; the cone, the cell and the point A of `Primitives.lean`. Since Dec 28: distance is a theorem of the cone's form, kept by turns and evidence, with the triangle inequality (`checks/Distance.lean`); the region of a record of any size (same file); a state is other to its own copy exactly when it is not forced (`obl/54-Copy`) | Step 9's defect and quarter turn through a record, and step 16's count of arrangements, checked by number only |
 | 10, 11 | F21 and F22; sovereignty as in the Dec 8 Lean core | |
 | 12 | F16 | That the state fixes the next act. The register calls this A2 and leaves it out |
 | 19 to 28 | Only `word`, on more than one site. Since Dec 26 these are theorems about counts or charges: the amounts of one pair of inputs, and the cone (`obl/43-Amounts`, `checks/Amounts.lean`); what each of two sides sees alone, and the one shared i that makes the rest knowable (`obl/44-TwoSides`); the link, both gaps, the sphere and the third axis of steps 19, 20, 21 and 25 (`obl/45-Meeting`, `checks/Meeting.lean`); the three-way number, the floor, the triangle and the agreed unit of steps 21 and 25 (`obl/46-Three`, `checks/Three.lean`); the port, links composing and crossing of steps 22 and 23, and the group law of step 28 for any number of sides (`obl/47-Compose`, `checks/Port.lean`, `checks/Groups.lean`, `checks/GroupsAll.lean`); the axis counts of steps 25 and 26 for charges, from `change` and the Arf invariant (`obl/48-Axes`, `checks/Axes.lean`, `checks/AxisCount.lean` for every number of wires, `checks/axes_checks.py`). The mixed half of step 26 is proved in Lean, without Hurwitz's theorem (`checks/MixedFrames.lean`, `checks/mixed_checks.py`). The one i of `word` is a theorem inside every group of i-wires. For all sites it is one supplied group, which one launch keeps but does not make, and which two launches join by one meeting, as N − 1 sign bits of wiring or junction state once N launches are joined (`obl/49-SharedI`, `checks/GroupsAll.lean`, `checks/shared_i_checks.py`, `checks/launch_checks.py`, `checks/two_launches_checks.py`, `checks/record_meeting_checks.py`). Since Dec 28 also: the true pair share is the square of the least link side 3 can leave (`checks/LeastLink.lean`) | **Most of it.** The table of amounts for two sides at once, the meeting question, the sphere, the frames, the groups. This is known mathematics of quantum states, worked out again here. The names are mine |
@@ -196,13 +196,13 @@ Turns and pushes together keep `t² - x² - z²`. That form is all the geometry 
 - The surface is endlessly far away. No finite amount of mixed evidence forces an answer.
 - Two leans at right angles give `cosh c = cosh a · cosh b`, and not `c² = a² + b²`. So the space curves inward.
 
-(The three lines on distance are checked by number in `geometry_checks.py`. The forms are proved.)
+(Since Dec 28 the three lines on distance are theorems, over any ordered ring, `checks/Distance.lean`: evidence adds by the addition law of cosh and sinh [`evidence_adds`], the distance is half the log of the odds [`half_log_odds`], the surface is endlessly far [`surface_far`], and cosh c = cosh a cosh b [`right_angles`]. More: the form gives every two states of the cone a distance [`ip_nonneg`, `rev_cs`], turns and evidence keep it [`turned_ip`, `pushed_ip`], and it obeys the triangle inequality [`triangle`], because the Gram determinant of three states is a square [`gram_square`]. `geometry_checks.py` checks the same by number.)
 
 ## 16. Entropy
 
 Take a state and an independent copy of it. Compare them with `other`. Of `(m+n)²` pairs, `2mn` differ.
 
-**Twice that is the gap.** [`gap_is_self_otherness`]
+**Twice that is the gap.** [`gap_is_self_otherness`] In .obl (`obl/54-Copy`): one draw is never other to itself; a forced state is never other to its copy; a state that is not forced can be.
 
 A thing is not other to itself (step 1). A state can be other to its own copy, and the amount is its entropy. It is zero when the answer is forced, and greatest when balanced.
 
@@ -245,7 +245,7 @@ Put `h = 1 - d` and `r² = d² + U`. Then every record lies in
 
 The upper rim is maximum entropy given the record. By step 9 it is where the signed return, done twice, is `-1`. **The quarter turn lives where the record is blind.** Apex and upper rim have the same open question. They differ by one bit of record.
 
-(The region, and both edges, are checked in exact fractions on 3,000 random records.)
+(Since Dec 28 proved for records of any size [`record_region`]: what the record tells is the spread of the leans of its values [`told_is_spread`]. Before, checked in exact fractions on 3,000 random records.)
 
 ## 19. Two at once
 

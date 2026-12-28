@@ -1,0 +1,20 @@
+# 54. A state and its copy. Register: F1, F2, F15, F16. Words: other. With ../checks/Distance.lean and step 16 of DERIVATION.md.
+# Step 1: a thing is not other to itself. A state is not a thing: it is cases. Take two independent draws from one state, a
+# draw and its copy. Here 18 cases: the 9 pairs of draws from a state with 2 yes and 1 no (state 0), then the 9 from a state
+# with 3 yes (state 1, forced). q1 is the answer of the first draw, q2 of its copy.
+model Copy { case 18 }
+read which = [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read q1 = [1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read q2 = [1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read zero = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+# One draw compared with itself: never other, in any state (F2)
+read same = other(q1, q1)
+prove force(zero, 0, same, 0)
+# A draw and its copy. The forced state is never other to its copy
+read copy = other(q1, q2)
+prove force(which, 1, copy, 0)
+# The state that is not forced can be other to its own copy: that is its entropy (step 16; here 4 pairs of 9, 2 m n)
+prove force(which, 0, copy, "free")
+# What the copy shows is the state, not the draw: given the first answer, whether the copy differs is still open
+read state0_first_yes = other(which, q1)
+prove force(state0_first_yes, 1, copy, "free")
