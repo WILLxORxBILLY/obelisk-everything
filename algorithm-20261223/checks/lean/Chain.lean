@@ -9258,6 +9258,231 @@ theorem fusion_xor_works (F : A → Bool) (G : B → Bool) (u : H → Bool) :
   intro a b h h'; cases F a <;> cases G b <;> cases u h <;> cases u h' <;> rfl
 end Fusion2
 
+/-! ## 42. The Sharp Coherent Envelope's counting core (descent-3e80-ports, section 5): even subsets of k + 1
+    components that are pairwise related by renamings fixing one component number at most C(k, ⌊k/2⌋). -/
+section Envelope
+/-- Binomial coefficients by Pascal's rule. -/
+def bnm : Nat → Nat → Nat
+  | _, 0 => 1
+  | 0, _ + 1 => 0
+  | n + 1, k + 1 => bnm n k + bnm n (k + 1)
+theorem bnm_zero_right (n : Nat) : bnm n 0 = 1 := by cases n <;> rfl
+theorem bnm_succ (n k : Nat) : bnm (n + 1) (k + 1) = bnm n k + bnm n (k + 1) := rfl
+theorem bnm_big : ∀ n k, n < k → bnm n k = 0
+  | 0, k + 1, _ => rfl
+  | n + 1, k + 1, h => by rw [bnm_succ, bnm_big n k (by omega), bnm_big n (k + 1) (by omega)]
+  | _, 0, h => absurd h (Nat.not_lt_zero _)
+theorem bnm_one : ∀ n, bnm n 1 = n
+  | 0 => rfl
+  | n + 1 => by rw [bnm_succ, bnm_zero_right, bnm_one n]; omega
+/-- Absorption: (k + 1) C(n + 1, k + 1) = (n + 1) C(n, k). -/
+theorem bnm_absorb : ∀ n k, (k + 1) * bnm (n + 1) (k + 1) = (n + 1) * bnm n k
+  | 0, k => by
+    rw [bnm_succ]; cases k
+    · rfl
+    · simp [bnm]
+  | n + 1, 0 => by rw [bnm_one, bnm_zero_right]; omega
+  | n + 1, k + 1 => by
+    have h1 := bnm_absorb n k; have h2 := bnm_absorb n (k + 1)
+    have e : bnm (n + 2) (k + 2) = bnm (n + 1) (k + 1) + bnm (n + 1) (k + 2) := rfl
+    have e2 : bnm (n + 1) (k + 1) = bnm n k + bnm n (k + 1) := rfl
+    rw [e]
+    generalize bnm (n + 1) (k + 1) = X at h1 e2 ⊢
+    generalize bnm (n + 1) (k + 2) = W at h2 ⊢
+    generalize bnm n k = Y at h1 e2
+    generalize bnm n (k + 1) = Z at h2 e2
+    subst e2
+    rw [Nat.mul_add, Nat.add_mul, Nat.add_mul] at *
+    have : n * (Y + Z) = n * Y + n * Z := Nat.mul_add n Y Z
+    rw [Nat.add_mul] at h1 h2
+    simp only [Nat.one_mul, Nat.mul_add, Nat.add_mul] at *
+    omega
+/-- (j + 1) C(m, j + 1) + j C(m, j) = m C(m, j). -/
+theorem bnm_step : ∀ m j, (j + 1) * bnm m (j + 1) + j * bnm m j = m * bnm m j
+  | 0, j => by cases j <;> simp [bnm]
+  | n + 1, 0 => by rw [bnm_one, bnm_zero_right]; omega
+  | n + 1, j + 1 => by
+    have a1 := bnm_absorb n (j + 1); have a2 := bnm_absorb n j
+    have e : bnm (n + 1) (j + 1) = bnm n j + bnm n (j + 1) := rfl
+    rw [a1, a2, e, Nat.mul_add]; omega
+theorem bnm_up (m j : Nat) (h : 2 * j + 1 ≤ m) : bnm m j ≤ bnm m (j + 1) := by
+  have s := bnm_step m j
+  have hm : (2 * j + 1) * bnm m j ≤ m * bnm m j := Nat.mul_le_mul_right _ h
+  have : (j + 1) * bnm m j ≤ (j + 1) * bnm m (j + 1) := by
+    have e : (2 * j + 1) * bnm m j = (j + 1) * bnm m j + j * bnm m j := by
+      rw [← Nat.add_mul]; congr 1; omega
+    omega
+  exact Nat.le_of_mul_le_mul_left this (by omega)
+theorem bnm_down (m j : Nat) (h : m ≤ 2 * j + 1) : bnm m (j + 1) ≤ bnm m j := by
+  have s := bnm_step m j
+  have hm : m * bnm m j ≤ (2 * j + 1) * bnm m j := Nat.mul_le_mul_right _ h
+  have : (j + 1) * bnm m (j + 1) ≤ (j + 1) * bnm m j := by
+    have e : (2 * j + 1) * bnm m j = (j + 1) * bnm m j + j * bnm m j := by
+      rw [← Nat.add_mul]; congr 1; omega
+    omega
+  exact Nat.le_of_mul_le_mul_left this (by omega)
+/-- The middle binomial coefficient is the largest. -/
+theorem bnm_mid (m j : Nat) : bnm m j ≤ bnm m (m / 2) := by
+  rcases Nat.lt_or_ge j (m / 2) with h | h
+  · -- climb from j to m/2
+    have : ∀ d, j + d ≤ m / 2 → bnm m j ≤ bnm m (j + d) := by
+      intro d; induction d with
+      | zero => intro _; exact Nat.le_refl _
+      | succ d ih => intro hd; exact Nat.le_trans (ih (by omega)) (bnm_up m (j + d) (by omega))
+    have := this (m / 2 - j) (by omega)
+    rwa [show j + (m / 2 - j) = m / 2 by omega] at this
+  · have : ∀ d, m / 2 + d ≤ j → bnm m (m / 2 + d) ≤ bnm m (m / 2) := by
+      intro d; induction d with
+      | zero => intro _; exact Nat.le_refl _
+      | succ d ih => intro hd; exact Nat.le_trans (bnm_down m (m / 2 + d) (by omega)) (ih (by omega))
+    have := this (j - m / 2) (by omega)
+    rwa [show m / 2 + (j - m / 2) = j by omega] at this
+end Envelope
+section Envelope2
+/-- Subsets of a list by size: C(|L|, j) of them have j elements. -/
+theorem count_weight : ∀ (L : List Nat), L.Nodup → ∀ j,
+    ((allAssign L).filter (fun u => decide ((L.filter u).length = j))).length = bnm L.length j
+  | [], _, j => by cases j <;> rfl
+  | f :: F, hnd, j => by
+    rw [List.nodup_cons] at hnd
+    have w : ∀ (b : Bool) (u : Nat → Bool), ((f :: F).filter (jupd u f b)).length = (if b then 1 else 0) + (F.filter u).length := by
+      intro b u
+      have hF : F.filter (jupd u f b) = F.filter u := List.filter_congr (fun z hz => by
+        have : z ≠ f := fun e => hnd.1 (e ▸ hz)
+        simp [jupd, this])
+      rw [List.filter_cons]
+      cases b <;> simp [jupd, hF] <;> omega
+    show ((((allAssign F).map (fun a => jupd a f false)) ++ ((allAssign F).map (fun a => jupd a f true))).filter _).length = _
+    rw [List.filter_append, List.length_append, List.filter_map, List.filter_map, List.length_map, List.length_map]
+    have e0 : (allAssign F).filter ((fun u => decide (((f :: F).filter u).length = j)) ∘ fun a => jupd a f false) =
+        (allAssign F).filter (fun u => decide ((F.filter u).length = j)) :=
+      List.filter_congr (fun u _ => by simp only [Function.comp, w]; simp)
+    have e1 : (allAssign F).filter ((fun u => decide (((f :: F).filter u).length = j)) ∘ fun a => jupd a f true) =
+        (allAssign F).filter (fun u => decide ((F.filter u).length + 1 = j)) :=
+      List.filter_congr (fun u _ => by simp only [Function.comp, w]; simp [Nat.add_comm])
+    rw [e0, e1, count_weight F hnd.2 j, List.length_cons]
+    cases j with
+    | zero =>
+      have : (allAssign F).filter (fun u => decide ((F.filter u).length + 1 = 0)) = [] := by
+        rw [List.filter_eq_nil_iff]; intro u _; simp
+      rw [this, bnm_zero_right, bnm_zero_right]; rfl
+    | succ j =>
+      have : (allAssign F).filter (fun u => decide ((F.filter u).length + 1 = j + 1)) =
+          (allAssign F).filter (fun u => decide ((F.filter u).length = j)) := List.filter_congr (fun u _ => by simp)
+      rw [this, count_weight F hnd.2 j, bnm_succ]; omega
+theorem nz_succ (k : Nat) : nz (k + 1) = (List.range k).map Nat.succ := by
+  unfold nz
+  rw [List.range_succ_eq_map, List.filter_cons_of_neg (by simp)]
+  apply List.filter_eq_self.mpr
+  intro a ha; obtain ⟨b, _, rfl⟩ := List.mem_map.mp ha; simp
+theorem weight_split (k : Nat) (T : Nat → Bool) :
+    ((List.range (k + 1)).filter T).length = (if T 0 then 1 else 0) + ((nz (k + 1)).filter T).length := by
+  rw [nz_succ, List.range_succ_eq_map, List.filter_cons]
+  cases T 0 <;> simp <;> omega
+/-- Counting through a renaming with an inverse on the list. -/
+theorem count_rename (L : List Nat) (hnd : L.Nodup) (π ρ : Nat → Nat)
+    (h : ∀ x ∈ L, π x ∈ L ∧ ρ x ∈ L ∧ ρ (π x) = x ∧ π (ρ x) = x) (T : Nat → Bool) :
+    (L.filter (fun x => T (π x))).length = (L.filter T).length := by
+  apply Nat.le_antisymm
+  · have := nodup_length_le ((L.filter (fun x => T (π x))).map π) (L.filter T)
+      (nodup_map_on π _ (fun a ha b hb e => by
+        rw [← (h a (List.mem_filter.mp ha).1).2.2.1, ← (h b (List.mem_filter.mp hb).1).2.2.1, e])
+        ((List.filter_sublist _).nodup hnd))
+      (fun y hy => by
+        obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hy
+        obtain ⟨hxL, hxT⟩ := List.mem_filter.mp hx
+        exact List.mem_filter.mpr ⟨(h x hxL).1, hxT⟩)
+    rwa [List.length_map] at this
+  · have := nodup_length_le ((L.filter T).map ρ) (L.filter (fun x => T (π x)))
+      (nodup_map_on ρ _ (fun a ha b hb e => by
+        rw [← (h a (List.mem_filter.mp ha).1).2.2.2, ← (h b (List.mem_filter.mp hb).1).2.2.2, e])
+        ((List.filter_sublist _).nodup hnd))
+      (fun y hy => by
+        obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hy
+        obtain ⟨hxL, hxT⟩ := List.mem_filter.mp hx
+        refine List.mem_filter.mpr ⟨(h x hxL).2.1, ?_⟩
+        simp only [(h x hxL).2.2.2]; simpa using hxT)
+    rwa [List.length_map] at this
+/-- Even subsets of the components 0..k, pairwise related by renamings that fix component 0, number at most
+    C(k, ⌊k/2⌋). (In the Sharp Coherent Envelope Theorem, component 0 holds a visible comparison and is fixed by every
+    loop; the block orders are N times such orbit sizes.) -/
+theorem envelope_bound (k : Nat) (F : List (Nat → Bool)) (hnd : F.Nodup)
+    (hsupp : ∀ T ∈ F, ∀ z, k + 1 ≤ z → T z = false)
+    (heven : ∀ T ∈ F, ((List.range (k + 1)).filter T).length % 2 = 0)
+    (hrel : ∀ T ∈ F, ∀ T' ∈ F, ∃ π ρ : Nat → Nat, π 0 = 0 ∧
+      (∀ x ∈ List.range (k + 1), π x ∈ List.range (k + 1) ∧ ρ x ∈ List.range (k + 1) ∧ ρ (π x) = x ∧ π (ρ x) = x) ∧
+      ∀ x ∈ List.range (k + 1), T' x = T (π x)) :
+    F.length ≤ bnm k (k / 2) := by
+  cases F with
+  | nil => exact Nat.zero_le _
+  | cons T0 rest =>
+    let F := T0 :: rest
+    let j := ((nz (k + 1)).filter T0).length
+    have same : ∀ T ∈ F, ((nz (k + 1)).filter T).length = j := by
+      intro T hT
+      obtain ⟨π, ρ, h0, hb, ht⟩ := hrel T0 (List.mem_cons_self _ _) T hT
+      have hnz : ∀ x ∈ nz (k + 1), π x ∈ nz (k + 1) ∧ ρ x ∈ nz (k + 1) ∧ ρ (π x) = x ∧ π (ρ x) = x := by
+        intro x hx
+        obtain ⟨hxr, hx0⟩ := (nz_mem (k + 1) x).mp hx
+        have hxR : x ∈ List.range (k + 1) := List.mem_range.mpr hxr
+        obtain ⟨p1, p2, p3, p4⟩ := hb x hxR
+        have h0R : (0 : Nat) ∈ List.range (k + 1) := List.mem_range.mpr (by omega)
+        refine ⟨(nz_mem _ _).mpr ⟨List.mem_range.mp p1, fun e => hx0 ?_⟩, (nz_mem _ _).mpr ⟨List.mem_range.mp p2, fun e => hx0 ?_⟩, p3, p4⟩
+        · have r0 : ρ 0 = 0 := by have := (hb 0 h0R).2.2.1; rwa [h0] at this
+          rw [← p3, e, r0]
+        · rw [← p4, e, h0]
+      rw [List.filter_congr (fun x hx => ht x (List.mem_range.mpr ((nz_mem _ _).mp hx).1))]
+      exact count_rename (nz (k + 1)) (nz_nodup _) π ρ hnz T0
+    let r := fun (T : Nat → Bool) (z : Nat) => if z = 0 then false else T z
+    have rmem : ∀ T ∈ F, r T ∈ (allAssign (nz (k + 1))).filter (fun u => decide (((nz (k + 1)).filter u).length = j)) := by
+      intro T hT
+      refine List.mem_filter.mpr ⟨allAssign_mem_of _ _ (fun z hz => ?_), ?_⟩
+      · by_cases h0 : z = 0
+        · simp [r, h0]
+        · have : ¬ z < k + 1 := fun h => hz ((nz_mem _ _).mpr ⟨h, h0⟩)
+          simp [r, h0, hsupp T hT z (by omega)]
+      · rw [← same T hT]
+        have : (nz (k + 1)).filter (r T) = (nz (k + 1)).filter T :=
+          List.filter_congr (fun z hz => by simp [r, ((nz_mem _ _).mp hz).2])
+        simp [this]
+    have rinj : ∀ T ∈ F, ∀ T' ∈ F, r T = r T' → T = T' := by
+      intro T hT T' hT' e
+      have z0 : T 0 = T' 0 := by
+        have a := weight_split k T; have b := weight_split k T'
+        have pa := heven T hT; have pb := heven T' hT'
+        rw [same T hT] at a; rw [same T' hT'] at b
+        cases h1 : T 0 <;> cases h2 : T' 0 <;> simp_all <;> omega
+      funext z
+      by_cases h : z = 0
+      · rw [h, z0]
+      · have := congrFun e z; simpa [r, h] using this
+    have := nodup_length_le (F.map r) _ (nodup_map_on r F rinj hnd) (fun u hu => by
+      obtain ⟨T, hT, rfl⟩ := List.mem_map.mp hu; exact rmem T hT)
+    rw [List.length_map, count_weight _ (nz_nodup _), show (nz (k + 1)).length = k by rw [nz_succ]; simp] at this
+    exact Nat.le_trans this (bnm_mid k j)
+end Envelope2
+section Envelope3
+/-- Rank zero: with no fixed component, a family pairwise related by renamings has one common weight j, and at most
+    C(k + 1, j) members; j is even when the members are even subsets. -/
+theorem envelope_bound0 (k : Nat) (F : List (Nat → Bool)) (hnd : F.Nodup) (T0 : Nat → Bool) (h0 : T0 ∈ F)
+    (hsupp : ∀ T ∈ F, ∀ z, k + 1 ≤ z → T z = false)
+    (hrel : ∀ T ∈ F, ∀ T' ∈ F, ∃ π ρ : Nat → Nat,
+      (∀ x ∈ List.range (k + 1), π x ∈ List.range (k + 1) ∧ ρ x ∈ List.range (k + 1) ∧ ρ (π x) = x ∧ π (ρ x) = x) ∧
+      ∀ x ∈ List.range (k + 1), T' x = T (π x)) :
+    F.length ≤ bnm (k + 1) ((List.range (k + 1)).filter T0).length := by
+  have same : ∀ T ∈ F, ((List.range (k + 1)).filter T).length = ((List.range (k + 1)).filter T0).length := by
+    intro T hT
+    obtain ⟨π, ρ, hb, ht⟩ := hrel T0 h0 T hT
+    rw [List.filter_congr (fun x hx => ht x hx)]
+    exact count_rename _ (List.nodup_range _) π ρ hb T0
+  have := nodup_length_le F ((allAssign (List.range (k + 1))).filter
+      (fun u => decide (((List.range (k + 1)).filter u).length = ((List.range (k + 1)).filter T0).length))) hnd
+    (fun T hT => List.mem_filter.mpr ⟨allAssign_mem_of _ _ (fun z hz => hsupp T hT z (by
+      have : ¬ z < k + 1 := fun h => hz (List.mem_range.mpr h)
+      omega)), by simp [same T hT]⟩)
+  rwa [count_weight _ (List.nodup_range _), List.length_range] at this
+end Envelope3
+
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -9459,6 +9684,13 @@ end ObeliskChain
 #print axioms ObeliskChain.and_collapses
 #print axioms ObeliskChain.fusion_forced
 #print axioms ObeliskChain.fusion_xor_works
+#print axioms ObeliskChain.bnm_absorb
+#print axioms ObeliskChain.bnm_step
+#print axioms ObeliskChain.bnm_mid
+#print axioms ObeliskChain.count_weight
+#print axioms ObeliskChain.count_rename
+#print axioms ObeliskChain.envelope_bound
+#print axioms ObeliskChain.envelope_bound0
 #print axioms ObeliskChain.Comparison.compose_gates
 #print axioms ObeliskChain.Comparison.gates_commute_iff
 #print axioms ObeliskChain.Comparison.witness_exists

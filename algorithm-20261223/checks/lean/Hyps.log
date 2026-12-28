@@ -104,6 +104,15 @@ block_token :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), 
 bmul_E00_off :: t v = true
 bmul_E11_off :: t v = false
 bmul_xor :: 
+bnm_absorb :: 
+bnm_big :: n < k
+bnm_down :: m ≤ 2 * j + 1
+bnm_mid :: 
+bnm_one :: 
+bnm_step :: 
+bnm_succ :: 
+bnm_up :: 2 * j + 1 ≤ m
+bnm_zero_right :: 
 bool_ne :: x ≠ y
 bounded_futures :: ∀ (s : S), s ∈ l ;; ObeliskChain.Eqk δ out (l.length - 1) s t
 bounded_futures_words :: ∀ (s : S), s ∈ l ;; ∀ (w : List A), w.length ≤ l.length - 1 → out (ObeliskChain.runW δ s w) = out (ObeliskChain.runW δ t w)
@@ -181,6 +190,8 @@ count_by_key :: Ks.Nodup ;; ∀ (i : I), i ∈ L → g i ∈ Ks
 count_fail_iff :: ∀ (s t : Nat), s ≤ t → P s → P t ;; t < T
 count_inv :: l.Nodup ;; ∀ (i : I), i ∈ l ;; ∀ (i : I), J (J i) = i ;; ∀ (i : I), p i = true → q (J i) = true ;; ∀ (i : I), q i = true → p (J i) = true
 count_needed :: t < T
+count_rename :: L.Nodup ;; ∀ (x : Nat), x ∈ L → π x ∈ L ∧ ρ x ∈ L ∧ ρ (π x) = x ∧ π (ρ x) = x
+count_weight :: L.Nodup
 coupled_margin :: l.Nodup ;; ∀ (x : I), x ∈ l
 cover_lower :: W.Nodup ;; ∀ (v : V), v ∈ W ↔ P v ;; ∀ (σ : V × V), σ ∈ F → ObeliskChain.JAdj es σ.fst σ.snd ;; ∀ (v : V), P v → ObeliskChain.DS F v
 cover_of_identifies :: 3 ≤ n ;; n % 2 = 1 ;; 3 ^ n = M + 1 ;; M = 2 * D ;; ∀ (t : Nat), t ∈ S → t < n ;; ObeliskChain.GridIdentifies D S
@@ -229,6 +240,8 @@ ds_append ::
 dstep :: ObeliskChain.JAdj es a b
 ecns_symm :: 
 edgeCol_val :: 
+envelope_bound :: F.Nodup ;; ∀ (T : Nat → Bool), T ∈ F → ∀ (z : Nat), k + 1 ≤ z → T z = false ;; ∀ (T : Nat → Bool), T ∈ F → (List.filter T (List.range (k + 1))).length % 2 = 0 ;; ∀ (T : Nat → Bool),   T ∈ F →     ∀ (T' : Nat → Bool),       T' ∈ F →         ∃ π ρ,           π 0 = 0 ∧             (∀ (x : Nat),                 x ∈ List.range (k + 1) →                   π x ∈ List.range (k + 1) ∧ ρ x ∈ List.range (k + 1) ∧ ρ (π x) = x ∧ π (ρ x) = x) ∧               ∀ (x : Nat), x ∈ List.range (k + 1) → T' x = T (π x)
+envelope_bound0 :: F.Nodup ;; T0 ∈ F ;; ∀ (T : Nat → Bool), T ∈ F → ∀ (z : Nat), k + 1 ≤ z → T z = false ;; ∀ (T : Nat → Bool),   T ∈ F →     ∀ (T' : Nat → Bool),       T' ∈ F →         ∃ π ρ,           (∀ (x : Nat),               x ∈ List.range (k + 1) →                 π x ∈ List.range (k + 1) ∧ ρ x ∈ List.range (k + 1) ∧ ρ (π x) = x ∧ π (ρ x) = x) ∧             ∀ (x : Nat), x ∈ List.range (k + 1) → T' x = T (π x)
 eqk_mono_le :: ObeliskChain.Eqk δ out (k + d) s t
 eqk_refl :: 
 eqk_stable :: ∀ (s t : S), ObeliskChain.Eqk δ out k s t → ObeliskChain.Eqk δ out (k + 1) s t ;; ObeliskChain.Eqk δ out k s t
@@ -393,6 +406,7 @@ nonroot_count :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; �
 not_nodup_split :: ¬L.Nodup
 nz_mem :: 
 nz_nodup :: 
+nz_succ :: 
 odd_cube_bound :: l.Nodup ;; ∀ (v : X → Bool), v ∈ V → ObeliskChain.IsAffOn l fun u => v (φ u) ;; (ObeliskChain.xs (ObeliskChain.allAssign l) fun u => f (φ u)) = true ;; ObeliskChain.Build k V Q ;; ObeliskChain.PCovers Q f
 oncyc_samee :: ObeliskChain.OnCyc es e f ;; ObeliskChain.SameE f f'
 oncyc_symm :: ObeliskChain.OnCyc es e f
@@ -557,6 +571,7 @@ walk_shift :: (a :: (m ++ [b])).Nodup
 walk_to_path :: x ≠ z ;; l.length ≤ n ;; ObeliskChain.JWalk es x l ;; ObeliskChain.lastV x l = z
 walk_to_path_sub :: x ≠ z ;; l.length ≤ n ;; ObeliskChain.JWalk es x l ;; ObeliskChain.lastV x l = z
 walk_word :: ObeliskChain.JWalk es a l
+weight_split :: 
 wire_forms :: 3 ≤ n ;; ∀ (u v w : Nat → Bool),   ObeliskChain.EvenIn n u →     ObeliskChain.EvenIn n v → ObeliskChain.EvenIn n w → f (ObeliskChain.vplus u v) w = (f u w ^^ f v w) ;; ∀ (u v w : Nat → Bool),   ObeliskChain.EvenIn n u →     ObeliskChain.EvenIn n v → ObeliskChain.EvenIn n w → f w (ObeliskChain.vplus u v) = (f w u ^^ f w v) ;; ∀ (u : Nat → Bool), ObeliskChain.EvenIn n u → f u u = false ;; ∀ (a b : Nat) (u v : Nat → Bool),   a ≠ 0 →     a < n →       b ≠ 0 →         b < n →           ObeliskChain.EvenIn n u →             ObeliskChain.EvenIn n v → f (ObeliskChain.swapv a b u) (ObeliskChain.swapv a b v) = f u v
 witness_lower :: l.Nodup ;; ∀ (i : I), i ∈ l ;; ∀ (i : I), J (J i) = i ;; L.Nodup ;; ∀ (i : I), i ∈ L ↔ ¬J i ∈ L ;; M.length < L.length
 witness_square :: ∀ (x z : S), q (j (r x) (r z)) = o (star x z) ;; o (star x z) ≠ o (star y z)
