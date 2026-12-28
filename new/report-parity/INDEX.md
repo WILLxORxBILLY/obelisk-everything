@@ -74,3 +74,7 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [Maker recovery without a supplied group](makers/README.md) · [Evidence and replay](makers/INDEX.md)
 
 [Transitivity theorem and sharp limits](makers/SYMMETRY.md) · [Four cases over the original six turns](makers/SIXTURNS.md) · [Group realizability from paths](makers/COLOURS.md) · [Thirty readings and a central fourth root](makers/EDGES.md) · [Eight-branch update](makers/BRANCHES.tsv)
+
+## Distinguishable futures
+
+[Counterexample and exact disclosure criterion](futures/README.md) · [Sources and replay](futures/INDEX.md) · [Five sign readings](futures/native/FUTURES.md)

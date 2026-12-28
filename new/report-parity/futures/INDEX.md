@@ -1,0 +1,33 @@
+# Sources, status and replay
+
+[Result and assumptions](README.md) · [Parent index](../INDEX.md) · [Earlier branch audit](../FIRST-SESSION.md)
+
+## Source boundaries
+
+* The [register](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec) supplies [F18](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F18/text.md) on profiles, [F19](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F19/text.md) for crossing under factor preservation and [F20](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F20/text.md)–[F22](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F22/text.md) for indexed future answers. The supplied view and menu matter. [D6](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D6/text.md) leaves execution and selection open.
+* [Future Comparison](../../../3-studies/exchange-and-witnesses/future-encounter/README.md) gives the profile injectivity criterion and distinguishes possible experiments from one-run identification. [UnifiedDots](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/lean/UnifiedDots.lean#L276) proves the two-sided congruence criterion for an arbitrary record. [Obl](../../../obl-20261223/checks/Obl.lean#L359) treats forward coherence and least state. These are prior results.
+* The first session's [Principles.pool_iff](https://github.com/WILLxORxBILLY/obelisk-everything/blob/a633699f71fa0ee615bd8b0d62ae6daad56552aa/new/preservation/Principles.lean#L28) handles a single decoder on pooled paths. [ActionLaw](https://github.com/WILLxORxBILLY/obelisk-everything/blob/956705d5f8894425615271b28532d746f2d50a26/new/open-exploration-20261228/ActionLaw.lean) tests all recoverable functions after each reply in another model. This study takes deterministic signed turns. There is no choice of reply by an adversary.
+* The [maker study](../makers/INDEX.md) at `61822173a45f87cf69649caee9f0bc15154b881c` derived the minimum bit law, the four-turn bound locally, the fifteen-gap geometry and the symmetry classification. The [compact control](../makers/native/FOUR.md) is case 11. [Chain](https://github.com/WILLxORxBILLY/obelisk-everything/blob/8733f475a4acca00c9de984d6c67e71d3d55f5f3/algorithm-20261223/checks/lean/Chain.lean#L9489) proves signed word identities independently. Our issue is the distinction between survival and product symmetry. No claim of historical priority is made.
+
+## Initial counterexample
+
+| Scope | Lean source and printed axiom reports |
+|---|---|
+| Classes, injectivity, all old questions, prefix labels | [Future](Future.lean) [12](logs/Future.log) |
+| Mask representation, arbitrary offsets, recovery and four turns | [Turns](Turns.lean) [17](logs/Turns.log) |
+| Common restoration, exact disclosure test, hidden actor | [Undo](Undo.lean) [7](logs/Undo.log) |
+| Sign decoding and impossibility of exchange | [Compact](Compact.lean) [11](logs/Compact.log) |
+
+[Clean build](logs/compact.txt) with module argument `Compact`. [Native derivation and scope](native/FUTURES.md) · [source](native/Futures.obl) · [receipt](native/Futures.json) · [certificate](native/Futures.cert.lean) · [41 reports](native/Futures.lean.log) · [dictionary bridge](native/FuturesRows.lean) · [7 reports](native/FuturesRows.lean.log) · [replay](native/replay_futures.py) · [log](native/replay_futures.log).
+
+## Reproduction
+
+Run from this directory with Python 3.12, Lean 4.36.0 and Lake on PATH. [verify.py](verify.py) uses the [earlier driver](../six/verify.py) with Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The study modules import Std and one another. The driver compiles from source in a new temporary directory, using `lean -j2 -DwarningAsError=true`, rejects placeholders and compares printed reports byte for byte. The reports are empty or use only standard Lean axioms.
+
+~~~sh
+python3 -IB -u verify.py /workspace/scratch/leancheck/mathlib4
+python3 -IB native/replay_futures.py /workspace/scratch/leancheck/objs \
+  /workspace/scratch/obltest/w/fundamental/rust/target/debug/obelisk-lang
+~~~
+
+The native runner uses the [same dictionary and archived stand-in](../FIRST-SESSION.md) as the earlier replays. The native run exits 0, and all 14 individually reversed judgments fail at their changed index. Raw certify exits 2 because the stand-in lacks StandardComplexity. The verified copy omits only that unused import. Both certificate and dictionary bridge compile successfully with warnings as errors. This verifies the example within that workflow, without asserting general compiler correctness.

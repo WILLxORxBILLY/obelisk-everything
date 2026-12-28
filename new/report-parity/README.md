@@ -64,3 +64,5 @@ See also the [five-study replay and exact limitations](FIRST-SESSION.md).
 [The six-state theorem](six/README.md) solves the independent preparation question for the seven-state experiment.
 
 [Recovering a maker](makers/README.md) asks when the existing operation can itself do the decoding.
+
+[Preservation of distinguishable futures](futures/README.md) tests interchangeability on the minimum signed readings and gives an optimal one-bit experiment.

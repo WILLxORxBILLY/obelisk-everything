@@ -1,0 +1,80 @@
+# Compact 11 model. The first two coordinates are X bits, the next
+# two are Z bits. The final pair stores and probes the raw sign bit.
+model Futures {
+  port [px,qx,pz,qz,tag,tagRead]
+  compare = [[0,0,1,0,0,0],[0,0,0,1,0,0],[1,0,0,0,0,0],[0,1,0,0,0,0],[0,0,0,0,0,1],[0,0,0,0,1,0]]
+}
+zz = other(pz,qz)
+ij = other(qx,qz)
+zx = other(qx,pz)
+zj = other(zx,qz)
+xz = other(px,qz)
+ji = other(px,pz)
+jz = other(ji,qz)
+xx = other(px,qx)
+xj = other(xx,qz)
+jx = other(xx,pz)
+jj = other(xx,zz)
+# (x1,x2,z1,z2) = binary codes 1 to 15, first positive then negative.
+case states = [qz,pz,zz,qx,ij,zx,zj,px,xz,ji,jz,xx,xj,jx,jj,other(qz,tag),other(pz,tag),other(zz,tag),other(qx,tag),other(ij,tag),other(zx,tag),other(zj,tag),other(px,tag),other(xz,tag),other(ji,tag),other(jz,tag),other(xx,tag),other(xj,tag),other(jx,tag),other(jj,tag)]
+read x1 = compare(pz,states)
+read x2 = compare(qz,states)
+read z1 = compare(px,states)
+read z2 = compare(qx,states)
+read s0 = compare(tagRead,states)
+read zero = other(s0,s0)
+prove perp([x1,x2,z1,z2,s0])
+
+# Right actors +XI, +IX, -ZI, -IZ. Active products flip the sign,
+# inactive rows stay fixed. Compute all four active columns in sequence.
+read s1 = other(s0,z1)
+read x1next = other(x1,z1)
+read s2 = other(s1,z2)
+read x2next = other(x2,z2)
+read s3 = other(s2,x1next)
+read s4 = other(s3,x2next)
+refute perp([s0,s1,s2,s3])
+prove perp([s0,s1,s2,s3,s4])
+prove covers([s0,s1,s2,s3,s4],[x1,x2,z1,z2,s0])
+
+# Direct inverse from consecutive sign differences.
+read dz1 = other(s0,s1)
+read dz2 = other(s1,s2)
+read dx1 = other(dz1,other(s2,s3))
+read dx2 = other(dz2,other(s3,s4))
+prove force(zero,0,other(dx1,x1),0)
+prove force(zero,0,other(dx2,x2),0)
+prove force(zero,0,other(dz1,z1),0)
+prove force(zero,0,other(dz2,z2),0)
+
+# Two repeated turns on each of the 30 rows. For JX the active bit is
+# x1 + z1 + z2, and the sign of a product changes by z1 + z2.
+read bothZ = other(z1,z2)
+read activeJX = other(x1,bothZ)
+read onceJX = other(s0,change(activeJX,bothZ))
+read twiceJX = other(onceJX,change(activeJX,other(bothZ,activeJX)))
+read twiceXI = other(s1,z1)
+prove force(activeJX,1,other(twiceJX,s0),1)
+prove force(activeJX,0,other(twiceJX,s0),0)
+prove force(zero,0,other(twiceXI,s0),0)
+
+# Actual word inputs for the same continuation and two-turn comparison.
+word axial = word("JX")
+word minus = enact(axial,axial)
+word c1 = word("XI")
+word c2 = word("IX")
+word c3 = enact(minus,word("ZI"))
+word c4 = enact(minus,word("IZ"))
+word inputZI = word("ZI")
+# Order quotients certify both actors are active on the same input.
+word testA = enact(enact(inputZI,axial),enact(enact(axial,inputZI),"inv"))
+word testM = enact(enact(inputZI,c1),enact(enact(c1,inputZI),"inv"))
+word doubleA = enact(enact(enact(inputZI,axial),axial),enact(inputZI,"inv"))
+word doubleM = enact(enact(enact(inputZI,c1),c1),enact(inputZI,"inv"))
+aSign = enact(testA,"sign")
+mSign = enact(testM,"sign")
+aDouble = enact(doubleA,"sign")
+mDouble = enact(doubleM,"sign")
+prove force([0,0],0,[aSign,mSign],1)
+prove force([0],0,[aDouble],1)
+prove force([0],0,[mDouble],0)
