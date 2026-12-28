@@ -1,0 +1,13 @@
+# No identity step added to the alphabet. Compare the empty trace with one
+# or two real F18 turns by a on x where B(a,x)=1.
+model Turns { case 3 }
+read occurred = [0,1,1]
+read visible = [0,1,0]
+read turns = [0,1,2]
+read continuation_class = [0,1,0]
+read nextstate = [1,0,1]
+prove covers(continuation_class,nextstate)
+refute covers(continuation_class,occurred)
+prove force(continuation_class,0,occurred,"free")
+prove force(visible,1,occurred,1)
+prove covers(turns,occurred)

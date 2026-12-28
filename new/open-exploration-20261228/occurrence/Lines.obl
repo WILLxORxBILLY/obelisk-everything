@@ -1,0 +1,18 @@
+# AC, then BA composed with AC, then AB composed with the result.
+model ActiveEnds {
+  port [A=[1,0], B=[0,1], C=[1,1]]
+}
+line ab = line(A,B)
+line ba = line(B,A)
+line ac = line(A,C)
+line bc = line(B,C)
+case stages = [ac,compose(ba,ac),compose(ab,compose(ba,ac))]
+read a_here = compare(A,stages)
+read b_here = compare(B,stages)
+read c_here = compare(C,stages)
+read did_compose = [0,1,1]
+prove force(a_here,1,did_compose,"free")
+prove force(b_here,1,did_compose,1)
+refute covers([a_here,b_here,c_here],did_compose)
+prove force(did_compose,0,c_here,1)
+prove force(did_compose,1,c_here,1)

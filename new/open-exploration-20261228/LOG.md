@@ -58,3 +58,7 @@ The [execution-selection study](https://github.com/WILLxORxBILLY/obelisk-everyth
 I tested whether the unique move was already forced by preserving every binary distinction separately. That conjecture fails. Even all ternary reports leave six common roots. [Joint.md](Joint.md) records the exact threshold, the 14 four-valued witnesses, and a general reason every proper coarsening of a pairwise separable quartet succeeds. The quantifier over strategies matters. A single fixed record remains closed under joint decoding as required by F15.
 
 Open question. Can the minimum number of output values needed to force a particular question grow without bound as wire count increases? The seven-state witness establishes four, with no claim of a universal maximum or of minimal wire count for that phenomenon.
+
+## 9 · Can the expression compel an event?
+
+[Boundary and experiments](occurrence/README.md). I tried to use the dictionary's prohibition of idle states. The rebuilt theorem talks about a single operator. Native line composition even realizes a return. The exact test for positive history depends on which evidence is supplied. Next test the formulation that keeps every product, in the pending framework check F22Enacted. Does its per-query enactment survive a requirement of one continuing history?
