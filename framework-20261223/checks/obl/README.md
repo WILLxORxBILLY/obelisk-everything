@@ -35,6 +35,7 @@ Agent-written, 2026-12-23. Each file states one claim from FRAMEWORK.md as `.obl
 | `28a_the_first_time.obl`, `28b_the_other_order.obl`, `28c_the_same_again.obl`, `28d_a_correction.obl` | Steps 85 and 89 (added Dec 28): `perp` asks if every entry is told apart. The first [x,y] is, by comparisons. [y,x] is, by the order sign. x changed and changed back is, by construction. [x,y] made again is a hidden twin at all three levels, and only a reading of when tells it apart | 11 |
 | `29_what_the_state_keeps.obl` | Step 89 and F21 (added Dec 28): which constructions are present settles what every future shows, and no future shows how often each was made | 15 |
 | `30a_how_often_is_not_fixed.obl`, `30b_two_parts_and_a_port.obl` | Step 90 (added Dec 28): the things present do not say how many acts there were or which came first; two parts joined at a port say what is present in the whole but not how many events there were, and one bit repairs it. 20 judgments; each one flipped is rejected. |
+| `31_two_ends_on_five_planes.obl` | An attack on step 91 (added Dec 28): on five planes with a charged joint item, firing makes j1 j2 x3, which joins exactly two of the five places the start gives, and eight of all sixteen. 7 judgments; each one flipped is rejected. |
 
 ## What I could not write in .obl, and why
 
