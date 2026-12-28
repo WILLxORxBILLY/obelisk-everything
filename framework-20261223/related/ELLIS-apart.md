@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 28. Notes before reading:**
-- The report matches the sha256 the session gave (`854a565d…`). It was written at Billy's "Force what keeps apart", and corrected twice the same day after the framework session's attack, by `checks/ellis/computed/fix_apart.pl` and `fix_apart_2.pl` (read first; text substitutions only) run here from the first version (`450847c7…`); the result matches.
+- The report matches the sha256 the session gave (`d1a54d4a…`). It was written at Billy's "Force what keeps apart", and corrected three times the same day, the last after decision 4's source was found, by `checks/ellis/computed/fix_apart.pl`, `fix_apart_2.pl` and `fix_apart_3.pl` (read first; text substitutions only) run here from the first version (`450847c7…`); the result matches.
 - Lean: `checks/EllisApart.lean` (Mathlib v4.15.0, every start) and `checks/EllisPoints.lean` (core, 11 s). Both match the session's sha256 and compile (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/sixteenth/` holds K1 and its generator. `gen.sh` (read before running, text only) rewrites K1 byte for byte. `obelisk-lang run` decides all 9 judgments, and a planted false judgment is rejected (exit 2). It ran on the stand-in core.
 - Limits found by the framework session: the size limit L is a supplied number, so it passes "no unspecified choice" only as an input; the corrected report measures size by the number of firings inside the item (`Speed.by_acts`), which reads no third item, so P2's words ("no anchor beyond the pair") do not exclude it; step 51's form (a law reads its pair only by comparing it) does, and which of the two decision 3 means is Billy's; the row "the actor turns everything" is not a firing law (a turn makes no item); "the cell as the limit" would pick one of the 15 cells each charged item belongs to on three planes, a singling out, and there nothing is far anyway (`Near.nothing_is_far`); the corrected report now asks whether a number or a list of cells adds less. Whether any of it enters the chain is Billy's decision.
@@ -20,9 +20,9 @@ Two items are **linked** when they are other to each other. Two items are **near
 
 1. **Nothing keeps linked things far apart.** If any chain of links leads from one item to another, however long, then in the end they are near.
 2. **Only a gap keeps things apart, and it does so for ever.** What has no link at the start is never joined.
-3. **So the register knows *near* and *never*. It does not know *far*.**
+3. **So in the end the register knows *near* and *never*, and not *far*.** With a start that has no end, the end never comes for all pairs: at every depth there are far things (`LEAST.md`).
 4. **The rule "only start items act" does not help.** I said in `ELLIS-speed.md` that a rule on who may act would make a lasting space. For that rule this is wrong: it gives a fixed speed, and the ends are joined all the same.
-5. **A limit on size does help.** If no item above a certain size may act, then far stays far. That limit is supplied. It is the one kind of law that step 93 of the chain leaves open.
+5. **A limit on size does help.** If no item above a certain size may act, then far stays far. That limit is supplied. The bare register does not allow it (decision 4).
 
 ---
 
@@ -61,10 +61,9 @@ Two more cases are not laws of firing, because they change items and add none (s
 **Where does such a limit stand in the chain?**
 
 - It holds back some pairs, in every run alike, once L is given. The number L itself is a choice that somebody must supply (D7). Its answer for a pair never changes, so what is made does not depend on the order. That is just the kind of law that step 93 cannot rule out. [Mine]
-- It is not allowed if a law reads its pair only by comparing them. The chain gets this from decision 3, read as "no anchor beyond the pair" (P2): then a law is "never" or "when they are other" (steps 51 and 79). A count of firings is not a comparison, although it looks at no third item.
-- It can be allowed if decision 3 is read as "nobody is singled out". Step 79 leaves this choice open.
+- The bare register does not allow it. Decision 4 (Billy, Dec 26, "Present state only") says that the law "reads the meanings (profiles) of the present state, not derivations". A count of firings reads derivations. So such a limit belongs to a formulation.
 
-**So whether the register can hold a lasting space hangs on how decision 3 is read.** With P2 it cannot, unless a formulation supplies the limit.
+(The first versions of this page said that this hangs on decision 3, and I asked Billy. That was a mistake: decision 4 had settled it.)
 
 ## 4. The price
 
@@ -85,7 +84,7 @@ For a lasting space: the limit, and its size L. The names are mine: near, never,
 - On three planes everything is near already (`Near.nothing_is_far`), so there is nothing for a limit to do.
 - On more planes, an item lies in many different sets of three planes. "Only inside its own cell" must say which ones count as cells. That is a list, and somebody must supply it. [Mine]
 
-**The next reduction: what is the least that one must supply for a lasting space?** Two candidates are left: one number, L, or a list of cells. The question to force is: which of them adds less, and does either give a space of three dimensions?
+**The next reduction: what is the least that one must supply for a lasting space?** `LEAST.md` takes it up. Its answer is: a start without an end, and no limit at all.
 
 ## 7. How it was checked
 
