@@ -48,6 +48,7 @@ Agent-written, 2026-12-23. Each file states one claim from FRAMEWORK.md as `.obl
 | `41a_losing_nothing_adds_up.obl` | Step 106 (added Dec 28): of the 16 ways to answer a made thing from the answers on its two makers, those that give back either maker add up, but for a constant bit; if only one maker comes back, they need not. 6 judgments; each one flipped is rejected. |
 | `42a_the_loop_is_one_more_bit.obl`, `42b_names_never_change_the_loop.obl` | Step 108 (added Dec 28): three start items each other to the other two. For all 16 rules with one bit for each charge plane, the sum over the four planes is free, and no turn changes it; none of the 64 choices of names changes it either. 16 judgments; each one flipped is rejected. |
 | `43a_the_turn_carries_the_sign.obl` | Step 110 (added Dec 28): for all 144 ways to fire two of the six signed meanings of one pair and to turn by a third, the sign of the result turned is the sign of the turned makers fired; for "who came first in the last firing" it is not. 4 judgments; each one flipped is rejected. |
+| `44a_which_side.obl` | Step 112 (added Dec 28): three bits beside the meaning, on all 144 ways to fire two and turn by a third. The sign and "was it made" go with the turn on either side; "which start item stands first of all" goes with it on one side and not on the other. 6 judgments; each one flipped is rejected. |
 
 ## What I could not write in .obl, and why
 
