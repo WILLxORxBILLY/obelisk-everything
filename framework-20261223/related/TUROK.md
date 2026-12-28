@@ -1,6 +1,8 @@
 # Neil Turok's physics and Obelisk: where they touch
 
 
+**Merged Dec 28 (commits 600c747c and b3b3baef, with Billy's yes):** `checks/turok/Hide.lean` (added to `build.sh` after `SizeInput`, which it imports; rebuilt here with Lean 4.36 and Mathlib), `checks/turok/obl/Hide_1_Signs.obl` and `checks/turok/obl/Codes_1_Swap.obl`, all matching the session's sha256; both `.obl` files pass `obelisk-lang run`. That the twins' difference after the sign sum is 1344 · 2^7 times Hide's expression is computed in Python (`hide.py`), not Lean. Codes_1_Swap's columns are a marked INPUT; its length-32 search reached 30 block structures, not all codes.
+
 **Merged Dec 28 (commit 315725ab, with Billy's yes):** `checks/turok/obl/Four_1_Parts.obl`, matching the session's sha256; it passes `obelisk-lang run`. Its columns are a marked INPUT from exact counts (`four.py`, `why4.py`, `why1.py`).
 
 **Merged Dec 28 (commit 86b10d93, with Billy's yes):** `checks/turok/obl/Balance_1_Parts.obl`, matching the session's sha256; it passes `obelisk-lang run`. Its columns are a marked INPUT from exact counts (`count.py`, `analyse.py`) over all 1028 stage-2 tables.
