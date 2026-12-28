@@ -1,0 +1,51 @@
+# D7 gate for a proposed exchange of one named flat and curved 000.
+# First rows: named, other flats. Remaining rows: u,v,w,h in binary order.
+# h is the parity of actual c signs on early rows. All empty parities are zero.
+model Bridge { case 18 }
+read named = [1,0, 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read early = [0,0, 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read u = [0,0, 0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read v = [0,0, 0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read w = [0,0, 0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read h = [0,0, 0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read zero = other(early,early)
+
+# Quotient transposition S leaves u,v,w unchanged, other flat names pass through.
+read toNamed = change(other(early,u),change(other(early,v),other(early,w)))
+read gate = other(named,toNamed)
+read toEarly = other(early,gate)
+read backNamed = change(other(toEarly,u),change(other(toEarly,v),other(toEarly,w)))
+read backEarly = other(toEarly,other(toNamed,backNamed))
+prove derive([named,early,u,v,w],gate)
+refute covers([early,u,v,w],gate)
+refute covers([named,u,v,w],gate)
+refute covers([named,early,v,w],gate)
+refute covers([named,early,u,w],gate)
+refute covers([named,early,u,v],gate)
+prove covers([named,early,u,v,w],[toNamed,toEarly])
+prove covers([toNamed,toEarly,u,v,w],[named,early])
+prove force(zero,0,other(named,backNamed),0)
+prove force(zero,0,other(early,backEarly),0)
+prove force(named,1,toEarly,1)
+prove force(toNamed,1,toEarly,0)
+
+# B flips a sign of the first z group when present. The u coordinate of S B
+# equals the u coordinate of B. The u coordinate of B S uses the new early bit.
+read sb = other(u,early)
+read bs = other(u,toEarly)
+read error = other(sb,bs)
+prove force(zero,0,other(error,gate),0)
+prove force(gate,1,error,1)
+prove force(gate,0,error,0)
+refute covers(zero,error)
+
+# Any lift sending the entire target to the named flat loses the old h there.
+# A particular lift sets h to zero on entry to 000 and otherwise copies it
+# when available. A separate memory bit on exit from 000 repairs this loss.
+read outH = change(h,toEarly)
+read memo = change(h,toNamed)
+prove force(toNamed,1,h,"free")
+prove force(toNamed,1,outH,0)
+refute covers([toNamed,toEarly,u,v,w,outH],h)
+prove covers([toNamed,toEarly,u,v,w,outH,memo],h)
+prove force(zero,0,other(h,other(outH,memo)),0)

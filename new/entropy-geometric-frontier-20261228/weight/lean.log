@@ -1,0 +1,17 @@
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+3a4284749dffce568e6f839887cf94c57d71d98c556f179d99c46397afc876e6  Isolation.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Isolation.olean Isolation.lean
+'PacketIsolation.pullback' depends on axioms: [propext, Quot.sound]
+'PacketIsolation.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketIsolation.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketIsolation.productSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketIsolation.noSingleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+23108c737d3c29ddade39f213fc32bc2c89ab6b13a1b2f897b5e799934947de0  Balance.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Balance.olean Balance.lean
+'PacketBalance.Step.one_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketBalance.Step.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketBalance.Step.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketBalance.Step.forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
