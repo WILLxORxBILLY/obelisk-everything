@@ -1,0 +1,22 @@
+# Complete distinct rows of (h, quarter, half, near) in numeric rank order
+# at first occurrence. h is bit 8. Quarter and half use 17 mod 512.
+# near uses +1 on 0..510 mod 511, and fixes 511, iterated 256 times.
+model Half { case 6 }
+read h =       [0,0,0,1,1,1]
+read quarter = [0,1,1,1,0,0]
+read half =    [1,1,1,0,0,0]
+read near =    [1,1,0,0,0,1]
+read zero = other(h,h)
+read gap = other(h,half)
+read miss = other(h,near)
+prove force(h,0,half,1)
+prove force(h,1,half,0)
+prove force(zero,0,gap,1)
+prove force(h,0,quarter,"free")
+prove force(h,1,quarter,"free")
+refute covers(h,quarter)
+prove covers(half,h)
+refute covers(h,near)
+refute force(zero,0,miss,1)
+prove force(h,0,miss,"free")
+prove force(h,1,miss,"free")

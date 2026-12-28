@@ -1,0 +1,41 @@
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+ebfb58a2013627d60ca8b1bc94200f60f0f5f725c5d0f1e9f08fa085a186921b  Tree.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Tree.olean Tree.lean
+'PacketSweep.code_injective' depends on axioms: [propext, Quot.sound]
+'PacketSweep.length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketSweep.allPatterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketSweep.fixed_each' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketSweep.tree_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketSweep.phase_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketSweep.connected_of_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketSweep.shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+6079f5950c2b2b82cc541c5611dfe7ed7c468d9cd7f63823c0abb1cc9822f87e  Return.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Return.olean Return.lean
+'SweepReturn.period_dvd' depends on axioms: [propext, Quot.sound]
+'SweepReturn.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepReturn.visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepReturn.recovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+b8438c5922c9177bcad8e2ff0fc3198307510abc145b402f49c4c1218d459578  Combined.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Combined.olean Combined.lean
+'PacketCombined.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketCombined.from_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketCombined.step_iter' depends on axioms: [propext, Quot.sound]
+'PacketCombined.odd_iff' depends on axioms: [propext, Quot.sound]
+'PacketCombined.mixed' depends on axioms: [propext, Quot.sound]
+exit 0
+4c059c7fd80ef998b67fdbcf1c559a0dc58d18d6f6c76e4a0b592bd9d0b80cf4  Cost.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Cost.olean Cost.lean
+'SweepCost.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepCost.twice_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepCost.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepCost.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+1a0f9cec0a3d894b4846ab38e6766bea3be207dff34690cbbab5be9c8cbf9b54  Frequency.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Frequency.olean Frequency.lean
+'PacketFrequency.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketFrequency.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketFrequency.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
