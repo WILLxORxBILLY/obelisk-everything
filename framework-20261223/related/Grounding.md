@@ -12,7 +12,7 @@ Agent-written, Dec 26 to 28, 2026, for Billy, by the Maldacena session. He asked
 4. **Dissolved for questions, not for counts.** Which comparisons get made (steps 79 and 81) is open in the register. But in the bare frame the answer changes nothing that any question can read. Every rule leaves the same things present, comparing the same way. It does change how many copies there are, so it matters where copies are counted (Run D). With more pairs, a question sees one thing only: whether a sum is left out (Run E).
 5. **A repeat is an event, not a thing.** Making the same comparison again adds to the history and to nothing else. This follows from the primitives alone (Runs F and G).
 6. **What counts as a step depends on what may be read of a thing.** By comparisons alone, one x and one y have exactly one step. "Every new comparison is a step" is the same statement as decision 2 (Run H).
-7. **From one x and one y, a rule that counts cannot stop and cannot withhold.** If who went first does not decide what there is, it makes everything that can be built, as "make every comparison" does (Run I). The start matters. It is the same from a start with as many of each meaning. From every other start with two meanings or more, some rule that counts withholds a comparison for ever (Run J). With more than one pair it is the same question: is the start already closed and equal? If it is, nothing can be withheld. If it is not, something can, except from one x and one y. That is proved on any number of pairs, except for one group of starts that is settled case by case on two pairs only (Run K).
+7. **From one x and one y, a rule that counts cannot stop and cannot withhold.** If who went first does not decide what there is, it makes everything that can be built, as "make every comparison" does (Run I). The start matters. It is the same from a start with as many of each meaning. From every other start with two meanings or more, some rule that counts withholds a comparison for ever (Run J). With more than one pair it is the same question: is the start already closed and equal? If it is, nothing can be withheld. If it is not, something can, except from one x and one y. That is now proved for every number of pairs (Run K).
 8. **The area results are partly grounded.** Recovery, even crossings and "the least area is an AND" are `.obl`. The amounts (entropy, log₂ 3, the triangle law) are not. They need pooled counts, which `.obl` has no judgment for.
 
 The new `.obl` files hold 1,054 judgments in 30 files. All hold. A second evaluator (`algorithm-20261223/checks/obl_eval2.py`, on branch `claude/obelisk-algorithm-walkthrough`) agrees on all 1,054. Turned round, none of the 1,054 is accepted. Seven files use words outside the eight (`build`; `word`, `enact`; `perp`). The rest use the eight words, plus `model`, which the reader still needs.
@@ -424,40 +424,37 @@ Examples: as many of each meaning but the blank one; as many of each of the ten 
 - If who went first does not decide what there is (Run I's second premise), a rule that acts never stops. [Lean: `never_stops`]
 - Then nothing is withheld, and everything that can be built is made, as under "make every comparison". [Lean: `nothing_is_withheld`, `everything_is_made`, `chains_law_qualifies`]
 
-**Force, from other starts.** Let some meaning be there twice or more. Let every start thing be other to some start thing, and let the start be joined. Then some such rule withholds a comparison for ever exactly when the start is not both closed and equal. [Lean: `withholds_iff`]
+**Force, from every other start.** Let every start thing be other to some start thing, and let the start be joined. Then some such rule withholds a comparison for ever exactly when the start is not both closed and equal, and is not one x and one y. [Lean: `the_answer`] One x and one y is Run I: there nothing is withheld.
 
-*The rule that does it.* Call the most common meanings at the start the top ones.
-1. Never begin a pair with a top meaning and end it with another one.
-2. Refuse any comparison that would let another meaning catch up with a top one.
+*The rules that do it.* In the first three, some meanings are the top ones. The rule never begins a pair with a top meaning and ends it with another one, and it refuses any comparison that would let another meaning catch up. It knows the top ones by their counts alone. What it puts off can always be done later.
 
-It knows the top ones by their counts alone, for ever. [Lean: `top_iff`] Part 2 only puts things off, because the top ones can be raised past any number while the rest waits. [Lean: `raise_all`] Part 1 is what is withheld.
+| Start | What the rule does |
+|---|---|
+| some meaning is there twice or more | the most common meanings are the top ones [Lean: `withholds_iff`] |
+| one of each, with a triangle: three that are other, one the sum of the two others | first raise every meaning that is on a triangle to two; those are the top ones [Lean: `line_withholds`] |
+| one of each, no triangle, but two pairs with one sum | first raise those sums to two; those are the top ones [Lean: `hub_withholds`] |
+| one of each, none of these | do both orders of the clear pairs, one pair at a time, and nothing else [Lean: `pair_withholds`] |
+| a star: one x other to all the rest, the rest silent to each other, two or more | never begin with an x-like meaning and end with a y-like one [Lean: `star_withholds`] |
+
+*The difficulty* is the first comparison. After a with b, the new thing a + b is there once, like a start thing. From one x and one y no rule can tell which is new. With more things there is a way each time:
+- With a triangle, the rule first adds to meanings that are already there. The meanings present do not change, so nothing gets lost.
+- When two pairs have one sum, that sum is the one meaning on two lines.
+- Else, call a pair clear when its sum cannot be mistaken for a or for b, as far as the numbers of others tell. There is a clear pair unless the start is a star. [Lean: `leaf_end`, `star_of_same`] The proof counts odd and even: if no pair is clear, every pair has an end with one other only.
 
 **Why a balanced start leaves no room.** Suppose every run ends at the same things. The start is balanced and the rule names nothing, so the end is balanced too. But the last comparison used up its kind of pair. So the meaning it made is as common as the product of two others, and more, because it was there at the start. In a balanced end all three are as common. Both cannot be true. For withholding: turns carry any ordered pair of others to any other such pair. [Lean: `Round.spread`] So if one pair is withheld, so is its twin of every kind, and then nothing is left to do.
 
-**Second road.** 17,800 rules were drawn at random and run from balanced starts, on one, two and three pairs. Every rule that stopped ended differently in another order. The withholding rule was run at random from six uneven starts, 300 comparisons each time. It went on each time, and the top meanings stayed on top. [scan: `BalancedScan.py`]
+**Second road.**
+- 17,800 rules were drawn at random and run from balanced starts, on one, two and three pairs. Every rule that stopped ended differently in another order. The withholding rules were run at random from eleven other starts, and went on each time. [scan: `BalancedScan.py`]
+- On two pairs the 15 meanings are the lines between six points, and 137 joined starts with one thing of each are not closed. A search found a rule that stops for 135 of them, and a separate program replayed each in every order. The two others are one x and one y, and a star. That is what the theorem says. [scan: `TwoPairsStarts.py`, `TwoPairsLaws.txt`]
+- Clear pairs were counted on every connected graph up to six points and on 6,000 larger ones: none exactly for stars. [scan: `LooseEndScan.py`]
 
 **Report.**
-1. *Forced:* a rule that counts can withhold only by a difference that the start already holds. If the start is closed and equal there is none.
-2. *This is wider than Run J:* any number of pairs, and the rule may read every count, not three.
-3. *One thing of each meaning, not closed.* Settled on any number of pairs when no three and no four of the start's meanings add up to nothing. The rest is settled on two pairs, start by start, and open on three pairs or more. Both are below.
-4. *Limits.* The rule reads counts of meanings, not how a thing was built. Rules that count are outside the bare register (decision 4, step 97). The second premise is adopted. `.obl` has no word that counts, so there is no `.obl` file.
+1. *Forced:* a rule that counts can withhold unless the start is already complete and even, or is the smallest one.
+2. *So with counts in view, "make every comparison" does not come out by itself,* from almost every start. It does from one x and one y.
+3. *It can happen with the least view too.* From one thing each of a path of four, a – b – c – d, take the rule "compare u with v when each is other to all but two of the meanings present". It names nothing, and it reads only which meanings are present. It does b with c and c with b, and stops at the same six things in every order. So it withholds a with b. [Lean, core: `PathLaw.lean`] No selection can always give an allowed pair there, so a premise like D7's total selection excludes this rule. [Lean: `no_total_selection`]
+4. *Limits.* The rule reads counts of meanings, not how a thing was built. Rules that count are outside the bare register (decision 4, step 97). The second premise is adopted. A start in several pieces that are silent to each other is not treated. `.obl` has no word that counts, so there is no `.obl` file.
 
-**One thing of each meaning, on any number of pairs.** Let the start be joined, with three meanings or more, and let no three and no four of them add up to nothing. That is so, for example, when none is a sum of others. Then some rule that names nothing withholds a comparison for ever. [Lean: `one_of_each`] So one x and one y is the only start of this kind from which nothing can be withheld.
-- *The difficulty.* After the first comparison, a with b, the new thing a + b is there once, like a start thing. From one x and one y no rule can tell which is new.
-- *The rule.* Call a pair clear when its sum cannot be mistaken for a or for b, as far as the numbers of others tell. Do both orders of the clear pairs, one pair at a time, and nothing else.
-- *Is there always a clear pair?* Yes, unless the start is a star: one x that is other to all the rest, the rest silent to each other. [Lean: `leaf_end`, `star_of_same`; scan: `LooseEndScan.py`] The proof counts odd and even. If a can be mistaken for a + b, then b has an odd number of others, half of the rest are other to a, and each of those has one more other than its partner in the other half. Followed through, every pair has an end with one other only.
-- *From a star* with two loose ends or more, another rule withholds. [Lean: `star_withholds`] One loose end is one x and one y.
-
-**The small starts on two pairs.** On two pairs the 15 meanings are the lines between six points. Two lines are other when they share one end. Comparing ij with jk makes a new thing on the line ik. A turn by ij swaps the points i and j. So a start with one thing of each meaning it has, that is joined, is a connected graph on at most six points. If it is not closed, it is one of 137, up to a renaming of the points. [scan: `TwoPairsStarts.py`]
-- *135 of them:* some rule stops at the same things whatever went first. So it withholds. [one rule for each in `TwoPairsLaws.txt`, replayed in every order by a program that does not trust the search; not in Lean]
-- *One x and one y:* nothing is withheld (Run I).
-- *One x, and two y's silent to each other:* no stopping rule was found, up to 13 things. But a rule that never makes [x, y] goes on for ever. [Lean: `star_withholds`, for any number of such y's from two up, on any number of pairs]
-
-So on two pairs, from a joined start where every thing is other to some start thing, nothing can be withheld exactly when the start is balanced, or is one x and one y.
-
-*It can happen with the least view too.* From one thing each of a path of four, a – b – c – d, take the rule "compare u with v when each is other to all but two of the meanings present". It names nothing, and it reads only which meanings are present. It does b with c and c with b, and stops at the same six things in every order. So it withholds a with b. [Lean, core: `PathLaw.lean`; scan, every order: `BalancedScan.py`] No selection can always give an allowed pair there, so a premise like D7's total selection excludes this rule. [Lean: `no_total_selection`]
-
-**Outcome.** Force. Complete on one and two pairs. On more pairs one group is open: one thing of each meaning, not closed, where three or four of them add up to nothing. On two pairs that group is settled by replay and not by Lean.
+**Outcome.** Force. Complete, for joined starts, on any number of pairs.
 
 ---
 
