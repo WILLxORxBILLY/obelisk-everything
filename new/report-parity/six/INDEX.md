@@ -1,0 +1,27 @@
+# Sources and checks
+
+[Six-state theorem and interpretation](README.md) · [Parent study](../INDEX.md)
+
+| Claim | Source | Check |
+|---|---|---|
+| Seven-site common preparation, collision, exact uniformity, squared-bias criterion | [SixLaw.lean](SixLaw.lean) | [9 reports](logs/SixLaw.log) |
+| Multiplicity, support, edge uniqueness, polarization, shared endpoint and turns | [Incidence.lean](Incidence.lean) | [11 reports](logs/Incidence.log) |
+| Coordinates and 15 gap rows, native comparisons, polar identity | [SixGaps.obl](native/SixGaps.obl) · [GapRows.lean](native/GapRows.lean) | [16 judgments, 16 controls, 23 generated and 5 companion reports](native/replay.log) |
+
+## Dependencies and reproduction
+
+The prior [study at c7be127](https://github.com/WILLxORxBILLY/obelisk-everything/tree/c7be1276defdb83744ab370e699346eb21ec9e56/new/report-parity) supplies ReportParity, Sharp, Attainment and TwoDraws. The consolidated repository at `5d1b7f059cfdf9a834c082bda4a2f759b63b3e6d` supplies [Saturation](../../../3-studies/memory-and-records/earlier/minimum-recovery/critical-cover/Saturation.lean), the [D/F register](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec) including F18, and the [dictionary](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md). No source changes. The branch extends the two-level ideal example, with no claim of literature priority.
+
+From this folder use Lean 4.36.0 with Mathlib at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, Lake and Python 3.12. Paths below are those used in this workspace. For the native run, supply the same compiled dictionary kernel and locked Rust build with the archived stand-in as for the [five-study audit](../FIRST-SESSION.md).
+
+```sh
+python3 -I -u verify.py /workspace/scratch/leancheck/mathlib4
+python3 -I native/replay.py /workspace/scratch/leancheck/objs \
+  /workspace/scratch/obltest/w/fundamental/rust/target/debug/obelisk-lang ../SevenIdeal.obl
+```
+
+[verify.py](verify.py) builds the local top-level Lean files and their pinned dependencies in a temporary directory with `-j2 -DwarningAsError=true` and compares printed dependency logs. Optional module arguments limit a run. [native/replay.py](native/replay.py) compares the actual [source columns](../SevenIdeal.obl), emitted rows and [receipt](native/SixGaps.json), reverses each verdict separately, and checks the [generated certificate](native/SixGaps.cert.lean) and companion proof. Use `--record` only to regenerate receipts. Raw certify returns 2 because this stand-in lacks StandardComplexity. The checked copy removes the single unused import as in the historical walkthrough.
+
+The successes concern the indicated propositions. Native programs receive a concrete comparison table and profile data. They do not quantify over real probability vectors or prove general soundness of the compiler. Lean reports here are axiom-free or use subsets of `propext`, `Classical.choice` and `Quot.sound`.
+
+[Initial clean replay](logs/first.txt) ran `verify.py` with module arguments `Incidence SixLaw`. Native Rust used Cargo and rustc 1.101.0.

@@ -64,3 +64,7 @@ These are overlap checks on selected relevant changes. No claim to a complete re
 The table's last three columns also compare the tips against the first remote heads observed during this session, separately from the consolidation pins. The intermediate snapshot in the first published commit falls between these two observations. The first-observation and consolidation histories both have zero left-only commits for all eight branches.
 
 Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at row 62 and `OrderEverywhere.lean` at step 106. The six native 41a checks passed. These framework examples are separate from the 53 language walkthrough programs. The [additional continuation replay](continuation/README.md#additional-check-with-lean-415) records exactly how the historical toolchain was checked.
+
+## Six-state continuation
+
+[Six states, fifteen gaps](six/README.md) · [Proof and native replay index](six/INDEX.md)

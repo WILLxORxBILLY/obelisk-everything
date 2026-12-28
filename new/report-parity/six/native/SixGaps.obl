@@ -1,0 +1,88 @@
+# The comparison table is the candidate polar form. Coordinates are read
+# in L,R,B,C order by probing the opposite member of each pair.
+model SixGaps {
+  port [l,r,b,c]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+origin = other(l,l)
+lr = other(l,r)
+bc = other(b,c)
+lrb = other(lr,b)
+lrc = other(lr,c)
+lrbc = other(lr,bc)
+
+# The original rows of SevenIdeal.obl. Put lr at the origin by translation.
+case ideals = [origin,l,r,lr,lrb,lrc,lrbc]
+read lowL = compare(r,ideals)
+read lowR = compare(l,ideals)
+read upperB = compare(c,ideals)
+read upperC = compare(b,ideals)
+prove perp([lowL,lowR,upperB,upperC])
+case centered = [other(lr,origin),other(lr,l),other(lr,r),other(lr,lr),other(lr,lrb),other(lr,lrc),other(lr,lrbc)]
+read a0 = compare(r,centered)
+read a1 = compare(l,centered)
+read b0 = compare(c,centered)
+read b1 = compare(b,centered)
+read aOn = other(other(a0,a1),change(a0,a1))
+read bOn = other(other(b0,b1),change(b0,b1))
+read selected = other(aOn,bOn)
+prove perp([a0,a1,b0,b1])
+prove force(compare(origin,centered),0,change(aOn,bOn),0)
+prove force(selected,0,aOn,0)
+prove force(selected,0,bOn,0)
+
+# Full cube with l,r,b,c as bits 0,1,2,3. Each q equals x XOR y XOR xy.
+case cube = [origin,l,r,lr,b,other(l,b),other(r,b),lrb,c,other(l,c),other(r,c),lrc,bc,other(l,bc),other(r,bc),lrbc]
+read x = compare(r,cube)
+read y = compare(l,cube)
+read u = compare(c,cube)
+read v = compare(b,cube)
+read qLeft = other(other(x,y),change(x,y))
+read qRight = other(other(u,v),change(u,v))
+read quadratic = other(qLeft,qRight)
+read present = other(quadratic,change(qLeft,qRight))
+prove perp([x,y,u,v])
+prove force(quadratic,1,present,1)
+prove force(quadratic,1,change(qLeft,qRight),0)
+prove force(quadratic,0,present,"free")
+
+# Exactly the six translated noncentral rows, grouped by plane.
+case six = [l,r,lr,b,c,bc]
+read sx = compare(r,six)
+read sy = compare(l,six)
+read su = compare(c,six)
+read sv = compare(b,six)
+read sixLeft = other(other(sx,sy),change(sx,sy))
+read sixRight = other(other(su,sv),change(su,sv))
+prove perp([sx,sy,su,sv])
+prove force(compare(origin,six),0,other(sixLeft,sixRight),1)
+
+# Each unordered pair of rows of six once, in lexicographic index order.
+case firsts = [l,l,l,l,l, r,r,r,r, lr,lr,lr, b,b, c]
+case seconds = [r,lr,b,c,bc, lr,b,c,bc, b,c,bc, c,bc, bc]
+read x0 = compare(r,firsts)
+read y0 = compare(l,firsts)
+read u0 = compare(c,firsts)
+read v0 = compare(b,firsts)
+read x1 = compare(r,seconds)
+read y1 = compare(l,seconds)
+read u1 = compare(c,seconds)
+read v1 = compare(b,seconds)
+read dx = other(x0,x1)
+read dy = other(y0,y1)
+read du = other(u0,u1)
+read dv = other(v0,v1)
+read gapLeft = other(other(dx,dy),change(dx,dy))
+read gapRight = other(other(du,dv),change(du,dv))
+read gapQ = other(gapLeft,gapRight)
+read nonzero = other(gapQ,change(gapLeft,gapRight))
+prove perp([dx,dy,du,dv])
+prove force(compare(origin,firsts),0,nonzero,1)
+
+# Direct cross terms agree with Q(p+q) on this domain since Q(p)=Q(q)=1.
+read leftPolar = other(change(x0,y1),change(y0,x1))
+read rightPolar = other(change(u0,v1),change(v0,u1))
+read polar = other(leftPolar,rightPolar)
+prove force(compare(origin,firsts),0,other(polar,gapQ),0)
+prove force(polar,0,change(gapLeft,gapRight),1)
+prove force(polar,1,change(gapLeft,gapRight),0)
