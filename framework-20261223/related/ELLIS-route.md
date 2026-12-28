@@ -1,7 +1,7 @@
 **Saved by the framework session, Dec 28. Notes before reading:**
-- The report matches the sha256 the session gave (`f4fe66b0…`). It was written at Billy's "Force the route order", independently of `CHAIN.md` step 87, which reaches the same net.
+- The report matches the sha256 the session gave (`16f9cb5e…`; built here from `f4fe66b0…` with the session's four edits after its review of step 87, and matched). It was written at Billy's "Force the route order", independently of `CHAIN.md` step 87, which reaches the same net.
 - Lean: `checks/EllisRoute.lean` (Mathlib v4.15.0), `checks/EllisTwos.lean` (core, 58 s) and `checks/EllisFours.lean` (core). All match the session's sha256 and compile (exit 0, no `sorry`, standard axioms only).
-- `.obl`: `checks/ellis/obl/ninth/` holds R1 and its generator. `gen.sh` (read before running, text only) rewrites R1 byte for byte. `obelisk-lang run` decides all 34 judgments, and a planted false judgment is rejected (exit 2). It ran on the stand-in core.
+- `.obl`: `checks/ellis/obl/ninth/` holds R1, its generator, and R2 (by hand, `00224028…`). `gen.sh` (read before running, text only) rewrites R1 byte for byte. `obelisk-lang run` decides all 38 judgments, and a planted false judgment in each file is rejected (exit 2). They ran on the stand-in core.
 - Limits, as the report states them: that a step is the turn by the edge's charge is a premise; "two directions" rests on `two_directions` plus a short argument in its comment; the torus follows from `closed_sheet` and `two_sides`; that the net is the Dyck graph rests on Wikipedia and a hand argument; the physics reading (empty space does not curve with two directions of space) is from memory. Its use of step 85 for "the trace keeps the count" holds under either reading of step 85. Whether any of it enters the chain is Billy's decision.
 
 # What is left of a route
@@ -27,7 +27,9 @@ The question left by `ELLIS-endless.md`: why should the order of a route be forg
 ## 1. Admissible
 
 - **A step** along an edge is the turn by that edge's charge (F18). A route is a list of steps. This is a premise. [Mine] A step could be more than that, and then this page does not apply.
-- **A place reached is a state, not a trace.** F22: "The state is the equivalence class of traces with identical observable futures". The trace keeps the order and the count (F20; step 85). The state keeps what makes a difference later. So two routes reach the same place when they end at the same place of the tetrahedron and do the same to everything after that.
+- **A place reached is a state, not a trace.** F22: "The state is the equivalence class of traces with identical observable futures". The trace keeps the order and the count (F20; step 85). The state keeps what makes a difference later. So two routes reach the same place when they end at the same place of the tetrahedron and are the same transformation of every profile.
+- **This is an equation between transformations, and not a change of the items present.** By step 83 items stay. Walk an edge twice, and the first step has left an item that standing still does not leave. [.obl: R2] So the present items can tell the two apart. What cannot is the transformation, or the meaning of the route taken as one derivation: the fusion of its edges (F13). Both keep the uses by twos.
+- **The profile alone does not unroll anything.** The eight places that lie over one place of the tetrahedron all have the same profile on its six edges. So to count them as eight is a premise: a place is told by the route to it. [Mine]
 
 ## 2. What survives
 
@@ -96,7 +98,7 @@ So counting by fours is enough to look like the space net near every place. What
 
 1. A step is the turn by the edge's charge, and nothing more.
 2. The tetrahedron: the least net, with no edge singled out.
-3. That places are told apart by the route to them, and not only by their profile on the tetrahedron.
+3. That places are told apart by the route to them, read as a transformation. By their profile on the tetrahedron alone there are four.
 4. One charge on each edge that is not the places' own.
 5. The names.
 
@@ -105,7 +107,8 @@ So counting by fours is enough to look like the space net near every place. What
 ## 7. How it was checked
 
 - Lean 4.15.0. Three files, 13 theorems, no gaps, only standard axioms where printed. `Route` uses Mathlib v4.15.0. `Twos` and `Fours` are core only.
-- One `.obl` file, 34 judgments, all satisfied. A planted false judgment was rejected. It ran on the stand-in core.
+- Two `.obl` files, 38 judgments, all satisfied. A false judgment was planted in each, and both were rejected. They ran on the stand-in core.
+- The framework session forced the same question on its own, as step 87 of `CHAIN.md`, and found the same 32 places with its own proofs (`RouteByTwos.lean`, `TwoCover.lean`). It also shows that the net of two places and three edges gives the cube by twos. By `Slide.two_are_one`, those two places have one and the same profile.
 - `Twos.lean` checks all 32 places. `Fours.lean` checks one place of each kind; the others are shifts of it.
 - `Slide.slide` and `half_is_made` are from the eighth run. They need the third edges of a loop's places to be different. Here they are, because there is no loop under six edges.
 - F18, F20, F21 and F22 were read at the source, and steps 26c to 26e and 85 in `CHAIN.md`. Their proofs were not rerun.
@@ -118,7 +121,8 @@ So counting by fours is enough to look like the space net near every place. What
 | `Twos.lean` | Sections 3 and 4, the 32 places |
 | `Fours.lean` | Section 5 |
 | `R1_routes.obl` | Section 2, on the tetrahedron |
-| `gen.sh` | Writes it |
+| `R2_twice_with_items_kept.obl` | Section 1, by hand |
+| `gen.sh` | Writes R1 |
 
 ## Source
 
