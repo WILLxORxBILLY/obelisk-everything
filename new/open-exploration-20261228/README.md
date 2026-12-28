@@ -1,0 +1,35 @@
+# How much memory must survive the last question?
+
+[Investigation log](LOG.md) · [Source pins](pins.tsv) · [Three-state experiment](Tail.obl)
+
+Research on `codex/open-exploration-20261228-0df33de0` from `d92abba426b55635cc47e15e88d22c280556e9bf`. Each commit identifies its own snapshot. Written theorem below, with the small static judgements checked separately. No choice of execution or selection is inferred.
+
+## Exact capacity with only the requested observations
+
+The [four-session study](../../3-studies/memory-and-records/continuation-readout/four-sessions/REVERSIBLE.md) already solves the fully visible total-map case. Its proof reserves nested sets of slots. For a coarser output, the labels on those very slots **change resolution**. Two starts may have to be separated even though the same two underlying states, reached later, can share a label. Simply charging for the full predictive quotient at every time can overcharge.
+
+Fix a finite nonempty set X, nonempty starts I ⊆ X, output o, finite menu of deterministic partial maps f_a and budget T. At each legal prefix through length T the simulator must display o. Before the horizon it must also say which letters are legal. Each legal extension uses one fixed permutation P_a of a common carrier. Illegal moves are unconstrained, with no obligation to continue after rejection. One initialization per start, one fixed output and legality map, no clock input, discarded memory or reset. A letter may include a reply. Reversibility then holds **given that letter**.
+
+Form Q₀ by equality of o. Recursively group x by
+
+    Q_{k+1}(x) = (o(x), (Q_k(f_a x) if defined, else ⊥)_a).
+
+These are exactly the depth-k+1 observable futures by induction, including prefixes. There are two well-defined maps Q_{k+1} → Q_k. Truncation p forgets the last layer. Shift d_a takes the a-child, where defined. They commute on consecutive levels by evaluation on x, and legality is preserved under truncation to any positive depth.
+
+Start m₀ on Q_T at 1 for classes meeting I and 0 elsewhere. Given m_t on Q_{T−t}, compute on the next coarser level
+
+    m_{t+1}(y) = max over g in {p} ∪ {d_a} of  Σ_{x : g(x)=y} m_t(x).
+    minimum number of carrier states = Σ_y m_T(y).
+
+Undefined shifts contribute nothing. **Truncation competes as a whole map**, even though waiting need not be an admitted operation. For a prescribed initial record R, feasibility additionally requires R to recover Q_T on I. This suffices by using the same slot for each start in a class.
+
+**Necessity.** Pool all physical states reached at lengths ≤ t. Each has a unique label in Q_{T−t}. Every represented history has at least this much budget left and fixed hardware must give identical replies from that state. Pool inclusion injects old slots into the next pool along p. Each P_a injects the enabled slots along d_a. Count separately over each destination and take the maximum. Induction gives the claimed lower bounds even if two different lengths meet at the same physical state.
+
+**Sufficiency.** Allocate exactly these pools, embedding the previous pool in the next along p. Keep old slots and give each its truncated label. Choose the initial slots as specified. At round t, for each a, extend the injection already assigned on enabled slots of the previous round to all currently enabled slots. Old images are inside the current pool and still correct in the next one by commutation. Their number over y is exactly the number of already assigned inputs now requiring y. Subtract that count from supply and demand. Each remaining demand fits by the d_a inequality. Different letters may reuse destinations. Label truncation preserves output and, down to depth one, legality. Thus each physical slot gets consistent fixed readings from its earliest label, with arbitrary unused legality on new terminal slots. Complete each partial injection to a permutation by pairing the unused inputs and outputs. Starting at level zero and following the shifts proves correctness at every legal prefix. This also covers T=0.
+
+## The smallest strict discount after prediction has stabilized
+
+One total command A→B→C→B, with only C answering yes. Current and next answer distinguish all three. The successor merges A,C. At T=1 three carrier slots suffice by cycling A→B→C→A, since A and B display the same bit. Requiring the actual state would cost four. On ≤2 states with distinct infinite futures and a single total command, output must already distinguish the states (a constant observation stays constant). So three is minimal under these conditions.
+
+For T≥1, before the terminal coarsening, slot counts at t are
+(1, 1+⌈t/2⌉, 1+⌊t/2⌋), since B takes A and C, and C takes B. For the last step from (1,b,c), the zero class needs max(1+b,1+c) and the one class needs max(c,b). Thus the exact price is **3 + 2⌊T/2⌋**, against 3+T for full state. At T=0 the answer alone costs two. The last shift alone totals four at T=2 and loses one necessary slot.

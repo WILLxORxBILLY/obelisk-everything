@@ -1,0 +1,12 @@
+# Supplied states A,B,C. f(A)=B, f(B)=C, f(C)=B. Output is [state=C].
+model Tail { case 3 }
+read origin = [0,1,2]
+read nowbit = [0,0,1]
+read nextbit = [0,1,0]
+read successor = [1,2,1]
+prove force(nowbit, 0, nextbit, "free")
+prove force(nowbit, 1, nextbit, 0)
+refute covers(nowbit, nextbit)
+prove covers([nowbit,nextbit], origin)
+refute covers(successor, origin)
+prove covers(successor, nextbit)
