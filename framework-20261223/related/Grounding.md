@@ -1,6 +1,6 @@
 # Grounding: what the comparison can say, what it can make, and where the area results stand
 
-Agent-written, Dec 26 to 28, 2026, for Billy, by the Maldacena session. He asked to "rigorously ground everything in .obl and obelisk algorithm and theory". Nine runs of the algorithm come first. Then each earlier result from this thread is traced to the register, or marked as outside it.
+Agent-written, Dec 26 to 28, 2026, for Billy, by the Maldacena session. He asked to "rigorously ground everything in .obl and obelisk algorithm and theory". Ten runs of the algorithm come first. Then each earlier result from this thread is traced to the register, or marked as outside it.
 
 **[.obl]** = decided by `obelisk-lang`, with the stand-in core. **[Lean]** = every size, unless I say otherwise. **[scan]** = all cases of the size named. **[mine]** = my reading.
 
@@ -12,7 +12,7 @@ Agent-written, Dec 26 to 28, 2026, for Billy, by the Maldacena session. He asked
 4. **Dissolved for questions, not for counts.** Which comparisons get made (steps 79 and 81) is open in the register. But in the bare frame the answer changes nothing that any question can read. Every rule leaves the same things present, comparing the same way. It does change how many copies there are, so it matters where copies are counted (Run D). With more pairs, a question sees one thing only: whether a sum is left out (Run E).
 5. **A repeat is an event, not a thing.** Making the same comparison again adds to the history and to nothing else. This follows from the primitives alone (Runs F and G).
 6. **What counts as a step depends on what may be read of a thing.** By comparisons alone, one x and one y have exactly one step. "Every new comparison is a step" is the same statement as decision 2 (Run H).
-7. **A rule that counts cannot stop and cannot withhold.** If who went first does not decide what there is, it makes everything that can be built, as "make every comparison" does (Run I).
+7. **A rule that counts cannot stop and cannot withhold.** If who went first does not decide what there is, it makes everything that can be built, as "make every comparison" does (Run I). That is from one x and one y. From other starts it can stop only if the start already points out one meaning (Run J).
 8. **The area results are partly grounded.** Recovery, even crossings and "the least area is an AND" are `.obl`. The amounts (entropy, log₂ 3, the triangle law) are not. They need pooled counts, which `.obl` has no judgment for.
 
 The new `.obl` files hold 1,054 judgments in 30 files. All hold. A second evaluator (`algorithm-20261223/checks/obl_eval2.py`, on branch `claude/obelisk-algorithm-walkthrough`) agrees on all 1,054. Turned round, none of the 1,054 is accepted. Seven files use words outside the eight (`build`; `word`, `enact`; `perp`). The rest use the eight words, plus `model`, which the reader still needs.
@@ -353,7 +353,42 @@ The scan also ran every rule that counts, up to 7 things (15,438 cases at that s
 1. *Forced:* a rule that counts, under the two premises, makes the same things as "make every comparison". The premise "no anchor beyond the pair" (P2) is not used.
 2. *What a rule can read, and what is settled:* which meanings are present (step 97); how many (this run); how a thing was built (step 95: such a rule reads one thing more, so it is supplied).
 3. *Limits.* One pair, from one x and one y. The second premise is adopted, not derived: without it, step 93 ranks rules and does not forbid any. `.obl` has no word that counts, so this run has no `.obl` file.
-4. *Next:* starts with more than one pair.
+4. *Next:* other starts on one pair (Run J), then more than one pair.
+
+**Outcome.** Force, for rules that count.
+
+---
+
+## Run J. From which starts can a rule that counts stop?
+
+Run I begins with one x and one y. Is its result special to that start?
+
+**Formulation.** X: rules that count, as in Run I. S: one pair, and a start with any number of things of each of its three meanings. "Stops" means: the rule acts, and every run ends with the same things. T: which starts let some rule stop?
+
+**Force.** Some rule stops exactly when two things are true of the start. [Lean: `stops_iff`]
+1. All three meanings are there.
+2. One of them is strictly the most common.
+
+**Why.**
+- *If both are true,* this rule stops: "compare u with v only when what they make is strictly the most common". It only ever makes more of the most common meaning, and it ends when the two rarer kinds are used up. [Lean: `rarer_stops`]
+- *If not,* two meanings are tied somewhere, or one is missing. A rule that counts cannot tell tied meanings apart. So a run can be steered so that the one that began behind never gets ahead. [Lean: `keeps_order`] But the last comparison used up its kind of pair, so what it made is about as common as the product of the two others. It had to be ahead from the start.
+
+| Start: x, y, x + y | Can a rule stop? |
+|---|---|
+| 1, 1, 0 (the least start of F2) | no |
+| 1, 1, 1 | no |
+| 2, 2, 2 | no |
+| 0, 2, 3 | no |
+| 1, 1, 2 | yes, at 6 things |
+| 1, 2, 3 | yes, at 10 things |
+
+**Second road.** Every rule that counts was run from twelve starts, up to 6 to 9 things. It agrees each time. So do nine starts with the rule above, in every order. [scan: `WhichStartsScan.py`]
+
+**Report.**
+1. *Forced:* a rule that counts can stop only if the start already points out one meaning. The rule adds nothing of its own. The difference was in the start.
+2. *With Run I's second premise* (who went first does not decide), a rule that acts never stops from any other start. [Lean: `acts_then_never_stops`]
+3. *Not settled:* from other starts, whether a rule can withhold a comparison without stopping. Run I settles that from one x and one y only.
+4. *Limits.* One pair. As in Run I, rules that count are outside the bare register, and there is no `.obl` file.
 
 **Outcome.** Force, for rules that count.
 
