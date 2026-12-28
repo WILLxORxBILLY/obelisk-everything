@@ -82,8 +82,91 @@ theorem step_other (u v w x : V) (uv : F.B u v = true) (uw : F.B u w = true) (vw
   simp only [F.B_add, uu, F.B_symm x w, wx, F.B_symm x u, ux, F.B_symm x v, vx, F.B_symm w u, uw, F.B_symm w v, vw,
     F.B_symm v u, uv]
   rfl
+/-- **Sharper: a zero sum of mutually other questions has an odd number** (zero_sum_odd): pair one of them with the sum of
+all; it is other to each of the rest and not to itself -/
+theorem zero_sum_odd (l : List V) (hl : l ≠ []) (hp : l.Pairwise (fun u v => F.B u v = true))
+    (z : total F l = F.zero) : l.length % 2 = 1 := by
+  cases l with
+  | nil => exact absurd rfl hl
+  | cons v rest =>
+    have hp' := List.pairwise_cons.mp hp
+    have hvv : F.B v v = false := by
+      have := F.polar v v; rw [F.self, F.q_zero] at this; revert this; cases F.q v <;> cases F.B v v <;> simp
+    have h0 : F.B v (total F (v :: rest)) = false := by rw [z, F.B_symm, B_zero]
+    simp only [total] at h0
+    rw [F.B_symm, F.B_add, hvv, F.B_symm, B_total F v rest hp'.1] at h0
+    simp only [List.length_cons]; revert h0; cases Nat.mod_two_eq_zero_or_one rest.length <;> simp_all <;> omega
+/-- **So the number is 1 mod 4, or there are none** (zero_sum_one_mod_four) -/
+theorem zero_sum_one_mod_four (l : List V) (hl : l ≠ []) (hq : ∀ v, v ∈ l → F.q v = false)
+    (hp : l.Pairwise (fun u v => F.B u v = true)) (z : total F l = F.zero) : l.length % 4 = 1 := by
+  have h1 := zero_sum_count F l hq hp z; have h2 := zero_sum_odd F l hl hp z; omega
+/-! **Charges are such a form.** Obl.lean's definitions, copied word for word (its B is Bc here): a charge on many wires
+is a swap and a mark on each; own is its `change` with itself, BB the `change` between two. -/
+abbrev C := Bool × Bool
+def Bc (u v : C) : Bool := (u.1 && v.2) ^^ (u.2 && v.1)
+def plus (u v : C) : C := (u.1 ^^ v.1, u.2 ^^ v.2)
+def left (u v : C) : Bool := u.2 && v.1
+abbrev Many := Nat → C
+def padd (u v : Many) : Many := fun i => plus (u i) (v i)
+def own : Nat → Many → Bool
+  | 0, _ => false
+  | n+1, u => own n u ^^ left (u n) (u n)
+def BB : Nat → Many → Many → Bool
+  | 0, _, _ => false
+  | n+1, u, v => BB n u v ^^ Bc (u n) (v n)
+theorem own_add : ∀ n u v, own n (padd u v) = (own n u ^^ own n v ^^ BB n u v)
+  | 0, _, _ => rfl
+  | n+1, u, v => by
+    simp only [own, BB, own_add n u v, padd]
+    generalize own n u = a; generalize own n v = b; generalize BB n u v = c
+    obtain ⟨p, q⟩ := u n; obtain ⟨r, t⟩ := v n
+    revert a b c p q r t; decide
+theorem BB_add : ∀ n u v w, BB n (padd u v) w = (BB n u w ^^ BB n v w)
+  | 0, _, _, _ => rfl
+  | n+1, u, v, w => by
+    simp only [BB, BB_add n u v w, padd]
+    generalize BB n u w = a; generalize BB n v w = b
+    obtain ⟨p, q⟩ := u n; obtain ⟨r, t⟩ := v n; obtain ⟨x, y⟩ := w n
+    revert a b p q r t x y; decide
+theorem BB_symm : ∀ n u v, BB n u v = BB n v u
+  | 0, _, _ => rfl
+  | n+1, u, v => by
+    simp only [BB, BB_symm n u v]
+    generalize BB n v u = a; obtain ⟨p, q⟩ := u n; obtain ⟨r, t⟩ := v n; revert a p q r t; decide
+theorem own_zero : ∀ n, own n (fun _ => (false, false)) = false
+  | 0 => rfl
+  | n+1 => by simp only [own, own_zero n, left]; decide
+/-- **The charges on n wires, with own and other, are a form** (charges) -/
+def charges (n : Nat) : Form Many where
+  add := padd
+  zero := fun _ => (false, false)
+  assoc := by intro a b c; funext i; simp only [padd, plus]; obtain ⟨p, q⟩ := a i; obtain ⟨r, t⟩ := b i; obtain ⟨x, y⟩ := c i; revert p q r t x y; decide
+  comm := by intro a b; funext i; simp only [padd, plus]; obtain ⟨p, q⟩ := a i; obtain ⟨r, t⟩ := b i; revert p q r t; decide
+  zero_add := by intro a; funext i; simp only [padd, plus]; obtain ⟨p, q⟩ := a i; revert p q; decide
+  self := by intro a; funext i; simp only [padd, plus]; obtain ⟨p, q⟩ := a i; revert p q; decide
+  q := own n
+  B := BB n
+  q_zero := own_zero n
+  polar := fun u v => own_add n u v
+  B_symm := BB_symm n
+  B_add := BB_add n
+/-- **For charges** (charges_zero_sum): on any number of wires, mutually other questions whose swaps and marks all cancel
+are 1 mod 4 in number, or none. (six_cannot in Obl.lean is stronger for six: there only the swaps need to cancel.) -/
+theorem charges_zero_sum (n : Nat) (l : List Many) (hl : l ≠ []) (hq : ∀ v, v ∈ l → own n v = false)
+    (hp : l.Pairwise (fun u v => BB n u v = true)) (z : total (charges n) l = fun _ => (false, false)) :
+    l.length % 4 = 1 :=
+  zero_sum_one_mod_four (charges n) l hl hq hp z
+/-- **For charges** (charges_step): the step of the Arf count holds for charges, on any number of wires -/
+theorem charges_step (n : Nat) (u v w : Many) (c : Bool) (qu : own n u = c) (qv : own n v = c) (qw : own n w = c)
+    (uv : BB n u v = true) (uw : BB n u w = true) (vw : BB n v w = true) :
+    BB n (padd w (padd u v)) u = false ∧ BB n (padd w (padd u v)) v = false ∧ own n (padd w (padd u v)) = !c :=
+  step (charges n) u v w c qu qv qw uv uw vw
 end Axes
 #print axioms Axes.q_total
 #print axioms Axes.zero_sum_count
 #print axioms Axes.step
 #print axioms Axes.step_other
+#print axioms Axes.zero_sum_odd
+#print axioms Axes.zero_sum_one_mod_four
+#print axioms Axes.charges_zero_sum
+#print axioms Axes.charges_step

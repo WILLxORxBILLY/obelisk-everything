@@ -30,6 +30,25 @@ for n,F in frames.items():
     inv=all(mm(a,a)==I for a in A); zero=all(tr(a)==0 for a in A)
     other=all(mm(A[i],A[j])==[[-v for v in r] for r in mm(A[j],A[i])] for i in range(len(A)) for j in range(i+1,len(A)))
     full= sum(evaluation(a) for a in A)==evaluation(I)
+    # fullness itself, as exact polynomials: sum over axes of (f^T A f)^2 equals (f^T f)^2 for every state f
+    def lean_poly(M):
+        p={}
+        for a_ in range(D):
+            for b_ in range(D):
+                if M[a_][b_]: key=tuple(sorted((a_,b_))); p[key]=p.get(key,0)+M[a_][b_]
+        return p
+    def pmul(p,q):
+        r={}
+        for x,c in p.items():
+            for y,d in q.items():
+                k_=tuple(sorted(x+y)); r[k_]=r.get(k_,0)+c*d
+        return {k_:v for k_,v in r.items() if v}
+    tot={}
+    for a_ in A:
+        L=lean_poly(a_)
+        for k_,v in pmul(L,L).items(): tot[k_]=tot.get(k_,0)+v
+    tot={k_:v for k_,v in tot.items() if v}
+    tt=lean_poly(I); really_full= tot==pmul(tt,tt)
     # 2. the products over subsets of the first k-1 are at right angles under the trace
     k=len(A); prods=[]
     for S in itertools.product((0,1),repeat=k-1):
@@ -40,5 +59,5 @@ for n,F in frames.items():
     T=lambda P:[list(r) for r in zip(*P)]
     right=all(tr(mm(T(prods[s]),prods[t]))==(D if s==t else 0) for s in range(len(prods)) for t in range(len(prods))) if n<=3 else \
           all(tr(mm(T(prods[s]),prods[t]))==(D if s==t else 0) for s in random.sample(range(len(prods)),24) for t in range(len(prods)))
-    print(f'wires {n}: {k} axes; each is a question with trace 0: {inv and zero}; every two other: {other}; the sum of leans squared, as in 1, gives 2 D k = D D + 2 D: {full} ({2*D*k} and {D*D+2*D}); the {2**(k-1)} products are at right angles: {right}' + (' (24 rows of the table, at random)' if n>3 else '') + f'; 2^(k-1) = {2**(k-1)} <= D D = {D*D}')
+    print(f'wires {n}: {k} axes; each is a question with trace 0: {inv and zero}; every two other: {other}; full, as exact polynomials: {really_full}; the count of step 1, 2 D k = D D + 2 D: {full} ({2*D*k} and {D*D+2*D}); the {2**(k-1)} products are at right angles: {right}' + (' (24 rows of the table, at random)' if n>3 else '') + f'; 2^(k-1) = {2**(k-1)} <= D D = {D*D}')
 print('3. A full frame on n wires has 2^(n-1)+1 axes (1). Then 2^(2^(n-1)) <= 4^n (2). For n = 1 to 8:',', '.join(f"{n}: {'fits' if 2**(2**(n-1))<=4**n else 'does not fit'}" for n in range(1,9)))

@@ -45,16 +45,23 @@ link=lambda f: ask(ask(f,lambda g:Xr(Xr(g,0),2),1),lambda g:Zr(Zr(g,0),2),1)
 YY=lambda f: apply_word(f,'YIY',3)
 o1,o2=odds(link(H1),YY),odds(link(H2),YY)
 print(f'2. the two replies: A alone and B alone are the same in both: {yn(same_alone)}; next, link A1 and B by asking XX and ZZ, then ask Y Y: after the kept reply +1: {o1[0]}, -1: {o1[1]}; after the other reply +1: {o2[0]}, -1: {o2[1]}')
-# 3. No message through the shared i: on the joined and linked state, nothing A does alone changes any count of B alone,
-#    applied (J on A's wires, its i-wires too; X, Z, Y on A's sites) or asked (each of A's 16 words, the replies weighed)
-G=link(H1); base=[rcount(G,w) for w in B_words]; ok_app=ok_ask=True
+# 3. No message through the shared i: nothing A does alone changes any count of B alone, applied (J on A's wires, its
+#    i-wires too; X, Z, Y on A's sites) or asked (each of A's 16 words, the replies weighed). Tested on 5 pairs of joined launches
+#    at random, each before linking and after a partial link (XX only, kept +1), where B's own counts are not trivial. As a
+#    control, a step on B's own main wire (X, or Z) must be caught.
 steps=[lambda f,c=c:J(f,c) for c in (0,1,3,4)]+[lambda f,c=c:Xr(f,c) for c in (0,1)]+[lambda f,c=c:Zr(f,c) for c in (0,1)]+[lambda f,w=w:apply_word(f,w,3) for w in ('YII','IYI')]
-for st in steps: ok_app&= [rcount(st(G),w) for w in B_words]==base
-for wa in A_words[1:]:
-    Q=lambda f,wa=wa: apply_word(f,wa,3); tot=wt(ask(G,Q,1))+wt(ask(G,Q,-1))
-    avg=[sum(Fr(wt(ask(G,Q,r)),tot)*rcount(ask(G,Q,r),w) for r in (1,-1) if wt(ask(G,Q,r))) for w in B_words]
-    ok_ask&= avg==base
-print(f'3. after they join and link: no applied step of A changes a count of B alone: {yn(ok_app)}; no question A asks changes them, the replies weighed: {yn(ok_ask)}')
+ok_app=ok_ask=True; caught=0; tested=0; nontriv=0
+for _ in range(5):
+    Fj=ask(launches(),K(3,5),-1)
+    for G in (Fj, ask(Fj,lambda g:Xr(Xr(g,0),2),1)):
+        base=[rcount(G,w) for w in B_words]; tested+=1; nontriv+= any(x!=0 for x in base[1:])
+        for st in steps: ok_app&= [rcount(st(G),w) for w in B_words]==base
+        for wa in A_words[1:]:
+            Q=lambda f,wa=wa: apply_word(f,wa,3); tot=wt(ask(G,Q,1))+wt(ask(G,Q,-1))
+            avg=[sum(Fr(wt(ask(G,Q,r)),tot)*rcount(ask(G,Q,r),w) for r in (1,-1) if wt(ask(G,Q,r))) for w in B_words]
+            ok_ask&= avg==base
+        caught+= [rcount(Xr(G,2),w) for w in B_words]!=base or [rcount(Zr(G,2),w) for w in B_words]!=base
+print(f'3. {tested} joined states ({nontriv} with B\'s own counts not trivial): no applied step of A changes a count of B alone: {yn(ok_app)}; no question A asks changes them, the replies weighed: {yn(ok_ask)}; the control step on B is caught in {caught} of {tested}')
 # 4. How much junction state the shared i needs: launches meeting along a tree. Every other pair is then forced, with the hand
 #    sigma_X sigma_Y: one sign per launch, up to one sign for all. N - 1 bits, however many meetings follow
 for N in (4,5):
@@ -73,7 +80,8 @@ for N in (4,5):
         ok&= o==((Fr(0),Fr(1)) if h==1 else (Fr(1),Fr(0)))
     print(f'4. {N} launches meet along a tree ({N-1} meetings, replies at random): every one of the {N*(N-1)//2} pairs is then forced, with the hand sigma sigma: {yn(ok)}')
 # 5. Orientation: turning every launch over at once (all amounts with the opposite i, every Y read with the other sign) changes
-#    no count. The meeting fixes only the relative hand, the same both ways round; which way is i needs a supplied orientation
+#    no count. The meeting fixes only the relative hand (the same both ways round, automatically: the J's commute); which way
+#    is i needs a supplied orientation
 def capply(psi,word):
     g=dict(psi)
     for s,l in reversed(list(enumerate(word))):
@@ -93,8 +101,7 @@ ok=True
 for _ in range(10):
     p={x:(random.randint(-3,3),random.randint(-3,3)) for x in cases(3)}; pc={x:(a,-b) for x,(a,b) in p.items()}
     ok&= all(ccount(pc,w,True)==ccount(p,w) for w in [''.join(v) for v in itertools.product('IXYZ',repeat=3)])
-sym=all(K(3,5)(F)==K(5,3)(F) for F in [launches() for _ in range(5)])
-print(f'5. three linked sites, 10 at random, all 64 words: everything turned over changes no count: {yn(ok)}; the meeting of the i-wires is the same both ways round: {yn(sym)}')
+print(f'5. three linked sites, 10 at random, all 64 words: everything turned over changes no count: {yn(ok)}')
 # 6. "Two change": the meeting of the i-wires changes only the junction (1). A meeting of main wires changes each alone:
 #    linking A1 and B by asking XX and ZZ, 20 pairs at random
 chA=chB=0

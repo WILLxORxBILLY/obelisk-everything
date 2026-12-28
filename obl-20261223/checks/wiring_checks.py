@@ -76,7 +76,7 @@ for n in (2,3,4,5):
             if any(len({overl(turn(x,a,b)) for x in ms})>1 for a in range(n) for b in range(n) if a!=b): miss_pair+=1
     print(f'{n} expressions: pairwise states shared by two or more wirings: {amb}; of these, told apart by the next reading after one same turn: {miss_pair}',flush=True)
     amb=miss_pair=0
-print(f'update law checked on {cnt} (wiring, turn) cases, 2 to 5 expressions: the new G is E^T G E and the new K is E^-1 K every time: {"yes" if ok else "no"}')
+print(f'update law, a consistency check of the code (it holds for any column addition; the law follows from M\' = M E): {cnt} (wiring, turn) cases, 2 to 5 expressions: the new G is E^T G E and the new K is E^-1 K every time: {"yes" if ok else "no"}')
 for n in (2,3,4,5):
     cl=configs(n); M=[tuple(mask(e) for e in c) for c in cl]
     nG=len({G(m) for m in M}); nO=len({overl(m) for m in M}); nT=len({one_turn_sig(m) for m in M}); nGK=len({(G(m),Kspace(m)) for m in M})

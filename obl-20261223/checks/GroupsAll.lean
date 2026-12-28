@@ -338,24 +338,26 @@ theorem sq_nonneg' (b : Int) : 0 ≤ b * b := by
   rcases Int.le_total 0 b with h | h
   · exact Int.mul_nonneg h h
   · have := Int.mul_nonneg (Int.neg_nonneg_of_nonpos h) (Int.neg_nonneg_of_nonpos h); rwa [Int.neg_mul_neg] at this
-/-- **One wire has no local Y**: no table on one wire is a question (its square is the plain table) and other to both X and Z.
-What is other to both is a multiple of J, and J J = -1 -/
-theorem no_local_y (m : T2) (hx : tm m tX = tneg (tm tX m)) (hz : tm m tZ = tneg (tm tZ m)) (q : tm m m = tone) : False := by
+/-- **One wire has no local Y** (no_local_y): no table on one wire whose square is a positive multiple t of the plain table
+(a question, up to scale, so fractions too) is other to both X and Z. What is other to both is a multiple of J, and J J = -1 -/
+theorem no_local_y (m : T2) (t : Int) (ht : 0 < t) (hx : tm m tX = tneg (tm tX m)) (hz : tm m tZ = tneg (tm tZ m))
+    (q : tm m m = ⟨t, 0, 0, t⟩) : False := by
   obtain ⟨a, b, c, d⟩ := m
-  simp only [tm, tX, tZ, tneg, tone, T2.mk.injEq] at hx hz q
+  simp only [tm, tX, tZ, tneg, T2.mk.injEq] at hx hz q
   have ha : a = 0 := by omega
   have hd : d = 0 := by omega
   have hc : c = -b := by omega
   subst ha hd hc
   have : 0 ≤ b * b := sq_nonneg' b
-  have e : 0 * 0 + b * -b = 1 := q.1
+  have e : 0 * 0 + b * -b = t := q.1
   have : b * -b = -(b * b) := by rw [Int.mul_neg]
   omega
-/-- **One wire has no local i**: no table on one wire that keeps X and Z (commutes with both) squares to -1. What keeps both is
-a multiple of the plain table -/
-theorem no_local_i (m : T2) (hx : tm m tX = tm tX m) (hz : tm m tZ = tm tZ m) (q : tm m m = tneg tone) : False := by
+/-- **One wire has no local i** (no_local_i): no table on one wire that keeps X and Z (commutes with both) squares to a
+negative multiple of the plain table. What keeps both is a multiple of the plain table -/
+theorem no_local_i (m : T2) (t : Int) (ht : 0 < t) (hx : tm m tX = tm tX m) (hz : tm m tZ = tm tZ m)
+    (q : tm m m = ⟨-t, 0, 0, -t⟩) : False := by
   obtain ⟨a, b, c, d⟩ := m
-  simp only [tm, tX, tZ, tneg, tone, T2.mk.injEq] at hx hz q
+  simp only [tm, tX, tZ, T2.mk.injEq] at hx hz q
   have hb : b = 0 := by omega
   have hc : c = 0 := by omega
   subst hb hc
@@ -374,7 +376,7 @@ theorem kept_same_hand (j k : Nat) (f : List Bool → Int) (x : List Bool) (hj :
   simp only [meet]
   rw [J_sq j _ x hj, J_sq k f x hk]; omega
 /-- **The word relation, from counting** (y_relation): each site's Y is the quarter turn of its own i-wire times that of its
-main wire. On the part where the two i-wires a and b met and kept (the same hand), Y Y = - J J on the main wires c and d -/
+main wire, up to sign (the check scripts read Y as -J'J; in Y Y the signs cancel). On the part where the two i-wires a and b met and kept (the same hand), Y Y = - J J on the main wires c and d -/
 theorem y_relation (a b c d : Nat) (F : List Bool → Int) (x : List Bool) (ha : a < x.length) (hb : b < x.length) :
     J a (J c (J b (J d (meet a b F)))) x = - J c (J d (meet a b F)) x := by
   rw [J_comm a c, J_comm b d, J_comm a d]
@@ -401,7 +403,7 @@ theorem unmet_is_mix (A B : List Bool → Int) (r : Int) (j k : Nat) (x y : List
 def Xw (c : Nat) (f : List Bool → Int) (x : List Bool) : Int := f (flipAt c x)
 def Zw (c : Nat) (f : List Bool → Int) (x : List Bool) : Int := sg (getB c x) * f x
 /-- The kept reply of the meeting of i-wires a and b: the part where their quarter turns agree, one i for both -/
-def inPart (a b : Nat) (F : List Bool → Int) : Prop := J a (J b F) = fun x => - F x
+def inPart (n a b : Nat) (F : List Bool → Int) : Prop := ∀ x, x.length = n → J a (J b F) x = - F x
 theorem J_X_comm (a c : Nat) (h : a ≠ c) (f : List Bool → Int) : J a (Xw c f) = Xw c (J a f) := by
   funext x; simp only [J, Xw, getB_flip_other c a x (Ne.symm h), flip_flip_comm a c x]
 theorem J_Z_comm (a c : Nat) (h : a ≠ c) (f : List Bool → Int) : J a (Zw c f) = Zw c (J a f) := by
@@ -412,17 +414,21 @@ theorem J_add (a : Nat) (f g : List Bool → Int) : J a (fun x => f x + g x) = f
 /-- **Once one i-group, always one** (i_group_kept): every step of `word`, applied or asked, keeps the kept reply of the
 i-wires' meeting. J on any wire (so every Y, which is J on an i-wire times J on a main wire), X and Z on every other wire,
 and asking a question and keeping a reply (a sum or a difference) -/
-theorem i_group_kept (a b : Nat) (F G : List Bool → Int) (hF : inPart a b F) (hG : inPart a b G) :
-    (∀ c, inPart a b (J c F)) ∧
-    (∀ c, a ≠ c → b ≠ c → inPart a b (Xw c F) ∧ inPart a b (Zw c F)) ∧
-    inPart a b (fun x => F x + G x) ∧ inPart a b (fun x => F x - G x) := by
-  unfold inPart at *
+theorem i_group_kept (n a b : Nat) (F G : List Bool → Int) (hF : inPart n a b F) (hG : inPart n a b G) :
+    (∀ c, inPart n a b (J c F)) ∧
+    (∀ c, a ≠ c → b ≠ c → inPart n a b (Xw c F) ∧ inPart n a b (Zw c F)) ∧
+    inPart n a b (fun x => F x + G x) ∧ inPart n a b (fun x => F x - G x) := by
   refine ⟨fun c => ?_, fun c ha hb => ⟨?_, ?_⟩, ?_, ?_⟩
-  · rw [J_comm b c, J_comm a c, hF, J_neg]
-  · rw [J_X_comm b c hb, J_X_comm a c ha, hF]; funext x; rfl
-  · rw [J_Z_comm b c hb, J_Z_comm a c ha, hF]; funext x; simp only [Zw]; grind
-  · rw [J_add, J_add, hF, hG]; funext x; grind
-  · rw [J_sub, J_sub, hF, hG]; funext x; grind
+  · intro x hx
+    rw [J_comm b c, J_comm a c, J_congr_len c _ (fun z => - F z) x (fun y hy => hF y (hy.trans hx)), J_neg]
+  · intro x hx
+    rw [J_X_comm b c hb, J_X_comm a c ha]
+    simp only [Xw]; exact hF _ (by rw [flipAt_length]; exact hx)
+  · intro x hx
+    rw [J_Z_comm b c hb, J_Z_comm a c ha]
+    simp only [Zw]; rw [hF x hx]; grind
+  · intro x hx; rw [J_add, J_add]; simp only []; rw [hF x hx, hG x hx]; grind
+  · intro x hx; rw [J_sub, J_sub]; simp only []; rw [hF x hx, hG x hx]; grind
 theorem X_keeps_weight (n c : Nat) (hc : c < n) (f : List Bool → Int) :
     lsum (allL n) (fun x => Xw c f x * Xw c f x) = lsum (allL n) (fun x => f x * f x) :=
   sum_flip n c hc (fun x => f x * f x)
@@ -431,15 +437,16 @@ theorem Z_keeps_weight (n c : Nat) (f : List Bool → Int) :
   apply lsum_congr; intro x _; simp only [Zw]; cases getB c x <;> simp [sg, Int.neg_mul_neg]
 /-- **A step that is applied keeps the weight of each hand** (hand_weight_kept): for J on any wire and X, Z on every other wire,
 the weight of the same-hand part (F - J a J b F) and of the opposite-hand part (F + J a J b F) do not change -/
-theorem hand_weight_kept (n a b c : Nat) (hc : c < n) (ha : a ≠ c) (hb : b ≠ c) (F : List Bool → Int) (s : Int) :
+theorem hand_weight_kept (n a b c : Nat) (hc : c < n) (F : List Bool → Int) (s : Int) :
     lsum (allL n) (fun x => (J c F x + s * J a (J b (J c F)) x) * (J c F x + s * J a (J b (J c F)) x)) =
       lsum (allL n) (fun x => (F x + s * J a (J b F) x) * (F x + s * J a (J b F) x)) ∧
+    (a ≠ c → b ≠ c →
     lsum (allL n) (fun x => (Xw c F x + s * J a (J b (Xw c F)) x) * (Xw c F x + s * J a (J b (Xw c F)) x)) =
       lsum (allL n) (fun x => (F x + s * J a (J b F) x) * (F x + s * J a (J b F) x)) ∧
     lsum (allL n) (fun x => (Zw c F x + s * J a (J b (Zw c F)) x) * (Zw c F x + s * J a (J b (Zw c F)) x)) =
-      lsum (allL n) (fun x => (F x + s * J a (J b F) x) * (F x + s * J a (J b F) x)) := by
+      lsum (allL n) (fun x => (F x + s * J a (J b F) x) * (F x + s * J a (J b F) x))) := by
   let P : List Bool → Int := fun x => F x + s * J a (J b F) x
-  refine ⟨?_, ?_, ?_⟩
+  refine ⟨?_, fun ha hb => ⟨?_, ?_⟩⟩
   · have e : ∀ x, J c F x + s * J a (J b (J c F)) x = J c P x := by
       intro x; rw [J_comm b c, J_comm a c]; simp only [P, J]; grind
     simp only [e]; exact J_keeps_weight n c hc P
@@ -458,17 +465,39 @@ theorem plain_no_hand :
       lsum (allL 1) (fun x => lsum (allL 1) (fun y => keepMinus plain1 plain1 1 0 0 x y * keepMinus plain1 plain1 1 0 0 x y)) ∧
     keepPlus plain1 plain1 1 0 0 [false] [false] = 1 ∧ keepMinus plain1 plain1 1 0 0 [false] [false] = 1 := by
   refine ⟨meeting_balanced 1 1 0 0 (by omega) (by omega) plain1 plain1, ?_, ?_⟩ <;> decide
-/-- **Asking Y Y is a meeting of the i-wires** (yy_is_meeting): where the main wires c, d are linked with the same hand
-(J c J d = -1), keeping the reply +1 of Y Y (Y = J on the i-wire times J on the main wire) is exactly the kept reply of the
-meeting of the i-wires a and b -/
-theorem yy_is_meeting (a b c d : Nat) (F : List Bool → Int) (linked : J c (J d F) = fun x => - F x) :
-    (fun x => F x + J a (J c (J b (J d F))) x) = meet a b F := by
-  rw [J_comm c b, linked, J_neg, J_neg]; funext x; simp only [meet]; grind
-
 /-! Two launches meet. Each has its own i-group. Hands are written as signs: J p J q G = s G, with s = -1 for the same hand
 (the kept reply) and s = 1 for the opposite hand. All statements are for any amounts G on the cases of n wires. -/
 theorem J_smul (a : Nat) (s : Int) (g : List Bool → Int) : J a (fun z => s * g z) = fun z => s * J a g z := by
   funext x; simp only [J]; grind
+/-- **Asking Y Y is a meeting of the i-wires** (yy_is_meeting): where the main wires c, d are linked with J c J d = t
+(t = 1 or -1), keeping the reply -t of Y Y (Y = J on the i-wire times J on the main wire) is exactly the kept reply of the
+meeting of the i-wires a and b -/
+theorem yy_is_meeting (n a b c d : Nat) (F : List Bool → Int) (t : Int) (ht : t * t = 1)
+    (linked : ∀ x, x.length = n → J c (J d F) x = t * F x) :
+    ∀ x, x.length = n → F x + (-t) * J a (J c (J b (J d F))) x = meet a b F x := by
+  intro x hx
+  rw [J_comm c b, J_congr_len a _ (J b (fun z => t * F z)) x
+    (fun y hy => J_congr_len b _ _ y (fun z hz => linked z (hz.trans (hy.trans hx)))), J_smul, J_smul]
+  simp only [meet]; grind
+/-- **Asking XX and ZZ, keeping +1, links with J J = +1** (xx_zz_link): the run of launch_checks.py. So there the kept reply
+of the i-wires' meeting is Y Y = -1 -/
+theorem xx_zz_link (n c d : Nat) (F : List Bool → Int) (hcd : c ≠ d)
+    (hX : ∀ x, x.length = n → Xw c (Xw d F) x = F x) (hZ : ∀ x, x.length = n → Zw c (Zw d F) x = F x) :
+    ∀ x, x.length = n → J c (J d F) x = F x := by
+  intro x hx
+  have h1 := hX x hx; have h2 := hZ x hx
+  simp only [Xw, Zw] at h1 h2; simp only [J]
+  rw [getB_flip_other c d x hcd, flip_flip_comm d c x] at *
+  rw [h1]; grind
+/-- **The word relation for either hand** (y_relation_hand): where J a J b = s on the i-wires, Y Y = s J J on the main
+wires. s = -1 (the kept reply) is one i; s = 1 is the other reply, the same i read as -i on one site -/
+theorem y_relation_hand (n a b c d : Nat) (F : List Bool → Int) (s : Int)
+    (hs : ∀ x, x.length = n → J a (J b F) x = s * F x) :
+    ∀ x, x.length = n → J a (J c (J b (J d F))) x = s * J c (J d F) x := by
+  intro x hx
+  rw [J_comm a c, J_comm b d, J_comm a d,
+    J_congr_len c _ (J d (fun z => s * F z)) x (fun y hy => J_congr_len d _ _ y (fun z hz => hs z (hz.trans (hy.trans hx)))),
+    J_smul, J_smul]
 /-- **Within a hand, two turns are one turn** (turn_swap): where J p J q = s, J q = - s J p. This is one_i for any amounts -/
 theorem turn_swap (n p q : Nat) (s : Int) (G : List Bool → Int) (hp : p < n)
     (h : ∀ y, y.length = n → J p (J q G) y = s * G y) : ∀ y, y.length = n → J q G y = - s * J p G y := by
@@ -531,6 +560,23 @@ theorem alone_after_meeting (n m j k : Nat) (hk : k < m) (A B : List Bool → In
   have h3 := l3 (A x * A x') (-r * (A x * J j A x' + J j A x * A x')) (r * r * (J j A x * J j A x'))
     (fun y => B y * B y) (fun y => B y * J k B y) (fun y => J k B y * J k B y)
   rw [h3, inner_turn m k hk B, J_keeps_weight m k hk B, hr]; grind
+/-- The same for B alone (alone_after_meeting_B): its table, summed over A's cases, is its own table plus that table turned
+by its own i, times A's weight -/
+theorem alone_after_meeting_B (n m j k : Nat) (hj : j < n) (A B : List Bool → Int) (y y' : List Bool) (r : Int) (hr : r * r = 1) :
+    lsum (allL n) (fun x => (A x * B y - r * (J j A x * J k B y)) * (A x * B y' - r * (J j A x * J k B y'))) =
+      lsum (allL n) (fun x => A x * A x) * (B y * B y' + J k B y * J k B y') := by
+  have e : ∀ x, (A x * B y - r * (J j A x * J k B y)) * (A x * B y' - r * (J j A x * J k B y')) =
+      (B y * B y') * (A x * A x) + (- r * (B y * J k B y' + J k B y * B y')) * (A x * J j A x)
+        + (r * r * (J k B y * J k B y')) * (J j A x * J j A x) := by intro x; grind
+  simp only [e]
+  have l3 : ∀ (a b c : Int) (f g h : List Bool → Int), lsum (allL n) (fun x => a * f x + b * g x + c * h x)
+      = a * lsum (allL n) f + b * lsum (allL n) g + c * lsum (allL n) h := by
+    intro a b c f g h
+    rw [lsum_congr (allL n) (fun x => a * f x + b * g x + c * h x) (fun x => 1 * (a * f x + b * g x) + c * h x)
+      (fun x _ => by grind), lsum_lin, lsum_lin]; grind
+  have h3 := l3 (B y * B y') (-r * (B y * J k B y' + J k B y * B y')) (r * r * (J k B y * J k B y'))
+    (fun x => A x * A x) (fun x => A x * J j A x) (fun x => J j A x * J j A x)
+  rw [h3, inner_turn n j hj A, J_keeps_weight n j hj A, hr]; grind
 end GroupsAll
 #print axioms GroupsAll.epow_add
 #print axioms GroupsAll.one_turn
@@ -558,3 +604,6 @@ end GroupsAll
 #print axioms GroupsAll.launches_join
 #print axioms GroupsAll.hands_compose
 #print axioms GroupsAll.alone_after_meeting
+#print axioms GroupsAll.xx_zz_link
+#print axioms GroupsAll.y_relation_hand
+#print axioms GroupsAll.alone_after_meeting_B

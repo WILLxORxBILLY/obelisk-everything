@@ -62,7 +62,17 @@ print(f'A1 and B linked by asking XX and ZZ (kept +1); then Y Y on A1 and B: +1:
 psiO={x:cm(psiA[x[:2]],(psiB[x[2:]][0],-psiB[x[2:]][1])) for x in cases(3)}
 psi2o=cask(cask(psiO,'XIX',1),'ZIZ',1)
 wa,wb=cwt(psi2),cwt(psi2o)
-print(f'  the odds are the weights of B as it is and B turned over, after the same linking: {Fr(wa,wa+wb)} and {Fr(wb,wa+wb)}: {yn(odds(G,YY)==(Fr(wb,wa+wb),Fr(wa,wa+wb)))}')
+print(f'  Y Y gives -1 with odds {Fr(wa,wa+wb)}, the weight of B as it is, and +1 with odds {Fr(wb,wa+wb)}, the weight of B turned over: {yn(odds(G,YY)==(Fr(wb,wa+wb),Fr(wa,wa+wb)))}')
+okw=True
+for _ in range(20):
+    qA={x:(random.randint(-3,3),random.randint(-3,3)) for x in cases(2)}; qB={x:(random.randint(-3,3),random.randint(-3,3)) for x in cases(1)}
+    Fq={c: cm(qA[c[:2]],E_[(c[3]+c[4])%4])[0]*cm(qB[c[2:3]],E_[c[5]%4])[0] for c in cases(6)}
+    Gq=ask(ask(Fq,lambda f:Xr(Xr(f,0),2),1),lambda f:Zr(Zr(f,0),2),1)
+    p1=cask(cask({x:cm(qA[x[:2]],qB[x[2:]]) for x in cases(3)},'XIX',1),'ZIZ',1)
+    p2=cask(cask({x:cm(qA[x[:2]],(qB[x[2:]][0],-qB[x[2:]][1])) for x in cases(3)},'XIX',1),'ZIZ',1)
+    w1,w2=cwt(p1),cwt(p2)
+    if w1+w2: okw&= odds(Gq,YY)==(Fr(w2,w1+w2),Fr(w1,w1+w2))
+print(f'  the same on 20 more pairs at random: {yn(okw)}')
 for r,ref,fl,nm in ((-1,psi2,(),'B as it is'),(1,psi2o,(2,),'B turned over')):
     H=ask(G,YY,r)
     ok=all(rcount(H,w)==ccount(ref,w,flip=fl) for w in words)

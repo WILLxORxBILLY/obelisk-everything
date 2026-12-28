@@ -1,7 +1,7 @@
 # 49. The shared i. Register: F8, F15. Words: word, enact. With ../checks/GroupsAll.lean (no_local_y, no_local_i, kept_same_hand,
 # y_relation, one_i, unmet_is_mix) and ../checks/shared_i_checks.py.
 # Four wires: the i-wire of site 1, its main wire, the i-wire of site 2, its main wire. Each site reads its Y as J on its own
-# i-wire times J on its main wire. Only real words (J, X, Z): no i is given anywhere in the first part.
+# i-wire times J on its main wire (up to sign; a sign changes no question and no `other`). Only real words (J, X, Z): no i is given anywhere in the first part.
 model Shared_i { case 1 }
 word y1 = word("JJII")
 word y2 = word("IIJJ")
