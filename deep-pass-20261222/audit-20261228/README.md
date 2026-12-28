@@ -48,3 +48,10 @@ Agent-written, 2026-12-28 (UTC). Billy asked for "another insanely deep pass to 
 - **Repeat rounds.** These need more ingredients than were named: deterministic seedless selection, a whole-block step and global rounds.
 - **The 3-meaning swing.** It is exact only in the limit, and version 67 already had it. 6 of 16 three-meaning starts reach exactly 1/3.
 - **Two checks.** Two checks that could not fail are now NOTE lines.
+
+## Audit N2: the reading N attempt (version 94)
+`N2.jsonl` holds 28 findings: 12 high, 9 medium, 7 low. The claim that "nothing supplied" forces the dynamics up to one bit is withdrawn. `open-questions/NOTHING-SUPPLIED.md` now records the attempt, the refutation, and the results that hold with their conditions. The check script now tests the audit's counterexamples:
+- first-order conditions with no names that split the block;
+- all-at-once in-place turns, which cycle;
+- the lasting two-round cycle;
+- acting once per pair of meanings.

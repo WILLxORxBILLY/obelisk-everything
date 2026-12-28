@@ -694,6 +694,7 @@ In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open
 - Under reading N the dynamics is forced up to one bit: either nothing happens, or every positive pair is acted on together every round, each act adding an item.
 - The bit is reading W, Free by D6. P1, P2, enlistment, the block step and the additive act are consequences of reading N, not added premises.
 - Left open: one or two items per pair (equal weight unchanged, 126 of 126); .obl's constant for silent pairs; a single trace sequence (F13).
+(superseded: refuted by audit N2, see `open-questions/NOTHING-SUPPLIED.md`. Reading N wrote P1 and P2 into its own definition. Logic with no names picks part of the block, all-at-once in-place turns are order-free and cycle, and the open items change results. With nothing supplied, execution is Free in many directions, not up to one bit.)
 
 **Version 93.** Enlistment (`open-questions/ENLISTMENT.md`, `enlistment_check.py`).
 - A derived item acting is not a separate ingredient. The collection's Permission Theorem (`A-Theorem.md` l.316) and pair-locality theorem (`Implementation.md` l.99) make it premise P2 carried over to derived occurrences; refusing it needs a rule that reads origin.

@@ -157,16 +157,14 @@ D7 asks any admitted selection for a fixed, specified tie-break; its requirement
 - **S1 and S4 read history, against P1.** "Every positive pair not yet performed" is not a function of the present profiles: 160 configurations in 25 of 71 starts (check (b)).
 - **Repeat rounds, with every ingredient named.** Given W, a law of enactment and an obligation (S0, S12), deterministic seedless selection, a whole-block step in global rounds, and P1 read pair by pair, the per-pair rule performs every positive pair each round, repeats included. With counts per meaning (S2), every connected start up to 6 items with more than 3 meanings reaches equal weight (126 of 126). 3-meaning starts reach exactly 1/3 when their counts become equal (6 of 16) and otherwise swing for ever (10 of 16). (corrected, audits N1-17, N1-26)
 
-## Reading N: "no adopted laws", read literally (Dec 28, `open-questions/NOTHING-SUPPLIED.md`)
+## Reading N: an attempt, refuted (Dec 28, `open-questions/NOTHING-SUPPLIED.md`, audit N2)
 
-- **Reading N** (a reading of Billy's words, made precise; not the register's): a law may contain nothing supplied. That means the closed grammar with leaves at the judged pair, and no names, constants, binders, seeds, orders, rosters or criteria.
-- **Under reading N:**
-  - P1 and P2 are part of the reading;
-  - the law is "nothing" or "every positive comparison" (`bare_law_check.py`);
-  - the step is the whole block or nothing, the same every time;
-  - the act adds an item, because in-place turn blocks depend on order (25 of 25 small starts) and additive blocks do not;
-  - derived items act;
-  - repeats are included;
-  - weights are counts per meaning, a reading through foundations invariant 13.
-- **What is left is one bit, reading W,** which is Free by D6. Also left open: one or two items per pair, which changes only the 3-meaning split; .obl's constant for silent pairs, which has no effect on nonzero shares; and a single trace sequence, since F13 asks for a canonical linearization and reading N supplies none.
-
+- Version 94 read "no adopted laws" as "nothing supplied" (reading N) and claimed the dynamics forced up to one bit. Withdrawn:
+  - P1 and P2 were written into reading N's definition (N2-02);
+  - first-order conditions with no names or constants pick part of the block (N2-05);
+  - one act per step is the register's own A2 (S14; N2-06);
+  - all-at-once in-place turns are order-free and cycle (N2-07);
+  - enlistment still needs the new-item half of reading I (N2-08);
+  - repeats come only from P1, against D7 l.38 and F20 (N2-09).
+- With nothing supplied, execution is Free in many directions. Supply-free witnesses: the per-pair law; the shared-partner law; single acts; all-at-once turns; repeat rounds; once per pair of meanings.
+- Results that hold with their conditions: repeat rounds, equal weight on 126 of 126 connected starts with more than 3 meanings; once per pair of meanings, equal weight on 142 of 142 connected starts (`nothing_supplied_check.py`).
