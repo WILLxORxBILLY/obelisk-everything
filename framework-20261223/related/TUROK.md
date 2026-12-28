@@ -1,6 +1,8 @@
 # Neil Turok's physics and Obelisk: where they touch
 
 
+**Merged Dec 28 (commit de71ca82, with Billy's yes):** `checks/turok/obl/Why_1_Parts.obl`, matching the session's sha256; it passes `obelisk-lang run`. Its columns are a marked INPUT from exact counts (`why1.py`); stage 2 is one table.
+
 **Merged Dec 28 (commit 663a2b43, with Billy's yes):** `checks/turok/obl/Digits_1_Stages.obl`, matching the session's sha256; it passes `obelisk-lang run`. Its columns are a marked INPUT from exact counts (the stage-3 table counted two independent ways, agreeing cell by cell; only one family of stage 3 counted).
 
 **Merged Dec 27 (commit 4bc8df8c, with Billy's yes):** `checks/turok/obl/Signs_1_Stages.obl`, matching the session's sha256; it passes `obelisk-lang run`. Its columns are a marked INPUT from exact counts (checked against direct counting four ways; the first differing table recounted by a separate program).
