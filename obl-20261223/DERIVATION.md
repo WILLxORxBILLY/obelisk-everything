@@ -20,7 +20,7 @@ Not all of this text has the same root. This table says which part has what.
 | 29 | "Two meet through a shared port"; `line`, `compose`. Since Dec 28, when the state is a pairing, from step 31's law (`obl/50-Pairing`, `checks/Pairing.lean`) | |
 | 30 | `port`, `line`, `witness`, `compose`; `SharedPorts.lean`. A `line` in the dictionary is just the question of step 30: two different ports, a square above zero, and two opposite signs | |
 | 31 | F22. Since Dec 28 the full state, with the reply of each forced charge, is F22's state: two states give the same replies to every list of questions exactly when they are the same (`obl/51-Futures`, `checks/Futures.lean`) | The law is the known rule for asking a set of charges that are silent to each other. It is not in the register |
-| 32, 33 | `turn` on one target | Ends built from pairs, and the counts |
+| 32, 33 | `turn` on one target. Ends from pairs: `ends_grow`; `obl/50-Pairing` writes the ends it gives on four wires as words. Since Dec 28 the number of ports two sides share, and what is private, are theorems for any sides (`obl/52-Ports`, `checks/Ports.lean`) | Step 33's counts of inner pairs and bare ports, checked by number only |
 
 **A side is not an expression.** In Obelisk an expression is a running session: one launch, sovereign, with its own private context. It acts from inside. In steps 19 to 33 a "side" is only a set of charges. What is proved there about sides is not proved about expressions. In the record two expressions that meet remain two. In step 28 two sides that join act as one. So step 28 is not a description of expressions that meet.
 
@@ -795,7 +795,7 @@ Which ends you get depends on which pairs you take, and in what order. So a list
 - If some a of the first is other to some b of the second, that is a port. Take it off: every other charge of the first can be made silent to b, and every other charge of the second silent to a. [`port_comes_off`]
 - Look at what is left, and do the same again. When nothing is other any more, stop.
 
-**The number of ports they share is the number of times you could do this.** It does not depend on the order, or on how the two are written down. What is left at the end is silent to the whole other side: **that is what is private.** (Checked on 3,000 random pairs of sides. With sides that hold ends, it gives exactly the number of ends in common, when each side also has an end of its own.)
+**The number of ports they share is the number of times you could do this.** It does not depend on the order, or on how the two are written down. What is left at the end is silent to the whole other side: **that is what is private.** (Since Dec 28 proved for any sides: the procedure always ends [`run_exists`]; it takes off as many as the most charges of the two that are other one to one [`ports_max`], so every run gives the same number [`ports_count`]; and what is left is exactly what of one side is silent to all of the other [`private_is`]. `obl/52-Ports` does two runs in words. Before that: checked on 3,000 random pairs of sides. With sides that hold ends, it gives exactly the number of ends in common, when each side also has an end of its own.)
 
 So nobody has to say which ports are shared, and which part is private. The two sides already say it, by what in them is other.
 

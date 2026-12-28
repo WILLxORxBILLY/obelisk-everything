@@ -59,6 +59,7 @@ Agent-written, 2026-12-24 to 26. Forty-nine programs, in the 32-word language, r
 | `49-SharedI` | Each site's Y from its own i-wire; Y Y is the i-wires' meeting times J J | F8, F15 | |
 | `50-Pairing` | Eight ends as words on four wires. Four questions on four ends each, one the Y on the four exterior ends: silent to each other, and every line is other to one of them. With them forced, no end has a partner | F8, F15 | |
 | `51-Futures` | F22: over the 24 states two wires can reach, the state with its replies and the table fix each other; single questions tell any two apart; the forced charges alone do not fix the table | F15, F16, F22 | |
+| `52-Ports` | Two runs of step 32's procedure in words on three wires, in different orders and with one side written two ways: two ports each time, and the same private charges | F15, F16 | |
 
 ## What was proved here before, and by whom it should be credited
 
@@ -508,6 +509,17 @@ Step 31 left this open: is its "full state" the state of F22? F22 says a state i
 - **In .obl** (`51-Futures`, 14 claims): over the 24 states on two wires, the state and the table fix each other; the state fixes what each of the 9 questions answers; and those answers fix the state. The forced charges alone do not fix the table.
 
 **So the replies are part of the state.** Without them the full state is not F22's state. With them it is, exactly: nothing more is kept than the futures need, and nothing they need is lost.
+
+## The ports two sides share
+
+Step 32 found the ports two sides share by taking them off one at a time: find a of side A and b of side B that are other; change every other charge of A by a where it is other to b, and every other charge of B by b where it is other to a; do the same with what is left. It said the number does not depend on the order or on how the sides are written, and that what is left is what is private. That was checked on 3,000 random pairs of sides. Now it is proved for any sides of any size (`../checks/Ports.lean`, 8 theorems; `52-Ports`).
+
+- **It always ends** (`run_exists`).
+- **The count is the most pairs that can be other one to one** (`ports_max`). Take any charges of A and as many of B, each other to its own partner, with the right silences. They are never more than the ports a run takes off. Why: their 2ᴺ sums are all different, since the partners read each one apart (`bior_inj`), and they all lie among the 2ᵏ sums of what the run took off (`bound`).
+- **So every run gives the same number** (`ports_count`): in any order, and however the two sides are written down.
+- **What is left is what is private** (`private_is`): exactly the charges of A that are silent to all of B. That does not depend on the run either.
+- On .obl's charges (Obl.lean's `BB`), with a worked run: X and Z of one wire share one port (`one_port`).
+- **In .obl** (`52-Ports`, 30 claims): two runs on three wires, with every change made by `enact`. The second is in another order, with side B written another way. Both take off two ports, and the compiler checks each step: the pair taken off is other, and what is left is silent to it. The private charges the two runs leave are the same, up to sign.
 
 ## What could not be written in .obl
 

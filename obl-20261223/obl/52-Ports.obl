@@ -1,0 +1,70 @@
+# 52. The ports two sides share. Register: F15, F16. Words: word, enact. With ../checks/Ports.lean (run_exists, ports_max,
+# ports_count, private_is) and the step-32 check origin_checks.py. Step 32: find a of side A and b of side B that are other:
+# a port. Take it off: change every other charge of A by a where it is other to b, and every other charge of B by b where
+# it is other to a. Do the same with what is left, until nothing is other. The number of ports taken off does not depend on
+# the order or on how the sides are written down (Ports.ports_count); what is left is what is private (Ports.private_is).
+# Here two runs on three wires, the second in another order and with side B written another way. Both take off two.
+model Ports { case 1 }
+read zero = [0]
+word ra0 = word("ZIZ")
+word ra1 = word("ZXJ")
+word ra2 = word("ZZX")
+word rb0 = word("ZZZ")
+word rb1 = word("XXI")
+word rb2 = word("IZJ")
+# r port 1: ra0 and rb1 are other
+prove force(zero, 0, [enact(enact(enact(ra0, rb1), enact(enact(rb1, ra0), "inv")), "sign")], 1)
+word ra1_1 = enact(ra1, ra0)
+word rb2_1 = enact(rb2, rb1)
+# what is left of A is silent to rb1; what is left of B is silent to ra0
+prove force(zero, 0, [enact(enact(enact(ra1_1, rb1), enact(enact(rb1, ra1_1), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(ra2, rb1), enact(enact(rb1, ra2), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(ra0, rb0), enact(enact(rb0, ra0), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(ra0, rb2_1), enact(enact(rb2_1, ra0), "inv")), "sign")], 0)
+# r port 2: ra2 and rb0 are other
+prove force(zero, 0, [enact(enact(enact(ra2, rb0), enact(enact(rb0, ra2), "inv")), "sign")], 1)
+word rb2_1_2 = enact(rb2_1, rb0)
+# what is left of A is silent to rb0; what is left of B is silent to ra2
+prove force(zero, 0, [enact(enact(enact(ra1_1, rb0), enact(enact(rb0, ra1_1), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(ra2, rb2_1_2), enact(enact(rb2_1_2, ra2), "inv")), "sign")], 0)
+# r: nothing left is other. 2 ports; what is left is private: ra1_1 of A and rb2_1_2 of B
+prove force(zero, 0, [enact(enact(enact(ra1_1, rb2_1_2), enact(enact(rb2_1_2, ra1_1), "inv")), "sign")], 0)
+word sa0 = word("ZZX")
+word sa1 = word("ZXJ")
+word sa2 = word("ZIZ")
+word sb0 = word("IZJ")
+word sb1 = word("ZIX")
+word sb2 = word("JJZ")
+# s port 1: sa0 and sb0 are other
+prove force(zero, 0, [enact(enact(enact(sa0, sb0), enact(enact(sb0, sa0), "inv")), "sign")], 1)
+word sa1_1 = enact(sa1, sa0)
+word sa2_1 = enact(sa2, sa0)
+word sb2_1 = enact(sb2, sb0)
+# what is left of A is silent to sb0; what is left of B is silent to sa0
+prove force(zero, 0, [enact(enact(enact(sa1_1, sb0), enact(enact(sb0, sa1_1), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(sa2_1, sb0), enact(enact(sb0, sa2_1), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(sa0, sb1), enact(enact(sb1, sa0), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(sa0, sb2_1), enact(enact(sb2_1, sa0), "inv")), "sign")], 0)
+# s port 2: sa1_1 and sb1 are other
+prove force(zero, 0, [enact(enact(enact(sa1_1, sb1), enact(enact(sb1, sa1_1), "inv")), "sign")], 1)
+word sa2_1_2 = enact(sa2_1, sa1_1)
+# what is left of A is silent to sb1; what is left of B is silent to sa1_1
+prove force(zero, 0, [enact(enact(enact(sa2_1_2, sb1), enact(enact(sb1, sa2_1_2), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(sa1_1, sb2_1), enact(enact(sb2_1, sa1_1), "inv")), "sign")], 0)
+# s: nothing left is other. 2 ports; what is left is private: sa2_1_2 of A and sb2_1 of B
+prove force(zero, 0, [enact(enact(enact(sa2_1_2, sb2_1), enact(enact(sb2_1, sa2_1_2), "inv")), "sign")], 0)
+# The two runs leave the same private charges: each quotient is silent to X and Z on every wire, so it is a plain sign
+word dA = enact(ra1_1, enact(sa2_1_2, "inv"))
+word dB = enact(rb2_1_2, enact(sb2_1, "inv"))
+prove force(zero, 0, [enact(enact(enact(dA, word("XII")), enact(enact(word("XII"), dA), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(dA, word("ZII")), enact(enact(word("ZII"), dA), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(dA, word("IXI")), enact(enact(word("IXI"), dA), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(dA, word("IZI")), enact(enact(word("IZI"), dA), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(dA, word("IIX")), enact(enact(word("IIX"), dA), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(dA, word("IIZ")), enact(enact(word("IIZ"), dA), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(dB, word("XII")), enact(enact(word("XII"), dB), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(dB, word("ZII")), enact(enact(word("ZII"), dB), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(dB, word("IXI")), enact(enact(word("IXI"), dB), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(dB, word("IZI")), enact(enact(word("IZI"), dB), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(dB, word("IIX")), enact(enact(word("IIX"), dB), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(dB, word("IIZ")), enact(enact(word("IIZ"), dB), "inv")), "sign")], 0)
