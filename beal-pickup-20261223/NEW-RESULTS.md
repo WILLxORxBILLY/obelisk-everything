@@ -2479,6 +2479,61 @@ list of 7 rationals.
 - So at p = 11 the forced side of the conjecture holds up to 2^9, and 2^11 is not excluded (no
   collision is known there yet). 2^10 is undecided.
 
+## 22. Length 27 is forced at p = 7, and the class-forcing lemma for prime powers (`b16_local3c.py`)
+
+**22a. The class-forcing lemma (proved for every prime l other than p).**
+- Statement: let m = l^k with k·(l - 1) <= p - 1 (the number of means). Then in every collision of a
+  list of length p with a list B of length m, every entry of B lies in one residue class mod l.
+- Proof:
+  - At a root of unity z of order l, the law of 2e says (1 - z)^p divides p·f_B(z) - m·f_A(z).
+  - f_A(z) is not divisible by 1 - z: it is congruent to f_A(1) = p, and l does not divide p. So
+    m·f_A(z) is divisible by (1 - z) exactly k(l - 1) times, which is fewer than p.
+  - So f_B(z) must be divisible by (1 - z) exactly that often, and its norm is at least
+    l^(k(l-1)) = m^(l-1).
+  - Each conjugate of f_B(z) is a sum of m roots of unity, so it has size at most m. The norm is
+    therefore at most m^(l-1), with equality only when all m entries sit in one class.
+- The 2a case l = 2 (one parity) is the first instance.
+- Checked on the splits the code enumerates: at m = 9, 27, 32, 64, 243 and 1,024 (inside the bound
+  for their p) B is always in one class. At 27 (p = 5), 81, 128, 729 and 2,048 (outside) it is not.
+
+**22b. Length 27 is forced at p = 7.**
+- By 22a, all 27 entries of B are in one class mod 3. Shift so B lies in 3Z. Then A does not (lowest
+  form for 3: otherwise shift and divide by 3).
+- If the mean is divisible by 3 (proof by hand):
+  - B's deviations are multiples of 3; divide them by 3. The sixth-power relation then needs the
+    sixth central moment of A to be divisible by 27.
+  - Each deviation of A that 3 does not divide has sixth power 1 modulo 9, so the number of them
+    must be divisible by 9. With 7 entries that number is 0.
+  - Then every entry of both lists lies in 3Z, which is not lowest form.
+- In both cases, the mean divisible by 3 or not, the 3-adic central test (`b16_local3c.py`, K = 4)
+  finds every one of the 105 class splits impossible.
+
+**22c. The tests are sound on a known classification.**
+- At p = 5 every length outside {1-4, 6-9, 11, 16} has a known collision (2b).
+- On 26 such lengths, neither the 3-adic test (12 .. 81, including 27 and 81) nor the 2-adic test
+  (12 .. 64, including 32 and 64) excludes any (`b16_soundness_p5.out`).
+- The 3-adic test also excludes none of p = 7's collision lengths 39, 48, 51, 60 and 81.
+
+**22d. Prime powers: the law so far.** A prime power l^k with k(l - 1) <= p - 1 is forced:
+- l = 2: p = 5 (up to 16), p = 7 (up to 64; 32 and 64 in section 21), p = 11 (128, 256, 512
+  proved; 1,024 undecided);
+- l = 3: p = 5 (9), p = 7 (27, here), p = 11 (243 proved forced, all 231 splits impossible;
+  `b16_local3c_p11.out`).
+- Just past the bound the length is not forced: 32 and 27 at p = 5, 128 and 81 at p = 7 have
+  collisions; 2,048 and 729 at p = 11 are not excluded.
+- For l = 2 the bound is 2^(p-1): exactly the critical binary exponential of section 17, now as a
+  statement about which lengths are protected. For l = 3 it is 3^((p-1)/2).
+- The one open instance: 1,024 at p = 11. There A can have 8 odd entries, and its moments then
+  vanish modulo 8, which defeats the step that closes 64 at p = 7.
+- Not a full "if and only if": 25 is forced at p = 7 by the parity theorem, although 5^2 is outside
+  the 5-adic bound.
+
+**22e. Where p = 7 stands.**
+- Forced, proved: every length below 21, and 22, 25, 27, 29, 32, 36, 43, 50, 57, 64.
+- Collision, proved: every other length except the 14 below.
+- Open, 14 lengths: 23, 24, 26, 30, 31, 33, 34, 38, 40, 41, 45, 47, 52, 54.
+- Class 6 now: forced 6, 13, 20, 27; open 34, 41; collisions from 48.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?

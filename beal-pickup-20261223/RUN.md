@@ -84,3 +84,4 @@ import `Obelisk/Recovery.lean`), reruns it, and checks `lean/Distinction.lean` a
 `python3 b16_scan_general.py 4 20 b16_p7_general.json 32,27,24,26,23,34,31,33,30,41,38,40,37,64`; `lean -j1 lean/Collision37.lean`; `lean -j1 lean/B16SevenAll.lean` (section 19).
 `python3 b16_filters.py` (saved `b16_filters.out`); `python3 b16_scan_filtered.py 5 6 30 b16_p7_filtered_K56.json 23,24,26,27,32,64,30,31,33,34,38,40,41,45,47,52,54` (section 20).
 `python3 b16_m32.py`, `python3 b16_m64.py` (saved `.out`); `python3 b16_local2c.py K secs m1,m2,.. [n]` (the automated 2-adic test; section 21).
+`python3 b16_local3c.py K secs m1,m2,.. [n]` (3-adic central test; section 22).

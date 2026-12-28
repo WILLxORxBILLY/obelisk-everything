@@ -91,6 +91,10 @@ then went down to the primitives of the theory. Three files carry the content:
   over all residue patterns. Classes 1 and 4 are complete; 15 lengths open. Conjecture: a power of
   two 2^k is forced exactly when k <= p - 1. It holds at p = 5 and 7. At p = 11, 2^7 to 2^9 are
   proved forced, 2^11 is not excluded, and 2^10 is undecided.
+- **27 proved forced at p = 7; the class-forcing lemma** (22): at m = l^k with k(l-1) <= p-1 the
+  long list lies in one class mod l (proved for every prime l). With a 3-adic central test this
+  gives 27 (p = 7) and 243 (p = 11). Tests sound on 26 known p = 5 collisions. Open at p = 7:
+  23, 24, 26, 30, 31, 33, 34, 38, 40, 41, 45, 47, 52, 54.
 - **Not rooted in the primitives** (ROOTS.md):
   - B16, which is number theory on a supplied moment record;
   - B05 probabilities, which use a supplied measure (the measure-free form is section 13);
