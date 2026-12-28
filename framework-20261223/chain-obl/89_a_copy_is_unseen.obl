@@ -1,0 +1,31 @@
+# Step 89. A copy is seen by no judgment. p and q are both made by the firing of a and b: the same construction twice.
+# The cases [a, b, p] and [a, b, p, q] give every judgment (covers = F15, force = F16) the same verdict.
+model Pair {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+n0 = other(a, a)
+read zero = n0
+p = produce(a, b)
+q = produce(a, b)
+d = other(p, q)
+read rd = d
+prove force(zero, 0, rd, 0)
+case once = [a, b, p]
+case twice = [a, b, p, q]
+read wa1 = compare(a, once)
+read wb1 = compare(b, once)
+read wa2 = compare(a, twice)
+read wb2 = compare(b, twice)
+# F15: a's answers recover a's answers; they do not recover b's. The same with the copy.
+prove covers(wa1, wa1)
+refute covers(wa1, wb1)
+prove covers(wa2, wa2)
+refute covers(wa2, wb2)
+# F16: where a reads 0, b reads 1; where b reads 0, a reads 1; where a reads 1, b is not forced. The same with the copy.
+prove force(wa1, 0, wb1, 1)
+prove force(wb1, 0, wa1, 1)
+refute force(wa1, 1, wb1, 1)
+prove force(wa2, 0, wb2, 1)
+prove force(wb2, 0, wa2, 1)
+refute force(wa2, 1, wb2, 1)
