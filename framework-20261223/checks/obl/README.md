@@ -45,6 +45,7 @@ Agent-written, 2026-12-23. Each file states one claim from FRAMEWORK.md as `.obl
 | `38a_sign_between_two.obl`, `38b_sign_of_one_alone.obl` | Step 100 (added Dec 28): for all 21 pairs of things at most two deep that mean the same, the sign between the two is the same by both normal forms; the sign of one thing alone is not. 8 judgments; each one flipped is rejected. |
 | `39a_two_readers.obl`, `39b_three_pairs_from_one.obl`, `39c_no_reader_stays.obl` | Step 102 (added Dec 28): on the fusions of x, y, [x, y] and [y, x], neither old reader nor one new one reads both made things; with both readers the frame holds three pairs, each other inside and silent to the rest. No reader that tells the two apart is the same after x and y swap names. 21 judgments; each one flipped is rejected. |
 | `40a_all_rules_on_one_pair.obl`, `40b_does_the_answer_last.obl` | Step 104 (added Dec 28): of all 64 rules on one pair, those that single out no meaning are the empty one and the sign, up to a constant; on the 71 things at most three deep that can fire with y, the answers of a reader for `[x, y]` and one for `[y, x]` do not give the next answer, and the sign does. 10 judgments; each one flipped is rejected. |
+| `41a_losing_nothing_adds_up.obl` | Step 106 (added Dec 28): of the 16 ways to answer a made thing from the answers on its two makers, those that give back either maker add up, but for a constant bit; if only one maker comes back, they need not. 6 judgments; each one flipped is rejected. |
 
 ## What I could not write in .obl, and why
 

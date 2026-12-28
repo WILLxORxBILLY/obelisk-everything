@@ -1,0 +1,23 @@
+# Step 106. All 16 ways to answer a made thing from the answers on its two makers. Each case is a way, named by its answers on 00, 01, 10, 11.
+# back_first: the made thing and the second maker give back the first. back_second: the made thing and the first give back the second. 0 is yes.
+model Ways {
+  case [f0110, f0000, f0001, f0010, f0011, f0100, f0101, f0111, f1000, f1001, f1010, f1011, f1100, f1101, f1110, f1111]
+}
+read a00 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read a01 = [1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read a10 = [1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read a11 = [0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read back_first = [0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1]
+read back_second = [0, 1, 1, 1, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1]
+# adding up, but for a constant bit a00: a01 and a10 are the other bit, a11 is the same
+d1 = other(a01, a00)
+d2 = other(a10, a00)
+d3 = other(a11, a00)
+# if nothing is lost, it adds up; the constant is open
+prove force([back_first, back_second], 0, d1, 1)
+prove force([back_first, back_second], 0, d2, 1)
+prove force([back_first, back_second], 0, d3, 0)
+prove force([back_first, back_second], 0, a00, "free")
+# if only one maker comes back, it need not
+refute force(back_first, 0, d1, 1)
+refute force(back_second, 0, d2, 1)
