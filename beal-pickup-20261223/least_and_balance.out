@@ -1,0 +1,19 @@
+
+== Part 1: 1 to 3 turns
+ 1 turn(s): U16 leaves nothing; (8b: balanced and U15 left nothing)
+ 2 turn(s): U16 leaves nothing; (8b: balanced and U15 left nothing)
+ 3 turn(s): U16 leaves ['0011', '000111']; (8b: balanced and U15 left ['0011', '000111'])
+   all U16 readings balanced: True; all persistent: True
+
+== Part 2: exactly 4 turns, independent actors, every comparison pattern (GF(2)^8)
+ [33s]
+ not connected, 0 positive comparisons: U16 readings []
+ not connected, 1 positive comparisons: U16 readings ['000111']
+ not connected, 2 positive comparisons: U16 readings ['0011']
+ not connected, 3 positive comparisons: U16 readings ['0011']
+ connected, 3 positive comparisons: U16 readings ['00011', '00111', '000111']
+ connected, 4 positive comparisons: U16 readings ['0011', '00011', '00111', '000111']
+ connected, 5 positive comparisons: U16 readings ['0011', '000111']
+ connected, 6 positive comparisons: U16 readings ['00011', '00111']
+ connected 4-turn words, all U16 readings: ['0011', '00011', '00111', '000111']
+   balanced: False; persistent: True; the quarter turn among them: True

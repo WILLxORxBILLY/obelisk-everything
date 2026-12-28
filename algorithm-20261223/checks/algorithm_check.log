@@ -1,0 +1,17 @@
+ 1 PASS engines disagree on least collision for R=[0,1,1,0], q=[0,0,1,1]: Rust (0,3), Core (1,2)
+ 2 PASS verdicts always agree; witnesses differ in 255 of 2050 random collisions
+ 3 PASS test = no attained record value is Both (F16 cell 30 restated)
+ 4 PASS the three repair measures differ: frozen > re-encoded in 576, menu-probe count > frozen bits in 255, of 1500 random cases
+ 5 PASS commutation record over all of V has exactly 2^(dim V - dim rad B) fibres (the 'radical index')
+ 6 PASS a commutation target B(w,.) passes the test from probes S iff w is in span(S) + rad(B) (145 random forms, every w)
+ 7 PASS switch is forced false exactly when the 3-CNF is unsatisfiable (400 random formulas)
+ 8 PASS B acts on C gives AC=1,BD=0; C acts on B gives AC=0,BD=1 (table in main.md)
+ 9 PASS covers(initial comparisons, AC) gives collision (0,1); force is Both
+10 PASS force(other(AC,BD)) is Is; force(change(AC,BD)) is Isn't
+11 PASS minimum repair is one bit, by all three measures
+12 PASS exactly three ordered factorizations (a,x),(c,a),(x,c) of T_a T_x for every positive pair, n=2 and n=4
+13 PASS quarter turn T(a,b)=(b,1 xor a) has one 4-cycle through all four states
+14 PASS Boundary.oneBit: on a domain where q takes both values, r passes the test iff r = q xor c
+15 PASS boundary-29078: least extra label alphabet = max over attained r of distinct T values (F24's K)
+
+15 of 15 checks pass

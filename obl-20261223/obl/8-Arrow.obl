@@ -1,0 +1,22 @@
+# 8. What can be undone, and what cannot. Register: F13, F15, F18, F22. Words: turn, produce, reversible.
+model Arrow {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+o  = other(a, a)
+ab = other(a, b)
+case states = [o, a, b, ab]
+read to_a = compare(a, states)
+read to_b = compare(b, states)
+
+# A turn can be undone: each state after it has one state before it
+by_turn = compile(states, to_b, [turn(a)])
+prove reversible(states, by_turn, to_b, [turn(a)])
+# `produce` cannot: it sends different states to the same one
+by_produce = compile(states, to_b, [produce(a)])
+refute reversible(states, by_produce, to_b, [produce(a)])
+# What was lost: after produce(a), nothing at all is left of what b would have read
+case after = [produce(a, o), produce(a, a), produce(a, b), produce(a, ab)]
+read left_a = compare(a, after)
+read left_b = compare(b, after)
+refute covers([left_a, left_b], to_b)

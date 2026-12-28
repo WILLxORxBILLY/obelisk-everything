@@ -1,0 +1,90 @@
+# 10. A1, first part: when an interaction can happen. Register: F2, F3, F7, F18; D7's A1; NoIdleState.
+# .obl has two words for one line acting on another. `compose` joins two lines, or refuses. `turn` adds the actor
+# to the target, or leaves it. Nobody states a permission here. Do the two words agree on when something happens?
+# Five ports A to E, and all ten lines between them. Two lines are other when they share one port (an odd number).
+model When {
+  port [ab, ac, ad, ae, bc, bd, be, cd, ce, de]
+  compare = [
+    [0, 1, 1, 1, 1, 1, 1, 0, 0, 0],
+    [1, 0, 1, 1, 1, 0, 0, 1, 1, 0],
+    [1, 1, 0, 1, 0, 1, 0, 1, 0, 1],
+    [1, 1, 1, 0, 0, 0, 1, 0, 1, 1],
+    [1, 1, 0, 0, 0, 1, 1, 1, 1, 0],
+    [1, 0, 1, 0, 1, 0, 1, 1, 0, 1],
+    [1, 0, 0, 1, 1, 1, 0, 0, 1, 1],
+    [0, 1, 1, 0, 1, 1, 0, 0, 1, 1],
+    [0, 1, 0, 1, 1, 0, 1, 1, 0, 1],
+    [0, 0, 1, 1, 0, 1, 1, 1, 1, 0]
+  ]
+}
+port A = port(1, 0)
+port B = port(0, 1)
+port C = port(1, 1)
+port D = port(1, -1)
+port E = port(2, 1)
+line l_ab = line(A, B)
+line l_ba = line(B, A)
+line l_ac = line(A, C)
+line l_ca = line(C, A)
+line l_ad = line(A, D)
+line l_da = line(D, A)
+line l_ae = line(A, E)
+line l_ea = line(E, A)
+line l_bc = line(B, C)
+line l_cb = line(C, B)
+line l_bd = line(B, D)
+line l_db = line(D, B)
+line l_be = line(B, E)
+line l_eb = line(E, B)
+line l_cd = line(C, D)
+line l_dc = line(D, C)
+line l_ce = line(C, E)
+line l_ec = line(E, C)
+line l_de = line(D, E)
+line l_ed = line(E, D)
+case lines = [ab, ac, ad, ae, bc, bd, be, cd, ce, de]
+read none = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+# The line ab acts. Which of the ten are other to it?
+read is_other = compare(ab, lines)
+
+# `compose`: for each of the ten, turned so that a common port, if there is one, is in the middle.
+# Accepted for six. Refused for the three with no common port, and for ab itself, which would leave one end only
+refute compose(l_ab, l_ba)
+prove compose(l_ba, l_ac)
+prove compose(l_ba, l_ad)
+prove compose(l_ba, l_ae)
+prove compose(l_ab, l_bc)
+prove compose(l_ab, l_bd)
+prove compose(l_ab, l_be)
+refute compose(l_ab, l_cd)
+refute compose(l_ab, l_ce)
+refute compose(l_ab, l_de)
+
+# `turn`: which of the ten are moved
+case after = [turn(ab, ab), turn(ab, ac), turn(ab, ad), turn(ab, ae), turn(ab, bc), turn(ab, bd), turn(ab, be), turn(ab, cd), turn(ab, ce), turn(ab, de)]
+read d_ac = other(compare(ac, after), compare(ac, lines))
+read d_bc = other(compare(bc, after), compare(bc, lines))
+read d_cd = other(compare(cd, after), compare(cd, lines))
+read d_ce = other(compare(ce, after), compare(ce, lines))
+# A line that is not moved reads the same to every probe. A line that is moved reads differently to at least one
+read composed = [0, 1, 1, 1, 1, 1, 1, 0, 0, 0]
+prove force(none, 0, other(composed, is_other), 0)
+prove force(is_other, 0, d_ac, 0)
+prove force(is_other, 0, d_bc, 0)
+prove force(is_other, 0, d_cd, 0)
+prove force(is_other, 0, d_ce, 0)
+prove covers([d_ac, d_bc, d_cd, d_ce], is_other)
+
+# Where both act, both give the same line: the one with the two outer ports
+case composed_to = [ab, bc, bd, be, ac, ad, ae, cd, ce, de]
+prove force(none, 0, other(compare(ab, after), compare(ab, composed_to)), 0)
+prove force(none, 0, other(compare(ac, after), compare(ac, composed_to)), 0)
+prove force(none, 0, other(compare(ad, after), compare(ad, composed_to)), 0)
+prove force(none, 0, other(compare(ae, after), compare(ae, composed_to)), 0)
+prove force(none, 0, other(compare(bc, after), compare(bc, composed_to)), 0)
+prove force(none, 0, other(compare(bd, after), compare(bd, composed_to)), 0)
+prove force(none, 0, other(compare(be, after), compare(be, composed_to)), 0)
+prove force(none, 0, other(compare(cd, after), compare(cd, composed_to)), 0)
+prove force(none, 0, other(compare(ce, after), compare(ce, composed_to)), 0)
+prove force(none, 0, other(compare(de, after), compare(de, composed_to)), 0)

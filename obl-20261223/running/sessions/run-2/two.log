@@ -1,0 +1,62 @@
+1798217721  
+1798217721 know 
+1798217723 look 
+1798217730 note What I see (010->0, 101->1, 110->1) fits 'just copies the first bit' and also 'is 1 when the count of ones is even'. My question: does the rule treat its last two bits alike (swapping them never matters)? 101 and 110 already agree, so it hangs only on p001 equal to p010=0, i.e. on p001. Second question: if so, is it the first-bit copy or the even-count rule? p100 separates these.
+1798217730 force other(p001, p010)
+1798217730 ask p001
+1798217730 ask p100
+1798217731 wait 
+1798217731 look 
+1798217732 wait 
+1798217733 wait 
+1798217738 take 3
+1798217738 force other(p001, p010)
+1798217738 know 
+1798217738 shows p010
+1798217738 force p111
+1798217745 note Took 3 (p001=0): it fits, and it settles my swap question if the source is right; I trust the port, I did not see it myself. Answering p010, which was asked and which I saw; nothing to gain by withholding. p111 is free for me, saying so. p100 is free for the other holder too, but p000 and p011 also separate first-bit copy (0,0) from even-count (1,1), so I ask those.
+1798217745 tell p010
+1798217745 free p111
+1798217745 ask p000
+1798217745 ask p011
+1798217745 wait 
+1798217745 wait 
+1798217752 take 11
+1798217752 wait 
+1798217752 look 
+1798217752 know 
+1798217753 shows p101
+1798217753 shows p110
+1798217757 take 12
+1798217757 note p000=0 rules out even-count, p011=1 rules out first-bit copy. New suspicion, not known: majority, 1 when at least two ones. It would need p100=0 and p111=1, both free for me; p100 is free at the port as well (it was said before later exchange, and nothing I hold bears on it). Telling p101 and p110: asked, seen by me, and the other has answered everything it could.
+1798217757 tell p101
+1798217757 tell p110
+1798217757 force other(p100, p111)
+1798217757 wait 
+1798217757 wait 
+1798217763 know 
+1798217768 free other(p100, p111)
+1798217768 note The other asks whether p100 and p111 differ: majority says 1. I suspect it, my state does not force it, so I say free. That they ask it suggests they do not hold the relation either. Waiting in case something still comes.
+1798217768 wait 
+1798217768 wait 
+1798217773 wait 
+1798217839 free p100
+1798217840 free change(p100, p111)
+1798217840 free change(other(one, p100), p111)
+1798217840 note All three asked are free for me, said so. The last is exactly 'is it majority'. I ask the two combinations not yet asked, so that all four ways to fill p100,p111 have been covered.
+1798217840 ask change(p100, other(one, p111))
+1798217840 ask change(other(one, p100), other(one, p111))
+1798217840 wait 
+1798217840 wait 
+1798217842 wait 
+1798217906 free change(p100, other(one, p111))
+1798217906 free change(other(one, p100), other(one, p111))
+1798217906 wait 
+1798217906 wait 
+1798217916 wait 
+1798217976 wait 
+1798218040 note Every question about p100 and p111 is asked and answered free on both sides. Two empty waits. Nothing left to ask or tell that is not already at the port. One last wait, then I end with majority as a suspicion only.
+1798218040 wait 
+1798218100 look 
+1798218100 know 
+1798218100 force change(other(one, p100), p111)

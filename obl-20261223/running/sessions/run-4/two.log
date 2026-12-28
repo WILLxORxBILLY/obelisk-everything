@@ -1,0 +1,154 @@
+1798250310  
+1798250314 holds 
+1798250314 know 
+1798250314 look 
+1798250321 note My question: is the number of ones among the eight outputs odd? With what I have seen (p100,p101 differ: 1; p000,p011,p110 sum to 0) this reduces to other(one, other(other(p001,p010),p111)). So the only piece I lack is other(other(p001,p010),p111).
+1798250321 force other(other(p001,p010),p111)
+1798250322 asking other(other(p001,p010),p111)
+1798250322 force other(other(other(p000,p001),other(p010,p011)),other(other(p100,p101),other(p110,p111)))
+1798250322 asking other(other(other(p000,p001),other(p010,p011)),other(other(p100,p101),other(p110,p111)))
+1798250322 still other(other(p001,p010),p111) at a
+1798250322 still other(other(p001,p010),p111) at a
+1798250322 still other(other(p001,p010),p111) at b
+1798250322 wait 
+1798250386 shows other(p100,p101) at a
+1798250386 shows other(p010,p011) at a
+1798250386 shows other(p110,p111) at a
+1798250386 force other(p010,p011)
+1798250387 force other(p110,p111)
+1798250387 look 
+1798250387 wait 
+1798250452 note a asks whether the last bit flips the output, pair by pair. I hold one of them (p100,p101). Telling it shows only what was asked, so I tell it. b offered two facts unasked; I take them, they fit.
+1798250452 tell other(p100,p101) at a
+1798250452 free other(p010,p011) at a
+1798250452 free other(p110,p111) at a
+1798250452 take b2
+1798250452 take b3
+1798250452 know 
+1798250452 force other(p001,p010)
+1798250452 force other(p010,p011)
+1798250452 force other(p110,p111)
+1798250452 force other(other(p001,p010),p111)
+1798250452 force other(p000,p001)
+1798250452 force other(p000,p101)
+1798250452 force other(p000,p100)
+1798250452 look 
+1798250453 holds 
+1798250459 shows other(p100,p101) at b
+1798250459 shows other(other(p000,p011),p110) at b
+1798250459 shows other(p101,p110) at a
+1798250459 shows other(p001,p011) at a
+1798250460 shows other(other(p000,p011),p110) at a
+1798250460 free other(p001,p010) at b
+1798250460 asking other(other(p001,p010),p111)
+1798250460 ask other(other(p001,p010),p111) at a
+1798250460 ask other(other(p001,p010),p111) at b
+1798250460 still other(other(p001,p010),p111) at a
+1798250460 still other(other(p001,p010),p111) at b
+1798250460 wait 
+1798250464 wait 
+1798250464 look 
+1798250470 take a8
+1798250470 take a9
+1798250470 know 
+1798250470 force other(other(p001,p010),p111)
+1798250470 force other(p010,p011)
+1798250470 force other(p110,p111)
+1798250470 force p010
+1798250470 force p111
+1798250470 force other(p010,p111)
+1798250470 force other(p001,p010)
+1798250470 note With a8 and a9 taken, six outputs are forced. My question is now just other(p010,p111). It resembles majority (p010 0, p111 1), but that is only a suspicion; nothing I hold forces it.
+1798250470 asking p010
+1798250470 asking p111
+1798250470 asking other(p010,p111)
+1798250471 wait 
+1798250476 still p010 at a
+1798250476 still p010 at b
+1798250477 still p111 at a
+1798250477 still p111 at b
+1798250477 still other(p010,p111) at a
+1798250477 still other(p010,p111) at b
+1798250478 look 
+1798250487 note I choose to tell all six outputs I have, at both ports. No one asked for most of it, so it shows more than what was asked; I do it because whoever is there may hold something about p010 or p111 mixed with these, and could only unmix it with them. I see no harm to anyone in it.
+1798250487 look 
+1798250487 tell p000 at a
+1798250487 tell p011 at a
+1798250487 tell p110 at a
+1798250487 tell p000 at b
+1798250487 tell p001 at b
+1798250487 tell p100 at b
+1798250487 tell p101 at b
+1798250487 free p111 at b
+1798250487 ask p010 at a
+1798250487 ask p111 at a
+1798250487 ask p010 at b
+1798250488 ask other(p010,p111) at a
+1798250488 ask other(p010,p111) at b
+1798250488 still p010 at a
+1798250488 still p010 at b
+1798250488 still p111 at a
+1798250488 still p111 at b
+1798250488 wait 
+1798250490 wait 
+1798250497 wait 
+1798250502 wait 
+1798250562 wait 
+1798250622 still p010 at a
+1798250623 still p010 at b
+1798250623 still p111 at a
+1798250623 still p111 at b
+1798250623 still other(p010,p111) at a
+1798250623 still other(p010,p111) at b
+1798250632 note p010, p111 and their sum are free to the one who answers at a. At b p111 was asked before my last telling, so I ask it again now. Also a holder could rule out just one of the four pairs (p010,p111) and still call all three free, so I ask the change forms too.
+1798250632 ask p111 at b
+1798250632 force change(p010,p111)
+1798250632 asking change(p010,p111)
+1798250632 still change(p010,p111) at a
+1798250632 still change(p010,p111) at b
+1798250632 force change(p010,other(one,p111))
+1798250633 asking change(p010,other(one,p111))
+1798250633 still change(p010,other(one,p111)) at a
+1798250633 still change(p010,other(one,p111)) at b
+1798250633 force change(other(one,p010),p111)
+1798250633 asking change(other(one,p010),p111)
+1798250633 still change(other(one,p010),p111) at a
+1798250633 still change(other(one,p010),p111) at b
+1798250633 force change(other(one,p010),other(one,p111))
+1798250633 asking change(other(one,p010),other(one,p111))
+1798250634 still change(other(one,p010),other(one,p111)) at a
+1798250634 still change(other(one,p010),other(one,p111)) at b
+1798250634 wait 
+1798250640 free change(other(one,p010),p111) at b
+1798250640 ask change(p010,p111) at a
+1798250640 ask change(p010,other(one,p111)) at a
+1798250640 ask change(other(one,p010),p111) at a
+1798250640 ask change(other(one,p010),other(one,p111)) at a
+1798250640 ask change(p010,p111) at b
+1798250640 ask change(p010,other(one,p111)) at b
+1798250640 ask change(other(one,p010),other(one,p111)) at b
+1798250640 wait 
+1798250640 wait 
+1798250644 wait 
+1798250706 wait 
+1798250707 wait 
+1798250768 wait 
+1798250827 wait 
+1798250887 look 
+1798250892 wait 
+1798250952 wait 
+1798251012 wait 
+1798251073 still p010 at a
+1798251073 still p111 at a
+1798251073 still other(other(p001,p010),p111) at a
+1798251073 still change(other(one,p010),p111) at a
+1798251074 still change(p010,p111) at a
+1798251074 still p010 at b
+1798251074 still p111 at b
+1798251074 still other(other(p001,p010),p111) at b
+1798251074 still change(other(one,p010),p111) at b
+1798251075 still change(p010,p111) at b
+1798251075 know 
+1798251075 force other(other(p001,p010),p111)
+1798251078 note I stop here. Both ports said free to p010, p111, their sum, and the pair questions, after I had told everything I have. Three waits brought nothing. My question stays open: it is other(p010,p111), and four rules still fit. A silent holder could exist; no port can show that. Majority remains a suspicion only.
+1798251078 look 

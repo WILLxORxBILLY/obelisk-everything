@@ -1,0 +1,19 @@
+# Checks the overnight quarter turn (Dec 21): T(a, b) = (b, 1 + a) returns after four steps, not two.
+# And on the word 0011 0011..., one current bit does not fix the next bit; the last two bits do.
+model Pairs {
+  case [p00, p01, p10, p11]
+}
+read a0 = [0, 0, 1, 1]
+read b0 = [0, 1, 0, 1]
+read one = [1, 1, 1, 1]
+read a1 = b0
+read b1 = other(one, a0)
+read a2 = b1
+read b2 = other(one, a1)
+read a3 = b2
+read b3 = other(one, a2)
+read a4 = b3
+read b4 = other(one, a3)
+prove force(one, 1, other(a4, a0), 0)
+prove force(one, 1, other(b4, b0), 0)
+refute force(one, 1, other(a2, a0), 0)

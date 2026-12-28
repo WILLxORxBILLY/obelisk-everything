@@ -1,0 +1,46 @@
+1798216906  
+1798216906 know 
+1798216910 look 
+1798216915 note My question: does the first bit matter at all, i.e. is p1yz = p0yz for every yz? And with it: when first bit is 0, is the rule y-and-z (p010=0) or just y (p010=1)? Deciding needs p010 and the upper half.
+1798216915 ask p010
+1798216915 ask other(p000, p100)
+1798216915 ask other(p001, p101)
+1798216915 ask other(p010, p110)
+1798216915 ask other(p011, p111)
+1798216915 note I tell my three seen outputs: they cost me nothing, and another holder can only answer my difference questions if it knows the lower half.
+1798216915 tell p000
+1798216916 tell p001
+1798216916 tell p011
+1798216916 look 
+1798216916 wait 
+1798216926 note 6, 7, 8 (p010=0, p101=1, p110=1) come from someone I cannot check, but they fit what I saw and 17 agrees with 6 and 8. Taking them, on trust in the port, not as seen by me.
+1798216926 take 6
+1798216926 take 7
+1798216926 take 8
+1798216926 know 
+1798216926 force other(p000, p100)
+1798216926 force other(p001, p101)
+1798216926 force other(p010, p110)
+1798216926 force other(p011, p111)
+1798216926 wait 
+1798216932 note Settled given the port: the first bit does matter (it flips the output at yz=01 and yz=10). Left free: p100 and p111, four rules. The other holder is free on both too. If p100=0 and p111=1 it is majority of three - a suspicion only, not forced.
+1798216932 free other(p100, p111)
+1798216932 free change(p100, p111)
+1798216932 free p100
+1798216932 free p111
+1798216932 tell other(p001, p101)
+1798216932 ask p100
+1798216932 wait 
+1798216932 look 
+1798216933 wait 
+1798216993 wait 
+1798217000 note Both holders now have the same six outputs and the same two free. No combination of what is held can settle p100 or p111; only a new seeing can. Waiting in case a third holder or new thing comes.
+1798217000 wait 
+1798217060 wait 
+1798217121 wait 
+1798217181 wait 
+1798217241 wait 
+1798217301 look 
+1798217305 note Stopping: five more waits quiet, no question at the port left unanswered by me, p100 and p111 stay free.
+1798217305 look 
+1798217305 know 

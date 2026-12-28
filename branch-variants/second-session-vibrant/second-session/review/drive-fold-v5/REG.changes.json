@@ -1,0 +1,1511 @@
+{
+ "package": "REG",
+ "entries": [
+  {
+   "entry": "D1",
+   "title": "One kind of expression: the query",
+   "statements": [
+    {
+     "statement": "There is one kind of expression, a query: something that can cause a computation relative to an argument. It tests an argument and yields exactly one bit. [REG-D1, DN-REG-06]",
+     "kind": "definition",
+     "in_thread": "yes",
+     "thread_place": "3.12 (B4), the small language; that the outcome is one bit is not said there"
+    },
+    {
+     "statement": "What the entry settles: one syntactic category, so everything else must be built from queries; outcomes are exact and two-valued; as written a query answers every argument. [DN-REG-07]",
+     "kind": "law",
+     "in_thread": "partly",
+     "thread_place": "3.12 (B4): the single kind is there; exact outcomes and totality are not"
+    },
+    {
+     "statement": "A query lines up with the oracle of the standard quantum query model: a classical yes-or-no function lifts exactly to a unitary. [DN-REG-08]",
+     "kind": "law",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "O1.1: is the meaning of a query its outcome only, or its outcome with the computation that produced it? [DN-REG-09]",
+     "kind": "open item",
+     "in_thread": "no",
+     "thread_place": "the answer that F13 gives (both, kept apart) is not in the thread"
+    },
+    {
+     "statement": "O1.2: what the argument space can be; the quantum lifting needs finitely many arguments. [DN-REG-09]",
+     "kind": "open item",
+     "in_thread": "partly",
+     "thread_place": "3.7 (B1, the closure): finitely many cases as a condition, from F17"
+    },
+    {
+     "statement": "O1.3: if queries are the only expression, what are arguments? [DN-REG-09]",
+     "kind": "open item",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "O1.4: how totality is guaranteed. [DN-REG-10]",
+     "kind": "open item",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "O1.5: results of more than one bit. [DN-REG-10]",
+     "kind": "open item",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "O1.6: whether causing a computation allows effects, or queries are pure. [DN-REG-10]",
+     "kind": "open item",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "Determinism notes: a total function on finite inputs is deterministic by construction; the risks are downstream (unbounded arguments, order of evaluation, encoding of arguments, what counts as the trace). [DN-REG-11]",
+     "kind": "requirement that the entry sets (determinism)",
+     "in_thread": "partly",
+     "thread_place": "3.12 (B4, Deterministic) and 3.13 (B4, the runtime): determinism of the finite computation on supplied inputs, from other records"
+    }
+   ]
+  },
+  {
+   "entry": "D2",
+   "title": "One recursive constructor: otherness",
+   "statements": [
+    {
+     "statement": "There is one recursive constructor: other(p, q) is the sum of the two outcomes modulo two; it asks whether p and q disagree on the argument. [REG-D2, DN-REG-12]",
+     "kind": "definition",
+     "in_thread": "yes",
+     "thread_place": "3.12 (B4); 3.3 (A2b, the limit of row 2); section 1 (three kinds of step)"
+    },
+    {
+     "statement": "Laws: commutative, associative, self-cancelling, with the constant-0 query as identity; queries under other form a vector space over the field of two elements. [DN-REG-13]",
+     "kind": "law",
+     "in_thread": "partly",
+     "thread_place": "section 1 (a binary part that adds) and 3.7 (B1: a thing fused with itself cancels); the laws are not listed"
+    },
+    {
+     "statement": "What the entry settles: a query is a constructed term, a finite tree; if the leaves are total, every query is total. [DN-REG-14]",
+     "kind": "law",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "The quantum reading is called exact: other is the sequential composition of two oracles, with no extra register. [R1-register-010]",
+     "kind": "law",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "O2.1: what the atomic queries are. [DN-REG-15]",
+     "kind": "open item",
+     "in_thread": "partly",
+     "thread_place": "3.12 (B4, two forms): the word input is named"
+    },
+    {
+     "statement": "O2.2: closing the leaves under the sum gives only their linear span; AND or any other nonlinear query is unreachable unless it is a leaf or a later constructor supplies it. [DN-REG-16]",
+     "kind": "open item",
+     "in_thread": "yes",
+     "thread_place": "row 6 of section 1 and 3.3 (A2b, row 6): comparison alone makes only sums"
+    },
+    {
+     "statement": "O2.3: are two terms with the same outcomes the same query, with the same trace? [DN-REG-16]",
+     "kind": "open item",
+     "in_thread": "partly",
+     "thread_place": "section 1 (A1, after the table of six places): cost is counted by the written term, not by the meaning"
+    },
+    {
+     "statement": "Determinism notes: the outcome cannot depend on the order of evaluation; the trace still can, unless traces are defined on a canonical form or the term fixes the order. [DN-REG-17]",
+     "kind": "requirement that the entry sets (determinism)",
+     "in_thread": "no",
+     "thread_place": ""
+    }
+   ]
+  },
+  {
+   "entry": "D3",
+   "title": "The complete grammar",
+   "statements": [
+    {
+     "statement": "The whole recursive grammar: a query is input, or other of two queries. One leaf, one constructor; every program is a finite binary tree. [A-obl-003-003]",
+     "kind": "definition",
+     "in_thread": "partly",
+     "thread_place": "3.3 (A2b): the register lays the rule down as recursion; 3.12 (B4)"
+    },
+    {
+     "statement": "It settles O2.1 (one atomic query, input) and O1.4 (every term is a finite tree, so evaluation always terminates); the syntax is closed: no names, literals, constants or binders. [DN-REG-18]",
+     "kind": "statement that the entry discharges or settles a row or an item of another",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "Amendment (it resolves O3.1, and O2.2 and O3.3): the input leaves are probes drawn from a supplied comparison relation; the same probe can be reused; a program is a finite tree of sums over supplied probes; anything nonlinear enters through what is supplied, not through the grammar. [REG-D3, A-obl-003-004, DN-REG-19]",
+     "kind": "amendment",
+     "in_thread": "partly",
+     "thread_place": "3.3 (A2b): the start is one supplied comparison; that nonlinearity enters only through what is supplied is not said"
+    },
+    {
+     "statement": "O3.4: the exact form of the supplied relation, and how a probe is named in a term; its encoding must be canonical. [DN-REG-20]",
+     "kind": "open item",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "Under the literal reading (the input is the argument bit itself) a term with n input leaves evaluates to n modulo two times the argument: infinitely many terms and exactly two query meanings; the constant 1 and negation are unreachable; the shapes of terms are counted by the Catalan numbers. [DN-REG-21]",
+     "kind": "consequence stated or argued by the entry, not marked verified",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "O3.1: what input denotes. [DN-REG-22]",
+     "kind": "open item",
+     "in_thread": "partly",
+     "thread_place": "3.3 (A2b): the start as one supplied comparison"
+    },
+    {
+     "statement": "O3.2: where meaning lives, if outcomes carry at most one bit about the program. [DN-REG-22]",
+     "kind": "open item",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "O3.3: the source of nonlinearity and of constants. [DN-REG-22]",
+     "kind": "open item",
+     "in_thread": "yes",
+     "thread_place": "3.3 (A2b, row 6) and 3.10 (B2, the constant has a price)"
+    },
+    {
+     "statement": "Determinism notes: every reading is deterministic; the order of the trace is fixed by the tree, read left to right, which resolves O2.3 for traces if terms are not quotiented. [DN-REG-23]",
+     "kind": "requirement that the entry sets (determinism)",
+     "in_thread": "no",
+     "thread_place": ""
+    }
+   ]
+  },
+  {
+   "entry": "D4",
+   "title": "One preservation rule",
+   "statements": [
+    {
+     "statement": "The rule: equal records give equal answers. R is what survives; q is what must remain determinable. Equivalent forms: q is constant on every class of R; q factors through R. Written R ⊢ q. [REG-D4a, REG-D4b, A-obl-003-005]",
+     "kind": "law",
+     "in_thread": "yes",
+     "thread_place": "section 1 (the recovery test), 3.7 (B1, the theorem)"
+    },
+    {
+     "statement": "Amendment: none of the seven constructions of the table needs a separate primitive instruction; they are derived uses of the rule, not primitives; where successors and traces come from is expected to be supplied data, still to be stated. [R1-register-001]",
+     "kind": "amendment",
+     "in_thread": "no",
+     "thread_place": "the list of seven uses and the sentence are not in the thread; 3.9 cites one row of the table, for state"
+    },
+    {
+     "statement": "Status: a judgment, not an expression; the language has two layers, the queries and the check over them. [REG-D4k, R2-code-026]",
+     "kind": "law",
+     "in_thread": "partly",
+     "thread_place": "3.12 (B4): one outside judgment, recover"
+    },
+    {
+     "statement": "Verified, by the entry (brute force on 8 cases with random records, in a session cell; over 2000 random records): the check passes through other, the queries that a record fixes form a subspace, and so checking the probes suffices to check every program. [DN-REG-24, R1-register-057]",
+     "kind": "consequence marked verified by the entry (its own claim; nobody reran it)",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "Verified, by the entry (exhaustively, on 21 trials only; the entry adds that it is also a short standard argument): for a set of queries the coarsest sufficient record is the partition by their joint outcomes, and every sufficient record refines it. [R1-register-022]",
+     "kind": "consequence marked verified by the entry (its own claim; nobody reran it)",
+     "in_thread": "partly",
+     "thread_place": "3.9 (B2, the least record is the table of futures): every exact record maps onto its rows, from another source"
+    },
+    {
+     "statement": "The table: force, recovery, memory, reuse, state, minimality and the counterexample, each reduced to the rule, each with a known counterpart. [DN-REG-25, DN-REG-26]",
+     "kind": "definition",
+     "in_thread": "partly",
+     "thread_place": "3.7 has force, 3.9 has state and memory, as steps of their own; the table of seven is not in the thread"
+    },
+    {
+     "statement": "O4.1: what kind of thing a record is: a function into records, an equivalence relation, or itself built from queries. [DN-REG-27]",
+     "kind": "open item",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "O4.2: deciding the rule: one pass over finitely many cases; over unbounded cases not in general. [R1-register-035]",
+     "kind": "open item",
+     "in_thread": "partly",
+     "thread_place": "3.7 (B1, the closure): finitely many cases; an endless record"
+    },
+    {
+     "statement": "O4.3: state, memory and reuse speak of traces, futures and successors, and no construct yet supplies steps or traces. [R1-register-002]",
+     "kind": "open item",
+     "in_thread": "partly",
+     "thread_place": "3.9 (B2): the step where a trace becomes a query"
+    },
+    {
+     "statement": "O4.4: whether a quantum analogue of the rule is intended. [DN-REG-28]",
+     "kind": "open item",
+     "in_thread": "partly",
+     "thread_place": "3.7 (B1, the theorem): it says nothing about quantum recovery, from another record"
+    },
+    {
+     "statement": "O4.5: which counterexample the checker returns must be fixed. [DN-REG-28]",
+     "kind": "open item",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "Determinism notes: the judgment is a pure property of finite data; the choice of counterexample and of the representative of the least record must be fixed. [DN-REG-29]",
+     "kind": "requirement that the entry sets (determinism)",
+     "in_thread": "no",
+     "thread_place": ""
+    }
+   ]
+  },
+  {
+   "entry": "D5",
+   "title": "One additional operation for nonlinear computation",
+   "statements": [
+    {
+     "statement": "change(p, q) is the product of the two outcomes: both yes. It earns its place when general Boolean computation is required while the existing cost model is kept. [REG-D5]",
+     "kind": "definition",
+     "in_thread": "yes",
+     "thread_place": "3.12 (B4); section 1 (row 6, three kinds of step)"
+    },
+    {
+     "statement": "Amendment: recursive XOR alone cannot construct AND from independent input bits and constants: XOR and constants express 8 of the 16 functions of two inputs; with one shared product, all 16. The nonlinear capability is necessary; its particular spelling is optional. [DN-REG-30, T-reg-11]",
+     "kind": "amendment",
+     "in_thread": "partly",
+     "thread_place": "3.3 (A2b, rows 5 and 6): free steps cannot make the product, and the sentence on the spelling; the counts 8 and 16 are not there"
+    },
+    {
+     "statement": "Verified, by the entry (a session cell): the 8 are the affine functions; each of the other 8 is one AND inside free affine wrapping; so with XOR free and a product at 1, AND, OR, NAND, NOR and implication all cost exactly 1, and any of them could stand in for change. [DN-REG-31]",
+     "kind": "consequence marked verified by the entry (its own claim; nobody reran it)",
+     "in_thread": "no",
+     "thread_place": "3.3 has, as a check of the thread, the four spellings that give zero on neither"
+    },
+    {
+     "statement": "The entry reads the amendment as resolving O5.1: constants are available as inputs, so general Boolean computation holds. (F4 later calls this an added assumption.) [DN-REG-32]",
+     "kind": "statement that the entry discharges or settles a row or an item of another",
+     "in_thread": "yes",
+     "thread_place": "3.10 (B2, first bullet): constants are called free; see F4 for the correction"
+    },
+    {
+     "statement": "It reinforces O5.2: the wording one shared product implies that a product can be reused, so cost is counted for each distinct product; still to confirm. [DN-REG-32]",
+     "kind": "statement that the entry discharges or settles a row or an item of another",
+     "in_thread": "yes",
+     "thread_place": "3.10 (B2): reuse is free"
+    },
+    {
+     "statement": "Reading: change is AND; with other it gives a Boolean ring in which every program has an algebraic normal form. [DN-REG-33]",
+     "kind": "law",
+     "in_thread": "partly",
+     "thread_place": "AND: section 1; the normal form is not in the thread"
+    },
+    {
+     "statement": "Laws: commutative, associative, idempotent; it distributes over other; change with the zero query is zero. [T-reg-12]",
+     "kind": "law",
+     "in_thread": "partly",
+     "thread_place": "section 1 (A1): idempotent"
+    },
+    {
+     "statement": "Verified, by the entry (brute force, 8 cases, random probes, a session cell; 300 of 300 trials): the closure of the probes under other and change is exactly the functions of the probes that say no where all probes say no; no constant 1, no negation. [DN-REG-34, R1-register-051]",
+     "kind": "consequence marked verified by the entry (its own claim; nobody reran it)",
+     "in_thread": "partly",
+     "thread_place": "3.10 (B2, the constant has a price): without a free constant the cost is the cost after one all-zero case is added, from another source"
+    },
+    {
+     "statement": "Verified, by the entry: with a constant-1 probe among the probes, the closure is every function that factors through the probes. [DN-REG-35]",
+     "kind": "consequence marked verified by the entry (its own claim; nobody reran it)",
+     "in_thread": "yes",
+     "thread_place": "3.10 (B2: sums, constants and AND express every finite yes-or-no function) and 3.7 (B1, the closure), from other sources"
+    },
+    {
+     "statement": "Verified, by the entry (2000 of 2000 trials): the check passes through change; with D4, the checker still needs to check only the probes. [DN-REG-35]",
+     "kind": "consequence marked verified by the entry (its own claim; nobody reran it)",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "Cost model, marked as not yet written down and as a proposed reading: other free, change at 1, which is the multiplicative complexity; it matches the count of the costly gates in the quantum picture. [DN-REG-36]",
+     "kind": "law",
+     "in_thread": "yes",
+     "thread_place": "section 1 and 3.10 (B2: at width one the cost is the standard count of AND gates); the quantum picture is not there"
+    },
+    {
+     "statement": "O5.1: the constant 1: supplied as a probe, or added to the grammar. [DN-REG-37]",
+     "kind": "open item",
+     "in_thread": "partly",
+     "thread_place": "3.10 (B2): constants are free by convention; a missing constant has a price"
+    },
+    {
+     "statement": "O5.2: confirm that cost is the number of change nodes; in a tree a repeated subterm is paid twice. [DN-REG-37]",
+     "kind": "open item",
+     "in_thread": "yes",
+     "thread_place": "3.10 (B2)"
+    },
+    {
+     "statement": "O5.3: the normal form is canonical for meaning, but cost is a property of the term. [DN-REG-37, T-reg-13]",
+     "kind": "open item",
+     "in_thread": "yes",
+     "thread_place": "section 1 (A1)"
+    }
+   ]
+  },
+  {
+   "entry": "D6",
+   "title": "What gets removed",
+   "statements": [
+    {
+     "statement": "Nineteen previously proposed primitives are not primitives. Seven are called derived, each with its derivation owed: charge, the four distinctions, fusion, neutrality, pairing, turn, crossing (the last under factor preservation). [REG-D6c, DN-REG-38, DN-REG-39]",
+     "kind": "law",
+     "in_thread": "partly",
+     "thread_place": "section 4 (C1, the status table of 18 December, another answer): XOR, the four profiles, fusion and the pairing derived; the turn and the crossing derived under conditions"
+    },
+    {
+     "statement": "Graph is a representation of comparison; word, formula and derivation are the term, the query, and the term with the judgment; trace is a sequence of enacted interactions, a new notion; state, memory and force go back to the table of D4. [DN-REG-39, DN-REG-40, DN-REG-41]",
+     "kind": "law",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "Quantum operations are a specialized realization, owed; geometry is a specialized mathematical construction, at library level; complexity classes are properties of problems, at meta level and not in the language; certificates are verification machinery. [DN-REG-42]",
+     "kind": "law",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "Amendment: execution still requires an actual law specifying what can happen; autonomous execution also requires a selection mechanism; neither is a consequence of static comparison alone. So trace and interaction cannot be derived from the core. [REG-D6a, DN-REG-43]",
+     "kind": "amendment",
+     "in_thread": "yes",
+     "thread_place": "3.11 (B3, that anything happens; the dated list)"
+    },
+    {
+     "statement": "Reading: the core stays: probes (a supplied comparison), other, change and the preservation judgment. [REG-D6b]",
+     "kind": "law",
+     "in_thread": "partly",
+     "thread_place": "3.12 (B4, the small language)"
+    },
+    {
+     "statement": "O6.1: what an interaction is; it is the only place where time enters. [DN-REG-44]",
+     "kind": "open item",
+     "in_thread": "partly",
+     "thread_place": "3.11 (B3)"
+    },
+    {
+     "statement": "O6.2: quantum operations must be derived; measurement and superposition are not yet derivable from anything stated. [R1-register-009]",
+     "kind": "open item",
+     "in_thread": "partly",
+     "thread_place": "3.15 (B4, the quantum rule), from other sources"
+    },
+    {
+     "statement": "O6.3: seven derivations owed: each needs its prior definition and its derivation from the core. [R1-register-007]",
+     "kind": "open item",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "Determinism notes: the risk moves into chosen namings and representations, which must be fixed canonically. [DN-REG-45]",
+     "kind": "requirement that the entry sets (determinism)",
+     "in_thread": "no",
+     "thread_place": ""
+    }
+   ]
+  },
+  {
+   "entry": "D7",
+   "title": "The resulting language",
+   "statements": [
+    {
+     "statement": "The language: a query is input, other of two queries, or change of two queries (the paid extension); and one external judgment, recover(record, query). [X-code-obl-010, REG-D7b]",
+     "kind": "definition",
+     "in_thread": "yes",
+     "thread_place": "3.12 (B4, the small language)"
+    },
+    {
+     "statement": "Everything else must justify its existence through construction, a specific operational requirement, or an additional model assumption. [REG-D7a, R1-register-017]",
+     "kind": "law",
+     "in_thread": "partly",
+     "thread_place": "3.12 (B4): everything else must earn its place; the three ways are not named"
+    },
+    {
+     "statement": "Reading: change is the only priced construct, which confirms the count of change nodes as the cost (sharing still to settle); recover is the judgment of D4, external, and cannot appear inside a query. [DN-REG-46, R1-register-050]",
+     "kind": "law",
+     "in_thread": "yes",
+     "thread_place": "3.12 (B4) and 3.10 (B2)"
+    },
+    {
+     "statement": "Pending admission A1, the law of execution (a model assumption): which interactions can happen, that is the successor structure on which trace, state and memory are defined. [REG-D7c]",
+     "kind": "assumption that the entry says must be stated",
+     "in_thread": "yes",
+     "thread_place": "section 1 (the finite model), 3.11, section 7"
+    },
+    {
+     "statement": "Pending admission A2, the selection mechanism (an operational requirement for autonomous agents): which permitted interaction is enacted. [REG-D7d]",
+     "kind": "assumption that the entry says must be stated",
+     "in_thread": "yes",
+     "thread_place": "section 1, 3.11, section 7 (gap 9); one row of the dated list of 3.11 calls the two open claims of the register, which they are not (a correction is returned)"
+    },
+    {
+     "statement": "O7.1: what recover returns: a bit, or a bit with a certificate. [DN-REG-47]",
+     "kind": "open item",
+     "in_thread": "partly",
+     "thread_place": "3.14 (B4, the dated list, 12 December): return a conflicting pair or a decoder, from another text"
+    },
+    {
+     "statement": "O7.2: the form of a record: a tuple of queries, or a partition given from outside. [DN-REG-47]",
+     "kind": "open item",
+     "in_thread": "no",
+     "thread_place": "not in a part file; the session's revised addition for section 1 (F12-addition.md) speaks of it"
+    },
+    {
+     "statement": "O7.3: recover is decided by one pass when the cases are finite; the specification must require that or say what happens otherwise. [DN-REG-47]",
+     "kind": "open item",
+     "in_thread": "partly",
+     "thread_place": "3.7 (B1): finitely many cases"
+    },
+    {
+     "statement": "What A1 and A2 must be when they are admitted: the law a function of the record or trace and the interaction, with no unspecified choice; selection a total function of the agent's record with a fixed tie-break; chance only as an explicit seed in the record. The determinism guarantee is at stake there, not in the static core. [DN-REG-48, L07-obl-language-008]",
+     "kind": "requirement that the entry sets (determinism)",
+     "in_thread": "no",
+     "thread_place": "3.14 (B4, a plain fact) names a fixed tie-break of one study program; the register's requirement is not in the thread"
+    }
+   ]
+  },
+  {
+   "entry": "F1",
+   "title": "Existence",
+   "statements": [
+    {
+     "statement": "U is the collection of available items; an item has no required internal representation and may be specified entirely by its relationships. [DN-REG-49]",
+     "kind": "definition",
+     "in_thread": "partly",
+     "thread_place": "3.3 (A2b, row 1) starts from things and one comparison; 3.2 has a purely relational geometry from the plan of December; the entry is not cited"
+    }
+   ]
+  },
+  {
+   "entry": "F2",
+   "title": "Otherness",
+   "statements": [
+    {
+     "statement": "A yes-or-no comparison D of two items, with three conditions: self-silence, symmetry, witnessed positivity. These are the assumptions of the comparison model; anything below must account for further assumptions. [DN-REG-50, REG-F2]",
+     "kind": "assumption that the entry says must be stated",
+     "in_thread": "yes",
+     "thread_place": "3.3 (A2b, row 1); section 1 (row 1)"
+    }
+   ]
+  },
+  {
+   "entry": "F3",
+   "title": "The query",
+   "statements": [
+    {
+     "statement": "A query is the comparison read from one anchor: q_a(x) = D(a, x); x is the probe, q_a(x) the outcome, and the outcomes over all probes the profile. [mp-register-006]",
+     "kind": "definition",
+     "in_thread": "no",
+     "thread_place": "the thread uses probe and profile and does not give this definition"
+    },
+    {
+     "statement": "It resolves O3.4: a leaf input is named by its anchor. [mp-register-006]",
+     "kind": "statement that the entry discharges or settles a row or an item of another",
+     "in_thread": "no",
+     "thread_place": ""
+    }
+   ]
+  },
+  {
+   "entry": "F4",
+   "title": "Recursion",
+   "statements": [
+    {
+     "statement": "[p, q](x) is the sum of p(x) and q(x) modulo two, with no maximum depth; the bracket is native notation for other. [DN-REG-51]",
+     "kind": "definition",
+     "in_thread": "yes",
+     "thread_place": "3.3 (A2b): the register lays the rule down as recursion"
+    },
+    {
+     "statement": "Verified, by the entry (a session cell: 3000 random tables of at most 7 items, and the complete graphs on 2 to 7 items): the table is an alternating form; the distinct queries are its row space; their number is exactly two to the rank; the rank is always even and at least 2. [DN-REG-52]",
+     "kind": "consequence marked verified by the entry (its own claim; nobody reran it)",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "Verified, in the same cell: self-silence lifts: the sum of the queries of a set of anchors says yes an even number of times on that set. [DN-REG-53]",
+     "kind": "consequence marked verified by the entry (its own claim; nobody reran it)",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "The constant 1 depends on the table: reachable on a complete graph with an even number of items, not with an odd number. So that constants are available as inputs is an additional assumption under F1 to F4, to be stated. [DN-REG-54]",
+     "kind": "assumption that the entry says must be stated",
+     "in_thread": "wrong in the thread",
+     "thread_place": "3.10 (B2, first bullet): constants are called free, with two register records that do not say so and without the condition (a correction is returned). The price of a missing constant is in 3.10 from another source; that the register found the constant unreachable in general is not in the thread"
+    },
+    {
+     "statement": "Depth is unbounded in the syntax and adds no expressive power beyond the row space. [DN-REG-55]",
+     "kind": "consequence marked verified by the entry (its own claim; nobody reran it)",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "OF.1: availability of the constant. [DN-REG-56]",
+     "kind": "open item",
+     "in_thread": "partly",
+     "thread_place": "3.10 (B2): constants are free by convention"
+    },
+    {
+     "statement": "OF.2: finitely many items: recover is decidable by one pass only then. [DN-REG-56]",
+     "kind": "open item",
+     "in_thread": "partly",
+     "thread_place": "3.7 (B1): finitely many cases"
+    },
+    {
+     "statement": "OF.3, proposed: a quantum model of the comparison: the commutation relation of signed operators satisfies the three conditions, and the table as a graph defines a state. [DN-REG-56]",
+     "kind": "open item",
+     "in_thread": "no",
+     "thread_place": ""
+    }
+   ]
+  },
+  {
+   "entry": "F5",
+   "title": "The four distinctions",
+   "statements": [
+    {
+     "statement": "For a positive pair a, b, with A and B the queries anchored at a and b, read on the probes a and b: A is (0,1), named is; B is (1,0), isn't; [A,B] is (1,1), both; [A,A] is (0,0), neither. Two items yield four distinguishable queries; the names require identifying the frame; the profiles follow from the construction. [mp-register-008, DN-REG-57, DN-REG-58, REG-F5]",
+     "kind": "definition",
+     "in_thread": "yes",
+     "thread_place": "3.3 (A2b, end of row 2); 3.4 (A2c)"
+    },
+    {
+     "statement": "Verified, by the entry (a session cell, 1809 random tables with a positive pair, at most 7 items): the four profiles always occur. [DN-REG-59]",
+     "kind": "consequence marked verified by the entry (its own claim; nobody reran it)",
+     "in_thread": "partly",
+     "thread_place": "3.3 (A2b, row 2): exactly four profiles occur, under the condition of another study"
+    },
+    {
+     "statement": "It discharges the D6 row on the four distinctions (O6.3). [DN-REG-59]",
+     "kind": "statement that the entry discharges or settles a row or an item of another",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "Local constant: on its frame the query both is the constant 1, which resolves OF.1 locally; over all items it was constant in 453 of 1809 trials, so a global constant remains an assumption. [DN-REG-60]",
+     "kind": "assumption that the entry says must be stated",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "Frame orientation: swapping the two items swaps is and isn't; both and neither do not move; naming needs an ordered frame, with a canonical choice wherever names are output. [R1-register-062]",
+     "kind": "requirement that the entry sets (determinism)",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "The names match a known four-valued logic; marked as background knowledge, not checked against sources. [DN-REG-61]",
+     "kind": "note marked by the entry as background, not checked against sources",
+     "in_thread": "no",
+     "thread_place": ""
+    }
+   ]
+  },
+  {
+   "entry": "F6",
+   "title": "Neutrality",
+   "statements": [
+    {
+     "statement": "The silent query, [p, p], is the identity of the bracket and is always constructible, unlike the constant 1; neither is an instance. [DN-REG-62]",
+     "kind": "definition",
+     "in_thread": "partly",
+     "thread_place": "3.7 (B1): a thing fused with itself cancels; the contrast with the constant 1 is not in the thread"
+    },
+    {
+     "statement": "It discharges the D6 row on neutrality. [DN-REG-62]",
+     "kind": "statement that the entry discharges or settles a row or an item of another",
+     "in_thread": "no",
+     "thread_place": ""
+    }
+   ]
+  },
+  {
+   "entry": "F7",
+   "title": "Fusion",
+   "statements": [
+    {
+     "statement": "Fusion is pointwise disagreement, with four laws; the generated profiles form a binary vector space with two to the rank members, at finite rank. [DN-REG-63, DN-REG-64]",
+     "kind": "definition",
+     "in_thread": "partly",
+     "thread_place": "section 1 (the algebra: a binary part that adds; bridge 4: fusion is XOR)"
+    },
+    {
+     "statement": "Status: fusion is a name for other, not a new operation; it discharges the D6 row on fusion; the space is exactly the set of meanings of the queries of F4. [DN-REG-65]",
+     "kind": "statement that the entry discharges or settles a row or an item of another",
+     "in_thread": "partly",
+     "thread_place": "section 1 (bridge 4): fusion is XOR"
+    },
+    {
+     "statement": "Verified, by the entry (the cell of F4, 3000 random tables): the size is two to the rank in every case. [DN-REG-66]",
+     "kind": "consequence marked verified by the entry (its own claim; nobody reran it)",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "Refinement: the rank is always even and at least 2, so the sizes are 4, 16, 64 and so on; F5 is the case of rank 2 seen on one frame. [DN-REG-66]",
+     "kind": "consequence stated or argued by the entry, not marked verified",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "Finite rank is not implied by F1 and F2; it follows from finitely many items (OF.2) or must be assumed. [A-obl-003-017]",
+     "kind": "assumption that the entry says must be stated",
+     "in_thread": "no",
+     "thread_place": ""
+    }
+   ]
+  },
+  {
+   "entry": "F8",
+   "title": "Comparison between generated queries",
+   "statements": [
+    {
+     "statement": "The comparison is extended to sums through both arguments: the pairing B. On the plane of the four profiles it is u1·v2 plus u2·v1, with its table. [DN-REG-67, REG-F8b]",
+     "kind": "definition",
+     "in_thread": "yes",
+     "thread_place": "3.3 (A2b, end of row 2); section 1"
+    },
+    {
+     "statement": "Neutrality, fusion, the charge plane and its comparison algebra emerge without independent constructors; the entry discharges the D6 row on pairing. [L07-obl-language-011]",
+     "kind": "statement that the entry discharges or settles a row or an item of another",
+     "in_thread": "partly",
+     "thread_place": "section 4 (C1, the status table of 18 December): the alternating pairing as derived, from another answer"
+    },
+    {
+     "statement": "Verified, by the entry (a session cell, 1323 random tables with a positive pair, at most 6 items): the pairing depends only on the profiles; it is zero on every profile with itself; every profile but zero pairs to 1 with some profile, since pairing with a generator is evaluation at a probe; the table is reproduced from the formula. [DN-REG-68]",
+     "kind": "consequence marked verified by the entry (its own claim; nobody reran it)",
+     "in_thread": "partly",
+     "thread_place": "that the pairing is alternating is in section 4; that it hides nothing on the generated profiles stands in the thread only as a condition of studies (3.7, 3.9)"
+    },
+    {
+     "statement": "The generated profiles with the pairing are a symplectic space of even dimension over the field of two elements; the plane of four profiles is its building block. [DN-REG-69]",
+     "kind": "consequence stated or argued by the entry, not marked verified",
+     "in_thread": "no",
+     "thread_place": "3.7 (B1) has cells of four profiles as the blocks of a least obstruction, from another source"
+    },
+    {
+     "statement": "The table is the commutation table of the one-qubit signed operators, and fusion is their product up to phase; marked as background knowledge, not yet checked against sources. [DN-REG-70]",
+     "kind": "note marked by the entry as background, not checked against sources",
+     "in_thread": "partly",
+     "thread_place": "section 1 and 3.3 have the signed words from other sources; the register's note is not cited"
+    }
+   ]
+  },
+  {
+   "entry": "F9",
+   "title": "The nonlinear operation: change",
+   "statements": [
+    {
+     "statement": "Recursive disagreement alone generates only binary linear combinations; arbitrary Boolean consequences need a nonlinear capability, the product. [T-reg-02]",
+     "kind": "law",
+     "in_thread": "yes",
+     "thread_place": "row 6 of section 1; 3.3 (A2b)"
+    },
+    {
+     "statement": "Geometric realization: when two readings that depend on the input can occupy two axes that pair to 1, the pairing of the two scaled axes is the product; forming and accessing those operands is an additional computational resource. [DN-REG-71]",
+     "kind": "definition",
+     "in_thread": "yes",
+     "thread_place": "bridge 3 of section 1; 3.3 (A2b)"
+    },
+    {
+     "statement": "Cost in the shared Boolean model: a reading is supplied, a disagreement costs 0, a product costs 1. [DN-REG-72]",
+     "kind": "definition",
+     "in_thread": "yes",
+     "thread_place": "3.10 (B2)"
+    },
+    {
+     "statement": "With the constant 1 available the calculus is Boolean complete; the entry restates D5 and confirms the cost model apart from sharing. [DN-REG-73]",
+     "kind": "law",
+     "in_thread": "yes",
+     "thread_place": "3.10 (B2) and 3.7 (B1), from other sources as well"
+    },
+    {
+     "statement": "Verified, by the entry (a session cell): the two axes pair to 1 and the pairing of the scaled axes is the product, for all values of the two bits. [DN-REG-74]",
+     "kind": "consequence marked verified by the entry (its own claim; nobody reran it)",
+     "in_thread": "yes",
+     "thread_place": "3.3 (A2b), with a check of the thread's own"
+    },
+    {
+     "statement": "R1, controlled placement: the product appears only because both operands depend on the same input; scaling an axis by a bit that depends on the input is a controlled operation, not a consequence of F1 to F8. [T-reg-03]",
+     "kind": "assumption that the entry says must be stated",
+     "in_thread": "yes",
+     "thread_place": "row 6 of section 1; 3.3; section 7 (gap 4)"
+    },
+    {
+     "statement": "Degree: one pairing of operands that are linear in the input has degree at most 2; higher degree needs a result fed back as a new reading; cost 1 for each product counts these uses of R1. [T-reg-14]",
+     "kind": "law",
+     "in_thread": "partly",
+     "thread_place": "section 1 (bridge 3): cost counts the uses; the bound on the degree is not there"
+    },
+    {
+     "statement": "The constant 1 is supplied locally by both on a frame; globally it is still an assumption (OF.1), and Boolean completeness inherits whichever is assumed. [DN-REG-75]",
+     "kind": "assumption that the entry says must be stated",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "The product as the commutation sign of two signed operators, a controlled-phase step; marked as background, not checked against sources. [W2-s08-e9]",
+     "kind": "note marked by the entry as background, not checked against sources",
+     "in_thread": "partly",
+     "thread_place": "bridge 8 of section 1, from another source"
+    },
+    {
+     "statement": "Open: sharing, as a tree or as a canonical graph. [DN-REG-76]",
+     "kind": "open item",
+     "in_thread": "yes",
+     "thread_place": "3.10 (B2): reuse is free"
+    }
+   ]
+  },
+  {
+   "entry": "F10",
+   "title": "Ordinary logic emerges",
+   "statements": [
+    {
+     "statement": "A table of ten operations as expressions with their number of changes: false, true, not, exclusive or and equality at 0; and, or, nand, implication and the conditional at 1. [DN-REG-77, DN-REG-78]",
+     "kind": "definition",
+     "in_thread": "no",
+     "thread_place": "3.10 (B2) has only that branch folds to a form with one change, from the dictionary; 3.12 said that no file derives branch (a correction is returned)"
+    },
+    {
+     "statement": "These are pure expressions; a conditional over destructive actions needs separate execution semantics (A1). [DN-REG-79]",
+     "kind": "law",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "Verified, by the entry (a session cell): all ten rows match their truth tables exhaustively; every nonlinear row costs exactly 1. [DN-REG-79]",
+     "kind": "consequence marked verified by the entry (its own claim; nobody reran it)",
+     "in_thread": "no",
+     "thread_place": ""
+    }
+   ]
+  },
+  {
+   "entry": "F11",
+   "title": "A program",
+   "statements": [
+    {
+     "statement": "A program is a finite construction of queries from existing queries. The full adder: with two changes; reduced, with one. [DN-REG-80, DN-REG-81]",
+     "kind": "definition",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "Verified, by the entry (a session cell, all 8 inputs): both programs are correct; the carry is not affine, so one change is optimal. [DN-REG-82]",
+     "kind": "consequence marked verified by the entry (its own claim; nobody reran it)",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "It settles sharing (O5.2): assignments name reusable results, so a program is a graph without cycles; the cost is the number of distinct products; a named result is paid once. [DN-REG-83]",
+     "kind": "statement that the entry discharges or settles a row or an item of another",
+     "in_thread": "yes",
+     "thread_place": "3.10 (B2, first bullet)"
+    },
+    {
+     "statement": "It settles results of several bits (O1.5): a program is a finite set of named queries, and outputs are tuples of them. [DN-REG-83]",
+     "kind": "statement that the entry discharges or settles a row or an item of another",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "Requirements on assignments: single assignment; no cycles; named results are pure, so inlining changes no outcome (cost may rise); identity of shared nodes by name unless the specification chooses otherwise. [DN-REG-84]",
+     "kind": "requirement that the entry sets (determinism)",
+     "in_thread": "no",
+     "thread_place": ""
+    }
+   ]
+  },
+  {
+   "entry": "F12",
+   "title": "Formulation",
+   "statements": [
+    {
+     "statement": "A formulation specifies the problem being asked, with five elements: the admissible cases; the available queries; the required outcomes; the permitted constructions and interactions, the home of A1 and A2; the accounting of resources. [REG-F12a, T-reg-16, R1-register-015, T-reg-17]",
+     "kind": "definition",
+     "in_thread": "partly",
+     "thread_place": "section 4 (C1, table): the fourth element is given as permitted constructions, without the interactions (a correction is returned). The session's own addition for section 1 has all five"
+    },
+    {
+     "statement": "Changing any element can change the problem. [REG-F12b]",
+     "kind": "law",
+     "in_thread": "yes",
+     "thread_place": "section 4 (C1)"
+    },
+    {
+     "statement": "Assumptions are no longer global: the constant, R1, finiteness, the law of execution and selection are components of a formulation; a result holds relative to its formulation. [R1-register-014]",
+     "kind": "consequence stated or argued by the entry, not marked verified",
+     "in_thread": "partly",
+     "thread_place": "section 1 says that each result holds under its own contract; the list of five components is not in the thread"
+    },
+    {
+     "statement": "recover is decided over the admissible cases: every required outcome factors through the record on them. [DN-REG-85]",
+     "kind": "law",
+     "in_thread": "no",
+     "thread_place": ""
+    }
+   ]
+  },
+  {
+   "entry": "F13",
+   "title": "Derivation",
+   "statements": [
+    {
+     "statement": "A derivation is a justified construction within a formulation. [DN-REG-86]",
+     "kind": "definition",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "Two expressions can have the same outcome profile and different construction traces; this matters whenever operations consume resources, disclose information, produce ports or alter later permissions. [DN-REG-87]",
+     "kind": "law",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "Verified, by the entry (a session cell): the identity of the example holds on all inputs. [DN-REG-88]",
+     "kind": "consequence marked verified by the entry (its own claim; nobody reran it)",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "It settles O1.1 as both, separated: the profile of a query is its meaning and its derivation is its trace; equality of meaning is equality of profiles; traces are defined on derivations. [DN-REG-88]",
+     "kind": "statement that the entry discharges or settles a row or an item of another",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "No silent rewriting: the reference semantics must not simplify an expression into one of equal meaning; optimizations only as separate, explicit transformations that report themselves. [DN-REG-89]",
+     "kind": "requirement that the entry sets (determinism)",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "The trace uses the order of the program text. [DN-REG-90]",
+     "kind": "requirement that the entry sets (determinism)",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "Each step names its rule and its premises, so that a checker can verify the derivation again step by step: the D6 row on certificates made concrete. [DN-REG-90]",
+     "kind": "statement that the entry discharges or settles a row or an item of another",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "O13.1: in the fragment without interactions nothing but cost and trace tells the two expressions apart; the distinction becomes operational only once interactions consume, disclose or alter permissions (A1). [DN-REG-91]",
+     "kind": "open item",
+     "in_thread": "no",
+     "thread_place": ""
+    }
+   ]
+  },
+  {
+   "entry": "F14",
+   "title": "Equivalence",
+   "statements": [
+    {
+     "statement": "Six equalities, each with its requirement: syntactic, extensional, mechanical, trace, resource, contextual. [DN-REG-92]",
+     "kind": "definition",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "Terminology: operational becomes mechanical; history becomes trace; events and provenance become port. [DN-REG-93]",
+     "kind": "amendment",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "A compiler must establish the equality required by the formulation before replacing one expression with another. [A-obl-003-022]",
+     "kind": "law",
+     "in_thread": "no",
+     "thread_place": "3.12 (B4, what compiling cannot do) says that two words can be equal under one declared boundary and differ under another, from other sources"
+    },
+    {
+     "statement": "Argued, for the fragment without interactions: syntactic equality implies every other; contextual implies extensional; extensional implies contextual for outcomes, not for cost; resource and extensional equality are independent. [DN-REG-94]",
+     "kind": "consequence stated or argued by the entry, not marked verified",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "Decidability: syntactic, resource and trace equality by inspection; extensional on finitely many cases; mechanical and contextual equality depend on the permitted interactions and are in general undecidable once continuations are unbounded, so they must be established by certificate. [DN-REG-95]",
+     "kind": "law",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "O14.1: a formulation gains a required-equality component; where it sits is open. [DN-REG-96]",
+     "kind": "open item",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "Every compiler replacement records its kind of equality and its justification in the trace. [DN-REG-96]",
+     "kind": "requirement that the entry sets (determinism)",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "The determinism guarantee is itself an equality: the same program and inputs give extensionally equal outputs and equal traces, across runs and machines. [L07-obl-language-003]",
+     "kind": "law",
+     "in_thread": "yes",
+     "thread_place": "3.12 (B4, Deterministic)"
+    }
+   ]
+  },
+  {
+   "entry": "F15",
+   "title": "The preservation principle",
+   "statements": [
+    {
+     "statement": "The central semantic judgment, for a record and an outcome of any type: equal records give equal outcomes; every distinction required by the outcome must survive in the record. It generalizes D4 and is the meaning of recover. [REG-F15a, REG-F15b, A-obl-003-023, DN-REG-97]",
+     "kind": "law",
+     "in_thread": "yes",
+     "thread_place": "3.7 (B1, read over all values); that it holds for outcomes of any type is not said"
+    },
+    {
+     "statement": "Verified, by the entry (a session cell, 3000 random cases): the three forms of the judgment agree in every case. [DN-REG-98]",
+     "kind": "consequence marked verified by the entry (its own claim; nobody reran it)",
+     "in_thread": "yes",
+     "thread_place": "3.7 (B1, the theorem), from another source and with a stronger status there"
+    },
+    {
+     "statement": "Tuples (verified, the same cell): a record fixes a tuple of outcomes exactly when it fixes each one. [DN-REG-99]",
+     "kind": "consequence marked verified by the entry (its own claim; nobody reran it)",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "Post-processing: what a record fixes, it fixes after any further function; the passage of the check through other and change is the special case. [DN-REG-99]",
+     "kind": "consequence stated or argued by the entry, not marked verified",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "Order: the judgment orders records; the coarsest sufficient record for an outcome is the partition by the outcome itself. [DN-REG-100]",
+     "kind": "consequence stated or argued by the entry, not marked verified",
+     "in_thread": "partly",
+     "thread_place": "3.9 (B2)"
+    },
+    {
+     "statement": "Counterexample: a pair that the outcome separates and the record does not is exactly the witness of failure. [DN-REG-100, REG-F15c]",
+     "kind": "consequence stated or argued by the entry, not marked verified",
+     "in_thread": "yes",
+     "thread_place": "section 1 (row 8); 3.7 (B1)"
+    },
+    {
+     "statement": "Outcome and record types need a fixed, decidable equality: no floating-point values, no comparison that depends on an encoding. [DN-REG-101]",
+     "kind": "requirement that the entry sets (determinism)",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "Canonical counterexample: on failure recover returns the least such pair under a fixed order of the cases; this resolves O4.5 and O7.1 once adopted. [DN-REG-101]",
+     "kind": "statement that the entry discharges or settles a row or an item of another",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "Decided by one grouping pass when the cases are finite (O7.3). [DN-REG-101]",
+     "kind": "law",
+     "in_thread": "partly",
+     "thread_place": "3.14 (B4, the dated list, 12 December): group the cases by record, from another text"
+    }
+   ]
+  },
+  {
+   "entry": "F16",
+   "title": "Force",
+   "statements": [
+    {
+     "statement": "At one retained value: the answer is forced to y when some case has that value and every such case answers y. Four statuses by the set of compatible outcomes: infeasible, forced false, forced true, undetermined. [DN-REG-102, DN-REG-103]",
+     "kind": "definition",
+     "in_thread": "yes",
+     "thread_place": "3.7 (B1, read at one record value)"
+    },
+    {
+     "statement": "A checker that runs out of resources reports unknown; the status then has five values, and unknown is a property of the checker, not of the record and the query. [REG-F16b, DN-REG-107]",
+     "kind": "law",
+     "in_thread": "yes",
+     "thread_place": "3.7 (B1)"
+    },
+    {
+     "statement": "The statuses concern possible completions; their relation to the four charge names of F5 requires an explicit translation. [REG-F16c]",
+     "kind": "law",
+     "in_thread": "yes",
+     "thread_place": "3.7 (B1, the four force results and the four profiles)"
+    },
+    {
+     "statement": "It discharges the D6 row on force. [DN-REG-104]",
+     "kind": "statement that the entry discharges or settles a row or an item of another",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "Verified, by the entry (a session cell, 3000 random records, 7 cases): the judgment holds exactly when no retained value is undetermined; force is the rule read one record value at a time; infeasible values impose nothing. [DN-REG-104]",
+     "kind": "consequence marked verified by the entry (its own claim; nobody reran it)",
+     "in_thread": "partly",
+     "thread_place": "3.7 (B1) has the two readings side by side; the equivalence is not stated"
+    },
+    {
+     "statement": "Structure: the status is the set of compatible outcomes, four sets ordered by inclusion; for outcomes of any type it is any subset, and forced means a set of one. [DN-REG-105]",
+     "kind": "law",
+     "in_thread": "yes",
+     "thread_place": "3.7 (B1); the general type is not there"
+    },
+    {
+     "statement": "Proposed, for the author to confirm: on one frame is and isn't read as undetermined, both as forced true, neither as forced false, the empty frame as infeasible; the map is not one to one, and the names must not be identified. [DN-REG-106, R1-register-028]",
+     "kind": "open item",
+     "in_thread": "partly",
+     "thread_place": "3.7 (B1): the warning is quoted; the proposed translation is not there, and the two-bit coding of the thread pairs the fours in another way"
+    },
+    {
+     "statement": "Unknown must be reproducible: the bound on resources is a component of the accounting, in deterministic units. [DN-REG-107]",
+     "kind": "requirement that the entry sets (determinism)",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "When the status is undetermined, the canonical witness is the least pair of cases with different answers. [DN-REG-107]",
+     "kind": "requirement that the entry sets (determinism)",
+     "in_thread": "no",
+     "thread_place": ""
+    }
+   ]
+  },
+  {
+   "entry": "F17",
+   "title": "Derivability",
+   "statements": [
+    {
+     "statement": "For a finite family of jointly available Boolean queries, in the signed Boolean calculus with constants: a query is derivable exactly when it is constant on the pairs that the family cannot tell apart. Under the finite completeness assumptions, determination is the same as finite derivability. [DN-REG-108, DN-REG-109]",
+     "kind": "law",
+     "in_thread": "yes",
+     "thread_place": "3.7 (B1, the closure)"
+    },
+    {
+     "statement": "The cost of finding or evaluating that derivation is a separate matter. [REG-F17]",
+     "kind": "law",
+     "in_thread": "yes",
+     "thread_place": "3.7 (B1)"
+    },
+    {
+     "statement": "Verified, by the entry (a session cell, 400 random families of at most 3 queries on 6 cases): with the constant the closure under the two operations equals the set of determined queries in every case; without it the closure falls short in 324 of 400. [R2-code-033, R1-register-013]",
+     "kind": "consequence marked verified by the entry (its own claim; nobody reran it)",
+     "in_thread": "yes",
+     "thread_place": "3.7 (B1)"
+    },
+    {
+     "statement": "The finite completeness assumptions, to list explicitly in a formulation: finitely many cases, finitely many queries, the constant 1, and R1 for the product. [FX-B1-01]",
+     "kind": "assumption that the entry says must be stated",
+     "in_thread": "yes",
+     "thread_place": "3.7 (B1)"
+    },
+    {
+     "statement": "Reading: the double dual is the closure of a Galois connection between sets of queries and sets of pairs of probes; the semantic judgment recover and the syntactic judgment of having a derivation coincide; the proof is a sketch. [DN-REG-110, DN-REG-111]",
+     "kind": "law",
+     "in_thread": "partly",
+     "thread_place": "3.7 (B1) gives the closure in plain words"
+    },
+    {
+     "statement": "recover can be constructive: a derivation as certificate when the judgment holds, the canonical counterexample pair when not. [DN-REG-112]",
+     "kind": "consequence stated or argued by the entry, not marked verified",
+     "in_thread": "partly",
+     "thread_place": "3.14 and section 4 have the same pair of outputs, from other texts"
+    },
+    {
+     "statement": "Determination is cheap, the cost of a derivation is not: one grouping pass decides; a derivation from the normal form may use up to two to the number of queries products; a derivation with the fewest changes is a search; which derivation recover emits is still to be said, with no optimality claim. [R1-register-034, DN-REG-113]",
+     "kind": "consequence stated or argued by the entry, not marked verified",
+     "in_thread": "partly",
+     "thread_place": "3.7 (B1): the cost is a separate matter; section 1 (row 10)"
+    }
+   ]
+  },
+  {
+   "entry": "F18",
+   "title": "The turn",
+   "statements": [
+    {
+     "statement": "The turn by a: x goes to x plus a when a and x compare positively, and stays when they are silent. [DN-REG-114]",
+     "kind": "definition",
+     "in_thread": "yes",
+     "thread_place": "3.3 (A2b, row 3)"
+    },
+    {
+     "statement": "Laws: the turn done twice is the identity, and it keeps the pairing; a reversible transformation emerges from the comparison algebra. [DN-REG-114]",
+     "kind": "law",
+     "in_thread": "yes",
+     "thread_place": "3.3 (A2b)"
+    },
+    {
+     "statement": "It discharges the D6 row on the turn. [DN-REG-114]",
+     "kind": "statement that the entry discharges or settles a row or an item of another",
+     "in_thread": "partly",
+     "thread_place": "section 4 (C1, the status table of 18 December, another answer)"
+    },
+    {
+     "statement": "Verified, by the entry (a session cell, 448 random tables with a positive pair, at most 6 items, 20 random actors each): the turn undoes itself, keeps the pairing and is linear in every case; turns that change something occur. [DN-REG-115]",
+     "kind": "consequence marked verified by the entry (its own claim; nobody reran it)",
+     "in_thread": "partly",
+     "thread_place": "3.3 and 3.4 have checks of the thread's own on two and four bits"
+    },
+    {
+     "statement": "The involution rests exactly on self-silence; without it the turn would not be reversible. [DN-REG-116, T-reg-09]",
+     "kind": "law",
+     "in_thread": "yes",
+     "thread_place": "3.3 (A2b)"
+    },
+    {
+     "statement": "On the charge plane, by exhaustion: each turn fixes its own charge and neither and swaps the other two; the three turns generate all six permutations of the three active charges. [DN-REG-117, T-reg-07]",
+     "kind": "consequence stated or argued by the entry, not marked verified",
+     "in_thread": "partly",
+     "thread_place": "3.4 (A2c): the three swaps; the six permutations are not said"
+    },
+    {
+     "statement": "The turn is a symplectic transvection, and these generate the symplectic group; marked as standard, not yet checked against sources. [DN-REG-118]",
+     "kind": "note marked by the entry as background, not checked against sources",
+     "in_thread": "partly",
+     "thread_place": "3.3 (A2b, row 3): all turns together generate every change that keeps all comparisons, from another source"
+    },
+    {
+     "statement": "Status relative to execution: a candidate ingredient of the law of execution, not yet a law: nothing says which turns may occur, when, or what record they leave. [REG-F18, T-reg-08]",
+     "kind": "law",
+     "in_thread": "yes",
+     "thread_place": "3.3 (A2b)"
+    },
+    {
+     "statement": "Irreversible steps (recording, consumption, disclosure: ports) are still to be supplied. [R1-register-036]",
+     "kind": "assumption that the entry says must be stated",
+     "in_thread": "no",
+     "thread_place": ""
+    }
+   ]
+  },
+  {
+   "entry": "F19",
+   "title": "The crossing",
+   "statements": [
+    {
+     "statement": "When an actor passes through another factor while their total transformation is kept: the pair (a, x) goes to (the turn of x by a, a), with an identity between turns. [DN-REG-119]",
+     "kind": "definition",
+     "in_thread": "yes",
+     "thread_place": "3.11 (B3, the crossing). Section 5 (C2b) names a guarded step F19 and does not say that the guard is added (a correction is returned)"
+    },
+    {
+     "statement": "This supplies an algebraic rewrite rule; executing the rewrite requires an admitted interaction. [R1-register-037]",
+     "kind": "law",
+     "in_thread": "yes",
+     "thread_place": "3.11 (B3)"
+    },
+    {
+     "statement": "It discharges the D6 row on the crossing, derived under factor preservation. [R1-register-037]",
+     "kind": "statement that the entry discharges or settles a row or an item of another",
+     "in_thread": "partly",
+     "thread_place": "section 4 (C1, the status table of 18 December)"
+    },
+    {
+     "statement": "Verified, by the entry (a session cell, 263 random tables with a positive pair, at most 6 items): the identity holds pointwise; it is conjugation. [DN-REG-120]",
+     "kind": "consequence marked verified by the entry (its own claim; nobody reran it)",
+     "in_thread": "yes",
+     "thread_place": "3.11 (B3), from another source"
+    },
+    {
+     "statement": "The braid relation holds in every tested case: crossings give an action of the braid group; the link to the Yang–Baxter equation is marked as background, not checked. [DN-REG-121]",
+     "kind": "consequence marked verified by the entry (its own claim; nobody reran it)",
+     "in_thread": "partly",
+     "thread_place": "3.12 (B4, what compiling cannot do): the raw crossing obeys the braid law, from another source"
+    },
+    {
+     "statement": "In the terms of F14 the two sides of the identity are mechanically equal and differ in syntax and in trace; the rewrite is a certified replacement, permitted only where the formulation admits it. [DN-REG-122]",
+     "kind": "law",
+     "in_thread": "no",
+     "thread_place": ""
+    }
+   ]
+  },
+  {
+   "entry": "F20",
+   "title": "Trace",
+   "statements": [
+    {
+     "statement": "A trace is an ordered collection of enacted interactions; the empty trace; extending a trace by an action. [DN-REG-123]",
+     "kind": "definition",
+     "in_thread": "partly",
+     "thread_place": "3.9 (B2)"
+    },
+    {
+     "statement": "Reading: traces form the free monoid over the admitted actions; this supplies the successor structure that O4.3 asked for: state is traces with identical observable futures, memory the retained distinctions of the trace. [DN-REG-124]",
+     "kind": "statement that the entry discharges or settles a row or an item of another",
+     "in_thread": "partly",
+     "thread_place": "3.9 (B2)"
+    },
+    {
+     "statement": "Two runs agree exactly when their traces are equal as sequences. [DN-REG-125]",
+     "kind": "requirement that the entry sets (determinism)",
+     "in_thread": "partly",
+     "thread_place": "3.12 (B4, Deterministic)"
+    },
+    {
+     "statement": "Still open: which actions may extend a trace (A1, presumably the permitted interactions as a function of the trace) and which one is enacted (A2); the free monoid is everything permitted by the syntax, and the law cuts it down. [T-reg-15]",
+     "kind": "open item",
+     "in_thread": "yes",
+     "thread_place": "section 1 (the finite model)"
+    },
+    {
+     "statement": "Vocabulary to fix: trace names three things that coincide; action and interaction should be one term. [DN-REG-126]",
+     "kind": "open item",
+     "in_thread": "no",
+     "thread_place": ""
+    }
+   ]
+  },
+  {
+   "entry": "F21",
+   "title": "Trace becomes a query",
+   "statements": [
+    {
+     "statement": "Take a trace and leave its continuation open: the trace defines a query whose probes are the possible continuations and whose outcomes are the observations; two traces are mechanically equivalent exactly when every continuation gives the same view. [REG-F21a, DN-REG-127]",
+     "kind": "law",
+     "in_thread": "yes",
+     "thread_place": "3.9 (B2)"
+    },
+    {
+     "statement": "Verified, by the entry (a session cell, 300 random deterministic machines of at most 6 states, traces up to length 6): extending equivalent traces keeps them equivalent, so the classes can serve as states. [DN-REG-128]",
+     "kind": "consequence marked verified by the entry (its own claim; nobody reran it)",
+     "in_thread": "partly",
+     "thread_place": "3.9 (B2): the rule for the successors of the table, from another source"
+    },
+    {
+     "statement": "Verified, the same cell: the classes are as many as the states of the minimal machine; this is the construction of Myhill and Nerode; the D4 row on state is now a theorem, not a definition. [DN-REG-129]",
+     "kind": "consequence marked verified by the entry (its own claim; nobody reran it)",
+     "in_thread": "yes",
+     "thread_place": "3.9 (B2), from another source"
+    },
+    {
+     "statement": "Verified, the same cell: with n states, continuations of length at most n decide the equivalence; on a finite system it is decidable. [DN-REG-129]",
+     "kind": "consequence marked verified by the entry (its own claim; nobody reran it)",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "Reading: F21 closes the loop with F15: state is the coarsest record on traces that fixes every future; memory is the distinctions that the equivalence retains; every construct of the D4 table is now derived. [DN-REG-130]",
+     "kind": "statement that the entry discharges or settles a row or an item of another",
+     "in_thread": "partly",
+     "thread_place": "3.9 (B2)"
+    },
+    {
+     "statement": "The observation map view appears here first; it belongs to the formulation and needs a canonical equality on its outcomes; whether the law of execution supplies it is asked and left open. [R1-register-038]",
+     "kind": "open item",
+     "in_thread": "no",
+     "thread_place": "not in a part file; the session's revised addition for section 1 (F12-addition.md) names the observation map"
+    },
+    {
+     "statement": "The continuations range over the admitted ones; until A1 says which interactions are admitted, the equivalence is defined relative to the free monoid. [R5-rival-023]",
+     "kind": "open item",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "Deciding the equivalence needs finitely many states or a bound; otherwise the result is Unknown. [DN-REG-131]",
+     "kind": "requirement that the entry sets (determinism)",
+     "in_thread": "no",
+     "thread_place": ""
+    }
+   ]
+  },
+  {
+   "entry": "F22",
+   "title": "State emerges",
+   "statements": [
+    {
+     "statement": "The state is the class of traces with identical observable futures; the update of the state follows from the definition. [DN-REG-132, mp-register-014]",
+     "kind": "definition",
+     "in_thread": "yes",
+     "thread_place": "3.9 (B2); the update is not said there"
+    },
+    {
+     "statement": "Open, marked as the author's: the stronger claim that every recursively generated comparison query necessarily enacts itself as a trace. [REG-F22]",
+     "kind": "open item",
+     "in_thread": "yes",
+     "thread_place": "3.11 (B3, status)"
+    },
+    {
+     "statement": "Why the update is sound: it is associativity of putting traces end to end; it is well defined on states; the quotient is a deterministic machine and the minimal one; so determinism of the update is a theorem, not an assumption. [DN-REG-133]",
+     "kind": "law",
+     "in_thread": "no",
+     "thread_place": ""
+    },
+    {
+     "statement": "O22.1, a proposal to make the open claim precise, as the converse of F21. Weak, realizability: for each query some law and some trace realize it; called plausible and testable once A1 exists. Strong, necessity: the comparison algebra itself forces the enactment with no added law; this conflicts with the amendment of D6 unless the law is itself derivable. [DN-REG-134, T-reg-10]",
+     "kind": "open item",
+     "in_thread": "yes",
+     "thread_place": "3.11 (B3, status; a machine for the weak form)"
+    }
+   ]
+  }
+ ],
+ "replacements": [
+  {
+   "part": "B2",
+   "kind": "correction",
+   "old": "`other`, constants and reuse are free [L05-force-and-complexity-032, L05-force-and-complexity-033].",
+   "new": "A constant costs no paid step where it is supplied; by the register, that it is supplied is \"an additional assumption\" [DN-REG-54, DN-REG-77]. `other` and reuse are free [DN-REG-72, L05-force-and-complexity-032, L05-force-and-complexity-033].",
+   "reason": "Too wide against the register, and the two cited records do not say it. Record L05-force-and-complexity-032 is F9 line 25 (cost 1 for each product) and L05-force-and-complexity-033 is F11 line 24 (a named result is paid once); neither speaks of constants. The register prices the constant at no change only where it is written as given (F10, row TRUE, line 6), and says of its availability, F4 line 15: \"So \"constants are available as inputs\" (D5 amendment) is **an additional assumption** under F1–F4, to be stated.\" F12 line 14 makes it a component of a formulation, and F17 line 12 calls it load-bearing. Step 3.10 itself says further down that constants are free by convention."
+  },
+  {
+   "part": "B3",
+   "kind": "correction",
+   "old": "| 20 Dec 20:50 | a status table for two open claims of the register: the choice among exactly one sufficient interaction is \"Derived given the obligation\"; which participant acts \"Requires an orientation or a symmetric interaction construction\"; whether an open question obliges a next step \"Requires a foundational decision\" | [T-main-28, T-main-27] |",
+   "new": "| 20 Dec 20:50 | a status table for the two pending admissions of the register, the law of execution (A1) and selection (A2): the choice among exactly one sufficient interaction is \"Derived given the obligation\"; which participant acts \"Requires an orientation or a symmetric interaction construction\"; whether an open question obliges a next step \"Requires a foundational decision\" | [DN-REG-143, T-main-28, T-main-27, REG-D7c, REG-D7d] |",
+   "reason": "Wrong kind against the register. A1 and A2 are not claims of the register. D7 lines 25 to 28 list them as known pending admissions: A1 a model assumption, A2 an operational requirement for autonomous agents. The one open claim of the register is the claim of F22 (O22.1). The heading of the table in the conversation record, main.md line 1010, is \"# 5. How far we've actually reduced A1 and A2\". Section 7 of the thread already says it rightly (two open questions, named A1 and A2)."
+  },
+  {
+   "part": "A2b",
+   "kind": "correction",
+   "old": "| One comparison (the register) | with recursion laid down: sums, four profiles, the pairing, turns | a sign table; R1 for the product; a law for what happens | the free part |",
+   "new": "| One comparison (the register) | with recursion laid down: sums, four profiles, the pairing, turns | a sign table: the register has none; where it reads the profiles as signed operators it marks this as background, and fusion is their product only up to phase [DN-REG-70]. By its own list: the constant, R1 for the product, finitely many things, a law for what happens and a way to select [R1-register-014] | the free part |",
+   "reason": "Too narrow against the register's own list, and one cell gave no source. F12 line 14 names five things that a result of this start must state: \"constant availability, R1, finiteness, the execution law and selection\". The row had two of the five. That the register has no sign table is checked against all 29 entries. Signed operators appear in the proposal OF.3 of F4 (line 22) and in notes of F8 (line 27), F9 (line 27) and F18 (line 20); each is marked as proposed, as background or as not yet source-checked, and F8 takes fusion as their product \"up to phase\"."
+  },
+  {
+   "part": "C1",
+   "kind": "correction",
+   "old": "| The formulation | cases, queries, required outcomes, permitted constructions, costs; \"Changing any element can change the problem.\" | [REG-F12a, REG-F12b] |",
+   "new": "| The formulation | cases, queries, required outcomes, permitted constructions and interactions, costs; \"Changing any element can change the problem.\" | [REG-F12a, REG-F12b, R1-register-015] |",
+   "reason": "The fourth element was cut short. F12 line 10: \"Permitted constructions and interactions\", and the register calls this element the \"home of A1 (execution law) and A2 (selection)\". The interactions are the part of the formulation where the open point of the thread sits, so the row should not drop them."
+  },
+  {
+   "part": "B4",
+   "kind": "correction",
+   "old": "Nor `bit`, `read`, `compare` and `branch` of division II.",
+   "new": "Nor `bit` and `read` of division II. For some words outside its grammar the register itself states the rule that the dictionary gives. The pairing of `compare` is entry F8 [DN-REG-135, DN-REG-67]. The conditional of `branch`, with one `change`, stands in the table of entry F10 [BD-G7-13, DN-REG-78]. The turn and the crossing of `braid` are entries F18 and F19 [DN-REG-136, DN-REG-114, DN-REG-137, DN-REG-119]. The test of `covers`, the four values of `force`, the hidden pairs of `perp` and the two answers of `derive` (a formula, or the least pair that collides) are entries F15, F16 and F17 [DN-REG-140, DN-REG-97, DN-REG-141, DN-REG-103, DN-REG-139, DN-REG-108, DN-REG-142, DN-REG-112]. The register gives the turn and the crossing as maps on profiles, not as laws of what happens [T-reg-08, R1-register-037].",
+   "reason": "Too wide against the register. The sentence said that no file derives `compare` and `branch` from the register's three words. Entry F10 (line 14) has the conditional `[b,c*[a,b]]` (a if c=1, else b) with one change: this is the dictionary's rule for `branch`, `other(no, change(read(r), other(yes, no)))`, cost 1 (DICTIONARY.md line 123). Entry F8 extends the comparison bilinearly (B = sᵀDt): the dictionary's rule for `compare` on profiles (line 120). The rules of `turn` and `braid` (lines 124, 125) are the formulas of F18 and F19, and the rules of `covers`, `force`, `perp` and `derive` (lines 131, 132, 134, 136) are those of F15, F16 and F17. I compared the formulas line by line; nobody ran the program. What stays true: no file derives division I, `bit`, `read`, the other five words of division III, or division V from the register."
+  },
+  {
+   "part": "C3",
+   "kind": "correction",
+   "old": "No text derives the six divisions of the program from the register (**my reading** of 3.12).",
+   "new": "No text derives all six divisions of the program from the register. For eight words outside its grammar (`compare`, `branch`, `turn`, `braid`, `covers`, `force`, `perp`, `derive`) the register's own entries state the rule that the dictionary gives (**my reading** of 3.12) [DN-REG-135, BD-G7-13, DN-REG-136, DN-REG-137, DN-REG-140, DN-REG-141, DN-REG-139, DN-REG-142].",
+   "reason": "Too wide against the register, for the reason given at the correction of step 3.12: entries F8, F10, F15 to F19 state the rules of eight of the 32 words. The gap that remains is narrower: division I, `bit`, `read`, five words of division III, and division V."
+  },
+  {
+   "part": "C2b",
+   "kind": "correction",
+   "old": "| the guarded step (F19) | a crossing pair (x, y) becomes (x + y, x) and a silent pair stays; three steps restore the pair; it is not the turn F18 | The live Drive folder | [L16-overnight-and-recovery-054] |",
+   "new": "| the guarded step (F19 with a supplied guard) | a crossing pair (x, y) becomes (x + y, x) and a silent pair stays; three steps restore the pair; it is not the turn F18. The guard is added: the crossing of the register's entry F19, taken alone, exchanges the two positions of a silent pair | The live Drive folder | [L16-overnight-and-recovery-054, E-studies-026-019, A-obl-001-033, DN-REG-119] |",
+   "reason": "The name read as if the step were entry F19. F19 (lines 2 to 5) is the map (a, x) to (T_a(x), a) for every pair, with no guard; on a silent pair T_a(x) = x, so it exchanges the two positions. The Drive note that the row cites calls its step \"Positive-guarded adjacent F19\" (line 21). Two records of the collection state the difference: \"F19 alone allows silent swaps.\" (concordance-full-29078/Read.md line 36) and \"An algebraic crossing on a silent pair still exchanges the two positions.\" (Complete.md line 1021)."
+  },
+  {
+   "part": "B4",
+   "kind": "addition",
+   "old": "**What it is for:** \"Obelisk is a language for constructing queries, determining which distinctions matter, and computing what must survive an interaction.\" [T-reg-01].",
+   "new": "**What it is for:** \"Obelisk is a language for constructing queries, determining which distinctions matter, and computing what must survive an interaction.\" [T-reg-01].\n- **The register, entry by entry.** The table gives its 29 entries in their own order; *verified* is the entry's own claim of a check by brute force or by random trials, which nobody reran, and no entry has a Lean file or a test of its own [R5-rival-019, X-code-obl-013].\n\n| Entry and title | What it states | What it leaves open or asks to be stated, by its own text | Where this file uses it | Ids |\n|---|---|---|---|---|\n| D1. One kind of expression: the query | There is one kind of expression, the query. It tests an argument and yields exactly one bit, and as written it answers every argument. | the preamble of its layer: nothing there is final until a named milestone; O1.1 to O1.6: what a query means; what the arguments are; how totality is kept; results of more than one bit; effects | 3.12 | [REG-D1, DN-REG-06, DN-REG-07, DN-REG-01, DN-REG-09, DN-REG-10] |\n| D2. One recursive constructor: otherness | `other(p, q)` asks whether p and q disagree on the argument. It is commutative and associative, and a query is never other than itself. Under it queries add like bits. | O2.1 to O2.3: what the atomic queries are; that sums of them reach only their linear combinations; whether two terms with one meaning are one query with one trace | 3.3, 3.12 | [REG-D2, DN-REG-12, DN-REG-13, DN-REG-15, DN-REG-16] |\n| D3. The complete grammar | A query is an input, or `other` of two queries; nothing else. By the amendment the inputs are probes from a supplied comparison, and anything nonlinear enters through what is supplied. | O3.1 to O3.4: what an input denotes; where meaning lives; where nonlinearity and constants come from; the exact form of the supplied relation | 3.3 | [REG-D3, A-obl-003-003, A-obl-003-004, DN-REG-19, DN-REG-22, DN-REG-20] |\n| D4. One preservation rule | A record fixes an answer when equal records never go with different answers. This is a judgment, not an expression. Force, recovery, memory, reuse, state, minimality and the counterexample are uses of it. | O4.1 to O4.5: what kind of thing a record is; deciding the rule when the cases are unbounded; that no construct yet supplies steps; a quantum reading; which counterexample is returned | section 1, 3.7, 3.9 | [REG-D4b, REG-D4k, A-obl-003-006, DN-REG-27, R1-register-035, R1-register-002, DN-REG-28] |\n| D5. One additional operation for nonlinear computation | `change(p, q)` is both yes. Sums and constants give 8 of the 16 functions of two inputs; one shared product gives all 16. Proposed price: `other` free, `change` one. | O5.1 to O5.3: whether the constant 1 is supplied as a probe or added to the grammar; whether a repeated product is paid twice; that cost belongs to the term and meaning to the normal form | section 1, 3.3, 3.10, 3.12 | [REG-D5, DN-REG-30, DN-REG-36, DN-REG-37, T-reg-12, T-reg-13] |\n| D6. What gets removed | Nineteen proposed primitives are not primitives: seven are derived, among them charge, the turn and the crossing; state, memory and force are uses of the rule; geometry is library-level; complexity classes are outside the language. | the amendment: execution needs a law, and autonomous execution a mechanism of selection, neither a consequence of static comparison alone; O6.1 what an interaction is; O6.2 the quantum realization; O6.3 the seven derivations owed | 3.11 | [REG-D6c, DN-REG-38, DN-REG-39, DN-REG-41, DN-REG-42, REG-D6a, DN-REG-44, R1-register-009, R1-register-007] |\n| D7. The resulting language | The language is input, `other` and the paid `change`, with one outside judgment, `recover(record, query)`. Anything else must be built from these, required by an operation, or stated as an added assumption. | the two pending admissions, A1 (the law of execution) and A2 (selection), each to be a function with no unspecified choice; O7.1 to O7.3: what `recover` returns; the form of a record; finitely many cases | section 1, 3.11, 3.12 | [REG-D7a, REG-D7b, R1-register-017, REG-D7c, REG-D7d, DN-REG-48, DN-REG-47] |\n| F1. Existence | There is a collection of available items. An item needs no inner representation: its relationships may specify it entirely. | none | 3.3; not cited before this pass | [DN-REG-49] |\n| F2. Otherness | A yes-or-no comparison of two items. Nothing is other to itself; otherness is mutual; at least one pair is other. These are the assumptions of the comparison model. | none; it adds that anything below must account for further assumptions | section 1, 3.3 | [DN-REG-50, REG-F2] |\n| F3. The query | A query is the comparison read from one fixed item, its anchor. The item that it is put to is the probe; its outcomes over all probes are its profile. | none; it answers O3.4 | 3.3; not cited before this pass | [mp-register-006] |\n| F4. Recursion | `[p, q]` is `other`, to any depth. Verified, by the entry: the distinct queries number two to the rank of the comparison table; the rank is even and at least 2; depth adds no meaning. | OF.1: the constant 1 cannot always be built, so constants as inputs are an added assumption, to be stated; OF.2: finitely many items; OF.3: a proposed quantum model | 3.3, 3.10; not cited before this pass | [DN-REG-51, DN-REG-52, DN-REG-55, DN-REG-54, DN-REG-56] |\n| F5. The four distinctions | One positive pair gives four queries, told apart on its two items: is, is not, both, neither. Verified, by the entry: the four profiles always occur. The names need an ordered frame. | a constant inside one frame only: over all items it remains an assumption; a canonical choice of the frame wherever names are output | 3.3, 3.10 | [REG-F5, DN-REG-57, DN-REG-58, DN-REG-59, R1-register-062, DN-REG-60] |\n| F6. Neutrality | The silent query `[p, p]` is the identity of `other`. It can always be built, unlike the constant 1. | none | 3.10; not cited before this pass | [DN-REG-62] |\n| F7. Fusion | Fusion is a name for `other`, not a new operation. The generated profiles form a binary vector space with two to the rank members; the rank is even, so 4, 16, 64. | finite rank is not implied by F1 and F2: it follows from finitely many items or must be assumed | 3.3; not cited before this pass | [DN-REG-65, DN-REG-64, DN-REG-66, A-obl-003-017] |\n| F8. Comparison between generated queries | The comparison extends to sums of queries: the pairing. Verified, by the entry: it depends only on the profiles, pairs each profile with itself to zero, and hides no profile but zero. | none; its reading as a table of signed operators is marked as background, not checked against sources | 3.3, 3.12 | [DN-REG-67, REG-F8b, DN-REG-68, DN-REG-69, DN-REG-70] |\n| F9. The nonlinear operation: change | Sums alone give only linear combinations. The product is the pairing of two readings that both depend on the input, set on two axes that cross. A sum costs 0, a product 1. | assumption R1, controlled placement, not a consequence of F1 to F8; the constant 1 for completeness, still an assumption over all items; sharing, as a tree or as a graph | section 1, 3.3, 3.10, sections 6 and 7 | [T-reg-02, DN-REG-71, DN-REG-72, T-reg-03, DN-REG-75, DN-REG-76] |\n| F10. Ordinary logic emerges | Ten operations of logic as expressions with their price: false, true, not, exclusive or and equality cost nothing; and, or, nand, implication and the conditional cost one `change`. Verified on every input, by the entry. | it writes the constant 1 as given; a conditional over destructive actions needs execution semantics (A1) | 3.10, 3.12; not cited before this pass | [DN-REG-77, DN-REG-78, DN-REG-79] |\n| F11. A program | A program is a finite construction of queries from queries. The full adder falls from two `change` to one, and one is least. A named result is paid once. | requirements on assignments: single assignment, no cycles, and a fixed rule for when two shared nodes are the same | 3.10 | [DN-REG-80, DN-REG-81, DN-REG-82, DN-REG-83, DN-REG-84] |\n| F12. Formulation | A formulation states the problem: the admissible cases, the available queries, the required outcomes, the permitted constructions and interactions, the accounting of resources. Assumptions are its components, and a result holds relative to it. | it asks that the constant, R1, finiteness, the law of execution and selection be stated as components | section 1, 3.3, 3.10, section 4 | [REG-F12a, T-reg-16, R1-register-015, T-reg-17, R1-register-014] |\n| F13. Derivation | A derivation is a justified construction within a formulation. A query's profile is its meaning; its derivation is its trace. The reference semantics must not silently rewrite one expression into another of equal meaning. | O13.1: without interactions only cost and trace tell two derivations of one profile apart; the difference acts only once interactions consume, disclose or alter permissions | 3.12; not cited before this pass | [DN-REG-86, DN-REG-88, DN-REG-89, DN-REG-91] |\n| F14. Equivalence | Six equalities: syntactic, extensional, mechanical, trace, resource, contextual. A compiler must establish the equality that the formulation requires before it replaces one expression with another. | O14.1: where the required equality sits in a formulation; mechanical and contextual equality depend on the permitted interactions and need a certificate once continuations are unbounded | section 1, 3.12 | [DN-REG-92, A-obl-003-022, DN-REG-95, DN-REG-96, L07-obl-language-003] |\n| F15. The preservation principle | The central judgment, for outcomes of any type: every distinction that the outcome requires must survive in the record. It holds for a tuple of outcomes exactly when it holds for each. | requirements: a fixed, decidable equality on outcomes and records, with no floating-point values; the least failing pair as the counterexample; finitely many cases for a decision in one pass | 3.7, 3.12 | [REG-F15a, REG-F15b, A-obl-003-023, DN-REG-99, DN-REG-101] |\n| F16. Force | At one record value the answer is infeasible, forced false, forced true or undetermined. Verified, by the entry: the judgment holds exactly when no value is undetermined. *Unknown* is a fifth result, about the checker. | the translation to the four names, proposed for the author to confirm, is not one to one; *unknown* must be reproducible, in deterministic units | 3.7, 3.12, section 6 | [DN-REG-102, DN-REG-103, DN-REG-104, REG-F16b, DN-REG-106, R1-register-028, DN-REG-107] |\n| F17. Derivability | For finitely many yes-or-no queries that can be asked together, with constants: a query is determined exactly when it has a finite derivation. Finding or evaluating that derivation is a separate matter. | the assumptions to list in a formulation: finitely many cases and queries, the constant 1, R1; which derivation `recover` gives is still to be said | 3.7, 3.12 | [DN-REG-108, DN-REG-109, REG-F17, FX-B1-01, R1-register-013, DN-REG-113] |\n| F18. The turn | The turn by a leaves x alone when the two are silent and adds a to x when they compare positively. It undoes itself, since nothing is other to itself, and keeps every pairing. | it is an ingredient of the law of execution, not yet a law: nothing says which turns occur, when, or what record they leave; irreversible steps are still to be supplied | 3.3, 3.4, 3.12 | [DN-REG-114, T-reg-09, DN-REG-115, T-reg-07, R1-register-036] |\n| F19. The crossing | An actor passes through another factor and their total transformation is kept: (a, x) becomes (x turned by a, a). It is an algebraic rewrite rule; crossings met the braid relation in every tested case. | executing the rewrite requires an admitted interaction; it is a certified replacement, permitted only where the formulation admits it | 3.11, 3.12, section 5 | [DN-REG-119, R1-register-037, DN-REG-121, DN-REG-122] |\n| F20. Trace | A trace is an ordered collection of enacted interactions. Traces are all finite sequences of admitted actions; this supplies the successors that D4 asked for. | which actions may extend a trace (A1), and which one is enacted (A2); one word for action and interaction | section 1, 3.7, 3.9 | [DN-REG-123, DN-REG-124, T-reg-15, DN-REG-126] |\n| F21. Trace becomes a query | With its continuation left open a trace is a query. Traces with the same view under every continuation are one class. Verified by the entry on 300 machines: the classes are the least machine's states. | the observation map *view*: whether the law of execution supplies it; which continuations are admitted (A1); finitely many states, or a bound, for a decision | section 1, 3.9 | [REG-F21a, DN-REG-127, DN-REG-128, DN-REG-129, R1-register-038, R5-rival-023, DN-REG-131] |\n| F22. State emerges | The state is the class of traces with the same observable futures. Its update follows from the definition; the entry calls the determinism of the update a theorem, not an assumption. | O22.1, the open claim: that every recursively generated comparison query necessarily enacts itself as a trace; its strong form conflicts with the D6 amendment unless the law can itself be derived | 3.9, 3.11 | [DN-REG-132, DN-REG-133, REG-F22, DN-REG-134, T-reg-10] |\n",
+   "reason": "Fixed addition. Seven of the 29 entries were never cited (F1, F3, F4, F6, F7, F10, F13) and most others for one sentence. Each row was written from the entry's text.md, read in full; each *verified* is the entry's own word. The column of uses gives the state of the file with the other changes of this package applied; see not_done for the cells that depend on them."
+  },
+  {
+   "part": "C3",
+   "kind": "addition",
+   "old": "why a question exists at all: \"Supplied origin or a further generative law\" [T-main-27].",
+   "new": "why a question exists at all: \"Supplied origin or a further generative law\" [T-main-27].\n\n**The open items that the register itself lists.** The table gives the register's own account: what each numbered item asks, and what a later entry of the register says of it; it does not say what is open today [R1-register-021, DN-REG-01].\n\n| Item | What is open | Entry | Does this file speak of it, and where | Ids |\n|---|---|---|---|---|\n| O1.1 | whether a query means its outcome only, or also the computation that gave it; F13 answers: both, kept apart | D1; F13 | yes: 3.12 | [DN-REG-09, DN-REG-88] |\n| O1.2 | what the arguments can range over; the quantum reading needs finitely many | D1 | partly: 3.7 has finitely many cases as a condition | [DN-REG-09] |\n| O1.3 | what arguments are, if queries are the only expressions | D1 | no, beyond the table of 3.12 | [DN-REG-09] |\n| O1.4 | how it is kept that every query answers; D3 answers: every term is a finite tree | D1; D3 | no, beyond the table of 3.12 | [DN-REG-10, DN-REG-18] |\n| O1.5 | results of more than one bit; F11 answers: tuples of named queries | D1; F11 | partly: 3.7 (a tuple of outcomes) | [DN-REG-10, DN-REG-83] |\n| O1.6 | whether a query may have effects | D1 | no, beyond the table of 3.12 | [DN-REG-10] |\n| O2.1 | what the atomic queries are; D3 answers: one, the input | D2; D3 | yes: 3.12 | [DN-REG-15, DN-REG-18] |\n| O2.2 | sums of the atoms reach only their linear combinations, so AND must be supplied or added; D5 adds `change` | D2; D3; D5 | yes: row 6 of section 1, 3.3 | [DN-REG-16, DN-REG-19, REG-D5] |\n| O2.3 | whether two terms with the same outcomes are one query with one trace; D3 answers for traces, if terms are not merged: the trace follows the tree | D2; D3 | yes: section 1 (cost by the written term), 3.12 | [DN-REG-16, DN-REG-23] |\n| O3.1 | what an input denotes; the amendment answers: a probe from a supplied comparison | D3 | yes: 3.3 | [DN-REG-22, A-obl-003-004] |\n| O3.2 | where meaning lives, if an outcome says so little about a program | D3 | partly: 3.12 (meaning and derivation) | [DN-REG-22] |\n| O3.3 | where nonlinearity and constants come from | D3 | yes: 3.3, 3.10 | [DN-REG-22, DN-REG-19] |\n| O3.4 | the exact form of the supplied relation, and how a probe is named; F3 answers: by its anchor | D3; F3 | yes: 3.3 | [DN-REG-20, mp-register-006] |\n| O4.1 | what a record is: a function, an equivalence, or itself built from queries | D4 | no, beyond the table of 3.12 | [DN-REG-27] |\n| O4.2 | deciding the rule: one pass over finitely many cases; not in general over unbounded cases | D4 | partly: 3.7 | [R1-register-035] |\n| O4.3 | state, memory and reuse need steps, and no construct yet supplies them; F20 answers with the sequences of admitted actions | D4; F20 | yes: 3.7, 3.9 | [R1-register-002, DN-REG-124] |\n| O4.4 | whether a quantum form of the rule is intended | D4 | partly: 3.7 (the theorem says nothing of quantum recovery) | [DN-REG-28] |\n| O4.5 | which counterexample the checker returns; F15 answers, once adopted: the least pair | D4; F15 | yes: 3.7 | [DN-REG-28, B1-base-and-code-007] |\n| O5.1 | the constant 1: a supplied probe, or part of the grammar; D5 reads constants as available inputs, and F4 calls that an added assumption | D5; F4 | yes: 3.10 | [DN-REG-37, DN-REG-32, DN-REG-54] |\n| O5.2 | whether cost is the number of `change` nodes and a repeated product is paid twice; F11 answers: a named result is paid once | D5; D7; F9; F11 | yes: 3.10 | [DN-REG-37, DN-REG-46, DN-REG-83] |\n| O5.3 | meaning has a normal form, and cost belongs to the term | D5 | yes: section 1 | [DN-REG-37, T-reg-13] |\n| O6.1 | what an interaction is; the entry calls it the only place where time enters | D6 | partly: 3.11 | [DN-REG-44] |\n| O6.2 | the quantum operations must be derived; measurement and superposition are not yet derivable from anything stated | D6 | partly: 3.15, from other sources | [R1-register-009] |\n| O6.3 | seven derivations owed; later entries say that they discharge six rows (the four distinctions, neutrality, fusion, pairing, turn, crossing); by a message of 18 December charge was still without one | D6; F5 to F8; F18; F19 | no, beyond this table | [R1-register-007, DN-REG-59, DN-REG-62, DN-REG-65, L07-obl-language-011, DN-REG-114, R1-register-037, R1-register-011] |\n| O7.1 | what `recover` returns: a bit, or a bit with a certificate; F15 answers, once adopted: the least failing pair; F17 adds that it can give a derivation | D7; F15; F17 | yes: 3.7 | [DN-REG-47, DN-REG-112] |\n| O7.2 | the form of a record: a tuple of queries, or a partition given from outside | D7 | yes: section 1 | [DN-REG-47, T-reg-19] |\n| O7.3 | `recover` is decided in one pass only over finitely many cases | D7; F15 | partly: 3.7 | [DN-REG-47, DN-REG-101] |\n| A1 | the law of execution: which interactions can happen; a model assumption, pending; F20 leaves open which actions may extend a trace | D7; F12; F20 | yes: section 1, 3.11, gaps 7 and 8 | [REG-D7c, R1-register-015, T-reg-15] |\n| A2 | selection: which permitted interaction is enacted; an operational requirement, pending | D7; F12; F20 | yes: section 1, 3.11, gap 9 | [REG-D7d, R1-register-015, T-reg-15] |\n| OF.1 | whether the constant 1 is available: it cannot always be built | F4; F5; F9 | yes: 3.10 | [DN-REG-56, DN-REG-54, DN-REG-60] |\n| OF.2 | finitely many items; finite rank is not implied by the start | F4; F7 | partly: 3.3 (finite rank), 3.7 (finitely many cases) | [DN-REG-56, A-obl-003-017] |\n| OF.3 | a proposed quantum model of otherness: the commutation of signed operators | F4; F8 | no, beyond the two tables | [DN-REG-56, DN-REG-70] |\n| R1 | controlled placement: the assumption that the product needs; not a consequence of F1 to F8 | F9; F12; F17 | yes: row 6 of section 1, 3.3, gap 4 | [T-reg-03, R1-register-014] |\n| O13.1 | when the difference between two derivations of one profile acts: only once interactions consume, disclose or alter permissions | F13 | yes: 3.12 | [DN-REG-91] |\n| O14.1 | where the required equality sits in a formulation | F14 | yes: 3.12 | [DN-REG-96] |\n| O22.1 | the open claim: every recursively generated comparison query necessarily enacts itself as a trace; in its strong form no law is added, which conflicts with the D6 amendment unless the law can be derived | F22 | yes: 3.11 | [REG-F22, T-reg-10] |\n| not numbered | the observation map *view*, and whether the law of execution supplies it; the translation of the force results to the four names; one word for action and interaction | F21; F16; F20 | the first: section 1, 3.9; the second: 3.7; the third: no | [R1-register-038, DN-REG-106, DN-REG-126] |",
+   "reason": "Fixed addition. One row for each item that the register numbers (27 items O1.1 to O7.3, the two pending admissions A1 and A2, OF.1 to OF.3, the assumption R1, O13.1, O14.1, O22.1) and one row for three open points without a number. Where a later entry of the register says that it settles, resolves or supplies an item, the row says so in the register's words; the table makes no claim about today."
+  },
+  {
+   "part": "A2b",
+   "kind": "addition",
+   "old": "Things, and one comparison that is never true of a thing with itself, is mutual, and is true at least once [REG-F2, L03-the-start-052].",
+   "new": "Things, and one comparison that is never true of a thing with itself, is mutual, and is true at least once [REG-F2, L03-the-start-052]. The register asks nothing more of the things: they \"may be specified entirely by their relationships\" [DN-REG-49]. Its words for the rest of this step: a *query* is the comparison read from one fixed thing, its anchor; the thing that it is put to is the *probe*; the outcomes over all probes are the *profile* of the query [mp-register-006].",
+   "reason": "Entries F1 and F3, never cited. F1 line 3 in full: \"`U` is the collection of available items. Items have no required internal representation; they may be specified entirely by their relationships.\" F3 line 3: \"`q_a(x) = D(a, x)`. `x` is the probe, `q_a(x)` the outcome, the outcomes over all probes the profile.\" The thread uses probe and profile from row 2 on and never says what they are."
+  },
+  {
+   "part": "A2b",
+   "kind": "addition",
+   "old": "For a comparison through two probes, to require zero on each thing with itself is to require identical probe profiles [BD-G5-05].",
+   "new": "For a comparison through two probes, to require zero on each thing with itself is to require identical probe profiles [BD-G5-05].\n- **What the laid-down rule gives, by the register's own count.** The distinct queries are the sums of rows of the comparison table. Their number is two to the rank of the table, and the rank \"is always **even** and ≥ 2\" [DN-REG-52]: 4, 16, 64 and so on, the four profiles being the case of rank 2 on one frame [DN-REG-66]. Depth gives nothing more: \"depth adds no expressive power beyond the row space\" [DN-REG-55]. The entry calls this verified, on 3000 random tables of at most seven things and on the complete graphs of two to seven things. That is its own account of a session cell; the register holds no proof file and no test for it [DN-REG-52, X-code-obl-013]. Finite rank is not implied by the start: it follows from finitely many things \"or must be assumed\" [A-obl-003-017].",
+   "reason": "Entries F4 and F7, never cited. The count of what recursion gives is the first structure result of the register and the thread has no sentence for it (searched: rank, even, row space, 2^rank). F4 line 13: \"Distinct queries = row space of D; their number is exactly `2^rank(D)`, and `rank(D)` is always **even** and ≥ 2 (witnessed positivity).\" F7 line 13: \"`|V| ∈ {4, 16, 64, …}`. F5 is the r = 2 case seen on one frame.\" F7 line 15 gives the assumption. The status is the entry's own: a session cell with random tables."
+  },
+  {
+   "part": "A2b",
+   "kind": "addition",
+   "old": "With sums come the four profiles [REG-F5, L03-the-start-056], three of which force the fourth [T-dict-18], and the pairing [REG-F8b].",
+   "new": "With sums come the four profiles [REG-F5, L03-the-start-056], three of which force the fourth [T-dict-18], and the pairing [REG-F8b]. In the register one positive pair is enough for the four, and the names hang on the order of the pair: to swap its two things swaps *is* and *is not* and leaves *both* and *neither* [DN-REG-59, R1-register-062]. Of the pairing the register reports three properties, verified on 1323 random tables by its own account. It depends only on the profiles. It pairs every profile with itself to zero. And \"every nonzero profile pairs to 1 with some profile\" [DN-REG-68]. Its stated consequence: the generated profiles with the pairing are \"a symplectic space over GF(2) of even dimension\" [DN-REG-69], that is a binary space with a pairing that is zero on each thing with itself and hides nothing.",
+   "reason": "The sentence cited F5 and F8 for one clause each. F5 line 18 (the names need an ordered frame) and the three verified properties of F8 (lines 18 to 23) with its consequence (line 25) are not in the thread. That the pairing hides nothing appears in the thread only as a condition of single studies (3.7, 3.9); the register states it of the generated profiles, as verified by random trials and with a two-line proof (pairing with a generator is evaluation at a probe)."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "With n bit readings on every input except the all-zero one, the constant yes then costs exactly n minus 1 paid steps [ST-B057-023].",
+   "new": "With n bit readings on every input except the all-zero one, the constant yes then costs exactly n minus 1 paid steps [ST-B057-023]. The register meets the same point at its start. From the comparison and sums alone the constant 1 is not always there: by entry F4 it can be built when every two of an even number of things are other, and not for an odd number [DN-REG-54]. The silent query can always be built, \"unlike the constant 1\" [DN-REG-62]. One positive pair gives a constant on its own two things only: over all things the same query was constant in 453 of 1809 random trials, by the entry's account, \"so a global constant remains an assumption\" [DN-REG-60]. With sums and products and no constant, the functions of the probes that are reached are exactly those that say no where every probe says no, in 300 of 300 trials of the register [R1-register-051]. The register files this as its open item OF.1 and makes the constant a component that a formulation must state [DN-REG-56, R1-register-014].",
+   "reason": "Entries F4, F5 and F6, with D5. The task named this as missing; it is. Step 3.10 says that constants are free by convention and has the price of a missing constant from a study; it does not say that the register found the constant unreachable in general and made it an assumption. F4 line 15, F6 line 3, F5 line 17, D5 line 37, F4 line 20, F12 line 14. The study result that the thread already has (one all-zero case added) and the register's reach result (all functions with value 0 at the all-zero pattern) say the same from two sides; I do not write that one follows from the other."
+  },
+  {
+   "part": "B4",
+   "kind": "addition",
+   "old": "One repo names the aim in three words, \"quantum reasoning language\" [L07-obl-language-002].",
+   "new": "One repo names the aim in three words, \"quantum reasoning language\" [L07-obl-language-002].\n- **Meaning and derivation are kept apart.** In the register the profile of a query is its meaning and its derivation is its trace: \"Equality of meaning is profile equality; traces are defined on derivations.\" [DN-REG-88]. Its example: `a` and `[[a,b],b]` have the same profile and different traces [DN-REG-87]. For that reason the entry forbids silent rewriting. The reference semantics must not simplify the second into the first: \"Optimizations are permitted only as separate, explicit transformations that report themselves.\" [DN-REG-89]. One point is left open there (O13.1). Without interactions only cost and trace tell the two apart; the difference \"becomes operational only once\" the permitted interactions consume, disclose or alter permissions [DN-REG-91].",
+   "reason": "Entry F13, never cited. The task named it. Nothing in the thread says that the register keeps a profile and a derivation apart and forbids silent rewriting (searched: rewrit, derivation, profile equality, optimi). F13 lines 12, 16, 20 and 26. It belongs in 3.12 beside the bullet on determinism, since the entry gives it as a requirement of determinism."
+  },
+  {
+   "part": "B4",
+   "kind": "addition",
+   "old": "Lean, by the dossier [J-extra-000-052].",
+   "new": "Lean, by the dossier [J-extra-000-052].\n- **Six equalities, and what a compiler owes.** The register tells six equalities apart: the same construction (syntactic); the same outcomes on every admitted case (extensional); the same behavior under every authorized continuation (mechanical); the same required ports (trace); the same relevant costs (resource); and interchangeable inside every permitted surrounding computation (contextual) [DN-REG-92]. \"A compiler must establish the equality required by the formulation before replacing one expression with another.\" [A-obl-003-022]. Where there are no interactions, equal outcomes make two expressions interchangeable for outcomes, not for cost; the entry argues this and does not mark it verified [DN-REG-94]. Mechanical and contextual equality depend on the permitted interactions. Once continuations are unbounded they are in general undecidable, so they must be established \"by certificate, not search\" [DN-REG-95]. Where the required equality sits in a formulation is open (O14.1) [DN-REG-96].",
+   "reason": "Entry F14 is cited in the thread for one sentence (determinism). Its six equalities, the duty of a compiler, the relations among the six and the open item O14.1 are not in the thread (searched: extensional, syntactic, contextual, mechanical). F14 lines 5 to 10, 14, 16 to 21, 25 to 27, 31. The next bullet of the thread (what compiling cannot do) opens with two words that are equal under one boundary and differ under another; the six equalities are the register's frame for that."
+  },
+  {
+   "part": "B1",
+   "kind": "addition",
+   "old": "The register calls this \"The central semantic judgment.\" [REG-F15a].",
+   "new": "The register calls this \"The central semantic judgment.\" [REG-F15a]. It holds for outcomes of any type, and for a tuple of outcomes exactly when it holds for each one [A-obl-003-023, DN-REG-99]. What a record fixes, it still fixes after any further function. The register calls the passage of the check through `other` and `change` a special case of this, and draws the consequence that \"checking the leaves (probes) suffices to check every program\" [R1-register-057, DN-REG-99]. Read one record value at a time the rule is force: by the register's trials the judgment holds exactly when no record value is undetermined [DN-REG-104]. The register reduces seven constructions to the one rule (force, recovery, memory, reuse, state, minimality, the counterexample) and says of them: \"None needs a separate primitive instruction.\" [REG-D4c, DN-REG-25, DN-REG-26]. For three of the seven it lacked the steps at that point: \"No construct yet supplies steps or traces.\" [R1-register-002]. Its later entries on traces supply them, with the law of what may happen left open (3.9) [DN-REG-124, T-reg-15].",
+   "reason": "Entries D4, F15 and F16. The thread cites D4 for one row of its table (state) and F15 for two sentences. Not in the thread: the table of seven uses with the amendment (D4 lines 11, 20 to 30); that the check passes through both operations so that the probes suffice (D4 line 17, D5 line 39, F15 line 12); tuples (F15 line 11); the equivalence of the judgment with force at every value (F16 line 17). The sentence of section 1 that the recovery test is the base of the other bodies has its source here, with the register's own condition (steps are supplied; O4.3, F20)."
+  },
+  {
+   "part": "B1",
+   "kind": "addition",
+   "old": "The cost is a separate matter [REG-F17].",
+   "new": "The cost is a separate matter [REG-F17]. The register says how far apart the two are. To decide whether an answer is fixed is \"one grouping pass\" [R1-register-034] over finitely many cases. A derivation read off the normal form \"may use up to `2^|S|` products\" [R1-register-034], S being the set of questions, and to find a derivation with the fewest paid steps is a search [R1-register-034]. When the answer is fixed the checker can give a derivation as its certificate, and when not, the least pair that collides [DN-REG-112, B1-base-and-code-007]. Which derivation it gives is still to be said; the proposal makes \"no optimality claim\" [DN-REG-113].",
+   "reason": "Entry F17 is cited for its statement, its trial and its sentence on cost. Its consequences are not in the thread (searched: grouping, 2^|S|, constructive, optimality): F17 lines 20 and 21. They give the register's own form of row 10 of section 1 (fixed, yet not free to build)."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "State is then the class of traces with the same futures [REG-D4h].",
+   "new": "State is then the class of traces with the same futures [REG-D4h]. The entries give the step in full. Traces are all finite sequences of admitted actions; a trace with its continuation left open is a query whose probes are the continuations; two traces are one state when every continuation gives the same view [DN-REG-124, DN-REG-127]. The update of the state is then no added law. It is the associativity of putting traces end to end: \"Determinism of state update is a theorem, not an assumption.\" [DN-REG-133]. By the register's own trials on 300 random machines the classes are as many as the states of the least machine, and continuations no longer than the number of states decide [DN-REG-128, DN-REG-129]. Two things are supplied. One is the observation map, *view*: it \"belongs to the formulation\" [R1-register-038], and whether the law of execution supplies it is asked and not answered. The other is which continuations are admitted: until the law of execution says, the classes are taken over every sequence [R5-rival-023].",
+   "reason": "Entries F20, F21 and F22 are cited for one sentence each. Not in the thread: the free monoid of traces as the supplied successor structure (F20 line 4); the state update as a theorem (F22 lines 11 to 13); the three verified properties (F21 lines 10 to 13); and the two things that the register says are supplied, the observation map and the admitted continuations (F21 lines 18 and 19). Without the last two the sentence of the thread reads as if state followed from the rule alone."
+  },
+  {
+   "part": "B3",
+   "kind": "addition",
+   "old": "The strong form conflicts with the register unless the law itself can be derived [T-reg-10].",
+   "new": "The strong form conflicts with the register unless the law itself can be derived [T-reg-10]. If the two laws are admitted and not derived, the register fixes their form in advance. The law of execution, a model assumption, must be a function of the record or trace and the interaction, \"with no unspecified choice\" [DN-REG-48, REG-D7c]. Selection, an operational requirement for agents that act by themselves, must be a total function of the agent's record \"with a fixed, specified tie-break\" [DN-REG-48, REG-D7d]; chance is admitted \"only as an explicit seed in the record\" [DN-REG-48]. The register places the risk there: the static core \"is deterministic by construction\", and the two laws \"are not, unless specified that way\" [L07-obl-language-008].",
+   "reason": "Entry D7. The thread cites D7 for the grammar, the judgment and the rule of admission. Its list of the two pending admissions with their kinds (lines 27, 28) and its requirements on their form (lines 36 to 40) are not in the thread (searched: tie-break, seed, unspecified). They say what the register would accept as an answer to the open point if the laws are not derived."
+  },
+  {
+   "part": "B2",
+   "kind": "addition",
+   "old": "For `compose` the list gives the charge and no folded form, and it says that these charges are for the declared formation calculus [X-hole-000-016].",
+   "new": "For `compose` the list gives the charge and no folded form, and it says that these charges are for the declared formation calculus [X-hole-000-016].\n- **The register's own first prices.** Sums and constants give 8 of the 16 yes-or-no functions of two inputs, the affine ones; one product gives all 16, and each of the other 8 is one AND inside free wrapping. By the entry's reckoning AND, OR, NAND, NOR and implication then \"all cost exactly 1\" [DN-REG-31, DN-REG-30]. Entry F10 lists ten operations of ordinary logic with their price: false, true, not, exclusive or and equality at no `change`; and, or, nand, implication and the conditional at one each [DN-REG-77, DN-REG-78]. The table is of pure expressions: \"A conditional over destructive actions needs separate execution semantics (A1).\" [DN-REG-79]. The first program is the full adder, written with two `change` and then with one; one is least, since the carry is not affine [DN-REG-80, DN-REG-81, DN-REG-82]. Each of these is marked verified in a session cell, by the entries' own account [DN-REG-31, DN-REG-79, DN-REG-82]. The count is of distinct products in a program with named results: \"A named result is paid once.\" [DN-REG-83].",
+   "reason": "Entries F10 (never cited) and F11, with D5. The thread has the price rule and no price from the register itself (searched: full adder, affine, NAND, implication, truth table). D5 lines 11 to 18, F10 lines 3 to 18, F11 lines 3 to 24. These are the register's worked cases of row 10, each exact for its own small function, with the status of a session cell."
+  },
+  {
+   "part": "B1",
+   "kind": "addition",
+   "old": "One table of 21 December uses the four names for the force results, with a warning [L05-force-and-complexity-058].",
+   "new": "One table of 21 December uses the four names for the force results, with a warning [L05-force-and-complexity-058]. The register gives a translation of its own, proposed \"for author confirmation\" [DN-REG-106]: on one frame *is* and *is not* both read as undetermined, *both* as forced true, *neither* as forced false, and the empty frame as infeasible. \"The map is **not** a bijection\" [R1-register-028]: the two names that differ only in which probe says yes fall together, and infeasible has no name. The pairing of **my check** M8 above is another one. There *both* falls on undetermined and *neither* on infeasible, as in a note of 22 December [R1-register-030]. With two pairings in the record, a name alone does not say which force result is meant (**my reading**).",
+   "reason": "Entry F16 lines 21 to 29. The thread quotes the warning and not the translation that the register proposes. The thread's own two-bit coding (M8 in tools/thread_math_check.py: no case to neither, yes only to is, no only to isn't, both to both) is a different pairing from the register's (is and isn't to undetermined, both to forced true, neither to forced false). The Drive note THE-OPERATIONAL-SPINE.md line 64 uses the first pairing (\"Neither marks infeasibility\"). A reader of 3.7 could take M8 for the register's translation."
+  }
+ ],
+ "digests": [],
+ "obl_rows": [],
+ "bearing_on_main_statement": "Read against the 29 entries, the main statement stands. No sentence of the register contradicts a sentence that section 1 states in its own voice. One sentence of the register stands against a sentence that section 1 quotes (point 5). Six things bear on the main statement and on the short form.\n\n1. The register has one part of the main statement in its own words, that a result holds under its declared conditions. Entry F12: the constant, R1, finiteness, the law of execution and selection are components of a formulation, and \"A result holds relative to its 𝓕.\" [R1-register-014]. The session holds its own addition on this for section 1; I return nothing on F12 for part A1.\n\n2. The sentence of the short form that the recovery test is the base of the other bodies has a source that section 1 does not cite. It is the table of entry D4 with its amendment, \"None needs a separate primitive instruction.\" [REG-D4c], and the reading of entry F21, \"Every construct in the D4 table is now derived.\" [REG-F21b]. The register's own condition goes with it. Three of the seven uses need steps: \"No construct yet supplies steps or traces.\" [R1-register-002]. Entry F20 supplies them as all sequences of admitted actions and leaves the law open [DN-REG-124, T-reg-15]. Entry F21 adds an observation map that belongs to the formulation [R1-register-038].\n\n3. The first bullet of the short form joins two statements of 18 December as its own reading: what there is to compare, and what must be kept. The opening paragraph of the register's foundation has both in one text, with a third: \"The fundamental mathematical operation is comparison. The fundamental computational problem is preservation. The fundamental resource is the ability to construct a distinction that was previously expensive or inaccessible.\" [T-reg-01]. The third is the side of price (rows 6 and 10). The reading of entry D6 counts four things as the core, not one statement: \"The core stays: probes (supplied comparison), `other`, `change`, and the preservation judgement.\" [REG-D6b].\n\n4. The open point. The register has it from both sides. The amendment of D6 says of execution and selection: \"Neither is a consequence of static comparison alone.\" [REG-D6a]. Entry F22 keeps open the claim that every recursively generated comparison query necessarily enacts itself as a trace [REG-F22], and notes that the strong form conflicts with that amendment \"unless the law is itself derivable\" [T-reg-10]. Section 1 cites neither in its bullet on the open point; step 3.11 does. The register's list of what a result must state is: the constant, R1, finiteness, the law of execution, selection [R1-register-014]; beside it the observation map of F21 [R1-register-038] and the required equality of F14, open item O14.1 [DN-REG-96]. The open point of section 1 names the family of questions, selection, persistence, weights and one realization. Each list has members that the other lacks. The register has no weights: it admits chance only as an explicit seed in the record [DN-REG-48]. The short form does not name the constant, finiteness, the observation map or the required equality. For the case that the two laws are admitted and not derived, entry D7 fixes their form [DN-REG-48].\n\n5. One sentence of the register stands against a sentence that section 1 quotes. Register, entry D7, of the judgment recover: \"It is _external_: it judges programs and is not itself a query, so it cannot appear inside `q`.\" [A-obl-003-011]. Entry D4 says the same: \"This is a _judgement_, not an expression.\" [REG-D4k]. Section 1, quoting the standard of 20 December: \"Everything that occurs in an expression is .obl. The language is the logic is the math is the meaning is the memory.\" [B-recovery-exports-000-004]. In the register the logic, that is the judgment, stands outside the expressions. Section 1 gives its sentence as a standard and not as a result, so no sentence that the thread asserts is false by this. But the short form does not say that the register's form of the language fails the standard at this point, and step 3.12 says only that the later program has the judgments as words.\n\n6. Scope. The 29 entries hold rows 1, 2, 3 (as a map on profiles), 6, 8 and 9 of the tables of section 1, and the count of row 10; they name rows 11 and 12 as the two pending admissions. They hold no sign table (row 5): where signed operators appear (the proposal OF.3 of F4, and notes of F8, F9 and F18) the register marks it as proposed or as background, and takes fusion as their product only up to phase [DN-REG-56, DN-REG-70, W2-s08-e9, DN-REG-118]. They hold nothing on the cone (row 7): entry D6 files geometry at library level and complexity classes outside the language [DN-REG-42]. Of rows 13 to 19 they have no result: permissions, disclosure and consumption are named as effects of interactions that are still to be supplied, in the reuse row of D4, in F13 with its open item O13.1, and in F18 [DN-REG-25, DN-REG-87, DN-REG-91, R1-register-036]. The least repair of row 8 and of step 5 of the loop (as many labels as the largest set of answers in one record value) is not in the 29 entries. It stood in entry F24, which was rolled back on 18 December [R1-register-023, A-obl-003-033]. The entries keep another least thing, the coarsest sufficient record [R1-register-022, DN-REG-100].\n\nStatus. Every entry has the status supplied, with no Lean file and no test [X-code-obl-013]. Each verified is a check in a session cell, by brute force or by random trials, and the cells are not in the register folder. The preamble of the first layer says that nothing in it is final until a named milestone [DN-REG-01]. Section 1 cites entry D5 for the price of `change`; D5 itself says that no cost model had been written down yet [DN-REG-36], and the price is stated by D7 and F9 [DN-REG-46, DN-REG-72].\n\nThe session's addition for part A1 on entry F12. I read its first form (23 December, 23:53 UTC) and its revised form (24 December, 00:16 UTC, F12-addition.md and patch 21 of manual-patches.json). In the first form I found two sentences that did not hold against the record. One said that versions 1 to 4 had not cited the entry: every version cites it in section 4, in one table row with [REG-F12a, REG-F12b] (the session's saved copies v1-THREAD-C.md line 8, v2-THREAD-C.md line 12, v3-THREAD-C.md line 14, v4-THREAD-C.md line 27). The other put the whole open point into the fourth element of the formulation: the register puts only its two open laws there [R1-register-015]. Both sentences are gone from the revised form, which another checker had corrected while this check ran. Against the 29 entries I find no sentence of the revised form wrong. Two things of the register are not in it and could stand there or in 3.12: the register's own list of the five components that a formulation must state (the constant, R1, finiteness, the law of execution, selection) [R1-register-014], and the required-equality component that entry F14 asks for, open item O14.1 [DN-REG-96].",
+ "contradictions": [],
+ "evidence_records": 143,
+ "evidence_all_exact": true,
+ "not_done": "Done. Read in full: the seven preambles, the 29 text.md files (737 lines), the 29 status files, README.md, ORDER.tsv and the archive file of the register; the table of 32 words of the dictionary file; the thread parts A1, A2a, A2b, B4, C1 and C3; B1 to its line 52; B2 lines 1 to 20 and 84 to 128. The other parts (A2c, B3, B5, B6, B7, C2, C2b, C4, and the rest of B1 and B2) were searched for entry names, record ids, key words and numbers, and the paragraphs found were read. Not done. (1) I did not read every paragraph of B3 (3.11), of B2 lines 21 to 83, of B1 from line 53, or of A2c, C2, C2b, B5, B6, B7 and C4. Where in_thread says no, it means: not found by search there. A statement of the register may stand in those parts in words that the searches missed. (2) Nobody reran a session cell. The cells are not in the register folder, and each verified is the entry's own claim. The register has no Lean file and no test, so there was nothing to compare. (3) No change is returned for A1, B6 or B7. What bears on A1 is in bearing_on_main_statement. The list of contradictions is empty: I found no sentence of the thread that is wrong against the register and that a replacement could not correct. The two faults that I found in the first form of the session's F12 addition were corrected by the session before I finished. (4) The archive file with the rolled-back entries F23 and F24 is not one of the 29 entries. I read it and say in bearing_on_main_statement what it means for row 8; I return no change on it. (5) I compared the rules of eight dictionary words with the register by reading the two texts. I did not open the Rust or Lean files of the reference program for this. (6) The column of uses in the two tables gives the state of the file with every change of this package applied. If the second agent drops a change, these cells must follow. The replacements are numbered from 0 in the list, corrections first. Table 1 (replacement 7), column of uses: F1 and F3 rest on replacement 9; F4 and F7 (3.3) on 10; F5 and F8 (3.3) keep their old use and gain from 11; F4, F5, F6 and F12 (3.10) rest on 0 and 12; F13 on 13; F14 on 14; D4 and F20 (3.7) and the wider use of F15 and F16 on 15; F17 on 16; F20, F21 and F22 (3.9) on 17; D7 (3.11) on 18 and 1; D5, F10 and F11 (3.10) on 19; F8, F10 and F15 to F19 (3.12) on 4; F12 (3.3) on 2; F19 (section 5) on 6; F12, D7, F14 and F21 (section 1) on the session's own addition for A1 (F12-addition.md, patch 21 of manual-patches.json), which is not in a part file yet. The words not cited before this pass in seven rows describe the part files as I found them. Table 2 (replacement 8): the cells with 3.12 for O1.1, O2.3, O3.2, O13.1 and O14.1 rest on 13 and 14; 3.7 for O1.5, O4.3, O4.5 and O7.1 on 15 and 16; 3.10 for O5.1 and OF.1 on 12; 3.3 for O3.4 and OF.2 on 9 and 10; 3.9 for O4.3 and for the observation map on 17; 3.7 for the translation on 20; section 1 for O7.2 and for the observation map on the session's own addition for A1; and the cells that say beyond the table of 3.12 rest on table 1."
+}

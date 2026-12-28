@@ -1,0 +1,198 @@
+{
+ "part": "S7-changes",
+ "checked": 17,
+ "problems": [
+  {
+   "sentence": "Only in the D7 text. (row 3, column 2)",
+   "verdict": "wrong",
+   "why": "No citation, and the evidence index contradicts \"only\". The same grammar with `recover(record, query)` is in a message of 2026-12-18 20:59 UTC [03-observatory-00708], in spec items F15 and F17 [W2-s09-e2], in the Dec 20 blueprint PDF, p.15 [J-extra-000-001] and in a Dec 20 blueprint supplement [B-recovery-exports-009-012]. The .obl complete edition keeps `recover` as the judgement of the theory and says the reader tests it with `covers` [X-code-obl-elsewhere-008] (I read that line in the file). The parser itself calls `recover` a \"retired v8 token\" [X-code-obl-017], so it was also a word in v8. Two checkers gave the write-up's sentence the verdict HOLDS (W2 statement 9, W4 statement 14); the code reading adds to it and does not overturn it.",
+   "fix": "`recover(record, query)` is the one outside judgement of the small D7 grammar, and the Dec 20 blueprint repeats it [X-code-obl-011, J-extra-000-001]. The 32-word reader has no such word [X-code-obl-017]. The .obl complete edition (file not dated) says: \"The judgment `recover(R,q)` is tested on finite tables with `covers(R,q)`.\" [X-code-obl-elsewhere-008]"
+  },
+  {
+   "sentence": "The built 32-word tool rejects `recover`. (row 3, column 2)",
+   "verdict": "overstated",
+   "why": "The code reader read the parser source (ast.rs line 214; I read it too). Nobody ran the tool. The code report says the Rust code cannot be built from this collection, because it needs a crate from obelisk-v8 that is not here [X-code-obl-043], and the binaries were left on the original computer [X-code-obl-045]. \"Built\" is the reader's word for \"written as code\", and here it reads as \"a working program was tried\".",
+   "fix": "The source code of the 32-word tool rejects `recover` as a retired word [X-code-obl-017]. Nobody ran it: the code cannot be built from this collection [X-code-obl-043]."
+  },
+  {
+   "sentence": "`covers` returns only a count. (row 4, column 3)",
+   "verdict": "overstated",
+   "why": "X-code-obl-023 says that on a collision `covers` returns the two case numbers, the shared record, the two answers and a count (dictionary.rs lines 1065 to 1072; I read them). So \"only a count\" is true of the repair and false of the output. The check of that reading (X-code-obl.json, weakened 023) adds that the word `encode` returns a least cost and a covering set of columns, \"the nearest thing in the Rust to a constructed minimum repair\". The sister tool obelisk-local gives the bits needed even when no probes are offered [X-code-local-012].",
+   "fix": "On a collision, `covers` returns the pair, the shared record, the two answers and a count. It returns no new probe [X-code-obl-023]. obelisk-local also gives the number of extra bits needed when no probes are offered [X-code-local-012]."
+  },
+  {
+   "sentence": "No program read cycles through the steps. (row 2, column 2, against \"One test, run in a loop\")",
+   "verdict": "overstated",
+   "why": "True as far as it goes: both code checks say no code runs steps 1 to 6 as a cycle. But the row sets this against \"One test, run in a loop\", which checker W1 marked HOLDS as a description of the texts (the glossary says test, CANON.md says loop, step 6 says repeat). The row also leaves out the loops that the code readers did find. Core's `finite` refines the record classes until nothing changes and then tests once more; the Core check maps that to step 6 [X-code-core-020]. obelisk-local does one extra pass [X-code-local-019]. The check of the .obl reading says the wide form of this sentence is \"wider than the scope\" (X-code-obl.json, weakened 029) and names two more repeat-until-settled loops (exchange.py, `compile`). As written the row can be read as \"it is not a loop\", which the record does not decide.",
+   "fix": "The texts say test and loop [W1-s01-e1, W1-s01-e3]. No program read runs the six steps as a cycle [X-code-obl-029, X-code-core-062]. Core's `finite` does refine the record classes until nothing changes, then tests once more [X-code-core-020]. Core is a menu of operations. The caller orders them. The test is one item, `finite` [X-code-core-006]."
+  },
+  {
+   "sentence": "The other is from Dec 10. (row 5, column 3)",
+   "verdict": "overstated",
+   "why": "W5-s18-e1 is a synthesis that says \"Compiled: December 10, 2026\". The dossier of the same design says its session ran \"December 10–21, 2026\" [W5-s18-e2] (I read both lines). Checker W5's own wording is \"first written down on Dec 10 ... and worked on in a session that ran from Dec 10 to 21\". Under the latest-first rule the end date matters: \"from Dec 10\" makes the design look finished on Dec 10.",
+   "fix": "The other was first written down on Dec 10 [W5-s18-e1]. Its session ran from Dec 10 to 21 [W5-s18-e2]."
+  },
+  {
+   "sentence": "No program read prints them. (row 7, column 2)",
+   "verdict": "overstated",
+   "why": "The one cited id, X-code-core-024, covers Core only, and it says that two of the four (\"What is supplied?\" and the next reduction) are not in Core's code. The other two do have program output: Core prints the pair and the smallest repair [X-code-core-017], and later Core builds have a `forced` field (X-code-core.json, my_map). The wide statement is right for the four as a set, and the index has the ids for the other programs: X-code-obl-062, X-code-v7-004, X-code-local-066, X-code-v6-060.",
+   "fix": "No program read prints the four as a set [X-code-core-024, X-code-obl-062, X-code-v7-004, X-code-local-066]. Core does print the pair and the smallest repair [X-code-core-017]."
+  },
+  {
+   "sentence": "Its eight places state one test: same record, different answers, so the record is not enough [W3-s01-e1].",
+   "verdict": "overstated",
+   "why": "Checker W3 (statement 12, REWORD) says each row connects to the same test \"by its own words, through the recovery theorem, or through the Core functions\", and that it is fewer than eight finds: rows 1, 3 and 4 are one glossary line said three times [W3-s12-e1, W3-s12-e2]. Row 5 (the four questions) and row 6 (the six steps) are two different lists. \"State\" says more than \"connect to\". The one cited id is the glossary line only. \"Its\" has no clear owner: the sentence before it is about code.",
+   "fix": "The write-up's eight rows each connect to one test: same record, different answers, so the record is not enough [W3-s01-e1]. Three of the eight rest on one glossary line [W3-s12-e1, W3-s12-e2]."
+  },
+  {
+   "sentence": "The six steps are quoted exactly, from one AI answer; a checker found them nowhere else [W1-s02-e1].",
+   "verdict": "overstated",
+   "why": "Checker W1 says the text appears nowhere else \"outside copies of this session\", and that this rests on a text search for one phrase which did not cover scanned images and PDFs (W1, what the checker could not check, point 5). The writer's own note says the same.",
+   "fix": "The six steps are quoted exactly, from one AI answer. A text search for one phrase found them nowhere else, outside copies of that session [W1-s02-e1]."
+  },
+  {
+   "sentence": "\"The signed calculus is derived from the core.\" [W2-L01-e1] (row 9, column 3)",
+   "verdict": "style",
+   "why": "The quote is exact. But in that answer \"the core\" means binary × sign, and the row is about the program named Core. A reader will take it as \"derived from Core\". The limit that checker W2 means is in the next sentence of the same quote: the measurement rules, the transition laws and the observations come in as things you supply.",
+   "fix": "Only the signed algebra is derived from binary × sign. The rest comes in as \"explicit model premises\" [W2-L01-e1]. The test came from v6 modules [W2-L01-e4]."
+  },
+  {
+   "sentence": "Six quotes cite a file copy with no text [W3-s02-e5].",
+   "verdict": "style",
+   "why": "True, but it stands in the paragraph \"What holds\" and it is a fault of the write-up, whose first lines say a script checked every quote against its file. It also stops short: the checkers found the words in another copy of the same session, so the quotes themselves hold [W3-s02-e1]. As written a reader cannot tell whether the six quotes can be relied on.",
+   "fix": "Six of its quotes (Q47 to Q50, Q52, Q53) cite a file copy with no text [W3-s02-e5]. The words are real: they are in another copy of the same session [W3-s02-e1]."
+  },
+  {
+   "sentence": "Core only picks among probes the caller supplies. (row 4) / v4 is a separate lane. (row 10)",
+   "verdict": "style",
+   "why": "\"Probe\" and \"lane\" are terms of the collection and are not explained. The brief asks for a plain-word gloss the first time.",
+   "fix": "Core only picks among probes (extra readings) that the caller supplies [X-code-core-017]. / v4 is a separate line of work from v5 and v6 [W4-s02-e4]."
+  }
+ ],
+ "left_out": [
+  {
+   "what": "The write-up says a larger 32-word version \"runs for finite tables\". Checker W4 (statement 15, REWORD): it is a separate candidate language with its own contract, not a larger edition of the three-form grammar. The code reading: it cannot be built from this collection, and the binaries are not here. This changes what runs.",
+   "ids": [
+    "W4-s15-e1",
+    "X-code-obl-043",
+    "X-code-obl-045",
+    "X-code-obl-057"
+   ]
+  },
+  {
+   "what": "\"Core\" is three source sets, not two (9, 11 and 12 files). \"Frozen\" is a byte-for-byte copy of the first package, made after the user asked whether the algorithm had been changed. CANON.md says to use the 12-file one. The receipt cannot tell the three builds apart.",
+   "ids": [
+    "W4-s10-e1",
+    "W4-s10-e2",
+    "W2-L03-e1",
+    "W2-L03-e2",
+    "X-code-core-064"
+   ]
+  },
+  {
+   "what": "Dates of `.obl` as a whole: first proposed Dec 10, three-form core Dec 18, 32-word compiler Dec 18 to 19, main conversation Dec 20 to 21. The write-up has \"Dec 18 to 20\". Also: \"each expression is one AI session\" is not a new step of Dec 21; it is in the v4 README (Nov 26) and a Dec 10 document.",
+   "ids": [
+    "W4-s13-e2",
+    "W4-s13-e3",
+    "W4-s13-e4",
+    "W4-s17-e2",
+    "W4-s17-e3"
+   ]
+  },
+  {
+   "what": "The write-up says the 31-word session design \"is not built yet\". The check of the .obl code reading found an older runtime (\"sovereign\") that already ties one owner to one saved on-device model session. It needs a helper that is not in the collection. This bears on what runs.",
+   "ids": [
+    "X-code-obl-050"
+   ]
+  },
+  {
+   "what": "\"The Dec 21 morning text\" is a machine reading of a phone screen recording. Its file says recording time, not conversation time, and not verified word for word. The table that names the four force outcomes Is, Isn't, Both, Neither is in the same recording and is most likely later than the text the write-up sets against it.",
+   "ids": [
+    "W5-s10-e1",
+    "W5-s10-e2",
+    "W5-s22-e1"
+   ]
+  },
+  {
+   "what": "\"100% deterministic\": the write-up says \"refuted\" for one direction always being forced. The source adds \"before the next request\", and says it found no break of determinism under identical complete inputs. And \"it does not make one happen\" is too wide: the same answer says the direction is proved when the expressions already hold the asymmetry.",
+   "ids": [
+    "W5-s13-e1",
+    "W5-s13-e2",
+    "W5-s09-e2",
+    "W5-s09-e3"
+   ]
+  },
+  {
+   "what": "The latest dated text on the algorithm is left out of the table: the answer of Dec 21, 00:40 UTC, which says what the algorithm can do (recover the distinction, give the smallest record, certify when more than one direction is allowed). For this effort the latest counts most.",
+   "ids": [
+    "W3-L03-e1",
+    "W3-L03-e2"
+   ]
+  },
+  {
+   "what": "CANON.md does not call its four questions \"the Obelisk algorithm\"; other texts put the name on them. Straight after the four it adds two more duties (a concrete Lean example, three equal definitions of the index). The Dec 21 \"4-Step\" list in row 1 folds those in.",
+   "ids": [
+    "W3-s05-e1",
+    "W3-s05-e3",
+    "W1-L04-e1",
+    "W1-L04-e2"
+   ]
+  },
+  {
+   "what": "The name is also used for something wider and for other procedures: on Dec 13 for the whole machinery (\"in its entirety\", with quantum, memory, composition and dynamics); later the same day a user-side message says the algorithm \"is that procedure\" (the force procedure); an undated session writes a \"revised Obelisk algorithm\" of five stages with the test as stage 1.",
+   "ids": [
+    "W3-L01-e1",
+    "W2-L04-e1",
+    "W2-L04-e2",
+    "W3-s09-e19",
+    "W3-L04-e1"
+   ]
+  },
+  {
+   "what": "Row 8 (\"Not settled\") leaves out the other candidates for the start. The Dec 13 session then worked from binary × sign. CANON.md and a Dec 20 answer give \"Two fields meet at a boundary. The dualities emerge.\" as the original axiom. A Dec 20 answer says the three formulations are related and their equivalence is open. That last quote is the direct evidence for \"not settled\".",
+   "ids": [
+    "W1-s13-e3",
+    "W1-L02-e1",
+    "W1-L02-e4",
+    "W2-L05-e1"
+   ]
+  },
+  {
+   "what": "\"One machine with two parts\" and \"`.obl` writes the same two parts down\" are the write-up's own reading (W2 statements 3, 7, 8, REWORD). The session lists more kinds of calculation. The sign, where order matters, is not in `other` and `change`. The .obl repo treats Core as a separate program.",
+   "ids": [
+    "W2-s03-e1",
+    "W2-s07-e3",
+    "W2-s08-e10",
+    "W2-L05-e2"
+   ]
+  },
+  {
+   "what": "\"No number at the start\" has no source (W1 statement 16). The message says \"NO GLOBAL CLOCK\" and \"METRICLESS\", not \"no number\".",
+   "ids": [
+    "W1-s16-e1"
+   ]
+  },
+  {
+   "what": "Row 6: of the 327, the given reason (no saved file) holds for 204; for 123 the saved file has no text at that message. This session's dropped-text readers (reports X-hole-000 to X-hole-003) have since read whole messages from the fuller copies. I did not check whether they cover all 192.",
+   "ids": [
+    "W6-s24-e1",
+    "W6-s24-e3"
+   ]
+  },
+  {
+   "what": "The parser also rejects `probe` and `least` as retired words (ast.rs lines 207 and 215; I read them). So the 32-word language has no word for a probe or a least repair. A second, Python reader of `.obl` exists in three copies and works out covers and force itself (X-code-obl.json, refuted 001). Neither has an id in the index.",
+   "ids": [
+    "X-code-obl-017"
+   ]
+  },
+  {
+   "what": "A session transcript says the \"Obelisk algorithm\" is \"still not a procedure I have access to\" and two rows later says it found it in CANON.md. This bears on why the pass was ordered. One of the two files the Dec 21 dossiers name as the source of the algorithm, SIDE_STUDY_PROTOCOL.md, is not in the collection.",
+   "ids": [
+    "W3-L06-e1",
+    "W3-L06-e2",
+    "W3-L05-e1"
+   ]
+  }
+ ],
+ "notes": "Checked 10 table rows and 7 sentences of the closing paragraph. All 28 cited ids are in the index, and the checker tool passes (4 quotes ok, 499 words, no sentence over 25 words). All four statements with the verdict WRONG are in the table (W3 statement 9, W4 statement 16, W5 statement 18, W6 statement 24), and both code-reading corrections that the task asked for are there. I opened these sources and read around the cited lines: ast.rs lines 14 to 30 and 200 to 222, dictionary.rs lines 1040 to 1075, Core 1.0.0 Finite.swift lines 154 to 192, main.swift line 69 and PROVENANCE.md, the v4 ledger rows 596 and 633, Grand150/src/13 line 9721 and src/12 line 14893, the Dec 10 synthesis, the second dossier's first lines, the two Dec 21 dossier lines of row 1, D7/text.md, and Foundations.md line 378. They say what the ids say. Rows 1, 5 (first half), 6, 8, 9 (second half) and 10 hold as written. Rule check: no ranking by who wrote a text; speakers are given as plain facts. \"Code was read, not run\" is said once. I also checked three times against the first session's MESSAGE-TIMES.tsv: 13.1.10595 is 2026-12-19 23:04:43 UTC (the 31-word section), 12.1.6045 is 2026-12-20 10:17:32 UTC, and 28.2.815 is 2026-12-18 19:23:38 UTC. Not checked by me: the counts 192 and 135 (a checker's script); the file dates of the dossiers. I ran nothing from the collection. Some fixes cite ids that the writer's evidence files did not list (J-extra-000-001, X-code-obl-elsewhere-008, X-code-obl-011, X-code-obl-043, X-code-obl-062, X-code-v7-004, X-code-local-012, X-code-local-019, X-code-local-066, X-code-core-020); all are in the evidence index. The fixes make the section longer than 500 words; the writer will have to cut elsewhere or the limit has to move."
+}

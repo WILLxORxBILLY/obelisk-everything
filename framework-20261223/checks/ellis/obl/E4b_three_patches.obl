@@ -1,0 +1,49 @@
+# E4b. Three patches, 64 cases. The gap of the paid law is the parity of the number of other pairs among them.
+model Patches {
+  case [c0]
+}
+read xa = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read xb = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read ya = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read yb = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read za = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read zb = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read tx = change(xa, xb)
+read ux = other(xa, xb)
+read lawx = other(ux, tx)
+read ty = change(ya, yb)
+read uy = other(ya, yb)
+read lawy = other(uy, ty)
+read tz = change(za, zb)
+read uz = other(za, zb)
+read lawz = other(uz, tz)
+read sa1 = other(xa, ya)
+read sa = other(sa1, za)
+read sb1 = other(xb, yb)
+read sb = other(sb1, zb)
+read ts = change(sa, sb)
+read us = other(sa, sb)
+read fusefirst = other(us, ts)
+read l1 = other(lawx, lawy)
+read lawfirst = other(l1, lawz)
+read gap = other(fusefirst, lawfirst)
+# the comparison of each two patches, B = (a of one, b of the other) + (b of one, a of the other)
+read mxy = change(xa, yb)
+read nxy = change(xb, ya)
+read Bxy = other(mxy, nxy)
+read myz = change(ya, zb)
+read nyz = change(yb, za)
+read Byz = other(myz, nyz)
+read mxz = change(xa, zb)
+read nxz = change(xb, za)
+read Bxz = other(mxz, nxz)
+read p1 = other(Bxy, Byz)
+read pairs = other(p1, Bxz)
+prove covers([pairs], gap)
+prove force(pairs, 0, gap, 0)
+prove force(pairs, 1, gap, 1)
+refute covers([sa, sb], gap)
+# three mutually other patches: an odd number of other pairs, so there is a gap; make two silent and it closes
+read two = change(Bxy, Byz)
+read three = change(two, Bxz)
+prove force(three, 1, gap, 1)

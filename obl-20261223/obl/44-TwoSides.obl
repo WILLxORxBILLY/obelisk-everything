@@ -1,0 +1,39 @@
+# 44. Two sides at once. Register: F8, F15, F18, F22. With ../checks/TwoSides.lean and Amounts.lean.
+# Formulate: X = 55 ways to pool two joint histories. A joint history gives net counts at 11, 12, 21, 22: the first
+# side's input, then the second's. S = probes made on each side alone: weigh the first side by u, the second by v, then
+# compare. T = every joint probe. The values are those counts, shifted to start at 0.
+model TwoSides { case 55 }
+read l00 = [2, 1, 1, 1, 2, 2, 1, 1, 2, 1, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 2, 2, 1, 1, 2, 1, 2, 1, 1, 2, 1, 0, 0, 1, 0, 0, 1, 0, 2, 1, 0]
+read l01 = [0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 2, 1, 1, 1, 1, 2, 2, 2, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 2, 2, 2, 1, 2, 2, 1, 2, 1, 0]
+read l02 = [2, 2, 1, 1, 2, 2, 2, 2, 5, 1, 2, 1, 1, 2, 2, 2, 2, 5, 1, 0, 0, 1, 1, 1, 1, 4, 0, 0, 1, 1, 1, 1, 4, 0, 2, 2, 2, 2, 5, 1, 2, 2, 2, 5, 1, 2, 2, 5, 1, 2, 5, 1, 8, 4, 0]
+read l10 = [0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 0, 1, 1, 0, 1, 2, 1, 1, 1, 2, 2, 1, 2, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 2, 2, 1, 2, 2, 1, 2, 0, 1, 2]
+read l11 = [0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 1, 2, 2, 2, 1, 1, 1, 2, 2, 2, 1, 1, 1, 2, 2, 1, 1, 1, 2, 0, 0, 0, 1, 0, 0, 1, 0, 1, 2]
+read l12 = [0, 0, 1, 1, 1, 1, 1, 1, 0, 4, 0, 1, 1, 1, 1, 1, 1, 0, 4, 2, 2, 2, 2, 2, 2, 1, 5, 2, 2, 2, 2, 2, 1, 5, 2, 2, 2, 2, 1, 5, 2, 2, 2, 1, 5, 2, 2, 1, 5, 2, 1, 5, 0, 4, 8]
+read l20 = [2, 1, 2, 1, 2, 2, 2, 2, 2, 2, 0, 1, 0, 1, 1, 1, 1, 1, 1, 2, 1, 2, 2, 2, 2, 2, 2, 0, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+read l21 = [0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 2, 1, 2, 2, 2, 2, 2, 2, 2, 0, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+read l22 = [2, 2, 2, 2, 5, 1, 5, 1, 5, 5, 2, 2, 2, 5, 1, 5, 1, 5, 5, 2, 2, 5, 1, 5, 1, 5, 5, 2, 5, 1, 5, 1, 5, 5, 8, 4, 8, 4, 8, 8, 0, 4, 0, 4, 4, 8, 4, 8, 8, 0, 4, 4, 8, 8, 8]
+read w0 = [2, 1, 1, 2, 5, 1, 1, 1, 2, 2, 0, 0, 1, 4, 0, 0, 0, 1, 1, 0, 1, 4, 0, 0, 0, 1, 1, 2, 5, 1, 1, 1, 2, 2, 8, 4, 4, 4, 5, 5, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 2, 2, 2]
+read w1 = [2, 1, 1, 2, 1, 5, 1, 1, 2, 2, 0, 0, 1, 0, 4, 0, 0, 1, 1, 0, 1, 0, 4, 0, 0, 1, 1, 2, 1, 5, 1, 1, 2, 2, 0, 4, 0, 0, 1, 1, 8, 4, 4, 5, 5, 0, 0, 1, 1, 0, 1, 1, 2, 2, 2]
+read w2 = [0, 1, 1, 0, 0, 0, 4, 0, 1, 1, 2, 2, 1, 1, 1, 5, 1, 2, 2, 2, 1, 1, 1, 5, 1, 2, 2, 0, 0, 0, 4, 0, 1, 1, 0, 0, 4, 0, 1, 1, 0, 4, 0, 1, 1, 8, 4, 5, 5, 0, 1, 1, 2, 2, 2]
+read w3 = [0, 1, 1, 0, 0, 0, 0, 4, 1, 1, 2, 2, 1, 1, 1, 1, 5, 2, 2, 2, 1, 1, 1, 1, 5, 2, 2, 0, 0, 0, 0, 4, 1, 1, 0, 0, 0, 4, 1, 1, 0, 0, 4, 1, 1, 0, 4, 1, 1, 8, 5, 5, 2, 2, 2]
+read w4 = [2, 2, 2, 2, 5, 1, 5, 1, 5, 5, 2, 2, 2, 5, 1, 5, 1, 5, 5, 2, 2, 5, 1, 5, 1, 5, 5, 2, 5, 1, 5, 1, 5, 5, 8, 4, 8, 4, 8, 8, 0, 4, 0, 4, 4, 8, 4, 8, 8, 0, 4, 4, 8, 8, 8]
+read w5 = [2, 2, 1, 1, 2, 2, 2, 2, 1, 1, 2, 1, 1, 2, 2, 2, 2, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 2, 2, 2, 2, 1, 1, 2, 2, 2, 1, 1, 2, 2, 1, 1, 2, 1, 1, 0, 0, 0]
+read jj = [4, 4, 4, 4, 6, 2, 2, 6, 4, 4, 4, 4, 4, 6, 2, 2, 6, 4, 4, 4, 4, 6, 2, 2, 6, 4, 4, 4, 6, 2, 2, 6, 4, 4, 8, 4, 4, 8, 6, 6, 0, 0, 4, 2, 2, 0, 4, 2, 2, 8, 6, 6, 4, 4, 4]
+# Probes on each side alone do not fix the joint table. The least twin: the pools 11+22 with 12-21, and 11-22 with 12+21
+refute covers([l00, l01, l02, l10, l11, l12, l20, l21, l22], w0)
+refute covers([l00, l01, l02, l10, l11, l12, l20, l21, l22], jj)
+# One number more fixes it: both quarter turns at once (TwoSides.nine_and_jj)
+prove covers([l00, l01, l02, l10, l11, l12, l20, l21, l22, jj], [w0, w1, w2, w3, w4, w5])
+
+# Where that number can come from, in .obl's own words. J is the quarter turn, X then Z. Y is J with one i
+# On one side J squares to minus one: it is a turn, and not a reading. Y squares to plus one: it is a reading
+word j = word("J")
+word y = word("Y")
+read squares = [enact(enact(j, j), "sign"), enact(enact(y, y), "sign")]
+prove force([0, 1], 0, squares, 1)
+prove force([0, 1], 1, squares, 0)
+# On two sides, Y on each side is J on both, turned by minus one: the two i of one word make one minus one
+word yy = word("YY")
+read yy_jj = [enact(enact(yy, enact(word("JJ"), "inv")), "sign"), enact(enact(yy, enact(word("-JJ"), "inv")), "sign")]
+prove force([0, 1], 0, yy_jj, 1)
+prove force([0, 1], 1, yy_jj, 0)

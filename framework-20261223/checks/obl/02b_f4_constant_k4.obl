@@ -1,0 +1,10 @@
+# Checks F4 for K_4: the XOR of all four rows is the constant 1.
+model K4 {
+  case [v0, v1, v2, v3]
+}
+read r0 = [0, 1, 1, 1]
+read r1 = [1, 0, 1, 1]
+read r2 = [1, 1, 0, 1]
+read r3 = [1, 1, 1, 0]
+read all = [1, 1, 1, 1]
+prove force(all, 1, other(other(other(r0, r1), other(r2, r3)), all), 0)

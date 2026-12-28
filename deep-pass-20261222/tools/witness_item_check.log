@@ -1,0 +1,21 @@
+N = 4
+PASS  1 a kept witness shows each probe exactly what its actor shows (or nothing, if the turn did not fire)
+PASS  2 (follows from check 1 and closure of V; not an independent test) closing under witnesses three times adds no new item: profiles stay 4, [4, 4, 4]
+PASS  3 (follows from check 2; not an independent test) the positive comparisons among items stay 3 after witnesses are added
+PASS  4 the fired bit is fixed by actor and before-state (it is B(a,x)); it is new only against the final state
+    turn sequences of length 1: 3 distinct traces; profiles of their witnesses: at most 4
+    turn sequences of length 2: 9 distinct traces; profiles of their witnesses: at most 4
+    turn sequences of length 3: 27 distinct traces; profiles of their witnesses: at most 4
+PASS  6 (one view and one start state, chosen in the code) F22 merges the 40 traces into 3 states (at most N = 4): the merged record does not grow
+PASS  7 (algebra: a + a = 0, not a test) two witnesses of the same actor combine by XOR to zero: only their parity survives
+N = 16
+PASS  1 a kept witness shows each probe exactly what its actor shows (or nothing, if the turn did not fire)
+PASS  2 (follows from check 1 and closure of V; not an independent test) closing under witnesses three times adds no new item: profiles stay 16, [16, 16, 16]
+PASS  3 (follows from check 2; not an independent test) the positive comparisons among items stay 60 after witnesses are added
+PASS  4 the fired bit is fixed by actor and before-state (it is B(a,x)); it is new only against the final state
+    turn sequences of length 1: 15 distinct traces; profiles of their witnesses: at most 16
+    turn sequences of length 2: 225 distinct traces; profiles of their witnesses: at most 16
+    turn sequences of length 3: 3375 distinct traces; profiles of their witnesses: at most 16
+PASS  6 (one view and one start state, chosen in the code) F22 merges the 3616 traces into 15 states (at most N = 16): the merged record does not grow
+PASS  7 (algebra: a + a = 0, not a test) two witnesses of the same actor combine by XOR to zero: only their parity survives
+ALL PASS

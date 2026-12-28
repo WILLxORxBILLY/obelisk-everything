@@ -1,0 +1,15 @@
+# 1. Which turns keep the rule "every weight is a multiple of 4"?  Agent-written, 2026-12-26.  Eight words only.
+# The turn by a word a:  x -> x + B(x,a)a.  b = B(x,a), the parity of the overlap.  Weight of a, mod 4, is lo + 2 hi.  Weight of x is 0.
+# The new weight is b (wt a) - 2 (overlap):  low bit change(b,lo), high bit change(b,other(hi,one)).
+model Keep { case [c000,c001,c010,c011,c100,c101,c110,c111] }
+read one = [1,1,1,1,1,1,1,1]
+read b = [0,0,0,0,1,1,1,1]
+read lo = [0,0,1,1,0,0,1,1]
+read hi = [0,1,0,1,0,1,0,1]
+# if the turn moves x (b=1) and the rule is kept, then a has weight 2 mod 4: low bit 0, high bit 1
+prove force(change(b,change(other(one,change(b,lo)),other(one,change(b,other(hi,one))))),1,lo,0)
+prove force(change(b,change(other(one,change(b,lo)),other(one,change(b,other(hi,one))))),1,hi,1)
+# and that is enough, for moved and unmoved words
+prove force(change(other(one,lo),hi),1,change(other(one,change(b,lo)),other(one,change(b,other(hi,one)))),1)
+# if x is not moved, nothing is learned about a
+prove force(change(other(one,b),change(other(one,change(b,lo)),other(one,change(b,other(hi,one))))),1,hi,"free")

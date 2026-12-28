@@ -1,0 +1,163 @@
+{
+ "key": "G1-ladder-and-start",
+ "faults": [
+  {
+   "severity": "high",
+   "kind": "wider than the source",
+   "where": "Section 1 short form (line 23); section 2 point 4 (line 71); 3.3 'Binary x sign is the record that survives every crossing' (line 171); table of rival starts, row 'Binary x sign' (line 193); ladder row 5 'what it adds'",
+   "what_is_wrong": "The thread says a study proves that 'binary x sign' is the universal record that survives every crossing, and that the line of 12 December is therefore a theorem. The study proves something else, and close to the opposite for the sign as order. The record that survives every crossing is a plain sum that forgets order. The 12 December line is read by the record itself as Y = X times Z (exchange times sign, which do not commute), and the thread's own line 647 reads it that way. Three record passages test that line and decline to equate it with anything. Conditions are also dropped: dimension 4 or more, a fixed group value for each fired actor, and an added record contract. The status is too strong: the general theorem is a written proof.",
+   "what_the_source_says": "3-studies/exchange-and-witnesses/clock-standing-3e80/Proof.md lines 41-59: 'Give each fired actor a fixed element d(a) of any group ... Require identical records for every F19 crossing on every input. This is an additional record contract.' Then d(a) squared is 1, crossing and orthogonal pairs commute, 'even a group-valued record has elementary abelian image'. 'For any nondegenerate alternating space V of dimension n>=4 over F2 and any quadratic refinement Q of B, the universal group is exactly V + F2'. 'Thus this entire class of conserved group records has no information about a closed history. Sequence-valued traces or records depending on context lie outside the hypotheses.' Line 89: 'The rank proof, general quadratic classification ... are written proofs'; Lean checks the ten-bit menu. On the 12 December line: Sessions.md line 653 'Let X exchange the two alternatives and Z assign opposite signs to them'; D3-information-memory-037 'X as exchange and Z as the conditional sign, with the real quarter-turn J=XZ'; L02-v7-release-015 'W(x,z,p) = i^p X^x Z^z'; the file of ST-B020-001 line 17 'A data type leaves the product open ... These readings are different assumptions. I have no proof that the historical formulations are equivalent'; admissible-operations/translation/RESULT.md line 9 'These messages do not identify all those statements as equivalent'; Foundations2.md line 21 'A sign extension must carry more than the alternating quotient'. ST-B035-028: beyond one cell an order-sensitive record that survives relabeling needs four values for each profile.",
+   "fix": "Replace the claim everywhere with: 'One study shows that a record which must agree across every crossing can keep only the profile and one bit read from a sign table, added with no regard to order. It holds for four or more independent profiles, for records that give each fired actor one fixed value. Such a record says nothing about a closed history [ST-B018-008]. Written proof; Lean checks one ten-bit example. This is not the line of 12 December. That line is Y = X times Z, the exchange times the sign [D3-information-memory-037], and three studies say it is not proved equal to any other start.' In the rival table, give the row 'Binary x sign' as: gives the signed word law, where order matters; needs: which two actions cross and which sign table; standing: not proved equal to the other starts. Delete 'Binary x sign is a theorem' from section 2."
+  },
+  {
+   "severity": "high",
+   "kind": "wrong mathematics",
+   "where": "Ladder row 3; 3.3 Row 3, line 144: 'A change that keeps every comparison is rest or the turn. Nothing else fits [ST-R036-012, T-fnd-01] (my check N8)'",
+   "what_is_wrong": "False as written. Very many changes keep every comparison: on four bits 720 linear maps do (the thread's own check N8 counts them, and my script confirms). The sources reach 'rest or the turn' only with a further condition, which the thread dropped. The check N8 itself has the condition 'fix everything silent to a'.",
+   "what_the_source_says": "ST-R036-012 (GrandRead/Language2.md line 17-21): 'Suppose actor a != 0 updates by F(x)=x+f(x)a and preserves every comparison ... The two possibilities are identity and the transvection T_a.' Report.md line 1184 of obelisk-final-20261220: 'assume the only intervention on x is x -> x+f(x)a'. T-fnd-01 (Foundations2.md line 19): 'Let a be visible, F preserve B, and F commute with the transvections T_c fixing a ... The only laws here are rest and T_a ... under these assumptions.'",
+   "fix": "'A change by one actor a, which moves each thing by a or not at all, and keeps every comparison, is rest or the turn by a [ST-R036-012]. The same follows if the change keeps every comparison and commutes with every turn that fixes a [T-fnd-01] (my check N8, which has this condition).' In the ladder, row 3: 'What may one actor do and keep every comparison?'"
+  },
+  {
+   "severity": "medium",
+   "kind": "wider than the source",
+   "where": "Ladder row 6, collision: 'Free steps keep the sign table and never make the product [ST-B025-030]'; 3.3 Row 6, line 177",
+   "what_is_wrong": "The cited study is not about the product of two answers. Its 'extra flip' is a turn in a new direction, one where the sign table has value 0. Its counted extra step is the reuse of a composite's signature as a direction, with its own exact cost. In the thread's own pricing every turn is free, so this is a second counted step in the record that is not `change`. The thread merges the two.",
+   "what_the_source_says": "composition-plus-one/README.md lines 7-13: 'We count one extra operation when we allow a two-flip profile of the kind below to be reused as a direction. Ordinary composition, inversion and conjugation cost zero in this count.' 'No word of basis flips implements the extra flip ... Every flip in a Q=1 mark preserves Q ... For Q(c)=0 and c nonzero ... T_c changes Q(x).' Component Cost Theorem: the least number of reuses is max(1, k-1). 'This cost is for binary reuse, not arbitrary composite oracles or freely supplied controls.'",
+   "fix": "Row 6 collision: 'Every expression with no `change` passes the four-point test, and a product fails it [T-dict-17, T-reg-02].' Move ST-B025-030 to the sign: 'Words of basis turns keep one sign table. A turn in a direction of the other sign value needs one reuse of a composite's signature; the exact count is max(1, k-1) for k components [ST-B025-030]. This counted step is not `change`.'"
+  },
+  {
+   "severity": "medium",
+   "kind": "wider than the source",
+   "where": "Ladder row 5, least repair: 'One bit for each generator: a sign table [ST-B020-001, T-two-03]'",
+   "what_is_wrong": "Neither source shows this, and neither shows it to be least. ST-B020-001 shows that eight records are necessary and enough, which is one more bit beside the two parities, under three conditions in a trial language of two letters. T-two-03 is a truth-table identity and says nothing about least. 'One bit for each generator' is the number of free choices in a sign table, not the size of a record. Beyond one cell the record cited lower in the thread needs four values for each profile.",
+   "what_the_source_says": "The file of ST-B020-001, step 5: 'eight records are necessary. They suffice ... Over the four visible parity pairs this costs exactly one further binary digit.' Line 41: 'D is substantive ... The uniqueness statement concerns this target and trial language. Other noncommuting laws are possible.' ST-B035-028: 'One cell needs two. Two or more cells need four. This is a minimum among finite reversible records whose order matters somewhere and whose multiplication survives specified relabelings.'",
+   "fix": "'One more bit beside the two parities: eight records are necessary and enough, given the three conditions on two letters [ST-B020-001]. Which sign table is a further choice. Beyond one cell the least record that keeps order and survives relabeling has four values for each profile [ST-B035-028].'"
+  },
+  {
+   "severity": "medium",
+   "kind": "a condition dropped",
+   "where": "3.3 Row 2, lines 132-137: 'The same rule comes out of five other demands, each exact'",
+   "what_is_wrong": "Three of the five do not make sums. They start in a space where sums are already supplied and force an action or a product to equal the sum. One is about the relation on two names, which is row 1. One needs a bound on inner states. The thread presents all five as routes to sums from less, and names none of the models.",
+   "what_the_source_says": "ST-B025-001 (translation/RESULT.md lines 9-21): 'The hypotheses below are my choices.' 'Use a symmetric binary comparison B with false diagonal, separated rows and a representative of the disagreement of every two rows. Write a+b for that representative. This supplies a candidate ... Require that for each positive pair a,b there exists a different neighbor of a silent to b. The 15 active profiles satisfy this. The three active profiles fail it.' ST-B025-002 (enacted/RESULT.md lines 52-56): conditions include 'comparison rows are closed under XOR including formal zero', the Room condition and neutrality; 'The new requirement is substantive.' ST-B030-039 (relation/README.md): the fixed points are 'the inequalities between classes of a partition'; 'A rule that is equally valid on every partition cannot itself pick the partition.' ST-B026-001 (change-question/README.md): 'any time-independent deterministic instrument with three named questions and at most four internal states'; 'Four arbitrary distinct records would not suffice'; nine is not 'a lower bound for adaptive experiments'.",
+   "fix": "Split the list. 'What makes sums: the third active profile [ST-B082-028]; survival of a yes-or-no result [L16-overnight-and-recovery-009]; four particular change records on one fixed run of nine questions, for a machine with at most four inner states [ST-B026-001].' 'What forces an action to be the sum, when sums are already supplied: associative composition with a recoverable profile and a spare neighbor, which fails on one cell [ST-B025-001]; return of a blocked rival, with rows closed under sums [ST-B025-002].' Move ST-B030-039 to row 1: 'a relation defined by itself is inequality between the classes of a partition; it cannot pick the partition.'"
+  },
+  {
+   "severity": "medium",
+   "kind": "a condition dropped",
+   "where": "Ladder row 11, repair: 'One event that occurs fixes the whole law [ST-B084-004]'",
+   "what_is_wrong": "Three demands are missing. The study needs symmetry under every change of frame. The event must change its target and still cross its actor: a permitted event alone leaves five policies. The result covers crossing pairs only, for a deterministic law with no hidden state.",
+   "what_the_source_says": "primitive-lift/README.md lines 7-31: 'a deterministic partial actor law natural under changes of comparison frame has only five possible restrictions to ordered positive pairs. One live changing event forces the F18 turn on the whole positive orbit.' 'a contact that occurs, changes its target and stays positive with its actor is necessary and sufficient for universal positive turning in this model.' 'No hidden clock or other state is available to break the symmetry. These are extra operational conditions.' 'Observing a permission in a model does not schedule an event in the world.'",
+   "fix": "'none derived. Given symmetry under every change of frame, one event that occurs, changes its target and still crosses its actor fixes the turn on every crossing pair [ST-B084-004].'"
+  },
+  {
+   "severity": "medium",
+   "kind": "a condition dropped",
+   "where": "Section 1, bridge 4: 'Only two readings of a history compose: OR and XOR [T-joint-01]'",
+   "what_is_wrong": "The study classifies one-bit readings only, and only those that read no change as 0 and one step as itself. Without these demands other readings compose (constants, counts, the whole list).",
+   "what_the_source_says": "joint-29199/Result.md line 9: 'Seek a one-bit reading f with f(empty)=0, f([b])=b and f(st)=g(f(s),f(t)) for a fixed unknown binary rule ... Only g(1,1) is free. It gives OR or XOR.'",
+   "fix": "'Only two one-bit readings of a history of changes compose, when no change reads 0 and one step reads itself: OR and XOR [T-joint-01].'"
+  },
+  {
+   "severity": "low",
+   "kind": "wider than the source",
+   "where": "Ladder row 12, repair: 'One bit: a kept mark, an orientation, or chance [T-fork-04, ST-B074-024]'",
+   "what_is_wrong": "'Chance' has no source in the row or anywhere else in the document. The cited study says one bit for each candidate, tied to the right occurrence, and that a shared bit does not work. Both results are for one finite graph each.",
+   "what_the_source_says": "compose-contact-29199/Join.md line 42: 'One distinguishing bit per candidate at the fork suffices and zero cannot work ... The relation must be retained with the correct occurrence. A global unaddressed bit will not break the swap.' origin-29078/Read.md line 50-52: 'No uniqueness over unrestricted encodings is claimed'; 'The bit is an orientation relative to the pair'.",
+   "fix": "'One bit for each candidate, tied to that candidate: a kept mark [T-fork-04] or an orientation relative to the pair [ST-B074-024]. A bit that all share does not break the tie. Each result is for one finite graph.' Remove 'or chance', or give it a source."
+  },
+  {
+   "severity": "low",
+   "kind": "a condition dropped",
+   "where": "3.3 Row 5, 'The grade', line 160: 'Any record that obeys three plain rules has at most two values and is this count [ST-B083-037]'",
+   "what_is_wrong": "Two conditions are missing: the comparison graph of the original marks must be connected, and the record must not be constant. The study gives counter-examples when either the connection or the update rule is dropped.",
+   "what_the_source_says": "parity-from-otherness/README.md lines 27-37: 'Suppose the comparison graph of the original marks is connected ... every such record has at most two reachable values. When nonconstant it is exactly P up to renaming ... Dropping connectedness also permits more values.'",
+   "fix": "'On a connected comparison graph, any record that obeys three plain rules has at most two values. If it is not constant it is this count [ST-B083-037].'"
+  },
+  {
+   "severity": "low",
+   "kind": "wrong status",
+   "where": "Ladder row 10, repair: 'For one answer: open'",
+   "what_is_wrong": "The study gives a complete finite rule for the least number of paid steps for any set of targets. What it lacks is a formula and a fast method. 'Open' says more than that.",
+   "what_the_source_says": "foundations-01a289f0/README.md section 5: 'This gives one complete rule for the finite shared circuit model ... with exactly the same minimum, including shared intermediate results.' 'A particular target can cost much less.' 'Computing the optimum by enumerating spaces can be expensive. The reduction says nothing about uniform polynomial time.'",
+   "fix": "'For all fixed answers together: exactly r minus d paid steps [ST-B070-007]. For one answer: a complete finite rule, with no formula and no fast method.'"
+  },
+  {
+   "severity": "low",
+   "kind": "not the best formulation",
+   "where": "Table of rival starts, row 'Positivity exists | one thing | ... | not enough alone'",
+   "what_is_wrong": "This is only the weakest reading. The register, which the thread cites at line 124, reads positivity as a witnessed distinction, and one study lists three readings. Under the register's reading positivity is row 1 itself.",
+   "what_the_source_says": "L03-the-start-052 (register F2): 'Witnessed positivity | exists a,b: D(a,b) = 1 | At least one distinction exists'. foundations-01a289f0/README.md section 1: 'If positivity means merely that something exists, one object ... satisfies it ... If positivity means that one comparison actually fires, write D(a,b) = 1 ... Now a and b differ.' T-two-12: 'I keep that implication open until positivity has an interpretation.'",
+   "fix": "'Positivity exists | read as one thing: one thing, and not enough alone [L03-the-start-023]. Read as one comparison that fires, as the register reads it [L03-the-start-052]: it is row 1 | the reading is not settled in the record [T-two-12].'"
+  },
+  {
+   "severity": "low",
+   "kind": "not the best formulation",
+   "where": "3.4, 'The Ising line is selected', line 205: 'Among such lines only two levels have a finite group of mirrors, and one of them is the Ising line'",
+   "what_is_wrong": "A stronger statement holds in the source. The other level, n = 3, has one channel, so it is not among the lines with two channels. The family is also unnamed.",
+   "what_the_source_says": "obelisk-v7/OPEN.md line 319: 'So in this family the levels with a finite group of pairing mirrors are n = 3 (one channel) and n = 4 (the Ising line).' The family is d squared = 2 + 2cos(2 pi / n).",
+   "fix": "'In the family d = 2cos(pi/n), the two mirrors make a finite group only at n = 3, which has one channel, and at n = 4, the Ising line. So among the lines of that family with two channels, the Ising line alone [ST-R038-002].'"
+  },
+  {
+   "severity": "low",
+   "kind": "unclear",
+   "where": "3.5, line 222: 'Ask that a table of pairs can be recovered, with unit letters, no negative values and one stated zero'",
+   "what_is_wrong": "The direction is reversed. In the study the tables of pairs are the record, and the total reading is what must be recovered from them.",
+   "what_the_source_says": "return-rank-1220/Result.md lines 7-17: 'The record consists of the three two-switch frequency tables across the rows. The target is the sum of the readings of the resulting words ... For all A,B,C the target must be determined by that record.' Each single letter reads one, readings are nonnegative, and 'Single datum. F(+-+-)=0.'",
+   "fix": "'Ask that the total reading can be recovered from three tables of pairs of switches. Let each single letter read one, let no reading be negative, and let one word, + - + -, read zero. Then the reading of every word is the square of the difference of its two counts, and the converse holds [ST-B016-011].'"
+  },
+  {
+   "severity": "low",
+   "kind": "wider than the source",
+   "where": "3.3 Row 3, line 148: 'Two exchanges read from the table alone ... either commute or braid; the parity of four comparisons decides which [ST-B035-016]'",
+   "what_is_wrong": "The cited record is the Reconstruction Theorem (when an exact map exists and is unique). The claim comes from the Braid Theorem a few lines lower, which holds only 'wherever both paths exist'.",
+   "what_the_source_says": "witness-exchange/README.md lines 29-38: 'Take the bit k asking whether exactly one of r,s lies in D(p,h) ... It is the parity of the four cross comparisons. Wherever both paths exist, ...'",
+   "fix": "'Where both are defined, two exchanges read from the table alone, before any addition, commute or braid; the parity of four comparisons decides which [ST-B035-016, the Braid Theorem of the same file].'"
+  },
+  {
+   "severity": "low",
+   "kind": "not the best formulation",
+   "where": "Section 1, bridge 5: 'Chosen later, by another, it costs a power of two [ST-R003-035]'",
+   "what_is_wrong": "'A power of two' is nearly empty (2 is one). The source gives the exponent, and states the model.",
+   "what_the_source_says": "programs/F02.md line 9-11: 'On a finite nondegenerate alternating binary space with any allowed axes, include every word of length at most h ... If reachable vertices within h steps span rank r, exactly 2^r different records are required ... An advance choice of the word removes the example's exponential requirement.'",
+   "fix": "'Chosen in advance, a question costs little. Chosen later, among all words of turns up to a given length, it needs exactly two to the power r records, where r is the rank of what those words can reach [ST-R003-035].'"
+  },
+  {
+   "severity": "low",
+   "kind": "not the best formulation",
+   "where": "The ladder as a whole (lines 26-41) and 'How to read this file' ('A step comes first when later steps need it')",
+   "what_is_wrong": "The test is row 8, yet rows 1 to 7 are each called one run of it. Row 3 has no collision, though the short form says each level finds one. The collisions of rows 8, 9 and 10 carry no source id, though the heading says each is a counter-model in the record. One study puts the test first and the comparison second.",
+   "what_the_source_says": "foundations-01a289f0/README.md opens with the test ('Take two possible cases. Keep the record fixed. Try to change the answer.') and only then asks 'Where to start'; 'The recovery theorem itself needs even less.'",
+   "fix": "Put the test above the table as row 0 ('Does a record fix an answer?'), keep the count of labels as its repair, and say that row 3 is a classification, not a collision. Give ids for the collisions of rows 9 and 10 or mark them as the general form."
+  },
+  {
+   "severity": "low",
+   "kind": "a condition dropped",
+   "where": "3.5 line 239 (cylinder); 3.6 line 252 ('No file states or proves ...'); rival table, port axiom row ('a unique third [ST-B067-010]')",
+   "what_is_wrong": "Three small scopes are dropped. The cylinder matches the cone's overlaps for modes that factor. The 'no file' finding covers the seven surveyed repositories. The unique third needs a marked triple as well as the port sentence.",
+   "what_the_source_says": "ST-R015-001: 'exact under one height substitution whenever modes factor as depth x angle x relative-radius profile'. L01-core-v6-060: 'No file in the seven repos states or proves ...'. ST-B067-010: 'The port sentence plus a marked triple forces a unique abstract third.'",
+   "fix": "Add 'for modes that factor' to the cylinder sentence; write 'No file in the seven surveyed repositories states or proves ...'; write 'with a marked triple, a unique third'."
+  }
+ ],
+ "holds": [
+  "Short form, the test: 'a record fixes an answer exactly when equal records never go with different answers' matches LEAN-01. The six steps are quoted word for word from T-alg-01, dated 18 December.",
+  "Ladder row 2 and 3.3 Row 2: the collision is a real counter-model (three families, each with a small model) and the repair is shown least in the source: 'The third active profile is a genuine additional capacity. It is the exact threshold for forcing XOR in this model.' The 'exactly when' of ST-B082-028 and 'every rule is a sum' hold in the model where each operation answers a probe by one uniform rule.",
+  "ST-B082-029: on two marks no third profile appears. ST-B084-006: bare inequality is static. ST-R017-004: comparisons alone do not give the recursion rule.",
+  "ST-B020-001, the three conditions D, R, L and the quaternion law: the 'if and only if' is in the study as stated, with a counter-model for each dropped condition, and a Lean statement by its account. ST-R043-002 matches.",
+  "Bridge 1: 'sufficient record exactly when UV + VU = 2k' matches ST-R009-003 (in any ring, U = P - Q, V squared = 1), with Lean names listed. At k = 0 the chance is one half (L01-core-v6-007).",
+  "Bridge 2: the smallest obstruction above a pair has four cases and carries the charge table with its pairing (ST-B070-006; 'It preserves both addition and the exact positive comparison').",
+  "Bridge 3: the product is B(pA, qZ) = pq and needs controlled placement R1 (T-reg-04, T-reg-03).",
+  "Ladder row 4: ST-B018-030 gives (end profile, one bit) as 'the exact quotient', given that every crossing is an equality of the port update. Row 8: the least number of labels is exactly k (ST-R008-003). Row 9: the least predictor is the table of future responses, with declared futures (ST-R007-003).",
+  "Row 10, first half: exactly r minus d crossings for all recoverable readings together (ST-B070-007).",
+  "Row 11, collision: the frozen world and the full world share all of B (ST-B083-019). Row 12, collision: no deterministic anonymous selector of a first directed edge (ST-B024-005, T-fork-02).",
+  "3.3 Row 3: the two-test classification with one free bit for each controller (ST-B079-015), 'One observed change anywhere now forces every turn' under independence of names (ST-B079-019), the derivation with no linear update or inverse assumed (ST-B070-016), and the five policies under frame symmetry (ST-B084-004) all match their files.",
+  "The sign tables: exactly four on one cell, three that mark one profile and one that marks all three; the words mark 'both', the cone marks all three, and they differ by a free term (T-v6-18, T-v6-19, T-v6-20). The no-preference rule on one cell (T-force-01) and 'One cell needs two. Two or more cells need four' (ST-B035-028) are quoted correctly.",
+  "'From comparison alone: no' is supported (L03-the-start-033, L03-the-start-044, T-fnd-03, ST-B020-005, ST-R039-007).",
+  "The two-replies route: S D S D = N as a truth-table identity, the diamond without full pairing, the square from all ordered pairs, rational rays only, one role bit (T-two-03, 05, 06, 08, 14).",
+  "3.4: one bit each way is the same as anticommuting (T-v6-14, T-v6-15); n(n-1)/2 + 1 one-bit equalities with no angle or cone among the premises (ST-R040-004); the half without Ising (ST-B071-011).",
+  "3.5: the regions as sign classes of one remainder, the stated choices, the ports over the reals and the rationals, the largest removable share, and the identity of ST-B075-002 match the records.",
+  "3.6: the two sign tables are the two sides (RefinementTable.lean joins the words' table of the sandwich to the cone's); the twist is not trivial and is a coboundary on all 18 proper subgroups (ST-R027-004); a one-wire program over the quaternion group computes no AND of three bits (ST-R028-001); the 2-category is not built.",
+  "Rival starts: the rows for 'each thing has exactly one other' (two things; the test with constant 10/9 on at most three points; the cone alone cannot recover it), for the three conditions, for v6 and for two replies match their sources.",
+  "thread_math_check.py runs clean: all lines pass."
+ ],
+ "not_checked": "Nobody rebuilt a proof; every 'kernel-checked' is the source's own word. I read the study file around the cited line for the ST- records that carry a ladder row, a bridge, an 'exactly', an 'if and only if', a 'universal' or a 'forces', and for most of the rest; for ST-B078-014, ST-B067-010, ST-B075-023, ST-B082-011, ST-B083-039, ST-B084-006, ST-R039-007, ST-R040-001, ST-R043-002 and ST-R028-001 I judged from the printed record only. For the non-study ids (T-, L01-, L03-, REG-) I read the printed record and opened the source file only where a claim turned on it (Sessions.md, Foundations2.md, the v6 THEORY.md and RefinementTable.lean, the two-replies Result.md, joint-29199). I did not check the lines marked 'my check' beyond running the script and reading N8. I did not check dates, sections 2 and 3.7 to 3.15, or the detailed text of rows 4 and 7 to 12 outside section 1. I did not check whether Q8 x Z/2 has 18 proper subgroups; that count is the source's. My report is at /tmp/claude-0/s/359679107335/scratchpad/bw/m/check3/G1-ladder-and-start.md and my own check script is /tmp/claude-0/s/359679107335/scratchpad/bw/scripts/g1_sp.py. Nothing in this report came from memory notes."
+}

@@ -1,0 +1,2 @@
+# Obelisk — five-branch continuation, December 28
+Start with AUDIT.md: source-level distinctions, exact new three-block correction count, new checks and open work. SOURCE-INDEX.csv/.json maps 336 exact path-version receipts to 204 verified byte blobs. final/ contains the 109 full final changed-path copies, partitioned by branch. commits/ and REF-COMPARISONS.json preserve the 30 distinct new commit receipts and comparison metadata. Contents are later research records, not native overnight dialogue. No Mini or repository modification; Drive queued.

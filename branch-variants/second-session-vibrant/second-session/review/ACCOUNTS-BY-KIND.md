@@ -1,0 +1,1743 @@
+# Accounts of the algorithm in the readers' claims, by kind, newest first
+
+Agent-written, 2026-12-22. One line per row of the sweep. Open `accounts.json` or the claim id for the quote and file.
+
+## definition (264)
+
+- 2026-12-22 · ai · `B-recovery-exports-009-056` · Central idea: keep separate the distinction produced, information preserved, operations enabled, and cost of acquiring it. · differs: A four-way separation not found in the six steps or four questions.
+- 2026-12-22 · ai · `C-observatory-014-059` · Obelisk stripped down: programs build questions by XOR; replacement is safe when equal records give equal answers; one paid AND added when needed. · differs: A program-rewriting form of the test with cost; no six steps.
+- 2026-12-22 · ai · `J-extra-002-004` · Query grammar is input, other(q,q), change(q,q); recover(record,query) is outside it; stipulated, forced and supplied are separated. · differs: Matches the .obl item of the account.
+- 2026-12-22 · ai · `J-extra-002-009` · Obelisk is a continuing, versioned, executable expression with D1-D7, F1-F22, a 32-word dictionary, Rust/Lean and pinned Swift. · differs: Defines Obelisk as a continuing expression and system, not one test in a loop.
+- 2026-12-22 · ai · `J-extra-062-008` · A classification factors through an observation iff it is constant on every fibre. · differs: The same single test.
+- 2026-12-22 · ai · `J-extra-063-001` · Names the Obelisk Algorithm as obelisk-core checked UNSAT receipts plus obelisk-local minimal probe menus, alongside Lean proofs. · differs: Identifies the algorithm with tool receipts and probe menus.
+- 2026-12-22 · ai · `J-extra-064-024` · The 150-history edition frames the work as five steps from a difference to a lawful act, each spending an assumption; steps not named in the claim. · differs: A five-step derivation from difference to act, not the six-step test.
+- 2026-12-21 · ai · `A-obl-000-021` · The algorithm should do more than exhibit a collision: determine exactly what must survive to resolve it.
+- 2026-12-21 · ai · `B-recovery-exports-001-008` · Force Logic outcomes: infeasible, forced false, forced true, undetermined; unknown is a separate computational status. · differs: Four outcomes of a judgment, not CANON.md's four questions.
+- 2026-12-21 · ai · `B-recovery-exports-002-016` · A record determines an outcome when records exist and equal records give equal outcomes. · differs: Adds an existence condition beside the collision test.
+- 2026-12-21 · ai · `B-recovery-exports-004-035` · Claimed: distinguishing two things can itself produce the expression that makes the distinction a permanent computational capability. · differs: A generative claim that the act of testing builds capability, beyond the six steps.
+- 2026-12-21 · ai · `B-recovery-exports-006-053` · The 32 words have no permit or authorize primitive; no authority outside the expression decides what it may do. · differs: A statement about the 32-word language, not about steps; consistent with the account.
+- 2026-12-21 · ai · `B-recovery-exports-011-011` · Established distinctions become new expressions that expose further distinctions; the distinctions that remain available are the operative memory. · differs: A generative growth account, not a test on collisions; no four closing answers.
+- 2026-12-21 · ai · `B-recovery-exports-011-040` · A frontier audit names two kernel engines: recovery iff target is constant on fibres, and the blind part of a commutation form setting the cost. · differs: Two engines, one an algebraic commutation-form measure, rather than one six-step loop.
+- 2026-12-21 · ai · `F-outside-046-027` · A collision is a machine-verified counterexample pair showing a set of invariants cannot decode or lower-bound the target. · differs: Same notion as step 3; extends it to lower bounds.
+- 2026-12-21 · ai · `F-outside-047-002` · The Sibson dossier calls its method a four-step assumption-stripping, fibre-collision and minimum-repair algorithm. · differs: Four steps led by assumption stripping rather than six steps.
+- 2026-12-21 · ai · `F-outside-047-009` · Every program is a record map plus target; failure is a collision; this is said to be the loop in CANON.md. · differs: Consistent with steps 3-4.
+- 2026-12-21 · ai · `F-outside-047-010` · Minimum repair equals the largest fibre: an extra label of size Y repairs the record iff every fibre has at most Y elements. · differs: Makes step 5's least distinction a count.
+- 2026-12-21 · ai · `F-outside-047-011` · First kernel engine: target recoverable iff constant on each fibre; the test yields a collision or a minimal quotient. · differs: One of two engines.
+- 2026-12-21 · ai · `F-outside-047-012` · Second kernel engine: with a commutator or cocycle form, the obstruction is measured by the rank left after removing its radical. · differs: An algebraic engine not in the six steps or four questions.
+- 2026-12-21 · ai · `F-outside-048-001` · A discipline of quotient/recovery reductions, dual algebraic/numerical certification, cryptographic replay and read-only workspace hygiene. · differs: Includes certification, replay and hygiene, absent from the six steps.
+- 2026-12-21 · ai · `F-outside-048-006` · Obelisk Algorithm: iterative architecture of symmetry reduction, adversarial falsification, exact certification, Lean, obelisk-core hash receipts and obelisk-local minimality probes. · differs: A research and verification pipeline rather than one collision test.
+- 2026-12-21 · ai · `F-outside-048-007` · Glosses the algorithm as probe menus, two-pass hash receipts, minimal indispensable probe sets and dual extraction. · differs: Tool-based gloss; no admissibility, collision or repeat steps named.
+- 2026-12-21 · ai · `F-outside-048-013` · All locality lower bounds are unified under one principle: a collision in a fibre refutes recovery. · differs: Consistent with the one-test account.
+- 2026-12-21 · ai · `J-extra-062-003` · Named an Obelisk sensor-stripping collision test, after the recovery-iff-constant-on-fibres theorem. · differs: One test, with sensor stripping in front.
+- 2026-12-21 · ai · `J-extra-063-003` · Method combines obelisk-core certificates, obelisk-local minimum probe menus and zero-sorry Lean proofs. · differs: Tool combination rather than step list.
+- 2026-12-20T12:57 · ai · `S-sessions-016-055` · A reading is a sufficient reusable state exactly when what it discards stays invisible under every authorized continuation. · differs: Criterion only.
+- 2026-12-20T12:25 · ai · `S-sessions-004-008` · Force logic has four outcomes over answers compatible with a record: infeasible, forced false, forced true, free. · differs: Four force outcomes, not the four closing questions.
+- 2026-12-20T12:01 · ai · `S-sessions-059-033` · Force Logic has four verdicts by attainable answers: infeasible, forced false, forced true, free. · differs: A four-verdict judgement, different from the four closing questions.
+- 2026-12-20T11:44 · ai · `S-sessions-007-019` · One test everywhere: a record covers a target when each record value forces at most one answer. · differs: Test of determination alone.
+- 2026-12-20T11:12 · ai · `S-sessions-059-021` · The original recovery theorem is the common test across research branches. · differs: One test, no step list.
+- 2026-12-20T10:39 · ai · `S-sessions-020-005` · Foundational Obelisk question: does equal retained record force equal target. · differs: One question instead of four.
+- 2026-12-20T10:22 · ai · `S-sessions-002-034` · An interaction never enacted can be necessary to decide which should be enacted, so comparison order matters. · differs: Adds that unenacted admissible interactions must be kept until selection.
+- 2026-12-20T08:20 · ai · `S-sessions-016-017` · AI's compaction: participants, available distinctions, permitted operations, and capacity of consequences to participate again. · differs: Four ingredients of a system, not a test.
+- 2026-12-20T07:57 · ai · `S-sessions-018-011` · Same state when every permitted future encounter answers alike; classes are minimal predictive memory. · differs: Equivalence-class construction, not a pairwise repair loop.
+- 2026-12-20T07:52 · ai · `S-sessions-058-031` · The classical algorithm asks whether a target is constant on a record's fibres; a quantum extension about transformations inside fibres is proposed. · differs: Single test, no loop.
+- 2026-12-20T07:29 · ai · `S-sessions-016-008` · Existing recovery theorem asks whether the available record can determine the required answer. · differs: Same test.
+- 2026-12-20T07:29 · ai · `S-sessions-016-009` · Retention: the record must keep answering after every permissible future action, giving the coarsest reusable state. · differs: Future-response equivalence, matching step 6 as a criterion.
+- 2026-12-20T07:21 · ai · `S-sessions-004-012` · Central criterion: a target is recoverable from a record exactly when equal records give equal targets. · differs: Criterion only.
+- 2026-12-20T07:09 · ai · `S-sessions-014-024` · Choosing an acceptable action needs every record fibre to share a permitted action; pairwise compatibility is not enough. · differs: Differs from step 3: collisions need not be pairs.
+- 2026-12-20T07:04 · ai · `S-sessions-006-032` · The algorithm searches for failure of the implication: two realizations, one record, different consequences. · differs: States only the collision search, without repair or loop.
+- 2026-12-20T06:14 · ai · `S-sessions-011-047` · Replacement-safe minimum: pass receivers' distinguishable classes back to senders repeatedly until neither gains a distinction. · differs: Mutual refinement to a fixed point, not stated in the account.
+- 2026-12-20T05:57 · ai · `S-sessions-002-018` · Two preparations are equivalent exactly when every admissible continuation gives the same reading; the quotient is the smallest reusable Markovian state. · differs: A state-equivalence quotient over continuations, not the six-step loop.
+- 2026-12-20T02:48 · ai · `S-sessions-006-015` · Core's fundamental operation is ordered composition retaining the sign that distinguishes otherwise identical arrangements. · differs: Basic operation is signed ordered composition, not a collision test.
+- 2026-12-20T02:48 · ai · `S-sessions-042-065` · Core's fundamental operation is ordered composition that keeps the sign distinguishing two arrangements (two anticommuting actions on position and sign). · differs: Describes the algorithm as signed composition, not a collision-and-repair test.
+- 2026-12-20T02:48 · ai · `S-sessions-048-012` · Core's basic operation is ordered composition keeping the sign between orders. · differs: Signed composition rather than the collision test.
+- 2026-12-20T00:47 · ai · `S-sessions-011-007` · Recursive question: which distinguishable states keep the ability to make the next distinction under every continuation, as a decreasing fixed point. · differs: A fixed-point computation rather than a single collision-repair pass.
+- 2026-12-20T00:14 · ai · `S-sessions-011-001` · An expression is an individual AI session or agent with its own private context. · differs: Model-agent reading of Obelisk's expressions, absent from the account.
+- 2026-12-20 · unclear · `A-obl-000-058` · Core test: R proves q when equal retained values imply equal required answers, equivalent to a decoder on the attained image. · differs: Same test.
+- 2026-12-20 · ai · `A-obl-001-024` · Core aim: a formulation says which differences must survive, be revealed and stay possible; compile the smallest adequate record, inquiry and release.
+- 2026-12-20 · ai · `A-obl-002-001` · Final report: a record is sufficient when no required future can distinguish the cases it merges; a release is permitted when it cannot distinguish cases the audience must regard as equal.
+- 2026-12-20 · ai · `A-obl-003-050` · A question says what to ask, a record what is known, force logic what every compatible case must answer. · differs: Three roles (question, record, force logic), not six steps or four questions.
+- 2026-12-20 · ai · `B-recovery-exports-000-005` · Central question: when a distinction can take part in producing another (distinction, encounter, expression, memory, further encounter). · differs: Frames Obelisk as a generative chain of encounters, not a collision test.
+- 2026-12-20 · ai · `B-recovery-exports-002-004` · Force Logic: a question, record and compatible cases give exactly four judgments (infeasible, forced false, forced true, free). · differs: Four judgments on truth values, different from the four closing questions of CANON.md.
+- 2026-12-20 · ai · `B-recovery-exports-004-041` · Force Logic is indispensable and supplies the semantics of inference, with exactly four possibilities. · differs: The account's description does not mention Force Logic or its four outcomes.
+- 2026-12-20 · ai · `B-recovery-exports-004-042` · Architecture as layers: ontology, comparison, algebra, Force Logic, and more below. · differs: A layer stack rather than one looped test.
+- 2026-12-20 · ai · `B-recovery-exports-007-053` · Strongest common feature: having an answer now versus preserving the ability to answer under future conditions. · differs: Centres on preserving future answering, which the six steps only touch through composition.
+- 2026-12-20 · ai · `B-recovery-exports-008-041` · An expression is a sovereign continuing participant whose configuration determines or carries its boundary attachments. · differs: Describes participants and interaction, not a test.
+- 2026-12-20 · ai · `B-recovery-exports-009-018` · A1 determines available interactions and effects; A2 determines which is enacted. · differs: Two-part split of the problem, not six steps.
+- 2026-12-20 · ai · `E-studies-012-022` · Writer's reading: participants with permitted incidences, a comparison on them, and a composable rule for what can happen next. · differs: Three ingredients, not a test loop; said not to be the author's axiom.
+- 2026-12-20 · ai · `E-studies-025-042` · Proposed core: input/other, paid nonlinear change and preservation. · differs: A language core of operations, not six steps.
+- 2026-12-20 · ai · `E-studies-053-035` · Force logic certificate: either a derivation or two admissible realizations with equal records and opposite answers. · differs: Same collision idea, but derivation is an equal outcome; no added distinction or loop.
+- 2026-12-20 · ai · `F-outside-000-001` · Authored core: aligned binary probes, recursive other, paid change; covers, force and derive are the question types. · differs: Defines the core by operations and three question types, not six steps.
+- 2026-12-20 · ai · `J-extra-033-013` · Recovery test: a decoder exists exactly when equal readings imply equal targets; no observer assumed. · differs: The collision criterion alone, without repair or loop.
+- 2026-12-20 · ai · `J-extra-036-003` · Unreviewed draft: Obelisk is the formal geometric representation; expression is its fundamental unit outside the theoretical cone. · differs: Defines Obelisk as a geometric representation, not an algorithm or test.
+- 2026-12-20 · ai · `J-extra-059-052` · Observatory functions implement the Grand Plan at different times in the life of one inquiry. · differs: About the Observatory's roles, not the six-step test.
+- 2026-12-20 · ai · `L-withheld-000-006` · Fundamental operation is ordered composition keeping the sign that separates two otherwise identical orders. · differs: Names the fundamental operation as ordered composition, not a collision test.
+- 2026-12-20 · ai · `L-withheld-000-009` · A proposed 'recursive Obelisk operation': identify expressions only when every permitted reassembly gives the same recovery distribution. · differs: Equivalence over recovery distributions, not a two-possibility collision.
+- 2026-12-20 · ai · `L-withheld-000-010` · Obelisk as a mathematics of consequential distinctions under composition, with restoration time and reciprocal feedback first-class. · differs: Adds restoration time and feedback as observables.
+- 2026-12-19 · ai · `A-obl-003-005` · D4: the one preservation rule: q is determinable from R iff q is constant on every R-class. · differs: Same test.
+- 2026-12-19 · unclear · `A-obl-003-006` · D4: force, recovery, memory, reuse, state, minimality and counterexample are uses of the one rule, not primitives.
+- 2026-12-19 · unclear · `A-obl-003-012` · Foundation preamble: Obelisk is a language for constructing queries, determining which distinctions matter and computing what must survive an interaction; everything begins with otherness. · differs: Language framing.
+- 2026-12-19 · unclear · `A-obl-003-023` · F15: every distinction required by the outcome must survive in the record. · differs: Same test.
+- 2026-12-19 · ai · `C-observatory-013-006` · Latest observatory summary: the permitted next encounter fixes what a record must distinguish; permitted interventions fix who can obtain it; the promised return fixes what must be disclosed.
+- 2026-12-19 · ai · `F-outside-037-008` · Load-bearing theorem A: a finer target factors through a coarse record iff the target is constant on every fibre. · differs: Same test.
+- 2026-12-18T19:23 · ai · `S-sessions-022-008` · Five roles (admissibility, distinction, record, context, requirement) cannot be eliminated by renaming. · differs: Five irreducible roles rather than steps.
+- 2026-12-18T19:18 · ai · `S-sessions-023-044` · Closing synthesis criterion: same record with different targets means no decoder using that record can always succeed. · differs: Same test.
+- 2026-12-18T18:55 · ai · `S-sessions-027-012` · One question: can two admissible worlds agree on everything observed yet require different answers. · differs: Condenses steps 1-4 into one question; no repair or repeat.
+- 2026-12-18T18:38 · ai · `S-sessions-029-010` · The Recovery Theorem is the engine: a record suffices exactly when no two cases with the same record require different answers. · differs: One recoverability criterion, not a six-step loop; no composition step.
+- 2026-12-18T18:20 · ai · `S-sessions-017-063` · Strongest conclusion: Obelisk's foundation is distinction, composition and what remains distinguishable under further composition. · differs: Different framing; fits repeat after composition.
+- 2026-12-18T17:57 · ai · `S-sessions-030-007` · A collision occurs when the record conceals a required distinction; definition and closure are framed by records and permitted future interactions. · differs: Defines terms of the test; no step list.
+- 2026-12-18T17:15 · ai · `S-sessions-036-041` · Closing synthesis: a distinction survives exactly when the surviving record never identifies two alternatives the distinction must separate. · differs: Same test.
+- 2026-12-18T17:12 · ai · `S-sessions-033-046` · The smallest record preserving every required consequence is the quotient by same consequence in every permitted context. · differs: A minimal-quotient statement rather than a loop; contexts must include identity and compose.
+- 2026-12-18T17:11 · ai · `S-sessions-037-010` · The recovery theorem underlies essentially every reduction: a quantity is recoverable only if equal records give equal values. · differs: Single criterion, not the six-step loop.
+- 2026-12-18T17:07 · ai · `S-sessions-038-054` · Latest summary: rounds differ only in record, demanded answer and permitted operations; the same theorem governs all. · differs: Same test.
+- 2026-12-18T16:59 · ai · `S-sessions-040-051` · Everything starts from the criterion: a consequence is recoverable exactly when constant on inputs sharing the same record. · differs: Names the recovery criterion, not an axiom or six steps, as the starting point.
+- 2026-12-18T16:59 · ai · `S-sessions-032-039` · The algorithm detects a collision between the supplied information and a proposed necessity. · differs: Aimed at testing a claimed necessity; no step list.
+- 2026-12-18T16:53 · ai · `S-sessions-035-070` · Minimum predictive state: the coarsest partition preserving every answer under every permitted finite continuation, closed under updates. · differs: A quotient computation rather than a collision loop.
+- 2026-12-18T16:29 · ai · `S-sessions-042-070` · Two things are equivalent exactly when every admissible continuation agrees; permitted continuations must be specified. · differs: A retention rule; no step list.
+- 2026-12-18T16:08 · ai · `S-sessions-043-050` · A target is recoverable only if equal observations imply equal targets; with future operations, equivalence is agreement under all continuations. · differs: Criterion only, no loop.
+- 2026-12-18T15:54 · ai · `S-sessions-045-044` · The recurring question of the whole session is whether equal records force equal consequences: the original recovery theorem. · differs: One question, not six steps.
+- 2026-12-18T15:47 · ai · `S-sessions-028-029` · Core of the method: two histories with the same record but different required answers mean something necessary has been lost. · differs: States only the collision test (steps 3 and 4); no loop, composition or four questions.
+- 2026-12-18T15:13 · ai · `S-sessions-026-034` · The native algorithm preserves earlier expressions: comparison appends the result and keeps both operands addressable. · differs: Adds non-consumption of operands, not in the account.
+- 2026-12-18T14:38 · ai · `S-sessions-040-042` · Histories are identical when every permitted continuation answers the same: the recovery principle applied to all futures. · differs: Equivalence over futures, not a stepwise loop.
+- 2026-12-18T13:41 · ai · `S-sessions-044-046` · Two histories are the same observable state when either replaces the other in every admissible future experiment without changing any answer. · differs: An equivalence statement, not a loop.
+- 2026-12-18T11:12 · ai · `S-sessions-032-015` · General memory principle: take full response profiles over relevant experiments and quotient by equality, extending the recovery theorem. · differs: Stated as a quotient construction rather than a loop over collisions.
+- 2026-12-18T09:55 · ai · `S-sessions-033-038` · Told to use the algorithm, the session calls the XOR witness W_ab(t)=D(t,a) XOR D(t,b) Obelisk's comparison operation. · differs: Identifies the implemented operation as XOR comparison, not the six-step loop.
+- 2026-12-18T08:10 · ai · `S-sessions-034-007` · Recovery criterion: indistinguishable possibilities must stay indistinguishable after any permitted transformation. · differs: Used to decide which transformations are permitted, not to repair a record.
+- 2026-12-18T08:10 · ai · `S-sessions-034-008` · Distinctions fix permitted interactions, which force further distinctions; a structure is realizable only when this closure returns it unchanged. · differs: A fixed-point closure, not collision finding and repair.
+- 2026-12-18T08:10 · ai · `S-sessions-047-010` · Recovery criterion applied to dynamics: allowed transformations send indistinguishable possibilities to indistinguishable ones. · differs: Decides permitted transformations, not a repair loop.
+- 2026-12-18T07:48 · ai · `S-sessions-010-011` · 'Obelisk recursion': cost is zero when candidates agree, else one plus the best experiment's worst-case remaining cost. · differs: A minimum adaptive experiment cost recursion, not stated in the account.
+- 2026-12-18 · ai · `A-obl-004-059` · After Billy's strip-down, AI proposes freezing the recursive core at input and other, keeping change as a priced extension, preservation as the governing rule. · differs: Matches the .obl account (input, other, change); recover not shown here.
+- 2026-12-18 · ai · `C-observatory-005-011` · A 16-18 Dec synthesis names the object to carry forward: composable histories with permitted tests, identified generating operations and comparisons between ways of composing. · differs: Different object from one test in a loop.
+- 2026-12-18 · ai · `C-observatory-005-012` · Core Obelisk theorem: a decoder from attainable records exists exactly when the required answer factors through the record; a failing pair is a collision that any repair must separate. · differs: Same test.
+- 2026-12-18 · ai · `C-observatory-005-043` · Closing principle: composition determines which distinctions must remain available, joint access which can be observed, the realization law what keeping them costs. · differs: Three-part principle, not six steps.
+- 2026-12-18 · ai · `C-observatory-012-010` · Core recovery criterion: a decoder exists exactly when equal records imply equal targets; the extra code needs as many labels as the largest number of target values in one fibre. · differs: Same test plus a cost.
+- 2026-12-18 · ai · `E-studies-002-059` · Every recovery, collision and minimum-repair claim in these studies rests on one Lean theorem, recovery_iff_constant_on_fibres. · differs: Same test as a theorem.
+- 2026-12-18 · ai · `E-studies-003-026` · Session synthesis 16-18 Dec gives two strongest conclusions: persistence can force distinctions without forcing one code; participation can make a report more powerful without making other answers less accessible. · differs: Not a step list.
+- 2026-12-18 · ai · `E-studies-007-023` · Basic Obelisk test: do equal input records always give equal targets; the law of change is the variable to be determined and cannot be read off. · differs: Same test; names the law of change as outside.
+- 2026-12-18 · ai · `E-studies-014-001` · The Dec 11-18 synthesis frames everything around one question: which equalities survive the next allowed act. · differs: Different one-question framing.
+- 2026-12-18 · ai · `E-studies-014-005` · Reusable memory is the coarsest partition that preserves present answers and is stable under all updates.
+- 2026-12-18 · ai · `E-studies-042-041` · Recovery theorem used as the algorithm step: a target can be read from a record exactly when the record's fibres do not mix target values. · differs: Same test.
+- 2026-12-18 · ai · `E-studies-042-050` · Recurring pattern: two cases share the record but need opposite answers, zero extra bits fail, one named bit repairs it; answers are computed elsewhere and supplied.
+- 2026-12-18 · ai · `E-studies-045-052` · Blueprint central rule: an erasure is valid only if equal retained records force equal required answers. · differs: Same test.
+- 2026-12-18 · ai · `E-studies-053-012` · Shortest foundation: a result may replace its history for surviving uses; reuse makes it an actor; agreement across participants makes an algebra. · differs: Different framing.
+- 2026-12-18 · ai · `J-extra-006-042` · Dec 18 design doc: Obelisk is a proposed programming language for specifying interactions; a program names model and actions; compiler returns a certificate, counterexample or unresolved result. · differs: Frames Obelisk as a language, not a loop.
+- 2026-12-18 · ai · `J-extra-010-017` · Key statement: the algorithm tests determinacy relative to supplied records and answers, not whether nature supplies a proposed operation. · differs: Same test; says what it does not decide.
+- 2026-12-18 · ai · `L-withheld-001-055` · Cost-sensitive shape: every paid crossing adds a distinction, earlier ones stay available, later operations may reuse, combine and cancel them. · differs: Matches productive crossing finish rule.
+- 2026-12-18 · ai · `L-withheld-003-016` · Described as the original collision-and-repair procedure: find two rows the record cannot tell apart, then the minimum extra information and optimal probe set separating them. · differs: Same test with repair.
+- 2026-12-18 · ai · `L-withheld-004-003` · Recovery theorem in plain words: a record suffices exactly when its indistinguishable inputs have identical required targets. · differs: Same test.
+- 2026-12-17T10:21 · ai · `S-sessions-028-011` · If a needed future distinction collides and no further comparison separates it, something must survive from the past. · differs: Repair is either more access or retained memory.
+- 2026-12-17 · ai · `C-observatory-010-017` · Recovery theorem applied to choosing a next step: a selector exists exactly when the target is constant on every reading fibre, so the successor must respect the view's symmetries. · differs: Same test, applied to successors.
+- 2026-12-17 · ai · `D-core-024-001` · A referee note says the Obelisk algorithm, defined in Obeliskal-Theory/notes/Glossary.md, tests whether a requested answer is constant on each class of cases sharing the same available record. · differs: Same test; no six steps, no loop, no four questions.
+- 2026-12-17 · ai · `E-studies-004-016` · Dec 17 through-line: two inputs can give the same present reading yet respond differently to a later test; Obelisk exhibits the collision, proves the minimum repair and gives a decoder. · differs: Same test; no six steps.
+- 2026-12-17 · ai · `L-withheld-002-036` · AI read: Obelisk is strongest when it asks what a record lets you recover after a later operation. · differs: Same idea; no steps.
+- 2026-12-17 · ai · `L-withheld-002-037` · Same present reading can respond differently to the same future test; Obelisk exhibits the collision, proves the minimum extra information and gives a decoder. · differs: Same test; no six steps.
+- 2026-12-17 · ai · `L-withheld-004-001` · Recovery criterion used throughout: a next contact is forced only if situations with the same present record always need the same first contact. · differs: Same test.
+- 2026-12-13T12:31 · ai · `S-sessions-038-022` · The algorithm tests whether a requested answer is constant over all cases with the same record; a clash means the record is insufficient. · differs: Only the test; no least repair, composition or four questions.
+- 2026-12-13 · ai · `E-studies-004-001` · Obelisk as a recovery tool: two partial solutions with identical progress can require different next actions. · differs: Collision idea only.
+- 2026-12-13 · ai · `E-studies-023-004` · Using the repository's Obelisk algorithm, the memory question reduces to a collision. · differs: Collision test only.
+- 2026-12-13 · ai · `E-studies-023-025` · AI: Obelisk currently optimizes for recoverability, minimum information and minimum reusable memory. · differs: Stated objective, not steps.
+- 2026-12-13 · ai · `E-studies-030-037` · The deterministic recovery theorem is the common interface; record and demanded answer are inputs. · differs: Recovery theorem only; inputs supplied.
+- 2026-12-13 · ai · `L-withheld-002-001` · Compact description: given possibilities, an observable record and a desired answer, it decides whether the record is enough to recover the answer; if not, it returns a counterexample showing the missing distinction. · differs: Same test as the account, but no six steps and no loop; output is a counterexample.
+- 2026-12-12 · ai · `L-withheld-004-002` · Recovery principle: retain a distinction exactly when some admissible continuation can expose it. · differs: A criterion matching steps 4-5; no loop or four questions.
+- 2026-12-12 · ai · `E-studies-005-037` · Return Count: count distinct continuation profiles that return under repetition of every further history. · differs: A counting algorithm, not collision-and-repair.
+- 2026-12-12 · ai · `E-studies-029-056` · Central test: can two admissible cases agree on every retained reading and still disagree on a demanded answer. · differs: Same as steps 1-4.
+- 2026-12-12 · ai · `E-studies-029-058` · The Obelisk algorithm is a verifier: is a requested answer constant on each class of cases with the same record. · differs: Verifier only (steps 3-4); no repair, composition or four answers.
+- 2026-12-12 · ai · `F-outside-030-004` · The book's Obelisk algorithm is a two-loop check that a target is constant on record fibres, called trivial. · differs: Check only; no minimum distinction or composition.
+- 2026-12-12 · ai · `E-studies-031-006` · Core recovery test: a decoder exists exactly when equal readings give equal answers; failure comes with two witnesses. · differs: Steps 2-4 only.
+- 2026-12-12 · ai · `E-studies-031-007` · A record must separate every pair with different required answers; permitted operations, implementation and error model then matter. · differs: Steps 3-5 plus operations and error model.
+- 2026-12-12 · ai · `E-studies-048-006` · A record suffices exactly when equal records imply equal future-answer functions; their classes form the minimal state space. · differs: Minimal-record theorem; no loop.
+- 2026-12-12 · ai · `J-extra-055-002` · Digest glosses "use the obelisk algorithm" as the recovery criterion: equal retained records must imply equal target answers. · differs: Criterion only (steps 2-4).
+- 2026-12-11 · ai · `E-studies-029-051` · Best reading: Obelisk is a theory of which distinctions survive composition. · differs: Matches step 6 theme only; no loop.
+- 2026-12-11 · ai · `E-studies-000-031` · Forcing study: algebra, algorithm and information bound have distinct roles; if P=NP a smallest replacement could be synthesized. · differs: Splits algorithm from algebra and bound.
+- 2026-12-10 · ai · `D-core-023-001` · 10 Dec shortlist: Obelisk is the common object seventeen outside programs describe, one boundary at four depths; no algorithm stated. · differs: Obelisk as a boundary object, no steps.
+- 2026-12-10 · ai · `D-core-025-001` · v6 brief: Obelisk is a metric-free model of the boundary between two fields, a SymTFT sandwich boundary. · differs: A boundary model, not a test loop.
+- 2026-12-10 · unclear · `J-extra-021-001` · Handoff brief: Obelisk is a metric-free model of the boundary between two fields. · differs: A boundary model, not a test loop.
+- 2026-12-10 · ai · `J-extra-001-008` · AI restatement: system is Markovian, no global clock, version or ledger; the marginal computation is the merge. · differs: Merge-based computation, not a collision test.
+- 2026-12-05 · ai · `S-sessions-050-050` · Geometry gives each cell an address, where it can affect the other field, and the measure for effects. · differs: Geometric substrate, not a step loop.
+- 2026-12-04 · billy-typed · `H-older-docs-016-005` · Billy (Dec 4): people launch sessions with different questions; expressions must survive one another, a game theoretical process. · differs: Game-theoretic survival, not the six steps.
+- 2026-12-04 · ai · `S-sessions-053-049` · The language develops when an encounter changes which distinctions the representation needs to express. · differs: Close to adding a needed distinction; no collision test stated.
+- 2026-12-04 · ai · `S-sessions-053-050` · A language that recognizes when its distinctions are insufficient and acquires those needed for the next consequential interaction. · differs: Near steps 3-5 but interaction-driven; no four answers.
+- 2026-12-03 · billy-typed · `C-observatory-013-024` · Billy: many sessions ask different questions and the expressions must survive one another. · differs: Survival contest among expressions, not one test.
+- 2026-12-03 · billy-typed · `S-sessions-062-005` · Billy: many sessions of differing depth create expressions that must survive one another; a game theoretical process. · differs: Game-theoretic survival, not the six steps.
+- 2026-12-03 · ai · `H-older-docs-014-001` · Dec 3 record: which hidden relationships, relative to an external reference, change an observable future? · differs: A research question; closest to steps 2-4 but about futures.
+- 2026-12-03 · ai · `H-older-docs-014-012` · Proposed success test: two histories agreeing on today's reading give different, correctly forecast responses tomorrow. · differs: Record-collision style test with forecasting.
+- 2026-12-03 · ai · `S-sessions-054-001` · AI: Obelisk is a framework for how two fields are organized, change relative to a fixed reference, and what measurement distinguishes. · differs: A field framework; no loop or four answers.
+- 2026-12-01 · ai · `H-older-docs-017-015` · D4: the meeting has no winner, loser or verdict; grades are never compared. · differs: No verdict, unlike four forced answers.
+- 2026-11-26 · ai · `H-older-docs-015-035` · Obelisk is meant to have practical use: model in Hilbert space, use means utility in 3+1, so a bridge back is needed. · differs: Theory-to-use bridge; no steps.
+- 2026-11-26 · billy-typed · `H-older-docs-020-047` · Billy (messy thought): Obelisk is meant to have practical use, with the model in Hilbert space and utility in 3+1. · differs: Theory-to-use bridge; no steps.
+- 2026-11-25 · ai · `H-older-docs-015-006` · Two levels of simulation: between expressions is the evolutionary mechanism; within one, bounded counterfactual exploration. · differs: Evolutionary simulation, no collision/least-distinction steps.
+- 2026-11-25 · billy-typed · `H-older-docs-016-012` · The one rule: nothing moves without at least one change in tag configuration. · differs: A tag-change rule, not a test loop.
+- 2026-11-25 · billy-typed · `H-older-docs-019-015` · Billy: simulation between expressions is the system's evolutionary mechanism; simulation within a unit stays inside its competencies. · differs: Evolutionary mechanism rather than six-step test.
+- 2026-11-25 · ai · `H-older-docs-020-024` · Within-unit simulation is derivative logic traversing counterfactuals to find where an internal truth is or is not preserved (known via report). · differs: Counterfactual traversal; close to finding collisions but no required answer or repair.
+- 2026-11-24 · ai · `S-sessions-060-046` · Applied use: Shannon entropy measures how much a read tells; stochastic indivisibility tests whether enough state was retained. · differs: Entropy and indivisibility tests, not the six steps.
+- 2026-11-23 · billy-typed · `H-older-docs-020-008` · Billy wants one single number for any system reading as the dynamism of its parts and structure. · differs: Output is one scalar, not four answers.
+- 2026-11-22 · ai · `H-older-docs-013-032` · Summary: the cone is an address; any advantage is in what you keep and what you read next. · differs: Frames it as keep-and-read choice on a cone address.
+- 2026-11-22 · billy-typed · `H-older-docs-014-059` · Billy: for agents, qubits need not hold model weights; it is about the state of the environment. · differs: Concerns environment state, not a test loop.
+- 2026-11-21 · ai · `S-sessions-005-012` · Mechanism under test is reciprocal influence through an area: a cell changes the shared interior and the return changes what the cell expresses. · differs: A physical feedback loop on a cone interior; no admissibility, collision or least-distinction steps.
+- 2026-11-21 · billy-typed · `S-sessions-005-036` · Billy: the feedback loop is the machine learning part; cells within their setpoint boundaries to the cone continuously update the interior. · differs: Learning feedback loop between cells and interior, not a collision test.
+- 2026-11-21 · ai · `S-sessions-005-041` · The learning in the umpire runs is online error correction through overlapping footprints, with no backpropagation. · differs: Error-correcting learner, not a collision-and-distinction test.
+- 2026-11-16 · ai · `S-sessions-008-035` · Proposed research target: an algorithm ending in a predictive model with validity range, a separating experiment, or a budget-cannot-resolve statement. · differs: Three outputs, not four answers; no six-step loop.
+- 2026-11-15 · billy-typed · `F-outside-042-024` · Higher potential of Obelisk: ex ante modeling of what and when higher-order patterns are likely predictive or not. · differs: A forecasting aim about signal versus noise, not the six steps.
+- 2026-11-14 · ai · `H-older-docs-008-002` · Mid-November picture: fixed axiom at apex of unit 45-degree cone; cells are fixed outside places; none travels. · differs: A geometric object or model (cone, axiom, layers), not a test loop; no six steps, no four answers.
+- 2026-11-14 · ai · `H-older-docs-008-024` · Obelisk explores how constraints, fields, boundary exchange and distributed targets produce collective organization and reduced predictive laws. · differs: A research exploration of collective systems, not the test loop.
+- 2026-11-13 · billy-typed · `G-older-talk-002-035` · Billy: it ought to be a structure that proves itself, with words and semantics appended afterwards. · differs: A self-proving structure; no test loop given.
+- 2026-11-13 · ai · `H-older-docs-005-001` · Approved theory as of 13 November: axiom and space, L1, cone, axes, height, departure, fixed cells, supplied activation, State Law, residual. · differs: A geometric theory with a State Law; no six steps or four answers.
+- 2026-11-10 · billy-typed · `G-older-talk-006-029` · Obelisk as world model is Billy's easier way to articulate his philosophy than words and semantics. · differs: A world model of his philosophy, not an algorithm.
+- 2026-10-29 · ai · `F-outside-036-002` · Obelisk is a formal geometric representation of a local space defined by an operative axiom the model does not select. · differs: A geometric object or model (cone, axiom, layers), not a test loop; no six steps, no four answers.
+- 2026-10-19 · ai · `B-recovery-exports-012-041` · Obelisk is a 3D map of belief and meaning systems over time in local contexts; theory of record is CLAIMS.jsonl. · differs: A map of belief systems, not a test loop.
+- 2026-10-18 · billy-typed · `H-older-docs-011-011` · The theory claims to explain intelligence, dynamics and growth or decay of any system. · differs: A theory of systems, not a test loop.
+- 2026-10-13 · billy-pasted · `G-older-talk-014-001` · Formal geometric representation of systems and dynamics that must extend to any system; the model never selects the axiom. · differs: A geometric object or model (cone, axiom, layers), not a test loop; no six steps, no four answers.
+- 2026-10-12 · ai · `H-older-docs-002-001` · Obelisk is a formal geometric theory of systems and dynamics. · differs: A geometric theory, not a procedure.
+- 2026-09-23 · unclear · `G-older-talk-000-032` · September scaffold: latest thinking relative to a fixed local axiom, concrete/abstract and instrumental/terminal axes, is-ought reference. · differs: A geometric object or model (cone, axiom, layers), not a test loop; no six steps, no four answers.
+- 2026-09-20 · ai · `H-older-docs-000-003` · Frozen author contract: the model is about schools of thought interacting with espoused ideals. · differs: A geometric object or model (cone, axiom, layers), not a test loop; no six steps, no four answers.
+- 2026-09-18 · billy-typed · `B-recovery-exports-012-003` · The obelisk is a physical-shaped object, wider base converging to a point, at least three faces, cone as limit; a local truth with value one. · differs: A geometric object or model (cone, axiom, layers), not a test loop; no six steps, no four answers.
+- 2026-09-18 · billy-typed · `B-recovery-exports-012-004` · The obelisk is the geometric form of the house's most irreducible axiom; its value is 1 or it does not exist. · differs: A geometric object or model (cone, axiom, layers), not a test loop; no six steps, no four answers.
+- 2026-09-18 · billy-typed · `C-observatory-013-038` · Layer one is the obelisk: planted flag, guiding principle, local truth, a choice that is always 1. · differs: Three-layer model with a chosen axiom at the base; not a test run in a loop.
+- date unknown · ai · `B-recovery-exports-000-023` · Force: compatible answer sets give infeasible, forced false, forced true or underdetermined. · differs: A four-valued judgement on a record, not the four CANON answers.
+- date unknown · ai · `B-recovery-exports-008-008` · Obelisk supplies a way to derive and interrogate conditions of availability; it is not said to be the causal light cone (text damaged). · differs: A way of deriving and interrogating, broader than one test.
+- date unknown · ai · `B-recovery-exports-009-013` · Minimal language: input (supplied probe), other (XOR), change (AND), recover as factorization through a record.
+- date unknown · ai · `B-recovery-exports-011-026` · Objective: discover how much mathematics and physics the existing definitions force before any familiar structure is supplied. · differs: A goal statement about forcing, not a step list.
+- date unknown · ai · `C-observatory-001-002` · Recovery: a record suffices exactly when inputs it cannot distinguish have identical required targets. · differs: The same single test.
+- date unknown · ai · `C-observatory-004-001` · The recurrent recovery test: fix inputs, record map and target; a decoder exists iff equal records give equal targets. · differs: The same single test.
+- date unknown · ai · `C-observatory-004-002` · Unrestricted repair needs as many symbols as distinct targets in the worst fibre; restricted observation languages need separate lower bound and procedure. · differs: Refines step 5.
+- date unknown · ai · `C-observatory-007-003` · An answer is recoverable from a record exactly when cases with the same record always have the same answer. · differs: The same single test.
+- date unknown · ai · `C-observatory-008-020` · A record suffices when equal records imply equal future-law profiles; minimum extra symbols is the largest number of distinct targets in a fibre. · differs: Target is the whole future profile; consistent otherwise.
+- date unknown · ai · `C-observatory-008-023` · Repair convention: use the recovery theorem; exact cost for n targets is ceil(log2 n) bits. · differs: Refines step 5 with a bit count.
+- date unknown · ai · `C-observatory-011-017` · The reusable recovery rule: states with the same record must have the same target; conversely that gives a decoder on all realised records. · differs: Only the recovery criterion (the collision test); no least added distinction, loop or four answers.
+- date unknown · ai · `D-core-000-001` · v6 says Obelisk is a metric-free model of the boundary between two fields, built as the boundary of a SymTFT sandwich and aimed at a fusion 2-category. · differs: Defines Obelisk as a physics model, not a test run in a loop; no steps or four questions.
+- date unknown · ai · `D-core-019-001` · v6 blueprint: two fields and the boundary where they meet are the whole starting point; Obelisk is metric-free. · differs: Describes a two-field boundary model, not a test loop or four answers.
+- date unknown · ai · `D-core-025-045` · Recovery rule carried from v5: a target is recovered from a reading exactly when it is constant on the reading's fibres. · differs: Only the recovery criterion; no least added distinction, repeat or four answers.
+- date unknown · ai · `E-studies-001-031` · December work gave Obelisk a language of questions, a logical consequence criterion, two procedures for testing forced equality and a charge for forming an answer. · differs: Describes a language, consequence test and cost, not the six-step loop or four answers.
+- date unknown · ai · `E-studies-002-044` · In the Obelisk algorithm experiment each AND is exactly one scalar crossing, with affine operations, phase-bit readout and reuse free. · differs: An algorithm of crossings for computing circuits, not the collision-and-repair test loop.
+- date unknown · ai · `E-studies-010-035` · The two-world test: if two worlds give the same retained record but differ on one question, every decoder of that record is refuted. · differs: Only the collision test; no least distinction, repeat or four answers.
+- date unknown · ai · `E-studies-011-003` · Exact decoding holds iff equal records give equal targets; for reuse the target includes all allowed continuations and refusals. · differs: Only the recovery criterion, with refusals in the target; no least distinction, loop or four answers.
+- date unknown · ai · `E-studies-016-003` · Recovery asks whether every realisation consistent with what was read gives the same requested answer; one conflicting pair defeats it globally, though a particular record may settle it. · differs: Only the recovery question, with a local versus global distinction; no loop or four answers.
+- date unknown · ai · `E-studies-017-025` · Continuation Record Theorem: the minimal exact reusable deterministic record is one state per class of equal future responses. · differs: A minimal-record criterion over all futures; no loop, required-disagreement step or four answers.
+- date unknown · ai · `E-studies-017-038` · Taking all finite recursive comparison contexts of a variable input gives the coarsest exact description without choosing an encoding. · differs: A contextual-equivalence construction; no collision repair loop or four answers.
+- date unknown · ai · `E-studies-017-046` · An answer is recoverable from a record exactly when equal records give equal answers; then compute the minimum added width. · differs: Recovery criterion plus minimum width; no composition repeat or four answers.
+- date unknown · ai · `E-studies-022-005` · The language separates model (what exists and laws), formulation (what an answer must accomplish) and interface (how to obtain it). · differs: Three-layer split of a problem statement; no collision, repair or loop.
+- date unknown · ai · `E-studies-028-018` · The decisive test: with all admissible worlds, a target is decodable from a record exactly when equal records force equal targets. · differs: Only the collision test; no loop or four answers.
+- date unknown · ai · `E-studies-033-040` · Core recurring question: can two histories that look alike ever be told apart later; with continuations fixed this gives the least record worth keeping. · differs: Memory-minimisation framing of the collision test; no loop or four answers.
+- date unknown · ai · `E-studies-035-001` · A program builds questions; a replacement is safe when it preserves every answer the caller can require. · differs: Framed as safe replacement, not a six-step loop.
+- date unknown · ai · `E-studies-040-025` · With future operations the target is the whole response to future actions; the coarsest sufficient record pairs the old record with it. · differs: Continuation form of the repair; not a six-step loop.
+- date unknown · ai · `E-studies-043-036` · The recurring question: what survives an operation and can still be used by the next observer. · differs: A question, not a loop; no repair or four answers.
+- date unknown · ai · `E-studies-047-001` · A distinction D is recoverable from record R exactly when equal records always give equal D. · differs: The test only.
+- date unknown · billy-pasted · `E-studies-050-004` · A pasted brief names an Obelisk assumption-stripping and collision loop to run on an existing Lean result. · differs: Named by assumption stripping and collision, a removal step the six steps do not list.
+- date unknown · ai · `E-studies-051-001` · Strongest common result: a criterion for replacing one history with another; a model must say who can tell them apart, what they can do next and which effects count. · differs: Framed as history replacement relative to a participant.
+- date unknown · ai · `E-studies-052-013` · Foundation should keep comparison and composition rules and track which compositions cost one step. · differs: Adds step-cost accounting for memory, acquisition and time claims.
+- date unknown · billy-typed · `F-outside-035-052` · Will: we are trying to map actual systems in real time and over time along the established axes, for the 3d map. · differs: Obelisk as a 3D map of real systems over time, with axes; no collision test or clockless start.
+- date unknown · ai · `F-outside-037-001` · A draft follows what CANON.md calls the assumption stripping and collision loop, with evidence classes. · differs: Name stresses stripping assumptions, not listed among the six steps.
+- date unknown · ai · `F-outside-039-002` · The primary object is a three-dimensional map of belief-and-meaning systems over time; V and residual are readouts. · differs: Obelisk as a map over time, not one test in a loop.
+- date unknown · billy-typed · `H-older-docs-002-002` · Obelisk is the formal geometric representation; applications translate its primitive language. · differs: A representation or model, geometric; no test loop.
+- date unknown · ai · `J-extra-007-001` · A Lean file heads itself 'Obelisk Algorithm Expansion: Assumption Stripping, Collisions & Torsors'. · differs: Names assumption stripping and torsors as parts; the six steps have neither.
+- date unknown · ai · `J-extra-007-002` · Calls it the four-step Obelisk Assumption-Stripping and Collision-Repair Algorithm, applied for every n. · differs: Four steps, not six; adds assumption stripping.
+- date unknown · ai · `J-extra-007-010` · Every collision and minimum repair in the synthesis applies the theorem recovery_iff_constant_on_fibres. · differs: Puts one recovery theorem at the centre instead of a list of steps.
+- date unknown · ai · `J-extra-008-003` · Calls it the compulsory-distinction and fiber-constancy algorithm, tied to the recovery theorem. · differs: A theorem-based name, no step list.
+- date unknown · ai · `J-extra-008-004` · Another wording: compulsory-distinction and fiber-quotient algorithm, tied to the same theorem. · differs: Stresses the quotient; no step list.
+- date unknown · ai · `J-extra-008-005` · Another wording: fiber-constancy and witness-collision algorithm, used to turn finite cases into all-size theorems. · differs: No step list; used to generalise to all sizes.
+- date unknown · ai · `J-extra-028-003` · .obl D1-D7 reduce a Boolean expression to input, other or change, with recovery a judgement; the 32 surface forms are not 32 primitives. · differs: Agrees with the language description; 32 words are surface forms only.
+- date unknown · ai · `J-extra-028-014` · An intuition note: every theorem either proves a record or quotient suffices (equal records imply equal targets) or builds a counterexample. · differs: One factorisation test with two outcomes; no loop.
+- date unknown · ai · `J-extra-032-001` · The 'original algorithm' asks whether a desired answer is determined by an observable record: a decoder exists exactly when the target is constant on each fibre. · differs: A single decidability test; no repair, composition loop or four questions.
+- date unknown · ai · `J-extra-032-002` · The shared theorem is factorisation: an exact answer descends through a record iff the record's fibres lie in answer fibres. · differs: Theorem rather than step list.
+- date unknown · ai · `J-extra-032-028` · A 209-definition reference reduced to input and recursive otherness, paid nonlinear change, and a preservation judgement. · differs: Matches input, other, change and one judgement; adds that change is paid.
+- date unknown · ai · `J-extra-038-044` · Obelisk is Will's 3D map of belief and meaning systems over time: a pre-fixed operative axiom A, expressions with height and direction, a scaffold and a cone. · differs: Entirely different: a geometric map of meaning systems, not a collision-and-repair test; axiom A is per system.
+- date unknown · ai · `J-extra-041-001` · Calls the Obelisk canon (CANON.md) a four-step assumption-stripping and collision loop, importing the recovery theorem from obelisk-v7. · differs: Four steps with assumption stripping, not six.
+- date unknown · ai · `J-extra-044-008` · An Obelisk program states which interactions are available and which distinctions must survive; an implementation owes a decoder and update. · differs: Specification-and-obligation view; no steps.
+- date unknown · ai · `J-extra-046-013` · A target is recoverable from a reading on its attained image iff equal readings give equal targets; a receiver still needs a way to compute the decoder. · differs: Criterion only; no loop.
+- date unknown · ai · `J-extra-046-020` · The core is a signed comparison calculus with an exact recovery criterion; the native executable implements instances, including force with resource limits. · differs: Calculus plus criterion, not a step loop.
+- date unknown · ai · `J-extra-047-001` · A design note: Obelisk is a deterministic programming language for quantum reasoning agents, with spec, implementation, determinism tests and example programs. · differs: Defines Obelisk as an agent programming language, not one test run in a loop.
+- date unknown · ai · `J-extra-047-003` · Obelisk is a language resting on mathematics, not a formalisation project; progress is spec items stated, executable, tested and proved where needed. · differs: Language-first definition; no steps.
+- date unknown · ai · `J-extra-049-001` · Splits the work into comparison, composition, memory, control, physical law and value; only the first four have exact finite reductions. · differs: Layers, including control, which selects a continuation; not the six steps.
+- date unknown · ai · `J-extra-049-025` · The formulation decides what is legal and jointly readable; the logic then answers three requests: force an outcome, recover from a record, or derive from Boolean reads. · differs: Three request types instead of one looped test.
+- date unknown · ai · `J-extra-052-002` · Obelisk is not a model of the data but a model of which parts of the data will come to matter to A, and when. · differs: A predictive model relative to axiom A over time, unlike the six-step test.
+- date unknown · ai · `J-extra-054-005` · Collision and minimum-repair claims rest on the recovery theorem; execution, choosing an update and retaining the answer are not part of bare otherness. · differs: Narrower: only the recovery criterion; no loop or repetition.
+- date unknown · ai · `J-extra-054-006` · Every collision and minimum applies one theorem: a decoder exists exactly when equal records always have equal targets. · differs: Matches steps 3-4; states a criterion, not a six-step loop.
+- date unknown · ai · `J-extra-054-013` · The language thread ends in a typed design where generating a question, deriving its answer, executing an interaction and retaining evidence are separate operations with separate proofs. · differs: Four separate operations including question generation and execution; not the six steps or four questions.
+- date unknown · ai · `J-extra-055-004` · An 'Obelisk witness exchange rule': at x, keep x if the pair difference d(x) is 0, otherwise look for a replacement (excerpt cut). · differs: A local keep-or-replace rule, unlike the six steps.
+- date unknown · ai · `J-extra-055-007` · Common object is a record with allowed continuations; it must separate inputs exactly where a permitted use needs different answers. Dimensions, prices and time units are not identified. · differs: Same test as steps 3-5, stated as a criterion for records.
+- date unknown · ai · `J-extra-055-013` · Shared operation: keep exactly the distinctions an allowed family of tests can detect, giving a quotient per family. · differs: Phrased as quotient by tests, not as finding collisions that disagree on a required target.
+- date unknown · ai · `J-extra-057-001` · Obelisk is a formal geometric picture of one local space set by an operative axiom A at the apex of a fixed reference cone. · differs: Defines Obelisk as cone geometry, not a test loop.
+- date unknown · ai · `J-extra-057-024` · Recovery goes from corpus to ought; essays need compatibility with the axiom, not entailment. · differs: 'Recovery' here means recovering an axiom from a corpus.
+- date unknown · ai · `J-extra-058-015` · For one bit, force distinguishes infeasible, forced false, forced true and free; timeout is not a fifth value. · differs: Four force verdicts, different from the four closing questions.
+- date unknown · ai · `J-extra-058-016` · A decoder exists exactly when equal readings imply equal targets; derive builds a finite Boolean decoder given the basis, not necessarily cheaply. · differs: The recovery test alone, without loop.
+- date unknown · ai · `J-extra-058-017` · A record replaces a case only if the answer is constant on each record fibre, for every continuation including refusals. · differs: Matches steps 3-4 and 6 stated as a condition.
+- date unknown · ai · `J-extra-061-012` · Archived chain: with a planted stone as precondition, V = L2 x L3; L1 gives aboutness, not magnitude. · differs: A value formula, unrelated to the collision loop.
+- date unknown · ai · `S-sessions-007-056` · Geometry is the invariant; simulations are where the rules are tested. · differs: Makes geometry, not the collision test, the core.
+- date unknown · ai · `S-sessions-009-036` · Obelisk is a shared representation where reasoning operations become cheap algebra and kernels exchange only the distinctions the next step needs. · differs: A representation for model reasoning, not a test loop.
+- date unknown · billy-typed · `S-sessions-009-051` · A quantum encoded representation is the whole point of the algorithm. · differs: Purpose is a quantum encoding, absent from the account.
+- date unknown · billy-typed · `S-sessions-013-028` · Obelisk is the telescope; canon theorems should never be all that complicated. · differs: A lens metaphor, not a test.
+- date unknown · billy-typed · `S-sessions-014-004` · Obelisk is the telescope: a lens harnessing informational energy efficiently through a few angles and rules. · differs: A lens of angles and rules, not a collision loop.
+- date unknown · ai · `S-sessions-051-014` · Charge of a history is its profile of answers over all admissible continuations; recovery needs equal records to have equal profiles. · differs: Extends the criterion to histories; no loop.
+- date unknown · ai · `S-sessions-061-020` · Basic question: how a distinction relative to A is expressed across two fields, participates in dynamics, and becomes distinguishable. · differs: A question about two-field dynamics, not a recovery loop.
+
+## usage (395)
+
+- 2026-12-22 · ai · `F-outside-045-002` · Finish by extracting an irreducible theorem and certifying every theorem in cold-compiled Lean with no sorry.
+- 2026-12-22 · ai · `J-extra-063-002` · The whole causal path of hypotheses, illusions, counterexamples and pivots is kept; pivots were driven by the algorithm.
+- 2026-12-21 · billy-typed · `A-obl-000-011` · Use the algorithm: strip everything supplied and prove from the foundations whether the expression already forces interaction direction.
+- 2026-12-21 · ai · `A-obl-005-008` · Contexts cannot be inspected, so runtime decisions and proofs use only compare and read outputs.
+- 2026-12-21 · billy-typed · `B-recovery-exports-004-053` · Billy orders another breakthrough linking entropy to P versus NP, forcibly using the Obelisk algorithm and rooted in .obl foundations, definitions and ontology.
+- 2026-12-21 · billy-typed · `B-recovery-exports-004-054` · An agent is told to read three sessions, do a thorough pass forcibly using the Obelisk algorithm rooted in the .obl target, and identify bridges and opportunities.
+- 2026-12-21 · billy-typed · `B-recovery-exports-004-055` · Pursue the entropy track relentlessly using obelisk core, grounded in .obl conventions and force logic.
+- 2026-12-21 · billy-typed · `B-recovery-exports-006-032` · Do a thorough pass forcibly using the Obelisk algorithm rooted in .obl to identify bridges and advancement on P versus NP or significant to Obelisk.
+- 2026-12-21 · ai · `B-recovery-exports-009-029` · Force is the governing test for every proposed connection: given the retained record, what answers remain possible?
+- 2026-12-21 · billy-typed · `B-recovery-exports-009-043` · Find the precise max-entropy boundaries: derive, reduce, unify, generalize, forcibly using the Obelisk algorithm.
+- 2026-12-21 · billy-typed · `B-recovery-exports-009-044` · Do another breakthrough on the entropy link, forcibly using the obelisk algorithm, rooted in .obl foundations, definitions and ontology.
+- 2026-12-21 · billy-typed · `B-recovery-exports-010-001` · Follow the same mathematical stream strictly from proved constructs dating only to December.
+- 2026-12-21 · billy-typed · `B-recovery-exports-010-002` · Compare with the Nov 14 reading using .obl and the Obelisk algorithm; produce a breakthrough, or else a precise identification of obstructions and an opportunity to unify.
+- 2026-12-21 · billy-typed · `B-recovery-exports-010-004` · Strictly lay out what irreducibly and foundationally follows from everything so far; force it from .obl and the obelisk algorithm.
+- 2026-12-21 · billy-typed · `B-recovery-exports-010-005` · Even when spitballing, do not smuggle in your own definitions; ground output in .obl and use the obelisk algorithm.
+- 2026-12-21 · ai · `F-outside-045-003` · Work is presented as a discovery trajectory in which plausible conjectures collide with witnesses or invariants.
+- 2026-12-21 · ai · `F-outside-046-002` · Repeated Obelisk pushes: prove, reduce, falsify, generalize or unify, and do not settle for caveats.
+- 2026-12-21 · ai · `F-outside-046-012` · The Obelisk Algorithm was used to forge exact bridges from a three-year frontier PDF into six fields.
+- 2026-12-21 · ai · `F-outside-046-013` · Work is recorded as stages of hypothesis, collision, falsified guess and repair (Obelisk Stages 1-24).
+- 2026-12-21 · ai · `F-outside-046-022` · Methodology named as the Obelisk Algorithm: Obelisk.Recovery, CANON.md, SIDE_STUDY_PROTOCOL.md and vigilant-disposition.
+- 2026-12-21 · ai · `F-outside-047-003` · Step 1, what is forced, applied by asking what arithmetic property distinguishes the odd grid weights.
+- 2026-12-21 · ai · `F-outside-047-004` · Returning to a stuck case with the Obelisk Algorithm solved it for all odd d; individual steps not spelled out.
+- 2026-12-21 · ai · `F-outside-047-005` · Obelisk Steps 1-3: first rule out constant-factor repair, then find two laws with equal observations and different target.
+- 2026-12-21 · ai · `F-outside-047-008` · Assumption stripping in practice: instead of accepting a small-case caveat, drop the binary assumption and enlarge the alphabet.
+- 2026-12-21 · ai · `F-outside-047-058` · The dossier lists, after the fact, which results the fibre engine powered.
+- 2026-12-21 · ai · `F-outside-047-059` · The radical/index engine is listed as powering S1, S2A, S6F, S5A/S5B, P02, P13 and P16A.
+- 2026-12-21 · ai · `F-outside-048-011` · CANON.md in obelisk-v7 and SIDE_STUDY_PROTOCOL.md in obelisk-v6-wt are named as the definition of the algorithm applied.
+- 2026-12-21 · ai · `F-outside-048-012` · Obelisk Strip-Down: drop a fixed basis and extra assumptions, leaving two basis-free objects over an arbitrary field.
+- 2026-12-21 · ai · `F-outside-048-015` · Probe move: when a continuous optimizer finds nothing, ask whether the object lives on a measure-zero algebraic set and build it by hand.
+- 2026-12-21 · unclear · `F-outside-048-034` · A quoted instruction: attack a residual window by combining a dual sandwich with marginal fixed-point equations via the Obelisk Algorithm.
+- 2026-12-21 · ai · `F-outside-048-035` · Run a numerical optimizer against an exact linear program, then read dual multipliers for an analytic obstruction.
+- 2026-12-21 · ai · `F-outside-049-002` · Breakthroughs came from forcing an algebraic model to an explicit breaking point.
+- 2026-12-21 · ai · `F-outside-049-003` · Phases 12 and 13 answer four Canon questions, with the recovery theorem and replay receipts.
+- 2026-12-21 · ai · `F-outside-049-024` · A falsified hypothesis led to quotient factorization and fibre collision; no single Boolean probe repairs it.
+- 2026-12-21 · ai · `F-outside-049-036` · When a heuristic failed, the exact invariant causing failure was promoted into a theorem.
+- 2026-12-21 · ai · `J-extra-062-001` · A 4-step Obelisk Algorithm resolved a gap by asking what property the odd denominators force; steps not listed.
+- 2026-12-21 · ai · `J-extra-062-002` · Work recorded as stages, each with collision or obstacle, minimum repair or invariant, and verification scope.
+- 2026-12-21 · ai · `J-extra-062-004` · Theorems emerged from Obelisk Collision-Repair Stages 1-24, colliding hypotheses with obstructions.
+- 2026-12-21 · ai · `J-extra-062-010` · Obelisk collision C22: three states share one readout but differ in purity without an added sensor.
+- 2026-12-21 · ai · `J-extra-062-011` · A Lean module says it follows CANON.md, SIDE_STUDY_PROTOCOL.md and vigilant-disposition.
+- 2026-12-21 · ai · `J-extra-063-008` · A two-symbol record fails the fibre test on a named collision; a third symbol repairs it.
+- 2026-12-21 · ai · `J-extra-063-012` · Refuted conjectures, overshoot witnesses, blind spots and broken shortcuts are preserved as part of the record.
+- 2026-12-20T12:41 · billy-typed · `S-sessions-059-044` · Derive the first irreversible encounter with no stipulated start or scheduler, grounded deterministically in .obl.
+- 2026-12-20T12:39 · billy-typed · `S-sessions-042-022` · Use .obl and Core to derive how a bounded seed autonomously forces unbounded distinctions, charging everything, with matched controls.
+- 2026-12-20T12:37 · billy-typed · `S-sessions-020-030` · Use .obl and Obelisk Core, charge everything, matched controls and full visualization.
+- 2026-12-20T12:36 · billy-typed · `S-sessions-015-054` · Derive how a bounded seed generates interactions making unboundedly many distinctions necessary, charging everything.
+- 2026-12-20T12:35 · billy-typed · `S-sessions-016-051` · Use .obl and Obelisk Core, charge everything, with matched controls.
+- 2026-12-20T12:35 · billy-typed · `S-sessions-013-005` · Ground deterministically in .obl, the 32 words and all constructions.
+- 2026-12-20T12:26 · billy-typed · `S-sessions-059-040` · Force the first irreversible merger without stipulating produce or an external demand.
+- 2026-12-20T12:14 · billy-typed · `S-sessions-013-001` · Use .obl and Obelisk Core to derive how organisms acquire history representation through local contacts, charging everything.
+- 2026-12-20T11:50 · billy-typed · `S-sessions-016-041` · Translate everything into .obl, grounded in ontology, complexity and force logic.
+- 2026-12-20T11:50 · billy-typed · `S-sessions-018-040` · Translate every construct and inference into .obl, ontology, complexity definitions and 32 words.
+- 2026-12-20T11:50 · billy-typed · `S-sessions-012-050` · Compile, compose, comport, compact and unify everything in true concordance.
+- 2026-12-20T11:49 · billy-typed · `S-sessions-055-041` · Ground every inference in .obl language and ontology, complexity definitions, 32 words and force logic.
+- 2026-12-20T11:49 · billy-typed · `S-sessions-004-004` · Translate every construct and inference into .obl, its ontology, 32 words and complexity definitions.
+- 2026-12-20T11:48 · billy-typed · `S-sessions-042-018` · Ground work in .obl language and ontology, standard complexity, the 32 words, core logic and force logic.
+- 2026-12-20T11:40 · billy-typed · `S-sessions-014-035` · Translate all work into .obl and ground it in its ontology.
+- 2026-12-20T11:38 · billy-typed · `S-sessions-049-024` · Translate everything into .obl and ground every construct.
+- 2026-12-20T11:35 · billy-typed · `S-sessions-002-037` · Translate everything into .obl, grounding every construct in its ontology, complexity definitions and force logic.
+- 2026-12-20T11:33 · billy-typed · `S-sessions-052-008` · Ground every construct and inference in .obl.
+- 2026-12-20T11:32 · billy-typed · `S-sessions-059-025` · Translate everything into .obl and ground every construct in its language and ontology.
+- 2026-12-20T11:32 · billy-typed · `S-sessions-012-044` · Ground every construct and inference in .obl, with matched controls and visualization.
+- 2026-12-20T11:28 · billy-typed · `S-sessions-007-016` · Translate the whole session into .obl with every inference grounded in its language.
+- 2026-12-20T11:01 · ai · `S-sessions-020-002` · Assumption stripping removes each premise in turn and exhibits a surviving countermodel.
+- 2026-12-20T10:48 · billy-typed · `S-sessions-049-001` · Fan out seven agents, synthesize all sessions, then finish forcibly with the Obelisk algorithm.
+- 2026-12-20T10:42 · ai · `S-sessions-018-032` · That closure stops when the partition stops changing.
+- 2026-12-20T10:24 · billy-typed · `S-sessions-059-009` · Use the algorithm to derive new maths or invariants, else reduce, falsify, generalize or unify, until breakthrough.
+- 2026-12-20T10:20 · billy-typed · `S-sessions-007-005` · Derive new maths or invariants, else reduce, falsify, generalise or unify, until breakthrough.
+- 2026-12-20T10:11 · billy-typed · `S-sessions-059-005` · Use .obl and Obelisk Core, prove in Lean, visualize everything.
+- 2026-12-20T09:54 · billy-typed · `S-sessions-052-007` · Go back through sessions and formal work first; use .obl and Obelisk Core; no counterfeit breakthroughs.
+- 2026-12-20T09:53 · billy-typed · `S-sessions-058-058` · Check prior sessions and formal work first; use .obl and Core; find the real breakthrough.
+- 2026-12-20T09:52 · billy-typed · `S-sessions-012-023` · Re-pass sessions and formal work using .obl and Obelisk Core to find the real breakthrough.
+- 2026-12-20T09:31 · billy-typed · `S-sessions-020-004` · Do not stop until breakthrough; visualize; no settling for caveats; find the foundation when confused.
+- 2026-12-20T09:10 · billy-typed · `S-sessions-020-003` · Use the full algorithm to derive what forces a property, else reduce the irreducible remainder.
+- 2026-12-20T09:03 · billy-typed · `S-sessions-006-051` · Force Obelisk to establish the next foundational reduction.
+- 2026-12-20T08:58 · billy-typed · `S-sessions-019-048` · Forcibly use Obelisk to establish the next foundational reduction.
+- 2026-12-20T08:11 · billy-typed · `S-sessions-019-039` · Derive new maths or invariants, else reduce, falsify, generalize or unify.
+- 2026-12-20T08:11 · billy-typed · `S-sessions-019-040` · When confused, do a context or repo pass and find the foundation.
+- 2026-12-20T07:58 · billy-typed · `S-sessions-042-014` · At the end compose with the algorithm: every single thing reduced and in concordance; find bridges and inconsistencies.
+- 2026-12-20T07:29 · billy-typed · `S-sessions-012-002` · Derive new maths, else reduce, falsify, generalize or unify; do not stop until breakthrough.
+- 2026-12-20T07:26 · billy-typed · `S-sessions-055-020` · Use the algorithm to derive new maths, else reduce, falsify, generalize or unify, until breakthrough.
+- 2026-12-20T07:26 · billy-typed · `S-sessions-055-021` · When confused, do a context or repo pass and find the foundation.
+- 2026-12-20T07:25 · billy-typed · `S-sessions-058-029` · Use the algorithm to derive new maths, else reduce, falsify, generalize or unify, until breakthrough.
+- 2026-12-20T07:25 · billy-typed · `S-sessions-059-010` · Do not settle for caveats; when confused, find the foundation through a context or repo pass.
+- 2026-12-20T07:23 · billy-typed · `S-sessions-004-003` · Use the algorithm to derive new maths, else reduce, falsify, generalize or unify, until breakthrough.
+- 2026-12-20T07:22 · billy-typed · `S-sessions-052-005` · Allowed outcomes: derive new maths, else reduce, falsify, generalize or unify; stop only at a breakthrough.
+- 2026-12-20T07:22 · billy-typed · `S-sessions-052-006` · When confused, do a context or repo pass and find the foundation.
+- 2026-12-20T07:16 · billy-typed · `S-sessions-042-013` · Compose with irreducible objects and theorems, fan out seven agents, then finish with the Obelisk algorithm.
+- 2026-12-20T07:10 · ai · `S-sessions-012-007` · Applied twice: first future-comparison equivalence, then obstruction families as collisions for a minimum probe set.
+- 2026-12-20T07:09 · ai · `S-sessions-018-007` · Recovery criterion applied to update laws: does the record from blank determine behaviour in every other preparation.
+- 2026-12-20T07:02 · billy-typed · `S-sessions-016-015` · Fan out agents, then finish with the Obelisk algorithm before the next foundational reduction.
+- 2026-12-20T06:59 · billy-typed · `S-sessions-019-033` · Synthesize with irreducible objects, fan out agents, finish with the Obelisk algorithm.
+- 2026-12-20T06:55 · billy-typed · `S-sessions-059-019` · Synthesize all sessions with ten agents and finish with the Obelisk algorithm.
+- 2026-12-20T06:53 · billy-typed · `S-sessions-055-035` · Work overlaps proved results; synthesize all with ten agents and finish with the Obelisk algorithm.
+- 2026-12-20T06:53 · billy-typed · `S-sessions-012-001` · Fan out ten agents to synthesize everything, then finish with the Obelisk algorithm.
+- 2026-12-20T06:47 · billy-typed · `S-sessions-048-031` · Weave all work together, compile, compose and synthesize with irreducible objects and theorems.
+- 2026-12-20T06:46 · ai · `S-sessions-015-025` · Constructive use: a missing connection creates a collision among continuations that must stay distinct; restoring it removes it.
+- 2026-12-20T06:40 · billy-typed · `S-sessions-018-006` · Use the algorithm to force the coherent addition law with no supplied recombiner or hidden reader.
+- 2026-12-20T06:36 · billy-typed · `S-sessions-006-030` · Use the algorithm to force what remains from the original axiom; stop rederiving the square law.
+- 2026-12-20T06:00 · billy-typed · `S-sessions-042-010` · Force parallel agents to use the Obelisk algorithm; minimal gloss, maximal irreducibility, no scheduler.
+- 2026-12-20T05:58 · billy-typed · `S-sessions-006-025` · Force the algorithm to derive new maths, else reduce, falsify, generalize or unify.
+- 2026-12-20T05:52 · billy-typed · `S-sessions-048-025` · Use the algorithm to derive new maths, else reduce, falsify, generalize or unify; do not stop until breakthrough.
+- 2026-12-20T05:49 · billy-typed · `S-sessions-018-001` · Force the algorithm to derive new maths or invariants, else reduce, falsify, generalize or unify.
+- 2026-12-20T05:32 · billy-typed · `S-sessions-048-024` · Use Obelisk Core, after checking prior sessions, on how the relationship necessitates the next interaction and its sign.
+- 2026-12-20T02:36 · billy-typed · `S-sessions-006-013` · Seek reducibilities and generalizations while adhering to the essence of the Obelisk Core algorithm.
+- 2026-12-20T02:36 · billy-typed · `S-sessions-042-009` · Adhere to the essence of the Obelisk core algorithm when finding reducibilities and unwritten bridges.
+- 2026-12-20T02:36 · billy-typed · `S-sessions-048-007` · Find unwritten bridges and reducibilities, adhering to the essence of the core algorithm.
+- 2026-12-20T01:50 · billy-typed · `S-sessions-016-007` · Billy: forcibly use the algorithm to derive new maths or invariants, else reduce, falsify, generalize or unify; do not stop until breakthrough.
+- 2026-12-20T01:50 · billy-typed · `S-sessions-002-012` · Forcibly use the algorithm to derive new maths or invariants, else reduce, falsify, generalize or unify; do not stop until breakthrough.
+- 2026-12-20T01:50 · billy-typed · `S-sessions-002-013` · Do not settle for caveats; when confused, do a context or repo pass and find the foundation.
+- 2026-12-20T01:50 · billy-typed · `S-sessions-015-022` · Derive new maths or invariants, else reduce, falsify, generalise or unify, until breakthrough.
+- 2026-12-20T01:07 · billy-typed · `S-sessions-002-006` · Billy requires official Obelisk language and definitions and rejects the word departure.
+- 2026-12-20T00:53 · billy-typed · `S-sessions-011-010` · Derive new maths, else reduce, falsify, generalize or unify, until breakthrough.
+- 2026-12-20T00:53 · billy-typed · `S-sessions-011-011` · When confused, do a context or repo pass and find the foundation.
+- 2026-12-20T00:38 · billy-typed · `S-sessions-011-006` · Forcibly test whether self-maintaining acquisition loops emerge without prescribing the comparison law, with matched controls.
+- 2026-12-20T00:23 · billy-typed · `S-sessions-011-002` · Survey named thinkers and see how they compose with Obelisk's research path before choosing a direction.
+- 2026-12-20 · billy-typed · `A-obl-000-010` · Billy demands a determinism proof using the obelisk algorithm, with only sourced definitions and .obl-approved words; he does not state the algorithm.
+- 2026-12-20 · ai · `A-obl-002-008` · A2 outcome: an accepted obligation plus a unique viable first act forces that choice; several viable acts leave a set.
+- 2026-12-20 · ai · `A-obl-002-034` · For determinism, model answers, hardware samples and new observations must be recorded as inputs.
+- 2026-12-20 · billy-typed · `A-obl-002-039` · Order: prove forcibly with the Obelisk algorithm that it is 100% deterministic, using no unsourced claims or definitions.
+- 2026-12-20 · billy-typed · `B-recovery-exports-001-057` · Order: prove determinism forcibly with the Obelisk algorithm, only sourced and .obl-approved language; flag adjacent words.
+- 2026-12-20 · billy-typed · `B-recovery-exports-004-010` · Order to prove determinism by running the Obelisk algorithm, with nothing unsourced and non-.obl words declared.
+- 2026-12-20 · billy-typed · `B-recovery-exports-004-038` · Order: fold everything together, compose and reduce to the foundations, unify the whole system.
+- 2026-12-20 · ai · `B-recovery-exports-004-061` · The algorithm should exhibit recovery if the deciding distinction already exists in the expression, else establish exactly what is missing.
+- 2026-12-20 · billy-typed · `B-recovery-exports-007-001` · Order to force a determinism proof with the Obelisk algorithm, nothing unsourced, non-.obl language flagged.
+- 2026-12-20 · ai · `B-recovery-exports-008-009` · Rule: no word may silently supply a comparison, input, operation, continuation or judgment; list extra assumptions separately.
+- 2026-12-20 · billy-typed · `C-observatory-014-001` · Order: use the full Obelisk algorithm to derive selectors from the cone's own interactions, or isolate the exact missing primitive.
+- 2026-12-20 · ai · `E-studies-024-034` · A session was told to apply the Obelisk algorithm turn by turn over five sessions; steps not stated.
+- 2026-12-20 · ai · `E-studies-026-012` · PLAN: restore otherness and charge and compile with the original Obelisk algorithm, preserving conflicts and unresolved assumptions.
+- 2026-12-20 · billy-typed · `E-studies-033-001` · Ground work in official Obelisk language, definitions and logic; 'departure' is not part of it.
+- 2026-12-20 · billy-typed · `E-studies-033-004` · When confused, do a context or repo pass and find the foundation.
+- 2026-12-20 · billy-typed · `E-studies-033-005` · Use the algorithm to derive the common structure of BSD, Riemann and Navier-Stokes from first principles, stripping geometry assumptions.
+- 2026-12-20 · billy-typed · `E-studies-033-006` · Force the algorithm to derive the identity from two fields meeting at the boundary with every assumption stripped, or name what is missing.
+- 2026-12-20 · ai · `J-extra-000-058` · First build should answer a question, justify it, deny excess release, survive process loss and answer a new question.
+- 2026-12-20 · billy-typed · `J-extra-002-046` · Pursue the entropy track with Obelisk core, .obl conventions and force logic, comprehensively and definitively.
+- 2026-12-20 · billy-typed · `J-extra-002-048` · Prove determinism forcibly with the Obelisk algorithm, using only sourced, .obl-approved language.
+- 2026-12-20 · billy-typed · `L-withheld-000-001` · Adhere to the essence of the Obelisk Core algorithm while finding unwritten bridges, reductions and generalizations.
+- 2026-12-20 · billy-typed · `L-withheld-000-002` · Use the algorithm to derive new maths, else reduce, falsify, generalize or unify; do not stop until breakthrough.
+- 2026-12-20 · billy-typed · `L-withheld-000-012` · No scheduling; work end to end, stopping only at natural checkpoints and forks.
+- 2026-12-20 · billy-typed · `L-withheld-000-016` · Whoever cannot list the 32 words and definitions does not know what they are doing.
+- 2026-12-20 · billy-typed · `L-withheld-001-018` · Standing order: use the algorithm to derive new maths, else reduce, falsify, generalize or unify, until breakthrough.
+- 2026-12-19T23:37 · billy-typed · `S-sessions-010-041` · Force the algorithm to derive new maths, constructions and conceptualizations, else reduce, falsify, generalize or unify.
+- 2026-12-19 · ai · `F-outside-020-050` · Rule: write input, observation, target and cost next to each theorem; equal records with different required answers refute recovery.
+- 2026-12-18T18:38 · ai · `S-sessions-029-011` · Working question at every step: can two realities agree on everything retained and disagree on what we want to derive?
+- 2026-12-18T18:28 · ai · `S-sessions-029-008` · The native recovery algorithm found the collision between two oriented solutions; repair costs one bit.
+- 2026-12-18T18:26 · billy-typed · `S-sessions-024-009` · Use the algorithm to force the balanced comparison and its persistence from the dualities.
+- 2026-12-18T18:22 · billy-typed · `S-sessions-029-014` · Billy orders all remaining questions and the foundation attacked forcibly with the Obelisk algorithm, as a last pass.
+- 2026-12-18T17:51 · billy-typed · `S-sessions-021-020` · Force the question from charge and otherness with the algorithm, no smuggled assumptions.
+- 2026-12-18T17:02 · ai · `S-sessions-025-032` · Compiler was given the structure, every legal interaction and result, with rates withheld, and two target questions.
+- 2026-12-18T16:59 · ai · `S-sessions-032-050` · Recovery algorithm, countermodels and Lean showed what mirror-invariant observations cannot recover.
+- 2026-12-18T16:53 · ai · `S-sessions-035-069` · Given cases, readings, targets and operations, the algorithm calculates the irreducible predictive memory over all continuations.
+- 2026-12-18T16:52 · billy-typed · `S-sessions-025-031` · Answer whether fitness emerges, forcibly and finally with the algorithm.
+- 2026-12-18T16:48 · ai · `S-sessions-028-037` · The recovery algorithm returned a collision: 27 models gave one record although only some permit a shared start.
+- 2026-12-18T16:40 · billy-typed · `S-sessions-028-056` · Billy orders a final forced answer using the Obelisk algorithm.
+- 2026-12-18T16:23 · billy-typed · `S-sessions-021-050` · One subagent per session, then three weavers, synthesizing with the algorithm.
+- 2026-12-18T14:52 · billy-typed · `S-sessions-001-001` · Billy: read whole sessions every turn and compile, compose and synthesize forcibly using the Obelisk algorithm, turn by turn.
+- 2026-12-18T14:36 · billy-typed · `S-sessions-021-001` · Read entire sessions and synthesize turn by turn using the algorithm.
+- 2026-12-18T14:34 · billy-typed · `S-sessions-046-013` · Attack the question and reduce it forcibly with the Obelisk algorithm.
+- 2026-12-18T14:33 · billy-typed · `S-sessions-023-029` · Reduce it forcibly with the Obelisk algorithm.
+- 2026-12-18T14:18 · billy-typed · `S-sessions-043-018` · Billy: use the full algorithm to derive what a system must preserve to hide its beginning without assuming which resource is fundamental.
+- 2026-12-18T13:34 · ai · `S-sessions-032-023` · Obelisk was asked to find interaction laws visiting every quaternion observer state once and returning.
+- 2026-12-18T13:23 · billy-typed · `S-sessions-029-054` · Use the Obelisk algorithm plus Lean to derive relative scale without sneaking it back in as an assumption.
+- 2026-12-18T13:21 · billy-typed · `S-sessions-017-058` · User instruction: answer whether encounters can organize their successors forcibly with the Obelisk algorithm.
+- 2026-12-18T13:21 · billy-typed · `S-sessions-032-022` · Billy annotates: can it? Answer forcibly with the Obelisk algorithm.
+- 2026-12-18T12:53 · billy-typed · `S-sessions-044-043` · Pursue the next invariant forcibly with the Obelisk algorithm.
+- 2026-12-18T12:52 · billy-typed · `S-sessions-047-058` · Attack the selection problem forcibly with the Obelisk algorithm.
+- 2026-12-18T12:02 · ai · `S-sessions-027-003` · Applied by testing all 27 one-exchange formulas; one unordered construction survived.
+- 2026-12-18T11:38 · billy-typed · `S-sessions-027-001` · Forcibly answer an open calibration question with the Obelisk algorithm.
+- 2026-12-18T11:36 · billy-typed · `S-sessions-024-007` · Force the agreement law from the primitives, stripping every assumption, and show what remains.
+- 2026-12-18T11:31 · billy-typed · `S-sessions-024-031` · Use the algorithm to pursue reference recognition through in Lean with highest rigor.
+- 2026-12-18T11:30 · billy-typed · `S-sessions-030-005` · Billy orders the algorithm plus Lean to force a proof on the four-edge star case.
+- 2026-12-18T10:17 · ai · `S-sessions-036-032` · The AI itself set the inputs, record and target for the recovery theorem in the 36-charge test.
+- 2026-12-18T10:17 · ai · `S-sessions-031-004` · Algorithm output is a collision and minimum repair: merging two arrival histories costs one bit.
+- 2026-12-18T10:15 · ai · `S-sessions-028-028` · The collision-and-repair procedure was run directly against the fibre theorem on whether final-state experiments can tell two executions apart.
+- 2026-12-18T10:11 · ai · `S-sessions-046-046` · Obelisk identifies the collision between two worlds and forces the minimum repair, one bit.
+- 2026-12-18T10:07 · billy-typed · `S-sessions-055-019` · Use the algorithm plus Lean to decide whether tensor-coherent interactions detect C76.
+- 2026-12-18T10:04 · billy-typed · `S-sessions-036-030` · Use the algorithm plus Lean to force a locality claim about spanning relationships.
+- 2026-12-18T10:03 · ai · `S-sessions-036-027` · Forcing with Obelisk meant applying the recovery theorem to a chosen target and record, then computing minimum supplementary bits.
+- 2026-12-18T10:03 · billy-typed · `S-sessions-044-035` · Use the algorithm plus Lean to strip away the assumption of a fixed receiver.
+- 2026-12-18T10:03 · billy-typed · `S-sessions-026-032` · Use the algorithm plus Lean to attack the question; the message does not say what the algorithm is.
+- 2026-12-18T10:02 · billy-typed · `S-sessions-031-001` · Billy orders the algorithm plus Lean onto which interactions a participant must accept.
+- 2026-12-18T10:02 · billy-typed · `S-sessions-039-039` · Use the algorithm plus Lean to derive physical identity from otherness alone, with no assumed identity criterion.
+- 2026-12-18T10:02 · billy-typed · `S-sessions-037-031` · Use the algorithm plus Lean to force conservation of distinguishability from charge and otherness alone.
+- 2026-12-18T10:00 · billy-typed · `S-sessions-052-004` · Use the algorithm plus Lean to attack a named obstruction.
+- 2026-12-18T09:57 · billy-typed · `S-sessions-023-028` · Use the algorithm to derive the cycle obstruction and settle the exact minimum with Lean.
+- 2026-12-18T09:55 · billy-typed · `S-sessions-028-025` · Use the algorithm to find out whether otherness alone forces the two sides of a distinction to act as one.
+- 2026-12-18T09:54 · billy-typed · `S-sessions-046-012` · Use the algorithm to forcibly derive causal closure from charge and otherness.
+- 2026-12-18T09:53 · billy-typed · `S-sessions-036-026` · Force a question on prohibited recombination from charge and otherness alone with the Obelisk algorithm.
+- 2026-12-18T09:52 · billy-typed · `S-sessions-043-004` · Billy forbids smuggling the common double law or a reproducible return in through an equivalent assumption.
+- 2026-12-18T09:44 · billy-typed · `S-sessions-040-024` · Force everything from the Obelisk algorithm, including when another interaction can begin without checkpoints.
+- 2026-12-18T09:42 · billy-typed · `S-sessions-058-004` · Force genuine forgetting from perfect combinations alone, prove in Lean, force it from the Obelisk algorithm.
+- 2026-12-18T09:36 · ai · `S-sessions-010-019` · Stop when all remaining candidate systems share an optimal plan; full identification is not needed.
+- 2026-12-18T09:12 · ai · `S-sessions-030-047` · Collision-and-repair example: erasing one membership bit makes two systems of different minimum dimension collide; one bit repairs.
+- 2026-12-18T08:58 · billy-typed · `S-sessions-037-022` · Use the Obelisk algorithm in full on whether competing orientations produce the same structure without a scheduler.
+- 2026-12-18T08:51 · billy-typed · `S-sessions-042-059` · Billy: use the Obelisk algorithm in full to ask whether local loss of distinguishability derives from the two fields and the boundary; strip away remaining assumptions.
+- 2026-12-18T08:32 · billy-typed · `S-sessions-043-001` · Billy: use the algorithm to determine whether the boundary can generate the reference needed to recover the missing sign; strip every supplied choice.
+- 2026-12-18T08:11 · billy-typed · `S-sessions-047-059` · Use the algorithm and strip away every assumption, including an externally supplied reference.
+- 2026-12-18T07:54 · billy-typed · `S-sessions-034-052` · Use the Obelisk algorithm and strip away every assumption you can.
+- 2026-12-18T07:31 · billy-typed · `S-sessions-010-012` · Freeze the algorithm and test whether development reduces discovery cost on unseen lineages.
+- 2026-12-18 · ai · `A-obl-005-025` · Finish condition: each productive crossing adds one dimension, and one exists until every recoverable question is available. · differs: Gives a stop rule not in the six steps.
+- 2026-12-18 · billy-typed · `B-recovery-exports-000-001` · Billy tells Codex to read six whole sessions every turn and compile, compose and synthesize forcibly with the Obelisk algorithm, turn by turn.
+- 2026-12-18 · ai · `C-observatory-012-015` · Rule: need a separating continuation before claiming a distinction, a shared implementation before claiming realizability, a physical constraint before assigning cost.
+- 2026-12-18 · ai · `E-studies-010-045` · Recovery criterion used: feed equal records, require equal targets; a collision fails the record; an exact repair needs a lower bound and a construction attaining it.
+- 2026-12-18 · billy-typed · `E-studies-020-049` · Billy asks on 18 Dec to use the full Obelisk algorithm and kernel-check it on a factorization; the pack does not say what the algorithm is.
+- 2026-12-18 · billy-typed · `E-studies-022-033` · Billy: use the Obelisk algorithm plus Lean to forcibly attack whether recursive otherness forces a production and its complement.
+- 2026-12-18 · ai · `E-studies-034-033` · Rule: a fact surviving loss is constant across conflicts; a repair tag must separate conflicts on which the answer changes.
+- 2026-12-18 · ai · `E-studies-048-002` · Same passage adds: apply the test to every licensed continuation including refusals; when cost matters, one legal program must make decoder and successor actions; a failure shows the missing assumption.
+- 2026-12-18 · billy-typed · `J-extra-047-017` · Billy on 18 Dec: use the algorithm to prove a minimum gain difference for a biological result and check whether recordings rule it out, read-only.
+- 2026-12-18 · billy-typed · `J-extra-047-019` · Billy: force the agreement law from the Obelisk primitives, strip every assumption, show exactly what remains.
+- 2026-12-18 · billy-typed · `L-withheld-001-062` · Billy: find a target-dependent invariant for a gate and test it with the full Obelisk algorithm.
+- 2026-12-18 · billy-typed · `L-withheld-003-001` · Billy asks to use the full native Obelisk force logic to prove a superpolynomial wire lower bound; the algorithm acts as a prover's toolbox for P versus NP.
+- 2026-12-18 · ai · `L-withheld-003-004` · Checking method: every native call returns a SHA-256 receipt and is replayed with it supplied as expected; asymptotic proofs are written deductions.
+- 2026-12-18 · billy-typed · `L-withheld-003-013` · Billy: use the Obelisk algorithm when all else fails.
+- 2026-12-18 · billy-typed · `L-withheld-004-005` · Billy: invoke the algorithm in full without smuggling in common amplitudes, a qubit, fresh history or an infinite future.
+- 2026-12-18 · ai · `L-withheld-004-009` · A minimum repair comes with a lower bound and an attaining construction; here one failing cut gives the bound and three shared probes reach it.
+- 2026-12-17T20:16 · ai · `S-sessions-010-009` · Applied with partial timings as record and winning method as target; two completions sharing a record make the winner unrecoverable.
+- 2026-12-17T19:15 · billy-pasted · `S-sessions-052-003` · 4-part Obelisk reduction loop run with tools.obelisk canon and closed queries and obelisk-core.
+- 2026-12-17T19:14 · billy-pasted · `S-sessions-057-065` · Read CANON.md first and run the 4-part Obelisk reduction loop.
+- 2026-12-17T19:09 · billy-pasted · `S-sessions-004-002` · Read CANON.md first and run the 4-part reduction loop with the repo tool and obelisk-core or obelisk-local.
+- 2026-12-17T17:55 · billy-typed · `S-sessions-010-007` · Use the algorithm recursively to compare the comparison profiles themselves.
+- 2026-12-17T17:55 · billy-typed · `S-sessions-049-055` · Use the algorithm recursively to compare the comparison profiles themselves and predict which regions preserve relationships.
+- 2026-12-17T17:10 · billy-pasted · `S-sessions-030-001` · Pasted instruction: run the Obelisk assumption-stripping and collision loop on earlier results.
+- 2026-12-17T17:10 · billy-pasted · `S-sessions-028-017` · Run the Obelisk assumption-stripping and collision loop on a Paley-17 Lean file.
+- 2026-12-17T17:10 · billy-pasted · `S-sessions-023-021` · Run the Obelisk assumption-stripping and collision loop on a target.
+- 2026-12-17T17:10 · billy-pasted · `S-sessions-022-004` · Run the Obelisk assumption-stripping and collision loop on a Lean theorem file.
+- 2026-12-17T17:09 · billy-pasted · `S-sessions-055-016` · Run the assumption-stripping and collision loop on a Lean separation file.
+- 2026-12-17T17:09 · billy-pasted · `S-sessions-055-018` · The loop seeks the weakest physical observable record at which the collision finally breaks.
+- 2026-12-17T17:09 · billy-pasted · `S-sessions-019-015` · Encode a problem as an explicit record-to-target recovery problem and test for collision.
+- 2026-12-17T17:09 · billy-pasted · `S-sessions-052-001` · Run the assumption-stripping and collision loop on a Lean ceiling theorem.
+- 2026-12-17T10:21 · unclear · `S-sessions-026-030` · Work rules: own subfolder, v7 read-only, single-job Lean, state collision results against the recovery theorem.
+- 2026-12-17T10:15 · billy-pasted · `S-sessions-029-027` · Standing instruction: state every collision-and-minimum-repair result directly against the recovery theorem.
+- 2026-12-17T10:13 · billy-pasted · `S-sessions-057-058` · State every collision and minimum-repair result against the recovery theorem.
+- 2026-12-17T10:11 · unclear · `S-sessions-045-032` · State collision and repair results against the recovery theorem, working in own subfolder.
+- 2026-12-17T10:09 · billy-pasted · `S-sessions-025-014` · Working rule: state each collision and minimum repair against the recovery theorem.
+- 2026-12-17T10:09 · billy-pasted · `S-sessions-044-014` · All collision and minimum-repair results must be stated against the recovery theorem.
+- 2026-12-17T10:09 · billy-pasted · `S-sessions-041-018` · Working rules: state every collision and minimum repair directly against the recovery theorem.
+- 2026-12-17T10:09 · billy-pasted · `S-sessions-022-007` · State every collision and minimum-repair result against the recovery theorem.
+- 2026-12-17T10:09 · billy-pasted · `S-sessions-036-008` · Every collision and minimum repair must be stated against the recovery theorem.
+- 2026-12-17T10:08 · billy-pasted · `S-sessions-028-010` · State every collision and minimum repair against the recovery theorem.
+- 2026-12-17T10:06 · billy-pasted · `S-sessions-023-012` · State every collision and minimum repair against the recovery theorem; work in own subfolder.
+- 2026-12-17T06:52 · billy-typed · `S-sessions-044-012` · Work is driven by repeatedly stripping the next assumption, such as reversibility.
+- 2026-12-17T04:07 · billy-typed · `S-sessions-010-002` · Apply the same algorithm to nine more research paths and see what emerges across all ten.
+- 2026-12-17T04:07 · billy-typed · `S-sessions-049-054` · Apply the same Obelisk algorithm to nine other research paths and see what emerges across all ten.
+- 2026-12-17T03:23 · billy-typed · `S-sessions-034-001` · Use the Obelisk algorithm to generate a genuine correspondence with Tim Maudlin's recent thesis.
+- 2026-12-17T03:23 · billy-typed · `S-sessions-047-001` · Use the algorithm to build a correspondence with Maudlin's recent thesis.
+- 2026-12-17T03:21 · ai · `S-sessions-038-024` · The AI admits using other algebra and computation, drifting from the Obelisk-algorithm-only request.
+- 2026-12-17 · billy-typed · `L-withheld-000-004` · Billy applies the algorithm to continue an existing research path (bioelectric otherness document).
+- 2026-12-13T12:44 · billy-typed · `S-sessions-037-001` · Derive the admissible operations themselves from otherness and charge alone.
+- 2026-12-13T12:30 · billy-typed · `S-sessions-038-021` · Use the Obelisk algorithm only to prove it.
+- 2026-12-13T03:15 · billy-typed · `S-sessions-041-001` · Use the algorithm to work out the ontology of consciousness across charges and otherness.
+- 2026-12-13T02:58 · billy-typed · `S-sessions-030-015` · Find the frontier and solve it: compute, compile, compact, compose, in any order.
+- 2026-12-13T01:33 · billy-typed · `S-sessions-030-011` · New rule: use maximum-resolution 3D visualizations wherever they may help.
+- 2026-12-13T01:33 · billy-typed · `S-sessions-030-012` · New rule: every distinguishing result gets a single theorem headline name.
+- 2026-12-13T01:11 · billy-typed · `S-sessions-030-014` · Proofs must not sneak the thing being proved back in as an equivalent assumption.
+- 2026-12-13T01:08 · billy-typed · `S-sessions-023-001` · At every juncture use the algorithm as a verifier and verify with Lean.
+- 2026-12-13T01:08 · billy-typed · `S-sessions-051-002` · At every juncture use the Obelisk algorithm as a verifier and verify it with Lean.
+- 2026-12-13 · billy-typed · `A-obl-004-032` · Billy (13 Dec): the force logic forces the solution, always.
+- 2026-12-13 · billy-typed · `E-studies-004-005` · Billy: include asymptotic orthogonality machinery and use Obelisk on itself to optimize for both P=NP and P!=NP.
+- 2026-12-13 · billy-typed · `L-withheld-002-014` · Billy orders: stop counting scripts and compile the actual algorithm from binary x sign, composable, deterministic and secure, runnable locally on arbitrary inputs.
+- 2026-12-12T19:24 · billy-typed · `S-sessions-026-015` · For each bridge, search all possible sets for the configuration with least axiomatic or stipulating information.
+- 2026-12-12T19:24 · billy-typed · `S-sessions-042-051` · For each bridge, search all configurations combinatorially for the one with the least axiomatic or stipulating information.
+- 2026-12-12T02:23 · billy-typed · `S-sessions-057-029` · Derive signed records, reversible redistribution and continuation consistency from the lone axiom itself; make added premises inevitable.
+- 2026-12-12T01:57 · billy-typed · `S-sessions-040-003` · Derive permitted interactions from the coupling of the two fields and native geometry, tearing down scaffolding.
+- 2026-12-12T00:58 · billy-typed · `S-sessions-026-001` · Reduce Obelisk to one axiom of one type with one operator.
+- 2026-12-12T00:58 · billy-typed · `S-sessions-042-045` · Reduce Obelisk to one axiom of one type with one operator.
+- 2026-12-12T00:34 · billy-typed · `S-sessions-030-013` · After a big result, tear down all the scaffolding used to reach it.
+- 2026-12-12 · billy-typed · `E-studies-022-036` · Billy: derive the capacity to return from otherness itself without sneaking assumptions back in.
+- 2026-12-12 · billy-typed · `C-observatory-012-001` · Billy asked for a document showing which major formulas the Obelisk algorithm recovers combinatorially.
+- 2026-12-12 · billy-typed · `J-extra-006-021` · Billy asks which major formulas the Obelisk algorithm recovers combinatorially.
+- 2026-12-12 · ai · `E-studies-027-022` · Stop rule: an exhaustive pass needs complete enumeration; a refutation needs one collision between two legal inputs.
+- 2026-12-12 · unclear · `F-outside-030-006` · Request to use the Obelisk algorithm as a verifier with the highest rigor.
+- 2026-12-12 · billy-typed · `E-studies-031-004` · Billy asked to derive uniform closure from otherness alone; bare difference does not yet supply the premises.
+- 2026-12-12 · billy-typed · `J-extra-047-018` · Billy asked to use the obelisk algorithm on the ontology of consciousness across charges and otherness.
+- 2026-12-11 · billy-typed · `E-studies-022-032` · Billy asks the most informationally cheap way to recover every theorem from charge and otherness.
+- 2026-12-11 · billy-typed · `E-studies-030-002` · Billy asks to derive the permitted interactions from the coupling of two fields and native geometry.
+- 2026-12-10 · unclear · `J-extra-021-005` · Stance: take the picture as premise; a gap is the next theorem; a route closed by counterexample is recorded once.
+- 2026-12-10 · billy-typed · `J-extra-056-016` · Billy: find what is theoretically impossible then work inward from those boundaries.
+- 2026-12-05 · billy-typed · `F-outside-041-050` · Billy's test for the loop: does one encounter make a later unplanned inquiry cheaper or more accurate?
+- 2026-12-04 · ai · `H-older-docs-015-021` · Simulations are hands off: expressions and states contend autonomously, as cells evolve.
+- 2026-12-04 · ai · `S-sessions-053-051` · Proposed finish test: does one encounter make a later unplanned inquiry cheaper or more accurate, all costs charged.
+- 2026-12-03 · billy-typed · `S-sessions-062-003` · Billy: the evolutionary game simulations are hands off; expressions contend autonomously like cells.
+- 2026-12-03 · ai · `H-older-docs-014-010` · v4 design: participants stay distinct; juxtaposition is the Markov state; crossing carries no origin mark.
+- 2026-12-01 · ai · `H-older-docs-016-028` · Candidate heritability test: the session writes its conclusion and a cold reader of the rest must recover it.
+- 2026-12-01 · ai · `H-older-docs-016-047` · Proposed minimal run: tag changes as commit trailers, generated ledger page, session-start pointer, audit script, no meetings.
+- 2026-12-01 · ai · `H-older-docs-017-012` · D3: forecasts must be written into content before the outcome exists, so a step depends only on contents and outcome.
+- 2026-12-01 · ai · `H-older-docs-016-036` · Reference run logs every step append-only with exact model inputs and outputs so history replays without models.
+- 2026-11-27 · ai · `H-older-docs-015-010` · Settled: two expressions meet if they share at least one tag.
+- 2026-11-27 · ai · `H-older-docs-015-012` · Settled: what crosses between expressions carries no mark of origin; process treated as Markov.
+- 2026-11-27 · ai · `H-older-docs-015-028` · Settled layout: system/ is the basis, works/ holds constructions, single expressions live only in germs to foundational folders.
+- 2026-11-27 · billy-typed · `H-older-docs-019-026` · Billy: two expressions that meet always stay two, though each may mutate.
+- 2026-11-27 · ai · `H-older-docs-020-030` · A tag decides who interacts with whom, not what is fought over (agent summary Billy accepted).
+- 2026-11-26 · billy-typed · `H-older-docs-016-016` · Billy: tags are fundamental and change only by simulating expressions against the system, at both levels.
+- 2026-11-25 · ai · `H-older-docs-015-002` · v4 one rule: no PR, issue or commit event happens without at least one tag changing.
+- 2026-11-25 · ai · `H-older-docs-015-004` · Proposed: each tag reading carries validity (earned, failed, could not be checked, stale).
+- 2026-11-24 · ai · `S-sessions-060-049` · Proposed placement: state retention an engine requirement, Shannon loss budget an opt-in guard, seam choice a discretionary strategy.
+- 2026-11-23 · billy-typed · `S-sessions-003-016` · Billy asks for a research prompt built by thinking about how research breakthroughs are actually done.
+- 2026-11-21 · billy-typed · `H-older-docs-018-025` · Turn findings into reproducible principles and algorithms that a harness self-improves around after each agent run.
+- 2026-11-17 · ai · `J-extra-055-006` · The audit must separate contradiction of a candidate from absence of evidence and charge for trying many bindings.
+- 2026-11-17 · ai · `S-sessions-005-007` · Proposed harness: all memory and control in the application, each model call a stateless tool-free worker.
+- 2026-11-13 · billy-typed · `H-older-docs-005-027` · Working method: first find what must work mathematically, then reason to how L1 is zero or one.
+- 2026-11-11 · billy-typed · `G-older-talk-010-002` · Billy wants explanatory power that generalizes across goal-directed systems.
+- 2026-11-10 · billy-typed · `H-older-docs-018-002` · Admission bar: anything added needs a testable hypothesis; no default yes or no.
+- 2026-10-12 · billy-typed · `J-extra-056-037` · Applications will validate the theory or not; measuring methods vary by application.
+- 2026-10-11 · ai · `H-older-docs-001-051` · Open questions are asked one at a time in plain English with formal version, gloss and recommendation.
+- 2026-10-04 · billy-typed · `G-older-talk-000-041` · Billy asks to apply Obelisk's dimensional framing to an org board: clean axes for families and relationships.
+- date unknown · unclear · `A-obl-000-064` · A candidate first action works with k+1 replies if it is legal and every reply leaves a class solvable within k replies.
+- date unknown · unclear · `A-obl-003-040` · Before a new construction, read the actual counterexample and test every saved adversarial fixture for the route.
+- date unknown · unclear · `A-obl-003-043` · A collision with its exact minimum repair is a positive result; if future operations are allowed the target includes their whole response profile.
+- date unknown · ai · `B-recovery-exports-011-018` · Separate what Obelisk stipulates, what it forces, and what we supply to investigate it.
+- date unknown · ai · `B-recovery-exports-011-019` · Force is the governing test: given the retained record, what answers remain possible?
+- date unknown · billy-typed · `B-recovery-exports-011-027` · Pursue the entropy track with obelisk core, .obl conventions and force logic.
+- date unknown · ai · `C-observatory-001-003` · Minimum claims require explicit assumptions, collision witnesses, necessity and attaining constructions.
+- date unknown · billy-typed · `C-observatory-001-005` · Derive the result without smuggling in named assumptions; invoke the Obelisk algorithm in full.
+- date unknown · ai · `C-observatory-001-007` · Applied as collision, recovery criterion and guarded continuation to an exact minimum repair of 32 symbols.
+- date unknown · billy-typed · `C-observatory-001-039` · Derive a stated property without assuming it, using the obelisk algorithm forcibly.
+- date unknown · ai · `C-observatory-001-041` · Worked run: collision, continuation closure from four values to eight states, then a one-bit repair.
+- date unknown · billy-typed · `C-observatory-001-049` · Derive without assuming it, pursuing relentlessly in Lean with the Obelisk algorithm.
+- date unknown · billy-typed · `C-observatory-002-002` · At every juncture use the Obelisk algorithm as a verifier, and verify it with Lean.
+- date unknown · ai · `C-observatory-002-004` · A causal-consistency question run through the recovery criterion: failure is a collision.
+- date unknown · billy-pasted · `C-observatory-002-007` · Run the 4-part Obelisk reduction loop with tools.obelisk canon/closed and obelisk-core or obelisk-local.
+- date unknown · billy-typed · `C-observatory-002-008` · Use the Obelisk algorithm to forcibly derive the full cycle obstruction and settle the exact minimum, with Lean.
+- date unknown · ai · `C-observatory-002-009` · The reduction meant collision witnesses, the same relabelling on both sides of each edge, and checking each exclusion against the actual square.
+- date unknown · billy-typed · `C-observatory-002-010` · Use the algorithm plus Lean to derive physical identity from otherness alone.
+- date unknown · billy-pasted · `C-observatory-003-002` · Drop generators or rows until the gap collapses, exhibiting the colliding realization when an indispensable piece is removed.
+- date unknown · billy-pasted · `C-observatory-003-003` · Read CANON.md first, then run the 4-part reduction loop with canon and closed queries and the native tools.
+- date unknown · billy-typed · `C-observatory-003-004` · Pursue: prove the invariant universal or find the smallest counterexample, and keep going.
+- date unknown · ai · `C-observatory-004-004` · A study used canon and closure queries, WALL signatures and witnesses; replaying an old negative result never grants its missing hypothesis.
+- date unknown · ai · `C-observatory-007-002` · Obelisk is used mainly as a recovery criterion applied to a readout and a target.
+- date unknown · ai · `C-observatory-010-026` · A collision plus proof of the minimum extra distinction counts as a positive Obelisk characterisation of information cost; whether physics forces the distinction stays open.
+- date unknown · billy-typed · `C-observatory-012-004` · Billy ordered a session to expand or reduce the material and make it absolutely foundational, forcibly with the Obelisk algorithm.
+- date unknown · billy-typed · `C-observatory-012-005` · Billy ordered a session to reduce a problem forcibly with the Obelisk algorithm.
+- date unknown · ai · `C-observatory-012-006` · The AI took that order to mean running a finite reduction on 55 open allocations, starting where the previous search allowed incompatible choices.
+- date unknown · ai · `C-observatory-013-002` · The order was to use the Obelisk algorithm turn by turn, one reader per session, then three integration readers and a final synthesis. No steps given.
+- date unknown · ai · `E-studies-001-017` · For a larger state space, compile the required observables backwards from the permitted continuations.
+- date unknown · ai · `E-studies-002-060` · When two targets share a record, show no decoder exists, then add one observation that attains the minimum; this is information cost, not gate cost.
+- date unknown · ai · `E-studies-011-053` · Adding evidence changes which questions can be answered, so a record can meet the original requirements and then fail its own test.
+- date unknown · ai · `E-studies-014-058` · A sign chosen in reconstruction must be paid for from the dimension already present, not declared.
+- date unknown · ai · `E-studies-020-033` · prove emits a Lean theorem and checks it; proven means exit 0, no sorry or custom axioms, plus a SHA-256 receipt.
+- date unknown · ai · `E-studies-020-034` · Interpreter success and a verified Lean certificate are separate evidence.
+- date unknown · billy-typed · `E-studies-020-045` · Billy orders: go back through sessions and formal work, see how much was derived from the original axiom, push all the way, minimal gloss, maximal irreducibility.
+- date unknown · billy-typed · `E-studies-020-046` · Billy's standing instruction: translate everything he says into maximally irreducible formalisms.
+- date unknown · ai · `E-studies-021-012` · In an adaptive study the optimal policy is to take the two leading hypotheses and ask a coordinate on which they differ.
+- date unknown · ai · `E-studies-022-048` · Proposed compiler must justify compact representations against declared inputs, questions and continuations, reporting finite, unbounded or unresolved.
+- date unknown · ai · `E-studies-040-030` · A later user request asked for ten agents and a final Obelisk algorithm pass over nine named roots; treated as pending.
+- date unknown · ai · `E-studies-044-021` · An empty fibre differs from both answers being possible; a computation stopping before a verdict is unknown.
+- date unknown · billy-typed · `E-studies-050-001` · Invoke the Obelisk algorithm in full to derive a convergence question without smuggling in amplitudes, qubit, fresh history or infinite future; full visualisations.
+- date unknown · billy-typed · `E-studies-050-002` · Use the algorithm to forcibly derive whether a finite autonomous system can conceal its own beginning under one bit.
+- date unknown · billy-typed · `E-studies-050-003` · Expand or reduce by overlap or orthogonality, make it foundational, forcibly with the Obelisk algorithm.
+- date unknown · billy-typed · `E-studies-052-001` · Keep attacking aggressively, forcibly use the Obelisk algorithm, do not stop until breakthrough.
+- date unknown · ai · `E-studies-054-027` · Last user turn asked for chronological, cross-system synthesis with the algorithm before any new foundational reduction; not evidently done.
+- date unknown · ai · `F-outside-016-001` · v3: read the dead-end registry of ceilings before proposing any experiment or construction.
+- date unknown · ai · `F-outside-016-002` · Every new v3 experiment must declare in its manifest which ceilings its design breaks; the tool does not enforce it.
+- date unknown · ai · `F-outside-035-002` · A problem is framed as recovery: graphs as states, the table as record, the graph as target.
+- date unknown · ai · `F-outside-037-002` · The loop's first field, Forced, lists what is already established for the problem.
+- date unknown · billy-pasted · `H-older-docs-002-013` · Theory language must extend to any system; no language implying human contexts that does not extend everywhere.
+- date unknown · ai · `J-extra-007-003` · Assumption stripping in use: remove a hypothesis and prove it was necessary, giving an if-and-only-if.
+- date unknown · ai · `J-extra-007-004` · Collision step in use: compute what the observations determine and the exact size of the set of states still indistinguishable.
+- date unknown · ai · `J-extra-007-007` · A sixth pass resolves the four open Q4 items left by the fifth; no stopping condition is stated.
+- date unknown · ai · `J-extra-008-006` · Applies CANON.md's 'Assumption stripping and collision loop': drop any one of the premises and exhibit what breaks.
+- date unknown · ai · `J-extra-008-007` · A premise is needed when removing it gives an admissible witness pair with identical observations and different targets.
+- date unknown · ai · `J-extra-032-007` · Keep record, target and allowed continuations together, separate provenance from profile identity, and report exact fibre repairs with assumptions.
+- date unknown · ai · `J-extra-035-056` · If an axiom does not operate in a mapped space, that does not authorise changing the axiom to fit.
+- date unknown · ai · `J-extra-039-022` · The fibre criterion is applied to what a scan or repair can read and to whether an action is forced by what participants see.
+- date unknown · ai · `J-extra-041-004` · Repair: within each class of equal records, different targets get different tag values; indexing the target within the class attains the minimum.
+- date unknown · ai · `J-extra-041-005` · First fix histories, experiment menu and which answers count as equal; make visible refusal its own outcome; the observation type changes the result.
+- date unknown · ai · `J-extra-045-012` · The user asked to use the Obelisk algorithm to investigate consciousness across charges and otherness.
+- date unknown · ai · `J-extra-045-013` · User demanded that the Obelisk algorithm and Lean force a claim; the assistant instead produced a countermodel.
+- date unknown · ai · `J-extra-046-010` · Minimum repair requires an exact lower bound against all static and adaptive rivals plus an explicit computable decoder attaining it.
+- date unknown · ai · `J-extra-046-012` · Specify domain, record, target and probe family; include two rows the record merges and the target splits, or prove none exists.
+- date unknown · ai · `J-extra-046-016` · CANON.md asks for admissible states with equal records and different targets, then a lower bound and an attaining repair within allowed operations.
+- date unknown · ai · `J-extra-046-035` · Repeated instruction to force the Obelisk algorithm turned one composition into six rounds of stronger collision tests.
+- date unknown · ai · `J-extra-047-022` · Digest of the repeated instruction: derive X from otherness itself without sneaking it back in as an assumption.
+- date unknown · ai · `J-extra-048-027` · Repair: edges are probes separating pairs with equal record but different target; a repair works exactly when it meets every edge.
+- date unknown · ai · `J-extra-051-005` · Test candidate axioms on cases where they imply different judgements, using material not used to form them.
+- date unknown · ai · `J-extra-054-002` · Prove necessity, give an attaining decoder, include allowed future observations for reusable records, and state every supplied choice.
+- date unknown · billy-typed · `J-extra-055-003` · Order to forcibly use the Obelisk algorithm and not stop until breakthrough.
+- date unknown · ai · `J-extra-056-036` · The layering procedure is an application protocol for every experiment, not theory.
+- date unknown · ai · `J-extra-057-025` · Ask the author where the axiom's boundary is undetermined, and record whether each boundary was recovered from the corpus or supplied.
+- date unknown · billy-typed · `J-extra-057-055` · What matters most is finding what an author means or intends, to back-engineer from it.
+- date unknown · billy-typed · `J-extra-058-009` · Asks for reasoning on fundamentals: what surfaces are folded, what the primitives allow or constrain for a predictive model, and how that informs experiments.
+- date unknown · billy-typed · `J-extra-059-034` · Pursue relentlessly; start by falsifying avenues to narrow the set.
+- date unknown · billy-typed · `S-sessions-000-001` · Checks for any reduction: Markovian, cone boundary emerging inside cylinder, fermionic, everything considered, local algebra matching the primitive.
+- date unknown · billy-pasted · `S-sessions-003-031` · Stop rule in a brief: certify at the same tolerances or name one failed sufficient bound and why.
+- date unknown · billy-pasted · `S-sessions-003-039` · One certified violating symbol settles a question; a search without one is evidence, not proof.
+- date unknown · billy-typed · `S-sessions-013-037` · Physical examples must go back out to the formal world.
+- date unknown · billy-typed · `S-sessions-050-021` · Derive from otherness alone without smuggling in cancellation, geometry or cost.
+- date unknown · billy-typed · `S-sessions-051-005` · 3:2:1 structure for each of ten research paths, using the Obelisk algorithm.
+- date unknown · billy-typed · `S-sessions-051-007` · Use the algorithm to find the invariant across the ten paths, derived from otherness and charge alone.
+- date unknown · ai · `S-sessions-051-058` · Proposed master question: use Obelisk's recovery theorem to establish every implication and every failure of implication.
+- date unknown · billy-typed · `S-sessions-055-003` · Billy eventually wants everything folded into v5; keep it pure theory at first but do not disregard the development arc.
+- date unknown · billy-typed · `S-sessions-055-004` · Bridge across foundational works and take the free lunches from prior mathematics.
+- date unknown · billy-typed · `S-sessions-056-030` · Bridge to prior foundational mathematics and take its free lunches.
+- date unknown · billy-typed · `S-sessions-061-019` · Strip any sociophysics, social systems or human meaning; take Obelisk in the pure theoretical sense.
+- date unknown · billy-typed · `S-sessions-064-015` · Use the algorithm to derive new maths, else reduce, falsify, generalize or unify; do not stop until breakthrough.
+- date unknown · billy-typed · `S-sessions-064-060` · Attack this and use the algorithm to derive new maths or invariants, else reduce, falsify, generalize or unify.
+
+## start (162)
+
+- 2026-12-22 · ai · `C-observatory-013-054` · A Dec 11 study states one law, each thing has exactly one other, equivalent to a four-move loop returning with a reversed mark (unbuilt Lean).
+- 2026-12-22 · ai · `C-observatory-015-034` · The author-register source starts from items and one comparison, with no cone.
+- 2026-12-22 · ai · `J-extra-002-010` · Dependency chain: otherness, F8, F18, reversible profiles, visible record, force, then memory and entropy.
+- 2026-12-22 · ai · `J-extra-063-042` · Foundations chain: existence, otherness, query, recursive otherness, change, preservation, admitted interaction, trace, state; no cone; comparison conditions assumed.
+- 2026-12-21 · ai · `B-recovery-exports-003-026` · A numbered section, partly unreadable: start before the geometry exists.
+- 2026-12-21 · ai · `B-recovery-exports-006-047` · Force logic is stated to come before probability.
+- 2026-12-20T13:35 · ai · `S-sessions-007-045` · Corrected core: other (XOR), change (AND) and the preservation judgment R determines q; all else must be earned.
+- 2026-12-20T12:03 · ai · `S-sessions-007-021` · D7 core: two constructors, other and change, plus one judgment recover(record, query); the 32 words are not independent axioms.
+- 2026-12-20T12:01 · ai · `S-sessions-059-032` · ArkenOS D7 records a smaller grammar (input, other, change) plus external recovery judgement; the 32 words surround it.
+- 2026-12-20T10:00 · billy-typed · `S-sessions-007-049` · Billy asks for proof the construction is inevitable from positivity alone.
+- 2026-12-20T01:54 · billy-typed · `S-sessions-042-025` · Charge and otherness; the dualities emerge; the axiom is the algebra y = binary x sign.
+- 2026-12-20T01:07 · billy-typed · `S-sessions-002-007` · Billy: Obelisk is purely Markovian, no global clock, non-Euclidean metricless primitives; geometry and dynamics emerge from structure and a discrete set of functorial logics. · differs: Consistent with no clock or distance.
+- 2026-12-20T01:07 · billy-typed · `S-sessions-015-017` · Obelisk is pure Markovian, no global clock, non-Euclidean metricless primitives; geometry and dynamics emerge from structure and discrete functorial logics.
+- 2026-12-20 · ai · `B-recovery-exports-008-064` · Unified edition: everything begins with the capacity to distinguish.
+- 2026-12-20 · billy-typed · `C-observatory-014-055` · Author's words: positivity exists, the dualities emerge, the axiom is the algebra, y = binary x sign.
+- 2026-12-20 · billy-typed · `E-studies-033-002` · Obelisk is pure Markovian, no global clock, metricless primitives; geometry and dynamics emerge from structure and discrete functorial logics.
+- 2026-12-20 · ai · `E-studies-047-012` · Will's correction: the dualities emerge; no axiom that a system must act or survive was added.
+- 2026-12-20 · ai · `J-extra-036-012` · Otherness must precede any independent degree; absolute names can be quotiented out; inequality alone leaves compatibility open.
+- 2026-12-20 · ai · `J-extra-036-051` · A session recovered the user's exact binary x sign axiom and prioritised signed composition and deterministic receipts.
+- 2026-12-20 · ai · `L-withheld-000-005` · Following the Core algorithm begins with the two actions on binary position and sign.
+- 2026-12-19 · ai · `E-studies-017-010` · Billy required primitives with no metric, geometry and dynamics emerging, Markovian dynamics and no global clock.
+- 2026-12-18T18:55 · ai · `S-sessions-027-013` · Guarded exchange axiom: a ternary operation with involution, covariance, reciprocal exchange and fixed-point structure.
+- 2026-12-18T18:12 · billy-typed · `S-sessions-021-043` · The axiom is the algebra, y = binary x sign.
+- 2026-12-18T17:30 · ai · `S-sessions-034-046` · Synthesis organizes the foundation around five objects: distinction, composition, comparison, return and independent return.
+- 2026-12-18T16:59 · ai · `S-sessions-040-031` · Synthesis organizes Obelisk around six mathematical objects, including setpoint pair, otherness relation and recovery relation.
+- 2026-12-18T15:47 · billy-typed · `S-sessions-037-042` · Billy's axiom is quoted back: y = binary x sign, alongside charge and otherness and emergent dualities; their equivalence is not established.
+- 2026-12-18T14:57 · billy-typed · `S-sessions-021-042` · Original axiom as recovered: positivity exists, two alternatives, there exist fields, the dualities emerge.
+- 2026-12-18 · ai · `C-observatory-005-001` · Synthesis quotes Billy's statements: positivity exists, two alternatives, there exist fields, the dualities emerge; later it is just charge and otherness.
+- 2026-12-18 · ai · `C-observatory-005-002` · Investigation constraints: phenomenon belongs to the encounter; two dualities is/isn't and neither/both; time, metric and coordinates need separate derivations.
+- 2026-12-18 · ai · `C-observatory-005-013` · The relational premise (two fields, distinction, possible interaction) fixes no cardinality, XOR law, quantum space or cohomology class.
+- 2026-12-18 · ai · `C-observatory-011-004` · J008 reduced the axiom to charge and otherness; J010-J013 reject inferring a physical clock or cell ontology from it.
+- 2026-12-18 · ai · `C-observatory-011-005` · A nonempty symmetric irreflexive comparison table is one weak reading of the axiom; theorem axioms and executable updates are separate additions.
+- 2026-12-18 · ai · `E-studies-018-009` · Otherness gives only the first comparison; a third response, action, memory and law each need more conditions.
+- 2026-12-18 · ai · `E-studies-018-012` · Attributes to Billy: the axiom is the algebra, y = binary x sign, a compiled signed formulation of binary exchange and conditional sign.
+- 2026-12-18 · ai · `F-outside-022-049` · Ontological clarification in the ledger: IsCell and clocks are declared choices, not derived.
+- 2026-12-18 · ai · `J-extra-049-005` · Synthesis quotes Billy: the axiom is the algebra, y = binary x sign; open question is what is binary and what sign absorbs.
+- 2026-12-13T03:06 · ai · `S-sessions-045-018` · Turn rule T_q(x)=x+B(x,q)q recovered from a minimal-change requirement; its physical execution is assumed.
+- 2026-12-13 · billy-typed · `E-studies-004-006` · Billy quoted: the axiom is the algebra, y = binary x sign.
+- 2026-12-13 · ai · `E-studies-023-026` · Both force derivations use the same binary x sign rule, encoding and switch.
+- 2026-12-13 · billy-typed · `L-withheld-002-008` · Billy asks for the core logic, a single axiom from which everything propagated, with every answer repeatable and deterministic.
+- 2026-12-13 · ai · `L-withheld-002-009` · AI lists several candidate wordings of the singular axiom, including Billy's wording and a separate formal exchange law, and asks which is the root.
+- 2026-12-13 · ai · `L-withheld-002-010` · AI quotes Billy: the axiom is the algebra, y = binary x sign.
+- 2026-12-13 · ai · `L-withheld-002-017` · From binary x sign: the crossing bit is AND, disagreement is XOR, so with constants any finite Boolean function can be expressed.
+- 2026-12-12T14:18 · ai · `S-sessions-033-019` · Binary x sign plus otherness is a functionally complete calculus, assuming a mark can be compared with its transformed copy.
+- 2026-12-12T14:18 · ai · `S-sessions-051-043` · Binary x sign compared with itself by otherness gives a functionally complete calculus, needing a named true bit and retained sign.
+- 2026-12-12T07:57 · ai · `S-sessions-033-012` · Reading of the axiom: X swaps alternatives, Z signs them, their product squares to minus one; Y is not independent.
+- 2026-12-12T07:55 · billy-typed · `S-sessions-033-011` · The axiom is the algebra: y = binary x sign.
+- 2026-12-12T07:55 · billy-typed · `S-sessions-051-035` · The axiom is the algebra: y = binary x sign.
+- 2026-12-12T02:35 · ai · `S-sessions-045-007` · Offered minimal core: a distinction, its other, an operation relating them, and information surviving their exchange.
+- 2026-12-12T02:21 · ai · `S-sessions-035-007` · On 10 Dec one session reduced to two primitives (directions and changes); a drafting session recorded six stipulations without it.
+- 2026-12-12T02:01 · ai · `S-sessions-057-023` · Lone axiom s(x)=y exactly when x differs from y forces exactly two alternatives, neither privileged.
+- 2026-12-12T01:57 · billy-typed · `S-sessions-057-022` · Billy asks to prove Obelisk's lone axiom (image not in pack).
+- 2026-12-12T01:52 · ai · `S-sessions-038-007` · The dualities emerge; they are not axioms.
+- 2026-12-12T01:50 · ai · `S-sessions-035-002` · Axiom list: one type and one operator, polarity, as the common starting point.
+- 2026-12-12 · billy-typed · `C-observatory-014-005` · Billy: reduce Obelisk to one axiom, one type, one operator.
+- 2026-12-12 · billy-typed · `L-withheld-004-017` · Billy: reduce Obelisk to one axiom, one type, one operator.
+- 2026-12-12 · billy-typed · `L-withheld-004-018` · Billy rejects metrics appearing in his axioms.
+- 2026-12-12 · billy-typed · `L-withheld-004-021` · Billy: find the noneuclidean, metricless, non-ratio primitive structure.
+- 2026-12-12 · ai · `L-withheld-004-027` · Later candidate: one ternary exchange operator S needing three distinct ports; not shown to recover all Obelisk branches.
+- 2026-12-12 · ai · `F-outside-020-038` · One ternary exchange sentence on ports generates a rational projective line and excludes finite return.
+- 2026-12-12 · ai · `F-outside-031-022` · Single exchange axiom on one port type and table; no real field, probability or metric input.
+- 2026-12-12 · ai · `E-studies-000-034` · Axiom stated only over ports; no sets, numbers, signs, order, length or geometry in the primitive language.
+- 2026-12-12 · billy-typed · `E-studies-030-009` · Billy proposed the axiom is the algebra, y = binary x sign.
+- 2026-12-12 · billy-typed · `E-studies-031-003` · Billy: the axiom is the algebra, y = binary x sign; equating it with charge and otherness needs an argument.
+- 2026-12-11 · billy-typed · `A-obl-004-030` · Billy (Dec 11): reduce Obelisk to one axiom, one type, one operator.
+- 2026-12-11 · billy-typed · `E-studies-008-038` · Billy, quoted: it is just charge and otherness, or does positivity imply that?
+- 2026-12-11 · billy-typed · `E-studies-008-039` · Billy, quoted: the axiom is the algebra, y = binary x sign; the study did not treat his statements as equivalent.
+- 2026-12-11 · billy-typed · `E-studies-030-003` · Billy: reduce Obelisk to one axiom, one type, one operator.
+- 2026-12-11 · ai · `J-extra-046-001` · Original core said recoverable from two instructions: the dualities emerge; it is just charge and otherness.
+- 2026-12-11 · billy-typed · `J-extra-055-027` · Billy asked for one single axiom of one type with one operator.
+- 2026-12-10 · ai · `F-outside-021-039` · Axiom O3 (each duality swaps the other's outcomes) forces anticommutation, giving the Z, X pair.
+- 2026-12-10 · billy-typed · `J-extra-001-001` · Billy: the substrate ontology is is/is not and is both/is neither.
+- 2026-12-10 · ai · `J-extra-019-001` · Research note: the substrate takes only order, plus and minus as given.
+- 2026-12-08 · billy-typed · `A-obl-004-026` · Billy (Dec 8): expressions exist, may compete and compose; growth, decay and evolution driven by many energy inputs.
+- 2026-12-05 · billy-typed · `F-outside-041-044` · Billy: Obelisk must be mathematically metric free at its core.
+- 2026-12-05 · billy-typed · `F-outside-041-049` · Billy: start with the two fields, setpoints and mirror and see how far one square goes before choosing a law.
+- 2026-12-03 · ai · `H-older-docs-014-002` · Dec 3 geometry: one fixed external axiom A indexes a space, apex at height 1, orthogonal setpoints, equal arms.
+- 2026-12-03 · ai · `S-sessions-054-003` · Session-scoped proposal of three primitives: a reference, a distinction, a relation across it; later withdrawn.
+- 2026-12-03 · billy-typed · `S-sessions-060-005` · Billy: not sure what Obelisk would be without the conical boundary, two fields, setpoint outer boundary and fixed A.
+- 2026-12-03 · ai · `S-sessions-060-006` · AI concedes four commitments identify Obelisk; reference, distinction and relation alone are too generic.
+- 2026-12-01 · ai · `H-older-docs-016-009` · Reference run (agent choice): first human prompt of a new session mints an expression whose agent is the human-LLM pair.
+- 2026-11-27 · ai · `H-older-docs-015-013` · State is confined to what the unit expresses; a meeting's state is the juxtaposition of two expressions.
+- 2026-11-27 · ai · `H-older-docs-015-017` · Parked premise: a source of determinism sits in superposition inside and outside the system.
+- 2026-11-26 · billy-typed · `H-older-docs-016-029` · The first tag Billy accepted is a sense of computational heritability.
+- 2026-11-26 · billy-typed · `H-older-docs-019-035` · Billy: there is only one type of expression; expressions do not adjudicate others.
+- 2026-11-25 · billy-typed · `H-older-docs-020-023` · Each expression starts with a new session begun by a human prompt for a model call.
+- 2026-11-25 · billy-typed · `H-older-docs-021-015` · Billy: the expression is the unit of activation in the system, same with Obelisk proper.
+- 2026-11-22 · ai · `H-older-docs-013-035` · Ruling: the geometry is the invariant; rival geometries derived from the canon cone say nothing about canon.
+- 2026-11-17 · billy-typed · `F-outside-040-033` · Founder's starting condition: the minimum viable boundary is simply defining the universe of probabilities.
+- 2026-11-16 · billy-typed · `H-older-docs-018-012` · Billy: let math and geometry, not new rules or laws of motion, do the heavy lifting.
+- 2026-11-15 · billy-typed · `J-extra-053-031` · Think of bits of information mediated by much more than time, often not time at all.
+- 2026-11-14 · ai · `S-sessions-014-053` · Canonical constraints then: fixed axiom, 45-degree cone, fixed cells, changing expression, trace affects transitions, external L2.
+- 2026-11-12 · billy-typed · `G-older-talk-004-034` · Billy asks for the discrete foundation: the single local axiom and most fundamental rails.
+- 2026-11-12 · ai · `G-older-talk-004-035` · One invocation fixes one operative axiom or Absent over ordered moments; the model never selects or computes it.
+- 2026-11-12 · ai · `G-older-talk-004-043` · Gemini: one primitive polarity, plus versus minus that do not cancel, generates all four corners; no four axioms needed.
+- 2026-11-12 · billy-typed · `G-older-talk-004-046` · Billy: the V formula stays and fewer axioms is the goal.
+- 2026-10-29 · ai · `J-extra-013-014` · Each axiom defines its own local space; the model computes, selects and sets no axiom.
+- 2026-10-19 · ai · `E-studies-041-034` · Ruled definition: state at a moment is whatever the next moment depends on; named parts plus unknown rest.
+- 2026-10-01 · ai · `F-outside-039-019` · Primitive vocabulary then: operative axiom, material/constitutive, local/global, input/output, expression/content/instance; acceptance pending.
+- 2026-09-23 · billy-typed · `J-extra-061-044` · Target local axiom: the most specific ought claim matching what the corpus logically implies.
+- 2026-09-22 · billy-typed · `G-older-talk-014-028` · An axiom that turns out to be falsifiable is not the axiom actually operating.
+- 2026-09-20 · ai · `H-older-docs-000-004` · The ideal is an unoccupied, approachable axiomatic boundary; separation never reaches zero.
+- 2026-09-18 · billy-typed · `B-recovery-exports-012-004` · Starts from one most irreducible semantic meaning of a house, not antithetical to any claim in the corpus.
+- date unknown · billy-typed · `A-obl-000-018` · The axiom is the algebra: y = binary x sign.
+- date unknown · unclear · `A-obl-003-042` · CANON frame: two fields meet at a boundary; name observations, allowed operations, possible inputs and required target.
+- date unknown · ai · `B-recovery-exports-002-042` · OR reduces to native other, change and returning connections; no further logical primitive.
+- date unknown · ai · `B-recovery-exports-008-007` · Do not start from Hilbert space, light cones, thermodynamic arrow, probability or complexity classes; that supplies what is to be explained.
+- date unknown · ai · `B-recovery-exports-011-020` · Dependency diagram: supplied anchors, reciprocal otherness, query, profile, turn, expression, retained record, recover, force.
+- date unknown · ai · `B-recovery-exports-012-056` · Changing the defining axiom means a different reference space, not retuning the same comparison.
+- date unknown · ai · `C-observatory-006-023` · A working definition of otherness is a formalization choice; no origin axiom is attributed to the user.
+- date unknown · ai · `C-observatory-010-049` · One model builds an autonomous response from what it calls Obelisk's binary crossing and choice operations; the roles of A, B and W are supplied.
+- date unknown · ai · `C-observatory-013-008` · Disagreement gives XOR; reciprocal self-silent comparison gives an alternating pairing; an actor adding only itself leaves identity or the turn. Selection and occurrence stay open.
+- date unknown · ai · `C-observatory-013-013` · The authored calculus starts with reciprocal self-silent comparison, relative queries, otherness as XOR, paid joint change as AND, and external recovery.
+- date unknown · ai · `C-observatory-015-001` · The one-law statement (s x = y exactly when x is not y) is copied into obelisk-core as the source of the four moves and their anticommutation.
+- date unknown · ai · `C-observatory-015-002` · The paper form of the one-law study states the exchange law as a loop with a record; a later imposed cancellation of opposite readings turns the record into a sign.
+- date unknown · billy-typed · `C-observatory-015-003` · The user is recorded stating: the axiom is the algebra, y = binary x sign.
+- date unknown · ai · `C-observatory-015-009` · 'Positivity exists' does not determine a second participant; the unique-other law on a nonempty set does force two alternatives.
+- date unknown · ai · `C-observatory-015-010` · Four binary answer tables give reversals and self-comparison before any numeric sign; additive cancellation must be added to get the signed X and Z.
+- date unknown · ai · `C-observatory-015-023` · Binary geometry follows from one positive comparison only after adding that every disagreement, including silent ones, can itself act.
+- date unknown · ai · `D-core-019-001` · The whole starting point is two fields and the boundary where they meet, with no metric.
+- date unknown · ai · `E-studies-006-001` · The working structures, motivated by charge and otherness, are XOR of reports, a nondegenerate alternating binary pairing and the turn rule.
+- date unknown · unclear · `E-studies-007-017` · Quotes '1. positivity exists', 'it is just charge and otherness', 'the dualities emerge'; none gives time evolution, and the exchanges must be derived.
+- date unknown · ai · `E-studies-007-026` · The Obelisk.One port axiom is optional; bare distinctions entail neither it nor a triple of ports.
+- date unknown · ai · `E-studies-008-009` · Exchange is forced if the rule's answer must depend on both inputs; that condition is supplied and does not follow from the static table.
+- date unknown · ai · `E-studies-010-059` · Treat operations, guard, wiring and time as separate, with no global clock, metric or arbitrary controller by default.
+- date unknown · ai · `E-studies-014-035` · The study starts from the December 11 phrases 'positivity exists' and 'the dualities emerge'.
+- date unknown · ai · `E-studies-019-018` · XOR disagreement alone cannot express AND; a conditionally transformed mark compared with itself must be supplied.
+- date unknown · ai · `E-studies-019-025` · Bare otherness does not force two alternatives; that needs the added demand that every distinct alternative equals the chosen other.
+- date unknown · ai · `E-studies-022-050` · The one-axiom exchange sentence is an extra premise; with three distinct ports it forces an infinite carrier.
+- date unknown · billy-typed · `E-studies-023-064` · The axiom is the algebra: y = binary x sign.
+- date unknown · billy-typed · `E-studies-024-053` · Billy quoted: the axiom is the algebra, y = binary x sign.
+- date unknown · ai · `E-studies-028-015` · Original constraint was charge and otherness with dualities emerging; the later y = binary x sign is kept as a distinct possible starting point.
+- date unknown · ai · `E-studies-033-057` · The D and F decisions are commitments and the 32 words express models of them; neither follows from mere existence.
+- date unknown · ai · `E-studies-033-059` · Proposed minimal inputs: admissible cases, permitted constructions, required distinctions, plus a price only if optimising.
+- date unknown · ai · `E-studies-035-027` · After severe stripping only the response quotient survives; further geometry needs comparisons earned or supplied.
+- date unknown · ai · `E-studies-044-019` · F12 requires cases, available readings, targets, admitted constructions and a cost.
+- date unknown · ai · `E-studies-044-023` · Only binary incidence comparison is supplied as primitive; trace, probability, clock and Pauli realisation are added structure.
+- date unknown · ai · `E-studies-052-056` · Billy said 'the dualities emerge' and 'it is just charge and otherness', read as a demand to explain y = binary x sign.
+- date unknown · billy-typed · `E-studies-054-023` · December 11 sequence: positivity exists, the dualities emerge, prove inevitability, it is just charge and otherness, or does positivity imply that.
+- date unknown · ai · `F-outside-011-017` · Each paper keeps its model hypotheses separate from Obelisk's base axioms.
+- date unknown · billy-typed · `F-outside-019-049` · Steering line quoted: the axiom is the algebra, y = binary x sign.
+- date unknown · billy-typed · `H-older-docs-002-005` · The axiom is deterministic and totally invariant, or turned off if not operative for the mapped space.
+- date unknown · ai · `J-extra-009-002` · The user recalls two axioms; located Dec 9, Dec 10 and six-premise wordings do not settle what the original axiom was.
+- date unknown · ai · `J-extra-009-005` · Pressed to reduce the foundation further; commentary proposed a one-step action barred from immediate repetition, still under test.
+- date unknown · ai · `J-extra-009-014` · Records the user axiom y = binary x sign, with anticommutation giving the dot product.
+- date unknown · ai · `J-extra-011-015` · A v6 file reads the two primitives other and change as XOR and AND in shared-wire circuits.
+- date unknown · billy-typed · `J-extra-028-031` · Billy: how to do the machine guess is still open; using the corpus itself to set the axiom defeats the purpose of the axiom.
+- date unknown · ai · `J-extra-032-012` · The user corrected the axiom to 'degrees of freedom must be derived from otherness' and rejected imported time.
+- date unknown · ai · `J-extra-032-013` · The user supplied 'y = binary x sign' and 'the dualities emerge' as the algebra seed.
+- date unknown · ai · `J-extra-039-001` · Dated user wording: 'positivity exists', 'two alternatives', 'it is just charge and otherness', then 'or does positivity imply that?'; an independent second axiom stays open.
+- date unknown · ai · `J-extra-045-008` · Quotes user premises: 'two fields meet at a boundary, the dualities emerge', 'positivity exists', 'the axiom is the algebra. y = binary x sign.'
+- date unknown · ai · `J-extra-045-009` · The user states the algebra as the axiom, y = binary x sign; exchange X and sign Z anticommute in the signed realisation.
+- date unknown · ai · `J-extra-045-014` · Each reduction needs supplied inputs: a carrier, something it reports, and the response to be recovered.
+- date unknown · ai · `J-extra-051-004` · Will's formulation of the axiom: 'the ought that carries the most meaning but which everything in the corpus could plausibly follow logically.'
+- date unknown · billy-typed · `J-extra-054-042` · It is just charge and otherness; the axiom is the algebra, y = binary x sign; the dualities emerge.
+- date unknown · ai · `J-extra-054-046` · The user asked for one type, one operator, one axiom, with no metric, numerical, ordering or geometric primitives.
+- date unknown · billy-typed · `J-extra-056-027` · The operative local axiom of a corpus is by default not a unit of language extracted from within it.
+- date unknown · ai · `J-extra-057-029` · The axiom is the fixed point measured from; it must not be set by the corpus, or measurement is circular.
+- date unknown · ai · `J-extra-063-026` · D7 query grammar is input, other, change; recovery is an external judgment; the 32 entries are not primitive axioms.
+- date unknown · billy-typed · `S-sessions-013-044` · Start is finding at least one bit of negation with respect to A.
+- date unknown · billy-typed · `S-sessions-013-045` · Another allowed start: an interesting-looking coin flip, then Shannon binding.
+- date unknown · billy-typed · `S-sessions-013-046` · To kick off the chain of Shannon, A not equalling something else is a free logical starting point.
+
+## runs (217)
+
+- 2026-12-22 · ai · `F-outside-045-004` · Claims 15 obelisk-core SHA-256 receipts alongside Lean modules and an exact verifier.
+- 2026-12-22 · ai · `F-outside-045-005` · Programs p1 to p15 each have a two-pass replayed receipt on local disk.
+- 2026-12-22 · ai · `F-outside-046-036` · A 7-stage native obelisk study ran with all stages exit 0 and verified receipts, after a runner bug fix.
+- 2026-12-22 · ai · `J-extra-002-008` · Stated stack: continuing expressions, formulation X S T A C plus E, .obl, Rust, Lean checker, state substrate, persistent record, derived interfaces.
+- 2026-12-21 · ai · `A-obl-000-020` · What actually ran: the .obl evaluator, the original Obelisk Core binary, a local compiler and Lean 4.36.
+- 2026-12-21 · ai · `A-obl-003-057` · The 31-word sealed-session harness is not built; code is still the passing 32-word baseline.
+- 2026-12-21 · ai · `B-recovery-exports-001-012` · Announces a direct polynomial decision procedure for Force in the stated model, via two existence checks.
+- 2026-12-21 · ai · `B-recovery-exports-002-015` · Reference executable has 32 words; the authored calculus is smaller: input, other, change, plus external recover.
+- 2026-12-21 · ai · `B-recovery-exports-004-031` · The new theorem and compact algorithm are reference work, not in the production compiler nor certified in Lean.
+- 2026-12-21 · ai · `B-recovery-exports-005-028` · Implementation is split across a Rust evaluator, pinned Swift Obelisk Core, expression runtime and experimental host.
+- 2026-12-21 · ai · `B-recovery-exports-007-037` · Restricted source-to-runtime composition is demonstrated; a general verified compiler and autonomous production implementation remain outstanding.
+- 2026-12-21 · ai · `B-recovery-exports-008-013` · Turn equations ran through the pinned Obelisk Core runtime and were compared against an independent profile evaluator.
+- 2026-12-21 · ai · `B-recovery-exports-011-007` · A Rust adapter passes .obl through parser, type checker and evaluator into pinned Obelisk Core; all 408 judgments of six programs matched.
+- 2026-12-21 · ai · `B-recovery-exports-011-013` · Implementation is still distributed over Rust evaluator, Swift Obelisk Core, sovereign expression runtime and experimental host.
+- 2026-12-21 · ai · `F-outside-046-007` · The recorded native run is obelisk-core on group-curvature.json, exit code 0, release obelisk.binary-sign/1.0.0.
+- 2026-12-21 · ai · `F-outside-046-021` · Receipts came from obelisk-core modules quantum, finite, dynamics, force_compile and apply.
+- 2026-12-21 · ai · `J-extra-002-040` · A Rust adapter and pinned core ran 408 original and 5 counterexample judgments; lowering of the 32-word dictionary is open.
+- 2026-12-20T13:33 · ai · `S-sessions-013-010` · Browser uses truth tables from the pinned .obl runtime; host supplies adjacency, synchronous update and newborn routing.
+- 2026-12-20T12:56 · ai · `S-sessions-018-045` · In a constructed model the compiler returns a working original-actor circuit or a collision proving none exists.
+- 2026-12-20T12:25 · ai · `S-sessions-004-006` · The executable dictionary v3-sovereign has exactly 32 words.
+- 2026-12-20T12:14 · ai · `S-sessions-012-052` · 32 words taken from the running .obl executable, dictionary v3-sovereign.
+- 2026-12-20T12:12 · ai · `S-sessions-016-043` · v3-sovereign has exactly 32 words; a program using all passed 31 requested judgments.
+- 2026-12-20T12:10 · ai · `S-sessions-002-039` · 32 entries are installed in the v3-sovereign dictionary.
+- 2026-12-20T12:09 · ai · `S-sessions-052-015` · Three layers separated: the author's D7 grammar, the F12 problem statement, and the 32-word implementation built around them.
+- 2026-12-20T12:09 · ai · `S-sessions-015-051` · The 32-word compiler is installed, but the ArkenOS register has not formally adopted the complete grammar.
+- 2026-12-20T12:08 · ai · `S-sessions-014-037` · 32 words from obelisk-lang dict: declaration, query construction, operators, force and preservation, complexity, certification.
+- 2026-12-20T12:06 · ai · `S-sessions-049-029` · 32 words extracted from the installed obelisk-lang dict executable and checked against Rust and Lean.
+- 2026-12-20T10:32 · ai · `S-sessions-007-008` · Obelisk Core was run on six indistinguishable configurations to find a minimum probe repair.
+- 2026-12-20T09:43 · ai · `S-sessions-007-001` · Native algorithm checked a built four-bin family of seven preparations.
+- 2026-12-20T09:39 · ai · `S-sessions-016-060` · Native SAT, ForceGraph and PhaseFold covered only the tested wiring family; the general lower bound was hand deduced.
+- 2026-12-20T08:30 · ai · `S-sessions-055-052` · The collision loop reduced about 4.1 trillion wiring pairs through observable equivalence classes.
+- 2026-12-20T07:12 · ai · `S-sessions-058-025` · Obelisk Core, Obelisk Local and v8 ran on finite transition and observation tables, with independent recovery calculations.
+- 2026-12-20T07:10 · ai · `S-sessions-012-006` · Native implementation closes a partition under arbitrary unary actions and both translations of a supplied binary table.
+- 2026-12-20T06:28 · ai · `S-sessions-042-031` · In practice each investigation was a recovery problem run twice through unmodified Obelisk Core and checked for minimality.
+- 2026-12-20T06:09 · ai · `S-sessions-048-026` · A signed-continuation test ran through the unmodified frozen Obelisk Core executable.
+- 2026-12-20T02:34 · ai · `S-sessions-002-016` · Recovery was run through the native algorithm on all 1,024 quadratic laws on four bits.
+- 2026-12-20 · ai · `A-obl-000-028` · ArkenOS moved the 32-word dictionary back into its candidate area; the author register has a small recursive grammar.
+- 2026-12-20 · ai · `A-obl-001-001` · The recursive author language adds only other and paid change to the supplied probe; the 32-word compiler and the v8 program are separate surfaces. · differs: Matches .obl account.
+- 2026-12-20 · ai · `A-obl-001-005` · The implemented 32 words in order: model, port, line, case, word, bit, read, compare, other, change, branch, turn, braid, produce, witness, compose, compile, enact, covers, force, switch, perp, cancel, derive, reuse, reversible, build, encode, decide, perp_inf, prove, refute.
+- 2026-12-20 · ai · `A-obl-001-007` · The 32-word reader does not use recover; it retires that spelling, directing to covers and force, while recover stays the spec's external judgement.
+- 2026-12-20 · ai · `A-obl-003-053` · The 32-word reader stays versioned; the proposed first release is a small finite profile of case banks, bit reads, XOR, product, tuples, covers and force.
+- 2026-12-20 · ai · `B-recovery-exports-001-005` · In .obl, change(p,q) is AND, positive only when both readings are positive; other is XOR.
+- 2026-12-20 · ai · `B-recovery-exports-007-002` · AI says it ran the algorithm: determinism for the calculus, and a counterexample to the record always fixing its successor.
+- 2026-12-20 · ai · `B-recovery-exports-007-007` · Seventh Participant Theorem has a supplied selection mechanism choosing a directed interaction from the present comparison graph alone.
+- 2026-12-20 · ai · `B-recovery-exports-009-012` · 32 permitted words; grammar is input, other(q,q), change(q,q) with recover(record,query).
+- 2026-12-20 · ai · `E-studies-025-022` · Authored D7 language: input, other (XOR), paid change (AND), recovery judgment; 32-word dialect and F22 execution proposals are separate levels.
+- 2026-12-20 · ai · `E-studies-026-013` · Runtime: each owner keeps a versioned memory.obl, extended by change, forced, then derived; contradiction refuses the update.
+- 2026-12-20 · ai · `E-studies-048-010` · Proposed, not built: a small verifier taking cases, operations, observation rights and a requested distinction, returning record, conflict and cost.
+- 2026-12-20 · ai · `F-outside-000-010` · In the 62-study replay the host computed conflicts, labels and cliques; .obl only checked judgments.
+- 2026-12-20 · ai · `J-extra-000-001` · Complete recursive grammar: input, other, change, with one external judgment recover(record, query).
+- 2026-12-20 · ai · `J-extra-033-005` · Obelisk Core native package compiles binary x sign to signed words, operators, finite decisions and state models.
+- 2026-12-20 · ai · `J-extra-037-002` · Checked Lean executable and Rust caller agree with Swift on 256 one-cell signed products.
+- 2026-12-20 · ai · `J-extra-059-053` · No native rule changed; enumeration, source acquisition, grants, attribution and persistence were done by the host.
+- 2026-12-19 · ai · `A-obl-003-011` · D7: recover(record, query) is an external judgment, not a query; it cannot appear inside q. · differs: Matches .obl account.
+- 2026-12-19 · ai · `E-studies-051-031` · The Lean audit passes the 32-word dictionary declaration and three selected modules; it excludes the Rust implementation and CLI receipts.
+- 2026-12-19 · ai · `J-extra-047-004` · A 19 Dec audit recompiled the force dictionary with no sorry and confirmed exactly 32 dictionary words.
+- 2026-12-19 · ai · `S-sessions-064-023` · AI says v8 has four finite engines and five CLI operations (table beside it lists five engines).
+- 2026-12-19 · ai · `S-sessions-064-024` · AI will keep the original pinned Obelisk algorithm for core comparison and minimum repair, using v8 only for what it implements.
+- 2026-12-18T20:46 · ai · `S-sessions-001-006` · The native algorithm reproduced an editorial refinement from 105 signatures to 274 distinct entries.
+- 2026-12-18T19:50 · ai · `S-sessions-001-008` · Native executable counted the predictive states (8, 8, 16, 32) on a 32-case model.
+- 2026-12-18T19:23 · ai · `S-sessions-022-002` · The recovery theorem is in Lean as Obelisk.recovery_iff_constant_on_fibres.
+- 2026-12-18T19:16 · ai · `S-sessions-024-015` · A synthesis added written proofs not run through the native algorithm or Lean.
+- 2026-12-18T16:44 · ai · `S-sessions-036-034` · AI reports running the algorithm: collision, impossibility, minimum repair, native engines.
+- 2026-12-18T15:47 · ai · `S-sessions-039-046` · The native Boolean engine ran all 1,024 five-participant relationship tables under a chosen rule.
+- 2026-12-18T15:45 · ai · `S-sessions-024-041` · The frozen native algorithm was applied to junction multiplication tables.
+- 2026-12-18T15:32 · ai · `S-sessions-040-027` · The native finite compiler refined observational equivalence classes until stable; both systems give 104 classes.
+- 2026-12-18T15:23 · ai · `S-sessions-001-002` · In the first pass the native algorithm only worked on finite representations of turns the AI interpreted; new proofs were written by hand and checked.
+- 2026-12-18T14:57 · ai · `S-sessions-021-002` · Native algorithm ran on explicit inputs and agents' encodings; new theorems came from written proofs and computer checks.
+- 2026-12-18T14:39 · ai · `S-sessions-032-033` · Two native Obelisk executables agreed on 24 future-memory partitions and the core receipt replay passed.
+- 2026-12-18T14:09 · ai · `S-sessions-032-029` · Native calculation examined 65,536 binary handoff laws; six survive four restrictions.
+- 2026-12-18T13:34 · ai · `S-sessions-017-011` · The native Obelisk algorithm synthesized a stationary feedback law by which encounters choose their own successors, proved in Lean.
+- 2026-12-18T13:34 · ai · `S-sessions-017-013` · Operations run: SAT compiler, force_compile, phase_fold, finite, apply; phase_fold hit its work limit so an equivalent reduced force switch ran.
+- 2026-12-18T13:34 · ai · `S-sessions-032-024` · Ran native SAT compiler, force_compile, phase_fold, finite and apply; phase_fold hit its work limit and a reduced switch ran.
+- 2026-12-18T13:32 · ai · `S-sessions-027-006` · The algorithm synthesized a one-bit internal comparison that resolves a repair collision.
+- 2026-12-18T11:48 · ai · `S-sessions-047-053` · Polynomial family and recovery objective were supplied; Obelisk found the coordinates and which to discard.
+- 2026-12-18T11:41 · ai · `S-sessions-031-009` · The native algorithm counted surviving assignments under added requirements: 4, then 2, then 0.
+- 2026-12-18T11:01 · ai · `S-sessions-031-008` · Native phase_fold and force_graph checked constraints over 96 source pairs; full role symmetry is infeasible.
+- 2026-12-18T10:32 · ai · `S-sessions-029-055` · Native Obelisk force solvers ran on reduced Boolean constraints, with clause-removal controls.
+- 2026-12-18T10:30 · ai · `S-sessions-044-036` · Eight native Obelisk calculations replayed with checked SHA-256 values, agreeing with a local suite.
+- 2026-12-18T10:28 · ai · `S-sessions-026-033` · Algorithm taken as a native forcing program with phase-fold, comparison and local minimum-repair engines, plus Lean proofs.
+- 2026-12-18T10:18 · ai · `S-sessions-039-040` · The native binary-sign compiler was run on three mutually other participants.
+- 2026-12-18T10:17 · ai · `S-sessions-031-003` · Native force_graph and phase_fold ran; a larger encoding exceeded the work budget, so constraints were rewritten by hand.
+- 2026-12-18T10:11 · ai · `S-sessions-046-047` · The native force engine exceeded its work limit on a general encoding; the problem was reduced by hand.
+- 2026-12-18T09:55 · ai · `S-sessions-033-039` · Native calls used were comparison, finite and apply, with closure under composition in both argument positions.
+- 2026-12-18T09:18 · ai · `S-sessions-042-060` · AI took the full algorithm to mean the full native engine with all 18 operation types.
+- 2026-12-18T09:11 · ai · `S-sessions-037-023` · Used the pinned native engine across 13 operations, from comparison and signed words to SAT, force graphs, quantum records and dynamics.
+- 2026-12-18T09:10 · ai · `S-sessions-036-051` · Two native Obelisk engines agreed on five calculations; 25 receipt files reproduced.
+- 2026-12-18T09:07 · ai · `S-sessions-049-057` · Cardiac work used the native finite compiler; the recursive forecasting rule was an experimental extension.
+- 2026-12-18T08:35 · ai · `S-sessions-047-043` · Tables, margin representation, optimization reduction and scheduling were supplied; the native engine only executed compositions.
+- 2026-12-18T07:51 · ai · `S-sessions-047-039` · NIST experiments ran the pinned native engine (12 sources, 549,248 bytes); Python built menus and policy.
+- 2026-12-18T07:29 · ai · `S-sessions-034-005` · The finite recovery algorithm found a collision between two procedures with equal reports; one added distinction repaired it.
+- 2026-12-18 · ai · `A-obl-004-040` · As of Dec 18 the native engine is Swift: 12 files, 2,551 lines, 18 operations, plus 84 local tools.
+- 2026-12-18 · ai · `C-observatory-012-049` · The package expects a sibling obelisk-core directory with a checksum-checking Obelisk launcher and private original logs not distributed here.
+- 2026-12-18 · ai · `E-studies-018-013` · v7 preserved the implemented unified-v6 algorithm byte for byte (511 engine files); ideas and conversations are not covered.
+- 2026-12-18 · ai · `E-studies-022-019` · Rust/Lean pilot (18 Dec): two small working connections run; the full Swift engine remains the reference.
+- 2026-12-18 · ai · `E-studies-045-050` · Blueprint 0.2 is a design spec with one executable finite example; unimplemented interfaces claim nothing.
+- 2026-12-18 · ai · `F-outside-022-056` · Obelisk Local (v1.0-1.6) and native Obelisk Core MCP packaging are recorded as formulation only, unformalized.
+- 2026-12-18 · ai · `J-extra-010-030` · Local 1.2 supplies input contracts for 184 registered jobs; arbitrary values hold only relative to admitted schemas.
+- 2026-12-18 · ai · `J-extra-010-032` · Implementation choice: keep the Swift reference, use Lean for semantics and certificate checks, Rust for a portable new runtime.
+- 2026-12-18 · ai · `L-withheld-001-056` · Three computational requests added to the proposed grammar: build, encode and decide.
+- 2026-12-18 · ai · `L-withheld-003-003` · Native Obelisk here means a pinned 12-source executable with checked SAT counting, force graph, phase fold and finite recovery.
+- 2026-12-18 · ai · `S-sessions-000-015` · At 18 Dec the algorithm that runs is a Swift engine of 12 files, 2,551 lines and 18 operations, plus 84 local tools.
+- 2026-12-18 · ai · `S-sessions-000-040` · Reduced language: a question is input or other(q,q); change (AND) is a paid extension; recover(record, question) is the one judgment. · differs: Matches the .obl account.
+- 2026-12-17T19:09 · billy-pasted · `S-sessions-030-003` · A 4-part Obelisk reduction loop is run through repository tools: tools.obelisk canon or closed, plus obelisk-core or obelisk-local.
+- 2026-12-17T17:10 · billy-pasted · `S-sessions-022-006` · Two engines named: obelisk-local (charges, recovery, finite_model, geometry) and obelisk-core (comparison, finite, operator).
+- 2026-12-17T03:03 · ai · `S-sessions-039-012` · v7 was reported to preserve the v6 implementation of the algorithm byte for byte (511 engine files).
+- 2026-12-17 · ai · `D-core-024-002` · A collision (same record, different answers) refutes a decoder; a program in obelisk-core returns the collision, the minimum repairing probe and the smallest observation-preserving quotient.
+- 2026-12-17 · ai · `D-core-025-017` · The native program obelisk-core decides recoverability and matched the referee implementation on 10,829 questions with no disagreement.
+- 2026-12-16 · ai · `J-extra-060-006` · On Dec 13 one Codex thread packaged "the Obelisk algorithm" as software.
+- 2026-12-16 · ai · `J-extra-060-008` · Obelisk Local 1.0.0 to 1.6.0 is a Python MCP server and command-line tool built Dec 13; last recorded run 153 tests passing.
+- 2026-12-16 · ai · `J-extra-060-009` · Obelisk Core 1.0.0 is a Swift port compiled to one binary with two tools; six zips exist and three different binaries all report 1.0.0.
+- 2026-12-16 · ai · `J-extra-060-010` · A Claude Code session on Dec 13 started the frozen Obelisk Core and ran obelisk_compile twice with the same receipt.
+- 2026-12-13 · ai · `E-studies-023-019` · Claude can run the Obelisk algorithm locally; the full research system is spread across components.
+- 2026-12-13 · ai · `E-studies-023-022` · Obelisk Core 1.0.0 published as a byte-for-byte frozen copy of the pre-extension archive.
+- 2026-12-13 · ai · `E-studies-023-023` · binary x sign compiled into a standalone native executable with no Python dependency.
+- 2026-12-13 · ai · `F-outside-031-002` · Obelisk Core is a Swift MCP program over a binary x sign algebra; small Lean content; proves nothing on P vs NP.
+- 2026-12-13 · ai · `F-outside-031-003` · Core exposes two MCP tools (obelisk_schema, obelisk_compile) with about 17 operations, including recovery, force-switch compiler, signed words.
+- 2026-12-13 · ai · `J-extra-047-021` · Digest: algorithm applied to biology (rank-one law failed 0/9), consciousness (conditional only), wave function (not forced).
+- 2026-12-13 · ai · `L-withheld-002-012` · Version 1.5 runs every tool call twice, rejects the answer if the runs disagree, and keeps SHA-256 receipts.
+- 2026-12-13 · ai · `L-withheld-002-015` · Obelisk Core 1.0.0 is a standalone native executable compiled from binary x sign, no Python, run locally through Claude Code on Apple silicon.
+- 2026-12-13 · ai · `L-withheld-002-035` · Frozen Obelisk Core 1.0.0 is a byte-for-byte copy of the pre-extension archive that reproduced all 133 archived receipts.
+- 2026-12-12 · ai · `J-extra-004-059` · Return-Count Machine.lean is a finite program over literal exchanges with two mutable ports.
+- 2026-12-12 · ai · `F-outside-030-005` · Obeliskal.verify is a two-loop Boolean fibre-constancy check restating the main repository theorem.
+- 2026-12-10 · ai · `J-extra-001-047` · Gemini recommends Lean 4 plus Rust, own runtime harness and custom language; recommendation only.
+- 2026-12-05 · ai · `F-outside-041-051` · Encounter loop cut error 7.78 percent at far higher cost; classical inference tied; unreviewed branch.
+- 2026-12-05 · ai · `S-sessions-053-058` · A cone-free experiment-selection package beat the best named classical method by about 1 percent, synthetic.
+- 2026-12-04 · ai · `S-sessions-053-040` · AI judged it ready for a language specification and compiler prototype; efficiency advantage unproved.
+- 2026-12-03 · ai · `S-sessions-062-007` · v2 ran a narrower version: shared quantum state, two probe ports, selection among probing strategies, hand-chosen operators and payoffs.
+- 2026-12-03 · ai · `H-older-docs-014-006` · Implemented mechanism: cast operator maps exterior coefficients inward, adjoint returns readings, same footprint sends prediction error back.
+- 2026-12-01 · ai · `H-older-docs-016-061` · D1 proposes first building an executable stub with no model calls; specified only.
+- 2026-11-22 · ai · `H-older-docs-013-039` · Implemented: activation read from the coherent state and the Born rule decides which cell fires at a reading.
+- 2026-11-21 · ai · `H-older-docs-012-001` · A constraint-field module in the v3 engine implements the local read-compare-write loop with sequential inference.
+- 2026-11-21 · billy-pasted · `H-older-docs-013-052` · Drafted prompt describes the v2 harness: places reach cone overlap; facts settle by keeping moves that cut cost.
+- 2026-11-21 · ai · `S-sessions-005-017` · The reciprocal loop ran on NOAA data; slightly lower average error but did not reliably beat geography.
+- 2026-11-21 · ai · `S-sessions-005-039` · Footprint loop on fresh 2022 umpire games had lowest error but no established win over a tuned 2D smoother or return-cut control.
+- 2026-11-19 · ai · `S-sessions-008-006` · Proposed game on the cone and equal arms with one job: predict how a local disturbance is detected and corrected elsewhere.
+- 2026-11-19 · unclear · `S-sessions-008-022` · Search track parked with searcher K2; a clear call still needs confirming with fresh reads.
+- 2026-11-17 · ai · `S-sessions-008-044` · In the mechanical learning loop code, cone coordinates do not affect which probe is chosen.
+- 2026-11-11 · ai · `J-extra-012-009` · Cells shrinking the drawn region fastest is a synthetic test-world law, not encoded in the Lean module.
+- 2026-11-10 · ai · `G-older-talk-000-020` · Proposed, not adopted, Lean step: slide each cell inward at a rate of persuadability times uptake.
+- 2026-10-13 · billy-pasted · `G-older-talk-014-005` · The State Law gives every window one verdict: a reading, Absent, Inoperative or Unsigned.
+- 2026-10-12 · ai · `H-older-docs-002-016` · The State Law is a calculation giving a verdict per window, not a claim about the world.
+- date unknown · ai · `B-recovery-exports-000-040` · The general theorem and compact algorithm were reference work, not in the production compiler or certified in Lean.
+- date unknown · ai · `C-observatory-001-040` · A frozen Obelisk executable is hash-verified and runs finite recovery on supplied data.
+- date unknown · billy-pasted · `C-observatory-002-006` · Runnable tools of the assumption-stripping and collision loop: obelisk-local, obelisk-core and the Lean recovery theorem.
+- date unknown · ai · `C-observatory-002-012` · The algorithm as implemented in unified v6 is preserved byte for byte in obelisk-v7.
+- date unknown · ai · `C-observatory-004-005` · The native comparison routine appends a term referencing any two earlier indices, even a silent pair; positivity is a separate choice.
+- date unknown · ai · `C-observatory-004-006` · The native implementation appends expressions and leaves earlier ones usable.
+- date unknown · ai · `C-observatory-004-007` · Native engines were used on availability constraints; phase-fold exceeded its work limit unreduced.
+- date unknown · ai · `C-observatory-004-008` · A checked launcher ran release obelisk.binary-sign/1.0.0 with SHA-256 checks.
+- date unknown · ai · `C-observatory-006-004` · The frozen Obelisk algorithm solved 240 finite recovery problems on 20 charts, checked independently in Python.
+- date unknown · ai · `C-observatory-006-005` · The frozen binary checked 288 recovery, minimum-probe and future-memory problems.
+- date unknown · ai · `C-observatory-006-006` · Native tests use obelisk-core and obelisk-local and replay 24 earlier controls.
+- date unknown · ai · `C-observatory-010-019` · A study compared the frozen Obelisk algorithm's continuation partitions with exact targets for 84 problems on 20 charts, with 20 receipt hashes.
+- date unknown · ai · `C-observatory-010-024` · A ledger says the full native engine and 84 local tools are the starting points in CANON; a frozen nine-source engine is kept only for old receipts.
+- date unknown · ai · `C-observatory-010-050` · In these studies the native engine receives only small projections of a model, not the whole construction.
+- date unknown · ai · `C-observatory-011-025` · Obelisk the engine was used to count satisfying instruction assignments (zero), reaching 14,398 residual states after reordering variables.
+- date unknown · ai · `C-observatory-015-048` · A dictionary documents the 32 words of the tested .obl runtime, each with rule and executed example, plus 84 .obl model files.
+- date unknown · ai · `D-core-021-014` · The v6 arena is a test bench of exact-fraction and modular computations on finite hosts, with optional numpy/scipy diagnostics.
+- date unknown · ai · `E-studies-002-042` · The Obelisk algorithm experiment: the frozen executable rejects the literal flag sequence used, and every run is repeated externally with the returned SHA-256.
+- date unknown · ai · `E-studies-002-043` · The experiment stored 910 receipts for 13 circuits covering 926,464 assignments, checked against a Python model.
+- date unknown · ai · `E-studies-009-037` · A Python host prepares inputs, schedules and keeps history; composed .obl circuits compute the decisions.
+- date unknown · ai · `E-studies-011-009` · A candidate runtime implements the 32 words; they are not 32 independent foundational assumptions.
+- date unknown · ai · `E-studies-013-013` · The 32-word implementation is the executable reference used; it has no permission-table or theorem-declaration token.
+- date unknown · ai · `E-studies-014-010` · In the usage register, the word change requires both inputs and pays the nonlinear cost.
+- date unknown · ai · `E-studies-016-002` · The frozen Core finite operation takes records, targets and probes: 2 to 64 states, at most 8 probes, no floats.
+- date unknown · ai · `E-studies-017-016` · The compile certificate builds a machine with all permission flags true, so it covers only that constructed machine.
+- date unknown · ai · `E-studies-017-037` · The v7 engine matched unified-v6 by content hash for 511 engine files and passed 13 unit tests; only byte continuity was promised.
+- date unknown · ai · `E-studies-018-002` · The native engine as used here combines masks by XOR, extends the comparison table bilinearly and checks each answer with a signed binary representation.
+- date unknown · ai · `E-studies-018-016` · Native phase_fold exceeded its boundary-state limit in the K11 study; it needed seven units eliminated first.
+- date unknown · ai · `E-studies-019-034` · A finite program computes the graph of observable futures by refining successor classes until stable; the model must be supplied.
+- date unknown · ai · `E-studies-020-032` · The word covers tests whether readings determine a target, returning a decoder or the least colliding pair.
+- date unknown · ai · `E-studies-020-059` · What runs is a bounded circuit; graph growth and joins are done by a Python harness, not by the language.
+- date unknown · ai · `E-studies-033-029` · No claim that the whole mathematical language is implemented by the 32 words.
+- date unknown · ai · `E-studies-033-058` · In the 32-word dictionary change is AND, the one paid operation; other is XOR.
+- date unknown · ai · `E-studies-040-001` · A study ends with Lean theorems that a 5-probe set is sufficient and irreducible, backed by a checked native obelisk-core receipt.
+- date unknown · ai · `E-studies-040-014` · Under a supplied unique-contact law, a finite graph regenerates its own firing record with no outside schedule or reset.
+- date unknown · ai · `E-studies-040-019` · Points to an interpreter of 32 words with signatures, deterministic rules, cost fields and executed examples.
+- date unknown · ai · `E-studies-044-010` · Two executables are in use: the obelisk-lang engine and a separate native Obelisk Core binary.
+- date unknown · ai · `F-outside-019-056` · The installed 32-word candidate has a model header and supplies read, force, derive and build.
+- date unknown · ai · `F-outside-019-058` · force reports empty support, common zero, common one or both values, relative to a supplied bank.
+- date unknown · ai · `F-outside-019-065` · Planned, not built as stated: Rust compiler and runtime, Lean for semantics and proofs, pinned Swift core as differential reference.
+- date unknown · ai · `F-outside-019-068` · An audit changing the axiom string left trajectories unchanged and found a nonzero write at vanishing activation.
+- date unknown · ai · `F-outside-035-001` · Obelisk Core as finite checker finds a collision on a reading and a minimum repair of one added probe.
+- date unknown · ai · `F-outside-035-004` · v8 implements four finite engines with five CLI commands; higher proof obligations are only specified.
+- date unknown · ai · `F-outside-035-005` · The v8 otherness engine takes rows, readings, targets and turns; outputs basis, probes, a collision or null, and minimum extra labels.
+- date unknown · ai · `F-outside-038-026` · No universal placement loop is implemented; convergence alone cannot certify semantics.
+- date unknown · ai · `F-outside-041-023` · On umpire and weather data the feedback loop tied flat kernels; at equilibrium it is ridge/GP regression.
+- date unknown · ai · `H-older-docs-012-019` · A failed port forecast ran only a linear Kalman filter; most of the construction never ran, so it is not a test of Obelisk.
+- date unknown · ai · `J-extra-008-011` · Results were obtained by driving all 18 registered obelisk-core operations in 30 hash-locked steps, with 25 obelisk-local receipts.
+- date unknown · ai · `J-extra-032-023` · An executable 32-word dictionary separates four-valued force from compile under authorised continuations and physical permission.
+- date unknown · ai · `J-extra-032-024` · The installed 32-word candidate has a wider surface (read, force, derive, build) that adds no primitive to the authored grammar; F23-F24 were withdrawn.
+- date unknown · ai · `J-extra-032-034` · Local 1.0.0 bundled recovery and otherness operations with channels, memory, composition, stochastic dynamics and verification.
+- date unknown · ai · `J-extra-034-030` · Obelisk Local 1.6.0 packaged as sandboxed MCP servers: 84 tools, 184 jobs, 686 compiled Lean modules, plus native Core; 231 Lean modules remain source-only.
+- date unknown · ai · `J-extra-034-031` · Row says a Rust compiler to Lean kernel loop is closed, translating 32-word programs to qubit and lattice hardware with certificates; not shown running.
+- date unknown · ai · `J-extra-034-032` · A number-free force dictionary of 32 unique tokens, said to connect to standard complexity classes.
+- date unknown · ai · `J-extra-034-036` · A v8 five-layer spec uses typed authority handles and explicit effects, grounded in Lean modules Comp1 to Comp7.
+- date unknown · ai · `J-extra-038-062` · Index entry: 'the Obelisk algorithm' was packaged for Claude as Obelisk Local 1.0-1.6 and native Obelisk Core; a P vs NP push ended conditional.
+- date unknown · ai · `J-extra-043-001` · A finite Obelisk algorithm is said to exist as Verifier.html: 18 recoveries and 26 collisions on 44 supplied examples.
+- date unknown · ai · `J-extra-043-004` · Added a finite_model tool for bounded exhaustive analysis of user-defined problems, returning index-based witnesses.
+- date unknown · ai · `J-extra-044-004` · Grammar, surface syntax and static checks were not yet written, waiting on the author to settle .obl syntax and the 32 words.
+- date unknown · ai · `J-extra-045-001` · 35 saved native receipts: 896 steps, including 474 operator calls, 402 finite checks, 16 SAT cases and four force steps.
+- date unknown · ai · `J-extra-046-017` · In .obl, covers(R,q) tests whether equal retained records imply equal target; the evaluator scans pairs and refutes with the first collision.
+- date unknown · ai · `J-extra-046-019` · The 32 words with prices come from live dictionary output of a compiler.
+- date unknown · ai · `J-extra-046-043` · Each core run was repeated against its expected digest and the local suite run twice with JSON compared.
+- date unknown · ai · `J-extra-047-005` · evalForce scans all cases for infeasible, forced or free with least witnesses; covers and derive return a formula or the least colliding pair.
+- date unknown · ai · `J-extra-047-009` · The language core is 20 Lean modules: the import closure of ForceDictionary (32 words, force, covers, derive).
+- date unknown · ai · `J-extra-047-010` · A Rust crate obelisk-lang (obelisk-fundamental) exists, with obelisk-core vendored from obelisk-v8.
+- date unknown · ai · `J-extra-047-016` · A folder obelisk-algorithm applies a frozen binary-and-sign compiler to signed prices, translations and continuation records.
+- date unknown · ai · `J-extra-054-024` · A local Obelisk loop sent about 7.4 times the messages of a Gaussian tree; with caching and tree routing it tied exactly.
+- date unknown · ai · `J-extra-057-038` · An L2/L3 engine stores the axiom string and never uses it; different axioms give identical activations and memories.
+- date unknown · ai · `J-extra-057-039` · The obelisk window command computes one window from supplied observations and checks the State Law; it reads no corpus and finds no axiom.
+- date unknown · ai · `J-extra-058-018` · D1-D7 reduce a Boolean expression to an input, other(q,r) or change(q,r).
+- date unknown · ai · `J-extra-058-020` · .obl documentation gives 32 word entries and keeps indexed history apart from semantic translation.
+- date unknown · ai · `J-extra-063-024` · In that loop Core was replayed by digest, Local supplied the collision or minimal probe set, and decoders were applied to the original labels.
+- date unknown · ai · `S-sessions-000-011` · obelisk-v8 bootstrapped, reported compiling and passing verification (five-layer spec, four Rust engines).
+- date unknown · ai · `S-sessions-051-023` · Cardiac history work applied the fibre criterion by hand, with no separate Obelisk executable.
+
+## limit (317)
+
+- 2026-12-22 · ai · `B-recovery-exports-010-052` · Five routes reach a sign; none connects the bare comparison to the two sign-differing exchanges in one checked statement.
+- 2026-12-22 · ai · `C-observatory-014-058` · The interaction does not force the return requirement: same trajectories admit five actions under one requirement and force one under another.
+- 2026-12-22 · ai · `J-extra-063-047` · A native counterexample: the comparison record does not fix its own successor.
+- 2026-12-22 · ai · `J-extra-064-033` · The notebook's cone still needs an actual side test.
+- 2026-12-22 · ai · `J-extra-064-034` · Under bilinear assumptions the turn is the only nonidentity actor-only map; a choice needs an obligation; requiring invocation is an extra premise.
+- 2026-12-21 · ai · `A-obl-000-061` · Latest open question: does the construction force which distinction is enacted next, or is the whole set of interactions the result?
+- 2026-12-21 · ai · `B-recovery-exports-001-042` · The last Beal frame shows an algorithm run begun with no completed result.
+- 2026-12-21 · ai · `B-recovery-exports-005-049` · Minimum cost, symmetry and reversibility do not fix which continuation happens; two selection mechanisms meeting them disagree on 246 of 648 relationships.
+- 2026-12-21 · ai · `B-recovery-exports-005-050` · Automatically choosing the first compatible answer would add a rule that the structure does not supply.
+- 2026-12-21 · ai · `B-recovery-exports-006-009` · The related structures do not yet derive quantum mechanics from Obelisk primitives.
+- 2026-12-21 · ai · `B-recovery-exports-008-033` · In the crossing procedure the silent branch is a chosen execution law; other conventions behave differently.
+- 2026-12-21 · ai · `B-recovery-exports-010-026` · Not yet established: why a uniquely determined nontrivial transformation must actually occur.
+- 2026-12-21 · ai · `B-recovery-exports-010-027` · In the split model the mixed actor that changes memory is supplied; allowed turns cannot generate it from the separate parts.
+- 2026-12-21 · ai · `B-recovery-exports-010-030` · Open: how one expression's result becomes a participant in another without somebody external deciding it should.
+- 2026-12-21 · ai · `B-recovery-exports-010-048` · The geometry records when recovery is possible, not the computational cost of achieving it.
+- 2026-12-21 · ai · `B-recovery-exports-011-008` · General lowering of every construct in the 32-word dictionary remains an implementation obligation.
+- 2026-12-20T13:42 · ai · `S-sessions-055-047` · .obl compilation does not supply the coherent strip, calibration, observation access or permission to continue execution.
+- 2026-12-20T12:29 · ai · `S-sessions-007-025` · Obligations can be derived from interaction returns only conditional on a supplied preservation principle.
+- 2026-12-20T12:10 · ai · `S-sessions-002-040` · The 32-word dictionary is a candidate executable, distinct from the author specification.
+- 2026-12-20T12:04 · ai · `S-sessions-020-011` · The authored spec records the 32-word dictionary as candidate status.
+- 2026-12-20T11:17 · ai · `S-sessions-007-013` · Regeneration needs an added permission, not derived from the axiom: a reduced side may act again.
+- 2026-12-20T11:12 · ai · `S-sessions-016-037` · The requirement forcing both laws is an added premise, not an existing axiom.
+- 2026-12-20T10:57 · ai · `S-sessions-007-011` · Frozen Core accepts at most twelve candidate probes per repair call; a 20-test global minimum needed a separate exhaustive search.
+- 2026-12-20T09:41 · ai · `S-sessions-012-022` · The selection procedure was supplied; development only discovered which distinction satisfied it.
+- 2026-12-20T06:28 · ai · `S-sessions-042-032` · Selecting questions within a menu does not solve where the menu comes from.
+- 2026-12-20T02:48 · ai · `S-sessions-048-023` · Open step: how a detectable relationship determines what happens next.
+- 2026-12-20 · ai · `A-obl-000-027` · The 32 words are executable vocabulary, not 32 mathematical primitives.
+- 2026-12-20 · ai · `A-obl-001-002` · A full implementation still lacks an inhabited execution law, a selector and a canonical trace. · differs: Matches cannot say what happens next.
+- 2026-12-20 · ai · `A-obl-001-034` · State as equivalence of histories gives minimal distinctions but supplies neither a finite algorithm in general nor the action.
+- 2026-12-20 · ai · `A-obl-001-052` · Open items in the base spec: probe encoding, record form, step model, selector.
+- 2026-12-20 · ai · `A-obl-002-005` · A1 gives only a conditional transition; progress needs a further commitment.
+- 2026-12-20 · ai · `A-obl-002-020` · Settlement status of A1: a law is required but no universal law is admitted.
+- 2026-12-20 · ai · `A-obl-002-021` · Autonomous selection (A2) is required, but its trigger, objective and stop policy are open.
+- 2026-12-20 · ai · `A-obl-002-022` · An earlier seed or tie-break convention supplies no universal rule for choosing.
+- 2026-12-20 · ai · `A-obl-002-025` · Even a unique allowed act can be left unperformed; changing premises brings rival laws back.
+- 2026-12-20 · ai · `A-obl-002-028` · The minimal memory state (profile class) supplies neither a general finite algorithm nor the action to take.
+- 2026-12-20 · ai · `A-obl-002-035` · The whole historical implementation cannot today be certified universally deterministic.
+- 2026-12-20 · ai · `B-recovery-exports-000-013` · Greedy splitting or entropy reduction can fail, because an action with no immediate information can be necessary.
+- 2026-12-20 · ai · `B-recovery-exports-002-020` · A1 gives the turn T_a; admissibility, orientation, participation and enactment remain undecided.
+- 2026-12-20 · ai · `B-recovery-exports-004-016` · Unsettled: can the configuration determine its own attachments, interactions and successor without an imported selection principle?
+- 2026-12-20 · ai · `B-recovery-exports-007-013` · Several viable actions need a selection rule, and who accepts the obligation is open.
+- 2026-12-20 · ai · `C-observatory-014-016` · A rule requiring an invocation or occurrence to happen is an extra premise.
+- 2026-12-20 · ai · `E-studies-024-027` · A finite relay run yields no native law of spontaneous invocation.
+- 2026-12-20 · ai · `E-studies-025-026` · A duty to acquire evidence for an unresolved question is only an assistant proposal awaiting ratification.
+- 2026-12-20 · ai · `E-studies-025-029` · A query is only a capacity to cause computation; idle and invoked histories are both admitted.
+- 2026-12-20 · ai · `E-studies-025-051` · Removing supplied structure reduced the recurrence for choosing the next actor to a single turn.
+- 2026-12-20 · ai · `E-studies-026-018` · Admission is still supplied; deriving it from the operations is the remaining foundational step.
+- 2026-12-20 · ai · `E-studies-026-020` · The language does not say which executable word is invoked, so autonomous choice is unaccounted for.
+- 2026-12-20 · ai · `E-studies-047-005` · Knowing what follows differs from building it with permitted operations; class counts or entropy do not give construction cost.
+- 2026-12-20 · ai · `E-studies-047-011` · Open: which distinction changes the next possible encounter, and how that encounter restores the capacity to distinguish.
+- 2026-12-20 · ai · `E-studies-047-052` · An execution law says what happens given an instruction; autonomous selection still needs a source for the instruction.
+- 2026-12-20 · ai · `E-studies-048-016` · The studies give no law forcing a repair to be enacted.
+- 2026-12-20 · ai · `F-outside-008-024` · Obligation to act, invocation, acquisition and records of occurrence need explicit premises; no mandatory action follows from comparison.
+- 2026-12-20 · ai · `F-outside-019-022` · Autonomous execution needs a stated law of possible actions and a selection mechanism.
+- 2026-12-20 · ai · `J-extra-000-011` · A free answer gives no preference or duty; determinacy, forced value, chosen witness and efficient procedure are four different claims.
+- 2026-12-20 · ai · `J-extra-000-017` · The turn is forced under assumptions; admission, direction and actual occurrence still need a rule.
+- 2026-12-20 · ai · `J-extra-033-022` · The comparison axioms do not compel a coherent experiment or a first action.
+- 2026-12-20 · ai · `J-extra-036-020` · The algorithm tests determinacy relative to supplied records and answers, not whether nature supplies an operation.
+- 2026-12-20 · ai · `J-extra-037-004` · A finite guarded compiler is checked; universal elaboration, semantics and backend equivalence remain open.
+- 2026-12-20 · ai · `J-extra-037-019` · The continuation quotient does not authorize its own execution.
+- 2026-12-20 · ai · `J-extra-037-030` · Recursion determines how questions combine but leaves open how histories combine.
+- 2026-12-20 · ai · `J-extra-059-005` · The quotient argument needs three supplied premises: observation interface, prefix-closed experiments, and future behaviour as what to preserve.
+- 2026-12-20 · ai · `L-withheld-000-031` · Dualities emerge, charge and otherness, and binary x sign are historically related; their mathematical equivalence is open.
+- 2026-12-20 · ai · `L-withheld-001-016` · Open: what determines which comparisons can take part in the next comparison.
+- 2026-12-20 · ai · `S-sessions-063-048` · A positive comparison does not force invoking the turn.
+- 2026-12-19 · ai · `C-observatory-013-031` · Audit: 32-word compiler examples include comments describing reversible operations without emitting transitions; a compiler can certify a zero while intended incidence stays unproved.
+- 2026-12-19 · ai · `F-outside-037-006` · The 19 Dec inventory says the discovery algorithm is a private procedure kept closed; it does not describe steps. · differs: Account says the steps are known; here they are withheld.
+- 2026-12-18T20:56 · ai · `S-sessions-020-039` · Per-turn native calculations measured compression loss; they do not establish mathematical truth.
+- 2026-12-18T19:50 · ai · `S-sessions-001-009` · That model assumed the relative comparator and controlled operation; it did not derive them.
+- 2026-12-18T19:23 · ai · `S-sessions-022-009` · It must be given admissible alternatives and what can distinguish them.
+- 2026-12-18T19:23 · ai · `S-sessions-022-046` · A minimum-bit cost assumes which questions may be asked; restricted site-only questions cost more.
+- 2026-12-18T18:39 · ai · `S-sessions-026-043` · Three remaining foundation conditions are the AI's proposals, not Billy's axiom; minimality unproved.
+- 2026-12-18T17:38 · ai · `S-sessions-010-026` · XZ = -ZX transport core needed supplied quaternion action, transport model and phase-sensitive observation.
+- 2026-12-18T17:32 · ai · `S-sessions-025-042` · Open: why renewal must be distinguished and why the cheapest repair is realised.
+- 2026-12-18T17:29 · ai · `S-sessions-035-078` · Still outstanding: derive the law that makes a productive encounter happen.
+- 2026-12-18T17:15 · ai · `S-sessions-058-017` · The raw axiom does not select roles, initialize, prescribe observation or compel an encounter.
+- 2026-12-18T16:59 · ai · `S-sessions-041-054` · Main open move: when a distinction available within a relationship becomes an operative charge for it.
+- 2026-12-18T16:59 · ai · `S-sessions-041-055` · The ontology's levels are not all derived from bare otherness or realized together in one autonomous system.
+- 2026-12-18T16:33 · ai · `S-sessions-021-019` · Turn-level word probes were a retrieval check, not the source of results.
+- 2026-12-18T16:00 · ai · `S-sessions-040-048` · Otherness and the comparison table do not fix dynamics: exchange and three-step circulation both survive.
+- 2026-12-18T15:47 · ai · `S-sessions-028-030` · The method answers how much information a task needs; what forces the universe to do the task remains foundationally open.
+- 2026-12-18T15:37 · ai · `S-sessions-021-016` · Turn-by-turn native runs only verify navigation and distinctions; mathematics has separate proofs.
+- 2026-12-18T15:21 · ai · `S-sessions-043-012` · No algorithm given only the identical static record can choose between incompatible dynamics. · differs: Fits cannot say what happens next.
+- 2026-12-18T13:34 · ai · `S-sessions-017-014` · The requirements and the feedback circuit are supplied; Obelisk synthesized the law from the stated requirements.
+- 2026-12-18T11:58 · ai · `S-sessions-044-041` · Minimum repair alone does not force physical births; re-realizing lost distinctions is an added requirement.
+- 2026-12-18T11:27 · ai · `S-sessions-022-036` · Recovery within a catalogue does not prove the catalogue complete.
+- 2026-12-18T11:02 · ai · `S-sessions-047-050` · Minimizing raw collisions is not sufficient as a future-value objective; classical variance beat it on all 64 targets.
+- 2026-12-18T09:23 · ai · `S-sessions-040-022` · Order of writes can be derived from composition disagreements, but the priority making it unique was supplied by the AI.
+- 2026-12-18T08:02 · ai · `S-sessions-047-040` · The engine exposes no adaptive cone policy; the AI supplied the observation-to-cone mapping and selection rule.
+- 2026-12-18T07:54 · ai · `S-sessions-047-009` · Possible pair interactions are still given from outside; the rest is derived from them.
+- 2026-12-18T06:50 · ai · `S-sessions-038-041` · Whether the algorithm has exhausted all allowed representations remains open.
+- 2026-12-18 · ai · `A-obl-004-046` · A Dec 12 compiler gave nine classes; infinitely many continuation laws preserve the same static comparisons, so the composition law was not forced.
+- 2026-12-18 · ai · `A-obl-005-027` · The one-rule reduction covers only the finite signed fragment; composition for the full language needs independent justification.
+- 2026-12-18 · ai · `B-recovery-exports-010-056` · Central unresolved issue: whether recursive otherness itself forces participation and enactment.
+- 2026-12-18 · ai · `C-observatory-005-010` · The bare polarity statement does not give a binary completion, calibration, admissible encounters or an instrument; claiming inevitability assumes the key step.
+- 2026-12-18 · ai · `C-observatory-005-047` · A composition law says what an encounter can produce; a dynamics must also say which encounters occur, in what order. · differs: Fits the cannot say what happens next limit.
+- 2026-12-18 · ai · `C-observatory-006-020` · Remaining foundational step: derive when the two fields themselves supply the comparison across the boundary without injecting a probe or obligation.
+- 2026-12-18 · ai · `C-observatory-011-010` · The pairing gives participant and probe roles; no quantum carrier, time direction or gravity follows from the opening sentence alone.
+- 2026-12-18 · ai · `E-studies-006-059` · The port sentence permits both retention and forgetting and cannot require a transition between them.
+- 2026-12-18 · ai · `E-studies-007-021` · Charge and otherness force neither the common double nor a return, even if every step changes the charge.
+- 2026-12-18 · ai · `E-studies-021-019` · Cost study: no distinct Obelisk advantage over the best matched classical method appeared.
+- 2026-12-18 · ai · `E-studies-021-032` · One-count study: the native controller is new code over native operations with a classical scoring algorithm; no autonomous derivation established.
+- 2026-12-18 · ai · `E-studies-021-029` · Open question: can the record select and obtain its own next observation before the source disappears, in an optimal policy.
+- 2026-12-18 · ai · `E-studies-042-051` · The engines check the recovery and repair table after mathematics supplies the target values; they do not compute them. · differs: Fits what Core runs only on supplied finite tables.
+- 2026-12-18 · ai · `E-studies-045-043` · Whether every theorem follows from the encoding was never established; replay does not replace translation.
+- 2026-12-18 · ai · `J-extra-005-014` · The fibre theorem does not choose which experiments exist. · differs: Matches cannot choose the question.
+- 2026-12-18 · ai · `J-extra-005-017` · At the weakest level the session derives none of space, time, agency or gravity from a bare difference.
+- 2026-12-18 · ai · `J-extra-010-018` · Missing piece for SAT/UNSAT: one uniformly clocked polynomial algorithm for all instances.
+- 2026-12-18 · ai · `S-sessions-000-055` · Static comparison never fixes firing order, so an execution law is a supplied choice. · differs: Matches cannot say what makes the next thing happen.
+- 2026-12-18 · ai · `S-sessions-000-060` · Round-number counts are outputs, not syntax, types or axioms.
+- 2026-12-17T10:00 · ai · `S-sessions-025-012` · Autonomous self-maintenance remains unproved; results apply to a calibrated construction.
+- 2026-12-17T10:00 · ai · `S-sessions-027-055` · Target chain from Otherness to universal coupling has several unproved arrows; metric selection is open.
+- 2026-12-17T07:09 · ai · `S-sessions-057-054` · Nothing in the pairing axioms makes reality run the cycle; the structure can be static.
+- 2026-12-17T02:43 · ai · `S-sessions-045-021` · An observer built from charge and otherness cannot detect a simultaneous transformation of everything available to it.
+- 2026-12-17 · ai · `C-observatory-014-007` · 17 Dec session summary: every lane asked to derive something from otherness alone answered no, then proved a conditional result.
+- 2026-12-17 · ai · `C-observatory-014-009` · Ledger: derive-from-otherness lanes state which distinction must be supplied and do not show it is forced.
+- 2026-12-17 · ai · `E-studies-004-017` · The same binary x sign procedure gives both P vs NP implications; the step that would choose between them is still open.
+- 2026-12-17 · ai · `L-withheld-004-013` · Recovery alone does not choose interactions: with acquired comparisons kept, every available contact can start a successful repair.
+- 2026-12-17 · ai · `L-withheld-004-014` · Even forced next interactions can loop forever; one retained reference breaks the loop in the studied model.
+- 2026-12-17 · ai · `L-withheld-004-015` · Otherness alone does not supply the repair-process assumptions or force escape from reversal.
+- 2026-12-16 · ai · `C-observatory-010-022` · The 16 Dec audit makes no claim that the algorithm is identical across every earlier engine version.
+- 2026-12-13T12:31 · ai · `S-sessions-038-023` · The requested answer is an input to the verifier; it does not choose which question a system must answer.
+- 2026-12-13T04:24 · ai · `S-sessions-057-037` · Deriving all premises from the lone axiom is refuted as an unconditional implication by countermodels.
+- 2026-12-13 · ai · `E-studies-048-039` · An empty enactment relation refutes compulsory occurrence; admissible pairs need not happen.
+- 2026-12-13 · ai · `L-withheld-002-005` · Obelisk optimizes recoverability, minimum information and minimum reusable memory, not P=NP; its implementation still contains exponential searches.
+- 2026-12-13 · ai · `L-withheld-002-019` · AI says P vs NP is not solved; it would need a polynomial-time algorithm for exchange feasibility or a proof that none exists.
+- 2026-12-13 · ai · `L-withheld-002-023` · The missing step for P versus NP is a theorem about worst-case decision time.
+- 2026-12-13 · ai · `L-withheld-002-027` · A uniform polynomial bound for reading the forced switch is still to prove; the native kernel branches.
+- 2026-12-13 · ai · `L-withheld-002-031` · What the force logic lacks is worst-case polynomial running time on every input.
+- 2026-12-12T07:16 · ai · `S-sessions-030-033` · A replacement starting axiom still assumes probability, repeatability and a retained source; physics cannot be uniquely derived from it.
+- 2026-12-12T02:49 · ai · `S-sessions-033-003` · Four is a proven minimum only for the geometric classification; a universal minimum for all Obelisk is unestablished.
+- 2026-12-12T02:46 · ai · `S-sessions-035-010` · After auditing 10,934 theorems, the original universal axiom remains unconfirmed.
+- 2026-12-12 · ai · `E-studies-000-044` · The port axiom does not specify which tests are admissible after a composite experiment.
+- 2026-12-12 · ai · `E-studies-000-046` · The axiom rules out a single total internal evaluator of all expressions with program and input as single ports.
+- 2026-12-12 · ai · `E-studies-000-050` · Open: origin of real contrasts, their normalization, pooling and the definite-answer rule.
+- 2026-12-12 · ai · `E-studies-005-051` · Bare axiom leaves open whether simultaneous update is elementary.
+- 2026-12-12 · ai · `E-studies-005-049` · Otherness does not force reversibility; simultaneous exchanges can lose infinitely many distinctions.
+- 2026-12-12 · ai · `J-extra-006-025` · Bare otherness does not force the compositional requirement.
+- 2026-12-12 · ai · `C-observatory-014-020` · Not proved that the bare axiom forces finite strings, arithmetic or the amplitude reading.
+- 2026-12-12 · ai · `F-outside-030-043` · Canonical Future / Answer Row theorems are the Myhill-Nerode minimal automaton applied to the change bit.
+- 2026-12-12 · ai · `E-studies-030-025` · No total one-port program table with an expressible diagonal can evaluate every unary expression.
+- 2026-12-12 · ai · `E-studies-031-021` · The control menu carries information; neither experiment selects a mandatory autonomous update rule.
+- 2026-12-12 · ai · `J-extra-009-041` · Choosing a triple and iterating externally are extra choices; no duration or evolution law assumed.
+- 2026-12-12 · ai · `J-extra-059-028` · The bare premise allows a world that never changes; physical stress needs an independent law or observation.
+- 2026-12-11 · ai · `E-studies-029-052` · The decisive unresolved step is selecting allowed interactions from the native boundary.
+- 2026-12-11 · ai · `E-studies-029-053` · Loop phase is not derived from the metric-free incidence relation.
+- 2026-12-11 · ai · `E-studies-016-045` · Gravity recovery is conditional; why the probe measures spacetime is open.
+- 2026-12-11 · ai · `F-outside-044-028` · Open: derive which operations and tests a physical boundary admits.
+- 2026-12-11 · ai · `F-outside-030-056` · Algebra backend found no irreducible universal axiom basis; answer is null.
+- 2026-12-11 · ai · `S-sessions-050-008` · Original field canon leaves the dynamical coupling between the fields unspecified.
+- 2026-12-10 · ai · `J-extra-001-019` · The braid rule is a modeling choice the axioms permit but do not force.
+- 2026-12-10 · ai · `J-extra-001-017` · No deterministic commutative single-valued merge on the four states preserves both dualities.
+- 2026-12-05 · billy-typed · `F-outside-041-052` · Ordinary coherent memory won all 2,496 matched comparisons; no cone won.
+- 2026-12-05 · ai · `S-sessions-063-014` · Cone-specific results concern shape alone; pairing results are blind to the cone.
+- 2026-12-05 · ai · `S-sessions-063-017` · First open question turns on which rival class counts, Billy's decision.
+- 2026-12-05 · ai · `S-sessions-063-020` · Passive propagation and readout cannot add information, so no task lets v5 beat a ledger on information.
+- 2026-12-05 · billy-pasted · `S-sessions-063-023` · Billy's own feedback-loop law (R-025/R-026) was never written as a law and tested.
+- 2026-12-04 · ai · `S-sessions-063-001` · v5 had not chosen what each field carries, how they couple, or what a cell records.
+- 2026-12-03 · ai · `S-sessions-062-006` · The rule for what counts as adaptive was open.
+- 2026-12-03 · ai · `S-sessions-062-008` · A faithful state and meaningful actions for an ordinary person's expression is still an open invention.
+- 2026-12-03 · ai · `S-sessions-054-012` · The four primitives fix places but supply no clock and no locality rule.
+- 2026-12-01 · ai · `H-older-docs-017-024` · D4: without a named product from the owner the system cannot be pointed at anything.
+- 2026-12-01 · ai · `H-older-docs-020-051` · Tension: a step depends only on the pair, yet grading and determinism come from outside it.
+- 2026-11-27 · ai · `H-older-docs-015-016` · Billy: the human operator is the arbiter of determinism; a goal directs the system and is the grading standard.
+- 2026-11-27 · billy-typed · `H-older-docs-018-043` · Billy asks whether a milieu is needed and what the unit of war is; not settled.
+- 2026-11-27 · billy-typed · `H-older-docs-018-045` · Who carries out a meeting between two expressions is open.
+- 2026-11-27 · ai · `H-older-docs-020-050` · Unsettled: what a meeting consists of and changes, who carries it out, what orders steps, what dying out is; nothing runs.
+- 2026-11-27 · billy-typed · `H-older-docs-021-032` · Billy unsure whether a winner gets a tag or acquires parts of the loser.
+- 2026-11-26 · billy-typed · `H-older-docs-020-025` · Who judges stays open as the Big Question: what is evolutionarily adaptive; Billy says deterministic, thermodynamic.
+- 2026-11-26 · billy-typed · `H-older-docs-021-019` · Judge question left open: deterministic, thermodynamic, information-theoretical.
+- 2026-11-22 · billy-typed · `H-older-docs-013-037` · Billy asks why there is no algorithm for how cells are configured; rejects a hard-coded cell layout.
+- 2026-11-21 · ai · `F-outside-040-005` · Missing: a rule that selects the interior change and says what can be read back.
+- 2026-11-17 · billy-typed · `H-older-docs-019-011` · Billy says it is on him to come up with a good algorithm for the geometry.
+- 2026-11-17 · billy-typed · `H-older-docs-020-009` · The model should not predict when a phase shift happens, only read the potential energy release.
+- 2026-11-13 · ai · `H-older-docs-004-049` · Motion and the law of change are open; many candidate laws, none adopted.
+- 2026-11-13 · ai · `H-older-docs-005-002` · Activation (L2) is supplied, one value per window, never computed by the model.
+- 2026-11-11 · ai · `H-older-docs-004-026` · Missing: the law of change at a place, drift plus diffusion on a lattice; never built.
+- 2026-11-10 · ai · `J-extra-012-015` · The cone-dynamics motion law is only a hypothesis under test; nothing adopts it.
+- 2026-11-09 · billy-typed · `G-older-talk-005-023` · Billy says the machine learning and neural network side is still missing for usefulness.
+- 2026-11-09 · ai · `H-older-docs-006-039` · Axiom of a case, cell unit, content unit, clock and stance signing are Billy's rulings; data cannot choose them.
+- 2026-10-27 · ai · `H-older-docs-000-032` · The motion law is only a declared synthetic test law; speed law and role of activation are unmade choices.
+- 2026-10-23 · billy-typed · `G-older-talk-000-001` · Billy: there is no dynamics algorithm yet, so cells are only measured after the fact.
+- 2026-10-13 · ai · `G-older-talk-014-015` · A defined gap and reference supply neither a trajectory nor a force that closes the gap.
+- 2026-10-11 · billy-typed · `H-older-docs-011-009` · The L3 change reading is separate from the law that drives change; that law is a named, open object.
+- 2026-09-23 · ai · `J-extra-061-040` · AI concedes representation, scoring, placement, error checks and stop rules are unfinished; no working algorithm delivered.
+- 2026-09-18 · billy-typed · `C-observatory-013-037` · The obelisk must be falsifiable, yet no claim or cluster of claims in the corpus may falsify it.
+- 2026-09-18 · billy-pasted · `C-observatory-013-041` · Layer three, the machinery of how the house writes, argues and forgets, valued -1 to 1, is not solved.
+- date unknown · ai · `A-obl-001-056` · Readings that separate the collisions still create no chosen next action.
+- date unknown · ai · `B-recovery-exports-005-011` · Always choosing the most immediately informative interaction can fail; some successful paths start with uninformative steps.
+- date unknown · ai · `B-recovery-exports-005-021` · Unresolved: the origin of the condition that makes one continuation necessary.
+- date unknown · ai · `B-recovery-exports-012-030` · A supplied turn and degree-count rule do not derive interaction or its permission from the axiom.
+- date unknown · ai · `B-recovery-exports-012-033` · Open: whether the query operations themselves determine admission and supply the request.
+- date unknown · ai · `C-observatory-000-020` · A demonstration's coupling and control menu are specified by hand, not derived from a bare relation.
+- date unknown · ai · `C-observatory-001-018` · The native engine hit its 127-bit rational coefficient limit.
+- date unknown · ai · `C-observatory-000-010` · A 23,713-class instance exceeded the native 512-case limit and was computed by two independent programs.
+- date unknown · ai · `C-observatory-001-021` · A minimum repair concerns recovering a diagnostic record, not physical memory cost.
+- date unknown · ai · `C-observatory-001-042` · The executable's minimum depends on the supplied probe menu; independence needs a separate Lean proof.
+- date unknown · ai · `C-observatory-001-052` · Recoverability was proved, then repeatedly asked to force a particular physical implementation.
+- date unknown · ai · `C-observatory-002-011` · The run bounded how much identity otherness forces and gave a counterexample to unique physical identity.
+- date unknown · ai · `C-observatory-004-003` · A repair bound attained by arbitrary encodings still needs a separate physical realization test.
+- date unknown · ai · `C-observatory-004-009` · Receipts bind finite computations; they do not certify the interpretation of a conversation.
+- date unknown · ai · `C-observatory-004-010` · The comparison tool takes a recursive disagreement rule as input, so its answer cannot be used to infer that rule.
+- date unknown · ai · `C-observatory-004-025` · Open: deriving from the original axiom the permission for mutually determined questions to participate.
+- date unknown · ai · `C-observatory-005-037` · A comparison table says which answers are possible, not what produces them.
+- date unknown · ai · `C-observatory-007-017` · Decisive missing step: the structure itself selecting which interactions are admissible.
+- date unknown · ai · `C-observatory-009-011` · The graph update rule and meaning of acquisition are model choices; bare otherness supplies neither.
+- date unknown · ai · `C-observatory-009-018` · Choice of first event, further execution and a physical clock do not follow.
+- date unknown · ai · `C-observatory-011-013` · The outstanding premise is which witnesses are admitted; incomplete populations can force a first question, and completion removes that asymmetry.
+- date unknown · ai · `C-observatory-011-025` · The engine has a 50,000-state residual limit, and whether a run fits depended on variable ordering.
+- date unknown · ai · `C-observatory-013-003` · The Codex history titled Locate the Obelisk algorithm (685 positions) was never read; only metadata was covered.
+- date unknown · ai · `C-observatory-015-020` · Existence alone has a one-element model; a second item, positive comparison and autonomous participation are separate steps.
+- date unknown · ai · `D-core-025-057` · v8, most of v7 source and obelisk-core-frozen are on the Mac mini and not in the collection.
+- date unknown · ai · `E-studies-002-047` · A result about all possible Obelisk readings needs further restrictions on what counts as a reading.
+- date unknown · ai · `E-studies-005-002` · The two-field premise also allows an idle machine; occurrence, time orientation and a clock do not follow.
+- date unknown · ai · `E-studies-005-014` · The argument supplies no clock, budget, demand for all intervals or instruction to acquire a particular interval next.
+- date unknown · ai · `E-studies-005-061` · The repair controller inspects the graph and schedules interactions; it is supplied, not derived from the encounter law.
+- date unknown · ai · `E-studies-006-025` · The bare pairing axiom supplies no compulsory scheduler and requires no particular forgetting map.
+- date unknown · ai · `E-studies-006-049` · The pairings alone give no reason to choose a collision map or turn boundary that would make a write compulsory.
+- date unknown · ai · `E-studies-007-032` · The raw guarded axiom specifies no word, latch or schedule.
+- date unknown · ai · `E-studies-008-007` · Charge and otherness alone do not compel a first contact, schedule or continued activity.
+- date unknown · ai · `E-studies-008-008` · Exchange cannot choose its own successor: the table gives no requirement to fire, priority or orientation.
+- date unknown · ai · `E-studies-008-011` · The turn follows only under added tests plus one observed change and naming independence; charge alone does not demand motion.
+- date unknown · ai · `E-studies-008-028` · Exchange does not compel preservation; there is a counterexample, so preservation must be supplied.
+- date unknown · ai · `E-studies-008-032` · The starting data admit a world where every successful encounter copies; generating anything new needs an added restriction.
+- date unknown · ai · `E-studies-008-042` · Otherness alone cannot say whether a completed pair may be opened again.
+- date unknown · ai · `E-studies-009-034` · The original comparison axioms do not force a coherent experiment or a first action.
+- date unknown · ai · `E-studies-010-027` · Probe closure, permissions, scheduling and targets are kept as supplied.
+- date unknown · ai · `E-studies-010-029` · A deterministic relabelling-respecting update cannot break a symmetric start, so initial marks and a scheduler must be supplied.
+- date unknown · ai · `E-studies-010-036` · Once experiments are fixed the question is mathematical; choosing the experiments is the physical problem.
+- date unknown · ai · `E-studies-010-043` · The preparation cannot force execution of the protocol that creates it; whether participants make the extra comparison is open.
+- date unknown · ai · `E-studies-010-056` · An irreversible step follows once an encounter is enacted, but nothing says why a scheduler must select one.
+- date unknown · ai · `E-studies-011-002` · Open question: how the fusion boundary generates a participant that witnesses a distinction and renews further contact, with no clock or metric.
+- date unknown · ai · `E-studies-011-007` · The pruning calculation must be given the property and whether some or every continuation is meant.
+- date unknown · ai · `E-studies-011-033` · The boundary-crossing construction takes representation, operations and measurements as inputs and gives no automatic first event.
+- date unknown · ai · `E-studies-011-046` · Missing: a rule saying which generated expressions become occurrences, when they cease, and which future permissions must survive.
+- date unknown · ai · `E-studies-011-047` · Reciprocal composition does not select the sends: every controller composes with every reversible supplement.
+- date unknown · ai · `E-studies-011-048` · Selection needs an added law making the reverse question operative; D4 and symmetry do not supply it.
+- date unknown · ai · `E-studies-012-009` · The algorithm regenerates the deciding data but does not derive the rule of inference or a physical implementation from no premises.
+- date unknown · ai · `E-studies-012-064` · The reciprocity synthesis derives no universal scheduler.
+- date unknown · ai · `E-studies-013-017` · The static language leaves execution and selection open; the supplied realisation compels no passive model to interact.
+- date unknown · ai · `E-studies-016-006` · The selection procedure chooses a question inside an existing menu; it does not originate the menu.
+- date unknown · ai · `E-studies-016-007` · Having the system itself find a relevant new question and justify it is still open.
+- date unknown · ai · `E-studies-017-024` · A finite exact summary exists only when the quotient has finite index, and it presupposes the allowed actions and observations.
+- date unknown · ai · `E-studies-018-015` · A side study claims no equivalence to the complete native algorithm.
+- date unknown · ai · `E-studies-018-037` · Legal transitions existing cannot require any event to happen; conclusions about the next event are conditional on a move occurring.
+- date unknown · ai · `E-studies-021-007` · The wiring that selects updates is supplied; static predicates are not claimed to select the dynamics.
+- date unknown · ai · `E-studies-021-023` · A discovery run had its target semantics and representation choice supplied, and used a scoring oracle.
+- date unknown · ai · `E-studies-021-040` · The objective and loss routine were supplied; the solver does not infer the utility function.
+- date unknown · ai · `E-studies-021-049` · Enactment or access is not derived from existence alone.
+- date unknown · ai · `E-studies-021-051` · The locked primitives alone leave incidence and readout unspecified.
+- date unknown · ai · `E-studies-021-055` · A newly available action stays optional; no rule selects it over the old moves.
+- date unknown · ai · `E-studies-022-004` · The Rust otherness command is handed the target; it does not infer it from the comparison table.
+- date unknown · ai · `E-studies-022-010` · Choosing the term generator, scheduling, recording and proving preservation are separate open obligations.
+- date unknown · ai · `E-studies-024-006` · In a self-selecting circuit study the coupling is supplied and one-way; feedback into the selector is not assumed.
+- date unknown · ai · `E-studies-024-014` · Static incidence does not choose admission or traversal; the word of crossings is supplied.
+- date unknown · ai · `E-studies-025-008` · Making every step of the chain from otherness actually happen adds assumptions at several identifiable places.
+- date unknown · ai · `E-studies-028-003` · Reuse fixes the next operand only once a handoff is invoked; invocation and endless succession are not derived.
+- date unknown · ai · `E-studies-028-022` · Open: which distinctions are represented, which compose in a common experiment, and which compositions must occur.
+- date unknown · ai · `E-studies-028-050` · The original axiom leaves free the first signed law, executable interventions and the rule for continued contacts.
+- date unknown · ai · `E-studies-031-042` · The axiom backend records universalBasis as null: no universal basis is verified.
+- date unknown · ai · `E-studies-033-009` · What can be asked, what must be remembered and what is emitted are separate; emission follows from neither of the others.
+- date unknown · ai · `E-studies-033-023` · The 32-word evaluator's enact performs a specified operation but does not choose its operands.
+- date unknown · ai · `E-studies-033-027` · Force settles what the record determines; an available act does not become an obligation.
+- date unknown · ai · `E-studies-035-004` · Autonomous running needs supplied actions, effects, view and a selector; the grammar gives no firing order.
+- date unknown · ai · `E-studies-035-005` · The stripped study calls itself a proposed reduction for pure finite readings and claims no equivalence to all of v8.
+- date unknown · ai · `E-studies-036-001` · D1-D7 and F1-F22 are taken as supplied; the language's surface syntax is left open.
+- date unknown · ai · `E-studies-036-019` · The successor equation does not say which interaction is admitted or selected.
+- date unknown · ai · `E-studies-036-020` · No execution law follows from a static record; the same data admit several different readers.
+- date unknown · ai · `E-studies-036-025` · Replaying .obl judgments reproduces finite claims but does not show they follow from the 32 words.
+- date unknown · ai · `E-studies-040-021` · Bare admissibility predicates allow identity actions and constant response; the added port axiom has a one-element model.
+- date unknown · ai · `E-studies-043-003` · Input, normalisation and signs were supplied throughout these recovery runs.
+- date unknown · ai · `E-studies-043-004` · The engines were given mathematically determined targets; they did not find them.
+- date unknown · ai · `E-studies-043-041` · The cost of a sufficient record is distinct from the cost of obtaining it.
+- date unknown · ai · `E-studies-044-024` · Finite circuits do not supply a limit, and encoding a claimed inequality as an input bit adds no evidence.
+- date unknown · ai · `E-studies-046-005` · Proof checker, guaranteed proof finder and a single encoding of all historical declarations are three distinct deliverables, still open.
+- date unknown · ai · `E-studies-049-046` · Open: an operational rule making a newly generated distinction available as input to the next contact.
+- date unknown · ai · `E-studies-049-055` · Common open dependency: how an interaction makes its next comparison available, keeps preparation and selects the next use without an external decision.
+- date unknown · ai · `E-studies-054-026` · Load-bearing open question: which distinctions, reversible actions, comparisons and interventions the original premise forces a model to keep.
+- date unknown · ai · `E-studies-054-030` · A proof that information determines an answer does not cause any encounter to occur.
+- date unknown · ai · `E-studies-054-038` · Recognising a completing encounter from comparison data supplies no schedule.
+- date unknown · ai · `E-studies-054-047` · Different results need different starting descriptions; global logical minimality is open.
+- date unknown · ai · `F-outside-015-011` · No method is adopted for a machine to guess the axiom; fitting the cone to the corpus is not one.
+- date unknown · ai · `F-outside-019-048` · The quotient does not select the experiment that happens; experiments are an input.
+- date unknown · ai · `F-outside-019-062` · Calculating an action, being granted it and its occurring are three separate things.
+- date unknown · ai · `F-outside-039-003` · A deterministic, model-independent surface-from-axiom generator is required; none is built.
+- date unknown · ai · `H-older-docs-011-057` · v3 canon leaves dynamical laws, propagation speed and field equations unspecified.
+- date unknown · billy-typed · `H-older-docs-016-021` · Unsure whether a winning expression gets a tag, acquires parts of the loser, both or neither.
+- date unknown · ai · `J-extra-007-048` · Premise stripping left 331 premises unknown and does not establish an irreducible basis.
+- date unknown · ai · `J-extra-007-050` · Repair size depends on the allowed form: a 2-bit nonlinear summary suffices, yet none of the 4 raw sign bits can be dropped.
+- date unknown · ai · `J-extra-008-010` · A file claims minimum repair cost encodes CNF satisfiability, so finding the minimum is as hard as SAT (hardness reading is the reader's).
+- date unknown · ai · `J-extra-009-010` · Declaring every return a boundary is only a convention; the structure does not supply it.
+- date unknown · ai · `J-extra-040-005` · Countermodels separate a relation's existence from its availability, composition, execution and repetition; none follows from the previous one.
+- date unknown · ai · `J-extra-041-031` · Otherness alone does not prescribe a composition law, concurrent execution, parity arithmetic or a clock.
+- date unknown · ai · `J-extra-042-003` · CANON and the guarded primitives supply no compulsory schedule of transitions; otherness is read as symmetric irreflexive difference.
+- date unknown · ai · `J-extra-042-005` · An always-available successor only makes indefinite interaction possible; actual execution needs a progress premise.
+- date unknown · ai · `J-extra-042-006` · Bare otherness neither selects the supplied transition relation nor obliges the system to advance.
+- date unknown · ai · `J-extra-043-027` · Requiring an output is a conditional question; no axiom commands nature to perform the repair map.
+- date unknown · ai · `J-extra-043-029` · The comparison alphabet alone does not specify a physical arrow: two feedback rules run the same states in opposite directions.
+- date unknown · ai · `J-extra-045-022` · The relation alone does not force motion; minimum repairs in different worlds can demand incompatible moves from identical observations.
+- date unknown · ai · `J-extra-046-024` · The recovery test is shared across sessions, but observer, permissions, reversibility and cost of realising it are separate content.
+- date unknown · billy-typed · `J-extra-046-054` · Billy: what is severely lacking is the actual primitive, the canon objects and semantical substrate for generative product surfaces to reason from.
+- date unknown · ai · `J-extra-047-007` · The order of non-commuting encounters sharing a port (execution law A1) is still open.
+- date unknown · ai · `J-extra-047-033` · Comparison axioms alone cannot force an update; a demand to preserve a distinction across erasure can.
+- date unknown · ai · `J-extra-052-009` · Geometry supplies constraints and incidence; dynamics needs a separately declared selection principle.
+- date unknown · ai · `J-extra-054-022` · A compiler for a frozen menu does not establish the outer process where encounters change questions, expressions and future encounters.
+- date unknown · ai · `J-extra-054-023` · Gives criteria for preserving distinctions but no demonstrated algorithm that learns observation relationships more cheaply than conventional methods.
+- date unknown · ai · `J-extra-054-044` · Whether positivity implies charge and otherness is left as an open research question.
+- date unknown · ai · `J-extra-055-018` · Billy insisted on his own axiom and a row-by-row derivation, which was never delivered.
+- date unknown · ai · `J-extra-057-028` · Open: how to derive positions and comparisons reliably from extracted arguments.
+- date unknown · ai · `J-extra-063-038` · Discovering the distinguishing test under fair exclusion remains an open obligation.
+- date unknown · ai · `J-extra-063-039` · A duty to continue is an added rule of participation, not forced by the structure.
+- date unknown · ai · `S-sessions-000-008` · Open transitions: existence to distinction, question to participant, available transformation to event, representation to physical observation.
+- date unknown · ai · `S-sessions-001-040` · A four-owner relay continued after senders disconnected, but the host supplied permissions, event order and observations.
+- date unknown · ai · `S-sessions-013-051` · Open: define the cone walk and Shannon boundaries, then what crossings capture, miss and cost.
+- date unknown · billy-typed · `S-sessions-014-012` · Obelisk is far from predictive; A is currently a derivative of nothing.
+- date unknown · ai · `S-sessions-050-020` · Otherness alone does not force an internal observer to cancel opposite histories.
+- date unknown · ai · `S-sessions-051-013` · The original algorithm answers only the exact recovery question; empirical science needs further questions.
+
+## change (136)
+
+- 2026-12-22 · ai · `C-observatory-014-035` · The last observatory synthesis was written after the user said earlier ones missed the centre; it returns to a notebook photograph.
+- 2026-12-22 · ai · `C-observatory-015-008` · The unique-other premise is recorded as an assistant proposal; Foundations2 says the six-premise reconstruction was rejected as the original axiom.
+- 2026-12-21 · ai · `A-obl-003-056` · Dossier: every expression occurrence is an AI session with a permanent context window; 32 words cut to 31.
+- 2026-12-21 · ai · `A-obl-005-005` · The model word and block are removed (32 to 31); every expression is an AI session, interchangeable with an agent.
+- 2026-12-21 · ai · `A-obl-005-012` · The v4 Lens design with explicit state and a tick counter is rejected as smuggling state and clocks.
+- 2026-12-21 · ai · `A-obl-005-019` · v8 was set aside for a new compiler because it kept storage keywords, transition tables and Rust-only checks.
+- 2026-12-21 · ai · `B-recovery-exports-002-013` · Force Logic is required; giving the small generative basis privileged status made the rest look supplementary.
+- 2026-12-21 · ai · `B-recovery-exports-008-021` · The AI admits it presented a complete foundational language before establishing Force Logic, which gives it inferential meaning.
+- 2026-12-21 · ai · `B-recovery-exports-009-023` · Correction: .obl cannot be explained without Force Logic; being derivable does not let it be left out of the foundational explanation.
+- 2026-12-21 · ai · `J-extra-000-043` · Removing model takes the lexicon from 32 to 31 words: 28 free and three paid (compose, change, branch).
+- 2026-12-21 · billy-typed · `J-extra-000-045` · Billy excluded v4, described as smuggling passive state and step counters back into a clockless algebra.
+- 2026-12-20T13:35 · ai · `S-sessions-007-041` · What had been called fusion was union; no three-step law of fundamental Obelisk fusion was established.
+- 2026-12-20T12:06 · ai · `S-sessions-049-031` · Installed compiler keeps 32 words including model; a later Gemini proposal removes the model wrapper.
+- 2026-12-20T11:23 · ai · `S-sessions-049-013` · AI concedes existence, thing and interaction are not among the 32 .obl words; it had conflated specifications.
+- 2026-12-20T11:22 · billy-typed · `S-sessions-049-012` · Billy rejects that existence was ever defined in the 32 definitions.
+- 2026-12-20T11:18 · ai · `S-sessions-049-007` · The rule behind the experiments was supplied, not derived from the original axiom.
+- 2026-12-20T08:57 · ai · `S-sessions-006-050` · Withdraws any suggestion that the work derives sovereign execution from the original axiom.
+- 2026-12-20T08:50 · ai · `S-sessions-012-015` · Retraction: the periodic .obl model closed the cycle and hid the growth step it was meant to explain.
+- 2026-12-20T08:49 · ai · `S-sessions-014-057` · Billy's instruction to roll back to F22: memory and bit counts are derived measurements, not axioms.
+- 2026-12-20T01:55 · ai · `S-sessions-011-029` · Proposed extension: find a relationship whose ordinary running produces the observation, then switch; kept separate from the frozen native algorithm.
+- 2026-12-20 · billy-typed · `A-obl-000-006` · Billy rejects a report that left out his primitives, force logic, ontology, definitions and combinatorics.
+- 2026-12-20 · ai · `A-obl-000-025` · AI admits it gave the minimal grammar too much weight and failed to make Force Logic the organizing principle.
+- 2026-12-20 · ai · `A-obl-000-026` · AI admits calling the 32 words the entire language was imprecise.
+- 2026-12-20 · ai · `A-obl-002-017` · The reconciliation edition says the historical record does not authorize adopting its recommended objective and policies as foundational laws.
+- 2026-12-20 · ai · `B-recovery-exports-005-016` · AI retracts: listing minimal primitives did not explain what the language is, means or how it reasons.
+- 2026-12-20 · ai · `B-recovery-exports-007-021` · AI admits it presented the language as complete before establishing the semantic machinery (Force Logic).
+- 2026-12-20 · ai · `B-recovery-exports-007-022` · Calling the 32 words the entire language was imprecise.
+- 2026-12-20 · ai · `B-recovery-exports-008-036` · Retraction: the AI had promoted its own accepted-obligation mechanism, with grants and mandates, into a foundational requirement.
+- 2026-12-20 · ai · `B-recovery-exports-008-037` · Replace externally granted Activation with endogenous dynamics and autonomous selection by a sovereign expression.
+- 2026-12-20 · ai · `B-recovery-exports-009-002` · The authored register is a small recursive grammar; the 32-word dictionary is broader and ArkenOS moved it back to candidate.
+- 2026-12-20 · ai · `C-observatory-014-040` · The user rejected the later P1-P6 reconstruction as the original axiom.
+- 2026-12-20 · ai · `E-studies-025-024` · A2: one binary reading settles q only if it equals q or its complement on the fibre; replaces a balance-first information-gain recommendation.
+- 2026-12-20 · ai · `F-outside-000-003` · Late author correction: a live expression is one AI session or agent, and 'model' is dropped from the live design.
+- 2026-12-20 · ai · `J-extra-002-036` · Replacement framing: given expression state and interactions, what is forced, what is possible, what selects the continuation.
+- 2026-12-20 · billy-typed · `J-extra-002-037` · Billy: you cannot adequately explain how .obl works without defining Force Logic.
+- 2026-12-20 · ai · `J-extra-036-009` · The earlier canon-object scheme and operator choices are not the current authoritative foundation.
+- 2026-12-20 · ai · `J-extra-036-043` · The assistant withdrew attributing otherness as the original axiom; it was a proposed reduction. Cuts against point 3.
+- 2026-12-19T23:04 · ai · `S-sessions-010-035` · Intended removal of the word model, leaving 31; checked files still held 32.
+- 2026-12-19 · ai · `A-obl-003-034` · DICT.1-6 (the 32-word dictionary) were removed from the register: they came from the Codex export, not the author. · differs: Conflicts with 32-word version being part of .obl.
+- 2026-12-19 · ai · `E-studies-050-035` · Dec 19 second pass proposes the next question: what earns the right to change what survives.
+- 2026-12-18T19:27 · billy-typed · `S-sessions-021-035` · Billy rejected a synthesis pass as not connecting all the dots (derivations and theorems).
+- 2026-12-18T15:13 · ai · `S-sessions-026-035` · Withdraws consumption from the foundation: an AI experimental constraint, not from Billy's axiom.
+- 2026-12-18T13:56 · ai · `S-sessions-034-031` · The frozen engine only verified models built in the session; much model construction came from outside Obelisk.
+- 2026-12-18T13:56 · ai · `S-sessions-047-032` · The frozen engine mostly verified models built outside Obelisk; use of the original algorithm deserves scrutiny.
+- 2026-12-18 · billy-typed · `A-obl-004-005` · Billy rejects the AI account of what the 12/11 and 12/12 sessions ran on (force logic) and demands what they actually ran on.
+- 2026-12-18 · billy-typed · `A-obl-004-017` · Billy rejects the 209-definition reference as unearned and asks to strip out everything that has not earned a place.
+- 2026-12-18 · ai · `C-observatory-007-052` · 18 Dec recommendation: next target is when a network's own comparisons can certify that one encounter directly followed another.
+- 2026-12-18 · ai · `C-observatory-008-035` · 18 Dec assessment: next target is to derive a change of permission from the interactions it governs, not supply the controller.
+- 2026-12-18 · ai · `E-studies-010-050` · Earlier formulations (positivity, two alternatives, charge and otherness, dualities emerge) are not shown equivalent or separate axioms.
+- 2026-12-18 · ai · `E-studies-023-066` · Reviewer: the early formulations do not form one historically fixed list of independent axioms.
+- 2026-12-18 · ai · `J-extra-054-052` · Dec 17-18 review changes the target to the least comparison a participant must retain to tell a response it made possible from one already available.
+- 2026-12-18 · ai · `L-withheld-004-011` · Change of method: ask whether all missing distinctions can exist together in one record, not whether one is impossible.
+- 2026-12-17 · ai · `C-observatory-014-008` · A later correction: a "no with a witness" is the designed output of the recovery method; it names which distinction must be supplied, not that it is forced.
+- 2026-12-16 · ai · `J-extra-060-007` · Several framings were withdrawn by their own sessions, including otherness as "the original axiom" and the claim that the packaged software was the algorithm "in its entirety".
+- 2026-12-13 · ai · `E-studies-004-015` · AI admits it blurred the original algorithm with its own extensions (force ports, curvature operation).
+- 2026-12-13 · ai · `E-studies-023-021` · AI: Python never became part of the mathematical algorithm; it conflated runnable archive with compiling Obelisk.
+- 2026-12-13 · ai · `F-outside-031-004` · Compiling the whole algorithm in Python was not met; retracted and moved to Swift (Obelisk Core).
+- 2026-12-13 · ai · `L-withheld-002-013` · Billy objects that Python is not part of the algorithm; AI agrees it confused making the archive runnable with compiling Obelisk from its axiom.
+- 2026-12-12T02:28 · billy-typed · `S-sessions-035-009` · A third axiom list (directions and changes) is rejected as still not the axiom.
+- 2026-12-12T01:54 · billy-typed · `S-sessions-035-004` · Billy rejects that axiom list; the axioms must be sourced to a linked file.
+- 2026-12-12T01:41 · ai · `S-sessions-038-006` · Otherness as one operator was only a proposed reduction, wrongly promoted to the original axiom.
+- 2026-12-12T01:30 · ai · `S-sessions-026-004` · Locked Lean primitives stayed metric-free; P1-P6 had wrongly been treated as Billy's foundational axioms.
+- 2026-12-12T01:23 · billy-typed · `S-sessions-026-002` · Billy rejected metrics that had slipped into his axioms.
+- 2026-12-12T01:23 · billy-typed · `S-sessions-042-046` · Billy objects that metrics were snuck into his axioms.
+- 2026-12-12 · ai · `L-withheld-004-019` · Euclidean metric wording traced to v5 and v6 commits with no sign-off; removal not merged to v5 main.
+- 2026-12-12 · ai · `L-withheld-004-020` · AI admits treating P1-P6 as Billy's foundational axioms was a mistake.
+- 2026-12-12 · ai · `J-extra-034-035` · Dec 12 ternary port-exchange axiom is the base language; needs unbounded memory where older signed-word action returns in 4 steps.
+- 2026-12-12 · ai · `E-studies-030-011` · AI retracted its own local-equivalence premise broken by enlargement; never a user axiom.
+- 2026-12-11 · ai · `C-observatory-015-006` · Billy corrected "original dualities" to "the dualities emerge"; each step from positivity to otherness to operation owes a derivation.
+- 2026-12-11 · ai · `E-studies-017-005` · Billy rejected otherness as the original axiom, said the dualities emerge, and asked for proof from positivity alone.
+- 2026-12-11 · billy-typed · `E-studies-031-002` · Billy rejected the AI positivity-and-fields axiom and said the dualities emerge.
+- 2026-12-11 · billy-typed · `E-studies-022-043` · Billy rejected an AI statement of the axiom: still not the axiom.
+- 2026-12-11 · ai · `E-studies-022-044` · AI admits presenting its own reconstruction as Billy's axioms.
+- 2026-12-11 · billy-typed · `E-studies-030-005` · Billy rejected the single axiom s(x)=y iff x is not y as not the original axiom.
+- 2026-12-11 · ai · `J-extra-046-002` · "Each element has exactly one other" is a construction from one thread, not the original axiom.
+- 2026-12-10 · billy-typed · `J-extra-001-054` · Billy would drop all axioms except angularity.
+- 2026-12-05 · ai · `S-sessions-053-056` · AI proposes using geometry to constrain which experiment to run rather than to remember.
+- 2026-12-05 · billy-pasted · `S-sessions-063-021` · Pasted report: use geometry to constrain what experiment to do, not to remember what happened.
+- 2026-12-04 · ai · `H-older-docs-015-022` · An expression's agent may be human, LLM, both or a deterministic process, widening the one-pair rule.
+- 2026-12-04 · ai · `H-older-docs-016-008` · Proposed repairs for a constant game: a shared milieu probes change, or scoring what each adds to a shared forecast.
+- 2026-12-03 · ai · `S-sessions-054-005` · AI retracted the three-primitive reduction as stripping too far.
+- 2026-12-01 · ai · `H-older-docs-015-018` · 30 Nov draft meeting-kernel spec had fixed tests award tags, later judged a departure from Billy's words; draft only.
+- 2026-12-01 · ai · `H-older-docs-016-027` · Billy never gave a tag test; his words put earning, keeping and adjudicating in the simulations, between and within expressions.
+- 2026-12-01 · ai · `H-older-docs-016-049` · v3 meanings, canon, Lean, engine and tools are not carried into v4; v3 not deleted.
+- 2026-12-01 · ai · `H-older-docs-017-039` · Billy called an earlier meeting-kernel spec insufficient.
+- 2026-11-27 · ai · `H-older-docs-015-008` · v4 README: no superseding and no ruling, only expressions and attributive tags; rules do not exist.
+- 2026-11-27 · ai · `H-older-docs-020-031` · Meeting gate (share at least one tag) replaced the battlefront idea.
+- 2026-11-27 · billy-typed · `H-older-docs-020-019` · Billy: no conflict or resolution between expressions, only evolutionary game simulations; replaces his Nov 25 reconcile wording.
+- 2026-11-25 · ai · `H-older-docs-015-050` · Proposed grounded-semantics conflict/standing rule, later set aside by Billy's no-conflict, simulations-only statement.
+- 2026-11-25 · ai · `H-older-docs-021-048` · Dropped idea: standing computed from an attack graph of filed cases, so dying is not deletion.
+- 2026-11-22 · ai · `H-older-docs-012-008` · Ruling R-037 (22 Nov): cell activation is read from the state, replacing externally set gating.
+- 2026-11-22 · ai · `H-older-docs-012-010` · Umpire zone benchmark disowned: canon cast-footprint feedback had been replaced by a point sensor, among other gaps.
+- 2026-11-22 · ai · `H-older-docs-013-038` · AI proposal of cells born and removed rejected; canon says a cell is a fixed place, the unit of space.
+- 2026-11-21 · ai · `H-older-docs-013-023` · Canon never decided Obelisk measures time; time only orders observations.
+- 2026-11-21 · billy-typed · `H-older-docs-014-033` · Billy: sessions had completely forgotten the exterior-interior feedback loops and the boundary as that loop's surface.
+- 2026-11-21 · ai · `S-sessions-005-016` · Admits a geography-plus-cone run used frozen overlap weights with no shared interior, so it was not the Obelisk loop.
+- 2026-11-14 · ai · `J-extra-055-045` · AI advises dropping claims of quantum or universal geometry and seeking a law for which hidden distinctions matter after reduction.
+- 2026-11-13 · ai · `H-older-docs-004-052` · Repo canon records the wave picture was never carried and later work went classical.
+- 2026-11-10 · ai · `J-extra-013-022` · The close-then-open persuadability step was written by a Gemini agent and forwarded by Billy; it is not his.
+- 2026-11-09 · ai · `G-older-talk-006-019` · AI post-mortem: agents left Billy's 3D space of facts and worked a 1D ring with no facts and no axiom.
+- 2026-10-29 · billy-typed · `G-older-talk-000-039` · Billy says the work has drifted far from the core of the whole project, naming the OODA loop.
+- 2026-10-12 · ai · `J-extra-057-020` · An instance is a point-in-time observation of state; the older varying-height content cluster is superseded.
+- 2026-12 · ai · `J-extra-038-048` · Founder correction: departure and height define geometric preorders; no configuration-to-A comparison is supplied.
+- date unknown · ai · `A-obl-000-029` · The 32-word interface arrived separately from the author's grammar; ArkenOS later removes DICT.1-6 from author status.
+- date unknown · ai · `B-recovery-exports-002-022` · Withdrawn: the assistant's own requirement of grants, mandates, acceptance events and an authorizer separate from the expression.
+- date unknown · ai · `B-recovery-exports-005-017` · Calling the 32 words the entire language was imprecise.
+- date unknown · unclear · `B-recovery-exports-006-056` · Force Logic must be defined to explain .obl; the AI admits a conceptual mistake in its explanation.
+- date unknown · ai · `C-observatory-013-014` · F23 and F24 remain withdrawn; the 32-word dictionary is only a versioned implementation interface with a wider vocabulary.
+- date unknown · ai · `C-observatory-015-004` · The first orbit proposal on that axiom was corrected: the exchanges commute on four unsigned distinctions, and only the vector representation carries the sign.
+- date unknown · ai · `E-studies-016-011` · The user corrected an assistant claim that the dualities were original to 'the dualities emerge', so each step from positivity to an operation needs derivation.
+- date unknown · ai · `E-studies-029-035` · Only the first assertion was numbered by the user; 'two alternatives' is not certified as a second axiom.
+- date unknown · ai · `E-studies-036-002` · The 32 words include declarations, constructions, execution laws and external judgments; they are not all primitive operations.
+- date unknown · ai · `E-studies-044-016` · The 32 entries are an implementation vocabulary extending D7; run checks a judgment, certify has a separate Lean step.
+- date unknown · ai · `E-studies-045-005` · The single ternary exchange axiom cannot serve as a deduction of all six branches from the original words.
+- date unknown · ai · `E-studies-046-029` · The 32-word dictionary is a later candidate; calling all 32 primitive constructors would change the D7 grammar.
+- date unknown · ai · `E-studies-046-038` · Four lines named at session start were ways to split the problem, never four independent axioms.
+- date unknown · ai · `E-studies-052-034` · The user rejected the AI's proposed polarity as their axioms; the historical universal axiom stays unconfirmed.
+- date unknown · ai · `F-outside-019-045` · The user rejected the P1-P6 reconstruction as original axiom; 'positivity exists', 'two alternatives', 'the dualities emerge' are recovered wording.
+- date unknown · ai · `F-outside-031-047` · Rejects the unconditional claim that a portfolio of bindings improves Obelisk.
+- date unknown · billy-typed · `J-extra-000-025` · Billy rejects an assistant attribution: that was not our original axiom.
+- date unknown · billy-typed · `J-extra-007-028` · The researcher rejected the assistant's exchange rule s(x)=y iff x differs from y: 'that was not our original axiom'.
+- date unknown · ai · `J-extra-008-044` · Earlier theorems already covered the foundational questions, so a study switched from recursive premise stripping to global equivalence.
+- date unknown · ai · `J-extra-009-001` · User rejects reconstructed polarity as original axiom; the six premises and four locked invariants are later frameworks.
+- date unknown · ai · `J-extra-028-036` · Records new founder positions: a scaled ML testing regime replaces the canon-object primitives as the working route.
+- date unknown · ai · `J-extra-032-010` · The user rejected polarity, the six later P1-P6 stipulations and directions/changes as the original axioms.
+- date unknown · ai · `J-extra-032-011` · Nonemptiness and unique-other were assistant proposals, not user axioms.
+- date unknown · ai · `J-extra-035-054` · The earlier canon-object scheme and operator choices are not the current authoritative foundation; an experiment's fixed axiom is not a universal axiom.
+- date unknown · ai · `J-extra-039-025` · Correction: with separately sampled observations, intersecting deterministic fibres assumes a joint reading that was never made.
+- date unknown · ai · `J-extra-046-034` · After 'OBELISK ALGORITHM FORCIBLY', the assistant acknowledged earlier use had only evaluated results while a separate program made the selections.
+- date unknown · ai · `J-extra-054-045` · The later projective, positivity, scalar and tensor premises cannot be attributed to the user as the original axiom.
+- date unknown · billy-typed · `J-extra-056-031` · D1-D12 canon objects are a later-on thing, not authoritative or a priority in the obelisk era.
+- date unknown · ai · `J-extra-056-032` · The D1-D12 canon-object scheme and O1-O9 operator choices are not Obelisk's authoritative foundation.
+- date unknown · ai · `J-extra-057-027` · Unadopted 09-30 matching sequence is superseded: read x, y from the language and compare magnitude to 1-h.
+- date unknown · billy-typed · `S-sessions-007-050` · Billy says the AI has lost sight of what it is testing and of what Obelisk is.
+- date unknown · ai · `S-sessions-013-017` · Canon had assigned an interpretation of comparison with A but not defined or implemented the comparison.
+- date unknown · ai · `S-sessions-061-022` · The AI withdraws its reduction to reference, distinction and relation as stripped too far.
+
+## conflict (88)
+
+- 2026-12-22 · ai · `B-recovery-exports-010-062` · A Drive survey calls the language 31 words; recovered Fork text says 32.
+- 2026-12-22 · ai · `C-observatory-014-025` · Dec 17-20 studies need extra operational conditions to get from charge and otherness to the sign, so the single axiom is not shown to suffice.
+- 2026-12-22 · ai · `F-outside-045-001` · Its step list starts from a conjecture and ends in Lean certification, disagreeing with the six steps.
+- 2026-12-22 · ai · `J-extra-064-035` · The language blueprint marks charge and otherness as partial with no settled axiom or uniqueness proof, against 'starts from one axiom'.
+- 2026-12-21 · ai · `A-obl-002-047` · Where one expression forces strictly more questions, the direction of possible new information is already fixed; qualifies point 5 on what makes things happen.
+- 2026-12-21 · ai · `B-recovery-exports-001-024` · One extra bit does not show a need for an outside authority or random source; existing structure might already fix direction. Qualifies point 5.
+- 2026-12-21 · ai · `B-recovery-exports-008-038` · A later concept list defines autonomous choice through an accepted obligation, which sits in tension with the retraction of that requirement elsewhere in the batch.
+- 2026-12-21 · ai · `F-outside-047-001` · Its four steps differ from CANON's four: no 'what is supplied' question; adds complete index and inhabitance.
+- 2026-12-21 · ai · `F-outside-047-006` · Step numbering disagrees: the Sibson ledger puts fibre collision at Step 3, the Cone3D record at Step 2.
+- 2026-12-21 · ai · `F-outside-047-007` · Sibson puts minimum repair at Step 4; Cone3D puts it at Step 3 with inhabitance at Step 4.
+- 2026-12-21 · ai · `F-outside-047-012` · Names a second engine beside the single collision test, a bilinear-form rank measure.
+- 2026-12-21 · ai · `F-outside-048-002` · States a Five-Stage Obelisk Algorithm Loop whose stages differ from the six steps.
+- 2026-12-21 · ai · `F-outside-049-001` · Gives Split, Map, Force, Check, Repair as the Obelisk Algorithm, a list that disagrees with the six steps.
+- 2026-12-21 · ai · `F-outside-049-004` · Its 'four Canon questions' (fixing, read, separated, certificate) are not the four answers attributed to CANON.md.
+- 2026-12-20T12:31 · ai · `S-sessions-016-048` · A current-state expression picks which encounter acts, with no step number or controller: a claimed account of what makes the next thing happen.
+- 2026-12-20T12:01 · ai · `S-sessions-059-034` · The algorithm uses even-size cancellation sets and extends beyond pairwise collisions, unlike step 3's two colliding possibilities.
+- 2026-12-20T11:23 · ai · `S-sessions-049-014` · The 32-word dictionary is recorded as a Codex-generated candidate, kept separate from Billy's own formulations.
+- 2026-12-20T10:45 · ai · `S-sessions-048-056` · 'Original Obelisk' rule is a graph contact law (send needs connection, degree conditions on common neighbours), not the recovery test or binary x sign.
+- 2026-12-20T07:09 · ai · `S-sessions-014-024` · Step 3 finds two colliding possibilities; for action choice three cases can be pairwise compatible yet jointly incompatible.
+- 2026-12-20 · ai · `C-observatory-014-039` · The binary algebra is called a later commitment; taking a reconstruction as the original axiom erases the derivation problem. Cuts against point 3.
+- 2026-12-20 · ai · `E-studies-025-045` · THEORY.md's six assumptions and the polarity reconstruction are later AI formulations; the source trail supports positivity and dualities; a second axiom is not established.
+- 2026-12-20 · ai · `F-outside-009-008` · Starting statements are 'positivity exists' and 'the dualities emerge'; binary algebra is a later-stage commitment, not the original axiom. Cuts against point 3.
+- 2026-12-19T23:57 · ai · `S-sessions-006-003` · Agent assessment separates the discoveries, the discovery algorithm and the underlying theory. · differs: Same split as L-withheld-000-011.
+- 2026-12-19 · ai · `F-outside-037-007` · An AI says the algorithm discovers theorems by repeatedly constructing fibre factorization and the commutator radical index across fields. · differs: Different account: two structures, not a test loop.
+- 2026-12-19 · ai · `L-withheld-000-011` · An assessment separates three assets: discoveries, the discovery algorithm, and the theory of why it works; the private discovery procedure is kept apart. Differs from algorithm as the whole.
+- 2026-12-18T18:55 · ai · `S-sessions-027-013` · The starting axiom here is a ternary guarded exchange operation, not the binary x sign algebra of charge and otherness.
+- 2026-12-18T17:29 · ai · `S-sessions-035-075` · Historical evidence does not certify a unique independent pair of original axioms, so the single settled axiom in the account is not confirmed here.
+- 2026-12-18T15:03 · ai · `S-sessions-045-042` · An 'existing Obelisk encounter operation' is a graph rule (actor toggles recipient's links), not the recovery test.
+- 2026-12-18 · ai · `A-obl-004-043` · Dec 12 result was one type, one ternary operator and a proposed axiom; bare otherness not shown to force it. Differs from a binary x sign start.
+- 2026-12-18 · ai · `A-obl-004-060` · Latest reduced model assumes self-silence, symmetry and one witnessed distinction; not binary x sign alone.
+- 2026-12-18 · ai · `A-obl-005-026` · Twelve-layer blueprint reduced to three inputs: possibility, otherness and composition. Differs from the single axiom of charge and otherness.
+- 2026-12-18 · ai · `B-recovery-exports-010-057` · Binary vector space, symplectic pairing, identity, inverse and four-element carrier are said to be derived from recursive otherness, not independent axioms. Differs from binary x sign as the start.
+- 2026-12-18 · ai · `C-observatory-006-018` · The record does not establish that the two exchanges are independent primitive axioms; several early phrases are kept with different roles.
+- 2026-12-18 · billy-typed · `C-observatory-011-001` · Document records Billy's original axiom as "Two fields meet at a boundary. The dualities emerge." Account says charge and otherness.
+- 2026-12-18 · ai · `J-extra-006-044` · Stated non-goal: a single axiom from which the whole historical corpus is derivable is not claimed. · differs: Differs from one-axiom start.
+- 2026-12-18 · ai · `S-sessions-000-020` · Dec 12 work proposed one type and one ternary exchange operator with one axiom; bare otherness not shown to force it.
+- 2026-12-17T11:19 · ai · `S-sessions-041-030` · The finite binary charge model, original exchange axiom and broader relational constructions are not yet one system, unlike a single axiom underlying the algorithm.
+- 2026-12-17T09:50 · billy-pasted · `S-sessions-014-016` · Task names the Obelisk algorithm as the Lean theorem recovery_iff_constant_on_fibres, to run on harvested minimum-repair conditions. The algorithm is a theorem, not a loop of steps.
+- 2026-12-17T07:24 · ai · `S-sessions-045-030` · 'Native Obelisk dynamics' is an update rule P'=P+i, H'=H+B(P,i)i with X/Z questions, a dynamics rather than a test on finite tables.
+- 2026-12-16 · ai · `C-observatory-008-001` · A 16 Dec general-theory document defines Obelisk as a metric-free theory of the boundary between two fields, built from four distinctions and two dualities, not from one axiom of charge and otherness.
+- 2026-12-16 · ai · `C-observatory-009-001` · The v7 README defines Obelisk as a metric-free model of the boundary between two fields, a SymTFT sandwich boundary aimed at a fusion 2-category; a different account from a loop of one test.
+- 2026-12-16 · ai · `J-extra-060-002` · Week-level status: gravity, Einstein equations, Planck scale, Born rule and dynamics were not derived, and no single axiom was established. Account says it starts from one axiom.
+- 2026-12-16 · ai · `J-extra-060-011` · A ternary exchange axiom was written in Lean, conditional on a distinct starting triple, minimality not shown; the remembered "two axioms" were not found. Differs from a single binary x sign axiom.
+- 2026-12-13 · billy-typed · `L-withheld-002-030` · Billy says the algorithm is the single procedure that reads both outcomes (P=NP and P not equal NP) and orders it compiled in a sandbox. Account has no P versus NP switch.
+- 2026-12-12T02:15 · billy-typed · `S-sessions-035-006` · Billy says everything was proved from two axioms, not the account's one axiom.
+- 2026-12-12T01:59 · ai · `S-sessions-035-005` · Another list gives six stated choices (line, dualities, positivity, comparison, complex scalars, composition), unlike a single charge-and-otherness axiom; irreducibility unestablished.
+- 2026-12-12 · ai · `L-withheld-004-027` · A ternary exchange axiom as the start, not the binary x sign algebra.
+- 2026-12-12 · ai · `E-studies-000-034` · Primitive language has ports and one exchange law and excludes sign, unlike the binary x sign start.
+- 2026-12-11 · ai · `E-studies-017-005` · Billy (11 Dec) rejected otherness being identified as the original axiom, whereas the account starts from charge and otherness.
+- 2026-12-10 · billy-typed · `J-extra-001-054` · Angularity as the sole kept axiom does not match charge and otherness as the single start.
+- 2026-12-03 · ai · `H-older-docs-014-002` · Starts from an external reference A with heights and arm lengths, not from charge and otherness with no distance or number.
+- 2026-12-03 · billy-typed · `S-sessions-060-005` · Ties Obelisk to cone, two fields, setpoint angles and fixed A, unlike a bare charge-and-otherness start.
+- 2026-11-27 · billy-typed · `H-older-docs-020-019` · Says there is no conflict and no resolution, only simulations; the account is built on finding colliding possibilities and separating them.
+- 2026-11-25 · ai · `H-older-docs-015-001` · Describes a never-ending contest of expressions accruing tags, not one admissibility-and-collision test with four answers.
+- 2026-11-21 · billy-typed · `H-older-docs-013-014` · Billy calls the learning part a feedback loop in which cells continuously update the interior, a different loop from the six-step test.
+- 2026-11-16 · ai · `S-sessions-008-035` · Ends in one of three outcomes (compact model, affordable separating experiment, unresolved within budget), not CANON.md's four questions.
+- 2026-11-16 · billy-typed · `H-older-docs-018-012` · Billy wants geometry, not new laws, to do the work; the account gives a finite-table test and names no geometry.
+- 2026-11-13 · ai · `H-older-docs-005-003` · The only approved calculation is the State Law, empty in use because L3 has no measurement. The account instead gives a collision test as the algorithm.
+- 2026-09-23 · unclear · `G-older-talk-000-036` · Account says the algorithm cannot say what makes the next thing happen; this September loop names it: activation drives work, perceived progress feeds back to activation.
+- 2026-09-23 · ai · `G-older-talk-014-055` · Account says the algorithm cannot choose the question; this proposes a procedure for deriving the local axiom itself.
+- 2026-09-22 · billy-typed · `G-older-talk-014-039` · Gives a different loop as the method: repeated relative comparison of arguments until positions stop moving, not finding and separating a collision.
+- date unknown · ai · `B-recovery-exports-012-020` · Charge and otherness, the dualities and binary x sign have no established complete equivalence, against treating them as one axiom.
+- date unknown · ai · `B-recovery-exports-012-025` · The author-owned .obl grammar, a separate blueprint and a 32-word Rust candidate are distinct; treating them as one spec would import decisions.
+- date unknown · ai · `C-observatory-010-024` · CANON is described as listing a native engine and 84 local tools as starting points, not only the four questions or one Core program.
+- date unknown · ai · `C-observatory-015-001` · Gives a different named starting law (the one-other law in Other.lean) from the single axiom 'binary x sign'.
+- date unknown · ai · `C-observatory-015-024` · Treats the signed action as an added realisation (order difference of two charge actions), rather than the sign being part of the starting axiom.
+- date unknown · ai · `D-core-000-001` · Calls Obelisk a model of a boundary between two fields, not an algorithm or procedure.
+- date unknown · ai · `E-studies-002-044` · 'Obelisk algorithm' here means a crossing-cost model of circuits, not the six-step test.
+- date unknown · unclear · `E-studies-007-018` · Says the wordings, including 'y = binary x sign', are not proved equivalent and are different assumptions, so there is not clearly one axiom.
+- date unknown · ai · `E-studies-019-012` · The minimal basis is stated as three clauses, one if otherness means inequality, four with an unknown reader; not the single charge-and-otherness axiom as stated.
+- date unknown · ai · `E-studies-029-036` · Records do not identify one historical axiom set sufficient for every proof, against the account's single stated starting axiom.
+- date unknown · ai · `E-studies-031-041` · A v6 foundation uses four stated choices (line, dualities, positivity, comparison with invariant state) with no irreducibility proof, not the one charge-otherness algebra.
+- date unknown · ai · `E-studies-049-063` · User correction: an expression is an AI session with a permanently private context; 31 words without 'model', while the installed fundamental still has 32 including model.
+- date unknown · ai · `E-studies-052-002` · An AI said the Obelisk algorithm was not a procedure it had access to, and used v7 arena discipline (pre-registered kill rules, exact checks) instead.
+- date unknown · ai · `J-extra-009-002` · Conflicts with 'starts from one axiom': the user recalls two axioms and the original is unsettled.
+- date unknown · ai · `J-extra-032-022` · An 'ought' tree has 64 words under a 1-2-4-8 hierarchy, unlike the account's 32 or 31 words.
+- date unknown · ai · `J-extra-034-001` · A register row calls s(x)=y iff x differs from y 'Obelisk's single exchange axiom', not charge and otherness; another claim says Billy rejected this wording.
+- date unknown · ai · `J-extra-034-011` · A December assistant answer takes the 45 degree circular cone as the axiom, contrary to starting with no distance or number.
+- date unknown · ai · `J-extra-042-020` · In the exchange studies 'the axiom' is a single port sentence with totalisation, stronger than bare inequality or a charge table.
+- date unknown · ai · `J-extra-043-040` · One evidence table defines CANON as the five files of canon/ on main, the only approved commitments; this is not the account's CANON.md of four questions.
+- date unknown · ai · `J-extra-048-071` · Frames the testable claim as an algorithm that discovers a representation and lowers risk-cost against competitors, which goes beyond a finite collision test.
+- date unknown · ai · `J-extra-051-004` · The axiom here is a meaning-bearing ought inferred for a corpus, not charge and otherness.
+- date unknown · ai · `J-extra-057-001` · Obelisk is defined as a geometry with a cone and operative axiom A, not as the algorithm that starts from binary x sign with no distance or number.
+- date unknown · billy-typed · `J-extra-057-054` · Proposes that internal perpetual motion makes cycles endogenous, an answer to what makes the next thing happen, which the account says it cannot say.
+- date unknown · ai · `J-extra-063-031` · In the 32-word list, change means AND, a paid nonlinear step (other is XOR); change is not a sign or time change.
+- date unknown · billy-typed · `S-sessions-009-045` · Proposes the question drives what happens next; the account says it cannot choose the question or say what makes the next thing happen.
+- date unknown · billy-typed · `S-sessions-009-051` · Says the point of the algorithm is a quantum encoded representation; the account has only finite-table tests and no quantum encoding.
+- date unknown · billy-typed · `S-sessions-013-044` · Start condition is one bit of negation with respect to a given A, not the charge-and-otherness algebra or specifying admissibility.
+
+## origin (137)
+
+- 2026-12-22 · ai · `J-extra-064-010` · A third edition reduces from eight constituents and a positive-third law.
+- 2026-12-22 · ai · `J-extra-064-039` · The Sept 18 Hermes transcript introduces the obelisk and cone as a picture of a house axiom.
+- 2026-12-20T02:30 · billy-typed · `S-sessions-048-008` · Billy attaches a notebook page and asks how the work tracks against his 'shroom doodles'.
+- 2026-12-20 · ai · `A-obl-002-024` · November exchange: the author agreed one meeting of two expressions is a Markov step; output depends on their juxtaposition; executor left open.
+- 2026-12-20 · ai · `C-observatory-015-012` · Conditional route from a two-answer question to exchanges, signed composition and the cone of pooled comparisons.
+- 2026-12-20 · ai · `E-studies-024-029` · November v4 design: a meeting of two expressions is a Markov step; juxtaposition determines what each expresses; executor open.
+- 2026-12-20 · ai · `E-studies-025-048` · A valued A distinct from the key; an observable binary question seeds a partition; the signal is the distinctions met on a walk.
+- 2026-12-20 · ai · `F-outside-010-027` · Investigation asked which mathematics follows from otherness as auxiliary assumptions are removed.
+- 2026-12-20 · ai · `J-extra-033-002` · The author defined the small language in ArkenOS; Antigravity and Codex developed the 32-word candidate later.
+- 2026-12-19 · ai · `J-extra-032-038` · A Sept 21 source retired the falsifiable-axiom requirement: the apex is operational or inoperative.
+- 2026-12-18T20:43 · ai · `S-sessions-021-044` · Successive starting formulations: positivity exists, two alternatives, fields, charge and otherness, dualities emerge, y = binary x sign.
+- 2026-12-18 · ai · `A-obl-004-038` · The Dec 9 number-free core started from a four-state two-bit cell with add, mul and mirror.
+- 2026-12-18 · ai · `A-obl-004-063` · Reading positions as ports and the exterior cell as a wire is a proposed next step on existing coordinates.
+- 2026-12-18 · ai · `C-observatory-005-004` · Earlier wording was "its just polarity", before radiality; the two pairs are a later description.
+- 2026-12-16 · ai · `J-extra-060-001` · A 16 Dec review says Billy spent Dec 9-16 trying to derive Obelisk from one small starting point (otherness, charge, binary x sign) and get cone, quantum structure, gravity and P vs NP.
+- 2026-12-12T00:32 · billy-typed · `S-sessions-057-012` · The reasoning started from stipulating simple perfect combinations, with complexity emerging from essentially no lines.
+- 2026-12-10 · billy-typed · `J-extra-001-002` · Billy: each irreducible unit is an LLM session called an agent; a merge is a context compaction.
+- 2026-12-10 · billy-typed · `J-extra-001-006` · Billy: agents may wire across the boundary and babble the environment for feedback, each keeping sovereignty.
+- 2026-12-10 · billy-typed · `J-extra-001-007` · Billy: more than one agent may wire into the same boundary port or knot.
+- 2026-12-04 · billy-typed · `S-sessions-053-037` · Billy asks about Obelisk as its own language for efficient information processing.
+- 2026-11-27 · ai · `H-older-docs-015-015` · Parked idea: both expressions predict a third thing unknown to either, making each simulation gradable.
+- 2026-11-27 · billy-typed · `H-older-docs-019-023` · Battlefront idea: hold the two tag sets up and make each a battlefront.
+- 2026-11-27 · billy-typed · `H-older-docs-019-031` · Grading idea: both expressions predict something neither knows, each on its own terms.
+- 2026-11-25 · ai · `H-older-docs-015-001` · v4 redesign: expressions conflict and die or evolve by accruing tags; nothing is ever finally safe.
+- 2026-11-25 · billy-typed · `H-older-docs-016-011` · Founding problem of the redesign: results get pushed somewhere and the next agent does not know they exist.
+- 2026-11-25 · billy-typed · `H-older-docs-016-063` · Billy wants a really simple one-rule system, easy to implement; spitballing.
+- 2026-11-25 · billy-typed · `H-older-docs-021-016` · Expressions start from a human writing a prompt for a model call; everything grows from there.
+- 2026-11-25 · billy-typed · `H-older-docs-021-044` · Billy: redesign began because good math gets pushed somewhere and the next agent does not know it exists.
+- 2026-11-25 · billy-typed · `H-older-docs-018-031` · Billy wants a defined process for a thing being sorted and dispositioned, since the next agent never learns it exists.
+- 2026-11-23 · billy-typed · `H-older-docs-018-026` · Billy: L2 meant as activation relative to capacity, L3 as instantaneous shape, a headline optimizer; rough language, not for record.
+- 2026-11-22 · billy-typed · `H-older-docs-014-060` · Billy asks whether enforcing the physics is the best way to harness agents so natural boundaries can form.
+- 2026-11-21 · ai · `F-outside-040-002` · Two-way mechanism: an exterior cell affects a shared interior through its setpoint area; what returns changes the cell.
+- 2026-11-21 · billy-typed · `F-outside-040-007` · Will: the per-domain design is supposed to be done via machine learning.
+- 2026-11-21 · billy-typed · `H-older-docs-013-014` · Billy: the feedback loop is the machine learning part; cells within setpoints continuously update the interior.
+- 2026-11-21 · billy-typed · `H-older-docs-013-015` · Each cell casts a unique area on the cone boundary and should keep a feedback loop with it.
+- 2026-11-21 · billy-typed · `H-older-docs-014-038` · Billy frames it with Friston free energy, oil in water and quantum babbling to learn natural boundaries.
+- 2026-11-21 · billy-typed · `H-older-docs-021-014` · Early form: several agents in one factspace whose probes change what others get back, geometry fixed, to see which strategies evolve.
+- 2026-11-21 · ai · `S-sessions-005-013` · Cone form: one shared field inside, fixed cells outside, each reaching the surface in two places by equal arms; a fixed reference orients it.
+- 2026-11-21 · billy-typed · `S-sessions-005-037` · Billy: each cell casts a unique area of emittance onto the cone boundary and keeps a continuous feedback loop with that interior area.
+- 2026-11-19 · billy-typed · `H-older-docs-019-010` · Billy wants an environment outside timespace where simulations themselves test the rules, the geometry invariant.
+- 2026-11-17 · ai · `F-outside-040-034` · Proposed start: a recognizable rejection test with rejected and not-yet-rejected classes, without forcing equal probabilities.
+- 2026-11-17 · ai · `F-outside-040-035` · Stop rule idea: a question is settled once its answer is constant on all surviving interpretations, even if many remain.
+- 2026-11-17 · billy-typed · `H-older-docs-018-016` · Matter is not Newtonian; the geometry should do the information processing to plot a domain's boundary zones.
+- 2026-11-17 · billy-typed · `J-extra-053-014` · Billy's compass of intuition: what it is about is the absolute value of signal.
+- 2026-11-17 · ai · `J-extra-055-005` · Founder asks whether the algorithm is better seen as an anti-signal walk, orientation by exclusion, not greedy feature selection.
+- 2026-11-17 · billy-typed · `S-sessions-008-054` · Billy's placement rule: contract toward apex by golden ratio while turning by golden angle, per agent index.
+- 2026-11-17 · billy-typed · `S-sessions-009-001` · Billy proposes a quantum reasoning agent on one branch and a quantum evaluator on the other.
+- 2026-11-17 · billy-typed · `S-sessions-009-017` · Billy proposes stateless agents manipulated from outside with no tool calls.
+- 2026-11-17 · billy-typed · `S-sessions-053-048` · Billy asks whether the design question itself is what determines the chain reaction.
+- 2026-11-15 · ai · `F-outside-044-015` · Response-sufficiency theorem: a reduced description preserves all declared responses exactly when it merges only response-equivalent states.
+- 2026-11-14 · billy-typed · `H-older-docs-007-008` · Billy asks in plain English whether picking among candidate rules would be arbitrary.
+- 2026-11-12 · billy-typed · `H-older-docs-005-035` · Billy directs grounding in quantum field theory and finding the a priori alpha; later work did not carry it.
+- 2026-11-10 · ai · `H-older-docs-004-012` · 9 November law: 24 fixed cells on a ring, probabilistic firing, gated exchange, moment clock; only its noise-free step in Lean.
+- 2026-11-08 · ai · `G-older-talk-005-010` · Version 8 geometry: presupposition axis with axiom at apex, horizontal compass of an exchange loop.
+- 2026-10-19 · billy-typed · `H-older-docs-011-030` · Quiet is maintained by loops: a steady system is loops all the way down.
+- 2026-10-13 · ai · `G-older-talk-014-017` · Early form of the distinction idea: two states with equal readings had different futures, so the summary lost a distinction that matters.
+- 2026-10-03 · unclear · `B-recovery-exports-012-047` · The system needs organs, the algorithms, made competent by testing; the geometry needs to close itself off.
+- 2026-10-03 · unclear · `B-recovery-exports-012-048` · Obelisk and Canonicle need a dynamic ontology that is n of 1 per publication.
+- 2026-09-23 · ai · `F-outside-038-025` · Expression selection: keep candidates not beaten on author effort, salience and reader clarity; ordinal comparisons, no weights.
+- 2026-09-23 · billy-typed · `J-extra-061-034` · Extraction handles each essay in isolation, starting from its conclusion as a quasi-local axiom.
+- 2026-09-23 · billy-typed · `J-extra-061-042` · Local-axiom method: survey starting from stated preference, map revealed preference relative to it.
+- 2026-09-22 · billy-typed · `G-older-talk-014-030` · Billy requires the mapping process to be computational and not vulnerable to hallucination.
+- 2026-09-22 · ai · `G-older-talk-014-031` · Assistant proposes: a model may propose a formalization, a separate deterministic checker verifies; unresolved stays unresolved.
+- 2026-09-22 · billy-typed · `G-older-talk-014-040` · What the surface optimizes: author effort, salience of argument, clarity for the reader.
+- 2026-09-21 · billy-typed · `B-recovery-exports-012-011` · The cone surface is what can be quasi-formally derived from the axiom.
+- 2026-09-20 · unclear · `H-older-docs-000-002` · Founding idea: a school of thought, the ideal it pursues and progress made are different; the obelisk organizes that relation.
+- 2026-09-20 · ai · `H-older-docs-000-006` · Discrete beliefs rotate about the axiomatic surface and may or may not interact with the worked surface.
+- 2026-09-20 · ai · `H-older-docs-001-002` · Early form of causal logic: orbit, contact and causal effect are three separate data fields.
+- 2026-09-18 · billy-typed · `B-recovery-exports-012-007` · Early loop: an orbit of reification around the obelisk surface; near 1 it grinds edges like a lathe, near 0 edges sharpen.
+- 2026-09-18 · billy-pasted · `C-observatory-013-040` · Layer two is the state: how the living corpus stands toward the axiom, a value from 0 to 1.
+- 2026-09-18 · billy-typed · `H-older-docs-005-015` · Origin of the cone: a local truth worth one, at least three faces, tending to a cone.
+- 2026-09-18 · billy-typed · `H-older-docs-011-002` · Language only communicates meaning; the obelisk itself is the meaning and is an object.
+- 2026-09-08 · billy-typed · `B-recovery-exports-012-001` · Original aim: canon objects that are a publication's whole reasoning substrate, each reducible to arguments and passages.
+- date unknown · ai · `B-recovery-exports-012-017` · Handwritten page: cone apex marked Axiom, surface edge of interpretation, inside semantically dense; a circle with Is/Isn't and Ought/Ought Not axes.
+- date unknown · ai · `C-observatory-004-032` · A one-operator axiom: del x = y iff x differs from y, forcing two elements and an involution on a nonempty type.
+- date unknown · ai · `C-observatory-004-033` · Another candidate axiom is given as a single ternary exchange operator S.
+- date unknown · ai · `D-core-014-025` · An earlier v1 candidate law updates persuadability, activation, refractory count and fatigue along trajectories on a ring.
+- date unknown · ai · `D-core-015-025` · Archived v1 content rule: a cell outside the half-space allowed by the resultant slides toward it at a rate; one inside does not move.
+- date unknown · ai · `D-core-019-022` · Archived v1 one-place system: each step moves a send value toward an answer of gain and stored value at a fixed rate.
+- date unknown · ai · `D-core-022-004` · A finite walk step: contact first, each site reflects its amplitude vector, opposite directions swap along each bond, one tick per bond.
+- date unknown · ai · `E-studies-000-056` · An original three-phase folding algorithm is named as a different exact solver, polynomial in input size times exponential in supplied cut rank.
+- date unknown · billy-typed · `E-studies-053-030` · September statement: the obelisk is layer one, the house's most irreducible axiom; language, passages and claims only point. Pre-Thanksgiving.
+- date unknown · ai · `F-outside-014-039` · Early form: Obelisk begins with a local axiom, not a shape or score; the axiom has immutable identity within an invocation.
+- date unknown · ai · `F-outside-014-040` · Early model: L1 is whether some conscious receptor observes the fixed local axiom as a tenet.
+- date unknown · ai · `F-outside-014-045` · Early cone: axiom at the apex; cone surface is the ideal representation, the scaffold the observed imperfect one.
+- date unknown · ai · `F-outside-015-005` · Contradicting observed work does not revise or falsify the fixed axiom A.
+- date unknown · ai · `F-outside-016-003` · Founder ruling: each cell casts a unique area onto the cone boundary and keeps a feedback loop with that interior area.
+- date unknown · ai · `F-outside-016-005` · Earlier canon computes D = L2 x (1 - L3) once axiom, capacity and Hamiltonian are declared.
+- date unknown · ai · `F-outside-032-040` · Earlier running quantity: declare axiom and capacity, evolve under H, compute D = L2 x (1 - L3); candidate status.
+- date unknown · ai · `F-outside-032-048` · Earlier data step: a cell predicts through its footprint and writes its prediction error back through the same footprint.
+- date unknown · ai · `F-outside-035-046` · Early form: L1 is whether one fixed local axiom is operative, observed by a conscious receptor as a tenet.
+- date unknown · ai · `F-outside-038-028` · Reporting rule: a result is absent, inoperative, unsigned or measured; a number only when measured.
+- date unknown · ai · `F-outside-038-047` · Early rule: the space holds everything the axiom does not reject, not only what it entails.
+- date unknown · ai · `F-outside-039-009` · Operative local axiom is a maximally ought preference, persistent, endogenous and not logically falsifiable.
+- date unknown · ai · `F-outside-039-013` · Cone comparison: at constant height, direction is content and radial separation from the ideal is departure.
+- date unknown · billy-typed · `F-outside-041-032` · Quantum babbling: multiple agents in the same factspace so their probes change what others get back.
+- date unknown · billy-typed · `G-older-talk-015-020` · v4 premises: expressions exist, may compete and compose, generative growth; many energy inputs, time not the main driver.
+- date unknown · ai · `G-older-talk-015-022` · Rivalry and factored composition graded on the same 2-cell.
+- date unknown · ai · `G-older-talk-015-024` · An obstructed expression sees only its local boundary residual and may rewrite hidden state while keeping identity.
+- date unknown · ai · `G-older-talk-015-029` · Proposed closed-loop verdicts: homeostatic, conservative or persistent obstruction.
+- date unknown · ai · `G-older-talk-015-034` · Proposed: no global clock; nothing wakes unless there is local mismatch.
+- date unknown · ai · `G-older-talk-015-035` · Reading of the One Rule: a change joins the shared complex only if spent mismatch and flux lock in a step of constraint.
+- date unknown · ai · `H-older-docs-011-046` · v3 canon: each space has one fixed, externally given axiom; changing it defines a different space.
+- date unknown · billy-typed · `H-older-docs-016-010` · The expression, not the idea, is the unit of activation, same in Obelisk proper.
+- date unknown · billy-typed · `H-older-docs-016-017` · Two expressions each predict something unknown to both, on their own terms, making the simulation gradable.
+- date unknown · billy-typed · `H-older-docs-016-018` · Meeting expressions always stay two, though each may mutate and evolve.
+- date unknown · billy-typed · `H-older-docs-016-019` · If the unit is the expression, state is confined to what that expression expresses.
+- date unknown · billy-typed · `H-older-docs-016-022` · A goal directs the whole system and is the standard of grading.
+- date unknown · billy-typed · `H-older-docs-016-062` · Works are expressions of expressions.
+- date unknown · billy-typed · `H-older-docs-016-066` · One agent per expression, possibly self-dual: the expression's agent is its dyadic human-LLM evolution.
+- date unknown · billy-typed · `H-older-docs-017-043` · Hedged: the human operator is the arbiter of determinism; a goal directs the whole as the grading standard.
+- date unknown · ai · `J-extra-031-001` · A symbiotic design: the same footprints predict observations and return their errors to a shared interior.
+- date unknown · ai · `J-extra-031-002` · A second, slower loop selects among explicit interpretations by how well they predict later observations.
+- date unknown · ai · `J-extra-031-003` · An interface report combines the original cone, fixed exterior cells, reciprocal feedback and exact pairing with graded probability densities.
+- date unknown · ai · `J-extra-032-009` · User halted paper drafting, asked for irreducible combinatorial form, supplying 'positivity exists', 'two alternatives', 'there exist fields', 'the dualities emerge'.
+- date unknown · ai · `J-extra-032-036` · The initial brief fixes a 45 degree cone for an independently supplied axiom A, with interior and two-setpoint exterior.
+- date unknown · billy-typed · `J-extra-051-006` · Quoted as Will: reify the axiomatic ideal surface with the most optimal semantic formulations possible, a 'logical gold set'.
+- date unknown · billy-typed · `J-extra-051-007` · Quoted as Will: score each extracted premise for how individually substantiating it is of the conclusion, not all or nothing.
+- date unknown · billy-typed · `J-extra-052-005` · Billy: each cell casts a unique area of emittance onto the cone boundary and should continuously feed back with that area.
+- date unknown · ai · `J-extra-055-042` · October formal core: one local axiom A per invocation, operative observation separate from expression, instances as snapshots, a right circular cone.
+- date unknown · billy-typed · `J-extra-057-054` · The closed system is in perpetual motion, so cycles are endogenous.
+- date unknown · ai · `J-extra-058-044` · Correction recorded: an exterior expression can have a developmental life between visits from its author.
+- date unknown · billy-pasted · `S-sessions-008-024` · Quoted as the user's words: asymmetries are signals, symmetry is substrate; walk 50/50s until something smells fishy, then zoom in.
+- date unknown · billy-typed · `S-sessions-009-022` · Build hundreds of ontologies with trillions of nodes; the mapping cost pays for itself.
+- date unknown · billy-typed · `S-sessions-009-023` · Determinism comes from open-weight models pointed at the same ontology weights.
+- date unknown · billy-typed · `S-sessions-009-035` · Iterating over a big enough ontology graph would make top-down reasoning fairly deterministic.
+- date unknown · billy-typed · `S-sessions-009-045` · Suggests the design question itself should determine the chain reaction.
+- date unknown · billy-typed · `S-sessions-009-048` · An auto ontology with Obelisk as the substrate traversing each quantum field.
+- date unknown · billy-typed · `S-sessions-014-006` · Hop from one Shannon entropy molecule to the next at little cost, then read the shape of the path.
+- date unknown · billy-typed · `S-sessions-056-043` · Hands-off evolutionary game theory: expressions and their states contend autonomously, one agent per expression (LLM, human, both or deterministic).
+- date unknown · billy-typed · `S-sessions-056-044` · Expressions are germed, developed, exposed to probes and forced to contend: quantum babbling.
+- date unknown · billy-typed · `S-sessions-056-045` · Put multiple agents in the same factspace so their probes change what others get back.
+- date unknown · billy-typed · `S-sessions-056-046` · Many sessions and lines of inquiry launch; expressions must survive one another, a game-theoretic process.
+- date unknown · ai · `S-sessions-056-048` · v4 meeting rule: shared tag makes expressions eligible, current states determine the encounter, both stay two; adaptation rule open.
+- date unknown · billy-typed · `S-sessions-056-049` · Encounters are how tags are earned, kept and adjudicated.
+- date unknown · billy-typed · `S-sessions-064-001` · Billy asks how entropy, bit recovery, P vs NP, the language, force logic and emergence fit the doodle page.
+- date unknown · ai · `S-sessions-064-012` · Original aim: how something imaginary, axiomatic and semantically irreducible can organize real material activity.

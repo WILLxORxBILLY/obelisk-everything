@@ -1,0 +1,27 @@
+# 20. What can be told without the inside showing. Register: F15, F16.
+# This follows two theorems that were here before: Release.lean (Dec 20) and the rule that only a forced answer is told.
+# Release: a message is right for a listener when, next to what it already has, the message gives the answer, and the
+# answer gives the message. The second half is what keeps the inside from showing.
+model Tell { case 8 }
+# A state: the answer m at the meeting, and c, d inside. The listener already has v, which here is nothing
+read m = [0, 0, 0, 0, 1, 1, 1, 1]
+read c = [0, 0, 1, 1, 0, 0, 1, 1]
+read d = [0, 1, 0, 1, 0, 1, 0, 1]
+read v = [0, 0, 0, 0, 0, 0, 0, 0]
+
+# Tell m: right. It gives the answer, and nothing about the inside
+prove covers([v, m], m)
+prove force(m, 0, c, "free")
+prove force(m, 1, c, "free")
+# Tell m together with c: the answer is there, and the answer does not give the message back. The inside shows
+read too_much = [0, 0, 1, 1, 2, 2, 3, 3]
+prove covers([v, too_much], m)
+refute covers([v, m], too_much)
+prove covers(too_much, c)
+# Tell other(m,c): by itself it shows neither m nor c. It is not the answer
+read mixed = other(m, c)
+refute covers([v, mixed], m)
+prove force(mixed, 1, c, "free")
+# But to one who already has c it is exactly the answer. So what a message shows depends on who hears it
+prove covers([c, mixed], m)
+prove covers([c, m], mixed)

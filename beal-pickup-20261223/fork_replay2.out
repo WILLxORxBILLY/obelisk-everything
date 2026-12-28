@@ -1,0 +1,39 @@
+== Network theorem (S13 G01204): one binary question, fixed contact graph, each node forced 0, forced 1 or free;
+   a forced node gives its answer to an adjacent free node; unique terminal profile iff no connected region of
+   initially free nodes touches both a forced 0 and a forced 1.
+ n=1: configurations 3 (record 3), unique terminal 3 (record 3)
+ n=2: configurations 18 (record 18), unique terminal 18 (record 18)
+ n=3: configurations 216 (record 216), unique terminal 204 (record 204)
+ n=4: configurations 5184 (record 5184), unique terminal 4224 (record 4224)
+ n=5: configurations 248832 (record 248832), unique terminal 158832 (record 158832)
+ total 254253 (record 254,253), unique 163281 (record 163,281); boundary condition agrees with exhaustive exploration: True
+
+== Fusion theorem (S13, written): f(a,h), g(b,h), h essential to both; a nonconstant distinction phi(f, g) that does
+   not change with h is f + g + c.  Exhaustive: one private bit each, shared h of 1 or 2 bits, every f, g, phi.
+ 192 (f, g, phi) with a nonconstant h-free result: every phi is XOR or its complement: True
+ example f = 1+a+bc, g = bc+d: f+g+1 = a+d everywhere: True; with OR the fused value is constant in a, d? True
+
+== One crossing (6:48, EXC): r^2 - d^2 = (3/64) r^4, so 64 d^2 >= 61 r^2; max conditional entropy
+ H(Y|R) <= g(sqrt(1-U)) = H2((1 - sqrt(61)/8)/2) = 0.0928819774 (record 0.0928819774)
+
+== Symmetric frame (6:00): d^2 - X^2 - Z^2 = 3(ab+bc+ca), X = (2a-b-c)/2, Z = sqrt3 (c-b)/2, d = a+b+c
+ 729 integer triples, exact: True
+
+== Rational unit vectors (5:27): a reduced rational unit vector has an odd denominator and exactly one odd numerator,
+   so a zero sum of such vectors needs an even number of them
+ 508 reduced rational points with denominator below 400: True
+
+== Antipodal pair (BND G00603): H(Y|X) = H2(h/2) at h = 0, .25, .5, .75, 1 (record 0, .5436, .8113, .9544, 1)
+   [0.0, 0.5436, 0.8113, 0.9544, 1.0]
+
+== Worked example (EXC): A, B fair, Y = A + B
+ retain A: d = 0, U = 1, V = 0, H(Y|R) = 1.0
+ retain A + B: d = 0, U = 0, V = 1, H(Y|R) = 0.0
+
+== Descent census (0130, 1:37): all 65,536 functions on GF(2)^4; record: no qualifying turn 28,520, unique 23,520, multiple 13,496
+ answer-preserving nontrivial turn (f o T_a = f, T_a not the identity on V/K_f): none 28520, unique 23520, multiple 13496
+ answer-preserving turn T_a, a not 0 and a not in K_f: none 28520, unique 23520, multiple 13496
+ answer-preserving turn T_a, a not 0: none 27648, unique 23040, multiple 14848
+
+== Crossing for a positive pair (S13 G01206): c = a + x, T_a(x) = T_x(a) = c, T_a T_x != T_x T_a, T_a T_x = T_c T_a = T_x T_c
+ every positive pair in dimensions 2, 4, 6 (2142 pairs): True

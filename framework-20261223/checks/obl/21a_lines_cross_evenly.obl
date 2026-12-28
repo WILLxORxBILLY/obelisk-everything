@@ -1,0 +1,37 @@
+# The loop rule. Four vertices, every two joined by an edge; a line is on an edge or not. 64 cases.
+# The record: at each vertex, is the number of line ends odd? Claim: the record says whether an odd number of lines crosses any cut.
+# So when every vertex is even, every cut is crossed an even number of times.
+model LinesCrossEvenly { case 64 }
+read e12 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read e13 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read e14 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read e23 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read e24 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read e34 = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read one = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read odd1 = other(other(e12, e13), e14)
+read odd2 = other(other(e12, e23), e24)
+read odd3 = other(other(e13, e23), e34)
+read odd4 = other(other(e14, e24), e34)
+read loops = change(change(change(other(one, odd1), other(one, odd2)), other(one, odd3)), other(one, odd4))
+read cross1 = other(other(e12, e13), e14)
+prove covers([odd1, odd2, odd3, odd4], cross1)
+prove force(loops, 1, cross1, 0)
+read cross2 = other(other(e12, e23), e24)
+prove covers([odd1, odd2, odd3, odd4], cross2)
+prove force(loops, 1, cross2, 0)
+read cross3 = other(other(e13, e23), e34)
+prove covers([odd1, odd2, odd3, odd4], cross3)
+prove force(loops, 1, cross3, 0)
+read cross4 = other(other(e14, e24), e34)
+prove covers([odd1, odd2, odd3, odd4], cross4)
+prove force(loops, 1, cross4, 0)
+read cross12 = other(other(other(e13, e14), e23), e24)
+prove covers([odd1, odd2, odd3, odd4], cross12)
+prove force(loops, 1, cross12, 0)
+read cross13 = other(other(other(e12, e14), e23), e34)
+prove covers([odd1, odd2, odd3, odd4], cross13)
+prove force(loops, 1, cross13, 0)
+read cross14 = other(other(other(e12, e13), e24), e34)
+prove covers([odd1, odd2, odd3, odd4], cross14)
+prove force(loops, 1, cross14, 0)

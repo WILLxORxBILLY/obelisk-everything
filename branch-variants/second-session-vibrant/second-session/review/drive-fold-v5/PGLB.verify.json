@@ -1,0 +1,257 @@
+{
+ "package": "PGLB",
+ "entries_checked": 50,
+ "faults": [
+  {
+   "entry_kind": "replacement",
+   "index": 8,
+   "severity": "high",
+   "verdict": "fix",
+   "new_text": "The note: \"They do not prove a unique transition or spontaneous physical dynamics.\" [T-bank-07]. Another study takes that ring construction with rings of 3 and of n senders, n at least 5, and adds one participant H. Before H sends, both old sends stay allowed at each of the 6n states, and H is offered at exactly one; nothing selects it [ST-B039-037, DN-PGLB-51, ST-B039-035]. What can be told apart grows with what may be read, over all attachments of H: 3n classes from the old offers, 6n when H's eligibility is read, 6n(n − 1) when H fires and the next menu is read [DN-PGLB-13, ST-B039-036]. Written proofs; the eight circuit programs compute the guards for n = 5 and judge nothing [DN-PGLB-14, PG-011-017].",
+   "reason": "A condition dropped. The new sentence says that the two old sends stay allowed at every state. The report says so only of the 6n configurations before H sends (3-studies/memory-and-records/seam-29078/Read.md, line 13: 6n pre-send configurations; line 17: the old sends remain available throughout; line 23: the connected pre-send region). After H sends it is false: Read.md, line 45, says that only U2 can then send, once, and that at most one V send is left. The sentence stands right after the thread's sentence on the first study, where both sends are allowed at every state, so a reader takes it for the whole model with H. The fix names the 6n states before H sends, with the record ST-B039-037."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 3,
+   "severity": "medium",
+   "verdict": "fix",
+   "new_text": "The first study sets a limit, for the two premises that a separation of P from NP would need: \"Neither premise follows from the state counts here.\" [ST-B047-009]. On a path of eight anchors, with the anchors and the sum of the two ends as actors, a deterministic device that visits all 255 non-zero profiles in one recurring history needs at least 270 recurrent states, or 296 if it must commute with reversal; written bounds, met by cycles [ST-B040-013, DN-PGLB-06, ST-B040-012]. On the cycle of 296 one arrival bit is enough; a reversal-odd sign from two profiles needs one product, sums being free [DN-PGLB-58, DN-PGLB-07]. Two programs replay the cycles with no paid step; each judgment shows a difference constant, and a separate verifier checks for zero [PG-011-024, PG-011-027, DN-PGLB-05]. Coverage and the controller are added [ST-B040-013, DN-PGLB-08].",
+   "reason": "A condition dropped: the word deterministic. 3-studies/memory-and-records/standing-3e80/Proof.md, line 5: one deterministic device must repeatedly visit all 255 nonzero profiles in a single history; line 13: a period uses one distinct machine state per step. The count of recurrent states rests on this. A device whose turn is picked from outside can visit every profile with the 255 profiles as its only states, so the sentence without the word is false in that corner. The record ST-B040-013 holds the word and now stands on the first sentence too."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 5,
+   "severity": "medium",
+   "verdict": "fix",
+   "new_text": "The recovery session found the depths 2, 3 and 6 again by a search of its own, by its account [DN-EXEC-16]. Programs in `obl-final-20261220` carry the constructions on the eight rows, not the minima: one order of the two requests keeps the left contact ready and leaves the right open, the other the reverse; one plan leaves both ready; the bounds are outside searches [DN-PGLB-45, PG-014-047, DN-PGLB-22]. After loss of the device, a decoder rebuilds the checkpoint's ten comparisons from the answer and two private bits and, with a request, computes reply and next table [DN-PGLB-25]. That these bits fix them holds by construction; the answer alone does not (my reading) [PG-014-046]. A later edition does the same with two stored replies; no two of the three fix its checkpoint [PG-015-042].",
+   "reason": "Judgments that hold by construction are given as the result. In 3-studies/obl-language/obl-final-20261220/Resume85.obl the only typed inputs are answer, label0, label1 and four request columns (lines 4 to 10); the ten comparisons (edge0 to edge9, lines 51 to 105) and reply and successor are built from them. So `prove covers([answer,label0,label1],current)` (line 219) and the `covers` with the request (line 221) cannot fail. What carries the result is the 21 `force` lines against typed columns (lines 178 to 218) and `refute covers(answer,current)` (line 220). The clause that the answer with one bit does not fix the table rests on Acquire85.obl, lines 127 to 129: the typed index `post` (line 122) has eight different values, and two bits cannot name eight values, so those refutations hold by counting. The same holds for TwoTap.obl (3-studies/obl-language/obl-implementation-edition): pre0 to pre9 depend on answer, fifth and seventh alone (lines 13 to 73), so line 264 holds by construction; lines 265 to 267 are the content. Also: the words the next edition give an order that no cited record states; the README of that folder says only that it stands beside the prior editions. One more point for whoever applies the change: the addition stands between the sentence on the depths 2, 3 and 6 and the sentence that begins What is restored is the table, which then reads as if it were about going on after loss; it fits better after that sentence (the one that ends with DN-EXEC-55). No record holds the 21 `force` lines of Resume85.obl; one is needed if the thread is to say that its outputs equal typed columns."
+  },
+  {
+   "entry_kind": "row",
+   "index": 13,
+   "severity": "medium",
+   "verdict": "fix",
+   "new_text": "| Task 85 after loss: a decoder on the answer and two private bits reproduces typed columns for checkpoint table, reply and next table; the answer alone does not fix it. | 3-studies/obl-language/obl-final-20261220 | `Acquire85.obl`, `Resume85.obl` | Acquire, 8 rows: the three bits, two of them built from eight typed readings, separate all eight rows; the typed table index has eight different values, so `covers(post,record)` and the three refutations with fewer bits hold by counting (my reading). Resume, 32 rows: 21 `force` against typed columns; the ten comparisons, the reply and the successor are built from the three bits and the request, so both `prove covers` hold by construction (my reading); `covers(answer,current)` refuted | `Handoff.lean` (30 theorems by text count; not read) | 30 finite checks, by the report; a count of state distinctions with a known menu and decoder, by the report | [PG-014-042, PG-014-046, DN-PGLB-21, DN-PGLB-25, DN-PGLB-26] |",
+   "reason": "The row gives as the carrying judgments two `covers` proofs that cannot fail and three refutations that hold by counting, and does not say so. 3-studies/obl-language/obl-final-20261220/Resume85.obl: `current` and `successor` (lines 175, 176) are built from answer, label0, label1 and the request columns alone, so lines 219 and 221 hold by construction; the content is the 21 `force` lines against typed columns and line 220. Acquire85.obl: `post` (line 122) is a typed column of eight different numbers, so `covers(post,record)` (line 125) holds for any record, `covers(record,post)` (line 124) is the same judgment as `covers(record,distinct)` (line 126), and lines 127 to 129 are refuted for every choice of one or two bits."
+  },
+  {
+   "entry_kind": "row",
+   "index": 14,
+   "severity": "medium",
+   "verdict": "fix",
+   "new_text": "| The answer with the fifth and seventh of seven replies fixes the ten comparisons of the checkpoint; no two of the three do. | 3-studies/obl-language/obl-implementation-edition | `TwoTap.obl` | 32 rows: 21 `prove force` against typed columns; the ten comparisons are built from the three bits alone, so `covers` by the three holds by construction (my reading); `covers` refuted for each two; 88 paid steps | `TwoTap.lean` (279 theorems by text count; not read) | the pinned run satisfied all 25 commands, by the report; no least gate count is claimed | [PG-015-041, PG-015-042, DN-PGLB-28, DN-PGLB-53] |",
+   "reason": "A judgment that holds by construction is not named. 3-studies/obl-language/obl-implementation-edition/TwoTap.obl: pre0 to pre9 are sums of products of answer, fifth, seventh and their opposites (lines 13 to 73; no other typed input enters them), so `prove covers([answer,fifth,seventh],[pre0,…,pre9])` (line 264) cannot fail. That the decoder gives the right checkpoint is carried by the 21 `force` lines against typed columns (lines 222 to 263); the three refutations (lines 265 to 267) are the content of the last clause."
+  },
+  {
+   "entry_kind": "audit",
+   "index": 9,
+   "severity": "see the check across the packages",
+   "verdict": "fix",
+   "new_text": "| `3-studies/obl-language/obl-echo-audit-3e80` | more than the report | view.obl, 19 judgments; its first 28 lines equal example 04 of fundamental-9d56c052. New there: the record made for one turn keeps one reading and not the other, cannot be reused under the second turn, and with both turns the compiled record has 4 classes; a reading against the sum of the two ports cannot be reused under either turn and compiles to 4 classes. | No report in the folder. Two files of other folders name the program: `3-studies/whole-picture-and-reviews/whole-3e80-obl/Map.md` (line 83) lists it under its answer 77 with one sentence, that a low-bit question fails on a complement class; `3-studies/whole-picture-and-reviews/concordance-29199/Programs.md` (line 164) lists it with 19 judgments, accepted. The verdict is my reading: the program states more than that one sentence. Two judgments, `covers(r_a,r_a)` and `covers(complement,complement)`, hold by their form. | [PG-014-041, DN-PGLB-57, DN-PGX-15, DN-PGX-17] |",
+   "reason": "the check across the packages: The two records were missing; they are written and cited."
+  },
+  {
+   "entry_kind": "audit",
+   "index": 0,
+   "severity": "see the check across the packages",
+   "verdict": "fix",
+   "new_text": "| `3-studies/memory-and-records/quotient-3e80` (Orbit, Panel and Tests; its other three programs, Controls, Feedback and Lines, are on card PG-010, in the family row that begins with `admission-01a2915b`) | less, and some judgments are empty or typed in | Orbit.obl: 61 judgments that a constant record covers a difference reading built with `other` and `turn` only. Panel.obl, 13: one paid step is needed for dx and is enough; width 2 makes it free. Tests.obl, 8: a force table, two `switch`, one `decide`, one `perp_inf`. | The Active Image, Binary Carrier and Return Bit theorems stand in Lean, by the report (`Core.lean` `image`, `merger`, `uniqueLeaf`; 0 `sorry` by text search); the Triangle theorem is a paper corollary, by the report (Report.md, line 24). The Three-State and Feedback Fork theorems have Lean and, beside it, a program each that is not among these three: Controls.obl compiles the triangle to three states, reversibly, and Feedback.obl judges the concrete fork. Orbit, Panel and Tests hold the identities that the theorems assume. In Orbit 12 of the 36 crossing judgments compare an expression with itself and hold by form (my count). A `covers` by the zero record would pass a constant one too (my reading; the report of standing-3e80 says so of the same form). | [PG-011-002, PG-011-003, PG-011-005, PG-011-006, PG-011-008, PG-010-043, PG-010-045, DN-PGLB-47, DN-PGLB-48, DN-PGLB-49, DN-PGLB-04, DN-PGLB-05, DN-PGX-10] |",
+   "reason": "the check across the packages: Names the other row for the same folder. The sentence on the Triangle theorem cited Report.md line 24 with no record; record DN-PGX-10 written and cited."
+  },
+  {
+   "entry_kind": "audit",
+   "index": 10,
+   "severity": "medium",
+   "verdict": "fix",
+   "new_text": "| `3-studies/obl-language/obl-final-20261220` (77 programs: 71 policies, Choice, Futures, Erasure, Acquire85, Resume85, Return85) | less, and some judgments are empty or typed in | Policies: answer, recovery from the trace, and the converse (proved in 26, refuted in 45). Choice: six selector columns on 96 tasks. Futures, Return85: the two orders of task 85 and the plan that leaves both contacts ready. Acquire85, Resume85: the answer and two label bits fix the checkpoint and the next step. Erasure: one loss in study 7. | Every lower bound: the depths 2, 3 and 6, the least numbers of transcripts, that length four is enough for the selector. The theorem on the public inquiry and the conservation law are Lean files, not programs. Typed in: the six witness columns of Choice, the expected columns of Resume85. By construction (my reading): the two `prove covers` of Resume85, whose targets are built from the covering bits; in Acquire85 the converse and the three refutations hold by counting, the typed index having eight different values; in Return85 one trace holds the answer itself. In the 26 strict policies two of three judgments follow from the first; the constant replies are not judged. | [DN-PGLB-18, DN-PGLB-20, DN-PGLB-22, DN-PGLB-27, PG-014-042, PG-014-043, PG-014-045, PG-014-046, PG-014-047, PG-015-025] |",
+   "reason": "The list of empty and typed judgments leaves out the ones that the thread addition and row 13 lean on. 3-studies/obl-language/obl-final-20261220/Resume85.obl, lines 219 and 221: the targets are built from the covering inputs. Acquire85.obl, lines 122 and 125 to 129: `post` has eight different values. Return85.obl, line 259: `bothTrace` holds `answer`, so `covers(bothTrace,wanted)` (line 266) follows from the first judgment."
+  },
+  {
+   "entry_kind": "audit",
+   "index": 13,
+   "severity": "see the check across the packages",
+   "verdict": "fix",
+   "new_text": "| `3-studies/obl-language/silent-seed-01a2915b` (8 of its 9 programs) | less, and some judgments are empty or typed in | Choose.obl: six comparisons do not fix the next contact, one colour bit does, at one paid step. Line.obl and Ring.obl: the pulse at ticks 1, 3, 7, 15, 31 on the line and 1, 3, 7, 15 on the ring of 32. Gap.obl and Pools.obl: four pools of twelve later readings recover the case and each is needed. Transfer.obl, Coupled.obl, Defect.obl: 26, 3 and 5 judgments. | That no finite machine makes the stream, the least number of eleven single readings, and the passage through the silent junction (`port/Port.obl` has a row of its own). Coupled.obl judges no bit of the next register (reader's card); its first judgment holds by form, the pulse being a product with the release bit (my reading). In Gap.obl 13 of 19 judgments are on a constant record and hold whatever the later readings are, so long as none is constant (my reading). The coupling to the two growing addresses is supplied, by the study. | [DN-PGLB-44, PG-018-013, PG-018-019, PG-018-020, PG-018-022, PG-018-023, PG-018-025, DN-PGLB-37, DN-PGLB-39] |",
+   "reason": "the check across the packages: Package PGOA returns a row for port/Port.obl of the same folder. The row now points to it."
+  },
+  {
+   "entry_kind": "audit",
+   "index": 11,
+   "severity": "low",
+   "verdict": "fix",
+   "new_text": "| `3-studies/obl-language/obl-implementation-edition` (TwoTap.obl) | less, and some judgments are empty or typed in | TwoTap.obl, 25 judgments on 32 rows: 21 built columns equal typed columns; the answer with two stored replies covers the ten comparisons of the checkpoint; no two of the three do. | That seven requests are needed and that the fifth and seventh replies are the ones to keep. The 21 expected columns are typed in; the report says that they occur only in the assertion suffix. No least gate count is claimed. The ten comparisons are built from the three bits alone, so the `covers` by the three holds by construction (my reading); the three refutations are the content. | [PG-015-041, PG-015-042, DN-PGLB-28, DN-PGLB-53] |",
+   "reason": "As row 14: 3-studies/obl-language/obl-implementation-edition/TwoTap.obl, line 264, cannot fail, because pre0 to pre9 (lines 13 to 73) depend on answer, fifth and seventh alone. The verdict of the row already says that some judgments are typed in; the judgment that holds by construction is not named."
+  },
+  {
+   "entry_kind": "audit",
+   "index": 1,
+   "severity": "low",
+   "verdict": "fix",
+   "new_text": "| `3-studies/memory-and-records/recur-29199` | less, and some judgments are empty or typed in | Repair.obl, 3 judgments on 30 cases: a constant reading does not tell the 30 families apart; ten typed test columns do; seven readings do, six of them built with 33 paid steps. | The theorem for n at least 5, the count of 30 families, that ten and seven are least (a separate search, by the report), and the seven fixed tests at n = 5. The 20 test columns are typed in: the second judgment is on typed columns alone, and the first refutes a constant record, which holds by form. `Probe.lean` has four steps of the general proof. | [PG-011-010, PG-011-012, DN-PGLB-10, DN-PGLB-11, DN-PGLB-12, ST-B039-051] |",
+   "reason": "The verdict does not agree with the row's own text. 3-studies/memory-and-records/recur-29199/Repair.obl: `pairs` is a column of ones and `which` has 30 different values (lines 4 and 5), so `refute covers([pairs],which)` (line 26) cannot fail; line 27 covers `which` by ten of the twenty typed columns r0 to r19 (lines 6 to 25) with nothing built. Only line 128 judges built readings. By the list of verdicts in the brief this is less, and some judgments are empty or typed in; the writer gave that verdict to seam-29078 and standing-3e80 for the same reason."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 1,
+   "severity": "low",
+   "verdict": "fix",
+   "new_text": "The reconstruction itself is a written proof [DN-TRAJ-80]. Another study's input: every split of n unnamed positions into three blocks and, for each two splits, one bit, whether their composition stays below the top; all the splits are assumed present [ST-B039-052]. For n at least 5 this fixes the positions, all 2^(n−1) − 1 yes-or-no questions (opposites count once) and the three that each split carries, up to one renaming; written, with Lean for single steps [ST-B039-051, DN-PGLB-12]. At n = 4 the graph is complete and 30 families fit [ST-B039-054, DN-PGLB-10]. A program proves that ten typed test columns separate the 30, and seven readings chosen in turn; the minima are a separate search [PG-011-010, PG-011-012, DN-PGLB-11].",
+   "reason": "Three small faults. (1) The words starts from less rank two studies with no source: 3-studies/memory-and-records/recur-29199/Result.md, line 7, says only that the previous decoder had a matrix with stable column tokens; line 9 adds its own assumption, complete availability and comparability of the layer. The input is different, not smaller. (2) The first sentence had no id; the fix moves ST-B039-052 to it. No record holds the definition of the input (Result.md, line 9: one bit for each pair, whether the composition is strictly below the single-block top); one is needed. (3) The program does not compute the tests: r0 to r19 are typed columns (Repair.obl, lines 6 to 25), as the writer's own row says; the thread sentence now says typed."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 2,
+   "severity": "low",
+   "verdict": "fix",
+   "new_text": "That step cannot carry the family into itself [ST-B030-009]. One study finds the first loss. Model: three actors with the endpoint law of the turn, silence and the crossing, on any set of states. A state has an active past (a step that is not silent reaches it) exactly when every actor applied twice leaves it in place; in Lean [DN-PGLB-01, DN-PGLB-47]. Each step active on a state with none sends it where it sends a second state [DN-PGLB-48]. On four profiles exactly one state has none; two tag values are needed and enough to undo a merging step [DN-PGLB-49, DN-PGLB-03]. No program states this: Orbit.obl judges the assumed identities, each up to a constant (my reading) [PG-011-003, DN-PGLB-04].",
+   "reason": "A limit that the writer states in row 1, in audit row 0 and in the bearing is left out of the thread sentence: every judgment of 3-studies/memory-and-records/quotient-3e80/Orbit.obl has the form covers(z,reading) (for example lines 13 to 14), which passes when the reading is constant, zero or one. The parallel addition on standing-3e80 says this; this one did not. The rest was checked and stands: Core.lean, lines 38 (image), 58 (merger), 88 (uniqueLeaf); Report.md, line 38; none of the six programs of the folder states the theorem (Controls.obl, Feedback.obl and Lines.obl were opened too)."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 4,
+   "severity": "low",
+   "verdict": "fix",
+   "new_text": "So steps that gain no information can be necessary. One bank has 96 tasks of eight candidate tables on five places; each asks the comparison of places 0 and 3 [DN-PGLB-50]. In task 30 the strict strategy gets three fixed replies before its one bit [DN-PGLB-23]. By the report 71 can be answered with private steps between, 26 of them under the public contract [DN-PGLB-19, DN-PGLB-20]. A program for each of the 71 proves that its answer is that comparison and its trace gives it; that the answer gives the trace is proved in 26, refuted in 45 [DN-PGLB-18, PG-015-025, PG-015-004]. In the 26 the record is the last reply; no earlier reply is judged (my reading) [DN-PGLB-27, PG-015-039].",
+   "reason": "A loose join. The addition follows the sentence that steps that gain no information can be necessary, and opens with the words One bank gives numbers; its numbers (71, 26, 45) are about the public contract against private steps, not about such steps. The report has the number for that sentence, and the writer's evidence file holds it unused: 3-studies/obl-language/obl-final-20261220/Report.md, line 133 (DN-PGLB-23), the strict strategy for task 30 obtains three predetermined replies before learning its one bit. The fix adds it. The counts were checked in the 71 files of policies/: three judgments each, the third proved in 26 (tasks 30 to 35, 42 to 47, 49, 78 to 83, 85, 90 to 95) and refuted in 45; in each of the 26 the record is [unit, v] with v the last reply."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 6,
+   "severity": "low",
+   "verdict": "fix",
+   "new_text": "If the reader holds all the readings of the menu and any question may follow, the price is 25 bits [ST-R008-018]. A second study of the same 62 takes the strict contract of the release test below: each reader gets its answer and no other distinction [DN-PGLB-29]. Over independent studies a trusted store then needs 87 bits packed jointly, or 95 rounded study by study; the product of the least alphabets lies between 2^86 and 2^87 [DN-PGLB-30, DN-PGLB-31, DN-PGLB-32]. Its programs build a store and its outputs for each study, and prove 95 stored bits and 97 output bits equal to typed columns, and 350 recoveries [DN-PGLB-33, PG-018-002, PG-018-003]. The lower bounds are a clique argument and a search outside the programs [DN-PGLB-34].",
+   "reason": "The first new sentence ended with no id (rule: every statement about the record ends with an id); DN-PGLB-29 (3-studies/obl-language/obl-reconciliation-20261220/Release.md, line 33: recovery and its converse for all 175 readers) supports it. The lower bounds are a clique argument first and a search in five studies only (Release.md, lines 41 and 45). The numbers were checked: Release.md, lines 47 to 61; 31 + 42 + 18 + 4 = 95; by text count the 62 store files hold 95 and 97 `force` lines and 350 `covers` lines."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 7,
+   "severity": "low",
+   "verdict": "fix",
+   "new_text": "Finding the mark and timing the reading carry their own costs, outside this count [ST-B039-032]. Two programs of the study of the second construction run this rule from one seed with the free step alone, through tick 42: on the line the cell beside the seed reads yes at ticks 1, 3, 7, 15 and 31; on a ring of 32 sites at 1, 3, 7 and 15 only [PG-018-022, PG-018-023, DN-PGLB-37]. By its report every run on a ring of 2^r sites is zero from tick 2^(r−1) on, and line and ring agree until two ticks short of the ring's length; so no finite run shows that the unbounded line is needed [DN-PGLB-38]",
+   "reason": "The words A program of another study are wrong twice. There are two programs (3-studies/obl-language/silent-seed-01a2915b/growth/Line.obl and growth/Ring.obl), and their study is not another one: it is the study that the same cell already cites as its second construction (ST-B056-002 is Study.md of silent-seed-01a2915b; its line 3 links growth/Growth.md as its binary spatial control). As written the cell would count five studies where there are four. Also the cell: the report reads the site beside the seed (Growth.md, line 7, b_t = x_1(t)). The ticks were checked: Line.obl, lines 91, 255, 559, 1071, 1711; Ring.obl, lines 40, 108, 244, 516, and 0 at tick 31 (line 1060)."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 9,
+   "severity": "low",
+   "verdict": "fix",
+   "new_text": "With n bit readings on every input except the all-zero one, the constant yes then costs exactly n minus 1 paid steps [ST-B057-023]. Two programs test n = 3: on all eight inputs a build of the OR of the three readings is refuted at one paid step and proved at two; on the seven non-zero inputs the constant builds at none, which the free constant of the language gives by itself (my reading) [PG-011-032, PG-011-033, DN-PGLB-15]. Lean has the direction that removes the constant; the lower bound for every n is a written degree argument [DN-PGLB-16, DN-PGLB-15].",
+   "reason": "A judgment that holds by the rule of the word is not named. 3-studies/obl-language/arkenos-source-3e80/Restricted.obl, line 8: `prove build([a,b,c],[active],0)` with `active` a column of ones. By the dictionary, a build at no paid step asks that the target be a sum of the inputs and constants; the constant one is such a sum. The report says the same in four words (Read.md, line 25: the affine budget is zero). The judgment shows the convention, not a computation. The rest stands: Origin.obl, lines 8 and 9; Center.lean, line 51 (`eliminate`)."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 10,
+   "severity": "low",
+   "verdict": "fix",
+   "new_text": "The whole configuration is, given the sequence of outside inputs; outright it is \"only if what arrives depends on the present configuration alone\" [H-older-docs-016-057]. Rivals add a choice. In one program of four rows, one receiver and two senders, the first sender's facts and the receiver's are the same in every row, yet the choice of that sender varies; the rival's offer, key and price fix it, and one bit of the receiver's next state stays open [PG-015-047, PG-015-048]. The report: \"The two-person Markov encounter survives as a conditional update. A competition among three participants needs the missing information, even if the winning transfer is dyadic.\" [DN-PGLB-35]. The larger programs of that selector prove only that both are never chosen; agreement with the policy on 127,384 rows is checked outside the language [PG-016-003, DN-PGLB-36].",
+   "reason": "The addition joins a program of one model to a sentence on another (the design notes of 1 December on a meeting of two) with the words the pair is not enough, and leaves out the report's own sentence on that join: 3-studies/obl-language/obl-reconciliation-20261220/Blueprint.md, line 127, the two-person Markov encounter survives as a conditional update (in the stored quote of DN-PGLB-35); in the program this is lines 285 to 291 of live/Pair.obl, four `covers` proved once the choice bit is given. Without it the new text reads as a refutation of the sentence before it. The fix quotes the report and says what the refutation is: in Pair.obl the fifteen columns of the first sender and the receiver are constant over the four rows (lines 4 to 7 and 12 to 24), so line 281 says that the choice varies."
+  },
+  {
+   "entry_kind": "row",
+   "index": 1,
+   "severity": "low",
+   "verdict": "fix",
+   "new_text": "| A state has an active past exactly when every actor applied twice leaves it in place; on four profiles exactly one state has none. | 3-studies/memory-and-records/quotient-3e80 | none for the theorem; `Orbit.obl` judges the assumed identities | 61 `prove covers(z,reading)`: a constant record covers each of 12 gap, 9 rule, 36 crossing and 4 fuse readings, built with `other` and `turn` only, no paid step; 12 of the 36 crossing readings compare an expression with itself and hold by form (my count) | `Core.lean` `image`, `merger`, `uniqueLeaf` (0 `sorry` by text search) | Lean proof, by the report; abstract Lean proofs and executable tables are separate checks, by the report; `covers` by the zero record would pass a constant one too (the report of standing-3e80 says so of the same form; my reading for this file) | [DN-PGLB-47, DN-PGLB-48, DN-PGLB-49, PG-011-002, PG-011-003, PG-011-004, DN-PGLB-04, DN-PGLB-05] |",
+   "reason": "A judgment that holds by form is not named: 3-studies/memory-and-records/quotient-3e80/Orbit.obl, the readings crossaa*, crossbb* and crosscc* (lines 64 to 71, 104 to 111, 144 to 151) are other(E,E) with the same text on both sides."
+  },
+  {
+   "entry_kind": "row",
+   "index": 2,
+   "severity": "see the check across the packages",
+   "verdict": "fix",
+   "new_text": "| On one pair of ports, the reading dx is no sum of x and y: one paid step is needed and enough; at width 2 it costs none. | 3-studies/memory-and-records/quotient-3e80 | `Panel.obl` | `refute build([x,y],[dx],0)`, `prove build([x,y],[dx,origin],1)`; `encode` 0 at width 2 and 1 at width 1; `refute covers([dx,y],x)` | none on the reading list | the report says that these judgments use declared language costs (Report.md, line 65; the cited record ends one sentence before) | [PG-011-005, PG-011-006, DN-PGLB-04, DN-PGX-11] |",
+   "reason": "the check across the packages: The row cites Report.md line 65 with no record; record DN-PGX-11 written and cited."
+  },
+  {
+   "entry_kind": "row",
+   "index": 3,
+   "severity": "low",
+   "verdict": "fix",
+   "new_text": "| Cycles of 296 and of 270 turns on the path of eight anchors: each step is a constant away from a written sum of anchors, the last from the start. | 3-studies/memory-and-records/standing-3e80 | `Mirror.obl`, `Oriented.obl` | 296 and 270 `prove covers(zero,gap)`; no paid step; the sum of the two end anchors acts 12 and 36 times | `Standing.lean`: five small steps, by the report; not the bounds | the two programs replay native turns, by the report; a separate Python verifier checks that the gaps are zero; the bounds 270 and 296 are written proofs | [PG-011-023, PG-011-024, PG-011-026, PG-011-027, DN-PGLB-05, DN-PGLB-06, ST-B040-012] |",
+   "reason": "The words candidate runtime are in 3-studies/memory-and-records/standing-3e80/Proof.md, line 76, and in no stored quote that the row cites (ST-B040-012 ends before them). DN-PGLB-05 supports the words of the fix."
+  },
+  {
+   "entry_kind": "row",
+   "index": 8,
+   "severity": "low",
+   "verdict": "fix",
+   "new_text": "| With the all-zero case present, the OR of three readings costs two paid steps; on the seven other cases the constant costs none. | 3-studies/obl-language/arkenos-source-3e80 | `Origin.obl`, `Restricted.obl` | 8 cases: `refute build([a,b,c],[active],1)`, `prove build([a,b,c],[active],2)`; 7 cases: `prove build([a,b,c],[active],0)`, which the free constant of `build` gives by itself (my reading) | `Center.lean`: the direction that removes the constant, by the report | both runtime checks passed, by the report; the generated `Restricted.lean` failed strict Lean for an unused argument, and a copy with one binder renamed passes; the bound n − 1 for every n is a written degree argument | [PG-011-032, PG-011-033, DN-PGLB-15, DN-PGLB-16, DN-PGLB-17] |",
+   "reason": "As replacement 9: 3-studies/obl-language/arkenos-source-3e80/Restricted.obl, line 8, holds by the rule of `build` (constants are in the sums that cost nothing); Read.md, line 25: the affine budget is zero."
+  },
+  {
+   "entry_kind": "row",
+   "index": 12,
+   "severity": "low",
+   "verdict": "fix",
+   "new_text": "| Task 85: one plan gives the answer and leaves both contacts ready, with a trace that the answer fixes; a return sets nine readings to 1,0,0, 0,1,0, 0,0,1. | 3-studies/obl-language/obl-final-20261220 | `Return85.obl` | answer forced equal to `wanted`; `readyLeft` and `readyRight` forced 1; `covers` both ways between each of two traces and the answer (the second trace holds the answer itself, so that direction holds by form); nine more `force` lines; 130 paid steps | `Postcondition.lean` (16 theorems by text count; not read) | the two upper constructions, three and six requests, are proved by program and Lean, by the report; the lower bounds come from outside searches | [PG-014-047, DN-PGLB-22] |",
+   "reason": "3-studies/obl-language/obl-final-20261220/Return85.obl, line 259: bothTrace = [u21,u52,answer,u85]. With `answer` in the record and `wanted` equal to it by the first judgment (line 261), `covers(bothTrace,wanted)` (line 266) cannot fail. The other three `covers` lines are content."
+  },
+  {
+   "entry_kind": "row",
+   "index": 19,
+   "severity": "low",
+   "verdict": "fix",
+   "new_text": "| With two senders and one receiver, the choice of the first sender is not fixed by its facts and the receiver's; the rival's offer, key and price fix it. | 3-studies/obl-language/obl-reconciliation-20261220 | `live/Pair.obl` | 4 rows: one `prove force` (never both senders); `covers` of the choice refuted (the fifteen columns of the first sender and the receiver are constant, so this says that the choice varies), then proved with the rival's three readings; `covers` of a next-state bit refuted; four `covers` proved once the choice bit is given | none | the report says that all seven native judgments check these distinctions; the file has eight judgment lines (my count) | [PG-015-047, PG-015-048, DN-PGLB-35] |",
+   "reason": "A count that the row repeats does not fit the row. 3-studies/obl-language/obl-reconciliation-20261220/live/Pair.obl has eight judgment lines (280, 281, 282, 283, 285, 287, 289, 291), and the row itself lists eight; Blueprint.md, line 127, says seven. Also not named: the fifteen columns of the first refuted `covers` (line 281) are all constant over the four rows (lines 4 to 7, 12 to 17, 19, 21 to 24), so that judgment is the statement that select0 is not constant."
+  },
+  {
+   "entry_kind": "row",
+   "index": 23,
+   "severity": "low",
+   "verdict": "fix",
+   "new_text": "| Counts for the earlier row on 49 colour tables: one arriving-colour bit is enough in 14, not in 35; two tables alike but for the own view differ. | 3-studies/obl-language/exchange-concordance-285a9 | 49 files `models/Color_*.obl`; the pair is `Color_abd27a5d547b13ed.obl` and `Color_e98a46529734b0fa.obl` | eight `covers([lip,codeK],answer)` in each file, proved or refuted | none | programs with typed columns; the counts 14 and 35 are mine, from the text; no report in the folder | [PG-013-037, PG-013-038, PG-013-039, PG-012-002, PG-011-058] |",
+   "reason": "The result is in PROGRAMS.md already: part 2 has the row that begins In 49 tables the own view with a code of the arriving colour fixes the reply, with the same files and the same eight judgments, and the words in most tables no one-bit code is enough. The new row adds the counts 14 and 35 and the pair of tables; it should say that it adds to that row, or be merged into it. The counts were checked by text in the 49 files: 14 files with one or more `prove covers([lip,codeK],answer)`, 35 with none."
+  },
+  {
+   "entry_kind": "audit",
+   "index": 2,
+   "severity": "low",
+   "verdict": "fix",
+   "new_text": "| `3-studies/memory-and-records/seam-29078` | less, and some judgments are empty or typed in | Gate1 to Gate4 and After1 to After4: one circuit of guards in four forms that differ in four lines (one form for each attachment of H), each used before and after H, 81 paid steps each, on 30, 14, 4, 4 and 2 cases. ForecastCheck.obl: three `refute derive` of an offer from a constant. Grade.obl: the grade covers the asked mark and the sheet bit alone gives no formula. | The class counts 3n, 6n and 6n(n − 1), the word length n + 6 and the recurrence for the count after H. The eight circuit files have no judgment. ForecastCheck proves `covers` three times between two equal typed columns. In Grade the typed column `asked` equals the built grade (my reading of the columns). | [PG-011-013, PG-011-017, PG-011-020, PG-011-021, DN-PGLB-13, DN-PGLB-14, ST-B039-036] |",
+   "reason": "Not eight copies of one circuit. 3-studies/memory-and-records/seam-29078/Gate1.obl and Gate2.obl differ in four lines outside the tables (for example line 123: x12 against x13), and so do Gate1.obl and Gate4.obl; GateK.obl and AfterK.obl have the same circuit. The report: four 3 × 5 graphs, before and after H (Read.md, line 61). The reader's card says a few lines differ."
+  },
+  {
+   "entry_kind": "audit",
+   "index": 3,
+   "severity": "low",
+   "verdict": "fix",
+   "new_text": "| `3-studies/memory-and-records/standing-3e80` | less, and some judgments are empty or typed in | Mirror.obl and Oriented.obl: 296 and 270 turns with no paid step, each step judged against a written sum of anchors. Reference.obl: one paid step is needed for a mark with one product. Selector.obl: nine output bits judged against typed columns on 296 rows, 503 paid steps. | The lower bounds 270 and 296, the least count of 12 uses of the added actor, that every profile is visited, and that one product is necessary for every reversal-odd sign of two profiles (Reference.obl refutes it without a product for one mark on three readings). Every `covers(zero,…)` passes for a constant one too; the report gives the zero check to a Python verifier. The nine expected columns of Selector are typed in. | [PG-011-024, PG-011-027, PG-011-028, PG-011-031, DN-PGLB-05, DN-PGLB-06, DN-PGLB-09, ST-B040-012] |",
+   "reason": "The two cells disagree as written: the third says that Reference.obl shows one paid step to be needed, the fourth gives that one product is necessary to the report alone. 3-studies/memory-and-records/standing-3e80/Reference.obl, line 8, refutes the build at no paid step for one mark on six cases; the general statement is Proof.md, line 54."
+  },
+  {
+   "entry_kind": "audit",
+   "index": 4,
+   "severity": "low",
+   "verdict": "fix",
+   "new_text": "| `3-studies/obl-language/arkenos-source-3e80` | less, and some judgments are empty or typed in | Origin.obl: the OR of three readings is refused at one paid step and built at two. Restricted.obl: on the seven non-zero cases the constant is built at none; the free constant of `build` gives this by itself (my reading). | The equation for every bank (the cost with no constant equals the cost with one after the zero case is added) and the price n − 1 for every n. Lean has the direction that removes the constant, by the report; the lower bound is a written degree argument. The generated `Restricted.lean` failed strict Lean for an unused argument. | [PG-011-032, PG-011-033, DN-PGLB-15, DN-PGLB-16, DN-PGLB-17] |",
+   "reason": "As replacement 9 and row 8: the one judgment of 3-studies/obl-language/arkenos-source-3e80/Restricted.obl (line 8) holds by the rule of `build`. Two more files name these programs and no record holds them: 3-studies/whole-picture-and-reviews/whole-3e80-obl/Map.md, line 84 (answer 78: restricted-domain synthesis and compiler conventions)."
+  },
+  {
+   "entry_kind": "audit",
+   "index": 6,
+   "severity": "low",
+   "verdict": "fix",
+   "new_text": "| `3-studies/obl-language/fundamental-9d56c052` (the five example programs) | same as the report | 40 judgments in five files (4, 2, 5, 13, 16) that use the words of the dictionary on small models: recovery and force at a live and a silent read, a sign that needs a live end, witness and compose at a shared port, reversible and reuse under `turn` and `produce`, shared cost of two products. | README and DICTIONARY describe the language and the examples exercise it. One difference (my reading): the README says that no raw integer state-transition array exists, in a sentence on memory and on the transformations passed to `compile`, `reuse` and `reversible`; example 05 gives the word `decide` a table of integer transition rules. | [PG-014-032, PG-014-033, PG-014-034, PG-014-035, PG-014-036, DN-PGLB-42, DN-PGLB-55] |",
+   "reason": "A judgment of the writer is given as a fact, and the scope of the sentence is dropped. 3-studies/obl-language/fundamental-9d56c052/README.md, line 8: the sentence stands under the heading on storage and endogenous transformations, and the next sentence is about what may be passed to `compile`, `reuse` and `reversible`. Whether the rule table of `decide` (examples/05_shared_cost_and_cancellation.obl, lines 40 to 48) falls under it is a reading. The counts 4, 2, 5, 13 and 16 were checked."
+  },
+  {
+   "entry_kind": "audit",
+   "index": 7,
+   "severity": "see the check across the packages",
+   "verdict": "fix",
+   "new_text": "| `3-studies/obl-language/obl-a1-a2-derivation` (Decision.obl, not read in the first pass) | same as the report | Decision.obl, 7 judgments on four cases: the product of two inputs is not fixed by one input; it is fixed by a detector of the joint case, by its opposite, and by both inputs. | Nothing more for the program; Findings.md says that the detector is supplied as a hypothetical instrument. The typed column `direct` equals the built target, so the proofs with the detector hold by the choice of column; the proof from both inputs holds by construction; the first refutation is of a constant record (my reading). The report of obl-final-20261220 names this file as the source of a counter-model with a parity question; the target here is the product, not the parity. Part 1 of `PROGRAMS.md` has a row for this folder on its Lean file, with no program read and the same verdict. The two agree; this row adds the program. | [PG-014-038, DN-PGLB-40, DN-PGLB-41, DN-PGLB-24] |",
+   "reason": "the check across the packages: Part 1 (line 124) has a row for the folder with the same verdict. The row says so."
+  },
+  {
+   "entry_kind": "bearing",
+   "index": 0,
+   "severity": "low",
+   "verdict": "fix",
+   "new_text": "Nothing in these programs contradicts the main statement. Each of the 405 files is a finite computation or check under a declared model, on typed tables or on a small model of ports, which is the form the statement gives to a result; some judge nothing, and some judgments hold by construction (the `covers` proofs of Resume85.obl and TwoTap.obl, twelve crossing readings of Orbit.obl). Four things bear on section 1. (1) Row 14 of table B (A1, the row Who may be told?) rests on the criterion for one message; that criterion stands in Release.lean and prose, and the 62 release programs only check labels that are given to them. (2) The sentence before table B (A1) gives two, three and six requests for one experiment on five positions [ST-B065-001]; the programs and Lean of obl-final-20261220 carry the constructions for three and six on the eight rows, and the lower bounds are outside searches, by its report [DN-PGLB-22]. (3) The reports of five of these studies say in their own words that selection or occurrence is supplied and not derived: quotient-3e80 (no scheduler follows from counting), standing-3e80 (the controller is the additional law), seam-29078 (no rule selects the new send), recur-29199 (enactment and access are not derived), silent-seed-01a2915b (the coupling is supplied). This agrees with the open point. (4) The short form names no result of these studies, and none needs to enter it. If a line is wanted for the point that the contracts differ from part to part, the bank of 96 tasks gives exact numbers: 71 tasks can be answered with private steps and 26 under the public contract. One limit for the four files that judge covers(zero, x) (Orbit, Mirror, Oriented, Selector): such a judgment would pass a constant one too; the report of standing-3e80 says so itself and gives the zero check to a separate verifier.",
+   "reason": "Right in substance: nothing in the programs contradicts the main statement; the five reports and row 14 were checked (A1.md, line 67; Release.md, lines 19 and 33; quotient Report.md, line 34; standing Proof.md, line 68; seam Read.md, line 23; recur Result.md, line 57; silent-seed Study.md, line 9). Two faults. (1) Not every file is on typed tables: Orbit.obl, Mirror.obl, Oriented.obl, view.obl and the examples of fundamental-9d56c052 work on ports and profiles. (2) One sentence of section 1 is touched and not named: A1.md, the sentence before table B that quotes ST-B065-001 on two, three and six requests; by 3-studies/obl-language/obl-final-20261220/Report.md, line 195, programs and Lean prove the two upper constructions and outside searches give the lower bounds."
+  }
+ ],
+ "bearing_verdict": "Right in substance: nothing in these programs contradicts the main statement, and the three points on section 1 hold against the sources. Fix two things: the clause that every file works on typed tables is too wide, and the sentence before table B of A1 (two, three and six requests, ST-B065-001) is touched by these programs and was not named.",
+ "missed_by_the_writer": "(1) Two files of the collection name view.obl of obl-echo-audit-3e80, which the writer gave as without a report: 3-studies/whole-picture-and-reviews/whole-3e80-obl/Map.md, line 83, and 3-studies/whole-picture-and-reviews/concordance-29199/Programs.md, line 164; the same Map.md, line 84, names Origin.obl and Restricted.obl of arkenos-source-3e80. (2) In Resume85.obl and TwoTap.obl the `covers` proofs that the thread text leans on hold by construction, and in Acquire85.obl the refutations hold by counting; the content is the `force` lines against typed columns and the refutations on the built decoders. (3) In Orbit.obl 12 of 36 crossing judgments compare an expression with itself. (4) The other three programs of quotient-3e80 are on card PG-010, and the package PGCO returns a row for them and a family audit row that includes quotient-3e80; the two audit rows for that folder must be joined, and Feedback.obl and Controls.obl do carry parts of two theorems. The package PGOA returns rows for port/Port.obl of silent-seed-01a2915b; the two audit rows for that folder must be joined too. (5) The record DN-PGLB-23 (task 30: three predetermined replies before its one bit) is in the evidence file and no change uses it; it is the number for the thread sentence that the bank addition follows. (6) Pair.obl has eight judgment lines where its report says seven. (7) Gap.obl and Coupled.obl of silent-seed-01a2915b have judgments that hold by form; the reader's card says so of Coupled.obl. (8) No record holds: the definition of the input of recur-29199 (Result.md, line 9); the sentence that the triangle theorem of quotient-3e80 is a paper corollary (Report.md, line 24); the sentence on declared language costs (Report.md, line 65); the candidate runtime of standing-3e80 (Proof.md, line 76); what happens after H sends in seam-29078 (Read.md, line 45). (9) The Gate and After files of seam-29078 are four circuits, each used twice, not one in eight copies.",
+ "verdict": "Usable after fixes; nothing to drop. 50 entries checked (1 correction, 10 additions, 24 rows, 14 audit rows, the bearing): 31 faults, 1 high, 8 medium, 22 low. The correction to B2 is right against Read.md, line 9. All 58 evidence records are exact; every old text occurs once; every id prints; the counts of judgments, paid steps, rows and theorems in the rows were recounted in the files and agree, but for the seven judgments that the report gives to Pair.obl (the file has eight). The faults are of three kinds: a condition dropped (seam-29078: the old sends stay allowed only before H sends; standing-3e80: the device must be deterministic); a thing called missing that was there (a report that names view.obl; programs beside two theorems of quotient-3e80); and judgments that hold by construction, by counting or by form and are not named as such (Resume85, Acquire85, TwoTap, Orbit, Gap, Coupled, Restricted, Decision)."
+}

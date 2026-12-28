@@ -1,0 +1,39 @@
+# Checks the critical cover theorem on an odd cycle of five comparisons (cases are the five edges).
+# A cut reading is the XOR of vertex toggles. No single cut is 1 on every edge (all 16 cuts listed),
+# so width 1 fails; width 2 covers, and all three nonzero reports 01, 10, 11 occur.
+model FiveCycle {
+  case [e01, e12, e23, e34, e40]
+}
+read g0 = [1, 0, 0, 0, 1]
+read g1 = [1, 1, 0, 0, 0]
+read g2 = [0, 1, 1, 0, 0]
+read g3 = [0, 0, 1, 1, 0]
+read g4 = [0, 0, 0, 1, 1]
+read all = [1, 1, 1, 1, 1]
+refute force(all, 1, other(other(g0, g0), all), 0)
+refute force(all, 1, other(g3, all), 0)
+refute force(all, 1, other(g2, all), 0)
+refute force(all, 1, other(other(g2, g3), all), 0)
+refute force(all, 1, other(g1, all), 0)
+refute force(all, 1, other(other(g1, g3), all), 0)
+refute force(all, 1, other(other(g1, g2), all), 0)
+refute force(all, 1, other(other(other(g1, g2), g3), all), 0)
+refute force(all, 1, other(g0, all), 0)
+refute force(all, 1, other(other(g0, g3), all), 0)
+refute force(all, 1, other(other(g0, g2), all), 0)
+refute force(all, 1, other(other(other(g0, g2), g3), all), 0)
+refute force(all, 1, other(other(g0, g1), all), 0)
+refute force(all, 1, other(other(other(g0, g1), g3), all), 0)
+refute force(all, 1, other(other(other(g0, g1), g2), all), 0)
+refute force(all, 1, other(other(other(other(g0, g1), g2), g3), all), 0)
+read u1 = [0, 0, 0, 1, 1]
+read u2 = [1, 1, 1, 1, 0]
+# both cuts: u1 from colouring x = (0,0,0,0,1), u2 from y = (0,1,0,1,0)
+read none = change(other(all, u1), other(all, u2))
+prove force(all, 1, none, 0)
+read w01 = change(other(all, u1), u2)
+read w10 = change(u1, other(all, u2))
+read w11 = change(u1, u2)
+refute force(all, 1, w01, 0)
+refute force(all, 1, w10, 0)
+refute force(all, 1, w11, 0)

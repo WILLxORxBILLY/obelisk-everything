@@ -1,0 +1,1148 @@
+[
+  {
+    "branch": "claude/charming-lamport-jwhw0a",
+    "commit": "d5db814c3fba7244e09a0b856e2c6ce5ab3b1da7",
+    "tree": "1d7f5ce0ea98bfc4c7ab96f24bdfb65becab8bf1",
+    "latest_commit_subject": "Section 18: rigor pass on B16 (Lean theorem for every length from 136; cross-checks)",
+    "root_entries": [
+      {
+        "path": ".gitignore",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b52672d1f41770600cf83d0acbe78800dd5f7d08"
+      },
+      {
+        "path": "20261222-codex-recovery-additions",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "0121160a2d1261e0a764f810a95010a51cc5e9c4"
+      },
+      {
+        "path": "20261222-codex-recovery-master-drive-latest.sha256",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ee8c7af9bc499cfa96161bb3d068d9d0a63cd78b"
+      },
+      {
+        "path": "20261222-codex-recovery-master-drive-latest",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "772a1e4bbffa2e6b47f925c4d71aa9f76b7ff5fb"
+      },
+      {
+        "path": "20261222-codex-recovery-master.sha256",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5cb900dcdfb01ebba67970df42aad02016770644"
+      },
+      {
+        "path": "20261222-drive-exports-obelisk-parts.sha256",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "08dfc88a33a966915d1b5f4f2e438d90bc56108c"
+      },
+      {
+        "path": "20261222-drive-exports-obelisk-parts",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "03d59d0bce96a7f3b4dc1411943a3f55f319b8ab"
+      },
+      {
+        "path": "20261222-drive-obelisk.sha256",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "aa6e853e6df6aaa69104f642a4b4d05708b9bb4a"
+      },
+      {
+        "path": "20261222-drive-obelisk",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "dcd7c1d9b0c7cbac1dc1990d34c8d356c26a26b8"
+      },
+      {
+        "path": "20261222-observatory-context-NOT-AUTHORITATIVE",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d5aa3aec8ead1b2a06a9a36bdbdb56a69a3c7c57"
+      },
+      {
+        "path": "20261222-repo-Obelisk_real",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "6a3a7eaa2a72ecaba5dfbe3af291736baa253026"
+      },
+      {
+        "path": "20261222-repo-meridian",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "3c669a17bdf1dd6520df1a32657cd9b738f4d70c"
+      },
+      {
+        "path": "20261222-repo-obelisk-obl-foundations",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "de55765f3bcbf8ebb473be8edce5e65479177f75"
+      },
+      {
+        "path": "20261222-repo-obelisk-palomar",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "0f570b2fd93c205b869f53b11bf7a8aea6a483a7"
+      },
+      {
+        "path": "20261222-repo-obelisk-public",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "82afd8308900e31a18af49f9cedcc5407296040d"
+      },
+      {
+        "path": "20261222-repo-obelisk-research-20261220",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "76b131c38d2429b608d11b248eaab08452a2667b"
+      },
+      {
+        "path": "20261222-repo-obelisk-theory",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "565733f799ee9afbfbe87e0836c4ed42d2c76b1d"
+      },
+      {
+        "path": "20261222-repo-obelisk-v3",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "5728921d3a297948cda684cdefa0755059009815"
+      },
+      {
+        "path": "20261222-repo-obelisk-v4",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "060b360e9e118f2d9f831af92142cba99c3905dd"
+      },
+      {
+        "path": "20261222-repo-obelisk-v5",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "8a5e2bb8b62e07af1e6be418c871561cce23e2da"
+      },
+      {
+        "path": "20261222-repo-obelisk-v6",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "719c67e22d55517706be4725b1d2b1a32f8da666"
+      },
+      {
+        "path": "20261222-repo-obelisk-v7-ship",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "20f298c1d6b52c7eb517c42ad96a4c406eafc236"
+      },
+      {
+        "path": "20261222-repo-oblsk",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "933f883b0dbf771f269f0efbfd95a4deefdd068a"
+      },
+      {
+        "path": "20261222-repo-oblsk3d",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "717eaad40c77f44142a04e8b698965a5a4758038"
+      },
+      {
+        "path": "20261222-repo-quantum-obelisk",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "93764f8128409d2f04897fb28b9af0c5e0c6acab"
+      },
+      {
+        "path": "20261222-this-mac.sha256",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "044f3e4379d7c327f13966bdd3ed72bfcf722c41"
+      },
+      {
+        "path": "20261222-this-mac",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "34ce2d55ceea74fbbb9a1dd469a7982b85ecd710"
+      },
+      {
+        "path": "5-conversations",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "cdab33dc2d757e4ef28899da37d362c446684720"
+      },
+      {
+        "path": "AGENTS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cb7959d840d4af5f13071dac50d28159502452d5"
+      },
+      {
+        "path": "CLAUDE.md",
+        "mode": "120000",
+        "type": "blob",
+        "sha": "47dc3e3d863cfb5727b87d785d09abf9743c0a72"
+      },
+      {
+        "path": "COLLECTION-LOG.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "80e9bad76f3eee9ce659ef5bec051ef8e9da0bea"
+      },
+      {
+        "path": "beal-pickup-20261223",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "febcff1c14973fe14dcf59de06a80e7e6cd20d12"
+      },
+      {
+        "path": "rejoin.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "58be024e6685f004a333b448f74b3c7647c7a383"
+      }
+    ]
+  },
+  {
+    "branch": "claude/great-clarke-ndze9b",
+    "commit": "0b49eb63260b413613f7b46c55c70ae35fd457d9",
+    "tree": "b4de81bc0552646759e3357ee98ff0efe3e43a02",
+    "latest_commit_subject": "Sort the collection into topic folders",
+    "root_entries": [
+      {
+        "path": ".gitignore",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fa2240ed1c862d4404fc98cf41c0b15e08dee1e4"
+      },
+      {
+        "path": "1-obl-language",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "a64bb51763fd4356a64b49746913ee94714adc5e"
+      },
+      {
+        "path": "2-core-and-proofs",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "55e71722571fb9fa888577cb9cfc1b9362bc5096"
+      },
+      {
+        "path": "3-studies",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9db0ca1594afbfa95326f3a5e90eee59b65d3adf"
+      },
+      {
+        "path": "4-outside-problems",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d4e3db25c5ce285d22bab854892b6a0d24c9512f"
+      },
+      {
+        "path": "5-conversations",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "e5e88a83bba09fb213937816ab5a57ed2adcf24c"
+      },
+      {
+        "path": "6-older",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b823dc37a422081d3a325bacb600bcb0ffaa56aa"
+      },
+      {
+        "path": "7-background",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9285cdfe91c0683864259f726eca71a5ff299a32"
+      },
+      {
+        "path": "AGENTS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cb7959d840d4af5f13071dac50d28159502452d5"
+      },
+      {
+        "path": "CLAUDE.md",
+        "mode": "120000",
+        "type": "blob",
+        "sha": "47dc3e3d863cfb5727b87d785d09abf9743c0a72"
+      },
+      {
+        "path": "COLLECTION-LOG.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fed938c59b0d1bf7b3d663d6b99e149f2a7ac0da"
+      },
+      {
+        "path": "START-HERE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "493df7e9f1674a62ea5c2343758c093305bc2232"
+      },
+      {
+        "path": "inventory-20261222",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "8e07c771c7de776d71abfbfe9d11293e83704066"
+      },
+      {
+        "path": "new",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "420d9b0e476681547de461bd63caddc8906988ac"
+      },
+      {
+        "path": "rejoin.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "58be024e6685f004a333b448f74b3c7647c7a383"
+      }
+    ]
+  },
+  {
+    "branch": "claude/modest-ramanujan-xt1cwm",
+    "commit": "7fa98f201c8fe41fe4245416cbfb798d4783885b",
+    "tree": "6e0ff3434c62b0d56282053e5b9fdf72755fa10d",
+    "latest_commit_subject": "Deep pass: wording of version 88 note",
+    "root_entries": [
+      {
+        "path": ".gitignore",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fa2240ed1c862d4404fc98cf41c0b15e08dee1e4"
+      },
+      {
+        "path": "1-obl-language",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "a64bb51763fd4356a64b49746913ee94714adc5e"
+      },
+      {
+        "path": "2-core-and-proofs",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "55e71722571fb9fa888577cb9cfc1b9362bc5096"
+      },
+      {
+        "path": "3-studies",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9db0ca1594afbfa95326f3a5e90eee59b65d3adf"
+      },
+      {
+        "path": "4-outside-problems",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d4e3db25c5ce285d22bab854892b6a0d24c9512f"
+      },
+      {
+        "path": "5-conversations",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "e5e88a83bba09fb213937816ab5a57ed2adcf24c"
+      },
+      {
+        "path": "6-older",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b823dc37a422081d3a325bacb600bcb0ffaa56aa"
+      },
+      {
+        "path": "7-background",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9285cdfe91c0683864259f726eca71a5ff299a32"
+      },
+      {
+        "path": "AGENTS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cb7959d840d4af5f13071dac50d28159502452d5"
+      },
+      {
+        "path": "CLAUDE.md",
+        "mode": "120000",
+        "type": "blob",
+        "sha": "47dc3e3d863cfb5727b87d785d09abf9743c0a72"
+      },
+      {
+        "path": "COLLECTION-LOG.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fed938c59b0d1bf7b3d663d6b99e149f2a7ac0da"
+      },
+      {
+        "path": "START-HERE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "493df7e9f1674a62ea5c2343758c093305bc2232"
+      },
+      {
+        "path": "deep-pass-20261222",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "3f8046896806c8e0f2b15708bc3f793dc2090684"
+      },
+      {
+        "path": "inventory-20261222",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "8e07c771c7de776d71abfbfe9d11293e83704066"
+      },
+      {
+        "path": "new",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "420d9b0e476681547de461bd63caddc8906988ac"
+      },
+      {
+        "path": "rejoin.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "58be024e6685f004a333b448f74b3c7647c7a383"
+      }
+    ]
+  },
+  {
+    "branch": "claude/obelisk-algorithm-walkthrough",
+    "commit": "86a34974a5cddb3441fa18ebd03d2399a2d624b8",
+    "tree": "6611db1611b534fc781f689f269df90d83a89fdf",
+    "latest_commit_subject": "Algorithm walkthrough: the Three-Block Radical Completion Theorem proved in Lean",
+    "root_entries": [
+      {
+        "path": ".gitignore",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fa2240ed1c862d4404fc98cf41c0b15e08dee1e4"
+      },
+      {
+        "path": "1-obl-language",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "a64bb51763fd4356a64b49746913ee94714adc5e"
+      },
+      {
+        "path": "2-core-and-proofs",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "55e71722571fb9fa888577cb9cfc1b9362bc5096"
+      },
+      {
+        "path": "3-studies",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9db0ca1594afbfa95326f3a5e90eee59b65d3adf"
+      },
+      {
+        "path": "4-outside-problems",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d4e3db25c5ce285d22bab854892b6a0d24c9512f"
+      },
+      {
+        "path": "5-conversations",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "6917b41edc2b311380caeb406a822e4e62ca82ed"
+      },
+      {
+        "path": "6-older",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b823dc37a422081d3a325bacb600bcb0ffaa56aa"
+      },
+      {
+        "path": "7-background",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9285cdfe91c0683864259f726eca71a5ff299a32"
+      },
+      {
+        "path": "AGENTS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cb7959d840d4af5f13071dac50d28159502452d5"
+      },
+      {
+        "path": "CLAUDE.md",
+        "mode": "120000",
+        "type": "blob",
+        "sha": "47dc3e3d863cfb5727b87d785d09abf9743c0a72"
+      },
+      {
+        "path": "COLLECTION-LOG.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fed938c59b0d1bf7b3d663d6b99e149f2a7ac0da"
+      },
+      {
+        "path": "START-HERE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "493df7e9f1674a62ea5c2343758c093305bc2232"
+      },
+      {
+        "path": "algorithm-20261223",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "043c1b73b8d1bfe50fea52bc0042a6dd2cdfa99e"
+      },
+      {
+        "path": "deep-pass-20261222",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "c53f3220416a092f4a07033ec7b1c8ccb43bf09f"
+      },
+      {
+        "path": "inventory-20261222",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "8e07c771c7de776d71abfbfe9d11293e83704066"
+      },
+      {
+        "path": "new",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "420d9b0e476681547de461bd63caddc8906988ac"
+      },
+      {
+        "path": "rejoin.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "58be024e6685f004a333b448f74b3c7647c7a383"
+      }
+    ]
+  },
+  {
+    "branch": "claude/obelisk-framework-walkthrough",
+    "commit": "b72d15c886786aa9f856e1f567b777aa6c9d44a8",
+    "tree": "c8e01ecfa32a73fe0adf3569a12462dd6e1738a0",
+    "latest_commit_subject": "Step 85: F14's line is for the pure fragment (Maldacena review)",
+    "root_entries": [
+      {
+        "path": ".gitignore",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fa2240ed1c862d4404fc98cf41c0b15e08dee1e4"
+      },
+      {
+        "path": "1-obl-language",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "a64bb51763fd4356a64b49746913ee94714adc5e"
+      },
+      {
+        "path": "2-core-and-proofs",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "55e71722571fb9fa888577cb9cfc1b9362bc5096"
+      },
+      {
+        "path": "3-studies",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9db0ca1594afbfa95326f3a5e90eee59b65d3adf"
+      },
+      {
+        "path": "4-outside-problems",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d4e3db25c5ce285d22bab854892b6a0d24c9512f"
+      },
+      {
+        "path": "5-conversations",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "e5e88a83bba09fb213937816ab5a57ed2adcf24c"
+      },
+      {
+        "path": "6-older",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b823dc37a422081d3a325bacb600bcb0ffaa56aa"
+      },
+      {
+        "path": "7-background",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9285cdfe91c0683864259f726eca71a5ff299a32"
+      },
+      {
+        "path": "AGENTS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "95144975ab2151526630e31d59dbbf6411e86d82"
+      },
+      {
+        "path": "CLAUDE.md",
+        "mode": "120000",
+        "type": "blob",
+        "sha": "47dc3e3d863cfb5727b87d785d09abf9743c0a72"
+      },
+      {
+        "path": "COLLECTION-LOG.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fed938c59b0d1bf7b3d663d6b99e149f2a7ac0da"
+      },
+      {
+        "path": "START-HERE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "493df7e9f1674a62ea5c2343758c093305bc2232"
+      },
+      {
+        "path": "deep-pass-20261222",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "c53f3220416a092f4a07033ec7b1c8ccb43bf09f"
+      },
+      {
+        "path": "framework-20261223",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "e2e1de1398a2327a3951034fe9053d9b4e4401d9"
+      },
+      {
+        "path": "inventory-20261222",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "8e07c771c7de776d71abfbfe9d11293e83704066"
+      },
+      {
+        "path": "new",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "420d9b0e476681547de461bd63caddc8906988ac"
+      },
+      {
+        "path": "rejoin.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "58be024e6685f004a333b448f74b3c7647c7a383"
+      }
+    ]
+  },
+  {
+    "branch": "claude/obl-language-walkthrough",
+    "commit": "6598762c628c6bd8f236426c5037494fb8a458ba",
+    "tree": "fd4a311031e3d73dbb5dfac7a6738f4c5a33c9d3",
+    "latest_commit_subject": "The Markov claim for wiring: the record's witness, update law and count table all hold; G and K fix the wiring up to 6 expressions; pairwise bits fail Markov whenever ambiguous (Wiring.lean, wiring_checks.py)",
+    "root_entries": [
+      {
+        "path": ".gitignore",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fa2240ed1c862d4404fc98cf41c0b15e08dee1e4"
+      },
+      {
+        "path": "1-obl-language",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "a64bb51763fd4356a64b49746913ee94714adc5e"
+      },
+      {
+        "path": "2-core-and-proofs",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "55e71722571fb9fa888577cb9cfc1b9362bc5096"
+      },
+      {
+        "path": "3-studies",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9db0ca1594afbfa95326f3a5e90eee59b65d3adf"
+      },
+      {
+        "path": "4-outside-problems",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d4e3db25c5ce285d22bab854892b6a0d24c9512f"
+      },
+      {
+        "path": "5-conversations",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "e5e88a83bba09fb213937816ab5a57ed2adcf24c"
+      },
+      {
+        "path": "6-older",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b823dc37a422081d3a325bacb600bcb0ffaa56aa"
+      },
+      {
+        "path": "7-background",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9285cdfe91c0683864259f726eca71a5ff299a32"
+      },
+      {
+        "path": "AGENTS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cb7959d840d4af5f13071dac50d28159502452d5"
+      },
+      {
+        "path": "CLAUDE.md",
+        "mode": "120000",
+        "type": "blob",
+        "sha": "47dc3e3d863cfb5727b87d785d09abf9743c0a72"
+      },
+      {
+        "path": "COLLECTION-LOG.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fed938c59b0d1bf7b3d663d6b99e149f2a7ac0da"
+      },
+      {
+        "path": "START-HERE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "493df7e9f1674a62ea5c2343758c093305bc2232"
+      },
+      {
+        "path": "deep-pass-20261222",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "c53f3220416a092f4a07033ec7b1c8ccb43bf09f"
+      },
+      {
+        "path": "inventory-20261222",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "8e07c771c7de776d71abfbfe9d11293e83704066"
+      },
+      {
+        "path": "new",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "420d9b0e476681547de461bd63caddc8906988ac"
+      },
+      {
+        "path": "obl-20261223",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "a35f0a72de4a1783140512798d7452a80f3ad0d4"
+      },
+      {
+        "path": "rejoin.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "58be024e6685f004a333b448f74b3c7647c7a383"
+      }
+    ]
+  },
+  {
+    "branch": "claude/turok-files",
+    "commit": "de71ca825027c68ec1de9d87dbfd086c998cdf89",
+    "tree": "ec4ca9fbb70a92eb017038e4f8c3c1bb07232b45",
+    "latest_commit_subject": "Turok session: why stage 1 needs no carry digit (1 .obl)",
+    "root_entries": [
+      {
+        "path": ".gitignore",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fa2240ed1c862d4404fc98cf41c0b15e08dee1e4"
+      },
+      {
+        "path": "1-obl-language",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "a64bb51763fd4356a64b49746913ee94714adc5e"
+      },
+      {
+        "path": "2-core-and-proofs",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "55e71722571fb9fa888577cb9cfc1b9362bc5096"
+      },
+      {
+        "path": "3-studies",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9db0ca1594afbfa95326f3a5e90eee59b65d3adf"
+      },
+      {
+        "path": "4-outside-problems",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d4e3db25c5ce285d22bab854892b6a0d24c9512f"
+      },
+      {
+        "path": "5-conversations",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "e5e88a83bba09fb213937816ab5a57ed2adcf24c"
+      },
+      {
+        "path": "6-older",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b823dc37a422081d3a325bacb600bcb0ffaa56aa"
+      },
+      {
+        "path": "7-background",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9285cdfe91c0683864259f726eca71a5ff299a32"
+      },
+      {
+        "path": "AGENTS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "95144975ab2151526630e31d59dbbf6411e86d82"
+      },
+      {
+        "path": "CLAUDE.md",
+        "mode": "120000",
+        "type": "blob",
+        "sha": "47dc3e3d863cfb5727b87d785d09abf9743c0a72"
+      },
+      {
+        "path": "COLLECTION-LOG.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fed938c59b0d1bf7b3d663d6b99e149f2a7ac0da"
+      },
+      {
+        "path": "START-HERE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "493df7e9f1674a62ea5c2343758c093305bc2232"
+      },
+      {
+        "path": "deep-pass-20261222",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "c53f3220416a092f4a07033ec7b1c8ccb43bf09f"
+      },
+      {
+        "path": "framework-20261223",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "2f6314b9cbb416a6dbba6b9f00551e6510fcb8ca"
+      },
+      {
+        "path": "inventory-20261222",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "8e07c771c7de776d71abfbfe9d11293e83704066"
+      },
+      {
+        "path": "new",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "420d9b0e476681547de461bd63caddc8906988ac"
+      },
+      {
+        "path": "rejoin.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "58be024e6685f004a333b448f74b3c7647c7a383"
+      }
+    ]
+  },
+  {
+    "branch": "claude/vibrant-mccarthy-nh87j8",
+    "commit": "a05821e6f8f8ae3a91f13b50fdab879ec0693452",
+    "tree": "488cc25c319bdf1c0c8c298692b005e15a171825",
+    "latest_commit_subject": "Second session: the cards of the other 2,849 program files joined to the thread",
+    "root_entries": [
+      {
+        "path": ".gitignore",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fa2240ed1c862d4404fc98cf41c0b15e08dee1e4"
+      },
+      {
+        "path": "1-obl-language",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "a64bb51763fd4356a64b49746913ee94714adc5e"
+      },
+      {
+        "path": "2-core-and-proofs",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "55e71722571fb9fa888577cb9cfc1b9362bc5096"
+      },
+      {
+        "path": "3-studies",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9db0ca1594afbfa95326f3a5e90eee59b65d3adf"
+      },
+      {
+        "path": "4-outside-problems",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d4e3db25c5ce285d22bab854892b6a0d24c9512f"
+      },
+      {
+        "path": "5-conversations",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "e5e88a83bba09fb213937816ab5a57ed2adcf24c"
+      },
+      {
+        "path": "6-older",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b823dc37a422081d3a325bacb600bcb0ffaa56aa"
+      },
+      {
+        "path": "7-background",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9285cdfe91c0683864259f726eca71a5ff299a32"
+      },
+      {
+        "path": "AGENTS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cb7959d840d4af5f13071dac50d28159502452d5"
+      },
+      {
+        "path": "CLAUDE.md",
+        "mode": "120000",
+        "type": "blob",
+        "sha": "47dc3e3d863cfb5727b87d785d09abf9743c0a72"
+      },
+      {
+        "path": "COLLECTION-LOG.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fed938c59b0d1bf7b3d663d6b99e149f2a7ac0da"
+      },
+      {
+        "path": "START-HERE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "493df7e9f1674a62ea5c2343758c093305bc2232"
+      },
+      {
+        "path": "deep-pass-20261222",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "f8bcc2184c36bdda310202dc98b335cb343e183c"
+      },
+      {
+        "path": "inventory-20261222",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "8e07c771c7de776d71abfbfe9d11293e83704066"
+      },
+      {
+        "path": "new",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "420d9b0e476681547de461bd63caddc8906988ac"
+      },
+      {
+        "path": "rejoin.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "58be024e6685f004a333b448f74b3c7647c7a383"
+      }
+    ]
+  },
+  {
+    "branch": "main",
+    "commit": "243185caaf5a09a96cb0eba3c5782907bdcf5c40",
+    "tree": "5896fb474fbaffb1026c4eea7524415ddc91886f",
+    "latest_commit_subject": "Add checksum, file list and log entry for the 08:42 Codex recovery files",
+    "root_entries": [
+      {
+        "path": ".gitignore",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b52672d1f41770600cf83d0acbe78800dd5f7d08"
+      },
+      {
+        "path": "20261222-codex-recovery-additions",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "0121160a2d1261e0a764f810a95010a51cc5e9c4"
+      },
+      {
+        "path": "20261222-codex-recovery-master-drive-latest.sha256",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ee8c7af9bc499cfa96161bb3d068d9d0a63cd78b"
+      },
+      {
+        "path": "20261222-codex-recovery-master-drive-latest",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "772a1e4bbffa2e6b47f925c4d71aa9f76b7ff5fb"
+      },
+      {
+        "path": "20261222-codex-recovery-master.sha256",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5cb900dcdfb01ebba67970df42aad02016770644"
+      },
+      {
+        "path": "20261222-drive-exports-obelisk-parts.sha256",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "08dfc88a33a966915d1b5f4f2e438d90bc56108c"
+      },
+      {
+        "path": "20261222-drive-exports-obelisk-parts",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "03d59d0bce96a7f3b4dc1411943a3f55f319b8ab"
+      },
+      {
+        "path": "20261222-drive-obelisk.sha256",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "aa6e853e6df6aaa69104f642a4b4d05708b9bb4a"
+      },
+      {
+        "path": "20261222-drive-obelisk",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "dcd7c1d9b0c7cbac1dc1990d34c8d356c26a26b8"
+      },
+      {
+        "path": "20261222-observatory-context-NOT-AUTHORITATIVE",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d5aa3aec8ead1b2a06a9a36bdbdb56a69a3c7c57"
+      },
+      {
+        "path": "20261222-repo-Obelisk_real",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "6a3a7eaa2a72ecaba5dfbe3af291736baa253026"
+      },
+      {
+        "path": "20261222-repo-meridian",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "3c669a17bdf1dd6520df1a32657cd9b738f4d70c"
+      },
+      {
+        "path": "20261222-repo-obelisk-obl-foundations",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "de55765f3bcbf8ebb473be8edce5e65479177f75"
+      },
+      {
+        "path": "20261222-repo-obelisk-palomar",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "0f570b2fd93c205b869f53b11bf7a8aea6a483a7"
+      },
+      {
+        "path": "20261222-repo-obelisk-public",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "82afd8308900e31a18af49f9cedcc5407296040d"
+      },
+      {
+        "path": "20261222-repo-obelisk-research-20261220",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "76b131c38d2429b608d11b248eaab08452a2667b"
+      },
+      {
+        "path": "20261222-repo-obelisk-theory",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "565733f799ee9afbfbe87e0836c4ed42d2c76b1d"
+      },
+      {
+        "path": "20261222-repo-obelisk-v3",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "5728921d3a297948cda684cdefa0755059009815"
+      },
+      {
+        "path": "20261222-repo-obelisk-v4",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "060b360e9e118f2d9f831af92142cba99c3905dd"
+      },
+      {
+        "path": "20261222-repo-obelisk-v5",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "8a5e2bb8b62e07af1e6be418c871561cce23e2da"
+      },
+      {
+        "path": "20261222-repo-obelisk-v6",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "719c67e22d55517706be4725b1d2b1a32f8da666"
+      },
+      {
+        "path": "20261222-repo-obelisk-v7-ship",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "20f298c1d6b52c7eb517c42ad96a4c406eafc236"
+      },
+      {
+        "path": "20261222-repo-oblsk",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "933f883b0dbf771f269f0efbfd95a4deefdd068a"
+      },
+      {
+        "path": "20261222-repo-oblsk3d",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "717eaad40c77f44142a04e8b698965a5a4758038"
+      },
+      {
+        "path": "20261222-repo-quantum-obelisk",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "93764f8128409d2f04897fb28b9af0c5e0c6acab"
+      },
+      {
+        "path": "20261222-this-mac.sha256",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "044f3e4379d7c327f13966bdd3ed72bfcf722c41"
+      },
+      {
+        "path": "20261222-this-mac",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "34ce2d55ceea74fbbb9a1dd469a7982b85ecd710"
+      },
+      {
+        "path": "AGENTS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cb7959d840d4af5f13071dac50d28159502452d5"
+      },
+      {
+        "path": "CLAUDE.md",
+        "mode": "120000",
+        "type": "blob",
+        "sha": "47dc3e3d863cfb5727b87d785d09abf9743c0a72"
+      },
+      {
+        "path": "COLLECTION-LOG.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fed938c59b0d1bf7b3d663d6b99e149f2a7ac0da"
+      },
+      {
+        "path": "rejoin.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "58be024e6685f004a333b448f74b3c7647c7a383"
+      }
+    ]
+  }
+]

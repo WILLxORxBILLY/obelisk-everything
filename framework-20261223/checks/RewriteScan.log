@@ -1,0 +1,15 @@
+items 2, start pairs [(0, 1)]: all orders -> different tables: 1; pairs left [1]; orders with a merge 0; same table as start in all: True
+items 3, start pairs [(1, 2)]: all orders -> different tables: 1; pairs left [1]; orders with a merge 0; same table as start in all: True
+items 3, start pairs [(0, 2), (1, 2)]: all orders -> different tables: 1; pairs left [2]; orders with a merge 12; same table as start in all: True
+items 3, start pairs [(0, 1), (0, 2), (1, 2)]: all orders -> different tables: 2; pairs left [2, 3]; orders with a merge 384; same table as start in all: False
+items 4, start pairs [(2, 3)]: all orders -> different tables: 1; pairs left [1]; orders with a merge 0; same table as start in all: True
+items 4, start pairs [(1, 3), (2, 3)]: all orders -> different tables: 1; pairs left [2]; orders with a merge 12; same table as start in all: True
+items 4, start pairs [(0, 3), (1, 3), (2, 3)]: all orders -> different tables: 3; pairs left [3, 4, 5]; orders with a merge 414; same table as start in all: False
+items 4, start pairs [(1, 2), (1, 3), (2, 3)]: all orders -> different tables: 2; pairs left [2, 3]; orders with a merge 384; same table as start in all: False
+items 4, start pairs [(0, 3), (1, 2)]: all orders -> different tables: 1; pairs left [2]; orders with a merge 0; same table as start in all: True
+items 4, start pairs [(0, 3), (1, 2), (2, 3)]: all orders -> different tables: 2; pairs left [3, 4]; orders with a merge 0; same table as start in all: False
+items 4, start pairs [(0, 3), (1, 2), (1, 3), (2, 3)]: all orders -> different tables: 3; pairs left [3, 4, 6]; orders with a merge 0; same table as start in all: False
+items 4, start pairs [(0, 2), (0, 3), (1, 2), (1, 3)]: all orders -> different tables: 3; pairs left [3, 4, 5]; orders with a merge 30416; same table as start in all: False
+items 4, start pairs [(0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]: sampled orders -> different tables: 3; pairs left [3, 4, 5]; orders with a merge 17149; same table as start in all: False
+items 4, start pairs [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]: sampled orders -> different tables: 3; pairs left [3, 4, 6]; orders with a merge 0; same table as start in all: False
+as stated: from one x and one y the order is unread and nothing merges; from three mutually other items the order is read

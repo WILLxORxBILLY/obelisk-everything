@@ -1,0 +1,30 @@
+== 1. One F18 turn on m positive pairs: profile (Y,U), actor (A,C), L = A.U + C.Y, O = Y + L A
+ m=1: Y is O or O+A in every case; H(Y | O, actor) = 0.500000 (record: 0.500000); Pr(Y = O) = 3/4 (record: 3/4); H(Y | O) = 0.811278 (record formula: 0.811278)
+      question s.Y, actor hidden: d^2 = 0, U = 3/4, V = 1/4, H = 0.811278   (record: U = 1 - p^2 = 3/4, V = p^2 = 1/4, H = 0.811278)
+      question s.Y, actor kept: d^2 = 0, U = 1/2, V = 1/2, H = 0.500000   (each fibre is forced or balanced)
+ m=2: Y is O or O+A in every case; H(Y | O, actor) = 0.750000 (record: 0.750000); Pr(Y = O) = 5/8 (record: 5/8); H(Y | O) = 1.548795 (record formula: 1.548795)
+      question s.Y, actor hidden: d^2 = 0, U = 3/4, V = 1/4, H = 0.811278   (record: U = 1 - p^2 = 3/4, V = p^2 = 1/4, H = 0.811278)
+      question s.Y, actor kept: d^2 = 0, U = 1/2, V = 1/2, H = 0.500000   (each fibre is forced or balanced)
+ m=3: Y is O or O+A in every case; H(Y | O, actor) = 0.875000 (record: 0.875000); Pr(Y = O) = 9/16 (record: 9/16); H(Y | O) = 2.216917 (record formula: 2.216917)
+      question s.Y, actor hidden: d^2 = 0, U = 3/4, V = 1/4, H = 0.811278   (record: U = 1 - p^2 = 3/4, V = p^2 = 1/4, H = 0.811278)
+      question s.Y, actor kept: d^2 = 0, U = 1/2, V = 1/2, H = 0.500000   (each fibre is forced or balanced)
+== 2. The operators: P = mean over fibres, T = multiply by the sign, J = 2P - I
+ Fork identity D = P T^2 P - (P T P)^2 = L*L with L = (I-P) T P: max error 0.0e+00
+ D multiplies each fibre by its own unresolved variance 1 - m_r^2: True;  <1, D 1> = 0.750000 = U (3/4)
+ actors with s.A = 1 only: every fibre is balanced; |P T P| = 0.0e+00; on the space made by the record functions and their signed copies: |JT + TJ| = 4.1e-32, |(JT)^2 + I| = 5.6e-16
+ all actors: some fibres are forced, and P T P is not zero: |P T P| = 0.25
+== 3. Known compositions: missing answers = m - j, j = dim(gR meet R)
+ 600 random compositions: on every fibre the original answers take exactly 2^(m-j) values, all equally often: True; cases seen (m, j): {(2, 0): 101, (2, 1): 127, (2, 2): 72, (3, 0): 69, (3, 1): 103, (3, 2): 73, (3, 3): 55}
+== 4. The return law as a coordinate: a question that was forced, after n known turns
+ m=2: share of forced (V) = F_n = ['1', '1/2', '5/16', '31/128', '221/1024', '1687/8192']; share of balanced (U) = 1 - F_n; mean missing entropy = 1 - F_n bit
+ m=3: share of forced (V) = F_n = ['1', '1/2', '9/32', '95/512', '1177/8192', '16431/131072']; share of balanced (U) = 1 - F_n; mean missing entropy = 1 - F_n bit
+ m=6: share of forced (V) = F_n = ['1', '1/2', '65/256', '4351/32768', '306881/4194304', '23527807/536870912']; share of balanced (U) = 1 - F_n; mean missing entropy = 1 - F_n bit
+ one turn (n = 1), actor kept: V = 1/2. Actor hidden: V = 1/4. Keeping the actor moves the point from p^2 to p.
+== 5. Join with the arithmetic results
+ the pair of lengths 5 and 12, equal weight, record = 4 means, question = which length: U = 1, V = 0, H = 1 bit
+ the pair of lengths 5 and 12, equal weight, record = 5 means, question = which length: U = 0, V = 1, H = 0 bit
+ a list of 15 entries: the parity sign of a random entry has d = |E|/L = 1/15, so d^2 = 1/225 and H = h2((1+d)/2) = 0.996792 bit; four means of the list force this number (NEW-RESULTS 2e)
+== 6. The angle on each fibre: J T turns the plane of (record function, its signed copy) by a, with cos a = m_r
+ one turn, m = 2, actor hidden: J T is a rotation on every such plane (largest error 1.0e-15); angles in degrees: [60.0, 120.0]
+ one turn, m = 2, actor kept: J T is a rotation on every such plane (largest error 0.0e+00); angles in degrees: [0.0, 90.0, 180.0]
+ entropy as a function of cos^2 a is concave (largest second difference -6.0e-10), and h2((1+m)/2) >= 1 - m^2 (least gap 0.0e+00); so U <= H(X|R) <= h2((1 + sqrt(1-U))/2)

@@ -1,0 +1,18 @@
+# 31. When "free" is itself an answer. Register: F15, F16. Joined to 26-Ask.
+# A saw p. B saw r. Both know who saw what. Nothing else is told but "free"
+model Hearing { case 4 }
+read one = [1, 1, 1, 1]
+read p = [0, 0, 1, 1]
+read r = [0, 1, 0, 1]
+# The question needs change: are both 1? A says "free" when turning r would turn the answer
+read both = change(p, r)
+read a_free = other(both, change(p, other(one, r)))
+prove force(r, 1, both, "free")
+prove force(change(r, a_free), 1, both, 1)
+# B did not have it, heard "I do not have it", and now it has it. So here one more round can bring something
+# The question is made with other alone: do they differ? A says "free" always. Hearing it changes nothing
+read differ = other(p, r)
+read a_free_2 = other(differ, other(p, other(one, r)))
+prove force(one, 1, a_free_2, 1)
+prove force(change(r, a_free_2), 1, differ, "free")
+prove force(change(other(one, r), a_free_2), 1, differ, "free")

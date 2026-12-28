@@ -1,0 +1,40 @@
+// Section 10, claim 2. For each profile x and every actor y on the charge plane (F5):
+// coef = compare(x, y), the coefficient of the turn T_y x = x + B(y,x) y (F18; B symmetric, F2);
+// old = compare(x, T_y x), the reading of the turned profile by x's former value (F8);
+// self = compare(x, x) = 0 (F2 self-silence). The turn changes x exactly when old reads 1.
+model StepSeen {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+both = other(a,b)
+neither = other(a,a)
+case act_a = [a,b,both,neither]
+case turned_a = [turn(a,a),turn(b,a),turn(both,a),turn(neither,a)]
+read coef_a = compare(a,act_a)
+read old_a = compare(a,turned_a)
+read self_a = compare(a,[a,a,a,a])
+case act_b = [a,b,both,neither]
+case turned_b = [turn(a,b),turn(b,b),turn(both,b),turn(neither,b)]
+read coef_b = compare(b,act_b)
+read old_b = compare(b,turned_b)
+read self_b = compare(b,[b,b,b,b])
+case act_both = [a,b,both,neither]
+case turned_both = [turn(a,both),turn(b,both),turn(both,both),turn(neither,both)]
+read coef_both = compare(both,act_both)
+read old_both = compare(both,turned_both)
+read self_both = compare(both,[both,both,both,both])
+prove covers(coef_a,old_a)
+prove covers(old_a,coef_a)
+prove force(coef_a,1,old_a,1)
+prove force(coef_a,0,old_a,0)
+prove force(coef_a,1,self_a,0)
+prove covers(coef_b,old_b)
+prove covers(old_b,coef_b)
+prove force(coef_b,1,old_b,1)
+prove force(coef_b,0,old_b,0)
+prove force(coef_b,1,self_b,0)
+prove covers(coef_both,old_both)
+prove covers(old_both,coef_both)
+prove force(coef_both,1,old_both,1)
+prove force(coef_both,0,old_both,0)
+prove force(coef_both,1,self_both,0)

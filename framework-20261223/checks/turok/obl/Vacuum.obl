@@ -1,0 +1,20 @@
+# The vacuum decides.  Agent-written, 2026-12-26.  Eight words only.
+# Vacua by the sign of their length q; "tuned" is the special case zeta=1/2 with q=0; "mixed" has q>0 but no swap.
+# attract: the total Einstein coefficient is positive.  zero: it is zero.  swap: a positive swap leaves the whole world unchanged.
+# safe: scan.py and scan2.py.  size: the family also contains a detector for the size phi.
+model Vacua { case [turok, tuned, positive, mixed, negative, turok_size, positive_size, negative_size] }
+read attract = [0,0,0,0,1,0,0,1]
+read zero    = [1,1,0,0,0,1,0,0]
+read swap    = [0,0,1,0,0,0,1,0]
+read size    = [0,0,0,0,0,1,1,1]
+read safe    = [1,1,1,0,0,0,0,0]
+prove force(attract,1,safe,0)
+prove force(size,1,safe,0)
+prove force(swap,1,attract,0)
+prove force(zero,1,attract,0)
+refute covers([attract], safe)
+refute covers([attract,size], safe)
+refute covers([zero,swap], safe)
+prove covers([zero,swap,size], safe)
+prove force(zero,1,safe,"free")
+prove force(swap,1,safe,"free")

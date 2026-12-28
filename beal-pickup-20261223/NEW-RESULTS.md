@@ -1,0 +1,2337 @@
+# Beal session: work picked up on 2026-12-23
+
+Agent-written. Source: `01-previous/Beal-arc.md` and eight Beal supplements inside the
+Codex recovery zips of this collection. The session's last visible state (footer 10:47 AM)
+is a started, unfinished step: "turning the existence proof into an algorithm operating on
+moments alone". No result of that step is in the record.
+
+Method, as the record states it (F15, F16, and the six steps): say what is admissible, say
+what the record keeps, find two cases that collide, ask if they differ on what is required,
+find the least added distinction that separates them, repeat after composition.
+
+Status words used here:
+- **proved here** = a written proof is in this file. It is not Lean-checked.
+- **computed here** = exact integer or rational arithmetic, script in this folder.
+- Nothing here is a Lean result. Nothing here was run through `obelisk-lang` (it does not
+  build from this collection: its `obelisk-core` crate is not here).
+
+---
+
+## 1. B16 finished: the decoder that reads the moments only
+
+**Setting (from the record).** p is a prime, p >= 5. A list has length p and is not
+constant, or it has length m with p not dividing m and 0 < m < p(p-1)/2. Entries are
+rational and can repeat. The record R is the ordinary power means M_1 .. M_{p-1}. The query
+q is "which length". The Beal session proved R forces q (Lean-reported), so a decoder
+exists. It did not give the decoder.
+
+**The decoder.** Input: the p-1 means, nothing else. It does not use m.
+
+1. Compute the central moments mu_2 .. mu_{p-1} from the means (binomial formula).
+   If all are zero the list is constant.
+2. For each j let v_j be the exponent of p in mu_j (negative if p is in the denominator).
+   Let the scale be e = the least value of floor(v_j / j).
+3. Test 1: v_j >= (e+1) j - 1 for every j.
+4. Test 2: v_j = e j for every j, and the residues nu_j = mu_j / p^(e j) mod p have the
+   form nu_j = (1 - j) sigma^j for one nonzero sigma. (sigma = nu_3 / (2 nu_2).)
+5. Answer "length p" if Test 1 or Test 2 holds. If not, answer "not length p".
+
+Cost: about p^2 exact operations. There is no search.
+
+**Theorem (proved here).** (i) Every nonconstant rational list of length p gets the answer
+"length p". (ii) No rational list of length m gets it, for every m with p not dividing m
+and m < p(p-1)/2. One decoder serves all such m at the same time.
+
+**Proof.** Write the list as x_i = x_1 + p^k u_i, where k is the largest exponent for which
+all u_i are p-integral. Then the u_i are not all congruent mod p. Central moments do not
+change under a shift, and a factor p^k multiplies mu_j by p^(k j).
+
+*Length p.* Let s = sum of the u_i.
+- If p does not divide s: the mean has one p in its denominator. A direct expansion gives
+  mu_j = p^((k-1) j) * t_j with t_j congruent to (1 - j)(-s)^j mod p. For 2 <= j <= p-1
+  this is not zero mod p. So v_j = (k-1) j exactly, e = k-1, and Test 2 holds with
+  sigma = -s.
+- If p divides s: the mean is p-integral. Let z_i = u_i - mean. Then
+  mu_j = p^(k j - 1) * (sum of z_i^j). So v_j >= k j - 1 for all j. If all the sums were
+  divisible by p for j = 1 .. p-1, then the count of entries in each nonzero residue class
+  would be divisible by p (Vandermonde), so with only p entries all would be in one class.
+  That is excluded. So v_j = k j - 1 for some j, e = k-1, and Test 1 holds.
+
+*Length m.* Now the mean is p-integral because p does not divide m. Let z_i = u_i - mean
+and let c_r be the number of z_i in residue class r. Then mu_j = p^(k j) * beta_j with
+beta_j congruent to (1/m) * sum of c_r r^j.
+- Test 1 would need v(beta_j) >= j - 1 for all j. Then first c_r is divisible by p for all
+  nonzero r. Let S be the set of nonzero classes that occur; each has at least p entries,
+  so S has at most (p-3)/2 members when m < p(p-1)/2. For r in S take the polynomial
+  f = g * (1 - (g'(r)/g(r)) (x - r)), with g = x^3 * product over t in S, t not r, of
+  (x - t)^2. Its degree is at most p-1 and its lowest term has degree 3. The sums of z^j
+  for j >= 3 are divisible by p^2, so the sum of f(z_i) is divisible by p^2. Every class
+  other than r contributes 0 mod p^2 and class r contributes c_r f(r). So p^2 divides c_r,
+  and c_r <= m < p^2 gives c_r = 0. So all z_i are congruent to 0, which is excluded.
+  (This is the record's own residue-isolation step.)
+- Test 2 would need, after the same step, e = k and (1/m) sum c_r r^j = (1 - j) sigma^j for
+  j = 2 .. p-1. With the two exact facts sum c_r = m and sum c_r r = 0 this is a full
+  Vandermonde system. Its solution is c_r = m sigma / (r - sigma) mod p for r not sigma.
+  These p-1 residues are a permutation of 1 .. p-1, so the counts add to at least
+  p(p-1)/2 > m. Contradiction. (This is the record's reciprocal vector.)
+
+**Checks (computed here, `b16_decoder.py`).** Every list in a box for p = 5: 1,992
+nonconstant lists of length 5 and 7,721 lists of lengths 1, 2, 3, 4, 6, 7, 8, 9: 0 errors,
+0 shared records. Random lists with rational shifts and scales that contain p: 49,000 of
+length p and 49,000 of other lengths, for p = 5, 7, 11, 13: 0 errors.
+
+**In .obl form.** `B16-decoder.obl`: 451 cases, four reads. `refute covers(means3,
+length_is_five)`, `prove covers([means3, mean4], length_is_five)`, `prove covers(decoder,
+length_is_five)` and six more: 9 of 9 hold under F15/F16 (`obl_mini.py`, which also passes
+13 of 13 on the collection's `Four.obl`).
+
+**The six steps on this result.**
+- Admissible: the two length classes above. Record: the first p-2 means.
+- Collision: at p = 5, (0,1,2,3,4) and (0,2,2,4) have the same means 2, 6, 20. They differ
+  on the query. (For p = 7 the record's own pair of lengths 7 and 15 agrees on five means.)
+- Least added distinction: one more power mean. Then the record forces the length, and the
+  decoder above computes it.
+- After composition: a shift or a rational scale of the list does not change the answer.
+  All allowed m can be mixed in one set of alternatives.
+
+## 2. B16 range: a second forcing law, and where the forcing stops
+
+### 2a. The parity theorem (new, proved here)
+
+**Theorem.** Take two lists of rational numbers with lengths n and m that have no common
+factor. If their power means 1 .. J are equal and n·m < 2^J, both lists are constant.
+
+So the record of J power means forces the length as soon as 2^J is larger than the product
+of the two lengths. The lengths do not need to be prime.
+
+**Proof.** Multiply by a common denominator: the lists are integer lists a (length n) and b
+(length m). Equal means 1..J say that n·(sum of b_i^j) = m·(sum of a_i^j) for j = 0..J.
+So the polynomial D(X) = n·(sum of X^(b_i)) - m·(sum of X^(a_i)) and its first J
+derivatives are zero at X = 1, and D(X) = (X - 1)^(J+1) Q(X) with integer Q. Put X = -1.
+Let E be (number of even entries) - (number of odd entries). Then
+
+    n·E_b - m·E_a is divisible by 2^(J+1).
+
+Its size is at most 2nm < 2^(J+1), so n·E_b = m·E_a. No common factor: n divides E_a, and
+E_a has the parity of n and size at most n, so E_a = n or -n, and then E_b = m or -m with
+the same sign. All entries of both lists have one parity. Subtract it, halve, and repeat:
+the differences of the entries are divisible by every power of 2. Both lists are constant.
+
+**Check (computed here, `b16_parity_check.py`).** 14 pairs of lengths with n·m < 2^J, every
+pair of integer lists in a box: 0 shared records. Control, one mean fewer: lengths 5 and 4
+with three means share 14 records in the box, for example (0,1,2,3,4) and (0,2,2,4).
+
+**What it does to B16.** With the record's J = p - 1 means:
+
+| p | record's range (m below) | parity range (m up to) |
+|---|---|---|
+| 5 | 10 | 3 |
+| 7 | 21 | 9 |
+| 11 | 55 | 93 |
+| 13 | 78 | 315 |
+| 17 | 136 | 3,855 |
+| 23 | 253 | 182,361 |
+| 31 | 465 | 34,636,833 |
+
+- From p = 11 on, the parity range is larger than the triangular range, and it grows like
+  2^p / p. The triangular bound is the right bound only for small primes.
+- The record's largest table rows need far fewer observations than p - 1 means:
+  (p, m) = (23, 252): 13 means, not 22. (29, 405): 14, not 28. (31, 464): 14, not 30.
+  (101, 5049): 19, not 100.
+- Real lists do not obey this. The record has real pairs of combined length k + 2 or
+  k + 3 that agree on k - 1 means. Rational lists with lengths that have no common factor
+  need n·m >= 2^(k-1). The real against rational gap of B16 is exponential, not 2.
+
+**Finer form.** When n·m >= 2^J the congruence can still have no solution other than
+"all one parity". For p = 5, J = 4 this happens at m = 11:
+5·E_b = 11·E_a (mod 32) gives E_b = 15·E_a (mod 32); E_a is 1, 3 or 5 up to sign, so E_b is
+15, 13 or 11 up to sign, and only 11 fits in a list of 11 entries. **So p = 5, m = 11 has no
+collision.** The same test (`b16_parity.py`) excludes, past the triangular number:
+p = 7: m = 22, 25, 29, 36, 43, 50, 57. p = 11: 83 of the 100 allowed lengths from 56 to 165.
+p = 13: all 144 allowed lengths from 79 to 234.
+
+**A whole class is protected (proved here).** For an odd length n and J means there is no
+collision at any length m = 2^J - n·t (t = 1, 2, ..). Reason: the parity congruence becomes
+E_b + t·E_a = 2^J modulo 2^(J+1), and the left side is at most m + t·n = 2^J in size, so
+it is 2^J or -2^J, which needs every entry of both lists to have one parity. For a prime p
+with J = p - 1 these are the lengths that leave remainder 1 on division by p, up to
+2^(p-1) - p: 11 for p = 5; 57 for p = 7; 1013 for p = 11; 4083 for p = 13.
+
+**Lengths come in classes.** If m has a collision, m + n has one too: add one more copy of
+the short list. So in each residue class modulo n the lengths with no collision are an
+initial run, and the question is where each run ends (`b16_parity_classes.out`).
+
+### 2b. Where collisions do exist (computed here, `b16_structured.py`)
+
+p = 5, four means. One example for each of the first three lengths:
+
+| length 5 | other list | its length |
+|---|---|---|
+| 0, 0, 5, 5, 10 | -1, -1, 1, 1, 3, 3, 3, 4, 7, 8, 10, 10 | 12 |
+| 0, 5, 10, 10, 20 | 0, 0, 3, 3, 4, 6, 6, 11, 12, 12, 15, 15, 16, 23 | 14 |
+| 0, 0, 5, 5, 15 | -1, -1, 0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 7, 12, 12, 16, 16 | 17 |
+
+In one small window (a = 5u with u up to 3, b from -2 to 17) the number of collisions is
+62 at m = 17, 6 at 18, 62 at 19, 18 at 21, 488 at 22, 136 at 23, 388 at 24, 420 at 26,
+2,494 at 27. The residue counts of the first example are exactly the reciprocal pattern of
+the proof in section 1 (1, 2, 3, 4 entries in four classes and 2 in the fifth), so that
+counting step is the true reason for the triangular bound at small p.
+
+**Theorem for p = 5 (complete).** Take a nonconstant rational list of length 5 and a
+rational list of length m, m not a multiple of 5. The four power means force the length
+exactly when m is one of
+
+    1, 2, 3, 4, 6, 7, 8, 9, 11, 16.
+
+For every other m there is a collision.
+
+| m | result | how |
+|---|---|---|
+| 1, 2, 3, 4, 6, 7, 8, 9 | no collision | the record's theorem (also the local tests, except 7) |
+| 11 | no collision | parity test, by hand (2a) |
+| 16 | no collision | exact 2-adic test at level 7, by machine (`b16_local2.py`) |
+| 12, 13, 14, 21 | collision | explicit pairs (`b16_p5_classification.py`) |
+| every other m | collision | add copies of the short list to one of the four pairs |
+
+The runs end at 16 (remainder 1), 7 (remainder 2), 8 (remainder 3) and 9 (remainder 4).
+`b16_p5_classification.py` rechecks the four pairs and builds a collision for each of the
+150 other lengths up to 200.
+
+- m = 16. The parity test leaves one pattern (all of b even, a mixed). The exact test with
+  the low 7 bits of every entry (sums of C(x,1..4) to precision 128, 64, 64, 16) has no
+  solution in lowest form. This is a finite exhaustive computation, not a short proof.
+  The same test excludes 8 at level 6 and 6 and 11 at level 5.
+- m = 13: (0, 10, 10, 25, 40) and (0, 1, 3, 6, 7, 9, 15, 18, 21, 25, 36, 37, 43) share the
+  means 17, 485, 16325, 594125. The reason it is rare: 13 is itself a prime, so the
+  argument of section 1 runs in the other direction. The first pattern is not possible
+  for five residues modulo 13 (0 of 6,188 multisets), and the second pattern leaves 209
+  residue patterns for the list of length 13 (three up to shift and scale). The example
+  has every residue modulo 13 once. `b16_m13.py`, `b16_m13_search.py`.
+
+**A correction to the earlier searches.** Each run of `b16_structured.py` covers the lists
+a = 5u whose largest u is exactly the stated value, not all values up to it. So "none
+found" in those outputs is weaker than it reads. It no longer matters for p = 5 (11 and 16
+are proved, 13 is found).
+
+**The state for p = 7, six means.** (Superseded by section 16: collisions exist, the first at m = 39.) No collision was known for p = 7 when this was written.
+- Runs (lengths with no collision, by remainder modulo 7): remainder 1 at least to 57
+  (the protected class of 2a); remainder 4 at least to 25 (parity test); remainders 2, 3,
+  5, 6 at least to 16, 17, 19, 20 (the record's theorem).
+- Exact tests that exclude nothing more: 2-adic level 6 with all six equations, level 7
+  with four, level 8 with three; 3-adic level 3 (`b16_local2_p7.out`).
+- A condition on the short list: it must have at least 4 distinct values. A list with at
+  most 3 distinct values is fixed by its first 6 moments (Gauss), so the other list would
+  be the same distribution and its length a multiple of 7.
+- Searches without a hit: m = 23, 24, 26, 27, 30 with a = 7u, largest u = 3; m = 23 with
+  largest u = 2 to 9 for the pattern "every residue modulo 23 once"; symmetric lists at
+  m = 30, 31, 33, 34 with entries up to 56 (`b16_p7_symmetric.out`).
+- Estimate (my count of unknowns against conditions, not a result): the number of
+  collisions with entries up to B is about B^(m-14) / (m! · 4·10^9). This passes 1 only
+  near m = 100 with B near 90. So the first collisions for p = 7 are probably long, dense
+  lists, out of reach of these searches. A lattice method on the multiplicities (they
+  satisfy 7 linear equations) is the tool to try next.
+
+### 2c. The least added distinction past the bound
+
+- By 2a, six means force the length for p = 5 against m = 12 (60 < 64), where four do not.
+- One more mean is already enough for the collisions of the reciprocal pattern: for a
+  list of length p whose sum is not divisible by p (after the normalisation of section 1),
+  the p-th central moment has residue sigma, not zero, and for the other list that residue
+  is (1/m)·(sum of c_r r^p) = (1/m)·(sum of c_r r) = 0. Example: (0,0,5,5,10) has fifth
+  power mean 21,250 and its partner of length 12 has 20,944.
+
+### 2d. The decoder in the new range (done for odd lengths)
+
+The decoder of section 1 reads the powers of p and is proved for the triangular range.
+This one reads the powers of 2. It is for candidate lengths that are odd, have no common
+factor, and satisfy 2·L·L' <= 2^J for each pair (one mean more than the forcing needs).
+
+**The decoder (`b16_parity_decoder.py`).** Input: the J means, nothing else.
+
+1. From the means, compute the moments of d = the difference of two independent draws
+   from the list. A shift of the list does not change them.
+2. Scale. For a trial exponent kappa, look at the numbers E[C(d / 2^kappa, j)] for
+   j = 1 .. J (C is the binomial coefficient; each is a fixed combination of the moments).
+   Take k = the largest kappa for which all of them have odd denominators.
+3. Balance. g = sum over j <= J of (-2)^j E[C(d / 2^k, j)].
+4. Answer the one candidate L for which g·L^2, modulo 2^(J+1), is the square of an odd
+   integer smaller than L in size.
+
+**Theorem (proved here).** For every nonconstant rational list of one of the candidate
+lengths, step 2 returns the power of 2 that is common to all differences of the entries,
+and step 4 returns the length of the list.
+
+**Proof.** Write the list as x = c + 2^k v, where k is the largest exponent for which all v
+are 2-adic integers. Then the v are not all of one parity. Let o be the number of odd v.
+
+*Step 2 finds k.* For kappa <= k the numbers d / 2^kappa are 2-adic integers, binomial
+coefficients of integers are integers, and the length is odd, so the test passes.
+If the test passes at kappa it passes at kappa - 1: the series for (1+t)^(2D) is the series
+for (1+t)^D at 2t + t^2, which has integer coefficients. So it is enough to show the test
+fails at kappa = k + 1. There D = d/2. Split the pairs by the parity of d:
+E[(1+t)^D] = A(t) + (1+t)^(1/2) B(t), where A and B have 2-integral coefficients and
+B(0) = 2·o·(L - o) / L^2 (the share of pairs with odd d). Let 2s = (1+t)^(1/2) - 1, so that
+2s·(2s + 2) = t. If the test passed, 2s·B would be 2-integral up to t^J. Put 2s·B = t·I.
+Then B = (2s + 2)·I, so I is 2-integral, 2s·I = B - 2I is 2-integral up to t^(J-1), and
+B(0) = 2·I(0). Repeat J times: B(0) is divisible by 2^J. But o·(L - o) has one odd factor
+and one even factor below L, so B(0) has at most 1 + log2(L) factors of 2, and
+J >= 1 + log2(L) + log2(L'). Contradiction.
+
+*Step 3.* At the true scale, d is the difference of two entries v, and
+sum over all j of (-2)^j C(d, j) = (1 - 2)^d = (-1)^d. The terms past J are divisible by
+2^(J+1). So g = E[(-1)^d] = (E[(-1)^v])^2 = (E/L)^2 modulo 2^(J+1), with E = L - 2o.
+
+*Step 4.* E is odd and smaller than L in size, so the true L passes. If L' passed with E',
+then (E·L')^2 = (E'·L)^2 modulo 2^(J+1). Both are odd, so E·L' = E'·L or -E'·L modulo 2^J.
+The two sides differ by less than 2·L·L' <= 2^J, so they are equal. L and L' have no
+common factor, so L divides E. That is not possible.
+
+**One even length (proved here).** Candidates n (odd) and m = 2^h·m1 (m1 odd), no common
+factor. Run steps 1 to 4 with the single candidate n. Answer n if it is accepted, m if not.
+This is correct when 2^J >= 2·n·m·2^h and 2^J >= m^2.
+Reason: a list of length n is accepted (the theorem above). For a list of length m, step 2
+stops at or below the true scale (the same argument after the denominators are cleared;
+it needs 2^J >= m^2), so g·m^2 = E^2 modulo 2^(J+1) with E the even-minus-odd count at that scale.
+If n were accepted with an odd F, then (E·n)^2 = (F·m)^2 modulo 2^(J+1); divide out 2^h
+from E and m and take roots as before: n·(E/2^h) = F·m1 or its negative, so n divides F.
+That is not possible.
+
+**Checks (computed here).** Every nonconstant integer list in a box for lengths 3 and 5
+(2,230 lists); 15,000 random rational lists with a hidden scale and shift for ten pairs of
+odd lengths up to 17; 9,000 hard cases where the number of odd entries is a power of two
+and the entries are large; 11,996 lists for ten pairs with one even length. Wrong length
+or wrong scale: 0 in all four.
+
+**Cost in means.** Odd lengths: one mean more than the forcing needs. One even length
+m = 2^h·m1: h more than that. Example p = 11 against m = 56 (h = 3): 14 means.
+
+### 2e. One law behind all of section 1 and section 2, and what else it forces
+
+**The law.** Two integer lists a (length n) and b (length m) have equal power means 1..J
+exactly when the polynomial n·(sum of X^(b_i)) - m·(sum of X^(a_i)) is divisible by
+(X - 1)^(J+1). Every result above is a reading of this one statement at a root of unity:
+
+- at -1: the parity theorem and its decoder (2a, 2d);
+- at a root of order p: the record's residue-count step and the decoder of section 1
+  (first "all a_i are in one class modulo p", then the reciprocal pattern);
+- at a root of order 13, in the other direction: the residue patterns that found the
+  collision at m = 13 (2b);
+- at roots of order 4, 8, ..: the deeper 2-adic tests that exclude m = 16 (2b).
+
+**The digit law (proved here).** For a prime l and a class r modulo l^e, let phi be the
+number of units modulo l^e. If (2·n·m)^phi < l^(J+1), then
+
+    n · (number of b_i in class r) = m · (number of a_i in class r)   for every r.
+
+So lists with the same J means have the same share of entries in every class modulo a
+small prime power. For two lists of one length L the length cancels and the condition is
+(2L)^phi < l^(J+1).
+
+**Proof.** At a root of unity z of order l^f (f <= e), the value of the polynomial is
+divisible by (1 - z)^(J+1), whose norm is l^(J+1). The value is a combination of powers of
+z with the integer coefficients c_r = n·(count of b in r) - m·(count of a in r), whose
+sizes add to at most 2nm, so its norm is at most (2nm)^phi. A nonzero value would need a
+norm of at least l^(J+1). So the value is zero for every f <= e, and then the c_r, taken
+modulo l^e, are all zero.
+
+**What it forces beyond the length (the query changes, the record stays).**
+- The parity count: 4 means of an integer list of 15 entries fix how many entries are
+  even. 7 means do it for 100 entries.
+- The counts modulo 4: 9 means of a list of 15 entries fix all four counts.
+- With lengths that have no common factor, the law says n divides each count of a, so
+  all of a is in one class. That is the first step of the parity theorem; halving and
+  repeating gives the rest.
+
+**Checks (computed here, `b16_digits.py`).**
+- Every pair of integer lists of one length with equal means in a box, six settings:
+  where the condition holds, the histograms are equal in every case (modulo 2 and 3);
+  where it does not hold, they differ (for example length 4 with two means: 80 of 848
+  shared records have different parity counts).
+- The parity count read from the means: 10,500 random lists, lengths 7 to 100, 0 wrong.
+- The four counts modulo 4 read from the means: 2,000 random lists, lengths 5 to 40,
+  0 wrong and always unique.
+
+**In the Obelisk form.** Record: J power means. Query: the share of entries in each class
+modulo l^e. The record covers the query when (2nm)^phi < l^(J+1). Below that there are
+collisions, and the least added distinction is the next mean.
+
+## 3. B05: the exact optimum is reached at every small size
+
+(Sections 3 to 5 use a uniform random actor, a supplied measure. The measure-free content is
+section 13.)
+
+**Record.** For the enacted F18 process, a law on {0..m} is at distance at least pi(J > m)
+from the reference law pi, and a mixture of stopping counts t <= 2m reaches exactly that
+distance for m = 5 and 7..40 (35 certificates). For m = 2, 3, 4, 6 "the tested selection of
+lengths did not give positive weights". Conjecture: it holds for all large m.
+
+**Computed here (`f18_mixture.py`, exact rational linear programs, each answer rechecked).**
+- m = 2, 3, 4, 6 (and 1): positive weights exist. The mixture equals pi conditioned on
+  J <= m exactly, with m+1 stopping counts, all <= 2m. The earlier failure was the choice
+  of lengths, not an obstruction.
+- Exact attainment holds for every m from 1 to 24, with no exception (the run was stopped
+  at 24; the record's own certificates go to 40). The conjecture can be stated for all
+  m >= 1.
+- Least budget: equality "P_j >= pi_j for all j <= m" is the exact condition for the
+  optimum. The least T for which a mixture of counts t <= T reaches it is 2m - 1 for
+  m = 1..4 and exactly 2m for m = 5..16. So 2m requests are necessary from m = 5 on.
+
+**Open:** a proof for all m.
+
+## 4. B05: best single stopping count
+
+**Record.** Best fixed count is 2m - 1 for m <= 8 and 2m for 9 <= m <= 64; "universal
+crossover exactly nine remains unproved beyond the checked range".
+
+**Computed here (`f18_process.py`).** Same answer for every m from 1 to 130 (window
+t <= 6m + 40, 5,000-bit fixed point, margins asserted). Best error times 2^m: 0.322310,
+0.253995, 0.192472, 0.184638, 0.173187, 0.187882, 0.257955, 0.275645, 0.279834, 0.279691
+for m = 1..10, equal to the record's table. Ratio to the stationary distance goes to 2/3.
+
+## 5. The process itself, from the definitions
+
+**Computed here.** On GF(2)^(2m) with m positive pairs, for m = 1, 2, 3, every reachable
+subspace (3, 15, 135) and every actor: the turn changes J = dim(W meet R) by -1, 0, +1 with
+probabilities 1 - 2^-j, (2^-j + 2^-m)/2, (2^-j - 2^-m)/2. A forced question survives one
+turn with probability exactly 1/2. The return law
+F_n = 1/(2^m+1) + (2^m/(2^m+1)) ((2^m-1)/2^(m+1))^n holds for n = 0..8. The stationary law
+is the product of (2^r + z)/(2^r + 1). E[(-2)^J_t] = (-2)^m (-1/2 + 3/2^(m+1))^t.
+Three lengths 2m-2, 2m-1, 2m with weights 1/6, 1/2, 1/3: distance times 4^m grows by about
+0.84 per unit of m, so the order is m 4^-m, as the supplement says (not 4^-m).
+
+## 7. Entropy in the geometric frame
+
+Sources: Beal B06 and its supplement (the actor-label and entropy-disk passage); the Fork
+compression-defect identity; `entropy-29199/Result.md` and `angular-29199/Result.md` in the
+research repository of 20 December. All checks: `entropy_geometry.py`.
+
+### 7a. The frame (the record's, replayed here)
+
+A yes/no reading is a sign X = +1 or -1 on the cases. A record R cuts the cases into
+fibres. Let m_r be the mean of X on fibre r. Then
+
+    d^2 + V + U = 1,   d = |mean of X|,   V = variance of m_r,   U = mean of (1 - m_r^2).
+
+It is Pythagoras: the reading is one unit arrow, split into three perpendicular parts
+(the constant part, the part the record shows, the part the record does not show).
+- Forced on a fibre means m_r = +1 or -1. Balanced means m_r = 0.
+- **R covers the question (F15) exactly when U = 0 for every weighting.** The force
+  judgment is the zero set of the unresolved part. U is the measure of how far a
+  question is from forced.
+- Operators: P = mean over fibres, T = multiply by X, J = 2P - I. The Fork defect
+  D = P T^2 P - (P T P)^2 = L*L, L = (I - P) T P, multiplies each fibre by its own
+  1 - m_r^2, and U = <1, D 1>. So the Fork compression defect and the Beal unresolved
+  variance are one object. (Checked: error 0; <1, D 1> = 3/4 in the one-turn experiment.)
+
+### 7b. The angle (stated here; it joins the record's "squared sine" and "quarter turn")
+
+On each fibre take the plane of the record function and its signed copy. J is the mirror
+of what the record keeps. T is the mirror of what the reading flips. Their product J T
+turns that plane by an angle a_r with
+
+    cos a_r = m_r,    unresolved variance = sin^2 a_r,    entropy = h2(cos^2(a_r / 2)).
+
+Proof: the two arrows are unit arrows with inner product m_r; J reflects in the first,
+T swaps the two, and two reflections compose to a turn by twice the angle between their
+mirrors. So:
+- forced = angle 0 or 180 degrees (the plane is a line, zero entropy);
+- balanced = 90 degrees = the quarter turn, (J T)^2 = -I, one full bit;
+- every fibre in between has its own angle, and U <= H(X | R) <= h2((1 + sqrt(1 - U))/2).
+The record's chain "H = 1 iff P T P = 0 iff J T = -T J iff (J T)^2 = -I" is the 90 degree
+case of this. Checked on the one-turn experiment: actor kept gives angles 0, 90, 180;
+actor hidden gives 60 and 120 (cos = 1/2), U = 3/4, V = 1/4, H = 0.811278.
+
+### 7c. The F18 results in this frame (replayed from the definitions)
+
+- One turn on m positive pairs: the original half-answer is O or O + A in every case;
+  H(Y | O, actor) = 1 - 2^-m; with the actor hidden Pr(Y = O) = (q+1)/(2q) and
+  H(Y | O) = 1 + m/2 - ((q+1)/(2q)) log2(1 + 1/q) - m/(2q), q = 2^m. All equal to the record
+  for m = 1, 2, 3.
+- Known compositions: every parity question is at a corner, forced or balanced, never
+  between. With j = dim(gR meet R), the original answers take exactly 2^(m-j) values on
+  each fibre, all equally often (600 random compositions, m = 2 and 3). So the missing
+  entropy is m - j bits and the law of j is the F18 law of section 5.
+- The return law F_n is a coordinate here: after n known turns a question that was forced
+  is forced with share V = F_n and balanced with share U = 1 - F_n.
+- Keeping the actor moves a question from V = p^2 to V = p (one turn: 1/4 to 1/2). The
+  turn is the same; the angle changes from 60 degrees to "0 or 90". Entropy is a fact
+  about the record, not about the turn. The record says the same.
+
+### 7d. The arithmetic results in this frame
+
+- A collision is a pair of cases with one record and two answers. On that pair, with
+  equal weight, the question has U = 1 and one full bit. The theorem for p = 5 says: the
+  worst pair entropy of "which length", given four means, is 0 for
+  m = 1, 2, 3, 4, 6, 7, 8, 9, 11, 16 and 1 bit for every other m. The least added
+  distinction (the fifth mean, for the pair of lengths 5 and 12) takes U from 1 to 0.
+  This is the same pair test as the record's `entropy-chain` note uses for SAT.
+- The digit law (2e) is a statement about the bias part d. Take a random entry of an
+  integer list and read its parity sign. Then d = |even - odd| / length, and J means
+  force it. So the means force the angle of that reading (cos a = d with no record on
+  the entry) and its entropy h2((1 + d)/2). Example: 15 entries, 4 means. The same holds
+  for the two low binary digits with more means.
+
+### 7e. The cylinder joined (`cylinder_join.py`, n = 2 to 5)
+
+(Words in 7e to 7g such as "time 0", "time 1", "time swap" and "tick" belong to the
+cylinder construction, which is supplied (ROOTS.md). They are not a time measure of the frame;
+there is none.)
+
+The 20 December `angular-29199` work builds a quarter turn on the matched cylinder
+(`engine/arena/hosts.py`, MatchedCylinder): the record is the unordered site, R splits mass
+inside it by the stationary law, K = I - R, the tick is W = I + tau L, the crossing is
+C = R W K, and J = Z X with Z = R - K and X the polar part of C. Replayed here: C is
+injective on the hidden space and J squares to -I on its active span, for n = 2 to 5.
+
+**The join (proved here; checked to 1e-15).**
+1. Take the two-time experiment: the site now and the site after one tick. By detailed
+   balance its law is symmetric, so "swap the two times" is a mirror S on these cases,
+   and S = 2Q - I where Q is the record "forget which time came first". **The tick is
+   this mirror seen from time 0**: W = (time swap) compressed to functions of the site now.
+2. So the angular quarter turn and the Beal quarter turn are one construction: the
+   polar part of the crossing of a mirror across a record. They differ only in the
+   second mirror. Beal: a sign reading (it stays inside each case; static). Angular:
+   the time-order mirror (it moves between cases; dynamic).
+3. The Beal frame applied to the pair (record at time 0, time swap) gives angles with
+   cos a = the eigenvalues of R W R. On the cylinder they run from 0 to about 145
+   degrees, and some are near 90 (n = 5: 90.54 degrees).
+4. The unresolved variance splits exactly. For a visible f:
+
+       unresolved variance of the time swap = |K W f|^2 + (1 - |W f|^2).
+
+   The first part is the angular crossing: what one tick turns into hidden information
+   that is still at time 0. The second part is what the tick moves away to time 1.
+   On the cylinder the angular part is 0.2% to 8% of the total. For a small tick it is
+   second order in the tick size, and the loss is first order.
+5. The hidden space of the angular theorem is the orientation of the site. The native
+   sign reading "exterior or interior" (radial bin larger than depth bin) has a crossing
+   K T R that spans the whole hidden space, one direction per unordered pair, with
+   cos a = (r_i - r_j)/(r_i + r_j) and sin a = 2·sqrt(r_i r_j)/(r_i + r_j): the ratio of
+   the geometric mean to the arithmetic mean of the two ring weights. So the skew part Q
+   of the angular theorem is orientation information, and its entropy per pair is
+   h2(r_i/(r_i + r_j)).
+
+**What does not join, and why (proved here).** The identification asked for in the first run of
+this section, a sign reading whose fibre means give the tick's crossing values, is
+impossible in that strict form. A sign reading stays inside each case, so seen from the
+site now it is a multiplication: it never moves mass between sites, and the tick does.
+On the native cases with the native record the only angles a sign reading can have are
+the ones in point 5, and the tick's values do not fit them up to one scale (n = 3: gap
+0.40; n = 4: gap 0.47, after normalising both lists).
+
+**Result.** Three mirrors on one set of cases: the record (unordered site now), the sign
+reading (exterior or interior), and time order (forget which time came first). Beal's
+quarter turn is the record with the sign reading. The angular quarter turn is the record
+with time order, polar part. The entropy accounts of both are the same identity
+(d^2 + V + U = 1), and point 4 says how the time-order account divides between them.
+
+### 7f. Additions from a second run (`cylinder_two_mirror.py`)
+
+A second, independent run reached the same result as 7e. What it adds:
+
+- **The law holds for any self-adjoint operator, not only a mirror.** For any record P
+  and any self-adjoint W: P W - W P = sigma · (Z X) on every active plane, with Z X a
+  quarter turn. If W is a mirror, J W = cos a + sin a · (Z X) with sin a = sigma. So the
+  quarter turn is the direction of the commutator, and the Beal angle is how far a
+  mirror turns along it. Checked on 200 random records with random W and 200 with random
+  sign readings (error below 1e-13).
+- **F18 turns lose nothing.** An F18 turn acting on the cases is an involution, so the
+  "moved to time 1" part of 7e point 4 is exactly zero: all 16 turns on two pairs give
+  (P W P)^2 + C C* = P with error 0. The Beal frame is the reversible case of the
+  cylinder's identity.
+- **Two more facts that a sign reading cannot match.** Only 36 to 50 percent of the
+  tick's crossing stays inside one unordered site (n = 2 to 6); a sign reading keeps all
+  of it inside. And the n visible directions outside the active planes are not the n
+  diagonal sites (cosines 1.00, 0.69, 0.56 at n = 3).
+
+### 7g. The cylinder built from F18 turns (n = 2 and n = 4)
+
+Question from 7e/7f: is there an Obelisk record on the cylinder under which its mirror is
+an F18 turn? Reformulated: is the cylinder tick an average of F18 turns over a hidden actor
+(the random F18 process of B05 with some actor law), read through a record "which site"?
+If so, the mirror one level up is simply the turn with the actor kept in the case.
+
+**The law that connects them (proved; checked on the B05 process, m = 1, 2, 3).** If a tick
+is an average of mirrors over a hidden actor, then for every direction u
+
+    what one tick erases  =  1 - |W u|^2  =  average over actors of |T_a u - W u|^2,
+
+the spread over the actor. Keep the actor and nothing is erased. This is B06's sentence
+"loss concerns retention and actor information, not a change in the reversible transform",
+now as an equation, and it is the "erased" term of 7e point 4.
+
+**n = 2: the cylinder's own tick is two F18 turns (checked exactly against `hosts.py`).**
+On GF(2)^4 (16 equal cases), with the four sites as blocks of 2, 2, 6, 6 cases:
+
+    W = I + L/4  =  1/2 · T_0001  +  1/2 · T_1000
+
+One radial actor and one vertical actor, silent to each other (the two turns commute).
+A second, non-product form also works: 1/2 · T_0111 + 1/2 · T_1001 (`cylinder_f18.py`).
+
+**n = 4: the generator is F18 turns (checked exactly, 256 cases, error 0).** The cylinder
+generator splits as radial plus vertical, and each part is an average of turns on its own
+GF(2)^4. Together, on GF(2)^8, with the 16 sites as blocks:
+
+    L  =  2(T_00000111 - I) + (T_00001111 - I) + 2(T_01010000 - I) + (T_11000000 - I)
+
+so I + tau·L is an average of F18 turns for every tau up to 1/6.
+
+**Two limits (proved).**
+- *Half the mass.* One turn moves exactly half of the cases (those with B(a, x) = 1). So an
+  average of turns moves at most half the mass per step, and tau · E[out rate] <= 1/2. For
+  the cylinder E[out rate] = 4(n-1)/n, so tau <= n / (8(n-1)). The cylinder's own tick
+  (tau = 1/4) fits only for n = 2. For n = 4 the bound 1/6 is attained (least total rate
+  over every partition of each part: 3 + 3).
+- *Counting.* With equal-weight cases the blocks must hold 4^m · (2i+1)/n^3 cases, so n
+  must be a power of 2. n = 3, 5, 6, 7, .. are not records of an F18 process in this sense.
+
+**What the radial chain is (proved; checked n = 2 to 8).** The cylinder's radial chain is
+the walk on an n x n square grid read through the square shell max(x, y): shell i has 2i+1
+points and 2(i+1) edges to the next shell. So the cylinder is a three-dimensional grid walk
+read through (shell radius, height), and it is an F18 process for every n for which the
+n-step path is one.
+
+**n = 8 is open.** The 8-step path has no F18 form when its blocks are the cosets of a
+subspace, in any path order, on GF(2)^6 or GF(2)^8 (both kinds of subspace; 2,520 orders
+each; `cylinder_f18_cosets.py`). The reason for the simple labelings can be seen by hand:
+a turn's move vector is fixed by its comparison functional, so when the block bits cut
+across a symplectic pair, the middle moves 1-2, 3-4, 5-6 cannot be made without also
+moving cases between blocks that are not neighbours. Blocks that are not cosets were not
+searched.
+
+**Reading this.** For n = 2 and n = 4 the angular quarter turn of `angular-29199` and the
+Beal F18 frame are one process: the random F18 process with a fixed actor law, read
+through "which site". The cylinder's dissipation is the hidden actor. Keep the actor and
+the tick becomes a single mirror (an F18 turn) with no loss.
+
+## 8. B14's open premise with a native cost
+
+**The record's question (B14, 10:02 AM).** A binary reading with persistence (each value
+holds for at least m readings) and the least predictive memory forces the quarter turn 0011
+(m = 2). The record says the choice "least memory" is supplied, not derived from the kernel.
+
+**Native replacement.** Cost = the least number of F18 turns that enact the map. Question:
+among deterministic F18 words, read by comparison with a fixed profile, which persistent
+readings come first, and are they the quarter turn? (`quarter_turn_cost.py`,
+`quarter_turn_actors.py`, `quarter_turn_types.py`)
+
+**Theorem (proved by exhaustion over all types; valid in every dimension).** A k-turn word
+moves only inside the span of its actors, so dimension 2k shows every reading it can make;
+and by Witt's theorem a word is fixed up to the symplectic group by the comparisons and the
+linear relations of its actors. All 21 types of words with one to three turns were tested
+in GF(2)^6.
+
+- No word of one or two turns has a persistent reading. (One turn gives 01; two turns on
+  a positive pair give order three, the record's B00 counterexample, with a run of 1.)
+- Three turns is the least cost. A three-turn word has a persistent reading exactly when
+  its actors are independent and at least one pair compares positively.
+- At that cost the comparison graph decides the pattern:
+  - actors in one connected piece (a chain a-b-c of positive comparisons, or a triangle):
+    the only persistent reading is **0011, the quarter turn**;
+  - one positive pair and one silent actor: the only persistent reading is 000111.
+
+In Sp(4,2) (the symmetric group on six letters, with turns as swaps) these are the 90
+four-cycles and the 120 "three-cycle times a separate swap" maps.
+
+**What this changes.** B14's supplied principle "least predictive memory" can be replaced
+by two native ones: least enacted turns (F18 cost) and one connected piece of comparisons
+(the actors all interact). Both pick the quarter turn, and here they agree with B14: the
+quarter turn needs 4 predictive states, its only rival 6.
+
+**What it does not change.** Persistence (each value holds at least two readings) is still
+supplied. Without it the cheapest motion is a single turn, which reads 01.
+
+### 8b. Persistence derived (`persistence.py`)
+
+Persistence (every run of the reading lasts at least two steps) was the one supplied premise
+left in section 8. It follows at the least cost from two weak conditions that the frame
+already has:
+
+- **balanced:** over a cycle the reading has no preferred value (the bias d = 0 of 7a);
+- **not forced:** the current reading does not determine the next one. In F15 terms, the
+  record "this reading" does not cover the query "next reading" (U > 0 in 7a), so each
+  step adds a distinction.
+
+**Theorem (proved by exhaustion over all 21 word types; valid in every dimension).**
+- With one or two turns, no reading is both balanced and not forced. One turn gives 01
+  (balanced, but forced: the next reading is always the flip). A positive pair gives 001
+  (not forced, but biased).
+- With three turns, balanced and not forced leaves exactly two readings, 0011 and 000111,
+  and **both are persistent**. Persistence is not assumed; it comes out.
+- Then section 8 applies: actors in one connected piece give 0011, the quarter turn;
+  a positive pair plus a silent actor gives 000111.
+
+In the entropy frame (record = current reading, query = next reading):
+
+| reading | bias | unresolved U | H(next given current) | turn per step |
+|---|---|---|---|---|
+| 0011 | 0 | 1 | 1 bit | 90 degrees |
+| 000111 | 0 | 8/9 | 0.918 bit | 70.5 and 109.5 degrees |
+| 01 (one turn) | 0 | 0 | 0 | 0 and 180 degrees |
+| 001 (positive pair) | 1/3 | 2/3 | 0.667 bit | 0 and 90 degrees |
+
+So the connected cheapest motion is the quarter turn in both senses at once: the orbit
+0011, and a turn of exactly 90 degrees per step in the sense of 7b (the current reading
+gives no information about the next).
+
+**The full chain (each item native to the frame; least turns and balance are still choices, see Limits):**
+least enacted F18 turns + a balanced reading + a reading that is not forced + actors that
+all interact => the quarter turn 0011, T(a, b) = (b, 1 + a), with 4 predictive states.
+B14's two supplied premises (least predictive memory; persistence) are both replaced.
+
+**Limits.** It is a least-cost statement. Balance and non-forcing alone do not give
+persistence: 001011 (period 6) is balanced and not forced and has a run of length 1. The
+four conditions are native to the frame, but they are still choices: "least turns" is a
+selection principle, and "balanced" excludes the cheaper biased motion 001. Whether the start
+forces those two is the next layer of the same question.
+
+### 8c. Balance derived; least turns is the algorithm's minimality step (`least_and_balance.py`)
+
+**Balance from F16.** In 8b "not forced" was the weak, global form: the record "this
+reading" does not cover the query "next reading" somewhere (F15). F16 judges force fibre by
+fibre. In that form the requirement is:
+
+    every attained value of the current reading leaves the next reading Undetermined.
+
+**Theorem (proved by exhaustion over all 21 word types; every dimension).** With one or two
+turns no reading meets it (01: each value forces the flip; 001: the reading 1 forces a 0).
+With three turns it leaves exactly 0011 and 000111, and both are balanced and persistent.
+So balance is not a separate premise: it comes out of the fibre-wise force judgment at the
+least cost.
+
+**Least turns.** The 18 December statement of the algorithm (`Grand150/src/28`, near line
+10700, in the folder marked not authoritative; the memory of this repository records it as
+the statement that held after checks) has as step 5: "Derive the least additional
+distinction that separates them." Read with the record's own cost unit (enacted turns, B02):
+start from no motion, where the requirement fails; add the least number of turns that meets
+it. That is "least turns". So it is the algorithm's own minimality step, not an outside
+principle. (This identification is my reading.)
+
+**It does real work (checked: all 64 comparison patterns of four independent actors, in
+GF(2)^8, every dimension).** Without the minimality step, four-turn words that meet the
+fibre-wise requirement also give
+
+| four actors | readings |
+|---|---|
+| connected, 3 positive comparisons | 00011, 00111, 000111 |
+| connected, 4 | 0011, 00011, 00111, 000111 |
+| connected, 5 | 0011, 000111 |
+| connected, 6 (all pairs) | 00011, 00111 |
+
+00011 and 00111 (period 5) are not balanced. So at four turns balance fails, and only
+minimality excludes these readings.
+
+**The chain now.** Obelisk algorithm step 5 (least added turns) + F16 fibre by fibre (every
+current reading leaves the next Undetermined) + actors that all interact => the quarter
+turn 0011, T(a, b) = (b, 1 + a). Balance, persistence and least memory are all derived, once
+step 5 is declared as least turns (see 14c).
+
+**What is left: connectedness.** At three turns the requirement is also met by 000111 (a
+positive pair plus a silent actor). The sixth turn and the quarter turn are equal on every
+derived criterion so far except the actors' comparison graph. B14's principle (least
+memory: 4 against 6 states) would also separate them, but that is the supplied principle
+this work replaces.
+
+### 8d. Connectedness derived: the minimality step applied twice (`connectedness.py`)
+
+The fibre-wise requirement of 8c creates a collision: two moments with the same current
+reading and different next readings. The algorithm's next move is step 5: derive the least
+additional distinction that separates them. Measured in readings: the least number of past
+readings that, with the current one, force the next.
+
+**Theorem (proved).** A periodic binary reading meets the fibre-wise requirement and is
+resolved by one added reading exactly when it is 0011.
+Proof: if the last two readings force the next, there are at most 4 states (00, 01, 10,
+11), so the period is at most 4. The non-constant readings of period at most 4 are 01,
+001, 011, 0001, 0111 and 0011. In all but 0011 some current value forces the next one
+(01: both values; the others: the value that occurs once). Only 0011 is left.
+(Checked over all 8,798 primitive readings with period up to 16: the only one.)
+
+**Consequence.** This holds for any word, at any number of turns. Then:
+- 0011 needs at least three turns (8b, 8c), so the first application of step 5 (least
+  enacted turns) gives exactly three;
+- at three turns, 0011 is produced exactly by actors that all interact (section 8).
+So connectedness is not a premise. It follows, once step 5 is declared (14c).
+
+**At three turns (all comparison patterns):**
+
+| actors | reading | added readings to resolve | states | U | turn per step |
+|---|---|---|---|---|---|
+| connected (chain or triangle) | 0011 | 1 | 4 | 1 | 90 degrees |
+| one positive pair + a silent actor | 000111 | 2 | 6 | 8/9 | 70.5, 109.5 degrees |
+
+Without the second minimality the readings that meet the requirement grow fast with the
+window: 1 at window 2 (0011), 11 at window 3, 152 at window 4, 1,208 at window 5.
+
+**The full chain, derived from the frame once step 5 is declared (14c); periodic readings of
+finite words only (11b; lifted in 14l for the readings step); the answer side only, not
+permission (14d):**
+F16 judged fibre by fibre (every current reading leaves the next Undetermined) + the
+algorithm's step 5 (least additional distinction), applied to resolving the collision and
+to enacting the motion => the reading 0011, three F18 turns, actors that all interact, the
+quarter turn T(a, b) = (b, 1 + a) with 4 states and a turn of exactly 90 degrees per step.
+Balance, persistence, least turns and connectedness all come out.
+
+**How this relates to B14.** The second application of step 5 is B14's "least predictive
+memory" (window 2 is 4 states). What changes is its status: it is the same minimality step
+the algorithm already uses, applied at the stage of resolving a collision, not a separate
+principle; and with it the other premises (persistence, balance, least turns,
+connectedness) are consequences. The identification of step 5 with "least turns" and with
+"least window" is my reading of the 18 December statement, which is in the folder marked
+not authoritative.
+
+## 9. The Fork session, and its 9:57 AM request picked up
+
+Ledger: `FORK-LEDGER.md`. Replays: `fork_replay.py`. Bridges: `fork_bridges.py`.
+
+Fork (T04) is the foundation Beal built on: its 12:19 AM report sets force inside the
+architecture, its 6:48 AM report is where the frame 1 = d^2 + V + U and the compression
+defect D = L*L appear, and its 7:29 AM report has the operator quarter turn and the
+selector law. It ends at 9:57 AM with a request that has no visible answer: read the other
+threads (Beal among them) and find the bridges, using the Obelisk algorithm.
+
+**Replayed exactly** (27 of 44 ledger entries; settings from the record and its supplements):
+the network theorem's whole census (254,253 configurations, 163,281 with one result; the
+boundary condition agrees with exploring every order); the fusion theorem (XOR forced, 192
+cases); the descent census 28,520 / 23,520 / 13,496 of all 65,536 functions; the one-crossing
+bound 0.0928819774 bits; the crossing T_a T_x = T_c T_a = T_x T_c for all 2,142 positive
+pairs; the incidence identity; the ring
+matrices D*D = I + G, DG = GD = D, D^2 = T(I + G) for n = 2 to 6; the signed loop (ten +I,
+six -I); the holonomy law for every turn in dimensions 2, 4, 6; the transfer counts 6,561 and
+2,384; the 192 of 19,683 rectangle tables; the descent law for invisible variations; the
+cubic higher-order effect; the rim thresholds 26 and 51; the visible-mark identity; the
+selector law's example; 70 balanced and 16 affine functions.
+
+**The bridges (checked here):**
+
+1. **Rigidity is one statement.** Fork F11: at s = w(m-1) every optimum exposes a fixed
+   subset of the original decisions. Beal B09: a rank-r parity record on l blocks costs
+   l(m-1), least exactly when l = r. These are the same condition: least cost holds exactly
+   when the record is a coordinate subspace (checked on all 283,566 records of up to three
+   rows on up to six blocks). Fork's E = k - w at s = w(m-1) is Beal's cost w(m-1).
+2. **The quarter turn is one object.** Fork F10's operator condition (JT)^2 = -I and Beal
+   B14's reading 0011 coincide: 0011 has a one-step angle of exactly 90 degrees (7b), and
+   it is the reading that F16 and the minimality step force (8d). The 90-degree angle uses
+   the amplitude reading of section 7, which is supplied structure (ROOTS.md), and 0011 is
+   the answer side only (14d).
+3. **Forced interaction is zero erasure.** Fork F07: a balanced joint law is a mixture of
+   reversible pairings, and the wiring is deterministic iff the pairing is unique. Section
+   7g: what a tick erases is the spread over the hidden pairing. So "unique pairing" and
+   "nothing erased" are the same condition, and both are compatible with maximal marginal
+   entropy (checked: n = 52 and 12, error below 1e-15).
+4. **Minimal memory is the predictive record.** Fork F05's V / K_f and the B14 register:
+   the four register states have four distinct futures (K_f = 0), the 4 states of 8d.
+
+**P vs NP (what the joined records say, nothing more).** A polynomial-time general force
+judgment would decide SAT (Fork F0069), and P = NP iff some prefix of polynomially bounded
+tests leaves zero worst-case pair entropy (the entropy-chain note): a characterization.
+In the declared independent-selector model the cost and entropy laws are exact and
+unconditional (Fork F11, Beal B09); carrying them to arbitrary circuits needs a lower
+bound that neither record has. No separation is claimed.
+
+### 9b. Why the unique turn occurs (`fork_occurrence.py`)
+
+**Fork's open question** (supplement 0130, 1:37 AM): for a function f, the answer-preserving
+turns that move the memory V / K_f are often unique, but "why a uniquely determined
+nontrivial transformation must actually occur" was left open; the experiment dispatched the
+turn from outside.
+
+**Conditions on a step g** (a word of F18 turns):
+1. it keeps the answer: f o g = f (F15, the required query survives);
+2. it erases nothing: by 7g, a step mixed over a hidden actor erases exactly the spread
+   over that actor, so erasing nothing means one determined step, not a gamble;
+3. it enacts something: g is not the identity on the memory V / K_f;
+4. minimality (the algorithm's step 5): the least number of turns.
+
+**Census over all 65,536 functions on GF(2)^4 and all words of turns (exact):**
+
+| least cost | functions | one memory move | several moves |
+|---|---|---|---|
+| 1 turn | 37,016 | 23,520 | 13,496 |
+| 2 turns | 14,088 | 13,050 | 1,038 |
+| 3 turns | 2,880 | 2,880 | 0 |
+| none at any cost | 11,552 | | |
+
+(The 1-turn row is the record's census, 23,520 / 13,496; the record counted single turns
+only, so its 28,520 "no qualifying turn" split into 14,088 at two turns, 2,880 at three and
+11,552 with none at all.)
+
+**Result.**
+- **Determined, and certain.** For 39,450 functions the four conditions leave exactly one
+  move. It is then not dispatched from outside: it is the only step that keeps the answer,
+  erases nothing and enacts something at the least cost. It occurs with certainty, not by
+  chance: a hidden mixture of "neutral" and the move erases at least 0.42 of a direction
+  (30 functions checked), a pure step erases nothing.
+- **Frozen.** For 11,552 functions no step keeps the answer and moves the memory: any change
+  of memory changes the answer.
+- **Ties.** For 14,534 functions several least-cost moves remain, and they move the same
+  number of memory states with the same order. In 5,134 of them the moves are exchanged by
+  symmetries of the answer's partition (f o h = f or 1 - f); then no criterion built from the
+  frame can pick one (any such criterion is invariant under those symmetries), so the move
+  needs one added choice, and by 7g that choice is either recorded or erased. In the other
+  9,400 the moves are not exchanged by symmetry. Example: for f = "the single case p", the
+  turn by p itself is one kind and the six turns by actors silent to p are another. A finer
+  criterion might decide these; none is proposed here.
+
+**What this does and does not derive.** It derives *which* move occurs and that it occurs
+with certainty, from the frame and the minimality step, for 39,450 of 65,536 functions.
+Supplied: the cost model (enacted turns, F12's C). "Certain" uses 7g's hidden-actor average
+(not rooted, ROOTS.md) and was checked on 30 functions.
+It does not derive *whether* anything occurs: without condition 3, minimality picks the
+neutral step (zero turns, answer kept, nothing erased). Condition 3 is the same premise as
+8c's requirement in the Beal derivation ("each step adds a distinction"). So Fork's open
+question and Beal's reduce to one premise: why a step must add a distinction at all.
+
+## 10. Why a step must add a distinction (`step_adds_distinction.py`)
+
+The premise shared by Beal (8c) and Fork (9b): each step adds a distinction. It splits into
+three statements, each with a one-line proof. Claims 2 and 3 are checked over every comparison
+form on GF(2)^n for n = 2 to 5 (1,098 forms, degenerate ones included), every profile and
+every actor; claim 1 on the B05 process at m = 2 only. Claim 1 is narrowed in 14c: "changes
+nothing" means nothing in the F22 state class.
+
+**1. A step that adds no distinction is not a step (F22).** A state is a trace up to "same
+response to every future" (F21, F22). An action that leaves the class unchanged is the
+identity on states: no reading and no later turns can tell it from not acting (checked on
+the B05 process). So "each step adds a distinction" is not an assumption about steps; it is
+what a step is once states have emerged.
+
+**2. Everything that is something can be changed, and its own former value sees the
+change.** T_y(x) = x + B(y, x) y, so the reading by x's old value gives
+
+    B(x, T_y x) = B(x, x) + B(y, x) B(x, y) = B(y, x).
+
+Self-silence (B(x, x) = 0) makes the old value read 0; the reading flips to 1 exactly when
+the turn changes x. And non-degeneracy (F8), which is the identity of indiscernibles
+(distinct profiles have distinct comparison rows), gives every nonzero profile a positive
+partner y, so a changing step exists for every profile that is not nothing.
+
+**3. What no step can change is indiscernible from nothing.** T_y x = x for every y exactly
+when B(., x) = 0, that is, when x is in the radical: no reading tells x from 0. In a
+non-degenerate frame only 0 is unchangeable.
+
+**And it does not run out.** After a changing step the new profile x + y again has a positive
+partner (B(y, x + y) = B(y, x) = 1), so a changing step is always available again
+("repeat after composition", step 6).
+
+**Frozen only relative to a requirement.** Fork's 11,552 frozen functions (9b) are not frozen
+in the frame: every nonzero profile still has changing turns. They are frozen because every
+move of their memory changes the required answer. Stasis is a property of a requirement, not
+of what there is.
+
+**Together.** In the frame there is no step that adds nothing (1); everything discernible
+can be changed and registers its own change (2); what cannot be changed is not there (3).
+So the frame does not need "each step adds a distinction" as a premise: it follows from F22,
+self-silence and the identity of indiscernibles. Being discernible and being changeable are
+the same condition.
+
+**What is still not derived: that a step happens at all.** The frame now forces what a step
+is, that one is always available to everything that is something, and (8 to 9b) which step
+it is. It does not force the trace to extend: an encounter occurring is not derived from the
+comparisons. (Settled in sections 11 and 11b: the F2 reading, reading I, and no priority in
+the bare frame.)
+
+## 11. Why a step happens at all, and why a next one does (`continuation.py`)
+
+**What was already settled** (`deep-pass-20261222/open-questions/WHY-A-STEP.md`, branch
+`claude/modest-ramanujan-xt1cwm`, 24 December). Nothing static forces a step: the frozen
+world (nothing performed) has the same comparison table as the full one. Billy adopted the
+reading of F2's witnessed positivity as "a distinction has been witnessed": at least one
+comparison with outcome 1 was actually performed. That gives the first step, and with the
+comparison symmetries in a finite space every positive comparison is performed (6 ordered
+pairs at N = 4, 120 at N = 16), as a set, and then nothing more. Left open there: whether
+the traces F21 makes count as new items, which would force more.
+
+**The stopped-world test** (the dual of that note's frozen-world test). Anything that forces
+a next step must be false in the stopped world: every positive comparison performed once,
+then nothing.
+
+**Two readings of a performed trace.** D1: there is one kind of expression, the query.
+F21: a trace defines a query. F13: a query's profile is its meaning, its derivation is its
+trace, and the semantics must not silently rewrite a derivation into its profile.
+- **E (extensional):** an item is its meaning; a trace is the item that has its profile.
+- **I (intensional):** an item is a derivation; a trace is a new item with an old meaning,
+  compared through its profile (F8).
+
+**Result (proved; checked at N = 4 and N = 16).**
+- Under E the stopped world passes: every trace profile is an existing item and every item
+  has been distinguished. Nothing forces a next step.
+- Under I the stopped world fails, given the symmetry premise below (11b: in the bare frame it
+  rests on two premises, P1 and P2, see 14m; without them the stopped world is consistent). A
+  trace item and the
+  base item with its profile have the same comparison row, so swapping them is a symmetry
+  of the comparison table (checked for every trace item). The base item takes part in a
+  performed positive comparison; by the symmetry premise WHY-A-STEP already uses, so does
+  the trace item (24 new comparisons forced at N = 4, 1,920 at N = 16, touching every trace
+  item). Those comparisons involve the trace, so they come after it: they are next steps.
+  Each makes a new trace item, and the same argument applies again.
+- So there is no last step: every performed step forces a later one (proved for every carrier
+  in Lean, 14j). Rounds grow (with
+  symmetric closure 12, 24, 48 at N = 4; 960, 7,680, 61,440 at N = 16). Every new trace has
+  a nonzero profile with a positive partner, so the chain never stalls (section 10). (The 24
+  and 1,920 count comparisons forced by the swaps; the 12, 960 count those the first round's
+  trace items add under symmetric closure. Both are in `continuation.out`.)
+
+**Proof in three lines.** (1) A performed comparison of x against y (x and y distinct, since
+it is positive) has trace profile x + y, not 0. (2) Under I that trace and the item x + y have
+equal comparison rows, so exchanging them preserves every comparison. (3) The item x + y is
+in a performed positive comparison, so by symmetry the trace is too, and that comparison
+needs the trace to exist first.
+
+**My position.** Reading I is the one the register points to: D1 makes every expression a
+query, F21 makes a trace a query, and F13 keeps a derivation distinct from its meaning in
+the semantics ("no silent rewriting"; "traces are defined on derivations"). It is also
+invariants 13 and 14 of the foundations (section 12). Under it,
+Billy's F2 reading plus the symmetry premise already in use give not only a first step but
+an unending sequence of steps, ordered by which trace each one needs.
+
+**Decision (Billy, 2026-12-24, in this session): "Adopt reading I".** A performed trace is a
+new item: a derivation, with the profile of the item it equals in meaning, compared through
+that profile. With F2 read as witnessed and the comparison symmetries, every performed step
+now forces a later step, and there is no last step. The register files in the collection are
+not edited; this is recorded here.
+
+**Limits.**
+- It is a reading, like the F2 decision, not a derivation from the comparisons alone. In the
+  register it is invariants 13 and 14 applied to F21's trace (section 12).
+- Under I, the identity of indiscernibles holds for meanings (profiles), not for items: two
+  items with one profile differ only by derivation. That is F13's separation; section 10's
+  "discernible = changeable" is a statement about meanings.
+- The order of steps is the order of what each step needs: a trace's comparisons come after
+  the trace. There is no clock in the frame, and none is missing.
+
+### 11b. Correction from the Drive syntheses of 23 December
+
+Three syntheses in Billy's Drive folder `obelisk` (23 December, read on 24 December; copies in
+`5-conversations/20261223-drive-recovery-syntheses/`) qualify sections 11 and 12:
+- `CROSSINGS-CONTINUITY-AND-ADMISSION.md`, section 1: "The crossing law itself produces a
+  future distinction, but does not select a new act." A crossing "opens a later request that
+  was not readable from immediate permissions. It does not choose the request or create a new
+  independent variable."
+- The same file, section 5: "A derived profile is not self-admitting." "A roster supplied by
+  the compiler is not a derivation of enlistment."
+- `OVERLAP-ORDER-RECIPROCITY-AND-COMPOSITION.md`, section 5: "The actual mathematical route is
+  more specific than saying that positivity automatically creates a second entity. Singleton
+  and inert two-state countermodels defeat that implication."
+
+**What this changes.**
+- Section 12 said the crossing "puts the trace to work as a new factor". That is too strong.
+  The crossing makes the trace available as an actor (a future distinction). It does not
+  perform any act with it.
+- In section 11 the trace item does not admit itself. The later step is forced only by the
+  premise taken from WHY-A-STEP.md: what is performed respects the comparison symmetries.
+  Remove that premise and the stopped world is consistent under reading I too.
+- That premise is one of three options in the register's own rule: "If symmetry defeats
+  individual choice, retain the invariant set, use an authorized priority or record an
+  unresolved conflict" (Blueprint, "Derive a policy before optimizing it"). Continuation is
+  forced only on the first option. With an authorized priority, or a recorded conflict,
+  nothing here forces a next step.
+- **Settled for the bare frame (Billy, 24 December).** Billy adopted "in the bare frame there
+  is no priority" on the condition that it be grounded in the framework and .obl. The other
+  session grounded it: `deep-pass-20261222/open-questions/SYMMETRY-PREMISE.md` and
+  `tools/bare_law_check.py`, branch `claude/modest-ramanujan-xt1cwm`; rerun here, all pass at
+  N = 4 and 16. **Corrected in 14m:** the deep pass's second audit showed that the grounding
+  needs two premises, P1 and P2; it is not a theorem of the grammar alone.
+  - D3's grammar has no names or constants, so a law about the pair (u, v) has only four
+    leaves. Self-silence and symmetry reduce them to 0 and the comparison.
+  - So the only laws are "perform nothing" and "perform every positive comparison". F2 read as
+    witnessed leaves the second.
+  - A priority needs a third anchor, and in .obl singling out lives in a `case` or `model`
+    scope, which F12 calls a formulation.
+  - So in the bare frame only the first option is open, and every step forces a later one.
+    A stop belongs to a formulation.
+
+**Scope of 8d** (`WITNESS-TO-AUTONOMY-AND-COST.md`, section 3): "The four-state 0011 result
+concerns a minimum predictable periodic schedule under its persistence/coverage assumptions.
+The oscillator shows why an unrestricted sequence of future offsets may instead force
+infinitely many classes." The native B14 chain holds for periodic readings of finite words
+only. (Lifted in 14l: the readings step holds for every binary reading that meets the two
+force conditions. The oscillator does not meet the one-added-reading condition.)
+
+## 12. Rooted in the primitives and the invariant (`ROOTS.md`, `rooted/`)
+
+Parts of sections 8, 10 and 11 are now also written as native `.obl` programs from ports,
+`compare`, `other` and `turn` (`rooted/`): 8d and the section 8 word orders, claims 2 and 3 of
+section 10, and the trace pattern of section 11. 8b, 8c, claim 1 of section 10 and the
+stopped-world test of section 11 are checked in Python only (ROOTS.md). The reader used, `rooted/obl_native.py`, agrees with the
+obelisk-lang engine's own output on 111 of 111 judgments over the 17 native programs in the
+collection that carry it.
+
+**Reading I is invariants 13 and 14.** "Equal behavior alone cannot merge distinct
+participants" (13) and "A correction creates a new accountable occurrence" (14), applied to
+F21's trace, give section 11's reading. The central invariant (F19 crossing) makes the trace
+`turn(a,x)` available as an actor (`rooted/Crossing.obl`); it does not perform an act with it
+(11b).
+
+**"A step adds a distinction" is the boundary of reducibility.** A displacement that no
+response sees (in K_g) is erased by the optimal record (`Otherness-Invariant`); for the
+comparison response that set is the radical (`rooted/Silent.obl`).
+
+**The B14 chain (8 to 8d) is native.** Only 0011 meets F16 fibre by fibre with one added
+reading (`rooted/Reading_*.obl`). Of the 21 word types of at most three turns, only the four
+with independent, connected actors have order 4 (`rooted/Orders.obl`, 149 judgments), and
+each makes 0011 (`rooted/Witness_*.obl`).
+
+`ROOTS.md` lists, for every section, what it rests on and what it supplies. Sections 1 to 7
+are mathematics on top of the frame, with supplied structure (a measure, a moment record,
+amplitudes); they are not consequences of the primitives.
+
+## 13. B05 without a measure: the invariant set (`b05_invariant_set.py`)
+
+Sections 3 to 5 use a uniform random actor, and that measure is supplied. The register says
+what to do when no actor can be singled out: "If symmetry defeats individual choice, retain
+the invariant set" (Blueprint, "Derive a policy before optimizing it"). It also says
+"Multiplicity, probability and relative phase demand richer data" (Blueprint, force section).
+The turns act transitively, so no actor is singled out. The native object is therefore the
+set of states that some sequence of actors reaches, judged by F16, not a law on that set.
+
+**Theorem.** W_0 = R (the retained half), W_{t+1} = T_v(W_t), J = dim(W meet R).
+- After t turns, J >= m - t is forced (F16: every reachable state meets it).
+- Every value from m - t to m is reachable (with every actor: s partner turns give m - s, and
+  the zero actor adds identity steps). From t = m on, nothing about J is forced.
+
+Proof:
+- *J drops by at most 1 per turn.* T_v W and W share W meet v-perp, which has dimension at
+  least m - 1. So the part of R kept by W loses at most one dimension.
+- *The bound is reached.* Turning by the partner f_i of a retained anchor e_i sends e_i to
+  e_i + f_i and fixes the other e_j. So t such turns give J = m - t.
+
+**Checked from the turn** (m = 1, 2, 3, all actor sequences):
+- At t = m, all 3, 15 and 135 reachable subspaces occur (every Lagrangian of the space).
+- With only actors that change W (section 10: a step that changes nothing is not a step),
+  the first step forces J = m - 1 exactly. From t = m on, every J is again possible.
+
+**What this changes.**
+- In the native form, the budget at which every overlap becomes possible is m turns.
+- B05's 2m (sections 3, 4) is the budget at which a mixture of stopping counts matches the
+  stationary law. That is a statement about weights, and it holds only with the supplied
+  uniform measure.
+- So sections 3 to 5 are results about one chosen measure. The forced content, without any
+  measure, is the bound J >= m - t and its attainment.
+
+## 14. The turn derived, and what the 23 December syntheses add
+
+Sources: the 13 syntheses of 23 December in Billy's Drive folder `obelisk`, now copied byte for
+byte into `5-conversations/20261223-drive-recovery-syntheses/`. Every quote below is checked word
+for word against those copies by `check_drive_quotes.py` (17 of 17).
+
+### 14a. F18 follows from the comparison, the witness and symmetry (`turn_derived.py`)
+
+`MULTI-CUT-COMPLEXITY-AND-ADMISSION.md`, section 4: "impose both no-new-witness outside
+span(q,x) and preservation of positive comparisons on deterministic indexed map F_q. Exactly
+F_q(x)=x+e(q)B(x,q)q follows, and e(q) is free. Global equivariance plus one observed change
+forces all turns; the idle rule remains admissible without motion."
+
+**Replayed here** (n = 2 and 4, every actor, every map). The conditions:
+- (i) F_q(x) lies in span(q, x);
+- (ii) positive comparisons stay positive;
+- (iii) neither stays neither (F6).
+
+These leave exactly two maps per actor, the identity and the turn. That gives 8 and 32,768
+menus, the source's counts. Without (iii) there are four: zero has no positive comparison to
+preserve, so it may be sent to q.
+
+The comparison symmetries are transitive on actors, so a menu that respects them is all-idle
+or all-turn.
+
+**The join.**
+- "One observed change" is Billy's reading of F2: a distinction has been witnessed.
+- "Global equivariance" is the Blueprint's first option when symmetry defeats choice: retain
+  the invariant set.
+- So F2 read as witnessed, F8 and that rule give F18 for every actor. The turn is not a
+  separate primitive (checked at n = 2 and 4; in the bare frame the rule is not needed, 14e;
+  14g replaces kept comparisons by erase nothing). Notation: n is the dimension, N = 2^n the
+  number of profiles.
+- The idle rule is section 10's step that changes nothing: admissible, but not a step in the
+  F22 sense.
+
+### 14b. What reading I adds beyond the profile is one bit (my reading)
+
+`GAMMA-FROM-RETENTION-TO-SELECTION.md`, section 2. With a turn, "arbitrary port effect on full
+memory, silence as identity, and full F19 crossing equality, all positive paths with the same
+endpoints have equal effects ... Retain endpoint and one first-activity bit."
+
+So in that model a trace item differs from the item with its profile by one bit: whether a
+positive comparison has acted. That is the bit Billy's F2 reading asks for. Reading I, under
+full F19, keeps the derivation's identity, but its effect beyond the endpoint is that one bit.
+The join is mine. The source's conditions (port effects on full memory, silence as identity)
+are part of it.
+
+### 14c. Qualifications
+
+- **Continuation is a premise.** `HOW-THE-BREAKTHROUGHS-BECAME-POSSIBLE.md`, section 1, on a
+  message of 17 December: "future continuation is an additional premise: bare otherness does
+  not itself supply evolution." This agrees with 11b.
+- **"Changes nothing" must name what is unchanged.** The same file, section 4: "Silent
+  crossing and refusal differ: position may change without new knowledge, whereas refusal does
+  not enact the interaction." Section 10, claim 1, is about the F22 state class. A silent F19
+  crossing swaps the ordered slots (Blueprint, F19 paragraph). That changes position without
+  changing any profile.
+- **Step 5 fixes what is added, not who adds it.** The same file, section 4, on Boundary.lean:
+  r is sufficient iff r = q XOR c; "This forces what new distinction must be acquired, not
+  which participant supplies it." In 8d the added reading is fixed up to complement; which
+  actor supplies it is not.
+- **Step 5 is a declared criterion.** `GAMMA`, section 5: "selection follows only after
+  declaring the criterion." The B14 chain holds once step 5 is declared as least turns and
+  least window, as 8c and 8d say.
+
+### 14d. The quarter turn appears independently, with a second cost
+
+`FIVE-CONTACT-TO-CONTEXTUAL-REUSE.md`, section 4 (context-1220, `Cycle.md`, 20 December): in
+the 48 mixed-parity triple sector, "consecutive answers transform (a,b)→(b,¬a). Four
+successful-contact futures suffice, but named-edge permission takes six." That is B14's
+T(a, b) = (b, 1 + a) with 4 states, in a different model. The same source adds a second
+measure: "Named-edge permissions require 2n states, not four."
+
+So 4 is the cost of predicting answers, not of predicting which act is permitted. B14's 0011
+is the answer side only.
+
+### 14e. The turn and "perform every positive comparison" are one law of the grammar (`turn_from_grammar.py`)
+
+14a used "global equivariance" as a premise. In the bare frame it is not needed: the closed
+grammar does the work, as in 11b.
+
+- Let actor q update target x by adding q or not: x + e(q, x) q. F7: fusion is the only way
+  to combine.
+- e is a law about the pair (q, x) that singles out nothing else, so its leaves are anchored
+  at q and x only. By the argument of `SYMMETRY-PREMISE.md`:
+  - without the constant 1, e is 0 or B(q, x);
+  - with it, e is 0, 1, B(q, x) or 1 + B(q, x).
+- Only 0 and B(q, x) keep every positive comparison (the MULTI-CUT condition). e = 1 and
+  e = 1 + B break it.
+- So the update is idle, or x + B(q, x) q, which is F18.
+- F2 read as witnessed (one observed change) leaves the turn, the same law for every actor.
+- Checked at N = 4 and 16.
+
+**The join.**
+- The turn is "perform every positive comparison" read as an update. Its coefficient is the
+  comparison itself.
+- So three things are one theorem of the closed grammar plus Billy's F2 reading, for laws
+  that use only the pair's anchors (P2) and read profiles only (P1); see 14m:
+  - the law of what is performed (11b);
+  - the law of how a target changes (14a);
+  - no priority among actors (no actor is singled out).
+- The steps that never stop (11, 11b) are turns. A stop or a priority needs a formulation.
+
+**Limits.**
+- The form "x plus some multiple of q" is taken from F7. Section 4 of MULTI-CUT derives it
+  from "no new witness outside span(q,x)" with zero kept fixed (14a).
+- The law decides each pair from that pair alone. A law that looks at the whole state would
+  need a binder, which D3 excludes.
+
+### 14f. The update form from the grammar too (`update_from_grammar.py`)
+
+14e took "x plus a multiple of q" from F7. That form also comes from the grammar.
+
+- An update of x by q that singles out nothing else is a profile built with `other` from the
+  two anchored leaves, x and q.
+- Each leaf enters with a coefficient that is a law about the pair. There are four:
+  - absent;
+  - present;
+  - present when q and x compare positively (`change` with the comparison);
+  - present otherwise (`other` of the leaf with that).
+- None of these needs a constant leaf, so there are 16 updates.
+
+**Checked at N = 4, 16 and 64.**
+- From N = 16 on, exactly two keep every positive comparison: the identity and the turn.
+- At N = 4 (one charge plane) two more keep them. Both send neither to q. Keeping neither as
+  neither (F6) removes them.
+- F2 read as witnessed then leaves the turn (14e).
+
+**So the turn rests only on these:**
+- F2 read as witnessed;
+- F3, D3 and F8: anchored leaves, the closed grammar, comparisons extended to profiles;
+- kept positive comparisons;
+- F6, needed only on a single charge plane.
+
+Not on F7 as an input, and not on symmetry as an outside premise. Proved here for N up to 64
+by enumeration, not for every dimension.
+
+### 14g. Kept comparisons follow from "erase nothing" (`update_no_erasure.py`)
+
+14f assumed that the update keeps every positive comparison. That premise can be replaced by
+two register items:
+
+- **erase nothing:** the update merges no two profiles. This is F15 with the whole profile as
+  the required target, and invariant 5 of the foundations ("Never erase a distinction required
+  by the declared target");
+- **neither stays neither** (F6).
+
+**Checked at N = 4, 16 and 64** over the same 16 grammar-built updates:
+- Exactly four are one-to-one: the identity, the turn, x + q, and x + q when q and x are
+  silent.
+- The last two send neither to q, which creates a witness for the zero profile. F6 removes
+  them.
+- The two left, the identity and the turn, both keep every positive comparison. So kept
+  comparisons come out; they are not put in.
+
+**So F18 rests on:**
+- F2 read as witnessed;
+- the closed grammar with anchored leaves and comparisons on profiles (D3, F3, F8);
+- erase nothing (F15, invariant 5);
+- neither stays neither (F6).
+
+All four are register items. F2's witness then picks the turn over the identity. Comparison
+preservation (F18's own law, `B(T_a x, T_a y) = B(x, y)`) is then a consequence. Proved for
+N up to 64 by enumeration, not for every dimension.
+
+### 14h. The turn, proved for every space, in agreement with the earlier proofs (`lean/`)
+
+**Three earlier proofs already classify the turn.** Each has different premises, and all give
+"identity or turn":
+- **Foundations, section 16** ("F18 · Conditional theorem"), from full comparison
+  preservation plus symmetry under every comparison-preserving involution fixing the actor:
+  "the possibilities on the separated space reduce to: 1. Identity. 2. The actor's turn."
+- **`obl-a1-a2-derivation/Boundary.lean`, `rigidity`**. For an update that adds the actor or
+  not, keeping every comparison holds iff it is never applied or applied exactly on positive
+  comparisons, given a visible actor. Rerun here with Lean 4.37.1: it depends only on
+  `propext`, as its log says (`lean/check.log`).
+- **The admissible-operations classification** (MULTI-CUT, section 4; 14a), from "no new
+  witness" plus kept positive comparisons.
+
+**What this folder adds: 14g for every space** (`lean/UpdateForm.lean`, checked with Lean
+4.37.1, only `propext`).
+- A grammar-built update takes x and q with coefficients that depend on x only through the
+  comparison B(q, x). The leaves reduce to 0 and the comparison (D3, F3, F2).
+- If the update merges no two profiles and keeps neither, it is the identity or the turn.
+- The proof:
+  - the coefficient of x must be 1 on silent targets, else 0 and q collide;
+  - it must be 1 on positive targets, else z and z + q collide;
+  - keeping neither makes the coefficient of q zero on silent targets.
+- The enumeration up to N = 64 (14g) agrees.
+
+**The join.** The register's own proofs and this one reach the turn from four sets of
+premises:
+- symmetry (Foundations);
+- the add-or-not form (Boundary);
+- no new witness (MULTI-CUT);
+- the closed grammar with erase nothing and F6 (here).
+
+The last uses only register items and Billy's F2 reading. So F18 is a theorem of the frame,
+not a primitive, with a machine-checked proof for every space, given the two-leaf update form
+(audit, 14u: in Lean the form is assumed; 14f checks it only up to N = 64).
+
+### 14i. The grammar step and no priority, in Lean; the whole turn assembled (`lean/PairLaw.lean`)
+
+14h left one step in words: that a law about a pair, built in the closed grammar, reduces to
+"nothing" or the comparison. It is now proved for every carrier.
+
+It uses the register kernel's own definitions of symmetry and self-silence (`Sym`,
+`SilentDiag` in `fundamental-9d56c052/lean/Fundamental.lean`). The laws use only the four
+anchored leaves, `other` and `change`, plus the constant 1 when it is supplied.
+
+**The theorems** (all checked with Lean 4.37.1; `lean/check.log`):
+- **`law_shape`:** every law is `c XOR (d AND D(u,v))`, with c = 0 when no constant is used.
+  So a law sees the pair only through its comparison.
+- **`bare_laws`:** with no constant, a law is "nothing" or the comparison itself. This is the
+  grammar half of `SYMMETRY-PREMISE.md`, now general, not only checked at N = 4 and 16.
+- **`witnessed_performs_every_positive`:** if a law selects one positive pair (F2 read as
+  witnessed), it selects every positive pair. This classifies the pair-anchored laws; that a
+  law uses only the pair's anchors is itself the no-priority premise (P2, 14m).
+- **`turn_from_grammar`:** an update whose two coefficients are such laws, which merges no two
+  profiles and keeps neither, is the identity or the turn. This joins `law_shape` with 14h, so
+  the turn follows in one checked chain, given the two-leaf update form (assumed in Lean,
+  checked to N = 64 in 14f; 14u), from:
+  - F2 (symmetry, self-silence, a visible actor);
+  - D3 and F3 (the closed grammar with anchored leaves);
+  - erase nothing (F15);
+  - neither stays neither (F6).
+
+**Axioms.**
+- These use `propext` and `Classical.choice`, both standard; there is no `sorry`.
+- `UpdateForm.lean` and the earlier `Boundary.rigidity` use only `propext`.
+- The extra axiom here likely comes from how Lean compiles the recursive law definition; the
+  argument itself is a case analysis.
+
+**What is now machine-checked, end to end.** From F2 and the closed grammar:
+- what is performed is every positive comparison (given P1 and P2, 14m);
+- how a target changes is the turn.
+
+Both are theorems for every carrier. Still outside Lean: reading I (Billy's decision; in the
+register, invariants 13 and 14) and the step from it to "no last step", which rests on 11b's
+argument, checked at N = 4 and 16.
+
+### 14j. No last step, in Lean (`lean/PairLaw.lean`)
+
+Section 11's argument, checked so far at N = 4 and 16, is now proved for every carrier. It builds
+on 14i. The setting:
+- items carry profiles, and every profile has an item;
+- what is performed is decided by a grammar law read through profiles (D1, F3; reading I: trace
+  items are items, compared through their profiles);
+- performing i against j makes a trace item with profile `prof i + prof j`;
+- the space is nondegenerate (F8: every nonzero profile has a positive partner).
+
+**The theorems:**
+- **`no_last_step`:** every performed step has a later performed step that uses its trace.
+  - If the pair was positive, its trace profile is not zero: equal profiles compare silently,
+    by self-silence. So it has a positive partner, and the law performs that pair: no priority,
+    14i.
+  - If the pair was silent, the law performs silent pairs, and the trace compared with itself
+    is one.
+- **`endless_chain`:** from one witnessed comparison (F2 read as witnessed) there is an endless
+  chain of performed steps, each using the trace of the one before.
+- **`endless_chain_of_new_steps`:** read reading I as F13 gives it, a trace being a derivation
+  one step deeper than what it was made from. Then no two steps of the chain use the same trace
+  item: every step is new.
+
+Under reading E (a trace is the existing item with its profile), no such depth can exist: the
+trace of the zero profile with itself would be deeper than itself. The chain then only revisits
+old comparisons, which F22 does not count as new steps. So the depth hypothesis is exactly where
+reading I does its work.
+
+Axioms: `no_last_step` and `endless_chain` use `propext` and `Classical.choice`;
+`endless_chain_of_new_steps` also `Quot.sound` (from the arithmetic tactic); no `sorry`.
+
+**What is now machine-checked from the start** (hypotheses listed in 14u). From F2 read as witnessed, the closed grammar,
+reading I, erase nothing and F6:
+- every positive comparison is performed (given P1 and P2, 14m);
+- each performance produces the turned target as a new item (its profile is assumed in Lean as
+  `htrace`; 14u);
+- there is no last step, and every step is new (a new trace item; for bare laws each step also
+  changes a profile; 14u).
+
+Each is a theorem for every carrier, under the hypotheses listed in 14u. The register files are
+unchanged.
+
+### 14k. The readings theorem of 8d, in Lean (`lean/Readings.lean`)
+
+The finite core of the B14 chain is proved by kernel evaluation (Lean 4.37.1; `lean/check.log`).
+- **`only_0011`:** for every primitive period from 1 to 12, 8,190 lists, two tests are met only
+  by the four rotations of 0011:
+  - each value of the current reading leaves the next one free (F16 fibre by fibre);
+  - the current and previous readings fix the next (F15 with one added reading).
+- **`rotations_meet`:** those four rotations meet both tests.
+
+Primitivity matters. Without it, 00110011 also passes: it is 0011 written twice. The Python
+check of 8d counted primitive readings too.
+
+For every period, the step is 8d's counting argument, still in prose. A reading fixed by its
+last two values has at most four states, so its period is at most 4, and 1 to 4 is covered here.
+
+### 14l. The quarter turn for every binary reading, in Lean (`lean/QuarterTurn.lean`)
+
+14k checked 8d's readings up to period 12, and left the step to every period in prose. That step
+is not needed. A stronger theorem holds for every binary reading, periodic or not, with the same
+axiom as the earlier proofs (`propext` only).
+
+**`quarter_turn_law`.** Let s be any binary sequence, with previous `s i`, current `s (i+1)` and
+next `s (i+2)`. Suppose:
+- the current and previous readings fix the next (F15, one added reading);
+- every attained value of the current reading leaves the next one free (F16, fibre by fibre).
+
+Then `s (i+2) = not s i` for every i. So the reading is 0011 up to rotation, and the step on
+(previous, current) is the quarter turn T(a, b) = (b, 1 + a), B14's map.
+
+**The proof.**
+- For a fixed current value, different previous values give different next values.
+- So next = previous XOR h(current), and all four (previous, current) states occur.
+- Three choices of h are excluded:
+  - h = 0 leaves only two states;
+  - h = current keeps the sequence away from (0, 0) unless it starts there and stays;
+  - h = not current does the same for (1, 1).
+- Only h = 1 is left.
+
+`q_covered` and `q_free` show that 0011 meets both conditions, so they are not contradictory.
+
+**What this changes.**
+- 8d holds for every binary reading, not only periodic readings of finite words. That removes
+  the scope limit taken from `WITNESS-TO-AUTONOMY-AND-COST.md` (11b) for the answer side.
+- The counting step and the period bound are no longer needed.
+- The law is the one the 20 December study found in another model: "consecutive answers
+  transform (a,b)→(b,¬a)" (14d).
+- With 14e to 14j: from F2 read as witnessed, the closed grammar, erase nothing, F6 and the two
+  force conditions, both the turn and the quarter turn are proved in Lean for every carrier and
+  every reading.
+- Still declared, not derived: step 5's choice of "one added reading" (14c).
+
+### 14m. Correction: no priority and no last step rest on two premises, P1 and P2
+
+The deep pass's second audit (`deep-pass-20261222/audit-20261225/E.jsonl`, finding E-01,
+branch `claude/modest-ramanujan-xt1cwm`) applies to 11b, 14e, 14i and 14j. Their `STATE.md`
+says of `witnessed_performs_every_positive`: it "is proved for laws that 'use only the four
+anchored leaves'. That restriction is the no-priority premise (audit E-01), so it proves the
+classification, not that there is no priority." That is right, and the same holds for
+`no_last_step`.
+
+**The two premises** (named as in `SYMMETRY-PREMISE.md`):
+- **P1:** the law of what is performed reads meanings (profiles) only, not derivations. In
+  `PairLaw.lean` this is reading the law at `prof i`, `prof j`.
+- **P2:** the law uses no anchor beyond the pair it decides. In `PairLaw.lean` this is the type
+  `Law` with its four leaves.
+
+The grammar does not exclude a third anchor: F3 names leaves by any anchor, and F12 puts which
+anchors are available in the formulation. Nor does it exclude a law that reads history: F21
+makes a trace a query.
+
+**What the earlier proofs settle** (`SYMMETRY-PREMISE.md`, last two sections, following Billy's
+"follow the math and logic and all the theorems and proofs that have existed before you"):
+- **Inside one action no premise is needed.** `Boundary.rigidity` holds for any selector: an
+  add-or-not update that keeps every comparison is the identity or the turn. It was rerun here
+  (`lean/check.log`).
+- **Which item acts:** every earlier policy theorem assumes anonymity; none derives it.
+- **What the policy reads:** the Echo and Seventh Participant theorems read the present state.
+  The fork study and the Lean theorem `memorylessReturn` read history. Under history-reading
+  anonymous selection, a stop is consistent. A trace item and the base item with its profile
+  differ in history, as in the fork study.
+
+**So, corrected:**
+- **The turn.** `Boundary.rigidity` gives it with no premise on the selector, given the
+  add-or-not form and kept comparisons. 14g and 14h give it from erase nothing and F6, but for
+  coefficients that use the pair's anchors only (P2).
+- **Every positive comparison performed** (11b, 14i): a theorem given P1 and P2, not without
+  them.
+- **No last step, every step new** (11, 14j): a theorem given P1, P2 and reading I. It is a
+  consequence of one modelling class, anonymous present-state selection. It is not established
+  by the frame. Under history-reading selection, a stop is consistent. A next step is then forced
+  only by an added duty (the deep pass cites `q6-008`) or by restricting selection to the present
+  state.
+- **Decision 3** stands with that scope, as the deep pass records it. The choice between
+  present-state and history-reading selection was Billy's: present state only (14o,
+  2026-12-26).
+
+The Lean statements are unchanged and correct. What changes is how they are described: their
+hypotheses include P1 and P2.
+
+### 14n. Which turns make the quarter turn, in Lean (`lean/Orders.lean`)
+
+Section 8's word-type theorem is now checked in Lean by kernel evaluation over all 64 profiles of
+GF(2)^6 and all 64 readings. The 21 representative words are the same as in
+`rooted/Orders.obl`.
+- **`orders`:** each word's order, proved as the identity on every profile with no smaller
+  period. The four types with three independent, connected actors have order 4. The others have
+  order 1, 2, 3 or 6.
+- **`no_law`:** for the 17 other types, no start and no reading give a sequence that obeys the
+  quarter-turn law of 14l.
+- **`law_made`:** each of the four connected types gives a start and a reading that obey it.
+
+**Joined with 14l** (any reading that meets the two force conditions obeys the law): a word of at
+most three turns can produce such a reading exactly when its three actors are independent and
+connected. One or two turns never can. This is section 8's "three turns, connected actors", now
+proved for the 21 representative words on GF(2)^6.
+
+Still in prose: that the 21 types stand for every word of at most three turns in every dimension
+(Witt's theorem and section 8's span argument).
+
+### 14o. Decision (Billy, 2026-12-26): selection reads the present state only
+
+Asked whether selection reads only the present state or may also read history, Billy answered
+"Present state only". This adopts P1 (14m): the law of what is performed reads the meanings
+(profiles) of the present state, not derivations. A policy that reads history belongs to a
+formulation, like a priority or a stop. The register files in the collection are unchanged.
+
+**What follows, with the earlier decisions:**
+- decision 1, F2 read as witnessed;
+- decision 2, reading I;
+- decision 3, no priority in the bare frame, which is P2;
+- this decision, P1.
+
+The Lean results then hold, with these further hypotheses (14u): the two-leaf update form,
+every profile has an item (`base`), the trace's profile (`htrace`), reading I as derivation
+depth, and nondegeneracy (F8):
+- every positive comparison is performed (`witnessed_performs_every_positive`);
+- each performance produces the turned target (identity or turn by `turn_from_grammar`; F2's
+  witness excludes the identity, in prose; applying the rewriting theorems to the adding
+  process is a reading, deep-pass audit F-01, 14u);
+- there is no last step, and every step is new (`no_last_step`, `endless_chain_of_new_steps`).
+
+Each holds for every carrier. The continuation question of sections 10, 11 and 11b is settled by
+these four decisions and the theorems.
+
+### 14p. What a formulation adds: each premise is needed (`lean/Formulation.lean`, `formulation_stops.py`)
+
+With decisions 1 to 4, there is no last step (14o). Each of P1 and P2 is needed: dropping either
+one allows a stop that still meets F2 read as witnessed (for `history_stops`, given a positive
+pair of underived items; added after the audit, 14u).
+
+- **A priority stops it** (P2 dropped, P1 kept): `priority_stops`, on one charge plane.
+  - The law performs (u, v) iff u and v compare positively and both compare positively with
+    one fixed anchor w. It is a Boolean function of B(u,v), B(w,u) and B(w,v), the shape a
+    grammar law with leaves at u, v and w takes (that shape is not formalized here), and reads
+    profiles only.
+  - It performs the positive pair (isn't, both), so F2 read as witnessed holds.
+  - That pair's trace has the profile of w, and w is silent to itself, so no item is ever
+    performed with the trace, on either side.
+  - On this model, 24 laws with one third anchor stop this way (`formulation_stops.py`). The deep
+    pass (`deep-pass-20261222/open-questions/FORMULATIONS.md`, branch
+    `claude/modest-ramanujan-xt1cwm`) counts the grammar laws with one anchor: 8 of 64 stop at
+    N = 4, and only this parity law, 1 of 128, at N = 16 and 64. Its loop theorem says when any
+    profile-reading law stops: exactly when the arrows from its first products reach no loop.
+- **A history-reading policy stops it** (P1 dropped, P2 kept): `history_stops`, for any carrier.
+  - The law performs positive pairs of underived items only. It reads derivation depth, and no
+    trace item (depth above 0) is ever performed.
+  - On the charge plane that is 6 steps, then none.
+
+**So the four decisions are what keep the steps going.**
+- In the bare frame there is no third anchor and selection reads the present state. There, no
+  last step is a theorem (14j).
+- Given the other hypotheses of 14j, a stop needs a formulation that supplies either one more
+  anchor (a priority) or a policy that reads history.
+- This is F12's division made exact: selection and the execution law are "components of a
+  formulation". The frame itself gives continuation; a formulation can give a stop.
+
+Both theorems check with Lean 4.37.1 (`history_stops`: `propext` only; `priority_stops`:
+`propext`, `Classical.choice`).
+
+### 14q. "A step adds a distinction", on the register kernel's own terms (`lean/Distinction.lean`)
+
+Section 10's claims 2 and 3 are now proved in Lean. They build directly on the register kernel,
+`fundamental-9d56c052/lean/Fundamental.lean`, using its `Term`, `pair`, `turn` and `Same` and
+its theorems `pair_turn`, `pair_sym`, `pair_diag` and `same_iff_all`.
+
+The kernel itself was first rebuilt and rerun here (`lean/build_kernel.sh`, log
+`lean/kernel_check.log`):
+- all 24 of its theorems check;
+- four now also list `Classical.choice` (`four_profiles_emerge`, `neutral_has_no_item_rep`,
+  `both_has_no_item_rep`, `turn_order_matters`). Their saved log is from Lean 4.36.0, and on
+  4.37.1 `decide` brings in that axiom. The proofs are unchanged.
+
+**The theorems** (only `propext`, like `Boundary.rigidity`):
+- **`old_value_reads_coefficient`:** the turned target, read by its own former value, gives the
+  turn's coefficient B(y, x). Before the turn that reading is 0 (self-silence). So a turn
+  changes x exactly when x's old value reads it as 1.
+- **`unmoved_iff_silent`:** no turn moves x, as a profile, exactly when x is silent to every
+  item. That set is the radical: what no comparison tells from neither, the boundary of
+  reducibility for the comparison response.
+- **`actor_still_positive`:** after a changing step the actor still compares positively with the
+  new target. So a changing step is always available again.
+
+Claim 1 of section 10 (a step that changes nothing is no F22 step) is F22's definition. So
+section 10 is now machine-checked, on the register's own kernel.
+
+### 14r. Section 8's necessity in every carrier, without Witt's theorem (`lean/Necessity.lean`)
+
+14n proved the word-type theorem on GF(2)^6 and left one step in prose: that the 21 types stand
+for every word in every dimension (Witt's theorem). For the necessity direction that step is no
+longer needed.
+
+**The setting.** A carrier is any type with:
+- an addition in which every element is its own inverse;
+- a comparison that is alternating, symmetric and additive (F2, F7, F8).
+
+The carrier need not be finite or nondegenerate. The turn is F18.
+
+**The method.** An orbit stays in x plus the span of the actors. So every iterate is x plus a
+combination of the actors, and a reading of the orbit is a Boolean function of three things:
+- the actors' comparisons with each other;
+- the start's comparisons with the actors;
+- the reading's comparisons with the actors and the start.
+
+Checking that function for every value of those bits proves the statement in every carrier.
+
+**The theorems:**
+- **`fewer_than_three_never`:** a word of one to three turns whose actors are among 0, a, b and
+  a + b, for any a and b, never makes a reading that obeys the quarter-turn law.
+  - That covers every word of one or two turns.
+  - It also covers every three-turn word with dependent actors: some actor is 0, two are equal,
+    or the three sum to 0, and in each case the three lie in the span of two vectors.
+- **`disconnected_never`:** three turns whose actors have at most one positive comparison among
+  them never obey it.
+- **`control_connected_passes`:** in the same Boolean model, some connected data does pass the
+  check. So the test is not vacuous.
+
+**Joined with 14l and 14n.** In every carrier, a word of at most three turns makes a reading
+that meets the two force conditions only if its three actors are independent and connected.
+On GF(2)^6, each such type does make one (14n, `law_made`).
+
+Still open in general: that every carrier containing three independent, connected actors also
+has a start and a reading that realize it. That needs prescribed comparisons, which is where
+Witt's theorem or nondegeneracy would come in.
+
+Axioms: `propext`, `Classical.choice`, `Quot.sound`; no `sorry`. Run with `lean -j1`; about
+15 seconds.
+
+### 14s. The quarter turn needs a fourth participant (`lean/Necessity.lean`, `existence_search.py`)
+
+14r left open whether every carrier with three independent, connected actors also has a start
+and a reading that make the quarter turn. Searching first, in the same Boolean model, gave a
+sharper answer. The three actors cannot do it alone.
+
+- **`span_never`** (every carrier): if the start and the reading are both combinations of the
+  three actors, the reading never obeys the quarter-turn law.
+  - Either one alone may be a combination. The search finds 16 working cases for each
+    connected pattern with the start in the span, and 16 with the reading in the span.
+  - The two cannot both be.
+- **`quarter_turn_realized_triangle`** (every carrier): actors with all three comparisons
+  positive, start = the actor a, and a reading that is silent to a and b and positive with c
+  make a reading that obeys the law at every step.
+  - The proof checks that the states repeat after four steps and that the law holds on the
+    first four (`law_all`).
+  - The three chain patterns are the other rows of `goodCases`, one (start, reading) row each,
+    checked by `check_good`; `realized_of_good` (14t) gives the every-step statement for all
+    rows. The count of four working reading patterns per start comes from
+    `existence_search.py`.
+- **With the start an actor** (`existence_search.py`): every working reading's comparisons with
+  the three actors form a pattern that no combination of the actors gives. With the start free,
+  working readings can have such patterns (corrected after the audit, 14u). What Lean proves
+  is `span_never`: the start and the reading cannot both lie in the actors' span.
+
+**What this means.**
+- The quarter turn is carried by three connected actors and one more participant. That
+  participant's comparisons with the actors go beyond what the actors' own span can say.
+- Three independent actors span a space where the comparison has rank 2, so it is
+  degenerate. The fourth participant is what sees past that.
+- The existence of such a reading also forces the actors to be independent: in Lean, in every
+  carrier, by `fewer_than_three_never` (dependent actors never obey the law). In Python: each linear
+  dependence (an actor is 0, two are equal, or the three sum to 0) forces relations among the
+  comparisons, and no working data meets any of them, for any connected pattern
+  (`existence_search.py`, last block). (Corrected: an earlier wording argued from the sum alone,
+  which does not cover the chain patterns.)
+
+In a nondegenerate carrier, independent actors always admit a reading with any pattern. That
+step is standard linear algebra over GF(2) and is not formalized here. On GF(2)^6 it is checked
+(14n).
+
+### 14t. Section 8 complete: an if-and-only-if in every nondegenerate carrier (`lean/Necessity.lean`)
+
+14s left one step out of Lean: in a nondegenerate carrier, independent actors admit a reading with
+any pattern of comparisons. It is now proved, and with it the existence direction.
+
+- **`any_pattern`** (every nondegenerate carrier): for three independent vectors and any pattern
+  of three bits, some reading has exactly those comparisons with them.
+  - The reachable patterns are closed under XOR.
+  - By a finite fact about such sets of 3-bit patterns (`finite_dual`, checked over all 256
+    tables), if some pattern were missed, a nonzero combination of the vectors would be silent
+    to every reading.
+  - Nondegeneracy would make it zero, against independence.
+- **`realized_of_good`:** every row of `goodCases` gives the law at every step, in every carrier
+  whose data match it. This covers the three chain patterns as well as the triangle.
+- **`quarter_turn_exists`** (every nondegenerate carrier): three independent actors with
+  connected comparisons have a start and a reading that obey the quarter-turn law at every step
+  (the proof takes the start to be one of the actors; the statement says only that one exists).
+
+**Section 8, complete, in every nondegenerate carrier.** A word of at most three turns makes a
+reading that meets the two force conditions exactly when its three actors are independent and
+connected:
+- only if: 14r and 14l;
+- if: 14t, with `conditions_of_law` (`QuarterTurn.lean`, added after the audit): every sequence
+  that obeys the law meets both force conditions, so the law and the two conditions are
+  equivalent for every binary reading. The join to `Necessity.lean`'s inline law is by
+  instantiation, not by an import (14u).
+
+It needs a fourth participant beyond the actors (14s). No appeal to Witt's theorem, and no
+restriction to GF(2)^6.
+
+### 14u. Audit of 14h to 14t, and fixes
+
+An independent audit compared every Lean statement with the prose describing it. All files
+compile as committed, the axiom reports match the logs, and no theorem is vacuous. The deep
+pass's third audit (F-01, `deep-pass-20261222/STATE.md`) adds one more item. Where the prose
+claimed more than the Lean proves, it is corrected in place. The corrections:
+
+1. **The update form is assumed in Lean, not derived.** `identity_or_turn` and
+   `turn_from_grammar` take the form "coefficient on x, plus coefficient on the actor" as a
+   definition, with coefficients that see only B(a, x). 14f's derivation of that form is an
+   enumeration up to N = 64. So "the whole chain is proved in Lean" now reads "proved in Lean
+   given the two-leaf update form". The step from "identity or turn" to "turn" (F2's witness)
+   is prose.
+2. **Rewriting versus adding (deep-pass F-01).** `Boundary.rigidity` and the turn theorems are
+   about one map that rewrites every target. Under reading I the process adds trace items
+   instead, and `no_last_step` assumes the trace's profile (`htrace`) rather than deriving it
+   from the turn theorems. Applying the rewriting theorems to the adding process is a reading.
+   (Closed in 14v: the rule that produces traces is shown to be the turn under stated
+   conditions, and the continuation theorems are re-proved from it.)
+3. **The fourth participant.** Lean proves `span_never`: the start and the reading are not
+   both in the actors' span. The claim "every working reading has a pattern no combination
+   gives" holds only with the start an actor (Python). With the start free it is false
+   (`existence_search.out`).
+4. **The if-and-only-if.** The "if" direction needed "a reading obeying the law meets both force
+   conditions". It was proved only for 0011. It is now proved for every sequence
+   (`conditions_of_law`, `lean/QuarterTurn.lean`, added). The join to `Necessity.lean`'s inline
+   law is by instantiation.
+5. **"Performed" and "new".** In `no_last_step` and the chain theorems, "performed" means the law
+   evaluates to true. "New" means a new trace item, not a new profile. With the constant 1 a
+   law could make an endless chain of null self-comparisons. Under the decisions this cannot
+   happen: bare laws plus the witness force the law to be D, and every step then changes a
+   profile. `htrace` also asks the trace of a silent pair to have the sum profile. That is not
+   what the turn does on a silent target, though it is harmless in the bare frame. (Fixed in
+   14v: silent traces now keep the target's profile.)
+6. **Hypotheses beyond decisions 1 to 4** (14o): the two-leaf update form, `base` (every profile
+   has an item), `htrace`, reading I as derivation depth, and nondegeneracy (F8).
+7. **Formulation.** `history_stops` now has the witnessed hypothesis (a positive pair of
+   underived items), proved with `propext` only. `priority_stops` uses a Boolean function of
+   the three comparisons; that grammar laws with a third anchor take this shape is not
+   formalized. "A stop needs a formulation" holds given the other hypotheses of 14j.
+8. **Smaller items.**
+   - `check_good` checks one row per pattern.
+   - 14n is proved for the 21 representative words on GF(2)^6.
+   - 14j's axiom line was split by theorem.
+   - Section 6 item 10 and START-HERE line 10 were stale.
+
+None of these changes a Lean statement except the two additions in item 4 and item 7. All were
+rechecked (`lean/check.log`).
+
+### 14v. The trace's profile derived from the turn theorems (`lean/TraceTurn.lean`)
+
+14u's items 2 and 5:
+- `no_last_step` assumed the trace's profile (`htrace`) instead of deriving it;
+- as stated, it gave a silent pair's trace the sum profile, which the turn does not.
+
+Both are fixed in Lean, building on `UpdateForm` and `PairLaw` by importing them
+(`lean/build_traceturn.sh`, log `lean/traceturn_check.log`).
+
+- **`trace_is_turn`** (`propext` only). Under reading I a performance adds a trace item, and its
+  profile is what the rule that produces traces gives for the target. Suppose that rule, for a
+  fixed actor:
+  - is built from the two leaves (target, actor) with coefficients that see only the
+    comparison (the two-leaf form of 14f);
+  - merges no two targets (erase nothing, F15) and keeps neither (F6);
+  - records its witness: some positive target leaves a trace that differs from it (F2 read as
+    witnessed).
+
+  Then the rule is the turn. A positive pair's trace has profile target + actor; a silent
+  pair's trace keeps the target's profile.
+- **`rules_are_turns`** and **`hpos_of_rules`**: if every actor's rule meets those conditions,
+  positive pairs' traces have profile target + actor. That is all the continuation theorems use.
+- **`no_last_step_turn`** and **`endless_chain_of_new_steps_turn`**: 14j re-proved with this trace
+  rule in place of the old `htrace`. They use only positive pairs' traces.
+
+**What this changes.**
+- The link "each performance is a turn" (deep-pass F-01) is now a theorem about the rule that
+  produces traces, under the conditions above. It no longer rests on the rewriting picture of
+  `Boundary.rigidity`.
+- What stays assumed in Lean is the two-leaf form itself (checked to N = 64, 14f).
+- The witness condition is F2 read as witnessed, applied to the trace: when a distinction has
+  been witnessed, the trace shows it.
+
+## 15. The Obelisk algorithm, run literally (`algorithm/run_algorithm.py`, `algorithm/*.obl`)
+
+**The six steps**, as the 18 December statement gives them (`Grand150/src/28`, lines 10706 to
+10711, in the folder marked not authoritative; the memory of this repository records it as the
+statement that held after checks):
+1. Specify what is admissible.
+2. Specify what survives observation.
+3. Find two possibilities that collide.
+4. Determine whether they disagree on something required.
+5. Derive the least additional distinction that separates them.
+6. Repeat after composition.
+
+**Run on the frame's own geometry:**
+- profiles over GF(2), the comparison (F2, F8), and composition by `other` and the turn (F4, F18);
+- the start is F2 read as witnessed: one performed positive comparison, items u and v;
+- the requirement is erase nothing (F15, invariant 5): items of different meaning must stay
+  distinguishable;
+- observation is the comparisons with admissible items (F3).
+
+The procedure performs each step mechanically. Each pass is checked by a native `.obl` program
+(`algorithm/Charge.obl`, `algorithm/Witness.obl`, all judgments hold).
+
+**What it forces:**
+- **Pass 1.** u and v collide, since nothing is recorded yet, and their meanings differ. Step 5
+  adds one reading, the comparison with u. The register's `obl-a1-a2-derivation/Boundary.lean`
+  proves `oneBit` (Lean, rerun here): any sufficient single reading is this one or its
+  complement.
+- **Pass 2.** No collision. Step 6: composition adds "both" (u + v).
+- **Pass 3.** v and "both" collide under the one reading. Step 5 adds the comparison with v.
+- **Pass 4.** No collision, and composition adds nothing new. A fixed point.
+
+**The result is F5, forced.** The record (compare with u, compare with v) is exactly the two-by-two:
+neither (0,0), is, isn't, both. The turns act on it as the six symmetries of the charge plane
+(F18). Nothing was chosen: each step had one answer, up to the complement that `oneBit` allows.
+
+**Then reading I** (decision 2, with invariant 13, so distinct items must stay distinct):
+- Each performance adds a trace item with the profile of the turned target (14v).
+- **Step 3** finds a collision every round: each trace item shares its record with the existing
+  items of its profile.
+- **Step 5** finds no comparison that separates them. Comparisons read profiles only, so items of
+  one profile get identical readings (`Witness.obl`: `refute covers` on every comparison). The
+  least additional distinction is therefore not a comparison: it is a record, performed or not.
+  That is the trace (F20), the witness Billy's F2 reading asks for (`Witness.obl`:
+  `prove covers(witness, which)`).
+- **Step 6 repeats forever.** With every positive comparison performed (decisions 3 and 4), the
+  least record beyond comparisons that separates every item grows: 6, 15, 30 bits over the first
+  three rounds (classes of 3, 21 and 903 items per profile). It never closes. So the algorithm's
+  own repetition never terminates. That is "no last step" (14j), reached from the algorithm's
+  steps instead of from a separate argument.
+
+**The geometry from one witness is one charge plane, for ever.** Every trace profile is a sum of
+existing profiles, so all meanings stay in the plane of u and v (checked each round).
+
+The quarter turn needs:
+- three independent, connected actors;
+- a fourth participant that the start and the reading cannot both lack (14s).
+
+That is dimension at least 4: two charge planes. So from the minimal witness the algorithm forces
+F5's plane and an unending record, and never the quarter turn, as long as the record bits are
+not comparisons. To reach it, step 1 must admit more than the witnessed pair. (15b proposed that
+the forced record bit is a comparison with a new anchor; that reading is withdrawn in 15c. The
+sources keep the record beside the comparison space, so this conclusion stands.)
+
+This bears on the deep pass's open question of the start (`deep-pass-20261222/STATE.md`, "the
+start"): the minimal start gives one plane and its record; the quarter turn needs a start that
+spans at least two.
+
+**Limits.**
+- The requirement (erase nothing, F15) and reading I are inputs: the first a register invariant,
+  the second Billy's decision.
+- The algorithm's text is from the not-authoritative folder.
+- "Least" in step 5 is counted in readings (passes 1 to 4) and in record bits (reading I).
+
+### 15b. (Withdrawn reading, see 15c.) The forced record as a comparison, and a quarter turn read by the witness (`algorithm/run_algorithm2.py`, `algorithm/Grown.obl`, `lean/Grown.lean`)
+
+In the reading-I stage, step 5 forced a distinction that no comparison with an existing item
+gives: the record bit, performed or not. Two register items say what kind of thing that bit is:
+- D1: "There is one kind of expression: a query."
+- F3: a query is a comparison with its anchor, q_a(x) = D(a, x).
+
+So the forced bit is a comparison with a new anchor W. W compares positively with the trace items
+and silently with everything else, and by F2 it is symmetric and silent to itself. This join
+(D1 and F3 applied to the record that step 5 forces) is my reading.
+
+**What follows, checked** (`algorithm/run_algorithm2.out`; `algorithm/Grown.obl`, all judgments
+hold; `lean/Grown.lean`, kernel evaluation):
+- **The trace becomes a new meaning.** Before W, the trace t of performing u against v has the same
+  comparison row as "both". After W it does not: W separates them, and no comparison with u or v
+  does.
+- **The geometry grows from one charge plane to two.** The meanings of u, v, t and W span a
+  4-dimensional space with a nondegenerate comparison (`nondegenerate`), which is the minimum the
+  quarter turn needs (14s).
+- **The quarter turn appears, made of the witness and its record**
+  (`quarter_turn_from_witness`):
+  - the three actors are u, v and t, the witnessed pair and its own trace, all positive to each
+    other (a triangle);
+  - the start is u;
+  - the reader is W, the witness anchor, which is the fourth participant of 14s;
+  - the word returns every meaning after four steps, and W reads 0, 1, 1, 0 along the orbit of u,
+    obeying s(n+2) = not s(n).
+
+**So, run literally, the algorithm gives a chain:**
+- the witness (F2) forces F5's two-by-two (passes 1 to 4);
+- the trace (reading I) forces a record bit (pass 5);
+- that bit is a comparison with a new anchor (D1, F3);
+- the meanings then span two charge planes;
+- the quarter turn (B14's T(a, b) = (b, 1 + a)) exists among the witnessed pair, its trace and
+  the witness that reads it.
+
+No start beyond the witnessed pair is needed.
+
+**Limits.**
+- The step "the record bit is a comparison with a new anchor" is my reading of D1 and F3.
+- That the quarter turn is performed, not only available, needs the selection to pick this word.
+- Further rounds add a trace and an anchor for each performance, so the space keeps growing. Its
+  geometry beyond the first anchor is not worked out here.
+- The deep pass's question of the start reads differently in this light: the minimal start plus
+  its forced record already spans two planes.
+
+### 15c. What the theory says the forced record is: beside the comparison space (15b withdrawn)
+
+Billy asked for a deep search of the theory instead of a decision. A sweep of the whole
+collection, with the decisive quotes checked in their files, answers it.
+
+**The sources keep a record beside the comparison space; they do not make it a comparison.**
+- **F21:** "The trace now defines a query. Its probes are possible continuations". The record is a
+  query whose arguments are futures, not items.
+- **Blueprint, "Contact, independence and feedback"** keeps four structures apart:
+  - "Comparison | Items and induced profiles";
+  - "Contact | Live occurrences and boundary ports";
+  - causation;
+  - evidence.
+- **The port study** (`port-holonomy-3e80/Proof.md`): the fired bit m "is itself an admissible
+  port", and m is a function of existing comparisons (an OR of them).
+- **`GAMMA-FROM-RETENTION-TO-SELECTION.md`, section 6:** "A probe that reports one bit about
+  readiness is not itself an extra actor".
+- **The Otherness-Actuality study:** "Any fixed extra static record can also be copied unless a
+  rule ties its presence to realization."
+- **The deep pass's own test** (`HOW-A-WITNESS-HAPPENS.md`): a kept witness, taken as an item
+  defined by what it shows each probe, "is a copy of a, or zero". It adds no new meaning.
+
+**Making the record a comparison is possible only as an added, non-invariant choice.**
+- The boundary study (`boundary-29078/Read.md`): making a hidden difference visible to comparison
+  needs "at least k new independent comparison directions".
+- But: "The dual space of responses is intrinsic. A specific new participant need not be." And:
+  "No choice is invariant".
+- The register leaves the record's form open: D7, O7.2 asks "Is a record a tuple of queries ... or
+  an external partition/function (a second supplied input)?"
+
+**So 15b's step was mine, not the theory's, and it conflicts with the adopted decisions.**
+- Reading I is "a derivation with an old meaning". 15b made the trace a new meaning.
+- Section 11 and 14j rest on a trace and its same-profile item having equal rows, so that swapping
+  them is a symmetry. An anchor W that separates them lets comparisons see derivation, and then a
+  stop is consistent (`SYMMETRY-PREMISE.md`, part 3).
+- Choosing W is the kind of singling out that no priority excludes in the bare frame.
+
+**What stands.**
+- **Section 15, unchanged.** From F2's one witness, the algorithm forces F5's two-by-two. Then, under
+  reading I, it forces a record per trace that is kept beside the comparison space (F20, F21), and
+  this never closes. All meanings stay in one charge plane.
+- **15b's checks are true as a statement about a formulation.** If a formulation adjoins one
+  partner W that is positive with the trace and silent otherwise, the meanings span two charge
+  planes. The quarter turn then exists with actors u, v and the trace, start u, read by W
+  (`lean/Grown.lean`, `algorithm/Grown.obl`). That fits 14p: a priority, a stop, and now the
+  quarter turn from one witness all need something a formulation supplies.
+- **Step 1 is itself a formulation component.** F12 lists the admissible cases X among a
+  formulation's elements: "Changing any element can change the problem." So the quarter turn needs
+  a formulation whose admissible set spans at least two charge planes, or an adjoined partner.
+
+**The structural picture this gives (my reading).**
+- The bare frame, with the four decisions, gives:
+  - one charge plane (F5's two-by-two);
+  - continuation without end;
+  - a growing record kept beside it.
+- Every further structure needs a formulation: a second plane, the quarter turn, a priority, a stop.
+
+## 16. B16 at p = 7, by the Obelisk algorithm: collisions exist, and only finitely many lengths are forced
+
+Files: `b16_p7_sym.py`, `b16_p7_fixedA.py`, `b16_p7_collisions.py` (outputs `.out`, lists in
+`b16_p7_collisions.json`), `lean/Collision7.lean`. Section 2b said no collision was known for
+p = 7 and estimated that the first would be near m = 100.
+
+**Step 1, admissible.** A rational list A of length 7 and a rational list B of length m, where 7
+does not divide m.
+
+**Step 2, record and query.** The record is the six power means. The query is the length.
+
+**Step 3, find a collision: look where the record is blind.**
+- The record cannot see one symmetry. Reflect a list about its centre (x goes to 2c - x). On a
+  list that is symmetric about c, every odd central moment is zero.
+- So on pairs that are symmetric about one centre, the six means are only three equations
+  (equal mu_2, mu_4, mu_6).
+- The law of 2e at a root of order 7 puts A in one class modulo 7. So A = c + 7·(0, +-u, ..).
+- I searched there first, with exact integer solving (CP-SAT).
+
+**The first known collision at p = 7:**
+- A = (-14, -7, -7, 0, 7, 7, 14), length 7.
+- B = (-16, -14, -14, -12, -12, -12, -9, -9, -8, -8, -8, -8, -8, -6, -6, -2, 0, 0, 0, 0, 0, 0, 0, 2, 6, 6, 8, 8, 8, 8, 8, 9, 9, 12, 12, 12, 14, 14, 16), length 39.
+- The six power means are equal (0, 84, 0, 12348, 0, 2218524).
+- Checked two ways:
+  - exact fractions in Python;
+  - Lean kernel evaluation (`lean/Collision7.lean`, `seven_means_equal`).
+
+**All collisions found** (each checked exactly):
+
+| short list A | lengths m of partners found (class mod 7) |
+|---|---|
+| 7·(-2,-1,-1,0,1,1,2) | 39 (4), 73 (3), 74 (4), 78 (1), 80 (3) |
+| 7·(-3,-1,-1,0,1,1,3) | 59 (3), 61 (5), 75 (5), 78 (1), 80 (3) |
+| 7·(-2,-2,-1,0,1,2,2) | 62 (6) |
+
+**Step 4, required.** The lengths differ (7 and 39), so the record does not cover the query.
+
+**Step 5, the least added distinction is two more means, not one.**
+- The seventh mean is equal in all 11 collisions. It is odd, so it is zero on symmetric lists.
+- The eighth mean differs in all 11 (`lean/Collision7.lean`, `eighth_mean_differs`, for m = 39).
+- Section 2c ("one more mean is already enough") holds for its pattern, a list whose sum is not
+  divisible by p. These short lists have a sum divisible by 7, the other branch of section 1's
+  proof. There, one more mean is not enough.
+
+**Step 6, repeat after composition: the lengths form a semigroup.**
+- Join two partners of one A and you get a partner whose length is the sum.
+- Add a copy of A and the length goes up by 7.
+- With the first short list's five lengths (39, 73, 74, 78, 80) and 7, **every m of 150 or more
+  that 7 does not divide has a collision**.
+- So the six means force the length at only finitely many m. Section 2b's estimate (first
+  collision near m = 100) was wrong because symmetry halves the equations.
+
+**Where p = 7 stands, by class modulo 7:**
+- smallest collision found: 78 (class 1), 156 (2), 59 (3), 39 (4), 61 (5), 62 (6);
+- forced, proved: every m below 21 (the record's theorem); 22, 25, 29, 36, 43, 50 and 57 (2a);
+- open: the lengths between those two lists, all below 150.
+
+**Searches with no collision** (exact within their box, integer entries):
+- The short list 7·(-2,-1,-1,0,1,1,2) has no symmetric partner at any length from 22 to 38.
+  This is exhaustive for integer partners: the sixth moment keeps every entry of B within 20,
+  inside the box of 24.
+- No symmetric pair with A in 7·[-4, 4] and B in [-28, 28] at m = 23, 24, 26, 27, 30, 31.
+
+**In the Obelisk form.**
+- On the admissible set, the record (six means) does not cover the query (length).
+- The collisions sit on the fixed set of a symmetry the record cannot see.
+- The least added distinction is the eighth mean.
+- Composition turns one collision into collisions at all large lengths, so "covers" holds at only
+  finitely many m.
+
+**Limits.**
+- All collisions found are symmetric. Pairs that are not symmetric were searched in one window
+  only (m = 40: none with A in [0, 70] and B in [-7, 77]).
+- The open lengths below 150 are not decided.
+- The box results cover integer partners only. A partner with fractions is not excluded by them.
+
+### 16b. Deeper: an exhaustive method, shorter collisions, and the question for every prime
+
+Files: `b16_lattice.py` (method), `b16_scan.py` (scans), outputs `b16_p7_lattice_part1.json`,
+`b16_p11_lattice.json` and their `.out` files, `b16_general_sym.py`.
+
+**The method.** For a fixed symmetric short list A and length m, the counts of B satisfy a few
+linear equations with very large numbers.
+- Lattice reduction (LLL, the Aardal-Hurkens-Lenstra reformulation) rewrites the counts as one
+  particular solution plus small combinations of a reduced basis.
+- The exact solver then works only with small numbers.
+- Two bounds make a "no" exhaustive:
+  - the largest moment bounds every entry of B;
+  - the combination coefficients are bounded exactly from the counts.
+- So INFEASIBLE means: A has no symmetric integer partner of length m.
+- The known p = 7 collision at m = 39 is found in 0.4 s.
+
+**p = 7: a shorter collision in class 6, and exclusions.**
+- New: m = 48 (class 6, down from 62), with A = 7·(-5,-2,-2,0,2,2,5). Also m = 55 (class 6),
+  with A = 7·(-4,-2,-1,0,1,2,4). Both checked exactly. In both, the eighth mean is again the
+  first that differs.
+- Exhaustive, for all 37 symmetric short lists with entries up to 35 and no common factor (the
+  factor 7 aside): no symmetric integer partner
+  at any of the open lengths 23, 24, 26, 27, 30, 31, 32, 33, 34, 37, 38, 40, 44, 45, 47, 51 and 58.
+  This includes 32, the only open length in class 4 below 39.
+- Second pass (`b16_p7_lattice_part2.json`): a collision at m = 71 (class 1, down from 78), with
+  three short lists, among them 7·(-3,-1,-1,0,1,1,3). Joining two copies gives 142 (class 2, down
+  from 156). Again the eighth mean is the first that differs.
+- No symmetric integer partner, for the same 37 short lists, at the class-2 lengths 65, 72, 79,
+  86, 93, 100, 107, 114 and 121. With the first pass, every open class-2 length from 23 to 121
+  is excluded for these short lists. Section 16c proves why: for symmetric pairs, class 2 is a
+  protected class up to 121.
+- Not decided within the time allowed per case: 41, 52, 54, 64, 71 and 128 (some short lists).
+- With the short list 7·(-3,-1,-1,0,1,1,3) and its partners at 59, 61, 71, 75, 78 and 80, **every
+  length of 136 or more** (not a multiple of 7) has a collision. Before this pass it was 150.
+- Smallest collision now known, by class modulo 7: 71 (class 1), 142 (2), 59 (3), 39 (4), 61 (5),
+  48 (6).
+
+**Every prime: what to expect (my reading of a known theorem, not proved here).**
+- A collision at a length m is a solution of the Hilbert-Kamke problem: m integers whose power sums
+  1..p-1 take given values.
+- Wooley (arXiv:2201.02699, 2022) proves the local-global principle for this problem once the
+  number of unknowns is at least k(k+1), here p(p-1). Past that length, only size and congruence
+  conditions can block a partner.
+- The parity theorem (2a) is the first congruence condition. It blocks all lengths up to 93 at
+  p = 11, and up to 315 at p = 13.
+- So I expect collisions at every prime, and with them a finite forced set. The first collisions
+  should come later as p grows, because the congruence conditions block more lengths.
+- Not checked here: that the targets meet every local condition.
+
+**p = 11: exhaustive scan.**
+- Short lists: the 45 symmetric ones with entries up to 44 and no common factor (the factor 11
+  aside).
+- Every length that the parity test leaves open, from 109 to 214 (39 lengths, 1,755 cases): no
+  symmetric integer partner, all exact (`b16_p11_lattice_upto214.json`).
+- A sample of longer lengths (`b16_p11_lattice_sample.json`):
+  - none at 250 or 350;
+  - none at 300, 400 and 450 except for 4, 11 and 9 short lists that ran out of time;
+  - the sample runs on to 1,000.
+- So far no collision at p = 11. Undecided cases appear only from 300 up.
+
+### 16c. The symmetric law, derived from the one law of 2e (`b16_symmetric_law.py`)
+
+This section derives what 16 and 16b found by search, from the law of 2e and one symmetry.
+
+**The derivation.**
+- Take two lists that are symmetric about one centre. The record of means cannot see the
+  reflection about that centre: every odd mean, taken about the centre, is zero on both lists.
+- Take the difference of the two lists' power sums, as one function of a parameter t. Reflection
+  turns t into -t, and symmetric lists leave the function unchanged, so it is an even function.
+- Near t = 0, its terms are the differences of the means, one for each power. An even function has
+  no odd terms, so its first nonzero term is an even power.
+- So if the means agree up to an even number J, they also agree at J + 1. In the form of 2e: when
+  (X - 1)^(J+1) divides the difference polynomial D, so does (X - 1)^(J+2).
+- An elementary proof of the same step:
+  - Equal first means give one common centre. Measured from that centre, the entries of each list
+    come in pairs x and -x (plus entries at the centre), so every odd power sum is zero on both
+    lists.
+  - If the means agree up to an even J, the next order J + 1 is odd, so both of those sums are
+    zero and agree.
+  - Moving the origin back does not change which means agree. A mean of order j about one point is
+    a fixed combination of the means of orders up to j about any other point (binomial expansion).
+
+**Consequence 1: step 5, explained for every odd p.**
+- A symmetric collision agrees on the means 1..p, not only 1..p-1.
+- So the least added distinction is the (p+1)-th mean or a later one.
+- At p = 7, all 16 symmetric collisions found have exactly order 8: the eighth mean differs.
+
+**Consequence 2: the parity law gains one power of 2.**
+- Read at X = -1: n·E_b = m·E_a modulo 2^(p+1), not 2^p.
+- The proof of 2a then gives: symmetric lists with coprime lengths and n·m < 2^p are constant.
+- In lengths: m up to 18 at p = 7 (inside the record's triangular range), up to 186 at p = 11, up
+  to 630 at p = 13.
+
+**Consequence 3: the protected class moves from 1 to 2 (Fermat).**
+- For general pairs, 2a's protected lengths are m = 2^(p-1) - p·t. By Fermat's little theorem
+  2^(p-1) leaves remainder 1 on division by p, so this is class 1.
+- For symmetric pairs, the modulus doubles: the protected lengths are m = 2^p - p·t. These are
+  class 2, since 2^p leaves remainder 2.
+- The proof is 2a's with one more power of 2. The congruence becomes E_b + t·E_a = 2^p modulo
+  2^(p+1). The left side is at most m + t·p = 2^p in size, so every entry has one parity. Halving
+  keeps both lists symmetric, so the argument repeats until both lists are constant.
+
+**At p = 7 this is exactly the class-2 gap of 16b.**
+- Symmetric collisions are impossible at every class-2 length up to 121 = 2^7 - 7. The scans found
+  none there, and the first open class-2 length is 128. A collision is known at 142.
+- The full list of lengths the finer congruence excludes for symmetric pairs:
+  - class 1: 22 to 57;
+  - class 2: 23 to 121;
+  - class 3: 24, 31, 38;
+  - class 4: 25;
+  - class 5: 19;
+  - class 6: 20.
+- All 12 collision lengths found lie outside this list, as they must.
+- Still open for symmetric pairs below the smallest collision found:
+  - class 1: 64;
+  - class 2: 128, 135;
+  - class 3: 45, 52;
+  - class 4: 32;
+  - class 5: 26, 33, 40, 47, 54;
+  - class 6: 27, 34, 41.
+  
+  The boxes of 16b already exclude 32, 26, 33, 40, 47, 27, 34 and 45 for small short lists.
+- Pairs that are not symmetric are not bound by this law. For them only 2a applies.
+
+**At p = 11 and 13 it moves symmetric collisions out.**
+- Symmetric collisions cannot occur below 207 (p = 11) or 687 (p = 13).
+- Class 2 is protected up to 2,037 (p = 11) and 8,179 (p = 13).
+- This explains the empty p = 11 scan of 16b.
+- Symmetry halves the number of equations but adds one power of 2 to the parity barrier. At p = 7
+  the barrier lies inside the triangular range and costs nothing. From p = 11 on it grows like
+  2^p/p, so the first collisions at larger primes may be pairs that are not symmetric.
+- A p = 11 search aimed only at the lengths this law leaves open (207, 218, 229, ..) is running
+  (`b16_p11_symopen.json`).
+
+**In the Obelisk form.**
+- The record cannot see the reflection, so on its fixed set the record's odd half is silent.
+- That silence has two forced effects:
+  - step 5 needs two more means, not one;
+  - step 3 can find collisions only past a barrier one power of 2 higher.
+- It is the same move as section 14's bare-frame argument: what a law cannot see, it must treat
+  alike, and the sameness has consequences that can be derived.
+
+## 17. Entropy and the critical binary exponential in B16 (`b16_exponential.py`, `lean/Collision146.lean`)
+
+Sources joined:
+- section 7 of this file (the entropy frame, d^2 + V + U = 1; a collision pair carries one bit);
+- the obelisk-v6 notes in the Drive copy, `minimum-recovery/critical-cover/README.md`, line 3:
+  "The phrase *binary critical exponential* is read here as the alphabet size 2^d at the first
+  feasible bit width d";
+- `consciousness/critical/README.md`, line 52: records needed M_h = 2^(dim L_h), and "Each
+  additional independent direction doubles it."
+
+**17a. The parity theorem is the recovery theorem with a binary alphabet.**
+- The recovery theorem: a record answers a question exactly when it never merges two cases with
+  different answers.
+- Read at X = -1, the record of J means fixes the parity imbalance n·E_b - m·E_a only modulo
+  2^(J+1). The imbalance itself is a whole number between -2nm and 2nm.
+- If 2nm is below 2^(J+1), the only allowed value is 0, and 2a's argument then forces the length.
+  So the record's binary alphabet, 2^(J+1), must outgrow the range of the quantity it must fix.
+- So J means force every length below about 2^J/n, and each further mean doubles that reach.
+  It is the same counting as obelisk-v6's "each additional independent direction doubles it".
+- For symmetric pairs, the reflection gives one binary digit free (16c): 2k equal means act like
+  2k + 1. So each further symmetric equation (two means) multiplies the reach by 4.
+
+**17b. Fermat decides the protected class.**
+- The protected lengths are those where the lengths exactly fill the binary alphabet: m + t·n = 2^J
+  for general pairs, and 2^(J+1) for symmetric pairs. There the congruence leaves no slack, so
+  every entry has one parity.
+- With J = p - 1, Fermat's little theorem says that 2^(p-1) leaves remainder 1 and 2^p leaves
+  remainder 2 on division by p.
+- So the critical binary exponential, taken modulo the prime, names the protected class:
+  - class 1 for general pairs;
+  - class 2 for symmetric pairs (the class-2 gap of 16b).
+
+**17c. Entropy.**
+- In section 7's frame, a length the record forces carries 0 bits of "which length". A collision
+  pair carries 1 full bit (U = 1).
+- At p = 7, six means leave 0 bits at a finite set of lengths, all below 136. They leave 1 bit at
+  every length from 136 on.
+- The least added distinction removes that bit:
+  - for symmetric collisions, the eighth mean;
+  - for the reciprocal pattern of 2c, the seventh.
+- In the binary form: the means fix the bias of the parity bit of an entry (7d) to J + 1 binary
+  digits. The length question needs about log2(4nm) digits. The entropy left is zero while the
+  record has more binary digits than the range. That digit count is what lies behind the
+  exponential.
+
+**17d. Test: two more means, about four times the length.**
+
+Symmetric pairs at p = 7, with k equations (means 1..2k equal, so 1..2k+1):
+
+| k | barrier (no collision while 7m < 2^(2k+1)) | first length the finer congruence leaves open | first collision found |
+|---|---|---|---|
+| 3 | m <= 18 | 26 | 39 |
+| 4 | m <= 73 | 90 | 146 |
+| 5 | m <= 292 | 346 | not searched |
+| 6 | m <= 1170 | 1370 | not searched |
+
+- The new collision, with k = 4:
+  - A = (-35, -21, -21, 0, 21, 21, 35), against a list B of length 146 with entries up to 37.
+  - Power means 1..9 are equal, and the tenth differs. Means 11 and 13 are equal too, as odd means.
+  - Checked with exact fractions and in Lean (`lean/Collision146.lean`, kernel evaluation).
+- Searched without a hit, for 52 short lists with entries up to 42: every open length from 90 to
+  143. This is exhaustive at 90, 115 and 128. At the others a few short lists ran out of time
+  (`b16_exponential_k4.out`).
+- So two more equal means moved the first collision found from 39 to 146, a factor of 3.7. The
+  barrier and the first open length grow by a factor near 4 for each equation. Data and law agree.
+
+**17e. In the Obelisk form.**
+- The record's means are binary digits of the parity reading.
+- Recovery fails only when the admissible range outgrows the record's binary alphabet. So the reach
+  of J means is exponential in J, and the entropy the record leaves is zero below that reach.
+- The critical binary exponential of obelisk-v6 (records needed = 2^dimension) and the B16 barrier
+  (lengths forced below about 2^J/n) are the recovery theorem counted in binary digits. That join
+  is my reading. Each half is proved where it stands.
+
+## 18. Rigor pass on sections 16 and 17
+
+**18a. "Every length from 136 up has a collision" is now a Lean theorem** (`lean/B16Seven.lean`).
+- Statement: for every m of 136 or more that 7 does not divide, there is an integer list B of length
+  m whose six power means equal those of A = (-21, -7, -7, 0, 7, 7, 21). Means are compared without
+  division: 7·(sum of b^j) = m·(sum of a^j), for j = 1..6.
+- Proof:
+  - the kernel checks three partner lists, of lengths 59, 61 and 71, and A itself;
+  - a join lemma, proved for all lists, says two partners joined make a partner of the summed
+    length;
+  - every m from 136 up is a sum of those lengths and copies of 7.
+- No search enters the proof. Axioms: propext, Classical.choice, Quot.sound (the standard ones,
+  from core library lemmas); no sorry.
+
+**18b. The lattice method, checked two independent ways.**
+- Plain enumeration (`b16_bruteforce.py`, no solver): every multiset of pairs that the bounds
+  allow, in 8 cases. All 8 agree with the lattice method.
+  - The enumeration also counts partners. The length-39 partner of (-14, -7, -7, 0, 7, 7, 14) is
+    the only symmetric integer partner at that length. (-21, -7, -7, 0, 7, 7, 21) has exactly five
+    at length 59.
+  - No partner at 26, 32, 33, 40 and 45 in the cases tried, as the lattice method says.
+- The direct exact model on the counts (`b16_crosscheck.py`), 120 random cases:
+  - 46 decided by both, all agree;
+  - 74 not decided by the direct model within 20 s, which is why the lattice method is needed.
+
+**18c. The symmetric step has an elementary proof** (added to 16c): from the common centre the
+entries pair off as x and -x, so every odd power sum vanishes on both lists.
+
+**18d. What is proved, what is computed, and what is a reading.**
+- Proved in Lean:
+  - the collisions at 39 and 146 (`Collision7.lean`, `Collision146.lean`);
+  - collisions at every length from 136 up (`B16Seven.lean`).
+- Proved in prose, from the law of 2e:
+  - the symmetric law (16c), with the stronger parity bound and the protected class 2;
+  - the results of 2a.
+- Computed exhaustively within stated boxes (lattice method, cross-checked above): every "no
+  symmetric partner" statement in 16b, 16c and 17d. These cover integer partners of the listed
+  short lists only.
+- Readings, not proved here:
+  - that collisions exist at every prime (Hilbert-Kamke, 16b);
+  - that the obelisk-v6 critical exponential and the B16 barrier are one counting (17e).
+
+## 6. What is still open after this pass
+
+1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
+   Known: remainder 1 runs at least to 57, remainder 4 at least to 25, the others at least
+   to 16, 17, 19, 20.
+2. p = 7: no collision is known at all (2b gives what was tried and an estimate).
+3. The parity decoder with the least number of means: can the extra means (one, or h
+   for an even length) be removed? (2d)
+4. A short proof that p = 5, m = 16 has no collision (the machine test is exact, but long).
+5. Exact attainment for all m, as a proof (section 3; a result about the supplied measure).
+6. Crossover at nine for all m, as a proof (section 4; same measure).
+7. Same-length rational minimum: 9 <= N(8) <= 12, and n_Q(k) = k+1 in general (B15).
+8. Cylinder and F18: done for n = 2 and n = 4 (7g). Open: the 8-step path with blocks
+   that are not cosets, and any n = 2^k >= 8.
+9. B14's premises: derived (8 to 8d, native in `rooted/`) from F16 fibre by fibre and the
+   algorithm's step 5, once step 5 is declared as least turns and least window (14c); the
+   answer side only, not permission (14d). The readings step holds for every binary reading
+   and is proved in Lean (14l).
+9b. Fork and Beal shared one premise: why a step must add a distinction. Derived (10) from
+    F22, self-silence and the identity of indiscernibles.
+9c. That a step happens at all: settled by Billy's F2 reading (WHY-A-STEP.md). That a next
+    step happens: forced under reading I (11, adopted by Billy on 2026-12-24) with no priority
+    in the bare frame (11b, adopted 2026-12-24); proved for every carrier in Lean (14j), given
+    P1 (the law reads profiles only) and P2 (no anchor beyond the pair), see 14m. Under
+    history-reading selection a stop is consistent. Billy decided on 2026-12-26: present state
+    only (14o). So no last step holds. The turn itself: derived from F2 (witnessed),
+    the closed grammar, erase nothing and F6 (14e to 14i; proved in Lean given the two-leaf
+    update form, which is checked to N = 64; 14u).
+10. Lean: the record's written proofs were not machine-checked here; this folder's spine and
+   section 8 are (14h to 14u, `lean/`).
+   The Lean sources of the Beal session are not in this collection. The parity argument
+   is a classical kind of argument; I did not check the literature for the statement.

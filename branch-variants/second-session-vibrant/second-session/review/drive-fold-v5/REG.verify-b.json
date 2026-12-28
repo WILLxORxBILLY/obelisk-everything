@@ -1,0 +1,162 @@
+{
+ "package": "REG",
+ "rows_checked": 66,
+ "faults": [
+  {
+   "replacement_index": 7,
+   "old": "| D3. The complete grammar | A query is an input, or `other` of two queries; nothing else. By the amendment the inputs are probes from a supplied comparison, and anything nonlinear enters through what is supplied. | O3.1 to O3.4: what an input denotes; where meaning lives; where nonlinearity and constants come from; the exact form of the supplied relation | 3.3 | [REG-D3, A-obl-003-003, A-obl-003-004, DN-REG-19, DN-REG-22, DN-REG-20] |",
+   "new_text": "| D3. The complete grammar | A query is an input, or `other` of two queries; nothing else. By the amendment the inputs are probes from a supplied comparison, and anything nonlinear enters through what is supplied. Here *probe* names the leaf; from the foundation on the register uses the word for the argument. | O3.2: where meaning lives; O3.4: the exact form of the supplied relation. O3.1 (what an input denotes) and O3.3 (where nonlinearity and constants come from) are listed as raised, but its own amendment answers the first and marks the second as resolved | 3.3 | [REG-D3, A-obl-003-003, A-obl-003-004, DN-REG-19, DN-REG-22, DN-REG-20, R1-register-048] |",
+   "severity": "medium",
+   "reason": "The cell gives as open two items that the entry itself gives as resolved. 1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D3/text.md line 19: \"**Amendment (author, resolves O3.1).**\" and, at the end of the same line, \"(O2.2/O3.3 resolved this way)\" [DN-REG-19]; lines 31 to 33 list O3.1 to O3.3 as raised. Only O3.2 and O3.4 (line 21) stay open in D3. Second point, low: the row uses *probe* for the leaf while the F3 row of the same table and step 3.3 (part A2b line 5, by replacement 9) use it for the argument. The register settles this itself in 1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/_layers/01-foundation.preamble.md line 5: \"_Probe_ now names the argument `x`, not the leaf (supersedes the D3 amendment's usage)\" [R1-register-048]. No stored record holds the words \"resolves O3.1\", so the new cell says that the amendment answers O3.1 (record A-obl-003-004) and marks O3.3 as resolved (record DN-REG-19)."
+  },
+  {
+   "replacement_index": 8,
+   "old": "| O3.3 | where nonlinearity and constants come from | D3 | yes: 3.3, 3.10 | [DN-REG-22, DN-REG-19] |",
+   "new_text": "| O3.3 | where nonlinearity and constants come from; the amendment of D3 marks it as resolved: anything nonlinear enters through what is supplied, not through the grammar | D3 | yes: 3.3, 3.10 | [DN-REG-22, DN-REG-19] |",
+   "severity": "medium",
+   "reason": "The row gives the item as open and leaves out what the register says of it, in the very record that it cites. 1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D3/text.md line 19: \"any nonlinearity enters through what is supplied, not through the grammar (O2.2/O3.3 resolved this way)\" [DN-REG-19]. The opening sentence of the table promises what the register says of each item, and the row above it (O3.1) does give the amendment's answer."
+  },
+  {
+   "replacement_index": 8,
+   "old": "| OF.3 | a proposed quantum model of otherness: the commutation of signed operators | F4; F8 | no, beyond the two tables | [DN-REG-56, DN-REG-70] |",
+   "new_text": "| OF.3 | a proposed quantum model of otherness: the commutation of signed operators | F4; F8 | partly: 3.3 (the table of rival starts: where the register reads the profiles as signed operators it marks this as background) | [DN-REG-56, DN-REG-70] |",
+   "severity": "medium",
+   "reason": "The cell says no where the thread speaks of it. With replacement 2 of this same changes file applied, the row \"One comparison (the register)\" of step 3.3 (part A2b line 80 as it stands) reads: \"where it reads the profiles as signed operators it marks this as background, and fusion is their product only up to phase [DN-REG-70]\". DN-REG-70 is the record that this row cites; it is 1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F8/text.md line 27, which says of itself \"strengthens OF.3\". The reason field of replacement 2 names OF.3. If replacement 2 is dropped, the old cell stands."
+  },
+  {
+   "replacement_index": 7,
+   "old": "| D5. One additional operation for nonlinear computation | `change(p, q)` is both yes. Sums and constants give 8 of the 16 functions of two inputs; one shared product gives all 16. Proposed price: `other` free, `change` one. | O5.1 to O5.3: whether the constant 1 is supplied as a probe or added to the grammar; whether a repeated product is paid twice; that cost belongs to the term and meaning to the normal form | section 1, 3.3, 3.10, 3.12 | [REG-D5, DN-REG-30, DN-REG-36, DN-REG-37, T-reg-12, T-reg-13] |",
+   "new_text": "| D5. One additional operation for nonlinear computation | `change(p, q)` is both yes. Sums and constants give 8 of the 16 functions of two inputs; one shared product gives all 16. Proposed price: `other` free, `change` one. | O5.1 to O5.3: whether the constant 1 is supplied as a probe or added to the grammar; whether a repeated product is paid twice; that cost belongs to the term and meaning to the normal form. The entry's own note on its amendment reads O5.1 as resolved, constants being available as inputs, and leans to a shared product paid once, still to confirm | section 1, 3.3, 3.10, 3.12 | [REG-D5, DN-REG-30, DN-REG-36, DN-REG-37, DN-REG-32, T-reg-12, T-reg-13] |",
+   "severity": "low",
+   "reason": "The cell gives O5.1 as left open with no word of the entry's own answer. 1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D5/text.md line 19: \"_Resolves O5.1:_ constants are available as inputs, so general Boolean computation holds\"; line 20: \"_Reinforces O5.2:_ ... Still to confirm.\" [DN-REG-32]. The column is headed \"by its own text\", and table 2 (row O5.1) has it right; the two tables should agree."
+  },
+  {
+   "replacement_index": 7,
+   "old": "| D1. One kind of expression: the query | There is one kind of expression, the query. It tests an argument and yields exactly one bit, and as written it answers every argument. | the preamble of its layer: nothing there is final until a named milestone; O1.1 to O1.6: what a query means; what the arguments are; how totality is kept; results of more than one bit; effects | 3.12 | [REG-D1, DN-REG-06, DN-REG-07, DN-REG-01, DN-REG-09, DN-REG-10] |",
+   "new_text": "| D1. One kind of expression: the query | There is one kind of expression, the query. It tests an argument and yields exactly one bit, and as written it answers every argument. | the preamble of its layer: nothing there is final until a named milestone; O1.1 to O1.6: what a query means; what the arguments can range over; what an argument is; how totality is kept; results of more than one bit; effects | 3.12 | [REG-D1, DN-REG-06, DN-REG-07, DN-REG-01, DN-REG-09, DN-REG-10] |",
+   "severity": "low",
+   "reason": "Six items are announced and five are given: O1.2 and O1.3 are merged. 1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D1/text.md line 19 (O1.2, the argument space: what X can be; the quantum lifting needs it finite) and line 20 (O1.3, what arguments are if queries are the only expression) are two questions [DN-REG-09]. Table 2 keeps them apart."
+  },
+  {
+   "replacement_index": 7,
+   "old": "| F4. Recursion | `[p, q]` is `other`, to any depth. Verified, by the entry: the distinct queries number two to the rank of the comparison table; the rank is even and at least 2; depth adds no meaning. | OF.1: the constant 1 cannot always be built, so constants as inputs are an added assumption, to be stated; OF.2: finitely many items; OF.3: a proposed quantum model | 3.3, 3.10; not cited before this pass | [DN-REG-51, DN-REG-52, DN-REG-55, DN-REG-54, DN-REG-56] |",
+   "new_text": "| F4. Recursion | `[p, q]` is `other`, to any depth. Verified, by the entry: the distinct queries number two to the rank of the comparison table; the rank is even and at least 2; depth adds no meaning. | OF.1: the constant 1 cannot always be built, so constants as inputs are an added assumption, to be stated; OF.2: finitely many items; OF.3: a proposed quantum model; and, with no number, that `change` is not in this grammar yet | 3.3, 3.10; not cited before this pass | [DN-REG-51, DN-REG-52, DN-REG-55, DN-REG-54, DN-REG-56] |",
+   "severity": "low",
+   "reason": "One open point of the entry is missing. 1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F4/text.md line 18 heads the list \"**Open**\"; it has four bullets, and the fourth (line 23) is: \"`change` (D5) is not in F4's grammar; expected in a later section.\" It stands in record DN-REG-56, which the row already cites."
+  },
+  {
+   "replacement_index": 7,
+   "old": "| F7. Fusion | Fusion is a name for `other`, not a new operation. The generated profiles form a binary vector space with two to the rank members; the rank is even, so 4, 16, 64. | finite rank is not implied by F1 and F2: it follows from finitely many items or must be assumed | 3.3; not cited before this pass | [DN-REG-65, DN-REG-64, DN-REG-66, A-obl-003-017] |",
+   "new_text": "| F7. Fusion | Fusion is a name for `other`, not a new operation. The generated profiles form a binary vector space with two to the rank members; the rank is even and at least 2, so 4, 16, 64 and so on. | finite rank is not implied by F1 and F2: it follows from finitely many items or must be assumed | 3.3, and by name in 3.17; not cited before this pass | [DN-REG-65, DN-REG-64, DN-REG-66, A-obl-003-017] |",
+   "severity": "low",
+   "reason": "Two small things. (1) 1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F7/text.md line 13: \"r is always **even** and ≥ 2: `|V| ∈ {4, 16, 64, …}`\" [DN-REG-66]. The cell stops at 64, as if there were three sizes; step 3.3 (replacement 10) has \"4, 16, 64 and so on\". (2) The cell of uses omits step 3.17: part B6 line 67 says that a seed and a write rule are \"added to F7 and F8\" [DN-GAMMA-26: \"This write rule is **additional** to F7-F8\"]. That line is in the part file as it stands, so the entry was named before this pass, though no record of it was cited."
+  },
+  {
+   "replacement_index": 7,
+   "old": "| F8. Comparison between generated queries | The comparison extends to sums of queries: the pairing. Verified, by the entry: it depends only on the profiles, pairs each profile with itself to zero, and hides no profile but zero. | none; its reading as a table of signed operators is marked as background, not checked against sources | 3.3, 3.12 | [DN-REG-67, REG-F8b, DN-REG-68, DN-REG-69, DN-REG-70] |",
+   "new_text": "| F8. Comparison between generated queries | The comparison extends to sums of queries: the pairing. Verified, by the entry: it depends only on the profiles, pairs each profile with itself to zero, and hides no profile but zero. | none; its reading as a table of signed operators is marked as background, not checked against sources | 3.3, 3.12, and by name in 3.17 | [DN-REG-67, REG-F8b, DN-REG-68, DN-REG-69, DN-REG-70] |",
+   "severity": "low",
+   "reason": "The cell of uses omits step 3.17: part B6 line 67 names the entry, \"added to F7 and F8\" [DN-GAMMA-26]."
+  },
+  {
+   "replacement_index": 7,
+   "old": "| F9. The nonlinear operation: change | Sums alone give only linear combinations. The product is the pairing of two readings that both depend on the input, set on two axes that cross. A sum costs 0, a product 1. | assumption R1, controlled placement, not a consequence of F1 to F8; the constant 1 for completeness, still an assumption over all items; sharing, as a tree or as a graph | section 1, 3.3, 3.10, sections 6 and 7 | [T-reg-02, DN-REG-71, DN-REG-72, T-reg-03, DN-REG-75, DN-REG-76] |",
+   "new_text": "| F9. The nonlinear operation: change | Sums alone give only linear combinations. The product can be realized as the pairing of two readings that both depend on the input, where these can be set on two axes that cross. A sum costs 0, a product 1. | assumption R1, controlled placement, not a consequence of F1 to F8; the constant 1 for completeness, still an assumption over all items; sharing, as a tree or as a graph | section 1, 3.3, 3.10, sections 6 and 7 | [T-reg-02, DN-REG-71, DN-REG-72, T-reg-03, DN-REG-75, DN-REG-76] |",
+   "severity": "low",
+   "reason": "A realization under a condition is given as what the product is. 1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F9/text.md line 4 defines the product, `change(p,q)(x) = p(x)·q(x)`; line 6 is headed \"**Geometric realization.**\" and begins \"Available when two input-dependent readings can occupy transverse axes A, Z with `B(A,Z) = 1`\", and ends \"Forming and accessing those operands is an additional computational resource.\" [DN-REG-71]. Section 1 of the thread has the careful form (\"can be built as\"). The third cell names R1, so the row as a whole does not hide the assumption; the second cell alone reads as a derivation of the product from the pairing."
+  },
+  {
+   "replacement_index": 7,
+   "old": "| F18. The turn | The turn by a leaves x alone when the two are silent and adds a to x when they compare positively. It undoes itself, since nothing is other to itself, and keeps every pairing. | it is an ingredient of the law of execution, not yet a law: nothing says which turns occur, when, or what record they leave; irreversible steps are still to be supplied | 3.3, 3.4, 3.12 | [DN-REG-114, T-reg-09, DN-REG-115, T-reg-07, R1-register-036] |",
+   "new_text": "| F18. The turn | The turn by a leaves x alone when the two are silent and adds a to x when they compare positively. It undoes itself, since nothing is other to itself, and keeps every pairing. | it is a candidate ingredient of the law of execution, not yet a law: nothing says which turns occur, when, or what record they leave; irreversible steps are still to be supplied | 3.3, 3.4, 3.12, and by name in section 5 | [DN-REG-114, T-reg-09, DN-REG-115, T-reg-07, R1-register-036] |",
+   "severity": "low",
+   "reason": "Two small things. (1) A proposal is given as a fact: 1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F18/text.md line 22 says \"It is a candidate *ingredient* of the execution law (A1), but not yet a law\" [R1-register-036]; the cell drops \"candidate\". (2) The cell of uses omits section 5: part C2b line 9 says of the guarded step \"it is not the turn F18\" (kept by replacement 6)."
+  },
+  {
+   "replacement_index": 7,
+   "old": "| F21. Trace becomes a query | With its continuation left open a trace is a query. Traces with the same view under every continuation are one class. Verified by the entry on 300 machines: the classes are the least machine's states. | the observation map *view*: whether the law of execution supplies it; which continuations are admitted (A1); finitely many states, or a bound, for a decision | section 1, 3.9 | [REG-F21a, DN-REG-127, DN-REG-128, DN-REG-129, R1-register-038, R5-rival-023, DN-REG-131] |",
+   "new_text": "| F21. Trace becomes a query | With its continuation left open a trace is a query. Traces with the same view under every continuation are one class. Verified by the entry on 300 machines: the classes are as many as the least machine's states. | the observation map *view*: whether the law of execution supplies it; which continuations are admitted (A1); finitely many states, or a bound, for a decision | section 1, 3.9 | [REG-F21a, DN-REG-127, DN-REG-128, DN-REG-129, R1-register-038, R5-rival-023, DN-REG-131] |",
+   "severity": "low",
+   "reason": "What was verified is a count. 1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F21/text.md line 12: \"the number of `~` classes equals the number of states in the minimal machine\" [DN-REG-129]. Step 3.9 (replacement 17) says it so: \"the classes are as many as the states of the least machine\". Also note: \"section 1\" in the cell of uses holds only with patch 21 of manual-patches.json (the addition on F12) in part A1; see the verdict."
+  },
+  {
+   "replacement_index": 8,
+   "old": "| OF.1 | whether the constant 1 is available: it cannot always be built | F4; F5; F9 | yes: 3.10 | [DN-REG-56, DN-REG-54, DN-REG-60] |",
+   "new_text": "| OF.1 | whether the constant 1 is available: it cannot always be built; F5 answers inside one frame only, where a positive pair supplies a constant; over all items F5 and F9 leave it an assumption | F4; F5; F9 | yes: 3.10 | [DN-REG-56, DN-REG-54, DN-REG-60, DN-REG-75] |",
+   "severity": "low",
+   "reason": "The row names F5 and F9 and does not say what they say of the item. 1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F5/text.md line 17: \"This resolves OF.1 **locally**: every positive pair supplies a constant within its frame. ... so a global constant remains an assumption\" [DN-REG-60]; F9/text.md line 26: \"globally still an assumption (OF.1)\" [DN-REG-75]."
+  },
+  {
+   "replacement_index": 8,
+   "old": "| O3.1 | what an input denotes; the amendment answers: a probe from a supplied comparison | D3 | yes: 3.3 | [DN-REG-22, A-obl-003-004] |",
+   "new_text": "| O3.1 | what an input denotes; the amendment answers: a query drawn from a supplied comparison, which D3 calls a *probe*; from the foundation on the register uses that word for the argument | D3 | yes: 3.3 | [DN-REG-22, A-obl-003-004, R1-register-048] |",
+   "severity": "low",
+   "reason": "The word *probe* has two uses in the register, and the thread now defines the later one. 1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/_layers/01-foundation.preamble.md line 5: \"Terminology: _Probe_ now names the argument `x`, not the leaf (supersedes the D3 amendment's usage)\" [R1-register-048]. Step 3.3 (part A2b line 5, by replacement 9) says \"the thing that it is put to is the *probe*\". Read with that sentence, the row says that an input denotes the thing a query is put to, which is not what D3 line 19 means."
+  },
+  {
+   "replacement_index": 8,
+   "old": "| O3.4 | the exact form of the supplied relation, and how a probe is named; F3 answers: by its anchor | D3; F3 | yes: 3.3 | [DN-REG-20, mp-register-006] |",
+   "new_text": "| O3.4 | the exact form of the supplied relation, and how a leaf is named in a term; F3 answers: by its anchor | D3; F3 | yes: 3.3 | [DN-REG-20, mp-register-006] |",
+   "severity": "low",
+   "reason": "Same point as row O3.1. 1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F3/text.md line 3: \"`x` is the probe ... Resolves O3.4: a leaf `input` is named by its anchor `a`\" [mp-register-006]. In F3 the thing named by its anchor is the leaf; the probe is the argument. The row's words \"how a probe is named\" and \"by its anchor\" join the old use of the word (D3 line 21) to the answer of an entry that uses the new one."
+  },
+  {
+   "replacement_index": 8,
+   "old": "| O6.1 | what an interaction is; the entry calls it the only place where time enters | D6 | partly: 3.11 | [DN-REG-44] |",
+   "new_text": "| O6.1 | what an interaction is; the entry calls it the only place where time enters, and notes that it cannot be derived from the core: it needs the two added assumptions of D7 | D6 | partly: 3.11 | [DN-REG-44, DN-REG-43] |",
+   "severity": "low",
+   "reason": "The row leaves out what the entry itself says of the item by its number. 1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D6/text.md line 27: \"(So Trace/interaction, O6.1, cannot be derived from the core; it needs these two additional assumptions. See D7.)\" [DN-REG-43]."
+  },
+  {
+   "replacement_index": 8,
+   "old": "| O7.1 | what `recover` returns: a bit, or a bit with a certificate; F15 answers, once adopted: the least failing pair; F17 adds that it can give a derivation | D7; F15; F17 | yes: 3.7 | [DN-REG-47, DN-REG-112] |",
+   "new_text": "| O7.1 | what `recover` returns: a bit, or a bit with a certificate; F15 answers, once adopted: the least failing pair; F17 adds that it can give a derivation, and that which derivation is still to be said | D7; F15; F17 | yes: 3.7 | [DN-REG-47, DN-REG-101, DN-REG-112, DN-REG-113] |",
+   "severity": "low",
+   "reason": "The row reads as if F17 closed the item. 1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F17/text.md line 21: \"The spec must say which derivation `recover` emits: proposed canonical ANF ..., no optimality claim\" [DN-REG-113]; step 3.7 (replacement 16) says so. And the words \"once adopted\" rest on F15/text.md line 18, \"(resolves O4.5, O7.1 once adopted)\", which is in DN-REG-101 and in no record that the row cites."
+  },
+  {
+   "replacement_index": 8,
+   "old": "| O1.3 | what arguments are, if queries are the only expressions | D1 | no, beyond the table of 3.12 | [DN-REG-09] |",
+   "new_text": "| O1.3 | what arguments are, if queries are the only expressions | D1 | partly: 3.3 (a query is put to a thing of the collection, its probe; the register asks nothing more of the things) | [DN-REG-09] |",
+   "severity": "low",
+   "reason": "The cell says no where the thread speaks of the matter, once replacement 9 is applied. Part A2b line 5 then says that the register asks nothing more of the things, which \"may be specified entirely by their relationships\" [DN-REG-49], and that \"the thing that it is put to is the *probe*\" [mp-register-006]. That is what an argument is, in the register's later entries (F1 line 3, F3 line 3). The register does not mark O1.3 as answered, so \"partly\". I am not sure that the writer meant the cell so strictly; reported by the rule to report when not sure."
+  },
+  {
+   "replacement_index": 8,
+   "old": "| O1.6 | whether a query may have effects | D1 | no, beyond the table of 3.12 | [DN-REG-10] |",
+   "new_text": "| O1.6 | whether a query may have effects | D1 | partly: 3.10 (the register's table of logic is of pure expressions; a conditional over destructive actions needs a law of execution) | [DN-REG-10, DN-REG-79] |",
+   "severity": "low",
+   "reason": "The cell says no where the thread speaks of the matter, once replacement 19 is applied. Step 3.10 (part B2, the new paragraph on the register's first prices) then says \"The table is of pure expressions\" and quotes the entry: \"A conditional over destructive actions needs separate execution semantics (A1).\" [DN-REG-79]. It is 1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F10/text.md line 16. O1.6 asks whether queries are pure or may have effects. The register does not mark O1.6 as answered, so \"partly\". Reported by the rule to report when not sure."
+  },
+  {
+   "replacement_index": 8,
+   "old": "| O2.2 | sums of the atoms reach only their linear combinations, so AND must be supplied or added; D5 adds `change` | D2; D3; D5 | yes: row 6 of section 1, 3.3 | [DN-REG-16, DN-REG-19, REG-D5] |",
+   "new_text": "| O2.2 | sums of the atoms reach only their linear combinations, so AND must be supplied or added; the amendment of D3 marks the item as resolved by what is supplied, and D5 adds `change` | D2; D3; D5 | yes: row 6 of section 1, 3.3 | [DN-REG-16, DN-REG-19, REG-D5] |",
+   "severity": "low",
+   "reason": "Same point as row O3.3, milder: the row names D3 and cites DN-REG-19 and does not say that the register marks the item as resolved there. 1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D3/text.md line 19: \"any nonlinearity enters through what is supplied, not through the grammar (O2.2/O3.3 resolved this way)\"."
+  },
+  {
+   "replacement_index": 8,
+   "old": "| O4.3 | state, memory and reuse need steps, and no construct yet supplies them; F20 answers with the sequences of admitted actions | D4; F20 | yes: 3.7, 3.9 | [R1-register-002, DN-REG-124] |",
+   "new_text": "| O4.3 | state, memory and reuse need steps, and no construct yet supplies them; the amendment of D4 expects them as supplied data, not syntax, still to be stated; F20 answers with the sequences of admitted actions | D4; F20 | yes: 3.7, 3.9 | [R1-register-002, R4-history-041, DN-REG-124] |",
+   "severity": "low",
+   "reason": "The row leaves out what the entry itself says of the item by its number. 1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D4/text.md line 11: \"Where successors/traces come from (O4.3) is therefore expected to be supplied data (e.g. via the comparison relation), not syntax; still to be stated explicitly.\" [R4-history-041]."
+  },
+  {
+   "replacement_index": 8,
+   "old": "The table gives the register's own account: what each numbered item asks, and what a later entry of the register says of it; it does not say what is open today [R1-register-021, DN-REG-01].",
+   "new_text": "The table gives the register's own account of its numbered open items, its two pending admissions (A1 and A2) and its assumption R1: what each asks or assumes, and what the same entry or a later one says of it. Rows marked *not numbered* hold open points without a number. The table does not say what is open today [R1-register-021, DN-REG-01].",
+   "severity": "low",
+   "reason": "Three small inaccuracies. (1) \"each numbered item\": the last row is marked \"not numbered\". (2) \"a later entry\": rows O3.1 and O5.1 give what the same entry says in its amendment (D3/text.md line 19, D5/text.md line 19). (3) The heading and the column \"What is open\" cover R1, which the register lists as an assumption, not as an open item (1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F9/text.md line 24: \"Listed as assumption **R1 (controlled placement)**\"), and A1 and A2, which it lists as \"Known pending admissions\" (D7/text.md line 25). One cell (O6.3) also cites a message of 18 December beside the register; the row says so itself."
+  }
+ ],
+ "rows_to_add": [
+  {
+   "replacement_index": 8,
+   "after": "| not numbered | the observation map *view*, and whether the law of execution supplies it; the translation of the force results to the four names; one word for action and interaction | F21; F16; F20 | the first: section 1, 3.9; the second: 3.7; the third: no | [R1-register-038, DN-REG-106, DN-REG-126] |",
+   "row": "| not numbered | that `change` is not in the grammar of F4 and is expected in a later section (F9 restates it there in the native notation); which continuations are admitted, which waits for the law of execution (A1); that deciding whether two traces are one state needs finitely many states or a bound, else the result is *unknown* | F4; F9; F21 | the first: no, beyond the two tables; the second: 3.9; the third: partly, 3.9 (continuations no longer than the number of states decide) | [DN-REG-56, DN-REG-73, R5-rival-023, DN-REG-131, DN-REG-129] |",
+   "reason": "Found by the search that the task names (the words Open, Still open, pending in the 29 files). Two lists of open points without numbers are only partly in the table. 1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F4/text.md line 18 \"**Open**\" has a fourth bullet (line 23): \"`change` (D5) is not in F4's grammar; expected in a later section\" [DN-REG-56]; F9 line 18 \"Restates D5 natively\" [DN-REG-73]. F21/text.md line 17 \"**Requirements / open points**\" has three bullets, and the table has only the first (the observation map): line 19, \"Until A1 states which interactions are admitted, `~` is defined relative to the free monoid of F20\" [R5-rival-023]; line 20, \"Deciding `~` needs finitely many states (or a bound in C); otherwise it is reported Unknown (F16)\" [DN-REG-131]. Step 3.9 (replacement 17) has the second and, in part, the third [DN-REG-129]. If the main session reads the two F21 points as requirements and not as open items, the first point alone can stand in the row."
+  }
+ ],
+ "verdict": "Both tables hold against the register in substance: all 29 entries are in table 1 in the order of ORDER.tsv with the right titles, every number is right, and all 36 numbered items (27 from O1.1 to O7.3, A1, A2, OF.1 to OF.3, R1, O13.1, O14.1, O22.1) are in table 2 once, each with its right number and entry; all 156 ids print or stand in the evidence file, all 143 records of that file are exact against their sources, and neither table holds a quote. No fault is high. Three are medium: two rows (D3 in table 1, O3.3 in table 2) give as open what the entry's own amendment resolves, and one cell (OF.3) says that the thread is silent where replacement 2 of the same file makes step 3.3 speak. Eighteen are low. Apply the faults and the tables can go in. One dependency is not a fault of the writer and is not in the fault list: six cells of uses hold only with patch 21 of manual-patches.json (the session's own addition on F12 for part A1), which is not one of the 21 replacements: \"section 1\" in rows D7, F12, F14 and F21 of table 1, \"yes: section 1\" in row O7.2 and \"the first: section 1\" in the last row of table 2. I checked that patch as it stood at 00:16 UTC on 24 December: it cites T-reg-19 (D7), T-reg-20 (F14), R1-register-038 (F21) and seven records of F12, so the six cells are right once it is in A1 and wrong if it is left out or loses those ids. Three of my corrected cells depend on other replacements of the changes file (2 for OF.3, 9 for O1.3 and for the word *probe*, 19 for O1.6); if the other checker drops one of these, the old cell stands."
+}

@@ -1,0 +1,12 @@
+every alternating form for n = 2..5 (1098 forms), every profile and actor:
+ (2) the reading by x's former value flips exactly when the turn changes x: True
+ (3) changed by no turn  <=>  indiscernible from 0 by every reading (the radical): True
+     non-degenerate forms: every nonzero profile has a positive partner: True
+ (4) after a changing step the new profile again has a positive partner: True
+
+ (1) F22 on the B05 process (m = 2, record = a reading): neutral and record-trivial steps give the same future laws
+     a step that changes nothing is indistinguishable from not stepping by every reading and every two later turns: True
+
+ (5) Fork's frozen functions (fork_occurrence.py): frozen relative to the answer, not absolutely
+     11552 frozen functions (11550 not constant); in the frame every nonzero profile has a changing turn: True;
+     for every frozen function every step that moves its memory changes its answer (by the census: no answer-keeping move exists)

@@ -1,0 +1,18 @@
+== N = 4: 3 items, 6 ordered positive pairs (WHY-A-STEP: 6 at N = 4, 120 at N = 16)
+ reading E: trace profiles are all existing items: True; every item witnessed: True
+   so the stopped world satisfies E with W: nothing forces a next step
+ reading I: the stopped world has 6 trace items that no performed comparison has distinguished; each has a nonzero profile with a positive partner: True
+   so the stopped world violates I with W: a next step is forced
+ reading I, run for 12 rounds: every round leaves new unwitnessed trace items, each with a nonzero profile and a positive partner: True (items after 12 rounds: 81)
+ with symmetric closure, positive comparisons that the trace items of each round add: [12, 24, 48]
+== N = 16: 15 items, 120 ordered positive pairs (WHY-A-STEP: 6 at N = 4, 120 at N = 16)
+ reading E: trace profiles are all existing items: True; every item witnessed: True
+   so the stopped world satisfies E with W: nothing forces a next step
+ reading I: the stopped world has 120 trace items that no performed comparison has distinguished; each has a nonzero profile with a positive partner: True
+   so the stopped world violates I with W: a next step is forced
+ reading I, run for 12 rounds: every round leaves new unwitnessed trace items, each with a nonzero profile and a positive partner: True (items after 12 rounds: 1575)
+ with symmetric closure, positive comparisons that the trace items of each round add: [960, 7680, 61440]
+
+== Without the per-item requirement: symmetric closure alone (the premise WHY-A-STEP already uses)
+ N = 4: every swap of a trace item with its same-profile base item is a symmetry of the comparison table: True; symmetric closure of the performed set forces 24 new comparisons, touching all 6 of 6 trace items: True
+ N = 16: every swap of a trace item with its same-profile base item is a symmetry of the comparison table: True; symmetric closure of the performed set forces 1920 new comparisons, touching all 120 of 120 trace items: True

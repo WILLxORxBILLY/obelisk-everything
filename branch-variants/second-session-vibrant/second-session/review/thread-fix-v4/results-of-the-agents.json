@@ -1,0 +1,864 @@
+{
+ "fix": {
+  "A2a": {
+   "part": "A2a",
+   "applied": 10,
+   "rejected": 2,
+   "added_sentences": 8,
+   "new_evidence_records": 3,
+   "evidence_check": "bw_check.py on /tmp/claude-0/s/359679107335/scratchpad/bw/t/v4/A2a.evidence.jsonl: {'exact': 3}; nothing missing, no-such-file or bad-record. All 32 other cited ids print with e_show.py (none \"NOT IN INDEX\"). e_check_doc.py on the part: both long quotes ok; the only ids it does not find are my own three FX records. All five strings in double quote marks sit inside a record cited on the same line. Own maths check /tmp/claude-0/s/359679107335/scratchpad/bw/scripts/fx_A2a_check.py: 4 lines, all pass.",
+   "words_before": 651,
+   "words_after": 779,
+   "still_wrong": [
+    "3.1: 'It is the only handwriting in the collection.' has no record behind it; I did not search the collection for other handwriting.",
+    "3.2: 'Memory has no global clock' is narrower than the message, which says the system will not care about a global clock, a version or a history. Left because 3.9 points back to it in the same words.",
+    "3.1 row 'Eternal residual is entropy': the cell says a difference of linear entropies, while 3.8 says twice that difference (the source says the same quantity up to normalization). The row also does not say that the kinds of residual are not shown to be one thing [L11-notebook-and-images-030]. Left for length; the row already says 'in one chart'.",
+    "3.1 row 'The cone': status says 'a reading', but one text of the record makes this link itself, under explicit assumptions [L11-notebook-and-images-028]. Not changed, for length.",
+    "3.1 row 'Heat is truth; signal and noise': signal and noise still read 'no link shown'; the record says they were present from the start and deserve to be brought back [L11-notebook-and-images-035]. Not added, for length.",
+    "3.2 last paragraph: 'Each result holds in its own model, and the premises differ [ST-B112-003]' rests on one map of 20 December that speaks of its own list of conditional solutions. The writer's new section 1 should carry the full statement with its sources.",
+    "Four records from Google_Gemini_4.pdf (18-pdfs-00004, -00006, -00019, -00022, -00012) were compared with the printed record only; I did not open the PDF.",
+    "Length is at the limit: 779 words against 781. Any further addition by the verifier needs a cut elsewhere.",
+    "Five of the ten applied changes are my own findings, not in any report or summary: the pyramid row is not on the page (a message of 23 September) and had no source; 'derived' lacked 'under explicit assumptions'; the Godel row lacked the file's own line that the block alone is not Godel's theorem; 'each part' against two open rows; 'Before the mathematics of December' against v6 files dated 5 to 8 December. The verifier should judge whether these go beyond the brief's 'leave the rest as it is'."
+   ],
+   "rejected_list": [
+    "LINE-exchange-and-witnesses-3of3, leading item 7 (order is acyclicity, joined to 'memory without a global clock (3.2)') [ST-B030-015]: not in that summary's list of changes; already held in 3.11 'Order without a clock'; the file says it concerns simultaneous consistency, not physical implementability; one more sentence would pass the length limit. The new sentence in 3.2 points to 3.11.",
+    "G5 'joins the thread does not make': 'State leaves the events free [ST-B043-001]', considered for the global-clock line of 3.2: it is a result about what a record of all futures leaves free and belongs to 3.9 and 3.11, not to the plan. Judged from the printed record; file not opened. No other G5 addition or join names 3.1 or 3.2.",
+    "Partly rejected inside an applied item: the summary's wording 'Equality alone recovers order up to reversal, never direction' (LINE-exchange-and-witnesses-2of3 change 9). The file says 'In this construction' and 'Arbitrary tests need not have it', and the same file has cases where a fixed protocol gives a direction, so I wrote one built case and 'the cycle can be run either way'.",
+    "Partly rejected inside an applied item: G5 fault 21's wording for the 'Heat is truth' row dropped the model. The study calls it a claim about a specified set of experiments and a counter-model for the stipulated register, and it does not name the page; I named the model and marked the join as my reading."
+   ]
+  },
+  "C2": {
+   "part": "C2",
+   "applied": 17,
+   "rejected": 1,
+   "added_sentences": 17,
+   "new_evidence_records": 6,
+   "evidence_check": "bw_check.py on /tmp/claude-0/s/359679107335/scratchpad/bw/t/v4/C2.evidence.jsonl: 6 exact, 0 loose, 0 missing, 0 no-such-file, 0 bad-record. All 45 ids cited in the corrected part resolve (39 in the evidence index through e_show.py, 6 in my file FX-C2-01 to FX-C2-06). The two strings in double quote marks are word for word inside FX-C2-05 and FX-C2-02, each on the same line. No cited record holds a slur (01-codex-00119 does, so I did not cite it). The line with the marker is unchanged. My own script /tmp/claude-0/s/359679107335/scratchpad/bw/scripts/C2_math_check.py passes all 13 checks (curvature one half on equal Fisher weight and not on unequal weight; the two entropies; the two counts of 56; 36 pairs, 216 paths, 56 patterns and 44 end points on six directions; the quarter turn; the mirror angles, by search only; the compression defect identity). The corrected part is /tmp/claude-0/s/359679107335/scratchpad/bw/t/v4/C2.md and the list of changes is /tmp/claude-0/s/359679107335/scratchpad/bw/t/v4/C2.changes.md.",
+   "words_before": 470,
+   "words_after": 803,
+   "still_wrong": [
+    "LENGTH LIMIT NOT MET: the part grew from 470 to 803 words (wc -w, ids and table bars counted), about 71 percent, against the allowed one fifth. The texts the checkers asked for (three new rows from G5 fault 9, the statuses of G3 faults 12 and 13, the mark for the two rows of other dates) are alone more than twice the allowance for a part this small. I applied every verified fault in the shortest form I could and did not reject any for length. The writer may want to cut.",
+    "Two joins found in the sources and NOT added, for length; both would be my reading. (a) Compression defect: the 21 December defect is I minus the square of PTP on the record; a 16 November text in the research repository, marked candidate-model, gives exactly rank(I - Q^2) hidden coordinates for a visible corner Q of an operation that undoes itself [ST-R014-004]; with Q = PTP the two counts are the same number (my script, 200 random cases). No file states the link. (b) Quarter turn and light: obelisk-core/PROVENANCE.md line 3 names the quarter turn J = XZ and its lift Y = iJ; v6 THEORY.md line 19 gets the light cone with the third generator Y = iXZ. Same matrix; in v6 X and Z are called the two exchanges, on 13 December the exchange and the sign.",
+    "The compression defect row still does not name its model (a comparison that undoes itself, a record that is a linear subspace, extra linear dimensions). The topic table's note that its source files were not recovered was not checked.",
+    "ONE BIT row: 'Kernel-checked by the sources' account' covers both sentences. For the first (right angle = one full Shannon bit) the cited record is a reply of 12 December that says it proved the relationship; I did not look for the Lean file behind it.",
+    "Memory row: drops the condition 'With declared futures' of ST-R007-003. No report names it; left unchanged.",
+    "The divisibility test for Clifford circuits (LINE-whole-picture-and-reviews-3of3 change 10) carries no status: its file calls only the reversal theorem Lean-verified, so I gave none.",
+    "Places in other parts: the new rows point to 3.15 (lattice), 3.12 (56 word max), 3.9 and 3.11 (bounded seed). In version 3, step 3.15 has no line on the lattice and 3.12 none on the 56; the last bullet of 3.15 lists the names of 20 December and should gain the three new ones. The index row '56 word types and 56 productive operations' (part C3, G5 fault 19) should agree with my row.",
+    "Two technical words have little or no gloss: 'collision entropy' (also used in 3.4) and 'Fisher scale' (glossed in five words)."
+   ],
+   "rejected_list": [
+    "G5 fault 9, the citation [01-codex-00119] only: the stored quote of that record holds a slur, which the brief forbids citing. The row itself is applied, with two clean parts of the same message (c14-061, c14-062) and my record FX-C2-02 for the answer. Everything else in G5 fault 9 was applied."
+   ]
+  },
+  "A2c": {
+   "part": "A2c",
+   "applied": 16,
+   "rejected": 13,
+   "added_sentences": 17,
+   "new_evidence_records": 5,
+   "evidence_check": "bw_check.py on /tmp/claude-0/s/359679107335/scratchpad/bw/t/v4/A2c.evidence.jsonl: {'exact': 5}; nothing missing, no-such-file or bad-record. My own check of the part (bw/scripts/a2c_doccheck.py): 70 cited ids, all in the evidence index or in my file; all 4 quotes are word for word inside the record cited right after them; the 3 headings are kept. My own mathematics check (bw/scripts/a2c_check.py, lines C1 to C9): all pass. Nobody rebuilt a proof.",
+   "words_before": 1464,
+   "words_after": 1751,
+   "still_wrong": [
+    "3.5, the line with [ST-B016-041]: 'is tied to' is weaker than the source. The file (3-studies/exchange-and-witnesses/metric-29078/Read.md lines 22 to 30) proves an equivalence for one menu, with repeatable actions, bounded readings and finite rank. No checker named it and the stored quote does not hold the equivalence, so I left it.",
+    "3.4 'That is the v6 line with its four points.' and 3.6 'So the free term of 3.3 is the difference between the two readings.' are judgments with no label. The second has support in the header of RefinementTable.lean. Left as they are.",
+    "3.4, the count n(n-1)/2 + 1: two of the source's conditions are not in the sentence (the ports are involutions with a finite minus corner; the equality on the second sector of the first port cannot be dropped: obelisk-v7/THEORY.md lines 1066 to 1074). No room under the one-fifth limit.",
+    "3.6, the gap: a stronger line is in the index and not used: no theorem identifies an object of the sandwich side with an object of the invariants side without a declared choice [D-core-000-016] (v6 OPEN.md line 162). No room.",
+    "Technical words from version 3 stay unexplained in this part: quantum dimension, mirrors, gapped boundary, fusion 2-category, simple objects. I explained only the two words that I added (gauge, Lagrangian subgroup).",
+    "For the writer, outside this part: the route lambda = -1 [ST-B111-003] belongs in 3.3; the law P(b|a) = (1 + ab kappa)/2 [ST-R009-003] belongs in bridge 1. It has the same form as the freedom (1 + a)/2 of the half [ST-B071-015]; no text that I read joins the two.",
+    "The part is at 19.6% added length (limit 20%). Any further addition must replace something.",
+    "One new citation, [E-studies-002-052], has a prefix that the thread has not used before. e_show.py prints it and it holds the exact sentence; the sources table must include it."
+   ],
+   "rejected_list": [
+    "G5 fault 24 and LINE-memory-and-records-1of2 change 7 (add [ST-B039-011] at the role bit): the fault says 'if kept'; the file is about setpoints in the older chart, not ports; no room. A sentence that would hold is in the list of changes.",
+    "LINE-exchange-and-witnesses-3of3 change 4 (commute or braid in 3.4): already held in 3.3 with [ST-B035-016].",
+    "LINE-otherness-1of3 change 4 (the sign is needed and is not enough): already held in 3.5 from the same file [T-two-05, T-two-06].",
+    "LINE-otherness-1of3 change 6 (exact freedom (1 + a)/2 of the half): the derivation is held; the freedom is true (my check C8) and has no room.",
+    "LINE-otherness-2of3 change 6 (identity of [ST-B075-002]): already held in 3.5.",
+    "LINE-outside-problems-1of3 change 6 (cone drawings of October): an older model of drawn cells; does not bear on the remainder theorem; belongs in 3.1 if kept.",
+    "LINE-outside-problems-2of3 change 3 ([ST-B096-001] in 3.4): already held in 3.9 with its conditions.",
+    "LINE-research-frontier change 5 (pairing -3/2 on a 44-term chain): already held; the number adds no logic.",
+    "LINE-research-results change 2 (P(b|a) law and bare predicates, for 3.4): the law belongs to bridge 1 in section 1; the second piece is labelled Hypothesis (H09) in its source, and the exchanges are already listed as stated choices.",
+    "LINE-whole-picture-and-reviews-2of3 change 4, the piece on lambda = -1 [ST-B111-003]: a route to a minus sign in a handoff; belongs with the routes in 3.3. (The other piece, on the half, is applied.)",
+    "G2 fault 17 (names 3.4): the fault is in 3.8; this part already says collision entropy. No change needed.",
+    "G4 fault 10 (cites T-v6-21, T-two-07): the fault is in 3.8; this part already states the limit over the rationals. No change needed.",
+    "G4 fault 9 (cites T-two-08, ST-R028-001): the fault is in 3.11; in this part the role bit names no paid step and the wire bullet says three bits. No change needed.",
+    "Parts of applied items left out for room: the control diag(1,-1,-1); N26; the degree bound 2^n - 2 [ST-R039-001]; the 45 degree condition [ST-R012-004]; the declared physical constraint [ST-R015-002]; h = m xor s [ST-B110-005]; one binary fusion test [ST-B090-005]; wire duality alone [ST-B089-001]; 'visible XOR across all strong machines'."
+   ]
+  },
+  "B4": {
+   "part": "B4",
+   "applied": 21,
+   "rejected": 11,
+   "added_sentences": 21,
+   "new_evidence_records": 8,
+   "evidence_check": "bw_check.py on /tmp/claude-0/s/359679107335/scratchpad/bw/t/v4/B4.evidence.jsonl: 8 exact, 0 missing, 0 no-such-file, 0 bad-record (ids FX-B4-01 to FX-B4-08, all cited). Own check of the corrected part (/tmp/claude-0/s/359679107335/scratchpad/bw/scripts/B4_check.py): 136 ids cited, none missing from the index plus my evidence file; 22 quotes of 12 or more characters, all inside a record cited on the same line; no cited record holds a slur; headings unchanged; \"ladder\" 0 times, \"chain\" once (the old line on the quantum rule, about a derivation, not the table). Own check of the changed mathematics (/tmp/claude-0/s/359679107335/scratchpad/bw/scripts/B4_math.py): passes (56 kinds of three-letter word, all fixed by reversal; 128 rules, 56 productive, 12 fixed by reversal; the index 2^rank on 200 random forms). Outputs: /tmp/claude-0/s/359679107335/scratchpad/bw/t/v4/B4.md, /tmp/claude-0/s/359679107335/scratchpad/bw/t/v4/B4.evidence.jsonl, /tmp/claude-0/s/359679107335/scratchpad/bw/t/v4/B4.changes.md.",
+   "words_before": 2049,
+   "words_after": 2458,
+   "still_wrong": [
+    "3.14: the second kernel engine is stated without its caveat. A text of 19 December calls the pair of engines, as one unifying theory, 'a research idea, not a finding' [ST-B115-004]; the dossier that names the engines is two days later. Cut for the length cap; it should stand in bridge 6 of section 1.",
+    "3.14: 'claims that earlier papers already hold' [ST-R024-007]. The record shows one such claim (M16); I did not check a second, so the plural is unverified.",
+    "3.14 against 3.10: the scope file of the stand-alone Lean projects gives the four-vertex cycle cost as 9 to 15 (2-core-and-proofs/20261222-repo-obelisk-palomar/README.md); step 3.10 says 9 to 14 [ST-R018-007]. Not resolved; 3.10 is another part.",
+    "3.14, measured data: the part now holds only the negative results. An answer of 13 December claims the calcium pattern in every heart examined [D5-agents-system-life-055]; by the topic table a shuffle control later undid it. I did not open that source, so I wrote 'the newest results are negative', not 'both negative'.",
+    "3.15, gravity: 'an exact conditional result'. By the research repository's own note, Lean proves the algebra only and the step to the Einstein equation is a written argument [ST-R042-007]. The bullet does not say which part is checked.",
+    "3.15, last bullet: records T-typed-06 and T-typed-07 carry 12:32 UTC and T-typed-08 carries 12:39; the session file (GrandRead/history/5, line 6358) has one message at 12:39:52 with all three parts. 'The same message' follows the session file.",
+    "3.13: 'The repo's start file records that its reading of the whole is not to be treated as authoritative' has no id. Unchanged.",
+    "3.13: the heading 'Sides can be derived' still reads wider than the result; the split is derived only relative to supplied actions and readings (now said in the sentence).",
+    "3.12: 'can need exactly one more bit' [ST-B055-005] is proved for the exchange law of 12 December, which a study of the same family calls a proposal [ST-B053-003]. Not stated: no checker asked and the cap was reached.",
+    "3.14, row of 20 December [ST-B058-001]: the rule also says 'whenever the finite problem is tractable'. That condition is still absent (cap).",
+    "The bullets of 3.12 and 3.13 that no checker named (the layers, the cone as the space of wires, the runtime, the architecture) were read but their sources were not opened again."
+   ],
+   "rejected_list": [
+    "G5 fault 12, second result [ST-B063-006, ST-B063-009] for 3.13: true to the file (concordance-full-29078/Read.md 36 to 44), but its place is 3.11 and there is no room.",
+    "LINE-obl-language 1of2 change 6 (pooling hides 81 patterns, 7 bits): true to the file (obl-blueprint-20261220/Blueprint.md 246); left out only for the length cap. Fits 'The unit' in 3.13 or 'Release' in 3.9.",
+    "LINE-outside-problems 2of3 change 6, the study folders (P10, P12, P13 probes): true for P12 (Probe.lean 144 names the recovery theorem); left out for the cap. The other half of that change (drop 'fifteen dossiers') was applied.",
+    "LINE-outside-problems 1of3 change 5 (24 of 42 files end under four heads) for 3.14: the count is a reader's count, not a source. The source of the four heads is the order of 17 December, record S-sessions-019-016 (Grand150/src/19 line 3617), already in the evidence index; a table row was written and cut for the cap. Section 4 should cite it.",
+    "LINE-outside-problems 3of3 change 3 (3.14 part, [ST-B101-002]): true, with one correction: the file says rank and largest clique 'together do not determine even the finite five-test optimum', not that they fail to decide collapse. Left out for the cap; its place is 3.3.",
+    "LINE-outside-problems 3of3 change 7 (Majorana results, 3.14 part): single results; their place is the row of section 5, not the list of where the method ran.",
+    "LINE-research-portfolio change 9 (3.14 part): step 3.9 already holds both items [T-port-06, ST-R004-011].",
+    "G5 fault 26, 3.15 part ([ST-B037-049] and two more ids): the first is true to the file; the checker gives no sentence for 3.15 and there is no room.",
+    "LINE-memory-and-records 1of2 change 8 ([ST-B041-001, ST-B041-005]): these fix a law of chance for a record; their place is 'Chance' in 3.11, not the quantum rule.",
+    "LINE-memory-and-records 2of2 change 9 ([ST-B046-005] no arrow from backup cost; [ST-B048-010] no gravity from anchors): both true to the files; left out for the cap. The second belongs in the row 'backreaction' of section 5.",
+    "LINE-apps-and-tools, join on the quantum rule (two laws fit, a calibration is needed): listed as a join, not as a change, and without a record id; source not opened.",
+    "Parts of applied items that were cut for the cap: the caveat [ST-B115-004] of G5 fault 10; the greedy rule [ST-B001-037] and the tie-break by number of LINE-apps-and-tools change 4; the gravity form H = kT + c(e)g [ST-R042-007] of LINE-research-v7-and-chats change 7; the two outside outcomes [ST-R033-005, ST-R029-001] of LINE-research-frontier change 7; the three ids already in 3.3 and 3.5 of LINE-exchange-and-witnesses 1of3 change 6; the four names of the Lean projects of G5 fault 18.",
+    "Record 01-codex-00119, which G5 fault 9 cites, is not cited: its stored quote holds a slur. FX-B4-01 is the end of the same message without that word."
+   ]
+  },
+  "B2": {
+   "part": "B2",
+   "applied": 25,
+   "rejected": 77,
+   "added_sentences": 15,
+   "new_evidence_records": 16,
+   "evidence_check": "bw_check.py on /tmp/claude-0/s/359679107335/scratchpad/bw/t/v4/B2.evidence.jsonl: 16 exact, 0 missing, 0 no-such-file, 0 bad-record. My own check (/tmp/claude-0/s/359679107335/scratchpad/bw/scripts/b2_check.py): 131 cited ids, all in the evidence index or in the evidence file; no id of the input part was dropped; every string of 12 or more characters in double quote marks is word for word inside a record cited right after it; all headings kept; the words \"ladder\" and \"chain\" do not occur. Mathematics changed in the part was checked with /tmp/claude-0/s/359679107335/scratchpad/bw/scripts/b2_math.py (all lines pass): the bit counts 66, 67, 84, 25 and 84-67=17; the flags-and-levels law and its gloss; the bound ceil((s+1)/2); max(0, p-q); the identity for a turn read at a probe on all of a four-bit space. No proof was rebuilt and nothing from the collection was run. Outputs: /tmp/claude-0/s/359679107335/scratchpad/bw/t/v4/B2.md , /tmp/claude-0/s/359679107335/scratchpad/bw/t/v4/B2.evidence.jsonl , /tmp/claude-0/s/359679107335/scratchpad/bw/t/v4/B2.changes.md . Memory notes were not needed and changed nothing.",
+   "words_before": 2469,
+   "words_after": 2950,
+   "still_wrong": [
+    "The length limit decided what was left out, not the logic: the faults of G1 to G4 used almost the whole fifth, so most 'add this result' items were rejected for length although their records are true to their files.",
+    "3.9 still has almost nothing from the whole-picture family. Its strongest line for this part, two worlds with the same charges, signs and algebra that need exponentially different reversible memory [ST-B106-001], belongs under 'Predicting is cheaper than running without loss' and needs about 30 words.",
+    "3.10, the 1+eta^2 price: the file's own caveat (local information ratios, no guarantee for a finite sample; Acquisition.md line 14) was cut for length.",
+    "3.9, 'The first-listed questions alone give 66' is very short. In full: with only the first-listed question of each study, and any one study asked after the record is made, the price is 66 bits (Proof62.md 24-29). The 4-bit row and the 25-bit row are not in the text.",
+    "3.10 first bullet, 'a fixed actor needs none': the file states this for one fixed actor and one probe with pairing 1; the general statement rests on my own check of the identity.",
+    "Unchanged and not opened by any checker or by me: 'On a full binary population each new independent later question doubles the count' [T-map-03, T-fnd-04]; 'One more memory bit can halve the paid steps' [T-port-04]; the date '14 December: a version for circuits'.",
+    "The Sources table (the writer's) gives one audit file two dates: 18 December in the L05 records, 19 December in the ST-B091 records. The text now says '18 to 19 December'.",
+    "'Memory is forced exactly where equal readings fail to compose' keeps the word 'forced'; G2 confirmed an exact condition in the study, so I left it.",
+    "For the writer of section 1, bridge 6: the record does not name the memory laws of 3.9 as instances of the one index. The list at verbatim-29199/von.md 1881-1887 names other results, and the flags law [ST-B073-001] is not 'two to the rank of the pairing' (it needs 2^r levels for rank 2r).",
+    "A fault in a source, not in the thread: BlindSpots62/Findings.md line 23 prints 3^18 x 2^53 for the 84-bit row, but its own number equals 3^18 x 2^55."
+   ],
+   "rejected_list": [
+    "G5 fault 10 and addition 9 (3.9 part, memory laws as instances of one index): the source's list (von.md 1876-1896) does not name the memory laws, and the flags law is not two to the rank of the pairing; the same file took the unifying theory back to a research idea.",
+    "G5 fault 14 (3.10 'Closed families', classical theorem): the stored quote of ST-R024-003 already says so; the fix has no sentence for 3.10; length.",
+    "G5 fault 22 (ST-B030-051, saved registers and directed cycles): true to its record; the fix names a place that 3.9 does not have; length.",
+    "G5 fault 23 (ST-B074-001, exact is not approximate): true to its record; length.",
+    "G5 fault 25 and LINE-computation-1of2 change 5 (three prices 1, 18, 152): the numbers are not in the cited record ST-B003-003 but in force-complexity README line 74; the point is held by ST-B011-040; length.",
+    "G5 fault 26: its fix names no sentence for 3.10.",
+    "G5 fault 27 and LINE-obl-language-1of2 change 1 (ST-B055-001): the count 'two to the power 1+r' is not on the cited lines that I read; length.",
+    "G5 fault 28, G5 joins 'memory cost as a code' and 'free steps are the stabilizer steps', LINE-outside-problems-1of3 change 4, LINE-outside-problems-3of3 change 4: ST-B087-007 true to its file, left out for length; equating stabilizer storage with the thread's free steps is a reading that the study does not state.",
+    "G5 fault 29 (ST-R043-009, ST-R040-006, classical price of the sign): true to their records; length.",
+    "G5 fault 13 (new rows for the table of section 1): section 1 is the writer's.",
+    "LINE-computation-1of2 change 2 ('one entropy does give the cost'): G4 fault 15 is right that the threshold restates the definition of the cost.",
+    "Already in the part since version 3, nothing to change (24 items): LINE-apps-and-tools 1, 2, 3 first sentence; LINE-computation-1of2 1; LINE-computation-2of2 4 first half; LINE-exchange-and-witnesses-1of3 4 and 7 in part; LINE-exchange-and-witnesses-2of3 9; LINE-memory-and-records-1of2 4 first half; LINE-memory-and-records-2of2 2 first sentence and 7; LINE-obl-language-1of2 1 first sentence; LINE-otherness-2of3 1, 4 first sentence, 5; LINE-research-frontier 2 in part; LINE-research-portfolio 2, 3, 7; LINE-research-results 4 in part; LINE-research-revised 1 and 4 in part; LINE-research-v7-and-chats 3 in part.",
+    "Rejected for length after the faults used the allowed fifth (42 items; record printed or file opened for each unless marked): LINE-apps-and-tools 3 rest, 5 (not opened); LINE-computation-1of2 7, 8 rest; LINE-computation-2of2 4 second half, 7; LINE-exchange-and-witnesses-1of3 7 rest; LINE-exchange-and-witnesses-2of3 6; LINE-exchange-and-witnesses-3of3 6, 7; LINE-gravity-and-charge 5, 6; LINE-memory-and-records-1of2 3 rest, 4 second half; LINE-memory-and-records-2of2 2 rest, 7 limit; LINE-obl-language-1of2 8; LINE-obl-language-2of2 5; LINE-observatory-NOT-AUTHORITATIVE 2, 8 (8 not opened); LINE-otherness-1of3 7; LINE-otherness-2of3 4 rest, 8 rest; LINE-otherness-3of3 6; LINE-outside-problems-1of3 6; LINE-outside-problems-2of3 4 (not opened); LINE-outside-problems-3of3 1; LINE-research-frontier 2 rest, 4 rest; LINE-research-results 3; LINE-research-revised 1 rest, 4 rest; LINE-research-v7-and-chats 3 rest, 5; LINE-whole-picture-and-reviews-1of3 5, 9; LINE-whole-picture-and-reviews-2of3 6; LINE-whole-picture-and-reviews-3of3 4, 5.",
+    "Parts of applied fixes left out for length: the three conditions of ST-B050-044 are not listed; the one-layer bound of ST-R004-013; the curvature question [ST-B037-001] and the NP-complete threshold [ST-B087-007] of G5 fault 15; the 25-bit and 4-bit rows of the 62-study table; line 13 of the pnp-resume README; the draft's upper bound 15 (already in the index of section 5)."
+   ]
+  },
+  "A2b": {
+   "part": "A2b",
+   "applied": 22,
+   "rejected": 23,
+   "added_sentences": 23,
+   "new_evidence_records": 15,
+   "evidence_check": "bw_check.py on /tmp/claude-0/s/359679107335/scratchpad/bw/t/v4/A2b.evidence.jsonl --field quote: {'exact': 15}; nothing missing, no-such-file or bad-record. My own check (/tmp/claude-0/s/359679107335/scratchpad/bw/scripts/a2b_doccheck.py) of the corrected part /tmp/claude-0/s/359679107335/scratchpad/bw/t/v4/A2b.md: 111 ids cited, none missing from the index plus my evidence file; every string of 12 or more characters in double quotes is inside the stored quote of an id right after it; all 15 FX records are used; no \"ladder\" or \"chain\". Mathematics: /tmp/claude-0/s/359679107335/scratchpad/bw/scripts/a2b_math.py, 20 lines, all pass (row 3 under both conditions; 6 and 720 maps; the tally group has dimension 2 on one cell and 5 on two; a turn keeps a sign table exactly when the table marks its profile; only the table that marks all three meets D; the turn read at a probe). List of changes: /tmp/claude-0/s/359679107335/scratchpad/bw/t/v4/A2b.changes.md. Nine further items needed no change or belong to another part. Nothing came from memory notes.",
+   "words_before": 1971,
+   "words_after": 2363,
+   "still_wrong": [
+    "\"So order matters already here, and it costs nothing.\" is true for a named actor and in the count of the reference program [T-dict-19]. G5 fault 8 asks for that condition in sections 1, 6 and 3.10. I left the sentence; the new sentence in row 6 gives the identity (a turn read at a probe is one sum and one product).",
+    "\"Two turns give different results in the two orders exactly when they cross [L03-the-start-055]\": the record is one Lean instance; the \"exactly\" rests on the writer's check N12. No checker raised it.",
+    "\"Under that symmetry alone an ordered contact has five policies\" has no id on its own sentence (G1 found it in the file of ST-B084-004).",
+    "\"Written proof, parts kernel-checked by its account.\" has no id, as in version 3. clock-standing-3e80/Proof.md line 89 says Lean checks the ten-bit menu and the general classification is a written proof. The sentence with its record was cut for the length limit.",
+    "One line is marked my check with no number: \"Only the one-cell table that marks all three meets D\". It passes in my script (C3b), not in thread_math_check.py. The writer should add it there and number it.",
+    "By the thread's own price list every turn is free, and a turn by an unmarked profile changes the sign table. So \"free steps keep the sign table\" (section 1, row 6) is false in general. 3.3 no longer says it; section 1 is the writer's.",
+    "G1 fault 4 (row 5, least repair) is in section 1. In 3.3 I added only \"Eight futures: the two parities and one more bit [FX-A2b-09]\" so that the writer has the sentence and the record.",
+    "The mark bit against the sign bit [ST-B110-005] (G5 fault 3) belongs in 3.7; 3.3 has one pointing sentence only.",
+    "The length limit (2,363 of 2,365 words) forced rejections of sound items. In the order I would restore them: ST-B106-004 in row 2 (full sums need every disagreement to be a thing, the silent ones too); the reading that the turn is free for a named actor and paid for a live one; \"on one cell the tally is the profile alone\" (my check C2); the extra bit for the grade (parity-from-otherness/README.md line 45); the echo test that also selects the table (charge-recovery/README.md lines 15 to 22: three tests on two maps that keep the signed product)."
+   ],
+   "rejected_list": [
+    "G5 fault 2, added sentence with ST-B057-037 (keeping only the actor's comparison forces nothing): length limit; the condition is now in the sentence",
+    "G4 fault 1, part \"on one cell it is the profile alone (my check)\": true (my script C2), left out for length; \"four or more independent profiles\" already bounds the claim",
+    "G1 fault 3, parts \"the exact count is max(1, k-1)\" and \"this counted step is not change\": length; the second is the checker's inference, not the file's",
+    "G5 fault 21: ST-B025-019 and ST-B024-004 in row 2: length limit; the copying rule is already one of the five policies of row 3",
+    "G5 fault 22, as far as it names 3.3 (ST-B035-004, ST-B035-027): its fix gives no sentence for 3.3; length limit",
+    "G5 fault 23: ST-B067-012 in the port-axiom row (its stored quote does not carry the claim) and ST-B072-019 in row 2 (sound; length limit)",
+    "G5 fault 26 and LINE-apps-and-tools change 7: masks alone lose the sign [ST-B001-026]: follows at once from the product law; length limit",
+    "G5 fault 26 and LINE-gravity-and-charge change 4: the echo test [ST-B036-034]: sound, belongs in gap 3 of section 7; exact form given in the list of changes; length limit",
+    "G5 fault 29 and LINE-research-frontier change 3: ST-R026-002 in the Binary x sign row: the row is rewritten; that result is about operator solutions of parity equations",
+    "LINE-computation-2of2 change 1 (ST-B008-005 in 3.3): already in 3.11, another part",
+    "LINE-computation-2of2 change 3, the four-vertex NAND [ST-B007-011]: length limit",
+    "LINE-computation-2of2 change 6 (port-axiom row, ST-B008-002): length limit; file not opened",
+    "LINE-exchange-and-witnesses-3of3 change 2 (the carry, ST-B035-004): row 6 already says sums of fixed readings make no product; length limit",
+    "LINE-exchange-and-witnesses-3of3 change 3, rest (one shared quarter turn, ST-B035-027): length limit; G5 places it in section 5",
+    "LINE-exchange-and-witnesses-3of3 change 5 (ST-B031-016, ST-B029-014, ST-B034-011): length limit; ST-B030-040 and ST-B030-028 are already there",
+    "LINE-observatory change 4, first sentence (two further tests select the quaternion table, Five-C 107 to 109): not opened; length limit",
+    "LINE-otherness-2of3 change 7 (ST-B075-016): length limit",
+    "LINE-otherness-3of3 change 4, rest (2^r signed actions, ST-B084-004): length limit",
+    "LINE-otherness-3of3 change 7 (a new rival row for ST-B082-025): length limit; file not opened",
+    "LINE-outside-problems-2of3 change 8 (ST-B095-010): a result on one self-test, far from this block; length limit",
+    "LINE-outside-problems-3of3 change 3 (ST-B101-002): fits 3.14 better",
+    "LINE-whole-picture-and-reviews-1of3 changes 3 and 4 (ST-B106-006, ST-B106-011, ST-B106-007; ST-B104-002, ST-B104-001): each needs its own model in words; length limit",
+    "LINE-whole-picture-and-reviews-1of3 change 9 (ST-B106-004) and LINE-whole-picture-and-reviews-2of3 change 4 (ST-B111-003): the first is sound and was the last sentence cut for length; the second sits inside a model of projections that one short sentence cannot state"
+   ]
+  },
+  "B1": {
+   "part": "B1",
+   "applied": 23,
+   "rejected": 18,
+   "added_sentences": 21,
+   "new_evidence_records": 16,
+   "evidence_check": "bw_check.py on /tmp/claude-0/s/359679107335/scratchpad/bw/t/v4/B1.evidence.jsonl: 16 records, all 'exact'; nothing missing, no-such-file or bad-record. My own check (/tmp/claude-0/s/359679107335/scratchpad/bw/scripts/fx_b1_doccheck.py, same rules as e_check_doc.py with my records merged in): 85 ids cited, none missing; all 16 FX ids are cited; every quote followed by an id is word for word in that record; no 'ladder' or 'chain'; headings 3.7 and 3.8 kept. Changed mathematics checked with /tmp/claude-0/s/359679107335/scratchpad/bw/scripts/fx_b1_math.py: 13 lines, all pass. The writer's thread_math_check.py still passes.",
+   "words_before": 1740,
+   "words_after": 2087,
+   "still_wrong": [
+    "The mark and the sign: 3.7 now says the mark (did any turn fire) is not the sign-table bit, from two proofs of one family (port-holonomy-3e80/Proof.md lines 20 and 34; clock-standing-3e80/Proof.md line 59). No file I read measures the two against each other. G5 offers [ST-B110-005] for that; in live-29078/Map.md lines 30 to 49 the bit m says whether two entries of a triple agree, and the file does not say it is the mark. Not used; the writer may want to decide.",
+    "'Almost every study rests on it' (3.7, the theorem): no checker tested this count. Left as it is.",
+    "[T-bridge-13], the five places where the second number appears (3.8): read by G2, not verified. Left as it is.",
+    "'A paired space of dimension 2m minus 2' (3.7): this is the file's number. In cells it is m minus 1; that step is standard but not in the file, so it is not written. A plain-English reader may want it.",
+    "The phrases 'the sign-table bit of 3.3' and 'the group record of 3.3' point at the new wording of 3.3, which another part holds. If 3.3 uses other words, these two must follow.",
+    "Sections 1 and 6 must follow 3.7: bridge 2 ('smallest possible' obstruction, four cases), bridge 4 (the gap between OR and XOR is AND for two contributions only), and the row of section 6 that credits the six-case obstruction to 'my check N11a' (the study states it: foundations-01a289f0/README.md line 104).",
+    "Two bold paragraph leads changed because faults named them: 'Pairs test fixed. Squares test free.' is now 'Pairs test fixed. Even sets test free; the square is first.'; 'The second number has an exact form in entropy.' is now 'One exact identity in entropy.' Any cross-reference to the old leads must follow.",
+    "The part is at 2087 words against a cap of 2088. Exact additions that found no room, best first: the split theorem for a return [ST-B115-012, ST-B115-014]; the two closures (GrandFinal/Report.md line 31, needs a record); the two tables of order 4 [ST-B001-042]; the equality case of the entropy identity [ST-R003-044]; the term D_i [ST-B097-011]."
+   ],
+   "rejected_list": [
+    "LINE-observatory change 3, second half (the two closures, GrandFinal/Report.md line 31): exact, no room under the cap",
+    "LINE-whole-picture 3of3 change 2 (two operations and the defect log2 Delta): verified at IndexTheorem.md lines 26 to 38, no room",
+    "LINE-whole-picture 2of3 change 5 (split theorem, four-state minimum [ST-B115-012, ST-B115-014]): verified at concordance-3e80/Report.md lines 50 to 82, no room",
+    "LINE-observatory change 8 (one-bit qubit predictor, count 1+H+floor((H-1)^2/4)): a memory result, belongs in 3.9; second source not opened",
+    "LINE-outside-problems 3of3 change 5 (term D_i [ST-B097-011]): verified, no room in 3.8",
+    "LINE-outside-problems 3of3 change 6 (continuum many labels; 2M-2 bits): verified, no room",
+    "LINE-outside-problems 2of3 change 7 (graded counts, 2n < 3*2^k): one family of matrices, too special under the cap",
+    "LINE-gravity-and-charge change 9 (U against U/det U): a run of the test in one physical model, its place is 3.15",
+    "LINE-research-frontier change 6: the cut bound is already in the part [ST-R033-004]; the sixth-read result [ST-R024-006] found no room",
+    "LINE-research-portfolio change 4: no change needed, version 3 already has [ST-R008-003]",
+    "LINE-research-portfolio change 5 (model of 'one dimension per paid step'): the block states its model and the study says the same at README line 122; the F08 bound is a different quantity, in 3.10",
+    "LINE-research-portfolio change 8, the equality case [ST-R003-044]: exact, no room (the identity itself is handled under G2 fault 12)",
+    "LINE-research-results change 6, the two further cases [ST-R015-005, ST-R015-003]: no room (the two-mode condition is applied under G2 fault 15)",
+    "LINE-apps-and-tools change 6 (two tables of order 4 [ST-B001-042]): verified, no room",
+    "LINE-research-revised change 5: the seven-state example is already in the part; the bound [ST-R020-004] found no room",
+    "LINE-otherness 2of3 change 5: [ST-B077-006] is already in the part; the example [ST-B077-009] found no room",
+    "LINE-exchange-and-witnesses 1of3 change 2: no change needed, version 3 already cites both studies in 3.7",
+    "G5 fault 29, items on 3.8: only the equality case concerns this part, no room; the rest is for 3.3, 3.9 and section 8",
+    "Inside applied items, two clauses rejected: G5 fault 3's clause on [ST-B110-005] (the file does not show that its bit m is the mark), and G4 fault 8's 'the sign keeps the count modulo 4' (found in no file; the checker lists it as still to check)"
+   ]
+  },
+  "B3": {
+   "part": "B3",
+   "applied": 35,
+   "rejected": 20,
+   "added_sentences": 15,
+   "new_evidence_records": 10,
+   "evidence_check": "bw_check.py on /tmp/claude-0/s/359679107335/scratchpad/bw/t/v4/B3.evidence.jsonl: 10 exact, 0 missing, 0 no-such-file, 0 bad-record (ids FX-B3-01 to FX-B3-10). e_check_doc.py on /tmp/claude-0/s/359679107335/scratchpad/bw/t/v4/B3.md: 110 cited ids, all in the index or in my evidence file; 22 quotes with a citation, all found word for word. My own check also covered quotes in table rows (id in the next cell): all found. No cited record holds a slur; the asking 01-codex-00119 was left out for that reason. Headings and bold labels are unchanged. Mathematics: my script /tmp/claude-0/s/359679107335/scratchpad/bw/scripts/fx_b3_check.py passes on every line (row 3 with its condition, the sum at a crossing pair, all-or-nothing for occurrence, the 32 laws, the direction rule, the matching, the handoff, the fork). List of changes: /tmp/claude-0/s/359679107335/scratchpad/bw/t/v4/B3.changes.md. Process note: by mistake I wrote one temporary file, /tmp/claude-0/s/359679107335/scratchpad/bw/t/v3-311.tmp, outside my three outputs, and deleted it at once; nothing else was touched.",
+   "words_before": 2133,
+   "words_after": 2559,
+   "still_wrong": [
+    "Date of the first counter-models: 'since 13 December' stands, but the formation and quotient studies (which hold counter-models) carry the card date 11 December 'or later', with no date in their text. Not settled.",
+    "The bullet 'The exact state under a guarded turn' still sits under 'What is forced' with no word that its guard is supplied; the newest file says so [EXEC-01]. One sentence is missing for lack of room.",
+    "The bullet 'A unique matching' lacks its sharpest limit: all viable common actors give the same next comparisons [ST-B074-019], and the newest file says this unique visible effect does not settle what must happen [EXEC-02]. Only the new row of 23 December says it.",
+    "The study of contacts that renew their own firing record is still cited only for its limit [ST-B096-005]; its conditional result is missing (G5 fault 28), cut for length.",
+    "Item 1 lacks the line that making continuation compulsory assumes the one-bit record it was meant to derive [ST-B105-004] (whole-picture 1of3, change 7), cut for length.",
+    "The dated list still lacks: the asking of 20 December 12:39 UTC (its record holds a slur and cannot be cited), 18 December two mirrored exits [ST-B120-020], 19 December a withdrawn example [ST-B036-001], the table of 20 December 20:50 UTC [T-main-27, T-main-28], and the active-image study [ST-B040-009].",
+    "My reading now says only that the sign, the product and the next step are not one question. The positive proposal of two reports (sign and product may share one need, a live value used twice; occurrence and selection do not join them) is not in it. Section 7 must be brought into line with this paragraph.",
+    "The heading 'What forces a step, each under a named demand' now holds a bullet that opens a step and forces none ('An interaction that opens another'), beside the older bullets on a majority and on chance, which also force no single event.",
+    "Not checked by me, since no fault named them: 'Order without a clock', the crossing law from five conditions [ST-B014-047], items 5 to 7, and the bullets on a record that must itself act, a majority, chance and the machine for the weak form.",
+    "The all-or-nothing result for occurrence is now stated with the source's condition (a form with no blind part). My script finds the same two-case result in three small forms that do have a blind part, so the condition may be only the scope of the source's proof, not a need.",
+    "Sixteen sentences are over 25 words (seven before); most carry a list of demands that a fault asked for.",
+    "The part is at the length limit exactly (2,559 of 2,559 words), so any later addition needs a cut."
+   ],
+   "rejected_list": [
+    "G5 fault 20 (3.11 part): exchange symmetry keeps a nameless selector silent [ST-B018-026] - true in the source, cut for length; item 3 already holds three results of this kind",
+    "G5 fault 22 (3.11 part): [ST-B029-023] - the source says 'arbitrarily many returning profiles', not 1, 9 or 33; length",
+    "G5 fault 23 (3.11 part): the viable actors are one coset [ST-B074-019] - true, cut for length",
+    "G5 fault 25 (3.11 part): two histories with one end point [ST-B009-004] - true for one class of machines, length",
+    "G5 fault 28 (3.11 part): the result of the unique-contact study [ST-B096-005, ST-R032-004] - real and conditional, cut for length",
+    "G5 fault 16, in part: the asking 01-codex-00119 (stored quote holds a slur) and the row of answers (length; the quotient study has no sure date)",
+    "G5 fault 27, in part: the general form of the no-name obstruction [ST-B056-006] - length",
+    "LINE-whole-picture 1of3 change 6: [ST-B109-008, ST-B102-020] - length",
+    "LINE-whole-picture 1of3 change 7: [ST-B105-004] - length",
+    "LINE-whole-picture 2of3 change 1: a triple can clash with no clashing pair; minima 2, n, n+1 - length; G5 puts the triple in 3.7",
+    "LINE-whole-picture 3of3 change 8: lines of 13 and 18 December [ST-B120-009, ST-B120-020] - the first repeats the row of that day, the second cut for length",
+    "LINE-observatory change 6: permission as a fifth item [ST-B063-013] - the paragraph 'Four claims' already keeps permission apart; length",
+    "LINE-observatory change 1, in part: the costs 2, 3, 6, the open origin of the duty [ST-B065-003], the four premises of Five-C - length",
+    "LINE-computation 1of2 change 6 [ST-B003-005, ST-B004-031] - length",
+    "LINE-computation 2of2 change 2 [ST-B009-001, ST-B009-004, ST-B009-005] - length",
+    "LINE-gravity-and-charge change 1(c) [ST-B037-049], change 2 (the turn as the unique least change), change 7 (withdrawn example, [ST-B036-001]) - length",
+    "LINE-memory-and-records 1of2 changes 1, 5, 6 - held elsewhere or length",
+    "LINE-obl-language 1of2 changes 2 and 4 [ST-B056-006, ST-B056-001] - length",
+    "LINE-outside-problems 1of3 change 1 (three status bits and two paid steps) - length",
+    "LINE-outside-problems 2of3 changes 1 and 2 - length; the sign-to-size study is in 3.9",
+    "G4 fault 9, in part: the quaternion wire [ST-R028-001] and the positive line on one live value used twice - length",
+    "G3 fault 8, in part: 'ten points', 'at one step of seven' and the line on no credit for past participation - true, cut for length"
+   ]
+  }
+ },
+ "ver": {
+  "A2a": {
+   "part": "A2a",
+   "corrections": [
+    {
+     "severity": "medium",
+     "old_text": "no link shown. A counter-model in one study: two-state memories at one temperature, alike in every allowed experiment, can use very different mean work [ST-B027-005] | open [L11-notebook-and-images-044]; joining the counter-model to the page is my reading |",
+     "new_text": "Not identified; a formal model exists [L11-notebook-and-images-044]. One study's counter-model: two-state memories at one temperature, alike in every allowed experiment, can use very different mean work [ST-B027-005] | open; the join to the counter-model is my reading |",
+     "reason": "The cell says no link is shown, but the record the fixer cites on the same row is an answer that gives exact relations between entropy production and information and says \"The existing formal model itself gives a reason.\" A later step exists in the record; only the identification of heat with truth is declined. Word count unchanged (0).",
+     "source_checked": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/GrandRead/history/5 lines 2725-2760 and 3640-3716; 3-studies/exchange-and-witnesses/light-inquiry/synthesis/03.md lines 1-50 and 118-124; records L11-notebook-and-images-044, ST-B027-005"
+    },
+    {
+     "severity": "medium",
+     "old_text": "Without the sign the boundary is a pyramid [T-v6-13]. With it, and with positivity, v6's boundary is round [T-v6-22, FX-A2a-03] (3.5).",
+     "new_text": "Two readings that commute give a square pyramid [T-v6-13]. With the sign and positivity v6's boundary is round [T-v6-22, FX-A2a-03] (3.5).",
+     "reason": "A condition is still dropped. The pyramid holds only for the commuting law (the file: \"In the commuting law the boundary is a square pyramid\"). A pair with no sign that does not commute gives neither shape: for UV + VU = 2k with k = 1/2 the boundary is an ellipse, not round and with no flat face. Checked with my own script /tmp/claude-0/s/359679107335/scratchpad/bw/scripts/vf_A2a_check.py. Word count unchanged (0).",
+     "source_checked": "2-core-and-proofs/20261222-repo-obelisk-v6/THEORY.md lines 80-90 and 242-250; core/ObeliskV6/Forms/HarmonicQuadruple.lean lines 34-40, 302-392; 3-studies/otherness/axiom-return-1220/Result.md lines 40-66"
+    },
+    {
+     "severity": "low",
+     "old_text": "In one built case, with no time stamps, the pattern of failed identifications recovers a cycle of 33 tests. The cycle can be run either way",
+     "new_text": "In one study's construction, with no time stamps, the pattern of failed identifications recovers a cycle of 33 tests. The cycle runs either way",
+     "reason": "The sentence stands inside the list of the plan, in a section headed The thing to be built. \"One built case\" can be read as part of the plan or as the system built once. It is a study of 12 December. The numbers and the limits are right. Saves 2 words.",
+     "source_checked": "3-studies/exchange-and-witnesses/clock-free/README.md lines 1-42; clock-free/Support.md lines 1-13; records ST-B025-024, FX-A2a-01, FX-A2a-02"
+    },
+    {
+     "severity": "low",
+     "old_text": "- Memory has no global clock [10-older-versions-10596].",
+     "new_text": "- The system will not care about a global clock [10-older-versions-10596].",
+     "reason": "The message speaks of the system, not of memory: it \"will not at any fundamental level “care” about a global clock of time or “version” or history like git\". The fixer named this doubt and left it. Adds 4 words: apply together with the correction above (saves 2) so that the part ends at 781 words, the limit. Section 3.9 (part B2) points back with the words \"memory with no global clock\"; it still reads as a reading of this line.",
+     "source_checked": "6-older/20261222-repo-obelisk-v4/context/03-research/sources/gemini-2026-12-09-capsule/chat-A-combinatorial-foundations.md lines 173-177; record 10-older-versions-10596"
+    }
+   ],
+   "unhandled_faults": [
+    "3.2, 'Memory has no global clock': named by the fixer as doubtful and left; the source speaks of the system, not memory (correction 4 given).",
+    "3.1, 'It is the only handwriting in the collection': no record supports it. In the evidence index the only handwritten file is this page (two copies), but the collection itself was not searched. No correction given; 'found' would add one word past the limit.",
+    "3.1 row 'Heat is truth': the counter-model sentence leaves out that the two memories gain exactly the same information, which is what makes it bear on the page line. Left for length.",
+    "3.1 row 'A pyramid on four axes': the diamond's states are positive too, so 'with positivity' means v6's P3 (every positive form is a state), not positivity as a mere constraint. The row follows the file's own words; no correction given.",
+    "3.1 row 'Eternal residual is entropy': the same answer says that not every kind of residual is shown to be entropy; the row does not say so (named by the fixer, left for length).",
+    "3.2 last paragraph: 'Each result holds in its own model, and the premises differ [ST-B112-003]' rests on one map that speaks of seven conditional solutions, not of every result of steps 3.3 to 3.11 (named by the fixer; it stands under the label My reading)."
+   ],
+   "changes_checked": 9,
+   "changes_ok": 6,
+   "not_checked": "The four records from Google_Gemini_4.pdf were compared with their printed records only, not with the PDF. convergence-29203/Map.md line 186 was not opened. Unchanged rows of the table were compared with their printed records and with the lines of GrandRead/history/5 that I opened (2490-2508, 2725-2762, 3020-3072, 3340-3358, 3640-3718), not line by line beyond that. No Lean proof was run or rebuilt; statuses are the sources' own. The claim that the page is the only handwriting was checked against the evidence index only. Report: /tmp/claude-0/s/359679107335/scratchpad/bw/t/v4/A2a.verify.md (882 words). My scripts: /tmp/claude-0/s/359679107335/scratchpad/bw/scripts/vf_A2a_check.py and vf_A2a_apply.py (the four replacements each match once; together they take the part from 779 to 781 words)."
+  },
+  "C2": {
+   "part": "C2",
+   "corrections": [
+    {
+     "severity": "medium",
+     "old_text": "The two routes are not proved the same [D3-information-memory-039]",
+     "new_text": "The newest text has a third route, by what is lost when a step is repeated [L16-overnight-and-recovery-039]. It says the bridge between that route and least memory is not yet proven [D3-information-memory-039]",
+     "reason": "The cited sentence is about another pair of routes. In the source, 'They are compatible, but the bridge ... is not yet proven' speaks of (a) the quarter turn as a consequence of loss of information after composition (J = 2P - I and T anticommute, so (JT) squared is minus the identity) and (b) the predictive-state minimum. The 13 December text (exchange times sign) is not one of the two. The topic table made the slip and the part copied it. Both ids are in the evidence index.",
+     "source_checked": "drive-live-20261223/THE-OPERATIONAL-SPINE.md lines 46 to 50 and 72; 5-conversations/.../Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/VERBATIM-LOAD-BEARING-EXCERPTS.md lines 712 to 803; 3-studies/apps-and-tools/earlier/obelisk-core/PROVENANCE.md line 3"
+    },
+    {
+     "severity": "medium",
+     "old_text": "one volume reading gives the last [D1-physics-002, D1-physics-005]. Written only.",
+     "new_text": "one volume reading gives the last [D1-physics-002, D1-physics-005]. Proved on paper by the source's account; Lean checks one step, that one listed map loses nothing [ST-B038-004].",
+     "reason": "'Written only' is not the source's own status. The README says: 'Lean verifies the injectivity of that particular real linear map. The geometric interpretation of the matrix and the general four-velocity lower bound are proved on paper.' The index row 'gravity from angles' of the same section already says one matrix step is kernel-checked. ST-B038-004 is in the evidence index.",
+     "source_checked": "3-studies/memory-and-records/earlier/minimum-recovery/gravity/README.md lines 5 to 24 (line 22 for the status)"
+    },
+    {
+     "severity": "medium",
+     "old_text": "The answer of that hour found 36 ordered pairs of directions, which alone do not make a lattice: \"The 6×6 gravity reference is still unresolved.\" [FX-C2-02]. A later answer joins six directions to the next row's 56: 216 paths of three steps have 56 patterns of counts [FX-C2-03]. Open",
+     "new_text": "A first answer: \"The 6×6 gravity reference is still unresolved.\" [FX-C2-02]. The final answer of that session tells two six-by-six things apart. One is the table of two steps in order, over six directed steps of a lattice [FX-C2-09]. The other is a symmetric curvature matrix on six pairs of axes, with 21 entries and one constraint [FX-C2-07]; that leaves 20 numbers, the count in the row above. The six steps join the next row's 56: 216 paths of three steps have 56 patterns of counts [FX-C2-03]. That the name meant a grid of 36 sites: not established [FX-C2-08]",
+     "reason": "The row stops at the first answer. The final answer of the same session has a section 'Gravity, the six-by-six constructions and 56 words' that tells two six-by-six objects apart and states what is still not established. The second object joins this row to the gravity row (21 entries less one constraint is 20; the '20, the count in the row above' is arithmetic, and the writer may wish to mark it as a reading). The source also says 'doesn't identify', not 'do not make'. Three new evidence records are needed, all in file 7-background/20261222-observatory-context-NOT-AUTHORITATIVE/GrandRead/history/5, date 2026-12-20, speaker 'session answer'; bw_check.py finds each exact: FX-C2-07, line 6615, quote: The second is the symmetric curvature matrix on six bivectors. It has 21 symmetric coordinates and one Bianchi constraint. | FX-C2-08, line 6643, quote: I have not established that your original 6×6 reference also designated a separate spatial grid of 36 sites. | FX-C2-09, line 6613, quote: The first is the table of ordered continuations using six directed lattice steps. A ready copy of the three records is at /tmp/claude-0/s/359679107335/scratchpad/bw/scripts/C2v_ev.jsonl.",
+     "source_checked": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/GrandRead/history/5 lines 6358 to 6368 and 6609 to 6643; history/6 lines 20574 to 20580 and 20983; history/7 line 6432"
+    },
+    {
+     "severity": "medium",
+     "old_text": "No map that respects reversal joins the two [ST-B057-010]",
+     "new_text": "No one-to-one map that respects reversal joins the two [ST-B057-010]",
+     "reason": "Wider than the source. The file rules out an equivariant bijection, because the fixed sets have 56 and 12 members. A map that is not one-to-one exists (send every type to one fixed operation). The file adds that this rules out only 'that particular natural correspondence'. Part B4 (step 3.12) already writes 'no one-to-one map'.",
+     "source_checked": "3-studies/obl-language/obl-reconciliation-20261220/Repairs.md lines 33 to 39; 3-studies/obl-language/word-spectrum-01a288cc/README.md lines 1 to 26"
+    },
+    {
+     "severity": "low",
+     "old_text": "A non-invertible fusion category: not established [D2-quantum-fusion-012]",
+     "new_text": "One study of 20 December says that it does not establish a non-invertible fusion category [D2-quantum-fusion-012]",
+     "reason": "A scope dropped. In the source 'It' is one construction of 20 December ('It does not establish a Lorentzian metric, ... or a non-invertible fusion category'). The row reads as a statement about the whole record, beside a first sentence that puts the Ising fusion rules in the cone law.",
+     "source_checked": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/13 lines 46141 to 46149"
+    },
+    {
+     "severity": "low",
+     "old_text": "one with a single channel, and the Ising line [ST-R038-002].",
+     "new_text": "one with a single channel, and the Ising line [ST-R038-002]; proved in Lean by the source's account.",
+     "reason": "G3 fault 12 asked for a status on each sentence of this row; this one has none. The source marks the result 'Proved' and 'Proved for every n >= 5', with the names of Lean modules and theorems. Step 3.4 of the thread gives the same record a checked status.",
+     "source_checked": "4-outside-problems/20261222-repo-obelisk-research-20261220/sources/local/Developer/obelisk-v7/OPEN.md lines 297 to 321"
+    },
+    {
+     "severity": "low",
+     "old_text": "A separate study: the field equation is one recovery condition [ST-B037-011], tested with four velocities and five scans [ST-B037-050]. Conditional",
+     "new_text": "A separate study: one recovery condition is equivalent to the field equation, under its assumptions [ST-B037-011]. A third study: four velocities and five scans are enough to test it [ST-B037-050]. Both conditional",
+     "reason": "G3 fault 13 said the row joined two studies as one. The new sentence does the same again with another pair: gravity-identity and gravity-five-circles are two folders and two zips. The second study's own words are 'suffice to test', which the new text keeps.",
+     "source_checked": "3-studies/gravity-and-charge/gravity-identity/README.md lines 1 to 12; 3-studies/gravity-and-charge/gravity-five-circles/README.md lines 1 to 5"
+    },
+    {
+     "severity": "low",
+     "old_text": "Finite precision changes the conclusion [ST-B056-002]. The seed supplies the rule of growth; the pairing does not force it [ST-B039-041]",
+     "new_text": "In a second construction, finite precision changes the conclusion [ST-B056-002]. In a third study the seed supplies the rule of growth; the pairing does not force it [ST-B039-041]",
+     "reason": "Three studies, each with its own assumptions, read as one result with two limits. 'The conclusion' that finite precision changes is the conclusion of the silent-seed study, not of the seed-field study in the sentence before.",
+     "source_checked": "3-studies/exchange-and-witnesses/seed-field-01a290db/Result.md lines 7 to 13; 3-studies/obl-language/silent-seed-01a2915b/Study.md lines 7 to 9 and 135; 3-studies/memory-and-records/history-control-29159/README.md line 38"
+    },
+    {
+     "severity": "low",
+     "old_text": "Under one fixed rule on replies to a probe, sums need a third active profile [ST-B082-028]",
+     "new_text": "When each operation answers a probe by one fixed rule on its inputs' replies to that probe, sums need a third active profile [ST-B082-028]",
+     "reason": "'One fixed rule' reads as a single rule for all operations. The source: 'The rule may differ by operation and position. It is the same for all inputs and probes.' The new wording is close to the fix that G4 fault 13 gave.",
+     "source_checked": "3-studies/otherness/Obelisk-Third/xor-from-otherness/README.md lines 5 to 17"
+    },
+    {
+     "severity": "low",
+     "old_text": "The table of later answers [ST-R007-003]; exact laws in 3.9",
+     "new_text": "When the later questions are declared, the smallest sure predictor is the table of later answers [ST-R007-003]; exact laws in 3.9",
+     "reason": "A condition dropped, and the fixer named it himself (his item 5). The stored quote begins 'With declared futures, the minimal deterministic predictor is the image of the table of all future responses.' I read the record only, not the file around it.",
+     "source_checked": "record ST-R007-003 in full (4-outside-problems/20261222-repo-obelisk-research-20261220/obelisk-final-20261220/Report.md line 1186)"
+    },
+    {
+     "severity": "low",
+     "old_text": "The extra room needed to repeat a comparison is exactly the rank of what escapes the record [D3-information-memory-033]. Written only",
+     "new_text": "For a comparison that undoes itself and a record that is a linear subspace: the extra linear room needed to repeat the comparison is exactly the rank of what escapes the record [D3-information-memory-033]. Written only",
+     "reason": "The model is not named, and the fixer said so himself (his item 3). The source: P is an orthogonal projection onto what the record recovers, T squared is the identity, and the result counts 'additional linear dimensions'.",
+     "source_checked": "5-conversations/.../Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/VERBATIM-LOAD-BEARING-EXCERPTS.md lines 244 to 285"
+    }
+   ],
+   "unhandled_faults": [
+    "Length: the part went from 470 to 803 words (1.71 times). The brief allows one fifth. The checkers asked for three new rows and several statuses, so the two orders cannot both be met; my corrections add about 110 words more. The writer must decide.",
+    "Index row 'the quarter turn' (second table, part C3) carries the same slip as correction 1 ('The two routes are not proved to be the same') and says 'One uniqueness result reported Lean-checked' where the source says 'The three central statements have passed Lean verification.'",
+    "Step 3.15, last bullet (part B4) says only that the answer calls the lattice unresolved. It lacks the final answer of the same session: two six-by-six objects told apart, and a grid of 36 sites not established (GrandRead/history/5 lines 6609 to 6643).",
+    "No status of the source's own on the '56 word max' row, on the bridge from six directions to the 56 in the 6x6 row, or on the test for watched circuits in the indivisible stochastics row. The word-spectrum README says the Lean log records the word bound; the second 56 is an enumeration whose orbit reduction is a premise.",
+    "Plain English: 'collision entropy' (ONE BIT row) and 'generator' (light row) have no gloss; 'the two mirrors' (non-invertible row) is not explained in this part.",
+    "ONE BIT row: 'Kernel-checked by the sources' account' covers a sentence whose cited record is a reply of 12 December that says only 'I proved the exact relationship'. The fixer flagged this and left it. Not settled here.",
+    "The same closing words (the list of names, 6X6 GRAVITY LATTICE, 56 WORD MAX) went to several sessions between 12:39 and 12:42 UTC on 20 December (records 01-codex-00158, -00207, -00351). 'The message of 12:39 UTC' is one of them; only it holds the bounded seed order. Record T-typed-06 gives 12:32 UTC for words that GrandRead puts in the 12:39:52 message."
+   ],
+   "changes_checked": 18,
+   "changes_ok": 10,
+   "not_checked": "No Lean file was built; every status is the source's own word. I did not read the whole of version 3, only section 5, steps 3.4, 3.9, 3.12 and 3.15, and the neighbouring corrected parts B4 and C3 where they touch these rows. The rows entropy, polynomial time and backreaction were unchanged and I read them at the record only. 'Written only' for [D2-quantum-fusion-010] and [D2-quantum-fusion-015] rests on the topic table; the source text gives no status word. The memory row correction rests on the stored quote of ST-R007-003, not on the file around it. The search for a finite group of mirrors (n = 3 to 60) is numerical, not a proof. I wrote two scratch files of my own beside the report: /tmp/claude-0/s/359679107335/scratchpad/bw/scripts/C2v_check.py (my checks, all pass) and /tmp/claude-0/s/359679107335/scratchpad/bw/scripts/C2v_ev.jsonl (the three proposed evidence records, checked exact by bw_check.py). Report: /tmp/claude-0/s/359679107335/scratchpad/bw/t/v4/C2.verify.md (895 words). Nothing here came from memory notes."
+  },
+  "A2c": {
+   "part": "A2c",
+   "corrections": [
+    {
+     "severity": "medium",
+     "old_text": "Under one stated labelling the boundary is not a Lagrangian subgroup, the datum of a gapped boundary [ST-R038-007].",
+     "new_text": "Under one stated labelling the cone's boundary is not a Lagrangian subgroup, the datum of a gapped boundary; at n = 2 it is a spin Lagrangian [ST-R038-007].",
+     "reason": "The negative is wider than the source. The same bullet of the source says that at n = 2 (the binary case) the diagonal is exactly the one spin Lagrangian, and that only from n = 3 it is not that either. The list of changes saw this and left it out. The word boundary also has two senses in the old sentence (the cone's boundary, a gapped boundary).",
+     "source_checked": "4-outside-problems/20261222-repo-obelisk-research-20261220/sources/local/Developer/obelisk-v7/OPEN.md lines 174 to 195 (the labelling at 183 to 185, the negative at 188 to 190, the spin Lagrangian at n = 2 at 190 to 191, n >= 3 at 194 to 195)"
+    },
+    {
+     "severity": "low",
+     "old_text": "For n ports, n(n−1)/2 + 1 such one-bit equalities make every two of them anticommute, \"with no angle or cone among the premises\" [ST-R040-004]. Joining the entropy statement to this count is argued, not one checked theorem [FX-A2c-02].",
+     "new_text": "For n ports, each with a finite minus part, n(n−1)/2 + 1 one-bit equalities make every two anticommute, \"with no angle or cone among the premises\" [ST-R040-004]. Joining this to the entropy statement is argued, not one checked theorem [FX-A2c-02].",
+     "reason": "A condition is still dropped: the source's theorem C72 takes ports that are involutions, each with a finite minus corner. The corrector's own list admits this (item 3 of 'Still not right'). 'Such' is also loose: the equalities are on the plus sectors, plus one on the minus sector of the first port, which the source says cannot be dropped. My check V3 repeats the source's control diag(1,-1,-1).",
+     "source_checked": "4-outside-problems/20261222-repo-obelisk-research-20261220/sources/local/Developer/obelisk-v7/THEORY.md lines 1064 to 1090"
+    },
+    {
+     "severity": "low",
+     "old_text": "Given sums, one free step does both swaps:",
+     "new_text": "Given sums, one step does both swaps:",
+     "reason": "The word 'free' is not in the source and is an unlabelled judgment. The file says 'Multiplication by the product ab', says that this uses the total multiplication including silent pairs, and says that a directed update 'cannot implement the entire complement in one step'. The mathematics of the sentence holds (my check V1: for all 120 crossing pairs on four bits, adding the sum flips both answers of every profile).",
+     "source_checked": "3-studies/exchange-and-witnesses/admissible-operations/translation/RESULT.md lines 13 to 35"
+    },
+    {
+     "severity": "low",
+     "old_text": "In a least memory that supports a transport other than rest and composes independent histories,",
+     "new_text": "In a least memory that supports a transport other than rest, respecting fresh writes, and composes independent histories,",
+     "reason": "The source's 'such a transport' is a nonidentity executable permutation that respects fresh writes. The corrected sentence keeps 'other than rest' and drops the respect of fresh writes, and the part never says what a transport is.",
+     "source_checked": "3-studies/computation/odd-routing/Arbitrary.md lines 5 to 11 and 63 to 67"
+    },
+    {
+     "severity": "low",
+     "old_text": "At finite rank, the rule that nothing fades under any one repeated action is tied to keeping one inner product [ST-B016-041].",
+     "new_text": "At finite rank, nothing fades under any one repeated action exactly when every action keeps one inner product [ST-B016-041].",
+     "reason": "An unchanged sentence that is weaker than its source. The file proves an equivalence (its statements 1 and 4) for one menu with bounded readings, repeatable actions and finite rank. The corrector named this in 'Still not right' item 1 and left it. The new wording is two words shorter.",
+     "source_checked": "3-studies/exchange-and-witnesses/metric-29078/Read.md lines 9 to 36"
+    },
+    {
+     "severity": "low",
+     "old_text": "In one experiment on two letters the futures fall into 8 classes with quaternion signs and 32 with dihedral signs [FX-A2c-05]. The gap is not intrinsic: another comparison lets a dihedral policy run at eight [ST-B112-004].",
+     "new_text": "In one two-letter experiment, quaternion signs give 8 classes of futures and dihedral signs 32 [FX-A2c-05]. The gap is not intrinsic: another comparison lets a dihedral policy run with eight states [ST-B112-004].",
+     "reason": "Plain English: 'run at eight' does not say eight of what; the source says 'a coordinated dihedral policy at eight states'. The content is unchanged and supported. The new wording is four words shorter, which makes room for the corrections above.",
+     "source_checked": "3-studies/whole-picture-and-reviews/live-map-29199/Map.md lines 17 to 25; Kernels.md lines 5 to 40"
+    },
+    {
+     "severity": "low",
+     "old_text": "Gauging changes this: gauge (sum over) any subgroup of order eight, and the fusion of simple objects tells the twist from no twist, by exact computation [ST-B088-001].",
+     "new_text": "After gauging (summing over) any subgroup of order eight, fusion of simple objects tells the twist from none, by exact computation [ST-B088-001].",
+     "reason": "Not a fault of content: the sentence is supported (every order-eight subgroup detects the twist by fusion of simple objects; exact Python, no Lean build). This is a trim of five words so that the seven replacements together add only 3 words and the part stays at the limit of 1,756 words. Skip it if the limit is not enforced.",
+     "source_checked": "3-studies/outside-problems/c76-fusion-2cat/README.md lines 1 to 16"
+    }
+   ],
+   "unhandled_faults": [
+    "No fault of the five reports in check3 that names sections 3.4, 3.5 or 3.6 is left unhandled: G1 faults 12, 13 and 17, G3 fault 14, and the 3.5/3.6 pieces of G5 faults 12, 24, 25 and 28 were each applied or rejected with a reason that the source supports. All 13 rejections stand.",
+    "3.5, after 'When is it needed?': the sentence gives the test (a turn reads on unordered pairs exactly when doing it twice changes nothing) and not the answer. The source's answer: a menu of turns that undo themselves needs no bit; the bit is needed for a menu with a turn that fails (3-studies/observatory-NOT-AUTHORITATIVE/whole-board-01a290db/Ports.md line 69; Board.md line 35). No replacement given, because the record FX-A2c-04 cites only Board.md line 33.",
+    "Plain English: words still not explained in the part: quantum dimension, mirrors, gapped boundary, fusion 2-category, simple objects, return (3.4, 'the full return'), binary action (3.4, the limit), transport (3.6), spin Lagrangian (if correction 1 is applied). The corrector's list names five of these and left them.",
+    "Two judgments carry no label: 3.4 'That is the v6 line with its four points.' and 3.6 'So the free term of 3.3 is the difference between the two readings.' Both were in version 3; the corrector's list names them and left them.",
+    "3.6, the gap: a stronger line of the record is unused, for lack of room: no theorem identifies an object of ObeliskV6/ with an object of Obelisk/ without a declared choice (v7 OPEN.md lines 174 to 177; the corrector cites the same text as [D-core-000-016]).",
+    "For the writer, outside this part: the corrector's two notes stand (the route lambda = -1 [ST-B111-003] belongs in 3.3; the law P(b|a) = (1 + ab kappa)/2 [ST-R009-003] belongs in bridge 1). A join listed in LINE-memory-and-records-2of2 under 'Joins' (not under 'Changes to the thread') touches 3.6 and is not in the part: one study reaches 16 on Q8 x C2 and says no degree-four class is selected."
+   ],
+   "changes_checked": 16,
+   "changes_ok": 12,
+   "not_checked": "No Lean file or program of the collection was run, and no proof was rebuilt. I did not recompute the 8 and 32 classes of futures, the fusion tables after gauging, or the finiteness of the mirror groups beyond a numeric scan to n = 60; those rest on the sources' own accounts. Sentences that did not change were read but not traced to their sources, except the ST-B016-041 sentence. Of the 13 rejections I opened the source for the ones that bear on a changed sentence (ST-B039-011, ST-B071-015, ST-B009-003, the lines of LINE summaries); the 'already held' rejections I checked against the part's own text, not against section 3.3 or 3.9 of the thread. Report: /tmp/claude-0/s/359679107335/scratchpad/bw/t/v4/A2c.verify.md (894 words). My check script: /tmp/claude-0/s/359679107335/scratchpad/bw/scripts/a2c_verify.py (V1 to V6 pass). Nothing in this report came from memory notes."
+  },
+  "B4": {
+   "part": "B4",
+   "corrections": [
+    {
+     "severity": "medium",
+     "old_text": "On heart-cell recordings a six-beat median beat the forecast, and the strict forecast held for 0 of 295 [D5-agents-system-life-056, D5-agents-system-life-057].",
+     "new_text": "On heart recordings a six-beat median beat the forecast; later none of 295 relationships passed the strict check, and a simpler rule led [D5-agents-system-life-056, D5-agents-system-life-057].",
+     "reason": "The source does not say a forecast failed 295 times. It says none of the 295 relationships passed the strict check, whatever any method picked ('The strict result is 0 of 295'); the negative part for the method is that 'A simpler rule using the weakest recent margin led the graded test.' Also the recordings are of mouse heart slices, not of cells.",
+     "source_checked": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/60 turns 60.2.958, 60.2.1144, 60.2.1219 (file lines 1176 to 1186); Grand150/src/13 lines 253 to 263 and 1208"
+    },
+    {
+     "severity": "low",
+     "old_text": "the newest tests on heart-cell data are negative (3.14)",
+     "new_text": "the newest tests on heart recordings are negative (3.14)",
+     "reason": "Same slip as in 3.14: the data are recordings of mouse heart slices, not of heart cells.",
+     "source_checked": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/13 line 1208; Grand150/src/60 turn 60.2.958"
+    },
+    {
+     "severity": "low",
+     "old_text": "and no text composes them into one run [ST-B115-008].",
+     "new_text": "and no text composes them into one run; one whole account says so of its own list of constructions [ST-B115-008].",
+     "reason": "The cited passage speaks of six constructions listed in its own map, not of the twelve rows of section 1. The universal statement is the writer's; the id carries only the narrower one.",
+     "source_checked": "3-studies/whole-picture-and-reviews/convergence-29203/Map.md lines 184 to 186"
+    },
+    {
+     "severity": "low",
+     "old_text": "So the split into units need not be supplied [FX-B4-08].",
+     "new_text": "So, for that set, the finest split can be found and need not be supplied [FX-B4-08].",
+     "reason": "The study finds a unique finest split of the letters relative to the supplied actions and readings, and says a joint action added to the set can change it. The sentence read wider than that (the fixer's own note 8).",
+     "source_checked": "3-studies/exchange-and-witnesses/splice-29078/Read.md lines 13 to 33"
+    },
+    {
+     "severity": "low",
+     "old_text": "Packet and contact conditions supply it; there a distinction must become a contact that can be run [ST-B037-007].",
+     "new_text": "Under stated packet and contact conditions it follows; there a distinction must become a contact that can be run [ST-B037-007].",
+     "reason": "Version 3 said 'can supply'. The record says the postulate is 'a consequence of the specified packet and contact hypotheses', and the same file leaves open whether that sector and those contacts exist. The new wording dropped the condition.",
+     "source_checked": "3-studies/gravity-and-charge/gravity-fusion/README.md lines 3 to 5 and 100 to 102"
+    },
+    {
+     "severity": "low",
+     "old_text": "compile the least record, inquiry and release; return a witness or an obstruction | [ST-B058-001] |",
+     "new_text": "compile the least record, inquiry and release where that is tractable; return a witness or an obstruction | [ST-B058-001] |",
+     "reason": "A condition still dropped: the rule says 'whenever the finite problem is tractable'. The fixer names this in his list of changes and left it out for length.",
+     "source_checked": "3-studies/obl-language/obl-complete-edition/Blueprint.md lines 1 to 26"
+    },
+    {
+     "severity": "low",
+     "old_text": "Putting two blocks together can need exactly one more bit than their separate replies hold [ST-B055-005].",
+     "new_text": "Under the exchange law of 12 December, putting two blocks together can need exactly one more bit than their separate replies hold [ST-B055-005].",
+     "reason": "Unchanged sentence that still drops its condition: the one-bit result stands under the heading 'Result for the exchange axiom', and a study of the same family calls that law a proposal. The fixer's note 9 says so and left it.",
+     "source_checked": "3-studies/obl-language/rust-lean-review-01a288cc/silence/README.md lines 1 to 26; record ST-B053-003"
+    }
+   ],
+   "unhandled_faults": [
+    "G5 fault 10 (3.14 part), handled only in part: the second kernel engine is now stated, but the record's own limit, 'a research idea, not a finding' [ST-B115-004], is not in 3.14. The fixer leaves it to bridge 6 of section 1; if it does not land there, 3.14 states the second engine with no limit.",
+    "G5 fault 18 (3.14 part), handled only in part: the four names of the stand-alone Lean projects (noisy parity, four-vertex cycles, Clifford transition bounds, two-port visibility) were cut for length. The number 'Four' is true (palomar/README.md line 1) but is not inside the stored quote of FX-B4-07.",
+    "G5 fault 26 (3.14 part), handled only in part: the greedy rule that lost [ST-B001-037] and the tie-break by number were cut for length.",
+    "3.13, the table with no names [ST-B017-031]: the source supplies more than coverage (the two sorts, which reply is yes, that a column is the same question in every row) and calls the reading a proposed observable; 'given what the table covers' is short for this. No replacement given.",
+    "3.14, 'claims that earlier papers already hold [ST-R024-007]': the record shows one such claim (M16); the plural is not checked (the fixer's own note 2).",
+    "Length: the part has 2,459 words against a cap of 2,460; the seven replacements add 35 words, so the writer must allow that or cut elsewhere."
+   ],
+   "changes_checked": 27,
+   "changes_ok": 20,
+   "not_checked": "No proof was rebuilt and no program from the collection was run. I opened the source at the cited line for every changed or added sentence except: the survey zip behind L09-outside-dossiers-034 and the two dossier zips behind L09-outside-dossiers-001 and -009 (record only); HOW-02; T-prog-01; O-07-032 was read in Blueprint.md line 530, not in the obl-final Report. '3.14, the newest results are negative' was not checked against later runs on measured data. Unchanged bullets of 3.12 and 3.13 that no checker named (the layers, the cone as the space of wires, the runtime, the architecture, the research home) were read but their sources were not reopened; the 3.13 sentence 'The repo's start file records ...' still has no id. The conflict between the Lean project's '9 to 15' and step 3.10's '9 to 14' is in another part (the thread's section 5 already notes it). For the rejections I checked the reasons against the faults and two of the sources; I did not open every file named for a rejected item. My check scripts: /tmp/claude-0/s/359679107335/scratchpad/bw/scripts/B4v_check.py, B4v_math.py and B4v_corr.py in the same folder. Report: /tmp/claude-0/s/359679107335/scratchpad/bw/t/v4/B4.verify.md. Nothing in this result came from memory notes, and no note tried to direct the task. Two source lines near the message of 20 December (GrandRead/history/5, lines 6350 and 6358) hold offensive words; I copied none, and FX-B4-01 avoids them."
+  },
+  "B2": {
+   "part": "B2",
+   "corrections": [
+    {
+     "severity": "medium",
+     "old_text": "A second kind of price, in one model of noisy modes: the worst overhead of two ways of reading is exactly 1+η² for η up to 2√2",
+     "new_text": "A second kind of price, in one model of noisy modes: against the best single direction, the worst overhead of two ways of reading is exactly 1+η² for η up to 2√2",
+     "reason": "The corrected sentence no longer says what the overhead is measured against. The list of changes (following checker G2) says the baseline is not in the file; it is, on line 5: the cost of a readout \"relative to the most informative single direction in the whole space\". The file's caveat (local ratios, no guarantee for a finite sample, line 14) is still missing and needs a new record.",
+     "source_checked": "4-outside-problems/20261222-repo-obelisk-research-20261220/obelisk-results-20261220/Acquisition.md lines 5, 9, 14, 18; records FX-B2-12, ST-R009-001"
+    },
+    {
+     "severity": "medium",
+     "old_text": "a turn is one sum and one paid step; a fixed actor needs none [FX-B2-09].",
+     "new_text": "a turn is one sum and one paid step; with actor and probe fixed, none [FX-B2-09].",
+     "reason": "A condition dropped. The file fixes both the actor and the probe (\"For fixed u=A and probe B, P(A,B)=1\"). My script shows that with the actor fixed and the probe free the three readings take all 8 value triples, so the product term is live and one paid step is needed; with both fixed the actor's reading is constant and none is needed.",
+     "source_checked": "3-studies/observatory-NOT-AUTHORITATIVE/ground-29078/Read.md lines 43-47; record FX-B2-09; /tmp/claude-0/s/359679107335/scratchpad/bw/scripts/b2v_check.py"
+    },
+    {
+     "severity": "medium",
+     "old_text": "18 to 19 December: a hostile audit finds no bound above linear, and a file",
+     "new_text": "18 to 19 December: a hostile audit finds no bound above linear for unrestricted circuits, and a file",
+     "reason": "Wider than the source. The cited record says \"unconditional superlinear unrestricted-depth circuit/DAG lower bound\", and the same audit file reports bounds above every polynomial at bounded query-mixing depth. LINE-outside-problems-2of3 change 4 asked for this condition; the list of changes rejected it with the words \"not opened\", against the brief's rule to open the source for each proposed change.",
+     "source_checked": "3-studies/outside-problems/em-audit-2026-12-18/wave2/audit_pnp_cycle3_5.md lines 21 and 60-67; wave4/audit_pnp_cycle6_7.md lines 52-60; records L05-force-and-complexity-042, ST-B091-003"
+    },
+    {
+     "severity": "low",
+     "old_text": "By the record that number \"belongs to the critical-exponent literature\" [ST-R003-033].",
+     "new_text": "By the record the number d \"belongs to the critical-exponent literature\" [ST-R003-033].",
+     "reason": "The quote is about the wrong quantity. The file says \"Minimum test dimension belongs to the critical-exponent literature\": that is d, the least number of tests. After \"2 to the d, minus 1\" the words \"that number\" read as the count of reports. Checker G2's own fix said \"the least number of tests\".",
+     "source_checked": "4-outside-problems/20261222-repo-obelisk-research-20261220/programs/F01.md lines 9-11; record ST-R003-033"
+    },
+    {
+     "severity": "low",
+     "old_text": "every difference occurs exactly when no three elements of the order stand in a row",
+     "new_text": "all sets occur exactly when no three elements of the order stand in a row",
+     "reason": "Unclear wording copied from the source's \"Every binary difference occurs\". The meaning is that every set of elements is a difference of two downward-closed sets exactly when the order has no three elements in a row. My script confirms this, and that differences are exactly the sets with no gap, on 300 random orders of up to 5 elements.",
+     "source_checked": "4-outside-problems/20261222-repo-obelisk-research-20261220/obelisk-revised-20261220/tmp/Register.txt lines 10281-10290; record ST-R021-005; /tmp/claude-0/s/359679107335/scratchpad/bw/scripts/b2v_check.py"
+    },
+    {
+     "severity": "low",
+     "old_text": "The best bounds reached stay linear, up to five quarters of n with an outside result:",
+     "new_text": "One study's best bounds stay linear, up to five quarters of n with an outside result:",
+     "reason": "The sentence reads as a statement about the whole record, but its one record is one study's report (n + Ω(√log n) self-contained, 5n/4 − O(log n) with an outside bound as input). Same length.",
+     "source_checked": "3-studies/computation/multi-cut-complexity/REPORT.md lines 1-9; record FX-B2-10"
+    },
+    {
+     "severity": "low",
+     "old_text": "On a full binary population each new independent later question doubles the count",
+     "new_text": "On a full binary population each new independent later linear question doubles the count",
+     "reason": "An unchanged sentence that the list of changes says nobody opened. Its own record states two conditions: \"That formula needs a full binary population and linear tests.\" The second was dropped. The other two unopened records, T-map-03 and T-port-04, hold as cited.",
+     "source_checked": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/GrandRead/Foundations2.md line 33; 3-studies/whole-picture-and-reviews/convergence-29203/Map.md line 35; 4-outside-problems/20261222-repo-obelisk-research-20261220/Top-25.md line 295; records T-fnd-04, T-map-03, T-port-04"
+    }
+   ],
+   "unhandled_faults": [
+    "G5 fault 12 (the 3.9 part: cite ST-B063-021 and ST-B064-001 at the Release line) is not named in the list of changes. The same content appears only as LINE-observatory-NOT-AUTHORITATIVE change 2, rejected for length. Both records are true to their files.",
+    "LINE-outside-problems-2of3 change 4 (bounds at bounded depth against unrestricted depth) was rejected without opening the source. The source supports the condition; see correction 3.",
+    "FIX-BRIEF point 6 names the number 25, but the 25-bit row (all readings pooled) is left out of 3.9. Adding it needs a new evidence record for BlindSpots62/Findings.md line 24, so no replacement is given.",
+    "G2 fault 15, in part: the caveat of the 1+η² result (local information ratios, no guarantee for a finite sample, Acquisition.md line 14) is still missing. The list of changes admits this. It needs a new record and about ten words.",
+    "G5 fault 27 was rejected with the reason that the count was not found. The count is in the file: native/Results.md line 30 has 2^(1+r) and line 34 has rank(A ∪ B) − rank(A). Only length is a valid reason for leaving it out.",
+    "The whole-picture family is still almost absent from 3.9 (the strongest line is ST-B106-001, same algebra and observables yet exponentially different reversible memory). The list of changes admits this; the word limit leaves no room without a cut elsewhere."
+   ],
+   "changes_checked": 46,
+   "changes_ok": 40,
+   "not_checked": "Report: /tmp/claude-0/s/359679107335/scratchpad/bw/t/v4/B2.verify.md (892 words). My scripts: /tmp/claude-0/s/359679107335/scratchpad/bw/scripts/b2v_check.py (quotes, ids, mathematics; all pass) and /tmp/claude-0/s/359679107335/scratchpad/bw/scripts/b2v_repl.py (each old text is unique in the part; with all seven replacements the part has 2,961 words by wc -w, limit 2,962). No proof was rebuilt and nothing from the collection was run; every status is the source's own. Not checked: the date 14 December of the circuit version (it rests on a family summary); the unchanged sentences of the part other than the three records the list of changes said nobody opened; the records behind the items rejected for length, except ST-B055-001, ST-B063-021, ST-B064-001, ST-B106-001, ST-B098-001 and ST-B087-007; the Sources table with its two dates for one audit file (the writer's). The word budget is tight: the seven replacements add 11 words and leave one word of room, so the 25-bit row and the finite-sample caveat need a cut elsewhere. One fault is in a source, not in the part: BlindSpots62/Findings.md line 23 prints 3^18 × 2^53, but its own number equals 3^18 × 2^55 (confirmed by the colour counts 35, 18, 8 and 1). The repository working tree shows changes that are not mine; I wrote only the report file and my two scripts. Memory notes were not needed and nothing in them changed a finding; nothing new for memory."
+  },
+  "B1": {
+   "part": "B1",
+   "corrections": [
+    {
+     "severity": "medium",
+     "old_text": "Under crossing a port memory keeps the end profile and one mark: did any turn fire [ST-B018-030].",
+     "new_text": "Under crossing a port memory keeps at most the end profile and one mark: did any turn fire [ST-B018-030].",
+     "reason": "A qualifier is dropped. The study proves the most that any port can tell apart, not what every port keeps: \"This is a maximal distinguishability result. A particular port may discard the bit.\"",
+     "source_checked": "3-studies/exchange-and-witnesses/port-holonomy-3e80/Proof.md line 20 (and lines 8 to 34 for the demands)"
+    },
+    {
+     "severity": "medium",
+     "old_text": "From samples, no finite run of fresh trials can certify where they first differ [ST-B090-001].",
+     "new_text": "From samples, no finite run of fresh trials can certify even the first readout where they differ [ST-B090-001].",
+     "reason": "The source says no sound controller can \"certify even the first bank readout where those programs differ\". Line 125 gives the sense: a sound predictor of that readout must abstain. The corrected sentence turned this into locating where the difference starts, which the file does not say.",
+     "source_checked": "3-studies/outside-problems/c76-fusion-2cat/obelisk-gauging-reduction/synthesis-map/README.md lines 3, 17, 111, 125"
+    },
+    {
+     "severity": "low",
+     "old_text": "That gap is the P against NP form of 3.10.",
+     "new_text": "The P against NP form (3.10) asks about that gap [ST-B003-002].",
+     "reason": "The sentence equates a gap shown by one example (the property \"ever true\" on an endless stream) with an open question, and carries no id. The same section of the source holds both, so the join is the source's; the identity is not. P against NP asks whether one named question lies in that gap.",
+     "source_checked": "3-studies/computation/pnp-resume-01a29159/orthogonality/README.md lines 49 to 55; record ST-B003-002 (line 55) is in the evidence index"
+    },
+    {
+     "severity": "low",
+     "old_text": "The mark is an OR, not the sign-table bit of 3.3: it tells a return from rest [FX-B1-15, FX-B1-16]. The group record of 3.3 \"has no information about a closed history\" [ST-B018-009].",
+     "new_text": "The mark is an OR: it tells a return from rest [FX-B1-15, FX-B1-16]. The group record of 3.3 cannot: it \"has no information about a closed history\" [ST-B018-009].",
+     "reason": "\"Not the sign-table bit\" is stated as the record's, but no file compares the two; it is the corrector's own inference, which he lists as a doubt. The mathematics is right (a return gives mark 1 and group value zero; rest gives zero for both). The new wording keeps the two sourced halves and lets the contrast stand without an unsourced claim. The quote stays exact and on the line of its id.",
+     "source_checked": "3-studies/exchange-and-witnesses/port-holonomy-3e80/Proof.md lines 20 and 34; 3-studies/exchange-and-witnesses/clock-standing-3e80/Proof.md lines 41 to 59; 3-studies/whole-picture-and-reviews/live-29078/Map.md lines 30 to 49"
+    },
+    {
+     "severity": "low",
+     "old_text": "The work's own part, by that search: the rebuilding from the signed comparison [FX-B1-04].",
+     "new_text": "Its strongest contribution, by that search: the rebuilding from the signed comparison [FX-B1-04].",
+     "reason": "The status is stronger than the source's. The search says \"The strongest contribution here is the unified, Lean-verified reconstruction\", calls the rest only \"potentially distinctive\" and adds \"I would withhold any claim of historical priority.\"",
+     "source_checked": "3-studies/computation/pnp-resume-01a29159/orthogonality/01a26848.md lines 1087 to 1111"
+    }
+   ],
+   "unhandled_faults": [
+    "No fault of the five reports that names 3.7 or 3.8 was left unhandled. All 18 rejections are sound (16 are additions refused for length or place; the rejected clause on ST-B110-005 is right: the bit m of live-29078/Map.md lines 30 to 49 says whether two entries of a triple agree, not whether any turn fired).",
+    "Not raised by any checker: F17 (\"jointly available Boolean queries\") and Blueprint.md line 96 (\"a jointly accessible finite family\") also demand that the questions be jointly available. The closure sentence of 3.7 names finite cases, finite questions, the constant and the paid step, and omits this one.",
+    "Plain English: \"A least obstruction with 2m cases carries a paired space of dimension 2m minus 2\" uses two unexplained technical words. \"m minus 1 cells\" is a standard step but is not in the file (foundations-01a289f0/README.md line 100 gives only the dimension).",
+    "For the writer of sections 1 and 6 (outside this part): bridge 2 (\"the smallest obstruction above a pair has four cases\"), bridge 4 (the gap between OR and XOR \"is AND\") and the row of section 6 that credits the six-case obstruction to my check N11a now differ from the corrected 3.7 (G4 fault 11, G1 fault 7, G4 fault 12, G2 fault 3).",
+    "The phrases \"the sign-table bit of 3.3\" and \"the group record of 3.3\" depend on the new wording of 3.3, which another part holds.",
+    "The corrector wrote that \"every finite fresh history is shared\" is stronger than the source. Line 111 of the synthesis-map README does say \"Every supported finite fresh history is shared\". No change is needed, but the note in the list of changes is not accurate."
+   ],
+   "changes_checked": 24,
+   "changes_ok": 19,
+   "not_checked": "Unchanged sentences of the part and their records (for example T-bridge-13, the L06 ids, ST-R008, ST-R033). The writer's own script thread_math_check.py (lines marked my check M and N were not rerun; I checked the changed mathematics with my own script /tmp/claude-0/s/359679107335/scratchpad/bw/scripts/vfy_b1_math.py, all pass). The 1962 paper and the other outside papers named by the search of 12 December (no network). The Lean files behind the studies. The source files of the 16 additions rejected for length or place: I judged the reason and did not reopen them. Report: /tmp/claude-0/s/359679107335/scratchpad/bw/t/v4/B1.verify.md (884 words). Document check script: /tmp/claude-0/s/359679107335/scratchpad/bw/scripts/vfy_b1_doc.py. With all five replacements the part grows by one word (2089 to 2090 by my count; the cap is 2090). Nothing here came from memory."
+  },
+  "A2b": {
+   "part": "A2b",
+   "corrections": [
+    {
+     "severity": "medium",
+     "old_text": "Beyond one cell the least record that is sensitive to order has four values for each profile:",
+     "new_text": "Beyond one cell, the least finite record that is sensitive to order, and that every turn can still relabel, has four values for each profile:",
+     "reason": "A condition is still dropped, and without it the sentence is false: on two cells a record with two values for each profile exists where order matters (the signed words; my check V10). The source's minimum is among finite reversible records whose multiplication survives the relabelings by turns. G1 fault 4 asked for this wording; the list of changes says the sentence was already in 3.3, but the condition was not.",
+     "source_checked": "3-studies/exchange-and-witnesses/witness-scalar/Reduction.md lines 3 and 44 to 51; /tmp/claude-0/s/359679107335/scratchpad/bw/scripts/vA2b_math.py checks V10, V10b"
+    },
+    {
+     "severity": "medium",
+     "old_text": "So order matters already here, and it costs nothing.",
+     "new_text": "So order matters already here. The dictionary's lowering prices a turn at zero [T-dict-19]. Row 6 gives the reading of a turn when the actor is live.",
+     "reason": "The fixer added to row 6 that a turn read at a probe is one sum and one product. The unchanged row 3 sentence now clashes with it, and nothing joins the two. The zero price is the dictionary's lowering only; this is the dropped condition of G5 fault 8. The fixer listed the sentence as doubtful and left it.",
+     "source_checked": "1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md line 197 (record T-dict-19); 3-studies/observatory-NOT-AUTHORITATIVE/ground-29078/Read.md lines 41 to 47; my check V7"
+    },
+    {
+     "severity": "low",
+     "old_text": "as one thing: one thing; as one comparison that fires: row 1 [L03-the-start-052]",
+     "new_text": "as one thing: one thing; as one pair that differs: row 1 [L03-the-start-052]",
+     "reason": "The register says \"At least one distinction exists\". That is static. The part itself says bare inequality has no event. \"Fires\" brings in an occurrence that the source does not have.",
+     "source_checked": "record L03-the-start-052 (1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F2/text.md line 9); record ST-B084-006"
+    },
+    {
+     "severity": "low",
+     "old_text": "The mark of 3.7, did any turn fire, is another bit [ST-B018-030].",
+     "new_text": "With any memory in place of a group value, the exact record is the end profile and another bit, the mark of 3.7: did any turn fire [ST-B018-030].",
+     "reason": "True, but the model is dropped. The second study changes the contract: an arbitrary port memory in place of one fixed group value for each fired turn. G4 fault 1 gave this wording.",
+     "source_checked": "3-studies/exchange-and-witnesses/port-holonomy-3e80/Proof.md lines 9 to 34"
+    },
+    {
+     "severity": "low",
+     "old_text": "Then exactly four profiles occur and every rule is a sum [ST-B082-028].",
+     "new_text": "In that case exactly four profiles occur and every rule is a sum [ST-B082-028].",
+     "reason": "After the new sentence on what is granted, the second \"Then\" reads as if the grant alone gave four profiles. The file says \"If this happens\", meaning when the third active profile exists.",
+     "source_checked": "3-studies/otherness/Obelisk-Third/xor-from-otherness/README.md lines 5 to 21 and 66 to 68"
+    },
+    {
+     "severity": "low",
+     "old_text": "Survival. A yes-or-no result built from two readings that share a part,",
+     "new_text": "Survival. A yes-or-no result that is not constant, built from two readings that share a part,",
+     "reason": "A constant result meets the sentence as written. The file says \"Every nonconstant surviving binary distinction\". Same kind of fault as the grade, which was fixed. An old sentence.",
+     "source_checked": "5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!09-sprint30e/Fork-S13-midnight-native-rate-reconstruction.md lines 266 to 283"
+    },
+    {
+     "severity": "low",
+     "old_text": "I use \"profile\" and \"sign\" to keep them apart.",
+     "new_text": "I use *profile* and *sign* to keep them apart.",
+     "reason": "Rule for the text: double quote marks only for exact words from a record; italics for a term. The script misses these because they are shorter than 12 characters.",
+     "source_checked": "FIX-BRIEF.md, rules for the text; A2b.md line 82"
+    }
+   ],
+   "unhandled_faults": [
+    "G5 fault 24, the item for 3.3 ('With one more use': 'A permission record reaches the same S-then-D step [ST-B039-024]') has no entry in the list of changes. The record holds in its own model (3-studies/memory-and-records/context-1220/README.md line 54: a path of three sites, labels modulo four; it gives no reason for the first contact). Add it or reject it with a reason.",
+    "G1 fault 4 / LINE-exchange-and-witnesses-3of3 change 3: the condition 'liftable under every turn' for 'four values beyond one cell' was not carried into 3.3 (see correction 1).",
+    "G5 fault 8: the condition on 'the turn costs nothing' was left out of the row 3 sentence, which now clashes with the new row 6 sentence (see correction 2).",
+    "The new line 'Only the one-cell table that marks all three meets D (my check)' has no check number and is not in thread_math_check.py. The mathematics holds (my check V4). The writer must add it to that script and number it.",
+    "'Under that symmetry alone an ordered contact has five policies' and 'Written proof, parts kernel-checked by its account' still carry no id. Both are true to their files (3-studies/otherness/repair-lattice/primitive-lift/README.md lines 15 to 23; clock-standing-3e80/Proof.md line 89).",
+    "Rival row 'Binary x sign', cell 'which sign table [T-fnd-02]': the record is about what the comparison leaves open, not about the line of 12 December. Under the reading 'the entire signed multiplication rule' the file of E-studies-007-018 names only 'which two actions overlap oddly' as still open. I let it stand as a reading; the writer may want to mark it so.",
+    "The list of changes misnumbers two faults: its 'G1 fault 13' (commute or braid) is fault 14 and its 'G1 fault 16' (port axiom row) is fault 17 in G1's JSON. No effect on the text.",
+    "My seven corrections add about 35 words; the part is at 2,363 of the 2,365-word limit, so the writer must allow that or cut elsewhere."
+   ],
+   "changes_checked": 27,
+   "changes_ok": 24,
+   "not_checked": "Unchanged bullets 'From comparison alone', 'With the four put on a line', 'With one more use' and 'A lossless step' were read against their records only, not their files. The files behind the unchanged rival rows (one other, port axiom apart from the marked triple, v6, two replies) were not opened. ST-B070-016 and ST-B034-006 (second and third derivation of the turn) were read as records only. Rejected proposals from the family summaries that the fixer marked 'record only' or 'not opened' were not opened by me either; I judged only that each rejection hides no condition. Nobody rebuilt any proof; statuses are the sources' own. Report: /tmp/claude-0/s/359679107335/scratchpad/bw/t/v4/A2b.verify.md. Scripts: /tmp/claude-0/s/359679107335/scratchpad/bw/scripts/vA2b_math.py (23 lines, all pass) and /tmp/claude-0/s/359679107335/scratchpad/bw/scripts/vA2b_quotes.py (111 ids, none missing; 17 quotes all exact). Nothing in this report came from memory."
+  },
+  "B3": {
+   "part": "B3",
+   "corrections": [
+    {
+     "severity": "high",
+     "old_text": "For a complete expression with all that it retains it is not established either way (21 December): the earlier attack \"discarded distinctions that the expressions themselves retain\" [FX-B3-09, A-obl-002-051].",
+     "new_text": "It is also refuted for the comparison graph [T-main-21]. For the complete prior state of the implementation in place, one forced direction for every prior pair is \"Refuted for the existing implementation before the next request\" [WRITE-UP-Q24]. Two wider claims are not established (21 December): that every possible closed expression lacks a selector of its own, and that the comparison axioms alone compel execution [A-obl-002-051]. The earlier attack \"discarded distinctions that the expressions themselves retain\" [FX-B3-09].",
+     "reason": "The Status left out what the same table refutes. The 00:40 table has three verdicts: refuted for the complete prior pair in the implementation in place, and two claims not established. The part's own dated row and the rewritten section 2 point 4 already say this; the Status contradicted both (H3 fault 4).",
+     "source_checked": "1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md lines 3224, 3231, 3284, 3927-3931; deep-pass-20261222/second-session/THE-THREAD.md line 116"
+    },
+    {
+     "severity": "high",
+     "old_text": "Under one guard, on any finite graph, a receiver has at most one partner with which the crossing can repeat without end [ST-B013-050].",
+     "new_text": "Under one guard, on any finite graph, a receiver has at most one partner with which the crossing can repeat without end [ST-B013-050]. On 21 December one supplied law is run on three listed configurations of seven participants: \"The previous comparison graph determines the next interaction. That interaction creates the contact used by its successor.\" [T-main-31]. A reverse law fits the same configurations: \"The existing primitives do not choose between them.\" [T-main-32].",
+     "reason": "Missing result (H3 fault 2). The record ran the question on its own successor: under one supplied law the graph fixes the next interaction and that interaction makes the next contact; a reverse law fits too. Sections 1, 4 and 7 now say so; 3.11, the section they point to, did not.",
+     "source_checked": "main.md lines 3100-3159, 3230; 1-obl-language/20261222-repo-obelisk-obl-foundations/participation-trace/selector/README.md line 5"
+    },
+    {
+     "severity": "medium",
+     "old_text": "Require a handoff by a device that sees only the report, exact recovery, and a stop rule that respects renaming [FX-B3-06, FX-B3-07].",
+     "new_text": "Require a handoff by a device that sees only the report, a next output that is legal for every current it may meet, exact recovery, and a stop rule that respects renaming [FX-B3-06, FX-B3-07].",
+     "reason": "A condition was still dropped: condition 1 of the theorem (line 11, every continuing output is legal). Without it the statement is false: my script builds a device that never stops, recovers exactly and does not continue as itself. A new record for line 11 (\"Every continuing output is legal, so $B(y,z)=1$ for every compatible $y$.\") would make the citation exact; none exists in the index.",
+     "source_checked": "3-studies/otherness/Otherness-Reuse/README.md lines 9-25; /tmp/claude-0/s/359679107335/scratchpad/bw/scripts/vf_b3_check.py, check 2"
+    },
+    {
+     "severity": "medium",
+     "old_text": "The next answer narrows this: the bit tells which direction occurred. \"It does not explain why one occurred.\" [T-main-29].",
+     "new_text": "The next answer narrows this in two ways. With the whole ordered transformation kept, and the pair and its two candidate products named, the order can be read back: \"No separately stored direction bit is necessary.\" [T-main-30]. And for two different admitted requests on one complete prior state, one bit tells which occurred: \"It does not explain why one occurred.\" [T-main-29].",
+     "reason": "The quoted sentence is about another collision (two different requests on one saved state, section IX of the answer), not about the bit of 00:11. For the collision of 00:11 the same answer says that the order is already in the whole transformation.",
+     "source_checked": "main.md lines 3095-3118, 3340-3413, 3885-3912"
+    },
+    {
+     "severity": "medium",
+     "old_text": "itself the required result?\" [L07-obl-language-045].",
+     "new_text": "itself the required result?\" [L07-obl-language-045]. One branch is settled in one model: \"If the required result is the complete collection, the construction above determines it exactly in the implemented model.\" [MAIN-12].",
+     "reason": "H1 fault 2: the question of 21 December has two branches, and in one of them nothing is missing in the implemented model. The Status gave the question as simply open.",
+     "source_checked": "main.md lines 3974-3980"
+    },
+    {
+     "severity": "medium",
+     "old_text": "| 23 Dec | the newest file: a unique visible effect does not settle what must happen | [EXEC-02] |",
+     "new_text": "| 23 Dec 01:27 | a file on the execution law: a unique visible effect does not settle what must happen | [EXEC-02] |\n| 23 Dec 02:52 | a later note: at the fork six sends renew the mark, \"yielding a repeatable selection mechanism\"; the graph still supplies who acts; no general selection law follows | [T-traj-08, T-traj-09, T-traj-04] |",
+     "reason": "The file of 01:27 UTC is not the newest: a note with Drive time 02:52 UTC is later, and it speaks to this very step (H1 fault 6). Sections 1 and 7 cite it; the dated list did not.",
+     "source_checked": "drive-live-20261223/EXECUTION-SETTLEMENT-AND-RESEARCH-PRIORITY.md section IV; drive-live-20261223/RESEARCH-TRAJECTORY-AND-RECURSIVE-CONTACT.md lines 17 and 44; records EXEC-02, T-traj-04, T-traj-08, T-traj-09"
+    },
+    {
+     "severity": "medium",
+     "old_text": "| 22 to 23 Dec | the newest whole-accounts: enactment and selection \"is not implied by any of the first five\" | [SPINE-01] |",
+     "new_text": "| 22 Dec 23:06 | an account of the overnight work of five lanes: enactment and selection \"is not implied by any of the first five\" | [SPINE-01, SPINE-06] |",
+     "reason": "H1 fault 13 and H3 fault 6: the file speaks of the overnight work of five lanes, not of the whole, and later files exist. One file, one time.",
+     "source_checked": "drive-live-20261223/THE-OPERATIONAL-SPINE.md lines 3-5 and 28-34"
+    },
+    {
+     "severity": "low",
+     "old_text": "that a closed expression lacks its own selector is \"Not established\"",
+     "new_text": "that every possible closed expression lacks its own selector is \"Not established\"",
+     "reason": "The verdict is about every possible closed expression. With the word left out the row reads as if one expression were meant.",
+     "source_checked": "main.md line 3930"
+    },
+    {
+     "severity": "low",
+     "old_text": "the sign is free and the product is paid [T-dict-19]",
+     "new_text": "in the price list of one compiler the signed word, the turn and the braid cost nothing and the product is paid [T-dict-19]",
+     "reason": "The record is one code generator's price list. Other studies price the sign differently, and the rewritten main sections keep the units apart (H3 fault 5).",
+     "source_checked": "1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md line 197"
+    },
+    {
+     "severity": "low",
+     "old_text": "given that sums exist [T-next-01, ST-B082-012]",
+     "new_text": "given that the rows tell positions apart and that sums exist [T-next-01, ST-B082-012]",
+     "reason": "The source names two assumptions and says that both matter. One was dropped.",
+     "source_checked": "3-studies/otherness/next-from-otherness/README.md line 14"
+    },
+    {
+     "severity": "low",
+     "old_text": "Two whole accounts of 20 December name the common need: \"how an interaction makes its own next admissible comparison available, maintains the relevant preparation, and selects the next use without an external decision\" [ST-B112-003]. They add that the partial answers \"use different premises\" [ST-B112-003, ST-B115-008].",
+     "new_text": "One map of 20 December names a common remaining dependency of its conditional solutions: \"how an interaction makes its own next admissible comparison available, maintains the relevant preparation, and selects the next use without an external decision\" [ST-B112-003]. It adds that those solutions \"use different premises\" [ST-B112-003]. A second map of that day says that the experimenter supplies some of the conditions differently in each construction [ST-B115-008].",
+     "reason": "Both quotes are in the first map only. The second map says a related thing in other words, about six named constructions (H1 faults 1 and 2).",
+     "source_checked": "3-studies/whole-picture-and-reviews/live-map-29199/Map.md line 75; 3-studies/whole-picture-and-reviews/convergence-29203/Map.md lines 184-186"
+    },
+    {
+     "severity": "low",
+     "old_text": "a required future picks among tied first acts [ST-B061-001]",
+     "new_text": "a required future picks between two first acts of equal price [ST-B061-001, O-05-035]; where a symmetry exchanges the acts, the set is kept [O-05-031]",
+     "reason": "The cited record does not hold the claim; line 524 of the same file does. The tie is one of price. A duty does not break a symmetric tie (H1 fault 6; Language2.md line 23).",
+     "source_checked": "3-studies/obl-language/obl-implementation-edition/Blueprint.md lines 11, 28, 362, 524; 4-outside-problems/20261222-repo-obelisk-research-20261220/sources/later-versions/GrandRead/Language2.md line 23"
+    },
+    {
+     "severity": "low",
+     "old_text": "Written; one induction awaits an independent check.",
+     "new_text": "Written; one induction awaits an independent check. The guard is admitted, not derived: \"It is not a derivation of that family from naked comparison.\" [EXEC-01].",
+     "reason": "The bullet stands under the heading What is forced, and its guard is supplied. The corrector listed this as still wrong (his point 2) and had no room.",
+     "source_checked": "drive-live-20261223/EXECUTION-SETTLEMENT-AND-RESEARCH-PRIORITY.md section III, last paragraph; record EXEC-01"
+    }
+   ],
+   "unhandled_faults": [
+    "H3 fault 4 (check4): the Status of 3.11 says only 'not established either way' for a complete expression. The source also refutes the claim for the comparison graph and for the complete prior pair of the implementation in place (main.md 3224, 3929). The rewritten section 2 point 4 says so; 3.11 contradicts it. Correction 1.",
+    "H3 fault 2 (check4): 3.11 lacks the result that under one supplied law the comparison graph fixes the next interaction and that interaction makes the next contact, with a reverse law that also fits (main.md 3153, 3159). Correction 2.",
+    "H1 fault 2 (check4): the open question of 21 December has two branches and one is settled in the implemented model (main.md 3978). The Status of 3.11 leaves the branch out. Correction 5.",
+    "H1 fault 6 (check4): the note of 23 December 02:52 UTC ('a repeatable selection mechanism'; the graph still supplies who acts) has no row in the dated list of 3.11, and the row before it is wrongly called the newest file. Correction 6. The reading 'picks among tied first acts' also needs the limit that a symmetric tie is not broken. Correction 12.",
+    "H1 fault 13 and H3 fault 6 (check4): the row '22 to 23 Dec, the newest whole-accounts' widens one account of the overnight work of five lanes. Correction 7.",
+    "H3 fault 3 (check4), small remainder: strict containment of the sets of forced questions fixes the one direction of new answers, 'Proved' (main.md 3752, 3928; record WRITE-UP-Q87). 3.11 has the forced-against-free result but not this one. No replacement given, for length.",
+    "G3 fault 15, fourth part (check3): handled in part only. The corrector restored two of the three numbered conditions of the reuse theorem; the legality condition (line 11) is still missing and the statement is false without it. Correction 3.",
+    "G3 fault 2 (check3): handled, but the new sentence in item 3 ties the quote of main.md 3910 to the bit of 00:11; it belongs to a second collision of the 00:40 answer. Correction 4.",
+    "Rejected for length by the corrector and still missing, sources confirmed by me: G5 fault 20 (formation-3e80/Report.md 5), G5 fault 23 (necessity-29078/Read.md 30), G5 fault 28 (endogenous-enactment/README.md 5), LINE-whole-picture 1of3 change 7 (weave-01a28a52/S15.md 75). None is wrong on the facts; all are additions."
+   ],
+   "changes_checked": 26,
+   "changes_ok": 17,
+   "not_checked": "Report written to /tmp/claude-0/s/359679107335/scratchpad/bw/t/v4/B3.verify.md (887 words). The 13 replacements are also in /tmp/claude-0/s/359679107335/scratchpad/bw/scripts/vf_b3_corrections.json; applied to a scratch copy they pass e_check_doc.py (121 ids, 28 quotes, none missing). They add about 300 words (2,559 to 2,858), which is over the one-fifth limit of the fix brief; corrections 1 to 4 fix wrong statements and should go first. My own checks: /tmp/claude-0/s/359679107335/scratchpad/bw/scripts/vf_b3_check.py (row 3 on four bits for three actors; the reuse theorem with and without the legality condition; the nine direction cases; 150 sets with one common actor).\n\nNot checked: the unchanged bullets (order without a clock, the crossing law from five conditions, items 5 to 7, the record that must itself act, the majority, chance, the details of the machine for the weak form, T-fork-01 and T-fork-06, the choice paragraph, the four-claims paragraph). The role bit of 3.5. The times and order of the dated rows before 21 December. The Drive time of a second new note (PROOF-BANK-AND-MEMORY-LAW.md), so I wrote 'a later note', not 'the newest'. Of the rejected items I opened four sources only. No Lean file was opened and no proof was rebuilt. Correction 3 cites two existing records of the same paragraph; no record exists for line 11 of the reuse study, and I may not write the evidence file. Nothing from memory was used in this report."
+  }
+ }
+}

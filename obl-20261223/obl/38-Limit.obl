@@ -1,0 +1,33 @@
+# 38. A state with a limit, and nothing erased. Register: F15, F18, F20, F22. Joined to 19-Erase, 22-Kept, 33 to 36.
+# F: X = 16 cases of four things. S = what is held. T = p. A = other, and the port. C = bits held, at most 2. The limit is
+# supplied. Erase nothing (19-Erase) is not: let go of a thing only when what is kept and the port still give it back.
+model Limit { case 16 }
+read one = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read f1  = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read f2  = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read f3  = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read g   = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+# The question is the sum of three things, which come to the port one at a time
+read p = other(other(f1, f2), f3)
+
+# 1. A thing seen by oneself can leave only when it is told. Before that, nothing else gives it back
+refute covers([f2, f3, g], f1)
+prove covers([f1, f2, f3], f1)
+
+# 2. The question still carries, and two bits are enough. Hold f1. Take f2, and keep how they compare
+read sum12 = other(f1, f2)
+prove covers([f1, f2], sum12)
+# let go of f1: sum12 and f2, which is at the port, give it back
+prove covers([sum12, f2], f1)
+# let go of f2: it is at the port
+# now one bit is held. Take f3, and keep p
+prove covers([sum12, f3], p)
+# let go of sum12: p and f3 at the port give it back. One bit is held, and it is the answer
+prove covers([p, f3], sum12)
+# what was let go is all still there, between what is kept and what is at the port
+prove covers([p, f1, f2, f3], [f1, f2, f3])
+
+# 3. Without the port, the limit would erase. Two bits can not hold three things
+refute covers([sum12, f3], [f1, f2, f3])
+# 4. A thing that nothing gives back can not be let go, so with a limit, to take more one must first tell (F15, F20)
+refute covers([f2, f3], f1)

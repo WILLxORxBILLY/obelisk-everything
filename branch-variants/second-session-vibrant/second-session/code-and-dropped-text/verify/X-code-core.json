@@ -1,0 +1,66 @@
+{
+ "key": "X-code-core",
+ "check_tool": "python3 -I S/tools/bw_check.py bw/x/claims/X-code-core.jsonl --field quote --show 60 -> {'exact': 70}; no missing, no-such-file or bad-record. My own script also found every quote starting at its cited line (0 mismatches of 70).",
+ "claims_checked": 70,
+ "refuted": [],
+ "weakened": [
+  {
+   "id": "X-code-core-063",
+   "why": "Too wide as worded. The words 'other' and 'input' do occur in Core, in other roles: Exchange.other is the XOR of two bits (Sign.swift line 16, the reader's own claim 027 cites it), and 'input' is the name of each step's data field (Compiler.swift line 129). What holds: no .obl reader, no .obl files in scope, no 'change', no recover(record, query). A Lean theorem named 'recover' exists in ForceSwitch.lean line 132 but it is about graph colourings."
+  },
+  {
+   "id": "X-code-core-024",
+   "why": "'What is supplied? Not in this code, README prose only' (also claim 025 and the report table) is incomplete. The two later builds ship proofs/ForceSwitch.lean, which has a theorem named 'supplied' (line 72: a completion with the switch false always exists) next to 'inevitable' (line 84: the switch is false in every completion exactly when the formula is unsatisfiable). The 'forced' output of force_graph and phase_fold is the program side of 'inevitable'. It is a proof, not a program output, so the reader's verdict stands, but it is the nearest forced/supplied pair in this scope and the report never mentions the file."
+  },
+  {
+   "id": "X-code-core-042",
+   "why": "'The only thing worked out from the table is one yes/no' is too narrow. group_curvature also returns the identity symbol, the size of the 2-part of the group order and a generator (lines 109 to 113), it can fill in blank cells (lines 50 to 63), and the yes/no also depends on the caller's 'removed' list (lines 102 to 106). The second half holds: the curvature, probability and entropy numbers are two fixed sets of constants (lines 115 to 118)."
+  },
+  {
+   "id": "X-code-core-049",
+   "why": "The report and summary say the tests need Lean (the summary says Lean 4.36). Core's tests/check.sh runs Node, clang and sandbox-exec only. Lean is a separate step in the README (line 60) with no version named. '4.36.0' appears only in the replay folders and self-study (self-v1/proof-checks.txt line 2, OneOther.lean line 3, self-study check.sh line 5)."
+  },
+  {
+   "id": "X-code-core-020",
+   "why": "Claim 020 itself is right (closePartition is the only repeat-until-stable loop inside finite). The summary widens it to all of Core. In the later builds force_graph has its own propagate-until-nothing-changes loop (ForceGraph.swift line 28), and orthogonality walks a state sequence until it repeats (Dynamics.swift line 74). Neither is a loop over the six steps, so the conclusion 'not one test run in a loop' is unaffected."
+  },
+  {
+   "id": "X-code-core-034",
+   "why": "'The package ships one Lean proof file' is true for 1.0.0 only. Native-Force and Curvature ship two (BinarySign.lean and ForceSwitch.lean)."
+  }
+ ],
+ "missed": [
+  {
+   "what": "proofs/ForceSwitch.lean, shipped in Native-Force, Curvature, earlier/obelisk-core and top-level obelisk-core, 'obelisk-core 3' and 'obelisk-core 5'. Theorems 'supplied' (line 72), 'inevitable' (line 84), 'recover' (line 132). PROVENANCE.md line 13 calls it a byte-for-byte copy of the original proof. No claim cites it.",
+   "evidence": "3-studies/apps-and-tools/earlier/Obelisk-Core-Curvature-arm64.zip!obelisk-core/proofs/ForceSwitch.lean:72"
+  },
+  {
+   "what": "The 'apply' operation: the decoder that finite returns is a small program, and a later step runs it on record numbers. The shipped examples chain finite then apply. The report describes 6 of the 14 operations; frame, word, operator, boolean, apply, links, projective and interpolate are not described.",
+   "evidence": "3-studies/apps-and-tools/earlier/Obelisk-Core-1.0.0-arm64.zip!obelisk-core/Sources/Finite.swift:143"
+  },
+  {
+   "what": "A direct test of finite on a made-up table (records 0,0,1,1; targets 0,1,0,1; two probe columns): it expects a collision on rows 0 and 1 and repair by probe 1 alone. This is the plainest evidence that finite is general, not preset.",
+   "evidence": "3-studies/apps-and-tools/earlier/Obelisk-Core-Curvature-arm64.zip!obelisk-core/tests/check.mjs:59"
+  },
+  {
+   "what": "The 'repeat' is done by the person writing the request. The saved archived-panel request holds two finite steps on the same two rows, one with 11 probe columns and one with 12. Core itself does not go back for another probe.",
+   "evidence": "3-studies/apps-and-tools/earlier/Obelisk-Core-Self-Replay-1.0.0-arm64.zip!obelisk-core/replay/self-v1/requests/08-archived-panel.json:1"
+  },
+  {
+   "what": "An in-scope document for the sister Python tool states the recovery test in words close to steps 1 to 4 ('admissible domain X, the retained information R and the demanded answer f') and describes 'auxiliary_codes': the fewest extra bits needed, worked out from the answers with no supplied probes. Core has no such output. The reader read 2 of the 22 obelisk-local documents.",
+   "evidence": "3-studies/apps-and-tools/obelisk-local/docs/core.md:5"
+  },
+  {
+   "what": "Limits not listed by the reader: 24 actions (Finite.swift line 222), 45,000 decision nodes (line 126), 1 MiB request size (Wire.swift line 198), 50,000 JSON nodes (Wire.swift line 151). The 4,000,000-unit allowance is per run, and each request is run twice.",
+   "evidence": "3-studies/apps-and-tools/earlier/Obelisk-Core-1.0.0-arm64.zip!obelisk-core/Sources/Finite.swift:222"
+  },
+  {
+   "what": "replay/curvature-boundary holds GroupCurvature.md and two Lean files (GroupMarginals.lean, SupportCurvature.lean) that the report does not describe. replay/critical-binomial and replay/entropy-chain describe further uses of finite; only their names appear in claim 051.",
+   "evidence": "3-studies/apps-and-tools/obelisk-core/replay/curvature-boundary/GroupCurvature.md:1"
+  }
+ ],
+ "my_answer_general_or_fixed": "General, inside size limits, and only within a closed menu. finite (Finite.swift line 205) takes any two parallel lists, records and targets, of 1 to 512 rows. Rows are compared by their JSON text, so any JSON value works (line 210). Optional: up to 12 probe columns, up to 24 actions, one n-by-n composition table. Nothing in the source names a built-in case. The example files are ordinary requests, and tests/check.mjs line 59 feeds finite a made-up table. Other limits: 64 steps, 4,000,000 work units per run, 1 MiB per request. The program reads no prose and has no formula or .obl front end: the caller must already hold the table. The later operations are narrower: group_curvature answers only for tables that relabel to a group table, and force_compile takes at most 80 three-literal clauses. I agree with the reader.",
+ "my_map": "All lines are Sources/Finite.swift of Core 1.0.0 unless stated. 1 admissible: no function; the rows the caller lists (line 207); CLAUDE.md line 5 tells the model to do it first. 2 survives observation: records turned into class numbers by classes() (lines 4, 210). 3 find two that collide: collision() line 20 (same class, line 23). 4 disagree on something required: same function, line 24 (targets differ). 5 least additional distinction: protection() line 156, a smallest subset of the caller's probe columns, found by trying all subsets (lines 183 to 186); it invents none; if all probes together fail it reports 'sufficient: false' and one pair (line 178). 6 repeat after composition: closePartition() line 195 refines the classes under the actions and the rows and columns of the table until stable, then decode(ids) tests for a collision once more (line 236); the probe repair is not re-run. No loop over the steps: Compiler.swift line 128 walks the step list once per run (two runs, as a replay check, lines 143 to 145). What is forced: not in 1.0.0; a 'forced' field in force_graph (ForceGraph.swift line 78) and phase_fold (PhaseFold.swift line 296), meaning two named vertices take the same colour in every valid colouring; the matching Lean theorem is 'inevitable' (ForceSwitch.lean line 84). What is supplied: no program output; a Lean theorem named 'supplied' (ForceSwitch.lean line 72) in the later builds, and README prose. Minimum repair: the output of protection() (line 190: minimum, optimal_count, probes, decoder). Next irreducible reduction: not in this code. Same as the reader's map except the 'supplied' row, where the reader did not see the Lean theorem.",
+ "agrees_with_reader": "partly",
+ "notes": "Nothing refuted. The main finding stands: Core is a closed menu of exact calculators, finite is general inside its limits, the collision test is one menu item, and no code loops over the six steps. 'Partly' is for two statements that are wider than the code (claim 063 on the words 'other' and 'input'; the 'supplied' row of the map) and four smaller wording points. I ran nothing from the collection. Checked by my own reading and scripts: all 70 quotes and line numbers; the versions table (file hashes across the six copies: 1.0.0, Frozen, Self-Replay and Original-Complexity share one source and one binary; Native-Force adds ForceGraph.swift and PhaseFold.swift; Curvature adds GroupCurvature.swift and is file-for-file identical to earlier/obelisk-core); zip entry times (all 2026-12-13; last entries 12:22, 12:39, 12:45, 13:22, 13:57, read from the zip listings without extracting); 23 and 133 saved request/result pairs; each binary matches its .sha256 file and starts with the Mac arm64 header bytes; the release string and server version are 1.0.0 in all three builds; the saved result 08-archived-panel.json shows what claim 008 says; none of the six replay folders named in claim 051 has a request or result file anywhere in the collection index; the searches in claims 024 and 070 (no 'CANON.md', 'What is forced', 'entire algorithm', '.obl'; 'irreducible' twice, both in obelisk-local). I read all of Finite.swift, Compiler.swift, main.swift, Wire.swift, Dynamics.swift, ForceGraph.swift, PhaseFold.swift, GroupCurvature.swift and ForceSwitch.lean. Not read by me: Arithmetic.swift and Projective.swift beyond outlines, the first 150 lines of Quantum.swift, most of check.mjs, both generate.mjs files, most saved request/result pairs, 21 of the 22 obelisk-local documents, the self-study result files. Small extra fact: by README hash, 'obelisk-core 2', '4', '6' and '7' are fragments of the 1.0.0 package, 'obelisk-core 5' of Native-Force, and 'obelisk-core' and 'obelisk-core 3' of Curvature."
+}

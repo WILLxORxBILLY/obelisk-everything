@@ -1,0 +1,126 @@
+{
+ "key": "X-code-obl",
+ "check_tool": "bw_check.py --field quote --show 60 -> {'exact': 70}. No missing, no-such-file or bad-record.",
+ "claims_checked": 70,
+ "refuted": [
+  {
+   "id": "X-code-obl-001",
+   "why": "The Rust tool is not the only program that reads .obl. A Python 'static translation' script parses .obl source line by line (model, case, port, compare, read, line, prove, refute), works out covers and force itself, and writes Lean theorems. Its own first lines say no compiler is invoked. It exists in three copies (obl-reconciliation-20261220/proof/reader.py, obl-final-20261220/reader.py, obl-settlement-20261220/bridge/bind.py) and is used by repair.py, encode.py, handoff.py, banks.py and policies.py. It reads only a subset of the words, and its reuse, compile and build branches are pinned by asserts to one example. So the true statement is narrower: obelisk-lang is the only full 32-word parser. The reader listed 'reader scripts' as not read; two of the files named reader.py are PDF builders, these are not.",
+   "evidence": "1-obl-language/20261222-repo-obelisk-obl-foundations/obl-reconciliation-20261220/proof/reader.py:40"
+  },
+  {
+   "id": "X-code-obl-018",
+   "why": "ForceDictionary.lean does more than count 32 tokens. The same file proves evalCovers_sound_complete (line 540), deriveFormula_sound_complete (line 677) and evalForce_infeasible_iff (line 463). So it does prove what covers, derive and (partly) force do, for the Lean definitions written in that file. What stays true: these are proofs about Lean definitions, not about the Rust code, and the Lean collision value has no label count.",
+   "evidence": "1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/lean/ForceDictionary.lean:540"
+  },
+  {
+   "id": "X-code-obl-047",
+   "why": "Minor count error. There are twelve Rust tests, not seven: seven in tests/conformance.rs and five more inside src/dictionary.rs (lines 1540, 1555, 1586, 1608, 1668). One of the five tests force, covers and derive directly on small tables.",
+   "evidence": "1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/rust/src/dictionary.rs:1608"
+  }
+ ],
+ "weakened": [
+  {
+   "id": "X-code-obl-029",
+   "why": "True for the Rust tool, with one detail: the whole file is evaluated twice (engine.rs:3698-3699) for the replay check, so 'once' means 'no iteration'. But the report turns this into 'Nothing runs the six steps in a cycle', and that is wider than the scope. exchange.py:285-331 (_settle) repeats waves of 'which answers are forced, which one to take, narrow the set' until nothing changes, with a stated bound. Inside the Rust, compile refines a partition in a loop until stable (dictionary.rs:1205). Neither is the six steps as listed, but a repeat-until-settled loop does exist in a file the reader cited."
+  },
+  {
+   "id": "X-code-obl-028",
+   "why": "eval_shared_build does not search for the fewest gates. It is a depth-first search that returns the first product sequence that fits the given budget (dictionary.rs:1309-1328). A minimum is only shown by the pair 'prove at k, refute at k-1', as the reader also says."
+  },
+  {
+   "id": "X-code-obl-023",
+   "why": "True for covers. But 'the Rust gives a label count, not a probe' leaves out the word encode. eval_panel_cost_jw (dictionary.rs:1332-1411) tries cost 0, 1, 2 and so on and returns the least cost together with a set of columns that covers the target. The receipt shows only the cost and the panel width (engine.rs:2757-2761); the panel itself goes into the Lean payload. This is the nearest thing in the Rust to a constructed minimum repair. The reader did not read encode."
+  },
+  {
+   "id": "X-code-obl-032",
+   "why": "True for the evaluator. But the code holds one preset: is_canonical_parity_dtm (engine.rs:115) checks whether the machine is literally a built-in 3-state parity machine, and for that one machine the certificate writer cites an all-lengths Lean theorem (lean_cert.rs:834-849). So 'across all lengths' (claim 033) has a basis for exactly one hard-coded machine and for no other."
+  },
+  {
+   "id": "X-code-obl-006",
+   "why": "The model block is parsed, but its case list is not enforced. The checker stores the count (checker.rs:100) and the case names are never used again; the count is only a fallback for an empty list (engine.rs:668, 1659) and a number in the receipt. Nothing checks that a read column has as many entries as the model has cases. The working table is the row positions of the supplied columns. This weakens the reader's map for step 1 ('Admissible: the model block and case list')."
+  },
+  {
+   "id": "X-code-obl-030",
+   "why": "Right that it is general, but 'bit columns' is too narrow and the limits are incomplete. covers accepts non-negative whole numbers as records and as answers (engine.rs:585-598). build, encode and cancel need at most 64 cases (engine.rs:646). cancel lists every subset of the cases (dictionary.rs:1157; its comment says N <= 20)."
+  },
+  {
+   "id": "X-code-obl-068",
+   "why": "The dossier also holds program source: provenance_sources/rust_snapshots/codegen.rs, 1,817 lines, archive date 2026-12-19. It differs from the repo's codegen.rs (1,921 lines; the repo copy adds phase handling). So one Rust file exists in two versions, and the older one gives the Rust code a date. This weakens the report's 'One copy in the collection' and 'The Rust files carry no date'."
+  },
+  {
+   "id": "X-code-obl-070",
+   "why": "No parser: correct, the script never opens a .obl file. But the engine is not just the Approval example typed in. minimize_and_audit (line 20) takes any finite states, actions and four functions, computes the minimal classes, and builds the shortest action sequence that separates each separable pair. Only its three calls are the Approval example."
+  },
+  {
+   "id": "X-code-obl-036",
+   "why": "The claim is correctly scoped. The report's conflict 7 is looser than the claim: README line 20 says zero Classical.choice about ForceDictionary.lean only, and that log has none. The conflict still stands on other evidence: DICTIONARY.md line 4 headlines '0 Classical.choice' for the kernel, while the package's own Fundamental.log (line 13) and StandardComplexity.log (line 6) list Classical.choice."
+  },
+  {
+   "id": "X-code-obl-031",
+   "why": "Small. The refusal applies to a top-level 'case name = [...]' line. Inside the model block 'case 4' (a bare count) is accepted (parser.rs:531-540)."
+  }
+ ],
+ "missed": [
+  {
+   "what": "A second reader of .obl in Python, in three copies, that recomputes covers and force and writes Lean theorems (see refuted 001).",
+   "evidence": "1-obl-language/20261222-repo-obelisk-obl-foundations/obl-final-20261220/reader.py:1"
+  },
+  {
+   "what": "The word encode: eval_panel_cost_jw searches for the least cost at which some small set of columns covers the target, and returns that set. Not in the reader's map of 'minimum repair'.",
+   "evidence": "1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/rust/src/dictionary.rs:1332"
+  },
+  {
+   "what": "The parser rejects 'probe' and 'least' as retired words, next to 'recover'. This bears directly on step 5: the built language has no word for a probe or for a least repair.",
+   "evidence": "1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/rust/src/ast.rs:207"
+  },
+  {
+   "what": "A real loop in the Python exchange model: _settle runs waves until no transfer happens, at most (removable cases + 1) waves. The reader quoted this file for A1 and A2 but not the loop.",
+   "evidence": "1-obl-language/20261222-repo-obelisk-obl-foundations/obl-settlement-20261220/runtime/exchange.py:288"
+  },
+  {
+   "what": "A working per-owner AI session in the 'sovereign' runtime. Local.swift opens an on-device language model session and reloads its saved transcript; worker.py calls it for the 'proposal' operation, then tests the proposed bit with force and seals the .obl memory together with the transcript hash. The reader described the AI-session idea as a plan only (31-word chapter). That stays true for the Rust harness, but this older runtime already ties one owner to one saved model transcript. It needs macOS with Apple's FoundationModels and a compiled helper that is not in the collection.",
+   "evidence": "1-obl-language/20261222-repo-obelisk-obl-foundations/house-29203/network/sovereign/Local.swift:14"
+  },
+  {
+   "what": "The same runtime's call site for the model, and the check of its answer.",
+   "evidence": "1-obl-language/20261222-repo-obelisk-obl-foundations/house-29203/network/sovereign/worker.py:38"
+  },
+  {
+   "what": "In the second dossier, a general function that finds the smallest set of classes and the shortest separating action sequence by breadth-first search. This is the only place in the scope where a least separating probe is built by a general routine. It works on a state machine with actions, not on a table of columns.",
+   "evidence": "1-obl-language/obelisk_session_c_0b90a1b2e4db364e_full_dossier.zip!obelisk_session_c_0b90a1b2e4db364e_full_dossier/05_EXECUTABLE_VERIFICATION_SUITES/verify_checked_forgetting_obl.py:28"
+  },
+  {
+   "what": "The second dossier's Lean file, 1,049 lines, never mentioned in the report. It defines guarded protocols and equivalence of states and proves, for the Approval example, that six states are the minimum and that a depth-2 sequence separates two of them.",
+   "evidence": "1-obl-language/obelisk_session_c_0b90a1b2e4db364e_full_dossier.zip!obelisk_session_c_0b90a1b2e4db364e_full_dossier/04_FORMAL_LEAN4_AND_OBL_SPECS/Obelisk/Compiler/CheckedForgetting.lean:741"
+  },
+  {
+   "what": "A shortest-probe-word search in a study script: solve() tries lengths 0 to 20 and returns the first length at which some word of probes works. One fixed table.",
+   "evidence": "1-obl-language/20261222-repo-obelisk-obl-foundations/obl-unified/study.py:49"
+  },
+  {
+   "what": "The two-argument form of perp_inf returns 'refuted' whatever the listed machines do. A fixed verdict.",
+   "evidence": "1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/rust/src/engine.rs:2866"
+  },
+  {
+   "what": "The comparison arithmetic (type Space: basis, pairing b) comes from the missing obelisk-core crate, as does the receipt wrapper. So the meaning of compare, and of other, turn and produce on ports and profiles, cannot be read anywhere in the collection. The reader noted the crate is missing but not that part of the evaluator's maths sits in it.",
+   "evidence": "1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/rust/src/engine.rs:8"
+  },
+  {
+   "what": "The force subcommand evaluates word, force, derive and switch on raw JSON tables with no .obl file. A second way in.",
+   "evidence": "1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/rust/src/dictionary.rs:1414"
+  },
+  {
+   "what": "Two copied files the report does not mention: a 1,023-line geometry certificate script, and a launcher shell script for a program 'obelisk_local' whose code is not here.",
+   "evidence": "1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/engine/emergence/check.py:1"
+  },
+  {
+   "what": "In CANON.md the four questions stand under the heading 'Assumption stripping and collision loop'. The word 'loop' is in the prose there, not in code.",
+   "evidence": "1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/CANON.md:15"
+  }
+ ],
+ "my_answer_general_or_fixed": "General for finite tables, as the reader says, with these additions. The Rust tool takes any .obl file; the table is whatever columns the file writes out. The model's case list is not checked against the columns (checker.rs:100, engine.rs:668), so the working table is set by column length. covers works on whole-number records and answers, not only bits (engine.rs:585). force, derive and perp need 0/1 columns. build, encode and cancel stop at 64 cases (engine.rs:646) and search by brute force. Comparisons stop at 64 ports (checker.rs:336). Fixed parts inside the tool: decide runs only the listed tests (engine.rs:2792) but one built-in parity machine is recognised by exact match and gets an all-lengths theorem in the certificate (engine.rs:115, lean_cert.rs:834); perp_inf checks listed pairs, and its two-argument form always answers 'refuted' (engine.rs:2866). The comparison arithmetic lives in a crate that is not in the collection (engine.rs:8). Around the tool: the Python studies are fixed scenarios; the Python .obl translator is tied by asserts to one example for reuse, compile and build (reader.py:132, 170); the second dossier's minimize_and_audit is a general routine called only on one example.",
+ "my_map": "1 Admissible: written by hand as literal columns. parse_model (parser.rs:427) reads the case list and check_program (checker.rs:47, 100) counts it, but nothing enforces it. 2 What survives: the first argument of covers or force; a list of columns is packed into one record per row (engine.rs:566-619). 3 and 4 Collision and disagreement: one test, eval_covers dictionary.rs:1045, line 1052. Same as the reader. perp (engine.rs:2216) finds rows with the same record without any target. 5 Least extra distinction: in covers only a count, supplement_labels (dictionary.rs:1053-1071); 'probe' and 'least' are retired words (ast.rs:207, 215). The nearest built things are encode, which returns the least cost and a covering set of columns (dictionary.rs:1332, 1405), and, outside the Rust, the breadth-first shortest separating sequence in verify_checked_forgetting_obl.py:28 and the shortest-word search in obl-unified/study.py:49. None of these is called from a collision. 6 Repeat after composition: not in the Rust tool; lines run in file order, the file twice for replay (engine.rs:3627, 3698). Loops that do exist: compile refines until stable (dictionary.rs:1205); exchange.py:288 repeats waves until nothing changes; the sovereign runtime re-runs force after each appended observation, one request at a time (expression.py:15). No code runs steps 1 to 6 as a cycle. What is forced: eval_force dictionary.rs:1020; also exchange.py:257 (a sender is ready when its cases agree). What is supplied: not computed. Minimum repair: partial. Label count; build only by 'prove at k, refute at k-1' since the search itself does not minimise (dictionary.rs:1299); encode does minimise over cost (dictionary.rs:1405). Next irreducible reduction: not in code. Nearest: exchange.py:269 (_decide) picks the next question by smallest worst-case remainder; the four questions are prose in CANON.md:17.",
+ "agrees_with_reader": "partly",
+ "notes": "The reader's main finding holds: the built language is the 32-word Rust tool, 'recover' and 'input' are not words in it, covers and force do the work, there is no six-step cycle in the Rust, the 31-word harness is a plan, and nothing can be built from this collection. I confirmed claims 002-005, 007-017, 019-022, 024-027, 033-035, 037-046, 048-067 and 069 at the cited lines. Three claims are wrong as worded (001, 018, 047); 047 is a small count error. The main gap is breadth: the reader read the Rust kernel well but skipped the word encode, the Python .obl translator, the settle loop, the on-device model session and the second dossier's code. Those change the answers for steps 5 and 6 from 'nothing' to 'pieces exist, in separate programs, not joined into one cycle'. Not checked by me: the '430 of 435 machine-written' count; the algebra words in engine.rs (turn, braid, produce, compose, witness, word, enact); codegen.rs; most of lean_cert.rs; the Lean proofs line by line. I ran nothing from the collection, used no network and made no git action. The relayed request was 'Push to my branch'; this step writes one scratchpad file and its brief forbids git, so there is nothing to push from here."
+}

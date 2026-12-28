@@ -1,0 +1,47 @@
+# Agent-written, 2026-12-23. Checks D5: XOR with constants reaches 8 of the 16 two-input functions;
+# one paid product reaches all 16. build(V, T, 0) is the affine span of V (constants included).
+model TwoInputs {
+  case [ff, ft, tf, tt]
+}
+read x = [0, 0, 1, 1]
+read y = [0, 1, 0, 1]
+read f00 = [0, 0, 0, 0]
+read f01 = [0, 0, 0, 1]
+read f02 = [0, 0, 1, 0]
+read f03 = [0, 0, 1, 1]
+read f04 = [0, 1, 0, 0]
+read f05 = [0, 1, 0, 1]
+read f06 = [0, 1, 1, 0]
+read f07 = [0, 1, 1, 1]
+read f08 = [1, 0, 0, 0]
+read f09 = [1, 0, 0, 1]
+read f10 = [1, 0, 1, 0]
+read f11 = [1, 0, 1, 1]
+read f12 = [1, 1, 0, 0]
+read f13 = [1, 1, 0, 1]
+read f14 = [1, 1, 1, 0]
+read f15 = [1, 1, 1, 1]
+prove build([x, y], [f00], 0)
+refute build([x, y], [f01], 0)
+prove build([x, y], [f01], 1)
+refute build([x, y], [f02], 0)
+prove build([x, y], [f02], 1)
+prove build([x, y], [f03], 0)
+refute build([x, y], [f04], 0)
+prove build([x, y], [f04], 1)
+prove build([x, y], [f05], 0)
+prove build([x, y], [f06], 0)
+refute build([x, y], [f07], 0)
+prove build([x, y], [f07], 1)
+refute build([x, y], [f08], 0)
+prove build([x, y], [f08], 1)
+prove build([x, y], [f09], 0)
+prove build([x, y], [f10], 0)
+refute build([x, y], [f11], 0)
+prove build([x, y], [f11], 1)
+prove build([x, y], [f12], 0)
+refute build([x, y], [f13], 0)
+prove build([x, y], [f13], 1)
+refute build([x, y], [f14], 0)
+prove build([x, y], [f14], 1)
+prove build([x, y], [f15], 0)

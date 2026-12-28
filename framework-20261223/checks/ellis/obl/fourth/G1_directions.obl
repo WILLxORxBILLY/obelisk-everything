@@ -1,0 +1,33 @@
+# G1. Two planes with a full silent set. Cases: the four meanings of one plane, applied to it.
+# A matched member changes sign exactly when the meaning applied is other to it. Neither changes nothing.
+model Plane {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+q0 = other(a, a)
+c = other(a, b)
+case directions = [q0, a, b, c]
+read fa = compare(a, directions)
+read fb = compare(b, directions)
+read fc = compare(c, directions)
+read is_neither = [1, 0, 0, 0]
+read all = [1, 1, 1, 1]
+# the third matched member is the other two fused; neither is where all three stay, and any two say it
+read s = other(fa, fb)
+prove covers([fa, fb], fc)
+prove covers([fa, fb], is_neither)
+prove covers([fb, fc], is_neither)
+prove covers([fa, fc], is_neither)
+refute covers([fa], is_neither)
+refute covers([fb], is_neither)
+refute covers([fc], is_neither)
+# "neither or not" is a level under every turn. No single charge is, and no other split is as coarse.
+prove reuse(directions, is_neither, [turn(a), turn(b), turn(c)])
+prove compile(directions, is_neither, [turn(a), turn(b), turn(c)], 2)
+refute reuse(directions, fa, [turn(a), turn(b), turn(c)])
+refute reuse(directions, fb, [turn(a), turn(b), turn(c)])
+refute reuse(directions, fc, [turn(a), turn(b), turn(c)])
+prove compile(directions, fa, [turn(a), turn(b), turn(c)], 4)
+# keep one charge (only its own turn is left) and it becomes a level: neither and that charge go together
+prove reuse(directions, fa, [turn(a)])
+prove force(fa, 0, is_neither, "free")

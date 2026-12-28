@@ -1,0 +1,31 @@
+// Beal B14 premise, from the primitives. Three F18 turns by actors on a chain of positive comparisons
+// (compare(a1,a2) = compare(a2,a3) = 1, compare(a1,a3) = 0), repeated (F20). The items of now_c are the
+// successive turned profiles; the reading is the comparison with l (F3 lifted by F8).
+// F16: each value of 'now' leaves 'next' free. F15: 'now' with 'before' covers 'next'.
+model Quarter {
+  port [e1,f1,e2,f2,e3,f3]
+  compare = [[0,1,0,0,0,0],[1,0,0,0,0,0],[0,0,0,1,0,0],[0,0,1,0,0,0],[0,0,0,0,0,1],[0,0,0,0,1,0]]
+}
+a1 = e1
+a2 = other(f1,e2)
+a3 = other(f2,e3)
+x0 = e1
+l = f1
+x1 = turn(a1,turn(a2,turn(a3,x0)))
+x2 = turn(a1,turn(a2,turn(a3,x1)))
+x3 = turn(a1,turn(a2,turn(a3,x2)))
+back = turn(a1,turn(a2,turn(a3,x3)))
+case now_c = [x0,x1,x2,x3]
+case next_c = [x1,x2,x3,back]
+case before_c = [x3,x0,x1,x2]
+case before2_c = [x2,x3,x0,x1]
+read now = compare(l,now_c)
+read next = compare(l,next_c)
+read before = compare(l,before_c)
+read before2 = compare(l,before2_c)
+read back_is_x0 = compare(l,[back,x0])
+read unit = other(back_is_x0,other(back_is_x0,back_is_x0))
+prove force(now,0,next,"free")
+prove force(now,1,next,"free")
+refute covers(now,next)
+prove covers([now,before],next)

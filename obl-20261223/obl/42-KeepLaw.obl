@@ -1,0 +1,20 @@
+# 42. What to keep can be how things compare, and not any one of them. Register: F15, F22. Keep.exact in ../checks/Keep.lean.
+# The question is p. The state holds r, s and u. What can still come is only one answer: how p, r and s compare
+model KeepLaw { case 16 }
+read p = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read r = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read s = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read u = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read comes = other(other(p, r), s)
+# With all it holds, the answer settles p
+prove covers([r, s, u, comes], p)
+# The law: keep what is held that other can make from p and from what can come. That is how r and s compare: one bit of three
+read rs = other(r, s)
+prove covers([rs, comes], p)
+# r alone, or s alone, is not enough, even with u. Nor is u
+refute covers([r, u, comes], p)
+refute covers([s, u, comes], p)
+refute covers([u, comes], p)
+# And without anything coming, p is open in every one of these states: they differ only in what a future can use
+refute covers([r, s, u], p)
+refute covers(rs, p)

@@ -1,0 +1,10 @@
+// Section 8d. The periodic reading 011 (case p_i = position i of one period).
+// F16 fibre by fibre: does each value of 'now' leave 'next' free? F15: do 'now' and 'before' cover 'next'?
+// Only 0011 proves all three.
+model Reading011 { case [p0,p1,p2] }
+read now = [0,1,1]
+read next = [1,1,0]
+read before = [1,0,1]
+refute force(now,0,next,"free")
+prove force(now,1,next,"free")
+prove covers([now,before],next)

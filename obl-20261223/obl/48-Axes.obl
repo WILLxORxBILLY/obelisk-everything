@@ -1,0 +1,128 @@
+# 48. How many axes. Register: F8, F15. Words: word, enact. With ../checks/Axes.lean and ../checks/axes_checks.py.
+# A question is a charge whose change with itself is 0: its square has no sign. Two are other when their two orders differ by a sign.
+# Five on three wires and nine on four, all questions and every two other: the largest there can be (axes_checks.py),
+# and full: the squares of the leans add up to t t for every state.
+model Axes { case 1 }
+word a0 = word("XII")
+word a1 = word("ZII")
+word a2 = word("JJI")
+word a3 = word("JZJ")
+word a4 = word("JXJ")
+read a_0_1 = [enact(enact(enact(a0, a1), enact(enact(a1, a0), "inv")), "sign")]
+read a_0_2 = [enact(enact(enact(a0, a2), enact(enact(a2, a0), "inv")), "sign")]
+read a_0_3 = [enact(enact(enact(a0, a3), enact(enact(a3, a0), "inv")), "sign")]
+read a_0_4 = [enact(enact(enact(a0, a4), enact(enact(a4, a0), "inv")), "sign")]
+read a_1_2 = [enact(enact(enact(a1, a2), enact(enact(a2, a1), "inv")), "sign")]
+read a_1_3 = [enact(enact(enact(a1, a3), enact(enact(a3, a1), "inv")), "sign")]
+read a_1_4 = [enact(enact(enact(a1, a4), enact(enact(a4, a1), "inv")), "sign")]
+read a_2_3 = [enact(enact(enact(a2, a3), enact(enact(a3, a2), "inv")), "sign")]
+read a_2_4 = [enact(enact(enact(a2, a4), enact(enact(a4, a2), "inv")), "sign")]
+read a_3_4 = [enact(enact(enact(a3, a4), enact(enact(a4, a3), "inv")), "sign")]
+word b0 = word("XIII")
+word b1 = word("ZIII")
+word b2 = word("JJII")
+word b3 = word("JZJI")
+word b4 = word("JXJZ")
+word b5 = word("JZZJ")
+word b6 = word("JXIJ")
+word b7 = word("JZXJ")
+word b8 = word("JXJX")
+read b_0_1 = [enact(enact(enact(b0, b1), enact(enact(b1, b0), "inv")), "sign")]
+read b_0_2 = [enact(enact(enact(b0, b2), enact(enact(b2, b0), "inv")), "sign")]
+read b_0_3 = [enact(enact(enact(b0, b3), enact(enact(b3, b0), "inv")), "sign")]
+read b_0_4 = [enact(enact(enact(b0, b4), enact(enact(b4, b0), "inv")), "sign")]
+read b_0_5 = [enact(enact(enact(b0, b5), enact(enact(b5, b0), "inv")), "sign")]
+read b_0_6 = [enact(enact(enact(b0, b6), enact(enact(b6, b0), "inv")), "sign")]
+read b_0_7 = [enact(enact(enact(b0, b7), enact(enact(b7, b0), "inv")), "sign")]
+read b_0_8 = [enact(enact(enact(b0, b8), enact(enact(b8, b0), "inv")), "sign")]
+read b_1_2 = [enact(enact(enact(b1, b2), enact(enact(b2, b1), "inv")), "sign")]
+read b_1_3 = [enact(enact(enact(b1, b3), enact(enact(b3, b1), "inv")), "sign")]
+read b_1_4 = [enact(enact(enact(b1, b4), enact(enact(b4, b1), "inv")), "sign")]
+read b_1_5 = [enact(enact(enact(b1, b5), enact(enact(b5, b1), "inv")), "sign")]
+read b_1_6 = [enact(enact(enact(b1, b6), enact(enact(b6, b1), "inv")), "sign")]
+read b_1_7 = [enact(enact(enact(b1, b7), enact(enact(b7, b1), "inv")), "sign")]
+read b_1_8 = [enact(enact(enact(b1, b8), enact(enact(b8, b1), "inv")), "sign")]
+read b_2_3 = [enact(enact(enact(b2, b3), enact(enact(b3, b2), "inv")), "sign")]
+read b_2_4 = [enact(enact(enact(b2, b4), enact(enact(b4, b2), "inv")), "sign")]
+read b_2_5 = [enact(enact(enact(b2, b5), enact(enact(b5, b2), "inv")), "sign")]
+read b_2_6 = [enact(enact(enact(b2, b6), enact(enact(b6, b2), "inv")), "sign")]
+read b_2_7 = [enact(enact(enact(b2, b7), enact(enact(b7, b2), "inv")), "sign")]
+read b_2_8 = [enact(enact(enact(b2, b8), enact(enact(b8, b2), "inv")), "sign")]
+read b_3_4 = [enact(enact(enact(b3, b4), enact(enact(b4, b3), "inv")), "sign")]
+read b_3_5 = [enact(enact(enact(b3, b5), enact(enact(b5, b3), "inv")), "sign")]
+read b_3_6 = [enact(enact(enact(b3, b6), enact(enact(b6, b3), "inv")), "sign")]
+read b_3_7 = [enact(enact(enact(b3, b7), enact(enact(b7, b3), "inv")), "sign")]
+read b_3_8 = [enact(enact(enact(b3, b8), enact(enact(b8, b3), "inv")), "sign")]
+read b_4_5 = [enact(enact(enact(b4, b5), enact(enact(b5, b4), "inv")), "sign")]
+read b_4_6 = [enact(enact(enact(b4, b6), enact(enact(b6, b4), "inv")), "sign")]
+read b_4_7 = [enact(enact(enact(b4, b7), enact(enact(b7, b4), "inv")), "sign")]
+read b_4_8 = [enact(enact(enact(b4, b8), enact(enact(b8, b4), "inv")), "sign")]
+read b_5_6 = [enact(enact(enact(b5, b6), enact(enact(b6, b5), "inv")), "sign")]
+read b_5_7 = [enact(enact(enact(b5, b7), enact(enact(b7, b5), "inv")), "sign")]
+read b_5_8 = [enact(enact(enact(b5, b8), enact(enact(b8, b5), "inv")), "sign")]
+read b_6_7 = [enact(enact(enact(b6, b7), enact(enact(b7, b6), "inv")), "sign")]
+read b_6_8 = [enact(enact(enact(b6, b8), enact(enact(b8, b6), "inv")), "sign")]
+read b_7_8 = [enact(enact(enact(b7, b8), enact(enact(b8, b7), "inv")), "sign")]
+read zero = [0]
+prove force(zero, 0, [enact(enact(a0, a0), "sign")], 0)
+prove force(zero, 0, [enact(enact(a1, a1), "sign")], 0)
+prove force(zero, 0, [enact(enact(a2, a2), "sign")], 0)
+prove force(zero, 0, [enact(enact(a3, a3), "sign")], 0)
+prove force(zero, 0, [enact(enact(a4, a4), "sign")], 0)
+# every two are other: their two orders differ by a sign
+prove force(zero, 0, a_0_1, 1)
+prove force(zero, 0, a_0_2, 1)
+prove force(zero, 0, a_0_3, 1)
+prove force(zero, 0, a_0_4, 1)
+prove force(zero, 0, a_1_2, 1)
+prove force(zero, 0, a_1_3, 1)
+prove force(zero, 0, a_1_4, 1)
+prove force(zero, 0, a_2_3, 1)
+prove force(zero, 0, a_2_4, 1)
+prove force(zero, 0, a_3_4, 1)
+prove force(zero, 0, [enact(enact(b0, b0), "sign")], 0)
+prove force(zero, 0, [enact(enact(b1, b1), "sign")], 0)
+prove force(zero, 0, [enact(enact(b2, b2), "sign")], 0)
+prove force(zero, 0, [enact(enact(b3, b3), "sign")], 0)
+prove force(zero, 0, [enact(enact(b4, b4), "sign")], 0)
+prove force(zero, 0, [enact(enact(b5, b5), "sign")], 0)
+prove force(zero, 0, [enact(enact(b6, b6), "sign")], 0)
+prove force(zero, 0, [enact(enact(b7, b7), "sign")], 0)
+prove force(zero, 0, [enact(enact(b8, b8), "sign")], 0)
+# every two are other: their two orders differ by a sign
+prove force(zero, 0, b_0_1, 1)
+prove force(zero, 0, b_0_2, 1)
+prove force(zero, 0, b_0_3, 1)
+prove force(zero, 0, b_0_4, 1)
+prove force(zero, 0, b_0_5, 1)
+prove force(zero, 0, b_0_6, 1)
+prove force(zero, 0, b_0_7, 1)
+prove force(zero, 0, b_0_8, 1)
+prove force(zero, 0, b_1_2, 1)
+prove force(zero, 0, b_1_3, 1)
+prove force(zero, 0, b_1_4, 1)
+prove force(zero, 0, b_1_5, 1)
+prove force(zero, 0, b_1_6, 1)
+prove force(zero, 0, b_1_7, 1)
+prove force(zero, 0, b_1_8, 1)
+prove force(zero, 0, b_2_3, 1)
+prove force(zero, 0, b_2_4, 1)
+prove force(zero, 0, b_2_5, 1)
+prove force(zero, 0, b_2_6, 1)
+prove force(zero, 0, b_2_7, 1)
+prove force(zero, 0, b_2_8, 1)
+prove force(zero, 0, b_3_4, 1)
+prove force(zero, 0, b_3_5, 1)
+prove force(zero, 0, b_3_6, 1)
+prove force(zero, 0, b_3_7, 1)
+prove force(zero, 0, b_3_8, 1)
+prove force(zero, 0, b_4_5, 1)
+prove force(zero, 0, b_4_6, 1)
+prove force(zero, 0, b_4_7, 1)
+prove force(zero, 0, b_4_8, 1)
+prove force(zero, 0, b_5_6, 1)
+prove force(zero, 0, b_5_7, 1)
+prove force(zero, 0, b_5_8, 1)
+prove force(zero, 0, b_6_7, 1)
+prove force(zero, 0, b_6_8, 1)
+prove force(zero, 0, b_7_8, 1)

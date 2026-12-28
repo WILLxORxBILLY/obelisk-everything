@@ -1,0 +1,20 @@
+# The record's carry rule: is the bound forced?  Agent-written, 2026-12-26.  Eight words only.
+# A case is a kind of word (bits, or whole numbers) and a bound on the carry (mod 2, mod 4, mod 8, none).
+# INPUT, from CarryBound.lean: consistent = the rule p' = p + q + 2<z,u> is associative.  For bits: mod 2 and mod 4 yes, mod 8 and no bound no.
+# For whole-number words it is associative with no bound, so also with every bound.  sign = the carry keeps the minus of XZ = -ZX (not mod 2).
+model Bound { case [bits_m2, bits_m4, bits_m8, bits_none, whole_m2, whole_m4, whole_m8, whole_none] }
+read one = [1,1,1,1,1,1,1,1]
+read whole = [0,0,0,0,1,1,1,1]
+read m4 = [0,1,0,0,0,1,0,0]
+read nobound = [0,0,0,1,0,0,0,1]
+read consistent = [1,1,0,0,1,1,1,1]
+read sign = [0,1,1,1,0,1,1,1]
+# with bit words, consistency and the sign law force the carry to be counted mod 4
+prove force(change(other(one,whole),change(consistent,sign)),1,m4,1)
+# a carry with no bound, if consistent, forces whole-number words
+prove force(change(nobound,consistent),1,whole,1)
+prove force(change(other(one,whole),nobound),1,consistent,0)
+prove force(whole,1,consistent,1)
+# the sign law alone does not give consistency; the kind of word is needed
+refute covers([sign], consistent)
+prove covers([whole,m4,nobound,sign], consistent)

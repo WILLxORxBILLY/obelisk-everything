@@ -1,0 +1,179 @@
+{
+ "part": "S3-before",
+ "checked": 34,
+ "problems": [
+  {
+   "sentence": "| September | Guess the axiom. Test it on one conclusion per essay.",
+   "verdict": "overstated",
+   "why": "The 2026-09-18 message does not say 'axiom'. It speaks of \"the planted stone\" (the obelisk a writer names at the outset). The word axiom comes in on 09-21 and 09-22. The index claim for this id also says 'naming the stone'. I read the message in the Hermes file (row 372) and in Voices.md line 69.",
+   "fix": "Start with a best guess of \"the planted stone\" [03-observatory-00020]. Test it on one conclusion per essay (2026-09-18) [B-recovery-exports-012-008]."
+  },
+  {
+   "sentence": "| September | ... Compare arguments side by side. Loop until positions settle.",
+   "verdict": "overstated",
+   "why": "The source is one message of 2026-09-22, four days after the guess-and-test message. It is offered as a feeling, not as a fixed step: \"i have a feeling the easiest way to do this is just to put the different arguments in question next to each other\". It answers an AI question about what must survive for an argument to stay the same argument. The row joins the two messages into one procedure and drops the hedge.",
+   "fix": "On 2026-09-22 a typed message offers a way: \"i have a feeling the easiest way\" [09-theory-rest-00267]. Put arguments side by side. Loop \"until the incremental change in geometric position is negligible\" [09-theory-rest-00267]."
+  },
+  {
+   "sentence": "| October | A program computes one window from typed-in observations.",
+   "verdict": "style",
+   "why": "\"Window\" is not explained. The quoted source says \"explicitly supplied\", and its index claim adds that the program measures and selects nothing. The row gives no date for the snapshot (2026-10-29). The fact itself holds.",
+   "fix": "A program (snapshot 2026-10-29) works out one result for one stretch of time, a \"window\", from observations the caller supplies. It measures nothing itself [X-code-older-001]."
+  },
+  {
+   "sentence": "| November | A fixed axiom and a cone [S-sessions-014-053]. Outside cells read and write the inside in a feedback loop [c02-068].",
+   "verdict": "no-evidence",
+   "why": "The cited ids do not carry two of the words. S-sessions-014-053 says \"fixed \\(A\\)\", not axiom. c02-068 says the cells \"continuously update the interior space\"; it does not say the cells are outside, and it does not say read. The index does hold the support: H-older-docs-008-002 (2026-11-14, AI text) says \"The operative axiom A remains fixed, at the apex\" and \"A cell is a fixed exterior place\". So the statement is true to the record, and the citation is wrong.",
+   "fix": "A fixed axiom sits at the tip of a cone. Cells sit at fixed places outside it (2026-11-14, AI text) [H-older-docs-008-002, S-sessions-014-053]. The cells keep updating the inside in a feedback loop (2026-11-21, typed) [c02-068]."
+  },
+  {
+   "sentence": "**The procedure, by period.** (the table as a whole)",
+   "verdict": "rule",
+   "why": "Each row joins separate texts into one procedure, and no item carries its own date. September is two messages (09-18, 09-22). November is five texts from 11-14 to 11-21 (two AI texts, three typed). The record does not show that anyone stated these together as one procedure. All September to November rows also fall before the 2026-11-26 line, and the rows do not say so.",
+   "fix": "Rename the table \"What the record shows of the procedure, by period\". Put the date after each quote: 09-18, 09-22; 10-29; 11-14, 11-16, 11-17, 11-21; 11-25, 12-03, 12-08. Add under the table: \"The first three rows are from before 2026-11-26.\""
+  },
+  {
+   "sentence": "| 11-27 to 12-08 | Expressions, the system's units [H-older-docs-021-015], face probes and contend.",
+   "verdict": "overstated",
+   "why": "H-older-docs-021-015 is dated 2026-11-25 20:26 (I read it in unit.md line 164). That is before the row's period and before the 2026-11-26 line. No evidence in the row is dated 11-27 to 12-02: the probes message is 12-03 and the invariants message is 12-08. \"Invariants come first\" is an order given to an AI in one chat (\"you must start with our invariants as always\"); the message does not name the invariants.",
+   "fix": "Expressions became the unit on 2026-11-25, before the grain-of-salt line: \"expression is the unit of activation in the system\" [H-older-docs-021-015]. On 12-03 they face probes and contend [c04-016]. On 12-08: \"you must start with our invariants as always\" [10-older-versions-10579]."
+  },
+  {
+   "sentence": "| Four-way circle | 12-10, typed: \"is both<>is neither\" [J-extra-001-001].",
+   "verdict": "overstated",
+   "why": "The row sets the 12-10 text beside the circle as if the circle came back. Only half does: Is and Isn't. Ought and Ought Not do not appear in the 12-10 text. The link between the two fours is made by the 12-20 AI answer, which also says the pair was already proposed by November 12 and that the two axes differ. The row should say who makes the link and which half returns.",
+   "fix": "Half returns. 12-10, typed: \"is<>is not\" and \"is both<>is neither\" [J-extra-001-001]. The 12-20 AI answer makes the link. It says the ought axis and the both/neither axis \"are semantically different\" [W5-L06-e3]."
+  },
+  {
+   "sentence": "| Equal readings, equal targets (Lean files, 11-14 and v5) [X-code-older-033, X-code-older-036] | v6 took the v5 file: \"Proofs unchanged\" [X-code-older-051]. |",
+   "verdict": "overstated",
+   "why": "Three gaps. (1) The idea is not in the early part of the section, and \"Lean\", \"v5\" and \"v6\" are not explained. (2) The v6 file has no date in the index (\"date unknown\"); that v6 is a December text rests on a collection note [X-code-older-052], which the row does not cite. (3) \"Proofs unchanged\" is what the v6 file says of itself. Nobody ran the proofs again, and the row does not say so. The 11-14 file is one case (folds); the v5 file (2026-12-05) is the general form.",
+   "fix": "The test \"equal readings, equal targets\" asks if a target can be got back from a reading. Proof-checker (Lean) files hold it: one case on 11-14, the general form in v5 on 12-05 [X-code-older-033, X-code-older-036]. | The v6 copy says it took the v5 file, \"Proofs unchanged\" [X-code-older-051]. The v6 file has no date; a collection note says v6 came after v5 [X-code-older-052]. Nobody ran the proofs again."
+  },
+  {
+   "sentence": "| Essay loop, cell footprints, cone walk, quantum encoding as the point, \"compete and compose\" | Not found: phrase search of the evidence index, records from 12-10 on. |",
+   "verdict": "overstated",
+   "why": "I ran the search again on index records dated 12-10 or later. No hit for the cone walk, cell footprints, a feedback loop, or \"compete and compose\". But quantum encoding is found, though not as \"the whole point\": a 12-11 pasted task on \"a collective quantum encoder\" and a 12-20 note that uses \"serial quantum encoding\". \"Essay\" is found on 12-20 as \"an essay-domain reading\". A 12-20 AI note on the November session 135 retells the walk. The row covers the index only, not the collection; it says so, but in few words.",
+   "fix": "Not found as phrases in index records from 12-10 on: the essay loop, cell footprints, the cone walk, \"compete and compose\". The search covers the index, not every file. Quantum encoding is found, but not as the point: a 12-11 pasted task on \"a collective quantum encoder\" [01-codex-02411] and a 12-20 note on \"serial quantum encoding\" [F-outside-007-010]. Essays are found once, on 12-20: \"Means/ends is an essay-domain reading\" [J-extra-036-004]."
+  },
+  {
+   "sentence": "All of this is early material.",
+   "verdict": "style",
+   "why": "The last table is December material, so \"all of this\" is too wide. Terms are used with no plain meaning given: \"residual\", \"Hermes\", \"probes\", \"invariants\", \"footprint\", \"window\", \"Lean\", \"v5\", \"v6\". The style rule asks for a plain meaning the first time.",
+   "fix": "The page and the procedures below are early material. Text from before about 2026-11-26 is to be taken with a huge grain of salt. The last table shows what December texts took up again. (Then add a few words for each term at first use, for example: \"Hermes, the name of the September chat files\".)"
+  },
+  {
+   "sentence": "- State and residual: \"perfectly circular orbit preserves T\" [17-images-00001], \"Change in the residual\" [17-images-00001], \"residual is entropy\" [17-images-00001].",
+   "verdict": "style",
+   "why": "The bullet is named \"State\" and quotes no line with the word. It quotes \"preserves T\" and never says what T is. The page gives both in its first two lines, and the same transcription holds them. All three quotes are on the photo; I read it.",
+   "fix": "- State and residual: \"T = The Obelisk\" [17-images-00001]; \"0 → 1 = The State ... perfectly circular orbit preserves T\" [17-images-00001]; \"Change in the residual\" [17-images-00001]; \"residual is entropy\" [17-images-00001]."
+  },
+  {
+   "sentence": "| Cone | 12-16 review: ... 12-22: one source starts \"with no cone\" [C-observatory-015-034]. | (and the Four-way circle row)",
+   "verdict": "rule",
+   "why": "Latest first is the rule for this effort. In the December table two cells run oldest first (Cone: 12-16 then 12-22; Four-way circle: 12-10 then the 12-20 answer), while one runs latest first (Expressions, probes: 12-20 then 12-10). The procedure table runs oldest first, which the task asked for.",
+   "fix": "In each December cell, put the latest item first: Cone: 12-22, then 12-16. Four-way circle: the 12-20 AI answer, then the 12-10 typed line."
+  }
+ ],
+ "left_out": [
+  {
+   "what": "Lines on the page that the section does not give, and that tie the page to the September procedure: \"L1: 0 if an essay's conclusion doesn't jive\", \"0 or 1: imaginary vs. real\", \"The cone isn't ... real and that's why it is true\", \"The singularity is Godel\", \"Ought\" written down the middle of the cone, the base of the cone cut in four, the column \"In group / Out group / Signal / Noise\", and the three heat lines. I saw all of them on the photo.",
+   "ids": [
+    "17-images-00001",
+    "03-observatory-01446",
+    "14-recovery-master-00037"
+   ]
+  },
+  {
+   "what": "Two more typed September messages match the page, beside the one the section gives. 2026-09-18 19:27 UTC: \"one conclusion per essay\" (the page: \"L1: 0 if an essay's conclusion doesn't jive\"). 2026-09-21 22:26 UTC: \"the internal space within the axiomatic cone is also imaginary\" (the page: \"The cone isn't real\", \"imaginary vs. real\", \"edge of interpretation\"). These support a September date more than the one orbit quote does. The date is still not settled.",
+   "ids": [
+    "03-observatory-00020",
+    "09-theory-rest-00033",
+    "B-recovery-exports-012-010"
+   ]
+  },
+  {
+   "what": "The second AI answer (2026-12-20 02:48 UTC) says the page was shown to another tool, Antigravity, on December 9. That conversation is not in the collection. The writer put this in the notes, not in the section. It bears on the date.",
+   "ids": [
+    "W5-s08-e1",
+    "S-sessions-048-010"
+   ]
+  },
+  {
+   "what": "The three transcriptions of the page differ on three words (\"Edges refined\" or \"reified\"; \"Adoption\" or \"Adoration\"; \"sentience\" or \"sentiment\"). The section does not say that there are three readings, or that a second copy of the photo is in the collection (Original-Notebook.jpg).",
+   "ids": [
+    "17-images-00001",
+    "03-observatory-01446",
+    "14-recovery-master-00037"
+   ]
+  },
+  {
+   "what": "The 12-20 AI answer about the page is used for one line only. It goes through nine parts of the page and ends with a table of 18 early ideas and where each stands (for example: a single axiom, the cone as an ideal limit, the residual as entropy, top-down organisation, the Godel singularity). It rates \"Identity through exclusion\" as the strongest link and says some drawings are \"still ahead of the formal work\". Fifteen minutes later a second answer says: \"I was wrong about how far ahead of the mathematics your doodles were.\" I read the full table in GrandRead/history/6; most of its rows have no id in the index.",
+   "ids": [
+    "W5-L06-e1",
+    "W5-L06-e2",
+    "W5-s03-e2",
+    "W5-s06-e1",
+    "W5-s06-e2",
+    "L-withheld-000-043"
+   ]
+  },
+  {
+   "what": "The December table has no row for the axiom, the state, the residual or \"top down\", which the task names. The axiom does appear again, with a new sense: \"the axiom is the algebra. y = binary x sign\" (quoted on 12-18 and 12-20). A 12-20 register says \"An experiment's fixed axiom is not a universal model axiom.\" The second AI answer says the residual and entropy already had formal treatments.",
+   "ids": [
+    "S-sessions-021-043",
+    "C-observatory-014-055",
+    "C-observatory-015-003",
+    "J-extra-036-009",
+    "W5-s06-e2"
+   ]
+  },
+  {
+   "what": "The cone in December is wider than the row shows. A 12-22 survey reports an owner's note of 12-21: \"the cone is not a primitive of any kind. It is derived.\" The same survey file lists about ten places that state the cone as derived and more that still write it as given (v6 core files, several dossiers). The 12-20 AI answer says the direction turned round: \"In September, you supplied the geometry and asked what it meant.\" The row says only \"one source\".",
+   "ids": [
+    "C-observatory-013-058",
+    "C-observatory-015-034",
+    "C-observatory-015-035",
+    "C-observatory-015-026",
+    "B-recovery-exports-010-051",
+    "W5-L07-e1",
+    "S-sessions-064-004"
+   ]
+  },
+  {
+   "what": "Inside the 11-27 to 12-08 period the cone was still held. On 2026-12-03 a typed message says he is not sure what Obelisk would be without the conical boundary, the interior and exterior fields, the setpoint boundary and the fixed A reference point. The row shows only expressions and probes, so a reader may think the cone was gone by then. The writer names this gap in the notes.",
+   "ids": [
+    "c03-007"
+   ]
+  },
+  {
+   "what": "October: the code report says the package takes an axiom name, a time window, L1 and L2 as typed input, measures nothing, and that these older versions run no collide-and-repair loop. An AI text of 10-29 says the model computes, selects and sets no axiom. An AI text of 10-13 has an early form of the equal-readings idea (two states with equal readings and different futures), a month before the 11-14 file the section names.",
+   "ids": [
+    "X-code-older-001",
+    "J-extra-013-014",
+    "G-older-talk-014-017"
+   ]
+  },
+  {
+   "what": "November: an AI text of 11-10 gives a full law of that week (24 fixed cells on a ring, firing by chance, gated exchange, a moment clock). The 12-20 AI answer says the is / isn't / both / neither four was proposed by November 12.",
+   "ids": [
+    "H-older-docs-004-012",
+    "W5-L07-e2"
+   ]
+  },
+  {
+   "what": "September: two more typed statements of the procedure. 09-23: extraction \"for each essay in isolation\", starting with the conclusion as a local axiom. 09-22: \"this process must be computational though. it must not be vulnerable to hallucination.\"",
+   "ids": [
+    "J-extra-061-034",
+    "G-older-talk-014-030"
+   ]
+  },
+  {
+   "what": "The section never says that nobody ran any program or proof again. The brief asks for this once in the account; if no other section says it, the equal-readings row needs it.",
+   "ids": [
+    "X-code-older-051"
+   ]
+  }
+ ],
+ "notes": "Checked 34 sentences (13 in the prose and bullets, 11 in the procedure table, 10 in the December table). All 26 ids are in the index and all 27 quotes are in their cited sources (checker rerun: 0 missing, 0 sentences over 25 words). I opened the photo: the cone with \"Axiom\" at its tip, \"edge of interpretation\", the four-way circle (Ought top, Is right, Ought Not bottom, Isn't left), \"Model Calls:\" with both lines, \"LLM bottom up approach\" and \"This is top down\" are all there, and no date is on the page. I read these sources at the cited lines: the 12-20 message that sent the page (02:30:07Z, with an attached image); the 09-18 Hermes file rows 338 and 372; Voices.md line 69; the 09-22 dialogue row 3319 and the AI question before it; Grand150/src/143 line 39; GrandRead/history/116, 129, 135 and 85; unit.md line 164 (dated 2026-11-25 20:26); the Gemini print (its PDF was made 2026-12-09 04:30 UTC, which is the evening of 12-08 US Central, so 12-08 holds as a local date); the survey file 07_cone_as_given_files.md; and the full first AI answer about the page. No statement is plainly wrong. Six say more than their evidence, one cites ids that do not carry its words, and five are rule or style points. Rules: no ranking by speaker found; speakers are given as plain labels. Early material is marked at the top, but the table rows carry no per-item dates and one 11-25 text sits in the 11-27 row. Not checked: the September and Dec 9 conversations that the AI answers cite from outside the collection; whether the dates the index gives for the v3 README (11-21) and FoldBridge.lean (11-14) are right; any proof or program (nothing was run). The older-code claims (X-code-older-*) have no refutation file in x/verify, unlike the other code reports. My \"not found\" tests are phrase searches of the evidence index for records dated 2026-12-10 or later, the same limit the writer states."
+}

@@ -1,0 +1,14 @@
+## 3-studies/whole-picture-and-reviews/higher-frontier-dec18
+- **What the programs are:** No `.obl`. Four Lean files: `otherness/Probe` (22 theorems), `reference/Probe` (8), `Seam` (4), `Width` (6), independent of each other. All import `Obelisk`; Seam also `...C76GaugingSeparation`. No `sorry`, `axiom` or `native_decide`. `decide +kernel` lines: 10, 0, 1, 6.
+- **What is declared:** words in two moves; four charges; four devices (k, r) on 4 bits; exchange on three distinct ports; 3-bit states; two-site decorations; words in two Clifford generators.
+- **What is built:** plain Lean, no `.obl` words, no counted paid step.
+- **What is judged:**
+  - Otherness [001-003]: D (AA, BB, ABAB share all futures), R (some word then AA restores the start), L (AA differs from idle). On four charges, one rule gives D, R, not L; the other not D, not R, L. The devices give D iff k, R iff r, L always, for any two distinct answers. Deciding (D, R) needs a reading that separates all four.
+  - Ports [004-005]: exchange gives negation, parity, AND and two quaternion generators. A lift bit is recoverable from (state, probe) iff the probe differs on both lifts of every state.
+  - Seam [006-007]: for matching bulk, central odd representative, any decoration and eligible pair, the four-entry test is 2t mod 4; both cuts agree.
+  - Width [008-010]: all words of length at most 3, and the windows of the 8-letter loop, cannot tell commuting from anticommuting. Positions 1,3,5,7 give -2 versus 0 (unsquared). No decoder of window squares gives the sign.
+- **In Lean:** as above.
+- **Result carried:** `otherness/README.md`: "**Neither follows.**" Same. `reference/README.md`: "Width four is sufficient and sharp" is more than Lean: Lean has the lower witness and two local identities; sufficiency is written in `Four.md`. Port comparator: carried. `TwoSites.md`: exact sign and both cuts carried; cost bounds not in Lean.
+- **Also not in Lean:** the 16-rules/3-rules count; 9/8/9/8 distinct futures; "exactly two elements" for a unique other; the all-length port update; three-strand claims.
+- **Programs versus report:** no contradiction found. Linked logs (`Probe.log` etc.) are not in these folders.
+- **Not read:** `Common.lean`, top-level `Probe.lean`, `foundation/`, fixtures, `reference/prior/` (not listed); `Geometry.md` past line 31.

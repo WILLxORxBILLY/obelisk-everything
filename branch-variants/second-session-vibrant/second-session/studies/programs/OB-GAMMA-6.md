@@ -1,0 +1,15 @@
+## 3-studies/otherness/gamma-necessity-01a2913b
+- **Programs:** 16 `.obl`, none importing another. Ten "Field" files (All, Autonomous, Bridge, Internal, Five, Seven, OtherSeven, Compact, Continue, Enact) share eight ports, one 8x8 `compare` matrix (wiring 0) and 248 `other` definitions. Six use bare cases and tables (Choice, Separation, Phase0/1, Degree0/1).
+- **Declared:** domains of 255 (All, Bridge, Internal, Compact, Continue), 136 (Five, Seven, OtherSeven), 97 (Autonomous, Enact, Separation), 256 (Phase), 16 (Degree), 4 (Choice).
+- **Built:** `compare` reads contacts; `change` (paid) builds monomials, `other` adds them into a sender. `change` count: All 255, Autonomous 319, Compact 252, Continue 254, Enact 208, Seven/OtherSeven 128, Five 34, Bridge/Internal 16, Phase 11, others 0. Compact/Continue form pair actors with `other` and `turn` them.
+- **Judged (84):** 48 `prove covers`, 4 `refute covers`; 10 `prove force`, 2 `refute force`; 8 `compile`, 8 `reuse`; 2+2 `cancel`; Phase none. Compile sizes: All 255, Five 31, Seven/OtherSeven 100, Compact/Continue 255, Bridge 255 (silent pair), Internal 2 (comparing pair). [001-034]
+- **Lean:** 0 `sorry`, `axiom`, `native_decide`. Certificates (Std): two 255-step tours with 19 pair steps; two 97-row distinctness tables (4 `decide`). Obligation (Std): if every record can change, equal records give equal contacts and matrix. Phase (Std): four `omega` facts; 19 follows from assumed counts. Probe (imports Obelisk): six theorems on live reusable records.
+- **Against Report.md and Free.md:** less.
+  - No program judges 29 or 33 classes, necessity or coarsest; Enact proves record equivalences only.
+  - `next0..7` enter no judgment, so no tour closes in `.obl`.
+  - Phase0/1 only define, although Report says they check the formulas. They output n+u0, not n.
+  - Autonomous's `covers` hold by construction; its `valid` is parity, not uniqueness.
+  - Separation pairs R with P and Z; Enact pairs C with Z.
+  - Only Phase1, Degree1 and one Lean table treat wiring 1.
+  - Scripts and `verify.log` the reports cite are absent from the folder.
+- **Not read:** `Small.obl` (unlisted; judgment lines only). OtherSeven's first 253 lines matched All.obl by script.

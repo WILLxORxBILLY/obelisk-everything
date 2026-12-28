@@ -1,0 +1,34 @@
+# 5. Port, line, and what crosses. Register: F3, F7. Words: port, line, witness, compose.
+# No distance and no angle. A port is a direction. A line is two different ports.
+model Ports {
+  port [Is = [1, 0], Isnt = [0, 1], Both = [1, 1], Neither = [1, -1], P3 = [3, 1], P5 = [5, 1], P7 = [7, 1]]
+}
+
+# Two lines through one port, and the line that is left when that port is taken out
+line is_both   = line(Is, Both)
+line both_isnt = line(Both, Isnt)
+line is_isnt   = compose(is_both, both_isnt)
+prove compose(is_both, both_isnt)
+
+# The way back shares both ports. It leaves one end only, and that is refused: there is no idle state
+line both_is = line(Both, Is)
+refute compose(is_both, both_is)
+# No port in common: refused
+line three_five = line(P3, P5)
+refute compose(is_both, three_five)
+
+# A third line through the same port is a witness of the meeting. A line past it is not
+line both_neither = line(Both, Neither)
+line isnt_is      = line(Isnt, Is)
+prove witness(both_neither, is_both, both_isnt)
+refute witness(isnt_is, is_both, both_isnt)
+
+# What crosses. All four lines go through the port Is. Their other ports are at 1, 3, 5, 7
+line at1 = line(Both, Is)
+line at5 = line(P5, Is)
+line to3 = line(Is, P3)
+line to7 = line(Is, P7)
+line to5 = line(Is, P5)
+line left_1_3 = compose(at1, to3)
+line left_5_7 = compose(at5, to7)
+line left_1_5 = compose(at1, to5)

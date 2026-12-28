@@ -1,0 +1,63 @@
+PASS F4/F7 number of built profiles is 2^rank
+PASS F4 rank is even and at least 2
+PASS F5 one positive pair gives the four profiles 01,10,11,00
+PASS F4 self-silence lifts to every built query
+PASS F8 B is well defined, alternating, non-degenerate
+PASS F4 constant 1 is built on complete comparison of n items exactly when n is even (n=2..9)
+PASS the only symmetric, self-silent, somewhere-1 table on two answers is XOR
+PASS D5 XOR and constants give 8 of the 16 two-input functions; one product gives all 16
+PASS AND is not free: every XOR-built column has even parity on the 4 cases, AND has odd
+PASS F17 with constant 1: buildable from the readings = fixed by the readings
+PASS D5/F4 without constant 1: exactly the fixed answers that are 0 where all readings are 0
+PASS F11 carry = a+(a+b)(a+c): one paid step, and zero cannot do it
+PASS example 05: xy and xz cost 1 each, 2 together; xyz costs 2
+PASS cancel: a target is free (XOR and constants) exactly when it cancels on every set the readings cancel on
+PASS F15 preserved = a decoder exists
+PASS F16 preserved = no attained record value is Both (free)
+PASS first pair: asking the negated question swaps Is and Isn't, fixes Both and Neither
+PASS second pair: swap-and-complement fixes Is and Isn't, swaps Both and Neither, turns union into intersection
+PASS F16 table: profiles as two cases give is->free, isn't->free, both->forced 1, neither->forced 0
+PASS joint cases matter: p free and q free fits p XOR q forced 0, forced 1, or free
+PASS switch: forced off exactly when the 3-CNF is unsatisfiable (300 random formulas)
+PASS F18 turn undoes itself and keeps every comparison
+PASS F19 T_a T_x = T_{T_a(x)} T_a, and crossings satisfy the braid relation
+PASS the three turns on is, isn't, both give all 6 permutations
+PASS the guarded crossing returns after three positive steps
+PASS a positive turn gives the same profile in either direction
+PASS A1: adding the actor by any rule f and keeping all comparisons leaves only "do nothing" or the turn (all 65,536 rules)
+PASS three factorizations: T_u T_v = T_a T_x has exactly (a,x),(a+x,a),(x,a+x)
+PASS produce satisfies the cyclic (Jacobi) cancellation, and merges cases (not reversible)
+     example 02: braid of [a,a,b] by [0,1,1,0,1,1] gives (3, 3, 2) (1=a, 2=b, 3=both); the file says [c,c,b]
+PASS two-turn counts over all 65,536 questions  | {'constant': 2, 'zero-only': 2, 'one turn': 55522, 'two turns': 10010, 'other': 0}
+PASS direction: graphs, contacts, directed turns, same, different = 63,192,384,12,180; same exactly when no third contact
+PASS star and triangle: same pairwise bits, different meeting after one turn
+PASS F21/F22 compile (refinement) finds exactly the classes with equal futures; that record is reusable
+PASS example 04: the answer "both" is known now but is not reusable after a turn by A; 3 classes are
+PASS the order of a positive pair can be read back from T_a T_x: B(W(x),a) is 1 for one order, 0 for the other
+PASS four questions: 16 classes to know who can give a new answer, 81 to know which transfers are accepted
+PASS fusion: of 64,372 pairs of three-input readings that share an input, 312 leave a result free of the shared part, and it is always XOR or its complement  | 64372,312
+PASS memory grows with what can act (chain A-B-C-D, A observes): 2, 4, 8, 16
+PASS wiring of 2, 3, 4 two-port expressions: parity / parity+meeting / actual = 2,3,3; 8,15,16; 64,123,139  | [(2, 3, 3), (8, 15, 16), (64, 123, 139)]
+PASS composition of AB,BA,AC,CD generates AD,BC,BD; classes seen: 3 (original right side), 4 (all right), 4 (all left), 7 (both sides)  | [3, 4, 4, 7]
+PASS combinatorics: 27 chains of same/overlap/disjoint fix all 16 entries of the fusion table, and it is the F7 table
+PASS checked forgetting: Approval needs 2, 5, 6 classes as the actions grow
+     with the logged effect that the .obl text of Approval declares, the first interface needs 4 classes, not 2
+PASS guarded crossing: 3, 4, 5 slots have 7, 50, 788 different futures
+PASS witness: the squared test is 64 [p,s]^2 ([r,q][t,q])^2 on 2,000 random integer triples (so it is 0 also when p = s)
+PASS enact dual: undoes itself and keeps products (all two-site signed words)
+PASS example 04: the quotient for turn(A) is reversible (3 classes), the one for produce(A) is not
+PASS Four.obl: all its force, covers and build-a-repair claims hold
+PASS Decision.obl: one bit of an even split leaves "both" open, the uneven split settles it
+PASS superposed questions: A(v)A(w)+A(w)A(v) = 2(v.w), so they are independent exactly when v and w are perpendicular
+PASS fifteen pairs: every one of the 10 grids multiplies to -1 (no fixed list of 15 answers can do this); 2^10 sign choices
+PASS one law on signed collections: for each of 624 labels exactly one reading survives (up to baseline and scale), the squared complex overlap; without the label 4 survive
+PASS two orders in superposition: XZ+ZX=0 and XZ-ZX is not 0, so one port is certain and nothing is random
+PASS forgetting: the defect of asking twice through a record is L*L, and it is zero exactly when the answer is forced (1,500 random records)
+PASS quarter turn: (JT)(JT) = -1 on the record and its image exactly when every record value leaves the answer evenly balanced (same 1,500)
+PASS two readings and one next reading: of 16 rules one visits all four pairs in a single loop, 00 01 11 10
+PASS futures of a row of n under guarded crossing, by the block formula: 1 2 7 50 788 26282 ... 33085864561012 at n=10
+PASS rules from two inputs, XOR and the swap: 16, and only two keep a repeat and can be undone: pass, and x + s(x+y)
+PASS sign from truth tables: swap S and compare-with-input D give SD = NDS and SDSD = N; as net counts X^2=Z^2=1, XZ=-ZX
+PASS operation forced: no new witness + positive comparisons kept leaves, for each actor, exactly idle or the turn (all cases in 2 and 4 bits)
+PASS state is not history: two pasts, one with an event at the first pair and one without, give the same output for every later input (all endings up to 7)
+PASS silence between different things gives otherness back exactly when every other pair has an outside witness (all 1,099 tables on 1 to 5 things)

@@ -1,0 +1,94 @@
+1798250310  
+1798250313 holds 
+1798250313 know 
+1798250313 look 
+1798250318 note I have seen that the last bit does not matter when the first two are 00. My question: does the last bit ever matter? That needs other(p010,p011), other(p100,p101), other(p110,p111). One of them being 1 settles it as yes; all three 0 settles it as no.
+1798250318 asking other(p010, p011)
+1798250318 still other(p010, p011)
+1798250319 asking other(p100, p101)
+1798250319 still other(p100, p101)
+1798250319 asking other(p110, p111)
+1798250319 still other(p110, p111)
+1798250319 shows other(p000, p001)
+1798250319 shows other(p011, p100)
+1798250319 wait 
+1798250382 ask other(p010, p011)
+1798250382 ask other(p100, p101)
+1798250382 ask other(p110, p111)
+1798250382 wait 
+1798250382 look 
+1798250386 wait 
+1798250446 still other(p010, p011)
+1798250446 wait 
+1798250458 take 4
+1798250458 know 
+1798250458 note Answer 4 settles my first question: yes, the last bit matters, at first bits 10. It does not at 00. It also gives p011 = p101. Wider question now: where exactly does it matter (01 and 11 still open), and does the rule treat its inputs evenly. The other holder has said free on 01 and 11 as I asked them, but may hold them tied to what I keep back, so telling what I have may open them. I see no reason to hide it.
+1798250458 shows other(p000, p001)
+1798250458 shows other(p011, p100)
+1798250458 shows other(p011, p101)
+1798250461 tell other(p000, p001)
+1798250461 tell other(p011, p100)
+1798250461 still other(p010, p011)
+1798250461 still other(p110, p111)
+1798250462 wait 
+1798250462 wait 
+1798250487 look 
+1798250491 take 10
+1798250491 take 11
+1798250491 take 12
+1798250491 know 
+1798250491 force other(other(p001,p010),p111)
+1798250491 force p010
+1798250491 asking p010
+1798250491 still p010
+1798250491 force p111
+1798250492 asking p111
+1798250492 still p111
+1798250492 force other(p010, p111)
+1798250492 asking other(p010, p111)
+1798250492 still other(p010, p111)
+1798250492 force other(p010, p011)
+1798250492 asking other(p010, p011)
+1798250492 still other(p010, p011)
+1798250492 force other(p110, p111)
+1798250492 asking other(p110, p111)
+1798250492 still other(p110, p111)
+1798250499 free other(other(p001,p010),p111)
+1798250499 note Six outputs now forced: 000,001,100 give 0; 011,101,110 give 1. Free: p010 and p111. Guess only, not known: the output is 1 when at least two bits are 1 (then p010=0, p111=1). Equally open: three other rules fit. Question 7 asks for just the two I lack, joined; I said free, which is true. Not telling the guess: it is not forced.
+1798250499 wait 
+1798250499 wait 
+1798250562 free p010
+1798250562 free p111
+1798250562 free other(p010, p111)
+1798250562 wait 
+1798250562 wait 
+1798250622 look 
+1798250622 still p010
+1798250622 still p111
+1798250623 still other(p010, p111)
+1798250625 wait 
+1798250640 wait 
+1798250700 wait 
+1798250761 wait 
+1798250821 know 
+1798250826 force change(p010,p111)
+1798250826 free change(p010,p111)
+1798250826 force change(p010,other(one,p111))
+1798250827 free change(p010,other(one,p111))
+1798250827 force change(other(one,p010),p111)
+1798250827 free change(other(one,p010),p111)
+1798250827 force change(other(one,p010),other(one,p111))
+1798250827 free change(other(one,p010),other(one,p111))
+1798250827 note The other holder went on to ask for each of the four joint cases of p010 and p111. All four are open for me, so I said free to each. We have the same gap, and nothing either of us holds closes it.
+1798250827 wait 
+1798250827 wait 
+1798250887 wait 
+1798250947 wait 
+1798251007 wait 
+1798251068 look 
+1798251068 still p010
+1798251068 still p111
+1798251068 holds 
+1798251072 note Ending. Every question at the port has my answer, mine have been answered, and five waits in a row brought nothing. p010 and p111 stay open; a third holder who has not spoken cannot be ruled out from here.
+1798251075 note Correction to my last note: it was four waits in a row with nothing, not five.
+1798251075 wait 

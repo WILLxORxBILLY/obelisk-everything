@@ -1,0 +1,181 @@
+{
+ "part": "S6-open-missing",
+ "checked": 36,
+ "problems": [
+  {
+   "sentence": "| September and Dec 9 conversations about the notebook page | [W5-s07-e1, W5-s08-e1] |",
+   "verdict": "wrong",
+   "why": "Both September conversations that the first notebook answer cites are in the collection. The Sept 18 Hermes session file it links (20260918_122813_40e191bd.md) is at 7-background/20261222-observatory-context-NOT-AUTHORITATIVE/references/hermes/20260918_122813_40e191bd.md, and its line 186 holds the quoted words ('imagine it is an orbit of reification...'). The Sept 21 session (id 20260921_170842_1b595787) is in 6-older/20261222-repo-obelisk-theory/theory/sources/two-lane/axiomatic-cone-source.json as message rows, with both quoted messages (rows 1007 and 1036). The draft copies a note in W5 statement 7 ('Those September files are not in this collection') that only looked at the Mini-Dump path. Only the Dec 9 Antigravity conversation was not found (my search for its quoted words outside 7-background found nothing). Also, the September conversations are not 'about the notebook page': the answer ties what is on the page to them.",
+   "fix": "| The Dec 9 conversation in which the drawing was shown to Antigravity (its quoted words are found only in copies of the Dec 20 session) | [W5-s08-e1] |  Move the September conversations out of this table: the Sept 18 Hermes session is in 7-background/.../references/hermes/, and the Sept 21 session is in 6-older/20261222-repo-obelisk-theory/theory/sources/two-lane/axiomatic-cone-source.json (no ids; found by this check)."
+  },
+  {
+   "sentence": "Its later version found one, with loose ends [C-observatory-015-032, W5-L04-e2].",
+   "verdict": "overstated",
+   "why": "The v3 survey (08_open_items_and_not_read.md line 6) says 'Join A (found in the later read, with two loose ends)', so the words are right. But the join it found does not start from the bare comparison. It starts from 'one law of otherness'. The same survey (03c line 85) says: 'So the join holds from the one law. Whether the one law is the accepted start is not settled in the record', and that 'each thing has exactly one other' was a proposal by an assistant. The survey built nothing ('checked on the copy'). The two cited ids hold a working note and one loose end, not the word 'found'.",
+   "fix": "Its later version (v3) found one that starts from a stronger law (each thing has exactly one other), not from the bare comparison, with two loose ends [C-observatory-015-032, W5-L04-e2]. It says that whether this law is the accepted start is not settled, and that bare otherness does not force the sign [C-observatory-013-053]. The survey built nothing."
+  },
+  {
+   "sentence": "| \"100% deterministic\" | \"The original query calculus is deterministic\" [W5-s12-e1]: proved. Refuted: that every prior pair forces one direction before the next request [W5-s13-e1]. ...",
+   "verdict": "overstated",
+   "why": "The source row is 'Every complete prior pair necessarily forces one autonomous direction | Refuted for the existing implementation before the next request'. The draft drops 'for the existing implementation', 'complete' and 'autonomous'. The same answer says 'I have found no violation of determinism under identical complete inputs' [W5-s13-e2]; W5 statement 13 warns that without this a reader can take the opposite from 'refuted'. 'The axioms alone compel running' drops 'autonomous' (run by itself). The date is also not certainly the newest: a machine-read text in the Dec 21 11:40 recording, most likely later, calls the update that keeps every compatible state 'deterministic' [W5-s11-e2].",
+   "fix": "| \"100% deterministic\" | \"The original query calculus is deterministic\" [W5-s12-e1]: proved. Refuted \"for the existing implementation before the next request\": that every complete prior pair forces one direction by itself [W5-s13-e1]. With the same complete inputs the answer found \"no violation of determinism\" [W5-s13-e2]. \"Not established\" [W5-s14-e1]: that the axioms alone make it run by itself. A machine-read text in the Dec 21 recording, time not given, calls the update that keeps every compatible state deterministic [W5-s11-e2]. | Dec 21, 00:40 UTC; recording of Dec 21 |"
+  },
+  {
+   "sentence": "| How much follows from otherness alone | ... Time, gravity and quantum mechanics stay unestablished [W5-s17-e1]. | Dec 22; Dec 18 |",
+   "verdict": "rule",
+   "why": "The task asks for the newest statement. Dec 18 is not the newest on time and gravity: Dec 21 and Dec 22 texts say the same of their own results (B-recovery-exports-006-020, B-recovery-exports-004-049, B-recovery-exports-006-009, J-extra-002-014, J-extra-002-016). The Dec 18 quote is also shortened: the source says 'physical time' and 'full quantum mechanics', and lists 'the necessity of a particular transformation'. 'Stay' is the draft's word; the source says 'remains unestablished' as of Dec 18.",
+   "fix": "| How much follows from otherness alone | \"bare otherness does not force the sign\" [C-observatory-013-053]. Dec 18: \"physical time, gravity and full quantum mechanics from otherness alone remains unestablished\" [W5-s17-e1]. Dec 21 (machine-read): the results \"do not establish a relativistic causal | cone, gravitational curvature or a physical time unit\" [B-recovery-exports-006-020]. | Dec 22; Dec 21; Dec 18 |"
+  },
+  {
+   "sentence": "| Which `.obl` design stands | No text says. The 31-word design is later and not built [W5-s19-e1]. Checked forgetting dates from Dec 10 [W5-s18-e3]. | Dec 21 |",
+   "verdict": "overstated",
+   "why": "'No text says' covers the whole collection; the evidence is a search of the two dossiers and the texts read (W5 statement 21: 'No text read so far says how the two relate'). 'Later' holds only for when each was first written down: both were packaged on Dec 21, and the checked-forgetting session ran from Dec 10 to Dec 21 [W5-s18-e2]. The row also leaves out that the 31-word design has its own words for finding the smallest state to keep [W5-s21-e1], so the two are not shown as rivals.",
+   "fix": "| Which `.obl` design stands | No text read so far says how the two relate. Both were packaged on Dec 21. The 31-word design was written then and is not built [W5-s19-e1]. Checked forgetting was first written down on Dec 10 [W5-s18-e3]; its session ran until Dec 21 [W5-s18-e2]. The 31-word design has its own words (`compile`, `reuse`) for the smallest state to keep [W5-s21-e1]. | Dec 21 |"
+  },
+  {
+   "sentence": "Settled since, in part: - Where the expressions already hold the difference, the test recovers the direction (Dec 21) [W5-s09-e3].",
+   "verdict": "overstated",
+   "why": "'Since' is not right for this item. It is from the same answer (Dec 21, 00:40 UTC) as the determinism table, and it is earlier than the Dec 22 statement in row 1. It is the settled half of the same answer, not something a later text settled.",
+   "fix": "Settled in part: - In the same answer (Dec 21, 00:40 UTC): where the expressions already hold the difference, the algorithm can recover the direction [W5-s09-e3]."
+  },
+  {
+   "sentence": "\"The **choice of route** remains supplied.\" [W5-L01-e1]",
+   "verdict": "overstated",
+   "why": "In the source (line 77) this sentence is about one result in the Blueprint thread: the least-memory quarter turn, where alternating routes give a four-state recurrence. The row gives it as a general statement about what makes the next thing happen.",
+   "fix": "For one result in the Blueprint thread (the quarter turn): \"The **choice of route** remains supplied.\" [W5-L01-e1]"
+  },
+  {
+   "sentence": "| `.obl` conversation after about 6:40 PM Central, Dec 20 | [W6-s28-e3] |",
+   "verdict": "overstated",
+   "why": "What stops at 6:40 PM Central is the saved conversation file (main.md ends at 00:40 UTC, Dec 21). Later text of the same thread ('Finalize .obl language blueprint') is in the collection as machine-read screen recordings (S07) and in the Dec 22 recovery reading [W5-s10-e1, W5-s10-e2, W5-L01-e1]. So it is missing as saved text, not missing altogether.",
+   "fix": "| Saved text of the `.obl` conversation after about 6:40 PM Central, Dec 20. Later parts are here only as machine-read screen recordings | [W6-s28-e3, W5-s10-e2] |"
+  },
+  {
+   "sentence": "| Text in 177 of 891 open screen breaks | [W6-s18-e1, W6-L02-e1] |",
+   "verdict": "overstated",
+   "why": "The source says 177 of 891 breaks are still open, not that 891 are open. And a closed break does not mean the text was recovered: W6 left-out 2 says the list marks original text as 'not established' for all 891 rows, and the README says a verified bridge 'does not recover the original raw model tokens, hidden context, unrecorded tool outputs or unseen files'.",
+   "fix": "| 177 of 891 breaks between screens of the recordings are still open. A closed break means the screens join up, not that the original text was recovered | [W6-s18-e1, W6-L02-e1] |"
+  },
+  {
+   "sentence": "| 135 session messages hidden in every copy; 204 hidden ones lack a saved file | [W6-s24-e1] |",
+   "verdict": "style",
+   "why": "204 is larger than 135, so the cell reads as a contradiction. The numbers are: 327 messages show as '[withheld]' in Grand150/src; 192 of them are readable in the fuller copies GrandRead/history; 135 are hidden in every copy; for 204 of the 327 the session has no saved file, and for 123 the saved file holds no text at that message (W6 statement 24). The writer noted this risk.",
+   "fix": "| 135 session messages are hidden in every copy. (327 show as \"[withheld]\" in one copy; 192 of those are readable in the fuller copy. For 204 of the 327 the session has no saved file here.) | [W6-s24-e1] |"
+  },
+  {
+   "sentence": "| October raw record, about 8 GB | [W6-s28-e2] |",
+   "verdict": "overstated",
+   "why": "The cited README line does not say 'October'. It says the raw record is 'about 8 GB in 18 files' attached to the GitHub repo Obelisk_real, and that only the catalog is here. The Obelisk_real README names the releases raw-20261029, so the record was made in October; its index holds messages from Sept 2 on. 'October raw record' can be read as 'the record of October'.",
+   "fix": "| The raw record behind `Obelisk_real` (released Oct 29): about 8 GB in 18 files. Only its catalog is here | [W6-s28-e2] |"
+  },
+  {
+   "sentence": "- Nobody viewed all 11,422 screen-recording frames.",
+   "verdict": "overstated",
+   "why": "'Not all' suggests many were viewed. This session's image notes (bw/raw/17-images.md) list the 11,422 distinct frames inside the Codex recovery zips as 'Not read': it ran a colour scan only, and did not compare the zips' own machine-read text with the frames. The first session's packs hold no images except the notebook page. (The 577 images outside the recovery zips were viewed on contact sheets.)",
+   "fix": "- Neither session viewed the 11,422 screen-recording frames in the Codex recovery zips. This session only scanned them for one colour. Nobody compared the machine-read text with the frames (source: bw/raw/17-images.md, no id)."
+  },
+  {
+   "sentence": "135 hold older material. This session read its code entry points and script-searched typed messages.",
+   "verdict": "overstated",
+   "why": "'Its' joins two things that were not shown to match: the first session's 135 unread older packs (22 H-older-docs, 65 I-older-rest, 48 K-older-extra in COVERAGE.csv, which I counted) and this session's work on the 6-older folders (X-code-older: 'About 1,600 files are in scope; I read entry points only'; raw notes 07 to 10: typed messages taken by role field or pattern, other documents 'searched by pattern, not read in full'). Nobody measured whether these cover the same files. The writer says so in the report, not in the text.",
+   "fix": "135 of them hold older material. This session read only the entry points of the older code (about 1,600 files) and searched the older folders for typed messages by script. Nobody measured whether that covers the same files as the 135 packs."
+  },
+  {
+   "sentence": "- A script checked 18,423 first-session quotes against their files. 189 were not found [W6-s26-e1].",
+   "verdict": "overstated",
+   "why": "True as a count, but it reads as 189 wrong quotes. W6 statement 26 says 177 of the 189 name a copy of three saved sessions that holds only '[metadata only]', and the words are in another copy of the same sessions; 7 more are in .docx and .html files that the checker may not read. One quote was shown to have wrong words (F-outside-012-028).",
+   "fix": "- A script checked 18,423 first-session quotes against their files. 189 were not found [W6-s26-e1]. For 177 of them the words are right but the file named is a copy with no text. 7 are in file types the script may not read. One quote has wrong words."
+  },
+  {
+   "sentence": "(whole section) \"bare otherness does not force the sign\" ... no checked join from comparison to sign ... \"The original query calculus\" ... packs ... checked forgetting",
+   "verdict": "style",
+   "why": "Terms from the collection are used without a plain-word gloss, which the style rule asks for the first time a term is used: 'the sign', 'join', 'query calculus', 'packs', 'checked forgetting', '31-word design', 'Lean'. A reader of this section alone cannot tell what 'the sign' is. No prose sentence is over 25 words.",
+   "fix": "Add a few words at first use, for example: 'the sign (the two exchanges differ by a minus sign)', 'join (one checked statement that links two results)', 'packs (the bundles of files each first-session reader got)', 'Lean (the proof-checker language)'."
+  }
+ ],
+ "left_out": [
+  {
+   "what": "Open point not in the table: is, isn't, both, neither against the four force values. Dec 20 says they are different kinds of thing; Dec 21 00:40 says the link needs a chosen frame; a text in the Dec 21 recording, most likely later, uses the four names for the four force outcomes. Which reading stands is open.",
+   "ids": [
+    "W5-s22-e1",
+    "W5-s23-e2",
+    "W5-s23-e3"
+   ]
+  },
+  {
+   "what": "More newest statements on what makes the next thing happen: a new open question from the Dec 21 morning (does the primitive architecture force the extra minimum and persistence criteria or only allow them), 'the geometry does not create its own orbit', and Dec 22 survey rows (the comparison record does not fix its own successor; requiring an invocation is an extra premise). Also the Dec 21 recording text: least cost, symmetry and reversibility do not choose a continuation, and choosing the first compatible answer would add a rule.",
+   "ids": [
+    "W5-L01-e2",
+    "W5-L01-e3",
+    "J-extra-063-047",
+    "J-extra-064-034",
+    "C-observatory-014-058",
+    "W5-s10-e3",
+    "W5-s11-e1"
+   ]
+  },
+  {
+   "what": "For '100% deterministic': under an existing selection law the next state is fully determined; the forward and reverse laws are each deterministic and the primitives do not choose between them. Also not established: that no closed expression has a selector of its own, and that every implementation, including human and LLM behaviour, is deterministic. The Dec 20 final report says the whole historical implementation cannot be certified deterministic.",
+   "ids": [
+    "W5-L02-e1",
+    "W5-L02-e2",
+    "W5-s14-e2",
+    "W5-s14-e3",
+    "A-obl-002-035"
+   ]
+  },
+  {
+   "what": "Open: the running pieces are not shown to be the same thing (Rust evaluator, Python runtime, Lean specifications).",
+   "ids": [
+    "W5-L03-e1"
+   ]
+  },
+  {
+   "what": "Open joins in the Dec 22 survey besides Join A: the cone as the boundary of a built structure (Join B) is still open, and no single document walks the whole chain. The 31-word dossier has its own list of six open conjectures.",
+   "ids": [
+    "W5-L04-e1",
+    "W5-L04-e3",
+    "W5-L05-e1"
+   ]
+  },
+  {
+   "what": "Other things known to be missing: the Obelisk-Local app zips 1.0.0 to 1.6.0 (only checksums are here), 226 sources that the research portfolio lists but did not copy, obelisk-v2 (not in this repo), and obelisk-core-frozen (the README says Mac mini, but a zip named Obelisk-Core-Frozen-1.0.0-arm64.zip is here). COLLECTION-LOG.md also lists the Mac mini working folders, encrypted Mini backups from early November, and the archived repo `obelisk` (not cloned); these have no ids.",
+   "ids": [
+    "W6-L01-e1",
+    "W6-L01-e2",
+    "W6-L01-e3"
+   ]
+  },
+  {
+   "what": "The size of the gap as the owner puts it: CLAUDE.md says Billy estimates the captured record is about two-thirds complete, has more to add, and that the Mac mini holds more recent work and is offline for about 10 days. The section lists items on the Mac mini but not that the newest work is there.",
+   "ids": []
+  },
+  {
+   "what": "What this session did read that the first did not: the fuller session copies in GrandRead/history that the first session's packing dropped as duplicates (642,340 characters of final answers and 73,091 characters of user messages in no pack, COVERAGE-GAPS.md part 1) were read in the X-hole reports. 192 of the 327 hidden messages are readable there. The section does not say this, so a reader cannot tell that hole from the ones still open.",
+   "ids": [
+    "W6-s24-e2",
+    "W6-s24-e3",
+    "W6-s25-e1"
+   ]
+  },
+  {
+   "what": "Two saved-session copies under Pass62 hold only '[metadata only]' for three sessions, including the Dec 13 session that built Core; the words are in the Observatory-01a289a3 copy.",
+   "ids": [
+    "W6-s12-e2",
+    "W6-s12-e1"
+   ]
+  },
+  {
+   "what": "File types outside the reading packs, by count (COVERAGE-GAPS.md part 2): 9,430 JSON, 5,870 Lean, 3,282 .obl, 500 CSV, 348 HTML, 327 JSONL, 309 PDF files; and that nobody measured how much of the JSON, CSV and HTML repeats text already in a pack (part 3). No ids.",
+   "ids": []
+  },
+  {
+   "what": "Limits of the Dec 22 survey itself, since the section leans on it twice: it is AI-made background, it built nothing, and it lists what it did not read (most of the 1,646 v6 Lean files, 524 study folders read in part, Drive zips over 10 MB).",
+   "ids": [
+    "C-observatory-015-032",
+    "W5-L04-e2"
+   ]
+  }
+ ],
+ "notes": "Method: I looked up all 26 cited ids in evidence.json, reran e_check_doc.py (26 ids, 0 missing; 6 quotes, all found), and opened these sources at the cited lines: the breakthrough-chain file (lines 9 and 77), main.md lines 3916 to 3931, the v1 and v3 survey files (03_third_pass line 46, 03c line 85, 08_open line 6, working-notes line 148), the six folder READMEs and COLLECTION-LOG.md, the Obelisk_real README, GrandRead/history/6 around lines 2443 to 2691 and 3108, references/hermes/20260918_122813_40e191bd.md line 186, and two-lane/axiomatic-cone-source.json. I ran nothing from the collection.\n\nConfirmed as written: SIDE_STUDY_PROTOCOL.md is in no file label of the collection; one v8 file is here (its README); 136 of 477 packs are marked 'not read yet' in COVERAGE.csv and 135 of them are older packs; 11,422 is this session's count of unviewed recovery frames; the two papers gave no text in two separate passes; six W files exist; 'Join A (found in the later read, with two loose ends)' is at line 6 of the v3 file as the writer said.\n\nStatements with no id that I checked against the coverage files and that hold: 'Nobody read most Lean proof bodies, or the binaries' (first-session readers say they read Lean at comment level and that packs omit code bodies; X-code-core and X-code-obl list binaries and Lean proofs as not read; no one measured it), 'Script search or sampling only' (X-code-obl-elsewhere: 'I sampled, not read, the 2,847 files'; raw/18-pdfs.md), 'Six checkers', 'Code was read, not run'. 'Unread older packs may hold more step lists' is a fair guess and is worded as one.\n\nRules: no ranking by who wrote a text; nothing is decided that the record leaves open. Latest-first fails in one row (time, gravity, quantum mechanics: Dec 18 given, Dec 21 and Dec 22 texts exist). The worst item is the September conversations in the 'missing' table: both are in the collection. That error comes from W5 statement 7, so W5's note there should be corrected too.\n\nNot checked by me: the count of 189 quotes not found; the 327/192/135/204/123 split of hidden messages; what is on the Mac mini; whether the Dec 9 Antigravity conversation is somewhere in the collection under other words (my search was by one quoted phrase, outside 7-background, text file types only)."
+}

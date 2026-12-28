@@ -1,0 +1,19 @@
+# Do signs alone balance the twins at every stage?  Agent-written, 2026-12-27.  Eight words only.
+# A case is a set of vectors and a stage (1: length^2 2; 2: up to 4; 3: up to 6).
+# signed: entries 0 and +-1 only (the sign, no carry digit).  full: every vector of the space, carry digits included.
+# INPUT, from stages.py, direct.py and stage2.py: tie = for every table of three vectors, the two spaces have the same count.
+model Signs { case [signed_s1, signed_s2, signed_s3, full_s1, full_s2] }
+read one = [1,1,1,1,1]
+read carry = [0,0,0,1,1]
+read s2 = [0,1,1,0,1]
+read tie = [1,0,0,1,1]
+# at stage 1, signs are enough
+prove force(other(one,s2),1,tie,1)
+# from stage 2 on, signs alone fail
+prove force(change(other(one,carry),s2),1,tie,0)
+# with the carry digits, the tie holds
+prove force(carry,1,tie,1)
+# a tie from stage 2 on needs the carry
+prove force(change(s2,tie),1,carry,1)
+prove covers([carry,s2], tie)
+refute covers([s2], tie)

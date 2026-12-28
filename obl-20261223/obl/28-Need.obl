@@ -1,0 +1,21 @@
+# 28. When the need is known, the question shows more. Register: F12, F16. From run 2 of `../running/sessions`, session two.
+# It had seen p010, p101, p110. Its need: are the last two bits treated alike? It then asked for p001 only
+model Need { case 16 }
+read one  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read p001 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read p010 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read p101 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read p110 = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read alike      = change(other(one, other(p001, p010)), other(one, other(p101, p110)))
+read alike_else = change(other(one, other(other(one, p001), p010)), other(one, other(p101, p110)))
+# It asks p001 when that would settle its need
+read asks = other(alike, alike_else)
+# To one who knows the need and what was seen, the question shows that p101 and p110 agree. It was told nothing
+prove force(asks, 1, other(p101, p110), 0)
+prove force(asks, 1, p101, "free")
+prove force(asks, 1, p010, "free")
+prove force(asks, 1, p001, "free")
+# To one who knows only what was seen, p001 would be asked in every case. Then the question shows nothing of the rule
+read lacks = other(p001, other(one, p001))
+prove force(one, 1, lacks, 1)
+prove force(lacks, 1, other(p101, p110), "free")

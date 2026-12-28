@@ -1,0 +1,33 @@
+# Cards OB-GAMMA-1 (package GAMMA: programs and Lean of three studies)
+
+Nothing was run or rebuilt. "Proved" below means the file says so. Evidence ids are short for OB-GAMMA-1-NNN.
+
+## 3-studies/exchange-and-witnesses/encounter-01a2915b
+- **What the programs are:** No .obl file. One Lean file, `proof/Probe.lean`, with two namespaces (Encounter, Frame).
+- **What is declared:** 6 permutations times 64 offset triples (384 reversible laws on two Z/4 records). 16 boundary certificates: 8 of dimension 2 and 8 of dimension 4.
+- **What is built:** The law, the triple words 121 and 212 on three inputs, a second-crossing test, and the boundary update tables. No .obl words.
+- **What is judged:** Kernel decisions on finite tables. [001, 002, 003]
+- **In Lean:** (1) Any of the 384 laws that passes the three braid inputs (0,1,0), (0,2,1), (0,2,3) and has a visible second crossing agrees with Bq or its inverse on 16 pairs. (2) Bit formulas for Bq, its square, the phase difference and the degree action. (3) The visible bit does not determine the XOR. (4) All 16 certificates satisfy the boundary identity; fringe is 2; dimension plus depth is 4. (5) A composed walk has its total fixed by the endpoints mod 4, so a closed walk totals 0, for any phase function. 0 sorry, 0 axiom, 0 native_decide. Imports `Obelisk`.
+- **What result it carries:** `Report.md`, "The only possibilities are B(x,y)=(2x−y,x) and B⁻¹(x,y)=(y,2y−x) modulo four." `Boundary.md` §5, "Lean checks cover all 16 tables." The program states less. It does not state that Bq passes the premises, the counts 4,096 / 384 / 352 / 2, the minimal three-test claim, or the lower bound of two or four on the boundary dimension. It checks existence of the tables only.
+- **What the program shows that the report does not:** The walk theorem holds for any phase function, not only these tables.
+- **Not read:** Nothing of the listed file.
+
+## 3-studies/exchange-and-witnesses/gamma-compose-01a2913b
+- **What the programs are:** .obl: Bridge, Contacts, Lines, Survivors, scratch/all, scratch/test. Two forms: `model` with ports, and `case` with 0/1 columns. Lean: certificates (Bridge, Contacts, Lines, Receiver, Survivors, scratch/Pilot) and two joins (Links, Machine).
+- **What is declared:** Bridge 10 ports. Contacts 2 ports, 8 active and 3 silent triples. Lines 3 ports, 6 directed lines. Survivors 79 states, 4 edge columns. all.obl 90 cases, 45 edge columns. test.obl 8 triples.
+- **What is built:** Bridge: a four-crossing braid word, three turns on D, and D+G+E+F (no paid step). Contacts: d = other of two successive comparisons (braid, compare, other). Lines: compose (paid). Survivors: send permissions with 5 `change`. all.obl: 262 `change`, 409 `other`; its 670 computed lines equal those of `witness-29078/step3.obl`.
+- **What is judged:** Bridge 2 (the sum equals three turns; G's change is not zero). Contacts 15 (4 classes against 8 with a named probe; 1 against 3 silent; d separates the two word orders). Lines 9. Survivors 3. test 3. all.obl 0. [019-027]
+- **In Lean:** Links: for 8 Boolean triples the two word orders differ exactly when two comparisons are positive; the mask is 896 and replays g0 to g3 where only H sends. Machine: on 18 graphs, menu, update and closure hold, and six send sequences give seven states. Certificates mirror the judgments. No sorry, axiom or native_decide. Certificates import ForceDictionary and StandardComplexity; the joins import Relay and certificates. [004-018]
+- **What result it carries:** `Report.md`, "One paid change is necessary and sufficient for those two outputs" and "six classes, with BC alone there are two": Lean states the same.
+- **What the report does not say:** (1) `Lines.lean` certifies the refusal of compose(bc, ab) by `(2 : Nat) ≠ 0`, which says nothing about lines [008]. (2) The covers theorems in Survivors.lean and Receiver.lean compare literal all-zero lists with all-zero lists; the menu computation is not in Lean [015, 017]. (3) `Survivors.obl` judges only the current menu against supplied guard columns, not the successor equations or the lower bound on probes, so it states less than the report.
+- **Not read:** Unlisted: examples/ and scratch/*.cert.lean. Unlisted but read: Receiver.obl, Relay.lean.
+
+## 3-studies/exchange-and-witnesses/gamma-growth-01a2913b
+- **What the programs are:** 16 listed .obl files and 2 Lean files. Seed and turns: Initial and three guard/*Turns. Generated circuits: Expansion (44,000 lines), OrbitGuards (28,171). Ten small tests. No imports between them.
+- **What is declared:** Initial: 63 ports, 342 contacts. Expansion: 4 rules, 128 updates. OrbitGuards: 32 states of 12 ports. Panel: 17 starts. Universal: 1,012 one-port additions. defect: 16 and 64 pairs.
+- **What is built:** Expansion: unrolled guard and write circuit (12,357 `change`, matching the report). OrbitGuards: 132 directed guards and three-turn updates (12,367 `change`). Turns: 24, 15, 21 turns. Others: other, change, produce, braid, compose.
+- **What is judged:** Expansion 512: exactly one of three senders is enabled, each update. OrbitGuards 132: three turns swap the two slots; 40 test a computed difference, 92 force the constant blank itself. Panel 27. Universal 6. Carry 8. Orientation 3. RightCycle 7. PermissionLabels 4. compass 10. defect 4 + 4. Initial, three turn files and Recursive: 0. [032-050]
+- **In Lean:** `Probe.lean`: with "ready" defined as the intervals 2·8^k to 4·8^k, any two starts separate, and m values recover n starts iff n ≤ m. `growth/Probe.lean`: right composition keeps the left end; countdown and power-of-two pulses separate starts. No sorry, axiom or native_decide. Imports Obelisk. [028-031]
+- **What result it carries:** `Report.md`: "Yes exactly when 2·8^k ≤ t+1 ≤ 4·8^k" (less: Lean assumes it). "Panel.obl verifies every single-delay ablation" (same). Expansion computes the thresholds but judges only the sender (less).
+- **What the programs show that the report does not:** The joint-ready bit is never judged [044]. In compass_matched the 17 old rows are literal zeros and q17-q19 are the targets themselves, so each covers is immediate [047]. PermissionLabels' columns are the binary digits of the case number: no three give the fourth, nothing about uniqueness. defect2/3 build no V, U or W. Initial.obl, said to "check the required templates", judges nothing. Listed judgments total 717; defect4/5 (unlisted, 4 each) make the report's 725.
+- **Not read:** Expansion and OrbitGuards: first 200 and last 40 lines, plus text counts. Both repeat one guard block. Long columns in Universal and Initial were counted by script.

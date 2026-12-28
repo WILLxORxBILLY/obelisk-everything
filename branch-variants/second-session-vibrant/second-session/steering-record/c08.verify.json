@@ -1,0 +1,19 @@
+{
+ "chunk": "c08",
+ "claims_checked": 8,
+ "check_result": "bw_check_claims.py c08.claims.jsonl --show 50: {'exact': 81}, exit 0. bw_check_claims.py c08.added.claims.jsonl --show 50: {'exact': 8}, exit 0.",
+ "wrong": [
+  {
+   "id": "c08-033",
+   "problem": "A question is read as a statement. The whole record is \"when did i ever stipulate equivalency?\". The claim says \"He denies that he ever stipulated equivalence\" and adds \"The equivalence in the AI's reconstruction was the AI's own addition\". The second sentence is the AI's answer (\"You didn't. I introduced equivalence.\", 7-background/20261222-observatory-context-NOT-AUTHORITATIVE/GrandRead/history/37 line 1378), not his words. He states no axiom and no definition here.",
+   "fix": "reword: He asks, as a challenge, when he ever stipulated equivalence. The AI answers that he did not and that it introduced equivalence itself. | set weight=supporting"
+  },
+  {
+   "id": "c08-072",
+   "problem": "The quote is a question (\"when the fuck did we begin stipulating all of this stuff\"). The claim text says so honestly and the context is right (the AI had just listed P1 to P6 from THEORY.md section 2, 7-background/20261222-observatory-context-NOT-AUTHORITATIVE/GrandRead/history/42 line 63). But the weight \"defining\" treats a rhetorical question as a statement of what the axioms are. The stated rejections are in c08-071, c08-073 and c08-074.",
+   "fix": "set weight=supporting"
+  }
+ ],
+ "labels_wrong": [],
+ "notes": "All 8 defining claims read in their whole records, with the AI answer before and after each looked up. Six stand as written: c08-054, c08-056, c08-057, c08-071, c08-073, c08-074. Two small points on those. (1) c08-074 says \"THE AXIOM\" in the singular, one message after \"two axioms\" (c08-073); the reader's report notes he does not reconcile the counts. (2) c08-056 and c08-057 correct an AI's account of the derivation (bridges, which distinction), not of the algorithm; in c08-057 \"The distinction\" answers the AI's closing question \"which distinctions must be included for the orthogonal closure to contain every physical observable?\". None of the 8 defining claims is about the algorithm itself. The reader's main finding holds: in this chunk nobody on the user side says what the Obelisk algorithm is; the only step lists are in pasted, AI-written prompts (c08-039 to c08-042). Word search: 43 records contain one of the ten search words; 27 already had claims. Of the 16 without, 8 are further orders to use the Obelisk algorithm (01-codex-01573, 01576, 01634, 01635, 01638, 01641, 01871, 01957) and are added as c08-v001 to c08-v008 (4 supporting, 4 context; none defining). The other 8 state nothing about the algorithm: 01562 and 01568 (the words are inside questions), 01626 and 01631 (derive-from-the-port-axiom orders in the same form as c08-022), 01646 (pasted AI report), 01689, 01690, 01692 (pasted AI-written prompts; 01692 repeats the CANON.md pointer of c08-042). No hit for \"in its entirety\" or \"what obelisk is\". One thing the reader's report does not say, found in the AI answers to the added orders: the AIs describe the algorithm as a native tool they run. Examples: \"Native Obelisk tool cases | 25\" and \"The Obelisk algorithm correctly identifies a recovery failure. But its minimum repair is particularly revealing.\" (7-background/20261222-observatory-context-NOT-AUTHORITATIVE/GrandRead/history/35 lines 12548, 12483); \"Native Obelisk force and fold checks | Passed\" (36 line 6172); \"910 native Obelisk operations checked\" (36 line 7287); \"Native Obelisk receipt\" (42 line 5508). These are the AIs' words, not checked against any tool. Not done, by the brief: the labels file was not audited and the chunk was not read in full. Nothing was written inside the repository; the reader's files were not edited."
+}

@@ -1,0 +1,7 @@
+Largest length that the parity test excludes, in each residue class modulo p.
+A collision at m gives one at m + p, so in each class the lengths with no collision
+are an initial run; this is a lower bound for where that run ends.
+p=5 (searched to 64): {1: 11, 2: 2, 3: 3, 4: None}
+p=7 (searched to 256): {1: 57, 2: 9, 3: 10, 4: 25, 5: 19, 6: 6}
+p=11 (searched to 4096): {1: 1013, 2: 167, 3: 245, 4: 334, 5: 104, 6: 501, 7: 117, 8: 140, 9: 196, 10: 98}
+p=13 (searched to 16384): {1: 4083, 2: 574, 3: 445, 4: 407, 5: 499, 6: 370, 7: 2035, 8: 814, 9: 1361, 10: 1011, 11: 674, 12: 337}

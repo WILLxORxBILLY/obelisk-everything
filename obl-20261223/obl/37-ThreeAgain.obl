@@ -1,0 +1,19 @@
+# 37. The three things of 25-Three, when to pass on is not to keep. Register: F15, F16.
+# As there: A asks if p0 and p2 differ. E has just that. B has p0, C has p2. D holds a port with A only, and asks p2
+model ThreeAgain { case 16 }
+read one    = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read passes = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read tells  = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read own    = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read order  = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+# What A keeps, as in 25: with "own", p2 only if it was needed for its own question
+read a_keeps = other(one, change(other(one, order), own))
+# D hears of p2 if A tells, and A has it or passes on what it asked for D
+read d_has = change(tells, other(one, change(other(one, a_keeps), other(one, passes))))
+read both_rules = change(tells, own)
+# Without passing on: what 25 says. D's end is the order
+prove force(change(both_rules, other(one, passes)), 1, other(d_has, order), 0)
+# With it: D has its answer in every order
+prove force(change(both_rules, passes), 1, d_has, 1)
+# And A still keeps no more than it needed
+prove force(change(change(both_rules, passes), other(one, order)), 1, a_keeps, 0)

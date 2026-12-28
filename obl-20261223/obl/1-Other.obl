@@ -1,0 +1,28 @@
+# 1. Otherness. Register: F1, F2, F3, F5, F6, F7.
+# `other` is not chosen. Each case is one of the 16 rules for comparing two yes-or-no answers.
+model Rules { case 16 }
+# The constant 1 is not free in .obl. It is declared (F10).
+read one = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+
+# What the rule says for (no,no), (no,yes), (yes,no), (yes,yes)
+read nn = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read ny = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read yn = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read yy = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+
+# F2, as three readings: a thing is not other to itself; otherness goes both ways; some pair is other
+read self_other = other(other(nn, yy), change(nn, yy))
+read one_way    = other(ny, yn)
+read some_pair  = other(other(ny, yn), change(ny, yn))
+read law = [self_other, one_way, some_pair]
+
+# Given F2, the whole rule is forced, and it is `other`
+read f2_holds = change(change(other(one, self_other), other(one, one_way)), some_pair)
+prove force(f2_holds, 1, nn, 0)
+prove force(f2_holds, 1, ny, 1)
+prove force(f2_holds, 1, yn, 1)
+prove force(f2_holds, 1, yy, 0)
+
+# Take away "some pair is other", and it is open again
+read without = change(other(one, self_other), other(one, one_way))
+prove force(without, 1, ny, "free")

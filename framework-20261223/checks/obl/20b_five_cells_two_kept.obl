@@ -1,0 +1,101 @@
+# Recovery is covers. Register: F15, F17. The five-cell code: checks XZZXI and its turns round the ring; questions XXXXX and ZZZZZ.
+# 3 cells are lost. Each case is one word that the lost cells could have done. The record: how it compares with the four checks.
+# Claim: with 2 cells kept, the question is not recovered, for any choice of cells.
+model FiveCellsTwoKept { case 64 }
+read nil = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read p1x = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read p1z = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read p2x = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read p2z = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read p3x = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read p3z = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+# lost cells 1, 2, 3
+read c1_123 = other(other(p1z, p2x), p3x)
+read c2_123 = other(p2z, p3x)
+read c3_123 = other(p1z, p3z)
+read c4_123 = other(p1x, p2z)
+read qx_123 = other(other(p1z, p2z), p3z)
+refute covers([c1_123, c2_123, c3_123, c4_123], qx_123)
+read qz_123 = other(other(p1x, p2x), p3x)
+refute covers([c1_123, c2_123, c3_123, c4_123], qz_123)
+# lost cells 1, 2, 4
+read c1_124 = other(other(p1z, p2x), p3z)
+read c2_124 = other(p2z, p3x)
+read c3_124 = other(p1z, p3x)
+read c4_124 = other(other(p1x, p2z), p3z)
+read qx_124 = other(other(p1z, p2z), p3z)
+refute covers([c1_124, c2_124, c3_124, c4_124], qx_124)
+read qz_124 = other(other(p1x, p2x), p3x)
+refute covers([c1_124, c2_124, c3_124, c4_124], qz_124)
+# lost cells 1, 2, 5
+read c1_125 = other(p1z, p2x)
+read c2_125 = other(p2z, p3z)
+read c3_125 = other(p1z, p3x)
+read c4_125 = other(other(p1x, p2z), p3x)
+read qx_125 = other(other(p1z, p2z), p3z)
+refute covers([c1_125, c2_125, c3_125, c4_125], qx_125)
+read qz_125 = other(other(p1x, p2x), p3x)
+refute covers([c1_125, c2_125, c3_125, c4_125], qz_125)
+# lost cells 1, 3, 4
+read c1_134 = other(other(p1z, p2x), p3z)
+read c2_134 = other(p2x, p3x)
+read c3_134 = other(other(p1z, p2z), p3x)
+read c4_134 = other(p1x, p3z)
+read qx_134 = other(other(p1z, p2z), p3z)
+refute covers([c1_134, c2_134, c3_134, c4_134], qx_134)
+read qz_134 = other(other(p1x, p2x), p3x)
+refute covers([c1_134, c2_134, c3_134, c4_134], qz_134)
+# lost cells 1, 3, 5
+read c1_135 = other(p1z, p2x)
+read c2_135 = other(p2x, p3z)
+read c3_135 = other(other(p1z, p2z), p3x)
+read c4_135 = other(p1x, p3x)
+read qx_135 = other(other(p1z, p2z), p3z)
+refute covers([c1_135, c2_135, c3_135, c4_135], qx_135)
+read qz_135 = other(other(p1x, p2x), p3x)
+refute covers([c1_135, c2_135, c3_135, c4_135], qz_135)
+# lost cells 1, 4, 5
+read c1_145 = other(p1z, p2z)
+read c2_145 = other(p2x, p3z)
+read c3_145 = other(other(p1z, p2x), p3x)
+read c4_145 = other(other(p1x, p2z), p3x)
+read qx_145 = other(other(p1z, p2z), p3z)
+refute covers([c1_145, c2_145, c3_145, c4_145], qx_145)
+read qz_145 = other(other(p1x, p2x), p3x)
+refute covers([c1_145, c2_145, c3_145, c4_145], qz_145)
+# lost cells 2, 3, 4
+read c1_234 = other(other(p1x, p2x), p3z)
+read c2_234 = other(other(p1z, p2x), p3x)
+read c3_234 = other(p2z, p3x)
+read c4_234 = other(p1z, p3z)
+read qx_234 = other(other(p1z, p2z), p3z)
+refute covers([c1_234, c2_234, c3_234, c4_234], qx_234)
+read qz_234 = other(other(p1x, p2x), p3x)
+refute covers([c1_234, c2_234, c3_234, c4_234], qz_234)
+# lost cells 2, 3, 5
+read c1_235 = other(p1x, p2x)
+read c2_235 = other(other(p1z, p2x), p3z)
+read c3_235 = other(p2z, p3x)
+read c4_235 = other(p1z, p3x)
+read qx_235 = other(other(p1z, p2z), p3z)
+refute covers([c1_235, c2_235, c3_235, c4_235], qx_235)
+read qz_235 = other(other(p1x, p2x), p3x)
+refute covers([c1_235, c2_235, c3_235, c4_235], qz_235)
+# lost cells 2, 4, 5
+read c1_245 = other(p1x, p2z)
+read c2_245 = other(other(p1z, p2x), p3z)
+read c3_245 = other(p2x, p3x)
+read c4_245 = other(other(p1z, p2z), p3x)
+read qx_245 = other(other(p1z, p2z), p3z)
+refute covers([c1_245, c2_245, c3_245, c4_245], qx_245)
+read qz_245 = other(other(p1x, p2x), p3x)
+refute covers([c1_245, c2_245, c3_245, c4_245], qz_245)
+# lost cells 3, 4, 5
+read c1_345 = other(p1x, p2z)
+read c2_345 = other(other(p1x, p2x), p3z)
+read c3_345 = other(other(p1z, p2x), p3x)
+read c4_345 = other(p2z, p3x)
+read qx_345 = other(other(p1z, p2z), p3z)
+refute covers([c1_345, c2_345, c3_345, c4_345], qx_345)
+read qz_345 = other(other(p1x, p2x), p3x)
+refute covers([c1_345, c2_345, c3_345, c4_345], qz_345)

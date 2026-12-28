@@ -1,0 +1,53 @@
+# 23. Which port next, when something is still needed. Register: F12, F15, F16; A2.
+# This follows theorems that were here before: `selection` (concord-29159/Exact.lean), `oneBit` (Boundary.lean),
+# `selection_repair` (admissible-operations), and the example Decision.obl of Dec 20.
+model Next { case 16 }
+read one  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read none = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+# Three ports. One reads x, one reads y, one reads if both are yes. z is not known yet
+read x = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read y = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read z = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read joint = change(x, y)
+
+# 1. What is needed is: are x and y both yes? One asking is left. Only one port will do, so the next port is forced
+refute covers([none, x], joint)
+refute covers([none, y], joint)
+prove covers([none, joint], joint)
+# It is not the port that splits the cases evenly. x does that, and leaves the question open
+prove force(x, 1, joint, "free")
+
+# 2. That port is not there, and two askings are left. Then x and y will both be asked, or the need ends early.
+# Which first does not matter
+prove covers([x, y], joint)
+prove covers([y, x], joint)
+# After a "no" nothing more is needed. After a "yes" it is. So the next port is read from the present state
+prove force(x, 0, joint, 0)
+prove force(y, 0, joint, 0)
+
+# 3. What is needed is x if z is no, and y if z is yes. One asking is left
+read needed = branch(z, y, x)
+# While z is not known no port will do
+refute covers([none, x], needed)
+refute covers([none, y], needed)
+# Even both together do not do it
+refute covers([x, y], needed)
+# Once z is in the state, each value of z has its own port. So z is exactly what the choice was missing
+read z_no  = other(one, z)
+prove force(change(z_no, x), 1, needed, 1)
+prove force(change(z_no, other(one, x)), 1, needed, 0)
+prove force(change(z, y), 1, needed, 1)
+prove force(change(z, other(one, y)), 1, needed, 0)
+
+# 4. When two ports will both do, they say the same thing. Each case here is one of the 16 yes-or-no readings of the
+# four situations of 1: neither, only y, only x, both
+read on_neither = x
+read on_only_y  = y
+read on_only_x  = z
+read on_both    = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+# It will do when "both" is told apart from each of the other three
+read will_do = change(change(other(on_both, on_neither), other(on_both, on_only_y)), other(on_both, on_only_x))
+# Then the other three are alike. So the reading is the needed answer, or that answer turned over. A tie is only in name
+prove force(will_do, 1, other(on_neither, on_only_y), 0)
+prove force(will_do, 1, other(on_neither, on_only_x), 0)
+prove force(will_do, 1, other(on_both, on_neither), 1)

@@ -1,0 +1,21 @@
+# Checks F17, positive half: a question is fixed by the readings exactly when it can be derived from them.
+# Note: the built derive adds constants itself, so the "without the constant" half of F17 cannot be stated with derive.
+model ThreeBits {
+  case [c0, c1, c2, c3, c4, c5, c6, c7]
+}
+read s = [0, 0, 1, 1, 0, 0, 1, 1]
+read t = [0, 1, 0, 1, 0, 1, 0, 1]
+read u = [0, 0, 0, 0, 1, 1, 1, 1]
+read q_in = change(s, other(t, u))
+read q_out = change(s, u)
+read one = [1, 1, 1, 1, 1, 1, 1, 1]
+read not_s = other(s, one)
+prove covers([s, t, u], q_out)
+prove derive([s, t, u], q_out)
+prove covers([s, other(t, u)], q_in)
+prove derive([s, other(t, u)], q_in)
+refute covers([s, other(t, u)], q_out)
+refute derive([s, other(t, u)], q_out)
+# 1 where s is 0: fixed by s, needs the constant
+prove covers([s], not_s)
+prove derive([s], not_s)

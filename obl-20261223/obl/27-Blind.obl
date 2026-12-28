@@ -1,0 +1,18 @@
+# 27. Which questions show nothing of the rule. Register: F3, F15. Every question on two outputs at once: 16 of them.
+# A question is its answers at 00, 01, 10, 11
+model Blind { case 16 }
+read one = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read at00 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read at01 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read at10 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read at11 = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+# The asker saw p. If p was 0 the question is free when at00 and at01 differ. If p was 1, when at10 and at11 differ.
+# To ask shows nothing of p when these are the same
+read shows_p = other(other(at00, at01), other(at10, at11))
+# The asker saw q
+read shows_q = other(other(at00, at10), other(at01, at11))
+# The four answers compared together. This is 0 for what other alone can make, and 1 when change is needed
+read needs_change = other(other(at00, at01), other(at10, at11))
+# They are one and the same sum. For any number of outputs: Ask.blind_iff in ../checks/Ask.lean
+prove force(one, 1, other(shows_p, needs_change), 0)
+prove force(one, 1, other(shows_q, needs_change), 0)

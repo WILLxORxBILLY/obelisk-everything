@@ -1,0 +1,21 @@
+# Current frontier — Dec 28 2026
+Status as of the pinned branch heads. Read the latest source directly before beginning. This is a navigation/triage judgment, not a new canon.
+
+| Research question | Best evidence | What remains |
+|---|---|---|
+| Is the process forced? | Framework steps 50–85; deep-pass PREMISE-LEDGER; Beal PairLaw | A1 execution and A2 selection belong to a formulation per F12/F18/F20. P2 is a working assumption, not a standing user adoption. Distinguish P1, history, selection and scheduling. Step 83's keeping rule uses least added distinction; not forced by B alone. Step 85 is qualified to the pure fragment; no automatic physical state claim. |
+| What does a record preserve? | Dot operational spine, F09 projection residual, signed memory/quarter-turn and rank checks; Beal NEW-RESULTS | Common record and permitted continuations matter. Don't conflate entropy, rank, number of turns and cost; sign, order, phase and conditional weights can distinguish states. |
+| Exact repair and accessibility | Algorithm Chain.lean, latest ALGORITHM; Dot Dec28 three-block completion audit | Joint fibre component parity is exact, number of repairs conditional on feasibility. Fano strict access and selector constraints separate availability from hidden full extension. Extend only under explicit allowed controls. |
+| Wiring / independently continuing expressions | .obl START, DERIVATION, new GroupsAll and Wiring developments; Turok checks | New branch reports N−1 junction bits for N launches and Markov ambiguity; inspect Wiring.lean and the exact tests rather than treating pairwise observations as full record. Stage-specific carry digits preserved; Why_1_Parts.obl additional exact file, not rerun here. |
+| Dynamics/cylinder | Beal F18/F19; Dot sharp cylinder and clock syntheses | Distinguish selected orbit vs full-uniform start, one tick vs multistep. Sharp n=8 1/7 full-uniform and 2/7 path case under specified menus; same-clock two-step discriminator not physical hardware. |
+| Count/phase resource bounds | Turok exact circle/disk cap, classical label and affine controls and delayed-choice audits | Separate pure/mixed output, fixed label versus unknown physical input, distributed shared seed and actual evidence. Experimental calibration conditional only. |
+| Beal B16 | B16Seven.lean, section18 | Every nonmultiple of seven length ≥136 collision at fixed first six means under stated conditions; not universal exclusion below. |
+| Native proof replay | Framework NEXT, build sweep qualification, source manifest | 257 PASS stand-in rerun dated Dec27, not current full core replay; compare original source/import identity, rebuild in isolation against actual toolchain/core when available. A newer Ellis landing is source custody, not independent replay. |
+| Original overnight recovery | Recovery bank, [navigation index](recovery-20261228/archive-index/README.md) | 121 recorded-screen continuity boundaries not missing-turn count. 44 index-only refs independent; 12,353 scoped archive refs matched. 177/891 is a separate old ledger. On Jan3 reconcile native session roster/transcripts before code; no invented turns or new claim of full history. |
+
+## Highest-leverage next work
+1. Pick one theorem-quality question at the seam of F13/F18/F20 and A1/A2: explicitly separate the record-preserving extension law from its execution, prove exact hypotheses, and give smallest countermodels for weaker premises. Do not presuppose the process to derive itself.
+2. For practical language work, trace the latest group/wiring and Turok results to exact declarations and test all competing semantics on minimal examples. Record distinction between compiled .obl, stand-in, own Lean definitions, and physical realization. Identify which required semantics are supplied, not implicit.
+3. For source recovery, preserve original history per session ID, time and lineage. Rejoin only needed files, verify hashes, retain missing-file manifest and author/source pins. Do not relitigate known archive paths without new evidence.
+
+This roadmap intentionally leaves distinct research lanes separate: the underlying theorem statements may conflict or depend on different model assumptions. No consolidation commit upgrades archive prose into a theorem.

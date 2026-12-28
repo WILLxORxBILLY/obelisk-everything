@@ -1,0 +1,48 @@
+# 49. The shared i. Register: F8, F15. Words: word, enact. With ../checks/GroupsAll.lean (no_local_y, no_local_i, kept_same_hand,
+# y_relation, one_i, unmet_is_mix) and ../checks/shared_i_checks.py.
+# Four wires: the i-wire of site 1, its main wire, the i-wire of site 2, its main wire. Each site reads its Y as J on its own
+# i-wire times J on its main wire. Only real words (J, X, Z): no i is given anywhere in the first part.
+model Shared_i { case 1 }
+word y1 = word("JJII")
+word y2 = word("IIJJ")
+word x1 = word("IXII")
+word z1 = word("IZII")
+word x2 = word("IIIX")
+word z2 = word("IIIZ")
+word meet_i = word("JIJI")
+word jj = word("IJIJ")
+read zero = [0]
+# Each Y is a question, and so is the i-wires' meeting
+prove force(zero, 0, [enact(enact(y1, y1), "sign")], 0)
+prove force(zero, 0, [enact(enact(y2, y2), "sign")], 0)
+prove force(zero, 0, [enact(enact(meet_i, meet_i), "sign")], 0)
+# Y is other to X and Z of its own main wire: the third axis of the site
+prove force(zero, 0, [enact(enact(enact(y1, x1), enact(enact(x1, y1), "inv")), "sign")], 1)
+prove force(zero, 0, [enact(enact(enact(y1, z1), enact(enact(z1, y1), "inv")), "sign")], 1)
+prove force(zero, 0, [enact(enact(enact(y2, x2), enact(enact(x2, y2), "inv")), "sign")], 1)
+prove force(zero, 0, [enact(enact(enact(y2, z2), enact(enact(z2, y2), "inv")), "sign")], 1)
+# Y keeps everything of the other site, and the i-wires' meeting keeps every question of both sites
+prove force(zero, 0, [enact(enact(enact(y1, x2), enact(enact(x2, y1), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(y1, z2), enact(enact(z2, y1), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(y1, y2), enact(enact(y2, y1), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(meet_i, y1), enact(enact(y1, meet_i), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(meet_i, y2), enact(enact(y2, meet_i), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(meet_i, x1), enact(enact(x1, meet_i), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(meet_i, z1), enact(enact(z1, meet_i), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(meet_i, x2), enact(enact(x2, meet_i), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(meet_i, z2), enact(enact(z2, meet_i), "inv")), "sign")], 0)
+# Y Y is exactly the i-wires' meeting times J J on the main wires: their quotient d has no sign and keeps every letter of every wire
+word d = enact(enact(y1, y2), enact(enact(meet_i, jj), "inv"))
+prove force(zero, 0, [enact(d, "sign")], 0)
+prove force(zero, 0, [enact(enact(d, d), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(d, word("XIII")), enact(enact(word("XIII"), d), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(d, word("ZIII")), enact(enact(word("ZIII"), d), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(d, word("IXII")), enact(enact(word("IXII"), d), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(d, word("IZII")), enact(enact(word("IZII"), d), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(d, word("IIXI")), enact(enact(word("IIXI"), d), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(d, word("IIZI")), enact(enact(word("IIZI"), d), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(d, word("IIIX")), enact(enact(word("IIIX"), d), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(d, word("IIIZ")), enact(enact(word("IIIZ"), d), "inv")), "sign")], 0)
+# So where the meeting of the i-wires gives -1 (the kept reply), Y Y = - J J: the relation `word` gives everywhere with one i.
+# `word` itself: Y Y is J J with the sign, on two wires
+prove force(zero, 0, [enact(enact(word("YY"), enact(word("JJ"), "inv")), "sign")], 1)

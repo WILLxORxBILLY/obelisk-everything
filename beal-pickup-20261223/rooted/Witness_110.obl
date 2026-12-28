@@ -1,0 +1,27 @@
+// Three independent actors with positive comparisons [1, 1, 0] (pairs 12,13,23): connected.
+// Repeated, the word makes the reading 0011 from x0, read by l; it meets 8d's three judgments.
+model Witness_110 {
+  port [e1,f1,e2,f2,e3,f3]
+  compare = [[0,1,0,0,0,0],[1,0,0,0,0,0],[0,0,0,1,0,0],[0,0,1,0,0,0],[0,0,0,0,0,1],[0,0,0,0,1,0]]
+}
+a1 = e1
+a2 = f1
+a3 = other(f1,e2)
+x0 = f1
+l = f2
+x1 = turn(a1,turn(a2,turn(a3,x0)))
+x2 = turn(a1,turn(a2,turn(a3,x1)))
+x3 = turn(a1,turn(a2,turn(a3,x2)))
+x4 = turn(a1,turn(a2,turn(a3,x3)))
+case now_c = [x0,x1,x2,x3]
+case next_c = [x1,x2,x3,x4]
+case before_c = [x3,x0,x1,x2]
+read now = compare(l,now_c)
+read next = compare(l,next_c)
+read before = compare(l,before_c)
+read pattern = [0,0,1,1]
+read one = [1,1,1,1]
+prove force(one,1,other(now,pattern),0)
+prove force(now,0,next,"free")
+prove force(now,1,next,"free")
+prove covers([now,before],next)

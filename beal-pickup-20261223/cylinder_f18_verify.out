@@ -1,0 +1,16 @@
+== n = 2 (product form)
+ n = 2: cases GF(2)^4 (16); every actor turn is an F18 turn of the whole space: True
+   compressed  sum rate_a (T_a - I)  equals the cylinder generator from hosts.py: max error 2.2e-16
+   rates: [('0001', '2'), ('1000', '2')]; total jump rate 4
+   largest time step that is an average of turns (rest = neutral actor): tau = 1/4; the cylinder tick tau = 1/4 fits: True
+   so W = I + L/4 = 0 * (neutral) + 1/2 * T_1 + 1/2 * T_8
+== n = 4
+ n = 4: cases GF(2)^8 (256); every actor turn is an F18 turn of the whole space: True
+   compressed  sum rate_a (T_a - I)  equals the cylinder generator from hosts.py: max error 0.0e+00
+   rates: [('00000001', '2'), ('00000100', '4'), ('00000111', '2'), ('01010000', '2'), ('11000000', '1')]; total jump rate 11
+   largest time step that is an average of turns (rest = neutral actor): tau = 1/11; the cylinder tick tau = 1/4 fits: False
+== n = 4, the fastest representation (least total rate, from cylinder_f18_rate.py)
+ n = 4: cases GF(2)^8 (256); every actor turn is an F18 turn of the whole space: True
+   compressed  sum rate_a (T_a - I)  equals the cylinder generator from hosts.py: max error 0.0e+00
+   rates: [('00000111', '2'), ('00001111', '1'), ('01010000', '2'), ('11000000', '1')]; total jump rate 6
+   largest time step that is an average of turns (rest = neutral actor): tau = 1/6; the cylinder tick tau = 1/4 fits: False

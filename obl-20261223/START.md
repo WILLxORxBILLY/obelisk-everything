@@ -1,0 +1,106 @@
+# Start here
+
+Agent-written, 2026-12-25. For Billy, and for any session that picks this up. Keep this page short and true. Change it when something here changes.
+
+## Check it first
+
+    python3 -I obl-20261223/obl/check.py
+
+It builds the .obl compiler from this repo, runs every program, turns every claim round to see that it is refused, and has Lean check the certificates. About two minutes. It needs `cargo`, and `lean` 4.36.0 (or add `--no-lean`). If it says ALL GOOD, everything below that is marked **.obl** holds.
+
+## What is here
+
+| | What | How strong |
+|---|---|---|
+| `obl/` | 49 programs in .obl itself, 534 claims. `obl/README.md` explains them | Strongest. The language decides |
+| `running/` | Things that run: one process each, the state is an .obl program, no operator and no clock. They follow the rules below, and show where those need care | Seen by running, not proved |
+| `DERIVATION.md` | A long chain of mathematics, 33 steps. Its step 0 says which steps have a root in .obl | Proved in Lean, but in my own definitions. Steps 19 to 28 are mostly outside .obl |
+| `OBL.md`, `WORDS.md` | What the record says, with 317 exact quotes, and where it disagrees with itself | The record. Its own claims are not all checked |
+| `find_theorem.py` | Finds any of about 50,000 theorems by name, words or comment. **Use it before you prove anything** | |
+| `checks/` | Lean file and plain-code checks for `DERIVATION.md` | |
+
+## What stands, in .obl
+
+1. `other` is forced: F2 leaves no other rule for comparing two answers.
+2. A question is a step exactly when it is not already forced.
+3. Two lines can interact exactly when they are other. What happens then is forced: the turn. Its reason is "erase nothing" and "neither stays neither".
+4. What is private is what no possible act connects to the outside. Nobody has to declare it. What must be kept depends on which acts are possible.
+5. If one side forces a question and the other is free, only the free one changes. The order of telling does not matter.
+6. If both are free, keep both. The open bit is settled for whoever meets it, and only for them.
+7. A side can tell an answer and keep its inside, exactly when the answer gives the message back. What was told and what is left are together what was there.
+8. What is still needed picks the next port. When nothing is needed, no rule can prefer one, and every pair that is other acts.
+9. Tell what you can, keep no more than you need, end the same in every order: any two and not all three, **if you keep all that you take**. If you pass things on and do not keep them, all three can be had (13).
+10. A question shows that you do not have it. It shows nothing of the rule, whatever you have seen, exactly when `other` alone can make it. If it needs `change`, it can give some of the rule away before any answer is told.
+11. You can know that nothing more will come from those who answer, when your question has come back "free" in every version: turned by each thing you keep back. Each thing kept back doubles them. "I do not have it" from everyone, to the plain question, is not enough. That it is over can never be known from inside.
+12. Keep what `other` can make from your question and what can still come. The rest can go. Proved in general, and it is the least (`checks/Keep.lean`). So: while your question is open and anything can come, nothing can go. When it is settled, all but the answer can go, unless you want to be able to refuse what is false. What is put at a port is not lost when you let it go.
+13. To pass on, nothing has to be kept. Turn the question by what you saw, ask on, and turn the answer back. The question carries.
+14. A whole network of states and ports never gains or loses a distinction, in any order of acts. All learning is moving distinctions between states and ports.
+15. A state at its limit, of which nothing is given back by a port, can change what it holds only by telling first. With a limit, to learn one must tell.
+16. In a row, "I do not have it" says "nothing through here" only if the one who says it has passed the question on first (`Stop.carry`). Run 6 stopped without that, though the whole had every answer. Run 7, with it, settled every question.
+17. In a ring no "free" can ever be put, because each one would need an earlier one (`Ring.no_first_free`). Answers still flow. So in a ring "nothing more can come" can never be known from inside.
+18. No rule at all can let a ring know that it is done, with no names and no clock (`checks/Done.lean`). The least repair is one bit: one thing unique and known to be unique (a cut, a bound, a name on the question). No rule can make it. So an ending needs the same supplied thing as a choice (A2): one broken symmetry.
+19. Amounts are counts. Matches less mismatches is the only count that adds and cancels. `other`, counted over every ordered pair, gives its square. The pooled table is never negative (the cone), and it is exactly what must be kept for "probe, then compare". Supplied: repeats, pairing, pooling.
+20. Two sides at once, by counting: probes made on each side alone see 9 of the 10 numbers of the joint table. The missing one is both quarter turns at once. `word`'s one shared i makes it from a probe on each side (Y = iJ). So counting gives real amounts, and one shared i is the thing supplied to make two sides knowable from each side alone (local tomography).
+21. The meeting, from counting: a joint batch f(a,b). Each side's gap is the link squared, the same for both. The sphere x x + y y + z z = t t holds, with y = 2 link, and y is both quarter turns at once: the number probes on each side alone can miss. Neither side alone finds its sign. Side by side exactly when there is no link.
+22. Three sides, from counting: T, the three-way number, is the same from every side, and it is the discriminant of the link the third side leaves (Cayley's hyperdeterminant). It is never below minus a pair lean squared, so the shares are settled, and the gaps make a triangle. A right angle means the other two are left unlinked whatever the third asks.
+23. A port, links and groups, from counting: a port of any size ends when one wire asks Z and lives when it asks X; a free answer can not be copied; links compose with charge u + v + w and no two of the three give it; a free question crosses whole and the sender learns nothing; groups join by multiplying their numbers, in any order, and a member leaves by dividing.
+24. The group law holds for any number of sides (`checks/GroupsAll.lean`). One member's quarter turn multiplies its whole group's number by E. So groups of any size join by multiplying, a member leaves by dividing, all meetings commute, and every meeting and every leaving is one whole bit. The whole state is one number for each group and one hand for each side.
+25. How many mutually other questions there can be on n wires, for every n: 2, 3, 5, 9, 10, 11, 13, 17, then 8 more every 4 wires. From `change` alone (its own change is a quadratic form) and the Arf invariant. Up to 4 wires a largest set is full (the Hopf maps); from 5 on none is.
+26. No full frame from five wires on, even with axes mixed from charges with amounts. Fullness forces exactly 2ⁿ⁻¹ + 1 axes; k mutually other axes need 2ᵏ⁻¹ ≤ 4ⁿ. Only n ≤ 4 allows both. No appeal to Hurwitz's theorem.
+27. The shared i. One wire has no local i, so each site's i is on a wire of its own. The kept reply of a meeting of two i-wires gives Y Y = − J J, the relation of `word`; inside a group all the i are one. Real amounts with the i-wires in one group give every count of complex amounts. For sites whose i-wires never met, it is supplied: one group, one wire's worth.
+28. One launch keeps one i-group for good once it has one, but does not make one. The plain launch has none: its first Y Y across linked sites is an even bit where `word` says it is forced. So a launch of `word` must start with its i-wires in one group: one wire's worth, supplied at the instantiation.
+29. Two launches that meet join their i-groups into one. One meeting of one i-wire from each fixes the hand of every member of both, and a meeting that closes a cycle is forced. Which way the second launch reads the shared i is the reply: a relabel no count of that launch alone can see.
+30. Checked against the record's meeting of independently continuing expressions (Dec 20): two meet, two change, two remain two; no private state leaks; the meeting is symmetric. All hold. The hand between launches is junction state, not private state: N − 1 bits for N launches.
+31. The record's Markov claim for wiring holds in every part: the star and triangle, the update law (proved for any number of ports), and its table of counts, number for number. G and K fix the wiring up to 6 expressions (29,388 classes). Pairwise bits fail Markov every time they are ambiguous. The star and triangle are Whitney's exception (1932).
+
+Many of these were proved in the collection before. `obl/README.md` says which, and where.
+
+## Decided by Billy
+
+| When | What |
+|---|---|
+| Dec 20 | An expression is a running session. One launch, sovereign, its own private context. It is the one that acts |
+| Dec 24 | F2 is read as witnessed: a distinction *has been* witnessed |
+| Dec 24 | A performed trace is a new item, with the profile of what it equals in meaning |
+| Dec 24 | In the bare frame there is no priority, as long as that is grounded in .obl. It was grounded |
+
+There is no clock. Permission is not a word of the language. Obligation was withdrawn.
+
+## Mistakes already made. Do not make them again
+
+- **Calling a set of marks "an expression".** Made three times here. The programs are about lines, records and acts. Say so.
+- **Building before reading.** The record had a study on A1 and A2, and two gaps here had been closed in other branches. Look there first. Then "what can a side tell" was listed as open here for a day, and `Release.lean` had answered it on Dec 20.
+- **Known mathematics under new names.** If a step has no .obl word, say it is outside. Then look for a reason in .obl, or leave it out.
+- **A claim that tests nothing.** The compiler numbers a joint record by first appearance, not as bits. A `force` claim on a value that never occurs passes as "infeasible". `check.py` counts these.
+- **The constant 1 is not free.** `bit(1)` can not be mixed with a reading. Declare a reading of ones.
+- **Two folders are named `fundamental-9d56c052`.** The one with `rust/` is the compiler.
+- **"What can be told is told" is a condition, not a fact.** `15-Any` needs it. Two flaws in `running/` broke it without a sound: saying "free" once and never again, and not looking at what was already at the port.
+- **A test that waits "until nothing happens for a while" stops things too soon.** `live.py` did that until Dec 26, and hid a flaw. It now waits for quiet: each has read all that is at its ports, and has nothing to put.
+- **"Port".** In the record it is a point on the boundary. In step 29 of `DERIVATION.md` it is the end of a line. They are not the same.
+
+## Open, in order
+
+1. **Eight runs of real sessions are done** (`running/sessions/`). Run 7: in a row, with a 3-bit limit and "free" only after passing it on, every question was settled; in run 6, without that rule, none was. Run 8, a ring: as predicted before launch (`checks/Ring.lean`), no "free" could ever be put, and yet every question asked was answered. A ring loses the ending, not the answers. A ring can not know that it is done without one supplied thing that is unique (18).
+2. Steps 19 to 28 are done (21 to 26). Each claim is a theorem in Lean, except the mixed half of step 26, which is an elementary proof written out and checked on the tables (`checks/mixed_checks.py`). The one i that `word` gives every site is a theorem inside every group; for all sites at once it is one supplied group of i-wires (27), which one launch keeps but does not make (28).
+3. The real `obelisk-core`. `obl/obelisk-core-stand-in` takes its place. The original is probably on the Mac mini, which was to be offline for about 10 days from Dec 22. When it is back, put it in and run `check.py`.
+
+## The other branches
+
+Several sessions worked on this at once. None of it is on `main` yet, as of 2026-12-25 05:00 UTC.
+
+| Branch | Folder | What it adds to this |
+|---|---|---|
+| `claude/obelisk-framework-walkthrough` | `framework-20261223` | 13,086 judgments in .obl. All hold with the compiler here. Many steps proved for every size, with Mathlib |
+| `claude/charming-lamport-jwhw0a` | `beal-pickup-20261223` | Why comparisons are kept; the turn from the grammar; the decisions of Dec 24 |
+| `claude/modest-ramanujan-xt1cwm` | `deep-pass-20261222` | The write-up of the whole collection; the no-priority law from the grammar |
+| `claude/obelisk-algorithm-walkthrough` | `algorithm-20261223` | An evaluator that ran 38,066 judgments from the record's own .obl files (their count; not rerun here) |
+
+- This branch merges with the first, third and fourth of these with no conflict (tested). The second starts from the unsorted `main`. It adds one new folder.
+- In `beal-pickup-20261223/rooted`, 14 of 17 programs run in the real compiler, and all their 56 judgments hold. Three do not run: `Crossing.obl` and `StepSeen.obl` use a bare constant where a reading is needed, and `Orders.obl` defines a name twice. They were only run in that session's own reader, because it did not know the compiler can be built.
+
+## To add a program
+
+1. Write `obl/NN-Name.obl`. Say in its first lines which register items it uses.
+2. Run `check.py --write`. It saves the receipt and the certificate.
+3. Add one row to `obl/README.md`, and change this page if what stands or what is open has changed.
+4. `OBL.md` is edited by hand from now on. The full check takes about five minutes (`46-Three`, 256 cases, and the Lean files); give it a time limit of ten; a smaller domain changes its verdicts, so it stays. `checks/verify_quotes.py` checks its quotes.

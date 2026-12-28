@@ -1,0 +1,209 @@
+{
+ "package": "PGLA",
+ "entries_checked": 41,
+ "faults": [
+  {
+   "entry_kind": "replacement",
+   "index": 1,
+   "severity": "medium",
+   "verdict": "fix",
+   "new_text": "It is also refuted for the present comparison graph, as a claim about every graph: when every positive contact is permitted in either direction, the graph alone does not always fix the next graph [T-main-21, A-obl-000-041]. It does so exactly when no port has more than one positive contact, and then every permitted turn leaves the graph as it is; a turn needs at least one positive contact [DN-PGLA-07, DN-PGLA-02].",
+   "reason": "The correction is right against the verdicts (main.md line 3226: \"always determines ... REFUTED\"; main.md line 2981: refuted for \"whenever\"), but it drops two conditions that both sources state beside the exact condition: obl-forced-29580/reader.py line 50 (\"At least one positive contact is needed for an actual turn. Every such graph stays unchanged under these turns.\") and main.md line 3068 (\"Every such admitted turn leaves that graph unchanged.\"). In the status paragraph on whether comparison alone makes an event occur, the exception then reads as a case where the graph determines a real next step; in that case nothing changes, and on the empty graph there is no turn at all (Probe.lean line 51, record_alone, holds there with no case). The pointer \"(item 3 above)\" is also off: item 3 holds the condition for one contact, not this one for all contacts. The new text adds the two conditions from the stored quote of DN-PGLA-07 and drops the pointer."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 13,
+   "severity": "medium",
+   "verdict": "fix",
+   "new_text": "The same study says of its last four arguments, on observers: \"None forces a candidate circuit to use those observers.\" [DN-WITN-65]. Every decision has a padded copy under the linear ceiling above: every function f of n bits sits inside an odd one on two more bits, for at most n+1 more paid steps; no assumption on P against NP enters [DN-PGLA-54, DN-PGLA-83]. In the repaired coordinates the least count of paid steps is exactly the length of the shortest construction of one named vector; the table is exponential, so this builds no circuit fast [DN-PGLA-53]. The bound stays open: that every short construction misses that vector, for a family that can be checked fast [ST-B009-009]. Written proofs; one program builds one padded function in seven paid steps [PG-003-014, PG-003-015].",
+   "reason": "Two things. (1) \"No choice of target escapes the linear ceiling above\" says more than the source and undoes correction 3 of the same package: the ceiling is proved for targets of odd weight only (pnp-ceiling/README.md lines 17, 29, 39); what section 5 proves is that every decision can be padded to an odd target (lines 63 to 71). For a target of even weight, not padded, the README proves no ceiling. (2) The limit that the source states for this result is missing: README.md line 71, \"The explicit lower-bound problem remains to prove that all short ordered banks miss the terminal vector for a specified efficiently verifiable family.\" The record ST-B009-009 holds that sentence and was in the index. Also: seven paid steps is a count over Lift.obl lines 9 to 21; PG-003-015 stores lines 21 and 22 only, so PG-003-014 is added."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 12,
+   "severity": "medium",
+   "verdict": "fix",
+   "new_text": "One study's best bounds stay linear, up to five quarters of n with an outside result: \"No ω(n) lower bound is proved.\" [FX-B2-10]. The ceiling's study gives an exact repair of the record: add the product of the target with each of its shifts. Its coefficients are triple parities T(a,b): the parity of the count of inputs x with f(x), f(x+a) and f(x+b) all yes [DN-PGLA-89, DN-PGLA-51]. For odd targets two tables are equal exactly when the targets differ by a shift; the least record up to a shift has N−1−n bits, N = 2^n [ST-B009-007, DN-PGLA-52]. Written proofs; Lean has one abstract lemma and the fibre decoder [ST-B009-010]. Four programs compare such tables with typed-in ones and cannot tell a table from its complement [PG-003-020, DN-WITN-61]. The repair proves no bound [ST-B009-009].",
+   "reason": "The addition stands in the bullet \"One method that cannot pass linear\" and says \"an exact repair\" with no word on what is repaired. The source repairs the record (the table tells odd targets apart up to a shift), not the bound: README.md line 55, \"This is optimal for translation-class recovery, not a minimum for recovering only gate count\", and line 71, the lower-bound problem \"remains\". Without that a reader takes the repair for a method that passes linear. The next sentence of the part (\"An exact test of the output gives no bound either\") then also reads right. Every other statement checks: README.md lines 43 to 55 and 75; Point.obl, Triple.obl, NineA.obl, NineB.obl line 97 (one covers judgment each against the zero record; typed-in tables with 1, 7, 169 and 121 ones, by my count)."
+  },
+  {
+   "entry_kind": "audit",
+   "index": 0,
+   "severity": "see the check across the packages",
+   "verdict": "fix",
+   "new_text": "| 1-obl-language/20261222-repo-obelisk-obl-foundations/house-29203/network/sovereign | less, and some judgments are empty or typed in | Six programs, 51 judgments: the rule of commitment as a product of four conditions (Admission, 9), ten compositions of lines (Junctions, 10), the degree rule on 126 cases (Fresh, 5), relative bits against future classes and the unchanged states under an even and an odd cycle of signs (Signed 12, Odd 11), two cross writes and their repair by one bit (TwoCopies, 4). | `Runtime.md` names Admission and Junctions only and says what they say. The other four are shown on the page *Causal nets* that `Runtime.md` links (line 3); its text is in `view.js` (lines 6, 10 and 27) and says what they state: the three relative bits suffice, the stable assignments of both cycles, one saved bit a xor d splits every collision of the two cross writes, the unique lower common neighbour. Only there or in the script: the return of the graph in three steps and the counts of collisions. Typed in: the class, next and stable columns of Signed and Odd; the edge, leaf, unique and expected columns of Fresh. By construction: the four `force` lines of Admission and three of Fresh follow from the product. The behaviour of the runtime and its counts of requests are in the report and its tests, not in a program. | [PG-001-001, PG-001-002, PG-001-003, PG-001-006, PG-001-007, PG-001-008, PG-001-010, PG-001-012, DN-PGLA-18, DN-PGLA-63, DN-PGX-01, DN-PGX-02, DN-PGX-03, DN-PGX-04] |",
+   "reason": "the check across the packages: The records for the page text were missing; four are written and cited."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 7,
+   "severity": "medium",
+   "verdict": "fix",
+   "new_text": "One direction alone can give a new answer exactly when one forced set strictly contains the other [BD-G5-10]. The study counts the cases on its four questions: each side free, forced to no or forced to yes on each, 6,561 ordered pairs of sides [DN-PGLA-23]. For a new answer: neither way in 625 pairs, one way only in 1,776 for each direction, both ways in 2,384. For any accepted transfer: 81, 544 for each direction, and 5,392 [DN-PGLA-22]. \"These counts describe this model only.\" [DN-PGLA-23]. Its program has nine cases with typed-in columns: which side forces an answer covers who can give a new one, and does not cover who will be accepted [DN-SPINE-129, DN-PGLA-31]. The criterion of strict containment is over all four questions at once [BD-G5-10].",
+   "reason": "The content is right (obl-direction-29580/reader.py lines 78 and 79; Local.obl lines 2 to 19; the same table stands in main.md lines 3839 to 3842; the counts follow from the rule: 5^4 = 625, 7^4 − 625 = 1,776, 3^4 = 81, 625 − 81 = 544). The place is wrong by one sentence. The next sentence of the part is \"This holds before any question is picked, and the answer of 21 December marks it proved [WRITE-UP-Q87]\", and WRITE-UP-Q87 is the verdict on strict containment. After the addition \"This\" and \"it\" point to a judgment of a program on nine typed-in cases, which no source marks proved. Best: put the addition after the sentence with [WRITE-UP-Q87]. If the anchor must stay, the new text ends with one sentence that names the criterion again, so that the next sentence keeps its subject."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 0,
+   "severity": "low",
+   "verdict": "fix",
+   "new_text": "An answer of 21 December, 00:11 UTC, states an exact condition, for the turn written on a symmetric graph of contacts in which nothing compares with itself: the two directions of one positive contact give the same next graph exactly when neither end has another positive contact [DN-PGLA-62, DN-PGLA-05]. The graph then stays as it is; a Lean file of the study behind the answer has both statements, and Lean checked them, by that study's report [DN-PGLA-01, DN-PGLA-04, DN-PGLA-15]. Its verdict: the comparison graph does not always fix which expression changes; where the two directions differ, one bit separates them [T-main-21, DN-PGLA-03].",
+   "reason": "The correction is right: main.md line 3226 refutes \"always determines\", and the same answer proves the exact condition (main.md lines 3052 to 3082, \"Verdict — PROVED\"; obl-forced-29580/Probe.lean lines 15 and 35; reader.py line 48). Three small faults. (1) \"and the graph then stays as it is\" stood before ids whose stored words do not hold it; Probe.lean line 15 (fixed, DN-PGLA-04) does. (2) \"where the two directions differ, one bit separates them\" cited T-main-21 alone, whose verdict is on the collision of the example (\"in this example\", main.md line 3101); the general form is Probe.lean line 62 (one_bit, DN-PGLA-03), now cited. (3) The next sentence of the part is \"The next answer narrows this in two ways\": the new order ends on the verdict, so that \"this\" keeps its subject."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 2,
+   "severity": "low",
+   "verdict": "fix",
+   "new_text": "| 21 Dec 00:11 | verdicts: the graph does not always fix which expression changes; the collision of the two directions has a least repair of one bit; that comparison alone gives execution and selection is \"NOT ESTABLISHED\" | [T-main-21, T-main-14] |",
+   "reason": "The word \"always\" is right (main.md line 3226). The second clause is a row of verdicts with these two ids only, and the verdict reads \"The two-direction collision has an exact minimum repair of one bit\" (main.md line 3227), found on the example (line 3101: \"in this example\"). \"Where the two directions differ, one bit separates them\" is the general Lean statement (Probe.lean line 62), which is no verdict of that table and has no id in the row. The new text keeps to the verdict."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 3,
+   "severity": "low",
+   "verdict": "fix",
+   "new_text": "For a target that says yes on an odd number of inputs, a lower bound on the count of paid steps that uses the linear record alone can never pass the number of inputs: \"a sound lower bound from the linear record alone is at most n−1 on every odd target, and this is tight\" [ST-B009-006]. The linear record is every identity, rank and dependence test among sums of shifted copies of the target, with constants; it agrees across all such targets, and one of these targets, the function that says yes on exactly one input, costs n − 1 paid steps [DN-PGLA-56, DN-PGLA-58].",
+   "reason": "The correction is right: the ceiling is proved for odd weight only (pnp-ceiling/README.md lines 17, 29 and 39), and the plain sentence had lost that. One wording fault in the new second sentence: \"one of them, the test for one single input\" comes right after \"dependence test\", so \"them\" and \"test\" read as a test of the record; the source means a target, the point indicator (README.md line 31)."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 5,
+   "severity": "low",
+   "verdict": "fix",
+   "new_text": "A reverse law fits the same configurations: \"The existing primitives do not choose between them.\" [T-main-32]. Two programs state the forward law on those three graphs. One judges, over 147 ordered cases (three graphs, seven actors, seven receivers), that the rule equals a typed-in column with three ones, one in each graph; its degree bits are typed in, and the next graph is not in it [PG-001-027, DN-PGLA-16, DN-PGLA-13]. A script asserts the one match and the next graph; the report puts both in a Lean file of another folder [DN-PGLA-17, DN-PGLA-10, DN-PGLA-88]. The second, beside the runtime of 3.13, has the rule on 126 cases; its script checks that each send makes the next contact [DN-PGLA-61, DN-PGLA-20]. Neither judges the reverse law [PG-001-027, DN-PGLA-61].",
+   "reason": "All statements check (obl-forced-29580/Seven.obl lines 70 to 75, ones at cases 45, 80 and 136; README.md line 7; verify.py lines 107 to 109; reader.py lines 58 and 61; sovereign/Fresh.obl lines 11 to 18, the same first graph and the same three sends; causal.py line 153). One id is wrong for its sentence: \"No judgment there states the reverse law [PG-001-030]\" follows the sentence on Fresh.obl, and PG-001-030 is banks/seven0.obl of the other folder, a file with no judgment. The new text says it of both programs and cites their judgments."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 8,
+   "severity": "low",
+   "verdict": "fix",
+   "new_text": "A choice is also wider than the test on pairs: \"AB, AC, BC have pairwise agreements and no common choice.\" [T-live-01] (row 17 of section 1). Under a deadline the pair test falls short in the trial of 3.14 too: requests that change the tables, eight candidate tables, at most five requests. Of the 39 tasks with no common plan within five, 27 have two candidates with opposite answers that no plan parts in time; in the other 12 some plan within five parts each such pair, and no one plan parts all [DN-PGLA-34, A-obl-003-049]. \"The right certificate is a tree of losing choices.\" [DN-PGLA-35]. With no deadline the pair test is enough there, by the report's argument [DN-PGLA-36]. One plan for all pairs is a choice in the sense of this test (**my reading**).",
+   "reason": "The numbers and the quote check (inquiry/receiver-notes.md line 24; Settlement.md lines 155 and 157). The join of this trial to the test for a choice of [T-live-01] is the writer's own, as the writer's reason says; the source says only \"Choosing a different plan for each rival pair changes the quantifiers\" (Settlement.md line 155). The thread marks its own readings, and \"also\" gave this one as a fact of the record. The next sentence of the part (\"Over all words of later turns the test is a cover\") means the test for a choice; after the addition \"the test\" read as the pair test of the trial, so the new text ends on the test for a choice."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 10,
+   "severity": "low",
+   "verdict": "fix",
+   "new_text": "One study program does choose a next step: it picks the next contact from a menu, with a fixed tie-break [T-prog-01]. Its trial was fixed before its 96 tasks were drawn: five sites, four public neighbour readings, eight candidate tables, the guarded step of 3.11, the original comparison of sites 0 and 3 due within five contacts, refusals counted [DN-PGLA-68, DN-PGLA-40]. Search found a tree for 57 tasks; a fixed word does for 54 [DN-PGLA-32]. Each tree is a program; its one judgment is on the eight candidates [PG-003-003, DN-PGLA-37]. On the 56 other tables with the same public readings the trees are right in 2,424 of 3,192 cases; 20 of 57 on all [DN-PGLA-39]. By the report, exact search builds the policies; no advantage over conventional search is demonstrated [DN-PGLA-38].",
+   "reason": "All numbers check (inquiry/Protocol.md lines 3 and 7; receiver-notes.md lines 3 and 12; Settlement.md lines 150, 153 and 165; 57 files in inquiry/native, each with 64 cases, eight ones in the column inside and the one judgment prove force(inside,1,errorBit,0), by my own text count). Two words. (1) \"whose one judgment covers the eight candidates\": covers is a word of the language, and the judgment is a force line. (2) \"shows no advantage over conventional search\" reads as a finding that there is none; the source says \"without demonstrating an autonomous research advantage over conventional search\" (Settlement.md line 153)."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 11,
+   "severity": "low",
+   "verdict": "fix",
+   "new_text": "Only the finite computation on supplied inputs is deterministic, by its own account [L07-obl-language-027]. The host evaluates its rule of commitment as a program. On all 16 combinations of four conditions (authority, a shared port, a forced reading, the receiver's assent) it builds the commit as their product, with three paid steps, and the host reads its gate from that column [PG-001-001, DN-PGLA-18, DN-PGLA-63, DN-PGLA-64]. The four cover the commit and no three do, by the form of the product [PG-001-002]. A second program proves the ten compositions of ordered lines that the four owners' wiring allows; the host takes its meetings from it [PG-001-006, DN-PGLA-65, DN-PGLA-77]. Its report names only these two; four more stand in the folder [DN-PGLA-18, PG-001-004, PG-001-007, PG-001-010, PG-001-012].",
+   "reason": "The statements on Admission.obl and Junctions.obl check (Admission.obl lines 9 to 19; Junctions.obl lines 17 to 26; runtime.py lines 7 to 20, 23 and 24, 34 to 38, 123). The last sentence, \"named in no report there\", is too wide: Runtime.md names two programs only, but the page text in view.js of the same folder (lines 6, 10 and 27) shows the other four and says what they state (see the fault on audit row 0). The new text says only what DN-PGLA-18 holds."
+  },
+  {
+   "entry_kind": "row",
+   "index": 4,
+   "severity": "see the check across the packages",
+   "verdict": "fix",
+   "new_text": "| The same degree rule beside the runtime: over 126 ordered pairs in three phases the admitted pair is the one with an edge, a leaf and a unique lower neighbour | 1-obl-language/20261222-repo-obelisk-obl-foundations/house-29203/network/sovereign | `Fresh.obl` | `prove force(unit,1,error,0)` against a typed-in column with three ones; `refute covers([phase,receiver],admitted)` | none | `Runtime.md` does not name the program; the page *Causal nets* of the folder shows it (`view.js`, lines 6 and 27); its generating script checks the return to the first graph and that each send makes the next contact | [PG-001-003, DN-PGLA-61, DN-PGLA-20, DN-PGLA-21, DN-PGX-04] |",
+   "reason": "the check across the packages: The record for the page text was missing; it is written and cited."
+  },
+  {
+   "entry_kind": "row",
+   "index": 7,
+   "severity": "see the check across the packages",
+   "verdict": "fix",
+   "new_text": "| On four sites the three bits relative to one site and the eight classes of futures fix each other; one or two of the three bits are not enough | 1-obl-language/20261222-repo-obelisk-obl-foundations/house-29203/network/sovereign | `Signed.obl`, `Odd.obl` (16 cases each) | `prove covers(relative,future)`, `prove covers(future,relative)`, three `refute covers`, four `prove covers(relative,next…)`; the class columns are typed in | none | `Runtime.md` does not name the programs; the page *Causal nets* of the folder says that the three relative bits suffice (`view.js`, line 6); the classes and the steps are in the generating script | [PG-001-007, PG-001-008, DN-PGX-01] |",
+   "reason": "the check across the packages: The record for the page text was missing; it is written and cited."
+  },
+  {
+   "entry_kind": "row",
+   "index": 8,
+   "severity": "see the check across the packages",
+   "verdict": "fix",
+   "new_text": "| A formula with three paid steps picks the states that every step leaves unchanged: two of sixteen when the sign control is 0, none when it is 1 | 1-obl-language/20261222-repo-obelisk-obl-foundations/house-29203/network/sovereign | `Signed.obl`, `Odd.obl` | `prove force(unit,1,delta,0)`: the formula equals the typed-in column `stable`; in `Odd.obl` also `prove force(unit,1,stable,0)` | none | `Runtime.md` does not name the programs; the page *Causal nets* of the folder shows the stable assignments of both cycles (`view.js`, line 10); that the typed-in column lists the states unchanged by every step, for an even and an odd cycle of signs, is the generating script's computation | [PG-001-008, PG-001-009, PG-001-010, DN-PGX-03] |",
+   "reason": "the check across the packages: The record for the page text was missing; it is written and cited."
+  },
+  {
+   "entry_kind": "row",
+   "index": 9,
+   "severity": "see the check across the packages",
+   "verdict": "fix",
+   "new_text": "| Two cross writes, each depending on the other copy, lose information together; one more bit, a xor d, gives all eight bits back | 1-obl-language/20261222-repo-obelisk-obl-foundations/house-29203/network/sovereign | `TwoCopies.obl` (256 cases, three paid steps) | `refute covers(record,target)`, `prove covers([record,repair],target)` and two `prove force` lines for an explicit decoder | none | `Runtime.md` does not name the program; the page *Causal nets* of the folder says that saving a xor d splits every collision (`view.js`, line 6) | [PG-001-011, PG-001-012, DN-PGX-02] |",
+   "reason": "the check across the packages: The record for the page text was missing; it is written and cited."
+  },
+  {
+   "entry_kind": "row",
+   "index": 13,
+   "severity": "see the check across the packages",
+   "verdict": "drop",
+   "new_text": "",
+   "reason": "the check across the packages: Dropped by its checker: the result stands in part 2 of PROGRAMS.md (line 161). Confirmed."
+  },
+  {
+   "entry_kind": "bearing",
+   "index": 0,
+   "severity": "low",
+   "verdict": "fix",
+   "new_text": "Nothing in these programs contradicts the main statement. Four things bear on it. (1) Section 1, short form, point Where the record tried it on itself, and section 2, From version 3 to version 4, point 4 (part A1: \"It is refuted for the static comparison table, for the comparison graph, and for the complete prior state of the implementation in place\") stand, read as refutations of a claim about every graph. The same source gives the exact boundary, which the thread did not hold: the two directions of a turn give the same next graph exactly when neither end of the contact has another positive contact, and the graph alone fixes the next graph exactly when no port has more than one positive contact; every permitted turn then leaves the graph as it is, so the exception holds no change (Lean, by the report of obl-forced-29580). Corrections 1 to 3 put it in 3.11; A1 needs no change, since refuted is said there of the claim. Section 2, From version 4 to version 5, point 3 (How much stands in a program) covers the studies that the notes name; the rows of this package extend it to the language's own repository. (2) Every judgment of the 146 programs is over cases that the file declares, and the programs take their cases, their constant and often their rule columns as typed-in input: that is the main statement in small (each result exact under its declared contract; no program derives its contract). A text count of this pass, not a record: 16 of the 32 words occur in the 146 files (read, other, change, compare, turn, prove, model, force, case, port, covers, line, refute, compose, derive, braid); the word bit never occurs, and wherever a constant 1 is used it is a typed-in column of ones. This fits the register, which calls constants as inputs an added assumption, and bears on the reading in 3.12, Two forms, partly joined. (3) The runtime of 3.13 reads its rule of commitment and its meetings from two programs of the language: the rule is written in the language and it is supplied, not derived. The one program that selects a next question (3.14) is an exact search inside a supplied law, and its report says that the result does not demonstrate an advantage over conventional search. Both are on the supplied side of the open point. (4) Row 17 of table B and the point Its form for one answer (the pair test is not enough for a choice [T-live-01]) get a second case from another model: under a deadline of five requests, 12 of 39 failed tasks have every pair of candidates separable and no common plan. With no deadline the pair test is enough in that model, by the report. This does not change the short form.",
+   "reason": "The statement is right that nothing contradicts the main statement and that A1 needs no change (A1.md line 129 says refuted of the claim; line 31 does not name the graph). Checked: the count of 16 of the 32 words over the 146 files is right by my own count, and the word bit never occurs. One condition is missing, as in correction 1: where the graph alone fixes the next graph, every permitted turn leaves the graph unchanged (reader.py line 50; main.md line 3068). For the open point that is the weight of the boundary: the graph fixes the next graph only where nothing changes. And \"no advantage is shown\" is put as the source has it (Settlement.md line 153)."
+  },
+  {
+   "entry_kind": "row",
+   "index": 1,
+   "severity": "see the check across the packages",
+   "verdict": "fix",
+   "new_text": "| On a path of four ports the six comparisons before a turn across the middle contact do not fix the new comparison of A and C; the direction bit does | 1-obl-language/20261222-repo-obelisk-obl-foundations/obl-forced-29580 | `Direction.obl` (two cases; every column typed in from the results of `Both.obl`) | `refute covers` and `refute derive` from the six columns; `prove covers` and `prove derive` with `direction`; `prove force(r12,1,ac,\"free\")` | `Direction.split` (line 97), `Direction.concrete_force` (line 181) and `Direction.one_bit` (line 62), `Probe.lean` | accepted, by the report; the judgments check typed-in columns; Lean as in the row above. Part 2 already has two rows that name this program: one on its two `force` lines, and one, filed under `obl-direction-29580`, on the six comparisons and the direction bit. New here: every column is typed in, and the Lean statements beside it | [PG-001-022, PG-001-023, DN-PGLA-66, DN-PGLA-73, DN-PGLA-03] |",
+   "reason": "the check across the packages: Part 2 of PROGRAMS.md, lines 146 and 160, already holds the judgments of Direction.obl. The row now says so and says what it adds. (Line 160 files the program under the wrong folder; this row has the right one.)"
+  },
+  {
+   "entry_kind": "row",
+   "index": 10,
+   "severity": "see the check across the packages",
+   "verdict": "fix",
+   "new_text": "| On one shared question exactly one side can send exactly when exactly one side forces an answer, and then the forcing side sends | 1-obl-language/20261222-repo-obelisk-obl-foundations/obl-direction-29580 | `Local.obl` (nine cases, six typed-in columns) | `prove force(unit,1,other(other(canA,canB),unequal),0)` and `prove force(unequal,1,other(canA,knownA),0)` | `Flow.one` (line 108), `Probe.lean` | 19 Lean theorems and 29 judgments, by the report; who can send is typed in. Part 2 has a row on two other judgments of this program (the two `covers` lines) | [PG-001-014, DN-PGLA-31, DN-PGLA-79, J-extra-000-063] |",
+   "reason": "the check across the packages: Part 2 of PROGRAMS.md, line 159, has a row on Local.obl with other judgments. The row says so."
+  },
+  {
+   "entry_kind": "row",
+   "index": 11,
+   "severity": "see the check across the packages",
+   "verdict": "fix",
+   "new_text": "| On the question of who sent, one key gives each of the four results of force: one sender, the other, free, and no case | 1-obl-language/20261222-repo-obelisk-obl-foundations/obl-direction-29580 | `Requests.obl` (four typed cases) | `prove force(key,0,sender,0)`, `prove force(key,1,sender,1)`, `prove force(key,2,sender,\"free\")`, `prove force(key,3,sender,\"infeasible\")` | none for these lines; `Flow.complete` (line 138) has the general form | accepted, by the report. Part 2 has a row on another judgment of this program: prior, key and message do not cover the sender | [DN-PGLA-60, PG-001-019, DN-SPINE-127] |",
+   "reason": "the check across the packages: Part 2 of PROGRAMS.md, line 160, has a row on Requests.obl with another judgment. The row says so."
+  },
+  {
+   "entry_kind": "row",
+   "index": 14,
+   "severity": "see the check across the packages",
+   "verdict": "fix",
+   "new_text": "| One comparison reads which of the two products of two turns was applied | 1-obl-language/20261222-repo-obelisk-obl-foundations/obl-direction-29580 | `Order.obl` | none: the column `test` is computed and not judged; the script asserts its values 1 and 0 | `Passage.order` (line 18), `Probe.lean` | Lean, by the report. Part 2 has a row on the two `covers` judgments of this program | [PG-001-016, DN-PGLA-78, DN-PGLA-84, mp-forcedir-005] |",
+   "reason": "the check across the packages: Part 2 of PROGRAMS.md, line 161, has a row on Order.obl. The row says so."
+  },
+  {
+   "entry_kind": "row",
+   "index": 16,
+   "severity": "see the check across the packages",
+   "verdict": "fix",
+   "new_text": "| The difference of two readings with one of the two fixes their product, and a formula with one more paid step equals the product (that the difference alone does not fix it is in a row of part 2) | 1-obl-language/20261222-repo-obelisk-obl-foundations/obl-unified | `Four.obl` (four cases, 13 judgments) | `refute covers(difference,joint)`, `prove covers([difference,a],joint)`, `refute derive([difference],joint)`, `prove derive([difference,a],joint)`, `prove force(unit,1,other(joint,repaired),0)` | `Obelisk.kernel` (line 63), `Composition.lean` | 13 accepted, by the report | [PG-003-006, PG-003-007, PG-003-008, DN-PGLA-75, DN-PGLA-49] |",
+   "reason": "the check across the packages: Part 2 of PROGRAMS.md, line 141, already states that the difference alone does not fix the product, from the same lines of Four.obl. The row gives only what that row lacks."
+  },
+  {
+   "entry_kind": "audit",
+   "index": 1,
+   "severity": "see the check across the packages",
+   "verdict": "fix",
+   "new_text": "| 1-obl-language/20261222-repo-obelisk-obl-foundations/obl-direction-29580 (its own six programs) | less, and some judgments are empty or typed in | 29 judgments in five programs (Order 5, Wire 4, Requests 8, NewReading 4, Local 8): on typed cases, who can send and who gives a new answer; prior, key and message do not cover the sender; the order in which lines compose; one reading tells the two changed factor pairs apart. | Only in the report, the Lean file or the script: exactly three pairs with one total effect; the order read from the product; three crossings return the pair; the least records of 16 and 81 classes; the counts over 6,561 pairs; the symmetry argument. `Factors.obl` has no judgment. Every column of Local, Requests and NewReading is typed in. Part 1 of `PROGRAMS.md` has a row for this folder on its Lean file alone, with the verdict *more than the report* (the report there is a README that names the theorems and does not state them). This row is on the programs: the two verdicts are for different files and do not conflict. | [PG-001-013, PG-001-014, PG-001-015, PG-001-017, PG-001-018, PG-001-020, DN-PGLA-22, DN-PGLA-28, DN-PGLA-29, DN-PGLA-84] |",
+   "reason": "the check across the packages: Part 1 (line 123) has a row for the folder with another verdict. The row now names that verdict and says how the two meet."
+  },
+  {
+   "entry_kind": "audit",
+   "index": 4,
+   "severity": "see the check across the packages",
+   "verdict": "fix",
+   "new_text": "| 1-obl-language/20261222-repo-obelisk-obl-foundations/obl-unified (Four.obl and Resume.obl, not read before) | less, and some judgments are empty or typed in | Four: 13 judgments on four cases, the same as sections 6, 10 and 11 of `Read.md`. Resume: 32 judgments that the columns of a generated controller equal typed-in tables on 1,024 padded inputs; one paid step in the change of format. | Only in the report: the four checkpoints and the two more bits; the costs 8 and 7, 9 and 8, 10 and 9 of resuming; world 726 and its route. That one product is needed for the change of format is in `Composition.lean` (`one_required`), not in the program. The 84 valid inputs are the ones of a typed-in column. The report itself says that the translation code is trusted. Part 1 of `PROGRAMS.md` has a row for this folder on one Lean file, with no program read and the verdict *same as the report*. This row is on the two programs: the two verdicts are for different files. | [PG-003-006, PG-003-007, PG-003-012, PG-003-013, DN-PGLA-43, DN-PGLA-45, DN-PGLA-48, DN-PGLA-49, OB-EARLY-1-036] |",
+   "reason": "the check across the packages: Part 1 (line 125) has a row for the folder with another verdict. The row names it and says how the two meet."
+  }
+ ],
+ "bearing_verdict": "Right in substance: nothing in the 146 programs, the Lean files or the reports contradicts the main statement, and A1 needs no change (A1.md line 129 says refuted of the claim; the verdict table at main.md line 3226 refutes \"always determines\"). Checked against the sources: the exact condition (Probe.lean lines 35 and 51 of obl-forced-29580; reader.py lines 48 and 50; main.md lines 3064 and 3068), the count of 16 of the 32 words (my own count over the 146 files, with the 32 tokens of dict.json), the two programs that the runtime reads (runtime.py lines 23, 35 and 123), and the limit of the solver (Settlement.md line 153). One condition is missing in point (1): where the graph alone fixes the next graph, every permitted turn leaves the graph unchanged. With it the boundary bears on the open point in the right way: the comparison graph fixes its successor only where the turn changes nothing.",
+ "missed_by_the_writer": "(1) The folder house-29203/network/sovereign holds a page text, view.js lines 6, 10 and 27 (page \"Causal nets\", linked in Runtime.md line 3; built by web.py line 4 from causal.py), that shows Fresh, Signed, Odd and TwoCopies and says what they state. The writer searched for the file names only and wrote \"no report in the folder\" in four rows, one audit row and one addition. No evidence record holds those lines. (2) The record ST-B009-009 (pnp-ceiling/README.md line 71: the lower-bound problem remains) was in the index and is used in neither addition on that study. (3) The report of obl-forced-29580 states the rule of the seven participants in words (reader.py line 59; main.md lines 3131 to 3133): a positive comparison, a neighbour of the receiver with exactly one contact, exactly one common neighbour with fewer contacts than the actor. That is the rule of [RS-B3-05], and Fresh.obl has the same first graph (rows 8, 48, 88, 101, 102, 90, 60) and the same three sends as banks/seven0.obl: this supports the sentence of B3.md line 28 that the thread marks as \"my reading\". (4) Four additions change what the sentence after them points to: B3.md line 38 (\"This holds ... marks it proved\", after addition 7), line 48 (\"the test is a cover\", after addition 8), line 42 (\"In the words of the same family\", after addition 9: no fault filed, the assembler should name the family there), B2.md line 106 (\"gives no bound either\", after addition 12). (5) PROGRAMS.md already has rows that the new rows meet: line 161 (the same result as row 13), lines 141 and 162 (Four.obl, row 16), lines 146 and 160 (Direction.obl, row 1), lines 159 and 160 (Local.obl and Requests.obl, rows 10 and 11); its audit lines 123 (obl-direction-29580, \"more than the report\", 0 programs read) and 125 (obl-unified, \"same as the report\", 0 programs read) are replaced by audit rows 1 and 4, which rest on the programs. (6) The same answer gives the exact condition its own verdict, \"Verdict — PROVED\" (main.md line 3082), which the final table of that answer does not list; the dated list of 3.11 could say so.",
+ "verdict": "Accept with the fixes: 41 entries checked, 18 faults (0 high, 5 medium, 13 low). The four corrections are right against the sources and agree with the verdicts of 21 December; correction 1 must take back the two conditions that the source states (the graph stays unchanged; a turn needs a positive contact). All 89 evidence records of the package are exact at their lines; every id prints; every quote is word for word. No addition repeats a result that a part file already holds."
+}

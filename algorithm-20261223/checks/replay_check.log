@@ -1,0 +1,32 @@
+ 1 PASS guarded adjacent crossing, future classes n=1..6 = [1, 2, 7, 50, 788, 26282] (source: 1,2,7,50,788,26282)
+ 2 PASS block formula N(n), n=1..10 = [1, 2, 7, 50, 788, 26282, 1771437, 237243586, 62930459236, 33085864561012]; matches brute force for n<=6, and the recurrence values 1771437, 237243586, 62930459236, 33085864561012 for n=7..10
+ 3 PASS fixed-width memory for n=6: ceil(log2 26282) = 15 bits (source: 15)
+ 4 PASS Task 85 worst-case depths from scratch: {'answer': 2, 'both ready': 3, 'restore': 6} (source: 2, 3, 6)
+ 5 PASS world 726: orders 12 and 21 leave tables 885 and 404; request 0 replies 1 and 0 (source: 885 and 404, request 0 distinguishes them)
+ 6 PASS 16 term functions; survivors ['F=y (passive exchange)', 'F=x xor s(x xor y)']; active ones ['F=x xor s(x xor y)'] (source: exactly two, only x xor s(x xor y) active)
+ 7 PASS compression defect: D = I-(PTP)^2 = PT(I-P)TP = L*L on ran P (300 random cases)
+ 8 PASS when PTP=0, (JT)^2 = -I on ran P + T ran P with J=2P-I (100 random cases)
+ 9 PASS pooled counts: self-pair net count (a+ - a-)^2, and t^2-x^2-z^2 = 4(AD-B^2) = 4 sum (a_i b_j - a_j b_i)^2 (2,000 cases)
+10 PASS labelled posets on 0..4 points [1, 1, 3, 19, 219] (source: 1,1,3,19,219); ideal differences = convex sets; all 2^m patterns iff no 3-chain
+11 PASS all 33867 graphs to six positions: K-row decoder exists iff K(K(B))=B iff every positive pair has an outside witness
+12 PASS positive-closed graphs n=1..6 [1, 1, 2, 11, 66, 361], with isolated triangle [0, 0, 1, 10, 65, 360] (source: 1,1,2,11,66,361 and 0,0,1,10,65,360); decoder fails iff isolated triangle
+13 PASS one continuing actuator, both wirings: [(97, 119, 29), (97, 119, 29)] (states, edges, classes); pair counts [9409, 2815, 981, 777, 765, 761, 761] (source: 97, 119, 79/14/4, 9409..761, 29 classes)
+14 PASS phase n(t)=n(s)+1 mod 4 on every legal edge of both wirings; image sizes [97, 72, 56, 43, 35, 33, 32, 32, 32] (source: 97,72,56,43,35,33,32,32,32)
+15 PASS frame-query census: 18 triples, 12 eligible; depths 1..5 [50, 1264, 1542, 1038, 18], never 184; never-resolved = fixed by a frame turn (184) (source: 50,1264,1542,1038,18 and 184)
+16 PASS selector obstruction: table q/c {(0, 0): 63, (0, 1): 56, (1, 0): 72, (1, 1): 64}, every positive turn flips c and keeps q, closure sizes [8, 24, 78, 136], max matching 240 of 255, singular lines 1575 with {35} per point, S=16 (source: 63/56/72/64, 8->24->78->136, 240, 1,575 and 35, S=16)
+17 PASS wiring: 12 states, 1296 full tables, 81 rules on the eight O/D states; predecessor 64/4, no-undo 256/16, both 16/1; survivor is the cycle O->D'->O'->D->O: True (source: 1,296; 81; 64/4; 256/16; 16/1)
+18 PASS fusion: other surviving decoders 0,0,0; XOR cases 24,72,56, each with a common field u(h) (domains 2x2x2, 2x2x3, 3x2x2)
+19 PASS only two invariant alternating comparisons on wires, n = 3, 4, 5 endpoints: [2, 2, 2] forms, equal to silence and shared-incidence parity: [True, True, True]
+20 PASS prime power means: p=7, m=15 witness has equal means 4,20,112,668,4144 and sixth means 184820/7 vs 26396 (difference 48/7): True; p=5 bounded search over 10977 m-lists with entries 1..7: 0 counterexamples; doubling any of 52 nonconstant 5-lists evades it at m=10, as stated
+21 PASS quarter turn: 4 bijective shift rules, single four-cycle only for f table [(1, 1, 0, 0)] (f(a,b)=1 xor a); the swap (f=a) is bijective with split orbits
+22 PASS permission entropy: Pr(J)=2^-c(J), c=m-|J|+|max J|, and H(J)=sum over x of 2^-(number above x), on all 243 posets to 4 points; two-level orders give 2^a+2^b-1 records, H=b+a*2^-b and the stated spectrum Z(q)
+23 PASS entropy = sum h2(p_i) I_i - DTC with DTC >= 0; squared orthogonal residual = 2p(1-p)I; at fair input H(Y)+DTC = 2 sum of residuals; OR of two of four fair bits: H=0.811278, total influence 1, DTC=0.188722
+24 PASS the fair entropy minimum at saturated width m is at most ceil(log2 m)+1 for m = 2..199 (logarithmic despite 2^m differences)
+25 PASS cone chart: 1=d^2+V+U and 0<=d<=r<=1 always; cone r=d exactly when every record forces the answer (1009 cases); cylinder r=1 exactly when the record is independent (1699 cases); I-W^2=(delta/2)[[1,-1],[-1,1]], failed return delta/2, delta=1 exactly at maximum entropy
+26 PASS finite case of the geometry criterion: no coalescence, onto, distance-preserving and invariant inner product agree in 400 of 400 random machines (235 with all four, 165 with none)
+27 PASS transfer theorem: 771 connected graphs on 2-5 vertices, 55894 edge patterns, 7521 graph/endpoint choices, 1842 force a changed cycle, 5679 permit a silent route, Laplacian test agrees with cuts: True; four frames 512 of 4,096 pairs keep the return pattern; complete graphs 3..9: silent pair exactly for odd n: True (source: 771, 55,894, 7,521, 1,842, 5,679; 512)
+28 PASS history shows in two-step statistics only: fixed shift {2: Fraction(1, 2), 4: Fraction(1, 2)}, fresh shifts {2: Fraction(1, 4), 3: Fraction(1, 2), 4: Fraction(1, 4)} (source: 1/2,0,1/2 and 1/4,1/2,1/4)
+29 PASS meeting algebra: each side's gap = 4*link^2; a meeting b->other(a,b) on unlinked sides gives link = u0*u1*(v0^2-v1^2); a side forced on X stays unchanged and the other side takes its sign (acts back); forgetting the X lean raises the gap by x^2
+30 PASS symmetry is recovery on 4 points (all R with 3 values, all binary Q): True; 3-input cost by products: 16 free, 112 one, 128 two, 0 more (sibling: 16, 112, 128, 0)
+
+30 of 30 replays pass

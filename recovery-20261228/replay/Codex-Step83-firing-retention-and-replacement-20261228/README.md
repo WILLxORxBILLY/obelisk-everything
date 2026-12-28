@@ -1,0 +1,2 @@
+# Obelisk recovery increment — Step 83 (Dec 28)
+Open AUDIT.md for the corrected result and independently verified mathematics. INDEX.md/INDEX.json map exact source bytes by commit, path, Git blob and SHA-256. Four commits, 27 version/path receipts (21 unique blobs), eight final paths, five prior preimages. Commit metadata and comparison are included. Python verification and log are independently written. Source-reported held Ellis work is explicitly not counted as recovered. This archive is a later-research continuation, not original native overnight dialogue.

@@ -1,0 +1,16 @@
+== witnesses printed in the Beal record, recomputed exactly
+ p=7,m=15 means 1..5 equal: True [4, 20, 112, 668, 4144]
+ sixth means: 184820/7 26396 difference 48/7
+ decoder on A (7 powers needed: uses 1..6): p | on B: not-p
+ k=3 pair: products 1260 1587600 =1260^2: True | means ['73/2', '2809/2', '113077/2'] ['73/2', '2809/2', '113293/2']
+ degree-7 pair: sums 1..6 equal: True | products equal: True | 7th difference: 121197197721600
+ degree-8 pair: sums 1..7 equal: True | products equal: True | 8th difference: -2470051584000
+ U,W: product 96 96 sums 15 15 squares 69 81 cubes 345 555
+== decoder, every list in a box
+ p=5: 1992 length-5 lists and 7721 other lists, decoder errors 0, shared records 0
+== decoder, random lists
+ p=5: 20000 random length-p lists and 20000 random other lists (scaled and shifted by rationals with p in them), decoder errors 0
+ p=7: 20000 random length-p lists and 20000 random other lists (scaled and shifted by rationals with p in them), decoder errors 0
+ p=11: 6000 random length-p lists and 6000 random other lists (scaled and shifted by rationals with p in them), decoder errors 0
+ p=13: 3000 random length-p lists and 3000 random other lists (scaled and shifted by rationals with p in them), decoder errors 0
+TOTAL DECODER ERRORS: 0

@@ -1,0 +1,13 @@
+full rank 4               4800 double steps: two-step sum of logs fell 1 times, only from largest/smallest >= 2e+09 (one step at a time: 9); worst final departure from equal weight 4.4e-16
+full rank 6               4800 double steps: two-step sum of logs fell 0 times (one step at a time: 0); worst final departure from equal weight 4.4e-16
+full rank 8                720 double steps: two-step sum of logs fell 0 times (one step at a time: 0); worst final departure from equal weight 4.0e-15
+edges 5 marks             4800 double steps: two-step sum of logs fell 1 times, only from largest/smallest >= 9e+03 (one step at a time: 25); worst final departure from equal weight 4.4e-16
+edges 7 marks             4800 double steps: two-step sum of logs fell 0 times (one step at a time: 2); worst final departure from equal weight 6.7e-16
+edges 9 marks             4800 double steps: two-step sum of logs fell 2 times, only from largest/smallest >= 2e+05 (one step at a time: 4); worst final departure from equal weight 2.2e-12
+quadratic 10 (rank 4)     4800 double steps: two-step sum of logs fell 2 times, only from largest/smallest >= 8e+13 (one step at a time: 19); worst final departure from equal weight 4.4e-16
+quadratic 28 (rank 6)     4800 double steps: two-step sum of logs fell 2 times, only from largest/smallest >= 1e+04 (one step at a time: 12); worst final departure from equal weight 1.7e-14
+quadratic 36 (rank 6)     4800 double steps: two-step sum of logs fell 0 times (one step at a time: 0); worst final departure from equal weight 5.6e-16
+quadratic 120 (rank 8)     720 double steps: two-step sum of logs fell 0 times (one step at a time: 0); worst final departure from equal weight 2.2e-16
+quadratic 136 (rank 8)     720 double steps: two-step sum of logs fell 0 times (one step at a time: 0); worst final departure from equal weight 2.2e-16
+one qubit: two steps return the same shares, so the sum of logs is exactly conserved (200 random points): True
+PASS every start, however lopsided, ended at equal weight on every family tested; the two-step sum of log shares fell, in random sampling, only from very lopsided shares (a targeted search finds falls from ratio 44: region_counterexample_check.py)

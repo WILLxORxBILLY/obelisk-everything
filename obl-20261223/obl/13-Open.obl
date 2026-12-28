@@ -1,0 +1,21 @@
+# 13. A1, what it does not settle: which of the two acts. Register: F13, F18; D7's A2.
+# a and b are other. c is other to b only.
+model Open {
+  port [a, b, c]
+  compare = [[0, 1, 0], [1, 0, 1], [0, 1, 0]]
+}
+# If a acts on b, then a stays and b becomes a+b. If b acts on a, then b stays and a becomes a+b.
+# Case 0: a acts. Case 1: b acts
+case became = [turn(a, b), turn(b, a)]
+case stayed = [a, b]
+read who = [0, 1]
+read none = [0, 0]
+# What comes out is the same, to every probe
+prove force(none, 0, compare(a, became), 1)
+prove force(none, 0, compare(b, became), 1)
+prove force(none, 0, compare(c, became), 1)
+refute covers([compare(a, became), compare(b, became), compare(c, became)], who)
+# So nothing in the result says who acted
+prove force(none, 0, who, "free")
+# The one who stayed is different, and c can tell. So the choice matters later, and A1 does not make it
+prove covers(compare(c, stayed), who)

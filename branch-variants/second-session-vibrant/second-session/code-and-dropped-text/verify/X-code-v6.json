@@ -1,0 +1,116 @@
+{
+ "key": "X-code-v6",
+ "check_tool": "python3 -I S/tools/bw_check.py claims/X-code-v6.jsonl --field quote --show 60 -> {'exact': 61}; 0 missing, 0 no-such-file, 0 bad-record. Same result as the reader reported.",
+ "claims_checked": 61,
+ "refuted": [
+  {
+   "id": "X-code-v6-038",
+   "why": "The claim says coarsest(states, obs, ops) is THE one general-shaped routine in the engine. That uniqueness is false. blind(L, R) takes any law matrix and any reading matrix and is called on many different built sheets, not only the eight hosts. _nullspace(rows, ncols) takes any rational matrix and returns an explicit basis of what the reading cannot see. rank(rows), containment(table, bins) and recover(bands, x, y) are also written for any input of their kind. What the claim says about coarsest itself is right. The reader's wider finding still stands: none of these takes a table of cases plus a record and hands back a colliding pair with a check on a required target.",
+   "evidence": "2-core-and-proofs/20261222-repo-obelisk-v6/engine/arena/check_certs.py:475"
+  }
+ ],
+ "weakened": [
+  {
+   "id": "X-code-v6-035 (and report: 'Nothing searches for a pair'; summary: 'find a colliding pair: not computed')",
+   "why": "True for evaluate.py: PREP_I and PREP_II are constants. Too strong for the engine as a whole. In the linear setting collisions are computed: check_certs.py line 529 does ker = _nullspace(R, N) and gets n*n explicit differences that the pooled reading never sees on FlatMeridian; interval_read.py lines 43-52 build, for each dropped band, two tables that give the same reading everywhere else. Both run only on built-in cases and only feed assertions."
+  },
+  {
+   "id": "X-code-v6-037 (and report table row 3)",
+   "why": "blind(L, R) does not return a dimension. It returns the rank ladder and a basis of the seen space (observe.py lines 85-88); callers compute N - ranks[-1]. in_blind(W, v) at line 91, which tests whether one given difference is never seen, is not mentioned."
+  },
+  {
+   "id": "X-code-v6-017 (report table row 1; summary 'fixed rule, not an input ... Component.allowed')",
+   "why": "TwoSetpointAdmissible is a fixed rule, as claimed. Component.allowed is not: it is a field of the structure Component (Interface.lean lines 55-58), so every theorem in that file takes the permission rule as an input over any types. Hierarchy.lean line 30 also makes Admissible a per-host field. So in the Lean, step 1 is fixed only for the locked geometry and is supplied for state machines."
+  },
+  {
+   "id": "X-code-v6-044",
+   "why": "The six scripts are what the gate runs, not 'the engine's entry points'. The engine has 110 files with an `if __name__ == \"__main__\"` block. evaluate.py, observe.py, interval_read.py and consolidation.py are each runnable on their own."
+  },
+  {
+   "id": "report: 'Engine scripts take at most a lattice size'",
+   "why": "Mostly sizes and flags, but not only. engine/memory check scripts take file paths (--state, --output; verify_cover.py line 80), capacity_budget.py takes a rational --qualified-reading, write_reset/propagation.py takes a host name. None takes a table of cases, so the reader's conclusion is unchanged."
+  },
+  {
+   "id": "X-code-v6-057",
+   "why": "The inference that the gate stops at `git rev-parse` is doubtful where this copy sits. The copy has no .git of its own, but it lies inside the collection's own git checkout, and git looks in parent folders, so that line would find the parent repository (I infer; nothing was run). The gate would still need Lean, which is not present."
+  },
+  {
+   "id": "X-code-v6-029 (and report: 'v6 is an earlier, different body of work')",
+   "why": "For the Interface part this understates the tie. OPEN.md line 2695 opens a section 'Checked forgetting' whose lane is 'the Obelisk language note', and lists Interface.lean as that lane's proved core. MemoryKinds.lean line 24 calls its worked example 'the approval workflow of the language note'. So this part of v6 was written as the Lean port of the language note's line of work, not apart from it."
+  },
+  {
+   "id": "X-code-v6-030 (summary: 'corollary C82, line 2218')",
+   "why": "Line 2218 is in section 5, item 'T-L. Composition of forgetting: the language of components', under 'What a general theory still needs'. C82 itself is at line 1552 (claim 031). T-L's status line points to C82, so the link is fair, but the line cited is not C82."
+  },
+  {
+   "id": "X-code-v6-054",
+   "why": "The root lakefile has a third outside dependency the claim leaves out: checkdecls, fetched from GitHub (lakefile.toml lines 25-28). Mathlib comes in through Physlib, as claimed."
+  },
+  {
+   "id": "X-code-v6-041",
+   "why": "Small. coarsest() is called four times (lines 69, 70, 79, 80): with the twist, the braid, twists of any pair for n = 2..7, and the identity step as the null control. Not only 'twist steps'."
+  },
+  {
+   "id": "report: '2,367 files'",
+   "why": "The folder holds 2,417 files on disk, and the collection log says 2,417. 2,367 is the number of distinct file contents in the index."
+  }
+ ],
+ "missed": [
+  {
+   "what": "OPEN.md has a section 'Checked forgetting: what a component must remember for a boundary contract', lane 'the Obelisk language note'. It says: 'The checker and the `authorization-workflow.json` fixture the note names are not on this machine; the fixture is rebuilt in `checks.py` §1 and in `MemoryKinds`.' So v6 itself records that a checker program exists elsewhere and is not in v6. checks.py is not in v6 either.",
+   "evidence": "2-core-and-proofs/20261222-repo-obelisk-v6/OPEN.md:2697"
+  },
+  {
+   "what": "A worked example of the test on one built-in state machine, in Lean: `approval` (six states, four actions), `tests` (five separating words given by hand), `separated` (proved by `decide`, so the Lean kernel checks all pairs), `approval_index` (no two states can be merged), `boolean_fails` (a named colliding pair and the one action, select v2, that separates it). The same contract is in core at InterfaceComposition.lean lines 304-346. This is the nearest v6 has to a collision plus the probe that separates it.",
+   "evidence": "2-core-and-proofs/20261222-repo-obelisk-v6/ObeliskV6/Analysis/Memory/MemoryKinds.lean:148"
+  },
+  {
+   "what": "One complete chain of steps 2 to 5 for a fixed case, in Lean: pooledMean_cannot_predict_depth_product applies snapshot_cannot_predict to the four-bin colliding pair, with the depth product as the required target. The reader lists the two pieces but not that they are joined.",
+   "evidence": "2-core-and-proofs/20261222-repo-obelisk-v6/core/Obelisk/Readings/Counterexamples.lean:52"
+  },
+  {
+   "what": "_nullspace(rows, ncols): exact basis of everything a linear reading cannot see. Used in the gate at line 529 to get the n*n unseen differences on FlatMeridian.",
+   "evidence": "2-core-and-proofs/20261222-repo-obelisk-v6/engine/arena/check_certs.py:475"
+  },
+  {
+   "what": "check_endpoint_rank also shows each extra band is needed: for every dropped band it builds two probability tables that agree on every other reading (sizes 1 to 8). This is steps 3 and 5 for one fixed family, by formula.",
+   "evidence": "2-core-and-proofs/20261222-repo-obelisk-v6/engine/arena/interval_read.py:43"
+  },
+  {
+   "what": "run(h, g) computes, for the fixed pair, the first derivative order at which the pooled reading separates them (`first_order`). A computed 'least separating step' for a fixed case, the code-side cousin of shortest_replay.",
+   "evidence": "2-core-and-proofs/20261222-repo-obelisk-v6/engine/arena/evaluate.py:119"
+  },
+  {
+   "what": "The Lean side of coarsest(): Consolidation.lean (coarsest_closed), with Lumpable.lean (lumpable_iff_closes, line 72), Closure.lean (closes_iff_obstruction line 90, closes_word line 163) and Policy.lean (merge_exact line 97). These are general statements on when a merged reading stays exact under later steps. OPEN.md line 2690 lists 'The coarsest closed partition (refine the target partition until it is lumpable)' as a next step, not done.",
+   "evidence": "2-core-and-proofs/20261222-repo-obelisk-v6/core/Obelisk/Readings/Dynamics/Consolidation.lean:121"
+  },
+  {
+   "what": "`stable`: refinement stops at the first level that splits nothing. With shortest_replay this is the stopping rule of the loop, as a theorem.",
+   "evidence": "2-core-and-proofs/20261222-repo-obelisk-v6/core/Obelisk/Readings/Dynamics/Interface.lean:319"
+  },
+  {
+   "what": "A script that calls the network: it queries the arXiv API for paper titles. The reader describes engine/seam only as numerical simulators. Matters for 'could it run' and for not running it.",
+   "evidence": "2-core-and-proofs/20261222-repo-obelisk-v6/engine/seam/find.py:33"
+  },
+  {
+   "what": "The repo's standing rule that separates what the locked geometry gives from what each reading adds: 'each file adds one thing the invariants do not give and says so in its first' lines. I infer this is v6's structural cousin of 'what is forced / what is supplied'; the literal phrases are absent, as the reader says.",
+   "evidence": "2-core-and-proofs/20261222-repo-obelisk-v6/README.md:181"
+  },
+  {
+   "what": "research/ (54 Python files, not read by the reader) holds fixed exact checks on group cohomology, codes and permanents; none takes a table. Several need sympy or numpy. One reads an absolute path on another machine, so it cannot run from this copy.",
+   "evidence": "2-core-and-proofs/20261222-repo-obelisk-v6/research/abelian-blind-twist/swap_partition.py:4"
+  },
+  {
+   "what": "Program files that are not Python or Lean: one C++ search (research/categorical-overlap/fibonacci_three_search.cpp) and one Wolfram Language file. Not opened by the reader or by me beyond the name.",
+   "evidence": "2-core-and-proofs/20261222-repo-obelisk-v6/engine/arena/certs/s2/elim3.wl:1"
+  },
+  {
+   "what": "The memory gate starts other Python processes (subprocess.run on each package's replay_all.py), and it is loaded by engine/dynamics/check.py line 138. So the 'six gate checks' reach engine/memory as well.",
+   "evidence": "2-core-and-proofs/20261222-repo-obelisk-v6/engine/memory/check.py:30"
+  }
+ ],
+ "my_answer_general_or_fixed": "Lean: general. recovery_iff_constant_on_fibres, snapshot_cannot_predict and everything in Interface.lean hold for any types and any functions; in Interface the permission rule, the update and the output are all inputs. Programs: fixed at the entry points. No script accepts a user's table or record; every main runs built-in hosts, preparations, games or certificates, with sizes, flags or certificate file paths as arguments. Inside the engine several helpers are general in shape (coarsest, blind, in_blind, _nullspace, rank, containment, recover) but are called only on built-in inputs and return counts, ranks or kernel vectors to assertions, not an answer to a user.",
+ "my_map": "1 admissible: fixed for the geometry (TwoSetpointAdmissible, core/Obelisk/Primitives.lean:62); an input for state machines (Component.allowed, Interface.lean:56) and per host (PairSpace.Admissible, Hierarchy.lean:30); in code, the built-in HOSTS (hosts.py:159). 2 what survives observation: `read` (Recovery.lean:7), Component.view (Interface.lean:68), pooled and fine_pooled (evaluate.py:48, 139), rails (consolidation.py:24). 3 find a collision: by hand in Lean (SetpointPairing.lean:70, Counterexamples.lean:43, MemoryKinds.lean:176); in code, constants PREP_I/PREP_II (evaluate.py:25), a linear kernel by _nullspace (check_certs.py:475), a rank ladder by blind (observe.py:85), a formula-built pair per dropped band (interval_read.py:43). No search over a table of cases. 4 disagree on something required: Recovery.lean:7 and Obstructions.lean:234 as statements, joined once at Counterexamples.lean:52; in code, the tie/separates verdict for the fixed pair (evaluate.py:109). 5 least extra distinction: shortest_replay (Interface.lean:340) and stable (:319) as theorems; five hand-given words for the approval example (MemoryKinds.lean:158); in code, first_order (evaluate.py:119) and the band count (interval_read.py:26). 6 repeat after composition: compose_valid (Interface.lean:197), network_valid (:231), extension_iff (:290), moore_network_quotient_sound (InterfaceComposition.lean:78), closes_word (Closure.lean:163); the only program loop is inside coarsest (consolidation.py:30). Four questions: 'What is forced.' once, a comment heading (CutBits.lean:14); the other three phrases nowhere. No .obl file, no CANON.md, no recover(record, query), no 32-word language.",
+ "agrees_with_reader": "partly",
+ "notes": "All 61 quotes pass the checker. I opened 46 claims at the cited file and line and read the code; the other 15 are README or folder descriptions whose quotes match. I answered points 2 and 3 from the code before comparing. The reader's main finding holds: v6 is a Lean proof repository with a checking engine; no program takes a table and a record; Recovery.lean is one 19-line theorem built with Classical.choose; the criterion, the least separating word and composition exist as proved statements; .obl, CANON.md and Core are absent. Line numbers for compose_valid, network_valid, extension_iff, shortest_replay, Primitives, Obstructions, SetpointPairing, hosts.py and the 13 unit tests are right. One claim is refuted on its uniqueness wording only (038). The larger gap is what was missed: OPEN.md says outright that Interface.lean is the Lean core of the language note's 'checked forgetting' line and that the note's checker is not in v6, and MemoryKinds.lean rebuilds the note's approval workflow as a worked example. That makes v6 a direct source for the proved half of the account, not a separate body of work. Not read by me either: most of the 1,646 Lean files, WALL.md, most of OPEN.md and THEORY.md, most engine script bodies, the JSON certificates, blueprint/, archive/. Nothing from the collection was run, built or imported. No git command and no network. I wrote this file and one helper script, bw/scripts/X-code-v6_verify_write.py."
+}

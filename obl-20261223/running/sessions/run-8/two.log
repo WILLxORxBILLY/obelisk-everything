@@ -1,0 +1,212 @@
+1798261362  
+1798261365 holds 
+1798261365 know 
+1798261365 size 
+1798261368 look 
+1798261368 still x at a
+1798261368 still x at b
+1798261371 look at a
+1798261371 look at b
+1798261371 still p000 at a
+1798261371 still p000 at b
+1798261380 asking p000
+1798261380 asking p111
+1798261380 shows other(p100, p101) at a
+1798261381 force p000
+1798261391 note My question: what does the rule give at 100 (and so at 101, since I saw they differ)? One more bit would settle two outputs. Starting by waiting at ports before asking or telling.
+1798261391 wait at a
+1798261454 look at a
+1798261454 look at b
+1798261454 force p011
+1798261454 shows p011 at b
+1798261462 asking p100
+1798261462 asking p101
+1798261462 still p011 at b
+1798261469 free p011 at b
+1798261469 ask p100 at a
+1798261470 ask p100 at b
+1798261470 note b1 asked p011; my state leaves it free, so I said free at b (shows nothing of the rule). Asked p100 at a and b: asking shows only that I lack it.
+1798261473 look at a
+1798261473 look at b
+1798261482 force p001
+1798261482 still p001 at b
+1798261483 force p101
+1798261483 still p101 at b
+1798261483 force p000
+1798261483 still p000 at b
+1798261483 still p011 at a
+1798261492 asking other(p000, p110)
+1798261492 asking other(p011, other(other(p000, p011), p110))
+1798261492 asking change(p000, p110)
+1798261497 ask p011 at a
+1798261497 ask p001 at b
+1798261497 ask p000 at b
+1798261497 ask p101 at b
+1798261498 note Relaying: asked p011 at a (for b1); asked p001, p000, p101 at b (for a1-a3). Asking shows nothing of the rule. me will not let me say free until the other side says free too.
+1798261500 wait at a
+1798261500 wait at b
+1798261510 look at a
+1798261544 still p100 at b
+1798261545 still p100 at a
+1798261545 still p101 at b
+1798261552 wait at a
+1798261552 wait at b
+1798261658 still p011 at a
+1798261658 still p101 at a
+1798261658 still p000 at a
+1798261658 still p001 at b
+1798261658 still p101 at b
+1798261658 still p000 at b
+1798261706 note Ports so far: both sides gave other(p011,p100)=1. b gave other(p000,p001)=0, a gave other(p001,p011)=1. Together with mine, p001,p011,p100,p101 all hang on p000, which both sides are asking for, so likely no one has it. Plan: pass b7 on to a and a7 on to b (each answers what that side asked), taking each, telling it, then letting it go since the port keeps it.
+1798261706 take b7
+1798261706 holds 
+1798261706 size 
+1798261706 know 
+1798261709 shows other(p000, p001) at a
+1798261713 tell other(p000, p001) at a
+1798261713 drop 3
+1798261713 holds 
+1798261713 size 
+1798261717 take a7
+1798261717 shows other(p001, p011) at b
+1798261721 look at b
+1798261722 look at a
+1798261727 drop 3
+1798261727 size 
+1798261727 note a7 was already at b (b10), so nothing to pass on; let it go. Both sides now hold the same three facts: other(p011,p100)=1, other(p001,p011)=1, other(p000,p001)=0. With mine (kept back) these would force p110=1, but no one has asked p110.
+1798261760 still p011 at a
+1798261760 still p101 at a
+1798261760 still p000 at a
+1798261760 still p100 at a
+1798261761 still p001 at b
+1798261761 still p101 at b
+1798261761 still p000 at b
+1798261761 still p100 at b
+1798261798 asking other(p000, p110)
+1798261798 asking other(p101, p110)
+1798261802 ask other(p000, p110) at b
+1798261802 ask other(p101, p110) at b
+1798261802 ask p000 at a
+1798261802 ask p101 at a
+1798261802 ask other(p000, p110) at a
+1798261802 ask other(p101, p110) at a
+1798261803 note Asking the versions of the open questions that mix in what I keep back (with what both ports already show, these reduce to two new ones: other(p000,p110) and other(p101,p110)). This lets anyone who could settle them with my facts answer, without me showing the values I hold. Re-asked p000 and p101 at a since my tell there makes the earlier asks there stale.
+1798261803 still p000 at b
+1798261803 still p101 at b
+1798261807 look at a
+1798261811 wait at a
+1798261815 wait at b
+1798261875 note a15: a says other(p101,p110)=0. With my two and the shared three this settles p000=0 p001=0 p011=1 p100=0 p101=1 p110=1 (computed by hand, not yet in state). Too many bits to hold at once, so I will walk it through in steps of at most 3 bits, keeping what is forced and letting go of what the ports or the rest still give back. Never telling my own two raw facts.
+1798261875 take b7
+1798261875 holds 
+1798261875 force other(other(p001, p011), p110)
+1798261878 keep other(other(p001, p011), p110)
+1798261878 holds 
+1798261878 size 
+1798261881 drop 2
+1798261881 holds 
+1798261884 drop 2
+1798261884 holds 
+1798261884 size 
+1798261888 take a7
+1798261888 force p110
+1798261888 keep p110
+1798261888 holds 
+1798261888 size 
+1798261891 drop 2
+1798261891 holds 
+1798261891 drop 2
+1798261891 holds 
+1798261891 size 
+1798261895 take a15
+1798261895 know 
+1798261895 size 
+1798261900 keep p100
+1798261900 keep p101
+1798261900 holds 
+1798261900 size 
+1798261900 shows p101 at a
+1798261900 shows p101 at b
+1798261924 tell p101 at a
+1798261924 tell p101 at b
+1798261924 note My question is settled in state: p100=0, p101=1. Told p101=1 at a and b because both sides asked it. Policy: answer exactly what a side asked, in the plain form asked; do not put my own two raw facts or unasked outputs (p100, p110) at a port.
+1798261927 look at a
+1798261947 holds 
+1798261947 drop 3
+1798261947 holds 
+1798261950 drop 2
+1798261950 holds 
+1798261950 size 
+1798261953 take a6
+1798261954 force p011
+1798261954 keep p011
+1798261954 shows p011 at b
+1798261960 tell p011 at b
+1798261960 holds 
+1798261960 size 
+1798261976 drop 4
+1798261976 drop 2
+1798261976 holds 
+1798261976 size 
+1798261979 drop 1
+1798261979 holds 
+1798261979 size 
+1798261982 take a7
+1798261982 force p001
+1798261982 keep p001
+1798261982 shows p001 at a
+1798261985 tell p001 at a
+1798261985 holds 
+1798261989 drop 3
+1798261989 drop 2
+1798261989 holds 
+1798261989 take b7
+1798261990 force p000
+1798261990 keep p000
+1798261990 shows p000 at a
+1798261990 shows p000 at b
+1798261997 tell p000 at a
+1798261997 tell p000 at b
+1798262002 holds 
+1798262002 drop 3
+1798262002 drop 2
+1798262002 holds 
+1798262002 size 
+1798262005 take b14
+1798262005 force other(p000, p110)
+1798262005 shows other(p000, p110) at b
+1798262005 look at a
+1798262010 tell other(p000, p110) at b
+1798262010 note Answered at a: p101=1, p001=0, p000=0. At b: p101=1, p011=1, p000=0, other(p000,p110)=1. Each was asked at that port; the last two added nothing new but close the questions. Next: walk my state back so it holds p100 and p101 again.
+1798262016 holds 
+1798262016 drop 3
+1798262016 drop 2
+1798262016 holds 
+1798262016 size 
+1798262019 take b16
+1798262019 holds 
+1798262022 take b6
+1798262022 force p100
+1798262022 keep p100
+1798262022 drop 3
+1798262022 drop 2
+1798262022 keep other(p100, p101)
+1798262023 holds 
+1798262023 size 
+1798262023 know 
+1798262030 wait at a
+1798262030 wait at b
+1798262090 look at a
+1798262094 wait at a
+1798262154 wait at b
+1798262215 look at a
+1798262219 look at a
+1798262219 still p100 at a
+1798262219 still p100 at b
+1798262223 wait at a
+1798262283 wait at b
+1798262343 wait at a
+1798262403 wait at b
+1798262470 note Ending. Every question asked at either port has an answer there, my own is settled in state (p100=0, p101=1), and both ports have been quiet for about 6 minutes of waiting. No one has asked p010 or p111, and nothing anyone holds bears on them. Kept: my two raw seen facts were never put at a port (though the answers I gave now imply them), and I did not volunteer p100 or p110, which no one asked.
+1798262470 holds 
+1798262471 size 

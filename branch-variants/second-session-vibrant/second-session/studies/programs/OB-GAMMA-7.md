@@ -1,0 +1,33 @@
+## 3-studies/otherness/gamma-necessity-01a2913b
+- **What the programs are:** one listed, `Small.obl`, self-contained. Dictionary form (`model`, `port`, `compare` matrix, `case`, `read`).
+- **What is declared:** 8 ports, an 8x8 table, 119 cases. By my reading of the case names, they are exactly the nonzero preparations with q=0.
+- **What is built:** eight actor bits a0..a7 = "first positive contact in order B..H"; a7 is always 0, so J never acts. Next-contact rows next0..next7. 128 `change` (120 monomials, 8 in `positive`); `other`, `turn`.
+- **What is judged (3):** `force` that the emitted actor is positive; `compile` of the actor view under seven turns (no J) gives 91 classes; `reuse` of that quotient. [001-003]
+- **In Lean:** none listed.
+- **What result this carries:** the report is `Free.md`, not `Report.md`. Its row "119-sector, 2 feasible sets, 91 classes, BCEFGHI" and its sentence "Small.obl ... verify named realizations". The program states less: one realization with 91 classes. It says nothing about 91 being the minimum or about only 2 sets being feasible.
+- **Beyond the report:** next0..next7 are built but never judged. No contradiction found.
+- **Not read:** nothing in this file.
+
+## 3-studies/otherness/gamma-reduction-01a2913b
+- **Programs:** six `.obl`, dictionary form, self-contained. `Lift.obl` uses literal bit lists instead of ports.
+- **Declared:** 8x8 table M (rows 76,84,59,181,110,156,147,104). 256 cases (`Field`, `Four`, `Polar`, `Select`). `Lift`: 270 named cases, 9 input lists. `Dispute`: a few named vectors.
+- **Judged (16):**
+  - `Field` (7): q has 2 classes, reusable, reversible; probe B needs 256, reusable and reversible; bare B not reusable. 16 `change`. [004-006]
+  - `Four` (0): only builds `quad`, 4 `change`. [007]
+  - `Polar` (3): quad XOR q XOR parity is constant; q and c do not determine each other. 20 `change`. [008-009]
+  - `Dispute` (4): choice free without test, forced by the contact G difference. 0 `change`. [010]
+  - `Lift` (1): chosen actors have odd positivity on all 270. 510 `change`. [011-012]
+  - `Select` (1): positivity equals "some contact on" up to a constant. 271 `change`. [013]
+- **In Lean:** 0 `sorry`, 0 `axiom`, 0 `native_decide` in all.
+  - `Bound` (Mathlib Finset): four counting lemmas; 135/120/15 do not appear. [014-015]
+  - `Compression` (Mathlib Ring): averaging forced; half and quarter identities. [016-017]
+  - `Lift` (Std): 270-row table is positive, covers 255 originals, is a permutation. [018-019]
+  - `Dispute` (ForceDictionary, StandardComplexity): 18 certificate theorems. [020-021]
+  - `scratch/prelim`: `#check` only. [022]
+- **Against `Report.md`:** `Lift.obl` and `Select.obl` state less. Neither judges distinct outputs (permutation) or minimality. "Only the conserved quadratic ... two classes" matches `Field`. The "other seven" probes are not in `.obl`.
+- **Beyond the report:**
+  - The `quarter` theorem puts no condition on t: the middle mixing sign drops out.
+  - The `Lift.lean` permutation is 133 two-cycles and one four-cycle (H, I).
+  - `Dispute.lean` force theorems use typed two-entry tables; no theorem links them to the computed profiles.
+  - `covers(blank,...)` shows only constancy; zero follows at the origin by my reading.
+- **Not read:** nothing (identical opening lines of `Four`, `Polar`, `Select` were matched by script against `Field`).

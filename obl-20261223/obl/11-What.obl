@@ -1,0 +1,35 @@
+# 11. A1, second part: what an interaction does. Register: F2, F8, F18.
+# One actor a, and four possible targets: neither, a, b, both. A rule says, for each target, add a or leave it.
+# That is 16 rules. Each case is one rule. Nothing about the rule is assumed.
+model What { case 16 }
+read one = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read on_neither = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read on_a       = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read on_b       = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read on_both    = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+
+# Two targets x, y keep their comparison exactly when: rule(x) and other(a,y)  =  rule(y) and other(a,x).
+# a is other to b and to both. a is silent to neither and to itself.
+#   neither with b, neither with both:  rule(neither) = 0
+#   a with b, a with both:              rule(a) = 0
+#   b with both:                        rule(b) = rule(both)
+read keeps = change(change(other(one, on_neither), other(one, on_a)), other(one, other(on_b, on_both)))
+
+# If every comparison is kept, a silent target is never touched, and the two others are treated alike
+prove force(keeps, 1, on_neither, 0)
+prove force(keeps, 1, on_a, 0)
+prove force(keeps, 1, other(on_b, on_both), 0)
+# What is left is one bit: does anything happen at all
+prove force(keeps, 1, on_b, "free")
+
+# If anything happens at all, the whole rule is forced: add a exactly to what is other to it. That is the turn
+read something = other(one, change(change(other(one, on_neither), other(one, on_a)), change(other(one, on_b), other(one, on_both))))
+read real = change(keeps, something)
+prove force(real, 1, on_neither, 0)
+prove force(real, 1, on_a, 0)
+prove force(real, 1, on_b, 1)
+prove force(real, 1, on_both, 1)
+
+# Leave out "comparisons are kept", and nothing is forced
+prove force(something, 1, on_a, "free")
+prove force(something, 1, on_b, "free")

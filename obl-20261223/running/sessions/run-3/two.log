@@ -1,0 +1,129 @@
+1798249460  
+1798249463 holds 
+1798249463 know 
+1798249463 look 
+1798249468 force p000
+1798249468 asking p000
+1798249468 shows p000
+1798249468 still p000
+1798249469 force p011
+1798249469 asking p011
+1798249469 shows p011
+1798249469 still p011
+1798249469 force p010
+1798249469 asking p010
+1798249469 shows p010
+1798249469 still p010
+1798249469 force other(p000, p011)
+1798249469 asking other(p000, p011)
+1798249469 shows other(p000, p011)
+1798249469 still other(p000, p011)
+1798249470 force other(p001, p011)
+1798249470 asking other(p001, p011)
+1798249470 shows other(p001, p011)
+1798249470 still other(p001, p011)
+1798249470 wait 
+1798249530 look 
+1798249534 note My question: which rule is it, all eight outputs? I hold three relations and no single output, so five independent facts are missing. First p011 and p000: with those two, p001, p101 and p100 follow from what I hold. p010, p110, p111 I have nothing on.
+1798249535 ask p011
+1798249535 ask p000
+1798249535 wait 
+1798249535 look 
+1798249536 wait 
+1798249538 look 
+1798249543 force other(other(other(p000, p001), other(p010, p011)), other(other(p100, p101), other(p110, p111)))
+1798249543 shows other(other(other(p000, p001), other(p010, p011)), other(other(p100, p101), other(p110, p111)))
+1798249543 force other(other(p001, p011), other(p100, p101))
+1798249543 shows other(other(p001, p011), other(p100, p101))
+1798249543 force other(p001, p011)
+1798249544 shows other(p001, p011)
+1798249544 force other(p100, p101)
+1798249544 shows other(p100, p101)
+1798249544 force other(other(p000, p011), p101)
+1798249544 shows other(other(p000, p011), p101)
+1798249544 asking other(other(p000, p010), other(p110, p111))
+1798249544 asking other(p110, p111)
+1798249550 free other(other(other(p000, p001), other(p010, p011)), other(other(p100, p101), other(p110, p111)))
+1798249550 tell other(p001, p011)
+1798249551 tell other(p100, p101)
+1798249551 note Someone asked the parity of all eight. It is free for me, so I said so. I told p001/p011 differ and p100/p101 differ: they cancel, so the parity comes down to p000,p010,p110,p111. I hold the third relation for now; it does not bear on the parity.
+1798249551 wait 
+1798249551 look 
+1798249552 wait 
+1798249564 look 
+1798249564 still p011
+1798249568 take 9
+1798249568 take 10
+1798249568 take 11
+1798249568 know 
+1798249568 shows other(other(p000, p011), p101)
+1798249568 shows p011
+1798249568 asking p010
+1798249568 asking other(p010, p111)
+1798249568 still p010
+1798249568 still p111
+1798249574 tell other(other(p000, p011), p101)
+1798249574 note The three answers joined with my third relation settle six outputs. The third relation was the piece that turns relations into values, so I tell it now: it answers my own first two questions for whoever reads. Only p010 and p111 are left; the parity is now 1 exactly when p010 and p111 are the same.
+1798249574 ask p010
+1798249574 ask p111
+1798249574 ask other(p010, p111)
+1798249574 wait 
+1798249574 look 
+1798249574 wait 
+1798249580 look 
+1798249580 force p010
+1798249580 still p010
+1798249580 force p111
+1798249580 still p111
+1798249580 force other(p010, p111)
+1798249580 still other(p010, p111)
+1798249580 force other(other(other(p000, p001), other(p010, p011)), other(other(p100, p101), other(p110, p111)))
+1798249580 still other(other(other(p000, p001), other(p010, p011)), other(other(p100, p101), other(p110, p111)))
+1798249585 force change(p010, p111)
+1798249585 asking change(p010, p111)
+1798249585 still change(p010, p111)
+1798249585 force change(other(one, p010), p111)
+1798249585 asking change(other(one, p010), p111)
+1798249585 still change(other(one, p010), p111)
+1798249585 force change(p010, other(one, p111))
+1798249585 asking change(p010, other(one, p111))
+1798249586 still change(p010, other(one, p111))
+1798249586 force change(other(one, p010), other(one, p111))
+1798249586 asking change(other(one, p010), other(one, p111))
+1798249586 still change(other(one, p010), other(one, p111))
+1798249586 wait 
+1798249650 note Each of p010, p111 and their difference is free for the one who answers. One kind of knowledge is left that those would not show: that one of the four remaining pairs is ruled out. Four joint questions cover it, one per pair.
+1798249650 ask change(p010, p111)
+1798249650 ask change(other(one, p010), p111)
+1798249650 ask change(p010, other(one, p111))
+1798249650 ask change(other(one, p010), other(one, p111))
+1798249650 wait 
+1798249651 wait 
+1798249656 force change(p010, p111)
+1798249656 free change(p010, p111)
+1798249657 force change(other(one, p010), p111)
+1798249657 free change(other(one, p010), p111)
+1798249657 force change(p010, other(one, p111))
+1798249657 free change(p010, other(one, p111))
+1798249657 force change(other(one, p010), other(one, p111))
+1798249657 free change(other(one, p010), other(one, p111))
+1798249657 wait 
+1798249657 wait 
+1798249664 look 
+1798249668 wait 
+1798249728 wait 
+1798249789 wait 
+1798249849 wait 
+1798249909 wait 
+1798249969 still p010
+1798249969 still p111
+1798249970 still other(p010, p111)
+1798249970 still change(p010, p111)
+1798249970 still change(other(one, p010), p111)
+1798249970 still change(p010, other(one, p111))
+1798249970 still change(other(one, p010), other(one, p111))
+1798249971 know 
+1798249971 holds 
+1798249975 note I stop here. All I had is told. The one who answers has said free to p010, p111, their difference, and each of the four joint pairs, and so have I. Neither can move the other now. Four rules remain, one for each pair of p010 and p111. I do not know if anyone else holds the port and has kept silent. No guess about p010 or p111.
+1798249975 wait 
+1798250035 look 

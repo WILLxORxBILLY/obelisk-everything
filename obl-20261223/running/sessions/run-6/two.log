@@ -1,0 +1,155 @@
+1798255049 size 
+1798255075  
+1798255078 holds 
+1798255078 know 
+1798255078 size 
+1798255081 look at a
+1798255081 look at b
+1798255081 look 
+1798255089 still p100 at a
+1798255089 still p100 at b
+1798255089 asking p100
+1798255089 asking other(p000, p011)
+1798255094 note State: p100!=p101 (bit1), p000^p011^p110=0 (bit2). Room for 1 more bit. Plan: my question is p100 (one bit settles p100 and p101 both). Waiting first to see what comes.
+1798255094 wait 
+1798255157 look at a
+1798255157 look at b
+1798255162 ask p100 at a
+1798255162 ask p100 at b
+1798255165 look at a
+1798255165 look at b
+1798255169 force p001
+1798255169 shows p001 at b
+1798255169 note b1 asks p001. My state leaves p001 free. Saying free shows only that I lack it.
+1798255169 free p001 at b
+1798255172 wait 
+1798255172 look 
+1798255175 still p100 at a
+1798255175 still p100 at b
+1798255181 asking p101
+1798255181 asking other(p100, other(other(p000, p011), p110))
+1798255181 asking other(p101, other(other(p000, p011), p110))
+1798255186 note b says p100 free. But p101 (equal to not p100 for me) and the xor-forms with p000,p011,p110 would settle it too; ask those at b.
+1798255186 ask p101 at b
+1798255186 ask other(p100, other(other(p000, p011), p110)) at b
+1798255186 ask other(p101, other(other(p000, p011), p110)) at b
+1798255189 look 
+1798255193 force p011
+1798255193 free p011 at a
+1798255193 free p011 at b
+1798255193 ask p101 at a
+1798255193 ask other(p100, other(other(p000, p011), p110)) at a
+1798255193 ask other(p101, other(other(p000, p011), p110)) at a
+1798255195 wait 
+1798255195 look 
+1798255198 wait 
+1798255210 wait 
+1798255210 look 
+1798255213 wait 
+1798255221 look 
+1798255223 still p100 at b
+1798255224 still p100 at a
+1798255237 wait 
+1798255237 look 
+1798255257 shows other(other(p000, p011), p110) at a
+1798255257 shows other(p100, p101) at b
+1798255257 still p011 at a
+1798255257 still p001 at b
+1798255296 note Both ports say all 4 versions of p100 free; quiet. Neither neighbor can settle it alone even with my facts. a asked p011, b asked p001. My facts are true, telling has no stated cost, and could settle their questions or let info chain back. Decide: tell both facts at both ports.
+1798255296 tell other(other(p000, p011), p110) at a
+1798255296 tell other(p100, p101) at a
+1798255296 tell other(p100, p101) at b
+1798255296 tell other(other(p000, p011), p110) at b
+1798255300 look 
+1798255307 force other(p001, other(p101, p110))
+1798255307 force other(p011, other(p101, p110))
+1798255310 free other(p001, other(p101, p110)) at b
+1798255310 free other(p011, other(p101, p110)) at b
+1798255310 wait 
+1798255310 look 
+1798255314 wait 
+1798255356 wait 
+1798255382 look 
+1798255391 force other(p011, other(p000, p001))
+1798255391 force other(p100, other(p000, p001))
+1798255391 force other(p000, p101)
+1798255394 note Guess only: a seems to hold something about p000^p001 (asks versions with it); b seems to hold something about p101^p110. Not known.
+1798255394 free other(p011, other(p000, p001)) at a
+1798255394 free other(p100, other(p000, p001)) at a
+1798255394 free other(p000, p101) at b
+1798255399 wait 
+1798255399 wait 
+1798255459 look 
+1798255462 still p100 at a
+1798255462 still p100 at b
+1798255463 know 
+1798255463 holds 
+1798255463 size 
+1798255468 note Now my facts are at both ports, so p100 has one version; re-ask p100 since they may combine.
+1798255468 ask p100 at a
+1798255468 ask p100 at b
+1798255468 wait 
+1798255468 look 
+1798255471 wait 
+1798255473 wait 
+1798255477 look 
+1798255489 wait 
+1798255549 look 
+1798255553 wait 
+1798255553 wait 
+1798255613 look 
+1798255616 force p001
+1798255616 force p011
+1798255616 free p001 at b
+1798255616 free p011 at b
+1798255624 wait 
+1798255624 wait 
+1798255632 look 
+1798255642 note a and b both say p100 free even with my facts. b told p101^p110=0. Take it (my last bit) so I can relay it to a, who may combine it with what a holds.
+1798255642 take b22
+1798255642 holds 
+1798255643 size 
+1798255643 know 
+1798255646 shows other(p101, p110) at a
+1798255646 tell other(p101, p110) at a
+1798255646 ask p100 at a
+1798255651 wait 
+1798255651 wait 
+1798255711 look 
+1798255715 wait 
+1798255775 wait 
+1798255791 look 
+1798255797 force other(p000, other(p011, p100))
+1798255797 shows other(p000, other(p011, p100)) at a
+1798255802 note a asks p000^p011^p100. My state forces it = 1 (d2 gives p000^p011=p110; d1 with taken fact gives p100^p110=1). The port already shows it in pieces, but one answer is one bit a can take; tell it.
+1798255802 tell other(p000, other(p011, p100)) at a
+1798255805 wait 
+1798255805 wait 
+1798255865 look 
+1798255868 wait 
+1798255889 wait 
+1798255949 look 
+1798255959 still p100 at a
+1798255959 still p100 at b
+1798255969 note Tool says quiet only if a has taken what is at the port; a may be full. Ask the remaining equal forms p110 and p000^p011 at a, cheap and shows nothing of the rule.
+1798255969 asking p110
+1798255969 ask p110 at a
+1798255969 ask other(p000, p011) at a
+1798255973 wait 
+1798255973 wait 
+1798255974 look 
+1798255982 wait 
+1798256042 wait 
+1798256102 wait 
+1798256163 look 
+1798256174 still p100 at a
+1798256174 still p100 at b
+1798256174 still p011 at a
+1798256174 still p001 at b
+1798256182 wait 
+1798256243 wait 
+1798256303 wait 
+1798256363 look 
+1798256369 note Ending. Both ports quiet on p100 for about 6 minutes after my last tell; every equal form asked and answered free at both; nothing asked of me is left unanswered. State forces p101=p110=not p100 and p000^p011=not p100; p100 itself stays free. Kept nothing.
+1798256369 holds 
+1798256369 size 

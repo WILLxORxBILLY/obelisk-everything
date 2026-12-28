@@ -1,0 +1,238 @@
+{
+ "key": "H3-position-and-gaps",
+ "faults": [
+  {
+   "severity": "high",
+   "kind": "wrong status",
+   "where": "C1.md, section 4, the position, bullet 'Step 6 is not done' (the same claim stands in A1.md section 1: 'Step 6 is where the open centre sits')",
+   "what_is_wrong": "The bullet gives step 6 a meaning that the source of the six steps does not give it, and then calls it not done. In the text of 18 December composition is reuse in a context (x star z), and the same file states the exact closure of the repeated test. Section 4 itself says that tier 2 of the second statement ('apply the test to every licensed continuation') matches row 9, which is a finished result. So step 6 is done wherever the allowed continuations are given. What is open is a different thing: the join of separate constructions, and where the continuations come from.",
+   "what_the_source_says": "7-background/.../Grand150/src/28, lines 10886 to 10938 (same file as T-alg-01): 'Suppose composition is reusable. If r(x)=r(y) but r(x*z) differs from r(y*z), then the available record cannot support the required composition by itself.' and 'When the contexts contain the identity and are closed under composition, this signature gives the coarsest reusable refinement of the original observation.' The file says this was formalized in Lean. 3-studies/whole-picture-and-reviews/earlier/theorem-audit-2026-12-12/README.md line 15: 'Equality of F persists after every allowed action by prefixing that action to the continuation. Thus the classes of F themselves form an executable deterministic state space ... This is the classical behavior quotient.' 2-core-and-proofs/.../verification/dec17-0053-all-sessions.md line 110: the program 'returns the collision, the minimum probe that repairs it, and the smallest observation-preserving quotient.' main.md line 3228-3229 (21 Dec 00:11): 'A sufficient state determines its successor under a fixed admitted action: PROVED'; 'Preservation under `reuse` extends through arbitrary finite continuations: PROVED'.",
+   "old_text": "- **Step 6 is not done.** \"Repeat after composition\" [T-alg-01] needs the output of one part to be the admitted input of the next.",
+   "new_text": "- **Step 6 has two senses. One is done.** In the text of 18 December, composition is reuse in a context. The same file gives the closure: when the contexts hold the identity and are closed under composition, the full table of answers across contexts is \"the coarsest reusable refinement of the original observation\" (`Grand150/src/28`, line 10938; formalized in Lean by that file's account). An audit of 12 December calls this \"the classical behavior quotient\". The answers of 21 December prove it again in the language: a sufficient state fixes its successor under a fixed admitted action, through every finite continuation [T-main-22]. So step 6 is done, exactly, in each model where the allowed continuations are given (row 9). The other sense is open: no text makes the output of one construction the admitted input of the next."
+  },
+  {
+   "severity": "high",
+   "kind": "not the best formulation",
+   "where": "C1.md, section 4, the position, bullet 'So:' (the main sentence of the position)",
+   "what_is_wrong": "'Exact at each step and not yet closed on itself' cannot tell apart two different works: one that never repeated the test after a step, and one that has the exact closure in every model with given continuations and lacks only the source of those continuations. The record is the second. The record also put the closure question itself through the loop on 20 to 21 December (the answer wanted was the successor), with exact results that section 4 does not cite. A stronger and supported statement exists. Also 'forced continuation' [T-spine-01] is not a name for the missing closure: in the file it names what the overnight work reduces.",
+   "what_the_source_says": "main.md line 2624: 'For the proposed determinism claim, take q to be the successor being tested.' Line 3226: 'The present comparison graph always determines which continuing expression changes: REFUTED'. Lines 3121-3159: 'Can the present configuration force its own next interaction? Yes, under an existing Obelisk construction ... The previous comparison graph determines the next interaction. That interaction creates the contact used by its successor ... The forward and reverse laws are individually deterministic. The existing primitives do not choose between them.' Line 3982: 'The Obelisk algorithm can recover it, establish the minimum record required to preserve it, and certify precisely when the expressions genuinely permit more than one direction.' Drive file HOW-THE-BREAKTHROUGHS-BECAME-POSSIBLE.md line 131 (23 Dec): 'The unifying theorem-shaped obligation is not simply another recovery characterization. The program must show whether the primitive architecture imposes the operative family of questions, the selection and persistence criteria, weights, and composition-preserving realization.' THE-OPERATIONAL-SPINE.md line 5: 'The overnight work is best understood as a progressive reduction of the resource requirements of forced continuation.'",
+   "old_text": "- So: the Obelisk algorithm is a loop that is exact at each step and is not yet closed on itself.",
+   "new_text": "- So: the Obelisk algorithm is a loop that is exact at each step, and that closes exactly inside any model whose allowed continuations are given. What is not derived is where the continuations, the admission and the choice of the next step come from, and how the separate constructions join in one model. The record put this question through the loop itself on 21 December, with the successor as the answer wanted. The comparison graph does not fix its own successor, and one bit repairs that [T-main-21]. Under one supplied rule it does: on seven participants \"The previous comparison graph determines the next interaction. That interaction creates the contact used by its successor.\" (`main.md`, line 3153). A reverse rule fits the same graphs, and \"The existing primitives do not choose between them.\" (line 3159). The work so far is the list of exact steps and of exact closures under supplied rules. The record's own names for what is missing are renewal of the interaction [ST-B110-001, ST-B112-003] and a compositional contract [O-newest-022]. A note of 23 December says it once more: the obligation \"is not simply another recovery characterization\"; the program must show whether the primitive architecture imposes the family of questions, the selection and persistence criteria, the weights and a realization that keeps composition (`HOW-THE-BREAKTHROUGHS-BECAME-POSSIBLE.md`, line 131)."
+  },
+  {
+   "severity": "high",
+   "kind": "missing",
+   "where": "C3.md, section 7, 'My reading of the order of attack', bullet 'The open centre in its smallest form'",
+   "what_is_wrong": "The bullet names as the thing to find 'one model in which one construction makes its own next admitted input'. The record already has such a model, under a supplied local rule, with its limits stated, and a counter-model to the rule being forced. None of the three new files mentions it (no hit for 'seventh' or 'seven participants' in the thread). So the open question is narrower than the bullet says.",
+   "what_the_source_says": "1-obl-language/.../participation-trace/selector/README.md line 5: 'A send can create the contact that uniquely qualifies for the next send. The seven-participant construction uses one local comparison throughout. No remembered age or external choice between enabled sends is required along the cycle. There is a limit to what this establishes. A comparison must be supplied, and an enabled interaction must occur for the graph to advance.' The same file: the proofs supply no 'law specifying when the first send happens'. main.md lines 3121-3159 (21 Dec 00:11) rechecks it and adds the reverse law and a one-bit repair. Join.md line 40 [T-fork-05]: 'This regenerates the mark for the next fork.' convergence-29203/Map.md line 186: 'A closed organization would also have to renew them after use. Which distinction made here changes which encounter is possible next, and how does that encounter restore the capacity to make another distinction?'",
+   "old_text": "- The open centre in its smallest form: one model in which one construction makes its own next admitted input, with its sign, its preparation, its partners and its permissions intact [ST-B115-008]. A proof of that, or a counter-model, would pay most.",
+   "new_text": "- The open centre in its smallest form is already built, under a supplied rule. On seven participants one local rule lets each send create the contact that alone qualifies for the next send. No remembered age and no outside choice is needed along the cycle (`participation-trace/selector/README.md`, line 5; rechecked on 21 December, `main.md` lines 3121 to 3159). The study states its limit: \"A comparison must be supplied, and an enabled interaction must occur for the graph to advance.\" A reverse rule runs the same three graphs backwards, and the primitives do not choose between the two; one bit separates them. A fork can also renew its own mark [T-fork-05]. So the open question is narrower. Is any such rule forced? And can one model keep sign, preparation, partners and permissions together, and renew them after use [ST-B115-008]? A proof of that, or a counter-model, would pay most."
+  },
+  {
+   "severity": "high",
+   "kind": "wrong status",
+   "where": "C3.md, section 7, gap 9 'Who acts'",
+   "what_is_wrong": "'Finite repairs exist, each supplied' is contradicted by the newest answer of the language conversation, which the thread itself reports in step 3.11. That answer withdraws the general need for an outside direction bit and proves when the direction is already inside the expressions. So not every repair is supplied. The gap also leaves out what that answer refutes and what it leaves not established.",
+   "what_the_source_says": "main.md (21 Dec 00:40): line 3411 'No separately stored direction bit is necessary.' Line 3632 [T-main-24]: 'Only A can send to B iff A is forced and B is free', 'a derived property of the existing transfer rule' [T-main-25]. Line 3726: 'Exactly one direction can supply a new answer iff K(A) is strictly contained in K(B) or K(B) in K(A)'; line 3928 'Strict containment of forced-question sets determines the unique direction of new answers: Proved'. Line 3929 [WRITE-UP-Q24]: 'Every complete prior pair necessarily forces one autonomous direction: Refuted for the existing implementation before the next request'. Line 3930: 'Every possible closed expression lacks an intrinsic selector: Not established'. Line 3954 [T-main-23]: 'I would withdraw the suggestion that the architecture generally requires an independently supplied direction bit.'",
+   "old_text": "9. **Who acts.** Refuted for symmetric candidates without added data. Finite repairs exist, each supplied (3.11).",
+   "new_text": "9. **Who acts.** Refuted for symmetric candidates without added data, and for the comparison graph [T-main-21]. Finite repairs exist, and most are supplied (3.11). One needs no added mark. Under the transfer rule in place, only A can send to B exactly when the answer is forced in A and free in B [T-main-24, T-main-25]. When one expression forces strictly more questions than the other, the direction of new answers is fixed before any question is chosen (`main.md`, lines 3695 to 3758). The general need for an outside direction bit was withdrawn [T-main-23]. Refuted for that implementation: that every complete prior pair forces one direction [WRITE-UP-Q24]. Not established: that every closed expression lacks a selector of its own (`main.md`, line 3930)."
+  },
+  {
+   "severity": "high",
+   "kind": "wrong status",
+   "where": "C1.md, section 4, the position, bullet 'Where it stands' (the same words 'Each is supplied' stand in A1.md row 12)",
+   "what_is_wrong": "Same fault as gap 9, in the position: 'Row 12 has finite repairs, each supplied.' The answer of 21 December shows a case where the algorithm, run on the complete expressions, finds the needed distinction already inside.",
+   "what_the_source_says": "main.md line 3982: 'The direction is already there whenever the relevant asymmetry is already there. The Obelisk algorithm can recover it, establish the minimum record required to preserve it, and certify precisely when the expressions genuinely permit more than one direction.'",
+   "old_text": "Row 12 has finite repairs, each supplied.",
+   "new_text": "Row 12 has finite repairs. Most are supplied. One is not: under the transfer rule in place, the direction is already in the expressions exactly when one side forces an answer and the other is free [T-main-24, T-main-23]."
+  },
+  {
+   "severity": "medium",
+   "kind": "wrong status",
+   "where": "C3.md, section 6, first table, row 'What happens next is a negative result, not an open question'",
+   "what_is_wrong": "'Refuted for the static table only' is too narrow. The answers of 21 December also refute it for the comparison graph and for the complete prior state of two expressions in the runtime in place. What stays not established is narrower than the row says.",
+   "what_the_source_says": "main.md line 3226: 'The present comparison graph always determines which continuing expression changes: REFUTED'. Lines 3852-3910: with every private distinction, port, previous interaction and 'the entire continuation query' granted, 'The complete prior state permits both ... They share the complete response to every possible future request ... Nevertheless, their directions differ.' Line 3929 and 3930 as above. Drive file HOW-THE-BREAKTHROUGHS-BECAME-POSSIBLE.md line 63: Direction-Probe.lean 'proves even complete present state (machine, observation and all future response data) cannot determine which enabled action occurs if enabled directions differ.'",
+   "old_text": "Refuted for the static table only. The newest text ends in a question.",
+   "new_text": "Refuted for the static table, for the comparison graph, and for the complete prior state of the runtime in place: one saved state admits two different next requests [T-main-21, WRITE-UP-Q24]. Not established: that every closed expression lacks a selector of its own. The newest text of the language conversation ends in a question."
+  },
+  {
+   "severity": "medium",
+   "kind": "wrong status",
+   "where": "A1.md, section 2, 'From version 3 to version 4', point 4",
+   "what_is_wrong": "Same fault as the row of section 6: the point names only the static table as refuted and treats the complete expression as wholly open.",
+   "what_the_source_says": "main.md lines 3852-3910 and the final table at 3918-3931 (see the fault above).",
+   "old_text": "It is refuted for the static comparison table. For a complete expression with what it retains, the newest text ends in a question [WRITE-UP-Q22].",
+   "new_text": "It is refuted for the static comparison table and for the comparison graph [T-main-21]. For the complete prior state of two expressions in the runtime in place it is refuted too: the same saved state admits two different next requests [WRITE-UP-Q24]. That every closed expression lacks a selector of its own is not established. The text ends in a question [WRITE-UP-Q22]."
+  },
+  {
+   "severity": "medium",
+   "kind": "wrong status",
+   "where": "C3.md, section 7, gap 7 'That anything happens'",
+   "what_is_wrong": "'Not established either way for a complete expression with what it retains' leaves out that one exact case is settled: for the complete prior state in the existing implementation the next request is not fixed. The gap also lacks the small form of the same demand at row 3 (the turn is selected only when a non-idle change is required), which has no gap of its own.",
+   "what_the_source_says": "main.md line 3929 (see above). main.md line 980: 'Even the existence of a unique admissible interaction cannot establish that it happens. Uniqueness determines what must happen if an enactment is required.' Line 1041: 'This would give us the unique F18 transformation established above, whenever a nontrivial transformation is required.'",
+   "old_text": "Not established either way for a complete expression with what it retains (3.11).",
+   "new_text": "For the complete prior state of two expressions in the runtime in place it is refuted as well: one saved state admits two different next requests [WRITE-UP-Q24]. Not established: that every closed expression lacks a selector of its own (3.11). Row 3 has the same demand in small: the turn is selected only \"whenever a nontrivial transformation is required\" (`main.md`, line 1041), and even a unique admitted interaction fixes what must happen only \"if an enactment is required\" (line 980)."
+  },
+  {
+   "severity": "medium",
+   "kind": "wider than the source",
+   "where": "C1.md, section 4, the position, 'What it runs on'",
+   "what_is_wrong": "'So every repair has a price in one unit' is false for the record. Repairs are priced in labels, bits, requests, paid steps, states and qubits, and the newest account says these are measured separately and need not convert. Section 4's own table says 'in labels; in paid steps at a width': two units. Also 'the cases, records and questions are built from one comparison' holds for the language; many studies run the loop on supplied models. The text of 18 December gives the careful form, which is not cited.",
+   "what_the_source_says": "THE-OPERATIONAL-SPINE.md line 7: 'measure acquisition, computation, representation, execution and irreversibility separately'; line 66: 'These three representations need not interconvert losslessly'; line 94: 'The common object here is not a single entropy formula.' Blueprint.md line 28: the same bit costs 'two requests to answer, three to keep both contacts ready, and six to restore the original frame'. Grand150/src/28 lines 10681-10687: 'These are roles. They need not be five independently supplied physical entities. A comparison table can supply alternatives, questions and records simultaneously ... But we cannot silently eliminate these roles merely by giving them the same name.'",
+   "old_text": "So every repair has a price in one unit.",
+   "new_text": "This holds in the language; many studies run the loop on a supplied model. The text of 18 December says it with care: \"A comparison table can supply alternatives, questions and records simultaneously ... But we cannot silently eliminate these roles merely by giving them the same name.\" (`Grand150/src/28`, lines 10685 to 10687). It gives one unit for the cost of building an answer: the count of paid steps, at a stated width [T-dict-21]. It does not give one unit for every repair. Memory is counted in labels or bits, inquiry in requests, and the newest account keeps these apart: \"These three representations need not interconvert losslessly.\" (`THE-OPERATIONAL-SPINE.md`, line 66)."
+  },
+  {
+   "severity": "medium",
+   "kind": "wider than the source",
+   "where": "C1.md, section 4, paragraph 'The newest account of the whole'",
+   "what_is_wrong": "The file speaks of 'the overnight work' of five lanes and of a 'recovered result', and it gives 'a coherent blueprint for' a language. The thread says it 'says what the work has given' and cuts the quote so that the work has given a language. The file also says of itself that it is a map, and that several late results are reports whose source files are missing. It is no longer the newest file of the Drive folder.",
+   "what_the_source_says": "THE-OPERATIONAL-SPINE.md line 5: 'The overnight work is best understood as ...'; line 98: 'The recovered result is a coherent blueprint for a semantics-first language with explicit operational information accounting.'; line 107: 'This is a map of which conclusions would have to be proved together, not a replacement for the underlying proof files.'; line 80: 'The late proof is a historical report until the actual file is recovered and independently replayed.' Newer files in the same folder: HOW-THE-BREAKTHROUGHS-BECAME-POSSIBLE.md, EXECUTION-SETTLEMENT-AND-RESEARCH-PRIORITY.md, RESEARCH-TRAJECTORY-AND-RECURSIVE-CONTACT.md, PROOF-BANK-AND-MEMORY-LAW.md (23 December).",
+   "old_text": "**The newest account of the whole** (22 December) says what the work has given: \"a semantics-first language with explicit operational information accounting\" [O-newest-023].",
+   "new_text": "**The newest account that calls itself the whole picture** (22 December) is about the overnight work of five lanes, as recovered. It says what that work gives: \"a coherent blueprint for a semantics-first language with explicit operational information accounting\" [O-newest-023]. It calls itself a map of what would have to be proved together, and it marks several late results as reports whose source files are missing. Four notes of 23 December in the same folder trace the earlier proofs behind it; they add no new account of the whole."
+  },
+  {
+   "severity": "medium",
+   "kind": "missing",
+   "where": "C3.md, section 7, the list of gaps (after gap 16) and the bullet on the newest question",
+   "what_is_wrong": "Three gaps that the record names have no number. (a) Persistence: every study takes it as a demand, and the newest statement of the missing proof lists 'selection/persistence criteria'. (b) Weighting: the same statement lists it. (c) Which of several different admitted interactions comes next, when no symmetry exchanges them: this is the status-table row 'What happens among indistinguishable sufficient alternatives' and the case of question Q22; gap 9 covers only symmetric candidates. The bullet says Q22 'is about gaps 9 and 10 together', which does not fit, and Q22 is no longer the record's newest statement.",
+   "what_the_source_says": "O-newest-022: the contract must force 'the relevant observation family, selection/persistence criteria, weighting and compatible joint realization'. convergence-29203/Map.md line 186: 'Treating persistence as an axiom would decide the question in advance.' Spine line 72: 'equal state count alone does not fix entropy and recurrence.' main.md lines 3880-3890: the two alternatives are AB to BC on question 00 and BC to AB on question 01; 'Both transfers supply a new answer. Both are admitted.' Line 3978-3980: 'If the required result is the complete collection, the construction above determines it exactly in the implemented model. If the required result is one particular autonomous continuation, the proof must additionally identify what distinguishes it from every other admitted continuation.'",
+   "old_text": "- The record's newest question is about gaps 9 and 10 together: does the construction force which interaction comes next, or is the whole collection of possible interactions the result [WRITE-UP-Q22]?",
+   "new_text": "- The last question of the language conversation (21 December) is about gap 17: does the construction force which interaction comes next, or is the whole collection of possible interactions the result [WRITE-UP-Q22]? The text answers one half: if the result is the whole collection, the implemented model fixes it exactly.\n\n(Add to the list of gaps:)\n17. **Which of several admitted interactions comes next.** In the runtime in place, one saved state admits two different requests; both give a new answer, and no symmetry exchanges them (`main.md`, lines 3852 to 3910). The status table asks for \"a policy or additional structure\" [T-main-27].\n18. **That a distinction must last.** Every study takes this as a demand (row 13). \"Treating persistence as an axiom would decide the question in advance.\" (`convergence-29203/Map.md`, line 186).\n19. **Which weights go with the cases.** The newest statement of the missing proof lists weighting among the four things it must force [O-newest-022]."
+  },
+  {
+   "severity": "medium",
+   "kind": "wrong status",
+   "where": "C3.md, section 7, heading of the status table",
+   "what_is_wrong": "The bullets match the 14 rows of the table (I compared each). The heading does not match the table. The table sorts the components of two assumptions of the language conversation (A1 and A2), not 'the parts' of the work: it has no row for the sign, the cone, memory, release or cost. It is a snapshot of 20:50 UTC. Later answers of the same conversation changed one row and sharpened another.",
+   "what_the_source_says": "main.md line 1010: '# 5. How far we've actually reduced A1 and A2'. Line 1024: 'Which participant acts: Requires an orientation or a symmetric interaction construction'; changed at 00:40 UTC, line 3954: 'I would withdraw the suggestion that the architecture generally requires an independently supplied direction bit.' Line 1126 (21:57 UTC): 'The previous derivation assumed that an actor could contribute only itself to another expression. I have now removed that assumption.'",
+   "old_text": "**The record's own table of status** (20 December) sorts the parts [T-main-28, T-main-27]:",
+   "new_text": "**A table of status in the record** (20 December, 20:50 UTC) sorts the components of the two assumptions of the language, A1 and A2 [T-main-28, T-main-27]. Its title: \"How far we've actually reduced A1 and A2\". It has no row for the sign, the cone, memory, release or cost. Later answers of the same night changed it: the turn was derived without the assumption that an actor adds only itself (21:57 UTC), and the general need for a direction bit was withdrawn (00:40 UTC) [T-main-23]. The table as it stood:"
+  },
+  {
+   "severity": "medium",
+   "kind": "a condition dropped",
+   "where": "C3.md, section 7, gap 3 'Which sign table' (and the last-but-one bullet 'Gap 3 is sharp: the choice changes a price')",
+   "what_is_wrong": "'It changes the paid price of a product: one against two' holds only with one sign convention for both inputs and the output. The same sentence of the source says that with another convention the quaternion price falls to one. The real point of the source is about composition, not about a fixed price gap.",
+   "what_the_source_says": "grand-synthesis-1218-b/Synthesis.md line 40: 'With the same charge section for both inputs and the output, multiplying signed charges costs one AND in the dihedral example and two in the quaternion one ... Give the two inputs a different sign convention from the output and the quaternion prices drop to one and two. Composing identical stages would require converting the output back.'",
+   "old_text": "It changes the paid price of a product: one against two [T-price-01].",
+   "new_text": "With one sign convention for both inputs and the output, a product of signed charges costs one paid step in the dihedral example and two in the quaternion one. With a different convention for the inputs the quaternion price falls to one; then equal stages do not compose without converting the output back [T-price-01]."
+  },
+  {
+   "severity": "medium",
+   "kind": "not the best formulation",
+   "where": "C3.md, section 7, 'My reading of the order of attack', first bullet",
+   "what_is_wrong": "The bullet offers a guess ('may join') where the record has an exact bridge between the sign and the product, with its two conditions, and with the limit that the bridge does not settle the price.",
+   "what_the_source_says": "grand-synthesis-1218-b/Synthesis.md line 38: 'In the signed lift ZXZX gives the central minus sign. Its fixed-axis controlled version gives the sign exponent xy. If the sign change is readable, that is a reusable Boolean product ... This is the exact bridge between the ordered algebra and the construction model.' Line 40: 'The sign analysis exposes an assumption that this bridge alone cannot settle.'",
+   "old_text": "- Gaps 2 and 4 may join. Each uses one participant twice: the sign uses a parent twice, and the product needs both operands to depend on one input [T-reg-03].",
+   "new_text": "- Gaps 2 and 4 are joined one way in the record. Given the sign, the controlled form of the crossing gives the sign exponent xy; \"If the sign change is readable, that is a reusable Boolean product.\" (`grand-synthesis-1218-b/Synthesis.md`, line 38). So gap 4 reduces to gap 2 plus two supplied things: controlled placement [T-reg-03] and a readable sign change. The same text says that this bridge does not settle the price (gap 3). That both gaps use one participant twice is my reading."
+  },
+  {
+   "severity": "medium",
+   "kind": "wrong status",
+   "where": "C3.md, section 7, 'My reading of the order of attack', second bullet",
+   "what_is_wrong": "'Gap 7 has none' is too strong. The record has a one-bit repair of the record of occurrence, which does not enact, and step 3.11 lists demands under which a step is forced.",
+   "what_the_source_says": "session-synthesis-20261218/Synthesis.md line 93 [T-occ-01]: 'A separating bit repairs the two-case information problem. The bit does not enact the operation.' Otherness-Capacity/README.md line 45 [ST-B083-009]: 'A requirement that some allowed event actually occur must exclude the frozen model.'",
+   "old_text": "Gap 9 has exact finite repairs. Gap 7 has none.",
+   "new_text": "Gap 9 has exact finite repairs, and one case with none needed (21 December). Gap 7 has a one-bit repair for the record of what occurred, which does not enact [T-occ-01], and it has demands that force a step once they are accepted (3.11). No such demand is derived from comparison."
+  },
+  {
+   "severity": "medium",
+   "kind": "wrong mathematics",
+   "where": "C3.md, section 7, gap 15 'Physics'",
+   "what_is_wrong": "'The light cone is a cone of forms' reads as an identification. The cited source says the reverse: the cone of forms does not determine a physical light cone.",
+   "what_the_source_says": "A-Theorem.md line 82: 'The word cone acquired two meanings ... That construction adds a real vector space and matrix positivity. Neither meaning determines a physical light cone.'",
+   "old_text": "The light cone is a cone of forms [L03-the-start-027].",
+   "new_text": "The cone of forms adds a real vector space and matrix positivity, and it does not determine a physical light cone [L03-the-start-027]."
+  },
+  {
+   "severity": "medium",
+   "kind": "unclear",
+   "where": "C1.md, section 4, the position, bullet 'Where it stands'",
+   "what_is_wrong": "The first sentence contradicts the next ones and section 1: rows 11 and 16 have no repair derived, and row 15 has 'none'. The list 'Rows 2, 5, 6, 7 and 10 rest on supplied items' omits row 3 (section 1 says its condition 'is supplied') and row 9 (gap 12: a supplied list of questions), and it counts row 10, whose gap 13 is an unknown price, not a supplied item. 'Each repair is supplied; it is not shown to be forced' rests on a note of 17 December about one family of sessions.",
+   "what_the_source_says": "A1.md row 3: 'That the change is not idle. This is supplied [T-fnd-01]'; row 15: 'none: the exact rates must reach the controller'. dec17-0053-all-sessions.md lines 106-114: 'these outputs' are the outputs of the 'derive X from otherness' lanes.",
+   "old_text": "Each row of section 1 has its collision and its least repair.",
+   "new_text": "Rows 1 to 10, 13 and 14 have a collision and a least repair found. Row 15 has a collision and a proof that no repair exists inside its model. Rows 11 and 16 have a collision and no repair derived. (In the next sentences write: \"A note of 17 December says of the outputs of that week: they state which distinction must be supplied 'and do not show that it is forced' [T-sup-01]. Rows 2, 3, 5, 6, 7 and 9 rest on supplied items (section 7). Row 10 rests on an unknown price (gap 13).\")"
+  },
+  {
+   "severity": "low",
+   "kind": "unclear",
+   "where": "C1.md, section 4, paragraph 'Two directions in the record'",
+   "what_is_wrong": "'Two directions' means one thing in section 1 (what there is to compare, against how much is asked of a record) and another here (compile from binary x sign, against strip and see what comes back). Section 6 then says 'section 1: two directions, one open join'. A reader cannot tell which pair is meant. Also 'From 18 to 21 December' is not carried by the cited records, which are of 20 and 21 December.",
+   "what_the_source_says": "T-90-02 is dated 20 December; 02-obl-language-00018 is dated 21 December 00:27 UTC. whole-29078/recovery.md line 10 supports the last sentence: the three formulations 'remain distinct formulations whose equivalence is open'.",
+   "old_text": "**Two directions in the record.**",
+   "new_text": "**Two orders of work in the record: build up, and strip down.** (Then: \"On 13 December the algorithm is to be compiled from binary x sign [03-observatory-00570]. On 20 and 21 December the order is the reverse: take away what is supplied, see what remains, see if the construction comes back [T-90-02, 02-obl-language-00018]. That the two orders meet is my reading. One reading of 20 December says that the three starting lines 'remain distinct formulations whose equivalence is open'.\")"
+  },
+  {
+   "severity": "low",
+   "kind": "a condition dropped",
+   "where": "C3.md, section 7, gap 2, the last two sentences",
+   "what_is_wrong": "Two conditions are dropped, and one result is filed under the wrong head. [ST-B111-003] holds for candidates of a given form, under stated incidence and transfer conditions. [ST-B106-006] holds on the full comparison space with no blind part; it glues signs that are already given into one algebra and grants no sign.",
+   "what_the_source_says": "whole-29078/late.md line 25: 'Under the projection incidence and ordered transfer conditions, candidates send (a to v, v to lambda(a+v)). Preserving a bilinear form with any distinction among its four entries forces lambda = -1'. weave-second-01a28a52/Synthesis.md line 39: 'On the full nondegenerate binary comparison space, every triple with both bracketings legal supplies a four-line equation. Those equations suffice ... A sparse population instead has the incidence dependency test.'",
+   "old_text": "And one study forces a factor of minus one from keeping a bilinear form that tells any of its four entries apart [ST-B111-003].",
+   "new_text": "And under stated incidence and ordered-transfer conditions, where the handoff sends a to v and v to a multiple of a+v, keeping a bilinear form that tells any of its four entries apart forces that multiple to be minus one [ST-B111-003]. (In the sentence before, write: \"One result is about fitting, not granting: on the full comparison space with no blind part, if a set of four-line equations holds for every triple with both bracketings legal, the local signed products, once given, fit one associative algebra [ST-B106-006].\")"
+  },
+  {
+   "severity": "low",
+   "kind": "wider than the source",
+   "where": "A1.md, section 2, 'From version 3 to version 4', point 1 (the same words in C3.md section 6, first table, first row)",
+   "what_is_wrong": "[ST-B119-004] is an audit of 12 December speaking of its own table of nine rows; it cannot settle what the thread's 16 rows are, and it says only that no row assumes the entire row before. 'No text composes them' is a universal claim on one map of 20 December, and it sits beside seven bridges that join rows and beside constructions that run on their own results under a supplied rule.",
+   "what_the_source_says": "theorem-audit-2026-12-12/README.md line 17: 'This gives the following reduced dependency graph. Rows are different questions. No row assumes the entire preceding row.' convergence-29203/Map.md line 186 speaks of six named facts of that map.",
+   "old_text": "The rows are separate questions in different models [ST-B119-004]. No text composes them [ST-B115-008].",
+   "new_text": "The rows are separate questions in different models. An audit of 12 December says the like of its own table of nine rows [ST-B119-004]. Pairs of rows are joined (the seven bridges), and some constructions run on their own results under a supplied rule (3.11). No text composes them all in one model [ST-B115-008]."
+  },
+  {
+   "severity": "low",
+   "kind": "wrong mathematics",
+   "where": "C3.md, section 6, first table, row 'Memory: 66 bits before, 84 after, 17 for the delay'",
+   "what_is_wrong": "The row says what was wrong ('84 less 66 is 18') and then gives a vague reason. The sources give the exact one: 17 is 84 less 67.",
+   "what_the_source_says": "BlindSpots62/Findings.md lines 20-23: 66 for 'One first demand per study, as previously selected'; 67 for 'One demand per study chosen before encoding, worst menu choice'; 84 for 'Any one demand chosen after encoding, recipient sees just that demand's readings'; 25 when the recipient has all readings; 'The numbers cannot be added as sequential costs.' Drive file EXECUTION-SETTLEMENT-AND-RESEARCH-PRIORITY.md line 64: 'Timing increase 17 bits.'",
+   "old_text": "84 less 66 is 18. The numbers belong to other contracts.",
+   "new_text": "84 less 66 is 18. The delay of 17 is 84 less 67. 66 is for the first-listed question of each study; 67 is for the worst question fixed before the record is made. The rows cannot be added."
+  },
+  {
+   "severity": "low",
+   "kind": "a condition dropped",
+   "where": "C1.md, section 4, paragraph 'A design rule of 20 December', and position item 2 'Its three clauses'",
+   "what_is_wrong": "The design rule drops its own limit. The three clauses, one of the three things said to make the algorithm Obelisk's, stand in a section of design recommendations with no endorsement; the thread gives them no status.",
+   "what_the_source_says": "Blueprint.md line 26: 'Compile the smallest adequate record, inquiry and release for that formulation whenever the finite problem is tractable.' obl-final-20261220/Report.md lines 371-377: heading '11 What I would adopt'; 'This report makes design recommendations. No author endorsement, provider migration, public release or production deployment occurred. The unification is operational.'",
+   "old_text": "Compile the least record, inquiry and release for it.",
+   "new_text": "Compile the least record, inquiry and release for it, whenever the finite problem is tractable. (And in position item 2: \"**Its three clauses**, as a design report of 20 December recommends them: enough for the promised future; not too much for the audience; then an act that keeps both [T-three-01].\")"
+  },
+  {
+   "severity": "low",
+   "kind": "wrong mathematics",
+   "where": "C1.md, section 4, 'A test of the position'",
+   "what_is_wrong": "The record calls the closure under continuation classical too. So known mathematics gives all six steps, not five. With the fault on 'one unit', two of the three marks that are said to tell Obelisk apart need new wording.",
+   "what_the_source_says": "theorem-audit-2026-12-12/README.md line 15: 'This is the classical behavior quotient.'",
+   "old_text": "A general theory of sufficient records gives steps 1 to 5.",
+   "new_text": "A general theory of sufficient records and of machine states gives all six steps; the record itself calls the closure \"the classical behavior quotient\". (Then: \"It does not build its cases from one comparison, it has no paid step as its unit of building cost, it has no three clauses on one object, and it has no aim to strip everything supplied.\")"
+  },
+  {
+   "severity": "low",
+   "kind": "wider than the source",
+   "where": "C3.md, section 7, opening paragraph; gaps 6, 13 and 16",
+   "what_is_wrong": "Four small over-statements. 'Each gap below is a place where something is supplied' fails for gaps 6, 13, 14 and 16 (not built, not known, not shown). Gap 6 says 'anywhere' where the survey read seven repositories. Gap 16 says 'nowhere' on one answer of 20 December. Gap 13 says the price of one answer 'is not known in general' while row 10 of section 1 says there is a finite rule with no formula and no fast method.",
+   "what_the_source_says": "L01-core-v6-060: 'No file in the seven repos states or proves that the cone is the boundary of a built fusion 2-category.' L11-notebook-and-images-049: 'The assertion that these mathematical objects are semantic meaning still needs its own justification.'",
+   "old_text": "Each gap below is a place where something is supplied.",
+   "new_text": "Most gaps below are places where something is supplied. Gaps 6, 13, 14 and 16 are things not built, not known or not shown. (Gap 6: \"is stated or proved in none of the seven repositories that the survey of 22 December read\". Gap 13: \"For one answer there is a finite rule, with no formula and no fast method.\" Gap 16: \"is not shown; the answer that offers a mechanism says so\".)"
+  }
+ ],
+ "holds": [
+  "Section 4: the six steps of 18 December are quoted exactly, and the file gives them as a consequence of the recovery theorem (Grand150/src/28, lines 10691 to 10713).",
+  "Section 4: the second statement of 18 December has the three tiers as written (grand-synthesis-1218-b/Synthesis.md, line 32); matching them to rows 8, 9 and 10 is a fair reading.",
+  "Section 4: the design rule of 20 December stands in a blueprint that calls itself a proposal (Blueprint.md, lines 22 and 26).",
+  "Section 4: the six layers, and 'This last layer is not implied by any of the first five', match THE-OPERATIONAL-SPINE.md lines 27 to 32.",
+  "Section 4: 'No text shows that the stripped start gives back binary x sign' is supported: whole-29078/recovery.md line 10 says the three starting lines 'remain distinct formulations whose equivalence is open', and higher-frontier-dec18/foundation/README.md line 17 says 'I have no proof that the historical formulations are equivalent.'",
+  "Section 4: that the parts are not composed, and that the record names the join as missing, is supported by three maps of 20 December (live-29078, live-map-29199, convergence-29203), by the Spine of 22 December and by a note of 23 December. No text of the newest files claims the join is made.",
+  "Section 4: the limit of the loop [T-loop-01], the corrections of accounts that kept one part [T-impl-01, T-job-08, L12-observatory-025, L12-observatory-027, T-job-03] and the three assets [T-job-02] match their records.",
+  "Section 7: the bullet list under 'The record's own table of status' matches all 14 rows of the table at main.md lines 1012 to 1027, row for row.",
+  "Section 7: gaps 1, 4, 5, 8, 10, 11 and 12 match their sources; gap 6 matches apart from the word 'anywhere'; gap 3's four tables, the no-preference rule and the order-three handoff match [T-force-01, ST-B035-028, ST-B108-001].",
+  "Section 7: 'Gaps 7 and 9 do not join them' is supported by [ST-B108-019].",
+  "Section 6, first table: the rows on binary x sign, rest or the turn, row 6, row 5, the one-form repair, the gaps as one gap, the bare list of six steps and earlier mathematics are fair statements of faults that the five readers found, and their sources fit.",
+  "Section 2: points 2, 3 and 7 of 'version 3 to version 4' hold (clock-standing-3e80/Proof.md lines 41 to 59; the writer's checks N8 and N16 pass; T-known-01). Points 1 and 4 of 'version 2 to version 3' hold [ST-B082-028, ST-B082-031, ST-B070-006, ST-B070-007].",
+  "The writer's script thread_math_check.py runs clean: 47 lines, all pass."
+ ],
+ "verdict_on_main_statement": "The first half holds and the second half needs one correction. That the parts are exact, each in its own model, and that their join is the open centre, is what the record itself says: three maps of 20 December, the question of 21 December, the Spine of 22 December and a note of 23 December all name it, and I found no newer text that claims the join is made. The sentence \"a loop that is exact at each step and is not yet closed on itself\" is not supported as written. In the record's own sense of step 6 (repeat the test after reuse in a context) the loop is closed, exactly, in every model whose allowed continuations are given: the text of 18 December states the closure in the same file as the six steps, an audit of 12 December calls it the classical behaviour quotient, and the answers of 21 December prove it again in the language. The record also ran the loop on its own successor: the comparison graph does not fix it; under one supplied rule on seven participants each step makes the contact for the next; a reverse rule fits too and nothing chooses between them. So the supported statement is narrower and stronger: the loop closes wherever the continuations are supplied, and what is not derived is where the continuations, the admission and the choice of the next step come from, and how the separate constructions join in one model. Three smaller parts of the position are too wide: \"every repair has a price in one unit\", \"each repair is supplied\" (the answer of 21 December found one direction already inside the expressions), and the use of the Spine as an account of the whole work.",
+ "not_checked": "The record K-003 in its file (the lines printed empty). The dated list of step 3.14 that section 4 points to. The second and third tables of section 6 (versions 1 and before); only the first table was asked for. Section 2, points 5, 6 and 8 of the first list and points 2, 3, 5 and 6 of the second, beyond their printed records. No Lean file and no program was opened or run; \"formalized in Lean\" and \"proved\" are the sources' own words. The five zips of the Drive folder were not opened; I read the six Markdown reading copies. Two files changed while I worked (A1.md at 04:28 and C1.md at 04:29); I re-read both, and my quoted old texts match the versions on disk at 04:29. The file deep-pass-20261222/second-session/THE-THREAD.md already holds the new sections, so I judged the faults of version 3 from the five reader reports in check3, not from the old text. My report is at /tmp/claude-0/s/359679107335/scratchpad/bw/m/check4/H3-position-and-gaps.md."
+}

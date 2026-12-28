@@ -1,0 +1,111 @@
+1798255076  
+1798255079 holds 
+1798255079 know 
+1798255079 size 
+1798255079 look 
+1798255085 note Start: I hold p101=p110 and p001!=p011 (2 bits of 3). Each fact ties a pair; one more bit on either pair would fix both its outputs.
+1798255085 asking p001
+1798255085 asking p101
+1798255085 still p001
+1798255088 wait 
+1798255148 look 
+1798255159 note My question: what is p001 (and so p011, by fact 2)? Asking shows only that I lack it, nothing of the rule. Second wish: p101 (and so p110).
+1798255159 ask p001
+1798255159 look 
+1798255161 wait 
+1798255163 look 
+1798255166 force p100
+1798255166 shows p100
+1798255166 still p100
+1798255170 note Someone asked p100. I do not have it; saying free shows only that, so I say it.
+1798255170 free p100
+1798255170 wait 
+1798255170 look 
+1798255173 still p001
+1798255174 asking p011
+1798255174 asking p101
+1798255179 asking other(p001, other(p101, p110))
+1798255179 asking other(other(p001, other(p101, p110)), other(p001, p011))
+1798255183 note p001 came back free from someone. p011 is the same question for me (fact 2), so I ask it; asking shows nothing of the rule.
+1798255183 ask p011
+1798255183 wait 
+1798255183 look 
+1798255185 wait 
+1798255186 look 
+1798255198 force p101
+1798255198 force other(p100, other(other(p000, p011), p110))
+1798255198 shows other(p101, p110)
+1798255198 shows other(p001, p011)
+1798255209 note Asked: p101 and p100^p000^p011^p110. My state forces neither; saying free shows only that I lack them.
+1798255209 free p101
+1798255210 free other(p100, other(other(p000, p011), p110))
+1798255210 wait 
+1798255210 look 
+1798255220 force other(p101, other(other(p000, p011), p110))
+1798255220 note Guess, not known: the other asker keeps back something about p000^p011^p110 and wants p100 and p101; their questions 7 and 8 look like versions. Q8 reduces for me to p000^p011, which I do not have.
+1798255220 free other(p101, other(other(p000, p011), p110))
+1798255220 wait 
+1798255220 look 
+1798255237 still p001
+1798255237 still p011
+1798255242 note p001 and p011 both came back free. Two versions of my question remain, folding in p101^p110 which I keep back. Asking them shows nothing of the rule (only that I may hold that pair), so I ask them to see if anyone holds such a parity.
+1798255242 ask other(p001, other(p101, p110))
+1798255242 ask other(p011, other(p101, p110))
+1798255242 wait 
+1798255242 look 
+1798255244 wait 
+1798255296 look 
+1798255319 shows other(p101, p110)
+1798255319 shows other(p001, p011)
+1798255319 still p001
+1798255319 size 
+1798255345 note Port now has p100^p101=1 (15) and p000^p011^p110=0 (16), told by another. With my facts, no single output is settled by all four; p001 and p011 stay free. 16 bears on my question: with my p101=p110 it gives p011 = p000^p101. Taking it fills my last bit.
+1798255345 take 16
+1798255345 holds 
+1798255345 size 
+1798255345 know 
+1798255348 force other(p000, p101)
+1798255348 force other(p001, other(p000, p101))
+1798255348 still p001
+1798255348 asking other(p000, p101)
+1798255356 note With 16 taken, my state forces p001^p000^p101 = 1, so p001 now hangs on p000^p101. I ask that instead of telling my facts: asking shows nothing of the rule.
+1798255356 ask other(p000, p101)
+1798255356 wait 
+1798255356 look 
+1798255359 wait 
+1798255394 look 
+1798255398 still other(p000, p101)
+1798255398 wait 
+1798255459 look 
+1798255473 note Telling: my p101=p110 could let anyone who holds p110 answer the other's p101 and p100 (via 15). It settles nothing by itself and shows no more than asked. I tell it. p001!=p011 helps no asked question beyond what a holder of p001 or p011 would answer directly, so I keep it.
+1798255473 tell other(p101, p110)
+1798255473 wait 
+1798255473 look 
+1798255477 force p100
+1798255477 free p100
+1798255477 wait 
+1798255477 look 
+1798255481 wait 
+1798255541 look 
+1798255543 still p001
+1798255544 still other(p000, p101)
+1798255551 note After I told 22, my question's versions count as unasked again. I re-ask p001 and p011 once, in case the other can now combine.
+1798255551 ask p001
+1798255551 ask p011
+1798255551 wait 
+1798255551 look 
+1798255554 wait 
+1798255614 look 
+1798255617 wait 
+1798255617 look 
+1798255619 still p001
+1798255620 wait 
+1798255680 look 
+1798255683 wait 
+1798255744 look 
+1798255747 wait 
+1798255807 look 
+1798255808 know 
+1798255808 force other(p001, other(p000, p101))
+1798255808 size 
+1798255811 note Ending. Every version of my question has come back free from the one who answers here, after it saw everything I told. The port has been quiet for several waits. My state is full (3 of 3). Nothing I hold settles any open question at the port. Still open: a holder who has not spoken.

@@ -1,0 +1,18 @@
+{
+ "chunk": "c14",
+ "claims_checked": 5,
+ "wrong": [
+  {
+   "id": "c14-066",
+   "problem": "The quote and the claim are right: the record is the whole message, and it rejects the five new .obl programs the AI had just added (AI answer at GrandRead/history/5 line 6864; AI reply at line 6897). But it is an order to an AI, not a statement of what the thing is, and the quote has five words, under the six-word floor. The statement that defines something in this exchange is the next message, c14-067.",
+   "fix": "set weight=supporting"
+  },
+  {
+   "id": "c14-078",
+   "problem": "The claim is wider than the quote. He says he does not remember ever defining existence in the 32 definitions. He does not say flatly that it is not among them; that finding is in the AI answer after (GrandRead/history/6 line 15947).",
+   "fix": "reword: He says he does not remember ever defining \"existence\" in \"the 32 definitions\", which he speaks of as definitions he made. The AI then confirms that existence is not one of the 32 .obl words."
+  }
+ ],
+ "labels_wrong": [],
+ "notes": "Step 1: bw_check_claims.py on c14.claims.jsonl gives {'exact': 126}, exit code 0. Step 2: all 5 defining claims were read against their whole records and against the AI answers before and after (bw_context.py). c14-067, c14-112 and c14-113 stand. For c14-067 the first half of the claim (\"removing the rules was still not it\") rests on context, and the context supports it: his \"No.\" answers the AI's \"Corrected. Zero new native rules\" at GrandRead/history/5 line 6897. For c14-112 the word \"departure\" is the AI's (GrandRead/history/10 lines 621 to 712); the message is a correction given as an order, so its weight is a judgement call and I left it. For c14-113 the grammar of \"WHICH EMERGE FROM STRUCTURE\" is loose; the claim's reading is fair. Strictly, only c14-067 and c14-113 state what the thing is; the other three are rejections or demands. Step 3: a script search for the ten words found 89 hits in 65 records; 35 records had at least one hit outside every claim quote (50 such hits). I read each. Most are the same use-orders the reader already claimed (c14-042, c14-069, c14-073, c14-085, c14-120). None states the steps of the algorithm and none corrects an account of it. I added 7 claims (c14-v001 to c14-v007), all weight supporting, all exact under the checker: the shorter form of the standing order; two messages from the nine-message strip-away run in session 6; the \"ASSUME NOTHING. IF IT FAILS FIND EXACTLY WHAT'S MISSING\" form; two AI passages that he selected (label pasted) which say how the algorithm is used (Obelisk \"can calculate the minimum necessary extension\"; a supplied assumption \"ought to be challenged by the same algorithm\"); and his six-word acceptance of the second passage. Not added, by choice: the selected AI passages in 01-codex-00138, 00453 and 00593, which give reduction chains and lists of what is still supplied for one problem, not an account of the algorithm; and the re-sends of the fan-out order (01-codex-00130, 00446, 00606), which c14-042 already covers. Step 4: the chunk was not read whole and the labels file was not audited; labels were looked up only for the records of the new claims. The reader's files were not edited."
+}

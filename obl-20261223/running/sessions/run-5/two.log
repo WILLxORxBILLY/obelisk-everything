@@ -1,0 +1,138 @@
+1798252686  
+1798252689 holds 
+1798252689 know 
+1798252689 look 
+1798252696 note From what I saw: p010=p000, p101=not p100, p110=p111=other(p000,p011). Four things stay free: p000 p001 p011 p100.
+1798252696 note My question: when the first bit is 0, does the middle bit ever matter? I have p000=p010, so it comes down to other(p001,p011). It is also whether the eight outputs have an even count of ones.
+1798252696 force other(p001, p011)
+1798252696 asking other(p001, p011) at a
+1798252696 still other(p001, p011) at a
+1798252696 asking other(p001, p011) at b
+1798252696 still other(p001, p011) at b
+1798252696 wait 
+1798252760 asking other(p001, p011)
+1798252760 shows other(p100, p101) at a
+1798252760 shows other(p000, p010) at a
+1798252760 shows other(p110, p111) at a
+1798252760 shows other(other(p000, p011), p110) at a
+1798252761 shows other(p100, p101) at b
+1798252761 shows other(p000, p010) at b
+1798252761 shows other(p110, p111) at b
+1798252761 shows other(other(p000, p011), p110) at b
+1798252761 look 
+1798252765 note Asking the bare question first at both ports: asking shows only that I lack it. I hold back my own findings until I see who is there.
+1798252765 ask other(p001, p011) at a
+1798252765 ask other(p001, p011) at b
+1798252765 wait 
+1798252766 wait 
+1798252772 look 
+1798252780 take b5
+1798252781 know 
+1798252781 force other(p010, p011)
+1798252781 force other(p100, p101)
+1798252781 force other(p110, p111)
+1798252781 force other(p011, p110)
+1798252781 force other(p001, p010)
+1798252781 force other(p001, p100)
+1798252781 force other(p001, p011)
+1798252781 shows other(p100, p101) at a
+1798252781 shows other(p110, p111) at a
+1798252781 shows other(p001, p011) at a
+1798252790 note First question settled by b5: with first bit 0, the middle bit matters exactly when the last bit is 1. So the count of ones is even. b5 is taken on trust of whoever put it at b; it fits.
+1798252790 note Second question: can the whole rule be fixed? Three left for me: p000, p011, p100. All I hold are differences, so I need at least one bare output.
+1798252790 note At a someone asked two things I saw myself (a2, a3). I tell them: no reason to hold back what is asked and forced. What I cannot settle I mark free.
+1798252790 tell other(p100, p101) at a
+1798252790 tell other(p110, p111) at a
+1798252790 free other(p010, p011) at a
+1798252790 free other(p011, p110) at b
+1798252790 free other(p001, p010) at b
+1798252790 free other(p001, p100) at b
+1798252790 asking p000
+1798252790 asking p011
+1798252790 asking p100
+1798252790 look 
+1798252794 ask p000 at a
+1798252794 ask p011 at a
+1798252794 ask p100 at a
+1798252794 ask p000 at b
+1798252794 ask p011 at b
+1798252794 ask p100 at b
+1798252794 wait 
+1798252794 wait 
+1798252802 wait 
+1798252802 wait 
+1798252862 wait 
+1798252922 look 
+1798252930 take a11
+1798252930 take a12
+1798252930 know 
+1798252930 force other(p010, p011)
+1798252930 force other(p011, p110)
+1798252930 force other(p001, p010)
+1798252930 force other(p001, p100)
+1798252930 force other(p011, p101)
+1798252930 force other(other(p001, p010), other(p101, p110))
+1798252930 force other(other(p001, p100), other(p101, p110))
+1798252930 shows other(p010, p011) at a
+1798252931 shows other(p001, p011) at a
+1798252931 shows p110 at a
+1798252931 shows other(p001, p010) at b
+1798252931 shows other(p001, p100) at b
+1798252931 shows other(p011, p101) at b
+1798252931 shows p110 at b
+1798252941 note After a11 and a12: p110=p111=1 and only one bit is left. All else follows p000: p001, p010, p100 equal it; p011, p101 differ from it. Only an answer that gives p000 itself can close it.
+1798252941 note Guess only: p000=0 would make the rule the majority of the three bits, which looks tidy. My state does not force it, so I tell no one it is so.
+1798252941 note The bare outputs were called free at both ports, so someone may hold p000 only tied to a thing they lack. I tell what was asked, and p110, so they can join it with theirs.
+1798252941 tell other(p001, p011) at a
+1798252941 tell other(p010, p011) at a
+1798252941 tell p110 at a
+1798252941 tell other(p001, p010) at b
+1798252941 tell other(p001, p100) at b
+1798252941 tell other(p011, p101) at b
+1798252941 tell p110 at b
+1798252942 free other(p011, p110) at b
+1798252942 free other(other(p001, p010), other(p101, p110)) at b
+1798252942 free other(other(p001, p100), other(p101, p110)) at b
+1798252942 wait 
+1798252942 wait 
+1798252946 wait 
+1798252955 wait 
+1798253015 still p000 at a
+1798253015 still p000 at b
+1798253016 look 
+1798253021 take b25
+1798253021 take b26
+1798253021 know 
+1798253021 note b25 closed it: p011=1, so p000=0, and b26 (p100=0) says the same through another road. The rule is the majority of the three bits. The guess is now forced.
+1798253021 note Both ports asked p000 and I now have it, so I tell it. Whoever is at a cannot see b, so I am the only way it gets there.
+1798253021 tell p000 at a
+1798253022 tell other(p110, p000) at a
+1798253022 tell p111 at b
+1798253022 tell p000 at b
+1798253022 tell other(p000, p111) at b
+1798253022 shows p001 at a
+1798253022 shows p001 at b
+1798253022 shows p010 at a
+1798253022 shows p010 at b
+1798253022 shows p011 at a
+1798253022 shows p011 at b
+1798253022 shows p100 at a
+1798253022 shows p100 at b
+1798253022 shows p101 at a
+1798253023 shows p101 at b
+1798253023 shows p110 at a
+1798253023 shows p110 at b
+1798253023 shows p111 at a
+1798253023 shows p111 at b
+1798253023 wait 
+1798253026 shows p010 at a
+1798253026 shows p010 at b
+1798253026 shows p101 at a
+1798253026 shows p101 at b
+1798253026 wait 
+1798253087 wait 
+1798253147 wait 
+1798253211 still p000 at a
+1798253211 still p000 at b
+1798253211 note Ending: all eight outputs forced, and each port by itself now shows all eight, so no question on this rule can still need me. Waited three times after my last telling and nothing came. Kept nothing at the end; early on I held my findings back until someone was seen to ask. The majority guess was never told as known.
+1798253211 look 

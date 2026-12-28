@@ -1,0 +1,21 @@
+== 1. erased share = spread over the hidden actor (B05 process)
+ m=1: every turn is a mirror: True; 1 - |W u|^2 = mean over actors of |T_v u - W u|^2 on 50 random u: error 3.3e-16
+ m=2: every turn is a mirror: True; 1 - |W u|^2 = mean over actors of |T_v u - W u|^2 on 50 random u: error 4.4e-16
+ m=3: every turn is a mirror: True; 1 - |W u|^2 = mean over actors of |T_v u - W u|^2 on 50 random u: error 4.4e-16
+
+== 2. the n = 2 cylinder as an average of F18 turns
+ partitions checked (up to symmetry of the first block): 252252 [37s]
+ (a) the tick I + L/4 itself: found. blocks: {'A': [1, 2], 'B': [3, 5], 'C': [0, 4, 6, 7, 8, 11], 'D': [9, 10, 12, 13, 14, 15]}
+    actor law: [(7, '1/2'), (9, '1/2')]
+    compressed to the sites (columns = from A, B, C, D):
+[[0.25     0.25     0.166667 0.      ]
+ [0.25     0.25     0.       0.166667]
+ [0.5      0.       0.583333 0.25    ]
+ [0.       0.5      0.25     0.583333]]
+ (b) some tick I + tau L: found. blocks: {'A': [0, 1], 'B': [2, 3], 'C': [4, 5, 6, 7, 8, 14], 'D': [9, 10, 11, 12, 13, 15]}
+    actor law: [(1, '1/2'), (2, '1/2'), (15, '1')]
+    compressed to the sites (columns = from A, B, C, D):
+[[0.625    0.125    0.083333 0.      ]
+ [0.125    0.625    0.       0.083333]
+ [0.25     0.       0.791667 0.125   ]
+ [0.       0.25     0.125    0.791667]]

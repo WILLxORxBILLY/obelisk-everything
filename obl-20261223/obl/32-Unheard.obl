@@ -1,0 +1,15 @@
+# 32. What can not be known from inside. Register: F13, F22.
+# Is there another who holds this port, does it have the answer, and has it put anything?
+model Unheard { case 8 }
+read one = [1, 1, 1, 1, 1, 1, 1, 1]
+read another = [0, 0, 0, 0, 1, 1, 1, 1]
+read has_it  = [0, 0, 1, 1, 0, 0, 1, 1]
+read has_put = [0, 1, 0, 1, 0, 1, 0, 1]
+# All that the port shows of it
+read heard = change(another, has_put)
+read can_still_come = change(change(another, has_it), other(one, has_put))
+# While nothing is heard of another, both stay open: it is there with the answer, or it is not
+prove force(heard, 0, can_still_come, "free")
+refute covers(heard, can_still_come)
+# If it is known that there is no other, nothing can come. That has to be known from elsewhere. A port shows no names
+prove force(change(other(one, heard), other(one, another)), 1, can_still_come, 0)

@@ -1,0 +1,19 @@
+# 40. At the limit, to learn one must tell. Register: F15, F20. For any state and limit: Network.stuck in ../checks/Network.lean.
+# A state saw r and s, and may hold 2 bits. Its question is p. At the port is how p and r compare
+model Stuck { case 8 }
+read p = [0, 0, 0, 0, 1, 1, 1, 1]
+read r = [0, 0, 1, 1, 0, 0, 1, 1]
+read s = [0, 1, 0, 1, 0, 1, 0, 1]
+read at_port = other(p, r)
+# Taking it would hold 3 bits: r, s and p. Above the limit
+prove covers([r, s, at_port], [p, r, s])
+# Nothing it holds is given back by the other thing it holds, or by the port
+refute covers([s, at_port], r)
+refute covers([r, at_port], s)
+# So it can not let go, and it can not take. It is stuck.
+# It tells s. Now the port gives s back, and s may go. It takes the answer, and has p
+prove covers([r, at_port, s], s)
+prove covers([r, at_port], p)
+# It keeps p. Then r and the answer may go too: p and the port give them back
+prove covers([p, at_port, s], [r, s])
+# At the end it holds one bit, its answer. All the rest is at the port

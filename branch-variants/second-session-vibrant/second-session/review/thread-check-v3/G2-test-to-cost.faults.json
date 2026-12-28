@@ -1,0 +1,186 @@
+{
+ "key": "G2-test-to-cost",
+ "faults": [
+  {
+   "severity": "high",
+   "kind": "wrong mathematics",
+   "where": "3.9, 'Who chooses, and when' [ST-R008-004, ST-R008-011, ST-R001-005]",
+   "what_is_wrong": "The thread gives 66 bits 'when the question is known first', 84 bits after, and 17 bits as the cost of the delay. 84 minus 66 is 18, so the three numbers do not fit. The 66 is also mislabelled: it is not the price of a question known first.",
+   "what_the_source_says": "BlindSpots62/Findings.md:21-24 and Top-25.md:765-776: 66 = the first-listed question of each study; 67 = one question per study fixed before encoding, worst choice; 84 = any question chosen after encoding, the reader sees only that question's readings; 25 = the reader has all readings. 17 = 84 - 67. In Proof62.md:23-25 the 66 is itself the price when the study is named after encoding; a study named before encoding costs 4 bits. Findings.md:26: 'The numbers cannot be added as sequential costs.'",
+   "fix": "In one family of 62 studies the fixed price is 67 bits when each study's question is fixed before the record is made (66 for the first-listed questions), and 84 bits when any question may come later and the reader sees only its own readings. The delay costs 17 bits. With all readings pooled the price is 25. The rows assume independent cases and cannot be added."
+  },
+  {
+   "severity": "high",
+   "kind": "a condition dropped",
+   "where": "3.7, 'The closure': 'Fixed equals derivable by a finite formula' [REG-F17]",
+   "what_is_wrong": "Stated without its conditions. It holds only for a finite list of questions on finitely many cases, with the constant available and the paid product allowed. On an endless record it is false, and that failure is exactly where the P against NP restatement of 3.10 lives.",
+   "what_the_source_says": "Register F17 (sources/spec/F17/text.md): 'Under the finite completeness assumptions' determination iff finite derivability; the assumptions are 'finite X, finite S, constant 1 available, R1 (controlled placement)'; 'with constants is a load-bearing assumption' (the closure falls short in 324 of 400 trials without it). pnp-resume-01a29159/orthogonality/README.md:49: on an infinite stream 'ever true' has no finite support.",
+   "fix": "Fixed equals derivable by a finite formula, for a finite list of questions on finitely many cases, with the constant and the paid step allowed [REG-F17]. On an endless record the two come apart; that gap is the P against NP form of 3.10. The cost is a separate matter."
+  },
+  {
+   "severity": "medium",
+   "kind": "not the best formulation",
+   "where": "3.7, block 'Pairs test fixed. Squares test free.' [ST-B070-006, ST-B070-007], also the last sentence of the block",
+   "what_is_wrong": "The heading says squares test free, but the cited study says a search limited to four cases misses obstructions. The six-case obstruction is credited to 'my check N11a' although the same study states it and states that every even size occurs. 'For one answer the dual says only whether the price is zero' understates the study: the dual gives the exact price of any list of answers as a least number of steps.",
+   "what_the_source_says": "3-studies/otherness/foundations-01a289f0/README.md section 4: 'Six cases and beyond ... A search limited to four cases misses this obstruction entirely'; 'Four is the first possibility. Every finite size 2m >= 4 occurs'. Section 5: the rule D' = {S in D : B_S(p,q)=0} 'gives the original Build recursion with exactly the same minimum, including shared intermediate results'; 'On three independent bits, full closure costs 8-4 = 4, while every single output costs at most two'.",
+   "fix": "Heading: 'Pairs test fixed. Cancelling sets of every even size test free; the square is the first.' Replace the N11a sentence by: 'The study shows a six-case obstruction with no square inside it, and that every even size from four up occurs [ST-B070-006].' Replace the last sentence by: 'For one answer the same rule gives the exact price, but only as a search over choices of pairs: on three independent bits all answers together cost 4 and each single answer at most 2. No closed count is known. That is where P against NP sits (3.10).'"
+  },
+  {
+   "severity": "medium",
+   "kind": "missing",
+   "where": "3.7 to 3.10 as a whole",
+   "what_is_wrong": "The record itself says which of these results are known mathematics. The thread reports none of it, so classical results read as findings of the work.",
+   "what_the_source_says": "3-studies/computation/pnp-resume-01a29159/orthogonality/01a26848.md:1089-1112 (12 December): recovery through indistinguishable pairs is an 'Exact specialization' of Roth and Karp 1962; the double closure is the 'Same construction' as a published one; 'The underlying completeness equivalence is established mathematics.' F17 calls the closure a Galois connection. 3-studies/otherness/forced-29078/Read.md:11: 'the standard residual-language construction'. frontier-second-pass-20261220/Audit.md:2437: Myhill-Nerode gives the quotient, Brodsky and Pippenger the reversible criterion. programs/F01.md: 'belongs to the critical-exponent literature'. programs/F04.md: 'a short synthesis'. hc4 paper: the normal form of Boyar and Peralta.",
+   "fix": "Add to 3.7: 'By the record's own search of 12 December the theorem is an exact special case of a result of 1962 and the closure is a known construction; what the record claims as its own is the rebuilding from the signed comparison.' Add to 3.9: 'State as the class of futures is the standard construction of automata theory, as the studies say; the reversible criterion has close published antecedents.' Add to 3.9 at the first critical-exponential bullet: 'the least number of tests is a known quantity in coding theory.'"
+  },
+  {
+   "severity": "medium",
+   "kind": "a condition dropped",
+   "where": "3.9, 'Not knowing when' [ST-B047-001] and [ST-B046-001]",
+   "what_is_wrong": "A worst-case existence result in one model with a limited decoder is stated as a general law: 'any r possible times cost exactly r bits'. 'The gap between the two, in bits' is unclear; it is a logarithm of a ratio.",
+   "what_the_source_says": "persistent-memory/README.md:9: 'Exact observations and a limited decoder. For every fixed positive exchange budget, there are starts where each time separately needs one bit, and any r selected times need exactly r fixed bits.' exchange-memory/Generic.md:13: 'For N=2^p and L=2^q>=4, the answer in the worst case is max(0,p-q) bits'.",
+   "fix": "In one model, with exact observations and a decoder limited to a fixed number of exchanges, there are starts where any r possible recovery times cost exactly r bits [ST-B047-001]. With 2^p starts and 2^q exchanges (at least 4) the worst-case cost is p minus q bits, or zero: the logarithm of starts over exchanges [ST-B046-001]."
+  },
+  {
+   "severity": "medium",
+   "kind": "a condition dropped",
+   "where": "3.9, 'Under three mild conditions each side's state fixes the whole ordered pair that met' [ST-B050-044]",
+   "what_is_wrong": "The model and the dimensions are dropped, and 'mild' contradicts the study.",
+   "what_the_source_says": "reciprocal-records/README.md:10-16: 'In the finite binary model below, in dimensions 2 and every even dimension at least 6' (dimension 4 is not covered); of the third condition: 'It is still a substantive restriction on the interaction. The theorem assumes an encounter and does not explain why one happens.'",
+   "fix": "In a finite binary model, in dimension 2 and every even dimension from 6 up, three conditions force each side's state to fix the whole ordered pair that met: relabelings that keep comparisons keep equal states; exchanging the two changes a state somewhere; the two can agree on one answer that varies inside a triangle. The study calls the last a substantive restriction [ST-B050-044]."
+  },
+  {
+   "severity": "medium",
+   "kind": "a condition dropped",
+   "where": "3.9, 'Later questions that add up' [ST-R003-035], and bridge 5 in section 1 ('Chosen later, by another, it costs a power of two')",
+   "what_is_wrong": "The 2^r law holds in one model. Bridge 5 states it as a general law of late questions.",
+   "what_the_source_says": "programs/F02.md:9-11: 'On a finite nondegenerate alternating binary space with any allowed axes, include every word of length at most h ... exactly 2^r different records are required on the full space'; 'An advance choice of the word removes the example's exponential requirement.' Foundations2.md:33: 'That formula needs a full binary population and linear tests.'",
+   "fix": "3.9: 'For a binary detector under turns on a full binary space with a nondegenerate pairing: if the things within reach in h steps span rank r, then exactly 2^r records are required...' Bridge 5: 'Chosen later, by another, it can cost a power of two: in the full binary model exactly 2^r [ST-R003-035].'"
+  },
+  {
+   "severity": "medium",
+   "kind": "unclear",
+   "where": "3.10, 'Two questions from the studies are as hard as the whole problem. One: ...' [ST-B078-006]",
+   "what_is_wrong": "The sentence promises two questions and gives one. 'That repair' in the quote is never explained.",
+   "what_the_source_says": "Obelisk-native README:5-7: given a complete assignment that uses the interior point once, 'Can they change the pairings everywhere, preserve all the recorded totals and put every name in the cell domain? Deciding whether that repair is possible takes polynomial time if and only if P=NP.' Other study cards hold further hardness results (B087: a threshold question on succinct input; B119: replay memory from a transient start).",
+   "fix": "One question from the studies is as hard as the whole problem. Take an assignment in the v6 cell that uses the interior point once. Ask whether the pairings can be changed everywhere so that all recorded totals stay and every name lies in the cell. 'Deciding whether that repair is possible takes polynomial time if and only if P=NP.' [ST-B078-006]. (Add the second question with its own id, or drop the word 'Two'.)"
+  },
+  {
+   "severity": "medium",
+   "kind": "a condition dropped",
+   "where": "3.10, 'P against NP in this structure', second and third bullets [L05-force-and-complexity-040, ST-B003-002]",
+   "what_is_wrong": "'Exactly when some finite stage leaves no bit open' needs a supplied NP-complete language and a list of fast tests that in the end holds every one. 'In the words of one study' introduces a paraphrase, not the words. The first form does not say that the opposite answers are answers to an NP question. The limit to uniform tests is not stated here.",
+   "what_the_source_says": "orthogonality/README.md:55: 'It proves P = NP iff their annihilators coincide. For a supplied NP-complete language and exhausting P panels it also proves equality iff some stage has E = 0. ... Even arbitrary advice bits depending on length alone defeat countable exhaustion. There is no identical enumeration argument for P/poly.' StandardComplexity.lean:1437: 'exists L in ClassNP, exists d in annihilator ClassP, forall n, L (d n).1 != L (d n).2'.",
+   "fix": "P differs from NP exactly when some NP question has an endless run of pairs of inputs with opposite answers such that each fixed fast test agrees on all but finitely many of the pairs. One study: 'It proves P = NP iff their annihilators coincide. For a supplied NP-complete language and exhausting P panels it also proves equality iff some stage has E = 0.' [ST-B003-002]. The form is for uniform fast tests only; the same file says there is no such argument for circuits with advice."
+  },
+  {
+   "severity": "medium",
+   "kind": "unclear",
+   "where": "3.10, 'Trading memory for paid steps' [ST-R004-013]",
+   "what_is_wrong": "'at least half of s plus one, rounded up' reads as s/2 + 1 or as (s+1)/2; they differ at s = 3. The model is dropped.",
+   "what_the_source_says": "programs/F08.md:9-11: 'Two coordinate spaces of dimensions a >= b >= 1 meet at zero. An injective m-bit XOR-AND encoder saving s = a+b-m > 0 bits needs >= ceil((s+1)/2) ANDs, or >= s in one parallel layer.' 'The minimum is over a common unrestricted encoder on the union.'",
+   "fix": "For two coordinate spaces that meet only at zero, one encoder for both that saves s bits needs at least (s + 1) / 2 paid steps, rounded up, and at least s if all the paid steps run in one layer [ST-R004-013]."
+  },
+  {
+   "severity": "medium",
+   "kind": "unclear",
+   "where": "3.10, 'Status by date', '20 December: a claimed closure is taken back' [L05-force-and-complexity-049]",
+   "what_is_wrong": "The reader will take 'closure' as a closure of P against NP. It is a reported proof that nine paid steps do not suffice for one 12-input case.",
+   "what_the_source_says": "pnp-resume-01a29159/README.md (title 'HC4 · 12 inputs · 9 gates · Cycle 18 handoff'): 'The list computation is correct. It cannot certify that a circuit computing the target must satisfy those filters.' 'A proof for this fixed gate budget would still leave the asymptotic question open.'",
+   "fix": "20 December: a reported proof that nine paid steps cannot compute the four-vertex case is found to check a list only; that case stays open at 9 to 14, and it would not settle the general question either way [L05-force-and-complexity-049]."
+  },
+  {
+   "severity": "medium",
+   "kind": "wider than the source",
+   "where": "3.8, 'The second number has an exact form in entropy' [ST-R003-043]",
+   "what_is_wrong": "The source does not identify its correction term with the 'second number' of [T-bridge-09]. That link is the writer's and is not marked. The conditions are dropped.",
+   "what_the_source_says": "programs/F04.md:9: 'For deterministic finite output Y of independent full-support binary inputs, H(Y) equals the sum of input entropies times flip sensitivities minus conditional dual total correlation.' Same file: 'Established dependence and edge-boundary inequalities make the identity a short synthesis.'",
+   "fix": "One exact identity of this kind: for an output that is a fixed function of independent yes-or-no inputs, each with both values possible, the entropy of the output equals a weighted sum of the input entropies minus one term for the dependence among the inputs once the output is known [ST-R003-043]. **My reading:** that term is a form of the second number. The program sheet calls the identity a short synthesis of known inequalities."
+  },
+  {
+   "severity": "low",
+   "kind": "a condition dropped",
+   "where": "3.9, 'One fixed bit can need memory without bound' [ST-B013-025] and 'a two-bit answer that needs fifteen bits' [ST-R001-006]",
+   "what_is_wrong": "Both are stated bare. The first is a conditional construction with an unbounded arithmetic range. The second holds under one supplied cost classification.",
+   "what_the_source_says": "seed-field-01a290db/Result.md:9-13: 'The arithmetic range available to the vectors is unbounded.' 'This is a conditional construction and a reduction.' Top-25.md:749: 'under the supplied physical cost classification'.",
+   "fix": "One exact census shows a two-bit answer that needs fifteen bits of reusable record, under the cost classes that the census supplies [ST-R001-006]. In one conditional construction, with numbers of unbounded range, a bounded fixed rule needs memory without bound to predict one fixed bit [ST-B013-025]."
+  },
+  {
+   "severity": "low",
+   "kind": "not the best formulation",
+   "where": "3.10, 'One hard small case' [ST-R018-007, ST-R027-006]",
+   "what_is_wrong": "'No circuit of one normal form' suggests a restricted class. The paper says the normal form loses nothing, so the theorem is the lower bound 9 for every circuit. 'The parity of four-vertex cycles' does not name the function. The record has two upper bounds.",
+   "what_the_source_says": "part-theory.tex:42-50: 'This is the normal form of Boyar and Peralta. We record why it loses nothing' (lemma: every XOR-AND circuit with s AND nodes has such a form). part-intro.tex:65-70: HC_4 is 'the parity of the number of directed Hamiltonian cycles of the complete digraph' on 4 vertices, 12 inputs; '9 <= J_1(HC_4) <= 15'. Foundations.txt:1449: '9 to 14 ANDs'.",
+   "fix": "One hard small case: the parity of the number of directed round trips through all four vertices of a graph (12 inputs) costs at least 9 and at most 14 paid steps [ST-R018-007]; one paper draft gives 15 as its upper bound. The lower bound is a written theorem that no circuit with 8 paid steps computes it [ST-R027-006]. Whether 9 suffice is open."
+  },
+  {
+   "severity": "low",
+   "kind": "a condition dropped",
+   "where": "3.10, 'A second kind of price, for fresh readings' [ST-R009-001] and 3.8 [ST-R014-003]",
+   "what_is_wrong": "Each is a result in one Gaussian model. The symbol η is not explained, the threshold is not given, and 'against the best single direction' is not in the source.",
+   "what_the_source_says": "Acquisition.md:9-18: 'Use the stationary calibrated Gaussian model at coupling g = 0. Normalize a finite Hermitian generator G to spectral diameter at most η.' 'These are local Fisher information ratios.' 'The worst case of both ratios over all finite dimensions is 1+η² precisely for 0 <= η <= 2√2.' Third.md:701: 'On two modes, with one of them open to a homodyne'.",
+   "fix": "A second kind of price, in one model of noisy modes: the worst overhead of two ways of reading is exactly 1 + η², where η bounds the spread of the generator, for η up to 2√2; above that the bound is exceeded. These are local information ratios, not guarantees for a finite sample [ST-R009-001]. In 3.8 add 'in a model of two modes' to [ST-R014-003]."
+  },
+  {
+   "severity": "low",
+   "kind": "a condition dropped",
+   "where": "3.10, 'On n bits the constant answer then costs exactly n minus 1' [ST-B057-023]",
+   "what_is_wrong": "The domain is dropped. The result is for probes on the nonzero inputs only, and the constant asked for is yes.",
+   "what_the_source_says": "arkenos-source-3e80/Read.md:25: 'Supply n>=1 bit probes on every nonzero n-bit vector. Require the constant-one answer. ... The strict budget is exactly n-1.'",
+   "fix": "With n bit readings on every input except the all-zero one, the constant yes then costs exactly n minus 1 paid steps [ST-B057-023]."
+  },
+  {
+   "severity": "low",
+   "kind": "wrong mathematics",
+   "where": "3.8, last line: 'v6 measures the one bit of 3.4 with this entropy' [T-v6-17]",
+   "what_is_wrong": "The line before is about the linear entropy. v6 uses the Rényi-2 (collision) entropy. Both are functions of the same pair count, but they are different entropies; the linear entropy never reaches one bit.",
+   "what_the_source_says": "OneBitClifford.lean:20: 'So one bit of Rényi-2 gain on the sector's maximally mixed state says the next port is fair and private on that sector.'",
+   "fix": "v6 measures the one bit of 3.4 with the collision entropy, which is another function of the same count of pairs [T-v6-17]."
+  },
+  {
+   "severity": "low",
+   "kind": "unclear",
+   "where": "3.9 [ST-R021-005, ST-B096-001, ST-B073-001] and 3.10 [ST-R024-003]",
+   "what_is_wrong": "Four phrases cannot be followed: 'nested sets', 'a full matrix algebra of matching size', 'delayed questions' (the kind is not named), 'a cover that grows as a power'.",
+   "what_the_source_says": "Register.txt:10285: 'Differences of two ideals are exactly the order-convex subsets.' Proof.md:27: 'contains a copy of M_{2^n}(C)'; line 19: 'A tracked intervention can apply T and undo it. This is a precise reuse assumption.' Audit.md:36: 'Memory for any finite list of Pauli questions'. frontier-audit Audit.md:1115: 'the exact cost is 3K, the cover size is 2^{3K}, and the unrestricted cost on 4K letters is 4K-1_{K≡1 mod 3}'.",
+   "fix": "'Possible futures as sets closed downward in an order.' 'forces, inside the operations, all square tables of side 2 to the n, given that the step can be applied and undone.' 'For a finite list of delayed sign questions (Pauli questions)...' 'K blocks that each close cost exactly 3K paid steps, while the cover has 2 to the 3K members; without the promise the cost is about 4K.'"
+  },
+  {
+   "severity": "low",
+   "kind": "missing",
+   "where": "3.9 'The critical binary exponential', third bullet [T-story-14]; 3.10 'Why no bound above linear is known' [ST-B009-006, ST-B005-001]",
+   "what_is_wrong": "The binomial form is given without the exponent that names it. The best lower bounds that the record reaches are not given, and the heading turns the ceiling of one method on one class of targets into the reason for the whole state of knowledge.",
+   "what_the_source_says": "GrandRead/history/5 after line 2150: after k omissions the number N of compatible restorations 'in the specified family' satisfies 2^C(k,2) <= N <= 3·2^C(k,2). multi-cut-complexity/REPORT.md:7: 'an explicit P family with C >= n + Ω(√log n), and a family with C >= 5n/4 − O(log n) using the stronger known directional-disperser bound as an input ... No ω(n) lower bound is proved.' pnp-ceiling/README.md:39: the n−1 ceiling is 'from the linear record alone' and 'on every odd target'.",
+   "fix": "Binomial form: '...no pair of losses can; after k losses the number of fitting restorations lies between 2 to the k(k−1)/2 and three times that, in the family studied [T-story-14].' Heading: 'One method that cannot pass linear.' Add: 'The best bounds the record reaches are n + Ω(√log n), and 5n/4 − O(log n) with an outside result; \"No ω(n) lower bound is proved\" [ST-B005-001's file].'"
+  },
+  {
+   "severity": "low",
+   "kind": "wrong status",
+   "where": "3.10 'Bounds, as audited' and 'Status by date', 18 December [ST-B091-001..005 against L05-force-and-complexity-042, -044]",
+   "what_is_wrong": "The same audit file (wave2/audit_pnp_cycle3_5.md) is dated 18 December in the L05 records and 19 December in the ST-B091 records. The status line for 18 December names the file that does not compile and not the later fix, which only the paragraph above gives.",
+   "what_the_source_says": "Folder em-audit-2026-12-18; wave3/audit_p11_p12_exts.md:45: 'Cold Compile: Exited 0 ... The 00:44 edit resolved all prior compile errors.'",
+   "fix": "18 to 19 December: a hostile audit finds no bound above linear and one file that does not compile; an edit at 00:44 fixes the compile errors, and the audit's verdict stays 'OPEN / CONDITIONAL' [L05-force-and-complexity-042, L05-force-and-complexity-044, ST-B091-005, ST-B091-001]. Give the audit files one date in the table."
+  }
+ ],
+ "holds": [
+  "3.7 theorem and force: [LEAN-01, L01-core-v6-038, L10-before-december-045, REG-F16a, L05-force-and-complexity-028] say what the thread says.",
+  "3.7 repair count: the least number of extra labels is the largest number of answers in one record value, and the bit count is its logarithm rounded up [ST-R008-003, Proof62.md:11]. The late question as a proper colouring [ST-R008-010] is in Findings.md:30, with the reader seeing only that question's readings.",
+  "3.7 odd-cycle bound 2^(g-1) [ST-R033-004] matches Emergence.md:17 (a written proof in an audit note).",
+  "3.7 the dual: two-case members are the collisions, free exactly when every member cancels, one dimension per productive step, r minus d for all answers together [ST-B070-006, ST-B070-007] all match foundations-01a289f0/README.md sections 4 and 5. The four-case obstruction carrying the charge table is the study's own statement.",
+  "3.7 the 28-operator model: three kinds of failure at twelve losses (63, 168 and 3 sets) [ST-R013-001] matches Return.md.",
+  "3.7 OR and XOR: a one-bit reading that composes by one fixed rule is 'ever changed' or 'finished different'; three joint values; (P,T) + (Q,U) = (P ∨ Q, T △ U); group readings see T, idempotent readings see P [T-joint-01..03, ST-B017-036] match joint-29199/Result.md. The port memory results [ST-B018-030, ST-B018-032] match, under the study's stated assumptions.",
+  "3.7 OR against XOR differ in 7 of 16 pairs and OR = XOR + AND: correct by hand count.",
+  "3.8 the boundary as equality of entropies for every strictly decreasing score, with inside higher and outside lower [L06-entropy-memory-curvature-040, T-bridge-03] matches FormEntropy.lean. The residual identity r² − t² = 2[L(t) − L(r)] is correct.",
+  "3.8 the seven-state example: 7 states, 16 differences, affine width 4, any code 3, entropy 2.5 bits [ST-R018-003] matches; I recomputed the entropy.",
+  "3.8 Y times N collisions and the chance 2p(1−p) that two draws differ equals the linear entropy (1−r²)/2: correct.",
+  "3.9 the failed congruence square is an exact condition (Congruence Boundary Theorem in core.md) [ST-B050-016]; 'real, measurable and erasable' [ST-B046-028]; the table of futures [ST-R007-003]; 15 against 26 bits [ST-B044-009]; two, three, no finite number [ST-B053-005]; the quadratic family and the no-refusal limit [ST-B074-006, ST-B074-009]; the bit k [ST-B047-006]; the common-continuation criterion [ST-B044-023]; the release test [ST-B057-001, ST-B057-006] all match their files.",
+  "3.9 the triangle numbers: D = min(χ,r) + 2^(T+1)τ gives 2,097,154 at horizon 20 with two symbols and 3 with three; Memory.md:51 states both.",
+  "3.9 the reversible criterion E ⊆ F [ST-R032-003] and the two-class example with h+1 against 2^h states [ST-R036-013] match.",
+  "3.10 cost at a width, J_1 = AND count, J_n = 0, the threshold theorem E = 1 iff s < J [T-dict-21, L05-force-and-complexity-026, L06-entropy-memory-curvature-013] match.",
+  "3.10 C(g ⊕ x1…xt) = C(g) + t − 1 [ST-B005-001]; s3=2, s4=5, s5=12, s6=22 and 'No scalar separation follows' [ST-B014-021, -022]; b+1 width costs b−1 gates, and for b=5 six bits cost four gates and seven cost two [ST-R004-014]; no constant-factor transfer [ST-B011-040]; the zero-row theorem [ST-B057-022] all match.",
+  "3.10 the E_n quote [ST-B001-044], the prefix-record form [ST-R004-007, T-port-05], the six-test reduction [ST-B001-020] and the force-switch reduction [ST-B001-011] match their files.",
+  "3.10 status by date for 12, 13, 17 and 21 December matches: the restatement with the sequence unproved; the message of 19:10 UTC and the answer of 19:23 UTC ('Neither resolves'), with a 2^m lower bound for both procedures on one family; the circuit theorem that 'cannot be instantiated'; 'a characterization, not a proof'. The audit paragraph [ST-B091-001, -003, -004, -005] matches.",
+  "No ranking or grouping by who wrote a text in these four sections. The whole is not cut to one part here."
+ ],
+ "not_checked": "Report file: /tmp/claude-0/s/359679107335/scratchpad/bw/m/check3/G2-test-to-cost.md (1,000 words). I opened all 75 ST- records and each study file at the cited line. I printed the other 94 records; for about 30 of them I opened the source file, and about 60 were checked only against their printed quote. Nothing from the collection was run and no proof was rebuilt; 'kernel-checked' means only that a source says so. The writer's script thread_math_check.py was run (all lines pass) and the lines M7, M8, M11, M13, N1, N2, N11 were read against the text, not re-derived in full. Not verified: the table [T-bridge-13] (the same mixed difference in games, growth, information and memory); the 14 December date of the circuit version (it rests on a family summary); the status of the 9-step lower bound for the four-vertex case beyond what the paper draft and one summary say; the finite counts inside the studies (for example 30,421,755 sets, 1,771,437 states). One fault in a source, not in the thread: BlindSpots62/Findings.md:23 prints the 84-bit count as 3^18 × 2^53, but its own number 13,958,294,159,168,762,755,940,352 and Top-25.md give 3^18 × 2^55. Two faults reach outside my sections: bridge 5 in section 1 (the power-of-two law is one model) and gap 10 in section 7 ('The price of one answer is not known in general': the record has an exact rule as a search, but no closed count). The session's memory notes were not needed for this check and nothing in them changed a finding."
+}

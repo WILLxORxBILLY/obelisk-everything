@@ -1,0 +1,18 @@
+// Pass 5 (reading I).  The trace t of performing u against v has the profile of both.  No comparison
+// separates t from both (step 5 finds none); one record bit (performed or not: the witness, F20) does.
+model Witness {
+  port [u,v]
+  compare = [[0,1],[1,0]]
+}
+both = other(u,v)
+t = turn(u,v)
+case pair = [t,both]
+read by_u = compare(u,pair)
+read by_v = compare(v,pair)
+read by_both = compare(both,pair)
+read by_t = compare(t,pair)
+read witness = [1,0]
+read which = [0,1]
+refute covers([by_u,by_v,by_both,by_t],which)
+prove covers(witness,which)
+prove covers([by_u,by_v,witness],which)

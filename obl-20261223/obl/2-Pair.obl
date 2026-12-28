@@ -1,0 +1,49 @@
+# 2. One pair: is, isn't, both, neither. The turn and the crossing. Register: F4 to F8, F18, F19.
+model Pair {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+neither = other(a, a)
+both    = other(a, b)
+case charges = [neither, a, b, both]
+read nothing = [0, 0, 0, 0]
+
+read to_a    = compare(a, charges)
+read to_b    = compare(b, charges)
+read to_both = compare(both, charges)
+
+# The two readings tell all four apart, and one reading does not
+read name1 = [0, 0, 1, 1]
+read name2 = [0, 1, 0, 1]
+prove covers([to_a, to_b], [name1, name2])
+refute covers(to_a, [name1, name2])
+
+# A built question is `other` of its parts, everywhere
+prove force(nothing, 0, other(to_both, other(to_a, to_b)), 0)
+
+# The turn undoes itself
+case twice = [turn(a, turn(a, neither)), turn(a, turn(a, a)), turn(a, turn(a, b)), turn(a, turn(a, both))]
+prove force(nothing, 0, other(compare(a, twice), to_a), 0)
+prove force(nothing, 0, other(compare(b, twice), to_b), 0)
+
+# If one acts on all, every comparison is kept
+case moved = [turn(a, neither), turn(a, a), turn(a, b), turn(a, both)]
+prove force(nothing, 0, other(compare(turn(a, a), moved), to_a), 0)
+prove force(nothing, 0, other(compare(turn(a, b), moved), to_b), 0)
+prove force(nothing, 0, other(compare(turn(a, both), moved), to_both), 0)
+
+# The same result, whichever of the two acts
+read same_a = [compare(a, turn(a, b)), compare(b, turn(a, b))]
+read same_b = [compare(a, turn(b, a)), compare(b, turn(b, a))]
+prove force([0, 0], 0, other(same_a, same_b), 0)
+
+# The crossing: a after b is c after a, where c is a acting on b
+c = turn(a, b)
+case a_after_b = [turn(a, turn(b, neither)), turn(a, turn(b, a)), turn(a, turn(b, b)), turn(a, turn(b, both))]
+case c_after_a = [turn(c, turn(a, neither)), turn(c, turn(a, a)), turn(c, turn(a, b)), turn(c, turn(a, both))]
+case b_after_a = [turn(b, turn(a, neither)), turn(b, turn(a, a)), turn(b, turn(a, b)), turn(b, turn(a, both))]
+prove force(nothing, 0, other(compare(a, a_after_b), compare(a, c_after_a)), 0)
+prove force(nothing, 0, other(compare(b, a_after_b), compare(b, c_after_a)), 0)
+
+# Order matters, because a and b are other
+prove force(nothing, 0, other(compare(a, a_after_b), compare(a, b_after_a)), "free")

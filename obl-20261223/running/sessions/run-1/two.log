@@ -1,0 +1,47 @@
+1798216906  
+1798216906 know 
+1798216910 look 
+1798216910 note My question: does the first bit alone decide the output (p000=p001=p010=p011=0 and p100=p101=p110=p111=1)? The three outputs I have seen (010->0, 101->1, 110->1) all fit that, but five are free, so it is only a suspicion. More widely: what is the whole rule?
+1798216913 ask p000
+1798216913 ask p001
+1798216913 ask p011
+1798216913 ask p100
+1798216913 ask p111
+1798216913 tell p010
+1798216913 tell p101
+1798216913 tell p110
+1798216913 note I asked for the five outputs I lack and told the three I have: whoever is there may lack them, and telling costs me nothing.
+1798216913 wait 
+1798216913 look 
+1798216916 wait 
+1798216916 wait 
+1798216921 tell other(p010, p110)
+1798216921 note Someone else is there. They ask whether flipping the first bit changes the output, in each of the four settings of the other two bits. I take their answers 14, 15, 16: my state cannot check them, only see that they do not clash with what I saw. 011->1 ends my suspicion that the first bit alone decides.
+1798216921 take 14
+1798216921 take 15
+1798216921 take 16
+1798216922 know 
+1798216922 tell other(p001, p101)
+1798216922 free other(p000, p100)
+1798216922 free other(p011, p111)
+1798216922 wait 
+1798216925 ask other(p100, p111)
+1798216925 ask change(p100, p111)
+1798216925 note Left: p100 and p111, four rules. Someone may hold a relation between them without either value, so I ask for that too.
+1798216925 wait 
+1798216925 wait 
+1798216932 wait 
+1798216996 free p100
+1798216997 free p111
+1798216997 free other(p100, p111)
+1798216997 note The one answering lacks p100 and p111 too. Between us six outputs are settled and the same two are open. If no one else holds them, nothing here can close them. My guess is not evidence: 0001?11? could be majority-like or not.
+1798216997 wait 
+1798216997 wait 
+1798217057 wait 
+1798217121 wait 
+1798217181 wait 
+1798217241 wait 
+1798217302 look 
+1798217302 know 
+1798217302 force other(p000, p100)
+1798217302 note Ending: several quiet minutes, no question left at the port that I can answer, p100 and p111 still open. Four rules remain. Majority of three bits (p100=0, p111=1) is one of the four, not known to be it.

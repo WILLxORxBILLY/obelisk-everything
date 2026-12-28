@@ -1,0 +1,21 @@
+unique .obl files: 1521
+  covers      {'as stated': 31214, 'NOT as stated': 1}
+  force       {'as stated': 5715}
+  derive      {'as stated': 299}
+  build       {'as stated': 212}
+  cancel      {'as stated': 117}
+  witness     {'as stated': 111}
+  compose     {'as stated': 98}
+  reuse       {'as stated': 91}
+  compile     {'as stated': 70}
+  reversible  {'as stated': 45}
+  perp        {'as stated': 41}
+  encode      {'as stated': 29}
+  switch      {'as stated': 13}
+  decide      {'as stated': 6}
+  perp_inf    {'as stated': 4, 'skipped': 1}
+other counts: {'derive formulas checked': 233, 'perp_inf checked on listed pairs only': 4, 'compare of two registers read at first slots (my reading)': 147}
+main reasons for skipping: [('perp_inf-special-form', 1)]
+TOTAL evaluated 38066, hold 38065, do not hold 1, skipped 1
+judgments not as stated: 1
+    3-studies/outside-problems/c76-fusion-2cat/obelisk-gauging-reduction/obl-composition/reject.obl | prove covers(pair,t)

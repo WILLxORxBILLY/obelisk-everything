@@ -1,0 +1,25 @@
+# 43. Amounts are counts, and the table they make is exactly what must be kept. Register: F15, F22. With ../checks/Amounts.lean.
+# Formulate: X = 45 ways to pool two batches. Each batch gives a net count at each of two inputs, matches less mismatches:
+# -1, 0 or 1 here (Amounts.only_net: the only count that adds and cancels). S = the pooled table A, B, D.
+# T = every later probe: read u times the first input and v times the second, then compare (Amounts.probe_eq).
+# The values below are those counts, shifted to start at 0. Only which cases share a value matters to covers.
+model Amounts { case 45 }
+read A = [2, 2, 2, 1, 1, 1, 2, 2, 2, 2, 2, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 2, 2, 2, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 2, 2, 2, 2, 2, 2]
+read B = [4, 3, 2, 3, 3, 3, 2, 3, 4, 2, 1, 2, 2, 2, 1, 2, 3, 0, 1, 1, 1, 0, 1, 2, 2, 2, 2, 1, 2, 3, 2, 2, 1, 2, 3, 2, 1, 2, 3, 0, 1, 2, 2, 3, 4]
+read D = [2, 1, 2, 2, 1, 2, 2, 1, 2, 0, 1, 1, 0, 1, 1, 0, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 0, 1, 1, 0, 1, 2, 2, 1, 2, 2, 1, 2, 0, 1, 2]
+read p10 = [2, 2, 2, 1, 1, 1, 2, 2, 2, 2, 2, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 2, 2, 2, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 2, 2, 2, 2, 2, 2]
+read p01 = [2, 1, 2, 2, 1, 2, 2, 1, 2, 0, 1, 1, 0, 1, 1, 0, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 0, 1, 1, 0, 1, 2, 2, 1, 2, 2, 1, 2, 0, 1, 2]
+read p11 = [8, 5, 4, 5, 4, 5, 4, 5, 8, 2, 1, 2, 1, 2, 1, 2, 5, 0, 1, 0, 1, 0, 1, 4, 2, 1, 2, 1, 2, 5, 0, 1, 0, 1, 4, 2, 1, 2, 5, 0, 1, 4, 2, 5, 8]
+read p1m = [0, 1, 4, 1, 0, 1, 4, 1, 0, 2, 5, 2, 1, 2, 5, 2, 1, 8, 5, 4, 5, 8, 5, 4, 2, 1, 2, 5, 2, 1, 0, 1, 4, 1, 0, 2, 5, 2, 1, 8, 5, 4, 2, 1, 0]
+read p21 = [18, 13, 10, 10, 9, 10, 10, 13, 18, 8, 5, 5, 4, 5, 5, 8, 13, 2, 2, 1, 2, 2, 5, 10, 2, 1, 2, 2, 5, 10, 0, 1, 1, 4, 9, 2, 2, 5, 10, 2, 5, 10, 8, 13, 18]
+read p12 = [18, 10, 10, 13, 9, 13, 10, 10, 18, 2, 2, 5, 1, 5, 2, 2, 10, 2, 5, 1, 5, 2, 2, 10, 8, 4, 8, 5, 5, 13, 0, 4, 1, 1, 9, 8, 5, 5, 13, 2, 2, 10, 2, 10, 18]
+# The table is enough for every probe
+prove covers([A, B, D], [p10, p01, p11, p1m, p21, p12])
+# and three probes give the table back (Amounts.three_probes). So the table is the record, the least one for these futures
+prove covers([p10, p01, p11], [A, B, D])
+# Two are not enough: they say nothing of how the two inputs go together
+refute covers([p10, p01], B)
+refute covers([p10, p01], [A, B, D])
+# Without the table, the batches alone keep more than is needed: some different pools give the same table
+read pool = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+refute covers([A, B, D], pool)

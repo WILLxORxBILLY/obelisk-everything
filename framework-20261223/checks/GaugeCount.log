@@ -1,0 +1,12 @@
+GaugeCount.lean:17:47: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+GaugeCount.lean:17:47: warning: 'exact absurd h (by decide)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+GaugeCount.lean:20:0: warning: automatically included section variable(s) unused in theorem 'ker_delta':
+  [Fintype V]
+  [Fintype E]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [Fintype E] [DecidableEq V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'gauge_class_count' depends on axioms: [propext, Classical.choice, Quot.sound]

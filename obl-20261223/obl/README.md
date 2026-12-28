@@ -1,0 +1,470 @@
+# The derivation, in .obl
+
+Agent-written, 2026-12-24 to 26. Forty-nine programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
+
+**Result.** 534 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all forty-nine: 611 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 534 of 534.
+
+**One command checks all of it, from this repo alone:** `python3 -I obl-20261223/obl/check.py`. It builds the compiler too. About two minutes.
+
+| Program | What it shows | Register | Steps of DERIVATION.md |
+|---|---|---|---|
+| `1-Other` | Of all 16 rules for comparing two answers, F2 leaves one: `other`. Take away "some pair is other" and it is open again | F1, F2 | 1, 2 |
+| `2-Pair` | Is, isn't, both, neither. A turn undoes itself, keeps every comparison, gives the same result whichever acts, and crosses | F4 to F8, F18, F19 | 3, 4, 6 |
+| `3-Order` | What order costs is `change`. It needs two paid steps. X and Z come back plain, and "both" comes back with the sign | F9, `word` | 5, part of 7 |
+| `4-Force` | The four answers. A question is a step exactly when it is not forced. The order of questions does not matter | F15 to F17 | 8, 12 |
+| `5-Port` | A line has two different ports. Two lines join exactly through one shared port, and it drops out | F7, `port`, `line`, `witness`, `compose` | 29, 30 |
+| `6-Private` | What is private, and what must be kept | F20 to F22, `compile`, `reuse` | 10, 11, 24, 32, 33 |
+| `7-Pass` | How a line comes to have a port with another, and that silence never makes one | F8, F18 | 32, 33 |
+| `8-Arrow` | A turn can be undone. `produce` cannot | F18, F22, `reversible` | 17 |
+| `9-Words` | Signs of words on two sites | `word`, `enact` | Only the signs in 20 and 25 |
+| `10-When` | A1: when an interaction can happen | F2, F3, F7, F18, NoIdleState | 29 |
+| `11-What` | A1: what it does | F2, F8, F18 | 6 |
+| `12-After` | A1: what can follow, with no act put in by hand | F15, F20 to F22 | 23, 24, 32 |
+| `13-Open` | A1: what it does not settle | F13, F18, A2 | 33 |
+| `14-Who` | A2: who acts, at one question | F16, F18 | 12, 27 |
+| `15-Any` | A2: when each has something to tell, the order does not matter | F13, F15, F16 | 12 |
+| `16-Tie` | A2: what stays open | F16, F18 | 27 |
+| `17-Both` | Both free: keep both. Who can ever find out | F13, F15, F16, F22 | 27 |
+| `18-Repeat` | Both free, again and again: how much must be kept | F13, F16, F21, F22 | 24, 27 |
+| `19-Erase` | Why comparisons are kept, and why something happens | F2, F6, F15, F18 | 6 |
+| `20-Tell` | What can be told without the inside showing | F15, F16 | 24 |
+| `21-Message` | Saying nothing also tells. One message can not always serve two | F15, F16 | |
+| `22-Kept` | What was told and what is left, together, are what was there | F18, F20, F22 | 17, 24 |
+| `23-Next` | Which port next, when something is still needed | F12, F15, F16 | 12, 27 |
+| `24-NoPick` | Which port next, when nothing is needed | F2, F8, F18 | 27 |
+| `25-Three` | Tell what you can, take no more than you need, end the same in every order: not all three | F15, F16 | |
+| `26-Ask` | What a question shows | F15, F16 | |
+| `27-Blind` | Which questions show nothing of the rule | F3, F15 | |
+| `28-Need` | The same question, when the need is known | F12, F16 | |
+| `29-Split` | Each says "free", and together they have it | F15, F16, F22 | |
+| `30-Versions` | How many questions are enough to know that there is no more | F15, F16 | |
+| `31-Hearing` | When "free" is itself an answer | F15, F16 | |
+| `32-Unheard` | What can not be known from inside | F13, F22 | |
+| `33-Keep` | What must be kept for an open question | F15, F22 | |
+| `34-Refuse` | To be able to refuse, more must be kept | F15, F22 | |
+| `35-Put` | What is put at the port can be let go | F18, F20 | |
+| `36-PassOn` | To pass on without keeping | F15, F16, F20 | |
+| `37-ThreeAgain` | The three things of 25, when to pass on is not to keep | F15, F16 | |
+| `38-Limit` | A state with a limit, and nothing erased | F15, F18, F20, F22 | |
+| `39-Whole` | The whole keeps every distinction | F18, F20, F22 | |
+| `40-Stuck` | At the limit, to learn one must tell | F15, F20 | |
+| `41-Done` | Can a ring know that it is done | F12, F13, F15, F22 | |
+| `42-KeepLaw` | What to keep can be how things compare | F15, F22 | |
+| `43-Amounts` | Amounts are counts, and their table is the least record | F15, F22 | |
+| `44-TwoSides` | Two sides at once: what each side alone can see, and the shared i | F8, F15, F18, F22 | |
+| `45-Meeting` | The meeting, the link and the sphere, from counting | F15, F18, F21, F22 | |
+| `46-Three` | Three sides, and the three-way number | F15, F21, F22 | |
+| `47-Compose` | Links compose by other | F15, F16, F18 | |
+| `48-Axes` | The largest sets of mutually other questions on three and four wires | F8, F15 | |
+| `49-SharedI` | Each site's Y from its own i-wire; Y Y is the i-wires' meeting times J J | F8, F15 | |
+
+## What was proved here before, and by whom it should be credited
+
+The programs often reach a result that the collection already had. These came first. Look with `find_theorem.py` before proving anything: there are about 50,000 theorem names here.
+
+| Here | Proved before |
+|---|---|
+| `1-Other`: `other` is the only rule | `only_xor`, `Fundamental.lean` |
+| `2-Pair`: the crossing | `crossing_preserves`, `Fundamental.lean` |
+| `4-Force`, and all use of `covers` | `recovery_iff_constant_on_fibres`, `Recovery.lean` |
+| `5-Port`: a line needs two ends; a shared port | `state_exists_iff_active_two_ends` and `witness_shared_port_boundary_iff`, `UnifiedDots.lean` |
+| `6-Private`: what no message carries can not cross | `cut`, `consciousness/access/Access.lean` |
+| `11-What`: nothing, or the turn | `rigidity`, `obl-a1-a2-derivation/Boundary.lean`, for any size |
+| `13-Open`, `16-Tie`: the bare table does not say who acts; one bit is missing | `obl-forced-29580/Probe.lean`, Dec 21 |
+| `14-Who`: only the forced side can tell the free one | `obl-direction-29580/Probe.lean`, Dec 21 |
+| `15-Any`: the order of arrival does not change the end | `diamond_arrival_confluence`, `6-older/…obelisk-v4/…/CapsuleRuntime_Consolidation.lean`, for two parts joined on the four values. `15-Any` has it for two states and three questions |
+| `19-Erase` | `beal-pickup-20261223`, 14g, Dec 25 |
+| `20-Tell`, `21-Message` | `characterization` and `exact_alphabet`, `obl-reconciliation-20261220/proof/Release.lean` |
+| `23-Next` | `selection`, `concord-29159/Exact.lean`; `oneBit`, `Boundary.lean`; `selection_repair`, `admissible-operations/Probe.lean`; `Decision.obl` |
+| `24-NoPick` | `no_invariant_choice` and `never_unique`, `framework-20261223/checks/Selection.lean` (needs Mathlib; read here, not run) |
+| `22-Kept` | `conservation` and `no_public_resume`, `obl-final-20261220/Conservation.lean` |
+
+I found no earlier proof of these, by searching names: that `compose` and `turn` agree on when something happens (`10`); that the telling rule has the form of the turn, so both can act and nobody is picked (`14`); and the size of what is kept when both are free (`18`). A search by name can miss things. I first thought `15-Any` was new too, and it was not.
+
+## A1: what interactions can happen
+
+D7 leaves A1 open: which interactions can happen, and so what comes after what. On Dec 21 "permission" was taken out of the language, and what is left in its place is whether the result is defined. The programs take that at its word: **an interaction can happen when the language gives it a result.**
+
+**1. When.** .obl has two words for one line acting on another. `compose` joins them or refuses. `turn` adds the actor to the target, or leaves it. They are two separate parts of the compiler. **They agree every time.** Each acts exactly when the two lines are other, which is when they share one port. And both give the same line: the one with the two outer ports. (`10-When` for one actor. `all_pairs.py` for all 100 pairs of ten lines, in all 400 directions.)
+
+- No common port: refused.
+- Both ports in common: refused. One end only would be left, and there is no idle state.
+- So otherness is the only condition. No grant and no permission is asked for.
+
+**2. What.** Take all 16 rules by which an actor could add itself, or not, to four targets. Ask that comparisons are kept. One bit is left: something happens, or nothing. **If anything happens, the whole rule is forced, and it is the turn.** (`11-What`. The Dec 20 study `Boundary.lean` proves this for any size.)
+
+**3. What follows.** Give only lines. The acts are the ones that lines can do.
+
+- The meeting is enough to say all that follows, refusals included. Nothing inside is needed, and the meeting does not tell it. In `6-Private` the acts were put in by hand. Here they are not, and the inside is still private.
+- A line with one port on each side is what joins them. Then, step by step, a line reaches all the way in.
+- In whatever order a chain is joined, the same two ends are left.
+
+**4. What A1 does not settle.** Which of the two acts. The result is the same line, to every probe, so nothing in it says who acted. But the one who stayed is different, and a third line can tell. So it matters later. That it happens at all belongs to A2 too. See "Decided by Billy" below.
+
+**What this rests on.**
+
+- That an interaction is one line acting on another.
+- That the actor can add only itself, or do nothing.
+- That a rule keeps comparisons for all targets. `11-What` gave no reason for it. There is one, found in another session (`beal-pickup-20261223`, 14g): **erase nothing** (F15), and **neither stays neither** (F6). `19-Erase` shows, for one pair, that these two together are the same condition, and that each is needed.
+- In `10-When`, the table of what is other is the count of shared ports. That is the register's own rule for lines.
+
+## A2: which one happens
+
+The record had already settled part of this. The expression is what acts, and its launch is what starts it (Dec 20). The "accepted obligation" was withdrawn the same day. It had also proved two things: if one side is forced on a question and the other is free, only the first can tell the other something new; and the comparison table alone does not fix who acts. It left one case open: when each has something the other lacks, picking one direction would need something more.
+
+**1. At one question, nobody has to pick.** Let both act, each on the other, by the rule of the turn: if the two are other, the actor adds itself to the target. Here "the two" are what each side forces.
+
+- If one forces and the other is free, they are other. Then exactly one moves, and it is always the free one. The one that forces is never moved.
+- If they are not other, nothing moves.
+- After it the two agree, and the same rule moves nothing more.
+- Each needs only its own state and what the other puts.
+
+(`14-Who`, all nine cases.) So who acts is not a choice between two. Both do the same thing, and only one of them can be changed. That the rule has the form of the turn is something I found here. It is not in the register.
+
+If both force, and not the same, no case fits both. That is Neither.
+
+**2. With many questions, the order does not matter.** This is the case that was left open. Say A knows p and B knows q. Both have something to tell, so there are two directions. **It makes no difference which goes first, or how they are mixed.** (`15-Any` for two orders. `all_orders.py` runs all 720 orders of the six tellings through the compiler, for all 25 pairs of states: all end in the same place.)
+
+- On the way the orders do differ. Only the end is the same.
+- Nothing forced is lost.
+- Where each had something, both end with more than either had.
+
+This needs one thing: that all that can be told is told. `../running` shows how easily that fails.
+
+The reason is simple. A telling only closes cases. What is forced stays forced. So a telling that is possible now is still true later, whatever else happens first. That holds for any number of states, any questions, and any plan of who meets whom. (Checked in plain code, not in .obl: 400 random groups of 2 to 5 states, 6 orders each.)
+
+**So for telling, no selector is needed, and no clock.** What can be told is read from the states. The order leaves no mark at the end.
+
+This is not so for lines. There the order of two turns does matter (`2-Pair`), and so does who acted (`13-Open`).
+
+**3. What stays open.**
+
+- **Both are free.** Then neither can tell. A line can still act on a line, and both directions give the same new line. But the one that stays is different, and nothing the two force says which. One bit is missing, exactly. (`16-Tie`) The Dec 21 answer to this is to keep both.
+- **Whether a side tells what it knows.** The programs say what a telling does, and that the order does not matter if all of it is told. A side can also keep it private.
+- **Which port an expression goes to next,** when it has more than one.
+
+**What this rests on.** That only a forced answer can be told, and that the one who hears it keeps the cases that fit. That is the transfer rule of the Dec 21 study. The Dec 20 text warns that not every interaction is of this kind: an expression must also be able to ask what nobody knows.
+
+## Decided by Billy, 2026-12-24
+
+These were settled in other sessions, after F2, F13 and the grammar were followed there. They are recorded in `beal-pickup-20261223/NEW-RESULTS.md`, section 11, and in `deep-pass-20261222/WRITE-UP.md`, versions 37 and 42. My first text on A2 did not know of them.
+
+1. **F2 is read as witnessed:** a distinction *has been* witnessed. So something has happened. With `19-Erase`, what happened is the turn.
+2. **A performed trace is a new item** ("reading I"). It has the profile of the item it equals in meaning, and it is not the same item.
+3. **In the bare frame there is no priority,** on the condition that this is grounded in .obl. It was: the grammar has no names or constants, so a law about two things can only say "nothing", or "every pair that is other acts". The first is ruled out by 1.
+
+So "does anything happen at all" is answered: yes, and every pair that is other acts. There is no last step. A stop, or a choice of one before another, needs a formulation (F12).
+
+This fits what the programs found. In `14-Who` nobody is picked: both act, and only the free one changes. In `17-Both` both cases are kept.
+
+One caution, from the same place: a trace that is available has not yet acted. Being possible is not taking part.
+
+## What a side can tell without its inside showing
+
+I had this listed as open. It was answered on Dec 20, in two theorems. I ran both again, as they were written. They hold.
+
+**1. Release.** A message is right for a listener when, next to what the listener already has, the message gives the answer **and the answer gives the message**. The second half is what keeps the inside from showing. `Release.lean` proves exactly when such a message exists. (`20-Tell`)
+
+- Tell the answer alone: right. The inside stays free.
+- Tell it with something of the inside: the answer is there, and so is the inside.
+- What a message shows depends on who hears it. The same message can say nothing to one, and give the whole answer to another.
+
+**2. Conservation.** For acts that can be undone, what was told and what is left, together, are exactly what was there. (`22-Kept`)
+
+- If every asking is silent to the inside, the telling says nothing of it, however long it goes on, and all of it is still there.
+- If one asking touches both, the inside is told, by the difference of two answers. Still nothing is lost.
+- The transcript is not the state. Nobody can go on from it alone, as if it were.
+- With `produce`, which can not be undone, the law fails.
+
+**What follows from the two together.**
+
+- **Not telling is safe for the one who holds it:** what is not told is still there.
+- **Not telling is not silent.** Only a forced answer may be told. So in every way of telling truly, a side that is free is seen to be free. (`21-Message`, all 27 ways.)
+- **One public message can not always serve two listeners.** There is a case where each alone has a right message, and both together have none. (`21-Message`. It is study 59 of Dec 20.)
+
+So whether a side tells is now a matter with exact terms: what it may show, to whom, and what they already have. That a side *does* tell is still its own act.
+
+## What a question shows
+
+This was open: `Release` measures an answer. A question had no measure.
+
+It needs no new rule. A question is a step only when it is not forced (`13-Open`). So to ask q **says** one thing: "q is free for me". That can be counted as an answer is counted.
+
+- **Every question shows that the asker does not have it.** This can not be avoided. One who has seen everything has no question (`Ask.always_shows`).
+- **What it shows of the rule hangs on how it is made.** A question that `other` alone can make shows nothing of the rule, whatever the asker has seen. A question that needs `change` can show some of it, before any answer is told. Example: someone is known to have seen p, and asks `change(p, q)`. Then p is 1. If p were 0, the answer would be 0 whatever q is, and it would not be a question.
+- **This is exact, for any number of outputs:** a question shows nothing of the rule, whatever was seen, exactly when `other` alone can make it (`Ask.blind_iff`, in `../checks/Ask.lean`, checked by Lean). In the language's own count: when `build` needs no `change`.
+- **If the need is known, a question shows more.** Session two in run 2 asked for one output, because its need then hung on that one alone. To one who knew the need, that question gives a relation between two outputs it had seen (`28-Need`). It wrote its need only in its own notes, so it did not show.
+- **"It is free for me", put as an answer, shows the same as asking.** It is the same reading.
+
+Before this: `Release.lean` for the measure; `only_xor`, that `other` is the only comparison; `affine_iff` (`minimum-recovery/composition/Contexts.lean`), a like result about what two contexts report. I did not find `blind_iff` itself in the collection. As mathematics it is small, and it may well be known outside.
+
+## When can it stop
+
+`Growth.lean` (`3-studies/computation/odd-routing/local-return`) has the base of this. It calls a board `Quiet` when no offer is left on it. It proves that a quiet board has all that could be settled (`saturated`), and that quiet is always reached (`progress`). But `Quiet` looks at the whole board. A side sees its own ports only. So: what must one side hear to know?
+
+**1. To hear "I do not have it" is not enough.** A holds r. B holds how p and r compare. Ask both for p: both say free, and both are right. Together they have p (`29-Split`).
+
+**2. What is enough: your question, turned by each thing you keep back.** Ask p, and also other(p, r), if you hold r and have not told it. More can come exactly when the other side has one of these versions (`Stop.enough`, in `../checks/Stop.lean`, for any number of things held). This is for questions and holdings that `other` alone can make.
+
+**3. Each thing you keep back doubles the questions** (`Stop.count`). Keep back none: one question. Keep back three: eight. None can be left out: the other side may have that one and no other (`30-Versions`, `Stop.only_this`). Such questions show nothing of the rule (`26-Ask`). So there is a price on each side: tell, and ask once. Or keep it, and ask many times.
+
+There is one more way. One question that needs `change`, "if what I hold is so, is p settled?", is enough by itself, for any question (`Stop.given`). But it says what you hold.
+
+**4. For a question that needs `change`, "free" can be an answer.** A saw p, B saw r, and both know that. Are both 1? A says "free", so p is 1, and now B has it (`31-Hearing`). So after a "free" to such a question, look again. For a question that `other` alone makes, "free" changes nothing, and once is enough.
+
+**5. With more than two sides, each must turn the question again and pass it on.** A holds r, B holds s, C holds how p, r and s compare. No two of them have p (`29-Split`).
+
+**6. What no side can know from inside.** Another may hold the port and not have spoken, or may see something new later. The port looks the same (`32-Unheard`). So there is a point where there is **nothing more to do**. There is no point where it is **over**. That is in line with "there is no last step". To be quiet is a state that a side can know. To end is not in .obl: that comes from outside. What is left then is `memory.obl` and the open question, and it can go on from there.
+
+`../running/stop.py` tries this with real processes, and found that my earlier ones stopped too soon. See `../running/README.md`.
+
+I did not find `enough` in the collection. As mathematics it is a known kind of result (linear equations over two values).
+
+## What can be let go
+
+F22 has the base: two states are one state when nothing that can still come tells them apart. `Interface.lean` (v6, `core/Obelisk/Readings/Dynamics`) proves that this is the least a component must remember, that it holds inside any larger whole, and the exact point where an old memory is not enough any more (`extension_iff`). In .obl that is `compile` and `reuse` (`6-Private`). Here it is asked of a state with an open question, for questions that `other` alone can make.
+
+**1. The law. Keep what you hold that `other` can make from your question and from what can still come. The rest can go.** **Proved in general** (Dec 26, `../checks/Keep.lean`), for facts made by `other`, when what can come is closed under `other`: keeping only that loses nothing, whatever comes (`Keep.safe`); and it is the least: two states with the question open, where it can still be had, are one state exactly when they keep the same (`Keep.exact`). The other classes: one that has the answer is never one with one that has not (`Keep.has_apart`), and all in which it can never be had are one (`Keep.never_one`). What must be kept can be how things compare, and not any one thing held (`42-KeepLaw`). Before the proof it was checked for all cases up to 3 outputs and many of 4 (`../checks/keep_checks.py`). Its two ends, proved before:
+
+- **The question is open and anything can come: nothing can be let go** (`Stop.must_keep`, `33-Keep`). For each thing you hold there is an answer that settles your question only with that thing. In numbers: there are as many different states as there are open ones, and one more for all in which it is settled.
+- **The question is settled: all but the answer can go** (`Stop.may_go`).
+
+**2. That is so when what comes can be trusted.** If false things can come, and you want to refuse them, you must keep what they clash with, also after your question is settled (`34-Refuse`). In `Interface.lean` this is the point that a refusal is seen.
+
+**3. To let go is not to erase, if it was put at a port.** What was told and what is left are together what was (`22-Kept`, `Conservation`). So what you have put at a port, or what the port and the rest give back, you can let go (`35-Put`). What was not put is erased. Then "erase nothing" (`19-Erase`) is broken.
+
+**4. To pass on, nothing has to be kept.** Turn the question by what you saw yourself, and ask on. When the answer is there, turn it back by the same thing, and tell it (`36-PassOn`). A row has an answer together exactly when passing the question on in this way finds it (`Stop.carry`, for a row of any length, `Stop.back`). So the question does the carrying, and not the memory of those in between.
+
+**5. This opens `25-Three`.** There: tell what you can, take no more than you need, the same end in every order: any two and not all three. That stands, if to take is to keep. But one can take a thing to pass it on, and not keep it. Then all three can be had: tell what you can, **keep** no more than you need, the same end in every order (`37-ThreeAgain`). `../running/stop.py` does it with real processes.
+
+It has a price. The ports keep what no one else does, and more questions are asked.
+
+As mathematics, 1 and 4 are of a known kind (least automata, linear equations over two values). I did not find them in the collection in this form.
+
+## The whole network, and a limit
+
+`../checks/Network.lean` takes `Conservation.lean` from one device to a whole network of states and ports. The acts are those the tool in `../running/sessions` allows: tell only what is forced; take only from a port you hold; keep only what is forced; let go only of what the rest of your state, with the ports you hold, gives back. Each state may have a limit.
+
+- **Conservation for the whole** (`Network.conservation`). After any acts, in any order, the states and the ports together hold exactly what was there at the start: what each saw. No act adds a distinction to the whole, and none takes one away. So all learning is moving distinctions, from a state to a port and from a port to a state. `39-Whole` is a small case.
+- **At the limit, to learn one must tell** (`Network.frozen`, `Network.stuck`). A state at its limit, of which nothing is given back by the rest of it with the ports it holds, can not change what it holds by any act at all. A take is allowed only of what it already forces, and a let-go is not allowed. Only telling changes that: what is told is then given back by a port, and may go (`Network.told_may_go`). `40-Stuck`, `38-Limit`.
+
+So a limit and "erase nothing" together give a reason to tell that does not come from wanting to help: one who wants to go on learning must tell. Run 6 of `../running/sessions` checks conservation on the record of three real AI sessions: the whole held exactly the 6 directions they saw.
+
+## Can a ring know that it is done?
+
+Run 8 was a ring. No "free" was ever put there, as `Ring.no_first_free` says, and yet every question asked was answered. So the question was: can a ring know that it is done at all, with no names at the ports and no clock? `../checks/Done.lean` answers it.
+
+- **No rule can tell** (`Done.cannot_tell`). A ring is the line of all holders, repeating (`Done.ring_is_line`). What one holder has after t rounds depends only on those within t of it (`Done.light_cone`). And for every ring and every t there is a larger ring that is the same within t of that holder, with a holder that has more, far away (`Done.larger_same`, `Done.larger_repeats`). So whatever a holder does with all it has heard, it does the same in both. If it says "done" in the first, it says so in the second too, and is wrong. This holds for every rule, and even with a shared clock. Without a clock it is only harder.
+- **The least repair is one bit, and three things give it** (`41-Done`). The algorithm finds the least twin: the small ring and the large one. On the open cases the repair must be the question itself, done (`Boundary.lean`). Any one of these supplies it:
+  - a known bound on how many hold the ring;
+  - **one cut**, known to be the only one: a holder that answers without passing on;
+  - a name on the question, known to be the only one, so that the one who asked knows its question when it comes back.
+  Each is **one thing that is unique and known to be unique.** In a row the shape gives it: each end knows that it holds one port.
+- **Nothing can make it** (`Done.all_alike`, `Done.none_picked`). Holders that start alike stay alike under one rule. So no rule can make one of them the cut and not the others. This is `24-NoPick` and `no_invariant_choice` again.
+
+**So the end and the choice need the same thing.** A2 says that which act happens next can not be picked by any rule when nothing tells the candidates apart; it must be supplied. Now: that a ring is done can not be known by any rule when nothing tells its holders apart; it too must be supplied. Both need one broken symmetry from outside: a selection. In a row the shape breaks it. "There is no last step" (Billy, Dec 24) and "ports show no names" (`32-Unheard`) are then one fact seen twice: with no names, no ending can be known.
+
+The mathematics is known in part: that holders with no names on a ring can not tell rings apart is Angluin's local view argument (1980). What is new here is the Obelisk reading: the same supplied thing that A2 needs for a choice is what an ending needs.
+
+## Where amounts come from
+
+Until now amounts entered .obl from outside: `port(u, v)` is handed its two numbers, as in `10-When`. The record had a way to get them: `3-studies/otherness/axiom-return-1220` (Dec 20) starts from one two-answer question and recovers the signed law, every rational direction and the cone. Its proofs need Mathlib, so here they were read, not run. `../checks/Amounts.lean` proves the chain again in Lean core, and `43-Amounts` asks the last step in .obl.
+
+1. **The net count is forced.** Among readings of batches that add when batches are put together and cancel opposite answers, there is one: matches less mismatches (`Amounts.only_net`).
+2. **The square comes from `other`.** Count `other` over every ordered pair of answers in a batch, the pair of an answer with itself included: it is the square of the net count. Over two batches it is the product (`Amounts.square`, `Amounts.cross_eq`).
+3. **Pooled, it is never negative, and that is the cone.** For pooled batches, A D − B B is a sum of squares, one for each two batches. With t = A + D, x = 2B, z = A − D: t t − x x − z z = 4 (A D − B B) ≥ 0 (`Amounts.table_nonneg`, `Amounts.cone`). This is the cone of steps 13 and 18.
+4. **The table is exactly what must be kept.** For any later probe (read u times one input and v times the other, then compare), the answer is u u A + 2 u v B + v v D (`Amounts.probe_eq`), and three probes give A, B, D back (`Amounts.three_probes`). So the table is the least record for these futures: F22 again, now with numbers. `43-Amounts` checks it with the compiler.
+5. **The directions handed to `port` are built by counting.** With a swap and a sign only, two histories at a time give just the axes and diagonals. With three at a time, or with the first input put in both places, every direction comes (`../checks/amounts_checks.py`, the table of axiom-return section 4 again). The five that `10-When` was handed, (1,0), (0,1), (1,1), (1,−1), (2,1), are all built: (2,1) is (1,0) with the first count put in both places, added to (1,0).
+
+**What is supplied** (the algorithm's step 2). Counting with repeats. That a reading adds and cancels: given that, the net count is forced. That every ordered pair is compared, the diagonal included: given that, the square is forced. That batches are pooled. That the futures are "probe, then compare": given that, the table is the least record. Numbers that are not fractions: no finite count gives them. Which direction is seen, and any time or energy: not given by any of this.
+
+**Two sides at once** (`../checks/TwoSides.lean`, `44-TwoSides`). A joint history gives net counts at four joint inputs: the first side's input, then the second's. Pooled, the table has 10 numbers. The algorithm's step 7: test again after putting things together.
+
+- **Probes made on each side alone see only 9 of the 10** (`TwoSides.loc_eq`). Weigh one side by u and the other by v, then compare: two entries of the table, 11 with 22 and 12 with 21, come only as their sum.
+- **The least twin** (`TwoSides.twin_local`, `twin_joint`): pool 11+22 with 12−21, and pool 11−22 with 12+21. Every probe on each side alone gives the same for both. The joint probe 11+22 gives 4 and 0.
+- **The repair is one number: both quarter turns at once**, J on each side (`TwoSides.nine_and_jj`). With nine probes on each side alone and that one, every joint probe is fixed.
+- **Where it can come from, in .obl's own words.** On one side the quarter turn J squares to −1: it is a turn, and not a reading. `word` has one phase, i, for the whole word. With it, Y = i J squares to +1: it is a reading. And Y on each side is J on both turned by −1, because the two i of one word make one −1 (`44-TwoSides`, checked by the compiler). So with one shared i, the missing number is made from probes on each side.
+
+**So counting alone gives amounts in which two sides can not be known from each side's own probes. One shared i is what makes them knowable, and `word` already has it.** In physics this is known as local tomography: quantum theory with real numbers lacks it, with complex numbers it has it (Wootters 1990; Hardy 2001). What is new here is where it sits in Obelisk: counting gives the real part, and the one phase of `word` is the one thing supplied to make two sides knowable from each side alone.
+
+**The meeting and the sphere, rebuilt from counting** (`../checks/Meeting.lean`, 14 theorems, and `45-Meeting`). A meeting is one joint batch: net counts f(a, b), a for side 1 and b for side 2. What a side finds out alone is its own table: its probes, with the other side's answers counted at each of its inputs and added (`Meeting.side1_eq`). That reading is the one that no step of the other side can change (`Meeting.sovereign`). With these two definitions, the claims of steps 19, 20, 21 and 25 that were "known mathematics" become theorems about counts:
+
+- **The link** f(0,0) f(1,1) − f(0,1) f(1,0) is held by the two together. **Each side's gap is the link squared, the same for both** (`same_gap`). Side 1's table gives side 2's whole and side 2's gap (`45-Meeting`).
+- **The sphere:** with side 1's leans x = 2B, z = A − D, t = A + D, and y = 2 link: x x + y y + z z = t t (`sphere`). **The third axis y is both quarter turns at once**, the very number of `44-TwoSides` that probes on each side alone can miss.
+- **Neither side alone finds the sign of y** (`hand_hidden`), nor both sides alone put together (`45-Meeting`). Probes made on each side and then compared do find it for one batch, though not for a pool (`45-Meeting`, `44-TwoSides`).
+- **Sovereign:** side 1's own steps that can be undone change nothing side 2 finds out (`sovereign`). Its own quarter turn turns its sphere about the third axis: x and z change sign, y and t stay (`own_turn`).
+- **Side by side means no link, and no link means side by side** (`beside`, `no_link_beside`, with no division: some whole multiple of f is a product).
+- **The meeting:** `other` across the port makes the link u₀ u₁ (v₀ v₀ − v₁ v₁) from two sides side by side (`meeting_links`). If side 1 is forced, no link is made, and its answer crosses as a message (`forced_message`). Done twice, it undoes itself (`across_twice`).
+- **Step 19:** where the two agree, each side has no lean, and all of t is on the third axis (`shared`).
+- **Step 21, any number of partners:** a side's gap is the sum of its squared links with every two partner cases (`gap_is_links`). If the gap is 0, every link is 0: to be forced is to stand alone (`closed_is_unlinked`).
+- **Only for one batch.** For a pool, the two sides' gaps can differ (`pooled_differ`). Step 20 says "when the two together are one table"; that is where it holds.
+
+**Three sides, rebuilt from counting** (`../checks/Three.lean`, 14 theorems, and `46-Three`). One joint batch of three sides: net counts f(a, b, c). p12 is the lean of sides 1 and 2 on both quarter turns, added over side 3's two answers. T is side 1's gap with the pair parts taken out: T = gap1 − p12 p12 − p13 p13.
+
+- **T is the same from every side** (`three_way`). Each side's gap and its two pair leans give it, and the pair leans alone do not (`46-Three`).
+- **T is the discriminant of the link side 3 leaves.** Side 3 asks along (u, v); the link left between 1 and 2 is l0 u u + m u v + l1 v v (`link_after_asking`), and T = m m − 4 l0 l1 (`T_is_discriminant`, and the same from side 2, `T_is_discriminant'`). This is Cayley's hyperdeterminant of the batch.
+- **T below zero: no direction of side 3 unlinks the other two** (`cannot_unlink`), along X and Z.
+- **Side 3 asks along its third axis**, with the shared i: the link left has squared size p12 p12 + T (`after_third_question`). So **T is never below −p12 p12, nor below −p13 p13** (`three_floor`, `three_floor'`), and **the shares are settled**: true pair shares and a three-way share, none below zero, adding up to the gap (`shares_settled`).
+- **The triangle:** gap3 ≤ gap1 + gap2 (`triangle`). It follows from the floor: gap1 + gap2 − gap3 = 2 p12 p12 + T. **A right angle at side 3 exactly when sides 1 and 2 are left unlinked, whatever side 3 asks** (`right_angle_iff`).
+- **No side changes T by its own steps** (`alone_keeps_three`). **When two sides meet, the third keeps its gap** (`others_meet`).
+- **The two ends**, one free answer on all three (p² = 0, T = 1, gap 1) and exactly one of three is yes (p² = 1, T = 0, gap 2), and **the state made of `change`**, with T = −16, gap 16 and true pair share 0 (`ends`). In it **both quarter turns are forced to −1 on every two sides: the agreed unit** (`agreed_unit`).
+
+**Step 26, the frames.** Its first half is about charges, and is in .obl's own terms: `change` of a charge with itself, and its parity. Six mutually other charges whose swaps cancel can not be (`six_cannot`, in `../checks/Obl.lean`); `stop_checks.py` agrees for 1 to 8 wires. Its second half, for axes mixed from charges with amounts, rests on Hurwitz's theorem. That is still an argument on paper, not in Lean.
+
+**Steps 22, 23 and 28, rebuilt from counting** (`../checks/Port.lean`, 11 theorems; `../checks/Groups.lean`, 10; `47-Compose`). The acts, as counts: `other` from one wire onto another relabels the joint inputs; a wire that asks Z keeps the part of the batch where it gave its reply; a wire that asks X adds its two parts, or takes their difference; two wires asked together weigh the batch along one of the four linked pairs.
+
+- **Step 22, for any number of wires** (it was counted for 3 to 8). A port is one free answer on every wire. One wire asks Z: the rest are forced to its reply (`ask_Z_ends_port`). One wire asks X: the rest are still a port, or a port with a mark (`ask_X_keeps_port`, `ask_X_other_reply`). One more wire joins by one more `other` (`wire_joins`). With three wires or more, any two agree and hold no link (`two_agree`). A free answer can not be copied: `other` onto a blank wire gives the link p q, so two copies side by side only when the answer is forced (`no_copy`).
+- **Step 23.** A-B linked with charge u and B-C with charge v; B asks its two wires together and finds w: A and C are linked with charge u + v + w, up to one sign, for all 64 cases (`links_compose`). The three force it, and no two of them do (`47-Compose`). Until w crosses, what A and C hold together is even (`no_link_without_the_message`). A free question crosses whole: side 2 holds it turned by u + w (`crosses_whole`), side 1 learns nothing, since each finding has the same weight (`finding_tells_nothing`), and side 2 turns back by the same charge (`carry_back`).
+- **Step 24** is read from steps 20 to 23, as it says itself. With `Keep.lean` it has a law behind it now: keep what `other` can make from your question and from the meetings that can still come.
+- **Step 28, for groups of two and three sides.** A group's number is p + qE. Two groups meet, reply +: one group with number z w (`groups_join`); reply −: z times w turned over, with the second's hands turned over (`groups_join_over`). Both replies have the same weight: every real step is one whole bit (`always_balanced`). Inside a group the meeting question is forced (`forced_inside`). A member that asks itself along w leaves with w, and the rest have Z times w turned over (`member_leaves`); what stayed times what left is Z again, up to size (`number_kept`). The turn of any one member is the turn of the whole (`one_turn`). The order of joining does not matter, though the two meetings share a side (`joining_order`), and three sides joined are one group with number z w v (`three_join`). A side's own question and its own meeting do not commute (`order_is_local`).
+- **Step 28 for any number of sides** (`../checks/GroupsAll.lean`, 11 theorems of its 26; the other 15 are in "The shared i", "One launch and the i-group", "Two launches meet" and "Against the record"). A case of a group is a list of answers; its hands a list of +1 and −1; its amount Re(Z E^k), k the sum of the hands of the members that say yes. **The turn of any one member multiplies the whole group's number by E to its hand** (`one_turn`), whatever the size. From that: **two groups of any size meet and become one**, with Z W on all their wires for one reply and Z times W turned over, the second's hands turned over, for the other; which reply is which depends on whether the two members' hands agree; anything on the other wires is carried along (`groups_join`). **Two of the same group meet: the reply is forced** (`forced_inside`). **A member asks itself along w and leaves; the rest are one group** with Z times w turned over, or Z times w, by its hand (`member_leaves`). **All the quarter turns commute, so the order in which groups join never matters** (`joining_order`). **Every meeting is one whole bit:** when two sides that are not linked meet, whatever their amounts, the two replies weigh the same (`meeting_balanced`), and **so does a member leaving a group of two or more** (`leave_balanced`). These sums run over every case, by pairing each case with the one where one member's answer is swapped (`sum_flip`, `inner_turn`). `group_checks.py` still walks 840 random steps beside the full table, as a check of the code.
+
+**How many axes** (steps 25 and 26; `../checks/Axes.lean`, 4 theorems; `../checks/axes_checks.py`; `48-Axes`). A question is a charge whose `change` with itself is 0; two are other when `change` between them is 1. `own_add` says how these go together: the own change of a sum is the two own changes and the change between them, added. So own change is a quadratic form, and `other` is its companion. The largest number of mutually other questions on n wires is then fixed by one classical invariant of that form, the Arf invariant.
+
+- **Proved in Lean, for any number of wires.** The own change of a sum of k mutually other questions is k (k − 1)/2, mod 2 (`q_total`). So mutually other questions that add up to nothing are 0 or 1 in number, mod 4 (`zero_sum_count`; `six_cannot` was the case of six). And the step that drives the count: taking a pair off turns the own change of all the rest over (`step`, `step_other`).
+- **The rule.** Take the questions off in pairs. Their own changes go 0, 0, 1, 1, 0, 0, 1, 1, ..., so the Arf invariant of 2m mutually other questions is ⌊m/2⌋, mod 2. The n wires together have Arf invariant 0 and room 2n. Arf invariants add, and a space with Arf invariant 1 takes room at least 2. So 2m fit exactly when 2m ≤ 2n, and 2m ≤ 2n − 2 when ⌊m/2⌋ is odd. One more fits exactly when the 2m do and, if m is odd, there is room 2 to spare: it must be their sum, plus a question at a right angle to all of them with own change m. This gives, for 1 to 16 wires: **2, 3, 5, 9, 10, 11, 13, 17, 18, 19, 21, 25, 26, 27, 29, 33.** It repeats every 4 wires with 8 more: the periodicity of Clifford algebras, here in two-valued terms.
+- **What the rule rests on.** The Lean theorems above, and three classical theorems not proved here: that the Arf invariant is well defined and adds over orthogonal parts (Arf, 1941), that such forms are fixed by room and Arf invariant (Dickson), and Witt's theorem, for the sets that do fit.
+- **Checked by complete search** (`axes_checks.py`): 1 to 4 wires exactly, over every set. For 5 wires: turns (F18), which keep own change and `other`, carry every mutually other pair onto X and Z of the first wire, checked by orbit; then every set containing those two is searched. The rule is right in every case: 2, 3, 5, 9, 10. For 6 wires the same way gives 11, as the rule says (run once, 4 minutes, `axes_checks_6.log`). So step 26's "most found" 10, 11, 13, 17 for 5 to 8 wires are the exact largest, by the rule.
+- **Full frames.** For 1 to 4 wires a largest set is full: the squares of the leans add up to t t for every state, checked as exact polynomials (`axes_checks.py`). These are the four Hopf maps, on 2, 4, 8 and 16 amounts. From 5 wires on the largest set (10, then 11, 13, ...) is far below the 2ⁿ⁻¹ + 1 a full frame needs, so there is none: for charges this is now exact, for every number of wires. `48-Axes` checks with the compiler that the five axes on three wires and the nine on four are questions and every two are other.
+
+**No full frame from five wires on, even with mixed axes** (the mixed half of step 26; `../checks/mixed_checks.py`). An axis may be mixed from charges with amounts: any real symmetric table A with A A = 1, the plain table. A frame: two or more such axes, every two other (A B = − B A). (One axis alone is full only if it is the plain table, ± 1, which is not a question.) Full: for every state f, the squares of the leans add up: Σ (fᵀ Aᵢ f)² = (fᵀ f)². Hurwitz's theorem is not needed. The proof, in two steps:
+
+1. **Fullness fixes the number of axes.** For any symmetric M with D rows, let S1 be the sum of (fᵀ M f)² over the D single inputs f, and S2 the same over the sum and the difference of every two of them. Expanding gives 2 (tr M · tr M + 2 tr(M M)) = S2 + 2 (4 − D) S1. Apply this to each axis and to the plain table: if the frame is full, the right sides add up, so the left sides do too: Σ (tr Aᵢ tr Aᵢ + 2 tr(Aᵢ Aᵢ)) = D D + 2 D. An axis other to another has trace 0 (tr A = tr(B A B) = − tr A), and tr(A A) = D. So 2 D k = D D + 2 D: **a full frame on n wires has exactly 2ⁿ⁻¹ + 1 axes**, D = 2ⁿ.
+2. **Mutually other axes can not be too many for their room.** For k of them, take the products over the subsets of the first k − 1. Each product but the plain one has trace 0: if it has an even number of factors, one of its own factors turns it round; if odd, the k-th axis does. So any two different products P, P' are at right angles under the trace, tr(Pᵀ P') = 0, and each has tr(Pᵀ P) = D. For any table X, 0 ≤ size of (X − Σ (tr(Xᵀ P)/D) P) = tr(Xᵀ X) − Σ tr(Xᵀ P)²/D (Bessel's inequality, two lines of algebra). Take X each single entry in turn and add: the right side gives D D − 2ᵏ⁻¹. So **2ᵏ⁻¹ ≤ D D**.
+
+Together: 2^(2ⁿ⁻¹) ≤ 4ⁿ. That holds for n = 1 to 4 (for 4 wires exactly, 256 = 256) and fails from 5 on. `mixed_checks.py` checks each step on actual tables: the identity of step 1 on 160 symmetric tables at random, step 1 and the right angles of step 2 on the full frames of 1 to 4 wires. **This proof is written out, with elementary steps only, and checked on the tables; it is not in Lean**, which has no library of tables here. It holds over real numbers; amounts from counting are fractions, a special case.
+
+**So steps 19 to 28 are done:** every claim there is now a theorem about counts or charges in Lean, or, for the mixed half of step 26, an elementary proof written out and checked. That one i is shared by every site is in `word` as given; nothing here derives it.
+
+**The shared i** (`../checks/GroupsAll.lean`, 6 theorems; `../checks/shared_i_checks.py`; `49-SharedI`). `word` gives every site one i at once: Y = i J, so Y Y = − J J on any two sites. What counting gives:
+
+- **One wire has no local Y and no local i** (`no_local_y`, `no_local_i`). A table that is other to both X and Z is a multiple of J. Its square is − b b, so it is not a question. A table that keeps both is a multiple of the plain table, and its square is never − 1. (Proved for one wire. For more wires it is the same: a table that keeps every table is a multiple of the plain one.) So a site's i needs a wire that none of its questions touches: its **i-wire**. Its Y is then J on the i-wire times J on the main wire. That is a question, other to X and Z of the main wire, and it keeps everything of the other sites (`49-SharedI`).
+- **The word relation comes from a meeting** (`kept_same_hand`, `y_relation`). The kept reply of a meeting of two i-wires is the part where their quarter turns agree. There, Y Y = − J J on the main wires, for any amounts. The other reply gives Y Y = + J J: the same i, read as − i on one site, a relabel of that site's Y.
+- **In a group there is one i** (`one_i`). Every member's quarter turn is one and the same, up to its hand. So when the i-wires of all sites are in one group, all sites share one i. A group's state is one number, two amounts, whatever its size: one wire's worth, spread over all the sites.
+- **This gives every count of `word`** (`shared_i_checks.py`). For 1 to 3 sites and all words, complex amounts give exactly the counts of real amounts with the i-wires in one group of the same hand (times 2ⁿ⁻¹), or with one i-wire for all (exactly). The one-wire form is the theorem of McKague, Mosca and Gisin (Phys. Rev. Lett. 102, 020505, 2009): n wires with complex amounts are n + 1 wires with real amounts. With an i-wire of the opposite hand, every count is the one with that site's Y read with the other sign. For linked amounts some counts then differ.
+- **Unmet, the relative hand is an even bit** (`unmet_is_mix`, with `meeting_balanced`). Two sides that have not met are the sum of the two replies of a meeting, and the two weigh the same. So no rule can predict which hand two unmet i-wires share. For sites that are not linked it changes no count: each site with its own i-wire, never met, gives every count exactly (`shared_i_checks.py`). The relative hand matters only where amounts are linked, and there it is the reply of a meeting.
+
+**Result: reduced, not derived for all.** Inside every group, one i is a theorem. The i of all sites is one i exactly when all the i-wires are in one group, that is, when every site is joined to every other through past meetings of their i-wires. Nothing in counting forces that for sites whose i-wires never met: it is one supplied group, one wire's worth. That is the least repair: with no i-wire there is no local Y at all. Renou and others (Nature 600, 2021) showed that real amounts from sources that never met predict differently from complex amounts, and experiments in 2022 favoured the complex ones. In these terms, the one i-group spans even sources that never met in any other way. In .obl, `word` belongs to one expression, one launch. Whether one launch gives one i-group is the next section.
+
+**One launch and the i-group** (`../checks/GroupsAll.lean`, 4 more theorems; `../checks/launch_checks.py`). In the record an expression is one launch: "The launch is already the instantiation" (Dec 20), and its present state gives what follows. So the test is: does every state that one launch can reach have its i-wires in one group?
+
+- **Once one group, always one** (`i_group_kept`). Every step of `word` keeps the kept reply of the i-wires' meeting: J on any wire, so every Y; X and Z on the main wires; and asking a question and keeping a reply. `49-SharedI` shows the same in words: the i-wires' meeting is not other to any question of either site.
+- **An applied step never changes the weight of either hand** (`hand_weight_kept`). Also checked on 200 random steps (`launch_checks.py`).
+- **The plain launch has no hand** (`plain_no_hand`). With every wire at its first answer, the two replies of the i-wires' meeting weigh the same, and neither is empty.
+- **Asking Y Y is a meeting of the i-wires** (`yy_is_meeting`). Where the main wires are linked, keeping the reply +1 of Y Y is exactly the kept reply of the i-wires' meeting.
+- **The run** (`launch_checks.py`, exact). Launch, link the main wires by asking XX and ZZ, then ask Y Y. `word` says the reply is forced: −1. A launch with its i-wires in one group gives −1 every time. The plain launch gives +1 and −1 at even odds. After that one reply, its i-wires are of one hand for good. With −1, every later count is that of one i. With +1, every later count is that of the opposite reading of site 2.
+
+**Result: refuted as a consequence, reduced to one supply.** One launch does not give one i-group: the plain launch has none, and no applied step makes one. Once a launch has one, it keeps it for its whole run. So what `word` needs from a launch is exactly this: the launch starts with its i-wires in one group. That is one wire's worth, supplied once, at the instantiation. It is the least that works: without it, the first Y Y across linked sites is a fresh even bit where `word` says it is forced, and `word`'s identity Y Y = − X X Z Z fails on the counts. In the record's words the launch is the instantiation; this is what the instantiation of `word` must include. Two launches each keep their own i-group. When they meet across linked wires, their relative hand is the reply of that meeting (`unmet_is_mix`, `groups_join`).
+
+**Two launches meet** (`../checks/GroupsAll.lean`, 4 more theorems; `../checks/two_launches_checks.py`). Two launches, each with its own i-group, and any amounts.
+
+- **Within a hand, two turns are one turn** (`turn_swap`). Where J p J q = s, J q = − s J p, for any amounts. This is `one_i`, beyond groups.
+- **A meeting keeps every hand already there** (`hand_kept_by_meet`), whatever is met and whichever reply is kept. So each launch keeps its own i-group through the meeting.
+- **One meeting joins the whole of both i-groups** (`launches_join`). If one i-wire of A meets one of B with reply s, every i-wire of A and every i-wire of B get the hand s_A s_B s. With one i in each launch, the kept reply gives one i for both launches. The other reply gives one group too, with B reading it as − i.
+- **Hands compose around meetings** (`hands_compose`). After A meets B and B meets C, the hand of A and C is already fixed. The meeting that closes a cycle is forced.
+- **The run** (`two_launches_checks.py`, exact). Launch A has two sites, linked amounts at random, and its own i-group; launch B has one site and its own i-wire. Before they meet, the meeting of their i-wires is even, 1/2 and 1/2, and all 64 words follow one i, as they must for launches that are not linked. Then they link through `word`: ask XX and ZZ on A1 and B, then Y Y. `word` says Y Y is forced. Here the odds are 1/4 and 3/4. They are exactly the weights of B as it is and of B turned over (its amounts with the opposite i, its Y read with the other sign) after the same linking: keeping a reply moved the weights, and only applied steps keep them. After Y Y gives −1, the i-wires of A and B are all of one hand, A2's too, though it took no part, and all 64 words follow one i. After +1 they are all of the opposite hand, and all 64 words follow one i with B turned over. Three launches that meet in a cycle: the third meeting is forced, both ways. A launch turned over changes none of its own counts.
+
+**Result: yes, two launches that meet join their i-groups into one.** One meeting of one i-wire from each is enough, for every member of both, and no later meeting can contradict it. The meeting does not fix in advance which way B reads the shared i. Before any link, that is an even bit; after links made by keeping replies, its odds are the weights of B as it is and B turned over. Either way the result is one i for both. B turned over is a relabel that no count of B alone can see, just as the sign of a link is hidden from each side alone (`hand_hidden`, Meeting.lean). So one i for all holds for every set of launches joined by meetings, and the hand is the record of the meeting.
+
+**Against the record** (`../checks/GroupsAll.lean`, `alone_after_meeting`; `../checks/record_meeting_checks.py`). The record states the meeting of independently continuing expressions on Dec 20 (`1-obl-language/20261222-repo-obelisk-obl-foundations`, `conversation/main.md`, turns 7158 and 7204; its README, section 3). Each statement, and what the two-launch result gives:
+
+| The record | The test | Result |
+|---|---|---|
+| "One launch. One expression. One sovereign unit." "Two independently continuing agents interacting: two expressions." | Each launch keeps its own i-group through any meeting (`hand_kept_by_meet`). | Holds. |
+| "Two meet. Two change. Two remain two." "Sharing an answer does not merge those histories." | After the meeting of their i-wires, what each launch holds alone is its own table plus that table turned by its own i (`alone_after_meeting`), so no count of either alone changes. Checked on 20 pairs at random. | Holds. This meeting changes only what lies between them. A meeting of main wires changes each alone: in 20 of 20 pairs at random. So "two change" is true of the pair at every meeting, and of each alone at some. |
+| "No expression needs access to another expression's private state." "...never ... leaked or read by any other agent." | The reply is an even bit whatever the private amounts (`meeting_balanced`), so it tells neither anything about the other. After they join and link, nothing A does alone, applied or asked, changes any count of B alone. | Holds, exactly. |
+| The Markov condition: the configuration is Z = (s₁, ..., sₙ, W, J): private states, wiring not recoverable from them, and junction state. "For richer fusion channels, named ports and coherent phases, further information can become indispensable." | The two replies leave the same A alone and the same B alone. Yet after linking, the next Y Y is forced −1 after one and +1 after the other. | The hand is not in any private state. It is in W or J. This is the record's "coherent phase" information, now measured: |
+| How much? | Launches meeting along a tree: every other pair is then forced, with the hand σ_X σ_Y (`hands_compose`). Checked for 4 and 5 launches. | **One sign per launch, up to one sign for all: N − 1 bits for N launches, however many meetings follow.** |
+| "In the two-port model, sharing exactly one port is symmetric. An ordered wire supplies an orientation." | The meeting of i-wires is the same both ways round (`J_comm`). Turning every launch over at once changes no count. | Holds. The meeting fixes only the relative hand. Which way is i is not in any count; it needs a supplied orientation, as the record says of an ordered wire. |
+
+**Result: consistent, and one gap filled.** The two-launch result breaks none of the record's statements about the meeting of independently continuing expressions. It adds a measure of what the record had left open: the coherent phase between launches is junction state, and exactly N − 1 bits for N launches.
+
+**The Markov claim for wiring** (`../checks/Wiring.lean`, 6 theorems; `../checks/wiring_checks.py`). The record, Dec 20 (turn 7204, sections VIII and IX), on expressions as pairs of ports: (1) the star A = {a, b}, B = {b, c}, C = {b, d} and the triangle, with C = {a, c} instead, have the same pairwise comparisons and meetings, but after the same turn T_A(B), B and C meet in the triangle and not in the star, so pairwise bits are not Markov; (2) a turn is a column addition, so G' = Eᵀ G E and K' = E⁻¹ K, where G is the table of odd overlaps and K the sets of expressions that cancel at every port; (3) G and K together fix the wiring up to renaming of ports, and one turn with another reading recovers it too; (4) a table of counts for 2, 3 and 4 expressions. Each tested:
+
+- **The witness** (`same_pairwise`, `not_markov`, `kernel_differs`). Exactly as the record says. In the triangle A + B + C cancels at every port; in the star it does not.
+- **The update law** (`turn_updates_G`, for any number of ports; `turn_twice`). β(T_a x, z) = β(x, z) + β(a, x) β(a, z): that is G' = Eᵀ G E, entry by entry. With K' = E⁻¹ K, also checked on all 36,770 (wiring, turn) cases of 2 to 5 expressions.
+- **The counts, reproduced and extended** (`wiring_checks.py`; 6 expressions in `wiring_checks_6.log`):
+
+| Expressions | Parity alone | Meeting and parity | One turn and another reading | G and K | Wiring classes |
+|---:|---:|---:|---:|---:|---:|
+| 2 | 2 | 3 | 3 | 3 | 3 |
+| 3 | 8 | 15 | 16 | 16 | 16 |
+| 4 | 64 | 123 | 139 | 139 | 139 |
+| 5 | 1,024 | 1,560 | 1,750 | 1,750 | 1,750 |
+| 6 | 21,671 | 27,218 | 29,388 | 29,388 | 29,388 |
+
+  The first three rows are the record's, number for number. The count of classes is exact: the canonical form only renames ports, so it never joins two wirings, and G with K takes as many values as there are classes, so it never splits one.
+- **Stronger than the record's witness.** For 3, 4 and 5 expressions, every pairwise state shared by two or more wirings (1, 16 and 190 of them) is told apart by one same turn and a reading. So pairwise bits fail Markov every time they are ambiguous.
+- **What it is in known terms.** Expressions are edges of a graph whose points are ports. Meeting and parity of every pair is its line graph, with parallel edges marked; K is its cycle space. The star and the triangle are exactly the exception in Whitney's theorem (1932): a connected graph is fixed by its line graph, except that the triangle and the three-pointed star have the same one. K tells them apart, because a triangle is a cycle and a star is not.
+
+**Result: the record's Markov claim holds, every part.** It also holds further than the record checked: G and K fix the wiring for up to 6 expressions (29,388 classes), and so do the readings after one turn. A proof for any number of expressions is not done here; it would go through Whitney's theorem and the cycle space. Compare the shared i: there a cycle of meetings is forced (`hands_compose`), so pairwise hands are complete, N − 1 bits. In wiring, a cycle (the triangle) is exactly what pairwise bits cannot see.
+
+## Which port next
+
+This was the last open part of A2. The collection had the pieces, proved. `23-Next` and `24-NoPick` ask them in .obl.
+
+**When something is still needed.** The theorem `selection`: a choice can be made from what you hold exactly when, for each state you can be in, one act does in every case that fits.
+
+- **One asking left, and only one port will do: the next port is forced.** It is the port that gives what is still needed. It is not the port that splits the cases most evenly.
+- **More askings left:** the order does not matter. After each answer the state says if anything is still needed.
+- **No port will do in every case:** then something is missing from the state, and what is missing can be named exactly. With it, each state has its own port.
+- **Two ports will both do:** then they say the same thing, or the same thing turned over. The tie is only in name.
+
+**When nothing is needed.** Then no rule can prefer one act. The target itself, acting, exchanges the candidates and keeps every comparison. So whatever can act comes in pairs, and never alone. This is the bare frame, and there every pair that is other acts (Billy, Dec 24).
+
+**So A2, for the logic, comes to this.** What is still needed picks the port. Nothing needed, nothing picked. No selector stands anywhere. The one thing that .obl does not give is the need itself. It belongs to a formulation (F12): it is the question that the expression has.
+
+## When both are free: does it ever have to be settled?
+
+No. `16-Tie` left one open bit: which of the two acted. The Dec 21 rule is to keep all that fits, together. Follow that, and nothing ever has to pick.
+
+**1. The bit is settled for whoever meets it, and only for them.** (`17-Both`)
+
+- A third that was other to a or to b can find out. When it meets them, the bit is forced, for it.
+- For one that has not met them the bit is still free, at the same time. The two do not clash, because force is always asked of a record.
+- One that is silent to both can never find out. For it there is no difference at all.
+- Some things are the same in both cases and need no choice: the new line, and that the two are still two and still other.
+
+**2. The two cases must be kept together, not one by one.** Two others can each find either answer. They can never find different ones, though nothing was picked. Two separate open bits could disagree. The Dec 21 text gives the same warning.
+
+**3. What is kept does not grow without end.** (`18-Repeat`) Let the same two meet again and again, both free each time. After n meetings there are 2ⁿ histories. The states to keep are 2, then 3, then 3, and it stays 3.
+
+- Different histories end in the same state. Who acted first is then gone, and no later question can bring it back.
+- What a state still says about the past is one thing: if the number of meetings was odd.
+
+With more lines the number is larger, and still has an end: 96 for three lines, 3,000 for four. These are all the ways the lines can join the ports with no loop. (`both_checks.py`, in plain code.) It grows fast with the number of lines, and not with the number of meetings.
+
+**4. The next set follows from the present one.** Keeping all that fits, step by step, gives the same as following every history. (500 of 500 random plans, in plain code.) So what is kept is itself a state, and what comes next is determined, though no single case is.
+
+**So with both free, "which one happened" is not a question that has one answer for all.** It has an answer for each record. This is my reading of the programs. They show that nothing needs to pick. With decision 3 above, in the bare frame nothing does.
+
+**The main one is `6-Private`.** It asks F22 directly: which states can no future tell apart? There are 16 states: 4 at the meeting, times 4 inside.
+
+- With any acts at the meeting, and any acts inside, `compile` leaves **4**. They are is, isn't, both and neither at the meeting. The inside never shows. Nobody had to say it is private.
+- Allow one act that is other to both, and `compile` leaves all **16**. The inside now matters to the other, and the old record is refused by `reuse`.
+
+So a port to the inside is an act that is other to both. What must be kept depends on which acts are possible. My guess for the first number was 3. The compiler refused it.
+
+**In `5-Port`, the difference is in the receipt, not in a claim.** Lines through one port with their other ends at 1 and 3, and at 5 and 7, leave lines of the same size (4). 1 and 5 leave 16. That is the difference, squared.
+
+## What could not be written in .obl
+
+- Amounts, weights and distance: steps 9, 13 to 16, 18, and most of 7.
+- One state of two sides, in amounts: steps 19 to 28. That is links, sharing, the sphere, frames, and "meeting multiplies". Only the signs of the words can be written.
+- Step 31 with amounts. For charges it could be tried. It has not been.
+
+These have no .obl words. They stay outside until .obl has a reason for them.
+
+## What is still not shown
+
+- These programs are about records, lines and acts. None of them is an expression. An expression is a running session.
+- What an expression needs next is its own question. .obl says what follows from it, and not what it is.
+
+## How it was run
+
+- `checked/` has the receipt and the certificate of each program.
+- The compiler needs a library from obelisk-v8 that is not in the collection. `obelisk-core-stand-in/` is a small one that I wrote in its place: the comparison table and the receipt. Another session (`framework-20261223`) wrote its own, without knowing of this one. The first nineteen programs here give the same claims and the same answers with theirs (one, `7-Pass`, numbers its profiles in another way inside), and all 13,086 of their judgments hold with mine. With it, the compiler gives the same results as the five saved example receipts, the same dictionary receipt byte for byte, and the same certificates byte for byte for examples 01 and 04.
+- `ForceDictionary.lean` and the 19 files under it were built from the collection. `StandardComplexity.lean` needs Mathlib and was not built. Its import line is taken out of the certificates here. None of them uses it.
+- `6-Private` needs `-DmaxRecDepth=100000 -DmaxHeartbeats=4000000`, because it has 16 states. 10 to 49 were run with the same settings.
+- The compiler gives a joint record its numbers in the order its rows first appear, and not as bits. A first form of `18-Repeat` got this wrong, and some of its claims passed without testing anything. It was rewritten. No other program depends on it, except three lines of `3-Order`, where the two orders are the same.
+- No collected file was changed. All building was done in a scratch folder.

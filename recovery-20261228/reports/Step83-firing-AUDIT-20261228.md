@@ -1,0 +1,24 @@
+# Step 83: firing, state, and preservation of distinction
+December 28, 2026. Pinned framework head `9c019743e0ddb3f1e4ea2abc83b0a0be5e8e001e`; prior `fdfcb6152bac5d81e4268a136fbca48d4b501bee`. Four successive commits archived with all intermediate changed file versions, final paths and modified preimages. This is later research, not native overnight transcript text.
+
+## What actually changed
+The first new commit asserted that a firing adds rather than replaces; the next three qualify the assertion following the Pusey and Ellis reviews. The final CHAIN Step 83 explicitly withdraws four initial arguments: constant derivability after a firing presupposes keeping the target; a trace can record an interaction regardless of overwriting; substituting equal expressions is not the same as changing state; immutable names do not imply persistent state. The original Lean and .obl are preserved unmodified. The current .obl header remains stronger than the revised argument; it is evidence of a language example, not proof of a universal operational prohibition.
+
+## Exact mathematics
+Let (V=\mathbb F_2^{2k}), (B) the alternating nondegenerate bilinear form, and (T_a(x)=x+B(a,x)a). Bilinearity and (B(a,a)=0) imply (B(a,T_a(x))=B(a,x)), (T_a^2=I), and (B(T_a(x),T_a(y))=B(x,y)). The last equality follows by expanding and cancelling the two identical cross terms. Therefore simultaneously applying the same actor's transvection to the entire record preserves every comparison and the existence of a constant witness (q) with (B(q,w)=1) for all (w\in W), by mapping the witness under the same bijection. This is not a claim about sequential single-target changes involving different actors.
+
+**Retention versus replacement.** For a positive pair (B(a,x)=1), the old pair has witness (a+x); the replaced pair (a,x+a) has witness (x). The kept triple (a,x,x+a) has no such witness: (B(q,x+a)=B(q,x)+B(q,a)=0) when both old answers are one. This obstruction persists in any superset of that triple, even for degenerate alternating forms. It is a direct redundancy/consistency obstruction, not a proof that retention is compulsory from the comparison law alone.
+
+**General criterion.** With (W) a finite list, a constant witness exists exactly when no odd subset of the corresponding linear functionals (B(-,w)) sums to zero. Indeed the RHS all-ones vector must annihilate every dependency among the rows of the linear system. For nondegenerate (B), this is exactly the condition that every subset of labels summing to zero has even cardinality. For degenerate (B), the dependency is modulo the radical; raw label equality is insufficient. This connects Step 57's specific triple to Step 83's general separation of retained record versus state transformation. It is an elementary consequence independently derived here, not an added Lean theorem.
+
+## Independent verification
+The supplied, separately written Python checks (no imported source executed) verified:
+- 4,368 actor-target involution/positivity cases; 266,304 table-preservation cases on 2, 4, 6 binary coordinates.
+- 2,142 positive pair retention/replacement cases.
+- All 65,536 subsets of the four-coordinate space: exhaustive witness search agrees with exact GF(2) elimination.
+- 40,272 global actor transformations of subsets of size at most four preserve constant feasibility.
+- All 720 schedules of the six initially enabled ordered actions on the three mutually other labels 1,2,3, testing whether the pair is still positive at its turn and replacing only then: 336 leave all three distinctions, 384 leave two. This independently reproduces the reported numbers. Concrete schedules and output labels are in the log.
+- Sharp control: a *single-target* replacement changes constant feasibility in the world [1,2,3] to [1,3,3]; simultaneous global conjugacy does not. The latter cannot be silently substituted for the former.
+
+## Scope
+The updated CHAIN's least-added-distinction selection uses D7 and the bare register's construction semantics. It is an interpretation of the stated rule: removal needs an additional admitted operation. It is not forced by the bilinear comparison axioms alone. The source's collision argument applies to its specific replacement schedules and no-merge/actor-independence premises, not every conceivable overwrite policy. The three mutually other items are not present in the minimal two-item start; source says a whole-list net can preserve the comparison table and avoid merging. The seventh Ellis run is explicitly held outside the repository; SWITCH.md, Crossing.lean, K4, associated files and claims are NOT independently recovered from this increment. Pending README reports checks, not independent replay. The recorded FiringAdds.log reports standard axioms; we did not execute repository code or rerun Lean. No new native sessions, no gap closure, no Mini contact. Google Drive still signed out; these files are queued for authorized delivery.

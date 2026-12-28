@@ -1,0 +1,60 @@
+# The donut is the four-charge plane.  Agent-written, 2026-12-26.  Eight words: case, read, other, change, covers, force, prove, refute.
+# A donut has two loops, so a closed path on it is a profile (x1,x2) of two bits.  Two paths cross an odd number of times when B(x,y)=1:
+# B is the comparison of built questions (F8), other(change(x1,y2),change(x2,y1)).  Cutting the donut along a, turning once and gluing again
+# sends x to other(x, change(B(a,x),a)): that is the turn (F18).  A sign rule for fermions round the loops is a refinement q of B.
+
+# 1. q(x) = r1 x2 + r2 x1 + x1 x2 is a refinement of B, for every choice of the two bits r1, r2
+model Refine { case [c000000, c000001, c000010, c000011, c000100, c000101, c000110, c000111, c001000, c001001, c001010, c001011, c001100, c001101, c001110, c001111, c010000, c010001, c010010, c010011, c010100, c010101, c010110, c010111, c011000, c011001, c011010, c011011, c011100, c011101, c011110, c011111, c100000, c100001, c100010, c100011, c100100, c100101, c100110, c100111, c101000, c101001, c101010, c101011, c101100, c101101, c101110, c101111, c110000, c110001, c110010, c110011, c110100, c110101, c110110, c110111, c111000, c111001, c111010, c111011, c111100, c111101, c111110, c111111] }
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read x1 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read x2 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read y1 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read y2 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read r1 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read r2 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+prove force(one,1,other(other(change(r1,other(x2,y2)),other(change(r2,other(x1,y1)),change(other(x1,y1),other(x2,y2)))),other(other(change(r1,x2),other(change(r2,x1),change(x1,x2))),other(other(change(r1,y2),other(change(r2,y1),change(y1,y2))),other(change(x1,y2),change(x2,y1))))),0)
+
+# 2. what the turns do to the rule.  Turn along (1,0): x -> (x1+x2, x2).  Turn along (0,1): x -> (x1, x1+x2)
+model Turns { case [c0000, c0001, c0010, c0011, c0100, c0101, c0110, c0111, c1000, c1001, c1010, c1011, c1100, c1101, c1110, c1111] }
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read x1 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read x2 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read r1 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read r2 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+# the turn along a=(1,0), written with B(a,x): x1 becomes other(x1,x2)
+prove force(one,1,other(other(x1,change(other(change(one,x2),change(other(one,one),x1)),one)),other(x1,x2)),0)
+prove force(one,1,other(other(change(r1,x2),other(change(r2,other(x1,x2)),change(other(x1,x2),x2))),other(change(other(r1,other(r2,one)),x2),other(change(r2,x1),change(x1,x2)))),0)
+prove force(one,1,other(other(change(r1,other(x1,x2)),other(change(r2,x1),change(x1,other(x1,x2)))),other(change(r1,x2),other(change(other(r1,other(r2,one)),x1),change(x1,x2)))),0)
+
+# 3. the four rules.  The odd one, change(r1,r2)=1, is left alone by every turn; the other three are carried into each other
+model Rules { case [c00, c01, c10, c11] }
+read one = [1,1,1,1]
+read r1 = [0,0,1,1]
+read r2 = [0,1,0,1]
+# odd before = odd after, for both turns
+prove force(one,1,other(change(r1,r2),change(other(r1,other(r2,one)),r2)),0)
+prove force(one,1,other(change(r1,r2),change(r1,other(r1,other(r2,one)))),0)
+# the odd rule is fixed by the first turn
+prove force(change(r1,r2),1,other(r1,other(r2,other(one,r1))),0)
+# so is one of the even ones; the other two are swapped, so no single record of one turn fixes them all
+prove force(change(other(one,r2),one),1,other(r1,other(r2,other(one,r1))),1)
+
+# 4. the sign of matter.  One bit per even rule: s3 (both loops flip), s4, s2.  s=1 means it is counted with a minus.
+# INPUT (menu2.py): for 8 fermions a turn swaps rules 3 and 4 WITH a minus, and the other turn swaps 4 and 2 without one.  For 16 fermions there is no minus.
+model Signs { case [c0000, c0001, c0010, c0011, c0100, c0101, c0110, c0111, c1000, c1001, c1010, c1011, c1100, c1101, c1110, c1111] }
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read e = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read s3 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read s4 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read s2 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+# e=1: 8 fermions.  e=0: 16 fermions.  allowed = the total does not change when the donut is turned, and the empty state counts plus (s3=0)
+# fail1 = s3+s4+e , fail2 = s4+s2
+prove force(change(other(one,other(s3,other(s4,e))),change(other(one,other(s4,s2)),other(one,s3))),1,other(s2,e),0)
+# 8 fermions: the third rule, which makes spinors, is counted with a minus: forced
+prove force(change(change(other(one,other(s3,other(s4,e))),change(other(one,other(s4,s2)),other(one,s3))),e),1,s2,1)
+# 16 fermions: with a plus
+prove force(change(change(other(one,other(s3,other(s4,e))),change(other(one,other(s4,s2)),other(one,s3))),other(one,e)),1,s2,0)
+# without the turn it is free
+prove force(change(other(one,s3),e),1,s2,"free")
+refute covers([e], s2)
+prove force(other(one,s3),1,s2,"free")

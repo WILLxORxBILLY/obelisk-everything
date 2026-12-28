@@ -1,0 +1,50 @@
+# 14. A2, first part: who acts, at one question. Register: F16, F18; A2; the Dec 21 rule: only a forced side can tell.
+# Two states meet at one question. Each leaves it free, or forces 0, or forces 1. Nine cases.
+model Who { case 9 }
+read none = [0, 0, 0, 0, 0, 0, 0, 0, 0]
+# 0 is free, 1 is "forces no", 2 is "forces yes"
+read a_has = [0, 0, 0, 1, 1, 1, 2, 2, 2]
+read b_has = [0, 1, 2, 0, 1, 2, 0, 1, 2]
+read a_forces = [0, 0, 0, 1, 1, 1, 1, 1, 1]
+read b_forces = [0, 1, 1, 0, 1, 1, 0, 1, 1]
+prove covers(a_has, a_forces)
+prove covers(b_has, b_forces)
+
+# The rule is the turn, in the same words: if the two are other, the actor adds itself to the target.
+# Let BOTH act, each on the other. Nobody is picked
+read differ  = other(a_forces, b_forces)
+read b_after = other(b_forces, change(differ, a_forces))
+read a_after = other(a_forces, change(differ, b_forces))
+read a_moved = other(a_after, a_forces)
+read b_moved = other(b_after, b_forces)
+
+# If the two are not other, neither moves
+prove force(differ, 0, a_moved, 0)
+prove force(differ, 0, b_moved, 0)
+# If they are other, exactly one moves: never both, never none
+prove force(differ, 1, other(a_moved, b_moved), 1)
+prove force(none, 0, change(a_moved, b_moved), 0)
+# The one that moves is the one that was free. The one that forces is never moved
+prove force(a_forces, 1, a_moved, 0)
+prove force(b_forces, 1, b_moved, 0)
+prove force(a_forces, 0, other(a_moved, b_forces), 0)
+# So the two states give who acts. Neither state alone gives it
+prove covers([a_forces, b_forces], [a_moved, b_moved])
+refute covers(a_has, b_moved)
+refute covers(b_has, b_moved)
+
+# After it, the two agree on what is forced, and the same rule moves nothing more
+prove force(none, 0, other(a_after, b_after), 0)
+read again = change(other(a_after, b_after), a_after)
+prove force(none, 0, again, 0)
+
+# Each needs only its own state and what the other puts. It does not need who the other is
+prove covers([a_has, b_forces], a_after)
+
+# Both force, and not the same: no case fits both. That is Neither, and not a choice
+read fits_no  = [1, 1, 0, 1, 1, 0, 0, 0, 0]
+read fits_yes = [1, 0, 1, 0, 0, 0, 1, 0, 1]
+read clash = [0, 0, 0, 0, 0, 1, 0, 1, 0]
+prove force(clash, 1, fits_no, 0)
+prove force(clash, 1, fits_yes, 0)
+prove force(clash, 1, differ, 0)

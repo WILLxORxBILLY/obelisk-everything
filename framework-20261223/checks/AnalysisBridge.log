@@ -1,0 +1,41 @@
+@FormTemperature.one_quantity : ∀ {x z r : ℝ},
+  r ^ 2 = x ^ 2 + z ^ 2 →
+    0 ≤ r →
+      r < 1 →
+        have ℓ := CrossRatioInfo.logOdds r;
+        HilbertDisk.hilbert (HilbertDisk.state x z) HilbertDisk.omega = ℓ ∧
+          (1 + r) / 2 = Real.exp ℓ / (Real.exp ℓ + 1) ∧
+            (1 - r) / 2 = 1 / (Real.exp ℓ + 1) ∧ -Real.log ((1 + r) / 2) - -Real.log ((1 - r) / 2) = -ℓ
+@BoostTemperature.beta_is_distance : ∀ {x z r : ℝ},
+  r ^ 2 = x ^ 2 + z ^ 2 →
+    0 ≤ r → r < 1 → CrossRatioInfo.logOdds r = HilbertDisk.hilbert (HilbertDisk.state x z) HilbertDisk.omega
+@HilbertDisk.hilbert_triangle : ∀ {A B C : HilbertDisk.F},
+  A.Interior → B.Interior → C.Interior → HilbertDisk.hilbert A C ≤ HilbertDisk.hilbert A B + HilbertDisk.hilbert B C
+FormEntropy.det_state : ∀ (x z : ℝ), (1 + z) / 2 * ((1 - z) / 2) - x / 2 * (x / 2) = (1 - (x ^ 2 + z ^ 2)) / 4
+FormEntropy.spectral_function_of_det : ∀ (F : ℝ → ℝ → ℝ) (r r' : ℝ),
+  0 ≤ r → 0 ≤ r' → (1 - r ^ 2) / 4 = (1 - r' ^ 2) / 4 → F ((1 + r) / 2) ((1 - r) / 2) = F ((1 + r') / 2) ((1 - r') / 2)
+FormEntropy.fisher_binary : ∀ m < 1,
+  -1 < m → (1 / 2) ^ 2 / ((1 + m) / 2) + (-(1 / 2)) ^ 2 / ((1 - m) / 2) = 1 / (1 - m ^ 2)
+FormEntropy.boundary_iff_equal : ∀ (g : ℝ → ℝ),
+  StrictAntiOn g (Set.Icc 0 1) → ∀ (r t : ℝ), r ∈ Set.Icc 0 1 → t ∈ Set.Icc 0 1 → (r = t ↔ g r = g t)
+BlochBall.factor_through_r : ∀ (x y z r : ℝ),
+  r ^ 2 = x ^ 2 + y ^ 2 + z ^ 2 →
+    BlochBall.det4 (BlochBall.state4 x y z) = (HilbertDisk.state r 0).det ∧
+      BlochBall.lor4 (BlochBall.state4 x y z) BlochBall.omega4 =
+          HilbertDisk.lor (HilbertDisk.state r 0) HilbertDisk.omega ∧
+        BlochBall.det4 BlochBall.omega4 = HilbertDisk.omega.det
+@FaithfulOneBit.one_bit_faithful : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d]
+  {P Q B C : Matrix d d ℝ},
+  Q * Q = Q →
+    Q.transpose = Q →
+      B * P = B →
+        P = B.transpose * C →
+          P.transpose = P →
+            ((OneBitClifford.luders Q (B.transpose * B) * OneBitClifford.luders Q (B.transpose * B)).trace =
+                1 / 2 * (B.transpose * B * (B.transpose * B)).trace ↔
+              P * (2 • Q - 1) * P = 0)
+'ObeliskV6.Analysis.Information.FormTemperature.one_quantity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskV6.Analysis.Information.FormEntropy.fisher_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskV6.Analysis.Information.FaithfulOneBit.one_bit_faithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

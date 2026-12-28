@@ -1,0 +1,14 @@
+# Two copies of one witness (step 80). First the answers: cases are the 8 ways to say same (+) or other (-) on X, Y and Z.
+# With the sign on (step 26c) the three signs multiply to -1. Then 'same on all three' is impossible, and 'other on all three' is allowed.
+model Answers {
+  case [a0, a1, a2, a3, a4, a5, a6, a7]
+}
+read sign_on = [0, 1, 1, 0, 1, 0, 0, 1]
+read sign_off = [1, 0, 0, 1, 0, 1, 1, 0]
+read number_same = [3, 2, 2, 1, 2, 1, 1, 0]
+read all_same = [1, 0, 0, 0, 0, 0, 0, 0]
+read all_other = [0, 0, 0, 0, 0, 0, 0, 1]
+prove force(sign_on, 1, all_same, 0)
+prove force(sign_on, 1, all_other, "free")
+prove force(sign_off, 1, all_other, 0)
+prove force(sign_off, 1, all_same, "free")

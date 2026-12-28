@@ -1,0 +1,43 @@
+// The central invariant of the foundations (F19): T_a T_x = T_{T_a x} T_a. For a positive pair
+// (a_x: compare(a,x) = 1 on every case) the two sides agree on every probe and every reading.
+// The right side uses tx = turn(a,x), the trace of
+// performing a against x, as an actor: the crossing itself puts the trace to work as a new factor.
+// Control: the other order, T_x T_a, differs from the left side on some probe.
+model Crossing {
+  port [e1,f1,e2,f2]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+a = other(e1,e2)
+x = other(f1,e2)
+tx = turn(a,x)
+case lhs = [turn(a,turn(x,e1)),turn(a,turn(x,f1)),turn(a,turn(x,e2)),turn(a,turn(x,f2)),turn(a,turn(x,other(e1,f2))),turn(a,turn(x,other(f1,e2)))]
+case rhs = [turn(tx,turn(a,e1)),turn(tx,turn(a,f1)),turn(tx,turn(a,e2)),turn(tx,turn(a,f2)),turn(tx,turn(a,other(e1,f2))),turn(tx,turn(a,other(f1,e2)))]
+read l_e1 = compare(e1,lhs)
+read r_e1 = compare(e1,rhs)
+read l_f1 = compare(f1,lhs)
+read r_f1 = compare(f1,rhs)
+read l_e2 = compare(e2,lhs)
+read r_e2 = compare(e2,rhs)
+read l_f2 = compare(f2,lhs)
+read r_f2 = compare(f2,rhs)
+case wrong = [turn(x,turn(a,e1)),turn(x,turn(a,f1)),turn(x,turn(a,e2)),turn(x,turn(a,f2)),turn(x,turn(a,other(e1,f2))),turn(x,turn(a,other(f1,e2)))]
+read w_e1 = compare(e1,wrong)
+read w_f1 = compare(f1,wrong)
+read w_e2 = compare(e2,wrong)
+read w_f2 = compare(f2,wrong)
+read unit = [1,1,1,1,1,1]
+read a_x = compare(a,[x,x,x,x,x,x])
+prove covers(l_e1,r_e1)
+prove covers(r_e1,l_e1)
+prove covers(l_f1,r_f1)
+prove covers(r_f1,l_f1)
+prove covers(l_e2,r_e2)
+prove covers(r_e2,l_e2)
+prove covers(l_f2,r_f2)
+prove covers(r_f2,l_f2)
+refute force(unit,1,other(l_e1,w_e1),0)
+prove force(unit,1,a_x,1)
+prove force(unit,1,other(l_e1,r_e1),0)
+prove force(unit,1,other(l_f1,r_f1),0)
+prove force(unit,1,other(l_e2,r_e2),0)
+prove force(unit,1,other(l_f2,r_f2),0)

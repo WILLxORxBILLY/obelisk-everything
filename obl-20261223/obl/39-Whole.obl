@@ -1,0 +1,18 @@
+# 39. The whole keeps every distinction. Register: F18, F20, F22. Joined to 22-Kept and Conservation.lean; for any
+# network, in any order: Network.conservation in ../checks/Network.lean.
+# A saw r. B saw s. A port between them. The rule out there has p, r, s
+model Whole { case 8 }
+read p = [0, 0, 0, 0, 1, 1, 1, 1]
+read r = [0, 0, 1, 1, 0, 0, 1, 1]
+read s = [0, 1, 0, 1, 0, 1, 0, 1]
+read rs = other(r, s)
+# What the whole has at the start: r and s
+# A tells r. B takes r, and keeps how r and s compare. Now B may let go of s, which it never told: what it keeps gives it back
+prove covers([r, rs], s)
+# B lets go of r too: the port has it. Now A holds r, B holds only rs, the port holds r
+# The whole still has exactly what it had: no more, no less
+prove covers([r, rs, r], [r, s])
+prove covers([r, s], [r, rs])
+refute covers([r, rs], p)
+# Taken alone, no part has it all. B's state alone has less
+refute covers(rs, [r, s])

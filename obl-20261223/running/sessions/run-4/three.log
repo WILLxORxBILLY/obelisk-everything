@@ -1,0 +1,103 @@
+1798250311  
+1798250313 holds 
+1798250314 know 
+1798250314 look 
+1798250319 note I have p101=p110: swapping the last two bits changes nothing when the first bit is 1. My question: does the rule treat its last two bits alike everywhere? That is exactly other(p001, p010): 0 means yes. Since p001 != p011, it also says whether p010 = p011.
+1798250319 asking other(p001, p010)
+1798250319 shows other(p101, p110)
+1798250319 shows other(p001, p011)
+1798250319 still other(p001, p010)
+1798250319 wait 
+1798250383 ask other(p001, p010)
+1798250383 note Asked the plain question first: asking shows only that I lack it. Holding back my two seen facts for now; neither settles an output for a reader, so I have no reason to hide them, but I will tell when it helps or when asked.
+1798250383 wait 
+1798250383 look 
+1798250383 wait 
+1798250443 look 
+1798250446 note No reply to the plain question. If another holds a version of it mixed with my facts, they can not know it helps unless I say my facts. Telling both costs me nothing and settles no output, so I tell both.
+1798250446 tell other(p101, p110)
+1798250446 tell other(p001, p011)
+1798250446 still other(p001, p010)
+1798250446 wait 
+1798250446 look 
+1798250449 wait 
+1798250460 look 
+1798250460 wait 
+1798250460 look 
+1798250460 still other(p001, p010)
+1798250465 force other(other(p001,p010),p111)
+1798250465 note Entry 5 asks other(other(p001,p010),p111). Guess only: whoever asks may hold p111, or something with p111 in it, and is now working on my question. It is free for me and I say so, so they can rule me out.
+1798250465 free other(other(p001,p010),p111)
+1798250465 asking p111
+1798250465 still p111
+1798250465 wait 
+1798250465 look 
+1798250470 note p111 is what stands between entry 5 and my question: with entry 5 and p111 together, mine would settle. So I ask p111.
+1798250470 ask p111
+1798250470 wait 
+1798250470 look 
+1798250470 wait 
+1798250487 wait 
+1798250487 look 
+1798250487 still other(p001, p010)
+1798250487 still p111
+1798250491 note Entries 8,9,10 are answers, which only a state that forces them can put there, and they fit mine. I take them. With p001=0, my own p001 != p011 gives p011=1, and my question becomes just: what is p010?
+1798250492 take 8
+1798250492 take 9
+1798250492 take 10
+1798250492 know 
+1798250492 force other(p001, p010)
+1798250492 holds 
+1798250492 still p010
+1798250492 wait 
+1798250492 look 
+1798250497 take 11
+1798250497 know 
+1798250497 force other(p010, p111)
+1798250497 note p101=1 came, so p110=1 by what I saw. Left: p010 and p111. Entries 13 and 14 ask just those two; both are free for me. Guess only, not known: it looks like it could be 'at least two ones' (p010=0, p111=1). My state does not force it.
+1798250497 free p010
+1798250497 free other(p010,p111)
+1798250497 shows p011
+1798250497 shows p110
+1798250497 wait 
+1798250497 look 
+1798250501 still p010
+1798250501 still p111
+1798250501 still change(p010, p111)
+1798250501 still change(other(one,p010), p111)
+1798250501 wait 
+1798250561 wait 
+1798250622 look 
+1798250628 asking change(other(one,p010), p111)
+1798250628 note Second question: is the rule 'at least two ones'? With what is settled that is exactly p010=0 and p111=1. Someone could know it is not that, without knowing either output, so it is a different question from the ones already answered free. I ask it once.
+1798250628 ask change(other(one,p010), p111)
+1798250628 wait 
+1798250628 wait 
+1798250632 look 
+1798250635 free p111
+1798250635 wait 
+1798250635 wait 
+1798250640 look 
+1798250640 still change(other(one,p010), p111)
+1798250640 still p010
+1798250643 force change(p010, p111)
+1798250644 free change(p010,p111)
+1798250644 wait 
+1798250644 wait 
+1798250704 look 
+1798250704 know 
+1798250707 free change(p010,other(one,p111))
+1798250707 free change(other(one,p010),other(one,p111))
+1798250707 note Entries 17, 21, 22, 23 are the four ways p010 and p111 can stand together. The other one asked the three I did not, so it holds none of them, and neither do I. All four rules still fit everything at the port.
+1798250707 wait 
+1798250707 wait 
+1798250768 look 
+1798250768 still change(p010, p111)
+1798250768 still p010
+1798250768 still p111
+1798250768 still other(p010, p111)
+1798250772 wait 
+1798250832 wait 
+1798250892 wait 
+1798250953 look 
+1798250953 note Ending. All I hold is at the port, every question put there has my answer, and three more waits brought nothing. p010 and p111 stay free: open, not answered 'no'. Someone silent could still hold them, but nothing I can ask is left unasked.

@@ -1,0 +1,113 @@
+{
+ "package": "RECUR",
+ "entries_checked": 51,
+ "faults": [
+  {
+   "entry_kind": "replacement",
+   "index": 6,
+   "severity": "medium",
+   "verdict": "fix",
+   "reason": "The words 'n queries against n \u2212 1' drop the source's condition. Proof.md (table, line 13) gives n signed queries as best only 'for fixed queries or adaptive knot-only queries'; line 50 says that for adaptive signed queries on links of any kind the proof gives no matching lower bound. The new text carries the condition. It stays within 80 added words.",
+   "new_text": "A check of 17 December found only the lower bound registered [D-core-025-024].\n- **What closing a braid keeps.** A hidden braid on n strands is read through closures after any appended braid, by a signed value or its square, on fresh copies [DN-RECUR-58]. Written: the signed reading has exactly 2^n\u00b7n! future profiles, its square half as many; with the end permutation known the square takes n \u2212 1 queries, the signed value n, for lists fixed in advance or knots only; one signed knot value is the missing bit [DN-RECUR-59, DN-RECUR-60, DN-RECUR-57]."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 3,
+   "severity": "medium",
+   "verdict": "fix",
+   "reason": "'at most d + \u230ad\u00b2/4\u230b, six against five at d = 4' reads as if the formula gave five at d = 4. It gives eight, which is above the six of the fixed design. Five is the least adaptive count from the study's finite search (Scaling.md, table at line 42 and line 47). 'Read one exact bit' also hides that a run reads the bit after each addition (line 13). The heading still starts with 'Learning a record', so the pointer in replacement 4 holds.",
+   "new_text": "With 2^p starts and 2^q exchanges, q at least 2, the worst case costs p minus q bits, or none [ST-B046-001].\n- **Learning a record, apart from storing it.** An unknown binary subspace is the same on each preparation; runs only add basis controls and read one exact bit after each [DN-RECUR-70]. Fixed in advance they need exactly C(d, \u230ad/2\u230b) fresh preparations, using earlier answers at most d + \u230ad\u00b2/4\u230b; the least counts first differ at d = 4, six against five [DN-RECUR-41, DN-RECUR-19, DN-RECUR-44]. Written, with finite checks; small cases replayed by the recovery session, by its account [DN-RECUR-45, DN-RECUR-21]."
+  },
+  {
+   "entry_kind": "digest",
+   "index": 0,
+   "severity": "medium",
+   "verdict": "fix",
+   "reason": "The digest does not name the six studies. The brief asks which studies a note selects, and every other digest of step 3.17 names them. 'It selects six studies with duplicate copies: 632 paths' is also too wide: by a listing of the unpacked archive, 78 of the 632 paths are texts of a folder that the note does not name (c76-fusion-2cat), and one is a supplement file. The new text has 189 words.",
+   "new_text": "RECURSIVE-MEMORY-AND-OBSERVATION.md, 23 December, 19:52 UTC, the newest note: \"Recursive memory, unobservable events, and the cost of learning a record\" [DN-RECUR-65]. It names six studies, with duplicate copies (`continuation-readout`, `audit-observation-29159`, `endogenous-285a9`, `contact-memory-285a9`, `exchange-concordance-285a9`, `higher-frontier-dec18`); its archive has 632 paths: 300 texts, 195 Lean files, 137 `.obl` programs [DN-RECUR-01, DN-RECUR-02]. One: a table of every later answer can miss every inner event; tag counts 2^d, 3^d, 6^d [DN-RECUR-07, DN-RECUR-08]. Two: measured entropy, opposite-pair score and sign correlation are three statements [DN-RECUR-11]. Three: Rule 90 needs T/2 \u2212 1 states and has a reading with no divider [DN-RECUR-14, DN-RECUR-15]. Four: learning a subspace costs C(d, \u230ad/2\u230b) fixed runs, at most d + \u230ad\u00b2/4\u230b adaptive ones [DN-RECUR-19]. Five: on braid closures the sign doubles the states and lowers the rank [DN-RECUR-22, DN-RECUR-23]. It replayed finite counts for parts 1, 3, 4 and 5, not part 2's gate counts [DN-RECUR-10, DN-RECUR-17, DN-RECUR-21, DN-RECUR-25, DN-RECUR-13]. Limits: no Lean compiled again; 121 recording gaps open; the proofs predate the night [DN-RECUR-31, DN-RECUR-03, DN-RECUR-26]. It changes nothing for the open point, and adds one exact limit: a full table of later answers leaves what happened free [DN-RECUR-07]."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 5,
+   "severity": "medium",
+   "verdict": "fix",
+   "reason": "'In one audit a generator' reads as a new construction. It is the source on pairs (n, k) that step 3.9 already holds under 'A small answer can need a large future': line 46 of the audit README links seed-return-29159/Oscillator.lean, the file of OB-WITN-1-001 and OB-WITN-1-003. Without the link the thread counts one construction twice. 'Rule 90' is also used with no explanation at its first place in the thread.",
+   "new_text": "A later study builds this order at every size under its strict rule: a hand reduction to bounded checks, not Lean for every width [DN-EXEC-137, DN-EXEC-139]. The same split holds with no chance at all. The source on pairs (n, k) above needs a new record for every n; by one audit its entropy given the seed is zero at any fixed time: \"Unbounded reachable distinctions measure a different property.\" [DN-RECUR-49, DN-RECUR-13]. For Rule 90 (each cell becomes the sum of its two neighbours) with a marked cell: \"The Shannon entropy is a property of the sampling law on those profiles.\" [DN-RECUR-52]."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 1,
+   "severity": "low",
+   "verdict": "fix",
+   "reason": "'Replayed by the recovery session' has no scope, so it reads as a replay of the three counts for every d. The replay built all 6^d records over three final words for depths 1 to 5 only (27,990 tapes; note line 26 and the replay script read as text); the note says that the general proofs are not shown by testing. 'Tag' is not explained at its first use. The counts themselves are right against Joint.md, lines 74 to 81.",
+   "new_text": "One later account names what goes with the table: \"the rule for obtaining its successors\" [ST-B125-001]. In the model of recursive comparison (end of this step), what the table leaves out has an exact price in values of a tag, an added label. Beside the table, the first d inner events need exactly 2^d; given the table after d passes, the table before needs 3^d, with the events 6^d [DN-RECUR-34]. Lean for 6^d above one fixed final word; the rest written; depths 1 to 5 rebuilt by the recovery session, by its account [OB-RECUR-3-025, DN-RECUR-71, DN-RECUR-10]."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 2,
+   "severity": "low",
+   "verdict": "fix",
+   "reason": "The formula is marked as a written proof only. The recovery session replayed 80 finite cases of it by itself (k = 3 and 6, d = 1 to 5, T = 0 to 7; note line 26), and the brief asks that such a replay be marked. 'The note of 23 December' is ambiguous among eleven notes of that day. The new text also points to the place where the model is named.",
+   "new_text": "A finite reversible machine for all lengths exists exactly when each command permutes the settled classes [BD-G2-10]. In the model of recursive comparison (below, *Gap*) with d digits of k values each, under one fixed permutation, T passes need k^d + T(k\u22121)k^(d\u22121) states: 27 for the pending letters alone and 126 with the events at d = 2, T = 3 [DN-RECUR-37, DN-RECUR-64]. By the newest note this total adds with each pass, where the tag counts grow by powers [DN-RECUR-27]. A written proof; 80 finite cases replayed by the recovery session, by its account [DN-RECUR-38, DN-RECUR-10]."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 13,
+   "severity": "low",
+   "verdict": "fix",
+   "reason": "'Exact counts of runs' cites DN-RECUR-43 alone, and that record holds a lower and an upper bound, not an exact count. The record that makes the fresh preparation the unit of cost (DN-RECUR-40) is not cited.",
+   "new_text": "The record prices repairs in several units: labels [ST-R008-003], requests [ST-B065-001], paid steps [T-dict-21], and states (3.9). One more unit is the fresh preparation: learning an unknown subspace is counted in runs on fresh preparations, apart from the cost of storing it (3.9) [DN-RECUR-40, DN-RECUR-43]."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 11,
+   "severity": "low",
+   "verdict": "fix",
+   "reason": "'A full list for one test' mixes the list of later questions with the table of their answers; the source's statement is about the table. 'Telling d of them apart' is loose: the count 2^d is for recovering the first d event bits beside the table (Joint.md, line 76). 'Tag' is unexplained here.",
+   "new_text": "Memory is exact only for a supplied list (3.9). And the full table of answers to one test does not hold what happened: in one model every finite run of inner events fits every such table, and recovering the first d of them beside it needs exactly 2^d values of an added label (3.9) [ST-B043-001, DN-RECUR-34]."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 0,
+   "severity": "low",
+   "verdict": "fix",
+   "reason": "The correction is right in substance. Two small faults: the test is 'no pass ever has a pending letter' (Joint.md, line 13), which 'completes with no letter left pending' does not say; and no status is given, though both statements are Lean theorems by the study's account (Joint.lean, lines 174 and 195; Joint.md, line 101). 'First-pair decisions' is not explained.",
+   "new_text": "A table of every later answer to one declared test can leave the events inside free. The model: all finite words in two letters; one pass compares aligned pairs from a fixed left boundary and feeds what it emits to the next pass; the test asks whether a word with a suffix added leaves no letter pending at any pass [DN-RECUR-06, DN-RECUR-32]. There, every finite run of first-pair decisions (whether the first pair of a pass emits) occurs above every such table [ST-B043-001, OB-RECUR-3-023]. Inside one class of equal tables the delayed decisions are linearly independent [OB-RECUR-3-024]. Both stand in Lean, by the study's account [DN-RECUR-38]. A different boundary, or a view of the event, is a different interface [DN-RECUR-33]."
+  },
+  {
+   "entry_kind": "replacement",
+   "index": 10,
+   "severity": "low",
+   "verdict": "fix",
+   "reason": "'Finding the mark and timing the reading are priced apart' suggests that the study prices them. Bridges.md, line 13, says only that these 'carry their own costs': they are outside the count. The rest of the addition is right against Bridges.md and FutureDistinction.lean (lines 325, 373 and 395).",
+   "new_text": "When this source supplies the turns of a world of four profiles with declared permissions, no finite deterministic autonomous machine alone gives a permitted output for ever, by a written proof; a controller with supplied selectors needs two bits [ST-B039-040, ST-B039-039, ST-B039-041]. In a fourth, Rule 90 from one occupied cell: at T = 2^m, answering all declared arrival readings for the T/2 \u2212 1 inner marks needs that many states [ST-B039-031]. The cell beside the seed fires exactly at the times 2^k \u2212 1, so no autonomous machine with a finite list of states makes that stream; stated in Lean [OB-RECUR-3-026, OB-RECUR-3-027]. Finding the mark and timing the reading carry their own costs, outside this count [ST-B039-032]"
+  },
+  {
+   "entry_kind": "row",
+   "index": 1,
+   "severity": "low",
+   "verdict": "fix",
+   "reason": "'A reply of finite rank is constant' drops a hypothesis of the theorem flat: the reply must be unchanged by one pass on words with no pending letter (addresses/Probe.lean, line 507, 'self', and line 583).",
+   "new_text": "| On words shorter than 2^d the reply to every later completion question needs exactly 3^d tag values; a reply of finite rank that one pass leaves unchanged is constant | 3-studies/memory-and-records/continuation-readout/addresses, recursive | no `.obl` program; `addresses/Probe.lean`, `recursive/Probe.lean` | none | `minimum`, `flat`; a 3^d lower bound for the d-level reader | Lean by the study's account; the count for words of any length is written only (reader's card) | [OB-RECUR-1-030, OB-RECUR-1-031, OB-RECUR-3-006, ST-B041-002] |"
+  },
+  {
+   "entry_kind": "row",
+   "index": 17,
+   "severity": "low",
+   "verdict": "fix",
+   "reason": "The result reads as a law for every n. The programs are seven finite tables, n = 2 to 8, and each refutes only the first 2n \u2212 3 readings (Phases3.obl: refute perp([c0,c1,c2]), prove perp([c0,c1,c2,c3])).",
+   "new_text": "| For phases of cycles up to length n (n = 2 to 8), 2n \u2212 2 later readings tell all cases apart; the first 2n \u2212 3 leave a pair | 3-studies/memory-and-records/endogenous-285a9 | `models/Phases2.obl` to `Phases8.obl` | `perp` of the first 2n \u2212 3 readings refuted, of 2n \u2212 2 proved | none | programs; no report of the folder states this count (reader's card) | [OB-RECUR-3-033, OB-RECUR-3-034] |"
+  },
+  {
+   "entry_kind": "row",
+   "index": 18,
+   "severity": "low",
+   "verdict": "fix",
+   "reason": "The result reads as a law for every n. The programs are six finite tables, n = 1 to 6.",
+   "new_text": "| On 2^n cases (n = 1 to 6), n atom readings tell all cases apart and none of them is fixed by the others | 3-studies/memory-and-records/endogenous-285a9 | `models/Profiles1.obl` to `Profiles6.obl` | `perp` of the n readings proved; n `covers` refuted | none | programs | [OB-RECUR-3-035, OB-RECUR-3-036] |"
+  }
+ ],
+ "bearing_verdict": "The bearing statement holds. Nothing in the note, its source files, the programs or the Lean files contradicts the main statement; each of the five results is stated with its own model, and the sources claim no law of selection. The writer is right to leave rows 9 and 10 of table B unchanged: row 9 answers \"every later answer\" and part 1 puts an exact limit beside it; row 10 prices building and part 4 prices acquiring. The note's heading for part 4 says \"different exact costs\"; the source has an exact count for fixed runs only, bounds for adaptive runs, and no cost of storing, and the writer did not copy the wider heading. One point of the bearing is unfinished: it names a sentence of the short form of A1 as wrong for this note (\"Each takes studies of 19 and 20 December as the exact sources under the results of the night [T-note-11].\"; this note's sources are of 17 to 19 December) and returns no replacement for it. The sentence occurs once in A1.",
+ "verdict": "Sound, with thirteen entries to reword and none to drop. Mechanical checks pass: 75 evidence records exact, all 174 ids print, every quote sits inside the stored quote of an id on its line, each of the 14 old texts occurs exactly once in its part file, no \"ladder\" or \"chain\". The mathematics of every change is right against the sources that I opened (Joint.md, Joint.lean, Scaling.md, both READMEs, Bridges.md, FutureDistinction.lean, Indivisible.obl, Proof.md; the replay script and its results read as text; nothing run). Four faults are medium: replacement 6 drops the condition on the count of signed queries; replacement 3 ties \"six against five\" to a formula that gives eight; the digest does not name the six studies; replacement 5 presents a source that step 3.9 already holds as a new one. Nine are low: scope of a replay (1), an unmarked replay (2), a cited record that holds bounds and not exact counts (13), wording (0, 10, 11), and three rows (1, 17, 18). Replacements 4, 7, 8, 9 and 12 and the other 32 rows hold. Replacement 1 uses the same old sentence as replacement 1 of the package FIVE; that change is already in the part file, so the old text still occurs once. Not done: for rows 2, 3, 5 to 14, 19, 21 to 27, 29 and 31 to 34 I checked the row against the readers' stored passages and cards, not the file itself; I did not read parts A2a to B1, B4, B5 or C2b in full. All seven reader cards were there. Report: /tmp/claude-0/s/359679107335/scratchpad/bw/dr/out/RECUR.verify.md",
+ "missed_by_the_writer": "In no change and not in the thread. (1) A correction that the writer names and does not give: A1, short form, \"Each takes studies of 19 and 20 December as the exact sources under the results of the night\" is wrong for this note, whose sources are of 17 to 19 December; section 8 (C4) also still calls the notes of 02:52 and 03:49 UTC the two newest. (2) Part 1: the exact form of the table itself. The table of later answers is fixed exactly by the pending letter of each pass; one pass shifts that sequence, so every table has exactly three predecessor tables (Joint.md, lines 51 to 58). This is what makes the count 3^d and the word \"table\" concrete in that model. The sharp word length 2^d|y| + 3(2^d \u2212 1) is also in no change. (3) Part 2: the audit says that the proofs hold two different quantities named E, one defined by determination over an exhausting panel and one at fixed size with a product budget and an uncharged decoder, and that the bit count of a running generator is neither (audit README, lines 17 to 20; note, part 2). This bears on step 3.10, which uses E in both senses. The audit also has a second deterministic case for the row on indivisible readings: the turn can be undone, yet no chance map takes the two equal present reports to different next reports (README, line 11). (4) Part 4: the lower bound for adaptive runs, max(d, \u2308\u230ad\u00b2/4\u230b / log\u2082(d+1)\u2309), so the adaptive count is known up to a logarithm; and the lemma under the fixed count, that every one of the 2^d \u2212 1 proper named queries is needed (Scaling.md, lines 17 to 31). (5) Part 5: on three strands the signed reading needs three adaptive queries for 48 states and the squared reading four for 24, so more states go with fewer queries; what pure suffixes keep (the cycle partition and even defects, counts 3, 11, 47); all pairs of strands are needed as transposition families (Proof.md, lines 68 to 74). (6) Part 3: a map that cannot be undone can still give a reading that divides, so that property alone does not give the obstruction; and across the three readings the information about the mark goes one bit, none, one bit, which one shared chance map would forbid (Bridges.md, lines 42 and 48)."
+}

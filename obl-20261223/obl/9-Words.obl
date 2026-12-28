@@ -1,0 +1,26 @@
+# 9. Signed words on two sites. Word: word, enact. Only the words. No state of two expressions is claimed.
+model Two_sites { case 4 }
+# On one site X and Z are other. Asked on both sites together, they are silent
+word xx = word("XX")
+word zz = word("ZZ")
+read one_site  = [enact(enact(word("X"), word("Z")), "sign"), enact(enact(word("Z"), word("X")), "sign")]
+read two_sites = [enact(enact(xx, zz), "sign"), enact(enact(zz, xx), "sign")]
+prove force([0, 1], 0, one_site, 0)
+prove force([0, 1], 1, one_site, 1)
+prove force([0, 0], 0, two_sites, 0)
+
+# "Both" on one site comes back with a sign. "Both" on two sites comes back plain
+word e  = enact(word("X"), word("Z"))
+word e1 = enact(word("XI"), word("ZI"))
+word e2 = enact(word("IX"), word("IZ"))
+word ee = enact(e1, e2)
+read squares = [enact(enact(e, e), "sign"), enact(enact(ee, ee), "sign")]
+prove force([0, 1], 0, squares, 1)
+prove force([0, 1], 1, squares, 0)
+
+# The same four parts, joined in two ways: XX with ZZ, and XZ with ZX. The two results differ by the sign
+word way1 = enact(xx, zz)
+word way2 = enact(word("XZ"), word("ZX"))
+word compare_ways = enact(way1, enact(way2, "inv"))
+read ways = [enact(compare_ways, "sign")]
+prove force([0], 0, ways, 1)

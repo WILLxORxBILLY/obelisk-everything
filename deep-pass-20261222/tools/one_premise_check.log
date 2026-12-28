@@ -1,0 +1,13 @@
+record of 1 reading(s): 0 of 4 rules keep identity and continuation on every recurring path
+record of 2 reading(s): 1 of 16 rules keep identity and continuation on every recurring path
+record of 3 reading(s): 12 of 256 rules keep identity and continuation on every recurring path
+PASS 1 a record of one reading cannot carry an expression
+PASS 2 with two readings exactly one rule survives, next = not(first): (a,b) -> (b, not a)
+PASS 3 its state map is one cycle through all four pairs (with a record of exactly two readings; see check 8)
+PASS 4 the cycle is 00 -> 01 -> 11 -> 10 -> 00, the quarter turn
+PASS 5 each condition alone leaves more rules (continuation only: 4, identity only: 8)
+  record of 3 readings, recurring words that survive: ['01100', '011100', '1100', '11100']
+PASS 6 stationary law uniform; given one reading the next is the same with chance 1/2 (evenly split), given two it is forced
+PASS 7 the shown word 0011... has exactly four future classes (F22 state, which F22 itself calls the minimal machine)
+PASS 8 three readings: 12 rules survive, 0 reversible, 0 reach every state
+PASS 9 the 0011 law is not reproduced by the pair reader: at three pairs it emits ['010', '101'], which it gives weight 0

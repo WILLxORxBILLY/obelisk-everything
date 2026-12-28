@@ -1,0 +1,54 @@
+# 12. A1, third part: what can follow, and what stays private, when no act is supplied by hand.
+# Register: F15, F20 to F22. The only acts are the ones that lines can do: `compose`, or its refusal.
+# Some lines are at the meeting: ports A, B, C, S. Some are inside: ports E, F, G. No line goes from one to the other yet.
+# These are lines, not expressions. An expression is a running session.
+model After {
+  port [A = [1, 0], B = [0, 1], C = [1, 1], S = [1, -1], E = [2, 1], F = [3, 1], G = [1, 2]]
+}
+line ac = line(A, C)
+line bc = line(B, C)
+line sc = line(S, C)
+line as = line(A, S)
+line bs = line(B, S)
+line ef = line(E, F)
+line ge = line(G, E)
+line gf = line(G, F)
+line cs = line(C, S)
+line ce = line(C, E)
+line fe = line(F, E)
+case lines = [ac, bc, sc, as, bs, ef, ge, gf]
+
+# What the meeting shows: which lines touch C, and which touch S
+read at_c = compare(C, lines)
+read at_s = compare(S, lines)
+read meeting = [at_c, at_s]
+# Which of the three inside lines it is
+read inside_e = compare(E, lines)
+read inside_g = compare(G, lines)
+
+# Let the line CS act on all of them, as often as you like. The meeting is enough to say what follows, refusal
+# included. Nothing about the inside is needed, and the meeting does not tell it
+prove reuse(lines, meeting, [compose(cs)])
+refute covers(meeting, inside_e)
+refute covers(meeting, inside_g)
+prove force(at_c, 0, inside_g, "free")
+# The port C alone is not enough
+refute reuse(lines, at_c, [compose(cs)])
+
+# No line from the meeting to the inside: refused, because there is no common port
+refute compose(ac, ef)
+refute compose(ac, fe)
+# Two steps through a line that has one port on each side, and there is one
+line ae = compose(ac, ce)
+prove compose(ac, ce)
+line ef2 = line(E, F)
+prove compose(ae, ef2)
+line af = compose(ae, ef2)
+# In whatever order the three are joined, the same two ends are left
+line cf = compose(ce, ef2)
+line af2 = compose(ac, cf)
+case both_ways = [af, af2]
+prove force([0, 0], 0, compare(A, both_ways), 1)
+prove force([0, 0], 0, compare(F, both_ways), 1)
+prove force([0, 0], 0, compare(C, both_ways), 0)
+prove force([0, 0], 0, compare(E, both_ways), 0)

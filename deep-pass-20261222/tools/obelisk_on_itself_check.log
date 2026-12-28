@@ -1,0 +1,51 @@
+cases (canonical order):
+   0  full start         bare law
+   1  symplectic basis   bare law
+   2  generic basis      bare law
+   3  minimal two items  bare law
+   4  10-member family   bare law
+   5  full start         priority: both other to w
+   6  symplectic basis   priority: both other to w
+   7  generic basis      priority: both other to w
+   8  minimal two items  priority: both other to w
+   9  10-member family   priority: both other to w
+  10  full start         priority: u other to w
+  11  symplectic basis   priority: u other to w
+  12  generic basis      priority: u other to w
+  13  minimal two items  priority: u other to w
+  14  10-member family   priority: u other to w
+
+force on the record "bare law" (decisions 1 to 4), and on "priority":
+  a step happens                     bare: ('ForcedTrue', 0)        priority: ('Free', 6, 5)
+  no last step                       bare: ('ForcedTrue', 0)        priority: ('Free', 5, 10)
+  reaches every meaning              bare: ('Free', 1, 0)           priority: ('Free', 6, 5)
+  equal weight on what it reaches    bare: ('Free', 1, 0)           priority: ('Free', 5, 6)
+
+covers, with the record "bare law" alone and with one more bit, "the start has every meaning":
+  a step happens                     record alone: ('Collision', 5, 6)        record + start bit: ('Collision', 6, 9)
+  no last step                       record alone: ('Collision', 5, 10)       record + start bit: ('Collision', 5, 10)
+  reaches every meaning              record alone: ('Collision', 0, 1)        record + start bit: ('Determined',)
+  equal weight on what it reaches    record alone: ('Collision', 0, 1)        record + start bit: ('Collision', 1, 4)
+
+within the bare record, covers with the start bit alone:
+  a step happens                     ('Determined',)
+  no last step                       ('Determined',)
+  reaches every meaning              ('Determined',)
+  equal weight on what it reaches    ('Collision', 1, 4)
+
+within the bare record, covers with the bit "the start is one item per member of a closed family":
+  reaches every meaning              ('Collision', 0, 4)
+  equal weight on what it reaches    ('Determined',)
+
+bare law, eight starts: holds every meaning | one item per member of a set closed under positive thirds | reaches every meaning | equal weight | no last step
+  full start                                     True  True  True  True  True
+  symplectic basis                               False False False False True
+  generic basis                                  False False False False True
+  minimal two items                              False False False False True
+  10-member family                               False True  False True  True
+  full start minus one meaning                   False False True  False True
+  10-member family plus one item                 False False True  False True
+  closed set x, y, x+y, z with z silent to them  False True  False False True
+over the eight starts: covers(holds every meaning, reach) = ('Collision', 1, 5) ; covers(family bit, equal weight) = ('Collision', 0, 7)
+no last step on every start: True
+PASS on the bare record a step and no last step are forced (on all eight starts); reach and equal weight are free, and the two start bits that settle them on the first five starts do not settle them in general (least collisions above): the coarsest record for each is the question itself (F15)

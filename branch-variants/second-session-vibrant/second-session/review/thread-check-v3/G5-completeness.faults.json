@@ -1,0 +1,252 @@
+{
+ "key": "G5-completeness",
+ "faults": [
+  {
+   "severity": "high",
+   "kind": "wider than the source",
+   "where": "Section 1, 'The ladder' ('Each row is one run of the test ... Then the test runs one level up'); section 4 position; 3.11 'No text joins all three'",
+   "what_is_wrong": "The ladder is stated as one run in which each level is built on the one before. The rows come from different models with different supplied premises (rules on marks; contact histories; words in two letters; batches of replies; XOR-AND formulas; a four-element plane; a fork). No source composes them. The record's own whole accounts say so, and the thread cites none of them. They also state the common open dependency that the thread calls only 'my reading'.",
+   "what_the_source_says": "convergence-29203/Map.md:186 [ST-B115-008]: 'To compose those facts on one organization, the output of each construction would have to supply the next one's admissible input, with its sign, preparation, available partners and permissions intact. The experimenter currently supplies some of those conditions differently in each construction.' live-map-29199/Map.md:75 [ST-B112-003]: 'The common remaining dependency is how an interaction makes its own next admissible comparison available, maintains the relevant preparation, and selects the next use without an external decision. ... They use different premises. No universal transition has been inserted between them here.'",
+   "fix": "After the ladder, and as a new first gap in section 7: 'The rows come from different models, each with its own supplied premises. No text composes them: \"The experimenter currently supplies some of those conditions differently in each construction.\" [ST-B115-008]. Reading them as one run is my reading.' In 3.11 replace 'No text joins all three' with: 'Two whole accounts of 20 December name the same dependency in their own words: how an interaction makes its next comparison available and selects the next use without an outside decision [ST-B112-003, ST-B115-008]. They say the partial answers use different premises.'"
+  },
+  {
+   "severity": "high",
+   "kind": "a condition dropped",
+   "where": "Ladder row 3; section 2 point 2; 3.3 Row 3 ('A change that keeps every comparison is rest or the turn. Nothing else fits'); 3.11 first bullet",
+   "what_is_wrong": "False as written. Every map that respects the pairing keeps every comparison; on four bits there are 720 of them. The thread's own script (check N8) states the missing condition: among those 720, exactly two fix everything silent to the actor.",
+   "what_the_source_says": "ST-R036-012 (Language2.md:21) is about an update along one actor a: 'The two possibilities are identity and the transvection T_a. Preservation of B(a,x) alone constrains neither choice nor the function f.' ST-B057-002 needs two demands: keep B between every pair of targets, and commute with every comparison-preserving involution that fixes a. ST-B057-037: 'Merely preserving the one comparison between actor and actual target gives no such rigidity.' ST-B037-046: other comparison-keeping permutations exist and move more profiles; the turn is the least.",
+   "fix": "'A change by one named actor a, which adds a or nothing and keeps every comparison between targets, is rest or the turn by a [ST-R036-012]. Without the actor condition many maps fit: 720 on four bits (my check N8). Keeping only the actor's own comparison forces nothing [ST-B057-037].' Row 3, collision cell: 'many maps keep every comparison (720 on four bits)'; repair cell: 'one named actor: rest, or the turn'."
+  },
+  {
+   "severity": "high",
+   "kind": "a condition dropped",
+   "where": "Section 1 short form ('One study proves that it is the universal record that survives every crossing'); section 2 point 4; 3.3 'Binary x sign is the record that survives every crossing'; 3.7 'The same pair appears under crossing'",
+   "what_is_wrong": "Four conditions are dropped: the record takes values in a group (the study calls this 'an additional record contract'); dimension at least four; the sign table Q is given, not produced; and the record sees nothing of a closed history. So binary x sign cannot make the distinction of ladder row 4 (changed and returned against never changed). The mark of row 4 (did any turn fire) is a different bit, kept only by a port that cannot be undone. The thread treats the sign bit and the mark bit as 'the same pair' and never says how they relate.",
+   "what_the_source_says": "clock-standing-3e80/Proof.md:47-59 [ST-B018-008, ST-B018-009]: 'For any nondegenerate alternating space V of dimension n≥4 over F₂ and any quadratic refinement Q of B, the universal group is exactly V ⊕ F₂ ... Thus this entire class of conserved group records has no information about a closed history. Sequence-valued traces or records depending on context lie outside the hypotheses.' port-holonomy-3e80/Proof.md:20 [ST-B018-030]: the mark m is the OR of the comparisons. live-29078/Map.md:36-47 [ST-B110-005]: Q=(p,s), D=(p,m), h = m XOR s; 'every common reading of D and Q factors through p. Their joint record has twelve states'; 'Exactly two alignments are possible.'",
+   "fix": "In 3.3: 'This holds for records with values in a group, in dimension four or more, with the sign table given. Such a record \"has no information about a closed history\" [ST-B018-009].' In 3.7, replace 'The same pair appears under crossing' with: 'Under crossing a port memory keeps the end profile and one mark: did any turn fire [ST-B018-030]. The mark is not the sign bit. In one model the two records share only the position, have twelve joint states, and differ by one calibration bit [ST-B110-005].' In the short form: 'the universal group-valued record'."
+  },
+  {
+   "severity": "high",
+   "kind": "wrong mathematics",
+   "where": "3.9 'Who chooses, and when': '66 bits when the question is known first [ST-R008-004], 84 bits when the question comes after the record is made [ST-R008-011], and 17 bits is the cost of the delay [ST-R001-005]'",
+   "what_is_wrong": "66 is not the known-first price, and 84 minus 66 is 18, not 17. The cited record says 66 bits is the price when any one study is requested after encoding.",
+   "what_the_source_says": "Pass62/Proof62.md:24-26 [ST-R008-004]: study known to the reader, 4 bits; identification required, 8 bits; 'any one study requested after encoding', 66 bits. BlindSpots62/Findings.md:22: 'One demand per study chosen before encoding, worst menu choice | 3 × 2⁶⁵ | 67'. Findings.md:32 [ST-R008-011]: 84 bits after encoding. Top-25.md:776 [ST-R001-005]: 17-bit penalty (84 against 67).",
+   "fix": "'In one family of 62 studies: 4 bits if the study is known first; 67 bits if one demand per study is fixed before the record is made; 84 bits if the demand comes after. The delay costs 17 bits [ST-R008-004, ST-R008-011, ST-R001-005]. An earlier count over first failed demands gave 66.'"
+  },
+  {
+   "severity": "high",
+   "kind": "wrong status",
+   "where": "Section 8 'Read in this version' ('Each study has a card with checked quotes'); line 3 ('one card for each study'); 3.14 ('The studies are those runs: about 450 of them')",
+   "what_is_wrong": "Not true when version 3 was written. The file studies/README.md beside the thread says 19 of the 24 reading lists of whole-picture-and-reviews had no card (B102, B103, B109 to B125). The thread cites no study id from that family at all. It is the family of whole accounts, concordances and hostile audits: the nearest thing in the collection to this thread. Thirteen more cards exist now; six lists still have none (B116, B120, B122 to B125), among them Obelisk-Falsification.zip, obelisk-foundational-attack-2026-12-19 and full-scale-audit-2026-12-19.",
+   "what_the_source_says": "studies/README.md: 'whole-picture-and-reviews | 24 | 5 | 18' and 'Reading lists with no card file yet: B102, B103, B109, ... B125.' Cards read by me: e.g. concord-29078 [ST-B109-006], concordance-29199 [ST-B111-021, ST-B111-022], concordance-3e80, convergence-29203 [ST-B115-008], live-29078 [ST-B110-005], recovery-20261219-1847 [ST-B108-013], Grand-Synthesis-01a28995 [ST-B104-001].",
+   "fix": "Section 8: 'The family of whole accounts and reviews was not read for this version: 19 of its 24 reading lists had no card, and none of its results is used here. Six lists still have none (B116, B120, B122 to B125), three hostile audits among them.' Then read the 18 cards and take at least: the missing composition [ST-B115-008]; the four equal forms of the test [ST-B111-021]; the least-grant theorem for selection [ST-B111-022]; mark against sign [ST-B110-005]; 'perfect repair after each write forbids change' [ST-B108-013]."
+  },
+  {
+   "severity": "medium",
+   "kind": "old error",
+   "where": "3.11 'My reading' ('The record's finite answers have one form each time: one kept bit, and one use of the paid step'); section 7 last paragraph ('Each finite repair in the record is one kept bit and one use of the paid step')",
+   "what_is_wrong": "This cuts the repairs to one form. The same section lists repairs that are not of that form (a duty, a unique matching, exactly one legal send, a strict record, chance). Several summaries say the reading is too narrow.",
+   "what_the_source_says": "ST-B061-001: a duty selects with no mark. ST-B074-020: the next step is a matching, no mark when unique. c76 execution/README.md:83 [ST-B089-004]: 'less than three bits cannot preserve all enabling repairs ... the conjunction takes exactly two shared change gates'. origin-29078/Read.md:56: 'The bit costs an XOR computation'. frontier-dec20 [ST-B107-006]: four comparisons and two change products at one mask. Supporting case not cited: silent-seed, six comparisons, one bit, one change, zero fails [ST-B056-001].",
+   "fix": "'Several finite repairs have the form of one kept bit and one use of the paid step: the fork [T-fork-03] and the silent seed [ST-B056-001]. Not all do. An accepted duty selects with no mark [ST-B061-001]. A unique matching needs none [ST-B074-020]. One family needs three status bits and two paid steps [ST-B089-004]. One mark costs only a sum (origin-29078/Read.md:56).' Change section 7 to 'Some finite repairs ...'."
+  },
+  {
+   "severity": "medium",
+   "kind": "old error",
+   "where": "Title and line 19: 'Obelisk is one test, run again and again on what the test itself leaves open'; line 26 'Each row is one run of the test'",
+   "what_is_wrong": "The headline again makes the test the centre. Section 6 of the same file says that centre was taken back in the record (the test starts only after there is something to tell apart). Rows 1 to 7 stand before the test (row 8) in the thread's own order of logic, and row 3 has no collision. The whole accounts in the record take several centres, not one.",
+   "what_the_source_says": "T-job-08: 'I started with a record and a question, which already assumes there's something distinguishable to record.' L12-observatory-025: 'I made the mathematics of recovery, retention and transfer the organizing principle of the whole undertaking.' live-map-29199 takes as centre 'what meets ... before any passive observer'; verbatim-29199/von.md:543 names two load-bearing theorems, the fibre test and an index on the commutator form.",
+   "fix": "Line 19: 'Obelisk is one comparison and one test. The comparison builds a structure. The test, run on that structure and on its own results, finds what each level cannot tell apart.' Line 26: 'Each row is one question, with a counter-model from the record and the least repair that the record found. Rows 8 to 12 are runs of the test in the strict sense.'"
+  },
+  {
+   "severity": "medium",
+   "kind": "a condition dropped",
+   "where": "Section 1 'Three kinds of step' (the turn listed as free at every level); section 6 table row 1 ('The turn adds up and costs nothing'); 3.10 first bullet",
+   "what_is_wrong": "The turn is free for a named (fixed) actor, and in the signed-word accounting of the tool. When actor and target are both live readings, reading a turn at a probe is one sum and one paid step. The thread holds both facts apart and never gives the identity that joins them.",
+   "what_the_source_says": "ground-29078/Read.md:45: 'P(Tᵤv,z) = P(v,z) ⊕ P(u,v) P(u,z). On aligned bit columns the right side is other(old,change(pair,actorRead)).' concordance-full-29078/Read.md:38-40 [ST-B063-006]: 'Q_wa = change(Q_w, comparison at a after the formal prefix w).' standing-cross-3e80/Report.md:60: 'A paid product in build is different from an F19 pair crossing.' T-dict-19 prices the turn at zero in the lowering to Clifford steps.",
+   "fix": "Under the table: 'The turn is free for a named actor and in the signed-word accounting [T-dict-19]. Read at a probe when actor and target are both live, it is one sum and one paid step, and each further admitted request is one more paid step [ST-B063-006] (ground-29078/Read.md:45).'"
+  },
+  {
+   "severity": "medium",
+   "kind": "missing",
+   "where": "Section 5, first table ('The list of 20 December'), and 3.15 last bullet",
+   "what_is_wrong": "Every name in the three quoted parts is in the table. But the cited records cut the message short. The message of 12:39 UTC behind T-typed-08 also names '6X6 GRAVITY LATTICE' and '56 WORD MAX', and orders a derivation of how a bounded seed generates interactions that make unboundedly many distinctions necessary. None is in the table; the lattice is nowhere in the thread. Two rows of the table ('the quarter turn', 'the compression defect') are not in that message.",
+   "what_the_source_says": "Session file 01a29203-...js, message of 2026-12-20T12:39:52Z [01-codex-00119]: '... ONE BIT. SHANNON ENTROPY. NON INVERTIBLE SYMMETRIES AND INDIVISIBLE STOCHASTICS. 6X6 GRAVITY LATTICE 56 WORD MAX ...'. Reply of 12:47: 'The 6×6 gravity reference is still unresolved. I found 36 ordered direction pairs, but that alone doesn't identify a six-by-six spatial lattice.' ST-B055-006: 56 likelihood types for three probes. ST-B057-010: no reversal-equivariant bijection between the two 56s. Silent-seed Study.md:135 and ST-B039-041: growth is not forced by the pairing.",
+   "fix": "Add rows: '6x6 gravity lattice | 3.15 | Named in the same message. The answer of that hour calls it unresolved: 36 ordered pairs of directions do not make a lattice [01-codex-00119]. Open.' '56 word max | 3.12 | 56 kinds of reading for three probes [ST-B055-006]. A second 56 counts rules. No map that respects reversal joins the two [ST-B057-010].' 'a bounded seed that makes unboundedly many distinctions necessary | 3.9, 3.11 | Built under stated assumptions; selection alone cycles, and the growth rule is supplied by the seed, not forced by the pairing [ST-B056-002, ST-B039-041].' Mark the two extra rows as 'from the index, not from this message'."
+  },
+  {
+   "severity": "medium",
+   "kind": "missing",
+   "where": "Section 1 'Five bridges'; 3.9; 3.14 ('two kernel engines')",
+   "what_is_wrong": "The second engine is named but not stated. The exact counts in 3.9 (2 to the rank; flags against coherence; carrier size) are instances of one index, and the record says so. The thread lists them one by one.",
+   "what_the_source_says": "verbatim-29199/von.md:1879: 'Where the fibres are cosets of the radical of an alternating (commutator) form over F₂, the invariant is a finite index, 2^(dim V − dim rad B). One law covers all of these' (Clifford index, gauging, the Q₈×C₂ class, Kramers-Wannier, Walsh, the HC₄ rank law). von.md:1332 [ST-B115-004]: as a unifying theory it is 'a research idea, not a finding'. Reductions.md:842: 'Every independent anticommuting pair reduces the required exponent by one'.",
+   "fix": "Bridge 6: 'Where the collisions of a record are the cosets of what the pairing cannot see, each count is two to the rank of the pairing (verbatim-29199/von.md:1879). The memory laws of 3.9 are instances [ST-R003-035, ST-B073-001]. As a theory of the whole this was taken back to a research idea [ST-B115-004].'"
+  },
+  {
+   "severity": "medium",
+   "kind": "missing",
+   "where": "3.7 'The theorem' and 'When it fails'; the short form ('two things that the level cannot tell apart')",
+   "what_is_wrong": "Two limits of the test are absent. (1) The answer depends on what counts as the input: a law or a sample. (2) When a set of answers is acceptable (choice, permission), the least obstruction need not be a pair.",
+   "what_the_source_says": "c76 synthesis-map/README.md:3,17 [ST-B090-001]: 'The boundary can select and run the correct reversible program from exact rates. No sound controller using only the earlier sampled transcript and finite fresh bare trials can certify even the first bank readout where those programs differ.' 'This change of domain explains why an injective probability table can coexist with a proof that every finite decision fails.' Five-01a289a3/Foundations/chapters/B.md:11: 'Pairwise intersections do not suffice for set-valued tasks. For example, three allowed answer sets {0,1},{1,2},{0,2} pairwise intersect but share no answer.'",
+   "fix": "'The test depends on what counts as the input. Over laws, two worlds separate by exact rates; over samples, every finite fresh history is shared [ST-B090-001]. And when a set of answers is acceptable, three cases can collide with no colliding pair (Five-01a289a3/Foundations/chapters/B.md:11). So for choice (3.11) a collision is not always two things.'"
+  },
+  {
+   "severity": "medium",
+   "kind": "old error",
+   "where": "3.13 last bullet; whole document",
+   "what_is_wrong": "No study id from 3-studies/observatory-NOT-AUTHORITATIVE is used (0 of 39 evidence ids, ten studies). Its exact results stand or fall by their logic, not by the folder label. The effect is a sort by label.",
+   "what_the_source_says": "Exact results there: admission as a chain of paid steps [ST-B063-006]; a release and its answer induce the same partition [ST-B064-001]; a release serves a reader with prior R exactly when two cover conditions hold [ST-B063-021]; informative questions exist exactly when every component has even size [ST-B063-003]; comparison is not permission [ST-B063-013]; a turn lifts to a sign table only if p(r)=1 (whole-board-01a290db/Derivation.md:26); a turn respects unordered ports exactly when its square is trivial (Board:33); costs 2, 3, 6 to answer, keep ready, restore [ST-B065-001].",
+   "fix": "Keep the sentence 'I do not adopt that reading', and add: 'The study results in that folder are used where the logic holds', then cite them: in 3.3 'A turn by r lifts to a sign table only if the table marks r (whole-board-01a290db/Derivation.md:26)'; in 3.5 after the role bit 'needed exactly when the turn done twice is not trivial'; in 3.9 Release '[ST-B063-021, ST-B064-001]'; in 3.11 '[ST-B063-006, ST-B063-013]'."
+  },
+  {
+   "severity": "medium",
+   "kind": "missing",
+   "where": "Section 1, the ladder",
+   "what_is_wrong": "Five questions that the record answers with a counter-model and a least repair have no row. The body of the thread holds parts of the first three; the ladder does not.",
+   "what_the_source_says": "(1) Lasting: ST-B046-028 'A distinction can be real, measurable and erasable'; ST-B042-004 erasure with no trace; repair ST-B044-023 (every two pasts share a possible continuation). (2) Carrying: ST-R036-013 same two predictive classes, different sizes to run; repair ST-R032-003. (3) Permission and release: ST-B063-013 a pair compares positive yet the write is refused; ST-B057-006. (4) The parts: ST-B016-049, ST-B017-031; comparisons cannot tell a present object from a possible one or say which were original [ST-B050-040, ST-B050-031]. (5) Access: ST-B090-001.",
+   "fix": "Add rows: '4a | Must a distinction last? | A machine that erases it and fits every trial [ST-B046-028] | A demand: every two pasts share a possible continuation [ST-B044-023] | keeping, as a demand'. '9a | Can the state be carried without loss? | Two systems with the same two classes for prediction and different sizes to run [ST-R036-013] | The forced merging must lie inside the equivalence of futures [ST-R032-003] | execution'. '9b | May it be done, and may it be told? | A pair compares positive, yet the write is refused [ST-B063-013] | A grant; a release that keeps equal what the reader must still see as equal [ST-B057-006] | permission, audience'. '9c | What are the parts? | One table, several ways to cut it | The finest split whose blocks have their own histories [ST-B016-049] | the unit'. '8a | Can a sample reach the difference? | Two worlds that differ in law and share every finite fresh history [ST-B090-001] | exact rates, or unbounded retries | access'."
+  },
+  {
+   "severity": "medium",
+   "kind": "wrong status",
+   "where": "3.7 'The theorem'; 3.9 first bullets; 3.3 'Otherness also computes'; 3.10 'Closed families'",
+   "what_is_wrong": "The thread marks the geometry as classical (3.5) but does not say which other leading statements the record itself calls standard or already known. A reader will take them as new.",
+   "what_the_source_says": "obelisk-results-20261220/Results.md:767 on the fibre criterion: 'The general principle is standard.' frontier-second-pass-20261220/Audit.md:2437: 'Myhill–Nerode supplies the behavioral quotient. Brodsky and Pippenger ... prove the bounded-error measure-once group-language characterization.' ST-B007-012: universality of the three-charge constraint is already known, by the study's own finding. The 3K price for closed blocks is derived from a classical half-rank theorem (frontier audit).",
+   "fix": "3.7: add 'The record calls this principle standard (obelisk-results Results.md:767). What is its own is what the test is run on.' 3.9: add 'State as the class of futures is the classical quotient of Myhill and Nerode, by the record's own audit; the audit credits the reversible case in part to Brodsky and Pippenger (frontier-second-pass Audit.md:2437).' 3.3: add 'That such constraints compute everything is known, by the study's own finding [ST-B007-012].'"
+  },
+  {
+   "severity": "medium",
+   "kind": "unclear",
+   "where": "3.10 'Two questions from the studies are as hard as the whole problem. One: ...'",
+   "what_is_wrong": "The sentence promises two and gives one.",
+   "what_the_source_says": "ST-B078-006 (the one-point repair). ST-B077-011 (three-message phase questions, inevitability). Also ST-B037-001: a fast decision that every history compatible with a partial record gives positive curvature is equivalent to P=NP. Also beta-spectrum: the memory threshold is NP-complete on short input [ST-B087-007].",
+   "fix": "'Four questions from the studies are as hard as the whole problem or NP-complete: whether a one-point repair is possible [ST-B078-006]; whether two inputs carry equal phases in every perfect three-message code [ST-B077-011]; whether a partial record forces positive curvature [ST-B037-001]; and the threshold for the memory cost of a station, which is a code calculation [ST-B087-007].'"
+  },
+  {
+   "severity": "medium",
+   "kind": "missing",
+   "where": "3.11 dated list 'The askings and the answers'",
+   "what_is_wrong": "Three askings of 20 December, 12:39 to 12:42 UTC, sent with the list of names, are absent, with their answers in the studies.",
+   "what_the_source_says": "01-codex-00119: derive how a bounded seed autonomously generates interactions that make unboundedly many distinctions necessary. 01-codex-00158: 'CAN THE NECESSITY OF PRESERVING AN INTERNALLY INVISIBLE DISTINCTION FORCE A NEW BOUNDARY THAT WITNESSES IT?' 01-codex-00351: 'Can native formation itself FORCE initialization outside the active image and forbid permanent silence?' Answers: ST-B040-006 (states outside the active image lose their distinction at the first active encounter, whichever actor) and ST-B040-009 ('Even the unique transient can take its silent actor forever'); ST-B039-041 ('The pairing alone does not force that rule'); silent-seed Study.md:135 (finite selection alone is periodic).",
+   "fix": "Add rows: '20 Dec | can a bounded seed make unboundedly many distinctions necessary | [01-codex-00119]'; '20 Dec | can the need to keep an invisible distinction force a new boundary that witnesses it | [01-codex-00158]'; '20 Dec | can formation force a start outside the active image and forbid silence for ever | [01-codex-00351]'; and 'studies: a loss at the first active encounter is fixed whichever actor acts, yet \"Even the unique transient can take its silent actor forever\" [ST-B040-006, ST-B040-009]; the growth rule is in the seed, not forced by the pairing [ST-B039-041]'."
+  },
+  {
+   "severity": "medium",
+   "kind": "missing",
+   "where": "3.15 'Consciousness'; section 5 row 'consciousness as self-simulation and valence'",
+   "what_is_wrong": "The study family 'consciousness' (two reading lists, about 490 KB, weight 'central' on its cards) is not used, and a withdrawal in the record is absent.",
+   "what_the_source_says": "consciousness/README.md:8 [ST-B117-001]: 'The very charge it cannot detect as a change in itself can be the question that detects the other.' consciousness/synthesis-01a26d65/Book.md:5 [ST-B118-001]: 'A difference can help keep alive the very relation through which it becomes perceptible. ... A system can distinguish, simulate, evaluate and even foresee the loss of a necessary distinction while permitting that loss.' cell-and-milieu/CELL.md:215 [ST-B025-017]: 'I withdraw the suggestion that the onset of cognition, imagination or consciousness follows from the boundary equations.'",
+   "fix": "'One family of studies gives two exact results: a charge that a thing cannot detect as a change in itself can be the question that detects the other [ST-B117-001]; and a system can foresee the loss of a needed distinction and still permit it [ST-B118-001]. One study takes back the claim that cognition follows from the boundary equations [ST-B025-017].'"
+  },
+  {
+   "severity": "medium",
+   "kind": "missing",
+   "where": "Section 8; whole document (bodies of the collection, from the top folders of START-HERE.md)",
+   "what_is_wrong": "Bodies with no source line in the thread, most of them not named in section 8: 2-core-and-proofs/20261222-repo-obelisk-palomar (four stand-alone Lean packages with a scope file) and obelisk-v7-wave8-dossier, none; 20261222-repo-obelisk-v7-ship (called newest by its folder README: nine papers, four Lean packages), one line; 5-conversations/20261222-codex-recovery-additions (the newest recovered set, 18,344 files listed) and 20261222-drive-exports-obelisk-parts, none; 4-outside-problems: 3 of about 16 dossiers have a source line, and the paper digest of 22 December with its three outside papers has none; 6-older: v3, obelisk-theory, meridian, obelisk-public, oblsk3d, quantum-obelisk, this-mac, none; 3-studies/not-placed; 7-background/earlier; 1-obl-language/20261222-repo-oblsk.",
+   "what_the_source_says": "2-core-and-proofs/README.md: 'Newest: 20261222-repo-obelisk-v7-ship (Dec 17), nine papers and four Lean packages. 20261222-repo-obelisk-palomar is fully contained in it.' Palomar README: hc4 'has scalar cost between 9 and 15 ... Attainability at nine remains open', each package checked by comparator and a fresh checker, by its account. CLAUDE.md on the recovery additions: 'where they differ, the 3.26 GB set is the newest.'",
+   "fix": "Section 8, new bullet: 'No source line in this file comes from: Palomar and the wave8 dossier in 2-core-and-proofs (the v7 ship repository gives one line); the recovery additions and the Drive exports in 5-conversations; 13 of about 16 dossiers and the paper digest of 22 December in 4-outside-problems; most of 6-older; 3-studies/not-placed.' In 3.14 'Where it ran' add: 'The v7 ship repository packs four results as stand-alone Lean packages, each with a file that states what is and is not formalized (noisy parity; the four-vertex cycle count, 9 to 15 there; Clifford transition bounds; two-port visibility).'"
+  },
+  {
+   "severity": "low",
+   "kind": "wrong status",
+   "where": "Section 5 index, row '56 word types and 56 productive operations' ('the link between the two is open')",
+   "what_is_wrong": "The record has a negative result on the link.",
+   "what_the_source_says": "obl-reconciliation-20261220/Repairs.md:39 [ST-B057-010]: 'exactly 2·2·3=12 productive operations are fixed. An equivariant bijection would biject the fixed sets, impossible since 56≠12.' grand-synthesis-1218: the shared numbers 56 and 20 do not identify the two maps.",
+   "fix": "'the 56 word types: kernel-checked by the source's own account; the 56 operations: written; no map that respects reversal joins the two [ST-B057-010]'."
+  },
+  {
+   "severity": "medium",
+   "kind": "missing",
+   "where": "LINE-exchange-and-witnesses-1of3 against 3.11, 3.13, 3.15",
+   "what_is_wrong": "Not held: exchange symmetry keeps a deterministic nameless selector silent, with the price of acting [ST-B018-026, ST-B018-016, ST-B014-015, ST-B017-049, ST-B017-008]; participants recovered from an unlabelled table [ST-B017-031]; passing the sign on is not forced [ST-B012-015]; the complex orientation is not forced [ST-B016-004]. Held wrongly: ST-B018-008 (conditions dropped, see above).",
+   "what_the_source_says": "formation-3e80/Report.md:5: 'Exchange symmetry then forces a deterministic anonymous actor selector to remain silent.' The price of acting: 'one bit of entropy' or one retained edge [ST-B017-008].",
+   "fix": "3.11 item 3, add: 'Under exchange symmetry a deterministic nameless selector stays silent; acting costs one bit of chance or one kept edge [ST-B018-026, ST-B017-008].' 3.13 'Sides can be derived', add: 'An unlabelled yes-or-no table gives back the participants up to renaming [ST-B017-031].'"
+  },
+  {
+   "severity": "low",
+   "kind": "missing",
+   "where": "LINE-exchange-and-witnesses-2of3 against 3.3, 3.11, 3.15",
+   "what_is_wrong": "Not held: 'Every invariant of two states moved together is a function of their difference' [ST-B025-019]; fusion forgets, 'One equation at one input suffices' [ST-B021-006]; the copying rule as counter-model when a premise is dropped [ST-B024-004]; a record does not fix heat or work [ST-B027-005] (bears on 'heat is truth'); order from equality only up to reversal [ST-B025-025].",
+   "what_the_source_says": "As quoted in the summary, sections 2 and 3; statuses kernel-checked or written by the studies' own account.",
+   "fix": "3.3 Row 2, add: 'Every invariant of two states moved together is a function of their difference [ST-B025-019]; the copying rule passes the tests when one premise is dropped [ST-B024-004].' 3.1 table, row 'Heat is truth': 'a negative result: registers with the same laws can use different mean work [ST-B027-005]'."
+  },
+  {
+   "severity": "low",
+   "kind": "missing",
+   "where": "LINE-exchange-and-witnesses-3of3 against 3.3, 3.9, 3.11",
+   "what_is_wrong": "Not held: saved registers guarantee recovery exactly when they meet every directed cycle of control [ST-B030-051]; static data leave continuation open, 1+2(2+k)² returning profiles [ST-B029-023]; one shared quarter turn exists exactly when n ≤ r−3 [ST-B035-027]; the carry k_out = k1⊕k2⊕y1y2 as the paid step [ST-B035-004]; a price invariant under every comparison symmetry is constant [ST-B029-009]; the irreducible data (histories, acts, responses, implementations) [ST-B034-003].",
+   "what_the_source_says": "As quoted in the summary; witness-scalar and witness-composition statuses are the studies' own.",
+   "fix": "3.9 'Order without a clock' pair: 'Saved registers guarantee recovery exactly when they meet every directed cycle of control [ST-B030-051].' 3.11 item 1: 'The same static data admit 1, 9 or 33 returning profiles; one probe selects [ST-B029-023].' Section 5 'the quarter turn' row: 'one shared quarter turn exists exactly when the data bits number at most the rank minus three [ST-B035-027]'."
+  },
+  {
+   "severity": "low",
+   "kind": "missing",
+   "where": "LINE-otherness-1of3, 2of3, 3of3 against 3.3, 3.9, 3.11",
+   "what_is_wrong": "Not held: the crossing as the unique active reversible term [ST-B071-019]; recurrent use forces two contacts, a unique least graph [ST-B071-001]; a difference is itself a charge only with exactly three charges [ST-B072-019]; the port sentence gives 3(U+U⁻¹)=2I and half-trace one third [ST-B067-012]; the set of viable actors a⊕H [ST-B074-019]; four questions of a record, with the error model [ST-B074-002, ST-B074-001]; exact answers keep the generated algebra, with its condition [ST-B075-026]; one edge gives the sum everywhere [ST-B083-001]; 2^(n−dim K) labels for later translated questions [ST-B083-024]; one sentence on a self-map gives two anticommuting actions [ST-B082-025].",
+   "what_the_source_says": "As quoted in the three summaries; statuses are the studies' own.",
+   "fix": "3.3 port-axiom row: add 'two exchanges give 3(U+U⁻¹)=2I; half-trace one third is the only value with bounded orbits that do not repeat [ST-B067-012]'. 3.3 Row 2: 'A difference is itself a profile only when there are exactly three [ST-B072-019].' 3.11 'A unique matching': 'the viable actors are one coset [ST-B074-019]'. 3.9: 'Exact is not approximate: two records with equal exact memory differ at a fixed budget [ST-B074-001].'"
+  },
+  {
+   "severity": "low",
+   "kind": "missing",
+   "where": "LINE-memory-and-records-1of2 and 2of2 against 3.9, 3.11",
+   "what_is_wrong": "Not held: the state leaves the events free (2^d, 3^d, 6^d) [ST-B043-001, ST-B041-002]; the active image and its loss [ST-B040-006]; the bound on active return [ST-B039-006]; erasure with no trace [ST-B042-004]; a permission record whose last line is 'exchange S followed by comparison with the input D' [ST-B039-024]; a closed system needs growing memory [ST-B039-039]; an optimal memory can lose a distinction it held [ST-B044-024]; the future closure C(S) [ST-B051-006]; the least detector of a history keeps the pairing bit, 8 states [ST-B050-011, ST-B050-015]; comparisons cannot tell present from possible, or which objects were original [ST-B050-040, ST-B050-031]; the three-block test [ST-B050-007].",
+   "what_the_source_says": "continuation-readout/whole-theory/Joint.md:3 [ST-B043-001]: 'every exact completion profile permits every prescribed finite sequence of first-pair decisions.' quotient-3e80/Report.md:14 [ST-B040-006].",
+   "fix": "3.9 gap paragraph: 'The record that predicts every future leaves the events free: above each profile every finite sequence of first decisions occurs [ST-B043-001].' 3.9: 'For a growing record keep the set of relations that can never again raise the cost [ST-B051-006].' 3.5 'One role bit': add [ST-B039-011] if kept. 3.3 'With one more use': 'A permission record reaches the same S-then-D step [ST-B039-024].'"
+  },
+  {
+   "severity": "low",
+   "kind": "missing",
+   "where": "LINE-computation-1of2 and 2of2 against 3.7, 3.10, 3.6",
+   "what_is_wrong": "Not held: fixed = double complement = no collision, for a finite set of questions only [ST-B002-002]; a decision, a record and a list have three prices (1 AND, 18 bits, 152 ANDs) [ST-B003-003]; the composition law sets the hidden cost, 2^n against 2 [ST-B002-016]; a choice made from a hidden distinction exposes it [ST-B003-005]; one sentence on three ports forces the rational line [ST-B008-001]; Q₈×C₂ as a history group from one crossed comparison, forced only at least size [ST-B009-003]; the endpoint does not fix the next menu [ST-B009-004]; exact prices m+n and the width curve [ST-B011-052, ST-B007-001]; padding closes every rank route [ST-B009-009].",
+   "what_the_source_says": "As quoted in the two summaries; written proofs and Lean parts by the studies' own account.",
+   "fix": "3.7 'The closure': add 'for a finite set of questions [ST-B002-002]'. 3.10: 'A decision, a record and a list of answers have three prices: 1 paid step, 18 bits, 152 paid steps in one example [ST-B003-003].' 3.6: 'The same group Q₈×C₂ is also a group of histories, forced only at least size [ST-B009-003].' 3.11 item 5: 'Two histories with one end point allow different next results [ST-B009-004].'"
+  },
+  {
+   "severity": "low",
+   "kind": "missing",
+   "where": "LINE-gravity-and-charge and LINE-apps-and-tools against 3.3, 3.11, 3.15, 3.10",
+   "what_is_wrong": "Not held: directions that span everything can still be cut off when one bridge is missing from the menu [ST-B037-049]; complete readings cannot tell U from U/det U [ST-B036-037]; an echo test selects the quaternion row without the no-preference rule [ST-B036-034]; keeping every protocol a user may choose forces zero coupling [ST-B036-021]; masks alone lose the sign under every composition, 2m+1 sign readings recover the word [ST-B001-026, ST-B001-025]; every fixed search order meets 2^m on a built family [ST-B001-036]; order alone moves a peak from 708,588 to 4, and a greedy rule lost [ST-B001-037].",
+   "what_the_source_says": "As quoted in the two summaries.",
+   "fix": "Section 7 gap 3: add 'An echo test also selects the table that marks all three, without the no-preference rule [ST-B036-034].' 3.14 'A plain fact': add 'The search programs take the order of work as given and break ties by number; order alone moves a peak from 708,588 to 4 [ST-B001-037].' 3.3 sign block: 'Reading the masks alone loses the sign under every composition [ST-B001-026].'"
+  },
+  {
+   "severity": "low",
+   "kind": "missing",
+   "where": "LINE-obl-language-1of2 and 2of2 against 3.9, 3.11, 3.12",
+   "what_is_wrong": "Not held: 1+r bits for signed words under a menu, and rank(A∪B)−rank(A) for a second menu [ST-B055-001]; the general form of the no-name obstruction, f(v)=f(σv)=σf(v), with abstaining allowed [ST-B056-006]; permitted is not selected [ST-B056-005]; the forced form of a public yes-or-no inquiry [ST-B057-003]; conservation (transcript plus final state keeps exactly the first distinctions, obl-final Report.md:217); costs to answer, keep ready, restore: 2, 3, 6 [ST-B061-002]; the duty is a proposed law [ST-B060-005]; the turn from a stated symmetry [ST-B057-002].",
+   "what_the_source_says": "As quoted in the two summaries; Lean by the studies' own account for the turn, the inquiry form and conservation.",
+   "fix": "3.9 'The list of later questions sets the count': add 'For signed words under a fixed menu the count is two to the power 1+r, and a second menu costs the rank it adds [ST-B055-001].' 3.11 'An accepted duty': add 'By the study itself this is a proposed law [ST-B060-005].' 3.11 item 3: add 'In general: if a symmetry swaps two senders and fixes their view, no nameless rule must return exactly one; it may abstain [ST-B056-006].'"
+  },
+  {
+   "severity": "low",
+   "kind": "missing",
+   "where": "LINE-outside-problems-1of3, 2of3, 3of3 against 3.6, 3.9, 3.10, 3.14, section 4",
+   "what_is_wrong": "Not held: memory cost as a code, β = 2^(2n−w), and the form space alone does not fix it (16 against 64) [ST-B087-007, ST-B087-006, ST-B087-010]; after gauging all seven subgroups of order eight detect the twist, and the geometry does not select it [ST-B088-001, ST-B090-003]; a two-copy product law forces stabilizer structure [ST-B095-007]; a correlation record does not carry the sign [ST-B095-010]; memory in levels, at most k−1 [ST-B101-001]; the pairing table as a marked graph decides collapse, its rank and largest clique do not [ST-B101-002]; the limit of the loop itself [ST-B101-005]; stabilizer ceiling 4ε² against 4ε(1−ε) [ST-B098-001]; the October cone drawings [ST-B085-002, ST-B086-001]. No id of part 3 is used (0 of 46). Held wrongly: ST-B096-005 is used only for its limit; the result is absent (contacts that write the flag the next contact needs; one kept bit at the cut is needed and enough; 235 vertices, two orbits of 48 [ST-R032-004]).",
+   "what_the_source_says": "public-record-magic-limit/obelisk-ceiling-reduction/README.md:204: 'The individual collisions alone do not exclude alternative encoders. The row bound and the spectral arguments supply the necessary universal statements.'",
+   "fix": "Section 4, after 'a bare test of sufficient records': 'One study states the limit of the loop: finite collisions do not exclude other encoders; a universal bound must be added [ST-B101-005].' 3.11 'What forces a step': 'Under a supplied law of unique contact, the contact that changes the data writes the flag that the next contact needs; one kept bit at the cut is needed and enough [ST-B096-005, ST-R032-004].' 3.10: 'Storage built from the free steps alone has an exact ceiling, 4ε² against 4ε(1−ε) [ST-B098-001].' Section 5 C76 row: 'the geometry does not select it [ST-B090-003]'."
+  },
+  {
+   "severity": "low",
+   "kind": "missing",
+   "where": "The five research summaries (frontier, portfolio, results, revised, v7-and-chats) against 3.3, 3.8, 3.9, 3.10",
+   "what_is_wrong": "Not held: central sign equals signed Pauli, and operators outside it can be smaller (4 against 8) [ST-R026-002, ST-R026-003]; a question that is free to build can still pay to ask, first at six reads [ST-R024-006]; the classical price of the sign: three states exactly when 3r² ≤ 1 [ST-R009-005], each word 3 yet reusable memory 4 against quantum 2 [ST-R043-009], n+1 states exactly when a Hadamard matrix of that order exists [ST-R040-006]; exactly rank(I−Q²) hidden coordinates [ST-R014-004]; the gap from the pairing to the sign is exactly a linear form [ST-R036-010]; no greatest common identification of histories for the nine records [ST-R042-004]; the ledger of three supplied inputs [ST-R023-003]; an encoder bound gives no SAT bound [ST-R018-006]; the equality case of the entropy identity [ST-R003-044]; the premise audit D74 [ST-R010-008]; the replay count 2,184 of 2,244 Lean files [ST-R041-008].",
+   "what_the_source_says": "As quoted in the five summaries.",
+   "fix": "3.9 'With the sign': add 'The sign has an exact classical price: two damped readings that anticommute share three classical states only under a stated bound, else four, against two quantum levels [ST-R043-009]; n+1 classical states hold n such readings at full contrast exactly when a Hadamard matrix of that order exists [ST-R040-006].' 3.3 'Binary x sign' row: 'For parity equations the central sign equals the signed words; operators outside can be smaller [ST-R026-002].' Section 8 'Not rebuilt': 'One catalogue reports 2,184 of 2,244 Lean files replayed, by its own account [ST-R041-008].'"
+  }
+ ],
+ "holds": [
+  "Section 5, first table: every name in the quoted parts of T-typed-06, T-typed-07 and T-typed-08 has a row (curvature, light, memory, entropy, orthogonality, polynomial time, backreaction, distinction, otherness, gravity from angles, five velocities, non-invertible symmetries, indivisible stochastics, one bit, Shannon entropy).",
+  "Row 2 and 3.3 'Sums' match the Obelisk-Third study as the otherness-3of3 summary gives it [ST-B082-028, ST-B082-029, ST-B082-031].",
+  "The exact price r minus d matches the study's words [ST-B070-007], and the thread states 'for all fixed answers together'.",
+  "The least number of labels as the largest answer set in one record value matches [ST-R008-003].",
+  "The block 'Predicting is cheaper than running without loss' matches the summaries [ST-R007-001, ST-R032-003, ST-R036-013, ST-R036-001].",
+  "Bridge 1 matches its source: sufficiency of one sharp reading for the next exactly when UV+VU=2k [ST-R009-003].",
+  "The universal crossing record, the port memory (end point and one mark) and the irreversible return are each quoted correctly on their own [ST-B018-008, ST-B018-030, ST-B018-032]; the fault is in the dropped conditions and the join.",
+  "The thread's own script states the actor condition for check N8 correctly; only the prose drops it.",
+  "3.11 keeps the limits of the forcing results (strict record, 29 classes, handoff, fork, duty, unique contact).",
+  "Section 8 does name several unread bodies: parts of the research repository, 6-older beyond its cards, 2-core-and-proofs/earlier, most dossier zips, and the Mac mini.",
+  "Most of the summaries' own lists of changes were taken up: in 15 of 23 summaries at least half of the ids under 'The formulations that lead' are cited in the thread.",
+  "The four-vertex cycle count, 9 to 14, agrees with the summaries; the index notes that one manuscript still prints 15."
+ ],
+ "not_checked": "No Lean file was built and no program from the collection was run. The three summaries of whole-picture-and-reviews do not exist; I read the 23 summaries that do (apps-and-tools; computation 1 and 2; exchange-and-witnesses 1 to 3; gravity-and-charge; memory-and-records 1 and 2; obl-language 1 and 2; observatory-NOT-AUTHORITATIVE; otherness 1 to 3; outside-problems 1 to 3; research-frontier, -portfolio, -results, -revised, -v7-and-chats) and the 18 whole-picture cards now on disk (B102 to B115, B117 to B119, B121), by their Shows, Status, Weight, Centre and Joins lines. Six reading lists of that family have no card and nobody has read them: B116, B120, B122 to B125 (memory-session-weave, Obelisk-Falsification.zip, obelisk-foundational-attack-2026-12-19, full-scale-audit-2026-12-19 and others). I opened the study file for each of the first nineteen faults. For the per-summary lists (the last ten faults) I rest on the summary and the evidence record, not on a fresh read of each study. I did not check NAMED-TOPICS.md, the Sources table, the dates, or the mathematics of sections that other checkers hold. The '6x6 gravity lattice' has no study that I found; I report only the reply of that hour. Memory was not used for any finding. Report: /tmp/claude-0/s/359679107335/scratchpad/bw/m/check3/G5-completeness.md (1,000 words)."
+}

@@ -1,0 +1,42 @@
+{'unique Lean files': 4420, 'theorems and lemmas': 82337, 'files with sorry': 5, 'files with axiom': 1, 'files with native_decide': 14, 'of them read from git (skip-worktree)': 2}
+sorry: 5 files
+      7  2-core-and-proofs/20261222-repo-obelisk-palomar/parity-wyner/Challenge.lean
+      4  2-core-and-proofs/20261222-repo-obelisk-palomar/two-port-visibility/Challenge.lean
+      4  2-core-and-proofs/20261222-repo-obelisk-palomar/rectangular-harper/Challenge.lean
+      4  2-core-and-proofs/20261222-repo-obelisk-palomar/hc4-nine/Challenge.lean
+      1  2-core-and-proofs/20261222-repo-obelisk-v7-ship/vacuity-suite/fixtures/axiom-footprint/bad.lean
+admit: 0 files
+axiom: 1 files
+      1  2-core-and-proofs/20261222-repo-obelisk-v7-ship/vacuity-suite/fixtures/axiom-footprint/clean.lean
+native_decide: 14 files
+     16  3-studies/exchange-and-witnesses/admissible-operations/Endogenous.lean
+     14  3-studies/exchange-and-witnesses/admissible-operations/Interference.lean
+     13  3-studies/exchange-and-witnesses/admissible-operations/Adjacency.lean
+      9  3-studies/exchange-and-witnesses/admissible-operations/Support.lean
+      6  3-studies/exchange-and-witnesses/admissible-operations/ResultClosure.lean
+      6  3-studies/exchange-and-witnesses/admissible-operations/Antecedent.lean
+      5  3-studies/exchange-and-witnesses/admissible-operations/Contribution.lean
+      4  3-studies/exchange-and-witnesses/admissible-operations/Address.lean
+      4  3-studies/exchange-and-witnesses/admissible-operations/Continuation.lean
+      4  3-studies/exchange-and-witnesses/admissible-operations/Recruitment.lean
+      3  3-studies/exchange-and-witnesses/admissible-operations/Renewal.lean
+      3  3-studies/exchange-and-witnesses/admissible-operations/Branch.lean
+files of the cited theorems:
+   deriveFormula_sound_complete               1-obl-language/20261222-repo-obelisk-obl-foundations/obl-direction-29580/ForceDictionary.lean   clean
+   zero_record_reversible_iff                 1-obl-language/20261222-repo-obelisk-obl-foundations/obl-direction-29580/UnifiedDots.lean   clean
+   state_exists_iff_active_two_ends           1-obl-language/20261222-repo-obelisk-obl-foundations/obl-direction-29580/UnifiedDots.lean   clean
+   commring_witness_shared_port_discriminant  1-obl-language/20261222-repo-obelisk-obl-foundations/obl-direction-29580/UnifiedDots.lean   clean
+   recovery_iff_constant_on_fibres            1-obl-language/20261222-repo-obelisk-obl-foundations/shared-probe/input/Recovery.lean   clean
+   a_no_lift                                  2-core-and-proofs/20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/WilsonLift.lean   clean
+   relativeIff                                3-studies/gravity-and-charge/charge-removal/Records.lean   clean
+   factorIff                                  3-studies/gravity-and-charge/charge-removal/Records.lean   clean
+   twoEnough                                  3-studies/otherness/Otherness-Actuality/Continuation.lean   clean
+   need_edge                                  3-studies/otherness/wiring-01a290db/proof/Probe.lean   clean
+   forced_reuse                               3-studies/otherness/wiring-01a290db/proof/Probe.lean   clean
+   recovery_iff_constant_on_fibres            3-studies/outside-problems/em-p9-p11-bell-udp-selftest/p10-udp-uda/P10_UdpUdaObstruction.lean   clean
+   recovery_iff_constant_on_fibres            3-studies/outside-problems/local-paper-packages-2026-12-19/paper-08-udp-uda-obstruction/lean/P10_UdpUdaObstruction.lean   clean
+Traceback (most recent call last):
+  File "/home/user/obelisk-everything/algorithm-20261223/checks/lean_audit.py", line 44, in <module>
+    t=strip(open(p,errors='ignore').read())
+            ~~~~^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '2-core-and-proofs/20261222-repo-obelisk-v6/Guardrails/ObeliskV6/Analysis/KrylovPBHCertTen.lean (from git; not checked out)'

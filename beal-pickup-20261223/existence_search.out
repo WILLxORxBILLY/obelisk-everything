@@ -1,0 +1,45 @@
+Gram (ab, ac, bc) = (0, 1, 1): starts and readings in the actors' span that obey the law: [] (0)
+Gram (ab, ac, bc) = (1, 0, 1): starts and readings in the actors' span that obey the law: [] (0)
+Gram (ab, ac, bc) = (1, 1, 0): starts and readings in the actors' span that obey the law: [] (0)
+Gram (ab, ac, bc) = (1, 1, 1): starts and readings in the actors' span that obey the law: [] (0)
+
+Which comparison data work (any carrier where a start and a reading with these comparisons exist):
+ Gram (0, 1, 1): patterns of comparisons the actors' span can give: [(0, 0, 0), (0, 0, 1), (1, 1, 0), (1, 1, 1)]
+   start patterns that work: [(0, 0, 1), (0, 1, 0), (0, 1, 1), (1, 0, 0), (1, 0, 1), (1, 1, 1)]; all outside the span: False
+   reading patterns that work: [(0, 0, 1), (0, 1, 0), (0, 1, 1), (1, 0, 0), (1, 0, 1), (1, 1, 1)]; in the span's patterns too: [(0, 0, 1), (1, 1, 1)]
+ Gram (1, 0, 1): patterns of comparisons the actors' span can give: [(0, 0, 0), (0, 1, 0), (1, 0, 1), (1, 1, 1)]
+   start patterns that work: [(0, 0, 1), (0, 1, 0), (0, 1, 1), (1, 0, 0), (1, 0, 1), (1, 1, 0)]; all outside the span: False
+   reading patterns that work: [(0, 0, 1), (0, 1, 0), (0, 1, 1), (1, 0, 0), (1, 0, 1), (1, 1, 0)]; in the span's patterns too: [(0, 1, 0), (1, 0, 1)]
+ Gram (1, 1, 0): patterns of comparisons the actors' span can give: [(0, 0, 0), (0, 1, 1), (1, 0, 0), (1, 1, 1)]
+   start patterns that work: [(0, 0, 1), (0, 1, 0), (1, 0, 0), (1, 0, 1), (1, 1, 0), (1, 1, 1)]; all outside the span: False
+   reading patterns that work: [(0, 0, 1), (0, 1, 0), (1, 0, 0), (1, 0, 1), (1, 1, 0), (1, 1, 1)]; in the span's patterns too: [(1, 0, 0), (1, 1, 1)]
+ Gram (1, 1, 1): patterns of comparisons the actors' span can give: [(0, 0, 0), (0, 1, 1), (1, 0, 1), (1, 1, 0)]
+   start patterns that work: [(0, 0, 1), (0, 1, 0), (0, 1, 1), (1, 0, 0), (1, 1, 0), (1, 1, 1)]; all outside the span: False
+   reading patterns that work: [(0, 0, 1), (0, 1, 0), (0, 1, 1), (1, 0, 0), (1, 1, 0), (1, 1, 1)]; in the span's patterns too: [(0, 1, 1), (1, 1, 0)]
+
+Start in the actors' span (reading free), and reading in the span (start free):
+ Gram (0, 1, 1): start in span works in 16 cases; reading in span works in 16 cases
+ Gram (1, 0, 1): start in span works in 16 cases; reading in span works in 16 cases
+ Gram (1, 1, 0): start in span works in 16 cases; reading in span works in 16 cases
+ Gram (1, 1, 1): start in span works in 16 cases; reading in span works in 16 cases
+
+Start = one of the actors; readings that work (their comparisons with a, b, c):
+ Gram (0, 1, 1), start = actor a: readings [(0, 1, 0), (0, 1, 1), (1, 0, 0), (1, 0, 1)], none a span pattern: True, orbit period 4: True
+ Gram (0, 1, 1), start = actor b: readings [(0, 1, 0), (0, 1, 1), (1, 0, 0), (1, 0, 1)], none a span pattern: True, orbit period 4: True
+ Gram (0, 1, 1), start = actor c: readings [], none a span pattern: True, orbit period 4: True
+ Gram (1, 0, 1), start = actor a: readings [(0, 0, 1), (0, 1, 1), (1, 0, 0), (1, 1, 0)], none a span pattern: True, orbit period 4: True
+ Gram (1, 0, 1), start = actor b: readings [(0, 0, 1), (0, 1, 1), (1, 0, 0), (1, 1, 0)], none a span pattern: True, orbit period 4: True
+ Gram (1, 0, 1), start = actor c: readings [(0, 0, 1), (0, 1, 1), (1, 0, 0), (1, 1, 0)], none a span pattern: True, orbit period 4: True
+ Gram (1, 1, 0), start = actor a: readings [], none a span pattern: True, orbit period 4: True
+ Gram (1, 1, 0), start = actor b: readings [(0, 0, 1), (0, 1, 0), (1, 0, 1), (1, 1, 0)], none a span pattern: True, orbit period 4: True
+ Gram (1, 1, 0), start = actor c: readings [(0, 0, 1), (0, 1, 0), (1, 0, 1), (1, 1, 0)], none a span pattern: True, orbit period 4: True
+ Gram (1, 1, 1), start = actor a: readings [(0, 0, 1), (0, 1, 0), (1, 0, 0), (1, 1, 1)], none a span pattern: True, orbit period 4: True
+ Gram (1, 1, 1), start = actor b: readings [], none a span pattern: True, orbit period 4: True
+ Gram (1, 1, 1), start = actor c: readings [(0, 0, 1), (0, 1, 0), (1, 0, 0), (1, 1, 1)], none a span pattern: True, orbit period 4: True
+
+Does a working reading rule out every linear dependence among the actors?
+ Gram (0, 1, 1): 32 working data; dependences consistent with some of them: none
+ Gram (1, 0, 1): 32 working data; dependences consistent with some of them: none
+ Gram (1, 1, 0): 32 working data; dependences consistent with some of them: none
+ Gram (1, 1, 1): 32 working data; dependences consistent with some of them: none
+ every working reading rules out every dependence: True

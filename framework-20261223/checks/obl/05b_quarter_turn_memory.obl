@@ -1,0 +1,9 @@
+# Positions of the recurring word 0011: current bit s, previous bit p, next bit n.
+model Phase {
+  case [t0, t1, t2, t3]
+}
+read s = [0, 0, 1, 1]
+read p = [1, 0, 0, 1]
+read n = [0, 1, 1, 0]
+refute covers(s, n)
+prove covers([p, s], n)

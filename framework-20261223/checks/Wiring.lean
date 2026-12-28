@@ -1,0 +1,46 @@
+/-! Own replay of gamma-necessity-01a2913b §§1–3 from the raw tables, both wirings. -/
+def pop (n : Nat) : Nat := (List.range 8).countP fun i => n.testBit i
+structure W where (M L : List Nat)
+def w0 : W := ⟨[76,84,59,181,110,156,147,104], [0,0,35,161,98,128,131,0]⟩
+def w1 : W := ⟨[206,213,35,161,98,156,147,107], [76,84,0,0,0,28,16,104]⟩
+namespace W
+def legal (w : W) (s i : Nat) : Bool := s.testBit i && pop (s &&& w.L[i]!) == 1
+def nxt (w : W) (s i : Nat) : Nat := s ^^^ w.M[i]!
+def viable (w : W) : List Nat := (List.range 100).foldl (fun live _ =>
+  live.filter fun s => (List.range 8).any fun i => w.legal s i && live.contains (w.nxt s i)) (List.range 256)
+def succ (w : W) (V : List Nat) (s i : Nat) : Option Nat :=
+  if w.legal s i && V.contains (w.nxt s i) then some (w.nxt s i) else none
+def K (w : W) : List (Nat × Nat) :=
+  let V := w.viable
+  let K0 := V.flatMap fun x => V.map fun y => (x, y)
+  (List.range 8).foldl (fun K _ => K0.filter fun (x, y) => (List.range 8).any fun i =>
+    match w.succ V x i, w.succ V y i with
+    | some a, some b => K.contains (a, b) | _, _ => false) K0
+def classes (w : W) : List (List Nat) :=
+  let V := w.viable; let K := w.K
+  (V.map fun x => V.filter fun y => K.contains (x, y)).eraseDups
+/-- common sends of a class: letters enabled at every member, landing in one class -/
+def common (w : W) (c : List Nat) : List Nat :=
+  let V := w.viable; let cl := w.classes
+  (List.range 8).filter fun i => c.all (fun x => (w.succ V x i).isSome) &&
+    ((c.filterMap fun x => w.succ V x i).map fun y => cl.findIdx (·.contains y)).eraseDups.length == 1
+def report (w : W) : Nat × Nat × Nat × List Nat × Nat :=
+  let cl := w.classes; let ns := cl.map fun c => (w.common c).length
+  (w.viable.length, cl.length, ns.countP (· == 1), ns.filter (· ≥ 2), ns.foldl (· * ·) 1)
+/-- phase n(s) = |s ∩ Ω| + Σ_{acting i} (3 − d_i) x_i mod 4, where M x = s over GF(2) -/
+def solve (w : W) (s : Nat) : Nat :=
+  ((List.range 256).find? fun x => (List.range 8).foldl (fun acc i => if x.testBit i then acc ^^^ w.M[i]! else acc) 0 == s).getD 999
+def omega (w : W) : Nat := w.L.foldl (· ||| ·) 0
+def phase (w : W) (s : Nat) : Nat :=
+  let x := w.solve s
+  (pop (s &&& w.omega) + (List.range 8).foldl (fun acc i =>
+    if w.L[i]! != 0 && x.testBit i then acc + (3 - pop w.L[i]!) else acc) 0) % 4
+/-- check on every legal send from all 256 preparations (viable or not) -/
+def phaseLaw (w : W) : Nat × Nat :=
+  let es := (List.range 256).flatMap fun s => (List.range 8).filterMap fun i =>
+    if w.legal s i then some (s, w.nxt s i) else none
+  (es.length, es.countP fun (s, t) => w.phase t == (w.phase s + 1) % 4)
+def oddDegrees (w : W) : Bool := w.L.all fun l => l == 0 || pop l % 2 == 1
+end W
+#eval (w0.report, w1.report)
+#eval (w0.oddDegrees, w1.oddDegrees, w0.phaseLaw, w1.phaseLaw)

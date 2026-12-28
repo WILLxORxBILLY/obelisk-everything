@@ -1,0 +1,24 @@
+// The algorithm's fixed point from the witnessed pair: the record (compare with u, compare with v)
+// separates the four profiles of the charge plane (F5).  Before the second reading, v and other(u,v) collide.
+model Charge {
+  port [u,v]
+  compare = [[0,1],[1,0]]
+}
+neither = other(u,u)
+both = other(u,v)
+case X = [neither,u,v,both]
+read r1 = compare(u,X)
+read r2 = compare(v,X)
+read which = [0,1,1,0]
+read which2 = [0,0,1,1]
+read id_a = [0,1,0,1]
+read id_b = [0,0,1,1]
+refute covers(r1,id_a)
+prove covers([r1,r2],id_a)
+prove covers([r1,r2],id_b)
+case pair = [v,both]
+read p1 = compare(u,pair)
+read p2 = compare(v,pair)
+read pwhich = [0,1]
+refute covers(p1,pwhich)
+prove covers([p1,p2],pwhich)

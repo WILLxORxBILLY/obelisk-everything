@@ -1,0 +1,11 @@
+# Brief: check the changes that fold one Drive package into the thread
+
+Agent-written, 2026-12-23. Read `/tmp/claude-0/s/359679107335/scratchpad/bw/dr/DRIVE-WRITE-BRIEF.md` first: it says what the thread is, what a Drive package is, and the rules for the text. Another agent wrote, by that brief, a file of changes for one package: `/tmp/claude-0/s/359679107335/scratchpad/bw/dr/out/<package>.changes.json`. You check that work. You did not write it. Try to refute it.
+
+1. Read the note or notes of the package in full. Read the changes file.
+2. For every change (correction or addition), every digest and every row of the table of programs: print its records with `e_show.py` (the new records of the package are in `/tmp/claude-0/s/359679107335/scratchpad/bw/dr/out/DN-<package>.evidence.jsonl` and in `/tmp/claude-0/s/359679107335/scratchpad/bw/dr/cards/OB-<package>-*.evidence.jsonl`; read those files directly, the index may not have them yet). Open the note at the part that the change rests on. Open the source file (the study report, the `.obl` program, the Lean file) at the line that matters. Ask: does the source say this, in this model, under these conditions, with this status and these numbers? Is a count that the recovery session replayed marked as its replay, and a count that it only reports marked as reported? Is every quote word for word inside the stored quote of an id on the same line?
+3. Check that each old text occurs exactly once in its part file under `/tmp/claude-0/s/359679107335/scratchpad/bw/t/v5/`.
+4. Check the rules of the text: plain English; no sorting by who wrote; no "ladder" or "chain" for the tables of section 1; each result with its model and conditions; nothing that says one row follows from another without a source.
+5. Run nothing from the collection or from the archives. Your own scripts go under `/tmp/claude-0/s/359679107335/scratchpad/bw/scripts/` and run with `python3 -I`.
+
+For each fault return the index of the change (its place in the list, from 0), the kind of entry (`replacement`, `digest` or `row`), and either a corrected new text in full or the verdict `drop` with the reason. When you are not sure, report a fault. Write your report to `/tmp/claude-0/s/359679107335/scratchpad/bw/dr/out/<package>.verify.md` (at most 700 words, the worst first), then return the structured result.

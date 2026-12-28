@@ -1,0 +1,110 @@
+# 18. Both free, again and again. Register: F13, F15, F16, F21, F22.
+# a and b meet, both free, and meet again, and again. Each time either can be the one that acts. Nothing picks.
+# How many states must be kept? A state here is: what stands first, and what stands second. There are six.
+model Repeat {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+
+# 1 meeting: 2 histories
+case first1 = [a, turn(b, a)]
+case second1 = [turn(a, b), b]
+read any1 = [1, 1]
+read p1a = compare(a, first1)
+read p1b = compare(b, first1)
+read q1a = compare(a, second1)
+read q1b = compare(b, second1)
+read a_b1 = change(change(other(any1, p1a), p1b), change(q1a, other(any1, q1b)))
+read b_both1 = change(change(p1a, other(any1, p1b)), change(q1a, q1b))
+read both_a1 = change(change(p1a, p1b), change(other(any1, q1a), q1b))
+read a_both1 = change(change(other(any1, p1a), p1b), change(q1a, q1b))
+read both_b1 = change(change(p1a, p1b), change(q1a, other(any1, q1b)))
+read b_a1 = change(change(p1a, other(any1, p1b)), change(other(any1, q1a), q1b))
+# These can be
+refute force(any1, 1, a_both1, 0)
+refute force(any1, 1, both_b1, 0)
+# These can not be
+prove force(any1, 1, a_b1, 0)
+prove force(any1, 1, b_both1, 0)
+prove force(any1, 1, both_a1, 0)
+prove force(any1, 1, b_a1, 0)
+
+# 2 meetings: 4 histories
+case first2 = [a, turn(turn(a, b), a), turn(b, a), turn(b, turn(b, a))]
+case second2 = [turn(a, turn(a, b)), turn(a, b), turn(turn(b, a), b), b]
+read any2 = [1, 1, 1, 1]
+read p2a = compare(a, first2)
+read p2b = compare(b, first2)
+read q2a = compare(a, second2)
+read q2b = compare(b, second2)
+read a_b2 = change(change(other(any2, p2a), p2b), change(q2a, other(any2, q2b)))
+read b_both2 = change(change(p2a, other(any2, p2b)), change(q2a, q2b))
+read both_a2 = change(change(p2a, p2b), change(other(any2, q2a), q2b))
+read a_both2 = change(change(other(any2, p2a), p2b), change(q2a, q2b))
+read both_b2 = change(change(p2a, p2b), change(q2a, other(any2, q2b)))
+read b_a2 = change(change(p2a, other(any2, p2b)), change(other(any2, q2a), q2b))
+# These can be
+refute force(any2, 1, a_b2, 0)
+refute force(any2, 1, b_both2, 0)
+refute force(any2, 1, both_a2, 0)
+# These can not be
+prove force(any2, 1, a_both2, 0)
+prove force(any2, 1, both_b2, 0)
+prove force(any2, 1, b_a2, 0)
+# Different histories end in the same state. Who acted first is gone, and no later question can bring it back
+read who_first = [0, 0, 1, 1]
+prove force(a_b2, 1, who_first, "free")
+refute covers([p2a, p2b, q2a, q2b], who_first)
+
+# 3 meetings: 8 histories
+case first3 = [a, turn(turn(a, turn(a, b)), a), turn(turn(a, b), a), turn(turn(a, b), turn(turn(a, b), a)), turn(b, a), turn(turn(turn(b, a), b), turn(b, a)), turn(b, turn(b, a)), turn(b, turn(b, turn(b, a)))]
+case second3 = [turn(a, turn(a, turn(a, b))), turn(a, turn(a, b)), turn(turn(turn(a, b), a), turn(a, b)), turn(a, b), turn(turn(b, a), turn(turn(b, a), b)), turn(turn(b, a), b), turn(turn(b, turn(b, a)), b), b]
+read any3 = [1, 1, 1, 1, 1, 1, 1, 1]
+read p3a = compare(a, first3)
+read p3b = compare(b, first3)
+read q3a = compare(a, second3)
+read q3b = compare(b, second3)
+read a_b3 = change(change(other(any3, p3a), p3b), change(q3a, other(any3, q3b)))
+read b_both3 = change(change(p3a, other(any3, p3b)), change(q3a, q3b))
+read both_a3 = change(change(p3a, p3b), change(other(any3, q3a), q3b))
+read a_both3 = change(change(other(any3, p3a), p3b), change(q3a, q3b))
+read both_b3 = change(change(p3a, p3b), change(q3a, other(any3, q3b)))
+read b_a3 = change(change(p3a, other(any3, p3b)), change(other(any3, q3a), q3b))
+# These can be
+refute force(any3, 1, a_both3, 0)
+refute force(any3, 1, both_b3, 0)
+refute force(any3, 1, b_a3, 0)
+# These can not be
+prove force(any3, 1, a_b3, 0)
+prove force(any3, 1, b_both3, 0)
+prove force(any3, 1, both_a3, 0)
+
+# 4 meetings: 16 histories
+case first4 = [a, turn(turn(a, turn(a, turn(a, b))), a), turn(turn(a, turn(a, b)), a), turn(turn(a, turn(a, b)), turn(turn(a, turn(a, b)), a)), turn(turn(a, b), a), turn(turn(turn(turn(a, b), a), turn(a, b)), turn(turn(a, b), a)), turn(turn(a, b), turn(turn(a, b), a)), turn(turn(a, b), turn(turn(a, b), turn(turn(a, b), a))), turn(b, a), turn(turn(turn(b, a), turn(turn(b, a), b)), turn(b, a)), turn(turn(turn(b, a), b), turn(b, a)), turn(turn(turn(b, a), b), turn(turn(turn(b, a), b), turn(b, a))), turn(b, turn(b, a)), turn(turn(turn(b, turn(b, a)), b), turn(b, turn(b, a))), turn(b, turn(b, turn(b, a))), turn(b, turn(b, turn(b, turn(b, a))))]
+case second4 = [turn(a, turn(a, turn(a, turn(a, b)))), turn(a, turn(a, turn(a, b))), turn(turn(turn(a, turn(a, b)), a), turn(a, turn(a, b))), turn(a, turn(a, b)), turn(turn(turn(a, b), a), turn(turn(turn(a, b), a), turn(a, b))), turn(turn(turn(a, b), a), turn(a, b)), turn(turn(turn(a, b), turn(turn(a, b), a)), turn(a, b)), turn(a, b), turn(turn(b, a), turn(turn(b, a), turn(turn(b, a), b))), turn(turn(b, a), turn(turn(b, a), b)), turn(turn(turn(turn(b, a), b), turn(b, a)), turn(turn(b, a), b)), turn(turn(b, a), b), turn(turn(b, turn(b, a)), turn(turn(b, turn(b, a)), b)), turn(turn(b, turn(b, a)), b), turn(turn(b, turn(b, turn(b, a))), b), b]
+read any4 = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read p4a = compare(a, first4)
+read p4b = compare(b, first4)
+read q4a = compare(a, second4)
+read q4b = compare(b, second4)
+read a_b4 = change(change(other(any4, p4a), p4b), change(q4a, other(any4, q4b)))
+read b_both4 = change(change(p4a, other(any4, p4b)), change(q4a, q4b))
+read both_a4 = change(change(p4a, p4b), change(other(any4, q4a), q4b))
+read a_both4 = change(change(other(any4, p4a), p4b), change(q4a, q4b))
+read both_b4 = change(change(p4a, p4b), change(q4a, other(any4, q4b)))
+read b_a4 = change(change(p4a, other(any4, p4b)), change(other(any4, q4a), q4b))
+# These can be
+refute force(any4, 1, a_b4, 0)
+refute force(any4, 1, b_both4, 0)
+refute force(any4, 1, both_a4, 0)
+# These can not be
+prove force(any4, 1, a_both4, 0)
+prove force(any4, 1, both_b4, 0)
+prove force(any4, 1, b_a4, 0)
+
+# From two meetings on, three states can be, and it stays three: these three, then the other three.
+# The only thing a state says about the past is if the number of meetings was odd
+case first23 = [a, turn(turn(a, b), a), turn(b, a), turn(b, turn(b, a)), a, turn(turn(a, turn(a, b)), a), turn(turn(a, b), a), turn(turn(a, b), turn(turn(a, b), a)), turn(b, a), turn(turn(turn(b, a), b), turn(b, a)), turn(b, turn(b, a)), turn(b, turn(b, turn(b, a)))]
+case second23 = [turn(a, turn(a, b)), turn(a, b), turn(turn(b, a), b), b, turn(a, turn(a, turn(a, b))), turn(a, turn(a, b)), turn(turn(turn(a, b), a), turn(a, b)), turn(a, b), turn(turn(b, a), turn(turn(b, a), b)), turn(turn(b, a), b), turn(turn(b, turn(b, a)), b), b]
+read was_odd = [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+prove covers([compare(a, first23), compare(b, first23), compare(a, second23), compare(b, second23)], was_odd)

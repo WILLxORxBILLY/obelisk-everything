@@ -1,0 +1,17 @@
+full family, rank 2 (3 meanings): ratio 1.0000, 2^(1-k) = 1.0000 ok
+full family, rank 4 (15 meanings): ratio 0.5000, 2^(1-k) = 0.5000 ok
+full family, rank 6 (63 meanings): ratio 0.2500, 2^(1-k) = 0.2500 ok
+full family, rank 8 (255 meanings): ratio 0.1250, 2^(1-k) = 0.1250 ok
+edges on 5 marks (10 meanings): ratio 0.6667, max(d-4,2)/(d-2) = 0.6667 ok
+edges on 6 marks (15 meanings): ratio 0.5000, max(d-4,2)/(d-2) = 0.5000 ok
+edges on 7 marks (21 meanings): ratio 0.6000, max(d-4,2)/(d-2) = 0.6000 ok
+edges on 8 marks (28 meanings): ratio 0.6667, max(d-4,2)/(d-2) = 0.6667 ok
+edges on 9 marks (36 meanings): ratio 0.7143, max(d-4,2)/(d-2) = 0.7143 ok
+edges on 10 marks (45 meanings): ratio 0.7500, max(d-4,2)/(d-2) = 0.7500 ok
+quadratic set, hyperbolic form, rank 4 (6 meanings): m = 1 positive pairs per meaning; eigenvalues [np.float64(-1.0), np.float64(2.0)]; ratio n/a (splits into silent pieces)
+quadratic set, elliptic form, rank 4 (10 meanings): m = 3 positive pairs per meaning; eigenvalues [np.float64(-2.0), np.float64(1.0), np.float64(6.0)]; ratio 0.6667 = 2/(2^(k-1) + 1)
+quadratic set, hyperbolic form, rank 6 (28 meanings): m = 6 positive pairs per meaning; eigenvalues [np.float64(-2.0), np.float64(4.0), np.float64(12.0)]; ratio 0.6667 = 2/(2^(k-1) - 1)
+quadratic set, elliptic form, rank 6 (36 meanings): m = 10 positive pairs per meaning; eigenvalues [np.float64(-4.0), np.float64(2.0), np.float64(20.0)]; ratio 0.4000 = 2/(2^(k-1) + 1)
+quadratic set, hyperbolic form, rank 8 (120 meanings): m = 28 positive pairs per meaning; eigenvalues [np.float64(-4.0), np.float64(8.0), np.float64(56.0)]; ratio 0.2857 = 2/(2^(k-1) - 1)
+quadratic set, elliptic form, rank 8 (136 meanings): m = 36 positive pairs per meaning; eigenvalues [np.float64(-8.0), np.float64(4.0), np.float64(72.0)]; ratio 0.2222 = 2/(2^(k-1) + 1)
+PASS the full-family ratio is 2^(1-k), the edges ratio max(d-4,2)/(d-2), and the quadratic ratio 2/(2^(k-1) +- 1), as the graph spectra give

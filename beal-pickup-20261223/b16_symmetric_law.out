@@ -1,0 +1,6 @@
+(1) 16 symmetric collisions at p = 7: order of D at X = 1: [8] (8 = means 1..7 equal, the 8th differs)
+(2) symmetric pairs: no collision when n*m < 2^p (lengths coprime); finer congruence mod 2^(p+1):
+  p=7: bound n*m < 2^7 gives m <= 18; first lengths left open for symmetric pairs: [26, 27, 32, 33, 34, 39, 40, 41, 45, 46, 47, 48]; open below 160: 94 (general pairs: 116)
+  p=11: bound n*m < 2^11 gives m <= 186; first lengths left open for symmetric pairs: [207, 218, 229, 230, 240, 241, 251, 252, 256, 262, 263, 267]; open below 1000: 463 (general pairs: 641)
+  p=13: bound n*m < 2^13 gives m <= 630; first lengths left open for symmetric pairs: [687, 700, 713, 726, 739, 752, 753, 765, 766, 778, 779, 791]; open below 2000: 589 (general pairs: 1034)
+(3) symmetric pairs with equal means, small boxes: 9 found; nonconstant ones with n*m < 2^(J+1): 0

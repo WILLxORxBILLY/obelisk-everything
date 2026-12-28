@@ -1,0 +1,41 @@
+# 30. How many questions are enough. Register: F15, F16.
+# A holds r and s, and does not say so. Its question is p. The versions of p are p turned by what A holds: 4 of them
+model Versions { case 8 }
+read p = [0, 0, 0, 0, 1, 1, 1, 1]
+read r = [0, 0, 1, 1, 0, 0, 1, 1]
+read s = [0, 1, 0, 1, 0, 1, 0, 1]
+read v1 = p
+read v2 = other(p, r)
+read v3 = other(p, s)
+read v4 = other(other(p, r), s)
+read rs = other(r, s)
+# Whatever one thing B holds: together they have p exactly when it is one of the four
+prove covers([r, s, v1], p)
+prove covers([r, s, v2], p)
+prove covers([r, s, v3], p)
+prove covers([r, s, v4], p)
+refute covers([r, s, r], p)
+refute covers([r, s, s], p)
+refute covers([r, s, rs], p)
+# None of the four can be left out. If B holds one, it says "free" to the other three
+refute covers(v1, v2)
+refute covers(v1, v3)
+refute covers(v1, v4)
+refute covers(v2, v1)
+refute covers(v2, v3)
+refute covers(v2, v4)
+refute covers(v3, v1)
+refute covers(v3, v2)
+refute covers(v3, v4)
+refute covers(v4, v1)
+refute covers(v4, v2)
+refute covers(v4, v3)
+# If A tells r first, B can turn by r itself. Two versions are enough: p, and other(p, s)
+prove covers([r, v1], v1)
+prove covers([r, v2], v1)
+prove covers([r, v3], v3)
+prove covers([r, v4], v3)
+refute covers([r, v1], v3)
+refute covers([r, v3], v1)
+# If A tells r and s, one is enough: p. That is the first four lines again.
+# So each thing that A keeps back doubles the questions it must ask to know that there is nothing more

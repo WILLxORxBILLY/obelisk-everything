@@ -1,0 +1,616 @@
+{
+ "key": "W1-in-short",
+ "section": "## In short",
+ "statements": [
+  {
+   "n": 1,
+   "text": "The Obelisk algorithm is one test, run in a loop.",
+   "verdict": "holds",
+   "why": "The texts that define it call it a test: the glossary entry, the first answer of the Dec 13 session, and the Dec 17 note. CANON.md calls the routine around it a loop, and step 6 of the Dec 18 list says to repeat. Note for the reader: the same name is also used for wider things (the compiled Core program, and research routines in Dec 21 to 22 dossiers). See left_out 1.",
+   "evidence": [
+    {
+     "file": "3-studies/otherness/earlier/Obeliskal-Theory/notes/Glossary.md",
+     "line": 5,
+     "quote": "OBELISK ALGORITHM - The verifier used here tests whether a requested answer is constant on each class of cases with the same available record.",
+     "date": "2026-12-12 (date as given by the write-up)"
+    },
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js",
+     "line": "22.1.146",
+     "quote": "The algorithm itself is remarkably compact. Given a set of possibilities, an observable record and a desired answer, it determines whether the record contains enough information to recover that answer.",
+     "date": "2026-12-13 14:08:04 UTC, role A (AI final answer)"
+    },
+    {
+     "file": "1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/CANON.md",
+     "line": 15,
+     "quote": "## Assumption stripping and collision loop",
+     "date": "file date not known; it links a ledger named dec17"
+    }
+   ],
+   "better": ""
+  },
+  {
+   "n": 2,
+   "text": "The clearest written version is from Dec 18, 19:23. It says \"The entire algorithm follows.\" and gives six steps (Q35).",
+   "verdict": "reword",
+   "why": "The time and the words are right: 19:23:38 UTC on Dec 18, word for word. Three things need saying. (1) \"Clearest\" is the write-up's own judgement; no source says it. (2) The speaker, as a plain fact, is the AI: role A, the final answer to a user-role request to read the whole session back and synthesize it. (3) It is the last message of that saved session in all three copies I opened (Grand150/src/28, GrandRead/history/28, and the Observatory session file), so no reply to it is saved, and the six-step text appears nowhere else in the collection outside copies of this session (whole-collection search for \"Specify what survives observation\"). In the message, the six steps come right after the recovery theorem, and \"follows\" reads as \"follows from that theorem\". Later texts (Dec 20 to 22) do not repeat, correct or withdraw the six steps. They restate the middle of it (find the pair, then the smallest added distinction), and some dossiers give other step lists under the same name (left_out 1).",
+   "evidence": [
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/28",
+     "line": 10704,
+     "quote": "The entire algorithm follows. 1. Specify what is admissible. 2. Specify what survives observation. 3. Find two possibilities that collide. 4. Determine whether they disagree on something required. 5. Derive the least additional distinction that separates them. 6. Repeat after composition.",
+     "date": "2026-12-18 19:23:38 UTC, message 28.2.815, role A (AI final answer)"
+    },
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/28",
+     "line": 10613,
+     "quote": "READ BACK EVERY SINGLE TURN EVERY WORD OF THIS SESSION AND WEAVE IT ALL TOGETHER CONNECT ALL THE DOTS COMPILE AND COMPOSE AND SYNTHESIZE WITH THE IRREDUCIBLE FOUNDATIONAL OBJECTS AND MODELS AND THEOREMS ETC",
+     "date": "2026-12-18 19:13:11 UTC, message 28.2.562, role U"
+    },
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/28",
+     "line": 10702,
+     "quote": "In Lean, with a decoder defined on attainable readings, this is `Obelisk.recovery_iff_constant_on_fibres`.",
+     "date": "2026-12-18 19:23:38 UTC, same message"
+    },
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/28",
+     "line": 10713,
+     "quote": "This is the common mathematical thread through the sensor experiments, the swapping constructions, memory, individuality, participation and quadratic classification.",
+     "date": "2026-12-18 19:23:38 UTC, same message"
+    },
+    {
+     "file": "5-conversations/20261222-codex-recovery-additions/new-in-1.69GB-version.zip!12-sprint30h/Beal-native-rate-fill-ins.md",
+     "line": 7,
+     "quote": "We seek two admissible realizations with the same retained record and different answers to that question. If we find them, the claimed implication fails. We then investigate the smallest additional distinction that would force the answer.",
+     "date": "2026-12-21 (a transcription from a screen recording, as the file itself says)"
+    }
+   ],
+   "better": "A compact written version is in the AI's closing answer of one session, Dec 18, 19:23 UTC. It is that session's last saved message, and the list is not repeated anywhere else in the collection. Right after stating the recovery theorem it says \"The entire algorithm follows.\" and gives six steps (Q35)."
+  },
+  {
+   "n": 3,
+   "text": "Row 1: \"Specify what is admissible.\" In plain words: say which cases are possible.",
+   "verdict": "holds",
+   "why": "The step is word for word. The same message glosses admissibility as which alternatives can exist together.",
+   "evidence": [
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/28",
+     "line": 10704,
+     "quote": "The entire algorithm follows. 1. Specify what is admissible. 2. Specify what survives observation. 3. Find two possibilities that collide. 4. Determine whether they disagree on something required. 5. Derive the least additional distinction that separates them. 6. Repeat after composition.",
+     "date": "2026-12-18 19:23:38 UTC, message 28.2.815, role A (AI final answer)"
+    },
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/28",
+     "line": 10665,
+     "quote": "It does require admissible alternatives and a specification of what can distinguish them.",
+     "date": "2026-12-18 19:23:38 UTC, same message"
+    }
+   ],
+   "better": ""
+  },
+  {
+   "n": 4,
+   "text": "Row 2: \"Specify what survives observation.\" In plain words: say what you keep of each case. That is the record.",
+   "verdict": "holds",
+   "why": "Word for word. The same message names the record as the thing that says which distinctions survive observation (its table of five roles, a few lines above the list).",
+   "evidence": [
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/28",
+     "line": 10704,
+     "quote": "The entire algorithm follows. 1. Specify what is admissible. 2. Specify what survives observation. 3. Find two possibilities that collide. 4. Determine whether they disagree on something required. 5. Derive the least additional distinction that separates them. 6. Repeat after composition.",
+     "date": "2026-12-18 19:23:38 UTC, message 28.2.815, role A (AI final answer)"
+    }
+   ],
+   "better": ""
+  },
+  {
+   "n": 5,
+   "text": "Row 3: \"Find two possibilities that collide.\" In plain words: find two cases that look the same in the record.",
+   "verdict": "holds",
+   "why": "Word for word. \"Collide\" means same record: the Dec 17 note and the glossary say so.",
+   "evidence": [
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/28",
+     "line": 10704,
+     "quote": "The entire algorithm follows. 1. Specify what is admissible. 2. Specify what survives observation. 3. Find two possibilities that collide. 4. Determine whether they disagree on something required. 5. Derive the least additional distinction that separates them. 6. Repeat after composition.",
+     "date": "2026-12-18 19:23:38 UTC, message 28.2.815, role A (AI final answer)"
+    },
+    {
+     "file": "2-core-and-proofs/20261222-repo-obelisk-v7-ship/verification/dec17-0053-all-sessions.md",
+     "line": 110,
+     "quote": "One pair with the same record and different answers (a collision) refutes a proposed decoder.",
+     "date": "correction dated in the file \"03:45, Dec 17\""
+    }
+   ],
+   "better": ""
+  },
+  {
+   "n": 6,
+   "text": "Row 4: \"Determine whether they disagree on something required.\" In plain words: see if they need different answers.",
+   "verdict": "holds",
+   "why": "Word for word, and the plain gloss matches the Dec 13 statement of the test.",
+   "evidence": [
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/28",
+     "line": 10704,
+     "quote": "The entire algorithm follows. 1. Specify what is admissible. 2. Specify what survives observation. 3. Find two possibilities that collide. 4. Determine whether they disagree on something required. 5. Derive the least additional distinction that separates them. 6. Repeat after composition.",
+     "date": "2026-12-18 19:23:38 UTC, message 28.2.815, role A (AI final answer)"
+    },
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/45",
+     "line": 4185,
+     "quote": "If two cases share a record and require different answers, that record is insufficient.",
+     "date": "2026-12-13 12:31:05 UTC, message 45.2.3059, role A"
+    }
+   ],
+   "better": ""
+  },
+  {
+   "n": 7,
+   "text": "Row 5: \"Derive the least additional distinction that separates them.\" In plain words: if they do, add the smallest thing that tells them apart.",
+   "verdict": "holds",
+   "why": "Word for word. The source verb is \"derive\"; the Dec 17 note says the session \"finds the smallest added distinction\". The same note adds a limit that the section leaves out: the result says which distinction must be supplied, and does not show that it is forced (left_out 6).",
+   "evidence": [
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/28",
+     "line": 10704,
+     "quote": "The entire algorithm follows. 1. Specify what is admissible. 2. Specify what survives observation. 3. Find two possibilities that collide. 4. Determine whether they disagree on something required. 5. Derive the least additional distinction that separates them. 6. Repeat after composition.",
+     "date": "2026-12-18 19:23:38 UTC, message 28.2.815, role A (AI final answer)"
+    },
+    {
+     "file": "2-core-and-proofs/20261222-repo-obelisk-v7-ship/verification/dec17-0053-all-sessions.md",
+     "line": 112,
+     "quote": "searches for a collision, reports \"no\" with the explicit pair if one exists, and then finds the smallest added distinction that removes the collision.",
+     "date": "correction dated in the file \"03:45, Dec 17\""
+    }
+   ],
+   "better": ""
+  },
+  {
+   "n": 8,
+   "text": "Row 6: \"Repeat after composition.\" In plain words: put things together, and run it again.",
+   "verdict": "holds",
+   "why": "Word for word. In the same message, composition is what can bring out a difference that the record hid, which is why the test is run again.",
+   "evidence": [
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/28",
+     "line": 10704,
+     "quote": "The entire algorithm follows. 1. Specify what is admissible. 2. Specify what survives observation. 3. Find two possibilities that collide. 4. Determine whether they disagree on something required. 5. Derive the least additional distinction that separates them. 6. Repeat after composition.",
+     "date": "2026-12-18 19:23:38 UTC, message 28.2.815, role A (AI final answer)"
+    },
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/28",
+     "line": 11388,
+     "quote": "- Composition exposes hidden distinctions.",
+     "date": "2026-12-18 19:23:38 UTC, same message"
+    },
+    {
+     "file": "1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/CANON.md",
+     "line": 34,
+     "quote": "If future operations are allowed, the target includes their whole response profile.",
+     "date": "file date not known"
+    }
+   ],
+   "better": ""
+  },
+  {
+   "n": 9,
+   "text": "If there is no such pair, the record forces the answer.",
+   "verdict": "holds",
+   "why": "This is the other half of the recovery theorem that the six steps rest on. The write-up cites no quote for it, but CANON.md and the Dec 13 answer say it.",
+   "evidence": [
+    {
+     "file": "1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/CANON.md",
+     "line": 34,
+     "quote": "gives a decoder on attained records exactly when equal reads force equal targets.",
+     "date": "file date not known"
+    },
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/45",
+     "line": 4185,
+     "quote": "The algorithm tests whether a requested answer is constant across all cases that have the same available record.",
+     "date": "2026-12-13 12:31:05 UTC, role A"
+    }
+   ],
+   "better": ""
+  },
+  {
+   "n": 10,
+   "text": "Every run ends with four answers (Q4 to Q7, Q32): what is forced, what you supplied yourself, the smallest repair, and the next thing that cannot be reduced.",
+   "verdict": "reword",
+   "why": "CANON.md does not say this. It says \"Every result must answer four questions in order.\" That is a rule for a result that a session hands in, not a description of what a run gives back, and it says \"in order\", not \"ends with\". \"Ends with\" comes from Q32, which is one task prompt (role U) put into session 29 on Dec 17 at 17:10 UTC; this session's own step-list note shows the same prompt in about ten sessions at 17:09 to 17:10. In that prompt the second section is \"What it did NOT force (exact collision witnesses + supplied choices)\", which is wider than \"what you supplied yourself\". The fourth item is a \"reduction\": the implication that remains and the obstruction that survives the repair. \"The next thing that cannot be reduced\" turns that around. A Dec 21 dossier gives a changed four (\"What collides?\" as number 2, and \"complete index\" and \"Inhabitance\" added), see left_out 4.",
+   "evidence": [
+    {
+     "file": "1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/CANON.md",
+     "line": 17,
+     "quote": "Every result must answer four questions in order.",
+     "date": "file date not known; it links a ledger named dec17"
+    },
+    {
+     "file": "1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/CANON.md",
+     "line": 22,
+     "quote": "What is the next irreducible reduction? State the remaining implication with its quantifiers and the obstruction that survives the repair.",
+     "date": "file date not known"
+    },
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/29",
+     "line": 5716,
+     "quote": "End your report with the four mandatory Obelisk sections: (1) What the record forced, (2) What it did NOT force (exact collision witnesses + supplied choices), (3) Exact minimum repair, (4) Next foundational reduction.",
+     "date": "2026-12-17 17:10:14 UTC, message 29.1.13198, role U (a long task prompt)"
+    },
+    {
+     "file": "4-outside-problems/obelisk_cone3d_2adic_session_dossier.zip!obelisk_cone3d_2adic_session_dossier/docs/01_SESSION_CHRONICLE_AND_REASONING_ARC.md",
+     "line": 3,
+     "quote": "under the **4-Step Obelisk Algorithm** (`1. What is forced?` → `2. What collides?` → `3. Minimum repair & complete index` → `4. Inhabitance & next irreducible reduction`).",
+     "date": "2026-12-21"
+    }
+   ],
+   "better": "CANON.md says every result must answer four questions in order: what is forced, what is supplied, what is the minimum repair, and what is the next irreducible reduction (the implication that remains, and the obstruction that survives the repair) (Q4 to Q7). A task prompt put into several sessions on Dec 17 tells them to end the report with four sections of the same kind (Q32)."
+  },
+  {
+   "n": 11,
+   "text": "To find what you supplied, take away each assumption in turn and see if the result survives (Q42).",
+   "verdict": "reword",
+   "why": "The quote is exact, but CANON.md puts it under question 1, \"What is forced?\", and it says each \"disputed\" assumption. Under question 2, \"What is supplied?\", it asks for something else: name each choice, and for each failed implication give two admissible cases with the same record and different targets.",
+   "evidence": [
+    {
+     "file": "1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/CANON.md",
+     "line": 19,
+     "quote": "1. What is forced? Give the theorem and the smallest premises used. Remove each disputed assumption in turn and record whether the conclusion survives.",
+     "date": "file date not known"
+    },
+    {
+     "file": "1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/CANON.md",
+     "line": 20,
+     "quote": "2. What is supplied? Name each choice. For each failed implication give admissible x and y with the same record and different targets.",
+     "date": "file date not known"
+    }
+   ],
+   "better": "To find what is forced, remove each disputed assumption in turn and record whether the conclusion survives (Q42). To show what is supplied, name each choice, and for each failed implication give two admissible cases with the same record and different targets."
+  },
+  {
+   "n": 12,
+   "text": "A \"no\" is a result. When the test fails, it gives the pair that breaks the claim, and then the exact thing that must be added (Q36).",
+   "verdict": "holds",
+   "why": "The Dec 17 correction says this in so many words, and CANON.md and the Dec 21 .obl conversation say the same later. Nothing later that I found drops it.",
+   "evidence": [
+    {
+     "file": "2-core-and-proofs/20261222-repo-obelisk-v7-ship/verification/dec17-0053-all-sessions.md",
+     "line": 112,
+     "quote": "A \"no\" with a witness, followed by an exact statement of what must be added, is the designed output of the method. It is a result, and the tables in this file should be read that way.",
+     "date": "correction dated in the file \"03:45, Dec 17\""
+    },
+    {
+     "file": "1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/CANON.md",
+     "line": 34,
+     "quote": "The collision and exact minimum repair together are a positive result.",
+     "date": "file date not known"
+    },
+    {
+     "file": "1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md",
+     "line": 3086,
+     "quote": "The Obelisk algorithm is supposed to do more than exhibit a collision. It should determine exactly what must survive to resolve it.",
+     "date": "2026-12-21 00:11 UTC (time as given by the write-up)"
+    }
+   ],
+   "better": ""
+  },
+  {
+   "n": 13,
+   "text": "Where it starts. One axiom: \"The singular axiom from which it has all propagated.\" (Q53).",
+   "verdict": "reword",
+   "why": "The words, the time (2026-12-13 17:25:45 UTC) and the speaker (role U) are right. Two problems. (1) The file the write-up cites for Q53 does not hold the words in this copy of the collection: the Pass62 copy of that session holds \"[metadata only]\" for every message, and the checker reports Q53 (and Q47 to Q50, Q52) as missing. The text is in the Observatory-01a289a3 copy of the same session, cited here. (2) The message does not say what the axiom is. The AI's next message, under a minute later, asks which of three statements is meant, and says it will keep them apart. The section then lists all three side by side without saying so. In that session it was then taken to be \"the axiom is the algebra. y = binary x sign\", and the user-role request about 40 minutes later says \"from binary × sign\".",
+   "evidence": [
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js",
+     "line": "22.1.5189",
+     "quote": "You must compile compact compose everything so that the algorithm isn’t messed up. And by that I mean the core logic. The singular axiom from which it has all propagated.",
+     "date": "2026-12-13 17:25:45 UTC, role U"
+    },
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js",
+     "line": "22.1.5254",
+     "quote": "Which statement do you mean by the singular axiom? I found your wording and a separate formal exchange law. I’ll keep them distinct unless you identify one as the root.",
+     "date": "2026-12-13 17:26:39 UTC, role A"
+    },
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js",
+     "line": "22.1.6373",
+     "quote": "Then stop counting scripts and compile the actual Obelisk algorithm from binary × sign in its entirety.",
+     "date": "2026-12-13 18:07:23 UTC, role U"
+    }
+   ],
+   "better": "A Dec 13 message speaks of \"the singular axiom from which it has all propagated\" (Q53) and does not say which one. The AI asked which of three statements was meant: \"the axiom is the algebra. y = binary x sign\", an exchange law in a Lean file, or \"it is just charge and otherness\". The session then worked from binary × sign."
+  },
+  {
+   "n": 14,
+   "text": "Charge and otherness: one thing is other than another (Q10).",
+   "verdict": "reword",
+   "why": "The quote is exact (2026-12-12 02:12:19 UTC, role U). But 18 seconds later the same role asks \"or does positivity imply that?\", so the line is not a settled starting point even in its own place. A Dec 20 AI answer says so directly, and a Dec 16 review says that calling otherness \"the original axiom\" was withdrawn by the session that did it. \"One thing is other than another\" is the write-up's own gloss, not in the source.",
+   "evidence": [
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/45",
+     "line": 1118,
+     "quote": "it is just charge and otherness",
+     "date": "2026-12-12 02:12:19 UTC, message 45.2.305, role U"
+    },
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/45",
+     "line": 1120,
+     "quote": "or does positivity imply that?",
+     "date": "2026-12-12 02:12:37 UTC, message 45.2.312, role U"
+    },
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/12",
+     "line": 14893,
+     "quote": "That last question matters enormously. Charge and otherness were themselves under investigation. I cannot silently promote them into additional original axioms.",
+     "date": "2026-12-20 10:17:32 UTC, message 12.1.6045, role A"
+    },
+    {
+     "file": "4-outside-problems/20261222-repo-obelisk-research-20261220/sources/local/Downloads/Obelisk-week-of-2026-12-09-to-16.pdf",
+     "line": "p.12",
+     "quote": "polarity and then otherness as \"the original axiom\", and the claim that the packaged software was the algorithm \"in its entirety\": each withdrawn by the session that made it, most after you objected.",
+     "date": "2026-12-16 (date as given by the reader's claim J-extra-060-007)"
+    }
+   ],
+   "better": "A Dec 12 message says \"it is just charge and otherness\" (Q10), and the next message asks \"or does positivity imply that?\". A Dec 20 answer says charge and otherness \"were themselves under investigation\" and are not to be added as axioms."
+  },
+  {
+   "n": 15,
+   "text": "The algebra is \"binary x sign\" (Q51).",
+   "verdict": "holds",
+   "why": "Exact: 2026-12-12 07:55:42 UTC, role U, \"the axiom is the algebra. y = binary x sign\". The source says more than the write-up keeps: that the axiom IS the algebra. One caution from the next day, in the session that built Core: the AI reported a gap in deriving the whole system from binary x sign (left_out 7).",
+   "evidence": [
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/40",
+     "line": 742,
+     "quote": "the axiom is the algebra. y = binary x sign",
+     "date": "2026-12-12 07:55:42 UTC, message 40.2.1317, role U"
+    }
+   ],
+   "better": ""
+  },
+  {
+   "n": 16,
+   "text": "There is no clock, no distance and no number at the start (Q11).",
+   "verdict": "reword",
+   "why": "\"No number\" is not in Q11 and I found no source for it. I searched the readers' claims and the user-role lines of the 150 saved sessions; the nearest is a Dec 12 line that says \"non-ratio\". Q11 says \"NO GLOBAL CLOCK\" (a global one, not any clock) and \"NON EUCLIDIAN METRICLESS PRIMITIVES\". The write-up also drops \"PURE MARKOVIAN\" from the same sentence. The time is right: 2026-12-20 01:07:31 UTC, role U (the same message sits at line 765 of session files 10, 15 and 16).",
+   "evidence": [
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/15",
+     "line": 765,
+     "quote": "AND REMEMBER OBELISK IS PURE MARKOVIAN NO GLOBAL CLOCK NON EUCLIDIAN METRICLESS PRIMITIVES THE GEOMETRY EMERGES AS WITH DYNAMICS, WHICH EMERGE FROM STRUCTURE AND A DISCRETE SET OF FUNCTORIAL LOGICS.",
+     "date": "2026-12-20 01:07:31 UTC, message 15.1.979, role U"
+    },
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/33",
+     "line": 209,
+     "quote": "until you find the noneuclidian metricless non-ratio primitive structure",
+     "date": "2026-12-12 01:37:56 UTC, message 33.1.999, role U"
+    }
+   ],
+   "better": "A Dec 20 message says Obelisk is \"pure Markovian\", with \"no global clock\" and \"non Euclidian metricless primitives\" (Q11). (\"No number\" should go: no source says it. A Dec 12 message says \"non-ratio\".)"
+  },
+  {
+   "n": 17,
+   "text": "Shape and motion must come out of it.",
+   "verdict": "reword",
+   "why": "Close, but it says less than the source and changes what they come out of. Q11 says the geometry emerges, as do the dynamics, and that the dynamics emerge \"from structure and a discrete set of functorial logics\". The write-up's \"it\" points back at the axiom, charge and otherness, and the algebra.",
+   "evidence": [
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/15",
+     "line": 765,
+     "quote": "THE GEOMETRY EMERGES AS WITH DYNAMICS, WHICH EMERGE FROM STRUCTURE AND A DISCRETE SET OF FUNCTORIAL LOGICS.",
+     "date": "2026-12-20 01:07:31 UTC, message 15.1.979, role U"
+    }
+   ],
+   "better": "Geometry emerges, and so do dynamics, \"which emerge from structure and a discrete set of functorial logics\" (Q11)."
+  },
+  {
+   "n": 18,
+   "text": "What it cannot do. It cannot choose the question (Q12, Q13).",
+   "verdict": "holds",
+   "why": "Both quotes are exact, from one AI answer (2026-12-13 12:31:05 UTC, role A) to \"Use the obelisk algorithm only to prove it\". The Dec 18 six-step message keeps the point: the required answer is one of five roles that cannot be dropped, though it adds that the system's own relationships can provide the targets, and it ends on the question of how the first question gets asked at all.",
+   "evidence": [
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/45",
+     "line": 4218,
+     "quote": "The requested answer is an input to the verifier.",
+     "date": "2026-12-13 12:31:05 UTC, message 45.2.3059, role A"
+    },
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/45",
+     "line": 4220,
+     "quote": "The algorithm exposes that requirement and its exact memory cost. It cannot select the requirement by itself.",
+     "date": "2026-12-13 12:31:05 UTC, same message"
+    },
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/28",
+     "line": 10685,
+     "quote": "A comparison table can supply alternatives, questions and records simultaneously. Composition can generate new contexts.",
+     "date": "2026-12-18 19:23:38 UTC, message 28.2.815, role A"
+    },
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/28",
+     "line": 11394,
+     "quote": "- Internal selection determines whether the first informative question can be posed at all.",
+     "date": "2026-12-18 19:23:38 UTC, same message"
+    }
+   ],
+   "better": ""
+  },
+  {
+   "n": 19,
+   "text": "It cannot say whether nature supplies the missing thing (Q37).",
+   "verdict": "holds",
+   "why": "The quote is exact, and the source says \"a proposed operation\" where the write-up says \"the missing thing\". A plain fact about the source: the sentence is the \"Claim\" cell of a study's table of turns, for a turn that ended 2026-12-17 03:21:14 UTC. It is that study's summary. The AI answer of that turn in the session itself (45.2.3154) does not have these words. The glossary and the Dec 17 correction make the same limit in their own words.",
+   "evidence": [
+    {
+     "file": "3-studies/whole-picture-and-reviews/grand-synthesis-1218-d/Turns.tsv",
+     "line": 65,
+     "quote": "The algorithm tests determinacy relative to supplied records and answers, not whether nature supplies a proposed operation.",
+     "date": "row T032, EndUTC 2026-12-17T03:21:14.544Z; the study folder is named grand-synthesis-1218-d"
+    },
+    {
+     "file": "3-studies/otherness/earlier/Obeliskal-Theory/notes/Glossary.md",
+     "line": 7,
+     "quote": "Physical constraints on which decoders are implementable require additional hypotheses.",
+     "date": "2026-12-12 (date as given by the write-up)"
+    },
+    {
+     "file": "2-core-and-proofs/20261222-repo-obelisk-v7-ship/verification/dec17-0053-all-sessions.md",
+     "line": 114,
+     "quote": "They state exactly which distinction must be supplied and do not show that it is forced.",
+     "date": "correction dated in the file \"03:45, Dec 17\""
+    }
+   ],
+   "better": ""
+  }
+ ],
+ "left_out": [
+  {
+   "what": "The name \"Obelisk Algorithm\" is used later for other step lists. Four AI-written dossiers dated Dec 21 and 22 state it as: a \"Five-Stage Obelisk Algorithm Loop\" (symmetry reduction, falsification, exact certification, Lean, receipts); \"Split -> Map -> Force -> Check -> Repair\"; four steps that begin \"Strip to the invariant core\" and end \"Certify\"; and conjecture, probe, collide, certify. None of them repeats the six steps. They keep the collision and the repair, and add proof-checking and receipts. A reader of \"In short\" would not know the name is used this widely. (The write-up says further down \"No other list of steps found so far disagrees\"; that sentence is outside this section, but these lists bear on it.)",
+   "evidence": [
+    {
+     "file": "4-outside-problems/obelisk_fourth_moment_all_n_session_dossier.zip!obelisk_fourth_moment_all_n_session_dossier/01_ARC_OF_REASONING/01_METHODOLOGY_OBELISK_ALGORITHM.md",
+     "line": 7,
+     "quote": "## 1. The Five-Stage Obelisk Algorithm Loop",
+     "date": "2026-12-21"
+    },
+    {
+     "file": "4-outside-problems/quadratic_ecc_obelisk_master_dossier_phases1_to_13.zip!quadratic_ecc_obelisk_master_dossier_phases1_to_13/00_MASTER_INDEX_AND_DOSSIER/MASTER_DOSSIER.md",
+     "line": 5,
+     "quote": "under the **Obelisk Algorithm** (`Split -> Map -> Force -> Check -> Repair`)",
+     "date": "2026-12-21"
+    },
+    {
+     "file": "4-outside-problems/pauli_quadrics_complete_session_dossier.zip!pauli_quadrics_dossier/01_MASTER_DOSSIER/DOSSIER_MONOLITH.md",
+     "line": 57,
+     "quote": "1. **Strip to the invariant core** (map the discrete problem onto an operator, representation, or fiber map",
+     "date": "2026-12-21"
+    },
+    {
+     "file": "4-outside-problems/24cell_contextuality_dossier_p1_p15/24cell_dossier_sources_lean4_ontology_and_code.zip!24cell_contextuality_dossier_p1_p15/01_MONOLITHIC_HUMAN_AND_AI_DOSSIER.md",
+     "line": 41,
+     "quote": "each driven by the **Obelisk Algorithm**: formulate a sharp structural conjecture, probe it with 100% zero-float exact rational/algebraic arithmetic",
+     "date": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "what": "Where it starts: the section leaves out the words that the collection itself calls the original axiom. CANON.md, under \"Start from the record\", says \"Two fields meet at a boundary. The dualities emerge.\" A Dec 20 answer lists the opening words of the Dec 11 to 12 session in order: \"positivity exists\", \"two alternatives\", \"there exist fields\", \"the dualities emerge\", and only then \"it is just charge and otherness\" with the question after it. An audit note gives the same sentence as the original axiom and says \"charge and otherness\" names the terms of one reduction.",
+   "evidence": [
+    {
+     "file": "1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/CANON.md",
+     "line": 30,
+     "quote": "Two fields meet at a boundary. The dualities emerge. Name the observations, allowed operations, possible inputs and required target.",
+     "date": "file date not known"
+    },
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/45",
+     "line": 34,
+     "quote": "1. positivity exists",
+     "date": "2026-12-12 01:21:04 UTC, message 45.1.429, role U"
+    },
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/45",
+     "line": 867,
+     "quote": "the dualities emerge",
+     "date": "2026-12-12 01:52:33 UTC, message 45.2.261, role U"
+    },
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/12",
+     "line": 4880,
+     "quote": "# I. The original axiom",
+     "date": "2026-12-20 05:24:16 UTC, message 12.1.967, role A"
+    },
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Five-01a289a3/Pass3/audits/J.md",
+     "line": 3,
+     "quote": "J008's “yes, charge and otherness” names the terms of its particular reduction.",
+     "date": "date not known"
+    }
+   ]
+  },
+  {
+   "what": "The six steps need more inputs than steps 1 and 2 name. The same Dec 18 message lists five roles (admissibility, distinction, record, context, requirement) and says they cannot be dropped by giving them one name. \"Context\" (what can be swapped in, so composition can show a hidden difference) and \"requirement\" (the question) are not in the plain-word table.",
+   "evidence": [
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/28",
+     "line": 10683,
+     "quote": "These are roles. They need not be five independently supplied physical entities.",
+     "date": "2026-12-18 19:23:38 UTC, message 28.2.815, role A"
+    }
+   ]
+  },
+  {
+   "what": "CANON.md does not stop at the four questions. Straight after them it adds two more duties: show a concrete Lean example for every abstract structure before a result is registered, and give three definitions with equal values for the complete index. The Dec 21 \"4-Step\" list folds both in.",
+   "evidence": [
+    {
+     "file": "1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/CANON.md",
+     "line": 24,
+     "quote": "Before registration, exhibit a concrete Lean inhabitant of each parametric structure and each certificate premise.",
+     "date": "file date not known"
+    },
+    {
+     "file": "1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/CANON.md",
+     "line": 26,
+     "quote": "Use **three definitions with equal values** for the complete index.",
+     "date": "file date not known"
+    }
+   ]
+  },
+  {
+   "what": "The program gives back a third thing besides the pair and the repair: the smallest state that still keeps every observable difference. \"In short\" names only the pair and the repair. (The write-up has this further down, in its table.)",
+   "evidence": [
+    {
+     "file": "2-core-and-proofs/20261222-repo-obelisk-v7-ship/verification/dec17-0053-all-sessions.md",
+     "line": 110,
+     "quote": "The program in `obelisk-core` returns the collision, the minimum probe that repairs it, and the smallest observation-preserving quotient.",
+     "date": "correction dated in the file \"03:45, Dec 17\""
+    }
+   ]
+  },
+  {
+   "what": "Two limits stated beside the sources the section uses, and not passed on. The repair says what must be supplied; it does not show that it is forced. And a \"yes\" over a finite set of cases needs every case checked.",
+   "evidence": [
+    {
+     "file": "2-core-and-proofs/20261222-repo-obelisk-v7-ship/verification/dec17-0053-all-sessions.md",
+     "line": 114,
+     "quote": "What still holds: these outputs are characterisations. They state exactly which distinction must be supplied and do not show that it is forced.",
+     "date": "correction dated in the file \"03:45, Dec 17\""
+    },
+    {
+     "file": "3-studies/otherness/earlier/Obeliskal-Theory/notes/Glossary.md",
+     "line": 7,
+     "quote": "Certification over a finite domain requires exhaustive coverage, and infinite domains may require a proof by structure.",
+     "date": "2026-12-12 (date as given by the write-up)"
+    }
+   ]
+  },
+  {
+   "what": "On \"binary x sign\" as the start: in the Dec 13 session that built Core, the AI reported a gap in deriving the whole system from it, and took the measurement rule as an added premise.",
+   "evidence": [
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js",
+     "line": "22.1.6350",
+     "quote": "There is also a mathematical gap in deriving the whole system from binary × sign.",
+     "date": "2026-12-13 18:04:42 UTC, role A"
+    }
+   ]
+  },
+  {
+   "what": "The Dec 18 message that gives the six steps also names what it leaves open: how the first question gets chosen from inside. That bears on \"What it cannot do\".",
+   "evidence": [
+    {
+     "file": "7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/28",
+     "line": 11406,
+     "quote": "The existence of two distinguishable possibilities does not tell us how either possibility acquires access to the distinction between them.",
+     "date": "2026-12-18 19:23:38 UTC, message 28.2.815, role A"
+    }
+   ]
+  }
+ ],
+ "notes": "Not checked: (1) I ran no proof and no program, so \"the record forces the answer\" is checked only as what the texts say. (2) The date of CANON.md: the file has no date inside; it links a ledger named dec17, and the same file (same hash) is in the Codex recovery zip. (3) The 03:45 time of the Dec 17 correction is written in the file with no time zone. (4) The Dec 13 glossary date and the Dec 21 00:11 time of the .obl conversation are taken from the write-up, not re-derived. (5) \"Not repeated anywhere else\" rests on a whole-collection text search for one phrase of the six steps, over the repository and the unpacked zips; scanned images and PDFs were not searched. (6) \"No number\": I searched the readers' claims and the user-role lines of the 150 saved sessions, not every file. (7) SIDE_STUDY_PROTOCOL.md, which one Dec 21 dossier names beside CANON.md as the definition of the algorithm, is not in the collection as far as the label index shows, so I could not read it. (8) I did not read the later dossiers in full, only the lines that state their step lists. Also found, outside this section: the write-up's opening line says a script checked every quote word for word; on this copy the checker reports 6 of 53 as missing (Q47 to Q50, Q52, Q53), because the Pass62 copy of that session file holds no message text. The words are all in the Observatory-01a289a3 copy."
+}

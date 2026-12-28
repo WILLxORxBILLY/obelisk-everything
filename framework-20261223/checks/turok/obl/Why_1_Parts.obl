@@ -1,0 +1,21 @@
+# Why stage 1 needs no carry digit.  Agent-written, 2026-12-28.  Eight words only.
+# A case is one part of the count of triples: stage 1 split by the number k of carry roots; stage 2 (one table) split by the kinds of vector.
+# INPUT, from why1.py: tie = the part is the same in both spaces.  three = the triples of this part can see three code words.
+# wordcarry = the part contains a vector that holds a code word and a carry digit (a weight-4 word with one 2).
+model Parts { case [s1_k0, s1_k1, s1_k2, s1_k3, s2_ss_w8, s2_ss_mix, s2_ss_22, s2_sc_22, s2_sc_mix, s2_cs_22, s2_cs_mix] }
+read one = [1,1,1,1,1,1,1,1,1,1,1]
+read s2 = [0,0,0,0,1,1,1,1,1,1,1]
+read three = [1,0,0,0,1,1,0,0,0,0,0]
+read wordcarry = [0,0,0,0,0,1,0,0,1,0,1]
+read tie = [1,1,1,1,0,0,1,1,1,1,1]
+# a part that sees at most two code words ties
+prove force(other(one,three),1,tie,1)
+# at stage 1 the one part that sees three words ties too
+prove force(change(other(one,s2),three),1,tie,1)
+# at stage 2 the parts that see three words differ, with and without a word that holds a carry digit
+prove force(change(s2,three),1,tie,0)
+prove force(change(s2,three),1,wordcarry,"free")
+# a carry vector that holds a code word exists only from stage 2 on
+prove force(wordcarry,1,s2,1)
+refute covers([s2], tie)
+prove covers([s2,three], tie)
