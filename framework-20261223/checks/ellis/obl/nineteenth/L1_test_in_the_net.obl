@@ -1,0 +1,42 @@
+# L1. A piece of the endless net of two dimensions: points pab, a = 0 to 4, b = 0, 1. Neighbours are other. The place is p20.
+model Net {
+  port [p00, p10, p20, p30, p40, p01, p11, p21, p31, p41]
+  compare = [[0, 1, 0, 0, 0, 1, 0, 0, 0, 0], [1, 0, 1, 0, 0, 0, 1, 0, 0, 0], [0, 1, 0, 1, 0, 0, 0, 1, 0, 0], [0, 0, 1, 0, 1, 0, 0, 0, 1, 0], [0, 0, 0, 1, 0, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 0, 1, 0, 0, 0], [0, 1, 0, 0, 0, 1, 0, 1, 0, 0], [0, 0, 1, 0, 0, 0, 1, 0, 1, 0], [0, 0, 0, 1, 0, 0, 0, 1, 0, 1], [0, 0, 0, 0, 1, 0, 0, 0, 1, 0]]
+}
+n0 = other(p20, p20)
+read zero = n0
+# the six: x1 = p00, j1 = p10, d = p20, j2 = p30, x2 = p40, j3 = p21. Firing makes the three edges.
+m1 = produce(p00, p10)
+m2 = produce(m1, p20)
+m3 = produce(m2, p30)
+m4 = produce(m3, p40)
+m5 = produce(p10, p20)
+m6 = produce(m5, p30)
+m7 = produce(m6, p40)
+m8 = produce(m7, p21)
+m9 = produce(m8, p20)
+m10 = produce(m9, p30)
+m11 = produce(p00, p10)
+m12 = produce(m11, p20)
+m13 = produce(m12, p30)
+m14 = produce(m13, p21)
+m15 = produce(m14, p20)
+m16 = produce(m15, p10)
+# the place and its three edges are silent to each other, and the loop of the three is the place
+case four = [p20, m4, m10, m16]
+read w_p20 = compare(p20, four)
+read none_p20 = [0, 0, 0, 0]
+prove force(none_p20, 0, w_p20, 0)
+read w_m4 = compare(m4, four)
+read none_m4 = [0, 0, 0, 0]
+prove force(none_m4, 0, w_m4, 0)
+read w_m10 = compare(m10, four)
+read none_m10 = [0, 0, 0, 0]
+prove force(none_m10, 0, w_m10, 0)
+read w_m16 = compare(m16, four)
+read none_m16 = [0, 0, 0, 0]
+prove force(none_m16, 0, w_m16, 0)
+loop = other(other(m4, m10), m16)
+h = other(loop, p20)
+read rh = h
+prove force(zero, 0, rh, 0)

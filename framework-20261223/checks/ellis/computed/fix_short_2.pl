@@ -1,0 +1,3 @@
+# Turns the second SHORT.md (94d5c395) into the third one: perl -0pi fix_short_2.pl SHORT.md
+s|I expect the answer to be no, as long as nothing in the register is a ruler\.|`TEST.md` takes it up. The answer is yes, against what I expected here: Bell's number, which needs no ruler. With signed words alone it is at most 2, and nature gives more. It says nothing about the universe at large.|;
+s|My first report said that Obelisk names none\. After eighteen runs that is still so: there is no length, no duration and no rate\.|My first report said that Obelisk names none. For the universe at large that is still so: there is no length, no duration and no rate.|;
