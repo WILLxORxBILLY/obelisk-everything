@@ -792,7 +792,7 @@ These are the checks rooted in Obelisk's theory, not only in a study's model.
 
 Billy asked me to follow the math, the logic and the theorems and proofs that came before. Two things were done.
 
-**1. The spine re-proved, independently.** I installed Lean 4.15.0 (core only, no Mathlib) and wrote my own proofs (`checks/lean/Chain.lean`, output `checks/lean/Chain.log`). The file imports nothing from the collection. `Chain.lean` proves 551 theorems: the 239 named in rows 1 to 61 of the table below, and 312 helper lemmas they use. Two more files, `NoIdle.lean` and `Witness.lean`, need Lean 4.36.0 for its ring tactic `grind`, and prove the eight theorems of rows L1 and L2. Every one compiles with no `sorry` and no warning. The logs list the axioms of all 247. They follow the record's chain from the bottom up:
+**1. The spine re-proved, independently.** I installed Lean 4.15.0 (core only, no Mathlib) and wrote my own proofs (`checks/lean/Chain.lean`, output `checks/lean/Chain.log`). The file imports nothing from the collection. `Chain.lean` proves 566 theorems: the 239 named in rows 1 to 61 of the table below, and 327 helper lemmas they use. Two more files, `NoIdle.lean` and `Witness.lean`, need Lean 4.36.0 for its ring tactic `grind`, and prove the eight theorems of rows L1 and L2. Every one compiles with no `sorry` and no warning. The logs list the axioms of all 247. They follow the record's chain from the bottom up:
 
 | # | My theorem | The record's statement it re-proves | Axioms |
 |---|---|---|---|
@@ -890,7 +890,7 @@ These are general theorems, not finite cases:
 - row 18 for every policy, state space and transcript length, and row 28 for every machine;
 - rows 22, 29, 31, 38 and 39 for every graph, list of columns or number of sites.
 
-**How the proofs hang together.** Lean itself computes this from the proof terms (`checks/lean_deps.py`, log `checks/lean/Deps.log`). There are 565 theorems: the 558 of `Chain.lean` and the 7 axioms of the comparison structure, which act as roots. By what each named theorem finally rests on:
+**How the proofs hang together.** Lean itself computes this from the proof terms (`checks/lean_deps.py`, log `checks/lean/Deps.log`). There are 580 theorems: the 573 of `Chain.lean` and the 7 axioms of the comparison structure, which act as roots. By what each named theorem finally rests on:
 - **pure logic, no algebra:** rows 1 to 7, 10, 12, 13, 15 to 21, 23, 24, 34, 40 and 41.
 - **counting with lists** (pigeonhole, sums regrouped by image, numbering by horizon, extending injections): rows 42 and 44. These are the test and everything shaped like it: repair, force, release, conservation, derive, compile.
 - **the comparison-space axioms** (an exponent-two group with an alternating form): rows 8, 9, 11, 14, 27, 32, 33, 35 and 36. These are the turn algebra, the Four-Name, Shared Sign and Transport Dichotomy theorems, and the symplectic basis.
