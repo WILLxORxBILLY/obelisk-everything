@@ -1,0 +1,19 @@
+# Four roots: where does the difference sit?  Agent-written, 2026-12-28.  Eight words only.
+# A case is a part of the count of three or four roots at stage 1, by the number k of carry roots (a carry root is only a place).
+# INPUT, from four.py, why4.py and why1.py: tie = the same in both spaces in every table.  three = the part sees at least three code words.
+model Four { case [three_k0, three_k1, three_k2, three_k3, four_k0, four_k1, four_k2, four_k3, four_k4] }
+read one = [1,1,1,1,1,1,1,1,1]
+read n4 = [0,0,0,0,1,1,1,1,1]
+read place = [0,1,1,1,0,1,1,1,1]
+read three = [1,0,0,0,1,1,0,0,0]
+read tie = [1,1,1,1,0,0,1,1,1]
+# a part that sees at most two code words ties
+prove force(other(one,three),1,tie,1)
+# with four vectors, a part that sees three or four words differs
+prove force(change(n4,three),1,tie,0)
+# with three vectors, three words tie
+prove force(change(other(one,n4),three),1,tie,1)
+# three words and one place already differ
+prove force(change(three,place),1,tie,0)
+prove covers([n4,three], tie)
+refute covers([three], tie)
