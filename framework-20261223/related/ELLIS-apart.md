@@ -1,12 +1,12 @@
 **Saved by the framework session, Dec 28. Notes before reading:**
-- The report matches the sha256 the session gave (`450847c7…`). It was written at Billy's "Force what keeps apart".
+- The report matches the sha256 the session gave (`a1bc0695…`). It was written at Billy's "Force what keeps apart", and corrected the same day after the framework session's attack, by `checks/ellis/computed/fix_apart.pl` (read first; text substitutions only) run here from the first version (`450847c7…`); the result matches.
 - Lean: `checks/EllisApart.lean` (Mathlib v4.15.0, every start) and `checks/EllisPoints.lean` (core, 11 s). Both match the session's sha256 and compile (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/sixteenth/` holds K1 and its generator. `gen.sh` (read before running, text only) rewrites K1 byte for byte. `obelisk-lang run` decides all 9 judgments, and a planted false judgment is rejected (exit 2). It ran on the stand-in core.
-- Limits found by the framework session: the size limit L is a supplied number, so it passes "no unspecified choice" only as an input; P2 excludes it, and more strongly than section 3 says, because size is measured through start items outside both derivations; the row "the actor turns everything" is not a firing law (a turn makes no item); "the cell as the limit" would pick one of the 15 cells each charged item belongs to on three planes, a singling out, and there nothing is far anyway (`Near.nothing_is_far`). Whether any of it enters the chain is Billy's decision.
+- Limits found by the framework session: the size limit L is a supplied number, so it passes "no unspecified choice" only as an input; the corrected report measures size by the number of firings inside the item (`Speed.by_acts`), which reads no third item, so P2's words ("no anchor beyond the pair") do not exclude it; step 51's form (a law reads its pair only by comparing it) does, and which of the two decision 3 means is Billy's; the row "the actor turns everything" is not a firing law (a turn makes no item); "the cell as the limit" would pick one of the 15 cells each charged item belongs to on three planes, a singling out, and there nothing is far anyway (`Near.nothing_is_far`); the corrected report now asks whether a number or a list of cells adds less. Whether any of it enters the chain is Billy's decision.
 
 # What keeps things apart?
 
-Agent-written, Dec 28, 2026. Sixteenth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed.
+Agent-written, Dec 28, 2026. Sixteenth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. **Corrected the same day** after the framework session's review: the table and the place of the limit in section 3, and section 6.
 
 The question left by `ELLIS-speed.md`: space needs places that stay far from each other. Is there anything in the register that keeps two linked things apart for ever?
 
@@ -28,7 +28,7 @@ Two items are **linked** when they are other to each other. Two items are **near
 
 ## 1. Near or never
 
-**Near.** Let a chain lead from u by w and x to v, and let no shorter way exist. Then fire w and x. What comes out is other to u and other to v. So a way of three links becomes a way of two, and every longer way shrinks in the same manner. [Lean, every start: `linked_is_near`; .obl: K1]
+**Near.** Let a chain lead from u by w and x to v, and let no shorter way exist. So u is silent to x, and w is silent to v. Then fire w and x. What comes out is other to u and other to v. So a way of three links becomes a way of two, and every longer way shrinks in the same manner. [Lean, every start: `linked_is_near`; .obl: K1]
 
 **Never.** Let the start be two pieces with no link between them. Then each item that is ever made is made in one of the pieces, and items of different pieces are silent for ever. [Lean, every start: `never`; .obl: K1]
 
@@ -50,16 +50,18 @@ So firing is composition. If A is joined to B, and B to C, then A is joined to C
 |---|---|---|
 | Every pair that is other fires (the bare register) | No | [Lean: `linked_is_near`] |
 | Only start items act | No. It takes longer: one link for each depth | [Lean, every row: `carried_joins_too`; .obl: K1] |
-| The actor turns everything that it is other to | Yes, but no comparison ever changes (F18), so nothing happens that can be read | [Lean: `Step.no_comparison_changes`] |
-| The actor replaces one target at a time | Neither. Links come and go, and the row is shuffled | [Lean, one case: `shuffled`] |
-| **No item above size L acts** | **Yes, at every depth** | [Lean, every start: `limit_keeps_far`; .obl: K1] |
+| **No item above size L acts, with L supplied** | **Yes, at every depth** | [Lean, every start: `limit_keeps_far`; .obl: K1] |
+
+Two more cases are not laws of firing, because they change items and add none (step 83). They need a formulation that replaces. If the actor turns everything that it is other to, far lasts, but no comparison ever changes, so nothing happens that can be read. [Lean: `Step.no_comparison_changes`] If it replaces one target at a time, links come and go, and the row is shuffled. [Lean, one case: `shuffled`]
 
 *Size* is the number of links between the two start items of an item that are farthest apart. With a limit L, two start items d links apart stay at least (d − L)/(L + 1) links apart, for ever.
 
+*How to count it.* The number of links between start items is a fact about the whole start, so a law that reads it looks at items beyond the pair. That is not needed. Count the different firings inside the item. If there are at most L of them, its size is at most L. [Lean, every start: `Speed.by_acts`] That count reads the item itself and nothing else.
+
 **Where does such a limit stand in the chain?**
 
-- It holds back some pairs, in every run alike. Its answer for a pair never changes, so what is made does not depend on the order. That is just the kind of law that step 93 cannot rule out. [Mine]
-- It is not allowed if decision 3 is read as "no anchor beyond the pair" (P2), as the chain records it. Then a law is "never" or "when they are other" (steps 51 and 79). A limit on size reads more than the comparison: it reads what the pair was made from.
+- It holds back some pairs, in every run alike, once L is given. The number L itself is a choice that somebody must supply (D7). Its answer for a pair never changes, so what is made does not depend on the order. That is just the kind of law that step 93 cannot rule out. [Mine]
+- It is not allowed if a law reads its pair only by comparing them. The chain gets this from decision 3, read as "no anchor beyond the pair" (P2): then a law is "never" or "when they are other" (steps 51 and 79). A count of firings is not a comparison, although it looks at no third item.
 - It can be allowed if decision 3 is read as "nobody is singled out". Step 79 leaves this choice open.
 
 **So whether the register can hold a lasting space hangs on how decision 3 is read.** With P2 it cannot, unless a formulation supplies the limit.
@@ -76,9 +78,14 @@ With a limit on size, and a finite number of start items in each stretch, each s
 
 ## 6. What is supplied
 
-For a lasting space: the limit, and its size. The names are mine: near, never, far, size.
+For a lasting space: the limit, and its size L. The names are mine: near, never, far, size.
 
-**The next reduction: is the cell the limit?** A number L would be one more supplied thing. But the earlier runs give a natural one. On three planes a cell is complete: 36 charged items, all near each other, and no room for a fourth plane (`frame_is_the_cell`). If an item may act only inside its own cell, then the limit is not a number but the cell. Then cells would be the small parts of a larger space. The question to force is: can the cell be the limit, and does anything in the register ask for it?
+**Is the cell a free limit?** I hoped so, because on three planes a cell is complete. But the framework session is right that it is not free:
+
+- On three planes everything is near already (`Near.nothing_is_far`), so there is nothing for a limit to do.
+- On more planes, an item lies in many different sets of three planes. "Only inside its own cell" must say which ones count as cells. That is a list, and somebody must supply it. [Mine]
+
+**The next reduction: what is the least that one must supply for a lasting space?** Two candidates are left: one number, L, or a list of cells. The question to force is: which of them adds less, and does either give a space of three dimensions?
 
 ## 7. How it was checked
 
