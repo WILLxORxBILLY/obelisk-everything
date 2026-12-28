@@ -3,16 +3,20 @@
 One, two and three pairs: 3, 15 and 63 meanings but the blank one. The start holds k things of each. A thing is how it was built.
 Laws that name no meaning are drawn at random. A law reads how many things mean u, v and u + v (part A), or these and also how many meanings
 are as common as u (part B, a count that a law on three counts cannot read). Each law is run in random orders.
-Lean says: no such law that acts always stops at the same things. So for each law that stops, two orders must end differently."""
-import random, sys, time
+Lean says: no such law that acts always stops at the same things. So for each law that stops, two orders must end differently.
+Then the law keepTop of the same file is run from uneven starts, where Lean says that it withholds for ever and goes on."""
+import random, sys
+from multiprocessing import Pool
 def B(m, n, p): return sum((m >> 2*i & 1) * (n >> 2*i+1 & 1) + (m >> 2*i+1 & 1) * (n >> 2*i & 1) for i in range(p)) % 2
-def run(kinds, size, k, law, rng, limit):
+def run(kinds, size, start, law, rng, limit, seen=None):
     things = [[] for _ in range(size)]; done = {}; made = set(); n = 0
-    for m in range(1, size): things[m] = [(m, i) for i in range(k)]
+    for m, k in start.items(): things[m] = [(m, i) for i in range(k)]
+    k = max(start.values())
     while n < limit:
         c = [len(t) for t in things]; rank = [0] * (n + k + 2)
         for m in range(1, size): rank[c[m]] += 1
-        o = [(m, x) for m, x in kinds if len(done.get((m, x), ())) < c[m] * c[x] and law(c[m], c[x], c[m ^ x], rank[c[m]])]
+        if seen is not None and not seen(c): return False
+        o = [(m, x) for m, x in kinds if len(done.get((m, x), ())) < c[m] * c[x] and law(c[m], c[x], c[m ^ x], rank[c[m]] if seen is None else c)]
         if not o: return frozenset(made)
         m, x = rng.choice(o); d = done.setdefault((m, x), set())
         while True:
@@ -20,22 +24,54 @@ def run(kinds, size, k, law, rng, limit):
             if (u, v) not in d: break
         d.add((u, v)); made.add((u, v)); things[m ^ x].append((u, v)); n += 1
     return None
+def balanced(job):
+    """random laws from a start with as many of each meaning in `start`: does one stop at one set?"""
+    name, pairs, start, laws, limit, part, seed = job
+    size = 4 ** pairs; kinds = [(m, x) for m in range(1, size) for x in range(1, size) if B(m, x, pairs)]; k = max(start.values())
+    rng = random.Random(seed); on = differ = bad = 0
+    for _ in range(laws):
+        table = {(k, k, k) if part == "A" else (k, k, k, len(start)): True}; p = rng.choice([0.1, 0.2, 0.35])   # the first act is allowed
+        def law(a, b, c, r):
+            key = (a, b, c) if part == "A" else (a, b, c, r)
+            if key not in table: table[key] = rng.random() < p
+            return table[key]
+        first = run(kinds, size, start, law, rng, limit)
+        if first is None: on += 1; continue
+        for _ in range(200):
+            if run(kinds, size, start, law, rng, limit) != first: differ += 1; break
+        else: bad += 1
+    return bad == 0, laws, f"{name}, part {part}, {laws} laws: first run goes past {limit} acts {on}, stop and the order decides {differ}, stop at one set {bad}"
+def uneven(job):
+    """the law keepTop: it reads counts only, goes on, and keeps the top meanings on top, so that it always knows which pairs to refuse"""
+    name, pairs, start, runs, limit = job
+    size = 4 ** pairs; kinds = [(m, x) for m in range(1, size) for x in range(1, size) if B(m, x, pairs)]
+    k = max(start.values()); T = {m for m in start if start[m] == k}; rng = random.Random(3); good = 0; memo = {}
+    def seen(c):
+        line = sorted(c[1:], reverse=True)[len(T) - 1]                       # the |T|-th highest count: "top" means at least that
+        memo["line"] = line; return min(c[t] for t in T) > max(c[m] for m in range(1, size) if m not in T)
+    def keep(a, b, w, c): line = memo["line"]; return (a < line or b >= line) and (w >= line or w + 1 < line)
+    for _ in range(runs): good += run(kinds, size, start, keep, rng, limit, seen) is None
+    return good == runs, 0, f"{name}: {len(T)} top meaning(s), {good} of {runs} runs go on past {limit} acts"
+def closure(P, pairs):
+    P = set(P)
+    while True:
+        Q = P | {u ^ v for u in P for v in P if B(u, v, pairs)}
+        if Q == P: return P
+        P = Q
+def do(job): return balanced(job[1:]) if job[0] == "b" else uneven(job[1:])
 if __name__ == "__main__":
-    ok = True
-    for pairs, k, laws, limit in [(1, 1, 6000, 40), (1, 2, 6000, 40), (1, 3, 3000, 60), (2, 1, 1500, 90), (2, 2, 600, 120), (3, 1, 200, 200)]:
-        size = 4 ** pairs; kinds = [(m, x) for m in range(1, size) for x in range(1, size) if B(m, x, pairs)]
-        for part in "AB":
-            rng = random.Random(100 * pairs + 10 * k + (part == "B")); on = differ = 0
-            for _ in range(laws // 2):
-                table = {(k, k, k) if part == "A" else (k, k, k, size - 1): True}; p = rng.choice([0.1, 0.2, 0.35])   # the first act is allowed
-                def law(a, b, c, r):
-                    key = (a, b, c) if part == "A" else (a, b, c, r)
-                    if key not in table: table[key] = rng.random() < p
-                    return table[key]
-                first = run(kinds, size, k, law, rng, limit)
-                if first is None: on += 1; continue
-                for _ in range(200):
-                    if run(kinds, size, k, law, rng, limit) != first: differ += 1; break
-                else: ok = False; print("  A LAW THAT STOPS AT ONE SET:", pairs, k, part, sorted(first)[:4])
-            print(f"{pairs} pair(s), {k} of each, part {part}, {laws // 2} laws: first run goes past {limit} acts {on}, stop and the order decides {differ}")
-    print("no law stops at one set, as Lean says" if ok else "MISMATCH"); sys.exit(0 if ok else 1)
+    whole = lambda pairs, k: dict.fromkeys(range(1, 4 ** pairs), k); jobs = []
+    for pairs, k, laws, limit in [(1, 1, 3000, 40), (1, 2, 3000, 40), (1, 3, 1500, 60), (2, 1, 750, 90), (2, 2, 300, 120), (3, 1, 100, 200)]:
+        for part in "AB": jobs.append(("b", f"{pairs} pair(s), {k} of each", pairs, whole(pairs, k), laws, limit, part, 100 * pairs + 10 * k + (part == "B")))
+    ten = closure({1, 2, 5, 8}, 2); assert len(ten) == 10
+    jobs.append(("b", "the ten meanings that a path of four makes, 1 of each", 2, dict.fromkeys(ten, 1), 500, 90, "A", 7))
+    for name, pairs, start, runs, limit in [("path of four, one end twice", 2, {1: 2, 2: 1, 5: 1, 8: 1}, 10, 300), ("path of four, two of each", 2, {1: 2, 2: 2, 5: 2, 8: 2}, 10, 300),
+            ("star, middle twice", 2, {1: 2, 2: 1, 6: 1, 10: 1}, 10, 300), ("all fifteen, one of them twice", 2, {m: 1 + (m == 9) for m in range(1, 16)}, 10, 300),
+            ("path of six, one end twice", 3, {1: 2, 2: 1, 5: 1, 8: 1, 20: 1, 32: 1}, 4, 200), ("one pair, two of each", 1, {1: 2, 2: 2}, 10, 300)]: jobs.append(("u", name, pairs, start, runs, limit))
+    ok = True; n = 0
+    with Pool(4) as pool:
+        for i, (good, laws, line) in enumerate(pool.imap(do, jobs, 1)):
+            if i == 0: print("balanced starts, laws drawn at random")
+            if i == 13: print("uneven starts, the law keepTop")
+            ok &= good; n += laws; print("  " + line)
+    print(f"{n} random laws; all as Lean says" if ok else "MISMATCH"); sys.exit(0 if ok else 1)
