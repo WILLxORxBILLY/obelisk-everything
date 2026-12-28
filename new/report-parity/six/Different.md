@@ -79,3 +79,7 @@ $$\tfrac12(p\otimes r+r\otimes p)$$
 has the very same gap law, is exchangeable and assigns positive probability to all 49 ordered pairs. Both marginals equal $(2,9,9,9,9,9,9)/56$. They are dependent, since the joint probability at the first noncentral vertex twice is $36/1568$, strictly less than $(9/56)^2$.
 
 Thus **independence alone** and **equal marginals with exchangeability** each permit full support and flat positive gaps. Requiring both independence and equal marginals recovers the six-state law.
+
+## Formal coverage of the reduction
+
+[Different](Different.lean) proves constancy of the opposite triple when a pair varies, the determinant consequence, and constancy of all four triples under full support, starting at the fifteen equations displayed above. [DifferentScalar](DifferentScalar.lean) verifies the constant-triple reduction, the closed formula for $k$ and the strict bounds for full support. In particular $(1-4z)k=2(1+2w)ab$ follows from the equations. The exhaustive boundary case split, parametrization and attainment of the interval are hand proofs.

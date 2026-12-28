@@ -49,3 +49,15 @@ The successes concern the indicated propositions. Native programs receive a conc
 | One unordered pair per gap in arbitrary positive dimension, necessary sizes | [Perfect](Perfect.lean) [7](logs/Perfect.log) · [PerfectCube](PerfectCube.lean) [4](logs/PerfectCube.log) |
 
 The dimension and real-law arguments extend the original native table by mathematics. They add no new language operation. The unequal-law example and family use exact integer weights before normalization.
+
+## Affine classification and entropy
+
+[Geometry and all four-bit preparation sizes](RIGIDITY.md) · [Normal and different-law replay](logs/normal.txt) · [Entropy replay](logs/entropy.txt)
+
+| Scope | Lean and reports |
+|---|---|
+| Conditioned pairs, threshold iff, strict failure | [EntropyLink](EntropyLink.lean) [8](logs/EntropyLink.log) |
+| Affine basis form of a saturated six or seven | [Normal](Normal.lean) [11](logs/Normal.log) |
+| Unequal laws from the fifteen equations, scalar reduction and strict bounds | [Different](Different.lean) [4](logs/Different.log) · [DifferentScalar](DifferentScalar.lean) [5](logs/DifferentScalar.log) |
+
+Run `python3 -IB classify.py` to reproduce [the raw census](logs/classify.txt) including the affine classes of Walsh endpoints. This is a separate finite check. The hand proofs spell out the reductions and the partial coverage of the Lean modules.
