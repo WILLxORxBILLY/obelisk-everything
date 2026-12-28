@@ -1,0 +1,82 @@
+# Volume words on three wires. Only active products with output edge 01
+# change sign. Reverse the two factors to implement that change.
+model Threshold {
+  port [px,qx,pz,qz]
+  compare = [[0,0,1,0],[0,0,0,1],[1,0,0,0],[0,1,0,0]]
+}
+word e01 = word("JXI")
+word e02 = word("JZI")
+word e03 = word("XIJ")
+word e12 = enact(enact(e01,"inv"),e02)
+word e13 = enact(enact(e01,"inv"),e03)
+z = enact(e01,"sign")
+o = enact(enact(e01,e01),"sign")
+
+# x=e02, y=e03, a=e12. The pair y,a is silent, all the other
+# crossing steps are active. Only x*a has output label 01.
+word quiet = enact(enact(e03,e12),enact(enact(e12,e03),"inv"))
+word left = enact(enact(e02,e03),e12)
+word baseXA = enact(e02,e12)
+word changedXA = enact(e12,e02)
+word baseRight = enact(baseXA,e03)
+word right = enact(changedXA,e03)
+word baseRatio = enact(left,enact(baseRight,"inv"))
+word ratio = enact(left,enact(right,"inv"))
+word leftRef = enact(left,enact(e13,"inv"))
+word rightRef = enact(right,enact(e13,"inv"))
+quietBit = enact(quiet,"sign")
+baseBit = enact(baseRatio,"sign")
+errorBit = enact(ratio,"sign")
+leftBit = enact(leftRef,"sign")
+rightBit = enact(rightRef,"sign")
+prove force([z,z,z],0,[quietBit,baseBit,leftBit],0)
+prove force([z,z],0,[errorBit,rightBit],1)
+
+# Continue both outputs with y. Both products now have output 01.
+word laterL = enact(e03,left)
+word laterR = enact(e03,right)
+word laterLRef = enact(laterL,enact(e01,"inv"))
+word laterRRef = enact(laterR,enact(e01,"inv"))
+laterLBit = enact(laterLRef,"sign")
+laterRBit = enact(laterRRef,"sign")
+prove force([z],0,[laterLBit],1)
+prove force([z],0,[laterRBit],0)
+
+# The first two unsigned wires identify the 15 gaps. Each row is
+# an ascending edge, lexicographic order 01,02,...,45.
+xx = other(px,qx)
+zz = other(pz,qz)
+r = other(xx,pz)
+target = other(qx,pz)
+case gaps = [r,other(px,zz),px,pz,other(xx,zz),other(qx,qz),target,xx,qz,zz,other(px,qz),qx,other(px,pz),other(qx,zz),other(xx,qz)]
+read x1 = compare(pz,gaps)
+read x2 = compare(qz,gaps)
+read z1 = compare(px,gaps)
+read z2 = compare(qx,gaps)
+prove perp([x1,x2,z1,z2])
+read exposed = compare(r,gaps)
+# Supplied existential column rebuilt by threshold.py over 30^3 crossings.
+read fails = [z,o,o,o,o,o,o,o,o,z,z,z,z,z,z]
+prove force(exposed,0,fails,0)
+prove force(exposed,1,fails,1)
+
+# Reveal the sign only on the seven gaps perpendicular to r.
+case now = [target]
+case later = [r]
+read seeNow = other([o],compare(r,now))
+read seeLater = other([o],compare(r,later))
+read diffNow = change(seeNow,other([leftBit],[rightBit]))
+read diffLater = change(seeLater,other([laterLBit],[laterRBit]))
+prove force([z],0,diffNow,0)
+prove force([z],0,diffLater,1)
+
+# On e12 two turns by e01 give the opposite reading.
+# The modified turn by e02 returns to e12 after two steps.
+word twiceA = enact(enact(e12,e01),e01)
+word twiceB = enact(enact(e02,e12),e02)
+word twiceARef = enact(twiceA,enact(e12,"inv"))
+word twiceBRef = enact(twiceB,enact(e12,"inv"))
+turnA = enact(twiceARef,"sign")
+turnB = enact(twiceBRef,"sign")
+prove force([z],0,[turnA],1)
+prove force([z],0,[turnB],0)

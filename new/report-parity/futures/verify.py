@@ -9,6 +9,10 @@ spec = spec_from_file_location("checks", HERE.parent / "six" / "verify.py")
 checks = module_from_spec(spec)
 spec.loader.exec_module(checks)
 checks.HERE = HERE
+for module in ("Paths","Axial"):
+    checks.PINNED[module] = ("61822173a45f87cf69649caee9f0bc15154b881c:"
+                             f"new/report-parity/makers/{module}.lean")
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mathlib", type=Path)

@@ -72,3 +72,7 @@ Thus requiring a prefix-blind decoder for all old distinctions would exclude the
 | Compact 11, X-before-Z dictionary sign | 4 | 4 |
 
 Thus even achieving the information bound with this sign observation rules out full interchangeability. The statement concerns these experiments and their observation budgets. It does not posit a preference for shorter experiments.
+
+## Actual equality on the two histories of F19
+
+[The exact threshold](THRESHOLD.md) separates a stronger question from survival. If the two crossed histories agree under the supplied view on every triple, interchangeability is guaranteed precisely when the sign-sensitive gaps span the four-bit space. Four independent gaps suffice. A [seven-gap observer](native/THRESHOLD.md) can miss every discrepancy in a table where all symmetries fix a particular gap. With one additional turn tried in all ways, sensitivity at any one gap suffices. These are implications about observable equalities, with no extra rule of execution.

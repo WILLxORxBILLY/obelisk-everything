@@ -51,3 +51,25 @@ The native runner uses the [same dictionary and archived stand-in](../FIRST-SESS
 [Derivation and assumptions](native/SCHEDULE.md) · [source](native/Schedule.obl) · [receipt](native/Schedule.json) · [certificate](native/Schedule.cert.lean) · [14 reports](native/Schedule.lean.log) · [bridge](native/ScheduleRows.lean) · [3 reports](native/ScheduleRows.lean.log) · [search and replay](native/schedule.py) · [log](native/schedule.log).
 
 Use the native replay command above with `native/schedule.py`. The four judgments pass, each reversal fails, and the same raw export exception applies. The bridge proves the two explicit schedules separate the 30 signed words. The lower bounds are counting arguments, and existence for all sign namings uses an independent enumeration of six orbits.
+
+## Selected crossing comparisons
+
+[Theorem, proof and limits](THRESHOLD.md) · [clean replay](logs/full.txt) using `Threshold Single Compact` · [rank enumeration](span.py) via `python3 -IB span.py` · [output](logs/span.txt)
+
+| Scope | Source and reports |
+|---|---|
+| Reference table, relative bit and edge coordinates | [Signs](Signs.lean) [13](logs/Signs.log) |
+| Triangle and four-site propagation | [FaceSpan](FaceSpan.lean) [3](logs/FaceSpan.log) |
+| Deriving local relations from visible crossings | [Detection](Detection.lean) [5](logs/Detection.log) |
+| Independent sign names and global cancellation | [Normalize](Normalize.lean) [6](logs/Normalize.log) |
+| Exact support of an output change | [Hidden](Hidden.lean) [3](logs/Hidden.log) |
+| The edited gap is fixed | [Obstruction](Obstruction.lean) [5](logs/Obstruction.log) |
+| Threshold for transport, symmetry and one further turn | [Threshold](Threshold.lean) [9](logs/Threshold.log) |
+
+The driver also checks the original [Paths](../makers/Paths.lean) and [Axial](../makers/Axial.lean) from commit `61822173` using `git show`. The verification checkout needs that object.
+
+[Native example](native/THRESHOLD.md) · [source](native/Threshold.obl) · [receipt](native/Threshold.json) · [certificate](native/Threshold.cert.lean) · [50 reports](native/Threshold.lean.log) · [runner](native/threshold.py) · [log](native/threshold.log). Substitute `native/threshold.py` in the replay command. All 11 judgments pass, all 11 reversals fail, and the raw export has the same missing import.
+
+[Eight branch comparison](BRANCHES.tsv) gives full pins, the [prior snapshot](../makers/BRANCHES.tsv), remote tips and left/right commit counts for each comparison. Two moved since that snapshot. Algorithm added the signed dictionary and actual four-wire reports through `9ea0203c`. Framework added balanced starts and scope distinctions about totality through `9e2ebc5e`. These are relevant precedents for the words and the choice of menu. In the changes checked I found no proof of the present crossing threshold or counterexample.
+
+[Fixed menus and sharp four comparisons](Probes.lean) · [8 reports](logs/Probes.log). Replay with the module argument `Probes`.
