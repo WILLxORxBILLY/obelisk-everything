@@ -1,6 +1,6 @@
-Reading 1, literal, no obligation: no step is forced from any of the 202 starts ("Progress needs a further commitment").
+NOTE (not computed): reading 1, literal, no obligation: the passage forces a choice only with "an accepted obligation", which the bare frame does not supply ("Progress needs a further commitment"), so no step is forced from any of the 202 starts
 Reading 2, literal, with an obligation added (forced only when exactly one viable act exists): forced steps {0: 197, 1: 5}
-          the one-step starts are the one-edge starts (F2's minimal pair on 2 to 6 items); after x, y, x + y there are 3 viable acts
+          the one-step starts are exactly the one-edge starts (F2's minimal pair on 2 to 6 items): True; viable acts after x, y, x + y: [3]
 Reading 3, the session rule (forced when exactly one viable act is fixed by every symmetry, even among several viable acts):
   produce  forced steps, over 202 starts: {0: 136, 1: 14, 'never stops (30 checked)': 52}
           e.g. 0: start [(0, 1), (0, 2)] (then 2 viable acts, 0 fixed by every symmetry)
@@ -15,5 +15,6 @@ Reading 3, the session rule (forced when exactly one viable act is fixed by ever
           where it stops: {(0, 'no act fixed'): 132, (0, 'several acts fixed'): 70} ('several acts fixed': symmetry does not defeat choice there; only a priority could pick)
           new meanings (not in the start) created by forced steps: {0: 202}
           starts with an odd number of fixed directed acts: 0 (an act (a, b) and its reverse (b, a) are always fixed together)
-Interchange: one round of produce acts in 6 orders, 201 starts of 3 to 6 items: order-dependent 0 (the round meets the Blueprint's interchange condition); rewriting turns on the path 0-1-2: T_a T_c (x) = 3, T_c T_a (x) = 7
-PASS: read literally nothing is forced; with an obligation only the one-edge starts force one step; under the session rule no turn start forces a step (fixed directed acts come in pairs), every produce start that never stops repeats one act from its second step and stays so, and no start forces more than one new meaning; a round of produce acts commutes, turns do not
+NOTE (one-line argument, not a computation): the acts of one round of produce commute. Each act reads two items that no act changes, and it only adds an item, so every order of the round leaves the same present state. That this meets the Blueprint's "Merge orders only under a proved interchange law for the selected observations" is my reading.
+Rewriting turns do not commute: on the path 0-1-2, T_a T_c (x) = 3, T_c T_a (x) = 7
+PASS: with an obligation added, exactly the one-edge starts force one step, and each then has 3 viable acts; under the session rule no turn start forces a step (fixed directed acts come in pairs), every produce start that never stops repeats one act from its second step and stays so, and no start forces more than one new meaning; rewriting turns do not commute (one example). Not computed (NOTE lines): reading 1, and that a round of produce acts commutes

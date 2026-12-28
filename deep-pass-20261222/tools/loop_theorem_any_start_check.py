@@ -1,9 +1,11 @@
 """The loop theorem from any start (extends loop_theorem_check.py, which used the full start). Start: one item per meaning
 in a set S0 of nonzero profiles. Claim: let S* be the closure of S0 under the law (add T_u(v) for u != v in the set
 with L(u, v), until nothing new). Take the arrows x -> T_x(y) (if L(x, y)) and x -> T_y(x) (if L(y, x)) with y in S*
-(y = x included: by then x has two items). Then the process never stops exactly when these arrows, followed from the
+(y = x included, which needs x to have two items by then; that is not always so: for lopsided laws that select a
+pair of same-meaning items the theorem can fail, counterexample at N = 4 in open-questions/FORMULATIONS.md, corrected Dec 28,
+audit M4b-20). Then the process never stops exactly when these arrows, followed from the
 first round's products, reach a loop; otherwise it stops by round 1 + (longest arrow path), as from the full start.
-Checked on the same laws as loop_theorem_check.py, over many starts, N = 16. Own code, Python 3, exact integers."""
+Checked on the same laws as loop_theorem_check.py, over many starts, N = 16 (these laws and starts only). Own code, Python 3, exact integers."""
 import random
 from itertools import product, combinations_with_replacement
 def B(u, v):

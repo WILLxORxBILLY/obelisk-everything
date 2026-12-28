@@ -1,8 +1,10 @@
-"""Priorities with two anchors. A law reads items through their comparisons with anchors w1, w2 (decision 4): each item
+"""Priorities with two anchors. A law reads items through their comparisons with anchors w1, w2 (it reads only profiles,
+premise P1; corrected Dec 28, audit M5-08: this said "decision 4"): each item
 has a reading class (B(w1,x), B(w2,x)). Laws here admit positive pairs by their unordered pair of classes (all 2^10).
 Run each under reading I from one item per nonzero meaning, N = 16, for 8 rounds, in the session-built round process
-(PREMISE-LEDGER.md S1, S4, S5; not the register's traces, SEQUENTIAL-TRACES.md). "Never stops" means "still growing in
-round 8". Test the criterion: a law stops
+(PREMISE-LEDGER.md S1, S4, S5). The register's free monoid permits such a run as single acts in some order, but nothing
+in the register forces it (SEQUENTIAL-TRACES.md; corrected Dec 28, audit M4b-22: this said "not the register's
+traces"). "Never stops" means "still growing in round 8". Test the criterion: a law stops
 after one round exactly when no class produced by an admitted positive pair is a class of an admitted pair (a
 product's class is the sum of its parents' classes). Count laws that stop later. Own code, Python 3, exact integers."""
 from itertools import combinations_with_replacement

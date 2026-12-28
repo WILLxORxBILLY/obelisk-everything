@@ -4,12 +4,17 @@
   with least witness indices.
 Cases (a `case` domain, canonical order) are the worlds the record leaves open: a start, and a law (the session round
 law, or a one-anchor priority). The "bare law" here is the session-built round law: every positive pair not yet
-performed is performed, all in one round (S0, S1, S4 in PREMISE-LEDGER.md), under decisions 1, 2 and 4 and the premise
-P2. It is not the register's law; the register has none (F12, F20). So "no last step" is forced here because the round
-law is built into every "bare" case (corrected Dec 28, audit L3-20). The record W says whether the law is that round
-law. Questions q are computed by running the process (reading I) in each world. run() loops over ordered pairs, so each
-performed pair of items leaves two traces; the ledger's S3 uses one. The verdicts are rerun with one trace per pair at
-the end (corrected Dec 28, audit L3-23). Own code, Python 3, exact integers."""
+performed is performed, all in one round (S0, S1, S4 in PREMISE-LEDGER.md), under readings W, I and P1 and the premise
+P2 (corrected Dec 28, audit M5-08: this said "decisions 1, 2 and 4"). It is not the register's law; the register has
+none (F12, F20). So "no last step", in the sense "never stops" (still growing in round 8), is forced here because the
+round law is built into every "bare" case (corrected Dec 28, audit L3-20; sense named Dec 28, audit M4b-24). The record
+W says whether the law is that round law. Questions q are computed by running the process (reading I) in each world.
+run() loops over ordered pairs, so each performed pair of items leaves two traces; the ledger's S3 uses one. The
+verdicts are rerun with one trace per pair at the end (corrected Dec 28, audit L3-23).
+(Corrected Dec 28, audit M5-13: the PASS line said that two start bits "settle" reach and equal weight on the first five
+starts, but the final test did not include that, and a running flag that would have been False was overwritten. Both
+settle results are now in the final test. "The coarsest record for each is the question itself (F15)" holds by
+definition, not by computation, and is now a NOTE line.) Own code, Python 3, exact integers."""
 def space(k):
     def B(u, v):
         s = 0
@@ -62,7 +67,7 @@ for i, ((sn, st), (ln, law)) in enumerate(cases):
     cur, grew = run(P, B, st, law)
     reached = [x for x in nz if cur[x]]
     Q.setdefault('a step happens', []).append(grew[0] > 0)
-    Q.setdefault('no last step', []).append(grew[-1] > 0)
+    Q.setdefault('no last step (never stops)', []).append(grew[-1] > 0)
     Q.setdefault('reaches every meaning', []).append(len(reached) == 15)
     Q.setdefault('equal weight on what it reaches', []).append(len({cur[x] for x in reached}) == 1)
 print('cases (canonical order):')
@@ -81,18 +86,21 @@ bare_idx = [i for i in range(n) if W[i] == 'bare']
 Wb = [cases[i][0][0] == 'full start' for i in bare_idx]
 print()
 print('within the bare record, covers with the start bit alone:')
-ok = True
+start_bit5 = {}            # (corrected Dec 28, audit M5-13: a running flag here was overwritten below; now kept and tested)
 for name, q in Q.items():
     qb = [q[i] for i in bare_idx]
-    res = covers(Wb, qb, len(bare_idx)); ok &= res == ('Determined',)
+    start_bit5[name] = res = covers(Wb, qb, len(bare_idx))
     print('  %-34s %s' % (name, res))
-# the algorithm's own answer: which extra bit is the coarsest record for each free question (F15: the partition by q)
-fam_bit = [cases[i][0][0] in ('full start', '10-member family') for i in bare_idx]
+# which extra bit settles each free question on these five starts
+fam5 = [cases[i][0][0] in ('full start', '10-member family') for i in bare_idx]
+fam_bit5 = {}
 print()
 print('within the bare record, covers with the bit "the start is one item per member of a closed family":')
 for name in ('reaches every meaning', 'equal weight on what it reaches'):
     qb = [Q[name][i] for i in bare_idx]
-    print('  %-34s %s' % (name, covers(fam_bit, qb, len(bare_idx))))
+    fam_bit5[name] = covers(fam5, qb, len(bare_idx))
+    print('  %-34s %s' % (name, fam_bit5[name]))
+settle5 = start_bit5['reaches every meaning'] == ('Determined',) and fam_bit5['equal weight on what it reaches'] == ('Determined',)
 # audit H-08 to H-10: do the two bits generalise beyond these five starts? Add three more bare starts.
 extra = [('full start minus one meaning', nz[:-1]), ('10-member family plus one item', fam10 + [x for x in nz if x not in fam10][:1]),
          ('closed set x, y, x+y, z with z silent to them', [1, 2, 3, 4])]
@@ -103,20 +111,20 @@ for sn, st in starts + extra:
     closed = len(set(st)) == len(st) and all(u ^ v in st for u in st for v in st if B(u, v))
     rows.append((sn, set(st) == set(nz), closed, len(reached) == 15, len({cur[x] for x in reached}) == 1, grew[-1] > 0))
 print()
-print('bare law, eight starts: holds every meaning | one item per member of a set closed under positive thirds | reaches every meaning | equal weight | no last step')
+print('bare law, eight starts: holds every meaning | one item per member of a set closed under positive thirds | reaches every meaning | equal weight | no last step (never stops)')
 for r in rows: print('  %-46s %-5s %-5s %-5s %-5s %s' % r)
 m = len(rows)
 reach_bit = covers([r[1] for r in rows], [r[3] for r in rows], m)
 fam_bit = covers([r[2] for r in rows], [r[4] for r in rows], m)
 print('over the eight starts: covers(holds every meaning, reach) =', reach_bit, '; covers(family bit, equal weight) =', fam_bit)
-print('no last step on every start:', all(r[5] for r in rows))
+print('no last step (never stops: still growing in round 8) on every start:', all(r[5] for r in rows))
 # audit L3-23: the same verdicts with one trace per performed pair (S3)
 Q1 = {}
 for i, ((sn, st), (ln, law)) in enumerate(cases):
     cur, grew = run(P, B, st, law, one=True)
     reached = [x for x in nz if cur[x]]
     Q1.setdefault('a step happens', []).append(grew[0] > 0)
-    Q1.setdefault('no last step', []).append(grew[-1] > 0)
+    Q1.setdefault('no last step (never stops)', []).append(grew[-1] > 0)
     Q1.setdefault('reaches every meaning', []).append(len(reached) == 15)
     Q1.setdefault('equal weight on what it reaches', []).append(len({cur[x] for x in reached}) == 1)
 print()
@@ -133,9 +141,11 @@ for sn, st in starts + extra:
     rows1.append((len(reached) == 15, len({cur[x] for x in reached}) == 1, grew[-1] > 0))
 same &= rows1 == [(r[3], r[4], r[5]) for r in rows]
 print('every verdict kind (ForcedTrue / Free) and every bare-start row the same as with two traces per pair:', same)
-ok = force(W, 'bare', Q['no last step'], n)[0] == 'ForcedTrue' and force(W, 'bare', Q['a step happens'], n)[0] == 'ForcedTrue' \
-     and reach_bit[0] == 'Collision' and fam_bit[0] == 'Collision' and all(r[5] for r in rows) and same
-print(('PASS' if ok else 'FAIL') + ' on the record "session round law" a step and no last step are forced (on all eight starts), because that'
-      ' law is built into every such case; reach and equal weight are free, and the two start bits that settle them on the first'
-      ' five starts do not settle them in general (least collisions above): the coarsest record for each is the question itself'
-      ' (F15); the verdicts are the same with one or two traces per pair')
+ok = force(W, 'bare', Q['no last step (never stops)'], n)[0] == 'ForcedTrue' and force(W, 'bare', Q['a step happens'], n)[0] == 'ForcedTrue' \
+     and settle5 and reach_bit[0] == 'Collision' and fam_bit[0] == 'Collision' and all(r[5] for r in rows) and same
+print('NOTE (by definition, F15; not computed): the coarsest record that settles a question is the question itself, its own'
+      ' partition of the cases.')
+print(('PASS' if ok else 'FAIL') + ' on the record "session round law" a step and no last step (never stops: still growing in round 8) are'
+      ' forced (on all eight starts), because that law is built into every such case; reach and equal weight are free; on the'
+      ' first five starts the start bit settles reach and the family bit settles equal weight, but over the eight starts neither'
+      ' does (least collisions above); the verdicts are the same with one or two traces per pair')

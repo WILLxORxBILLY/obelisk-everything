@@ -1,7 +1,7 @@
 """The bare frame with ordered single-act traces (F20), no rounds. Over every starting otherness table (graph) with an
 edge, up to 6 items: an act is one performed positive comparison (a session choice; F20 does not say what one action
-is); repetition is permitted syntactically (F20's free-monoid reading); selection reads the present state (decision 4)
-with no priority (premise P2); a performance leaves a new item with the summed profile (reading I, extended to sums no
+is); repetition is permitted syntactically (F20's free-monoid reading); selection reads only the profiles of the
+present state (P1, a premise; corrected Dec 28, audit M5-08: it said "decision 4") with no priority (premise P2); a performance leaves a new item with the summed profile (reading I, extended to sums no
 item holds yet). The Blueprint (obl-implementation-edition/Blueprint.md l.362, collection guidance, not the register):
 "An accepted obligation plus a unique viable first act forces that choice. Several viable acts leave a set. Merge orders
 only under a proved interchange law for the selected observations. A deterministic choice respecting relabeling must be
@@ -16,8 +16,12 @@ Three readings are reported (corrected Dec 28, audit L3-01):
     visible situation (permutations of the items preserving their comparisons; computed on the meaning graph with
     multiplicities, see run()), even when several acts are viable. This is a session reading, not the passage's.
 Two act forms: 'produce' on an unordered positive pair (symmetric), and 'turn' by an actor on a target (an ordered
-positive pair). Also checked: the acts of one round of produce commute (same present state in every order), while
-rewriting turns do not (F19). Own code, Python 3."""
+positive pair). Not computed: the acts of one round of produce commute, because each act reads two items that no act
+changes and only adds an item (a one-line argument, printed as a NOTE). Rewriting turns do not commute (F19); one example
+is computed. (corrected Dec 28, audits M4b-06 and M5-09: a loop over 6 orders of each round was reported as a check,
+but it could not fail, since every act read two start items that never change; reading 1 is also printed as a NOTE,
+not as part of the PASS line; the claim that the one-step starts are the one-edge starts is now tested.)
+Own code, Python 3."""
 import itertools, sys
 def graphs(n):
     E = list(itertools.combinations(range(n), 2)); seen = set(); perms = list(itertools.permutations(range(n)))
@@ -52,7 +56,7 @@ def moves(B, act, ordered):
         return False
     return bt(0, [], set())
 def run(n, es, form, cap=8, trace=False):
-    """Works on meanings (decision 4: selection reads the present state's meanings), each coloured by its number of
+    """Works on meanings (P1: selection reads only the profiles of the present state), each coloured by its number of
     items. An act using an item that has a twin (another item with the same meaning) is always moved, by swapping in the
     twin, so a fixed act joins two meanings with one item each; it is fixed when every colour-preserving symmetry of
     the meaning graph fixes it. A directed act (turn) is never fixed if the meaning graph has a symmetry swapping its
@@ -107,9 +111,9 @@ def literal(n, es, cap=10):
     items = [1 << i for i in range(n)]; steps = 0
     while steps < cap:
         v = [(i, j) for i in range(len(items)) for j in range(i + 1, len(items)) if bin(row(items[i]) & items[j]).count('1') & 1]
-        if len(v) != 1: return steps
+        if len(v) != 1: return steps, len(v)          # forced steps, and the number of viable acts where it stops
         items.append(items[v[0][0]] ^ items[v[0][1]]); steps += 1
-    return steps
+    return steps, None
 def fixed_turns_at_start(n, es):
     """All directed acts fixed by every symmetry at the start (no early break), to check that they come in pairs."""
     adj = [[0] * n for _ in range(n)]
@@ -124,12 +128,19 @@ def fixed_turns_at_start(n, es):
 nmax = int(sys.argv[1]) if len(sys.argv) > 1 else 6
 cases = [(n, es) for n in range(2, nmax + 1) for es in graphs(n)]
 N = len(cases); ok = True
-print('Reading 1, literal, no obligation: no step is forced from any of the %d starts ("Progress needs a further commitment").' % N)
-lit = {}
-for n, es in cases: s = literal(n, es); lit[s] = lit.get(s, 0) + 1
+print('NOTE (not computed): reading 1, literal, no obligation: the passage forces a choice only with "an accepted obligation",'
+      ' which the bare frame does not supply ("Progress needs a further commitment"), so no step is forced from any of the %d starts' % N)
+lit = {}; one_step = []
+for n, es in cases:
+    s, nv = literal(n, es); lit[s] = lit.get(s, 0) + 1
+    if s == 1: one_step.append(((n, tuple(es)), nv))
 print('Reading 2, literal, with an obligation added (forced only when exactly one viable act exists): forced steps %s' % dict(sorted(lit.items())))
-print('          the one-step starts are the one-edge starts (F2\'s minimal pair on 2 to %d items); after x, y, x + y there are 3 viable acts' % nmax)
-ok &= lit == {0: N - (nmax - 1), 1: nmax - 1}
+one_edge = sorted((n, tuple(es)) for n, es in cases if len(es) == 1)
+same = sorted(k for k, nv in one_step) == one_edge
+viable_after = sorted({nv for k, nv in one_step})
+print('          the one-step starts are exactly the one-edge starts (F2\'s minimal pair on 2 to %d items): %s; viable acts after x, y, x + y: %s'
+      % (nmax, same, viable_after))
+ok &= lit == {0: N - (nmax - 1), 1: nmax - 1} and same and viable_after == [3]
 print('Reading 3, the session rule (forced when exactly one viable act is fixed by every symmetry, even among several viable acts):')
 for form in ('produce', 'turn'):
     hist = {}; ex = {}; endless = 0; endless_one = 0; stops = {}; newm = {}; first_same = 0; several_viable = 0; settled = 0
@@ -169,25 +180,17 @@ for form in ('produce', 'turn'):
         odd = sum(len(fixed_turns_at_start(n, es)) % 2 for n, es in cases)
         print('          starts with an odd number of fixed directed acts: %d (an act (a, b) and its reverse (b, a) are always fixed together)' % odd)
         ok &= hist.get(0, 0) == N and odd == 0
-# interchange: the acts of one round of produce, in several orders, leave the same present state; rewriting turns do not
-import random; random.seed(1); dep = 0; tested = 0
-for n, es in cases:
-    if n < 3: continue
-    adj = [0] * n
-    for a, b in es: adj[a] |= 1 << b; adj[b] |= 1 << a
-    row = lambda c: sum(1 << j for j in range(n) if bin(adj[j] & c).count('1') & 1)
-    acts = [(i, j) for i in range(n) for j in range(i + 1, n) if adj[i] >> j & 1]; res = set()
-    for _ in range(6):
-        o = acts[:]; random.shuffle(o); st = [1 << i for i in range(n)]
-        for i, j in o: st.append(st[i] ^ st[j])        # each act reads its own two items, which no act changes
-        res.add(tuple(sorted(row(x) for x in st)))
-    tested += 1; dep += len(res) != 1
+# interchange (corrected Dec 28, audits M4b-06 and M5-09): the loop over 6 orders of each round could not fail, so it is
+# replaced by the one-line argument, printed as a NOTE. The turn example below is computed and can fail.
+print('NOTE (one-line argument, not a computation): the acts of one round of produce commute. Each act reads two items that'
+      ' no act changes, and it only adds an item, so every order of the round leaves the same present state. That this meets'
+      ' the Blueprint\'s "Merge orders only under a proved interchange law for the selected observations" is my reading.')
 A = [0b010, 0b101, 0b010]          # the path 0 - 1 - 2
 Bp = lambda u, v: bin(sum(1 << j for j in range(3) if bin(A[j] & u).count('1') & 1) & v).count('1') & 1
 T = lambda a, x: x ^ a if Bp(a, x) else x
-print('Interchange: one round of produce acts in 6 orders, %d starts of 3 to %d items: order-dependent %d (the round meets the'
-      ' Blueprint\'s interchange condition); rewriting turns on the path 0-1-2: T_a T_c (x) = %d, T_c T_a (x) = %d' % (tested, nmax, dep, T(2, T(4, 1)), T(4, T(2, 1))))
-ok &= dep == 0 and T(2, T(4, 1)) != T(4, T(2, 1))
-print(('PASS' if ok else 'FAIL') + ': read literally nothing is forced; with an obligation only the one-edge starts force one step; under the'
-      ' session rule no turn start forces a step (fixed directed acts come in pairs), every produce start that never stops repeats one'
-      ' act from its second step and stays so, and no start forces more than one new meaning; a round of produce acts commutes, turns do not')
+print('Rewriting turns do not commute: on the path 0-1-2, T_a T_c (x) = %d, T_c T_a (x) = %d' % (T(2, T(4, 1)), T(4, T(2, 1))))
+ok &= T(2, T(4, 1)) != T(4, T(2, 1))
+print(('PASS' if ok else 'FAIL') + ': with an obligation added, exactly the one-edge starts force one step, and each then has 3 viable acts;'
+      ' under the session rule no turn start forces a step (fixed directed acts come in pairs), every produce start that never stops'
+      ' repeats one act from its second step and stays so, and no start forces more than one new meaning; rewriting turns do not'
+      ' commute (one example). Not computed (NOTE lines): reading 1, and that a round of produce acts commutes')

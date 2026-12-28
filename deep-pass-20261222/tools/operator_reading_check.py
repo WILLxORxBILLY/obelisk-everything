@@ -1,8 +1,11 @@
 """The families as operators, checked with explicit matrices (my reading; the Pauli reading is proposed by the
 register, F8 "background knowledge, not yet source-checked" and F4 OF.3, not adopted; corrected Dec 28, audit L3-31). 1. Full family of rank 2n = the nonidentity n-qubit Pauli operators: for profiles u, v (bits x then z per
 qubit, matching the pass's B), W_u W_v = -W_v W_u exactly when B(u, v) = 1, and W_u W_v is the Pauli of u + v up to a
-phase. 2. Edges on d marks = Majorana pair operators i g_a g_b (Jordan-Wigner, d = 2n modes on n qubits): two pairs
-anticommute exactly when they share one mark, and their product is, up to a phase, the pair on the two unshared marks.
+phase. 2. Edges on d marks have the combinatorics of the Majorana pair operators i g_a g_b (Jordan-Wigner, d = 2n modes
+on n qubits), but they are not the same sets: two pairs anticommute exactly when they share one mark, and their product
+is, up to a phase, the pair on the two unshared marks; as sets the Jordan-Wigner pairs span a space with a radical (the
+parity commutes with every pair), so they are not themselves reaches (MEASURE-FROM-THE-PROCESS.md). (corrected Dec 28,
+audit M4b-26: item 2 and the PASS line said "Edges on d marks = Majorana pair operators")
 3. The quadratic sets are the Pauli bases of so(2^n) (hyperbolic) and sp(2^n) (elliptic).
 So the process reads: draw two operators by their shares, keep them if they anticommute, take their product.
 Own code, Python 3, numpy."""
@@ -72,4 +75,6 @@ for n in (2, 3):
     ok &= good
     print('rank %d: hyperbolic set (%d) = antisymmetric Paulis = so(%d) basis: %s; elliptic set (%d) = sp(%d) basis: %s; both closed under anticommuting products: %s'
           % (2 * n, len(hyp), m, anti, len(ell), m, symp, closed))
-print(('PASS' if ok else 'FAIL') + ' the full families are the Pauli operators (su), the edges families the Majorana pairs (so(d)), the quadratic sets the so and sp Pauli bases; comparison = anticommutation, sum = product')
+print(('PASS' if ok else 'FAIL') + ' under the proposed Pauli reading (not adopted): the full families match the Pauli operators (su), the'
+      ' quadratic sets the so and sp Pauli bases, and the edges families have the combinatorics of the Majorana pairs (so(d); not'
+      ' the same sets); comparison = anticommutation, sum = product up to a phase')

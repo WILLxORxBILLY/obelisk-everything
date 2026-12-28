@@ -15,7 +15,7 @@ def kron(ms):
     out = np.array([[1]], dtype=complex)
     for m in ms: out = np.kron(out, m)
     return out
-random.seed(20261226); ok = True; tested = 0; ranks = {}
+random.seed(20261226); ok = True; tested = 0; ranks = {}; sampled = 0
 for t in range(60):
     n = random.randint(2, 8)
     adj = [0] * n
@@ -48,10 +48,13 @@ for t in range(60):
         a, b = coords(v)
         return kron([np.linalg.matrix_power(X, a[i]) @ np.linalg.matrix_power(Z, b[i]) for i in range(k)])
     ms = list(reps.values())
-    if k > 4: ms = random.sample(ms, 40)
+    if k > 4: ms = random.sample(ms, 40); sampled += 1
     Ops = {v: op(v) for v in ms}
     good = all(np.allclose(Ops[u] @ Ops[v], (-1) ** Bc(u, v) * Ops[v] @ Ops[u]) for u in ms for v in ms)
     ok &= good; tested += 1
-print('random starting tables tested: %d; meaning-space ranks found: %s' % (tested, dict(sorted(ranks.items()))))
-print(('PASS' if ok else 'FAIL') + ' for every table, a symplectic basis exists and its Pauli images anticommute exactly when the meanings are other:'
-      ' the operator form is always available as a proof tool, with nothing adopted')
+print('random starting tables tested: %d; meaning-space ranks found: %s; tables where meanings were sampled (rank above 8): %d'
+      % (tested, dict(sorted(ranks.items())), sampled))
+# (corrected Dec 28, audit M5-17: the PASS line said "for every table", but the script computes 51 random tables)
+print(('PASS' if ok else 'FAIL') + ' on the %d random tables of 2 to 8 items (every pair of meanings checked in %d of them), a symplectic'
+      ' basis exists and its Pauli images anticommute exactly when the meanings are other. For every table this is a standard'
+      ' theorem, not shown here. The operator form is available as a proof tool, with nothing adopted' % (tested, tested - sampled))
