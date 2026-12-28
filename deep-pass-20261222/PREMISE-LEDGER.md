@@ -156,3 +156,17 @@ D7 asks any admitted selection for a fixed, specified tie-break; its requirement
 - **Enlistment, given the new item.** If a performed act leaves an item the admission rule is asked about (the new-item half of reading I, still a reading), a rule that reads only profiles (P1) and no anchor beyond the pair (P2) admits it once one positive pair is admitted (W). This is the Palomar internal admission theorem (`7-background/.../Grand150/src/17` l.14275, Lean; `reports/S-sessions-018.md`). So enlistment adds nothing beyond W, P1, P2 and the new-item half of I. A rule can refuse by reading origin (not P1), by reading a third anchor such as the original frame (not P2; the Palomar Law 2), or by typing (.obl ports). (Version 93 said "P2 carried over"; corrected, audits N1-01, N1-02, N1-25.)
 - **S1 and S4 read history, against P1.** "Every positive pair not yet performed" is not a function of the present profiles: 160 configurations in 25 of 71 starts (check (b)).
 - **Repeat rounds, with every ingredient named.** Given W, a law of enactment and an obligation (S0, S12), deterministic seedless selection, a whole-block step in global rounds, and P1 read pair by pair, the per-pair rule performs every positive pair each round, repeats included. With counts per meaning (S2), every connected start up to 6 items with more than 3 meanings reaches equal weight (126 of 126). 3-meaning starts reach exactly 1/3 when their counts become equal (6 of 16) and otherwise swing for ever (10 of 16). (corrected, audits N1-17, N1-26)
+
+## Reading N: "no adopted laws", read literally (Dec 28, `open-questions/NOTHING-SUPPLIED.md`)
+
+- **Reading N** (a reading of Billy's words, made precise; not the register's): a law may contain nothing supplied. That means the closed grammar with leaves at the judged pair, and no names, constants, binders, seeds, orders, rosters or criteria.
+- **Under reading N:**
+  - P1 and P2 are part of the reading;
+  - the law is "nothing" or "every positive comparison" (`bare_law_check.py`);
+  - the step is the whole block or nothing, the same every time;
+  - the act adds an item, because in-place turn blocks depend on order (25 of 25 small starts) and additive blocks do not;
+  - derived items act;
+  - repeats are included;
+  - weights are counts per meaning, a reading through foundations invariant 13.
+- **What is left is one bit, reading W,** which is Free by D6. Also left open: one or two items per pair, which changes only the 3-meaning split; .obl's constant for silent pairs, which has no effect on nonzero shares; and a single trace sequence, since F13 asks for a canonical linearization and reading N supplies none.
+
