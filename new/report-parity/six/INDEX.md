@@ -16,7 +16,7 @@ From this folder use Lean 4.36.0 with Mathlib at `fc4f59e577feb1a4956671bc04ac18
 
 ```sh
 python3 -I -u verify.py /workspace/scratch/leancheck/mathlib4
-python3 -I native/replay.py /workspace/scratch/leancheck/objs \
+python3 -IB native/replay.py /workspace/scratch/leancheck/objs \
   /workspace/scratch/obltest/w/fundamental/rust/target/debug/obelisk-lang ../SevenIdeal.obl
 ```
 
@@ -74,3 +74,30 @@ Run `python3 -IB classify.py` to reproduce [the raw census](logs/classify.txt) i
 | Positive independent preparations for arbitrary interior centre parameters | [DifferentAttain](DifferentAttain.lean) [1](logs/DifferentAttain.log) |
 
 The general three-draw uniqueness argument and the passage from a pair to the arbitrary-kernel extension are hand proofs. The existing [native examples](native/WORDS.md) concern the named signed models.
+
+## Transport and general groups
+
+[Derivation, hypotheses and counterexamples](TRANSPORT.md)
+
+| Result | Lean and reports |
+|---|---|
+| Two return equations, common square, commuting collapse | [CarryPair](CarryPair.lean) [2](logs/CarryPair.log) |
+| Transport iff, kernel centrality and exponent, all-direction collapse | [Carry](Carry.lean) [11](logs/Carry.log) |
+| Actual injective homomorphisms from Mathlib's quaternion group of order eight | [Q8Embedding](Q8Embedding.lean) [4](logs/Q8Embedding.log) |
+| Six directions and noncommutation force an embedding. One extra lift forces collapse | [Maximal](Maximal.lean) [6](logs/Maximal.log) |
+
+[Clean replay through Q8Embedding](logs/final.txt) and [clean Maximal replay with dependencies](logs/maximal.txt) cover all 24 local top-level Lean modules and 233 printed reports once each after deduplication. The latter was added after the first replay began. For a single fresh run use `verify.py` with no module filters. No local theorem uses a new axiom or placeholder.
+
+The classification up to central factors and the upper bound of ten for a differently chosen direction set are hand proofs. Run `python3 -IB turn_sets.py` to reproduce the [elementary central enumeration](logs/turn_sets.txt).
+
+[Returns.obl](native/Returns.obl) · [Receipt](native/Returns.json) · [Certificate](native/Returns.cert.lean) · [Replay](native/replay_returns.py) · [Log](native/replay_returns.log). Run `python3 -IB native/replay_returns.py "$KERNEL" "$BINARY"` with the same paths. This adds 16 native judgments, 16 single reversals and 57 printed Lean reports. Across the three native programs the totals are 47 accepted judgments, 47 rejected single reversals and 212 printed certificate and companion reports. All three scripts were replayed with byte-matched logs. The same unused-import caveat applies to each.
+
+## Live branch comparison
+
+[Eight tips as of 2026-12-28 21:35:58 UTC](BRANCHES.tsv) compares the original consolidation pins and the [prior recorded tips](../BRANCHES.tsv) with the fetched commits. Both comparisons use `git rev-list --left-right --count`. All histories are forward from both sets of pins. Six tips advanced since the prior table. Great Clarke and Vibrant held. Results relevant to overlap follow.
+
+* [Framework step 112](https://github.com/WILLxORxBILLY/obelisk-everything/blob/b4aba8890f2762518b810c91ecf3b8d42d36e08d/framework-20261223/checks/TwoIsForced.lean) includes step 110's one-pair reading and adds a two-sided result distinguishing whether a thing was made. Its unmodified Lean source passed `lean -j2 -DwarningAsError=true TwoIsForced.lean` on Lean 4.15.0. The eleven printed reports were byte-identical to the branch log. [Local replay](logs/two.txt). The [separate linked-start census](https://github.com/WILLxORxBILLY/obelisk-everything/blob/10c78c241d39f2bcc3cf60bfa97c4fc8fc77c55d/framework-20261223/checks/EveryStart.py) concerns initial items. Here the quantified objects are lifts over a full four-bit label space.
+* [Algorithm row 63](https://github.com/WILLxORxBILLY/obelisk-everything/blob/24d6f49614ac4990bb3ae941ec1dde97a990b722/algorithm-20261223/checks/lean/Chain.lean) proves `fusion_forced` for two essential readings with a shared hidden variable and a nonconstant hidden-variable-independent decoder. Our XOR is already specified by the ideal difference. The language branch's [record calculation](https://github.com/WILLxORxBILLY/obelisk-everything/blob/0fc0de1eb0cd8893b416c7f8dd03ff60895d322d/obl-20261223/checks/RecordTurn.lean) concerns repeated compressed signed answers, including square minus one under balance. Our right turn acts on group representatives. Both a sign and a repeated operation need an identified domain.
+* The [deep pass](https://github.com/WILLxORxBILLY/obelisk-everything/blob/743eb30ee5097dffd4af73ed488fda88b6d6eb24/deep-pass-20261222/open-questions/NOTHING-SUPPLIED.md) explicitly names its reading N as an interpretation. No scheduling conclusion or adoption of that reading enters here. Charming and Turok advanced their searches. The parallel [entropy atlas](https://github.com/WILLxORxBILLY/obelisk-everything/tree/81737d2d6cc64e7740ef708d11686f6f768f0ff5/new/entropy-geometric-frontier-20261228) studies crossing and refinement with records. The six-state test is about the conditional differences of independent preparations.
+
+The overlap review was targeted. Only the named historical replay is included in this section's verification. The [prior first-session audit](../FIRST-SESSION.md) remains separate. The task base stayed at `5d1b7f0`. The remote consolidation received a later Git identity preflight at `d92abba426b55635cc47e15e88d22c280556e9bf`, which was checked independently of the mathematical sources.

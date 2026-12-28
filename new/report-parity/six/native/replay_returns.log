@@ -1,0 +1,18 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lean flags -j1 -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000
+5f979129e92dcfa480450cb2685e2a182f96b9c8a24a2bb74a077be89511a835  Returns.obl
+89f148eafc282120137b86aee8dac5e739c1a0884b7303596bf058c4696acadc  Returns.json
+Returns exit 0. 16 judgments. All 16 single reversals returned 2 at the changed index.
+09089741b6eddd5f7058608aadcaf05605e6f98c2daeb4086e8769ab6e0fd0b1  raw export, certify exit 2. Omitted only the unused StandardComplexity import.
+45eff83c35f004ab4cbd1522feb479cd8bdffdd01d6d57c2161e271abb79c2ba  Returns.cert.lean
+5366f7a5a26e1744be9661ecbc47d8e83bfcc13b61f5d247015c88f57dddc365  Returns.lean.log
+Lean exit 0 for ReturnsCert. 57 axiom reports, all standard or empty.
+q  x=L, y=R  (xyx)y^-1 and (yxy)x^-1 sign bits 0, 0.
+q  x=B, y=C  (xyx)y^-1 and (yxy)x^-1 sign bits 0, 0.
+d  x=L, y=R  (xyx)y^-1 and (yxy)x^-1 sign bits 1, 1.
+d  x=B, y=C  (xyx)y^-1 and (yxy)x^-1 sign bits 1, 1.
+q  x=LB, y=R  (xyx)y^-1 and (yxy)x^-1 sign bits 1, 0.
+Independent Python check on TwoLifts. All 12 active directed returns on the six succeed.
+Each of the nine extra nonzero charges fails all four of its active returns to the six.
+The reverse returns succeed.
+PASS

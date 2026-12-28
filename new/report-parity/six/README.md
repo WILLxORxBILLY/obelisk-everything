@@ -4,6 +4,8 @@ One target in the [earlier parity study](../IDEALS.md) is to attain the sharp lo
 
 [Study index](INDEX.md) · [Lean theorem](SixLaw.lean) · [Gap geometry](Incidence.lean) · [Native reconstruction](native/SixGaps.obl)
 
+The six-point law follows from the conditional gap test. The original seven determine a quadratic form unsigned. Quaternionic multiplication requires a further connection between turns and signed products. [The exact group theorem](TRANSPORT.md) and [the dihedral control](SIGNS.md) locate that boundary.
+
 ## Start from the seven records
 
 Take the [historical seven-ideal example](../../../3-studies/exchange-and-witnesses/exponential-29199/Read.md#the-seven-state-witness-and-generalization), in the coordinate order $L,R,B,C$ of [SevenIdeal.obl](../SevenIdeal.obl). XOR each row with the row `lr`, namely 1100. The difference of any two rows stays the same.
@@ -66,3 +68,9 @@ The F18 transvection $T_g(h)=h+B(g,h)g$ on gaps simply swaps the two vertex name
 [Affine classification and the full cube](RIGIDITY.md) recovers the two planes from any saturated seven and shows that the six-point preparation is the only possibility up to affine change of coordinates even with a support allowance of eight. A nine-point law can duplicate its entire gap histogram. [EntropyLink](EntropyLink.lean) proves the entropy equivalence on the original seven directly on conditioned ordered pairs. Every other common law with $C<1$ strictly misses the bound on some parity.
 
 [Signed counts and symmetry](SYMMETRY.md) derives the shared-source bias $\pm1/27$. In a supplied central sign extension, invariance of squares under the full seven-point symmetry and one noncommuting pair suffice to derive both $Q$ and $B$. A separate theorem treats arbitrary central kernels under stronger hypotheses.
+
+## When does an actual quaternion subgroup follow?
+
+[Transport of active products](TRANSPORT.md) takes a group mapping onto the four-bit labels and tests the right turn on every lift over the six doubled directions. Under that condition a single noncommuting pair anywhere forces an embedded $Q_8$. No kernel size or central sign is postulated in this theorem. Requiring even one more nonzero direction to carry the products forces the group to be abelian of exponent dividing two. The named six are maximal by inclusion. Other choices can have ten directions.
+
+The [native return test](native/Returns.obl) compares actual words in the quaternionic and dihedral presentations. [The proof index](INDEX.md) separates general Lean results, hand arguments, Python enumerations and native judgments.

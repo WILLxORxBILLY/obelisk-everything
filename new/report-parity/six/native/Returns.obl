@@ -1,0 +1,70 @@
+# Test literal products xyx and yxy in the two signed choices of TwoLifts.
+# Each named order word is (xy)(yx)^(-1). Each named return word is
+# (xyx)y^(-1) or (yxy)x^(-1). The emitted word checks include both masks
+# and phase. A zero sign on a scalar means +I, and a one means -I.
+model Returns { case 1 }
+read test = [0]
+word qL = word("JX")
+word qR = word("JZ")
+word qB = word("XJ")
+word qC = word("ZJ")
+word dL = word("XI")
+word dR = word("ZI")
+word dB = word("IX")
+word dC = word("IZ")
+
+# Both axial pairs anticommute, and both orders of return succeed.
+word qOrderLR = enact(enact(qL,qR),enact(enact(qR,qL),"inv"))
+word qReturnLR = enact(enact(enact(qL,qR),qL),enact(qR,"inv"))
+word qReturnRL = enact(enact(enact(qR,qL),qR),enact(qL,"inv"))
+word qOrderBC = enact(enact(qB,qC),enact(enact(qC,qB),"inv"))
+word qReturnBC = enact(enact(enact(qB,qC),qB),enact(qC,"inv"))
+word qReturnCB = enact(enact(enact(qC,qB),qC),enact(qB,"inv"))
+oqLR = enact(qOrderLR,"sign")
+rqLR = enact(qReturnLR,"sign")
+rqRL = enact(qReturnRL,"sign")
+oqBC = enact(qOrderBC,"sign")
+rqBC = enact(qReturnBC,"sign")
+rqCB = enact(qReturnCB,"sign")
+prove force(test,0,[oqLR],1)
+prove force(test,0,[rqLR],0)
+prove force(test,0,[rqRL],0)
+prove force(test,0,[oqBC],1)
+prove force(test,0,[rqBC],0)
+prove force(test,0,[rqCB],0)
+
+# The dihedral control keeps the order sign but reverses every return.
+word dOrderLR = enact(enact(dL,dR),enact(enact(dR,dL),"inv"))
+word dReturnLR = enact(enact(enact(dL,dR),dL),enact(dR,"inv"))
+word dReturnRL = enact(enact(enact(dR,dL),dR),enact(dL,"inv"))
+word dOrderBC = enact(enact(dB,dC),enact(enact(dC,dB),"inv"))
+word dReturnBC = enact(enact(enact(dB,dC),dB),enact(dC,"inv"))
+word dReturnCB = enact(enact(enact(dC,dB),dC),enact(dB,"inv"))
+odLR = enact(dOrderLR,"sign")
+rdLR = enact(dReturnLR,"sign")
+rdRL = enact(dReturnRL,"sign")
+odBC = enact(dOrderBC,"sign")
+rdBC = enact(dReturnBC,"sign")
+rdCB = enact(dReturnCB,"sign")
+prove force(test,0,[odLR],1)
+prove force(test,0,[rdLR],1)
+prove force(test,0,[rdRL],1)
+prove force(test,0,[odBC],1)
+prove force(test,0,[rdBC],1)
+prove force(test,0,[rdCB],1)
+
+# One extra charge outside the six. x=L+B still anticommutes with y=R.
+# Its square is +I, so xyx=-y while yxy=x.
+word qLB = enact(qL,qB)
+word qSquareLB = enact(qLB,qLB)
+word qOrderLBR = enact(enact(qLB,qR),enact(enact(qR,qLB),"inv"))
+word qReturnLBR = enact(enact(enact(qLB,qR),qLB),enact(qR,"inv"))
+word qReturnRLB = enact(enact(enact(qR,qLB),qR),enact(qLB,"inv"))
+sqLB = enact(qSquareLB,"sign")
+oqLBR = enact(qOrderLBR,"sign")
+rqLBR = enact(qReturnLBR,"sign")
+rqRLB = enact(qReturnRLB,"sign")
+prove force(test,0,[sqLB],0)
+prove force(test,0,[oqLBR],1)
+prove force(test,0,[rqLBR],1)
+prove force(test,0,[rqRLB],0)
