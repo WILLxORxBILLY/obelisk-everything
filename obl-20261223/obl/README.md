@@ -399,7 +399,7 @@ Together: 2^(2ⁿ⁻¹) ≤ 4ⁿ. That holds for n = 1 to 4 (for 4 wires exactly
 
 **Result: the record's Markov claim holds, every part.** It also holds further than the record checked: G and K fix the wiring for up to 6 expressions (29,388 classes), and so do the readings after one turn. For any number of expressions it is proved next. Compare the shared i: there a cycle of meetings is forced (`hands_compose`), so pairwise hands are complete, N − 1 bits. In wiring, a cycle (the triangle) is exactly what pairwise bits cannot see.
 
-**G and K fix the wiring, for any number** (`../checks/Wiring.lean`, 4 more theorems; `../checks/wiring_any_checks.py`). A wiring up to renaming of ports is the same thing as its **stars**: for each port, the set of expressions at it. From the stars, make one port for each star and join each expression to the two ports whose stars hold it; renaming ports does not change the stars. So it is enough to rebuild the stars from G and K. The proof:
+**G and K fix the wiring, for any number** (`../checks/WiringAll.lean`, the whole proof; `../checks/Wiring.lean`, 4 more theorems; `../checks/wiring_any_checks.py`). A wiring up to renaming of ports is the same thing as its **stars**: for each port, the set of expressions at it. From the stars, make one port for each star and join each expression to the two ports whose stars hold it; renaming ports does not change the stars. So it is enough to rebuild the stars from G and K. The proof:
 
 1. **Exact overlaps** (`pair_in_K`). Two expressions share both ports exactly when the pair is in K. Otherwise G says whether they share one port or none.
 2. **The star test** (`star_test`, `parallel_in_star`). Let i and j share exactly one port b. An expression k that meets both holds b, unless i, j and k cancel; then k is the third side of a triangle. An expression parallel to i or j holds b, and one that misses i or j does not. So the star of b is i, j and every k that meets both and is not a triangle with them. All of this is read from G and K.
@@ -408,9 +408,16 @@ Together: 2^(2ⁿ⁻¹) ≤ 4ⁿ. That holds for n = 1 to 4 (for 4 wires exactly
 
 So G and K fix the stars, and so the wiring, for any number of expressions. K is used only for its pairs and triples. **One turn and another reading do the same** (`turn_test`): after T_i(j), the new j meets k 0 times if k holds b, and 2 times if they form a triangle.
 
-The four lemmas are proved in Lean for any port names; steps 3 and 4 are counting, written out here. The construction itself runs in `wiring_any_checks.py`. From G and K alone, and from one-turn readings alone, it rebuilds the true stars on every wiring of 1 to 5 expressions, and on 2,000 random wirings of up to 40 expressions on up to 30 ports, with the ports renamed at random (1,361 of them with parallel expressions).
+**The whole proof is machine-checked** (`WiringAll.lean`, Lean 4.36 without libraries, no gaps). Ports are any natural numbers and n is any number. Its parts:
 
-**Result: proved for any number of expressions.** It is a form of Whitney's theorem for named expressions: pairwise meetings fix the wiring except at triangles, and K, or one turn, tells a triangle from a star.
+- **Every star is found again** (`star_found`): for each port of one wiring, the other has a port with the same star. This is steps 2 to 4.
+- **A star of two ports is a star of two ports again** (`double_found`), and **no star has three ports** (`no_three`).
+- **The renaming** (`determined`). From these, a port map φ is built: each port goes to the end of its first expression, in the other wiring, that has the same star. When both ends have it, first end goes to first end. φ is one to one on the used ports and onto the used ports of the other wiring, and it carries every expression to the same expression. The hypotheses are only these: the same overlaps for every pair, and the same cancelling for every triple that meets pairwise once.
+- **The record's two forms** (`from_G_K`, `from_turns`). The same G (off the diagonal) with the same K on sets of two and three gives those hypotheses. So does the same reading now with the same reading after the one turn T_i(j).
+
+The construction itself also runs in `wiring_any_checks.py`. From G and K alone, and from one-turn readings alone, it rebuilds the true stars on every wiring of 1 to 5 expressions, and on 2,000 random wirings of up to 40 expressions on up to 30 ports, with the ports renamed at random (1,361 of them with parallel expressions).
+
+**Result: proved for any number of expressions, and checked by machine.** It is a form of Whitney's theorem for named expressions: pairwise meetings fix the wiring except at triangles, and K, or one turn, tells a triangle from a star.
 
 ## Which port next
 
