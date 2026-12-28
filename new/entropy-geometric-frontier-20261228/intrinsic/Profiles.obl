@@ -1,0 +1,43 @@
+# Circuit on the attained parity profiles. Two settings of the switch.
+# The two flat types represent 269 and 17 indexed cases. No weights in this file.
+model Profiles { case 20 }
+read u = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read v = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read w = [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read setting = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read early = [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read mixed = [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read context = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9]
+read one = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read zero = other(one,one)
+read zsum = other(other(u,v),w)
+read hidden = change(early,setting)
+read alt = change(early,other(one,setting))
+read y = other(mixed,other(zsum,hidden))
+read after = other(mixed,other(zsum,alt))
+read pivot = other(y,after)
+read ignores = other(mixed,zsum)
+prove force(zero,0,other(pivot,early),0)
+prove force(early,0,pivot,0)
+prove force(early,1,pivot,1)
+prove covers([context,setting],y)
+refute covers(context,y)
+prove covers(context,ignores)
+refute covers([early,setting,mixed,u,v],y)
+refute covers([early,setting,mixed,u,w],y)
+refute covers([early,setting,mixed,v,w],y)
+prove derive([mixed,u,v,w,hidden],y)
+refute derive([u,v,w,hidden],y)
+refute derive([mixed,u,v,w],y)
+prove covers([u,v,w,early,mixed],context)
+refute covers(zero,pivot)
+prove force(context,0,y,0)
+prove force(context,1,y,1)
+prove force(context,2,y,"free")
+prove force(context,3,y,"free")
+prove force(context,4,y,"free")
+prove force(context,5,y,"free")
+prove force(context,6,y,"free")
+prove force(context,7,y,"free")
+prove force(context,8,y,"free")
+prove force(context,9,y,"free")

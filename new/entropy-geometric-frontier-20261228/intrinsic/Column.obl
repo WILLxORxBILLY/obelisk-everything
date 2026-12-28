@@ -1,0 +1,18 @@
+# The same three-sign parity circuit serves each of the four groups.
+model Column { case 8 }
+read a = [0, 0, 0, 0, 1, 1, 1, 1]
+read b = [0, 0, 1, 1, 0, 0, 1, 1]
+read c = [0, 1, 0, 1, 0, 1, 0, 1]
+read parity = other(other(a,b),c)
+read pair = other(a,b)
+prove perp([a,b,c])
+refute perp([parity])
+prove derive([a,b,c],parity)
+refute covers([a,b],parity)
+refute covers([a,c],parity)
+refute covers([b,c],parity)
+prove force(parity,0,a,"free")
+prove force(parity,1,a,"free")
+prove force(parity,0,pair,"free")
+prove force(parity,1,pair,"free")
+prove derive([parity,a,b],c)

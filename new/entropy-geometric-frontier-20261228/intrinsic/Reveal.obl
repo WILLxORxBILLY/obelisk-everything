@@ -1,0 +1,33 @@
+# Four starting distinctions split into two positive pairs.
+model Reveal {
+ port [a,b,c,d]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+o = other(a,a)
+ab = other(a,b)
+bc = other(b,c)
+ac = other(a,c)
+ad = other(a,d)
+bd = other(b,d)
+cd = other(c,d)
+abc = other(ab,c)
+abd = other(ab,d)
+acd = other(ac,d)
+bcd = other(bc,d)
+abcd = other(ab,cd)
+case s0 = [o,a,b,ab,c,ac,bc,abc,d,ad,bd,abd,cd,acd,bcd,abcd]
+case s1 = [turn(ac,o),turn(ac,a),turn(ac,b),turn(ac,ab),turn(ac,c),turn(ac,ac),turn(ac,bc),turn(ac,abc),turn(ac,d),turn(ac,ad),turn(ac,bd),turn(ac,abd),turn(ac,cd),turn(ac,acd),turn(ac,bcd),turn(ac,abcd)]
+read u = compare(a,s0)
+read v = compare(b,s0)
+read w = compare(c,s0)
+read parity = other(other(u,v),w)
+read test = compare(b,s1)
+read zero = other(u,u)
+prove force(parity,0,v,"free")
+prove force(parity,1,v,"free")
+refute covers(parity,v)
+prove covers(parity,test)
+prove force(parity,0,test,0)
+prove force(parity,1,test,1)
+prove force(zero,0,other(parity,test),0)
+refute perp([parity,test])
