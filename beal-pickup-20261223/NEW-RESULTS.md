@@ -2468,10 +2468,14 @@ list of 7 rationals.
 - p = 11 (`b16_powers2_p11.out`, K = 5):
   - 128, 256 and 512 are forced;
   - 2,048 is not excluded, as predicted;
-  - 1,024 = 2^10, the boundary case, is not excluded at this precision. A run at K = 7 is going
-    (`b16_p11_1024_K7.out`).
-- So the conjecture holds at p = 11 up to 2^9 and above 2^10. Its endpoint at 2^J is still
-  undecided there.
+  - 1,024 = 2^10, the boundary case, is not excluded at this precision: 14 of its 22 parity
+    splits survive (`b16_p11_1024_K5_survivors.out`). At p = 7's boundary 64, none survived.
+    A rerun of the survivors at K = 6 is going (`b16_p11_1024_K6.out`).
+  - My reading: at p = 11 the short list can have 8 odd entries. Its moments then vanish modulo
+    8, and the contradiction the p = 7 proofs use disappears. So the endpoint may lie below 2^J
+    at p = 11.
+- So at p = 11 the forced side of the conjecture holds up to 2^9, and 2^11 is not excluded (no
+  collision is known there yet). 2^10 is undecided.
 
 ## 6. What is still open after this pass
 
