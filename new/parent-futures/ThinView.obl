@@ -1,0 +1,38 @@
+model ThinView {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+# The same u,v as the last two births in Paired.obl, expanded here.
+u = other(other(b,c),d)
+v = other(b,d)
+zz = other(u,v)
+# One positive pair u,v, repeated application of production by u to both.
+f = produce(u,u)
+g = produce(u,v)
+j = produce(u,f)
+h = produce(u,g)
+w = other(c,d)
+case firsts = [u,f,j]
+case seconds = [v,g,h]
+case children = [zz,other(f,g),other(j,h)]
+case after = [other(f,g),other(j,h),other(produce(u,j),produce(u,h))]
+read relation = other(other(change(compare(a,firsts),compare(b,seconds)),change(compare(b,firsts),compare(a,seconds))),other(change(compare(c,firsts),compare(d,seconds)),change(compare(d,firsts),compare(c,seconds))))
+read now = [compare(a,children),compare(b,children),compare(c,children),compare(d,children)]
+read thin = compare(w,children)
+read later = compare(c,after)
+read nilBit = other(relation,relation)
+prove force(nilBit,0,thin,1)
+prove force(thin,1,relation,"free")
+refute covers(thin,relation)
+refute covers(now,relation)
+refute derive(now,relation)
+refute covers(now,later)
+prove covers([now,later],relation)
+prove derive([compare(c,children),later,thin],relation)
+# After the first call, both parents have period dividing two.
+case tail = [g,h]
+read visible = compare(w,tail)
+read extra = compare(c,tail)
+prove force(other(visible,visible),0,visible,1)
+prove force(visible,1,extra,"free")
+refute covers(visible,extra)

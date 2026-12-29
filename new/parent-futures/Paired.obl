@@ -1,0 +1,59 @@
+model Paired {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+# All parents arise from one chain of positive productions.
+base = other(a,b)
+p = other(b,c)
+r = other(other(a,c),d)
+t = other(a,d)
+x = produce(p,base)
+k = produce(p,x)
+q = produce(b,k)
+l = produce(b,q)
+u = produce(r,l)
+m = produce(r,u)
+v = produce(t,m)
+n = produce(t,v)
+z = other(x,q)
+zz = other(u,v)
+# Same sum, opposite parent bits. All paired calls are explicit.
+case lefts = [x,u]
+case rights = [q,v]
+case kids = [z,zz]
+case kept = [other(produce(base,x),produce(base,q)),other(produce(base,u),produce(base,v))]
+case rotated = [other(turn(d,x),turn(d,q)),other(turn(d,u),turn(d,v))]
+case bitCheck = [other(produce(c,x),produce(c,q)),other(produce(c,u),produce(c,v))]
+sx = other(produce(d,x),produce(d,q))
+su = other(produce(d,u),produce(d,v))
+case split = [sx,su]
+case hits = [other(d,sx),other(d,su)]
+case misses = [other(z,other(d,sx)),other(zz,other(d,su))]
+read parentBit = compare(c,lefts)
+read nilBit = other(parentBit,parentBit)
+read given = [compare(a,kids),compare(b,kids),compare(c,kids),compare(d,kids)]
+read both = [compare(a,kept),compare(b,kept),compare(c,kept),compare(d,kept)]
+read turned = [compare(a,rotated),compare(b,rotated),compare(c,rotated),compare(d,rotated)]
+read seen = compare(d,bitCheck)
+read splitView = [compare(a,split),compare(b,split),compare(c,split),compare(d,split)]
+read original = [compare(a,lefts),compare(b,lefts),compare(c,lefts),compare(d,lefts)]
+prove force(nilBit,0,parentBit,"free")
+prove force(nilBit,0,compare(d,kids),1)
+prove force(nilBit,0,compare(d,kept),1)
+refute covers(given,parentBit)
+refute covers([given,both,turned],parentBit)
+refute derive([given,both,turned],parentBit)
+prove covers(seen,parentBit)
+prove derive(seen,parentBit)
+prove force(nilBit,0,other(seen,parentBit),0)
+prove covers(splitView,original)
+prove force(nilBit,0,compare(d,hits),1)
+prove force(nilBit,0,compare(d,misses),0)
+prove force(nilBit,0,other(compare(a,hits),compare(a,lefts)),0)
+prove force(nilBit,0,other(compare(a,misses),compare(a,rights)),0)
+prove force(nilBit,0,other(compare(b,hits),compare(b,lefts)),0)
+prove force(nilBit,0,other(compare(b,misses),compare(b,rights)),0)
+prove force(nilBit,0,other(compare(c,hits),compare(c,lefts)),0)
+prove force(nilBit,0,other(compare(c,misses),compare(c,rights)),0)
+prove force(nilBit,0,other(compare(d,hits),compare(d,lefts)),0)
+prove force(nilBit,0,other(compare(d,misses),compare(d,rights)),0)
