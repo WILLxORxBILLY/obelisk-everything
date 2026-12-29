@@ -23,3 +23,5 @@ The starting comparison table determines what can be made. An actual history tel
 [Equal numbers of available acts forever](EQUAL.md) can coexist with opposite answers. Separate count parities at the original roles recover the table under a finite participation condition.
 
 [How many distinct leaf parities force recovery?](CENSUS.md) On either of the ten-role tables, 449 out of 480 suffice against any alternative. With all 15 true meanings represented, the sharp threshold falls to 401.
+
+[With the opposite-bit promise](OPPOSITE.md), all 120 ordered meaning contacts can occur on each side and as many as 232 leaf parities can be shared. The bound is sharp.
