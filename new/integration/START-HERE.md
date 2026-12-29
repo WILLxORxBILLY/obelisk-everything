@@ -1,6 +1,6 @@
 # What can change while every profile stays fixed?
 
-**Newest reduction** · [Six without a probe promise](Six.md). The full response is equivalent to a permutation with an even sign set. Of 376,740 six-edge banks, 376,124 fail. [Two shapes remain](Runs.md), both sufficient when the duplicate-edge runs have a common reduction. [Lean collisions](Six.lean) · [Enumeration](logs/six19.txt).
+**Newest reduction** · [Six without a probe promise](Six.md). The full response is equivalent to a permutation with an even sign set. Of 376,740 six-edge banks, 376,124 fail. [Two shapes remain](Runs.md), both sufficient when the duplicate-edge runs have a common reduction. [Unrestricted search](Horizon.md) excludes collisions through combined length 32 on the six-leaf star and 22 on the two-star bank. Even [all eight original seed histories](Six.md#even-the-eight-seed-histories-can-fail-together) can fail together. A sufficient six would require at least two constructed targets. [Lean collisions](Six.lean) · [Enumeration](logs/six19.txt).
 
 **Synchronization** · [Three histories recover their own common order](Triangle.md). Run the same word on two positive partners and their product. Each reported name heads two of the three remaining lists. This recovers their joint positive sequence without timestamps or links between occurrences. In the duplicated-tree family below, three separate target histories are necessary and sufficient for the hidden bit conditional on the one-probe answers. Without those answers the eight-site minimum is six or seven.
 
@@ -15,4 +15,4 @@
 * [Crossings and closed runs](Crossings.md). Invariant firing parity is governed by H. A closed profile can carry the common extra bit only outside the positively attained targets.
 * [Limit of unification](Interfaces.md). A reciprocal history used as its own probe cannot implement even one visible fixed actor that becomes active after silence under the stated correspondence.
 
-These are statements about available words and specified answers. They impose no rule selecting, executing, weighting or continuing a word. [Replay and limitations](Replay.md) · [Latest combined proof log](logs/lean-six19.txt) · [Open problems](Frontier.md)
+These are statements about available words and specified answers. They impose no rule selecting, executing, weighting or continuing a word. [Replay and limitations](Replay.md) · [Latest combined proof log](logs/lean-seedbank.txt) · [Open problems](Frontier.md)

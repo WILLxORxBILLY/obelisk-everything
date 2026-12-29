@@ -24,7 +24,7 @@ using the signs just before the step. The last parenthesis is precisely the chan
 $$
 Zf=L(u+v)+h\big( u\cdot b + z(|b|/2\bmod 2)\big).
 $$
-Conversely use z=0 and singleton labellings. The incidence gives the final site of every token, and the F coefficient gives each sign. Neither direction assumes these columns can be manufactured as old targets. [Arithmetic replay](signed.py) tests every column on all length-three words and on both sides of all 19 certificates.
+Conversely use z=0 and singleton labellings. The incidence gives the final site of every token, and the F coefficient gives each sign. Neither direction assumes these columns can be manufactured as old targets. [Sign.lean](Sign.lean) checks the Boolean transfer on a marked exchange and the accumulated sign formula for every list of token events. The interpretation of the two accumulators and the permutation argument are written proofs. [Arithmetic replay](signed.py) tests every column on all length-three words and on both sides of all 19 certificates.
 
 ### Exact residual question
 
@@ -58,3 +58,18 @@ The collisions persist after arbitrary common suffixes. The target pairs coincid
 The search inserted EF blocks in either of two copies of a common word. Each such block restores site positions and marks the two tokens then on 13. A target crossing that token pair gets two entries. While a list has an unmatched EF block, the search only allows common commands silent on it. The next block touching that list must cancel the outstanding entries on the other copy. This sufficient construction found 17 witnesses. No completeness implication is assumed. The [first search](logs/pulse-search.txt) tracked parity alone, insufficient to certify literal list equality. The second searched directed discrepancies and the resulting words were checked from scratch.
 
 [A broader search](Runs.md) settles two more shapes and excludes a whole class of collisions on the remaining two. The unresolved alternative is a proof for any one surviving shape on all finite words, or a collision for each. A finite unsuccessful word search proves neither. In particular a high-degree center does not automatically give a majority decoder. On five sites with A=12, B=34, E=F=13, G=15, center 4 and leaves 2,3,5, BAEFAGEF and EFBAAEFG have equal lists but different F participation at the center. The [triangle decoder](Triangle.md) used a specific product relation missing from that star.
+
+## Even the eight seed histories can fail together
+
+The restriction to fixed **original names** has a definitive negative answer. The following equal-length words give identical named firing lists on A through H simultaneously.
+
+```
+ABCDGEHDEFHBDEFGCAEFGH
+ABCDGEHDHEFBDGCEFAGHEF
+```
+
+This is the shape 273 collision with the same eight-command prefix. [SeedBank.lean](SeedBank.lean) checks equality on every row and unequal responses at the column touching A alone. [Direct verification](seedbank.py) checks that the difference on every column is the full nonzero wedge r∧h and displays [the eight lists](logs/seedbank.txt). The two words even have the same multiplicities. The result applies to any selection of the seeds as separate targets, regardless of repetitions.
+
+For the unrestricted six-history problem **at least two constructed pairs would be necessary**. A six-leaf star contains at most three seed pairs by maximum degree. Two disjoint three-leaf stars contain at most four. Indeed only sites 1 and 3 have degree three in the simple seed tree, and they are adjacent, so using all three incident edges at one precludes using the other as a center. In that case any available other center of degree two must be 5 or 7. With 1 used fully, 5 is already a leaf and one edge at 7 leads to the used site 3. The case of 3 is symmetric. Thus a full three-edge center can contribute at most one further seed edge in the other star.
+
+The geometric preparation counts are attainable. Take centers 1,3 with leaves 2,5,6 and 4,7,8. The two extra targets 16 and 38 are obtained by the positive products of G with C and H with D. For the single star take the six pairs joining site 1 to sites 2 through 7. In addition to seeds 12,13,15, make 14 from 13 and 34, 16 from 15 and 56, and 17 from 13 and 37. These are minimum preparatory products for the shapes. Unrestricted sufficiency of either shape remains open.

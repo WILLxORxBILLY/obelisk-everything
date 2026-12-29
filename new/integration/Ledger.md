@@ -135,3 +135,9 @@ The other changes limit what can be inferred about execution.
 * 326fc2a algorithm-20261223/ALGORITHM.md row 69 gives braid forcing with separation. The passage identity alone does not prove completeness of local rewrites of histories. 12d4219 open-questions/CURIE.md withdraws the earlier unrestricted symmetry reading. Relabelling the bank in Six is implemented by a common prefix. No symmetry of sampling or choice is assumed.
 
 [Observation 21](pins/21.tsv). Six → [Runs](Runs.md) adds two collisions, the common reduction exclusion and a matching-component criterion. The Lean list now checks 19 shapes. The exclusion uses a Python fixed point. The other heads include f2b93c5 on double orthogonality and 68e2c37 continuation/Feedback.md on consistent self-testing in the history monoid. Neither provides the missing event order for free here.
+
+[Observation 22](pins/22.tsv) · [updated inventory](pins/inventory-22.txt). [Horizon](Horizon.md) uses the signed-permutation reduction for a finite two-word search, with a known failing bank as a control. Sign.lean checks the marked transfer and accumulator identities, with no axioms in their dependency report. The complete search is C++.
+
+45d3b56 events/Start.md separates an actual performed event from an occurrence while checking a model. The six records are conditional on performance. At 4d1e506 algorithm-20261223/checks/produce_count.log, terminal tests and fixed readers yield different counts. Here too a fixed set of six lists is a specific interface. Extending it by a terminal comparison would change the question.
+
+Six.fails273 → common prefix ABCDGEHD → [Six.seed_failure](SeedBank.lean). This stronger collision eliminates every bank using only starting names, with both duplicates retained. The two surviving shapes require at least two and three preparatory products respectively for the two stars and the single star.

@@ -1,0 +1,34 @@
+from itertools import combinations
+import sys
+k=int(sys.argv[1])
+roots=[(0,)*(k-i)+(1,)*(k-2+i)+(i,) for i in (0,1)]
+# site order [leaves...,hole], 0 means opposite center; correct counts: k opposite
+def nx(s):
+ for i,x in enumerate(s):
+    if not x:
+        yield i,tuple(1-a if j!=i else 0 for j,a in enumerate(s))
+def event(s,i,c):
+ # same side at start means 1. if c in [0,1] center side. shared start (both=c), then move from c. opp start then move c to matching side.
+ return tuple('' if j==i or a==0 and j!=i and False else str(2*c+a) for j,a in enumerate(s[:-1]))
+def low(s):
+ for i,j in combinations(range(len(s)),2):
+    if s[i]!=s[j]:
+        yield (i,j),tuple(a^(t in (i,j)) for t,a in enumerate(s))
+def emit(s,ij,c):
+ return tuple(str(2*(c^a^1)+a) if j in ij else '' for j,a in enumerate(s[:-1]))
+def dfs(root,L):
+ d={}
+ def go(s,c,l,w):
+    if l in d:
+        if d[l][1]!=c:print('hit',root,l,d[l],w,c,flush=True);sys.exit()
+        return
+    d[l]=w,c
+    if len(w)==L:return
+    for i,q in nx(s):
+        go(q,c^1,tuple(x+y for x,y in zip(l,event(s,i,c))),w+[i])
+    for ij,q in low(s):
+        go(q,c,tuple(x+y for x,y in zip(l,emit(s,ij,c))),w+[ij])
+ go(root,0,('',)*(len(root)-1),[])
+ return len(d)
+for L in range(2,7):
+ for r in roots:print(L,r,dfs(r,L),flush=True)
