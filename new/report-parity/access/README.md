@@ -13,3 +13,7 @@ With recorded comparisons, [attainable actors alone](ACTORS.md) suffice to recov
 [One moving target](TURN.md) gives a stronger positive result. With the unknown as a repeatedly usable **actor**, fixed old turns suffice for any prescribed answer on a finite list of attainable inputs in a connected profile geometry larger than the triangle. Only one final comparison is needed. The sequence is a mathematical witness. A choice to enact it does not follow.
 
 [Six explicit turn-only words](native/WORD.md) verify this distinction in the original dictionary. For example start at A, use `C X C B X C X B C D X B` with X the unchanged input actor, then compare with E. This reads the C coefficient on all 15 attainable inputs. No intermediate answer is supplied to the word.
+
+[What the witness distinguishes](WITNESS.md) depends on the geometry. In the pair geometries, a distinguished triangle admits a unique extra marking invariant under every symmetry preserving it. In the full nonzero space at rank six or higher, even two ordered witnesses admit none. Symmetry of a marking does not by itself provide a test.
+
+[The original two-sided interface](PORT.md) also admits a reversible exchange in which both participants change on every positive encounter while one side can never distinguish two starting values of an extra marking. This tests what crosses a particular port.

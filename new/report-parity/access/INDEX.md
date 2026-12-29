@@ -16,3 +16,7 @@ Use [verify.py](verify.py) with Lean 4.36.0 and Python 3.10 or later. Run `pytho
 [One-target interpolation](TURN.md) · [Words.lean](Words.lean) · [Interpolate.lean](Interpolate.lean) · [isolated replay](logs/words.txt). Use the runner with `Interpolate`. The two files contribute 13 dependency reports. The general theorem concerns total F18 turn words. The three-point lower bound is a paper proof.
 
 [Word.obl](native/Word.obl) · [six fixed words](native/WORD.md) · [Lean bridge](native/WordRows.lean) · [replay](native/word.log). Twelve judgments and twelve reversal controls. The generated proof and bridge add 27 dependency reports. The same [rebuild](native_replay.py) checks both programs. The minima are breadth-first search results in the two stated classes. See [word.py](native/word.py).
+
+[Stabilizers of a witness](WITNESS.md) · [script](witness.py) · [results](logs/witness.txt). The general classification is by hand. Use `python3 -IB witness.py | diff -u logs/witness.txt -`.
+
+[Port counterexample](PORT.md) · [proof](Port.lean) · [18 reports](logs/Port.log) · [original 224 reports](logs/Obl.log) · [replay](logs/port.txt). Use the runner with `Port`. Imports [Obl.lean](../../../obl-20261223/checks/Obl.lean#L344-L404) unchanged. One receiver uses the specified seven-contact interface. Its state is a controller, and only the sender is required to implement the F18 profile turn.
