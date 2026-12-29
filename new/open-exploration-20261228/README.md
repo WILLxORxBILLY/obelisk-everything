@@ -1,6 +1,6 @@
 # What recoverability can force
 
-**[Can continued existence force preservation?](existence/README.md)** Once any two columns merge, every continuing six-site run has to keep the third apart. [Classification](existence/Hexagon.md) · [Lean](existence/Hexagon.lean)
+**[Can continued existence force preservation?](existence/README.md)** Once any two columns merge, every continuing six-site run has to keep the third apart. [Classification](existence/Hexagon.md) · [Lean](existence/Hexagon.lean) · [Self-produced contacts](existence/Fresh.md) · [Memory cost](existence/Memory.md)
 
 **[Do internal dependencies force preservation?](dependence/README.md)** Every defining equation survives while previously distinct future experiments merge. [Native turns](dependence/Frames.obl) · [Exact guard theorem](dependence/Guards.md) · [Three factors](dependence/Three.md) · [Finite criterion](dependence/Context.md) · [One crossing](dependence/Phases.md)
 

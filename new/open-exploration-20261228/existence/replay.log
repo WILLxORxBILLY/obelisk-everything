@@ -2,6 +2,7 @@ Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246c
 'Hexagon.reduction' depends on axioms: [propext, Quot.sound]
 'Hexagon.test' depends on axioms: [propext, Quot.sound]
 'Hexagon.forever' depends on axioms: [propext, Quot.sound]
+'Fresh.protect' depends on axioms: [propext, Classical.choice, Quot.sound]
 Python 3.12.14
 raw 64 maps ['', 'C', 'R', 'CC', 'CR', 'RC', 'RR', 'CRR', 'RCR', 'RRC', 'RCRR', 'RRCR', 'RRCRR'] reachable 13 movement classes 5
 columns initial pairs 78 surviving sets of size 2,3,4,5 [33, 19, 4, 0]
@@ -15,6 +16,17 @@ ports 4 graphs 64 viable 0 mixed 0
 ports 5 graphs 1024 viable 60 mixed 0
 ports 6 graphs 32768 viable 1800 mixed 360
 15 ports 14 reachable 8 future classes
+four native inputs, c=0 a=1 b=2 [(2, 0, 1, 2), (1, 0, 1, 2), (0, 2, 1, 2), (0, 1, 1, 2)]
+n 4 raw with last openings 37 live 30 max tags for one send 4 for whole menu 4
+n 5 raw with last openings 220 live 130 max tags for one send 4 for whole menu 6
+n 6 raw with last openings 495 live 255 max tags for one send 4 for whole menu 8
+n 7 raw with last openings 966 live 441 max tags for one send 4 for whole menu 10
+n 8 raw with last openings 1708 live 700 max tags for one send 4 for whole menu 12
+n 9 raw with last openings 2808 live 1044 max tags for one send 4 for whole menu 14
+Fresh.obl 14 passed and individually reversed
+   [0, 1]
+   [0, 1]
+   [0, 2]
 Pair.obl 10 passed and individually reversed
    [0, 1]
    [0, 4]

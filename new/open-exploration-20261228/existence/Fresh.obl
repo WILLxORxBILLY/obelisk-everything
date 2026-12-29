@@ -1,0 +1,52 @@
+# Four preparations. At the common endpoint slots are (c,c,a,b).
+# Required next sends, in order, are A->U, B->U, A->V, B->V.
+model Four {
+ port [a,b]
+ compare = [[0,1],[1,0]]
+}
+c = turn(a,b)
+# Rows start with U or V equal to the second actor (b or a).
+# The other of U,V acts first. All steps are actual turns.
+case firstU = [b,a,c,c]
+case firstV = [c,c,b,a]
+ba = turn(c,b)
+ab = turn(c,a)
+case middleU = [ba,ab,c,c]
+case middleV = [c,c,ba,ab]
+case nowU = [turn(b,ba),turn(a,ab),c,c]
+case nowV = [c,c,turn(b,ba),turn(a,ab)]
+read pos1 = other(change(compare(a,firstU),compare(b,firstV)),change(compare(b,firstU),compare(a,firstV)))
+read ua = compare(a,middleU)
+read ub = compare(b,middleU)
+read va = compare(a,middleV)
+read vb = compare(b,middleV)
+read prior = [ua,ub,va,vb]
+read ac = compare(a,nowU)
+read bc = compare(b,nowU)
+read ad = compare(a,nowV)
+read bd = compare(b,nowV)
+read current = [ac,bc,ad,bd]
+read fresh = [other(ac,ua),other(bc,ub),other(ad,va),other(bd,vb)]
+read toV = [0,0,1,1]
+read byB = [0,1,0,1]
+read send = [toV,byB]
+read same = [1,1,1,1]
+case secondActor = [b,a,b,a]
+case secondTarget = [ba,ab,ba,ab]
+case initialTarget = [b,a,b,a]
+read newly = other(change(compare(a,secondActor),compare(b,secondTarget)),change(compare(b,secondActor),compare(a,secondTarget)))
+read old = other(change(compare(a,secondActor),compare(b,initialTarget)),change(compare(b,secondActor),compare(a,initialTarget)))
+prove force(same,1,old,0)
+prove force(same,1,newly,1)
+prove force(same,1,pos1,1)
+prove force(same,1,ac,1)
+prove force(same,1,bc,1)
+prove force(same,1,ad,1)
+prove force(same,1,bd,1)
+prove covers(same,current)
+refute covers(current,send)
+refute covers([current,toV],send)
+refute covers([current,byB],send)
+prove covers([current,prior],send)
+prove covers(fresh,send)
+prove covers(send,fresh)

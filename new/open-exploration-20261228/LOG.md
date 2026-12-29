@@ -160,3 +160,9 @@ Open questions. Can the linear feasibility criterion be replaced by a closed des
 ## 33 · The difference between two available alternatives can already be gone
 
 [Closed contact tables](existence/Gamma.md). Apply the archived ready guard over all ordered pairs, with no waiting or external supply. An exhaustive census puts the first coexistence of indefinite and terminating histories at six ports. In a 15-port example every indefinite history preserves a difference between the future permissions of P and Q. A legal departure makes those permissions identical while both sends remain available. This compares their actual legal futures, with the underlying graphs still unequal. No assertion of fresh handoffs in this example. [Replay](existence/Gamma.py)
+
+## 34 · Follow only contacts the expression has just produced
+
+[Single missing pair](existence/Fresh.md). Under the archived new-contact condition, with no additional degree rule, every indefinite history chooses a receiver among the two initially nonadjacent participants and never changes it. All comparisons in the complementary clique survive forever. Lean checks necessity for arbitrary vertex types. Requiring only that every turn create a contact would fail.
+
+[Operational cost](existence/Memory.md). Taking over from any surviving prefix needs four supplementary values above the current labeled graph. Retaining every continuing option takes 2(n−2) once underway. Directing the run from birth instead takes two values on four and five vertices and one from six onward, with a common labeled rule for all these starts at a given size. The distinction from anonymous selection matters. Checked on the closed graphs through nine vertices. The native four-slot witness has identical literal values after incompatible histories.
