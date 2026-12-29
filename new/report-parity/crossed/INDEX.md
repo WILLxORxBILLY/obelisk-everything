@@ -32,3 +32,11 @@ Omit module names for all local proofs. The driver requires the base commit and 
 [Lean build](logs/encounter.txt) · [native scope](native/CROSSED.md) · [program](native/Crossed.obl) · [receipt](native/Crossed.json) · [certificate](native/Crossed.cert.lean) · [85 reports](native/Crossed.lean.log) · [dictionary census](native/CrossedRows.lean) · [3 reports](native/CrossedRows.lean.log) · [runner](native/crossed.py) · [log](native/crossed.log)
 
 The native replay uses the [previously audited stand-in](../FIRST-SESSION.md). All 37 judgments pass and all 37 individually reversed judgments fail at their intended index. Raw `certify` exits 2 because StandardComplexity is unavailable. Exactly that unused import is removed in the checked export. A native finite example and a verified certificate do not prove correctness of the compiler.
+
+## Retained worlds in the original framework
+
+[Argument and scope](state/README.md) · [six-site classification](state/CENSUS.md) · [enumeration](state/census.py) · [output](state/census.txt)
+
+Run `python3 -IB state/verify.py` with **Lean 4.15.0** on PATH. The [driver](state/verify.py) retrieves Bit, Start and State intact from `9e2ebc5e9f491490d55e74263c7b9d357b3c11b7`. This is the source's original release. Start uses an older `List.mem_cons_self` signature and does not compile unchanged on 4.36. The [clean log](state/build.txt) includes all six source digests, statuses and dependency reports. No changes to the historical modules. The [retention theorem](state/Retained.lean) has [8 reports](state/Retained.log), [persistence](state/Persistence.lean) has [5](state/Persistence.log), and [one-step sufficiency](state/Active.lean) has [2](state/Active.log). Run `python3 -IB state/census.py` separately.
+
+With Lean 4.36.0 restore the native command above substituting `native/worlds.py`. [Scope](native/WORLDS.md) · [program](native/Worlds.obl) · [receipt](native/Worlds.json) · [certificate](native/Worlds.cert.lean) · [33 reports](native/Worlds.lean.log) · [edge counts](native/WorldRows.lean) · [3 reports](native/WorldRows.lean.log) · [runner](native/worlds.py) · [log](native/worlds.log). All 17 pass and all 17 reversals fail. The same raw export limitation applies.

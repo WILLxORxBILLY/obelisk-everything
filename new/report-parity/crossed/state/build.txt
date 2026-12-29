@@ -1,0 +1,39 @@
+Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release) 9e2ebc5e9f491490d55e74263c7b9d357b3c11b7
+lean -j2 -DwarningAsError=true
+exit 0 Bit.lean 42a0ebb32e02492c857356024e3586d4501f7e282c4be7edbc584ac910654c61
+'Bit.noCopy_nameless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bit.go_or_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bit.all_alike' depends on axioms: [propext]
+'Bit.one_bit' depends on axioms: [propext, Quot.sound]
+'Bit.forced_for_ever' depends on axioms: [propext, Quot.sound]
+exit 0 Start.lean 0cdea3f937fc31d923d883d9190c001b4f58e384a34c987a70a86e19a7192188
+'Start.no_last_act' does not depend on any axioms
+'Start.even_start' depends on axioms: [propext, Quot.sound]
+'Start.least_start' depends on axioms: [propext, Quot.sound]
+'Start.noCopy_frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Start.cannot_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 State.lean 948086229d153b4c89138a9cb61f9d5cef42afe8a7cb67f2809a5702618230a9
+'State.state_is_which' depends on axioms: [propext, Quot.sound]
+'State.one_law' depends on axioms: [propext, Quot.sound]
+'State.least' depends on axioms: [propext, Quot.sound]
+'State.stays_T' depends on axioms: [propext]
+'State.met' depends on axioms: [propext]
+exit 0 Retained.lean a66f5c8b111c31b6630c0ee4cc6c91c6786ad3f18db5774effa224e9c9e04c4d
+'Retained.one' does not depend on any axioms
+'Retained.scheduled' depends on axioms: [propext]
+'Retained.valid' depends on axioms: [propext]
+'Retained.crossing' depends on axioms: [propext]
+'Retained.iff_sets' depends on axioms: [propext, Quot.sound]
+'Retained.necessary' depends on axioms: [propext, Quot.sound]
+'Retained.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Retained.exact_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 Persistence.lean 94573a3b77483a7b1efeefa79f42211899df3c4cb12bdcad39c089876c14f204
+'Retained.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Retained.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Retained.after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Retained.all_prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Retained.three_seeds' depends on axioms: [propext, Quot.sound]
+exit 0 Active.lean a7760da438b441316234a8880181685335b19ba1a350780683ce47af6d0389e9
+'Retained.need_mid' depends on axioms: [propext, Quot.sound]
+'Retained.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS

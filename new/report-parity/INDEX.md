@@ -88,3 +88,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 ## Original crossing and trace futures
 
 [Profile theorem and one-bit obstruction](crossed/README.md) · [Sources and replay](crossed/INDEX.md) · [Smallest nontrivial plane](crossed/native/CROSSED.md)
+
+[Retained-meaning criterion using the framework's State.lean](crossed/state/README.md) · [All 32,768 sets](crossed/state/CENSUS.md)

@@ -44,3 +44,7 @@ Conversely the parity of every fixed word is one initial comparison. If the tail
 ## Exact boundary for any view of this bit
 
 Fix a start and let the view be any function $v$ of the target and the accumulated bit, initially zero. Equality of the two crossed future rows after **every** prefix holds exactly when the answer after every word $w$ is $v(T_w x,0)$. For a nonisolated start the loop above switches the bit there. Applied before any $w$, it forces equality for both phases at every reachable endpoint. Isolated starts never change. Conversely an endpoint answer respects the original transformation identity. [Views.factors](Views.lean) proves both directions. This conclusion concerns views of this particular pair of coordinates. It does not classify all functions on free traces.
+
+## Keeping all present meanings
+
+[The framework's retained-state test](state/README.md) gives a second counterexample without an extra bit. Both constructions are legal in the original `State.Can` semantics. They agree on the final target, yet their six retained items have 11 versus 10 active pairs. The exact criterion for equality in every active-input crossing is that every positive pair missing its sum be isolated from all other present meanings.

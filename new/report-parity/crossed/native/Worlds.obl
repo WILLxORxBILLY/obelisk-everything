@@ -1,0 +1,68 @@
+# Port order and the two-wire labels are X=XI, Y=ZZ, A=IX, D=ZI.
+# Keep all seeds. Each of the two active target steps adds a new item.
+model Worlds {
+  port [X,Y,A,D]
+  compare = [[0,1,0,1],[1,0,1,0],[0,1,0,0],[1,0,0,0]]
+}
+origin = other(X,X)
+crossed = turn(A,X)
+midL = turn(X,Y)
+endL = turn(A,midL)
+midR = turn(A,Y)
+endR = turn(crossed,midR)
+
+# The actor preparation is silent. The four target steps are active.
+silent = compare(A,X)
+stepL = compare(X,Y)
+nextL = compare(A,midL)
+stepR = compare(A,Y)
+nextR = compare(crossed,midR)
+read activity = [silent,stepL,nextL,stepR,nextR]
+read isTarget = [0,1,1,1,1]
+prove force(isTarget,0,activity,0)
+prove force(isTarget,1,activity,1)
+
+# Equality of profiles by their answers on all four ports.
+read zero = origin
+read actorGap = other(crossed,X)
+read finalGap = other(endL,endR)
+read midGap = other(midL,midR)
+prove force(zero,0,actorGap,0)
+prove force(zero,0,finalGap,0)
+refute force(zero,0,midGap,0)
+case mids = [midL,midR]
+read meetD = compare(D,mids)
+prove force([0,1],0,meetD,1)
+prove force([0,1],1,meetD,0)
+
+# Compare two distinct six-item case domains in corresponding order.
+case left = [X,Y,A,D,midL,endL]
+case right = [X,Y,A,D,midR,endR]
+read XL = compare(X,left)
+read YL = compare(Y,left)
+read AL = compare(A,left)
+read DL = compare(D,left)
+read ML = compare(midL,left)
+read EL = compare(endL,left)
+read XR = compare(X,right)
+read YR = compare(Y,right)
+read AR = compare(A,right)
+read DR = compare(D,right)
+read MR = compare(midR,right)
+read ER = compare(endR,right)
+prove perp([XL,YL,AL,DL])
+prove perp([XR,YR,AR,DR])
+
+# Exactly one undirected edge changes. Test the full matrix, including
+# both orientations. The changed edge is present only on the left.
+read none = compare(origin,left)
+read atD = [0,0,0,1,0,0]
+read atM = [0,0,0,0,1,0]
+prove force(none,0,other(XL,XR),0)
+prove force(none,0,other(YL,YR),0)
+prove force(none,0,other(AL,AR),0)
+prove force(none,0,other(other(DL,DR),atM),0)
+prove force(none,0,other(other(ML,MR),atD),0)
+prove force(none,0,other(EL,ER),0)
+prove force(atM,1,DL,1)
+prove force(atM,1,DR,0)
