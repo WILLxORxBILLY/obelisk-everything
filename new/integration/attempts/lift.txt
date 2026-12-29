@@ -1,0 +1,23 @@
+from pulse import *
+from collections import deque
+import sys
+T=graphs[int(sys.argv[1])]
+cut=[sum(1<<i for i,(a,b) in enumerate(T) if ((d>>a)^(d>>b))&1) for d in range(256)]
+todo=deque()
+seen={}
+for p in permutations(N):
+    if p[0]<p[2]:
+        todo.append((p,(1<<p[0])^(1<<p[2]),p,'*'))
+while todo:
+    p,d,start,w=todo.popleft()
+    if d==0 or (p,d) in seen:continue
+    if not cut[d]:
+        print('goal',start,w,p,d,flush=True);break
+    seen[p,d]=1
+    for k,(i,j) in enumerate(ed):
+        if k==5:continue
+        c=(1<<p[i])^(1<<p[j])
+        if k!=4 and cut[c]&cut[d]:continue
+        v=list(p);v[i],v[j]=v[j],v[i]
+        todo.append((tuple(v),d,start,w+chr(65+k)))
+        if k==4:todo.append((p,d^c,start,w+'*'))

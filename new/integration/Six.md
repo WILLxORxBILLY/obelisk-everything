@@ -2,7 +2,7 @@
 
 ## 1. What is forced
 
-Of 376,740 six-edge banks on eight labelled sites, **373,604 fail**. Four graph shapes account for the 3,136 remaining labelled banks. This is a reduction of the unbounded problem. A surviving shape needs a proof for arbitrary words before it can be counted as sufficient.
+Of 376,740 six-edge banks on eight labelled sites, **376,124 fail**. Two graph shapes account for the 616 remaining labelled banks. This is a reduction of the unbounded problem. A surviving shape needs a proof for arbitrary words before it can be counted as sufficient.
 
 Take all finite chronological words on A,B,C,D,E,F,G,H = 12,34,56,78,13,13,15,37. For each of six fixed positive targets retain the ordered list of names that fire. The answer is the complete extension response Z. No endpoint information or extension answers are supplied. We test equality on every pair of words. Refer to the [seven-target proof](Triangle.md) for the upper bound.
 
@@ -24,7 +24,7 @@ using the signs just before the step. The last parenthesis is precisely the chan
 $$
 Zf=L(u+v)+h\big( u\cdot b + z(|b|/2\bmod 2)\big).
 $$
-Conversely use z=0 and singleton labellings. The incidence gives the final site of every token, and the F coefficient gives each sign. Neither direction assumes these columns can be manufactured as old targets. [Arithmetic replay](signed.py) tests every column on all length-three words and on both sides of all 17 certificates.
+Conversely use z=0 and singleton labellings. The incidence gives the final site of every token, and the F coefficient gives each sign. Neither direction assumes these columns can be manufactured as old targets. [Arithmetic replay](signed.py) tests every column on all length-three words and on both sides of all 19 certificates.
 
 ### Exact residual question
 
@@ -33,11 +33,9 @@ Each target is an edge of a graph on the initial tokens. Either positive lift ha
 | Shape identifier | Component shapes | Labelled count | Possible nonzero sign differences still to test |
 |---|---|---:|---|
 | 270 | Six-leaf star and singleton | 56 | All eight |
-| 271 | Five-leaf star with one arm extended once, and singleton | 1,680 | All eight |
-| 2 | Three-site path and four-leaf star | 840 | All eight |
 | 11 | Two three-leaf stars | 560 | Either star, or both |
 
-On the first three shapes it suffices to decide the parity of F contacts of **one** designated token from the six separate lists. The last shape needs one such bit per star. These are exact equivalences by the formula above. No one-probe hypothesis entered the reduction.
+On the six-leaf star it suffices to decide the parity of F contacts of **one** designated token from the six separate lists. The two-star shape needs one such bit per star. These are exact equivalences by the formula above. No one-probe hypothesis entered the reduction.
 
 ## 2. What is supplied
 
@@ -45,18 +43,18 @@ We count fixed targets. Repeated lifts carry the same information, so at most fi
 
 [The enumeration](six.py) forms the complete relabelling orbit of each representative, checks disjointness and compares their union with the distinct-signature test on every six-edge subset. One counterexample per orbit suffices. Prepend a common tree word realizing the required relabelling. This preserves list equality and unequal responses by invertibility. Starting lifts and changes of lift during routing have no effect on projected firings.
 
-[Concrete banks, rival words and distinguishing columns](logs/six.txt) give collisions for 17 of the 21 shapes. [Six.lean](Six.lean) checks each pair of six lists and a nonzero response discrepancy by reduction. The Python test also checks both lifts and all 256 columns. Shape numbers are just keys in [the input table](logs/pulses.txt), whose vertex numbers start at zero. The certificate report uses site numbers starting at one.
+[Concrete banks, rival words and distinguishing columns](logs/six19.txt) give collisions for 19 of the 21 shapes. [Six.lean](Six.lean) checks each pair of six lists and a nonzero response discrepancy by reduction. The Python test also checks both lifts and all 256 columns. Shape numbers are just keys in [the input table](logs/pulses.txt), whose vertex numbers start at zero. The certificate report uses site numbers starting at one.
 
 For example, use targets 24,26,28,13,15,37 and compare EFGH to GHEF. All six lists coincide. The column touching E alone gives different G coefficients. The flipped sign set is 1357. There is no need to restrict the answer to previously indistinguishable probe fibres.
 
 ## 3. The minimum repair
 
-On each ordered two-case domain in the certificate, the common record leaves both answers possible. The least twin is (0,1). One more binary reading suffices on that domain and zero cannot. The extra column and listener certify a difference of answers. They are not part of the six inputs. [Native test](Six.obl) evaluates 15 of the pairs sharing the same A-only column and E-only listener. It encodes equality of the six logs by a constant supplied record after the separate Lean checks. The native result is free in each case. [Receipt](logs/six.json).
+On each ordered two-case domain in the certificate, the common record leaves both answers possible. The least twin is (0,1). One more binary reading suffices on that domain and zero cannot. The extra column and listener certify a difference of answers. They are not part of the six inputs. [Native test](Six.obl) evaluates 17 of the pairs sharing the same A-only column and E-only listener. It encodes equality of the six logs by a constant supplied record after the separate Lean checks. The native result is free in each case. [Receipt](logs/six19.json).
 
-The collisions persist after arbitrary common suffixes. The target pairs coincide, so subsequent lists agree. An invertible suffix preserves distinct total transformations. These witnesses do not settle the cost on the four remaining shapes.
+The collisions persist after arbitrary common suffixes. The target pairs coincide, so subsequent lists agree. An invertible suffix preserves distinct total transformations. These witnesses do not settle the cost on the two remaining shapes.
 
 ## 4. The next irreducible reduction
 
 The search inserted EF blocks in either of two copies of a common word. Each such block restores site positions and marks the two tokens then on 13. A target crossing that token pair gets two entries. While a list has an unmatched EF block, the search only allows common commands silent on it. The next block touching that list must cancel the outstanding entries on the other copy. This sufficient construction found 17 witnesses. No completeness implication is assumed. The [first search](logs/pulse-search.txt) tracked parity alone, insufficient to certify literal list equality. The second searched directed discrepancies and the resulting words were checked from scratch.
 
-The unresolved alternative is a proof for any one surviving shape on all finite words, or a collision for each. A finite unsuccessful word search proves neither. In particular a high-degree center does not automatically give a majority decoder. On five sites with A=12, B=34, E=F=13, G=15, center 4 and leaves 2,3,5, BAEFAGEF and EFBAAEFG have equal lists but different F participation at the center. The [triangle decoder](Triangle.md) used a specific product relation missing from that star.
+[A broader search](Runs.md) settles two more shapes and excludes a whole class of collisions on the remaining two. The unresolved alternative is a proof for any one surviving shape on all finite words, or a collision for each. A finite unsuccessful word search proves neither. In particular a high-degree center does not automatically give a majority decoder. On five sites with A=12, B=34, E=F=13, G=15, center 4 and leaves 2,3,5, BAEFAGEF and EFBAAEFG have equal lists but different F participation at the center. The [triangle decoder](Triangle.md) used a specific product relation missing from that star.

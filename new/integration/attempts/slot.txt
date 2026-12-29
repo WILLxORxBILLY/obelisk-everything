@@ -1,0 +1,39 @@
+from pulse import *
+from itertools import product
+import ast
+for i,line in zip((2,271),open('/workspace/scratch/lift.log')):
+ p0=ast.literal_eval(line[5:29]);w=line.split()[9]
+ print(i,p0,w)
+ T=graphs[i]
+ def sims(r):
+    p=list(p0);sets=[];logs=[[] for _ in T]
+    for j,a in enumerate(r):
+        x,y=ed[ord(a)-65]
+        m={p[x],p[y]}
+        sets.append(m)
+        for k,t in enumerate(T):
+            if len(m & set(t))==1:logs[k].append(j)
+        p[x],p[y]=p[y],p[x]
+    return logs,sets
+ def check(u,v):
+    l,S=sims(u);r,U=sims(v)
+    if [len(t) for t in l]!=[len(t) for t in r]:return
+    g=nx.Graph()
+    for x,y in zip(l,r):
+        for a,b in zip(x,y):
+            if u[a]!=v[b]:return
+            g.add_edge(a,~b)
+    for cc in nx.connected_components(g):
+        if any((u[a] if a>=0 else v[~a])!='E' for a in cc):continue
+        z=set()
+        for a in cc:z^=S[a] if a>=0 else U[~a]
+        if z:return [''.join('F' if (j if k==0 else ~j) in cc else a for j,a in enumerate(t)) for k,t in enumerate([u,v])]
+    return 'no mark'
+ for signs in product((1,-1),repeat=w.count('*')-1):
+    z=(1,)+signs
+    def gen(b):
+        it=iter(z)
+        return ''.join(a if a!='*' else 'EE'*(next(it)==b) for a in w)
+    ans=check(gen(1),gen(-1))
+    if ans:
+        print('result',z,ans);break

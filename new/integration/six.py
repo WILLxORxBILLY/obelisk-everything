@@ -43,6 +43,12 @@ def mask(x):
 lifts = {t:sorted(x for x in S if mask(x)==t) for t in combinations(range(1,9),2)}
 def examples():
     for i,T,t in graph_table():
+        if i=='2':
+            yield i,bank(T,(0,3,1,5,6,4,2,7)),'FEGCHBGFEBCHFEFGADEFAHDGHEF','GCHFEBGBCFEHFGEFADAHEFDGH'
+            continue
+        if i=='271':
+            yield i,bank(T,(0,3,1,4,5,6,2,7)),'FEGCHFDHEFEAAFEGBGFE','GCHFEFDHEAFEAGFEBG'
+            continue
         if t[0]=='none':continue
         p,w,_=t
         U=w.replace('+','EF').replace('-','')
@@ -63,5 +69,5 @@ def test():
         counts.pop(i)
     counts.pop('insertion')
     print('unresolved shapes',counts,'labelled banks',sum(counts.values()))
-    assert set(counts)=={'270','271','2','11'}
+    assert set(counts)=={'270','11'}
 if __name__=='__main__':test()
