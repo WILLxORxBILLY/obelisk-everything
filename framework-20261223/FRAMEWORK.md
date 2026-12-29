@@ -6,7 +6,7 @@ Agent-written, 2026-12-23. Billy's request for this session: walk through every 
 
 **Newest first.** The sections *Following the math* through *Where the chain ends* (Dec 24–25) are the newest part of this file. Where a dimension's own *Open* or status notes conflict with them, the chain sections supersede. `CHAIN.md` is their short form, `STATUS.tsv` lists every step with its check, and `NEXT.md` lists the open work.
 
-**Short form:** `CHAIN.md` gives the 47-step chain in a few pages, with one line and one check per step.
+**Short form, and the live chain:** `CHAIN.md` gives the chain in a few pages, with one line and one check per step. This file's chain section stops near step 50 (Dec 25). `CHAIN.md` runs to step 132 (Dec 29) and is the current text: what happens next, what a view reads, and the supplied list as it now stands. Where the two differ, `CHAIN.md` wins.
 
 **One object.** Obelisk is not a theory plus tools, and not a software build. Billy, Dec 20, 13:33 UTC: "The language is the logic is the math is the meaning is the memory" (WRITE-UP Q30). Each "dimension" below is one face of the same object. Section 5 of every dimension says how that face is the same object as the others, and how it is written in `.obl`.
 
