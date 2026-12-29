@@ -1,0 +1,18 @@
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+8dc7c6d394085f0f0aead85549e2c778dcc67b6127b956d98876312949177f71  Probe.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Probe.olean Probe.lean
+'TwoProbes.linear' depends on axioms: [propext]
+'TwoProbes.append' depends on axioms: [propext]
+'TwoProbes.charge' depends on axioms: [propext]
+'TwoProbes.silent_zero_charge' depends on axioms: [propext]
+'TwoProbes.transpose' depends on axioms: [propext]
+'TwoProbes.tomography' does not depend on any axioms
+exit 0
+f00d63379004d7c84d1a6f29d639906dd549cb86c201317de8e558cd64f771db  Bound.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Bound.olean Bound.lean
+'MomentTest.test_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentTest.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentTest.match_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentTest.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
