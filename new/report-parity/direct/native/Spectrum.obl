@@ -1,0 +1,53 @@
+# A and B at depth one. The right operands in the two paths
+# are X,(A*Y) and X,A,Y. Each turn here fires.
+model Spectrum {
+  port [X,Y]
+  compare = [[0,1],[1,0]]
+}
+A = turn(Y,X)
+B = turn(X,Y)
+W = turn(Y,A)
+H = turn(X,A)
+J = turn(X,B)
+P = turn(W,H)
+Q = turn(W,J)
+L = turn(A,H)
+M = turn(A,J)
+S = turn(Y,L)
+T = turn(Y,M)
+case before = [X,Y,A,A,B,H,J,H,J,L,M]
+case actor = [Y,X,Y,X,X,W,W,A,A,Y,Y]
+case ends = [A,B,P,Q,S,T]
+read endX = compare(Y,ends)
+read endY = compare(X,ends)
+prove force([0,0,0,0,0,0],0,endX,1)
+prove force([0,0,0,0,0,0],0,endY,1)
+case levelTwo = [H,J]
+case levelThree = [L,M]
+prove force([0,0],0,compare(X,levelTwo),1)
+prove force([0,0],0,compare(Y,levelTwo),0)
+prove force([0,0],0,compare(X,levelThree),0)
+prove force([0,0],0,compare(Y,levelThree),1)
+
+word qX = word("iX")
+word qY = word("iZ")
+word qA = enact(qX,qY)
+word qB = enact(qY,qX)
+word qW = enact(qA,qY)
+word qH = enact(qA,qX)
+word qJ = enact(qB,qX)
+word qP = enact(qH,qW)
+word qQ = enact(qJ,qW)
+word qS = enact(enact(qH,qA),qY)
+word qT = enact(enact(qJ,qA),qY)
+word invA = enact(qA,"inv")
+case words = [qA,qB,qP,qQ,qS,qT]
+aSign = enact(enact(qA,invA),"sign")
+bSign = enact(enact(qB,invA),"sign")
+pSign = enact(enact(qP,invA),"sign")
+qSign = enact(enact(qQ,invA),"sign")
+sSign = enact(enact(qS,invA),"sign")
+tSign = enact(enact(qT,invA),"sign")
+read signed = [aSign,bSign,pSign,qSign,sSign,tSign]
+prove force([0,1,0,1,0,1],0,signed,0)
+prove force([0,1,0,1,0,1],1,signed,1)

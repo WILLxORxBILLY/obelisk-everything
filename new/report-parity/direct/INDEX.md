@@ -52,3 +52,9 @@ Use Lean 4.36.0 on PATH. Supply the directory containing the compiled `ForceDict
 ## Any finite list of right turns
 
 [Result](REUSE.md#every-finite-sequence-of-right-turns) · [Paths.lean](Paths.lean) and [8 reports](logs/Paths.log) · [build through this increment](logs/paths.txt). To reproduce this transcript in later checkouts, run `python3 -IB verify.py Core Depth Leaves Minimum Paths ReturnTest Reuse Routes SignedMin`. The proof uses the finite tag theorem and induction on lists of arbitrary length.
+
+## Exact depth sets
+
+[Argument](SPECTRUM.md) · [Spectrum.lean](Spectrum.lean) and [6 reports](logs/Spectrum.log) · [isolated build](logs/all.txt) with `python3 -IB verify.py`. The positive extensions and impossibility of depth two concern legal trees in the original syntax. Their implications for arbitrary lasting readings require the two indicated seed hypotheses.
+
+[Spectrum.obl](native/Spectrum.obl) · [receipt](native/Spectrum.json) · [certificate](native/Spectrum.cert.lean) and [38 reports](native/Spectrum.lean.log) · [bridge](native/SpectrumRows.lean) and [3 reports](native/SpectrumRows.lean.log) · [runner](native/spectrum.py) and [log](native/spectrum.log). Run `python3 -IB native/spectrum.py /path/to/kernel /path/to/obelisk-lang` with the same prerequisites and import limitation as above. The 8 judgments and 8 negative controls concern the finite representatives at depths one, three and four. The induction for all depths is in the 4.15.0 proof.

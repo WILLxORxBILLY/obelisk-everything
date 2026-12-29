@@ -61,3 +61,7 @@ The [twelve-state example](native/TWELVE.md) reaches the bound with both makers 
 [The exact failure list](REUSE.md#where-can-a-carrying-equation-fail) applies to every actor and every active pair of legal trees under the same seed hypotheses. Only an actor over $Z$ acting on the two literal leaves in a failed order can witness a failure. A made copy of either seed answer would force both equalities.
 
 [Every finite list of right turns](REUSE.md#every-finite-sequence-of-right-turns) that fires at least once makes exactly the same distinctions on the $Z$ fibre as one right product against $x$. Lists silent throughout preserve the initial answer.
+
+## Exact depths
+
+[The depth theorem](SPECTRUM.md) makes the recurrence criterion sharp. With right carrying by both seeds, a failed direct answer occurs **only at depth one**. A passing answer occurs at depth one and **every depth from three onward**. Either answer can be extended along active products by two or three layers at a time, retaining the original tree as a subtree. The extended answer always agrees with the longer form. Depth two is impossible for any $Z$ construction, even before imposing the seed hypotheses.
