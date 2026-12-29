@@ -32,3 +32,10 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o C
 'Counts.double_census' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Counts.census_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
+f8311289ff2f8439aef8cc3650fddb23e7189c3a75dd69fc660eb16f4ca52c3d  Repair.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Repair.olean Repair.lean
+'Repair.cover' depends on axioms: [Classical.choice]
+'Repair.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Repair.safe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Repair.full_memory' depends on axioms: [propext]
+exit 0

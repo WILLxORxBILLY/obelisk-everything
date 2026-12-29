@@ -9,7 +9,7 @@ lean --version
 build=$(mktemp -d "${WORKDIR:-${TMPDIR:-/tmp}}/threshold.XXXXXXXX")
 export LEAN_PATH="$build:$(lake env printenv LEAN_PATH)"
 cd "$build"
-for file in Components Counts; do
+for file in Components Counts Repair; do
   cp "$here/$file.lean" .
   file=${file##*/}
   sha256sum "$file.lean"
