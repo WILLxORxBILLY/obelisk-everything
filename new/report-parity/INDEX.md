@@ -92,3 +92,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [Retained-meaning criterion using the framework's State.lean](crossed/state/README.md) · [All 32,768 sets](crossed/state/CENSUS.md)
 
 [Crossed sign answers and the square of the actor](crossed/WORDS.md) · [One-wire comparison](crossed/native/WORDCROSS.md) · [Eleven missing triangle comparisons](crossed/SQUARES.md)
+
+[Silent inputs and retained preparations](crossed/state/SILENT.md)

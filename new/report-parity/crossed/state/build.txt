@@ -36,4 +36,11 @@ exit 0 Persistence.lean 94573a3b77483a7b1efeefa79f42211899df3c4cb12bdcad39c08987
 exit 0 Active.lean a7760da438b441316234a8880181685335b19ba1a350780683ce47af6d0389e9
 'Retained.need_mid' depends on axioms: [propext, Quot.sound]
 'Retained.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 Silent.lean c0a3a2124dfcc9402d5aa59e6c960594620c8ac7ae2e993a59816b493c1ea24d
+'Silent.programs' depends on axioms: [propext]
+'Silent.valid' depends on axioms: [propext]
+'Silent.iff_silent' depends on axioms: [propext, Quot.sound]
+'Silent.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silent.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silent.exact_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 PASS

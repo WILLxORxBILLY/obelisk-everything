@@ -52,3 +52,5 @@ Fix a start and let the view be any function $v$ of the target and the accumulat
 ## Keeping the dictionary sign
 
 [The signed criterion](WORDS.md) answers the preceding [fifteen-gap question](../futures/THRESHOLD.md) for ordered dictionary products. A crossing actor with an active partner preserves all crossed sign answers in an active-product-closed collection exactly when it squares to $-I$. Otherwise an active partner and their product give an immediate, permanent sign difference. [The unsigned-actor test](SQUARES.md) explains what is missed by comparing only four positive target steps.
+
+With [silent initial comparisons included](state/SILENT.md) and actor preparation still retained, every crossing preserves the state exactly for sets closed under positive sums and sets with at most two meanings.
