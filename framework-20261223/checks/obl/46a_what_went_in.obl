@@ -1,0 +1,20 @@
+# Step 118. Three start items x, y and z, where z means x + y: they are not independent. The 12 things that are left: which start items went in, by twos (six ways), each with two signs.
+model Left {
+  case [t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11]
+}
+read used_x = [1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0]
+read used_y = [0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1]
+read used_z = [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+read sign = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read has_x = [1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1]
+read has_y = [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0]
+# the meaning follows from what went in
+prove covers([used_x, used_y, used_z], has_x)
+prove covers([used_x, used_y, used_z], has_y)
+# what went in does not follow from the meaning and the sign
+refute covers([has_x, has_y, sign], used_z)
+# one bit more is enough: did z go in?
+prove covers([has_x, has_y, used_z], used_x)
+prove covers([has_x, has_y, used_z], used_y)
+# and the sign is still a datum of its own
+refute covers([used_x, used_y, used_z], sign)
