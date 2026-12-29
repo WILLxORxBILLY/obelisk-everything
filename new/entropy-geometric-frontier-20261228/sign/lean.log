@@ -1,5 +1,11 @@
 fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+be58adad82f673afa453e6194ac942782ee70a3615f34cf88e3e09ee94c3c2a4  Local.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Local.olean Local.lean
+'SignLocal.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignLocal.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignLocal.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
 88a5815fcfea9cd52d439029a0266a0470edade816a25a616099966843704347  Hinge.lean
 lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Hinge.olean Hinge.lean
 'SignDisk.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
