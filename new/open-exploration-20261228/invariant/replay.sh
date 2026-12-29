@@ -7,3 +7,4 @@ lean -DwarningAsError=true Path.lean
 python3 --version
 python3 -B Check.py
 python3 -B ../occurrence/cases.py "$(mktemp -d)"
+python3 -B Reciprocal.py
