@@ -136,3 +136,9 @@ for s,t in rows:
         proj=lambda a,b:a+8*(b>>1)
         assert proj(s^r,t^u)==proj(s,t)^proj(r,u)
 print('Every bank projection commutes with all 64 translations')
+intersect=set(full)&set(enumerate(Y))
+assert sorted(s for s,t in intersect)==[0,1,2,4,6]
+for a in [F(1,100),F(1,4),F(49,100)]:
+    L=mix([1-a,a],[full,data['graph'](Y)])
+    assert len(L)==19 and audit(L)==(1,1,1,1-2*a)
+print('Sharp 19-point example, overlap 5, three interior rational checks')
