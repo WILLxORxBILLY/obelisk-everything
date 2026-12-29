@@ -135,6 +135,15 @@ Comparison.y0_invariant :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y
 Comparison.zero_add' :: 
 Comparison.zero_of_perp :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; ∀ (z : V), C.B z v = false
 Count7.count :: 
+FreeCompare.dotFm_ok :: 
+FreeCompare.free_affine :: φ.cost = 0
+FreeCompare.free_compositional :: ∀ (u : Nat → Bool), ∃ φ, φ.cost = 0 ∧ ∀ (v : Nat → Bool), f u v = ObeliskChain.FreeCompare.Fm.eval v φ ;; ∀ (u v : Nat → Bool), f u v = f v u ;; ∀ (u : Nat → Bool), f (fun x => false) u = false
+FreeCompare.free_wire_forms :: 3 ≤ n ;; ∀ (u : Nat → Bool),   ObeliskChain.EvenIn n u →     ∃ φ, φ.cost = 0 ∧ ∀ (v : Nat → Bool), ObeliskChain.EvenIn n v → f u v = ObeliskChain.FreeCompare.Fm.eval v φ ;; ∀ (u v : Nat → Bool), ObeliskChain.EvenIn n u → ObeliskChain.EvenIn n v → f u v = f v u ;; ∀ (u : Nat → Bool), ObeliskChain.EvenIn n u → f u u = false ;; ∀ (a b : Nat) (u v : Nat → Bool),   a < n →     b < n →       ObeliskChain.EvenIn n u →         ObeliskChain.EvenIn n v → f (ObeliskChain.swapv a b u) (ObeliskChain.swapv a b v) = f u v
+FreeCompare.names_needed :: 
+FreeCompare.swap02 :: 
+FreeCompare.swap_zero :: 
+FreeCompare.wire21 :: 
+FusionTie.tie_lets_and_survive :: 
 JBlocks.adj_mem :: ObeliskChain.JAdj es x y
 JBlocks.cyc :: self.mem C a ;; self.mem C b ;; ObeliskChain.JAdj es a b ;; self.mem C w ;; w ≠ a ;; w ≠ b
 JBlocks.ent_keep :: ObeliskChain.JAdj es x y ;; z ≠ x ;; z ≠ y

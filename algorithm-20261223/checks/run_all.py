@@ -23,7 +23,8 @@ CHECKS=[('algorithm_check.py','algorithm_check.log',[]),
         ('forced_replays.py','forced_replays.log',[]),
         ('obl_tightness.py','obl_tightness.log',[]),
         ('braid_q8.py','braid_q8.log',[]),
-        ('produce_count.py','produce_count.log',[])]
+        ('produce_count.py','produce_count.log',[]),
+        ('fusion_domains.py','fusion_domains.log',[])]
 def norm(text):
     out=[]
     for line in text.splitlines():
