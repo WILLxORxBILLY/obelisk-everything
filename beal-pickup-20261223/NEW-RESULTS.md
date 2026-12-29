@@ -2580,6 +2580,32 @@ The last three came from the larger window K = 6 and 7.
   inside [-16, 65]). HiGHS works in floating point, so these "none" reports are strong evidence,
   not proofs. Larger windows are running (`b16_highs_par.out`).
 
+## 24. Toward p = 11 (`b16_joint_p.py`, `b16_joint_sym.py`)
+
+**Why one collision matters.** A collision at p = 11 at one length m0 that 11 does not divide
+would settle a lot. Joined with copies of the short list (19c), it gives collisions at every
+large enough length, because the lengths built from m0 and 11 cover all large numbers. So one
+collision proves that at p = 11 only finitely many lengths are forced. So far that is known only
+at p = 5 and p = 7.
+
+**What was tried.**
+- The joint search for any prime (`b16_joint_p.py`). It reproduces p = 5's collision at 12 and
+  p = 7's at 37.
+  - At p = 11, lengths 150 and 200, window K = 6 (A inside 11·{0..6}): HiGHS reports none.
+  - That window is tight: the short list needs at least 6 distinct values out of 7 grid points.
+- The symmetric joint search (`b16_joint_sym.py`): both lists symmetric and both unknown, five
+  equations instead of ten. It reproduces p = 7's collision at 39.
+  - At p = 11 it ran at the lengths the symmetric law allows: 300 to 780, short-list entries up
+    to 88, long-list entries up to the moment bound (about 160).
+  - No collision within 40 minutes per length (`b16_p11_sym_joint.out`).
+- Lattice reduction takes under a second at these sizes; the time goes into the integer search.
+
+**Where p = 11 stands.**
+- Forced, proved: every length below 55 (section 1), the parity lengths (2a), 128, 256, 512 and
+  243 (sections 21 and 22).
+- No collision is known yet. By the Hilbert-Kamke reading of 16b, collisions should exist at
+  large enough lengths, beyond the reach of these searches so far.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
