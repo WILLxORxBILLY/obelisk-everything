@@ -1,5 +1,7 @@
 # What recoverability can force
 
+**[Reachability without executable sums](sparse/README.md)** The exact minimum family of reversible tests for a chosen source. [Proof](sparse/Boundary.md) · [Lean](sparse/Boundary.lean)
+
 **[Reversible commands that detect permanent loss](invariant/Dual.md)** In the finite closed history model, the commands moving exactly half the states decide reachability from precisely the protected experiments. [Classification](invariant/Motion.md) · [Lean](invariant/Half.lean) · [Seven states without closure](invariant/Dual.md#removing-word-closure-breaks-the-test)
 
 **[The cost of proving no return](invariant/README.md)** Each paid product replaces one bit of record. The cost across a history is exactly the minimum across the steps. [Proof](invariant/Price.md) · [Lean](invariant/Path.lean)
