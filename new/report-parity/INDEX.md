@@ -204,3 +204,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [Shortest history distinguishing any two tables, with reuse and disconnected inputs](operation/COST.md)
 
 [Optimal 44-act prefix leaving just the intrinsic bit undecided](operation/LAST.md)
+
+[Every individual has at least seven immediately decisive partners, indefinitely](operation/READY.md) · [Combined replay and receipts](operation/INDEX.md#combined-replay-and-receipts)

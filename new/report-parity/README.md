@@ -86,3 +86,7 @@ Each equality is independent even with carrying by both original actors on both 
 ## Can expressions access the extra bit?
 
 [Internal access](access/README.md) locates the intrinsic bit on relations, proves [recognition by positive products alone](access/POSITIVE.md) and classifies [when the internal table loses the answer](access/RELATIONS.md). [Proofs, limitations and receipts](access/INDEX.md).
+
+## Must the bit become operational?
+
+[The operational study](operation/README.md) separates possible actions from performed ones. In [two infinite histories](operation/READY.md) every individual always has a revealing act available from stage 44 on. Both histories keep growing while the last independent bit remains undecided. [Exact distance to disclosure](operation/COST.md) · [Evidence and limits](operation/INDEX.md).

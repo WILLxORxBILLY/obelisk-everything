@@ -2,6 +2,8 @@
 
 [What is sufficient for positive evidence](FAIR.md) · [Sources, verification and receipts](INDEX.md) · [Previous study](../access/README.md)
 
+**The bit can change what every expression can do next, forever, without ever being revealed by what they actually do.** In [the strongest example](READY.md), every individual has at least seven partners already present who could settle the answer with one act. Every individual keeps acting and no such act ever occurs.
+
 The starting comparison table determines what can be made. An actual history tells which of those possibilities have occurred. The question is whether the intrinsic relation bit must leave positive evidence in every history, even with no special selection mechanism.
 
 [Two histories of indefinite activity](TOGETHER.md) settle the universal claim negatively. [Five roles](native/SYNC.md) already suffice. Every individual can keep acting in both orders while no successful derivation distinguishes the two bits.
