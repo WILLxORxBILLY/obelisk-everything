@@ -62,3 +62,6 @@ print(subprocess.check_output(['lean','--version'],text=True).strip())
 with tempfile.TemporaryDirectory(dir=work) as tmp:
     check('Single',Path(tmp))
     check('Pair',Path(tmp))
+    results=check('Star',Path(tmp))
+    import runpy
+    runpy.run_path(str(root/'star.py'))['verify'](results)
